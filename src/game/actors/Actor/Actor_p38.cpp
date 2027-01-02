@@ -4,6 +4,12 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/Actor.h"
+#include "types/ahkpWorld.h"
+#include "types/ExtraFactionChanges.h"
+#include "engine_views.h"
+#include "types/ActorValueOwner.h"
+#include "types/TESRace.h"
+#include "types/BSGeometry.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140218000.h"
 #include "types/BSTObjectArena.h"
@@ -62,36 +68,8 @@ static_assert(sizeof(Struct_140671c80_handle) == 0x8, "Struct_140671c80_handle l
 extern "C" void TransferQueueItems(void* srcListPtr, void* dstListPtr);  // 1406b77a0
 extern "C" void Free_e3eb0(BSTObjectArena* unused, Struct_140218000* p);  // 140ce3eb0
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
-namespace {
-// Struct_140671ed0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140671ed0_unk00 {
-    unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140671ed0_unk00) == 0x90, "Struct_140671ed0_unk00 layout");
-}
 // Opaque_140671ed0_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140671ed0_child;
-namespace {
-// Struct_140671ed0_nodeData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140671ed0_nodeData {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140671ed0_nodeData) == 0x128, "Struct_140671ed0_nodeData layout");
-}
-namespace {
-// Struct_140671ed0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140671ed0_obj {
-    Struct_140671ed0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x120];
-    void* nextObj;  // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140671ed0_obj) == 0x130, "Struct_140671ed0_obj layout");
-}
 extern "C" unsigned long long Actor_FadeSkins(Actor* ctx, void* node, float delta);  // 140671ed0
 extern "C" void TESDataHandler_FindCrimeWitness(long long self, unsigned char idx, long long* cur);  // 1406b83b0
 extern "C" long long DAT_14219ded8;
@@ -140,16 +118,6 @@ __forceinline float get_radius(Actor* self) {
 
 }
 namespace {
-// Struct_1406738f0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406738f0_record {
-    unsigned char _pad_0[0x108];
-    unsigned int decalFlags;  // 108  src: GUESS (low)
-    unsigned char _pad_10C[0x1DC];
-    long long materialType;  // 2E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406738f0_record) == 0x2F0, "Struct_1406738f0_record layout");
-}
-namespace {
 struct SubObj50 {
     char pad00[0x1C];
     float val1C;
@@ -164,14 +132,6 @@ struct ObjF8 {
 }
 extern "C" bool AIProcess_IsRunningRunOnce(void*);  // 1407231e0
 extern "C" void sub_140701460(void*, void*);
-namespace {
-// Struct_14069c5f0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069c5f0_found {
-    unsigned char _pad_0[0x10];
-    long long factionChanges;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14069c5f0_found) == 0x18, "Struct_14069c5f0_found layout");
-}
 namespace {
 // Struct_14069c5f0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c5f0_list {
@@ -234,14 +194,6 @@ struct TempArray {
 };
 }
 namespace {
-// Struct_14069c700_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069c700_found {
-    unsigned char _pad_0[0x10];
-    long long factionChanges;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14069c700_found) == 0x18, "Struct_14069c700_found layout");
-}
-namespace {
 // Struct_14069c700_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c700_refData {
     unsigned char _pad_0[0x70];
@@ -258,24 +210,8 @@ struct Struct_14069c700_entry {
 };
 static_assert(sizeof(Struct_14069c700_entry) == 0xF8, "Struct_14069c700_entry layout");
 }
-namespace {
-// Struct_14069d190_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069d190_a1 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14069d190_a1) == 0xC0, "Struct_14069d190_a1 layout");
-}
 struct TESForm;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-namespace {
-// Struct_1406a6cb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a6cb0_self {
-    unsigned char _pad_0[0x38];
-    unsigned char graphManagerHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a6cb0_self) == 0x40, "Struct_1406a6cb0_self layout");
-}
 // Opaque_1406a6cb0_visitorArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6cb0_visitorArg;
 namespace {
@@ -374,14 +310,6 @@ struct Struct_1406bcea0_vtbl {
 static_assert(sizeof(Struct_1406bcea0_vtbl) == 0x80, "Struct_1406bcea0_vtbl layout");
 }
 namespace {
-// Struct_1406bcea0_ctrlObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406bcea0_ctrlObj {
-    unsigned char _pad_0[0x430];
-    char* worldLock;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406bcea0_ctrlObj) == 0x438, "Struct_1406bcea0_ctrlObj layout");
-}
-namespace {
 // Struct_1406bcea0_smallArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bcea0_smallArr {
     int capacity;  // 00  src: GUESS (medium)
@@ -392,8 +320,6 @@ static_assert(sizeof(Struct_1406bcea0_smallArr) == 0x10, "Struct_1406bcea0_small
 }
 // Opaque_1406bcea0_c: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406bcea0_c;
-// Opaque_1406bcea0_ctrlObj3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406bcea0_ctrlObj3;
 namespace {
 // Struct_1406bcea0_ctrlObj2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406bcea0_ctrlObj2 {
@@ -618,20 +544,6 @@ __forceinline unsigned FindIdx(clib::BSTArray<void>* arr /* src: GUESS (medium) 
 }
 extern "C" char* ActorValueStorage_GetModifiers(void* self, char key);  // 1406e3500
 // sub_1406c61b0: vtable-scaled lookup of a key-selected subobject, returns float sum
-namespace {
-// Struct_1406c61b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406c61b0_self {
-    unsigned char _pad_0[0xB8];
-    char* actorValueOwner;  // B8  src: GUESS (medium)
-    unsigned char _pad_C0[0x148];
-    unsigned char avStorage[0x28];         // 208  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-    unsigned char healthModifiers[0xC];          // 230  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-    unsigned char magickaModifiers[0xC];          // 23C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-    unsigned char staminaModifiers[0xC];          // 248  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-    unsigned char voicePointsModifiers[0x4];          // 254  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1406c61b0_self) == 0x258, "Struct_1406c61b0_self layout");
-}
 extern "C" float sub_1406e29f0(void* a);
 // Opaque_1406c6f20_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406c6f20_arg2;
@@ -679,25 +591,6 @@ static __forceinline FixedStr_1406c8690* Addr(FixedStr_1406c8690&& f) { return &
 // sub_1406cb820 -- the pointer at +0x190 of (*(a1+0xf8))->+0x8, 0 when either link is null.
 // asm2cpp could not translate it: it tail-jumps into a shared tail inside another function's body (0x140727970).
 namespace {
-struct Struct_1406cb820_second;
-}
-namespace {
-// Struct_1406cb820_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cb820_first {
-    unsigned char _pad_0[0x8];
-    Struct_1406cb820_second* unk08;  // 08
-};
-static_assert(sizeof(Struct_1406cb820_first) == 0x10, "Struct_1406cb820_first layout");
-}
-namespace {
-// Struct_1406cb820_second: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cb820_second {
-    unsigned char _pad_0[0x190];
-    void* lastHitData;  // 190  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406cb820_second) == 0x198, "Struct_1406cb820_second layout");
-}
-namespace {
 // Struct_1406ccbd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ccbd0_self {
     unsigned char _pad_0[0x38];
@@ -717,26 +610,6 @@ struct Node {
 }
 // sub_1406d84d0 -- the dword at +0xf0 of (*(a1+0xf8))->+0x8, 0 when either link is null.
 // asm2cpp could not translate it: it tail-jumps into a shared tail inside another function's body (0x140727f80).
-namespace {
-struct Struct_1406d84d0_inner;
-}
-namespace {
-// Struct_1406d84d0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d84d0_inner {
-    unsigned char _pad_0[0xF0];
-    int wardState;  // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_1406d84d0_inner) == 0xF8, "Struct_1406d84d0_inner layout");
-}
-namespace {
-// Struct_1406d84d0_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d84d0_link {
-    unsigned char _pad_0[0x8];
-    Struct_1406d84d0_inner* unk08;  // 08
-};
-static_assert(sizeof(Struct_1406d84d0_link) == 0x10, "Struct_1406d84d0_link layout");
-}
 extern "C" float DAT_1420ab918;
 extern "C" float DAT_1420ab930;
 extern "C" void Actor_DoReset3D(void* actor, bool update);  // 140739a40
@@ -761,15 +634,6 @@ struct RefPtr {
 };
 }
 struct IAnimationGraphManagerHolder;
-namespace {
-// Struct_1407dc760_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407dc760_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407dc760_refObj) == 0x10, "Struct_1407dc760_refObj layout");
-}
 namespace {
 // Struct_1407dc760_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407dc760_owner {
@@ -834,24 +698,24 @@ float Actor::GetRefPairScaleFactor(Actor* refB /* src: GUESS (low) */, bool useS
 unsigned long long Actor::FadeSkins(void* node /* src: GUESS (medium) */, float delta /* src: GUESS (medium) */) {
     SKD_FN(140671ed0);
     Actor* ctx /* src: GUESS (low) */ = this;
-    Struct_140671ed0_obj* obj = (Struct_140671ed0_obj*)((NiAVObject*)node)->AsGeometry();  // src: GUESS (low)
+    BSGeometry* obj = ((NiAVObject*)node)->AsGeometry();  // src: GUESS (low)
     if (obj) {
-        if (!(*(long long (**)(void*))(obj->vtbl)->unk88)(obj)) {
-            BSShaderProperty* nextObj = (BSShaderProperty*)obj->nextObj;  // src: GUESS (low)
+        if (!(*(long long (**)(void*))((*(BSGeometry **)obj))->world.rotate.entry[1])(obj)) {
+            BSShaderProperty* nextObj = (BSShaderProperty*)obj->shaderProperty;  // src: GUESS (low)
             if (nextObj)
                 nextObj->SetMaterialAlpha(delta);
         }
     }
     unsigned long long result = (unsigned long long)((NiAVObject*)node)->AsNode();  // src: GUESS (low)
-    Struct_140671ed0_nodeData* nodeData = (Struct_140671ed0_nodeData*)result;  // src: GUESS (low)
+    NiNode* nodeData = (NiNode*)result;  // src: GUESS (low)
     if (result) {
         unsigned int index = 0;  // src: GUESS (medium)
-        if (nodeData->childCount) {
+        if (nodeData->children.freeIdx) {
             do {
-                Opaque_140671ed0_child* child = (Opaque_140671ed0_child*)((void**)nodeData->children)[index];  // src: GUESS (medium)
+                Opaque_140671ed0_child* child = (Opaque_140671ed0_child*)((void**)nodeData->children.data)[index];  // src: GUESS (medium)
                 if (child)
                     Actor_FadeSkins(ctx, child, delta);
-                result = nodeData->childCount;
+                result = nodeData->children.freeIdx;
                 index = index + 1;
             } while (index < (unsigned int)result);
         }
@@ -916,11 +780,11 @@ void Actor::InitRagdollShapes_140671fe0() {
 // sub_14031e680 is BGSImpactDataSet::GetImpactData (known name, comment only)
 BGSTextureSet* Actor::GetBloodDecalTexture(BGSImpactDataSet* key /* src: GUESS (high) */) {
     SKD_FN(1406738f0);
-    Actor* self /* src: GUESS (high) */ = (Actor*)this;
+    Actor* self /* src: GUESS (high) */ = this;
     if (key) {
-        Struct_1406738f0_record* record = (Struct_1406738f0_record*)self->race;  // src: GUESS (medium)
-        if ((record->decalFlags & 0x4000) == 0) {  // src: GUESS (low)
-            BGSMaterialType* target = (BGSMaterialType*)record->materialType;  // src: GUESS (medium)
+        TESRace* record = self->race;  // src: GUESS (medium)
+        if ((record->data.flags & 0x4000) == 0) {  // src: GUESS (low)
+            BGSMaterialType* target = (BGSMaterialType*)record->bloodImpactMaterial;  // src: GUESS (medium)
             if (target) {
                 BGSImpactData* result = key->GetImpactData(target);  // src: GUESS (medium)
                 if (result)
@@ -962,13 +826,13 @@ void Actor::CallCurrentProcess(void* b) {
 // sub_14069c5f0: sums field +0xF4 over collected array elements
 unsigned int Actor::SumCollectedElementCounts() {
     SKD_FN(14069c5f0);
-    Actor* self /* src: GUESS (medium) */ = (Actor*)this;
+    Actor* self /* src: GUESS (medium) */ = this;
     unsigned int sum = 0;  // src: GUESS (high)
     TempArray arr;  // src: GUESS (medium)
 
     Struct_14069c5f0_list* list = (Struct_14069c5f0_list*)(*(char**)&self->data);  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
-    Struct_14069c5f0_found* found = (Struct_14069c5f0_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
+    ExtraFactionChanges* found = (ExtraFactionChanges*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
     if (found) {
         FactionUtil_IntegrateFactionArrays(&arr.cap, &list->factions, &found->factionChanges);
     } else {
@@ -989,13 +853,13 @@ unsigned int Actor::SumCollectedElementCounts() {
 // sub_14069c700: sums field +0xF0 over collected array elements
 unsigned int Actor::GetTotalInventoryValue() {
     SKD_FN(14069c700);
-    Actor* self /* src: GUESS (high) */ = (Actor*)this;
+    Actor* self /* src: GUESS (high) */ = this;
     unsigned int total = 0;  // src: GUESS (medium)
     TempArray collected;  // src: GUESS (medium)
 
     Struct_14069c700_refData* refData = (Struct_14069c700_refData*)(*(char**)&self->data);  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
-    Struct_14069c700_found* found = (Struct_14069c700_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
+    ExtraFactionChanges* found = (ExtraFactionChanges*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
     if (found) {
         FactionUtil_IntegrateFactionArrays(&collected.cap, &refData->factions, &found->factionChanges);
     } else {
@@ -1016,8 +880,7 @@ unsigned int Actor::GetTotalInventoryValue() {
 // locals: src: GUESS (confidence: low) (named from their use)
 int Actor::GetActorAssistance() {
     SKD_FN(14069d190);
-    Struct_14069d190_a1* actorRecord = (Struct_14069d190_a1*)this;
-    char* obj = (char*)&actorRecord->actorValueOwner;
+    char* obj = (char*)&static_cast<ActorValueOwner&>(*this);
     return (*(float (**)(void*, int))(*(char**)obj + 0x8))(obj, 5);
 }
 
@@ -1053,11 +916,10 @@ TESForm* Actor::DisplaySubTitleCallback(unsigned key /* src: GUESS (high) */) {
 // sub_1406a6cb0: lock entry table on [a1+0x38] target and run sub_140549320 on active slot
 uint8_t Actor::VisitActiveSlotLocked(void* visitorArg__p) {
     SKD_FN(1406a6cb0);
-    Struct_1406a6cb0_self* self /* src: GUESS (medium) */ = (Struct_1406a6cb0_self*)this;
     Opaque_1406a6cb0_visitorArg* visitorArg /* src: GUESS (medium) */ = (Opaque_1406a6cb0_visitorArg*)visitorArg__p;
     uint8_t res = 0;  // src: GUESS (medium)
     RefGuard ref;  // src: GUESS (medium)
-    char* animHolder = (char*)&self->graphManagerHolder;  // src: GUESS (medium)
+    char* animHolder = (char*)&static_cast<IAnimationGraphManagerHolder&>(*this);  // src: GUESS (medium)
     if ((*(bool (**)(char*, char**))(*(char**)animHolder + 0x10))(animHolder, &ref.p)) {
         Visitor vis;  // src: GUESS (medium)
         vis.arg = visitorArg;
@@ -1176,12 +1038,12 @@ void Actor::AddTrackedRef(void* ref__p) {
     char* ctrl = (*(char* (**)(RefObj*))((Struct_1406bcea0_vtbl*)ref->vtbl)->unk78)(ref);  // src: GUESS (medium) controller of ref
     InnerLockGuard innerGuard;
     innerGuard.flag = 1;
-    Struct_1406bcea0_ctrlObj* ctrlObj;  // src: GUESS (medium) object owned by the controller
+    ahkpWorld* ctrlObj;  // src: GUESS (medium) object owned by the controller
     if (ctrl) {
-        ctrlObj = (Struct_1406bcea0_ctrlObj*)(*(char* (**)(char*))(*(char**)ctrl + 0x140))(ctrl);
+        ctrlObj = (ahkpWorld*)(*(char* (**)(char*))(*(char**)ctrl + 0x140))(ctrl);
         innerGuard.obj = (char*)ctrlObj;
         if (ctrlObj) {
-            Opaque_1406bcea0_c* c = (Opaque_1406bcea0_c*)ctrlObj->worldLock;
+            Opaque_1406bcea0_c* c = (Opaque_1406bcea0_c*)ctrlObj->userData;
             if (c)
                 bhkWorld_LockForWrite((char*)c);
         }
@@ -1209,7 +1071,7 @@ void Actor::AddTrackedRef(void* ref__p) {
     }
 add_self: {
     char* ctrl3 = (*(char* (**)(RefObj*))((Struct_1406bcea0_vtbl*)ref->vtbl)->unk78)(ref);  // src: GUESS (medium) controller of ref
-    Opaque_1406bcea0_ctrlObj3* ctrlObj3 = (Opaque_1406bcea0_ctrlObj3*)(*(char* (**)(char*))(*(char**)ctrl3 + 0x140))(ctrl3);  // src: GUESS (medium) object owned by the controller
+    ahkpWorld* ctrlObj3 = (ahkpWorld*)(*(char* (**)(char*))(*(char**)ctrl3 + 0x140))(ctrl3);  // src: GUESS (medium) object owned by the controller
     hkpWorld_addWorldPostSimulationListener((char*)ctrlObj3, self);
 }
 done:;
@@ -1237,8 +1099,8 @@ char* Actor::FaceGen_GetKeyedSubBlock(int key) {
 // sub_1406c61b0: vtable-scaled lookup of a key-selected subobject, returns float sum
 float Actor::GetKeyedSubobjectValueSum(unsigned int key) {
     SKD_FN(1406c61b0);
-    Struct_1406c61b0_self* self = (Struct_1406c61b0_self*)this;
-    float base = (*(float (**)(char*))(self->actorValueOwner + 0x18))((char*)&self->actorValueOwner);
+    Actor* self = this;
+    float base = (*(float (**)(char*))((*(char **)&static_cast<ActorValueOwner&>(*self)) + 0x18))((char*)&static_cast<ActorValueOwner&>(*self));
     char* p;
     switch (key) {
     case 0x18u:
@@ -1314,10 +1176,10 @@ void Actor::AdjustArrowsInQuiver(char** root3D /* src: GUESS (medium) */, NiNode
 // asm2cpp could not translate it: it tail-jumps into a shared tail inside another function's body (0x140727970).
 void* Actor::GetLastHitData() {
     SKD_FN(1406cb820);
-    Actor* self /* src: GUESS (medium) */ = (Actor*)this;
-    Struct_1406cb820_first* first = (Struct_1406cb820_first*)self->currentProcess;  // src: GUESS (low)
+    Actor* self /* src: GUESS (medium) */ = this;
+    AIProcess* first = self->currentProcess;  // src: GUESS (low)
     if (!first) return 0;
-    Struct_1406cb820_second* second = first->unk08;  // src: GUESS (low)
+    MiddleHighProcessData* second = first->middleHigh;  // src: GUESS (low)
     if (!second) return 0;
     return second->lastHitData;
 }
@@ -1353,7 +1215,7 @@ unsigned int* Actor::GetBleedoutAttacker(unsigned int* out /* src: GUESS (medium
 // sub_1406d4d40: remove matching node from singly-linked list at a1+0x188 under TLS tag 0x5F
 void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
     SKD_FN(1406d4d40);
-    Actor* self /* src: GUESS (medium) */ = (Actor*)this;
+    Actor* self /* src: GUESS (medium) */ = this;
     AutoMemContext tag(MC_GAME_EFFECTS);
 
     Node* cur = (Node*)(*(void**)&self->castPowerItems);  // src: GUESS (medium) (head of the node list)
@@ -1382,10 +1244,10 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
 // asm2cpp could not translate it: it tail-jumps into a shared tail inside another function's body (0x140727f80).
 int Actor::GetWardState() {
     SKD_FN(1406d84d0);
-    Actor* self /* src: GUESS (low) */ = (Actor*)this;
-    Struct_1406d84d0_link* link = (Struct_1406d84d0_link*)self->currentProcess;  // src: GUESS (low)
+    Actor* self /* src: GUESS (low) */ = this;
+    AIProcess* link = self->currentProcess;  // src: GUESS (low)
     if (!link) return 0;
-    Struct_1406d84d0_inner* inner = link->unk08;  // src: GUESS (low)
+    MiddleHighProcessData* inner = link->middleHigh;  // src: GUESS (low)
     if (!inner) return 0;
     return inner->wardState;
 }
@@ -1474,7 +1336,7 @@ unsigned long long Actor::UpdateRagdollConstraints() {
             char releaseFlag = 0;  // src: GUESS (low) passed to release helper
             IAnimationGraphManagerHolder_InitRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*this), &releaseFlag);
             char walkFlag = 0;  // src: GUESS (medium) flag reused by list walk
-            Struct_1407dc760_refObj* refObj = 0;  // src: GUESS (medium) refcounted object out param
+            CountedObject* refObj = 0;  // src: GUESS (medium) refcounted object out param
             returnValue = (unsigned char)static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&refObj);
             if ((unsigned char)returnValue) {
                 Struct_1407dc760_owner* owner = (Struct_1407dc760_owner*)refObj;  // src: GUESS (medium) object owning the list at +0x48

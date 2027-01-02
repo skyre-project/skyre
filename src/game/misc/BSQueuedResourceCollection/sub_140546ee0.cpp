@@ -10,15 +10,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140546ee0_job: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140546ee0_job {
-    unsigned char _pad_0[0x28];
-    unsigned char resource[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140546ee0_job) == 0x30, "Struct_140546ee0_job layout");
-}
-
-namespace {
 // Struct_140546ee0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140546ee0_owner {
     unsigned char _pad_0[0x160];
@@ -105,7 +96,7 @@ extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (m
     unsigned isDone = 1;  // src: GUESS (medium)
     long long resObj = 0;  // src: GUESS (medium)
     if (phase == 0x10000000) {
-        isDone = BSQueuedResourceCollection_FindOrLoadResource(owner, (BSResourceEntry*)job, (void*)wbSubtype, (void*)owner->streamLocation, &resObj);
+        isDone = BSQueuedResourceCollection_FindOrLoadResource(owner, job, (void*)wbSubtype, (void*)owner->streamLocation, &resObj);
     } else {
         LRef r((LObj*)job->resourceStream);
         BSTSmartPointer_CompareExchange_51e20(&job->resourceStream, &r.p, &resObj);
@@ -113,7 +104,7 @@ extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (m
     if (resObj) {
         long long resolved = 0;  // src: GUESS (medium)
         if (!wbSubtype && (*(char (**)(long long, long long*))(*(char**)resObj + 0x50))(resObj, &resolved)) wbSubtype = resolved;
-        BShkbHkxDB_DBTraits_Create(&resObj, (void*)wbSubtype, workBlock, ((Struct_140546ee0_job*)job)->resource, &job->loadRequest);
+        BShkbHkxDB_DBTraits_Create(&resObj, (void*)wbSubtype, workBlock, &job->loadedObject, &job->loadRequest);
         isDone = 0;
         BSFixedString_Release(&resolved);
     }

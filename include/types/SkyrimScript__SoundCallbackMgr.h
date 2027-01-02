@@ -30,7 +30,8 @@ struct SkyrimScript__SoundCallbackMgr : public BSTSingletonSDM {
     // flat union member was: const SkyrimScript__SoundCallbackMgr_vtbl* vtbl; // classhdr: vtable access
 
     unsigned char _pad_8[0x4];
-    uint8_t unk0C[20];                        // 0C  std::uint8_t [0x14]
+    unsigned char lock[0xC];                  // 0C  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char lookupMap[0x8];             // 18  src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) SkyrimScript__SoundCallbackMgr* Destruct_1409ce300(unsigned int flags /* src: GUESS (medium) (bit 0 selects the free path) */) noexcept; // sub_1409ce300
@@ -41,4 +42,4 @@ struct SkyrimScript__SoundCallbackMgr : public BSTSingletonSDM {
 };
 
 static_assert(sizeof(SkyrimScript__SoundCallbackMgr) == 0x20, "SkyrimScript__SoundCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__SoundCallbackMgr, unk0C) == 0x0C, "SkyrimScript__SoundCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__SoundCallbackMgr, lock) == 0x0C, "SkyrimScript__SoundCallbackMgr layout");

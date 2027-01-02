@@ -1,21 +1,13 @@
 // name: GFxStateBagImpl::GetStateAddRef  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.820; declared GFxState * GFxStateBagImpl::GetStateAddRef(GFxState::StateType)const)
 // sub_140d48a80: lock-guarded chained-hash lookup on RTL_CRITICAL_SECTION-based table; fallback vcall via LockSemaphore.
 #include <windows.h>
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140d48a80_entryBase_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140d48a80_entryBase_el {
     long long unk00;  // 00
 };
-}
-
-namespace {
-// Struct_140d48a80_entryBase: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d48a80_entryBase {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d48a80_entryBase) == 0x10, "Struct_140d48a80_entryBase layout");
 }
 
 namespace {
@@ -64,7 +56,7 @@ extern "C" long long sub_140d48a80(CRITICAL_SECTION* table /* src: GUESS (medium
     entryBase = table->SpinCount;
     if (!entryBase)
         goto LABEL_11;
-    bucket = hashKey & ((Struct_140d48a80_entryBase*)entryBase)->sizeMask;
+    bucket = hashKey & ((GHashSetBase__TableType*)entryBase)->SizeMask;
     prevIdx = bucket;
     slotIdx = bucket + 2 * (bucket + 1);
     isEmptySlot = *(long long*)(entryBase + 8 * slotIdx) == -2;

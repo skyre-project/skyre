@@ -2,29 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d13c50: fetch two refcounted handles, release them, dispatch vfunc+0x50 on a2+0x20, finalize, return 1.
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASStringContext.h"
 #include "types/GASPrototypeBase.h"
 #include "types/GASObject.h"
 
-namespace {
-// Struct_140d13c50_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d13c50_v11 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d13c50_v11) == 0x18, "Struct_140d13c50_v11 layout");
-}
-
-namespace {
-// Struct_140d13c50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d13c50_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d13c50_v9) == 0x18, "Struct_140d13c50_v9 layout");
-}
 namespace {
 struct Pair {
     long long p;
@@ -45,11 +27,11 @@ extern "C" char sub_140d13c50(GASPrototypeBase* self, GASObject* pthis, GASStrin
     GASFunctionRefBase_Assign((long long*)&self->Constructor_Function, orig);
     unsigned char refFlags = out.f;
     if ((refFlags & 2) == 0) {
-        Struct_140d13c50_v9* object = (Struct_140d13c50_v9*)out.p;
+        GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)out.p;
         if (object) {
-            int unk10 = object->refCount;
+            int unk10 = object->RefCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                object->refCount = unk10 - 1;
+                object->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 refFlags = out.f;
             }
@@ -57,11 +39,11 @@ extern "C" char sub_140d13c50(GASPrototypeBase* self, GASObject* pthis, GASStrin
     }
     out.p = 0;
     if ((refFlags & 1) == 0) {
-        Struct_140d13c50_v11* object = (Struct_140d13c50_v11*)out.q;
+        GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)out.q;
         if (object) {
-            int unk10 = object->refCount;
+            int unk10 = object->RefCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                object->refCount = unk10 - 1;
+                object->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)object);
             }
         }

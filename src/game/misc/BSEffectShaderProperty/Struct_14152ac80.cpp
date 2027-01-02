@@ -5,7 +5,6 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 
 // sub_14152ac80  name: Struct_14152ac80::Struct_14152ac80  // src: GUESS (confidence: medium) (ctor calls base ctor and member ctor at +0x10)
-// Constructor: base ctor, member ctor at +0x10, then init fields at +0x18/+0x1c/+0x20.
 Struct_14152ac80* Struct_14152ac80::Construct() {
     SKD_FN(14152ac80);
     BSTArrayHeapAllocator_ctor(this);

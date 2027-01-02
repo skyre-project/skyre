@@ -1,5 +1,7 @@
 // name: GHashSetBase<GHashNode<GASString,GASFunctionRef>>::Add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts a counted function reference into its chained place)
 // locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GASStringNode.h"
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140d1b860_base_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,39 +13,12 @@ static_assert(sizeof(Struct_140d1b860_base_el) == 0x28, "Struct_140d1b860_base_e
 }
 
 namespace {
-// Struct_140d1b860_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1b860_base {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1b860_base) == 0x10, "Struct_140d1b860_base layout");
-}
-
-namespace {
 // Struct_140d1b860_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1b860_v13 {
     unsigned char _pad_0[0x10];
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1b860_v13) == 0x14, "Struct_140d1b860_v13 layout");
-}
-
-namespace {
-// Struct_140d1b860_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1b860_v21 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1b860_v21) == 0x14, "Struct_140d1b860_v21 layout");
-}
-
-namespace {
-// Struct_140d1b860_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1b860_v26 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1b860_v26) == 0x14, "Struct_140d1b860_v26 layout");
 }
 
 namespace {
@@ -71,15 +46,6 @@ struct Struct_140d1b860_v22 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1b860_v22) == 0x14, "Struct_140d1b860_v22 layout");
-}
-
-namespace {
-// Struct_140d1b860_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1b860_v27 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1b860_v27) == 0x14, "Struct_140d1b860_v27 layout");
 }
 
 namespace {
@@ -124,14 +90,6 @@ struct Struct_140d1b860_v14 {
 static_assert(sizeof(Struct_140d1b860_v14) == 0x18, "Struct_140d1b860_v14 layout");
 }
 
-namespace {
-// Struct_140d1b860_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d1b860_v4 {
-    long long entryCount;                    // 00  src: GUESS (medium)
-    long long sizeMask;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1b860_v4) == 0x10, "Struct_140d1b860_v4 layout");
-}
 struct Obj;
 extern "C" void GHash_GASString_GASFunctionRef_SetRawCapacity(long long* t, long long key, long long n);  // 140d2f520
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -141,11 +99,11 @@ extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d1b860(long long* self, long long heapOwner /* src: GUESS (medium) */, Struct_140d1b860_a3* pmemAddr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
-    Struct_140d1b860_v4* tableData = (Struct_140d1b860_v4*)*self;
+    GHashSetBase__TableType* tableData = (GHashSetBase__TableType*)*self;
     long long newCap;
     if (tableData) {
-        long long unk08 = tableData->sizeMask;
-        if (5ULL * (unsigned long long)tableData->entryCount <= (unsigned long long)(4 * unk08 + 4))
+        long long unk08 = tableData->SizeMask;
+        if (5ULL * (unsigned long long)tableData->EntryCount <= (unsigned long long)(4 * unk08 + 4))
             goto LABEL_6;
         newCap = 2 * unk08 + 2;
     } else {
@@ -155,7 +113,7 @@ extern "C" void sub_140d1b860(long long* self, long long heapOwner /* src: GUESS
 LABEL_6: {
     unsigned long long slotIndex = (unsigned long long)(((long long*)*self)[1]) & key;
     ++((long long*)*self)[0];
-    Struct_140d1b860_base* base = (Struct_140d1b860_base*)*self;
+    GHashSetBase__TableType* base = (GHashSetBase__TableType*)*self;
     Struct_140d1b860_v12* unk00 = (Struct_140d1b860_v12*)((Struct_140d1b860_base_el*)base)[slotIndex].entry;
     if (unk00->nextInChain == -2LL) {
         unk00->nextInChain = -1LL;
@@ -173,7 +131,7 @@ LABEL_6: {
         if (localFrame)
             GASFunctionRefBase_SetLocalFrame((char*)&unk00->sharedRef, (char*)localFrame, unk08->isWeakFrame & 1);
     } else {
-        long long unk08 = base->sizeMask;
+        long long unk08 = base->SizeMask;
         unsigned long long unk10 = slotIndex;
         Struct_140d1b860_v19* freeEntry;
         do {
@@ -183,8 +141,8 @@ LABEL_6: {
         unsigned long long naturalIndex = (unsigned long long)unk00->keyNode->unk14 & (unsigned long long)unk08;
         if (naturalIndex == slotIndex) {
             GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(&freeEntry->nextInChain, &unk00->nextInChain);
-            Struct_140d1b860_v21* storedNode = (Struct_140d1b860_v21*)*(long long*)pmemAddr->nameRef;
-            ++storedNode->refCount;
+            GASStringNode* storedNode = (GASStringNode*)*(long long*)pmemAddr->nameRef;
+            ++storedNode->RefCount;
             Struct_140d1b860_v22* unk18 = (Struct_140d1b860_v22*)unk00->keyNode;
             if (--unk18->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk18);
@@ -197,10 +155,10 @@ LABEL_6: {
                 chainLink = (long long*)(&((unsigned long long*)base)[(5 * (*chainLink) + 2)]);
             GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(&freeEntry->nextInChain, &unk00->nextInChain);
             *chainLink = unk10;
-            Struct_140d1b860_v26* saved = (Struct_140d1b860_v26*)*(long long*)pmemAddr->nameRef;
-            ++saved->refCount;
-            Struct_140d1b860_v27* unk18 = (Struct_140d1b860_v27*)unk00->keyNode;
-            if (--unk18->refCount == 0)
+            GASStringNode* saved = (GASStringNode*)*(long long*)pmemAddr->nameRef;
+            ++saved->RefCount;
+            GASStringNode* unk18 = (GASStringNode*)unk00->keyNode;
+            if (--unk18->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk18);
             *(long long*)&unk00->keyNode = (long long)saved;
             GASFunctionRefBase_Assign(&unk00->sharedRef, (long long*)pmemAddr->functionRef);

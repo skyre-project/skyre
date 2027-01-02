@@ -10,7 +10,7 @@ extern "C" char DAT_1417e9cf8[];
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017dd70  name: ExtraTresPassPackage::~ExtraTresPassPackage  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraTresPassPackage())
-// sub_14017dd70: calls sub_140181a90; if (a2 & 1) calls sub_1415a743c(a1, 0x18); returns a1.
+// sub_14017dd70: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraTresPassPackage* ExtraTresPassPackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017dd70);
     this->Destruct();  // base destructor body (ExtraTresPassPackage::~ExtraTresPassPackage per known names)
@@ -20,7 +20,6 @@ ExtraTresPassPackage* ExtraTresPassPackage::DeletingDtor(unsigned int flags /* s
 }
 
 // sub_140181a90  name: ExtraTresPassPackage::~ExtraTresPassPackage  // src: LE_MAP (??1ExtraTresPassPackage@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 10.4)
-// ExtraTresPassPackage dtor: reset vptr, release member at +0x10, set BSExtraData vptr.
 void** ExtraTresPassPackage::Destruct() {
     SKD_FN(140181a90);
     *((void**)this) = ExtraTresPassPackage_vftable;

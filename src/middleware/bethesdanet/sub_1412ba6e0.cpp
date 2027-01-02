@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Telemetry menu-nav event: builds a callback, dispatches it via sub_14132a7c0, then sends the event.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -9,15 +10,6 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412ba6e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ba6e0_a2 {
-    unsigned char _pad_0[0x38];
-    long long callable;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ba6e0_a2) == 0x40, "Struct_1412ba6e0_a2 layout");
-}
 
 extern "C" void* DAT_1431e0138;
 extern "C" char DAT_141addef8[];
@@ -69,7 +61,7 @@ struct Ret13 {
 };
 }
 
-extern "C" long long sub_1412ba6e0(long long* menu /* src: GUESS (low) */, Struct_1412ba6e0_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412ba6e0(long long* menu /* src: GUESS (low) */, std__function* object /* src: GUESS (low) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)g_pBSPlatform_BSBethesdaPlatform)) {
         Frame f;
@@ -115,10 +107,10 @@ extern "C" long long sub_1412ba6e0(long long* menu /* src: GUESS (low) */, Struc
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::Telemetry::SendMenuNavEvent", 0, 0);
         }
     }
-    long long unk38 = object->callable;
+    long long unk38 = (long long)object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))((void*)unk38, unk38 != (long long)object);
-        object->callable = 0;
+        object->impl = 0;
     }
     return result;
 }

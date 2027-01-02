@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e82c0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,15 +32,6 @@ struct Struct_1412e82c0_a3 {
     char* collectionId;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e82c0_a3) == 0x28, "Struct_1412e82c0_a3 layout");
-}
-
-namespace {
-// Struct_1412e82c0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e82c0_mgr {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e82c0_mgr) == 0x1A78, "Struct_1412e82c0_mgr layout");
 }
 
 namespace {
@@ -151,8 +143,8 @@ extern "C" char* sub_1412e82c0(char* self /* src: GUESS (medium) */, unsigned lo
                 SP requestRef(registryGuard.o);
                 char* obj = bnet_Mods_UpdateCollectionPreferenceRequest_ctor(mem, &requestRef, (char*)info, &h19);
                 Holder h23(obj, (void (*)(char*))bnet_DeleteObject_d7b00);
-                Struct_1412e82c0_mgr* mgr = (Struct_1412e82c0_mgr*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(mgr->network, self, &h23);
+                bnet__GlobalContext* mgr = (bnet__GlobalContext*)bnet_GetGlobalContext();
+                bnet_Network_StartRequest((char *)mgr->network, self, &h23);
                 if (h23.deleter) {
                     h23.deleter(h23.ptr);
                 }

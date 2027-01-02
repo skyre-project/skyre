@@ -2,6 +2,8 @@
 // Layout: types/TrianglePathWaterAndLedgeSplitter.h
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "types/ExtraStartingPosition.h"
+#include "types/NiPoint3.h"
 #include "types/Struct_1411c0ef0.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
@@ -11,15 +13,6 @@
 #include <new>
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-
-namespace {
-// Struct_1411c0ef0_req: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411c0ef0_req {
-    unsigned char _pad_0[0x10];
-    unsigned char startPosition[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411c0ef0_req) == 0x18, "Struct_1411c0ef0_req layout");
-}
 
 namespace {
 // Struct_1411c0ef0_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -43,16 +36,6 @@ struct Struct_1411c0ef0_arr2 {
     unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c0ef0_arr2) == 0x20, "Struct_1411c0ef0_arr2 layout");
-}
-
-namespace {
-// Struct_1411c0ef0_reqPos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411c0ef0_reqPos {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411c0ef0_reqPos) == 0xC, "Struct_1411c0ef0_reqPos layout");
 }
 
 // Opaque_1411c0ef0_a3: an object the code only passes on; src: SHAPE (class not known)
@@ -158,7 +141,6 @@ struct Vec3 {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1411c0890  name: TrianglePathWaterAndLedgeSplitter::~TrianglePathWaterAndLedgeSplitter  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 325, here 377)
-// TrianglePathWaterAndLedgeSplitter dtor: release arrays, reset vptrs to ITrianglePathSplitter.
 void** TrianglePathWaterAndLedgeSplitter::Destruct() {
     SKD_FN(1411c0890);
     *(void**)this = TrianglePathWaterAndLedgeSplitter_vftable;
@@ -207,7 +189,7 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
 
     void* objB = nullptr;  // src: GUESS (medium)
     if (entry && ((entry->triangleFlags >> 9) & 1) != 0) {
-        Struct_1411c0ef0_reqPos* reqPos = (Struct_1411c0ef0_reqPos*)((Struct_1411c0ef0_req*)req)->startPosition;  // src: GUESS (low)
+        NiPoint3* reqPos = (NiPoint3*)&((ExtraStartingPosition*)req)->startPosition;  // src: GUESS (low)
         float dx = req->unk38 - reqPos->x;  // src: GUESS (low)
         float dy = req->unk3C - reqPos->y;  // src: GUESS (low)
         float dz = req->unk40 - reqPos->z;  // src: GUESS (low)
@@ -249,7 +231,7 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
 }
 
 // sub_1411c5560  name: TrianglePathWaterAndLedgeSplitter::`scalar deleting destructor'  // src: FO4_PDB (TrianglePathWaterAndLedgeSplitter::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor wrapper: runs sub_1411c0890(this), frees with size 0x68 if (flags & 1), returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TrianglePathWaterAndLedgeSplitter* TrianglePathWaterAndLedgeSplitter::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1411c5560);
     this->Destruct();

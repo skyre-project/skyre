@@ -12,16 +12,6 @@ struct Struct_140833180_DAT_1420b98d0_el {
 }
 // Initializes self fields and, for each 0x30-byte record in DAT_1420b98d0, calls sub_14084a720 (1 or 5 times).
 namespace {
-// Struct_140833180_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140833180_self_2 {
-    unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140833180_self_2) == 0x18, "Struct_140833180_self_2 layout");
-}
-namespace {
-}
-namespace {
 // Struct_140833180_recordPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140833180_recordPtr {
     unsigned int unk00;                 // 00
@@ -50,7 +40,7 @@ char* CombatMagicEffectDataManager::Construct_140833180() {
     unsigned long long key;  // src: GUESS (medium)
     char scratch;  // src: GUESS (low)
     CombatMagicEffectDataManager_pInstance = self;
-    *(unsigned long long*)((Struct_140833180_self_2*)self)->unk14 = 0;
+    *(unsigned long long*)&self->effectDataMap.capacity = 0;
     self->effectDataMap.good = 0;
     self->effectDataMap.sentinel = g_CombatMagicEffectDataManager_ctor_data_2;
     self->effectDataMap.entries = 0;

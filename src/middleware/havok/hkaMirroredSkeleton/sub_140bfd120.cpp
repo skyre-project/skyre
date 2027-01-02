@@ -1,5 +1,6 @@
 // name: hkaMirroredSkeleton::inplaceSwap  // src: HAVOK_SDK (declared in hkaMirroredSkeleton.h; swaps the transforms of paired bones)
 // Swaps 48-byte elements in an array according to a 16-bit index array.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 #include <stdint.h>
 

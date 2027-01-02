@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -26,7 +27,6 @@ struct Struct_140799760_resolver {
 static_assert(sizeof(Struct_140799760_resolver) == 0x8, "Struct_140799760_resolver layout");
 }
 
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool MovementControllerAI_GetMovementAgent(void* self, void* target, void* out);  // 1412155c0
 extern "C" unsigned char MovementAgent_GetTypeFromSaveType(char key, void* outValue);  // 1412201b0
@@ -73,11 +73,6 @@ struct FixedStr {
     }
 };
 
-struct ScatterEntry {
-    char* key;
-    void* value;
-    ScatterEntry* next;
-};
 
 }  // namespace
 
@@ -104,25 +99,7 @@ extern "C" void sub_140799760(Struct_140799760_resolver* resolver /* src: GUESS 
             SmartPtr ref;  // src: GUESS (medium) resolved ref-counted object
             if (!MovementControllerAI_GetMovementAgent(resolver->controller, &key, &ref.p)) {
                 RefObj* resolved = nullptr;  // src: GUESS (low) object created on lookup miss
-                creator_managers::MovementAgents* movementAgents = creator_managers::MovementAgents::GetSingleton();
-                unsigned int keyHash = 0;  // src: GUESS (medium) hash of key.data
-                BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)key.data);
-                if (((unsigned long long)movementAgents->creators.entries)) {
-                    ScatterEntry* bucket = (ScatterEntry*)(((unsigned long long)movementAgents->creators.entries) + 0x18ULL * (keyHash & (movementAgents->creators.capacity - 1)));  // src: GUESS (medium) hash bucket
-                    if (bucket->next != nullptr) {
-                        void* tableEnd = ((void*)movementAgents->creators.sentinel);  // src: GUESS (low) chain terminator
-                        while (bucket->key != key.data) {
-                            bucket = bucket->next;
-                            if (bucket == tableEnd) {
-                                goto done_lookup;
-                            }
-                        }
-                        if (bucket->value) {
-                            resolved = (*(RefObj * (**)(void*))(*(char**)bucket->value + 0x8))(bucket->value);
-                        }
-                    }
-                }
-            done_lookup:
+                resolved = creator_managers::Make<creator_managers::MovementAgents, RefObj>(*(const hash_map::StringKey*)&key.data);
                 ref.reset(resolved);
             }
 

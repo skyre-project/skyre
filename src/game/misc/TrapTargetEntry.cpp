@@ -1,6 +1,7 @@
 // TrapTargetEntry: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TrapTargetEntry.h
 #include "types/TESObjectREFR.h"
+#include "types/hkpCollidable.h"
 #include "ref_release.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
@@ -65,30 +66,6 @@ struct Struct_140405eb0_otherBase {
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_140405eb0_otherBase) == 0x168, "Struct_140405eb0_otherBase layout");
-}
-
-namespace {
-// Struct_140405eb0_otherRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140405eb0_otherRef {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (low) (field of hkpCollidable)
-    unsigned char _pad_21[0x7];
-    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
-    unsigned char _pad_29[0x7];
-};
-static_assert(sizeof(Struct_140405eb0_otherRef) == 0x30, "Struct_140405eb0_otherRef layout");
-}
-
-namespace {
-// Struct_1404060e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404060e0_owner {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (low) (field of hkpCollidable)
-    unsigned char _pad_21[0x7];
-    char broadPhaseType;  // 28  src: GUESS (medium)
-    unsigned char _pad_29[0x7];
-};
-static_assert(sizeof(Struct_1404060e0_owner) == 0x30, "Struct_1404060e0_owner layout");
 }
 
 extern "C" char DAT_141863eb8[];
@@ -191,9 +168,9 @@ char TrapTargetEntry::Run(char* other /* src: GUESS (low) */, char* outFailed /*
     unsigned handle = this->targetHandle;  // src: GUESS (medium)
     char result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&handleObj);  // src: GUESS (low)
     if (handleObj) {
-        Struct_140405eb0_otherRef* otherRef = (Struct_140405eb0_otherRef*)((Struct_140405eb0_other*)other)->collidable;  // src: GUESS (low)
+        hkpCollidable* otherRef = (hkpCollidable*)((Struct_140405eb0_other*)other)->collidable;  // src: GUESS (low)
         Struct_140405eb0_otherBase* otherBase;  // src: GUESS (low)
-        if (otherRef->broadPhaseType == 1)
+        if (otherRef->broadPhaseHandle.type == 1)
             otherBase = (Struct_140405eb0_otherBase*)((char*)otherRef + otherRef->ownerOffset);
         else
             otherBase = 0;
@@ -256,8 +233,8 @@ void TrapTargetEntry::DataSetupFinished(char* apZone /* name src: FO4_PDB */, ch
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleA, &refA.p);
 
     if (refA.p) {
-        Struct_1404060e0_owner* owner /* src: GUESS (medium) */ = (Struct_1404060e0_owner*)((Struct_140405eb0_other*)apZone)->collidable;
-        Struct_140405eb0_otherBase* ownerChild /* src: GUESS (low) */ = (Struct_140405eb0_otherBase*)((owner->broadPhaseType == 1) ? ((char*)owner + (intptr_t)(owner->ownerOffset)) : nullptr);
+        hkpCollidable* owner /* src: GUESS (medium) */ = (hkpCollidable*)((Struct_140405eb0_other*)apZone)->collidable;
+        Struct_140405eb0_otherBase* ownerChild /* src: GUESS (low) */ = (Struct_140405eb0_otherBase*)((owner->broadPhaseHandle.type == 1) ? ((char*)owner + (intptr_t)(owner->ownerOffset)) : nullptr);
 
         __m128 vec1;  // src: GUESS (low) (out vector from sub_1404062b0)
         __m128 vec2;  // src: GUESS (low) (out vector from sub_1404062b0)

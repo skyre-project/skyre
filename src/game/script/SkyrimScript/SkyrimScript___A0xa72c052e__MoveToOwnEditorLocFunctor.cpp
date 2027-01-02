@@ -39,16 +39,6 @@ struct Struct_140a42500_newRef {
 static_assert(sizeof(Struct_140a42500_newRef) == 0xC, "Struct_140a42500_newRef layout");
 }
 
-namespace {
-// Struct_140a42500_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a42500_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a42500_oldRef) == 0x10, "Struct_140a42500_oldRef layout");
-}
-
 // Opaque_140a423e0_noneVariant: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a423e0_noneVariant;
 namespace {
@@ -103,14 +93,14 @@ bool SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::Save(void* other /* 
 unsigned int SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::ValidateAndRebind(void* other /* src: GUESS (low) */) {
     SKD_FN(140a42500);
     bool passed = ((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)other) && SkyrimScript_LoadObjectReferenceHandle(other, &this->refHandle[0]);  // src: GUESS (medium)
-    Struct_140a42500_oldRef* oldRef = (Struct_140a42500_oldRef*)this->vm;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldRef = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newRef = GameVM_pInstance->impl;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);
         this->vm = newRef;
         // release the previous ref; free it when the count drops to zero
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     return (unsigned int)(bool)(passed);

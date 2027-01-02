@@ -1,25 +1,6 @@
 // name: GFxMovieRoot::ActionEntry::~ActionEntry  // src: GUESS (confidence: high) (releases parameters, function reference, buffer and character; runs right after ActionEntry::Execute)
 // sub_140d5aad0: releases refcounted members at +0x30/+0x38, clears them, runs cleanup on +0x18/+0x10.
-
-namespace {
-// Struct_140d5aad0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5aad0_o {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d5aad0_o) == 0x18, "Struct_140d5aad0_o layout");
-}
-
-namespace {
-// Struct_140d5aad0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5aad0_p {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d5aad0_p) == 0x18, "Struct_140d5aad0_p layout");
-}
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140d5aad0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -46,11 +27,11 @@ extern "C" char sub_140d5aad0(Struct_140d5aad0_a1* self /* src: GUESS (medium) *
     GArray_GASValue_2_GArrayDefaultPolicy_dtor(&self->FunctionParams);
     v = self->functionFlags;
     if ((v & 2) == 0) {
-        Struct_140d5aad0_o* o = (Struct_140d5aad0_o*)self->function;
+        GRefCountBaseGC_323* o = (GRefCountBaseGC_323*)self->function;
         if (o) {
-            int rc = o->refCount;
+            int rc = o->RefCount;
             if ((rc & 0x3ffffff) != 0) {
-                o->refCount = rc - 1;
+                o->RefCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)o);
                 v = self->functionFlags;
             }
@@ -58,11 +39,11 @@ extern "C" char sub_140d5aad0(Struct_140d5aad0_a1* self /* src: GUESS (medium) *
     }
     self->function = 0;
     if ((self->functionFlags & 1) == 0) {
-        Struct_140d5aad0_p* p = (Struct_140d5aad0_p*)self->localFrame;
+        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)self->localFrame;
         if (p) {
-            int rc = p->refCount;
+            int rc = p->RefCount;
             if ((rc & 0x3ffffff) != 0) {
-                p->refCount = rc - 1;
+                p->RefCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
             }
         }

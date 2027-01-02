@@ -1,6 +1,7 @@
 // name: NiAVObject::AccumulateCollisionStats  // src: GUESS (confidence: low) (recurses over child array at +0x118, reads collision object via sub_1401900a0, accumulates two count)
 // Recursive tree visitor: accumulates into *outA / *outB via type-dispatched vcalls, recurses over children at +0x118.
 #include "types/bhkNiCollisionObject.h"
+#include "types/NiNode.h"
 #include "types/bhkRefObject.h"
 
 namespace {
@@ -28,18 +29,6 @@ struct Struct_1404050e0_unk20 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404050e0_unk20) == 0x10, "Struct_1404050e0_unk20 layout");
-}
-
-namespace {
-// Struct_1404050e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404050e0_self {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1404050e0_self) == 0x128, "Struct_1404050e0_self layout");
 }
 
 namespace {
@@ -84,7 +73,7 @@ struct Node1402fa190;
 extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* self);  // 1401900a0
 extern "C" bhkRigidBody* bhkCollisionObject_func(void* self);
 
-extern "C" void sub_1404050e0(Struct_1404050e0_self* self /* src: GUESS (high) */, int* outA /* src: GUESS (low) */, int* outB /* src: GUESS (low) */) {
+extern "C" void sub_1404050e0(NiNode* self /* src: GUESS (high) */, int* outA /* src: GUESS (low) */, int* outB /* src: GUESS (low) */) {
     if (!self)
         return;
     bhkNiCollisionObject* collisionObj = bhkCollisionObject_GetbhkCollisionObject(self);  // src: GUESS (medium)
@@ -121,9 +110,9 @@ extern "C" void sub_1404050e0(Struct_1404050e0_self* self /* src: GUESS (high) *
         }
     }
     // recurse into children only when the virtual check passes and the child count is nonzero
-    if ((*(int (**)(void*))(*(char**)self + 0x18))(self) && self->childCount) {
+    if ((*(int (**)(void*))(*(char**)self + 0x18))(self) && self->children.freeIdx) {
         do
-            sub_1404050e0((Struct_1404050e0_self*)(((char**)(self->children))[childIndex++]), outA, outB);
-        while (childIndex < self->childCount);
+            sub_1404050e0((NiNode*)(((char**)(self->children.data))[childIndex++]), outA, outB);
+        while (childIndex < self->children.freeIdx);
     }
 }

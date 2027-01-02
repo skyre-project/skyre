@@ -25,15 +25,6 @@ struct Struct_14086ca50_out {
 static_assert(sizeof(Struct_14086ca50_out) == 0x24, "Struct_14086ca50_out layout");
 }
 
-namespace {
-// Struct_14086ca50_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14086ca50_data_el {
-    unsigned char edgeType[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_14086ca50_data_el) == 0xC, "Struct_14086ca50_data_el layout");
-}
-
 // Opaque_14086ca50_u1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086ca50_u1;
 
@@ -129,7 +120,7 @@ extern "C" char sub_14086ca50(Struct_14086ca50_ctx* ctx, Opaque_14086ca50_u1* u1
                     if (((F_(unsigned, mesh->triangles.data, 0xc + (unsigned long long)cur.tri * 0x10) >> (cur.edge & 0x1f)) & 1) != 0) {
                         unsigned short idx = F_(unsigned short, mesh->triangles.data,  // src: GUESS (medium) record index
                                                 6 + ((long long)(int)cur.edge + (unsigned long long)cur.tri * 8) * 2);
-                        if ((unsigned)idx < mesh->extraEdgeInfo.size) edgeRec = (int*)((Struct_14086ca50_data_el*)mesh->extraEdgeInfo.data)[(unsigned long long)idx].edgeType;
+                        if ((unsigned)idx < mesh->extraEdgeInfo.size) edgeRec = (int*)&((clib::BSNavmeshEdgeExtraInfo*)mesh->extraEdgeInfo.data)[(unsigned long long)idx].type;
                     }
                 }
                 Loc nxt;  // src: GUESS (medium) neighbour location

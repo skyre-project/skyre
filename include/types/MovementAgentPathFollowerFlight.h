@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/MovementAgent.h"
 
+struct BSPathingRequest;
 struct IMovementControllerRegisterInterface;
 struct MovementControllerAI;
 struct MovementAgentPathFollowerFlight;
@@ -62,7 +63,7 @@ struct MovementAgentPathFollowerFlight : public MovementAgent {
     void* __vftable_IMovementQueryFlight_;    // 30
     uint32_t followState;                     // 38  std::uint32_t  // src: GUESS (confidence: medium) (one means pathing, two means the path end is reached)
     float stateCurveDistanceTraveled;         // 3C  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerFlight::State.fCurveDistanceTraveled (same place in LoadGame and SaveGame, after the path solution)
-    void* request;                            // 40  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerFlight::spRequest (read with DoReadPathingRequest in LoadGame in both games)
+    BSPathingRequest* request;                // 40  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerFlight::spRequest (read with DoReadPathingRequest in LoadGame in both games)  // type src: FO4_PDB
     void* path;                               // 48  // src: FO4_PDB (confidence: medium) MovementAgentPathFollowerFlight::spPath (old: unk48)
     float approximateSolutionDistance;        // 50  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerFlight::fApproximateSolutionDistance (same place in the LoadGame order, before the pathing request)
     float solutionDistanceTraveled;           // 54  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerFlight::fSolutionDistanceTraveled (same place in the LoadGame order, before the pathing request)

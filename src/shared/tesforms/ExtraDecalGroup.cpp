@@ -66,7 +66,7 @@ struct ExtraDecalGroup_14018c0c0 : BaseExtra {
 }
 
 // sub_14017c710  name: ExtraDecalGroup::~ExtraDecalGroup  // src: COMMONLIB (vtable slot 0x0: ~ExtraDecalGroup() override)
-// sub_14017c710: calls sub_14018c0c0(a1); if (a2 & 1) sub_1415a743c(a1, 0x18); returns a1.
+// sub_14017c710: Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraDecalGroup::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c710);
     ExtraDecalGroup* self /* src: GUESS (high) */ = this;
@@ -118,7 +118,6 @@ struct ExtraDecalGroup14018c0c0 : ExtraDataBase14018c0c0 {
 }
 
 // sub_14018c0c0  name: ExtraDecalGroup::~ExtraDecalGroup  // src: GUESS (confidence: high) (body explicitly calls ~ExtraDecalGroup on self; vtable reset and group delete match destructor)
-// sub_14018c0c0: ExtraDecalGroup destructor
 // body: MUDCRAB (skyrim_shared/extradata/ExtraDecalGroup_18c0c0.cpp)
 void ExtraDecalGroup::Destruct() noexcept {
     SKD_FN(14018c0c0);

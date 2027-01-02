@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_14
         *unk18 = 0;
     }
     BShkbHkxDB__ProjectDBData* projectDBData = self->projectDBData;
-    int auiNewAllocSize = (int)projectDBData->variableIndexMapCapacity - (((Struct_140bcfa30_v10*)projectDBData)->freeCount);
+    int auiNewAllocSize = (int)projectDBData->variableIndexMap.capacity - (((Struct_140bcfa30_v10*)projectDBData)->freeCount);
     unsigned long long result;
     {
         Scrap fn(((char*)object));
@@ -86,10 +86,10 @@ extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_14
     projectDBData = self->projectDBData;
     Struct_140bcfa30_v11* cursor = 0;
     unsigned long long channelsEnd = 0;
-    unsigned long long unk98 = projectDBData->unk98;
+    unsigned long long unk98 = (unsigned long long)projectDBData->variableIndexMap.entries;
     if (unk98) {
         char stopped = 0;
-        channelsEnd = unk98 + 0x18ull * projectDBData->variableIndexMapCapacity;
+        channelsEnd = unk98 + 0x18ull * projectDBData->variableIndexMap.capacity;
         cursor = (Struct_140bcfa30_v11*)unk98;
         do {
             if ((unsigned long long)cursor >= channelsEnd)
@@ -99,7 +99,7 @@ extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_14
             else
                 ++cursor;
         } while (!stopped);
-        result = projectDBData->variableIndexMapCapacity;
+        result = projectDBData->variableIndexMap.capacity;
         visitEnd = unk98 + 0x18 * result;
     }
     while ((unsigned long long)cursor != visitEnd) {

@@ -1,6 +1,7 @@
 // name: CreationClubMenu::PopulateItemDetails  // src: GUESS (confidence: medium) (builds description plus "IncludedCreations"/price list, then passes text and tags to a UI setter on )
 // sub_1415ca830: formats Creation Club item description and included creations list
 #include "types/Struct_1415c5d40.h"
+#include "types/MarketplaceContentEntry.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -35,20 +36,6 @@ struct Struct_1415ca830_unk68 {
     unsigned char hideLegal;  // D5  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ca830_unk68) == 0xD6, "Struct_1415ca830_unk68 layout");
-}
-
-namespace {
-// Struct_1415ca830_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415ca830_item {
-    unsigned char _pad_0[0x20];
-    unsigned char description[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned long long descriptionCapacity;           // 38  src: GUESS (medium)
-    unsigned char _pad_40[0xA8];
-    unsigned char isBundle;  // E8  src: GUESS (medium)
-    unsigned char _pad_E9[0x3F];
-    unsigned char tags[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415ca830_item) == 0x130, "Struct_1415ca830_item layout");
 }
 
 // Opaque_1415ca830_p: an object the code only passes on; src: SHAPE (class not known)
@@ -113,9 +100,9 @@ struct EHGuard {
 
 extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
     EHGuard eh;
-    Struct_1415ca830_item* item = (Struct_1415ca830_item*)self->item;  // src: GUESS (medium) item record at +0x68
+    MarketplaceContentEntry* item = (MarketplaceContentEntry*)self->item;  // src: GUESS (medium) item record at +0x68
     const char* desc = (char*)&item->description;
-    if (item->descriptionCapacity >= 0x10) {
+    if (item->description.capacity >= 0x10) {
         desc = *(const char**)desc;
     }
 
@@ -130,8 +117,8 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
 
     std_string_assign_0d1b0((long long*)&srcStr, desc, n);
 
-    item = (Struct_1415ca830_item*)self->item;
-    if (item->isBundle != 0) {
+    item = (MarketplaceContentEntry*)self->item;
+    if (item->unkE8 != 0) {
         std_string_append_14530((u64*)&srcStr, "\n\n", 2);
         const char* inc = (const char*)StringInternMap_GetOrInsert("IncludedCreations");
         size_t len = -1;
@@ -258,7 +245,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
             arr.size = 0;
         }
         BSTArrayBase_dtor_e0ca0(&arr.size);
-        item = (Struct_1415ca830_item*)self->item;
+        item = (MarketplaceContentEntry*)self->item;
     }
 
     Vec32 tagsBuf;

@@ -1,5 +1,6 @@
 // name: CombatNavmeshSearchT::TestSweptClearance  // src: GUESS (confidence: medium) (sweeps center and side rays by actor radius, clamps end point to navmesh, returns clearance bool)
 // sub_140869a20: navmesh pathing ray/cylinder clearance check and target position adjustment
+#include <math.h>
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -133,7 +134,7 @@ __forceinline void PathPoint::destroy(PathPoint* self) {
 }
 
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 __forceinline float fast_min(float a, float b) {

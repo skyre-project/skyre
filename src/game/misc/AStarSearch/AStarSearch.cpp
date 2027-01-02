@@ -9,9 +9,8 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-}
 
 namespace {
 // Struct_1404e8ee0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,14 +21,6 @@ struct Struct_1404e8ee0_this {
 static_assert(sizeof(Struct_1404e8ee0_this) == 0x159, "Struct_1404e8ee0_this layout");
 }
 
-namespace {
-// Struct_1411c9180_self_2: the part of an object this function uses; src: SHAPE (a view, used as AStarSearch by the code it comes from or goes to, field names from there)
-struct Struct_1411c9180_self_2 {
-    unsigned char _pad_0[0x4C];
-    unsigned char nodeMapCapacity[0x4];           // 4C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411c9180_self_2) == 0x50, "Struct_1411c9180_self_2 layout");
-}
 
 namespace {
 // Struct_1411c9180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -63,11 +54,10 @@ extern "C" char DAT_1418ddd00[];
 extern "C" char DAT_1420b32bc[];
 extern "C" void* crt_memset(void* dest, int Val, size_t Size);  // 1415a97f8
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
-extern "C" void ReleaseSlotArray_e5b10(void* p);  // 1404e5b10
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec) throw(...);  // 140ce2900
+extern "C" void ReleaseSlotArray_e5b10(void* p) throw(...);  // 1404e5b10
 extern "C" long long BSScrapHeap_Clear(void* self);  // 1404e59e0
-#define EHCALL(x) try { x; } catch (...) { throw; }
 extern "C" char DAT_1418de218[];
 extern "C" char DAT_1420b32c0[];
 extern "C" void BSTArray_ClearAndFree_e93e0(void* p);  // 1404e93e0
@@ -128,7 +118,7 @@ struct FullObj : BasePart {
 };
 }
 extern "C" char DAT_141acaac8[];
-extern "C" void ClearEntryTable(void* p);  // 14123de70
+extern "C" void ClearEntryTable(void* p) throw(...);  // 14123de70
 extern "C" long long sub_14123dd40(void* p);
 
 // sub_1404e5840  name: AStarSearch::AStarSearch  // src: GUESS (confidence: high) (Writes vtable pointer and zeroes members in place, returns self; folder is AStarSearch, so it is the)
@@ -144,10 +134,10 @@ AStarSearch* AStarSearch::Construct_1404e5840() {
     this->nextNodeSlot = 0;
     this->oldestNodeSlot = 0;
     this->allocatedNodeCount = 0;
-    *(uint64_t*)&this->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(char**)&this->nodeMapSentinel = g_TeleportDoorSearch_ctor_data;
-    this->nodeMapEntries = 0;
+    *(uint64_t*)&this->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(char**)&this->nodeMap.sentinel = g_TeleportDoorSearch_ctor_data;
+    this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
     crt_memset(&this->openNodeBuckets, 0, 0xA0);  // src: GUESS (low) (zero-fill of a 0xA0-byte block, likely memset)
     this->bestNodeSoFar = 0;
@@ -159,31 +149,39 @@ AStarSearch* AStarSearch::Construct_1404e5840() {
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// The parts of an AStarSearch that its destructor destroys: the small array of the connected nodes
+// (the items stand in the object itself when the top bit of the capacity is set), the map and the heap.
+struct NodeArraySize {
+    unsigned value;
+    __forceinline ~NodeArraySize() noexcept { BSTArrayBase_dtor_e0ca0(this); }
+};
+template <unsigned kInlineBytes> struct ConnectedNodes {
+    int capacity;
+    union { void* data; char inlineItems[kInlineBytes]; };
+    NodeArraySize size;
+    __forceinline ~ConnectedNodes() noexcept(false) {
+        void* items = inlineItems;
+        if (capacity >= 0)
+            items = data;
+        if (items) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&capacity);
+            size.value = 0;
+        }
+    }
+};
+}
+
 // sub_1404e5920  name: AStarSearch::~AStarSearch  // src: GUESS (confidence: medium) (resets vtable to class, frees owned buffer, then member and base cleanup calls)
-// AStarSearch<ParentSpaceNode,TeleportLink,1> dtor body: reset vtable, release owned buffer, then member/base cleanup.
-long long AStarSearch::Destruct_1404e5920() {
+long long AStarSearch::Destruct_1404e5920() noexcept {
     SKD_FN(1404e5920);
-  EHCALL((*(void**)this) = (void*)AStarSearch_ParentSpaceNode_TeleportLink_1_vftable);
-  char* buffer;  // src: GUESS (low) (heap buffer pointer or inline storage, chosen by flag at +0x130)
-  if (this->connectedNodesCapacity >= 0)
-    buffer = (char*)(*(void**)&this->connectedNodesData);
-  else
-    buffer = (char*)&this->connectedNodesData;
-  char* cleanupTarget;  // src: GUESS (low) (sub-object passed to sub_140ce0ca0)
-  if (buffer) {
-    EHCALL(BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->connectedNodesCapacity));
-    cleanupTarget = (char*)&this->connectedNodesSize;
-    this->connectedNodesSize = 0;
-  } else {
-    cleanupTarget = (char*)&this->connectedNodesSize;
-  }
-  EHCALL(BSTArrayBase_dtor_e0ca0(cleanupTarget));
-  EHCALL(ReleaseSlotArray_e5b10((char*)this->nodeMap));
-  return BSScrapHeap_Clear(&this->nodeHeap);
+    (*(void**)this) = (void*)AStarSearch_ParentSpaceNode_TeleportLink_1_vftable;
+    ((ConnectedNodes<8>*)&this->connectedNodesCapacity)->~ConnectedNodes();
+    ReleaseSlotArray_e5b10((char*)&this->nodeMap);
+    return BSScrapHeap_Clear(&this->nodeHeap);
 }
 
 // sub_1404e8ee0  name: AStarSearch::AStarSearch  // src: GUESS (confidence: high) (Constructor-shaped: sets vtable, zeroes fields, memsets search block at +0x78, returns self)
-// sub_1404e8ee0: cloned from sub_1404eb9c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404e8ee0: AStarSearch<BSFastNavmeshTriLocation,void*,3> constructor (inits fields, memset 0xA0 at +0x78, sub_140ce0970 at +0x150)
 AStarSearch* AStarSearch::Construct_1404e8ee0() {
     SKD_FN(1404e8ee0);
@@ -195,10 +193,10 @@ AStarSearch* AStarSearch::Construct_1404e8ee0() {
     this->nextNodeSlot = 0;
     this->oldestNodeSlot = 0;
     this->allocatedNodeCount = 0;
-    *(unsigned long long*)&this->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-    this->nodeMapEntries = 0;
+    *(unsigned long long*)&this->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_NavMeshSearchClosePoint_ctor_data;
+    this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;
     // zero the 0xA0-byte search state block at +0x78
     crt_memset(&this->openNodeBuckets, 0, 0xA0u);  // src: GUESS (low)
@@ -212,7 +210,6 @@ AStarSearch* AStarSearch::Construct_1404e8ee0() {
 }
 
 // sub_1404e91f0  name: AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::~AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>  // src: FO4_PDB (AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::~AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>, confidence: high; stands at the same place in 4 paired functions; 5 neighbours of the same source file paired; size 1.2; callees same 1, other 0)
-// AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3> teardown (sub_1404e91f0)
 long long AStarSearch::Destruct_1404e91f0() {
     SKD_FN(1404e91f0);
     (*(void**)this) = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_vftable;
@@ -227,12 +224,11 @@ long long AStarSearch::Destruct_1404e91f0() {
         this->connectedNodesCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(&this->connectedNodesCount);
-    BSTArray_ClearAndFree_e93e0(this->nodeMap);
+    BSTArray_ClearAndFree_e93e0(&this->nodeMap);
     return BSSmallBlockAllocator_Reset_e92b0(&this->nodeHeap);
 }
 
 // sub_1404ebaa0  name: AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::~AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>  // src: FO4_PDB (AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::~AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.2; callees same 2, other 0)
-// AStarSearch<BSFastNavmeshTriLocation,void*,3> dtor body: vtable reset, conditional teardown, base dtor tail call.
 void AStarSearch::Destruct_1404ebaa0() {
     SKD_FN(1404ebaa0);
     *(void**)this = AStarSearch_BSFastNavmeshTriLocation_void_Ptr_3_vftable;
@@ -245,12 +241,12 @@ void AStarSearch::Destruct_1404ebaa0() {
         this->connectedNodesCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(&this->connectedNodesCount);
-    EntryArray_Clear((char*)this->nodeMap);
+    EntryArray_Clear((char*)&this->nodeMap);
     BSSmallBlockAllocator_Reset_ebca0(&this->nodeHeap);
 }
 
 // sub_1404ebe90  name: AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::`scalar deleting destructor'  // src: FO4_PDB (AStarSearch<BSFastNavmeshTriLocation,void * __ptr64,3>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1404ebe90: deleting-dtor style wrapper: run dtor sub_1404ebaa0, then sized free (0x160) if flag bit0 set; returns this.
+// sub_1404ebe90: Destroys the object; the caller's flag says whether its memory is freed too.
 AStarSearch* AStarSearch::DeletingDtor_BSFastNavmeshTriLocation_Void(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404ebe90);
     // bit0 of flags requests the sized free after the destructor
@@ -274,10 +270,10 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
     sentinel->unk20 = 0;
     sentinel->unk28 = 0;
     sentinel->unk30 = 0;
-    *(unsigned long long*)((Struct_1411c9180_self_2*)self)->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
-    *(void**)&this->nodeMapEntries = 0;
+    *(unsigned long long*)&this->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_BSNavmeshInfoSearch_ctor_data;
+    *(void**)&this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
     crt_memset(&self->openNodeBuckets, 0, 0xA0u);  // zero-fill 160-byte block (src: GUESS (low))
     *(void**)&this->bestNodeSoFar = 0;
@@ -304,7 +300,7 @@ long long AStarSearch::Destruct_1411c9260() {
         static_cast<BSNavmeshInfoSearch*>(this)->connectionCount = 0;
     }
     BSTArrayBase_dtor_e0ca0(&static_cast<BSNavmeshInfoSearch*>(this)->connectionCount);
-    ClearCountedArray_c9460(this->nodeMap);
+    ClearCountedArray_c9460(&this->nodeMap);
     return sub_1411c9310(&this->nodeHeap);
 }
 
@@ -319,18 +315,10 @@ void* AStarSearch::Construct_14123d990() {
 // sub_14123dab0  name: AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>::~AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>  // src: FO4_PDB (AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>::~AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12>, confidence: medium; stands at the same place in 1 paired function; 4 neighbours of the same source file paired; size 1.2; callees same 2, other 0)
 // sub_14123dab0: AStarSearch<BSPathSmootherPOVNode,BSPathSmootherPOVLink,12> teardown
 // (vtable set, conditional release of the open-list storage, member cleanups, base-class tail call)
-long long AStarSearch::Destruct_14123dab0() {
+long long AStarSearch::Destruct_14123dab0() noexcept {
     SKD_FN(14123dab0);
     (*(void**)this) = AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_vftable;
-    char* storage = (char*)&this->connectedNodesData;  // src: GUESS (low) (open-list storage pointer, inline buffer by default)
-    if (this->connectedNodesCapacity >= 0)
-        storage = (char*)(*(void**)&this->connectedNodesData);
-    int* openCount = (int*)&static_cast<BSPathSmootherPOVSearch*>(this)->connectedNodeCount;  // src: GUESS (low) (counter cleared after storage release)
-    if (storage) {
-        EHCALL(BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->connectedNodesCapacity));
-        *openCount = 0;
-    }
-    EHCALL(BSTArrayBase_dtor_e0ca0(openCount));
-    EHCALL(ClearEntryTable((char*)this->nodeMap));
+    ((ConnectedNodes<0x60>*)&this->connectedNodesCapacity)->~ConnectedNodes();
+    ClearEntryTable((char*)&this->nodeMap);
     return sub_14123dd40(&this->nodeHeap);
 }

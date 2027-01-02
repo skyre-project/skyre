@@ -26,15 +26,6 @@ struct Struct_Arr_data_2 {
 };
 }
 
-namespace {
-// Struct_14148f100_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14148f100_cur {
-    unsigned char _pad_0[0x68];
-    unsigned int count;  // 68  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14148f100_cur) == 0x6C, "Struct_14148f100_cur layout");
-}
-
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableCount(void* v);  // 141492b90
 extern "C" long long* BSScript_Variable_AsArrayReference(void* p);  // 1414909a0
@@ -43,14 +34,6 @@ extern "C" char sub_141490200(void* ctx, void* key);
 extern "C" unsigned char sub_141490080(void* ctx, void* key);
 extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* node, const void* target, void* ctx, int depth);  // 14149c4c0
 extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium) */, unsigned long long* target /* src: GUESS (medium) */, Struct_141490200* ctx /* src: GUESS (low) */, int depth /* src: GUESS (medium) */);
-
-namespace {
-// Struct_14148f100_cur_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_14148f100_cur_a {
-    unsigned char _pad_0[0x30];
-    unsigned long long children[1];  // 30  src: GUESS (medium)
-};
-}
 
 extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium) */, unsigned long long* target /* src: GUESS (medium) */, Struct_141490200* ctx /* src: GUESS (low) */, int depth /* src: GUESS (medium) */) {
     unsigned matches = 0;  // src: GUESS (medium)
@@ -114,8 +97,8 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
                         {
                             unsigned long long* tbl = (unsigned long long*)ctx->head;
                             while (tbl) {
-                                Struct_14148f100_cur* cur = (Struct_14148f100_cur*)tbl;
-                                unk68 = cur->count;
+                                BSScriptPoolEntry* cur = (BSScriptPoolEntry*)tbl;
+                                unk68 = cur->keyCount;
                                 low = 0;
                                 high = unk68;
                                 if (!unk68) {
@@ -136,7 +119,7 @@ extern "C" unsigned sub_14148f100(unsigned long long* set /* src: GUESS (medium)
                                         foundIndex = high;
                                     }
                                 }
-                                tbl = (unsigned long long*)((Struct_14148f100_cur_a*)cur)->children[(unsigned long long)foundIndex];
+                                tbl = (unsigned long long*)((unsigned long long*)&cur->next)[(unsigned long long)foundIndex];
                             }
                         }
                         sub_141490080(ctx, &i);

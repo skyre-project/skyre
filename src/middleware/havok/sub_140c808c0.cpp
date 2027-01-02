@@ -2,6 +2,7 @@
 // sub_140c808c0: pick hkpSymmetricAgent<hkpMoppAgent> alloc path by agent priority compare, construct 0x50-byte agent
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/hkReferencedObject.h"
 
 namespace {
 // Struct_140c808c0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -26,15 +27,6 @@ struct Struct_140c808c0_tv {
     char* heapAllocator;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c808c0_tv) == 0x60, "Struct_140c808c0_tv layout");
-}
-
-namespace {
-// Struct_140c808c0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c808c0_v {
-    unsigned char _pad_0[0x8];
-    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c808c0_v) == 0xA, "Struct_140c808c0_v layout");
 }
 
 namespace {
@@ -68,7 +60,7 @@ extern "C" void* sub_140c808c0(void* bodyA /* src: GUESS (medium) */, void* body
     if (r8->shapeSize >= (int)eax) {
         Struct_140c808c0_tv* tv = (Struct_140c808c0_tv*)TlsGetValue(ecx);
         char* obj = tv->heapAllocator;
-        Struct_140c808c0_v* v = (Struct_140c808c0_v*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x50);
+        hkReferencedObject* v = (hkReferencedObject*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x50);
         v->memSizeAndFlags = 0x50;
         void* r = hkpMoppAgent_ctor(v, contactMgr);
         *(void**)v = hkpSymmetricAgent_hkpMoppAgent_vftable;
@@ -76,7 +68,7 @@ extern "C" void* sub_140c808c0(void* bodyA /* src: GUESS (medium) */, void* body
     } else {
         Struct_140c808c0_tv* tv = (Struct_140c808c0_tv*)TlsGetValue(ecx);
         char* obj = tv->heapAllocator;
-        Struct_140c808c0_v* v = (Struct_140c808c0_v*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x50);
+        hkReferencedObject* v = (hkReferencedObject*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x50);
         v->memSizeAndFlags = 0x50;
         return hkpMoppAgent_ctor(v, contactMgr);
     }

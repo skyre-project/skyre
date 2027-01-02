@@ -7,6 +7,7 @@
 // Returns the agent index. Debug owner tables at self+0x2978 / self+0x2980.
 // FIX (front10): the symmetric call passed record dword 8 (low half of a function pointer) as typeA, and
 // (typeA, typeB, typeA) for the rest -> sub_140b35ed0 indexed the 32x32 table with garbage and faulted.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpCollisionDispatcher.h"
 
 namespace {

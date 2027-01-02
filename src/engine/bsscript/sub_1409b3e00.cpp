@@ -19,12 +19,7 @@ namespace {
 // Struct_1409b3e00_bucketBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3e00_bucketBase {
     unsigned char _pad_0[0x50];
-    unsigned char hashTable[0x4];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int capacity;                 // 54  src: GUESS (medium)
-    unsigned char _pad_58[0x8];
-    void* sentinel;  // 60  src: GUESS (low)
-    unsigned char _pad_68[0x8];
-    void* table;  // 70  src: GUESS (low)
+    clib::BSTScatterTableBody hashTable;// 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b3e00_bucketBase) == 0x78, "Struct_1409b3e00_bucketBase layout");
 }
@@ -157,11 +152,11 @@ extern "C" void sub_1409b3e00(clib::SkyrimScript__FragmentSystem* map /* src: GU
     unsigned int hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    BucketEntry* table = (BucketEntry*)bucketBase->table;
+    BucketEntry* table = (BucketEntry*)bucketBase->hashTable.entries;
     if (table) {
-        unsigned int mask = bucketBase->capacity - 1;
+        unsigned int mask = bucketBase->hashTable.capacity - 1;
         BucketEntry* entry = &table[hash & mask];
-        BucketEntry* sentinel = (BucketEntry*)bucketBase->sentinel;
+        BucketEntry* sentinel = (BucketEntry*)bucketBase->hashTable.sentinel;
         for (bool empty = (entry->next == nullptr); !empty; empty = (entry == sentinel)) {
             if (entry->key == key) {
                 MainItem* found = entry->val;

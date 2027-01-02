@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140df9920: GFx font manager -- add a font handle (*a3) to the created-fonts hash set (*a1: {count, mask,
 // entries {next, home, handle} of 0x18 bytes}), keyed by djb2(font name) ^ (style flags & 3); grows at load 4/5.
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140df9920_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -10,15 +11,6 @@ struct Struct_140df9920_unk18 {
     unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df9920_unk18) == 0x20, "Struct_140df9920_unk18 layout");
-}
-
-namespace {
-// Struct_140df9920_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140df9920_v13 {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140df9920_v13) == 0x10, "Struct_140df9920_v13 layout");
 }
 
 namespace {
@@ -61,15 +53,15 @@ extern "C" unsigned long long sub_140df9920(void** self, void* pmemAddr /* src: 
     unsigned fontFlags = ((Struct_140df9920_unk18*)fontHandle->font->unk18)->fontFlags;
     do { ++len; } while (fontName[len]);
     unsigned long long nameHash = GString_BernsteinHashFunctionCIS(fontName, len, 0x1505);
-    Struct_140df9920_v13* tableData = (Struct_140df9920_v13*)(*self);
+    GHashSetBase__TableType* tableData = (GHashSetBase__TableType*)(*self);
     unsigned long long keyHash = ((unsigned long long)unk10 | (unsigned long long)fontFlags) & 3 ^ nameHash;
     unsigned long long cap;
     if (tableData) {
-        unsigned long long unk08 = tableData->sizeMask;
+        unsigned long long unk08 = tableData->SizeMask;
         // retail +0xa9: lea rdx,[r8*4+4]; lea rcx,[rax+rax*4]; cmp rcx,rdx; jbe +0xcd (skip the resize) -- grow only
         // when 5*count > 4*(mask+1). The test was inverted here: EVERY insert doubled the table (8 entries * 2^n,
         // 0x18 bytes each: 384 MB at the 21st font handle), which exhausted the Scaleform system allocator.
-        if (5 * tableData->entryCount > 4 * unk08 + 4) {
+        if (5 * ((unsigned long long)tableData->EntryCount) > 4 * unk08 + 4) {
             cap = 2 * unk08 + 2;
         } else {
             goto skip;

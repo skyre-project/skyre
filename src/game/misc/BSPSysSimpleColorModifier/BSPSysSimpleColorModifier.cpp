@@ -2,6 +2,8 @@
 // Layout: types/BSPSysSimpleColorModifier.h
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
+#include "types/NiNode.h"
+#include "types/NiMeshPSysData.h"
 #include "types/NiObject.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
@@ -130,21 +132,6 @@ struct BSPSysSimpleColorModifier_14157d270 {
 }
 struct BSShaderProperty;
 namespace {
-// Struct_14157d790_rootNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14157d790_rootNode {
-    unsigned char _pad_0[0x7C];
-    unsigned short active;  // 7C  src: GUESS (low) (field of NiMeshPSysData)
-    unsigned char _pad_7E[0x2A];
-    char* particleMeshes;  // A8  src: GUESS (low) (field of NiMeshPSysData)
-    unsigned char _pad_B0[0x10];
-    void* meshes;  // C0  src: GUESS (low)
-    unsigned char _pad_C8[0x2];
-    unsigned short meshCount;  // CA  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_14157d790_rootNode) == 0xD0, "Struct_14157d790_rootNode layout");
-}
-namespace {
 // Struct_14157d790_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157d790_elem {
     unsigned char _pad_0[0x38];
@@ -154,14 +141,6 @@ struct Struct_14157d790_elem {
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14157d790_elem) == 0x48, "Struct_14157d790_elem layout");
-}
-namespace {
-// Struct_14157d790_sub_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14157d790_sub_obj {
-    unsigned char _pad_0[0x118];
-    void* carr;  // 118  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14157d790_sub_obj) == 0x120, "Struct_14157d790_sub_obj layout");
 }
 namespace {
 // Struct_14157d790_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -347,7 +326,6 @@ void BSPSysSimpleColorModifier::UpdateTargetDataLink(NiParticleSystem* apTarget 
 }
 
 // sub_14157d740  name: BSPSysSimpleColorModifier::BSPSysSimpleColorModifier  // src: FO4_PDB (BSPSysSimpleColorModifier::BSPSysSimpleColorModifier, Diaphora partial match (Local affinity, ratio 0.874), agrees with candidate rank 1)
-// BSPSysSimpleColorModifier ctor: base ctor, vptr store, zero fields at +0x30..+0x58 and byte +0x78, return this.
 BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d740() {
     SKD_FN(14157d740);
     this->Construct_140fa12b0();
@@ -363,7 +341,7 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d740() {
 }
 
 // sub_14157dcd0  name: BSPSysSimpleColorModifier::~BSPSysSimpleColorModifier  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSPSysSimpleColorModifier, by order between named slots)
-// sub_14157dcd0: init self via sub_140fa1360; if (flags&1) release via sub_1415a743c(self,0x80); return self
+// sub_14157dcd0: Destroys the object; the caller's flag says whether its memory is freed too.
 void** BSPSysSimpleColorModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14157dcd0);
     NiPSysModifier_dtor_a1360(reinterpret_cast<void**>(this));
@@ -415,9 +393,9 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
         rtti = rtti->base;
     }
 
-    unsigned int rootChildCount = ((Struct_14157d790_rootNode*)rootNode)->meshCount;  // src: GUESS (medium)
+    unsigned int rootChildCount = ((NiMeshPSysData*)rootNode)->pools.freeIdx;  // src: GUESS (medium)
     for (unsigned int i = 0; i < rootChildCount; ++i) {
-        char** arr1 = (char**)((Struct_14157d790_rootNode*)rootNode)->meshes;
+        char** arr1 = (char**)((NiMeshPSysData*)rootNode)->pools.data;
         uint16_t sub_count = *(uint16_t*)(arr1[i] + 0x12);
         Struct_14157d790_v9* meshPool = (Struct_14157d790_v9*)NiMeshPSysData_GetPool(rootNode, i);
         for (uint16_t j = 0; j < sub_count; ++j) {
@@ -467,10 +445,10 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
     next_idx:;
     }
 
-    uint16_t count3 = ((Struct_14157d790_rootNode*)rootNode)->active;
+    uint16_t count3 = ((NiMeshPSysData*)rootNode)->active;
     for (uint16_t m = 0; m < count3; ++m) {
-        Struct_14157d790_sub_obj* sub_obj = (Struct_14157d790_sub_obj*)((Struct_14157d790_rootNode*)rootNode)->particleMeshes;
-        NodeItem** carr = (NodeItem**)sub_obj->carr;
+        NiNode* sub_obj = ((NiMeshPSysData*)rootNode)->particleMeshes;
+        NodeItem** carr = (NodeItem**)sub_obj->children.data;
         ProcessSubNode(carr[m], &dummy_visitor);
     }
 }

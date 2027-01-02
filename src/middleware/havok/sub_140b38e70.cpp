@@ -1,6 +1,7 @@
 // name: hkpMeshWeldingUtility::calcBitcodeForTriangleEdge  // src: LE_MAP (?calcBitcodeForTriangleEdge@hkpMeshWeldingUtility@@SA?AW4hkResult@@PBVhkpBvTreeShape@@PBVhkpTriangleShape@@IHW4WindingConsistency@1@AAF@Z, matched by unique string "Inconsistant triangle winding between at least t...")
 // sub_140b38e70: hkpMeshWeldingUtility edge welding check and bitcode update
 #include "types/hkError.h"
+#include "types/hkMemoryAllocator.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -12,15 +13,6 @@ struct Struct_140b38e70_a2 {
     unsigned char vertices[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b38e70_a2) == 0x38, "Struct_140b38e70_a2 layout");
-}
-
-namespace {
-// Struct_140b38e70_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b38e70_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b38e70_DAT_1420bce08) == 0x28, "Struct_140b38e70_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -111,7 +103,7 @@ extern "C" int64_t sub_140b38e70(void* a1, Struct_140b38e70_a2* triRef /* src: G
     int32_t cap = hits.m_capacityAndFlags;
     hits.m_size = 0;
     if (cap >= 0) {
-        (*(void(__fastcall**)(void*, uint32_t*, unsigned int))((Struct_140b38e70_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void*, uint32_t*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             hits.m_data,
             (cap & 0x3FFFFFFF) << 2);

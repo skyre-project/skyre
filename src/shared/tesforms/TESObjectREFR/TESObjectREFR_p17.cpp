@@ -22,20 +22,6 @@
 #include "types/TESNPC.h"
 #include "types/TESBoundObject.h"
 
-namespace {
-// Struct_1402dfbd0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402dfbd0_self {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
-};
-}
-namespace {
-// Struct_1402dfbd0_ownerCell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402dfbd0_ownerCell {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-};
-}
 struct TES;
 extern "C" TES* DAT_1432303b8;
 extern "C" void GetLocationCellOrWorld(void*, long long*, long long*);
@@ -58,14 +44,14 @@ unsigned long long TESObjectREFR::MoveToEditorLocation(TESObjectCELL* editReques
     long long editTarget = 0;  // src: GUESS (medium) object handle from vfunc 0x1e8
     char committed = ((char (*)(void*, long long*, long long*, long long*, void*))(*(const Actor_vtbl**)((long long*)self))->GetEditorLocation2)((long long*)self, (long long*)position, (long long*)angles, &editTarget, editRequest);
     if (committed != 0) {
-        Struct_1402dfbd0_ownerCell* ownerCell = 0;  // src: GUESS (medium) owning cell resolved from payload
+        TESObjectCELL* ownerCell = 0;  // src: GUESS (medium) owning cell resolved from payload
         long long ownerCellRaw = 0;  // src: GUESS (low) second output of sub_140224a90
         GetLocationCellOrWorld((void*)editTarget, (long long*)&ownerCell, &ownerCellRaw);
-        if (ownerCellRaw != 0) ownerCell = (Struct_1402dfbd0_ownerCell*)TESWorldSpace_GetCellFromWorldCoord(ownerCellRaw, position);
+        if (ownerCellRaw != 0) ownerCell = (TESObjectCELL*)TESWorldSpace_GetCellFromWorldCoord(ownerCellRaw, position);
 
-        if (((((Struct_1402dfbd0_self*)((long long*)self))->formFlags >> 10 & 1) != 0) ||  // forced: flag bit 10 of formFlags
+        if (((self->formFlags >> 10 & 1) != 0) ||  // forced: flag bit 10 of formFlags
             (forceCommit != 0 && TESObjectREFR_GetRefRespawns(self) != 0) ||
-            (ownerCell != 0 && TES_IsCellLoaded((long long)g_tes, (TESObjectCELL*)ownerCell, 0) != 0)) {
+            (ownerCell != 0 && TES_IsCellLoaded((long long)g_tes, ownerCell, 0) != 0)) {
             TESObjectREFR_SetLocationOnReference(self, position);
             self->TESObjectREFR::SetAngle(angles);
             if ((long long)self->parentCell != 0 && (self->parentCell->formFlags >> 0xd & 1) != 0) {
@@ -76,11 +62,11 @@ unsigned long long TESObjectREFR::MoveToEditorLocation(TESObjectCELL* editReques
             }
             TESObjectCELL* srcCell;
             long long tgtCell;  // src: GUESS (medium) source vs. target cell for the move [retyped srcCell -> TESObjectCELL: GUESS (confidence: low), read off the code]
-            if (ownerCell == 0 || (ownerCell->cellFlags & 1) == 0) {
+            if (ownerCell == 0 || ((*(unsigned char*)&ownerCell->cellFlags) & 1) == 0) {
                 srcCell = 0;
                 tgtCell = ownerCellRaw;
             } else {
-                srcCell = (TESObjectCELL*)ownerCell;
+                srcCell = ownerCell;
                 tgtCell = 0;
             }
             self->MoveRefToNewSpace((long long*)srcCell, (long long*)tgtCell);
@@ -111,7 +97,7 @@ char TESObjectREFR::RemoveSounds(NiNode* self) {
         notified = 1;
     }
     for (unsigned i = 0; i < self->children.freeIdx; ++i) {  // src: GUESS (low) (loop index over children)
-        NiAVObject* child = ((NiAVObject**)self->children.data)[i];  // src: GUESS (medium) (array entry, 8-byte stride)
+        NiAVObject* child = self->children.data[i];  // src: GUESS (medium) (array entry, 8-byte stride)
         if (child) {
             NiNode* childResult = child->AsNode();  // src: GUESS (medium) (vfunc +0x18 result)
             if (childResult)
@@ -127,7 +113,7 @@ char TESObjectREFR::ReplaceModel() {
     Actor* self = (Actor*)this;
     TESNPC* targetRef = (TESNPC*)self->data.objectReference;  // src: GUESS (medium) self+0x40 holds the target ref
     s64* state = (long long*)self->GetBiped2();  // src: GUESS (low) state flag returned by virtual 0x3f8
-    TESBoundObject* current = (TESBoundObject*)self->data.objectReference;  // src: GUESS (medium) re-read of the same target after the virtual call
+    TESBoundObject* current = self->data.objectReference;  // src: GUESS (medium) re-read of the same target after the virtual call
     if ((char)current->formType == 0x2b) {  // formType at 0x1A; 0x2b is the type that needs notification
         if (*state != 0) TESNPC_ReplaceRefModel(targetRef, self);
         return 1;

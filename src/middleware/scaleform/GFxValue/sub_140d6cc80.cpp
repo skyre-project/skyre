@@ -1,14 +1,6 @@
 // name: GArrayDataBase<GASString>::operator=  // src: GUESS (confidence: medium) (makes room, then copies the names, counted)
 #include <stdint.h>
-
-namespace {
-// Struct_140d6cc80_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d6cc80_obj {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d6cc80_obj) == 0x14, "Struct_140d6cc80_obj layout");
-}
+#include "types/GASStringNode.h"
 
 namespace {
 // Struct_140d6cc80_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -42,7 +34,7 @@ extern "C" long long sub_140d6cc80(Struct_140d6cc80_a1* self /* src: GUESS (medi
         if (count != 0) {
             do {
                 Obj* obj = *p;
-                if (--(((Struct_140d6cc80_obj*)obj)->refCount) == 0)
+                if (--(((GASStringNode*)obj)->RefCount) == 0)
                     GASStringNode_ReleaseNode(obj);
                 --p;
                 --count;

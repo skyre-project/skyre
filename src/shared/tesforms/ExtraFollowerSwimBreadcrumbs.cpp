@@ -1,6 +1,7 @@
 // ExtraFollowerSwimBreadcrumbs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraFollowerSwimBreadcrumbs.h
 #include "types/ExtraFollowerSwimBreadcrumbs.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -19,14 +20,6 @@ static_assert(sizeof(Struct_140187020_next) == 0x10, "Struct_140187020_next layo
 // Opaque_140187020_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140187020_data;
 
-namespace {
-// Struct_140187020_freeList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140187020_freeList {
-    void* breadcrumb;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140187020_freeList) == 0x10, "Struct_140187020_freeList layout");
-}
 extern "C" char DAT_1417ed590[];
 extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -52,29 +45,6 @@ struct Struct_1401870f0_n {
 static_assert(sizeof(Struct_1401870f0_n) == 0x10, "Struct_1401870f0_n layout");
 }
 namespace {
-// Struct_1401870f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401870f0_node {
-    long long breadcrumb;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401870f0_node) == 0x10, "Struct_1401870f0_node layout");
-}
-namespace {
-// Struct_1401870f0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401870f0_obj {
-    unsigned char _pad_0[0x10];
-    int leaderState;                    // 10  // src: FO4_PDB (confidence: medium) (ExtraFollowerSwimBreadcrumbs::eLeaderState)
-    int leaderX;                          // 14  src: GUESS (low)
-    int leaderY;                          // 18  src: GUESS (low)
-    int leaderZ;                          // 1C  src: GUESS (low)
-    int leaderNavMeshID;                // 20  // src: FO4_PDB (confidence: medium) (ExtraFollowerSwimBreadcrumbs::LeaderNavMeshID)
-    unsigned char _pad_24[0x4];
-    unsigned char breadcrumbs[0x8];  // +28  src: GUESS (medium)
-    void* nextBreadcrumbNode;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401870f0_obj) == 0x38, "Struct_1401870f0_obj layout");
-}
-namespace {
 // Struct_1401870f0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401870f0_rec {
     int startX;                          // 00  src: GUESS (low)
@@ -95,23 +65,23 @@ static_assert(sizeof(Struct_1401870f0_rec) == 0x28, "Struct_1401870f0_rec layout
 void** ExtraFollowerSwimBreadcrumbs::Destruct() {
     SKD_FN(140187020);
     void** obj = (void**)this;  // src: GUESS (medium)
-    Struct_140187020_freeList* freeList;  // src: GUESS (medium)  // list head sits at +0x28
-    Struct_140187020_freeList* node;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraFollowerSwimBreadcrumb *>* freeList;  // src: GUESS (medium)  // list head sits at +0x28
+    clib::BSSimpleList<ExtraFollowerSwimBreadcrumb *>* node;  // src: GUESS (medium)
     Struct_140187020_next* next;  // src: GUESS (medium)
     void** nextLink;  // src: GUESS (medium)
     Opaque_140187020_data* data;  // src: GUESS (medium)
     *obj = ExtraFollowerSwimBreadcrumbs_vftable;
-    freeList = (Struct_140187020_freeList*)(obj + 5);
-    node = (Struct_140187020_freeList*)(obj + 5);
+    freeList = (clib::BSSimpleList<ExtraFollowerSwimBreadcrumb *>*)(obj + 5);
+    node = (clib::BSSimpleList<ExtraFollowerSwimBreadcrumb *>*)(obj + 5);
     if (freeList) {
         // first pass: release each node's payload (0x24-byte block)
         do {
-            operator_delete_sized(node->breadcrumb, 0x24);
-            node = (Struct_140187020_freeList*)node->next;
+            operator_delete_sized(node->item, 0x24);
+            node = node->next;
         } while (node);
     }
     // second pass: unlink and release remaining entries (0x10-byte blocks)
-    for (next = (Struct_140187020_next*)freeList->next; next; freeList->next = next) {
+    for (next = (Struct_140187020_next*)freeList->next; next; freeList->next = (clib::BSSimpleList<ExtraFollowerSwimBreadcrumb *> *)next) {
         nextLink = (void**)&next->nextLink;
         next = (Struct_140187020_next*)*nextLink;
         *nextLink = nullptr;
@@ -121,25 +91,25 @@ void** ExtraFollowerSwimBreadcrumbs::Destruct() {
             operator_delete_sized(data, 0x10);
         }
     }
-    freeList->breadcrumb = nullptr;
+    freeList->item = nullptr;
     *obj = BSExtraData_vftable;
     return (void**)BSExtraData_vftable;
 }
 
 // sub_14018f250  name: ExtraFollowerSwimBreadcrumbs::~ExtraFollowerSwimBreadcrumbs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraFollowerSwimBreadcrumbs())
-// ExtraFollowerSwimBreadcrumbs scalar deleting dtor: free list at +0x28, base dtor, optional free(this,0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018f250);
     ExtraFollowerSwimBreadcrumbs* self = this;  // src: GUESS (high)
     // list head lives at +0x28; each node holds its payload at [0] and next at [1]
-    Struct_140187020_freeList* node = (Struct_140187020_freeList*)&self->crumbs;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraFollowerSwimBreadcrumb *>* node = &self->crumbs;  // src: GUESS (medium)
     // set vtable to the derived class while the list is freed
     *(void**)self = ExtraFollowerSwimBreadcrumbs_vftable;
     if (node != 0) {
         do {
             // free each node's payload (size 0x24)
-            operator_delete_sized(node->breadcrumb, 0x24);
-            node = (Struct_140187020_freeList*)node->next;
+            operator_delete_sized(node->item, 0x24);
+            node = node->next;
         } while (node);
     }
     ClearLinkedNodeChain_8e9d0(&self->crumbs);  // ClearLinkedNodeChain
@@ -152,7 +122,6 @@ ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::DeletingDtor(unsigne
 }
 
 // sub_140186fd0  name: ExtraFollowerSwimBreadcrumbs::ExtraFollowerSwimBreadcrumbs  // src: LE_MAP (??0ExtraFollowerSwimBreadcrumbs@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140186fd0: ExtraFollowerSwimBreadcrumbs constructor
 ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::Construct_140186fd0() {
     SKD_FN(140186fd0);
     (*(void**)this) = vtbl_1417ed590;
@@ -172,7 +141,7 @@ ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::Construct_140186fd0(
 // a new 0x24 record appended to the history list at param_1+0x28, then store the new state. tag(0x61).
 unsigned long long ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(int newState /* src: GUESS (medium) */, unsigned* newVals /* src: GUESS (low) */, u64 newExtra /* src: GUESS (low) */) {
     SKD_FN(1401870f0);
-    Struct_1401870f0_obj* obj /* src: GUESS (medium) */ = (Struct_1401870f0_obj*)this;
+    ExtraFollowerSwimBreadcrumbs* obj /* src: GUESS (medium) */ = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
 
     u64 result = 0;  // src: GUESS (medium)
@@ -186,9 +155,9 @@ unsigned long long ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(int newState /
                 rec->endX = 0;
                 rec->endZ = 0;
             }
-            rec->startX = obj->leaderX;
-            rec->startY = obj->leaderY;
-            rec->startZ = obj->leaderZ;
+            rec->startX = (*(int*)&obj->leaderLocation.x);
+            rec->startY = (*(int*)&obj->leaderLocation.y);
+            rec->startZ = (*(int*)&obj->leaderLocation.z);
             rec->leaderNavMeshID = obj->leaderNavMeshID;
             *(int*)&rec->endX = newVals[0];
             ((Struct_1401870f0_rec_2*)rec)->endY = newVals[1];
@@ -196,26 +165,26 @@ unsigned long long ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(int newState /
             rec->endNavMeshId = newExtra;
             rec->isSwimming = (newState == 2);
 
-            Struct_1401870f0_node* tail = (Struct_1401870f0_node*)&obj->breadcrumbs[0];  // src: GUESS (medium)
-            for (Struct_1401870f0_n* n = (Struct_1401870f0_n*)obj->nextBreadcrumbNode; n != 0; n = (Struct_1401870f0_n*)n->next)  // src: GUESS (medium)
-                tail = (Struct_1401870f0_node*)n;
-            if (tail->breadcrumb == 0) {
-                tail->breadcrumb = (long long)rec;
+            clib::BSSimpleList<void *>* tail = (clib::BSSimpleList<void *>*)&((unsigned char*)&obj->crumbs)[0];  // src: GUESS (medium)
+            for (Struct_1401870f0_n* n = (Struct_1401870f0_n*)obj->crumbs.next; n != 0; n = (Struct_1401870f0_n*)n->next)  // src: GUESS (medium)
+                tail = (clib::BSSimpleList<void *>*)n;
+            if (tail->item == 0) {
+                tail->item = (void *)(long long)rec;
             } else {
-                Struct_1401870f0_node* node = (Struct_1401870f0_node*)MMAlloc(0x10);  // src: GUESS (medium)
+                clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)MMAlloc(0x10);  // src: GUESS (medium)
                 if (node == 0) {
                     tail->next = 0;
                 } else {
-                    node->breadcrumb = (long long)rec;
+                    node->item = (void *)(long long)rec;
                     node->next = 0;
-                    tail->next = (long long)node;
+                    tail->next = node;
                 }
             }
             result = 1;
         }
-        obj->leaderX = newVals[0];
-        obj->leaderY = newVals[1];
-        obj->leaderZ = newVals[2];
+        (*(int*)&obj->leaderLocation.x) = newVals[0];
+        (*(int*)&obj->leaderLocation.y) = newVals[1];
+        (*(int*)&obj->leaderLocation.z) = newVals[2];
         obj->leaderNavMeshID = newExtra;
         obj->leaderState = newState;
     }

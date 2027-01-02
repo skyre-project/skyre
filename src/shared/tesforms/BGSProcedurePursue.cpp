@@ -13,6 +13,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "types/_nested.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -152,11 +153,7 @@ struct Opaque_14047d0e0_factory;
 extern "C" char DAT_1431ec8e0[];
 extern "C" char DAT_1420b1a00[];
 extern "C" char DAT_1418cf160[];
-extern "C" char DAT_1418cf178[];
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char vtbl_1418c8e50[];
 
 // sub_14047cc80  name: BGSProcedurePursue::CreateExecState  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IProcedure; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
@@ -269,7 +266,7 @@ void BGSProcedurePursue::ResolveTargetHandleAndProcess(void* arg /* src: GUESS (
 }
 
 // sub_14047d330  name: BGSProcedurePursue::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedurePursue@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedurePursue)
-// Scalar deleting destructor: runs base dtor sub_14045cc90, then sized free (0x38) if flags&1; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedurePursue* BGSProcedurePursue::DeletingDtor(unsigned int flags) {
     SKD_FN(14047d330);
     this->Destruct();
@@ -283,12 +280,7 @@ BGSProcedurePursue* BGSProcedurePursue::DeletingDtor(unsigned int flags) {
 // static
 void BGSProcedurePursue::InitSDM() {
     SKD_FN(14047d0e0);
-    char* fixedStr;  // src: GUESS (medium) (out param of BSFixedString ctor)
-    char* strPtr;  // src: GUESS (low) (ctor return value)
-    strPtr = (char*)BSFixedString_ctor_b0f90(&fixedStr, str_Pursue);
-    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName, strPtr);
-    // release the temporary fixed string before the once-guard check
-    BSFixedString_Release((clib::BSFixedString*)&fixedStr);
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName, "Pursue");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_21);
 }
 

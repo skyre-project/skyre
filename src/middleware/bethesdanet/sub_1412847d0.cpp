@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412847d0: allocate CallbackImpl<1,ListContentResponse> (0x4D0 bytes), move/copy callback state from a1, return Callback via a2.
 #include "types/Struct_14127e770.h"
+#include "types/bnet__CallbackBase.h"
 #include "types/Struct_1412847d0.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1412847d0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412847d0_v4 {
-    unsigned char _pad_0[0x18];
-    unsigned char inlineStorage[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412847d0_v4) == 0x20, "Struct_1412847d0_v4 layout");
-}
 namespace {
 struct CbOut {
     void* obj;
@@ -41,7 +34,7 @@ extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */
         if (sourceCallable && sourceCallable == (char*)&self->inlineStorage) {
             {
                 CbOut out;
-                void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &out, ((Struct_1412847d0_v4*)newCallback)->inlineStorage, 0x60);
+                void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &out, (unsigned char*)((bnet__CallbackBase*)newCallback)->inlineStorage, 0x60);
                 bnet_std_Functional_assign_82620((long long*)&newCallback->callable, (long long*)copiedCallable);
             }
             void (*unk10)(void*) = (void (*)(void*))self->destroyFunction;

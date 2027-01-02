@@ -2,59 +2,20 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d24cb0: walk a '/'-separated path (with '..' handling) and resolve it through the object's vtable hooks; returns resolved node or 0.
 #include "types/GFxASCharacter.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 
-namespace {
-// Struct_140d24cb0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d24cb0_a2 {
-    unsigned char _pad_0[0x18];
-    int length;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-struct Struct_140d24cb0_v18;
-}
 namespace {
 // Struct_140d24cb0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d24cb0_unkF0 {
     unsigned char _pad_0[0x10];
-    Struct_140d24cb0_v18* emptyString;  // 10  src: GUESS (medium)
+    GASStringNode* emptyString;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4E0];
     long long stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d24cb0_unkF0) == 0x500, "Struct_140d24cb0_unkF0 layout");
 }
 
-namespace {
-// Struct_140d24cb0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d24cb0_v13 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d24cb0_v13) == 0x14, "Struct_140d24cb0_v13 layout");
-}
-
-namespace {
-// Struct_140d24cb0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d24cb0_v14 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d24cb0_v14) == 0x14, "Struct_140d24cb0_v14 layout");
-}
-
-namespace {
-// Struct_140d24cb0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d24cb0_v18 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    int length;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140d24cb0_v18) == 0x20, "Struct_140d24cb0_v18 layout");
-}
 struct Obj;
 extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -64,7 +25,7 @@ extern "C" long long GFxLogBase_GASEnvironment_LogError(long long owner, const c
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** pathRef /* src: GUESS (medium) */, char quiet /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */) {
     (void)unusedArg;
-    if (!((Struct_140d24cb0_a2*)(*pathRef))->length) {
+    if (!((GASStringNode*)(*pathRef))->Size) {
         if (self->environmentFlags & 2)
             return nullptr;
         return (GFxASCharacter*)(*(void**)&self->Target);
@@ -72,8 +33,8 @@ extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** pathRef /
     {
         char* cursor = **pathRef;
         void* result = self->Target;
-        Struct_140d24cb0_v18* unk10 = ((Struct_140d24cb0_unkF0*)(*(int64_t*)&self->StringContext_pContext))->emptyString;
-        ++*(int*)&unk10->refCount;
+        GASStringNode* unk10 = ((Struct_140d24cb0_unkF0*)(*(int64_t*)&self->StringContext_pContext))->emptyString;
+        ++*(int*)&unk10->RefCount;
         if (*cursor == '/') {
             result = (*(void* (**)(void*, int))(*(char**)result + 0xd0))(result, 0);
             ++cursor;
@@ -95,20 +56,20 @@ extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** pathRef /
             if (j == cursor)
                 break;
             long long unk4F8 = ((Struct_140d24cb0_unkF0*)(*(int64_t*)&self->StringContext_pContext))->stringManager;
-            Struct_140d24cb0_v13* stringNode;
+            GASStringNode* stringNode;
             if (j)
-                stringNode = (Struct_140d24cb0_v13*)GASStringManager_CreateStringNode_0a130(unk4F8, cursor, j - cursor);
+                stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(unk4F8, cursor, j - cursor);
             else
-                stringNode = (Struct_140d24cb0_v13*)GASStringManager_CreateStringNode_09c80(unk4F8, cursor);
-            stringNode->refCount += 2;
-            Struct_140d24cb0_v14* pathNode = (Struct_140d24cb0_v14*)stringNode;
-            Struct_140d24cb0_v18* heldNode = unk10;
-            if (--unk10->refCount == 0)
+                stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(unk4F8, cursor);
+            (*(unsigned int*)&stringNode->RefCount) += 2;
+            GASStringNode* pathNode = stringNode;
+            GASStringNode* heldNode = unk10;
+            if (--(*(unsigned int*)&unk10->RefCount) == 0)
                 GASStringNode_ReleaseNode((Obj*)heldNode);
-            unk10 = (Struct_140d24cb0_v18*)pathNode;
-            if (--pathNode->refCount == 0)
+            unk10 = pathNode;
+            if (--(*(unsigned int*)&pathNode->RefCount) == 0)
                 GASStringNode_ReleaseNode((Obj*)pathNode);
-            if (unk10->length)
+            if ((*(int*)&unk10->Size))
                 result = (*(void* (**)(void*, void*, unsigned char))(*(char**)result + 0x218))(result, &unk10, i);
             if (!result || !j)
                 goto LABEL_30;
@@ -117,8 +78,8 @@ extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** pathRef /
         if ((quiet & 4) == 0)
             GFxLogBase_GASEnvironment_LogError((long long)self, "Error: invalid path '%s'\n", **pathRef);
     LABEL_30: {
-        Struct_140d24cb0_v18* lastRef = unk10;
-        if (--unk10->refCount == 0)
+        GASStringNode* lastRef = unk10;
+        if (--(*(unsigned int*)&unk10->RefCount) == 0)
             GASStringNode_ReleaseNode((Obj*)lastRef);
     }
         return (GFxASCharacter*)result;

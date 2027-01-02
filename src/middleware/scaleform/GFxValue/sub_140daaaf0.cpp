@@ -1,6 +1,8 @@
 // name: GASTransformObject::GetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.633, 8 matched callees agree; declared bool GASTransformObject::GetMember(GASEnvironment *,GASString const &,GASValue *))
 // sub_140daaaf0: Scaleform GASTransformObject::GetMember
 #include "types/GASEnvironment.h"
+#include "types/GFxCharacter.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASValue.h"
 #include "types/GASTransformObject__GASObjectInterface.h"
 #include <string.h>
@@ -28,32 +30,12 @@ static_assert(sizeof(Struct_140daaaf0_cur_2) == 0x5C, "Struct_140daaaf0_cur_2 la
 }
 
 namespace {
-// Struct_140daaaf0_ch: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140daaaf0_ch {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x2C];
-    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140daaaf0_ch) == 0x40, "Struct_140daaaf0_ch layout");
-}
-
-namespace {
 // Struct_140daaaf0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140daaaf0_cur {
     unsigned char _pad_0[0x30];
     Struct_140daaaf0_cur* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daaaf0_cur) == 0x38, "Struct_140daaaf0_cur layout");
-}
-
-namespace {
-// Struct_140daaaf0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140daaaf0_unkF0 {
-    unsigned char _pad_0[0x520];
-    void* heap;  // 520  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140daaaf0_unkF0) == 0x528, "Struct_140daaaf0_unkF0 layout");
 }
 
 namespace {
@@ -113,9 +95,9 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
     if (!strcmp(name, "pixelBounds")) {
         void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
+            GFxCharacter* ch = (GFxCharacter*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
-                ++ch->refCount;
+                ++ch->RefCount;
                 RectF r;
                 (*(void (**)(char*, RectF*, char*))(*(uintptr_t*)ch + 0x68))((char*)ch, &r, (char*)((Struct_140daaaf0_ch_2*)ch)->matrix);
                 char* rectObj = (char*)interfaceBase->unk68;
@@ -138,11 +120,11 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
     if (!strcmp(name, "colorTransform")) {
         void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
+            GFxCharacter* ch = (GFxCharacter*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
-                ++ch->refCount;
+                ++ch->RefCount;
                 Struct_140daaaf0_ct* ct = (Struct_140daaaf0_ct*)interfaceBase->unk60;
-                *(Cxform*)&ct->colorTransform = *(const Cxform*)ch->colorTransform;
+                *(Cxform*)&ct->colorTransform = *(const Cxform*)ch->ColorTransform;
                 GASValue_SetAsObject((char*)dst, (char*)interfaceBase->unk60);
                 GRefCountNTSImpl_Release(ch);
                 return true;
@@ -156,9 +138,9 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
     if (!strcmp(name, "matrix")) {
         void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
+            GFxCharacter* ch = (GFxCharacter*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
-                ++ch->refCount;
+                ++ch->RefCount;
                 char* matObj = (char*)interfaceBase->unk58;
                 float m[6];
                 memcpy(m, ((Struct_140daaaf0_ch_2*)ch)->matrix, sizeof(m));
@@ -179,10 +161,10 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
         GRenderer_Cxform_ctor((char*)&cx);
         void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
+            GFxCharacter* ch = (GFxCharacter*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
                 Struct_140daaaf0_cur* cur = (Struct_140daaaf0_cur*)ch;
-                ++ch->refCount;
+                ++ch->RefCount;
                 do {
                     GRenderer_Cxform_Concatenate((char*)&cx, (char*)((Struct_140daaaf0_cur_2*)cur)->colorTransform);
                     cur = cur->parent;
@@ -190,7 +172,7 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
                 GRefCountNTSImpl_Release(ch);
             }
         }
-        void* heap = ((Struct_140daaaf0_unkF0*)(void*)environment->StringContext_pContext)->heap;
+        void* heap = environment->StringContext_pContext->pHeap;
         void** mem = (*(void** (**)(void*, size_t, int))(*(uintptr_t*)heap + 0x50))(heap, 0x88, 0);
         if (mem) {
             obj = (Struct_140daaaf0_obj*)GASColorTransformObject_ctor(mem, environment);
@@ -205,10 +187,10 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
         GFxMatrix2D_SetIdentity((unsigned long long*)m);
         void* h = interfaceBase->movieRoot;
         if (h) {
-            Struct_140daaaf0_ch* ch = (Struct_140daaaf0_ch*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
+            GFxCharacter* ch = (GFxCharacter*)GFxCharacterHandle_ResolveCharacter(interfaceBase->characterHandle, h);
             if (ch) {
                 Struct_140daaaf0_cur* cur = (Struct_140daaaf0_cur*)ch;
-                ++ch->refCount;
+                ++ch->RefCount;
                 do {
                     GMatrix2D_Prepend(m, &((Struct_140daaaf0_cur_2*)cur)->matrix);
                     cur = cur->parent;
@@ -216,7 +198,7 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* interfaceB
                 GRefCountNTSImpl_Release(ch);
             }
         }
-        void* heap = ((Struct_140daaaf0_unkF0*)(void*)environment->StringContext_pContext)->heap;
+        void* heap = environment->StringContext_pContext->pHeap;
         void** mem = (*(void** (**)(void*, size_t, int))(*(uintptr_t*)heap + 0x50))(heap, 0x68, 0);
         if (mem) {
             obj = (Struct_140daaaf0_obj*)GASMatrixObject_ctor(mem, (char*)environment);

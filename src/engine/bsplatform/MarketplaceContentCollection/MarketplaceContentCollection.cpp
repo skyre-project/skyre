@@ -294,7 +294,6 @@ struct VecGuard {
 }
 
 // sub_140590080  name: MarketplaceContentCollection::MarketplaceContentCollection  // src: GUESS (confidence: high) (calls base ctor, stores vtable pointer into self, returns this)
-// sub_140590080: MarketplaceContentCollection ctor; calls base ctor, sets vtable, returns this.
 MarketplaceContentCollection* MarketplaceContentCollection::Construct(long long ctorArg /* src: GUESS (low) */) {
     SKD_FN(140590080);
     MarketplaceContent_ctor_865d0(this, ctorArg);
@@ -303,7 +302,6 @@ MarketplaceContentCollection* MarketplaceContentCollection::Construct(long long 
 }
 
 // sub_1405900b0  name: MarketplaceContentCollection::~MarketplaceContentCollection  // src: GUESS (confidence: high) (resets vtable, releases owned refcounted members, then tail-calls base MarketplaceContent::~Marketpl)
-// sub_1405900b0: MarketplaceContentCollection teardown (releases owned refcounted members, tail-calls base dtor)
 void MarketplaceContentCollection::Destruct() {
     SKD_FN(1405900b0);
     (*(void**)this) = MarketplaceContentCollection_vftable;

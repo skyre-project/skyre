@@ -4,13 +4,11 @@
 #include <string.h>
 #include "skd_ints.h"
 #include "types/GASEnvironment.h"
+#include "types/GASPropFlags.h"
 struct GASEnvironment;
 struct GASObject;
 struct GASPropFlags;
 struct GASValue;
-
-// Opaque_140da5ab0_a5: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140da5ab0_a5;
 
 namespace {
 struct Val;
@@ -21,7 +19,7 @@ extern "C" char GASObject_SetMember(GASObject* owner, GASEnvironment* environmen
 
 #pragma intrinsic(strcmp)
 
-extern "C" char sub_140da5ab0(float* colorTransform /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, s64* propertyName /* src: GUESS (medium) */, Val* source /* src: GUESS (medium) */, Opaque_140da5ab0_a5* flags /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: colorTransform -> float*)
+extern "C" char sub_140da5ab0(float* colorTransform /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, s64* propertyName /* src: GUESS (medium) */, Val* source /* src: GUESS (medium) */, GASPropFlags* flags /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: colorTransform -> float*)
     const char* name = *(const char**)(*propertyName);
     float* self = colorTransform;
 
@@ -81,5 +79,5 @@ extern "C" char sub_140da5ab0(float* colorTransform /* src: GUESS (medium) */, G
         return 1;
     }
 
-    return GASObject_SetMember((GASObject*)colorTransform, (GASEnvironment*)environment, propertyName, (const GASValue*)source, (const GASPropFlags*)flags);
+    return GASObject_SetMember((GASObject*)colorTransform, (GASEnvironment*)environment, propertyName, (const GASValue*)source, flags);
 }

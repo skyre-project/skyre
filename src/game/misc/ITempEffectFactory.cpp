@@ -21,7 +21,7 @@ extern "C" long long DAT_1431ecaf8;
 struct Opaque_1404a97c0_initResult;
 
 // sub_1404a90d0  name: ITempEffectFactory::`scalar deleting destructor'  // src: LE_MAP (??_GITempEffectFactory@@UAEPAXI@Z, matched by vtable slot 0x0 of ITempEffectFactory)
-// ITempEffectFactory scalar deleting dtor: set vtable; if (flags & 1) free(this, 8); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ITempEffectFactory* ITempEffectFactory::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a90d0);
     *(void**)this = ITempEffectFactory_vftable;

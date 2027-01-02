@@ -277,13 +277,13 @@ const unsigned int kStateLoading = 0x20000000;  // src: GUESS (confidence: low) 
 
 // sub_1401524f0  name: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$01)
 // sub_1401524f0: calls 4 sub-inits on this, then conditionally frees this (size 0x88) when flag bit 0 set; returns this.
-BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDtor(bool freeFlag /* src: GUESS (medium) */) {
+BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401524f0);
     sub_140152970(&this->entryCapacity, true);
     BSTArrayBase_dtor_e0ca0();
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
-    if (freeFlag) {
+    if (flags & 1) {
         operator_delete_sized(this, 0x88);
     }
     return this;
@@ -596,7 +596,6 @@ void BSQueuedResourceCollection::EnqueueNode() {
 }
 
 // sub_140547590  name: BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::Run  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTask; the LE vtable of the class has the same number of slots and this function there; 11 of 11 other sourced functions in this slot have the name)
-// sub_140547590: cloned from sub_140434c70 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140547590: iterate a1[0x80] entries, flush per-entry flags via callees, zero a1[0x50]
 long long BSQueuedResourceCollection::Run_140547590() {
     SKD_FN(140547590);

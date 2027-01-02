@@ -96,11 +96,11 @@ extern "C" char sub_140de1740(Struct_140de1740_a1_2* filterBase /* src: GUESS (m
     if (strcmp(name, "knockout") == 0) {
         bool b = GASValue_ToBool((char*)valueArg, (long long)env);
         if (b) {
-            (((Struct_140de1740_a1_3*)filterBase)->modeFlags) |= 0x100u;
             (((Struct_140de1740_a1_3*)filterBase)->filterFlags) |= 0x20u;
+            (((Struct_140de1740_a1_3*)filterBase)->modeFlags) |= 0x100u;
         } else {
-            (((Struct_140de1740_a1_3*)filterBase)->modeFlags) &= ~0x100u;
             (((Struct_140de1740_a1_3*)filterBase)->filterFlags) &= ~0x20u;
+            (((Struct_140de1740_a1_3*)filterBase)->modeFlags) &= ~0x100u;
         }
         return 1;
     }

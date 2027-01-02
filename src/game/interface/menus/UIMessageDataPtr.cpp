@@ -1,21 +1,14 @@
 // UIMessageDataPtr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UIMessageDataPtr.h
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/IUIMessageData.h"
 #include "types/UIMessageDataPtr.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1409925d0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409925d0_payload {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409925d0_payload) == 0x2C, "Struct_1409925d0_payload layout");
-}
 extern "C" char DAT_1418eec18[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
@@ -24,13 +17,13 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 void* UIMessageDataPtr::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409925d0);
     UIMessageDataPtr* self = this;  // src: GUESS (medium) (alias of the message object)
-    Struct_1409925d0_payload* payload = (Struct_1409925d0_payload*)this->actor;  // src: GUESS (medium) (refcounted payload at +0x10)
+    TESObjectREFR* payload = (TESObjectREFR*)this->actor;  // src: GUESS (medium) (refcounted payload at +0x10)
     if (payload) {
-        volatile long* refCount = (volatile long*)&payload->refCount;  // src: GUESS (medium) (refcount field)
+        volatile long* refCount = (volatile long*)&payload->_refCount;  // src: GUESS (medium) (refcount field)
         long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (low)
         if ((((unsigned)oldCount - 1) & 0x3ff) == 0) {
             // last reference released: destroy the nested object via its vslot 1
-            void* innerObj = &payload->handleRefObject;  // src: GUESS (low) (embedded sub-object)
+            void* innerObj = &static_cast<BSHandleRefObject&>(*payload);  // src: GUESS (low) (embedded sub-object)
             ((NiRefObject*)innerObj)->DeleteThis();
         }
     }

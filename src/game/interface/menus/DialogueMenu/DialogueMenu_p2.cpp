@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/PlayerCharacter.h"
+#include "types/BSSoundCategoryHandle.h"
 #include "types/GMemoryHeap.h"
 #include "types/InterfaceStrings.h"
 #include "types/Struct_140985840.h"
@@ -326,8 +327,6 @@ struct TagScope_14092ac00 {
 };
 }
 struct BGSDefaultObjectManager;
-// Opaque_14092b7f0_posBuf: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14092b7f0_posBuf;
 namespace {
 struct Provider_14092b7f0;
 }
@@ -384,7 +383,6 @@ struct Provider_14092b7f0 {
 }
 
 // sub_14092a530  name: DialogueMenu::~DialogueMenu  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
-// sub_14092a530: DialogueMenu-style ctor; sets vptrs, runs two member inits, tail-calls base ctor.
 void DialogueMenu::Construct_14092a530() {
     SKD_FN(14092a530);
     (*(void**)this) = DialogueMenu_vftable;
@@ -640,7 +638,7 @@ void DialogueMenu::ShowMenu(BSUIMessageData* eventData /* src: GUESS (low) */) {
     unsigned short yPosA = BSAudioUtil_ClampAttenDecibels(fNonDialogVoiceDucking_Audio);  // src: GUESS (low)
 
     BGSDefaultObjectManager* defaults = QInstance<BGSDefaultObjectManager>();
-    Opaque_14092b7f0_posBuf* posBuf;  // src: GUESS (low) scratch slot for subtitle position object
+    BSSoundCategoryHandle* posBuf;  // src: GUESS (low) scratch slot for subtitle position object
     if (defaults->objectInit[DefaultObject::kNonDialogueVoiceCategory] && defaults->objects[DefaultObject::kNonDialogueVoiceCategory]) {
         InitPointerHolder(&posBuf, (char*)defaults->objects[DefaultObject::kNonDialogueVoiceCategory] + 0x30);
         BSSoundCategoryHandle_FadeTo(&posBuf, (void*)(uintptr_t)yPosA, xPosA);

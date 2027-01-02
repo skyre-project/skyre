@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d47b50: indexed record lookup, handle swap, field copy and flag update.
 #include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_140d47b50_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -28,16 +29,6 @@ struct Struct_140d47b50_self_b {
     float unk2690;                      // 2690
     unsigned char isFocusRectShown;              // 2694  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140d47b50_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d47b50_v12 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d47b50_v12) == 0x10, "Struct_140d47b50_v12 layout");
 }
 
 namespace {
@@ -71,7 +62,7 @@ extern "C" char sub_140d47b50(GFxMovieRoot* self, Struct_140d47b50_a2* pfocusInf
             int i = pfocusInfo->tabIndex;
             if (i >= 0 && i < ((Struct_140d47b50_self_b*)((char*)self + groupOffset))->tabCount) {
                 void* ch = ((void**)((Struct_140d47b50_self_b*)((char*)self + groupOffset))->tabCharacters)[i];
-                Struct_140d47b50_v12* handleRef;
+                CountedObject* handleRef;
                 r = (char)(size_t)GPtr_GFxCharacterHandle_assign((void**)((char*)self + groupOffset + 0x2670), (void**)&handleRef);
                 void* newCharacter = handleRef;
                 if (handleRef) {

@@ -1,5 +1,6 @@
 // name: MovementSelectIdleUtils::SelectClosestIdleToPath  // src: GUESS (confidence: medium) (what the code does; see the comment below)
 // MovementSelectIdleUtils::SelectClosestIdleToPath evaluation helper
+#include <math.h>
 #include "types/IMovementState.h"
 #include "types/IMovementSelectIdle.h"
 #include "types/IMovementQueryPathFollowing.h"
@@ -137,7 +138,7 @@ extern "C" bool sub_141234c40(
             float dy = outVec[1];
             float dz = outVec[2];
             float distSq = (dx * dx + dy * dy) + dz * dz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            float dist = sqrtf(distSq);
 
             M3 rotationMatrix;
             Vec3 pathPoint;
@@ -158,7 +159,7 @@ extern "C" bool sub_141234c40(
                 }
                 float vz = pathTangent.z;
                 float vlenSq = (vy * vy + vx * vx) + vz * vz;
-                float vlen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(vlenSq)));
+                float vlen = sqrtf(vlenSq);
 
                 float nx, ny, nz;
                 if (vlen > kFloat_1em6_copy2) {

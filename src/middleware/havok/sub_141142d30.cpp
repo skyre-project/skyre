@@ -1,6 +1,7 @@
 // name: hkgpMesh::locate  // src: FO4_PDB (?locate@hkgpMesh@@QEBAXAEBVhkVector4f@@AEAULocation@1@VhkBool@@@Z; LE match by unique string "assignVertexNormals not called")
 // sub_141142d30: finds the mesh triangle nearest to a point (through the triangle tree or by walking all triangles) and
 // fills a Location with the projection, barycentric coordinates, nearest feature (triangle, edge or vertex) and inside flag.
+#include "havok_null_edge.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -8,13 +9,6 @@
 #include <emmintrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_ThreadInitEpoch_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_ThreadInitEpoch_g_tls_index {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-}
 
 namespace {
 // hkgpMesh::Vertex as used here; src: SHAPE
@@ -112,8 +106,6 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 14
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" float hkGeometryProcessing_squaredDistanceFromPointToTriangle(const __m128* point, const __m128* a, const __m128* b, const __m128* c, __m128* o1, __m128* o2);  // 141121ec0
 extern "C" void hkAabbTree_getClosestPoint_3d7e0(void* tree, const __m128* point, void* visitor);  // 14113d7e0
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 extern "C" void* DAT_14325a898;  // hkError singleton
 extern "C" void* vtbl_141a98fd8[];  // hkgpMesh::NearestFeaturePolicy vftable
@@ -122,28 +114,8 @@ extern "C" __m128 DAT_1419ba670;  // zero vector
 extern "C" __m128 DAT_1419ba4b0;  // normalize epsilon
 extern "C" __m128 DAT_1419ba4a0;  // 3
 extern "C" __m128 DAT_1419ba490;  // 0.5
-extern "C" Struct_141142d30_edge DAT_14333ae30;  // static null edge
-extern "C" int DAT_14333ae40;  // its init guard
-extern "C" unsigned int DAT_14369a278;  // _tls_index
 
 namespace {
-__forceinline int ThreadInitEpoch() {
-    char** tls = (char**)__readgsqword(0x58);
-    return ((Struct_ThreadInitEpoch_g_tls_index*)tls[g_tls_index])->initThreadEpoch;
-}
-
-// the function-local static null edge, initialised on first use
-__forceinline void EnsureNullEdge() {
-    if (hkgpMeshBase_Edge_null_guard > ThreadInitEpoch()) {
-        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
-        if (hkgpMeshBase_Edge_null_guard == -1) {
-            hkgpMeshBase_Edge_null_e.triangle = nullptr;
-            hkgpMeshBase_Edge_null_e.index = 0;
-            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
-        }
-    }
-}
-
 __forceinline __m128 Splat(__m128 v, int lane) {
     switch (lane) {
     case 0: return _mm_shuffle_ps(v, v, 0x00);
@@ -217,32 +189,29 @@ extern "C" void sub_141142d30(const Struct_141142d30_mesh* mesh /* src: GUESS (h
     if (!nearest) {
         Struct_141142d30_feature none = {};  // padding zeroed (garbage in retail)
         none.type = 0;
-        EnsureNullEdge();
         location->squaredDistance = 3.40282e+38f;
         location->projection = unsetProjection;
         location->normal = kVec4_Zero_copy2;
         location->coordinates = kVec4_Zero_copy2;
         location->inside = false;
         location->pseudoNormal = kVec4_Zero_copy2;
-        none.edge = hkgpMeshBase_Edge_null_e;
+        none.edge = havok::NoMeshEdgeAs<Struct_141142d30_edge>();
         scratch.build.feature.type = 0;
         location->feature = none;
         location->normal = kVec4_Zero_copy2;
         location->coordinates = kVec4_Zero_copy2;
         location->squaredDistance = 3.40282e+38f;
         location->inside = false;
-        EnsureNullEdge();
-        scratch.build.feature.edge = hkgpMeshBase_Edge_null_e;
+        scratch.build.feature.edge = havok::NoMeshEdgeAs<Struct_141142d30_edge>();
         location->feature = scratch.build.feature;
         return;
     }
 
     Struct_141142d30_feature none = {};  // padding zeroed (garbage in retail)
     none.type = 0;
-    EnsureNullEdge();
     location->inside = false;
     location->projection = unsetProjection;
-    none.edge = hkgpMeshBase_Edge_null_e;
+    none.edge = havok::NoMeshEdgeAs<Struct_141142d30_edge>();
     location->feature = none;
     location->coordinates = policy.coordinates;
     location->squaredDistance = policy.bestDistance;

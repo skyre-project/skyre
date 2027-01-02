@@ -4,6 +4,7 @@
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 // Opaque_14033c150_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033c150_ctx;
@@ -35,9 +36,7 @@ extern "C" char sub_14033c150(TESObjectREFR* self /* src: GUESS (medium) */, Opa
                 angle = crt_fmodf(angle, 6.2831855f);
             }
             float scaled = crt_fmodf(angle * 0.63661975f + 0.5f, 4.0f);  // src: GUESS (medium)
-            float stepIndex = (float)(int)scaled;  // src: GUESS (medium)
-            if (scaled - stepIndex < 0.0f)
-                stepIndex = stepIndex - 1.0f;
+            float stepIndex = RoundDown(scaled);  // src: GUESS (medium)
             float wrapped = stepIndex + 1.0f;  // src: GUESS (medium)
             phase = wrapped;
         } else {

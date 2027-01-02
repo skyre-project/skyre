@@ -2,21 +2,13 @@
 // sub_1407f8400: TLS-tagged scope draining refcounted entries of a[0x38] array under a recursive lock at a+0x50.
 #include "mem_context.h"
 #include "types/BSHandleRefObject.h"
+#include "types/_nested.h"
 #include "types/Projectile.h"
 #include "types/Projectile__Manager.h"
 #include "types/Struct_1407f7810.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407f8400_lockObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407f8400_lockObj {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f8400_lockObj) == 0x8, "Struct_1407f8400_lockObj layout");
-}
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
@@ -37,7 +29,7 @@ extern "C" unsigned int sub_1407f8400(Projectile__Manager* refData /* src: GUESS
     Struct_1407f7810* const self_ = (Struct_1407f7810*)refData;
     unsigned* threadFlag = &tls_memContext;  // src: GUESS (medium)
     TagScope scope(threadFlag);  // src: GUESS (high)
-    Struct_1407f8400_lockObj* lockGuard = 0;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard = 0;  // src: GUESS (medium)
     unsigned int status = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor(&lockGuard, &refData->projectileLock);  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (high)
     if (self_->projectileHandleCount != 0) {
@@ -75,7 +67,7 @@ extern "C" unsigned int sub_1407f8400(Projectile__Manager* refData /* src: GUESS
                 break;
         }
     }
-    Struct_1407f8400_lockObj* lockObj = lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockObj = lockGuard;  // src: GUESS (medium)
     if (lockObj && (_mm_lfence(), status = GetCurrentThreadId(), lockObj->owningThread == status)) {
         if (*(volatile long*)&lockObj->lockCount == 1) {
             lockObj->owningThread = 0;

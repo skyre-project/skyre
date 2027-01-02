@@ -3,12 +3,12 @@
 #include <intrin.h>
 
 namespace {
-// Struct_14133c4a0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14133c4a0_dst {
+// Struct_14133c4a0_where: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14133c4a0_where {
     unsigned char _pad_0[0x8];
     float unk08;  // 08
 };
-static_assert(sizeof(Struct_14133c4a0_dst) == 0xC, "Struct_14133c4a0_dst layout");
+static_assert(sizeof(Struct_14133c4a0_where) == 0xC, "Struct_14133c4a0_where layout");
 }
 
 // Opaque_14133c4a0_self: an object the code only passes on; src: SHAPE (class not known)
@@ -16,10 +16,8 @@ struct Opaque_14133c4a0_self;
 
 extern "C" char vtbl_141aefac8[];
 
-extern "C" void* sub_14133c4a0(const Opaque_14133c4a0_self* self, Struct_14133c4a0_dst* dst) {
-    if (dst) {
-        *(void**)dst = vtbl_141aefac8;
-        _mm_storeu_ps(&dst->unk08, _mm_loadu_ps((const float*)((const char*)self + 8)));
-    }
-    return dst;
+extern "C" void* sub_14133c4a0(const Opaque_14133c4a0_self* self, Struct_14133c4a0_where* where) {
+    *(void**)where = vtbl_141aefac8;
+    _mm_storeu_ps(&where->unk08, _mm_loadu_ps((const float*)((const char*)self + 8)));
+    return where;
 }

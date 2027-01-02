@@ -529,17 +529,6 @@ struct Provider_14095c490 {
 
 }
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-namespace {
-// Struct_140959770_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140959770_DAT_143258220 {
-    unsigned char _pad_0[0x10];
-    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
-    unsigned char _pad_18[0x50];
-    int dlcLoadState;  // 68  src: GUESS (low) (field of MainMenu)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140959770_DAT_143258220) == 0x70, "Struct_140959770_DAT_143258220 layout");
-}
 // Opaque_140959770_unusedPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140959770_unusedPtr;
 struct Provider_140959770;
@@ -590,14 +579,6 @@ extern "C" long long BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager* a,
 extern "C" void* DAT_1420ac248;
 extern "C" void* DAT_1420abc78;
 struct GFxValue_140958de0;
-namespace {
-// Struct_140958de0_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140958de0_DAT_143258220 {
-    unsigned char _pad_0[0x10];
-    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
-};
-static_assert(sizeof(Struct_140958de0_DAT_143258220) == 0x18, "Struct_140958de0_DAT_143258220 layout");
-}
 struct UISaveLoadManager_140958de0;
 struct Provider_140958de0;
 extern "C" void* DAT_1420ae3f0;
@@ -653,14 +634,6 @@ struct FxResponseArgs1 {
 
 }
 struct GFxValue_1409598c0;
-namespace {
-// Struct_1409598c0_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409598c0_DAT_143258220 {
-    unsigned char _pad_0[0x10];
-    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
-};
-static_assert(sizeof(Struct_1409598c0_DAT_143258220) == 0x18, "Struct_1409598c0_DAT_143258220 layout");
-}
 struct Provider_1409598c0;
 extern "C" bool BGSSaveLoadManager_HasMostRecentSaveGame(void* a);  // 140624d50
 extern "C" void* vtbl_14196f548[];
@@ -965,7 +938,7 @@ void MainMenu::Destruct() {
 }
 
 // sub_1409581e0  name: MainMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
-// sub_1409581e0: conditional VKB text-entry notification dispatch, then tail-calls sub_140605a40.
+// sub_1409581e0: Updates the menu and starts the main menu music when it is not playing.
 void MainMenu::AdvanceMovie(float interval /* src: GUESS (high) */, uint32_t currentTime /* src: GUESS (high) */) {
     SKD_FN(1409581e0);
     this->IMenu::AdvanceMovie(interval, currentTime);
@@ -995,7 +968,7 @@ void MainMenu::AdvanceMovie(float interval /* src: GUESS (high) */, uint32_t cur
 }
 
 // sub_140958690  name: MainMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
-// sub_140958690: registers MainMenu FxDelegateHandler callbacks with Scaleform CallbackProcessor
+// sub_140958690: Registers the menu's Scaleform callbacks.
 void MainMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
     SKD_FN(140958690);
     CallbackProcessor* a2 = (CallbackProcessor*)a2__p;
@@ -1030,7 +1003,7 @@ void MainMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
 
 // sub_140959f90  name: MainMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140959f90: main-menu (press-start / login) UI message handler, switch on the message type (msg+8).
+// sub_140959f90: Handles the interface messages of the main menu.
 unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) */) {
     SKD_FN(140959f90);
     switch (msg->type) {
@@ -1245,7 +1218,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
 }
 
 // sub_14095c490  name: MainMenu::ProcessStartButtonPress  // src: GUESS (confidence: medium) (called from MainMenu::ProcessMessage; checks pending start flag, shows the "$SKY10_UPDATE_REQUIRED" )
-// sub_14095c490: checks creation club update status on start button press and dispatches UI message / GFx response
+// sub_14095c490: Handles the press of the start button on the title screen.
 void MainMenu::ProcessStartButtonPress() {
     SKD_FN(14095c490);
     // this[0x6e]: pending start-button flag, cleared after dispatch
@@ -1400,8 +1373,8 @@ void MainMenu::DoLoadDLCPlugins() {
     // Args object for the "DoneLoadingDLC" response; passed by address to the UI send.
     FxArgs0_140959770 responseArgs;  // src: GUESS (medium)
     Opaque_140959770_unusedPtr* unusedPtr;  // src: GUESS (low)
-    ((void (*)(void* ctx /* src: GUESS (low) */, void* val /* src: GUESS (low) */, Provider_140959770* prov /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */))FxValue_AssignAndInvokeCall)(((Struct_140959770_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, str_DoneLoadingDLC, (Provider_140959770*)&responseArgs, unusedPtr);
-    ((Struct_140959770_DAT_143258220*)(*(char**)&pMainMenu_G))->dlcLoadState = 2;
+    ((void (*)(void* ctx /* src: GUESS (low) */, void* val /* src: GUESS (low) */, Provider_140959770* prov /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */))FxValue_AssignAndInvokeCall)(((MainMenu*)(*(char**)&pMainMenu_G))->uiMovie, str_DoneLoadingDLC, (Provider_140959770*)&responseArgs, unusedPtr);
+    ((MainMenu*)(*(char**)&pMainMenu_G))->dlcLoadState = 2;
 }
 
 // sub_1409585b0  name: MainMenu::ProcessEvent  // src: COMMONLIB (BSTEventSink<BSSaveDataEvent>::ProcessEvent, slot 1 of vtable 14197b5d8 by the exe's RTTI)
@@ -1437,7 +1410,7 @@ LABEL_8:
 }
 
 // sub_140958de0  name: MainMenu::CONTINUE  // src: EXE (FxDelegate callback "CONTINUE" registered by sub_140958690, vtable slot of that class)
-// sub_140958de0: dispatches Scaleform FxResponseArgs<1>("ConfirmContinue") when continue is available
+// sub_140958de0: Asks for confirmation before continuing the most recent save, when there is one.
 // static
 void MainMenu::CONTINUE() {
     SKD_FN(140958de0);
@@ -1451,13 +1424,13 @@ void MainMenu::CONTINUE() {
                 args.count = 2;
                 ((GFxVal*)args.vals[1])->Assign(tmp);
             }
-            ((long long (*)(void* ctx, int* val, Provider_140958de0* prov))FxValue_AssignAndInvokeCall)(((Struct_140958de0_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"ConfirmContinue", (Provider_140958de0*)&args);
+            ((long long (*)(void* ctx, int* val, Provider_140958de0* prov))FxValue_AssignAndInvokeCall)(((MainMenu*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"ConfirmContinue", (Provider_140958de0*)&args);
         }
     }
 }
 
 // sub_1409598c0  name: MainMenu::DoDeleteSaveUISanityCheck  // src: EXE (FxDelegate callback "DoDeleteSaveUISanityCheck" registered by sub_140958690, vtable slot of that class)
-// sub_1409598c0: sends "OnDeleteSaveUISanityCheck" FxResponseArgs<2> to UI movie
+// sub_1409598c0: Tells the movie whether there are saves left after a deletion.
 // static
 void MainMenu::DoDeleteSaveUISanityCheck() {
     SKD_FN(1409598c0);
@@ -1466,11 +1439,11 @@ void MainMenu::DoDeleteSaveUISanityCheck() {
     FxResponseArgs2 args;
     args.Add(GFxTempBool(BGSSaveLoadManager_HasMostRecentSaveGame(pSaveLoadManager)));
     args.Add(GFxTempBool(pSaveLoadManager->saveCount != 0));
-    ((long long (*)(void* ctx, int* val, Provider_1409598c0* prov))FxValue_AssignAndInvokeCall)(((Struct_1409598c0_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"OnDeleteSaveUISanityCheck", (Provider_1409598c0*)&args);
+    ((long long (*)(void* ctx, int* val, Provider_1409598c0* prov))FxValue_AssignAndInvokeCall)(((MainMenu*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"OnDeleteSaveUISanityCheck", (Provider_1409598c0*)&args);
 }
 
 // sub_140959af0  name: MainMenu::ChangeUser  // src: EXE (FxDelegate callback "ChangeUser" registered by sub_140958690, vtable slot of that class)
-// sub_140959af0: calls sub_141598ef0 then sub_141599400 on its result, then sets byte [DAT_1431dfd78+0x83]=1.
+// sub_140959af0: Opens the user selection of the system and notes it in the menu controls.
 // static
 void MainMenu::ChangeUser() {
     SKD_FN(140959af0);
@@ -1481,7 +1454,7 @@ void MainMenu::ChangeUser() {
 }
 
 // sub_140959b20  name: MainMenu::MOD  // src: EXE (FxDelegate callback "MOD" registered by sub_140958690, vtable slot of that class)
-// sub_140959b20: if sub_14095b410() is false, run the init sequence (sub_1401b47f0, sub_140cc9ee0, store word/byte/dword globals); else return the first call's result.
+// sub_140959b20: Opens the Creations menu and fades out the main menu music.
 // static
 __int64 MainMenu::MOD() {
     SKD_FN(140959b20);
@@ -1532,7 +1505,7 @@ void MainMenu::LoadLogoMovie() {
 
 // sub_140959310  name: MainMenu::LoadDLC  // src: EXE (FxDelegate callback "LoadDLC" registered by sub_140958690, vtable slot of that class)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140959310: populates DLC ESM names into Scaleform array and sends FxResponseArgs<2>
+// sub_140959310: Fills the movie's list with the names of the three add-on plugins.
 void MainMenu::LoadDLC() {
     SKD_FN(140959310);
     Struct_14117a8a0* delegateArgs = (Struct_14117a8a0*)this;

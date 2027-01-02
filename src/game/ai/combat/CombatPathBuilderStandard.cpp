@@ -1,6 +1,7 @@
 // CombatPathBuilderStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathBuilderStandard.h
 #include "types/CombatPathBuilderStandard.h"
+#include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingCellManager.h"
 #include "polymorphic_object.h"
 #include <new>
@@ -223,22 +224,6 @@ struct Struct_1408e0290_p70 {
     void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e0290_p70) == 0x8, "Struct_1408e0290_p70 layout");
-}
-// Opaque_1408e0290_elem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408e0290_elem;
-namespace {
-// Struct_1408e0290_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408e0290_arr {
-    unsigned char _pad_0[0x8];
-    int virtualNodeCapacity;  // 08  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char _pad_C[0x4];
-    void* virtualNodes;  // 10  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char _pad_18[0x68];
-    unsigned int count;  // 80  src: GUESS (low)
-    unsigned char _pad_84[0x8];
-    int index;  // 8C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408e0290_arr) == 0x90, "Struct_1408e0290_arr layout");
 }
 struct ScrapArray;
 extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);  // 1404f3a10
@@ -471,10 +456,10 @@ extern "C" BSPathManager* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BSTArray_CopyTo_f3240(void* src, void* dst);  // 1404f3240
 extern "C" bool CombatRayCastPath_BuildPath(char* self, const Rec_1408e0760* rec1, const Rec_1408e0760* rec2);  // 1408de1d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
 extern "C" unsigned int BSPathManager_GetRayCastPath(long long* ownerPtr, unsigned long long* keyPtr, long long a3, long long a4, long long a5);  // 1411f3580
-extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" float DAT_1420a3cb8;
@@ -625,7 +610,7 @@ __forceinline void PushEntry(char* mgr, Obj48 val) {
         v.x = x;
         v.y = y;
         v.z = z;
-        ((void* (*)(void* a1, void* a2, const NiPoint3* a3))BSPathBuilder_ctor_03cd0)((char*)&((Struct_PushEntry_data_el*)(((clib::BSTArray<void*>*)arr)->data))[idx], &copy, (const NiPoint3*)&v);
+        ((void* (*)(void* a1, void* a2, const NiPoint3* a3))BSPathingNode_ctor_03cd0)((char*)&((Struct_PushEntry_data_el*)(((clib::BSTArray<void*>*)arr)->data))[idx], &copy, (const NiPoint3*)&v);
     }
 }
 
@@ -942,13 +927,13 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
     Struct_1408e0290_p70* cellHolder = (Struct_1408e0290_p70*)BSPathingLocation_GetCell((char*)startPos);  // src: GUESS (low) (resolved start handle)
     BSPathingCell* obj = (BSPathingCell*)cellHolder->cell;
     if (obj && obj->QAttached()) {
-        Struct_1408e0290_arr* arr = (Struct_1408e0290_arr*)self->solution;  // src: GUESS (medium) (element array of the route)
-        uint32_t count = arr->count;  // src: GUESS (medium) (element count)
+        BSPathingSolution* arr = (BSPathingSolution*)self->solution;  // src: GUESS (medium) (element array of the route)
+        uint32_t count = arr->virtualPathingNodesSize;  // src: GUESS (medium) (element count)
         uint32_t lastIdx = count - 1;  // src: GUESS (low) (index of last usable element)
         if (count > 1) {
             while (true) {
                 char* base = arr->virtualNodeCapacity < 0 ? (char*)&arr->virtualNodes : (char*)arr->virtualNodes;
-                Opaque_1408e0290_elem* elem = (Opaque_1408e0290_elem*)&((Struct_1408e0290_a1_el*)base)[(uint64_t)candIdx];
+                BSVirtualPathingNode* elem = (BSVirtualPathingNode*)&((Struct_1408e0290_a1_el*)base)[(uint64_t)candIdx];
                 BSPathingCell* eobj = *(BSPathingCell**)BSPathingLocation_GetCell((char*)elem);
                 if (!eobj || !eobj->QAttached() || BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)elem)) {
                     lastIdx = candIdx;
@@ -960,15 +945,15 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
                     break;
                 }
                 ++candIdx;
-                arr = (Struct_1408e0290_arr*)self->solution;
-                if (candIdx >= arr->count) {
+                arr = (BSPathingSolution*)self->solution;
+                if (candIdx >= arr->virtualPathingNodesSize) {
                     break;
                 }
             }
         }
         BSPathingSolution_SetLoadedVirtualNodeIndices((char*)self->solution, nullptr, (char*)(uintptr_t)lastIdx);
-        Struct_1408e0290_arr* arr2 = (Struct_1408e0290_arr*)self->solution;  // src: GUESS (medium) (element array after re-sort)
-        int32_t idx = arr2->index;  // src: GUESS (low) (chosen element index)
+        BSPathingSolution* arr2 = (BSPathingSolution*)self->solution;  // src: GUESS (medium) (element array after re-sort)
+        int32_t idx = arr2->lastLoadedVirtualNodeIndex;  // src: GUESS (low) (chosen element index)
         if (idx >= 0) {
             char* base2 = (char*)&arr2->virtualNodes;
             if (arr2->virtualNodeCapacity >= 0) {
@@ -1045,7 +1030,7 @@ void CombatPathBuilderStandard::BuildStraightRaycastPath() {
                     vec[0] = vecX;
                     vec[1] = vecY;
                     vec[2] = vecZ;
-                    BSPathBuilder_ctor_03cd0((char*)&((Struct_1408e0760_arrBase_el*)(*(char**)arrBase))[idx], goalLoc, (unsigned int*)vec);
+                    BSPathingNode_ctor_03cd0((char*)&((Struct_1408e0760_arrBase_el*)(*(char**)arrBase))[idx], goalLoc, (unsigned int*)vec);
                     ((void (*)(BSPathingLocation* self))BSPathingLocation_dtor_b6ab0)(goalLoc);
                 }
                 ((void (*)(BSPathingLocation* self))BSPathingLocation_dtor_b6ab0)(startLoc);
@@ -1271,7 +1256,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                             vec[0] = vecX;
                             vec[1] = vecY;
                             vec[2] = vecZ;
-                            ((BSPathingLocation * (*)(void* a1, void* a2, unsigned int* a3)) BSPathBuilder_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
+                            ((BSPathingLocation * (*)(void* a1, void* a2, unsigned int* a3)) BSPathingNode_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
                             BSPathingLocation_dtor_b6ab0(nodeLocCopy);
                         }
                         BSPathingLocation_dtor_b6ab0(nodeLoc);
@@ -1302,7 +1287,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                                     vec[0] = vecX;
                                     vec[1] = vecY;
                                     vec[2] = vecZ;
-                                    ((BSPathingLocation * (*)(void* a1, void* a2, unsigned int* a3)) BSPathBuilder_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
+                                    ((BSPathingLocation * (*)(void* a1, void* a2, unsigned int* a3)) BSPathingNode_ctor_03cd0)((char*)&((Struct_1408e0f50_arr90_el*)(*(char**)arr90))[(size_t)idx], nodeLocCopy, (unsigned int*)vec);
                                     BSPathingLocation_dtor_b6ab0(nodeLocCopy);
                                 }
                                 BSPathingLocation_dtor_b6ab0(nodeLoc);

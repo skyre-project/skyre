@@ -1,6 +1,7 @@
 // name: Combat_NotifyResolvedTargetRef  // src: GUESS (confidence: low) (resolves a handle via BSPointerHandle::get, then calls vfunc +0x530 on the reference)
 // Updates TLS +0x6a0 context state and calls vfunc +0x530(ref, 1) on the resolved reference.
 #include "types/NiRefObject.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
 #include <stdint.h>
@@ -25,26 +26,14 @@ static_assert(sizeof(Struct_1408a0d90_tlsCtx_2) == 0x130, "Struct_1408a0d90_tlsC
 }
 
 namespace {
-struct Struct_1408a0d90_tlsCtx;
-}
-namespace {
 // Struct_1408a0d90_ctxSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a0d90_ctxSlot {
-    Struct_1408a0d90_tlsCtx* behaviorThread;  // 00  src: GUESS (medium)
+    CombatBehaviorThread* behaviorThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a0d90_ctxSlot) == 0x8, "Struct_1408a0d90_ctxSlot layout");
 }
 
 // CombatController in sub_1408a0d90: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_1408a0d90_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a0d90_tlsCtx {
-    unsigned char _pad_0[0x158];
-    Struct_1408a0d90_unk158* behaviorController;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408a0d90_tlsCtx) == 0x160, "Struct_1408a0d90_tlsCtx layout");
-}
 
 extern "C" unsigned int _tls_index;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -81,8 +70,8 @@ struct OffsetEntry {
 extern "C" void sub_1408a0d90() {
     char** tlsBlock = reinterpret_cast<char**>(__readgsqword(0x58));  // src: GUESS (medium)
     Struct_1408a0d90_ctxSlot* ctxSlot = (Struct_1408a0d90_ctxSlot*)(tlsBlock[_tls_index] + 0x6A0);  // src: GUESS (medium)
-    Struct_1408a0d90_tlsCtx* tlsCtx = ctxSlot->behaviorThread;  // src: GUESS (medium)
-    CombatController* ctxInfo = (CombatController*)*reinterpret_cast<char**>((char*)(tlsCtx->behaviorController)->unk20);  // src: GUESS (medium)
+    CombatBehaviorThread* tlsCtx = ctxSlot->behaviorThread;  // src: GUESS (medium)
+    CombatController* ctxInfo = (CombatController*)*reinterpret_cast<char**>((char*)(((Struct_1408a0d90_unk158 *)tlsCtx->controller))->unk20);  // src: GUESS (medium)
 
     char* refPtr;  // src: GUESS (medium)
     unsigned int handle;  // src: GUESS (high)
@@ -121,7 +110,7 @@ extern "C" void sub_1408a0d90() {
     }
     char* targetObj = (char*)targetSlot->behaviorThread;  // src: GUESS (medium)
     if (targetObj && (targetObj[0x94] & 1) != 0) {
-        CombatController* infoArg = (CombatController*)*reinterpret_cast<char**>((char*)(tlsCtx->behaviorController)->unk20);  // src: GUESS (medium)
+        CombatController* infoArg = (CombatController*)*reinterpret_cast<char**>((char*)(((Struct_1408a0d90_unk158 *)tlsCtx->controller))->unk20);  // src: GUESS (medium)
         CombatController_ForceStance(infoArg, 1);
     }
 

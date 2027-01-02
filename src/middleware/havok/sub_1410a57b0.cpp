@@ -19,8 +19,8 @@ extern "C" void hkReferencedObject_AddReference(void*);  // 140aa26b0
 extern "C" void hkpWorld_addWorldDeletionListener(ahkpWorld*, void*);  // 140b59500
 extern "C" void hkpWorld_addIslandActivationListener(ahkpWorld*, void*);  // 140b58fc0
 extern "C" void* sub_1410a57b0(void** t, ahkpWorld* a, int b, int c) {
-    ((Struct_1410a57b0_t*)t)->memSizeAndRefCount = 0x1ffff;
     t[0] = vtbl_141a8b060;
+    ((Struct_1410a57b0_t*)t)->memSizeAndRefCount = 0x1ffff;
     t[4] = a;
     t[2] = vtbl_141a8b080;
     ((Struct_1410a57b0_t*)t)->unk28 = b;

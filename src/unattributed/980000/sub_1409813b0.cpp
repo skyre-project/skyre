@@ -4,6 +4,7 @@
 #include "types/BGSSkillPerkTreeNode.h"
 #include <stdint.h>
 #include "types/PlayerCharacter.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 struct BGSPerk;
 struct PlayerCharacter;
@@ -26,12 +27,7 @@ namespace {
 // Struct_1409813b0_graph: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409813b0_graph {
     unsigned char _pad_0[0x8];
-    unsigned char visitedNodes[0x4];           // 08  src: GUESS (medium)
-    unsigned int bucketCount;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* endNode;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTableBody visitedNodes;// 08  src: GUESS (medium)
     void* skill;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409813b0_graph) == 0x38, "Struct_1409813b0_graph layout");
@@ -50,12 +46,12 @@ extern "C" unsigned int sub_1409813b0(BGSSkillPerkTreeNode* node /* src: GUESS (
     unsigned int hashKey;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)node);
 
-    char* buckets = (char*)graph->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)graph->visitedNodes.entries;  // src: GUESS (medium)
     if (buckets) {
-        uint64_t bucketIdx = (uint64_t)(graph->bucketCount - 1) & (uint64_t)hashKey;  // src: GUESS (low)
+        uint64_t bucketIdx = (uint64_t)(graph->visitedNodes.capacity - 1) & (uint64_t)hashKey;  // src: GUESS (low)
         Struct_1409813b0_bucket* bucket = (Struct_1409813b0_bucket*)(buckets + bucketIdx * 0x18);  // src: GUESS (low)
         if (bucket->next != nullptr) {
-            char* endNode = (char*)graph->endNode;  // src: GUESS (low)
+            char* endNode = (char*)graph->visitedNodes.sentinel;  // src: GUESS (low)
             while ((char*)bucket->node != (char*)node) {
                 bucket = bucket->next;
                 if ((char*)bucket == endNode)

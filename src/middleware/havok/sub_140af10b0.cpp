@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140af10b0: Havok behavior node clone/activate/update traversal
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbCharacter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
 #include <windows.h>
@@ -9,16 +11,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140af10b0_a2: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140af10b0_a2 {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x20];
-    unsigned long long eventQueue;  // 80  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140af10b0_nodeInfos_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -83,15 +75,6 @@ struct Struct_140af10b0_data_d {
     unsigned char _pad_7C[0xA];
     unsigned char hasPrimaryParent;  // 86  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140af10b0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af10b0_cur {
-    unsigned char _pad_0[0x8];
-    unsigned int timestamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af10b0_cur) == 0xC, "Struct_140af10b0_cur layout");
 }
 
 // hkReferencedObject in sub_140af10b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -226,24 +209,24 @@ extern "C" __int64 sub_140af10b0(
     if ((unsigned char)((char*)nodeRef)[0x42] == 2) {
         if ((*(unsigned char(__fastcall**)(char*))(*(uint64_t*)nodeRef + 0x98))((char*)nodeRef) &&
             nodeRef->referenceCount == 1) {
-            hkbBehaviorGraph_addSelfClone(((Struct_140af10b0_a2*)(*walkCtx))->behaviorGraph, nodeRef);
+            hkbBehaviorGraph_addSelfClone((char *)((hkbCharacter*)(*walkCtx))->behaviorGraph, nodeRef);
             hkReferencedObject_AddReference((char*)nodeRef);
         }
     } else if ((int)oldNodeIndex == -1) {
         uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140af10b0_cur* cur = (Struct_140af10b0_cur*)tls[1];
+        hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls[1];
         if ((uint64_t)cur < tls[3]) {
             *(const char**)cur = "Ttclone";
-            cur->timestamp = __rdtsc();
+            cur->timeStamp = __rdtsc();
             tls[1] = (uint64_t)cur + 0x10;
         }
-        nodeRef = (hkReferencedObject*)hkbBehaviorGraph_getOrCreateNodeClone(((Struct_140af10b0_a2*)(*walkCtx))->behaviorGraph, keyPtr);
+        nodeRef = (hkReferencedObject*)hkbBehaviorGraph_getOrCreateNodeClone((char *)((hkbCharacter*)(*walkCtx))->behaviorGraph, keyPtr);
         unk58 = (char*)nodeRef;
         uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
+        hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2[1];
         if ((uint64_t)cur2 < tls2[3]) {
             *(char**)cur2 = str_Et;
-            cur2->timestamp = __rdtsc();
+            cur2->timeStamp = __rdtsc();
             tls2[1] = (uint64_t)cur2 + 0x10;
         }
     } else {
@@ -260,7 +243,7 @@ extern "C" __int64 sub_140af10b0(
     walkCtx[1] = (uint64_t)rootNode;
     uint64_t unkB8 = rootNode->symbolIdMap;
     if (!eventQueue)
-        eventQueue = (Struct_140af10b0_v24*)*(uint64_t*)&((Struct_140af10b0_a2*)(*walkCtx))->eventQueue;
+        eventQueue = (Struct_140af10b0_v24*)*(uint64_t*)&((hkbCharacter*)(*walkCtx))->eventQueue;
 
     bool isNewNode = true;
     eventQueue->symbolIdMap = unkB8;
@@ -269,18 +252,18 @@ extern "C" __int64 sub_140af10b0(
     if ((int)savedOldIndex != -1) {
         if (forceActivate) {
             uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140af10b0_cur* cur = (Struct_140af10b0_cur*)tls[1];
+            hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls[1];
             if ((uint64_t)cur < tls[3]) {
                 *(const char**)cur = "Ttdeact";
-                cur->timestamp = __rdtsc();
+                cur->timeStamp = __rdtsc();
                 tls[1] = (uint64_t)cur + 0x10;
             }
             (*(void(__fastcall**)(char*, uint64_t*))(*(uint64_t*)nodeRef + 0x38))((char*)nodeRef, walkCtx);
             uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
+            hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2[1];
             if ((uint64_t)cur2 < tls2[3]) {
                 *(char**)cur2 = str_Et;
-                cur2->timestamp = __rdtsc();
+                cur2->timeStamp = __rdtsc();
                 tls2[1] = (uint64_t)cur2 + 0x10;
             }
         } else {
@@ -291,10 +274,10 @@ extern "C" __int64 sub_140af10b0(
     unsigned char unk85 = (*(unsigned char(__fastcall**)(char*))(*(uint64_t*)nodeRef + 0xA8))((char*)nodeRef);
     if (isNewNode) {
         uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140af10b0_cur* cur = (Struct_140af10b0_cur*)tls[1];
+        hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls[1];
         if ((uint64_t)cur < tls[3]) {
             *(const char**)cur = "Ttupdate:activateAndSyncVars";
-            cur->timestamp = __rdtsc();
+            cur->timeStamp = __rdtsc();
             tls[1] = (uint64_t)cur + 0x10;
         }
         bool isSet = hkbBindable_copyVariablesToMembers((char*)nodeRef, walkCtx, false);
@@ -302,10 +285,10 @@ extern "C" __int64 sub_140af10b0(
         if (isSet && (unk85 || ((char*)nodeRef)[0x48]))
             hkbBindable_copyVariablesToMembers((char*)nodeRef, walkCtx, true);
         uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
+        hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2[1];
         if ((uint64_t)cur2 < tls2[3]) {
             *(char**)cur2 = str_Et;
-            cur2->timestamp = __rdtsc();
+            cur2->timeStamp = __rdtsc();
             tls2[1] = (uint64_t)cur2 + 0x10;
         }
     }

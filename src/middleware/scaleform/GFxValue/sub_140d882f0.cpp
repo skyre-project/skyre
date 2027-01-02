@@ -1,6 +1,7 @@
 // name: GASLoadVarsObject::NotifyOnHTTPStatus  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.616, 2 matched callees agree; declared void GASLoadVarsObject::NotifyOnHTTPStatus(GASEnvironment *,double))
 // sub_140d882f0: push a 0x20-byte HTTP-status event record onto a2's buffer, dispatch "onHTTPStatus" on the pool object.
 #include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GFxTaggedValueSlot.h"
 #include "types/GASEnvironment.h"
 #include "types/GASLoadVarsObject.h"
@@ -24,15 +25,6 @@ struct Struct_140d882f0_v4 {
     double unk08;  // 08
 };
 static_assert(sizeof(Struct_140d882f0_v4) == 0x10, "Struct_140d882f0_v4 layout");
-}
-
-namespace {
-// Struct_140d882f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d882f0_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d882f0_v8) == 0x14, "Struct_140d882f0_v8 layout");
 }
 
 struct Obj;
@@ -62,8 +54,8 @@ extern "C" unsigned char* sub_140d882f0(GASLoadVarsObject* self, GASEnvironment*
     if (!self)
         pthis = 0;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, (unsigned long long**)&constStringNode, 1, firstArgBottomIndex);
-    Struct_140d882f0_v8* nameNode = (Struct_140d882f0_v8*)constStringNode;
-    if (--nameNode->refCount == 0)
+    GASStringNode* nameNode = (GASStringNode*)constStringNode;
+    if (--nameNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     GASValue_dtor((char*)environment->Stack);
     *(char**)&environment->Stack -= 0x20;

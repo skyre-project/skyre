@@ -1,6 +1,7 @@
 // name: GASBitmapDataCtorFunction::LoadBitmapA  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.375, 3 matched callees agree; declared static void GASBitmapDataCtorFunction::LoadBitmapA(GASFnCall const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASValue.h"
+#include "types/GASObject.h"
 #include "types/GASFnCall.h"
 
 namespace {
@@ -12,15 +13,6 @@ struct Struct_140dab7a0_v10 {
 static_assert(sizeof(Struct_140dab7a0_v10) == 0x14, "Struct_140dab7a0_v10 layout");
 }
 
-namespace {
-// Struct_140dab7a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dab7a0_v6 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dab7a0_v6) == 0x18, "Struct_140dab7a0_v6 layout");
-}
 struct Obj;
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
@@ -41,12 +33,12 @@ extern "C" char sub_140dab7a0(GASFnCall* self /* src: GUESS (medium) */) {
         char* argValue = GASFnCall_Arg((char*)self, 0);
         Struct_140dab7a0_v10* linkageId;
         GASValue_ToStringImpl(argValue, (long long*)&linkageId, environment, -1, 0);
-        Struct_140dab7a0_v6* bitmap = (Struct_140dab7a0_v6*)GASBitmapData_LoadBitmap((char*)self->Env, (long long*)&linkageId);
+        GASObject* bitmap = (GASObject*)GASBitmapData_LoadBitmap((char*)self->Env, (long long*)&linkageId);
         if (bitmap) {
             GASValue_SetAsObject((char*)self->Result, (char*)bitmap);
-            int e = bitmap->refCount;
+            int e = bitmap->RefCount;
             if (e & 0x3ffffff) {
-                bitmap->refCount = e - 1;
+                bitmap->RefCount = e - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)bitmap);
             }
         }

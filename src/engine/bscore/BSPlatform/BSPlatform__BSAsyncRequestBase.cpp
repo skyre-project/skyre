@@ -5,18 +5,6 @@
 #include "types/BSAsyncRequest.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1412b2020_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412b2020_src {
-    unsigned char _pad_0[0x8];
-    unsigned char operationProxy[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long creationTimeMs;                    // 30  src: GUESS (medium)
-    unsigned char name[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int unk40;                          // 40
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_1412b2020_src) == 0x48, "Struct_1412b2020_src layout");
-}
 extern "C" char vtbl_141ad9258[];
 extern "C" void* bnet_AsyncOperationProxy_ctor_b3440(void* self, void* other);  // 1412b3440
 extern "C" long long _Xtime_get_ticks(void);
@@ -42,7 +30,7 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncRequestBa
     bnet_AsyncOperationProxy_ctor_b3440(((void**)this) + 1, initArg);
     this->creationTimeMs = 0;
     this->name.data = nullptr;
-    ((BSPlatform__BSAsyncRequestBase*)((void**)this))->unk40 = 0;
+    this->unk40 = 0;
     long long ticks = _Xtime_get_ticks();  // src: GUESS (medium)
     // 100ns ticks -> milliseconds
     *(void**)&this->creationTimeMs = (void*)(ticks / 10000);
@@ -55,7 +43,7 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
     SKD_FN(1412b2020);
     BSPlatform__BSAsyncRequestBase* dst /* src: GUESS (medium) */ = this;
     BSPlatform__BSAsyncRequestBase* self = dst;  // src: GUESS (medium)
-    Struct_1412b2020_src* src = (Struct_1412b2020_src*)srcObj;  // src: GUESS (medium)
+    BSPlatform__BSAsyncRequestBase* src = (BSPlatform__BSAsyncRequestBase*)srcObj;  // src: GUESS (medium)
     *(void**)self = BSPlatform_BSAsyncRequestBase_vftable;  // set vtable
     {
         // base sub-object copy at +8
@@ -68,7 +56,6 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
 }
 
 // sub_1412b2090  name: BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase  // src: GUESS (confidence: high) (stores vtable first, tears down member at +0x38 and base at +0x18, folder is BSAsyncRequestBase)
-// sub_1412b2090: BSPlatform::BSAsyncRequestBase dtor thunk (vtable store, member dtor at +0x38, base cleanup at +0x18)
 __int64 BSPlatform__BSAsyncRequestBase::Destruct_1412b2090() {
     SKD_FN(1412b2090);
     BSAsyncRequest* self /* src: GUESS (high) */ = (BSAsyncRequest*)this;
@@ -114,7 +101,7 @@ void BSPlatform__BSAsyncRequestBase::Destruct_1412b35d0(long long unusedArg /* s
 }
 
 // sub_1412b3860  name: BSPlatform::BSAsyncRequestBase::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
-// sub_1412b3860: scalar deleting dtor for BSAsyncRequestBase-derived object (vtbl store, member dtors at +0x38/+0x18, optional free of 0x48 bytes)
+// sub_1412b3860: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::Destruct_1412b3860(unsigned char flags /* src: GUESS (medium) (deleting-dtor flag bit 0 frees memory) */) {
     SKD_FN(1412b3860);
     // install this class's vtable before tearing down members

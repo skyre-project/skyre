@@ -11,20 +11,11 @@
 #include "types/Struct_BSPointerHandleManager_5_HandleEntries_el.h"
 
 namespace {
-// Struct_1402dc620_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402dc620_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-};
-static_assert(sizeof(Struct_1402dc620_unk08) == 0xC, "Struct_1402dc620_unk08 layout");
-}
-
-namespace {
 // Struct_1402dc620_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dc620_slot {
     unsigned int slotWord;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    Struct_1402dc620_unk08* unk08;  // 08
+    NiRefObject* unk08;  // 08
 };
 static_assert(sizeof(Struct_1402dc620_slot) == 0x10, "Struct_1402dc620_slot layout");
 }
@@ -80,8 +71,8 @@ static __forceinline void FreeHandle(const unsigned int& handle) {
     unsigned slotWord = slot->slotWord;  // src: GUESS (medium)
     if ((slotWord & 0x4000000) != 0 && (slotWord & 0x3F00000) == ownerBits) {
         slot->slotWord = slotWord & 0xFBFFFFFF;
-        slot->unk08->unk08 &= 0x3FF;
-        NiRefObject* refCounted = (NiRefObject*)slot->unk08;  // src: GUESS (medium)
+        slot->unk08->_refCount &= 0x3FF;
+        NiRefObject* refCounted = slot->unk08;  // src: GUESS (medium)
         if (refCounted) {
             slot->unk08 = 0;
             unsigned prevCount = _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1);  // src: GUESS (medium)

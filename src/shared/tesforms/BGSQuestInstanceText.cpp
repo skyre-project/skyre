@@ -2,6 +2,7 @@
 // Layout: types/BGSQuestInstanceText.h
 #include "mem_context.h"
 #include "types/BGSQuestInstanceText.h"
+#include "types/TESNPC.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSBaseAlias.h"
@@ -46,27 +47,6 @@ namespace {
 // Struct_140399a90_entry_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140399a90_entry_el {
     unsigned char unk00[0x10];  // 00
-};
-}
-namespace {
-// Struct_140399800_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140399800_head {
-    unsigned char _pad_0[0x30];
-    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140399800_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140399800_node {
-    unsigned char _pad_0[0x30];
-    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140399800_next: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140399800_next {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 }
 extern "C" long long DAT_1431e0290;
@@ -209,16 +189,6 @@ struct Elem16 {
 }
 struct BGSBaseAlias;
 struct TESQuest;
-namespace {
-// Struct_140399680_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140399680_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140399680_arr) == 0x18, "Struct_140399680_arr layout");
-}
 struct IAllocatorFunctor;
 extern "C" unsigned int BGSQuestInstanceText_GetFullNameFormIDForAlias(BGSBaseAlias* a1, TESQuest* a2);  // 140399800
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -228,16 +198,6 @@ struct Functor {
     void* vt;  // src: GUESS (medium)
     void* owner;  // src: GUESS (medium)
 };
-}
-namespace {
-// Struct_140399740_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140399740_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140399740_arr) == 0x18, "Struct_140399740_arr layout");
 }
 extern "C" char vtbl_1417e16e8[];
 // 140ce0a20
@@ -290,9 +250,9 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForAlias(BGSBaseAlias* self,
     BGSBaseAlias* handle /* src: GUESS (medium) */ = self;
     unsigned int formId = 0;  // src: GUESS (medium)
     TESObjectREFR* ref;  // src: GUESS (low)
-    Struct_140399800_node* node;  // src: GUESS (low)
-    Struct_140399800_head* head;  // src: GUESS (low)
-    Struct_140399800_next* next;  // src: GUESS (low)
+    TESNPC* node;  // src: GUESS (low)
+    TESNPC* head;  // src: GUESS (low)
+    TESForm* next;  // src: GUESS (low)
     if (handle && *(long long*)(handle->QType()) == g_strRef) {
         unsigned aliasHandle;  // src: GUESS (medium)
         char* resolved = 0;  // src: GUESS (medium)
@@ -302,20 +262,20 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForAlias(BGSBaseAlias* self,
         RefGuard g{resolved};
         ref = (TESObjectREFR*)resolved;
         if (!ref) goto out;
-        node = (Struct_140399800_node*)ref->data.objectReference;
+        node = (TESNPC*)ref->data.objectReference;
         if (((TESForm*)node)->formType == 0x2b) {
             if (ref->IsLeveledCreature()) {
-                head = (Struct_140399800_head*)ExtraDataList_GetLevCreaOriginalBase(&ref->extraList);
-                node = (Struct_140399800_node*)head;
+                head = (TESNPC*)ExtraDataList_GetLevCreaOriginalBase(&ref->extraList);
+                node = head;
                 if (!head) goto out;
-                if (TESActorBaseData_GetTemplateUseFlag(&head->actorData, 7))
-                    node = (Struct_140399800_node*)ExtraDataList_GetLevCreaTemplate(&ref->extraList);
+                if (TESActorBaseData_GetTemplateUseFlag(&static_cast<TESActorBaseData&>(*head), 7))
+                    node = (TESNPC*)ExtraDataList_GetLevCreaTemplate(&ref->extraList);
             }
             if (!node) goto out;
             // walk the 0x2b-tagged chain until a node without the flag bit is reached
-            while (TESActorBaseData_GetTemplateUseFlag(&node->actorData, 7)) {
-                next = (Struct_140399800_next*)TESActorBaseData_QBaseTemplateForm((char*)&node->actorData);
-                node = (Struct_140399800_node*)next;
+            while (TESActorBaseData_GetTemplateUseFlag(&static_cast<TESActorBaseData&>(*node), 7)) {
+                next = (TESForm*)TESActorBaseData_QBaseTemplateForm((char*)&static_cast<TESActorBaseData&>(*node));
+                node = (TESNPC*)next;
                 if (!next || next->formType != 0x2b) goto out;
             }
             if (!node) goto out;
@@ -369,7 +329,6 @@ void* BGSQuestInstanceText::Construct_140398d80() {
 }
 
 // sub_140398e80  name: BGSQuestInstanceText::~BGSQuestInstanceText  // src: FO4_PDB (??1BGSQuestInstanceText@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 15.0, gap 7.7)
-// sub_140398e80: cloned from sub_14039e820 (same instruction shape; address references re-pointed by shapeclone.py)
 // Resets two paired slots (+0x20/+0x30 and +0x8/+0x18) of the object.
 void BGSQuestInstanceText::Destruct_140398e80() {
     SKD_FN(140398e80);
@@ -565,11 +524,11 @@ unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GU
     unsigned hi = BGSQuestInstanceText_GetFullNameFormIDForAlias(entry, arg);  // src: GUESS (medium)
     unsigned long long result = hi;  // src: GUESS (medium)
     if (hi) {
-        Struct_140399680_arr* arr = (Struct_140399680_arr*)&this->stringDatas;  // src: GUESS (high)
+        clib::BSTArray<void>* arr = &this->stringDatas;  // src: GUESS (high)
         Functor f;  // src: GUESS (medium)
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.owner = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium)
         result = idx;
         if (idx != 0xffffffffu) {
             unsigned long long v = ((unsigned long long)hi << 32) | lo;  // src: GUESS (medium)
@@ -591,11 +550,11 @@ void BGSQuestInstanceText::AddGlobal(TESGlobal* form /* src: GUESS (medium) (rec
         Entry e;  // src: GUESS (medium) (record copied into the array)
         e.form = form;
         e.value = form->value;
-        Struct_140399740_arr* arr = (Struct_140399740_arr*)&self->valueDatas;  // src: GUESS (high) (BSTArray at this+0x20)
+        clib::BSTArray<void>* arr = &self->valueDatas;  // src: GUESS (high) (BSTArray at this+0x20)
         Functor_140399740 f;  // src: GUESS (medium) (allocator functor passed to the grow call)
         f.vtbl = vtbl_1417e16e8;
         f.array = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 0x10);  // src: GUESS (medium) (index of the new slot, 0xFFFFFFFF = failed)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 0x10);  // src: GUESS (medium) (index of the new slot, 0xFFFFFFFF = failed)
         if (idx != 0xFFFFFFFFu) {
             Entry* dst = (Entry*)(*(char**)arr + (unsigned long long)idx * 0x10);  // src: GUESS (medium) (destination record)
             *(__int64*)dst = *(__int64*)&e;
@@ -639,17 +598,16 @@ bool BGSQuestInstanceText::UpdateValueForGlobal(TESGlobal* obj) {
 // sub_140399ad0  name: BGSQuestInstanceText::UpdateValueForAlias  // src: FO4_PDB (?UpdateValueForAlias@BGSQuestInstanceText@@QEAAXPEBVBGSBaseAlias@@PEBVTESQuest@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 10.0)
 void BGSQuestInstanceText::UpdateValueForAlias(BGSRefAlias* entry /* src: GUESS (low) */, TESQuest* context /* src: GUESS (low) */) {
     SKD_FN(140399ad0);
-    Struct_140398e80* map /* src: GUESS (low) */ = (Struct_140398e80*)this;
     // Only proceeds when context is set and entry->flags has bit 0x100.
     if (context && (entry->flags & 0x100) != 0) {
         unsigned int key = entry->aliasID;  // src: GUESS (medium)
-        unsigned int count = map->unk18;  // src: GUESS (medium)
+        unsigned int count = (int32_t)this->stringDatas.size;  // src: GUESS (medium)
         unsigned int* found = 0;  // src: GUESS (medium)
         unsigned int* cur;  // src: GUESS (medium)
         unsigned int* end;  // src: GUESS (medium)
         if (!count)
             goto LABEL_11;
-        cur = (unsigned int*)map->unk08;
+        cur = (unsigned int*)this->stringDatas.data;
         end = cur + 2 * count;
         if (cur == end)
             goto LABEL_11;
@@ -664,7 +622,7 @@ void BGSQuestInstanceText::UpdateValueForAlias(BGSRefAlias* entry /* src: GUESS 
             found[1] = BGSQuestInstanceText_GetFullNameFormIDForAlias(entry, context);
         else
         LABEL_11:
-            BGSQuestInstanceText_AddAlias(map, entry, context);
+            BGSQuestInstanceText_AddAlias(this, entry, context);
     }
 }
 

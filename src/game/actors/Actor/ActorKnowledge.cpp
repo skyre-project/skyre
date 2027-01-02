@@ -69,16 +69,6 @@ struct SmartPtr {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
 extern "C" unsigned Actor_CalculateFactionFightReaction(void*, void*, int);  // 14069cad0
 BSA33_DEFINE_REFG20()
-namespace {
-// Struct_1407c42d0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c42d0_item {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DetectionListener)
-};
-static_assert(sizeof(Struct_1407c42d0_item) == 0x10, "Struct_1407c42d0_item layout");
-}
-// Opaque_1407c42d0_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407c42d0_item;
 extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -90,9 +80,8 @@ struct ArrFunctor {
 }
 
 // sub_1407c3eb0  name: ActorKnowledge::RequestDetectionState  // src: FO4_PDB (?RequestDetectionState@ActorKnowledge@@QEAAPEAVDetectionState@@W4DETECTION_PRIORITY@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 8.3)
-// sub_1407c3eb0 -- if the tracked target (+0x20) is unset or its age (now - target->+0x38) exceeds the per-kind
-// limits (DAT_1420b8ab8[kind] = {soft, hard}), notify sub_1407c4580(this, now); a hard overrun also clears the
-// returned target. Applies only while this->+0x44 holds the "unset" sentinel (-FLT_MAX).
+// sub_1407c3eb0: Returns the detection state for the target; asks for a new detection run when it is old, and
+// returns null when it is too old.
 DetectionState* ActorKnowledge::GetValidDetectionTarget(int kind /* src: GUESS (medium) */) {
     SKD_FN(1407c3eb0);
     DetectionState* target = this->detectionState;  // src: GUESS (medium) tracked target at +0x20
@@ -133,8 +122,7 @@ long long ActorKnowledge::SetDetectionState(volatile long* newState /* src: GUES
 }
 
 // sub_1407c4030  name: ActorKnowledge::SetDetectionState  // src: LE_MAP (?SetDetectionState@ActorKnowledge@@QAEXPAVDetectionState@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407c4030 -- NiPointer-style setter for the field at +0x20: swap in the new object (add-ref new, release
-// old); if the array count at +0x38 is non-zero, tail-call the refresh routine sub_1407c4750(this).
+// sub_1407c4030: Replaces the detection state and, with listeners present, queues an update for them.
 void ActorKnowledge::SetDetectionState(long long* newObj /* src: GUESS (medium) */) {
     SKD_FN(1407c4030);
     DetectionState* oldObj = this->detectionState;  // src: GUESS (medium)
@@ -155,7 +143,7 @@ void ActorKnowledge::SetDetectionState(long long* newObj /* src: GUESS (medium) 
 }
 
 // sub_1407c4190  name: ActorKnowledge::LoadGame  // src: LE_MAP (?LoadGame@ActorKnowledge@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Stream-deserialize: reads header fields, conditionally swaps refcounted ptr at +0x20, dispatches if +0x44 != -FLT_MAX.
+// Reads the saved actor knowledge from a load buffer.
 void* ActorKnowledge::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(1407c4190);
     Opaque_1407c4190_result* result;
@@ -259,8 +247,7 @@ void ActorKnowledge::UpdateDetectionListeners() {
 }
 
 // sub_1407c4680  name: ActorKnowledge::CalculateFightReaction  // src: FO4_PDB (?CalculateFightReaction@ActorKnowledge@@IEAA?AW4FIGHT_REACTION@@XZ, matched within its source file (tools: small pool), confidence: medium: score 20.3, gap 14.3)
-// sub_1407c4680 -- resolve the pair of handles at this+0x10 / this+0x14 and store sub_14069cad0(a, b, 0) in this+0x18
-// (zeroed first); both fetched refs are released.  Returns the stored value.
+// sub_1407c4680: Computes and stores how the owner's faction reacts to the target.
 unsigned ActorKnowledge::CalculateFightReaction() {
     SKD_FN(1407c4680);
     this->factionFightReaction = 0;
@@ -277,10 +264,10 @@ unsigned ActorKnowledge::CalculateFightReaction() {
 }
 
 // sub_1407c42d0  name: ActorKnowledge::ForceAddDetectionListener  // src: FO4_PDB (?ForceAddDetectionListener@ActorKnowledge@@QEAAXPEAVDetectionListener@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 3.5 above the next one)
-// sub_1407c42d0: BSTArray insert of refcounted a2 at index from sub_140ce0a20; returns data ptr or index
+// sub_1407c42d0: Adds a detection listener without checking for duplicates.
 long long ActorKnowledge::ForceAddDetectionListener(void* item__p) {
     SKD_FN(1407c42d0);
-    Opaque_1407c42d0_item* item /* src: GUESS (medium) */ = (Opaque_1407c42d0_item*)item__p;
+    DetectionListener* item /* src: GUESS (medium) */ = (DetectionListener*)item__p;
     ArrFunctor arrFunctor;  // src: GUESS (medium)
     arrFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     arrFunctor.arr = &this->listeners;
@@ -295,7 +282,7 @@ long long ActorKnowledge::ForceAddDetectionListener(void* item__p) {
         arrData[slot] = item;
         // take a reference on the stored object (refcount at +8)
         if (item)
-            _InterlockedIncrement((volatile long*)((Struct_1407c42d0_item*)item)->_refCount);
+            _InterlockedIncrement((volatile long*)&item->_refCount);
     }
     return result;
 }

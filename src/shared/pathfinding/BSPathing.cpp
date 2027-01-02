@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/ITrianglePathSplitter.h"
+#include "engine_views.h"
 #include "ref_release.h"
 #include "types/Pathing.h"
 #include "types/IPathBuilder.h"
@@ -150,14 +151,6 @@ struct Struct_1411bf0c0_pieceArr_el {
 }
 
 namespace {
-// Struct_1411c0530_refs: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c0530_refs {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1411be3c0_srcData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411be3c0_srcData_el {
     unsigned char location[0x38];  // 00  src: GUESS (low)
@@ -262,14 +255,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141abc9a0[];
 extern "C" char DAT_141868408[];
 extern "C" long long DAT_1431ec8d8;
-namespace {
-// Struct_1411b90f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b90f0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char start[0x48];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PathingRequest)
-    unsigned char goalLocation[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" void BSPathingLocation_ClearTriangleData(void*);  // 1411b7d80
 extern "C" bool BSPathingSolution_IsValid(void*);  // 1411d7a50
@@ -325,13 +310,6 @@ struct Struct_1411bb8d0_area_2 {
     float centerY;                        // 64  src: GUESS (medium)
     float centerZ;                        // 68  src: GUESS (medium)
     float radius;                        // 6C  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1411bb8d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411bb8d0_data_el {
-    unsigned char edgeInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x4];
 };
 }
 namespace {
@@ -927,7 +905,7 @@ struct TempPoint {
 };
 
 __forceinline float Sqrt32(float v) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v)));
+    return sqrtf(v);
 }
 
 }
@@ -962,15 +940,6 @@ struct Record {  // read by CombatNavmeshSearchT::RaycastAcrossNavmeshes
     float v[3];  // 18
 };
 static_assert(offsetof(Record, all_ones) == 0x10 && offsetof(Record, v) == 0x18, "retail layout");
-}
-namespace {
-// Struct_1411bb0d0_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411bb0d0_heldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411bb0d0_heldObj) == 0x10, "Struct_1411bb0d0_heldObj layout");
 }
 // Opaque_1411bb0d0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411bb0d0_extraArg;
@@ -1400,8 +1369,8 @@ bool BSPathing::BuildPath(BSPathingRequest** movie /* src: GUESS (medium) */, lo
     }
     void** hd = e->handler;  // src: GUESS (medium) -- handler object registered for ((Pathing*)this) type
     if (!hd) return ok;
-    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)*movie)->start);
-    BSPathingLocation_ClearTriangleData(((Struct_1411b90f0_unk00*)*movie)->goalLocation);
+    BSPathingLocation_ClearTriangleData(&((PathingRequest*)*movie)->start);
+    BSPathingLocation_ClearTriangleData(&((PathingRequest*)*movie)->goal.location);
     long* r = *req;  // src: GUESS (medium) -- request reference handed to the handler
     if (r) _InterlockedIncrement(r);
     ok = ((bool (*)(void**, char**, long**))(*(const PathingRequest_vtbl**)hd)->GetType)(hd, (char**)movie, &r);
@@ -1433,7 +1402,7 @@ bool BSPathing::CheckLineOfSightRadius(float* ptA /* src: GUESS (medium) */, flo
         float cx = (dy * g_BSCubeMapCamera_SetFace_float_8) - (dz * g_BSCubeMapCamera_SetFace_float_7);  // src: GUESS (low)
 
         float lenSq = (cx * cx) + (cy * cy) + (cz * cz);  // src: GUESS (medium)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+        float len = sqrtf(lenSq);  // src: GUESS (medium)
 
         if (len > kFloat_1em6_copy2) {
             float invLen = kFloat_1_copy10 / len;  // src: GUESS (medium)
@@ -1603,7 +1572,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
                                         if (_bittest((long*)&fl, edge)) {
                                             unsigned pi = *ARRAY_ELEMENT(unsigned short, (((Struct_1411bb8d0_wt_2*)wt)->extraEdgeIndices), (int)edge);
                                             if (pi < walk->extraEdgeInfo.size) {
-                                                int* portal = (int*)((Struct_1411bb8d0_data_el*)walk->extraEdgeInfo.data)[pi].edgeInfo;
+                                                int* portal = (int*)&((clib::BSNavmeshEdgeExtraInfo*)walk->extraEdgeInfo.data)[pi].type;
                                                 if (portal && *portal == 1) break;
                                             }
                                         }
@@ -1988,7 +1957,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* start
             s64 cnt = n;  // src: GUESS (medium)
             do {
                 long long obj = *refs;  // src: GUESS (low)
-                if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c0530_refs*)obj)->refCount[0], -1) == 1)
+                if (obj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)obj)->refCount)[0], -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 ++refs;
                 --cnt;
@@ -2392,7 +2361,7 @@ unsigned char BSPathing::CheckLineOfSight_1411bb0d0(void* queryData__p, void* qu
             handleSlots[0] = 0;
             *(unsigned short*)&outBuf = 0xFFFF;
             char ok = ((char (*)(void* self /* src: GUESS (medium) */, void* unused, void* out))BSPathingLocation_GetNavMeshAndTriangle_b6f20)(buf, handleSlots, &outBuf);  // src: GUESS (medium) (validation result)
-            Struct_1411bb0d0_heldObj* heldObj = (Struct_1411bb0d0_heldObj*)handleSlots[0];  // src: GUESS (medium) (ref-counted object returned by the call)
+            CountedObject* heldObj = (CountedObject*)handleSlots[0];  // src: GUESS (medium) (ref-counted object returned by the call)
             result = ok && handleSlots[0] == expectedObj && *(unsigned short*)&outBuf == expectedWord;
             if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->refCount, -1) == 1)
                 ((PolymorphicObject*)heldObj)->DeletingDtor(1);
@@ -2597,7 +2566,7 @@ bool BSPathing::BuildStraightPath(float* startPos /* src: GUESS (medium) */, flo
         float dx = endPos.x - startX;
 
         float lenSq = (dx * dx + dy * dy) + dz * dz;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+        float len = sqrtf(lenSq);
 
         Vec3 dir;
         if (len > kFloat_1em6_copy2) {
@@ -2677,7 +2646,7 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
     float vz = out2.z - out1.z;
 
     float len_sq = (vy * vy + vx * vx) + vz * vz;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));
+    float len = sqrtf(len_sq);
 
     float dx, dy, dz;
     if (len > 0.000001f) {

@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__MagicWardHitArguments;
 
 struct _A0x025735f6__MagicWardHitArguments_vtbl {
@@ -29,9 +30,9 @@ struct _A0x025735f6__MagicWardHitArguments : public BSScript__IFunctionArguments
     // flat union member was: const _A0x025735f6__MagicWardHitArguments_vtbl* vtbl; // classhdr: vtable access
 
     void* unk08;                              // 08
-    void* unk10;                              // 10
+    BSScript__IVirtualMachine* virtualMachine;// 10  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__MagicWardHitArguments) == 0x18, "_A0x025735f6__MagicWardHitArguments layout");
 static_assert(offsetof(_A0x025735f6__MagicWardHitArguments, unk08) == 0x08, "_A0x025735f6__MagicWardHitArguments layout");
-static_assert(offsetof(_A0x025735f6__MagicWardHitArguments, unk10) == 0x10, "_A0x025735f6__MagicWardHitArguments layout");
+static_assert(offsetof(_A0x025735f6__MagicWardHitArguments, virtualMachine) == 0x10, "_A0x025735f6__MagicWardHitArguments layout");

@@ -45,7 +45,11 @@ struct BSWin32KeyboardDevice : public BSKeyboardDevice {
     void* dInputDevice;                       // 70  REX::W32::IDirectInput8A*
     unsigned char diObjData[0xF0];                     // 78  REX::W32::DIDEVICEOBJECTDATA [10]
     uint8_t prevState[256];                   // 168  std::uint8_t [0x100]
-    uint8_t curState[256];                    // 268  std::uint8_t [0x100]
+    unsigned char curState[0x2A];             // 268
+    char leftShiftState;                      // 292  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_293[0xB];
+    char rightShiftState;                     // 29E  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_29F[0xC9];
     bool capsLockOn;                          // 368
     unsigned char _pad_369[0x7];
 

@@ -2,6 +2,8 @@
 // retail proves their `this` is a CombatPathT_Generic_ReturnToCombatArea_Standard_Location (it reaches members CombatPathT_Generic_ReturnToCombatArea_Standard_Location has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+#include "types/CombatPathingRequestInstances.h"
+#include "engine_views.h"
 #include "types/Actor.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
@@ -16,44 +18,6 @@
 #include "types/CombatPathT_Generic_ReturnToCombatArea_Standard_Location.h"
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408c0740_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c0740_srcRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c0740_srcRef) == 0xC, "Struct_1408c0740_srcRef layout");
-}
-
-namespace {
-// Struct_1408c0580_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c0580_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c0580_p) == 0x10, "Struct_1408c0580_p layout");
-}
-
-namespace {
-// Struct_1408c05f0_request: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c05f0_request {
-    unsigned char _pad_0[0x118];
-    unsigned long long unk118;  // 118
-    unsigned char _pad_120[0x8];
-    unsigned int unk128;  // 128
-    unsigned char _pad_12C[0x4];
-    unsigned int unk130;  // 130
-    unsigned char _pad_134[0x4];
-    unsigned long long combatArea;          // 138  src: GUESS (medium)
-    unsigned int unk140;                // 140
-    unsigned int unk144;                // 144
-    unsigned int unk148;                // 148
-    unsigned char _pad_14C[0x4];
-    unsigned char searchPolicy[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c05f0_request) == 0x158, "Struct_1408c05f0_request layout");
-}
 
 namespace {
 // Struct_1408c0740_newReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -87,7 +51,7 @@ struct Struct_1408c0740_src {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    Struct_1408c0740_srcRef* ref;    // 138  src: GUESS (low)
+    CountedObject* ref;    // 138  src: GUESS (low)
     unsigned int unk140;                // 140
     unsigned int unk144;                // 144
     unsigned int unk148;                // 148
@@ -160,7 +124,6 @@ long long CombatPathT_Generic_ReturnToCombatArea_Standard_Location::SaveGame_140
     return CombatPathDestinationLocation_SaveGame((char*)&this->destinationLocation, buffer);
 }
 // sub_1408c04a0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_1408c04a0: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshTargetObject() {
     SKD_FN(1408c04a0);
     ObjRel g;
@@ -209,7 +172,7 @@ unsigned int CombatPathT_Generic_ReturnToCombatArea_Standard_Location::ResolveRe
     RefGuard_1408c0580 g;  // src: GUESS (low) (local scope guard for the acquired ref)
     g.p = this->request;
     if (g.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408c0580_p*)g.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CombatPathingRequest*)g.p)->_refCount);
     bool resolved = CombatPathManager_QueueRequest(CombatPathManager_pInstance, this, &g.p);  // src: GUESS (medium) (bool result of the table lookup)
     return (unsigned int)(bool)(resolved);
 }
@@ -217,26 +180,26 @@ unsigned int CombatPathT_Generic_ReturnToCombatArea_Standard_Location::ResolveRe
 // sub_1408c05f0: build a CombatPathingRequestGeneric (0x160 bytes) from a1 and swap it into a1+0x38 with refcounting.
 void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshPathingRequest() {
     SKD_FN(1408c05f0);
-    CombatPathingRequestGeneric* request;  // src: GUESS (medium)
+    CombatPathingRequestForReturnToCombatArea* request;  // src: GUESS (medium)
     CombatPathingRequest* allocated = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x160, 0, 0);  // src: GUESS (medium)
-    request = (CombatPathingRequestGeneric*)allocated;
+    request = (CombatPathingRequestForReturnToCombatArea*)allocated;
     if (allocated) {
         allocated->Construct();
         *(void**)request = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA_vftable;
-        ((Struct_1408c05f0_request*)request)->unk118 = *(unsigned long long*)&this->unk40;
-        *(unsigned short*)&request->unk120 = this->unk48;
-        request->unk128 = this->unk50;
-        request->unk12C = this->unk54;
-        ((Struct_1408c05f0_request*)request)->unk130 = this->unk58;
-        ((Struct_1408c05f0_request*)request)->combatArea = this->combatArea;
+        request->goalPolicy.goal.navMesh = (BSNavmesh *)*(unsigned long long*)&this->unk40;
+        request->goalPolicy.goal.triangle = this->unk48;
+        *(uint32_t*)&request->goalPolicy.goal.location.x = this->unk50;
+        *(uint32_t*)&request->goalPolicy.goal.location.y = this->unk54;
+        (*(unsigned int*)&request->goalPolicy.goal.location.z) = this->unk58;
+        request->goalPolicy.combatArea = (void *)this->combatArea;
         NiRefObject* shared = (NiRefObject*)*(void**)&this->combatArea;  // src: GUESS (medium)
         if (shared)
             _InterlockedIncrement((volatile long*)&shared->_refCount);
-        *(void**)&((Struct_1408c05f0_request*)request)->combatArea = shared;
-        ((Struct_1408c05f0_request*)request)->unk140 = this->unk68;
-        ((Struct_1408c05f0_request*)request)->unk144 = this->unk6C;
-        ((Struct_1408c05f0_request*)request)->unk148 = this->unk70;
-        *(__m128i*)((Struct_1408c05f0_request*)request)->searchPolicy = *(__m128i*)&this->searchPolicy;
+        *(void**)&request->goalPolicy.combatArea = shared;
+        (*(unsigned int*)&request->goalPolicy.goalLocation.x) = this->unk68;
+        (*(unsigned int*)&request->goalPolicy.goalLocation.y) = this->unk6C;
+        (*(unsigned int*)&request->goalPolicy.goalLocation.z) = this->unk70;
+        *(__m128i*)&request->searchPolicy = *(__m128i*)&this->searchPolicy;
     } else {
         request = 0;
     }
@@ -245,11 +208,11 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshPathingRe
         return this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->_refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!current)
         return request;  // src: GUESS (low)
     // Last reference to the old request: release it via vtable slot 0 (__vecDelDtor, flags=1).
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408c0580_p*)current)->refCount, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((CombatPathingRequest*)current)->_refCount, -1) == 1)
         (*(const CombatPathT_vtbl**)current)->__vecDelDtor((CombatPathT*)current, 1);
     return this->request;
 }
@@ -260,7 +223,7 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::CloneCombatPathi
     CombatPathingRequest* alloc;  // src: GUESS (medium) [retyped alloc -> CombatPathingRequest: GUESS (confidence: medium), read off the code]
     Struct_1408c0740_newReq* newReq;  // src: GUESS (medium)
     Struct_1408c0740_src* src;  // src: GUESS (medium)
-    Struct_1408c0740_srcRef* srcRef;  // src: GUESS (medium)
+    CountedObject* srcRef;  // src: GUESS (medium)
     char* oldReq;  // src: GUESS (medium)
     alloc = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0x160, 0, 0);
     newReq = (Struct_1408c0740_newReq*)alloc;
@@ -290,7 +253,7 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::CloneCombatPathi
         return this->request;
     if (newReq)
         _InterlockedIncrement((volatile long*)&newReq->refCount);
-    this->request = newReq;
+    this->request = (CombatPathingRequest*)newReq;
     if (!oldReq)
         return newReq;  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)&((CombatPathingRequest*)oldReq)->_refCount, -1) == 1)

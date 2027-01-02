@@ -22,15 +22,6 @@ static_assert(sizeof(Struct_140965710_slotTable_el) == 0x20, "Struct_140965710_s
 
 struct MemoryManager;
 
-namespace {
-// Struct_140965710_slotTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140965710_slotTable {
-    unsigned char _pad_0[0x8];
-    unsigned char messages[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
-};
-static_assert(sizeof(Struct_140965710_slotTable) == 0x10, "Struct_140965710_slotTable layout");
-}
-
 struct TES;
 
 // Opaque_140965710_slotRef: an object the code only passes on; src: SHAPE (class not known)
@@ -124,8 +115,8 @@ extern "C" MistMenu* sub_140965710(char resetMenu /* src: GUESS (medium) */) {
     }
 
     InterfaceStrings* globalCtx = g_pInterfaceStrings;  // src: GUESS (low)
-    Struct_140965710_slotTable* slotTable = (Struct_140965710_slotTable*)g_pUIMessageQueue;  // src: GUESS (medium)
-    unsigned slotCount = ((UIMessageQueue*)slotTable)->poolUsed;  // src: GUESS (medium)
+    UIMessageQueue* slotTable = (UIMessageQueue*)g_pUIMessageQueue;  // src: GUESS (medium)
+    unsigned slotCount = slotTable->poolUsed;  // src: GUESS (medium)
     if (slotCount < 0x40) {
         // inline slot available: construct the entry in place
         Struct_140965710_slot* slot = &((Struct_140965710_slot*)slotTable)[((unsigned long long)slotCount + 0x1c)];  // src: GUESS (medium)
@@ -133,9 +124,9 @@ extern "C" MistMenu* sub_140965710(char resetMenu /* src: GUESS (medium) */) {
         slot->messageType = 1;
         slot->payload = 0;
         slot->isPooled = 1;
-        slotRef = (Opaque_140965710_slotRef*)&((Struct_140965710_slotTable_el*)slotTable)[((unsigned long long)(((UIMessageQueue*)slotTable)->poolUsed) + 0x1c)];
+        slotRef = (Opaque_140965710_slotRef*)&((Struct_140965710_slotTable_el*)slotTable)[((unsigned long long)(slotTable->poolUsed) + 0x1c)];
         ((BSTCommonStaticMessageQueue*)&slotTable->messages)->Push(&slotRef);  // src: GUESS (confidence: medium) (read off the code: vcall BSTCommonStaticMessageQueue)
-        ++((UIMessageQueue*)slotTable)->poolUsed;
+        ++slotTable->poolUsed;
     } else {
         // table full: fall back to a heap-allocated node
         SlotNode* node = new SlotNode();  // src: GUESS (medium)

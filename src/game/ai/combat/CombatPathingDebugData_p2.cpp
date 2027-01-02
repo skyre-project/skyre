@@ -208,7 +208,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
-        this->request = p;
+        this->request = (CombatPathingRequest*)p;
         if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1) {
             ((PolymorphicObject*)old)->DeletingDtor(1);
         }

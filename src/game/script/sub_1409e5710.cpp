@@ -1,6 +1,8 @@
 // name: ScriptCounterBlock::WriteToStream  // src: GUESS (confidence: low) (takes a lock, writes a 32-bit counter delta to a stream with optional byteswap, then fires a callbac)
 // sub_1409e5710: lock-guarded 32-bit stream write (bswap if flagged) with optional callback; releases lock on exit.
 #include <windows.h>
+#include "types/BSStorage.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -29,27 +31,8 @@ static_assert(sizeof(Struct_1409e5710_self) == 0x896C, "Struct_1409e5710_self la
 struct Opaque_1409e5710_cbCtx;
 
 namespace {
-// Struct_1409e5710_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e5710_buf {
-    unsigned char _pad_0[0x10];
-    void* writeCursor;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e5710_buf) == 0x18, "Struct_1409e5710_buf layout");
-}
-
-namespace {
 // Struct_1409e5710_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSStorage at the same offsets
-struct Struct_1409e5710_stream {
-    Struct_1409e5710_unk00* _refCount;  // 00  src: GUESS (low) (field of BSStorage)
-    unsigned char _pad_8[0x4];
-    char swapBytes;  // 0C
-    unsigned char _pad_D[0x3];
-    Struct_1409e5710_buf* streamBuffer;        // 10
-    char useStreamBuffer;                         // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_1409e5710_stream) == 0x20, "Struct_1409e5710_stream layout");
 }
 
 struct Stream;
@@ -86,7 +69,7 @@ struct LockRelease {
 };
 }
 
-extern "C" unsigned char sub_1409e5710(Struct_1409e5710_self* self /* src: GUESS (medium) */, Opaque_1409e5710_cbCtx* cbCtx /* src: GUESS (low) */, Struct_1409e5710_stream* stream /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1409e5710(Struct_1409e5710_self* self /* src: GUESS (medium) */, Opaque_1409e5710_cbCtx* cbCtx /* src: GUESS (low) */, BSStorage* stream /* src: GUESS (medium) */) {
     char* lock = (char*)&self->lock;  // src: GUESS (high) lock guarding the counter block
     LockRelease g{lock};
     BSRecursiveLock_Lock(lock, 0);
@@ -99,13 +82,13 @@ extern "C" unsigned char sub_1409e5710(Struct_1409e5710_self* self /* src: GUESS
     if (stream->useStreamBuffer && stream->streamBuffer) {
         result = BSStorage_PrepareStreamBuffer(stream, 4);
         if (result == 0) {
-            Struct_1409e5710_buf* buf = stream->streamBuffer;  // src: GUESS (medium) output buffer
-            unsigned* dst = (unsigned int*)buf->writeCursor;  // src: GUESS (medium) write cursor
+            BSStorageDefs__StreamBuffer* buf = stream->streamBuffer;  // src: GUESS (medium) output buffer
+            unsigned* dst = (unsigned int*)buf->head;  // src: GUESS (medium) write cursor
             *dst = value;
-            *(char**)&buf->writeCursor += 4;
+            *(char**)&buf->head += 4;
         }
     } else {
-        result = (*(int (**)(void*, unsigned, unsigned*))(stream->_refCount)->unk28)(stream, 4, &value);
+        result = (*(int (**)(void*, unsigned, unsigned*))((*(Struct_1409e5710_unk00 **)stream))->unk28)(stream, 4, &value);
     }
     unsigned char ret = (result == 0);  // src: GUESS (medium) success flag
     if (result == 0) {

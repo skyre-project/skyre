@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with UI3DSceneManager.cpp.
 #include "mem_context.h"
 #include "types/ImageSpaceBaseData.h"
+#include "types/NiUpdateData.h"
 #include "types/NiNode.h"
 #include "types/UI3DSceneManager.h"
 #include <windows.h>
@@ -25,23 +26,6 @@
 #include "types/BSLight.h"
 #include "types/BSShadowLight.h"
 #include "types/ImageSpaceManager.h"
-
-namespace {
-// Struct_1409894d0_scene: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1409894d0_scene {
-    unsigned char _pad_0[0x174];
-    unsigned char port[0x10];         // 174  src: GUESS (low) (field of NiCamera)
-    unsigned int lodAdjust;                // 184  src: GUESS (low) (field of NiCamera)
-};
-}
-
-namespace {
-// Struct_1409894d0_scene_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409894d0_scene_b {
-    unsigned char _pad_0[0x18];
-    void* camera;  // 18  src: GUESS (low) (field of BSCullingProcess)
-};
-}
 
 namespace {
 // Struct_1409894d0_scene_c: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -69,9 +53,6 @@ struct UI3DSceneManager;
 
 // Opaque_14098b120_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14098b120_arg;
-
-// Opaque_14098b120_zeroSlot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14098b120_zeroSlot;
 
 namespace {
 // Struct_14098ad10_menuObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -141,14 +122,6 @@ inline void assignRef(void** slot, void* nv) {
             ((void (*)(void*))(*(const NiRefObject_vtbl**)old)->DeleteThis)(old);  // class: GUESS (confidence: high) (read, not recorded)
     }
 }
-}
-namespace {
-// Struct_1409899c0_DAT_143230a00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409899c0_DAT_143230a00 {
-    unsigned char _pad_0[0x30];
-    long long shadowSceneNode;  // 30  src: GUESS (low) (field of UI3DSceneManager)
-};
-static_assert(sizeof(Struct_1409899c0_DAT_143230a00) == 0x38, "Struct_1409899c0_DAT_143230a00 layout");
 }
 namespace {
 // Struct_1409899c0_DAT_143230740: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -369,14 +342,6 @@ struct Struct_14098aa30_guardPtr {
 static_assert(sizeof(Struct_14098aa30_guardPtr) == 0x8, "Struct_14098aa30_guardPtr layout");
 }
 namespace {
-// Struct_14098af00_self_2: the part of an object this function uses; src: SHAPE (a view, used as UI3DSceneManager by the code it comes from or goes to, field names from there)
-struct Struct_14098af00_self_2 {
-    unsigned char _pad_0[0xF8];
-    unsigned char viewFrustum[0x8];  // F8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14098af00_self_2) == 0x100, "Struct_14098af00_self_2 layout");
-}
-namespace {
 // Struct_14098af00_node_2: the part of an object this function uses; src: SHAPE (a view, used as NiCamera by the code it comes from or goes to, field names from there)
 struct Struct_14098af00_node_2 {
     unsigned char _pad_0[0x150];
@@ -421,14 +386,6 @@ struct Block28 {
     uint32_t f[7];
 };
 }
-namespace {
-// Struct_14098be80_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14098be80_self_h {
-    unsigned char _pad_0[0x38];
-    unsigned char menuObjects[0x8];  // 38  src: GUESS (low) (field of UI3DSceneManager)
-};
-}
-
 // sub_14098ad10  name: UI3DSceneManager::PushLightScheme  // src: LE_MAP (?PushLightScheme@UI3DSceneManager@@QAEXW4INTERFACE_LIGHT_SCHEME@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Sets per-slot float defaults, registers index a2 in the BSTArray at a1+0x98, and records it at a1+0x90.
 void UI3DSceneManager::PushLightScheme(int idx /* src: GUESS (high) */) {
@@ -514,7 +471,7 @@ void UI3DSceneManager::SetCameraLookAt(Opaque_14098b120_arg* arg /* src: GUESS (
         outStruct.f = 1.0f;
         outStruct.p = 0;
         NiCamera_LookAtWorldPoint(camera, arg, &outStruct);
-        Opaque_14098b120_zeroSlot* zeroSlot = 0;  // src: GUESS (medium) zeroed argument for NiAVObject::Update
+        NiUpdateData* zeroSlot = 0;  // src: GUESS (medium) zeroed argument for NiAVObject::Update
         NiAVObject_Update(this->camera, (NiUpdateData*)&zeroSlot);
     }
 }
@@ -529,15 +486,15 @@ unsigned UI3DSceneManager::CreateUICamera() {
     void* block = allocMM(0x188);  // src: GUESS (low)
     NiCamera* cam = block ? NiCamera_ctor(block) : 0;  // src: GUESS (low)
     assignRef(&*(void**)&((UI3DSceneManager*)scene)->camera, cam);
-    _mm_storeu_ps((float*)&((Struct_1409894d0_scene*)*(void**)&((UI3DSceneManager*)scene)->camera)->port[0], _mm_load_ps((float*)kVec4_0_1_1_0));
+    _mm_storeu_ps((float*)&((unsigned char*)((UI3DSceneManager*)scene)->camera->port)[0], _mm_load_ps((float*)kVec4_0_1_1_0));
     float fovConst = fDefaultFOV_Display;  // src: GUESS (low)
-    NiCamera* camObj = (NiCamera*)*(void**)&((UI3DSceneManager*)scene)->camera;  // src: GUESS (medium)
+    NiCamera* camObj = ((UI3DSceneManager*)scene)->camera;  // src: GUESS (medium)
     if (camObj) {
         Frustum fr;
         NiFrustum_ctor_f89d0(&fr.v[0], 0);
         fr.v[5] = fUICameraFarDistance_Interface;
         fr.v[4] = fUICameraNearDistance_Interface;
-        NiCamera* camera = (NiCamera*)*(void**)&((UI3DSceneManager*)scene)->camera;  // src: GUESS (medium)
+        NiCamera* camera = ((UI3DSceneManager*)scene)->camera;  // src: GUESS (medium)
         camera->maxFarNearRatio = fUICameraFarDistance_Interface / fUICameraNearDistance_Interface;
         float aspect = (float)g_BSGraphics_Renderer_Init_07b70_int_33[1] / (float)g_BSGraphics_Renderer_Init_07b70_int_33[0];  // src: GUESS (medium)
         float tanHalf = tanf(fovConst * 0.0026179939f);  // src: GUESS (medium)
@@ -547,16 +504,16 @@ unsigned UI3DSceneManager::CreateUICamera() {
         fr.v[2] = (tanHalf * aspect) * 0.75f;
         fr.ortho = 0;
         NiCamera_SetViewFrustum(camera, &fr.v[0]);
-        camObj = (NiCamera*)*(void**)&((UI3DSceneManager*)scene)->camera;
+        camObj = ((UI3DSceneManager*)scene)->camera;
     }
     float up[3] = {0.0f, 0.0f, 1.0f};
     float dir[3] = {0.0f, -1.0f, 0.0f};
     NiCamera_LookAtWorldPoint(camObj, dir, up);
-    NiCamera* camBytes = (NiCamera*)*(void**)&((UI3DSceneManager*)scene)->camera;  // src: GUESS (low)
+    NiCamera* camBytes = ((UI3DSceneManager*)scene)->camera;  // src: GUESS (low)
     camBytes->minNearPlaneDist = 1.0f;
     u64 zeroTime = 0;  // src: GUESS (low)
     NiAVObject_Update(camBytes, (NiUpdateData*)&zeroTime);
-    ((Struct_1409894d0_scene*)*(void**)&((UI3DSceneManager*)scene)->camera)->lodAdjust = 0;
+    ((UI3DSceneManager*)scene)->camera->lodAdjust = 0.0f;
 
     block = allocMM(0x301F8);
     *(void**)&((UI3DSceneManager*)scene)->cullingProcess = block ? BSCullingProcess_ctor((BSCullingProcess*)block, 0) : 0;  // src: GUESS (low)
@@ -566,7 +523,7 @@ unsigned UI3DSceneManager::CreateUICamera() {
     block = allocMM(0x180);
     assignRef(&*(void**)&((UI3DSceneManager*)scene)->sp3dInterfaceAccum, block ? BSShaderAccumulator_ctor(block, 0x63) : 0);  // src: GUESS (low)
 
-    ((Struct_1409894d0_scene_b*)*(void**)&((UI3DSceneManager*)scene)->cullingProcess)->camera = *(void**)&((UI3DSceneManager*)scene)->camera;
+    ((UI3DSceneManager*)scene)->cullingProcess->camera = ((UI3DSceneManager*)scene)->camera;
     block = allocMM(0x308);
     ShadowSceneNode* container = block ? ShadowSceneNode_ctor(block, 8, 8, 4, 0, 0, 0) : 0;  // src: GUESS (medium)
     *(void**)&((UI3DSceneManager*)scene)->shadowSceneNode = container;
@@ -612,7 +569,7 @@ void UI3DSceneManager::DrawUIElements(int requestedScheme /* src: GUESS (medium)
         if (stateEntry->unk30) {
             sub_14098bf50(stateEntry->unk30);
         }
-        sub_14150e330(((Struct_1409899c0_DAT_143230a00*)UI3DSceneManager_pInstance)->shadowSceneNode, stateEntry->unk28);
+        sub_14150e330((long long)((UI3DSceneManager*)UI3DSceneManager_pInstance)->shadowSceneNode, stateEntry->unk28);
     }
 
     long long cameraOut = 0;  // src: GUESS (low)
@@ -867,7 +824,7 @@ char* UI3DSceneManager::UpdateShadowLights(float* cam /* src: GUESS (medium) */)
                 *(uint32_t*)&maxPt.z = 0;
 
                 float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+                float dist = sqrtf(distSq);  // src: GUESS (medium)
 
                 float minX;  // src: GUESS (medium)
                 float minY;  // src: GUESS (medium)
@@ -976,7 +933,7 @@ void UI3DSceneManager::SyncTransformFromNode() {
         *(uint32_t*)&self->savedTranslateY = node->translateY;
         *(uint32_t*)&self->savedTranslateZ = node->translateZ;
         *(Block36*)&self->savedRotation = *(Block36*)&node->rotation;  // src: GUESS (confidence: low) (read off the code: member Struct_14098af00_node)
-        *(Block28*)((Struct_14098af00_self_2*)self)->viewFrustum = *(Block28*)((Struct_14098af00_node_2*)node)->viewFrustum;
+        *(Block28*)&((UI3DSceneManager*)self)->viewFrustum = *(Block28*)((Struct_14098af00_node_2*)node)->viewFrustum;
     } else {
         // No node: reset to identity (translation from constants, 3x3 matrix = 1.0 diagonal).
         self->savedTranslateX = NiPoint3_ZERO;
@@ -1008,7 +965,7 @@ __int64 UI3DSceneManager::ProcessSlotEntry(unsigned int slotIndex /* src: GUESS 
         void* entry = ((void**)result)[(unsigned __int64)slotIndex];  // src: GUESS (low)
         if (entry) {
             if (slotIndex == 4)
-                return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))MenuLight_AddLights)(entry, 4, ((__int64*)((Struct_14098be80_self_h*)self)->menuObjects)[(__int64)(int)self->currentlightScheme]);
+                return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))MenuLight_AddLights)(entry, 4, ((__int64*)self->menuObjects)[(__int64)(int)self->currentlightScheme]);
             return ((__int64 (*)(void* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */))MenuLight_AddLights)(entry, slotIndex, 0);
         }
     }

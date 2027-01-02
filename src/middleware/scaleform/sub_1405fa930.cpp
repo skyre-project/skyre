@@ -6,25 +6,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405fa930_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fa930_v11 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fa930_v11) == 0xC, "Struct_1405fa930_v11 layout");
-}
-
-namespace {
-// Struct_1405fa930_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fa930_v12 {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fa930_v12) == 0x10, "Struct_1405fa930_v12 layout");
-}
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_1405fa930_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -115,18 +98,18 @@ extern "C" void sub_1405fa930(int requestKind /* src: GUESS (low) */, void* key 
         BSString_Set_0d710((BSStr*)unk28, defaultText, 0);
         pair[0] = 0;
         pair[1] = 0;
-        Struct_1405fa930_v11* controlBlock = (Struct_1405fa930_v11*)sharedOut[1];
+        CountedObject* controlBlock = (CountedObject*)sharedOut[1];
         if (controlBlock) {
             _InterlockedIncrement((volatile long*)&controlBlock->refCount);
-            controlBlock = (Struct_1405fa930_v11*)sharedOut[1];
+            controlBlock = (CountedObject*)sharedOut[1];
         }
         pair[0] = sharedOut[0];
         pair[1] = sharedOut[1];
         BNETRequester_QueueResponse(&requester->responseQueue, pair);
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
-                Struct_1405fa930_v12* releasedBlock = (Struct_1405fa930_v12*)sharedOut[1];
-                void** vt = (void**)releasedBlock->unk00;
+                std__Ref_count_base* releasedBlock = (std__Ref_count_base*)sharedOut[1];
+                void** vt = (void**)releasedBlock->vtbl;
                 ((void (*)(void*))vt[0])(releasedBlock);
                 if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1) {
                     void** vt2 = *(void***)sharedOut[1];

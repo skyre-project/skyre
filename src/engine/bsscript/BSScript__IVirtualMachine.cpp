@@ -6,7 +6,7 @@ extern "C" char DAT_141b23518[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_141497090  name: BSScript::IVirtualMachine::~IVirtualMachine  // src: EXE (RTTI BSScript::IVirtualMachine; scalar deleting destructor slot 0 of vtbl_141b23518)
-// BSScript::IVirtualMachine scalar deleting dtor: set vtable; if (flags & 1) sized-delete(this, 0x10); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IVirtualMachine* BSScript__IVirtualMachine::Destruct_141497090(char flags /* src: GUESS (medium) */) {
     SKD_FN(141497090);
     // Install the IVirtualMachine vtable before any optional free.

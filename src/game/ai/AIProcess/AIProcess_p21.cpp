@@ -1,7 +1,10 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include <math.h>
 #include "types/BSPathingRequest.h"
+#include "types/NiPoint3.h"
+#include "types/RefCountedArray.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/PlayerCharacter.h"
@@ -57,55 +60,12 @@ struct Struct_TESPackage_data {
 }
 
 namespace {
-// Struct_TES_interiorCell_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_TES_interiorCell_el_2 {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
-};
-}
-
-namespace {
-// Struct_AIProcess_high: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_AIProcess_high {
-    unsigned char _pad_0[0x44A];
-    unsigned short unk44A;  // 44A
-};
-}
-
-namespace {
-// Struct_14070ae70_pbuf2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14070ae70_pbuf2 {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14070ae70_DAT_14331c458: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14070ae70_DAT_14331c458 {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14070ae70_ang: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14070ae70_ang {
     unsigned char _pad_0[0x8];
     unsigned int z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14070ae70_ang) == 0xC, "Struct_14070ae70_ang layout");
-}
-
-namespace {
-// Struct_14070ae70_ex: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_14070ae70_ex {
-    unsigned char _pad_0[0x24];
-    unsigned int packageFlags;  // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x3];
-    unsigned char maxSpeed;  // 2B  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14070ae70_ex) == 0x2C, "Struct_14070ae70_ex layout");
 }
 
 namespace {
@@ -150,15 +110,6 @@ static_assert(sizeof(Struct_14070ae70_np) == 0x1C, "Struct_14070ae70_np layout")
 }
 
 namespace {
-// Struct_14070ae70_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14070ae70_old {
-    unsigned char _pad_0[0x18];
-    int refCount;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14070ae70_old) == 0x1C, "Struct_14070ae70_old layout");
-}
-
-namespace {
 // Struct_14070ae70_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14070ae70_path {
     unsigned char _pad_0[0x18];
@@ -167,14 +118,6 @@ struct Struct_14070ae70_path {
 static_assert(sizeof(Struct_14070ae70_path) == 0x1C, "Struct_14070ae70_path layout");
 }
 
-namespace {
-// Struct_14070ae70_furn: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14070ae70_furn {
-    unsigned char _pad_0[0x14];
-    int actorId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14070ae70_furn) == 0x18, "Struct_14070ae70_furn layout");
-}
 struct PlayerCharacter;
 
 // Opaque_14070ae70_mp: an object the code only passes on; src: SHAPE (class not known)
@@ -300,7 +243,7 @@ inline void ObjRelease(char* p) {
 // handle for a ref (sub_14017e640 when it has a handle slot, else the invalid handle)
 inline unsigned HandleOf(char* ref) {
     unsigned h;
-    if (((unsigned)((TESObjectREFR*)ref)->_refCount & 0x3ff) != 0) {
+    if ((((TESObjectREFR*)ref)->_refCount & 0x3ff) != 0) {
         CreateRefHandle(&h, ref);
         return h;
     }
@@ -352,16 +295,16 @@ void AIProcess::ProcessTravel_High(Actor* traveler /* src: GUESS (medium) */, un
     unsigned hbuf[2];
     float pbuf0[4], pbuf1[4], pbuf2[4], pbuf3[4], pbuf4[4], pbuf5[4];
     Opaque_14070ae70_req* req;
-    Struct_14070ae70_old* old;
+    RefCountedArray* old;
     bool failed;
 
     this->GetPackageThatIsRunning();
-    pkg = (TESPackage*)(char*)this->GetPackageThatIsRunning();
+    pkg = this->GetPackageThatIsRunning();
     isStationary = (((char*)traveler) == Player()) ? true : (traveler->IsPathing() == 0);
     startedStationary = isStationary;
     if (!pkg)
         return;
-    kind = (char)(unsigned char)((TESPackage*)pkg)->packData.packType;
+    kind = (char)(unsigned char)pkg->packData.packType;
     if (AIProcess_TestLowProcessFlagsBit6((char*)this))
         return;
     notFar = !(kind == 0xc || kind == 5);
@@ -375,8 +318,8 @@ void AIProcess::ProcessTravel_High(Actor* traveler /* src: GUESS (medium) */, un
         }
         this->AddToProcedureIndexRunning(traveler, 1);
     } else if (kind == 0xf || kind == 0x1c) {
-        if (!(char*)((TESPackage*)pkg)->packLoc ||
-            (TESPackage_GetLocationReference((char*)pkg, traveler) == ((char*)traveler) && PackageLocation_GetLocType((char*)((TESPackage*)pkg)->packLoc) != 3)) {
+        if (!(char*)pkg->packLoc ||
+            (TESPackage_GetLocationReference((char*)pkg, traveler) == ((char*)traveler) && PackageLocation_GetLocType((char*)pkg->packLoc) != 3)) {
             this->AddToProcedureIndexRunning(traveler, 1);
             return;
         }
@@ -396,7 +339,7 @@ have_where:
         if (alt && TESPackage_GetPackageSecondLocation((char*)pkg))
             loc = TESPackage_GetPackageSecondLocation((char*)pkg);
         else
-            loc = (char*)((TESPackage*)pkg)->packLoc;
+            loc = (char*)pkg->packLoc;
         if (loc) {
             char* r = PackageLocation_GetLocReference(loc);
             if (r) {
@@ -424,7 +367,7 @@ have_loc:
             goto label58;
         if (TESObjectREFR_IsFurniture_ffa40((char*)locationRef)) {
             if ((char*)tgt == (char*)locationRef && ((flags & 0x3c000) == 0xc000 || (flags & 0x3c000) == 0x1c000)) {
-                if (((unsigned)((TESPackage*)pkg)->packData.packFlags & 2) && !(char*)((TESPackage*)pkg)->packTarg)
+                if ((pkg->packData.packFlags & 2) && !(char*)pkg->packTarg)
                     *(unsigned*)&this->high->evaluatePackageTimer = 0;
                 goto label45;
             }
@@ -466,7 +409,7 @@ label58:
             }
         }
         if (alt)
-            arrived = ((TESPackage*)pkg)->IsActorAtSecondLocation((Actor*)cur, traveler, false, -1.0f, false);
+            arrived = pkg->IsActorAtSecondLocation((Actor*)cur, traveler, false, -1.0f, false);
         else
             arrived = ((unsigned char (*)(char*, char*, void*, float, char))(*(const TESPackage_vtbl**)pkg)->IsActorAtLocation)((char*)pkg, (char*)traveler, 0, -1.0f, 0);
         if (Actor_DoesFly((char*)traveler)) {
@@ -487,9 +430,9 @@ label58:
         }
         {
             char* proc = (char*)this->middleHigh;
-            float dy = *(float*)&((MiddleHighProcessData*)proc)->actorMountPosition.y - traveler->data.location.y;
-            float dx = *(float*)&((MiddleHighProcessData*)proc)->actorMountPosition.x - traveler->data.location.x;
-            if (((char*)traveler) == Player() || !(_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy))) > ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue) ||
+            float dy = *&((MiddleHighProcessData*)proc)->actorMountPosition.y - traveler->data.location.y;
+            float dx = *&((MiddleHighProcessData*)proc)->actorMountPosition.x - traveler->data.location.x;
+            if (((char*)traveler) == Player() || !(sqrtf(dx * dx + dy * dy) > ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fAIMarkerDestinationRadius)->settingValue) ||
                 Actor_DidPathingFail((char*)traveler)) {
                 traveler->StopMoving(1.0f, 0, 0);
                 traveler->SetPosition((unsigned*)&this->middleHigh->actorMountPosition, true);
@@ -521,7 +464,7 @@ label58:
             ((BSPathingRequest*)r)->goal.targetPoint.x = 0.0f;
             ((BSPathingRequest*)r)->goal.targetAngleTolerance = ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fFurnitureMarkerAngleTolerance)->settingValue * kDegToRad;
             ((BSPathingRequest*)r)->searchParameters.flags &= 0xfffe;
-            BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(r, ((Struct_14070ae70_furn*)furn)->actorId);
+            BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(r, ((TESObjectREFR*)furn)->formID);
             lo = ((ActorState*)&((PathingRequest*)furn)->actorAttributes)->DoGetMovementWidth();
             hi = ((ActorState*)&((PathingRequest*)furn)->actorAttributes)->DoGetMovementLength();
             half = (hi - lo) * 0.5f;
@@ -535,7 +478,7 @@ label58:
                     _InterlockedIncrement((volatile long*)&np->refCount);
                     path = (Struct_14070ae70_path*)np;
                 }
-                old = (Struct_14070ae70_old*)(((BSPathingRequest*)r)->restrictions.avoidNodeArray);
+                old = (RefCountedArray*)(((BSPathingRequest*)r)->restrictions.avoidNodeArray);
                 if ((char*)old != (char*)path) {
                     if (path)
                         _InterlockedIncrement((volatile long*)&path->refCount);
@@ -617,8 +560,8 @@ label58:
     }
     if (tgt && AIProcess_CalculateFurnitureEntryPointandAnimation(this, (char*)traveler)) {
         char* proc = (char*)this->middleHigh;
-        if (!(*(float*)&((clib::NiPoint3*)NiPoint3_ZERO)->x != *(float*)&((MiddleHighProcessData*)proc)->furniturePathPoint.x || *(float*)&((clib::NiPoint3*)NiPoint3_ZERO)->y != ((MiddleHighProcessData*)proc)->furniturePathPoint.y ||
-              ((Struct_14070ae70_DAT_14331c458*)NiPoint3_ZERO)->z != ((MiddleHighProcessData*)proc)->furniturePathPoint.z))
+        if (!(*&((clib::NiPoint3*)NiPoint3_ZERO)->x != *&((MiddleHighProcessData*)proc)->furniturePathPoint.x || *&((clib::NiPoint3*)NiPoint3_ZERO)->y != ((MiddleHighProcessData*)proc)->furniturePathPoint.y ||
+              ((NiPoint3*)NiPoint3_ZERO)->z != ((MiddleHighProcessData*)proc)->furniturePathPoint.z))
             goto label148;
         if (((char*)traveler) == Player()) {
             ((Actor*)Player())->StopMoving(1.0f, 0, 0);
@@ -729,7 +672,7 @@ label148:
 
 label216:
     radius = TESPackage_GetPackageRadiusActorToLocation((char*)pkg, (char*)traveler, alt);
-    if (pkg->packData.packType == 5 && TESPackage_GetLocationCell((char*)pkg, traveler) && (((Struct_TES_interiorCell_el_2*)(TESPackage_GetLocationCell((char*)pkg, traveler)))->unk40 & 1))
+    if (pkg->packData.packType == 5 && TESPackage_GetLocationCell((char*)pkg, traveler) && ((*(unsigned char*)&((TESObjectCELL*)(TESPackage_GetLocationCell((char*)pkg, traveler)))->cellFlags) & 1))
         radius = 20.0f;
     if (arrived) {
         if (!isStationary && !Actor_DidPathingFail((char*)traveler))
@@ -744,7 +687,7 @@ label216:
             char* hp = (char*)this->high;
             if (*(unsigned short*)&((HighProcessData*)hp)->procedureUseCount) {
                 *(unsigned short*)&((HighProcessData*)hp)->procedureUseCount = 0;
-                ((Struct_AIProcess_high*)(*(char**)&this->high))->unk44A = 0xffff;
+                (*(unsigned short*)&this->high->shotsToFire) = 0xffff;
             }
         }
         if (notFar && locationRef && TESObjectREFR_IsFurniture_ffa40((char*)locationRef)) {
@@ -757,8 +700,8 @@ label216:
                 char* cell = (char*)traveler->parentCell;
                 if (!cell || !(*(unsigned char*)&((TESObjectCELL*)cell)->cellFlags & 1) || cell == (char*)tgt->parentCell) {
                     if (sitSleepState == 3 || sitSleepState == 7) {
-                        if ((pkg->packData.packFlags & 2) && !*(char**)&((TESPackage*)pkg)->packTarg)
-                            *(unsigned*)&((HighProcessData*)(*(char**)&this->high))->evaluatePackageTimer = 0;
+                        if ((pkg->packData.packFlags & 2) && !*(char**)&pkg->packTarg)
+                            *(unsigned*)&this->high->evaluatePackageTimer = 0;
                         if (advanceProcedure)
                             this->AddToProcedureIndexRunning(traveler, 1);
                     } else {
@@ -784,31 +727,31 @@ label216:
                     goto label274;
                 }
             } else if (((locationRef && (char*)locationRef->data.objectReference == *(char**)pXMarkerHeading) ||
-                        (*(char**)&((TESPackage*)pkg)->packLoc && PackageLocation_GetLocType(*(char**)&((TESPackage*)pkg)->packLoc) == 3)) &&
+                        (*(char**)&pkg->packLoc && PackageLocation_GetLocType(*(char**)&pkg->packLoc) == 3)) &&
                        !Actor_DidPathingFail((char*)traveler) && !sitSleepState) {
                 char* hp = (char*)this->high;
                 if (!hp || !*(unsigned char*)&((HighProcessData*)hp)->forceRotate) {
                     if (locationRef)
                         Actor_RequestRotate_a5cc0(traveler, locationRef->data.angle.z, ((Struct_14070ae70_fAIFurnitureDestinationRadius*)fHeadingMarkerAngleTolerance)->settingValue * kDegToRad);
                     else
-                        Actor_RequestRotate_a5cc0(traveler, ((Struct_14070ae70_pbuf2*)(((char* (*)(char*, float*))(*(const Actor_vtbl**)traveler)->GetStartingAngle)((char*)traveler, pbuf2)))->z, -1.0f);  // class: GUESS (confidence: medium) (read, not recorded)
+                        Actor_RequestRotate_a5cc0(traveler, ((NiPoint3*)(((char* (*)(char*, float*))(*(const Actor_vtbl**)traveler)->GetStartingAngle)((char*)traveler, pbuf2)))->z, -1.0f);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
             if (advanceProcedure)
                 this->AddToProcedureIndexRunning(traveler, 1);
         }
     label274:
-        if ((pkg->packData.packFlags & 2) && !TESPackage_GetOncePerDay((char*)pkg) && !*(char**)&((TESPackage*)pkg)->packTarg)
-            *(unsigned*)&((HighProcessData*)(*(char**)&this->high))->evaluatePackageTimer = 0;
+        if ((pkg->packData.packFlags & 2) && !TESPackage_GetOncePerDay((char*)pkg) && !*(char**)&pkg->packTarg)
+            *(unsigned*)&this->high->evaluatePackageTimer = 0;
         if (TESPackage_GetOncePerDay((char*)pkg)) {
-            char* packageSchedule = (char*)&((TESPackage*)pkg)->packSched;
+            char* packageSchedule = (char*)&pkg->packSched;
             if ((!packageSchedule || !pkg->packSched.psData.duration) && pkg->packData.packType == 6)
                 Actor_SetRunOnceExtraPackage(traveler, (char*)pkg, (unsigned char)Calendar_GetDay(*(char**)Calendar_pInstance));
         }
         {
             char* ex = this->currentPackage.package ? (char*)&this->currentPackage : 0;
             char* proc = (char*)this->middleHigh;
-            if (!((unsigned char*)&((MiddleHighProcessData*)proc)->aimingTarget)[1] && ex && (((Struct_14070ae70_ex*)ex)->packageFlags & 0x200000)) {
+            if (!((unsigned char*)&((MiddleHighProcessData*)proc)->aimingTarget)[1] && ex && (((clib::ActorPackage*)ex)->modifiedPackageFlag & 0x200000)) {
                 InventoryEntryData* o;
                 InventoryEntryData* res;
                 ((unsigned char*)&((MiddleHighProcessData*)proc)->aimingTarget)[1] = 1;
@@ -1020,7 +963,7 @@ label216:
         rq->goal.location.clientData = (rq->goal.location.clientData & 0xfe) | 2;
         {
             void* ex = AIProcess_GetActorPackage(this);
-            if (ex && (((Struct_14070ae70_ex*)ex)->packageFlags & 0x2000)) {
+            if (ex && (((clib::ActorPackage*)ex)->modifiedPackageFlag & 0x2000)) {
                 Opaque_14070ae70_mp* mp = 0;
                 traveler->MakeMovementParametersRun((Opaque_1406a6750_outParams__p*)&mp);
                 SetRefCountedFieldF8((char*)rq, (char**)&mp);
@@ -1058,7 +1001,7 @@ label422:
         goto label480;
     {
         Actor* mk = 0;  // v195
-        char* loc = *(char**)&((TESPackage*)pkg)->packLoc;
+        char* loc = *(char**)&pkg->packLoc;
         if (loc) {
             char* r = PackageLocation_GetLocReference(loc);  // v224
             char* hr = 0;  // v199
@@ -1123,8 +1066,8 @@ label422:
         } else {
             void* ex = AIProcess_GetActorPackage(this);
             unsigned speed;
-            if (ex && (((Struct_14070ae70_ex*)ex)->packageFlags & 0x2000)) {
-                unsigned char lo = ((Struct_14070ae70_ex*)ex)->maxSpeed;
+            if (ex && (((clib::ActorPackage*)ex)->modifiedPackageFlag & 0x2000)) {
+                unsigned char lo = ((clib::ActorPackage*)ex)->preferredSpeed;
                 unsigned char pv = TESPackage_QMaxSpeed((char*)pkg);
                 if (lo >= pv)
                     pv = lo;
@@ -1156,7 +1099,7 @@ label51:
     goto label484;
 
 label426:
-    AIProcess_SetProcedureIndexRunning(this, TESPackage_GetProcedureCountForType(*(unsigned*)&((TESPackage*)pkg)->procedureType) - 1);
+    AIProcess_SetProcedureIndexRunning(this, TESPackage_GetProcedureCountForType(pkg->procedureType) - 1);
     goto label484;
 
 label45:

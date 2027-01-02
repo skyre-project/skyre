@@ -90,15 +90,6 @@ static_assert(sizeof(Struct_140b10090_dstBase) == 0x16, "Struct_140b10090_dstBas
 }
 
 namespace {
-// Struct_140b10090_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b10090_v13 {
-    unsigned char _pad_0[0x30];
-    int trackCount;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b10090_v13) == 0x34, "Struct_140b10090_v13 layout");
-}
-
-namespace {
 // Struct_140b10090_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b10090_v46 {
     unsigned char _pad_0[0x14];
@@ -191,8 +182,8 @@ extern "C" __int64 sub_140b10090(__m128* state /* src: GUESS (low) */, hkbContex
             if (idx1 >= 0 && idx1 < boneLimit) {
                 int16_t boneThird = ((Struct_140b10090_a1*)state)->thirdMatchBone;
                 if (boneThird >= 0 && boneThird < boneLimit && boneA != idx1 && idx1 != boneThird && boneThird != boneA) {
-                    Struct_140b10090_v13* partialPose = (Struct_140b10090_v13*)charSetup->partialPose;
-                    int32_t trackCount = partialPose->trackCount;
+                    hkaSkeleton* partialPose = (hkaSkeleton*)charSetup->partialPose;
+                    int32_t trackCount = partialPose->bones.size;
                     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     int32_t partialBytes = (trackCount * 0x30 + 0x7F) & ~0x7F;
                     char* partialBuf = (char*)lifo1->stack.cur;

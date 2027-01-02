@@ -2,21 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14134a900: init-or-dispatch helper; returns a2 (out record {ptr, sub_141309e30})
 #include "bnet_http_response.h"
+#include "types/bnet__Request.h"
 
-namespace {
-// Struct_14134a900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14134a900_a1 {
-    unsigned char _pad_0[0x23028];
-    void* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14134a900_a1) == 0x23030, "Struct_14134a900_a1 layout");
-}
 extern "C" void bnet_Request_KeepResponse_4ae70(void* a, void* b);  // 14134ae70
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
-extern "C" void* sub_14134a900(Struct_14134a900_a1* self /* src: GUESS (medium) */, void* answerOut /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) throw(...) {
+extern "C" void* sub_14134a900(bnet__Request* self /* src: GUESS (medium) */, void* answerOut /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) throw(...) {
     bnet_Request_KeepResponse_4ae70(self, object);
     long long errorCode = bnet_Mods_MapError(object->status, object->code,
                                              object->context);

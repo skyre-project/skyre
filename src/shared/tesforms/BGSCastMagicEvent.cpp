@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BGSCastMagicEvent.h"
+#include "types/BGSStoryEventManager.h"
 #include "types/MagicItem.h"
 #include "types/BGSLocation.h"
 #include "types/TESObjectREFR.h"
@@ -15,8 +16,6 @@ extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);
 struct BGSStoryEventManager;
 // Opaque_14052fe10_recordArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14052fe10_recordArg;
-// Opaque_140531190_storyEventMgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140531190_storyEventMgr;
 struct IAllocatorFunctor;
 extern "C" void* BGSStoryEventManager_func();
 extern "C" unsigned int BGSStoryEventManager_RegisterEvent(BGSStoryEventManager* self, void* str, void* p3, void* ptr, unsigned char flagIn);
@@ -115,7 +114,7 @@ long long BGSCastMagicEvent::CreateMembers(s64 eventResult /* src: GUESS (low) *
         BGSStoryEventMember_ctor(BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCastMagicEvent_MemberArray + 0x18ULL * idx4, 1, str_SpellForm, str_F1);
 
     // sub_14036dc90 is BGSStoryEventManager::func and returns the event manager; sub_1405330a0 is AppendRecord.
-    Opaque_140531190_storyEventMgr* storyEventMgr /* src: GUESS (medium) */ = (Opaque_140531190_storyEventMgr*)BGSStoryEventManager_func();
-    BGSCastMagicEvent_uiIndex = BGSStoryEventManager_RegisterEvent((BGSStoryEventManager*)storyEventMgr, eventRecord, eventTag, &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCastMagicEvent_MemberArray, eventFlag);
+    BGSStoryEventManager* storyEventMgr /* src: GUESS (medium) */ = (BGSStoryEventManager*)BGSStoryEventManager_func();
+    BGSCastMagicEvent_uiIndex = BGSStoryEventManager_RegisterEvent(storyEventMgr, eventRecord, eventTag, &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSCastMagicEvent_MemberArray, eventFlag);
     return eventResult;
 }

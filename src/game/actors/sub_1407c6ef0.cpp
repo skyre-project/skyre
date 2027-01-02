@@ -5,14 +5,6 @@
 #include "types/NiObjectNET.h"
 #include "types/FixedStrings.h"
 
-namespace {
-// Struct_1407c6ef0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407c6ef0_a1 {
-    unsigned char _pad_0[0x38];
-    void* graphManagerHolder;  // 38  src: GUESS (medium)
-};
-}
-
 // Opaque_1407c6ef0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407c6ef0_arg;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
@@ -21,6 +13,6 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" long long sub_1407c6ef0(Opaque_1407c6ef0_arg* arg /* src: GUESS (low) */, Actor* obj /* src: GUESS (medium) */) {
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) singleton base, offset 0x518 used
     // Interface sub-object at Actor+0x38 (the __vftable_IAnimationGraphManagerHolder_ slot).
-    IAnimationGraphManagerHolder* animGraphHolder = (IAnimationGraphManagerHolder*)&(((Struct_1407c6ef0_a1*)obj)->graphManagerHolder);  // src: GUESS (medium) interface sub-object
+    IAnimationGraphManagerHolder* animGraphHolder = (IAnimationGraphManagerHolder*)&(static_cast<IAnimationGraphManagerHolder&>(*(obj)));  // src: GUESS (medium) interface sub-object
     return ((long long (*)(void*, void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)animGraphHolder)->GetGraphVariableImpl1)(animGraphHolder, &fixedStrings->direction, arg);
 }

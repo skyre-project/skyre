@@ -2,6 +2,7 @@
 // Layout: types/NiPathController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiPathController.cpp.
 #include "types/NiPosDataKey.h"
+#include "engine_views.h"
 #include "types/NiObject.h"
 #include "types/NiFloatData.h"
 #include "types/NiRefObject.h"
@@ -16,33 +17,6 @@
 #include <math.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f82170_countOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f82170_countOwner {
-    unsigned char _pad_0[0x10];
-    unsigned int elemCount;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f82170_countOwner) == 0x14, "Struct_140f82170_countOwner layout");
-}
-
-namespace {
-// Struct_140f82170_newObj58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f82170_newObj58 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f82170_newObj58) == 0xC, "Struct_140f82170_newObj58 layout");
-}
-
-namespace {
-// Struct_140f83e00_curve: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f83e00_curve {
-    unsigned char _pad_0[0x10];
-    int keyCount;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f83e00_curve) == 0x14, "Struct_140f83e00_curve layout");
-}
 
 // Opaque_140f82170_newBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f82170_newBuffer;
@@ -86,7 +60,7 @@ unsigned int NiPathController::CopyMembers(NiPathController* pkDest /* name src:
     // Refcounted pointer at 0x58: clone the source object, swap it into dst with refcount handling.
     void* srcObj58 = this->pathData;  // this: GUESS (low)
     if (srcObj58) {
-        Struct_140f82170_newObj58* newObj58 = (Struct_140f82170_newObj58*)(*(void* (**)(void*, void*))(*(char**)srcObj58 + 0xB8))(srcObj58, kCloning);  // this: GUESS (low)
+        CountedObject* newObj58 = (CountedObject*)(*(void* (**)(void*, void*))(*(char**)srcObj58 + 0xB8))(srcObj58, kCloning);  // this: GUESS (low)
         NiRefObject* oldObj58 = (NiRefObject*)pkDest->pathData;  // this: GUESS (low)
         if ((volatile long*)oldObj58 != (volatile long*)newObj58) {
             if (newObj58)
@@ -163,10 +137,10 @@ unsigned int NiPathController::CopyMembers(NiPathController* pkDest /* name src:
 
     // Buffer at 0x68 is copied with size 4 * (count at source 0x58 + 0x10).
     if (this->pfPartialLength) {
-        Struct_140f82170_countOwner* countOwner = (Struct_140f82170_countOwner*)this->pathData;  // this: GUESS (low)
+        NiPosData* countOwner = (NiPosData*)this->pathData;  // this: GUESS (low)
         unsigned int elemCount;  // this: GUESS (low)
         if (countOwner)
-            elemCount = countOwner->elemCount;
+            elemCount = countOwner->numKeys;
         else
             elemCount = 0;
         unsigned long long byteCount = 4ULL * elemCount;  // this: GUESS (medium)
@@ -338,7 +312,7 @@ float* NiPathController::GetPercentLoc(float t /* src: GUESS (medium) */, unsign
         long long v;
         float z;
     };
-    Struct_140f83e00_curve* curve;  // src: GUESS (low)
+    NiPosData* curve;  // src: GUESS (low)
     unsigned loIndex;  // src: GUESS (medium)
     float wrapped;  // src: GUESS (medium)
     int keyCount;  // src: GUESS (medium)
@@ -357,11 +331,11 @@ float* NiPathController::GetPercentLoc(float t /* src: GUESS (medium) */, unsign
     long long base;  // src: GUESS (low)
     Out o;  // src: GUESS (low)
 
-    curve = (Struct_140f83e00_curve*)*(long long*)&this->pathData;
+    curve = (NiPosData*)*(long long*)&this->pathData;
     loIndex = 0;
     wrapped = t;
     if (curve)
-        keyCount = curve->keyCount;
+        keyCount = curve->numKeys;
     else
         keyCount = 0;
     frac = 0.0f;
@@ -417,7 +391,7 @@ float* NiPathController::GetPercentLoc(float t /* src: GUESS (medium) */, unsign
                     frac, base + seg * stride, base + hiIndex * stride, &o);
                 float* comps = (float*)&o;  // src: GUESS (low)
                 float lenSq = (comps[1] * comps[1] + comps[0] * comps[0]) + comps[2] * comps[2];  // src: GUESS (low)
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (low)
+                float len = sqrtf(lenSq);  // src: GUESS (low)
                 frac = frac - (residual / len);
             }
             loIndex = seg;
@@ -493,7 +467,7 @@ float NiPathController::PathSpeed(int indexA /* src: GUESS (low) */, int indexB 
     float x = *(float*)&out.q;  // src: GUESS (high)
     float y = ((float*)&out.q)[1];  // src: GUESS (high)
     float s = (y * y + x * x) + out.f * out.f;  // src: GUESS (high)
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+    return sqrtf(s);
 }
 
 // sub_140f83250  name: NiPathController::GenPathInterp  // src: FO4_PDB (NiPathController::GenPathInterp, Diaphora partial match (Local affinity, ratio 0.767), agrees with candidate rank 1)

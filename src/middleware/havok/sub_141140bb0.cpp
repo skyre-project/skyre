@@ -1,6 +1,8 @@
 // name: hkgpMesh::explodeParts  // src: LE_MAP (?explodeParts@hkgpMesh@@QBEHAAV?$hkArray@PAVhkgpMesh@@UhkContainerHeapAllocator@@@@_N11W4eHollows@1@@Z, matched by the vtables it references: TreeTreeCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkA...)
 // sub_141140bb0: splits connected components, builds sub-geometries, resolves containment/overlaps, and optionally sorts/scales
+#include "havok_null_edge.h"
 #include "types/hkgpMesh.h"
+#include "types/hkReferencedObject.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/Struct_1411437e0.h"
 #include <windows.h>
@@ -30,15 +32,6 @@ static_assert(sizeof(Struct_141140bb0_newFace) == 0x30, "Struct_141140bb0_newFac
 }
 
 namespace {
-// Struct_141140bb0_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141140bb0_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short allocSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141140bb0_mem) == 0xA, "Struct_141140bb0_mem layout");
-}
-
-namespace {
 // Struct_141140bb0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141140bb0_n {
     unsigned char _pad_0[0x20];
@@ -63,15 +56,6 @@ struct Struct_141140bb0_ePtr {
     int componentIndex;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141140bb0_ePtr) == 0x54, "Struct_141140bb0_ePtr layout");
-}
-
-namespace {
-// Struct_141140bb0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141140bb0_obj {
-    unsigned char _pad_0[0x40];
-    void* unk40;  // 40
-};
-static_assert(sizeof(Struct_141140bb0_obj) == 0x48, "Struct_141140bb0_obj layout");
 }
 
 namespace {
@@ -205,11 +189,8 @@ extern "C" void** DAT_1420bce08;
 extern "C" unsigned int DAT_14325a844;
 extern "C" __m128 DAT_1419ba670;
 extern "C" __m128 DAT_1419eb2f0;
-extern "C" int DAT_14333ae40;
-extern "C" __m128 DAT_14333ae30;
 extern "C" void* vtbl_141a98dd0[];
 extern "C" void* vtbl_141a98db8[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" int hkgpMesh_countParts(hkgpMesh* self);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
@@ -226,8 +207,6 @@ extern "C" long long hkgpAbstractMeshDefinitions_List_allocate_52240(char* self,
 extern "C" void hkgpMesh_computeVertexNormals(void* self);  // 141146490
 extern "C" void hkgpMesh_buildTriangleTree(char* mesh, float padScale);  // 141143cd0
 extern "C" bool hkgpMesh_isClosedManifold(void* self);  // 141140160
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void hkgpMesh_locate(void* mesh, void* point, void* location, bool useTree);  // 141142d30
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryTreeTree(void* treeA, void* treeB, void* collector);  // 14113f420
 extern "C" int hkGeometryProcessing_checkTrianglesIntersection(__m128* a1, __m128* a2);  // 141120070
@@ -300,9 +279,9 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
         if ((int)compIdx != -1) {
             if (!outBase[compIdx]) {
                 void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                Struct_141140bb0_mem* mem = (Struct_141140bb0_mem*)(*(void*(__fastcall**)(void*, intptr_t))(*(char**)tls[11] + 8))(tls[11], 0x120);
-                mem->allocSize = 0x120;
-                Struct_141140bb0_obj* obj = (Struct_141140bb0_obj*)hkgpMesh_ctor(mem);
+                hkReferencedObject* mem = (hkReferencedObject*)(*(void*(__fastcall**)(void*, intptr_t))(*(char**)tls[11] + 8))(tls[11], 0x120);
+                mem->memSizeAndFlags = 0x120;
+                hkgpMesh* obj = (hkgpMesh*)hkgpMesh_ctor(mem);
                 outBase[compIdx] = (char*)obj;
                 obj->unk40 = mesh->unk40;
             }
@@ -389,15 +368,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                     qctx.f40 = 0x7F7FFFEE;
                     qctx.hit = 0;
                     qctx.f48 = 0;
-                    if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
-                        if (hkgpMeshBase_Edge_null_guard == -1) {
-                            *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;
-                            ((int*)&hkgpMeshBase_Edge_null_e)[2] = 0;
-                            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
-                        }
-                    }
-                    qctx.m50 = hkgpMeshBase_Edge_null_e;
+                    qctx.m50 = havok::NoMeshEdgeAs<__m128>();
                     hkgpMesh_locate(objB, n->position, &qctx, true);
                     if (!qctx.hit)
                         goto next_p;
@@ -410,15 +381,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                     qctx.f40 = 0x7F7FFFEE;
                     qctx.hit = 0;
                     qctx.f48 = 0;
-                    if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
-                        if (hkgpMeshBase_Edge_null_guard == -1) {
-                            *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;
-                            ((int*)&hkgpMeshBase_Edge_null_e)[2] = 0;
-                            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
-                        }
-                    }
-                    qctx.m50 = hkgpMeshBase_Edge_null_e;
+                    qctx.m50 = havok::NoMeshEdgeAs<__m128>();
                     hkgpMesh_locate(objA, n->position, &qctx, true);
                     if (!qctx.hit)
                         goto next_p;
@@ -437,15 +400,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                     qctx.m0 = kVec4_Zero_copy2;
                     qctx.m1 = kVec4_Zero_copy2;
                     qctx.m2 = kVec4_Zero_copy2;
-                    if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {
-                        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
-                        if (hkgpMeshBase_Edge_null_guard == -1) {
-                            *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;
-                            ((int*)&hkgpMeshBase_Edge_null_e)[2] = 0;
-                            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
-                        }
-                    }
-                    qctx.m50 = hkgpMeshBase_Edge_null_e;
+                    qctx.m50 = havok::NoMeshEdgeAs<__m128>();
                     hkgpMesh_locate(objB, &edgeMapStorage, &qctx, true);
                     if (!qctx.hit)
                         goto next_p;

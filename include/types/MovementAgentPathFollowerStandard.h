@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct PathIdleData;
 struct IPathFollowerState;
 struct MovementControllerNPC;
 struct MovementPathRecord;
@@ -111,7 +112,7 @@ struct MovementAgentPathFollowerStandard {
     unsigned char _pad_11C[0x4];
     PathingRequest* request;                  // 120  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::spRequest (old: pathingRequest)
     MovementPathRecord* path;                 // 128  (retail code: MovementPathRecord)  // src: FO4_PDB +0x128 (old: unk128)
-    void* storedIdle;                         // 130  // src: FO4_PDB +0x130 (old: unk130)
+    PathIdleData* storedIdle;                 // 130  // src: FO4_PDB +0x130 (old: unk130)  // type src: FO4_PDB
     void* pathDebugGeometry;                  // 138  // src: FO4_PDB +0x138 (old: unk138)
     void* currentStateDebugGeometry;          // 140  // src: FO4_PDB +0x140 (old: unk140)
     IPathFollowerState* currentState;         // 148  (run time: IPathFollowerState)  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::pCurrentState (set to the active state object when each state starts in both games)
@@ -182,7 +183,7 @@ struct MovementAgentPathFollowerStandard {
     SKD_METHOD bool ShouldRotateAtGoal();               // sub_1411d16a0
     SKD_METHOD float ComputeDistanceToCurrentGoal(float scale /* src: GUESS (low) */); // sub_1411d18a0
     SKD_METHOD float ComputePointOnGoalRadiusParameter(); // sub_1411d19a0
-    SKD_METHOD double GetPathEndThreshold();            // sub_1411d1bb0
+    SKD_METHOD float GetPathEndThreshold();             // sub_1411d1bb0
     SKD_METHOD void UpdateGoalValue(Opaque_1411d1c80_queryCtx* queryCtx /* src: GUESS (low) */, unsigned int recordIndex /* src: GUESS (medium) */); // sub_1411d1c80
     SKD_METHOD long long PlayActionAtNode(char* queryArg /* src: GUESS (low) */, unsigned int index /* src: GUESS (high) */);   // sub_1411d1e20
     SKD_METHOD bool TryComputeTargetAngles(NiPoint3* arg2 /* src: GUESS (low) */, NiPoint3* arg3 /* src: GUESS (low) */, NiPoint3* arg4 /* src: GUESS (low) */); // sub_1411d2170

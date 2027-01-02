@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkaPose.h"
 
 namespace {
 // one hkbHandIkModifier::Hand record (0x60 bytes); src: SHAPE (Havok hand layout, only the fields used here)
@@ -33,18 +34,10 @@ struct Struct_140b13000_transform {
 static_assert(sizeof(Struct_140b13000_transform) == 0x30, "Struct_140b13000_transform layout");
 
 // hkaPose, prefix; src: SHAPE
-struct Struct_140b13000_pose {
-    unsigned char _pad_0[0x18];
-    Struct_140b13000_transform* modelPose;  // 18  // src: GUESS (confidence: high) (hkaPose::m_modelPose data)
-    unsigned char _pad_20[0x8];
-    unsigned int* boneFlags;  // 28  // src: GUESS (confidence: high) (hkaPose::m_boneFlags data, bit 2 = model dirty)
-};
-static_assert(sizeof(Struct_140b13000_pose) == 0x30, "Struct_140b13000_pose layout");
-static_assert(offsetof(Struct_140b13000_pose, boneFlags) == 0x28, "boneFlags offset");
 }
 
-extern "C" Struct_140b13000_transform* hkaPose_calculateBoneModelSpace(Struct_140b13000_pose* self, int idx);  // 140aa0650
-extern "C" __m128* hkaPose_accessBoneModelSpace(Struct_140b13000_pose* pose, int idx, int propagate);  // 140a9fc60
+extern "C" Struct_140b13000_transform* hkaPose_calculateBoneModelSpace(hkaPose* self, int idx);  // 140aa0650
+extern "C" __m128* hkaPose_accessBoneModelSpace(hkaPose* pose, int idx, int propagate);  // 140a9fc60
 extern "C" void hkQuaternion_setAxisAngle(__m128* out, const __m128* axis, float angle);  // 140aa46d0
 extern "C" float acosf_a98fa(float x);  // 1415a98fa: acosf
 
@@ -87,12 +80,12 @@ static __forceinline __m128 InvSqrt(__m128 lengthSq) {
 
 extern "C" void sub_140b13000(Struct_140b13000_modifier* self /* src: GUESS (high) */, int hand /* src: GUESS (high) */,
                               float onFraction /* src: GUESS (high) */, const __m128* normalMS /* src: GUESS (high) */,
-                              const void* worldFromModel /* src: GUESS (medium) */, Struct_140b13000_pose* pose /* src: GUESS (high) */) {
+                              const void* worldFromModel /* src: GUESS (medium) */, hkaPose* pose /* src: GUESS (high) */) {
     (void)worldFromModel;
     Struct_140b13000_hand* handData = &self->hands[hand];
     const int wrist = handData->wristIndex;
 
-    Struct_140b13000_transform* wristMS = (pose->boneFlags[wrist] & 2) ? hkaPose_calculateBoneModelSpace(pose, wrist) : &pose->modelPose[wrist];
+    Struct_140b13000_transform* wristMS = (((unsigned int *)pose->boneFlags)[wrist] & 2) ? hkaPose_calculateBoneModelSpace(pose, wrist) : &((Struct_140b13000_transform *)pose->modelSpacePose)[wrist];
 
     const __m128 boneRot = wristMS->rotation;
     const __m128 target = *normalMS;

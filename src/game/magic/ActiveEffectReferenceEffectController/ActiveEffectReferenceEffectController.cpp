@@ -46,7 +46,7 @@ struct ListNode {
 }
 
 // sub_1405bebb0  name: ActiveEffectReferenceEffectController::~ActiveEffectReferenceEffectController  // src: COMMONLIB (vtable slot 0x0: ~ActiveEffectReferenceEffectController() override)
-// Scalar deleting destructor: base dtor sub_1405dc640(this); if (flags & 1) free(this, 0x20); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ActiveEffectReferenceEffectController* ActiveEffectReferenceEffectController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405bebb0);
     ReferenceEffectController_dtor_dc640((void**)this);  // src: GUESS (low)

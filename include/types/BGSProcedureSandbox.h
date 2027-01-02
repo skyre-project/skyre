@@ -73,7 +73,7 @@ struct BGSProcedureSandbox : public BGSProcedureTyped {
     SKD_METHOD long long InitActorLocation(long long* ctx /* src: GUESS (low) */, BGSVisitProceduresInitActorLocation* outRec /* src: GUESS (medium) */); // sub_14047da90
     SKD_METHOD long long Process(void** arContext /* name src: FO4_PDB */);            // sub_14047dc00
     SKD_METHOD BGSProcedureSandbox* DeletingDtor(unsigned int flags);       // sub_140482b80
-    static SKD_METHOD unsigned long long InitSDM();     // sub_14047dcb0
+    static __declspec(noinline) void InitSDM();     // sub_14047dcb0
 };
 
 static_assert(sizeof(BGSProcedureSandbox) == 0x38, "BGSProcedureSandbox layout");

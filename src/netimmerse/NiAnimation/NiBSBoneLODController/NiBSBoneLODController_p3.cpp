@@ -2,6 +2,7 @@
 // Layout: types/NiBSBoneLODController.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiBSBoneLODController.cpp.
 #include "types/NiBSBoneLODController.h"
+#include "types/NiAVObject.h"
 #include "types/NiTimeController.h"
 #include "types/MemoryManager.h"
 #include "types/NiObjectNET.h"
@@ -24,15 +25,6 @@ static_assert(sizeof(Struct_140fec2d0_entry) == 0x8, "Struct_140fec2d0_entry lay
 
 // Opaque_140febd80_node: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140febd80_node;
-
-namespace {
-// Struct_140febae0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140febae0_child {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140febae0_child) == 0xF8, "Struct_140febae0_child layout");
-}
 
 namespace {
 // Struct_140febae0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -192,7 +184,7 @@ char NiBSBoneLODController::SetBoneLOD(int lodIndex /* src: GUESS (medium) */) {
                 reachedTarget = true;
             if (entry->nodeCount) {
                 do {
-                    Struct_140febae0_child* child = (Struct_140febae0_child*)*(char**)((char*)entry->nodes + 8 * childIdx);  // src: GUESS (low)
+                    NiAVObject* child = (NiAVObject*)*(char**)((char*)entry->nodes + 8 * childIdx);  // src: GUESS (low)
                     if (child) {
                         unsigned oldFlags = child->flags;  // src: GUESS (low)
                         unsigned newFlags;  // src: GUESS (low)

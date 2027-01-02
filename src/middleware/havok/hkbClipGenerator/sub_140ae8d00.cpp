@@ -1,6 +1,8 @@
 // name: hkbClipGenerator::UpdateSync  // src: COMMONLIB (vtable slot 0x19: void UpdateSync(const hkbContext& a_context) override)
 // sub_140ae8d00: hkbClipGenerator::updateSync
 #include "types/_nested.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/hkbCharacter.h"
@@ -45,28 +47,6 @@ static_assert(sizeof(Struct_140ae8d00_idMap) == 0x18, "Struct_140ae8d00_idMap la
 }
 
 namespace {
-// Struct_140ae8d00_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ae8d00_ptr {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ae8d00_ptr) == 0x18, "Struct_140ae8d00_ptr layout");
-}
-
-namespace {
-// Struct_140ae8d00_ptrEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ae8d00_ptrEnd {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ae8d00_ptrEnd) == 0x18, "Struct_140ae8d00_ptrEnd layout");
-}
-
-namespace {
 // Struct_140ae8d00_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae8d00_a3 {
     unsigned char _pad_0[0x40];
@@ -86,17 +66,6 @@ struct Struct_140ae8d00_a3 {
 static_assert(sizeof(Struct_140ae8d00_a3) == 0x90, "Struct_140ae8d00_a3 layout");
 }
 
-namespace {
-// Struct_140ae8d00_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ae8d00_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long ptrEnd;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ae8d00_tls) == 0x20, "Struct_140ae8d00_tls layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419e35f8[];
 extern "C" char DAT_1419c09c0[];
@@ -106,13 +75,13 @@ extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* self); 
 extern "C" float hkbClipGenerator_computeStartTime(char* self_);  // 140aea620
 
 extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src: GUESS (medium) */, Struct_140ae8d00_a3* syncOut /* src: GUESS (medium) */) {
-    Struct_140ae8d00_tls* tls = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae8d00_ptr* ptr = (Struct_140ae8d00_ptr*)tls->ptrEnd;
-    if ((uint64_t)ptr < tls->timerEnd) {
-        ptr->label = str_TthkbClipGeneratorUpdateSync;
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* ptr = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)ptr < ((unsigned long long)tls->capacityMinusPadding)) {
+        ptr->name = (const char *)str_TthkbClipGeneratorUpdateSync;
         uint64_t tsc = __rdtsc();
-        ptr->tsc = tsc;
-        tls->ptrEnd = (uint64_t)&ptr->unk10;
+        ptr->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&ptr->next;
     }
 
     if (syncOut->isDelegated != 0) {
@@ -222,12 +191,12 @@ done_sync:
     if ((self->flags & 4) != 0)
         hkbGeneratorSyncInfo_mirrorSyncInfo((char*)syncOut, (void**)context);
 
-    Struct_140ae8d00_tls* tlsEnd = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae8d00_ptrEnd* ptrEnd = (Struct_140ae8d00_ptrEnd*)tlsEnd->ptrEnd;
-    if ((uint64_t)ptrEnd < tlsEnd->timerEnd) {
-        ptrEnd->label = str_Et;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* ptrEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)ptrEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+        ptrEnd->name = (const char *)str_Et;
         uint64_t tsc = __rdtsc();
-        ptrEnd->tsc = tsc;
-        tlsEnd->ptrEnd = (uint64_t)&ptrEnd->unk10;
+        ptrEnd->timeStamp = tsc;
+        tlsEnd->end = (char *)(uint64_t)&ptrEnd->next;
     }
 }

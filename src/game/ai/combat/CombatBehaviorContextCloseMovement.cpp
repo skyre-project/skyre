@@ -1,6 +1,10 @@
 // CombatBehaviorContextCloseMovement: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextCloseMovement.h
 #include "types/CombatBehaviorContextCloseMovement.h"
+#include "types/CombatController.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatTrackTargetAimController.h"
@@ -16,46 +20,8 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
-namespace {
-struct Struct_140882270_mgr;
-struct Struct_140882270_subObj;
-}
-// Opaque_140882270_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140882270_ctx;
-namespace {
-// Struct_140882270_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140882270_mgr {
-    unsigned char _pad_0[0x158];
-    Struct_140882270_subObj* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140882270_mgr) == 0x160, "Struct_140882270_mgr layout");
-}
-namespace {
-// Struct_140882270_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140882270_subObj {
-    unsigned char _pad_0[0x20];
-    void* context;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140882270_subObj) == 0x28, "Struct_140882270_subObj layout");
-}
 struct MemoryManager;
-namespace {
-// Struct_140882270_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140882270_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    Struct_140882270_mgr* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140882270_tlsBlock) == 0x6A8, "Struct_140882270_tlsBlock layout");
-}
 extern "C" unsigned int DAT_14369a278;
-namespace {
-// Struct_140882580_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140882580_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
-};
-static_assert(sizeof(Struct_140882580_unk158) == 0x28, "Struct_140882580_unk158 layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatTargetLocation_CheckAngle(char* self, float* from, float* to, float scale);  // 140858be0
 extern "C" float DAT_1420a2410;
@@ -86,14 +52,6 @@ struct RefGuard {
 }
 struct NiPoint3;
 struct TESObjectREFR;
-namespace {
-// Struct_140882730_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140882730_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
-};
-static_assert(sizeof(Struct_140882730_unk158) == 0x28, "Struct_140882730_unk158 layout");
-}
 struct Actor;
 extern "C" bool CombatTargetMapUtilities_ReserveCurrentLocation(TESObjectREFR* a1, TESObjectREFR* a2, void* a3);  // 14085ca40
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a, const TESObjectREFR* b);  // 14086a730
@@ -159,13 +117,13 @@ void* CombatBehaviorContextCloseMovement::Enter() {
     CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
     if (obj) {
         // Walk TLS -> per-thread block -> sub-objects to fetch the context for init.
-        Struct_140882270_tlsBlock* tlsBlock = (Struct_140882270_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-        Struct_140882270_mgr* mgr = tlsBlock->currentThread;  // src: GUESS (low)
-        Struct_140882270_subObj* subObj = mgr->controller;  // src: GUESS (low)
-        Opaque_140882270_ctx* ctx = (Opaque_140882270_ctx*)subObj->context;  // src: GUESS (low)
+        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
+        CombatBehaviorThread* mgr = (CombatBehaviorThread *)tlsBlock->currentThread;  // src: GUESS (low)
+        CombatBehaviorController* subObj = mgr->controller;  // src: GUESS (low)
+        CombatController* ctx = subObj->combatController;  // src: GUESS (low)
         unsigned fbits = 0x7F7FFFFF;  // src: GUESS (medium) FLT_MAX bit pattern
         float maxVal = *(float*)&fbits;  // src: GUESS (medium)
-        obj = obj->Construct((CombatController*)ctx, 2, maxVal, true);
+        obj = obj->Construct(ctx, 2, maxVal, true);
     }
     CombatTrackTargetAimController* old = *slot;  // src: GUESS (medium)
     if (((void*)old) != (void*)obj) {
@@ -190,7 +148,7 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
         return (unsigned int)(bool)(true);
 
     Struct_140882580* tlsObj = (Struct_140882580*)tls_currentThread;
-    CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->combatThread)->combatController;  // src: GUESS (low)
+    CombatThreadContext* ctx1 = (CombatThreadContext*)((CombatBehaviorController*)tlsObj->combatThread)->combatController;  // src: GUESS (low)
 
     HandleEntry firstEntry;
     if (ctx1->useActorPointers) {
@@ -212,7 +170,7 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
         firstGuard.ptr = firstEntry.ptr;
     }
 
-    CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->combatThread)->combatController;  // src: GUESS (low)
+    CombatThreadContext* ctx2 = (CombatThreadContext*)((CombatBehaviorController*)tlsObj->combatThread)->combatController;  // src: GUESS (low)
 
     HandleEntry secondEntry;
     if (ctx2->useActorPointers) {
@@ -247,7 +205,7 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
     volatile long** targetRc = (volatile long**)&self->targetLocation;  // src: GUESS (medium) // refcounted target at +8
     if (*targetRc) {
         Struct_140882580* tlsData = (Struct_140882580*)tls_currentThread;  // src: GUESS (medium) // TLS base pointer
-        CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->combatThread)->combatController;  // src: GUESS (low) // context object from TLS chain
+        CombatThreadContext* ctx1 = (CombatThreadContext*)((CombatBehaviorController*)tlsData->combatThread)->combatController;  // src: GUESS (low) // context object from TLS chain
 
         HandlePair firstPair;  // src: GUESS (medium) // first handle/pointer pair from ctx1
         if (ctx1->useActorPointers) {
@@ -262,7 +220,7 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
         Actor* ptr1 = (Actor*)(g1_holder.ptr);  // src: GUESS (medium) // resolved first actor
 
         tlsData = (Struct_140882580*)tls_currentThread;
-        CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->combatThread)->combatController;  // src: GUESS (low) // context object from TLS chain
+        CombatThreadContext* ctx2 = (CombatThreadContext*)((CombatBehaviorController*)tlsData->combatThread)->combatController;  // src: GUESS (low) // context object from TLS chain
 
         HandlePair secondPair;  // src: GUESS (medium) // second handle/pointer pair from ctx2
         if (ctx2->useActorPointers) {

@@ -4,14 +4,7 @@
 #include "tag_ref28_spin_release.h"
 #include "global_names.h"  // global names
 #include "types/hkbClipGenerator.h"
-
-namespace {
-// Struct_140be5b10_v8: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140be5b10_v8 {
-    unsigned char _pad_0[0x80];
-    long long rootGenerator;  // 80  src: GUESS (medium)
-};
-}
+#include "types/hkbBehaviorGraph.h"
 
 namespace {
 // Struct_140be5b10_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -69,7 +62,7 @@ extern "C" long long sub_140be5b10(void* projectRoot /* src: GUESS (medium) */, 
         if (k != 0xFFFFFFFFu) ((long long*)loadedGraphs->entries)[k] = graph;
     }
     Iter it;
-    GraphTraverser_ctor(it.b, 6, ((Struct_140be5b10_v8*)graph)->rootGenerator);
+    GraphTraverser_ctor(it.b, 6, (long long)((hkbBehaviorGraph*)graph)->rootGenerator);
     for (;;) {
         char* n = (char*)GraphTraverser_Next(it.b);
         if (!n) break;

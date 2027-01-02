@@ -44,7 +44,6 @@ extern "C" void TESForm_SetInitialized(void* p, int flag);  // 1401e60b0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // sub_140263f70  name: BGSMovableStatic::BGSMovableStatic  // src: LE_MAP (??0BGSMovableStatic@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140263f70: BGSMovableStatic-style constructor (vptr stores, three member ctors, field init).
 BGSMovableStatic* BGSMovableStatic::Construct() {
     SKD_FN(140263f70);
     // First vptr is the base-class vtable, overwritten below with the derived one.
@@ -203,7 +202,7 @@ void BGSMovableStatic::InitItemImpl_140264370() {
 }
 
 // sub_140264470  name: BGSMovableStatic::~BGSMovableStatic  // src: COMMONLIB (vtable slot 0x0: ~BGSMovableStatic() override)
-// sub_140264470: BGSMovableStatic/TESFullName/BaseFormComponent ctor chain; optional delete flag 0x1 runs sub_1415a743c(this,0xB0).
+// sub_140264470: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMovableStatic* BGSMovableStatic::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140264470);
     // Each base ctor stage rewrites the vtable pointer at slot 0 before running its sub-init.

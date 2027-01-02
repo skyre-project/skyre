@@ -1,6 +1,8 @@
 // CombatBehaviorRepeat: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorRepeat.h
 #include "types/CombatBehaviorRepeat.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "types/CombatBehaviorTreeNodeObject.h"
@@ -9,23 +11,6 @@
 #include "global_names.h"  // global names
 #include "types/BGSLoadGameBuffer.h"
 #include "new_object.h"
-namespace {
-// Struct_140870fc0_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140870fc0_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140870fc0_tlsBase) == 0x6A8, "Struct_140870fc0_tlsBase layout");
-}
-namespace {
-// Struct_140870fc0_combatMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140870fc0_combatMgr {
-    unsigned char _pad_0[0x148];
-    unsigned int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_14C[0x4];
-};
-static_assert(sizeof(Struct_140870fc0_combatMgr) == 0x150, "Struct_140870fc0_combatMgr layout");
-}
 extern "C" float DAT_14324430c;
 extern "C" uint32_t _tls_index;
 extern "C" __declspec(thread) char* tls_currentThread;
@@ -47,15 +32,15 @@ void CombatBehaviorRepeat::Update() {
         if (AITimer_fTimer - self->repeatTimer.startTime > self->repeatTimer.targetTime) {
             *(uint32_t*)&self->repeatTimer.targetTime = 0;
             // Per-thread base; slot +0x6A0 holds the combat manager.
-            Struct_140870fc0_tlsBase* tlsBase = (Struct_140870fc0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
+            ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
             CombatBehaviorThread_Descend(tlsBase->currentThread, nullptr);
         }
         return;
     }
 
     // Per-thread base; slot +0x6A0 holds the combat manager.
-    Struct_140870fc0_tlsBase* tlsBase = (Struct_140870fc0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_140870fc0_combatMgr* combatMgr = (Struct_140870fc0_combatMgr*)tlsBase->currentThread;  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
+    CombatBehaviorThread* combatMgr = (CombatBehaviorThread*)tlsBase->currentThread;  // src: GUESS (medium)
     if (combatMgr->status == 1) {
         if (((self->flags >> 1) & 1) == 0) {
             CombatBehaviorThread_Ascend(combatMgr);

@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPath.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -27,51 +28,6 @@ struct Struct_ObjRel_p {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_140894dc0_ref60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140894dc0_ref60 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140894dc0_ref60) == 0xC, "Struct_140894dc0_ref60 layout");
-}
-
-namespace {
-// Struct_140894dc0_ref70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140894dc0_ref70 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140894dc0_ref70) == 0xC, "Struct_140894dc0_ref70 layout");
-}
-
-namespace {
-// Struct_140894f20_refAt138: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140894f20_refAt138 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140894f20_refAt138) == 0xC, "Struct_140894f20_refAt138 layout");
-}
-
-namespace {
-// Struct_140894f20_refAt148: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140894f20_refAt148 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140894f20_refAt148) == 0xC, "Struct_140894f20_refAt148 layout");
-}
-
-namespace {
-// Struct_140894d50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140894d50_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140894d50_p) == 0x10, "Struct_140894d50_p layout");
 }
 
 namespace {
@@ -124,9 +80,9 @@ struct Struct_140894f20_srcRequest {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    Struct_140894f20_refAt138* unk138;  // 138
+    CountedObject* unk138;  // 138
     void* unk140;                       // 140
-    Struct_140894f20_refAt148* unk148;  // 148
+    CountedObject* unk148;  // 148
     unsigned char searchPolicy[0x1];          // 150 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894f20_srcRequest) == 0x158, "Struct_140894f20_srcRequest layout");
@@ -244,7 +200,6 @@ void CombatPathT_Generic_Flank_Flank_Ref::UpdateState_140894c00() {
     }
 }
 // sub_140894c70  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
-// sub_140894c70: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_Flank_Flank_Ref::RefreshTarget() {
     SKD_FN(140894c70);
     ObjRel g;
@@ -295,7 +250,7 @@ unsigned int CombatPathT_Generic_Flank_Flank_Ref::ResolveDestinationRef() {
     RefGuard guard;  // src: GUESS (medium)
     guard.p = this->request;
     if (guard.p)
-        _InterlockedIncrement((volatile long*)((Struct_140894d50_p*)guard.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)guard.p)->refCount);
     bool ok = ((bool (*)(void* ctx /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, void** outRef /* src: GUESS (medium) */))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard.p);  // src: GUESS (medium)
     return (unsigned int)(bool)(ok);  // src: GUESS (medium)
 }
@@ -304,8 +259,8 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
     SKD_FN(140894dc0);
     char* newRequest;  // src: GUESS (medium)
     Struct_140894dc0_request* request;  // src: GUESS (medium)
-    Struct_140894dc0_ref60* ref60;  // src: GUESS (low)
-    Struct_140894dc0_ref70* ref70;  // src: GUESS (low)
+    CountedObject* ref60;  // src: GUESS (low)
+    CountedObject* ref70;  // src: GUESS (low)
     char* oldRequest;  // src: GUESS (medium)
     newRequest = (char*)MemoryManager::Instance().Allocate(0x1a8, 0, 0);
     request = (Struct_140894dc0_request*)newRequest;
@@ -319,13 +274,13 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
         request->unk130 = this->unk58;
         request->targetLocationSearch = (void*)this->targetLocationSearch;
         // Each copied refcounted pointer gets its own reference for the new request.
-        ref60 = (Struct_140894dc0_ref60*)*(char**)&this->targetLocationSearch;
+        ref60 = (CountedObject*)*(char**)&this->targetLocationSearch;
         if (ref60)
             _InterlockedIncrement((volatile long*)&ref60->refCount);
         request->targetLocationSearch = ref60;
         request->unk140 = (void*)this->unk68;
         request->flankingData = (void*)this->flankingData;
-        ref70 = (Struct_140894dc0_ref70*)*(char**)&this->flankingData;
+        ref70 = (CountedObject*)*(char**)&this->flankingData;
         if (ref70)
             _InterlockedIncrement((volatile long*)&ref70->refCount);
         request->flankingData = ref70;
@@ -339,7 +294,7 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
         return (long long)this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return (long long)request;
     if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldRequest)->_refCount, -1) == 1)
@@ -363,13 +318,13 @@ void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
         newRequest->unk12C = srcRequest->unk12C;
         newRequest->unk130 = srcRequest->unk130;
         newRequest->unk138 = srcRequest->unk138;
-        Struct_140894f20_refAt138* refAt138 = srcRequest->unk138;  // src: GUESS (low)
+        CountedObject* refAt138 = srcRequest->unk138;  // src: GUESS (low)
         if (refAt138)
             _InterlockedIncrement((volatile long*)&refAt138->refCount);
         newRequest->unk138 = refAt138;
         newRequest->unk140 = srcRequest->unk140;
         newRequest->unk148 = srcRequest->unk148;
-        Struct_140894f20_refAt148* refAt148 = srcRequest->unk148;  // src: GUESS (low)
+        CountedObject* refAt148 = srcRequest->unk148;  // src: GUESS (low)
         if (refAt148)
             _InterlockedIncrement((volatile long*)&refAt148->refCount);
         newRequest->unk148 = refAt148;
@@ -382,7 +337,7 @@ void* CombatPathT_Generic_Flank_Flank_Ref::CloneRequest_140894f20() {
         return this->request;
     if (newRequest)
         _InterlockedIncrement((volatile long*)&newRequest->refCount);
-    this->request = newRequest;
+    this->request = (CombatPathingRequest*)newRequest;
     if (!oldRequest)
         return newRequest;  // src: GUESS (low)
     // Drop the old request's reference; destroy it when the count hits zero.
@@ -405,7 +360,6 @@ struct CombatPathBase1408950c0 {
 }
 
 // sub_1408950c0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@)
-// sub_1408950c0: CombatPathT dtor (vtable store, member/base dtors, conditional delete of 0x108 bytes)
 // body: MUDCRAB (unmapped/support/Obj8950c0.cpp)
 void* CombatPathT_Generic_Flank_Flank_Ref::Destruct_1408950c0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408950c0);
@@ -415,7 +369,7 @@ void* CombatPathT_Generic_Flank_Flank_Ref::Destruct_1408950c0(unsigned int delet
     {
         // declared base first, so it is destroyed last: the member, then CombatPath's destructor
         CombatPathBase1408950c0 base{(CombatPath*)this};
-        RequestMember1408950c0 request{&this->request};
+        RequestMember1408950c0 request{(void **)&this->request};
     }
     if (deleteFlags & 1)
         operator_delete_sized(this, 0x108);

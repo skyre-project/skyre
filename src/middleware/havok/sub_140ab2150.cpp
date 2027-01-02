@@ -1,6 +1,7 @@
 // name: hkClass::writeSignature  // src: HAVOK_SDK (between matched neighbours of the same object 0.605, 9 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkClass::writeSignature(hkStreamWriter *)const)
 // sub_140ab2150: recursive walker over 0x28-byte records, emitting per-record fields into a buffer and finishing with sub_140ab78d0.
 #include "types/hkClass.h"
+#include "types/hkClassMember.h"
 #include "types/hkStreamWriter.h"
 #include "types/hkClassEnum.h"
 #include "array_element.h"
@@ -14,20 +15,6 @@ struct Struct_140ab2150_r {
 static_assert(sizeof(Struct_140ab2150_r) == 0x12, "Struct_140ab2150_r layout");
 }
 
-namespace {
-// Struct_140ab2150_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ab2150_e {
-    unsigned long long name;           // 00  src: GUESS (medium)
-    unsigned long long subClass;           // 08  src: GUESS (low)
-    unsigned long long enumClass;           // 10  src: GUESS (medium)
-    char type;                         // 18  src: GUESS (medium)
-    char subType;                         // 19  src: GUESS (medium)
-    unsigned short arraySize;               // 1A  src: GUESS (low)
-    unsigned short flags;               // 1C  src: GUESS (medium)
-    unsigned char _pad_1E[0x2];
-};
-static_assert(sizeof(Struct_140ab2150_e) == 0x20, "Struct_140ab2150_e layout");
-}
 extern "C" unsigned long long sub_140ab2150(hkClass* klass, hkStreamWriter* a2);
 extern "C" void hkOArchive_ctor(char* buf, char* streamWriter, unsigned int z);  // 140ab7730
 extern "C" void hkOArchive_write32(char* buf, unsigned int v);  // 140ab79d0
@@ -56,13 +43,13 @@ extern "C" unsigned long long sub_140ab2150(hkClass* klass /* src: GUESS (medium
         long long off = 0;
         do {
             char* base = (char*)klass->declaredMembers.data;
-            Struct_140ab2150_e* e = (Struct_140ab2150_e*)(base + off);
-            unsigned long long p0 = e->name;
-            unsigned long long subClass = e->subClass;
-            unsigned long long q0 = e->enumClass;
+            hkClassMember* e = (hkClassMember*)(base + off);
+            unsigned long long p0 = (unsigned long long)e->name;
+            unsigned long long subClass = (unsigned long long)e->class_;
+            unsigned long long q0 = (unsigned long long)e->enum_;
             unsigned char t8 = e->type;
-            unsigned char t9 = e->subType;
-            unsigned short w5 = e->arraySize;
+            unsigned char t9 = e->subtype;
+            unsigned short w5 = e->cArraySize;
             unsigned short w6 = e->flags;
             unsigned char memberType = t8;
             unsigned char writtenType = t8;
@@ -90,14 +77,14 @@ extern "C" unsigned long long sub_140ab2150(hkClass* klass /* src: GUESS (medium
                 writtenType = 0x13;
             }
             if (subClass) {
-                if (e->type != 0x14 && e->subType != 0x14) {
+                if (e->type != 0x14 && e->subtype != 0x14) {
                     childClass = (char*)hkClassMember_getClass((char*)e);
                     if (childClass) {
                         do {
                             sub_140ab2150((hkClass*)childClass, w);
                             childClass = (char*)hkClass_getParent_b16d0(childClass);
                         } while (childClass);
-                        e = (Struct_140ab2150_e*)(base + off);
+                        e = (hkClassMember*)(base + off);
                     }
                 }
             }

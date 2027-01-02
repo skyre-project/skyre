@@ -1,6 +1,9 @@
 // name: hkpMultiRayConvexAgent::staticGetPenetrations  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.286; declared static void hkpMultiRayConvexAgent::staticGetPenetrations(hkpCdBody const &,hkpCdBody const &,hkpCollisionInput const &,hkpCdBodyPairCollector &))
 // sub_140c88ae0: hkpMultiRayConvexAgent::getPenetrations
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpShape.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBody.h"
@@ -8,28 +11,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c88ae0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c88ae0_cur {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c88ae0_cur) == 0x18, "Struct_140c88ae0_cur layout");
-}
-
-namespace {
-// Struct_140c88ae0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c88ae0_curEnd {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c88ae0_curEnd) == 0x18, "Struct_140c88ae0_curEnd layout");
-}
 
 namespace {
 // Struct_140c88ae0_bodyA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -49,28 +30,6 @@ struct Struct_140c88ae0_bodyB {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140c88ae0_bodyB) == 0x18, "Struct_140c88ae0_bodyB layout");
-}
-
-namespace {
-// Struct_140c88ae0_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c88ae0_mon {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c88ae0_mon) == 0x20, "Struct_140c88ae0_mon layout");
-}
-
-namespace {
-// Struct_140c88ae0_monEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c88ae0_monEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c88ae0_monEnd) == 0x20, "Struct_140c88ae0_monEnd layout");
 }
 
 namespace {
@@ -112,12 +71,12 @@ struct RayHitOutput {
 }  // namespace
 
 extern "C" void sub_140c88ae0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* pairCollector) {
-    Struct_140c88ae0_mon* mon = (Struct_140c88ae0_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c88ae0_cur* cur = (Struct_140c88ae0_cur*)mon->streamCursor;
-    if ((uint64_t)cur < mon->streamEnd) {
-        cur->timerName = str_TtmultiRayCnvxGetPen;
+    hkMonitorStream* mon = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)mon->end;
+    if ((uint64_t)cur < ((unsigned long long)mon->capacityMinusPadding)) {
+        cur->name = (const char *)str_TtmultiRayCnvxGetPen;
         cur->timeStamp = __rdtsc();
-        mon->streamCursor = (uint64_t)&cur->nextCommand;
+        mon->end = (char *)(uint64_t)&cur->next;
     }
 
     Struct_140c88ae0_shapeA* shapeA = (Struct_140c88ae0_shapeA*)bodyA->shape;
@@ -171,11 +130,11 @@ extern "C" void sub_140c88ae0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionIn
         rays += 2;
     }
 
-    Struct_140c88ae0_monEnd* monEnd = (Struct_140c88ae0_monEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c88ae0_curEnd* curEnd = (Struct_140c88ae0_curEnd*)monEnd->streamCursor;
-    if ((uint64_t)curEnd < monEnd->streamEnd) {
-        curEnd->timerName = str_Et;
+    hkMonitorStream* monEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)monEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)monEnd->capacityMinusPadding)) {
+        curEnd->name = (const char *)str_Et;
         curEnd->timeStamp = __rdtsc();
-        monEnd->streamCursor = (uint64_t)&curEnd->nextCommand;
+        monEnd->end = (char *)(uint64_t)&curEnd->next;
     }
 }

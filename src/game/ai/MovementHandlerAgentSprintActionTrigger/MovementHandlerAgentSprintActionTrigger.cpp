@@ -4,6 +4,7 @@
 #include "auto_register_creator.h"
 #include <stddef.h>
 #include "types/IMovementQueryPathFollowing.h"
+#include "types/BGSDefaultObjectManager.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407a5be0.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -24,14 +25,6 @@
 #include "singletons.h"
 extern "C" void BSFixedString_Release(void* string);  // 140eb1100: releases a BSFixedString
 #include "second_base.h"
-
-namespace {
-// Struct_1407a61e0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407a61e0_g_BGSDefaultObjectManager_h {
-    unsigned char _pad_0[0x228];
-    unsigned char sprintActions[0x8];  // 228  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1407a5d00_d70: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -211,7 +204,6 @@ struct RefGuard_1407a61e0 {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1407a5a70  name: MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger  // src: FO4_PDB (MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger, exact hash of the masked bytes, unique on both sides)
-// sub_1407a5a70: MovementHandlerAgentSprintActionTrigger ctor (base ctor + vtables + field zeroing), returns this
 MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger::Construct_1407a5a70() {
     SKD_FN(1407a5a70);
     this->Construct();
@@ -433,7 +425,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool sprinting /* s
 
     Opaque_1407a61e0_action* action = nullptr;  // src: GUESS (medium)
     if (((Struct_1407a61e0_g_BGSDefaultObjectManager*)((char*)defaultObjects + idx))->hasSprintAction)
-        action = (Opaque_1407a61e0_action*)((void**)((Struct_1407a61e0_g_BGSDefaultObjectManager_h*)defaultObjects)->sprintActions)[(size_t)idx];
+        action = (Opaque_1407a61e0_action*)((void**)&defaultObjects->objects[65])[(size_t)idx];
 
     RefGuard_1407a61e0 ref;  // src: GUESS (medium)
     ref.p = nullptr;

@@ -1,6 +1,8 @@
 // name: TESForm::LinkLiveEntriesToOwnerList  // src: GUESS (confidence: low) (scans 0x10-byte entry array for live refs, AddRefs each, links 0x10 nodes into owner->0x130+0xF0 lis)
 // Scans a refcounted entry array at container+0x20, and for each live entry links a 0x10-byte node into the per-object list at (*owner)->0x130+0xF0.
 #include "types/BSHandleRefObject.h"
+#include "types/_nested.h"
+#include "types/TESObjectCELL.h"
 #include "types/TESObjectREFR.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -35,33 +37,11 @@ static_assert(sizeof(Struct_1402cefd0_owner) == 0x8, "Struct_1402cefd0_owner lay
 }
 
 namespace {
-// Struct_1402cefd0_ownerRef_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402cefd0_ownerRef::unk00; class not known)
-struct Struct_1402cefd0_ownerRef_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x11C];
-    char* unk130;  // 130
-};
-static_assert(sizeof(Struct_1402cefd0_ownerRef_unk00) == 0x138, "Struct_1402cefd0_ownerRef_unk00 layout");
-}
-
-namespace {
 // Struct_1402cefd0_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cefd0_ownerRef {
-    Struct_1402cefd0_ownerRef_unk00* cell;  // 00  src: GUESS (medium)
+    TESObjectCELL* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cefd0_ownerRef) == 0x8, "Struct_1402cefd0_ownerRef layout");
-}
-
-namespace {
-// Struct_1402cefd0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402cefd0_container {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entryArray;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402cefd0_container) == 0x28, "Struct_1402cefd0_container layout");
 }
 
 namespace {
@@ -85,11 +65,11 @@ extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* self);  // 140
 extern "C" long long DAT_1431df240;
 extern "C" long long DAT_1431df250;
 
-extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS (medium) */, Struct_1402cefd0_owner* owner /* src: GUESS (medium) */) {
+extern "C" int sub_1402cefd0(clib::BSTScatterTableBody* container /* src: GUESS (medium) */, Struct_1402cefd0_owner* owner /* src: GUESS (medium) */) {
     Struct_1402cefd0_cur* cur = 0;  // src: GUESS (medium)
     unsigned long long endAddr = 0;  // src: GUESS (medium)
     char* entryArrayEnd = 0;  // src: GUESS (medium)
-    char* entryArray = (char*)container->entryArray;  // src: GUESS (medium)
+    char* entryArray = (char*)container->entries;  // src: GUESS (medium)
     if (entryArray) {
         endAddr = (unsigned long long)&((Struct_1402cefd0_entryArray_el*)entryArray)[container->capacity];
         unsigned char found = 0;  // src: GUESS (low)
@@ -121,11 +101,11 @@ extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS
                         TESObjectREFR* candidate = 0;  // src: GUESS (low)
                         if (entry->formType == 0x3E)
                             candidate = entry;
-                        if (candidate && (ownerRef->cell->unk10 & 0x2000) != 0)
-                            TESObjectCELL_AddSkyActorRef((TESObjectCELL*)ownerRef->cell, candidate);
+                        if (candidate && (ownerRef->cell->formFlags & 0x2000) != 0)
+                            TESObjectCELL_AddSkyActorRef(ownerRef->cell, candidate);
                         if (TESObjectREFR_IsActivatingChildren(heldEntry)) {
                             unsigned* flagsOut = heldEntry->GetHandle((unsigned*)&heldRef);  // src: GUESS (low)
-                            Struct_1402cefd0_listHead* listHead = (Struct_1402cefd0_listHead*)(ownerRef->cell->unk130 + 0xF0);  // src: GUESS (medium)
+                            Struct_1402cefd0_listHead* listHead = (Struct_1402cefd0_listHead*)((char *)ownerRef->cell->loadedData + 0xF0);  // src: GUESS (medium)
                             if (*flagsOut) {
                                 if (listHead->handle) {
                                     Struct_1402cefd0_listHead* node = (Struct_1402cefd0_listHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)

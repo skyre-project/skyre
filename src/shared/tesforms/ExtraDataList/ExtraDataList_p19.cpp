@@ -35,16 +35,6 @@ struct ExtraSWC {
     }
 };
 }
-namespace {
-// Struct_140172b80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140172b80_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140172b80_ref) == 0x78, "Struct_140172b80_ref layout");
-}
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* list, unsigned long long type);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* id, void* out);
 extern "C" unsigned DAT_14219e55c;
@@ -131,7 +121,7 @@ void ExtraDataList::ForEachAliasInExtraInstanceArray(SkyrimVM__EventRelayFunctor
     ExtraReferenceHandle* extra = (ExtraReferenceHandle*)BaseExtraList_GetExtraByType(this, 0x1c);  // src: GUESS (medium) extra found by type 0x1c (holds the ref id)
     unsigned formId = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) default id when extra is absent
     if (extra != 0) formId = extra->containerRef;
-    Struct_140172b80_ref* ref = 0;  // src: GUESS (medium) object resolved from the id
+    TESObjectREFR* ref = 0;  // src: GUESS (medium) object resolved from the id
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formId, &ref);
     ExtraDataList* list = this;  // src: GUESS (medium) list to search, may be the ref's own list
     if (ref != 0 && ((ref->formFlags >> 5) & 1) != 0) list = (ExtraDataList*)&ref->extraList;

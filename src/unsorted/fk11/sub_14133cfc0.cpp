@@ -1,6 +1,7 @@
 // name: UserContentManager::RebuildEntries  // src: GUESS (confidence: low) (fills a1+0x6C8 array with BSUserContent copies from a vector, returns change flag)
 // sub_14133cfc0: populates an array of 0x2A8-byte user content entries from a vector of 0x5768-byte items
 #include <stdint.h>
+#include "types/BSPlatform__BSUserContent.h"
 #include <stddef.h>
 #include <intrin.h>
 #include <new>
@@ -32,9 +33,6 @@ struct Struct_14133cfc0_arr {
 };
 static_assert(sizeof(Struct_14133cfc0_arr) == 0xC, "Struct_14133cfc0_arr layout");
 }
-
-// Opaque_14133cfc0_dst: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14133cfc0_dst;
 
 namespace {
 // Struct_14133cfc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -153,7 +151,7 @@ extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* target /* src: GUESS (low) */
                             idx = BSTArrayBase_AddUninitialized(&((Struct_14133cfc0_arr_2*)arr)->count, &func.f, arr->capacity, 0x2A8u);
                         }
                         if (idx != 0xFFFFFFFFu) {
-                            Opaque_14133cfc0_dst* dst = (Opaque_14133cfc0_dst*)(*(char**)arr + (uint64_t)idx * 0x2A8ULL);
+                            BSPlatform__BSUserContent* dst = (BSPlatform__BSUserContent*)(*(char**)arr + (uint64_t)idx * 0x2A8ULL);
                             if (dst) {
                                 BSPlatform_BSUserContent_ctor_84ba0(dst, &temp.uc);
                             }

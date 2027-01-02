@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "types/bnet__Request.h"
 #include "bnet_request.h"
 
 namespace {
@@ -14,15 +15,6 @@ struct Struct_14139dbc0_dst_2 {
     unsigned char details[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14139dbc0_dst_2) == 0x2B8, "Struct_14139dbc0_dst_2 layout");
-}
-
-namespace {
-// Struct_14139dbc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14139dbc0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14139dbc0_a1) == 0x23030, "Struct_14139dbc0_a1 layout");
 }
 
 namespace {
@@ -119,7 +111,7 @@ struct GuardRec {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_14139dbc0(Struct_14139dbc0_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14139dbc0(bnet__Request* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[2];
     Struct_14139dbc0_pSpan* pSpan = (Struct_14139dbc0_pSpan*)bnet_HttpResponse_GetErrorMessage((char*)reply, span);
 

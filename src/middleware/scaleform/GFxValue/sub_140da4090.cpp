@@ -3,6 +3,10 @@
 // object's colour transform to strings, joins them as "(redMultiplier=..., ..., alphaOffset=...)" and returns that string.
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
+#include "types/GStringBuffer.h"
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140da4090_stringNode: a GASString node; src: SHAPE (data pointer at 0, reference count at 0x10)
@@ -27,31 +31,8 @@ struct Struct_140da4090_value {
 static_assert(sizeof(Struct_140da4090_value) == 0x10, "Struct_140da4090_value layout");
 static_assert(offsetof(Struct_140da4090_value, number) == 0x8, "number");
 
-// Struct_140da4090_globals: src: SHAPE (holds the string manager at 0x4F8)
-struct Struct_140da4090_globals {
-    unsigned char _pad_0[0x4F8];
-    void* stringManager;  // 4F8  // src: GUESS (confidence: medium) (creates the result string node)
-};
-static_assert(offsetof(Struct_140da4090_globals, stringManager) == 0x4F8, "stringManager");
 
-// Struct_140da4090_env: the GASEnvironment; src: SHAPE
-struct Struct_140da4090_env {
-    unsigned char _pad_0[0xF0];
-    Struct_140da4090_globals* globals;  // F0  // src: GUESS (confidence: medium)
-};
-static_assert(offsetof(Struct_140da4090_env, globals) == 0xF0, "globals");
 
-// Struct_140da4090_fnCall: the GASFnCall argument; src: SHAPE
-struct Struct_140da4090_fnCall {
-    unsigned char _pad_0[0x8];
-    Struct_140da4090_value* result;     // 08  // src: GUESS (confidence: high)
-    void* thisPtr;                      // 10  // src: GUESS (confidence: high) (object interface of the ColorTransform)
-    unsigned char _pad_18[0x18];
-    Struct_140da4090_env* env;  // 30  // src: GUESS (confidence: high)
-};
-static_assert(offsetof(Struct_140da4090_fnCall, result) == 0x8, "result");
-static_assert(offsetof(Struct_140da4090_fnCall, thisPtr) == 0x10, "thisPtr");
-static_assert(offsetof(Struct_140da4090_fnCall, env) == 0x30, "env");
 
 // Struct_140da4090_colorTransform: the ColorTransform object; src: SHAPE (interface at 0x20, Cxform at 0x68)
 struct Struct_140da4090_colorTransform {
@@ -62,13 +43,6 @@ struct Struct_140da4090_colorTransform {
 static_assert(offsetof(Struct_140da4090_colorTransform, objectInterface) == 0x20, "objectInterface");
 static_assert(offsetof(Struct_140da4090_colorTransform, cxform) == 0x68, "cxform");
 
-// Struct_140da4090_stringBuffer: Scaleform::StringBuffer; src: SHAPE (data at 0, size at 8)
-struct Struct_140da4090_stringBuffer {
-    char* data;                         // 00
-    unsigned long long size;            // 08
-    unsigned char _pad_10[0x20];
-};
-static_assert(sizeof(Struct_140da4090_stringBuffer) == 0x30, "Struct_140da4090_stringBuffer layout");
 }
 
 extern "C" bool GASFnCall_CheckThisPtr(void* self, int id);  // 140d0c840
@@ -96,23 +70,23 @@ extern "C" const char DAT_141b5a664[];  // ")"
 extern "C" const char DAT_141b58020[];  // ""
 
 namespace {
-__forceinline void NumberToString(Struct_140da4090_fnCall* fn, Struct_140da4090_value* value, float number,
+__forceinline void NumberToString(GASFnCall* fn, Struct_140da4090_value* value, float number,
                                   Struct_140da4090_stringNode** out) {
     value->type = 3;
     value->number = number;
-    GASValue_ToStringImpl(value, out, fn->env, 6, 0);
+    GASValue_ToStringImpl(value, out, fn->Env, 6, 0);
     GASValue_dtor(value);
 }
 }
 
-extern "C" void sub_140da4090(Struct_140da4090_fnCall* fn /* src: GUESS (high) */) {
+extern "C" void sub_140da4090(GASFnCall* fn /* src: GUESS (high) */) {
     if (!GASFnCall_CheckThisPtr(fn, 0x12)) {
         GASFnCall_ThisPtrError(fn, str_ColorTransform, 0, 0);
         return;
     }
 
-    Struct_140da4090_colorTransform* object = fn->thisPtr
-                                                  ? (Struct_140da4090_colorTransform*)((char*)fn->thisPtr - offsetof(Struct_140da4090_colorTransform, objectInterface))
+    Struct_140da4090_colorTransform* object = fn->ThisPtr
+                                                  ? (Struct_140da4090_colorTransform*)((char*)fn->ThisPtr - offsetof(Struct_140da4090_colorTransform, objectInterface))
                                                   : nullptr;
     float(*cxform)[2] = object->cxform;
 
@@ -127,7 +101,7 @@ extern "C" void sub_140da4090(Struct_140da4090_fnCall* fn /* src: GUESS (high) *
     NumberToString(fn, &number, cxform[2][1], &parts[6]);
     NumberToString(fn, &number, cxform[3][1], &parts[7]);
 
-    Struct_140da4090_stringBuffer text;
+    GStringBuffer text;
     GStringBuffer_ctor_fcaa0(&text, GMemory_pGlobalHeap);
     Scaleform_StringBuffer_AppendString(&text, str_redMultiplier, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[0]->data, ~0ull);
@@ -147,11 +121,11 @@ extern "C" void sub_140da4090(Struct_140da4090_fnCall* fn /* src: GUESS (high) *
     Scaleform_StringBuffer_AppendString(&text, parts[7]->data, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, str_Char29, ~0ull);
 
-    const char* data = text.data ? text.data : str_Empty_19;
-    Struct_140da4090_stringNode* node = GASStringManager_CreateStringNode_0a130(fn->env->globals->stringManager, data, text.size);
+    const char* data = text.pData ? text.pData : str_Empty_19;
+    Struct_140da4090_stringNode* node = GASStringManager_CreateStringNode_0a130(fn->Env->StringContext_pContext->StringManager, data, text.Size);
     ++node->refCount;  // the temporary GASString
 
-    Struct_140da4090_value* result = fn->result;
+    Struct_140da4090_value* result = (Struct_140da4090_value *)fn->Result;
     if (result->type >= 5)
         GASValue_DropRefs(result);
     result->type = 5;

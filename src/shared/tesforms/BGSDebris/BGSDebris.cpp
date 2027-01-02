@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14025f830.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"
 #include "types/BGSDebris.h"
@@ -16,16 +18,6 @@
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "second_base.h"
-
-namespace {
-// Struct_14025f830_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14025f830_old {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14025f830_old) == 0x10, "Struct_14025f830_old layout");
-}
 
 namespace {
 // Struct_14025f830_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,14 +47,6 @@ struct Struct_14025f830_entry {
 static_assert(sizeof(Struct_14025f830_entry) == 0x10, "Struct_14025f830_entry layout");
 }
 
-namespace {
-// Struct_14025f830_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14025f830_node {
-    long long debrisData;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14025f830_node) == 0x10, "Struct_14025f830_node layout");
-}
 extern "C" char DAT_14180c3e8[];
 extern "C" char DAT_14180c5c8[];
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -407,10 +391,10 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
     SKD_FN(14025f830);
     const WholeObject<BGSDebris, 0x20> self(this);  // called through the BGSPreloadable part at 20
     void** ret = (void**)_AddressOfReturnAddress();  // src: GUESS (low)
-    Struct_14025f830_node* node = (Struct_14025f830_node*)&self->data;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&self->data;  // src: GUESS (medium)
     if (node) {
         do {
-            Struct_14025f830_entry* entry = (Struct_14025f830_entry*)node->debrisData;  // src: GUESS (medium)
+            Struct_14025f830_entry* entry = (Struct_14025f830_entry*)node->item;  // src: GUESS (medium)
             if (entry) {
                 unsigned desc[4];  // src: GUESS (low)
                 desc[0] = 1;
@@ -431,7 +415,7 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                     } else {
                         res = 0;
                     }
-                    Struct_14025f830_old* old = (Struct_14025f830_old*)holder->queuedHandles;  // src: GUESS (medium)
+                    CountedObject* old = (CountedObject*)holder->queuedHandles;  // src: GUESS (medium)
                     if ((char*)res != (char*)old) {
                         if (res)
                             _InterlockedIncrement((volatile long*)&res->refCount);
@@ -445,14 +429,14 @@ void** BGSDebris::QueueModelsImpl(Struct_14025f830* holder /* src: GUESS (medium
                 }
                 ret = (void**)BSModelDB_QueuedHandles_AddRequest(holder->queuedHandles, entry->modelPath, desc);  // src: GUESS (low)
             }
-            node = (Struct_14025f830_node*)node->next;
+            node = node->next;
         } while (node);
     }
     return ret;  // src: GUESS (low)
 }
 
 // sub_14025ff60  name: BGSDebris::~BGSDebris  // src: COMMONLIB (vtable slot 0x0: ~BGSDebris() override)
-// sub_14025ff60: BGSDebris scalar deleting destructor
+// sub_14025ff60: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSDebris* BGSDebris::DeletingDtor(unsigned int flags) {
     SKD_FN(14025ff60);
     BGSDebris_14025ff60* self = (BGSDebris_14025ff60*)this;

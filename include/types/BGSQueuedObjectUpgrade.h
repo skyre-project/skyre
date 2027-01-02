@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSQueuedTerrainUpdate.h"
 
+struct BGSTerrainNode;
 struct BGSQueuedObjectUpgrade;
 
 struct BGSQueuedObjectUpgrade_vtbl {
@@ -36,7 +37,7 @@ struct BGSQueuedObjectUpgrade : public BGSQueuedTerrainUpdate {
 
     // flat union member was: const BGSQueuedObjectUpgrade_vtbl* vtbl;      // classhdr: vtable access
 
-    void* node;                               // 08  // src: FO4_PDB (confidence: medium) BGSQueuedObjectUpgrade::pNode (node that Perform attaches the new blocks to, as in the related tasks)
+    BGSTerrainNode* node;                     // 08  // src: FO4_PDB (confidence: medium) BGSQueuedObjectUpgrade::pNode (node that Perform attaches the new blocks to, as in the related tasks)  // type src: FO4_PDB
     uint32_t unk10;                           // 10  std::uint32_t
     int8_t cancelled;                         // 14  std::int8_t  // src: FO4_PDB (confidence: medium) BGSQueuedObjectUpgrade::bCancelled (set by Cancel, as in the related queued tasks)
     unsigned char _pad_15[0x3];

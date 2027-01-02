@@ -39,16 +39,6 @@ struct Opaque_140bf9120_toFree;
 namespace {
 // Struct_140bf9120_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkJobQueue at the same offsets
-struct Struct_140bf9120_self {
-    unsigned char _pad_0[0x44];
-    int cpuCacheQueuesBegin;                          // 44
-    int cpuCustomQueuesBegin;                          // 48
-    int cpuTypesQueuesBegin;                          // 4C
-    unsigned char _pad_50[0x9];
-    unsigned char queueIndex[0xB];           // 59  src: GUESS (medium)
-    int numCustomJobs;                          // 64
-};
-static_assert(sizeof(Struct_140bf9120_self) == 0x68, "Struct_140bf9120_self layout");
 }
 extern "C" void hkString_memCpy(void* a, const char* b, void* c);
 extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void*, void*);
@@ -74,8 +64,7 @@ extern "C" void hkSemaphoreBusyWait_release_Thunk(__int64 aw1);
 // sub_140bf8830: add unique (int, bool, int) entry to array at +0x410 and notify
 void hkJobQueue::registerJobWithCpuThread(int jobType /* src: GUESS (low) */, bool jobSubType /* src: GUESS (low) */, int thread /* src: GUESS (low) */) {
     SKD_FN(140bf8830);
-    Struct_140bf8530* self = (Struct_140bf8530*)this;  // src: GUESS (confidence: low) (read off the code: self -> Struct_140bf8530)
-    ArrData* arr = (ArrData*)&self->customJobs;
+    ArrData* arr = (ArrData*)&this->customJobSetup;
     intptr_t count = arr->size;
     if (count >= 1 && count > 0) {
         Entry* p = arr->data;
@@ -95,14 +84,14 @@ void hkJobQueue::registerJobWithCpuThread(int jobType /* src: GUESS (low) */, bo
     dst->a = jobType;
     dst->b = jobSubType;
     dst->c = thread;
-    hkJobQueue_initQueueMapping(self);
+    hkJobQueue_initQueueMapping(this);
 }
 
 // sub_140bf9120  name: hkJobQueue::setQueueCapacityForJobType  // src: FO4_PDB (?setQueueCapacityForJobType@hkJobQueue@@QEAAXW4hkJobType@@H@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 9.4)
 // sub_140bf9120: resizes ring buffers for a slot and all active entries under lock
 void hkJobQueue::setQueueCapacityForJobType(int idx, int newCap) {
     SKD_FN(140bf9120);
-    Struct_140bf9120_self* self = (Struct_140bf9120_self*)this;
+    hkJobQueue* self = this;
     char scratch[688];
     (void)scratch;
 
@@ -114,7 +103,7 @@ void hkJobQueue::setQueueCapacityForJobType(int idx, int newCap) {
 
     int i = 0;
     if (self->numCustomJobs > 0) {
-        unsigned char* pSlot = (unsigned char*)&self->queueIndex;
+        unsigned char* pSlot = (unsigned char*)&self->customJobs[0].queueId;
         do {
             RingBuf* rb = &rings[*pSlot];
             int cap = rb->cap;
@@ -176,16 +165,15 @@ void hkJobQueue::setQueueCapacityForJobType(int idx, int newCap) {
 // sub_140bf9e10: decrements indexed slot counter at +0x36 and signals slot or falls back to sub_140bf9d00
 void hkJobQueue::checkQueueAndReleaseOneWaitingThread(int queueIndex, void* data__p) {
     SKD_FN(140bf9e10);
-    Struct_140bf9d00* self = (Struct_140bf9d00*)this;
     Opaque_140bf9e10_a3* data = (Opaque_140bf9e10_a3*)data__p;
-    if (queueIndex < self->unkC8) {
+    if (queueIndex < this->numQueueSemaphores) {
         uint16_t* slot = (uint16_t*)((char*)data + 2LL * queueIndex + 0x36);
         uint16_t v = *slot;
         if (v) {
             *slot = v - 1;
-            hkSemaphoreBusyWait_release_Thunk(*(__int64*)((char*)self + 8LL * queueIndex + 0xa0));
+            hkSemaphoreBusyWait_release_Thunk(*(__int64*)((char*)this + 8LL * queueIndex + 0xa0));
             return;
         }
     }
-    hkJobQueue_releaseOneWaitingThread(self, data);
+    hkJobQueue_releaseOneWaitingThread(this, data);
 }

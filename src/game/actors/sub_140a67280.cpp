@@ -2,6 +2,7 @@
 // sub_140a67280: FavoritesMenu hotkey handler (default / left / right / dual)
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 #include "types/Struct_140a67280.h"
+#include "types/ControlMap.h"
 #include "types/Struct_140a670e0.h"
 #include <stdint.h>
 #include <string.h>
@@ -10,14 +11,6 @@
 #include "global_names.h"  // global names
 #include "static_fixed_name.h"
 
-namespace {
-// Struct_140a67280_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a67280_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_140a67280_DAT_1431a5690) == 0x124, "Struct_140a67280_DAT_1431a5690 layout");
-}
 struct ControlMap;
 
 struct Actor;
@@ -68,7 +61,7 @@ extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUES
     unsigned char key = GetUserEventIndex(&userEvent->userEvent);
     bool handled = false;
 
-    if (!g_pMenuControls[0x81] && (((Struct_140a67280_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x908) == 0x908) {
+    if (!g_pMenuControls[0x81] && (ControlMap_pInstance->enabledControls & 0x908) == 0x908) {
         if (key == 0xFF) {
             char buf[0x40] = {0};
             strcpy_s(buf, 0x40, (const char*)userEvent->userEvent);

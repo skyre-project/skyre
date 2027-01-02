@@ -1,6 +1,9 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
+#include "types/Crime.h"
 #include "types/Character.h"
 #include "types/TESFaction.h"
 #include "types/PlayerCharacter.h"
@@ -12,25 +15,6 @@
 #include <math.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140772a90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140772a90_obj {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140772a90_obj) == 0x30, "Struct_140772a90_obj layout");
-}
-
-namespace {
-// Struct_140772a90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140772a90_p {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140772a90_p) == 0x30, "Struct_140772a90_p layout");
-}
 
 namespace {
 // Struct_140776290_DAT_1431e0b70: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -48,15 +32,6 @@ struct Struct_140776290_DAT_1431a5698 {
     float magnetismPitch;  // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140776290_DAT_1431a5698) == 0x48, "Struct_140776290_DAT_1431a5698 layout");
-}
-
-namespace {
-// Struct_1407568c0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407568c0_ret {
-    unsigned char _pad_0[0x60];
-    long long crimeFaction;  // 60  // src: FO4_PDB (confidence: high) (Crime::pCrimeFaction)
-};
-static_assert(sizeof(Struct_1407568c0_ret) == 0x68, "Struct_1407568c0_ret layout");
 }
 
 // Opaque_140772a90_obj: an object the code only passes on; src: SHAPE (class not known)
@@ -111,12 +86,12 @@ struct RefGuard {
 // sub_1407568c0: vtable-gated dispatch; a2 -> sub_140755cb0(self,0), else flag/chain -> sub_1403b5520.
 long long PlayerCharacter::YieldRequest(char abYield /* name src: FO4_PDB */) {
     SKD_FN(1407568c0);
-    Struct_1407568c0_ret* ret = (Struct_1407568c0_ret*)((long long (*)(void*))(*(const PlayerCharacter_vtbl**)(this))->IsInCombat)(this);  // src: GUESS (medium) (IsInCombat slot, result tested as byte)
+    Crime* ret = (Crime*)((long long (*)(void*))(*(const PlayerCharacter_vtbl**)(this))->IsInCombat)(this);  // src: GUESS (medium) (IsInCombat slot, result tested as byte)
     if ((char)(long long)ret) {
         if (abYield) {
             return PlayerCharacter_AttemptYield((char*)this, 0);
         } else if ((*(unsigned char*)&this->playerFlags.attemptedYieldInCurrentCombat & 0x40) != 0) {
-            ret = (Struct_1407568c0_ret*)*(long long*)&this->resistArrestCrime;
+            ret = this->resistArrestCrime;
             if (ret) {
                 TESFaction* child = (TESFaction*)ret->crimeFaction;  // src: GUESS (low) (object at +0x60 of ret)
                 if (child) {
@@ -135,13 +110,13 @@ int PlayerCharacter::SetGrabbedObjectRef(void** refSlot /* src: GUESS (medium) *
     Opaque_140772a90_obj* obj = (Opaque_140772a90_obj*)*refSlot;  // src: GUESS (medium)
     tmp.p = obj;
     if (obj)
-        _InterlockedIncrement((volatile long*)((Struct_140772a90_obj*)obj)->refCount);
+        _InterlockedIncrement((volatile long*)&((TESObjectREFR*)obj)->_refCount);
     tmp.p = obj;
     tmp.b = flag;
     int ret = BSTEventSource_Notify_6dd70(&this->questLog, &tmp);  // src: GUESS (medium)
     if (tmp.p) {
-        NiRefObject* refBase = (NiRefObject*)((Struct_140772a90_p*)tmp.p)->handleRefObject;  // src: GUESS (medium)
-        ret = _InterlockedExchangeAdd((volatile long*)((Struct_140772a90_p*)tmp.p)->refCount, -1) - 1;
+        NiRefObject* refBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*((TESObjectREFR*)tmp.p));  // src: GUESS (medium)
+        ret = _InterlockedExchangeAdd((volatile long*)&((TESObjectREFR*)tmp.p)->_refCount, -1) - 1;
         if ((ret & 0x3FF) == 0)
             return ((int (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
     }
@@ -216,7 +191,7 @@ void PlayerCharacter::UpdateMagnetism(float delta /* src: GUESS (medium) */, voi
                         float dy = this->data.location.y - target->data.location.y;
                         float dx = this->data.location.x - target->data.location.x;
                         float distSq = (dx * dx + dy * dy) + dz * dz;
-                        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                        float dist = sqrtf(distSq);
                         float falloff = 1.0f - (dist / fMagnetismStrafeMaxDistance_Combat);
                         if (falloff > 0.0f)
                             headingAdjust = (((angleFactor - strafeFactor) * strafeMult) * delta) * falloff;

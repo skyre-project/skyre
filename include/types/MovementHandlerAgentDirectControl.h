@@ -53,7 +53,7 @@ struct MovementHandlerAgentDirectControl : public MovementHandlerAgent {
     int unk40;                                // 40
     uint32_t stateMovementRotationSpeedMultTimeLeft; // 44  std::uint32_t  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementRotationSpeedMultTimeLeft (zeroed by SetRotationSpeed in both games)
     void* registerInterface;                  // 48  // src: FO4_PDB +0x48 (old: unk48)
-    uint8_t lock[8];                          // 50  std::uint8_t [0x8]  // src: FO4_PDB +0x50 (old: unk50)
+    clib::BSReadWriteLock lock;               // 50  std::uint8_t [0x8]  // src: FO4_PDB +0x50 (old: unk50)
     clib::NiPoint3 targetMovementDirectionEuler; // 58  NiPoint3  // src: FO4_PDB +0x58 (old: unk58, unk5C, unk60)
     uint32_t targetMovementSpeedMult;         // 64  std::uint32_t  // src: FO4_PDB +0x64 (old: unk64)
     clib::NiPoint3 targetMovementRotationSpeedMult; // 68  NiPoint3  // src: FO4_PDB +0x68 (old: unk68, unk6C, unk70)

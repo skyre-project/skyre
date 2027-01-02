@@ -2,6 +2,8 @@
 // Layout: types/BaseExtraList.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with BaseExtraList.cpp.
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
+#include "types/ExtraPortal.h"
 #include "polymorphic_object.h"
 #include "types/ExtraPresenceBits.h"
 #include "types/ExtraDataList.h"
@@ -231,14 +233,6 @@ struct RecLock {
         if (p) BSReadWriteLock_UnlockForRead(p);
     }
 };
-namespace {
-// Struct_14017f8b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14017f8b0_cur {
-    long long unk00;                    // 00
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14017f8b0_cur) == 0x10, "Struct_14017f8b0_cur layout");
-}
 struct LockGuardNR {
     void* p;  // src: GUESS (low)
     explicit LockGuardNR(void* q /* src: GUESS (low) */) : p(q) { BSReadWriteLock_LockForWrite(q); }
@@ -246,15 +240,6 @@ struct LockGuardNR {
         if (p) BSReadWriteLock_UnlockForWrite(p);
     }
 };
-namespace {
-// Struct_140167990_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140167990_refBase {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140167990_refBase) == 0x10, "Struct_140167990_refBase layout");
-}
 namespace {
 // Struct_140167990_vtbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140167990_vtbl {
@@ -278,15 +263,6 @@ static_assert(sizeof(Struct_140167990_pairs) == 0x30, "Struct_140167990_pairs la
 extern "C" void BaseExtraList_RemoveLinkedRefChild(long long, void*);  // 140167f30
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, long long*);  // 14017ed00
 extern "C" void ExtraDataList_SetLinkedRef(long long, long long, long long);  // 1401675c0
-namespace {
-// Struct_140167cf0_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140167cf0_refBase {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140167cf0_refBase) == 0x10, "Struct_140167cf0_refBase layout");
-}
 namespace {
 // Struct_140167cf0_vt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140167cf0_vt {
@@ -377,14 +353,6 @@ struct Struct_140168f60_holder {
 };
 static_assert(sizeof(Struct_140168f60_holder) == 0x20, "Struct_140168f60_holder layout");
 }
-namespace {
-// Struct_140168f60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140168f60_node {
-    long long record;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140168f60_node) == 0x10, "Struct_140168f60_node layout");
-}
 extern "C" void SinglyLinkedList_Clear(void*, long long, long long, long long);  // 14017f3f0
 extern "C" void ExtraDataList_RemoveExtra(BaseExtraList*, long long, int);  // 14017fa30
 extern "C" void operator_delete_sized(void*, int);  // 1415a743c
@@ -392,17 +360,7 @@ extern "C" char DAT_1417e9a98[];
 extern "C" unsigned DAT_14331c458;
 extern "C" unsigned DAT_14331c45c;
 extern "C" unsigned DAT_14331c460;
-namespace {
-// Struct_14016a8a0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016a8a0_holder {
-    unsigned char _pad_0[0x10];
-    void* bound;  // 10  src: GUESS (low) (field of ExtraMultiBound)
-};
-static_assert(sizeof(Struct_14016a8a0_holder) == 0x18, "Struct_14016a8a0_holder layout");
-}
 extern "C" char DAT_1417ea078[];
-// Opaque_14016abf0_raw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14016abf0_raw;
 extern "C" long long ExtraPortal_ctor(void*);  // 140184e40
 
 // sub_14016e5c0  name: ExtraDataList::SetSeenData  // src: LE_MAP (?SetSeenData@ExtraDataList@@QAEXPAVSeenData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -500,13 +458,13 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
             unsigned saved = tls->memContext;  // src: GUESS (medium)
             tls->memContext = 0x61;
 
-            Struct_14017f8b0_cur* prev = 0;  // src: GUESS (medium)
-            Struct_14017f8b0_cur* cur = (Struct_14017f8b0_cur*)this->data;  // src: GUESS (high)
+            BSExtraData* prev = 0;  // src: GUESS (medium)
+            BSExtraData* cur = this->data;  // src: GUESS (high)
             while (cur != 0) {
                 unsigned t = ((unsigned int (*)(long long*))(*(const BSExtraData_vtbl**)cur)->GetType)((long long*)cur);  // src: GUESS (medium)
                 if (t == id) {
                     if (prev == 0)
-                        *(long long*)&this->data = cur->next;
+                        *(long long*)&this->data = (long long)cur->next;
                     else
                         prev->next = cur->next;
                     GlobalStateCounter = GlobalStateCounter + 1;
@@ -517,7 +475,7 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
                     break;
                 }
                 prev = cur;
-                cur = (Struct_14017f8b0_cur*)cur->next;
+                cur = cur->next;
             }
 
             if ((unsigned)bi < 0x17 && this->presence != nullptr) {
@@ -560,12 +518,12 @@ void BaseExtraList::NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(entry + 1, &refObj);
                 if (refObj != 0) {
                     ExtraDataList_SetLinkedRef(refObj + 0x70, 0, *entry);
-                    Struct_140167990_refBase* refBase = (Struct_140167990_refBase*)(refObj + 0x20);  // src: GUESS (medium)
+                    NiRefObject* refBase = (NiRefObject*)(refObj + 0x20);  // src: GUESS (medium)
                     // release the smart-pointer ref held on the target
-                    long oldRefCount = _InterlockedExchangeAdd((long*)&refBase->refCount, -1);  // src: GUESS (medium)
+                    long oldRefCount = _InterlockedExchangeAdd((long*)&refBase->_refCount, -1);  // src: GUESS (medium)
                     if (((oldRefCount - 1) & 0x3ff) == 0) {
-                        void** vtbl = (void**)refBase->unk00;  // src: GUESS (medium)
-                        ((NiRefObject*)refBase)->DeleteThis();
+                        void** vtbl = (void**)(*(void **)refBase);  // src: GUESS (medium)
+                        refBase->DeleteThis();
                     }
                 }
             }
@@ -584,11 +542,11 @@ void BaseExtraList::AddChildPair(unsigned* refHandle /* src: GUESS (medium) */, 
     long long resolvedRef = 0;  // src: GUESS (medium) (out-param of sub_14017ebe0)
     BSPointerHandleManagerInterface_GetSmartPointer(refHandle, &resolvedRef);
     if (resolvedRef != 0) {
-        Struct_140167cf0_refBase* refBase = (Struct_140167cf0_refBase*)(resolvedRef + 0x20);  // src: GUESS (medium) (refcount sits at +8)
-        long oldCount = _InterlockedExchangeAdd((long*)&refBase->refCount, -1);  // src: GUESS (medium)
+        NiRefObject* refBase = (NiRefObject*)(resolvedRef + 0x20);  // src: GUESS (medium) (refcount sits at +8)
+        long oldCount = _InterlockedExchangeAdd((long*)&refBase->_refCount, -1);  // src: GUESS (medium)
         if (((oldCount - 1) & 0x3ff) == 0) {
-            void** vt = (void**)refBase->unk00;  // src: GUESS (low)
-            ((NiRefObject*)refBase)->DeleteThis();
+            void** vt = (void**)(*(void **)refBase);  // src: GUESS (low)
+            refBase->DeleteThis();
         }
     }
     if (resolvedRef != 0) {
@@ -641,16 +599,16 @@ void BaseExtraList::RemoveChildActivateRef(TESObjectREFR* refr /* src: GUESS (me
     if (refr != nullptr && (holder = (Struct_140168f60_holder*)this->GetExtraByType(0x53)) != 0) {
         int key[2];  // src: GUESS (medium) key derived from refr
         refr->GetHandle((unsigned*)key);
-        Struct_140168f60_node* next = (Struct_140168f60_node*)&holder->headRecord;  // src: GUESS (medium) list cursor
-        Struct_140168f60_node* node;  // src: GUESS (medium) current list slot
+        clib::BSSimpleList<void *>* next = (clib::BSSimpleList<void *>*)&holder->headRecord;  // src: GUESS (medium) list cursor
+        clib::BSSimpleList<void *>* node;  // src: GUESS (medium) current list slot
         int* rec = 0;  // src: GUESS (medium) record in current slot
         bool found = false;  // src: GUESS (high) set when key matches
         for (;;) {
             node = next;
             if (node == 0) break;
-            next = (Struct_140168f60_node*)node->next;
-            if (next == 0 && node->record == 0) break;
-            rec = (int*)node->record;
+            next = node->next;
+            if (next == 0 && node->item == 0) break;
+            rec = (int*)node->item;
             if (*rec == key[0]) {
                 found = true;
                 break;
@@ -658,11 +616,11 @@ void BaseExtraList::RemoveChildActivateRef(TESObjectREFR* refr /* src: GUESS (me
         }
         if (found) {
             if (next == 0) {
-                node->record = 0;
+                node->item = 0;
             } else {
                 // copy the next node into this slot, then free the moved node
                 node->next = next->next;
-                node->record = next->record;
+                node->item = (void *)(long long)next->item;
                 next->next = 0;
                 SinglyLinkedList_Clear(next, 0, 0, freeArg);
                 operator_delete_sized(next, 0x10);
@@ -731,7 +689,7 @@ void BaseExtraList::SetMultiBound(BSMultiBound* multiBound /* src: GUESS (high) 
             assignRef((long long**)&extraMultiBound->bound, (long long*)multiBound);
             ExtraDataList_Add(this, extraMultiBound);
         } else {
-            assignRef((long long**)&((Struct_14016a8a0_holder*)holder)->bound, (long long*)multiBound);
+            assignRef((long long**)&((ExtraMultiBound*)holder)->bound, (long long*)multiBound);
         }
     }
 }
@@ -749,7 +707,7 @@ void BaseExtraList::SetLinkedRefExtra(BSPortal* newRef /* src: GUESS (medium) */
     } else {
         long long holder = (long long)this->GetExtraByType(0x74);  // src: GUESS (medium)
         if (holder == 0) {
-            Opaque_14016abf0_raw* raw = (Opaque_14016abf0_raw*)MMAlloc(0x18);  // src: GUESS (medium)
+            ExtraPortal* raw = (ExtraPortal*)MMAlloc(0x18);  // src: GUESS (medium)
             if (raw != 0) holder = ExtraPortal_ctor(raw);
             assignRef((long long**)(holder + 0x10), (long long*)newRef);
             ((void (*)(void*, void*))ExtraDataList_Add)(this, (void*)holder);

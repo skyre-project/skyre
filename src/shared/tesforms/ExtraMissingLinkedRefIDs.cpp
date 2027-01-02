@@ -47,7 +47,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const vo
 extern "C" void SmallArray16_AllocateBuffer(void* hdr);  // 14018feb0
 
 // sub_14017d1c0  name: ExtraMissingLinkedRefIDs::~ExtraMissingLinkedRefIDs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraMissingLinkedRefIDs())
-// sub_14017d1c0: BSExtraData-style dtor; frees owned buffer if count>1, resets fields, sets vtable, optional sized delete.
+// sub_14017d1c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSExtraData* ExtraMissingLinkedRefIDs::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14017d1c0);
     BSExtraData* self /* src: GUESS (high) */ = this;

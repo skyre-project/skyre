@@ -1,6 +1,7 @@
 // TESClass: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESClass.h
 #include "types/TESForm.h"
+#include "types/MemoryManager__AutoScrapBuffer.h"
 #include "types/TESClass.h"
 #include "types/TESFile.h"
 #include <intrin.h>
@@ -17,9 +18,6 @@ struct Struct_1403b28d0_unk00 {
 };
 static_assert(sizeof(Struct_1403b28d0_unk00) == 0x76C, "Struct_1403b28d0_unk00 layout");
 }
-
-// Opaque_1403b28d0_chunk: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403b28d0_chunk;
 
 namespace {
 // Struct_1403b28d0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -45,20 +43,10 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1403b2890_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403b2890_self_2 {
-    unsigned char _pad_0[0x68];
-    float bleedoutDefault;                        // 68  src: GUESS (medium)
-    unsigned int voicePoints;                 // 6C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403b2890_self_2) == 0x70, "Struct_1403b2890_self_2 layout");
-}
 extern "C" float DAT_1420a13a8;
 extern "C" uint32_t DAT_1420a12a0;
 
 // sub_1403b2810  name: TESClass::~TESClass  // src: LE_MAP (??1TESClass@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1403b2810: TESClass-derived ctor; vtable stores, member ctors at +0x40/+0x28, tail-call base dtor-like sub_1401e3350.
 void TESClass::Destruct() {
     SKD_FN(1403b2810);
     ((void**)this)[0] = TESClass_vftable;
@@ -99,9 +87,9 @@ bool TESClass::Load(TESFile* mod) {
                     int* flagPtr = &tlsSlot->tlsBlock->unk768;  // src: GUESS (medium) thread flag
                     int savedFlag = *flagPtr;  // src: GUESS (medium) restored after the read
                     *flagPtr = 0x65;
-                    Opaque_1403b28d0_chunk* chunkHolder;  // src: GUESS (low) out-param of the allocator
+                    MemoryManager__AutoScrapBuffer* chunkHolder;  // src: GUESS (low) out-param of the allocator
                     MemoryManager_AutoScrapBuffer_ctor((unsigned long long*)&chunkHolder, mod->actualChunkSize, 8);
-                    Opaque_1403b28d0_chunk* chunk = chunkHolder;  // src: GUESS (medium) read target
+                    MemoryManager__AutoScrapBuffer* chunk = chunkHolder;  // src: GUESS (medium) read target
                     mod->ReadData(chunk, 0x200);
                     ((TESForm*)self)->SetFormEditorID((const char*)chunk);
                     MemoryManager_AutoScrapBuffer_dtor((unsigned long long*)&chunkHolder);
@@ -164,15 +152,15 @@ TESClass* TESClass::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) 
 // sub_1403b2890: initializes fields at +0x50..+0x70 of an object
 void TESClass::InitializeData() {
     SKD_FN(1403b2890);
-    TESClass* self = (TESClass*)this;
+    TESClass* self = this;
     (*(unsigned long long*)&self->data.unk00) = 0;
     (*(unsigned long long*)&self->data.skillWeights.archery) = 0;
     (*(unsigned long long*)&self->data.skillWeights.alchemy) = 0;
     (*(unsigned long long*)&self->data.bleedoutDefault) = 0;
     (*(unsigned int*)&self->data.attributeWeights.health) = 0;
     _ReadWriteBarrier();
-    ((Struct_1403b2890_self_2*)self)->bleedoutDefault = fBleedoutDefault;
-    ((Struct_1403b2890_self_2*)self)->voicePoints = iVoicePointsDefault;
+    self->data.bleedoutDefault = fBleedoutDefault;
+    self->data.voicePoints = iVoicePointsDefault;
 }
 
 // sub_1403b2b10  name: TESClass::GetMaximumTrainingLevel  // src: GUESS (confidence: high) (reads the field at that offset; nothing else happens)

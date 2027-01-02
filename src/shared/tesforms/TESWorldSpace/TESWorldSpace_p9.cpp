@@ -14,8 +14,10 @@
 #include "types/TESFile.h"
 #include <new>
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
+#include "round_down.h"
 struct ShadowSceneNode;
 
 // Opaque_1403130e0_dummy: an object the code only passes on; src: SHAPE (class not known)
@@ -66,15 +68,9 @@ struct Val {
     void* p;
 };
 extern "C" TESFile* TESFile_GetThreadSafeParent(char* owner);  // 1401ce8b0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSTScatterTable_Insert_14060(Map* m, const unsigned long long* key, const Val* val);  // 140314060
 namespace {
 
-struct Entry_1403130e0 {
-    unsigned long long key;
-    void* val;
-    Entry_1403130e0* next;
-};
 
 struct NodeObj {
     unsigned long long field0;
@@ -245,14 +241,10 @@ bool TESWorldSpace::GetMaxHeightAtPoint(float* center /* src: GUESS (medium) */,
         do {
             if (curX <= maxX) {
                 do {
-                    float fx = (float)(int)curX;  // src: GUESS (low)
-                    if (curX - fx < 0.0f)
-                        fx -= 1.0f;
+                    float fx = RoundDown(curX);  // src: GUESS (low)
                     int cellX = (int)fx >> 12;  // src: GUESS (medium)
 
-                    float fy = (float)(int)curY;  // src: GUESS (low)
-                    if (curY - fy < 0.0f)
-                        fy -= 1.0f;
+                    float fy = RoundDown(curY);  // src: GUESS (low)
                     int cellY = (int)fy >> 12;  // src: GUESS (medium)
 
                     TESObjectCELL* cell = (TESObjectCELL*)this->LookupFormByID(cellX, cellY);  // src: GUESS (medium)
@@ -331,21 +323,11 @@ void* TESWorldSpace::CreateOffsetData(TESFile* apFile /* name src: FO4_PDB */) {
         key = (unsigned long long)cur;
     }
 
-    unsigned int hash[2];
-    BSCRC32_CRC_8Bytes(hash, (unsigned long long)cur);
-    Entry_1403130e0* table = (Entry_1403130e0*)this->offsetDataMap.entries;
-    if (table) {
-        unsigned int mask = this->offsetDataMap.capacity - 1;
-        Entry_1403130e0* e = &table[hash[0] & mask];
-        for (bool done = (e->next == nullptr); !done; done = (e == this->offsetDataMap.sentinel)) {
-            if (e->key == (unsigned long long)cur) {
-                void** existing = (void**)e->val;
-                if (existing)
-                    return existing;
-                break;
-            }
-            e = e->next;
-        }
+    void* value;
+    if (hash_map::TableOf<uint64_t, void*>(this->offsetDataMap).Find((unsigned long long)cur, value)) {
+        void** existing = (void**)value;
+        if (existing)
+            return existing;
     }
 
     NodeObj* node = new NodeObj();

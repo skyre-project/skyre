@@ -19,19 +19,6 @@ static_assert(sizeof(Struct_141072d10_v31) == 0x8, "Struct_141072d10_v31 layout"
 }
 
 namespace {
-// Struct_141072d10_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141072d10_v4 {
-    unsigned char _pad_0[0x18];
-    unsigned long long parentIndices;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x10];
-    int numTransforms;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-    unsigned long long referencePose;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141072d10_v4) == 0x40, "Struct_141072d10_v4 layout");
-}
-
-namespace {
 struct Lifo {
     char pad0[0x10];
     int32_t max_chunk;
@@ -164,25 +151,25 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
         *(uint32_t*)&ragdollController->feedbackGain = 0;
     }
 
-    Struct_141072d10_v4* skeleton = (Struct_141072d10_v4*)((char*)ragdollController->ragdollInstance->skeleton);
-    int numTransforms = skeleton->numTransforms;
+    hkaSkeleton* skeleton = ragdollController->ragdollInstance->skeleton;
+    int numTransforms = skeleton->bones.size;
 
     LifoBuf buf1(numTransforms);
     {
         LockGuard lock(((char*)ragdollController));
         LifoBuf buf2(numTransforms);
         hkaRagdollInstance_getApproxCurrentPoseWorldSpace((char*)ragdollController->ragdollInstance, buf2.p);
-        hkaSkeletonUtils_transformWorldPoseToLocalPose(numTransforms, skeleton->parentIndices, (unsigned char*)&ragdollController->worldFromModel, buf2.p, buf1.p);
+        hkaSkeletonUtils_transformWorldPoseToLocalPose(numTransforms, (unsigned long long)skeleton->parentIndices.data, (unsigned char*)&ragdollController->worldFromModel, buf2.p, buf1.p);
     }
 
     LifoBuf buf3(numTransforms);
     LifoBuf buf4(numTransforms);
 
-    hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, skeleton->parentIndices, skeleton->referencePose, (__int64)buf4.p);
-    int64_t unk38 = skeleton->referencePose;
+    hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, (unsigned long long)skeleton->parentIndices.data, (unsigned long long)skeleton->referencePose.data, (__int64)buf4.p);
+    int64_t unk38 = (long long)skeleton->referencePose.data;
     Struct_141072d10_v31* syncedPose = (Struct_141072d10_v31*)hkaPose_getSyncedPoseModelSpace((void*)ragdollController->animationPose);
     hkaSkeletonMapper_mapPose_ecaa0(ragdollController->shareData->toRagdollMapper, (int64_t)syncedPose->transforms, unk38, buf4.p, 2);
-    hkaSkeletonUtils_transformModelPoseToLocalPose(numTransforms, skeleton->parentIndices, (__int64)buf4.p, (__int64)buf3.p);
+    hkaSkeletonUtils_transformModelPoseToLocalPose(numTransforms, (unsigned long long)skeleton->parentIndices.data, (__int64)buf4.p, (__int64)buf3.p);
 
     int unk18 = ragdollController->ragdollInstance->rigidBodies.size;
     int index = 0;
@@ -307,7 +294,7 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
         } while (index < unk18);
     }
 
-    hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, skeleton->parentIndices, (__int64)buf3.p, (__int64)buf4.p);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, (unsigned long long)skeleton->parentIndices.data, (__int64)buf3.p, (__int64)buf4.p);
     int64_t poseRaw = *(int64_t*)hkaPose_accessSyncedPoseModelSpace((void*)ragdollController->animationPose);
     Struct_141072d10_v31* localPose = (Struct_141072d10_v31*)hkaPose_getSyncedPoseLocalSpace((void*)ragdollController->animationPose);
     hkaSkeletonMapper_mapPose_ecaa0(ragdollController->shareData->toAnimationMapper, (int64_t)buf4.p, (int64_t)localPose->transforms, (void*)poseRaw, 2);

@@ -1,5 +1,6 @@
 // name: CreateTextureWithSRV  // src: GUESS (confidence: medium) (D3D11 CreateTexture1D/2D/3D then CreateShaderResourceView)
 #include "public_slots.h"
+#include "msvc_std.h"
 #include "d3d11_slots.h"
 #include "skd_ints.h"
 
@@ -25,14 +26,6 @@ struct Struct_14101f230_vtable {
 static_assert(sizeof(Struct_14101f230_vtable) == 0x38, "Struct_14101f230_vtable layout");
 }
 
-namespace {
-// Struct_14101f230_outHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14101f230_outHolder {
-    void* texture;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14101f230_outHolder) == 0x8, "Struct_14101f230_outHolder layout");
-}
-
 // sub_14101f230: create a D3D11 texture (1D/2D/3D by dimension = 2/3/4) from the caller's initial data plus a matching
 // shader-resource view. The device is device (vtable +0x20/+0x28/+0x30 = CreateTexture1D/2D/3D, +0x38 =
 // CreateShaderResourceView). On success *outHolder receives a 0x28-byte holder {texture, ..., srv at +0x10}; on SRV failure
@@ -54,7 +47,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                              int format /* src: GUESS (medium) */,
                              unsigned char isArray /* src: GUESS (low) */,
                              s64 initData /* src: GUESS (medium) */,
-                             Struct_14101f230_outHolder* outHolder /* src: GUESS (medium) */) {
+                             msvc::String* outHolder /* src: GUESS (medium) */) {
     if (device) {
         long long initialData = initData;
         if (initData) {
@@ -199,7 +192,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
             }
             hr = ((int (*)(void*, void*, const void*, void**))(*(ID3D11Device_vtbl**)device)->CreateShaderResourceView)(device, texturePtr, srvDesc, holder + 2);  // class: GUESS (confidence: medium) (read, not recorded)
             if (hr >= 0)
-                outHolder->texture = holder;
+                outHolder->heapChars = (char *)holder;
             else
                 ((void (*)(void*))(*(IUnknown_vtbl**)(*holder))->Release)(*holder);  // class: GUESS (confidence: medium) (read, not recorded)
             return hr;  // src: GUESS (low)

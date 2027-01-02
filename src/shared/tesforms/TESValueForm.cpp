@@ -25,14 +25,6 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dc470[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417df548[];
-namespace {
-// Struct_1401f3560_valueForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401f3560_valueForm {
-    unsigned char _pad_0[0x8];
-    int value;  // 08  src: GUESS (low) (field of TESValueForm)
-    unsigned char _pad_C[0x4];
-};
-}
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dc470[];
 extern "C" char desc_1420dba60[];
@@ -75,7 +67,7 @@ TESForm* TESValueForm::SetFormValue(int value /* src: GUESS (medium) */) {
 }
 
 // sub_1401f36d0  name: TESValueForm::~TESValueForm  // src: COMMONLIB (vtable slot 0x0: ~TESValueForm() override)
-// sub_1401f36d0: BaseFormComponent scalar deleting dtor (set vptr; if (flags&1) free(this, 16); return this)
+// sub_1401f36d0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESValueForm* TESValueForm::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401f36d0);
     *(void**)this = BaseFormComponent_vftable;
@@ -89,7 +81,7 @@ TESValueForm* TESValueForm::DeletingDtor(unsigned int flags /* src: GUESS (high)
 // static
 int TESValueForm::GetFormValue(TESObjectWEAP* self) {
     SKD_FN(1401f3560);
-    Struct_1401f3560_valueForm* valueForm = (Struct_1401f3560_valueForm*)__RTDynamicCast((void*)self, 0, desc_1420db9f8, desc_1420dc470, 0);  // src: GUESS (high) (TESValueForm cast result)
+    TESValueForm* valueForm = (TESValueForm*)__RTDynamicCast((void*)self, 0, desc_1420db9f8, desc_1420dc470, 0);  // src: GUESS (high) (TESValueForm cast result)
     if (valueForm) return valueForm->value;
     MagicItem* item = (MagicItem*)(__RTDynamicCast((void*)self, 0, desc_1420db9f8, desc_1420dba60, 0));  // src: GUESS (medium) (MagicItem or AlchemyItem cast)
     if (item != 0) goto have;

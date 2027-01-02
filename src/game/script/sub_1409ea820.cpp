@@ -22,26 +22,16 @@ struct Struct_1409ea820_sink {
 static_assert(sizeof(Struct_1409ea820_sink) == 0x18, "Struct_1409ea820_sink layout");
 }
 
-namespace {
-// Struct_1409ea820_taskList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409ea820_taskList {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1409ea820_taskList) == 0x18, "Struct_1409ea820_taskList layout");
-}
 #include "types/_nested.h"
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 extern "C" void BSFixedString_Release(void* str);  // 140118990: BSFixedString::Release
 
-extern "C" void sub_1409ea820(Struct_1409ea820_taskList* taskList /* src: GUESS (low) */, Struct_1409ea820_sink* sink /* src: GUESS (low) */) throw(...) {
+extern "C" void sub_1409ea820(clib::BSTArray<void>* taskList /* src: GUESS (low) */, Struct_1409ea820_sink* sink /* src: GUESS (low) */) throw(...) {
     char Buffer[1056];  // src: GUESS (medium) (output line buffer, 0x400 cap passed to sprintf_s)
     long long& ownerName = *(long long*)&taskList;  // reference into the parameter slot; name from use as the output string  // src: GUESS (medium)
-    unsigned int count = taskList->count;  // src: GUESS (medium)
+    unsigned int count = taskList->size;  // src: GUESS (medium)
     if (count) {
-        long long** entry = (long long**)taskList->entries;  // src: GUESS (medium)
+        long long** entry = (long long**)taskList->data;  // src: GUESS (medium)
         long long** entryEnd = entry + count;  // src: GUESS (medium)
         if (entry != entryEnd) {
             do {

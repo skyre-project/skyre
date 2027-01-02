@@ -20,14 +20,6 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_1403420d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403420d0_src {
-    unsigned char _pad_0[0x10];
-    void* actionList;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403420d0_src) == 0x18, "Struct_1403420d0_src layout");
-}
-namespace {
 // Struct_1403420d0_newItem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403420d0_newItem {
     long long unk00;                    // 00
@@ -73,14 +65,6 @@ struct Struct_1403424e0_entry_unk00 {
     unsigned int unk18;  // 18
 };
 static_assert(sizeof(Struct_1403424e0_entry_unk00) == 0x1C, "Struct_1403424e0_entry_unk00 layout");
-}
-namespace {
-// Struct_1403424e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403424e0_entry {
-    Struct_1403424e0_entry_unk00* entryRecord;  // 00  src: GUESS (low)
-    void* next;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403424e0_entry) == 0x10, "Struct_1403424e0_entry layout");
 }
 struct Owner;
 extern "C" bool ScriptLocals_CheckActionFlag(Owner* self /* src: GUESS (medium) */, long long key /* src: GUESS (low) */, unsigned mask /* src: GUESS (low) */);  // 140341cb0
@@ -241,16 +225,15 @@ struct ListOwner {
 // sub_1403420d0: clear dest list (if non-empty), then deep-copy source node chain into dest list via MM allocator.
 void ScriptLocals::CopyActionList(void* pCopy__p) {
     SKD_FN(1403420d0);
-    Struct_140341ed0* dest /* src: GUESS (medium) */ = (Struct_140341ed0*)this;
-    Struct_1403420d0_src* pCopy /* name src: FO4_PDB */ = (Struct_1403420d0_src*)pCopy__p;
+    ScriptLocals* pCopy /* name src: FO4_PDB */ = (ScriptLocals*)pCopy__p;
     // ClearLinkedList(dest) when dest already holds a list
-    if (dest->actionList)
-        ScriptLocals_ClearActionList(dest);
+    if (this->actionList)
+        ScriptLocals_ClearActionList((Struct_140341ed0*)this);
     if (pCopy) {
         Struct_1403420d0* srcNode = (Struct_1403420d0*)pCopy->actionList;  // src: GUESS (medium) list head of source
         if (srcNode) {
             if (srcNode->next || srcNode->item) {
-                Struct_1403420d0* destTail = dest->actionList;  // src: GUESS (low) current dest chain position
+                Struct_1403420d0* destTail = (Struct_1403420d0*)this->actionList;  // src: GUESS (low) current dest chain position
                 // walk the source chain, copying each item into the dest list
                 do {
                     Struct_1403420d0_newItem* srcItem = (Struct_1403420d0_newItem*)srcNode->item;  // src: GUESS (medium) payload of source node
@@ -286,7 +269,7 @@ void ScriptLocals::CopyActionList(void* pCopy__p) {
                         } else {
                             newHead = 0;
                         }
-                        dest->actionList = newHead;
+                        this->actionList = (clib::BSSimpleList<ACTION_OBJECT*>*)newHead;
                         if (newHead->item) {
                             TESContainerEntryNode* copyNode = (TESContainerEntryNode*)mm_alloc16();  // src: GUESS (low) copy of head payload node
                             TESContainerEntryNode* copyNodeOrNull = copyNode;  // src: GUESS (low) copy or null on alloc failure
@@ -300,7 +283,7 @@ void ScriptLocals::CopyActionList(void* pCopy__p) {
                             newHead->next = copyNodeOrNull;
                         }
                         newHead->item = newItem;
-                        destTail = dest->actionList;
+                        destTail = (Struct_1403420d0*)this->actionList;
                     }
                     srcNode = (Struct_1403420d0*)srcNode->next;
                 } while (srcNode);
@@ -359,24 +342,24 @@ void ScriptLocals::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1403424e0);
     unsigned entryCount = 0;  // src: GUESS (medium) written back as the entry count
     unsigned countPos = buf->StartVariableSizedValue();  // src: GUESS (medium) stream position of the count
-    Struct_1403424e0_entry* entry = (Struct_1403424e0_entry*)this->localList;  // src: GUESS (medium) walks owner's entry list
+    clib::BSSimpleList<SCRIPT_LOCAL*>* entry = this->localList;  // src: GUESS (medium) walks owner's entry list
     while (entry) {
-        Struct_1403424e0_entryRecord* entryRecord = (Struct_1403424e0_entryRecord*)entry->entryRecord;  // src: GUESS (medium)
+        Struct_1403424e0_entryRecord* entryRecord = (Struct_1403424e0_entryRecord*)entry->item;  // src: GUESS (medium)
         if (entryRecord) {
             unsigned* entryValue = (unsigned int*)&entryRecord->variableValue;  // src: GUESS (medium)
             if (entryRecord->variableValue != 0.0) {
                 if (this->masterScript) {
-                    Struct_1403424e0_entry* listNode = (Struct_1403424e0_entry*)&this->masterScript->refObjects;  // src: GUESS (low)
+                    clib::BSSimpleList<SCRIPT_REFERENCED_OBJECT *>* listNode = &this->masterScript->refObjects;  // src: GUESS (low)
                     if ((unsigned long long)this->masterScript != 0xFFFFFFFFFFFFFFA0ULL) {
-                        while (listNode->entryRecord) {
-                            if (listNode->entryRecord->unk18 == entryRecord->variableId) {
+                        while (listNode->item) {
+                            if (((Struct_1403424e0_entry_unk00 *)listNode->item)->unk18 == entryRecord->variableId) {
                                 unsigned value = *entryValue;  // src: GUESS (low)
                                 unsigned taggedId = entryRecord->variableId | 0x80000000u;  // src: GUESS (low) flagged id
                                 put5((char*)buf, &taggedId, 4, 4);
                                 BGSSaveGameBuffer_SaveFormID_39a80(buf, value, 0);
                                 goto LABEL_10;
                             }
-                            listNode = (Struct_1403424e0_entry*)listNode->next;
+                            listNode = listNode->next;
                             if (!listNode) break;
                         }
                     }
@@ -387,7 +370,7 @@ void ScriptLocals::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 ++entryCount;
             }
         }
-        entry = (Struct_1403424e0_entry*)entry->next;
+        entry = entry->next;
     }
     buf->WriteVariableSizedInt(entryCount, countPos);
     bool hasExtra = this->scriptEffectData != nullptr;  // src: GUESS (medium)

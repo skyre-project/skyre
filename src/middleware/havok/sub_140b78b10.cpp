@@ -1,19 +1,11 @@
 // name: hkpGenericConstraintData::hatchScheme  // src: HAVOK_SDK (declared in hkpGenericConstraintData.h; runs the list of 25 kinds of commands and builds the Jacobians)
 // sub_140b78b10: Havok generic constraint: jacobian builder = interpreter over the constraint command list (25 opcodes; a2+0x20 commands, a2+0x10 data, a2+0x30 callbacks), asm-checked case by case.
 #include "types/Struct_140b78b10.h"
+#include "types/hkpConstraintQueryIn.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b78b10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b78b10_a3 {
-    unsigned char _pad_0[0x24];
-    float unk24;  // 24
-};
-static_assert(sizeof(Struct_140b78b10_a3) == 0x28, "Struct_140b78b10_a3 layout");
-}
 
 extern "C" void hkVector4_setTransformedPos_a71c0(void* dst, const __m128* mat, const __m128* vec);  // 140aa71c0
 extern "C" void hkMatrix3_setMul(void* dst, const __m128* a2, const __m128* a3);  // 140aaae50
@@ -96,7 +88,7 @@ static_assert(offsetof(Frame, pv) == 0x70 && offsetof(Frame, matA) == 0xc0 && of
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" __int64 sub_140b78b10(__int64 gcdSelf /* src: GUESS (low) */, Struct_140b78b10* scheme /* src: GUESS (medium) */, Struct_140b78b10_a3* srcMat /* src: GUESS (low) */, __int64* next /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140b78b10(__int64 gcdSelf /* src: GUESS (low) */, Struct_140b78b10* scheme /* src: GUESS (medium) */, hkpConstraintQueryIn* srcMat /* src: GUESS (low) */, __int64* next /* src: GUESS (medium) */) {
     __m128* vecCursor = (__m128*)scheme->unk10;
     uint64_t* wordCursor = (uint64_t*)scheme->unk30;
     int* cmdCursor = (int*)scheme->unk20;
@@ -430,7 +422,7 @@ extern "C" __int64 sub_140b78b10(__int64 gcdSelf /* src: GUESS (low) */, Struct_
         }
         case 23:
             ++cmdCursor;
-            ctx.m[2].m128_f32[1] = *(const float*)&srcMat->unk24;
+            ctx.m[2].m128_f32[1] = *(const float*)&srcMat->virtMassFactor;
             break;
         case 24: {
             void* obj = (void*)*wordCursor;

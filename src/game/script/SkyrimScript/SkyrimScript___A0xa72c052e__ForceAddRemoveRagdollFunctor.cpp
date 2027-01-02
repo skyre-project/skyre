@@ -2,6 +2,7 @@
 // Layout: types/SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor.h
 #include "mem_context.h"
 #include "types/BSStorage.h"
+#include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/BSScript__IVirtualMachine.h"
@@ -31,25 +32,6 @@ struct Struct_140a43bf0_newPtr {
     int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a43bf0_newPtr) == 0xC, "Struct_140a43bf0_newPtr layout");
-}
-
-namespace {
-// Struct_140a43bf0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a43bf0_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a43bf0_oldPtr) == 0x10, "Struct_140a43bf0_oldPtr layout");
-}
-
-namespace {
-// Struct_140a43770_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a43770_p {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140a43770_p) == 0x68, "Struct_140a43770_p layout");
 }
 
 namespace {
@@ -155,7 +137,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
     SKD_FN(140a43770);
     RefGuard ref((unsigned*)&this->refHandle[0]);  // src: GUESS (medium) (object reference guard)
     if (ref.p) {
-        TESObjectCELL* cell = (TESObjectCELL*)((Struct_140a43770_p*)ref.p)->parentCell;  // src: GUESS (medium) (parent cell)
+        TESObjectCELL* cell = ((TESObjectREFR*)ref.p)->parentCell;  // src: GUESS (medium) (parent cell)
         bhkWorld* world = cell ? cell->GetbhkWorld() : nullptr;  // src: GUESS (high) (cell's bhkWorld)
         if (this->add && world) {
             RagdollAddCtx addCtx;  // src: GUESS (medium) (add-ragdoll visitor context)
@@ -186,7 +168,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
             }
         }
     } else {
-        BSScript__IVirtualMachine* logger = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) (log sink)
+        BSScript__IVirtualMachine* logger = this->vm;  // src: GUESS (medium) (log sink)
         ((void (*)(void*, const char*, unsigned, unsigned))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_2)(
             logger,
             "Object Reference cannot be found, cannot add/remove ragdoll to world",
@@ -228,7 +210,7 @@ __int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Load(__int64* 
     SKD_FN(140a43bf0);
     char flag;  // src: GUESS (medium)
     unsigned char ok;  // src: GUESS (medium)
-    Struct_140a43bf0_oldPtr* oldPtr;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldPtr;  // src: GUESS (medium)
     Struct_140a43bf0_newPtr* newPtr;  // src: GUESS (medium)
     char predResult;  // src: GUESS (medium)
     if (((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)target) && SkyrimScript_LoadObjectReferenceHandle(target, &this->refHandle[0]) && !((BSStorage*)target)->Read(1, (void*)&predResult)) {
@@ -240,15 +222,15 @@ __int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Load(__int64* 
     }
     // stores the probe result as a byte flag
     this->add = flag != 0;
-    oldPtr = (Struct_140a43bf0_oldPtr*)this->vm;
+    oldPtr = this->vm;
     newPtr = (Struct_140a43bf0_newPtr*)*(char**)(*(char**)GameVM_pInstance + 0x210);
     if ((char*)newPtr != (char*)oldPtr) {
         // addref the new pointer before publishing it
         if (newPtr)
             _InterlockedIncrement((long*)&newPtr->refCount);
-        this->vm = newPtr;
+        this->vm = (BSScript__IVirtualMachine*)newPtr;
         // release the old refcounted pointer; destroy it when the count drops to zero
-        if (oldPtr && _InterlockedExchangeAdd((long*)&oldPtr->refCount, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((long*)&oldPtr->_refCount, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return ok;  // src: GUESS (low)
@@ -258,7 +240,7 @@ __int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Load(__int64* 
 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Reset(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a50fc0);
     // Release the refcounted object in slot 3; destroy it when the count drops to zero.
-    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* refObj = this->vm;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)

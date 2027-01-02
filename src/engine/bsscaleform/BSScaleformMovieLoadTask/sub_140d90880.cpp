@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::Display  // src: SCALEFORM_SDK (slot 29 of GFxEditTextCharacter's vtable 141a2fd20 in the GFx 3.3.94 library)
 // sub_140d90880: Scaleform GFx display object render/cull/filter pass
 #include "types/GFxMovieRoot.h"
+#include "types/GFxRenderConfig.h"
 #include "types/GFxTextDocView.h"
 #include "types/GRenderer.h"
 #include "types/Struct_140d8e180.h"
@@ -80,17 +81,6 @@ static_assert(sizeof(Struct_140d90880_pass) == 0x80, "Struct_140d90880_pass layo
 // Opaque_140d90880_m3d: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d90880_m3d;
 
-namespace {
-// Struct_140d90880_c68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d90880_c68 {
-    unsigned char _pad_0[0x18];
-    void* renderer;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x4];
-    unsigned int renderFlags;  // 24  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d90880_c68) == 0x28, "Struct_140d90880_c68 layout");
-}
-
 extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
@@ -131,8 +121,8 @@ struct alignas(16) Mat4x4 {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) */, Struct_140d90880_pass* pass /* src: GUESS (low) */) {
-    Struct_140d90880_c68* ctx68 = (Struct_140d90880_c68*)pass->context;
-    GRenderer* renderer = (GRenderer*)ctx68->renderer;
+    GFxRenderConfig* ctx68 = (GFxRenderConfig*)pass->context;
+    GRenderer* renderer = (GRenderer*)ctx68->pRenderer;
     if (!renderer)
         return;
 
@@ -197,8 +187,8 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
             rect54.f[3] < ((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Top ||
             rect54.f[2] < ((GFxMovieRoot*)boundsObj)->VisibleFrameRect ||
             ((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Right < rect54.f[0]) {
-            Struct_140d90880_c68* context = (Struct_140d90880_c68*)pass->context;
-            if ((context->renderFlags & 0x100) == 0)
+            GFxRenderConfig* context = (GFxRenderConfig*)pass->context;
+            if ((context->RenderFlags & 0x100) == 0)
                 return;
         }
     }

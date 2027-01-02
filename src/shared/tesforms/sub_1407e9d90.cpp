@@ -7,13 +7,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1407e9d90_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407e9d90_a1 {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;  // 20  src: GUESS (medium)
-};
-}
 extern "C" int DAT_14219e55c;
 extern "C" int DAT_1421a426c;
 extern "C" int DAT_1421a4270;
@@ -59,7 +52,7 @@ extern "C" unsigned* sub_1407e9d90(unsigned* outHandle /* src: GUESS (high) */, 
                     unsigned newWord = (oldWord & 0xFC0FFFFFu) | ((oldWord + 0x100000u) & 0x3F00000u) | 0x4000000u;  // src: GUESS (low)
                     BSPointerHandleManager_5_HandleEntries[freeSlot * 4] = newWord;
                     *outHandle = (newWord & 0x3F00000u) | (unsigned)g_BSPointerHandleManager_GetHandle_int;
-                    ::NiPointer_BSHandleRefObject_assign(&BSPointerHandleManager_5_HandleEntries[freeSlot * 4 + 2], &(((Struct_1407e9d90_a1*)obj)->handleRefObject));
+                    ::NiPointer_BSHandleRefObject_assign(&BSPointerHandleManager_5_HandleEntries[freeSlot * 4 + 2], &(static_cast<BSHandleRefObject&>(*(obj))));
                     obj->_refCount &= 0x3FFu;
                     obj->_refCount |= ((unsigned)g_BSPointerHandleManager_GetHandle_int << 11) | 0x400u;
                     unsigned nextFree = BSPointerHandleManager_5_HandleEntries[4 * (unsigned)g_BSPointerHandleManager_GetHandle_int] & 0xFFFFFu;  // src: GUESS (medium)

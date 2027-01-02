@@ -2,6 +2,7 @@
 // Layout: types/BSGraphics__Renderer.h
 #include "mem_context.h"
 #include "types/BSGraphics__Renderer.h"
+#include "types/BSGraphics__RendererData.h"
 #include <windows.h>
 #include <d3d11.h>
 #include <dxgi.h>
@@ -12,6 +13,7 @@
 #include "public_slots.h"
 #include "skd_ints.h"
 #include "types/Struct_14100e750.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "d3d11_slots.h"
 #include "types/MemoryManager.h"
@@ -68,7 +70,6 @@ struct Struct_Script_data {
 };
 }
 namespace {
-struct Struct_141007b70_renderer;
 struct Struct_141007b70_wd;
 struct Struct_141007b70_ds;
 struct Struct_141007b70_dxgi;
@@ -374,14 +375,6 @@ extern "C" unsigned int sub_141015590(char* a);
 extern "C" unsigned int BSGraphics_State_GetCurrentDepthStencilWord(char* a);  // 1410154e0
 extern "C" unsigned int BSGraphics_RenderTargetManager_GetDepthStencilHeight(char* a);  // 141015520
 namespace {
-// Struct_141009f70_DAT_143330198: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141009f70_DAT_143330198 {
-    unsigned char _pad_0[0x18];
-    char* swapChain;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141009f70_DAT_143330198) == 0x20, "Struct_141009f70_DAT_143330198 layout");
-}
-namespace {
 // Struct_141009f70_DAT_143330188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141009f70_DAT_143330188 {
     unsigned char _pad_0[0x30];
@@ -398,14 +391,6 @@ extern "C" char DAT_1420ccad8[];
 extern "C" long long DAT_143334778;
 extern "C" int DAT_1433363f4;
 extern "C" char DAT_143336400;
-namespace {
-// Struct_14100a530_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14100a530_self_2 {
-    unsigned char _pad_0[0x2020];
-    unsigned char depthStencilViews[0x8];  // 2020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14100a530_self_2) == 0x2028, "Struct_14100a530_self_2 layout");
-}
 // Opaque_14100a530_tableEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100a530_tableEntry;
 extern "C" int DAT_1420cfc38;
@@ -786,12 +771,8 @@ static_assert(sizeof(Struct_141010ae0_node) == 0x28, "Struct_141010ae0_node layo
 namespace {
 // Struct_141010ae0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ae0_table {
-    unsigned char _pad_0[0x2C];
-    unsigned int capacity;  // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x8];
-    void* sentinel;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    void* buckets;  // 48  src: GUESS (low)
+    unsigned char _pad_0[0x20];         // 00
+    clib::BSTScatterTable map;          // 20
 };
 static_assert(sizeof(Struct_141010ae0_table) == 0x50, "Struct_141010ae0_table layout");
 }
@@ -807,8 +788,6 @@ static_assert(sizeof(Struct_141010ae0_entry) == 0x18, "Struct_141010ae0_entry la
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" int DAT_143331a84;
 extern "C" char DAT_143334780[];
-// Opaque_1410155b0_unused: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410155b0_unused;
 struct DevTbl {
     char pad[0xa58];
     long long e[64][6];
@@ -830,12 +809,11 @@ extern "C" float BSGraphics_Renderer_UpdateViewPort(void*, int, unsigned int, ch
 // locals: src: GUESS (confidence: high) (named from their use)
 int BSGraphics__Renderer::Init(void* initializationParameters__p, void* windowProperties__p, void* window__p) {
     SKD_FN(141007b70);
-    Struct_141007b70_renderer* itsRenderer /* src: COMMONLIB */ = (Struct_141007b70_renderer*)this;
     Struct_141007b70_wd* initializationParameters /* src: COMMONLIB */ = (Struct_141007b70_wd*)initializationParameters__p;
     Struct_141007b70_ds* windowProperties /* src: COMMONLIB */ = (Struct_141007b70_ds*)windowProperties__p;
     Struct_141007b70_dxgi* window /* src: COMMONLIB */ = (Struct_141007b70_dxgi*)window__p;
     AutoMemContext tag(MC_RENDER_SYSTEM);
-    Renderer* const renderer = (Renderer*)itsRenderer;
+    Renderer* const renderer = (Renderer*)this;
     const InitializationParameters& parameters = *(const InitializationParameters*)initializationParameters;
     TakeSettings(parameters, *(const WindowProperties*)windowProperties);
     OpenWindow(parameters);
@@ -1348,7 +1326,7 @@ long long BSGraphics__Renderer::End() {
             } while ((float)(long long)(BSPrecisionTimer_GetTimer() - g_BSGraphics_Renderer_End_qword) * tickScaleLoop < 16.393442f);
         }
     }
-    ((void (*)(void*, unsigned int, void*))(*(const IDXGISwapChain_vtbl**)(((Struct_141009f70_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->swapChain))->Present)(((Struct_141009f70_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->swapChain, ((Struct_141009f70_DAT_143330188*)(*(void**)&BSGraphics_pData))->syncInterval, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, unsigned int, void*))(*(const IDXGISwapChain_vtbl**)(((BSGraphics__RendererWindow*)BSGraphics_pCurrentRenderWindow)->swapChain))->Present)((char *)((BSGraphics__RendererWindow*)BSGraphics_pCurrentRenderWindow)->swapChain, ((Struct_141009f70_DAT_143330188*)(*(void**)&BSGraphics_pData))->syncInterval, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     if (bLockFramerate_Display)
         g_BSGraphics_Renderer_End_qword = BSPrecisionTimer_GetTimer();
     ++g_BSGraphics_Renderer_End_count;
@@ -1361,10 +1339,10 @@ long long BSGraphics__Renderer::End() {
 long long BSGraphics__Renderer::ClearDepthStencil(unsigned int slot /* src: GUESS (low) */) {
     SKD_FN(14100a530);
     BSGraphics__Renderer* self /* src: GUESS (medium) */ = this;
-    self->unk32 = 0;  // reset the flag at +0x32 before the render call
+    self->isDepthReadOnly = 0;  // reset the flag at +0x32 before the render call
     char* renderContext = BSGraphics_pContext;  // src: GUESS (medium)
     long long tableIndex = (long long)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword * 0x13 + g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_int;  // src: GUESS (low)
-    Opaque_14100a530_tableEntry* tableEntry = (Opaque_14100a530_tableEntry*)((void**)(((Struct_14100a530_self_2*)self)->depthStencilViews))[tableIndex];  // src: GUESS (low)
+    Opaque_14100a530_tableEntry* tableEntry = (Opaque_14100a530_tableEntry*)((void**)(self->depthViews))[tableIndex];  // src: GUESS (low)
     bool flag = self->stencilClearValue;  // src: GUESS (low)
     return ((long long (*)(void*, void*, unsigned int, float, bool))(*(ID3D11DeviceContext_vtbl**)renderContext)->ClearDepthStencilView)(renderContext, tableEntry, slot, kFloat_1_copy10, flag);
 }
@@ -2035,15 +2013,15 @@ void* BSGraphics__Renderer::CleanupCommandBuffer(unsigned long long* key /* src:
     unsigned long long tableIndex = 10ULL * (unsigned)g_BSGraphics_SubmitAndAdvanceRingSlot_index;  // src: GUESS (medium)
     Struct_141010ae0_table* table = (Struct_141010ae0_table*)(g_RegisterStaticObjectArrayInit_data + tableIndex * 8);  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)table->buckets;  // src: GUESS (high)
+    char* buckets = (char*)table->map.entries;  // src: GUESS (high)
     if (!buckets) return 0;
-    unsigned mask = table->capacity - 1;  // src: GUESS (high)
+    unsigned mask = table->map.capacity - 1;  // src: GUESS (high)
     Struct_141010ae0_entry* entry = (Struct_141010ae0_entry*)(buckets + 0x18ULL * (hash & mask));  // src: GUESS (medium)
     if (!entry->next) return 0;
     // walk the collision chain until the key matches or the chain end is reached
     while (entry->key != *key) {
         entry = (Struct_141010ae0_entry*)entry->next;
-        if (entry == table->sentinel) return entry;
+        if (entry == table->map.sentinel) return entry;
     }
     Struct_141010ae0_node* node = (Struct_141010ae0_node*)entry->timer;  // src: GUESS (medium)
     if (node) {
@@ -2062,7 +2040,7 @@ void* BSGraphics__Renderer::CleanupCommandBuffer(unsigned long long* key /* src:
 // issues a virtual call on the device with the pair stored at DAT_143331f40+0xa58+idx*0x30.
 void BSGraphics__Renderer::SetRenderTarget(unsigned slot /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, char flush /* src: GUESS (medium) */) {
     SKD_FN(1410155b0);
-    Opaque_1410155b0_unused* unused /* src: GUESS (low) */ = (Opaque_1410155b0_unused*)this;
+    BSGraphics__Renderer* unused /* src: GUESS (low) */ = this;
     if (mode == 5) {
         // mode 5 is remapped to 3 and pushes the stored pair to the device first
         mode = 3;

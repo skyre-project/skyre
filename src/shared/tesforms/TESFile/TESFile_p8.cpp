@@ -1,6 +1,7 @@
 // TESFile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESFile.h
 #include "types/TESDataHandler.h"
+#include "types/_nested.h"
 #include "types/Struct_1401cbaf0.h"
 #include "types/TESFile.h"
 #include <string.h>
@@ -12,23 +13,7 @@
 // Opaque_1401cbaf0_oldMasters: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401cbaf0_oldMasters;
 struct TESDataHandler;
-namespace {
-// Struct_1401cbaf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401cbaf0_entry {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401cbaf0_entry) == 0x10, "Struct_1401cbaf0_entry layout");
-}
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-namespace {
-// Struct_1401cc4e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401cc4e0_node {
-    void* masterName;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401cc4e0_node) == 0x10, "Struct_1401cc4e0_node layout");
-}
 extern "C" TESDataHandler* DAT_14219ded8;
 
 // sub_1401cbaf0  name: TESFile::GenIndexTable  // src: LE_MAP (?GenIndexTable@TESFile@@QAE_NPAV?$BSSimpleList@PAVTESFile@@@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -38,9 +23,9 @@ extern "C" TESDataHandler* DAT_14219ded8;
 // A master with no loaded file gets a null slot and makes the result false. Runs under alloc tag 0x64.
 bool TESFile::GenIndexTable(Struct_1401cbaf0* loaded__p) {
     SKD_FN(1401cbaf0);
-    Struct_1401cbaf0_entry* loaded /* src: GUESS (high) */ = (Struct_1401cbaf0_entry*)loaded__p;
+    clib::BSSimpleList<void *>* loaded /* src: GUESS (high) */ = (clib::BSSimpleList<void *>*)loaded__p;
     AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (low) allocation tag scope
-    Struct_1401cbaf0_entry* masterName = (Struct_1401cbaf0_entry*)&this->masters;  // src: GUESS (medium) current MAST name node
+    clib::BSSimpleList<void *>* masterName = (clib::BSSimpleList<void *>*)&this->masters;  // src: GUESS (medium) current MAST name node
     unsigned masterCount = this->masterCount;  // src: GUESS (high) master count
     Opaque_1401cbaf0_oldMasters* oldMasters = (Opaque_1401cbaf0_oldMasters*)*(void**)&this->masterPtrs;  // src: GUESS (high) previous resolved array
     if (oldMasters) esm1_free(oldMasters);
@@ -57,22 +42,22 @@ bool TESFile::GenIndexTable(Struct_1401cbaf0* loaded__p) {
         if (((char*)this) != (char*)0xFFFFFFFFFFFFFBC0ull) {
             do {
                 if (!masterName->item) break;
-                Struct_1401cbaf0_entry* entry = loaded;  // src: GUESS (medium) loaded-file list node
+                clib::BSSimpleList<void *>* entry = loaded;  // src: GUESS (medium) loaded-file list node
                 while (entry) {
-                    long long loadedFile = entry->item;  // src: GUESS (medium) TESFile* of this node
+                    long long loadedFile = (long long)entry->item;  // src: GUESS (medium) TESFile* of this node
                     if (!loadedFile) break;
                     if (!_stricmp((const char*)masterName->item, (const char*)(loadedFile + 0x58))) {
                         resolved[i] = loadedFile;
                         break;
                     }
-                    entry = (Struct_1401cbaf0_entry*)entry->next;
+                    entry = entry->next;
                     if (!entry || !entry->item) {
                         resolved[i] = 0;
                         ok = false;
                     }
                 }
                 i = (unsigned)(i + 1);
-                masterName = (Struct_1401cbaf0_entry*)masterName->next;
+                masterName = masterName->next;
             } while (masterName);
         }
     } else {
@@ -86,8 +71,8 @@ bool TESFile::GenIndexTable(Struct_1401cbaf0* loaded__p) {
 __int64 TESFile::MastersChanged() {
     SKD_FN(1401cc400);
     unsigned char mismatch = 0;  // src: GUESS (medium)
-    Struct_1401cbaf0_entry* pathNode = (Struct_1401cbaf0_entry*)&this->masters;  // src: GUESS (medium)
-    Struct_1401cbaf0_entry* sizeNode = (Struct_1401cbaf0_entry*)&this->mastersData;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* pathNode = (clib::BSSimpleList<void *>*)&this->masters;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* sizeNode = &this->mastersData;  // src: GUESS (medium)
     if (!pathNode) return 0;
     for (;;) {
         if (!pathNode->item || !sizeNode || !sizeNode->item) return mismatch;
@@ -109,8 +94,8 @@ __int64 TESFile::MastersChanged() {
         LABEL_11:
             mismatch = 1;
         }
-        pathNode = (Struct_1401cbaf0_entry*)pathNode->next;
-        sizeNode = (Struct_1401cbaf0_entry*)sizeNode->next;
+        pathNode = pathNode->next;
+        sizeNode = sizeNode->next;
         if (!pathNode) return mismatch;
     }
 }
@@ -119,13 +104,13 @@ __int64 TESFile::MastersChanged() {
 // sub_1401cc4e0 (SkyrimSE.exe 1.7.104.0): for each node in list at self+0x440 (until empty tail): if (!f(DAT, node.value)) return 0; return 1
 unsigned long long TESFile::CheckMastersPresent() {
     SKD_FN(1401cc4e0);
-    Struct_1401cc4e0_node* node = (Struct_1401cc4e0_node*)&this->masters;  // src: GUESS (medium) list head at masters
+    clib::BSSimpleList<char *>* node = &this->masters;  // src: GUESS (medium) list head at masters
     if (node == 0) return 1;
     do {
-        if (node->next == 0 && node->masterName == 0) break;  // empty tail node ends the walk
-        TESFile* found = g_pTESDataHandler->GetListFile((const char*)node->masterName);  // src: GUESS (medium) per-entry check result
+        if (node->next == 0 && node->item == 0) break;  // empty tail node ends the walk
+        TESFile* found = g_pTESDataHandler->GetListFile((const char*)node->item);  // src: GUESS (medium) per-entry check result
         if (found == 0) return 0;
-        node = (Struct_1401cc4e0_node*)node->next;
+        node = node->next;
     } while (node != 0);
     return 1;
 }

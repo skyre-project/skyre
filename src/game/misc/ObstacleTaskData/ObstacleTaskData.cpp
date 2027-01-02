@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1404cdfb0.h"
+#include "types/NavMesh.h"
+#include "types/BSNavmesh.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <stdint.h>
@@ -71,50 +73,12 @@ static_assert(sizeof(Struct_1404d5d20_unk10) == 0x14, "Struct_1404d5d20_unk10 la
 }
 
 namespace {
-// Struct_1404d5d20_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d5d20_helper {
-    unsigned char _pad_0[0x28];
-    unsigned char refBase[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d5d20_helper) == 0x30, "Struct_1404d5d20_helper layout");
-}
-
-namespace {
-// Struct_1404d5d20_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d5d20_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d5d20_newRef) == 0xC, "Struct_1404d5d20_newRef layout");
-}
-
-namespace {
 // Struct_1404d5d20_pathRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d5d20_pathRef {
     unsigned char _pad_0[0x30];
     int refCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d5d20_pathRef) == 0x34, "Struct_1404d5d20_pathRef layout");
-}
-
-namespace {
-// Struct_1404d6860_ownerA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d6860_ownerA {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d6860_ownerA) == 0x10, "Struct_1404d6860_ownerA layout");
-}
-
-namespace {
-// Struct_1404d6860_ownerB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d6860_ownerB {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d6860_ownerB) == 0x10, "Struct_1404d6860_ownerB layout");
 }
 
 namespace {
@@ -471,12 +435,12 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
     tls_memContext = MC_NM_OBSTACLE;
     if (BSNavmeshInfo_GetNavMesh((char*)this->info, (char**)&this->srcMesh)) {
         char* scratchRef = (char*)MemoryManager::Instance().Allocate(0x140, 0, false);  // src: GUESS (low)
-        Struct_1404d5d20_helper* helper = (Struct_1404d5d20_helper*)(scratchRef ? (char*)NavMesh_ctor(scratchRef) : 0);  // src: GUESS (medium)
-        Struct_1404d5d20_newRef* newRef = (Struct_1404d5d20_newRef*)(helper ? (char*)&helper->refBase : 0);  // src: GUESS (medium)
+        NavMesh* helper = (NavMesh*)(scratchRef ? (char*)NavMesh_ctor(scratchRef) : 0);  // src: GUESS (medium)
+        BSNavmesh* newRef = (BSNavmesh*)(helper ? (char*)&helper->__vftable_BSNavmesh_ : 0);  // src: GUESS (medium)
         char* oldRef = (char*)this->newNavMesh;  // src: GUESS (medium)
         if ((char*)newRef != oldRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->refCount);
+                _InterlockedIncrement((volatile long*)&newRef->_refCount);
             this->newNavMesh = newRef;
             if (oldRef)
                 relObj(oldRef, offsetof(NiRefObject, _refCount));
@@ -556,12 +520,12 @@ ObstacleTaskData* ObstacleTaskData::DeletingDtor(unsigned int flags /* src: GUES
     BSTArray_Clear_d6960((ObstacleTaskData*)&this->operations, 1);
     BSTArrayBase_dtor_e0ca0(&this->operations.size);
     BSTArrayHeapAllocator_dtor(&this->operations);
-    Struct_1404d6860_ownerA* ownerA = (Struct_1404d6860_ownerA*)this->newNavMesh;  // src: GUESS (low)
+    BSNavmesh* ownerA = this->newNavMesh;  // src: GUESS (low)
     // interlocked release of a refcounted owner; last reference triggers its vfunc 0
-    if (ownerA && _InterlockedExchangeAdd((volatile long*)&ownerA->refCount, -1) == 1)
+    if (ownerA && _InterlockedExchangeAdd((volatile long*)&ownerA->_refCount, -1) == 1)
         ((PolymorphicObject*)ownerA)->DeletingDtor(1);
-    Struct_1404d6860_ownerB* ownerB = (Struct_1404d6860_ownerB*)this->srcMesh;  // src: GUESS (low)
-    if (ownerB && _InterlockedExchangeAdd((volatile long*)&ownerB->refCount, -1) == 1)
+    BSNavmesh* ownerB = this->srcMesh;  // src: GUESS (low)
+    if (ownerB && _InterlockedExchangeAdd((volatile long*)&ownerB->_refCount, -1) == 1)
         ((PolymorphicObject*)ownerB)->DeletingDtor(1);
     this->Destruct();
     if ((flags & 1) != 0)  // bit 0 set: free the object after teardown

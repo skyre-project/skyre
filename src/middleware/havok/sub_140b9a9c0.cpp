@@ -5,26 +5,7 @@
 // length is below FLT_EPSILON.
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b9a9c0_body_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b9a9c0_body_2 {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b9a9c0_body_2) == 0x158, "Struct_140b9a9c0_body_2 layout");
-}
-
-namespace {
-// Struct_140b9a9c0_body: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b9a9c0_body {
-    unsigned char _pad_0[0x1C0];
-    unsigned char centerOfMass[0x20];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotation[0x10];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char localCenterOfMass[0x8];          // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b9a9c0_body) == 0x1F8, "Struct_140b9a9c0_body layout");
-}
+#include "types/hkpRigidBody.h"
 
 extern "C" __m128 DAT_1419ba520;  // (-0.5, -0.5, -0.5, -0.5)
 extern "C" __m128 DAT_1417ed6c0;  // abs mask
@@ -51,12 +32,12 @@ inline __m128 InvSqrtSplat(__m128 lenSq, __m128 zero, float half, float three)  
 }
 }
 
-extern "C" void sub_140b9a9c0(__m128* nextPos, __m128* nextOrient, float invDt, Struct_140b9a9c0_body* body) {
+extern "C" void sub_140b9a9c0(__m128* nextPos, __m128* nextOrient, float invDt, hkpRigidBody* body) {
     __m128 vel;  // rsp+0x20
     __m128 dt = _mm_set_ss(invDt);
 
     __m128 q = *nextOrient;
-    __m128 c = *(__m128*)body->localCenterOfMass;
+    __m128 c = *(__m128*)&body->motion.motionState.sweptTransform.centerOfMassLocal;
     __m128 qc = _mm_mul_ps(q, c);
     __m128 w = _mm_shuffle_ps(q, q, 0xFF);
     __m128 dot = _mm_add_ss(_mm_shuffle_ps(qc, qc, 0xAA), _mm_add_ss(_mm_shuffle_ps(qc, qc, 0x55), qc));
@@ -67,13 +48,13 @@ extern "C" void sub_140b9a9c0(__m128* nextPos, __m128* nextOrient, float invDt, 
     __m128 s = _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(w, w), kVec4_Neg0p5), c), t);
     __m128 rot = _mm_add_ps(cross, s);
     rot = _mm_add_ps(rot, rot);
-    vel = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(rot, *nextPos), *(__m128*)body->centerOfMass), _mm_shuffle_ps(dt, dt, 0));
+    vel = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(rot, *nextPos), *(__m128*)&body->motion.motionState.sweptTransform.centerOfMass1), _mm_shuffle_ps(dt, dt, 0));
     hkpEntity_Activate(body);
-    char* motion = (char*)((Struct_140b9a9c0_body_2*)body)->motion;
+    char* motion = (char*)&body->motion;
     (*(void (**)(char*, __m128*))(*(char**)motion + 0x80))(motion, &vel);
 
     q = *nextOrient;
-    __m128 o = *(__m128*)body->rotation;
+    __m128 o = *(__m128*)&body->motion.motionState.sweptTransform.rotation1;
     __m128 d = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(o, o, 0xC9), _mm_shuffle_ps(q, q, 0xD2)),
                           _mm_mul_ps(_mm_shuffle_ps(o, o, 0xD2), _mm_shuffle_ps(q, q, 0xC9)));
     __m128 ow = _mm_shuffle_ps(o, o, 0xFF);

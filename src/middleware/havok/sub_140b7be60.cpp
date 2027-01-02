@@ -5,6 +5,8 @@
 // with sub_140c125b0 on the query a2, then each object of a1+0x48 (count +0x50) fills a small-array via
 // vslot 4 whose non-type-5 entries are tested pairwise. Returns whether a2's cursor reached its end marker.
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpEntity.h"
+#include "types/hkpCollidable.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140c126f0.h"
 
@@ -26,22 +28,6 @@ struct Struct_140b7be60_base {
 }
 
 namespace {
-// Struct_140b7be60_s: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b7be60_s {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140b7be60_first: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b7be60_first {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140b7be60_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7be60_g {
     unsigned char _pad_0[0x90];
@@ -53,63 +39,6 @@ struct Struct_140b7be60_g {
     unsigned char _pad_10A[0x6];
 };
 static_assert(sizeof(Struct_140b7be60_g) == 0x110, "Struct_140b7be60_g layout");
-}
-
-namespace {
-// Struct_140b7be60_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7be60_e {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7be60_e) == 0x21, "Struct_140b7be60_e layout");
-}
-
-namespace {
-// Struct_140b7be60_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7be60_t {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-    unsigned char _pad_FE[0x62];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x1];
-};
-static_assert(sizeof(Struct_140b7be60_t) == 0x162, "Struct_140b7be60_t layout");
-}
-
-namespace {
-// Struct_140b7be60_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7be60_x {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-    unsigned char _pad_FE[0x62];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x1];
-};
-static_assert(sizeof(Struct_140b7be60_x) == 0x162, "Struct_140b7be60_x layout");
-}
-
-namespace {
-// Struct_140b7be60_y: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7be60_y {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-    unsigned char _pad_FE[0x62];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x1];
-};
-static_assert(sizeof(Struct_140b7be60_y) == 0x162, "Struct_140b7be60_y layout");
-}
-
-namespace {
-// Struct_140b7be60_z: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7be60_z {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-    unsigned char _pad_FE[0x62];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x1];
-};
-static_assert(sizeof(Struct_140b7be60_z) == 0x162, "Struct_140b7be60_z layout");
 }
 
 struct hkUnionFind;  // src: HAVOK_SDK (no layout known, the code only passes it on)
@@ -142,9 +71,9 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind 
             if (g->collisionEntryCount > 0) {
                 long long q = 0;
                 do {
-                    Struct_140b7be60_e* e = (Struct_140b7be60_e*)((Struct_140b7be60_unk90*)((char*)g->collisionEntries + q))->partner;
-                    Struct_140b7be60_t* t = (Struct_140b7be60_t*)((char*)e + e->ownerOffset);
-                    if (t->motionType != 5) {
+                    hkpCollidable* e = (hkpCollidable*)((Struct_140b7be60_unk90*)((char*)g->collisionEntries + q))->partner;
+                    hkpEntity* t = (hkpEntity*)((char*)e + e->ownerOffset);
+                    if (t->motion.type != 5) {
                         hkUnionFind_addEdge((char*)unionFind, i, t->storageIndex);
                         if (done((char*)unionFind)) return true;
                     }
@@ -166,10 +95,10 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind 
                 long long q = 0;
                 do {
                     char* base = g->constraints;
-                    Struct_140b7be60_x* x = (Struct_140b7be60_x*)((Struct_140b7be60_base*)((char*)base + q))->entityA;
-                    if (x->motionType != 5) {
-                        Struct_140b7be60_y* y = (Struct_140b7be60_y*)((Struct_140b7be60_base*)((char*)base + q))->entityB;
-                        if (y->motionType != 5) {
+                    hkpEntity* x = (hkpEntity*)((Struct_140b7be60_base*)((char*)base + q))->entityA;
+                    if (x->motion.type != 5) {
+                        hkpEntity* y = (hkpEntity*)((Struct_140b7be60_base*)((char*)base + q))->entityB;
+                        if (y->motion.type != 5) {
                             hkUnionFind_addEdge((char*)unionFind, x->storageIndex, y->storageIndex);
                             if (done((char*)unionFind)) return true;
                         }
@@ -206,7 +135,7 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind 
                 s = 0;
                 do {
                     if (idx >= arr.n) goto next;
-                    if (((Struct_140b7be60_s*)pb[s])->motionType != 5) first = s;
+                    if (((hkpEntity*)pb[s])->motion.type != 5) first = s;
                     ++idx;
                     ++s;
                 } while (first == ~0ull);
@@ -219,9 +148,9 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind 
         }
         s2 = 8 * s;
         for (;;) {
-            Struct_140b7be60_z* z = (Struct_140b7be60_z*)*(char**)((char*)pb + s2);
-            if (z->motionType != 5) {
-                hkUnionFind_addEdge((char*)unionFind, ((Struct_140b7be60_first*)pb[first])->storageIndex, z->storageIndex);
+            hkpEntity* z = (hkpEntity*)*(char**)((char*)pb + s2);
+            if (z->motion.type != 5) {
+                hkUnionFind_addEdge((char*)unionFind, ((hkpEntity*)pb[first])->storageIndex, z->storageIndex);
                 if (done((char*)unionFind)) {
                     release(arr);
                     return true;

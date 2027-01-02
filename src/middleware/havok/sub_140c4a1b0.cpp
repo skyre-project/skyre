@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 namespace {
 // Struct_140c4a1b0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -13,50 +15,6 @@ struct Struct_140c4a1b0_vftable {
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c4a1b0_vftable) == 0x58, "Struct_140c4a1b0_vftable layout");
-}
-
-namespace {
-// Struct_140c4a1b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c4a1b0_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c4a1b0_cur) == 0x18, "Struct_140c4a1b0_cur layout");
-}
-
-namespace {
-// Struct_140c4a1b0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c4a1b0_curEnd {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c4a1b0_curEnd) == 0x18, "Struct_140c4a1b0_curEnd layout");
-}
-
-namespace {
-// Struct_140c4a1b0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c4a1b0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c4a1b0_tls) == 0x20, "Struct_140c4a1b0_tls layout");
-}
-
-namespace {
-// Struct_140c4a1b0_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c4a1b0_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c4a1b0_tlsEnd) == 0x20, "Struct_140c4a1b0_tlsEnd layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -96,12 +54,12 @@ extern "C" void sub_140c4a1b0(
     Transform48* transformTracksOut,
     unsigned int maxFloatTracks,
     float* floatTracksOut) {
-    Struct_140c4a1b0_tls* tls = (Struct_140c4a1b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4a1b0_cur* cur = (Struct_140c4a1b0_cur*)tls->streamCursor;
-    if ((uint64_t)cur < tls->streamEnd) {
-        cur->timerName = "TtsamplePose";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = "TtsamplePose";
         cur->timeStamp = __rdtsc();
-        tls->streamCursor = (uint64_t)&cur->nextCommand;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     if (time >= self->duration) {
@@ -136,11 +94,11 @@ extern "C" void sub_140c4a1b0(
         hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(frame, delta, maxTransformTracks, transformTracksOut, maxFloatTracks, floatTracksOut, weights, 3);
     }
 
-    Struct_140c4a1b0_tlsEnd* tlsEnd = (Struct_140c4a1b0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4a1b0_curEnd* curEnd = (Struct_140c4a1b0_curEnd*)tlsEnd->streamCursor;
-    if ((uint64_t)curEnd < tlsEnd->streamEnd) {
-        curEnd->timerName = str_Et;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+        curEnd->name = str_Et;
         curEnd->timeStamp = __rdtsc();
-        tlsEnd->streamCursor = (uint64_t)&curEnd->nextCommand;
+        tlsEnd->end = (char *)(uint64_t)&curEnd->next;
     }
 }

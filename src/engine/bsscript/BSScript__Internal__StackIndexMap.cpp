@@ -1,10 +1,12 @@
 // BSScript__Internal__StackIndexMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__StackIndexMap.h
 #include "types/BSScript__Internal__StackIndexMap.h"
+#include "tls_block.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "empty_parameter.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_1414dd270_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,17 +17,9 @@ struct Struct_1414dd270_unk00_el {
 static_assert(sizeof(Struct_1414dd270_unk00_el) == 0x10, "Struct_1414dd270_unk00_el layout");
 }
 namespace {
-// Struct_1414dd270_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414dd270_unk00 {
-    unsigned char _pad_0[0x2A08];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414dd270_unk00) == 0x2A0C, "Struct_1414dd270_unk00 layout");
-}
-namespace {
 // Struct_1414dd270_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dd270_tls {
-    Struct_1414dd270_unk00* tlsBlock;  // 00  src: GUESS (low)
+    ModuleTlsBlock* tlsBlock;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dd270_tls) == 0x8, "Struct_1414dd270_tls layout");
 }
@@ -42,18 +36,9 @@ struct Struct_1414dd270_src {
 static_assert(sizeof(Struct_1414dd270_src) == 0x10, "Struct_1414dd270_src layout");
 }
 typedef unsigned long long u64;
-extern "C" volatile int DAT_1433d38f8;
-extern "C" char* DAT_1433d38e8;
-extern "C" u64 DAT_1433d38f0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* InputEvent_QUserEvent_7eed0(void);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_c0650(void);
 
 // sub_1414dd270  name: BSScript::Internal::StackIndexMap::StackIndexMap  // src: LE_MAP (??0StackIndexMap@Internal@BSScript@@QAE@ABVVDescTable@12@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Builds a power-of-two open-addressing index table (0x1FFFF = empty) over the entries at *(a2)
@@ -103,17 +88,7 @@ char* BSScript__Internal__StackIndexMap::StackIndexMap(void* src__p) {
             do {
                 char** keyRef;  // src: GUESS (medium) pointer to entry key
                 if (entryIdx >= count) {
-                    if (BSScript_Internal_StackIndexMap_GetIndex_guard > tls->tlsBlock->initThreadEpoch) {
-                        crt_Init_thread_header((int*)&BSScript_Internal_StackIndexMap_GetIndex_guard);
-                        if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
-                            Opaque_1414dd270_initObj* initObj = (Opaque_1414dd270_initObj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
-                            BSFixedString_ctor_b1040(&BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString, initObj);
-                            BSScript_Internal_StackIndexMap_GetIndex_static_ptr = 0;
-                            crt_atexit(BSFixedString_Release_On_c0650);
-                            crt_Init_thread_footer((int*)&BSScript_Internal_StackIndexMap_GetIndex_guard);
-                        }
-                    }
-                    keyRef = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
+                    keyRef = &GetEmptyParameter()->name.data;
                 } else {
                     keyRef = (char**)(src->names)[entryIdx].unk00;
                 }

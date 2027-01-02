@@ -14,15 +14,6 @@ static_assert(sizeof(Struct_14071cbd0_oldObj) == 0x28, "Struct_14071cbd0_oldObj 
 }
 
 namespace {
-// Struct_14071cbd0_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14071cbd0_refBlock {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14071cbd0_refBlock) == 0x10, "Struct_14071cbd0_refBlock layout");
-}
-
-namespace {
 // Struct_14071cbd0_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071cbd0_smartPtr {
     void* heldRef;  // 00  src: GUESS (medium)
@@ -37,11 +28,11 @@ extern "C" void** sub_14071cbd0(Struct_14071cbd0_smartPtr* smartPtr /* src: GUES
             _InterlockedIncrement((volatile long*)&newObj->_refCount);  // AddRef new object
         smartPtr->heldRef = newObj;
         if (oldObj) {
-            Struct_14071cbd0_refBlock* refBlock = (Struct_14071cbd0_refBlock*)&oldObj->refBase;  // src: GUESS (low) refcount block at +0x20
-            volatile long* refCount = (volatile long*)&refBlock->refCount;  // src: GUESS (low)
+            NiRefObject* refBlock = (NiRefObject*)&oldObj->refBase;  // src: GUESS (low) refcount block at +0x20
+            volatile long* refCount = (volatile long*)&refBlock->_refCount;  // src: GUESS (low)
             // Last reference dropped: call the release vfunc (slot 1) on the control block.
             if ((((_InterlockedExchangeAdd(refCount, -1))-1) & 0x3FF) == 0)
-                ((NiRefObject*)refBlock)->DeleteThis();
+                refBlock->DeleteThis();
         }
     }
     return (void**)smartPtr;  // src: GUESS (low)

@@ -13,23 +13,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_141525e50_newTexture: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141525e50_newTexture {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiSourceTexture)
-};
-static_assert(sizeof(Struct_141525e50_newTexture) == 0x10, "Struct_141525e50_newTexture layout");
-}
-
-namespace {
-// Struct_141526080_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141526080_ret {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiSourceTexture)
-};
-static_assert(sizeof(Struct_141526080_ret) == 0xC, "Struct_141526080_ret layout");
-}
 extern "C" char DAT_141b3ffc8[];
 namespace {
 struct RefRel {
@@ -61,7 +44,6 @@ extern "C" NiSourceTexture* DAT_143336428;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141525cf0  name: BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax  // src: LE_MAP (??0BSLightingShaderMaterialParallax@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSLightingShaderMaterialParallax::Ctor)
-// BSLightingShaderMaterialParallax ctor: base ctor, set vptr, zero +0xa0, return this.
 BSLightingShaderMaterialParallax* BSLightingShaderMaterialParallax::Construct() {
     SKD_FN(141525cf0);
     this->BSLightingShaderMaterialBase::Construct();
@@ -119,7 +101,7 @@ long long BSLightingShaderMaterialParallax::CopyMembers_141525e50(BSShaderMateri
     long long newTexture = *(long long*)((char*)src + 0xa0);  // src: GUESS (medium) (source heightTexture at 0xA0, no header member)
     if (((volatile long*)oldTexture) != (volatile long*)newTexture) {
         if (newTexture)
-            _InterlockedIncrement((volatile long*)((Struct_141525e50_newTexture*)newTexture)->_refCount);  // +8 is NiSourceTexture::_refCount
+            _InterlockedIncrement((volatile long*)&((NiSourceTexture*)newTexture)->_refCount);  // +8 is NiSourceTexture::_refCount
         *(long long*)&this->heightTexture = newTexture;
         if (oldTexture) {
             newTexture = (unsigned int)_InterlockedExchangeAdd((volatile long*)((char*)oldTexture + 8), -1);
@@ -204,13 +186,13 @@ void BSLightingShaderMaterialParallax::ClearTextures() {
 // sub_141526080  name: BSLightingShaderMaterialParallax::ReceiveValuesFromRootMaterial  // src: COMMONLIB (vtable slot 0xa: void ReceiveValuesFromRootMaterial(bool a_skinned, bool a_rimLighting, bool a_softLighting, bool a_backLighting, bool a_MSN) override)
 void BSLightingShaderMaterialParallax::ReceiveValuesFromRootMaterial(bool skinned /* src: GUESS (medium) */, bool rimLighting /* src: GUESS (medium) */, bool softLighting /* src: GUESS (medium) */, bool backLighting /* src: GUESS (medium) */, bool msn /* src: GUESS (medium) */, void* extra7 /* src: GUESS (low) */, void* extra8 /* src: GUESS (low) */) {
     SKD_FN(141526080);
-    Struct_141526080_ret* ret;  // src: GUESS (high) (return value, reused as cache temp)
-    ret = (Struct_141526080_ret*)BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, skinned, rimLighting, softLighting, backLighting, msn, extra7, extra8);  // src: GUESS (low)
+    NiSourceTexture* ret;  // src: GUESS (high) (return value, reused as cache temp)
+    ret = (NiSourceTexture*)BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(this, skinned, rimLighting, softLighting, backLighting, msn, extra7, extra8);  // src: GUESS (low)
     if (!this->heightTexture) {
-        ret = (Struct_141526080_ret*)g_pNiSourceTexture_8;
+        ret = g_pNiSourceTexture_8;
         if (ret) {
             _InterlockedIncrement((volatile long*)&ret->_refCount);
-            this->heightTexture = (NiSourceTexture*)ret;
+            this->heightTexture = ret;
         }
     }
     return;  // src: GUESS (low)

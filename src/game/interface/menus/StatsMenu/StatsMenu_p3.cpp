@@ -2,6 +2,7 @@
 // Layout: types/StatsMenu.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with StatsMenu.cpp.
 #include "types/Struct_1405759c0.h"
+#include "types/BGSPerk.h"
 #include "types/MemoryManager.h"
 #include "types/PlayerCharacter.h"
 #include "types/StatsMenu.h"
@@ -10,22 +11,6 @@
 #include "skd_ints.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_14097a2e0_from: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14097a2e0_from {
-    unsigned char _pad_0[0x30];
-    unsigned char description[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14097a2e0_from) == 0x38, "Struct_14097a2e0_from layout");
-}
-namespace {
-// Struct_14097a2e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14097a2e0_p {
-    unsigned char _pad_0[0x78];
-    char* nextPerk;  // 78  src: GUESS (low) (field of BGSPerk)
-};
-static_assert(sizeof(Struct_14097a2e0_p) == 0x80, "Struct_14097a2e0_p layout");
-}
 // Opaque_14097a2e0_tree: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14097a2e0_tree;
 namespace {
@@ -238,8 +223,8 @@ void StatsMenu::UpdateDescriptionCard() {
             char* prev = nullptr;  // src: GUESS (medium)
             unsigned owned = 0;  // src: GUESS (medium)
             unsigned ranks = 0;  // src: GUESS (medium)
-            Struct_14097a2e0_p* p;  // src: GUESS (medium)
-            if (node && (p = (Struct_14097a2e0_p*)node->perk) != nullptr) {
+            BGSPerk* p;  // src: GUESS (medium)
+            if (node && (p = (BGSPerk*)node->perk) != nullptr) {
                 bool stop = false;  // src: GUESS (medium)
                 do {
                     if (!stop) {
@@ -250,7 +235,7 @@ void StatsMenu::UpdateDescriptionCard() {
                         prev = cur;
                         cur = (char*)p;
                     }
-                    p = (Struct_14097a2e0_p*)p->nextPerk;
+                    p = p->nextPerk;
                     ++ranks;
                 } while (p);
             }
@@ -260,8 +245,8 @@ void StatsMenu::UpdateDescriptionCard() {
                 pushStr(args, fullName(cur));
                 pushNum(args, progress);
                 if (!canBuy) {
-                    Struct_14097a2e0_from* from = (Struct_14097a2e0_from*)((prev && ranks > 1 && owned < ranks) ? prev : cur);  // src: GUESS (medium)
-                    TESDescription_GetDescription((char*)&from->description, &desc, nullptr, 0x43534544);
+                    BGSPerk* from = (BGSPerk*)((prev && ranks > 1 && owned < ranks) ? prev : cur);  // src: GUESS (medium)
+                    TESDescription_GetDescription((char*)&static_cast<TESDescription&>(*from), &desc, nullptr, 0x43534544);
                     pushStr(args, desc.data ? desc.data : "");
                 } else {
                     TESDescription_GetDescription(cur + 0x30, &desc, nullptr, 0x43534544);

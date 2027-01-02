@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MessageBoxData.h"
+#include "engine_views.h"
 #include "types/UIMessage.h"
 #include "types/BSScaleformManager.h"
 #include "types/MemoryManager.h"
@@ -21,30 +22,6 @@
 #include "types/FxDelegateArgs.h"
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140962e80_strPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140962e80_strPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140962e80_strPtr2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140962e80_strPtr2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140962a90_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140962a90_a0 {
-    unsigned char _pad_0[0x38];
-    unsigned int warningType;                 // 38  src: GUESS (low) (field of MessageBoxData)
-};
-}
 
 struct UIMessageQueue;
 
@@ -108,9 +85,8 @@ struct LockGuard {
 
 }
 extern "C" char vtbl_14197c788[];
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void crt_global_delete(void* p, unsigned size);  // 141177a80
-#define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void crt_global_delete(void* p, unsigned size) throw(...);  // 141177a80
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void Sleep(unsigned long);
 extern "C" unsigned BSString_GetLength_49ae0(long long);  // 140149ae0
@@ -132,19 +108,6 @@ struct Struct_140962f50_callArgs {
     double index;                       // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140962f50_callArgs) == 0x18, "Struct_140962f50_callArgs layout");
-}
-namespace {
-// Struct_140962f50_message: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140962f50_message {
-    unsigned char _pad_0[0x38];
-    unsigned int warningType;                 // 38  src: GUESS (low) (field of MessageBoxData)
-    unsigned char _pad_3C[0x4];
-    void* callbackRef;                        // 40  src: GUESS (low)
-    unsigned char _pad_48[0x4];
-    unsigned char buttonPressOffset;                // 4C  src: GUESS (low) (field of MessageBoxData)
-    unsigned char _pad_4D[0x3];
-};
-static_assert(sizeof(Struct_140962f50_message) == 0x50, "Struct_140962f50_message layout");
 }
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" uint32_t DAT_1420bb3f8;
@@ -221,7 +184,7 @@ long long MessageBoxMenu::Accept_140962e80(FxDelegateHandler__CallbackProcessor*
     processor->Process(&methodNameHandle, (void*)MessageBoxMenu_buttonPress);
     // Handle pointer is tagged in its low 2 bits; strip before touching the refcount.
     char* strPtr = (char*)((uintptr_t)methodNameHandle & ~(uintptr_t)3);  // src: GUESS (low)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr*)strPtr)->refCount[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)strPtr)->refCount)[0], -1) == 1) {
   void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
   ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, strPtr);
     }
@@ -229,7 +192,7 @@ long long MessageBoxMenu::Accept_140962e80(FxDelegateHandler__CallbackProcessor*
     GString_ctor_fc860(&methodNameHandle2, str_PlaySound);
     long long result = ((long long (*)(void*, void*, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &methodNameHandle2, (void*)PlayMenuAcceptSound);
     char* strPtr2 = (char*)((uintptr_t)methodNameHandle2 & ~(uintptr_t)3);  // src: GUESS (low)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr2*)strPtr2)->refCount[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)strPtr2)->refCount)[0], -1) == 1) {
   void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
   return ((long long (*)(void *, void *))(*(const GMemoryHeap_vtbl**)mgr)->Free)(mgr, strPtr2);
     }
@@ -295,7 +258,7 @@ void MessageBoxMenu::RemoveMessageFromQueue(MessageBoxData* message /* src: GUES
 
 // sub_140964150  name: MessageBoxMenu::~MessageBoxMenu  // src: COMMONLIB (vtable slot 0x0: ~MessageBoxMenu() override)
 // MessageBoxMenu destructor: reset vtable, destroy the shared handler list, base dtor, optional (sized) free.
-IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140964150);
     IMenu* self /* src: GUESS (high) */ = this;
   (*(void**)self) = vtbl_14197c788;
@@ -305,22 +268,22 @@ IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */
     if (handler != handlerEnd) {
       do {
         if (*handler)
-          CALL(((PolymorphicObject*)*handler)->DeletingDtor(1));
+          ((PolymorphicObject*)*handler)->DeletingDtor(1);
         ++handler;
       } while (handler != handlerEnd);
     }
   }
   if (g_MessageBoxMenu_BSTArrayHeapAllocator) {
-    CALL(BSTArrayHeapAllocator_Deallocate((void**)&g_MessageBoxMenu_BSTArrayHeapAllocator));
+    BSTArrayHeapAllocator_Deallocate((void**)&g_MessageBoxMenu_BSTArrayHeapAllocator);
     g_MessageBoxMenu_BSTArrayBase = 0;
   }
   g_pMessageBoxMenu = nullptr;
-  CALL(self->Destruct());
+  self->Destruct();
   if ((flags & 1) != 0) {
     if ((flags & 4) != 0)
-      CALL(crt_global_delete((void**)self, 0x38));
+      crt_global_delete((void**)self, 0x38);
     else
-      CALL(((void (*)(void*, void*))(*(const GMemoryHeap_vtbl**)((*(void***)&GMemory_pGlobalHeap)))->Free)((*(void***)&GMemory_pGlobalHeap), (void**)self));  // class: GUESS (confidence: medium) (read, not recorded)
+      ((void (*)(void*, void*))(*(const GMemoryHeap_vtbl**)((*(void***)&GMemory_pGlobalHeap)))->Free)((*(void***)&GMemory_pGlobalHeap), (void**)self);  // class: GUESS (confidence: medium) (read, not recorded)
   }
   return self;
 }
@@ -332,13 +295,13 @@ IMenu* MessageBoxMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */
 //   a per-type allow table. Sanitizes embedded '\r' to ' ', takes the mutex
 //   (CAS + Sleep backoff), binary-searches the sorted array (sub_140963ca0) and
 //   inserts (sub_140ce0ab0), releases the mutex, and pokes the UI (sub_141169530
-//   / sub_1401b47f0). Returns 1 on success. -2 EH frame.
+//   / sub_1401b47f0). Returns 1 on success.
 unsigned char MessageBoxMenu::QueueMessage() {
     SKD_FN(140962a90);
     AutoMemContext guard(MC_UI_SYSTEM);
     if (this == nullptr)
         return 0;
-    unsigned flags = ((Struct_140962a90_a0*)this)->warningType;  // src: GUESS (medium)
+    unsigned flags = ((MessageBoxData*)this)->warningType;  // src: GUESS (medium)
     if (*(char*)&g_tes->runningCellTests != '\0' || *(char*)&g_tes->runningCellTests2 != '\0' ||
         g_pUIMessageQueue == 0 || (0x13 < (*(int*)&g_MessageBoxMenu_BSTArrayBase) && flags != 0x19) ||
         0x1e < flags || (&(*(unsigned char*)&g_MessageBoxMenu_data))[flags] != '\0')
@@ -461,9 +424,9 @@ void MessageBoxMenu::buttonPress(FxDelegateArgs* self /* src: GUESS (low) */) {
 
     uint32_t count = (*(uint32_t*)&g_MessageBoxMenu_BSTArrayBase);
     if (count != 0) {
-        Struct_140962f50_message* message = (Struct_140962f50_message*)g_MessageBoxMenu_BSTArrayHeapAllocator[count - 1];  // src: GUESS (medium)
+        MessageBoxData* message = (MessageBoxData*)g_MessageBoxMenu_BSTArrayHeapAllocator[count - 1];  // src: GUESS (medium)
         g_MessageBoxMenu_buttonPress_int = message->warningType;
-        RefObj* callbackRef = (RefObj*)message->callbackRef;  // src: GUESS (medium)
+        RefObj* callbackRef = (RefObj*)message->callback;  // src: GUESS (medium)
         if (callbackRef != nullptr) {
             cb = callbackRef;
             _InterlockedIncrement(&callbackRef->refCount);
@@ -474,7 +437,7 @@ void MessageBoxMenu::buttonPress(FxDelegateArgs* self /* src: GUESS (low) */) {
         btnIdx = message->buttonPressOffset + (uint8_t)idx;
 
         UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuOK.data);
-        menu->RemoveMessageFromQueue((MessageBoxData*)message);
+        menu->RemoveMessageFromQueue(message);
         *(uint8_t*)&menu->isPopulated = 0;
     }
 

@@ -1,6 +1,7 @@
 // CombatBehaviorCastImmediateSpell: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorCastImmediateSpell.h
 #include "types/CombatBehaviorCastImmediateSpell.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include <windows.h>
 #include <intrin.h>
@@ -17,8 +18,6 @@ struct Struct_1408b5180_unk00 {
     unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408b5180_unk00) == 0x130, "Struct_1408b5180_unk00 layout");
-}
-namespace {
 }
 namespace {
 // Struct_1408b5180_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,17 +37,6 @@ extern "C" char CombatBehaviorContextMagic_CastSpell(char* a, char b);  // 1408b
 struct CombatBehaviorTreeNode;
 struct CombatProjectileAimController;
 struct MagicCaster;
-namespace {
-// Struct_1408b5230_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5230_unk6A0 {
-    unsigned char _pad_0[0x128];
-    unsigned char currentNodeRef[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    char* controller;                       // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408b5230_unk6A0) == 0x160, "Struct_1408b5230_unk6A0 layout");
-}
-namespace {
-}
 extern "C" unsigned int DAT_14324430c;
 extern "C" float DAT_1420a2a70;
 extern "C" CombatProjectileAimController* CombatBehaviorContextMagic_StopCast(CombatBehaviorTreeNode* s);  // 1408b4780
@@ -64,14 +52,6 @@ struct Ref16 {
     unsigned int off;
     unsigned int pad;
 };
-}
-namespace {
-// Struct_1408b53a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b53a0_ctx {
-    unsigned char _pad_0[0x128];
-    unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408b53a0_ctx) == 0x130, "Struct_1408b53a0_ctx layout");
 }
 namespace {
 // Struct_1408b53a0_obj_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408b53a0_obj::unk00; class not known)
@@ -117,7 +97,7 @@ void CombatBehaviorCastImmediateSpell::Update() {
     SKD_FN(1408b5230);
     CombatBehaviorCastImmediateSpell* timerState /* src: GUESS (medium) */ = this;
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Ref16 target = *(Ref16*)((Struct_1408b5230_unk6A0*)threadData->currentThread)->currentNodeRef;  // src: GUESS (medium)
+    Ref16 target = *(Ref16*)&((CombatBehaviorThread*)threadData->currentThread)->currentContextPtr;  // src: GUESS (medium)
     CombatBehaviorTreeNode* node;  // src: GUESS (medium)
     if (target.p)
         node = (CombatBehaviorTreeNode*)(*(long long*)target.p + target.off);
@@ -130,7 +110,7 @@ void CombatBehaviorCastImmediateSpell::Update() {
             sub_1408b4520(node);
             float progress = ((float (*)(void*, long long))(*(CombatBehaviorTreeNode_vtbl**)node->parent)->GetType)(  // src: GUESS (low)
                 node->parent,
-                *(long long*)(((Struct_1408b5230_unk6A0*)threadData->currentThread)->controller + 0x20));
+                *(long long*)((char *)((CombatBehaviorThread*)threadData->currentThread)->controller + 0x20));
             timerState->holdTimer.startTime = *(float*)&AITimer_fTimer;
             timerState->holdTimer.targetTime = progress;
         } else if (nodeType == 0) {
@@ -144,7 +124,7 @@ void CombatBehaviorCastImmediateSpell::Update() {
                 MagicCaster_StartCast((MagicCaster*)(*(void**)node));
                 (*(void (**)(void*, long long))(*(char**)node->parent + 0x58))(
                     node->parent,
-                    *(long long*)(((Struct_1408b5230_unk6A0*)threadData->currentThread)->controller + 0x20));
+                    *(long long*)((char *)((CombatBehaviorThread*)threadData->currentThread)->controller + 0x20));
                 CombatProjectileAimController* owned = (CombatProjectileAimController*)node->children;  // src: GUESS (low)
                 if (owned)
                     CombatProjectileAimController_UpdateAimPoint(owned);
@@ -166,8 +146,8 @@ long long CombatBehaviorCastImmediateSpell::Exit() {
     SKD_FN(1408b53a0);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index global
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block
-    Struct_1408b53a0_ctx* ctx = (Struct_1408b53a0_ctx*)tlsBase->currentThread;  // src: GUESS (low) context pointer stored in TLS block
-    __m128i ctxPair = _mm_loadu_si128((const __m128i*)&ctx->currentNodeRef);  // src: GUESS (low) base/offset pair at +0x128
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)tlsBase->currentThread;  // src: GUESS (low) context pointer stored in TLS block
+    __m128i ctxPair = _mm_loadu_si128((const __m128i*)&ctx->currentContextPtr);  // src: GUESS (low) base/offset pair at +0x128
     __m128i ctxPairCopy;  // src: GUESS (low) stack copy of the pair
     _mm_storeu_si128(&ctxPairCopy, ctxPair);
     u64* ctxBase = (u64*)_mm_cvtsi128_si64(ctxPair);  // src: GUESS (low) base pointer of the pair

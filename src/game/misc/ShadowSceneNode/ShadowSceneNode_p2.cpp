@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "ref_release.h"
 #include "types/BSShadowLight.h"
+#include "engine_views.h"
+#include "types/_nested.h"
 #include "types/NiObject.h"
 #include "slot_call.h"
 #include "types/MemoryManager.h"
@@ -23,23 +25,6 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14150d120_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14150d120_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14150ba50_SetColor_color: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14150ba50_SetColor_color {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-};
-static_assert(sizeof(Struct_14150ba50_SetColor_color) == 0xC, "Struct_14150ba50_SetColor_color layout");
-}
 
 extern "C" char vtbl_141b3dba0[];
 extern "C" float DAT_14331c458;
@@ -196,9 +181,9 @@ static __forceinline void* VC(void* o) {
 
 namespace {
 
-__forceinline void SetColor(Struct_14150ba50_SetColor_color* color, Struct_14150ba50_SetColor_color* from) {  // NiColor
+__forceinline void SetColor(clib::NiColor* color, clib::NiColor* from) {  // NiColor
     ((unsigned long long*)color)[0] = ((const unsigned long long*)from)[0];
-    color->unk08 = from->unk08;
+    (*(unsigned int*)&color->blue) = (*(unsigned int*)&from->blue);
 }
 __forceinline void SetToZero(clib::NiPoint3& point) {  // NiPoint3::ZERO
     point.x = NiPoint3_ZERO;
@@ -228,8 +213,8 @@ __forceinline void ResizeWithNulls(clib::BSTArray<T*>& array, unsigned size) {
 __forceinline NiLight* MakeSunLight() {
     void* const memory = MMAlloc(0x158);
     NiLight* const light = memory ? NiDirectionalLight_Ctor(memory) : nullptr;
-    SetColor((Struct_14150ba50_SetColor_color*)&light->ambient, (Struct_14150ba50_SetColor_color*)&NiColor_BLACK);  // NiColor::BLACK; src: GUESS (medium)
-    SetColor((Struct_14150ba50_SetColor_color*)&light->diffuse, (Struct_14150ba50_SetColor_color*)&NiColor_BLACK);
+    SetColor(&light->ambient, (clib::NiColor*)&NiColor_BLACK);  // NiColor::BLACK; src: GUESS (medium)
+    SetColor(&light->diffuse, (clib::NiColor*)&NiColor_BLACK);
     return light;
 }
 
@@ -333,7 +318,7 @@ void ShadowSceneNode::RemoveLight(unsigned long long* ref /* src: GUESS (medium)
             u64* slot = &((unsigned long long*)this->lightQueueRemove.data)[(unsigned long long)idx];  // src: GUESS (medium) element slot
             *slot = *ref;
             unsigned long long o = *ref;  // src: GUESS (medium) counted object pointer
-            if (o) _InterlockedIncrement((long*)&((Struct_14150d120_ref*)o)->refCount[0]);
+            if (o) _InterlockedIncrement((long*)&((unsigned char*)&((CountedObject*)o)->refCount)[0]);
             *slot = o;
         }
     }

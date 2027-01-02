@@ -16,7 +16,7 @@ uint8_t BGSSoundOutput__DynamicAttenuationCharacteristics::GetChannelValue(uint3
 }
 
 // sub_14032bad0  name: BGSSoundOutput::DynamicAttenuationCharacteristics::`scalar deleting destructor'  // src: LE_MAP (??_GDynamicAttenuationCharacteristics@BGSSoundOutput@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSSoundOutput::DynamicAttenuationCharacteristics)
-// sub_14032bad0: scalar deleting dtor for BSIAttenuationCharacteristics (vptr set, optional sized free of 0x18 bytes)
+// sub_14032bad0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSoundOutput__DynamicAttenuationCharacteristics* BGSSoundOutput__DynamicAttenuationCharacteristics::sub_14032bad0(char flags /* src: GUESS (high) */) {
     SKD_FN(14032bad0);
     *(void**)this = BSISoundOutputModel_BSIAttenuationCharacteristics_vftable;

@@ -8,14 +8,6 @@
 // Opaque_1402d4ee0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402d4ee0_ctx;
 
-namespace {
-// Struct_1402d4ee0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d4ee0_obj {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1402d4ee0_obj) == 0x8, "Struct_1402d4ee0_obj layout");
-}
-
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* data, int idx, int tail, int count, int elem);  // 140ce0980: ArrayBase::MoveElements
 extern "C" unsigned long long BSTArray_push_back_d3c30(void* self, void* item);  // 1402d3c30: BSTArray::Push
@@ -99,8 +91,8 @@ extern "C" void sub_1402d4ee0(Obj* self, Opaque_1402d4ee0_ctx* ctx /* src: GUESS
                 if (result) break;
                 // skip entries that are pending removal
                 if (!self->rem.size || Find(&self->rem, *mainCur) == 0xFFFFFFFF) {
-                    Struct_1402d4ee0_obj* obj = (Struct_1402d4ee0_obj*)*mainCur;  // src: GUESS (medium) main entry to dispatch on
-                    result = (int)((_A0x5e019490__DecalApplier*)obj)->ProcessEvent((const TESCellReadyToApplyDecalsEvent*)ctx, (BSTEventSourceT<TESCellReadyToApplyDecalsEvent>*)self);
+                    _A0x5e019490__DecalApplier* obj = (_A0x5e019490__DecalApplier*)*mainCur;  // src: GUESS (medium) main entry to dispatch on
+                    result = (int)obj->ProcessEvent((const TESCellReadyToApplyDecalsEvent*)ctx, (BSTEventSourceT<TESCellReadyToApplyDecalsEvent>*)self);
                 }
                 ++mainCur;
             } while (mainEnd != mainCur);

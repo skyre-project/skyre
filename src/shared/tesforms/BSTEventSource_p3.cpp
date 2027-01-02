@@ -2,17 +2,10 @@
 // Layout: types/BSTEventSource.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSTEventSource.cpp.
 #include "types/BSTEventSink.h"
+#include "types/_nested.h"
 #include "types/BSTEventSource.h"
 #include "ref_ptr_recursive_lock_release.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140ffe5c0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ffe5c0_lock {
-    unsigned char _pad_0[0x4];
-    int lockCount;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ffe5c0_lock) == 0x8, "Struct_140ffe5c0_lock layout");
-}
 // Opaque_140ffe5c0_event: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ffe5c0_event;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
@@ -50,7 +43,7 @@ void BSTEventSource::SendEventImpl(void* event__p) {
     SKD_FN(140ffe5c0);
     BSTEventSource* self = (BSTEventSource*)this;
     Opaque_140ffe5c0_event* event /* src: GUESS (medium) */ = (Opaque_140ffe5c0_event*)event__p;
-    Struct_140ffe5c0_lock* lock = (Struct_140ffe5c0_lock*)&self->lock;  // src: GUESS (high)
+    clib::BSSpinLock* lock = &self->lock;  // src: GUESS (high)
     unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
     _mm_lfence();
     if (*(unsigned*)lock == threadId) {

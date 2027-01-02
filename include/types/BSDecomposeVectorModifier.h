@@ -59,9 +59,9 @@ struct BSDecomposeVectorModifier : public hkbModifier {
 
     uint8_t vector[16];                       // 50  std::uint8_t [0x10]  // src: FO4_PDB +0x50 (old: unk50)
     uint32_t x;                               // 60  std::uint32_t  // src: EXE +0x60 (old: unk60)
-    uint32_t unk64;                           // 64  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    float y;                                  // 64  src: FO4_PDB (confidence: high) BSDecomposeVectorModifier::m_y (old: unk64)
     uint32_t z;                               // 68  std::uint32_t  // src: EXE +0x68 (old: unk68)
-    uint32_t unk6C;                           // 6C  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    float w;                                  // 6C  src: FO4_PDB (confidence: medium) BSDecomposeVectorModifier::m_w (old: unk6C)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDecomposeVectorModifier* Construct_140bb6310(); // sub_140bb6310
@@ -85,6 +85,6 @@ static_assert(offsetof(BSDecomposeVectorModifier, padNode) == 0x43, "BSDecompose
 static_assert(offsetof(BSDecomposeVectorModifier, enable) == 0x48, "BSDecomposeVectorModifier layout");
 static_assert(offsetof(BSDecomposeVectorModifier, vector) == 0x50, "BSDecomposeVectorModifier layout");
 static_assert(offsetof(BSDecomposeVectorModifier, x) == 0x60, "BSDecomposeVectorModifier layout");
-static_assert(offsetof(BSDecomposeVectorModifier, unk64) == 0x64, "BSDecomposeVectorModifier layout");
+static_assert(offsetof(BSDecomposeVectorModifier, y) == 0x64, "BSDecomposeVectorModifier layout");
 static_assert(offsetof(BSDecomposeVectorModifier, z) == 0x68, "BSDecomposeVectorModifier layout");
-static_assert(offsetof(BSDecomposeVectorModifier, unk6C) == 0x6C, "BSDecomposeVectorModifier layout");
+static_assert(offsetof(BSDecomposeVectorModifier, w) == 0x6C, "BSDecomposeVectorModifier layout");

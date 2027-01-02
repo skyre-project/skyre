@@ -20,6 +20,7 @@
 #include "global_names.h"  // global names
 #include "skd_ints.h"
 #include "types/BSSceneGraph.h"
+#include "round_down.h"
 
 namespace {
 // Struct_14040eed0_data_data: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -514,7 +515,7 @@ void Precipitation::UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p
     float rx = upY * dx - upX * dy;
     float ry = upX * dz - upZ * dx;
     float rz = upZ * dy - upY * dz;
-    float rLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(rz * rz + ry * ry + rx * rx)));
+    float rLen = sqrtf(rz * rz + ry * ry + rx * rx);
 
     float nrx, nry, nrz;
     if (rLen > 0.000001f) {
@@ -536,7 +537,7 @@ void Precipitation::UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p
     float ux = nrx * dy - nry * dx;
     float uy = nrz * dx - nrx * dz;
     float uz = nry * dz - nrz * dy;
-    float uLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(uz * uz + uy * uy + ux * ux)));
+    float uLen = sqrtf(uz * uz + uy * uy + ux * ux);
 
     float nux, nuy, nuz;
     if (uLen > 0.000001f) {
@@ -610,24 +611,15 @@ void Precipitation::UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p
     float invStep = 1.0f / step;
     float distDir = ((posX * planeDir.x + posY * planeDir.y + posZ * planeDir.z) - planeDir.d) * invStep;
 
-    float flDir = (float)(int)distDir;
-    if (distDir - flDir < 0.0f) {
-        flDir -= 1.0f;
-    }
+    float flDir = RoundDown(distDir);
     float snapDir = flDir * step;
 
     float scUp = distUp * invStep;
-    float flUp = (float)(int)scUp;
-    if (scUp - flUp < 0.0f) {
-        flUp -= 1.0f;
-    }
+    float flUp = RoundDown(scUp);
     float snapUp = flUp * step;
 
     float scRight = distRight * invStep;
-    float flRight = (float)(int)scRight;
-    if (scRight - flRight < 0.0f) {
-        flRight -= 1.0f;
-    }
+    float flRight = RoundDown(scRight);
     float snapRight = flRight * step;
 
     float finalZ = (snapDir * dir.z + upVec.z * snapUp) + rightVec.z * snapRight;
@@ -734,7 +726,7 @@ void Precipitation::UpdateRainOcclusionData(BGSShaderParticleGeometryData* geome
     float vy = v.y;
     float vz = v.z - zOff;
     float lenSq = (vy * vy + vx * vx) + vz * vz;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+    float len = sqrtf(lenSq);
 
     if (len > kFloat_1em6_copy2) {
         float invLen = kFloat_1_copy10 / len;

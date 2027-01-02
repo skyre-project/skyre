@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // BNet bundle-list search: allocate request object, dispatch via vtable, return result field.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -39,15 +40,6 @@ static_assert(sizeof(Struct_1412bf700_a2) == 0x14, "Struct_1412bf700_a2 layout")
 }
 
 namespace {
-// Struct_1412bf700_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412bf700_a3 {
-    unsigned char _pad_0[0x38];
-    char* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412bf700_a3) == 0x40, "Struct_1412bf700_a3 layout");
-}
-
-namespace {
 // Struct_1412bf700_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bf700_v10 {
     unsigned char _pad_0[0x58];
@@ -63,7 +55,7 @@ extern "C" void* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(void* mem, 
 extern "C" void BSPlatform_BNet_ContentQuery_AddRequest(void* obj, unsigned long long v);  // 1412c1180
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GUESS (medium) */, Struct_1412bf700_a2* searchText /* src: GUESS (medium) */, Struct_1412bf700_a3* callback /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GUESS (medium) */, Struct_1412bf700_a2* searchText /* src: GUESS (medium) */, std__function* callback /* src: GUESS (medium) */) {
     // splitlocal_fix: retail stack record rsp+0x58..0x98 {v19 +0x0, v20 +0x38} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v19[0x8 + 0x40];
     using slf_v19_t0 = char[56];
@@ -95,7 +87,7 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
         if (platform) {
             functionRef = buffer;
             copy = 0;
-            char* unk38 = callback->function;
+            char* unk38 = (char *)callback->impl;
             if (unk38)
                 copy = (char*)(*(void* (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
             *(unsigned*)&functionRef = 0;
@@ -130,10 +122,10 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
             }
         }
     }
-    char* function = callback->function;
+    char* function = (char *)callback->impl;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callback);
-        callback->function = 0;
+        callback->impl = 0;
     }
     return unk58;
 }

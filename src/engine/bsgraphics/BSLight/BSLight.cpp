@@ -1,7 +1,9 @@
 // BSLight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLight.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "types/NiNode.h"
 #include "types/_nested.h"
 #include "types/NiCamera.h"
 #include "types/NiRefObject.h"
@@ -26,14 +28,6 @@
 #include "types/ShadowSceneNode.h"
 #include "types/Struct_1415787b0.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141576870_valueSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141576870_valueSlot {
-    unsigned char _pad_0[0x128];
-    long long shaderProperty;                   // 128  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_141576110_payload: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -61,33 +55,6 @@ struct Struct_141575d20_flagBlock {
 static_assert(sizeof(Struct_141575d20_flagBlock) == 0x21, "Struct_141575d20_flagBlock layout");
 }
 
-namespace {
-// Struct_141575af0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141575af0_self {
-    unsigned char _pad_0[0x18];
-    void* head;                        // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141575af0_self) == 0x20, "Struct_141575af0_self layout");
-}
-
-namespace {
-// Struct_141576390_geometry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141576390_geometry {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;                 // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_141576390_geometry) == 0xF8, "Struct_141576390_geometry layout");
-}
-
-namespace {
-// Struct_141576490_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141576490_node {
-    unsigned char _pad_0[0xE4];
-    unsigned char worldBound[0x10];          // E4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int objectFlags;                 // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141576490_node) == 0xF8, "Struct_141576490_node layout");
-}
 struct ShadowSceneNode;
 
 namespace { struct Struct_141575af0_ownerObj; struct Struct_141576ad0_ambientRtti; struct Struct_141576ad0_rtti; }
@@ -132,16 +99,6 @@ static_assert(sizeof(Struct_141575d20_linkedObj) == 0x130, "Struct_141575d20_lin
 }
 
 namespace {
-// Struct_141576390_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141576390_parent {
-    unsigned char _pad_0[0xF0];
-    int unkF0;                          // F0
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_141576390_parent) == 0xF8, "Struct_141576390_parent layout");
-}
-
-namespace {
 // Struct_141576ad0_ambientRtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141576ad0_ambientRtti {
     unsigned char _pad_0[0x8];
@@ -159,29 +116,17 @@ struct Struct_141576ad0_rtti {
 static_assert(sizeof(Struct_141576ad0_rtti) == 0x10, "Struct_141576ad0_rtti layout");
 }
 
-namespace {
-// Struct_141576490_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141576490_root {
-    unsigned char _pad_0[0x118];
-    long long children;                   // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;              // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141576490_root) == 0x128, "Struct_141576490_root layout");
-}
 extern "C" char DAT_141b4ca30[];
 extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
-extern "C" void BSShaderPropertyLightData_RemoveLight(void* self, BSLight* arg);  // 141569260
+extern "C" void BSShaderPropertyLightData_RemoveLight(void* self, BSLight* arg) throw(...);  // 141569260
 extern "C" void NiTListBase_RemoveAll(void* p) throw(...);  // 141578890
-extern "C" void BSLight_dtor_787b0(void* p);  // 1415787b0
-#define CALL1(x) try { x; } catch (...) { throw; }
-#define DROP_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         CALL1(BSTArrayHeapAllocator_Deallocate(m));         ((clib::BSTArray<void>*)m)->size = 0;     } } while (0)
-#define DESTROY_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         CALL1(BSTArrayHeapAllocator_Deallocate(m));         ((clib::BSTArray<void>*)m)->size = 0;     } else {         CALL1(BSTArrayBase_dtor_e0ca0(&((clib::BSTArray<void>*)m)->size));     }     CALL1(BSTArrayHeapAllocator_dtor(m)); } while (0)
+extern "C" void BSLight_dtor_787b0(void* p) throw(...);  // 1415787b0
+#define DROP_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         BSTArrayHeapAllocator_Deallocate(m);         ((clib::BSTArray<void>*)m)->size = 0;     } } while (0)
+#define DESTROY_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         BSTArrayHeapAllocator_Deallocate(m);         ((clib::BSTArray<void>*)m)->size = 0;     } else {         BSTArrayBase_dtor_e0ca0(&((clib::BSTArray<void>*)m)->size);     }     BSTArrayHeapAllocator_dtor(m); } while (0)
 extern "C" float DAT_1433d3d34;
 extern "C" float DAT_1433d3d38;
 struct LNode { LNode* next; void* pad; char* obj; };
@@ -312,27 +257,6 @@ struct Opaque_141578590_child;
 namespace {
 // Struct_141578590_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSLight at the same offsets
-struct Struct_141578590_list {
-    unsigned char _pad_0[0x18];
-    void* geomList;                        // 18
-    void* wrapper;                        // 20  src: GUESS (low)
-    int geomCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_141578590_list) == 0x30, "Struct_141578590_list layout");
-}
-namespace {
-// Struct_141578590_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141578590_node {
-    Struct_141578590_unk00* vtbl;                        // 00  src: GUESS (medium)
-    long refCount;                         // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x10C];
-    void* children;                       // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;              // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141578590_node) == 0x128, "Struct_141578590_node layout");
 }
 namespace {
 // Struct_141578590_wrapper: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -343,7 +267,7 @@ struct Struct_141578590_wrapper {
 };
 static_assert(sizeof(Struct_141578590_wrapper) == 0x18, "Struct_141578590_wrapper layout");
 }
-extern "C" void* BSLight_UpdateGeometryForShadowLight_Recurse(Struct_141578590_list* list, Struct_141578590_node* node);
+extern "C" void* BSLight_UpdateGeometryForShadowLight_Recurse(BSLight* list, NiNode* node);
 namespace {
 struct Node {
     Node* next;
@@ -370,12 +294,12 @@ static_assert(sizeof(Struct_1415787b0_holder) == 0x18, "Struct_1415787b0_holder 
 // sub_141575af0  name: BSLight::~BSLight  // src: EXE (stores the vtables BSLight -> NiRefObject into its object in this order (RTTI))
 // sub_141575af0: BSLight destructor body: resets the vtable, notifies the owners on the list at +0x18,
 // drops the refcounted references and tears down the three array members, then installs the base vtable.
-void BSLight::Destruct() {
+void BSLight::Destruct() noexcept {
     SKD_FN(141575af0);
     char* self /* src: GUESS (high) */ = (char*)this;
     BSLight* const self_ = (BSLight*)self;  // src: GUESS (medium) typed view of self
     *(void**)self = BSLight_vftable;  // vtable reset to the BSLight base before teardown
-    void** listNode = (void**)((Struct_141575af0_self*)self)->head;  // src: GUESS (medium) owner list head at +0x18
+    void** listNode = (void**)((BSLight*)self)->geomList.unk00;  // src: GUESS (medium) owner list head at +0x18
     while (listNode) {
         void** entryPtr = listNode + 2;  // src: GUESS (medium) pointer slot inside list node
         listNode = (void**)*listNode;
@@ -384,15 +308,15 @@ void BSLight::Destruct() {
             Struct_141575af0_ownerObj* ownerObj = owner->ownerObj;  // src: GUESS (low) owner's sub-object
             char* notifyTarget = (char*)ownerObj->notifyTarget;  // src: GUESS (low) notify target
             if (notifyTarget)
-                CALL1(BSShaderPropertyLightData_RemoveLight(notifyTarget, self_));
+                BSShaderPropertyLightData_RemoveLight(notifyTarget, self_);
         }
     }
-    CALL1(NiTListBase_RemoveAll(&((BSLight*)self)->geomList));
+    NiTListBase_RemoveAll(&((BSLight*)self)->geomList);
     NiLight* refA = self_->light;  // src: GUESS (low) refcounted member
     if (refA) {
         self_->light = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)refA + 2, -1) == 1)
-            CALL1(refA->DeleteThis());
+            refA->DeleteThis();
     }
     self_->frustrumCull = 0;
     self_->geomListFence = 0;
@@ -400,20 +324,20 @@ void BSLight::Destruct() {
     if (refB) {
         self_->objectNode = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)refB + 2, -1) == 1)
-            CALL1(refB->DeleteThis());
+            refB->DeleteThis();
     }
     DROP_ARRAY(0xD8);
     DROP_ARRAY(0xF0);
     DROP_ARRAY(0x108);
     BSCullingProcess* subObj = self_->cullingProcess;  // src: GUESS (low) sub-object with virtual teardown
     if (subObj)
-        CALL1(((void (*)(void*, int))(*(const BSCullingProcess_vtbl**)(subObj))->__vecDelDtor)((void*)subObj, 1));
-    do {     volatile long* v = (volatile long*)((BSLight*)self)->objectNode;     if (v && _InterlockedExchangeAdd(v + 2, -1) == 1)         CALL1(((NiRefObject*)v)->DeleteThis()); } while (0);
+        ((void (*)(void*, int))(*(const BSCullingProcess_vtbl**)(subObj))->__vecDelDtor)((void*)subObj, 1);
+    do {     volatile long* v = (volatile long*)((BSLight*)self)->objectNode;     if (v && _InterlockedExchangeAdd(v + 2, -1) == 1)         ((NiRefObject*)v)->DeleteThis(); } while (0);
     DESTROY_ARRAY(0x108);
     DESTROY_ARRAY(0xF0);
     DESTROY_ARRAY(0xD8);
-    do {     volatile long* v = (volatile long*)((BSLight*)self)->light;     if (v && _InterlockedExchangeAdd(v + 2, -1) == 1)         CALL1(((NiRefObject*)v)->DeleteThis()); } while (0);
-    CALL1(BSLight_dtor_787b0(&((BSLight*)self)->geomList));
+    do {     volatile long* v = (volatile long*)((BSLight*)self)->light;     if (v && _InterlockedExchangeAdd(v + 2, -1) == 1)         ((NiRefObject*)v)->DeleteThis(); } while (0);
+    BSLight_dtor_787b0(&((BSLight*)self)->geomList);
     *(void**)self = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -505,16 +429,16 @@ void BSLight::RemoveLightFromRoomAndPortals(BSPortalGraphEntry* portalEntry /* s
 void BSLight::AddObject(long long* geometry /* src: GUESS (low) */, BSParabolicCullingProcess* culling /* src: GUESS (medium) */, char forceAccum /* src: GUESS (low) */) {
     SKD_FN(141576390);
   if (this->IsShadowLight() == 0) {
-    Struct_141576390_parent* parent = 0;  // src: GUESS (low)
-    if (geometry != 0) parent = (Struct_141576390_parent*)(long long)((NiObject*)geometry)->AsNode();  // class: GUESS (confidence: low) (read, not recorded)
-    if (forceAccum == 0 || ((((Struct_141576390_geometry*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
-        ((((Struct_141576390_geometry*)geometry)->flags >> 0xb) & 1) != 0) {
-      if (parent == 0 || (*((char*)&((NiAVObject*)geometry)->flags) & 1) != 0 || parent->unkF0 == 0) {
+    NiNode* parent = 0;  // src: GUESS (low)
+    if (geometry != 0) parent = ((NiObject*)geometry)->AsNode();  // class: GUESS (confidence: low) (read, not recorded)
+    if (forceAccum == 0 || ((((NiAVObject*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
+        ((((NiAVObject*)geometry)->flags >> 0xb) & 1) != 0) {
+      if (parent == 0 || (*((char*)&((NiAVObject*)geometry)->flags) & 1) != 0 || (*(int*)&parent->worldBound.radius) == 0) {
         if (geometry != 0) {
           long long tri = (long long)((NiObject*)geometry)->AsGeometry();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
           if (tri != 0 &&
-              (forceAccum == 0 || ((((Struct_141576390_geometry*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
-               ((((Struct_141576390_geometry*)geometry)->flags >> 0xb) & 1) != 0))
+              (forceAccum == 0 || ((((NiAVObject*)geometry)->flags >> 0x1a) & 1) != 0 || this->objectNode != 0 ||
+               ((((NiAVObject*)geometry)->flags >> 0xb) & 1) != 0))
             BSLight_AddGeometry(this, (BSGeometry*)geometry);
         }
       } else {
@@ -527,22 +451,22 @@ void BSLight::AddObject(long long* geometry /* src: GUESS (low) */, BSParabolicC
 // sub_141576490  name: BSLight::AddObjectCullVis  // src: LE_MAP (?AddObjectCullVis@BSLight@@QAEXPAVNiAVObject@@PAVBSCullingProcess@@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void BSLight::AddObjectCullVis(long long* node /* src: GUESS (low) */, long long* visitor /* src: GUESS (low) */, char recurse /* src: GUESS (low) */) {
     SKD_FN(141576490);
-  if ((recurse == 0 || ((((Struct_141576490_node*)node)->objectFlags >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
-       ((((Struct_141576490_node*)node)->objectFlags >> 0xb) & 1) != 0) && node != 0) {
-    Struct_141576490_root* root = (Struct_141576490_root*)((VFq)((long long*)*node)[3])(node); // src: GUESS (medium)
+  if ((recurse == 0 || ((((NiAVObject*)node)->flags >> 0x1a) & 1) != 0 || this->objectNode != nullptr ||
+       ((((NiAVObject*)node)->flags >> 0xb) & 1) != 0) && node != 0) {
+    NiNode* root = (NiNode*)((VFq)((long long*)*node)[3])(node); // src: GUESS (medium)
     if (root != 0) {
-      if (((VFe0)((long long*)*visitor)[0x1c])(visitor, ((Struct_141576490_node*)node)->worldBound) != 0) {
+      if (((VFe0)((long long*)*visitor)[0x1c])(visitor, (unsigned char*)&((NiAVObject*)node)->worldBound) != 0) {
         long long offset = 0; // src: GUESS (medium)
-        if (root->childCount != 0) {
-          unsigned long long remaining = root->childCount; // src: GUESS (medium)
+        if (root->children.freeIdx != 0) {
+          unsigned long long remaining = root->children.freeIdx; // src: GUESS (medium)
           do {
-            s64* child = *(long long**)(offset + root->children); // src: GUESS (medium)
+            s64* child = *(long long**)(offset + (long long)root->children.data); // src: GUESS (medium)
             if (child != 0) {
               BSGeometry* attached = (BSGeometry*)(((VFq)((long long*)(*child))[7])(child)); // src: GUESS (low)
               if (attached == nullptr) {
                 BSLight_AddObjectCullVis(this, child, visitor, recurse);  // src: GUESS (low)
               } else {
-                if (((VFe0)((long long*)*visitor)[0x1c])(visitor, ((Struct_141576490_node*)node)->worldBound) != 0) BSLight_AddGeometry(this, attached);  // src: GUESS (low)
+                if (((VFe0)((long long*)*visitor)[0x1c])(visitor, (unsigned char*)&((NiAVObject*)node)->worldBound) != 0) BSLight_AddGeometry(this, attached);  // src: GUESS (low)
               }
             }
             offset += 8;
@@ -562,7 +486,7 @@ void BSLight::RemoveAllGeometry() {
     long long* valueSlot = entry + 2;  // src: GUESS (low) address of the payload qword
     entry = (long long*)*entry;  // advance to next node before processing
     if (*valueSlot != 0) {
-      long long handle = ((Struct_141576870_x128*)(((Struct_141576870_valueSlot*)(*valueSlot))->shaderProperty))->lightData;  // src: GUESS (low) handle reached through payload
+      long long handle = ((Struct_141576870_x128*)(((BSGeometry*)(*valueSlot))->shaderProperty))->lightData;  // src: GUESS (low) handle reached through payload
       if (handle != 0) BSShaderPropertyLightData_RemoveLight((void*)handle, this);
     }
   }
@@ -588,7 +512,7 @@ bool BSLight::BoundWithinLightRadius(float* point /* src: GUESS (medium) */, lon
   x = x + offset[0];
   z = z + offset[2];
   float tw = t * point[3];  // src: GUESS (medium) -- scaled w term subtracted from distance
-  float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z))); // src: GUESS (medium) -- distance to point
+  float dist = sqrtf(y * y + x * x + z * z); // src: GUESS (medium) -- distance to point
   return !(dist - tw >= obj->radius.x);
 }
 
@@ -652,7 +576,7 @@ char BSLight::SetLight(NiLight* light /* src: GUESS (high) */) {
 }
 
 // sub_141578840  name: BSLight::~BSLight  // src: COMMONLIB (vtable slot 0x0: ~BSLight() override)
-// sub_141578840: calls sub_141575af0(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x140); returns a1.
+// sub_141578840: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLight* BSLight::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141578840);
   this->Destruct();
@@ -772,12 +696,12 @@ void BSLight::RemoveFromPortalGraph() {
 // sub_141578590  name: BSLight::UpdateGeometryForShadowLight_Recurse  // src: FO4_PDB (?UpdateGeometryForShadowLight_Recurse@BSLight@@IEAAXPEAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 7.7)
 void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     SKD_FN(141578590);
-    Struct_141578590_list* list /* src: GUESS (medium) */ = (Struct_141578590_list*)this;
-    Struct_141578590_node* node /* src: GUESS (medium) */ = (Struct_141578590_node*)node__p;
+    BSLight* list /* src: GUESS (medium) */ = this;
+    NiNode* node /* src: GUESS (medium) */ = (NiNode*)node__p;
   void* result;  // src: GUESS (low)
-  if ((*(void* (**)(void*))(node->vtbl)->unk38)(node)) {
+  if ((*(void* (**)(void*))((*(Struct_141578590_unk00 **)node))->unk38)(node)) {
     // Take a reference on the node while it is wrapped.
-    _InterlockedIncrement(&node->refCount);
+    _InterlockedIncrement((long*)&node->_refCount);
     // One-time init of the memory manager singleton.
     Struct_141578590_wrapper* wrapper = (Struct_141578590_wrapper*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     if (wrapper) {
@@ -789,7 +713,7 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     }
     NiRefObject* oldNode = (NiRefObject*)wrapper->geometry;  // src: GUESS (medium)
     if (((char*)oldNode) != (char*)node) {
-      _InterlockedIncrement(&node->refCount);
+      _InterlockedIncrement((long*)&node->_refCount);
       wrapper->geometry = node;
       if (oldNode) {
         // Drop the reference held on the previous node; destroy it on last release.
@@ -798,28 +722,28 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
       }
     }
     wrapper->next = 0;
-    wrapper->wrapper = list->wrapper;
-    result = list->wrapper;
+    wrapper->wrapper = list->geomList.unk08;
+    result = list->geomList.unk08;
     if (result)
       *(void**)result = wrapper;
     else
-      list->geomList = wrapper;
-    list->wrapper = wrapper;
-    ++list->geomCount;
+      list->geomList.unk00 = wrapper;
+    list->geomList.unk08 = wrapper;
+    ++list->geomList.unk10;
     // Release the temporary reference taken above; destroy the node on last release.
-    if (_InterlockedExchangeAdd(&node->refCount, -1) == 1)
+    if (_InterlockedExchangeAdd((long*)&node->_refCount, -1) == 1)
       result = ((void * (*)(void *))(*(const NiRefObject_vtbl**)node)->DeleteThis)(node);
   } else {
-    result = (*(void* (**)(void*))(node->vtbl)->unk18)(node);
+    result = (*(void* (**)(void*))((*(Struct_141578590_unk00 **)node))->unk18)(node);
     if (result) {
-      unsigned long long childCount = node->childCount;  // src: GUESS (medium)
-      if (node->childCount) {
+      unsigned long long childCount = node->children.freeIdx;  // src: GUESS (medium)
+      if (node->children.freeIdx) {
         u64 childIndex = 0;  // src: GUESS (medium)
         do {
-          void** children = (void**)node->children;  // src: GUESS (medium)
+          void** children = (void**)node->children.data;  // src: GUESS (medium)
           Opaque_141578590_child* child = (Opaque_141578590_child*)children[childIndex];  // src: GUESS (medium)
           if (child)
-            result = BSLight_UpdateGeometryForShadowLight_Recurse(list, (Struct_141578590_node*)child);
+            result = BSLight_UpdateGeometryForShadowLight_Recurse(list, (NiNode*)child);
           ++childIndex;
         } while (childIndex < childCount);
       }
@@ -846,7 +770,7 @@ float BSLight::ComputeLuminance(const float* point /* src: GUESS (medium) */) {
     float dy = (y + base[1]) - point[1];
     float dz = (z + base[2]) - point[2];
     float distSq = dx * dx + dy * dy + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    float dist = sqrtf(distSq);
     float lum = (dist - point[3]) / lightObj->radius.x;
     this->luminance = lum;
     return lum;
@@ -901,10 +825,9 @@ void BSLight::Destruct_1415786f0() {
 // sub_141578890 = ClearRefcountedNodeList (known name, comment only); sub_1415787b0 = BSLight::~BSLight
 long long BSLight::Destruct_1415787b0() {
     SKD_FN(1415787b0);
-    Struct_1415787b0* self /* src: GUESS (medium) */ = (Struct_1415787b0*)this;
     Struct_1415787b0_holder* holder;          // src: GUESS (medium) -- sub-object at self+0x18, freed below
     NiRefObject* refCounted;  // src: GUESS (medium) -- refcounted ptr at holder+0x10
-    holder = (Struct_1415787b0_holder*)self->unk18;
+    holder = (Struct_1415787b0_holder*)this->geomList.unk00;
     refCounted = (NiRefObject*)holder->refCounted;
     if (refCounted) {
         // clear the slot first, then drop one reference; destroy on last release
@@ -913,11 +836,11 @@ long long BSLight::Destruct_1415787b0() {
             refCounted->DeleteThis();
     }
     ((void (*)(void* block, unsigned long long size))operator_delete_sized)(holder, 0x18);
-    return ((long long (*)(void* a1))NiTListBase_RemoveAll)(self);
+    return ((long long (*)(void* a1))NiTListBase_RemoveAll)(this);
 }
 
 // sub_141578820  name: BSLight::ClearNodeList  // src: GUESS (confidence: medium) (ClearRefcountedNodeList on the light)
-// sub_141578820: forwards a1 to sub_141578890 under an EH frame (leaf thunk).
+// sub_141578820: forwards a1 to sub_141578890.
 long long BSLight::ClearNodeList() noexcept {
     SKD_FN(141578820);
     return ((long long (*)(void* p))NiTListBase_RemoveAll)(this);

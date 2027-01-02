@@ -1,6 +1,7 @@
 // name: hkbBehaviorLinkingUtils::createTriggersFromAnnotations  // src: GUESS (confidence: medium) (makes a trigger for each annotation whose text is an event, with a string payload behind a point)
 // sub_140b2b9f0: populates event array from annotation tracks, parsing string event payloads when needed
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
 #include "types/hkMemoryRouter.h"
 #include <windows.h>
 #include <stdint.h>
@@ -22,15 +23,6 @@ struct Struct_140b2b9f0_v10 {
     unsigned char _pad_0[0x8];
     unsigned long long text;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b2b9f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2b9f0_v2 {
-    unsigned char _pad_0[0x18];
-    unsigned char triggers[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2b9f0_v2) == 0x20, "Struct_140b2b9f0_v2 layout");
 }
 
 namespace {
@@ -61,16 +53,6 @@ struct Struct_140b2b9f0_v17 {
     unsigned char payloadText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2b9f0_v17) == 0x18, "Struct_140b2b9f0_v17 layout");
-}
-
-namespace {
-// Struct_140b2b9f0_bindingWithTriggers: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2b9f0_bindingWithTriggers {
-    unsigned char _pad_0[0x10];
-    Struct_140b2b9f0_unk10* binding;      // 10  src: GUESS (medium)
-    unsigned char triggers[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2b9f0_bindingWithTriggers) == 0x20, "Struct_140b2b9f0_bindingWithTriggers layout");
 }
 
 namespace {
@@ -147,9 +129,9 @@ struct EventEntry {
 
 struct Opaque_140b2b9f0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140b2b9f0(Struct_140b2b9f0_bindingWithTriggers* bindingWithTriggers /* name src: FO4_PDB */, Opaque_140b2b9f0_a2* annotationToEventIdMap /* name src: FO4_PDB */) {
-    Struct_140b2b9f0_v2* trigBinding = (Struct_140b2b9f0_v2*)bindingWithTriggers;
-    Struct_140b2b9f0_result* result = (bindingWithTriggers->binding)->unk18;
+extern "C" void* sub_140b2b9f0(hkbAnimationBindingWithTriggers* bindingWithTriggers /* name src: FO4_PDB */, Opaque_140b2b9f0_a2* annotationToEventIdMap /* name src: FO4_PDB */) {
+    hkbAnimationBindingWithTriggers* trigBinding = bindingWithTriggers;
+    Struct_140b2b9f0_result* result = (((Struct_140b2b9f0_unk10 *)bindingWithTriggers->unk10))->unk18;
     int64_t outerCount = result->outerCount;
     if (outerCount > 0) {
         int64_t outerOff = 0;
@@ -214,7 +196,7 @@ extern "C" void* sub_140b2b9f0(Struct_140b2b9f0_bindingWithTriggers* bindingWith
                             }
                         }
                     }
-                    trigBinding = (Struct_140b2b9f0_v2*)bindingWithTriggers;
+                    trigBinding = bindingWithTriggers;
                     innerOff += 0x10;
                     --innerCount;
                 } while (innerCount);

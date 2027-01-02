@@ -3,6 +3,9 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/IMovementSetTweener.h"
+#include "engine_views.h"
+#include "types/Character.h"
+#include "types/ActorState.h"
 #include "types/MovementPlannerAgentDirectControl.h"
 #include "types/BSPathingStreamRead.h"
 #include "types/BSPathingStreamWrite.h"
@@ -51,30 +54,12 @@
 #include "second_base.h"
 
 namespace {
-// Struct_140796550_unk90: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140796550_unk90 {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-}
-
-namespace {
 // Struct_140795350_nodeElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140795350_nodeElem {
     unsigned char _pad_0[0x50];
     unsigned char animEvent[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140795350_nodeElem) == 0x58, "Struct_140795350_nodeElem layout");
-}
-
-namespace {
-// Struct_140795d90_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140795d90_refHolder {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140795d90_refHolder) == 0x10, "Struct_140795d90_refHolder layout");
 }
 
 namespace {
@@ -86,24 +71,6 @@ struct Struct_140795350_data_el {
 static_assert(sizeof(Struct_140795350_data_el) == 0x68, "Struct_140795350_data_el layout");
 }
 
-namespace {
-// Struct_140795120_ctrlObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140795120_ctrlObj {
-    unsigned char _pad_0[0xC0];
-    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140795120_ctrlObj) == 0xC8, "Struct_140795120_ctrlObj layout");
-}
-
-namespace {
-// Struct_140795c60_oldValue: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140795c60_oldValue {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140795c60_oldValue) == 0x10, "Struct_140795c60_oldValue layout");
-}
-
 
 namespace {
 // Struct_1407972f0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -112,25 +79,6 @@ struct Struct_1407972f0_vftable {
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407972f0_vftable) == 0x20, "Struct_1407972f0_vftable layout");
-}
-
-namespace {
-// Struct_140795120_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140795120_ref {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140795120_ref) == 0x10, "Struct_140795120_ref layout");
-}
-
-namespace {
-// Struct_1407980c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407980c0_result {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407980c0_result) == 0xC, "Struct_1407980c0_result layout");
 }
 
 // Opaque_140795350_outEntry: an object the code only passes on; src: SHAPE (class not known)
@@ -148,64 +96,11 @@ struct Opaque_140797ee0_payload;
 // Opaque_1407982a0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407982a0_arg;
 
-// Opaque_140795120_ctrlObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140795120_ctrlObj;
-
 // Opaque_140795350_res78: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140795350_res78;
 
 // Opaque_1407963c0_argument: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407963c0_argument;
-
-// Opaque_140798e20_v: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140798e20_v;
-
-namespace {
-// Struct_140796460_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140796460_owner {
-    unsigned char _pad_0[0x1F8];
-    void* race;  // 1F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140796460_owner) == 0x200, "Struct_140796460_owner layout");
-}
-
-namespace {
-// Struct_1407964d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407964d0_owner {
-    unsigned char _pad_0[0x1F8];
-    long long race;  // 1F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407964d0_owner) == 0x200, "Struct_1407964d0_owner layout");
-}
-
-namespace {
-// Struct_140798d30_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140798d30_v9 {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140798d30_v9) == 0x8, "Struct_140798d30_v9 layout");
-}
-
-namespace {
-// Struct_140798e20_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140798e20_v4 {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140798e20_v4) == 0x18, "Struct_140798e20_v4 layout");
-}
-
-namespace {
-// Struct_140795c60_lockRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140795c60_lockRecord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140795c60_lockRecord) == 0x8, "Struct_140795c60_lockRecord layout");
-}
 
 namespace {
 // Struct_140795350_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -734,7 +629,7 @@ struct RefGuard_140798330 {
 struct IAllocatorFunctor_140798d30;
 namespace {
 struct GuardHolder {
-    Struct_140798d30_v9* p;
+    clib::BSSpinLock* p;
     GuardHolder() {}
     ~GuardHolder() {}
 };
@@ -876,32 +771,12 @@ __forceinline void WriteU8_50(StreamWrapper& s, unsigned char val) {
 
 }
 namespace {
-// Struct_140797c60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140797c60_owner {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140797c60_owner) == 0x8, "Struct_140797c60_owner layout");
-}
-namespace {
 struct Cap {
     void* p;
     __forceinline Cap(volatile unsigned long* l) { ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&p, l); }
     ~Cap() {}
 };
 }
-namespace {
-// Struct_140798bf0_swapTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140798bf0_swapTarget {
-    long long entries;                    // 00  src: GUESS (medium)
-    int entryCapacity;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140798bf0_swapTarget) == 0x18, "Struct_140798bf0_swapTarget layout");
-}
-
 // sub_140794d20  name: MovementControllerNPC::MovementControllerNPC  // src: GUESS (confidence: high) (installs the vtable chain, zeroes members, placement-news Ent sub-objects, returns self; called from)
 // MovementControllerNPC ctor: base init, secondary vtables, member pairs, lookup of key at +0x1B8.
 MovementControllerNPC* MovementControllerNPC::Construct(unsigned formId /* src: GUESS (medium) */) {
@@ -940,8 +815,8 @@ void MovementControllerNPC::Init() {
     AutoMemContext ts(MC_NM_MOVEMENT);
 
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(MovementManager_CurrentMovementStateInterfaceName)) {
-        Opaque_140795120_ctrlObj* ctrlObj = (Opaque_140795120_ctrlObj*)*(void**)&this->actorPtr;  // src: GUESS (low)
-        void* ctrlSub = ctrlObj ? ((Struct_140795120_ctrlObj*)ctrlObj)->actorState : 0;  // src: GUESS (low)
+        Character* ctrlObj = this->actorPtr;  // src: GUESS (low)
+        void* ctrlSub = ctrlObj ? ((unsigned char*)&static_cast<ActorState&>(*(ctrlObj))) : 0;  // src: GUESS (low)
         ((IMovementControllerRegisterInterface*)this)->RegisterInterface(MovementManager_CurrentMovementStateInterfaceName, (IMovementInterface*)ctrlSub);
     }
     if (!((IMovementControllerRegisterInterface*)this)->GetInterface_3(IMovementSelectIdle_TypeString))
@@ -966,7 +841,7 @@ void MovementControllerNPC::Init() {
         if (refCount) {
             u64 remaining = refCount;  // src: GUESS (medium)
             do {
-                Struct_140795120_ref* ref = (Struct_140795120_ref*)*refs;  // src: GUESS (medium)
+                CountedObject* ref = (CountedObject*)*refs;  // src: GUESS (medium)
                 if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                     ((PolymorphicObject*)ref)->DeletingDtor(1);
                 ++refs;
@@ -1196,7 +1071,7 @@ done_reset:
 unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
     SKD_FN(140795c60);
     const WholeObject<MovementControllerNPC, 0x130> self(this);  // called through the IMovementSelectIdle part at 130
-    Struct_140795c60_lockRecord* lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->animationSetLock);
     MovementMessagePlayIdle* obj = (MovementMessagePlayIdle*)MemoryManager::Instance().Allocate(0xA8, 0, 0);  // src: GUESS (medium)
     MovementMessagePlayIdle* newValue;  // src: GUESS (medium)
@@ -1209,13 +1084,13 @@ unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low
         // refcounted slot swap: take a ref on the new value, release the old one
         if (newValue)
             _InterlockedIncrement(&newValue->_refCount);
-        self->idleMessage = (MovementMessagePlayIdle*)newValue;
-        if (oldValue && _InterlockedExchangeAdd((volatile long*)((Struct_140795c60_oldValue*)oldValue)->refCount, -1) == 1)
+        self->idleMessage = newValue;
+        if (oldValue && _InterlockedExchangeAdd((volatile long*)&((MovementMessagePlayIdle*)oldValue)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldValue)->DeletingDtor(1);
     }
     MovementControllerNPC_PlayIdleInternal(self);
     unsigned long result;  // src: GUESS (medium)
-    Struct_140795c60_lockRecord* lockRecord = lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockRecord = lockGuard;  // src: GUESS (medium)
     if (lockRecord) {
         _mm_lfence();
         result = GetCurrentThreadId();
@@ -1248,10 +1123,10 @@ long long MovementControllerNPC::UnregisterInterface() {
             AnimationFileManagerSingleton_CancelRequest((char*)g_pAnimationFileManagerSingleton, (void*)(uint64_t)self->animationSet);
         }
         self->animationSet = 0;
-        Struct_140795d90_refHolder* refHolder = (Struct_140795d90_refHolder*)(uint64_t)self->idleMessage;  // src: GUESS (medium)
+        MovementMessagePlayIdle* refHolder = self->idleMessage;  // src: GUESS (medium)
         if (refHolder) {
             self->idleMessage = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)
                 ((PolymorphicObject*)refHolder)->DeletingDtor(1);
         }
     }
@@ -1368,7 +1243,7 @@ void MovementControllerNPC::RegisterInterface() {
     SKD_FN(140796460);
     const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
     if (!self->setLoaded || !self->fullSetLoaded) {
-        Struct_140796460_owner* owner = (Struct_140796460_owner*)(uint64_t)self->actorPtr;  // src: GUESS (low)
+        Character* owner = self->actorPtr;  // src: GUESS (low)
         void* target;  // src: GUESS (low)
         if (!owner->race) {
             target = g_Main_Shutdown_ptr_14;
@@ -1390,7 +1265,7 @@ void MovementControllerNPC::OnMoveToNotHigh() {
     SKD_FN(1407964d0);
     const WholeObject<MovementControllerNPC, 0x128> self(this);  // called through the IMovementMotionDrivenControl part at 128
     if (!self->setLoaded || self->fullSetLoaded) {
-        Struct_1407964d0_owner* owner = (Struct_1407964d0_owner*)(uint64_t)self->actorPtr;  // src: GUESS (low)
+        Character* owner = self->actorPtr;  // src: GUESS (low)
         long long behavior;  // src: GUESS (low)
         if (owner->race != 0 && Actor_DoesFly((char*)owner)) {
             behavior = g_Main_Shutdown_ptr_11;
@@ -1418,7 +1293,7 @@ long long MovementControllerNPC::Unk_04_140796550() {
                 self->movementType = 3;
         } else if (self->controlsDriven) {
             MovementControllerNPC* ctrl = self;  // src: GUESS (medium)
-            if (((((Struct_140796550_unk90*)(uint64_t)self->actorPtr)->boolFlags) >> 1) & 1)
+            if (((self->actorPtr->boolFlags) >> 1) & 1)
                 result = MovementControllerNPC_DoSetMotionDrivenHorseControls(self);
             else
                 result = MovementControllerNPC_DoSetMotionDrivenControls(self);
@@ -1857,7 +1732,7 @@ void MovementControllerNPC::UpdateLargeDelta() {
     const WholeObject<MovementControllerNPC, 0x138> self(this);  // called through the IMovementDirectControl part at 138
     if (self->directControl) {
         self->directControl = 0;  // one-shot flag: consume it before running the chain
-        Struct_1407980c0_result* result = 0;  // src: GUESS (medium)
+        CountedObject* result = 0;  // src: GUESS (medium)
         void* arg = ((void* (*)(char* obj /* src: GUESS (low) */))MovementHandlerAgentDirectControl_GetAgentType_a2b00)((char*)this);  // src: GUESS (low)
         if (MovementControllerAI_GetMovementAgent(self, (uint64_t*)arg, (unsigned long long*)&result))
             MovementHandlerAgentDirectControl_ClearForcedMovement((char*)result);
@@ -1962,7 +1837,7 @@ unsigned MovementControllerNPC::PostWarpToMessage(void* location /* src: GUESS (
         dst->z = result;
         dst->sequenceIndex = unk3C;
     }
-    Struct_140798d30_v9* owningLock = g.p;
+    clib::BSSpinLock* owningLock = g.p;
     if (owningLock) {
         _mm_lfence();
         result = GetCurrentThreadId();
@@ -1986,18 +1861,18 @@ int MovementControllerNPC::PostMessageA(unsigned long long* aspMessage /* name s
     SKD_FN(140798e20);
     const WholeObject<MovementControllerNPC, 0x120> self(this);  // called through the IMovementMessageInterface part at 120
     LockGuard_140798e20 g((volatile unsigned long*)&self->messageLock);
-    Struct_140798e20_v4* messageList = (Struct_140798e20_v4*)&self->messagesA;
+    clib::BSTArray<void>* messageList = &self->messagesA;
     IAllocatorFunctor_140798e20 f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.p = messageList;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&messageList->count, (IAllocatorFunctor_140795350*)&f, messageList->capacity, 8);
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&messageList->size, (IAllocatorFunctor_140795350*)&f, messageList->capacity, 8);
     int r = idx;
     if (idx != 0xFFFFFFFFu) {
-        unsigned long long* arr = (unsigned long long*)messageList->entries;
+        unsigned long long* arr = (unsigned long long*)messageList->data;
         arr[idx] = *aspMessage;
-        Opaque_140798e20_v* v = (Opaque_140798e20_v*)*aspMessage;
+        MovementMessage* v = (MovementMessage*)*aspMessage;
         if (v)
-            _InterlockedIncrement(&((MovementMessage*)v)->_refCount);
+            _InterlockedIncrement(&v->_refCount);
     }
     return r;
 }
@@ -2038,12 +1913,12 @@ unsigned int MovementControllerNPC::MessageDelivered(MovementMessageMovementType
     unsigned int curId = MovementMessagePlayIdle::GetClassType();  // src: GUESS (medium)
     unsigned int result = curId;  // src: GUESS (medium)
     if (ownerId == (int)curId) {
-        Struct_140798d30_v9* guard;  // src: GUESS (medium)
+        clib::BSSpinLock* guard;  // src: GUESS (medium)
         BSAutoLock_BSSpinLock_ctor(&guard, &this->animationSetLock);
         if (this->animationSet != 0)
             this->animationSet = 0;
         // guard holds the spin lock record; offset 0 is the owner thread id, offset 4 the recursion count
-        Struct_140798d30_v9* lock = guard;  // src: GUESS (medium)
+        clib::BSSpinLock* lock = guard;  // src: GUESS (medium)
         if (lock) {
             _mm_lfence();
             result = GetCurrentThreadId();
@@ -2062,7 +1937,7 @@ unsigned int MovementControllerNPC::MessageDelivered(MovementMessageMovementType
 }
 
 // sub_14079a7b0  name: MovementControllerNPC::~MovementControllerNPC  // src: COMMONLIB (vtable slot 0x0: ~MovementControllerNPC() override)
-// sub_14079a7b0: calls sub_140794e70(this); if (flags & 1) releases this with size 0x1d0; returns this.
+// sub_14079a7b0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementControllerNPC* MovementControllerNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14079a7b0);
     this->Shutdown();
@@ -2356,7 +2231,7 @@ unsigned char MovementControllerNPC::ClearPendingMessagesOfType(unsigned int arg
     SKD_FN(140797c60);
     Cap cap((volatile unsigned long*)&this->messageLock);  // src: GUESS (low)
     unsigned char result = ((unsigned char (*)(void* lock, unsigned int arg, void* aux))MovementControllerNPC_RemoveEntriesByType)(&this->messagesA, arg, &this->warpMessages);  // src: GUESS (medium)
-    Struct_140797c60_owner* owner = (Struct_140797c60_owner*)cap.p;  // src: GUESS (medium)
+    clib::BSSpinLock* owner = (clib::BSSpinLock*)cap.p;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
         if (*(volatile long*)&owner->owningThread == (long)GetCurrentThreadId()) {
@@ -2462,17 +2337,17 @@ long long MovementControllerNPC::DoSetAnimationDrivenAllowDirectControlRotation(
 void MovementControllerNPC::DoAnimationSetLoadedCallback(void* unusedArg /* src: GUESS (low) */, void* swapTarget__p) {
     SKD_FN(140798bf0);
     const WholeObject<MovementControllerNPC, 0x148> self(this);  // called through the IAnimationSetCallbackFunctor part at 148
-    Struct_140798bf0_swapTarget* swapTarget /* src: GUESS (medium) */ = (Struct_140798bf0_swapTarget*)swapTarget__p;
+    clib::BSTArray<void>* swapTarget /* src: GUESS (medium) */ = (clib::BSTArray<void>*)swapTarget__p;
     (void)unusedArg;
     // Swap three fields of self with the matching fields of swapTarget.
-    int swapDword10 = swapTarget->entryCount;  // src: GUESS (low)
-    swapTarget->entryCount = self->animationSetEntries.size;
+    int swapDword10 = swapTarget->size;  // src: GUESS (low)
+    swapTarget->size = self->animationSetEntries.size;
     self->animationSetEntries.size = swapDword10;
-    int swapDword08 = swapTarget->entryCapacity;  // src: GUESS (low)
-    swapTarget->entryCapacity = self->animationSetEntries.capacity;
+    int swapDword08 = swapTarget->capacity;  // src: GUESS (low)
+    swapTarget->capacity = self->animationSetEntries.capacity;
     self->animationSetEntries.capacity = swapDword08;
-    long long swapQword00 = swapTarget->entries;  // src: GUESS (low)
-    swapTarget->entries = (long long)self->animationSetEntries.data;
+    long long swapQword00 = (long long)swapTarget->data;  // src: GUESS (low)
+    swapTarget->data = (void *)(long long)self->animationSetEntries.data;
     *(long long*)&self->animationSetEntries.data = swapQword00;
     // Forward to the whole object; sub_140798c30 is MovementControllerNPC::PlayIdleInternal.
     MovementControllerNPC_PlayIdleInternal(self);

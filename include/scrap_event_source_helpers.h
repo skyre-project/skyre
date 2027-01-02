@@ -6,6 +6,7 @@
 #include "slots.h"
 #include "types/hkLifoAllocator.h"
 #include <intrin.h>
+#include "round_down.h"
 
 // ---- external symbols (undecorated retail names) ---------------------------------------
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM lazy init
@@ -158,8 +159,7 @@ static inline void* FormCast(void* p, void* toDesc) { return rt_dyncast(p, 0, de
 namespace h11 { namespace {
 // floor(v) as an int, via the truncate-then-correct form the original uses
 static inline int FloorI(float v) {
-    float f = (float)(int)v;
-    if (!(v - f >= 0.0f)) f = f - 1.0f;
+    float f = RoundDown(v);
     return (int)f;
 }
 } }

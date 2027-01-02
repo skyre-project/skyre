@@ -2,6 +2,7 @@
 // Layout: types/BSTerrainEffect.h
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiTimeController.h"
 #include "types/Actor.h"
@@ -27,15 +28,6 @@
 #include <cstddef>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404b7590_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b7590_inner {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404b7590_inner) == 0xC, "Struct_1404b7590_inner layout");
-}
 
 namespace {
 // Struct_1404b7170_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -467,13 +459,13 @@ char BSTerrainEffect::SetFollowNode(volatile long* newRef /* src: GUESS (medium)
             if (*slotRef) {
                 if (Actor_GetCurrentProcessType((char*)target) == 0) {
                     Struct_1404b7590_resolved* resolved = (Struct_1404b7590_resolved*)Actor_QMovementControllerNPC((char*)target);  // src: GUESS (medium)
-                    Struct_1404b7590_inner* inner = (Struct_1404b7590_inner*)resolved->movementController;  // src: GUESS (medium)
+                    CountedObject* inner = (CountedObject*)resolved->movementController;  // src: GUESS (medium)
                     volatile long* innerCount = (volatile long*)&inner->refCount;  // src: GUESS (medium)
                     char* innerObj = (char*)inner;  // src: GUESS (medium)
                     if (inner) {
                         _InterlockedIncrement(innerCount);
                         candidate = tempRef;
-                        inner = (Struct_1404b7590_inner*)innerObj;
+                        inner = (CountedObject*)innerObj;
                     }
                     volatile long* countPtr = innerCount;  // src: GUESS (low)
                     if (inner) {
@@ -563,7 +555,7 @@ unsigned int BSTerrainEffect::Update_1404b7820(float deltaTime /* src: GUESS (me
 }
 
 // sub_1404b8680  name: BSTerrainEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1404b7c40 and 1404b86c0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-// sub_1404b8680: call sub_1404b6fd0(this); if (flag & 1) sub_1415a743c(this, 0xb8); return this
+// sub_1404b8680: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTerrainEffect* BSTerrainEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404b8680);
     this->ReleaseResources();

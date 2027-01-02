@@ -9,8 +9,8 @@
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" bool sub_14035dfb0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unusedArg /* src: GUESS (low) */, int* auiOffset /* name src: FO4_PDB */) {
-    ScriptParseSlots varargSlot;  // src: GUESS (low) zeroed extra vararg passed to ParseParameters
-    varargSlot.slot[0] = 0;
-    return Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, varargSlot.slot) != 0;
+extern "C" bool sub_14035dfb0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* parseFlags /* src: GUESS (low) */, TESObjectREFR* parseState /* src: GUESS (low) */, Script* scriptRef /* src: GUESS (low) */, ScriptLocals* context /* src: GUESS (low) */, double* unusedArg /* src: GUESS (high) */, int* offset /* src: GUESS (medium) */) {
+    unsigned long long zeroedArg[1];  // variadic slot passed to ParseParameters, always 0 here  // src: GUESS (medium)
+    zeroedArg[0] = 0;
+    return Script_ParseParameters(self, (char*)data, offset, parseFlags, parseState, scriptRef, context, zeroedArg) != 0;
 }

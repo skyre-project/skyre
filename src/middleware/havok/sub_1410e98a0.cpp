@@ -20,15 +20,6 @@ static_assert(sizeof(Struct_1410e98a0_data_el) == 0x60, "Struct_1410e98a0_data_e
 }
 
 namespace {
-// Struct_1410e98a0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410e98a0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410e98a0_DAT_1420bce08) == 0x28, "Struct_1410e98a0_DAT_1420bce08 layout");
-}
-
-namespace {
 struct ArrData {
     Struct_1410e98a0_data_el* data;
     int size;
@@ -221,7 +212,7 @@ cleanup:
     int cap3 = rightMesh.b.capAndFlags;
     rightMesh.b.size = 0;
     if (cap3 >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410e98a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, rightMesh.b.data, (cap3 & 0x3FFFFFFF) << 4);
     }
     int cap2 = rightMesh.a.capAndFlags;
@@ -229,7 +220,7 @@ cleanup:
     rightMesh.b.capAndFlags = 0x80000000;
     rightMesh.a.size = 0;
     if (cap2 >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410e98a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, rightMesh.a.data, (cap2 & 0x3FFFFFFF) << 4);
     }
     int cap1 = leftMesh.b.capAndFlags;
@@ -237,7 +228,7 @@ cleanup:
     rightMesh.a.capAndFlags = 0x80000000;
     leftMesh.b.size = 0;
     if (cap1 >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410e98a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, leftMesh.b.data, (cap1 & 0x3FFFFFFF) << 4);
     }
     int cap0 = leftMesh.a.capAndFlags;
@@ -245,7 +236,7 @@ cleanup:
     leftMesh.b.capAndFlags = 0x80000000;
     leftMesh.a.size = 0;
     if (cap0 >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410e98a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, leftMesh.a.data, (cap0 & 0x3FFFFFFF) << 4);
     }
 }

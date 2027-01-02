@@ -7,14 +7,6 @@
 #include "ni_math.h"
 #include "types/NiAVObject.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1404b6b40_self_unk28: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1404b6b40_self::unk28; class not known)
-struct Struct_1404b6b40_self_unk28 {
-    unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404b6b40_self_unk28) == 0xA8, "Struct_1404b6b40_self_unk28 layout");
-}
 extern "C" TES* DAT_1432303b8;
 struct TES;
 extern "C" const clib::NiPoint3 DAT_1420ced68;
@@ -58,7 +50,7 @@ char BSTerrainEffect__BoneAdjustment::SampleHeight(float offset /* src: GUESS (l
     SKD_FN(1404b6b40);
     float landHeight;  // src: GUESS (medium)  // land height output of TES::GetLandHeight
     // TES::GetLandHeight writes the land height to landHeight and returns a success flag
-    char found = g_tes->GetLandHeight((float*)&((Struct_1404b6b40_self_unk28*)this->bone)->unkA0, (unsigned*)&landHeight);  // src: GUESS (low)
+    char found = g_tes->GetLandHeight((float*)&((NiAVObject*)this->bone)->world.translate, (unsigned*)&landHeight);  // src: GUESS (low)
     this->height = landHeight - offset;
     return found;  // src: GUESS (low)
 }

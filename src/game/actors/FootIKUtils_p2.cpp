@@ -2,6 +2,7 @@
 // Layout: types/FootIKUtils.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with FootIKUtils.cpp.
 #include "types/FootIKUtils.h"
+#include "types/bhkCharacterController.h"
 #include "ref_handle.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
@@ -19,14 +20,6 @@
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-namespace {
-// Struct_1407dd840_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407dd840_candidate {
-    unsigned char _pad_0[0x218];
-    unsigned int flags;  // 218  src: GUESS (low) (field of bhkCharacterController)
-    unsigned char _pad_21C[0x4];
-};
-}
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -89,7 +82,7 @@ void FootIKUtils::SetPositionUsingCastResults(const float* pos) {
     posCopy[0] = pos[0];
     posCopy[1] = pos[1];
     posCopy[2] = pos[2];
-    Struct_1407dd840_candidate* candidate = (Struct_1407dd840_candidate*)((char* (*)(char*))Actor_GetCharController)((char*)selfBytes);  // src: GUESS (low)
+    bhkCharacterController* candidate = (bhkCharacterController*)((char* (*)(char*))Actor_GetCharController)((char*)selfBytes);  // src: GUESS (low)
     // Bit 17 of the candidate's flags at +0x218 gates the z-override path.
     if (!candidate || ((candidate->flags >> 17) & 1) == 0) {
         unsigned char useObjZ = 0;  // src: GUESS (medium)

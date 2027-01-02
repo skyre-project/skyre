@@ -1,5 +1,6 @@
 // hkgpMesh: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkgpMesh.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkgpMesh.h"
@@ -39,14 +40,6 @@ struct Node {
 }
 namespace {
 struct Struct_141146130_p;
-}
-namespace {
-// Struct_141146130_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141146130_a1 {
-    unsigned char _pad_0[0x18];
-    Struct_141146130_p* vertexHead;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141146130_a1) == 0x20, "Struct_141146130_a1 layout");
 }
 namespace {
 // Struct_141146130_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -136,7 +129,6 @@ int hkgpMesh::countParts() {
 // Sets field +0x54 on every node in the singly-linked list rooted at +0x18.
 void hkgpMesh::setVerticesTag_46130(uint32_t mark /* src: GUESS (low) */) {
     SKD_FN(141146130);
-    Struct_141146130_a1* self = (Struct_141146130_a1*)this;
-    for (Struct_141146130_p* p = self->vertexHead; p; p = p->next)
+    for (Struct_141146130_p* p = (Struct_141146130_p*)this->vertexHead; p; p = p->next)
         p->mark = mark;
 }

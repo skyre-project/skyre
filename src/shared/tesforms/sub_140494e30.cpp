@@ -7,15 +7,6 @@
 struct BGSAIWorldLocationRefRadius;
 
 namespace {
-// Struct_140494e30_handle_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140494e30_handle_2 {
-    unsigned char _pad_0[0x20];
-    bool unk20;  // 20
-};
-static_assert(sizeof(Struct_140494e30_handle_2) == 0x21, "Struct_140494e30_handle_2 layout");
-}
-
-namespace {
 // Struct_140494e30_handle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140494e30_handle {
     unsigned char _pad_0[0x8];
@@ -46,6 +37,6 @@ extern "C" long long sub_140494e30(BGSProcedureWanderExecState* handle /* src: G
     }
     *(int*)&handle->delayTimer = 0;
     handle->minDist = scale;
-    (((Struct_140494e30_handle_2*)handle)->unk20) = flag;
+    (handle->preferredTrisOnly) = flag;
     return ret;  // src: GUESS (low)
 }

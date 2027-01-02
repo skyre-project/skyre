@@ -1,6 +1,9 @@
 // name: Main::QueueListAccumulationJobs  // src: COMMUNITY (CrashLogger; the code agrees: prepares shadow lights and queues first/list accumulation jobs)
 // sub_141537fd0: initializes shadow/culling render jobs across contexts and dispatches them via task queue
 #include "types/NiCamera.h"
+#include "types/BSPortalGraph.h"
+#include "types/BSPortalGraphEntry.h"
+#include "types/BSCullingProcess.h"
 #include "types/BSShadowDirectionalLight.h"
 #include "types/BSShadowLight.h"
 #include "types/ShadowSceneNode.h"
@@ -10,14 +13,6 @@
 #include "types/Struct_140ebb1b0.h"
 #include "types/Struct_14152bad0.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141537fd0_g_pBSCullingProcess: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141537fd0_g_pBSCullingProcess {
-    unsigned char _pad_0[0x30190];
-    char* portalGraphEntry;  // 30190  src: GUESS (low) (field of BSCullingProcess)
-};
-}
 
 namespace {
 // Struct_141537fd0_jobElem: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -46,55 +41,11 @@ struct Struct_g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_el 
 };
 }
 
-namespace {
-// Struct_141537fd0_ctxData2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141537fd0_ctxData2 {
-    unsigned char _pad_0[0x68];
-    unsigned char compoundFrustum[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141537fd0_ctxData2) == 0x70, "Struct_141537fd0_ctxData2 layout");
-}
-
-namespace {
-// Struct_141537fd0_ctxSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141537fd0_ctxSub {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141537fd0_ctxSub) == 0x60, "Struct_141537fd0_ctxSub layout");
-}
-
-namespace {
-// Struct_141537fd0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141537fd0_ctx {
-    unsigned char _pad_0[0x301A0];
-    char* compoundFrustum;  // 301A0  src: GUESS (low) (field of BSCullingProcess)
-};
-static_assert(sizeof(Struct_141537fd0_ctx) == 0x301A8, "Struct_141537fd0_ctx layout");
-}
-
-namespace {
-// Struct_141537fd0_firstCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141537fd0_firstCtx {
-    unsigned char _pad_0[0x30190];
-    char* portalGraphEntry;  // 30190  src: GUESS (low) (field of BSCullingProcess)
-};
-static_assert(sizeof(Struct_141537fd0_firstCtx) == 0x30198, "Struct_141537fd0_firstCtx layout");
-}
 // Opaque_140ebb1b0_c: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebb1b0_c;
 
 // Opaque_141537fd0_dispatchFn: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141537fd0_dispatchFn;
-
-namespace {
-// Struct_141537fd0_ctxData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141537fd0_ctxData {
-    unsigned char _pad_0[0x10];
-    void* ctxSub;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141537fd0_ctxData) == 0x18, "Struct_141537fd0_ctxData layout");
-}
 
 namespace {
 struct ScrapArray {
@@ -307,10 +258,10 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
         shadowLight->maskIndex = maskIdx;
         g_ShadowSceneNode_UpdateShadowCullingJobs_int_2 |= (1u << (g_ShadowSceneNode_UpdateShadowCullingJobs_data & 0x1F));
 
-        Struct_141537fd0_firstCtx* firstCtx = (Struct_141537fd0_firstCtx*)g_pBSCullingProcess[0];  // src: GUESS (medium)
-        Struct_141537fd0_ctxData* ctxData = (Struct_141537fd0_ctxData*)firstCtx->portalGraphEntry;  // src: GUESS (low)
-        Struct_141537fd0_ctxSub* ctxSub = (Struct_141537fd0_ctxSub*)ctxData->ctxSub;  // src: GUESS (low)
-        BSShadowDirectionalLight_UpdateFullFrustumCulling(shadowLight, &g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator, &ctxSub->unk58);
+        BSCullingProcess* firstCtx = (BSCullingProcess*)g_pBSCullingProcess[0];  // src: GUESS (medium)
+        BSPortalGraphEntry* ctxData = firstCtx->portalGraphEntry;  // src: GUESS (low)
+        BSPortalGraph* ctxSub = ctxData->portalGraph;  // src: GUESS (low)
+        BSShadowDirectionalLight_UpdateFullFrustumCulling(shadowLight, &g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator, &ctxSub->alwaysRenderChildren);
     } else {
         BSShadowDirectionalLight* shadowDirLight = sceneNode->sunShadowDirLight;  // src: GUESS (medium)
         if (shadowDirLight) {
@@ -321,7 +272,7 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
     BSThreadStagesManager_SetThreadStage(5u);
     g_pMainShadowSceneNode->PreOnVisible((NiCullingProcess*)g_pBSCullingProcess[0]);
 
-    Struct_141537fd0_ctxData2* ctxData2 = (Struct_141537fd0_ctxData2*)((Struct_141537fd0_g_pBSCullingProcess*)g_pBSCullingProcess[0])->portalGraphEntry;  // src: GUESS (low)
+    BSPortalGraphEntry* ctxData2 = ((BSCullingProcess*)g_pBSCullingProcess[0])->portalGraphEntry;  // src: GUESS (low)
     char* ctxBlock = (char*)&ctxData2->compoundFrustum;  // src: GUESS (low)
     if (ctxBlock != 0) {
         BSCompoundFrustum_PrethreadOpList(ctxBlock);
@@ -336,8 +287,8 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
         do {
             uint64_t offset = (uint64_t)idx * 0xC8;
             BSCompoundFrustum_CopyMembers(ctxBlock, jobs1.alloc.data + offset);  // src: GUESS (low)
-            Struct_141537fd0_ctx* ctx = (Struct_141537fd0_ctx*)g_pBSCullingProcess[idx];
-            ctx->compoundFrustum = jobs1.alloc.data + offset;
+            BSCullingProcess* ctx = (BSCullingProcess*)g_pBSCullingProcess[idx];
+            ctx->compoundFrustum = (BSCompoundFrustum *)(jobs1.alloc.data + offset);
             ++idx;
             jobCount = g_BSCullingProcess_GatherRenderableRoots_index;
         } while (idx < jobCount);

@@ -1,5 +1,6 @@
 // name: hkgpMesh::removeTrianglesInside  // src: GUESS (confidence: medium) (goes over the triangles of a group and removes those whose centre a tester accepts, or does not when inverted)
 // sub_14114cc00: iterates mesh triangle list, transforms centroids, tests containment and removes matching nodes
+#include "havok_null_edge.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -28,14 +29,9 @@ static_assert(sizeof(Struct_14114cc00_self) == 0x110, "Struct_14114cc00_self lay
 extern "C" void hkVector4_setTransformedPos_a71c0(__m128* out, const __m128* mat, const __m128* in);  // 140aa71c0
 extern "C" void hkgpMesh_locate(void* mesh, const __m128* pos, void* ctx, bool flag);  // 141142d30
 extern "C" void hkgpMesh_removeTriangle(void* self, void* node);  // 141147d10
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 extern "C" __m128 DAT_1419eb2f0;
 extern "C" __m128i DAT_1419ba670;
-extern "C" __m128 DAT_14333ae30;
-extern "C" int DAT_14333ae40;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct Node {
@@ -78,15 +74,7 @@ extern "C" void sub_14114cc00(Struct_14114cc00_self* self, int group, const __m1
                 ctx.hit = false;
                 ctx.val78 = 0;
 
-                if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {
-                    crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
-                    if (hkgpMeshBase_Edge_null_guard == -1) {
-                        *(uint64_t*)&hkgpMeshBase_Edge_null_e = 0;
-                        *((uint32_t*)&hkgpMeshBase_Edge_null_e + 2) = 0;
-                        crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
-                    }
-                }
-                ctx.bound = hkgpMeshBase_Edge_null_e;
+                ctx.bound = havok::NoMeshEdgeAs<__m128>();
 
                 hkgpMesh_locate(tester, &center, &ctx, true);
                 if (ctx.hit == invert) {

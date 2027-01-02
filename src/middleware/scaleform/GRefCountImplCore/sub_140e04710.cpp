@@ -10,17 +10,6 @@
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
-// Struct_140e04710_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e04710_v7 {
-    unsigned char _pad_0[0x10];
-    unsigned char Format[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GImage)
-    unsigned int Width;                 // 14  src: GUESS (low) (field of GImage)
-    unsigned int Height;                 // 18  src: GUESS (low) (field of GImage)
-};
-static_assert(sizeof(Struct_140e04710_v7) == 0x1C, "Struct_140e04710_v7 layout");
-}
-
-namespace {
 // Struct_140e04710_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e04710_a1 {
     unsigned char _pad_0[0x10];
@@ -50,14 +39,14 @@ static __forceinline unsigned SwapRB(unsigned c) {
 extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (medium) */, GFxGradientParams* gradientParams /* src: GUESS (low) */, GMemoryHeap* allocHeap /* src: GUESS (low) */) {
     unsigned ramp[256];
     unsigned pixelIndex = 0;
-    Struct_140e04710_v7* imageOut = 0;
+    GImage* imageOut = 0;
     float gamma = 1.0f;
     if (gradientSrc->LinearRGB)
         gamma = 2.17f;
     GFx_MakeGradientRamp(ramp, (long long)gradientSrc->pRecords, gradientSrc->RecordCount, gamma);
     switch (gradientSrc->Type) {
     case 0x10: {
-        imageOut = (Struct_140e04710_v7*)GImage_CreateImage(1, 0x100, 1, (long long)allocHeap);
+        imageOut = (GImage*)GImage_CreateImage(1, 0x100, 1, (long long)allocHeap);
         if (imageOut && imageOut->Width) {
             do {
                 unsigned idx = 0xFF;
@@ -71,7 +60,7 @@ extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (med
     case 0x12: {
         unsigned n = sub_140e041b0((char*)gradientSrc, (long long)gradientParams);
         unsigned borderStep = 1;
-        imageOut = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)allocHeap);
+        imageOut = (GImage*)GImage_CreateImage(1, n, n, (long long)allocHeap);
         if (imageOut) {
             unsigned lim = n - 1;
             int y = 1;
@@ -106,7 +95,7 @@ extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (med
     case 0x13: {
         unsigned n = sub_140e041b0((char*)gradientSrc, (long long)gradientParams);
         unsigned borderStepFocal = 1;
-        imageOut = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)allocHeap);
+        imageOut = (GImage*)GImage_CreateImage(1, n, n, (long long)allocHeap);
         if (imageOut) {
             unsigned lim = n - 1;
             float c = (float)imageOut->Height * 0.5f;
@@ -156,5 +145,5 @@ extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (med
         break;
     }
     }
-    return (GImage*)imageOut;
+    return imageOut;
 }

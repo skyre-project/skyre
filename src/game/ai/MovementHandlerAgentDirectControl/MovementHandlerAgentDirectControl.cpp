@@ -75,19 +75,6 @@ struct InitFooter {
     ~InitFooter() { crt_Init_thread_footer(g); }
 };
 }
-namespace {
-// Struct_1407a2f40_self: a record only this function uses, as far as it is known; src: SHAPE (used as MovementHandlerAgentDirectControl by the code it comes from or goes to, field names from there)
-struct Struct_1407a2f40_self {
-    unsigned char _pad_0[0x2C];
-    float stateMovementSpeedMult;  // 2C
-    unsigned char _pad_30[0x10];
-    int unk40;  // 40
-    unsigned char _pad_44[0xC];
-    unsigned char lock[0x14];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementHandlerAgentDirectControl)
-    float targetMovementSpeedMult;                        // 64
-};
-static_assert(sizeof(Struct_1407a2f40_self) == 0x68, "Struct_1407a2f40_self layout");
-}
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
 extern "C" float crt_fmodf(float numerator, float denominator);
@@ -127,14 +114,6 @@ __forceinline float WrapAngleDelta(float d) {
 }
 
 }
-namespace {
-// Struct_1407a3260_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a3260_self {
-    unsigned char _pad_0[0x50];
-    unsigned char lock[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementHandlerAgentDirectControl)
-};
-static_assert(sizeof(Struct_1407a3260_self) == 0x58, "Struct_1407a3260_self layout");
-}
 extern "C" float DAT_141b5bdd0;
 namespace {
 struct UnlockGuard {
@@ -159,7 +138,6 @@ struct ReadWriteLockGuard {
 }
 
 // sub_1407a2900  name: MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl  // src: FO4_PDB (order: between 1407a28d0 and 1407a2a50; bytes alike, no other candidate close, callees or strings agree; FO4 size 240, here 252)
-// MovementHandlerAgentDirectControl-style ctor: base init, vtables, float/zero fields, sub-object ctor at +0x50.
 MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_1407a2900() {
     SKD_FN(1407a2900);
     this->Construct();
@@ -176,7 +154,7 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
     *(unsigned long long*)&this->stateMovementDirectionEulerTimeLeft = 0;  // 8-byte store spans stateMovementDirectionEulerTimeLeft and padding
     this->stateMovementRotationSpeedMultTimeLeft = 0;
     this->registerInterface = nullptr;  // 8-byte store, keeps the original width
-    BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);  // sub-object at +0x50
+    BSReadWriteLock_ctor((unsigned int*)&this->lock);  // sub-object at +0x50
     this->targetMovementDirectionEuler.x = NiPoint3_ZERO;
     this->targetMovementDirectionEuler.y = g_HighProcessData_ctor_float;
     this->targetMovementDirectionEuler.z = g_HighProcessData_ctor_float_2;
@@ -217,7 +195,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
     SKD_FN(1407a2bc0);
     const WholeObject<MovementHandlerAgentDirectControl, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     // BSReadWriteLock::LockForRead on self+0x38, released by Unlock at scope exit
-    BSReadWriteLock_LockForRead((unsigned int*)self->lock);
+    BSReadWriteLock_LockForRead((unsigned int*)&self->lock);
     Unlock g{&self->lock};
     float dir[3];  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x38..0x64 {outRecord +0x0, v17 +0x28} as ONE object (were separate locals)
@@ -273,7 +251,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
 }
 
 // sub_1407a3750  name: MovementHandlerAgentDirectControl::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentDirectControl@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentDirectControl)
-// sub_1407a3750: MovementHandlerAgentDirectControl dtor (vtables, clear +0x48, base dtor, optional delete size 0x78)
+// sub_1407a3750: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407a3750);
     // Only clear +0x48 when it was non-null; the store of 0 is skipped otherwise.
@@ -306,11 +284,11 @@ void* MovementHandlerAgentDirectControl::GetAgentType_1407a2b00() {
 // Sets float fields at +0x2c/+0x64, clears int at +0x40, and calls lock helpers on this+0x50.
 void MovementHandlerAgentDirectControl::SetMovementSpeed(float speed /* src: GUESS (high) */) {
     SKD_FN(1407a2f40);
-    Struct_1407a2f40_self* self = (Struct_1407a2f40_self*)this;
+    MovementHandlerAgentDirectControl* self = this;
     clib::BSReadWriteLock* p = (clib::BSReadWriteLock*)&self->lock;
     BSReadWriteLock_LockForWrite(p);
     self->stateMovementSpeedMult = speed;
-    self->targetMovementSpeedMult = speed;
+    (*(float*)&self->targetMovementSpeedMult) = speed;
     self->unk40 = 0;
     if (p)
         BSReadWriteLock_UnlockForWrite(p);
@@ -322,7 +300,7 @@ void MovementHandlerAgentDirectControl::SetMovementSpeed(float speed /* src: GUE
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 void MovementHandlerAgentDirectControl::RampToMovementDirection(void* a2__p, float rampTime /* src: GUESS (medium) */) {
     SKD_FN(1407a3020);
-    MovementHandlerAgentDirectControl* handler = (MovementHandlerAgentDirectControl*)this;
+    MovementHandlerAgentDirectControl* handler = this;
     const Vec3* direction = (const Vec3*)a2__p;
     SpinLockGuard guard((char*)&handler->lock);
     if (!(rampTime >= 0.0099999998f)) {
@@ -347,7 +325,7 @@ void MovementHandlerAgentDirectControl::RampToMovementSpeed(float value /* src: 
     SKD_FN(1407a3260);
     float* self /* src: GUESS (medium) */ = (float*)this;
     // Lock sits at +0x50 and guards the field writes below.
-    char* lock = (char*)((Struct_1407a3260_self*)self)->lock;  // src: GUESS (medium)
+    char* lock = (char*)&((MovementHandlerAgentDirectControl*)self)->lock;  // src: GUESS (medium)
     UnlockGuard guard{lock};  // src: GUESS (high)
     BSReadWriteLock_LockForWrite(lock);
     if (rate >= kFloat_0p01_copy3) {
@@ -368,7 +346,7 @@ void MovementHandlerAgentDirectControl::RampToMovementSpeed(float value /* src: 
 // Set target 3D vector with lock guard
 void MovementHandlerAgentDirectControl::RampToRotationSpeed(const uint32_t* multiplier /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     SKD_FN(1407a3300);
-    MovementHandlerAgentDirectControl* object /* src: GUESS (low) */ = (MovementHandlerAgentDirectControl*)this;
+    MovementHandlerAgentDirectControl* object /* src: GUESS (low) */ = this;
     ReadWriteLockGuard outerGuard(((char*)&object->lock));
     if (value < 0.01f) {
         ReadWriteLockGuard innerGuard(((char*)&object->lock));
@@ -391,7 +369,7 @@ void MovementHandlerAgentDirectControl::RampToRotationSpeed(const uint32_t* mult
 // Calls lock-acquire on obj+0x50, reads float at obj+0x2c, calls lock-release, returns the float.
 float MovementHandlerAgentDirectControl::GetMovementSpeed() {
     SKD_FN(1407a2e10);
-    void* lock = &this->lock[0];  // src: GUESS (medium) lock sits in the 0x50 padding
+    void* lock = &this->lock;  // src: GUESS (medium) lock sits in the 0x50 padding
     ((void (*)(void* lock))BSReadWriteLock_LockForRead)(lock);
     float value = this->stateMovementSpeedMult;  // src: GUESS (medium) stateMovementSpeedMult is uint32 in header; read as float here
     if (lock)

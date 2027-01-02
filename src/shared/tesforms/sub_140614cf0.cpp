@@ -2,26 +2,10 @@
 // sub_140614cf0 -- if not sub_1401c3680(DAT_14219ded8): h=hash(key) via sub_140ce2570; probe bucket ((cnt-1)&h)*16+base for key and return its value; else take id=this[0x60]++ and insert into both maps (sub_140293160). Returns id, or key when the guard fires.
 #include "types/FormIdNumericIndex.h"
 #include <intrin.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140614cf0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140614cf0_node {
-    unsigned char _pad_0[0x8];
-    void* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140614cf0_node) == 0x10, "Struct_140614cf0_node layout");
-}
 
-namespace {
-// Struct_140614cf0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140614cf0_self_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char formIDToIndex[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char indexToFormID[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140614cf0_self_2) == 0x40, "Struct_140614cf0_self_2 layout");
-}
 struct TESDataHandler;
 
 namespace {
@@ -41,32 +25,17 @@ static_assert(sizeof(Struct_140614cf0_self) == 0x68, "Struct_140614cf0_self layo
 }
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" bool TESDataHandler_IsFormIDCreated(void*, int);  // 1401c3680
-extern "C" void BSCRC32_CRC_4Bytes(unsigned int* out, int key);  // 140ce2570
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void*, void*, void*, void*);  // 140293160
 
 extern "C" int sub_140614cf0(FormIdNumericIndex* self, int key /* src: GUESS (high) lookup key */) {
-    int key_l = key;  // src: GUESS (low) local copy of key kept for the map insert
-    int id_l = key;  // src: GUESS (medium) id slot, becomes the new id on insert
-    unsigned int hash[2] = {0, 0};  // src: GUESS (medium) hash output from sub_140ce2570
-    if (!TESDataHandler_IsFormIDCreated(g_pTESDataHandler, key)) {
-        BSCRC32_CRC_4Bytes(hash, key);
-        char* buckets = (char*)self->formIDToIndexEntries;  // src: GUESS (medium) bucket array base
-        if (buckets != 0) {
-            // probe start: (bucket count - 1) & hash, buckets are 16 bytes each
-            Struct_140614cf0_node* node = &((Struct_140614cf0_node*)buckets)[(unsigned long long)(((unsigned int)self->formIDToIndexCapacity - 1u) & hash[0])];  // src: GUESS (medium) probe start in bucket
-            if (node->next != 0) {
-                do {
-                    if (*(int*)node == key) return ((int*)node)[1];
-                    node = (Struct_140614cf0_node*)*(int**)&node->next;
-                } while ((void*)node != self->formIDToIndexSentinel);
-            }
-        }
-        // not found: allocate the next id and insert both directions
-        id_l = self->nextIndex;
-        self->nextIndex = id_l + 1;
-        BSTScatterTable_int_int_InsertOrAssign(((Struct_140614cf0_self_2*)self)->formIDToIndex, &key_l, &id_l, hash);
-        BSTScatterTable_int_int_InsertOrAssign(((Struct_140614cf0_self_2*)self)->indexToFormID, &id_l, &key_l, hash);
-        return id_l;
-    }
-    return key;
+    if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, key))
+        return key;
+    int index;  // src: GUESS (medium)
+    if (hash_map::TableOf<int, int>(self->formIDToIndex).Find(key, index))
+        return index;
+    index = self->nextIndex++;
+    unsigned inserted[2];
+    BSTScatterTable_int_int_InsertOrAssign(&self->formIDToIndex.pad08, &key, &index, inserted);
+    BSTScatterTable_int_int_InsertOrAssign(&self->indexToFormID.pad08, &index, &key, inserted);
+    return index;
 }

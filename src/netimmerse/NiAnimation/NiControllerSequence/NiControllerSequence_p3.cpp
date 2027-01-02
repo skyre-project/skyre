@@ -699,29 +699,6 @@ struct Struct_140f58370_entry {
 };
 static_assert(sizeof(Struct_140f58370_entry) == 0x20, "Struct_140f58370_entry layout");
 }
-namespace {
-// Struct_140f58370_seq: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f58370_seq {
-    unsigned char _pad_0[0x18];
-    unsigned int entryCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    void* entries;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    float frameOffset;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x1C];
-    unsigned int unk50;  // 50
-    unsigned char _pad_54[0x4];
-    unsigned int unk58;  // 58
-    unsigned char _pad_5C[0xC];
-    unsigned int state;                 // 68  src: GUESS (medium)
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    float endTime;                        // 74  src: GUESS (low)
-    unsigned char _pad_78[0x8];
-    void* unk80;  // 80
-};
-static_assert(sizeof(Struct_140f58370_seq) == 0x88, "Struct_140f58370_seq layout");
-}
 extern "C" bool NiControllerSequence_VerifyDependencies(NiControllerSequence* self, NiControllerSequence* otherSequence);
 extern "C" char DAT_14331ddb8[];
 namespace {
@@ -2247,18 +2224,18 @@ char NiControllerSequence::AddNameControllerPair(void* pcObjectName /* name src:
 // Gate-then-update routine: runs a vfunc pre-call, gates via sub_140f57d50, updates per-entry state, sets float fields, and returns success.
 char NiControllerSequence::StartMorph(void* seq__p, float endTime /* src: GUESS (low) */, unsigned char defaultMode /* src: GUESS (low) */, float easeIn /* src: GUESS (low) */, float frameOffset /* src: GUESS (low) */) {
     SKD_FN(140f58370);
-    Struct_140f58370_seq* seq /* src: GUESS (low) */ = (Struct_140f58370_seq*)seq__p;
+    NiControllerSequence* seq /* src: GUESS (low) */ = (NiControllerSequence*)seq__p;
     // Deactivate(float easeOut, bool transition): retail xmm1 = 0.0, r8b = 1 (was a2 in rdx and 0.0 in xmm3; 2026-11-12)
     this->Deactivate(0.0f, true);
-    char activated = this->Activate(defaultMode, 0, easeIn, endTime, (NiControllerSequence*)seq, 1);  // src: GUESS (medium)
+    char activated = this->Activate(defaultMode, 0, easeIn, endTime, seq, 1);  // src: GUESS (medium)
     if (!activated || seq->state)
         return 0;
-    seq->frameOffset = frameOffset;
-    seq->unk80 = 0;
+    seq->seqWeight = frameOffset;
+    seq->partnerSequence = 0;
     unsigned entryIndex = 0;  // src: GUESS (high)
 
-    for (; entryIndex < seq->entryCount; ++entryIndex) {
-        Struct_140f58370_entry* entry = (Struct_140f58370_entry*)((char*)seq->entries + ((unsigned long long)entryIndex << 5));  // src: GUESS (medium)
+    for (; entryIndex < seq->arraySize; ++entryIndex) {
+        Struct_140f58370_entry* entry = (Struct_140f58370_entry*)((char*)seq->interpArray.unk00 + ((unsigned long long)entryIndex << 5));  // src: GUESS (medium)
         if (entry->interpolator) {
             char* obj = (char*)entry->blendInterpolator;  // src: GUESS (medium)
             if (obj) {
@@ -2267,20 +2244,20 @@ char NiControllerSequence::StartMorph(void* seq__p, float endTime /* src: GUESS 
                 if (entryMode != 0xFF)
                     mode = entryMode;
                 entry->blendIndex = (*(char (**)(char*, void*, float, unsigned int, float))(*(char**)obj + 0x1c8))(  // slot 3 = a2+0x30 in xmm2 (was an uninitialised pointer)
-                    obj, entry->interpolator, seq->frameOffset, mode, 1.0f);
+                    obj, entry->interpolator, seq->seqWeight, mode, 1.0f);
             }
         }
     }
     if (endTime > 0.0f) {
-        ((NiControllerSequence*)seq)->SetState(5);
+        seq->SetState(5);
         seq->endTime = endTime;
-        seq->unk70 = 0xFF7FFFFF;
+        seq->startTime = -340282346638528859811704183484516925440.0f;
     } else {
-        ((NiControllerSequence*)seq)->SetState(1);
+        seq->SetState(1);
     }
-    seq->unk6C = 0xFF7FFFFF;
-    seq->unk50 = 0xFF7FFFFF;
-    seq->unk58 = 0;
+    seq->offset = -340282346638528859811704183484516925440.0f;
+    seq->lastTime = -340282346638528859811704183484516925440.0f;
+    seq->lastScaledTime = 0.0f;
     this->SetState(6);
     return 1;
 }

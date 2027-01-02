@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSScript__IObjectProcessor.h"
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript__Logger;
 struct BSScript__LinkerProcessor;
 
@@ -37,20 +38,14 @@ struct BSScript__LinkerProcessor : public BSScript__IObjectProcessor {
 
     // flat union member was: const BSScript__LinkerProcessor_vtbl* vtbl;   // classhdr: vtable access
 
-    void* vm;                                 // 08  IVirtualMachine*
+    BSScript__IVirtualMachine* vm;            // 08  IVirtualMachine*  // type src: FO4_PDB
     SkyrimScript__Logger* errorHandler;       // 10  ErrorLogger*  (retail code: SkyrimScript::Logger)
     void* loader;                             // 18  ILoader*
     bool allowRelinking;                      // 20
     unsigned char _pad_21[0x7];
-    unsigned char loadedParents[0x18];                 // 28  BSScrapArray<BSFixedString>
-    uint32_t loadedParentsSize;               // 40  std::uint32_t  // src: FO4_PDB (confidence: high) LinkerProcessor::LoadedParentsA.iSize (element count of the loaded parents array in LinkParent and Process)
-    unsigned char _pad_44[0x4];
-    unsigned char objectsToTypecheck[0x18];            // 48  BSScrapArray<BSFixedString>
-    uint32_t objectsToTypechecksSize;         // 60  std::uint32_t  // src: FO4_PDB (confidence: high) LinkerProcessor::ObjectsToTypecheckA.iSize (loop bound of TypeCheckObjects in both games)
-    unsigned char _pad_64[0x4];
-    unsigned char processQueue[0x18];                  // 68  BSScrapArray<BSFixedString>
-    int32_t processQueuesSize;                // 80  std::int32_t  // src: FO4_PDB (confidence: high) LinkerProcessor::ProcessQueueA.iSize (element count of the third array, built and freed in the same order)
-    unsigned char _pad_84[0x4];
+    clib::BSScrapArray<void> loadedParents;    // 28  BSScrapArray<BSFixedString>  // src: COMMONLIB, count: FO4_PDB (confidence: high) LinkerProcessor
+    clib::BSScrapArray<void> objectsToTypecheck; // 48  BSScrapArray<BSFixedString>  // src: COMMONLIB, count: FO4_PDB (confidence: high) LinkerProcessor
+    clib::BSScrapArray<void> processQueue;     // 68  BSScrapArray<BSFixedString>  // src: COMMONLIB, count: FO4_PDB (confidence: high) LinkerProcessor
     void* classMap;                           // 88  BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo>>*
 
     // ---- class methods (classhdr.py) ----
@@ -77,9 +72,6 @@ static_assert(offsetof(BSScript__LinkerProcessor, errorHandler) == 0x10, "BSScri
 static_assert(offsetof(BSScript__LinkerProcessor, loader) == 0x18, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, allowRelinking) == 0x20, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, loadedParents) == 0x28, "BSScript__LinkerProcessor layout");
-static_assert(offsetof(BSScript__LinkerProcessor, loadedParentsSize) == 0x40, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, objectsToTypecheck) == 0x48, "BSScript__LinkerProcessor layout");
-static_assert(offsetof(BSScript__LinkerProcessor, objectsToTypechecksSize) == 0x60, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, processQueue) == 0x68, "BSScript__LinkerProcessor layout");
-static_assert(offsetof(BSScript__LinkerProcessor, processQueuesSize) == 0x80, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, classMap) == 0x88, "BSScript__LinkerProcessor layout");

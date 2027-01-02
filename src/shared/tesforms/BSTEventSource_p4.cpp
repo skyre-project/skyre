@@ -1,6 +1,7 @@
 // BSTEventSource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTEventSource.h
 #include "types/_A0x76ca921f__BountyToMiscStatHandler.h"
+#include "types/_nested.h"
 #include "types/BSTEventSource.h"
 #include <windows.h>
 #include <intrin.h>
@@ -46,14 +47,6 @@ __forceinline unsigned findIdx(void*** arrAddr /* src: GUESS (medium) */, unsign
     return idx;
 }
 }
-namespace {
-// Struct_14076d890_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14076d890_lockRec {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14076d890_lockRec) == 0x8, "Struct_14076d890_lockRec layout");
-}
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
@@ -76,7 +69,7 @@ __forceinline unsigned FindIdx(void** data, unsigned count, void* val) {
 void BSTEventSource::Notify_6d890(char* other /* src: GUESS (low) */) {
     SKD_FN(14076d890);
     // BSAutoLock guard; the lock word lives at this+0x48
-    Struct_14076d890_lockRec* guard = 0;  // src: GUESS (high)
+    clib::BSSpinLock* guard = 0;  // src: GUESS (high)
     char* callbackArg = other;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
     unsigned char prevBusy = *(unsigned char*)&this->notifying;  // src: GUESS (medium)
@@ -156,12 +149,12 @@ void BSTEventSource::Notify_6d890(char* other /* src: GUESS (low) */) {
     }
 
     // release the lock record if this thread owns it
-    Struct_14076d890_lockRec* lockRec = guard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockRec = guard;  // src: GUESS (medium)
     if (lockRec) {
         _mm_lfence();
-        if (lockRec->ownerThread == GetCurrentThreadId()) {
+        if (lockRec->owningThread == GetCurrentThreadId()) {
             if (lockRec->lockCount == 1) {
-                lockRec->ownerThread = 0;
+                lockRec->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
             } else {

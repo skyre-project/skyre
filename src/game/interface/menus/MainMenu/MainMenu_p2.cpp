@@ -12,6 +12,7 @@
 #include <string.h>
 #include "types/BSSystemEvent.h"
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "types/BSWin32SystemUtility.h"
 #include "types/IMenu.h"
@@ -91,11 +92,6 @@ struct FixedStr {
     __forceinline ~FixedStr() { BSFixedString_Release(&data); }
 };
 
-struct FactoryEntry {
-    unsigned long long key;
-    void* factory;
-    FactoryEntry* next;
-};
 }
 extern "C" long long GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
@@ -245,16 +241,6 @@ struct Args {  // FxResponseArgs<15>
 struct BSScaleformExternalTexture;
 struct IMenu;
 struct NiTexture;
-namespace {
-// Struct_14095e790_menu: the part of an object this function uses; src: SHAPE (a view, used as MainMenu by the code it comes from or goes to, field names from there)
-struct Struct_14095e790_menu {
-    unsigned char _pad_0[0x40];
-    char* __vftable_GFxFunctionHandler_;                        // 40
-    unsigned int refCount;                 // 48  src: GUESS (medium)
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_14095e790_menu) == 0x50, "Struct_14095e790_menu layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" char* DAT_143275ae0;
 extern "C" BSScaleformManager* DAT_14369b060;
@@ -333,7 +319,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
     char* msg = nullptr;  // src: GUESS (medium)
     if (img) {
         NiSourceTexture* texObj = (NiSourceTexture*)NiSourceTexture_Create_f3b40(&FixedStr(sGamerIconTextureName_General));  // src: GUESS (medium)
-        texObj->rendererTexture = BSGraphics_Renderer_CreateTextureFromBuffer(
+        texObj->rendererTexture = (BSGraphics__Texture*)BSGraphics_Renderer_CreateTextureFromBuffer(
             BSGraphics_gRenderer,
             img->width,
             img->height,
@@ -346,27 +332,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
 
     {
         FixedStr name("BSUIMessageData");  // src: GUESS (medium)
-        creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
-
-        unsigned int hash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)name.data);
-        if (((char*)messageData->creators.entries)) {
-            FactoryEntry* entry = (FactoryEntry*)(((char*)messageData->creators.entries) + 0x18ULL * (hash & (messageData->creators.capacity - 1)));  // src: GUESS (medium)
-            if (entry->next) {
-                u64 target = (unsigned long long)name.data;  // src: GUESS (medium)
-                FactoryEntry* sentinel = (FactoryEntry*)((void*)messageData->creators.sentinel);  // src: GUESS (medium)
-                while (entry->key != target) {
-                    entry = entry->next;
-                    if (entry == sentinel)
-                        goto done_lookup;
-                }
-                void* fac = entry->factory;  // src: GUESS (medium)
-                if (fac) {
-                    msg = (*(char* (**)(void*))(*(char**)fac + 8))(fac);
-                }
-            }
-        }
-    done_lookup:;
+        msg = creator_managers::Make<creator_managers::UIMessageData, char>(*(const hash_map::StringKey*)&name.data);
     }
 
     BSFixedString_assign_b11e0((char**)(msg + 0x18), &g_strIconLoadFinishedS);
@@ -504,12 +470,12 @@ MainMenu* MainMenu::Create() {
         menu->Construct();  // src: GUESS (low)
         *(char**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu) = BSTEventSink_BSSystemEvent_vftable;
         *(char**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu) = BSTEventSink_BSSaveDataEvent_vftable;
-        ((Struct_14095e790_menu*)menu)->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
-        ((Struct_14095e790_menu*)menu)->refCount = 1;
+        menu->__vftable_GFxFunctionHandler_ = (void *)GRefCountImplCore_vftable;
+        menu->refCount = 1;
         *(char**)menu = MainMenu_vftable;
         *(char**)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu) = MainMenu_vftable_BSTEventSink;
         *(char**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu) = MainMenu_vftable_BSTEventSink_2;
-        ((Struct_14095e790_menu*)menu)->__vftable_GFxFunctionHandler_ = MainMenu_vftable_GFxFunctionHandler;
+        menu->__vftable_GFxFunctionHandler_ = (void *)MainMenu_vftable_GFxFunctionHandler;
         sub_14116f410(&menu->gamerIconTexture);  // src: GUESS (low)
         menu->dlcLoadState = 0;
         *(unsigned short*)&menu->unk6C = 0;

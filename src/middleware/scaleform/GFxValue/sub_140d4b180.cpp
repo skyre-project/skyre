@@ -7,18 +7,10 @@
 // top-of-stack index, a2). Releases the character (sub_140cf3270) and the GC ref (dec + sub_140cf6c80 when the
 // count bits 0x3FFFFFF are nonzero), returns the call's bool.
 #include "types/GFxMovieRoot__InvokeAliasInfo.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASValue.h"
 #include "types/GASObject.h"
-
-namespace {
-// Struct_140d4b180_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d4b180_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4b180_obj) == 0x28, "Struct_140d4b180_obj layout");
-}
 
 namespace {
 // Struct_140d4b180_ch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,18 +23,6 @@ struct Struct_140d4b180_ch {
 static_assert(sizeof(Struct_140d4b180_ch) == 0xA0, "Struct_140d4b180_ch layout");
 }
 
-namespace {
-// Struct_140d4b180_env: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d4b180_env {
-    unsigned char _pad_0[0x10];
-    long long stackTop;                    // 10  src: GUESS (medium)
-    long long stackPageStart;                    // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x18];
-    int stackPageCount;  // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140d4b180_env) == 0x40, "Struct_140d4b180_env layout");
-}
 extern "C" char* GFxCharacterHandle_ResolveCharacter(void* handle, void* root);  // 140d37030
 extern "C" void GASValue_ctor_0baa0(void* dst, void* src);  // 140d0baa0
 extern "C" void GASValue_dtor(void* p);  // 140d0be30
@@ -101,13 +81,13 @@ extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS
         }
         char* target;
         if (obj)
-            target = (char*)((Struct_140d4b180_obj*)obj)->objectInterface;
+            target = (char*)&obj->objectInterfaceVtable;
         else
             target = ch ? (char*)&ch->objectInterface : 0;
-        Struct_140d4b180_env* env = (Struct_140d4b180_env*)((Env58*)(void*)self->pLevel0Movie)->GetEnv();
+        GASEnvironment* env = (GASEnvironment*)((Env58*)(void*)self->pLevel0Movie)->GetEnv();
         Tmp tmp;
         GASValue_ctor_0baa0(&tmp, (char**)value + 2);
-        int top = (int)((env->stackTop - env->stackPageStart) >> 5) + (env->stackPageCount * 0x20 - 0x20);
+        int top = (int)(((long long)env->Stack - (long long)env->Stack_pPageStart) >> 5) + (env->Stack_Pages_Size * 0x20 - 0x20);
         bool r = GAS_Invoke_26750(&tmp, outValue, target, (char*)env, argCount, top, methodName);
         GASValue_dtor(&tmp);
         if (ch) GRefCountNTSImpl_Release((char*)ch);

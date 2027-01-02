@@ -9,9 +9,9 @@ struct Struct_14011be90_p {
 };
 static_assert(sizeof(Struct_14011be90_p) == 0x10, "Struct_14011be90_p layout");
 }
-extern "C" void sub_8(void* obj);
+extern "C" void* std_string_ctor_0cbc0(void* self, const void* source);  // 14010cbc0: copy constructor: std::string
 
-extern "C" void sub_14011be90(Struct_14011be90_p* p) {
-  sub_8(p->last);
+extern "C" void sub_14011be90(Struct_14011be90_p* p, const void* source /* src: GUESS (medium) */) {
+  std_string_ctor_0cbc0(p->last, source);
   *(unsigned long long*)&p->last += 0x20;
 }

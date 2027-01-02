@@ -33,7 +33,6 @@ ExtraDistantData* ExtraDistantData::DeletingDtor(unsigned int flags /* src: GUES
 }
 
 // sub_140182920  name: ExtraDistantData::ExtraDistantData  // src: FO4_PDB (??0ExtraDistantData@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 7.8)
-// sub_140182920 -- ExtraDistantData ctor: +0x18 = 0.9700000286 (0x3F7851EC), vptr, +8 = 0, +0x10 = 0.
 void* ExtraDistantData::Construct_140182920() {
     SKD_FN(140182920);
     Struct_140182920_self* self = (Struct_140182920_self*)this;

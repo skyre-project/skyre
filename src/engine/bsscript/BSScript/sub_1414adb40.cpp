@@ -1,6 +1,7 @@
 // name: BSScript::ObjectTypeInfo::ForEachVariable  // src: GUESS (confidence: medium) (walks name and type variable records, parents first, last or not; body writes both to the string table)
 // Recursive walker over a1's node array, evaluating and combining per-node predicates into a2's state; returns the accumulated bool.
 #include "types/Struct_1414ad650.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/SaveStorageWrapper.h"
 
@@ -10,17 +11,8 @@ struct Opaque_1414adb40_srcList;
 namespace {
 // Struct_1414adb40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::ObjectTypeInfo at the same offsets
-struct Struct_1414adb40_node {
-    unsigned char _pad_0[0x10];
-    void* parentTypeInfo;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int linkedValid;  // 20
-    unsigned char _pad_24[0xC];
-    void* data;  // 30
-};
-static_assert(sizeof(Struct_1414adb40_node) == 0x38, "Struct_1414adb40_node layout");
 }
-extern "C" unsigned int sub_1414adb40(Struct_1414adb40_node* node /* src: GUESS (medium) */, Struct_1414ad650* medium, int mode /* src: GUESS (low) */);
+extern "C" unsigned int sub_1414adb40(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, Struct_1414ad650* medium, int mode /* src: GUESS (low) */);
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -31,7 +23,7 @@ namespace {
 __forceinline void rel(void* p) { BSFixedString_Release(p); }
 }
 
-extern "C" unsigned int sub_1414adb40(Struct_1414adb40_node* node /* src: GUESS (medium) */, Struct_1414ad650* state /* src: GUESS (medium) */, int mode /* src: GUESS (low) */) {
+extern "C" unsigned int sub_1414adb40(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, Struct_1414ad650* state /* src: GUESS (medium) */, int mode /* src: GUESS (low) */) {
     void* evalBuf[4];  // src: GUESS (low)
     void* pending = 0;  // src: GUESS (low)
     void* tmp = 0;  // src: GUESS (low)
@@ -41,7 +33,7 @@ extern "C" unsigned int sub_1414adb40(Struct_1414adb40_node* node /* src: GUESS 
     if ((flags & 3) != 3)
         return result;
     if (mode == 0) {
-        Struct_1414adb40_node* child = (Struct_1414adb40_node*)node->parentTypeInfo;  // src: GUESS (medium) [retyped child -> Struct_1414adb40_node: GUESS (confidence: low), read off the code]
+        BSScript__ObjectTypeInfo* child = (BSScript__ObjectTypeInfo*)node->parentTypeInfo;  // src: GUESS (medium) [retyped child -> Struct_1414adb40_node: GUESS (confidence: low), read off the code]
         if (child) {
             result = sub_1414adb40(child, state, 0);
             flags = node->linkedValid;
@@ -93,7 +85,7 @@ extern "C" unsigned int sub_1414adb40(Struct_1414adb40_node* node /* src: GUESS 
     }
     // Mode 2 walks the child only if this node's predicates all passed.
     if (mode == 2) {
-        Struct_1414adb40_node* child = (Struct_1414adb40_node*)node->parentTypeInfo;  // src: GUESS (medium)
+        BSScript__ObjectTypeInfo* child = (BSScript__ObjectTypeInfo*)node->parentTypeInfo;  // src: GUESS (medium)
         if (child && result == 1)
             return sub_1414adb40(child, state, 2);
     }

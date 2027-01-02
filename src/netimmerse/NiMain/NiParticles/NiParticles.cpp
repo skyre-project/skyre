@@ -1,5 +1,6 @@
 // NiParticles: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiParticles.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "ni_stream_binary.h"
@@ -22,16 +23,6 @@
 #include "types/IRendererResourceManager.h"
 #include "types/BSGeometryRendererData.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f04ef0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f04ef0_d {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0xE4];          // 10  src: SHAPE (embedded object: address only)
-    int flags;                          // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f04ef0_d) == 0xF8, "Struct_140f04ef0_d layout");
-}
 
 namespace {
 // Struct_140f050c0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -84,21 +75,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct BSGeometry;
 struct MemoryManager;
 struct NiCloningProcess;
-// Opaque_140f04cc0_oldData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f04cc0_oldData;
-namespace {
-// Struct_140f04cc0_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f04cc0_clone {
-    unsigned char _pad_0[0x138];
-    void* rendererData;  // 138  src: GUESS (low) (field of NiParticles)
-    unsigned char _pad_140[0x20];
-    unsigned short farFadeBegin;              // 160  src: GUESS (medium)
-    unsigned short farFadeEnd;              // 162  src: GUESS (medium)
-    unsigned short nearFadeBegin;              // 164  src: GUESS (medium)
-    unsigned short nearFadeEnd;              // 166  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f04cc0_clone) == 0x168, "Struct_140f04cc0_clone layout");
-}
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);
 extern "C" BSGeometry* BSGeometry_ctor_fc4b0(BSGeometry* self);
 extern "C" void* vtbl_141a4b380[];
@@ -149,7 +125,7 @@ void NiParticles::LoadBinary(NiStream* stream) {
         Buf buf;  // src: GUESS (low) scratch buffer filled by sub_140f0aa30
         NiGeometry_LoadBinary(buf.d, stream);
         sub_140ee0d70((char*)this, buf.d);
-        Out& o = *(Out*)((Struct_140f04ef0_d*)buf.d)->unk10;  // src: GUESS (low) retail passes buf+0x10 (rsp0-0x148) to sub_140eeac80
+        Out& o = *(Out*)&((NiAVObject*)buf.d)->name;  // src: GUESS (low) retail passes buf+0x10 (rsp0-0x148) to sub_140eeac80
         ((void (*)(char*, void*))NiObjectNET_SetName)((char*)this, o.pad);
         volatile long* newHandle = o.p;  // src: GUESS (medium) shared handle taken from buf
         NiCollisionObject* oldHandle = this->collisionObject;  // src: GUESS (medium) previous handle
@@ -163,7 +139,7 @@ void NiParticles::LoadBinary(NiStream* stream) {
         NiCollisionObject* handleObj = this->collisionObject;  // src: GUESS (low) object behind the handle
         if (handleObj && (char*)handleObj->sceneObject != (char*)this)
             handleObj->SetSceneGraphObject(this);
-        this->flags = ((Struct_140f04ef0_d*)buf.d)->flags;
+        this->flags = ((NiAVObject*)buf.d)->flags;
     }
     unsigned int streamVersion = stream->header.version;  // src: GUESS (medium) stream header version
     if (streamVersion >= 0x49) {
@@ -297,10 +273,10 @@ NiParticles* NiParticles::DeletingDtor(unsigned int freeMemory /* src: GUESS (me
 // sub_140f04cc0: NiParticles::CreateClone
 void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: GUESS (medium) */) {
     SKD_FN(140f04cc0);
-    NiParticles* source = (NiParticles*)this;
+    NiParticles* source = this;
     AutoMemContext tag(MC_GB_SYSTEM);
 
-    Struct_140f04cc0_clone* clone = (Struct_140f04cc0_clone*)(new NiParticles_140f04cc0());
+    NiParticles* clone = (NiParticles*)(new NiParticles_140f04cc0());
     BSGeometry_CopyMembers(source, clone, cloneContext);
 
     clone->farFadeBegin = source->farFadeBegin;
@@ -308,7 +284,7 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
     clone->nearFadeBegin = source->nearFadeBegin;
     clone->nearFadeEnd = source->nearFadeEnd;
 
-    Opaque_140f04cc0_oldData* oldData = (Opaque_140f04cc0_oldData*)clone->rendererData;
+    BSGeometryRendererData* oldData = clone->rendererData;
     if (oldData) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x90))(mgr, oldData);
@@ -318,7 +294,7 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
     if (srcData) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x88))(mgr, srcData);
-        clone->rendererData = (*(void**)&source->rendererData);
+        clone->rendererData = source->rendererData;
     }
 
     return clone;
@@ -368,7 +344,7 @@ float NiParticles::ComputeParticleDistanceFadeSettings(float* pointA /* src: GUE
     float dz = pointA[2] - pointB[2];  // src: GUESS (medium)
     float outerLimit = thresholds->farFadeBegin;  // src: GUESS (medium) u16 at +0x160
     float innerLimit = thresholds->farFadeEnd;  // src: GUESS (medium) u16 at +0x162
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium)
+    float dist = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium)
     float one = *(const float*)kFloat_1_copy10;  // src: GUESS (high) constant 1.0f from DAT_141b5be28
     if (dist >= outerLimit && innerLimit > 0.0f)
         return 0.0f;

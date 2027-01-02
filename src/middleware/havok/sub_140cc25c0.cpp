@@ -2,6 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cc25c0: TLS-traced pose/transform evaluation via vtable dispatch, writes result at a1+0x30/0x3c.
 #include "types/hkpGskBaseAgent.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpConvexShape.h"
+#include "types/hkpCdBody.h"
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include <windows.h>
@@ -13,15 +17,6 @@ namespace {
 struct Struct_140cc25c0_vertices_el {
     unsigned char vertexId[0x2];  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140cc25c0_p1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cc25c0_p1_2 {
-    unsigned char _pad_0[0x3C];
-    float separatingDistance;  // 3C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc25c0_p1_2) == 0x40, "Struct_140cc25c0_p1_2 layout");
 }
 
 namespace {
@@ -59,28 +54,6 @@ static_assert(sizeof(Struct_140cc25c0_p1) == 0x40, "Struct_140cc25c0_p1 layout")
 }
 
 namespace {
-// Struct_140cc25c0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cc25c0_v12 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc25c0_v12) == 0x18, "Struct_140cc25c0_v12 layout");
-}
-
-namespace {
-// Struct_140cc25c0_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cc25c0_v22 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc25c0_v22) == 0x18, "Struct_140cc25c0_v22 layout");
-}
-
-namespace {
 // Struct_140cc25c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc25c0_v9 {
     char* name;                        // 00  src: GUESS (medium)
@@ -90,81 +63,6 @@ struct Struct_140cc25c0_v9 {
     unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc25c0_v9) == 0x20, "Struct_140cc25c0_v9 layout");
-}
-
-namespace {
-// Struct_140cc25c0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc25c0_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc25c0_Value) == 0x20, "Struct_140cc25c0_Value layout");
-}
-
-namespace {
-// Struct_140cc25c0_b2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc25c0_b2 {
-    void* shapeA;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    Struct_140cc25c0_unk10* motion;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc25c0_b2) == 0x18, "Struct_140cc25c0_b2 layout");
-}
-
-namespace {
-// Struct_140cc25c0_b3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc25c0_b3 {
-    void* shapeB;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    void* motion;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc25c0_b3) == 0x18, "Struct_140cc25c0_b3 layout");
-}
-
-namespace {
-// Struct_140cc25c0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc25c0_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long endEntry;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc25c0_result) == 0x20, "Struct_140cc25c0_result layout");
-}
-
-namespace {
-// Struct_140cc25c0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc25c0_v11 {
-    unsigned char _pad_0[0x8];
-    unsigned long long monitorEntry;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc25c0_v11) == 0x20, "Struct_140cc25c0_v11 layout");
-}
-
-namespace {
-// Struct_140cc25c0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc25c0_v14 {
-    Struct_140cc25c0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    float radius;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140cc25c0_v14) == 0x28, "Struct_140cc25c0_v14 layout");
-}
-
-namespace {
-// Struct_140cc25c0_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc25c0_v15 {
-    Struct_140cc25c0_unk00* unk00;  // 00
-    unsigned char _pad_8[0x18];
-    float radius;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140cc25c0_v15) == 0x28, "Struct_140cc25c0_v15 layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -192,30 +90,30 @@ static_assert(sizeof(Ctx) == 0x180, "retail GSK input");
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA, Struct_140cc25c0_b3* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector) {
-    Struct_140cc25c0_Value* Value = (Struct_140cc25c0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140cc25c0_v9* unk08 = (Struct_140cc25c0_v9*)Value->current;
-    if ((unsigned long long)unk08 < Value->end) {
+extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector) {
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140cc25c0_v9* unk08 = (Struct_140cc25c0_v9*)Value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
         unk08->name = "LtGsk";
         unk08->sectionName = "Sttim";
         unsigned long long t = __rdtsc();
         unk08->timestamp = t;
-        Value->current = (unsigned long long)&unk08->next;
+        Value->end = (char *)(unsigned long long)&unk08->next;
     }
-    Struct_140cc25c0_v11* monitorStream = (Struct_140cc25c0_v11*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140cc25c0_v12* monitorEntry = (Struct_140cc25c0_v12*)monitorStream->monitorEntry;
-    if ((unsigned long long)monitorEntry < monitorStream->end) {
+    hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* monitorEntry = (hkMonitorStream__TimerCommand*)monitorStream->end;
+    if ((unsigned long long)monitorEntry < ((unsigned long long)monitorStream->capacityMinusPadding)) {
         monitorEntry->name = "StSepNormal";
         unsigned long long t = __rdtsc();
-        monitorEntry->timestamp = t;
-        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->next;
+        monitorEntry->timeStamp = t;
+        monitorStream->end = (char *)(unsigned long long)&monitorEntry->next;
     }
 
     hkpGskBaseAgent* agent = self;
-    Struct_140cc25c0_b2* b2 = bodyA;
-    Struct_140cc25c0_b3* b3 = bodyB;
-    Struct_140cc25c0_v14* shapeA = (Struct_140cc25c0_v14*)b2->shapeA;
-    Struct_140cc25c0_v15* shapeB = (Struct_140cc25c0_v15*)b3->shapeB;
+    hkpCdBody* b2 = bodyA;
+    hkpCdBody* b3 = bodyB;
+    hkpConvexShape* shapeA = (hkpConvexShape*)b2->shape;
+    hkpConvexShape* shapeB = (hkpConvexShape*)b3->shape;
 
     __m128 btoa[4];
     hkTransform_setMulInverseMul_a4460(btoa, (const __m128*)b2->motion, (const __m128*)b3->motion);
@@ -233,8 +131,8 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
 
     char* vertsA = c.vertsA;
     char* vertsB = c.vertsB;
-    (*(void (**)(void*, void*, long long, void*))(shapeA->vtbl)->unk78)(shapeA, &(*(unsigned char(*)[8])(&agent->cache.vertices)), b20, vertsA);
-    (*(void (**)(void*, void*, unsigned int, void*))(shapeB->unk00)->unk78)(
+    (*(void (**)(void*, void*, long long, void*))((*(Struct_140cc25c0_unk00 **)shapeA))->unk78)(shapeA, &(*(unsigned char(*)[8])(&agent->cache.vertices)), b20, vertsA);
+    (*(void (**)(void*, void*, unsigned int, void*))((*(Struct_140cc25c0_unk00 **)shapeB))->unk78)(
         shapeB, (unsigned char*)&((Struct_140cc25c0_vertices_el*)(&(*(unsigned char(*)[8])(&agent->cache.vertices))))[(long long)c.v24], c.v25, vertsB);
 
     __m128 separatingNormalOut;
@@ -246,31 +144,31 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
         *(__m128*)&(*(unsigned char(*)[12])(&agent->separatingNormal)) = _mm_setzero_ps();
     } else {
         float separatingDist = (separatingNormalOut.m128_f32[3] - shapeA->radius) - shapeB->radius;
-        __m128 A = *(__m128*)((&b2->motion) == nullptr ? 0 : 0);  // placeholder replaced below
+        __m128 A = *(__m128*)(((Struct_140cc25c0_unk10 **)&b2->motion) == nullptr ? 0 : 0);  // placeholder replaced below
         (void)A;
         __m128 m2 = *(__m128*)b2->motion;
         *(__m128*)&(*(unsigned char(*)[12])(&agent->separatingNormal)) = _mm_add_ps(
             _mm_add_ps(
-                _mm_mul_ps(_mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0x55), *(__m128*)(b2->motion)->unk10),
+                _mm_mul_ps(_mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0x55), *(__m128*)(((Struct_140cc25c0_unk10 *)b2->motion))->unk10),
                 _mm_mul_ps(_mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0x0), *(__m128*)b2->motion)),
-            _mm_mul_ps(_mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0xAA), *(__m128*)(b2->motion)->unk20));
+            _mm_mul_ps(_mm_shuffle_ps(separatingNormalOut, separatingNormalOut, 0xAA), *(__m128*)(((Struct_140cc25c0_unk10 *)b2->motion))->unk20));
         (void)m2;
-        (((Struct_140cc25c0_p1_2*)agent)->separatingDistance) = separatingDist;
+        (agent->separatingNormal.w) = separatingDist;
         if (separatingDist >= 0.0f)
             goto LABEL_12;
     }
-    collector->addCdBodyPair((hkpCdBody*)bodyA, (hkpCdBody*)bodyB);
+    collector->addCdBodyPair(bodyA, bodyB);
 
 LABEL_12:
-    Struct_140cc25c0_result* result = (Struct_140cc25c0_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140cc25c0_result* savedResult = result;
-    Struct_140cc25c0_v22* endEntry = (Struct_140cc25c0_v22*)result->endEntry;
-    if ((unsigned long long)endEntry < result->end) {
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* savedResult = result;
+    hkMonitorStream__TimerCommand* endEntry = (hkMonitorStream__TimerCommand*)result->end;
+    if ((unsigned long long)endEntry < ((unsigned long long)result->capacityMinusPadding)) {
         endEntry->name = "lt";
         unsigned long long t = __rdtsc();
-        endEntry->timestamp = t;
-        savedResult->endEntry = (unsigned long long)&endEntry->next;
-        result = (Struct_140cc25c0_result*)t;
+        endEntry->timeStamp = t;
+        savedResult->end = (char *)(unsigned long long)&endEntry->next;
+        result = (hkMonitorStream*)t;
     }
     return result;
 }

@@ -45,7 +45,7 @@ void CellMopp__HeightFieldWeldingTasklet::Destruct() noexcept {
 }
 
 // sub_1403fb730  name: CellMopp::HeightFieldWeldingTasklet::`scalar deleting destructor'  // src: LE_MAP (??_GHeightFieldWeldingTasklet@CellMopp@@UAEPAXI@Z, matched by vtable slot 0x0 of CellMopp::HeightFieldWeldingTasklet)
-// sub_1403fb730: scalar deleting dtor - release member +0x28, zero it, base dtor, optional delete(this,0x30)
+// sub_1403fb730: Destroys the object; the caller's flag says whether its memory is freed too.
 CellMopp__HeightFieldWeldingTasklet* CellMopp__HeightFieldWeldingTasklet::Destruct_1403fb730(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403fb730);
     RefObj* held = (RefObj*)this->moppShape;  // src: GUESS (medium)

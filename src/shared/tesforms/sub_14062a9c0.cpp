@@ -1,5 +1,6 @@
 // name: BGSSaveLoadFileEntry::RegisterSaveRecordNames  // src: GUESS (confidence: low) (enumerates save-manager records, resolves owners, registers names into state+0x78 table; owner class)
 #include "types/BSSaveDataSystemUtility__Entry.h"
+#include "types/_nested.h"
 #include "types/Struct_140629280.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
 #include "global_names.h"  // global names
@@ -9,9 +10,6 @@ struct Opaque_14062a9c0_ctx;
 
 // Opaque_14062a9c0_def: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14062a9c0_def;
-
-// Opaque_14062a9c0_fs: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14062a9c0_fs;
 
 namespace {
 // Struct_14062a9c0_defName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -113,7 +111,7 @@ extern "C" void sub_14062a9c0(Opaque_14062a9c0_ctx* ctx /* src: GUESS (low) */, 
                     BGSSaveLoadFileEntry_PopulateFileEntryData(o);
                     nm = (const char*)o->unk08;
                 }
-                Opaque_14062a9c0_fs* fs;  // src: GUESS (medium) entry name string
+                clib::BSFixedString* fs;  // src: GUESS (medium) entry name string
                 BSFixedString_ctor_b0f90(&fs, nm);
                 bool differs = false;  // src: GUESS (medium)
                 if (BSFixedString_length(&fs)) {

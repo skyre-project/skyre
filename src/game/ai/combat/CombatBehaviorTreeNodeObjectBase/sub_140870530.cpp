@@ -4,15 +4,6 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-namespace {
-// Struct_140870530_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140870530_currentThread {
-    unsigned char _pad_0[0x150];
-    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140870530_currentThread) == 0x154, "Struct_140870530_currentThread layout");
-}
-
 extern "C" void CombatBehaviorThread_dtor(void* node /* src: GUESS (medium) */);  // 140872c20
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
@@ -88,6 +79,6 @@ extern "C" void sub_140870530(ObjArray* arr /* src: GUESS (medium) */) {
         for (s64 i = lastIdx; i >= 0; --i) {
             CombatBehaviorThread_Abort(arr->data[i]);
         }
-        ((Struct_140870530_currentThread*)tls_currentThread)->flags |= 1u;
+        (*(unsigned int*)&((CombatBehaviorThread*)tls_currentThread)->flags) |= 1u;
     }
 }

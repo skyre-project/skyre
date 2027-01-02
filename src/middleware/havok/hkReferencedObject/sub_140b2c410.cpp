@@ -1,23 +1,12 @@
 // name: hkbBehaviorLinkingUtils::initAnimationBindingSet  // src: HAVOK_SDK (declared in hkbBehaviorLinkingUtils.h; fills the binding set with the names of the character's animations, in lower case)
 // sub_140b2c410: builds per-entry names from table items, updates entry fields, then releases the array and table.
 #include "types/hkStringBuf.h"
+#include "types/hkbClipGenerator.h"
 #include "types/hkbCharacterStringData.h"
 #include <string.h>
 #include "types/hkCachedHashMap.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b2c410_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2c410_v10 {
-    unsigned char _pad_0[0x48];
-    unsigned long long animationName;  // 48  src: GUESS (medium)
-    unsigned char _pad_50[0x20];
-    short bindingIndex;  // 70  src: GUESS (medium)
-    unsigned char _pad_72[0x6];
-};
-static_assert(sizeof(Struct_140b2c410_v10) == 0x78, "Struct_140b2c410_v10 layout");
-}
 
 extern "C" char DAT_1420bce00[];
 extern "C" char DAT_1420bce08[];
@@ -73,16 +62,16 @@ extern "C" void sub_140b2c410(hkbCharacterStringData* strings /* src: GUESS (low
     hkbUtils_collectNodesByClass(hkbClipGeneratorClass, rootGenerator, 0, 2, &arr);
     long long cnt = arr.size;
     for (long long j = 0; j < cnt; ++j) {
-        Struct_140b2c410_v10* clipGen = (Struct_140b2c410_v10*)arr.data[j];
+        hkbClipGenerator* clipGen = (hkbClipGenerator*)arr.data[j];
         char* baseName = ((char* (*)(const char*, int))crt_strrchr_a5c00)(
-            (const char*)((clipGen->animationName) & ~1ull), 0x5c);
+            (const char*)((((unsigned long long)clipGen->animationName._data)) & ~1ull), 0x5c);
         BStr s;
         hkStringBuf_ctor_ad370((char*)&s, baseName);
         if (s.len == 1)
-            hkStringBuf_assign((char*)&s, (const char*)((clipGen->animationName) & ~1ull));
+            hkStringBuf_assign((char*)&s, (const char*)((((unsigned long long)clipGen->animationName._data)) & ~1ull));
         else
             hkStringBuf_lowerCase(&s);
-        clipGen->bindingIndex = (short)(long long)hkCachedHashMap_getWithDefault(tab, s.p, (void*)-1);
+        clipGen->animationBindingIndex = (short)(long long)hkCachedHashMap_getWithDefault(tab, s.p, (void*)-1);
         s.len = 0;
         if (s.cap >= 0)
             ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(s.p, (unsigned)(s.cap & 0x3fffffff));

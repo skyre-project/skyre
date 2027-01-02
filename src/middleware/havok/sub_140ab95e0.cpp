@@ -1,5 +1,6 @@
 // name: hkTrackerScanSnapshot::calcOrderedTotalUsed  // src: HAVOK_SDK (similar code, object vote 0.812; the same declaration in the 2010.2.0-r1 x86 libraries; declared static unsigned int hkTrackerScanSnapshot::calcOrderedTotalUsed(hkTrackerScanSnapshot::Block const * const *,int))
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 
 namespace {
 // Struct_140ab95e0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

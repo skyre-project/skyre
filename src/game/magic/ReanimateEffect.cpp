@@ -2,6 +2,7 @@
 // Layout: types/ReanimateEffect.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
 #include "types/BGSKeyword.h"
 #include "types/TESObjectREFR.h"
@@ -46,17 +47,6 @@ static_assert(sizeof(Struct_1405da5b0_unk20) == 0x10, "Struct_1405da5b0_unk20 la
 }
 struct TESDataHandler;
 
-namespace {
-// Struct_1405da5b0_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405da5b0_actorRef {
-    unsigned char _pad_0[0x20];
-    Struct_1405da5b0_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0xA0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int stateFlags;                 // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_1405da5b0_actorRef) == 0xD0, "Struct_1405da5b0_actorRef layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char CommandEffect_Update(CommandEffect* self, float x);  // 1405c4970
 extern "C" unsigned char ActiveEffect_ShouldDispelOnDeath(char* a);  // 1405bcb70
@@ -154,11 +144,11 @@ extern "C" char DAT_1418fa1a8[];
 void ReanimateEffect::Update(float delta /* src: GUESS (medium) */) {
     SKD_FN(1405da5b0);
     unsigned commandedHandle = this->commandedActor;  // src: GUESS (high) handle copied from +0x90
-    Struct_1405da5b0_actorRef* actorRef = 0;  // src: GUESS (medium) out-param of handle lookup
+    Actor* actorRef = 0;  // src: GUESS (medium) out-param of handle lookup
     char result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&commandedHandle, (char**)&actorRef);
-    Struct_1405da5b0_actorRef* heldRef = actorRef;  // src: GUESS (medium) kept for the release at the end
+    Actor* heldRef = actorRef;  // src: GUESS (medium) kept for the release at the end
     if (actorRef) {
-        char flagNew = (this->gettingUp != 0) && ((actorRef->stateFlags & 0x1E00000) != 0x800000);  // src: GUESS (medium)
+        char flagNew = (this->gettingUp != 0) && ((actorRef->actorState1.lifeState & 0x1E00000) != 0x800000);  // src: GUESS (medium)
         this->gettingUp = flagNew;
         result = flagNew;
         if (!flagNew)
@@ -166,11 +156,11 @@ void ReanimateEffect::Update(float delta /* src: GUESS (medium) */) {
     }
     if (heldRef) {
         // release the reference taken by the handle lookup
-        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1);  // src: GUESS (high)
+        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1);  // src: GUESS (high)
         int newRefCount = (int)prevRefCount - 1;  // src: GUESS (high)
         result = newRefCount;
         if ((newRefCount & 0x3ff) == 0)
-            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&heldRef->handleRefObject)->DeleteThis)(&heldRef->handleRefObject);
+            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis)((Struct_1405da5b0_unk20 **)&static_cast<BSHandleRefObject&>(*heldRef));
     }
     return;
 }
@@ -325,7 +315,7 @@ char ReanimateEffect::Finish_1405daa70() {
 }
 
 // sub_1405dabf0  name: ReanimateEffect::~ReanimateEffect  // src: COMMONLIB (vtable slot 0x13: ~ReanimateEffect() override)
-// sub_1405dabf0: scalar deleting destructor for ExternalContextBase (size 0xa0); returns this
+// sub_1405dabf0: Destroys the object; the caller's flag says whether its memory is freed too.
 ReanimateEffect* ReanimateEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405dabf0);
     this->Destruct();

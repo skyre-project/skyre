@@ -60,13 +60,12 @@ call:
 // return it only when its type byte (+0x1a) == 0x3e else 0.
 Actor* BGSLoadFormData::GetActor() {
     SKD_FN(140637520);
-    Struct_1406374d0* self /* src: GUESS (high) */ = (Struct_1406374d0*)this;
-    char* cached = ((char*)self->form);  // src: GUESS (medium) cached object at +0x10
+    char* cached = ((char*)this->form);  // src: GUESS (medium) cached object at +0x10
     if (cached == 0) {
-        unsigned flags = self->unk20;  // src: GUESS (medium) flag byte at +0x20; bit 1 gates the lookup
+        unsigned flags = this->unk20;  // src: GUESS (medium) flag byte at +0x20; bit 1 gates the lookup
         if (((unsigned char)(flags >> 1) & 1) == 0) return nullptr;
-        cached = (char*)TESForm_GetFormByNumericID(self->formID);  // resolve handle at +0 to a form
-        (*(char**)&self->form) = cached;
+        cached = (char*)TESForm_GetFormByNumericID(this->formID);  // resolve handle at +0 to a form
+        this->form = (TESObjectREFR*)cached;
         if (cached == 0) return nullptr;
     }
     Actor* obj = (Actor*)((char* (*)(void*))(*(const TESForm_vtbl**)cached)->AsReference2)(cached);  // src: GUESS (medium) object returned by vfunc 0x160

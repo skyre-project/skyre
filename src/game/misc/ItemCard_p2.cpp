@@ -2,6 +2,7 @@
 // Layout: types/ItemCard.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ItemCard.cpp.
 #include "types/ItemCardUpdater.h"
+#include "types/TESObjectBOOK.h"
 #include "types/GFxMovieView.h"
 #include "types/Struct_14020d100.h"
 #include "types/ActorValueOwner.h"
@@ -47,15 +48,6 @@ struct Struct_1409472c0_ammoForm {
     unsigned char _pad_0[0xE8];
     unsigned char description[0x30];          // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char ammoFlags;               // 118  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1409472c0_bookForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409472c0_bookForm {
-    unsigned char _pad_0[0x110];
-    unsigned char bookFlags;  // 110  src: GUESS (medium)
-    unsigned char _pad_111[0x17];
-    unsigned char description[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 // Opaque_1409472c0_effItem: an object the code only passes on; src: SHAPE (class not known)
@@ -434,8 +426,8 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
         break;
     }
     case 0x1B: {
-        Struct_1409472c0_bookForm* bookForm = (Struct_1409472c0_bookForm*)formAndExtra[0];
-        if ((bookForm->bookFlags & 4) != 0) {
+        TESObjectBOOK* bookForm = (TESObjectBOOK*)formAndExtra[0];
+        if ((bookForm->data_110.flags & 4) != 0) {
             itemType = 6;
             Struct_1409472c0_spell* spell = (Struct_1409472c0_spell*)sub_14027ff40(bookForm);
             TESDescription_GetDescriptionFormatted(&spell->description, &self->infoText, g_strFontFaceEverywhereMediumFontSize20Color, g_strFont, nullptr, 0x43534544);
@@ -450,7 +442,7 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
         } else {
             itemType = 4;
             ScopedBSStr descStr;
-            TESDescription_GetDescription((char*)&bookForm->description, &descStr, (char*)bookForm, 0x4D414E43);
+            TESDescription_GetDescription((char*)&bookForm->itemCardDescription, &descStr, (char*)bookForm, 0x4D414E43);
             const char* desc = descStr.data ? descStr.data : str_Empty_19;
             val.SetString(desc);
             SetMember((char*)self, "description", val);

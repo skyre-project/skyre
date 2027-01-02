@@ -3,6 +3,13 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Explosion.cpp.
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "engine_views.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/NonActorMagicCaster.h"
+#include "types/hkpWorldObject.h"
+#include "types/VATS.h"
+#include "types/BGSExplosion.h"
+#include "types/NiPointLight.h"
 #include "types/bhkShape.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkSerializable.h"
@@ -59,30 +66,12 @@ static_assert(sizeof(Struct_1407e4b20_PhantomCinfo_DAT_1420bce08) == 0x28, "Stru
 }
 
 namespace {
-// Struct_1407e65b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e65b0_v11 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e65b0_v11) == 0x28, "Struct_1407e65b0_v11 layout");
-}
-
-namespace {
 // Struct_1407e9090_v38: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e9090_v38 {
     unsigned char _pad_0[0x20];
     unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e9090_v38) == 0x28, "Struct_1407e9090_v38 layout");
-}
-
-namespace {
-// Struct_1407e4b20_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407e4b20_vftable {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407e4b20_vftable) == 0x10, "Struct_1407e4b20_vftable layout");
 }
 
 namespace {
@@ -140,24 +129,6 @@ static_assert(sizeof(Struct_1407e65b0_baseForm) == 0x161, "Struct_1407e65b0_base
 }
 
 namespace {
-// Struct_1407e9090_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407e9090_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1407e9090_DAT_1431a5720) == 0x24, "Struct_1407e9090_DAT_1431a5720 layout");
-}
-
-namespace {
-// Struct_1407e9090_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407e9090_objectReference {
-    unsigned char _pad_0[0x98];
-    void* light;  // 98  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e9090_objectReference) == 0xA0, "Struct_1407e9090_objectReference layout");
-}
-
-namespace {
 // Struct_1407e9090_v35: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e9090_v35 {
     unsigned char _pad_0[0xA0];
@@ -203,24 +174,6 @@ struct Struct_1407e65b0_listObj {
     int collidableCount;  // 1A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e65b0_listObj) == 0x1AC, "Struct_1407e65b0_listObj layout");
-}
-
-namespace {
-// Struct_1407e65b0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e65b0_v12 {
-    unsigned char _pad_0[0x2C];
-    unsigned int formType;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407e65b0_v12) == 0x30, "Struct_1407e65b0_v12 layout");
-}
-
-namespace {
-// Struct_1407e9090_newLight: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e9090_newLight {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e9090_newLight) == 0xC, "Struct_1407e9090_newLight layout");
 }
 
 namespace {
@@ -504,14 +457,6 @@ static_assert(sizeof(Struct_1407e8ad0_node) == 0x10, "Struct_1407e8ad0_node layo
 }
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);  // 14017e640
 namespace {
-// Struct_1407e8b50_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e8b50_p {
-    unsigned char _pad_0[0x10];
-    unsigned char magicCaster[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e8b50_p) == 0x18, "Struct_1407e8b50_p layout");
-}
-namespace {
 // Struct_1407e9020_dbObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e9020_dbObj {
     unsigned char _pad_0[0xC];
@@ -639,11 +584,11 @@ void Explosion::ApplyForces() {
                     if (refNode) {
                         baseNode = (bhkRefObject*)refNode->baseNode;
                         if (baseNode) {
-                            Struct_1407e65b0_v11* baseObject = (Struct_1407e65b0_v11*)baseNode->referencedObject;
-                            Struct_1407e65b0_v12* subobject = (Struct_1407e65b0_v12*)(baseObject ? (char*)&baseObject->collidable : nullptr);
+                            hkpWorldObject* baseObject = (hkpWorldObject*)baseNode->referencedObject;
+                            hkpLinkedCollidable* subobject = (hkpLinkedCollidable*)(baseObject ? (char*)&baseObject->collidable : nullptr);
                             unsigned rawFormType = 0;
                             if (baseObject && subobject) {
-                                rawFormType = subobject->formType;
+                                rawFormType = subobject->broadPhaseHandle.collisionFilterInfo;
                             }
                             formType = rawFormType & 0x7F;
                         } else {
@@ -743,7 +688,7 @@ bool Explosion::CheckInit3D() {
         this->flags |= 0x40u;
 
         float targetX, targetY, targetZ;
-        if (((Struct_1407e9090_DAT_1431a5720*)VATS_pInstance)->mode) {
+        if (((VATS*)VATS_pInstance)->mode) {
             struct {
                 unsigned long long xy;
                 float z;
@@ -765,7 +710,7 @@ bool Explosion::CheckInit3D() {
         float dy = targetY - pos[1];
         float dx = targetX - pos[0];
         float dz = targetZ - pos[2];
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);
         float falloff = Explosion_CalcRadialFalloff(this->radius, dist);  // src: GUESS (low)
         float fOne = kFloat_1_copy10;
 
@@ -785,16 +730,16 @@ bool Explosion::CheckInit3D() {
         if (this->parentCell) {
             if (appTimer_2 < fHitEffectThresholdMod_Combat) {
                 if (this->Get3D2()) {
-                    TESObjectLIGH* lightForm = (TESObjectLIGH*)((Struct_1407e9090_objectReference*)this->data.objectReference)->light;  // src: GUESS (medium)
+                    TESObjectLIGH* lightForm = (TESObjectLIGH*)((BGSExplosion*)this->data.objectReference)->data.light;  // src: GUESS (medium)
                     if (lightForm) {
                         NiAVObject* avObject = this->Get3D2();
-                        Struct_1407e9090_newLight* newLight = (Struct_1407e9090_newLight*)lightForm->GenDynamic((long long*)this, (long long*)avObject, 0, 1, 0);  // src: GUESS (medium)
-                        volatile Struct_1407e4b20_vftable* oldLight = (Struct_1407e4b20_vftable*)this->light;  // src: GUESS (medium)
+                        CountedObject* newLight = (CountedObject*)lightForm->GenDynamic((long long*)this, (long long*)avObject, 0, 1, 0);  // src: GUESS (medium)
+                        volatile NiPointLight* oldLight = this->light;  // src: GUESS (medium)
                         if ((volatile long*)oldLight != (volatile long*)newLight) {
                             if (newLight)
                                 _InterlockedIncrement((volatile long*)&newLight->refCount);
                             *(long long**)&this->light = (long long*)newLight;
-                            if (oldLight && _InterlockedExchangeAdd((volatile long*)oldLight->unk08, -1) == 1) {
+                            if (oldLight && _InterlockedExchangeAdd((volatile long*)&oldLight->_refCount, -1) == 1) {
                                 ((NiRefObject*)oldLight)->DeleteThis();
                             }
                         }
@@ -881,7 +826,7 @@ bool Explosion::CheckInit3D() {
                 }
             }
 
-            if ((BSSoundHandle_IsValid(sound01) || BSSoundHandle_IsValid(sound02)) && !((Struct_1407e9090_DAT_1431a5720*)VATS_pInstance)->mode) {
+            if ((BSSoundHandle_IsValid(sound01) || BSSoundHandle_IsValid(sound02)) && !((VATS*)VATS_pInstance)->mode) {
                 ShakeCamera(fCameraShakeExplosionDistMult * this->radius, pos, 0.0f);
             }
 
@@ -985,7 +930,7 @@ long long Explosion::DetachLight() {
     long prevRefCount = 0;  // src: GUESS (medium) (return of _InterlockedExchangeAdd)
     if (self->light) {
         // Detaches the held object from the shadow scene node (ShadowSceneNode::RemoveLight) before releasing it.
-        g_pMainShadowSceneNode->RemoveLight((NiPointLight*)self->light);
+        g_pMainShadowSceneNode->RemoveLight(self->light);
         volatile long* refObj = (volatile long*)self->light;  // src: GUESS (medium) (refcounted object at +0xF0)
         if (refObj) {
             self->light = 0;
@@ -1026,8 +971,8 @@ int* Explosion::GetAffectedLimbArray(TESObjectREFR* obj /* src: GUESS (medium) *
 // sub_1407e8b50: returns *(char**)(this + 0x110) + 0x10 if non-null, else nullptr.
 MagicCaster* Explosion::GetMagicCaster_1407e8b50() {
     SKD_FN(1407e8b50);
-    Struct_1407e8b50_p* p = (Struct_1407e8b50_p*)this->magicCaster;
-    return (MagicCaster*)(p ? (char*)&p->magicCaster : nullptr);
+    NonActorMagicCaster* p = this->magicCaster;
+    return (MagicCaster*)(p ? (char*)&static_cast<MagicCaster&>(*p) : nullptr);
 }
 
 // sub_1407e9020  name: Explosion::GetExplosionArtReady  // src: FO4_PDB (?GetExplosionArtReady@Explosion@@IEAA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 7.3)

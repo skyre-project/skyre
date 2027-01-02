@@ -1,6 +1,8 @@
 // FavoritesMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FavoritesMenu.h
 #include "types/MenuControls.h"
+#include "engine_views.h"
+#include "types/BSUIMessageData.h"
 #include "types/UserEvents.h"
 #include "types/TESRace.h"
 #include "types/UIMessage.h"
@@ -37,23 +39,6 @@ struct Struct_Ref_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_14092cb20_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14092cb20_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14092c8f0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14092c8f0_info {
-    unsigned char _pad_0[0x18];
-    void* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092c8f0_info) == 0x20, "Struct_14092c8f0_info layout");
 }
 
 namespace {
@@ -107,19 +92,6 @@ struct Struct_14092c660_self {
 static_assert(sizeof(Struct_14092c660_self) == 0x78, "Struct_14092c660_self layout");
 }
 
-namespace {
-// Struct_14092e930_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092e930_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x28];
-    void* unk30;  // 30
-    unsigned char _pad_38[0x8];
-    unsigned char root[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
-    unsigned char favorites[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
-    unsigned char count[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092e930_self) == 0x70, "Struct_14092e930_self layout");
-}
 struct MenuControls;
 
 // Opaque_14092c8f0_form: an object the code only passes on; src: SHAPE (class not known)
@@ -411,7 +383,7 @@ FavoritesMenu* FavoritesMenu::Construct() {
 }
 
 // sub_14092c8f0  name: FavoritesMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
-// sub_14092c8f0: event dispatch (types 1/7/8) for a UI handler; returns 1 or 0, default forwards to sub_14116ede0.
+// sub_14092c8f0: Handles the interface messages of the menu.
 int FavoritesMenu::ProcessMessage_14092c8f0(UIMessage* message /* src: GUESS (medium) */) {
     SKD_FN(14092c8f0);
     IMenu* const self_ = this;  // src: GUESS (medium)
@@ -431,17 +403,17 @@ int FavoritesMenu::ProcessMessage_14092c8f0(UIMessage* message /* src: GUESS (me
         break;
     case 7:
         if (!this->isRefreshPending) {
-            Struct_14092c8f0_info* info = (Struct_14092c8f0_info*)*(char**)&message->data;  // src: GUESS (low)
+            BSUIMessageData* info = (BSUIMessageData*)*(char**)&message->data;  // src: GUESS (low)
             if (info) {
                 UserEvents* globals = g_pUserEvents;  // src: GUESS (low)
                 if (this->isVampire) {
-                    Opaque_14092c8f0_form* formA = (Opaque_14092c8f0_form*)info->userEvent;  // src: GUESS (low)
+                    Opaque_14092c8f0_form* formA = (Opaque_14092c8f0_form*)info->fixedStr.data;  // src: GUESS (low)
                     if (formA == (void*)globals->leftAttack.data || formA == (void*)globals->rightAttack.data) {
                         FavoritesMenu_UseSelectedItem((char*)this, nullptr);
                         return 0;
                     }
                 }
-                Opaque_14092c8f0_form* form = (Opaque_14092c8f0_form*)info->userEvent;  // src: GUESS (low)
+                Opaque_14092c8f0_form* form = (Opaque_14092c8f0_form*)info->fixedStr.data;  // src: GUESS (low)
                 if (form == (void*)globals->leftAttack.data) {
                     Opaque_14092c8f0_formRes* formRes = (Opaque_14092c8f0_formRes*)BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (low)
                     FavoritesMenu_UseSelectedItem((char*)this, formRes);
@@ -472,7 +444,7 @@ int FavoritesMenu::ProcessMessage_14092c8f0(UIMessage* message /* src: GUESS (me
 }
 
 // sub_14092cd50  name: FavoritesMenu::CanProcess  // src: COMMONLIB (vtable slot 0x1: bool CanProcess(InputEvent* a_event) override)
-// sub_14092cd50: if !sub_14060e990(1), query a2 via vtbl+0x10 and return (sub_14092cef0(result) != 0xFF).
+// sub_14092cd50: Says whether the menu handles this input event.
 bool FavoritesMenu::CanProcess(void* event /* src: GUESS (medium) */) {
     SKD_FN(14092cd50);
     bool handled = false;  // src: GUESS (medium) (stays false unless the entry check passes)
@@ -520,7 +492,7 @@ L9: {
 }
 
 // sub_14092ce30  name: FavoritesMenu::ProcessKinect  // src: COMMONLIB (by vtable slot, confidence: medium: slot 0x4 of MenuEventHandler; CommonLib's name; its number is 0x2: this build has two more slots here, the order follows from the event types the functions read)
-// sub_14092ce30: vcall a2+0x10 -> sub_14092cef0 -> sub_14092e110(a1-0x30,r); sub_14098e7b0(a2+0x28,true); return 1
+// sub_14092ce30: Assigns the hotkey of the event to the selected favorite and marks the event as handled.
 char FavoritesMenu::ProcessKinect_14092ce30(void* a_event /* src: GUESS (high) */) {
     SKD_FN(14092ce30);
     const WholeObject<FavoritesMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -532,40 +504,39 @@ char FavoritesMenu::ProcessKinect_14092ce30(void* a_event /* src: GUESS (high) *
 }
 
 // sub_14092e930  name: FavoritesMenu::~FavoritesMenu  // src: COMMONLIB (vtable slot 0x0: ~FavoritesMenu() override)
-// FavoritesMenu teardown: resets vtables, frees owned members, then optionally frees self by flags.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 FavoritesMenu* FavoritesMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14092e930);
-    Struct_14092e930_self* self /* src: GUESS (high) */ = (Struct_14092e930_self*)this;
-    self->vtbl = FavoritesMenu_vftable;
-    self->unk30 = FavoritesMenu_vftable_MenuEventHandler;
-    g_pMenuControls->UnregisterHandler((MenuEventHandler*)&self->unk30);
-    FavoritesMenu_CleanupFavorites(self);
+    *(void**)this = FavoritesMenu_vftable;
+    *(void**)&static_cast<MenuEventHandler&>(*this) = FavoritesMenu_vftable_MenuEventHandler;
+    g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*this));
+    FavoritesMenu_CleanupFavorites(this);
     if (this->favorites.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&self->favorites);
+        BSTArrayHeapAllocator_Deallocate(&this->favorites.data);
         this->favorites.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->count);
-    BSTArrayHeapAllocator_dtor(&self->favorites);
+    BSTArrayBase_dtor_e0ca0(&this->favorites.size);
+    BSTArrayHeapAllocator_dtor(&this->favorites);
     // bit 6 of the flags word at +0x48 marks an owned GFx value to release
     if (((unsigned char)(this->root.type >> 6) & 1)) {
-        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (GFxValue*)&self->root, (int*)this->root.value);
+        GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (GFxValue*)&this->root, (int*)this->root.value);
         this->root.objectInterface = 0;
     }
-    self->unk30 = MenuEventHandler_vftable;
-    IMenu_dtor_6ed80((void**)self);
+    *(void**)&static_cast<MenuEventHandler&>(*this) = MenuEventHandler_vftable;
+    IMenu_dtor_6ed80((void**)this);
     if (flags & 1) {
         if (flags & 4) {
-            crt_global_delete(self, 0x78);
+            crt_global_delete(this, 0x78);
         } else {
             GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (low)
-            obj->vtbl->Free(obj, self);
+            obj->vtbl->Free(obj, this);
         }
     }
-    return (FavoritesMenu*)self;
+    return this;
 }
 
 // sub_14092cb20  name: FavoritesMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
-// sub_14092cb20: three acquire-via-vcall / release-ref sequences on processor; returns last vcall result.
+// sub_14092cb20: Registers the menu's Scaleform callbacks.
 long long FavoritesMenu::Accept_14092cb20(FxDelegateHandler__CallbackProcessor* processor /* src: GUESS (medium) */) {
     SKD_FN(14092cb20);
     long long ret;  // src: GUESS (medium) last vcall result
@@ -582,13 +553,13 @@ long long FavoritesMenu::Accept_14092cb20(FxDelegateHandler__CallbackProcessor* 
     GString_ctor_fc860(&last, str_ItemSelect);
     // Final callback is FavoritesMenu::OnSelectionChanged (sub_14092ccd0).
     ret = ((long long (*)(void*, unsigned long long*, void (*)()))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)processor)->Process)(processor, &last, FavoritesMenu_ItemSelect);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14092cb20_xFFFFFFFFFFFFFFFCull*)(last & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(last & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1)
         return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(last & 0xFFFFFFFFFFFFFFFCull));
     return ret;  // src: GUESS (low)
 }
 
 // sub_14092d0d0  name: FavoritesMenu::UseHotkeyItem  // src: LE_MAP (?UseHotkeyItem@FavoritesMenu@@SAXD@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 4.9)
-// sub_14092d0d0: equips or toggles a favorited spell, shout, or inventory item bound to a hotkey slot.
+// sub_14092d0d0: Equips or unequips the spell, shout or item on the given hotkey.
 // static
 bool FavoritesMenu::UseHotkeyItem(unsigned char hotkeySlot /* src: GUESS (medium) */, long long equipSlot /* src: GUESS (medium) */) {
     SKD_FN(14092d0d0);
@@ -681,7 +652,7 @@ bool FavoritesMenu::UseHotkeyItem(unsigned char hotkeySlot /* src: GUESS (medium
 }
 
 // sub_14092d7a0  name: FavoritesMenu::CleanupFavorites  // src: LE_MAP (?CleanupFavorites@FavoritesMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 9.0)
-// sub_14092d7a0: clears entry array and GFxValue ItemList.entryList
+// sub_14092d7a0: Empties the entry list of the menu and of the movie.
 void FavoritesMenu::CleanupFavorites() {
     SKD_FN(14092d7a0);
     Holder* self = (Holder*)this;
@@ -704,7 +675,7 @@ void FavoritesMenu::CleanupFavorites() {
 }
 
 // sub_14092cc30  name: FavoritesMenu::FadeDone  // src: EXE (FxDelegate callback "FadeDone" registered by sub_14092cb20, vtable slot of that class)
-// sub_14092cc30: if a1->+0x18 set, call sub_1401b47f0 and latch table entry at a1->+0x28 into globals.
+// sub_14092cc30: Closes the menu once the fade is done and remembers the selection.
 void FavoritesMenu::FadeDone() {
     SKD_FN(14092cc30);
     FxDelegateArgs* self /* src: GUESS (high) */ = (FxDelegateArgs*)this;
@@ -730,7 +701,7 @@ void FavoritesMenu::FadeDone() {
 }
 
 // sub_14092ccd0  name: FavoritesMenu::ItemSelect  // src: EXE (FxDelegate callback "ItemSelect" registered by sub_14092cb20, vtable slot of that class)
-// sub_14092ccd0: Scaleform callback forwarding 0.0/1.0 selection to sub_14092df60
+// sub_14092ccd0: Selects the highlighted favorite.
 void FavoritesMenu::ItemSelect() {
     SKD_FN(14092ccd0);
     Struct_14092ccd0_callbackData* callbackData /* src: GUESS (medium) */ = (Struct_14092ccd0_callbackData*)this;

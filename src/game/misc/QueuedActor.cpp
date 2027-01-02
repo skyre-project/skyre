@@ -2,6 +2,7 @@
 // Layout: types/QueuedActor.h
 #include "mem_context.h"
 #include "types/GarbageCollector.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -26,41 +27,6 @@ struct Struct_release_ref_a0_9 {
 };
 }
 
-namespace {
-// Struct_140198870_releaseRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140198870_releaseRef {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401987a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401987a0_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1401987a0_obj) == 0x1B, "Struct_1401987a0_obj layout");
-}
-
-namespace {
-// Struct_140198870_resolvedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140198870_resolvedRef {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140198870_resolvedRef) == 0x1B, "Struct_140198870_resolvedRef layout");
-}
-
-namespace {
-// Struct_14019b5e0_primaryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14019b5e0_primaryRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14019b5e0_primaryRef) == 0x10, "Struct_14019b5e0_primaryRef layout");
-}
 extern "C" char DAT_1417ef750[];
 extern "C" char DAT_1417ef828[];
 struct GarbageCollector;
@@ -164,7 +130,7 @@ void QueuedActor::ProcessHandleTarget() {
     char* resolved = nullptr;  // src: GUESS (medium) -- out-param of sub_14017ed00
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &resolved);
     ref.p = resolved;
-    Struct_1401987a0_obj* obj = (Struct_1401987a0_obj*)resolved;  // src: GUESS (medium) -- same pointer, null-checked
+    TESObjectREFR* obj = (TESObjectREFR*)resolved;  // src: GUESS (medium) -- same pointer, null-checked
     if (obj) {
         // type byte at +0x1a must be 0x3e to take the call
         Actor* typed = (Actor*)((obj->formType == 0x3e) ? (char*)obj : nullptr);  // src: GUESS (medium)
@@ -184,7 +150,7 @@ void QueuedActor::QueueAdditionalAnimations(void* eventContext /* src: GUESS (lo
     SKD_FN(140198870);
     unsigned handleWords[2];  // src: GUESS (medium) (input handle for GetSmartPointer)
     handleWords[0] = this->refHandle;
-    Struct_140198870_resolvedRef* resolvedRef = 0;  // src: GUESS (medium) (out-param of GetSmartPointer)
+    TESObjectREFR* resolvedRef = 0;  // src: GUESS (medium) (out-param of GetSmartPointer)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleWords, &resolvedRef);
     long long releaseRef = (long long)resolvedRef;  // src: GUESS (medium) (ref released at the end)
 
@@ -246,7 +212,7 @@ void QueuedActor::QueueAdditionalAnimations(void* eventContext /* src: GUESS (lo
     }
 
     if (releaseRef != 0) {
-        long prevRefs = _InterlockedExchangeAdd((long*)&((Struct_140198870_releaseRef*)releaseRef)->refCount[0], -1);  // src: GUESS (medium) (refcount before release)
+        long prevRefs = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)releaseRef)->_refCount)[0], -1);  // src: GUESS (medium) (refcount before release)
         if (((prevRefs - 1) & 0x3ff) == 0) {
             long long releaseBase = releaseRef + 0x20;  // src: GUESS (medium) (embedded object for final release)
             ((NiRefObject*)releaseBase)->DeleteThis();
@@ -258,7 +224,7 @@ void QueuedActor::QueueAdditionalAnimations(void* eventContext /* src: GUESS (lo
 void QueuedActor::Destruct() {
     SKD_FN(14019b5e0);
     // Release the primary refcounted member; last reference calls its virtual dtor (slot 0).
-    Struct_14019b5e0_primaryRef* primaryRef = (Struct_14019b5e0_primaryRef*)this->queuedHelmet;  // src: GUESS (low)
+    CountedObject* primaryRef = (CountedObject*)this->queuedHelmet;  // src: GUESS (low)
     if (primaryRef && _InterlockedExchangeAdd((volatile long*)&primaryRef->refCount, -1) == 1)
         ((PolymorphicObject*)primaryRef)->DeletingDtor(1);
     // Same release pattern for the secondary refcounted member.
@@ -270,7 +236,7 @@ void QueuedActor::Destruct() {
 }
 
 // sub_14019bf90  name: QueuedActor::~QueuedActor  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedActor, by order between named slots)
-// sub_14019bf90: scalar deleting dtor (base dtor, optional free of 0x2e0-byte object, returns this)
+// sub_14019bf90: Destroys the object; the caller's flag says whether its memory is freed too.
 QueuedActor* QueuedActor::DeletingDtor(unsigned int flags) {
     SKD_FN(14019bf90);
     this->QueuedReference::Destruct();

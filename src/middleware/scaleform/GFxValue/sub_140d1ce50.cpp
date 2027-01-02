@@ -1,6 +1,7 @@
 // name: GHashNode<GASBuiltinType, GPtr<GASObject>, GFixedSizeHash<GASBuiltinType> >::operator=  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.967, 1 matched callees agree; declared void GHashNode<GASBuiltinType,GPtr<GASObject>,GFixedSizeHash<GASBuiltinType> >::operator=(GHashNode<GASBuiltinType,GPtr<GASObject>,GFixedSizeHash<GASBuiltinType> >::NodeRef const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASBitmapFilterCtorFunction.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140d1ce50_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -8,16 +9,6 @@ struct Struct_140d1ce50_unk08 {
     unsigned char _pad_0[0x10];
     unsigned int refCount;  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d1ce50_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1ce50_v4 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d1ce50_v4) == 0x18, "Struct_140d1ce50_v4 layout");
 }
 
 namespace {
@@ -37,11 +28,11 @@ extern "C" long long sub_140d1ce50(Struct_140d1ce50_a1* self /* src: GUESS (medi
     void** unk08 = (void**)object->pRCC;
     if ((*unk08))
         *(unsigned*)((char*)*unk08 + 0x10) = (*(unsigned*)&((Struct_140d1ce50_unk08*)(*unk08))->refCount + 1) & 0x8fffffffu;
-    Struct_140d1ce50_v4* oldObject = (Struct_140d1ce50_v4*)self->filterObject;
+    GRefCountBaseGC_323* oldObject = (GRefCountBaseGC_323*)self->filterObject;
     if (oldObject) {
-        unsigned unk10 = oldObject->refCount;
+        unsigned unk10 = oldObject->RefCount;
         if ((unk10 & 0x3ffffffu) != 0) {
-            oldObject->refCount = unk10 - 1;
+            oldObject->RefCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)oldObject);
         }
     }

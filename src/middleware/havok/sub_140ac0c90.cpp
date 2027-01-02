@@ -1,5 +1,6 @@
 // name: hkScanReportUtil::calcReferencedObjectRootBlocks  // src: HAVOK_SDK (between matched neighbours of the same object 0.698, 2 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkScanReportUtil::calcReferencedObjectRootBlocks(hkTrackerScanSnapshot const *,hkPointerMap<hkTrackerScanSnapshot::Block const *,int,hkContainerHeapAllocator> &,hkArray<hkTrackerScanSnapshot::Block const *,hkContainerHeapAllocator> &))
 // Collects the blocks that hold an object with virtual functions, as a set and as a list.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkTrackerScanSnapshot.h"
 #include "types/hkTrackerScanSnapshot__Block.h"
 #include "types/hkTrackerTypeLayout.h"

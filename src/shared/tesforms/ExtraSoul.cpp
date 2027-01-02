@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14018fc20  name: ExtraSoul::~ExtraSoul  // src: COMMONLIB (vtable slot 0x0: ~ExtraSoul() override = default)
-// BSExtraData scalar deleting destructor: set vftable, if (flag & 1) free(this, 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraSoul* ExtraSoul::DeletingDtor(unsigned int flag) {
     SKD_FN(14018fc20);
     *(void**)this = BSExtraData_vftable;

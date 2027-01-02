@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/TESCamera.h"
 
+struct LocalMapCamera__DefaultState;
 struct NiCamera;
 struct NiNode;
 struct TESCameraState;
@@ -33,7 +34,7 @@ struct LocalMapCamera : public TESCamera {
 
     clib::NiPoint3 maxExtent;                 // 38  NiPoint3
     clib::NiPoint3 minExtent;                 // 44  NiPoint3
-    void* defaultState;                       // 50  BSTSmartPointer<DefaultState>
+    LocalMapCamera__DefaultState* defaultState;  // 50  BSTSmartPointer<DefaultState>  // type src: FO4_PDB
     NiCamera* camera;                         // 58  NiPointer<NiCamera>
     float zRotation;                          // 60
     uint32_t pad64;                           // 64  std::uint32_t

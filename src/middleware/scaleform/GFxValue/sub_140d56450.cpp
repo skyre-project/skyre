@@ -1,6 +1,8 @@
 // name: GFx_SpriteAttachBitmap  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.533, 10 matched callees agree; declared void GFx_SpriteAttachBitmap(GASFnCall const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
+#include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 // sub_140d56450: Scaleform GFx GASMovieClipProto::AttachBitmap
@@ -59,24 +61,6 @@ struct Struct_140d56450_v18 {
     char* spriteDef;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v18) == 0x20, "Struct_140d56450_v18 layout");
-}
-
-namespace {
-// Struct_140d56450_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d56450_v22 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d56450_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d56450_v22) == 0xF8, "Struct_140d56450_v22 layout");
-}
-
-namespace {
-// Struct_140d56450_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d56450_v23 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d56450_v23) == 0x14, "Struct_140d56450_v23 layout");
 }
 
 namespace {
@@ -237,14 +221,14 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
         return;
 
     char* bitmapArgument = GASFnCall_Arg(object, 0);
-    Struct_140d56450_v7* bitmapObject = (Struct_140d56450_v7*)GASValue_ToObject(bitmapArgument, (long long*)(Struct_140d56450_v22*)object->Env);
+    Struct_140d56450_v7* bitmapObject = (Struct_140d56450_v7*)GASValue_ToObject(bitmapArgument, (long long*)object->Env);
     if (bitmapObject &&
         (bitmapObject->refCount = (bitmapObject->refCount + 1) & 0x8FFFFFFF,
          (*(unsigned int(__fastcall**)(char*))(bitmapObject->objectInterface + 0x10))((char*)&bitmapObject->objectInterface) == 0x1A)) {
         int64_t pimageResource = bitmapObject->pimageResource;
         if (pimageResource) {
             Val* depthArgument = (Val*)GASFnCall_Arg(object, 1);
-            double depthNumber = GASValue_ToNumber(depthArgument, (char*)(Struct_140d56450_v22*)object->Env);
+            double depthNumber = GASValue_ToNumber(depthArgument, (char*)object->Env);
 
             DisplayDesc desc1;
             __m128 x1 = _mm_loadu_ps((const float*)GRenderer_Cxform_Identity_BlueAlpha);
@@ -277,12 +261,12 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                 unsigned char bilinear;
                 if (object->NArgs >= 4) {
                     char* smoothingArgument = GASFnCall_Arg(object, 3);
-                    bilinear = GASValue_ToBool(smoothingArgument, (long long)(Struct_140d56450_v22*)object->Env);
+                    bilinear = GASValue_ToBool(smoothingArgument, (long long)object->Env);
                 } else {
                     bilinear = 0;
                 }
 
-                GFxMovieRoot* proot = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)(Struct_140d56450_v22*)object->Env);
+                GFxMovieRoot* proot = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)object->Env);
                 Struct_140d56450_v16* imageMovieDef = (Struct_140d56450_v16*)GFxMovieRoot_CreateImageMovieDef(proot, pimageResource, bilinear, (__int64)str_Empty_19, 0);
                 if (imageMovieDef) {
                     GMemoryHeap* heap = (GMemoryHeap*)proot->pHeap;
@@ -303,7 +287,7 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                             desc2.f00 = _mm_setzero_ps();
                             desc2.f18 = transformRows[0];
                             __m128 cxformRow = transformRows[1];
-                            Struct_140d56450_v22* unk30 = (Struct_140d56450_v22*)object->Env;
+                            GASEnvironment* unk30 = object->Env;
                             desc2.f50 = 0;
                             desc2.f28 = cxformRow;
                             desc2.f5c = 0x4000000;
@@ -313,7 +297,7 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                             desc2.f4c = mat.m11;
                             desc2.f58 = 1;
 
-                            Struct_140d56450_refObj* refObj = (unk30->globalContext)->unk10;
+                            Struct_140d56450_refObj* refObj = (((Struct_140d56450_unkF0 *)unk30->StringContext_pContext))->unk10;
                             id = refObj;
                             ++refObj->refCount;
 
@@ -323,8 +307,8 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                             GFxSprite_ReplaceDisplayObject_652c0((char*)parent, (__int64)&desc1, sprite, (char*)&id);
                             (*(void(__fastcall**)(char*, uint64_t))(*(uint64_t*)parent + 0x40))((char*)parent, 0);
 
-                            Struct_140d56450_v23* nameNode = (Struct_140d56450_v23*)id;
-                            if ((--nameNode->refCount) == 0)
+                            GASStringNode* nameNode = (GASStringNode*)id;
+                            if ((--nameNode->RefCount) == 0)
                                 GASStringNode_ReleaseNode((Obj*)nameNode);
 
                             void* gHeap = GMemory_pGlobalHeap;

@@ -8,12 +8,14 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
+extern "C" clib::BSTScatterTableBody g_TESTopicInfo_Load_data;  // the whole hash map
 
 extern "C" unsigned char sub_1403f0ab0(char* a);
 extern "C" unsigned int ListNode_CountNonNullItems(void* a);  // 1403f0ad0
 extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 
 extern "C" __declspec(dllimport) __int64 _time64(__int64* timer);
@@ -41,15 +43,10 @@ struct ListNode {
     }
 };
 
-struct BucketEntry {
-    unsigned long long key;
-    ListNode* value;
-    BucketEntry* next;
-};
 
 }  // namespace
 
-extern "C" unsigned int sub_1403eeeb0(Actor* ctxA /* src: GUESS (low) */, Actor* ctxB /* src: GUESS (low) */, ListNode* initialList /* src: GUESS (medium) */, TESTopic* chainSeed /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: chainSeed -> TESTopic)
+extern "C" unsigned int sub_1403eeeb0(Actor* ctxA /* src: GUESS (low) */, Actor* ctxB /* src: GUESS (low) */, ListNode* initialList /* src: GUESS (medium) */, TESTopic* chainSeed /* src: GUESS (low) */) throw(...) {  // src: GUESS (confidence: low) (read off the code: chainSeed -> TESTopic)
     ListNode* list = initialList;
     Actor* ctx1 = ctxA;
     unsigned int count = 0;
@@ -115,24 +112,7 @@ extern "C" unsigned int sub_1403eeeb0(Actor* ctxA /* src: GUESS (low) */, Actor*
                         unsigned long long key = (unsigned long long)created->info;
                         if (key) {
                             ListNode* candidates = nullptr;
-                            unsigned int hash = 0;
-                            BSCRC32_CRC_8Bytes(&hash, key);
-                            char* table = g_TESTopicInfo_KillSDM_ptr;
-                            if (table) {
-                                unsigned int mask = g_TESTopicInfo_KillSDM_qword - 1;
-                                BucketEntry* entry = (BucketEntry*)(table + 0x18ULL * (hash & mask));
-                                if (entry->next != nullptr) {
-                                    BucketEntry* sentinel = (BucketEntry*)g_TESTopic_RebuildRandomizedChainList_pBucketEntry;
-                                    while (entry->key != key) {
-                                        entry = entry->next;
-                                        if (entry == sentinel) {
-                                            goto lookup_done;
-                                        }
-                                    }
-                                    candidates = entry->value;
-                                }
-                            }
-                        lookup_done:
+                            hash_map::TableOf<uint64_t, ListNode*>(g_TESTopicInfo_Load_data).GetAt(key, candidates);
                             unsigned int cand_count = 0;
                             if (candidates) {
                                 ListNode* cur = candidates;

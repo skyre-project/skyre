@@ -1,6 +1,7 @@
 // name: SkyrimVM::InventoryFilter::SaveFormIDs  // src: GUESS (confidence: high) (writes every form id of a set to the save; callers run it on both sets of an inventory filter)
 // sub_1409eab50: advance table iterator over occupied slots, filtering via sub_1409cf9b0; returns running flag
 #include <stdint.h>
+#include "types/_nested.h"
 struct BSStorage;
 
 namespace {
@@ -22,20 +23,9 @@ struct Struct_1409eab50_filter {
 static_assert(sizeof(Struct_1409eab50_filter) == 0x10, "Struct_1409eab50_filter layout");
 }
 
-namespace {
-// Struct_1409eab50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409eab50_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x18];
-    void* entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409eab50_table) == 0x30, "Struct_1409eab50_table layout");
-}
-
 extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a, unsigned int b);  // 1409cf9b0
 
-extern "C" unsigned int sub_1409eab50(Struct_1409eab50_table* table /* src: GUESS (low) */, Struct_1409eab50_filter* filter /* src: GUESS (low) */) {
+extern "C" unsigned int sub_1409eab50(clib::BSTScatterTable* table /* src: GUESS (low) */, Struct_1409eab50_filter* filter /* src: GUESS (low) */) {
     char* entries = (char*)table->entries;  // src: GUESS (medium) table entry array at +0x28
     Struct_1409eab50_cur* cur = 0;  // src: GUESS (medium) current entry cursor
     char* end = 0;  // src: GUESS (medium) one past the last entry

@@ -14,6 +14,7 @@
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include <windows.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiExtraData.h"
 #include "types/NiObjectNET.h"
@@ -42,19 +43,6 @@ struct Struct_140fe0f10_bucket {
 static_assert(sizeof(Struct_140fe0f10_bucket) == 0x18, "Struct_140fe0f10_bucket layout");
 }
 
-namespace {
-// Struct_140fe0960_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fe0960_slots {
-    unsigned char _pad_0[0x80];
-    unsigned char objects[0x8];           // 80  src: GUESS (low) (field of BSPSysArrayEmitter)
-    void* table;                        // 88  src: GUESS (low)
-    unsigned char _pad_90[0x2];
-    unsigned short objectsSize;               // 92  src: GUESS (low) (field of BSPSysArrayEmitter)
-    unsigned short avObjectUsedCount;               // 94  src: GUESS (low) (field of BSPSysArrayEmitter)
-    unsigned char _pad_96[0x2];
-};
-static_assert(sizeof(Struct_140fe0960_slots) == 0x98, "Struct_140fe0960_slots layout");
-}
 extern "C" void NiPSysVolumeEmitter_CopyMembers();  // 140fc0300
 extern "C" void* BSPSysArrayEmitter_ctor_e1390(void* p);  // 140fe1390
 extern "C" void NiTPointerArray_Resize(char* p, unsigned int n);  // 140fe2070
@@ -90,25 +78,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141a6cc98[];
 struct NiAVObject;
 struct NiUpdateData;
-namespace {
-// Struct_140fe11c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe11c0_self {
-    unsigned char _pad_0[0x80];
-    unsigned char objects[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPSysArrayEmitter)
-};
-static_assert(sizeof(Struct_140fe11c0_self) == 0x88, "Struct_140fe11c0_self layout");
-}
 extern "C" void ReleaseRefCountedEntries_e1df0(void* self);  // 140fe1df0
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" void sub_140fe1440(void* self, void* arg);
-namespace {
-// Struct_140fe1390_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe1390_self {
-    unsigned char _pad_0[0x80];
-    unsigned char objects[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPSysArrayEmitter)
-};
-static_assert(sizeof(Struct_140fe1390_self) == 0x88, "Struct_140fe1390_self layout");
-}
 namespace {
 // Struct_140fe1390_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe1390_arr {
@@ -141,9 +113,9 @@ struct HoldRef {
 char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* src: GUESS (low) */) {
     SKD_FN(140fe0960);
     BSPSysArrayEmitter* block = (BSPSysArrayEmitter*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium)
-    Struct_140fe0960_slots* slots;  // src: GUESS (medium) (slot table record)
+    BSPSysArrayEmitter* slots;  // src: GUESS (medium) (slot table record)
     if (block)
-        slots = (Struct_140fe0960_slots*)BSPSysArrayEmitter_ctor_e1390(block);  // src: GUESS (low)
+        slots = (BSPSysArrayEmitter*)BSPSysArrayEmitter_ctor_e1390(block);  // src: GUESS (low)
     else
         slots = 0;
     ((void (*)(char*, char*, char*))NiPSysVolumeEmitter_CopyMembers)((char*)this, (char*)slots, (char*)srcRecord);
@@ -159,7 +131,7 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
             char* srcTable = (char*)this->objectsBase;  // src: GUESS (medium)
             char* dstTable;  // src: GUESS (medium)
             if (count < slots->objectsSize) {
-                dstTable = (char*)slots->table;
+                dstTable = (char*)slots->objectsBase;
                 if (*(long long*)(srcTable + offset) == (long long)EmptyGrowSlot()) {
                     if (*(long long*)(offset + dstTable) != (long long)EmptyGrowSlot())
                         --slots->avObjectUsedCount;
@@ -170,7 +142,7 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
                 slots->objectsSize = count + 1;
                 if (*(long long*)(srcTable + offset) != (long long)EmptyGrowSlot())
                     ++slots->avObjectUsedCount;
-                dstTable = (char*)slots->table;
+                dstTable = (char*)slots->objectsBase;
             }
             Struct_140fe0960_slot* slot = (Struct_140fe0960_slot*)(offset + dstTable);  // src: GUESS (medium)
             NiRefObject* oldRef = (NiRefObject*)slot->ref;  // src: GUESS (medium)
@@ -191,30 +163,12 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
 // sub_140fe0f10: resolves 64-bit keys in a scatter table and updates a refcounted array at +0x80
 void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(140fe0f10);
-    unsigned int hashOut;  // src: GUESS (medium)
     unsigned int hashIn;  // src: GUESS (medium)
 
     this->NiPSysVolumeEmitter::ProcessClone((long long)arCloneData);
-    BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)this);
-
-    uint64_t tableBase = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)
-    if (!tableBase) {
+    BSPSysArrayEmitter* slot;
+    if (!hash_map::TableOf<uint64_t, BSPSysArrayEmitter*>(arCloneData->cloneMap).Find((unsigned long long)this, slot))
         return;
-    }
-
-    Struct_140fe0f10_bucket* bucket = (Struct_140fe0f10_bucket*)(tableBase + 24ULL * (hashOut & (arCloneData->cloneMap.capacity - 1)));  // src: GUESS (medium)
-    if (bucket->next == 0) {
-        return;
-    }
-
-    while (bucket->key != (unsigned long long)this) {
-        bucket = (Struct_140fe0f10_bucket*)bucket->next;
-        if (bucket == arCloneData->cloneMap.sentinel) {
-            return;
-        }
-    }
-
-    BSPSysArrayEmitter* slot = (BSPSysArrayEmitter*)bucket->clone;  // src: GUESS (medium)
     unsigned int count = slot->objectsSize;  // src: GUESS (medium)
     unsigned int matched = 0;  // src: GUESS (low)
 
@@ -302,7 +256,7 @@ void BSPSysArrayEmitter::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
 }
 
 // sub_140fe1be0  name: BSPSysArrayEmitter::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysArrayEmitter@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysArrayEmitter; was: BSPSysArrayEmitter::~BSPSysArrayEmitter (src: FNV_XBOX_PDB))
-// Deleting-dtor style thunk: set vtable at +0x80, release member at +0x88, base cleanup, optional sized free (0x98).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPSysArrayEmitter* BSPSysArrayEmitter::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140fe1be0);
     this->objects = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
@@ -318,7 +272,7 @@ void* BSPSysArrayEmitter::SetupArray() {
     SKD_FN(140fe11c0);
     NiPSysVolumeEmitter* self /* src: GUESS (high) */ = this;
     NiNode* found = 0;  // src: GUESS (low)
-    ReleaseRefCountedEntries_e1df0(((Struct_140fe11c0_self*)self)->objects);
+    ReleaseRefCountedEntries_e1df0(&((BSPSysArrayEmitter*)self)->objects);
     NiNode* obj = self->emitterObj;  // src: GUESS (medium) (field at 0x70, run-time NiNode)
     if (obj) {
         NiNode* child = obj->AsNode();  // src: GUESS (low) (vtbl slot 3, AsNode-like)
@@ -342,7 +296,6 @@ void* BSPSysArrayEmitter::SetupArray() {
 }
 
 // sub_140fe1390  name: BSPSysArrayEmitter::BSPSysArrayEmitter  // src: FO4_PDB (order: between 140fe1270 and 140fe1b40; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 79, here 88)
-// sub_140fe1390: BSPSysArrayEmitter ctor (base ctor call, vptrs, embedded NiTPrimitiveArray init)
 __int64 BSPSysArrayEmitter::Construct_140fe1390() {
     SKD_FN(140fe1390);
     __int64 obj /* src: GUESS (high) */ = (__int64)this;
@@ -351,7 +304,7 @@ __int64 BSPSysArrayEmitter::Construct_140fe1390() {
     self->Construct_140fc05f0();
     *(void**)self = BSPSysArrayEmitter_vftable;
     self_->type = 2;
-    Struct_140fe1390_arr* arr = (Struct_140fe1390_arr*)((Struct_140fe1390_self*)self)->objects;  // src: GUESS (medium) embedded array at +0x80
+    Struct_140fe1390_arr* arr = (Struct_140fe1390_arr*)&((BSPSysArrayEmitter*)self)->objects;  // src: GUESS (medium) embedded array at +0x80
     arr->capacityAndSize = 0;
     arr->countAndGrowth = 0x10000;
     arr->storage = 0;

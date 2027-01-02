@@ -1,16 +1,8 @@
 // name: ConstructNamedRecord  // src: GUESS (confidence: low) (zeroes a 0x80-byte record, stores two BSStrings, a refcounted pair, flags and a tail value)
 // Initializes a 0x80-byte record: two BSStr members, a refcounted pointer copy, a functor result, and a tail value.
 #include <windows.h>
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1405774d0_ctrlBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405774d0_ctrlBlock {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405774d0_ctrlBlock) == 0xC, "Struct_1405774d0_ctrlBlock layout");
-}
 
 // Opaque_1405774d0_tail: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405774d0_tail;
@@ -66,7 +58,7 @@ extern "C" char* sub_1405774d0(Struct_1405774d0_record* record /* src: GUESS (me
     record->sharedTarget = 0;
     record->controlBlock = 0;
     // Take a reference on the control block before copying the pair into the record.
-    Struct_1405774d0_ctrlBlock* ctrlBlock = (Struct_1405774d0_ctrlBlock*)refPair->controlBlock;  // src: GUESS (medium)
+    CountedObject* ctrlBlock = (CountedObject*)refPair->controlBlock;  // src: GUESS (medium)
     if (ctrlBlock)
         _InterlockedIncrement((volatile long*)&ctrlBlock->refCount);
     record->sharedTarget = refPair->sharedTarget;

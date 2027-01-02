@@ -154,19 +154,6 @@ struct Tracker {
 };
 static_assert(__builtin_offsetof(Tracker, lock) == 0x6c, "layout");
 }
-namespace {
-// Struct_1407b72f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b72f0_self {
-    int liveEntryCount;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x24];
-    void* witnessHandles;  // +28  src: GUESS (low) (field of Crime)
-    unsigned char _pad_30[0x8];
-    int count;  // 38  src: GUESS (low)
-    unsigned char _pad_3C[0x30];
-    unsigned char lock[0x4];  // 6C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (Crime::Lock)
-};
-static_assert(sizeof(Struct_1407b72f0_self) == 0x70, "Struct_1407b72f0_self layout");
-}
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 
 // sub_1407b6e80  name: Crime::~Crime  // src: LE_MAP (??1Crime@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -189,9 +176,9 @@ void Crime::Destruct_1407b6e80() {
 // array), then decrement the live-entry counter self[0].
 void Crime::RemoveActorKnowList(int* key /* src: GUESS (medium) */) {
     SKD_FN(1407b72f0);
-    Struct_1407b72f0_self* self /* src: GUESS (high) */ = (Struct_1407b72f0_self*)this;
-    LockN guard(((char*)&self->lock));  // src: GUESS (medium)
-    unsigned count = self->count;  // src: GUESS (high) (array count at +0x38 per header comment)
+    Crime* self /* src: GUESS (high) */ = this;
+    LockN guard(((char*)&self->witnessLock));  // src: GUESS (medium)
+    unsigned count = self->witnessCount;  // src: GUESS (high) (array count at +0x38 per header comment)
     if (count != 0) {
         unsigned found = 0xffffffffu;  // src: GUESS (medium) (index of first match, 0xffffffff = none)
         unsigned i = 0;  // src: GUESS (high) (loop index over the array)
@@ -205,12 +192,12 @@ void Crime::RemoveActorKnowList(int* key /* src: GUESS (medium) */) {
         if (found != 0xffffffffu) {
         remove:
             if (count == 1) {
-                if (self->witnessHandles != 0) self->count = 0;
+                if (self->witnessHandles != 0) self->witnessCount = 0;
             } else {
-                BSTArrayBase_MoveItems(&self->count, self->witnessHandles, found, found + 1, count - found - 1, 4);
-                self->count += -1;
+                BSTArrayBase_MoveItems(&self->witnessCount, self->witnessHandles, found, found + 1, count - found - 1, 4);
+                (*(int*)&self->witnessCount) += -1;
             }
-            self->liveEntryCount += -1;
+            (*(int*)&self->refCount) += -1;
         }
     }
 }

@@ -5,6 +5,8 @@
 // point up via sub_1411e3a50, wraps the result in a temporary (sub_1411b6900 / dtor sub_1411b6ab0) and copies it
 // to result_pt (sub_1411b6ae0). A successful direct hit returns FLT_MAX. Otherwise result_pt = rec and the result is dx^2+dy^2.
 #include "types/Struct_1411b6900.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingLocation.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSNavmesh;
@@ -12,29 +14,6 @@ struct BSNavmesh;
 // Opaque_14086ba70_query_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086ba70_query_ctx;
 
-namespace {
-// Struct_14086ba70_rec_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14086ba70_rec::unk10; class not known)
-struct Struct_14086ba70_rec_unk10 {
-    unsigned char _pad_0[0x28];
-    void* unk28;  // 28
-};
-static_assert(sizeof(Struct_14086ba70_rec_unk10) == 0x30, "Struct_14086ba70_rec_unk10 layout");
-}
-
-namespace {
-// Struct_14086ba70_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086ba70_rec {
-    float posX;                        // 00  src: GUESS (medium)
-    float posY;                        // 04  src: GUESS (medium)
-    float posZ;                        // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    Struct_14086ba70_rec_unk10* navMesh;  // 10  src: GUESS (low) (field of BSPathingLocation)
-    unsigned char _pad_18[0x10];
-    unsigned short index;  // 28  src: GUESS (medium)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_14086ba70_rec) == 0x30, "Struct_14086ba70_rec layout");
-}
 extern "C" char BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);  // 1411b7080
 extern "C" char CombatNavmeshSearchT_WalkLineToTarget(void* query, void* scratch1, void* scratch2, void* out);  // 14086ca50
@@ -78,15 +57,15 @@ struct TmpGuard {
 };
 }
 
-extern "C" float sub_14086ba70(Struct_14086ba70_rec* rec /* src: GUESS (high) */, Opaque_14086ba70_query_ctx* query_ctx /* src: GUESS (medium) */, float* result_pt /* src: GUESS (medium) */) {
+extern "C" float sub_14086ba70(BSPathingLocation* rec /* src: GUESS (high) */, Opaque_14086ba70_query_ctx* query_ctx /* src: GUESS (medium) */, float* result_pt /* src: GUESS (medium) */) {
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(rec) && BSPathingLocation_HasNavMeshData(rec)) {
         Probe probe;  // src: GUESS (medium)
-        probe.cell = rec->navMesh->unk28;
-        probe.idx = rec->index;
+        probe.cell = rec->navMesh->navMesh;
+        probe.idx = rec->triangle;
         probe.id = 0xffffffffu;
-        probe.x = rec->posX;
-        probe.y = rec->posY;
-        probe.z = rec->posZ;
+        probe.x = rec->location.x;
+        probe.y = rec->location.y;
+        probe.z = rec->location.z;
         // 0x28 navmesh hit {mesh; u16 poly @8; u32 edge @0x10; point @0x18}: the callee writes all of it (retail: the point
         // passed to sub_1411e3a50 / sub_1411b6900 is this record's +0x18)
         Out out;  // src: GUESS (medium)
@@ -108,7 +87,7 @@ extern "C" float sub_14086ba70(Struct_14086ba70_rec* rec /* src: GUESS (high) */
     } else {
         BSPathingLocation_assign(result_pt, rec);
     }
-    float dy = rec->posY - result_pt[1];  // src: GUESS (medium)
-    float dx = rec->posX - result_pt[0];  // src: GUESS (medium)
+    float dy = rec->location.y - result_pt[1];  // src: GUESS (medium)
+    float dx = rec->location.x - result_pt[0];  // src: GUESS (medium)
     return dy * dy + dx * dx;
 }

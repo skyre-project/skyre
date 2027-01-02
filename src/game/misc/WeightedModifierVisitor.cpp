@@ -8,7 +8,7 @@ extern "C" char DAT_141ac73e8[];
 extern "C" char DAT_141ac7428[];
 
 // sub_141226be0  name: WeightedModifierVisitor<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: FO4_PDB (WeightedModifierVisitor<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor', vtable sim 0.73)
-// WeightedModifierVisitor<BSTSmartPointer<IMovementParameters>> scalar deleting dtor: set vptr, optional free(this,8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 WeightedModifierVisitor* WeightedModifierVisitor::DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141226be0);
     // Reset the vtable pointer to this class's vtable before any free.

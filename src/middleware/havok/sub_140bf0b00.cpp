@@ -1,14 +1,6 @@
 // name: hkaRagdollInstance_SetConstraintMotorsOff  // src: GUESS (confidence: low) (for each boned constraint calls the motor function of its kind: limited hinge (2) or ragdoll (7))
 // sub_140bf0b00: iterate a 4-byte index array, dispatch each entry's virtual result (2 -> sub_140b64c60, 7 -> sub_140b65880).
-
-namespace {
-// Struct_140bf0b00_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bf0b00_o {
-    unsigned char _pad_0[0x18];
-    char* constraintData;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf0b00_o) == 0x20, "Struct_140bf0b00_o layout");
-}
+#include "types/hkpConstraintInstance.h"
 
 namespace {
 // Struct_140bf0b00_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -43,9 +35,9 @@ extern "C" char sub_140bf0b00(Struct_140bf0b00_a1* self /* src: GUESS (high) */)
         do {
             int idx = ((int*)self->constraintIndices)[i] - 1;
             if (idx >= 0) {
-                Struct_140bf0b00_o* o = (Struct_140bf0b00_o*)((char**)self->constraints)[idx];
+                hkpConstraintInstance* o = (hkpConstraintInstance*)((char**)self->constraints)[idx];
                 if (o) {
-                    char* d = o->constraintData;
+                    char* d = (char *)o->data;
                     if (d) {
                         int k = (*(int (**)(char*))(*(char**)d + 0x58))(d);
                         r = k;

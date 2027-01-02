@@ -2,6 +2,7 @@
 // Layout: types/AnimationClipDataSingleton.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AnimationClipDataSingleton.cpp.
 #include "types/AnimationClipDataSingleton.h"
+#include "types/BSFixedString.h"
 #include "task_msg_handle_lock_ref_helpers.h"
 #include "types/_nested.h"
 namespace {
@@ -17,8 +18,6 @@ static_assert(sizeof(Struct_14053f9d0_node) == 0x68, "Struct_14053f9d0_node layo
 }
 // Opaque_14053f9d0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14053f9d0_key;
-// Opaque_14053f9d0_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14053f9d0_out;
 extern "C" bool BSTHashMapBase_GetAt(void*, void*, void*);  // 1405414f0
 extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" void BSTArray_BSFixedString_dtor(void*);  // 1401c6510
@@ -48,7 +47,7 @@ struct NodeRef {
 bool AnimationClipDataSingleton::GetProjectRootBehavior(void* key__p, void* out__p) {
     SKD_FN(14053f9d0);
     Opaque_14053f9d0_key* key /* src: GUESS (low) */ = (Opaque_14053f9d0_key*)key__p;
-    Opaque_14053f9d0_out* out /* src: GUESS (medium) */ = (Opaque_14053f9d0_out*)out__p;
+    BSFixedString* out /* src: GUESS (medium) */ = (BSFixedString*)out__p;
     bool found = false;  // src: GUESS (medium) (result flag returned to the caller)
     NodeRef ref;
     if (BSTHashMapBase_GetAt(&this->clipGeneratorData, key, &ref.node) && ((Struct_14053f9d0_node*)ref.node)->hasRootBehavior != 0) {

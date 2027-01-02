@@ -1,5 +1,4 @@
 // name: std::allocator<T*>::deallocate  // src: GUESS (confidence: medium) (frees n*8 bytes pointer-sized elements through the aligned-free helper, matching the deallocate comm)
-// sub_14058fe10: cloned from sub_14010d550 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14058fe10: std::allocator<T*>::deallocate(this, ptr, count)
 
 // Opaque_14058fe10_block: an object the code only passes on; src: SHAPE (class not known)

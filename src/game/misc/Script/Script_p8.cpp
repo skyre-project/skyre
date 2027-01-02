@@ -1,10 +1,8 @@
 // Script: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Script.h
 #include "types/MemoryManager.h"
+#include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/Script.h"
-
-// Opaque_140342ac0_v2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140342ac0_v2;
 
 // Opaque_1403430c0_deallocResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403430c0_deallocResult;
@@ -19,12 +17,12 @@ extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  
 // Frees the old data buffer, then allocates, zeroes and copies src into a new buffer of `size` bytes via the MemoryManager.
 void* Script::SetCompileData(unsigned int size /* src: GUESS (high) */, const void* src /* src: GUESS (medium) */) {
     SKD_FN(1403430c0);
-    Opaque_140342ac0_v2* oldData = (Opaque_140342ac0_v2*)this->data;  // src: GUESS (high) -- previous buffer, freed below
+    SCRIPT_FUNCTION__ScriptData* oldData = this->data;  // src: GUESS (high) -- previous buffer, freed below
     Opaque_1403430c0_deallocResult* deallocResult = (Opaque_1403430c0_deallocResult*)reinterpret_cast<void* (*)(char*, void*, bool)>(MemoryManager_Deallocate_de6a0)((char*)&MemoryManager::Instance(), oldData, false);  // src: GUESS (low)
     this->data = 0;
     this->header.dataSize = size;
     if (size) {
-        Opaque_140342ac0_v2* newData = (Opaque_140342ac0_v2*)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium) -- new buffer
+        SCRIPT_FUNCTION__ScriptData* newData = (SCRIPT_FUNCTION__ScriptData*)MemoryManager::Instance().Allocate(size, 0, false);  // src: GUESS (medium) -- new buffer
         crt_memset(newData, 0, size);
         this->data = newData;
         return crt_memcpy(newData, src, this->header.dataSize);

@@ -32,17 +32,22 @@ struct Opaque_14159c460_data;
 struct Opaque_14159c580_data;
 
 extern "C" {
-extern __declspec(thread) int _Init_thread_epoch;
-void __cdecl _Init_thread_header(int* guard);
-void __cdecl _Init_thread_footer(int* guard);
-void __cdecl _Init_thread_abort(int* guard);
 int atexit(void(__cdecl*)(void));
 void dtor_1417c7440(void);
-extern char DAT_143699c20[];  // the singleton
-extern int DAT_143699e48;  // thread-safe static guard
 extern char vtbl_141b51c10[];  // BSWin32SaveDataSystemUtility::vftable
 }
 extern "C" void BSWin32SaveDataSystemUtility_dtor_9c280(void** a);  // 14159c280
+extern "C" void SKD_MAY_THROW(14159b0c0)(void* utility) throw(...);  // the constructor
+namespace {
+struct StaticUtility {  // the utility as a static object
+    alignas(8) unsigned char bytes[0x228];
+    __forceinline StaticUtility() {
+        SKD_MAY_THROW(14159b0c0)(this);
+        *(void**)bytes = vtbl_141b51c10;
+    }
+    __forceinline ~StaticUtility() { BSWin32SaveDataSystemUtility_dtor_9c280((void**)this); }
+};
+}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void sub_14159ad60(char* a, char* b);
 extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
@@ -249,27 +254,12 @@ struct Obj : Base {
 // static
 BSWin32SaveDataSystemUtility* BSWin32SaveDataSystemUtility::GetSingleton() {
     SKD_FN(14159a8d0);
-    BSWin32SaveDataSystemUtility* inst = (BSWin32SaveDataSystemUtility*)g_BSWin32SaveDataSystemUtility;  // src: GUESS (high) (singleton storage at DAT_143699c20)
-    if (BSWin32SaveDataSystemUtility_GetSingleton_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSWin32SaveDataSystemUtility_GetSingleton_guard);
-        if (BSWin32SaveDataSystemUtility_GetSingleton_guard == -1) {
-            try {
-                inst->Construct();
-                (*(void**)inst) = vtbl_141b51c10;
-                atexit(dtor_1417c7440);
-            } catch (...) {
-                _Init_thread_abort(&BSWin32SaveDataSystemUtility_GetSingleton_guard);
-                throw;
-            }
-            _Init_thread_footer(&BSWin32SaveDataSystemUtility_GetSingleton_guard);
-            return inst;
-        }
-    }
-    return inst;
+    static StaticUtility utility;
+    return (BSWin32SaveDataSystemUtility*)utility.bytes;
 }
 
 // sub_14159a970  name: BSWin32SaveDataSystemUtility::~BSWin32SaveDataSystemUtility  // src: COMMONLIB (vtable slot 0x0: virtual ~BSSaveDataSystemUtility())
-// sub_14159a970: call sub_14159c280(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x228); return a1
+// sub_14159a970: Destroys the object; the caller's flag says whether its memory is freed too.
 BSWin32SaveDataSystemUtility* BSWin32SaveDataSystemUtility::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14159a970);
     BSWin32SaveDataSystemUtility_dtor_9c280((void**)this);

@@ -1,7 +1,6 @@
 // name: ScopeFunctionTimer::ScopeFunctionTimer  // src: SCALEFORM_SDK (called from a matched function 0.775, 2 matched callees agree; declared ScopeFunctionTimer::ScopeFunctionTimer(GFxAmpViewStats *,unsigned long,unsigned int,AmpProfileLevel))
-// Opaque_140de72c0_a2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140de72c0_a2;
 // Opaque_140de72c0_v8: an object the code only passes on; src: SHAPE (class not known)
+#include "types/GFxAmpViewStats.h"
 struct Opaque_140de72c0_v8;
 // Opaque_140de72c0_v: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140de72c0_v;
@@ -20,7 +19,7 @@ static_assert(sizeof(Struct_140de72c0_a1) == 0x18, "Struct_140de72c0_a1 layout")
 extern "C" void* GTimer_GetProfileTicks();  // 140df0ed0
 extern "C" void GFxAmpViewStats_PushCallstack(void* p, unsigned int a, unsigned int b, void* c);  // 140deab40
 
-extern "C" void* sub_140de72c0(Struct_140de72c0_a1* self, Opaque_140de72c0_a2* viewStats, unsigned int swdHandle, unsigned int swfOffset) {
+extern "C" void* sub_140de72c0(Struct_140de72c0_a1* self, GFxAmpViewStats* viewStats, unsigned int swdHandle, unsigned int swfOffset) {
     self->viewStats = viewStats;
     self->swdHandle = swdHandle;
     self->swfOffset = swfOffset;

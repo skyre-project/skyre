@@ -208,7 +208,6 @@ void UpdateStarText::Destruct() {
 
 // sub_140981940  name: UpdateStarText::UpdateStarText  // src: GUESS (confidence: high) (placement-new of UpdateStarText, sets vtable, copies GFxValue array, caller is UpdatePerkText)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_140981940: UpdateStarText constructor
 void* UpdateStarText::Construct_140981940(void* a2__p, void* const* targetPtrs /* src: GUESS (low) */) {
     SKD_FN(140981940);
     void* self = (void*)this;

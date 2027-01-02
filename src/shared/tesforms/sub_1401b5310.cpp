@@ -32,7 +32,7 @@ struct INIPrefColl {
 };
 }
 
-extern "C" INISettingCollection* sub_1401b5310() {
+extern "C" INISettingCollection* sub_1401b5310() throw(...) {
     if (!INIPrefSettingCollection_SettingT_INIPrefSettingCollection_pCollection) {
         INIPrefColl* prefColl = new INIPrefColl;  // src: GUESS (medium) (allocated then published as singleton)
         INIPrefSettingCollection_SettingT_INIPrefSettingCollection_pCollection = prefColl;

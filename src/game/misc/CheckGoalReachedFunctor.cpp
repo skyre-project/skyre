@@ -47,7 +47,6 @@ extern "C" void ICheckEndReachedFunctor_dtor(ICheckEndReachedFunctor* a);  // 14
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411cc870  name: CheckGoalReachedFunctor::CheckGoalReachedFunctor  // src: FO4_PDB (CheckGoalReachedFunctor::CheckGoalReachedFunctor, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.911), agrees with candidate rank 1)
-// sub_1411cc870: CheckGoalReachedFunctor ctor (base ctor, zero +8, set vptr, return this)
 CheckGoalReachedFunctor* CheckGoalReachedFunctor::Construct() {
     SKD_FN(1411cc870);
     ICheckEndReachedFunctor_ctor(this);  // src: GUESS (low)

@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141acaf08[];
 
 // sub_141243c00  name: ISmoothingRayValidator::`scalar deleting destructor'  // src: FO4_PDB (ISmoothingRayValidator::`scalar deleting destructor', vtable sim 0.73)
-// ISmoothingRayValidator scalar deleting dtor: set vptr, conditionally free(this, 8)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ISmoothingRayValidator* ISmoothingRayValidator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141243c00);
     *(void**)this = ISmoothingRayValidator_vftable;

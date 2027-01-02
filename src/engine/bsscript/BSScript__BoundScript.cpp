@@ -76,17 +76,6 @@ struct TagScope_141498000 {
 };
 }
 namespace {
-// Struct_1414981d0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414981d0_table {
-    unsigned char _pad_0[0x8];
-    unsigned char type[0x8];            // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::BoundScript::sType)
-    unsigned int propertyCount;                 // 10  src: GUESS (low) (field of BSScript__BoundScript)
-    unsigned char _pad_14[0x4];
-    unsigned char properties[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__BoundScript)
-};
-static_assert(sizeof(Struct_1414981d0_table) == 0x20, "Struct_1414981d0_table layout");
-}
-namespace {
 // Struct_1414982c0_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414982c0_input {
     unsigned char _pad_0[0x8];
@@ -129,8 +118,6 @@ static_assert(sizeof(Struct_1414983b0_slot) == 0x10, "Struct_1414983b0_slot layo
 }
 // Opaque_1414983b0_items: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414983b0_items;
-// Opaque_1414983b0_memBlock: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414983b0_memBlock;
 namespace {
 // Struct_1414983b0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414983b0_table {
@@ -233,14 +220,6 @@ struct Struct_141498a40_srcEntry {
     unsigned char propertyValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141498a40_srcEntry) == 0x10, "Struct_141498a40_srcEntry layout");
-}
-namespace {
-// Struct_141498a40_container_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141498a40_container_el {
-    unsigned char propertyEntry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x18];
-};
-static_assert(sizeof(Struct_141498a40_container_el) == 0x20, "Struct_141498a40_container_el layout");
 }
 // Opaque_141498a40_defaultPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141498a40_defaultPtr;
@@ -357,7 +336,7 @@ int* BSScript__BoundScript::Create_141498000(volatile int** entries /* src: GUES
 // static
 void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium) */, void* table__p) {
     SKD_FN(1414981d0);
-    Struct_1414981d0_table* table /* src: GUESS (medium) */ = (Struct_1414981d0_table*)table__p;
+    BSScript__BoundScript* table /* src: GUESS (medium) */ = (BSScript__BoundScript*)table__p;
     AutoMemContext tag(MC_VM_BINDING);  // src: GUESS (low)
     // count = byte size at +0x10 / 8 (one 8-byte entry per item)
     unsigned int count = table->propertyCount >> 3;  // src: GUESS (medium)
@@ -369,7 +348,7 @@ void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium)
         void* items = count ? &table->properties : nullptr;  // src: GUESS (low)
         // low 3 bits of the +0x10 field are the type tag
         int type = (int)(table->propertyCount << 29) >> 29;  // src: GUESS (low)
-        obj = (volatile long*)BSScript_BoundScript_ctor(mem, &table->type, type, count, items);
+        obj = (volatile long*)BSScript_BoundScript_ctor(mem, &table->unk08, type, count, items);
     }
     volatile long* prev = *smartPtr;  // src: GUESS (medium)
     if (obj != prev) {
@@ -465,7 +444,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
     {
         AutoMemContext innerTag(MC_VM_BINDING);
         unsigned int finalCount /* src: GUESS (medium) */ = entryCount;
-        Opaque_1414983b0_memBlock* memBlock /* src: GUESS (medium) */ = (Opaque_1414983b0_memBlock*)MemoryManager::Instance().Allocate(0x20ULL * finalCount + 0x18, 0, false);
+        BSScript__BoundScript* memBlock /* src: GUESS (medium) */ = (BSScript__BoundScript*)MemoryManager::Instance().Allocate(0x20ULL * finalCount + 0x18, 0, false);
         volatile long* newTable /* src: GUESS (medium) */ = nullptr;
         if (memBlock) {
             Opaque_1414983b0_items* items /* src: GUESS (medium) */ = (Opaque_1414983b0_items*)(finalCount ? scrap.data : nullptr);
@@ -643,7 +622,7 @@ void* BSScript__BoundScript::BoundScript(void* const* initSrc /* src: GUESS (low
         unsigned int defaultIndex = 0;  // src: GUESS (high) loop index for default fill
         if ((packedHeader & 0xFFFFFFF8) != 0) {
             do {
-                Struct_141498a40_defaultEntry* defaultEntry = (Struct_141498a40_defaultEntry*)((Struct_141498a40_container_el*)container)[defaultIndex].propertyEntry;  // src: GUESS (medium) entry being defaulted
+                Struct_141498a40_defaultEntry* defaultEntry = (Struct_141498a40_defaultEntry*)&container[defaultIndex].refCount;  // src: GUESS (medium) entry being defaulted
                 Opaque_141498a40_defaultPtr* defaultPtr = (Opaque_141498a40_defaultPtr*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) default object for entry
                 BSFixedString_ctor_b1040(&defaultEntry->propertyName, defaultPtr);
                 defaultEntry->unk20 = 0x10000;

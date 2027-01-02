@@ -3,6 +3,7 @@
 // structure by the plane they lie on best, drops edge pairs that cancel and writes one vertex loop per plane
 // into a new hkpConvexVerticesConnectivity (vertex indices + vertex count per face).
 #include "types/hkMemoryAllocator.h"
+#include "types/hkFreeList.h"
 #include "types/hkMemoryRouter.h"
 #include <cstdint>
 #include <cstddef>
@@ -61,18 +62,6 @@ struct Struct_1410f0290_node {
 static_assert(sizeof(Struct_1410f0290_node) == 0x10, "Struct_1410f0290_node layout");
 
 // hkFreeList as far as its inline allocation uses it; src: SHAPE
-struct alignas(16) Struct_1410f0290_freeList {
-    void* freeElem;                     // 00
-    unsigned long long elementSize;     // 08
-    unsigned char _pad_10[0x30];
-    char* top;                          // 40
-    char* blockEnd;                     // 48
-    unsigned char _pad_50[0x18];
-    long long numFreeElements;  // 68
-};
-static_assert(sizeof(Struct_1410f0290_freeList) == 0x70, "Struct_1410f0290_freeList layout");
-static_assert(offsetof(Struct_1410f0290_freeList, top) == 0x40, "Struct_1410f0290_freeList layout");
-static_assert(offsetof(Struct_1410f0290_freeList, numFreeElements) == 0x68, "Struct_1410f0290_freeList layout");
 
 // an object with a vtable (allocators); src: SHAPE
 struct Struct_1410f0290_vobject {
@@ -124,15 +113,15 @@ __forceinline void ClearAndFree(Struct_1410f0290_array<T>* a) {
     a->capacityAndFlags = kDontDeallocate;
 }
 
-__forceinline Struct_1410f0290_node* AllocNode(Struct_1410f0290_freeList* list) {
-    void* p = list->freeElem;
+__forceinline Struct_1410f0290_node* AllocNode(hkFreeList* list) {
+    void* p = list->free;
     if (p) {
         list->numFreeElements--;
-        list->freeElem = *(void**)p;
-    } else if (list->top < list->blockEnd) {
+        list->free = (hkFreeList__Element *)*(void**)p;
+    } else if (((char *)list->top) < ((char *)list->blockEnd)) {
         list->numFreeElements--;
         p = list->top;
-        list->top += list->elementSize;
+        (*(char **)&list->top) += list->elementSize;
     } else {
         p = hkFreeList_addSpace(list);
     }
@@ -219,7 +208,7 @@ extern "C" Struct_1410f0290_connectivity* sub_1410f0290(
     loop.a.size = 0;
     loop.a.capacityAndFlags = kDontDeallocate | 8;
 
-    Struct_1410f0290_freeList freeList;
+    hkFreeList freeList;
     hkFreeList_ctor(&freeList, 0x10, 8, 0x800, nullptr, nullptr);
 
     for (int i = 0; i < halfEdges->numEdges; ++i) {

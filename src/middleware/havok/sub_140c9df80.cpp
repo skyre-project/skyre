@@ -7,6 +7,11 @@
 // at output+0x3090 in sync, and posts the "MinumTim" monitor value.
 // Reconstructed from the retail asm; stack objects laid out per the retail frame.
 #include "types/hkMemoryRouter.h"
+#include "types/hkpProcessCollisionInput.h"
+#include "types/hkpCollisionQualityInfo.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpShape.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/Struct_140c9d1d0.h"
 #include <intrin.h>
@@ -80,9 +85,6 @@ static_assert(sizeof(Struct_140c9df80_srcSector) == 0x18, "Struct_140c9df80_srcS
 }
 
 namespace {
-struct Struct_140c9df80_lt;
-}
-namespace {
 // Struct_140c9df80_input: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_input {
     unsigned char _pad_0[0x10];
@@ -95,7 +97,7 @@ struct Struct_140c9df80_input {
     float startTime;                        // 60  src: GUESS (low)
     float endTime;                        // 64  src: GUESS (low)
     unsigned char _pad_68[0x8];
-    Struct_140c9df80_lt* qualityInfo;         // 70  src: GUESS (low)
+    hkpCollisionQualityInfo* qualityInfo;         // 70  src: GUESS (low)
     void* spareSector;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_input) == 0x80, "Struct_140c9df80_input layout");
@@ -125,17 +127,6 @@ static_assert(sizeof(Struct_140c9df80_out) == 0x20, "Struct_140c9df80_out layout
 }
 
 namespace {
-// Struct_140c9df80_lt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c9df80_lt {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-    unsigned char _pad_14[0x4];
-    float minSeparation;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c9df80_lt) == 0x1C, "Struct_140c9df80_lt layout");
-}
-
-namespace {
 // Struct_140c9df80_ma: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9df80_ma {
     unsigned char _pad_0[0x40];
@@ -143,20 +134,6 @@ struct Struct_140c9df80_ma {
     unsigned char centerEnd[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_ma) == 0x58, "Struct_140c9df80_ma layout");
-}
-
-namespace {
-// Struct_140c9df80_input_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c9df80_input_2 {
-    unsigned char _pad_0[0x10];
-    float tolerance;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4C];
-    float startTime;                        // 60  src: GUESS (low)
-    unsigned int endTime;                 // 64  src: GUESS (low)
-    unsigned char _pad_68[0x8];
-    Struct_140c9df80_lt* qualityInfo;  // 70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c9df80_input_2) == 0x78, "Struct_140c9df80_input_2 layout");
 }
 
 namespace {
@@ -189,35 +166,6 @@ static_assert(sizeof(Struct_140c9df80_sector) == 0x208, "Struct_140c9df80_sector
 }
 
 namespace {
-// Struct_140c9df80_mc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c9df80_mc {
-    char* name;                        // 00  src: GUESS (medium)
-    float unk08;                        // 08
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c9df80_mc) == 0x18, "Struct_140c9df80_mc layout");
-}
-
-namespace {
-// Struct_140c9df80_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c9df80_shapeA {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c9df80_shapeA) == 0x1C, "Struct_140c9df80_shapeA layout");
-}
-
-namespace {
-// Struct_140c9df80_shapeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c9df80_shapeB {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c9df80_shapeB) == 0x1C, "Struct_140c9df80_shapeB layout");
-}
-
-namespace {
 // Struct_140c9df80_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9df80_ent {
     unsigned char _pad_0[0x3];
@@ -236,17 +184,6 @@ struct Struct_140c9df80_fe {
     void* separatingNormalFunc;  // 1D10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9df80_fe) == 0x1D18, "Struct_140c9df80_fe layout");
-}
-
-namespace {
-// Struct_140c9df80_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c9df80_mon {
-    unsigned char _pad_0[0x8];
-    void* current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c9df80_mon) == 0x20, "Struct_140c9df80_mon layout");
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -513,15 +450,15 @@ top:
     {
         cd.shape = getChild(cont, key, t.shapeBuf);
         cd.key = key;
-        Struct_140c9df80_shapeA* shapeA = (Struct_140c9df80_shapeA*)*(char**)in.bodyA;
+        hkpShape* shapeA = (hkpShape*)*(char**)in.bodyA;
         flagA = 0;
         in.bodyB = (CdBody*)hkAgentMachine_processTransformedShapes((__m128**)in.bodyB, buf204.b, (__m128*)buf208.b, 4, (char*)&flagA);
-        Struct_140c9df80_shapeB* shapeB = (Struct_140c9df80_shapeB*)*(char**)in.bodyB;
+        hkpShape* shapeB = (hkpShape*)*(char**)in.bodyB;
         hkTransform_setMulInverseMul_a4460(in.aTb, (const __m128*)in.bodyA->motion, (const __m128*)in.bodyB->motion);
         ((Struct_140c9df80_out*)out)->shapeKeyA = 0xFFFFFFFF;
         ((Struct_140c9df80_out*)out)->shapeKeyB = key;
-        long long ta = shapeA->shapeType;
-        long long tb = shapeB->shapeType;
+        long long ta = (*(int*)&shapeA->type);
+        long long tb = (*(int*)&shapeB->type);
         long long row = ((Struct_140c9df80_input*)in.input)->unk28 ? ta + 0xC6 : ta + 0xA6;
         AgentInput* pin = &in;
         flip200.m10 = nullptr;
@@ -587,8 +524,8 @@ redispatch:
             goto c4common;
         f = ((Struct_140c9df80_input*)in.input)->endTime;
         if (!(xs >= f)) {
-            Struct_140c9df80_lt* lt = ((Struct_140c9df80_input*)in.input)->qualityInfo;
-            if (lt->unk10 == 0) {
+            hkpCollisionQualityInfo* lt = ((Struct_140c9df80_input*)in.input)->qualityInfo;
+            if (lt->useContinuousPhysics == 0) {
                 *(float*)&((Struct_140c9df80_out*)out)->separationTime = f;
                 r9v = out + 0x10;
                 f = lt->minSeparation * 0.1f;
@@ -649,10 +586,10 @@ redispatch:
         flip189.m10 = nullptr;
         ContactPair_CopyFlipped(&in, &flip189);
         ent = (Struct_140c9df80_ent*)out;
-        if (!eqOrUnordered(((Struct_140c9df80_input_2*)flip189.input)->startTime, *(float*)&((Struct_140c9df80_out*)out)->separationTime)) {
-            Struct_140c9df80_lt* lt = ((Struct_140c9df80_input_2*)flip189.input)->qualityInfo;
-            if (lt->unk10 == 0) {
-                ((Struct_140c9df80_out*)out)->separationTime = ((Struct_140c9df80_input_2*)flip189.input)->endTime;
+        if (!eqOrUnordered(((hkpProcessCollisionInput*)flip189.input)->stepInfo.startTime, *(float*)&((Struct_140c9df80_out*)out)->separationTime)) {
+            hkpCollisionQualityInfo* lt = ((hkpProcessCollisionInput*)flip189.input)->collisionQualityInfo;
+            if (lt->useContinuousPhysics == 0) {
+                ((Struct_140c9df80_out*)out)->separationTime = (*(unsigned int*)&((hkpProcessCollisionInput*)flip189.input)->stepInfo.endTime);
                 r9v = out + 0x10;
                 f = lt->minSeparation * 0.5f;
                 *(__m128*)r9v = _mm_setzero_ps();
@@ -671,11 +608,11 @@ redispatch:
             *(unsigned*)&((Struct_140c9df80_b_d*)bodies197.b)->shapeKeyA = in.bodyB->key;
             (*(CastFn*)(fnEntry(disp, out[1]) + 0x1D10))(cast195.b, out, out + 0x20, out + 0x10);
         }
-        ((Struct_140c9df80_out*)out)->separationTime = ((Struct_140c9df80_input_2*)flip189.input)->endTime;
+        ((Struct_140c9df80_out*)out)->separationTime = (*(unsigned int*)&((hkpProcessCollisionInput*)flip189.input)->stepInfo.endTime);
         r9v = out + 0x10;
         v169 = dotW(flip189.m80, r9v);
         f = ((Struct_140c9df80_out*)out)->separatingDistance - v169;
-        if (!(f >= ((Struct_140c9df80_input_2*)flip189.input)->tolerance))
+        if (!(f >= ((hkpProcessCollisionInput*)flip189.input)->tolerance))
             goto c5process;
         ((Struct_140c9df80_out*)out)->separatingDistance = f;
         if (!out[2]) {
@@ -850,12 +787,12 @@ finish: {
     a1->size = nsize;
     a1->data[idx] = sector;
 
-    Struct_140c9df80_mon* mon = (Struct_140c9df80_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c9df80_mc* mc = (Struct_140c9df80_mc*)mon->current;
-    if ((char*)mc < (char*)mon->end) {
+    hkMonitorStream* mon = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* mc = (hkMonitorStream__TimerCommand*)mon->end;
+    if ((char*)mc < (char*)mon->capacityMinusPadding) {
         mc->name = "MinumTim";
-        mc->unk08 = numTim;
-        mon->current = &mc->next;
+        (*(float*)&mc->timeStamp) = numTim;
+        mon->end = (char *)&mc->next;
     }
 
     Relocs* r = (Relocs*)a5->potentialContacts;

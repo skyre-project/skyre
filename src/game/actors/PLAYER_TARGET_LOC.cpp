@@ -1,6 +1,7 @@
 // PLAYER_TARGET_LOC: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PLAYER_TARGET_LOC.h
 #include "types/PLAYER_TARGET_LOC.h"
+#include "types/_nested.h"
 #include "types/PlayerCharacter.h"
 #include <stdint.h>
 #include "types/BGSSaveGameBuffer.h"
@@ -13,16 +14,6 @@ struct Struct_14073e7b0_node {
     unsigned long long list;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14073e7b0_node) == 0x98, "Struct_14073e7b0_node layout");
-}
-namespace {
-// Struct_14073e7b0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14073e7b0_list {
-    unsigned long long entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14073e7b0_list) == 0x18, "Struct_14073e7b0_list layout");
 }
 namespace {
 // Struct_14073e7b0_effectList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -108,9 +99,9 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         Struct_14073e7b0_node* node = (Struct_14073e7b0_node*)*reinterpret_cast<unsigned long long*>(ref + 8LL * slot + 0x4A8);  // src: GUESS (low)
         unsigned short* entry = nullptr;  // src: GUESS (low)
         if (node) {
-            Struct_14073e7b0_list* list = (Struct_14073e7b0_list*)node->list;  // src: GUESS (low)
-            if (list && i < list->count) {
-                entry = *reinterpret_cast<unsigned short**>(list->entries + 8ULL * i);
+            clib::BSTArray<void>* list = (clib::BSTArray<void>*)node->list;  // src: GUESS (low)
+            if (list && i < list->size) {
+                entry = *reinterpret_cast<unsigned short**>((unsigned long long)list->data + 8ULL * i);
             }
         }
 
@@ -136,8 +127,8 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         WriteData((char*)saveBuf, valSrc, 4u);
     }
 
-    Struct_14073e7b0_list* arrList = (Struct_14073e7b0_list*)effectList->secondList;  // src: GUESS (medium)
-    count = arrList ? arrList->count : 0;
+    clib::BSTArray<void>* arrList = (clib::BSTArray<void>*)effectList->secondList;  // src: GUESS (medium)
+    count = arrList ? arrList->size : 0;
     WriteData((char*)saveBuf, &count, 4u);
 
     for (unsigned int j = 0; j < count; ++j) {
@@ -146,9 +137,9 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         Struct_14073e7b0_node* node2 = (Struct_14073e7b0_node*)*reinterpret_cast<unsigned long long*>(listRef + 8LL * slot + 0x4A8);  // src: GUESS (low)
         unsigned short* entry2 = nullptr;  // src: GUESS (low)
         if (node2) {
-            Struct_14073e7b0_list* list2 = (Struct_14073e7b0_list*)node2->list;  // src: GUESS (low)
-            if (list2 && j < list2->count) {
-                entry2 = *reinterpret_cast<unsigned short**>(list2->entries + 8ULL * j);
+            clib::BSTArray<void>* list2 = (clib::BSTArray<void>*)node2->list;  // src: GUESS (low)
+            if (list2 && j < list2->size) {
+                entry2 = *reinterpret_cast<unsigned short**>((unsigned long long)list2->data + 8ULL * j);
             }
         }
 
@@ -159,11 +150,11 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         if (entry2) {
             entryId = *entry2;
             WriteData((char*)saveBuf, &entryId, 2u);
-            Struct_14073e7b0_list* listHdr = (Struct_14073e7b0_list*)effectList->secondList;
-            unsigned long long* arr = reinterpret_cast<unsigned long long*>(listHdr->entries);
+            clib::BSTArray<void>* listHdr = (clib::BSTArray<void>*)effectList->secondList;
+            unsigned long long* arr = reinterpret_cast<unsigned long long*>(listHdr->data);
             WriteData((char*)saveBuf, reinterpret_cast<const void*>(arr[j] + 8ULL), 4u);
-            listHdr = (Struct_14073e7b0_list*)effectList->secondList;
-            arr = reinterpret_cast<unsigned long long*>(listHdr->entries);
+            listHdr = (clib::BSTArray<void>*)effectList->secondList;
+            arr = reinterpret_cast<unsigned long long*>(listHdr->data);
             valSrc2 = reinterpret_cast<const void*>(arr[j] + 0xCULL);
         } else {
             // missing entry: write sentinel id, -1 and FLT_MAX

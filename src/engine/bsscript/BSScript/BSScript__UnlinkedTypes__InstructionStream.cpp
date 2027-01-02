@@ -19,6 +19,8 @@
 #include "types/BSScript__ByteCode__Argument.h"
 #include "pex7_common.h"
 #include "array_element.h"
+#include "stack_visitor.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -139,16 +141,6 @@ struct Struct_1414d76c0_scriptData {
 static_assert(sizeof(Struct_1414d76c0_scriptData) == 0x10, "Struct_1414d76c0_scriptData layout");
 }
 namespace {
-// Struct_1414d76c0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414d76c0_bucket {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int varIndex;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414d76c0_bucket) == 0x18, "Struct_1414d76c0_bucket layout");
-}
-namespace {
 // Struct_1414d76c0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d76c0_entry {
     unsigned char _pad_0[0x8];
@@ -164,7 +156,6 @@ extern "C" void* UnlinkedTypes_Value_ctor_a2380(void* out, unsigned kind);  // 1
 extern "C" void* UnlinkedTypes_Value_ctor_a2360(void* out, unsigned kind);  // 1414a2360
 extern "C" void UnlinkedTypes_Value_assign(void* dst, void* src);  // 1414a2080
 extern "C" char BSScript_Internal_StackIndexMap_GetIndex(void* a, void* b, void* name, unsigned* out);  // 1414dd4f0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSScript_FormatError_9b120(const char* in, int sev, char* out, unsigned n);  // 14149b120
 extern "C" long long DAT_1433d3b18;
@@ -211,6 +202,7 @@ struct ScrapHeap;
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int cap, unsigned int elem);  // 140ce09f0
 extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void* self, void* visitor);  // 1414d85d0
+extern "C" void SKD_MAY_THROW(1414d85d0)(void* self, void* visitor) throw(...);
 extern "C" void BSScript_Variable_GetInt(void* item, void* out);  // 1414a21c0
 extern "C" unsigned long long BSScript_ByteCode_Argument_WriteBitStream(void* bw, void* item, unsigned int a, unsigned int b);  // 1414a25e0
 extern "C" void BSScript_ByteCode_PackedInstructionStream_ctor(void* out, i64 buf, unsigned bits, unsigned width, int a, int b);  // 1414a37a0
@@ -259,15 +251,11 @@ struct Struct_1414d85d0_record {
 };
 static_assert(sizeof(Struct_1414d85d0_record) == 0x8, "Struct_1414d85d0_record layout");
 }
-// Opaque_1414d86c0_outputSet: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414d86c0_outputSet;
 extern "C" char DAT_141b2d2a0[];
 namespace {
-struct CollectStringsFunctor {
-    void* vt;
-    void* output;  // src: GUESS (low) (stored from a2, collects strings into it)
-    void* pad;
-    ~CollectStringsFunctor() {}
+struct CollectStringsFunctor : stack_visitor::InstructionFunctor {
+    void* output;  // src: GUESS (low) (collects strings into it)
+    __forceinline CollectStringsFunctor(void* output) : InstructionFunctor(BSScript_UnlinkedTypes_CollectStringsFunctor_vftable), output(output) {}
 };
 }
 // Opaque_1414d8700_source: an object the code only passes on; src: SHAPE (class not known)
@@ -302,31 +290,6 @@ static_assert(sizeof(Struct_1414d8e40_block) == 0x28, "Struct_1414d8e40_block la
 }
 extern "C" void* BSScript_Variable_ctor(void* dst, const void* src);  // 1414dc360
 // sub_1414d74d0 -- InstructionStream swap(a, b): exchange the 0x48 bytes of state field by field.
-namespace {
-// Struct_1414d74d0_lhs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414d74d0_lhs {
-    unsigned char _pad_0[0x8];
-    unsigned int numInstructions;  // 08  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-};
-static_assert(sizeof(Struct_1414d74d0_lhs) == 0xC, "Struct_1414d74d0_lhs layout");
-}
-namespace {
-// Struct_1414d74d0_rhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414d74d0_rhs {
-    long long swapTmp;                    // 00  src: GUESS (low)
-    unsigned int numInstructions;                 // 08  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    unsigned int numArguments;                 // 0C  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    unsigned char _pad_10[0x8];
-    long long scrapBuffer;                    // 18  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long baseIntruction;                    // 20  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long currentInstruction;                    // 28  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long head;                    // 30  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long current;                    // 38  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-    long long tail;                    // 40  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
-};
-static_assert(sizeof(Struct_1414d74d0_rhs) == 0x48, "Struct_1414d74d0_rhs layout");
-}
-
 // sub_1414d72d0  name: BSScript::UnlinkedTypes::InstructionStream::InstructionStream  // src: FO4_PDB (order: between 1414d7230 and 1414d7400; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 283, here 292)
 // sub_1414d72d0: builds a 0x48-byte table at a1 from entry array a2 (12-byte records) and list a3, returns a1.
 char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream_1414d72d0(clib::BSTArray<void>* entries /* src: GUESS (medium) */, clib::BSTArray<void>* list /* src: GUESS (medium) */) {
@@ -469,25 +432,16 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
                             unsigned varCount = 0;  // src: GUESS (medium)
                             if (!BSScript_Internal_StackIndexMap_GetIndex(lookupCtx, scriptData, &fixName, &varCount)) {
                                 if (classMap) {
-                                    unsigned hash;  // src: GUESS (medium)
-                                    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fixName.p);
-                                    char* buckets = (char*)classMap->entries;  // src: GUESS (medium)
-                                    if (buckets) {
-                                        Struct_1414d76c0_bucket* bucket = &((Struct_1414d76c0_bucket*)buckets)[(hash & (unsigned)(classMap->capacity - 1))];  // src: GUESS (medium)
-                                        for (bool done = bucket->next == nullptr; !done; done = bucket == classMap->sentinel) {  // src: GUESS (medium)
-                                            if (bucket->key == fixName.p) {
-                                                unsigned need = bucket->varIndex + 2;  // src: GUESS (medium)
-                                                unsigned newMax = need;  // src: GUESS (medium)
-                                                if (maxFixCount > need) newMax = maxFixCount;
-                                                maxFixCount = newMax;
-                                                TypeTmp tmp;  // src: GUESS (medium)
-                                                TmpGuard guard(&tmp);  // src: GUESS (medium)
-                                                UnlinkedTypes_Value_assign(varRec, UnlinkedTypes_Value_ctor_a2380(&tmp, need));
-                                                resolved = 1;
-                                                break;
-                                            }
-                                            bucket = (Struct_1414d76c0_bucket*)bucket->next;
-                                        }
+                                    unsigned int value;
+                                    if (hash_map::TableOf<uint64_t, uint32_t>(*classMap).Find((unsigned long long)fixName.p, value)) {
+                                        unsigned need = value + 2;  // src: GUESS (medium)
+                                        unsigned newMax = need;  // src: GUESS (medium)
+                                        if (maxFixCount > need) newMax = maxFixCount;
+                                        maxFixCount = newMax;
+                                        TypeTmp tmp;  // src: GUESS (medium)
+                                        TmpGuard guard(&tmp);  // src: GUESS (medium)
+                                        UnlinkedTypes_Value_assign(varRec, UnlinkedTypes_Value_ctor_a2380(&tmp, need));
+                                        resolved = 1;
                                     }
                                 }
                             } else {
@@ -764,26 +718,17 @@ void BSScript__UnlinkedTypes__InstructionStream::ForEachInstruction(BSScript__Un
 }
 
 // sub_1414d86c0  name: BSScript::UnlinkedTypes::InstructionStream::AddToStringTable  // src: FO4_PDB (?AddToStringTable@InstructionStream@UnlinkedTypes@BSScript@@QEBAXAEAVWritableStringTable@Internal@3@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 8.3 above the next one)
-// sub_1414d86c0: builds a CollectStringsFunctor (vtbl 0x141b2d2a0, a2) on the stack and calls sub_1414d85d0(a1, &functor) under an EH frame.
+// sub_1414d86c0: builds a CollectStringsFunctor (vtbl 0x141b2d2a0, a2) on the stack and calls sub_1414d85d0(a1, &functor).
 void BSScript__UnlinkedTypes__InstructionStream::AddToStringTable(void* outputSet__p) {
     SKD_FN(1414d86c0);
-    Struct_1414d7570* target /* src: GUESS (low) */ = (Struct_1414d7570*)this;
-    Opaque_1414d86c0_outputSet* outputSet /* src: GUESS (low) */ = (Opaque_1414d86c0_outputSet*)outputSet__p;
-    CollectStringsFunctor f;
-    f.vt = BSScript_UnlinkedTypes_CollectStringsFunctor_vftable;
-    f.output = outputSet;
-    try {
-        BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(target, &f);
-    } catch (...) {
-        throw;
-    }
+    CollectStringsFunctor functor(outputSet__p);
+    SKD_MAY_THROW(1414d85d0)(this, &functor);
 }
 
 // sub_1414d8700  name: BSScript::UnlinkedTypes::InstructionStream::WriteToStorage  // src: LE_MAP (?WriteToStorage@InstructionStream@UnlinkedTypes@BSScript@@QBE_NABVWritableStringTable@Internal@3@AAVBSStorage@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Builds a WriteInstructionsFunctor-like local, calls sub_1414d85d0 with it, returns its flag byte.
 unsigned char BSScript__UnlinkedTypes__InstructionStream::WriteToStorage(void* source__p, void* target__p) {
     SKD_FN(1414d8700);
-    Struct_1414d7570* unlinkedTypes /* src: GUESS (low) */ = (Struct_1414d7570*)this;
     Opaque_1414d8700_source* source /* src: GUESS (medium) */ = (Opaque_1414d8700_source*)source__p;
     Opaque_1414d8700_target* target /* src: GUESS (medium) */ = (Opaque_1414d8700_target*)target__p;
     WriteInstrFunctor functor;  // src: GUESS (medium)
@@ -793,7 +738,7 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::WriteToStorage(void* s
     functor.c = 0;
     functor.d = 0;
     functor.e = 1;
-    ((void (*)(Struct_1414d7570* a1, void* functor))BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction)(unlinkedTypes, &functor);
+    ((void (*)(Struct_1414d7570* a1, void* functor))BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction)((Struct_1414d7570*)this, &functor);
     return functor.e;
 }
 
@@ -840,35 +785,35 @@ void* BSScript__UnlinkedTypes__InstructionStream::AddArgument(void* arArgument__
 void BSScript__UnlinkedTypes__InstructionStream::Swap(void* rhs__p) {
     SKD_FN(1414d74d0);
     long long* lhs /* src: GUESS (medium) */ = (long long*)this;
-    Struct_1414d74d0_rhs* rhs /* src: GUESS (medium) */ = (Struct_1414d74d0_rhs*)rhs__p;
+    BSScript__UnlinkedTypes__InstructionStream* rhs /* src: GUESS (medium) */ = (BSScript__UnlinkedTypes__InstructionStream*)rhs__p;
     // Layout: qword @0, dword @8, dword @0xC, qwords @0x18..0x40 (swapped in place).
-    long long swapTmp = rhs->swapTmp;  // src: GUESS (medium)
-    rhs->swapTmp = *lhs;
+    long long swapTmp = (long long)rhs->scrapHeap;  // src: GUESS (medium)
+    rhs->scrapHeap = (void *)*lhs;
     *lhs = swapTmp;
     unsigned dwordAt8 = rhs->numInstructions;  // src: GUESS (medium)
-    rhs->numInstructions = ((Struct_1414d74d0_lhs*)lhs)->numInstructions;
-    ((Struct_1414d74d0_lhs*)lhs)->numInstructions = dwordAt8;
+    rhs->numInstructions = ((BSScript__UnlinkedTypes__InstructionStream*)lhs)->numInstructions;
+    ((BSScript__UnlinkedTypes__InstructionStream*)lhs)->numInstructions = dwordAt8;
     unsigned dwordAt12 = rhs->numArguments;  // src: GUESS (medium)
     rhs->numArguments = *((unsigned*)lhs + 3);
     *((unsigned*)lhs + 3) = dwordAt12;
     long long lhsQword24 = lhs[3];  // src: GUESS (medium)
-    long long rhsQword24 = rhs->scrapBuffer;  // src: GUESS (medium)
-    rhs->scrapBuffer = lhsQword24;
+    long long rhsQword24 = (long long)rhs->scrapBuffer;  // src: GUESS (medium)
+    rhs->scrapBuffer = (void *)lhsQword24;
     lhs[3] = rhsQword24;
-    long long qwordTmp = rhs->baseIntruction;  // src: GUESS (medium)
-    rhs->baseIntruction = lhs[4];
+    long long qwordTmp = (long long)rhs->baseIntruction;  // src: GUESS (medium)
+    rhs->baseIntruction = (void *)lhs[4];
     lhs[4] = qwordTmp;
-    qwordTmp = rhs->currentInstruction;
-    rhs->currentInstruction = lhs[5];
+    qwordTmp = (long long)rhs->currentInstruction;
+    rhs->currentInstruction = (void *)lhs[5];
     lhs[5] = qwordTmp;
-    qwordTmp = rhs->head;
-    rhs->head = lhs[6];
+    qwordTmp = (long long)rhs->head;
+    rhs->head = (void *)lhs[6];
     lhs[6] = qwordTmp;
-    qwordTmp = rhs->current;
-    rhs->current = lhs[7];
+    qwordTmp = (long long)rhs->current;
+    rhs->current = (void *)lhs[7];
     lhs[7] = qwordTmp;
     long long lhsQword64 = lhs[8];  // src: GUESS (medium)
-    long long scratch = rhs->tail;  // src: GUESS (medium)
-    rhs->tail = lhsQword64;
+    long long scratch = (long long)rhs->tail;  // src: GUESS (medium)
+    rhs->tail = (void *)lhsQword64;
     lhs[8] = scratch;
 }

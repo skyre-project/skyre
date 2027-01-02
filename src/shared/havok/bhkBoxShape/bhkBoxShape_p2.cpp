@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkBoxShape.cpp.
 #include "mem_context.h"
 #include "types/hkReferencedObject.h"
+#include "types/hkpBoxShape.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkBoxShape.h"
 #include <windows.h>
@@ -30,8 +31,6 @@ struct Struct_1410895f0_desc {
 static_assert(sizeof(Struct_1410895f0_desc) == 0x20, "Struct_1410895f0_desc layout");
 }
 
-// Opaque_1410895f0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410895f0_mem;
 struct RefObj;
 extern "C" unsigned long DAT_14325a844;
 extern "C" RefObj* hkpBoxShape_ctor(void* mem, __m128* ext, float radius);  // 140b36fe0
@@ -56,7 +55,7 @@ struct HkShapeMem {
 uint64_t bhkBoxShape::Init_1410895f0(char* desc /* src: GUESS (medium) */) {
     SKD_FN(1410895f0);
     AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) -- tag 0x35 set during Havok alloc and construction
-    Opaque_1410895f0_mem* mem = (Opaque_1410895f0_mem*)HkShapeMem::operator new(0x40);  // src: GUESS (medium)
+    hkpBoxShape* mem = (hkpBoxShape*)HkShapeMem::operator new(0x40);  // src: GUESS (medium)
     __m128 ext_x = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsXY[0]);  // src: GUESS (low)
     __m128 ext_z = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsZW[0]);  // src: GUESS (low)
     __m128 ext_y = _mm_load_ss((const float*)&((Struct_1410895f0_desc*)desc)->halfExtentsXY[4]);  // src: GUESS (low)

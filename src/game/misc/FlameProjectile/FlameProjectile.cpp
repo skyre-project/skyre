@@ -1,6 +1,8 @@
 // FlameProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FlameProjectile.h
+#include <math.h>
 #include "types/FixedStrings.h"
+#include "types/NiNode.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407dfe20.h"
@@ -31,14 +33,6 @@ namespace {
 // Struct_c_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_c_a0_el {
     unsigned char unk00[0x60];  // 00
-};
-}
-
-namespace {
-// Struct_1407eb450_targetPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407eb450_targetPtr {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -87,15 +81,6 @@ struct Struct_1407ea270_xformed {
     unsigned int unk20;  // 20
 };
 static_assert(sizeof(Struct_1407ea270_xformed) == 0x24, "Struct_1407ea270_xformed layout");
-}
-
-namespace {
-// Struct_1407ea750_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ea750_p {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ea750_p) == 0x1B, "Struct_1407ea750_p layout");
 }
 
 namespace {
@@ -281,17 +266,6 @@ struct Struct_1407eaff0_self {
 static_assert(sizeof(Struct_1407eaff0_self) == 0x180, "Struct_1407eaff0_self layout");
 }
 namespace {
-// Struct_1407eaff0_childOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407eaff0_childOwner {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1407eaff0_childOwner) == 0x128, "Struct_1407eaff0_childOwner layout");
-}
-namespace {
 // Struct_1407eaff0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407eaff0_entry {
     Struct_1407eaff0_unk00_2* unk00;  // 00
@@ -425,7 +399,7 @@ char FlameProjectile::RunTargetPick() {
     unsigned handle = this->shooter;  // src: GUESS (medium) handle into the pointer manager
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &refGuard.p);
     Actor* actor = nullptr;  // src: GUESS (medium) hit actor, only when refGuard.p is an actor
-    if (refGuard.p && ((Struct_1407ea750_p*)refGuard.p)->formType == 0x3E)
+    if (refGuard.p && ((TESForm*)refGuard.p)->formType == 0x3E)
         actor = (Actor*)refGuard.p;
 
     MovementUtils_ComputeDirectionFromEulerAngles((long long)(&this->data.angle), dir, 0.0f);
@@ -512,7 +486,7 @@ char FlameProjectile::RunTargetPick() {
             float vy = ray[1] * invScale;
             float vz = ray[2] * invScale;
             float lenSq = vy * vy + vx * vx + vz * vz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq))) * out->hitFraction;
+            float dist = sqrtf(lenSq) * out->hitFraction;
             minDist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(dist), _mm_set_ss(minDist)));
         }
     }
@@ -572,7 +546,7 @@ bool FlameProjectile::ShouldUseDesiredTarget() {
     if (targetPtr) {
         // release the smart pointer's reference count
         char* refObj = targetPtr + 0x20;  // src: GUESS (medium)
-        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_1407eb450_targetPtr*)targetPtr)->refCount[0], -1);  // src: GUESS (medium)
+        long prevRefCount = _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((TESObjectREFR*)targetPtr)->_refCount)[0], -1);  // src: GUESS (medium)
         if (((unsigned)(prevRefCount - 1) & 0x3FF) == 0)
             ((NiRefObject*)refObj)->DeleteThis();
     }
@@ -580,7 +554,7 @@ bool FlameProjectile::ShouldUseDesiredTarget() {
 }
 
 // sub_1407eb510  name: FlameProjectile::~FlameProjectile  // src: COMMONLIB (vtable slot 0x0: ~FlameProjectile() override)
-// sub_1407eb510: scalar deleting destructor (dtor, then optional free of 0x1e8-byte object), returns this
+// sub_1407eb510: Destroys the object; the caller's flag says whether its memory is freed too.
 void* FlameProjectile::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407eb510);
     Projectile* self /* src: GUESS (high) */ = this;
@@ -602,7 +576,7 @@ float FlameProjectile::FindFlameConeAngle(void* self__p) {
     void** listNode = 0;  // src: GUESS (medium)
     Struct_1407eaff0_chain2* chain2 = 0;  // src: GUESS (medium)
     Struct_1407eaff0_entry* entry = 0;  // src: GUESS (medium)
-    Struct_1407eaff0_childOwner* childOwner = 0;  // src: GUESS (medium)
+    NiNode* childOwner = 0;  // src: GUESS (medium)
     unsigned index = 0, nodeIdx = 0, childIdx = 0;  // src: GUESS (low)
     if (!self) return 0.0f;
     chain = (Struct_1407eaff0_chain*)(*(void* (**)(void*))(self->unk00)->unk10)(self);
@@ -644,16 +618,16 @@ float FlameProjectile::FindFlameConeAngle(void* self__p) {
         } while (maxValue == 0.0f);
     }
 L19:
-    childOwner = (Struct_1407eaff0_childOwner*)(*(void* (**)(void*))(self->unk00)->unk18)(self);
-    if (!childOwner || childOwner->childCount == 0) return maxValue;
+    childOwner = (NiNode*)(*(void* (**)(void*))(self->unk00)->unk18)(self);
+    if (!childOwner || childOwner->children.freeIdx == 0) return maxValue;
     childIdx = 0;
     // Recurse into each child and keep the running maximum.
     do {
-        float childValue = FlameProjectile_FindFlameConeAngle((Struct_1407eaff0_self*)(*(char**)((char*)childOwner->children + 8 * childIdx)));  // src: GUESS (medium)
+        float childValue = FlameProjectile_FindFlameConeAngle((Struct_1407eaff0_self*)(*(char**)((char*)childOwner->children.data + 8 * childIdx)));  // src: GUESS (medium)
         result = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(childValue), _mm_set_ss(maxValue)));
         childIdx++;
         maxValue = result;
-    } while (childIdx < childOwner->childCount);
+    } while (childIdx < childOwner->children.freeIdx);
     return result;
 }
 

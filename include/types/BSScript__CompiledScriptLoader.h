@@ -55,7 +55,7 @@ struct BSScript__CompiledScriptLoader : public BSScript__ILoader {
     SKD_METHOD void SetScriptStore_1414a4270(void* s__p); // sub_1414a4270
     SKD_METHOD bool ReadStringTable();                  // sub_1414a4910
     SKD_METHOD bool ReadDocString(char** out /* src: GUESS (low) */); // sub_1414a45c0
-    SKD_METHOD bool LookupName(char** out /* src: GUESS (medium) */); // sub_1414a44e0
+    __declspec(noinline) bool LookupName(char** out /* src: GUESS (medium) */); // sub_1414a44e0
 };
 
 static_assert(sizeof(BSScript__CompiledScriptLoader) == 0x38, "BSScript__CompiledScriptLoader layout");

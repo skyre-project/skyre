@@ -2,17 +2,7 @@
 // sub_140e37d90: pooled-allocation loop over sub_140d72dd0 with per-item init and +9 counter bump
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e37d90_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GMsgFormat, field names from there)
-struct Struct_140e37d90_self {
-    unsigned char _pad_0[0x9];
-    unsigned char FirstArgNum;  // 09
-    unsigned char _pad_A[0x1D6];
-    unsigned char MemPool[0x8];  // 1E0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140e37d90_self) == 0x1E8, "Struct_140e37d90_self layout");
-}
+#include "types/GMsgFormat.h"
 
 namespace {
 // Struct_140e37d90_pool: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -30,7 +20,7 @@ extern "C" char* sub_140d6fc60(char* a, char* b, char* c);
 extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char flag);  // 140d70d40
 extern "C" char* DAT_143275ae0;
 
-extern "C" int sub_140e37d90(Struct_140e37d90_self* self /* src: GUESS (high) */, char* seed /* src: GUESS (low) */) {
+extern "C" int sub_140e37d90(GMsgFormat* self /* src: GUESS (high) */, char* seed /* src: GUESS (low) */) {
     char ok = GMsgFormat_NextFormatter((char*)self);  // src: GUESS (medium) -- status returned by the pool check
     if (ok) {
         Struct_140e37d90_pool* pool = (Struct_140e37d90_pool*)&self->MemPool;  // src: GUESS (medium) -- pool sub-object at +0x1e0

@@ -1,6 +1,7 @@
 // NiSourceTexture: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiSourceTexture.h
 #include "types/IRendererResourceManager.h"
+#include "types/BSResource__Stream.h"
 #include "types/NiBinaryStream.h"
 #include "polymorphic_object.h"
 #include "types/BSResource__CompressedArchiveStream.h"
@@ -10,16 +11,6 @@
 #include "global_names.h"  // global names
 struct NiTexture;
 
-namespace {
-// Struct_140ef3df0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ef3df0_stream {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140ef3df0_stream) == 0x18, "Struct_140ef3df0_stream layout");
-}
 extern "C" unsigned int BSGraphics_Renderer_GetTextureFormat(void*, void*);  // 14100f310
 extern "C" char DAT_143331f40[];
 extern "C" const char* DAT_1420cef90;
@@ -112,7 +103,7 @@ __int64 NiSourceTexture::Destruct() {
     SKD_FN(140ef3cc0);
     *(char**)this = NiSourceTexture_vftable;
     if (this->rendererTexture) {
-        (*(const RendererVtbl* const*)IRendererResourceManager_pInstance)->ReleaseTexture(IRendererResourceManager_pInstance, this->rendererTexture);
+        (*(const RendererVtbl* const*)IRendererResourceManager_pInstance)->ReleaseTexture(IRendererResourceManager_pInstance, (void *)this->rendererTexture);
         this->rendererTexture = nullptr;
     }
     if (this->resourceStream)
@@ -129,9 +120,9 @@ NiSourceTexture* NiSourceTexture::DeletingDtor(unsigned int freeMemory /* src: G
         ((void (*)(void*, void*))(*(const IRendererResourceManager_vtbl**)IRendererResourceManager_pInstance)->DecRefTexture)(IRendererResourceManager_pInstance, tex);
         this->rendererTexture = 0;
     }
-    Struct_140ef3df0_stream* stream = (Struct_140ef3df0_stream*)this->resourceStream;  // src: GUESS (medium) resource stream object
+    BSResource__Stream* stream = (BSResource__Stream*)this->resourceStream;  // src: GUESS (medium) resource stream object
     if (stream) {
-        volatile long* rc = (volatile long*)&stream->refCount;  // src: GUESS (medium) refcount slot
+        volatile long* rc = (volatile long*)&stream->flags;  // src: GUESS (medium) refcount slot
         long observed = *rc;  // src: GUESS (medium) last value seen by the CAS loop
         long expected;  // src: GUESS (medium) value the CAS compares against
         long newCount;  // src: GUESS (medium) decremented refcount

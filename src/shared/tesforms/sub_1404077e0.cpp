@@ -1,20 +1,10 @@
 // name: BGSListForm::ContainsFormHandle  // src: GUESS (confidence: low) (resolves a handle to read form id at +0x14, then linear-scans an 8-byte-stride entry table for a mat)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1404077e0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404077e0_v12 {
-    unsigned char _pad_0[0x14];
-    int formId;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404077e0_v12) == 0x30, "Struct_1404077e0_v12 layout");
-}
 
 namespace {
 // Struct_1404077e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -48,11 +38,11 @@ extern "C" bool sub_1404077e0(Struct_1404077e0_a1* object /* src: GUESS (low) */
     if (!g.p)
         return false;
     bool r = false;
-    Struct_1404077e0_v12* reference = 0;
+    TESObjectREFR* reference = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(refHandle, &reference);
-    int unk14 = reference->formId;
-    char* handleObject = (char*)&reference->handleRefBase;
-    if (((_InterlockedExchangeAdd((volatile long*)&reference->refCount, -1) - 1) & 0x3ff) == 0)
+    int unk14 = reference->formID;
+    char* handleObject = (char*)&static_cast<BSHandleRefObject&>(*reference);
+    if (((_InterlockedExchangeAdd((volatile long*)&reference->_refCount, -1) - 1) & 0x3ff) == 0)
         ((NiRefObject*)handleObject)->DeleteThis();
     if (object->count > 0) {
         s64 i = 0;

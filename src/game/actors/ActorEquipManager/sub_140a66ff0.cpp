@@ -3,6 +3,7 @@
 // helper; other object -> a helper taking the object's key; no object -> a helper with the raw handle.
 // Clears both fields in every path.
 #include "types/PlayerCharacter.h"
+#include "types/BGSEquipSlot.h"
 #include "types/TESForm.h"
 #include "types/ActorEquipManager.h"
 #include "types/SpellItem.h"
@@ -11,9 +12,6 @@ struct Actor;
 struct BGSEquipSlot;
 struct SpellItem;
 struct TESShout;
-
-// Opaque_140a66ff0_key: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a66ff0_key;
 
 namespace {
 // Struct_140a66ff0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -43,8 +41,8 @@ extern "C" void sub_140a66ff0(Struct_140a66ff0_self* self) {
         }
         PlayerCharacter* contextB = g_pPlayer;  // src: GUESS (low)
         ActorEquipManager* contextA = (ActorEquipManager*)ActorEquipManager_pInstance;  // src: GUESS (low)
-        Opaque_140a66ff0_key* key = (Opaque_140a66ff0_key*)BGSEquipSlot_GetVoiceSlot();  // src: GUESS (medium)
-        ActorEquipManager_EquipSpell(contextA, contextB, (SpellItem*)self->previousItem, (const BGSEquipSlot*)key);
+        BGSEquipSlot* key = (BGSEquipSlot*)BGSEquipSlot_GetVoiceSlot();  // src: GUESS (medium)
+        ActorEquipManager_EquipSpell(contextA, contextB, (SpellItem*)self->previousItem, key);
         self->previousShout = 0;
         self->previousItem = 0;
         return;

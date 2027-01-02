@@ -16,14 +16,6 @@ extern "C" void BaseExtraList_RemoveAll(void*, bool);  // 140156a90
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140228200_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140228200_item {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
-};
-static_assert(sizeof(Struct_140228200_item) == 0x20, "Struct_140228200_item layout");
-}
 extern "C" void ExtraDataList_dtor_57470(void*);  // 140157470
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" float ExtraDataList_GetCurrentCharge(void* list);  // 140164950
@@ -88,10 +80,10 @@ void InventoryEntryData::ClearExtraLists() {
     SKD_FN(140228200);
     clib::BSSimpleList<ExtraDataList*>* node = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium) list cursor over {item,next} nodes
     ExtraDataList* item;  // src: GUESS (medium) current list entry
-    while (node != 0 && (item = (ExtraDataList*)node->item) != 0) {
+    while (node != 0 && (item = node->item) != 0) {
         node = node->next;
         {
-            Guard g((char*)((Struct_140228200_item*)item)->_lock);  // entry lock is held while the list is reset
+            Guard g((char*)&item->_lock);  // entry lock is held while the list is reset
             BaseExtraList_RemoveAll(item, true);
         }
         if (item != 0) {
@@ -120,7 +112,7 @@ bool InventoryEntryData::HasNonStackableEntry(bool flag /* src: GUESS (low) */) 
     SKD_FN(140228d80);
     clib::BSSimpleList<ExtraDataList*>* listNode = (clib::BSSimpleList<ExtraDataList*>*)this->extraLists;  // src: GUESS (medium)
     while (listNode) {
-        ExtraDataList* item = (ExtraDataList*)listNode->item;  // src: GUESS (medium)
+        ExtraDataList* item = listNode->item;  // src: GUESS (medium)
         if (!item)
             break;
         if (ExtraDataList_IsWorn((char*)item, 0, flag))
@@ -140,7 +132,7 @@ int InventoryEntryData::SumListDeltas() {
     }
     do {
         // each node holds an ExtraDataList* item followed by the next node pointer
-        ExtraDataList* item = (ExtraDataList*)node->item;  // src: GUESS (medium)
+        ExtraDataList* item = node->item;  // src: GUESS (medium)
         if (item == nullptr) {
             return sum;
         }

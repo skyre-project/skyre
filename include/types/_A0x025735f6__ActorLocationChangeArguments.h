@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct BGSLocation;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__ActorLocationChangeArguments;
 
 struct _A0x025735f6__ActorLocationChangeArguments_vtbl {
@@ -28,12 +30,12 @@ struct _A0x025735f6__ActorLocationChangeArguments : public BSScript__IFunctionAr
 
     // flat union member was: const _A0x025735f6__ActorLocationChangeArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* oldLocation;                        // 08  // src: GUESS (confidence: high) (the sender passes the event's old location)
-    void* newLocation;                        // 10  // src: GUESS (confidence: high) (the sender passes the event's new location)
-    void* unk18;                              // 18
+    BGSLocation* oldLocation;                 // 08  // src: GUESS (confidence: high) (the sender passes the event's old location)
+    BGSLocation* newLocation;                 // 10  // src: GUESS (confidence: high) (the sender passes the event's new location)
+    BSScript__IVirtualMachine* virtualMachine;// 18  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__ActorLocationChangeArguments) == 0x20, "_A0x025735f6__ActorLocationChangeArguments layout");
 static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, oldLocation) == 0x08, "_A0x025735f6__ActorLocationChangeArguments layout");
 static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, newLocation) == 0x10, "_A0x025735f6__ActorLocationChangeArguments layout");
-static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, unk18) == 0x18, "_A0x025735f6__ActorLocationChangeArguments layout");
+static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, virtualMachine) == 0x18, "_A0x025735f6__ActorLocationChangeArguments layout");

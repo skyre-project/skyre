@@ -1,6 +1,7 @@
 // Scaleform__Render__Text__ParagraphFormatter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Scaleform__Render__Text__ParagraphFormatter.h
 #include "types/Scaleform__Render__Text__ParagraphFormatter.h"
+#include "types/Scaleform__Render__Text__DocView.h"
 #include "types/GMemoryHeap.h"
 #include "placeholder_slots.h"
 #include <stdlib.h>
@@ -18,16 +19,6 @@
 #include "types/GFxTextLineBuffer__GlyphEntry.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e49670_unk00: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140e49670_unk00 {
-    unsigned char _pad_0[0x1C4];
-    unsigned char viewFlags;  // 1C4  src: GUESS (low)
-    unsigned char _pad_1C5[0x1];
-    unsigned char textFlags;  // 1C6  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_140e49670_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -54,16 +45,6 @@ struct Struct_140e49670_unk10 {
 };
 }
 
-namespace {
-// Struct_140e49670_curLine: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e49670_curLine {
-    unsigned char _pad_0[0x2];
-    short advance;  // 02  src: GUESS (medium)
-    unsigned char _pad_4[0x2];
-    short glyphFlags;  // 06  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e49670_curLine) == 0x8, "Struct_140e49670_curLine layout");
-}
 namespace {
 // Struct_140e49670_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e49670_v10 {
@@ -119,16 +100,6 @@ struct Struct_140e49670_v47 {
     unsigned char formatFlags;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e49670_v47) == 0x1B, "Struct_140e49670_v47 layout");
-}
-namespace {
-// Struct_140e49670_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e49670_cur {
-    unsigned char _pad_0[0x2];
-    unsigned short advance;  // 02  src: GUESS (medium)
-    unsigned char _pad_4[0x2];
-    unsigned short glyphFlags;  // 06  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e49670_cur) == 0x8, "Struct_140e49670_cur layout");
 }
 namespace {
 // Struct_140e49670_v50: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -528,16 +499,16 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     i64 curLine = layout->lastGlyph;  // src: GUESS (medium)
     int unk3C = rnd(unk38);
     if (curLine) {
-        short unk06 = ((Struct_140e49670_curLine*)curLine)->glyphFlags;
+        short unk06 = ((GFxTextLineBuffer__GlyphEntry*)curLine)->Flags;
         short lineFlags;
         if (unk3C < 0) {
-            ((Struct_140e49670_curLine*)curLine)->advance = abs(unk3C);
+            ((GFxTextLineBuffer__GlyphEntry*)curLine)->Advance = abs(unk3C);
             lineFlags = unk06 | 0x40;
         } else {
-            ((Struct_140e49670_curLine*)curLine)->advance = unk3C;
+            ((GFxTextLineBuffer__GlyphEntry*)curLine)->Advance = unk3C;
             lineFlags = unk06 & 0xFFBF;
         }
-        ((Struct_140e49670_curLine*)curLine)->glyphFlags = lineFlags;
+        ((GFxTextLineBuffer__GlyphEntry*)curLine)->Flags = lineFlags;
     }
     int unk78 = layout->runningHeight;
     if (layout->fontHandle)
@@ -573,7 +544,7 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     layout->indentOffset = unk7C;
     int* unk6F8;
     i64 allocRec;  // src: GUESS (medium)
-    if ((((Struct_140e49670_unk00*)layout->docView)->viewFlags & 0x30) != 0 || layout->unk80 > 0xFFu || (unsigned)glyphCount > 0xFFu || (unsigned)(unk1D + 0x80) > 0xFFu || unk16 > 0xFFFFu || (unsigned)sum > 0xFFFFu) {
+    if ((((Scaleform__Render__Text__DocView*)layout->docView)->alignProps & 0x30) != 0 || layout->unk80 > 0xFFu || (unsigned)glyphCount > 0xFFu || (unsigned)(unk1D + 0x80) > 0xFFu || unk16 > 0xFFFFu || (unsigned)sum > 0xFFFFu) {
         unk6F8 = (int*)layout->lineCursor;
         int innerIndex = unk6F8[4];
         if (innerIndex < 0)
@@ -636,7 +607,7 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
         ((Struct_140e49670_newLine*)newLine)->baseline = unk84;
     else
         ((Struct_140e49670_newLine*)newLine)->compactBaseline = unk84;
-    if (!layout->isParagraphEnd && (((Struct_140e49670_unk00*)layout->docView)->textFlags & 8) != 0) {
+    if (!layout->isParagraphEnd && (((Scaleform__Render__Text__DocView*)layout->docView)->flags & 8) != 0) {
         unsigned gapCount = layout->spaceCount - layout->trailingSpaceCount;
         if (gapCount) {
             i64 paraStyle = layout->paraStyle;
@@ -656,17 +627,17 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
                                 ((i64(*)(i64 p))GFxFontHandle_Release)(it.v80);
                             break;
                         }
-                        unsigned short unk06 = ((Struct_140e49670_cur*)it.cur)->glyphFlags;
+                        unsigned short unk06 = ((GFxTextLineBuffer__GlyphEntry*)it.cur)->Flags;
                         if ((unk06 & 2) != 0) {
-                            int unk02 = ((Struct_140e49670_cur*)it.cur)->advance;
+                            int unk02 = ((GFxTextLineBuffer__GlyphEntry*)it.cur)->Advance;
                             if ((unk06 & 0x40) != 0)
-                                unk02 = -((Struct_140e49670_cur*)it.cur)->advance;
+                                unk02 = -((GFxTextLineBuffer__GlyphEntry*)it.cur)->Advance;
                             int adjustedDelta = gapShare + unk02;
                             if (adjustedDelta < 0) {
-                                ((Struct_140e49670_cur*)it.cur)->advance = (short)abs(adjustedDelta);
+                                ((GFxTextLineBuffer__GlyphEntry*)it.cur)->Advance = (short)abs(adjustedDelta);
                                 ((Struct_140e49670_v50*)current)->glyphFlags = unk06 | 0x40;
                             } else {
-                                ((Struct_140e49670_cur*)it.cur)->advance = (short)adjustedDelta;
+                                ((GFxTextLineBuffer__GlyphEntry*)it.cur)->Advance = (short)adjustedDelta;
                                 ((Struct_140e49670_v50*)current)->glyphFlags = unk06 & 0xFFBF;
                             }
                         }
@@ -735,7 +706,7 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     if (isClamped)
         verticalOffset = 0;
     ((Struct_140e49670_newLine*)newLine)->offsetX = verticalOffset;
-    if ((((Struct_140e49670_unk00*)layout->docView)->textFlags & 1) != 0 || (((Struct_140e49670_unk00*)layout->docView)->viewFlags & 0x30) != 0)
+    if ((((Scaleform__Render__Text__DocView*)layout->docView)->flags & 1) != 0 || (((Scaleform__Render__Text__DocView*)layout->docView)->alignProps & 0x30) != 0)
         layout->unkB24 = 1;
 LABEL_110:
     int blockBottom = lineAscent + layout->runningHeight;

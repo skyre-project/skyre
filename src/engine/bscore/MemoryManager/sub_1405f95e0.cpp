@@ -2,17 +2,9 @@
 // sub_1405f95e0: cloned from sub_1405f92a0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1405f95e0: builds a ref-counted ModRequestResponse (0x2F0 bytes) from a3/a4 and enqueues it into a1+0x48.
 #include "types/NiRefObject.h"
+#include "types/BNETRequester.h"
 #include <intrin.h>
 #include "types/MemoryManager.h"
-
-namespace {
-// Struct_1405f95e0_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f95e0_queue {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f95e0_queue) == 0x50, "Struct_1405f95e0_queue layout");
-}
 
 // Opaque_1405f95e0_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f95e0_payload;
@@ -85,7 +77,7 @@ struct Hold {
 };
 }
 
-extern "C" void sub_1405f95e0(Struct_1405f95e0_queue* queue /* src: GUESS (medium) */,
+extern "C" void sub_1405f95e0(BNETRequester* queue /* src: GUESS (medium) */,
                               int responseType /* src: GUESS (low) */,
                               Struct_1405f95e0_request* request /* src: GUESS (medium) */,
                               Opaque_1405f95e0_payload* payload /* src: GUESS (low) */) {

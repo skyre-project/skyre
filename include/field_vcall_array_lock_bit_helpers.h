@@ -16,8 +16,8 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0: recursive thread-id lock acquire: (out lock ptr, lock addr)
 extern "C" void BSRecursiveLock_Lock(void*, int);  // 1401b4d80: recursive thread-id lock acquire (lock addr, flag)
-extern "C" char vtbl_1417e16e8[];              // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::vftable
-extern "C" char vtbl_1417e1408[];              // BSTArrayBase::IAllocatorFunctor::vftable
+extern "C" void* vtbl_1417e16e8[];              // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::vftable
+extern "C" void* vtbl_1417e1408[];              // BSTArrayBase::IAllocatorFunctor::vftable
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned n, int sz);  // 140ce0a20
 
 extern "C" void  BSReadWriteLock_LockForWrite(void*);  // 140ce32d0: lock

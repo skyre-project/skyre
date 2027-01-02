@@ -1,6 +1,7 @@
 // BSFaceGenModel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenModel.h
 #include "types/TESModel.h"
+#include "types/BSGeometry.h"
 #include "ref_release.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -22,28 +23,10 @@
 #include "types/BSDynamicTriShape.h"
 
 namespace {
-// Struct_1404352c0_smartRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404352c0_smartRef {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1404352c0_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404352c0_unk18 {
     unsigned char _pad_0[0x28];
     char* triData;  // 28  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140435020_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140435020_self {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-    unsigned char _pad_C[0xC];
-    unsigned int unk18;  // 18
 };
 }
 
@@ -262,7 +245,7 @@ char BSFaceGenModel::CreateNewMesh(char** smartRef /* src: GUESS (medium) */) {
         *smartRef = (char*)clone;
         if (oldRef) RelObj(oldRef);
     }
-    BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_1404352c0_smartRef*)(*smartRef))->shaderProperty;  // src: GUESS (medium)
+    BSShaderProperty* shaderProp = (BSShaderProperty*)((BSGeometry*)(*smartRef))->shaderProperty;  // src: GUESS (medium)
     // material is the BSShaderMaterial* at 0x78 of BSShaderProperty
     if (shaderProp) shaderProp->SetMaterial(shaderProp->material, true);
     if (((BSFaceGenModelMeshData*)this->modelMeshData)->tri) {
@@ -328,11 +311,11 @@ BSFaceGenModel* BSFaceGenModel::Construct_140434f80() {
     SKD_FN(140434f80);
     // base-class vtable is installed first, then overwritten by the derived one
     ((void**)this)[0] = vtbl_1417fffb8;
-    ((BSFaceGenModel*)(this))->_refCount = 0;
+    this->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));  // global instance counter
     ((void**)this)[0] = vtbl_1418bfa80;
     this->modelMeshData = nullptr;
-    ((BSFaceGenModel*)(this))->meshProtect = 0;
+    this->meshProtect = 0;
     return this;
 }
 
@@ -342,7 +325,7 @@ BSFaceGenModel* BSFaceGenModel::Construct_140435020(BSFaceGenModel* source /* sr
     BSFaceGenModel* self = this;
     // first vtable, then clear the flag word at +8
     ((void**)self)[0] = vtbl_1417fffb8;
-    ((Struct_140435020_self*)(self))->unk08 = 0;
+    self->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     // final vtable, then store the pointer from source[2] and bump its refcount
     ((void**)self)[0] = vtbl_1418bfa80;
@@ -350,7 +333,7 @@ BSFaceGenModel* BSFaceGenModel::Construct_140435020(BSFaceGenModel* source /* sr
     volatile long* refCount = (volatile long*)source->modelMeshData;  // src: GUESS (medium)
     if (refCount)
         _InterlockedIncrement(refCount);
-    ((Struct_140435020_self*)(self))->unk18 = 0;
+    self->meshProtect = 0;
     return self;
 }
 

@@ -1,6 +1,8 @@
 // name: GASObject::Watch  // src: SCALEFORM_SDK (slot of a matched vtable 0.522, 6 matched callees agree; declared bool GASObject::Watch(GASStringContext *,GASString const &,GASFunctionRef const &,GASValue const &))
 // sub_140d14b40: Scaleform member table insert/update
 #include "types/GASStringNode.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GASGlobalContext.h"
 #include "types/GASValue.h"
 #include "types/GASString.h"
@@ -27,33 +29,6 @@ struct Struct_140d14b40_arr_el {
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_140d14b40_arr_el) == 0x48, "Struct_140d14b40_arr_el layout");
-}
-
-namespace {
-// Struct_140d14b40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d14b40_arr {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d14b40_arr) == 0x10, "Struct_140d14b40_arr layout");
-}
-
-namespace {
-// Struct_140d14b40_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d14b40_p0 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d14b40_p0) == 0x14, "Struct_140d14b40_p0 layout");
-}
-
-namespace {
-// Struct_140d14b40_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d14b40_p1 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d14b40_p1) == 0x14, "Struct_140d14b40_p1 layout");
 }
 
 namespace {
@@ -139,8 +114,8 @@ extern "C" char sub_140d14b40(GASObject* owner /* src: GUESS (medium) */, GASStr
         it.second = idx;
     }
 
-    Struct_140d14b40_arr* arr;
-    if (it.first && (arr = (Struct_140d14b40_arr*)*(char**)it.first) != nullptr && it.second <= arr->sizeMask) {
+    GHashSetBase__TableType* arr;
+    if (it.first && (arr = (GHashSetBase__TableType*)*(char**)it.first) != nullptr && it.second <= ((long long)arr->SizeMask)) {
         Struct_140d14b40_entry* entry = (Struct_140d14b40_entry*)((Struct_140d14b40_arr_el*)arr)[it.second].unk00;
         GASFunctionRefBase_Assign(&entry->callback, &prop.v0);
         GASValue_assign((unsigned char*)&entry->userData, val);
@@ -156,11 +131,11 @@ extern "C" char sub_140d14b40(GASObject* owner /* src: GUESS (medium) */, GASStr
 
     unsigned char f = prop.flags;
     if ((f & 2) == 0) {
-        Struct_140d14b40_p0* ownedFn = (Struct_140d14b40_p0*)prop.v0;
+        GRefCountBaseGC_323* ownedFn = (GRefCountBaseGC_323*)prop.v0;
         if (ownedFn) {
-            uint32_t rc = ownedFn->refCount;
+            uint32_t rc = ownedFn->RefCount;
             if ((rc & 0x3FFFFFF) != 0) {
-                ownedFn->refCount = rc - 1;
+                ownedFn->RefCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)ownedFn);
                 f = prop.flags;
             }
@@ -168,11 +143,11 @@ extern "C" char sub_140d14b40(GASObject* owner /* src: GUESS (medium) */, GASStr
     }
     prop.v0 = 0;
     if ((f & 1) == 0) {
-        Struct_140d14b40_p1* ownedFrame = (Struct_140d14b40_p1*)prop.v1;
+        GRefCountBaseGC_323* ownedFrame = (GRefCountBaseGC_323*)prop.v1;
         if (ownedFrame) {
-            uint32_t rc = ownedFrame->refCount;
+            uint32_t rc = ownedFrame->RefCount;
             if ((rc & 0x3FFFFFF) != 0) {
-                ownedFrame->refCount = rc - 1;
+                ownedFrame->RefCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)ownedFrame);
             }
         }

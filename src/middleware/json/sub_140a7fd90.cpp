@@ -2,6 +2,7 @@
 // sub_140a7fd90: build a 0x40-byte record {copy of *a3 (24 bytes), std::string copy of *a2, a4}
 // and hand it to the container at a1+0x28; the temporary string is freed on exit. Returns 0.
 #include <stdlib.h>
+#include "msvc_std.h"
 #include <stddef.h>
 
 namespace {
@@ -11,17 +12,6 @@ struct Struct_140a7fd90_a1 {
     unsigned char errors[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140a7fd90_a1) == 0x30, "Struct_140a7fd90_a1 layout");
-}
-
-namespace {
-// Struct_140a7fd90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a7fd90_a2 {
-    void* chars;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* length;                        // 10  src: GUESS (medium)
-    void* capacity;                        // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a7fd90_a2) == 0x20, "Struct_140a7fd90_a2 layout");
 }
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, size_t n);  // 14010d1b0: string assign(ptr, n)
@@ -44,7 +34,7 @@ struct Rec {
 };
 }
 
-extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* parser /* src: GUESS (low) */, Struct_140a7fd90_a2* msg /* src: GUESS (medium) */, unsigned long long* tok /* src: GUESS (medium) */, long long extraLocation /* src: GUESS (medium) */) {
+extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* parser /* src: GUESS (low) */, msvc::String* msg /* src: GUESS (medium) */, unsigned long long* tok /* src: GUESS (medium) */, long long extraLocation /* src: GUESS (medium) */) {
     Rec r;
     r.s.size = 0;
     r.s.cap = 0xF;
@@ -55,8 +45,8 @@ extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* parser /* src: GUESS (low) */
     if ((void*)&r.s != (void*)msg) {
         void* src = msg;
         if ((size_t)msg->capacity >= 0x10)
-            src = msg->chars;
-        std_string_assign_0d1b0(&r.s, src, (size_t)msg->length);
+            src = msg->heapChars;
+        std_string_assign_0d1b0(&r.s, src, (size_t)msg->size);
     }
     r.c = extraLocation;
     std_deque_Json_Reader_ErrorInfo_push_back((char*)&parser->errors, &r);

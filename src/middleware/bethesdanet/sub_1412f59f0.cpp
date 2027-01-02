@@ -1,6 +1,7 @@
 // name: bnet::Telemetry::WriteMetadata_WithInfo  // src: GUESS (confidence: high) (builds the event metadata record (eventType, gameEnvironment, gameVersion, info, timestamp, bdkVersion) on Q*)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412f59f0: builds the event metadata record (eventType, gameEnvironment, gameVersion, info, timestamp, bdkVersion) on Q*.
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412f59f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,14 +12,6 @@ struct Struct_1412f59f0_p {
 static_assert(sizeof(Struct_1412f59f0_p) == 0xD9C4, "Struct_1412f59f0_p layout");
 }
 
-namespace {
-// Struct_1412f59f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f59f0_v8 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f59f0_v8) == 0x1A78, "Struct_1412f59f0_v8 layout");
-}
 struct Q;
 extern "C" void bnet_ToMilliseconds(void* a, unsigned long long* out);  // 14133f160
 extern "C" void JsonWriter_BeginObject_Named(Q* self, const char* key);  // 141300ff0
@@ -37,7 +30,7 @@ extern "C" void sub_1412f59f0(Q* object /* src: GUESS (low) */, void* eventType 
     bnet_ToMilliseconds(ticks, &milliseconds);
     JsonWriter_BeginObject_Named(object, "metadata");
     JsonWriter_WriteTextMember((void*)object, "eventType", eventType);
-    Struct_1412f59f0_v8* globalContext = (Struct_1412f59f0_v8*)bnet_GetGlobalContext();
+    bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
     Struct_1412f59f0_p* p = (Struct_1412f59f0_p*)globalContext->network;
     unsigned int id = p->environment;
     void* environmentName = bnet_Telemetry_GetEnvironmentName(id);

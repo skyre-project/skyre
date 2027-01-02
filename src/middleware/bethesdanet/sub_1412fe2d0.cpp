@@ -209,7 +209,7 @@ extern "C" StartResult sub_1412fe2d0(Engine* self, LibraryStartInfo* info) {
         return StartResult::kNoUnk2d0;
     if (info->product.unk3f8 && info->product.unk380.length == 0)
         return StartResult::kNoUnk380;
-    SetGlobal_8d6a0(info->options.network.unk1458);
+    SetGlobal_8d6a0(info->options.network.unk1430.unk28);
     if (NeedsCertificate(info->product.unk1e8)) {
         if (info->options.network.certificateName.length == 0) {
             bnet::Log(g_bnet_WebSocketJob_CheckReceiveFrame_index, bnet_Log_BDK_Network_f8170, bnet_ReportLog_bdk_network_f81e0, kError, "Certificate name not specified");

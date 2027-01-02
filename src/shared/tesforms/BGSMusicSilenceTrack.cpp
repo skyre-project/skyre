@@ -94,7 +94,7 @@ unsigned BGSMusicSilenceTrack::GetType() {
 }
 
 // sub_140325bd0  name: BGSMusicSilenceTrack::~BGSMusicSilenceTrack  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicSilenceTrack() override)
-// sub_140325bd0: call sub_140326d50(this); if (flag & 1) sub_1415a743c(this, 0x38); return this.
+// sub_140325bd0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMusicSilenceTrack* BGSMusicSilenceTrack::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140325bd0);
     this->Destruct();

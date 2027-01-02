@@ -2,6 +2,7 @@
 // Layout: types/BGSJailEvent.h
 #include "mem_context.h"
 #include "types/BGSJailEvent.h"
+#include "types/BGSStoryEventManager.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -20,8 +21,6 @@ static_assert(sizeof(Struct_1405313c0_DAT_1432042e0_el) == 0x18, "Struct_1405313
 }
 // Opaque_14052fe10_recordArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14052fe10_recordArg;
-// Opaque_1405313c0_storyMgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405313c0_storyMgr;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -115,7 +114,7 @@ long long BGSJailEvent::CreateMembers(s64 ret /* src: GUESS (low) */, void* reco
     if (slot != 0xFFFFFFFF)
         BGSStoryEventMember_ctor(((Struct_1405313c0_DAT_1432042e0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray)[(unsigned)slot].eventMember, 3, str_CrimeGold, str_V1);
 
-    Opaque_1405313c0_storyMgr* storyMgr = (Opaque_1405313c0_storyMgr*)BGSStoryEventManager_func();  // full 64-bit pointer (mov rcx, rax) // src: GUESS (medium) BGSStoryEventManager
-    BGSJailEvent_uiIndex = BGSStoryEventManager_RegisterEvent((BGSStoryEventManager*)storyMgr, recordData, tagName, &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray, flag);
+    BGSStoryEventManager* storyMgr = (BGSStoryEventManager*)BGSStoryEventManager_func();  // full 64-bit pointer (mov rcx, rax) // src: GUESS (medium) BGSStoryEventManager
+    BGSJailEvent_uiIndex = BGSStoryEventManager_RegisterEvent(storyMgr, recordData, tagName, &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSJailEvent_MemberArray, flag);
     return ret;  // src: GUESS (low)
 }

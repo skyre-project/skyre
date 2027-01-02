@@ -1,6 +1,7 @@
 // BSLog: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLog.h
 #include "types/BSLog.h"
+#include "types/_nested.h"
 #include "types/BSSystemFile.h"
 #include <windows.h>
 #include <intrin.h>
@@ -12,14 +13,6 @@
 #include <stddef.h>
 #include "types/ScriptLogRingBuffer.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140ff9f50_guardPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ff9f50_guardPtr {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ff9f50_guardPtr) == 0x8, "Struct_140ff9f50_guardPtr layout");
-}
 namespace {
 // Struct_140ff9f50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff9f50_self {
@@ -115,7 +108,7 @@ signed int BSLog::CycleLog() {
     char destPath[272];  // src: GUESS (medium) (log path being written)
     char srcPath[272];  // src: GUESS (medium) (previous log path)
     char msgBuf[272];  // src: GUESS (medium) (log message)
-    Struct_140ff9f50_guardPtr* lockGuard = 0;  // src: GUESS (medium) (lock guard output)
+    clib::BSSpinLock* lockGuard = 0;  // src: GUESS (medium) (lock guard output)
     unsigned char cycled = 0;  // src: GUESS (high) (set when log was cycled closed)
     signed int status;  // src: GUESS (medium)
 
@@ -167,7 +160,7 @@ signed int BSLog::CycleLog() {
         status = 0;
     }
 
-    Struct_140ff9f50_guardPtr* guardPtr = lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* guardPtr = lockGuard;  // src: GUESS (medium)
     if (guardPtr) {
         _mm_lfence();
         status = GetCurrentThreadId();

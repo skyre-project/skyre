@@ -1,6 +1,7 @@
 // name: hkbAttachmentModifier::attach  // src: FO4_PDB (hkbAttachmentModifier::attach, obj order: same position between paired neighbours, sim 0.94)
 // sub_140b05850: activates an hkbConstraintModifier by preparing its rigid body, building its hkbHandle pair, and creating the constraint instance.
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbAttachmentModifier.h"
 #include "types/hkbContext.h"
 #include "types/hkpEntity.h"
 #include "types/Struct_140afc150.h"
@@ -13,20 +14,6 @@ struct Struct_140b05850_unk90 {
     unsigned char keepsMotionType;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b05850_unk90) == 0x2D, "Struct_140b05850_unk90 layout");
-}
-
-namespace {
-// Struct_140b05850_body: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b05850_body {
-    unsigned char _pad_0[0x4A];
-    char isKeyframed;  // 4A  src: GUESS (low)
-    unsigned char _pad_4B[0x1];
-    unsigned int filter;  // 4C  src: GUESS (low)
-    unsigned char _pad_50[0x110];
-    char motionType;  // 160  src: GUESS (low)
-    unsigned char _pad_161[0x3];
-};
-static_assert(sizeof(Struct_140b05850_body) == 0x164, "Struct_140b05850_body layout");
 }
 
 namespace {
@@ -77,27 +64,6 @@ static_assert(sizeof(Struct_140b05850_rbB) == 0x18, "Struct_140b05850_rbB layout
 namespace {
 // Struct_140b05850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkbAttachmentModifier at the same offsets
-struct Struct_140b05850_a1 {
-    unsigned char _pad_0[0x50];
-    int unk50;  // 50
-    unsigned char _pad_54[0x4];
-    void* unk58;                        // 58
-    int unk60;                          // 60
-    unsigned char _pad_64[0x4];
-    void* unk68;  // 68
-    unsigned char _pad_70[0x20];
-    void* attachmentSetup;                        // 90
-    void* attacherHandle;                        // 98
-    void* attacheeHandle;                        // A0
-    unsigned int attacheeLayer;                 // A8
-    unsigned char _pad_AC[0x4];
-    void* attacheeRB;                        // B0
-    char oldMotionType;                         // B8
-    unsigned char _pad_B9[0x3];
-    unsigned int oldFilterInfo;                 // BC
-    void* attachment;                        // C0
-};
-static_assert(sizeof(Struct_140b05850_a1) == 0xC8, "Struct_140b05850_a1 layout");
 }
 
 extern "C" char vtbl_1419dd4b8[];
@@ -147,7 +113,7 @@ struct EventInfo {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (medium) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+extern "C" void sub_140b05850(hkbAttachmentModifier* modifier /* src: GUESS (medium) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     HkbHandle* hA = (HkbHandle*)modifier->attacherHandle;
     if (!hA)
         return;
@@ -188,17 +154,17 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
         hkpWorld_lock(rbBInner);
 
         if (((Struct_140b05850_unk90*)modifier->attachmentSetup)->keepsMotionType == 0) {
-            Struct_140b05850_body* body = (Struct_140b05850_body*)modifier->attacheeRB;
-            char motionType = body->motionType;
-            if (motionType != 4 || body->isKeyframed != 1) {
+            hkpEntity* body = (hkpEntity*)modifier->attacheeRB;
+            char motionType = body->motion.type;
+            if (motionType != 4 || body->collidable.broadPhaseHandle.objectQualityType != 1) {
                 modifier->oldMotionType = motionType;
                 hkpRigidBody_setMotionType((char*)body, 4, 1, 0);
-                body->isKeyframed = 1;
+                body->collidable.broadPhaseHandle.objectQualityType = 1;
             }
         }
 
         HkbHandle* hB2 = (HkbHandle*)modifier->attacheeHandle;
-        Struct_140b05850_body* body = (Struct_140b05850_body*)modifier->attacheeRB;
+        hkpEntity* body = (hkpEntity*)modifier->attacheeRB;
         Struct_140b05850_chB* chB = hB2->character;
         if (chB) {
             char* driver = chB->driver;
@@ -207,7 +173,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
         }
 
         uint32_t filterInfo = modifier->attacheeLayer;
-        uint32_t oldFilter = body->filter;
+        uint32_t oldFilter = body->collidable.broadPhaseHandle.collisionFilterInfo;
         modifier->oldFilterInfo = oldFilter;
         if (filterInfo == 0xFFFFFFFF) {
             HkbHandle* hA2 = (HkbHandle*)modifier->attacherHandle;
@@ -215,11 +181,11 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
             if (rbA2) {
                 uint32_t aFilter = rbA2->collidable.broadPhaseHandle.collisionFilterInfo;
                 uint32_t grp = (aFilter >> 5) & 0x1F;
-                body->filter =
+                body->collidable.broadPhaseHandle.collisionFilterInfo =
                     (oldFilter & 0x1F) | ((grp | ((grp | ((aFilter >> 16) << 6)) << 5)) << 5);
             }
         } else {
-            body->filter =
+            body->collidable.broadPhaseHandle.collisionFilterInfo =
                 filterInfo | ((((oldFilter >> 5) & 0x1F) | ((((oldFilter >> 10) & 0x1F) | ((oldFilter >> 16) << 6)) << 5)) << 5);
         }
 
@@ -244,9 +210,9 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
     char* ptr58 = (char*)inst->attacheeCharacter;
     char* symTab = (char*)ctxSub->eventIDMap.unk00;
 
-    int evId1 = modifier->unk60;
+    int evId1 = modifier->sendToAttacheeOnAttach.id;
     if (evId1 != -1 && ptr58) {
-        void* payload1 = modifier->unk68;
+        void* payload1 = modifier->sendToAttacheeOnAttach.payload;
         EventInfo ev;
         ev.id = evId1;
         ev.payload = payload1;
@@ -254,10 +220,10 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
         hkbSharedEventQueue_Enqueue((char*)context, &ev.id, ptr58, symTab);
     }
 
-    int evId2 = modifier->unk50;
+    int evId2 = modifier->sendToAttacherOnAttach.id;
     char* ptr28 = (char*)inst->attacherCharacter;
     if (evId2 != -1 && ptr28) {
-        void* payload2 = modifier->unk58;
+        void* payload2 = modifier->sendToAttacherOnAttach.payload;
         EventInfo ev;
         ev.id = evId2;
         ev.payload = payload2;

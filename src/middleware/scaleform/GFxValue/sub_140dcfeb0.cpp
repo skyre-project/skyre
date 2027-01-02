@@ -2,6 +2,7 @@
 // Scalar deleting-dtor style: reset vptrs, run base dtors, conditionally free (flags&1), via MM vtbl+0x60 or sized free.
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "types/GVClass_141a37e20.h"
 #include "global_names.h"  // global names
 
@@ -15,13 +16,6 @@ struct Struct_140dcfeb0_a1 {
 static_assert(sizeof(Struct_140dcfeb0_a1) == 0x98, "Struct_140dcfeb0_a1 layout");
 }
 
-namespace {
-// Struct_140dcfeb0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcfeb0_v4 {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dcfeb0_v4) == 0x8, "Struct_140dcfeb0_v4 layout");
-}
 struct Rec;
 extern "C" char DAT_141a37e20[];
 extern "C" char DAT_141a37e68[];
@@ -36,8 +30,8 @@ extern "C" void GArray_GFxStaticTextSnapshotData_CharRef_dtor(char* r);  // 140d
 extern "C" GVClass_141a37e20* sub_140dcfeb0(GVClass_141a37e20* self, unsigned flags) {
     *(void**)self = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_20;
-    Struct_140dcfeb0_v4* unk90 = (Struct_140dcfeb0_v4*)((Struct_140dcfeb0_a1*)self)->prototypeBase;
-    unk90->vtbl = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_90;
+    PolymorphicObject* unk90 = (PolymorphicObject*)((Struct_140dcfeb0_a1*)self)->prototypeBase;
+    (*(void **)unk90) = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_90;
     GASPrototypeBase_dtor((Rec*)unk90);
     *(void**)self = GASTextSnapshotObject_vftable;
     self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;

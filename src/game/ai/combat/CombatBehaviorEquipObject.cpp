@@ -1,6 +1,7 @@
 // CombatBehaviorEquipObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorEquipObject.h
 #include "types/CombatBehaviorEquipObject.h"
+#include "types/CombatInventoryItem.h"
 #include "types/CombatController.h"
 #include "types/AIProcess.h"
 #include "types/CombatBehaviorThread.h"
@@ -23,6 +24,7 @@
 #include "types/MagicCaster.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include <windows.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/MemoryManager.h"
@@ -41,13 +43,6 @@ extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 namespace {
-// Struct_14088cff0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088cff0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_14088cff0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14088cff0_unk00 {
     unsigned char _pad_0[0x128];
@@ -55,15 +50,6 @@ struct Struct_14088cff0_unk00 {
     unsigned int unk148;                // 148
     unsigned char _pad_14C[0xC];
     char* unk158;  // 158
-};
-}
-namespace {
-// Struct_14088cff0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088cff0_unk08 {
-    unsigned char _pad_0[0x10];
-    void* item;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* equipSlot;  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -75,25 +61,10 @@ struct Struct_14088cff0_tlsSlot {
 // Opaque_14088cff0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14088cff0_ctx;
 namespace {
-// Struct_14088cff0_aiState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14088cff0_aiState {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actor;  // D0  src: GUESS (low)
-};
-}
-namespace {
 // Struct_14088cff0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088cff0_cache {
-    unsigned char _pad_0[0xF4];
-    unsigned int mapCapacity;  // F4  src: GUESS (medium)
-    unsigned char _pad_F8[0x8];
-    void* sentinel;  // 100  src: GUESS (low)
-    unsigned char _pad_108[0x8];
-    void* table;  // 110  src: GUESS (low)
+    unsigned char _pad_0[0xE8];         // 00
+    clib::BSTScatterTable map;          // E8
 };
 }
 extern "C" void ActorEquipManager_EquipObject_dc310(void* self, long long actor, long long form, long long filterRef, unsigned param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
@@ -143,13 +114,13 @@ extern "C" char DAT_141958cb8[];
 void CombatBehaviorEquipObject::Enter() {
     SKD_FN(14088cff0);
     Struct_14088cff0_tlsSlot* tlsSlot = (Struct_14088cff0_tlsSlot*)(*(char**)(__readgsqword(0x58) + (unsigned long long)(_tls_index) * 8) + 0x6A0);
-    Struct_14088cff0_aiState* aiState = (Struct_14088cff0_aiState*)((Struct_14088cff0_unk158*)tlsSlot->context->unk158)->combatController;  // src: GUESS (low)
+    CombatController* aiState = ((CombatBehaviorController*)tlsSlot->context->unk158)->combatController;  // src: GUESS (low)
 
     unsigned int foundValue = 0;  // src: GUESS (medium)
     Actor* actor;  // src: GUESS (confidence: medium) (read off the code: actor -> Actor)
     unsigned int handle;  // src: GUESS (medium)
     if (aiState->cacheCount != 0) {
-        actor = (Actor*)aiState->actor;
+        actor = (Actor*)aiState->cachedAttacker;
         handle = 0;
     } else {
         handle = aiState->attackerHandle;
@@ -192,29 +163,29 @@ void CombatBehaviorEquipObject::Enter() {
             target = nullptr;
         }
 
-        BGSEquipSlot* equipCtx = (BGSEquipSlot*)((Struct_14088cff0_unk08*)target->item)->equipSlot;  // src: GUESS (low)
+        BGSEquipSlot* equipCtx = (BGSEquipSlot*)((CombatInventoryItem*)target->item)->itemSlot.unk00;  // src: GUESS (low)
         TESBoundObject* equipped = actor->currentProcess->GetEquippedItem(equipCtx);  // src: GUESS (medium)
-        TESObjectWEAP* item = (TESObjectWEAP*)((Struct_14088cff0_unk08*)target->item)->item;
+        TESObjectWEAP* item = (TESObjectWEAP*)((CombatInventoryItem*)target->item)->item;
         if (item == pUnarmed) {
             item = nullptr;
         }
 
         if (equipped != item) {
             if (item != nullptr) {
-                Struct_14088cff0_cache* cache = (Struct_14088cff0_cache*)((Struct_14088cff0_unk20*)(((Struct_14088cff0_unk158*)tlsSlot->context->unk158)->combatController))->inventory;  // src: GUESS (low)
+                Struct_14088cff0_cache* cache = (Struct_14088cff0_cache*)((Struct_14088cff0_unk20*)(((CombatBehaviorController*)tlsSlot->context->unk158)->combatController))->inventory;  // src: GUESS (low)
                 if (!CombatInventoryItemDataMap_GetCount_247e0((char*)cache, item)) {
                     ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, (long long)actor, (long long)item, 0, 1, (long long)equipCtx, 1, 0, 1, 0);
                 } else {
                     unsigned int hash;  // src: GUESS (low)
                     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)item);
-                    Node* table = (Node*)cache->table;  // src: GUESS (low)
+                    Node* table = (Node*)cache->map.entries;  // src: GUESS (low)
                     bool found = false;  // src: GUESS (medium)
                     Node* node = nullptr;  // src: GUESS (low)
                     if (table != nullptr) {
-                        unsigned int mask = cache->mapCapacity - 1;  // src: GUESS (low)
+                        unsigned int mask = cache->map.capacity - 1;  // src: GUESS (low)
                         node = table + (hash & mask);
                         if (node->next != nullptr) {
-                            Node* sentinel = (Node*)cache->sentinel;  // src: GUESS (low)
+                            Node* sentinel = (Node*)cache->map.sentinel;  // src: GUESS (low)
                             do {
                                 if (node->key == item) {
                                     foundValue = node->val;

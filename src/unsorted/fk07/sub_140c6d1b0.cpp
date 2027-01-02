@@ -38,9 +38,6 @@ struct Struct_140c6d1b0_p {
 static_assert(sizeof(Struct_140c6d1b0_p) == 0x30, "Struct_140c6d1b0_p layout");
 }
 
-// Opaque_140c6d1b0_pParent: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c6d1b0_pParent;
-
 // Opaque_140c6d1b0_parentWrap: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c6d1b0_parentWrap;
 
@@ -95,8 +92,8 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, hkDat
     __int64 found = (__int64)hkCachedHashMap_getWithDefault(writerState + 0x38, name0, (void*)(-1LL));
     if ((int)found < 0) {
         Opaque_140c6d1b0_parentWrap* parentWrap = 0;
-        Opaque_140c6d1b0_pParent* pParent = (Opaque_140c6d1b0_pParent*)hkDataClass_getParent((char**)classDesc, (char*)&parentWrap);
-        int parentIdx = sub_140c6d1b0(writerState, (hkDataClass*)pParent);
+        hkDataClass* pParent = (hkDataClass*)hkDataClass_getParent((char**)classDesc, (char*)&parentWrap);
+        int parentIdx = sub_140c6d1b0(writerState, pParent);
         hkDataClass_dtor(&parentWrap);
 
         char* name1 = hkDataClass_getName((char*)classDesc);

@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct hkDataClassImpl;
 struct Struct_140c5eb90;
 struct StructArrayImplementation;
 
@@ -100,7 +101,7 @@ struct StructArrayImplementation {
     Struct_140c5eb90* memberDataData;         // 10  (retail code: Struct_140c5eb90)  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_data (per-member array indexed by the find-or-add result)
     int32_t memberDataSize;                   // 18  std::int32_t  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_size (member count bounding the loops in reserve and setSize)
     uint32_t memberDataCapacityAndFlags;      // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_capacityAndFlags (set to 0x80000000 in the constructor in both games)
-    void* elementClass;                       // 20  // src: GUESS (confidence: medium) (ref-counted class of the elements, returned as the class)
+    hkDataClassImpl* elementClass;            // 20  // src: GUESS (confidence: medium) (ref-counted class of the elements, returned as the class)  // type src: EXE (the code stores or reads this class here)
     uint32_t size;                            // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
     void* world;                              // 30  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_world (last constructor argument stored after class and size)

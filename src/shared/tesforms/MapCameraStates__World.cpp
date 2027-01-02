@@ -1,5 +1,6 @@
 // MapCameraStates__World: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MapCameraStates__World.h
+#include <math.h>
 #include "types/MapCameraStates__World.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -59,7 +60,7 @@ void MapCameraStates__World::GetClosestBoundaryDisplacement(float* out /* src: G
                         float dx = endPoint[0] - startX;  // src: GUESS (medium) segment direction x
                         float dy = endPoint[1] - startY;  // src: GUESS (medium) segment direction y
                         float lenSq = dy * dy + dx * dx;  // src: GUESS (medium) segment length squared
-                        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium) segment length
+                        float len = sqrtf(lenSq);  // src: GUESS (medium) segment length
                         if (len > 0.0f) {
                             float invLen = 1.0f / len;  // src: GUESS (medium) inverse length
                             dx *= invLen;

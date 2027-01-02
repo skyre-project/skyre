@@ -2,15 +2,8 @@
 // sub_141496460: refcounted smart-pointer assign (retain new, store, release old via vfunc 0); returns this
 #include "polymorphic_object.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_141496460_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141496460_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_141496460_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -26,7 +19,7 @@ extern "C" __int64* sub_141496460(Struct_141496460_smartPtr* smartPtr /* src: GU
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);  // retain new object
         smartPtr->function = newObj;
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&((Struct_141496460_unk00*)oldObj)->refCount[0], -1) == 1)  // release old object
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldObj)->refCount)[0], -1) == 1)  // release old object
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     return (__int64*)smartPtr;  // src: GUESS (low)

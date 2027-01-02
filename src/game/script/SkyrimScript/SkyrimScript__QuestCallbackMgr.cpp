@@ -3,6 +3,9 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/TESQuestStartStopEvent.h"
+#include "types/PropertyBindContext.h"
+#include "engine_views.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/NiRefObject.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
@@ -64,15 +67,6 @@ struct Struct_1409c6260_eventHolder2 {
 static_assert(sizeof(Struct_1409c6260_eventHolder2) == 0xB08, "Struct_1409c6260_eventHolder2 layout");
 }
 
-namespace {
-// Struct_1409c6d30_dataBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c6d30_dataBase {
-    unsigned char _pad_0[0x10];
-    unsigned char virtualMachine[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c6d30_dataBase) == 0x18, "Struct_1409c6d30_dataBase layout");
-}
-
 
 namespace {
 // Struct_1409c6800_record: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -105,15 +99,6 @@ struct Struct_1409c69e0_form {
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1409c69e0_form) == 0x70, "Struct_1409c69e0_form layout");
-}
-
-namespace {
-// Struct_1409c6d30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c6d30_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c6d30_obj) == 0x10, "Struct_1409c6d30_obj layout");
 }
 
 // Opaque_1409cb120_holderC: an object the code only passes on; src: SHAPE (class not known)
@@ -360,14 +345,6 @@ struct Struct_1409c7060_a1_2 {
 static_assert(sizeof(Struct_1409c7060_a1_2) == 0xA8, "Struct_1409c7060_a1_2 layout");
 }
 namespace {
-// Struct_1409c7060_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c7060_buf {
-    unsigned char _pad_0[0x10];
-    void* writePos;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c7060_buf) == 0x18, "Struct_1409c7060_buf layout");
-}
-namespace {
 
 struct Stream;
 struct Table;
@@ -517,14 +494,6 @@ struct Struct_1409c7330_arr {
     unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c7330_arr) == 0xC, "Struct_1409c7330_arr layout");
-}
-namespace {
-// Struct_1409c7330_pObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c7330_pObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c7330_pObj) == 0x10, "Struct_1409c7330_pObj layout");
 }
 namespace {
 struct Stream_1409c7330;
@@ -932,14 +901,14 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
                 listener->ReturnFromLatent(*(uint32_t*)&((Struct_1409c6d30_entryData_el*)entryData)[i].stackId, &val);
             }
             Entry* entry2 = entryRef.p;  // src: GUESS (medium)
-            Struct_1409c6d30_dataBase* dataBase = (Struct_1409c6d30_dataBase*)entry2->data;  // src: GUESS (medium)
+            PropertyBindContext* dataBase = (PropertyBindContext*)entry2->data;  // src: GUESS (medium)
             if (dataBase) {
                 unsigned int count = entry2->size;  // src: GUESS (medium)
                 if (count) {
                     void** slotPtr = (void**)&dataBase->virtualMachine;  // src: GUESS (medium)
                     size_t remaining = count;  // src: GUESS (medium)
                     do {
-                        Struct_1409c6d30_obj* obj = (Struct_1409c6d30_obj*)*slotPtr;  // src: GUESS (medium)
+                        CountedObject* obj = (CountedObject*)*slotPtr;  // src: GUESS (medium)
                         if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
                             ((PolymorphicObject*)obj)->DeletingDtor(1);
                         }
@@ -1066,9 +1035,9 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
         if ((memStorage->useStreamBuffer) && memStorage->streamBuffer) {
             err = BSStorage_PrepareStreamBuffer(memStorage, 4);
             if (!err) {
-                Struct_1409c7060_buf* buf = (Struct_1409c7060_buf*)*(char**)&memStorage->streamBuffer;
-                *(unsigned int*)buf->writePos = count;
-                *(char**)&buf->writePos += 4;
+                BSStorageDefs__StreamBuffer* buf = memStorage->streamBuffer;
+                *(unsigned int*)buf->head = count;
+                *(char**)&buf->head += 4;
             }
         } else {
             err = memStorage->Write(4, &count);
@@ -1196,14 +1165,14 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                                     data[idx].b0 = item.b0;
                                     data[idx].d4 = item.d4;
                                     data[idx].d8 = item.d8;
-                                    Struct_1409c7330_pObj* pObj = (Struct_1409c7330_pObj*)item.p10;
+                                    CountedObject* pObj = (CountedObject*)item.p10;
                                     data[idx].p10 = pObj;
                                     if (pObj)
-                                        _InterlockedIncrement((volatile long*)pObj->refCount);
+                                        _InterlockedIncrement((volatile long*)&pObj->refCount);
                                 }
                             }
-                            Struct_1409c7330_pObj* pObj = (Struct_1409c7330_pObj*)item.p10;
-                            if (pObj && _InterlockedExchangeAdd((volatile long*)pObj->refCount, -1) == 1) {
+                            CountedObject* pObj = (CountedObject*)item.p10;
+                            if (pObj && _InterlockedExchangeAdd((volatile long*)&pObj->refCount, -1) == 1) {
                                 (*(void(__fastcall**)(void*, uint32_t))(*(void***)pObj))(pObj, 1);
                             }
                             if (++j >= subCount)
@@ -1328,14 +1297,14 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                                         data[idx].b0 = item.b0;
                                         data[idx].d4 = item.d4;
                                         data[idx].d8 = item.d8;
-                                        Struct_1409c7330_pObj* pObj = (Struct_1409c7330_pObj*)item.p10;
+                                        CountedObject* pObj = (CountedObject*)item.p10;
                                         data[idx].p10 = pObj;
                                         if (pObj)
-                                            _InterlockedIncrement((volatile long*)pObj->refCount);
+                                            _InterlockedIncrement((volatile long*)&pObj->refCount);
                                     }
                                 }
-                                Struct_1409c7330_pObj* pObj = (Struct_1409c7330_pObj*)item.p10;
-                                if (pObj && _InterlockedExchangeAdd((volatile long*)pObj->refCount, -1) == 1) {
+                                CountedObject* pObj = (CountedObject*)item.p10;
+                                if (pObj && _InterlockedExchangeAdd((volatile long*)&pObj->refCount, -1) == 1) {
                                     (*(void(__fastcall**)(void*, uint32_t))(*(void***)pObj))(pObj, 1);
                                 }
                                 if (++j >= subCount)

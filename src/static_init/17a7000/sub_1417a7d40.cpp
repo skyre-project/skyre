@@ -3,16 +3,21 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" int DAT_1420bb138;
 extern "C" long long DAT_1420bb140;
 extern "C" int DAT_1420bb168;
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 
+// Guarded reset of DAT_1420bb168 then nullsub tail call (C++ EH frame).
 extern "C" void sub_1417a7d40() throw(...) {
-    if (g_MagicMenu_data < 0 || g_MagicMenu_data_2) {
-  BSTSmallArrayHeapAllocatorCore_Deallocate(&g_MagicMenu_data);
-  g_MagicMenu_SaveIndices_BSTArrayBase = 0;
+    try {
+        if (g_MagicMenu_data < 0 || g_MagicMenu_data_2) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&g_MagicMenu_data);
+            g_MagicMenu_SaveIndices_BSTArrayBase = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&g_MagicMenu_SaveIndices_BSTArrayBase);
+    } catch (...) {
+        throw;
     }
-    BSTArrayBase_dtor_e0ca0();
 }

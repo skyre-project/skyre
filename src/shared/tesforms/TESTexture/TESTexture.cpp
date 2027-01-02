@@ -9,11 +9,11 @@ struct BipedAnim;
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESSound.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14021b950.h"
 #include "types/Struct_140559d00.h"
 #include "types/TESBipedModelForm.h"
@@ -79,13 +79,6 @@ extern "C" char vtbl_1417fbf10[];
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_f3330(void*);  // 1401f3330
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" char DAT_1421a3cb0[];
-extern "C" int DAT_1421a3cb8;
-extern "C" void AtExit_BSFixedString_41290();  // 141741290
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)());  // 1415a7930
 extern "C" void* RTDynamicCast_a97da(void* obj, long zero, void* from, void* to, int flags);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbb60[];
@@ -127,22 +120,13 @@ struct Opaque_1401f3090_Source;
 // sub_1401f2950  name: TESTexture::TESTexture  // src: FO4_PDB (TESTexture::TESTexture, confidence: medium; stands at the same place in 5 paired functions; 3 neighbours of the same source file paired; size 3.77; callees same 0, other 2)
 // sub_1401f2950 -- TESTexture-style ctor: vptr = vtbl_1417fbf10; sub_1401f3330(this+8); then under alloc-tag scope 0x65
 // assign this+8 from retail's thread-safe static string DAT_1421a3cb0 (guard DAT_1421a3cb8, ctor sub_1401f3330, atexit sub_141741290)
-// with sub_140eb11e0. Compile: -EHs + AutoMemContext.
+// with sub_140eb11e0.
 TESTexture* TESTexture::Construct() {
     SKD_FN(1401f2950);
     *(void**)this = vtbl_1417fbf10;
     T_(BSFixedString_ctor_f3330(&this->textureName));
     AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low) -- alloc-tag scope, value 0x65 from code
-    // thread-safe one-time init of the shared static string (CRT guard pattern)
-    if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-        if (BSFixedString_QEmptyString_guard == -1) {
-            BSFixedString_ctor_f3330(BSFixedString_QEmptyString_empty);
-            crt_atexit(AtExit_BSFixedString_41290);
-            crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-        }
-    }
-    T_(BSFixedString_assign_b11e0((char**)&this->textureName, (char**)BSFixedString_QEmptyString_empty));
+    T_(BSFixedString_assign_b11e0((char**)&this->textureName, SharedEmptyString()));
     return this;
 }
 
@@ -179,7 +163,7 @@ const char* TESTexture::GetAsNormalFile(clib::BSString* out /* src: GUESS (high)
 }
 
 // sub_1401f33d0  name: TESTexture::~TESTexture  // src: COMMONLIB (vtable slot 0x0: ~TESTexture() override)
-// sub_1401f33d0: scalar deleting destructor for TESTexture (vtable reset, member dtor at +8, optional delete of 0x10 bytes)
+// sub_1401f33d0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESTexture* TESTexture::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1401f33d0);
     // Vtable is reset to the base TESTexture table before destroying members.

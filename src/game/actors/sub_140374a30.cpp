@@ -10,6 +10,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
 
@@ -56,15 +58,6 @@ struct Struct_140374a30_node {
 static_assert(sizeof(Struct_140374a30_node) == 0x20, "Struct_140374a30_node layout");
 }
 
-namespace {
-// Struct_140374a30_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140374a30_bucket {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    void* match;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140374a30_bucket) == 0x18, "Struct_140374a30_bucket layout");
-}
 
 namespace {
 // Struct_140374a30_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -78,17 +71,12 @@ struct Struct_140374a30_list {
     void* sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
     unsigned short sequenceCount;  // 5A  src: GUESS (medium)
-    unsigned char _pad_5C[0x20];
-    unsigned int capacity;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* buckets;  // 98  src: GUESS (low)
+    unsigned char _pad_5C[0x14];        // 5C
+    clib::BSTScatterTable map;          // 70
 };
 static_assert(sizeof(Struct_140374a30_list) == 0xA0, "Struct_140374a30_list layout");
 }
 
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void FixedStrings_ctor(void* p);  // 140224be0
@@ -110,12 +98,9 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
     Struct_140374a30_list* list = 0;  // src: GUESS (medium) list head at node+0x18
     Struct_140374a30_entry* entry = 0;  // src: GUESS (medium) current list entry
     NiControllerSequence* match = 0;  // src: GUESS (medium) entry matched by key
-    char* buckets = 0;  // src: GUESS (medium) hash bucket array at list+0x98
-    Struct_140374a30_bucket* bucket = 0;  // src: GUESS (low) bucket slot in buckets
     Struct_140374a30_owner* owner = 0;  // src: GUESS (low) entry object for hook dispatch
     unsigned index = 0;  // src: GUESS (low) loop index over list+0x50
     unsigned long long key[2];  // src: GUESS (medium) lookup key
-    unsigned hash;  // src: GUESS (medium) hash of key
     if (self) {
         RelGuard guard = {((char*)self)};  // releases self on scope exit
         root = self->Get3D2();
@@ -138,20 +123,7 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
         match = 0;
         BSFixedString_ctor_b1040((void**)key, (void* const*)&strings->specialIdle_AreaEffect);
     }
-        BSCRC32_CRC_8Bytes(&hash, key[0]);
-        buckets = (char*)list->buckets;
-        if (buckets) {
-            size_t bucketIdx = (size_t)(list->capacity - 1) & (size_t)hash;  // src: GUESS (low)
-            bucket = (Struct_140374a30_bucket*)(buckets + bucketIdx * 24);
-            if (bucket->next) {
-                while (bucket->key != key[0]) {
-                    bucket = (Struct_140374a30_bucket*)bucket->next;
-                    if ((char*)bucket == (char*)list->sentinel) goto LABEL_17;
-                }
-                match = (NiControllerSequence*)bucket->match;
-            }
-        }
-    LABEL_17:
+        hash_map::TableOf<uint64_t, NiControllerSequence*>(list->map).GetAt(key[0], match);
         BSFixedString_Release((clib::BSFixedString*)key);
         if (match) {
             if (list->sequenceCount) {

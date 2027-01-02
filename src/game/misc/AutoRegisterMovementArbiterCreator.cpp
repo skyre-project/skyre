@@ -8,7 +8,7 @@ extern "C" char DAT_141abe520[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1411d30a0  name: AutoRegisterMovementArbiterCreator<MovementPathManagerArbiter>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementArbiterCreator<MovementPathManagerArbiter>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<MovementArbiter>: set vtable, free (size 8) if flag bit 0.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementArbiterCreator* AutoRegisterMovementArbiterCreator::DeletingDtor_MovementPathManagerArbiter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d30a0);
     // Vtable pointer is written first, then the free is conditional on the delete flag.
@@ -19,7 +19,7 @@ AutoRegisterMovementArbiterCreator* AutoRegisterMovementArbiterCreator::Deleting
 }
 
 // sub_14121b770  name: AutoRegisterMovementArbiterCreator<MovementPostUpdateArbiter>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementArbiterCreator<MovementPostUpdateArbiter>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<MovementArbiter>: set vtable, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementArbiterCreator* AutoRegisterMovementArbiterCreator::DeletingDtor_MovementPostUpdateArbiter(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14121b770);
     *(char**)this = IBSTCreator_MovementArbiter_vftable;
@@ -29,7 +29,7 @@ AutoRegisterMovementArbiterCreator* AutoRegisterMovementArbiterCreator::Deleting
 }
 
 // sub_141223600  name: AutoRegisterMovementArbiterCreator<MovementHandlerArbiter>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementArbiterCreator<MovementHandlerArbiter>::`scalar deleting destructor', vtable sim 0.73)
-// sub_141223600: IBSTCreator<MovementArbiter> scalar deleting dtor (vptr store; free if flag bit0)
+// sub_141223600: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementArbiterCreator* AutoRegisterMovementArbiterCreator::DeletingDtor_MovementHandlerArbiter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141223600);
     // Reset the vtable pointer first, then free the object if bit 0 (delete flag) is set.
@@ -40,7 +40,7 @@ AutoRegisterMovementArbiterCreator* AutoRegisterMovementArbiterCreator::Deleting
 }
 
 // sub_141224790  name: AutoRegisterMovementArbiterCreator<MovementPlannerArbiter>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterMovementArbiterCreator<MovementPlannerArbiter>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<MovementArbiter> scalar deleting dtor: set vptr, optionally free 8-byte object.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterMovementArbiterCreator* AutoRegisterMovementArbiterCreator::DeletingDtor_MovementPlannerArbiter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141224790);
     *(void**)this = IBSTCreator_MovementArbiter_vftable;

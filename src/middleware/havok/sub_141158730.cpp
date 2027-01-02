@@ -2,6 +2,7 @@
 // sub_141158730: finds where a mesh's concave edges are: every piece of edge pushes its two ends out along their normals
 // onto the mesh. A piece whose middle lies inside the convex hull, at about the right distance from the mesh, and whose
 // four corners do not cut the mesh, gives its two pushed ends; any other piece is cut in two, at most five times over.
+#include "havok_null_edge.h"
 #include "havok_gp_mesh.h"
 #include "havok_object.h"
 #include "havok_simd.h"
@@ -83,11 +84,6 @@ __forceinline Edge& NewEdge(Job* job) {
 }  // namespace
 
 extern "C" char vtbl_141a98f98[];  // hkgpMesh::ExternShape
-extern "C" int DAT_14333ae40;  // guard of the static below
-extern "C" havok::GpEdge DAT_14333ae30;  // the null edge, a static of hkgpMesh::getNearestFeature's result
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
 
 extern "C" void* sub_141143380(const havok::GpMesh* mesh);  // hkgpMesh::getConvexHull  src: GUESS (medium)
 extern "C" bool* hkgpConvexHull_buildMassProperties(const void* hull, bool* result, const __m128* point, bool usePlanes, float planeThickness);  // 1410f30e0: hkgpConvexHull::isPointInside  src: GUESS (medium)
@@ -130,15 +126,7 @@ extern "C" void sub_141158730(Job* job /* src: GUESS (high) */) {
             nearest.squaredDistance = kRealMax;
             nearest.inside = false;
             nearest.featureType = 0;
-            if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {  // static const Edge null = {}
-                crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
-                if (hkgpMeshBase_Edge_null_guard == -1) {
-                    hkgpMeshBase_Edge_null_e.triangle = nullptr;
-                    hkgpMeshBase_Edge_null_e.index = 0;
-                    crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
-                }
-            }
-            nearest.feature = hkgpMeshBase_Edge_null_e;
+            nearest.feature = havok::NoMeshEdgeAs<havok::GpEdge>();
             hkgpMesh_locate(job->mesh, &middle, &nearest, true);
             const float distance = Sqrt(nearest.squaredDistance) * (float)(nearest.inside ? -1 : 1);
             if (distance > halfLength * 0.99f && distance < halfLength * 2.0f) {

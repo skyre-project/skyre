@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d956a0: GFx asfunction: hyperlink event handler
 #include "types/GString__DataDesc.h"
+#include "types/GFxTextFormat.h"
 #include "types/GFxEventId.h"
 #include "types/GFxTextDocView__DocumentText.h"
 #include "types/GFxTextDocView.h"
@@ -20,15 +21,6 @@ struct Struct_140d956a0_unk118 {
     void* styledText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d956a0_unk118) == 0x18, "Struct_140d956a0_unk118 layout");
-}
-
-namespace {
-// Struct_140d956a0_v20: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxTextFormat, field names from there)
-struct Struct_140d956a0_v20 {
-    unsigned char _pad_0[0x18];
-    unsigned long long Url_pData;  // 18
-};
-static_assert(sizeof(Struct_140d956a0_v20) == 0x20, "Struct_140d956a0_v20 layout");
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -69,10 +61,10 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
                 unsigned long long idx = Scaleform_Render_Text_DocView_GetCharIndexAtPoint(self->textDocView, pt[0], pt[1]);
                 if (idx != ~0ULL) {
                     unsigned long long* pDoc = (unsigned long long*)((Struct_140d956a0_unk118*)self->textDocView)->styledText;
-                    Struct_140d956a0_v20* textFormat;
+                    GFxTextFormat* textFormat;
                     if (GFxStyledText_GetTextAndParagraphFormat(pDoc, (unsigned long long*)&textFormat, nullptr, idx)) {
                         if (GFxTextFormat_IsUrlSet((char*)textFormat)) {
-                            unsigned long long urlText = textFormat->Url_pData & ~3ULL;
+                            unsigned long long urlText = ((unsigned long long)textFormat->Url_pData) & ~3ULL;
                             char* root = ((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
                             if (root) {
                                 if (StrNICmp((const char*)(urlText + 0xC), "asfunction:", 0xB) == 0) {

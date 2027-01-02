@@ -2,6 +2,9 @@
 // Layout: types/Actor.h
 // Part 28: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/IMovementSetWarp.h"
+#include "types/hkpCollidable.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/hkpWorldObject.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingRequest.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -175,14 +178,6 @@ struct RotVec {
 
 }
 namespace {
-// Struct_1406be2f0_v42: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406be2f0_v42 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406be2f0_v42) == 0x28, "Struct_1406be2f0_v42 layout");
-}
-namespace {
 // Struct_1406be2f0_ctrl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406be2f0_ctrl {
     unsigned char _pad_0[0x340];
@@ -198,32 +193,6 @@ struct Struct_1406be2f0_rb {
     unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406be2f0_rb) == 0x28, "Struct_1406be2f0_rb layout");
-}
-namespace {
-// Struct_1406be2f0_rbx20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406be2f0_rbx20 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-    unsigned char _pad_21[0x7];
-    unsigned char type;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406be2f0_rbx20) == 0x29, "Struct_1406be2f0_rbx20 layout");
-}
-namespace {
-// Struct_1406be2f0_v43: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406be2f0_v43 {
-    unsigned char _pad_0[0x2C];
-    unsigned int filterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406be2f0_v43) == 0x30, "Struct_1406be2f0_v43 layout");
-}
-namespace {
-// Struct_1406be2f0_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406be2f0_v46 {
-    unsigned char _pad_0[0x430];
-    void* worldLock;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406be2f0_v46) == 0x438, "Struct_1406be2f0_v46 layout");
 }
 namespace {
 struct Self;
@@ -299,7 +268,7 @@ struct LockGuard {
     int flag;
     __forceinline LockGuard(char* base) : obj(nullptr), flag(1) {
         if (base) {
-            ahkpWorld* res = (ahkpWorld*)(char*)((bhkWorld*)base)->GetWorld2();  // class: GUESS (confidence: medium) (read, not recorded)
+            ahkpWorld* res = ((bhkWorld*)base)->GetWorld2();  // class: GUESS (confidence: medium) (read, not recorded)
             obj = (char*)res;
             if (res) {
                 char* lock = (char*)res->userData;
@@ -322,14 +291,6 @@ struct LockGuard {
 struct AIProcess;
 struct Actor;
 struct TESForm;
-namespace {
-// Struct_14075db50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075db50_p {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14075db50_p) == 0x100, "Struct_14075db50_p layout");
-}
 struct PlayerCharacter;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char Actor_IsOnFlyingMount(Actor*);  // 1406abb10
@@ -613,9 +574,9 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
             if (rb) {
                 bhkRefObject* rigidBodyRef = (bhkRefObject*)rb->rigidBodyRef;  // src: GUESS (low) (rigid body world)
                 if (rigidBodyRef) {
-                    Struct_1406be2f0_v42* bodyRecord = (Struct_1406be2f0_v42*)*(char**)&rigidBodyRef->referencedObject;  // src: GUESS (low) (world child)
-                    Struct_1406be2f0_v43* bodyDetail = (Struct_1406be2f0_v43*)(bodyRecord ? (char*)&bodyRecord->collidable : nullptr);  // src: GUESS (low) (child body)
-                    unsigned int collisionFilter = (bodyRecord && bodyDetail) ? bodyDetail->filterInfo : 0;  // src: GUESS (low) (collision flags)
+                    hkpWorldObject* bodyRecord = (hkpWorldObject*)*(char**)&rigidBodyRef->referencedObject;  // src: GUESS (low) (world child)
+                    hkpLinkedCollidable* bodyDetail = (hkpLinkedCollidable*)(bodyRecord ? (char*)&bodyRecord->collidable : nullptr);  // src: GUESS (low) (child body)
+                    unsigned int collisionFilter = (bodyRecord && bodyDetail) ? bodyDetail->broadPhaseHandle.collisionFilterInfo : 0;  // src: GUESS (low) (collision flags)
                     if ((collisionFilter & 0x7F) != 0x1E) {
                         bhkWorldObject_SetCollisionFilter(rigidBodyRef, collisionFilter);
                     } else if (((collisionFilter >> 15) & 1) == 0) {
@@ -624,13 +585,13 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
                     }
                 }
 
-                Struct_1406be2f0_rbx20* rbx20 = (Struct_1406be2f0_rbx20*)&rb->collidable;  // src: GUESS (low) (rigid body sub-object)
-                if (rbx20->type == 1 && ((char*)rbx20 + rbx20->ownerOffset) != nullptr) {
+                hkpCollidable* rbx20 = (hkpCollidable*)&rb->collidable;  // src: GUESS (low) (rigid body sub-object)
+                if (rbx20->broadPhaseHandle.type == 1 && ((char*)rbx20 + rbx20->ownerOffset) != nullptr) {
                     bhkWorldObject* listenerBody = (bhkWorldObject*)((Struct_1406be2f0_ctrl*)ctrl)->rigidBody;  // src: GUESS (low) (controller sub-object)
                     ahkpCharacterRigidBody* bodyListener = (ahkpCharacterRigidBody*)listenerBody->referencedObject;  // src: GUESS (low) (sub-object child)
                     if (bodyListener && bodyListener->listener != nullptr) {
-                        Struct_1406be2f0_v46* worldRecord = (Struct_1406be2f0_v46*)listenerBody->GetWorld1();  // src: GUESS (low) (lock owner)
-                        char* navLock = worldRecord ? (char*)worldRecord->worldLock : nullptr;  // src: GUESS (low) (lock object)
+                        ahkpWorld* worldRecord = (ahkpWorld*)listenerBody->GetWorld1();  // src: GUESS (low) (lock owner)
+                        char* navLock = worldRecord ? (char*)worldRecord->userData : nullptr;  // src: GUESS (low) (lock object)
                         {
                             LockGuard lock(navLock);
                             if (bodyListener->listener != nullptr) {
@@ -663,7 +624,7 @@ void Actor::StopFlight_14075db50(int flag /* src: GUESS (low) */) {
     ref.p = 0;
     // Only act when the actor is mounted and a mount ref resolves.
     if (Actor_IsOnFlyingMount(this) && this->GetMount(&ref.p)) {
-        AIProcess* holder = (AIProcess*)((Struct_14075db50_p*)ref.p)->currentProcess;  // src: GUESS (medium)
+        AIProcess* holder = (AIProcess*)((Actor*)ref.p)->currentProcess;  // src: GUESS (medium)
         if (holder) {
             holder->ClearQueueofGreetings();
             (*(void (**)(void*))(*(char**)ref.p + 0x278))(ref.p);

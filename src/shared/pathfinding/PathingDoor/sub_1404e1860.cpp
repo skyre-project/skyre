@@ -16,15 +16,6 @@ struct Struct_RefGuard_p {
 }
 struct TESObjectREFR;
 
-namespace {
-// Struct_1404e1860_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e1860_refObj {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e1860_refObj) == 0x48, "Struct_1404e1860_refObj layout");
-}
-
 // Opaque_1404e1860_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404e1860_child;
 
@@ -56,7 +47,7 @@ extern "C" __m128 sub_1404e1860(PathingDoor* self /* src: GUESS (high) */) {
     unsigned handleOut = 0, handleIn = 0;  // src: GUESS (low) (handle slots for CreateRefHandle / GetSmartPointer)
     TESObjectREFR* lookup = 0;  // src: GUESS (medium) (result of DAT_1431df208 lookup)
     TESObjectREFR* candidate = 0;  // src: GUESS (medium) (lookup accepted when marker byte is 0x3d)
-    Struct_1404e1860_refObj* refObj = 0;  // src: GUESS (medium) (object from smart pointer)
+    TESObjectREFR* refObj = 0;  // src: GUESS (medium) (object from smart pointer)
     Opaque_1404e1860_child* child = 0;  // src: GUESS (low) (object at +0x40 of refObj)
     char* smartPtr = 0;  // src: GUESS (medium) (out param of GetSmartPointer)
     if (cachedId == BSUntypedPointerHandle_16_10_hNull) {
@@ -78,10 +69,10 @@ extern "C" __m128 sub_1404e1860(PathingDoor* self /* src: GUESS (high) */) {
     handleIn = cachedId;
     smartPtr = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleIn, &smartPtr);
-    refObj = (Struct_1404e1860_refObj*)smartPtr;
+    refObj = (TESObjectREFR*)smartPtr;
     g.p = (char*)refObj;
     if (refObj) {
-        child = (Opaque_1404e1860_child*)refObj->baseObject;
+        child = (Opaque_1404e1860_child*)refObj->data.objectReference;
         if (child) {
             if (TESObjectDOOR_TestFlagsBit1(child))
                 result = fDistanceFadeActorAutoLoadDoor;

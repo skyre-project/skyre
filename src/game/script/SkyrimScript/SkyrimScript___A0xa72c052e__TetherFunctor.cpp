@@ -2,6 +2,7 @@
 // Layout: types/SkyrimScript___A0xa72c052e__TetherFunctor.h
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/SkyrimScript__DelayFunctor.h"
 #include "types/SkyrimScript___A0xa72c052e__TetherFunctor.h"
@@ -10,19 +11,6 @@
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140a51630_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a51630_heldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a51630_heldObj) == 0x10, "Struct_140a51630_heldObj layout");
-}
-
-// Opaque_140a51500_cartLive: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a51500_cartLive;
 
 // Opaque_140a51500_record: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a51500_record;
@@ -91,12 +79,12 @@ unsigned int SkyrimScript___A0xa72c052e__TetherFunctor::Load_140a448a0(long long
 unsigned long long* SkyrimScript___A0xa72c052e__TetherFunctor::BindCartAndHorse(unsigned long long* out /* src: GUESS (medium) */) {
     SKD_FN(140a51500);
     RefHold guard;  // src: GUESS (medium) releases refs on every exit path
-    Opaque_140a51500_cartLive* cartRef = 0;  // src: GUESS (medium) first handle from this+0x10
+    TESObjectREFR* cartRef = 0;  // src: GUESS (medium) first handle from this+0x10
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->cartHandle[0], (char**)&cartRef);
     TESObjectREFR* horseRef = 0;  // src: GUESS (medium) second handle from this+0x14
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->horseHandle[0], (char**)&horseRef);
     TESObjectREFR* horseHeld = horseRef;  // src: GUESS (medium) kept for release after bind
-    Opaque_140a51500_cartLive* cartLive = cartRef;  // src: GUESS (low) working copy of cart ref
+    TESObjectREFR* cartLive = cartRef;  // src: GUESS (low) working copy of cart ref
     if (cartRef && horseRef) {
         bhkCartTether_Create(cartRef, horseRef);
     } else {
@@ -123,7 +111,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__TetherFunctor::BindCartAndHorse(
 // sub_140a51630  name: SkyrimScript::`anonymous namespace'::TetherFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 SkyrimScript___A0xa72c052e__TetherFunctor* SkyrimScript___A0xa72c052e__TetherFunctor::Destruct_140a51630(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a51630);
-    Struct_140a51630_heldObj* heldObj = (Struct_140a51630_heldObj*)this->virtualMachine;  // src: GUESS (medium) held object at +0x18
+    CountedObject* heldObj = (CountedObject*)this->virtualMachine;  // src: GUESS (medium) held object at +0x18
     if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->refCount, -1) == 1)  // src: GUESS (medium) refcount at +8, last reference releases it
         ((PolymorphicObject*)heldObj)->DeletingDtor(1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low) base class destructor

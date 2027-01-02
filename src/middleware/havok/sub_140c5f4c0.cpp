@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c5f4c0: append a 0x28-byte record to the array at this+0x40 (grow if full), addref/release the ref in *a4.
 #include "types/hkDataClassDict.h"
+#include "types/hkDataWorldDict.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -11,15 +12,6 @@ struct Struct_140c5f4c0_arr {
     int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5f4c0_arr) == 0xC, "Struct_140c5f4c0_arr layout");
-}
-
-namespace {
-// Struct_140c5f4c0_a1_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c5f4c0_a1::unk10; class not known)
-struct Struct_140c5f4c0_a1_unk10 {
-    unsigned char _pad_0[0x18];
-    void* allocator;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c5f4c0_a1_unk10) == 0x20, "Struct_140c5f4c0_a1_unk10 layout");
 }
 
 namespace {
@@ -47,7 +39,7 @@ extern "C" void sub_140c5f4c0(hkDataClassDict* self /* src: GUESS (medium) */, v
     Struct_140c5f4c0_arr* arr = (Struct_140c5f4c0_arr*)&self->memberInfo;
     void* unk08 = *fieldRef;
     if (arr->count == (self->memberInfoCapacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(((Struct_140c5f4c0_a1_unk10*)self->world)->allocator, arr, 0x28);
+        hkArrayUtil_reserveMore(((hkDataWorldDict*)self->world)->allocator, arr, 0x28);
     Struct_140c5f4c0_v11* entry = &((Struct_140c5f4c0_v11*)(*(char**)arr))[arr->count];
     if (entry) {
         entry->fieldKey = fieldKey;

@@ -1,6 +1,8 @@
 // CraftingSubMenus__AlchemyMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CraftingSubMenus__AlchemyMenu.h
 #include "types/MemoryManager.h"
+#include "types/IngredientItem.h"
+#include "types/_nested.h"
 #include "types/CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor.h"
 #include "types/NiRefObject.h"
 #include "polymorphic_object.h"
@@ -97,15 +99,6 @@ static_assert(sizeof(Struct_14091fab0_DAT_1420ab118) == 0xC, "Struct_14091fab0_D
 }
 
 namespace {
-// Struct_14091fab0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14091fab0_this {
-    unsigned char _pad_0[0x120];
-    void* indexStorage;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14091fab0_this) == 0x128, "Struct_14091fab0_this layout");
-}
-
-namespace {
 // Struct_14091fab0_DAT_142076690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091fab0_DAT_142076690 {
     unsigned char _pad_0[0x8];
@@ -115,37 +108,12 @@ static_assert(sizeof(Struct_14091fab0_DAT_142076690) == 0xA, "Struct_14091fab0_D
 }
 
 namespace {
-// Struct_14091fab0_ingr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14091fab0_ingr {
-    unsigned char _pad_0[0x58];
-    char* effects;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    unsigned int effectCount;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0xCC];
-    unsigned short knownFlags;  // 138  src: GUESS (low)
-    unsigned char _pad_13A[0x6];
-};
-static_assert(sizeof(Struct_14091fab0_ingr) == 0x140, "Struct_14091fab0_ingr layout");
-}
-
-namespace {
 // Struct_14091fab0_DAT_1420ad548: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091fab0_DAT_1420ad548 {
     unsigned char _pad_0[0x8];
     char* settingText;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091fab0_DAT_1420ad548) == 0x10, "Struct_14091fab0_DAT_1420ad548 layout");
-}
-
-namespace {
-// Struct_14091fab0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14091fab0_table {
-    char* nodes;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int capacity;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14091fab0_table) == 0x18, "Struct_14091fab0_table layout");
 }
 
 // Opaque_14091fab0_form1: an object the code only passes on; src: SHAPE (class not known)
@@ -169,7 +137,7 @@ static_assert(sizeof(Struct_14091fab0_effItem) == 0x18, "Struct_14091fab0_effIte
 namespace {
 // Struct_14091fab0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091fab0_entry {
-    Struct_14091fab0_ingr* ingr;  // 00  src: GUESS (low)
+    IngredientItem* ingr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091fab0_entry) == 0x8, "Struct_14091fab0_entry layout");
 }
@@ -322,7 +290,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         return;
 
     EffectArray effects;
-    Struct_14091fab0_table* table = (Struct_14091fab0_table*)&this->potionCreationData;
+    clib::CraftingSubMenus__AlchemyMenu__PotionCreationData* table = &this->potionCreationData;
     CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(table, &effects, 0, this->playerHasPurityPerk);
     uint32_t effCount = effects.size;
     bool hasEffects = effCount != 0;
@@ -434,9 +402,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
 
     uint32_t* selBegin;
     if (this->selectedIndexCount) {
-        selBegin = (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+        selBegin = (uint32_t*)&this->indexStorage;
         if ((*(int32_t*)&this->selectedIndexes) >= 0)
-            selBegin = (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage;
+            selBegin = (uint32_t*)this->indexStorage;
     } else {
         selBegin = nullptr;
     }
@@ -445,9 +413,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         uint32_t selCount = this->selectedIndexCount;
         uint32_t* selEnd;
         if (selCount) {
-            uint32_t* base = (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+            uint32_t* base = (uint32_t*)&this->indexStorage;
             if ((*(int32_t*)&this->selectedIndexes) >= 0)
-                base = (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage;
+                base = (uint32_t*)this->indexStorage;
             selEnd = base + selCount;
         } else {
             selEnd = nullptr;
@@ -459,10 +427,10 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         char outHandle[4];
         g_pPlayer->RemoveItem((unsigned int*)outHandle, (TESForm*)(entry->ingr), 1, 0, (long long)nullptr, (long long)nullptr, (long long)nullptr, (long long)nullptr);
 
-        Struct_14091fab0_ingr* ingr = entry->ingr;
+        IngredientItem* ingr = entry->ingr;
         uint32_t learnedIdx = Setting_iIngredientUseEffectThreshold_Init_4efd0((void**)ingr, ((Struct_14091fab0_DAT_142076690*)Setting_iIngredientAlchemyUses)->alchemyUses);
         if (learnedIdx != 0xFFFFFFFF) {
-            Struct_14091fab0_effItem* effItem = (Struct_14091fab0_effItem*)((char**)ingr->effects)[learnedIdx];
+            Struct_14091fab0_effItem* effItem = (Struct_14091fab0_effItem*)((char**)ingr->effects.data)[learnedIdx];
             TESForm* mgef = (TESForm*)effItem->mgef;
             const char* fmt = ((Struct_14091fab0_DAT_1420ad548*)Setting_sDiscoveredIngredientEffectEating)->settingText;
             const char* ingrName = TESForm_GetFullName(ingr);
@@ -491,11 +459,11 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
     bool anyDiscovered = false;
     if (effCount) {
         uint32_t i = 0;
-        uint32_t numBuckets = table->capacity;
+        uint32_t numBuckets = table->usableEffectsMaps.size;
         uint32_t curBuckets = numBuckets;
         if (numBuckets) {
             do {
-                char* nodes = table->nodes;
+                char* nodes = (char *)table->usableEffectsMaps.data;
                 curBuckets = numBuckets;
                 if (*(uint32_t*)&((Struct_14091fab0_nodes_el*)nodes)[i].nextIndex != 0xFFFFFFFF) {
                     uint32_t nodeIdx = i;
@@ -503,7 +471,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                         do {
                             uint64_t off = 3ULL * nodeIdx;
                             uint32_t ingrListIdx = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->ingredientIndex;
-                            Struct_14091fab0_ingr* ingr;
+                            IngredientItem* ingr;
                             if (ingrListIdx < this->ingredientEntries.size) {
                                 Struct_14091fab0_entry* ptr = (Struct_14091fab0_entry*)*(void***)&((Struct_14091fab0_data_el*)this->ingredientEntries.data)[ingrListIdx].ingredientEntry;
                                 ingr = ptr->ingr;
@@ -512,7 +480,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                             }
                             uint32_t effIdx = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->effectIndex;
                             if (ingr) {
-                                uint16_t knownFlags = ingr->knownFlags;
+                                uint16_t knownFlags = (*(unsigned short*)&ingr->gamedata);
                                 if (!((knownFlags >> (effIdx & 31)) & 1)) {
                                     IngredientItem_SetIngredientEffectLearned(ingr, effIdx);
                                     if (!anyDiscovered) {
@@ -527,8 +495,8 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                     crt_memset(bufLine, 0, 0x400);
 
                                     Struct_14091fab0_effItem* effPtr = nullptr;
-                                    if (effIdx < ingr->effectCount) {
-                                        effPtr = (Struct_14091fab0_effItem*)((char**)ingr->effects)[effIdx];
+                                    if (effIdx < ingr->effects.size) {
+                                        effPtr = (Struct_14091fab0_effItem*)((char**)ingr->effects.data)[effIdx];
                                     }
                                     const char* colorFmt = this->newRecipeFormatString.data;
                                     const char* effName = TESForm_GetFullName(effPtr->mgef);
@@ -543,9 +511,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                     anyDiscovered = true;
                                 }
                             }
-                            nodes = table->nodes;
+                            nodes = (char *)table->usableEffectsMaps.data;
                             nodeIdx = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->nextIndex;
-                            curBuckets = table->capacity;
+                            curBuckets = table->usableEffectsMaps.size;
                         } while (nodeIdx < curBuckets);
                     }
                 }
@@ -566,9 +534,9 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         }
 
         uint32_t bucketIdx = 0;
-        if (table->capacity) {
+        if (table->usableEffectsMaps.size) {
             do {
-                char* nodes = table->nodes;
+                char* nodes = (char *)table->usableEffectsMaps.data;
                 if (*(uint32_t*)&((Struct_14091fab0_nodes_el*)nodes)[bucketIdx].nextIndex != 0xFFFFFFFF) {
                     uint32_t curNode = bucketIdx;
                     while (curNode != 0xFFFFFFFF) {
@@ -591,21 +559,21 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                 dataPtr[newSlot] = ingrIdx;
                             }
                         }
-                        nodes = table->nodes;
+                        nodes = (char *)table->usableEffectsMaps.data;
                         curNode = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->nextIndex;
                     }
                 }
                 ++bucketIdx;
-            } while (bucketIdx < table->capacity);
+            } while (bucketIdx < table->usableEffectsMaps.size);
         }
 
         uint32_t selIdx = 0;
         uint32_t totalSel = this->selectedIndexCount;
         if (totalSel) {
             do {
-                uint32_t* selArr = (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+                uint32_t* selArr = (uint32_t*)&this->indexStorage;
                 if ((*(int32_t*)&this->selectedIndexes) >= 0)
-                    selArr = (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage;
+                    selArr = (uint32_t*)this->indexStorage;
                 uint32_t found = 0xFFFFFFFF;
                 for (uint32_t k = 0; k < usedIndices.size && found == 0xFFFFFFFF; ++k) {
                     uint32_t* dataPtr = (usedIndices.cap < 0) ? usedIndices.inline_buf : *(uint32_t**)usedIndices.inline_buf;
@@ -616,10 +584,10 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                     for (uint32_t otherIdx = 0; otherIdx < this->selectedIndexCount; ++otherIdx) {
                         if (otherIdx != selIdx) {
                             int32_t capFlag = (*(int32_t*)&this->selectedIndexes);
-                            uint32_t* arr1 = (capFlag >= 0) ? (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage : (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+                            uint32_t* arr1 = (capFlag >= 0) ? (uint32_t*)this->indexStorage : (uint32_t*)&this->indexStorage;
                             char* entries = (char*)this->ingredientEntries.data;
                             Opaque_14091fab0_form1* form1 = (Opaque_14091fab0_form1*)*((Struct_CraftingSubMenus__AlchemyMenu_ingredientEntries_data_el*)entries)[arr1[selIdx]].unk00;
-                            uint32_t* arr2 = (capFlag >= 0) ? (uint32_t*)((Struct_14091fab0_this*)this)->indexStorage : (uint32_t*)&((Struct_14091fab0_this*)this)->indexStorage;
+                            uint32_t* arr2 = (capFlag >= 0) ? (uint32_t*)this->indexStorage : (uint32_t*)&this->indexStorage;
                             Opaque_14091fab0_form2* form2 = (Opaque_14091fab0_form2*)*((Struct_CraftingSubMenus__AlchemyMenu_ingredientEntries_data_el*)entries)[arr2[otherIdx]].unk00;
                             if (form1 && form2)
                                 sub_14014f130((char*)form1, (char*)form2);

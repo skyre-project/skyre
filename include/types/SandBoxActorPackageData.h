@@ -59,7 +59,7 @@ struct SandBoxActorPackageData : public ActorPackageData {
     uint8_t targetMarkerIndex;                // 50  std::uint8_t  // src: GUESS (confidence: high) (furniture marker passed to SetMarkerReserved for the target object; 0x7F is none)
     unsigned char _pad_51[0x3];
     uint32_t previousObjectHandle;            // 54  std::uint32_t  // src: GUESS (confidence: medium) (takes the old target handle in PickProcedure; that place is not picked again)
-    uint32_t unk58;                           // 58  std::uint32_t
+    uint32_t previousUntil;                   // 58  src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t scheduledActivityDay;            // 5C  std::uint32_t  // src: GUESS (confidence: high) (game day of the scheduled activity, compared with midnights passed)
     uint8_t scheduledActivityStartHour[4];    // 60  std::uint8_t [0x4]  // src: GUESS (confidence: high) (float game hour from SetUpNextActivity, compared with the calendar hour)
     uint32_t scheduledActivityDuration;       // 64  std::uint32_t  // src: GUESS (confidence: high) (float hours added to the start hour to get the end of the scheduled activity)
@@ -104,7 +104,7 @@ static_assert(offsetof(SandBoxActorPackageData, unk48) == 0x48, "SandBoxActorPac
 static_assert(offsetof(SandBoxActorPackageData, targetObjectHandle) == 0x4C, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, targetMarkerIndex) == 0x50, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, previousObjectHandle) == 0x54, "SandBoxActorPackageData layout");
-static_assert(offsetof(SandBoxActorPackageData, unk58) == 0x58, "SandBoxActorPackageData layout");
+static_assert(offsetof(SandBoxActorPackageData, previousUntil) == 0x58, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, scheduledActivityDay) == 0x5C, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, scheduledActivityStartHour) == 0x60, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, scheduledActivityDuration) == 0x64, "SandBoxActorPackageData layout");

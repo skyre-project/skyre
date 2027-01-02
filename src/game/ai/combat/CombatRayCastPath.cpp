@@ -1,6 +1,9 @@
 // CombatRayCastPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatRayCastPath.h
 #include "types/CombatRayCastPath.h"
+#include "types/BSPathingLocation.h"
+#include "engine_views.h"
+#include "types/BSPathingSearchRayCast.h"
 #include "types/BSPathManager.h"
 #include "types/BSWin32TaskletManager.h"
 #include <windows.h>
@@ -130,16 +133,6 @@ struct QueuedCmd {
     }
 };
 }
-namespace {
-// Struct_1408de880_shared: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408de880_shared {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408de880_shared) == 0xC, "Struct_1408de880_shared layout");
-}
-// Opaque_1408de880_field: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408de880_field;
 struct ScrapArray_1408de880;
 struct Rec_1408de880;
 struct Pair16 {
@@ -153,20 +146,6 @@ struct ScrapGuard {
 };
 }
 struct BSPathingSearchRayCast;
-namespace {
-// Struct_1408deb50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408deb50_a2 {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    void* unk08;  // 08
-    unsigned char _pad_10[0x60];
-    void* unk70;  // 70
-    unsigned char _pad_78[0x8];
-    int unk80;  // 80
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_1408deb50_a2) == 0x88, "Struct_1408deb50_a2 layout");
-}
 extern "C" BSPathingSearchRayCast* BSPathingSearchRayCast_ctor(void* a);  // 14123fd30
 extern "C" unsigned int BSPathingSearchRayCast_BuildPath(void* a, void* b, void* c);  // 14123fe30
 extern "C" char BSTArray_CopyTo_f3370(void* a, void* b);  // 1404f3370
@@ -282,8 +261,8 @@ bool CombatRayCastPath::GetResult(void* out__p) {
         unsigned int flags = self->flags;  // src: GUESS (medium) bit 1 selects layout
         int sizeOff = 8;  // src: GUESS (medium) offset of the sub-object, 0x38 when flag bit 1 set
         if (flags & 2) sizeOff = 0x38;
-        Opaque_1408de880_field* field = (Opaque_1408de880_field*)(((char*)self) + sizeOff);  // src: GUESS (medium) sub-object pointer passed to sub_1411f36e0
-        Struct_1408de880_shared* shared = (Struct_1408de880_shared*)*(void**)self;  // src: GUESS (medium) refcounted object held at +0
+        BSPathingLocation* field = (BSPathingLocation*)(((char*)self) + sizeOff);  // src: GUESS (medium) sub-object pointer passed to sub_1411f36e0
+        CountedObject* shared = (CountedObject*)*(void**)self;  // src: GUESS (medium) refcounted object held at +0
         if (shared) {
             _InterlockedIncrement((volatile long*)&shared->refCount);
             flags = self->flags;
@@ -333,7 +312,7 @@ bool CombatRayCastPath::GetResult(void* out__p) {
 void CombatRayCastPath::BuildPath_1408deb50(void* a2__p) {
     SKD_FN(1408deb50);
     CombatRayCastPath* object /* src: GUESS (low) */ = (CombatRayCastPath*)this;
-    Struct_1408deb50_a2* rayRequest = (Struct_1408deb50_a2*)a2__p;
+    BSPathingSearchRayCast* rayRequest = (BSPathingSearchRayCast*)a2__p;
     // ONE 0x28 object (retail rsp0-0x108): v6 (+0x0), array pathList (+0x8) and its size block v8 (+0x18); sub_14123fe30
     // writes it through r8 (they were separate locals)
     struct {

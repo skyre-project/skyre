@@ -8,15 +8,6 @@
 #include "types/GASObject.h"
 
 namespace {
-// Struct_140d4b2e0_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d4b2e0_v10 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4b2e0_v10) == 0x28, "Struct_140d4b2e0_v10 layout");
-}
-
-namespace {
 // Struct_140d4b2e0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4b2e0_v12 {
     unsigned char _pad_0[0x8];
@@ -52,7 +43,7 @@ extern "C" char sub_140d4b2e0(GFxMovieRoot* self, long long pmethodName, GFxMovi
     }
     char* unk20;
     if (unk00) {
-        unk20 = (char*)((Struct_140d4b2e0_v10*)unk00)->objectInterface;
+        unk20 = (char*)&unk00->objectInterfaceVtable;
     } else {
         unk20 = (char*)&character->objectInterface;
         if (!character)

@@ -2,15 +2,8 @@
 // sub_141323c10: cloned from sub_141323b00 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_141323c10: vtable-fetched holder dispatch into a1 (returns a1).
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
-namespace {
-// Struct_141323c10_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141323c10_m {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141323c10_m) == 0x1A78, "Struct_141323c10_m layout");
-}
 struct Holder;
 namespace {
 struct Cleanup {
@@ -48,8 +41,8 @@ extern "C" char* sub_141323c10(char* out /* src: GUESS (medium) */, long long re
     Slot s;
     s.val = bnet_Account_RecoverUsernameRequest_ctor(alloc, request, rb);
     s.fn = bnet_DeleteObject_ede90;
-    Struct_141323c10_m* m = (Struct_141323c10_m*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(m->network, out, &s);
+    bnet__GlobalContext* m = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)m->network, out, &s);
     if (s.fn) s.fn(s.val);
     s.val = 0;
     return out;

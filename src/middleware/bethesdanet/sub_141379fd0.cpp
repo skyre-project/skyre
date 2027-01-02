@@ -1,5 +1,6 @@
 // name: BethesdaNet::StartMessageText  // src: GUESS (confidence: low) (the function fills an empty text slot of a message holder and appends the given text; the class is not named in the packet)
 // sub_141379fd0: if the text slot at +0x2B0 of the holder at +0x23028 is empty, clears its length and first character and appends the given text to it.
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_141379fd0_text: the text slot as this function uses it (unk<offset>); src: SHAPE (a view, class not known)
@@ -18,19 +19,13 @@ struct Struct_141379fd0_holder {
 };
 static_assert(sizeof(Struct_141379fd0_holder) == 0x2C8, "Struct_141379fd0_holder layout");
 
-// Struct_141379fd0_root: the part of the object this function uses (unk<offset>); src: SHAPE (a view, class not known)
-struct Struct_141379fd0_root {
-    unsigned char _pad_0[0x23028];
-    Struct_141379fd0_holder* callback;  // 23028  // src: SHAPE (points to the holder of the text slot); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141379fd0_root) == 0x23030, "Struct_141379fd0_root layout");
 }
 
 // FixedString::Append: appends the text up to its terminator; src: GUESS (confidence: high) (the messages name the class FixedString)
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
-extern "C" void sub_141379fd0(Struct_141379fd0_root* root /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_141379fd0_holder* holder = root->callback;
+extern "C" void sub_141379fd0(bnet__Request* root /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
+    Struct_141379fd0_holder* holder = (Struct_141379fd0_holder *)root->callback;
     if (holder->errorText.length != 0)
         return;
     Struct_141379fd0_text* slot = &holder->errorText;

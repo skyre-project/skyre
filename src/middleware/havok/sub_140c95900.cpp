@@ -4,6 +4,7 @@
 // Delegates to sub_140c95760 when the flag byte at a3+0x2b is set.
 #include <intrin.h>
 #include "global_names.h"
+#include "types/hkpGskCache.h"
 
 namespace {
 // Struct_140c95900_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -24,15 +25,6 @@ struct Struct_140c95900_a3 {
     unsigned char isFullShape[0x5];  // 2B  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c95900_a3) == 0x30, "Struct_140c95900_a3 layout");
-}
-
-namespace {
-// Struct_140c95900_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c95900_a1_2 {
-    unsigned char _pad_0[0x2];
-    unsigned char vertexIds[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c95900_a1_2) == 0x8, "Struct_140c95900_a1_2 layout");
 }
 
 namespace {
@@ -61,11 +53,11 @@ struct Out {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" int sub_140c95900(Struct_140c95900_a1_2* resultRec /* src: GUESS (low) */, long long* shapeA /* src: GUESS (medium) */, __m128* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */) {
+extern "C" int sub_140c95900(hkpGskCache* resultRec /* src: GUESS (low) */, long long* shapeA /* src: GUESS (medium) */, __m128* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */) {
     if (*((char*)((Struct_140c95900_a3*)shapeB)->isFullShape))
         return hkpGskCache_init(resultRec, shapeA, shapeB, bToA);
 
-    *(unsigned int*)resultRec->vertexIds = 0x10000;
+    *(unsigned int*)&resultRec->vertices[1] = 0x10000;
     (((Struct_140c95900_a1_3*)resultRec)->simplexSize) = 2;
     __m128 m0 = bToA[0];
     __m128 m1 = bToA[1];
@@ -87,7 +79,7 @@ extern "C" int sub_140c95900(Struct_140c95900_a1_2* resultRec /* src: GUESS (low
         _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xD2), _mm_shuffle_ps(d1, d1, 0xC9)),
         _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xC9), _mm_shuffle_ps(d1, d1, 0xD2)));
     __m128 ref;
-    (*(void (**)(long long*, char*, int, __m128*))(*shapeA + 0x78))(shapeA, (char*)resultRec->vertexIds, 1, &ref);
+    (*(void (**)(long long*, char*, int, __m128*))(*shapeA + 0x78))(shapeA, (char*)&resultRec->vertices[1], 1, &ref);
     __m128 t = _mm_mul_ps(_mm_sub_ps(ref, pts[0]), n);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(t, t, 0x55)) + _mm_cvtss_f32(t);
     __m128 z = _mm_shuffle_ps(t, t, 0xAA);

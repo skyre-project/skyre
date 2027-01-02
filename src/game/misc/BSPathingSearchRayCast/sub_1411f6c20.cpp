@@ -5,6 +5,7 @@
 // Elements are copy-assigned over the live prefix, the tail is constructed / destroyed to the new size, and a
 // larger source grows the destination through the scrap-array allocator functor first.
 #include "types/Struct_1411f6c20.h"
+#include "types/BSPathingLocation.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -31,9 +32,6 @@ struct Struct_1411f6c20_dst {
 };
 static_assert(sizeof(Struct_1411f6c20_dst) == 0x1C, "Struct_1411f6c20_dst layout");
 }
-
-// Opaque_1411f6c20_dstElem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411f6c20_dstElem;
 
 namespace {
 // Struct_1411f6c20_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -143,7 +141,7 @@ extern "C" char sub_1411f6c20(Struct_1411f6c20_src* src /* src: GUESS (high) */,
                         if (newIdx != 0xFFFFFFFFu)
                             BSPathingLocation_ctor_b6600(((Struct_1411f6c20_unk08_el*)dst->locations)[newIdx].location, srcElem);
                     } else {
-                        Opaque_1411f6c20_dstElem* dstElem = (Opaque_1411f6c20_dstElem*)((Struct_1411f6c20_unk08_el*)dst->locations)[dstIdx].location;  // src: GUESS (medium)
+                        BSPathingLocation* dstElem = (BSPathingLocation*)((Struct_1411f6c20_unk08_el*)dst->locations)[dstIdx].location;  // src: GUESS (medium)
                         dstIdx = (unsigned)(dstIdx + 1);
                         BSPathingLocation_assign(dstElem, srcElem);
                     }

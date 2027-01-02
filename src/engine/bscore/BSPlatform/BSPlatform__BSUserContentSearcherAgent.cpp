@@ -1,6 +1,7 @@
 // BSPlatform__BSUserContentSearcherAgent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPlatform__BSUserContentSearcherAgent.h
 #include "types/_nested.h"
+#include "types/std__function.h"
 #include "types/BSAsyncRequest.h"
 #include "public_slots.h"
 #include "types/MemoryManager.h"
@@ -25,15 +26,6 @@ static_assert(sizeof(Struct_14132dae0_data_el) == 0x28, "Struct_14132dae0_data_e
 }
 
 namespace {
-// Struct_14132bcb0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14132bcb0_holder {
-    unsigned char _pad_0[0x38];
-    char* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14132bcb0_holder) == 0x40, "Struct_14132bcb0_holder layout");
-}
-
-namespace {
 // Struct_14132be60_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132be60_unk08 {
     unsigned char _pad_0[0xB];
@@ -51,15 +43,6 @@ struct Struct_14132be60_query {
     char* searchText;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132be60_query) == 0x30, "Struct_14132be60_query layout");
-}
-
-namespace {
-// Struct_14132be60_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14132be60_owner {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14132be60_owner) == 0x40, "Struct_14132be60_owner layout");
 }
 
 namespace {
@@ -507,14 +490,6 @@ extern "C" char DAT_141aef540[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
-// Struct_14132d250_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14132d250_a3 {
-    unsigned char _pad_0[0x38];
-    void* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14132d250_a3) == 0x40, "Struct_14132d250_a3 layout");
-}
-namespace {
 struct Buf {
     uint64_t f0;
     uint64_t f8;
@@ -656,14 +631,6 @@ struct Struct_14132e070_res {
 static_assert(sizeof(Struct_14132e070_res) == 0x10, "Struct_14132e070_res layout");
 }
 namespace {
-// Struct_14132e070_owner: a record only this function uses, as far as it is known; src: SHAPE (used as BSPlatform::BSUserContentSearcherAgent by the code it comes from or goes to, field names from there)
-struct Struct_14132e070_owner {
-    unsigned char _pad_0[0x8];
-    char* bethesdaPlatform;  // 08
-};
-static_assert(sizeof(Struct_14132e070_owner) == 0x10, "Struct_14132e070_owner layout");
-}
-namespace {
 // Struct_14132e070_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132e070_mgr {
     void* instance;  // 00  src: GUESS (medium)
@@ -768,16 +735,16 @@ long long BSPlatform__BSUserContentSearcherAgent::sub_14132bcb0(char* holder /* 
             cbResult_t& cbResult = *reinterpret_cast<cbResult_t*>(frameBuf + 0x38);  // src: GUESS (low)
             volatile char* frameAlias = outBuf;  // src: GUESS (low)
             cbResult = 0;
-            char* cb = ((Struct_14132bcb0_holder*)holder)->impl;  // src: GUESS (medium)
+            char* cb = (char *)((std__function*)holder)->impl;  // src: GUESS (medium)
             if (cb)
                 cbResult = (*(long long (**)(char*, char*))(*(char**)cb))(cb, outBuf);
             result = BSPlatform_BSBethesdaPlatform_RequestCuratedList((char*)this->bethesdaPlatform, g.v, outBuf);
         }
     }
-    char* cbOuter = ((Struct_14132bcb0_holder*)holder)->impl;  // src: GUESS (medium)
+    char* cbOuter = (char *)((std__function*)holder)->impl;  // src: GUESS (medium)
     if (cbOuter) {
         (*(void (**)(char*, bool))(*(char**)cbOuter + 0x20))(cbOuter, cbOuter != holder);
-        ((Struct_14132bcb0_holder*)holder)->impl = nullptr;
+        ((std__function*)holder)->impl = nullptr;
     }
     return result;
 }
@@ -832,7 +799,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
 
                 FuncBuf funcBuf;  // src: GUESS (medium) output buffer for the owner callback
                 funcBuf.vtable_ptr = 0;
-                void*** fnObj = (void***)((Struct_14132be60_owner*)owner)->callback;
+                void*** fnObj = (void***)((std__function*)owner)->impl;
                 if (fnObj) {
                     funcBuf.vtable_ptr = ((uint64_t (*)(void***, void*))(*fnObj)[0])(fnObj, funcBuf.buf);
                 }
@@ -958,10 +925,10 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
         bnet_SearchParams_dtor(searchReq);
     }
 
-    void*** fn = (void***)((Struct_14132be60_owner*)owner)->callback;
+    void*** fn = (void***)((std__function*)owner)->impl;
     if (fn) {
         ((void (*)(void***, bool))(*fn)[4])(fn, (char*)fn != owner);
-        ((Struct_14132be60_owner*)owner)->callback = nullptr;
+        ((std__function*)owner)->impl = nullptr;
     }
 
     return result;
@@ -1020,19 +987,18 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
         }
     }
     BSPlatform_ContentId_dtor(urlSrc);
-    char* holder = ((Struct_14132bcb0_holder*)ctx)->impl;  // src: GUESS (medium) (callback holder at ctx+0x38)
+    char* holder = (char *)((std__function*)ctx)->impl;  // src: GUESS (medium) (callback holder at ctx+0x38)
     if (holder) {
         void (*f)(char*, bool) = *(void (**)(char*, bool))(*(char**)holder + 0x20);
         f(holder, holder != ctx);
-        ((Struct_14132bcb0_holder*)ctx)->impl = 0;
+        ((std__function*)ctx)->impl = 0;
     }
     return pending;  // src: GUESS (low)
 }
 
-// sub_14132d840  name: bnet::Mods::GetContent  // src: GUESS (confidence: medium) (debug string "bnet::Mods::GetContent" at the dispatch site)
-// sub_14132d840: cloned from sub_14132d640 (same instruction shape; address references re-pointed by shapeclone.py)
-// builds an HTTP "GetContent" request, dispatches it, stores a pending-request object, releases callbacks
-long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
+// sub_14132d840  name: bnet::Mods::GetBundle  // src: GUESS (confidence: medium) (debug string "bnet::Mods::GetBundle" at the dispatch site)
+// builds an HTTP "GetBundle" request, dispatches it, stores a pending-request object, releases callbacks
+long long BSPlatform__BSUserContentSearcherAgent::GetBundle(char* req /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
     SKD_FN(14132d840);
     long long ret = -1;  // src: GUESS (medium) (returned handle, -1 = no request)
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
@@ -1079,15 +1045,15 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req
             else
                 handle = 0;  // src: GUESS (low)
             BSPlatform_BSAsyncRequestMap_Add(ret, handle);  // src: GUESS (low)
-            ((void (*)(void*, const char*))BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)ret, "bnet::Mods::GetContent");
+            ((void (*)(void*, const char*))BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)ret, "bnet::Mods::GetBundle");
         }
     }
     BSPlatform_ContentId_dtor(req);
-    char* pendingObj = ((Struct_14132bcb0_holder*)owner)->impl;  // src: GUESS (medium) (owner's pending slot)
+    char* pendingObj = (char *)((std__function*)owner)->impl;  // src: GUESS (medium) (owner's pending slot)
     if (pendingObj) {
         void (*releaseFn)(char*, bool) = *(void (**)(char*, bool))(*(char**)pendingObj + 0x20);  // src: GUESS (low) (vtbl slot 4)
         releaseFn(pendingObj, pendingObj != owner);
-        ((Struct_14132bcb0_holder*)owner)->impl = 0;
+        ((std__function*)owner)->impl = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -1105,18 +1071,18 @@ void* BSPlatform__BSUserContentSearcherAgent::sub_14132da40(void* src /* src: GU
     slf_local_t1& call_result /* src: GUESS (low) */ = *reinterpret_cast<slf_local_t1*>(slf_local + 0x8 + 0x38);
     static_assert(sizeof(slf_local_t1) <= 0x8, "splitlocal_fix: call_result overruns its retail slot");
     call_result = 0;
-    void* obj = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (medium) (held object at owner+0x38)
+    void* obj = ((std__function*)owner)->impl;  // src: GUESS (medium) (held object at owner+0x38)
     if (obj) {
         // optional vcall (slot 0) whose result lands in the stack temp
         call_result = (*(long long (**)(void*, void*))(*(char**)obj))(obj, local);
     }
     Opaque_14132da40_result* result /* src: GUESS (medium) */ = (Opaque_14132da40_result*)sub_14132eea0(this, src, local);
-    void* obj2 = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (low) (re-read of held object before release)
+    void* obj2 = ((std__function*)owner)->impl;  // src: GUESS (low) (re-read of held object before release)
     if (obj2) {
         bool nz /* src: GUESS (medium) */ = obj2 != owner;
         // release the held object via vfunc +0x20
         (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, nz);
-        ((Struct_14132be60_owner*)owner)->callback = 0;
+        ((std__function*)owner)->impl = 0;
     }
     return result;
 }
@@ -1265,17 +1231,17 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
                 *asyncReq = vtbl_141ad1848;
                 Struct_14132dae0_fnStorage* fnStorage = (Struct_14132dae0_fnStorage*)(asyncReq + 9);
                 fnStorage->impl = 0;
-                void* impl = ((Struct_14132be60_owner*)owner)->callback;
+                void* impl = ((std__function*)owner)->impl;
                 if (impl) {
                     if (impl != owner) {
                         fnStorage->impl = impl;
-                        ((Struct_14132be60_owner*)owner)->callback = 0;
+                        ((std__function*)owner)->impl = 0;
                     } else {
                         fnStorage->impl = (*(void* (**)(void*, void**))(*(unsigned long long*)impl + 8))(impl, (void**)fnStorage);
-                        void* impl2 = ((Struct_14132be60_owner*)owner)->callback;
+                        void* impl2 = ((std__function*)owner)->impl;
                         if (impl2) {
                             (*(void (**)(void*, bool))(*(unsigned long long*)impl2 + 0x20))(impl2, impl2 != owner);
-                            ((Struct_14132be60_owner*)owner)->callback = 0;
+                            ((std__function*)owner)->impl = 0;
                         }
                     }
                 }
@@ -1290,10 +1256,10 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
         bnet_Mods_SearchBundlesParams_dtor((char*)&req);
     }
 
-    void* impl = ((Struct_14132be60_owner*)owner)->callback;
+    void* impl = ((std__function*)owner)->impl;
     if (impl) {
         (*(void (**)(void*, bool))(*(unsigned long long*)impl + 0x20))(impl, impl != owner);
-        ((Struct_14132be60_owner*)owner)->callback = 0;
+        ((std__function*)owner)->impl = 0;
     }
 
     return result;
@@ -1315,7 +1281,7 @@ BSPlatform__BSUserContentSearcherAgent* BSPlatform__BSUserContentSearcherAgent::
 int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(int pageCount /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(14132d250);
     BSPlatform__BSUserContentSearcherAgent* agent = this;
-    Struct_14132d250_a3* owner = (Struct_14132d250_a3*)a3__p;
+    std__function* owner = (std__function*)a3__p;
     int64_t result = -1;
     if (((bool (*)(void* self))BSPlatform_BSBethesdaPlatform_IsAvailable)(agent->bethesdaPlatform)) {
         ReqObj req;
@@ -1390,10 +1356,10 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
         }
     }
 
-    char* p = (char*)owner->callbackImpl;
+    char* p = (char*)owner->impl;
     if (p) {
         (*(void (**)(char*, bool))(*(uint64_t*)p + 0x20))(p, p != (char*)owner);
-        owner->callbackImpl = nullptr;
+        owner->impl = nullptr;
     }
     return result;
 }
@@ -1402,10 +1368,9 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent_14132d250(in
 // sub_14132e070: dispatches bnet::Mods::ListAuthoredCollection async request
 uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 doneCallback /* src: GUESS (medium) */) {
     SKD_FN(14132e070);
-    Struct_14132e070_owner* owner /* src: GUESS (low) */ = (Struct_14132e070_owner*)this;
     StdFuncGuard guard{doneCallback};
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->bethesdaPlatform)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)this->bethesdaPlatform)) {
         StackBlock blk;
         blk.req[0x04] = 0;
         blk.req[0x0C] = 0;
@@ -1424,7 +1389,7 @@ uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 done
         ((Struct_14132e070_req*)blk.req)->unk330 = 0;
         blk.req[0x359] = 0;
 
-        ((Struct_14132e070_cb*)blk.cb)->owner = (uint64_t)owner;
+        ((Struct_14132e070_cb*)blk.cb)->owner = (uint64_t)this;
         ((Struct_14132e070_cb*)blk.cb)->callableStorage = vtbl_141af01e0;
         ((Struct_14132e070_cb*)blk.cb)->callable = blk.cb + 0x18;
         ((Struct_14132e070_cb*)blk.cb)->destroyCallable = &DestroyObject_3b810;

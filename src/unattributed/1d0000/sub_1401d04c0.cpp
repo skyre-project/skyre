@@ -11,7 +11,5 @@ struct Opaque_1401d04c0_block;
 struct Opaque_1401d04c0_opaque;
 
 extern "C" void sub_1401d04c0(Opaque_1401d04c0_opaque* opaque /* src: GUESS (high) */, Opaque_1401d04c0_block* block /* src: GUESS (medium) */) {
-    // Lazily initialise the MemoryManager on first use before looking up its heap.
-    ScrapHeap* defaultHeap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
-    defaultHeap->Deallocate((unsigned long long)block);
+    ((ScrapHeap*)MemoryManager::Instance().GetThreadScrapHeap(0))->Deallocate((unsigned long long)block);
 }

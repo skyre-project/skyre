@@ -5,15 +5,6 @@
 #include "global_names.h"  // global names
 struct AIProcess;
 
-namespace {
-// Struct_1403398d0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403398d0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403398d0_unk20) == 0x10, "Struct_1403398d0_unk20 layout");
-}
-
 // Opaque_1403398d0_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403398d0_arg2;
 
@@ -27,7 +18,7 @@ namespace {
 // Struct_1403398d0_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403398d0_outPtr {
     unsigned char _pad_0[0x20];
-    Struct_1403398d0_unk20* refBase;      // 20  src: GUESS (medium)
+    NiRefObject* refBase;      // 20  src: GUESS (medium)
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403398d0_outPtr) == 0x30, "Struct_1403398d0_outPtr layout");

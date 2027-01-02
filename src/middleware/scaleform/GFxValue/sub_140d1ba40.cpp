@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d1ba40: hash-map insert/assign (open addressing with chained displacement, 0x30-byte entries:
 // +0x10 next, +0x18 refcounted key, +0x20 value). Grows through sub_140d2f690 when the load factor is high.
+#include "types/GASStringNode.h"
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140d1ba40_tableData_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -31,48 +33,12 @@ static_assert(sizeof(Struct_140d1ba40_v20) == 0x14, "Struct_140d1ba40_v20 layout
 }
 
 namespace {
-// Struct_140d1ba40_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1ba40_v21 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1ba40_v21) == 0x14, "Struct_140d1ba40_v21 layout");
-}
-
-namespace {
 // Struct_140d1ba40_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1ba40_v26 {
     unsigned char _pad_0[0x10];
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1ba40_v26) == 0x14, "Struct_140d1ba40_v26 layout");
-}
-
-namespace {
-// Struct_140d1ba40_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1ba40_v27 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1ba40_v27) == 0x14, "Struct_140d1ba40_v27 layout");
-}
-
-namespace {
-// Struct_140d1ba40_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1ba40_v22 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1ba40_v22) == 0x14, "Struct_140d1ba40_v22 layout");
-}
-
-namespace {
-// Struct_140d1ba40_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1ba40_v28 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1ba40_v28) == 0x14, "Struct_140d1ba40_v28 layout");
 }
 
 namespace {
@@ -115,14 +81,6 @@ struct Struct_140d1ba40_v18 {
 static_assert(sizeof(Struct_140d1ba40_v18) == 0x28, "Struct_140d1ba40_v18 layout");
 }
 
-namespace {
-// Struct_140d1ba40_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d1ba40_v4 {
-    long long entryCount;                    // 00  src: GUESS (medium)
-    long long sizeMask;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1ba40_v4) == 0x10, "Struct_140d1ba40_v4 layout");
-}
 struct Obj;
 extern "C" void GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(void* m, long long heapOwner, unsigned long long n);  // 140d2f690
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -131,11 +89,11 @@ extern "C" char GASValue_assign(char* dst, char* src);  // 140d0be80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d1ba40(long long* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d1ba40_a3* key /* src: GUESS (medium) */, long long hashValue /* src: GUESS (medium) */) {
-    Struct_140d1ba40_v4* initialTable = (Struct_140d1ba40_v4*)*self;
+    GHashSetBase__TableType* initialTable = (GHashSetBase__TableType*)*self;
     unsigned long long newCap;
     if (initialTable) {
-        unsigned long long unk08 = initialTable->sizeMask;
-        if (5ULL * (unsigned long long)initialTable->entryCount <= 4 * unk08 + 4)
+        unsigned long long unk08 = initialTable->SizeMask;
+        if (5ULL * (unsigned long long)initialTable->EntryCount <= 4 * unk08 + 4)
             goto LABEL_6;
         newCap = 2 * unk08 + 2;
     } else {
@@ -169,10 +127,10 @@ LABEL_6:
             freeEntry->name = (long long)unk18;
             ++unk18->refCount;
             GASValue_ctor_0b700((char*)&freeEntry->memberValue, (char*)&occupiedEntry->memberValue);
-            Struct_140d1ba40_v21* storedNode = (Struct_140d1ba40_v21*)*(long long*)key->nameRef;
-            ++storedNode->refCount;
-            Struct_140d1ba40_v22* oldKeyNode = (Struct_140d1ba40_v22*)occupiedEntry->name;
-            if (--oldKeyNode->refCount == 0)
+            GASStringNode* storedNode = (GASStringNode*)*(long long*)key->nameRef;
+            ++storedNode->RefCount;
+            GASStringNode* oldKeyNode = (GASStringNode*)occupiedEntry->name;
+            if (--oldKeyNode->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)oldKeyNode);
             *(long long*)&occupiedEntry->name = (long long)storedNode;
             result = GASValue_assign((char*)&occupiedEntry->memberValue, (char*)key->sourceValue);
@@ -190,10 +148,10 @@ LABEL_6:
             ++unk18->refCount;
             GASValue_ctor_0b700((char*)&freeEntry->memberValue, (char*)&occupiedEntry->memberValue);
             *chainLink = freeIndex;
-            Struct_140d1ba40_v27* saved = (Struct_140d1ba40_v27*)*(long long*)key->nameRef;
-            ++saved->refCount;
-            Struct_140d1ba40_v28* oldKeyAlt = (Struct_140d1ba40_v28*)occupiedEntry->name;
-            if (--oldKeyAlt->refCount == 0)
+            GASStringNode* saved = (GASStringNode*)*(long long*)key->nameRef;
+            ++saved->RefCount;
+            GASStringNode* oldKeyAlt = (GASStringNode*)occupiedEntry->name;
+            if (--oldKeyAlt->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)oldKeyAlt);
             *(long long*)&occupiedEntry->name = (long long)saved;
             result = GASValue_assign((char*)&occupiedEntry->memberValue, (char*)key->sourceValue);

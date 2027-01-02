@@ -1,6 +1,8 @@
 // name: GFxEditTextCharacter::OnFocus  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.759, 4 matched callees agree; declared void GFxEditTextCharacter::OnFocus(GFxASCharacter::FocusEventType,GFxASCharacter *,unsigned int,GFxFocusMovedType))
 // sub_140d95db0: state-transition helper on owner (flags at +0x160, +0x1b0 state word, dispatch via vtable +0x2f0/+0xa8).
 #include "types/GFxEditTextCharacter.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxASCharacter.h"
 #include "types/GFxTextEditorKit.h"
 
@@ -17,39 +19,12 @@ static_assert(sizeof(Struct_140d95db0_result) == 0x188, "Struct_140d95db0_result
 }
 
 namespace {
-// Struct_140d95db0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d95db0_node {
-    unsigned char _pad_0[0x10];
-    void* docView;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d95db0_node) == 0x18, "Struct_140d95db0_node layout");
-}
-
-namespace {
 // Struct_140d95db0_node3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95db0_node3 {
     unsigned char _pad_0[0x88];
     unsigned char editorFlags;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95db0_node3) == 0x89, "Struct_140d95db0_node3 layout");
-}
-
-namespace {
-// Struct_140d95db0_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d95db0_refr {
-    unsigned char _pad_0[0x25E0];
-    unsigned int Flags;  // 25E0  src: GUESS (low) (field of GFxMovieRoot)
-};
-static_assert(sizeof(Struct_140d95db0_refr) == 0x25E4, "Struct_140d95db0_refr layout");
-}
-
-namespace {
-// Struct_140d95db0_refr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d95db0_refr2 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int Flags;  // 25E0  src: GUESS (low) (field of GFxMovieRoot)
-};
-static_assert(sizeof(Struct_140d95db0_refr2) == 0x25E4, "Struct_140d95db0_refr2 layout");
 }
 
 namespace {
@@ -82,21 +57,12 @@ static_assert(sizeof(Struct_140d95db0_self_unk110) == 0x72, "Struct_140d95db0_se
 }
 
 namespace {
-// Struct_140d95db0_self_unk118: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d95db0_self::unk118; class not known)
-struct Struct_140d95db0_self_unk118 {
-    unsigned char _pad_0[0x180];
-    char* editorKit;  // 180  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d95db0_self_unk118) == 0x188, "Struct_140d95db0_self_unk118 layout");
-}
-
-namespace {
 // Struct_140d95db0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d95db0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x108];
     Struct_140d95db0_self_unk110* unk110;  // 110
-    Struct_140d95db0_self_unk118* unk118;  // 118
+    GFxTextDocView* unk118;  // 118
     unsigned char _pad_120[0x40];
     unsigned short unk160;  // 160
     unsigned char _pad_162[0x4E];
@@ -128,11 +94,11 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
         if (mode)
             goto L18;
         self->focusedController = -1;
-        Struct_140d95db0_node* node = (Struct_140d95db0_node*)stateOwner->stateNode;  // src: GUESS (medium)
+        GFxTextEditorKit* node = (GFxTextEditorKit*)stateOwner->stateNode;  // src: GUESS (medium)
         if (!node)
             goto L18;
         if ((self->textFieldFlags & 0x200) == 0) {
-            GFxTextDocView_SetSelection(node->docView, 0, 0);
+            GFxTextDocView_SetSelection(node->pDocView, 0, 0);
             stateOwner = (Struct_140d95db0_stateOwner*)self->textDocView;
         }
         GFxTextEditorKit_OnKillFocus(stateOwner->stateNode);
@@ -150,14 +116,14 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
         if (nodeOwner->stateNode) {
             GFxTextEditorKit_OnSetFocus(nodeOwner->stateNode);
         L16: {
-            Struct_140d95db0_refr* refr = (Struct_140d95db0_refr*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
+            GFxMovieRoot* refr = (GFxMovieRoot*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
             if (refr)
                 refr->Flags |= 0x400u;
         }
         }
     }
 L18: {
-    GFxTextEditorKit* curNode = (GFxTextEditorKit*)((Struct_140d95db0_self_unk118*)self->textDocView)->editorKit;  // src: GUESS (medium)
+    GFxTextEditorKit* curNode = self->textDocView->pEditorKit;  // src: GUESS (medium)
     unsigned char stateByte;  // src: GUESS (medium)
     if (curNode)
         stateByte = *(unsigned char*)&curNode->Flags;
@@ -171,7 +137,7 @@ L18: {
         if (mode == 1) {
             if (curNode) {
                 GFxTextEditorKit_ResetBlink(curNode, 1, 1);
-                Struct_140d95db0_refr2* refr2 = (Struct_140d95db0_refr2*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
+                GFxMovieRoot* refr2 = (GFxMovieRoot*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
                 if (refr2)
                     refr2->Flags |= 0x400u;
             }

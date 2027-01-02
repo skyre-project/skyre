@@ -13,6 +13,7 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -34,7 +35,6 @@ extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr); 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void Console_CreateConsoleMenu();  // 14090a8c0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSResourceNiBinaryStream_ctor_011e0(void* self, void* path, bool a3, void* a4);  // 140f011e0
 
 extern "C" unsigned int DAT_14219e55c;
@@ -59,11 +59,6 @@ struct BatchStream {
     }
 };
 
-struct FactoryEntry {
-    uint64_t key;
-    void* creator;
-    FactoryEntry* next;
-};
 
 }  // namespace
 
@@ -110,29 +105,7 @@ found_stream:
     if (stream && ((bool (*)(void*))stream->vftbl[1])(stream)) {
         Console_CreateConsoleMenu();
         InterfaceStrings* strings = g_pInterfaceStrings;
-        creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
-
-        unsigned int hash = 0;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, (uint64_t)strings->consoleData.data);
-        FactoryEntry* table = (FactoryEntry*)((void*)messageData->creators.entries);  // src: GUESS (medium)
-        if (table) {
-            FactoryEntry* entry = &table[hash & (unsigned int)((*(unsigned long long*)&messageData->creators.capacity) - 1)];  // src: GUESS (medium)
-            if (entry->next) {
-                u64 target = (uint64_t)strings->consoleData.data;  // src: GUESS (medium)
-                FactoryEntry* sentinel = (FactoryEntry*)((void*)messageData->creators.sentinel);  // src: GUESS (medium)
-                while (entry->key != target) {
-                    entry = entry->next;
-                    if (entry == sentinel) {
-                        goto after_lookup;
-                    }
-                }
-                if (entry->creator) {
-                    msg = (Struct_140378e80_msg*)(*(void* (**)(void*))(*(void***)entry->creator + 1))(entry->creator);
-                }
-            }
-        }
-
-    after_lookup:
+        msg = creator_managers::Make<creator_managers::UIMessageData, Struct_140378e80_msg>(*(const hash_map::StringKey*)&strings->consoleData.data);
         msg->stream = stream;
         unsigned int handle;  // src: GUESS (medium)
         if (apRefObject && (apRefObject->_refCount & 0x3ff) == 0) {

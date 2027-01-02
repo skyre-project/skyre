@@ -4,7 +4,7 @@
 #include "types/UI_detailsPage__OnSale.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" long long* sub_140119a30(UI_detailsPage__OnSale* self, char freeFlag /* src: GUESS (medium) */) {
+extern "C" long long* sub_140119a30(UI_detailsPage__OnSale* self, int freeFlag /* src: GUESS (medium) */) {
     self->Destruct();
     if ((freeFlag & 1) != 0)
         operator_delete_sized((long long*)self, 0x80u);

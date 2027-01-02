@@ -7,18 +7,11 @@
 // float radius, const float* centre2, float radius2, bool (*filter)(ref, ctx), void* ctx}. An unwritten trap stub until
 // 2026-11-11 (melee fight, attacknpc.txt).
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/_nested.h"
 #include <float.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140297570_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140297570_refr {
-    unsigned char _pad_0[0x20];
-    char* handleRef;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140297570_refr) == 0x28, "Struct_140297570_refr layout");
-}
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 
@@ -64,7 +57,7 @@ extern "C" unsigned sub_140297570(clib::BSTScatterTableBody* refSet /* src: GUES
         if (result != 1)
             break;
         unsigned handle = it->handle;  // src: GUESS (high) (entry handle field)
-        Struct_140297570_refr* refr = 0;  // src: GUESS (high) (resolved reference)
+        TESObjectREFR* refr = 0;  // src: GUESS (high) (resolved reference)
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &refr);
         if (refr) {
             float firstRadius = query->radius;  // src: GUESS (medium) (first sphere radius)
@@ -80,7 +73,7 @@ extern "C" unsigned sub_140297570(clib::BSTScatterTableBody* refSet /* src: GUES
             }
             // refcount decrement on the resolved reference; release when it reaches a zero low-bit count
             if ((_InterlockedDecrement((volatile long*)((float*)refr + 0xa)) & 0x3ff) == 0)
-                ((NiRefObject*)&refr->handleRef)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refr))->DeleteThis();
         }
         do
             ++it;

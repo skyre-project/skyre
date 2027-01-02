@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410d94d0: per-entry update loop; registers entries into a growable array and sets 1/(t-a1) at +0x1CC.
 #include "types/Struct_1410d7a70.h"
+#include "types/hkpEntity.h"
+#include "types/hkMotionState.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410d94d0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d94d0_v10 {
-    unsigned char _pad_0[0x170];
-    unsigned char motionState[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d94d0_v10) == 0x178, "Struct_1410d94d0_v10 layout");
-}
 
 namespace {
 // Struct_1410d94d0_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,20 +16,6 @@ struct Struct_1410d94d0_a4 {
     int entityCapacity;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d94d0_a4) == 0x10, "Struct_1410d94d0_a4 layout");
-}
-
-namespace {
-// Struct_1410d94d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d94d0_p {
-    unsigned char _pad_0[0x40];
-    unsigned char previousCenter[0xC];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float startTime;                        // 4C  src: GUESS (medium)
-    unsigned char center[0xC];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float invDeltaTime;                        // 5C  src: GUESS (medium)
-    unsigned char previousRotation[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotation[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d94d0_p) == 0x78, "Struct_1410d94d0_p layout");
 }
 
 struct ArrData;
@@ -52,8 +31,8 @@ extern "C" void sub_1410d94d0(float value /* src: GUESS (low) */, Struct_1410d7a
         float one = 1.0f;
         long long innerIndex = 0;
         do {
-            Struct_1410d94d0_v10* entity = (Struct_1410d94d0_v10*)((char**)object->unk60)[innerIndex];
-            Struct_1410d94d0_p* p = (Struct_1410d94d0_p*)&entity->motionState;
+            hkpEntity* entity = (hkpEntity*)((char**)object->unk60)[innerIndex];
+            hkMotionState* p = (hkMotionState*)&entity->motion.motionState;
             hkSweptTransformUtil_freezeMotionState_02bd0(value, p);
             if ((*states)[innerIndex] != 0x10) {
                 if (((Struct_1410d94d0_a4*)entities)->entityCount == (((Struct_1410d94d0_a4*)entities)->entityCapacity & 0x3FFFFFFF))
@@ -61,13 +40,13 @@ extern "C" void sub_1410d94d0(float value /* src: GUESS (low) */, Struct_1410d7a
                 ((char**)*(char***)entities)[(((Struct_1410d94d0_a4*)entities)->entityCount)++] = (char*)entity;
                 (*states)[innerIndex] = 0x10;
             }
-            __m128 oldRotation = *(__m128*)&p->rotation;
-            *(__m128*)&p->previousCenter = *(__m128*)&p->center;
-            (*(__m128*)&p->previousRotation) = oldRotation;
-            p->startTime = value;
+            __m128 oldRotation = *(__m128*)&p->sweptTransform.rotation1;
+            *(__m128*)&p->sweptTransform = *(__m128*)&p->sweptTransform.centerOfMass1;
+            (*(__m128*)&p->sweptTransform.rotation0) = oldRotation;
+            p->sweptTransform.centerOfMass0.w = value;
             ++index;
             ++innerIndex;
-            p->invDeltaTime = one / (sub_140b5b3c0((char*)object->unk20) - value);
+            p->sweptTransform.centerOfMass1.w = one / (sub_140b5b3c0((char*)object->unk20) - value);
         } while (index < object->unk68);
     }
 }

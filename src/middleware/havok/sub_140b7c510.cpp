@@ -1,6 +1,7 @@
 // name: hkpWorldMemoryUtil_CheckWatchDog  // src: GUESS (confidence: low) (asks the world's memory watch dog to look at the memory again when it is in state 0 or 2 and returns the state)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b7c510: if inner state (+0x38) & ~2 == 0 call vfn+0x28; re-read state, tail-call vfn+0x30 when 0 or 3, else return state.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/Struct_140b7c4a0.h"
 
 namespace {

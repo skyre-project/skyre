@@ -8,17 +8,6 @@
 struct PlayerCharacter;
 
 namespace {
-// Struct_14078af90_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078af90_candidate {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14078af90_candidate) == 0x60, "Struct_14078af90_candidate layout");
-}
-
-namespace {
 // Struct_14078af90_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078af90_out {
     float closestDistance;  // 00  src: GUESS (medium)
@@ -55,19 +44,19 @@ __forceinline void relref(char* o) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14078af90(Struct_14078af90_self* self, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, Struct_14078af90_out* out /* src: GUESS (low) */, char excl /* src: GUESS (medium) */) {
-    Struct_14078af90_candidate* candidate;  // src: GUESS (medium)
+    TESObjectREFR* candidate;  // src: GUESS (medium)
     char ret = 0;
     unsigned idx;
     for (idx = 0; idx < self->count; ++idx) {
         candidate = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0((char*)self->handles + 4 * idx, &candidate);
-        Struct_14078af90_candidate* ref = candidate;  // src: GUESS (medium)
+        TESObjectREFR* ref = candidate;  // src: GUESS (medium)
         if (ref) {
-            float dx = ref->positionX - pos[0];
-            float dy = ref->positionY - pos[1];
+            float dx = ref->data.location.x - pos[0];
+            float dy = ref->data.location.y - pos[1];
             float distSq = dx * dx + dy * dy;
             if (!excl) {
-                float dz = ref->positionZ - pos[2];
+                float dz = ref->data.location.z - pos[2];
                 distSq = distSq + dz * dz;
             }
             if (distSq < radius * radius) {

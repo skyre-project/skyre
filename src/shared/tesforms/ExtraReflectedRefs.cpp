@@ -62,7 +62,6 @@ struct AllocFunctorH {
     void* vtbl;
     void* arr;
 };
-// sub_1401833f0: cloned from sub_140183940 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1401833f0: TLS tag scope (set 0x61) around conditional holder release at a1+0x10.
 // sub_14017b3e0  name: ExtraReflectedRefs::ExtraReflectedRefs  // src: FO4_PDB (ExtraReflectedRefs::ExtraReflectedRefs, vtref sim 0.73)
 // sub_14017b3e0 -- extra-data object constructor: base fields (next=0, vptr), then two embedded members built by
@@ -73,7 +72,7 @@ void* ExtraReflectedRefs::Construct() {
 }
 
 // sub_14017d7f0  name: ExtraReflectedRefs::~ExtraReflectedRefs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraReflectedRefs())
-// BSExtraData-style scalar deleting dtor: release holder, reset +0x20, set vptr, optional free(size 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraReflectedRefs* ExtraReflectedRefs::Destruct_14017d7f0(char flags /* src: GUESS (medium) */) {
     SKD_FN(14017d7f0);
     if (this->refs.data) {
@@ -134,7 +133,6 @@ void ExtraReflectedRefs::Copy(long long* src /* src: GUESS (medium) */) {
 }
 
 // sub_1401833f0  name: ExtraReflectedRefs::ClearReferenceData  // src: FO4_PDB (order: between 140183090 and 140183650; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 94, here 108)
-// sub_1401833f0: cloned from sub_140183940 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1401833f0: TLS tag scope (set 0x61) around conditional holder release at a1+0x10.
 void ExtraReflectedRefs::ClearReferenceData() {
     SKD_FN(1401833f0);

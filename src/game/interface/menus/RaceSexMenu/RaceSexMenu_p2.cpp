@@ -23,15 +23,6 @@
 #include "second_base.h"
 
 namespace {
-// Struct_14096b4e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14096b4e0_node {
-    unsigned char _pad_0[0x7C];
-    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_14096b4e0_node) == 0x80, "Struct_14096b4e0_node layout");
-}
-
-namespace {
 // Struct_140967d40_ctxHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140967d40_ctxHandle {
     unsigned char _pad_0[0xD8];
@@ -219,7 +210,7 @@ bool RaceSexMenu::ProcessMouseMove_14096b4e0(Struct_14096b4e0* mouseEvent /* src
         self->unk1A2 = 1;
         Actor_GetLookingAtLocation(g_pPlayer, playerLookPos);
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
-        Struct_14096b4e0_node* node = (Struct_14096b4e0_node*)(char*)player->Get3D2();  // src: GUESS (medium)
+        NiAVObject* node = player->Get3D2();  // src: GUESS (medium)
         float oneF = kFloat_1_copy10;  // src: GUESS (high)
         basis[8] = 1.0f;
         memcpy(nodeRotation, &node->world, 0x24);

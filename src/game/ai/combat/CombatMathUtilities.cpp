@@ -1,11 +1,12 @@
 // CombatMathUtilities: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatMathUtilities.h
+#include <math.h>
 #include "types/CombatMathUtilities.h"
 #include <intrin.h>
 #include "types/Struct_1405655d0.h"
 namespace {
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 }
 extern "C" float GetSquaredDistancePointToRay(void* self, void* pointp);
@@ -88,7 +89,7 @@ bool CombatMathUtilities::CalculateIntersection(Struct_1405655d0* arSegment /* n
         float offsetSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (high)
         float disc = ((proj * proj * invLen2 - offsetSq) + radiusSq) * invLen2;  // src: GUESS (medium) discriminant
         float tc = invLen2 * proj;  // src: GUESS (medium) closest-approach parameter
-        float th = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(disc)));  // src: GUESS (medium) half-chord
+        float th = sqrtf(disc);  // src: GUESS (medium) half-chord
         float entryParam = tc - th;  // src: GUESS (medium)
         float exitParam = tc + th;  // src: GUESS (medium)
         *arfIntersection1 = (entryParam > 0.0f) ? entryParam : 0.0f;

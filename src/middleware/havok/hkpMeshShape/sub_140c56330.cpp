@@ -5,25 +5,11 @@
 #include <cstdint>
 #include <xmmintrin.h>
 #include "types/hkpMeshShape.h"
+#include "types/hkpMeshShape__Subpart.h"
 #include "second_base.h"
 
 namespace {
 // one hkpMeshShape subpart (stride 0x50); src: SHAPE (fields as this function reads them)
-struct Struct_140c56330_subpart {
-    const char* vertexBase;             // 00  // src: GUESS (confidence: high) (base of the vertex floats)
-    int vertexStriding;                 // 08  // src: GUESS (confidence: high) (multiplies vertex indices)
-    unsigned char _pad_0C[0x4];
-    const char* indexBase;              // 10  // src: GUESS (confidence: high) (base of the triangle index records)
-    unsigned char stridingType;         // 18  // src: GUESS (confidence: high) (1 = 16-bit indices, else 32-bit)
-    unsigned char _pad_19[0x3];
-    int indexStriding;                  // 1C  // src: GUESS (confidence: high) (bytes per triangle record)
-    int flipAlternateTriangles;         // 20  // src: GUESS (confidence: high) (anded with the triangle index to swap vertices 1 and 2)
-    unsigned char _pad_24[0x24];
-    int triangleOffset;  // 48  // src: GUESS (confidence: high) (first welding entry of this subpart)
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_140c56330_subpart) == 0x50, "Struct_140c56330_subpart layout");
-static_assert(offsetof(Struct_140c56330_subpart, triangleOffset) == 0x48, "triangleOffset");
 
 // the hkpTriangleShape built in the caller's buffer; src: SHAPE
 struct alignas(16) Struct_140c56330_triangle {
@@ -60,12 +46,12 @@ extern "C" Struct_140c56330_triangle* sub_140c56330(void* basePart /* src: GUESS
     const WholeObject<hkpMeshShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
     const int bits = self->numBitsForSubpartIndex;
     const unsigned int triangleIndex = key & (0xFFFFFFFFu >> bits);
-    const Struct_140c56330_subpart* subpart = &((const Struct_140c56330_subpart*const)self->subparts.data)[(int)(key >> (32 - bits))];
+    const hkpMeshShape__Subpart* subpart = &((const hkpMeshShape__Subpart*const)self->subparts.data)[(int)(key >> (32 - bits))];
 
     const int striding = subpart->vertexStriding;
     const int flip = subpart->flipAlternateTriangles & triangleIndex;
-    const char* vertexBase = subpart->vertexBase;
-    const char* record = subpart->indexBase + (unsigned int)(subpart->indexStriding * triangleIndex);
+    const char* vertexBase = (const char *)subpart->vertexBase;
+    const char* record = (char *const)subpart->indexBase + (unsigned int)(subpart->indexStriding * triangleIndex);
 
     const float* vertA;
     const float* vertB;

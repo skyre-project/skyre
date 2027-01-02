@@ -1,6 +1,7 @@
 // BSTScatterTable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTScatterTable.h
 #include "types/BSTScatterTable.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <stdint.h>
@@ -11,15 +12,6 @@
 namespace {
 // Struct_1403ddd60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSTScatterTable at the same offsets
-struct Struct_1403ddd60_self {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int good;                 // 14
-    void* sentinel;                        // 18
-    unsigned char _pad_20[0x8];
-    void* entries;  // 28
-};
-static_assert(sizeof(Struct_1403ddd60_self) == 0x30, "Struct_1403ddd60_self layout");
 }
 extern "C" char DAT_14209cc80[];
 namespace {
@@ -154,9 +146,9 @@ extern "C" char DAT_1420d6610[];
 // retail runs it before the main menu. From the bytes.
 char* BSTScatterTable::Construct_1403ddd60() {
     SKD_FN(1403ddd60);
-    Struct_1403ddd60_self* self = (Struct_1403ddd60_self*)this;
+    clib::BSTScatterTable* self = (clib::BSTScatterTable*)this;
     self->sentinel = g_BSTScatterTable_ctor_ddd60_data;
-    (*(unsigned long long*)&self->unk0C) = 0;
+    (*(unsigned long long*)&self->capacity) = 0;
     self->good = 0;
     self->entries = nullptr;
     return (char*)self;
@@ -166,8 +158,7 @@ char* BSTScatterTable::Construct_1403ddd60() {
 // sub_140626c70: init table object at a1 (power-of-two capacity, MM alloc of 0x18*cap slots, zeroed keys); returns a1.
 void* BSTScatterTable::Construct_140626c70() {
     SKD_FN(140626c70);
-    Struct_140626c70_self* self /* src: GUESS (medium) (table object being constructed, returned) */ = (Struct_140626c70_self*)this;
-    Struct_140626c70_self* table = self;  // src: GUESS (medium) (table object base, was a1)
+    Struct_140626c70_self* table = (Struct_140626c70_self*)this;  // src: GUESS (medium) (table object base, was a1)
     table->unk00 = 0;
     Struct_140626c70_keys* keys = (Struct_140626c70_keys*)&table->entryMap;  // src: GUESS (low) (key area, was t)
     Struct_140626c70_hdr* hdr = (Struct_140626c70_hdr*)&keys->tableBody;  // src: GUESS (medium) (header holding count/capacity/alloc, was v1)
@@ -215,7 +206,7 @@ void* BSTScatterTable::Construct_140626c70() {
         }
     }
     table->unk40 = 0;
-    return self;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_140854890  name: BSTScatterTable::~BSTScatterTable  // src: GUESS (confidence: medium) (wrapper calls table dtor; frees entries array via MemoryManager::Deallocate, zeroes size and freeOff)
@@ -228,7 +219,6 @@ void BSTScatterTable::Destruct_140854890() noexcept {
 }
 
 // sub_1414dc2e0  name: BSTScatterTable::BSTScatterTable  // src: GUESS (confidence: medium) (zeroes count/free fields, installs sentinel block DAT_1420d6610, takes MMHeap allocator, nulls entry)
-// sub_1414dc2e0: cloned from sub_1414e2a80 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1414dc2e0 -- scatter-table constructor (user-flag table, embedded at +8 of its holder): zero capacity/free
 // count and free index, install the sentinel/seed block DAT_1420d6610, take the default heap from the
 // MemoryManager as the table allocator and null the entry array. Returns the holder.

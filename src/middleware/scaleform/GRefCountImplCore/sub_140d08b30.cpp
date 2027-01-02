@@ -1,29 +1,8 @@
 // name: GASStringManager::GASStringManager  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.873; declared GASStringManager::GASStringManager(GMemoryHeap *))
 // sub_140d08b30: ctor for a refcounted object; sets vtables, refcount=1, builds linked node and calls helpers; returns this.
 #include "types/GASStringManager.h"
+#include "types/GASStringNode.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d08b30_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d08b30_p_2 {
-    unsigned char _pad_0[0x50];
-    unsigned char FileName[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASStringManager)
-};
-static_assert(sizeof(Struct_140d08b30_p_2) == 0x58, "Struct_140d08b30_p_2 layout");
-}
-
-namespace {
-// Struct_140d08b30_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d08b30_unk40 {
-    unsigned char _pad_0[0x8];
-    void* pLower;  // 08  src: GUESS (low) (field of GASStringNode)
-    unsigned char _pad_10[0x4];
-    unsigned int HashFlags;                 // 14  src: GUESS (low) (field of GASStringNode)
-    unsigned int Size;                 // 18  src: GUESS (low) (field of GASStringNode)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140d08b30_unk40) == 0x20, "Struct_140d08b30_unk40 layout");
-}
 
 namespace {
 // Struct_140d08b30_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -69,7 +48,7 @@ extern "C" void* sub_140d08b30(GASStringManager* self, void* pheap) {
     p->StringSet = 0;
     p->pheap = pheap;
     p->pLog = 0;
-    GStringLH_ctor_fd1b0(((Struct_140d08b30_p_2*)p)->FileName);
+    GStringLH_ctor_fd1b0(&((GASStringManager*)p)->FileName);
     p->pStringNodePages = 0;
     p->pFreeStringNodes = 0;
     p->pFreeTextBuffers = 0;
@@ -81,11 +60,11 @@ extern "C" void* sub_140d08b30(GASStringManager* self, void* pheap) {
     p->pEmptyStringNode = unk20;
     if (unk20) {
         unk20->RefCount = 1;
-        ((Struct_140d08b30_unk40*)p->pEmptyStringNode)->Size = 0;
-        ((Struct_140d08b30_unk40*)p->pEmptyStringNode)->HashFlags =
+        ((GASStringNode*)p->pEmptyStringNode)->Size = 0;
+        ((GASStringNode*)p->pEmptyStringNode)->HashFlags =
             (GString_BernsteinHashFunctionCIS(str_Empty_19, 0, 0x1505) & 0xffffff) | 0xc0000000u;
         *(void**)p->pEmptyStringNode = str_Empty_19;
-        ((Struct_140d08b30_unk40*)p->pEmptyStringNode)->pLower = p->pEmptyStringNode;
+        ((GASStringNode*)p->pEmptyStringNode)->pLower = p->pEmptyStringNode;
     }
     GHashSet_GASStringNode_Add_088d0(&p->StringSet, &p->StringSet, &p->pEmptyStringNode);
     return self;

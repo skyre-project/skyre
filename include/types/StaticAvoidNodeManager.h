@@ -37,6 +37,7 @@ struct StaticAvoidNodeManager : public IStaticAvoidNodeManager, public BSTEventS
 
     unsigned char _pad_10[0x8];
     clib::BSTScatterTable avoidNodeMap;       // 18  BSTScatterTable  // src: FO4_PDB +0x18 (old: unk18)
+    clib::BSSpinLock lock;                    // 48  src: FO4_PDB (confidence: medium) StaticAvoidNodeManager::Lock
 
     // ---- class methods (classhdr.py) ----
     virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const CellAttachDetachEvent* keyIn_ /* src: GUESS (medium) */, BSTEventSourceT<CellAttachDetachEvent>* a_eventSource) override; // base BSTEventSink<CellAttachDetachEvent> at 8, slot 001  sub_1407b5a30
@@ -48,6 +49,6 @@ struct StaticAvoidNodeManager : public IStaticAvoidNodeManager, public BSTEventS
     SKD_METHOD int Clear();                             // sub_1407b60f0
 };
 
-static_assert(sizeof(StaticAvoidNodeManager) == 0x48, "StaticAvoidNodeManager layout");
+static_assert(sizeof(StaticAvoidNodeManager) == 0x50, "StaticAvoidNodeManager layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 // inherit.py: base BSTEventSink<CellAttachDetachEvent> at 0x08 (was offsetof(StaticAvoidNodeManager, __vftable_BSTEventSink_); `inherit.py verify` checks it)
 static_assert(offsetof(StaticAvoidNodeManager, avoidNodeMap) == 0x18, "StaticAvoidNodeManager layout");

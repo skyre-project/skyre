@@ -29,9 +29,6 @@ struct Struct_14036fbe0_self {
 static_assert(sizeof(Struct_14036fbe0_self) == 0xCC, "Struct_14036fbe0_self layout");
 }
 
-// Opaque_14036fbe0_actor: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14036fbe0_actor;
-
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" char* Actor_QMovementControllerNPC(Actor* a);  // 1406a51b0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
@@ -82,7 +79,7 @@ struct FaceTargetData {
 extern "C" bool sub_14036fbe0(SCRIPT_PARAMETER* params /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* containerRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
     float* target = nullptr;  // src: GUESS (medium) (filled by the parser with a position block)
     // Only actors (form type byte 0x3e at +0x1a) can face a target
-    Opaque_14036fbe0_actor* actor = (Opaque_14036fbe0_actor*)(((char)self->formType == 0x3e) ? ((char*)self) : nullptr);  // src: GUESS (medium)
+    TESObjectREFR* actor = (TESObjectREFR*)(((char)self->formType == 0x3e) ? ((char*)self) : nullptr);  // src: GUESS (medium)
     if (actor) {
         if (Script_ParseParameters(params, (char*)data, off, self, containerRef, script, ctx, &target)) {
             SmartPtr ctrl((RefObj**)Actor_QMovementControllerNPC((Actor*)self));  // src: GUESS (medium) (movement controller, refcounted)

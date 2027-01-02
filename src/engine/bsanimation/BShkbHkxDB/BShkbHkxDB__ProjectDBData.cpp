@@ -1,6 +1,8 @@
 // BShkbHkxDB__ProjectDBData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BShkbHkxDB__ProjectDBData.h
 #include "types/hkbProjectData.h"
+#include "types/hkbSymbolIdMap.h"
+#include "types/hkbCharacterSetup.h"
 #include "types/hkbAnimationBindingSet.h"
 #include "types/BShkbHkxDB__ProjectDBData.h"
 #include <intrin.h>
@@ -31,14 +33,6 @@ struct Struct_140bc49c0_M58_d {
 static_assert(sizeof(Struct_140bc49c0_M58_d) == 0x18, "Struct_140bc49c0_M58_d layout");
 }
 
-// Opaque_140bc4b50_refAt158: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bc4b50_refAt158;
-
-// Opaque_140bc4b50_refAt170: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bc4b50_refAt170;
-
-// Opaque_140bc4b50_refAt178: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bc4b50_refAt178;
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
@@ -147,7 +141,6 @@ BShkbHkxDB__ProjectDBData* BShkbHkxDB__ProjectDBData::ProjectDBData() {
 }
 
 // sub_140bc4b50  name: BShkbHkxDB::ProjectDBData::~ProjectDBData  // src: EXE (RTTI BShkbHkxDB::ProjectDBData; destructor stores vtbl_141a06028)
-// BShkbHkxDB::ProjectDBData::~ProjectDBData (member teardown, then DBData base dtor tail-call)
 __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     SKD_FN(140bc4b50);
     BShkbHkxDB__ProjectDBData* self /* src: GUESS (high) */ = this;
@@ -156,15 +149,15 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     hkbProjectData* refAt160 = self->phkbProjectData;  // src: GUESS (low)
     if (refAt160)
         hkReferencedObject_RemoveReference(refAt160);
-    Opaque_140bc4b50_refAt178* refAt178 = (Opaque_140bc4b50_refAt178*)self->constrainedCharacterSetup;  // src: GUESS (low)
+    hkbCharacterSetup* refAt178 = self->constrainedCharacterSetup;  // src: GUESS (low)
     if (refAt178)
         hkReferencedObject_RemoveReference((hkReferencedObject*)refAt178);
     self->constrainedCharacterSetup = 0;
-    Opaque_140bc4b50_refAt170* refAt170 = (Opaque_140bc4b50_refAt170*)self->unconstrainedCharacterSetup;  // src: GUESS (low)
+    hkbCharacterSetup* refAt170 = self->unconstrainedCharacterSetup;  // src: GUESS (low)
     if (refAt170)
         hkReferencedObject_RemoveReference((hkReferencedObject*)refAt170);
     self->unconstrainedCharacterSetup = 0;
-    Opaque_140bc4b50_refAt158* refAt158 = (Opaque_140bc4b50_refAt158*)self->characterPropertyIdMap;  // src: GUESS (low)
+    hkbSymbolIdMap* refAt158 = self->characterPropertyIdMap;  // src: GUESS (low)
     if (refAt158)
         hkReferencedObject_RemoveReference((hkReferencedObject*)refAt158);
     self->characterPropertyIdMap = 0;
@@ -183,7 +176,7 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     BShkbHkxDB_ProjectDBData_ReleaseEntryArray(&self->unk108);
     BSTArray_BSFixedString_dtor(&self->possibleStates);
     BSTArray_Destroy_83810(&self->eventNames);
-    BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->unkA8);
+    BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->eventIdMap);
     BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->variableIndexMap);
     ProjectDBData_FreeHeapBuffer(&self->annotatedSlotFlags);
     ReleaseRefCountedArray_c5e90(&self->animationSlots);

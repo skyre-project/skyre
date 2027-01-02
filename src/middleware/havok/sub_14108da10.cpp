@@ -2,15 +2,7 @@
 // sub_14108da10: notifies listeners and appends entity to array if not already present
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14108da10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14108da10_a2 {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14108da10_a2) == 0x30, "Struct_14108da10_a2 layout");
-}
+#include "types/hkpCollidable.h"
 
 namespace {
 // Struct_14108da10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -49,7 +41,7 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" void** DAT_1420bce08;
 extern "C" bool (*DAT_143337a00)(void*, void*, int);
 
-extern "C" void sub_14108da10(Struct_14108da10_a1* eventOwner /* src: GUESS (low) */, Struct_14108da10_a2* a2) {
+extern "C" void sub_14108da10(Struct_14108da10_a1* eventOwner /* src: GUESS (low) */, hkpCollidable* a2) {
     ArrData* arr1 = (ArrData*)&eventOwner->entities;
     int idx = 0;
     int64_t count = arr1->size;
@@ -69,7 +61,7 @@ extern "C" void sub_14108da10(Struct_14108da10_a1* eventOwner /* src: GUESS (low
         }
     }
     bool found = ((uint32_t)idx >> 31) ^ 1;
-    if (eventOwner->isFiltering != 0 && ((a2->collisionFilterInfo & 0x7F) == 0x1E))
+    if (eventOwner->isFiltering != 0 && ((a2->broadPhaseHandle.collisionFilterInfo & 0x7F) == 0x1E))
         return;
 
     int64_t lIdx = eventOwner->listenerCount - 1;

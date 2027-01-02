@@ -63,14 +63,6 @@ struct Opaque_140f5eab0_elem;
 // Opaque_140f5ed30_interpElem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f5ed30_interpElem;
 
-namespace {
-// Struct_140f5ed30_linkNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f5ed30_linkNode {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_140f5ed30_linkNode) == 0xF8, "Struct_140f5ed30_linkNode layout");
-}
 extern "C" void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* self, BSMultiTargetTreadTransfController* clone, void* attachData) throw(...);  // 140f5f7e0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a52f98[];
@@ -115,7 +107,7 @@ struct UpdateData {
 struct TargetEntry {
     uint16_t index;
     uint16_t pad[3];
-    Struct_140f5ed30_linkNode* node;
+    NiAVObject* node;
     float* pose;
 };
 }
@@ -216,7 +208,6 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateCl
 }
 
 // sub_140f5e9f0  name: BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController  // src: FO4_PDB (BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController, exact hash of the masked bytes, unique on both sides)
-// sub_140f5e9f0: BSMultiTargetTreadTransfController ctor (base ctor call, vptr set, zero fields +0x48..+0x60)
 BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::Construct_140f5e9f0() {
     SKD_FN(140f5e9f0);
     this->Construct();
@@ -295,7 +286,7 @@ void BSMultiTargetTreadTransfController::Update(void* time__p /* src: GUESS (med
                     TargetEntry** linkEntries = (TargetEntry**)this->linksA;  // src: GUESS (medium)
                     TargetEntry* link = linkEntries[linkIndex];  // src: GUESS (medium)
                     if (interpIndex == link->index) {
-                        Struct_140f5ed30_linkNode* linkNode = link->node;  // src: GUESS (medium)
+                        NiAVObject* linkNode = link->node;  // src: GUESS (medium)
                         if (linkNode && ((linkNode->flags >> 1) & 1) != 0) {
                             float* pose = link->pose;
                             __m128 quatA = _mm_loadu_ps(&((Struct_140f5ed30_pose*)pose)->rotationA);  // src: GUESS (low)

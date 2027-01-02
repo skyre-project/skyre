@@ -1,25 +1,8 @@
 // name: GHashSetBase<GHashNode<GASString, GASObject::Watchpoint, GASStringHashFunctor>, GHashNode<GASString, GASObject::Watchpoint, GASStringHashFunctor>::NodeHashF, GHashNode<GASString, GASObject::Watchpoint, GASStringHashFunctor>::NodeAltHashF, GAllocatorLH<GASString, 323>, GHashsetNodeEntry_GC<GHashNode<GASString, GASObject::Watchpoint, GASStringHashFunctor>, GHashNode<GASString, GASObject::Watchpoint, GASStringHashFunctor>::NodeHashF> >::~GHashSetBase  // src: SCALEFORM_SDK (called from a matched function 0.720; declared GHashSetBase<GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>,GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>::NodeHashF,GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>::NodeAltHashF,GAllocatorLH<GASString,323>,GHashsetNodeEntry_GC<GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>,GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>::NodeHashF> >::~GHashSetBase<GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>,GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>::NodeHashF,GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>::NodeAltHashF,GAllocatorLH<GASString,323>,GHashsetNodeEntry_GC<GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>,GHashNode<GASString,GASObject::Watchpoint,GASStringHashFunctor>::NodeHashF> >(void))
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d115b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d115b0_obj {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d115b0_obj) == 0x18, "Struct_140d115b0_obj layout");
-}
-
-namespace {
-// Struct_140d115b0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d115b0_result {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d115b0_result) == 0x10, "Struct_140d115b0_result layout");
-}
 
 namespace {
 // Struct_140d115b0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,15 +20,15 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Walks a 0x48-stride record array at *tableRef, releases live entries, calls vtbl+0x60 on the global, clears *tableRef.
 extern "C" long long sub_140d115b0(long long* tableRef /* src: GUESS (high) */) {
-    Struct_140d115b0_result* result = (Struct_140d115b0_result*)(*tableRef);
+    GHashSetBase__TableType* result = (GHashSetBase__TableType*)(*tableRef);
     if (*tableRef) {
         long long i = 0;
-        long long n = result->sizeMask + 1;
+        long long n = (long long)result->SizeMask + 1;
         do {
             Struct_140d115b0_rec* rec = (Struct_140d115b0_rec*)(i + *tableRef);
             if (rec->nextIndex != -2) {
-                Struct_140d115b0_obj* obj = (Struct_140d115b0_obj*)rec->name;
-                if (--obj->refCount == 0)
+                GASStringNode* obj = (GASStringNode*)rec->name;
+                if (--obj->RefCount == 0)
                     GASStringNode_ReleaseNode((Obj*)obj);
                 GASValue_DropRefs_IfNeeded((void*)((long long)rec + 0x38));
                 rec->nextIndex = -2;
@@ -53,7 +36,7 @@ extern "C" long long sub_140d115b0(long long* tableRef /* src: GUESS (high) */) 
             i += 0x48;
             --n;
         } while (n);
-        result = (Struct_140d115b0_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef));
+        result = (GHashSetBase__TableType*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef));
         *tableRef = 0;
     }
     return (long long)result;

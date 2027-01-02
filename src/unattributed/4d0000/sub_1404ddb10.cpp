@@ -2,6 +2,7 @@
 // sub_1404ddb10: lock; for each live entry of a1 (not flag 0x20), insert result of sub_1411deea0 into *a2 array via sub_140ce0a20; release temp ref; unlock.
 #include "polymorphic_object.h"
 #include "types/TESForm.h"
+#include "types/BSNavmesh.h"
 #include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
@@ -16,16 +17,6 @@ struct Struct_1404ddb10_entry {
     int refCount;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddb10_entry) == 0x34, "Struct_1404ddb10_entry layout");
-}
-
-namespace {
-// Struct_1404ddb10_entryData: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
-struct Struct_1404ddb10_entryData {
-    void* unk00;                        // 00
-    int _refCount;                          // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404ddb10_entryData) == 0x10, "Struct_1404ddb10_entryData layout");
 }
 
 namespace {
@@ -80,7 +71,7 @@ extern "C" void sub_1404ddb10(clib::BSTArray<void>* container /* src: GUESS (med
         for (; cur != end; ++cur) {
             Struct_1404ddb10_entry* entry = (Struct_1404ddb10_entry*)*cur;  // src: GUESS (medium)
             if ((((TESForm*)entry)->formFlags & 0x20) == 0) {  // skip flag 0x20
-                Struct_1404ddb10_entryData* entryData = (Struct_1404ddb10_entryData*)(entry ? (char*)&entry->refObjectBase : 0);  // src: GUESS (medium)
+                BSNavmesh* entryData = (BSNavmesh*)(entry ? (char*)&entry->refObjectBase : 0);  // src: GUESS (medium)
                 if (entry)
                     _InterlockedIncrement((volatile long*)&entry->refCount);
                 unsigned long long value = BSNavmesh_QNavmeshInfo((char*)entryData);  // src: GUESS (medium)

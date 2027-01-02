@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/BSNavmeshInfoMap.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -17,9 +18,6 @@ struct Struct_14120a0b0_keyBuf_el {
 }
 struct BSNavmeshInfoMap;
 
-namespace {
-struct Struct_14120a0b0_node;
-}
 
 // Opaque_1411eff00_userData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411eff00_userData;
@@ -27,15 +25,6 @@ struct Opaque_1411eff00_userData;
 // Opaque_14120a0b0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14120a0b0_owner;
 
-namespace {
-// Struct_14120a0b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14120a0b0_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xC];
-    Struct_14120a0b0_node* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14120a0b0_node) == 0x18, "Struct_14120a0b0_node layout");
-}
 
 struct ScrapArray;
 
@@ -48,7 +37,6 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" long long BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(BSNavmeshInfoMap* obj, void* a, void* b, float c, void* out);  // 1411eff00
 extern "C" unsigned int BSTArrayBase_FindOrAppendU64(void* obj, void* elem);  // 1411f0000
 
@@ -72,7 +60,6 @@ extern "C" void sub_14120a0b0(Opaque_14120a0b0_owner* owner /* src: GUESS (low) 
         // 09f0; sub_1411eff00 gets &keyBuf and reads it there); it was a separate local, and 0970 was run on the header
         ResultArr& r = *reinterpret_cast<ResultArr*>(slf_v16 + 0x8 + 0x18);
         void* keyPair[2];  // src: GUESS (medium)
-        unsigned hashed;  // src: GUESS (medium)
         keyBuf[0] = 0;
         keyBuf[1] = 0;
         keyCount = 0;
@@ -88,19 +75,9 @@ extern "C" void sub_14120a0b0(Opaque_14120a0b0_owner* owner /* src: GUESS (low) 
         // for each collected key, hash it and walk its bucket chain looking for an exact key match
         for (size_t idx = 0; (unsigned)idx < r.v18[0]; idx = (unsigned)(idx + 1)) {  // src: GUESS (medium)
             unsigned key = **(unsigned**)&((Struct_14120a0b0_keyBuf_el*)keyBuf[1])[idx].navmeshInfo;  // src: GUESS (medium)
-            BSCRC32_CRC_4Bytes(&hashed, key);
-            char* bucket = (char*)table->entries;  // src: GUESS (medium)
-            if (bucket) {
-                Struct_14120a0b0_node* node = ARRAY_ELEMENT(Struct_14120a0b0_node, bucket, (hashed & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
-                bool atEnd = node->next == nullptr;  // src: GUESS (medium)
-                for (; !atEnd; atEnd = (char*)node == (char*)table->sentinel) {
-                    if (node->key == key) {
-                        // match: hand the matching element to the handler
-                        BSTArrayBase_FindOrAppendU64(owner, (char*)ARRAY_ELEMENT(Struct_14120a0b0_keyBuf_el, keyBuf[1], idx));
-                        break;
-                    }
-                    node = node->next;
-                }
+            uint64_t value;
+            if (hash_map::TableOf<uint32_t, uint64_t>(*table).Find(key, value)) {
+                BSTArrayBase_FindOrAppendU64(owner, (char*)ARRAY_ELEMENT(Struct_14120a0b0_keyBuf_el, keyBuf[1], idx));
             }
         }
         if (keyBuf[1]) {

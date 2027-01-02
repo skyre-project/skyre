@@ -1,6 +1,7 @@
 // TESRegionObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRegionObject.h
 #include "types/TESRegionDataManager.h"
+#include "types/_nested.h"
 #include "types/TESRegion.h"
 #include "types/MemoryManager.h"
 #include "types/TESRegionObjectList.h"
@@ -36,16 +37,6 @@ static_assert(sizeof(Struct_140257730_record) == 0x18, "Struct_140257730_record 
 }
 
 namespace {
-// Struct_140257730_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140257730_parent {
-    unsigned char _pad_0[0x15];
-    unsigned char minSlopeDegrees;                // 15  src: GUESS (medium)
-    unsigned char maxSlopeDegrees;                // 16  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140257730_parent) == 0x17, "Struct_140257730_parent layout");
-}
-
-namespace {
 // Struct_140257960_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140257960_src {
     unsigned char _pad_0[0x8];
@@ -73,14 +64,6 @@ static_assert(sizeof(Struct_140257960_src) == 0x34, "Struct_140257960_src layout
 // Opaque_140257960_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140257960_mem;
 
-namespace {
-// Struct_140257590_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140257590_link {
-    void* childObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140257590_link) == 0x10, "Struct_140257590_link layout");
-}
 extern "C" char DAT_14180a2e0[];
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba80[];
@@ -132,33 +115,6 @@ static_assert(sizeof(Struct_1402573b0_rec) == 0x38, "Struct_1402573b0_rec layout
 // TESForm in sub_1402573b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // TESRegionObjectList in sub_1402573b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_1402573b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402573b0_node {
-    unsigned char _pad_0[0x8];
-    void* info;                        // 08  src: GUESS (low)
-    unsigned int data;                 // 10  src: GUESS (low) (field of TESRegionObject)
-    char unk14;                         // 14
-    char unk15;                         // 15
-    char unk16;                         // 16
-    char unk17;                         // 17
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned short unk30;               // 30
-    unsigned short unk32;               // 32
-    unsigned short unk34;               // 34
-    unsigned char _pad_36[0x2];
-    unsigned int unk38;  // 38
-    unsigned char _pad_3C[0x4];
-    TESRegionObjectList* children;  // 40  src: GUESS (low) (field of TESRegionObject)
-};
-static_assert(sizeof(Struct_1402573b0_node) == 0x48, "Struct_1402573b0_node layout");
-}
-namespace {
 // Struct_1402573b0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402573b0_table {
     void* records;                        // 00  src: GUESS (medium)
@@ -169,39 +125,7 @@ struct Struct_1402573b0_table {
 };
 static_assert(sizeof(Struct_1402573b0_table) == 0x18, "Struct_1402573b0_table layout");
 }
-namespace {
-// Struct_1402573b0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402573b0_child {
-    void* regionObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402573b0_child) == 0x10, "Struct_1402573b0_child layout");
-}
-extern "C" void TESRegionObject_AddToSaveArray(Struct_1402573b0_node* node, Struct_1402573b0_table* apData, unsigned short aiParentIndex);
-namespace {
-// Struct_140257ca0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140257ca0_node {
-    void* childObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140257ca0_node) == 0x10, "Struct_140257ca0_node layout");
-}
-namespace {
-// Struct_140257d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140257d50_node {
-    void* childObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140257d50_node) == 0x10, "Struct_140257d50_node layout");
-}
-namespace {
-// Struct_140258110_ch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140258110_ch {
-    unsigned char _pad_0[0x8];
-    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionObjectList)
-};
-static_assert(sizeof(Struct_140258110_ch) == 0x10, "Struct_140258110_ch layout");
-}
+extern "C" void TESRegionObject_AddToSaveArray(TESRegionObject* node, Struct_1402573b0_table* apData, unsigned short aiParentIndex);
 extern "C" TESRegionObject* TESRegionObject_ctor_57590(char* self, char* parent, char* form, short a4);
 extern "C" TESRegionObjectList* TESRegionObjectList_Copy(char* self, char* apCopyInto);
 namespace {
@@ -365,7 +289,7 @@ TESRegionObject* TESRegionObject::Construct_140257590(TESRegionObject* parent /*
     }
     this->children = node;
     this->parent = parent;
-    Struct_140257590_link* link = (Struct_140257590_link*)&node->item;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* link = (clib::BSSimpleList<void *>*)&node->item;  // src: GUESS (medium)
     if (!node)
         link = 0;
     if (parent) {
@@ -376,10 +300,10 @@ TESRegionObject* TESRegionObject::Construct_140257590(TESRegionObject* parent /*
         if (this->data.maxSlopeDegrees > parentFlagB)
             this->data.maxSlopeDegrees = parentFlagB;
     }
-    for (; link; link = (Struct_140257590_link*)link->next) {
-        if (!link->childObject)
+    for (; link; link = link->next) {
+        if (!link->item)
             break;
-        TESRegionObject_ConstrainData(link->childObject);
+        TESRegionObject_ConstrainData(link->item);
     }
     return this;  // src: GUESS (low)
 }
@@ -458,19 +382,19 @@ L16:
     }
     this->children = list;
     this->parent = (TESRegionObject*)parent;
-    Struct_140257590_link* cur = (Struct_140257590_link*)(list ? (char*)&list->item : 0);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* cur = (clib::BSSimpleList<void *>*)(list ? (char*)&list->item : 0);  // src: GUESS (medium)
     if (parent) {
-        unsigned char parentMax = ((Struct_140257730_parent*)parent)->minSlopeDegrees;  // src: GUESS (low)
+        unsigned char parentMax = ((TESRegionObject*)parent)->data.minSlopeDegrees;  // src: GUESS (low)
         if (this->data.minSlopeDegrees < parentMax)
             this->data.minSlopeDegrees = parentMax;
-        unsigned char parentMin = ((Struct_140257730_parent*)parent)->maxSlopeDegrees;  // src: GUESS (low)
+        unsigned char parentMin = ((TESRegionObject*)parent)->data.maxSlopeDegrees;  // src: GUESS (low)
         if (this->data.maxSlopeDegrees > parentMin)
             this->data.maxSlopeDegrees = parentMin;
     }
-    for (; cur; cur = (Struct_140257590_link*)cur->next) {
-        if (!cur->childObject)
+    for (; cur; cur = cur->next) {
+        if (!cur->item)
             break;
-        TESRegionObject_ConstrainData(cur->childObject);
+        TESRegionObject_ConstrainData(cur->item);
     }
     return this;  // src: GUESS (low)
 }
@@ -485,7 +409,7 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
     TESRegion* fileObj;  // src: GUESS (low)
     TESFile* ctxObj;  // src: GUESS (low)
     Opaque_140257960_mem* mem;  // src: GUESS (medium)
-    Struct_140257590_link* walk;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* walk;  // src: GUESS (medium)
 
     // Vtable write; first field of the object.
     (*(const TESRegionObject_vtbl**)this) = (const TESRegionObject_vtbl*)TESRegionObject_vftable;
@@ -527,23 +451,23 @@ TESRegionObject* TESRegionObject::Construct_140257960(char* parentRegion /* src:
     }
     this->children = childList;
     this->parent = (TESRegionObject*)parentRegion;
-    walk = (Struct_140257590_link*)(childList ? (char*)&childList->item : 0);
+    walk = (clib::BSSimpleList<void *>*)(childList ? (char*)&childList->item : 0);
 
     // Inherit the parent's flag bounds when a parent region is given.
     if (parentRegion) {
-        unsigned char flagA = ((Struct_140257730_parent*)parentRegion)->minSlopeDegrees;  // src: GUESS (medium)
+        unsigned char flagA = ((TESRegionObject*)parentRegion)->data.minSlopeDegrees;  // src: GUESS (medium)
         if (this->data.minSlopeDegrees < flagA)
             this->data.minSlopeDegrees = flagA;
-        unsigned char flagB = ((Struct_140257730_parent*)parentRegion)->maxSlopeDegrees;  // src: GUESS (medium)
+        unsigned char flagB = ((TESRegionObject*)parentRegion)->data.maxSlopeDegrees;  // src: GUESS (medium)
         if (this->data.maxSlopeDegrees > flagB)
             this->data.maxSlopeDegrees = flagB;
     }
 
     // Walk the child list until a null entry.
-    for (; walk; walk = (Struct_140257590_link*)walk->next) {
-        if (!walk->childObject)
+    for (; walk; walk = walk->next) {
+        if (!walk->item)
             break;
-        TESRegionObject_ConstrainData(walk->childObject);
+        TESRegionObject_ConstrainData(walk->item);
     }
     return this;  // src: GUESS (low)
 }
@@ -577,7 +501,7 @@ TESRegionObject* TESRegionObject::Construct_140257b20(TESRegionObject* src /* sr
 }
 
 // sub_140258690  name: TESRegionObject::`scalar deleting destructor'  // src: FO4_PDB (TESRegionObject::`scalar deleting destructor', vtable sim 0.82)
-// TESRegionObject deleting-dtor body: reset vtables, release member at +0x40, optional sized delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESRegionObject* TESRegionObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140258690);
     ((void**)this)[0] = TESRegionObject_vftable;
@@ -595,7 +519,7 @@ TESRegionObject* TESRegionObject::DeletingDtor(unsigned int flags /* src: GUESS 
 // full via pool alloc + memcpy + free), then recurse over node's child list at +0x40 with the new index.
 void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentIndex /* name src: FO4_PDB */) {
     SKD_FN(1402573b0);
-    Struct_1402573b0_node* node /* src: GUESS (medium) (source record, child list at +0x40) */ = (Struct_1402573b0_node*)this;
+    TESRegionObject* node /* src: GUESS (medium) (source record, child list at +0x40) */ = this;
     Struct_1402573b0_table* apData /* name src: FO4_PDB */ = (Struct_1402573b0_table*)apData__p;
     if (apData == nullptr) {
         return;
@@ -617,34 +541,34 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     int recordIndex = apData->recordIndex;  // src: GUESS (medium) (index of the new record)
     long long byteOffset = (long long)recordIndex * 0x34;  // src: GUESS (medium) (byte offset of the new record)
     Struct_1402573b0_rec* rec = (Struct_1402573b0_rec*)((char*)apData->records + byteOffset);  // src: GUESS (medium) (new record)
-    TESForm* sourceInfo = (TESForm*)node->info;  // src: GUESS (low) (source info block)
+    TESForm* sourceInfo = (TESForm*)node->form;  // src: GUESS (low) (source info block)
     rec->aiParentIndex = aiParentIndex;
     rec->formID = sourceInfo->formID;
-    rec->unk08 = node->data;
-    rec->unk0C = node->unk14;
-    rec->unk0D = node->unk15;
-    rec->unk0E = node->unk16;
-    rec->unk0F = node->unk17;
-    rec->unk10 = node->unk18;
-    rec->unk12 = node->unk1A;
-    rec->unk14 = node->unk1C;
-    rec->unk18 = node->unk20;
-    rec->unk1C = node->unk24;
-    rec->unk20 = node->unk28;
-    rec->unk24 = node->unk2C;
-    rec->unk30 = node->unk38;
-    rec->unk28 = node->unk30;
-    rec->unk2A = node->unk32;
-    rec->unk2C = node->unk34;
+    rec->unk08 = (*(unsigned int*)&node->data.density);
+    rec->unk0C = node->data.cluster;
+    rec->unk0D = node->data.minSlopeDegrees;
+    rec->unk0E = node->data.maxSlopeDegrees;
+    rec->unk0F = node->data.objectFlags;
+    rec->unk10 = node->data.parentRadius;
+    rec->unk12 = node->data.generateNearRadius;
+    rec->unk14 = (*(unsigned int*)&node->data.minimumZ);
+    rec->unk18 = (*(unsigned int*)&node->data.maximumZ);
+    rec->unk1C = (*(unsigned int*)&node->data.sinkBase);
+    rec->unk20 = (*(unsigned int*)&node->data.sinkVariance);
+    rec->unk24 = (*(unsigned int*)&node->data.scaleVariance);
+    rec->unk30 = node->data.vertexColor;
+    rec->unk28 = node->data.xAngleVariance;
+    rec->unk2A = node->data.yAngleVariance;
+    rec->unk2C = node->data.zAngleVariance;
     apData->recordIndex = apData->recordIndex + 1;
     // Recurse over the child list (singly linked, first link at +8 of the head node).
-    Struct_1402573b0_child* child = (Struct_1402573b0_child*)&node->children->item;  // src: GUESS (medium) (current child link)
+    clib::BSSimpleList<void *>* child = (clib::BSSimpleList<void *>*)&node->children->item;  // src: GUESS (medium) (current child link)
     if (node->children == nullptr) {
         child = nullptr;
     }
-    for (; child != nullptr; child = (Struct_1402573b0_child*)child->next) {
-        if (child->regionObject != nullptr) {
-            TESRegionObject_AddToSaveArray((Struct_1402573b0_node*)child->regionObject, apData, recordIndex);
+    for (; child != nullptr; child = child->next) {
+        if (child->item != nullptr) {
+            TESRegionObject_AddToSaveArray((TESRegionObject*)child->item, apData, recordIndex);
         }
     }
 }
@@ -667,7 +591,7 @@ char TESRegionObject::SetMinSlopeDegrees(unsigned char acMinSlopeDegrees /* name
         return 0;
     TESRegionObjectList* children = this->children;
     this->data.minSlopeDegrees = acMinSlopeDegrees;
-    Struct_140257ca0_node* node = (Struct_140257ca0_node*)&children->item;  // src: GUESS (low)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&children->item;  // src: GUESS (low)
     if (!children)
         node = nullptr;
     if (parent) {
@@ -681,10 +605,10 @@ char TESRegionObject::SetMinSlopeDegrees(unsigned char acMinSlopeDegrees /* name
             this->data.maxSlopeDegrees = parentMax;
     }
     // walk the child list, notifying each linked node
-    for (; node; node = (Struct_140257ca0_node*)node->next) {
-        if (!node->childObject)
+    for (; node; node = node->next) {
+        if (!node->item)
             break;
-        TESRegionObject_ConstrainData(node->childObject);  // src: GUESS (low)
+        TESRegionObject_ConstrainData(node->item);  // src: GUESS (low)
     }
     return 1;
 }
@@ -707,7 +631,7 @@ char TESRegionObject::SetMaxSlopeDegrees(unsigned char acMaxSlopeDegrees /* name
         return 0;
     TESRegionObjectList* head = this->children;  // src: GUESS (medium)
     this->data.maxSlopeDegrees = acMaxSlopeDegrees;
-    Struct_140257d50_node* node = (Struct_140257d50_node*)(head ? (char**)&head->item : nullptr);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)(head ? (char**)&head->item : nullptr);  // src: GUESS (medium)
     if (parent) {
         // Inherit the parent's floor and cap.
         unsigned char parentMin = parent->data.minSlopeDegrees;  // src: GUESS (low)
@@ -719,10 +643,10 @@ char TESRegionObject::SetMaxSlopeDegrees(unsigned char acMaxSlopeDegrees /* name
             newLevel = parentCap;
         this->data.maxSlopeDegrees = newLevel;
     }
-    for (; node; node = (Struct_140257d50_node*)node->next) {
-        if (!node->childObject)
+    for (; node; node = node->next) {
+        if (!node->item)
             break;
-        TESRegionObject_ConstrainData(node->childObject);
+        TESRegionObject_ConstrainData(node->item);
     }
     return 1;
 }
@@ -868,7 +792,7 @@ void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* d
         TESRegionObjectList_Copy(((Node50*)this)->children, dst->children);
     }
 
-    Struct_140258110_ch* ch = (Struct_140258110_ch*)dst->children;
+    TESRegionObjectList* ch = (TESRegionObjectList*)dst->children;
     ListNode* cur = ch ? (ListNode*)&ch->item : nullptr;
     for (; cur; cur = cur->next) {
         Node50* child = (Node50*)cur->item;
@@ -888,12 +812,14 @@ float TESRegionObject::ConvertNormalToAngle(const float* normalVec /* src: GUESS
     float z = normalVec[2];
     float y = normalVec[1];
     float sum = (y * y + x * x) + z * z;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));
+    float len = sqrtf(sum);
     if (len > 0.000001f) {
-        return acosf_a98fa((z / len) / len);
+        z /= len;
+    } else {
+        z = 0.0f;
+        len = 0.0f;
     }
-    float zero = _mm_cvtss_f32(_mm_setzero_ps());
-    return acosf_a98fa(zero / zero);
+    return acosf_a98fa(z / len);  // divides by the length again, and zero by zero for a normal without one, as the game does
 }
 
 // sub_140258700  name: TESRegionObject::GetObjectA  // src: GUESS (confidence: medium) (by vtable slot: slot 0x2 of TESRegionObjectBase; 1 of 1 other sourced functions in this slot have the name)

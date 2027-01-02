@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b32610: resolve hkResourceHandle links over a 32-byte entry array; log class mismatch on mismatch.
 #include "types/hkError.h"
+#include "types/hkResourceHandle__Link.h"
 #include "types/hkResourceHandle.h"
 #include <string.h>
 #include <stdint.h>
@@ -14,15 +15,6 @@ struct Struct_140b32610_data {
     unsigned char _pad_0[0x8];
     unsigned long long name;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b32610_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b32610_v9 {
-    unsigned char _pad_0[0x10];
-    unsigned char memberAccessor[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b32610_v9) == 0x18, "Struct_140b32610_v9 layout");
 }
 
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
@@ -55,7 +47,7 @@ extern "C" long long sub_140b32610(hkResourceHandle* self, void*** map) {
     long long position;
     int n;
     char* data;
-    Struct_140b32610_v9* externalLink;
+    hkResourceHandle__Link* externalLink;
     unsigned long long* memberPtr;
     unsigned long long memberClass;
     unsigned long long actualName;
@@ -83,7 +75,7 @@ extern "C" long long sub_140b32610(hkResourceHandle* self, void*** map) {
             result = ((long long (*)(void***, unsigned long long, unsigned long long*))(**map))(map, ((Struct_140b32610_data*)((char*)data + position))->name, &expectedClass);
             curResult = result;
             if (result) {
-                externalLink = (Struct_140b32610_v9*)(data + position);
+                externalLink = (hkResourceHandle__Link*)(data + position);
                 memberPtr = (unsigned long long*)hkClassMemberAccessor_getClassMember((char*)&externalLink->memberAccessor);
                 memberClass = hkClassMember_getClass((char*)memberPtr);
                 if (*hkClass_isSuperClass((char*)memberClass, &isSubclass, (char*)expectedClass) || expectedClass == memberClass) {

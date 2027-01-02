@@ -2,6 +2,8 @@
 // Layout: types/BGSProcedureDialogueActivateExecState.h
 #include "mem_context.h"
 #include "types/BSPathingLocation.h"
+#include "types/BGSProcedureDialogueExecState.h"
+#include "types/BGSScene.h"
 #include "types/NiPoint3.h"
 #include "types/IBSTCreator.h"
 #include "ref_release.h"
@@ -48,16 +50,6 @@ struct Struct_ReqRef_p {
 }
 
 namespace {
-// Struct_140464410_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140464410_held {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140464410_held) == 0x10, "Struct_140464410_held layout");
-}
-
-namespace {
 // Struct_1404634d0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404634d0_mgr {
     unsigned char _pad_0[0xC];
@@ -70,15 +62,6 @@ struct Struct_1404634d0_mgr {
 static_assert(sizeof(Struct_1404634d0_mgr) == 0x1A8, "Struct_1404634d0_mgr layout");
 }
 
-namespace {
-// Struct_140462fe0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140462fe0_held {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140462fe0_held) == 0x30, "Struct_140462fe0_held layout");
-}
 struct PlayerCharacter;
 // Opaque_1406a58b0_loc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a58b0_loc;
@@ -195,36 +178,8 @@ struct Struct_140463800_c38 {
 };
 static_assert(sizeof(Struct_140463800_c38) == 0x1C, "Struct_140463800_c38 layout");
 }
-namespace {
-// Struct_140463800_dialogueExecState: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140463800_dialogueExecState {
-    unsigned char _pad_0[0xC];
-    unsigned int initiatingActorHandle;  // 0C  // src: FO4_PDB (confidence: medium) (BGSProcedureDialogueExecState::hInitiatingActor)
-    unsigned int targetActorHandle;                  // 10  src: GUESS (low) (field of BGSProcedureDialogueExecState)
-};
-static_assert(sizeof(Struct_140463800_dialogueExecState) == 0x14, "Struct_140463800_dialogueExecState layout");
-}
-namespace {
-// Struct_140463800_req: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140463800_req {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140463800_req) == 0x10, "Struct_140463800_req layout");
-}
 // Opaque_140463800_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140463800_mgr;
-namespace {
-// Struct_140463800_pkg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140463800_pkg {
-    unsigned char _pad_0[0xB2];
-    unsigned char isPaused;  // B2  src: GUESS (low)
-    unsigned char _pad_B3[0x2];
-    unsigned char isPlaying;  // B5  src: GUESS (low)
-    unsigned char _pad_B6[0x2];
-};
-static_assert(sizeof(Struct_140463800_pkg) == 0xB8, "Struct_140463800_pkg layout");
-}
 typedef uint64_t u64;
 struct TESObjectREFR;
 struct Actor;
@@ -345,7 +300,7 @@ int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     SKD_FN(140462fe0);
     char* resolved = 0;  // src: GUESS (medium)
     char ret = BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorToSpeakToHandle, &resolved);  // src: GUESS (medium)
-    Struct_140462fe0_held* held = (Struct_140462fe0_held*)resolved;  // src: GUESS (medium)
+    Actor* held = (Actor*)resolved;  // src: GUESS (medium)
     if (held) {
         TESPackage* pkg = (TESPackage*)Actor_GetCurrentPackage_a15c0((char*)held);  // src: GUESS (medium)
         if (pkg && ((pkg->packData.packFlags >> 5) & 1))
@@ -385,10 +340,10 @@ int BGSProcedureDialogueActivateExecState::RecycleChildren() {
     this->targetTriggerLocation = 0;
     this->dialogueExecState = 0;
     if (held) {
-        long refs = _InterlockedDecrement((volatile long*)&held->refCount);  // src: GUESS (medium)
+        long refs = _InterlockedDecrement((volatile long*)&held->_refCount);  // src: GUESS (medium)
         ret = refs;
         if ((refs & 0x3ff) == 0)
-            ((NiRefObject*)&held->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*held))->DeleteThis();
     }
     return ret;
 }
@@ -489,7 +444,7 @@ void BGSProcedureDialogueActivateExecState::SaveGame(BGSSaveGameBuffer* buf /* s
 
     StreamWrap wrap((char*)buf);  // src: GUESS (low) stream adapter over the save buffer
     {
-        SmartPtr sp(this->pathRequest);  // src: GUESS (low) ref-counted holder for unk18
+        SmartPtr sp((void *)this->pathRequest);  // src: GUESS (low) ref-counted holder for unk18
         (*(void (**)(void*, SmartPtr*))((uintptr_t)wrap.data[0] + 0x60))(wrap.data, &sp);
     }
 }
@@ -595,7 +550,7 @@ void BGSProcedureDialogueActivateExecState::LoadGame(BGSLoadGameBuffer* stream /
         if (newPtr != oldPtr) {
             if (newPtr)
                 _InterlockedIncrement(&newPtr->refCount);
-            this->pathRequest = newPtr;
+            this->pathRequest = (BSPathingRequest*)newPtr;
             if (oldPtr && _InterlockedExchangeAdd(&oldPtr->refCount, -1) == 1)
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
         }
@@ -608,9 +563,9 @@ BGSProcedureDialogueActivateExecState* BGSProcedureDialogueActivateExecState::De
     (*(void**)this) = BGSProcedureDialogueActivateExecState_vftable;
     this->RecycleChildren();
     BGSTopicSubtypeUnion_dtor((char*)&this->topicSelection[0]);
-    Struct_140464410_held* held = (Struct_140464410_held*)this->pathRequest;  // src: GUESS (low) (refcounted object at +0x18)
+    BSPathingRequest* held = this->pathRequest;  // src: GUESS (low) (refcounted object at +0x18)
     // drop one reference; the last owner runs the object's release slot
-    if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
+    if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if (deleteFlag & 1)
@@ -730,9 +685,9 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                         this->dialogueExecState = created;
                         if (created) {
                             unsigned tmpHandle;
-                            unsigned* hRes = ((Actor*)actor)->GetActorHandle(&tmpHandle);
-                            ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->initiatingActorHandle = *hRes;
-                            ((Struct_140463800_dialogueExecState*)this->dialogueExecState)->targetActorHandle = *targetHandle;
+                            unsigned* hRes = actor->GetActorHandle(&tmpHandle);
+                            ((BGSProcedureDialogueExecState*)this->dialogueExecState)->initiatingActorHandle = *hRes;
+                            ((BGSProcedureDialogueExecState*)this->dialogueExecState)->targetActorHandle = *targetHandle;
                             Struct_140463800_c38* dialogueView = (Struct_140463800_c38*)this->dialogueExecState;
                             _mm_storeu_ps(&dialogueView->topicData, _mm_loadu_ps((const float*)&this->topicSelection[0]));
                         }
@@ -752,7 +707,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                 ReqRef newRequest;
                 newRequest.p = (char*)req;
                 if (req) {
-                    _InterlockedIncrement((volatile long*)((Struct_140463800_req*)req)->refCount);
+                    _InterlockedIncrement((volatile long*)&((BSPathingRequest*)req)->_refCount);
                 }
                 Pathing* pathing = Pathing_pInstance;
                 char* waitSpot = (char*)this->waitLocation;
@@ -773,11 +728,11 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
         return;
     }
 
-    Struct_140463800_pkg* pkg = (Struct_140463800_pkg*)actor->GetCurrentScene();  // src: GUESS (medium) actor's current package
+    BGSScene* pkg = actor->GetCurrentScene();  // src: GUESS (medium) actor's current package
     if (pkg) {
         if (this->scenePlaying)
             return;
-        if (!pkg->isPlaying || !target->currentProcess) {
+        if (!pkg->isRandomScene || !target->currentProcess) {
             BGSProcessContext_SetNodeFailed((char*)ctx);
             return;
         }
@@ -808,12 +763,12 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
                 AutoMemContext tag(MC_NM_PATH);
                 void* mem = MemoryManager_Allocate_0b9f0(0x100);
                 PathingRequest* req = (PathingRequest*)(mem ? PathingRequest_ctor_e3260((void**)mem) : nullptr);
-                BSTSmartPointer_assign_sub(&this->pathRequest, req);
+                BSTSmartPointer_assign_sub((void **)&this->pathRequest, req);
                 {
                     TempPathObj targetPathLocation;
                     Pathing_MakePathingLocation_d71a0((Self*)Pathing_pInstance, (T*)targetPathLocation.buf, target);
-                    actor->BuildRequest(&this->pathRequest, (BSPathingLocation*)targetPathLocation.buf, dialogueDistance, nullptr);
-                    BSPathingRequest* activeRequest = (BSPathingRequest*)this->pathRequest;
+                    actor->BuildRequest((void **)&this->pathRequest, (BSPathingLocation*)targetPathLocation.buf, dialogueDistance, nullptr);
+                    BSPathingRequest* activeRequest = this->pathRequest;
                     activeRequest->goal.location.clientData = ((char)activeRequest->goal.location.clientData & 0xFE) | 2;
                     BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor((char*)this->pathRequest, target->formID);
                     Actor_SetPathfindingGoal_a56b0(actor, (char**)&this->pathRequest);
@@ -905,7 +860,7 @@ long long BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext* r
     }
     retVal = ((long long (*)(long long** a2))BGSProcessContext_SetNodeSucceeded)((long long**)refPtr);  // src: GUESS (low)
     if (obj) {
-        unsigned refCount = (unsigned)_InterlockedExchangeAdd(&obj->_refCount, -1) - 1;  // src: GUESS (medium)
+        unsigned refCount = _InterlockedExchangeAdd(&obj->_refCount, -1) - 1;  // src: GUESS (medium)
         retVal = refCount;
         if ((refCount & 0x3FF) == 0)
             return ((long long (*)(char*))(*(const BSHandleRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis)((char*)&static_cast<BSHandleRefObject&>(*obj));

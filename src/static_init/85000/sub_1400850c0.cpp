@@ -5,9 +5,9 @@
 // Build: -EHsc -Ot.
 #include "pkgdata_common.h"
 
-PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
-PKG_TC(1431ec710, 1418ca360, 14178b550)
-PKG_TC(1431ec670, 1418c9040, 14178b440)
+extern "C" char DAT_1418c9da8[];
+extern "C" char DAT_1418ca360[];
+extern "C" char DAT_1418c9040[];
 extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" const void* GetStaticLocalInstance();  // 140468030
 extern "C" const void* BGSPackageDataTypeCheck_GetInstance_912f0();  // 1404912f0
@@ -15,15 +15,15 @@ extern "C" PkgRec DAT_1420b2058[19];
 
 extern "C" void sub_1400850c0(void)
 {
-    const void* p_1431ec6d8 = &GetTC_1431ec6d8();
+    const void* p_1431ec6d8 = PackageDataTypeCheck<BGSPackageDataTypeCheck_IPackageDataAIWorldLocationHandle_BGSPackageDataLocation_vftable>();
     DAT_1420b2058[0].flag = 1;
     DAT_1420b2058[0].tc = p_1431ec6d8;
     DAT_1420b2058[0].name = "Weapon";
-    const void* p_1431ec710 = &GetTC_1431ec710();
+    const void* p_1431ec710 = PackageDataTypeCheck<DAT_1418ca360>();
     DAT_1420b2058[1].flag = 1;
     DAT_1420b2058[1].tc = p_1431ec710;
     DAT_1420b2058[1].name = "Target";
-    const void* p_1431ec670 = &GetTC_1431ec670();
+    const void* p_1431ec670 = PackageDataTypeCheck<DAT_1418c9040>();
     DAT_1420b2058[2].flag = 1;
     DAT_1420b2058[2].tc = p_1431ec670;
     DAT_1420b2058[2].name = "AlwaysHit";

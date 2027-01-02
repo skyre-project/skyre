@@ -2,6 +2,7 @@
 // Layout: types/bhkTriangleShape.h
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpSimpleMeshShape.h"
 #include "types/hkMemoryRouter.h"
 #include "types/MemoryManager.h"
 #include "types/bhkSerializable.h"
@@ -107,12 +108,6 @@ struct Struct_1410b23c0_record {
 static_assert(sizeof(Struct_1410b23c0_record) == 0x40, "Struct_1410b23c0_record layout");
 
 // The corners inside hkpTriangleShape, whose reflection data does not name them; src: SHAPE
-struct Struct_1410b23c0_triangle {
-    unsigned char _pad_0[0x30];
-    Float4 vertices[3];  // 30  // src: GUESS (confidence: high) (three vectors, scaled and cast as a triangle)
-    unsigned char _pad_60[0x20];
-};
-static_assert(sizeof(Struct_1410b23c0_triangle) == sizeof(hkpTriangleShape), "Struct_1410b23c0_triangle layout");
 }
 struct MemoryManager;
 // module TLS +0x768
@@ -136,7 +131,6 @@ void** bhkTriangleShape::Destruct(__int64 flags /* src: GUESS (medium) */) {
 }
 
 // sub_1410b1d20  name: bhkTriangleShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410b1d20: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1d20: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 bhkTriangleShape* bhkTriangleShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410b1d20);
@@ -166,7 +160,6 @@ __int64 bhkTriangleShape::GetScaledTransform(bhkShape* unusedArg /* src: GUESS (
 }
 
 // sub_1410b1f80  name: bhkTriangleShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410b1f80: cloned from sub_1410acfd0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1f80: TLS-tagged teardown of a1->+0x18 via the 0x14369a810 manager (sets tag 0x35 for the duration).
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkTriangleShape::KillCinfo(bool teardown /* src: GUESS (low) */) {
@@ -331,11 +324,11 @@ void bhkTriangleShape::CopyCinfo(void* record__p) {
     SKD_FN(1410b23c0);
     Struct_1410b23c0_record* record /* src: GUESS (high) */ = (Struct_1410b23c0_record*)record__p;
     bhkConvexShape_GetCinfo(this, record);
-    const Struct_1410b23c0_triangle* triangle = (const Struct_1410b23c0_triangle*)this->referencedObject;
+    const hkpSimpleMeshShape* triangle = (const hkpSimpleMeshShape*)this->referencedObject;
     if (!triangle)
         return;
     for (int i = 0; i < 3; ++i)
-        record->vertices[i] = triangle->vertices[i];
+        record->vertices[i] = ((Float4*)&triangle->vertices)[i];
 }
 
 // sub_1410b1c80  name: bhkTriangleShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, then calls the bhkTriangleShape constructor on success)

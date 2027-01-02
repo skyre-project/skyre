@@ -4,7 +4,7 @@
 extern "C" void sub_140134020(void*);
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" void* sub_140133fe0(Sizing__mpSizer* self, char freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_140133fe0(Sizing__mpSizer* self, int freeFlag /* src: GUESS (medium) */) {
     sub_140134020((void*)self);
     if ((freeFlag & 1) != 0)
         operator_delete_sized((void*)self, 0x78);

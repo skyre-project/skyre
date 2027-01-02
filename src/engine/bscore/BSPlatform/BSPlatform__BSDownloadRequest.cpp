@@ -96,7 +96,7 @@ static_assert(sizeof(Tail_1412b38c0) == 0xC8, "Tail_1412b38c0 layout");
 }
 
 // sub_1412b38c0  name: BSPlatform::BSDownloadRequest::~BSDownloadRequest  // src: EXE (RTTI BSPlatform::BSDownloadRequest; scalar deleting destructor slot 0 of vtbl_141ad9298)
-// BSPlatform::BSDownloadRequest scalar deleting dtor (sub_1412b38c0)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/FreeFunction_12b38c0.cpp)
 BSPlatform__BSDownloadRequest* BSPlatform__BSDownloadRequest::Destruct_1412b38c0(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1412b38c0);

@@ -5,6 +5,8 @@
 // a default hkpWorldLinearCaster on the stack and runs sub_140c05110. The phantom pointer (+0xd0, +0x10
 // when set) and the broadphase (+200, its +0x90) are passed through.
 #include "types/hkpLinearCastInput.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpCollidable.h"
 #include "types/hkpCdPointCollector.h"
 #include "types/hkpWorld.h"
@@ -31,26 +33,6 @@ struct Struct_140b59d80_caster_obj {
 static_assert(sizeof(Struct_140b59d80_caster_obj) == 0xB4, "Struct_140b59d80_caster_obj layout");
 }
 
-namespace {
-// Struct_140b59d80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b59d80_p {
-    unsigned char _pad_0[0x8];
-    int timeStamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b59d80_p) == 0xC, "Struct_140b59d80_p layout");
-}
-
-namespace {
-// Struct_140b59d80_pv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b59d80_pv {
-    unsigned char _pad_0[0x8];
-    void* timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b59d80_pv) == 0x20, "Struct_140b59d80_pv layout");
-}
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char str_1419f5568[];  // "TtworldLinCast"
@@ -61,12 +43,12 @@ extern "C" void hkpWorldLinearCaster_linearCast(void*, void*, void*, void*, long
 
 extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* collidable /* src: LE_MAP */, hkpLinearCastInput* castInput /* src: LE_MAP */, hkpCdPointCollector* collector /* src: GUESS (high) */,
                               hkpCdPointCollector* startCollector /* src: LE_MAP */) {
-    Struct_140b59d80_pv* pv = (Struct_140b59d80_pv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b59d80_p* p = (Struct_140b59d80_p*)pv->timerCursor;
-    if ((unsigned long long*)p < (unsigned long long*)pv->timerEnd) {
+    hkMonitorStream* pv = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* p = (hkMonitorStream__TimerCommand*)pv->end;
+    if ((unsigned long long*)p < (unsigned long long*)pv->capacityMinusPadding) {
         *(unsigned long long*)p = (unsigned long long)str_TtworldLinCast;
         p->timeStamp = __rdtsc();
-        pv->timerCursor = (unsigned long long*)p + 2;
+        pv->end = (char *)((unsigned long long*)p + 2);
     }
 
     long long* caster = (long long*)self->kdTreeManager;
@@ -98,11 +80,11 @@ extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* collidable /* src: 
                                         bp->unk90, 0, collector, startCollector);
     }
 done:
-    pv = (Struct_140b59d80_pv*)TlsGetValue(hkMonitorStream_m_instance);
-    p = (Struct_140b59d80_p*)pv->timerCursor;
-    if ((unsigned long long*)p < (unsigned long long*)pv->timerEnd) {
+    pv = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    p = (hkMonitorStream__TimerCommand*)pv->end;
+    if ((unsigned long long*)p < (unsigned long long*)pv->capacityMinusPadding) {
         *(unsigned long long*)p = (unsigned long long)str_Et;
         p->timeStamp = __rdtsc();
-        pv->timerCursor = (unsigned long long*)p + 2;
+        pv->end = (char *)((unsigned long long*)p + 2);
     }
 }

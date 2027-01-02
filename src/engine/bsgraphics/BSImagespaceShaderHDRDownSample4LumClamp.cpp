@@ -36,7 +36,7 @@ BSImagespaceShaderHDRDownSample4LumClamp* BSImagespaceShaderHDRDownSample4LumCla
 }
 
 // sub_141508590  name: BSImagespaceShaderHDRDownSample4LumClamp::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderHDRDownSample4LumClamp::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141508590: calls sub_1415647f0(this); if (flags & 1) tears down with size 0x1a8; returns this.
+// sub_141508590: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderHDRDownSample4LumClamp* BSImagespaceShaderHDRDownSample4LumClamp::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508590);
     this->Destruct_1415647f0();

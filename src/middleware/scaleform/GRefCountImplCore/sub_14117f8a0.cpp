@@ -17,15 +17,6 @@ static_assert(sizeof(Struct_14117f8a0_bagPtr) == 0x18, "Struct_14117f8a0_bagPtr 
 }
 
 namespace {
-// Struct_14117f8a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14117f8a0_a1 {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_14117f8a0_a1) == 0x18, "Struct_14117f8a0_a1 layout");
-}
-
-namespace {
 // Struct_14117f8a0_stateBag_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117f8a0_stateBag_2 {
     unsigned char _pad_0[0x38];
@@ -132,7 +123,7 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     (*(void**)textManager) = vtbl_1418ef390;
     textManager->RefCount = 1;
     (*(void**)textManager) = vtbl_141a9ca20;
-    (((Struct_14117f8a0_a1*)textManager)->unk10) = vtbl_141a9ca28;
+    (textManager->__vftable_10) = vtbl_141a9ca28;
 
     void* heap = externalHeap;
     bool ownsHeap;

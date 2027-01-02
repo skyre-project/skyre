@@ -1,27 +1,18 @@
 // name: BSScript::ObjectTypeInfo::ForEachStateFunction<BSScript::ParentTypeCheck>  // src: GUESS (confidence: high) (calls the ParentTypeCheck functor for each function of the empty or named state and walks parents)
 #include "types/ScriptObjectTypeEntry.h"
+#include "types/BSScript__ParentTypeCheck.h"
 #include "types/BSScript__ObjectTypeInfo.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSScript__ObjectTypeInfo;
 struct ScriptObjectTypeEntry;
 
-namespace {
-// Struct_1414e2220_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e2220_ctx {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    char unk10;                         // 10
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_1414e2220_ctx) == 0x18, "Struct_1414e2220_ctx layout");
-}
 extern "C" long long BSScript_ParentTypeCheck_call(void* self, void* func);  // 1414e3750
 extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(BSScript__ObjectTypeInfo* a, const char* b);  // 1414966d0
-extern "C" unsigned int sub_1414e2220(BSScript__ObjectTypeInfo*, const char** name, Struct_1414e2220_ctx* a3, unsigned int a4);
+extern "C" unsigned int sub_1414e2220(BSScript__ObjectTypeInfo*, const char** name, BSScript__ParentTypeCheck* a3, unsigned int a4);
 extern "C" void* DAT_1433d3b50;
 
-extern "C" unsigned int sub_1414e2220(BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */, Struct_1414e2220_ctx* ctx /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */) {
+extern "C" unsigned int sub_1414e2220(BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */, BSScript__ParentTypeCheck* ctx /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */) {
     unsigned int result = 1;  // src: GUESS (medium) match state; 1 means keep visiting
     if ((self->linkedValid & 3) != 3)
         return result;

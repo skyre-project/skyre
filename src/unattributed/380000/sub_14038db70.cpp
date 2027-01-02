@@ -1,6 +1,7 @@
 // name: MagicCaster::HandleCastEvent  // src: GUESS (confidence: low) (phase-2 gate, form-type-4 check, calls ProcessQuickRelease, queues entries or appends to a BSTArray)
 // sub_14038db70: processes type-4 form/item with ref-counted queue entry or array append
 #include "types/ScriptEventSourceHolder.h"
+#include "types/BGSPerk.h"
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/MagicCaster.h"
 #include "types/NiRefObject.h"
@@ -26,15 +27,6 @@ struct Struct_14038db70_unk00 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14038db70_unk00) == 0x10, "Struct_14038db70_unk00 layout");
-}
-
-namespace {
-// Struct_14038db70_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038db70_info {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (low) (field of BGSPerk)
-};
-static_assert(sizeof(Struct_14038db70_info) == 0x18, "Struct_14038db70_info layout");
 }
 
 namespace {
@@ -155,7 +147,7 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
 
     if (item->flags & 1) {
         uint16_t id = ((BGSEntryPointFunctionData*)item)->GetID();  // src: GUESS (medium)
-        Struct_14038db70_info* info = (Struct_14038db70_info*)((BGSEntryPointFunctionData*)item)->GetParentPerk();  // src: GUESS (medium)
+        BGSPerk* info = ((BGSEntryPointFunctionData*)item)->GetParentPerk();  // src: GUESS (medium)
         if (id != 0xFFFF && info != nullptr) {
             RefPtr refA(ownerRef);  // src: GUESS (medium)
             RefPtr refB(objB);  // src: GUESS (medium)

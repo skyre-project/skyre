@@ -1,20 +1,11 @@
 // name: GASStyleSheetProto::ParseCSS  // src: SCALEFORM_SDK (matching code (stage gap, score 0.835))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e54e50: StyleSheet lookup helper; resolves a style-sheet value into the object at a1+8 and returns a status byte.
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140e54e50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GASFnCall at the same offsets
-struct Struct_140e54e50_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    long long ThisPtr;                    // 10
-    unsigned char _pad_18[0x18];
-    long long Env;                    // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140e54e50_a1) == 0x40, "Struct_140e54e50_a1 layout");
 }
 
 namespace {
@@ -52,13 +43,13 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium) */) {
+extern "C" char sub_140e54e50(GASFnCall* fnCall /* src: GUESS (medium) */) {
     char r;
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1F)) {
         GASFnCall_ThisPtrError((char*)fnCall, "StyleSheet", 0, 0);
         return r;
     }
-    long long unk10 = fnCall->ThisPtr;
+    long long unk10 = (long long)fnCall->ThisPtr;
     char* styleSheet = (char*)(unk10 - 0x20);
     if (!unk10)
         styleSheet = nullptr;
@@ -75,7 +66,7 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
     Struct_140e54e50_v13* cssNode;
     char* cssArg = GASFnCall_Arg((void**)fnCall, 0);
     GASValue_ctor_0b700(buffer, cssArg);
-    GASValue_ToStringImpl(buffer, (long long*)&cssNode, fnCall->Env, -1, 0);
+    GASValue_ToStringImpl(buffer, (long long*)&cssNode, (long long)fnCall->Env, -1, 0);
     char css = GFxTextStyleManager_ParseCSS(styleSheet + 0x68, (char*)cssNode->chars, cssNode->length);
     Struct_140e54e50_v4* resultValue = (Struct_140e54e50_v4*)fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);

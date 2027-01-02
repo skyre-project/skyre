@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/AStarSearch.h"
 
+struct PathingRequestClosePoint;
 struct NavMeshSearchClosePoint;
 
 struct NavMeshSearchClosePoint_vtbl {
@@ -32,7 +33,7 @@ struct NavMeshSearchClosePoint : public AStarSearch {
 
     uint8_t unk158;                           // 158  std::uint8_t
     unsigned char _pad_159[0x7];
-    void* currentRequest;                     // 160  // src: FO4_PDB +0x160 (old: unk160)
+    PathingRequestClosePoint* currentRequest;  // 160  // src: FO4_PDB +0x160 (old: unk160)  // type src: FO4_PDB
     unsigned char _pad_168[0x10];
     uint64_t startNodeLocation;               // 178  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshSearchClosePoint::StartNode.Location (sits just before the minimum distance, where Fallout 4 has the start node location)
     uint32_t unk180;                          // 180  std::uint32_t
@@ -68,11 +69,11 @@ static_assert(offsetof(NavMeshSearchClosePoint, nextNodeSlot) == 0x28, "NavMeshS
 static_assert(offsetof(NavMeshSearchClosePoint, oldestNodeSlot) == 0x30, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, allocatedNodeCount) == 0x38, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk40) == 0x40, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, nodeMapCapacity) == 0x4C, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, nodeMapFree) == 0x50, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, nodeMapGood) == 0x54, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, nodeMapSentinel) == 0x58, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, nodeMapEntries) == 0x68, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, nodeMap.capacity) == 0x4C, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, nodeMap.free) == 0x50, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, nodeMap.good) == 0x54, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, nodeMap.sentinel) == 0x58, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, nodeMap.entries) == 0x68, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, searchQueueMaxFitness) == 0x70, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, openNodeBuckets) == 0x78, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk110) == 0x110, "NavMeshSearchClosePoint layout");

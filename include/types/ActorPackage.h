@@ -32,19 +32,24 @@ struct ActorPackage {
     SKD_METHOD long long SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (medium) */); // sub_1406e0680
     SKD_METHOD unsigned int ApplyFlagOverrides(void* mask__p); // sub_1406e0db0
     SKD_METHOD char* Construct_1406e01a0();             // sub_1406e01a0
-    SKD_METHOD void ResetAndReleaseHeldObject();        // sub_1406e01d0
+    __declspec(noinline) void ResetAndReleaseHeldObject() noexcept;        // sub_1406e01d0
     SKD_METHOD void* GetProcedureExecState();           // sub_1406e0620
     SKD_METHOD void SetProcedureExecState();            // sub_1406e0640
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* package;                            // 08  // src: FO4_PDB (confidence: high) ActorPackage::pPackage (old: unk08)
+    TESPackage* package;                      // 08  // src: FO4_PDB (confidence: high) ActorPackage::pPackage (old: unk08)  // type src: FO4_PDB
     void* packageData;                        // 10  // src: GUESS (confidence: medium) (replaced by the set package data function, holds execution state)
     uint32_t unk18;                           // 18  std::uint32_t
     uint32_t currentProcedureIndex;           // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) ActorPackage::iCurrentProcedureIndex (old: unk1C)
     uint32_t packageStartTime;                // 20  std::uint32_t  // src: FO4_PDB (confidence: high) ActorPackage::fPackageStartTime (old: unk20)
     uint32_t modifiedPackageFlag;             // 24  std::uint32_t  // src: FO4_PDB (confidence: medium) ActorPackage::iModifiedPackageFlag (old: unk24)
+    uint16_t modifiedInterruptFlag;           // 28  src: FO4_PDB (confidence: medium) ActorPackage::iModifiedInterruptFlag
+    unsigned char _pad_2A[0x1];
+    uint8_t preferredSpeed;                   // 2B  src: FO4_PDB (confidence: medium) ActorPackage::ucPreferredSpeed
+    unsigned char _pad_2C[0x4];
 };
+static_assert(sizeof(ActorPackage) == 0x30, "ActorPackage layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(ActorPackage, package) == 0x08, "ActorPackage layout");
 static_assert(offsetof(ActorPackage, packageData) == 0x10, "ActorPackage layout");
 static_assert(offsetof(ActorPackage, unk18) == 0x18, "ActorPackage layout");

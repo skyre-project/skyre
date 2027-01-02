@@ -14,7 +14,7 @@ __int64 BSSystemMonitor__SocketThread::Stop() {
 }
 
 // sub_1415967b0  name: BSSystemMonitor::SocketThread::~SocketThread  // src: GUESS (confidence: high) (scalar deleting dtor)
-// sub_1415967b0: scalar deleting destructor (dtor body, then optional sized free of 0x58 bytes); returns this.
+// sub_1415967b0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSSystemMonitor__SocketThread* BSSystemMonitor__SocketThread::Destruct_1415967b0(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1415967b0);
     this->Destruct_140ce3fe0();

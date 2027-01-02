@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Generic_FindCover_Standard_None (it reaches members CombatPathT_Generic_FindCover_Standard_None has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
+#include "types/CombatPathingRequestInstances.h"
 #include "types/Actor.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
@@ -27,33 +28,6 @@ struct Struct_ObjRel_p {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_1408d5500_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d5500_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d5500_ref) == 0x10, "Struct_1408d5500_ref layout");
-}
-
-namespace {
-// Struct_1408d5500_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d5500_this {
-    unsigned char _pad_0[0x48];
-    unsigned char searchPolicy[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d5500_this) == 0x50, "Struct_1408d5500_this layout");
-}
-
-namespace {
-// Struct_1408d5880_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d5880_this {
-    unsigned char _pad_0[0x48];
-    float unk48;  // 48
-};
-static_assert(sizeof(Struct_1408d5880_this) == 0x4C, "Struct_1408d5880_this layout");
 }
 
 namespace {
@@ -147,20 +121,20 @@ extern "C" char DAT_141966748[];
 void CombatPathT_Generic_FindCover_Standard_None::SaveGame_1408d5500(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1408d5500);
     void* helper[4];  // src: GUESS (low) (scratch object passed to sub_1407ac290)
-    Struct_1408d5500_ref* ref;  // src: GUESS (medium) (refcounted pointer copied from this+0x38)
+    CombatPathingRequest* ref;  // src: GUESS (medium) (refcounted pointer copied from this+0x38)
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     PathingStreamSaveGame_ctor((char*)helper, (char*)buf);
     char* refObj = (char*)this->request;  // src: GUESS (medium) (refcounted object)
-    ref = (Struct_1408d5500_ref*)refObj;
+    ref = (CombatPathingRequest*)refObj;
     if (refObj)
         _InterlockedIncrement((volatile long*)(refObj + 8));
     (*(void (**)(void*, void*))((char*)helper[0] + 0x60))(helper, &ref);
     void** refPtr = (void**)ref;  // src: GUESS (medium) (same object viewed as a vtable holder)
-    if (ref && _InterlockedExchangeAdd((volatile long*)ref->refCount, -1) == 1)
+    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
         ((PolymorphicObject*)refPtr)->DeletingDtor(1);
     PathingStreamSaveGame_dtor(helper);
     CombatObject_Save(buf, (VObj*)*(void**)&this->unk40);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408d5500_this*)this)->searchPolicy, buf);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)this->searchPolicy, buf);
 }
 // sub_1408d55b0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408d55b0: refresh refcounted slots +0x38/+0x40 of self from two getters; conditional sub_1408d8fd0 on state 6.
@@ -180,7 +154,7 @@ __int64 CombatPathT_Generic_FindCover_Standard_None::LoadGame_1408d55b0(BGSLoadG
         if (newObj != oldObj) {
             if (newObj)
                 _InterlockedIncrement((volatile long*)(newObj + 8));
-            this->request = newObj;
+            this->request = (CombatPathingRequest*)newObj;
             if (oldObj && _InterlockedExchangeAdd((volatile long*)(oldObj + 8), -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
@@ -198,13 +172,12 @@ __int64 CombatPathT_Generic_FindCover_Standard_None::LoadGame_1408d55b0(BGSLoadG
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)((Struct_1408d5500_this*)this)->searchPolicy, loadBuf);  // src: GUESS (medium)
+    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)this->searchPolicy, loadBuf);  // src: GUESS (medium)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return result;
 }
 // sub_1408d5730  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
-// sub_1408d5730: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_FindCover_Standard_None::ValidateTargetHandle() {
     SKD_FN(1408d5730);
     ObjRel g;
@@ -273,7 +246,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CreatePathingRequest_1408d588
         if (item)
             _InterlockedIncrement((volatile long*)&item->_refCount);
         request->unk118 = item;
-        _mm_storeu_ps((float*)&request->unk120, _mm_loadu_ps(&((Struct_1408d5880_this*)this)->unk48));
+        _mm_storeu_ps((float*)&request->unk120, _mm_loadu_ps((const float*)this->searchPolicy));
     } else {
         request = 0;
     }
@@ -282,7 +255,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CreatePathingRequest_1408d588
         return this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return request;  // src: GUESS (low)
     // Last reference to the old request: release it through its vtable.
@@ -297,7 +270,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CopyCombatPathingRequest_1408
     CombatPathingRequestGeneric* alloc = (CombatPathingRequestGeneric*)MemoryManager::Instance().Allocate(0x130, 0, 0);  // src: GUESS (medium)
     CombatPathingRequestGeneric* clone = alloc;  // src: GUESS (medium)
     if (clone) {
-        CombatPathingRequest* src = (CombatPathingRequest*)this->request;  // src: GUESS (medium)
+        CombatPathingRequest* src = this->request;  // src: GUESS (medium)
         clone->Construct_1404e32b0(src);  // src: GUESS (low)
         *(void**)clone = CombatPathingRequest_vftable;
         clone->actorHandle = (int)src->actorHandle;
@@ -313,7 +286,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CopyCombatPathingRequest_1408
         if (subObj)
             _InterlockedIncrement((volatile long*)&subObj->_refCount);
         ((Struct_1408d5980_clone*)clone)->unk118 = subObj;
-        _mm_storeu_si128((__m128i*)&clone->unk120, _mm_loadu_si128((const __m128i*)((Struct_1408d5980_src*)src)->unk120));
+        _mm_storeu_si128((__m128i*)&((CombatPathingRequestForFindCover*)clone)->searchPolicy, _mm_loadu_si128((const __m128i*)((Struct_1408d5980_src*)src)->unk120));
     } else {
         clone = nullptr;
     }
@@ -322,7 +295,7 @@ void* CombatPathT_Generic_FindCover_Standard_None::CopyCombatPathingRequest_1408
         return this->request;
     if (clone)
         _InterlockedIncrement((volatile long*)&clone->_refCount);
-    this->request = clone;
+    this->request = (CombatPathingRequest*)clone;
     if (!oldReq)
         return clone;  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)(oldReq + 8), -1) == 1)

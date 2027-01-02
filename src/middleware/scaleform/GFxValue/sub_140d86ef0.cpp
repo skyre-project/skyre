@@ -1,6 +1,7 @@
 // name: GASLoadVarsProto::ToString  // src: GUESS (confidence: medium) (ActionScript toString: the variables as name=value pairs joined by &)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASStringNode.h"
+#include "engine_views.h"
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
@@ -8,14 +9,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/GASGlobalContext.h"
-
-namespace {
-// Struct_140d86ef0_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d86ef0_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 // sub_140d86ef0: LoadVars-style init; registers a cached object under a tagged handle and releases the temp ref.
 struct Obj;
@@ -80,7 +73,7 @@ extern "C" long long sub_140d86ef0(GASFnCall* fnCall) {
 
     visitorStorage[0] = GASObjectInterface_MemberVisitor_vftable;
     result = (unsigned int)_InterlockedExchangeAdd(
-        (volatile long*)&((Struct_140d86ef0_xFFFFFFFFFFFFFFFCull*)(textBuffer & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1);
+        (volatile long*)&((unsigned char*)&((CountedObject*)(textBuffer & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1);
     if ((int)result == 1) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(textBuffer & 0xFFFFFFFFFFFFFFFCull));

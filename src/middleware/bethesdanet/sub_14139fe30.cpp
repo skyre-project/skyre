@@ -3,6 +3,7 @@
 // (length 0, first text byte 0) and appends the given text to it (a tail call); otherwise does nothing.
 
 #include <cstddef>
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_14139fe30_string: the string embedded at +0x2B0 of the state; src: SHAPE (fields as this function accesses them, unk<offset>)
@@ -23,13 +24,6 @@ struct Struct_14139fe30_state {
 static_assert(sizeof(Struct_14139fe30_state) == 0x2C8, "Struct_14139fe30_state layout");
 static_assert(offsetof(Struct_14139fe30_state, errorText) == 0x2B0, "unk2B0 offset");
 
-// Struct_14139fe30_owner: the object passed as the first argument; src: SHAPE (only the state pointer is used, unk<offset>)
-struct Struct_14139fe30_owner {
-    unsigned char _pad_0[0x23028];
-    Struct_14139fe30_state* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14139fe30_owner) == 0x23030, "Struct_14139fe30_owner layout");
-static_assert(offsetof(Struct_14139fe30_owner, callback) == 0x23028, "unk23028 offset");
 }
 
 // FixedString::Append: adds a text up to its terminator; src: GUESS (confidence: high) (the messages name the class FixedString)
@@ -43,8 +37,8 @@ static __forceinline void ClearString(Struct_14139fe30_string* str) {
 }
 }
 
-extern "C" void sub_14139fe30(Struct_14139fe30_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14139fe30_state* state = owner->callback;
+extern "C" void sub_14139fe30(bnet__Request* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
+    Struct_14139fe30_state* state = (Struct_14139fe30_state *)owner->callback;
     if (state->errorText.length != 0)
         return;
     Struct_14139fe30_string* str = &state->errorText;

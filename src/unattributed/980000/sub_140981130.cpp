@@ -4,55 +4,30 @@
 #include "types/BGSPerk.h"
 #include "types/BGSSkillPerkTreeNode.h"
 #include "skd_ints.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
 // Struct_140981130_visited: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140981130_visited {
     unsigned char _pad_0[0x8];
-    unsigned char visitedSet[0x4];           // 08  src: GUESS (medium)
-    int capacity;                          // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* endSentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTableBody visitedSet;// 08  src: GUESS (medium)
     unsigned int availableRankCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140981130_visited) == 0x38, "Struct_140981130_visited layout");
 }
 
-namespace {
-// Struct_140981130_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140981130_entry {
-    unsigned long long key;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned long long next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140981130_entry) == 0x18, "Struct_140981130_entry layout");
-}
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSScatterTable_Insert_46780(void* tbl, void* keyp, void* flagp, void* outp);  // 140446780
 extern "C" bool Actor_HasPerk(char* player, char* perk);  // 14069f920
 extern "C" char* DAT_143230778;
 
 extern "C" unsigned int sub_140981130(BGSSkillPerkTreeNode* node /* src: GUESS (high) */, Struct_140981130_visited* visited /* src: GUESS (medium) */) {
     unsigned result = 1;  // src: GUESS (medium)
-    unsigned nodeHash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&nodeHash, (unsigned long long)node);
-    char* buckets = (char*)visited->buckets;  // src: GUESS (medium)
-    if (buckets) {
-        // Hash-set lookup: node already visited means nothing more to add.
-        Struct_140981130_entry* entry = (Struct_140981130_entry*)(buckets + 0x18ULL * (nodeHash & (unsigned)(visited->capacity - 1)));  // src: GUESS (medium)
-        if (entry->next) {
-            for (;;) {
-                if (entry->key == (unsigned long long)node)
-                    return 1;
-                entry = (Struct_140981130_entry*)entry->next;
-                if ((unsigned long long*)entry == (unsigned long long*)visited->endSentinel)
-                    break;
-            }
-        }
+    uint64_t value;
+    if (hash_map::TableOf<hash_map::StringKey, uint64_t>(visited->visitedSet).Find(*(const hash_map::StringKey*)&node, value)) {
+        return 1;
     }
     if (node) {
         BGSPerk* lastRank = nullptr;  // src: GUESS (medium)

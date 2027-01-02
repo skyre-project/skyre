@@ -1,6 +1,9 @@
 // TESHavokUtilities: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESHavokUtilities.h
 #include "types/TESHavokUtilities.h"
+#include "types/hkpRigidBody.h"
+#include "types/hkpEntity.h"
+#include "types/bhkNiCollisionObject.h"
 #include "types/NiAVObject.h"
 #include <stdint.h>
 #include <windows.h>
@@ -39,23 +42,6 @@ struct Struct_140404d20_unk10 {
     unsigned char motionType;  // 160  src: GUESS (medium)
 };
 }
-namespace {
-// Struct_140404d20_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140404d20_helper {
-    unsigned char _pad_0[0x10];
-    long long referencedObject;  // 10  src: GUESS (low) (field of bhkRigidBody)
-};
-}
-namespace {
-// Struct_1402f77f0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402f77f0_container {
-    unsigned char _pad_0[0x118];
-    long long unk118;  // 118
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-}
 // 140403f20
 struct bhkCollisionObject;
 extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
@@ -70,14 +56,6 @@ extern "C" BSFadeNode* bhkUtilFunctions_GetNiAVObject(void*);  // 141051de0
 extern "C" TES* DAT_1432303b8;
 struct BSFadeNode;
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
-namespace {
-// Struct_1404047c0_baseForm_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404047c0_baseForm_2 {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404047c0_baseForm_2) == 0x158, "Struct_1404047c0_baseForm_2 layout");
-}
 namespace {
 // Struct_1404047c0_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404047c0_baseForm {
@@ -95,30 +73,12 @@ extern "C" float DAT_1420a9ea8;
 extern "C" float DAT_1420a9ec0;
 extern "C" float DAT_1420a9e48;
 namespace {
-// Struct_1404048e0_obj_2: the part of an object this function uses; src: SHAPE (a view, used as hkpEntity by the code it comes from or goes to, field names from there)
-struct Struct_1404048e0_obj_2 {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404048e0_obj_2) == 0x158, "Struct_1404048e0_obj_2 layout");
-}
-namespace {
 // Struct_1404048e0_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404048e0_cfg {
     unsigned char _pad_0[0x20];
     unsigned char collisionFilter[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404048e0_cfg) == 0x28, "Struct_1404048e0_cfg layout");
-}
-namespace {
-// Struct_1404048e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404048e0_obj {
-    unsigned char _pad_0[0x10];
-    unsigned long long world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x218];
-    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404048e0_obj) == 0x238, "Struct_1404048e0_obj layout");
 }
 namespace {
 // Struct_1404048e0_cfgData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -170,14 +130,6 @@ struct NiNode;
 extern "C" bool Actor_IsKnockedDown(void* a);  // 140687a20
 extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);  // 140fd2f90
 namespace {
-// Struct_140405a80_subobject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140405a80_subobject {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpRigidBody)
-};
-static_assert(sizeof(Struct_140405a80_subobject) == 0x158, "Struct_140405a80_subobject layout");
-}
-namespace {
 // Struct_140405a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140405a80_self {
     unsigned char _pad_0[0x10];
@@ -191,15 +143,6 @@ extern "C" void hkpRigidBody_setMass(void*, float);  // 140b4cdd0
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
 extern "C" void hkpWorldObject_RemoveProperty(void* p, int arg);  // 141047ee0
 // sub_140405c60: returns float from low dword of sub_141047d80 output if sub_141047ea0 check passes, else 0.0f.
-namespace {
-// Struct_140405c60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140405c60_self {
-    unsigned char _pad_0[0x10];
-    void* referencedObject;  // 10  src: GUESS (low) (field of bhkRefObject)
-};
-static_assert(sizeof(Struct_140405c60_self) == 0x18, "Struct_140405c60_self layout");
-}
-
 // sub_140404d20  name: TESHavokUtilities::AddVelocity  // src: LE_MAP (?AddVelocity@TESHavokUtilities@@YAXPAVNiAVObject@@ABVhkVector4@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 7.4)
 // static
 void TESHavokUtilities::AddVelocity(NiObject* self, const float* inVec /* src: GUESS (medium) */, bool applyOffset /* src: GUESS (medium) */) {
@@ -207,10 +150,11 @@ void TESHavokUtilities::AddVelocity(NiObject* self, const float* inVec /* src: G
     if (self == nullptr)
         return;
 
-    Struct_140404d20_helper* helper = (Struct_140404d20_helper*)((NiAVObject*)self)->GetBhkCollisionObject();  // src: GUESS (medium)
-    if (helper != 0) {
-        helper = (Struct_140404d20_helper*)bhkCollisionObject_func((bhkCollisionObject*)helper);
-        if (helper != 0) {
+    void* object = ((NiAVObject*)self)->GetBhkCollisionObject();  // src: GUESS (medium)
+    if (object != 0) {
+        object = bhkCollisionObject_func((bhkCollisionObject*)object);  // its rigid body from here on
+        if (object != 0) {
+            bhkRigidBody* const helper = (bhkRigidBody*)object;
             unsigned int classId;  // src: GUESS (medium)
             if (helper->referencedObject == 0)
                 classId = 5;
@@ -228,7 +172,7 @@ void TESHavokUtilities::AddVelocity(NiObject* self, const float* inVec /* src: G
                     if (helper->referencedObject == 0)
                         offset = (const float*)kVec4_Zero_copy2;
                     else
-                        offset = (const float*)(helper->referencedObject + 0x230);
+                        offset = (const float*)((long long)helper->referencedObject + 0x230);
                     for (int k = 0; k < 4; ++k)  // src: GUESS (low)
                         vec4[k] += offset[k];
                 }
@@ -238,11 +182,11 @@ void TESHavokUtilities::AddVelocity(NiObject* self, const float* inVec /* src: G
     }
 
     // Child traversal goes through the node's vtable slot 3.
-    Struct_1402f77f0_container* childHolder = (Struct_1402f77f0_container*)(long long)self->AsNode();  // src: GUESS (medium)
+    NiNode* childHolder = self->AsNode();  // src: GUESS (medium)
     if (childHolder != 0) {
-        unsigned short childCount = childHolder->childCount;  // src: GUESS (medium)
+        unsigned short childCount = childHolder->children.freeIdx;  // src: GUESS (medium)
         for (unsigned int i = 0; i < childCount; ++i)  // src: GUESS (low)
-            TESHavokUtilities::AddVelocity(((NiObject*)((long long**)childHolder->unk118)[(long long)i]), inVec, applyOffset);
+            TESHavokUtilities::AddVelocity(((NiObject*)((long long**)childHolder->children.data)[(long long)i]), inVec, applyOffset);
     }
 }
 
@@ -339,7 +283,7 @@ float TESHavokUtilities::ScaleGameplayImpulseForce(float impulse /* src: GUESS (
     if (scaleBySpeed) {
         float speedValue;  // src: GUESS (low)
         if (baseForm)
-            speedValue = bhkRigidBody_GetInverseMass((char*)((Struct_1404047c0_baseForm_2*)baseForm)->motion);
+            speedValue = bhkRigidBody_GetInverseMass((char*)&((hkpEntity*)baseForm)->motion);
         else
             speedValue = 0.0f;
         // Slow objects get their scale reduced below the threshold
@@ -397,13 +341,13 @@ void TESHavokUtilities::AddExplosionImpulse(BSFadeNode* self /* src: GUESS (medi
             float n = (0.5f * r) * (3.0f - ((sv * r) * r));  // src: GUESS (medium) Newton-refined inverse length
             __m128 nz = _mm_andnot_ps(_mm_cmpeq_ss(s, _mm_setzero_ps()), _mm_set_ss(n));  // src: GUESS (medium) zero-safe inverse length
 
-            Struct_1404048e0_obj* obj = (Struct_1404048e0_obj*)*(char**)&ctl->referencedObject;  // src: GUESS (low) object receiving impulse
+            hkpEntity* obj = (hkpEntity*)*(char**)&ctl->referencedObject;  // src: GUESS (low) object receiving impulse
             __m128 v = _mm_mul_ps(_mm_mul_ps(d, _mm_shuffle_ps(nz, nz, 0)),  // src: GUESS (medium) scaled impulse vector
                                   _mm_shuffle_ps(_mm_set_ss(factor), _mm_set_ss(factor), 0));
-            v = _mm_add_ps(v, *(__m128*)obj->linearVelocity);
-            Guard g(obj->world);  // src: GUESS (medium) lock guard for the duration of the apply
+            v = _mm_add_ps(v, *(__m128*)&obj->motion.linearVelocity);
+            Guard g((unsigned long long)obj->world);  // src: GUESS (medium) lock guard for the duration of the apply
             hkpEntity_Activate(obj);
-            ((hkpMotion*)((Struct_1404048e0_obj_2*)obj)->motion)->setLinearVelocity(&v);
+            ((hkpMotion*)&obj->motion)->setLinearVelocity(&v);
         }
     }
 
@@ -469,16 +413,16 @@ void TESHavokUtilities::PushTemporaryMass(bhkRigidBody* self /* src: GUESS (high
     // Bail out early if the key is already present on the subobject.
     if (hkpWorldObject_hasProperty((char*)self->referencedObject, 0x4cb30))
         return;
-    Struct_140405a80_subobject* subobject = (Struct_140405a80_subobject*)self->referencedObject;  // src: GUESS (medium)
+    hkpRigidBody* subobject = (hkpRigidBody*)self->referencedObject;  // src: GUESS (medium)
     float massValue = 0.0f;  // src: GUESS (low)
     if (subobject) {
         massValue = bhkRigidBody_GetInverseMass((char*)&subobject->motion);
-        subobject = (Struct_140405a80_subobject*)self->referencedObject;
+        subobject = (hkpRigidBody*)self->referencedObject;
     }
     unsigned massBits;  // src: GUESS (low)
     memcpy(&massBits, &massValue, sizeof(massBits));
     hkpWorldObject_SetProperty((char*)subobject, 0x4cb30, (void*)(uintptr_t)massBits);
-    subobject = (Struct_140405a80_subobject*)self->referencedObject;
+    subobject = (hkpRigidBody*)self->referencedObject;
     if (subobject)
         hkpRigidBody_setMass(subobject, scale);
 }
@@ -504,7 +448,7 @@ void TESHavokUtilities::PopTemporaryMass(bhkRefObject* self /* src: GUESS (high)
 // static
 float TESHavokUtilities::GetNonSelfDamagingThrownObjectSource(void* self__p) {
     SKD_FN(140405c60);
-    Struct_140405c60_self* self /* src: GUESS (high) */ = (Struct_140405c60_self*)self__p;
+    bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)self__p;
     if (!self || !hkpWorldObject_hasProperty((char*)self->referencedObject, 0x4cb2f))
         return 0.0f;
     u64 out;  // src: GUESS (medium)

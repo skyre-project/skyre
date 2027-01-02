@@ -3,24 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1413c5d30_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413c5d30_c2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413c5d30_c2) == 0xC, "Struct_1413c5d30_c2 layout");
-}
-
-namespace {
-// Struct_1413c5d30_c3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413c5d30_c3 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413c5d30_c3) == 0xC, "Struct_1413c5d30_c3 layout");
-}
+#include "engine_views.h"
 
 extern "C" char DAT_143356368[];
 extern "C" void DeleteRequest_c5ee0(void** self);  // 1413c5ee0
@@ -38,12 +21,12 @@ extern "C" void* sub_1413c5d30(void** out /* src: GUESS (medium) */, void** acco
     SP gameSession;
     gameSession.p = 0;
     gameSession.ctrl = 0;
-    Struct_1413c5d30_c3* c3 = (Struct_1413c5d30_c3*)session[1];
+    CountedObject* c3 = (CountedObject*)session[1];
     if (c3) {
         _InterlockedIncrement((volatile long*)&c3->refCount);
-        c3 = (Struct_1413c5d30_c3*)session[1];
+        c3 = (CountedObject*)session[1];
     }
-    Struct_1413c5d30_c2* c2 = (Struct_1413c5d30_c2*)account[1];
+    CountedObject* c2 = (CountedObject*)account[1];
     gameSession.p = session[0];
     gameSession.ctrl = c3;
     SP copy;
@@ -51,7 +34,7 @@ extern "C" void* sub_1413c5d30(void** out /* src: GUESS (medium) */, void** acco
     copy.ctrl = 0;
     if (c2) {
         _InterlockedIncrement((volatile long*)&c2->refCount);
-        c2 = (Struct_1413c5d30_c2*)account[1];
+        c2 = (CountedObject*)account[1];
     }
     long long v12 = *a4;
     copy.p = account[0];

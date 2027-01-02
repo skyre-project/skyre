@@ -38,14 +38,14 @@ extern "C" char sub_14124fa90(BSNavmeshObstacleCutter* ctx /* src: GUESS (low) *
     filter.d = fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding;
     filter.z = zRange;
     unsigned int idx = 0;  // src: GUESS (high)
-    Struct_14124cc60* hitList = ctx->undoData;  // src: GUESS (medium)
+    Struct_14124cc60* hitList = (Struct_14124cc60 *)ctx->undoData;  // src: GUESS (medium)
     if (hitList->unk40 <= 0) return 0;
     for (;;) {
         unsigned short wordIdx = ((unsigned short*)hitList->unk30)[idx];  // src: GUESS (medium)
         char hit = ctx->navmesh->IsPointInsideTriangle(wordIdx, (unsigned int*)hitOut, (long long*)&filter, &outDist);  // src: GUESS (medium)
         if (hit) return 1;
         idx++;
-        hitList = ctx->undoData;
+        hitList = (Struct_14124cc60 *)ctx->undoData;
         if (idx >= hitList->unk40) return 0;
     }
 }

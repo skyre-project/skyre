@@ -30,23 +30,6 @@
 #include "types/NiTimeControllerState.h"
 
 namespace {
-// Struct_140ffd8a0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ffd8a0_self {
-    unsigned char _pad_0[0x108];
-    unsigned char interpolators[0x8];  // 108  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140ffc5e0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ffc5e0_clone {
-    unsigned char _pad_0[0x154];
-    unsigned short unk154;  // 154
-};
-static_assert(sizeof(Struct_140ffc5e0_clone) == 0x156, "Struct_140ffc5e0_clone layout");
-}
-
-namespace {
 // Struct_140ffd9f0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ffd9f0_result {
     unsigned char _pad_0[0x118];
@@ -192,11 +175,11 @@ struct Ctlr : Mid {
         s->unkA0[23] = 0;
         *(unsigned*)&s->unkA0[24] = 0;
         *(unsigned long long*)&((unsigned*)&s->unkA0[24])[1] = 0x3F800000ull;
-        ((unsigned*)&((BSProceduralLightningController*)s)->unkA0[25])[1] = 0x3F800000u;
-        *(unsigned*)&((BSProceduralLightningController*)s)->unkA0[26] = 0x1000000u;
-        ((BSProceduralLightningController*)s)->unkA0[27] = 0;
-        ((BSProceduralLightningController*)s)->unkA0[28] = 0;
-        *(unsigned short*)&((BSProceduralLightningController*)s)->unkA0[29] = 0;
+        ((unsigned*)&s->unkA0[25])[1] = 0x3F800000u;
+        *(unsigned*)&s->unkA0[26] = 0x1000000u;
+        s->unkA0[27] = 0;
+        s->unkA0[28] = 0;
+        *(unsigned short*)&s->unkA0[29] = 0;
     }
 };
 }
@@ -350,18 +333,7 @@ struct RefObject {
 // 140cde250
 struct NiCloningProcess;
 struct NiObject;
-// Opaque_140ffc740_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ffc740_ctx;
 extern "C" long long NiTimeController_CopyMembers(void* a, void* b, void* c);  // 140ef7cf0
-namespace {
-// Struct_140ffdb70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ffdb70_self {
-    unsigned char _pad_0[0x152];
-    unsigned short unk152;              // 152
-    unsigned short unk154;              // 154
-};
-static_assert(sizeof(Struct_140ffdb70_self) == 0x156, "Struct_140ffdb70_self layout");
-}
 
 // sub_140ffc5e0  name: BSProceduralLightningController::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140ffc5e0: TLS-tagged alloc (MM 0x190 block) + ctor, per-slot vcall fill loop, copy of trailing fields from a1 to new object.
@@ -392,7 +364,7 @@ NiObject* BSProceduralLightningController::CreateClone(void* cloning__p /* src: 
     } while (slot < 9);
     // copy trailing fields from source to new object
     *(unsigned int*)&clone->unkA0[22] = *(unsigned int*)&this->unkA0[22];
-    ((Struct_140ffc5e0_clone*)clone)->unk154 = ((Struct_140ffc5e0_clone*)this)->unk154;
+    clone->unk154 = this->unk154;
     _mm_storeu_si128((__m128i*)&clone->unkA0[23], _mm_loadu_si128((const __m128i*)&this->unkA0[23]));
     clone->unkA0[25] = this->unkA0[25];
     *(unsigned int*)&clone->unkA0[26] = *(unsigned int*)&this->unkA0[26];
@@ -994,7 +966,7 @@ void BSProceduralLightningController::SetInterpolator_140ffd8a0(void* obj__p, ui
     SKD_FN(140ffd8a0);
     char* self = (char*)this;
     RefObject* obj = (RefObject*)obj__p;
-    RefObject** slot = reinterpret_cast<RefObject**>((RefObject**)&((void**)((Struct_140ffd8a0_self*)self)->interpolators)[index]);
+    RefObject** slot = reinterpret_cast<RefObject**>((RefObject**)&((void**)&((BSProceduralLightningController*)self)->unkA0[13])[index]);
     RefObject* old = *slot;
     if (old != obj) {
         if (obj) {
@@ -1056,7 +1028,7 @@ void BSProceduralLightningController::Destruct_140ffe0c0() {
 unsigned int BSProceduralLightningController::CopyMembers_140ffc740(ProceduralLightningState* dst /* src: GUESS (medium) */, void* ctx__p) {
     SKD_FN(140ffc740);
     NiTimeControllerState* src /* src: GUESS (medium) */ = (NiTimeControllerState*)this;
-    Opaque_140ffc740_ctx* ctx /* src: GUESS (low) */ = (Opaque_140ffc740_ctx*)ctx__p;
+    NiCloningProcess* ctx /* src: GUESS (low) */ = (NiCloningProcess*)ctx__p;
     NiTimeController_CopyMembers(src, dst, ctx);
     unsigned short index = 0;  // src: GUESS (medium)
     unsigned long long* slot = (unsigned long long*)&src->interpolators;  // src: GUESS (medium)
@@ -1064,7 +1036,7 @@ unsigned int BSProceduralLightningController::CopyMembers_140ffc740(ProceduralLi
         if (*slot) {
             // vtable is read before the call, as in the original order
             char* vtbl = (char*)dst->unk00;  // src: GUESS (medium)
-            NiObject* interp = ((NiObject * (*)(NiObject * a, NiCloningProcess * b)) NiObject_CreateSharedClone)((NiObject*)*slot, (NiCloningProcess*)ctx);  // src: GUESS (medium)
+            NiObject* interp = ((NiObject * (*)(NiObject * a, NiCloningProcess * b)) NiObject_CreateSharedClone)((NiObject*)*slot, ctx);  // src: GUESS (medium)
             // slot 0x34 of the vtable: SetInterpolator(self, interp, index)
             (*(void (**)(void*, void*, unsigned short))(vtbl + 0x1a0))(dst, interp, index);
         }
@@ -1099,14 +1071,14 @@ __int64 BSProceduralLightningController::UpdateColorChannels(float time /* src: 
         outValue = 0.0f;
         (*(void (**)(void*, float, int, float*))(*(char**)subObj1 + 0x148))(subObj1, time, 0, &outValue);
         result = (unsigned int)(int)outValue;
-        ((Struct_140ffdb70_self*)this)->unk152 = result;
+        this->unk152 = result;
     }
     char* subObj2 = (char*)this->unkA0[17];  // src: GUESS (low)
     if (subObj2) {
         outValue = 0.0f;
         (*(void (**)(void*, float, int, float*))(*(char**)subObj2 + 0x148))(subObj2, time, 0, &outValue);
         result = (unsigned int)(int)outValue;
-        ((Struct_140ffdb70_self*)this)->unk154 = result;
+        this->unk154 = result;
     }
     return result;
 }

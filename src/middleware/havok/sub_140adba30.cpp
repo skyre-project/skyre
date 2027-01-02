@@ -2,6 +2,7 @@
 // sub_140adba30 -- visit this node's head child (+0x10, if count>0) and each entry of the child array (+0x18, count +0x20, stride 0x10)
 // via sub_140aff450(child, arg, flag, owner); with flag set only flagged children are visited. Returns whether any child was flagged.
 #include "types/hkbVariableBindingSet.h"
+#include "types/hkbContext.h"
 #include "types/hkbStateMachine.h"
 #include "field_vcall_fixed_strings_ref.h"
 
@@ -14,8 +15,7 @@ struct Struct_140adba30_e {
 }
 extern "C" void hkbBindable_cacheBindables(void*);  // 140adbb40
 extern "C" void hkpPointToPathConstraintData_setInBodySpace(hkbVariableBindingSet*, void*, bool, void*);  // 140aff450
-struct Opaque_140adba30_arg;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140adba30(hkbStateMachine* self, Opaque_140adba30_arg* arg, bool only) {
+extern "C" int sub_140adba30(hkbStateMachine* self, hkbContext* arg, bool only) {
     if (!(*(char*)&self->areBindablesCached)) hkbBindable_cacheBindables(self);
     hkbVariableBindingSet* h = self->variableBindingSet;
     bool r = false;

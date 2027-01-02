@@ -1,6 +1,7 @@
 // name: TESObjectREFR::DropItemsAroundRef  // src: GUESS (confidence: medium) (Places items in a ring around srcRef via CreateReferenceAtLocation, using leveled-list unpacking or )
 // sub_140362ab0: places/drops item reference(s) around a source TESObjectREFR with ring raycasts or leveled list unpacking
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "types/NiAVObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESWorldSpace.h"
@@ -12,40 +13,12 @@
 #include "singletons.h"
 
 namespace {
-// Struct_140362ab0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140362ab0_newObj {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140362ab0_newObj) == 0x2C, "Struct_140362ab0_newObj layout");
-}
-
-namespace {
 // Struct_140362ab0_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140362ab0_baseForm {
     unsigned char _pad_0[0x30];
     long long leveledList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140362ab0_baseForm) == 0x38, "Struct_140362ab0_baseForm layout");
-}
-
-namespace {
-// Struct_140362ab0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140362ab0_p {
-    unsigned char _pad_0[0x28];
-    unsigned int handleRefCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140362ab0_p) == 0x2C, "Struct_140362ab0_p layout");
-}
-
-namespace {
-// Struct_140362ab0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140362ab0_p_2 {
-    unsigned char _pad_0[0x5C];
-    float posZ;                        // 5C  src: GUESS (medium)
-    void* parentCell;                        // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140362ab0_p_2) == 0x68, "Struct_140362ab0_p_2 layout");
 }
 
 namespace {
@@ -66,15 +39,6 @@ struct Struct_140362ab0_elem {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140362ab0_elem) == 0x10, "Struct_140362ab0_elem layout");
-}
-
-namespace {
-// Struct_140362ab0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140362ab0_t {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140362ab0_t) == 0x68, "Struct_140362ab0_t layout");
 }
 
 namespace {
@@ -291,7 +255,7 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
             do {
                 Struct_140362ab0_elem* elem = (Struct_140362ab0_elem*)(data + (size_t)idx * 0x28);
                 if (elem->form && elem->count > 0) {
-                    Struct_140362ab0_t* t = (Struct_140362ab0_t*)ref2.p;
+                    TESObjectREFR* t = (TESObjectREFR*)ref2.p;
                     do {
                         void* unk60 = t->parentCell;
                         uint64_t mgr = g_pTESDataHandler;
@@ -305,11 +269,11 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
                             unsigned int seq = hRes & 0x3F00000;
                             Struct_140362ab0_entry* entry = (Struct_140362ab0_entry*)&BSPointerHandleManager_5_HandleEntries[4 * slotIdx];
                             uint64_t rawPtr = entry->handleRefObject;
-                            Struct_140362ab0_newObj* newObj = (Struct_140362ab0_newObj*)(rawPtr ? (char*)(rawPtr - 0x20) : nullptr);
+                            TESObjectREFR* newObj = (TESObjectREFR*)(rawPtr ? (char*)(rawPtr - 0x20) : nullptr);
                             if (ref1.p != (char*)newObj) {
                                 char* oldObj = ref1.p;
                                 if (newObj) {
-                                    _InterlockedIncrement((volatile long*)&newObj->refCount);
+                                    _InterlockedIncrement((volatile long*)&newObj->_refCount);
                                 }
                                 ref1.p = (char*)newObj;
                                 if (oldObj) {
@@ -321,7 +285,7 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
                                 }
                             }
                             if (((unsigned int)entry->handleFlags & 0x4000000) != 0 && ((unsigned int)entry->handleFlags & 0x3F00000) == seq &&
-                                (((Struct_140362ab0_p*)ref1.p)->handleRefCount >> 11) == slotIdx) {
+                                (((Actor*)ref1.p)->_refCount >> 11) == slotIdx) {
                                 goto next_inner;
                             }
                             outHandle = 0;
@@ -404,14 +368,14 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
                         pos[2] = ez;
                         pos[1] = ey;
                         pos[0] = ex;
-                        pos[2] = ((Struct_140362ab0_p_2*)ref2.p)->posZ;
+                        pos[2] = ((TESObjectREFR*)ref2.p)->data.location.z;
                     } else {
                         pos[0] = srcPos[0];
                         pos[1] = srcPos[1];
                         pos[2] = srcPos[2];
                     }
 
-                    void* unk60 = ((Struct_140362ab0_p_2*)ref2.p)->parentCell;
+                    void* unk60 = ((TESObjectREFR*)ref2.p)->parentCell;
                     uint64_t mgr = g_pTESDataHandler;
                     void* worldSpace = ((TESObjectREFR*)ref2.p)->GetWorldSpace();
                     unsigned int hTmp;

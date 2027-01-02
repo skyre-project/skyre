@@ -5,15 +5,6 @@
 #include "types/BSWin32TaskletManager.h"
 #include <windows.h>
 
-namespace {
-// Struct_1404eff30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404eff30_self {
-    unsigned char _pad_0[0x78];
-    unsigned char frontierBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshSearchContext)
-};
-static_assert(sizeof(Struct_1404eff30_self) == 0x80, "Struct_1404eff30_self layout");
-}
-
 // Opaque_1404eff30_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404eff30_arg2;
 
@@ -39,7 +30,7 @@ extern "C" char sub_1404eff30(NavMeshSearchContext* self /* src: GUESS (medium) 
     char threadOk = tlsObj->IsTaskletThread(tid);  // src: GUESS (low)
     self->isTaskletThread = threadOk;
     unsigned i = 0;  // src: GUESS (medium)
-    char* slot = (char*)((Struct_1404eff30_self*)self)->frontierBuckets;  // src: GUESS (medium)
+    char* slot = (char*)&self->frontierBuckets;  // src: GUESS (medium)
     NavMeshSearchNode* node = 0;  // src: GUESS (medium)
     while (!*(char**)slot) {
         ++i;

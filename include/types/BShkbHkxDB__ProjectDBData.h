@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BShkbHkxDB__DBData.h"
 
+struct hkbSymbolIdMap;
+struct hkbCharacterSetup;
 struct hkbAnimationBindingSet;
 struct hkbProjectData;
 struct BShkbHkxDB__ProjectDBData;
@@ -50,21 +52,9 @@ struct BShkbHkxDB__ProjectDBData : public BShkbHkxDB__DBData {
     uint32_t annotatedSlotWordCount;          // 68  std::uint32_t  // src: GUESS (confidence: medium) (bounds the word index into the per slot bit set; inline storage when 1)
     unsigned char _pad_6C[0x4];
     uint8_t nameToVariableID[8];              // 70  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) ProjectDBData::mNameToVariableID (fourth value handed out by BeginInit, in the FO4 order of the maps)
-    uint8_t variableIndexMap[4];              // 78  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (map looked up by variable name to get its index, used when saving variables)
-    uint32_t variableIndexMapCapacity;        // 7C  std::uint32_t  // src: GUESS (confidence: medium) (minus one masks the hash in the variable index map)
-    unsigned char _pad_80[0x4];
-    uint32_t unk84;                           // 84  std::uint32_t
-    uint64_t unk88;                           // 88  std::uint64_t
-    unsigned char _pad_90[0x8];
-    uint64_t unk98;                           // 98  std::uint64_t
+    clib::BSTScatterTableBody variableIndexMap; // 78  // src: GUESS (confidence: medium) (map looked up by variable name to get its index, used when saving variables)
     uint8_t nameToEventID[8];                 // A0  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) ProjectDBData::mNameToEventID (second name map handed out by BeginInit, between variable map and event names)
-    uint8_t unkA8[4];                         // A8  std::uint8_t [0x4]
-    uint32_t eventIdMapCapacity;              // AC  std::uint32_t  // src: GUESS (confidence: medium) (minus one masks the hash when text key names are looked up as event ids)
-    unsigned char _pad_B0[0x4];
-    uint32_t unkB4;                           // B4  std::uint32_t
-    uint64_t eventIdMapSentinel;              // B8  std::uint64_t  // src: GUESS (confidence: medium) (chain end marker of the name to event id hash lookup)
-    unsigned char _pad_C0[0x8];
-    uint64_t eventIdMapEntries;               // C8  std::uint64_t  // src: GUESS (confidence: medium) (entry storage of the name to event id hash lookup)
+    clib::BSTScatterTableBody eventIdMap;     // A8  // src: GUESS (confidence: medium) (name to event id hash lookup)
     clib::BSTArray<void> eventNames;          // D0  BSTArray<void>  // src: FO4_PDB (confidence: high) ProjectDBData::EventNamesA (indexed by the event id to get its name in SaveImpl in both games)
     clib::BSTArray<void> possibleStates;      // E8  BSTArray<void>  // src: FO4_PDB (confidence: high) ProjectDBData::PossibleStatesA (array following the event names, handed out after them by BeginInit)
     uint8_t syncAnimEvents[8];                // 100  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: medium) ProjectDBData::SyncAnimEvents (at the place after the state names in the shared order of members)
@@ -78,12 +68,12 @@ struct BShkbHkxDB__ProjectDBData : public BShkbHkxDB__DBData {
     clib::BSTArray<void> animationUseCounts;  // 130  BSTArray<void>  // src: GUESS (confidence: medium) (byte per animation, raised on bind, lowered on unbind, released at zero)
     uint64_t identifier;                      // 148  std::uint64_t  // src: FO4_PDB +0x148 (old: unk148)
     hkbAnimationBindingSet* animationBindingSet; // 150  (run time: hkbAnimationBindingSet)  // src: FO4_PDB (confidence: high) ProjectDBData::spAnimationBindingSet (handed out by BeginInit after the identifier; between matching members)
-    void* characterPropertyIdMap;             // 158  // src: FO4_PDB +0x158 (old: unk158)
+    hkbSymbolIdMap* characterPropertyIdMap;   // 158  // src: FO4_PDB +0x158 (old: unk158)  // type src: FO4_PDB
     hkbProjectData* phkbProjectData;          // 160  (run time: hkbProjectData)  // src: FO4_PDB (confidence: high) ProjectDBData::phkbProjectData (between the property id map and the loaded state in both games)
     uint32_t loadedState;                     // 168  std::uint32_t  // src: FO4_PDB +0x168 (old: unk168)
     unsigned char _pad_16C[0x4];
-    void* unconstrainedCharacterSetup;        // 170  // src: GUESS (confidence: medium) (given to the character when ToggleConstraints disables constraints)
-    void* constrainedCharacterSetup;          // 178  // src: GUESS (confidence: medium) (given to the character when ToggleConstraints enables constraints again)
+    hkbCharacterSetup* unconstrainedCharacterSetup;  // 170  // src: GUESS (confidence: medium) (given to the character when ToggleConstraints disables constraints)  // type src: FO4_PDB
+    hkbCharacterSetup* constrainedCharacterSetup;  // 178  // src: GUESS (confidence: medium) (given to the character when ToggleConstraints enables constraints again)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BShkbHkxDB__ProjectDBData* ProjectDBData(); // sub_140bc49c0
@@ -108,16 +98,16 @@ static_assert(offsetof(BShkbHkxDB__ProjectDBData, annotatedSlotWords) == 0x60, "
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, annotatedSlotWordCount) == 0x68, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, nameToVariableID) == 0x70, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMap) == 0x78, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMapCapacity) == 0x7C, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk84) == 0x84, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk88) == 0x88, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk98) == 0x98, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMap.capacity) == 0x7C, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMap.good) == 0x84, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMap.sentinel) == 0x88, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMap.entries) == 0x98, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, nameToEventID) == 0xA0, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkA8) == 0xA8, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMapCapacity) == 0xAC, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkB4) == 0xB4, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMapSentinel) == 0xB8, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMapEntries) == 0xC8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMap) == 0xA8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMap.capacity) == 0xAC, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMap.good) == 0xB4, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMap.sentinel) == 0xB8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMap.entries) == 0xC8, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventNames) == 0xD0, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, possibleStates) == 0xE8, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, syncAnimEvents) == 0x100, "BShkbHkxDB__ProjectDBData layout");

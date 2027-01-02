@@ -51,32 +51,6 @@ struct Struct_RefGuard_140448350_p {
 }
 
 namespace {
-// Struct_140447e00_srcRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140447e00_srcRef {
-    unsigned char _pad_0[0x40];
-    long long baseObject;  // 40  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140448350_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140448350_object {
-    unsigned char _pad_0[0x54];
-    int location;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140448350_object) == 0x58, "Struct_140448350_object layout");
-}
-
-namespace {
-// Struct_1404484b0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404484b0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404484b0_unk20) == 0x10, "Struct_1404484b0_unk20 layout");
-}
-
-namespace {
 // Struct_1404485f0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404485f0_src {
     unsigned char _pad_0[0x10];
@@ -97,16 +71,6 @@ struct Struct_140448100_handleOut {
     float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140448100_handleOut) == 0x60, "Struct_140448100_handleOut layout");
-}
-
-namespace {
-// Struct_1404484b0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404484b0_child {
-    unsigned char _pad_0[0x20];
-    Struct_1404484b0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404484b0_child) == 0x30, "Struct_1404484b0_child layout");
 }
 
 namespace {
@@ -315,7 +279,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Construct_140447e00(vo
     TESObjectREFR_GetHandle_f60c0((char*)*srcRef, &this->ref);
     this->radius = 0.0f;  // zero bit pattern, same store as the integer 0
     this->height = maxss(F(fAIMinLocationHeight), minRadius);
-    long long formType = ((Struct_140447e00_srcRef*)(*srcRef))->baseObject;  // src: GUESS (medium) form type word at +0x40
+    long long formType = (long long)((TESObjectREFR*)(*srcRef))->data.objectReference;  // src: GUESS (medium) form type word at +0x40
     if (formType == ((long long)pXMarkerHeading) || formType == ((long long)pXMarker)) {
         this->radius = maxss(F(fAIMarkerDestinationRadius), radius);
         this->angleTolerance = F(fHeadingMarkerAngleTolerance) * F(kFloat_0p01745329);
@@ -429,13 +393,13 @@ float BGSAIWorldLocationRefRadius::GetOrientation() {
 // sub_140448350  name: BGSAIWorldLocationRefRadius::GetLocationCoord  // src: LE_MAP (?GetLocationCoord@BGSAIWorldLocationRefRadius@@UBEABVNiPoint3@@XZ, matched by vtable slot 0x7 of BGSAIWorldLocationRefRadius)
 int* BGSAIWorldLocationRefRadius::GetLocationCoord() {
     SKD_FN(140448350);
-    Struct_140448350_object* object = 0;  // src: GUESS (medium)
+    TESObjectREFR* object = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->ref, (char**)&object);
     RefGuard_140448350 guard;  // src: GUESS (medium)
     guard.p = (char*)object;
     if (!object)
         return (int*)NiPoint3_INFINITY_POINT3;
-    return &object->location;
+    return (int*)&object->data.location;
 }
 
 // sub_1404483c0  name: BGSAIWorldLocationRefRadius::GetParentCell  // src: LE_MAP (?GetParentCell@BGSAIWorldLocationRefRadius@@UBEPAVTESObjectCELL@@XZ, matched by vtable slot 0x8 of BGSAIWorldLocationRefRadius)
@@ -472,15 +436,15 @@ TESWorldSpace* BGSAIWorldLocationRefRadius::GetWorldSpace_140448430() {
 // sub_1404484b0: fetch child via sub_14017ed00, test it, release its +0x28 refcount (vfunc +8 on last ref), return bool.
 unsigned int BGSAIWorldLocationRefRadius::IsMobile() {
     SKD_FN(1404484b0);
-    Struct_1404484b0_child* child = 0;  // src: GUESS (high) out param of GetSmartPointer
+    TESObjectREFR* child = 0;  // src: GUESS (high) out param of GetSmartPointer
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->ref, (char**)&child);
-    Struct_1404484b0_child* childPtr = child;  // src: GUESS (medium) alias of the fetched child
+    TESObjectREFR* childPtr = child;  // src: GUESS (medium) alias of the fetched child
     bool isMatch = child && TESObjectREFR_CanBeMoved((char*)child);  // src: GUESS (low) result of CanBeMoved test
     if (childPtr) {
         // Drop our reference; the last release runs the object's destructor vfunc.
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&childPtr->refCount, -1);  // src: GUESS (medium) refcount decrement
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&childPtr->_refCount, -1);  // src: GUESS (medium) refcount decrement
         if ((((unsigned)(oldRefCount - 1)) & 0x3ff) == 0)
-            ((NiRefObject*)&childPtr->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*childPtr))->DeleteThis();
     }
     return (unsigned int)(bool)(isMatch);
 }

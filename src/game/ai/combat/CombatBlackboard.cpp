@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "free_global_block.h"
+#include "combat_blackboard_keys.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -58,14 +59,6 @@ struct Struct_140810470_slotEntry {
 static_assert(sizeof(Struct_140810470_slotEntry) == 0xC, "Struct_140810470_slotEntry layout");
 }
 namespace {
-// Struct_140810470_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140810470_self {
-    unsigned char _pad_0[0x40];
-    unsigned char flags[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBlackboard)
-};
-static_assert(sizeof(Struct_140810470_self) == 0x48, "Struct_140810470_self layout");
-}
-namespace {
 // Struct_140810470_nameStrRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140810470_nameStrRef {
     void* name;  // 00  src: GUESS (medium)
@@ -87,22 +80,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" float BSFixedString_Release(void* p);  // 140eb1100
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" __int64 DestroyCombatBlackboardKeyTables();  // 1417a12e0
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char DAT_1420b96e4[];
-extern "C" char DAT_1420b96e8[];
-extern "C" unsigned long long DAT_14325434c;
-extern "C" unsigned int DAT_143254354;
-extern "C" void* DAT_143254358;
-extern "C" unsigned long long* DAT_143254368;
-extern "C" unsigned long long DAT_14325437c;
-extern "C" unsigned int DAT_143254384;
-extern "C" void* DAT_143254388;
-extern "C" void* DAT_143254398;
-extern "C" int DAT_1432543a0;
 namespace {
 struct ScopedKey {
     unsigned long long val;
@@ -161,16 +139,16 @@ void CombatBlackboard::Destruct_140810320() {
 // sub_140810470: iterate slot table at a1+0x28 (stride 0x18), emit per-entry strings, then append 4-byte tail.
 void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
     SKD_FN(140810470);
-    CombatBlackboard* self /* src: GUESS (medium) */ = (CombatBlackboard*)this;
+    CombatBlackboard* self /* src: GUESS (medium) */ = this;
     // header count minus a second count at 0x10, written as a varint
-    saveBuf->SaveVariableSizedValue(self->mapCapacity - self->mapFree, ctx, extra);
-    unsigned long long slotTableBase = (unsigned long long)self->mapEntries;  // src: GUESS (medium)
+    saveBuf->SaveVariableSizedValue(self->map.capacity - self->map.free, ctx, extra);
+    unsigned long long slotTableBase = (unsigned long long)self->map.entries;  // src: GUESS (medium)
     Struct_140810470_slotEntry* slotEntry = 0;  // src: GUESS (medium)
     unsigned long long slotTableEnd = 0;  // src: GUESS (medium)
     if (slotTableBase) {
         slotEntry = (Struct_140810470_slotEntry*)slotTableBase;
         unsigned char foundActive = 0;  // src: GUESS (medium)
-        slotTableEnd = slotTableBase + 0x18ULL * self->mapCapacity;
+        slotTableEnd = slotTableBase + 0x18ULL * self->map.capacity;
         do {
             // skip entries whose flag at +0x10 is clear
             if ((unsigned long long)slotEntry >= slotTableEnd) break;
@@ -183,8 +161,8 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
     unsigned entryDataOffset;  // src: GUESS (medium)
     char* entryObject;  // src: GUESS (medium)
     for (;;) {
-        unsigned long long tableBase = (unsigned long long)self->mapEntries;  // src: GUESS (medium)
-        unsigned long long tableEnd = tableBase ? tableBase + 0x18ULL * self->mapCapacity : 0ULL;  // src: GUESS (medium)
+        unsigned long long tableBase = (unsigned long long)self->map.entries;  // src: GUESS (medium)
+        unsigned long long tableEnd = tableBase ? tableBase + 0x18ULL * self->map.capacity : 0ULL;  // src: GUESS (medium)
         if ((unsigned long long)slotEntry == tableEnd) break;
         if (slotEntry) {
             entryObject = (char*)((long long*)slotEntry)[0];
@@ -200,7 +178,7 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
         while ((unsigned long long)slotEntry < slotTableEnd && !((long long*)slotEntry)[2]);
     }
     // 4-byte tail from the object at +0x40
-    saveBuf->SaveDataEndian(((Struct_140810470_self*)self)->flags, 4);
+    saveBuf->SaveDataEndian(self->flags, 4);
 }
 
 // sub_140810590  name: CombatBlackboard::LoadGame  // src: LE_MAP (?LoadGame@CombatBlackboard@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -215,31 +193,17 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
         do {
             ScopedKey key;
             loadBuf->LoadStringA_140637c30(&key.val);
-            if (CombatBlackboardKey_ctor_f3270_guard > *epoch) {
-                crt_Init_thread_header(&CombatBlackboardKey_ctor_f3270_guard);
-                if (CombatBlackboardKey_ctor_f3270_guard == -1) {
-                    CombatBlackboardKey_ctor_f3270_static_qword = 0;
-                    CombatBlackboardKey_ctor_f3270_static_int = 0;
-                    CombatBlackboardKey_ctor_f3270_static_ptr = CombatBlackboardKey_ctor_f3270_static_data_2;
-                    CombatBlackboardKey_ctor_f3270_static_ptr_2 = 0;
-                    CombatBlackboardKey_ctor_f3270_static_qword_2 = 0;
-                    CombatBlackboardKey_ctor_f3270_static_int_2 = 0;
-                    CombatBlackboardKey_ctor_f3270_static_ptr_3 = CombatBlackboardKey_ctor_f3270_static_data;
-                    CombatBlackboardKey_ctor_f3270_static_ptr_4 = 0;
-                    crt_atexit(reinterpret_cast<void (*)(void)>(DestroyCombatBlackboardKeyTables));
-                    crt_Init_thread_footer(&CombatBlackboardKey_ctor_f3270_guard);
-                }
-            }
+            CombatBlackboardKeys* const keys = GetCombatBlackboardKeys();
 
             unsigned long long handler = 0;  // src: GUESS (medium) (serializer object looked up by key)
             unsigned int hash = 0;  // src: GUESS (medium) (hash of key)
             BSCRC32_CRC_8Bytes(&hash, key.val);
-            if (CombatBlackboardKey_ctor_f3270_static_ptr_2) {
-                Struct_140810590_entry* entry = (Struct_140810590_entry*)(CombatBlackboardKey_ctor_f3270_static_ptr_2 + 3ULL * (hash & (static_cast<unsigned int>(CombatBlackboardKey_ctor_f3270_static_qword) - 1)));  // src: GUESS (medium) (hash bucket walk)
+            if (((unsigned long long*)keys->byName.entries)) {
+                Struct_140810590_entry* entry = (Struct_140810590_entry*)(((unsigned long long*)keys->byName.entries) + 3ULL * (hash & (static_cast<unsigned int>(keys->byName.capacity) - 1)));  // src: GUESS (medium) (hash bucket walk)
                 if (entry->next) {
                     while (entry->key != key.val) {
                         entry = (Struct_140810590_entry*)entry->next;
-                        if ((unsigned long long*)entry == reinterpret_cast<unsigned long long*>(CombatBlackboardKey_ctor_f3270_static_ptr))
+                        if ((unsigned long long*)entry == reinterpret_cast<unsigned long long*>(keys->byName.endMark))
                             goto found_done;
                     }
                     handler = entry->handler;

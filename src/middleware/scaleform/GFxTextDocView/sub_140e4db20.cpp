@@ -2,15 +2,8 @@
 // sub_140e4db20 -- recompute (and cache at +0x174, keyed by the revision at +0x1c0/+0x178) the index of the
 // first visible row: walk back from the last row while the row's top is above (bottom - viewport + scroll).
 #include "types/GFxTextDocView.h"
+#include "types/GFxTextEditorKit.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e4db20_unk180: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e4db20_unk180 {
-    unsigned char _pad_0[0x88];
-    unsigned char flags;  // 88  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140e4db20_rows: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -72,7 +65,7 @@ extern "C" int sub_140e4db20(GFxTextDocView* self /* src: GUESS (medium) */) {
         int skipCount = 0;  // src: GUESS (low) rows passed while walking back
         char* rows = (char*)(int64_t)self->LineBuffer_Lines;  // src: GUESS (medium) row array
         Struct_140e4db20_row* row = (Struct_140e4db20_row*)((int**)rows)[rowIndex];  // src: GUESS (medium) row at cursor
-        if ((void*)self->pEditorKit == nullptr || (((Struct_140e4db20_unk180*)(void*)self->pEditorKit)->flags & 1) != 0) {
+        if ((void*)self->pEditorKit == nullptr || ((*(unsigned char*)&self->pEditorKit->Flags) & 1) != 0) {
             unsigned rowKind;  // src: GUESS (low) negative-tag rows store a byte here
             if (*(int*)row < 0)
                 rowKind = row->rowKind;

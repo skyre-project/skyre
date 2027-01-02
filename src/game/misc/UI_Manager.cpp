@@ -33,14 +33,6 @@ struct Struct_1415f0720_a1_2 {
 };
 static_assert(sizeof(Struct_1415f0720_a1_2) == 0xD8, "Struct_1415f0720_a1_2 layout");
 }
-namespace {
-// Struct_1415f0720_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415f0720_v6 {
-    unsigned char _pad_0[0xB0];
-    char* textureSlot;  // B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415f0720_v6) == 0xB8, "Struct_1415f0720_v6 layout");
-}
 // Opaque_1415eddb0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415eddb0_ctx;
 namespace {
@@ -139,7 +131,6 @@ struct SharedGuard {
 
 // sub_1415f0720  name: UI_Manager::UI_Manager  // src: GUESS (confidence: high) (returns `this`, zeroes many members, allocates and wires UI_image and other UI subobjects, matches t)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1415f0720: UI_Manager constructor
 char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
     SKD_FN(1415f0720);
     UI_Manager* object /* src: GUESS (low) */ = this;
@@ -161,7 +152,7 @@ char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
 
     UI_image* tileImage = (UI_image*)mm_alloc(0xb8);
     tmp56 = tileImage;
-    Struct_1415f0720_v6* unk78 = (Struct_1415f0720_v6*)(tileImage ? tileImage->Construct(nullptr) : nullptr);
+    UI_image* unk78 = (UI_image*)(tileImage ? tileImage->Construct(nullptr) : nullptr);
     object->borderImage = (char*)unk78;
 
     UIMenuListNode* next = (UIMenuListNode*)g_pListNode_2;
@@ -179,7 +170,7 @@ char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
         data = nullptr;
     }
 found_v8:
-    unk78->textureSlot = (char*)data;
+    unk78->picture = (UIImageTextureSlot *)(char*)data;
     float tileWidth = kFloat_50;
     float tileHeight = tileWidth;
     if (data) {
@@ -194,7 +185,7 @@ found_v8:
     rect0.z = 0;
     rect0.x = tileWidth;
     rect0.y = tileHeight;
-    ((UI_image*)unk78)->vf8(&rect0);
+    unk78->vf8(&rect0);
 
     object->unk88 = menuMode;
     int* unk08 = (int*)object->pageStackEnd;
@@ -251,7 +242,7 @@ found_v8:
         } else {
             uiHomePage = nullptr;
         }
-        object->homePage = (char*)uiHomePage;
+        object->homePage = (UI_page*)(char*)uiHomePage;
 
         UI_detailsPage* uiDetailsPage = (UI_detailsPage*)mm_alloc(0x228);
         tmp56 = uiDetailsPage;
@@ -365,7 +356,7 @@ found_v8:
         }
         *(char**)&object->filterSideBar = (char*)filterSideBar;
         object->offlineLoadOrder = 0;
-        unk18 = object->homePage;
+        unk18 = (char *)object->homePage;
     }
     object->mainPage = unk18;
 

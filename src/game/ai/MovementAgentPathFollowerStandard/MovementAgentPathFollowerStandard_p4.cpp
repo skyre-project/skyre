@@ -3,6 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerStandard.cpp.
 #include "array_element.h"
 #include "types/_nested.h"
+#include "types/BSPathingFaceTarget.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "ni_math.h"
 #include "types/IMovementQueryState.h"
@@ -23,6 +24,7 @@
 #include "types/IMovementState.h"
 #include "types/MovementControllerNPC.h"
 #include "skd_ints.h"
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -84,9 +86,6 @@ struct Struct_1411d1ff0_pathNode {
 static_assert(sizeof(Struct_1411d1ff0_pathNode) == 0x40, "Struct_1411d1ff0_pathNode layout");
 }
 
-// Opaque_1411d1240_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411d1240_r;
-
 namespace {
 // Struct_1411d1ff0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d1ff0_target {
@@ -95,7 +94,6 @@ struct Struct_1411d1ff0_target {
 };
 static_assert(sizeof(Struct_1411d1ff0_target) == 0x18, "Struct_1411d1ff0_target layout");
 }
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPathingSolution_ComputeLocationFromParameter(void* self, float afCurrentSplineParameter, float* out);  // 1411d8b00
 extern "C" bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(char* a1, float* a2, float a3, float* a4, float* a5);  // 141246250
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
@@ -104,10 +102,6 @@ extern "C" char MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget(Movem
 extern "C" void BSPathingFaceTarget_ComputeTargetAngle(void* targetData, const float* origin, const float* a3, float a4, float* outAngles);  // 141244480
 extern "C" float IMovementState_DenormalizeSpeed(IMovementInterface* obj, float scale);  // 1411d6ac0
 extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void** self);  // 1411d25d0
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void sub_1417b60a0();
 extern "C" bool BSNavmeshMath_FindPointOnCircleAtGivenOffsetFromLine(float* pos, float* q, float* vec, float* pt, float dist, float* out);  // 1411fd0e0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* PathIdleData_ctor(char* self);  // 1411d26a0
@@ -119,9 +113,6 @@ extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char DAT_143350a30[];
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_1420ced88[];
-extern "C" char DAT_143350970[];
-extern "C" int DAT_143350978;
-extern "C" char DAT_141abe460[];
 extern "C" char DAT_1420d3f00[];
 // Setting: float at +8
 extern "C" bool IMovementState_CanStrafe(long long* self);  // 1411d69f0
@@ -205,18 +196,6 @@ struct FaceTarget {  // where one looks at the goal
     float angle = FLT_MAX;  // src: GUESS (low)
 };
 
-__forceinline void* FirstIdleFilter() {  // SelectFirstIdleFilter
-    if (_Init_thread_epoch < GetThreadLocalAIInstance_guard) {
-        crt_Init_thread_header(&GetThreadLocalAIInstance_guard);
-        if (GetThreadLocalAIInstance_guard == -1) {
-            *(void**)g_MovementSelectIdleUtils_SelectFirstIdleFilter = (void*)MovementSelectIdleUtils_SelectFirstIdleFilter_vftable;
-            crt_atexit(sub_1417b60a0);
-            crt_Init_thread_footer(&GetThreadLocalAIInstance_guard);
-        }
-    }
-    return g_MovementSelectIdleUtils_SelectFirstIdleFilter;
-}
-
 // It is enough to come within a distance of the goal.
 __forceinline bool IsGoalAnArea(const PathingRequest* request) { return (request->goal.location.clientData & 3) == 1; }  // src: GUESS (medium)
 __forceinline float Square(float x) { return x * x; }
@@ -274,7 +253,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
 
     SelectIdleQuery query = MakeQuery(this, wantedAngles - angles);
     SelectedIdle idle;
-    if (!(unsigned char)selector->SelectIdle(&query, FirstIdleFilter(), &idle)) return false;
+    if (!(unsigned char)selector->SelectIdle(&query, GetSelectFirstIdleFilter(), &idle)) return false;
     const Point3 offset = {cosine * idle.offset.x + sine * idle.offset.y, -sine * idle.offset.x + cosine * idle.offset.y, idle.offset.z};
     Point3 idleEnd = goal;
     if (!IsGoalAnArea(this->request) &&
@@ -412,7 +391,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsPath() {
 
     if (blocked || absErr <= fBackPedalAngle_Pathfinding * deg2rad || !query)
         return keepGoing;  // src: GUESS (low)
-    Opaque_1411d1240_r* r = (Opaque_1411d1240_r*)query->QFaceTarget();
+    BSPathingFaceTarget* r = (BSPathingFaceTarget*)query->QFaceTarget();
     if (BSPathingFaceTarget_HasFaceTarget((char*)r))
         return false;
     return keepGoing;  // src: GUESS (low)

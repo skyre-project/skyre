@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_14151e890_list) == 0x30, "Struct_14151e890_list layo
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14151e890(Struct_14151e890_list* list /* src: GUESS (medium) */, Opaque_14151e890_node* node /* src: GUESS (high) */) {
+// The whole return register is set, not just its low byte, as in the original:
+// its address is used as a function pointer, so a caller may test all of it.
+extern "C" unsigned char sub_14151e890(Struct_14151e890_list* list /* src: GUESS (medium) */, Opaque_14151e890_node* node /* src: GUESS (high) */) {
     Struct_14151e890_newNode* newNode;  // src: GUESS (medium)
     Struct_14151e890_newNode* tail;  // src: GUESS (high)
     newNode = (Struct_14151e890_newNode*)MemoryManager::Instance().Allocate(0x18, 0, false);

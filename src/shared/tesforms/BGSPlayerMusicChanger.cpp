@@ -33,15 +33,6 @@ struct Struct_140737360_newCell {
 static_assert(sizeof(Struct_140737360_newCell) == 0x28, "Struct_140737360_newCell layout");
 }
 
-namespace {
-// Struct_140737360_oldCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140737360_oldCell {
-    unsigned char _pad_0[0x20];
-    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140737360_oldCell) == 0x28, "Struct_140737360_oldCell layout");
-}
-
 extern "C" char DAT_1418fe0c0[];
 extern "C" char DAT_1418e4b78[];
 extern "C" void BSTEventSource_dtor_eab40(void*);  // 1405eab40
@@ -139,7 +130,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
             TESForm* form = TESForm_GetFormByNumericID(handle->cellID);  // src: GUESS (medium)
             if (form && form->formType == FormType::kCell) {
                 Struct_140737360_newCell* newCell = (Struct_140737360_newCell*)TESObjectCELL_GetMusicType((char*)form);  // src: GUESS (low)
-                Struct_140737360_oldCell* oldCell = (Struct_140737360_oldCell*)this->lastCellMusic;  // src: GUESS (medium)
+                BGSMusicType* oldCell = this->lastCellMusic;  // src: GUESS (medium)
                 if ((char*)newCell != (char*)oldCell) {
                     if (oldCell) {
                         // splitlocal_fix: retail stack record rsp+0x28..0x34 {oldPayload +0x0, oldFlag +0x8} as ONE object (were separate locals)
@@ -150,7 +141,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(BGSActorCellEvent* hand
                         using slf_v10_t1 = int;
                         slf_v10_t1& oldFlag = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x8);
                         static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: oldFlag overruns its retail slot");
-                        oldPayload = (char*)&oldCell->musicType;
+                        oldPayload = (char*)&static_cast<BSIMusicType&>(*oldCell);
                         oldFlag = 1;
                         BSTEventSource_Notify_44ca0((char*)&this->musicEventSource, &oldPayload);
                     }

@@ -10,14 +10,6 @@
 #include <stddef.h>
 
 namespace {
-// Struct_140cec380_nb: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
-struct Struct_140cec380_nb {
-    unsigned char _pad_0[0x8];
-    unsigned long long previous;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140cecb60_apPointer: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cecb60_apPointer {
     unsigned long long sizeAndFlags;           // 00  src: GUESS (medium)
@@ -39,9 +31,6 @@ struct Struct_140cecd00_nx {
     unsigned char _pad_0[0x28];
     unsigned long long previous;  // 28  src: GUESS (medium)
 };
-}
-
-namespace {
 }
 
 namespace {
@@ -547,7 +536,7 @@ u64 AbstractHeap::BaseAllocate(u64 size, u64 align, bool exact) {
                 *prev = nps | (pv & FLAGS);
                 if (pfree) AbstractHeap_AddBlockToFreeList(this, prev);
                 sub_140ced290((void*)(a - 0x20), nsz);
-                *(u64*)&((Struct_140cec380_nb*)nb)->previous = (u64)prev;
+                *(u64*)&((HeapBlock*)nb)->previous = (u64)prev;
                 if ((u64)this->blockTail == (u64)blk)
                     *(u64*)&this->blockTail = (u64)nb;
                 else
@@ -559,7 +548,7 @@ u64 AbstractHeap::BaseAllocate(u64 size, u64 align, bool exact) {
             *blk |= a - body - 0x20;
             AbstractHeap_AddBlockToFreeList(this, blk);
             sub_140ced290((void*)(a - 0x20), nsz);
-            *(u64*)&((Struct_140cec380_nb*)nb)->previous = (u64)blk;
+            *(u64*)&((HeapBlock*)nb)->previous = (u64)blk;
             ++*(unsigned int*)&this->numBlocks;
             if ((u64)this->blockTail == (u64)blk)
                 *(u64*)&this->blockTail = (u64)nb;

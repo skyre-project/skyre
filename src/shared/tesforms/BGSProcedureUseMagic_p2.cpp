@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseMagic.cpp.
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BSFixedString.h"
+#include "types/BGSProcessParams.h"
 #include "types/SpellItem.h"
 #include "slot_call.h"
 #include "types/TESForm.h"
@@ -43,24 +45,6 @@ struct Struct_14048f1d0_it {
     char* entryObject;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14048f1d0_it) == 0x10, "Struct_14048f1d0_it layout");
-}
-
-namespace {
-// Struct_14048f1d0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048f1d0_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14048f1d0_ref) == 0x1B, "Struct_14048f1d0_ref layout");
-}
-
-namespace {
-// Struct_14048f1d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048f1d0_unk00 {
-    unsigned char _pad_0[0x30];
-    float deltaTime;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14048f1d0_unk00) == 0x34, "Struct_14048f1d0_unk00 layout");
 }
 
 // Opaque_14048f1d0_fac: an object the code only passes on; src: SHAPE (class not known)
@@ -182,10 +166,8 @@ struct ActionDataBuf {
 }
 // Opaque_14048f0f0_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048f0f0_creatorSlot;
-// Opaque_14048f0f0_useMagicKey: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14048f0f0_useMagicKey;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(void* dst, void* src) throw(...);  // 140eb1250
 extern "C" char DAT_1431ec9e8[];
 extern "C" char DAT_1418d1e08[];
 namespace {
@@ -197,14 +179,6 @@ struct FS {
 // sub_140490310: vtable-dispatched lookup/init on a2 with fallback via sub_14045adc0/sub_14045d070 chain.
 // Opaque_140490310_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140490310_mgr;
-namespace {
-// Struct_140490310_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140490310_owner {
-    unsigned char _pad_0[0xF8];
-    unsigned long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140490310_owner) == 0x100, "Struct_140490310_owner layout");
-}
 namespace {
 // Struct_140490310_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140490310_holder {
@@ -516,7 +490,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (hig
                         do
                             ++it;
                         while ((char*)it < end && !it->entryObject);
-                        Struct_14048f1d0_ref* ref = nullptr;
+                        TESForm* ref = nullptr;
                         BSPointerHandleManagerInterface_GetSmartPointer(&h, (char**)&ref);
                         Actor* other = (Actor*)(ref->formType == 0x3E ? (char*)ref : nullptr);
                         if (other && (char*)other != ((char*)actor) && (char*)other != tref && !((other->formFlags >> 0xB) & 1) &&
@@ -591,7 +565,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (hig
                 case 3: {
                     int cs = caster->state;
                     if (cs == 6 || (unsigned)(cs - 1) <= 3) {
-                        data->castTimer = data->castTimer - ((Struct_14048f1d0_unk00*)ctx->params)->deltaTime;
+                        data->castTimer = data->castTimer - ctx->params->seconds;
                         ((void (*)(char*))vt((char*)caster)[0x98 / 8])((char*)caster);
                         if (data->aimStatus != 3 || !(0.0f >= data->castTimer))
                             break;
@@ -624,7 +598,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (hig
                     break;
                 }
                 case 4: {
-                    float t = data->castTimer - ((Struct_14048f1d0_unk00*)ctx->params)->deltaTime;
+                    float t = data->castTimer - ctx->params->seconds;
                     data->castTimer = t;
                     if (t > 0.0f)
                         break;
@@ -673,7 +647,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (hig
                 actor->SetLookAtTarget(target + 0x54, fCombatAngleTolerance * kFloat_0p01745329, kFloat_1_copy10, kFloat_1_copy10);
                 proc->AimAtTarget(actor, (TESObjectREFR*)target, 0, ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIUseMagicToleranceDegrees)->settingValue * kFloat_0p01745329);
             }
-            if (((Struct_14048f1d0_ref*)target)->formType == 0x3E) {
+            if (((TESForm*)target)->formType == 0x3E) {
                 _InterlockedIncrement((volatile long*)(target + 0x28));
                 retTarget = target;
                 haveTarget = true;
@@ -701,7 +675,7 @@ void BGSProcedureUseMagic::InitSDM() {
     SKD_FN(14048f0f0);
     {
         FS tmp;  // src: GUESS (low)
-        Opaque_14048f0f0_useMagicKey* useMagicKey = (Opaque_14048f0f0_useMagicKey*)BSFixedString_ctor_b0f90(&tmp, "UseMagic");  // src: GUESS (medium)
+        BSFixedString* useMagicKey = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, "UseMagic");  // src: GUESS (medium)
         BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName, useMagicKey);
     }
     // per-thread slot lookup; guard is re-checked per thread before registering
@@ -714,7 +688,7 @@ u64 BGSProcedureUseMagic::ProcessLow(u64* arContext /* name src: FO4_PDB */) {
     SKD_FN(140490310);
     char* self /* src: GUESS (medium) */ = (char*)this;
     u64 lookupResult = arContext[0];  // src: GUESS (medium)
-    Struct_140490310_owner* owner = (Struct_140490310_owner*)*(char**)(*arContext);  // src: GUESS (medium)
+    Actor* owner = (Actor*)*(char**)(*arContext);  // src: GUESS (medium)
     if (owner->currentProcess) {
         Struct_140490310_holder* holder = (Struct_140490310_holder*)arContext[1];  // src: GUESS (medium)
         void** handler = (void**)holder->handler;  // src: GUESS (medium)

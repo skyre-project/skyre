@@ -2,19 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d95fd0: processes an input event and queues a 2-arg callback with sub_140d95000
 #include "types/GFxTextDocView.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxEditTextCharacter.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d95fd0_v6_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d95fd0_v6_b {
-    unsigned char _pad_0[0x2B4C];
-    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d95fd0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -67,7 +60,7 @@ struct Val32 {
 extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src: GUESS (low) */, uint32_t* keyMaskWord /* src: GUESS (low) */) {
     Struct_140d95fd0_v6* movieRoot = (Struct_140d95fd0_v6*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
     int v9_off = ((signed char*)eventData)[0xB];
-    uint64_t keyboardGroup = *(uint8_t*)&((Struct_140d95fd0_v6_b*)((char*)movieRoot + v9_off))->focusGroupIndexes;
+    uint64_t keyboardGroup = *(uint8_t*)&((GFxMovieRoot*)((char*)movieRoot + v9_off))->FocusGroupIndexes;
     uint32_t keyMaskBit = 1u << (uint8_t)keyboardGroup;
 
     if ((uint16_t)(*keyMaskWord & keyMaskBit) != 0 || !movieRoot)

@@ -1,7 +1,9 @@
 // name: hkbRagdollDriver::mapHighResPoseLocalToLowResPoseWorld  // src: HAVOK_SDK (declared in hkbRagdollDriver.h; maps the pose, then takes it to world space)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Bump-allocates two 0x30-scaled scratch blocks from the TLS Lifo arena, runs the record init/copy helpers, and releases the blocks.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryRouter.h"
+#include "types/_hk.h"
 #include "types/hkaSkeletonMapper.h"
 #include "types/hkaSkeleton.h"
 #include "types/Struct_140ac6ce0.h"
@@ -71,10 +73,8 @@ extern "C" void hkaSkeletonMapper_mapPose_ecaa0(hkaSkeletonMapper* a, void* b, v
 extern "C" void hkQsTransform_SetMulArray(unsigned int n, void* a, void* b, void* c);  // 140bf1440
 
 struct Opaque_140ac9510_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140ac9510_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140ac9510_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int* sub_140ac9510(Struct_140ac6ce0* self, Opaque_140ac9510_a2* highResPoseLocal, Opaque_140ac9510_a3* worldFromModel, Opaque_140ac9510_a4* lowResPoseWorld) {
+extern "C" unsigned int* sub_140ac9510(Struct_140ac6ce0* self, Opaque_140ac9510_a2* highResPoseLocal, clib::hkQsTransformf* worldFromModel, clib::hkQsTransformf* lowResPoseWorld) {
     Struct_140ac9510_p* p = (Struct_140ac9510_p*)self->unk80;
     p = (Struct_140ac9510_p*)p->mappingData;
     hkaSkeletonMapper* unk30 = (hkaSkeletonMapper*)p->mapper;

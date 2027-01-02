@@ -69,14 +69,6 @@ static unsigned* dataPtr(unsigned* arr /* src: GUESS (medium) */) {
     return ((int)*arr < 0) ? (arr + 2) : ((Struct_1401dc190_dataPtr_arr*)arr)->unk08;
 }
 namespace {
-// Struct_1401dc3e0_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1401dc3e0_entry {
-    unsigned long long faction;           // 00  src: GUESS (medium)
-    unsigned char rank;                // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401dc3e0_entry) == 0x10, "Struct_1401dc3e0_entry layout");
-}
-namespace {
 // Struct_1401dc3e0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dc3e0_self {
     unsigned char _pad_0[0x8];
@@ -201,12 +193,12 @@ void FactionUtil::CopyFactionArray(unsigned* self, clib::BSTArray<void>* src /* 
         unsigned count = src->size;  // src: GUESS (medium)
         char* entryEnd = count ? (char*)((Struct_1401dc3e0_data_el*)src->data)[(unsigned long long)count].factionRank : 0;  // src: GUESS (medium)
         if (entryEnd == entry) break;
-        if (((Struct_1401dc3e0_entry*)entry)->rank != 0xff) {
+        if ((*(unsigned char*)&((clib::FACTION_RANK*)entry)->rank) != 0xff) {
             Functor functor(self);  // src: GUESS (medium)
             unsigned slot = ((unsigned (*)(void*, void*, unsigned, unsigned))BSTArrayBase_AddUninitialized)(self + 0x102, &functor, *self & 0x7fffffff, 8);  // src: GUESS (medium)
             if (slot != 0xffffffff) {
                 char* dataBase = (int)*self < 0 ? (char*)&((Struct_1401dc3e0_self*)self)->entries : ((Struct_1401dc3e0_self*)self)->entries;  // src: GUESS (medium)
-                ((unsigned long long*)dataBase)[(unsigned long long)slot] = ((Struct_1401dc3e0_entry*)entry)->faction;
+                ((unsigned long long*)dataBase)[(unsigned long long)slot] = (*(unsigned long long*)&((clib::FACTION_RANK*)entry)->faction);
             }
         }
         entry += 0x10;

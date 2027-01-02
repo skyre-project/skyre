@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SaveStorageWrapper;  // classhdr: method type
 struct SkyrimScript___A0xa72c052e__DisableFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -21,7 +22,7 @@ struct SkyrimScript___A0xa72c052e__DisableFunctor {
     uint32_t referenceFormID;                 // 14  std::uint32_t  // src: GUESS (confidence: high) (read as a form ID from the save and looked up as the reference)
     uint8_t flags;                            // 18  std::uint8_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_19[0x7];
-    void* vm;                                 // 20  // src: FO4_PDB (confidence: medium) DisableFunctor::pVM (virtual machine pointer kept by the functor)
+    BSScript__IVirtualMachine* vm;            // 20  // src: FO4_PDB (confidence: medium) DisableFunctor::pVM (virtual machine pointer kept by the functor)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* sub_140a42aa0(unsigned long long* outBuf /* src: GUESS (medium) */); // sub_140a42aa0

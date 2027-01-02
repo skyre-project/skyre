@@ -146,11 +146,11 @@ extern "C" Client* sub_141345670(Client* self, const ServerTable* servers, const
     self->unkb648 = 10;
     self->requestQueues = &self->requests;
     self->unkb658 = network->unk0024;
-    self->unkb659 = network->unk1430;
-    self->unkb660 = network->unk1438;
-    self->unkb668 = network->unk1440;
-    self->unkb670[0] = network->unk1448;
-    self->unkb670[1] = network->unk1450;
+    self->unkb659 = network->unk1430.unk00;
+    self->unkb660 = network->unk1430.unk08;
+    self->unkb668 = network->unk1430.unk10;
+    self->unkb670[0] = network->unk1430.unk18;
+    self->unkb670[1] = network->unk1430.unk20;
     self->unkb680[0] = nullptr;
     self->unkb680[1] = nullptr;
     bnet_CriticalSection_ctor(&self->unkb790);

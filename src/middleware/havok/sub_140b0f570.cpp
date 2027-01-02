@@ -1,5 +1,6 @@
 // name: hkbFootIkModifier::averagePoints  // src: GUESS (confidence: medium) (sum of a3 vectors times 1 / a3; only caller sub_140b0ec40, the plane fit of the foot IK ground alignment)
 // Computes the centre of a set of points.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 
 struct hkbFootIkModifier;

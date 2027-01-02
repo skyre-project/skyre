@@ -1,6 +1,7 @@
 // name: BSPlatform::Mods_CreateContent  // src: GUESS (confidence: medium) (writes the text "bnet::Mods::CreateContent" to the log for the service call it makes)
 // sub_1412c4f00: initiates bnet::Mods::CreateContent and wraps the result in a BSAsyncRequest
 #include "types/MemoryManager.h"
+#include "types/BSPlatform__BSAsyncRequestBase.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -29,15 +30,6 @@ struct Struct_1412c4f00_callable {
     unsigned char _pad_4B1[0x7];
 };
 static_assert(sizeof(Struct_1412c4f00_callable) == 0x4B8, "Struct_1412c4f00_callable layout");
-}
-
-namespace {
-// Struct_1412c4f00_asyncReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c4f00_asyncReq {
-    unsigned char _pad_0[0x48];
-    unsigned char callbackStorage[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c4f00_asyncReq) == 0x50, "Struct_1412c4f00_asyncReq layout");
 }
 
 namespace {
@@ -173,11 +165,11 @@ extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* owner /* src: GUESS (medi
 
         result = req.handle;
         if (result != ~0ull) {
-            Struct_1412c4f00_asyncReq* asyncReq = (Struct_1412c4f00_asyncReq*)MemoryManager::Instance().Allocate(0x88, 0, false);
+            BSPlatform__BSAsyncRequestBase* asyncReq = (BSPlatform__BSAsyncRequestBase*)MemoryManager::Instance().Allocate(0x88, 0, false);
             if (asyncReq) {
                 BSAsyncRequestBase_ctor((void**)asyncReq, &req);
                 *(void**)asyncReq = vtbl_141ad1940;
-                StdFunc* dstFunc = (StdFunc*)&asyncReq->callbackStorage;
+                StdFunc* dstFunc = (StdFunc*)&asyncReq->unk48;
                 dstFunc->impl = nullptr;
                 void* srcImpl = callback->impl;
                 if (srcImpl) {

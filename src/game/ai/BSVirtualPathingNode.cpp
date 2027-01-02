@@ -1,6 +1,7 @@
 // BSVirtualPathingNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSVirtualPathingNode.h
 #include "types/BSVirtualPathingNode.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/MovementMessageActivateDoor.h"
 #include "types/BSPathingLocation.h"
@@ -43,37 +44,14 @@ extern "C" void BSPathingLocation_Read(void* self, PathingStreamLoadGame* aStrea
 extern "C" char sub_14079adb0(PathingStreamLoadGame* self, void* field);
 struct BSPathingStreamWrite;
 extern "C" void BSPathingLocation_Write(void* self, BSPathingStreamWrite* aStream);
-namespace {
-// Struct_141203b50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141203b50_self {
-    unsigned char _pad_0[0x2B];
-    unsigned char flags[0x5];  // 2B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141203b50_self) == 0x30, "Struct_141203b50_self layout");
-}
 struct Rec;
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);
-namespace {
-// Struct_141203c00_old: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141203c00_old {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141203c00_old) == 0x10, "Struct_141203c00_old layout");
-}
 namespace {
 // Struct_141203c00_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141203c00_dst {
     void* ptr;  // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>::pPtr)
 };
 static_assert(sizeof(Struct_141203c00_dst) == 0x8, "Struct_141203c00_dst layout");
-}
-namespace {
-// Struct_141203bc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141203bc0_obj {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_141203bc0_obj) == 0x8, "Struct_141203bc0_obj layout");
 }
 extern "C" int MovementMessageActivateDoor_GetClassType(void);
 
@@ -245,13 +223,13 @@ char BSVirtualPathingNode::SetLocation(void* arLocation__p) {
     SKD_FN(141203b50);
     Rec* self /* src: GUESS (high) */ = (Rec*)this;
     const Rec* arLocation /* name src: FO4_PDB */ = (const Rec*)arLocation__p;
-    unsigned char flags = *((unsigned char*)((Struct_141203b50_self*)self)->flags);  // src: GUESS (medium)
+    unsigned char flags = *((unsigned char*)&((BSVirtualPathingNode*)self)->clientData);  // src: GUESS (medium)
     BSPathingLocation_assign(self, arLocation);
     unsigned char newFlags = flags | 2;  // src: GUESS (medium)
     char result = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self);  // src: GUESS (medium)
     if (result)
         newFlags |= 1;
-    *((unsigned char*)((Struct_141203b50_self*)self)->flags) = newFlags;
+    *((unsigned char*)&((BSVirtualPathingNode*)self)->clientData) = newFlags;
     return result;
 }
 
@@ -271,7 +249,7 @@ char BSVirtualPathingNode::GetActionAtNode(void* dst__p) {
     SKD_FN(141203c00);
     BSVirtualPathingNode* self /* src: GUESS (medium) */ = this;
     Struct_141203c00_dst* dst /* src: GUESS (medium) */ = (Struct_141203c00_dst*)dst__p;
-    MovementMessage* src = (MovementMessage*)self->actionAtNode;  // src: GUESS (medium)
+    MovementMessage* src = self->actionAtNode;  // src: GUESS (medium)
     if (!src)
         return 0;
     void* old = dst->ptr;  // src: GUESS (medium)
@@ -280,7 +258,7 @@ char BSVirtualPathingNode::GetActionAtNode(void* dst__p) {
         dst->ptr = src;
         if (old) {
             // Last reference dropped on the old object: call its release slot.
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_141203c00_old*)old)->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)old)->refCount, -1) == 1)
                 ((PolymorphicObject*)old)->DeletingDtor(1);
         }
     }
@@ -307,10 +285,10 @@ BSVirtualPathingNode* BSVirtualPathingNode::Copy() {
 // sub_141203bc0: compare vslot1 of self->+0x30 object against sub_141217570().
 unsigned char BSVirtualPathingNode::IsVirtualTeleportDoorNode() {
     SKD_FN(141203bc0);
-    BSVirtualPathingNode* self /* src: GUESS (medium) */ = (BSVirtualPathingNode*)this;
-    Struct_141203bc0_obj* obj = (Struct_141203bc0_obj*)*(void***)&self->actionAtNode;  // src: GUESS (medium) (object stored at +0x30)
+    BSVirtualPathingNode* self /* src: GUESS (medium) */ = this;
+    MovementMessage* obj = self->actionAtNode;  // src: GUESS (medium) (object stored at +0x30)
     if (obj != 0) {
-        int vslot1Result = ((MovementMessage*)obj)->GetType();  // src: GUESS (medium) (result of vtable slot 1)
+        int vslot1Result = obj->GetType();  // src: GUESS (medium) (result of vtable slot 1)
         int expected = MovementMessageActivateDoor_GetClassType();  // src: GUESS (low) (returns a comparison value); known name GetMovementMessageActivateDoorId
         if (vslot1Result == expected) return 1;
     }

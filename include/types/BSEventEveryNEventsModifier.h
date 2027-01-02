@@ -14,6 +14,7 @@
 #include "types/_hk.h"
 #include "types/hkbModifier.h"
 
+struct hkbEventPayload;
 struct hkbVariableBindingSet;
 struct BSEventEveryNEventsModifier;
 
@@ -61,10 +62,10 @@ struct BSEventEveryNEventsModifier : public hkbModifier {
 
     uint32_t eventToCheckForId;               // 50  std::uint32_t  // src: EXE +0x50 (old: unk50)
     unsigned char _pad_54[0x4];
-    void* eventToCheckForPayload;             // 58  // src: EXE +0x58 (old: unk58)
+    hkbEventPayload* eventToCheckForPayload;  // 58  // src: EXE +0x58 (old: unk58)  // type src: FO4_PDB
     int32_t eventToSendId;                    // 60  std::int32_t  // src: EXE +0x60 (old: unk60)
     unsigned char _pad_64[0x4];
-    void* eventToSendPayload;                 // 68  // src: EXE +0x68 (old: unk68)
+    hkbEventPayload* eventToSendPayload;      // 68  // src: EXE +0x68 (old: unk68)  // type src: FO4_PDB
     int8_t numberOfEventsBeforeSend;          // 70  std::int8_t  // src: EXE +0x70 (old: unk70)
     int8_t minimumNumberOfEventsBeforeSend;   // 71  std::int8_t  // src: EXE +0x71 (old: unk71)
     int8_t randomizeNumberOfEvents;           // 72  std::int8_t  // src: EXE +0x72 (old: unk72)

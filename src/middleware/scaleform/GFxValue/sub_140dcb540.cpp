@@ -1,38 +1,13 @@
 // name: GASSharedObjectProto::Flush  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.250, 1 matched callees agree; declared static void GASSharedObjectProto::Flush(GASFnCall const &))
 // Reconstructs sub_140dcb540 (SharedObject size getter)
 #include "types/GASGlobalContext.h"
+#include "types/GASObject.h"
+#include "types/GASStringNode.h"
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
 #include <stddef.h>
-
-namespace {
-// Struct_140dcb540_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcb540_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dcb540_obj) == 0x28, "Struct_140dcb540_obj layout");
-}
-
-namespace {
-// Struct_140dcb540_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcb540_target {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dcb540_target) == 0x28, "Struct_140dcb540_target layout");
-}
-
-namespace {
-// Struct_140dcb540_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dcb540_str {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dcb540_str) == 0x14, "Struct_140dcb540_str layout");
-}
 
 namespace {
 struct Obj {};
@@ -65,7 +40,7 @@ extern "C" void sub_140dcb540(GASFnCall* fnCall /* src: GUESS (high) */) {
     }
 
     char* p = (char*)fnCall->ThisPtr;
-    Struct_140dcb540_obj* obj = (Struct_140dcb540_obj*)(p ? (p - 0x20) : nullptr);
+    GASObject* obj = (GASObject*)(p ? (p - 0x20) : nullptr);
     if (!obj) {
         return;
     }
@@ -76,23 +51,23 @@ extern "C" void sub_140dcb540(GASFnCall* fnCall /* src: GUESS (high) */) {
 
     GASGlobalContext* strMgr = vm->StringContext_pContext;
     char* pool = (char*)(void*)strMgr->StringManager;
-    Struct_140dcb540_str* str = (Struct_140dcb540_str*)GASStringManager_CreateConstStringNode(pool, "data", 4, 0);
-    ++str->refCount;
+    GASStringNode* str = (GASStringNode*)GASStringManager_CreateConstStringNode(pool, "data", 4, 0);
+    ++(*(unsigned int*)&str->RefCount);
 
-    ((void(__fastcall*)(char*, char*, unsigned long long**, char*))GASObjectInterface_GetMember)((char*)&obj->objectInterface, (char*)vm, (unsigned long long**)&str, val);
+    ((void(__fastcall*)(char*, char*, unsigned long long**, char*))GASObjectInterface_GetMember)((char*)&obj->objectInterfaceVtable, (char*)vm, (unsigned long long**)&str, val);
 
-    if (--str->refCount == 0) {
+    if (--(*(unsigned int*)&str->RefCount) == 0) {
         GASStringNode_ReleaseNode((Obj*)str);
     }
 
-    Struct_140dcb540_target* target = (Struct_140dcb540_target*)GASValue_ToObject(val, (char*)vm);
+    GASObject* target = (GASObject*)GASValue_ToObject(val, (char*)vm);
 
     Visitor vis;
     vis.vtbl = off_141A37BC8;
     vis.vm = vm;
     vis.count = 0;
 
-    char* t = (char*)&target->objectInterface;
+    char* t = (char*)&target->objectInterfaceVtable;
     (*(void(__fastcall**)(char*, char*, Visitor*, uint64_t, uint64_t))(*(uint64_t*)t + 0x40))(
         t,
         (char*)&(GASGlobalContext*)vm->StringContext_pContext,

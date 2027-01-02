@@ -1,6 +1,9 @@
 // name: hkpSingleThreadedJobsOnIsland::cpuFireJacobianSetupCallbackJob  // src: LE_MAP (?cpuFireJacobianSetupCallbackJob@hkpSingleThreadedJobsOnIsland@@SA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV3@AAUJobQueueEntry@3@@Z, matched by unique string "StConstraintCallbacks")
 // Integrates constraint callbacks via TLS-tagged scratch buffers, then tail-calls sub_140bf9980.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkJobQueue.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_1410db0c0.h"
 #include "types/Struct_14110a1b0.h"
@@ -61,17 +64,6 @@ static_assert(sizeof(Struct_14110ac40_a1) == 0x18, "Struct_14110ac40_a1 layout")
 }
 
 namespace {
-// Struct_14110ac40_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110ac40_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long startTime;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110ac40_Value) == 0x20, "Struct_14110ac40_Value layout");
-}
-
-namespace {
 // Struct_14110ac40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110ac40_p {
     void* name;                        // 00  src: GUESS (medium)
@@ -80,16 +72,6 @@ struct Struct_14110ac40_p {
     void* sectionName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110ac40_p) == 0x18, "Struct_14110ac40_p layout");
-}
-
-namespace {
-// Struct_14110ac40_p2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110ac40_p2 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14110ac40_p2) == 0x10, "Struct_14110ac40_p2 layout");
 }
 
 namespace {
@@ -143,17 +125,6 @@ struct Struct_14110ac40_v23 {
 static_assert(sizeof(Struct_14110ac40_v23) == 0x30, "Struct_14110ac40_v23 layout");
 }
 
-namespace {
-// Struct_14110ac40_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110ac40_v27 {
-    unsigned char _pad_0[0x8];
-    unsigned long long stopTime;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110ac40_v27) == 0x20, "Struct_14110ac40_v27 layout");
-}
-
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int);  // 140bf9980
 extern "C" __int64 hkSimpleContactConstraintData_fireCallbacks(void*, void*, void*, int);  // 140b8d310
@@ -163,9 +134,8 @@ extern "C" char str_1419f5970[];
 extern "C" char DAT_141a980a8[];
 extern "C" char str_1419ba240[];
 
-struct Opaque_14110ac40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* jobIn /* src: GUESS (low) */) {
+extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, hkJobQueue* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* jobIn /* src: GUESS (low) */) {
     Struct_14110a1b0* o = (Struct_14110a1b0*)jobIn->taskHeader;
     __m128i loc[10];
     for (int k = 0; k < 10; k++)
@@ -173,14 +143,14 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
     unsigned long long* q = (unsigned long long*)loc;
 
     if (o->callbackConstraintCount > 0) {
-        Struct_14110ac40_Value* Value = (Struct_14110ac40_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        unsigned long long startTime = Value->startTime;
-        if (startTime < Value->end) {
+        hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        unsigned long long startTime = (unsigned long long)Value->end;
+        if (startTime < ((unsigned long long)Value->capacityMinusPadding)) {
             Struct_14110ac40_p* p = (Struct_14110ac40_p*)startTime;
             p->name = str_LtIntegrate;
             p->sectionName = str_StConstraintCallbacks;
             p->timestamp = __rdtsc();
-            Value->startTime = startTime + 0x18;
+            Value->end = (char *)(startTime + 0x18);
         }
         int cnt = 0;
         if (o->callbackConstraintCount > 0) {
@@ -221,13 +191,13 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
         h->blockFree(arrBase, 0x10 * countSnap);
         o->callbackConstraints = 0;
         o->callbackConstraintCount = 0;
-        Struct_14110ac40_v27* stopRec = (Struct_14110ac40_v27*)TlsGetValue(hkMonitorStream_m_instance);
-        unsigned long long stopTime = stopRec->stopTime;
-        if (stopTime < stopRec->end) {
-            Struct_14110ac40_p2* markRec = (Struct_14110ac40_p2*)stopTime;
-            markRec->name = str_lt;
-            markRec->timestamp = __rdtsc();
-            stopRec->stopTime = stopTime + 0x10;
+        hkMonitorStream* stopRec = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        unsigned long long stopTime = (unsigned long long)stopRec->end;
+        if (stopTime < ((unsigned long long)stopRec->capacityMinusPadding)) {
+            hkMonitorStream__TimerCommand* markRec = (hkMonitorStream__TimerCommand*)stopTime;
+            markRec->name = (const char *)str_lt;
+            markRec->timeStamp = __rdtsc();
+            stopRec->end = (char *)(stopTime + 0x10);
         }
     }
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);

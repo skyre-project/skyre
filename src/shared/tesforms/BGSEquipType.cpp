@@ -22,15 +22,6 @@ struct BGSEquipType;
 struct TESFile;
 struct TESForm;
 
-namespace {
-// Struct_1401d72b0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d72b0_vtbl {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401d72b0_vtbl) == 0x30, "Struct_1401d72b0_vtbl layout");
-}
-
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d00
@@ -69,13 +60,13 @@ BGSEquipType* BGSEquipType::InitEquipSlotFromEquipType(BaseFormComponent* apCopy
     BGSEquipType* equipType = (BGSEquipType*)RTDynamicCast_a97da(apCopyFC, 0, BaseFormComponent_TypeDescriptor, BGSEquipType_TypeDescriptor, 0);  // src: GUESS (medium)
     if (!equipType)
         return equipType;  // src: GUESS (low)
-    Struct_1401d72b0_vtbl* vtbl = (Struct_1401d72b0_vtbl*)*(void***)this;  // src: GUESS (medium)
+    BGSEquipType_vtbl* vtbl = (BGSEquipType_vtbl*)*(void***)this;  // src: GUESS (medium)
     BGSEquipSlot* value = equipType->GetEquipSlot();  // src: GUESS (low)
-    return (BGSEquipType*)(((void* (*)(void*, void*))((const BGSEquipType_vtbl*)vtbl)->SetEquipSlot)(this, value));
+    return (BGSEquipType*)(((void* (*)(void*, void*))vtbl->SetEquipSlot)(this, value));
 }
 
 // sub_1401d75c0  name: BGSEquipType::~BGSEquipType  // src: COMMONLIB (vtable slot 0x0: ~BGSEquipType() override)
-// BaseFormComponent scalar deleting destructor: set vtable, optionally free (size 16), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEquipType* BGSEquipType::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401d75c0);
     *(char**)this = BaseFormComponent_vftable;

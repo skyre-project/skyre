@@ -2,6 +2,7 @@
 // sub_14111e030: clears the w flag of every vertex, then for every triple of unmarked vertices that lie on one line marks
 // the one in the middle (w = 1.0) and finally hands the array to the function that removes the marked vertices.
 #include <xmmintrin.h>
+#include "types/_nested.h"
 
 namespace {
 // one vertex, w is used as the "remove" flag; src: SHAPE (MOVAPS on 16-byte elements, flag at +0xC)
@@ -14,15 +15,9 @@ struct alignas(16) Struct_14111e030_vertex {
 static_assert(sizeof(Struct_14111e030_vertex) == 0x10, "Struct_14111e030_vertex layout");
 
 // hkArray-like vertex array; src: SHAPE (data at 0, size at 8)
-struct Struct_14111e030_vertices {
-    Struct_14111e030_vertex* data;      // 00
-    int size;                           // 08
-    int unkC;                           // 0C
-};
-static_assert(sizeof(Struct_14111e030_vertices) == 0x10, "Struct_14111e030_vertices layout");
 }
 
-extern "C" void hkGeomConvexHullBuilder_compactVertices(Struct_14111e030_vertices* vertices);  // 1411192d0: removeFlaggedVertices
+extern "C" void hkGeomConvexHullBuilder_compactVertices(clib::hkArray* vertices);  // 1411192d0: removeFlaggedVertices
 
 namespace {
 
@@ -66,15 +61,15 @@ static __forceinline bool IsRemoved(float w) { return !(w < 1.0f || w > 1.0f); }
 
 }  // namespace
 
-extern "C" void sub_14111e030(Struct_14111e030_vertices* vertices /* src: GUESS (high) */,
+extern "C" void sub_14111e030(clib::hkArray* vertices /* src: GUESS (high) */,
                               float degenerateTolerance /* src: GUESS (high) */) {
     for (int i = 0; i < vertices->size; ++i)
-        vertices->data[i].w = 0.0f;
+        ((Struct_14111e030_vertex *)vertices->data)[i].w = 0.0f;
 
     for (int i = 0; i < vertices->size; ++i) {
         for (int j = i + 1; j < vertices->size; ++j) {
             for (int k = j + 1; k < vertices->size; ++k) {
-                Struct_14111e030_vertex* data = vertices->data;
+                Struct_14111e030_vertex* data = (Struct_14111e030_vertex *)vertices->data;
                 if (IsRemoved(data[i].w) || IsRemoved(data[j].w) || IsRemoved(data[k].w))
                     continue;
 

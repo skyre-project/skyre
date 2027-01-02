@@ -1,5 +1,6 @@
 // name: ComputeParticleDirectionOffset  // src: GUESS (confidence: low) (normalizes dir, negates it for sub_1405691d0, writes a transformed offset to out)
 // Normalize dir, get the origin offset along -dir via sub_1405691d0, then combine with xform into out.
+#include <math.h>
 #include <intrin.h>
 
 extern "C" void CombatUtilities_GetCapsuleSupportPoint(float* out /* src: GUESS (medium) */, float* a /* src: GUESS (low) */, float* v /* src: GUESS (medium) */);  // 1405691d0
@@ -9,7 +10,7 @@ extern "C" float* sub_14056b320(float* out /* src: GUESS (medium) */, float* xfo
     float dirX = dir[0];  // src: GUESS (medium)
     float dirY = dir[1];  // src: GUESS (medium)
     float dirZ = dir[2];  // src: GUESS (medium)
-    float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dirY * dirY + dirX * dirX) + dirZ * dirZ)));  // src: GUESS (medium)
+    float dirLen = sqrtf((dirY * dirY + dirX * dirX) + dirZ * dirZ);  // src: GUESS (medium)
     float normX, normY, normZ;  // src: GUESS (medium)
     if (dirLen > 0.000001f) {
         float inv = 1.0f / dirLen;

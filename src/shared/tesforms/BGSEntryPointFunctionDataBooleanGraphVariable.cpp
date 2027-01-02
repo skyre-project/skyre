@@ -2,6 +2,9 @@
 // Layout: types/BGSEntryPointFunctionDataBooleanGraphVariable.h
 #include "mem_context.h"
 #include "types/IAnimationGraphManagerHolder.h"
+#include "types/TESForm.h"
+#include "engine_views.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14038e660.h"
@@ -10,34 +13,6 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14038e660_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038e660_base {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_14038e660_base) == 0x76C, "Struct_14038e660_base layout");
-}
-
-namespace {
-// Struct_14038e660_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038e660_held {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14038e660_held) == 0x10, "Struct_14038e660_held layout");
-}
-
-namespace {
-// Struct_14038e660_apOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14038e660_apOwner {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038e660_apOwner) == 0x1B, "Struct_14038e660_apOwner layout");
-}
 
 namespace {
 // Struct_14038e660_target: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -50,15 +25,6 @@ static_assert(sizeof(Struct_14038e660_target) == 0x40, "Struct_14038e660_target 
 
 // Opaque_14038e660_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14038e660_entry;
-
-namespace {
-// Struct_14038e660_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038e660_guard {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038e660_guard) == 0x8, "Struct_14038e660_guard layout");
-}
 
 namespace {
 // Struct_14038e660_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -112,7 +78,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
     if (!apOwner)
         return;
     Struct_14038e660_target* target = 0;  // src: GUESS (medium)  -- refr only when its type byte at +0x1A is 0x3E
-    if (((Struct_14038e660_apOwner*)apOwner)->formType == 0x3E)
+    if (((TESForm*)apOwner)->formType == 0x3E)
         target = (Struct_14038e660_target*)apOwner;
     if (target && apPerkEntry) {
         int entryId = apPerkEntry->unk10;  // src: GUESS (medium)
@@ -120,11 +86,11 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
         if (((IAnimationGraphManagerHolder*)&target->graphHolder)->GetAnimationGraphManagerImpl(&listHolder)) {
             Struct_14038e660_list* list = (Struct_14038e660_list*)listHolder;  // src: GUESS (medium)
             ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-            Struct_14038e660_base* base = (Struct_14038e660_base*)tls[g_tls_index];
-            int* tlsSlot = &base->memContext;  // src: GUESS (medium)  -- thread-local dispatch flag
+            ModuleTlsBlock* base = tls[g_tls_index];
+            int* tlsSlot = (int*)&base->memContext;  // src: GUESS (medium)  -- thread-local dispatch flag
             int savedSlot = *tlsSlot;  // src: GUESS (medium)
             *tlsSlot = 0x3A;
-            Struct_14038e660_guard* guard = 0;  // src: GUESS (medium)
+            clib::BSSpinLock* guard = 0;  // src: GUESS (medium)
             BSAutoLock_BSSpinLock_ctor((void**)&guard, &list->lock);  // BSAutoLock<BSSpinLock>
             for (unsigned idx = 0; idx < list->count; ++idx) {
                 char* items = (char*)&list->items;  // src: GUESS (low)
@@ -134,7 +100,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
                 if (entry)
                     BGSEntryPoint_HandleEntryPoint(entryId, (Obj*)target, (void*)entry);
             }
-            Struct_14038e660_guard* guardOwner = guard;  // src: GUESS (medium)
+            clib::BSSpinLock* guardOwner = guard;  // src: GUESS (medium)
             if (guardOwner) {
                 _mm_lfence();
                 if (guardOwner->owningThread == GetCurrentThreadId()) {
@@ -149,7 +115,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
             }
             *tlsSlot = savedSlot;
         }
-        Struct_14038e660_held* held = (Struct_14038e660_held*)listHolder;  // src: GUESS (medium)
+        CountedObject* held = (CountedObject*)listHolder;  // src: GUESS (medium)
         if (listHolder) {
             if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
                 ((PolymorphicObject*)held)->DeletingDtor(1);
@@ -158,7 +124,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
 }
 
 // sub_14038ec30  name: BGSEntryPointFunctionDataBooleanGraphVariable::`scalar deleting destructor'  // src: LE_MAP (??_GBGSEntryPointFunctionDataBooleanGraphVariable@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSEntryPointFunctionDataBooleanGraphVariable)
-// BGSEntryPointFunctionData scalar deleting dtor: sets vptr, runs member dtor at +8, optionally frees 0x18 bytes.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEntryPointFunctionDataBooleanGraphVariable* BGSEntryPointFunctionDataBooleanGraphVariable::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14038ec30);
     FreeBlockAndNull((void**)this + 1);  // src: GUESS (low)

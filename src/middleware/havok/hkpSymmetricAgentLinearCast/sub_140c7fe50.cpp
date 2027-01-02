@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkpShapeCollectionAgent.h"
 
 extern "C" char DAT_141a19ad8[];
 extern "C" float DAT_141867468;
@@ -17,8 +18,7 @@ struct FlipCtx {
 }
 
 // fwdwidth fix: retail forwards rcx/r9 untouched (no 32-bit op) into sub_140c8daa0 (mov rsi,rcx), which uses it as a 64-bit pointer -- widened from int.
-struct Opaque_140c7fe50_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_140c7fe50(Opaque_140c7fe50_a1* self, long long bodyA, long long bodyB, long long input, __int64 collector) {  // a2: retail forwards rdx whole (mov r8, rdx)
+extern "C" __int64 sub_140c7fe50(hkpShapeCollectionAgent* self, long long bodyA, long long bodyB, long long input, __int64 collector) {  // a2: retail forwards rdx whole (mov r8, rdx)
     FlipCtx c;
     c.vt = hkpSymmetricAgentFlipCollector_vftable;
     c.p = collector;

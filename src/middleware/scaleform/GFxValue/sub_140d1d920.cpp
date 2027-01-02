@@ -4,25 +4,9 @@
 // wrap it in a type-8 Value, intern the name string, and invoke the registrar's virtual
 // (vtbl+0x50) with (ctx, &name, &value, &flag); then release the temporaries.
 #include "types/GASStringContext.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
 #include "types/GASGlobalContext.h"
-
-namespace {
-// Struct_140d1d920_a: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d1d920_a {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1d920_a) == 0x14, "Struct_140d1d920_a layout");
-}
-
-namespace {
-// Struct_140d1d920_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1d920_str {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1d920_str) == 0x14, "Struct_140d1d920_str layout");
-}
 
 extern "C" void* GASGlobalContext_GetPrototype(void*, int);  // 140d27de0
 extern "C" void* GASCFunctionObject_ctor_16100(void*, void*, void*, void*);  // 140d16100
@@ -43,7 +27,7 @@ extern "C" void sub_140d1d920(void** reg, GASStringContext* ctx, long long* list
             if (obj != 0) n = (long long)GASCFunctionObject_ctor_16100((void*)obj, ctx, k, (void*)list[1]);
             struct RP {
                 long long a;
-                Struct_140d1d920_a* b;
+                GRefCountBaseGC_323* b;
                 unsigned char fl;
             } rp;
             rp.fl = 0;
@@ -54,19 +38,19 @@ extern "C" void sub_140d1d920(void** reg, GASStringContext* ctx, long long* list
             const char* s = (const char*)list[0];
             long long len = -1;
             do { ++len; } while (s[len] != 0);
-            Struct_140d1d920_str* str = (Struct_140d1d920_str*)GASStringManager_CreateConstStringNode((void*)*(long long*)&ctx->pContext->StringManager, (void*)s, len, 0);
-            str->refCount += 1;
+            GASStringNode* str = (GASStringNode*)GASStringManager_CreateConstStringNode((void*)*(long long*)&ctx->pContext->StringManager, (void*)s, len, 0);
+            str->RefCount += 1;
             typedef void (*Reg)(void*, void*, void*, void*, void*);
             ((Reg)(*(void***)reg)[10])(reg, ctx, &str, val, &fl);
-            if (--*(unsigned int*)&str->refCount == 0) GASStringNode_ReleaseNode(str);
+            if (--*(unsigned int*)&str->RefCount == 0) GASStringNode_ReleaseNode(str);
             GASValue_dtor(val);
-            if ((rp.fl & 2) == 0 && rp.a != 0 && (((Struct_140d1d920_a*)rp.a)->refCount & 0x3ffffffu) != 0) {
-                ((Struct_140d1d920_a*)rp.a)->refCount -= 1;
+            if ((rp.fl & 2) == 0 && rp.a != 0 && (((GRefCountBaseGC_323*)rp.a)->RefCount & 0x3ffffffu) != 0) {
+                ((GRefCountBaseGC_323*)rp.a)->RefCount -= 1;
                 GRefCountBaseGC_323_ReleaseInternal((void*)rp.a);
             }
             rp.a = 0;
-            if ((rp.fl & 1) == 0 && rp.b != 0 && (rp.b->refCount & 0x3ffffffu) != 0) {
-                rp.b->refCount -= 1;
+            if ((rp.fl & 1) == 0 && rp.b != 0 && (rp.b->RefCount & 0x3ffffffu) != 0) {
+                rp.b->RefCount -= 1;
                 GRefCountBaseGC_323_ReleaseInternal(rp.b);
             }
             list += 2;

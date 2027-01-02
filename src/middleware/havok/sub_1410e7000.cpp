@@ -1,5 +1,6 @@
 // name: hkpCompressedMeshShapeBuilder::createMeshShape  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.750, 1 matched callees agree; declared hkpCompressedMeshShape * hkpCompressedMeshShapeBuilder::createMeshShape(float,hkpCompressedMeshShape::MaterialType,int))
 // Makes the empty mesh shape that the geometries are added to.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <xmmintrin.h>
 #include "havok_thread_heap.h"
 #include "types/hkpCompressedMeshShape.h"

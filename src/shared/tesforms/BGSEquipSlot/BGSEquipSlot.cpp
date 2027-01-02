@@ -13,15 +13,6 @@
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_14038f490_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14038f490_holder {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-};
-static_assert(sizeof(Struct_14038f490_holder) == 0x14, "Struct_14038f490_holder layout");
-}
-
 // Opaque_14038f510_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14038f510_p;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -128,7 +119,6 @@ struct BGSEquipSlot_14038fb00 : TESFormBase {
 }
 
 // sub_14038f350  name: BGSEquipSlot::BGSEquipSlot  // src: LE_MAP (??0BGSEquipSlot@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14038f350: BGSEquipSlot constructor
 void* BGSEquipSlot::Construct() {
     SKD_FN(14038f350);
     __assume(this != nullptr);
@@ -136,16 +126,15 @@ void* BGSEquipSlot::Construct() {
 }
 
 // sub_14038f490  name: BGSEquipSlot::ClearData  // src: COMMONLIB (vtable slot 0x5: void ClearData() override)
-// sub_14038f490: cloned from sub_140264820 (same instruction shape; address references re-pointed by shapeclone.py)
 // Sets TLS tag word to 0x65 for the scope; if this->+0x20 is non-null, releases it and clears this->+0x30.
 void BGSEquipSlot::ClearData() {
     SKD_FN(14038f490);
     AutoMemContext t(MC_GAME_FORMS);  // src: GUESS (low) (RAII tag guard for the scope)
     // parentSlots (BSTArray) lives at +0x20; its first word is the data pointer
-    Struct_14038f490_holder* holder = (Struct_14038f490_holder*)&this->parentSlots;  // src: GUESS (medium) (address of parentSlots)
+    clib::BSTArray<BGSEquipSlot *>* holder = &this->parentSlots;  // src: GUESS (medium) (address of parentSlots)
     if (*(void**)holder) {
         BSTArrayHeapAllocator_Deallocate((void**)holder);
-        holder->unk10 = 0;  // clears the array word at +0x30
+        holder->size = 0;  // clears the array word at +0x30
     }
 }
 
@@ -288,7 +277,7 @@ bool BGSEquipSlot::UsesSlot(BGSEquipSlot* target /* src: GUESS (medium) */) {
 }
 
 // sub_14038fb00  name: BGSEquipSlot::~BGSEquipSlot  // src: COMMONLIB (vtable slot 0x0: ~BGSEquipSlot() override)
-// sub_14038fb00: BGSEquipSlot scalar deleting destructor
+// sub_14038fb00: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BGSEquipSlot::Destruct_14038fb00(unsigned int flags) {
     SKD_FN(14038fb00);
     BGSEquipSlot_14038fb00* self = (BGSEquipSlot_14038fb00*)this;

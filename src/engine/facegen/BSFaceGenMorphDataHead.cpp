@@ -13,18 +13,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140437ed0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140437ed0_self_2 {
-    unsigned char _pad_0[0x29];
-    unsigned char unk29[0x8];           // 29  src: SHAPE (embedded object: address only)
-    unsigned char unk31[0x9];           // 31  src: SHAPE (embedded object: address only)
-    unsigned char unk3A[0x8];           // 3A  src: SHAPE (embedded object: address only)
-    unsigned char unk42[0x6];           // 42  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140437ed0_self_2) == 0x48, "Struct_140437ed0_self_2 layout");
-}
-
-namespace {
 // Struct_140437ed0_morphSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140437ed0_morphSrc {
     unsigned char _pad_0[0x10];
@@ -150,7 +138,7 @@ struct Tmp_140438550 {
 // index = i - 0x50 (byte); pass 2 first clears the small array if it is non-empty.  Allocation tag 0x54 while running.
 BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src: GUESS (medium) */) {
     SKD_FN(140437ed0);
-    BSFaceGenMorphDataHead* self = (BSFaceGenMorphDataHead*)this;
+    BSFaceGenMorphDataHead* self = this;
     (*(void**)self) = NiRefObject_vftable;
     this->_refCount = 0;
     _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
@@ -163,11 +151,11 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
     this->morphMapping = -1;
     this->unk20 = -1;
     this->unk28 = 0xff;
-    *(long long*)((Struct_140437ed0_self_2*)self)->unk29 = -1;
-    *(long long*)((Struct_140437ed0_self_2*)self)->unk31 = -1;
+    *(long long*)&self->unk29 = -1;
+    *(long long*)&self->unk31 = -1;
     this->unk39 = 0xff;
-    *(long long*)((Struct_140437ed0_self_2*)self)->unk3A = -1;
-    *(long long*)((Struct_140437ed0_self_2*)self)->unk42 = -1;
+    *(long long*)&self->unk3A = -1;
+    *(long long*)&self->unk42 = -1;
     this->unk4A = 0xff;
 
     unsigned count1 = ((Struct_140437ed0_morphSrc*)morphSrc)->diffMorphCount;  // src: GUESS (medium) pass 1 entry count
@@ -206,7 +194,7 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
         }
         CompactingStore_Accessor_dtor((void**)nameBuf);
     }
-    return (BSFaceGenMorphDataHead*)self;
+    return self;
 }
 
 // sub_1404382f0  name: BSFaceGenMorphDataHead::~BSFaceGenMorphDataHead  // src: LE_MAP (??1BSFaceGenMorphDataHead@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

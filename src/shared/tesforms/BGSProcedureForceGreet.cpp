@@ -68,15 +68,6 @@ struct Struct_140472cd0_request {
 static_assert(sizeof(Struct_140472cd0_request) == 0x10, "Struct_140472cd0_request layout");
 }
 
-namespace {
-// Struct_140472e20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140472e20_unk00 {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140472e20_unk00) == 0x100, "Struct_140472e20_unk00 layout");
-}
-
 // Opaque_140472c60_singleton: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140472c60_singleton;
 
@@ -213,7 +204,7 @@ void BGSProcedureForceGreet::Process(char*** arContext /* name src: FO4_PDB */ /
     SKD_FN(140472e20);
     Struct_140463800* target = (Struct_140463800*)*arContext;  // src: GUESS (low)
     // Bail out when the target's vtable slot 0xF8 is empty.
-    if (((Struct_140472e20_unk00*)target->actor)->currentProcess == nullptr) {
+    if (((Actor*)target->actor)->currentProcess == nullptr) {
         return;
     }
     BGSProcedureDialogueActivateExecState* refr = (BGSProcedureDialogueActivateExecState*)arContext[1];  // src: GUESS (low)

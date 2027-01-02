@@ -1,6 +1,8 @@
 // name: GFxFontDataCompactedSwf::Read  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.625, 11 matched callees agree; declared void GFxFontDataCompactedSwf::Read(GFxLoadProcess *,GFxTagInfo const &))
 // sub_140e1c5b0: Scaleform GFx DefineFont2 / DefineFont3 SWF tag reader (GFxFontCompactor path)
 #include "types/GString__DataDesc.h"
+#include "types/GFxMovieDefBindStates.h"
+#include "types/GFxFontCompactorParams.h"
 #include "types/GFxLoadProcess.h"
 #include "types/GFxFontDataCompactedSwf.h"
 #include "types/GMemoryHeap.h"
@@ -8,26 +10,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e1c5b0_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e1c5b0_p1 {
-    unsigned char _pad_0[0x48];
-    char* compactorParams;  // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e1c5b0_p1) == 0x50, "Struct_140e1c5b0_p1 layout");
-}
-
-namespace {
-// Struct_140e1c5b0_p2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e1c5b0_p2 {
-    unsigned char _pad_0[0x18];
-    int nominalSize;                          // 18  src: GUESS (low)
-    unsigned char maxVertices;                // 1C  src: GUESS (low)
-    unsigned char _pad_1D[0x3];
-};
-static_assert(sizeof(Struct_140e1c5b0_p2) == 0x20, "Struct_140e1c5b0_p2 layout");
-}
 
 namespace {
 // Struct_140e1c5b0_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -132,10 +114,10 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
         return;
 
     Struct_140e1c5b0_p0* loadStates = (Struct_140e1c5b0_p0*)a2->pLoadStates;
-    Struct_140e1c5b0_p1* p1 = (Struct_140e1c5b0_p1*)loadStates->unk10;
-    Struct_140e1c5b0_p2* p2 = (Struct_140e1c5b0_p2*)p1->compactorParams;
-    int nominalSize = p2->nominalSize;
-    unsigned char maxVertices = p2->maxVertices;
+    GFxMovieDefBindStates* p1 = (GFxMovieDefBindStates*)loadStates->unk10;
+    GFxFontCompactorParams* p2 = p1->pFontCompactorParams;
+    int nominalSize = p2->NominalSize;
+    unsigned char maxVertices = p2->MergeContours;
 
     void* compactor[30];
     sub_140e7d120(compactor, &a1->unk28);

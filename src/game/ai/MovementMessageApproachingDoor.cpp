@@ -25,7 +25,7 @@ int MovementMessageApproachingDoor::GetType_1412173c0() {
 }
 
 // sub_141217930  name: MovementMessageApproachingDoor::~MovementMessageApproachingDoor  // src: GUESS (confidence: medium) (resets vtable, releases refcounted +0x10 member, calls base dtor, frees 0x18 bytes if flag bit 0 set)
-// MovementMessageDoor deleting dtor: reset vptr, release member at +0x10, base dtor, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementMessageApproachingDoor* MovementMessageApproachingDoor::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141217930);
     (*(void**)this) = MovementMessageDoor_vftable;

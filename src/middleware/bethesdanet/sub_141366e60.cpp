@@ -2,16 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141366e60: dispatch via a1 vtable[+0x20] if sub_1413e0e90(a3), else move a1+0x23028 into a2 and store the sub_141309e30 handler.
 #include "bnet_http_response.h"
+#include "types/bnet__Request.h"
 #include <windows.h>
-
-namespace {
-// Struct_141366e60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141366e60_a1 {
-    unsigned char _pad_0[0x23028];
-    void* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141366e60_a1) == 0x23030, "Struct_141366e60_a1 layout");
-}
 
 namespace {
 // Struct_141366e60_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,7 +22,7 @@ extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
-extern "C" void** sub_141366e60(Struct_141366e60_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) throw(...) {
+extern "C" void** sub_141366e60(bnet__Request* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) throw(...) {
     bnet_Request_KeepResponse_4ae70(self, object);
     long long errorCode = bnet_Mods_MapError(object->status, object->code, object->context);
     if (bnet_HttpResponse_HasError((char*)object)) {

@@ -1,5 +1,6 @@
 // name: hkMatrix4::invert  // src: GUESS (confidence: medium) (hkMatrix4::setInverse into a temporary, stored back when that worked)
 // In-place 4x4 matrix inversion with tolerance
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 #include <stdint.h>
 

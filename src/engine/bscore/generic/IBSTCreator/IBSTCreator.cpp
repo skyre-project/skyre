@@ -29,7 +29,7 @@ extern "C" char DAT_141abe520[];
 extern "C" char DAT_141abef50[];
 
 // sub_140324750  name: IBSTCreator<BSIMusicTrack>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VBSIMusicTrack@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VBSIMusicTrack@@)
-// sub_140324750: IBSTCreator<BSIMusicTrack> scalar deleting dtor (set vptr; if flags&1 free this, size 8); returns this.
+// sub_140324750: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_BSIMusicTrack(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140324750);
     *(void**)this = IBSTCreator_BSIMusicTrack_vftable;
@@ -39,7 +39,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_BSIMusicTrack(unsigned int flags /* src: 
 }
 
 // sub_14032bb00  name: IBSTCreator<BGSSoundDescriptor>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VBGSSoundDescriptor@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VBGSSoundDescriptor@@)
-// IBSTCreator<BGSSoundDescriptor> scalar deleting dtor: set vptr; if (flags & 1) free(this, 8); return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_BGSSoundDescriptor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14032bb00);
     *((void**)this) = IBSTCreator_BGSSoundDescriptor_vftable;
@@ -49,7 +49,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_BGSSoundDescriptor(unsigned int flags /* 
 }
 
 // sub_140422870  name: IBSTCreator<BShkNonTransformController>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VBShkNonTransformController@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VBShkNonTransformController@@)
-// IBSTCreator<BShkNonTransformController> scalar deleting dtor: set vtable, if (flags&1) free(this, 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_BShkNonTransformController(unsigned int flags /* src: GUESS (medium) (bit 0 = delete-this flag) */) {
     SKD_FN(140422870);
     *((void**)this) = IBSTCreator_BShkNonTransformController_vftable;
@@ -58,7 +58,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_BShkNonTransformController(unsigned int f
 }
 
 // sub_14044f890  name: IBSTCreator<IPackageData>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VIPackageData@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VIPackageData@@)
-// sub_14044f890: scalar deleting dtor; sets vtable, frees this if (flags & 1), returns this.
+// sub_14044f890: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_IPackageData(unsigned int flags) {
     SKD_FN(14044f890);
     *(void**)this = IBSTCreator_IPackageData_vftable;
@@ -68,7 +68,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_IPackageData(unsigned int flags) {
 }
 
 // sub_140458c30  name: IBSTCreator<IAIWorldLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VIAIWorldLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VIAIWorldLocation@@)
-// sub_140458c30: IBSTCreator<IAIWorldLocation> scalar deleting dtor (set vptr; if flag&1 free(this, 8)); returns this.
+// sub_140458c30: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_IAIWorldLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458c30);
     // Reset the vtable pointer to the IBSTCreator vtable before optional free.
@@ -79,7 +79,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_IAIWorldLocation(unsigned int flags /* sr
 }
 
 // sub_140458c60  name: IBSTCreator<IProcedureTreeExecState>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VIProcedureTreeExecState@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VIProcedureTreeExecState@@)
-// sub_140458c60: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, frees if flag bit0 set.
+// sub_140458c60: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_IProcedureTreeExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458c60);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -89,7 +89,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_IProcedureTreeExecState(unsigned int flag
 }
 
 // sub_140458c90  name: IBSTCreator<IProcedureTreeItem>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VIProcedureTreeItem@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VIProcedureTreeItem@@)
-// sub_140458c90: IBSTCreator<IProcedureTreeItem> scalar deleting dtor (vptr store, optional free of 8 bytes, returns this)
+// sub_140458c90: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_IProcedureTreeItem(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458c90);
     // Store the vtable pointer first; the dtor body is just the vptr write.
@@ -101,7 +101,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_IProcedureTreeItem(unsigned int flags /* 
 }
 
 // sub_14045ce30  name: IBSTCreator<IProcedure>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VIProcedure@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VIProcedure@@)
-// Scalar deleting dtor for IBSTCreator<IProcedure>: set vptr, free if (flags&1), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_IProcedure(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14045ce30);
     *(void**)this = IBSTCreator_IProcedure_vftable;
@@ -111,7 +111,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_IProcedure(unsigned int flags /* src: GUE
 }
 
 // sub_1404dfe30  name: IBSTCreator<BSPathingCell>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VBSPathingCell@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VBSPathingCell@@)
-// sub_1404dfe30: IBSTCreator<BSPathingCell> scalar deleting dtor (sets vtable, conditional free of size 8)
+// sub_1404dfe30: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_BSPathingCell(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404dfe30);
     *(void**)this = IBSTCreator_BSPathingCell_vftable;
@@ -121,7 +121,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_BSPathingCell(unsigned int flags /* src: 
 }
 
 // sub_1404e0bc0  name: IBSTCreator<BSPathingDoor>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VBSPathingDoor@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VBSPathingDoor@@)
-// sub_1404e0bc0: IBSTCreator<BSPathingDoor> scalar deleting dtor (vtable store, optional sized free)
+// sub_1404e0bc0: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_BSPathingDoor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e0bc0);
     *(void**)this = IBSTCreator_BSPathingDoor_vftable;
@@ -142,7 +142,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_BSPathingLockData(unsigned int flags) {
 }
 
 // sub_1404e30d0  name: IBSTCreator<BSPathingRequest>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VBSPathingRequest@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VBSPathingRequest@@)
-// sub_1404e30d0: IBSTCreator<BSPathingRequest> scalar deleting dtor (vptr store, optional free of size 8)
+// sub_1404e30d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_BSPathingRequest(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1404e30d0);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
@@ -153,7 +153,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_BSPathingRequest(unsigned int deleteFlags
 }
 
 // sub_14073c7b0  name: IBSTCreator<RefrInteraction>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VRefrInteraction@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VRefrInteraction@@)
-// sub_14073c7b0: IBSTCreator<RefrInteraction> scalar deleting dtor (vtable store; if (flags&1) free(this, 8)).
+// sub_14073c7b0: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_RefrInteraction(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14073c7b0);
     *((void**)this) = IBSTCreator_RefrInteraction_vftable;
@@ -172,7 +172,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_IMovementParameters(unsigned int deleteFl
 }
 
 // sub_1407a26a0  name: IBSTCreator<MovementAgent>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VMovementAgent@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VMovementAgent@@)
-// IBSTCreator<MovementAgent> scalar deleting dtor: set vptr, free(this, 8) if flag&1
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_MovementAgent(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407a26a0);
     *(void**)this = IBSTCreator_MovementAgent_vftable;
@@ -182,7 +182,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_MovementAgent(unsigned int flags /* src: 
 }
 
 // sub_1407a6930  name: IBSTCreator<MovementMessage>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@VMovementMessage@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@VMovementMessage@@)
-// sub_1407a6930: scalar deleting dtor for IBSTCreator<MovementMessage>; sets vptr, frees (sized 8) if flags&1, returns this.
+// sub_1407a6930: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_MovementMessage(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a6930);
     *(char**)this = IBSTCreator_MovementMessage_vftable;
@@ -193,7 +193,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_MovementMessage(unsigned int flags /* src
 }
 
 // sub_1407d36d0  name: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$IBSTCreator@V?$IHandlerFunctor@VActor@@VBSFixedStringCI@@@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IBSTCreator@V?$IHandlerFunctor@VActor@@VBSFixedStringCI@@@@)
-// sub_1407d36d0: IBSTCreator<IHandlerFunctor<Actor,BSFixedStringCI>> scalar deleting dtor (vtable store, optional sized free)
+// sub_1407d36d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_IHandlerFunctor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d36d0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
@@ -231,7 +231,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_BSAudio(unsigned flags) {
 }
 
 // sub_1411d2f60  name: IBSTCreator<MovementArbiter>::`scalar deleting destructor'  // src: FO4_PDB (IBSTCreator<MovementArbiter>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411d2f60: scalar deleting dtor for IBSTCreator<MovementArbiter> (vtable store, optional free(this, 8), return this)
+// sub_1411d2f60: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_MovementArbiter(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d2f60);
     *((void**)this) = IBSTCreator_MovementArbiter_vftable;
@@ -241,7 +241,7 @@ IBSTCreator* IBSTCreator::DeletingDtor_MovementArbiter(unsigned int flags /* src
 }
 
 // sub_1411d7090  name: IBSTCreator<BSPathingSolution>::`scalar deleting destructor'  // src: FO4_PDB (IBSTCreator<BSPathingSolution>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411d7090: IBSTCreator<BSPathingSolution> scalar deleting dtor (vtable store, conditional free of 8 bytes)
+// sub_1411d7090: Destroys the creator; the caller's flag says whether its memory is freed too.
 IBSTCreator* IBSTCreator::DeletingDtor_BSPathingSolution(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411d7090);
     *(void**)this = IBSTCreator_BSPathingSolution_vftable;

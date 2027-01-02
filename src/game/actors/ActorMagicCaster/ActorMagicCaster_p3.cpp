@@ -2,6 +2,7 @@
 // Layout: types/ActorMagicCaster.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ActorMagicCaster.cpp.
 #include "types/ScriptEventSourceHolder.h"
+#include "types/UI.h"
 #include "types/NiRefObject.h"
 #include "types/ActorValueOwner.h"
 #include "types/MemoryManager.h"
@@ -40,30 +41,12 @@ struct Struct_id_ptr {
 }
 
 namespace {
-// Struct_1405bf8d0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405bf8d0_actor {
-    unsigned char _pad_0[0xB8];
-    unsigned char casterActor[0x8];  // B8  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: high) (ActorMagicCaster::pCasterActor)
-};
-static_assert(sizeof(Struct_1405bf8d0_actor) == 0xC0, "Struct_1405bf8d0_actor layout");
-}
-
-namespace {
 // Struct_1405bfdd0_effectData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405bfdd0_effectData {
     unsigned char _pad_0[0x138];
     void* resource;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405bfdd0_effectData) == 0x140, "Struct_1405bfdd0_effectData layout");
-}
-
-namespace {
-// Struct_1405c1060_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405c1060_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1405c1060_DAT_14219e5c0) == 0x164, "Struct_1405c1060_DAT_14219e5c0 layout");
 }
 
 namespace {
@@ -387,14 +370,14 @@ void ActorMagicCaster::Update(float delta /* src: GUESS (high) */) {
         float cost;  // src: GUESS (medium) // one variable for both ways into LABEL_20 (retail: xmm6)
         if (usesResourceWhileCasting && this->state == 6) {
             cost = this->GetCurrentSpellCost() * delta;
-            char* actorAV = (char*)((Struct_1405bf8d0_actor*)this->actor)->casterActor;  // src: GUESS (medium)
+            char* actorAV = (char*)&static_cast<ActorValueOwner&>(*(this->actor));  // src: GUESS (medium)
             float avCurrent = ((ActorValueOwner*)actorAV)->GetActorValue(avIndex);  // src: GUESS (low)
             if (cost >= avCurrent) {
                 cost = avCurrent;
             }
         LABEL_20:
             if (cost > 0.0f) {
-                ActorValueOwner* actorAV2 = (ActorValueOwner*)((Struct_1405bf8d0_actor*)this->actor)->casterActor;  // src: GUESS (medium)
+                ActorValueOwner* actorAV2 = &static_cast<ActorValueOwner&>(*(this->actor));  // src: GUESS (medium)
                 float negated = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(cost), kMask_AllS_copy3));  // src: GUESS (medium)
                 actorAV2->ModActorValue(2, avIndex, negated);
             }
@@ -412,7 +395,7 @@ void ActorMagicCaster::Update(float delta /* src: GUESS (high) */) {
                 chargedCost -= overflow;
                 this->costCharged = chargedCost;
             }
-            char* actorAV = (char*)((Struct_1405bf8d0_actor*)this->actor)->casterActor;  // src: GUESS (medium)
+            char* actorAV = (char*)&static_cast<ActorValueOwner&>(*(this->actor));  // src: GUESS (medium)
             float currentAV = ((ActorValueOwner*)actorAV)->GetActorValue(avIndex);  // src: GUESS (low)
             if ((spellCost - this->costCharged) <= currentAV) {
                 goto LABEL_20;
@@ -551,7 +534,7 @@ void ActorMagicCaster::SpellCast(bool abSuccess /* name src: FO4_PDB */, uint32_
         }
         int resourceId = MagicUtilities_GetAssociatedResource(spellItem, this->castingSource);  // src: GUESS (low)
         if (magnitude > 0.0f) {
-            ActorValueOwner* target = (ActorValueOwner*)((Struct_1405bf8d0_actor*)this->actor)->casterActor;  // src: GUESS (low)
+            ActorValueOwner* target = &static_cast<ActorValueOwner&>(*(this->actor));  // src: GUESS (low)
             target->ModActorValue(2, resourceId, -magnitude);
         }
     }
@@ -648,7 +631,7 @@ unsigned int ActorMagicCaster::CheckCast(MagicItem* spell /* src: GUESS (high) *
                     resourceOk = MagicUtilities_UsesResourceOnRelease(target, this->castingSource) != 0;
                 LABEL_29:
                     if (resourceOk && resourceIndex != -1 && spellCost != 0.0f) {
-                        ActorValueOwner* actorAv = (ActorValueOwner*)((Struct_1405bf8d0_actor*)this->actor)->casterActor;  // src: GUESS (medium)
+                        ActorValueOwner* actorAv = &static_cast<ActorValueOwner&>(*(this->actor));  // src: GUESS (medium)
                         float resourceValue;  // src: GUESS (medium)
                         if (useBaseValueForCost)
                             resourceValue = ((float (*)(char*, int))(*(const ActorValueOwner_vtbl**)actorAv)->GetBaseActorValue)((char*)actorAv, resourceIndex);
@@ -766,7 +749,7 @@ unsigned int ActorMagicCaster::CheckCast(MagicItem* spell /* src: GUESS (high) *
                     *effectStrength = 0.0f;
                     return (unsigned int)(bool)(defaultResult);
                 } else {
-                    ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_1405bf8d0_actor*)this->actor)->casterActor;
+                    ActorValueOwner* avOwner = &static_cast<ActorValueOwner&>(*(this->actor));
                     float avVal = avOwner->GetActorValue(0x10);
                     if (effectStrength)
                         *effectStrength = MagicFormulas_GetWortcraftEffectStrength(avVal);
@@ -810,7 +793,7 @@ long long ActorMagicCaster::SelectSpellImpl_1405c1060() {
             TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, actor, this->castingSource, 1, 1);
             return 0;
         }
-        if (((Struct_1405c1060_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0) {
+        if (((UI*)UI_pInstance)->numPausesGame == 0) {
             TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, actor, this->castingSource, 1, 1);
             return 0;
         }

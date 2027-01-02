@@ -1,6 +1,7 @@
 // name: MarketplaceContent::GetOrCreate  // src: GUESS (confidence: high) (looks the content up by id, else constructs a bundle or plain content and inserts it in the map)
 // Reconstruct sub_14058c5e0: lookup or create/register a 0x100/0xF8 node from self and insert into tree/array.
 #include "types/MemoryManager.h"
+#include "types/MarketplaceContentRecord.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
@@ -9,14 +10,6 @@
 #include "types/MarketplaceContent.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14058c5e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14058c5e0_self {
-    unsigned char _pad_0[0x259];
-    unsigned char isBundle;  // 259  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14058c5e0_self) == 0x25A, "Struct_14058c5e0_self layout");
-}
 struct MemoryManager;
 
 namespace {
@@ -119,7 +112,7 @@ struct ObjF8 {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14058c5e0(Struct_14058c5e0_self* self /* src: GUESS (medium) (object whose fields at 0xD0..0xE8 and 0x259 are read) */) {
+extern "C" void* sub_14058c5e0(MarketplaceContentRecord* self /* src: GUESS (medium) (object whose fields at 0xD0..0xE8 and 0x259 are read) */) {
     MarketplaceContent* result;  // src: GUESS (medium) (returned object, found or newly created)
     {
         KeyObj lookupKey(((char*)self));
@@ -129,7 +122,7 @@ extern "C" void* sub_14058c5e0(Struct_14058c5e0_self* self /* src: GUESS (medium
         MarketplaceContent_UpdateFromUserContent(result, self);
     } else {
         IAllocatorFunctor functor;
-        if (self->isBundle != 0) {
+        if (self->unk259 != 0) {
             MarketplaceBundleContent* mem = (MarketplaceBundleContent*)(Obj100::operator new(sizeof(Obj100)));  // src: GUESS (medium) (raw storage for new node)
             if (mem)
                 result = mem->Construct_14058d1c0(self);

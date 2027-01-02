@@ -10,7 +10,7 @@ extern "C" char DAT_141a8d0d8[];
 extern "C" int DAT_14333acb0;
 
 // sub_1410b1b30  name: bhkHeightFieldShape::~bhkHeightFieldShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkHeightFieldShape, by order between named slots)
-// sub_1410b1b30: call sub_1410ec530(p); if (flags & 1) sub_1415a743c(p, 0x28); return p
+// sub_1410b1b30: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkHeightFieldShape* bhkHeightFieldShape::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1410b1b30);
     this->Destruct_1410ec530();

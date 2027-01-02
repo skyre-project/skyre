@@ -16,6 +16,7 @@
 #include <new>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
 #include "types/CombatBehaviorThread.h"
@@ -202,16 +203,6 @@ namespace {
 struct Struct_1408980d0_ctx;
 }
 namespace {
-// Struct_1408980d0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408980d0_cur {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned int offset;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408980d0_cur) == 0x18, "Struct_1408980d0_cur layout");
-}
-namespace {
 // Struct_1408980d0_ctx_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408980d0_ctx::unk30; class not known)
 struct Struct_1408980d0_ctx_unk30 {
     unsigned char _pad_0[0x2C];
@@ -238,7 +229,6 @@ extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" bool CombatBehaviorContextFlankingMovement_CheckShouldStop(void* self, float range);  // 140896e80
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char DAT_1420b9ff0[];
 extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
@@ -473,25 +463,12 @@ void CombatBehaviorChase::Update() {
             float val = params->unreachableDistance;  // src: GUESS (medium) float param at +0x60
             Struct_1408d3930* tbl = (Struct_1408d3930*)((Struct_1408980d0_x20*)(((Struct_1408980d0_unk158*)(((Struct_1408980d0_currentThread*)tls_currentThread)->behaviorController))->combatController))->variableMap;  // src: GUESS (low) hash table in TLS chain
 
-            unsigned int hash = 0;  // src: GUESS (medium) hash of DAT_1420b9ff0
             unsigned long long key = (unsigned long long)TargetUnreachableDistanceKey;  // src: GUESS (medium) lookup key
-            BSCRC32_CRC_8Bytes(&hash, key);
-
             unsigned int offset = 0;  // src: GUESS (medium) byte offset into the value block
-            char* entries = (char*)tbl->entries;  // src: GUESS (medium) bucket array
-            if (entries) {
-                unsigned int mask = tbl->tableCapacity - 1;  // src: GUESS (medium) bucket count mask
-                Struct_1408980d0_cur* cur = &((Struct_1408980d0_cur*)entries)[(unsigned long long)(hash & mask)];  // src: GUESS (medium) current bucket node
-                if (cur->next != nullptr) {
-                    char* sentinel = (char*)tbl->chainEnd;  // src: GUESS (medium) end-of-chain marker
-                    do {
-                        if (cur->key == key) {
-                            offset = cur->offset;
-                            goto found;
-                        }
-                        cur = (Struct_1408980d0_cur*)cur->next;
-                    } while ((char*)cur != sentinel);
-                }
+            unsigned int value;
+            if (hash_map::TableOf<uint64_t, uint32_t>(tbl->map).Find(key, value)) {
+                offset = value;
+                goto found;
             }
 
             {

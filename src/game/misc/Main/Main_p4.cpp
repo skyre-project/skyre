@@ -69,14 +69,6 @@ struct Struct_140652ab0_DAT_143241460 {
 static_assert(sizeof(Struct_140652ab0_DAT_143241460) == 0x28, "Struct_140652ab0_DAT_143241460 layout");
 }
 namespace {
-// Struct_140652ab0_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140652ab0_DAT_143230530 {
-    unsigned char _pad_0[0x28];
-    unsigned int threadID;  // 28  src: GUESS (low) (field of Main)
-};
-static_assert(sizeof(Struct_140652ab0_DAT_143230530) == 0x2C, "Struct_140652ab0_DAT_143230530 layout");
-}
-namespace {
 // Struct_140652ab0_DAT_14323a1d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140652ab0_DAT_14323a1d0 {
     unsigned char _pad_0[0x10];
@@ -388,13 +380,6 @@ struct Struct_SetRef_nv {
 };
 }
 namespace {
-// Struct_140655a10_unk128: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140655a10_unk128 {
-    unsigned char _pad_0[0x174];
-    unsigned char viewPort[0x8];  // 174  src: GUESS (low)
-};
-}
-namespace {
 // Struct_140655a10_DAT_1420d6868: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140655a10_DAT_1420d6868 {
     unsigned char _pad_0[0x8];
@@ -403,51 +388,12 @@ struct Struct_140655a10_DAT_1420d6868 {
 static_assert(sizeof(Struct_140655a10_DAT_1420d6868) == 0x10, "Struct_140655a10_DAT_1420d6868 layout");
 }
 namespace {
-// Struct_140655a10_DAT_143230740: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140655a10_DAT_143230740 {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-    char* camera;  // 128  src: GUESS (low) (field of SceneGraph)
-};
-static_assert(sizeof(Struct_140655a10_DAT_143230740) == 0x130, "Struct_140655a10_DAT_143230740 layout");
-}
-namespace {
 // Struct_140655a10_DAT_143230768: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140655a10_DAT_143230768 {
     unsigned char _pad_0[0x30];
     unsigned short flags;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140655a10_DAT_143230768) == 0x32, "Struct_140655a10_DAT_143230768 layout");
-}
-namespace {
-// Struct_140655a10_DAT_143230758: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140655a10_DAT_143230758 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of BSMultiBoundNode)
-    unsigned char _pad_F8[0x38];
-    int cullingMode;  // 130  src: GUESS (low) (field of BSMultiBoundNode)
-};
-static_assert(sizeof(Struct_140655a10_DAT_143230758) == 0x134, "Struct_140655a10_DAT_143230758 layout");
-}
-namespace {
-// Struct_140655a10_DAT_143230760: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140655a10_DAT_143230760 {
-    unsigned char _pad_0[0xF0];
-    unsigned int fadeAmount;                 // F0  src: GUESS (low)
-    unsigned int flags;                 // F4  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140655a10_DAT_143230760) == 0xF8, "Struct_140655a10_DAT_143230760 layout");
-}
-namespace {
-// Struct_140655a10_DAT_143230510: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140655a10_DAT_143230510 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140655a10_DAT_143230510) == 0xF8, "Struct_140655a10_DAT_143230510 layout");
 }
 namespace {
 // Struct_140655a10_firstChild_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -902,7 +848,7 @@ bool Main::Init_140652ab0() {
     appMain = m ? (char*)m->Construct((long long)hwnd, (long long)g_WinMain_51300_ptr) : 0;
     unsigned zero = 0;  // src: GUESS (low) out-param
     BSTEventSource_MainStatus_StageEvent_Notify(BSTSingletonImplicit_StageEventSource_QInstance(), &zero);
-    unsigned windowFlags = ((Struct_140652ab0_DAT_143230530*)appMain)->threadID;  // src: GUESS (low) value copied from Main
+    unsigned windowFlags = ((Main*)appMain)->threadID;  // src: GUESS (low) value copied from Main
     ((Struct_140652ab0_a0*)(BSWin32SystemUtility_func()))->windowFlags = windowFlags;
     {
         void*** r = BSWin32AwardsSystemUtility_QInstance();  // src: GUESS (low) object with vtable
@@ -995,8 +941,8 @@ unsigned Main::InitSceneGraph() {
         sceneRoot = (ShadowSceneNode*)(char*)ShadowSceneNode_ctor((char*)sceneRoot, 0x100, 4, 4, 0x4000, 0x80, 0x10);
     NiTArray_NiPointer_NiTNewInterface_SetSize(&sceneRoot->children, 0xA);
     BSShaderManager_Initialize();
-    ((unsigned long long*)&((Struct_140655a10_unk128*)(((Struct_140655a10_DAT_143230740*)Main_spWorldRoot)->camera))->viewPort[0])[0] = ((unsigned long long*)g_Main_vector)[0];
-    ((unsigned long long*)&((Struct_140655a10_unk128*)(((Struct_140655a10_DAT_143230740*)Main_spWorldRoot)->camera))->viewPort[0])[1] = ((Struct_140655a10_DAT_1420d6868*)g_Main_vector)->unk08;
+    ((unsigned long long*)&((unsigned char*)((SceneGraph*)Main_spWorldRoot)->camera->port)[0])[0] = ((unsigned long long*)g_Main_vector)[0];
+    ((unsigned long long*)&((unsigned char*)((SceneGraph*)Main_spWorldRoot)->camera->port)[0])[1] = ((Struct_140655a10_DAT_1420d6868*)g_Main_vector)->unk08;
     sceneRoot->sceneGraphIndex = 0;
     BSShaderManager_SetShadowSceneNode(0, sceneRoot);
     BSShaderManager_SetShadowSceneNode(0, sceneRoot);
@@ -1007,7 +953,7 @@ unsigned Main::InitSceneGraph() {
     (*(char**)&g_pBSShaderAccumulator_5->activeShadowSceneNode) = (char*)sceneRoot;
     (*(char**)&g_pBSShaderAccumulator_6->activeShadowSceneNode) = (char*)sceneRoot;
     (*(char**)&g_pBSShaderAccumulator_7->activeShadowSceneNode) = g_pShadowSceneNode;
-    SetRef(BSShaderManager_spMainCamera, ((Struct_140655a10_DAT_143230740*)Main_spWorldRoot)->camera);
+    SetRef(BSShaderManager_spMainCamera, (char *)((SceneGraph*)Main_spWorldRoot)->camera);
     AttachChild(Main_spWorldRoot, (char*)sceneRoot);
 
     NiObjectNET* auxNode = (NiObjectNET*)Alloc(0x90);  // src: GUESS (low)
@@ -1022,8 +968,8 @@ unsigned Main::InitSceneGraph() {
     if (skyNode)
         skyNode = (BSMultiBoundNode*)skyNode->Construct_140ff2c90();
     SetRef(Main_spSkyRoot, (char*)skyNode);
-    ((Struct_140655a10_DAT_143230758*)Main_spSkyRoot)->cullingMode = 1;
-    ((Struct_140655a10_DAT_143230758*)Main_spSkyRoot)->flags |= 0x2000;
+    ((BSMultiBoundNode*)Main_spSkyRoot)->cullingMode = 1;
+    ((BSMultiBoundNode*)Main_spSkyRoot)->flags |= 0x2000;
     SetName(Main_spSkyRoot, nameBufSky, "Sky");
     AddChild((char*)sceneRoot, 0, Main_spSkyRoot);
 
@@ -1031,9 +977,9 @@ unsigned Main::InitSceneGraph() {
     if (weatherNode)
         weatherNode = weatherNode->Ctor(0);
     SetRef(Main_spWeatherRoot, (char*)weatherNode);
-    ((Struct_140655a10_DAT_143230760*)Main_spWeatherRoot)->flags |= 0x800;
-    ((Struct_140655a10_DAT_143230760*)Main_spWeatherRoot)->fadeAmount = 0x3F800000;
-    ((Struct_140655a10_DAT_143230760*)Main_spWeatherRoot)->flags |= 0x2000;
+    ((NiNode*)Main_spWeatherRoot)->flags |= 0x800;
+    ((NiNode*)Main_spWeatherRoot)->worldBound.radius = 1.0f;
+    ((NiNode*)Main_spWeatherRoot)->flags |= 0x2000;
     SetName(Main_spWeatherRoot, nameBufWeather, "Weather");
     AddChild((char*)sceneRoot, 1, Main_spWeatherRoot);
 
@@ -1077,7 +1023,7 @@ unsigned Main::InitSceneGraph() {
     Main_pWaterLOD = (char*)waterLodNode;
     waterLodNode->flags |= 0x800;
     waterLodNode->worldBound.radius = 1.0f;
-    ((Struct_140655a10_DAT_143230510*)Main_pWaterLOD)->flags |= 0x2000;
+    ((NiNode*)Main_pWaterLOD)->flags |= 0x2000;
     SetName(Main_pWaterLOD, nameBufWaterLod, "WaterLOD");
     AttachChild(Main_pLandLOD, Main_pWaterLOD);
     SetRef(NiPointer_NiNode_BGSTerrainManager_spWaterNode, Main_pWaterLOD);
@@ -1097,7 +1043,7 @@ unsigned Main::InitSceneGraph() {
     Main_pObjectLOD = (char*)objectLodRoot;
     objectLodRoot->flags |= 0x800;
     objectLodRoot->worldBound.radius = 1.0f;
-    ((Struct_140655a10_DAT_143230510*)Main_pObjectLOD)->flags |= 0x2000;
+    ((NiNode*)Main_pObjectLOD)->flags |= 0x2000;
     SetName(Main_pObjectLOD, nameBufObjLod, "ObjectLODRoot");
     AddChild((char*)sceneRoot, 3, Main_pObjectLOD);
 
@@ -1110,8 +1056,8 @@ unsigned Main::InitSceneGraph() {
     AddChild((char*)sceneRoot, 5, (char*)extraNode);
 
     Struct_140655a10_firstChild* firstChild = 0;  // src: GUESS (low)
-    if (((Struct_140655a10_DAT_143230740*)Main_spWorldRoot)->childCount)
-        firstChild = (Struct_140655a10_firstChild*)*(char**)((Struct_140655a10_DAT_143230740*)Main_spWorldRoot)->children;
+    if (((SceneGraph*)Main_spWorldRoot)->children.freeIdx)
+        firstChild = (Struct_140655a10_firstChild*)*(char**)((SceneGraph*)Main_spWorldRoot)->children.data;
     *(long long*)((Struct_140655a10_firstChild_2*)firstChild)->translation = 0;
     firstChild->translationZ = 0x43000000;
     struct {
@@ -1166,7 +1112,7 @@ long long Main::RenderShadowMap(char* self /* src: GUESS (medium) */, float** xf
     viewRowB[3] = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0xFF));
     float viewRowC = _mm_cvtss_f32(_mm_shuffle_ps(rowRot, rowRot, 0xAA));
 
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((rotY * rotY + rotX * rotX) + rowZ * rowZ)));  // src: GUESS (medium)
+    float len = sqrtf((rotY * rotY + rotX * rotX) + rowZ * rowZ);  // src: GUESS (medium)
     float dirX, dirY, dirZ;  // src: GUESS (medium)
     if (len <= 0.000001f) {
         dirX = 0.0f;

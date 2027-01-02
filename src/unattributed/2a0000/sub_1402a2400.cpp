@@ -9,36 +9,6 @@
 #include "types/Struct_1402a1d90_unk10_el.h"
 
 namespace {
-// Struct_1402a2400_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a2400_held {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (low) (field of CellLoaderTask)
-    unsigned char _pad_C[0x2C];
-    int state;  // 38  src: GUESS (low) (field of CellLoaderTask)
-};
-static_assert(sizeof(Struct_1402a2400_held) == 0x3C, "Struct_1402a2400_held layout");
-}
-
-namespace {
-// Struct_1402a2400_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a2400_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (low) (field of CellLoaderTask)
-};
-static_assert(sizeof(Struct_1402a2400_obj) == 0xC, "Struct_1402a2400_obj layout");
-}
-
-namespace {
-// Struct_1402a2400_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a2400_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (low) (field of CellLoaderTask)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1402a2400_prev) == 0x10, "Struct_1402a2400_prev layout");
-}
-
-namespace {
 // Struct_1402a2400_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a2400_cursor {
     unsigned char _pad_0[0x8];
@@ -65,7 +35,7 @@ struct UnlockGuard {
 extern "C" void sub_1402a2400(ExteriorCellLoader* self /* src: GUESS (medium) */) {
     UnlockGuard guard = {((char*)self)};  // releases the lock on every exit path (src: GUESS (low))
     BSReadWriteLock_LockForWrite(self);
-    Struct_1402a2400_held* held = 0;  // src: GUESS (medium) refcounted entry currently held
+    CellLoaderTask* held = 0;  // src: GUESS (medium) refcounted entry currently held
     Struct_1402a2400_cursor* cursor = 0;  // src: GUESS (medium) current table position
     char* tableEnd = 0;  // src: GUESS (medium) end of the active entry range
     char* table = (char*)self->queuedCellMap.entries;  // src: GUESS (low)
@@ -92,22 +62,22 @@ extern "C" void sub_1402a2400(ExteriorCellLoader* self /* src: GUESS (medium) */
     *busyFlag = 1;
     while ((char*)cursor != end) {
         if (cursor) {
-            Struct_1402a2400_obj* obj = (Struct_1402a2400_obj*)cursor->task;  // src: GUESS (medium) refcounted object of this entry
+            CellLoaderTask* obj = (CellLoaderTask*)cursor->task;  // src: GUESS (medium) refcounted object of this entry
             if ((char*)held != (char*)obj) {
-                Struct_1402a2400_prev* prev = (Struct_1402a2400_prev*)held;  // src: GUESS (medium) previously held object
-                held = (Struct_1402a2400_held*)cursor->task;
+                CellLoaderTask* prev = held;  // src: GUESS (medium) previously held object
+                held = (CellLoaderTask*)cursor->task;
                 if (obj)
                     _InterlockedIncrement((volatile long*)&obj->refCount);
                 nextObj = (char*)obj;
                 if (prev) {
                     if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
                         ((PolymorphicObject*)prev)->DeletingDtor(1);
-                    held = (Struct_1402a2400_held*)nextObj;
+                    held = (CellLoaderTask*)nextObj;
                 }
             }
         }
         unsigned int state = (unsigned int)_InterlockedCompareExchange((volatile long*)&held->state, 3, 2) - 2;  // src: GUESS (low) entry state transition
-        held = (Struct_1402a2400_held*)nextObj;
+        held = (CellLoaderTask*)nextObj;
         if (state > 1) {
             cursor = (Struct_1402a2400_cursor*)range[0];
             do

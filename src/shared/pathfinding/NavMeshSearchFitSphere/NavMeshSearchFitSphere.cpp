@@ -1,6 +1,7 @@
 // NavMeshSearchFitSphere: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchFitSphere.h
 #include "types/AStarSearch.h"
+#include "types/BSPathingAvoidNodeArray.h"
 #include "ref_release.h"
 #include "nav_mesh_search.h"
 #include "ni_math.h"
@@ -29,27 +30,6 @@ struct Struct_1404eb2d0_table_el {
     unsigned char _pad_0[0xC];
     unsigned int flags;  // 0C  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1404ec7e0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ec7e0_state {
-    unsigned char _pad_0[0x78];
-    unsigned char openNodeBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshSearchFitSphere)
-};
-static_assert(sizeof(Struct_1404ec7e0_state) == 0x80, "Struct_1404ec7e0_state layout");
-}
-
-// Opaque_1404eb2d0_hitActor: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404eb2d0_hitActor;
-
-namespace {
-// Struct_1404eb2d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404eb2d0_record {
-    unsigned char _pad_0[0x28];
-    void* table;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404eb2d0_record) == 0x30, "Struct_1404eb2d0_record layout");
 }
 
 extern "C" {
@@ -222,8 +202,6 @@ void* NavMeshSearchFitSphere::Construct() {
 }
 
 // sub_1404ea9e0  name: NavMeshSearchFitSphere::~NavMeshSearchFitSphere  // src: FO4_PDB (NavMeshSearchFitSphere::~NavMeshSearchFitSphere, Diaphora partial match (Local affinity, ratio 0.729), agrees with candidate rank 1)
-// sub_1404ea9e0 -- destructor of NavMeshSearchFitSphere: install its vtable, destroy the member at +0x178, chain to the
-// base destructor sub_1404ebaa0 (tail call).
 void NavMeshSearchFitSphere::Destruct() {
     SKD_FN(1404ea9e0);
     *(void**)this = vtbl_1418de610;
@@ -298,7 +276,7 @@ __forceinline Found FindOrAddNode(NavMeshSearchFitSphere* search, unsigned long 
         node->cost = cost;
         return kCheaper;
     }
-    SearchNode* const node = *result = (SearchNode*)PageChainAllocator_AllocElement((char*)&((NavMeshSearchFitSphere*)search)->nodeHeap);
+    SearchNode* const node = *result = (SearchNode*)PageChainAllocator_AllocElement((char*)&search->nodeHeap);
     node->estimate = 0.0f;
     node->place = {0.0f, 0.0f, 0.0f};
     node->parent = nullptr;
@@ -359,7 +337,7 @@ unsigned int NavMeshSearchFitSphere::IsGoalNode(char* apNode /* name src: FO4_PD
     SKD_FN(1404eb2d0);
     Buf pos((char*)&hit->data);  // src: GUESS (medium)
     bool passes = false;  // src: GUESS (high)
-    Opaque_1404eb2d0_hitActor* hitActor = (Opaque_1404eb2d0_hitActor*)this->avoidNodeArray;  // src: GUESS (medium)
+    BSPathingAvoidNodeArray* hitActor = this->avoidNodeArray;  // src: GUESS (medium)
     // hitActor == NULL or its sample value <= 0 means the actor-side test does not reject the hit
     if (!hitActor || !(SumAvoidanceShapeWeights((char*)hitActor, (char*)pos.v) > 0.0f)) {
         if (this->allowWaterTriangles) {
@@ -368,8 +346,8 @@ unsigned int NavMeshSearchFitSphere::IsGoalNode(char* apNode /* name src: FO4_PD
             if (!passes)
                 goto done;
         } else {
-            Struct_1404eb2d0_record* record = (Struct_1404eb2d0_record*)hit->data;  // src: GUESS (medium)
-            char* table = (char*)record->table;  // src: GUESS (medium)
+            clib::BSTScatterTable* record = (clib::BSTScatterTable*)hit->data;  // src: GUESS (medium)
+            char* table = (char*)record->entries;  // src: GUESS (medium)
             unsigned short index = hit->capacity;  // src: GUESS (medium)
             unsigned int flags = ((Struct_1404eb2d0_table_el*)table)[(size_t)index].flags;  // src: GUESS (low)
             // bit 9 of the table entry rejects the hit; otherwise CheckSphere decides
@@ -393,7 +371,7 @@ done:
 }
 
 // sub_1404ebed0  name: NavMeshSearchFitSphere::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchFitSphere@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchFitSphere)
-// sub_1404ebed0: NavMeshSearchFitSphere ctor-style cleanup; sets vtable, tears down members, frees if flag&1.
+// sub_1404ebed0: Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchFitSphere* NavMeshSearchFitSphere::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 requests free) */) {
     SKD_FN(1404ebed0);
     (*(void**)this) = NavMeshSearchFitSphere_vftable;
@@ -503,7 +481,7 @@ bool NavMeshSearchFitSphere::BuildPathStep() {
             *(SearchNode**)&state->bestNodeSoFar = node;
     }
 
-    *(SearchNode**)&state->lastSearchedNode = TakeFirstNode((*(SearchNode * (*)[20])((Struct_1404ec7e0_state*)state)->openNodeBuckets));
+    *(SearchNode**)&state->lastSearchedNode = TakeFirstNode((*(SearchNode * (*)[20])state->openNodeBuckets));
     return (SearchNode*)state->lastSearchedNode == nullptr;
 }
 

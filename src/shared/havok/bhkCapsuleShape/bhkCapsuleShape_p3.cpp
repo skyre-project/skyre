@@ -2,6 +2,7 @@
 // Layout: types/bhkCapsuleShape.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkCapsuleShape.cpp.
 #include "types/bhkCapsuleShape.h"
+#include "types/hkpCapsuleShape.h"
 #include "types/bhkRefObject.h"
 #include "task_msg_ref28_spin_guard.h"
 #include <xmmintrin.h>
@@ -15,17 +16,6 @@ struct Struct_141088ce0_Xform_m {
     unsigned char unk30[0x8];           // 30
 };
 static_assert(sizeof(Struct_141088ce0_Xform_m) == 0x38, "Struct_141088ce0_Xform_m layout");
-}
-namespace {
-// Struct_141088ce0_refObj: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_141088ce0_refObj {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0xC];
-    unsigned char endA[0x10];          // 30  src: GUESS (medium)
-    unsigned char endB[0x8];           // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141088ce0_refObj) == 0x48, "Struct_141088ce0_refObj layout");
 }
 extern "C" char DAT_1419ba680[];
 extern "C" char DAT_1419ba7e0[];
@@ -53,9 +43,9 @@ static __forceinline __m128 Dot3Splat(__m128 v) {
 bool bhkCapsuleShape::PointCapsuleDistance(float* point /* src: GUESS (medium) */, float* matrix /* src: GUESS (medium) */, float* outData /* src: GUESS (medium) */) {
     SKD_FN(141088ce0);
     bhkRefObject* self = (bhkRefObject*)this;
-    Struct_141088ce0_refObj* refObj = (Struct_141088ce0_refObj*)((char*)self->referencedObject);  // src: GUESS (medium)
-    __m128 endB = Xform(_mm_loadu_ps((float*)refObj->endB), matrix);  // src: GUESS (low)
-    __m128 endA = Xform(_mm_loadu_ps((float*)refObj->endA), matrix);  // src: GUESS (low)
+    hkpCapsuleShape* refObj = (hkpCapsuleShape*)((char*)self->referencedObject);  // src: GUESS (medium)
+    __m128 endB = Xform(_mm_loadu_ps((float*)&refObj->vertexB), matrix);  // src: GUESS (low)
+    __m128 endA = Xform(_mm_loadu_ps((float*)&refObj->vertexA), matrix);  // src: GUESS (low)
     __m128 res;
     hkLineSegmentUtil_ClosestPointLineSeg(point, &endA, &endB, &res);  // src: GUESS (low)
     float radius = point[3] + refObj->radius;  // src: GUESS (medium)

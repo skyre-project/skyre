@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "record_of.h"
 #include "types/NiAVObject.h"
+#include "engine_views.h"
 #include "types/BSAudioManager.h"
 #include <windows.h>
 #include <intrin.h>
@@ -27,18 +28,13 @@
 #include "types/_nested.h"
 #include "types/BSAudio.h"
 #include "types/SoundMessageStack.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
+#include "sound_message.h"
 #include "types/Struct_140ccbe60_unk10_el.h"
 #include "free_global_block.h"
 #include "creator_managers.h"
-
-namespace {
-// Struct_140ccbb70_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ccbb70_unk08 {
-    unsigned char _pad_0[0x14];
-    signed char isPlaying;  // 14  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140ccc080_m: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -112,24 +108,6 @@ struct Struct_140ccd660_node {
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ccd660_node) == 0x10, "Struct_140ccd660_node layout");
-}
-
-namespace {
-// Struct_140ccfb00_soundRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ccfb00_soundRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccfb00_soundRef) == 0x10, "Struct_140ccfb00_soundRef layout");
-}
-
-namespace {
-// Struct_140ccfb00_subTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ccfb00_subTable {
-    unsigned char _pad_0[0x20];
-    unsigned long long entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccfb00_subTable) == 0x28, "Struct_140ccfb00_subTable layout");
 }
 
 namespace {
@@ -257,13 +235,6 @@ struct LockGuard {
     __forceinline ~LockGuard() { BSReadWriteLock_UnlockForRead(p); }
 };
 }
-namespace {
-struct LockGuard_140ccbc20 {
-    void* p;  // src: GUESS (medium)
-    explicit LockGuard_140ccbc20(void* q /* src: GUESS (medium) */) : p(q) { BSReadWriteLock_LockForRead((unsigned*)p); }
-    ~LockGuard_140ccbc20() { BSReadWriteLock_UnlockForRead(p); }
-};
-}
 #pragma pack(push, 1)
 namespace {
 struct PkSlots {
@@ -272,13 +243,6 @@ struct PkSlots {
 };
 #pragma pack(pop)
 
-}
-namespace {
-struct LockScope {
-    void* p;
-    LockScope(void* x) : p(x) { BSReadWriteLock_LockForRead((unsigned*)x); }
-    ~LockScope() { BSReadWriteLock_UnlockForRead(p); }
-};
 }
 extern "C" void AppendNodeToList_d4e30(char** list, char* node);  // 140cd4e30
 extern "C" unsigned DAT_143273958;
@@ -332,17 +296,6 @@ struct Guard {
     ~Guard() {}
 };
 }
-namespace {
-struct LockGuard_140ccc5c0 {
-    unsigned* p;
-    __forceinline LockGuard_140ccc5c0(unsigned* l) : p(l) {
-        BSReadWriteLock_LockForRead(l);
-    }
-    __forceinline ~LockGuard_140ccc5c0() {
-        BSReadWriteLock_UnlockForRead(p);
-    }
-};
-}
 struct RC {
     void** vtbl;
     volatile long rc;
@@ -359,12 +312,6 @@ struct Ref {
 };
 }
 namespace {
-struct LockGuard_140ccc950 {
-    void* p;
-    ~LockGuard_140ccc950() { BSReadWriteLock_UnlockForRead(p); }
-};
-}
-namespace {
 struct Hold {
     void* keep;
     Hold(void* r) {
@@ -375,17 +322,6 @@ struct Hold {
         if (keep) Rel8(keep);
     }
 };
-}
-namespace {
-// Struct_140cccb80_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cccb80_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x44];
-    unsigned int soundID;  // 4C  src: GUESS (low) (field of BSGameSound)
-    unsigned char _pad_50[0xC];
-    unsigned int flags;  // 5C  src: GUESS (low) (field of BSGameSound)
-};
-static_assert(sizeof(Struct_140cccb80_obj) == 0x60, "Struct_140cccb80_obj layout");
 }
 extern "C" BSXAudio2Audio* DAT_143273938;
 extern "C" void BSTHashMap_EraseIterator_d4250(void* tbl, void* out, void* in);  // 140cd4250
@@ -470,29 +406,6 @@ struct Struct_140ccd660_queue {
 };
 static_assert(sizeof(Struct_140ccd660_queue) == 0x10, "Struct_140ccd660_queue layout");
 }
-namespace {
-// Struct_140ccd660_freeMsg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ccd660_freeMsg {
-    int unk00;                          // 00
-    char unk04;                         // 04
-    unsigned char _pad_5[0x3];
-    long long unk08;                    // 08
-    int unk10;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140ccd660_freeMsg) == 0x18, "Struct_140ccd660_freeMsg layout");
-}
-namespace {
-// Struct_140ccd660_initStr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ccd660_initStr {
-    unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-    long long unk50;                    // 50
-};
-static_assert(sizeof(Struct_140ccd660_initStr) == 0x58, "Struct_140ccd660_initStr layout");
-}
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void sub_140660990(void* p);
@@ -550,16 +463,6 @@ struct Struct_140ccfbf0_match {
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140ccfbf0_match) == 0x58, "Struct_140ccfbf0_match layout");
-}
-namespace {
-// Struct_140ccfbf0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ccfbf0_bucket {
-    unsigned int soundID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    Struct_140ccfbf0_match* match;      // 08  src: GUESS (low)
-    Struct_140ccfbf0_bucket* next;     // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccfbf0_bucket) == 0x18, "Struct_140ccfbf0_bucket layout");
 }
 extern "C" void sub_140cd5aa0(void*** a);
 namespace {
@@ -654,14 +557,6 @@ struct Bucket {
 // Opaque_140ccc6c0_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ccc6c0_payload;
 namespace {
-// Struct_140ccf8c0_audio: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ccf8c0_audio {
-    unsigned char _pad_0[0x90];
-    unsigned char movingSounds[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccf8c0_audio) == 0x98, "Struct_140ccf8c0_audio layout");
-}
-namespace {
 // Struct_140ccf8c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ccf8c0_node {
     unsigned char _pad_0[0x30];
@@ -677,16 +572,6 @@ struct Struct_140ccf8c0_vtbl {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140ccf8c0_vtbl) == 0x10, "Struct_140ccf8c0_vtbl layout");
-}
-namespace {
-// Struct_140ccf8c0_entry1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ccf8c0_entry1 {
-    unsigned int soundID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* sound;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ccf8c0_entry1) == 0x18, "Struct_140ccf8c0_entry1 layout");
 }
 namespace {
 // Struct_140ccf8c0_entry2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -829,12 +714,7 @@ void BSAudioManager::RemoveObjectOutputOverride(uint64_t key) {
 // sub_140ccb7e0 -- post message type 4 for `id` (no payload) through sub_140ccd1a0.
 void BSAudioManager::PostSoundMessage(int id /* src: GUESS (high) */) {
     SKD_FN(140ccb7e0);
-    Opaque_140ccb7e0_slot* slot = 0;  // out-slot filled by ComposeMessage  // src: GUESS (medium)
-    try {
-        this->ComposeMessage(4, id, 0, 0, (NiAVObject**)&slot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 4, id, 0, 0);
 }
 
 // sub_140ccb830  name: BSAudioManager::PlayAfter  // src: LE_MAP (?PlayAfter@BSAudioManager@@QAEXII@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -844,49 +724,30 @@ void BSAudioManager::PlayAfter(int id /* src: GUESS (medium) */, unsigned delay 
     unsigned long t = GetTickCount();  // src: GUESS (medium)
     unsigned d = 10000;  // src: GUESS (medium)
     if (delay <= 10000) d = delay;
-    Opaque_140ccb830_slot* slot = 0;  // src: GUESS (low)
-    try {
-        this->ComposeMessage(8, id, t + d, 0, (NiAVObject**)&slot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 8, id, t + d, 0);
 }
 
 // sub_140ccb8b0  name: BSAudioManager::SendPauseMessage  // src: GUESS (confidence: medium) (forwards constant kind 5 to ComposeMessage; its only caller is BSSoundHandle::Pause)
-// sub_140ccb8b0: forwards (self, 5, arg, 0, 0, &msgOut, &DAT_14331c458) to sub_140ccd1a0 under an EH frame.
+// sub_140ccb8b0: forwards (self, 5, arg, 0, 0, &msgOut, &DAT_14331c458) to sub_140ccd1a0.
 void BSAudioManager::SendPauseMessage(int arg /* src: GUESS (low) */) {
     SKD_FN(140ccb8b0);
-    NiAVObject* msgOut = 0;  // src: GUESS (low) out-param filled by ComposeMessage
-    try {
-        // kind 5 is the pause message; the catch only rethrows, so it exists for the EH frame.
-        this->ComposeMessage(5, arg, 0, 0, &msgOut, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    // kind 5 is the pause message.
+    sound_message::Post(this, 5, arg, 0, 0);
 }
 
 // sub_140ccb950  name: BSAudioManager::StopSound  // src: GUESS (confidence: medium) (thin wrapper sending fixed message type 7 via ComposeMessage; called from BSSoundHandle::Stop and Sc)
 // sub_140ccb950 -- thin wrapper: sub_140ccd1a0(a, 7, b, 0, 0, &local=0, DAT_14331c458).
 void BSAudioManager::StopSound(unsigned messageArg /* src: GUESS (low) */) {
     SKD_FN(140ccb950);
-    Opaque_140ccb950_composeOut* composeOut = 0;  // src: GUESS (low) out-param for ComposeMessage, always 0 on entry
-    try {
-        this->ComposeMessage(7, messageArg, 0, 0, (NiAVObject**)&composeOut, (int*)NiPoint3_ZERO);
-    } catch (...) { throw; }
+    sound_message::Post(this, 7, messageArg, 0, 0);
 }
 
 // sub_140ccbab0  name: BSAudioManager::FadeInPlay  // src: LE_MAP (?FadeInPlay@BSAudioManager@@QAEXIG@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void BSAudioManager::FadeInPlay(int handle /* src: GUESS (low) */, unsigned short priority /* src: GUESS (low) */) {
     SKD_FN(140ccbab0);
-    NiAVObject* message = 0;  // out-slot filled by ComposeMessage (src: GUESS (low))
-    try {
-        this->ComposeMessage(10, handle, 0, 0, &message, (int*)NiPoint3_ZERO);  // src: GUESS (low)
-        message = 0;  // reset out-slot before the second compose
-        this->ComposeMessage(4, handle, 0, 0, &message, (int*)NiPoint3_ZERO);  // src: GUESS (low)
-        BSAudioManager_FadeTo((int*)this, handle, 0, priority, 0);  // EnqueueEvent
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 10, handle, 0, 0);
+    sound_message::Post(this, 4, handle, 0, 0);
+    BSAudioManager_FadeTo((int*)this, handle, 0, priority, 0);  // EnqueueEvent
 }
 
 // sub_140ccbb70  name: BSAudioManager::IsPlaying  // src: FO4_PDB (BSAudioManager::IsPlaying, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.96; callees same 2, other 1)
@@ -905,7 +766,7 @@ unsigned char BSAudioManager::IsSoundActive(unsigned int key /* src: GUESS (high
         for (; !done; done = (char*)entry == (char*)this->stateMap.sentinel) {
             if (entry->soundId == key) {
                 char* value = (char*)entry->sound;  // src: GUESS (low)
-                if (value && ((Struct_140ccbb70_unk08*)value)->isPlaying) {
+                if (value && ((BSAudioSoundNode*)value)->isPlaying) {
                     found = 1;
                     goto LABEL_10;
                 }
@@ -923,52 +784,19 @@ LABEL_10:
 // sub_140ccbc20: locked hash-table lookup of key a2 in table at a1; returns stored value field or 0.
 unsigned int BSAudioManager::FindStateValue(unsigned int key /* src: GUESS (high) */) {
     SKD_FN(140ccbc20);
-    unsigned int result;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    {
-        // read lock on the state map's lock while probing the table
-        LockGuard_140ccbc20 g(StateMapRWLock);  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&hash, key);
-        Struct_140ccbb70_entry* entries = (Struct_140ccbb70_entry*)this->stateMap.entries;  // src: GUESS (medium)
-        if (entries) {
-            Struct_140ccbb70_entry* entry = entries + (hash & (unsigned)(this->stateMap.capacity - 1));  // src: GUESS (medium)
-            if (entry->next != 0) {
-                for (;;) {
-                    if (entry->soundId == key) {
-                        Struct_140ccbc20_valueObj* valueObj = (Struct_140ccbc20_valueObj*)entry->sound;  // src: GUESS (low)
-                        if (!valueObj) {
-                            result = 0;
-                            goto done;
-                        }
-                        result = valueObj->soundType;
-                        goto done;
-                    }
-                    entry = (Struct_140ccbb70_entry*)entry->next;
-                    if ((char*)entry == (char*)this->stateMap.sentinel) break;
-                }
-            }
-        }
-        result = 0;
-    done:;
-    }
-    return result;
+    rwlock::ScopedRead lock(StateMapRWLock);
+    Struct_140ccbc20_valueObj* value = nullptr;
+    hash_map::TableOf<uint32_t, Struct_140ccbc20_valueObj*>(this->stateMap).GetAt(key, value);
+    return value ? value->soundType : 0;
 }
 
 // sub_140ccbd30  name: BSAudioManager::CategoryFade  // src: LE_MAP (?CategoryFade@BSAudioManager@@QAEXPBVBSISoundCategory@@GI@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 4.8)
 // Conditionally forwards a context/value pair to sub_140ccd1a0 (kind 0x33) with stack out-params.
 void BSAudioManager::CategoryFade(void* payload /* src: GUESS (medium) */, unsigned short ctxId /* src: GUESS (low) */, int value /* src: GUESS (medium) */) {
     SKD_FN(140ccbd30);
-    try {
-        if (payload) {
-            NiAVObject* outPtr = 0;  // src: GUESS (medium)  out-param for ComposeMessage
-            PkSlots outSlots;  // src: GUESS (low)  packed out-param block
-            outSlots.q = 0;
-            // value is converted (not bit-copied) to float in the packed slot
-            outSlots.f = (float)(unsigned int)value;
-            this->ComposeMessage(0x33, 0xC, ctxId, payload, &outPtr, (int*)&outSlots.f);
-        }
-    } catch (...) {
-        throw;
+    if (payload) {
+        float milliseconds[3] = {(float)(unsigned int)value, 0.0f, 0.0f};  // in the place of a position
+        sound_message::Post(this, 0x33, 0xC, ctxId, payload, milliseconds);
     }
 }
 
@@ -978,12 +806,7 @@ void BSAudioManager::SetSoundOutputModel(int id /* src: GUESS (medium) */, BSISo
     SKD_FN(140ccbda0);
     // Nothing to post without a payload.
     if (payload != 0) {
-        Opaque_140ccbda0_slot* slot = 0;  // src: GUESS (medium)
-        try {
-            this->ComposeMessage(0x32, id, 0, payload, (NiAVObject**)&slot, (int*)NiPoint3_ZERO);
-        } catch (...) {
-            throw;
-        }
+        sound_message::Post(this, 0x32, id, 0, payload);
     }
 }
 
@@ -991,40 +814,16 @@ void BSAudioManager::SetSoundOutputModel(int id /* src: GUESS (medium) */, BSISo
 // Calls sub_140ccd1a0 with kind 0xD, scaled float (x1000) as int, zeroed p5, and a local out-slot.
 void BSAudioManager::SetVolume(int soundParam /* src: GUESS (low) */, float volume /* src: GUESS (medium) */) {
     SKD_FN(140ccbe00);
-    NiAVObject* message = 0;  // src: GUESS (low)
-    try {
-        this->ComposeMessage(0xd, soundParam, volume * 1000.0f, 0, &message, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0xd, soundParam, volume * 1000.0f, 0);
 }
 
 // sub_140ccbfd0  name: BSAudioManager::GetDuration  // src: FO4_PDB (?GetDuration@BSAudioManager@@QEBA_KI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 4.7 above the next one)
-unsigned long long BSAudioManager::GetDuration(uint32_t key /* src: GUESS (medium) */) {
+unsigned int BSAudioManager::GetDuration(uint32_t key /* src: GUESS (medium) */) {
     SKD_FN(140ccbfd0);
-    LockScope lock((void*)StateMapRWLock);  // src: GUESS (medium)
-    uint32_t hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, key);
-    uint32_t result = 0;  // src: GUESS (high)
-    Struct_140ccbb70_entry* entries = (Struct_140ccbb70_entry*)this->stateMap.entries;
-    if (entries) {
-        uint32_t index = (this->stateMap.capacity - 1) & hash;  // src: GUESS (medium)
-        Struct_140ccbb70_entry* node = entries + index;  // src: GUESS (medium)
-        bool empty = node->next == 0;  // src: GUESS (medium)
-        while (!empty) {
-            if (node->soundId == key) {
-                Struct_140ccbfd0_value* value = (Struct_140ccbfd0_value*)node->sound;  // src: GUESS (medium)
-                if (!value)
-                    break;
-                result = value->duration;
-                goto done;
-            }
-            node = (Struct_140ccbb70_entry*)node->next;
-            empty = (char*)node == (char*)this->stateMap.sentinel;
-        }
-    }
-done:
-    return result;
+    rwlock::ScopedRead lock(StateMapRWLock);  // src: GUESS (medium)
+    Struct_140ccbfd0_value* sound = nullptr;  // src: GUESS (medium)
+    hash_map::TableOf<uint32_t, Struct_140ccbfd0_value*>(this->stateMap).GetAt(key, sound);
+    return sound ? sound->duration : 0;
 }
 
 // sub_140ccc080  name: BSAudioManager::QueueSetSoundPosition  // src: GUESS (confidence: medium) (builds a type 0x13 message with id and three floats, posts it to the front queue; caller is BSSoundH)
@@ -1083,24 +882,8 @@ void BSAudioManager::QueueSoundPositionMessage(int id /* src: GUESS (medium) */,
 // locals: src: GUESS (confidence: medium) (named from their use)
 void BSAudioManager::SetSoundPlaybackRange(int soundId /* src: GUESS (low) */, float startSec /* src: GUESS (low) */, float endSec /* src: GUESS (low) */) {
     SKD_FN(140ccc330);
-    long long msgArgs[3];  // src: GUESS (medium) unwind-state slots for the message
-    try {
-        msgArgs[1] = -2;
-        if (endSec > 0.0f && startSec != endSec) {
-            msgArgs[0] = 0;
-            float scaledEnd = endSec * 1000.0f;  // src: GUESS (medium) seconds -> ms
-            u64 u64Bias = 0;  // src: GUESS (medium) unsigned-conversion adjustment
-            if (scaledEnd >= 9.2233720368547758e18f) {
-                scaledEnd = scaledEnd - 9.2233720368547758e18f;
-                if (scaledEnd < 9.2233720368547758e18f)
-                    u64Bias = 0x8000000000000000ULL;
-            }
-            unsigned long long endMs = (unsigned long long)(long long)scaledEnd + u64Bias;
-            this->ComposeMessage(0x17, soundId, startSec * 1000.0f, (void*)endMs, (NiAVObject**)&msgArgs[0], (int*)NiPoint3_ZERO);
-        }
-    } catch (...) {
-        throw;
-    }
+    if (endSec > 0.0f && startSec != endSec)
+        sound_message::Post(this, 0x17, soundId, startSec * 1000.0f, (void*)(unsigned long long)(endSec * 1000.0f));  // milliseconds
 }
 
 // sub_140ccc3d0  name: BSAudioManager::SetAttenuationCurve  // src: LE_MAP (?SetAttenuationCurve@BSAudioManager@@QAEXIGGGGG@Z, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 11.1)
@@ -1171,54 +954,24 @@ unsigned long BSAudioManager::SetAttenuationCurve(int id /* src: GUESS (low) */,
 // sub_140ccc5c0  name: BSAudioManager::IsValid  // src: FO4_PDB (?IsValid@BSAudioManager@@QEBA_NI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 5.7 above the next one)
 bool BSAudioManager::IsValid(unsigned key /* src: GUESS (medium) */) {
     SKD_FN(140ccc5c0);
-    LockGuard_140ccc5c0 guard(&(*(unsigned*)&StateMapRWLock));  // src: GUESS (low)
-    unsigned keyHash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&keyHash, key);
-    Struct_140ccbb70_entry* entryTable = (Struct_140ccbb70_entry*)this->stateMap.entries;  // src: GUESS (medium)
-    bool found;  // src: GUESS (high)
-    if (entryTable) {
-        uint32_t bucketMask = this->stateMap.capacity - 1;  // src: GUESS (high)
-        // Hash bucket is selected by masking the hash; each node is 0x18 bytes.
-        Struct_140ccbb70_entry* node = entryTable + (keyHash & bucketMask);  // src: GUESS (medium)
-        if (node->next) {
-            // Walk the chain until the key matches or the sentinel is reached.
-            while (node->soundId != key) {
-                node = (Struct_140ccbb70_entry*)node->next;
-                if ((char*)node == (char*)this->stateMap.sentinel) {
-                    found = false;
-                    goto done;
-                }
-            }
-            unsigned* valuePtr = (unsigned int*)node->sound;  // src: GUESS (medium)
-            if (valuePtr && *valuePtr == key) {
-                found = true;
-                goto done;
-            }
-        }
-    }
-    found = false;
-done:
-    return found;  // src: GUESS (low)
+    rwlock::ScopedRead lock(StateMapRWLock);
+    unsigned* sound = nullptr;  // src: GUESS (low)  starts with the number of the sound
+    hash_map::TableOf<uint32_t, unsigned*>(this->stateMap).GetAt(key, sound);
+    return sound && *sound == key;
 }
 
 // sub_140ccc670  name: BSAudioManager::ReleaseSound  // src: GUESS (confidence: medium) (queues message 0x1A, which marks the sound finished; sent when a BSSoundHandle gives up its id)
 // sub_140ccc670 -- thin wrapper: sub_140ccd1a0(a, 0x1a, b, 0, 0, &local=0, DAT_14331c458).
 void BSAudioManager::ReleaseSound(unsigned payload /* src: GUESS (low) */) {
     SKD_FN(140ccc670);
-    Opaque_140ccc670_outPtr* outPtr /* src: GUESS (low) */ = 0;
-    try {
-        this->ComposeMessage(0x1a, payload, 0, 0, (NiAVObject**)&outPtr, (int*)NiPoint3_ZERO);
-    } catch (...) { throw; }
+    sound_message::Post(this, 0x1a, payload, 0, 0);
 }
 
 // sub_140ccc710  name: BSAudioManager::SetPlayCallback  // src: LE_MAP (?SetPlayCallback@BSAudioManager@@QAEXIP6AXPAXH@Z0@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 5.9 above the next one)
 // Thunk: calls sub_140ccd1a0(self, 0x2C, a2, a4, a3, &state, &DAT_14331c458) with the -2 state word stored.
 void BSAudioManager::ComposeMessageThunk(int payloadA /* src: GUESS (low) */, void* payload /* src: GUESS (medium) */, int payloadB /* src: GUESS (low) */) {
     SKD_FN(140ccc710);
-    char* callState[3];  // src: GUESS (medium) state words passed by pointer; [1] holds -2
-    callState[1] = (char*)(uintptr_t)-2;
-    callState[0] = 0;
-    this->ComposeMessage(0x2C, payloadA, payloadB, payload, (NiAVObject**)callState, (int*)NiPoint3_ZERO);
+    sound_message::Post(this, 0x2C, payloadA, payloadB, payload);
 }
 
 // sub_140ccc760  name: BSAudioManager::SetObjectToFollow  // src: LE_MAP (?SetObjectToFollow@BSAudioManager@@QAEXIPAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1227,8 +980,7 @@ void BSAudioManager::ComposeMessageThunk(int payloadA /* src: GUESS (low) */, vo
 void BSAudioManager::SetObjectToFollow(int id /* src: GUESS (medium) */, void* obj__p) {
     SKD_FN(140ccc760);
     RC* obj /* src: GUESS (medium) */ = (RC*)obj__p;
-    Opaque_140ccc760_slot* slot = 0;  // src: GUESS (medium)
-    this->ComposeMessage(0x13, id, 0, 0, (NiAVObject**)&slot, (int*)&((NiAVObject*)obj)->world.translate);
+    sound_message::Post(this, 0x13, id, 0, 0, &((NiAVObject*)obj)->world.translate);
     Ref ref(obj);  // src: GUESS (medium)
     this->ComposeMessage(0x1d, id, 0, 0, (NiAVObject**)&ref.p, (int*)NiPoint3_ZERO);
 }
@@ -1248,43 +1000,18 @@ void BSAudioManager::FollowedObjectSwap(BSFadeNode* payload /* src: GUESS (mediu
 // sub_140ccc950: locked hash-table lookup (key -> dword at node+0x18), returns 0 if absent.
 unsigned BSAudioManager::GetPlaybackPosition(unsigned key /* src: GUESS (high) */) {
     SKD_FN(140ccc950);
-    // Read lock is held until return; the RAII guard releases it on every exit path.
-    LockGuard_140ccc950 g{StateMapRWLock};
-    BSReadWriteLock_LockForRead((unsigned*)StateMapRWLock);
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, key);
-    unsigned result = 0;  // src: GUESS (medium)
-    Struct_140ccbb70_entry* entries = (Struct_140ccbb70_entry*)this->stateMap.entries;  // src: GUESS (medium)
-    if (entries) {
-        size_t bucket = (unsigned)((int)this->stateMap.capacity - 1) & hash;  // src: GUESS (medium)
-        Struct_140ccbb70_entry* node = entries + bucket;  // src: GUESS (medium)
-        if (node->next != 0) {
-            do {
-                if (node->soundId == key) {
-                    Struct_140ccc950_value* value = (Struct_140ccc950_value*)node->sound;  // src: GUESS (low)
-                    if (!value)
-                        break;
-                    result = value->playbackPosition;
-                    break;
-                }
-                node = (Struct_140ccbb70_entry*)node->next;
-            } while ((char*)node != (char*)this->stateMap.sentinel);
-        }
-    }
-    return result;
+    rwlock::ScopedRead lock(StateMapRWLock);
+    Struct_140ccc950_value* sound = nullptr;  // src: GUESS (medium)
+    hash_map::TableOf<uint32_t, Struct_140ccc950_value*>(this->stateMap).GetAt(key, sound);
+    return sound ? sound->playbackPosition : 0;
 }
 
 // sub_140cccaa0  name: BSAudioManager::SetPriority  // src: LE_MAP (?SetPriority@BSAudioManager@@QAEXII@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 6.9)
 // sub_140cccaa0 -- post message type 0x2f for `id` with a 32-bit arg through sub_140ccd1a0 (BSAudioManager::ComposeMessage).
 void BSAudioManager::SetPriority(int id /* src: GUESS (medium) */, unsigned arg /* src: GUESS (medium) */) {
     SKD_FN(140cccaa0);
-    Opaque_140cccaa0_slot* slot = 0;  // src: GUESS (medium) out-param slot for the composed message
-    try {
-        // ComposeMessage with message type 0x2f (post)
-        this->ComposeMessage(0x2f, id, arg, 0, (NiAVObject**)&slot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    // ComposeMessage with message type 0x2f (post)
+    sound_message::Post(this, 0x2f, id, arg, 0);
 }
 
 // sub_140cccaf0  name: BSAudioManager::StopMovingSounds  // src: LE_MAP (?StopMovingSounds@BSAudioManager@@QAEXPAVNiAVObject@@MI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1340,7 +1067,7 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
                 bool empty = e->next == nullptr;
                 while (!empty) {
                     if (e->soundId == key) {
-                        Struct_140cccb80_obj* obj = (Struct_140cccb80_obj*)e->sound;
+                        BSGameSound* obj = (BSGameSound*)e->sound;
                         if (!obj) break;
                         if (!held.p) {
                             ((void (*)(void* self, unsigned a, unsigned b, unsigned c, unsigned d))BSAudioManager_FadeTo)(this, obj->soundID, 0xFA0, 0x3E8, 0x1A);
@@ -1348,7 +1075,7 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
                             goto advance;
                         }
                         if (obj->flags & 0x20020)
-                            ((BSGameSound*)obj)->SetEmitterPositionImpl(held.p + 0xA0);
+                            obj->SetEmitterPositionImpl(held.p + 0xA0);
                         if (flag) goto erase;
                         goto advance;
                     }
@@ -1382,27 +1109,15 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
 // sub_140ccce50  name: BSAudioManager::PositionListener  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSAudioManager::PositionListener: sends the message 0x28 with a position to the sound thread; the player's camera update passes the place of the ear)
 void BSAudioManager::PositionListener(int* request /* src: GUESS (low) */) {
     SKD_FN(140ccce50);
-    NiAVObject* composed = 0;  // src: GUESS (low) out-slot filled by ComposeMessage
-    try {
-        // callee takes a raw char*; the cast only changes the pointer type, not the value
-        this->ComposeMessage(0x28, 0, 0, 0, &composed, request);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x28, 0, 0, 0, request);
 }
 
 // sub_140cccea0  name: BSAudioManager::OrientListener  // src: FO4_PDB (order: between 140ccb540 and 140ccd1a0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 100, here 126)
 // sub_140cccea0: two sub_140ccd1a0 calls with a zeroed out-slot, EH-framed
 void BSAudioManager::OrientListener(int* msgA /* src: GUESS (medium) */, int* msgB /* src: GUESS (medium) */) {
     SKD_FN(140cccea0);
-    try {
-        NiAVObject* composed = 0;  // src: GUESS (low) out-slot for the composed message
-        this->ComposeMessage(0x29, 0, 0, 0, &composed, msgA);
-        composed = 0;  // reset out-slot before the second compose
-        this->ComposeMessage(0x2A, 0, 0, 0, &composed, msgB);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x29, 0, 0, 0, msgA);
+    sound_message::Post(this, 0x2A, 0, 0, 0, msgB);
 }
 
 // sub_140cccf70  name: BSAudioManager::SetMaxCacheSize  // src: GUESS (confidence: medium) (clamps the requested size to a stored max, stores it in a cache-size field, returns the max)
@@ -1562,13 +1277,13 @@ BSAudioManager* BSAudioManager::Construct() {
     *(long long*)&this->audioCacheSize = 0;
     this->ownerThread = 0;
     *(long long*)&this->audioThreadSleepTime = 1;
-    Struct_140ccd660_initStr* initStr = (Struct_140ccd660_initStr*)&this->initSettings;  // src: GUESS (medium) (BSFixedString at +0x108)
+    clib::BSAudioInit* initStr = &this->initSettings;  // src: GUESS (medium) (BSFixedString at +0x108)
     StrGuard guard = {(char*)initStr};  // src: GUESS (low)
     BSFixedString_ctor_b1040(initStr, InputEvent_QUserEvent_7eed0());
-    initStr->unk38 = 0;
-    initStr->unk40 = 0;
-    initStr->unk48 = 0;
-    initStr->unk50 = 0;
+    initStr->missingAssetSoundFile.data = 0;
+    initStr->audioCallbacks.numericIDCallback = 0;
+    initStr->audioCallbacks.nameIDCallback = 0;
+    initStr->audioCallbacks.unk50 = 0;
     *(long long*)&this->maxCacheSize = 0;
     *(long long*)&this->maxSizeForCachedSound = 0;
     *(int*)&this->masterVolume = 0;
@@ -1612,26 +1327,26 @@ BSAudioManager* BSAudioManager::Construct() {
         ++queueSlot;
         --pending;
     } while (pending);
-    Struct_140ccd660_freeMsg* freeMsg = (Struct_140ccd660_freeMsg*)Alloc(0x18);  // src: GUESS (medium) (freeMessages block)
+    SoundMessageStack* freeMsg = (SoundMessageStack*)Alloc(0x18);  // src: GUESS (medium) (freeMessages block)
     if (freeMsg) {
         freeMsg->unk00 = 0;
-        freeMsg->unk04 = 0;
-        freeMsg->unk08 = 0;
-        freeMsg->unk10 = 0;
+        freeMsg->canAllocate = 0;
+        freeMsg->top = 0;
+        freeMsg->tickCount = 0;
     } else {
         freeMsg = 0;
     }
-    this->freeMessages = (SoundMessageStack*)freeMsg;
-    Struct_140ccd660_freeMsg* processedMsg = (Struct_140ccd660_freeMsg*)Alloc(0x18);  // src: GUESS (medium) (processedMessages block)
+    this->freeMessages = freeMsg;
+    SoundMessageStack* processedMsg = (SoundMessageStack*)Alloc(0x18);  // src: GUESS (medium) (processedMessages block)
     if (processedMsg) {
         processedMsg->unk00 = 0;
-        processedMsg->unk04 = 0;
-        processedMsg->unk08 = 0;
-        processedMsg->unk10 = 0;
+        processedMsg->canAllocate = 0;
+        processedMsg->top = 0;
+        processedMsg->tickCount = 0;
     } else {
         processedMsg = 0;
     }
-    this->processedMessages = (SoundMessageStack*)processedMsg;
+    this->processedMessages = processedMsg;
     guard.p = 0;  // constructed: the member is no longer unwound by this scope
     return this;  // src: GUESS (low)
 }
@@ -1654,7 +1369,7 @@ unsigned int BSAudioManager::ProcessMessages() {
         while (pending.a != 0 || pending.b != 0) {
             node = BSAudioMessageList_PopHead(&pending);
             if (!this->ProcessMessage(node))
-                SoundMessageStack_Push((SoundMessageStack*)this->processedMessages, &node);
+                SoundMessageStack_Push(this->processedMessages, &node);
         }
         BSGameSound_ReleaseNodeList((Node**)&pending);
     }
@@ -1668,7 +1383,7 @@ unsigned int BSAudioManager::ProcessMessages() {
             int result = this->ProcessMessage(node);  // src: GUESS (medium)
             done = (result == 2);
             if (!result)
-                SoundMessageStack_Push((SoundMessageStack*)this->processedMessages, &node);
+                SoundMessageStack_Push(this->processedMessages, &node);
             if (SoundMessageList_IsEmpty((char*)list)) {
                 if (done)
                     break;
@@ -1715,21 +1430,21 @@ __int64 BSAudioManager::HandleUnRegisterMovingSound(unsigned long long key /* sr
     volatile long* held;  // src: GUESS (low)
     volatile long* cur;  // src: GUESS (low)
     volatile Struct_140ccfb00_old* old;  // src: GUESS (low)
-    Struct_140ccfb00_subTable* subTable;  // src: GUESS (medium)  this + 0x90 sub-object
+    clib::BSTScatterTableBody* subTable;  // src: GUESS (medium)  this + 0x90 sub-object
 
     refSlot[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
     soundRef = 0;
-    subTable = (Struct_140ccfb00_subTable*)SCATTER_BODY(&this->movingSounds);
+    subTable = SCATTER_BODY(&this->movingSounds);
     BSCRC32_CRC_4Bytes(&lookupIdx, key);
     refSlot[0] = &soundRef;
-    result = BSTHashMap_RemoveAndGet_d10d0(subTable, subTable->entries, lookupIdx, &keyLow, refSlot);
+    result = BSTHashMap_RemoveAndGet_d10d0(subTable, (unsigned long long)subTable->entries, lookupIdx, &keyLow, refSlot);
     if (!(char)result) {
         cur = soundRef;
         goto L12;
     }
     tmp = (Struct_140ccfb00_tmp*)soundRef;
     if (soundRef)
-        _InterlockedIncrement((volatile long*)((Struct_140ccfb00_soundRef*)soundRef)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)soundRef)->refCount);
     result = QueueNiRefObjectForDeferredRelease((long long*)&tmp);
     held = &tmp->unk00;
     if (tmp) {
@@ -1752,7 +1467,7 @@ __int64 BSAudioManager::HandleUnRegisterMovingSound(unsigned long long key /* sr
     }
 L12:
     if (cur) {
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_140ccfb00_soundRef*)cur)->refCount, 0xFFFFFFFF) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)cur)->refCount, 0xFFFFFFFF) == 1)
             return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)cur)->DeleteThis)(cur);
     }
     return result;
@@ -1775,10 +1490,7 @@ long long BSAudioManager::StopSoundsForReference(BSSoundMessage* ctx /* src: GUE
     s64 entriesStop;  // src: GUESS (medium)
     volatile long* nextRef;  // src: GUESS (medium)
     NiRefObject* prevRef;  // src: GUESS (medium)
-    long long activeBase;  // src: GUESS (medium)
-    Struct_140ccfbf0_bucket* bucket;  // src: GUESS (medium)
     int flagBits;  // src: GUESS (medium)
-    unsigned hashOut;  // src: GUESS (medium)
     RefHold ownedHold;  // src: GUESS (medium)
     RefHold iterHold;  // src: GUESS (medium)
     volatile long* ownedRef = 0;  // src: GUESS (medium)
@@ -1830,20 +1542,9 @@ long long BSAudioManager::StopSoundsForReference(BSSoundMessage* ctx /* src: GUE
             }
         }
         if (curRef == ownedRef) {
-            BSCRC32_CRC_4Bytes(&hashOut, formId);
-            activeBase = (long long)this->activeSounds.entries;
-            if (activeBase) {
-                bucket = &((Struct_140ccfbf0_bucket*)activeBase)[(hashOut & (this->activeSounds.capacity - 1))];
-                if (bucket->next != 0)  // retail 0x147: only the head bucket is tested for empty
-                    for (;;) {
-                        if (bucket->soundID == formId) {
-                            match = bucket->match;
-                            break;
-                        }
-                        bucket = bucket->next;
-                        if ((long long)bucket == (long long)this->activeSounds.sentinel)
-                            break;
-                    }
+            Struct_140ccfbf0_match* value;
+            if (hash_map::TableOf<uint32_t, Struct_140ccfbf0_match*>(this->activeSounds).GetAt(formId, value)) {
+                match = value;
             }
             if (match) {
                 if (!(unsigned)filterFlags || (((unsigned)filterFlags & (unsigned int)match->flagBits)) != 0)
@@ -1883,7 +1584,7 @@ void BSAudioManager::FreeMessage(BSSoundMessage* record /* src: GUESS (medium) *
     record->payloadY = g_InitGlobalFloat3AndRegisterAtexit_float_2;
     record->payloadZ = g_InitGlobalFloat3AndRegisterAtexit_float_3;
     LockGuard_140ccff00 g(&MessageSpinLock);  // global recursive lock guarding the owner hand-off
-    SoundMessageStack_Push((SoundMessageStack*)this->freeMessages, &recordPtr);
+    SoundMessageStack_Push(this->freeMessages, &recordPtr);
 }
 
 // sub_140cd00d0  name: BSAudioManager::StartAudioThread  // src: FO4_PDB (BSAudioManager::StartAudioThread, Diaphora partial match (Same MD Index and constants, ratio 0.795), agrees with candidate rank 1)
@@ -1917,21 +1618,16 @@ int BSAudioManager::StartAudioThread() {
 long long BSAudioManager::SendSyncMessageAndWait() {
     SKD_FN(140cd0190);
     BSAudioManagerThread* thread;  // src: GUESS (medium)
-    try {
-        thread = this->ownerThread;
-        if (thread) {
-            // flag byte at +0x61 requests a semaphore release before the message is queued
-            if (thread->suspended)
-                ReleaseSemaphore(thread->semaphore1, 1, nullptr);
-            NiAVObject* composed = 0;  // src: GUESS (low)
-            // message kind 2 is queued through ComposeMessage, then the caller blocks on the thread handle
-            this->ComposeMessage(2, 0, 0, 0, &composed, (int*)NiPoint3_ZERO);
-            WaitForSingleObject(this->ownerThread->semaphore2, 0xFFFFFFFF);
-            ((BSThread*)this->ownerThread)->Shutdown();
-            return 0;
-        }
-    } catch (...) {
-        throw;
+    thread = this->ownerThread;
+    if (thread) {
+        // flag byte at +0x61 requests a semaphore release before the message is queued
+        if (thread->suspended)
+            ReleaseSemaphore(thread->semaphore1, 1, nullptr);
+        // message kind 2 is queued through ComposeMessage, then the caller blocks on the thread handle
+        sound_message::Post(this, 2, 0, 0, 0);
+        WaitForSingleObject(this->ownerThread->semaphore2, 0xFFFFFFFF);
+        ((BSThread*)this->ownerThread)->Shutdown();
+        return 0;
     }
     return 0;
 }
@@ -2022,24 +1718,14 @@ int BSAudioManager::DeleteSound(unsigned int key /* src: GUESS (low) */) {
 // sub_140ccbf20: forwards (self, 0xE, a2, (int)(a3*1000), 0, &local_null, &DAT_14331c458) to sub_140ccd1a0
 void BSAudioManager::SetFrequency(int channel /* src: GUESS (low) */, float durationSec /* src: GUESS (medium) */) {
     SKD_FN(140ccbf20);
-    try {
-        NiAVObject* outPtr = 0;  // src: GUESS (low) out-param for ComposeMessage, starts null
-        this->ComposeMessage(0xe, channel, durationSec * 1000.0f, nullptr, &outPtr, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0xe, channel, durationSec * 1000.0f, nullptr);
 }
 
 // sub_140ccbf80  name: BSAudioManager::SetFrequencyVariance  // src: LE_MAP (?SetFrequencyVariance@BSAudioManager@@QAEXIE@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140ccbf80: forwards to sub_140ccd1a0 with kind 0xF, a null p5, a local p6 slot, and the table p7.
 void BSAudioManager::SetFrequencyVariance(int value /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(140ccbf80);
-    NiAVObject* outSlot = 0;  // src: GUESS (medium) passed by address as the out-slot p6
-    try {
-        this->ComposeMessage(0xF, value, flag, 0, &outSlot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0xF, value, flag, 0);
 }
 
 // sub_140ccc6c0  name: BSAudioManager::SetCompletionCallback  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSAudioManager::SetCompletionCallback: sends the message 0x2b with a sound's number, a function and its data; BSSoundHandle::SetCompletionCallback passes its own on)
@@ -2047,33 +1733,20 @@ void BSAudioManager::SetFrequencyVariance(int value /* src: GUESS (low) */, unsi
 void BSAudioManager::SetCompletionCallback(int firstArg /* src: GUESS (low) */, void* payload__p, int secondArg /* src: GUESS (low) */) {
     SKD_FN(140ccc6c0);
     Opaque_140ccc6c0_payload* payload /* src: GUESS (low) */ = (Opaque_140ccc6c0_payload*)payload__p;
-    char* callArgs[3];  // src: GUESS (low) -- zeroed scratch passed to ComposeMessage
-    callArgs[1] = (char*)0xFFFFFFFFFFFFFFFEull;
-    callArgs[0] = 0;
-    this->ComposeMessage(0x2B, firstArg, secondArg, payload, (NiAVObject**)callArgs, (int*)NiPoint3_ZERO);
+    sound_message::Post(this, 0x2B, firstArg, secondArg, payload);
 }
 
 // sub_140ccc900  name: BSAudioManager::Seek  // src: LE_MAP (?Seek@BSAudioManager@@QAEXII@Z, matched within its source file (tools: small pool), confidence: medium: score 16.8, gap 6.9)
 void BSAudioManager::Seek(int payloadA /* src: GUESS (low) */, int payloadB /* src: GUESS (low) */) {
     SKD_FN(140ccc900);
-    NiAVObject* outMessage = 0;  // src: GUESS (medium) out-slot filled by ComposeMessage
-    try {
-        this->ComposeMessage(0x2d, payloadA, payloadB, 0, &outMessage, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x2d, payloadA, payloadB, 0);
 }
 
 // sub_140ccca00  name: BSAudioManager::SetAtListener  // src: LE_MAP (?SetAtListener@BSAudioManager@@QAEXI_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.9, gap 3.9)
 // sub_140ccca00: forwards (self, 0x2E, a, b) to sub_140ccd1a0 with a zeroed char* out-slot and DAT_14331c458.
 void BSAudioManager::SetAtListener(int a /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */) {
     SKD_FN(140ccca00);
-    try {
-        NiAVObject* outSlot = 0;  // src: GUESS (medium) out-param zeroed before the call
-        this->ComposeMessage(0x2E, a, b, 0, &outSlot, (int*)NiPoint3_ZERO);
-    } catch (...) {
-        throw;
-    }
+    sound_message::Post(this, 0x2E, a, b, 0);
 }
 
 // sub_140ccf8c0  name: BSAudioManager::HandleRegisterMovingSound  // src: FO4_PDB (order: between 140ccd400 and 140cd00d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 949, here 563)
@@ -2081,8 +1754,7 @@ void BSAudioManager::SetAtListener(int a /* src: GUESS (low) */, unsigned char b
 // sub_140ccf8c0: registers/associates a refcounted object with an entry in scatter tables and updates its position/command list
 void BSAudioManager::HandleRegisterMovingSound(BSSoundMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(140ccf8c0);
-    Struct_140ccf8c0_audio* audio /* src: GUESS (medium) */ = (Struct_140ccf8c0_audio*)this;
-    BSAudioManager* const self_ = (BSAudioManager*)audio;
+    BSAudioManager* const self_ = this;
     BSAudioManager_HandleUnRegisterMovingSound(self_, msg->soundId);
 
     RefGuard heldRef;
@@ -2093,57 +1765,44 @@ void BSAudioManager::HandleRegisterMovingSound(BSSoundMessage* msg /* src: GUESS
     }
 
     unsigned int soundId = msg->soundId;  // src: GUESS (medium)
-    unsigned int hash1;
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash1, soundId);
+    BSGameSound* sound;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint32_t, BSGameSound*>(self_->activeSounds).Find(soundId, sound)) {
+        Float3 pos;
+        pos.x = ref->unkA0;
+        pos.y = ref->unkA4;
+        pos.z = ref->unkA8;
+        if ((sound->flags & 0x900) == 0x900) {
+            sound->SetEmitterPositionImpl(&pos);
+        } else {
+            unsigned int msgId = msg->soundId;  // src: GUESS (medium)
+            BSSoundMessage* node = (BSSoundMessage*)self_->AllocMessage(nullptr);
+            node->messageType = 0x13;
+            node->soundId = msgId;
+            node->tickCount = 0;
+            node->payload = 0;
+            node->sharedPayload = 0;
+            ((Struct_140ccf8c0_node*)node)->unk30 = 0;
+            ((Struct_140ccf8c0_node*)node)->unk38 = 0;
+            node->payloadX = pos.x;
+            node->payloadY = pos.y;
+            node->payloadZ = pos.z;
+            ((void (*)(void* list, void* node))AppendNodeToList_d4e30)(&sound->soundMessageList, node);
+        }
 
-    char* table1 = (char*)self_->activeSounds.entries;
-    if (table1) {
-        unsigned int mask1 = self_->activeSounds.capacity - 1;
-        Struct_140ccf8c0_entry1* entry1 = &((Struct_140ccf8c0_entry1*)table1)[(hash1 & mask1)];
-        char* sentinel1 = (char*)self_->activeSounds.sentinel;
-        for (bool done = (entry1->next == nullptr); !done; done = ((char*)entry1 == sentinel1)) {
-            if (entry1->soundID == soundId) {
-                BSGameSound* sound = (BSGameSound*)entry1->sound;  // src: GUESS (medium)
-                Float3 pos;
-                pos.x = ref->unkA0;
-                pos.y = ref->unkA4;
-                pos.z = ref->unkA8;
-                if ((sound->flags & 0x900) == 0x900) {
-                    sound->SetEmitterPositionImpl(&pos);
-                } else {
-                    unsigned int msgId = msg->soundId;  // src: GUESS (medium)
-                    BSSoundMessage* node = (BSSoundMessage*)self_->AllocMessage(nullptr);
-                    node->messageType = 0x13;
-                    node->soundId = msgId;
-                    node->tickCount = 0;
-                    node->payload = 0;
-                    node->sharedPayload = 0;
-                    ((Struct_140ccf8c0_node*)node)->unk30 = 0;
-                    ((Struct_140ccf8c0_node*)node)->unk38 = 0;
-                    node->payloadX = pos.x;
-                    node->payloadY = pos.y;
-                    node->payloadZ = pos.z;
-                    ((void (*)(void* list, void* node))AppendNodeToList_d4e30)(&sound->soundMessageList, node);
+        unsigned int hash2;
+        ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash2, (unsigned long long)ref);
+        char* table2 = (char*)self_->objectOutputOverrides.entries;
+        if (table2) {
+            unsigned int mask2 = self_->objectOutputOverrides.capacity - 1;
+            Struct_140ccf8c0_entry2* entry2 = &((Struct_140ccf8c0_entry2*)table2)[(hash2 & mask2)];
+            char* sentinel2 = (char*)self_->objectOutputOverrides.sentinel;
+            for (bool done2 = (entry2->next == nullptr); !done2; done2 = ((char*)entry2 == sentinel2)) {
+                if ((RefObj_140ccf8c0*)entry2->followedObject == ref) {
+                    sound->SetOutputModel((BSISoundOutputModel*)entry2->outputModel);
+                    goto label_after_loops;
                 }
-
-                unsigned int hash2;
-                ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash2, (unsigned long long)ref);
-                char* table2 = (char*)self_->objectOutputOverrides.entries;
-                if (table2) {
-                    unsigned int mask2 = self_->objectOutputOverrides.capacity - 1;
-                    Struct_140ccf8c0_entry2* entry2 = &((Struct_140ccf8c0_entry2*)table2)[(hash2 & mask2)];
-                    char* sentinel2 = (char*)self_->objectOutputOverrides.sentinel;
-                    for (bool done2 = (entry2->next == nullptr); !done2; done2 = ((char*)entry2 == sentinel2)) {
-                        if ((RefObj_140ccf8c0*)entry2->followedObject == ref) {
-                            sound->SetOutputModel((BSISoundOutputModel*)entry2->outputModel);
-                            goto label_after_loops;
-                        }
-                        entry2 = (Struct_140ccf8c0_entry2*)entry2->next;
-                    }
-                }
-                break;
+                entry2 = (Struct_140ccf8c0_entry2*)entry2->next;
             }
-            entry1 = (Struct_140ccf8c0_entry1*)entry1->next;
         }
     }
 
@@ -2151,7 +1810,7 @@ label_after_loops:
     unsigned int key2 = msg->soundId;
     char dummyOut;
     BSTScatterTable_Insert_d1e60(
-        &audio->movingSounds, &key2, &heldRef.p, &dummyOut);
+        &this->movingSounds.pad08, &key2, &heldRef.p, &dummyOut);
 
     RefObj_140ccf8c0* cur = (RefObj_140ccf8c0*)msg->sharedPayload;
     if (cur) {
@@ -2267,12 +1926,12 @@ void BSAudioManager::Shutdown_140cca730() {
             ++slot;
             --count;
         } while (count);
-        SoundMessageStack* poolA = (SoundMessageStack*)table->freeMessages;  // src: GUESS (low)
+        SoundMessageStack* poolA = table->freeMessages;  // src: GUESS (low)
         if (poolA) {
             SoundMessageStack_Clear(poolA);
             rel(poolA, 0x18);
         }
-        SoundMessageStack* poolB = (SoundMessageStack*)table->processedMessages;  // src: GUESS (low)
+        SoundMessageStack* poolB = table->processedMessages;  // src: GUESS (low)
         if (poolB) {
             SoundMessageStack_Clear(poolB);
             rel(poolB, 0x18);

@@ -1,6 +1,7 @@
 // SearchResultsPage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SearchResultsPage.h
 #include "types/Struct_1416141c0.h"
+#include "msvc_std.h"
 #include "types/Struct_141614030.h"
 #include "types/Struct_141613f90.h"
 #include "types/InfiniteList.h"
@@ -341,14 +342,6 @@ struct Struct_141614ee0_unk78 {
     unsigned char items[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141614ee0_unk78) == 0x28, "Struct_141614ee0_unk78 layout");
-}
-namespace {
-// Struct_141614ee0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141614ee0_s {
-    unsigned char _pad_0[0x18];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141614ee0_s) == 0x20, "Struct_141614ee0_s layout");
 }
 extern "C" void SortContentList(int a, int b, void* c);  // 1415e4c80
 extern "C" long long GetSortedSearchResults(unsigned int a, unsigned int b, void* c);  // 1415c2260
@@ -760,7 +753,6 @@ void SearchResultsPage::Update() {
 }
 
 // sub_141615610  name: SearchResultsPage::~SearchResultsPage  // src: EXE (RTTI SearchResultsPage; destructor stores vtbl_141b5b168)
-// SearchResultsPage::~SearchResultsPage (sub_141615610)
 void SearchResultsPage::Destruct() {
     SKD_FN(141615610);
     (*(const SearchResultsPage_vtbl**)this) = (const SearchResultsPage_vtbl*)SearchResultsPage_vftable;
@@ -950,7 +942,7 @@ unsigned char* SearchResultsPage::SetSortCriteria(unsigned sortCriteria /* src: 
     resultsPage->sortDirection = sortOrder;
     if (((char*)resultsPage)[0x71]) {
         SortContentList(sortCriteria, sortOrder, ((*(Struct_141614ee0_unk78**)&resultsPage->category))->items);
-        Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->titleText) + 0x58);
+        msvc::String* s = (msvc::String*)((*(char**)&resultsPage->titleText) + 0x58);
         void* d = s;
         if (s->capacity >= 0x10)
             d = *(void**)s;
@@ -960,7 +952,7 @@ unsigned char* SearchResultsPage::SetSortCriteria(unsigned sortCriteria /* src: 
         GetSortedSearchResults(sortCriteria, sortOrder, &v);
         ((char*)resultsPage)[0x71] = 0;
         {
-            Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->titleText) + 0x58);
+            msvc::String* s = (msvc::String*)((*(char**)&resultsPage->titleText) + 0x58);
             void* d = s;
             if (s->capacity >= 0x10)
                 d = *(void**)s;

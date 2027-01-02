@@ -5,13 +5,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b728c0_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b728c0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
-};
-}
 extern "C" __m128 DAT_14183dd50;
 extern "C" unsigned int hkMath_hkFloatToInt(float floatIn);  // 140aabd30
 namespace {
@@ -220,12 +213,12 @@ float hkpLinearParametricCurve::getNearestPoint(float searchT /* src: GUESS (med
         typedef float(__fastcall * VFunc4)(void*, float, __m128*, __m128*);
         if (param < 0.25f) {
             float wrapped = max_idx - (1.0f - param);
-            VFunc4 fn = *(VFunc4*)&((Struct_140b728c0_this*)(*(char**)this))->unk20[0];
+            VFunc4 fn = *(VFunc4*)&((unsigned char*)&((hkpLinearParametricCurve_vtbl*)(*(char**)this))->getNearestPoint)[0];
             return fn(this, wrapped, targetPoint, pointOut);
         }
         if (param > max_idx - 0.25f) {
             float wrapped = 1.0f - (max_idx - param);
-            VFunc4 fn = *(VFunc4*)&((Struct_140b728c0_this*)(*(char**)this))->unk20[0];
+            VFunc4 fn = *(VFunc4*)&((unsigned char*)&((hkpLinearParametricCurve_vtbl*)(*(char**)this))->getNearestPoint)[0];
             return fn(this, wrapped, targetPoint, pointOut);
         }
     }

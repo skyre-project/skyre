@@ -2,6 +2,8 @@
 // Layout: types/FaderMenu.h
 #include "mem_context.h"
 #include "types/GFxMovieView.h"
+#include "engine_views.h"
+#include "types/IFadeDoneCallback.h"
 #include "polymorphic_object.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
 #include "types/UIMessage.h"
@@ -21,36 +23,6 @@ struct TaggedRef {
     unsigned char _pad_0[0x8];
     long refCount;
 };  // 08; src: SHAPE
-}
-
-namespace {
-// Struct_14092be70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092be70_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14092be70_refObj) == 0x10, "Struct_14092be70_refObj layout");
-}
-
-namespace {
-// Struct_14092c4a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092c4a0_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14092c4a0_refObj) == 0x10, "Struct_14092c4a0_refObj layout");
-}
-
-namespace {
-// Struct_14092c4f0_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092c4f0_rc {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14092c4f0_rc) == 0x10, "Struct_14092c4f0_rc layout");
 }
 
 // Opaque_14092bfb0_taggedRef: an object the code only passes on; src: SHAPE (class not known)
@@ -122,10 +94,10 @@ int FaderMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */, long
         return 2;
     // state 3 (hide): clear the flag and drop the held reference
     this->isActive = false;
-    Struct_14092be70_refObj* refObj = (Struct_14092be70_refObj*)this->fadeCallback;  // src: GUESS (low)
+    IFadeDoneCallback* refObj = (IFadeDoneCallback*)this->fadeCallback;  // src: GUESS (low)
     if (refObj) {
         this->fadeCallback = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
     return 0;
@@ -166,7 +138,7 @@ void FaderMenu::Destruct() {
     SKD_FN(14092c4a0);
     void** self = (void**)this;
     *self = FaderMenu_vftable;
-    Struct_14092c4a0_refObj* refObj = (Struct_14092c4a0_refObj*)self[6];  // src: GUESS (medium) member at +0x30, refcounted object
+    CountedObject* refObj = (CountedObject*)self[6];  // src: GUESS (medium) member at +0x30, refcounted object
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     IMenu_dtor_6ed80(self);
@@ -179,9 +151,9 @@ FaderMenu* FaderMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
     *self = FaderMenu_vftable;
     // retail: mov rcx,[rcx+0x30]; lock xadd [rcx+0x8] -- the count is the dword at +8 (was `long* rc; rc + 1` = +4,
     // cellfix4: atomic_audit --offsets)
-    Struct_14092c4f0_rc* rc = (Struct_14092c4f0_rc*)((FaderMenu*)self)->fadeCallback;  // src: GUESS (medium) refcounted object at +0x30
+    IFadeDoneCallback* rc = (IFadeDoneCallback*)((FaderMenu*)self)->fadeCallback;  // src: GUESS (medium) refcounted object at +0x30
     if (rc) {
-        if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1) {
             ((PolymorphicObject*)rc)->DeletingDtor(1);
         }
     }

@@ -23,8 +23,7 @@ struct Opaque_14071bdf0_owner;
 // Opaque_14071bdf0_sequence: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14071bdf0_sequence;
 extern "C" char vtbl_141921640[];
-extern "C" void BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
-#define EHCALL(x) try { x; } catch (...) { throw; }
+extern "C" void BSFixedString_ctor_b1040(void*, void*) throw(...);  // 140eb1040
 extern "C" char DAT_141921640[];
 struct BSStringPool__Entry;
 extern "C" char DAT_14191c118[];
@@ -121,33 +120,61 @@ struct RefGuard {
 };
 }
 
+extern "C" void sub_1406bad70(void* functor);    // ~IAnimationSetCallbackFunctor
+extern "C" long long NiPointer_TESObjectREFR_dtor(void* pointer);  // 14017bca0: ~NiPointer<TESObjectREFR>
+extern "C" void BSFixedString_dtor(void* string);  // 1401c69f0: ~BSFixedString
+namespace {
+// The base class and the members of a RunActionAnimationLoadedCallback; each is destroyed again when a later one throws.
+struct ConstructedFunctor {
+    void* vtbl;
+    unsigned int refCount;
+    __forceinline ConstructedFunctor() {
+        refCount = 0;
+        vtbl = vtbl_141921640;
+    }
+    ~ConstructedFunctor() { sub_1406bad70(this); }
+};
+struct ReferencePointer {
+    TESObjectREFR* reference;
+    __forceinline ReferencePointer(TESObjectREFR* const& other) {
+        reference = other;
+        TESObjectREFR* counted = other;
+        // take a reference so the copy keeps it alive
+        if (counted) _InterlockedIncrement((volatile long*)&counted->_refCount);
+        reference = counted;
+    }
+    ~ReferencePointer() { NiPointer_TESObjectREFR_dtor(&reference); }
+};
+struct EventName {
+    void* text;
+    __forceinline EventName(void* other) { BSFixedString_ctor_b1040(&text, other); }
+    ~EventName() { BSFixedString_dtor(&text); }
+};
+struct CallbackConstructor : ConstructedFunctor {
+    void* process;
+    ReferencePointer source;
+    ReferencePointer target;
+    EventName animEvent;
+    EventName targetAnimEvent;
+    void* animObjIdle;
+    void* unk40;
+    int defaultObjectID;
+    void* pickNewIdleFlag;
+    __forceinline CallbackConstructor(Opaque_14071bdf0_owner* owner, uint32_t* index, TESActionData* data, Opaque_14071bdf0_sequence* sequence, Opaque_14071bdf0_extra* extra)
+        : process(owner), source(*(TESObjectREFR**)&data->source), target(*(TESObjectREFR**)&data->target), animEvent(&data->animEvent), targetAnimEvent(&data->targetAnimEvent),
+          animObjIdle(data->animObjIdle), unk40(sequence), defaultObjectID(*index), pickNewIdleFlag(extra) {}
+};
+static_assert(sizeof(CallbackConstructor) == 0x58, "CallbackConstructor layout");
+}
+
 // sub_14071bdf0  name: TESActionData::TESActionData (copy)  // src: GUESS (confidence: medium) (copies source/target refs and event strings into a new action-data object)
 RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::TESActionData_14071bdf0(Opaque_14071bdf0_owner* owner /* src: GUESS (low) */, uint32_t* index /* src: GUESS (low) */, TESActionData* data /* src: GUESS (medium) */, Opaque_14071bdf0_sequence* sequence /* src: GUESS (low) */, Opaque_14071bdf0_extra* extra /* src: GUESS (low) */) {
     SKD_FN(14071bdf0);
-  this->_refCount = 0;
-  *(void**)this = vtbl_141921640;
-  this->process = owner;
-  this->source = data->source;
-  TESObjectREFR* sourceRef = data->source;  // src: GUESS (low)
-  // take a reference on the source so the copy keeps it alive
-  if (sourceRef) _InterlockedIncrement((volatile long*)&sourceRef->_refCount);
-  this->source = sourceRef;
-  this->target = data->target;
-  TESObjectREFR* targetRef = data->target;  // src: GUESS (low)
-  // take a reference on the target so the copy keeps it alive
-  if (targetRef) _InterlockedIncrement((volatile long*)&targetRef->_refCount);
-  this->target = targetRef;
-  EHCALL(BSFixedString_ctor_b1040((char*)&this->animEvent, &data->animEvent));  // src: GUESS (low)
-  EHCALL(BSFixedString_ctor_b1040((char*)&this->targetAnimEvent, &data->targetAnimEvent));  // src: GUESS (low)
-  this->animObjIdle = data->animObjIdle;
-  this->unk40 = sequence;
-  this->defaultObjectID = *index;
-  this->pickNewIdleFlag = extra;
-  return this;  // src: GUESS (low)
+    ((CallbackConstructor*)this)->CallbackConstructor::CallbackConstructor(owner, index, data, sequence, extra);
+    return this;
 }
 
 // sub_14071ca10  name: RunActionAnimationLoadedCallback::~RunActionAnimationLoadedCallback  // src: GUESS (confidence: medium) (resets vptr to derived then base, releases two members, matches the dtor pattern in the provided com)
-// RunActionAnimationLoadedCallback dtor: vptr reset, two member releases, base vptr.
 void** RunActionAnimationLoadedCallback::Destruct() {
     SKD_FN(14071ca10);
     void** obj /* src: GUESS (high) */ = (void**)this;
@@ -172,7 +199,7 @@ void** RunActionAnimationLoadedCallback::Destruct() {
 }
 
 // sub_14071d220  name: RunActionAnimationLoadedCallback::`scalar deleting destructor'  // src: LE_MAP (??_GRunActionAnimationLoadedCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of RunActionAnimationLoadedCallback)
-// RunActionAnimationLoadedCallback deleting dtor: resets vtables, releases two refcounted members, frees when a2&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 RunActionAnimationLoadedCallback* RunActionAnimationLoadedCallback::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14071d220);
     RunActionAnimationLoadedCallback* self = this;  // src: GUESS (high)

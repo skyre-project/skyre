@@ -23,7 +23,7 @@ extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallba
 extern "C" void BSShaderUtil_InvalidateRenderPasses(NiNode* a);  // 141516f50
 
 // sub_1401f7c80  name: BGSNamedNodeAttach::ActionPolicy::~ActionPolicy  // src: EXE (RTTI BGSNamedNodeAttach::ActionPolicy; scalar deleting destructor stores vtbl_1417fcaa0)
-// BGSNamedNodeAttach::ActionPolicy scalar deleting dtor: set vtable, optionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSNamedNodeAttach__AttachPolicy* BGSNamedNodeAttach__AttachPolicy::Destruct_1401f7c80(char freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1401f7c80);
     *(char**)this = BGSNamedNodeAttach_ActionPolicy_vftable;

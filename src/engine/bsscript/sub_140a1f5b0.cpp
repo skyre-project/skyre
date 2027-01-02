@@ -25,8 +25,8 @@ struct Obj {
 };
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_140a1f5b0(BSScript__Internal__VirtualMachine* self, Opaque_140a1f5b0_a2* a2, Opaque_140a1f5b0_a3* a3, Opaque_140a1f5b0_src* src /* src: GUESS (medium) */) {
     Obj o((void* const*)src);
     unsigned char result = VirtualMachine_GetOrCreateScriptLogger(GameVM_pInstance, o.v);  // src: GUESS (medium) (byte status returned by callee)

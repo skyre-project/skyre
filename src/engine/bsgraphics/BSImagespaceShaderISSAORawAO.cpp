@@ -30,7 +30,7 @@ BSImagespaceShaderISSAORawAO* BSImagespaceShaderISSAORawAO::Construct() {
 }
 
 // sub_141508f50  name: BSImagespaceShaderISSAORawAO::~BSImagespaceShaderISSAORawAO  // src: GUESS (confidence: high) (calls base destructor, then conditionally frees 0x1a8-byte object when flags bit 0 is set scalar del)
-// sub_141508f50: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_141508f50: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISSAORawAO* BSImagespaceShaderISSAORawAO::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508f50);
     this->Destruct_1415647f0();

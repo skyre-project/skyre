@@ -16,7 +16,7 @@ struct Plane {
 };
 }
 static __forceinline float Length(float x, float y, float z) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));
+    return sqrtf(y * y + x * x + z * z);
 }
 struct NiStream;
 extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);

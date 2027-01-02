@@ -1,6 +1,8 @@
 // name: hkConvexListAgent3::process  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.233, 1 matched callees agree; declared void * hkConvexListAgent3::process(hkpAgent3ProcessInput const &,hkpAgentEntry *,void *,hkVector4 *,hkpProcessCollisionOutput &))
 // sub_140c31270: hkpConvexListAgent3 stream collision processing
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpAgent3ProcessInput.h"
 #include "types/Struct_140c2f410.h"
 #include <windows.h>
@@ -73,28 +75,6 @@ struct Struct_140c31270_a3 {
     unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c31270_a3) == 0x28, "Struct_140c31270_a3 layout");
-}
-
-namespace {
-// Struct_140c31270_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c31270_curEnd {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c31270_curEnd) == 0x18, "Struct_140c31270_curEnd layout");
-}
-
-namespace {
-// Struct_140c31270_curStream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c31270_curStream {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c31270_curStream) == 0x18, "Struct_140c31270_curStream layout");
 }
 
 namespace {
@@ -178,39 +158,6 @@ struct Struct_140c31270_bodyA {
 static_assert(sizeof(Struct_140c31270_bodyA) == 0x18, "Struct_140c31270_bodyA layout");
 }
 
-namespace {
-// Struct_140c31270_endTls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c31270_endTls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c31270_endTls) == 0x20, "Struct_140c31270_endTls layout");
-}
-
-namespace {
-// Struct_140c31270_streamTls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c31270_streamTls {
-    unsigned char _pad_0[0x8];
-    unsigned long long stream;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c31270_streamTls) == 0x20, "Struct_140c31270_streamTls layout");
-}
-
-namespace {
-// Struct_140c31270_timerTls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c31270_timerTls {
-    unsigned char _pad_0[0x8];
-    unsigned long long timer;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c31270_timerTls) == 0x20, "Struct_140c31270_timerTls layout");
-}
-
 struct Lifo {
     void* m_cur;
     uint64_t m_08;
@@ -281,13 +228,13 @@ extern "C" void hkAgent1nMachine_Process(void* a1, void* a2, uint64_t a3, void* 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (medium) */, hkpAgent3ProcessInput* entry /* src: GUESS (medium) */, Struct_140c31270_a3* cache /* src: GUESS (medium) */, __m128* normalOut /* src: GUESS (medium) */, Struct_140c2f410* output /* src: GUESS (medium) */) {
-    Struct_140c31270_timerTls* timerTls = (Struct_140c31270_timerTls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c31270_curTimer* curTimer = (Struct_140c31270_curTimer*)timerTls->timer;
-    if ((uint64_t)curTimer < timerTls->end) {
+    hkMonitorStream* timerTls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c31270_curTimer* curTimer = (Struct_140c31270_curTimer*)timerTls->end;
+    if ((uint64_t)curTimer < ((unsigned long long)timerTls->capacityMinusPadding)) {
         curTimer->name = "LtCvxLst";
         curTimer->sectionName = "StTim";
         curTimer->timestamp = __rdtsc();
-        timerTls->timer = (uint64_t)&curTimer->next;
+        timerTls->end = (char *)(uint64_t)&curTimer->next;
     }
 
     Struct_140c31270_shapeB* shapeB = (Struct_140c31270_shapeB*)*(uint64_t*)pairInput->bodyB;
@@ -369,12 +316,12 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (
         mgrLocal.vftable = vtbl_141820b98;
 
     LABEL_15:
-        Struct_140c31270_streamTls* streamTls = (Struct_140c31270_streamTls*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140c31270_curStream* curStream = (Struct_140c31270_curStream*)streamTls->stream;
-        if ((uint64_t)curStream < streamTls->end) {
+        hkMonitorStream* streamTls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        hkMonitorStream__TimerCommand* curStream = (hkMonitorStream__TimerCommand*)streamTls->end;
+        if ((uint64_t)curStream < ((unsigned long long)streamTls->capacityMinusPadding)) {
             curStream->name = "StStream";
-            curStream->timestamp = __rdtsc();
-            streamTls->stream = (uint64_t)&curStream->next;
+            curStream->timeStamp = __rdtsc();
+            streamTls->end = (char *)(uint64_t)&curStream->next;
         }
 
         int16_t count = cache->count;
@@ -444,12 +391,12 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* pairInput /* src: GUESS (
     }
 
     ((unsigned char*)cache)[0xB] |= 0x40u;
-    Struct_140c31270_endTls* endTls = (Struct_140c31270_endTls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c31270_curEnd* curEnd = (Struct_140c31270_curEnd*)endTls->current;
-    if ((uint64_t)curEnd < endTls->end) {
+    hkMonitorStream* endTls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)endTls->end;
+    if ((uint64_t)curEnd < ((unsigned long long)endTls->capacityMinusPadding)) {
         curEnd->name = "lt";
-        curEnd->timestamp = __rdtsc();
-        endTls->current = (uint64_t)&curEnd->next;
+        curEnd->timeStamp = __rdtsc();
+        endTls->end = (char *)(uint64_t)&curEnd->next;
     }
 
     return (uint64_t)&nextEntry->unk0F & ~0xFULL;

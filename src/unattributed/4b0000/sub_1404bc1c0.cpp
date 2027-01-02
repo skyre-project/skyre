@@ -1,15 +1,7 @@
 // name: Object::operator=(const Object& src)  // src: GUESS (confidence: low) (copy-assign of shared ptr at +0x130 and sub-objects)
 #include <intrin.h>
 #include "polymorphic_object.h"
-
-namespace {
-// Struct_1404bc1c0_srcShared: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404bc1c0_srcShared {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404bc1c0_srcShared) == 0x10, "Struct_1404bc1c0_srcShared layout");
-}
+#include "engine_views.h"
 
 namespace {
 // Struct_1404bc1c0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,15 +17,6 @@ struct Struct_1404bc1c0_dst {
     void* shared;                       // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404bc1c0_dst) == 0x138, "Struct_1404bc1c0_dst layout");
-}
-
-namespace {
-// Struct_1404bc1c0_dstShared: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404bc1c0_dstShared {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404bc1c0_dstShared) == 0xC, "Struct_1404bc1c0_dstShared layout");
 }
 
 namespace {
@@ -73,7 +56,7 @@ extern "C" bool BSTArray_AssignFrom(const void* a, void* b);  // 1404bf410
 extern "C" bool BSTArray_NavMeshVertex_Assign(const void* a, void* b);  // 1404bf7c0
 
 extern "C" long long sub_1404bc1c0(Struct_1404bc1c0_dst* dst /* src: GUESS (medium) */, Struct_1404bc1c0_src* src /* src: GUESS (medium) */) {
-    Struct_1404bc1c0_dstShared* dstShared = (Struct_1404bc1c0_dstShared*)dst->shared;  // src: GUESS (medium)
+    CountedObject* dstShared = (CountedObject*)dst->shared;  // src: GUESS (medium)
     Struct_1404bc1c0_srcObj* srcObj = src->navmesh;  // src: GUESS (medium)
     void* srcShared = srcObj->shared;  // src: GUESS (medium)
     if (dstShared != srcShared) {
@@ -82,7 +65,7 @@ extern "C" long long sub_1404bc1c0(Struct_1404bc1c0_dst* dst /* src: GUESS (medi
             _InterlockedIncrement((volatile long*)&dstShared->refCount);
         srcObj->shared = dstShared;
         // drop the old shared object's refcount; destroy it when the last reference goes
-        if (srcShared && _InterlockedExchangeAdd((volatile long*)((Struct_1404bc1c0_srcShared*)srcShared)->refCount, -1) == 1)
+        if (srcShared && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)srcShared)->refCount, -1) == 1)
             ((PolymorphicObject*)srcShared)->DeletingDtor(1);
     }
     // copy each sub-object in turn (offsets 0x38, 0x50, 0x68, 0xB0, 0xC8, 0xF8, then 0x98 last for the return value)

@@ -2,6 +2,7 @@
 // sub_1407cf6d0: a flying actor (dragon) grabs (attach) or lets go of the target of its current fly action: joins the named
 // bone to the target's body with a Havok constraint; a grab is also kept in the extra data, a release removes it.
 #include "types/BaseExtraList.h"
+#include "types/bhkNiCollisionObject.h"
 #include "types/NiRefObject.h"
 #include "types/bhkWorld.h"
 #include "types/TESObjectREFR.h"
@@ -22,15 +23,6 @@ struct Struct_1407cf6d0_self {
     unsigned char lock[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407cf6d0_self) == 0x90, "Struct_1407cf6d0_self layout");
-}
-
-namespace {
-// Struct_1407cf6d0_targetBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407cf6d0_targetBody {
-    unsigned char _pad_0[0x10];
-    char* targetBone;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407cf6d0_targetBody) == 0x18, "Struct_1407cf6d0_targetBody layout");
 }
 
 namespace {
@@ -154,11 +146,11 @@ extern "C" bool sub_1407cf6d0(Struct_1407cf6d0_self* self, void* const* boneName
 
                 TESObjectREFR* targetActor = (TESObjectREFR*)((target[0x1a] == 0x3e) ? target : nullptr);
                 NiAVObject* targetBone = nullptr;
-                Struct_1407cf6d0_targetBody* targetBody = nullptr;
-                if (!targetActor || (targetBone = (NiAVObject*)Actor_GetNodeFromBodyPart((char*)targetActor, 4)) == nullptr || (targetBody = (Struct_1407cf6d0_targetBody*)((NiAVObject*)targetBone)->GetBhkCollisionObject()) == nullptr) {
-                    targetBody = (Struct_1407cf6d0_targetBody*)targetRoot;
-                    if (targetRoot && (targetBody = (Struct_1407cf6d0_targetBody*)NiNode_FindCollisionObject(targetRoot)) != nullptr) {
-                        targetBone = (NiAVObject*)targetBody->targetBone;
+                bhkNiCollisionObject* targetBody = nullptr;
+                if (!targetActor || (targetBone = (NiAVObject*)Actor_GetNodeFromBodyPart((char*)targetActor, 4)) == nullptr || (targetBody = ((NiAVObject*)targetBone)->GetBhkCollisionObject()) == nullptr) {
+                    targetBody = (bhkNiCollisionObject*)targetRoot;
+                    if (targetRoot && (targetBody = (bhkNiCollisionObject*)NiNode_FindCollisionObject(targetRoot)) != nullptr) {
+                        targetBone = (NiAVObject*)targetBody->sceneObject;
                     } else {
                         targetBone = nullptr;
                     }

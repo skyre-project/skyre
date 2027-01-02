@@ -7,7 +7,7 @@ extern "C" void IMovementInterface_dtor_15fa0(void* a);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1407ab9d0  name: ITweenerNodeFollowerSetup::`scalar deleting destructor'  // src: LE_MAP (??_GITweenerNodeFollowerSetup@@UAEPAXI@Z, matched by vtable slot 0x0 of ITweenerNodeFollowerSetup)
-// sub_1407ab9d0: scalar deleting destructor for ITweenerNodeFollowerSetup (sets vptr, base dtor, optional delete of 8 bytes)
+// sub_1407ab9d0: Destroys the object; the caller's flag says whether its memory is freed too.
 ITweenerNodeFollowerSetup* ITweenerNodeFollowerSetup::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407ab9d0);
     *((void**)this) = ITweenerNodeFollowerSetup_vftable;

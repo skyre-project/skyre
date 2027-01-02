@@ -15,15 +15,6 @@
 #include "ui_tween.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141626380_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141626380_vt {
-    unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141626380_vt) == 0x88, "Struct_141626380_vt layout");
-}
-
 // Opaque_1416262c0_vec: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1416262c0_vec;
 
@@ -202,10 +193,10 @@ long long ViewAllEntry::sub_1416262c0(UI_Text* self__p /* src: GUESS (medium) */
 // Refreshes UI "View All" entry state on the object and clears the sub-object's pending handle; sets four 20.0f fields.
 unsigned int* ViewAllEntry::RefreshViewAllEntry() {
     SKD_FN(141626380);
-    Struct_141626380_vt* vt = (Struct_141626380_vt*)*(void***)this;  // src: GUESS (medium) vtable pointer of self
+    ViewAllEntry_vtbl* vt = (ViewAllEntry_vtbl*)*(void***)this;  // src: GUESS (medium) vtable pointer of self
     __m128 entryState = *(const __m128*)kVec4_Neg300_Neg90_500_400;  // src: GUESS (low) state value passed by pointer
     unsigned long long* internedName = StringInternMap_GetOrInsert(str_ViewAll);  // src: GUESS (medium) StringInternMap_GetOrInsert result
-    (*(void (**)(void*, void*, void*, int, void*, int))vt->unk80)(
+    (*(void (**)(void*, void*, void*, int, void*, int))&vt->vf10)(
         this, this->titleText, internedName, 0x5d, &entryState, 0);
     Struct_141626380* subObj = this->titleText;  // src: GUESS (medium) sub-object at +0x90
     if (subObj->unkBA != 1) {

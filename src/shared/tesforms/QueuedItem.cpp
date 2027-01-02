@@ -1,6 +1,7 @@
 // QueuedItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/QueuedItem.h
 #include "types/QueuedItem.h"
+#include "types/TESModelDB__TESQueuedHandles.h"
 #include "types/TESModel.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectARMA.h"
@@ -15,14 +16,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_140734400_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140734400_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESBoundObject)
-};
-static_assert(sizeof(Struct_140734400_form) == 0x1B, "Struct_140734400_form layout");
-}
-namespace {
 // Struct_140734400_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140734400_baseForm {
     unsigned char _pad_0[0x1A];
@@ -36,33 +29,12 @@ struct Struct_140734400_baseForm {
 static_assert(sizeof(Struct_140734400_baseForm) == 0x220, "Struct_140734400_baseForm layout");
 }
 namespace {
-// Struct_140734400_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140734400_handle {
-    unsigned char _pad_0[0x88];
-    void* unk88;                        // 88
-    void* unk90;                        // 90
-};
-static_assert(sizeof(Struct_140734400_handle) == 0x98, "Struct_140734400_handle layout");
-}
-namespace {
 // Struct_140734400_owner_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140734400_owner::unk08; class not known)
 struct Struct_140734400_owner_unk08 {
     unsigned char _pad_0[0x110];
     void* unk110;  // 110
 };
 static_assert(sizeof(Struct_140734400_owner_unk08) == 0x118, "Struct_140734400_owner_unk08 layout");
-}
-namespace {
-// Struct_140734400_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140734400_owner {
-    unsigned char _pad_0[0x8];
-    Struct_140734400_owner_unk08* baseForm;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x28];
-    long long handles;                    // 38  src: GUESS (medium)
-    char unk40;                         // 40
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_140734400_owner) == 0x48, "Struct_140734400_owner layout");
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void QueuedFile_ctor(void*, int, void*);  // 140fc7900
@@ -117,14 +89,6 @@ extern "C" Actor* BGSLoadFormData_GetActor(void* s);  // 140637520
 extern "C" char QueuedItem_QueueFiles(void* self, Actor* actor);  // 140734400
 struct BGSSaveGameBuffer;
 struct TESForm;
-namespace {
-// Struct_1407346c0_archiveOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407346c0_archiveOwner {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407346c0_archiveOwner) == 0x78, "Struct_1407346c0_archiveOwner layout");
-}
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
@@ -153,23 +117,22 @@ extern "C" void ObjectEquipParams_LoadGame(void* record, BGSLoadGameBuffer* buff
 // queues the model/animation handles for actor a2 (kinds 0x1a/0x1f/0x29/0x2a), then tears the temp collection down.
 char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140734400);
-    Struct_140734400_owner* owner /* src: GUESS (low) */ = (Struct_140734400_owner*)this;
-    Struct_140734400_form* form;  // src: GUESS (medium)
+    TESBoundObject* form;  // src: GUESS (medium)
     unsigned char formType;  // src: GUESS (high)
-    if (!actor || !(form = (Struct_140734400_form*)owner->baseForm) || !owner->unk40 || (formType = form->formType) > 0x2a ||
+    if (!actor || !(form = (TESBoundObject*)this->baseForm) || !this->unk40 || (formType = form->formType) > 0x2a ||
         !(0x60084000000ull & (1ull << formType)))
         return 0;
     int handleCount = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low)
     Handles* handles = new Handles(handleCount);  // src: GUESS (low)
-    IntrusivePtr_Assign(&owner->handles, handles);
+    IntrusivePtr_Assign(&this->handles, handles);
     Coll coll;
     coll.vt = vtbl_1417e34c8;
     coll.rc = 0;
-    coll.p = owner->handles;
+    coll.p = this->handles;
     coll.n = handleCount;
     Rec rec;  // src: GUESS (low)
-    ModelLoader_BoundObjectInfo_ctor(&rec, (TESBoundObject*)(owner->baseForm), actor);
-    Struct_140734400_baseForm* baseForm = (Struct_140734400_baseForm*)owner->baseForm;  // src: GUESS (medium)
+    ModelLoader_BoundObjectInfo_ctor(&rec, (TESBoundObject*)this->baseForm, actor);
+    Struct_140734400_baseForm* baseForm = (Struct_140734400_baseForm*)this->baseForm;  // src: GUESS (medium)
     unsigned char kind = baseForm->formType;  // src: GUESS (medium)
     unsigned key29[3], keyLoop[3], keyPair[3], keyWeapon[3];  // src: GUESS (low)
     unsigned* keyArgs;  // src: GUESS (low)
@@ -192,7 +155,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
                     keyLoop[0] = rec.b;
                     keyLoop[1] = 3;
                     keyLoop[2] = 0x1010000;
-                    Struct_140734400_handle* handle = (Struct_140734400_handle*)*BSAutoQueuedResourceCollection_arrow_52160(&coll);  // src: GUESS (low)
+                    TESModelDB__TESQueuedHandles* handle = (TESModelDB__TESQueuedHandles*)*BSAutoQueuedResourceCollection_arrow_52160(&coll);  // src: GUESS (low)
                     int slot = Actor_GetSex(actor);  // src: GUESS (low)
                     TESModel* slotHandle = entry->GetBipedTESModel(slot);  // src: GUESS (low)
                     TESModelDB_TESQueuedHandles_AddRequest((long long)handle, slotHandle, keyLoop);
@@ -210,7 +173,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
         TESModelDB_TESQueuedHandles_AddRequest((long long)*pairEntry, (TESModel*)(rec.a), keyPair);
     }
     {
-        TESBoundObject* weaponModel = (TESBoundObject*)owner->baseForm->unk110;  // src: GUESS (low)
+        TESBoundObject* weaponModel = (TESBoundObject*)((Struct_140734400_owner_unk08*)this->baseForm)->unk110;  // src: GUESS (low)
         if (weaponModel) {
             Rec recWeapon;  // src: GUESS (low)
             ModelLoader_BoundObjectInfo_ctor(&recWeapon, weaponModel, actor);
@@ -242,7 +205,7 @@ char QueuedItem::InitLoadGame(void* owner__p) {
 void QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) {
     SKD_FN(1407346c0);
     QueuedItem* self /* src: GUESS (medium) */ = (QueuedItem*)this;
-    Struct_1407346c0_archiveOwner* archiveOwner = (Struct_1407346c0_archiveOwner*)archive->GetActor();  // src: GUESS (low)
+    Actor* archiveOwner = archive->GetActor();  // src: GUESS (low)
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)archive, (*(unsigned long long*)&self->baseForm), 0u);
     unsigned recordIndex = 0xFFFFFFFFu;  // src: GUESS (medium) default record value when lookup fails
     if (self->extraList != 0) {
@@ -266,7 +229,7 @@ void* QueuedItem::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) 
     int typeId = 0;  // src: GUESS (medium)
     loadBuffer->ReadTag3(&typeId);
     TESForm* typeObj = TESForm_GetFormByNumericID(typeId);  // src: GUESS (medium)
-    record->baseForm = RTDynamicCast_a97da(typeObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
+    record->baseForm = (TESBoundObject*)RTDynamicCast_a97da(typeObj, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);
     int formId = -1;  // src: GUESS (medium)
     loadBuffer->LoadDataEndian(&formId, 4u);
     if (formId != -1) {

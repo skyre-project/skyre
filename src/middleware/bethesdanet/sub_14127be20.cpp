@@ -1,6 +1,7 @@
 // name: BSPlatform::Mods_SearchDefaultContent_14127be20  // src: GUESS (confidence: medium) (writes the text "bnet::Mods::SearchDefaultContent" to the log for the service call it makes)
 // sub_14127be20: initiates a bnet::Mods::SearchDefaultContent async request from a BSUserContent array
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
@@ -17,17 +18,6 @@ struct Struct_14127be20_cur {
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_14127be20_cur) == 0x28, "Struct_14127be20_cur layout");
-}
-
-namespace {
-// Struct_14127be20_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14127be20_a2 {
-    char* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14127be20_a2) == 0x18, "Struct_14127be20_a2 layout");
 }
 
 namespace {
@@ -211,13 +201,13 @@ struct AsyncReq : AsyncReqBase {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* searchInput /* src: GUESS (low) */, StdFunc* callbackHolder /* src: GUESS (low) */) {
+extern "C" uint64_t sub_14127be20(void* a1, clib::BSTArray<void>* searchInput /* src: GUESS (low) */, StdFunc* callbackHolder /* src: GUESS (low) */) {
     (void)a1;
     StdFunc& func_guard = *callbackHolder;
     uint64_t res = 0xFFFFFFFFFFFFFFFFULL;
 
     char* g = g_pBSPlatform_BSBethesdaPlatform;
-    if (g && g[0xA] != 0 && searchInput->count > 0) {
+    if (g && g[0xA] != 0 && searchInput->size > 0) {
         ReqData req;
 
         uint64_t text = sub_1412b4b20();
@@ -243,14 +233,14 @@ extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* searchInput /* 
         req.f20 = 1;
         if (!req.f28) req.f28 = 1;
 
-        uint32_t count = searchInput->count;
+        uint32_t count = searchInput->size;
         req.f30 = count;
         if (!req.f38) req.f38 = 1;
 
-        Struct_14127be20_cur* cur = (Struct_14127be20_cur*)(count ? searchInput->entries : nullptr);
+        Struct_14127be20_cur* cur = (Struct_14127be20_cur*)(count ? ((char *)searchInput->data) : nullptr);
         while (true) {
-            uint32_t c = searchInput->count;
-            char* end = c ? (searchInput->entries + 0x28ULL * c) : nullptr;
+            uint32_t c = searchInput->size;
+            char* end = c ? ((char *)searchInput->data + 0x28ULL * c) : nullptr;
             if ((char*)cur == end)
                 break;
 

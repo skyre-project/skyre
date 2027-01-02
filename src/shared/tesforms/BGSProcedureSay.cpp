@@ -2,6 +2,8 @@
 // Layout: types/BGSProcedureSay.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BSFixedString.h"
+#include "types/BGSPackageDataTopic.h"
 #include "types/IAITarget.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/NiRefObject.h"
@@ -17,6 +19,7 @@
 #include "types/BGSProcedureSay.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -36,9 +39,6 @@ struct Struct_140482fb0_dataPtr {
 };
 static_assert(sizeof(Struct_140482fb0_dataPtr) == 0x10, "Struct_140482fb0_dataPtr layout");
 }
-
-// Opaque_140482fb0_rdi: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140482fb0_rdi;
 
 namespace {
 // Struct_140482fb0_arg2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -95,11 +95,7 @@ struct EvalContext {
 extern "C" char DAT_1418cfb80[];
 // Opaque_140483380_creator: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140483380_creator;
-// Opaque_140483380_key: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140483380_key;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 extern "C" char DAT_1431ec920[];
 extern "C" char DAT_1418cfce0[];
 namespace {
@@ -130,7 +126,7 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
     }
 
     char* procData = (char*)&this->parameters;  // src: GUESS (low)
-    Opaque_140482fb0_rdi* rdi = (Opaque_140482fb0_rdi*)BGSProcedureBase_ParameterArray_GetParam(procData, 0, params->packageData);
+    BGSPackageDataTopic* rdi = (BGSPackageDataTopic*)BGSProcedureBase_ParameterArray_GetParam(procData, 0, params->packageData);
     if (!rdi) {
         return;
     }
@@ -224,7 +220,7 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
 }
 
 // sub_140483670  name: BGSProcedureSay::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSay@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSay)
-// BGSProcedureSay scalar deleting destructor: set vtable, base dtor, optional sized delete(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureSay* BGSProcedureSay::DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */) {
     SKD_FN(140483670);
     *((void**)this) = BGSProcedureSay_vftable;
@@ -238,12 +234,6 @@ BGSProcedureSay* BGSProcedureSay::DeletingDtor(unsigned int shouldFree /* src: G
 // static
 void BGSProcedureSay::InitSDM() {
     SKD_FN(140483380);
-    {
-        FS fsKey;  // src: GUESS (medium) (temporary BSFixedString, released at scope exit)
-        Opaque_140483380_key* key = (Opaque_140483380_key*)BSFixedString_ctor_b0f90(&fsKey, "Say");  // src: GUESS (high) (BSFixedString built from "Say")
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, key);
-    }
-    // per-thread base pointer, used for the once-guard check below
-    // once-guard: only the thread that flips the guard to -1 performs registration
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, "Say");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureSayParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_23);
 }

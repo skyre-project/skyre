@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Modifier activate/deactivate/update dispatcher with per-thread rdtsc trace records.
 #include "types/hkbNode.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -15,28 +16,6 @@ struct Struct_140aef170_p {
     char* splitName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aef170_p) == 0x18, "Struct_140aef170_p layout");
-}
-
-namespace {
-// Struct_140aef170_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140aef170_r {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140aef170_r) == 0x20, "Struct_140aef170_r layout");
-}
-
-namespace {
-// Struct_140aef170_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140aef170_v {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140aef170_v) == 0x20, "Struct_140aef170_v layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -59,13 +38,13 @@ __forceinline void Mark(const char* s) {
 struct Opaque_140aef170_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140aef170(void* context, char* modifier, float timestep, Opaque_140aef170_a4* syncVariableSetup) {
     {
-        Struct_140aef170_v* v = (Struct_140aef170_v*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140aef170_p* p = (Struct_140aef170_p*)v->timerCursor;
-        if ((unsigned long long)p < v->timerEnd) {
+        hkMonitorStream* v = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140aef170_p* p = (Struct_140aef170_p*)v->end;
+        if ((unsigned long long)p < ((unsigned long long)v->capacityMinusPadding)) {
             *(const char**)p = "LtSingleModifierUpdate";
             p->splitName = "StCopyVariablestoMembers";
             p->timeStamp = __rdtsc();
-            v->timerCursor = (unsigned long long)p + 0x18;
+            v->end = (char *)((unsigned long long)p + 0x18);
         }
     }
     bool wasEnabled = modifier[0x48] != 0;
@@ -88,15 +67,15 @@ extern "C" void* sub_140aef170(void* context, char* modifier, float timestep, Op
         }
     }
     {
-        Struct_140aef170_r* r = (Struct_140aef170_r*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140aef170_p* p = (Struct_140aef170_p*)r->timerCursor;
+        hkMonitorStream* r = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140aef170_p* p = (Struct_140aef170_p*)r->end;
         void* result = r;
-        if ((unsigned long long)p < r->timerEnd) {
+        if ((unsigned long long)p < ((unsigned long long)r->capacityMinusPadding)) {
             *(const char**)p = "lt";
             unsigned long long t = __rdtsc();
             result = (void*)t;
             p->timeStamp = t;
-            r->timerCursor = (unsigned long long)&p->splitName;
+            r->end = (char *)(unsigned long long)&p->splitName;
         }
         return result;
     }

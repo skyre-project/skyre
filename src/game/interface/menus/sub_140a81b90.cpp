@@ -1,5 +1,4 @@
 // name: Heap_DeallocateArray0x30  // src: GUESS (confidence: low) (frees 0x30*count bytes, unwinds a stored base pointer for large blocks, then calls the sized free)
-// sub_140a81b90: cloned from sub_14128a8c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140a81b90: sized deallocate (element size 0x30); large blocks (>= 0x1000 bytes) step back to the stored base
 // pointer (bytes += 0x27 padding), then tail-call the free routine with (ptr, bytes).
 

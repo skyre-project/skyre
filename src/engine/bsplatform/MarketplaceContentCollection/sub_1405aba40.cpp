@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 struct MarketplaceContent;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
@@ -42,15 +43,6 @@ static_assert(sizeof(Struct_1405aba40_entry) == 0x38, "Struct_1405aba40_entry la
 static_assert(offsetof(Struct_1405aba40_entry, contentId) == 0x10, "Struct_1405aba40_entry unk10");
 
 // BSTArray of entries (heap allocator + size); src: SHAPE (unk<offset>)
-struct Struct_1405aba40_array {
-    Struct_1405aba40_entry* data;       // 00
-    std::uint32_t capacity;             // 08
-    std::uint32_t _pad_0C;              // 0C
-    std::uint32_t size;                 // 10
-    std::uint32_t _pad_14;              // 14
-};
-static_assert(sizeof(Struct_1405aba40_array) == 0x18, "Struct_1405aba40_array layout");
-static_assert(offsetof(Struct_1405aba40_array, size) == 0x10, "Struct_1405aba40_array size");
 
 // std::vector<void*> handed to the listener dispatch; src: SHAPE
 struct Struct_1405aba40_vector {
@@ -99,13 +91,13 @@ __forceinline Struct_1405aba40_record::Struct_1405aba40_record(const Struct_1405
 }  // namespace
 
 extern "C" void sub_1405aba40() {
-    Struct_1405aba40_array installed;  // src: GUESS (confidence: medium) (filled from the platform content manager)
+    clib::BSTArray<void> installed;  // src: GUESS (confidence: medium) (filled from the platform content manager)
     BSTArrayHeapAllocator_ctor(&installed);
     BSTArrayBase_ctor(&installed.size);
 
     if (sub_140608210(g_pInstalledContent, &installed)) {
         for (std::uint32_t i = 0; i < installed.size; ++i) {
-            Struct_1405aba40_record record(installed.data[i].contentId);
+            Struct_1405aba40_record record(((Struct_1405aba40_entry *)installed.data)[i].contentId);
             bool needsRegister = true;  // src: GUESS (confidence: low)
             if (BSPlatform_ContentId_IsSet_AndRelease(record)) {
                 void* content = FindMarketplaceContent(&record);
@@ -142,7 +134,7 @@ extern "C" void sub_1405aba40() {
     }
 
     if (installed.data) {
-        Struct_1405aba40_entry* entry = installed.data;
+        Struct_1405aba40_entry* entry = (Struct_1405aba40_entry *)installed.data;
         for (std::uint64_t n = installed.size; n != 0; --n, ++entry) {
             BSPlatform_ContentId_dtor(&entry->contentId);
             BSFixedString_Release(&entry->unk08);

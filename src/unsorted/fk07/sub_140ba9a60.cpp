@@ -4,9 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-// Opaque_140ba9a60_a3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ba9a60_a3;
+#include "types/hkpCollidable.h"
+#include "types/hkpProcessCollisionInput.h"
 
 // Opaque_140ba9a60_p1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ba9a60_p1;
@@ -22,18 +21,6 @@ struct Struct_140ba9a60_a1 {
     unsigned long long refMapper;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba9a60_a1) == 0x10, "Struct_140ba9a60_a1 layout");
-}
-
-namespace {
-// Struct_140ba9a60_b0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ba9a60_b0 {
-    unsigned char _pad_0[0x20];
-    unsigned char ownerOffset;  // 20  src: GUESS (medium)
-    unsigned char _pad_21[0x7];
-    char type;  // 28  src: GUESS (medium)
-    unsigned char _pad_29[0x7];
-};
-static_assert(sizeof(Struct_140ba9a60_b0) == 0x30, "Struct_140ba9a60_b0 layout");
 }
 
 namespace {
@@ -123,7 +110,7 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" int hkpSaveContactPointsUtil_serializeEntry(void* entry, bool isNnEntry, void* input, int* entrySizeOut, int* agentKindOut, void* childTrackOut, void* serializedTrack);  // 140baa520
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low) */, Struct_140ba9a60_a2* pairSource /* src: GUESS (low) */, Opaque_140ba9a60_a3* stream /* src: GUESS (low) */, Struct_140ba9a60_a4* outRecord /* src: GUESS (low) */) {
+extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low) */, Struct_140ba9a60_a2* pairSource /* src: GUESS (low) */, hkpProcessCollisionInput* stream /* src: GUESS (low) */, Struct_140ba9a60_a4* outRecord /* src: GUESS (low) */) {
     Struct_140ba9a60_v11* obj = (Struct_140ba9a60_v11*)pairSource->contactManager;
     if ((*(int (**)(void*))((uintptr_t)obj->unk00 + 0x68))(obj))
         return 1;
@@ -201,11 +188,11 @@ extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low)
 
     *(Block48*)&outRecord->atomHeader = *(Block48*)srcObj->info;  // src: GUESS (confidence: low) (read off the code: member none)
 
-    Struct_140ba9a60_b0* firstBlock = (Struct_140ba9a60_b0*)pairSource->firstBlock;
-    hkReferencedObject* firstRef = (firstBlock->type == 1) ? ((hkReferencedObject*)((char*)firstBlock + (int64_t)(int8_t)firstBlock->ownerOffset)) : nullptr;  // src: GUESS (confidence: low) (read off the code: firstRef -> hkReferencedObject)
+    hkpCollidable* firstBlock = (hkpCollidable*)pairSource->firstBlock;
+    hkReferencedObject* firstRef = (firstBlock->broadPhaseHandle.type == 1) ? ((hkReferencedObject*)((char*)firstBlock + (int64_t)(int8_t)firstBlock->ownerOffset)) : nullptr;  // src: GUESS (confidence: low) (read off the code: firstRef -> hkReferencedObject)
 
-    Struct_140ba9a60_b0* secondBlock = (Struct_140ba9a60_b0*)pairSource->secondBlock;
-    Opaque_140ba9a60_p1* secondRef = (Opaque_140ba9a60_p1*)((secondBlock->type == 1) ? ((char*)secondBlock + (int64_t)(int8_t)secondBlock->ownerOffset) : nullptr);
+    hkpCollidable* secondBlock = (hkpCollidable*)pairSource->secondBlock;
+    Opaque_140ba9a60_p1* secondRef = (Opaque_140ba9a60_p1*)((secondBlock->broadPhaseHandle.type == 1) ? ((char*)secondBlock + (int64_t)(int8_t)secondBlock->ownerOffset) : nullptr);
 
     uint8_t flag = serializer->usesMapper;
     outRecord->usesMappedRefs = flag;

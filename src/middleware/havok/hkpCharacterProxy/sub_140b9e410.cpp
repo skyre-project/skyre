@@ -1,5 +1,6 @@
 // name: hkArrayBase<hkpConstraintChainInstance *>::_pushBack  // src: HAVOK_SDK (between matched neighbours of the same object 0.682, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkArrayBase<hkpConstraintChainInstance *>::_pushBack(hkMemoryAllocator &,hkpConstraintChainInstance * const &))
 // Append pointer to array at this+0xC8 (grow via sub_140aa3780 when full); returns data base.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/bhkCharProxyController.h"
 #include "types/ahkpCharacterProxy.h"
 #include <windows.h>

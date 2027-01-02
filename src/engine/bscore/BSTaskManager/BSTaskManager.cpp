@@ -3,6 +3,7 @@
 #include "polymorphic_object.h"
 #include "slot_call.h"
 #include "types/Struct_140196ee0.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include "types/SynchronizedMap.h"
 #include "types/BSThread.h"
@@ -45,15 +46,6 @@ struct Struct_140fc27f0_release_ref_p {
     unsigned char unk08[0x8];  // 08
 };
 static_assert(sizeof(Struct_140fc27f0_release_ref_p) == 0x10, "Struct_140fc27f0_release_ref_p layout");
-}
-
-namespace {
-// Struct_140fc3160_e: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fc3160_e {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc3160_e) == 0x10, "Struct_140fc3160_e layout");
 }
 
 namespace {
@@ -260,7 +252,6 @@ static_assert(sizeof(Struct_140fc3980_thread) == 0x58, "Struct_140fc3980_thread 
 }
 
 // sub_140fc27f0  name: BSTaskManager::BSTaskManager  // src: GUESS (confidence: high) (placement-new into self, sets vtable, creates worker threads and arrays; folder is BSTaskManager)
-// sub_140fc27f0: BSTaskManager constructor
 void* BSTaskManager::Construct(int ctxSize /* src: GUESS (low) */, int threadCount /* src: GUESS (medium) */, unsigned int arrLen /* src: GUESS (medium) */) {
     SKD_FN(140fc27f0);
     __assume(this != nullptr);
@@ -350,7 +341,7 @@ void BSTaskManager::ProcessTasks() {
         do {
             if (LockFreeHashMapIterator_Next((char*)this, &it, &evtSlot, (void**)&ref, true)) {
                 Struct_140fc2c50_req* e = (Struct_140fc2c50_req*)ref;  // src: GUESS (medium) queue entry
-                if (e) _InterlockedIncrement((volatile long*)((Struct_140fc3160_e*)e)->refCount);
+                if (e) _InterlockedIncrement((volatile long*)&((CountedObject*)e)->refCount);
                 e = (Struct_140fc2c50_req*)ref;
                 BSTaskThread_sDoPauseSleep = 0;
                 for (;;) {
@@ -395,7 +386,7 @@ void BSTaskManager::ProcessTasks() {
                 }
                 e = (Struct_140fc2c50_req*)ref;
                 if (e) {
-                    long old = _InterlockedExchangeAdd((volatile long*)((Struct_140fc3160_e*)e)->refCount, -1);  // src: GUESS (medium) previous refcount
+                    long old = _InterlockedExchangeAdd((volatile long*)&((CountedObject*)e)->refCount, -1);  // src: GUESS (medium) previous refcount
                     e = (Struct_140fc2c50_req*)ref;
                     if (old == 1) ((PolymorphicObject*)e)->DeletingDtor(1);
                 }
@@ -405,7 +396,7 @@ void BSTaskManager::ProcessTasks() {
         {
             char* e = (char*)ref;  // src: GUESS (medium) queue entry
             if (e) {
-                long old = _InterlockedExchangeAdd((volatile long*)&((Struct_140fc3160_e*)e)->refCount[0], -1);  // src: GUESS (medium) previous refcount
+                long old = _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)e)->refCount)[0], -1);  // src: GUESS (medium) previous refcount
                 if (old == 1) {
                     e = (char*)ref;
                     ((PolymorphicObject*)e)->DeletingDtor(1);

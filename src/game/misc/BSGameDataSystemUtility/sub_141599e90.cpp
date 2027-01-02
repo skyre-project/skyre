@@ -3,25 +3,14 @@
 #include "types/BSGameDataSystemUtility.h"
 #include "skd_ints.h"
 
-namespace {
-// Struct_141599e90_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141599e90_holder {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141599e90_holder) == 0x18, "Struct_141599e90_holder layout");
-}
-
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void sub_141599e90(BSGameDataSystemUtility* self /* src: GUESS (high) */) {
-    Struct_141599e90_holder* holder = (Struct_141599e90_holder*)&self->installedDlcIds;  // src: GUESS (medium)
-    char* entry = (char*)holder->entries;  // src: GUESS (medium)
+    clib::BSTArray<void>* holder = &self->installedDlcIds;  // src: GUESS (medium)
+    char* entry = (char*)holder->data;  // src: GUESS (medium)
     if (entry) {
-        unsigned int count = holder->count;  // src: GUESS (medium)
+        unsigned int count = holder->size;  // src: GUESS (medium)
         if (count) {
             s64 remaining = count;  // src: GUESS (medium)
             do {
@@ -31,6 +20,6 @@ extern "C" void sub_141599e90(BSGameDataSystemUtility* self /* src: GUESS (high)
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(holder);
-        holder->count = 0;
+        holder->size = 0;
     }
 }

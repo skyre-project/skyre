@@ -44,6 +44,21 @@ static_assert(sizeof(BSSaveDataSystemUtilityFile_vtbl) == 0xB0, "BSSaveDataSyste
 
 struct NiFile;  // classhdr: method type
 struct BSSaveDataSystemUtilityFile : public BSFile {
+    unsigned char _pad_180[0x100];
+    void* unk280;                             // 280  src: SHAPE (as its methods read it)
+    unsigned char _pad_288[0x88];
+    void* unk310;                             // 310  src: SHAPE (as its methods read it)
+    unsigned char _pad_318[0x408];
+    void* unk720;                             // 720  src: SHAPE (as its methods read it)
+    unsigned char _pad_728[0x108];
+    void* unk830;                             // 830  src: SHAPE (as its methods read it)
+    unsigned char _pad_838[0x120];
+    void* unk958;                             // 958  src: SHAPE (as its methods read it)
+    unsigned char _pad_960[0x120];
+    void* unkA80;                             // A80  src: SHAPE (as its methods read it)
+    unsigned char _pad_A88[0x128];
+    void* unkBB0;                             // BB0  src: SHAPE (as its methods read it)
+    unsigned char _pad_BB8[0x18];
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSSaveDataSystemUtilityFile();      // slot 000
     virtual void seek(int32_t numBytes) override;       // slot 002  retail: sub_1415a97c8
@@ -63,7 +78,7 @@ struct BSSaveDataSystemUtilityFile : public BSFile {
     SKD_METHOD NiFile* Destruct_14159d290();            // sub_14159d290
 };
 
-static_assert(sizeof(BSSaveDataSystemUtilityFile) == 0x180, "BSSaveDataSystemUtilityFile layout");
+static_assert(sizeof(BSSaveDataSystemUtilityFile) == 0xBD0, "BSSaveDataSystemUtilityFile layout");  // size: what the code frees
 static_assert(offsetof(BSSaveDataSystemUtilityFile, _absoluteCurrentPos) == 0x08, "BSSaveDataSystemUtilityFile layout");
 static_assert(offsetof(BSSaveDataSystemUtilityFile, _pad0C) == 0x0C, "BSSaveDataSystemUtilityFile layout");
 static_assert(offsetof(BSSaveDataSystemUtilityFile, _readFn) == 0x10, "BSSaveDataSystemUtilityFile layout");

@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct BSMemStorage;  // classhdr: method type
 struct SkyrimScript___A0xa72c052e__AddItemFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -22,7 +23,7 @@ struct SkyrimScript___A0xa72c052e__AddItemFunctor {
     uint32_t count;                           // 18  std::uint32_t  // src: COMMUNITY +0x18 (old: unk18)
     uint8_t silent;                           // 1C  std::uint8_t  // src: COMMUNITY +0x1C (old: unk1C)
     unsigned char _pad_1D[0x3];
-    void* vm;                                 // 20  // src: EXE +0x20 (old: unk20)
+    BSScript__IVirtualMachine* vm;            // 20  // src: EXE +0x20 (old: unk20)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* AddItem(unsigned long long* out /* src: GUESS (medium) */); // sub_140a415c0

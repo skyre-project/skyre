@@ -2,6 +2,7 @@
 // Layout: types/BSPSysRecycleBoundModifier.h
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
+#include "engine_views.h"
 #include "types/NiAVObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -28,15 +29,6 @@ struct Struct_140fbeeb0_lookup_fbf830_n {
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140fbeeb0_lookup_fbf830_n) == 0x18, "Struct_140fbeeb0_lookup_fbf830_n layout");
-}
-
-namespace {
-// Struct_140fbf040_retval: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fbf040_retval {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fbf040_retval) == 0x10, "Struct_140fbf040_retval layout");
 }
 
 namespace {
@@ -132,7 +124,7 @@ void BSPSysRecycleBoundModifier::LinkObject_140fbf040(NiStream* stream /* src: G
     oldObj = this->bound;
     if ((long long)oldObj != retval) {
         if (retval)
-            _InterlockedIncrement((volatile long*)((Struct_140fbf040_retval*)retval)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)retval)->refCount);
         *(long long*)&this->bound = retval;
         if (oldObj) {
             retval = (unsigned int)_InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldObj->_refCount, -1);
@@ -291,7 +283,7 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess* map /* src: GUES
 }
 
 // sub_140fbf9c0  name: BSPSysRecycleBoundModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysRecycleBoundModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysRecycleBoundModifier)
-// sub_140fbf9c0: BSPSysRecycleBoundModifier-style scalar deleting dtor (vptr set, +0x48 refcount release, base dtor, optional delete).
+// sub_140fbf9c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fbf9c0);
     (*(void**)this) = BSPSysRecycleBoundModifier_vftable;

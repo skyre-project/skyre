@@ -1,5 +1,6 @@
 // name: hkbFootIkModifier::InternalLegData::operator=  // src: GUESS (confidence: low) (copies the vectors and numbers of a leg's internal data; the copy constructor uses it)
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 
 namespace {

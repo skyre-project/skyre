@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MessageBoxMenu.h"
+#include "types/_nested.h"
 #include "types/UIMessageQueue.h"
 #include <stdint.h>
 #include "types/IMenu.h"
@@ -19,33 +20,6 @@
 #include "types/TES.h"
 #include <cstdarg>
 #include "skd_ints.h"
-namespace {
-// Struct_140963530_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140963530_unk20_el {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x8];
-};
-}
-namespace {
-// Struct_140963530_msg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140963530_msg {
-    unsigned char _pad_0[0x10];
-    void* bodyText;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x8];
-    Struct_140963530_unk20_el* buttons;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    unsigned int count;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-    int msgType;                          // 38  src: GUESS (low)
-    int cancelButtonIndex;                          // 3C  src: GUESS (low) (field of MessageBoxData)
-    unsigned char _pad_40[0x8];
-    unsigned char depthPriority;  // 48  src: GUESS (medium)
-    unsigned char _pad_49[0x4];
-    bool useHtml;                         // 4D  src: GUESS (low) (field of MessageBoxData)
-    bool verticalButtons;                         // 4E  src: GUESS (low) (field of MessageBoxData)
-    bool isCancellable;                         // 4F  src: GUESS (low) (field of MessageBoxData)
-};
-}
 namespace {
 struct Provider;
 }
@@ -252,8 +226,8 @@ void MessageBoxMenu::ShowMessage() {
                 break;
 
             unsigned int idx = g_MessageBoxMenu_BSTArrayBase - 1;  // src: GUESS (medium) index of last queued entry
-            Struct_140963530_msg* msg = (Struct_140963530_msg*)g_MessageBoxMenu_BSTArrayHeapAllocator[idx];  // src: GUESS (high) queued MessageBoxData item
-            int msgType = msg->msgType;  // src: GUESS (medium) message type
+            MessageBoxData* msg = (MessageBoxData*)g_MessageBoxMenu_BSTArrayHeapAllocator[idx];  // src: GUESS (high) queued MessageBoxData item
+            int msgType = msg->warningType;  // src: GUESS (medium) message type
             if ((unsigned int)msgType <= 0x1E && g_MessageBoxMenu_data[msgType]) {
                 MessageBoxMenu_RemoveMessageFromQueue(self, msg);
             } else {
@@ -262,7 +236,7 @@ void MessageBoxMenu::ShowMessage() {
                 FxArgs1 argsVert;
                 FxArgs2 argsCancel;
 
-                const char* bodyText = (const char*)msg->bodyText;  // src: GUESS (medium) body text
+                const char* bodyText = (const char*)msg->bodyText.data;  // src: GUESS (medium) body text
                 if (!bodyText)
                     bodyText = str_Empty_19;
                 argsMsg.Add(TempGFxVal(bodyText));
@@ -279,16 +253,16 @@ void MessageBoxMenu::ShowMessage() {
                 bool flag = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (medium) cancellable flag
                 argsBtns.Add(TempGFxVal(flag));
 
-                unsigned int count = msg->count;  // src: GUESS (medium) button count
+                unsigned int count = msg->buttonText.size;  // src: GUESS (medium) button count
                 for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high) loop index over buttons
-                    const char* btnText = msg->buttons[i].unk00;  // src: GUESS (medium) button label
+                    const char* btnText = ((clib::BSString *)msg->buttonText.data)[i].data;  // src: GUESS (medium) button label
                     if (!btnText)
                         btnText = str_Empty_19;
                     argsBtns.Add(TempGFxVal(btnText));
                 }
                 FxValue_AssignAndInvokeCall(self->uiMovie, "setButtons", (Provider*)&argsBtns, 0);
 
-                self->depthPriority = msg->depthPriority;
+                self->depthPriority = (*(unsigned char*)&msg->menuDepth);
                 (*(unsigned char*)&static_cast<MessageBoxMenu*>(self)->isPopulated) = 1;
             }
         }
@@ -373,7 +347,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
             AutoMemContext tag(MC_UI_SYSTEM);
             result = 0;
             if (*(char*)&g_tes->runningCellTests == '\0' && *(char*)&g_tes->runningCellTests2 == '\0' &&
-                g_pUIMessageQueue != 0 && ((unsigned)(unsigned)g_MessageBoxMenu_BSTArrayBase < 0x14u || messageType == 0x19) &&
+                g_pUIMessageQueue != 0 && (g_MessageBoxMenu_BSTArrayBase < 0x14u || messageType == 0x19) &&
                 messageType < 0x1f && g_MessageBoxMenu_data[messageType] == '\0') {
                 MessageBoxData* msgData = (MessageBoxData*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium)
                 long long dispatchResult = 0;  // src: GUESS (medium)

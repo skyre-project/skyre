@@ -4,11 +4,10 @@
 struct _iobuf;  // CRT FILE (opaque)
 extern "C" __declspec(dllimport) int fclose(_iobuf*);
 
-extern "C" int sub_140aad180(hkStdioStreamWriter* self) {
+extern "C" void sub_140aad180(hkStdioStreamWriter* self) {
     int result;
     _iobuf* handle = (_iobuf*)self->handle;
     if (handle && self->owned)
         result = fclose(handle);
     self->handle = 0;
-    return result;
 }

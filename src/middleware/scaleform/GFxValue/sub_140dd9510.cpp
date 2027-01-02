@@ -1,6 +1,7 @@
 // name: GFxButtonCharacter::OnLosingKeyboardFocus  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.785; declared bool GFxButtonCharacter::OnLosingKeyboardFocus(GFxASCharacter *,unsigned int,GFxFocusMovedType))
 // Guarded virtual dispatch on an indexed table entry; always returns 1.
 #include "types/GFxButtonCharacter.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GFxASCharacter.h"
 
 namespace {
@@ -27,14 +28,6 @@ struct Struct_140dd9510_v5_el {
 };
 }
 
-namespace {
-// Struct_140dd9510_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd9510_v5 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd9510_v5) == 0x25E4, "Struct_140dd9510_v5 layout");
-}
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140dd9510(GFxButtonCharacter* self, GFxASCharacter* a2, unsigned int childOffset /* src: GUESS (low) */) {
     struct Rec {
@@ -43,10 +36,10 @@ extern "C" char sub_140dd9510(GFxButtonCharacter* self, GFxASCharacter* a2, unsi
         short c;
     };
     (void)(void*)a2;
-    Struct_140dd9510_v5* movieRoot = (Struct_140dd9510_v5*)((void* (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
+    GFxMovieRoot* movieRoot = (GFxMovieRoot*)((void* (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
     unsigned char idx = ((Struct_140dd9510_v5_b*)((char*)movieRoot + (unsigned long long)childOffset))->focusGroupIndex;
     if (*(char*)&((Struct_140dd9510_v5_el*)((Struct_140dd9510_v5_h*)movieRoot)->focusGroups)[(unsigned long long)idx].isFocusRectShown) {
-        int focusMode = (movieRoot->flags >> 0x1c) & 3;
+        int focusMode = (movieRoot->Flags >> 0x1c) & 3;
         if (focusMode == 3)
             focusMode = -1;
         if (focusMode != 1) {

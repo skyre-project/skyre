@@ -2,27 +2,31 @@
 // sub_141469a00: move 16-byte value from sub_14145d400 result into out, clear source, invoke saved fn on temp.
 
 namespace {
-// Struct_141469a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141469a00_self {
+// Struct_141469a00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_141469a00_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
-static_assert(sizeof(Struct_141469a00_self) == 0x10, "Struct_141469a00_self layout");
+static_assert(sizeof(Struct_141469a00_a1) == 0x10, "Struct_141469a00_a1 layout");
 }
-struct Tmp141469a00 {
-    long long a;
-    void (*fn)(long long);
-};
-extern "C" void* bnet_std_Functional_ctor_5d400(Tmp141469a00* t, void* src, void* buffer, unsigned long long room);  // 14145d400
+extern "C" void* bnet_std_Functional_ctor_5d400(void* dst, void* src, void* buffer, unsigned long long room);  // 14145d400
 
-extern "C" void* sub_141469a00(Struct_141469a00_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) throw(...) {
-    Tmp141469a00 t;
-    void** v = (void**)bnet_std_Functional_ctor_5d400(&t, &self->capturedState, buffer, room);
-    ((void**)out)[0] = v[0];
-    ((void**)out)[1] = v[1];
+namespace {
+struct TmpPair {
+    long long obj;
+    void (*fn)(long long);
+    ~TmpPair() {
+        if (fn) fn(obj);
+    }
+};
+}
+
+extern "C" unsigned long long* sub_141469a00(Struct_141469a00_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+    TmpPair t;
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5d400(&t, &self->callable, buffer, room);
+    out[0] = v[0];
+    out[1] = v[1];
     v[0] = 0;
     v[1] = 0;
-    if (t.fn)
-        t.fn(t.a);
     return out;
 }

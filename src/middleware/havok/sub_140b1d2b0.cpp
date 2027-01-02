@@ -5,17 +5,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkbMessageLog.h"
+#include "types/_nested.h"
 
-
-namespace {
-// Struct_140b1d2b0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b1d2b0_v10 {
-    void* entries;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1d2b0_v10) == 0x10, "Struct_140b1d2b0_v10 layout");
-}
 
 struct ArrData;
 
@@ -33,13 +24,13 @@ extern "C" long long sub_140b1d2b0(hkbMessageLog* self, Opaque_140b1d2b0_a2* msg
     if (result < self->maxMessages) {
         unsigned long long msgStr;
         hkStringPtr_ctor_a76e0(&msgStr, msg);
-        Struct_140b1d2b0_v10* unk00 = (Struct_140b1d2b0_v10*)self->messages;
-        if (unk00->count == (int)(unk00->capacityAndFlags & 0x3fffffff))
+        clib::hkArray* unk00 = (clib::hkArray*)self->messages;
+        if (unk00->size == (int)(unk00->capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)unk00, 8);
-        unsigned long long* newEntry = (unsigned long long*)unk00->entries + unk00->count;
+        unsigned long long* newEntry = (unsigned long long*)unk00->data + unk00->size;
         if (newEntry)
             hkStringPtr_ctor_a7740(newEntry, &msgStr);
-        ++unk00->count;
+        ++unk00->size;
         return hkStringPtr_dtor(&msgStr);
     }
     return result;

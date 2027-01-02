@@ -1,20 +1,9 @@
 // name: NiCollision::TestEntriesForFirstHit  // src: GUESS (confidence: medium) (iterates self+0x118 table up to count at +0x122, returns 1 on first callback hit)
 // Iterates self's pointer table (+0x118, count +0x122), calls sub_140f20ec0 per entry with a local record; returns 1 on first hit.
 #include "types/Struct_140f20b20.h"
+#include "types/NiNode.h"
 #include <windows.h>
 #include <stdint.h>
-
-namespace {
-// Struct_140f21040_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f21040_self {
-    unsigned char _pad_0[0x118];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140f21040_self) == 0x128, "Struct_140f21040_self layout");
-}
 
 namespace {
 // Struct_140f21040_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -41,13 +30,13 @@ struct Rec {
 };
 }
 
-extern "C" int sub_140f21040(Struct_140f21040_self* self, float radius /* src: GUESS (low) */, Struct_140f20b20* ctx /* src: GUESS (low) */, Struct_140f21040_src* src /* src: GUESS (low) */, Struct_140f20b20* out /* src: GUESS (low) */) {
-    unsigned int count = self->count;  // src: GUESS (medium)
+extern "C" int sub_140f21040(NiNode* self, float radius /* src: GUESS (low) */, Struct_140f20b20* ctx /* src: GUESS (low) */, Struct_140f21040_src* src /* src: GUESS (low) */, Struct_140f20b20* out /* src: GUESS (low) */) {
+    unsigned int count = self->children.freeIdx;  // src: GUESS (medium)
     int index = 0;  // src: GUESS (medium)
-    if (!self->count)
+    if (!self->children.freeIdx)
         return 0;
     for (long long offset = 0;; offset += 8) {
-        long long entry = *(long long*)(offset + self->children);  // src: GUESS (medium)
+        long long entry = *(long long*)(offset + (long long)self->children.data);  // src: GUESS (medium)
         if (entry) {
             Rec rec;  // src: GUESS (medium)
             rec.p1 = src->unk08;

@@ -15,21 +15,14 @@ struct Struct_1402b7320_chainHead {
 static_assert(sizeof(Struct_1402b7320_chainHead) == 0x10, "Struct_1402b7320_chainHead layout");
 }
 
-namespace {
-// Struct_1402b7320_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402b7320_chain {
-    void* item;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402b7320_chain) == 0x10, "Struct_1402b7320_chain layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 #include "call_noexcept.h"
+#include "types/_nested.h"
 
 extern "C" void sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUESS (medium) */) throw(...);
 
 extern "C" void sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUESS (medium) */) throw(...) {
-    Struct_1402b7320_chain* chain = (Struct_1402b7320_chain*)chainHead;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* chain = (clib::BSSimpleList<void *>*)chainHead;  // src: GUESS (medium)
     Struct_1402b7320_chainHead* node = (Struct_1402b7320_chainHead*)chain->next;  // src: GUESS (medium)
     Opaque_1402b7320_retval* retval;  // src: GUESS (low)
     if (node) {
@@ -42,7 +35,7 @@ extern "C" void sub_1402b7320(Struct_1402b7320_chainHead* chainHead /* src: GUES
                 CallNoexcept(sub_1402b7320, child);
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
-            chain->next = node;
+            chain->next = (clib::BSSimpleList<void *> *)node;
         } while (node);
         chain->item = 0;
     } else {

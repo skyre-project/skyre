@@ -4,10 +4,9 @@
 // combined state on the key when the content object says so.
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/MarketplaceContent.h"
+#include "types/BSPlatform__ContentId.h"
 struct MarketplaceContent;
-
-// Opaque_1405aafa0_contentKey: the key the caller builds and only passes on here; src: SHAPE (opaque placeholder, class not known)
-struct Opaque_1405aafa0_contentKey;
 
 namespace {
 // Struct_1405aafa0_string: a BSString as this function uses it; src: SHAPE (data pointer + 32-bit length/capacity word)
@@ -47,16 +46,6 @@ struct Struct_1405aafa0_functor {
 };
 static_assert(sizeof(Struct_1405aafa0_functor) == 0x10, "Struct_1405aafa0_functor layout");
 
-// Struct_1405aafa0_content: the content object found for the key; src: SHAPE (unk<offset>)
-struct Struct_1405aafa0_content {
-    void** vtbl;  // 00
-    unsigned char _pad_8[0xD8];
-    Struct_1405aafa0_entry* contentIds;  // E0  // src: GUESS (confidence: medium) (entry array data); name src: GUESS (medium)
-    unsigned char _pad_e8[0x8];
-    unsigned int count;  // F0  // src: GUESS (confidence: medium) (entry count); name src: GUESS (low)
-};
-static_assert(offsetof(Struct_1405aafa0_content, contentIds) == 0xE0, "Struct_1405aafa0_content layout");
-static_assert(offsetof(Struct_1405aafa0_content, count) == 0xF0, "Struct_1405aafa0_content layout");
 }
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
@@ -81,8 +70,8 @@ extern "C" void* vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 namespace {
 typedef bool (*ContentTestFn)(void* self);
 
-static __forceinline bool ContentReady(Struct_1405aafa0_content* content) {
-    return ((ContentTestFn)content->vtbl[0x28 / 8])(content);
+static __forceinline bool ContentReady(MarketplaceContent* content) {
+    return ((ContentTestFn)(*(void ***)content)[0x28 / 8])(content);
 }
 
 static __forceinline void CopyString(Struct_1405aafa0_string* dst, const Struct_1405aafa0_string* src) {
@@ -99,7 +88,7 @@ static __forceinline void CopyEntry(Struct_1405aafa0_entry* dst, const Struct_14
 }
 }
 
-extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (high) */, bool enable /* src: GUESS (medium) */) {
+extern "C" void sub_1405aafa0(BSPlatform__ContentId* key /* src: GUESS (high) */, bool enable /* src: GUESS (medium) */) {
     const unsigned char wanted = (unsigned char)enable;
     Struct_1405aafa0_scrapArray entries;
     entries.allocator = nullptr;
@@ -107,11 +96,11 @@ extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (hi
     entries.capacity = 0;
     BSTArrayBase_ctor(&entries.size);
 
-    Struct_1405aafa0_content* content = (Struct_1405aafa0_content*)FindMarketplaceContent(key);
+    MarketplaceContent* content = FindMarketplaceContent(key);
     if (content && ContentReady(content)) {
-        unsigned int count = content->count;
+        unsigned int count = content->bundleEntries.size;
         if (count) {
-            Struct_1405aafa0_entry* src = content->contentIds;
+            Struct_1405aafa0_entry* src = (Struct_1405aafa0_entry *)content->bundleEntries.data;
             Struct_1405aafa0_entry* end = src + count;
             for (; src != end; ++src) {
                 Struct_1405aafa0_entry local;

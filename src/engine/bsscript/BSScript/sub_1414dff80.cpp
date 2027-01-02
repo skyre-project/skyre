@@ -10,6 +10,7 @@
 #include "types/BSScript__UnlinkedTypes__Object.h"
 #include "types/Struct_1414a1170.h"
 #include "skd_ints.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 
 struct UnlinkedFunction : Struct_1414a1170 {};  // unk14 is the kind of function: plain, get or set; src: GUESS (confidence: medium)
@@ -135,9 +136,6 @@ struct FunctionDebugInfo {
 }
 
 extern "C" const char* DAT_1433d3b50;  // the name of the empty state, where property functions belong
-extern "C" const char* DAT_1421a3cb0;  // an empty string ...
-extern "C" int DAT_1421a3cb8;  // ... and its guard
-extern "C" void AtExit_BSFixedString_41290();  // 141741290: its atexit destructor
 extern "C" char vtbl_141b2e050[];  // BSScript::`anonymous namespace'::LinkerConvertTypeFunctor
 
 extern "C" void* ScrapHeap_Allocate(void* scrapHeap, size_t bytes, size_t alignment);  // 140cdf660: ScrapHeap::Allocate
@@ -162,14 +160,6 @@ struct TypeConverter {  // LinkerConvertTypeFunctor
 
 static __forceinline const char* const* ClassName(const BSScript__UnlinkedTypes__Object& object) {
     return (const char* const*)&object.className;
-}
-
-static __forceinline const char* EmptyString() {
-    InitStaticOnce(&BSFixedString_QEmptyString_guard, [] {
-        BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, InputEvent_QUserEvent_7eed0());
-        crt_atexit(AtExit_BSFixedString_41290);
-    });
-    return BSFixedString_QEmptyString_empty;
 }
 
 // Makes room for `count` properties if the map has none yet. The number of entries is always a power of two.
@@ -227,7 +217,7 @@ static __forceinline bool ConvertFunction(BSScript__LinkerProcessor* linker, con
     return BSScript_UnlinkedTypes_Function_ConvertFunction(function, &object, ClassName(object), &sEmptyStateNameC_3, name, type.variableIndexMap, &converter, lineNumbers, linker->errorHandler, linked);
 }
 
-extern "C" bool sub_1414dff80(BSScript__LinkerProcessor* self, BSScript__UnlinkedTypes__Object* object, LinkedType* type) {
+extern "C" bool sub_1414dff80(BSScript__LinkerProcessor* self, BSScript__UnlinkedTypes__Object* object, LinkedType* type) throw(...) {
     const size_t kMessageSize = 0x400;
     const unsigned int kError = 2;  // BSScript::ErrorLogger::Severity
 
@@ -260,7 +250,7 @@ extern "C" bool sub_1414dff80(BSScript__LinkerProcessor* self, BSScript__Unlinke
         }
 
         uint32_t variableIndex = kNoVariable;
-        if (property->autoVariable != EmptyString()) {
+        if (property->autoVariable != *SharedEmptyString()) {
             const VariableTypeEntry* variableType = nullptr;
             const VariableIndexEntry* index = Find(type->variableIndices, type->variableIndexCapacity, type->variableIndexEnd, property->autoVariable);
             if (index) {

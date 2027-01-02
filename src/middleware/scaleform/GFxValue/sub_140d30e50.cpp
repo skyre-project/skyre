@@ -3,31 +3,14 @@
 // sub_140d30e50: teardown of object (vtable set, sub-objects released, optional free by flag a2 bit0/bit2); returns self.
 #include "gfx_delete.h"
 #include "types/GFxCharacterHandle.h"
+#include "types/GASStringNode.h"
+#include "types/GTexture.h"
 #include "types/GFxASCharacter__CharFilterDesc.h"
 #include "types/GFxASCharacter.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140d30720.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d30e50_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d30e50_v6 {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d30e50_v6) == 0x10, "Struct_140d30e50_v6 layout");
-}
-
-namespace {
-// Struct_140d30e50_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d30e50_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d30e50_v8) == 0x14, "Struct_140d30e50_v8 layout");
-}
 
 struct Obj;
 
@@ -66,8 +49,8 @@ extern "C" void* sub_140d30e50(GFxASCharacter* self, unsigned flags) {
     GFxASCharacter__CharFilterDesc* oldGeomData = (GFxASCharacter__CharFilterDesc*)a[0x1F];
     if (oldGeomData) {
         MgrCall60(*(void**)&oldGeomData->MainPassFilters);
-        Struct_140d30e50_v6* unk20 = (Struct_140d30e50_v6*)(void*)oldGeomData->PrePassResult;
-        if (unk20 && _InterlockedExchangeAdd((volatile long*)&unk20->refCount, -1) == 1)
+        GTexture* unk20 = oldGeomData->PrePassResult;
+        if (unk20 && _InterlockedExchangeAdd((volatile long*)&unk20->RefCount, -1) == 1)
             (*(void (**)(void*, int))(unk20->vtbl))(unk20, 1);
         MgrCall60(*(void**)&oldGeomData->Filters);
         MgrCall60(oldGeomData);
@@ -79,13 +62,13 @@ extern "C" void* sub_140d30e50(GFxASCharacter* self, unsigned flags) {
     if (activeMasks) {
         if (--activeMasks->unk00 <= 0) {
             Obj* unk20 = (Obj*)activeMasks->unk20;
-            if (--((Struct_140d30e50_v8*)unk20)->refCount == 0)
+            if (--((GASStringNode*)unk20)->RefCount == 0)
                 GASStringNode_ReleaseNode(unk20);
             Obj* unk18 = (Obj*)activeMasks->unk18;
-            if (--((Struct_140d30e50_v8*)unk18)->refCount == 0)
+            if (--((GASStringNode*)unk18)->RefCount == 0)
                 GASStringNode_ReleaseNode(unk18);
             Obj* unk10 = (Obj*)activeMasks->unk10;
-            if (--((Struct_140d30e50_v8*)unk10)->refCount == 0)
+            if (--((GASStringNode*)unk10)->RefCount == 0)
                 GASStringNode_ReleaseNode(unk10);
             MgrCall60(activeMasks);
         }

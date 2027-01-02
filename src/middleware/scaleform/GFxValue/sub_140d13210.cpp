@@ -1,5 +1,6 @@
 // name: GASObject::SetConstMemberRaw  // src: GUESS (confidence: medium) (makes a value from the argument and stores it as a member with flags through SetMemberRaw's slot; InitFunctionMembers-like functions call it)
 #include "types/GFxTaggedValueSlot.h"
+#include "types/GASObject.h"
 
 namespace {
 // Struct_140d13210_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -8,15 +9,6 @@ struct Struct_140d13210_base {
     unsigned char constructorName[0x8];  // 288  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d13210_base) == 0x290, "Struct_140d13210_base layout");
-}
-
-namespace {
-// Struct_140d13210_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d13210_p2 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d13210_p2) == 0x28, "Struct_140d13210_p2 layout");
 }
 
 namespace {
@@ -76,7 +68,7 @@ struct Iface {
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 }
 
-extern "C" void sub_140d13210(Struct_140d13210_self* self, Struct_140d13210_p2* owner /* src: GUESS (low) */, long long** strings /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
+extern "C" void sub_140d13210(Struct_140d13210_self* self, GASObject* owner /* src: GUESS (low) */, long long** strings /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
     char tmp[0x20];
     Out out;
     GASValue_ctor_0baa0(tmp, src);
@@ -98,7 +90,7 @@ extern "C" void sub_140d13210(Struct_140d13210_self* self, Struct_140d13210_p2* 
         }
     }
     unsigned char mode = 3;
-    char* ip2 = (char*)&owner->objectInterface;
+    char* ip2 = (char*)&owner->objectInterfaceVtable;
     Struct_140d13210_base* base = (Struct_140d13210_base*)*strings;
     *(unsigned char*)&out.a = 0xa;
     ((Fn)(*(void***)ip2)[0x50 / 8])(ip2, strings, &base->constructorName, &out, &mode);

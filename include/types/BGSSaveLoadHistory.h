@@ -8,6 +8,7 @@
 #include "types/_nested.h"
 
 struct BGSSaveLoadHistory {
+    clib::BSTArray<void> notes;               // 00  src: FO4_PDB (confidence: medium) BGSSaveLoadHistory::Notes
     __declspec(noinline) char* Construct_14061f740();             // sub_14061f740
     SKD_METHOD int AddNoteVarArgs(const char* fmt /* src: GUESS (high) printf-style format */, char* ap /* src: GUESS (medium) va_list argument pointer */); // sub_14061fa90
     SKD_METHOD void Save(char* target /* src: GUESS (medium) */); // sub_14061fbb0
@@ -19,3 +20,4 @@ struct BGSSaveLoadHistory {
     __declspec(noinline) void Destruct_140620040();               // sub_140620040
     __declspec(noinline) long long dtor();         // sub_14061f7c0
 };
+static_assert(sizeof(BGSSaveLoadHistory) == 0x18, "BGSSaveLoadHistory layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read

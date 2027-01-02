@@ -2,6 +2,7 @@
 // flags: -Ot
 // sub_140e05a40: Scaleform GFx FillStyle reader (solid color, gradient, bitmap fill).
 #include "types/GFxFillStyle.h"
+#include "types/GFxGradientRecord.h"
 #include "types/GFxStream.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieDataDef__LoadTaskData.h"
@@ -28,49 +29,12 @@ struct Struct_140e090f0_unk48 {
 }
 
 namespace {
-// Struct_140e05a40_recs_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e05a40_recs_el {
-    unsigned char _pad_0[0x4];
-    unsigned char color[0x4];  // 04  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140e05a40_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e05a40_a2 {
-    unsigned char _pad_0[0x20];
-    unsigned char parseLog[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e05a40_a2) == 0x28, "Struct_140e05a40_a2 layout");
-}
-
-namespace {
-// Struct_140e05a40_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e05a40_unk08 {
-    unsigned char _pad_0[0x20];
-    float focalRatio;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e05a40_unk08) == 0x24, "Struct_140e05a40_unk08 layout");
-}
-
-namespace {
 // Struct_140e05a40_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e05a40_ent {
     unsigned char _pad_0[0x1C];
     unsigned char flags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e05a40_ent) == 0x1D, "Struct_140e05a40_ent layout");
-}
-
-namespace {
-// Struct_140e05a40_grad: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e05a40_grad {
-    unsigned char _pad_0[0x12];
-    unsigned short recordCount;  // 12  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* records;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e05a40_grad) == 0x20, "Struct_140e05a40_grad layout");
 }
 
 struct RefObj;
@@ -155,7 +119,7 @@ extern "C" void sub_140e05a40(GFxFillStyle* fillStyleOut /* src: GUESS (low) */,
     unsigned char type = ReadU8(s);
     ((unsigned char*)fillStyleOut)[0] = type;
     ((unsigned char*)fillStyleOut)[1] = 0;
-    void* log = ((Struct_140e05a40_a2*)parseContext)->parseLog;
+    void* log = &parseContext->unk20;
     GFxLogBase_LogParse_2b8b0(log, "  FillStyle read type = 0x%X\n", (unsigned)type);
 
     unsigned int key;
@@ -177,29 +141,29 @@ extern "C" void sub_140e05a40(GFxFillStyle* fillStyleOut /* src: GUESS (low) */,
         unsigned short n = flags & 0xF;
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         __int64 mem = (__int64)heap->vtbl->Alloc_A(heap, 0x28, 0);
-        Struct_140e05a40_grad* grad = 0;
+        GFxGradientData* grad = 0;
         if (mem)
-            grad = (Struct_140e05a40_grad*)GGradientData_ctor(mem, ((unsigned char*)fillStyleOut)[0], n, ((unsigned char*)fillStyleOut)[1] & 1);
+            grad = GGradientData_ctor(mem, ((unsigned char*)fillStyleOut)[0], n, ((unsigned char*)fillStyleOut)[1] & 1);
         fillStyleOut->RawColor = (char*)grad;
         if (grad) {
-            if (grad->recordCount == n) {
+            if (grad->RecordCount == n) {
                 long long count = n;
                 if (n) {
                     long long i = 0;
                     do {
-                        char* recs = (char*)grad->records;
+                        char* recs = (char*)grad->pRecords;
                         recs[8 * i] = ReadU8(Stream((char*)parseContext));
-                        Scaleform_GFx_LoadProcess_ReadRgbaTag(parseContext, (char*)&((Struct_140e05a40_recs_el*)recs)[i].color[0], tagLimit);
-                        grad = (Struct_140e05a40_grad*)(char*)fillStyleOut->RawColor;
-                        if ((unsigned char)((char*)grad->records)[8 * i + 7] < 0xFF)
+                        Scaleform_GFx_LoadProcess_ReadRgbaTag(parseContext, (char*)&((GFxGradientRecord*)recs)[i].Color[0], tagLimit);
+                        grad = (GFxGradientData*)(char*)fillStyleOut->RawColor;
+                        if ((unsigned char)((char*)grad->pRecords)[8 * i + 7] < 0xFF)
                             ((unsigned char*)fillStyleOut)[1] |= 2;
                         ++i;
                     } while (i < count);
                 }
-                GFxLogBase_LogParse_2b8b0(((Struct_140e05a40_a2*)parseContext)->parseLog, "  gradients: numGradients = %d\n", (unsigned)count);
+                GFxLogBase_LogParse_2b8b0(((unsigned char*)&parseContext->unk20), "  gradients: numGradients = %d\n", (unsigned)count);
                 if (((unsigned char*)fillStyleOut)[0] == 0x13) {
                     short fp = ReadS16(Stream((char*)parseContext));
-                    ((Struct_140e05a40_unk08*)(char*)fillStyleOut->RawColor)->focalRatio = (float)fp * DAT_141a162d4;
+                    ((GFxGradientData*)(char*)fillStyleOut->RawColor)->FocalRatio = (float)fp * DAT_141a162d4;
                 }
                 GFxMovieDataDef__LoadTaskData* tbl = (GFxMovieDataDef__LoadTaskData*)parseContext->pLoadData;
                 unsigned id = *(unsigned*)tbl->GradientIdGenerator;

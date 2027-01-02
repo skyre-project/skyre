@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void BSPlatform_BSAsyncRequestBase_dtor_b3560(void* self, unsigned int flags);  // 1412b3560
 extern "C" void bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 // sub_1412b3a80  name: BSPlatform::BSUploadWithProgressRequest::~BSUploadWithProgressRequest  // src: GUESS (confidence: high) (scalar deleting dtor; resets vtable, calls base dtor, frees 0xa0 bytes if flags bit 0)
-// sub_1412b3a80: scalar deleting dtor for BSPlatform::BSUploadWithProgressRequest (size 0xa0)
+// sub_1412b3a80: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPlatform__BSUploadWithProgressRequest* BSPlatform__BSUploadWithProgressRequest::Destruct_1412b3a80(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412b3a80);
     BSPlatform__BSUploadWithProgressRequest* self /* src: GUESS (high) */ = this;

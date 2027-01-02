@@ -25,7 +25,7 @@ float* NiTrigon::GetNormal(float* out /* src: GUESS (medium) */) {
     out[0] = cross_x;
     float cross_y = bx_az - ax_bz;  // src: GUESS (high)
     float len_sq = (cross_y * cross_y + cross_x * cross_x) + cross_z * cross_z;  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));  // src: GUESS (medium)
+    float len = sqrtf(len_sq);  // src: GUESS (medium)
     float nz;  // src: GUESS (medium)
     float ny;  // src: GUESS (medium)
     float nx;  // src: GUESS (medium)

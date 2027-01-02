@@ -55,7 +55,6 @@ struct Ev {
 }
 
 // sub_140ce3fa0  name: BSThread::BSThread  // src: FO4_PDB (BSThread::BSThread, Diaphora partial match (Same low complexity and names, ratio 0.940), agrees with candidate rank 1)
-// sub_140ce3fa0: BSThread-style ctor (vptr, InitializeCriticalSection at +8, zero fields at +0x30..+0x48, returns this)
 BSThread* BSThread::Construct() {
     SKD_FN(140ce3fa0);
     // vtable pointer first, then the critical section it guards

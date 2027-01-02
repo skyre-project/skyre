@@ -1,6 +1,7 @@
 // name: hkGeomConvexHullBuilder::mergeHulls  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.263, 4 matched callees agree; declared static hkResult hkGeomConvexHullBuilder::mergeHulls(hkGeomConvexHullTolerances const &,hkGeomHull &,hkGeomHull &,hkGeomHull &))
 // sub_14111b210: Havok convex geometry / collision solver routine
 #include "types/Struct_14111b210.h"
+#include "types/hkMemoryAllocator.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -21,15 +22,6 @@ struct Struct_14111b210_nextList {
     unsigned char blockEnd[0x8];          // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14111b210_nextList) == 0x288, "Struct_14111b210_nextList layout");
-}
-
-namespace {
-// Struct_14111b210_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14111b210_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14111b210_DAT_1420bce08) == 0x28, "Struct_14111b210_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -350,7 +342,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
                     slotB.size = 0;
                     if (slotB.capAndFlags >= 0) {
-                        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14111b210_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                             (decltype(hkContainerHeapAllocator_s_alloc))&hkContainerHeapAllocator_s_alloc,
                             slotB.data,
                             (slotB.capAndFlags & 0x3FFFFFFF) << 4);
@@ -360,7 +352,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
                     slotA.size = 0;
                     if (slotA.capAndFlags >= 0) {
-                        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14111b210_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                             (decltype(hkContainerHeapAllocator_s_alloc))&hkContainerHeapAllocator_s_alloc,
                             slotA.data,
                             (slotA.capAndFlags & 0x3FFFFFFF) << 4);
@@ -389,7 +381,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
         int cap = item->capAndFlags;
         item->size = 0;
         if (cap >= 0) {
-            (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14111b210_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 (decltype(hkContainerHeapAllocator_s_alloc))&hkContainerHeapAllocator_s_alloc,
                 item->data,
                 (cap & 0x3FFFFFFF) << 5);
@@ -413,7 +405,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
     outArr.size = 0;
     if (outArr.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14111b210_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (decltype(hkContainerHeapAllocator_s_alloc))&hkContainerHeapAllocator_s_alloc,
             outArr.data,
             24U * (outArr.capAndFlags & 0x3FFFFFFFU));
@@ -423,7 +415,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
     allocList.size = 0;
     if (allocList.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14111b210_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (decltype(hkContainerHeapAllocator_s_alloc))&hkContainerHeapAllocator_s_alloc,
             allocList.data,
             (allocList.capAndFlags & 0x3FFFFFFF) << 3);
@@ -433,7 +425,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
     initArr.size = 0;
     if (initArr.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14111b210_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (decltype(hkContainerHeapAllocator_s_alloc))&hkContainerHeapAllocator_s_alloc,
             initArr.data,
             (initArr.capAndFlags & 0x3FFFFFFF) << 5);

@@ -7,7 +7,7 @@ extern "C" void IMovementInterface_dtor_15fa0(void* a);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14079a6b0  name: IMovementMessageInterface::~IMovementMessageInterface  // src: COMMONLIB (vtable slot 0x0: ~IMovementMessageInterface() override)
-// sub_14079a6b0: IMovementMessageInterface ctor/deleting-dtor thunk (vtable store, base call, optional free of 8 bytes)
+// sub_14079a6b0: Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementMessageInterface* IMovementMessageInterface::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14079a6b0);
     *((void**)this) = IMovementMessageInterface_vftable;

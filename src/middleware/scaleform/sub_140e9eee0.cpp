@@ -1,15 +1,6 @@
 // name: GFxGlyphSlotQueue::ComputeUsedArea  // src: GUESS (confidence: medium) (adds up the areas of the glyphs in all used slots)
 // locals: src: GUESS (confidence: medium) (named from their use)
-
-namespace {
-// Struct_140e9eee0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxGlyphSlotQueue, field names from there)
-struct Struct_140e9eee0_a1 {
-    unsigned char _pad_0[0x48];
-    unsigned char SlotQueue[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char* tail;                        // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e9eee0_a1) == 0x58, "Struct_140e9eee0_a1 layout");
-}
+#include "types/GFxGlyphSlotQueue.h"
 
 namespace {
 // Struct_140e9eee0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,8 +27,8 @@ static_assert(sizeof(Struct_140e9eee0_v6) == 0x30, "Struct_140e9eee0_v6 layout")
 }
 extern "C" void GFxGlyphSlotQueue_computeGlyphArea(void* self, void* p, int* out);  // 140e9fee0
 
-extern "C" unsigned int sub_140e9eee0(Struct_140e9eee0_a1* self) {
-    Struct_140e9eee0_v1* unk50 = (Struct_140e9eee0_v1*)self->tail;
+extern "C" unsigned int sub_140e9eee0(GFxGlyphSlotQueue* self) {
+    Struct_140e9eee0_v1* unk50 = (Struct_140e9eee0_v1*)self->SlotQueue.pNext;
     char* unk48 = (char*)&self->SlotQueue;
     unsigned int i = 0;
     int copy;

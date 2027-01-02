@@ -2,21 +2,12 @@
 // sub_140b99a40: hkpMouseSpringAction::hkpMouseSpringAction
 // Allocator DAT_1420bce08 called through ONE dereference (vtable = qword at the symbol), as retail.
 #include "types/hkpMouseSpringAction.h"
+#include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
 #include "types/hkpUnaryAction.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b99a40_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b99a40_DAT_1420bce08 {
-    unsigned char _pad_0[0x18];
-    unsigned char bufAlloc[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char bufFree[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b99a40_DAT_1420bce08) == 0x28, "Struct_140b99a40_DAT_1420bce08 layout");
-}
 
 // Opaque_140b99a40_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140b99a40_src;
@@ -165,12 +156,12 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         if ((capFlags & 0x3fffffff) < callbackList->m_size) {
             if (capFlags >= 0) {
                 typedef void (*FreeFn)(void*, void*, uint32_t);
-                (*(FreeFn*)((Struct_140b99a40_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, nullptr, (capFlags & 0x3fffffff) * 8);
+                (*(FreeFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, nullptr, (capFlags & 0x3fffffff) * 8);
             }
             int32_t reqBytes = callbackList->m_size * 8;
             *(int32_t*)&springElasticityIn = reqBytes;
             typedef uint64_t* (*AllocFn)(void*, int32_t*);
-            springAction->applyCallbacks.data = (*(AllocFn*)((Struct_140b99a40_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufAlloc)(&hkContainerHeapAllocator_s_alloc, (int32_t*)&springElasticityIn);
+            springAction->applyCallbacks.data = (*(AllocFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufAlloc)(&hkContainerHeapAllocator_s_alloc, (int32_t*)&springElasticityIn);
             springAction->applyCallbacks.capacityAndFlags = (*(int32_t*)&springElasticityIn) / 8;
         }
         int64_t count = callbackList->m_size;

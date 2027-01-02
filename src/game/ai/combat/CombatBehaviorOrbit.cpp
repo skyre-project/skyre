@@ -1,6 +1,11 @@
 // CombatBehaviorOrbit: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorOrbit.h
 #include "types/CombatBehaviorOrbit.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatThreadContext.h"
+#include "types/CombatController.h"
+#include "types/CombatPathT.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include <windows.h>
@@ -17,53 +22,12 @@ struct Actor;
 struct CombatPathT;
 struct TESObjectREFR;
 namespace {
-// Struct_1408aa590_combined: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa590_combined {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa590_combined) == 0xC, "Struct_1408aa590_combined layout");
-}
-namespace {
-struct Struct_1408aa590_aiCtx;
-}
-namespace {
 // Struct_1408aa590_aiCtx_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408aa590_aiCtx::unk158; class not known)
 struct Struct_1408aa590_aiCtx_unk158 {
     unsigned char _pad_0[0x20];
     char* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408aa590_aiCtx_unk158) == 0x28, "Struct_1408aa590_aiCtx_unk158 layout");
-}
-namespace {
-// Struct_1408aa590_aiCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa590_aiCtx {
-    unsigned char _pad_0[0x158];
-    Struct_1408aa590_aiCtx_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa590_aiCtx) == 0x160, "Struct_1408aa590_aiCtx layout");
-}
-namespace {
-// Struct_1408aa590_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa590_threadCtx {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408aa590_aiCtx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408aa590_threadCtx) == 0x6A8, "Struct_1408aa590_threadCtx layout");
-}
-namespace {
-// Struct_1408aa590_ctxData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aa590_ctxData {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    long long cachedAttacker;                    // D0  src: GUESS (medium)
-    long long cachedTarget;                    // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa590_ctxData) == 0xE0, "Struct_1408aa590_ctxData layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int* TESObjectREFR_GetWorldLocation(TESObjectREFR* self, void* out);  // 1402f0b70
@@ -91,26 +55,12 @@ struct Arg {
 };
 }
 namespace {
-struct Struct_1408aa760_ctx;
-}
-namespace {
 // Struct_1408aa760_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aa760_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408aa760_ctx* unk20;  // 20
+    CombatThreadContext* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408aa760_unk158) == 0x28, "Struct_1408aa760_unk158 layout");
-}
-namespace {
-struct Struct_1408aa760_manager;
-}
-namespace {
-// Struct_1408aa760_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa760_manager {
-    unsigned char _pad_0[0x158];
-    Struct_1408aa760_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa760_manager) == 0x160, "Struct_1408aa760_manager layout");
 }
 namespace {
 // Struct_1408aa760_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -119,26 +69,6 @@ struct Struct_1408aa760_owner {
     unsigned int state;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa760_owner) == 0x18, "Struct_1408aa760_owner layout");
-}
-namespace {
-// Struct_1408aa760_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa760_tls {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408aa760_manager* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408aa760_tls) == 0x6A8, "Struct_1408aa760_tls layout");
-}
-namespace {
-// Struct_1408aa760_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aa760_ctx {
-    unsigned char _pad_0[0x28];
-    unsigned int actorHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actorPointer;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa760_ctx) == 0xD8, "Struct_1408aa760_ctx layout");
 }
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatPath_Update(void* s);  // 1408d8da0
@@ -174,15 +104,6 @@ struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_1408aa8e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorOrbit by the code it comes from or goes to, field names from there)
-struct Struct_1408aa8e0_self {
-    void* path;                        // 00
-    float orbitTimer;                        // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408aa8e0_self) == 0x10, "Struct_1408aa8e0_self layout");
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
@@ -208,11 +129,11 @@ void CombatBehaviorOrbit::Enter() {
     char outBuf[40];  // src: GUESS (low)
 
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_1408aa590_threadCtx* threadCtx = (Struct_1408aa590_threadCtx*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    Struct_1408aa590_aiCtx* aiCtx = threadCtx->currentThread;  // src: GUESS (low)
-    Struct_1408aa590_ctxData* ctxData = (Struct_1408aa590_ctxData*)aiCtx->behaviorController->unk20;  // src: GUESS (low)
+    ModuleTlsBlock* threadCtx = (ModuleTlsBlock*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
+    CombatBehaviorThread* aiCtx = (CombatBehaviorThread *)threadCtx->currentThread;  // src: GUESS (low)
+    CombatController* ctxData = (CombatController*)((Struct_1408aa590_aiCtx_unk158 *)aiCtx->controller)->unk20;  // src: GUESS (low)
     if (ctxData->cacheCount) {
-        handle1.b = ctxData->cachedAttacker;
+        handle1.b = (long long)ctxData->cachedAttacker;
         handle1.a = 0;
     } else {
         handle1.a = ctxData->attackerHandle;
@@ -225,10 +146,10 @@ void CombatBehaviorOrbit::Enter() {
     // path) -- only a looked-up reference is released at the end (cover3, 2026-11-22: ours used the empty lookup slot
     // -> null target / sub_1402f0b70(null) read 0x60 in the dragon fight)
     Actor* target = (Actor*)(handle1.a ? ref17.p : (char*)handle1.b);  // src: GUESS (low)
-    aiCtx = threadCtx->currentThread;
-    Struct_1408aa590_ctxData* ctxData2 = (Struct_1408aa590_ctxData*)aiCtx->behaviorController->unk20;  // src: GUESS (low)
+    aiCtx = (CombatBehaviorThread *)threadCtx->currentThread;
+    CombatController* ctxData2 = (CombatController*)((Struct_1408aa590_aiCtx_unk158 *)aiCtx->controller)->unk20;  // src: GUESS (low)
     if (ctxData2->cacheCount) {
-        handle2.b = ctxData2->cachedTarget;
+        handle2.b = (long long)ctxData2->cachedTarget;
         handle2.a = 0;
     } else {
         handle2.a = ctxData2->targetHandle;
@@ -240,11 +161,11 @@ void CombatBehaviorOrbit::Enter() {
     ref19.q = handle2.a ? ref19.p : (char*)handle2.b;  // retail rcx = lookup result or the raw pointer ([ctx+0xd8])
     float scale = fCombatOrbitDistance;  // src: GUESS (low)
     unsigned* resultPtr = TESObjectREFR_GetWorldLocation((TESObjectREFR*)ref19.q, outBuf);  // src: GUESS (low)
-    Struct_1408aa590_combined* combined = (Struct_1408aa590_combined*)CombatPath_Create_ed770(target, resultPtr, scale, 3);  // src: GUESS (low)
+    CombatPathT* combined = CombatPath_Create_ed770(target, resultPtr, scale, 3);  // src: GUESS (low)
     NiRefObject* oldRef = (NiRefObject*)refSlot->path;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)combined) {
         if (combined)
-            _InterlockedIncrement((volatile long*)&combined->refCount);
+            _InterlockedIncrement((volatile long*)&combined->_refCount);
         refSlot->path = (long long)combined;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
@@ -269,15 +190,15 @@ int CombatBehaviorOrbit::Update() {
     } else {
         // threshold test on entry[2]/entry[3] gates the release path
         if (AITimer_fTimer - entry[2] > entry[3]) {
-            Struct_1408aa760_tls* tls = (Struct_1408aa760_tls*)tls_block();  // src: GUESS (medium)
-            Struct_1408aa760_manager* manager = tls->currentThread;  // src: GUESS (medium)
-            Struct_1408aa760_ctx* ctx = (manager->controller)->unk20;  // src: GUESS (low)
+            ModuleTlsBlock* tls = (ModuleTlsBlock*)tls_block();  // src: GUESS (medium)
+            CombatBehaviorThread* manager = (CombatBehaviorThread *)tls->currentThread;  // src: GUESS (medium)
+            CombatThreadContext* ctx = (((Struct_1408aa760_unk158 *)manager->controller))->unk20;  // src: GUESS (low)
             RelGuard g;  // src: GUESS (low) (scope guard releasing ref at exit)
             g.p = 0;
             Actor* target;  // src: GUESS (low)
             unsigned id;  // src: GUESS (low)
             if (ctx->useActorPointers) {
-                target = (Actor*)ctx->actorPointer;
+                target = (Actor*)ctx->actor;
                 id = 0;
             } else {
                 id = ctx->actorHandle;
@@ -333,16 +254,16 @@ void CombatBehaviorOrbit::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
 // Swaps the refcounted pointer at self+0 for sub_140855090(stream), then forwards to sub_140736f20(self+8, stream).
 void CombatBehaviorOrbit::LoadGame(BGSLoadGameBuffer* stream) {
     SKD_FN(1408aa8e0);
-    Struct_1408aa8e0_self* self = (Struct_1408aa8e0_self*)this;
+    CombatBehaviorOrbit* self = this;
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     RcObj* oldRef = (RcObj*)self->path;  // src: GUESS (medium)
-    if (self->path != (void*)newRef) {
+    if ((void *)self->path != (void*)newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)(&newRef->_refCount));
-        self->path = newRef;
+        self->path = (int64_t)newRef;
         // Release the previous reference; free it when the count drops to zero.
         if (oldRef && _InterlockedExchangeAdd(&oldRef->rc, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
-    AITimer_LoadGame(&self->orbitTimer, stream);
+    AITimer_LoadGame(&self->orbitTimer.startTime, stream);
 }

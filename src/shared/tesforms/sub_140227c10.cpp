@@ -3,16 +3,9 @@
 // sub_140227c10: lock-guarded scan of 1M 16-byte slots, releasing flagged entries onto a free list.
 #include <windows.h>
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140227c10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140227c10_p {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140227c10_p) == 0xC, "Struct_140227c10_p layout");
-}
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" char DAT_1421a4278[];
@@ -39,7 +32,7 @@ extern "C" void sub_140227c10(void) {
     for (; idx < 0x100000; ++idx) {
         if ((slot->f & 0x4000000u) != 0) {
             // Clear the low 10 bits of the referenced object's counter field.
-            ((Struct_140227c10_p*)slot->p)->refCount &= 0x3ffu;
+            (*(unsigned int*)&((CountedObject*)slot->p)->refCount) &= 0x3ffu;
             NiRefObject* obj = (NiRefObject*)slot->p;  // src: GUESS (medium) refcounted object
             if (obj) {
                 slot->p = 0;

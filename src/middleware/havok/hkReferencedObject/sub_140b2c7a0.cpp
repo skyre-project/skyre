@@ -3,16 +3,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbBehaviorReferenceGenerator.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b2c7a0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2c7a0_v5 {
-    unsigned char _pad_0[0x48];
-    unsigned char behaviorName[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2c7a0_v5) == 0x50, "Struct_140b2c7a0_v5 layout");
-}
 
 namespace {
 struct Vec {
@@ -51,7 +43,7 @@ extern "C" void sub_140b2c7a0(void* node /* name src: FO4_PDB */, void* referenc
     if (arr.count > 0) {
         unsigned long long off = 0;
         do {
-            Struct_140b2c7a0_v5* refGen = (Struct_140b2c7a0_v5*)*(void**)((char*)arr.data + off);
+            hkbBehaviorReferenceGenerator* refGen = (hkbBehaviorReferenceGenerator*)*(void**)((char*)arr.data + off);
             uintptr_t m = *(uintptr_t*)&refGen->behaviorName & ~(uintptr_t)1;
             if (m != 0) {
                 hkStringBuf_ctor_ad370((char*)&buf, (const char*)m);

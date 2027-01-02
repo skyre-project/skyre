@@ -1,6 +1,8 @@
 // BookMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BookMenu.h
 #include "types/ScriptEventSourceHolder.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "mem_context.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/GFxMovieView.h"
@@ -27,16 +29,6 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 #include "second_base.h"
-
-namespace {
-// Struct_140907d90_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140907d90_v35 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140907d90_v35) == 0x2C, "Struct_140907d90_v35 layout");
-}
 
 namespace {
 // Struct_140907d90_geo: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -195,16 +187,6 @@ struct Struct_1409078c0_p {
 static_assert(sizeof(Struct_1409078c0_p) == 0x28, "Struct_1409078c0_p layout");
 }
 namespace {
-// Struct_1409078c0_textures: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409078c0_textures {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409078c0_textures) == 0x18, "Struct_1409078c0_textures layout");
-}
-namespace {
 struct IAllocatorFunctor {
     void* vftable;
     void* allocator;
@@ -294,9 +276,7 @@ BookMenu* BookMenu::Construct() {
 }
 
 // sub_140907090  name: BookMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
-// Advances the book's own movie (this->[0x68], vtable slot 0x128 = Advance(interval, 2)), then tail-jumps to the
-// IMenu base AdvanceMovie sub_14116ee30((IMenu*)this, interval, currentTime). interval arrives in xmm1 (kept in xmm6 across
-// the vcall), currentTime in r8d.
+// Advances the book's movie, then the menu.
 void BookMenu::AdvanceMovie(float interval, uint32_t currentTime) {
     SKD_FN(140907090);
     void* obj = this->book;
@@ -306,7 +286,7 @@ void BookMenu::AdvanceMovie(float interval, uint32_t currentTime) {
 }
 
 // sub_1409070e0  name: BookMenu::PostDisplay  // src: COMMONLIB (vtable slot 0x6: void PostDisplay() override)
-// sub_1409070e0: if a1->+0x10 non-null, virtual +0x130 call, sub_1410107b0(&DAT_143331f40), tail-call sub_1409899c0(DAT_143230a00, 3, 0, 0)
+// sub_1409070e0: Draws the movie, then the 3D book.
 void BookMenu::PostDisplay() {
     SKD_FN(1409070e0);
     GFxMovieView* uiMovie = (GFxMovieView*)this->uiMovie;
@@ -357,7 +337,7 @@ long long BookMenu::PreDisplay_140907130() {
 
 // sub_140907d90  name: BookMenu::InitBook  // src: LE_MAP (?InitBook@BookMenu@@IAEXXZ, matched by unique string "ShowTakeButton")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140907d90: initializes book menu render target, UV bounds, and invokes ShowTakeButton
+// sub_140907d90: Sets up the 3D book and its page textures.
 void* BookMenu::InitBook() {
     SKD_FN(140907d90);
     this->numRenderTargets = 0;
@@ -497,9 +477,9 @@ void* BookMenu::InitBook() {
 
     this->SetBookText();
 
-    Struct_140907d90_v35* bookReference = (Struct_140907d90_v35*)BookMenu_spBookREFR;
+    TESObjectREFR* bookReference = (TESObjectREFR*)BookMenu_spBookREFR;
     if (bookReference) {
-        _InterlockedIncrement((volatile long*)&bookReference->refCount);
+        _InterlockedIncrement((volatile long*)&bookReference->_refCount);
     }
     char* resolvedRef = (char*)bookReference;
     unsigned int uniqueId = 0;
@@ -511,7 +491,7 @@ void* BookMenu::InitBook() {
             unsigned int refHandle;
             unsigned int* containerHandle = ExtraDataList_GetContainerReferenceHandle(BookMenu_pBookExtraDataList, &refHandle);
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(containerHandle, &resolvedRef);
-            bookReference = (Struct_140907d90_v35*)resolvedRef;
+            bookReference = (TESObjectREFR*)resolvedRef;
         }
         if (!bookReference && !shortId) {
             goto skip_init;
@@ -526,8 +506,8 @@ void* BookMenu::InitBook() {
         HandleData hd;
         hd.ptr = (char*)bookReference;
         if (bookReference) {
-            _InterlockedIncrement((volatile long*)&bookReference->refCount);
-            bookReference = (Struct_140907d90_v35*)resolvedRef;
+            _InterlockedIncrement((volatile long*)&bookReference->_refCount);
+            bookReference = (TESObjectREFR*)resolvedRef;
         }
         hd.ptr = (char*)bookReference;
         hd.v65 = savedUniqueId;
@@ -538,7 +518,7 @@ void* BookMenu::InitBook() {
             if (((_InterlockedExchangeAdd((volatile long*)&hdRefBase->_refCount, -1) - 1) & 0x3FF) == 0) {
                 hdRefBase->DeleteThis();
             }
-            bookReference = (Struct_140907d90_v35*)resolvedRef;
+            bookReference = (TESObjectREFR*)resolvedRef;
         }
     }
 
@@ -604,7 +584,7 @@ skip_init:
     resp.vftable = vtbl_14196f398;
 
     if (bookReference) {
-        NiRefObject* rcx = (NiRefObject*)&bookReference->unk20;
+        NiRefObject* rcx = (NiRefObject*)&static_cast<BSHandleRefObject&>(*bookReference);
         if (((_InterlockedExchangeAdd((volatile long*)&rcx->_refCount, -1) - 1) & 0x3FF) == 0) {
             rcx->DeleteThis();
         }
@@ -613,7 +593,7 @@ skip_init:
 }
 
 // sub_140908800  name: BookMenu::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_eventSource) override)
-// sub_140908800: if sub_1401f5040(a2) and sub_140eb1380(a2+2) succeed, call sub_1409920a0(a2[2]); always return 1.
+// sub_140908800: Plays the sound named by the animation event.
 BSEventNotifyControl BookMenu::ProcessEvent(const BSAnimationGraphEvent* event_ /* src: COMMONLIB (ProcessEvent a_event) */, BSTEventSourceT<BSAnimationGraphEvent>* a_eventSource) {
     SKD_FN(140908800);
     BSAnimationGraphEvent* event = (BSAnimationGraphEvent*)event_;  // EVID1 w10: the typed parameter, read as before
@@ -652,7 +632,7 @@ BookMenu* BookMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_1409078c0  name: BookMenu::PrepareBookText  // src: LE_MAP (?PrepareBookText@BookMenu@@IAEXPADI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Reconstruct sub_1409078c0: parses <img> tags in text buffer, loads textures/PNGs into array, and normalizes quotes/CRs.
+// Loads the images the book text refers to and tidies quotes and line breaks.
 void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int textLen /* src: GUESS (high) */) {
     SKD_FN(1409078c0);
     if (!textLen)
@@ -677,11 +657,11 @@ void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int 
                 RefGuard texRef;  // src: GUESS (medium)
                 this->GetIMGTagFilename(text, textLen, charIdx, imgPath);
                 if (imgPath[0]) {
-                    Struct_1409078c0_textures* textures = (Struct_1409078c0_textures*)&this->bookTextures;  // src: GUESS (high) -- bookTextures array
+                    clib::BSTArray<clib::BSScaleformExternalTexture>* textures = &this->bookTextures;  // src: GUESS (high) -- bookTextures array
                     unsigned int newIdx;  // src: GUESS (medium)
                     {
                         AllocFunctorScope func(((char*)textures));  // src: GUESS (medium)
-                        newIdx = BSTArrayBase_AddUninitialized(&textures->count, &func.f, textures->capacity, 0x18);
+                        newIdx = BSTArrayBase_AddUninitialized(&textures->size, &func.f, textures->capacity, 0x18);
                     }
                     if (newIdx != 0xFFFFFFFF) {
                         sub_14116f410(*(char**)textures + 0x18ULL * newIdx);
@@ -722,7 +702,7 @@ void BookMenu::PrepareBookText(char* text /* src: GUESS (high) */, unsigned int 
 }
 
 // sub_140908b70  name: BookMenu::Create  // src: GUESS (confidence: high) (factory allocating 0xA8 block, initializing BookMenu fields, loading movies, pushing HUD mode)
-// BookMenu factory: allocates and initialises a BookMenu object (0xA8 bytes), returns it or null.
+// Creates the menu.
 // static
 BookMenu* BookMenu::Create() {
     SKD_FN(140908b70);

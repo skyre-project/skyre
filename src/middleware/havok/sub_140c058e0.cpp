@@ -6,14 +6,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140c058e0_unk00_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c058e0_unk00_h {
-    unsigned char _pad_0[0x4];
-    unsigned char agentIndexOnCollidable[0x8];  // 04  src: GUESS (medium)
-};
-}
-
-namespace {
 struct Struct_140c058e0_v17;
 }
 namespace {
@@ -97,7 +89,7 @@ extern "C" long long sub_140c058e0(long long machine /* src: GUESS (medium) */, 
         }
         if (entryIndex < collidable->collisionEntryCount) {
             Struct_140c058e0_v17* unk00 = (collidable->collisionEntries)[(long long)entryIndex].unk00;
-            ((unsigned short*)((Struct_140c058e0_unk00_h*)unk00)->agentIndexOnCollidable)[(unk00->firstCollidable != (char*)collidable)] = entryIndex;
+            ((unsigned short*)((hkpAgentNnEntry*)unk00)->agentIndexOnCollidable)[(unk00->firstCollidable != (char*)collidable)] = entryIndex;
         }
         unsigned int smearedCount = smear_shr(collidable->collisionEntryCount + 3);
         unsigned int cap = (smearedCount | (smearedCount >> 1)) + 1;

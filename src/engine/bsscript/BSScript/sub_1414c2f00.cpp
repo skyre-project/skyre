@@ -1,6 +1,7 @@
 // name: BSTArray<BSScript::Variable,BSTArrayHeapAllocator>::CopyTo<BSScript::Variable,BSScrapArrayAllocator>  // src: FO4_PDB (BSTArray<BSScript::Variable,BSTArrayHeapAllocator>::CopyTo<BSScript::Variable,BSScrapArrayAllocator>, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.22; callees same 2, other 1)
 // sub_1414c2f00: copy-assign a1's 16-byte elements into a2, growing a2 via the scrap-array allocator when needed.
 #include "global_names.h"  // global names
+#include "types/BSScript__Variable.h"
 
 namespace {
 // Struct_1414c2f00_data_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -8,9 +9,6 @@ struct Struct_1414c2f00_data_el {
     unsigned char unk00[0x10];  // 00
 };
 }
-
-// Opaque_1414c2f00_dstElem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414c2f00_dstElem;
 
 namespace {
 // Struct_1414c2f00_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,7 +66,7 @@ extern "C" char sub_1414c2f00(Src* src /* src: GUESS (medium) */, Dst* dstArr /*
             unsigned long long* srcEnd = src->data + 2 * srcCount;  // src: GUESS (medium)
             if (src->data != srcEnd) {
                 do {
-                    Opaque_1414c2f00_dstElem* dstElem = (Opaque_1414c2f00_dstElem*)&((Struct_1414c2f00_data_el*)dstArr->data)[i++];  // src: GUESS (medium)
+                    BSScript__Variable* dstElem = (BSScript__Variable*)&((Struct_1414c2f00_data_el*)dstArr->data)[i++];  // src: GUESS (medium)
                     BSScript_Variable_Assign(dstElem, srcElem);
                     srcElem += 2;
                 } while (srcElem != srcEnd);

@@ -3,17 +3,11 @@
 // node's member table (vcall +0x58) or create a new 0x68-byte node (vcall +0x50), returning the final
 // node with a reference held. Scaleform GFx.
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GASObject.h"
 #include <string.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140d1dc00_v6: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d1dc00_v6 {
-    unsigned char _pad_0[0x520];
-    void* heap;  // 520  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d1dc00_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,33 +16,6 @@ struct Struct_140d1dc00_vt {
     unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d1dc00_vt) == 0x58, "Struct_140d1dc00_vt layout");
-}
-
-namespace {
-// Struct_140d1dc00_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1dc00_ctx {
-    unsigned char _pad_0[0x4F8];
-    void* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1dc00_ctx) == 0x500, "Struct_140d1dc00_ctx layout");
-}
-
-namespace {
-// Struct_140d1dc00_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1dc00_k {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1dc00_k) == 0x14, "Struct_140d1dc00_k layout");
-}
-
-namespace {
-// Struct_140d1dc00_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1dc00_key {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1dc00_key) == 0x14, "Struct_140d1dc00_key layout");
 }
 
 namespace {
@@ -121,13 +88,13 @@ extern "C" GASObject* sub_140d1dc00(void** envHolder /* src: GUESS (medium) */, 
             memcpy(buf, cur, m);
             if (m >= 0x100)
                 __report_rangecheckfailure();
-            Struct_140d1dc00_ctx* ctx = (Struct_140d1dc00_ctx*)*holderRef;
+            GASGlobalContext* ctx = (GASGlobalContext*)*holderRef;
             buf[m] = 0;
             cur = nxt;
             char found[32];
             found[0] = 0;
-            Struct_140d1dc00_key* key = (Struct_140d1dc00_key*)GASStringManager_CreateStringNode_09c80(ctx->stringManager, buf);
-            ++key->refCount;
+            GASStringNode* key = (GASStringNode*)GASStringManager_CreateStringNode_09c80(ctx->StringManager, buf);
+            ++key->RefCount;
             char* child;
             char* tbl = (char*)&current->objectInterface;
             if ((*(FindFn*)(*(char**)tbl + 0x58))(tbl, holderRef, (void**)&key, found)) {
@@ -135,7 +102,7 @@ extern "C" GASObject* sub_140d1dc00(void** envHolder /* src: GUESS (medium) */, 
                 if (child)
                     AddRef(child);
             } else {
-                void* heap = ((Struct_140d1dc00_v6*)(*holderRef))->heap;  // *(envHolder[0] + 0x520)
+                void* heap = ((GASGlobalContext*)(*holderRef))->pHeap;  // *(envHolder[0] + 0x520)
                 void* mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
                 if (mem)
                     child = (char*)GASObject_ctor_11080(mem, holderRef, (long long)prototype);
@@ -158,9 +125,9 @@ extern "C" GASObject* sub_140d1dc00(void** envHolder /* src: GUESS (medium) */, 
                     GRefCountBaseGC_323_ReleaseInternal(current);
                 }
             }
-            Struct_140d1dc00_k* k = (Struct_140d1dc00_k*)key;
+            GASStringNode* k = key;
             current = (Struct_140d1dc00_v5*)child;
-            if (--k->refCount == 0)
+            if (--k->RefCount == 0)
                 GASStringNode_ReleaseNode(k);
             if (child)
                 Release(child);

@@ -117,7 +117,7 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* bvAgent /* src: GUESS (medium) */
     TlsTimerStream* t0 = (TlsTimerStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c348c0_c0* c0 = (Struct_140c348c0_c0*)t0->cur;
     if ((char*)c0 < t0->end) {
-        c0->timerName = ":TtBvTree3Mid";
+        c0->timerName = "TtBvTree3Mid";
         c0->timeStamp = __rdtsc();
         t0->cur = (char*)&c0->nextCommand;
     }
@@ -150,7 +150,7 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* bvAgent /* src: GUESS (medium) */
         TlsTimerStream* t1 = (TlsTimerStream*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c348c0_c1* c1 = (Struct_140c348c0_c1*)t1->cur;
         if ((char*)c1 < t1->end) {
-            c1->timerName = ":TtWriteShapeKeys";
+            c1->timerName = "TtWriteShapeKeys";
             c1->timeStamp = __rdtsc();
             t1->cur = (char*)&c1->nextCommand;
         }

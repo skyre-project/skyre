@@ -6,15 +6,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410f0fe0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410f0fe0_v3 {
-    unsigned char _pad_0[0x8];
-    unsigned short allocSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410f0fe0_v3) == 0xA, "Struct_1410f0fe0_v3 layout");
-}
-
-namespace {
 // Struct_1410f0fe0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f0fe0_a1 {
     unsigned char _pad_0[0x10];
@@ -34,8 +25,8 @@ extern "C" void* hkgpConvexHullImpl_clone(void* p);  // 1410fbbe0
 extern "C" hkgpConvexHull* sub_1410f0fe0(hkgpConvexHull* srcHull /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj58 = value->heap;
-    Struct_1410f0fe0_v3* cloneRec = (Struct_1410f0fe0_v3*)obj58->blockAlloc(0x28);
-    cloneRec->allocSize = 0x28;
+    hkgpConvexHull* cloneRec = (hkgpConvexHull*)obj58->blockAlloc(0x28);
+    cloneRec->memSizeAndFlags = 0x28;
     hkgpConvexHull* cloneHull = (hkgpConvexHull*)hkgpConvexHull_ctor(cloneRec);
     char* oldImpl = (char*)cloneHull->data;
     if (oldImpl) {

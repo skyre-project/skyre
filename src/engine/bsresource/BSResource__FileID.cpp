@@ -1,6 +1,7 @@
 // BSResource__FileID: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource__FileID.h
 #include "types/BSResource__FileID.h"
+#include "types/ArchivePathKey.h"
 #include <stdint.h>
 #include "skd_ints.h"
 namespace {
@@ -11,10 +12,6 @@ struct Struct_140ed3d50_hashOut_2 {
 };
 static_assert(sizeof(Struct_140ed3d50_hashOut_2) == 0x8, "Struct_140ed3d50_hashOut_2 layout");
 }
-namespace {
-}
-// Opaque_140ed3d50_crcTableRaw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ed3d50_crcTableRaw;
 extern "C" void sub_140ce2220(void* a);
 extern "C" void* BSResource_EntryDB_GetSingleton(void);
 
@@ -27,7 +24,7 @@ long long BSResource__FileID::FileID(char* path /* src: GUESS (medium) */) {
     int packed = 0;  // src: GUESS (medium) packed trailing-byte value
     hashOut->unk00 = 0;
     char* charMap = (char*)BSResource_EntryDB_GetSingleton();  // src: GUESS (low) byte-mapping table
-    Opaque_140ed3d50_crcTableRaw* crcTableRaw = 0;  // src: GUESS (medium) CRC table pointer out-param
+    ArchivePathKey* crcTableRaw = 0;  // src: GUESS (medium) CRC table pointer out-param
     char* segStart = path;  // src: GUESS (medium) start of current segment
     unsigned int crc = 0;  // src: GUESS (high) running CRC value
     sub_140ce2220(&crcTableRaw);

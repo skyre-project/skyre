@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESModelDB__TESQueuedHandles.h"
+#include "types/BSAudioManagerThread.h"
 #include "types/SynchronizedQueue.h"
 #include "types/IOTask.h"
 #include "types/SynchronizedPriorityQueue.h"
@@ -14,15 +15,6 @@
 #include "field_vcall_ref_extra_handle.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140fc7380_unk08: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140fc7380_unk08 {
-    unsigned char _pad_0[0x58];
-    unsigned char semaphore[0x8];  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc7380_unk08) == 0x60, "Struct_140fc7380_unk08 layout");
-}
 
 namespace {
 // Struct_140fc6ea0_lastRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -266,11 +258,11 @@ long long IOManager::AppendPointer(long long value /* src: GUESS (medium) */) {
 unsigned int IOManager::ReleaseAndWaitSemaphore() {
     SKD_FN(140fc7380);
     unsigned int waitResult;  // src: GUESS (high) (return value of WaitForSingleObject)
-    ReleaseSemaphore(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->semaphore, 1, nullptr);
-    waitResult = WaitForSingleObject(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->semaphore, 0);
+    ReleaseSemaphore(*(HANDLE*)&((BSAudioManagerThread*)this->unk08)->semaphore2, 1, nullptr);
+    waitResult = WaitForSingleObject(*(HANDLE*)&((BSAudioManagerThread*)this->unk08)->semaphore2, 0);
     if (waitResult == 0x102) {
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 0;
-        waitResult = WaitForSingleObject(*(HANDLE*)((Struct_140fc7380_unk08*)this->unk08)->semaphore, 0xFFFFFFFF);
+        waitResult = WaitForSingleObject(*(HANDLE*)&((BSAudioManagerThread*)this->unk08)->semaphore2, 0xFFFFFFFF);
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 1;
     }
     return waitResult;  // src: GUESS (low)

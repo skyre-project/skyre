@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Hash table (0x20-byte slots, -2 = empty): if a3==0 clear and free, else reallocate to pow2 size and rehash.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include <string.h>
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
@@ -32,14 +33,6 @@ struct Struct_140e82060_oldTable {
 };
 }
 
-namespace {
-// Struct_140e82060_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e82060_v15 {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e82060_v15) == 0x10, "Struct_140e82060_v15 layout");
-}
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" void GFxFontCompactor_ContourKeyHashType_add(long long* p, long long heapOwner, void* k, unsigned int n);  // 140e7ce90
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -66,7 +59,7 @@ extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long
         long long newTable;
         float logArg;
         int statId;
-        Struct_140e82060_v15* object;
+        GHashSetBase__TableType* object;
         unsigned long long offset;
         if (newSize >= 8) {
             logArg = (int)newSize - 1;
@@ -77,10 +70,10 @@ extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long
             newTable = 8;
         }
         statId = 0x105;
-        object = (Struct_140e82060_v15*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, newTable * 0x20 + 0x10, &statId);
+        object = (GHashSetBase__TableType*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, newTable * 0x20 + 0x10, &statId);
         offset = 0;
-        object->entryCount = 0;
-        object->sizeMask = newTable - 1;
+        object->EntryCount = 0;
+        object->SizeMask = newTable - 1;
         if (newTable) {
             unsigned long long off = 0;
             do {

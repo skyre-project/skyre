@@ -1,6 +1,7 @@
 // name: hkbPoseMatchingGenerator::updateInternal  // src: LE_MAP (?updateInternal@hkbPoseMatchingGenerator@@AAEXABVhkbContext@@M@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140b04d20: ragdoll pose-matching / animation track weight update
 #include "types/hkbPoseMatchingGenerator.h"
+#include "types/hkpEntity.h"
 #include "types/hkbContext.h"
 #include "types/hkaSkeleton.h"
 #include "types/hkaRagdollInstance.h"
@@ -17,15 +18,6 @@ struct Struct_140b04d20_track {
     int blendWeight;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b04d20_track) == 0x44, "Struct_140b04d20_track layout");
-}
-
-namespace {
-// Struct_140b04d20_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b04d20_rb {
-    unsigned char _pad_0[0x230];
-    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b04d20_rb) == 0x238, "Struct_140b04d20_rb layout");
 }
 
 namespace {
@@ -143,8 +135,8 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* generator /* src: GUESS 
                         if ((int)rbIdx >= 0) {
                             char** bodies = (char**)ragdoll->rigidBodies.data;
                             if (bodies[rbIdx] != nullptr) {
-                                Struct_140b04d20_rb* rb = (Struct_140b04d20_rb*)((int)rbIdx < 0 ? nullptr : bodies[rbIdx]);
-                                __m128 v = *(__m128*)&rb->linearVelocity;
+                                hkpEntity* rb = (hkpEntity*)((int)rbIdx < 0 ? nullptr : bodies[rbIdx]);
+                                __m128 v = *(__m128*)&rb->motion.linearVelocity;
                                 __m128 v2 = _mm_mul_ps(v, v);
                                 __m128 sum = _mm_add_ss(_mm_shuffle_ps(v2, v2, 0x55), v2);
                                 __m128 z = _mm_shuffle_ps(v2, v2, 0xAA);

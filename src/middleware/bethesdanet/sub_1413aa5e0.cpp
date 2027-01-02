@@ -2,16 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413aa5e0: returns (*sub_141305a60(this+0x158)) != 0, then releases the shared-pointer control block.
 #include <intrin.h>
-
-namespace {
-// Struct_1413aa5e0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413aa5e0_v2 {
-    unsigned char _pad_0[0x8];
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413aa5e0_v2) == 0x10, "Struct_1413aa5e0_v2 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1413aa5e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,7 +25,7 @@ extern "C" void* bnet_unknown_GetShared(void* self, void* out);  // 141305a60
 extern "C" unsigned int sub_1413aa5e0(Struct_1413aa5e0_a1* self /* src: GUESS (medium) */) {
     SP sp;
     void* shared = bnet_unknown_GetShared(&self->sessionRef, &sp);
-    volatile Struct_1413aa5e0_v2* controlBlock = (Struct_1413aa5e0_v2*)sp.cb;
+    volatile std__Ref_count_base* controlBlock = (std__Ref_count_base*)sp.cb;
     bool result = *(long long*)shared != 0;
     if (!controlBlock)
         return (bool)(result);

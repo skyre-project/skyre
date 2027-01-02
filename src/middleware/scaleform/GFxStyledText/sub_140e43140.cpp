@@ -3,6 +3,7 @@
 // +0x38 default format, +0x40 flags). Paragraph: {u16* text, u64 len, ?, format +0x18, ..., start +0x38}.
 // Keeps retail's null dereference when a paragraph has a length but no buffer.
 #include "types/GFxStyledText.h"
+#include "types/ScaleformStyledTextBuffer.h"
 #include "global_names.h"  // global names
 #include "types/StyledTextBuffer.h"
 #include "types/GFxTextParagraph.h"
@@ -39,33 +40,6 @@ struct Struct_140e43140_sp {
     void* paragraphFormat;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e43140_sp) == 0x20, "Struct_140e43140_sp layout");
-}
-
-namespace {
-// Struct_140e43140_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e43140_src {
-    unsigned char _pad_0[0x18];
-    void* paragraphFormat;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e43140_src) == 0x20, "Struct_140e43140_src layout");
-}
-
-namespace {
-// Struct_140e43140_src0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e43140_src0 {
-    unsigned char _pad_0[0x18];
-    void* paragraphFormat;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e43140_src0) == 0x20, "Struct_140e43140_src0 layout");
-}
-
-namespace {
-// Struct_140e43140_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e43140_tail {
-    unsigned char _pad_0[0x38];
-    void* startIndex;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e43140_tail) == 0x40, "Struct_140e43140_tail layout");
 }
 
 extern "C" char DAT_141b58020[];
@@ -147,25 +121,25 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
 
     if ((long long)source->Paragraphs_Size == 1) {
         GFxTextParagraph* dst = (GFxTextParagraph*)Para((char*)arr, cur);  // src: GUESS (medium)
-        Struct_140e43140_src* src = (Struct_140e43140_src*)*(char**)source->Paragraphs;  // src: GUESS (medium)
+        ScaleformStyledTextBuffer* src = (ScaleformStyledTextBuffer*)*(char**)source->Paragraphs;  // src: GUESS (medium)
         StyledText_InsertStyledRange((char*)dst, (long long)self->pTextAllocator, (long long*)src, 0, offset, TrimLen((char*)src));
         if (offset == 0)
-            GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src->paragraphFormat);
+            GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src->unk18);
         run += dst->Text_Size;
     } else {
         GFxTextParagraph* dst = (GFxTextParagraph*)Para((char*)arr, cur);  // src: GUESS (medium)
         void* iter2[2] = {iter[0], iter[1]};  // rsp+0x40
         if (cur < arr->itemCount)
             iter2[1] = (void*)(cur + 1);
-        Struct_140e43140_tail* tail = (Struct_140e43140_tail*)GFxStyledText_InsertNewParagraph_42840(self, iter2, dst->pFormat);  // src: GUESS (medium)
+        StyledTextBuffer* tail = (StyledTextBuffer*)GFxStyledText_InsertNewParagraph_42840(self, iter2, dst->pFormat);  // src: GUESS (medium)
         StyledText_InsertStyledRange((char*)tail, (long long)self->pTextAllocator, (long long*)dst, offset, 0,
                                      dst->Text_Size - offset);
         unsigned long long tailLen = dst->Text_Size - offset;  // src: GUESS (medium)
-        Struct_140e43140_src0* src0 = (Struct_140e43140_src0*)*(char**)source->Paragraphs;  // src: GUESS (medium)
+        ScaleformStyledTextBuffer* src0 = (ScaleformStyledTextBuffer*)*(char**)source->Paragraphs;  // src: GUESS (medium)
         StyledText_InsertStyledRange((char*)dst, (long long)self->pTextAllocator, (long long*)src0, 0, offset, TrimLen((char*)src0));
         unsigned long long remaining = count - TrimLen((char*)src0);  // src: GUESS (medium)
         if (offset == 0)
-            GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src0->paragraphFormat);
+            GFxTextParagraph_SetFormat_45450((char*)dst, self->pTextAllocator, src0->unk18);
         if (tailLen != 0) {
             unsigned long long len = dst->Text_Size;  // src: GUESS (low)
             unsigned long long cut = tailLen < len ? tailLen : len;  // src: GUESS (low)

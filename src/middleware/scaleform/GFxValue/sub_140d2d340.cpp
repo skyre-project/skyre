@@ -1,4 +1,4 @@
-// name: GASDisasm_DumpActionBuffer  // src: GUESS (confidence: low) (goes through the actions of a buffer and writes each through sub_140d2b7d0; the action loaders call it)
+// name: GASDoAction::Read  // src: LE_MAP (?Read@GASDoAction@@QAEXPAVGFxLoadProcess@@@Z, matched by reading the code, confidence: high: makes the action buffer and reads it; the loaders of the DoAction and DoInitAction tags call it on a new object)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d2d340: builds a disassembly-text buffer for the object at a2 and emits each line via sub_140d2b7d0.
 #include "types/GMemoryHeap.h"

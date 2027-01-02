@@ -13,43 +13,6 @@
 #include "types/CombatTargetLocationSearch.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14085d380_lockOwner: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14085d380_lockOwner {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x58];
-    unsigned char resultLock[0x8];  // 70  src: GUESS (low) (field of CombatTargetLocationSearch)
-};
-static_assert(sizeof(Struct_14085d380_lockOwner) == 0x78, "Struct_14085d380_lockOwner layout");
-}
-
-namespace {
-// Struct_14085a7c0_owner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14085a7c0_owner_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char resultLock[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085a7c0_owner_2) == 0x78, "Struct_14085a7c0_owner_2 layout");
-}
-
-namespace {
-// Struct_14085a7c0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14085a7c0_owner {
-    unsigned char _pad_0[0x10];
-    void* searchResult;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085a7c0_owner) == 0x18, "Struct_14085a7c0_owner layout");
-}
-
-namespace {
-// Struct_14085a7c0_spinLock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14085a7c0_spinLock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085a7c0_spinLock) == 0x8, "Struct_14085a7c0_spinLock layout");
-}
 extern "C" char DAT_141954728[];
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
@@ -93,21 +56,20 @@ extern "C" unsigned DAT_143254b48;
 extern "C" char str_1419558e0[];
 
 // sub_14085a7c0  name: CombatTargetLocationSearchResult::~CombatTargetLocationSearchResult  // src: FO4_PDB (order: between 14085a770 and 14085a990; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 148, here 196)
-// sub_14085a7c0: CombatTargetLocationSearchResult dtor body (vptr reset, lock release, two refcount releases, tail-call base dtor)
 void** CombatTargetLocationSearchResult::Destruct() {
     SKD_FN(14085a7c0);
     (*(void**)this) = CombatTargetLocationSearchResult_vftable;
-    Struct_14085a7c0_owner* owner = (Struct_14085a7c0_owner*)this->targetLocationSearch;  // src: GUESS (medium)
-    Struct_14085a7c0_spinLock* lockGuard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)((Struct_14085a7c0_owner_2*)owner)->resultLock);
-    owner->searchResult = 0;
-    Struct_14085a7c0_spinLock* spinLock = lockGuard;  // src: GUESS (medium)
+    CombatTargetLocationSearch* owner = (CombatTargetLocationSearch*)this->targetLocationSearch;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
+    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&owner->resultLock);
+    owner->targetLocationSearchResult = 0;
+    clib::BSSpinLock* spinLock = lockGuard;  // src: GUESS (medium)
     if (spinLock) {
         _mm_lfence();
         // spin lock: +0 owner thread id, +4 recursion count
-        if (*(volatile unsigned long*)&spinLock->ownerThread == GetCurrentThreadId()) {
+        if (*(volatile unsigned long*)&spinLock->owningThread == GetCurrentThreadId()) {
             if (*(volatile unsigned long*)&spinLock->lockCount == 1) {
-                spinLock->ownerThread = 0;
+                spinLock->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&spinLock->lockCount, 0, 1);
             } else {
@@ -164,10 +126,10 @@ void CombatTargetLocationSearchResult::LoadGame(BGSLoadGameBuffer* stream /* src
 CombatTargetLocationSearchResult* CombatTargetLocationSearchResult::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14085d380);
     *((void**)this) = CombatTargetLocationSearchResult_vftable;
-    Struct_14085d380_lockOwner* lockOwner = (Struct_14085d380_lockOwner*)this->targetLocationSearch;  // src: GUESS (low)
+    CombatTargetLocationSearch* lockOwner = (CombatTargetLocationSearch*)this->targetLocationSearch;  // src: GUESS (low)
     void* guardLock = 0;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&guardLock, (volatile unsigned long*)lockOwner->resultLock);
-    lockOwner->unk10 = nullptr;
+    BSAutoLock_BSSpinLock_ctor(&guardLock, (volatile unsigned long*)&lockOwner->resultLock);
+    lockOwner->targetLocationSearchResult = nullptr;
     {
         LockRel guard = {guardLock};  // src: GUESS (medium)
     }

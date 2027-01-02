@@ -1,6 +1,9 @@
 // CombatBehaviorBackoff: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorBackoff.h
 #include "types/CombatBehaviorBackoff.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatPath.h"
 #include "types/Struct_140898650.h"
 #include "types/Actor.h"
 #include "types/CombatPathT.h"
@@ -17,27 +20,12 @@
 #include "types/CombatProjectileAimController.h"
 
 namespace {
-// Struct_1408854b0_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408854b0_unk158_b {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1408854b0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408854b0_unk158 {
     unsigned char _pad_0[0x20];
     char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408854b0_unk158) == 0x28, "Struct_1408854b0_unk158 layout");
-}
-namespace {
-// Struct_1408854b0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408854b0_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408854b0_currentThread) == 0x160, "Struct_1408854b0_currentThread layout");
 }
 namespace {
 // Struct_1408854b0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -99,28 +87,12 @@ struct RefGuard {
 
 }
 namespace {
-// Struct_140885810_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140885810_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140885810_unk158) == 0x28, "Struct_140885810_unk158 layout");
-}
-namespace {
 // Struct_140885810_actor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140885810_actor2 {
     unsigned char _pad_0[0x54];
     float locationX;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885810_actor2) == 0x58, "Struct_140885810_actor2 layout");
-}
-namespace {
-// Struct_140885810_threadCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140885810_threadCtx {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140885810_threadCtx) == 0x160, "Struct_140885810_threadCtx layout");
 }
 namespace {
 // Struct_140885810_innerCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -145,14 +117,6 @@ struct Struct_140885810_innerCtx2 {
     void* cachedTarget;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885810_innerCtx2) == 0xE0, "Struct_140885810_innerCtx2 layout");
-}
-namespace {
-// Struct_140885810_self_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140885810_self::unk00; class not known)
-struct Struct_140885810_self_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_140885810_self_unk00) == 0x18, "Struct_140885810_self_unk00 layout");
 }
 extern "C" bool CombatUtilities_IsActorMovingToward(float* self, float* a2);  // 14086a950
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
@@ -188,14 +152,10 @@ struct CachedHandlePair {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -298,7 +258,7 @@ void CombatBehaviorBackoff::Enter() {
             targetPos.z = delta.z * scale + startZ;
 
             float radius = CombatPath_CalculateSpeed_d9bb0((char*)actor1, 1, 1);  // src: GUESS (low)
-            CombatController* navState = (CombatController*)(((Struct_1408854b0_unk158_b*)(((Struct_1408854b0_currentThread*)tls_currentThread)->controller))->combatController);  // src: GUESS (medium)
+            CombatController* navState = (CombatController*)(((CombatBehaviorThread*)tls_currentThread)->controller->combatController);  // src: GUESS (medium)
             if (CombatController_CheckStraightPath(navState, &targetPos.x, radius, kFloat_64)) {
                 CombatPathT* path = (CombatPathT*)CombatPathUtilities_CreateStraightPath(actor1, (int*)&targetPos.x, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)
                 BSTSmartPointer_CombatPath_Set((volatile long**)pathOut, (volatile long*)path);
@@ -323,7 +283,7 @@ void CombatBehaviorBackoff::Enter() {
 void CombatBehaviorBackoff::Update() {
     SKD_FN(140885810);
     CombatPath_Update((char*)this->path);
-    int procState = ((Struct_140885810_self_unk00*)this->path)->unk14;  // src: GUESS (medium)
+    int procState = ((CombatPath*)this->path)->state;  // src: GUESS (medium)
     if (procState == 5) {
         char* threadCtx = (char*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(threadCtx, (char*)1);
@@ -336,8 +296,8 @@ void CombatBehaviorBackoff::Update() {
         return;
     }
     if ((AITimer_fTimer - this->checkPathTimer.startTime) > this->checkPathTimer.targetTime) {
-        Struct_140885810_threadCtx* threadCtx = (Struct_140885810_threadCtx*)tls_currentThread;  // src: GUESS (medium)
-        Struct_140885810_innerCtx* innerCtx = (Struct_140885810_innerCtx*)((Struct_140885810_unk158*)threadCtx->behaviorController)->combatController;  // src: GUESS (medium)
+        CombatBehaviorThread* threadCtx = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
+        Struct_140885810_innerCtx* innerCtx = (Struct_140885810_innerCtx*)threadCtx->controller->combatController;  // src: GUESS (medium)
 
         TESObjectREFR* actor1;  // src: GUESS (medium) [retyped actor1 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         unsigned actorId;  // src: GUESS (medium)
@@ -358,12 +318,12 @@ void CombatBehaviorBackoff::Update() {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorPair.handle, &ref1.ref.p);
             actor1 = (TESObjectREFR*)ref1.ref.p;
             ref1.ptr = (char*)actor1;
-            threadCtx = (Struct_140885810_threadCtx*)tls_currentThread;
+            threadCtx = (CombatBehaviorThread*)tls_currentThread;
         } else {
             ref1.ptr = (char*)actor1;
         }
 
-        Struct_140885810_innerCtx2* innerCtx2 = (Struct_140885810_innerCtx2*)((Struct_140885810_unk158*)threadCtx->behaviorController)->combatController;  // src: GUESS (medium)
+        Struct_140885810_innerCtx2* innerCtx2 = (Struct_140885810_innerCtx2*)threadCtx->controller->combatController;  // src: GUESS (medium)
         Struct_140885810_actor2* actor2;  // src: GUESS (medium)
         unsigned otherId;  // src: GUESS (medium)
         if (innerCtx2->cacheCount != 0) {

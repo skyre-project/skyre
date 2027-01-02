@@ -1,9 +1,9 @@
 // name: GFxShapeBase::TessellateImpl<GFxPathData>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.387, 8 matched callees agree; declared void GFxShapeBase::TessellateImpl<GFxPathData>(GFxMeshSet *,float,GFxDisplayContext &,GFxScale9GridInfo *,float)const)
 // Makes the triangles of a shape whose paths are packed (GFxPathData). A picture that is cut into nine parts by a 9-slice grid, as drawing
 // programs export it, becomes one rectangle again where that is possible.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include <math.h>
 #include "gfx_compound_shape.h"
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct FillStyle {  // GFxFillStyle

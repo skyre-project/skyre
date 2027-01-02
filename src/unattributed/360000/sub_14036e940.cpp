@@ -17,14 +17,12 @@ extern "C" float DAT_1420d6ee8;
 
 extern "C" char sub_14036e940(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* extra3 /* src: GUESS (low) */, TESObjectREFR* extra4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     float intensity = 0.0f;  // src: GUESS (high)
-    float parsedValue = 0.0f;  // src: GUESS (high)
     char ok;  // src: GUESS (high)
     // Parsed value is only used when a parameter string is present.
     if (self) {
-        ok = Script_ParseParameters(self, (char*)data, offset, extra3, extra4, script, ctx, &parsedValue);  // src: GUESS (low)
+        ok = Script_ParseParameters(self, (char*)data, offset, extra3, extra4, script, ctx, &intensity);  // src: GUESS (low)
         if (!ok)
             return ok;  // src: GUESS (low)
-        intensity = parsedValue;
     }
     fLensFlareGlobalIntensity_ImageSpace = intensity;
     ConsoleLog_PrintLine(g_pConsoleLog, str_LensFlareGlobalIntensitySetToF, (double)intensity);

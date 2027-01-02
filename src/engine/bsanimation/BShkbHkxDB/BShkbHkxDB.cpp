@@ -116,7 +116,7 @@ unsigned int BShkbHkxDB::Demand(char* Source, BSResourceEntry** outPath /* src: 
         loadResult = ((long long (*)(void* loader /* src: GUESS (low) */, void* path /* src: GUESS (low) */, void* outPath /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */, int mode /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */))BSResource_EntryDB_BShkbHkxDB_DBTraits_Request)(BSResource_EntryDB_BShkbHkxDB_pInstance, resolvedPath, outPath, flag, 1, ctx);  // src: GUESS (low)
         // fall back to the secondary loader when the first returns 6
         if (loadResult == 6)
-            loadResult = (unsigned char)sub_140bc94a0(BSResource_EntryDB_BShkbHkxDB_pInstance, outPath, false);  // src: GUESS (low)
+            loadResult = sub_140bc94a0(BSResource_EntryDB_BShkbHkxDB_pInstance, outPath, false);  // src: GUESS (low)
     } else {
         Struct_140546d20* self = (Struct_140546d20*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) (global loader object)
         BSResource__ID* resolvedId = (BSResource__ID*)BSResource_ID_ctor(idBuf, resolvedPath);  // src: GUESS (medium) (id produced from resolved path)

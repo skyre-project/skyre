@@ -1,29 +1,16 @@
 // name: FixedString::Assign_OrWarn_1413d4bc0  // src: GUESS (confidence: medium) (stores the text, or logs a warning when it is null)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // FixedString append: non-null path forwards to sub_141379590; null path emits FixedString warnings.
+#include "bnet_fixed_string.h"
 #include "global_names.h"  // global names
-extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
-extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
-extern "C" unsigned long long bnet_StringLength(void* a);  // 14128eb90
-extern "C" void FixedString_Append_79590(void* a, void* b, unsigned long long c);  // 141379590
-extern "C" int DAT_1420d5024;
-extern "C" char DAT_141acd328[];
-extern "C" char DAT_141acd380[];
 
-extern "C" void sub_1413d4bc0(void* object /* src: GUESS (low) */, void* text /* src: GUESS (high) */) {
-    if (text) {
-        unsigned long long stringLength = bnet_StringLength(text);
-        FixedString_Append_79590(object, text, stringLength);
+extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
+extern "C" void FixedString_Append_79590(void* self, const char* text, size_t length);  // 141379590: Append
+
+extern "C" void sub_1413d4bc0(void* self, const char* text) {
+    if (!text) {
+        bnet::WarnFixedString("Appending FixedString with nullptr");
         return;
     }
-    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3))
-        return;
-    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 3)
-        bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
-    if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
-        bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
+    FixedString_Append_79590(self, text, bnet_StringLength(text));
 }

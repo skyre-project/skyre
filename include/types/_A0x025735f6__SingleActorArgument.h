@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESForm;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__SingleActorArgument;
 
 struct _A0x025735f6__SingleActorArgument_vtbl {
@@ -28,8 +30,8 @@ struct _A0x025735f6__SingleActorArgument : public BSScript__IFunctionArguments {
 
     // flat union member was: const _A0x025735f6__SingleActorArgument_vtbl* vtbl; // classhdr: vtable access
 
-    void* actor;                              // 08  // src: GUESS (confidence: high) (form packed as the single actor argument, checked for the actor reference type)
-    void* virtualMachine;                     // 10  // src: GUESS (confidence: high) (constructed from the VM and used to get the actor property value)
+    TESForm* actor;                           // 08  // src: GUESS (confidence: high) (form packed as the single actor argument, checked for the actor reference type)
+    BSScript__IVirtualMachine* virtualMachine;// 10  // src: GUESS (confidence: high) (constructed from the VM and used to get the actor property value)
 };
 
 static_assert(sizeof(_A0x025735f6__SingleActorArgument) == 0x18, "_A0x025735f6__SingleActorArgument layout");

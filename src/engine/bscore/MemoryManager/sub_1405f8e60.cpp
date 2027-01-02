@@ -1,20 +1,12 @@
 // name: QueueStringListRequest  // src: GUESS (confidence: low) (allocates a 0x60 ref-counted response, fills name and type fields, then hands a ref to sub_1405f7ea0)
 // sub_1405f8e60: build a ref-counted StringListRequestResponse, pass a ref to sub_1405f7ea0, release refs.
 #include "types/Struct_1405ac9f0.h"
+#include "types/BNETRequester.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1405f81a0.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1405f8e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f8e60_self {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f8e60_self) == 0x50, "Struct_1405f8e60_self layout");
-}
 
 namespace {
 // Struct_1405f8e60_response: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -64,7 +56,7 @@ struct RefRelease {
 };
 }
 
-extern "C" void sub_1405f8e60(Struct_1405f8e60_self* self /* src: GUESS (medium) */, int requestType /* src: GUESS (low) */, Struct_1405f81a0* srcRequest /* src: GUESS (medium) */, Struct_1405ac9f0* srcRef /* src: GUESS (low) */) {
+extern "C" void sub_1405f8e60(BNETRequester* self /* src: GUESS (medium) */, int requestType /* src: GUESS (low) */, Struct_1405f81a0* srcRequest /* src: GUESS (medium) */, Struct_1405ac9f0* srcRef /* src: GUESS (low) */) {
     RefRelease guard;  // src: GUESS (medium) -- drops the refs taken below on scope exit
     guard.p = 0;
     const char* defaultName = str_Empty_19;  // src: GUESS (medium) -- fallback string

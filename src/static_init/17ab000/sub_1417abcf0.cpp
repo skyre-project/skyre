@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1417abcf0: recursive-lock guarded loop releasing refcounted objects from DAT_143258bd0 list, then tail-calls sub_140992cc0.
 #include "types/_nested.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
 #include "types/UIMessageQueueNode.h"
 #include "types/NiRefObject.h"
@@ -9,15 +11,6 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1417abcf0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1417abcf0_c {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1417abcf0_c) == 0x28, "Struct_1417abcf0_c layout");
-}
 
 extern "C" char DAT_143258bc8[];
 extern "C" void* DAT_143258bd0;
@@ -66,9 +59,9 @@ extern "C" long long sub_1417abcf0() {
                 break;
             UIMessageQueueNode* message = (UIMessageQueueNode*)ConsoleCommandQueue_Pop((void*)g_FlushDeferredReleaseQueue_data);
             if (message) {
-                Struct_1417abcf0_c* c = (Struct_1417abcf0_c*)*(void**)&message->next;
+                TESObjectREFR* c = (TESObjectREFR*)*(void**)&message->next;
                 if (c) {
-                    NiRefObject* unk20 = (NiRefObject*)&c->handleRefObject;  // src: GUESS (confidence: low) (read off the code: v5 -> NiRefObject)
+                    NiRefObject* unk20 = (NiRefObject*)&static_cast<BSHandleRefObject&>(*c);  // src: GUESS (confidence: low) (read off the code: v5 -> NiRefObject)
                     long old = _InterlockedExchangeAdd((volatile long*)&unk20->_refCount, -1);
                     if (((old - 1) & 0x3FF) == 0)
                         ((NiRefObject*)unk20)->DeleteThis();

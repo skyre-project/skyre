@@ -100,7 +100,7 @@ BSImagespaceShaderISWaterBlend* BSImagespaceShaderISWaterBlend::Construct() {
 }
 
 // sub_1415092d0  name: BSImagespaceShaderISWaterBlend::~BSImagespaceShaderISWaterBlend  // src: GUESS (confidence: high) (calls the base destructor, then sized-frees 0x1a8 bytes when flags bit 0 is set; scalar deleting-dto)
-// sub_1415092d0: run sub_1415647f0 on this; if (flags & 1) sized-free it (0x1a8); return this.
+// sub_1415092d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISWaterBlend* BSImagespaceShaderISWaterBlend::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1415092d0);
     this->Destruct_1415647f0();

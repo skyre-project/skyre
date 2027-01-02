@@ -1,6 +1,7 @@
 // name: SetActorRefraction_Execute  // src: EXE (script command table entry 1420854d0 "SetActorRefraction": its execute function)
 // Reconstructed sub_14035f470: clamp a refraction value via sub_140344ca0, apply it to the actor's virtual setters, and log when TLS debug flag is set.
 #include "types/Actor.h"
+#include "types/ActorValueOwner.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -29,18 +30,6 @@ struct Struct_14035f470_unk00 {
     unsigned char unk708[0x8];          // 708  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14035f470_unk00) == 0x710, "Struct_14035f470_unk00 layout");
-}
-
-namespace {
-// Struct_14035f470_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14035f470_actor {
-    Struct_14035f470_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0xB0];
-    Struct_14035f470_unkB8* actorValueOwner;  // B8  src: GUESS (medium)
-    unsigned char _pad_C0[0x38];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14035f470_actor) == 0x100, "Struct_14035f470_actor layout");
 }
 
 extern "C" float GetSetting_fInvisibilityMaxRefraction();  // 1401535c0
@@ -73,27 +62,27 @@ extern "C" char sub_14035f470(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             ref = (TESObjectREFR*)g_pPlayer;
         // Clamp to zero from below.
         refraction = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(capped), _mm_setzero_ps()));
-        Struct_14035f470_actor* actor = (Struct_14035f470_actor*)RTDynamicCast_a97da(ref, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium)
+        Actor* actor = (Actor*)RTDynamicCast_a97da(ref, 0, desc_1420de278, desc_1420df628, 0);  // src: GUESS (medium)
         if (actor && actor->currentProcess) {
             AIProcess_SetMiddleHigh_ScriptRefractPower(actor->currentProcess, refraction);
             // Slot 1 of the sub-object at +0xb8 queried with id 0x36; result drives the weight.
-            float rawValue = (*(float (**)(void*, int))(actor->actorValueOwner)->unk08)(&actor->actorValueOwner, 0x36);  // src: GUESS (low)
+            float rawValue = (*(float (**)(void*, int))((*(Struct_14035f470_unkB8 **)&static_cast<ActorValueOwner&>(*actor)))->unk08)((Struct_14035f470_unkB8 **)&static_cast<ActorValueOwner&>(*actor), 0x36);  // src: GUESS (low)
             // Clamp the weight into [0, DAT_141b5be28].
             float weight = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(rawValue), _mm_setzero_ps()), _mm_set_ss(kFloat_1_copy10)));  // src: GUESS (medium)
             if (weight > 0.0f && (char*)actor == g_pPlayer) {
                 // Special case for the default ref: call vslot +0x708, then interpolate via the two helpers.
-                (*(void (**)(void*))(actor->vtbl)->unk708)(actor);
+                (*(void (**)(void*))((*(Struct_14035f470_unk00 **)actor))->unk708)(actor);
                 float pa = GetSetting_fInvisibilityMaxRefraction();  // src: GUESS (low)
                 float pb = GetSetting_fInvisibilityMinRefraction();  // src: GUESS (low)
                 float blendFactor = weight * kFloat_0p01_copy3;  // src: GUESS (low)
                 float blendedRefraction = (kFloat_1_copy10 - blendFactor) * (pa - pb) + pb;  // src: GUESS (low)
-                ((Actor*)actor)->SetRefraction(true, blendedRefraction);
+                actor->SetRefraction(true, blendedRefraction);
             } else {
                 // Setter at vslot +0x618; a non-positive value disables and calls +0x700.
-                void (*setter)(void*, bool, float) = *(void (**)(void*, bool, float))(actor->vtbl)->unk618;  // src: GUESS (medium)
+                void (*setter)(void*, bool, float) = *(void (**)(void*, bool, float))((*(Struct_14035f470_unk00 **)actor))->unk618;  // src: GUESS (medium)
                 if (refraction <= 0.0f) {
                     setter(actor, false, 0.0f);
-                    ((Actor*)actor)->UpdateAlpha();
+                    actor->UpdateAlpha();
                 } else {
                     setter(actor, true, refraction);
                 }

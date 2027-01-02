@@ -1,6 +1,7 @@
 // FurnitureCameraState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FurnitureCameraState.h
 #include "types/BSHandleRefObject.h"
+#include "types/NiAVObject.h"
 #include "types/Actor.h"
 #include "types/FurnitureCameraState.h"
 #include <intrin.h>
@@ -21,27 +22,6 @@ struct Struct_1408f6630_cameraObj {
     unsigned char allowAutoVanity;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f6630_cameraObj) == 0x161, "Struct_1408f6630_cameraObj layout");
-}
-
-namespace {
-// Struct_1408f6630_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408f6630_cached {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0xA0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int stateFlags;                 // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f6630_cached) == 0xCC, "Struct_1408f6630_cached layout");
-}
-
-namespace {
-// Struct_1408f6810_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408f6810_refPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f6810_refPtr) == 0x2C, "Struct_1408f6810_refPtr layout");
 }
 
 namespace {
@@ -105,26 +85,6 @@ static_assert(sizeof(Struct_1408f6a70_unk00) == 0x10, "Struct_1408f6a70_unk00 la
 }
 struct Actor;
 struct NiPoint3;
-namespace {
-// Struct_1408f6a70_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408f6a70_h {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408f6a70_h) == 0x10, "Struct_1408f6a70_h layout");
-}
-namespace {
-// Struct_1408f6a70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408f6a70_node {
-    unsigned char _pad_0[0xA0];
-    unsigned int worldX;                 // A0  src: GUESS (low)
-    unsigned int worldY;                 // A4  src: GUESS (low)
-    unsigned int worldZ;                 // A8  src: GUESS (low)
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_1408f6a70_node) == 0xB0, "Struct_1408f6a70_node layout");
-}
 extern "C" float Actor_GetEyeLevel(Actor* self);
 extern "C" bool PlayerCamera_ApplyCameraCaster(void* camera /* src: GUESS (medium) */, NiPoint3* out, bool apply);
 extern "C" __m128 sincosf_a8050(float x);
@@ -148,9 +108,9 @@ extern "C" float DAT_14331c460;
 // Retrieves a cached object via sub_1408fb240, caches its vfunc 0x520 result in this+0x20, then releases the ref.
 long long FurnitureCameraState::Begin_1408f6630() {
     SKD_FN(1408f6630);
-    Struct_1408f6630_cached* cached = 0;  // src: GUESS (medium) out-param of sub_1408fb240 (ref-counted object)
-    if (((FnFB)PlayerCamera_GetCameraTarget)((char*)this->camera, (char**)&cached) && (cached->stateFlags & 0x3c000) == 0) {
-        this->origSittingHeading = ((Actor*)cached)->GetHeading(0);
+    Actor* cached = 0;  // src: GUESS (medium) out-param of sub_1408fb240 (ref-counted object)
+    if (((FnFB)PlayerCamera_GetCameraTarget)((char*)this->camera, (char**)&cached) && (cached->actorState1.lifeState & 0x3c000) == 0) {
+        this->origSittingHeading = cached->GetHeading(0);
     }
     Struct_1408f6630_cameraObj* cameraObj = (Struct_1408f6630_cameraObj*)this->camera;  // src: GUESS (medium) camera pointer from this+0x10
     this->prevAllowAutoVanity = cameraObj->allowAutoVanity;
@@ -159,8 +119,8 @@ long long FurnitureCameraState::Begin_1408f6630() {
         ((FnA)Actor_SetLooking)(cached, kFloat_0p2617994);
     }
     if (!cached) return 0;
-    BSHandleRefObject* refSlot = (BSHandleRefObject*)&cached->handleRefObject;  // src: GUESS (low) embedded ref-count holder
-    unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&cached->refCount, -1) - 1;  // src: GUESS (medium) decremented ref count
+    BSHandleRefObject* refSlot = &static_cast<BSHandleRefObject&>(*cached);  // src: GUESS (low) embedded ref-count holder
+    unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&cached->_refCount, -1) - 1;  // src: GUESS (medium) decremented ref count
     if ((newRefCount & 0x3ff) == 0) {
         return ((long long (*)(char*))(*(const BSHandleRefObject_vtbl**)refSlot)->DeleteThis)((char*)refSlot);
     }
@@ -209,7 +169,7 @@ void FurnitureCameraState::Update() {
 long long FurnitureCameraState::End_1408f6810() {
     SKD_FN(1408f6810);
     PlayerCamera_SetAllowAutoVanityMode((char*)this->camera, (char*)(unsigned long long)(unsigned char)this->prevAllowAutoVanity);
-    Struct_1408f6810_refPtr* refPtr = 0;  // src: GUESS (medium) ref-counted object fetched by sub_1408fb240
+    Actor* refPtr = 0;  // src: GUESS (medium) ref-counted object fetched by sub_1408fb240
     if (((char (*)(char* a, long long* out))PlayerCamera_GetCameraTarget)((char*)this->camera, (long long*)&refPtr)) {
         unsigned long long arg3;  // src: GUESS (low) uninitialised argument passed through
         unsigned long long arg4;  // src: GUESS (low) uninitialised argument passed through
@@ -217,8 +177,8 @@ long long FurnitureCameraState::End_1408f6810() {
     }
     long long result = (long long)refPtr;
     if (refPtr) {
-        BSHandleRefObject* refObj = (BSHandleRefObject*)&refPtr->handleRefObject;  // src: GUESS (medium) embedded subobject of the ref-counted object
-        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refPtr->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
+        BSHandleRefObject* refObj = &static_cast<BSHandleRefObject&>(*refPtr);  // src: GUESS (medium) embedded subobject of the ref-counted object
+        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refPtr->_refCount, -1) - 1;  // src: GUESS (medium) refcount after release
         result = newRefCount;
         if ((newRefCount & 0x3ff) == 0)
             return ((long long (*)(char*))(*(const BSHandleRefObject_vtbl**)refObj)->DeleteThis)((char*)refObj);
@@ -274,10 +234,10 @@ void FurnitureCameraState::GetTranslation_1408f6a70(float* out /* src: GUESS (me
     SKD_FN(1408f6a70);
     Actor* actor = nullptr;  // src: GUESS (medium) (followed actor, filled by sub_1408fb240)
     if (((bool (*)(void* self, void* out))PlayerCamera_GetCameraTarget)(this->camera, &actor)) {
-        Struct_1408f6a70_node* node = (Struct_1408f6a70_node*)(char*)actor->Get3D1(false);  // src: GUESS (low) (actor world node)
-        ((unsigned*)out)[0] = node->worldX;
-        *(unsigned*)&((NiPoint3*)out)->y = node->worldY;
-        *(unsigned*)&((NiPoint3*)out)->z = node->worldZ;
+        NiAVObject* node = actor->Get3D1(false);  // src: GUESS (low) (actor world node)
+        ((unsigned*)out)[0] = (*(unsigned int*)&node->world.translate.x);
+        *(unsigned*)&((NiPoint3*)out)->y = (*(unsigned int*)&node->world.translate.y);
+        *(unsigned*)&((NiPoint3*)out)->z = (*(unsigned int*)&node->world.translate.z);
         out[2] = Actor_GetEyeLevel(actor) + out[2];
         float ang = actor->GetHeading(false);  // src: GUESS (low) (actor heading)
         __m128 sc = sincosf_a8050(ang);  // src: GUESS (low) (sin/cos pair)
@@ -299,9 +259,9 @@ void FurnitureCameraState::GetTranslation_1408f6a70(float* out /* src: GUESS (me
         PlayerCamera_ApplyCameraCaster(this->camera, (NiPoint3*)out, true);
     }
     if (actor) {
-        Struct_1408f6a70_h* h = (Struct_1408f6a70_h*)&static_cast<BSHandleRefObject&>(*actor);  // src: GUESS (low) (refcount holder inside actor)
-        long old = _InterlockedExchangeAdd((volatile long*)&h->refCount, -1);  // src: GUESS (medium) (previous refcount)
-        if (((old - 1) & 0x3ff) == 0) ((NiRefObject*)h)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
+        NiRefObject* h = (NiRefObject*)&static_cast<BSHandleRefObject&>(*actor);  // src: GUESS (low) (refcount holder inside actor)
+        long old = _InterlockedExchangeAdd((volatile long*)&h->_refCount, -1);  // src: GUESS (medium) (previous refcount)
+        if (((old - 1) & 0x3ff) == 0) h->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
     }
 }
 

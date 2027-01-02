@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSTypedItem.h"
 
+struct PathingRequest;
 struct IAIWorldLocation;
 struct BGSProcedureEscortExecState;
 
@@ -44,7 +45,7 @@ struct BGSProcedureEscortExecState : public BGSTypedItem {
 
     IAIWorldLocation* destination;            // 08  (run time: IAIWorldLocation)  // src: FO4_PDB +0x8 (old: unk08)
     clib::BSTArray<void> escortedActorsA;     // 10  BSTArray<void>  // src: FO4_PDB +0x10 (old: unk10)
-    void* pathRequest;                        // 28  // src: FO4_PDB +0x28 (old: unk28)
+    PathingRequest* pathRequest;              // 28  // src: FO4_PDB +0x28 (old: unk28)  // type src: FO4_PDB
     uint32_t startStopDelay;                  // 30  std::uint32_t  // src: FO4_PDB (confidence: high) BGSProcedureEscortExecState::fStartStopDelay (restarted from the escort start stop delay setting and saved after the path request)
     uint16_t unk34;                           // 34  std::uint16_t
     uint8_t waitingForEscortedActors;         // 36  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedureEscortExecState::bWaitingForEscortedActors (holds the result of the should wait for escort target test)

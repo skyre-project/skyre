@@ -4,6 +4,7 @@
 // refined by one Newton step).
 // Virtual (slot 17 of hkp3AxisSweep, vtable 141a0ff38; hkpBroadPhase::getExtents); reached when game or Havok code asks
 // a world for its broadphase extents (world setup, objects leaving the broadphase).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <xmmintrin.h>
 #include "types/hkp3AxisSweep.h"
 #include "global_names.h"  // global names

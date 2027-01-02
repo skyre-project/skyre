@@ -11,6 +11,7 @@
 #include "types/Actor.h"
 #include "types/Struct_1401fa3f0.h"
 #include <stddef.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_1401fa0b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -114,12 +115,6 @@ struct MapTable {
 
 #pragma pack(pop)
 
-struct Bucket {
-    uint32_t key;
-    uint32_t pad;
-    SubTable* val;
-    Bucket* next;
-};
 
 }
 
@@ -246,23 +241,22 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
 // sub_1401fa3f0: lazily allocates direct or keyed sub-table and inserts entry via sub_1401f96b0
 void BGSConstructFormsInFileMap::AddCellForm(TESObjectCELL* cell /* src: GUESS (high) */, Actor* entryData /* src: GUESS (low) */, int entryArg4 /* src: GUESS (low) */, int entryArg5 /* src: GUESS (low) */) {
     SKD_FN(1401fa3f0);
-    Struct_1401fa3f0* self = (Struct_1401fa3f0*)this;
     // cell flag bit 0 selects the direct sub-table path
     if ((*(uint8_t*)&cell->cellFlags & 1) != 0) {
-        SubTable* sub = (SubTable*)self->unk30;  // src: GUESS (medium) (direct sub-table cached at unk30)
+        SubTable* sub = (SubTable*)this->interiorCells;  // src: GUESS (medium) (direct sub-table cached at unk30)
         if (!sub) {
             sub = new SubTable(0);
-            self->unk30 = sub;
+            this->interiorCells = (BGSConstructCellBlocksMap*)sub;
         }
         BGSConstructCellBlocksMap_AddCellForm(sub, cell, entryData, entryArg4, entryArg5);
-        ++self->cellCount;
+        ++this->count;
         return;
     }
 
-    MapTable* map = (MapTable*)self->exteriorCellMap;  // src: GUESS (medium) (keyed sub-table cached at unk38)
+    MapTable* map = (MapTable*)this->worldSpaces;  // src: GUESS (medium) (keyed sub-table cached at unk38)
     if (!map) {
         map = new MapTable();
-        self->exteriorCellMap = map;
+        this->worldSpaces = map;
     }
 
     TESWorldSpace* obj = nullptr;  // src: GUESS (low) (object whose +0x14 field is the lookup key)
@@ -270,26 +264,14 @@ void BGSConstructFormsInFileMap::AddCellForm(TESObjectCELL* cell /* src: GUESS (
         obj = cell->worldSpace;
 
     unsigned int key = obj->formID;  // src: GUESS (medium) (form ID used as map key)
-    unsigned int hash;  // src: GUESS (medium) (hash of key from CRC32)
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-
+    const uint32_t mapKey = key;
     SubTable* target = nullptr;  // src: GUESS (medium) (sub-table found or created for this key)
-    Bucket* table = (Bucket*)map->entries;  // src: GUESS (medium) (bucket array of the keyed map)
-    if (table) {
-        uint32_t mask = (uint32_t)map->f0C - 1;  // src: GUESS (medium) (bucket count minus one)
-        Bucket* b = &table[hash & mask];  // src: GUESS (medium) (bucket chain head for hash)
-        if (b->next) {
-            while (b->key != key) {
-                b = b->next;
-                if (b == (Bucket*)map->sentinel)
-                    goto not_found;
-            }
-            target = b->val;
-            goto done;
-        }
+    SubTable* value;
+    if (hash_map::TableOf<uint32_t, SubTable*>(*map).Find(mapKey, value)) {
+        target = value;
+        goto done;
     }
 
-not_found:
     target = new SubTable(1);
     {
         unsigned long long valSlot = (unsigned long long)target;  // src: GUESS (low) (value slot passed to insert)
@@ -298,5 +280,5 @@ not_found:
 
 done:
     BGSConstructCellBlocksMap_AddCellForm(target, cell, entryData, entryArg4, entryArg5);
-    ++self->cellCount;
+    ++this->count;
 }

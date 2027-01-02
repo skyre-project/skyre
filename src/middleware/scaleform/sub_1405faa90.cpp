@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405faa90: builds a shared-data record via sub_1405fb510 under sub_1405f7950 guard, updates the global list, releases temporaries.
 #include "types/NiRefObject.h"
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -25,53 +27,6 @@ struct Struct_1405faa90_v12 {
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405faa90_v12) == 0x30, "Struct_1405faa90_v12 layout");
-}
-
-namespace {
-// Struct_1405faa90_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405faa90_v14 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405faa90_v14) == 0xC, "Struct_1405faa90_v14 layout");
-}
-
-namespace {
-// Struct_1405faa90_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405faa90_v15 {
-    unsigned char _pad_0[0xC];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405faa90_v15) == 0x10, "Struct_1405faa90_v15 layout");
-}
-
-namespace {
-// Struct_1405faa90_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405faa90_v16 {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405faa90_v16) == 0x10, "Struct_1405faa90_v16 layout");
-}
-
-namespace {
-// Struct_1405faa90_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405faa90_v18 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405faa90_v18) == 0x10, "Struct_1405faa90_v18 layout");
-}
-
-namespace {
-// Struct_1405faa90_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405faa90_v8 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405faa90_v8) == 0xC, "Struct_1405faa90_v8 layout");
 }
 
 namespace {
@@ -136,10 +91,10 @@ extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void*
     if (BNETRequestList_Take(g_pRequester + 8, (long long)requestKey, (unsigned int*)&recordTag)) {
         bufferRef.a = 0;
         bufferRef.b = 0;
-        Struct_1405faa90_v8* unk08 = (Struct_1405faa90_v8*)bufferPtr->callerBuffer;
+        CountedObject* unk08 = (CountedObject*)bufferPtr->callerBuffer;
         if (unk08) {
             _InterlockedIncrement((volatile long*)&unk08->refCount);
-            unk08 = (Struct_1405faa90_v8*)bufferPtr->callerBuffer;
+            unk08 = (CountedObject*)bufferPtr->callerBuffer;
         }
         bufferRef.a = bufferPtr->bufferData;
         bufferRef.b = unk08;
@@ -158,40 +113,40 @@ extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void*
         BSString_Set_0d710((BSStr*)unk28, defaultText, 0);
         queuedResponse.a = 0;
         queuedResponse.b = 0;
-        Struct_1405faa90_v14* controlBlock = (Struct_1405faa90_v14*)imageResult.b;
+        CountedObject* controlBlock = (CountedObject*)imageResult.b;
         if (controlBlock) {
             _InterlockedIncrement((volatile long*)&controlBlock->refCount);
-            controlBlock = (Struct_1405faa90_v14*)imageResult.b;
+            controlBlock = (CountedObject*)imageResult.b;
         }
         queuedResponse = imageResult;
         BNETRequester_QueueResponse((char*)&requester->responseQueue, &queuedResponse);
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
-                Struct_1405faa90_v15* releasedResponse = (Struct_1405faa90_v15*)imageResult.b;
+                std__Ref_count_base* releasedResponse = (std__Ref_count_base*)imageResult.b;
                 (**(void (***)(void*))releasedResponse)(releasedResponse);
                 if (_InterlockedExchangeAdd((volatile long*)&releasedResponse->weakCount, -1) == 1)
                     (*(void (**)(void*))(*(char**)releasedResponse + 8))(releasedResponse);
             }
         }
-        Struct_1405faa90_v16* releasedBuffer = (Struct_1405faa90_v16*)bufferRef.b;
+        NiRefObject* releasedBuffer = (NiRefObject*)bufferRef.b;
         if (releasedBuffer) {
-            if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->refCount, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->_refCount, -1) == 1) {
                 (**(void (***)(void*))releasedBuffer)(releasedBuffer);
-                if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->weakCount, -1) == 1)
-                    ((NiRefObject*)releasedBuffer)->DeleteThis();
+                if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->unk0C, -1) == 1)
+                    releasedBuffer->DeleteThis();
             }
         }
     }
     FreeBlockAndNull(recordText);
     FreeBlockAndNull((void**)&recordName);
     long long result = 0;
-    Struct_1405faa90_v18* callerBuffer = (Struct_1405faa90_v18*)bufferPtr->callerBuffer;
+    std__Ref_count_base* callerBuffer = (std__Ref_count_base*)bufferPtr->callerBuffer;
     if (callerBuffer) {
-        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&callerBuffer->refCount, -1);
+        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&callerBuffer->useCount, -1);
         if ((unsigned)result == 1) {
             result = (*(long long (**)(void*))(callerBuffer->vtbl))(callerBuffer);
             if (_InterlockedExchangeAdd((volatile long*)&callerBuffer->weakCount, -1) == 1)
-                return (*(long long (**)(void*))(callerBuffer->vtbl + 8))(callerBuffer);
+                return (*(long long (**)(void*))((char *)callerBuffer->vtbl + 8))(callerBuffer);
         }
     }
     return result;

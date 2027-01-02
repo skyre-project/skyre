@@ -10,7 +10,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" int Setting_DataType(const void* p);  // 140fc25d0
 extern "C" Setting* GetINISetting(const void* key);  // 140a66330
 
-extern "C" long long sub_140a654d0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned bufSize /* src: GUESS (low) */, Opaque_140a654d0_ctx* ctx /* src: GUESS (low) */, void** settingName /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
+extern "C" int sub_140a654d0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned bufSize /* src: GUESS (low) */, Opaque_140a654d0_ctx* ctx /* src: GUESS (low) */, void** settingName /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
     char message[1024];  // src: GUESS (medium) error text buffer
     Setting* setting = GetINISetting(settingName);  // src: GUESS (medium) INI setting record (GetINISetting)
     if (setting) {

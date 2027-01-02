@@ -244,7 +244,6 @@ void MissingContent::Destruct() {
 }
 
 // sub_1416225f0  name: MissingContent::MissingContent  // src: GUESS (confidence: high) (folder class is MissingContent; placement-new constructs MissingContentObj in place, sets vtable, ba)
-// sub_1416225f0: MissingContent constructor
 void* MissingContent::Construct() {
     SKD_FN(1416225f0);
     __assume(this != nullptr);

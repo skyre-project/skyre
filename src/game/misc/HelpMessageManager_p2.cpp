@@ -49,17 +49,6 @@ struct Struct_140931500_rec {
 };
 static_assert(sizeof(Struct_140931500_rec) == 0x1C, "Struct_140931500_rec layout");
 }
-namespace {
-// Struct_140931500_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140931500_arr {
-    char* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int size;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140931500_arr) == 0x18, "Struct_140931500_arr layout");
-}
 extern "C" char DAT_143204b30[];
 extern "C" char DAT_143275608[];
 extern "C" char DAT_1417e16e8[];
@@ -166,7 +155,7 @@ void HelpMessageManager::UpdateTimedEntries() {
                 BSTEventSource* g = (BSTEventSource*)*(char**)g_Main_ctor_ptr;  // global registry; src: GUESS (medium)
                 SpinLockGuard guard((volatile unsigned long*)&g->lock);
                 if (g->notifying) {
-                    Struct_140931500_arr* arr = (Struct_140931500_arr*)&g->pendingUnregisters;  // src: GUESS (medium)
+                    clib::BSTArray<void *>* arr = &g->pendingUnregisters;  // src: GUESS (medium)
                     unsigned sz = arr->size;  // src: GUESS (medium)
                     bool push = true;  // src: GUESS (medium)
                     if (sz) {
@@ -178,7 +167,7 @@ void HelpMessageManager::UpdateTimedEntries() {
                         unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium)
                         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (idx != 0xFFFFFFFFu)
-                            ((uint64_t*)arr->entries)[idx] = (uint64_t)this;
+                            ((uint64_t*)arr->data)[idx] = (uint64_t)this;
                     }
                 } else {
                     unsigned sz = g->sinks.size;  // src: GUESS (medium)

@@ -6,7 +6,7 @@ extern "C" char DAT_141834dc8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140329dc0  name: BSISoundCategory::~BSISoundCategory  // src: COMMONLIB (vtable slot 0x0: virtual ~BSISoundCategory())
-// sub_140329dc0: BSISoundCategory scalar deleting dtor (set vtable; if flags&1 free(this, 8); return this)
+// sub_140329dc0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSISoundCategory* BSISoundCategory::DeletingDtor(unsigned int flags) {
     SKD_FN(140329dc0);
     *(void**)this = BSISoundCategory_vftable;

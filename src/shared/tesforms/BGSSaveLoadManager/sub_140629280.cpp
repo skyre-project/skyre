@@ -10,6 +10,7 @@
 // (null for a name that is not ".ess"). Runs under alloc tag 0x5B.
 #include "mem_context.h"
 #include "types/Struct_140629280.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BGSSaveLoadFileEntry.h"
 #include "types/ScrapHeap.h"
@@ -33,18 +34,6 @@ static_assert(sizeof(Struct_140629280_buf) == 0x28, "Struct_140629280_buf layout
 
 // Opaque_140629280_blob: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140629280_blob;
-
-namespace {
-// Struct_140629280_entryArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140629280_entryArray {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140629280_entryArray) == 0x18, "Struct_140629280_entryArray layout");
-}
 
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 #include <stdint.h>
@@ -79,7 +68,7 @@ struct AllocFunctor {  // retail's {BSTArrayAllocatorFunctor vtable, array}
 
 extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS (high) */,
                                            BSSaveDataSystemUtility__Entry* saveInfo /* src: GUESS (high) */,
-                                           Struct_140629280_entryArray* entryArray /* src: GUESS (medium) */,
+                                           clib::BSTArray<void>* entryArray /* src: GUESS (medium) */,
                                            int entryFlags /* src: GUESS (low) */) {
     AutoMemContext contextScope(MC_GAME_SAVELOAD);
     Struct_140629280* entry = 0;  // src: GUESS (high)
@@ -140,7 +129,7 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
         }
 
         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
-        int n = entryArray->count;  // src: GUESS (medium)
+        int n = entryArray->size;  // src: GUESS (medium)
         bool insert = true;  // src: GUESS (medium)
         if (n) {
             int lo = 0;  // src: GUESS (medium)
@@ -148,7 +137,7 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
             if (hi >= 0) {
                 while (idx == 0xFFFFFFFFu) {
                     unsigned mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-                    long c = SaveFileSort(entry, ((void**)entryArray->entries)[mid]);  // src: GUESS (medium)
+                    long c = SaveFileSort(entry, ((void**)entryArray->data)[mid]);  // src: GUESS (medium)
                     if (c <= 0) {
                         if (c >= 0)
                             idx = mid;
@@ -178,8 +167,8 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
             AllocFunctor f;  // src: GUESS (medium)
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.owner = entryArray;
-            if (BSTArrayBase_InsertUninitialized((unsigned*)&entryArray->count, &f, (char*)entryArray->entries, entryArray->capacity, idx, 8))
-                ((char**)entryArray->entries)[idx] = (char*)entry;
+            if (BSTArrayBase_InsertUninitialized((unsigned*)&entryArray->size, &f, (char*)entryArray->data, entryArray->capacity, idx, 8))
+                ((char**)entryArray->data)[idx] = (char*)entry;
         }
         ++*(int*)&mgr->saveCount;
     }

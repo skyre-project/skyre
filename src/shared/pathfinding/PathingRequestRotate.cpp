@@ -15,7 +15,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char str_1418e0170[];
 
 // sub_1404f8fc0  name: PathingRequestRotate::PathingRequestRotate  // src: LE_MAP (??0PathingRequestRotate@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1404f8fc0 -- constructor of PathingRequestRotate: base ctor, install vtable, set flag 0x200 at +0xd0.
 PathingRequestRotate* PathingRequestRotate::Construct_1404f8fc0() {
     SKD_FN(1404f8fc0);
     this->Construct_1404e3260();
@@ -25,7 +24,6 @@ PathingRequestRotate* PathingRequestRotate::Construct_1404f8fc0() {
 }
 
 // sub_1404f9050  name: PathingRequestRotate::PathingRequestRotate  // src: FO4_PDB (PathingRequestRotate::PathingRequestRotate, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// sub_1404f9050: PathingRequestRotate ctor - base ctor, set vptr, return this
 PathingRequestRotate* PathingRequestRotate::Construct_1404f9050(void* arRequest /* name src: FO4_PDB */) {
     SKD_FN(1404f9050);
     this->Construct_1404e32b0(arRequest);
@@ -47,7 +45,7 @@ long long PathingRequestRotate::GetType_1404f9080() {
 }
 
 // sub_1404f9100  name: PathingRequestRotate::~PathingRequestRotate  // src: GUESS (confidence: medium) (slot 0 of PathingRequestRotate vtable; calls base cleanup then frees self when flags&1)
-// sub_1404f9100: call sub_1404e3290(p); if (flags & 1) sub_1415a743c(p, 0x100); return p
+// sub_1404f9100: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestRotate* PathingRequestRotate::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f9100);
     PathingRequest_dtor(this);

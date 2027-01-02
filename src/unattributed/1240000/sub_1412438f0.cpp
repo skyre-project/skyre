@@ -7,19 +7,10 @@
 #include "types/BSPathingNode.h"
 
 namespace {
-// Struct_1412438f0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412438f0_unk08_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x40];
-};
-static_assert(sizeof(Struct_1412438f0_unk08_el) == 0x48, "Struct_1412438f0_unk08_el layout");
-}
-
-namespace {
 // Struct_1412438f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412438f0_owner {
     unsigned char _pad_0[0x8];
-    Struct_1412438f0_unk08_el* entries;  // 08  src: GUESS (medium)
+    BSPathingNode* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
@@ -99,10 +90,10 @@ extern "C" unsigned char sub_1412438f0(Struct_1412438f0_pathArray* pathArray /* 
     // the last 0x48-byte node of the BSTArray at *pathArray (data +8, size +0x18). This read the array's allocator word (+0)
     // as the data pointer until 2026-11-11 -> a garbage location, wild write in sub_1411b6600 (guard heap, route.txt)
     unsigned char ok = WaterNodeAndTangentModifyFunctor_call((void*)pathArray->functor,  // src: GUESS (medium)
-                                                             (char*)&((BSPathingNode*)((pathArray->nodes)->entries))[(unsigned int)(pathArray->nodes->count - 1)]);  // src: GUESS (medium) [retyped member Struct_1412438f0_owner: GUESS (confidence: low), read off the code]
+                                                             (char*)&(pathArray->nodes)->entries[(unsigned int)(pathArray->nodes->count - 1)]);  // src: GUESS (medium) [retyped member Struct_1412438f0_owner: GUESS (confidence: low), read off the code]
     if (!ok) {
         Struct_1412438f0_owner* arr = pathArray->nodes;  // src: GUESS (medium)
-        BSPathingNode_dtor((arr->entries)[(unsigned int)(arr->count - 1)].unk00);
+        BSPathingNode_dtor(&(arr->entries)[(unsigned int)(arr->count - 1)].location);
         --arr->count;
     }
     return ok;  // src: GUESS (low)

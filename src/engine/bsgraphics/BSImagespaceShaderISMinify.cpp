@@ -38,7 +38,7 @@ BSImagespaceShaderISMinify* BSImagespaceShaderISMinify::Construct() {
 }
 
 // sub_141508b90  name: BSImagespaceShaderISMinify::~BSImagespaceShaderISMinify  // src: GUESS (confidence: medium) (calls base dtor, then conditionally frees 0x1a8-byte object on flags bit 0)
-// sub_141508b90: scalar deleting dtor wrapper (base dtor, then optional free of 0x1a8-byte object)
+// sub_141508b90: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISMinify* BSImagespaceShaderISMinify::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508b90);
     this->Destruct_1415647f0();

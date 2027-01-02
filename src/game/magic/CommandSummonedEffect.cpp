@@ -2,6 +2,7 @@
 // Layout: types/CommandSummonedEffect.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/ActiveEffect.h"
 #include "types/CommandSummonedEffect.h"
 #include "types/MagicItem.h"
@@ -35,15 +36,6 @@ struct Struct_1405c4fb0_unk20 {
 static_assert(sizeof(Struct_1405c4fb0_unk20) == 0x10, "Struct_1405c4fb0_unk20 layout");
 }
 
-namespace {
-// Struct_1405c4fb0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c4fb0_held {
-    unsigned char _pad_0[0x20];
-    Struct_1405c4fb0_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c4fb0_held) == 0x30, "Struct_1405c4fb0_held layout");
-}
 extern "C" char DAT_1418f6a18[];
 struct Obj;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -54,7 +46,6 @@ struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 
 // sub_1405c4ea0  name: CommandSummonedEffect::CommandSummonedEffect  // src: FO4_PDB (CommandSummonedEffect::CommandSummonedEffect, name bridge: our GUESS name, sim 1.00, call graph consistent)
-// sub_1405c4ea0: CommandSummonedEffect constructor. Calls base ctor, sets vptr, returns this.
 CommandSummonedEffect* CommandSummonedEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c4ea0);
     // Base constructor runs first, then the derived vtable pointer overwrites it.
@@ -68,26 +59,26 @@ CommandSummonedEffect* CommandSummonedEffect::Construct(TESObjectREFR* apCaster 
 void CommandSummonedEffect::Start() {
     SKD_FN(1405c4fb0);
     unsigned handle;  // src: GUESS (medium)
-    Struct_1405c4fb0_held* refObj;  // src: GUESS (medium)
+    Actor* refObj;  // src: GUESS (medium)
     long long ret;  // src: GUESS (low)
     handle = this->caster;
     refObj = 0;
     // BSPointerHandle::get: resolves the handle into a refcounted object.
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refObj);
     Actor* target = MagicTarget_GetTargetAsActor(this->target);  // src: GUESS (medium)
-    Struct_1405c4fb0_held* held = refObj;  // src: GUESS (medium)
+    Actor* held = refObj;  // src: GUESS (medium)
     ret = Actor_TransferCommandedActor(target, refObj);  // src: GUESS (low)
     if (held) {
         // Release the refcounted object returned by the handle lookup.
-        ret = (unsigned)_InterlockedDecrement((volatile long*)&held->refCount);
+        ret = (unsigned)_InterlockedDecrement((volatile long*)&held->_refCount);
         if ((ret & 0x3FF) == 0)
-            return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->handleRefObject)->DeleteThis)(&held->handleRefObject));
+            return (void)(((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*held))->DeleteThis)((Struct_1405c4fb0_unk20 **)&static_cast<BSHandleRefObject&>(*held)));
     }
     return;  // src: GUESS (low)
 }
 
 // sub_1405c5100  name: CommandSummonedEffect::~CommandSummonedEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~CommandSummonedEffect())
-// sub_1405c5100: scalar deleting destructor (dtor, then sized delete 0x90 if flags&1), returns this
+// sub_1405c5100: Destroys the object; the caller's flag says whether its memory is freed too.
 CommandSummonedEffect* CommandSummonedEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c5100);
     this->Destruct_1405bccd0();

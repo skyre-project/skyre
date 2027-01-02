@@ -1,6 +1,7 @@
 // name: hkbClipTrigger::operator=  // src: GUESS (confidence: medium) (copies time, event id and the counted payload)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140baf2a0: copy {int,int@+8,ptr@+0x10} with addref of source ptr and release of old dest ptr; returns dest
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 
 namespace {
 // Struct_140baf2a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

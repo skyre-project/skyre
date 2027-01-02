@@ -5,6 +5,7 @@
 // count, capacity, default string}). Reports "already processed" if the dict offset was set before, and "dict length
 // exceeded" (filling the remaining slots with "<invalid>") for a truncated table.
 #include "types/GASActionBufferData.h"
+#include "types/GASStringNode.h"
 #include "types/GASActionBuffer.h"
 #include "types/GASGlobalContext.h"
 #include "types/GFxActionLogger.h"
@@ -20,33 +21,6 @@ static_assert(sizeof(Struct_140d2cdd0_v24) == 0x14, "Struct_140d2cdd0_v24 layout
 }
 
 namespace {
-// Struct_140d2cdd0_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2cdd0_v20 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2cdd0_v20) == 0x14, "Struct_140d2cdd0_v20 layout");
-}
-
-namespace {
-// Struct_140d2cdd0_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2cdd0_v28 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2cdd0_v28) == 0x14, "Struct_140d2cdd0_v28 layout");
-}
-
-namespace {
-// Struct_140d2cdd0_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2cdd0_v33 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2cdd0_v33) == 0x14, "Struct_140d2cdd0_v33 layout");
-}
-
-namespace {
 // Struct_140d2cdd0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2cdd0_v14 {
     void* entries;                        // 00  src: GUESS (medium)
@@ -55,26 +29,6 @@ struct Struct_140d2cdd0_v14 {
     long long fillNode;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2cdd0_v14) == 0x20, "Struct_140d2cdd0_v14 layout");
-}
-
-namespace {
-// Struct_140d2cdd0_v26: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2cdd0_v26 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d2cdd0_v26) == 0x18, "Struct_140d2cdd0_v26 layout");
-}
-
-namespace {
-// Struct_140d2cdd0_v31: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2cdd0_v31 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d2cdd0_v31) == 0x18, "Struct_140d2cdd0_v31 layout");
 }
 
 extern "C" void GArrayDataBase_GASString_Reserve(void* arr, void* arr2, unsigned long long n);  // 140d00720
@@ -108,8 +62,8 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
                 unsigned long long remaining = unk20 - newCapacity;
                 if (unk20 != newCapacity) {
                     do {
-                        Struct_140d2cdd0_v20* dropEntry = (Struct_140d2cdd0_v20*)*trailingSlot;
-                        if (--dropEntry->refCount == 0)
+                        GASStringNode* dropEntry = (GASStringNode*)*trailingSlot;
+                        if (--dropEntry->RefCount == 0)
                             GASStringNode_ReleaseNode(dropEntry);
                         --trailingSlot;
                         --remaining;
@@ -130,15 +84,15 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
             if (wordCount) {
                 for (unsigned long long j = 0;; ++j) {
                     unsigned char* str = &bytecode[position + 3];
-                    Struct_140d2cdd0_v26* stringNode = (Struct_140d2cdd0_v26*)GASStringManager_CreateStringNode_09c80(stringContext->pContext->StringManager, (const char*)str);
-                    ++stringNode->refCount;
+                    GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(stringContext->pContext->StringManager, (const char*)str);
+                    ++stringNode->RefCount;
                     long long* dictionarySlot = (long long*)(&((unsigned long long*)unk18->entries)[j]);
-                    ++stringNode->refCount;
-                    Struct_140d2cdd0_v28* oldNode = (Struct_140d2cdd0_v28*)*dictionarySlot;
-                    if (--oldNode->refCount == 0)
+                    ++stringNode->RefCount;
+                    GASStringNode* oldNode = (GASStringNode*)*dictionarySlot;
+                    if (--oldNode->RefCount == 0)
                         GASStringNode_ReleaseNode(oldNode);
                     *dictionarySlot = (long long)stringNode;
-                    if (--stringNode->refCount == 0)
+                    if (--stringNode->RefCount == 0)
                         GASStringNode_ReleaseNode(stringNode);
                     if (*str) {
                         for (;;) {
@@ -149,15 +103,15 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
                                     unsigned long long slotOffset = 8 * j;
                                     unsigned long long remaining = wordCount - index;
                                     do {
-                                        Struct_140d2cdd0_v31* object = (Struct_140d2cdd0_v31*)GASStringManager_CreateStringNode_09c80(stringContext->pContext->StringManager, "<invalid>");
-                                        ++object->refCount;
+                                        GASStringNode* object = (GASStringNode*)GASStringManager_CreateStringNode_09c80(stringContext->pContext->StringManager, "<invalid>");
+                                        ++object->RefCount;
                                         char* unk00 = (char*)unk18->entries;
-                                        ++object->refCount;
-                                        Struct_140d2cdd0_v33* replacedNode = (Struct_140d2cdd0_v33*)*(long long*)(unk00 + slotOffset);
-                                        if (--replacedNode->refCount == 0)
+                                        ++object->RefCount;
+                                        GASStringNode* replacedNode = (GASStringNode*)*(long long*)(unk00 + slotOffset);
+                                        if (--replacedNode->RefCount == 0)
                                             GASStringNode_ReleaseNode(replacedNode);
                                         *(long long*)(unk00 + slotOffset) = (long long)object;
-                                        if (--object->refCount == 0)
+                                        if (--object->RefCount == 0)
                                             GASStringNode_ReleaseNode(object);
                                         slotOffset += 8;
                                         --remaining;

@@ -28,7 +28,7 @@ struct NullStream {
 }
 
 // sub_140ed0d40  name: BSResource::`anonymous namespace'::DevNull::NullStream::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::StreamBase; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
-// sub_140ed0d40 -- BSResource::StreamBase scalar-deleting dtor: set the StreamBase vtable, free(0x18) when bit 0 of flags.
+// sub_140ed0d40: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource___A0xac99f91c__DevNull__NullStream* BSResource___A0xac99f91c__DevNull__NullStream::Destruct_140ed0d40(char flags /* src: GUESS (medium) */) {
     SKD_FN(140ed0d40);
     *((void**)this) = vtbl_141a43b90;

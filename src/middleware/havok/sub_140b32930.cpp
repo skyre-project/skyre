@@ -1,5 +1,6 @@
 // name: hkResourceContainer::findAllContainersRecursively  // src: FO4_PDB (hkResourceContainer::findAllContainersRecursively, obj order: same position between paired neighbours, sim 0.88)
 // sub_140b32930: push node into growable pointer array, then walk children via vfunc +0x68 recursively.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkResourceContainer.h"
 #include <stdint.h>
 #include "global_names.h"  // global names

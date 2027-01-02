@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "bnet_request.h"
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_14136b810_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -12,15 +13,6 @@ struct Struct_14136b810_dst_2 {
     unsigned char details[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136b810_dst_2) == 0x2B8, "Struct_14136b810_dst_2 layout");
-}
-
-namespace {
-// Struct_14136b810_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14136b810_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14136b810_a1) == 0x23030, "Struct_14136b810_a1 layout");
 }
 
 namespace {
@@ -115,7 +107,7 @@ struct ErrRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_14136b810(Struct_14136b810_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14136b810(bnet__Request* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span_out[3];
     Struct_14136b810_span* span = (Struct_14136b810_span*)bnet_HttpResponse_GetErrorMessage((char*)reply, span_out);
 

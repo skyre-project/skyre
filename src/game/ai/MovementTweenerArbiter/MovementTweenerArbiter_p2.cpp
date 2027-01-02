@@ -46,7 +46,6 @@ static_assert(sizeof(Struct_141232870_src) == 0x38, "Struct_141232870_src layout
 }
 
 // sub_141230b00  name: MovementTweenerArbiter::~MovementTweenerArbiter  // src: FO4_PDB (order: between 141230990 and 141230d00; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 246, here 271)
-// MovementTweenerArbiter dtor body: reset vtables, release members, tail-call base dtor.
 void MovementTweenerArbiter::Destruct() {
     SKD_FN(141230b00);
     (*(void**)this) = MovementTweenerArbiter_vftable;

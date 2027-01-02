@@ -3,8 +3,8 @@
 #include "types/ActorState.h"
 #include <stdint.h>
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// this is a virtual method, so a caller may test all of it.
 extern "C" unsigned int sub_1406e13c0(ActorState* self, char flag /* src: GUESS (medium) */) {
     uint32_t cur = self->actorState2.weaponState;  // src: GUESS (high)
     uint32_t want = flag ? 4u : 1u;  // src: GUESS (medium)

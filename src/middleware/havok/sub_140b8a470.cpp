@@ -1,6 +1,7 @@
 // name: hkpConstraintSolverSetup::subSolve  // src: HAVOK_SDK (between matched neighbours of the same object 0.724; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpConstraintSolverSetup::subSolve(hkpConstraintSolverResources &,hkpConstraintSolverSetup::SolverMode))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b8a470: reset/shift per-frame state block (3 slots), zero dword buffer, call sub_140c1ab60 on changes
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/Struct_140b89660.h"
 extern "C" void hkSolver_SolvePass(long long, long long, long long, long long);  // 140c1ab60
 

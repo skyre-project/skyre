@@ -68,7 +68,7 @@ skip:
 }
 
 // sub_1403010a0  name: TESObjectREFR::GetLinkedDoorTeleportPosition  // src: FO4_PDB (TESObjectREFR::GetLinkedDoorTeleportPosition, Diaphora partial match (Local affinity, ratio 0.735), agrees with candidate rank 1)
-// sub_1403010a0 -- x = sub_1401644b0(this+0x70); y = sub_140304bd0(x); return y ? tail sub_140191880(y) : &DAT_14331c458 (default record).
+// Returns the arrival position of the linked door, or zero.
 void* TESObjectREFR::GetLinkedDoorTeleportPosition() {
     SKD_FN(1403010a0);
     Opaque_1403010a0_subObject* subObject = (Opaque_1403010a0_subObject*)(ExtraDataList_GetTeleport((BaseExtraList*)&this->extraList));  // src: GUESS (low)

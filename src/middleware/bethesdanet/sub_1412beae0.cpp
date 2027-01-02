@@ -1,6 +1,7 @@
 // name: BSPlatform::BNet::UserContentManager::CallProvider_1412beae0  // src: GUESS (confidence: low) (conditional virtual dispatch on a1 state, then release of a2->+0x38 object)
 // sub_1412beae0: conditional virtual dispatch on a1 state, then release of a2->+0x38 object.
 #include <windows.h>
+#include "types/std__function.h"
 
 namespace {
 // Struct_1412beae0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,17 +15,8 @@ struct Struct_1412beae0_a1 {
 static_assert(sizeof(Struct_1412beae0_a1) == 0x20, "Struct_1412beae0_a1 layout");
 }
 
-namespace {
-// Struct_1412beae0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412beae0_a2 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412beae0_a2) == 0x40, "Struct_1412beae0_a2 layout");
-}
-
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* owner /* src: GUESS (medium) */, Struct_1412beae0_a2* buf /* src: GUESS (low) */) {
+extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* owner /* src: GUESS (medium) */, std__function* buf /* src: GUESS (low) */) {
     __int64 result = -1;
     alignas(8) unsigned char v8_ff[0x40];  // frame_fix: retail frame object buffer (buffer,copy), class 25
     typedef char v8_ff_t[56];
@@ -37,7 +29,7 @@ extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* owner /* src: GUESS (mediu
                 char* target = *(char**)owner->entries;
                 if (target) {
                     copy = 0;
-                    void* obj = buf->callback;
+                    void* obj = buf->impl;
                     if (obj)
                         copy = (*(__int64 (**)(void*, char*))(*(char**)obj + 0))(obj, buffer);
                     result = (*(__int64 (**)(void*, char*))(*(char**)target + 0x68))(target, buffer);
@@ -45,11 +37,11 @@ extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* owner /* src: GUESS (mediu
             }
         }
     }
-    void* obj2 = buf->callback;
+    void* obj2 = buf->impl;
     if (obj2) {
         bool notSelf = (obj2 != (void*)buf);
         (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, notSelf);
-        buf->callback = 0;
+        buf->impl = 0;
     }
     return result;
 }

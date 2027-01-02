@@ -1,6 +1,7 @@
 // BSPathingNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingNode.h
 #include "types/BSPathingNode.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "mem_tag_field_vcall.h"
 #include "types/NiRefObject.h"
@@ -61,32 +62,7 @@ extern "C" void* BSPathingLocation_ctor_b65c0(void* p);
 extern "C" unsigned char sub_1411b6ab0_dummy_unused_guard(void);
 extern "C" MovementMessageActivateDoor* MovementMessageActivateDoor_ctor(MovementMessageActivateDoor* p, void* q);
 struct MovementMessageActivateDoor;
-namespace {
-// Struct_1412040c0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412040c0_newPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412040c0_newPtr) == 0xC, "Struct_1412040c0_newPtr layout");
-}
 extern "C" void BSPathingLocation_SetLocation(void* out, void* src);
-namespace {
-// Struct_1412041b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412041b0_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412041b0_obj) == 0xC, "Struct_1412041b0_obj layout");
-}
-namespace {
-// Struct_1412041b0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412041b0_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1412041b0_prev) == 0x10, "Struct_1412041b0_prev layout");
-}
 namespace {
 // Struct_1412041b0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412041b0_slot {
@@ -180,7 +156,7 @@ void BSPathingNode::SetActionAtNode(MovementMessage** action /* src: GUESS (medi
 bool BSPathingNode::IsTeleportDoorNode() {
     SKD_FN(141204080);
     BSPathingNode* self /* src: GUESS (medium) */ = this;
-    MovementMessage* target = (MovementMessage*)self->actionAtNode;  // src: GUESS (medium)
+    MovementMessage* target = self->actionAtNode;  // src: GUESS (medium)
     if (!target)
         return false;
     int targetType = ((int (*)(void*))(*(MovementMessage_vtbl**)target)->GetType)(target);  // src: GUESS (low)
@@ -191,21 +167,20 @@ bool BSPathingNode::IsTeleportDoorNode() {
 // Refcounted pointer swap at self+0x30 with a 64-byte temp; tail-returns sub_1411b6ab0(temp).
 long long BSPathingNode::SetTeleportDoor(Struct_1412040c0* src /* src: GUESS (medium) */) {
     SKD_FN(1412040c0);
-    Struct_1411b6bf0* self /* src: GUESS (high) */ = (Struct_1411b6bf0*)this;
     char temp[64];  // src: GUESS (medium) scratch buffer passed to sub_1411b65c0 / sub_1411b6ab0
     BSPathingLocation_ctor_b65c0(temp);
     if (src->ptr) {
         // vtbl slot 0x50 / 8 = 10 on the source object; a true result means the slot needs copying
         if ((*(unsigned char (**)(void*, void*))(*(char**)src->ptr + 0x50))(src->ptr, temp))
-            BSPathingLocation_SetLocation(self, temp);
-        Struct_1412040c0_newPtr* newPtr = (Struct_1412040c0_newPtr*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated refcounted object
+            BSPathingLocation_SetLocation(this, temp);
+        MovementMessageActivateDoor* newPtr = (MovementMessageActivateDoor*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium) freshly allocated refcounted object
         if (newPtr)
-            newPtr = (Struct_1412040c0_newPtr*)MovementMessageActivateDoor_ctor((MovementMessageActivateDoor*)newPtr, src);
-        MovementMessageActivateDoor* oldPtr = self->unk30;  // src: GUESS (high) previous value of the slot being replaced
+            newPtr = MovementMessageActivateDoor_ctor(newPtr, src);
+        MovementMessageActivateDoor* oldPtr = (MovementMessageActivateDoor*)this->actionAtNode;  // src: GUESS (high) previous value of the slot being replaced
         if ((char*)newPtr != (char*)oldPtr) {
             if (newPtr)
-                _InterlockedIncrement((volatile long*)&newPtr->refCount);
-            self->unk30 = (MovementMessageActivateDoor*)newPtr;
+                _InterlockedIncrement((volatile long*)&newPtr->_refCount);
+            this->actionAtNode = (MovementMessage*)newPtr;
             // Release the old reference; destroy it when the count drops to zero.
             if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
@@ -219,12 +194,12 @@ char BSPathingNode::GetActionAtNode(void* slot__p) {
     SKD_FN(1412041b0);
     BSPathingNode* self = this;
     Struct_1412041b0_slot* slot /* src: GUESS (high) */ = (Struct_1412041b0_slot*)slot__p;
-    Struct_1412041b0_obj* obj = (Struct_1412041b0_obj*)self->actionAtNode;  // src: GUESS (medium) refcounted object held at +0x30
+    MovementMessage* obj = self->actionAtNode;  // src: GUESS (medium) refcounted object held at +0x30
     if (obj) {
-        Struct_1412041b0_prev* prev = (Struct_1412041b0_prev*)slot->ptr;  // src: GUESS (medium) previously stored object
+        CountedObject* prev = (CountedObject*)slot->ptr;  // src: GUESS (medium) previously stored object
         if ((char*)obj != (char*)prev) {
             // refcount lives at +8 of the object
-            _InterlockedIncrement((volatile long*)&obj->refCount);
+            _InterlockedIncrement((volatile long*)&obj->_refCount);
             slot->ptr = obj;
             if (prev) {
                 // drop the old reference; free via vtable slot 0 when it hits zero

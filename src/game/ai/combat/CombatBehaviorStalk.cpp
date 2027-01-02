@@ -1,6 +1,8 @@
 // CombatBehaviorStalk: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorStalk.h
 #include "types/CombatBehaviorStalk.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorController.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
@@ -23,14 +25,6 @@
 #include "types/CombatPath.h"
 
 namespace {
-// Struct_140898650_controller: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140898650_controller {
-    unsigned char _pad_0[0x20];
-    char* threadContext;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140898650_ctrl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140898650_ctrl {
     unsigned char _pad_0[0x2C];
@@ -50,33 +44,6 @@ struct Struct_140898650_unk158_b {
     unsigned char _pad_0[0x20];
     char* unk20;  // 20
 };
-}
-namespace {
-// Struct_1408984c0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408984c0_q {
-    unsigned char _pad_0[0x20];
-    void* targetInfo;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408984c0_q) == 0x28, "Struct_1408984c0_q layout");
-// Struct_1408984c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408984c0_p {
-    unsigned char _pad_0[0x158];
-    Struct_1408984c0_q* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408984c0_p) == 0x160, "Struct_1408984c0_p layout");
-}
-
-namespace {
-struct Struct_1408984c0_p;
-struct Struct_1408984c0_q;
-}
-namespace {
-// Struct_1408984c0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408984c0_tls {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408984c0_p* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408984c0_tls) == 0x6A8, "Struct_1408984c0_tls layout");
 }
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned DAT_14324430c;
@@ -215,10 +182,10 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 __int64 CombatBehaviorStalk::Enter() {
     SKD_FN(1408984c0);
     CombatBehaviorStalk* self /* src: GUESS (medium) */ = this;
-    Struct_1408984c0_tls* tls = (Struct_1408984c0_tls*)*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
-    Struct_1408984c0_p* p = tls->currentThread;  // src: GUESS (low)
-    Struct_1408984c0_q* q = p->controller;  // src: GUESS (low)
-    CombatController* targetInfo = (CombatController*)q->targetInfo;  // src: GUESS (low)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
+    CombatBehaviorThread* p = (CombatBehaviorThread *)tls->currentThread;  // src: GUESS (low)
+    CombatBehaviorController* q = p->controller;  // src: GUESS (low)
+    CombatController* targetInfo = q->combatController;  // src: GUESS (low)
     CombatTrackTargetAimController* found = 0;  // src: GUESS (low)
     unsigned formId;  // src: GUESS (low)
     Actor* payload;  // src: GUESS (low) [retyped payload -> Actor: GUESS (confidence: medium), read off the code]
@@ -298,7 +265,7 @@ void CombatBehaviorStalk::Update() {
         return;
     }
 
-    CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_140898650_controller*)(*reinterpret_cast<char**>(&((CombatBehaviorThread*)tls_currentThread)->controller)))->threadContext;
+    CombatBehaviorContext* ctx = (CombatBehaviorContext*)((CombatBehaviorController*)(*reinterpret_cast<char**>(&((CombatBehaviorThread*)tls_currentThread)->controller)))->combatController;
     Struct_140898650_data* data = (Struct_140898650_data*)ctx->unk10;
     float curTime = data->time;
 

@@ -827,7 +827,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_14082fe90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterTargetEffect>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14082fe90: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free sized 8)
+// sub_14082fe90: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14082fe90);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -864,7 +864,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_14082fff0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterTargetEffect>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting destructor for IBSTCreator<CombatObject>: set vtable, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14082fff0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -935,7 +935,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_1408304d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterReanimate>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408304d0: IBSTCreator<CombatObject> scalar deleting dtor (sets vptr, conditionally frees 8-byte object).
+// sub_1408304d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408304d0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1010,7 +1010,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_1408307d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterReanimate>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408307d0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vtable, frees (size 8) if flag bit0.
+// sub_1408307d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(unsigned int flags) {
     SKD_FN(1408307d0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1080,7 +1080,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagi
 }
 
 // sub_140830aa0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterReanimate>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterReanimate(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140830aa0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1114,7 +1114,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_140830e10  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterParalyze>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, conditionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140830e10);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1150,7 +1150,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_140830f70  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterParalyze>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140830f70: scalar deleting dtor for IBSTCreator<CombatObject>; sets vftable, frees (size 8) if flags&1, returns this.
+// sub_140830f70: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterParalyze(unsigned int flags) {
     SKD_FN(140830f70);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1186,7 +1186,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_140831110  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterParalyze>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140831110: IBSTCreator<CombatObject> scalar deleting dtor (sets vptr, optional sized delete).
+// sub_140831110: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140831110);
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -1293,7 +1293,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_140831870  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, conditionally sized-delete (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140831870);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1330,7 +1330,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_1408319d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408319d0: IBSTCreator<CombatObject> scalar deleting dtor; set vtable, optionally free, return this.
+// sub_1408319d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterScript(unsigned int flags) {
     SKD_FN(1408319d0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1366,7 +1366,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_140831b30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, optionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterOffensive(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140831b30);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1401,7 +1401,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_140831c90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, conditionally free(this, 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterScript(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140831c90);
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -1438,7 +1438,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_140831df0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140831df0: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if flag&1, sized free of 8 bytes); returns this.
+// sub_140831df0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterOffensive(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140831df0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1513,7 +1513,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_1408320f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterOffensive>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408320f0: vptr store + conditional sized delete (scalar deleting dtor), returns this
+// sub_1408320f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterOffensive(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408320f0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1548,7 +1548,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_140832250  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, free this (size 8) if flag bit 0 set.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterScript(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140832250);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1621,7 +1621,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagi
 }
 
 // sub_140832510  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterScript>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140832510: IBSTCreator<CombatObject> scalar deleting dtor (vtbl store; if (flags&1) free(this, 8)); returns this
+// sub_140832510: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterScript(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140832510);
     // Install the IBSTCreator<CombatObject> vtable before any teardown.
@@ -1659,7 +1659,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_1408328f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408328f0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, conditional free of 8 bytes).
+// sub_1408328f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408328f0);
     // Install the CombatObject vtable pointer before any optional free.
@@ -1697,7 +1697,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_140832a60  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting destructor for IBSTCreator<CombatObject>: set vtable, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterWard(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140832a60);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1733,7 +1733,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_140838930  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optional sized delete, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140838930);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -1768,7 +1768,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_1408394d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterWard>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408394d0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional sized free, returns this).
+// sub_1408394d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterWard(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408394d0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -1837,7 +1837,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_14083b4f0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterRestore>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083b4f0: scalar deleting dtor for IBSTCreator<CombatObject>; frees with size 8 when flag bit 0 is set.
+// sub_14083b4f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterRestore(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083b4f0);
     // Reset the vtable pointer first, as the destructor does.
@@ -1911,7 +1911,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_14083b7b0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterRestore>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083b7b0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free of size 8, returns this)
+// sub_14083b7b0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterRestore(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14083b7b0);
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -1945,7 +1945,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_14083b910  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterRestore>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083b910: IBSTCreator<CombatObject> scalar deleting destructor (vftable store, optional sized free).
+// sub_14083b910: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterRestore(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083b910);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -2052,7 +2052,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_14083c070  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterSummon>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083c070: scalar deleting-dtor shape for IBSTCreator<CombatObject>: set vptr, conditionally free (size 8), return this.
+// sub_14083c070: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083c070);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -2121,7 +2121,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_14083c330  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterSummon>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083c330: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_14083c330: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterSummon(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083c330);
     // Reset the vptr to this class's vtable before any free.
@@ -2191,7 +2191,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_14083d1a0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterStagger>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083d1a0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional free of 8 bytes, return this)
+// sub_14083d1a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083d1a0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -2228,7 +2228,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_14083d550  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterStagger>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083d550: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional sized delete)
+// sub_14083d550: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14083d550);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -2263,7 +2263,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_14083dad0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14083dad0: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_14083dad0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterStagger(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14083dad0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -2434,7 +2434,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_140840130  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterDisarm>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140840130: IBSTCreator<CombatObject> scalar deleting dtor (sets vptr, optional free with size 8)
+// sub_140840130: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterDisarm(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140840130);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -2470,7 +2470,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_140840720  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterDisarm>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, optionally free(this, 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterDisarm(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140840720);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -2541,7 +2541,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_140841c20  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting destructor: set vptr, conditionally free via sized delete (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterCloak(unsigned int flags) {
     SKD_FN(140841c20);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -2579,7 +2579,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_140842050  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140842050: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, free if flag bit0)
+// sub_140842050: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140842050);
     // store the vtable pointer first, then free only when the delete flag (bit 0) is set
@@ -2616,7 +2616,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_140842590  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140842590: IBSTCreator<CombatObject> scalar deleting dtor (vftable store, optional free(this,8))
+// sub_140842590: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140842590);
     // Reset the vftable pointer first, then free when bit 0 of flags is set.
@@ -2655,7 +2655,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_140842b10  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140842b10: IBSTCreator<CombatObject> scalar deleting dtor (vptr set, optional sized delete)
+// sub_140842b10: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterCloak(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140842b10);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -2691,7 +2691,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagi
 }
 
 // sub_140842eb0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterCloak>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140842eb0: IBSTCreator<CombatObject> scalar deleting dtor (set vtable; if (flags&1) sized free)
+// sub_140842eb0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterCloak(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140842eb0);
     // Install the CombatObject vtable at the start of the object.
@@ -2729,7 +2729,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_140843d90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140843d90: IBSTCreator<CombatObject> scalar deleting dtor (sets vptr, optional sized free)
+// sub_140843d90: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterLight(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140843d90);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -2798,7 +2798,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_1408446c0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408446c0: scalar deleting dtor for IBSTCreator<CombatObject> (vftable store, optional sized free)
+// sub_1408446c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterLight(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408446c0);
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -2834,7 +2834,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_140844c20  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: sets vptr, conditionally frees (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterLight(unsigned int flags) {
     SKD_FN(140844c20);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -2869,7 +2869,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagi
 }
 
 // sub_140845140  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterLight>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr; if (flags & 1) free(this, 8); return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterLight(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140845140);
     // Install the IBSTCreator<CombatObject> vtable pointer before any free.
@@ -2905,7 +2905,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemMagic_CombatMagic
 }
 
 // sub_140845e40  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterInvisibility>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, conditionally free (size 8), return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140845e40);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -2940,7 +2940,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_140846360  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterInvisibility>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140846360: IBSTCreator<CombatObject> scalar deleting dtor (vtable store; if (flags&1) sized delete 8; return this)
+// sub_140846360: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140846360);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -3011,7 +3011,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_140846e30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterInvisibility>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting destructor for IBSTCreator<CombatObject>: set vptr, optionally free(this, 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140846e30);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -3118,7 +3118,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_1408485d0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vptr, conditionally free (size 8), return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408485d0);
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -3154,7 +3154,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_140848b50  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vptr, optionally sized-free this (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140848b50);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -3190,7 +3190,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_140849030  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140849030: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free with size 8).
+// sub_140849030: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140849030);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -3228,7 +3228,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagi
 }
 
 // sub_140849550  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterBoundItem>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140849550: IBSTCreator<CombatObject> scalar deleting dtor (vtbl store; free if flag&1)
+// sub_140849550: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140849550);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -3324,7 +3324,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemStaff_CombatMagic
 }
 
 // sub_140849d30  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterArmor>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140849d30: IBSTCreator<CombatObject> scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_140849d30: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemStaff_CombatMagicCasterArmor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140849d30);
     // Install this class's vtable pointer before any free.
@@ -3361,7 +3361,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemPotion_CombatMagi
 }
 
 // sub_140849e90  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterArmor>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting destructor for IBSTCreator<CombatObject>: set vtable, conditionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_CombatMagicCasterArmor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140849e90);
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -3398,7 +3398,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemScroll_CombatMagi
 }
 
 // sub_140849ff0  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterArmor>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_140849ff0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, conditional sized delete of 8 bytes, returns this)
+// sub_140849ff0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_CombatMagicCasterArmor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140849ff0);
     // Reset the vptr to the base IBSTCreator vtable before any free.
@@ -3474,7 +3474,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatInventoryItemShout_CombatMagic
 }
 
 // sub_14084a490  name: BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemShout,CombatMagicCasterTargetEffect>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vtable, free(this, 8) if flag bit 0, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_CombatMagicCasterTargetEffect(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14084a490);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -3536,7 +3536,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_14088f6c0() {
 }
 
 // sub_14088f7a0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_14088f7a0: IBSTCreator<CombatObject> scalar deleting dtor (vtable store, optional free of 8 bytes)
+// sub_14088f7a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_14088f7a0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14088f7a0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -3553,7 +3553,7 @@ CombatObject* BSTDerivedCreator::CreateFlank() {
 }
 
 // sub_1408938b0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408938b0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vtable, frees if (flags & 1), returns this.
+// sub_1408938b0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408938b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408938b0);
     // Store the class vtable into the object's first slot.
@@ -3597,7 +3597,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlankDistant(
 }
 
 // sub_140893d70  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_140893d70(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140893d70);
     // Vtable pointer is the first qword of the object.
@@ -3680,7 +3680,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_1408a40a0() {
 }
 
 // sub_1408a4190  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408a4190: scalar deleting dtor for IBSTCreator<CombatObject> (vtable store, conditional free of 8-byte object)
+// sub_1408a4190: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a4190(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408a4190);
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -3773,7 +3773,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408beb40(unsigned int flags 
 }
 
 // sub_1408cbe40  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408cbe40: IBSTCreator<CombatObject> scalar deleting dtor (vptr store; if (flags&1) free(this, 8)); returns this.
+// sub_1408cbe40: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408cbe40(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408cbe40);
     typedef void (*FreeFn)(void*, unsigned int);
@@ -3858,7 +3858,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFindCover() {
 }
 
 // sub_1408d53e0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable; if (flags&1) free(this, 8); return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408d53e0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408d53e0);
     // Store the IBSTCreator<CombatObject> vtable pointer in the object's first slot.
@@ -3933,7 +3933,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestStandard_CombatPath
 }
 
 // sub_1408e8e80  name: BSTDerivedCreator<CombatPathT<CombatPathRequestStandard,CombatPathDestinationRef>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e8e80: scalar deleting dtor for IBSTCreator<CombatObject>; sets vftable, frees if flags&1.
+// sub_1408e8e80: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestStandard_CombatPathDestinationRef(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408e8e80);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -3944,7 +3944,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestStandard_Com
 }
 
 // sub_1408e9030  name: BSTDerivedCreator<CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationLocations>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e9030: IBSTCreator<CombatObject> scalar deleting dtor (sets vtable, frees if flag bit 0).
+// sub_1408e9030: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestMultiGoal_CombatPathDestinationLocations(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e9030);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -3979,7 +3979,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestMultiGoal() {
 }
 
 // sub_1408e91c0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationRefs>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e91c0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional sized free of 8 bytes).
+// sub_1408e91c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestMultiGoal_CombatPathDestinationRefs(unsigned int flags) {
     SKD_FN(1408e91c0);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -4014,7 +4014,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestWeightedMultiGoal_C
 }
 
 // sub_1408e9370  name: BSTDerivedCreator<CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e9370: scalar deleting dtor for IBSTCreator<CombatObject>; sets vtable, frees 8-byte block if a2&1.
+// sub_1408e9370: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e9370);
     *(void**)this = IBSTCreator_CombatObject_vftable;
@@ -4058,7 +4058,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestWeightedMultiGoal_C
 }
 
 // sub_1408e9500  name: BSTDerivedCreator<CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e9500: scalar deleting dtor for IBSTCreator<CombatObject> (vtable store, optional free of 8 bytes, return this)
+// sub_1408e9500: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(unsigned int flags) {
     SKD_FN(1408e9500);
     *(char**)this = IBSTCreator_CombatObject_vftable;
@@ -4094,7 +4094,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestStraightPath() {
 }
 
 // sub_1408e96b0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e96b0: IBSTCreator<CombatObject> scalar deleting dtor (vptr store, optional sized free of 8 bytes)
+// sub_1408e96b0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestStraightPath(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(1408e96b0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;  // vptr store
@@ -4162,7 +4162,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestFlight_CombatPathDe
 }
 
 // sub_1408e9a30  name: BSTDerivedCreator<CombatPathT<CombatPathRequestFlight,CombatPathDestinationLocation>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// IBSTCreator<CombatObject> scalar deleting dtor: set vtable, free(this,8) if flag bit0
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestFlight_CombatPathDestinationLocation(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e9a30);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -4238,7 +4238,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestOrbit() {
 }
 
 // sub_1408e9de0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestOrbit,CombatPathDestinationLocation>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<CombatObject>: set vtable, conditionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestOrbit(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408e9de0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
@@ -4274,7 +4274,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestLanding() {
 }
 
 // sub_1408e9fb0  name: BSTDerivedCreator<CombatPathT<CombatPathRequestLanding,CombatPathDestinationLocation>,CombatObject>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<CombatObject>; the LE vtable of the class has the same number of slots and this function there; 187 of 187 other sourced functions in this slot have the name)
-// sub_1408e9fb0: scalar deleting dtor for IBSTCreator<CombatObject>; sets vptr, frees with size 8 if flag bit0.
+// sub_1408e9fb0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestLanding(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e9fb0);
     // Reset the vtable pointer first, then free when bit 0 (delete flag) is set.

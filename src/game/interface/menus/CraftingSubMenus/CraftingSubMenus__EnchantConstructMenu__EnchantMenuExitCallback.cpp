@@ -24,7 +24,7 @@ struct RefGuard_14091d830 {
 }
 
 // sub_14091d830  name: CraftingSubMenus::EnchantConstructMenu::EnchantMenuExitCallback::`scalar deleting destructor'  // src: LE_MAP (??_GEnchantMenuExitCallback@EnchantConstructMenu@CraftingSubMenus@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// IMessageBoxCallback scalar deleting-dtor body: release member at +0x10, set vtable, optional sized delete(0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/PtrWrapDeletingDtor.cpp)
 CraftingSubMenus__EnchantConstructMenu__EnchantMenuExitCallback* CraftingSubMenus__EnchantConstructMenu__EnchantMenuExitCallback::Destruct_14091d830(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14091d830);

@@ -1,6 +1,9 @@
 // BSPathingLOSMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingLOSMap.h
 #include "types/BSPathingLOSMap.h"
+#include "msvc_std.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include "types/BSNavmesh.h"
 #include "types/NavMeshSearchLOSContext.h"
@@ -8,6 +11,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "polymorphic_object.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_141203070.h"
 
@@ -42,10 +46,9 @@ struct Struct_141202bd0_self {
 };
 static_assert(sizeof(Struct_141202bd0_self) == 0x78, "Struct_141202bd0_self layout");
 }
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" char* BSTArrayBase_ctor(void* a) throw(...);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a) throw(...);
 extern "C" char DAT_14207b65c[];
-#define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 // sub_141202c70: if this->+0x30 is non-null, call sub_1415a743c(p,1); then sub_1404ebbf0(this+0x38); tail-return sub_140293b10(this+8).
 namespace {
 // Struct_141202c70_self_2: the part of an object this function uses; src: SHAPE (a view, used as BSPathingLOSMap by the code it comes from or goes to, field names from there)
@@ -61,24 +64,6 @@ struct Opaque_141202c70_child;
 extern "C" void BSTArray_dtor_ebbf0(void* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" long long BSTHashMap_dtor_93b10(void* self);
-namespace {
-// Struct_141202cb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141202cb0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char offsetTable[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202cb0_self) == 0x10, "Struct_141202cb0_self layout");
-}
-namespace {
-// Struct_141202cb0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202cb0_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202cb0_arr) == 0x18, "Struct_141202cb0_arr layout");
-}
 namespace {
 // Struct_141202cb0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202cb0_list {
@@ -117,83 +102,8 @@ struct Functor {
 };
 }
 namespace {
-// Struct_141202e40_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202e40_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202e40_newRef) == 0xC, "Struct_141202e40_newRef layout");
-}
-namespace {
-// Struct_141202e40_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202e40_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141202e40_oldRef) == 0x10, "Struct_141202e40_oldRef layout");
-}
-namespace {
-// Struct_141202e40_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202e40_outRef {
-    void* ptr;                          // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::pPtr)
-};
-static_assert(sizeof(Struct_141202e40_outRef) == 0x8, "Struct_141202e40_outRef layout");
-}
-namespace {
-// Struct_141202e40_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141202e40_bucketNode {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int accumLength;                 // 04  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202e40_bucketNode) == 0x10, "Struct_141202e40_bucketNode layout");
-}
-namespace {
 // BSPathingLOSMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathingLOSMap at the same offsets
-}
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
-namespace {
-// Struct_141202f50_oldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141202f50_oldRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202f50_oldRef) == 0x10, "Struct_141202f50_oldRef layout");
-}
-namespace {
-// Struct_141202f50_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202f50_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202f50_newRef) == 0xC, "Struct_141202f50_newRef layout");
-}
-namespace {
-// Struct_141202f50_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141202f50_outRef {
-    void* ptr;                          // 00  // src: FO4_PDB (confidence: medium) (BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>::pPtr)
-};
-static_assert(sizeof(Struct_141202f50_outRef) == 0x8, "Struct_141202f50_outRef layout");
-}
-namespace {
-// Struct_141202f50_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141202f50_e {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int matchOffset;                 // 04  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141202f50_e) == 0x10, "Struct_141202f50_e layout");
-}
-namespace {
-// Struct_141203070_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141203070_entry {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int offset;                 // 04  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141203070_entry) == 0x10, "Struct_141203070_entry layout");
 }
 namespace {
 // Struct_141203070_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -217,30 +127,66 @@ struct Obj141203110 {
 };
 }
 
+extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30
+extern "C" void sub_140533b50(void* table);  // the destructor of the table
+namespace {
+struct OffsetTable {  // BSTScatterTable
+    unsigned char unk00[0xC];
+    unsigned char sizes[8];  // the number of entries and the number of free ones
+    unsigned lastFreeIndex;
+    const void* sentinel;
+    void* unk20;
+    void* entries;
+    __forceinline OffsetTable() {
+        *(unsigned long long*)sizes = 0;
+        lastFreeIndex = 0;
+        sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+        entries = nullptr;
+    }
+    ~OffsetTable() { sub_140533b50(this); }
+};
+struct NavMeshAllocator {
+    void* data;
+    unsigned capacity;
+    __forceinline NavMeshAllocator() { BSTArrayHeapAllocator_ctor(this); }
+    ~NavMeshAllocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct NavMeshArray : NavMeshAllocator {
+    unsigned size;
+    unsigned pad14;
+    __forceinline NavMeshArray() { BSTArrayBase_ctor(&size); }
+};
+struct MapConstructor {
+    OffsetTable navMeshToOffset;
+    void* triangleScores;
+    NavMeshArray navMeshes;
+    unsigned long long totalTriangleCount;
+    unsigned unk58;
+    unsigned short unk5C;
+    unsigned origin[3];
+    float radius;
+    unsigned unk70;
+
+    __forceinline MapConstructor(const unsigned* center, float size) : triangleScores(nullptr) {
+        totalTriangleCount = 0;
+        unk58 = 0;
+        unk5C = 0;
+        origin[0] = center[0];
+        origin[1] = center[1];
+        origin[2] = center[2];
+        radius = size;
+        unk70 = 0;
+    }
+};
+static_assert(offsetof(MapConstructor, navMeshes) == 0x38 && offsetof(MapConstructor, origin) == 0x60, "BSPathingLOSMap layout");
+}
+
 // sub_141202bd0  name: BSPathingLOSMap::BSPathingLOSMap  // src: LE_MAP (??0BSPathingLOSMap@@QAE@VNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141202bd0: init object (vtbl at +0x18, sub-objects at +0x38/+0x48, copies int3 + float to +0x60..+0x70)
 char* BSPathingLOSMap::Construct_141202bd0(unsigned int* src /* src: GUESS (low) */, float value /* src: GUESS (medium) */) {
     SKD_FN(141202bd0);
-    char* self /* src: GUESS (medium) */ = (char*)this;
-    *(unsigned long long*)((Struct_141202bd0_self*)self)->tableSizes = 0;
-    ((Struct_141202bd0_self*)self)->lastFreeIndex = 0;
-    ((Struct_141202bd0_self*)self)->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;  // vtbl pointer
-    ((Struct_141202bd0_self*)self)->tableEntries = 0;
-    ((Struct_141202bd0_self*)self)->triangleScores = 0;
-    {
-        CALL(BSTArrayHeapAllocator_ctor(self + 0x38));  // src: GUESS (low)
-        CALL(BSTArrayBase_ctor(self + 0x48));  // src: GUESS (low)
-    }
-    ((Struct_141202bd0_self*)self)->totalTriangleCount = 0;
-    ((Struct_141202bd0_self*)self)->unk58 = 0;
-    ((Struct_141202bd0_self*)self)->unk5C = 0;
-    // copy three dwords from src, then the float value
-    ((Struct_141202bd0_self*)self)->originX = src[0];
-    ((Struct_141202bd0_self*)self)->originY = src[1];
-    ((Struct_141202bd0_self*)self)->originZ = src[2];
-    ((Struct_141202bd0_self*)self)->radius = value;
-    ((Struct_141202bd0_self*)self)->unk70 = 0;
-    return self;  // src: GUESS (low)
+    ((MapConstructor*)this)->MapConstructor::MapConstructor(src, value);
+    return (char*)this;
 }
 
 // sub_141202c70  name: BSPathingLOSMap::~BSPathingLOSMap  // src: FO4_PDB (??1BSPathingLOSMap@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 8.3 above the next one)
@@ -273,15 +219,15 @@ bool BSPathingLOSMap::Setup(void* list__p) {
         int id = obj->QNavmeshID();  // src: GUESS (medium) object id
         char inserted;  // src: GUESS (low) out flag for table insert
         // BSTScatterTable<int,int>::InsertOrAssign: record id -> current offset
-        BSTScatterTable_int_int_InsertOrAssign(((Struct_141202cb0_self*)self)->offsetTable, &id, total, &inserted);
+        BSTScatterTable_int_int_InsertOrAssign(&self->unk08, &id, total, &inserted);
         *total += ((Struct_141202cb0_i*)(((char**)list->navmeshes)[i]))->triangleCount;
         Struct_141202cb0_slot* slot = (Struct_141202cb0_slot*)((char**)list->navmeshes + i);  // src: GUESS (medium) element slot
-        Struct_141202cb0_arr* arr = (Struct_141202cb0_arr*)&self->navmeshes;  // src: GUESS (medium) counted reference array
+        clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->navmeshes;  // src: GUESS (medium) counted reference array
         Functor f = { vtbl_1417e16e8, (char*)arr };  // src: GUESS (medium) allocator functor
         // BSTArrayBase::ReserveSlot
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);  // src: GUESS (low) array slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (low) array slot index
         if (idx != 0xffffffffu) {
-            ((char**)arr->entries)[idx] = (char*)slot->navmesh;
+            ((char**)arr->data)[idx] = (char*)slot->navmesh;
             if (slot->navmesh)
                 _InterlockedIncrement((volatile long*)&slot->navmesh->unk08);
         }
@@ -301,38 +247,30 @@ bool BSPathingLOSMap::Setup(void* list__p) {
 char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GUESS (low) */, void* outRef__p, unsigned short* outRemainder /* src: GUESS (medium) */) {
     SKD_FN(141202e40);
     BSPathingLOSMap* self /* src: GUESS (medium) */ = (BSPathingLOSMap*)this;
-    Struct_141202e40_outRef* outRef /* src: GUESS (medium) */ = (Struct_141202e40_outRef*)outRef__p;
+    msvc::String* outRef /* src: GUESS (medium) */ = (msvc::String*)outRef__p;
   unsigned short accumLength = 0;  // src: GUESS (low)
   unsigned childIndex = 0;  // src: GUESS (low)
-  unsigned childHash;  // src: GUESS (low)
   if (self->navMeshesSize == 0) return 0;
   for (;;) {
     char* childNode = ((char**)self->navMeshesBuffer)[(unsigned long long)childIndex];  // src: GUESS (medium)
     unsigned childKey = (*(int (**)(void*))(*(char**)childNode + 8))(childNode);  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&childHash, childKey);
-    char* hashTable = (char*)self->navMeshToOffsetMap.entries;  // src: GUESS (medium)
-    if (!hashTable) return 0;
-    // Bucket index is the hash masked by (bucketCount - 1).
-    Struct_141202e40_bucketNode* bucketNode = (Struct_141202e40_bucketNode*)(hashTable + 0x10 * ((unsigned long long)(self->navMeshToOffsetMap.capacity - 1) & childHash));  // src: GUESS (medium)
-    if (!bucketNode->next) return 0;
-    while (bucketNode->key != childKey) {
-      bucketNode = (Struct_141202e40_bucketNode*)bucketNode->next;
-      if ((char*)bucketNode == (char*)self->navMeshToOffsetMap.sentinel) return 0;
-    }
-    if (bucketNode->accumLength <= position) {
+    unsigned int value;
+    if (!hash_map::TableOf<uint32_t, uint32_t>(self->navMeshToOffsetMap).Find(childKey, value))
+        return 0;
+    if (value <= position) {
       ++childIndex;
-      accumLength = bucketNode->accumLength;
+      accumLength = value;
       if (childIndex < self->navMeshesSize) continue;
     }
     break;
   }
   *outRemainder = position - accumLength;
-  Struct_141202e40_newRef* newRef = (Struct_141202e40_newRef*)((char**)self->navMeshesBuffer)[(unsigned long long)(childIndex - 1)];  // src: GUESS (medium)
-  Struct_141202e40_oldRef* oldRef = (Struct_141202e40_oldRef*)outRef->ptr;  // src: GUESS (medium)
+  CountedObject* newRef = (CountedObject*)((char**)self->navMeshesBuffer)[(unsigned long long)(childIndex - 1)];  // src: GUESS (medium)
+  CountedObject* oldRef = (CountedObject*)outRef->heapChars;  // src: GUESS (medium)
   if ((char*)newRef != (char*)oldRef) {
     // Take a reference on the new object before releasing the old one.
     if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
-    outRef->ptr = newRef;
+    outRef->heapChars = (char *)newRef;
     if (oldRef) {
       if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -341,12 +279,13 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
   return 1;
 }
 
+
 // sub_141202f50  name: BSPathingLOSMap::GetUnseenNavMeshAndTriangle  // src: FO4_PDB (?GetUnseenNavMeshAndTriangle@BSPathingLOSMap@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 10.6)
 // sub_141202f50: scan flagged indices, look up each object's key in a hash table, and on match write the 16-bit offset and swap the refcounted out-ptr.
 char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned short* outOffset /* src: GUESS (medium) */) {
     SKD_FN(141202f50);
     BSPathingLOSMap* self = this;
-    Struct_141202f50_outRef* outRef /* src: GUESS (medium) */ = (Struct_141202f50_outRef*)outRef__p;
+    msvc::String* outRef /* src: GUESS (medium) */ = (msvc::String*)outRef__p;
   unsigned i;  // src: GUESS (medium)
   if (self->navMeshesSize) {
     for (i = 0; i < self->totalTriangleCount; i++) {
@@ -356,39 +295,29 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
         for (;;) {
           void* obj = ((void**)self->navMeshesBuffer)[k];  // src: GUESS (medium)
           unsigned key = (*(unsigned (**)(void*))(*(char**)obj + 8))(obj);  // src: GUESS (medium)
-          unsigned hash;  // src: GUESS (medium)
-          BSCRC32_CRC_4Bytes(&hash, key);
-          char* tbl = (char*)self->navMeshToOffsetMap.entries;  // src: GUESS (medium)
-          if (!tbl) break;
-          unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->navMeshToOffsetMap.capacity - 1);  // src: GUESS (medium)
-          Struct_141202f50_e* e = (Struct_141202f50_e*)(tbl + bucket * 0x10);  // src: GUESS (medium)
-          if (!e->next) break;
-          // Walk the collision chain (next pointer at +8) until the key matches or the chain ends.
-          while (e->key != key) {
-            e = (Struct_141202f50_e*)e->next;
-            if ((char*)e == (char*)self->navMeshToOffsetMap.sentinel) goto next;
-          }
-          if (e->matchOffset <= i) {
+          unsigned int value;
+          if (!hash_map::TableOf<uint32_t, uint32_t>(self->navMeshToOffsetMap).Find(key, value))
+              break;
+          if (value <= i) {
             k++;
-            matchOffset = e->matchOffset;
+            matchOffset = value;
             if (k < (unsigned int)self->navMeshesSize) continue;
           }
           *outOffset = i - matchOffset;
-          Struct_141202f50_newRef* newRef = (Struct_141202f50_newRef*)((void**)self->navMeshesBuffer)[k - 1];  // src: GUESS (medium)
-          void* oldRef = outRef->ptr;  // src: GUESS (medium)
+          CountedObject* newRef = (CountedObject*)((void**)self->navMeshesBuffer)[k - 1];  // src: GUESS (medium)
+          void* oldRef = outRef->heapChars;  // src: GUESS (medium)
           if (newRef != oldRef) {
             // Take a ref on the new object before releasing the old one.
             if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
-            outRef->ptr = newRef;
+            outRef->heapChars = (char *)newRef;
             if (oldRef) {
-              if (_InterlockedExchangeAdd((volatile long*)((Struct_141202f50_oldRef*)oldRef)->refCount, -1) == 1)
+              if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldRef)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             }
           }
           return 1;
         }
       }
-    next:;
     }
   }
   return 0;
@@ -398,22 +327,10 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
 // sub_141203070: hash-map lookup of key a2 in table a1; returns a1[+0x30] + entry value, or 0 if absent.
 long long BSPathingLOSMap::GetArrayForNavMesh_03070(unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(141203070);
-  unsigned int hash;  // src: GUESS (medium)
-  BSCRC32_CRC_4Bytes(&hash, key);
-  char* buckets = (char*)this->navMeshToOffsetMap.entries;  // src: GUESS (medium)
-  if (!buckets)
-    return 0;
-  // bucket index = hash masked by (bucket count - 1); bucket count is at +0xC
-  Struct_141203070_entry* entry = &((Struct_141203070_entry*)buckets)[(hash & (unsigned int)(this->navMeshToOffsetMap.capacity - 1))];  // src: GUESS (medium)
-  if (!entry->next)
-    return 0;
-  while (entry->key != key) {
-    entry = (Struct_141203070_entry*)entry->next;
-    // reached the sentinel end node: key not present
-    if ((char*)entry == (char*)this->navMeshToOffsetMap.sentinel)
+  unsigned int value;
+  if (!hash_map::TableOf<uint32_t, uint32_t>(this->navMeshToOffsetMap).Find(key, value))
       return 0;
-  }
-  return (long long)(int64_t)this->triangleScores + (long long)entry->offset;
+  return (long long)(int64_t)this->triangleScores + (long long)value;
 }
 
 // sub_141203110  name: BSPathingLOSMap::ClearUnseenTriangles  // src: FO4_PDB (?ClearUnseenTriangles@BSPathingLOSMap@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 7.4 above the next one)

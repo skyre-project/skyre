@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LoadedAreaBound.cpp.
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpEntity.h"
 #include "types/hkpPhantom.h"
 #include "types/Actor.h"
 #include "types/MemoryManager.h"
@@ -35,22 +36,6 @@ namespace {
 struct Struct_LoadedAreaBound_unk70_el {
     unsigned char unk00[0x18];  // 00
 };
-}
-namespace {
-// Struct_140400180_motion: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140400180_motion {
-    unsigned char _pad_0[0x230];
-    float linearVelocity;  // 230  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140400180_motion) == 0x234, "Struct_140400180_motion layout");
-}
-namespace {
-// Struct_140400180_currentCell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140400180_currentCell {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_140400180_currentCell) == 0x41, "Struct_140400180_currentCell layout");
 }
 namespace {
 // Struct_140400180_body: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -91,15 +76,6 @@ struct Struct_140400180_col {
     unsigned int layer;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140400180_col) == 0x30, "Struct_140400180_col layout");
-}
-namespace {
-// Struct_140400180_p60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140400180_p60 {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140400180_p60) == 0x18, "Struct_140400180_p60 layout");
 }
 namespace {
 // Struct_140400180_phantom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -309,7 +285,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
     char slotActive;  // src: GUESS (medium)
     for (unsigned i = 0; i < 6; ++i, mask = mask + mask) {
         slotActive = 0;
-        if ((((Struct_140400180_currentCell*)this->currentCell)->cellFlags & 1) || i == 0)
+        if (((*(unsigned char*)&this->currentCell->cellFlags) & 1) || i == 0)
             slotActive = 1;
         Struct_140400180_phantom* phantom = (Struct_140400180_phantom*)((Struct_140400180_i*)(((char**)(&this->boundaryPhantoms))[(unsigned long long)i]))->phantom;
         ((hkpPhantom*)phantom)->ensureDeterministicOrder();
@@ -344,7 +320,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             char* actor = (ref->formType == FormType::kActorCharacter) ? ((char*)ref) : 0;
             if (!actor)
                 continue;
-            Struct_140400180_p60* cellRecord = (Struct_140400180_p60*)((Actor*)actor)->parentCell;  // src: GUESS (confidence: medium) (read off the code: member Actor)
+            TESObjectCELL* cellRecord = ((Actor*)actor)->parentCell;  // src: GUESS (confidence: medium) (read off the code: member Actor)
             if (cellRecord && ((cellRecord->formFlags >> 13) & 1))
                 continue;
             struct {
@@ -411,8 +387,8 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                     }
                 }
                 if (!skipImpulse) {
-                    Struct_140400180_motion* motion = (Struct_140400180_motion*)*(char**)&rb->referencedObject;
-                    const float* axis = motion ? (const float*)&motion->linearVelocity : (const float*)kVec4_Zero_copy2;
+                    hkpEntity* motion = (hkpEntity*)*(char**)&rb->referencedObject;
+                    const float* axis = motion ? &motion->motion.linearVelocity.x : (const float*)kVec4_Zero_copy2;
                     float s = this->bounceVelocityScale;
                     if (i != 1)
                         s = -s;

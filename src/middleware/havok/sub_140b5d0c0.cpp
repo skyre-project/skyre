@@ -1,12 +1,6 @@
 // name: enumerateAllConstraintsInIsland  // src: HAVOK_SDK (matching code (stage gap, score 0.800))
-
-namespace {
-// Struct_140b5d0c0_rdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b5d0c0_rdx {
-    unsigned char _pad_0[0x18];
-    char* constraintData;  // 18  src: GUESS (medium)
-};
-}
+#include "types/hkpConstraintInstance.h"
+#include "types/hkpPhysicsSystem.h"
 
 namespace {
 // Struct_140b5d0c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -42,8 +36,7 @@ static_assert(sizeof(Struct_140b5d0c0_rsi) == 0x110, "Struct_140b5d0c0_rsi layou
 extern "C" void* hkpPhysicsSystem_addConstraint(void* self, char* constraint);  // 140b7aee0
 
 // Walks nested child-pointer lists on a1 and calls sub_140b7aee0 for entries whose resolved tag != 0x19.
-struct Opaque_140b5d0c0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b5d0c0(Struct_140b5d0c0_a1* islandSet /* src: GUESS (medium) */, Opaque_140b5d0c0_a2* a2) {
+extern "C" void sub_140b5d0c0(Struct_140b5d0c0_a1* islandSet /* src: GUESS (medium) */, hkpPhysicsSystem* a2) {
     unsigned int zero = 0;
     unsigned int ebp = zero;
     if (islandSet->islandCount > 0) {
@@ -55,7 +48,7 @@ extern "C" void sub_140b5d0c0(Struct_140b5d0c0_a1* islandSet /* src: GUESS (medi
                 unsigned long long rbx = zero;
                 do {
                     char* rdx = (char*)rsi->constraints;
-                    Struct_140b5d0c0_rax* rax = (Struct_140b5d0c0_rax*)((Struct_140b5d0c0_rdx*)((char*)rdx + rbx))->constraintData;
+                    Struct_140b5d0c0_rax* rax = (Struct_140b5d0c0_rax*)((hkpConstraintInstance*)((char*)rdx + rbx))->data;
                     while (rax->constraintType >= 0x1A) {
                         rax = (Struct_140b5d0c0_rax*)rax->wrappedData;
                     }

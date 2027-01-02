@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140d261c0_v4) == 0x9C8, "Struct_140d261c0_v4 layout"
 }
 extern "C" void* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" unsigned long long GASValue_ToUInt32(char* v, void* vm);  // 140d0eff0
+extern "C" unsigned int GASValue_ToUInt32(char* v, void* vm);  // 140d0eff0
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d261c0(GASFnCall* fnCall) {

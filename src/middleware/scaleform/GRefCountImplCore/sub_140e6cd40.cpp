@@ -6,15 +6,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140e6cd40_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e6cd40_a1_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char changeHandler[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6cd40_a1_2) == 0x18, "Struct_140e6cd40_a1_2 layout");
-}
-
-namespace {
 // Struct_140e6cd40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e6cd40_a1 {
     unsigned char _pad_0[0x18];
@@ -38,9 +29,9 @@ extern "C" __int64 sub_140e6cd40(GImageInfo* self, GTexture* ptexture, int targe
         self->pImage = 0;
         GTexture* texture = self->pTexture;
         if (texture)
-            result = ((__int64 (*)(void*, void*))texture->vtbl->RemoveChangeHandler)(texture, ((Struct_140e6cd40_a1_2*)self)->changeHandler);
+            result = ((__int64 (*)(void*, void*))texture->vtbl->RemoveChangeHandler)(texture, (unsigned char*)&self->__vftable_GTexture_ChangeHandler);
         if (ptexture) {
-            ptexture->vtbl->AddChangeHandler(ptexture, ((Struct_140e6cd40_a1_2*)self)->changeHandler);
+            ptexture->vtbl->AddChangeHandler(ptexture, (unsigned char*)&self->__vftable_GTexture_ChangeHandler);
             result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&ptexture->RefCount, 1);
         }
         GTexture* reloadedTexture = self->pTexture;

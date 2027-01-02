@@ -1,17 +1,8 @@
 // name: fk09Wrapper::fk09Wrapper  // src: GUESS (confidence: low) (constructor setting two vtables, refcount on a2 incremented, flag stored at +0x38; class name unknow)
 // sub_140e6c140: constructor for a GRefCountImplCore-derived object (vtbl_141a3fcb0 / vtbl_141a3fce8)
 #include <stdint.h>
+#include "types/GImage.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140e6c140_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6c140_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140e6c140_a2) == 0x10, "Struct_140e6c140_a2 layout");
-}
 
 namespace {
 // Struct_140e6c140_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -35,7 +26,7 @@ extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3fcb0[];
 extern "C" char vtbl_141a3fce8[];
 
-extern "C" void* sub_140e6c140(Struct_140e6c140_self* object /* src: GUESS (low) */, Struct_140e6c140_a2* source /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+extern "C" void* sub_140e6c140(Struct_140e6c140_self* object /* src: GUESS (low) */, GImage* source /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     Struct_140e6c140_self* self = object;
     self->vtbl = vtbl_1418ef390;
     self->refCount = 1;
@@ -44,7 +35,7 @@ extern "C" void* sub_140e6c140(Struct_140e6c140_self* object /* src: GUESS (low)
     self->vtbl = vtbl_141a3fcb0;
     self->unk10 = vtbl_141a3fce8;
     if (source)
-        ++source->refCount;
+        ++source->RefCount;
     self->source = source;
     self->unk30 = 0;
     self->unk38 = flag;

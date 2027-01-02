@@ -40,15 +40,6 @@ struct TESFile;
 struct TESFullName;
 extern "C" void TESFullName_LoadFullNameChunk(TESFullName*, TESFile*);  // 1401e83d0
 struct BaseFormComponent;
-namespace {
-// Struct_140190a40_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140190a40_rhs {
-    unsigned char _pad_0[0x10];
-    unsigned char flags[0x2];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMarkerData)
-    unsigned short type;               // 12  src: GUESS (low) (field of MapMarkerData)
-};
-static_assert(sizeof(Struct_140190a40_rhs) == 0x14, "Struct_140190a40_rhs layout");
-}
 extern "C" bool TESFullName_CompareComponent(void*, BaseFormComponent*);  // 1401e8370
 namespace {
 // Struct_140190b50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -103,7 +94,7 @@ bool MapMarkerData::Compare(BaseFormComponent* rhs /* src: GUESS (low) */) {
     MapMarkerData* lhs /* src: GUESS (low) */ = this;
     if (TESFullName_CompareComponent(lhs, rhs))
         return true;
-    return lhs->flags != *((unsigned char*)((Struct_140190a40_rhs*)rhs)->flags) || lhs->type != ((Struct_140190a40_rhs*)rhs)->type;
+    return lhs->flags != *((unsigned char*)&((MapMarkerData*)rhs)->flags) || lhs->type != ((MapMarkerData*)rhs)->type;
 }
 
 // sub_140190b50  name: MapMarkerData::SetTravelLoc  // src: LE_MAP (matched by hand, confidence: medium: body, callers; MapMarkerData::SetTravelLoc: sets bit 1 (can travel to) of the marker's flags; AddToMap and EnableFastTravel call it)

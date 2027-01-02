@@ -14,6 +14,7 @@
 #include "types/_hk.h"
 #include "types/hkbGenerator.h"
 
+struct hkbGeneratorSyncInfo;
 struct hkbClipGenerator;
 struct hkbStateMachine;
 struct hkbVariableBindingSet;
@@ -84,7 +85,7 @@ struct BSOffsetAnimationGenerator : public hkbGenerator {
     float offsetRangeStart;                   // 6C  // src: EXE +0x6C (old: unk6C)
     float offsetRangeEnd;                     // 70  // src: EXE +0x70 (old: unk70)
     unsigned char _pad_74[0x4];
-    uint64_t boneOffsetAData;                 // 78  std::uint64_t  // src: EXE +0x78 (old: unk78)
+    hkbGeneratorSyncInfo* boneOffsetAData;    // 78  // src: EXE +0x78 (old: unk78)  // type src: FO4_PDB
     int32_t boneOffsetASize;                  // 80  std::int32_t  // src: EXE +0x80 (old: unk80)
     uint32_t boneOffsetACapacityAndFlags;     // 84  std::uint32_t  // src: EXE +0x84 (old: unk84)
     uint64_t boneIndexAData;                  // 88  std::uint64_t  // src: EXE +0x88 (old: unk88)

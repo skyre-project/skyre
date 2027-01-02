@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d88ce0: releases/refreshes a held object reference in a2-style context (decompiled from SkyrimSE 1.7.104.0)
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GFxTextHighlightInfo.h"
 #include <windows.h>
 
@@ -30,15 +31,6 @@ struct Struct_140d88ce0_v11 {
     char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88ce0_v11) == 0x28, "Struct_140d88ce0_v11 layout");
-}
-
-namespace {
-// Struct_140d88ce0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d88ce0_v15 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d88ce0_v15) == 0x14, "Struct_140d88ce0_v15 layout");
 }
 
 namespace {
@@ -111,8 +103,8 @@ extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
                         int styleCategory = GFx_StringToIMEStyleCategory(&styleText);
                         if (styleCategory < 5)
                             GASTextFieldProto_MakeStyle(object, (long long)((char*)&((GFxTextHighlightInfo*)imeCompositionStringStyles)[(long long)styleCategory]));
-                        Struct_140d88ce0_v15* styleNode = (Struct_140d88ce0_v15*)styleText;
-                        if (--styleNode->refCount == 0)
+                        GASStringNode* styleNode = (GASStringNode*)styleText;
+                        if (--(*(unsigned int*)&styleNode->RefCount) == 0)
                             GASStringNode_ReleaseNode((Obj*)styleNode);
                     }
                     unsigned int refCount = textFieldObject->refCount;

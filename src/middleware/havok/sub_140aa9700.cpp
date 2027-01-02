@@ -1,5 +1,6 @@
 // name: hkMultiThreadCheck::staticInit  // src: HAVOK_SDK (between matched neighbours of the same object 0.642, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkMultiThreadCheck::staticInit(hkMemoryAllocator *))
 // Init TLS-cached critical-section record; stores a1 and returns the lock record address.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryRouter.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>

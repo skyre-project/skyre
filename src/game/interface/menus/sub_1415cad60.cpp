@@ -55,9 +55,6 @@ static_assert(sizeof(Struct_1415cad60_unk190) == 0x9F, "Struct_1415cad60_unk190 
 }
 
 namespace {
-struct Struct_1415cad60_t110;
-}
-namespace {
 struct Struct_1415cad60_w180;
 }
 namespace {
@@ -89,7 +86,7 @@ struct Struct_1415cad60_self {
     char* salePriceText;                        // F0  src: GUESS (medium)
     void* ownedText;                        // F8  src: GUESS (medium)
     unsigned char _pad_100[0x10];
-    Struct_1415cad60_t110* bookmarkText;      // 110  src: GUESS (medium)
+    UI_Text* bookmarkText;      // 110  src: GUESS (medium)
     unsigned char isTitleTooWide;               // 118  src: GUESS (medium)
     unsigned char _pad_119[0x3];
     float scrollOffset;                       // 11C  src: GUESS (low)
@@ -126,15 +123,6 @@ struct Struct_1415cad60_unk00 {
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1415cad60_unk00) == 0x30, "Struct_1415cad60_unk00 layout");
-}
-
-namespace {
-// Struct_1415cad60_t110b: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415cad60_t110b {
-    unsigned char _pad_0[0xB9];
-    unsigned char unkB9[0x7];  // B9  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415cad60_t110b) == 0xC0, "Struct_1415cad60_t110b layout");
 }
 
 namespace {
@@ -265,21 +253,6 @@ struct Struct_1415cad60_wE8 {
     void* ref;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415cad60_wE8) == 0xE0, "Struct_1415cad60_wE8 layout");
-}
-
-namespace {
-// Struct_1415cad60_t110: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415cad60_t110 {
-    Struct_1415cad60_unk00* vtbl;      // 00  src: GUESS (medium)
-    unsigned char isVisible;                // 08  src: GUESS (medium)
-    unsigned char _pad_9[0xB1];
-    unsigned char unkBA;  // BA
-    unsigned char _pad_BB[0x1D];
-    void* ref;                        // D8  src: GUESS (low)
-    unsigned char isUpperCase;                // E0  src: GUESS (medium)
-    unsigned char _pad_E1[0x7];
-};
-static_assert(sizeof(Struct_1415cad60_t110) == 0xE8, "Struct_1415cad60_t110 layout");
 }
 
 namespace {
@@ -565,11 +538,11 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         (*(void (**)(char*, bool))(w1d8->vtbl)->unk28)((char*)w1d8, notCC);
 
     bool notCC2 = ((Struct_1415cad60_unk68*)self->itDesc)->unkE8 == 0;
-    Struct_1415cad60_t110* bookmarkWidget = self->bookmarkText;
-    if ((char*)bookmarkWidget->vtbl == vtbl_141b599b8)
-        bookmarkWidget->isVisible = notCC2;
+    UI_Text* bookmarkWidget = self->bookmarkText;
+    if ((char*)(*(Struct_1415cad60_unk00 **)bookmarkWidget) == vtbl_141b599b8)
+        bookmarkWidget->visible = notCC2;
     else
-        (*(void (**)(char*, bool))(bookmarkWidget->vtbl)->unk28)((char*)bookmarkWidget, notCC2);
+        (*(void (**)(char*, bool))((*(Struct_1415cad60_unk00 **)bookmarkWidget))->unk28)((char*)bookmarkWidget, notCC2);
 
     Struct_1415c9cc0* curItem = (Struct_1415c9cc0*)self->itDesc;
     if (!curItem->unkE8) {
@@ -580,9 +553,9 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         crt_sprintf_s_18990(buffer, 0x80u, "%d", ((Struct_1415cad60_unk68*)self->itDesc)->bookmarkCount);
         std_string_append_14530((u64*)&tmp, ": ", 2u);
         std_string_append_14530((u64*)&tmp, buffer, strlen(buffer));
-        UI_Text_SetText((UI_Text*)(self->bookmarkText), &tmp);
+        UI_Text_SetText(self->bookmarkText, &tmp);
 
-        UI_Text* bookmarkText = (UI_Text*)self->bookmarkText;
+        UI_Text* bookmarkText = self->bookmarkText;
         if (bookmarkText->isUpperCase) {
             DebugText* heldRef = bookmarkText->debugText;
             if (heldRef)
@@ -590,13 +563,13 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
             bookmarkText->debugText = nullptr;
             bookmarkText->isUpperCase = 0;
         }
-        Struct_1415cad60_t110* t110b = self->bookmarkText;
+        UI_Text* t110b = self->bookmarkText;
         if (t110b->unkBA) {
-            void* heldRef = t110b->ref;
+            void* heldRef = t110b->debugText;
             if (heldRef)
                 GRefCountNTSImpl_Release(heldRef);
-            t110b->ref = nullptr;
-            *(uint16_t*)((Struct_1415cad60_t110b*)t110b)->unkB9 = 0;
+            t110b->debugText = nullptr;
+            *(uint16_t*)&t110b->unkB9 = 0;
         }
         FreeStdStr(tmp);
         curItem = (Struct_1415c9cc0*)self->itDesc;

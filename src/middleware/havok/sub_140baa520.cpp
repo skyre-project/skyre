@@ -2,14 +2,9 @@
 // sub_140baa520: looks at one entry of an agent stream: how big the entry is, which kind of agent it holds (from its
 // process function), and for agents with children (convex list, shape collections) the child track, which is
 // serialized at once. Returns 0 when the entry is handled, 1 when it can't be saved.
+#include "types/hkpAgentEntry.h"
+#include "types/hkpProcessCollisionInput.h"
 namespace {
-struct Struct_140baa520_entry {  // hkpAgentEntry
-    unsigned char streamCommand;        // 00
-    unsigned char agentType;            // 01
-    unsigned char numContactPoints;     // 02
-    unsigned char size;                 // 03
-};
-static_assert(sizeof(Struct_140baa520_entry) == 0x4, "Struct_140baa520_entry layout");
 
 struct Struct_140baa520_agentFuncs {  // the dispatcher's agent3 functions for one agent type
     unsigned char unk00[0x8];
@@ -21,10 +16,6 @@ static_assert(sizeof(Struct_140baa520_agentFuncs) == 0x90, "Struct_140baa520_age
 struct Struct_140baa520_dispatcher {  // hkpCollisionDispatcher, as far as this function reads it
     unsigned char unk00[0x1D10];
     Struct_140baa520_agentFuncs agent3Funcs[1];  // 1D10
-};
-
-struct Struct_140baa520_input {  // hkpProcessCollisionInput
-    const Struct_140baa520_dispatcher* dispatcher;  // 00
 };
 
 // stream commands  // src: GUESS (low)
@@ -42,11 +33,11 @@ const int kOk = 0, kFailure = 1;
 }
 
 extern "C" int hkpCollisionDispatcher_GetAgentTypeFromProcessFunc(void* processFunc);  // 140baadb0: the kind of agent a process function belongs to
-extern "C" void* sub_140c31ab0(Struct_140baa520_entry* entry, unsigned char* agentData);  // hkConvexListAgent3: its child track
-extern "C" int sub_140baa910(void* track, const Struct_140baa520_input* input, void* serializedTrack);  // serializes a child track
+extern "C" void* sub_140c31ab0(hkpAgentEntry* entry, unsigned char* agentData);  // hkConvexListAgent3: its child track
+extern "C" int sub_140baa910(void* track, const hkpProcessCollisionInput* input, void* serializedTrack);  // serializes a child track
 
-extern "C" int sub_140baa520(Struct_140baa520_entry* entry /* src: GUESS (high) */, bool isNnEntry /* src: GUESS (high) */,
-                             const Struct_140baa520_input* input /* src: GUESS (high) */, int* entrySizeOut /* src: GUESS (high) */,
+extern "C" int sub_140baa520(hkpAgentEntry* entry /* src: GUESS (high) */, bool isNnEntry /* src: GUESS (high) */,
+                             const hkpProcessCollisionInput* input /* src: GUESS (high) */, int* entrySizeOut /* src: GUESS (high) */,
                              int* agentKindOut /* src: GUESS (medium) */, void** childTrackOut /* src: GUESS (high) */,
                              void* serializedTrack /* src: GUESS (medium) */) {
     *childTrackOut = nullptr;
@@ -77,7 +68,7 @@ extern "C" int sub_140baa520(Struct_140baa520_entry* entry /* src: GUESS (high) 
         headerBytes += kNnExtraBytes;
     unsigned char* agentData = (unsigned char*)entry + headerBytes;
 
-    const int kind = hkpCollisionDispatcher_GetAgentTypeFromProcessFunc(input->dispatcher->agent3Funcs[entry->agentType].processFunc);
+    const int kind = hkpCollisionDispatcher_GetAgentTypeFromProcessFunc(((Struct_140baa520_dispatcher *const)input->dispatcher)->agent3Funcs[entry->agentType].processFunc);
     *agentKindOut = kind;
     if (kind <= 0)
         return kFailure;

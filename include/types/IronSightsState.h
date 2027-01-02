@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/TESCameraState.h"
 
+struct NiAVObject;
 struct TESCamera;
 struct IronSightsState;
 
@@ -39,7 +40,7 @@ struct IronSightsState : public TESCameraState {
 
     // flat union member was: const IronSightsState_vtbl* vtbl;             // classhdr: vtable access
 
-    void* cameraObject;                       // 20  // src: FO4_PDB +0x20 (old: unk20)
+    NiAVObject* cameraObject;                 // 20  // src: FO4_PDB +0x20 (old: unk20)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update();                           // sub_1408f7700

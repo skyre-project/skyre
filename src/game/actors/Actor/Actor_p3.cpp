@@ -152,8 +152,6 @@ extern "C" float AIProcess_GetBreathTimer(AIProcess*);  // 1406f5220
 extern "C" bhkCharacterController* AIProcess_GetCharController(void*);  // 140722110
 extern "C" float bhkCharacterController_GetFallDistance(bhkCharacterController*);  // 141064a70
 extern "C" float CalcFallingDamage(TESObjectREFR*, float, float);  // 1406bd530
-// Opaque_14067de40_taskQueue: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14067de40_taskQueue;
 extern "C" void* DAT_1431df300;
 extern "C" void* DAT_143242650;
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue(void*);  // 1406e49e0
@@ -526,7 +524,7 @@ void Actor::QueueDeferredUpdate() {
     SKD_FN(14067de40);
     // Skip when obj is the sentinel global.
     if ((this) != TESObjectREFR_pPlayerRefr) {
-        Opaque_14067de40_taskQueue* taskQueue = (Opaque_14067de40_taskQueue*)this->Get3D2();  // src: GUESS (low)
+        NiAVObject* taskQueue = this->Get3D2();  // src: GUESS (low)
         if (taskQueue) {
             // TaskQueueInterface::ShouldUseTaskQueue gates the queued call.
             // Queued via TaskQueueInterface::PostAddRefMessage.

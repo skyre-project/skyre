@@ -59,7 +59,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 
 // sub_1405c8e40  name: InvisibilityEffect::InvisibilityEffect  // src: FO4_PDB (InvisibilityEffect::InvisibilityEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// InvisibilityEffect ctor: runs base ctor, sets vptr, returns this.
 InvisibilityEffect* InvisibilityEffect::Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c8e40);
     this->ValueModifierEffect::Construct(apCaster, apSpell, (long long)apEffect);
@@ -161,7 +160,7 @@ void InvisibilityEffect::Finish() {
 }
 
 // sub_1405c9270  name: InvisibilityEffect::~InvisibilityEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~InvisibilityEffect())
-// Scalar deleting destructor (size 0x98): base dtor, optional sized delete when flags&1, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 InvisibilityEffect* InvisibilityEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c9270);
     this->Destruct_1405bccd0();

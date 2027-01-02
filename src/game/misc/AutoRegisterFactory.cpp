@@ -16,7 +16,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationInterio
 }
 
 // sub_140457960  name: AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPointRadius,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPointRadius,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<IAIWorldLocation> scalar deleting dtor: set vptr, optionally free(this, 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationPointRadius(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457960);
     *((void**)this) = IBSTCreator_IAIWorldLocation_vftable;
@@ -26,7 +26,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationPointRa
 }
 
 // sub_140457990  name: AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationRefRadius,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationRefRadius,IAIWorldLocation>,BGSAIWorldLocationFactory>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting destructor for IBSTCreator<IAIWorldLocation>: set vtable, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSAIWorldLocationRefRadius(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140457990);
     *(void**)this = IBSTCreator_IAIWorldLocation_vftable;

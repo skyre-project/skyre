@@ -41,36 +41,6 @@ static_assert(sizeof(Struct_1404f9730_obj) == 0x10, "Struct_1404f9730_obj layout
 }
 
 namespace {
-// Struct_1404f9d50_guarded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f9d50_guarded {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404f9d50_guarded) == 0x10, "Struct_1404f9d50_guarded layout");
-}
-
-namespace {
-// Struct_141204210_aHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141204210_aHeld {
-    char* _refCount;                        // 00  src: GUESS (low) (field of BSPathingRequest)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141204210_aHeld) == 0x10, "Struct_141204210_aHeld layout");
-}
-
-namespace {
-// Struct_141204210_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141204210_held {
-    char* _refCount;                        // 00  src: GUESS (low) (field of BSPathingRequest)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141204210_held) == 0x10, "Struct_141204210_held layout");
-}
-
-namespace {
 // Struct_1404f9730_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f9730_this {
     unsigned char _pad_0[0x8];
@@ -156,7 +126,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestClosePoint(
 }
 
 // sub_1404f9800  name: AutoRegisterPathBuilderFactory<PathingRequestClosePoint,`anonymous namespace'::PathBuilderClosePointPath>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilderFactoryBase; the LE vtable of the class has the same number of slots and this function there; 25 of 25 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IPathBuilderFactoryBase: set vptr, conditionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestClosePoint(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(1404f9800);
     *(void**)this = IPathBuilderFactoryBase_vftable;
@@ -176,12 +146,12 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequest(char** ppO
         held = (BSPathingRequest*)*ppObj;
         if (held)
             _InterlockedIncrement((volatile long*)&held->_refCount);
-        Struct_1404f9d50_guarded* guarded = (Struct_1404f9d50_guarded*)held;  // src: GUESS (medium)
+        BSPathingRequest* guarded = held;  // src: GUESS (medium)
         if (held)
             _InterlockedIncrement((volatile long*)&held->_refCount);
         {
             RefGuard g((char**)&guarded, ref);  // src: GUESS (low)
-            if (guarded && _InterlockedExchangeAdd((volatile long*)&guarded->refCount, -1) == 1)
+            if (guarded && _InterlockedExchangeAdd((volatile long*)&guarded->_refCount, -1) == 1)
                 ((PolymorphicObject*)guarded)->DeletingDtor(1);
             guardResult = g.get();
         }
@@ -199,7 +169,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequest(char** ppO
 }
 
 // sub_1404f9e60  name: AutoRegisterPathBuilderFactory<PathingRequest,`anonymous namespace'::PathBuilderPathingRequest>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilderFactoryBase; the LE vtable of the class has the same number of slots and this function there; 25 of 25 other sourced functions in this slot have the name)
-// Scalar deleting destructor shape for IPathBuilderFactoryBase: sets vtable, conditionally frees via sub_1415a743c.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequest(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f9e60);
     *((void**)this) = IPathBuilderFactoryBase_vftable;
@@ -284,7 +254,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestRotate(char
 }
 
 // sub_1404fa120  name: AutoRegisterPathBuilderFactory<PathingRequestRotate,`anonymous namespace'::PathBuilderRotatePath>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathBuilderFactoryBase; the LE vtable of the class has the same number of slots and this function there; 25 of 25 other sourced functions in this slot have the name)
-// sub_1404fa120: IPathBuilderFactoryBase scalar deleting dtor (set vtable; if (flags&1) free(this, 8)).
+// sub_1404fa120: Destroys the object; the caller's flag says whether its memory is freed too.
 AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_PathingRequestRotate(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404fa120);
     // Reset the object's vtable pointer before any free.
@@ -304,15 +274,15 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_BSPathingRequest(char** o
         char* obj = *objRef;  // src: GUESS (medium)
         int kind = (*(int (**)(void*))(*(char**)obj + 8))(obj);  // src: GUESS (medium)
         if (kind == BSPathingRequest_GetClassType()) {
-            Struct_141204210_held* held = (Struct_141204210_held*)*objRef;  // src: GUESS (medium)
+            BSPathingRequest* held = (BSPathingRequest*)*objRef;  // src: GUESS (medium)
             if (held)
-                _InterlockedIncrement((volatile long*)&held->refCount);
+                _InterlockedIncrement((volatile long*)&held->_refCount);
             PathCtx ctx;  // src: GUESS (medium)
             // ctx takes its own references on held and bVal; they are dropped after the builder call.
             ctx.vt = (void**)BSPathBuilder_vftable;
             ctx.a = (char*)held;
             if (held)
-                _InterlockedIncrement((volatile long*)&held->refCount);
+                _InterlockedIncrement((volatile long*)&held->_refCount);
             volatile long* bVal = *bRef;  // src: GUESS (medium)
             ctx.b = bVal;
             if (bVal)
@@ -326,11 +296,11 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_BSPathingRequest(char** o
                 BSPathingSolution_dtor((char*)bHeld);
                 operator_delete_sized((void*)bHeld, 0xb0);
             }
-            Struct_141204210_aHeld* aHeld = (Struct_141204210_aHeld*)ctx.a;  // src: GUESS (medium)
-            if (aHeld && _InterlockedExchangeAdd((volatile long*)&aHeld->refCount, -1) == 1) {
+            BSPathingRequest* aHeld = (BSPathingRequest*)ctx.a;  // src: GUESS (medium)
+            if (aHeld && _InterlockedExchangeAdd((volatile long*)&aHeld->_refCount, -1) == 1) {
                 ((PolymorphicObject*)aHeld)->DeletingDtor(1);
             }
-            if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1) {
+            if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1) {
                 ((PolymorphicObject*)held)->DeletingDtor(1);
             }
         } else {

@@ -6,6 +6,7 @@
 // with sub_1402fa220 as the fallback lookup). Afterwards it recurses into every child of p2 (vtbl[3] array, count +0x122).
 // Handler selection follows the decompile; the record field packing is approximate.
 #include "types/Struct_1402e9b20.h"
+#include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include "types/bhkCollisionObject.h"
 #include "types/bhkNiCollisionObject.h"
@@ -40,17 +41,6 @@ struct Struct_1402e9b20_chain {
 static_assert(sizeof(Struct_1402e9b20_chain) == 0x18, "Struct_1402e9b20_chain layout");
 }
 
-namespace {
-// Struct_1402e9b20_kids: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402e9b20_kids {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short count;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1402e9b20_kids) == 0x128, "Struct_1402e9b20_kids layout");
-}
 extern "C" void* bhkCollisionObject_func(bhkCollisionObject* o);  // 1402fa190
 extern "C" void* sub_1402fa220(Struct_1402e9b20* o);
 extern "C" void hkNiTriStripsShape_setTransformAndUpdateAabb(void* obj, void* rec);  // 141084250
@@ -138,12 +128,12 @@ extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiA
     (void)altRef;
     (void)chainIdx;
 
-    Struct_1402e9b20_kids* kids = (Struct_1402e9b20_kids*)((void* (*)(void*))(*(const NiAVObject_vtbl**)node)->AsNode)(node);  // vtbl[3] child array; class: GUESS (confidence: medium) (read, not recorded)
-    if (kids && kids->count != 0) {
-        unsigned long long count = kids->count;  // child count
+    NiNode* kids = (NiNode*)((void* (*)(void*))(*(const NiAVObject_vtbl**)node)->AsNode)(node);  // vtbl[3] child array; class: GUESS (confidence: medium) (read, not recorded)
+    if (kids && kids->children.freeIdx != 0) {
+        unsigned long long count = kids->children.freeIdx;  // child count
         unsigned long long off = 0;  // byte offset into child pointer array
         do {
-            sub_1402e9b20(ctx, (NiAVObject*)(*(char**)((char*)kids->children + off)));
+            sub_1402e9b20(ctx, (NiAVObject*)(*(char**)((char*)kids->children.data + off)));
             off += 8;
             count--;
         } while (count != 0);

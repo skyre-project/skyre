@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db28a0: if a1 passes the String tag check, retarget a1's slot to the object from sub_140d0ac90 with refcount handling; else tail-call sub_140d0dd80.
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
 #include "types/GASFnCall.h"
 #include "global_names.h"
 
@@ -14,23 +15,6 @@ struct Struct_140db28a0_p {
 static_assert(sizeof(Struct_140db28a0_p) == 0x50, "Struct_140db28a0_p layout");
 }
 
-namespace {
-// Struct_140db28a0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db28a0_result {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db28a0_result) == 0x14, "Struct_140db28a0_result layout");
-}
-
-namespace {
-// Struct_140db28a0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db28a0_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db28a0_v8) == 0x14, "Struct_140db28a0_v8 layout");
-}
 struct Obj {
     char d[0x10];
     int rc;
@@ -53,11 +37,11 @@ extern "C" long long sub_140db28a0(GASFnCall* fnCall) {
         if (rb->T >= 5)
             GASValue_DropRefs(rb);
         rb->T = 5;
-        Struct_140db28a0_result* result = (Struct_140db28a0_result*)*upperText;
+        GASStringNode* result = (GASStringNode*)*upperText;
         rb->payload = result;
-        ++result->refCount;
-        Struct_140db28a0_v8* upperHolder = (Struct_140db28a0_v8*)upperStorage;
-        if ((upperHolder->refCount)-- == 1)
+        ++result->RefCount;
+        GASStringNode* upperHolder = (GASStringNode*)upperStorage;
+        if ((upperHolder->RefCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)upperHolder);
         return (long long)result;
     } else {

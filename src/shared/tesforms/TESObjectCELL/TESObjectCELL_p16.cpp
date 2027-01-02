@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSHandleRefObject.h"
+#include "types/_nested.h"
 #include "types/LOADED_CELL_DATA.h"
 #include "types/CellMopp.h"
 #include "types/TESObjectCELL.h"
@@ -21,16 +22,7 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
 #include "types/TESObjectLAND.h"
-
-namespace {
-// Struct_1402c31f0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c31f0_lock {
-    unsigned char _pad_0[0x1];
-    unsigned char unk01[0x3];           // 01  src: SHAPE (embedded object: address only)
-    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c31f0_lock) == 0x8, "Struct_1402c31f0_lock layout");
-}
+#include "round_down.h"
 
 // Opaque_1402c1720_capturePtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c1720_capturePtr;
@@ -308,7 +300,7 @@ __int64 TESObjectCELL::ForEachRefInRadius(__int64 argA /* src: GUESS (low) */, f
     TagScope_1402c31f0 tag((char*)tlsBase);
     float radiusSq = radius * radius;  // src: GUESS (medium)
     // Raw lock word at +0x120 (the header names this field worldSpace; treated here as a lock).
-    Struct_1402c31f0_lock* lock = (Struct_1402c31f0_lock*)((char*)this + 0x120);  // src: GUESS (medium)
+    clib::BSSpinLock* lock = (clib::BSSpinLock*)((char*)this + 0x120);  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     void* argBuf[8];  // src: GUESS (medium)
     argBuf[0] = (void*)argA;
@@ -347,15 +339,11 @@ bool TESObjectCELL::IsPointInCellExterior(float* pos /* src: GUESS (high) */) {
         gy = grid[1];
     }
     float x = pos[0];  // src: GUESS (high) x component of pos
-    float fx = (float)(int)x;  // src: GUESS (medium) floor of x
-    if (x - fx < 0.0f)
-        fx -= 1.0f;
+    float fx = RoundDown(x);  // src: GUESS (medium) floor of x
     if (((int)fx >> 12) != gx)
         return false;
     float y = pos[1];  // src: GUESS (high) y component of pos
-    float fy = (float)(int)y;  // src: GUESS (medium) floor of y
-    if (y - fy < 0.0f)
-        fy -= 1.0f;
+    float fy = RoundDown(y);  // src: GUESS (medium) floor of y
     return ((int)fy >> 12) == gy;
 }
 

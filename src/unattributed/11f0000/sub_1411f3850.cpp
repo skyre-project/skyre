@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_1411f3850_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,34 +34,16 @@ struct Struct_1411f3850_p {
 static_assert(sizeof(Struct_1411f3850_p) == 0x8A, "Struct_1411f3850_p layout");
 }
 
-namespace {
-struct Struct_1411f3850_node;
-}
-
-namespace {
-// Struct_1411f3850_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f3850_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    Struct_1411f3850_entry* mappedValue;      // 08  src: GUESS (medium)
-    Struct_1411f3850_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f3850_node) == 0x18, "Struct_1411f3850_node layout");
-}
 
 namespace {
 // Struct_1411f3850_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3850_table {
-    unsigned char _pad_0[0x10A4];
-    unsigned int capacity;  // 10A4  src: GUESS (medium)
-    unsigned char _pad_10A8[0x8];
-    void* sentinel;  // 10B0  src: GUESS (medium)
-    unsigned char _pad_10B8[0x8];
-    void* buckets;  // 10C0  src: GUESS (low)
+    unsigned char _pad_0[0x1098];       // 00
+    clib::BSTScatterTable map;          // 1098
 };
 static_assert(sizeof(Struct_1411f3850_table) == 0x10C8, "Struct_1411f3850_table layout");
 }
 
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0: CRC32Calculator::SizeOf64
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250: BSReadWriteLock::LockForRead
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510: BSReadWriteLock::UnlockForRead
 
@@ -73,31 +57,21 @@ struct Ref {
 };
 }
 
-extern "C" bool sub_1411f3850(s64* ownerPtr /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */) {
+extern "C" bool sub_1411f3850(s64* ownerPtr /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */) throw(...) {
     Ref g;  // src: GUESS (low)
     g.p = 0;
     Struct_1411f3850_table* table = (Struct_1411f3850_table*)(*ownerPtr);  // src: GUESS (medium)
     char* lockAddr = (char*)((Struct_1411f3850_table_2*)table)->lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(lockAddr);
     unsigned long long key = *keyPtr;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, key);
-    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
-    if (buckets) {
-        Struct_1411f3850_node* node = (Struct_1411f3850_node*)(buckets + 0x18ull * (hash & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
-        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->sentinel) {  // src: GUESS (low)
-            if (node->key == key) {
-                Struct_1411f3850_entry* entry = node->mappedValue;  // src: GUESS (medium)
-                if (entry) {
-                    g.p = (char*)entry;
-                    _InterlockedIncrement((volatile long*)&entry->refCount);
-                    lockAddr = (char*)((Struct_1411f3850_table_2*)table)->lock;
-                }
-                ((Struct_1411f3850_p*)g.p)->isRequested = 1;
-                break;
-            }
-            node = node->next;
+    Struct_1411f3850_entry* entry;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint64_t, Struct_1411f3850_entry*>(table->map).Find(key, entry)) {
+        if (entry) {
+            g.p = (char*)entry;
+            _InterlockedIncrement((volatile long*)&entry->refCount);
+            lockAddr = (char*)((Struct_1411f3850_table_2*)table)->lock;
         }
+        ((Struct_1411f3850_p*)g.p)->isRequested = 1;
     }
     if (lockAddr)
         BSReadWriteLock_UnlockForRead(lockAddr);

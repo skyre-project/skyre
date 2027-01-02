@@ -5,6 +5,7 @@
 // makes sure the key's slot has an element (sub_140e92f80), tagging links with bit 30. Finally pops the run
 // record from the 0x1C-byte pool (a1+0x238/0x250/0x258) when it is the last one.
 #include "types/GTessellator__ScanChainType.h"
+#include "types/GTessellator__BaseLineType.h"
 #include "types/Struct_140e900e0.h"
 #include "types/Struct_140e8fa10.h"
 
@@ -39,16 +40,6 @@ struct Struct_140e8fa10_a2 {
 static_assert(sizeof(Struct_140e8fa10_a2) == 0x10, "Struct_140e8fa10_a2 layout");
 }
 
-namespace {
-// Struct_140e8fa10_v29: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e8fa10_v29 {
-    unsigned char _pad_0[0xC];
-    unsigned int lastVertex;                 // 0C  src: GUESS (low)
-    unsigned int firstChain;                 // 10  src: GUESS (medium)
-    int chainCount;                          // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e8fa10_v29) == 0x18, "Struct_140e8fa10_v29 layout");
-}
 extern "C" long long GTessellator_growMonotone(unsigned long long* self, unsigned long long* tessellatorMonotoneType, int vertex);  // 140e91320
 extern "C" char* GTessellator_startMonotone_92f80(char* self, int style);  // 140e92f80
 
@@ -64,12 +55,12 @@ inline void Link(char* a1, char* node, unsigned v) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e8fa10(Struct_140e8fa10_a1* self, GTessellator__ScanChainType* chain /* src: GUESS (medium) */, unsigned int targetVertex /* src: GUESS (medium) */) {
     Struct_140e900e0* n0 = (Struct_140e900e0*)(void*)chain->monotone;
-    Struct_140e8fa10_v29* unk18 = (Struct_140e8fa10_v29*)n0->unk18;
+    GTessellator__BaseLineType* unk18 = (GTessellator__BaseLineType*)n0->unk18;
     unsigned int style = n0->unk14;
     n0->unk18 = 0;
     unsigned int unk10 = unk18->firstChain;
-    unsigned int unk0C = unk18->lastVertex;
-    int unk14 = unk18->chainCount;
+    unsigned int unk0C = unk18->vertexRight;
+    int unk14 = unk18->numChains;
     unsigned int nextLink = *(unsigned int*)KeyAt((char*)self, unk10);
     Link((char*)self, (char*)(void*)chain->monotone, nextLink);
     Link((char*)self, (char*)(void*)chain->monotone, targetVertex);

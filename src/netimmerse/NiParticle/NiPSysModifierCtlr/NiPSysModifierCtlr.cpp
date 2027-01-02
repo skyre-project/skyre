@@ -1,6 +1,7 @@
 // NiPSysModifierCtlr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysModifierCtlr.h
 #include "types/NiCloningProcess.h"
+#include "types/PSysModifierListNode.h"
 #include "ref_release.h"
 #include "types/NiSingleInterpController.h"
 #include "types/NiPSysModifierCtlr.h"
@@ -32,7 +33,6 @@ static_assert(sizeof(Struct_140fa0d30_node) == 0x10, "Struct_140fa0d30_node layo
 }
 
 namespace {
-struct Struct_140fa0d30_cur;
 struct Struct_140fa0d30_entry;
 }
 
@@ -45,16 +45,6 @@ struct Struct_140fa0b70_ownerCtlr {
     unsigned long long unk58;  // 58
 };
 static_assert(sizeof(Struct_140fa0b70_ownerCtlr) == 0x60, "Struct_140fa0b70_ownerCtlr layout");
-}
-
-namespace {
-// Struct_140fa0d30_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa0d30_cur {
-    Struct_140fa0d30_cur* next;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    Struct_140fa0d30_entry* modifier;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa0d30_cur) == 0x18, "Struct_140fa0d30_cur layout");
 }
 
 namespace {
@@ -249,7 +239,7 @@ NiPSysModifierCtlr* NiPSysModifierCtlr::Construct_140fa0cf0() {
 char NiPSysModifierCtlr::InterpTargetIsCorrectType(char* list /* src: GUESS (low) */) {
     SKD_FN(140fa0d30);
     Struct_140fa0d30_node* node;  // src: GUESS (low)
-    Struct_140fa0d30_cur* cur;  // src: GUESS (low)
+    PSysModifierListNode* cur;  // src: GUESS (low)
     Struct_140fa0d30_entry* entry;  // src: GUESS (low)
     if (!list)
         return 0;
@@ -265,11 +255,11 @@ char NiPSysModifierCtlr::InterpTargetIsCorrectType(char* list /* src: GUESS (low
         return 0;
     if (!this->target)
         return 0;
-    cur = (Struct_140fa0d30_cur*)((Struct_140fa0d30_list*)list)->modifierListHead;
+    cur = (PSysModifierListNode*)((Struct_140fa0d30_list*)list)->modifierListHead;
     if (!cur)
         return 0;
     for (;;) {
-        entry = cur->modifier;
+        entry = (Struct_140fa0d30_entry *)cur->modifier;
         cur = cur->next;
         if (entry) {
             if ((char*)entry->name == (char*)(*(void**)&this->modifierName))

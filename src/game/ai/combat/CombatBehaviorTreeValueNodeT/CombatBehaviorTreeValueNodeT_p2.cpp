@@ -48,7 +48,7 @@ extern "C" void* CombatBehaviorTree_GetAttacker(void*);  // 1408742a0
 extern "C" void* CombatBehaviorController_GetCurrentAttacker();  // 14086ec30
 
 // sub_1408b39d0  name: CombatBehaviorTreeValueNodeT::`scalar deleting destructor'  // src: FO4_PDB (order: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatState,bool __cdecl CombatState::*voidconst __ptr64>,OpNot>,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorFunc2<float __cdecl*TESObjectREFR const * __ptr64,TESObjectREFR const * __ptr64,CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBehaviorTarget>,float,OpLessThan> >,OpAnd> > >::`scalar deleting destructor'; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
-// sub_1408b39d0: scalar deleting destructor (base dtor, optional free of 0x50-byte object, return this)
+// sub_1408b39d0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_1408b39d0(unsigned int flags) {
     SKD_FN(1408b39d0);
     this->Destruct();

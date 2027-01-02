@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/NiObject.h"
 
+struct NiBoolKey;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -91,7 +92,7 @@ struct NiBoolData : public NiObject {
 
     uint32_t numKeys;                         // 10  std::uint32_t  // src: FNV_XBOX_PDB
     unsigned char _pad_14[0x4];
-    void* pkKeys;                             // 18  NiBoolKey*  // src: FNV_XBOX_PDB
+    NiBoolKey* pkKeys;                        // 18  NiBoolKey*  // src: FNV_XBOX_PDB  // type src: FO4_PDB
     int32_t type;                             // 20  std::int32_t  // src: FNV_XBOX_PDB
     uint8_t keySize;                          // 24  std::uint8_t  // src: FNV_XBOX_PDB
     unsigned char _pad_25[0x3];

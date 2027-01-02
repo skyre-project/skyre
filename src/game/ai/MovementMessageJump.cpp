@@ -2,6 +2,7 @@
 // Layout: types/MovementMessageJump.h
 #include "static_name_hash.h"
 #include "types/IMovementParameters.h"
+#include "types/BSPathingRequest.h"
 #include "types/Struct_14121b450.h"
 #include "types/MovementMessageJump.h"
 #include "types/IPathFollowerAction.h"
@@ -10,38 +11,14 @@
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14121b450_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14121b450_unk18 {
-    unsigned char _pad_0[0xF8];
-    void* defaultParameters;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14121b450_unk18) == 0x100, "Struct_14121b450_unk18 layout");
-}
 extern "C" char DAT_141ac4f70[];
 extern "C" char DAT_141ac4fa8[];
 extern "C" void IPathFollowerAction_dtor(void** a);  // 1411d2460
 extern "C" void MovementMessage_dtor(void** a);  // 141236d50
 extern "C" float IMovementState_DenormalizeSpeed(void* self, float v);  // 1411d6ac0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_14121b2e0_self: the part of an object this function uses; src: SHAPE (a view, used as MovementMessageJump by the code it comes from or goes to, field names from there)
-struct Struct_14121b2e0_self {
-    unsigned char _pad_0[0x18];
-    float jumpHeight;  // 18
-};
-static_assert(sizeof(Struct_14121b2e0_self) == 0x1C, "Struct_14121b2e0_self layout");
-}
 extern "C" char vtbl_141ac4f70[];
 extern "C" char vtbl_141ac4fa8[];
-namespace {
-// Struct_14121b430_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14121b430_a1 {
-    unsigned char _pad_0[0x10];
-    unsigned char pathFollowerAction[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14121b430_a1) == 0x18, "Struct_14121b430_a1 layout");
-}
 // sub_14121b4a0: reads float at a2 + 0x40, adds 1.0f, stores to *a3, returns true
 namespace {
 // Struct_14121b4a0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -66,7 +43,7 @@ void MovementMessageJump::Destruct() {
 // sub_14121b450: virtual float query via a2->0x18->0xF8, forwards to sub_1411d6ac0, stores float result to *a3, returns true
 bool MovementMessageJump::Prepare(Struct_14121b450* arUpdateData /* name src: FO4_PDB */, float* arOutPrepareData /* name src: FO4_PDB */) {
     SKD_FN(14121b450);
-    void* obj = ((Struct_14121b450_unk18*)arUpdateData->unk18)->defaultParameters;  // src: GUESS (medium) obj: sub-object at +0xF8 of query->0x18
+    void* obj = ((BSPathingRequest*)arUpdateData->unk18)->defaultParameters;  // src: GUESS (medium) obj: sub-object at +0xF8 of query->0x18
     float v = ((IMovementParameters*)obj)->GetMaxSpeed();  // src: GUESS (medium) v: virtual slot 1 result
     float r = IMovementState_DenormalizeSpeed(arUpdateData->movementState, v);  // src: GUESS (medium) r: value returned by sub_1411d6ac0
     *arOutPrepareData = r;  // output written through the caller's pointer
@@ -92,7 +69,7 @@ MovementMessageJump* MovementMessageJump::Construct_14121b2e0(float jumpHeight /
     this->_refCount = 0;
     (*(void**)this) = vtbl_141ac4f70;
     *(void**)&static_cast<IPathFollowerAction&>(*this) = vtbl_141ac4fa8;
-    ((Struct_14121b2e0_self*)this)->jumpHeight = jumpHeight;
+    (*(float*)&this->jumpHeight) = jumpHeight;
     return this;
 }
 
@@ -119,8 +96,7 @@ int64_t MovementMessageJump::Read_14121b410(PathingStreamLoadGame* reader /* src
 // sub_14121b430: null-safe base pointer adjustment (+0x10)
 IPathFollowerAction* MovementMessageJump::GetPathFollowerActionInterface() {
     SKD_FN(14121b430);
-    Struct_14121b430_a1* message = (Struct_14121b430_a1*)this;
-    return (IPathFollowerAction*)(message ? (char*)&message->pathFollowerAction : nullptr);
+    return (IPathFollowerAction*)(this ? (char*)&static_cast<IPathFollowerAction&>(*this) : nullptr);
 }
 
 // sub_14121b4a0  name: MovementMessageJump::Execute  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IPathFollowerAction; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)

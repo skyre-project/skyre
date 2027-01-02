@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkpStorageExtendedMeshShape ctor/dtor-body: reset vtables, release arrays, tail-call base dtor.
 #include "types/hkpStorageExtendedMeshShape.h"
+#include "types/hkpShapeContainer.h"
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
@@ -15,14 +16,6 @@ struct Struct_140c293b0_data_el {
 static_assert(sizeof(Struct_140c293b0_data_el) == 0x60, "Struct_140c293b0_data_el layout");
 }
 
-namespace {
-// Struct_140c293b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c293b0_a1 {
-    unsigned char _pad_0[0x20];
-    void* hkpStorageExtendedMeshShapeVtbl;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c293b0_a1) == 0x28, "Struct_140c293b0_a1 layout");
-}
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkpExtendedMeshShape_ShapesSubpart_dtor(void* p);  // 140c56d20
@@ -37,7 +30,7 @@ extern "C" long long sub_140c293b0(hkpStorageExtendedMeshShape* self) {
     hkpStorageExtendedMeshShape* storageExtendedMeshShape = self;
     *(void**)storageExtendedMeshShape = hkpStorageExtendedMeshShape_vftable;
     int index = 0;
-    ((Struct_140c293b0_a1*)storageExtendedMeshShape)->hkpStorageExtendedMeshShapeVtbl = hkpStorageExtendedMeshShape_vftable_20;
+    (*(void **)&static_cast<hkpShapeContainer&>(*(storageExtendedMeshShape))) = hkpStorageExtendedMeshShape_vftable_20;
     if (storageExtendedMeshShape->meshstorage.size > 0) {
         long long offset = 0;
         do {

@@ -41,12 +41,8 @@ BSResource__Location* BSResource__Location::Destruct_14020b300(unsigned flags /*
 // sub_140ed07b0: BSResource::Location dtor-like body: set vftable, conditionally call nullsub_41.
 void BSResource__Location::Destruct_140ed07b0() noexcept {
     SKD_FN(140ed07b0);
-    try {
-        // vtable pointer is written at offset 0 before the optional call
-        *(void**)this = BSResource_Location_vftable;
-        if (*((char*)&this->mounted))
-            sub_14020bd10();
-    } catch (...) {
-        throw;
-    }
+    // vtable pointer is written at offset 0 before the optional call
+    *(void**)this = BSResource_Location_vftable;
+    if (*((char*)&this->mounted))
+        sub_14020bd10();
 }

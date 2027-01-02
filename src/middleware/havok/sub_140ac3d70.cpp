@@ -2,21 +2,13 @@
 // sub_140ac3d70: scan record table of sub_140ac2240() for entry matching key a2; returns its u16 field or 0
 #include <string.h>
 #include "global_names.h"  // global names
+#include "types/hkTrackerLayoutCalculator.h"
 
 namespace {
 // Struct_140ac3d70_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ac3d70_unk18_el {
     unsigned char unk00[0x20];  // 00
 };
-}
-
-namespace {
-// Struct_140ac3d70_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkTrackerLayoutCalculator, field names from there)
-struct Struct_140ac3d70_a1 {
-    unsigned char _pad_0[0x30];
-    long long typeCache;  // 30
-};
-static_assert(sizeof(Struct_140ac3d70_a1) == 0x38, "Struct_140ac3d70_a1 layout");
 }
 
 namespace {
@@ -54,7 +46,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void* DAT_1420bce08;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* calc /* src: GUESS (medium) */, long long type /* name src: FO4_PDB */) {
+extern "C" unsigned long long sub_140ac3d70(hkTrackerLayoutCalculator* calc /* src: GUESS (medium) */, long long type /* name src: FO4_PDB */) {
     void* instance = hkMemoryTracker_getInstance();
     ArrData loc;
     loc.cap = 0x80000000u;
@@ -77,7 +69,7 @@ extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* calc /* src: GU
         int found = 0;
         for (int k = 0; k < (int)rec->memberCount; ++k) {
             Struct_140ac3d70_e* e = (Struct_140ac3d70_e*)&((Struct_140ac3d70_unk18_el*)rec->members)[k];
-            if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->typeName, calc->typeCache)) {
+            if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->typeName, (long long)calc->typeCache)) {
                 offset = e->offset;
                 found = 1;
                 break;

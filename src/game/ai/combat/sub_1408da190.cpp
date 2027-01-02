@@ -9,33 +9,13 @@
 //   throughout. -2 EH frame.
 #include "polymorphic_object.h"
 #include "types/BSPathingRequest.h"
+#include "types/TESRace.h"
+#include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
 #include "types/CombatPath.h"
 #include "types/PathingLockData.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1408da190_unk1F8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408da190_unk1F8 {
-    unsigned char _pad_0[0x108];
-    unsigned int flags;  // 108  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408da190_unk1F8) == 0x10C, "Struct_1408da190_unk1F8 layout");
-}
-
-namespace {
-// Struct_1408da190_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408da190_actor {
-    unsigned char _pad_0[0xC8];
-    unsigned int stateFlags;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x94];
-    long long combatController;  // 160  src: GUESS (low) (field of Actor)
-    unsigned char _pad_168[0x90];
-    long long race;  // 1F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1408da190_actor) == 0x200, "Struct_1408da190_actor layout");
-}
 
 namespace {
 // Struct_1408da190_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -45,15 +25,6 @@ struct Struct_1408da190_actorRef {
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408da190_actorRef) == 0x30, "Struct_1408da190_actorRef layout");
-}
-
-namespace {
-// Struct_1408da190_jobRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408da190_jobRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408da190_jobRef) == 0xC, "Struct_1408da190_jobRef layout");
 }
 
 // Opaque_1408da190_param_2: an object the code only passes on; src: SHAPE (class not known)
@@ -116,14 +87,14 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
     PathingLockData* pathJob = 0;  // src: GUESS (medium)
     Struct_1408da190_actorRef* actorRef = 0;  // src: GUESS (medium) -- smart-pointer result of the handle lookup
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80((long long*)self + 2, (long long*)&actorRef, (void*)resolveFlags, (void*)resolveContext);
-    Struct_1408da190_actor* actor = (Struct_1408da190_actor*)actorRef;  // src: GUESS (medium)
+    Actor* actor = (Actor*)actorRef;  // src: GUESS (medium)
     if (actorRef == 0)
         return;
 
     BSPathingRequest* controller = (BSPathingRequest*)((long long (*)(long long*))(*(const CombatPath_vtbl**)self)->CreateRequest)((long long*)self);  // src: GUESS (medium)
     if (controller != 0) {
         _InterlockedIncrement((long*)&controller->_refCount);
-        actor = (Struct_1408da190_actor*)actorRef;
+        actor = (Actor*)actorRef;
     }
     char targetBuf[64];  // src: GUESS (low)
     long long target = Pathing_MakePathingLocation_d71a0(Pathing_pInstance, targetBuf, (long long)actor);  // src: GUESS (low)
@@ -131,7 +102,7 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
     BSPathingLocation_dtor_b6ab0(targetBuf);
 
     Struct_1408da190_ctl* ctl = (Struct_1408da190_ctl*)controller;  // src: GUESS (medium) -- same object, byte-offset view
-    unsigned mt = actor->stateFlags & 0x1c0000;  // src: GUESS (medium) -- movement type bits
+    unsigned mt = actor->actorState1.lifeState & 0x1c0000;  // src: GUESS (medium) -- movement type bits
     float speed;  // src: GUESS (medium)
     if (mt == 0 || mt == 0x140000)
         speed = Actor_GetActorWidthOrRefDiameter((long long)actor) * 0.5f;
@@ -140,7 +111,7 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
     ctl->speed = speed;
     ctl->actorHeight = Actor_GetHeight((long long)actor);
     ctl->capabilityFlags =
-        ((unsigned char)~(unsigned char)(((Struct_1408da190_unk1F8*)actor->race)->flags >> 0x14) & 1) * 4 + 8 |
+        ((unsigned char)~(unsigned char)(actor->race->data.flags >> 0x14) & 1) * 4 + 8 |
         ctl->capabilityFlags & 0xfffffff3;
     if (sub_140673b20((long long)actor) == '\0')
         ctl->capabilityFlags = ctl->capabilityFlags & 0xffffffef;
@@ -175,31 +146,31 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
         if (pathJob != 0) {
             _InterlockedIncrement((long*)&pathJob->_refCount);
             _InterlockedIncrement((long*)&pathJob->_refCount);
-            actor = (Struct_1408da190_actor*)actorRef;
+            actor = (Actor*)actorRef;
         }
-        Struct_1408da190_jobRef* jobRef = (Struct_1408da190_jobRef*)pathJob;  // src: GUESS (medium) -- handoff slot
+        PathingLockData* jobRef = pathJob;  // src: GUESS (medium) -- handoff slot
         BSPathingRequest_SetActorLockData(controller, &jobRef);
         if (jobRef != 0) {
-            int old = _InterlockedExchangeAdd((long*)&jobRef->refCount, -1);  // src: GUESS (high) -- refcount result
-            actor = (Struct_1408da190_actor*)actorRef;
+            int old = _InterlockedExchangeAdd((long*)&jobRef->_refCount, -1);  // src: GUESS (high) -- refcount result
+            actor = (Actor*)actorRef;
             if (old == 1) {
                 ((PolymorphicObject*)jobRef)->DeletingDtor(1);
-                actor = (Struct_1408da190_actor*)actorRef;
+                actor = (Actor*)actorRef;
             }
         }
         if (pathJob != 0) {
             int old = _InterlockedExchangeAdd((long*)&pathJob->_refCount, -1);  // src: GUESS (high) -- refcount result
-            actor = (Struct_1408da190_actor*)actorRef;
+            actor = (Actor*)actorRef;
             if (old == 1) {
                 ((PolymorphicObject*)pathJob)->DeletingDtor(1);
-                actor = (Struct_1408da190_actor*)actorRef;
+                actor = (Actor*)actorRef;
             }
         }
     }
     self->SetupDestination();
     self->SetupRequest();
     if (actor->combatController != 0 &&
-        CombatController_SetupPathingRequest(actor->combatController, controller) == '\0')
+        CombatController_SetupPathingRequest((long long)actor->combatController, controller) == '\0')
         self->state = 5;
     {
         int old = _InterlockedExchangeAdd((long*)&controller->_refCount, -1);  // src: GUESS (high) -- refcount result

@@ -1,6 +1,7 @@
 // BSNodeReferences: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNodeReferences.h
 #include "types/BSBehaviorGraphExtraData.h"
+#include "types/NiBinaryStream.h"
 #include "types/BSNodeReferences.h"
 #include <intrin.h>
 #include "types/NiStream.h"
@@ -28,17 +29,6 @@ struct Struct_141000450_node {
     void* child;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141000450_node) == 0x38, "Struct_141000450_node layout");
-}
-
-namespace {
-// Struct_141000450_counter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141000450_counter {
-    unsigned char _pad_0[0x8];
-    int position;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeFunc;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141000450_counter) == 0x20, "Struct_141000450_counter layout");
 }
 
 namespace {
@@ -148,11 +138,11 @@ void BSNodeReferences::ProcessNodeReferences(NiStream* ctx /* src: FO4_PDB */ /*
     NiStream* owner = ctx;  // src: GUESS (low)
     NiObject_SaveBinary();
     unsigned int count = this->refNodeA.size;  // src: GUESS (medium)
-    Struct_141000450_counter* counter = (Struct_141000450_counter*)owner->oStr;  // src: GUESS (medium)
+    NiBinaryStream* counter = owner->oStr;  // src: GUESS (medium)
     int elemSize = 4;  // src: GUESS (medium)
     int totalCount = count + count;  // src: GUESS (medium)
-    int added = (((int (*)(void*, int*, int, int*, int))counter->writeFunc))(counter, &totalCount, 4, &elemSize, 1);  // src: GUESS (medium)
-    counter->position += added;
+    int added = (((int (*)(void*, int*, int, int*, int))counter->_writeFn))(counter, &totalCount, 4, &elemSize, 1);  // src: GUESS (medium)
+    (*(int*)&counter->_absoluteCurrentPos) += added;
     if (count) {
         unsigned long long byteOffset = 0;  // src: GUESS (medium)
         unsigned int remaining = count;  // src: GUESS (medium)

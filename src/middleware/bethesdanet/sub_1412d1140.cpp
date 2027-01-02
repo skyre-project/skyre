@@ -2,27 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates and constructs a bnet CallbackImpl<1,shared_ptr<ChunkUploadedResult>,HttpResponseInfo> (0x4D0 bytes).
 #include "types/Struct_1412a0270.h"
+#include "types/bnet__CallbackBase.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1412d1140_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412d1140_v2 {
-    unsigned char _pad_0[0x18];
-    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long unk78;                    // 78
-    long long unk80;                    // 80
-    long long unk88;                    // 88
-    long long unk90;                    // 90
-    long long unk98;                    // 98
-    unsigned char _pad_A0[0x8];
-    long long unkA8;  // A8
-    unsigned char _pad_B0[0x208];
-    long long unk2B8;  // 2B8
-    unsigned char _pad_2C0[0x200];
-    long long unk4C0;  // 4C0
-};
-static_assert(sizeof(Struct_1412d1140_v2) == 0x4C8, "Struct_1412d1140_v2 layout");
-}
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" char DAT_141ae16b8[];
 extern "C" char DAT_141ae16d8[];
@@ -37,7 +19,7 @@ extern "C" void* sub_1412d1140(void** source /* src: GUESS (medium) */) throw(..
     void* unk08;
     void* src = source[1];
     if (src) {
-        movedPair = (void**)(*(void* (**)(void*, void*, void*, int))(*(char**)src + 0x10))(src, copiedCallable, ((Struct_1412d1140_v2*)result)->inlineStorage, 0x60);
+        movedPair = (void**)(*(void* (**)(void*, void*, void*, int))(*(char**)src + 0x10))(src, copiedCallable, (unsigned char*)((bnet__CallbackBase*)result)->inlineStorage, 0x60);
         cleanupFlags = 1;
         unk08 = *movedPair;
     } else {

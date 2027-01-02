@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::Context::writeClass  // src: FO4_PDB (`anonymous namespace'::Context::writeClass, string sim 0.80)
 // sub_140c71e60: serializes hkx class description and member declarations to XML stream
 #include "types/hkOstream.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/Struct_140c71e60.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -27,15 +28,6 @@ struct Struct_140c71e60_p {
     unsigned char _pad_20[0x10];
 };
 static_assert(sizeof(Struct_140c71e60_p) == 0x30, "Struct_140c71e60_p layout");
-}
-
-namespace {
-// Struct_140c71e60_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c71e60_DAT_1420bce00 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c71e60_DAT_1420bce00) == 0x28, "Struct_140c71e60_DAT_1420bce00 layout");
 }
 
 namespace {
@@ -184,7 +176,7 @@ extern "C" void sub_140c71e60(Struct_140c71e60* printer /* src: GUESS (medium) *
     int finalCap = arr.capAndFlags;
     arr.size = 0;
     if (finalCap >= 0) {
-        (*(void (**)(void*, void*, int))((Struct_140c71e60_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, void*, int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
             &hkContainerTempAllocator_s_alloc, arr.data, (finalCap & 0x3FFFFFFF) * 0x30);
     }
 }

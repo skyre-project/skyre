@@ -39,15 +39,6 @@ struct NiFloatExtraDataObj {
 };
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-namespace {
-// Struct_140f10e80_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f10e80_dst {
-    unsigned char _pad_0[0x18];
-    unsigned int value;  // 18  src: GUESS (low) (field of NiFloatExtraData)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140f10e80_dst) == 0x20, "Struct_140f10e80_dst layout");
-}
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331daa8[];
 extern "C" char DAT_14331d7a0[];
@@ -139,11 +130,11 @@ void* NiFloatExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
 // sub_140f10e80  name: NiFloatExtraData::CopyMembers  // src: FO4_PDB (NiFloatExtraData::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
 unsigned int NiFloatExtraData::CopyMembers_140f10e80(void* pDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f10e80);
-    Struct_140f10e80_dst* src /* src: GUESS (medium) */ = (Struct_140f10e80_dst*)this;
-    Struct_140f10e80_dst* pDest /* name src: FO4_PDB */ = (Struct_140f10e80_dst*)pDest__p;
+    NiFloatExtraData* src /* src: GUESS (medium) */ = this;
+    NiFloatExtraData* pDest /* name src: FO4_PDB */ = (NiFloatExtraData*)pDest__p;
     NiExtraData_CopyMembers((NiExtraData*)src, (NiExtraData*)pDest, kCloning);
-    unsigned int value = src->value;  // src: GUESS (medium)
-    pDest->value = value;  // copy the 32-bit field at 0x18 to the destination
+    unsigned int value = (*(unsigned int*)&src->value);  // src: GUESS (medium)
+    (*(unsigned int*)&pDest->value) = value;  // copy the 32-bit field at 0x18 to the destination
     return value;  // src: GUESS (low)
 }
 

@@ -22,14 +22,6 @@ struct BGSLoadGameBuffer;
 struct BGSSaveGameBuffer;
 struct CombatPathT;
 
-namespace {
-// Struct_1408ea4e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ea4e0_this {
-    unsigned char _pad_0[0x48];
-    unsigned char destination[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ea4e0_this) == 0x50, "Struct_1408ea4e0_this layout");
-}
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* p, BGSSaveGameBuffer* w);  // 1408ddef0
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* p, BGSSaveGameBuffer* w);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
@@ -46,7 +38,7 @@ void* CombatPathT_Flight_Location::SaveGame_1408ea4e0(BGSSaveGameBuffer* buf /* 
     // Base class save first, then the two sub-objects at +0x38 and +0x48.
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     CombatPathRequest_CombatPathingRequestAdapter_SaveGame(&this->request, buf);
-    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408ea4e0_this*)this)->destination, buf);
+    return CombatPathDestinationLocation_SaveGame((CombatPathT*)this->destination, buf);
 }
 // sub_1408ea520  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408ea520: dispatch init on self (calls 9df0, ddb60 @+0x38, db940 @+0x48; tail-calls d8fd0 if state==6)
@@ -54,7 +46,7 @@ void* CombatPathT_Flight_Location::LoadGame_1408ea520(BGSLoadGameBuffer* buf /* 
     SKD_FN(1408ea520);
     ((CombatPath*)this)->CombatPath::LoadGame(buf);  // CombatPath::LoadGame
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&this->request, buf);
-    CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408ea4e0_this*)this)->destination, buf);
+    CombatPathDestinationLocation_LoadGame((CombatPathT*)this->destination, buf);
     if ((int)this->state == 6)
         return ((void* (*)(void*))CombatPath_Queue)(this);
 }

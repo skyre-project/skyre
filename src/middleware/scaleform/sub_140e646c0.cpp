@@ -7,6 +7,7 @@
 // sub_140e97080, kept when the vertex budget of 0xfffe holds) or falls back to emitting the raw vertices and per-contour
 // stroke records; finally records a 20-byte batch descriptor in the array at a1+0x80 and releases the ctx.
 #include "types/GFxRenderConfig.h"
+#include "types/GFxMeshCacheManager.h"
 #include "types/GFxDisplayContext.h"
 #include "types/GFxFillStyle.h"
 #include "types/GFxMeshSet.h"
@@ -65,15 +66,6 @@ static_assert(sizeof(Struct_140e646c0_unk38_el) == 0x98, "Struct_140e646c0_unk38
 namespace {
 struct Struct_140e646c0_ctx;
 }
-namespace {
-// Struct_140e646c0_unkA8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e646c0_unkA8 {
-    unsigned char _pad_0[0x20];
-    Struct_140e646c0_ctx* renderGen;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e646c0_unkA8) == 0x28, "Struct_140e646c0_unkA8 layout");
-}
-
 namespace {
 // Struct_140e646c0_r8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e646c0_r8 {
@@ -274,7 +266,7 @@ extern "C" long long sub_140e646c0(GFxMeshSet* meshSet /* src: GUESS (low) */, S
     V63 batchDesc = {0, 0, 0, 0};
     Struct_140e646c0_ctx* ctx;
     if (renderInfo) {
-        ctx = ((Struct_140e646c0_unkA8*)(void*)renderInfo->pMeshCacheManager)->renderGen;
+        ctx = (Struct_140e646c0_ctx *)renderInfo->pMeshCacheManager->pRenderGen;
         if (ctx)
             ++ctx->RefCount;
     } else {

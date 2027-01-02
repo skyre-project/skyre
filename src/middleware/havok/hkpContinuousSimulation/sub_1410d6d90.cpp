@@ -1,6 +1,11 @@
 // name: hkpContinuousSimulation::handleSimpleToi  // src: HAVOK_SDK (between matched neighbours of the same object 0.786, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpContinuousSimulation::handleSimpleToi(hkpWorld *,hkpToiEvent &,float,float))
 // sub_1410d6d90: Havok TOI handling (TtSimpleTOI)
 #include "types/hkpWorld.h"
+#include "types/hkpMultiThreadedSimulation.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpEntity.h"
+#include "types/hkMemoryAllocator.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -24,86 +29,6 @@ struct Struct_1410d6d90_arrBase_el {
 }
 
 namespace {
-// Struct_1410d6d90_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d6d90_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d6d90_DAT_1420bce08) == 0x28, "Struct_1410d6d90_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_1410d6d90_entity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6d90_entity {
-    unsigned char _pad_0[0x4A];
-    unsigned char qualityType;  // 4A  src: GUESS (medium)
-    unsigned char _pad_4B[0x125];
-    unsigned char motionState[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6d90_entity) == 0x178, "Struct_1410d6d90_entity layout");
-}
-
-namespace {
-// Struct_1410d6d90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6d90_a1 {
-    unsigned char _pad_0[0x18];
-    char* world;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x20];
-    char* arrBase;                        // 40  src: GUESS (low)
-    int toiEventCount;                          // 48  src: GUESS (medium)
-    unsigned char _pad_4C[0x4];
-    unsigned char entityMap[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d6d90_a1) == 0x58, "Struct_1410d6d90_a1 layout");
-}
-
-namespace {
-// Struct_1410d6d90_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6d90_cur {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d6d90_cur) == 0x18, "Struct_1410d6d90_cur layout");
-}
-
-namespace {
-// Struct_1410d6d90_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6d90_cur2 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d6d90_cur2) == 0x18, "Struct_1410d6d90_cur2 layout");
-}
-
-namespace {
-// Struct_1410d6d90_e0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6d90_e0 {
-    unsigned char _pad_0[0x130];
-    void* island;  // 130  src: GUESS (medium)
-    unsigned char _pad_138[0x28];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_1410d6d90_e0) == 0x168, "Struct_1410d6d90_e0 layout");
-}
-
-namespace {
-// Struct_1410d6d90_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d6d90_ent {
-    unsigned char _pad_0[0x130];
-    void* island;  // 130  src: GUESS (medium)
-    unsigned char _pad_138[0x28];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_1410d6d90_ent) == 0x168, "Struct_1410d6d90_ent layout");
-}
-
-namespace {
 // Struct_1410d6d90_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d6d90_world {
     unsigned char _pad_0[0xF8];
@@ -123,28 +48,6 @@ struct Struct_1410d6d90_a3 {
     unsigned char properties[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d6d90_a3) == 0x30, "Struct_1410d6d90_a3 layout");
-}
-
-namespace {
-// Struct_1410d6d90_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d6d90_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6d90_tls) == 0x20, "Struct_1410d6d90_tls layout");
-}
-
-namespace {
-// Struct_1410d6d90_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d6d90_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d6d90_tls2) == 0x20, "Struct_1410d6d90_tls2 layout");
 }
 
 struct Swept;
@@ -170,14 +73,14 @@ struct HkInplaceArray2 {
 }
 
 // Retail never reads xmm3 (a4, the physics delta): the agent vfunc +0x90 gets the 5th (stack) float timeFraction.
-extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */, hkpWorld* worldRef /* src: GUESS (medium) */, Struct_1410d6d90_a3* toi /* src: GUESS (medium) */, float a4, float timeFraction /* src: GUESS (medium) */) {
-    Struct_1410d6d90_tls* tls = (Struct_1410d6d90_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d6d90_cur* cur = (Struct_1410d6d90_cur*)tls->writeCursor;
-    if ((uint64_t)cur < tls->bufferEnd) {
-        cur->timerName = str_TtSimpleTOI;
+extern "C" void sub_1410d6d90(hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */, hkpWorld* worldRef /* src: GUESS (medium) */, Struct_1410d6d90_a3* toi /* src: GUESS (medium) */, float a4, float timeFraction /* src: GUESS (medium) */) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = (const char *)str_TtSimpleTOI;
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->writeCursor = (uint64_t)&cur->nextRecord;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     Struct_1410d6d90_world* world = (Struct_1410d6d90_world*)sim->world;
@@ -200,9 +103,9 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
     char** pEntity = (char**)&toi->entityA;
     int64_t count = 2;
     do {
-        Struct_1410d6d90_entity* entity = (Struct_1410d6d90_entity*)*pEntity;
-        if (entity->qualityType == 3) {
-            hkSweptTransformUtil_freezeMotionState_02dc0(toi->time, (Swept*)&entity->motionState);
+        hkpEntity* entity = (hkpEntity*)*pEntity;
+        if (entity->collidable.broadPhaseHandle.objectQualityType == 3) {
+            hkSweptTransformUtil_freezeMotionState_02dc0(toi->time, (Swept*)&entity->motion.motionState);
             hkpWorldAgentUtil_invalidateTim((char*)entity, (void*)worldRef->collisionInput);
 
             int idx = sim->toiEventCount - 1;
@@ -210,19 +113,19 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
             if (idx >= 0) {
                 int64_t offset = 0x90LL * i;
                 do {
-                    char* base = sim->arrBase;
-                    Struct_1410d6d90_e0* e0 = (Struct_1410d6d90_e0*)((Struct_1410d6d90_base*)((char*)base + offset))->entityA;
+                    char* base = (char *)sim->unk40;
+                    hkpEntity* e0 = (hkpEntity*)((Struct_1410d6d90_base*)((char*)base + offset))->entityA;
                     if ((char*)e0 == (char*)entity || ((Struct_1410d6d90_base*)((char*)base + offset))->entityB == (char*)entity) {
-                        if (e0->motionType == 5) {
-                            e0 = (Struct_1410d6d90_e0*)((Struct_1410d6d90_base*)((char*)base + offset))->entityB;
+                        if (e0->motion.type == 5) {
+                            e0 = (hkpEntity*)((Struct_1410d6d90_base*)((char*)base + offset))->entityB;
                         }
                         void* ag = ((Struct_1410d6d90_base*)((char*)base + offset))->contactMgr;
                         (*(void(__fastcall**)(void*, void*, char*))(*(uint64_t*)ag + 0x40))(
-                            ag, e0->island, base + offset + 0x28);
+                            ag, (void *)e0->simulationIsland, base + offset + 0x28);
 
                         int newCount = --sim->toiEventCount;
                         if (newCount != idx) {
-                            char* arrBase = sim->arrBase;
+                            char* arrBase = (char *)sim->unk40;
                             uint64_t* dst = (uint64_t*)(arrBase + offset);
                             int64_t diff = ((char*)&((Struct_1410d6d90_arrBase_el*)arrBase)[newCount]) - (char*)dst;
                             int64_t qwords = 0x12;
@@ -245,22 +148,22 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
         --count;
     } while (count);
 
-    Struct_1410d6d90_ent* ent = (Struct_1410d6d90_ent*)toi->entityA;
-    if (ent->motionType == 5) {
-        ent = (Struct_1410d6d90_ent*)toi->entityB;
+    hkpEntity* ent = (hkpEntity*)toi->entityA;
+    if (ent->motion.type == 5) {
+        ent = (hkpEntity*)toi->entityB;
     }
     void* ag2 = toi->agent;
     (*(void(__fastcall**)(void*, void*, char*))(*(uint64_t*)ag2 + 0x40))(
-        ag2, ent->island, (char*)&toi->properties);
+        ag2, (void *)ent->simulationIsland, (char*)&toi->properties);
 
     if (arr2.m_size) {
         (*(void(__fastcall**)(char*, void**, int, void*, char*))(*(uint64_t*)sim + 0x98))(
-            (char*)sim, arr2.m_data, arr2.m_size, (void*)worldRef->collisionInput, (char*)&sim->entityMap);
+            (char*)sim, arr2.m_data, arr2.m_size, (void*)worldRef->collisionInput, (char*)&sim->unk50);
     }
 
     arr2.m_size = 0;
     if (arr2.m_capacityAndFlags >= 0) {
-        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410d6d90_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
+        (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr2.m_data, (arr2.m_capacityAndFlags & 0x3FFFFFFF) << 3);
     }
     arr2.m_data = nullptr;
@@ -268,7 +171,7 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
 
     arr1.m_size = 0;
     if (arr1.m_capacityAndFlags >= 0) {
-        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410d6d90_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
+        (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr1.m_data, (arr1.m_capacityAndFlags & 0x3FFFFFFF) << 3);
     }
 
@@ -282,12 +185,12 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* sim /* src: GUESS (medium) */
         }
     }
 
-    Struct_1410d6d90_tls2* tls2 = (Struct_1410d6d90_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d6d90_cur2* cur2 = (Struct_1410d6d90_cur2*)tls2->writeCursor;
-    if ((uint64_t)cur2 < tls2->bufferEnd) {
-        cur2->timerName = str_Et;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
+        cur2->name = (const char *)str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->timestamp = tsc2;
-        tls2->writeCursor = (uint64_t)&cur2->nextRecord;
+        cur2->timeStamp = tsc2;
+        tls2->end = (char *)(uint64_t)&cur2->next;
     }
 }

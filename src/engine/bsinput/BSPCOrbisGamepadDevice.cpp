@@ -1,5 +1,6 @@
 // BSPCOrbisGamepadDevice: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPCOrbisGamepadDevice.h
+#include <math.h>
 #include "types/BSPCOrbisGamepadDevice.h"
 #include <intrin.h>
 
@@ -11,7 +12,7 @@ float* BSPCOrbisGamepadDevice::ApplyThumbstickDeadzone(long long thumbX /* src: 
     float y = 0.0f;  // src: GUESS (medium) normalized thumb Y from vfunc
     ((void (*)(void*, long long, long long, float*, float*))(*(BSPCOrbisGamepadDevice_vtbl**)(this))->NormalizeThumbstickValue)(this, thumbX, thumbY, &x, &y);
     float yValue = y;  // src: GUESS (low) copy of Y kept for the scaled stores
-    float stickMagnitude = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(yValue * yValue + x * x)));  // src: GUESS (medium) length of the stick vector
+    float stickMagnitude = sqrtf(yValue * yValue + x * x);  // src: GUESS (medium) length of the stick vector
     float scale;  // src: GUESS (medium) factor applied to both axes
     if (stickMagnitude <= 0.0f) {
         scale = 0.0f;

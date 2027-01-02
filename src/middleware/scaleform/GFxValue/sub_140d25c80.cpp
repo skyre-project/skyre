@@ -6,6 +6,7 @@
 // {register, interned name}), reads the body length (obj+0x9c, also advancing a1+0x24), builds the closure and prototype
 // objects and then either declares the function by name through the context member table or pushes it on the value stack.
 #include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GRefCountBaseGC_323.h"
 #include "types/GASEnvironment.h"
 #include "types/GASAsFunctionObject.h"
@@ -33,16 +34,6 @@ namespace {
 struct Struct_140d25c80_unk18_el {
     unsigned char argSpec[0x10];  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d25c80_v36: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
-struct Struct_140d25c80_v36 {
-    unsigned char _pad_0[0x18];
-    unsigned char stringContext[0x4E8];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char Prototypes[0x8];          // 500  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d25c80_v36) == 0x508, "Struct_140d25c80_v36 layout");
 }
 
 namespace {
@@ -85,45 +76,9 @@ static_assert(sizeof(Struct_140d25c80_v23) == 0x14, "Struct_140d25c80_v23 layout
 }
 
 namespace {
-// Struct_140d25c80_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d25c80_ctx {
-    unsigned char _pad_0[0xF0];
-    Struct_140d25c80_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d25c80_ctx) == 0xF8, "Struct_140d25c80_ctx layout");
-}
-
-namespace {
-// Struct_140d25c80_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d25c80_v35 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d25c80_v36* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d25c80_v35) == 0xF8, "Struct_140d25c80_v35 layout");
-}
-
-namespace {
-// Struct_140d25c80_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d25c80_v40 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d25c80_v41* globalContext;  // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d25c80_v40) == 0xF8, "Struct_140d25c80_v40 layout");
-}
-
-namespace {
-// Struct_140d25c80_a1_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d25c80_a1::unk00; class not known)
-struct Struct_140d25c80_a1_unk00 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d25c80_unkF0_2* unkF0;  // F0
-};
-static_assert(sizeof(Struct_140d25c80_a1_unk00) == 0xF8, "Struct_140d25c80_a1_unk00 layout");
-}
-
-namespace {
 // Struct_140d25c80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d25c80_a1 {
-    Struct_140d25c80_a1_unk00* environment;  // 00  src: GUESS (medium)
+    GASEnvironment* environment;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long pbuf;  // 10  src: GUESS (low)
     unsigned char _pad_18[0xC];
@@ -157,52 +112,6 @@ struct Struct_140d25c80_v45_unkE8 {
 static_assert(sizeof(Struct_140d25c80_v45_unkE8) == 0xA0, "Struct_140d25c80_v45_unkE8 layout");
 }
 
-namespace {
-// Struct_140d25c80_v45: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d25c80_v45 {
-    unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
-    unsigned char _pad_28[0xC0];
-    Struct_140d25c80_v45_unkE8* target;  // E8  src: GUESS (medium)
-    void* globalContext;                        // F0  src: GUESS (medium)
-    unsigned char _pad_F8[0x90];
-    long long unk188;                   // 188
-    long long unk190;                   // 190
-};
-static_assert(sizeof(Struct_140d25c80_v45) == 0x198, "Struct_140d25c80_v45 layout");
-}
-
-namespace {
-// Struct_140d25c80_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d25c80_v6 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x88];
-    unsigned int codeLength;  // 9C  src: GUESS (medium)
-    unsigned char args[0x8];  // +A0  src: GUESS (medium)
-    unsigned long long argCount;  // A8  src: GUESS (medium)
-    unsigned char _pad_B0[0x18];
-    unsigned short functionFlags;  // C8  src: GUESS (medium)
-    unsigned char _pad_CA[0x1];
-    unsigned char registerCount;  // CB  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_140d25c80_v6) == 0xD0, "Struct_140d25c80_v6 layout");
-}
-
-namespace {
-// Struct_140d25c80_v62: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d25c80_v62 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    int length;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140d25c80_v62) == 0x20, "Struct_140d25c80_v62 layout");
-}
 extern "C" GASAsFunctionObject* GASAsFunctionObject_ctor(void* mem, void* ctx, long long actionBuffer, int pc, int x, void* extra, int y);  // 140d15e20
 extern "C" long long GASStringManager_CreateStringNode_0a130(void* strMgr, const char* s, unsigned long long);  // 140d0a130
 extern "C" long long GASStringManager_CreateStringNode_09c80(void* strMgr, const char* s);  // 140d09c80
@@ -257,28 +166,28 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
     typedef Val v60_ff_t;
     v60_ff_t& ctorVal = *reinterpret_cast<v60_ff_t*>(v60_ff + 0x0);
     int hashKey;
-    Struct_140d25c80_v62* stringNode;
-    Struct_140d25c80_ctx* ctx = (Struct_140d25c80_ctx*)self->environment;
-    void* heap = ctx->globalContext->unk520;
+    GASStringNode* stringNode;
+    GASEnvironment* ctx = self->environment;
+    void* heap = ((Struct_140d25c80_unkF0 *)ctx->StringContext_pContext)->unk520;
     void* asFnMem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xd0, 0);
-    Struct_140d25c80_v6* asFunctionObject;
+    GASAsFunctionObject* asFunctionObject;
     if (asFnMem)
-        asFunctionObject = (Struct_140d25c80_v6*)GASAsFunctionObject_ctor(asFnMem, self->environment, actionBuffer, self->codePosition, 0, self->withStack, 2);
+        asFunctionObject = GASAsFunctionObject_ctor(asFnMem, self->environment, actionBuffer, self->codePosition, 0, self->withStack, 2);
     else
         asFunctionObject = 0;
     int namePosition = self->actionStart + 3;
     long long v6save = (long long)asFunctionObject;
-    stringNode = (Struct_140d25c80_v62*)GASStringManager_CreateStringNode_09c80(self->environment->unkF0->unk4F8, (const char*)(self->pbuf + namePosition));
-    ++stringNode->refCount;
+    stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(((Struct_140d25c80_unkF0_2 *)self->environment->StringContext_pContext)->unk4F8, (const char*)(self->pbuf + namePosition));
+    ++stringNode->RefCount;
     long long unk10 = self->pbuf;
-    int argumentPosition = namePosition + stringNode->length;
+    int argumentPosition = namePosition + (int)stringNode->Size;
     int sum = argumentPosition + 6;
     unsigned argumentCount = *(unsigned short*)&((Struct_140d25c80_unk10*)((char*)unk10 + argumentPosition))->argCountBytes;
     hashKey = sum;
-    asFunctionObject->registerCount = *(unsigned char*)(argumentPosition + 3 + unk10);
-    asFunctionObject->functionFlags = ((Struct_140d25c80_unk10_b*)((char*)self->pbuf + argumentPosition))->functionFlags;
+    asFunctionObject->LocalRegisterCount = *(unsigned char*)(argumentPosition + 3 + unk10);
+    asFunctionObject->Function2Flags = ((Struct_140d25c80_unk10_b*)((char*)self->pbuf + argumentPosition))->functionFlags;
     if (argumentCount != 0) {
-        Struct_140d25c80_v14* object = (Struct_140d25c80_v14*)&asFunctionObject->args[0];
+        Struct_140d25c80_v14* object = (Struct_140d25c80_v14*)&((unsigned char*)&asFunctionObject->Args)[0];
         unsigned long long remaining = argumentCount;
         do {
             long long pbuf = self->pbuf;
@@ -288,10 +197,10 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
             do
                 ++ln;
             while (nm[ln]);
-            GASStringNode* argNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(self->environment->unkF0->unk4F8, nm, (unsigned)ln);
+            GASStringNode* argNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(((Struct_140d25c80_unkF0_2 *)self->environment->StringContext_pContext)->unk4F8, nm, (unsigned)ln);
             ++argNode->RefCount;
             unsigned long long unk08 = object->argCount;
-            unsigned long long newArgCount = asFunctionObject->argCount + 1;
+            unsigned long long newArgCount = (unsigned long long)asFunctionObject->unkA8 + 1;
             if (newArgCount >= unk08) {
                 if (newArgCount >= object->capacity)
                     GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(object, object, newArgCount + (newArgCount >> 2));
@@ -307,7 +216,7 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
                 }
                 if (newArgCount < (object->capacity >> 1))
                     GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(object, object, newArgCount);
-                asFunctionObject = (Struct_140d25c80_v6*)v6save;
+                asFunctionObject = (GASAsFunctionObject*)v6save;
             }
             object->argCount = newArgCount;
             if (newArgCount > unk08) {
@@ -340,12 +249,12 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
         unk10 = self->pbuf;
     }
     unsigned unk9C = *(unsigned short*)(sum + unk10);
-    asFunctionObject->codeLength = unk9C;
+    asFunctionObject->Length = unk9C;
     *(unsigned int*)&self->codePosition += unk9C;
     constructor.flags = 0;
     constructor.a = (long long)asFunctionObject;
-    asFunctionObject->refCount = (asFunctionObject->refCount + 1) & 0x8fffffffu;
-    GASEnvironment* environment = (GASEnvironment*)self->environment;
+    asFunctionObject->RefCount = (asFunctionObject->RefCount + 1) & 0x8fffffffu;
+    GASEnvironment* environment = self->environment;
     constructor.b = 0;
     long long localFrameCount = environment->LocalFrames_Size;
     if (localFrameCount) {
@@ -354,51 +263,51 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
             GASFunctionRefBase_SetLocalFrame(&constructor, localFrame, 0);
     }
     GASValue_ctor_0baa0(&ctorVal, &constructor);
-    if (stringNode->length) {
-        Struct_140d25c80_v45* c2 = (Struct_140d25c80_v45*)self->environment;
-        void* unk98 = &c2->target->unk98;
+    if (stringNode->Size) {
+        GASEnvironment* c2 = self->environment;
+        void* unk98 = &((Struct_140d25c80_v45_unkE8 *)c2->Target)->unk98;
         unsigned char fl = 0;
         hashKey = 0;
-        (*(MemberFn*)(*(char**)unk98 + 0x50))(unk98, &c2->globalContext, &stringNode, &ctorVal, &fl);
+        (*(MemberFn*)(*(char**)unk98 + 0x50))(unk98, (void **)&c2->StringContext_pContext, &stringNode, &ctorVal, &fl);
     }
-    void* heap2 = self->environment->unkF0->unk520;
+    void* heap2 = ((Struct_140d25c80_unkF0_2 *)self->environment->StringContext_pContext)->unk520;
     void* protoMemory = (*(AllocFn*)(*(char**)heap2 + 0x50))(heap2, 0xa8, 0);
     long long pprototype;
     if (protoMemory) {
-        Struct_140d25c80_v35* unk00 = (Struct_140d25c80_v35*)self->environment;
+        GASEnvironment* unk00 = self->environment;
         hashKey = 1;
-        Struct_140d25c80_v36* unkF0 = unk00->globalContext;
+        GASGlobalContext* unkF0 = unk00->StringContext_pContext;
         long long* hash = GHash_int_Get(&unkF0->Prototypes, &hashKey);
         long long prototype;
         if (hash) {
             prototype = *hash;
         } else {
-            GASGlobalContext_ResolveFunctionName(unkF0, &unkF0->stringContext);
+            GASGlobalContext_ResolveFunctionName(unkF0, &unkF0->Builtins[8]);
             hash = GHash_int_Get(&unkF0->Prototypes, &hashKey);
-            unk00 = (Struct_140d25c80_v35*)self->environment;
+            unk00 = self->environment;
             prototype = 0;
             if (hash)
                 prototype = *hash;
         }
-        pprototype = GASFunctionProto_ctor(protoMemory, &unk00->globalContext, prototype, &constructor, 0);
+        pprototype = GASFunctionProto_ctor(protoMemory, &unk00->StringContext_pContext, prototype, &constructor, 0);
     } else {
         pprototype = 0;
     }
-    Struct_140d25c80_v40* envRef = (Struct_140d25c80_v40*)self->environment;
+    GASEnvironment* envRef = self->environment;
     hashKey = 7;
-    Struct_140d25c80_v41* globalContext = envRef->globalContext;
+    Struct_140d25c80_v41* globalContext = (Struct_140d25c80_v41 *)envRef->StringContext_pContext;
     long long* prototypePtr = GHash_int_Get(&globalContext->prototypes, &hashKey);
     if (!prototypePtr) {
         GASGlobalContext_ResolveFunctionName(globalContext, &globalContext->stringContext);
         prototypePtr = GHash_int_Get(&globalContext->prototypes, &hashKey);
-        envRef = (Struct_140d25c80_v40*)self->environment;
+        envRef = self->environment;
     }
     long long protoPtr = prototypePtr ? *prototypePtr : 0;
-    GASFunctionObject_SetProtoAndCtor(constructor.a, &envRef->globalContext, protoPtr);
+    GASFunctionObject_SetProtoAndCtor(constructor.a, &envRef->StringContext_pContext, protoPtr);
     long long functionObject = v6save;
-    GASFunctionObject_SetPrototype(v6save, &self->environment->unkF0, pprototype);
-    if (!stringNode->length) {
-        GASEnvironment* unk00 = (GASEnvironment*)self->environment;
+    GASFunctionObject_SetPrototype(v6save, &self->environment->StringContext_pContext, pprototype);
+    if (!stringNode->Size) {
+        GASEnvironment* unk00 = self->environment;
         *(long long*)&unk00->Stack += 0x20;
         unsigned long long stackSlot = (unsigned long long)(*(void**)&unk00->Stack);
         if (stackSlot >= (unsigned long long)(*(void**)&unk00->Stack_pPageEnd)) {

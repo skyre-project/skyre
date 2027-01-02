@@ -4,17 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14126ffd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14126ffd0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14126ffd0_a1) == 0x18, "Struct_14126ffd0_a1 layout");
-}
+#include "types/_nested.h"
 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
@@ -27,7 +17,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14126ffd0(Struct_14126ffd0_a1* self /* src: GUESS (medium) */, __int64* entry /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14126ffd0(clib::BSTArray<void>* self /* src: GUESS (medium) */, __int64* entry /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = (__int64)self;

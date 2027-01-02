@@ -1,6 +1,7 @@
 // name: BSScript::Internal::VirtualMachine::LoadStacks  // src: LE_MAP (?LoadStacks@VirtualMachine@Internal@BSScript@@AAE_NABVBSStorage@@IAA_N@Z, matched by unique string "Unable to load stack %u from save game")
 // sub_1414c11e0: loads VM stacks from save game stream and cleans up failed/unloaded stacks
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__Stack.h"
 #include "types/BSMemStorage.h"
@@ -17,26 +18,6 @@ struct Struct_1414c11e0_iterCur {
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c11e0_iterCur) == 0x18, "Struct_1414c11e0_iterCur layout");
-}
-
-namespace {
-// Struct_1414c11e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414c11e0_p {
-    unsigned char _pad_0[0x80];
-    unsigned int stackID;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c11e0_p) == 0x84, "Struct_1414c11e0_p layout");
-}
-
-namespace {
-// Struct_1414c11e0_entryNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c11e0_entryNode {
-    unsigned char _pad_0[0x8];
-    Struct_1414c11e0_entryNode* next;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x18];
-    unsigned char variable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c11e0_entryNode) == 0x30, "Struct_1414c11e0_entryNode layout");
 }
 
 namespace {
@@ -285,12 +266,12 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
                     break;
 
             remove_stack:
-                Struct_1414c11e0_entryNode* entryNode = (Struct_1414c11e0_entryNode*)*(char**)&stackData->top;  // src: GUESS (medium)
+                BSScript__StackFrame* entryNode = stackData->top;  // src: GUESS (medium)
                 while (entryNode) {
-                    BSScript__Object* obj = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->variable);  // src: GUESS (low)
+                    BSScript__Object* obj = (BSScript__Object*)*(void**)BSScript_Variable_AsObjectReference((unsigned int*)&entryNode->self);  // src: GUESS (low)
                     if (obj)
                         BSScript_Object_UnlockForRunning(obj, stackData);
-                    entryNode = entryNode->next;
+                    entryNode = entryNode->previousFrame;
                     BSScript_Stack_PopFrame(stackData);
                 }
                 unsigned long long nextState[2];  // src: GUESS (low)
@@ -314,7 +295,7 @@ extern "C" bool sub_1414c11e0(BSScript__Internal__VirtualMachine* vm /* src: GUE
             unsigned int j = 0;  // src: GUESS (medium)
             if (failedIds.s.size) {
                 unsigned int* pId = failedIds.s.data;  // src: GUESS (medium)
-                unsigned int targetId = ((Struct_1414c11e0_p*)sp.p)->stackID;  // src: GUESS (medium)
+                unsigned int targetId = ((BSScript__Stack*)sp.p)->stackID;  // src: GUESS (medium)
                 while (true) {
                     unsigned int curJ = j;  // src: GUESS (low)
                     if (foundIdx != 0xFFFFFFFF)

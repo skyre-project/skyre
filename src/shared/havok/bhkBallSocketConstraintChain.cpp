@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
+#include "types/hkpMalleableConstraintData.h"
 #include "types/bhkConstraintChain.h"
 #include "types/bhkBallSocketConstraintChain.h"
 #include "types/bhkRefObject.h"
@@ -27,15 +28,6 @@ struct Struct_1410b6990_ci {
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1410b6990_ci) == 0x40, "Struct_1410b6990_ci layout");
-}
-
-namespace {
-// Struct_1410b6990_constraint: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b6990_constraint {
-    unsigned char _pad_0[0x18];
-    char* constraintData;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b6990_constraint) == 0x20, "Struct_1410b6990_constraint layout");
 }
 
 namespace {
@@ -175,7 +167,7 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
         *(char**)&this->serializable = (char*)ci;
         if (this->referencedObject != nullptr) {
             sub_1410ed6c0(this, ci ? (char*)ci - 8 : (char*)0);
-            Struct_1410b6990_constraint* constraint = (Struct_1410b6990_constraint*)this->referencedObject;  // src: GUESS (high) live constraint at +0x10
+            hkpMalleableConstraintData* constraint = (hkpMalleableConstraintData*)this->referencedObject;  // src: GUESS (high) live constraint at +0x10
             int* sizeField = ci ? (int*)&ci->pivotCount : (int*)0x40;  // src: GUESS (medium) pivot array count
             *sizeField = 0;
             Struct_1410b6990_data* data = (Struct_1410b6990_data*)constraint->constraintData;  // src: GUESS (medium) chain data
@@ -244,7 +236,7 @@ struct DtorBody1410b6ed0 : DtorBase1410b6ed0 {
 }
 
 // sub_1410b6ed0  name: bhkBallSocketConstraintChain::~bhkBallSocketConstraintChain  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkBallSocketConstraintChain, by order between named slots)
-// sub_1410b6ed0: bhkBallSocketConstraintChain scalar deleting dtor (vtable set, base dtor, optional free of 0x20 bytes)
+// sub_1410b6ed0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkBallSocketConstraintChain_10b6ed0.cpp)
 bhkBallSocketConstraintChain* bhkBallSocketConstraintChain::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410b6ed0);

@@ -19,8 +19,7 @@ typedef char* (*GetFn)(char*);
 
 extern "C" void sub_140a45720(BSScript__Internal__VirtualMachine* apVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, TESObjectREFR* apSelf /* name src: FO4_PDB */, char markerByte /* src: GUESS (low) */) {
     if (((GetFn)TESObjectREFR_GetMapMarkerData)((char*)apSelf)) {
-        TESFile* markerData = (TESFile*)(((GetFn)TESObjectREFR_GetMapMarkerData)((char*)apSelf));  // src: GUESS (medium)
-        MapMarkerData_SetTravelLoc(markerData, markerByte);
+        MapMarkerData_SetTravelLoc((TESFile*)(((GetFn)TESObjectREFR_GetMapMarkerData)((char*)apSelf)), markerByte);
         apSelf->AddChange(0x80000000u);
     } else {
         SkyrimScript_LogFormError((const TESForm*)apSelf, "is not a map marker", apVM, auiStackID, 2u);

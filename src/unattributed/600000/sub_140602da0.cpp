@@ -5,6 +5,7 @@
 // +0x15a. Local = inverse(rotation 3x3 +0x7c, translation +0xa0, scale +0xac) applied to each particle. The vertex
 // buffer is a scrap-heap block of count * 12 bytes. Retail has 2 EH states (the NiPointer release on unwind).
 #include "types/ScrapHeap.h"
+#include "types/_nested.h"
 #include "types/BSTriShape.h"
 #include <intrin.h>
 #include "types/NiRefObject.h"
@@ -33,17 +34,6 @@ struct Opaque_140602da0_dst;
 // Opaque_140602da0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140602da0_p;
 
-namespace {
-// Struct_140602da0_pins: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140602da0_pins {
-    Struct_140602da0_unk00_el* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140602da0_pins) == 0x18, "Struct_140602da0_pins layout");
-}
-
 struct MemoryManager;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -56,7 +46,7 @@ namespace {
 inline float& F(char* p /* src: GUESS (medium) */, long long o /* src: GUESS (medium) */) { return *(float*)(p + o); }
 }
 
-extern "C" void sub_140602da0(Struct_140602da0_particles* particles /* src: GUESS (medium) */, Struct_140602da0_pins* pins /* src: GUESS (medium) */, volatile int** objRef /* src: GUESS (medium) */) {
+extern "C" void sub_140602da0(Struct_140602da0_particles* particles /* src: GUESS (medium) */, clib::BSTArray<void>* pins /* src: GUESS (medium) */, volatile int** objRef /* src: GUESS (medium) */) {
     char* obj = (char*)*objRef;  // src: GUESS (medium)
     if (obj && (*(char* (**)(char*))(*(char**)obj + 0x60))(obj)) {
         obj = (char*)*objRef;
@@ -96,8 +86,8 @@ extern "C" void sub_140602da0(Struct_140602da0_particles* particles /* src: GUES
                 } while (i < g->vertexCount);
             }
 
-            for (unsigned j = 0; j < pins->count; ++j) {  // src: GUESS (high)
-                unsigned* rec = (unsigned*)(pins->entries)[(unsigned long long)j].unk00;  // src: GUESS (medium)
+            for (unsigned j = 0; j < pins->size; ++j) {  // src: GUESS (high)
+                unsigned* rec = (unsigned*)(((Struct_140602da0_unk00_el *)pins->data))[(unsigned long long)j].unk00;  // src: GUESS (medium)
                 unsigned* o = (unsigned*)(out + (unsigned long long)rec[0] * 3);  // src: GUESS (medium)
                 o[0] = rec[4];
                 o[1] = rec[5];

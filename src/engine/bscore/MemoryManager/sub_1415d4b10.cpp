@@ -28,7 +28,7 @@ struct Struct_1415d4b10_initParams {
 static_assert(sizeof(Struct_1415d4b10_initParams) == 0x28, "Struct_1415d4b10_initParams layout");
 }
 
-extern "C" long long UIManager_Refresh();  // 1415f02b0
+extern "C" long long UIManager_InitPages();  // 1415f02b0
 extern "C" char* UI_Manager_ctor(void* p, int v);  // 1415f0720
 
 extern "C" char DAT_1420daa70[];
@@ -101,6 +101,6 @@ extern "C" void* sub_1415d4b10(long long unusedCtx /* src: GUESS (low) */, Struc
     }
     *(long long*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr = heapPtr;
     if ((int)initParams->uiMode == 2)
-        return (void*)UIManager_Refresh();
+        return (void*)UIManager_InitPages();
     return allocObj;  // src: GUESS (low)
 }

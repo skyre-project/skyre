@@ -1,5 +1,6 @@
 // name: hkpGunProjectile::setHitListening  // src: GUESS (confidence: high) (the library declares it; the projectile starts or stops listening to its body's contacts)
 // Says whether the projectile wants to know what its body hits.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpEntity.h"
 #include "types/hkpGunProjectile.h"
 #include "types/hkpRigidBody.h"

@@ -1,6 +1,7 @@
 // BSPrecomputedNavmeshInfoPathUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPrecomputedNavmeshInfoPathUtils.h
 #include "types/BSPrecomputedNavmeshInfoPathUtils.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "placeholder_slots.h"
 #include "types/BSScrapNavmeshInfoPath.h"
@@ -32,29 +33,6 @@ struct Struct_addRef_a0 {
 };
 }
 
-namespace {
-// Struct_1411f1030_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411f1030_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411f12b0_payload: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411f12b0_payload {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1411f1030_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f1030_elem {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f1030_elem) == 0xC, "Struct_1411f1030_elem layout");
-}
 namespace {
 // Struct_1411f1030_dstSecond: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1030_dstSecond {
@@ -183,7 +161,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(BSScrapNavmeshInfoPath* self
         if (n) {
             u64 left = n;  // src: GUESS (medium) -- elements left to release
             do {
-                Struct_1411f1030_elem* elem = (Struct_1411f1030_elem*)*elems;  // src: GUESS (medium) -- element being released
+                CountedObject* elem = (CountedObject*)*elems;  // src: GUESS (medium) -- element being released
                 if (elem && _InterlockedExchangeAdd((volatile long*)&elem->refCount, -1) == 1) ((PolymorphicObject*)elem)->DeletingDtor(1);
                 ++elems;
                 --left;
@@ -232,7 +210,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(BSScrapNavmeshInfoPath* self
             f.vt = vtbl_1417e1408;
             if (slot2 != 0xFFFFFFFFu) {
                 ((char**)dstSecond->entries)[slot2] = res.p;
-                if (res.p) _InterlockedIncrement((volatile long*)&((Struct_1411f1030_p*)res.p)->refCount[0]);
+                if (res.p) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)res.p)->refCount)[0]);
             }
             if (--i == 0xFFFFFFFFu) return ok;
         }
@@ -285,7 +263,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(BSScrapNavmeshInfoPath* src /
                     ((unsigned long long*)out->portals)[slot] = *(unsigned long long*)(srcPayloads + byteOff);
                     char* payload = *(char**)(srcPayloads + byteOff);  // src: GUESS (medium) ref-counted payload
                     if (payload)
-                        _InterlockedIncrement((volatile long*)&((Struct_1411f12b0_payload*)payload)->refCount[0]);
+                        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)payload)->refCount)[0]);
                 }
                 byteOff += 8;
                 --remaining;
@@ -307,7 +285,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(BSScrapNavmeshInfoPath* src /
                     ((unsigned long long*)out->portals)[slot] = *(unsigned long long*)(pathPayloads + tailOff);
                     char* payload = *(char**)(pathPayloads + tailOff);  // src: GUESS (medium) ref-counted payload
                     if (payload)
-                        _InterlockedIncrement((volatile long*)&((Struct_1411f12b0_payload*)payload)->refCount[0]);
+                        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)payload)->refCount)[0]);
                 }
                 tailOff += 8;
                 --tailRemain;

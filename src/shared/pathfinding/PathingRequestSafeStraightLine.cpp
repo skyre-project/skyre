@@ -15,7 +15,6 @@ extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1404f92a0  name: PathingRequestSafeStraightLine::PathingRequestSafeStraightLine  // src: FO4_PDB (PathingRequestSafeStraightLine::PathingRequestSafeStraightLine, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.820), agrees with candidate rank 1)
-// sub_1404f92a0: PathingRequestSafeStraightLine ctor; base ctor, zero +0x140, set vptr, return this.
 PathingRequestSafeStraightLine* PathingRequestSafeStraightLine::Construct_1404f92a0() {
     SKD_FN(1404f92a0);
     this->Construct_1404f2240();

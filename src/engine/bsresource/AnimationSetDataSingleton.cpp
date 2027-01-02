@@ -349,14 +349,13 @@ __forceinline void ReadFolders(Struct_140542d30_self_2* self) {
 // locals: src: GUESS (confidence: high) (named from their use)
 char* AnimationSetDataSingleton::Construct() {
     SKD_FN(140542d30);
-    Struct_140542d30_self_2* self /* src: GUESS (high) */ = (Struct_140542d30_self_2*)this;
-    char* const list = (char*)self;
+    char* const list = (char*)this;
     *(char**)g_AnimationSetDataSingleton_ctor_ptr = list;  // the only one
     *(unsigned long long*)&((Struct_140542d30_list*)list)->bucketCount[0] = 0;  // an empty BSTHashMap: name of a project -> its animations
     ((Struct_140542d30_list*)list)->lastFreeIndex = 0;
     *(void**)&((Struct_140542d30_list*)list)->sentinel = g_AnimationSetDataSingleton_ctor_data;
     ((Struct_140542d30_list*)list)->buckets = 0;
     StreamPointer collated;
-    if (!ReadCollated(self, collated)) ReadFolders(self);
+    if (!ReadCollated((Struct_140542d30_self_2*)this, collated)) ReadFolders((Struct_140542d30_self_2*)this);
     return list;
 }

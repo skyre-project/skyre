@@ -24,14 +24,6 @@ struct Struct_140dde090_v3 {
 static_assert(sizeof(Struct_140dde090_v3) == 0x70, "Struct_140dde090_v3 layout");
 }
 
-namespace {
-// Struct_140dde090_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dde090_p {
-    unsigned char _pad_0[0x140];
-    unsigned char filterClassName[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dde090_p) == 0x148, "Struct_140dde090_p layout");
-}
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
@@ -49,7 +41,7 @@ extern "C" void sub_140dde090(GASFnCall* self) {
         if (filterBase) {
             GASEnvironment* ctx = (GASEnvironment*)(*(void**)&self->Env);
             GASGlobalContext* p = ctx->StringContext_pContext;
-            GASObject* newFilter = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)p->FlashFiltersPackage, ((Struct_140dde090_p*)p)->filterClassName, 0, 0xFFFFFFFF);
+            GASObject* newFilter = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)p->FlashFiltersPackage, &p->Builtins[304], 0, 0xFFFFFFFF);
             GASFilterParams_Copy((char*)&(((Struct_140dde090_v4*)newFilter)->filterParams), (char*)&filterBase->filterParams);
             GASValue_SetAsObject((char*)(*(int64_t*)&self->Result), (char*)newFilter);
             if (newFilter) {

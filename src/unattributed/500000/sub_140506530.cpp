@@ -1,6 +1,7 @@
 // name: UpdateShaderFlagsForHandleArray  // src: GUESS (confidence: low) (Walks a locked handle array, calls BSShaderProperty::SetFlags0x37 on each entry's shader node; exact)
 // Iterates active entries in a handle array and updates flag 0x37 on each entry's sub-objects.
 #include "types/BSResourceEntry.h"
+#include "types/NiNode.h"
 #include "types/NiObject.h"
 #include "types/BSShaderProperty.h"
 #include <intrin.h>
@@ -41,15 +42,6 @@ struct Struct_140506530_flagPtr;
 }
 
 namespace {
-// Struct_140506530_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140506530_child {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140506530_child) == 0x120, "Struct_140506530_child layout");
-}
-
-namespace {
 // Struct_140506530_flagPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506530_flagPtr {
     unsigned char isEnabled;  // 00  src: GUESS (medium)
@@ -73,18 +65,6 @@ struct Struct_140506530_node {
     void* shader;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506530_node) == 0x130, "Struct_140506530_node layout");
-}
-
-namespace {
-// Struct_140506530_cellInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140506530_cellInfo {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_140506530_cellInfo) == 0x128, "Struct_140506530_cellInfo layout");
 }
 
 namespace {
@@ -180,14 +160,14 @@ extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium)
                 Struct_140506530_owner* owner = (Struct_140506530_owner*)entryRef->owner;  // src: GUESS (medium)
                 if (owner->cellInfo->unk124 != 0) {
                     do {
-                        Struct_140506530_cellInfo* cellInfo = (Struct_140506530_cellInfo*)owner->cellInfo;  // src: GUESS (medium)
+                        NiNode* cellInfo = (NiNode*)owner->cellInfo;  // src: GUESS (medium)
                         NiObject* target;  // src: GUESS (low)
-                        if (idx >= cellInfo->childCount) {
+                        if (idx >= cellInfo->children.size) {
                             target = nullptr;
                         } else {
-                            NiObject* obj = ((NiObject**)cellInfo->children)[idx];  // src: GUESS (low)
-                            Struct_140506530_child* child = (Struct_140506530_child*)obj->AsNode();  // src: GUESS (low)
-                            NiObject* inner = (NiObject*)*(char**)child->children;  // src: GUESS (low)
+                            NiObject* obj = ((NiObject**)cellInfo->children.data)[idx];  // src: GUESS (low)
+                            NiNode* child = obj->AsNode();  // src: GUESS (low)
+                            NiObject* inner = (NiObject*)*(char**)child->children.data;  // src: GUESS (low)
                             target = (NiObject*)inner->AsSubIndexTriShape();
                         }
                         Struct_140506530_node* node = (Struct_140506530_node*)target->AsSubIndexTriShape();  // src: GUESS (low)

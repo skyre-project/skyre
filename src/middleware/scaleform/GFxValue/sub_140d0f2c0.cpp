@@ -6,18 +6,11 @@
 // (obj, env+0xf0, &name, &callable, &flag); returns boolean true, else false.  All temporaries (ref-counted
 // pointer pairs with the flag byte at +0x10: bit1 = first not owned, bit0 = second not owned) are released.
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include "types/GASGlobalContext.h"
 
-namespace {
-// Struct_140d0f2c0_nm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0f2c0_nm {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f2c0_nm) == 0x14, "Struct_140d0f2c0_nm layout");
-}
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" char* GASFnCall_Arg(char* fn, int idx);  // 140d0c7f0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -103,6 +96,6 @@ extern "C" void sub_140d0f2c0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         SetBool((char*)fnCall, 0);
     }
     ReleasePair(handler, true);
-    Struct_140d0f2c0_nm* nm = (Struct_140d0f2c0_nm*)nameKey;
-    if (--nm->refCount == 0) GASStringNode_ReleaseNode(nm);
+    GASStringNode* nm = (GASStringNode*)nameKey;
+    if (--nm->RefCount == 0) GASStringNode_ReleaseNode(nm);
 }

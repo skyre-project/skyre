@@ -39,19 +39,6 @@ struct Struct_1415eaa20_vec {
 };
 static_assert(sizeof(Struct_1415eaa20_vec) == 0x18, "Struct_1415eaa20_vec layout");
 }
-namespace {
-// Struct_1415eaa20_tf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415eaa20_tf {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    void* childrenBegin;                        // 38  src: GUESS (low) (field of TagField)
-    void* childrenEnd;                        // 40  src: GUESS (low) (field of TagField)
-    unsigned char _pad_48[0x10];
-    void* tagsBegin;                        // 58  src: GUESS (medium)
-    void* tagsEnd;                        // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415eaa20_tf) == 0x68, "Struct_1415eaa20_tf layout");
-}
 extern "C" u64 StrFindSubstring(const char*, u64, u64, const char*, u64);  // 140115560
 extern "C" void std_string_assign_0d1b0(void*, const char*, u64);  // 14010d1b0
 extern "C" void std_string_append_14530(void*, const char*, u64);  // 140114530
@@ -255,7 +242,7 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
                 VF(img, 0x40, void(char*, Rect*))(img, &rc);
             }
         }
-        Struct_1415eaa20_tf* tf = (Struct_1415eaa20_tf*)this->tagField;
+        TagField* tf = (TagField*)this->tagField;
         if (Is(tf, vtbl_141b59a38)) {
             for (u64 i = 0; i < (u64)(((char**)tf->tagsEnd - (char**)tf->tagsBegin)); ++i) {
                 char* child = ((char**)tf->tagsBegin)[i];

@@ -2,16 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141256800: conditional query via a1+0xC8 into a 64-byte scratch, then release of a2+0x38.
 #include <windows.h>
+#include "types/std__function.h"
 #include <stdint.h>
-
-namespace {
-// Struct_141256800_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141256800_obj {
-    unsigned char _pad_0[0x38];
-    char* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141256800_obj) == 0x40, "Struct_141256800_obj layout");
-}
 
 namespace {
 // Struct_141256800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,7 +25,7 @@ struct Buf64 {  // (fix 2026-10-27 split-local: retail buf @rsp+0x28 size 0x40 a
 };
 }
 
-extern "C" __int64 sub_141256800(Struct_141256800_self* self, Struct_141256800_obj* obj) {
+extern "C" __int64 sub_141256800(Struct_141256800_self* self, std__function* obj) {
     __int64 result = -1;
     if (self->isInitialized) {
         void* unkC8 = self->userContentManager;
@@ -41,7 +33,7 @@ extern "C" __int64 sub_141256800(Struct_141256800_self* self, Struct_141256800_o
             Buf64 b;
             __int64& copy = *reinterpret_cast<__int64*>(b.d + 0x38);
             copy = 0;
-            char* unk38 = obj->function;
+            char* unk38 = (char *)obj->impl;
             if (unk38) {
                 copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, &b);
                 unkC8 = self->userContentManager;
@@ -49,10 +41,10 @@ extern "C" __int64 sub_141256800(Struct_141256800_self* self, Struct_141256800_o
             result = sub_1412beae0(unkC8, &b);
         }
     }
-    char* function = obj->function;
+    char* function = (char *)obj->impl;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)obj);
-        obj->function = 0;
+        obj->impl = 0;
     }
     return result;
 }

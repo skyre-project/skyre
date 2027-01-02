@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/UI_page.h"
 
+struct UI_Text3;
 struct FilterSideBar;
 
 struct Struct_14161c500;  // classhdr: method type
@@ -76,7 +77,7 @@ struct FilterSideBar : public UI_page {
     void* backgroundImage;                    // B0  // src: GUESS (confidence: medium) (image stretched over the full screen)
     void* panelImage;                         // B8  // src: GUESS (confidence: medium) (bordered image behind the side bar, as wide as the bar)
     void* dividerImage;                       // C0  // src: GUESS (confidence: low) (third image, placed relative to the scrolled list each frame)
-    void* sortHeading;                        // C8  // src: GUESS (confidence: medium) (text element made with the label Sort Results, above the entries)
+    UI_Text3* sortHeading;                    // C8  // src: GUESS (confidence: medium) (text element made with the label Sort Results, above the entries)  // type src: EXE (the code stores or reads this class here)
     void* upArrow;                            // D0  // src: GUESS (confidence: medium) (arrow for the previous entry, enabled when the index is above zero)
     void* downArrow;                          // D8  // src: GUESS (confidence: medium) (arrow for the next entry, enabled until the last one)
 

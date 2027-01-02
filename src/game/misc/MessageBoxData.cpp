@@ -2,19 +2,12 @@
 // Layout: types/MessageBoxData.h
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/IMessageBoxCallback.h"
 #include "types/MessageBoxData.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140963f40_sharedSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140963f40_sharedSlot {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 // Opaque_140962940_buttons: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140962940_buttons;
@@ -55,7 +48,7 @@ struct Functor {
 }
 
 // sub_140575b30  name: MessageBoxData::~MessageBoxData  // src: COMMONLIB (vtable slot 0x0: ~MessageBoxData() override)
-// IUIMessageData scalar deleting dtor: release +0x40 refcount, dtor +0x20/+0x10, set vtbl, optional free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MessageBoxData* MessageBoxData::DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = also free the block */) {
     SKD_FN(140575b30);
     MessageBoxData* self = (MessageBoxData*)this;
@@ -143,7 +136,7 @@ MessageBoxData* MessageBoxData::Construct_140963f40(const char** name /* src: GU
     this->cancelButtonIndex = -1;
     *(long long*)&this->callback = *sharedSlot;
     if (*sharedSlot)
-        _InterlockedIncrement((volatile long*)&((Struct_140963f40_sharedSlot*)(*sharedSlot))->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*sharedSlot))->refCount)[0]);
     this->menuDepth = extra;
     this->buttonPressOffset = flag;
     *(short*)&self->useHtml = 0;

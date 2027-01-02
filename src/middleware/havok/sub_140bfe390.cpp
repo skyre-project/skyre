@@ -1,6 +1,7 @@
 // name: VectorToSpherical  // src: GUESS (confidence: medium) (turns an x,y,z vector into radius, heading and elevation)
 // sub_140bfe390: replaces a vector in place with (length, atan2(y, x), asin(z / length), 0); a vector shorter
 // than the epsilon becomes all zero.
+#include <math.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
@@ -17,7 +18,7 @@ extern "C" void sub_140bfe390(__m128* vector /* src: GUESS (high) */) {
     const float x = vector->m128_f32[0];
     const float y = vector->m128_f32[1];
     const float z = vector->m128_f32[2];
-    const float radius = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((y * y + x * x) + z * z)));
+    const float radius = sqrtf((y * y + x * x) + z * z);
 
     if (!(radius >= kFloat_0p0001)) {
         *vector = _mm_setzero_ps();

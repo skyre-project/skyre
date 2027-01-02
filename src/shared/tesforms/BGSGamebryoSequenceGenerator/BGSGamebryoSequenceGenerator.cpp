@@ -1,6 +1,7 @@
 // BGSGamebryoSequenceGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSGamebryoSequenceGenerator.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkContainerHeapAllocator__Allocator.h"
 #include "types/Struct_140baf650.h"
 #include "types/hkMemoryAllocator.h"
@@ -149,37 +150,6 @@ struct Opaque_140bafb10_a4;
 struct Opaque_140baf650_seqData;
 
 namespace {
-// Struct_140bafa10_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bafa10_tls {
-    unsigned char _pad_0[0x58];
-    void* unk58;  // 58
-};
-static_assert(sizeof(Struct_140bafa10_tls) == 0x60, "Struct_140bafa10_tls layout");
-}
-
-namespace {
-// Struct_140baf4f0_tlsValue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140baf4f0_tlsValue {
-    unsigned char _pad_0[0x8];
-    void* traceCursor;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    void* traceEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140baf4f0_tlsValue) == 0x20, "Struct_140baf4f0_tlsValue layout");
-}
-
-namespace {
-// Struct_140baf650_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140baf650_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long pEnd;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long traceEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140baf650_tls) == 0x20, "Struct_140baf650_tls layout");
-}
-
-namespace {
 // Struct_140baf4f0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140baf4f0_rec {
     unsigned char _pad_0[0x4];
@@ -247,7 +217,6 @@ extern "C" void* BGSGamebryoSequenceGenerator_dtor(BGSGamebryoSequenceGenerator*
 extern "C" void crt_global_delete(void*);  // 141177a80
 
 // sub_140baf300  name: BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator  // src: GUESS (confidence: medium) (constructor-style field init, two vtable stores, returns this; exact derived class unknown)
-// sub_140baf300: constructor-style init of a BGSGamebryoSequenceGenerator-derived node; returns this.
 BGSGamebryoSequenceGenerator* BGSGamebryoSequenceGenerator::Construct_140baf300() {
     SKD_FN(140baf300);
     BGSGamebryoSequenceGenerator* self /* src: GUESS (high) */ = this;
@@ -335,12 +304,12 @@ void BGSGamebryoSequenceGenerator::Destruct(__int64 arg2 /* src: GUESS (low) */,
 // sub_140baf4f0  name: BGSGamebryoSequenceGenerator::generate  // src: LE_MAP (?generate@BGSGamebryoSequenceGenerator@@UBEXABVhkbContext@@PAPBVhkbGeneratorOutput@@AAV3@M@Z in bsanimation:BGSGamebryoSequenceGenerator.obj, pair by vtable; the FO4 pair, by string, has the same name; CommonLib: BGSGamebryoSequenceGenerator::Generate)
 void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) */, Opaque_140baf4f0_unusedArg* unusedArg /* src: GUESS (low) */, char** outRecord /* src: GUESS (medium) */) {
     SKD_FN(140baf4f0);
-    Struct_140baf4f0_tlsValue* tlsValue = (Struct_140baf4f0_tlsValue*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140baf4f0_traceCursor* traceCursor = (Struct_140baf4f0_traceCursor*)tlsValue->traceCursor;  // src: GUESS (medium)
-    if ((char*)traceCursor < (char*)tlsValue->traceEnd) {
+    hkMonitorStream* tlsValue = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
+    Struct_140baf4f0_traceCursor* traceCursor = (Struct_140baf4f0_traceCursor*)tlsValue->end;  // src: GUESS (medium)
+    if ((char*)traceCursor < (char*)tlsValue->capacityMinusPadding) {
         traceCursor->label = str_TtBGSGamebryoSequenceGeneratorGenerate;
         traceCursor->timestamp = __rdtsc();
-        tlsValue->traceCursor = &traceCursor->next;
+        tlsValue->end = (char *)&traceCursor->next;
     }
     Struct_140baf4f0_srcState* srcState = (Struct_140baf4f0_srcState*)((Struct_140baf4f0_context*)(*context))->sourcePose;  // src: GUESS (low)
     Struct_140baf4f0_dstRecord* dstRecord = (Struct_140baf4f0_dstRecord*)*outRecord;  // src: GUESS (medium)
@@ -361,12 +330,12 @@ void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) 
         char* zeroDst = (char*)&((unsigned char(*)[0x30])((char*)rec + rec->elementsOffset))[baseIndex];  // src: GUESS (medium)
         __stosd((unsigned long*)zeroDst, 0, (size_t)(long long)dwordCount);
     }
-    Struct_140baf4f0_tlsValue* tlsValue2 = (Struct_140baf4f0_tlsValue*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140baf4f0_traceCursor2* traceCursor2 = (Struct_140baf4f0_traceCursor2*)tlsValue2->traceCursor;  // src: GUESS (medium)
-    if ((char*)traceCursor2 < (char*)tlsValue2->traceEnd) {
+    hkMonitorStream* tlsValue2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
+    Struct_140baf4f0_traceCursor2* traceCursor2 = (Struct_140baf4f0_traceCursor2*)tlsValue2->end;  // src: GUESS (medium)
+    if ((char*)traceCursor2 < (char*)tlsValue2->capacityMinusPadding) {
         traceCursor2->label = str_Et;
         traceCursor2->timestamp = __rdtsc();
-        tlsValue2->traceCursor = &traceCursor2->next;
+        tlsValue2->end = (char *)&traceCursor2->next;
     }
     if ((int)countFlags >= 0) {
         return ((void* (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, context, (countFlags & 0x3fffffffu) << 2);
@@ -375,15 +344,14 @@ void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) 
 }
 
 // sub_140baf650  name: BGSGamebryoSequenceGenerator::update  // src: LE_MAP (?update@BGSGamebryoSequenceGenerator@@UAEXABVhkbContext@@M@Z in bsanimation:BGSGamebryoSequenceGenerator.obj, pair by vtable; the FO4 pair, by string, has the same name; CommonLib: BGSGamebryoSequenceGenerator::Update)
-// sub_140baf650: BGSGamebryoSequenceGenerator::update
 void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUESS (medium) */, float timestep /* src: GUESS (high) */) {
     SKD_FN(140baf650);
-    Struct_140baf650_tls* tls = (Struct_140baf650_tls*)TlsGetValue((hkMonitorStream_m_instance));
-    Struct_140baf650_p* p = (Struct_140baf650_p*)tls->pEnd;
-    if ((uint64_t)p < tls->traceEnd) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue((hkMonitorStream_m_instance));
+    Struct_140baf650_p* p = (Struct_140baf650_p*)tls->end;
+    if ((uint64_t)p < ((unsigned long long)tls->capacityMinusPadding)) {
         p->label = str_TtBGSGamebryoSequenceGeneratorUpdate;
         p->timestamp = __rdtsc();
-        tls->pEnd = (uint64_t)&p->next;
+        tls->end = (char *)(uint64_t)&p->next;
     }
 
     this->time += timestep;
@@ -473,12 +441,12 @@ void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUES
         }
     }
 
-    Struct_140baf650_tls* tlsEnd = (Struct_140baf650_tls*)TlsGetValue((hkMonitorStream_m_instance));
-    Struct_140baf650_pEnd* pEnd = (Struct_140baf650_pEnd*)tlsEnd->pEnd;
-    if ((uint64_t)pEnd < tlsEnd->traceEnd) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue((hkMonitorStream_m_instance));
+    Struct_140baf650_pEnd* pEnd = (Struct_140baf650_pEnd*)tlsEnd->end;
+    if ((uint64_t)pEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         pEnd->label = str_1419c09c0;
         pEnd->timestamp = __rdtsc();
-        tlsEnd->pEnd = (uint64_t)&pEnd->next;
+        tlsEnd->end = (char *)(uint64_t)&pEnd->next;
     }
 }
 
@@ -591,8 +559,8 @@ BGSGamebryoSequenceGenerator* BGSGamebryoSequenceGenerator::DeletingDtor(unsigne
         allocSize = 0x70;  // fallback size when the field is unset
     else
         allocSize = memSize;
-    Struct_140bafa10_tls* tls = (Struct_140bafa10_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low) per-thread block
-    hkMemoryAllocator* obj = (hkMemoryAllocator*)tls->unk58;  // src: GUESS (low) TLS allocator object
+    hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (low) per-thread block
+    hkMemoryAllocator* obj = (hkMemoryAllocator*)tls->heap;  // src: GUESS (low) TLS allocator object
     obj->blockFree(this, allocSize);
     return this;
 }

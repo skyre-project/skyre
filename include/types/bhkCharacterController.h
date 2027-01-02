@@ -96,7 +96,8 @@ struct bhkCharacterController : public NiRefObject {
     clib::BSBound collisionBound;             // 120  BSBound
     clib::BSBound bumperCollisionBound;       // 150  BSBound
     uint64_t cachedLinearVelocityX;           // 180  std::uint64_t  // src: FO4_PDB (confidence: high) bhkCharacterController::CachedLinearVelocity.x (cached velocity following the two collision bounds, as in Fallout 4)
-    uint64_t unk188;                          // 188  std::uint64_t
+    float normVelZ;                           // 188  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_18C[0x4];
     bhkICharOrientationController* orientationCtrl; // 190
     uint64_t pad198;                          // 198  std::uint64_t
     unsigned char surfaceInfo[0x40];                   // 1A0  hkpSurfaceInfo
@@ -148,7 +149,7 @@ struct bhkCharacterController : public NiRefObject {
     float castDepthC;                         // 310  // src: FO4_PDB (confidence: medium) bhkCharacterController::fCastDepthC (second step value, added to lengthen the step probe in IsStep)
     int32_t numCollisions;                    // 314  std::int32_t  // src: FO4_PDB (confidence: medium) bhkCharacterController::iNumCollisions (old: unk314)
     uint32_t stickyCollisionGroup;            // 318  std::uint32_t  // src: FO4_PDB (confidence: high) bhkCharacterController::uiStickyCollisionGroup (collision group tested by CheckStickyCollisions)
-    unsigned char _pad_31C[0x1];
+    bool allSurfacesStopped;                  // 31C  src: FO4_PDB (confidence: high) bhkCharacterController::bAllSurfacesStopped
     uint8_t stickyCollisions;                 // 31D  std::uint8_t  // src: FO4_PDB (confidence: high) bhkCharacterController::bStickyCollisions (tested with the contact count in CheckStickyCollisions and ModifyMovementData)
     uint8_t fakeSupport;                      // 31E  std::uint8_t  // src: FO4_PDB (confidence: medium) bhkCharacterController::bFakeSupport (old: unk31E)
     uint8_t calculatePitch;                   // 31F  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: FO4_PDB (confidence: high) bhkCharacterController::bCalculatePitch (written by ApplyFootIKErrorFeedback at the same point)
@@ -224,7 +225,7 @@ static_assert(offsetof(bhkCharacterController, supportNorm) == 0x110, "bhkCharac
 static_assert(offsetof(bhkCharacterController, collisionBound) == 0x120, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, bumperCollisionBound) == 0x150, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, cachedLinearVelocityX) == 0x180, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk188) == 0x188, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, normVelZ) == 0x188, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, orientationCtrl) == 0x190, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, pad198) == 0x198, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, surfaceInfo) == 0x1A0, "bhkCharacterController layout");

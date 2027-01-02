@@ -3,6 +3,7 @@
 // sub_140af8c70(a1); otherwise it collects (a1+0x90)[i]->+0x58 for every object, then every non-null qword at +0x20 of
 // the 0x48-byte entries of the sub-arrays at (item+0x50) and at (a1+0xA0).
 #include "types/hkbStateMachine.h"
+#include "types/hkbStateMachine__StateInfo.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -10,14 +11,6 @@ namespace {
 struct Struct_140af2aa0_unk00 {
     unsigned char _pad_0[0xA];
     signed char isActive;  // 0A  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140af2aa0_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af2aa0_j {
-    unsigned char _pad_0[0x50];
-    char* transitions;  // 50  src: GUESS (medium)
 };
 }
 
@@ -48,15 +41,6 @@ struct Struct_140af2aa0_sub {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140af2aa0_sub) == 0x20, "Struct_140af2aa0_sub layout");
-}
-
-namespace {
-// Struct_140af2aa0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140af2aa0_item {
-    unsigned char _pad_0[0x58];
-    long long generator;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af2aa0_item) == 0x60, "Struct_140af2aa0_item layout");
 }
 
 namespace {
@@ -115,15 +99,15 @@ extern "C" void sub_140af2aa0(hkbStateMachine* self, char flags /* name src: FO4
             reserveSet(arr, want);
             ++n;
             ++want;
-            Struct_140af2aa0_item* item = (Struct_140af2aa0_item*)*(char**)((char*)self->states.data + p);
+            hkbStateMachine__StateInfo* item = (hkbStateMachine__StateInfo*)*(char**)((char*)self->states.data + p);
             p += 8;
-            *(long long*)(*(char**)childrenInfo->children + off) = item->generator;
+            *(long long*)(*(char**)childrenInfo->children + off) = (long long)item->generator;
             off += 0x10;
         } while (n < self->states.size);
     }
     int total = self->states.size;
     for (long long j = 0; j < total; ++j) {
-        Struct_140af2aa0_sub* sub = (Struct_140af2aa0_sub*)((Struct_140af2aa0_j*)(((char**)self->states.data)[j]))->transitions;
+        Struct_140af2aa0_sub* sub = (Struct_140af2aa0_sub*)((hkbStateMachine__StateInfo*)(((char**)self->states.data)[j]))->transitions;
         if (!sub)
             continue;
         long long cnt2 = sub->transitionCount;

@@ -23,6 +23,7 @@
 #include "skd.h"
 #include "types/Character.h"
 
+struct EffectSetting;
 struct AIProcess;
 struct Actor;
 struct ActorMagicCaster;
@@ -606,7 +607,7 @@ struct PlayerCharacter : public Character {
     TESFaction* currentPrisonFaction;         // 728
     int32_t jailSentence;                     // 730  std::int32_t
     uint32_t pad734;                          // 734  std::uint32_t
-    void* cellAttachedModel;                  // 738  // src: GUESS (confidence: low) (player's own scene node hung under the model of the cell)
+    NiAVObject* cellAttachedModel;            // 738  // src: GUESS (confidence: low) (player's own scene node hung under the model of the cell)  // type src: EXE (the code stores or reads this class here)
     clib::PlayerCharacter__QueuedWeapon queuedWeaponAttachs[10]; // 740  QueuedWeapon [WEAPON_TYPE::kTotal]
     int32_t vampireFeedDetection;             // 7E0  std::int32_t
     uint32_t mapMarkerIterator;               // 7E4  std::uint32_t
@@ -614,7 +615,8 @@ struct PlayerCharacter : public Character {
     clib::PlayerActionObject playerActionObjects[15]; // 7EC  PlayerActionObject [15]
     uint32_t mostRecentAction;                // 8A0  PLAYER_ACTION
     uint32_t actorDoingPlayerCommand;         // 8A4  ActorHandle
-    unsigned char grabSpring[0x28];                    // 8A8  BSTSmallArray<hkRefPtr<bhkMouseSpringAction>, 4>
+    unsigned char grabSpring[0x8];            // 8A8
+    unsigned char grabSprings[0x20];          // 8B0  src: GUESS (confidence: low) (the name its methods used for it)
     int32_t grabSpringsSize;                  // 8D0  std::int32_t  // src: FO4_PDB (confidence: high) PlayerCharacter::GrabSpringA.iSize (same test in CanRun and StartGrabObject)
     unsigned char _pad_8D4[0x4];
     uint32_t grabbedObject;                   // 8D8  ObjectRefHandle
@@ -707,7 +709,7 @@ struct PlayerCharacter : public Character {
     uint64_t savedRace;                       // B90  std::uint64_t  // src: GUESS (confidence: medium) (written into the player's actor base race field when game data is loaded)
     int32_t savedSex;                         // B98  std::int32_t  // src: GUESS (confidence: medium) (value 1 sets flag 1 of the player's actor base on load)
     uint32_t padB9C;                          // B9C  std::uint32_t
-    uint64_t currentAlchemyEffect;            // BA0  std::uint64_t  // src: FO4_PDB (confidence: high) PlayerCharacter::pCurrentAlchemyEffect (cleared just before the tempering item in both constructors)
+    EffectSetting* currentAlchemyEffect;      // BA0  // src: FO4_PDB (confidence: high) PlayerCharacter::pCurrentAlchemyEffect (cleared just before the tempering item in both constructors)  // type src: FO4_PDB
     InventoryEntryData* temperingItem;        // BA8
     clib::BSTSmallArray<32> bowDrawTimers;    // BB0  BSTSmallArray<void*, 4>  // src: GUESS (confidence: medium) (per-shot records of draw time and tick stamp, filled only for bows)
     Struct_14075d0a0* preTransformationData;  // BE0  PreTransformationData*  (retail code: Struct_14075d0a0)
@@ -851,7 +853,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void ResetMagicCastSound();              // sub_140754980
     SKD_METHOD unsigned* GetRecentActionObject(unsigned* result); // sub_140756cb0
     SKD_METHOD void AddPlayerAction(int aeAction /* name src: FO4_PDB */, TESObjectREFR* apActObject /* name src: FO4_PDB */); // sub_140756d20
-    SKD_METHOD Actor* GetActorDoingPlayerCommand();     // sub_14075adf0
+    __declspec(noinline) Actor* GetActorDoingPlayerCommand();     // sub_14075adf0
     SKD_METHOD unsigned long long HasDroppedRefForForm(TESForm* form /* src: GUESS (high) */); // sub_14075c610
     SKD_METHOD void ShowInsufficientChargeMessage(char on /* src: GUESS (medium) */); // sub_140755640
     SKD_METHOD void SetCurrentCommandTarget(TESObjectREFR* obj /* src: GUESS (medium) reference being cached */); // sub_14075ae60
@@ -896,7 +898,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD unsigned* SetLightTarget(TESObjectREFR* apTarget /* name src: FO4_PDB */ /* src: GUESS (low) */); // sub_140758e40
     SKD_METHOD unsigned GetViolentAccumulatedCrimeGoldValue(unsigned long long apFaction /* name src: FO4_PDB */); // sub_140759490
     SKD_METHOD unsigned int GetStolenItemValueNoCrime(unsigned long long key); // sub_1407595e0
-    SKD_METHOD unsigned long long GetStolenItemValueCrime(unsigned long long key /* src: GUESS (high) */); // sub_140759680
+    SKD_METHOD unsigned int GetStolenItemValueCrime(unsigned long long key /* src: GUESS (high) */); // sub_140759680
     SKD_METHOD void SetStolenItemValueNoCrime(unsigned long long key /* src: GUESS (medium) */, int lowDword /* src: GUESS (low) */); // sub_140759720
     SKD_METHOD char GoToInteriorPrison();               // sub_14075a180
     SKD_METHOD int CalculateDaysInJail(TESFaction* faction);               // sub_14075ac10
@@ -906,7 +908,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD unsigned* SetAssumedIdentity(TESObjectREFR* apAssumedIdentity /* name src: FO4_PDB */); // sub_14075b820
     SKD_METHOD long long UpdateEquippedItemState();     // sub_14075b9d0
     SKD_METHOD bool CanSaveOnPause();                   // sub_14075d3c0
-    SKD_METHOD void PositionPlayerExterior(float* inPos /* src: GUESS (low) */, float* inRot /* src: GUESS (low) */, TESWorldSpace* worldSpace /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);   // sub_14075f510
+    __declspec(noinline) void PositionPlayerExterior(float* inPos /* src: GUESS (low) */, float* inRot /* src: GUESS (low) */, TESWorldSpace* worldSpace /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);   // sub_14075f510
     SKD_METHOD void RemoveItemsInJail(char skipAttach /* src: GUESS (low) */); // sub_14075f920
     SKD_METHOD void RemovePerk_1407619f0(BGSPerk* perk /* src: GUESS (high) */); // sub_1407619f0
     SKD_METHOD void SaveTimedRecords(BGSSaveGameBuffer* outBuf /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_1407620c0

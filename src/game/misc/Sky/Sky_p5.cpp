@@ -2,6 +2,7 @@
 // Layout: types/Sky.h
 #include "mem_context.h"
 #include "types/NiAVObject.h"
+#include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/NiRefObject.h"
@@ -32,27 +33,6 @@ struct Struct_RefRelease_p {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_140419b30_nodeRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140419b30_nodeRef {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140419b30_nodeRef) == 0x78, "Struct_140419b30_nodeRef layout");
-}
-
-namespace {
-// Struct_140419c80_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140419c80_object {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x44];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140419c80_object) == 0x78, "Struct_140419c80_object layout");
 }
 
 namespace {
@@ -318,7 +298,7 @@ BGSLightingTemplate* Sky::GetCurrentRoomLightingTemplate() {
     long long result = 0;  // src: GUESS (high) returned value from sub_14016bb70
     char* node = 0;  // src: GUESS (medium) node filled in by the handle lookup
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->currentRoom, &node);  // handle lives in Sky::currentRoom (+0x30)
-    Struct_140419b30_nodeRef* nodeRef = (Struct_140419b30_nodeRef*)node;  // src: GUESS (medium) same node, owned by RefRelease
+    TESObjectREFR* nodeRef = (TESObjectREFR*)node;  // src: GUESS (medium) same node, owned by RefRelease
     RefRelease g{(char*)nodeRef};
     if (nodeRef)
         result = ExtraDataList_GetRoomLightingTemplate(&nodeRef->extraList);
@@ -353,13 +333,13 @@ BGSLightingTemplate* Sky::GetPreviousRoomLightingTemplate() {
     long long result = 0;  // src: GUESS (high)
     char* resolved = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->previousRoom, &resolved);
-    Struct_140419c80_object* object = (Struct_140419c80_object*)resolved;  // src: GUESS (medium)
+    TESObjectREFR* object = (TESObjectREFR*)resolved;  // src: GUESS (medium)
     if (object)
         result = ExtraDataList_GetRoomLightingTemplate(&object->extraList);
     if (object) {
         // Drop one reference; destroy when the low 10 bits of the count reach zero.
-        NiRefObject* refHolder = (NiRefObject*)&object->handleRefObject;  // src: GUESS (medium)
-        if (((_InterlockedExchangeAdd((volatile long*)&object->refCount, -1) - 1) & 0x3FF) == 0)
+        NiRefObject* refHolder = (NiRefObject*)&static_cast<BSHandleRefObject&>(*object);  // src: GUESS (medium)
+        if (((_InterlockedExchangeAdd((volatile long*)&object->_refCount, -1) - 1) & 0x3FF) == 0)
             ((NiRefObject*)refHolder)->DeleteThis();
     }
     return (BGSLightingTemplate*)result;

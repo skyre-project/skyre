@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "types/CombatPathingRequest.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
 #include "types/CombatPathT.h"
@@ -48,14 +49,6 @@ struct Struct_1408ea680_this {
 static_assert(sizeof(Struct_1408ea680_this) == 0x50, "Struct_1408ea680_this layout");
 }
 
-namespace {
-// Struct_1408ea750_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ea750_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ea750_ref) == 0x10, "Struct_1408ea750_ref layout");
-}
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* self, BGSSaveGameBuffer* buffer);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* loadBuffer);  // 1408db940
@@ -109,9 +102,9 @@ void* CombatPathT_Standard_Location::LoadGame_1408ea6c0(BGSLoadGameBuffer* r /* 
 // sub_1408ea750  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationLocation>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 unsigned int CombatPathT_Standard_Location::ValidateTargetRef() {
     SKD_FN(1408ea750);
-    Struct_1408ea750_ref* ref = (Struct_1408ea750_ref*)this->request;  // src: GUESS (medium)
+    CombatPathingRequest* ref = this->request;  // src: GUESS (medium)
     if (ref)
-        _InterlockedIncrement((volatile long*)ref->refCount);
+        _InterlockedIncrement((volatile long*)&ref->_refCount);
     bool result = CombatPathManager_QueueRequest(CombatPathManager_pInstance, (char*)this, (void**)&ref);  // src: GUESS (medium)
     RefRel g;  // src: GUESS (low)
     g.p = ref;

@@ -1,6 +1,7 @@
 // NiNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiNode.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiNode.cpp.
+#include "ni_pointer.h"
 #include "types/NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRefObject.h"
@@ -9,23 +10,6 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_140ee2030_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee2030_p {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_140ee2030_p) == 0x10, "Struct_140ee2030_p layout");
-}
-
-namespace {
-// Struct_140ee14a0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee14a0_c {
-    void* unk00;                        // 00
-};
-static_assert(sizeof(Struct_140ee14a0_c) == 0x8, "Struct_140ee14a0_c layout");
-}
 
 // Opaque_140ee2d60_rhsRtti: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee2d60_rhsRtti;
@@ -98,9 +82,9 @@ void NiNode::CopyMembers(NiNode* dst /* src: GUESS (medium) clone target */, NiC
     unsigned i = 0;  // src: GUESS (medium) child index loop counter
     if (this->children.freeIdx) {
         do {
-            Struct_140ee14a0_c* c = (Struct_140ee14a0_c*)((void**)this->children.data)[(size_t)i];  // src: GUESS (medium) child pointer at index i
+            NiObject* c = (NiObject*)((void**)this->children.data)[(size_t)i];  // src: GUESS (medium) child pointer at index i
             if (c) {
-                NiAVObject* cl = (NiAVObject*)((NiObject*)c)->CreateClone((void*)ctx);  // src: GUESS (medium) cloned child
+                NiAVObject* cl = (NiAVObject*)c->CreateClone((void*)ctx);  // src: GUESS (medium) cloned child
                 // vfunc 0x1E0 == NiNode_vtbl slot 0x3C (SetAt2)
                 (*(const NiNode_vtbl**)(dst))->SetAt2(dst, i, cl);
                 cl->parentIndex = i;
@@ -110,38 +94,26 @@ void NiNode::CopyMembers(NiNode* dst /* src: GUESS (medium) clone target */, NiC
     }
 }
 
+namespace {
+__forceinline void SetAt(ni::Pointer<NiAVObject>* const& items, unsigned short index, const ni::Pointer<NiAVObject>& object) {
+    items[index] = object;
+}
+}
+
 // sub_140ee2030  name: NiNode::DetachAllChildren  // src: FO4_PDB (NiNode::DetachAllChildren, obj order: same position between paired neighbours, sim 0.68)
 void NiNode::DetachAllChildren() {
     SKD_FN(140ee2030);
-  unsigned long long i = 0;
-  unsigned k;
-  unsigned short n = 0;
-  unsigned short j = 0;
-  if (this->children.freeIdx != 0) {
-    do {
-      NiAVObject* e = (NiAVObject*)((char**)this->children.data)[i];
-      if (e != 0) {
-        e->parent = 0;
-        e->parentIndex = 0xFFFFFFFFu;
-      }
-      k = (unsigned)i + 1;
-      i = k;
-      n = this->children.freeIdx;
-    } while (k < n);
-  }
-  if (n != 0) {
-    do {
-      s64* slot = (s64*)(&((char**)this->children.data)[(unsigned long long)j]);
-      Struct_140ee2030_p* p = (Struct_140ee2030_p*)(*slot);
-      if (p != 0) {
-        *slot = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
-          EH(((NiRefObject*)p)->DeleteThis());
-      }
-      j++;
-    } while (j < this->children.freeIdx);
-  }
-  *(unsigned int*)&this->children.freeIdx = 0;
+    ni::Pointer<NiAVObject>* const& items = (ni::Pointer<NiAVObject>* const&)this->children.data;
+    for (unsigned int i = 0; i < this->children.freeIdx; ++i) {
+        NiAVObject* const child = items[i].object;
+        if (child) {
+            child->parent = nullptr;
+            child->parentIndex = 0xFFFFFFFFu;
+        }
+    }
+    for (unsigned short i = 0; i < this->children.freeIdx; ++i)
+        SetAt(items, i, ni::Pointer<NiAVObject>());
+    *(unsigned int*)&this->children.freeIdx = 0;
 }
 
 // sub_140ee2d60  name: NiNode::SameTopology  // src: FO4_PDB (?SameTopology@NiNode@@SA_NPEAVNiAVObject@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.5)

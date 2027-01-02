@@ -2,11 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dac870: release members at +0x68/+0x70 (zeroing each), then tail-call sub_140d125c0(this)
 #include "types/GASBitmapData.h"
+#include "types/GFxResource.h"
 #include "types/Struct_140d125c0.h"
-// Opaque_140dac870_v3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dac870_v3;
-// Opaque_140dac870_v2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dac870_v2;
 
 namespace {
 // Struct_140dac870_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -21,11 +18,11 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" long long GASObject_Finalize_GC(Struct_140d125c0* self);
 
 extern "C" long long sub_140dac870(Struct_140d125c0* bitmapData) {
-    Opaque_140dac870_v2** unk68 = (Opaque_140dac870_v2**)bitmapData->unk68;
+    GFxResource** unk68 = (GFxResource**)bitmapData->unk68;
     if (unk68)
         GFxResource_Release_07fb0((void**)unk68);
     bitmapData->unk68 = 0;
-    Opaque_140dac870_v3** unk70 = (Opaque_140dac870_v3**)bitmapData->unk70;
+    GFxResource** unk70 = (GFxResource**)bitmapData->unk70;
     if (unk70)
         GFxResource_Release_07fb0((void**)unk70);
     bitmapData->unk70 = 0;

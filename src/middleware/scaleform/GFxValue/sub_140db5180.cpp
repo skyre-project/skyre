@@ -2,18 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatch on type-id match; calls vtbl+0x58 resolver, then vtbl+0x50 handler with refcount release. Returns 1 on success.
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140db5180.h"
 #include "types/GASFnCall.h"
-
-namespace {
-// Struct_140db5180_unk2C0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140db5180_unk2C0 {
-    unsigned char _pad_0[0x8];
-    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db5180_unk2C0) == 0x10, "Struct_140db5180_unk2C0 layout");
-}
 
 namespace {
 // Struct_140db5180_v23: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -24,14 +16,6 @@ struct Struct_140db5180_v23 {
 static_assert(sizeof(Struct_140db5180_v23) == 0x14, "Struct_140db5180_v23 layout");
 }
 
-namespace {
-// Struct_140db5180_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db5180_obj {
-    unsigned char _pad_0[0x8];
-    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db5180_obj) == 0x10, "Struct_140db5180_obj layout");
-}
 typedef unsigned long long u64;
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -50,7 +34,7 @@ extern "C" char sub_140db5180(GASFnCall* fnCall, u64* methodName) {
     } f;
     GASEnvironment* rax;
     char* r14;
-    Struct_140db5180_obj* obj;
+    GASStringNode* obj;
     Struct_140db5180* rbx;
     GASValue* rb;
     bool z;
@@ -58,14 +42,14 @@ extern "C" char sub_140db5180(GASFnCall* fnCall, u64* methodName) {
 
     rax = fnCall->Env;
     r14 = (char*)fnCall->ThisPtr;
-    obj = (Struct_140db5180_obj*)*methodName;
+    obj = (GASStringNode*)*methodName;
     rbx = (Struct_140db5180*)rax->StringContext_pContext;
     if ((unsigned char)(char)rax->StringContext_SWFVersion <= 6) {
-        if (!obj->lowercaseNode) {
+        if (!obj->pLower) {
             GASString_ResolveLowercase_Impl((u64*)obj);
-            obj = (Struct_140db5180_obj*)*methodName;
+            obj = (GASStringNode*)*methodName;
         }
-        z = ((Struct_140db5180_unk2C0*)rbx->unk2C0)->lowercaseNode == (u64)obj->lowercaseNode;
+        z = (unsigned long long)((GASStringNode*)rbx->unk2C0)->pLower == (u64)obj->pLower;
     } else {
         z = (char*)rbx->unk2C0 == (char*)obj;
     }
@@ -73,11 +57,11 @@ extern "C" char sub_140db5180(GASFnCall* fnCall, u64* methodName) {
         rax = fnCall->Env;
         rbx = (Struct_140db5180*)rax->StringContext_pContext;
         if ((unsigned char)(char)rax->StringContext_SWFVersion <= 6) {
-            if (!obj->lowercaseNode) {
+            if (!obj->pLower) {
                 GASString_ResolveLowercase_Impl((u64*)obj);
-                obj = (Struct_140db5180_obj*)*methodName;
+                obj = (GASStringNode*)*methodName;
             }
-            z = ((Struct_140db5180_unk2C0*)rbx->unk2C8)->lowercaseNode == (u64)obj->lowercaseNode;
+            z = (unsigned long long)((GASStringNode*)rbx->unk2C8)->pLower == (u64)obj->pLower;
         } else {
             z = (char*)rbx->unk2C8 == (char*)obj;
         }

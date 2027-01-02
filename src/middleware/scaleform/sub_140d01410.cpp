@@ -3,9 +3,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/GMatrix3D.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-// Opaque_140d01410_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d01410_a1;
 
 extern "C" float GMatrix3D_Cofactor(void* self, const float* pa, int r, int c);  // 140d008f0
 extern "C" __m128 DAT_1420cce10;
@@ -13,7 +12,7 @@ extern "C" __m128 DAT_1420cce20;
 extern "C" __m128 DAT_1420cce30;
 extern "C" __m128 DAT_1420cce40;
 
-extern "C" void sub_140d01410(Opaque_140d01410_a1* self /* src: GUESS (medium) */, float* inverseOut /* src: GUESS (high) */, const float* matrix /* src: GUESS (low) */) {
+extern "C" void sub_140d01410(GMatrix3D* self /* src: GUESS (medium) */, float* inverseOut /* src: GUESS (high) */, const float* matrix /* src: GUESS (low) */) {
     float cof[16];
     float* p = cof;
     for (int i = 0; i < 4; ++i) {

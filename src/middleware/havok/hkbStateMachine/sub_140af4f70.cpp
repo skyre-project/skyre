@@ -2,6 +2,7 @@
 // sub_140af4f70 -- grow two scratch arrays (+0xd0 and +0xc0, each {data,size,cap&0x3fffffff}) to cover the largest
 // per-entry count found in the entry array at +0x90, when the new shape `a` has more than b->+8 entries.
 #include "types/hkbStateMachine__TransitionInfoArray.h"
+#include "types/hkbStateMachine__StateInfo.h"
 #include "types/hkbStateMachine.h"
 #include "global_names.h"  // global names
 
@@ -10,14 +11,6 @@ namespace {
 struct Struct_Reserve_a0 {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
-};
-}
-
-namespace {
-// Struct_140af4f70_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af4f70_i {
-    unsigned char _pad_0[0x50];
-    char* transitions;  // 50  src: GUESS (medium)
 };
 }
 
@@ -61,7 +54,7 @@ extern "C" void sub_140af4f70(hkbStateMachine* self, hkbStateMachine__Transition
         if (0 < cnt) {
             char** arr = (char**)self->states.data;
             for (long long i = 0; i < cnt; ++i) {
-                Struct_140af4f70_q* q = (Struct_140af4f70_q*)((Struct_140af4f70_i*)arr[i])->transitions;
+                Struct_140af4f70_q* q = (Struct_140af4f70_q*)((hkbStateMachine__StateInfo*)arr[i])->transitions;
                 int c = q ? q->transitionCount : 0;
                 if (c < mx) c = mx;
                 mx = c;

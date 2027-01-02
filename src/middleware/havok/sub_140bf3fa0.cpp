@@ -1,5 +1,6 @@
 // name: hkaRagdollInstance::setPoseWorldSpace  // src: GUESS (confidence: high) (the library declares it; puts every body where its bone is and stops it)
 // Puts the bodies of the ragdoll where the bones are; nothing moves afterwards.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_motion.h"
 #include "types/hkaRagdollInstance.h"
 #include "types/hkaSkeleton.h"

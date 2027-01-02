@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BGSMaterialObject.h"
+#include "types/NiNode.h"
+#include "types/LOADED_REF_DATA.h"
 #include "types/TESObjectSTAT.h"
 #include "types/BSTObjectArena.h"
 #include "types/TESObject.h"
@@ -26,15 +28,6 @@
 #include "types/TESModel.h"
 #include <stdint.h>
 #include <math.h>
-
-namespace {
-// Struct_140275b60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140275b60_base {
-    unsigned char _pad_0[0x30];
-    unsigned char releaseQueue[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140275b60_base) == 0x38, "Struct_140275b60_base layout");
-}
 
 namespace {
 // Struct_140276430_transform: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -150,21 +143,9 @@ struct Struct_140275fa0_node {
 };
 static_assert(sizeof(Struct_140275fa0_node) == 0x18, "Struct_140275fa0_node layout");
 }
-namespace {
-// Struct_140275fa0_niNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140275fa0_niNode {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140275fa0_niNode) == 0x128, "Struct_140275fa0_niNode layout");
-}
 extern "C" long long TESObject_FindGeometryByName(Struct_140275fa0_node* node /* src: GUESS (high) */, const char* name /* src: GUESS (high) */);
 
 // sub_140275af0  name: TESObject::TESObject  // src: FO4_PDB (TESObject::TESObject, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// sub_140275af0 -- base-ctor: sub_1401e3020(this); set vptr to TESObject vtable; return this.
 TESObject* TESObject::Construct() {
     SKD_FN(140275af0);
     TESObject* self = this;
@@ -184,10 +165,10 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
     AutoMemContext tag(MC_GAME_REF);  // src: GUESS (medium) (RAII guard that sets the allocation tag)
     if (!ref)
         return;
-    Struct_140275b60_base* base = (Struct_140275b60_base*)ref->loadedData;  // src: GUESS (medium)
+    LOADED_REF_DATA* base = ref->loadedData;  // src: GUESS (medium)
     if (!base)
         return;
-    BSTObjectArena* listHdr = (BSTObjectArena*)&base->releaseQueue;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
+    BSTObjectArena* listHdr = (BSTObjectArena*)&base->handleList;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
     Struct_140218000* cur;  // src: GUESS (low) [retyped cur -> Struct_140218000: GUESS (confidence: low), read off the code]
     if ((*(uint32_t*)&listHdr->size) != 0) {
         do {
@@ -439,13 +420,13 @@ long long TESObject::FindGeometryByName(const char* cpName /* name src: FO4_PDB 
     SKD_FN(140275fa0);
     Struct_140275fa0_node* pObject /* name src: FO4_PDB */ = (Struct_140275fa0_node*)this;
     if (pObject) {
-        Struct_140275fa0_niNode* niNode = (Struct_140275fa0_niNode*)(*(void* (**)(void*))(pObject->vtbl)->unk18)(pObject);  // src: GUESS (medium)
+        NiNode* niNode = (NiNode*)(*(void* (**)(void*))(pObject->vtbl)->unk18)(pObject);  // src: GUESS (medium)
         if (niNode) {
-            unsigned int childCount = niNode->childCount;  // src: GUESS (medium)
+            unsigned int childCount = niNode->children.freeIdx;  // src: GUESS (medium)
             if (childCount) {
                 long long result;
                 do {
-                    void** children = (void**)niNode->children;  // src: GUESS (medium)
+                    void** children = (void**)niNode->children.data;  // src: GUESS (medium)
                     --childCount;
                     result = TESObject_FindGeometryByName((Struct_140275fa0_node*)(children[childCount]), cpName);
                     if (result)

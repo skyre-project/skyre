@@ -43,6 +43,7 @@ struct CombatPathT_Generic_Flee_Standard_None : public CombatPathT {
     uint32_t retreatCenterZ;                  // 48  std::uint32_t  // src: GUESS (confidence: medium) (z of the sphere center in the Retreat goal policy saved and loaded here)
     uint32_t retreatRadius;                   // 4C  std::uint32_t  // src: GUESS (confidence: high) (Retreat goal policy IsGoal accepts points at least this far from the center)
     uint64_t unk50;                           // 50  std::uint64_t
+    unsigned char searchPolicy[0x18];         // 58  src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long SaveGame_1408a42b0(BGSSaveGameBuffer* buf /* src: GUESS (medium) (passed to SaveGame-shaped callees) */); // sub_1408a42b0
@@ -54,7 +55,7 @@ struct CombatPathT_Generic_Flee_Standard_None : public CombatPathT {
     SKD_METHOD CombatPathT_Generic_Flee_Standard_None* Destruct_1408a4850(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_1408a4850
 };
 
-static_assert(sizeof(CombatPathT_Generic_Flee_Standard_None) == 0x58, "CombatPathT_Generic_Flee_Standard_None layout");
+static_assert(sizeof(CombatPathT_Generic_Flee_Standard_None) == 0x70, "CombatPathT_Generic_Flee_Standard_None layout");  // size: what the code frees
 static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, _refCount) == 0x08, "CombatPathT_Generic_Flee_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, unk0C) == 0x0C, "CombatPathT_Generic_Flee_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, actor) == 0x10, "CombatPathT_Generic_Flee_Standard_None layout");

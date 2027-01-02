@@ -55,20 +55,11 @@
 #include "types/CombatController.h"
 #include "types/TESCombatStyle.h"
 #include "types/CombatBlackboard.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct TESNPC;
-namespace {
-// Struct_14075b130_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14075b130_n {
-    void* faction;                        // 00  src: GUESS (medium)
-    unsigned long long friendshipCounts;           // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14075b130_n) == 0x18, "Struct_14075b130_n layout");
-}
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* Actor_GetActorBase(void*);  // 14069dcd0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
 extern "C" unsigned int BGSRelationship_GetFavorPointsValue(int);  // 1403a4f10
 extern "C" int BGSRelationship_GetRelationshipFavorPointsValue(const TESNPC*, const TESNPC*);  // 1403a4e80
 extern "C" unsigned char AIProcess_GetEndAlarmOnActor(char* a);  // 1406eb4e0
@@ -119,21 +110,7 @@ bool PlayerCharacter::IsFriendAnOwner(TESFaction* form /* src: GUESS (high) */, 
             unsigned c = 0;  // src: GUESS (medium) -- resolved count
             if (Bit_(form->data.flags, 15)) {
                 unsigned long long val = 0;  // src: GUESS (medium) -- packed four 16-bit tokens
-                unsigned hash;  // src: GUESS (medium) -- CRC of form, used as bucket index
-                BSCRC32_CRC_8Bytes(&hash, (unsigned long long)form);
-                char* tab = (char*)this->factionOwnerFriendsMap.entries;  // src: GUESS (medium) -- node table
-                if (tab) {
-                    Struct_14075b130_n* n = &((Struct_14075b130_n*)tab)[(unsigned long long)((this->factionOwnerFriendsMap.capacity - 1) & hash)];  // src: GUESS (medium) -- current node
-                    if (n->next != nullptr) {
-                        do {
-                            if ((char*)n->faction == (char*)form) {
-                                val = n->friendshipCounts;
-                                break;
-                            }
-                            n = (Struct_14075b130_n*)n->next;
-                        } while ((char*)n != ((char*)this->factionOwnerFriendsMap.sentinel));
-                    }
-                }
+                hash_map::TableOf<uint64_t, uint64_t>(this->factionOwnerFriendsMap).GetAt((unsigned long long)form, val);
                 unsigned short* t = (unsigned short*)&val;  // src: GUESS (medium) -- token view of val
                 for (unsigned i = 0; i < 4; ++i) {  // src: GUESS (high) -- loop index over 4 tokens
                     if (t[i] != 0) c = BGSRelationship_GetFavorPointsValue(i);

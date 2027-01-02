@@ -14,15 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140608d30_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140608d30_target_2 {
-    unsigned char _pad_0[0x10];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140608d30_target_2) == 0x14, "Struct_140608d30_target_2 layout");
-}
-
-namespace {
 // Struct_140607f40_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140607f40_elem {
     char* name;  // 00  src: GUESS (medium)
@@ -41,15 +32,6 @@ struct Struct_140608580_record {
     unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140608580_record) == 0x18, "Struct_140608580_record layout");
-}
-
-namespace {
-// Struct_140608d30_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140608d30_target {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140608d30_target) == 0xC, "Struct_140608d30_target layout");
 }
 
 // Opaque_1406081b0_found: an object the code only passes on; src: SHAPE (class not known)
@@ -414,16 +396,16 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
         IAllocatorFunctor fn;
         fn.vftable = &vtbl_1417e16e8;
         if (isB) {
-            Struct_140608d30_target* target = (Struct_140608d30_target*)&this->registeredPluginEntries;
+            clib::BSTArray<void>* target = &this->registeredPluginEntries;
             fn.alloc = target;
-            unsigned int pos = BSTArrayBase_AddUninitialized(&((Struct_140608d30_target_2*)target)->entryCount, &fn, target->capacity, 8);
+            unsigned int pos = BSTArrayBase_AddUninitialized(&target->size, &fn, target->capacity, 8);
             if (pos != 0xFFFFFFFF)
                 (*(Entry56***)target)[pos] = entry;
             sub_140a683f0(g_Main_Init_ptr, entry, 1, status == 8);
         } else {
-            Struct_140608d30_target* target = (Struct_140608d30_target*)&this->pluginEntries;
+            clib::BSTArray<void>* target = &this->pluginEntries;
             fn.alloc = target;
-            unsigned int pos = BSTArrayBase_AddUninitialized(&((Struct_140608d30_target_2*)target)->entryCount, &fn, target->capacity, 8);
+            unsigned int pos = BSTArrayBase_AddUninitialized(&target->size, &fn, target->capacity, 8);
             if (pos != 0xFFFFFFFF)
                 (*(Entry56***)target)[pos] = entry;
             sub_140a683f0(g_Main_Init_ptr, entry, 0, status == 8);

@@ -5,6 +5,7 @@
 // state +0x90; then sub_140e77690(this+0x18): if it fails derive +0x70/+0x78/+0x90 from the flag byte at +0x68 (bits 4, 0-2, 5) and
 // +0x60/+0x64; if it succeeds with bit10 set, +0x78 = +0x70 and state = 1.
 #include "types/Struct_140e087c0_1.h"
+#include "engine_views.h"
 #include "mem_tag_field_vcall.h"
 
 namespace {
@@ -29,14 +30,6 @@ namespace {
 struct Struct_140e33f40_self {
     unsigned char _pad_0[0x74];
     unsigned int originalColor;  // 74  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140e33f40_newRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140e33f40_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -84,7 +77,7 @@ extern "C" void sub_140e33f40(Struct_140e087c0_1* self /* src: GUESS (high) */) 
             }
             if (((unsigned char)(recFlags >> 11)) & 1) {
                 char* newRef = *((char**)self->formatCursor);  // src: GUESS (medium)
-                if (newRef != 0) ((Struct_140e33f40_newRef*)newRef)->refCount = ((Struct_140e33f40_newRef*)newRef)->refCount + 1;
+                if (newRef != 0) ((CountedObject*)newRef)->refCount = ((CountedObject*)newRef)->refCount + 1;
                 if (((void*)self->unk88) != 0) GRefCountNTSImpl_Release(((void*)self->unk88));
                 (*(void**)&self->unk88) = newRef;
                 self->formatCursor = ((char*)self->formatCursor) + 8;

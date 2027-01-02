@@ -1,21 +1,13 @@
 // name: SkyrimScript::FragmentSystem::GetOrCreatePackageFragments  // src: GUESS (confidence: medium) (form id lookup, creates the 0x20 byte record if missing; users load the package form's three fragments)
 // sub_1409b5ed0: conditional TLS-guarded create/replace of refcounted object at *a3 (returns saved TLS word)
 #include "types/MemoryManager.h"
+#include "tls_block.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-
-namespace {
-// Struct_1409b5ed0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b5ed0_blk {
-    unsigned char _pad_0[0x768];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b5ed0_blk) == 0x76C, "Struct_1409b5ed0_blk layout");
-}
 
 namespace {
 // Struct_1409b5ed0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -52,12 +44,12 @@ extern "C" __int64 sub_1409b5ed0(Struct_1409b5ed0_self* self /* src: GUESS (medi
     __int64 tmpObj;  // src: GUESS (low) holds the new object for the follow-up call
     int lookupKey;  // src: GUESS (medium) copy of key passed by address
     unsigned savedTls;  // src: GUESS (medium) previous value of the TLS word
-    Struct_1409b5ed0_blk* blk;  // src: GUESS (medium) per-thread block from TLS array
+    ModuleTlsBlock* blk;  // src: GUESS (medium) per-thread block from TLS array
     lookupKey = key;
     result = HashMap_TryGet(self->table, &lookupKey, slot);
     if (!(char)result || !*slot) {
-        blk = (Struct_1409b5ed0_blk*)((char**)__readgsqword(0x58))[g_tls_index];
-        tlsSlot = &blk->allocTag;
+        blk = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
+        tlsSlot = &blk->memContext;
         savedTls = *tlsSlot;
         *tlsSlot = 0x18;
         newObj = (Struct_1409b5ed0_newObj*)MemoryManager::Instance().Allocate(0x20, 0, 0);

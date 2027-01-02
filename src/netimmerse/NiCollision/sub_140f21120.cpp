@@ -12,15 +12,6 @@ struct NiCollisionRecord;
 struct NiCollisionTarget;
 
 namespace {
-// Struct_140f21120_colObjB: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f21120_colObjB {
-    unsigned char _pad_0[0x60];
-    void* worldVertices;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f21120_colObjB) == 0x68, "Struct_140f21120_colObjB layout");
-}
-
-namespace {
 // Struct_140f21120_c1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f21120_c1 {
     unsigned char _pad_0[0x30];
@@ -50,7 +41,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     case 0u:
     case 1u: {
         CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->worldABV;  // src: GUESS (medium) [retyped colObjA -> CollisionBvhNode: GUESS (confidence: medium), read off the code]
-        Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
+        CollisionPairContext* colObjB = nodeB->listNode;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjA);
         if (!colObjB->worldVertices)
@@ -75,7 +66,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->worldABV;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
             return (unsigned char)NiCollisionUtils_TriToBndVolTestIntersect(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
-        Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
+        CollisionPairContext* colObjB = nodeB->listNode;  // src: GUESS (medium)
         if (!colObjB->worldVertices)
             return (unsigned char)NiCollisionUtils_TriToBndVolTestIntersect(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
         NiCollisionData_UpdateWorldVertices(colObjA);
@@ -109,7 +100,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
     }
     case 4u: {
         CollisionBvhNode* colObjA = (CollisionBvhNode*)nodeA->worldABV;  // src: GUESS (medium)
-        Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
+        CollisionPairContext* colObjB = nodeB->listNode;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjA);
         if (!colObjB->worldVertices)

@@ -1,6 +1,7 @@
 // BSDirectAtModifierInterface: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDirectAtModifierInterface.h
 #include "types/NiRefObject.h"
+#include "types/hkbCharacter.h"
 #include "types/Actor.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
@@ -24,23 +25,6 @@ struct Struct_ReleaseRef_a0_8 {
 }
 
 namespace {
-// Struct_1407db5e0_actorRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407db5e0_actorRef {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_1407db580_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407db580_this {
-    unsigned char _pad_0[0x8];
-    unsigned char singletonBase[0x8];  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407db580_this) == 0x10, "Struct_1407db580_this layout");
-}
-
-namespace {
 // Struct_1407db5e0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407db5e0_target {
     unsigned char _pad_0[0x30];
@@ -51,14 +35,6 @@ struct Struct_1407db5e0_target {
 static_assert(sizeof(Struct_1407db5e0_target) == 0x218, "Struct_1407db5e0_target layout");
 }
 
-namespace {
-// Struct_1407db5e0_smartRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407db5e0_smartRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407db5e0_smartRef) == 0x1B, "Struct_1407db5e0_smartRef layout");
-}
 extern "C" void** BSIDirectAtModifierSingleton_ctor(void** a);  // 140bb1b70
 extern "C" void* DAT_143252690;
 extern "C" char DAT_14193bb38[];
@@ -95,7 +71,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 BSDirectAtModifierInterface* BSDirectAtModifierInterface::Construct() {
     SKD_FN(1407db580);
     BSIDirectAtModifierSingleton_ctor((void**)this);  // src: GUESS (low)
-    void* base = ((Struct_1407db580_this*)this)->singletonBase;  // src: GUESS (low) offset pair +8/-8 is a null-guarded round trip
+    void* base = &static_cast<BSTSingletonSDM&>(*this);  // src: GUESS (low) offset pair +8/-8 is a null-guarded round trip
     if (base != 0)
         base = (char*)base - 8;
     BSDirectAtModifierInterface_pInstance = base;
@@ -110,7 +86,7 @@ BSDirectAtModifierInterface* BSDirectAtModifierInterface::Construct() {
 // object's own position (+0x54), adjusted for the player (dialogue target / camera-relative aim).
 void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUESS (medium) */, char* outFound /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, int mode /* src: GUESS (high) */) {
     SKD_FN(1407db5e0);
-    Actor* target = (Actor*)((Struct_1407db5e0_actorRef*)(*actorRef))->behaviorGraph;  // src: GUESS (medium)
+    Actor* target = (Actor*)((hkbCharacter*)(*actorRef))->behaviorGraph;  // src: GUESS (medium)
     if (!target) return;
     target = (Actor*)((Struct_1407db5e0_target*)target)->graphHolder;
     if (!target) return;
@@ -124,7 +100,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUES
         if (!link) return;
         unsigned handleBuf;  // src: GUESS (low)
         unsigned* handle = link->GetHeadtrackTarget(&handleBuf);  // src: GUESS (low)
-        Struct_1407db5e0_smartRef* smartRef = 0;  // src: GUESS (medium)
+        TESObjectREFR* smartRef = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&smartRef);
         if (!smartRef) return;
         char* cmpTarget = 0;  // src: GUESS (medium)
@@ -214,7 +190,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUES
 }
 
 // sub_1407db9f0  name: BSDirectAtModifierInterface::`scalar deleting destructor'  // src: LE_MAP (??_GBSDirectAtModifierInterface@@UAEPAXI@Z, matched by vtable slot 0x0 of BSDirectAtModifierInterface)
-// sub_1407db9f0: sets vtable, clears global DAT_143252690, calls base dtor, conditionally frees (size 0x10) via sub_1415a743c.
+// sub_1407db9f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSDirectAtModifierInterface* BSDirectAtModifierInterface::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1407db9f0);
     *((void**)this) = BSDirectAtModifierInterface_vftable;

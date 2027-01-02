@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d30720: object teardown/reset (sets vtables, releases owned refs, tail-calls sub_140d30880)
 #include "types/GMemoryHeap.h"
+#include "types/GASStringNode.h"
 #include "types/Struct_140d30e50.h"
 #include "types/Struct_140d30720.h"
 #include "types/GVClass_141a29f00.h"
@@ -16,36 +17,6 @@ struct Struct_140d30720_v4 {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d30720_v4) == 0x10, "Struct_140d30720_v4 layout");
-}
-
-namespace {
-// Struct_140d30720_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d30720_v6 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d30720_v6) == 0x18, "Struct_140d30720_v6 layout");
-}
-
-namespace {
-// Struct_140d30720_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d30720_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d30720_v8) == 0x18, "Struct_140d30720_v8 layout");
-}
-
-namespace {
-// Struct_140d30720_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d30720_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d30720_v9) == 0x18, "Struct_140d30720_v9 layout");
 }
 
 struct Obj;
@@ -89,14 +60,14 @@ extern "C" long long sub_140d30720(GVClass_141a29f00* self) {
     Struct_140d30720* activeMasks = (Struct_140d30720*)self->characterHandle;
     if (activeMasks) {
         if (--activeMasks->unk00 <= 0) {
-            Struct_140d30720_v6* unk20 = (Struct_140d30720_v6*)activeMasks->unk20;
-            if (--unk20->refCount == 0)
+            GASStringNode* unk20 = (GASStringNode*)activeMasks->unk20;
+            if (--unk20->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk20);
-            Struct_140d30720_v8* unk18 = (Struct_140d30720_v8*)activeMasks->unk18;
-            if (--unk18->refCount == 0)
+            GASStringNode* unk18 = (GASStringNode*)activeMasks->unk18;
+            if (--unk18->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk18);
-            Struct_140d30720_v9* unk10 = (Struct_140d30720_v9*)activeMasks->unk10;
-            if (--unk10->refCount == 0)
+            GASStringNode* unk10 = (GASStringNode*)activeMasks->unk10;
+            if (--unk10->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk10);
             vcall60(GMemory_pGlobalHeap, activeMasks);
         }

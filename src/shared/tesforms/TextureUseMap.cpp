@@ -36,7 +36,6 @@ struct Map_1402169c0 : MapBase_1402169c0 {
 };
 }
 // sub_1402169c0  name: TextureUseMap::~TextureUseMap  // src: GUESS (confidence: medium) (base-class teardown, resets vtables and releases member at +0x18; caller is texture use map script o)
-// sub_1402169c0: NiTMap<NiTexture*,TEX_USER_DATA*> teardown; base dtor, reset vtables, release member at +0x18.
 // body: MUDCRAB (unmapped/support/Owner2169c0.cpp)
 void TextureUseMap::Destruct_1402169c0() {
     SKD_FN(1402169c0);

@@ -4,6 +4,7 @@
 // (hardware rsqrtss + one Newton step, 0 -> 0), move the frame-space target point toward the frame-space point R3-R5 by
 // at most R6.y (scaled by R6.x), rotate it back through sub_140aa7180 into outPoint and add R5. If |R0 x R1|^2 is below
 // the epsilon, outPoint is left untouched.
+#include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -74,7 +75,7 @@ extern "C" void sub_1411033f0(__m128* ctx /* src: GUESS (high) */, __m128* outPo
     if (!(((minScale * deltaSq) * minScale) > maxScale * maxScale))
         scale = minScale;
     else
-        scale = (kFloat_1_copy10 / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(deltaSq)))) * maxScale;
+        scale = (kFloat_1_copy10 / sqrtf(deltaSq)) * maxScale;
 
     __declspec(align(16)) __m128 pt = _mm_add_ps(localOffset, _mm_mul_ps(deltaVec, _mm_set1_ps(scale)));
     hkVector4_setRotatedDir(outPoint, rot, &pt);

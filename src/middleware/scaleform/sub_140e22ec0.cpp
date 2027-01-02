@@ -1,6 +1,7 @@
 // name: GFxShapeBase::PreTessellateImpl<GFxPathData>  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.467, 2 matched callees agree; declared void GFxShapeBase::PreTessellateImpl<GFxPathData>(float,GFxRenderConfig const &,float))
 // sub_140e22ec0: Scaleform GFx shape tessellation / mesh builder
 #include "types/GMemoryHeap.h"
+#include "types/GFxRenderGen.h"
 #include "types/GFxRenderConfig.h"
 #include <stdint.h>
 #include <string.h>
@@ -30,16 +31,6 @@ struct Struct_140e22ec0_page {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e22ec0_page) == 0x10, "Struct_140e22ec0_page layout");
-}
-
-namespace {
-// Struct_140e22ec0_tess: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e22ec0_tess {
-    unsigned char _pad_0[0x10];
-    unsigned char compoundShape[0x68];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk78;                // 78
-};
-static_assert(sizeof(Struct_140e22ec0_tess) == 0x79, "Struct_140e22ec0_tess layout");
 }
 
 extern "C" float DAT_1417ed69c;
@@ -94,9 +85,9 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
 
     GMemoryHeap* heap = GMemory_pGlobalHeap;
     void* mem = heap->vtbl->Alloc_A(heap, 0x680, 0);
-    Struct_140e22ec0_tess* tess = nullptr;
+    GFxRenderGen* tess = nullptr;
     if (mem)
-        tess = (Struct_140e22ec0_tess*)GFxRenderGen_ctor(mem, GMemory_pGlobalHeap);
+        tess = (GFxRenderGen*)GFxRenderGen_ctor(mem, GMemory_pGlobalHeap);
 
     float invScale = kFloat_20 / masterScale;
     AllocInfo info;
@@ -109,12 +100,12 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
     if (mesh)
         mesh = (char*)GFxMeshSet_ctor(mesh, invScale, tol, flag, 0);
 
-    char* tessInner = (char*)&tess->compoundShape;
+    char* tessInner = (char*)&tess->Shape1;
     shape->mesh = mesh;
     GCompoundShape_ctor(tessInner);
     GCompoundShape_SetCurveTolerance(tessInner, tol);
 
-    tess->unk78 = (shape->flags >> 3) & 1;
+    tess->Shape1.NonZeroFill = (shape->flags >> 3) & 1;
     uint8_t flags = shape->flags;
     if ((flags & 0x10) != 0) {
         ComputeQuantizationScale(shape->mesh, &shape->bounds, maxStrokeExtent);

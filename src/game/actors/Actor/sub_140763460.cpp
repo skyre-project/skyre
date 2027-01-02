@@ -2,18 +2,8 @@
 // Dispatches on DAT_143244a84 (1..4): runs one deferred action and releases the refcounted result.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/Actor.h"
 struct Actor;
-
-namespace {
-// Struct_140763460_mount: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140763460_mount {
-    unsigned char _pad_0[0xC8];
-    unsigned int lifeState;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x138];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140763460_mount) == 0x208, "Struct_140763460_mount layout");
-}
 
 extern "C" long long sub_140762a20(Actor* self);
 extern "C" void Actor_EvaluatePackage(Actor* self, char immediate, char resetAI);  // 14067f7b0
@@ -50,9 +40,9 @@ extern "C" void sub_140763460(long long loadedActor /* src: GUESS (low) */) {
         {
             RefGuard g;
             Actor_GetMount((Actor*)g_pPlayer, &g.mount);
-            if (g.mount && (((Struct_140763460_mount*)g.mount)->lifeState & 0x1c0000) != 0 &&
-                (((Struct_140763460_mount*)g.mount)->lifeState & 0x1c0000) != 0x140000) {
-                if ((((Struct_140763460_mount*)g.mount)->boolFlags >> 2) & 1)
+            if (g.mount && (((Actor*)g.mount)->actorState1.lifeState & 0x1c0000) != 0 &&
+                (((Actor*)g.mount)->actorState1.lifeState & 0x1c0000) != 0x140000) {
+                if ((((Actor*)g.mount)->boolFlags >> 2) & 1)
                     Actor_InitiateDismountPackage((Actor*)g_pPlayer);
                 else
                     Actor_InitiateClearMountPosition((Actor*)g.mount);

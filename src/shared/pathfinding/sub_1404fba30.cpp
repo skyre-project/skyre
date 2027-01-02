@@ -135,7 +135,7 @@ extern "C" void BSPathingLocation_dtor_b6ab0(clib::BSPathingLocation*);  // 1411
 extern "C" void BSPathingLocation_assign(clib::BSPathingLocation*, const clib::BSPathingLocation* other);  // 1411b6ae0: operator=
 extern "C" BSPathingCell** BSPathingLocation_GetCell(clib::BSPathingLocation* location);  // 1411b7070: its cell
 extern "C" void IMovementState_GetDirectionAngles(IMovementState* state, float* angles);  // 1411d6040
-extern "C" void BSPathBuilder_ctor_03cd0(PathPoint* point, clib::BSPathingLocation* location, NiPoint3* tangent);  // 141203cd0: the constructor
+extern "C" void BSPathingNode_ctor_03cd0(PathPoint* point, clib::BSPathingLocation* location, NiPoint3* tangent);  // 141203cd0: the constructor
 extern "C" float MovementUtils_ComputeHeadingFromVector(const NiPoint3* direction);  // 14120e4a0: its heading
 extern "C" float MovementUtils_ComputePitchFromVector(const NiPoint3* direction);  // 14120e4c0: its pitch
 extern "C" __m128 sincosf_a8050(float angle);  // 1415a8050: {sine, cosine}
@@ -203,7 +203,7 @@ struct PathingLocation : clib::BSPathingLocation {
 };
 
 __forceinline float SquareRoot(float value) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(value)));
+    return sqrtf(value);
 }
 
 __forceinline float Length(const NiPoint3& v) {
@@ -349,7 +349,7 @@ __forceinline void AddPathPoint(Solution* solution, const PathingLocation& place
     if (index != bstarray::kNoMemory) {
         PathingLocation copy(location);
         NiPoint3 tangentCopy = tangent;
-        BSPathBuilder_ctor_03cd0(&points.items[index], &copy, &tangentCopy);
+        BSPathingNode_ctor_03cd0(&points.items[index], &copy, &tangentCopy);
     }
 }
 

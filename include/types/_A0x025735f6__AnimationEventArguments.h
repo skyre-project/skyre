@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESObjectREFR;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__AnimationEventArguments;
 
 struct _A0x025735f6__AnimationEventArguments_vtbl {
@@ -28,12 +30,12 @@ struct _A0x025735f6__AnimationEventArguments : public BSScript__IFunctionArgumen
 
     // flat union member was: const _A0x025735f6__AnimationEventArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    clib::BSFixedString unk10;                // 10  BSFixedString
-    void* unk18;                              // 18
+    TESObjectREFR* source;                    // 08  // src: GUESS (confidence: high) (packed as the first argument: the reference)
+    clib::BSFixedString eventName;            // 10  BSFixedString  // src: GUESS (confidence: high) (the text of the event, packed as the second argument)
+    BSScript__IVirtualMachine* virtualMachine;// 18  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__AnimationEventArguments) == 0x20, "_A0x025735f6__AnimationEventArguments layout");
-static_assert(offsetof(_A0x025735f6__AnimationEventArguments, unk08) == 0x08, "_A0x025735f6__AnimationEventArguments layout");
-static_assert(offsetof(_A0x025735f6__AnimationEventArguments, unk10) == 0x10, "_A0x025735f6__AnimationEventArguments layout");
-static_assert(offsetof(_A0x025735f6__AnimationEventArguments, unk18) == 0x18, "_A0x025735f6__AnimationEventArguments layout");
+static_assert(offsetof(_A0x025735f6__AnimationEventArguments, source) == 0x08, "_A0x025735f6__AnimationEventArguments layout");
+static_assert(offsetof(_A0x025735f6__AnimationEventArguments, eventName) == 0x10, "_A0x025735f6__AnimationEventArguments layout");
+static_assert(offsetof(_A0x025735f6__AnimationEventArguments, virtualMachine) == 0x18, "_A0x025735f6__AnimationEventArguments layout");

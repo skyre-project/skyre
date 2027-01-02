@@ -21,17 +21,6 @@ struct Struct_1403e2cf0_resolvedRef {
 }
 
 namespace {
-// Struct_1403e2be0_obj_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1403e2be0_obj_v {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1403e2be0_obj_v) == 0x78, "Struct_1403e2be0_obj_v layout");
-}
-
-namespace {
 // Struct_1403e2cf0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e2cf0_unk20 {
     unsigned char _pad_0[0x8];
@@ -43,29 +32,6 @@ static_assert(sizeof(Struct_1403e2cf0_unk20) == 0x10, "Struct_1403e2cf0_unk20 la
 // Opaque_1403e2be0_b: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e2be0_b;
 
-namespace {
-// Struct_1403e2be0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e2be0_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403e2be0_obj) == 0x18, "Struct_1403e2be0_obj layout");
-}
-
-namespace {
-// Struct_1403e2cf0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e2cf0_refObj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0xC];
-    Struct_1403e2cf0_unk20* handleRefBase;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_30[0x40];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1403e2cf0_refObj) == 0x78, "Struct_1403e2cf0_refObj layout");
-}
 extern "C" unsigned DAT_14219e55c;
 struct BaseExtraList;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, TESObjectREFR** out);  // 14017ebe0
@@ -85,14 +51,14 @@ unsigned* TESQuestTarget::GetTargetRef(unsigned* out /* src: GUESS (medium) */, 
         *out = *srcId;
     }
     if (flag) {
-        Struct_1403e2be0_obj* resolved = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(out, (TESObjectREFR**)&resolved);
+        TESObjectREFR* resolved = 0;  // src: GUESS (medium)
+        BSPointerHandleManagerInterface_GetSmartPointer(out, &resolved);
         RefGuard g;  // scope guard releasing the resolved ref on exit (src: GUESS (low))
         g.p = resolved;
-        Struct_1403e2be0_obj_v* obj = (Struct_1403e2be0_obj_v*)resolved;  // src: GUESS (medium)
+        TESObjectREFR* obj = resolved;  // src: GUESS (medium)
         if (obj && Bit_(obj->formFlags, 5)) {
             unsigned containerId;  // src: GUESS (low)
-            ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)obj->extraList, &containerId);
+            ExtraDataList_GetContainerReferenceHandle((BaseExtraList*)&obj->extraList, &containerId);
             Opaque_1403e2be0_b* b = 0;  // src: GUESS (low)
             {
                 BSPointerHandleManagerInterface_GetSmartPointer(&containerId, (TESObjectREFR**)&b);
@@ -128,9 +94,9 @@ unsigned* TESQuestTarget::GetTrackingRef(unsigned* out /* src: GUESS (high) */, 
         unsigned aliasHandle[2];  // src: GUESS (low)
         handle = *quest->GetAliasedRef(aliasHandle, this->alias);
     }
-    Struct_1403e2cf0_refObj* refObj = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer(&handle, (TESObjectREFR**)&refObj);
-    Struct_1403e2cf0_refObj* trackingRef = refObj;  // src: GUESS (medium)
+    TESObjectREFR* refObj = 0;  // src: GUESS (medium)
+    BSPointerHandleManagerInterface_GetSmartPointer(&handle, &refObj);
+    TESObjectREFR* trackingRef = refObj;  // src: GUESS (medium)
     if (trackingRef && (trackingRef->formFlags & 0x20)) {
         unsigned lockHandle;  // src: GUESS (low)
         char* resolvedRef = 0;  // src: GUESS (low)
@@ -149,8 +115,8 @@ unsigned* TESQuestTarget::GetTrackingRef(unsigned* out /* src: GUESS (high) */, 
             chosen = lockHandle;
         handle = chosen;
     }
-    if (trackingRef && (_InterlockedDecrement((volatile long*)&trackingRef->refCount) & 0x3FF) == 0)
-        ((NiRefObject*)&trackingRef->handleRefBase)->DeleteThis();
+    if (trackingRef && (_InterlockedDecrement((volatile long*)&trackingRef->_refCount) & 0x3FF) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*trackingRef))->DeleteThis();
     *out = handle;
     return out;
 }

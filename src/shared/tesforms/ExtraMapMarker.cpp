@@ -11,7 +11,6 @@ extern "C" char DAT_1417ed2d0[];
 extern "C" char DAT_1417e5f20[];
 
 // sub_140181150  name: ExtraMapMarker::~ExtraMapMarker  // src: LE_MAP (??1ExtraMapMarker@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ExtraMapMarker dtor: set vtable, release owned object at +0x10 (size 0x18), set BSExtraData vtable.
 void** ExtraMapMarker::Destruct() {
     SKD_FN(140181150);
     TESFullName* owned = (TESFullName*)(((void**)this)[2]);  // src: GUESS (medium) (object at +0x10)
@@ -27,7 +26,7 @@ void** ExtraMapMarker::Destruct() {
 }
 
 // sub_14018f530  name: ExtraMapMarker::~ExtraMapMarker  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraMapMarker())
-// ExtraMapMarker scalar deleting dtor: frees owned ptr at +0x10, then optionally frees this (size 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSExtraData* ExtraMapMarker::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018f530);
     ExtraMapMarker* self /* src: GUESS (high) */ = this;

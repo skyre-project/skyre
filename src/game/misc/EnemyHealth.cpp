@@ -405,7 +405,7 @@ long long* EnemyHealth::RegisterHUDComponent_1409392b0(FxDelegateArgs* owner__p 
 }
 
 // sub_14093bce0  name: EnemyHealth::`scalar deleting destructor'  // src: LE_MAP (??_GEnemyHealth@@UAEPAXI@Z, matched by vtable slot 0x0 of EnemyHealth)
-// Scalar deleting destructor for 0x88-byte object with three GFxValue members
+// Destroys the object; the caller's flag says whether its memory is freed too.
 EnemyHealth* EnemyHealth::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14093bce0);
     FullObj* self /* src: GUESS (high) */ = (FullObj*)this;

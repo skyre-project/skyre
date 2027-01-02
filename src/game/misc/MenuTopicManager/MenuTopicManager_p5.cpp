@@ -1,6 +1,7 @@
 // MenuTopicManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuTopicManager.h
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
 #include "types/MenuTopicManager.h"
 #include "bs_spin_lock.h"
 #include <intrin.h>
@@ -13,25 +14,8 @@
 struct TESForm;
 struct TESObjectREFR;
 
-namespace {
-// Struct_1405f1330_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405f1330_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405f1330_unk20) == 0x10, "Struct_1405f1330_unk20 layout");
-}
 struct BGSStoryTeller;
 
-namespace {
-// Struct_1405f1330_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f1330_obj {
-    unsigned char _pad_0[0x20];
-    Struct_1405f1330_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f1330_obj) == 0x30, "Struct_1405f1330_obj layout");
-}
 extern "C" clib::BSSpinLock DAT_143211af0;
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
@@ -71,7 +55,7 @@ unsigned long MenuTopicManager::Shutdown() {
 long long MenuTopicManager::SaveGame(BGSSaveGameBuffer* outBuf /* src: GUESS (low) */) {
     SKD_FN(1405f1330);
     unsigned speakerHandle;  // src: GUESS (medium)
-    Struct_1405f1330_obj* outObj;  // src: GUESS (medium)
+    TESObjectREFR* outObj;  // src: GUESS (medium)
     u64 ret;  // src: GUESS (medium)
     // WriteTag3 of the last topic info pointer
     outBuf->WriteTag3((unsigned long long)this->lastTopicInfo);
@@ -79,15 +63,15 @@ long long MenuTopicManager::SaveGame(BGSSaveGameBuffer* outBuf /* src: GUESS (lo
     outObj = 0;
     // resolve the speaker handle to its object (BSPointerHandle::GetAndInvalidate)
     BSPointerHandleManagerInterface_GetSmartPointer(&speakerHandle, &outObj);
-    Struct_1405f1330_obj* obj = outObj;  // src: GUESS (medium)
+    TESObjectREFR* obj = outObj;  // src: GUESS (medium)
     outBuf->WriteTag3((unsigned long long)outObj);
     if (obj) {
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);  // src: GUESS (low)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (low)
         unsigned newCount = prevCount - 1;  // src: GUESS (medium)
         ret = newCount;
         // release the inner object once its refcount low bits hit zero
         if ((newCount & 0x3ff) == 0)
-            ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
     }
     return ret;
 }

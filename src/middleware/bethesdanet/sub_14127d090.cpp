@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_14127d090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,17 +15,6 @@ struct Struct_14127d090_a1 {
     unsigned char users[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d090_a1) == 0x90, "Struct_14127d090_a1 layout");
-}
-
-namespace {
-// Struct_14127d090_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14127d090_v10 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14127d090_v10) == 0x18, "Struct_14127d090_v10 layout");
 }
 
 namespace {
@@ -72,7 +62,7 @@ extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) *
     char jsonReader[0xC0];
     unsigned char wasParsed;
     unsigned index;
-    Struct_14127d090_v10* unk88;
+    clib::BSTArray<void>* unk88;
     unsigned long long* userValue;
     char* userText;
     unsigned slotIndex;
@@ -101,13 +91,13 @@ extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) *
         if (!Json_Value_isNull((char*)usersValue)) {
             index = 0;
             if (Json_Value_size(usersValue)) {
-                unk88 = (Struct_14127d090_v10*)&self->users;
+                unk88 = (clib::BSTArray<void>*)&self->users;
                 do {
                     userValue = (unsigned long long*)Json_Value_at_7da10(usersValue, index);
                     userText = Json_Value_asCString(userValue);
                     jsonInput[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     jsonInput[1] = (unsigned long long)unk88;
-                    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk88->count, (IAllocatorFunctor*)jsonInput, unk88->capacity, 0x10u);
+                    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk88->size, (IAllocatorFunctor*)jsonInput, unk88->capacity, 0x10u);
                     jsonInput[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
                     if (slotIndex != 0xFFFFFFFFu) {
                         entry = (Struct_14127d090_v14*)(*(unsigned long long*)unk88 + 0x10ULL * slotIndex);

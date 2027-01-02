@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d1b680: hash-map insert/relink (0x20-byte entries), grows via sub_140d2f370 when load is high.
 #include "types/Struct_140d2f370.h"
+#include "types/GASStringNode.h"
 #include "types/Struct_140d1e7a0.h"
 #include <windows.h>
 
@@ -22,15 +23,6 @@ struct Struct_140d1b680_v17 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1b680_v17) == 0x14, "Struct_140d1b680_v17 layout");
-}
-
-namespace {
-// Struct_140d1b680_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d1b680_unk18 {
-    unsigned char _pad_0[0x14];
-    unsigned int hashValue;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1b680_unk18) == 0x18, "Struct_140d1b680_unk18 layout");
 }
 
 namespace {
@@ -145,7 +137,7 @@ L6:
             freeIndex = sizeMask & (freeIndex + 1);
         } while (((Struct_140d1b680_v11_el*)tableData)[freeIndex].nextInChain != -2);
         freeEntry = (Struct_140d1b680_v20*)((Struct_140d1b680_v11_el*)tableData)[freeIndex].entry;
-        naturalIndex = (unsigned long long)((Struct_140d1b680_unk18*)occupiedEntry->movedNode)->hashValue & sizeMask;
+        naturalIndex = (unsigned long long)((GASStringNode*)occupiedEntry->movedNode)->HashFlags & sizeMask;
         if (naturalIndex == slotIndex) {
             freeEntry->nextInChain = unk10;
             unk18 = (long long)occupiedEntry->movedNode;

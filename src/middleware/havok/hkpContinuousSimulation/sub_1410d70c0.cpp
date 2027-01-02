@@ -2,6 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410d70c0: Havok TOI event solver and contact/response dispatcher
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpSimulationIsland.h"
+#include "types/hkpEntity.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/_nested.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/Struct_1410d70c0.h"
 #include "types/hkpWorld.h"
 #include <windows.h>
@@ -9,14 +15,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410d70c0_unk18_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1410d70c0_unk18_b {
-    unsigned char _pad_0[0x130];
-    long long island;  // 130  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1410d70c0_position: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -38,24 +36,6 @@ static_assert(sizeof(Struct_1410d70c0_unk18) == 0xFC, "Struct_1410d70c0_unk18 la
 }
 
 namespace {
-// Struct_1410d70c0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d70c0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d70c0_DAT_1420bce08) == 0x28, "Struct_1410d70c0_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_1410d70c0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d70c0_v16 {
-    unsigned char _pad_0[0x68];
-    unsigned int entityCount;  // 68  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d70c0_v16) == 0x6C, "Struct_1410d70c0_v16 layout");
-}
-
-namespace {
 // Struct_1410d70c0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d70c0_p1 {
     char* timerName;                        // 00  src: GUESS (medium)
@@ -68,72 +48,15 @@ static_assert(sizeof(Struct_1410d70c0_p1) == 0x20, "Struct_1410d70c0_p1 layout")
 }
 
 namespace {
-// Struct_1410d70c0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d70c0_p2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d70c0_p2) == 0x18, "Struct_1410d70c0_p2 layout");
-}
-
-namespace {
-// Struct_1410d70c0_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d70c0_p3 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d70c0_p3) == 0x18, "Struct_1410d70c0_p3 layout");
-}
-
-namespace {
 // Struct_1410d70c0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d70c0_v15 {
     unsigned char _pad_0[0x130];
-    Struct_1410d70c0_v16* eventIsland;  // 130  src: GUESS (low)
+    hkpSimulationIsland* eventIsland;  // 130  src: GUESS (low)
     unsigned char _pad_138[0x28];
     unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1410d70c0_v15) == 0x168, "Struct_1410d70c0_v15 layout");
-}
-
-namespace {
-// Struct_1410d70c0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d70c0_v23 {
-    unsigned char _pad_0[0x130];
-    long long simulationIsland;  // 130  src: GUESS (low)
-    unsigned char _pad_138[0x28];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_1410d70c0_v23) == 0x168, "Struct_1410d70c0_v23 layout");
-}
-
-namespace {
-// Struct_1410d70c0_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d70c0_v29 {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-    unsigned char _pad_FE[0x32];
-    long long island;  // 130  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d70c0_v29) == 0x138, "Struct_1410d70c0_v29 layout");
-}
-
-namespace {
-// Struct_1410d70c0_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d70c0_v31 {
-    unsigned char _pad_0[0x130];
-    long long island;  // 130  src: GUESS (medium)
-    unsigned char _pad_138[0x28];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_1410d70c0_v31) == 0x168, "Struct_1410d70c0_v31 layout");
 }
 
 namespace {
@@ -143,17 +66,6 @@ struct Struct_1410d70c0_v48 {
     unsigned long long world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d70c0_v48) == 0x18, "Struct_1410d70c0_v48 layout");
-}
-
-namespace {
-// Struct_1410d70c0_v54: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d70c0_v54 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d70c0_v54) == 0x18, "Struct_1410d70c0_v54 layout");
 }
 
 namespace {
@@ -168,39 +80,6 @@ struct Struct_1410d70c0_a1 {
     long long resourceManager;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d70c0_a1) == 0x68, "Struct_1410d70c0_a1 layout");
-}
-
-namespace {
-// Struct_1410d70c0_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d70c0_tls1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long profileOpen;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d70c0_tls1) == 0x20, "Struct_1410d70c0_tls1 layout");
-}
-
-namespace {
-// Struct_1410d70c0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d70c0_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long profilePending;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d70c0_tls2) == 0x20, "Struct_1410d70c0_tls2 layout");
-}
-
-namespace {
-// Struct_1410d70c0_tls3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d70c0_tls3 {
-    unsigned char _pad_0[0x8];
-    unsigned long long profileCollide;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d70c0_tls3) == 0x20, "Struct_1410d70c0_tls3 layout");
 }
 
 namespace {
@@ -226,16 +105,6 @@ struct Struct_1410d70c0_v51 {
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_1410d70c0_v51) == 0x118, "Struct_1410d70c0_v51 layout");
-}
-
-namespace {
-// Struct_1410d70c0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d70c0_v8 {
-    long long entries;                    // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1410d70c0_v8) == 0x10, "Struct_1410d70c0_v8 layout");
 }
 
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
@@ -407,7 +276,7 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     cfg.v18 = 0;
     cfg.v20 = 0;
 
-    Struct_1410d70c0_v8* toiEvents = (Struct_1410d70c0_v8*)&self->toiEvents[0];
+    clib::hkArray* toiEvents = (clib::hkArray*)&self->toiEvents[0];
     __int64 unk60 = self->resourceManager;
     uint64_t* result = (uint64_t*)(*(__int64(__fastcall**)(__int64, __int64, __int64, ToiConfig*))(*(__int64*)unk60 + 0x18))(
         unk60, (__int64)event, (__int64)toiEvents, &cfg);
@@ -479,23 +348,23 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     Struct_1410d70c0_v28_ptr* v28_ptr = (Struct_1410d70c0_v28_ptr*)&cfg.v28;
     hkpConstraintSolverSetup_internalInitializeConstraintSolverResources((__int64)&ts, (__int64)&sinfo, (__int64)&sp, cfg.v18, cfg.v20, (const void*)v28_ptr->unk00, (float*)v28_ptr->unk08, solverBuf);
 
-    Struct_1410d70c0_tls1* tls1 = (Struct_1410d70c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p1* profileOpen = (Struct_1410d70c0_p1*)tls1->profileOpen;
-    if ((uint64_t)profileOpen < tls1->bufferEnd) {
+    hkMonitorStream* tls1 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_1410d70c0_p1* profileOpen = (Struct_1410d70c0_p1*)tls1->end;
+    if ((uint64_t)profileOpen < ((unsigned long long)tls1->capacityMinusPadding)) {
         profileOpen->timerName = str_LtTOI;
         profileOpen->sectionName = str_StSolveToi;
         profileOpen->timestamp = __rdtsc();
-        tls1->profileOpen = (uint64_t)&profileOpen->nextRecord;
+        tls1->end = (char *)(uint64_t)&profileOpen->nextRecord;
     }
 
     Struct_1410d70c0_v15* unk10 = (Struct_1410d70c0_v15*)event->unk10;
-    Struct_1410d70c0_v16* eventIsland;
+    hkpSimulationIsland* eventIsland;
     if (unk10->motionType == 5)
-        eventIsland = (Struct_1410d70c0_v16*)*(__int64*)&((Struct_1410d70c0_unk18_b*)event->unk18)->island;
+        eventIsland = ((hkpEntity*)event->unk18)->simulationIsland;
     else
         eventIsland = unk10->eventIsland;
 
-    uint32_t unk68 = eventIsland->entityCount;
+    uint32_t unk68 = eventIsland->entities.unk08;
     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bitfieldBytes = (unk68 + 0x7F) & ~0x7F;
     char* current = (char*)lifo1->stack.cur;
@@ -513,12 +382,12 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     int numActivated = hkLs_localizedSolveToi(&cfg, solverBuf, event, self->resourceManager, world, &arr, &bf, rotateNormal);
     EmptyFunction_89650(solverBuf);
 
-    Struct_1410d70c0_v23* movingBody = (Struct_1410d70c0_v23*)event->unk10;
+    hkpEntity* movingBody = (hkpEntity*)event->unk10;
     __int64 simulationIsland;
-    if (movingBody->motionType == 5)
-        simulationIsland = *(__int64*)&((Struct_1410d70c0_unk18_b*)event->unk18)->island;
+    if (movingBody->motion.type == 5)
+        simulationIsland = *(__int64*)&((hkpEntity*)event->unk18)->simulationIsland;
     else
-        simulationIsland = movingBody->simulationIsland;
+        simulationIsland = (long long)movingBody->simulationIsland;
 
     __int64 cbObj = (long long)event->unk20;
     (*(void(__fastcall**)(__int64, __int64, __int64))(*(__int64*)cbObj + 0x40))(cbObj, simulationIsland, (__int64)event + 0x28);
@@ -526,26 +395,26 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     if (numActivated) {
         arr.size = 0;
     } else {
-        int remaining = toiEvents->count - 1;
+        int remaining = toiEvents->size - 1;
         __int64 eventIndex = remaining;
         if (remaining >= 0) {
             __int64 position = 0x90LL * remaining;
             do {
-                __int64 unk00 = toiEvents->entries;
-                Struct_1410d70c0_v29* eventBody = (Struct_1410d70c0_v29*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->entityA;
-                if ((eventBody->island == (__int64)eventIsland && current[eventBody->storageIndex] == 0x10) ||
-                    ((eventBody = (Struct_1410d70c0_v29*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->entityB), eventBody->island == (__int64)eventIsland && current[eventBody->storageIndex] == 0x10)) {
-                    Struct_1410d70c0_v31* islandBody = (Struct_1410d70c0_v31*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->entityA;
-                    if (islandBody->motionType == 5)
-                        islandBody = (Struct_1410d70c0_v31*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->entityB;
+                __int64 unk00 = (long long)toiEvents->data;
+                hkpEntity* eventBody = (hkpEntity*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->entityA;
+                if (((long long)eventBody->simulationIsland == (__int64)eventIsland && current[eventBody->storageIndex] == 0x10) ||
+                    ((eventBody = (hkpEntity*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->entityB), (long long)eventBody->simulationIsland == (__int64)eventIsland && current[eventBody->storageIndex] == 0x10)) {
+                    hkpEntity* islandBody = (hkpEntity*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->entityA;
+                    if (islandBody->motion.type == 5)
+                        islandBody = (hkpEntity*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->entityB;
                     __int64 cObj = *(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->contactMgr;
                     (*(void(__fastcall**)(__int64, __int64, __int64))(*(__int64*)cObj + 0x40))(
-                        cObj, islandBody->island, position + unk00 + 0x28);
-                    __int64 newEventCount = --toiEvents->count;
+                        cObj, (long long)islandBody->simulationIsland, position + unk00 + 0x28);
+                    __int64 newEventCount = --toiEvents->size;
                     if ((int)newEventCount != remaining) {
-                        uint64_t* cursor = (uint64_t*)(position + toiEvents->entries);
+                        uint64_t* cursor = (uint64_t*)(position + (long long)toiEvents->data);
                         __int64 wordsLeft = 0x12;
-                        __int64 sourceOffset = toiEvents->entries + 0x90 * newEventCount - (__int64)cursor;
+                        __int64 sourceOffset = (long long)toiEvents->data + 0x90 * newEventCount - (__int64)cursor;
                         do {
                             *cursor = *(uint64_t*)((char*)cursor + sourceOffset);
                             ++cursor;
@@ -572,20 +441,20 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     (*(void(__fastcall**)(__int64, __int64, __int64, ToiConfig*))(*(__int64*)v6_after + 0x30))(
         v6_after, (__int64)event, (__int64)toiEvents, &cfg);
 
-    Struct_1410d70c0_tls2* tls2 = (Struct_1410d70c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p2* profilePending = (Struct_1410d70c0_p2*)tls2->profilePending;
-    if ((uint64_t)profilePending < tls2->bufferEnd) {
-        profilePending->timerName = str_StPendingOperations;
-        profilePending->timestamp = __rdtsc();
-        tls2->profilePending = (uint64_t)&profilePending->nextRecord;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* profilePending = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)profilePending < ((unsigned long long)tls2->capacityMinusPadding)) {
+        profilePending->name = str_StPendingOperations;
+        profilePending->timeStamp = __rdtsc();
+        tls2->end = (char *)(uint64_t)&profilePending->next;
     }
 
-    Struct_1410d70c0_tls3* tls3 = (Struct_1410d70c0_tls3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p3* profileCollide = (Struct_1410d70c0_p3*)tls3->profileCollide;
-    if ((uint64_t)profileCollide < tls3->bufferEnd) {
-        profileCollide->timerName = str_StCollide;
-        profileCollide->timestamp = __rdtsc();
-        tls3->profileCollide = (uint64_t)&profileCollide->nextRecord;
+    hkMonitorStream* tls3 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* profileCollide = (hkMonitorStream__TimerCommand*)tls3->end;
+    if ((uint64_t)profileCollide < ((unsigned long long)tls3->capacityMinusPadding)) {
+        profileCollide->name = str_StCollide;
+        profileCollide->timeStamp = __rdtsc();
+        tls3->end = (char *)(uint64_t)&profileCollide->next;
     }
 
     uint32_t numEntities = arr.size;
@@ -628,17 +497,17 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
 
     result = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
     uint64_t* monitorStream = result;
-    Struct_1410d70c0_v54* timerCommand = (Struct_1410d70c0_v54*)result[1];
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)result[1];
     if ((uint64_t)timerCommand < result[3]) {
-        timerCommand->timerName = str_lt;
+        timerCommand->name = str_lt;
         result = (uint64_t*)__rdtsc();
-        timerCommand->timestamp = (uint32_t)(uintptr_t)result;
-        monitorStream[1] = (uint64_t)&timerCommand->nextRecord;
+        timerCommand->timeStamp = (uint32_t)(uintptr_t)result;
+        monitorStream[1] = (uint64_t)&timerCommand->next;
     }
 
     arr.size = 0;
     if (arr.capacityAndFlags >= 0) {
-        result = (uint64_t*)(*(__int64(__fastcall**)(void*, uint64_t*, uint32_t))((Struct_1410d70c0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
+        result = (uint64_t*)(*(__int64(__fastcall**)(void*, uint64_t*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr.data, (arr.capacityAndFlags & 0x3FFFFFFF) * 8);
     }
     return result;

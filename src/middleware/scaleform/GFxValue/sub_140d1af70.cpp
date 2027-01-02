@@ -4,6 +4,7 @@
 // key obj (refcounted) at +0x18, value at +0x20, refcounted (flag-masked) extra at +0x28). a1 = &table ptr,
 // a2 = passed to the grow check, a3 = new entry {key*, value, extra*}, a4 = hash.
 #include "types/Struct_140d2f370.h"
+#include "types/GASStringNode.h"
 #include "types/Struct_140d1e7a0.h"
 
 namespace {
@@ -30,15 +31,6 @@ struct Struct_140d1af70_v8 {
     unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1af70_v8) == 0x18, "Struct_140d1af70_v8 layout");
-}
-
-namespace {
-// Struct_140d1af70_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d1af70_unk18 {
-    unsigned char _pad_0[0x14];
-    unsigned int hashValue;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1af70_unk18) == 0x18, "Struct_140d1af70_unk18 layout");
 }
 
 namespace {
@@ -139,7 +131,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
             freeIndex = unk08 & (freeIndex + 1);
         while (((Struct_140d1af70_unk10_el*)(((Struct_140d1af70_v8*)unk00)->entries))[freeIndex].nextInChain != -2);
         Struct_140d1af70_v16* freeEntry = (Struct_140d1af70_v16*)((Struct_140d1af70_v8_el*)unk00)[freeIndex].entry;
-        unsigned long long naturalIndex = (unsigned long long)((Struct_140d1af70_unk18*)occupiedEntry->name)->hashValue & unk08;
+        unsigned long long naturalIndex = (unsigned long long)((GASStringNode*)occupiedEntry->name)->HashFlags & unk08;
         if (naturalIndex == slotIndex) {
             freeEntry->freeIndex = unk10;
             Struct_140d1af70_v18* unk18 = (Struct_140d1af70_v18*)occupiedEntry->name;

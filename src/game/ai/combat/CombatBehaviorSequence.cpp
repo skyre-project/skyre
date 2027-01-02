@@ -1,6 +1,8 @@
 // CombatBehaviorSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSequence.h
 #include "types/CombatBehaviorSequence.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/MemoryManager.h"
 #include "types/CombatBehaviorTreeNode.h"
@@ -13,29 +15,8 @@
 extern "C" char DAT_141957ee8[];
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
-namespace {
-struct Struct_14086f9e0_obj;
-}
-// Opaque_14086f9e0_inner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14086f9e0_inner;
 // Opaque_14086f9e0_outValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086f9e0_outValue;
-namespace {
-// Struct_14086f9e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086f9e0_obj {
-    unsigned char _pad_0[0x138];
-    void* currentNode;  // 138  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_14086f9e0_obj) == 0x140, "Struct_14086f9e0_obj layout");
-}
-namespace {
-// Struct_14086f9e0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086f9e0_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    Struct_14086f9e0_obj* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_14086f9e0_tlsBlock) == 0x6A8, "Struct_14086f9e0_tlsBlock layout");
-}
 extern "C" int CombatBehaviorTreeNode_FindChildIndex(void* obj, void* out);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" unsigned int DAT_14369a278;
@@ -73,9 +54,9 @@ long long CombatBehaviorSequence::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
     int* result /* src: GUESS (medium) */ = (int*)this;
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TLS block base via gs:[0x58])
     unsigned long long tlsSlot = g_tls_index;  // src: GUESS (medium) (index into TLS array)
-    Struct_14086f9e0_tlsBlock* tlsBlock = (Struct_14086f9e0_tlsBlock*)*(char**)(tlsBase + tlsSlot * 8);  // src: GUESS (medium) (per-thread block)
-    Struct_14086f9e0_obj* obj = tlsBlock->currentThread;  // src: GUESS (low) (object held at block +0x6a0)
-    Opaque_14086f9e0_inner* inner = (Opaque_14086f9e0_inner*)obj->currentNode;  // src: GUESS (low) (sub-object at +0x138)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(tlsBase + tlsSlot * 8);  // src: GUESS (medium) (per-thread block)
+    CombatBehaviorThread* obj = (CombatBehaviorThread *)tlsBlock->currentThread;  // src: GUESS (low) (object held at block +0x6a0)
+    CombatBehaviorTreeNode* inner = obj->currentNode;  // src: GUESS (low) (sub-object at +0x138)
     Opaque_14086f9e0_outValue* outValue = 0;  // src: GUESS (medium) (stack out-slot shared by both helpers)
     buf->LoadStringA_140637c30(&outValue);
     *result = CombatBehaviorTreeNode_FindChildIndex(inner, &outValue);

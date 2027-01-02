@@ -1,6 +1,7 @@
 // name: CraftingSubMenus::EnchantConstructMenu::CalculateCharge  // src: EXE (FxDelegate callback "CalculateCharge" registered by sub_14091e050, vtable slot of that class)
 // sub_14091ec10: slider value update (record float write, owner refresh, SetSliderValue dispatch)
 #include "types/FxDelegateArgs.h"
+#include "types/CraftingSubMenus__EnchantConstructMenu.h"
 #include <windows.h>
 #include "types/GFxValue.h"
 #include "global_names.h"  // global names
@@ -20,29 +21,6 @@ static_assert(sizeof(Struct_14091ec10_v3) == 0x28, "Struct_14091ec10_v3 layout")
 namespace {
 // Struct_14091ec10_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CraftingSubMenus::EnchantConstructMenu at the same offsets
-struct Struct_14091ec10_v2 {
-    unsigned char _pad_0[0x38];
-    void* menuInterface;                        // 38  src: GUESS (medium)
-    unsigned int menuType;                 // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-    void* menuObject;  // 48  src: GUESS (medium)
-    unsigned char _pad_50[0xC8];
-    void* listEntries;  // 118
-    unsigned char _pad_120[0x8];
-    unsigned int listEntryCount;  // 128  src: GUESS (medium)
-    unsigned char _pad_12C[0x74];
-    void* craftItemPreview;  // 1A0
-    unsigned char _pad_1A8[0x38];
-    long long craftItem;  // 1E0  src: GUESS (low)
-    unsigned char _pad_1E8[0x18];
-    unsigned int sliderEnchantmentIndex;  // 200
-    unsigned char _pad_204[0xC];
-    unsigned int enabledFilters;                // 210
-    float enchantmentCost;                       // 214
-    float chargeAmount;                       // 218
-    unsigned char _pad_21C[0x4];
-};
-static_assert(sizeof(Struct_14091ec10_v2) == 0x220, "Struct_14091ec10_v2 layout");
 }
 extern "C" void* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
@@ -72,11 +50,11 @@ struct Rec {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
     char* result = nullptr;
-    Struct_14091ec10_v2* enchantConstructMenu = (Struct_14091ec10_v2*)self->_handler;
+    CraftingSubMenus__EnchantConstructMenu* enchantConstructMenu = (CraftingSubMenus__EnchantConstructMenu*)self->_handler;
     if (self->_numArgs) {
         unsigned idx = enchantConstructMenu->sliderEnchantmentIndex;
-        if (idx < enchantConstructMenu->listEntryCount) {
-            Struct_14091ec10_v3* listEntry = (Struct_14091ec10_v3*)((char**)enchantConstructMenu->listEntries)[(long long)idx];
+        if (idx < enchantConstructMenu->listEntries.size) {
+            Struct_14091ec10_v3* listEntry = (Struct_14091ec10_v3*)((char**)enchantConstructMenu->listEntries.data)[(long long)idx];
             if (listEntry->entryKind == 0x10) {
                 float previousValue = listEntry->sliderValue;
                 listEntry->sliderValue = *(double*)&self->_args->Value;
@@ -91,13 +69,13 @@ extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
                     r.a = 0;
                     r.b = 3;
                     r.c = previousValue;
-                    GFxValue_ObjectInterface_Invoke((void**)enchantConstructMenu->menuInterface, (char*)enchantConstructMenu->menuObject, 0,
+                    GFxValue_ObjectInterface_Invoke((void**)enchantConstructMenu->craftingMenu.objectInterface, (char*)enchantConstructMenu->craftingMenu.value, 0,
                                                     str_SetSliderValue, (char*)&r.a, 1,
-                                                    (enchantConstructMenu->menuType & 0x8F) == 8);
+                                                    (enchantConstructMenu->craftingMenu.type & 0x8F) == 8);
                 }
                 CraftingSubMenus_EnchantConstructMenu_SetFilter(enchantConstructMenu, enchantConstructMenu->enabledFilters, 0);
-                CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(enchantConstructMenu, &enchantConstructMenu->listEntries, 0);
-                result = (char*)(enchantConstructMenu->craftItem);
+                CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(enchantConstructMenu, &enchantConstructMenu->listEntries.data, 0);
+                result = (char*)(enchantConstructMenu->previewForm);
                 if (result) {
                     Rec q;
                     q.a = 0;

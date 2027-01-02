@@ -21,24 +21,6 @@
 #include "types/Struct_1405d8d90.h"
 
 namespace {
-// Struct_1405d9820_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405d9820_a0 {
-    unsigned char _pad_0[0x10];
-    void* nonActorMagicCasterVtbl;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1405d8fa0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d8fa0_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d8fa0_obj) == 0x2C, "Struct_1405d8fa0_obj layout");
-}
-
-namespace {
 // Struct_1405d90c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d90c0_unk00 {
     unsigned char _pad_0[0x58];
@@ -138,12 +120,12 @@ long long NonActorMagicCaster::CastSpellImmediate(MagicItem* spell, bool noHitEf
 void* NonActorMagicCaster::GetCasterAsActor_1405d8fa0() {
     SKD_FN(1405d8fa0);
     const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
-    Struct_1405d8fa0_obj* obj = 0;  // src: GUESS (medium) (filled by BSPointerHandle::get)
+    TESObjectREFR* obj = 0;  // src: GUESS (medium) (filled by BSPointerHandle::get)
     // BSPointerHandle::get at self+0x50 resolves the caster object into obj.
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&self->blameActor, (char**)&obj);  // src: GUESS (low)
     if (obj) {
-        char* inner = (char*)&obj->handleRefObject;  // src: GUESS (low) (object at +0x20 has a vtable)
-        long remaining = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (high) (refcount at +0x28)
+        char* inner = (char*)&static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (low) (object at +0x20 has a vtable)
+        long remaining = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1;  // src: GUESS (high) (refcount at +0x28)
         // Free through the inner object's vtable slot 1 when the low 10 bits of the count reach zero.
         if ((remaining & 0x3FF) == 0)
             ((NiRefObject*)inner)->DeleteThis();
@@ -156,7 +138,7 @@ void* NonActorMagicCaster::GetCasterAsActor_1405d8fa0() {
 unsigned long long NonActorMagicCaster::SaveGame_1405d9020(BGSSaveGameBuffer* buf) {
     SKD_FN(1405d9020);
     const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
-    MagicCaster_SaveGame(((NonActorMagicCaster*)this), buf);
+    MagicCaster_SaveGame(this, buf);
     ((Fn639b00)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)self->casterObject, 0);
     unsigned handle = self->blameActor;  // src: GUESS (high) (passed by pointer to GetSmartPointer as handle)
     TESObjectREFR* resolved = 0;  // src: GUESS (medium) (out param of GetSmartPointer)
@@ -228,13 +210,13 @@ long long NonActorMagicCaster::LoadGame_1405d90c0(BGSLoadGameBuffer* buf) {
 long long NonActorMagicCaster::GetMagicNode_1405d91e0() {
     SKD_FN(1405d91e0);
     const WholeObject<NonActorMagicCaster, 0x10> self(this);  // called through the MagicCaster part at 10
-    TESObjectREFR* holder = (TESObjectREFR*)self->casterObject;  // src: GUESS (low)
+    TESObjectREFR* holder = self->casterObject;  // src: GUESS (low)
     if (!holder)
         return 0;
     if (!holder->Get3D2())
         return 0;
     FixedStrings* const strings = QInstance<FixedStrings>();
-    NiAVObject* lookupObj = ((TESObjectREFR*)self->casterObject)->Get3D2();  // src: GUESS (low)
+    NiAVObject* lookupObj = self->casterObject->Get3D2();  // src: GUESS (low)
     NiNode* magicNode = BSUtilities_GetObjectByName((Obj*)lookupObj, (char*)&strings->projectileNode, true);  // src: GUESS (medium)
     if (magicNode)
         return (long long)magicNode->AsNode();
@@ -257,7 +239,7 @@ NonActorMagicCaster* NonActorMagicCaster::DeletingDtor(unsigned int deleteFlag /
     NonActorMagicCaster* self /* src: GUESS (high) */ = this;
     void** slots = (void**)self;  // src: GUESS (medium) vtable-pointer slots of the object
     slots[0] = NonActorMagicCaster_vftable;
-    ((Struct_1405d9820_a0*)slots)->nonActorMagicCasterVtbl = NonActorMagicCaster_vftable_MagicCaster;
+    (*(void **)&static_cast<MagicCaster&>(*((NonActorMagicCaster*)slots))) = NonActorMagicCaster_vftable_MagicCaster;
     NonActorMagicCaster_RemoveTargetRef(((void*)NonActorMagicCaster_Manager_pInstance), ((NonActorMagicCaster*)slots)->casterObject);
     MagicCaster_dtor_ca050(&static_cast<MagicCaster&>(*self));  // src: GUESS (low)
     slots[0] = BSExtraData_vftable;
@@ -268,14 +250,12 @@ NonActorMagicCaster* NonActorMagicCaster::DeletingDtor(unsigned int deleteFlag /
 }
 
 // sub_1405d8d20  name: NonActorMagicCaster::NonActorMagicCaster  // src: LE_MAP (??0NonActorMagicCaster@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.8, gap 6.6)
-// sub_1405d8d20: NonActorMagicCaster-style ctor; base init at +0, member init at +0x10, zero fields, returns this.
 Struct_1405d8d20* NonActorMagicCaster::Construct_1405d8d20() {
     SKD_FN(1405d8d20);
     Struct_1405d8d20* self /* src: GUESS (medium) */ = (Struct_1405d8d20*)this;
-    Struct_1405d8d20* base = self;  // src: GUESS (medium) (object base pointer, same address as self)
     self->unk00 = BSExtraData_vftable;  // vtable at +0 (unk00 is the first field)
     self->next = 0;
-    new ((char*)&base->magicCaster) Holder();
+    new (&static_cast<MagicCaster&>(*this)) Holder();
     self->unk00 = NonActorMagicCaster_vftable;  // final vtable overwrites the base one
     self->magicCaster = NonActorMagicCaster_vftable_MagicCaster;
     self->blameActor = 0;
@@ -284,22 +264,20 @@ Struct_1405d8d20* NonActorMagicCaster::Construct_1405d8d20() {
 }
 
 // sub_1405d8d90  name: NonActorMagicCaster::NonActorMagicCaster  // src: LE_MAP (??0NonActorMagicCaster@@QAE@PAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 7.5)
-// NonActorMagicCaster ctor (sub_1405d8d90): stores vtables, runs embedded base ctor, sets fields at +0x58/+0x60.
 Struct_1405d8d90* NonActorMagicCaster::Construct_1405d8d90(TESObjectREFR* owner /* src: GUESS (low) */) {
     SKD_FN(1405d8d90);
-    Struct_1405d8d90* const self_ = (Struct_1405d8d90*)this;
     // primary vtable first, then clear the field at +0x8 before the embedded base is built
     *(void**)this = BSExtraData_vftable;
-    self_->next = 0;
+    this->next = 0;
     {
         EmbeddedBase e((char*)&static_cast<MagicCaster&>(*this));
         (void)e;
     }
     // final vtable for this class, then the embedded base's vtable slot at +0x10
     *(void**)this = NonActorMagicCaster_vftable;
-    self_->unk10 = NonActorMagicCaster_vftable_MagicCaster;
-    self_->blameActor = 0;
-    *(TESObjectREFR**)&self_->casterObject = owner;
+    *(void**)&static_cast<MagicCaster&>(*this) = NonActorMagicCaster_vftable_MagicCaster;
+    this->blameActor = 0;
+    this->casterObject = owner;
     return (Struct_1405d8d90*)this;  // src: GUESS (low)
 }
 

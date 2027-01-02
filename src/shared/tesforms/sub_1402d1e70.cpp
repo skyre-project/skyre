@@ -1,6 +1,9 @@
 // name: TESForm::TryAddRefToList  // src: GUESS (confidence: low) (checks entry flags and form type 0x1d, then inserts a refcounted entry into a BSTArray via ReserveSl)
 // Checks a refcounted entry, inserts it into a BSTArray via sub_140ce0a20 with refcount handling, returns 1.
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
+#include "types/Actor.h"
+#include "types/_nested.h"
 #include "types/TESObjectDOOR.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -14,27 +17,6 @@ struct Struct_1402d1e70_form {
     char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_1402d1e70_form) == 0x1B, "Struct_1402d1e70_form layout");
-}
-
-namespace {
-// Struct_1402d1e70_listData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d1e70_listData {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d1e70_listData) == 0x18, "Struct_1402d1e70_listData layout");
-}
-
-namespace {
-// Struct_1402d1e70_refHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d1e70_refHeld {
-    unsigned char _pad_0[0x20];
-    char* handleRefBase;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d1e70_refHeld) == 0x30, "Struct_1402d1e70_refHeld layout");
 }
 
 namespace {
@@ -86,20 +68,20 @@ extern "C" long long sub_1402d1e70(s64* list /* src: GUESS (medium) */,
                 if (entryRef)
                     _InterlockedIncrement((volatile long*)(entryRef + 0x28));
                 long long* volatile guardAddr = &guard.p;  // src: GUESS (low)
-                Struct_1402d1e70_listData* listData = (Struct_1402d1e70_listData*)*list;  // src: GUESS (medium)
+                clib::BSTArray<void>* listData = (clib::BSTArray<void>*)*list;  // src: GUESS (medium)
                 AllocF allocator;  // src: GUESS (medium)
                 allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocator.arg = (long long)listData;
                 // Returns the slot index, or -1 when no slot could be taken.
-                unsigned index = BSTArrayBase_AddUninitialized(&listData->count, &allocator,  // src: GUESS (low)
+                unsigned index = BSTArrayBase_AddUninitialized(&listData->size, &allocator,  // src: GUESS (low)
                                                                listData->capacity, 8);  // src: GUESS (medium)
                 if (index != 0xFFFFFFFFu) {
-                    Struct_1402d1e70_refHeld* refHeld = (Struct_1402d1e70_refHeld*)guard.p;  // src: GUESS (medium)
+                    Actor* refHeld = (Actor*)guard.p;  // src: GUESS (medium)
                     if (refHeld)
-                        _InterlockedIncrement((volatile long*)&refHeld->refCount);
+                        _InterlockedIncrement((volatile long*)&refHeld->_refCount);
                     *(long long*)(*(long long*)listData + 8LL * index) = (long long)refHeld;
-                    if (refHeld && (_InterlockedDecrement((volatile long*)&refHeld->refCount) & 0x3FF) == 0)
-                        ((NiRefObject*)&refHeld->handleRefBase)->DeleteThis();
+                    if (refHeld && (_InterlockedDecrement((volatile long*)&refHeld->_refCount) & 0x3FF) == 0)
+                        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refHeld))->DeleteThis();
                 }
             }
         }

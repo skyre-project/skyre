@@ -1,6 +1,7 @@
 // BGSSaveLoadGameUtil__BuildStatsFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadGameUtil__BuildStatsFunctor.h
 #include "types/BGSSaveLoadGameUtil__BuildStatsFunctor.h"
+#include "types/BGSSaveLoadStatsMap.h"
 #include "types/_nested.h"
 #include "types/Struct_140636260.h"
 #include "types/TESForm.h"
@@ -19,17 +20,9 @@ struct Struct_140636260_ptr {
 static_assert(sizeof(Struct_140636260_ptr) == 0x8, "Struct_140636260_ptr layout");
 }
 namespace {
-// Struct_140636260_ctx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140636260_ctx::unk00; class not known)
-struct Struct_140636260_ctx_unk00 {
-    unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
-};
-static_assert(sizeof(Struct_140636260_ctx_unk00) == 0x3C, "Struct_140636260_ctx_unk00 layout");
-}
-namespace {
 // Struct_140636260_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140636260_ctx {
-    Struct_140636260_ctx_unk00* statsMap;  // 00  src: GUESS (medium)
+    BGSSaveLoadStatsMap* statsMap;  // 00  src: GUESS (medium)
     void* ctxBuffer;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140636260_ctx) == 0x10, "Struct_140636260_ctx layout");
@@ -85,7 +78,7 @@ bool BGSSaveLoadGameUtil__BuildStatsFunctor::sub_140636260(void* ctx__p) {
         Struct_140636260_ptr* ptr = (Struct_140636260_ptr*)cur->ptr10;  // src: GUESS (medium)
         unsigned int key = cur->key;
         if (ptr) {
-            if ((ctx->statsMap->unk38 >> 1) & 1) {
+            if ((((unsigned int)ctx->statsMap->outputStats) >> 1) & 1) {
                 goto next_entry;
             }
             unsigned char flagByte = ptr->flagByte;  // src: GUESS (low)

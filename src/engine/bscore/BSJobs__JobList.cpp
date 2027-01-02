@@ -7,23 +7,10 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_140ebb1b0.h"
-namespace {
-struct Struct_140ebb070_arr;
-}
 // Opaque_140ebb070_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebb070_first;
 namespace {
 struct Struct_140ebb070_elem;
-}
-namespace {
-// Struct_140ebb070_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ebb070_arr {
-    Struct_140ebb070_elem* entries;       // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ebb070_arr) == 0x18, "Struct_140ebb070_arr layout");
 }
 namespace {
 // Struct_140ebb070_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -62,14 +49,14 @@ extern "C" void BSJobs_JobListLocal_Kick(void*, void*, void*);  // 140ebbe30
 void BSJobs__JobList::AddJob(void* first__p, TESObjectCELL* second /* src: GUESS (medium) */) {
     SKD_FN(140ebb070);
     Opaque_140ebb070_first* first /* src: GUESS (medium) */ = (Opaque_140ebb070_first*)first__p;
-    Struct_140ebb070_arr* arr = (Struct_140ebb070_arr*)this->job;  // src: GUESS (medium)
+    BSJobs__JobListLocal* arr = (BSJobs__JobListLocal*)this->job;  // src: GUESS (medium)
     AutoMemContext scope(MC_GAME_SYSTEM);  // src: GUESS (low)
     Functor functor;  // src: GUESS (medium)
     functor.vt = vtbl_1417e16e8;
     functor.arr = arr;
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &functor, arr->capacity, 0x10);  // src: GUESS (medium)
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->jobs.size, &functor, arr->jobs.capacity, 0x10);  // src: GUESS (medium)
     // Element slot idx within the array's storage; each element is 16 bytes.
-    Struct_140ebb070_elem* elem = &arr->entries[(unsigned long long)idx];  // src: GUESS (medium)
+    Struct_140ebb070_elem* elem = &((Struct_140ebb070_elem *)arr->jobs.data)[(unsigned long long)idx];  // src: GUESS (medium)
     elem->jobFunction = first;
     elem->jobArgument = second;
 }

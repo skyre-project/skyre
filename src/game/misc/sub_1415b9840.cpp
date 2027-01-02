@@ -10,7 +10,7 @@ extern "C" __declspec(dllimport) int recv(unsigned long long, char*, int, int);
 extern "C" unsigned int* BSSocketError_FromPlatformCode(unsigned int* a1, int a2);  // 1415b9ca0
 extern "C" int DAT_14369a804;
 
-extern "C" unsigned int* sub_1415b9840(BSSocket* self, unsigned int* result /* src: GUESS (low) */, char* buffer /* src: GUESS (medium) */, int bufferLen /* src: GUESS (medium) */, s64* outCount /* src: GUESS (medium) */) {
+extern "C" unsigned int* sub_1415b9840(BSSocket* self, unsigned int* result /* src: GUESS (low) */, char* buffer /* src: GUESS (medium) */, long long bufferLen /* src: GUESS (medium) */, s64* outCount /* src: GUESS (medium) */) {
     int bytesRead = recv((uint64_t)self->socket, buffer, bufferLen, 0);  // src: GUESS (high)
     BSSocketError_FromPlatformCode(result, bytesRead);
     int count = 0;  // src: GUESS (medium)

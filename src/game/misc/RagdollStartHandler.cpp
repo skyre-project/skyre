@@ -2,6 +2,9 @@
 // Layout: types/RagdollStartHandler.h
 #include "polymorphic_object.h"
 #include "types/IAnimationGraphManagerHolder.h"
+#include "tls_block.h"
+#include "engine_views.h"
+#include "types/_nested.h"
 #include "types/bhkCharRigidBodyController.h"
 #include "types/Actor.h"
 #include "types/RagdollStartHandler.h"
@@ -17,33 +20,7 @@ struct Struct_1407ce940_a1_el {
 };
 }
 
-namespace {
-// Struct_1407ce940_refHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407ce940_refHolder {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct Actor;
-
-namespace {
-// Struct_1407ce940_lockRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ce940_lockRecord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ce940_lockRecord) == 0x8, "Struct_1407ce940_lockRecord layout");
-}
-
-namespace {
-// Struct_1407ce940_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ce940_threadState {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_1407ce940_threadState) == 0x770, "Struct_1407ce940_threadState layout");
-}
 
 namespace {
 // Struct_1407ce940_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -87,7 +64,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
     if (static_cast<IAnimationGraphManagerHolder&>(*actor).GetAnimationGraphManagerImpl(&refHolder)) {
         Struct_1407ce940_entryList* entryList = (Struct_1407ce940_entryList*)refHolder;  // src: GUESS (low) object whose +0x48 array is walked
         char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS block base
-        Struct_1407ce940_threadState* threadState = (Struct_1407ce940_threadState*)*ARRAY_ELEMENT(char*, tlsBase, (unsigned long long)g_tls_index);  // src: GUESS (low) per-thread state block
+        ModuleTlsBlock* threadState = (ModuleTlsBlock*)*ARRAY_ELEMENT(char*, tlsBase, (unsigned long long)g_tls_index);  // src: GUESS (low) per-thread state block
         unsigned int savedTlsField = threadState->memContext;  // src: GUESS (low) saved value restored below
         threadState->memContext = 0x3A;  // marks current state while the walk runs
         BSAutoLock_BSSpinLock_ctor(guard, (void*)((long long)entryList + 0xA0));
@@ -102,7 +79,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
             keepVisiting = RagdollSystemUtils_EaseInRagdollConstraints_operator(&fb, (char*)ARRAY_ELEMENT(Struct_1407ce940_a1_el, entries, entryIndex));
             entryIndex++;
         }
-        Struct_1407ce940_lockRecord* lockRecord = (Struct_1407ce940_lockRecord*)guard[0];  // src: GUESS (medium) thread-owned lock record
+        clib::BSSpinLock* lockRecord = (clib::BSSpinLock*)guard[0];  // src: GUESS (medium) thread-owned lock record
         if (lockRecord) {
             _mm_lfence();
             if (lockRecord->owningThread == GetCurrentThreadId()) {
@@ -117,7 +94,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
         }
         threadState->memContext = savedTlsField;
     }
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&((Struct_1407ce940_refHolder*)refHolder)->refCount[0], -1) == 1)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)refHolder)->refCount)[0], -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     actor->boolFlags &= ~0x20000000u;
     if (TaskQueueInterface_ShouldUseTaskQueue()) {
@@ -131,7 +108,7 @@ char RagdollStartHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
 }
 
 // sub_1407d4570  name: RagdollStartHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// sub_1407d4570: scalar deleting dtor for IHandlerFunctor<Actor,BSFixedStringCI>; sets vtable, frees 16-byte block if DL&1.
+// sub_1407d4570: Destroys the handler; the caller's flag says whether its memory is freed too.
 RagdollStartHandler* RagdollStartHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407d4570);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

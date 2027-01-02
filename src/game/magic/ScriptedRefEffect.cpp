@@ -17,22 +17,6 @@
 extern "C" char DAT_1418fadd0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
-// Struct_1405ddae0_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ddae0_smartPtr {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ddae0_smartPtr) == 0x2C, "Struct_1405ddae0_smartPtr layout");
-}
-namespace {
-// Struct_1405ddae0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405ddae0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405ddae0_unk20) == 0x10, "Struct_1405ddae0_unk20 layout");
-}
-namespace {
 // Struct_1405ddae0_checkedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ddae0_checkedObj {
     unsigned char _pad_0[0x20];
@@ -45,7 +29,7 @@ namespace {
 // Struct_1405ddae0_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ddae0_outObj {
     unsigned char _pad_0[0x20];
-    Struct_1405ddae0_unk20* refBase;      // 20  src: GUESS (low)
+    NiRefObject* refBase;      // 20  src: GUESS (low)
     unsigned char refCount[0xD8];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int innerHandle;                // 100  src: GUESS (low)
     unsigned char _pad_104[0x4];
@@ -126,7 +110,7 @@ bool ScriptedRefEffect::CheckTarget(void* self__p) {
         else
             handleId = BSUntypedPointerHandle_16_10_hNull;
         unsigned handle = handleId;  // src: GUESS (medium) (handle passed to GetSmartPointer)
-        Struct_1405ddae0_smartPtr* smartPtr = 0;  // src: GUESS (medium) (pointer obtained from the handle)
+        Actor* smartPtr = 0;  // src: GUESS (medium) (pointer obtained from the handle)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, (char**)&smartPtr);
         g.p = (char*)smartPtr;
         // ONE 0x18 record {v12; v13 @+8; v14 @+0x10} (retail rsp0-0x48): sub_1405dd770 reads +8 and writes +0x10
@@ -141,7 +125,7 @@ bool ScriptedRefEffect::CheckTarget(void* self__p) {
         filterKey = (long long)self->effect->unkD0;
         heldRef = (char*)smartPtr;
         if (smartPtr)
-            _InterlockedIncrement((volatile long*)&smartPtr->refCount);
+            _InterlockedIncrement((volatile long*)&smartPtr->_refCount);
         outRef = 0;
         FindExplosionFunctor_call(Explosion_Manager_pInstance + 8, &callArgs.filterKey);
         Struct_1405ddae0_outObj* outObj = (Struct_1405ddae0_outObj*)outRef;  // src: GUESS (medium) (object returned by sub_1405dd770)

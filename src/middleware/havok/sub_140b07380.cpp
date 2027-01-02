@@ -1,5 +1,6 @@
 // name: hkbModifierWrapper::hkbModifierWrapper  // src: LE_MAP (??0hkbModifierWrapper@@IAE@ABV0@@Z, matched by the vtables it references: hkbModifier,hkbModifierWrapper)
 // hkbModifierWrapper copy ctor: base copy, vptr set, copy byte +0x48, addref + copy ptr +0x50.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbEventDrivenModifier.h"
 #include "types/hkbModifierWrapper.h"
 #include "global_names.h"  // global names

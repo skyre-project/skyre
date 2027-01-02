@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiCapsuleBV.cpp.
 #include <windows.h>
 #include "types/NiCapsuleBV.h"
+#include "types/NiSphereBV.h"
 #include "global_names.h"  // global names
 struct NiCapsuleBV;
 struct NiCapsuleSphereIntersector;
@@ -13,22 +14,6 @@ struct NiSphereBV;
 struct Opaque_140f39210_endPoint;
 // Opaque_140f39210_startPoint: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f39210_startPoint;
-namespace {
-// Struct_140f39210_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f39210_ctxPtr {
-    unsigned char _pad_0[0x14];
-    float unk14;  // 14
-};
-static_assert(sizeof(Struct_140f39210_ctxPtr) == 0x18, "Struct_140f39210_ctxPtr layout");
-}
-namespace {
-// Struct_140f39210_origin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f39210_origin {
-    unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
-};
-static_assert(sizeof(Struct_140f39210_origin) == 0x40, "Struct_140f39210_origin layout");
-}
 extern "C" char DAT_141b5bdc4[];
 extern "C" char DAT_1417ed698[];
 extern "C" NiCapsuleSphereIntersector* NiCapsuleSphereIntersector_ctor(NiCapsuleSphereIntersector* a, const NiCapsuleBV* b, const NiSphereBV* c, float d, float e, float f, int g);
@@ -57,13 +42,13 @@ struct Obj {
 // static
 bool NiCapsuleBV::CapsuleSphereFindIntersect(float scale /* src: GUESS (low) */, void* origin__p, void* startPoint__p, void* ctxPtr__p, void* endPoint__p, float* outDist /* src: GUESS (medium) */, unsigned int* outVec /* src: GUESS (medium) */, bool wantNegated /* src: GUESS (medium) */, float* outDir /* src: GUESS (medium) */, float* outNegDir /* src: GUESS (medium) */) {
     SKD_FN(140f39210);
-    Struct_140f39210_origin* origin /* src: GUESS (low) */ = (Struct_140f39210_origin*)origin__p;
+    NiCapsuleBV* origin /* src: GUESS (low) */ = (NiCapsuleBV*)origin__p;
     Opaque_140f39210_startPoint* startPoint /* src: GUESS (low) */ = (Opaque_140f39210_startPoint*)startPoint__p;
-    Struct_140f39210_ctxPtr* ctxPtr /* src: GUESS (low) */ = (Struct_140f39210_ctxPtr*)ctxPtr__p;
+    NiSphereBV* ctxPtr /* src: GUESS (low) */ = (NiSphereBV*)ctxPtr__p;
     Opaque_140f39210_endPoint* endPoint /* src: GUESS (low) */ = (Opaque_140f39210_endPoint*)endPoint__p;
     char collisionBuf[104];  // src: GUESS (medium)
     // sub_140f45fe0 = NiCapsuleSphereIntersector ctor: sets up the cast context
-    NiCapsuleSphereIntersector_ctor((NiCapsuleSphereIntersector*)collisionBuf, (const NiCapsuleBV*)origin, (const NiSphereBV*)ctxPtr, scale, *(float*)kFloat_0p001, *(float*)kFloat_0p0001, 0x20);
+    NiCapsuleSphereIntersector_ctor((NiCapsuleSphereIntersector*)collisionBuf, origin, ctxPtr, scale, *(float*)kFloat_0p001, *(float*)kFloat_0p0001, 0x20);
     // sub_140f43710 = NiIntersector::Find: solves the hit parameter along start->end
     NiIntersector_Find((NiIntersector*)collisionBuf, startPoint, endPoint);
     *outDist = NiIntersector_GetContactTime((NiIntersector*)collisionBuf);

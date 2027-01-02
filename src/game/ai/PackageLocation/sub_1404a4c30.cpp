@@ -4,16 +4,9 @@
 // (falling back to the ref itself), kind 6 follows sub_140302050; others give null.
 #include <intrin.h>
 #include "ref_release.h"
+#include "types/Actor.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1404a4c30_apActor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404a4c30_apActor {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  // src: FO4_PDB (confidence: medium) (Actor::pCurrentProcess)
-};
-static_assert(sizeof(Struct_1404a4c30_apActor) == 0x100, "Struct_1404a4c30_apActor layout");
-}
 extern "C" {
 void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(const unsigned*, void*);  // LookupReferenceByHandle
 const unsigned* AIProcess_GetGenericLocation(void*, void*);
@@ -74,7 +67,7 @@ extern "C" Ref* sub_1404a4c30(Selector* sel /* src: GUESS (high) */, Ref* apActo
         case 4:
         case 5: {
             char tmp[8];  // src: GUESS (low) (scratch buffer for the handle resolver)
-            const unsigned* h = AIProcess_GetGenericLocation(((Struct_1404a4c30_apActor*)apActor)->currentProcess, tmp);  // src: GUESS (medium) (linked handle of ref)
+            const unsigned* h = AIProcess_GetGenericLocation(((Actor*)apActor)->currentProcess, tmp);  // src: GUESS (medium) (linked handle of ref)
             RefPtr p;  // src: GUESS (medium) (linked ref from the lookup)
             p.p = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &p);

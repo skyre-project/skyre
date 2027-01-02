@@ -40,6 +40,7 @@
 #include "types/hkbBehaviorGraphData.h"
 #include "types/AnimationStreamSaveGame.h"
 #include "types/Struct_140bcd150.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_140bd4870_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -49,12 +50,6 @@ struct Struct_140bd4870_unk40 {
 };
 }
 
-namespace {
-// Struct_140bd5520_bucketTable_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bd5520_bucketTable_el {
-    unsigned char unk00[0x8];  // 00
-};
-}
 
 namespace {
 // Struct_BShkbAnimationGraph_140bc9cf0_tls: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
@@ -124,13 +119,6 @@ struct Struct_140bca620_elems_el {
 };
 }
 
-namespace {
-// Struct_140bca010_unk10_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_140bca010_unk10_el {
-    unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
-};
-}
 
 namespace {
 // Struct_140bd4870_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -344,7 +332,6 @@ static_assert(sizeof(Struct_140bd3d20_elemPtr) == 0x8, "Struct_140bd3d20_elemPtr
 struct Opaque_140bd3660_ragdollObj;
 
 namespace {
-struct Struct_140bd3040_node;
 struct Struct_140bd3a00_ragdollSub;
 struct Struct_140bd3a00_ragdollSubChild;
 struct Struct_140bd3a00_refreshNode;
@@ -389,16 +376,6 @@ struct Struct_140bca490_slot {
 static_assert(sizeof(Struct_140bca490_slot) == 0x18, "Struct_140bca490_slot layout");
 }
 
-namespace {
-// Struct_140bd3040_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bd3040_node {
-    long long key;                    // 00  src: GUESS (medium)
-    int index;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    Struct_140bd3040_node* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bd3040_node) == 0x18, "Struct_140bd3040_node layout");
-}
 
 namespace {
 // Struct_140bd36a0_cur0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -492,15 +469,6 @@ struct Struct_140bca490_arrHdr {
 static_assert(sizeof(Struct_140bca490_arrHdr) == 0x10, "Struct_140bca490_arrHdr layout");
 }
 
-namespace {
-// Struct_140bd34e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bd34e0_entry {
-    long long key;                    // 00  src: GUESS (medium)
-    long long index;                    // 08  src: GUESS (low)
-    Struct_140bd34e0_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bd34e0_entry) == 0x18, "Struct_140bd34e0_entry layout");
-}
 
 namespace {
 // Struct_140bd36a0_sub1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -536,16 +504,6 @@ struct Struct_140bca620_entry {
 static_assert(sizeof(Struct_140bca620_entry) == 0x18, "Struct_140bca620_entry layout");
 }
 
-namespace {
-// Struct_140bd3100_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bd3100_node {
-    long long key;                    // 00  src: GUESS (medium)
-    int index;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bd3100_node) == 0x18, "Struct_140bd3100_node layout");
-}
 
 namespace {
 // Struct_140bd4870_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -823,7 +781,6 @@ struct BShkbAnimationGraph_140bc9cf0 : BaseRagdoll {
 
 }
 extern "C" BShkbGraphVariableValueTable* BShkbUtils_GetCurrentVariableSetFromGraph(hkbBehaviorGraph* self);  // 140bdf360
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BShkbVisitor_SetTarget(void*, void*);  // 140bdc870
 extern "C" void BShkbVisitor_VisitChildren(void*, void*);  // 140bdc8b0
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
@@ -1669,7 +1626,6 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
 }
 
 // sub_140bc9cf0  name: BShkbAnimationGraph::~BShkbAnimationGraph  // src: FO4_PDB (order: between 140bc9aa0 and 140bca010; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 757, here 785)
-// sub_140bc9cf0: BShkbAnimationGraph::~BShkbAnimationGraph
 void BShkbAnimationGraph::Destruct() {
     SKD_FN(140bc9cf0);
     BShkbAnimationGraph_140bc9cf0* self = (BShkbAnimationGraph_140bc9cf0*)this;
@@ -1683,23 +1639,12 @@ int* BShkbAnimationGraph::GetVariableSlot(long long* key /* src: GUESS (medium) 
     BShkbGraphVariableValueTable* entries = BShkbUtils_GetCurrentVariableSetFromGraph(this->behaviorGraph);  // src: GUESS (low) array of 4-byte indices, header at +0x10/+0x18
     if (entries) {
         ShkbGraphVariableStore* dbData = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium) hash map + array owner
-        unsigned hash[2];  // src: GUESS (high) output of SizeOf64
-        BSCRC32_CRC_8Bytes(hash, *key);
-        char* buckets = (char*)dbData->valueArray;  // src: GUESS (medium) bucket array of 24-byte nodes
-        if (buckets) {
-            unsigned long long bucketIdx = (dbData->entryCount - 1u) & hash[0];  // src: GUESS (medium) mask = bucketCount - 1
-            Struct_140bd34e0_entry* node = &((Struct_140bd34e0_entry*)buckets)[bucketIdx];  // src: GUESS (medium) node: key, index, next
-            if (node->next != 0) {
-                do {
-                    if (node->key == *key) {
-                        int index = node->index;  // src: GUESS (medium) stored index into entries
-                        if (index < 0) return 0;
-                        if (entries->count <= index) return 0;  // bounds check against element count
-                        return (int*)(&((unsigned int*)entries->data)[(long long)index]);
-                    }
-                    node = node->next;
-                } while ((long long*)node != (long long*)dbData->entries);  // sentinel end node
-            }
+        long long value;
+        if (hash_map::TableOf<uint64_t, long long>(dbData->variableIndexMap).Find(*key, value)) {
+            int index = value;  // src: GUESS (medium) stored index into entries
+            if (index < 0) return 0;
+            if (entries->count <= index) return 0;  // bounds check against element count
+            return (int*)(&((unsigned int*)entries->data)[(long long)index]);
         }
     }
     return 0;
@@ -1828,7 +1773,6 @@ void BShkbAnimationGraph::RemoveVariableBinding(int tag /* src: GUESS (high) */,
     Struct_140bca620_firstElem* firstElem;  // src: GUESS (low)
     BShkbGraphVariableValueTable* graphData;  // src: GUESS (low) -- result of sub_140bdf360
     ShkbGraphVariableStore* dbData;  // src: GUESS (medium) -- projectDBData
-    unsigned hashLo;  // src: GUESS (low) -- hash output of sub_140ce25f0
     char* bucket;  // src: GUESS (low)
     Struct_140bca620_entry* entry;  // src: GUESS (low)
     int slotIdx;  // src: GUESS (low)
@@ -1881,19 +1825,10 @@ LABEL26:
     if (!graphData)
         return;
     dbData = (ShkbGraphVariableStore*)this->projectDBData;
-    BSCRC32_CRC_8Bytes(&hashLo, *(unsigned long long*)g_striState);
-    bucket = (char*)dbData->valueArray;
-    if (!bucket)
+    int found;
+    if (!hash_map::TableOf<uint64_t, int>(dbData->variableIndexMap).Find(*(unsigned long long*)g_striState, found))
         return;
-    entry = &((Struct_140bca620_entry*)bucket)[(hashLo & (unsigned)((int)dbData->entryCount - 1))];
-    if (entry->next == nullptr)
-        return;
-    while (entry->key != *(unsigned long long*)g_striState) {
-        entry = (Struct_140bca620_entry*)entry->next;
-        if ((char*)entry == (char*)dbData->entries)
-            return;
-    }
-    slotIdx = entry->variableIndex;
+    slotIdx = found;
     if (slotIdx >= 0 && slotIdx < graphData->count)
         ((int*)graphData->data)[slotIdx] = 0;
 }
@@ -1916,24 +1851,11 @@ bool BShkbAnimationGraph::SetGraphVariableBool(long long* key /* src: GUESS (med
     BShkbGraphVariableValueTable* behaviorData = BShkbUtils_GetCurrentVariableSetFromGraph(this->behaviorGraph);  // src: GUESS (medium)
     if (behaviorData != nullptr) {
         ShkbGraphVariableStore* projectDB = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-        unsigned hash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, *key);
-        char* buckets = (char*)projectDB->valueArray;  // src: GUESS (medium)
-        if (buckets != nullptr) {
-            unsigned long long bucket = (unsigned long long)(projectDB->entryCount - 1u) & hash;  // src: GUESS (medium)
-            Struct_140bd3040_node* node = (Struct_140bd3040_node*)&((Struct_140bca010_unk10_el*)buckets)[bucket];  // src: GUESS (medium)
-            if (((Struct_140bca010_unk10_el*)buckets)[bucket].unk10 != 0) {
-                do {
-                    if (node->key == *key) {
-                        int index = node->index;  // src: GUESS (medium)
-                        if (index >= 0 && index < behaviorData->count) {
-                            ((unsigned*)behaviorData->data)[(long long)index] = val;
-                            return true;
-                        }
-                        break;
-                    }
-                    node = node->next;
-                } while ((char*)node != (char*)projectDB->entries);
+        int index;  // src: GUESS (medium)
+        if (hash_map::TableOf<uint64_t, int>(projectDB->variableIndexMap).Find(*key, index)) {
+            if (index >= 0 && index < behaviorData->count) {
+                ((unsigned*)behaviorData->data)[(long long)index] = val;
+                return true;
             }
         }
     }
@@ -1945,25 +1867,13 @@ bool BShkbAnimationGraph::SetGraphVariableBool(long long* key /* src: GUESS (med
 // end sentinel at map+0x88); if the stored index is within the array object's range, set that float.
 bool BShkbAnimationGraph::SetGraphVariableFloat(long long* key /* src: GUESS (medium) */, float val /* src: GUESS (medium) */) {
     SKD_FN(140bd3100);
-    float floatValue = val;  // src: GUESS (medium)
-    BShkbGraphVariableValueTable* graphArray = BShkbUtils_GetCurrentVariableSetFromGraph(this->behaviorGraph);  // src: GUESS (medium)
-    if (graphArray == 0) return false;
-    ShkbGraphVariableStore* projectDB = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, *key);
-    char* bucketTable = (char*)projectDB->valueArray;  // src: GUESS (medium)
-    if (bucketTable == 0) return false;
-    unsigned long long bucketIndex = (projectDB->entryCount - 1u) & (unsigned long long)hash;  // src: GUESS (low)
-    Struct_140bd3100_node* node = &((Struct_140bd3100_node*)bucketTable)[bucketIndex];  // src: GUESS (medium)
-    if (node->next == nullptr) return false;
-    for (;;) {
-        if (node->key == *key) break;
-        node = (Struct_140bd3100_node*)node->next;
-        if ((char*)node == (char*)projectDB->entries) return false;
-    }
-    long long index = node->index;  // src: GUESS (medium)
-    if (index < 0 || (int)index >= graphArray->count) return false;
-    ((unsigned*)graphArray->data)[index] = *(unsigned*)&floatValue;
+    BShkbGraphVariableValueTable* values = BShkbUtils_GetCurrentVariableSetFromGraph(this->behaviorGraph);
+    if (!values)
+        return false;
+    int index;  // src: GUESS (medium)
+    if (!hash_map::TableOf<uint64_t, int>(((ShkbGraphVariableStore*)this->projectDBData)->variableIndexMap).Find(*(uint64_t*)key, index) || index < 0 || index >= values->count)
+        return false;
+    ((float*)values->data)[index] = val;
     return true;
 }
 
@@ -1977,24 +1887,15 @@ bool BShkbAnimationGraph::SetGraphVariableInt(long long* key, int val) {
     BShkbGraphVariableValueTable* resolvedArray = BShkbUtils_GetCurrentVariableSetFromGraph(this->behaviorGraph);  // src: GUESS (medium)
     if (!resolvedArray) return false;
     ShkbGraphVariableStore* dbHelper = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    unsigned hash[2];  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(hash, *key);
-    char* buckets = (char*)dbHelper->valueArray;  // src: GUESS (medium)
-    if (!buckets) return false;
-    unsigned long long bucketIndex = ((int)dbHelper->entryCount - 1u) & hash[0];  // src: GUESS (low)
-    Struct_140bd3100_node* node = &((Struct_140bd3100_node*)buckets)[bucketIndex];  // src: GUESS (medium)
-    if (node->next == nullptr) return false;
-    do {
-        if (node->key == *key) {
-            long long slot = node->index;  // src: GUESS (low)
-            if (slot >= 0 && (int)slot < resolvedArray->count) {
-                ((int*)resolvedArray->data)[slot] = val;
-                return true;
-            }
-            return false;
+    int value;
+    if (hash_map::TableOf<uint64_t, int>(dbHelper->variableIndexMap).Find(*key, value)) {
+        long long slot = value;  // src: GUESS (low)
+        if (slot >= 0 && (int)slot < resolvedArray->count) {
+            ((int*)resolvedArray->data)[slot] = val;
+            return true;
         }
-        node = (Struct_140bd3100_node*)node->next;
-    } while ((char*)node != (char*)dbHelper->entries);
+        return false;
+    }
     return false;
 }
 
@@ -2007,22 +1908,10 @@ char BShkbAnimationGraph::GetGraphVariableBool(unsigned long long* key__p /* src
     if (!behaviorState)
         return 0;
     ShkbGraphVariableStore* projectDB = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, key->variableName);
-    char* bucketArray = (char*)projectDB->valueArray;  // src: GUESS (medium)
-    if (!bucketArray)
+    const uint64_t mapKey = key->variableName;
+    int valueIndex;
+    if (!hash_map::TableOf<uint64_t, int>(projectDB->variableIndexMap).Find(mapKey, valueIndex))
         return 0;
-    unsigned bucketMask = projectDB->entryCount - 1;  // src: GUESS (medium)
-    u64 bucketIndex = hash & bucketMask;  // src: GUESS (medium)
-    Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)bucketArray)[bucketIndex];  // src: GUESS (medium)
-    if (!entry->next)
-        return 0;
-    while (entry->key != key->variableName) {
-        entry = (Struct_140bca620_entry*)entry->next;
-        if ((char*)entry == (char*)projectDB->entries)
-            return 0;
-    }
-    int valueIndex = entry->variableIndex;  // src: GUESS (medium)
     if (valueIndex < 0 || valueIndex >= behaviorState->wordVariableValues.size)
         return 0;
     *outValue = ((int*)behaviorState->wordVariableValues.data)[(__int64)valueIndex] != 0;
@@ -2038,23 +1927,9 @@ char BShkbAnimationGraph::GetGraphVariableFloat(unsigned long long* key__p /* sr
     if (!graphCtx)
         return 0;
     ShkbGraphVariableStore* dbData = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    unsigned key_out;  // src: GUESS (medium) hashed key
-    BSCRC32_CRC_8Bytes(&key_out, key->hash);
-    char* bucketTable = (char*)dbData->valueArray;  // src: GUESS (medium)
-    if (!bucketTable)
+    int index;
+    if (!hash_map::TableOf<uint64_t, int>(dbData->variableIndexMap).Find(key->hash, index))
         return 0;
-    // bucket count is a power of two, so count-1 works as a mask
-    unsigned long long bucketIndex = key_out & (unsigned)(dbData->entryCount - 1);  // src: GUESS (medium)
-    Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)bucketTable)[bucketIndex];  // src: GUESS (medium)
-    if (!entry->next)
-        return 0;
-    // walk the chain until the key matches or we return to the sentinel at dbData+0x88
-    while (entry->key != (unsigned long long)key->hash) {
-        entry = (Struct_140bca620_entry*)entry->next;
-        if ((char*)entry == (char*)dbData->entries)
-            return 0;
-    }
-    int index = entry->variableIndex;  // src: GUESS (medium)
     if (index < 0 || index >= graphCtx->wordVariableValues.size)
         return 0;
     *outIndex = ((unsigned*)graphCtx->wordVariableValues.data)[index];
@@ -2069,25 +1944,13 @@ bool BShkbAnimationGraph::GetGraphVariableInt(long long* key__p /* src: GUESS (m
     SKD_FN(140bd34e0);
     BShkbGraphVariableValueTable* graphVars = BShkbUtils_GetCurrentVariableSetFromGraph(this->behaviorGraph);  // src: GUESS (low)
     if (graphVars != 0) {
-        unsigned hash;  // src: GUESS (medium)
         ShkbGraphVariableStore* hashMap = (ShkbGraphVariableStore*)*(long long*)&this->projectDBData;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, (long long)key->variableName);
-        long long buckets = (long long)hashMap->valueArray;  // src: GUESS (medium)
-        if (buckets != 0) {
-            unsigned long long bucketIndex = (hashMap->entryCount - 1u) & hash;  // src: GUESS (medium)
-            Struct_140bd34e0_entry* entry = (Struct_140bd34e0_entry*)&((Struct_140bca010_unk10_el*)buckets)[bucketIndex];  // src: GUESS (medium)
-            if (((Struct_140bca010_unk10_el*)buckets)[bucketIndex].unk10 != 0) {
-                do {
-                    if (entry->key == (long long)key->variableName) {
-                        int index = entry->index;  // src: GUESS (medium)
-                        if (-1 < index && index < graphVars->count) {
-                            *out = ((int*)graphVars->data)[(long long)index];
-                            return true;
-                        }
-                        break;
-                    }
-                    entry = entry->next;
-                } while ((long long*)entry != (long long*)hashMap->entries);  // sentinel node ends the bucket chain
+        long long value;
+        if (hash_map::TableOf<uint64_t, long long>(hashMap->variableIndexMap).Find((long long)key->variableName, value)) {
+            int index = value;  // src: GUESS (medium)
+            if (-1 < index && index < graphVars->count) {
+                *out = ((int*)graphVars->data)[(long long)index];
+                return true;
             }
         }
     }
@@ -2646,26 +2509,14 @@ void BShkbAnimationGraph::UpdateRagdollConstraintStateImpl() {
 char BShkbAnimationGraph::GetVariableValue(unsigned long long* keyPtr /* src: GUESS (high) */, void* outValue__p) {
     SKD_FN(140bd5520);
     __m128i* outValue /* src: GUESS (high) */ = (__m128i*)outValue__p;
-    unsigned keyHash;  // src: GUESS (medium)
     BShkbGraphVariableValueTable* graphData = BShkbUtils_GetCurrentVariableSetFromGraph(this->behaviorGraph);  // src: GUESS (medium)
     if (!graphData)
         return 0;
     ShkbGraphVariableStore* projectDB = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&keyHash, *keyPtr);
-    char* bucketTable = (char*)projectDB->valueArray;  // src: GUESS (low)
-    if (!bucketTable)
+    const uint64_t mapKey = *keyPtr;
+    int valueIndex;
+    if (!hash_map::TableOf<uint64_t, int>(projectDB->variableIndexMap).Find(mapKey, valueIndex))
         return 0;
-    unsigned long long bucketIndex = (unsigned long long)(projectDB->entryCount - 1) & (unsigned long long)keyHash;  // src: GUESS (low)
-    Struct_140bca620_entry* bucketEntry = (Struct_140bca620_entry*)&((Struct_140bd5520_bucketTable_el*)bucketTable)[(bucketIndex * 3)];  // src: GUESS (medium)
-    if (!bucketEntry->next)
-        return 0;
-    unsigned long long keyValue = *keyPtr;  // src: GUESS (medium)
-    while (bucketEntry->key != keyValue) {
-        bucketEntry = (Struct_140bca620_entry*)bucketEntry->next;
-        if ((char*)bucketEntry == (char*)projectDB->entries)
-            return 0;
-    }
-    int valueIndex = bucketEntry->variableIndex;  // src: GUESS (low)
     char* indexTable = (char*)graphData->data;  // src: GUESS (low)
     int valueSlot = ((int*)indexTable)[(long long)valueIndex];  // src: GUESS (low)
     char* valueTable = (char*)graphData->quadValues;  // src: GUESS (low)
@@ -2681,21 +2532,11 @@ char BShkbAnimationGraph::FindVariableValue(unsigned long long* key /* src: GUES
     if (!graphCache)
         return 0;
     ShkbGraphVariableStore* dbData = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)dbData->valueArray;  // src: GUESS (medium)
-    if (!buckets)
+    const uint64_t mapKey = *key;
+    int value;
+    if (!hash_map::TableOf<uint64_t, int>(dbData->variableIndexMap).Find(mapKey, value))
         return 0;
-    // 0x18-byte bucket entries; index is hash masked by (count - 1)
-    Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)buckets)[(unsigned long long)(hash & (unsigned)((int)dbData->entryCount - 1))];  // src: GUESS (medium)
-    if (!entry->next)
-        return 0;
-    while (entry->key != *key) {
-        entry = (Struct_140bca620_entry*)entry->next;
-        if ((char*)entry == (char*)dbData->entries)
-            return 0;
-    }
-    _mm_storeu_ps((float*)outRecord, _mm_loadu_ps((const float*)&((Struct_140bd55e0_unk20_el*)graphCache->quadValues)[((int*)graphCache->data)[entry->variableIndex]]));
+    _mm_storeu_ps((float*)outRecord, _mm_loadu_ps((const float*)&((Struct_140bd55e0_unk20_el*)graphCache->quadValues)[((int*)graphCache->data)[value]]));
     return 1;
 }
 
@@ -2706,21 +2547,12 @@ char BShkbAnimationGraph::LookupAndStoreValue(unsigned long long* key /* src: GU
     if (!behaviorData)
         return 0;
     ShkbGraphVariableStore* projectDB = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    unsigned hashOut;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hashOut, *key);
-    char* bucketArray = (char*)projectDB->valueArray;  // src: GUESS (medium)
-    if (!bucketArray)
+    const uint64_t mapKey = *key;
+    int found;
+    if (!hash_map::TableOf<uint64_t, int>(projectDB->variableIndexMap).Find(mapKey, found))
         return 0;
-    Struct_140bca620_entry* entry = &((Struct_140bca620_entry*)bucketArray)[(hashOut & (unsigned long long)(unsigned)((int)projectDB->entryCount - 1))];  // src: GUESS (medium)
-    if (!entry->next)
-        return 0;
-    while (entry->key != *key) {
-        entry = (Struct_140bca620_entry*)entry->next;
-        if ((char*)entry == (char*)projectDB->entries)
-            return 0;
-    }
     __m128i val = _mm_loadu_si128((__m128i*)value);  // src: GUESS (medium)
-    int slotIndex = ((int*)behaviorData->data)[entry->variableIndex];  // src: GUESS (medium)
+    int slotIndex = ((int*)behaviorData->data)[found];  // src: GUESS (medium)
     _mm_storeu_si128((__m128i*)((Struct_140bd6920_unk20_el*)behaviorData->quadValues)[slotIndex].quad, val);
     return 1;
 }
@@ -2734,21 +2566,10 @@ char BShkbAnimationGraph::SetVariableInt(unsigned long long* key /* src: GUESS (
     if (!hashTable)
         return 0;
     ShkbGraphVariableStore* db = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, *key);
-    char* entries = (char*)db->valueArray;  // src: GUESS (medium)
-    if (!entries)
+    const uint64_t mapKey = *key;
+    int slotIndex;
+    if (!hash_map::TableOf<uint64_t, int>(db->variableIndexMap).Find(mapKey, slotIndex))
         return 0;
-    unsigned long long idx = (unsigned long long)(unsigned)((int)db->entryCount - 1) & (unsigned long long)hash;  // src: GUESS (medium)
-    Struct_140bca620_entry* node = &((Struct_140bca620_entry*)entries)[idx];  // src: GUESS (medium)
-    if (!node->next)
-        return 0;
-    while (node->key != *key) {
-        node = (Struct_140bca620_entry*)node->next;
-        if ((char*)node == (char*)db->entries)
-            return 0;
-    }
-    int slotIndex = node->variableIndex;  // src: GUESS (medium)
     if (slotIndex < 0 || slotIndex >= hashTable->count)
         return 0;
     ((int*)hashTable->data)[slotIndex] = value;
@@ -2823,7 +2644,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS
         hkbBehaviorGraphData* graphData = graph->data;
         if (graphData && graphData->variableInitialValues && graph->variableValueSet.unk00) {
             void* pair[2] = {(void*)graph, ((void*)stream)};
-            SaveGraphVariables((char*)&this->projectDBData->variableIndexMap[0], pair);
+            SaveGraphVariables((char*)&this->projectDBData->variableIndexMap, pair);
         }
     }
 
@@ -3140,20 +2961,19 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS
 // sub_140bd2f20: sets TLS tag 0x3a, runs sub_140bcd150 + vcall-chain + sub_140acae30 + vfunc+0x38 when a1+0x208 is set, restores tag, returns 1.
 char BShkbAnimationGraph::DeactivateImpl() {
     SKD_FN(140bd2f20);
-    Struct_140bcd150* self /* src: GUESS (medium) */ = (Struct_140bcd150*)this;
     int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagGuard tagRestore(tagSlot);  // restores the TLS tag on return (src: GUESS (low))
-    if (self->unk208) {
-        BShkbAnimationGraph_ResetRagdollState((BShkbAnimationGraph*)self);
-        char* linked = (char*)self->unk238;  // src: GUESS (low)
+    if (this->behaviorGraph) {
+        BShkbAnimationGraph_ResetRagdollState(this);
+        char* linked = (char*)this->physicsWorld;  // src: GUESS (low)
         Opaque_140bd2f20_ctx* ctx;  // src: GUESS (low)
         if (linked)
             ctx = (Opaque_140bd2f20_ctx*)(*(char* (**)(char*))(*(char**)linked + 0x140))(linked);
         else
             ctx = 0;
         char buf[80];  // src: GUESS (low)
-        ((char* (*)(void* a, void* b, void* c, void* d, unsigned long long e))hkbContext_ctor)(buf, &self->unkC0[0], ctx, 0, 0);
-        char* target = (char*)self->unk208;  // src: GUESS (medium)
+        ((char* (*)(void* a, void* b, void* c, void* d, unsigned long long e))hkbContext_ctor)(buf, &this->characterInstance, ctx, 0, 0);
+        char* target = (char*)this->behaviorGraph;  // src: GUESS (medium)
         (*(void (**)(char*, char*))(*(char**)target + 0x38))(target, buf);
     }
     return 1;

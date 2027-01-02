@@ -2,6 +2,7 @@
 // Layout: types/ContentMenu.h
 #include "public_slots.h"
 #include "types/GFxMovieView.h"
+#include "types/std__function.h"
 #include "types/ContentMenu.h"
 #include <windows.h>
 #include <string.h>
@@ -44,14 +45,6 @@ struct Struct_14056fac0_this {
 static_assert(sizeof(Struct_14056fac0_this) == 0x168, "Struct_14056fac0_this layout");
 }
 
-namespace {
-// Struct_14056fc10_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14056fc10_base {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14056fc10_base) == 0x40, "Struct_14056fc10_base layout");
-}
 extern "C" char DAT_1418eec08[];
 extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a) throw(...);  // 140ce0cb0
@@ -142,7 +135,6 @@ struct Menu_14056fac0 : MenuBase_14056fac0 {
 
 // body: MUDCRAB (skyrim/ui/ContentMenu_56fac0.cpp)
 // sub_14056fac0  name: ContentMenu::ContentMenu  // src: GUESS (confidence: low) (ctor: vtable store, field zeroing, member ctors, returns this)
-// ContentMenu-like object constructor (sub_14056fac0): vtable + field init + member ctors, returns this.
 ContentMenu* ContentMenu::Construct() {
     SKD_FN(14056fac0);
     ((Menu_14056fac0*)this)->Menu_14056fac0::Menu_14056fac0();
@@ -194,11 +186,11 @@ long long ContentMenu::Destruct() {
     GFxMovieView* subObj = (GFxMovieView*)this->movieView;  // src: GUESS (medium)
     if (subObj)
         ret = ((long long (*)(void*))subObj->vtbl->Release)(subObj);
-    Struct_14056fc10_base* base = (Struct_14056fc10_base*)&this->unk08;  // src: GUESS (medium)
-    void* slot = base->callback;  // src: GUESS (medium)
+    std__function* base = (std__function*)&this->unk08;  // src: GUESS (medium)
+    void* slot = base->impl;  // src: GUESS (medium)
     if (slot) {
         ret = ((long long (*)(void*, char))(*(StdFunctionImpl_vtbl**)slot)->DeleteThis)(slot, slot != (void*)base);
-        base->callback = 0;
+        base->impl = 0;
     }
     return ret;  // src: GUESS (low)
 }

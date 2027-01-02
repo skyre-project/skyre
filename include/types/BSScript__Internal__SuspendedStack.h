@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct BSScript__Internal__IFuncCallQuery;
 struct SkyrimScript__Store;  // classhdr: method type
 struct BSScript__IVirtualMachine;  // classhdr: method type
 struct BSScript__Internal__SuspendedStack {
@@ -14,6 +15,6 @@ struct BSScript__Internal__SuspendedStack {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* stack;                             // 00  // src: FO4_PDB (confidence: medium) SuspendedStack::pStack (first of the two members, paired with the function call query)
-    void* funcCallQuery;                     // 08  // src: FO4_PDB (confidence: medium) (BSScript::Internal::SuspendedStack::pFuncCallQuery)
+    BSScript__Internal__IFuncCallQuery* funcCallQuery;  // 08  // src: FO4_PDB (confidence: medium) (BSScript::Internal::SuspendedStack::pFuncCallQuery)  // type src: FO4_PDB
 };
 static_assert(offsetof(BSScript__Internal__SuspendedStack, funcCallQuery) == 0x8, "BSScript__Internal__SuspendedStack layout");

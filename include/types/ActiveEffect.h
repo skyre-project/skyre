@@ -120,8 +120,8 @@ struct ActiveEffect {
     SKD_METHOD void* ForEachHitEffect(void* visitor);     // sub_1405bca00
     SKD_METHOD bool InRange(float* otherRec /* src: GUESS (low) */);             // sub_1405bca60
     SKD_METHOD void GetDescription(void* outStr__p, void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */); // sub_1405bcc20
-    SKD_METHOD bool IsCaster(Actor* x);                 // sub_1405bc830
-    SKD_METHOD void ClearTarget();                      // sub_1405bcbc0
+    __declspec(noinline) bool IsCaster(Actor* x);                 // sub_1405bc830
+    __declspec(noinline) void ClearTarget();                      // sub_1405bcbc0
     static SKD_METHOD bool CheckTargetActorsOnly(Actor** arArgs /* name src: FO4_PDB */); // sub_1405bad70
     SKD_METHOD uint64_t GetVisualsTarget_1405bb070();   // sub_1405bb070
     SKD_METHOD void EvaluateConditions_1405bb470(float delta /* src: GUESS (medium) */, char force /* src: GUESS (medium) */); // sub_1405bb470

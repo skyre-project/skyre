@@ -1,17 +1,9 @@
 // name: BSScript::Internal::CodeTasklet::SetCurrentStack  // src: GUESS (confidence: low) (locks self guard, swaps refcounted Stack pointer at +0x98/+0x9390 Stack::Dtor on release, caller is )
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include <windows.h>
 struct BSScript__Stack;
-
-namespace {
-// Struct_1414b9dc0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414b9dc0_guard {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b9dc0_guard) == 0x8, "Struct_1414b9dc0_guard layout");
-}
 
 namespace {
 // Struct_1414b9dc0_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -30,7 +22,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // Lock self's guard, swap refcounted ptr slots (self+0x9390 <-> other+0x98), bump counter, unlock.
 extern "C" int sub_1414b9dc0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Struct_1414b9dc0_other* other /* src: GUESS (medium) */) {
-    Struct_1414b9dc0_guard* guard = (Struct_1414b9dc0_guard*)&self->frozenStacksLock;  // src: GUESS (medium)
+    clib::BSSpinLock* guard = &self->frozenStacksLock;  // src: GUESS (medium)
     other->freezeState = 2;
     BSRecursiveLock_Lock(&self->frozenStacksLock, 0);
     volatile long* oldSelfRef = (volatile long*)self->frozenStacks;  // src: GUESS (medium)
@@ -65,9 +57,9 @@ extern "C" int sub_1414b9dc0(BSScript__Internal__VirtualMachine* self /* src: GU
         // Unlock: only the owning thread (owner id at guard+0, recursion count at guard+4) releases.
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (guard->ownerThread == result) {
+        if (guard->owningThread == result) {
             if (guard->lockCount == 1) {
-                guard->ownerThread = 0;
+                guard->owningThread = 0;
                 _mm_mfence();
                 result = _InterlockedCompareExchange((volatile long*)&guard->lockCount, 0, 1);
             } else {

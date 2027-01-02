@@ -5,6 +5,7 @@
 // for the last), and the object goes to the listener's queue (sub_1412dd9e0; for the last one through sub_141395230, which takes it
 // by value). The notification is deleted at the end.
 #include "bnet_support.h"
+#include "polymorphic_object.h"
 
 namespace {
 // The payload the notification is made from (16 bytes, by value); src: SHAPE
@@ -20,30 +21,22 @@ struct Struct_141396e50_handler {
 };
 
 // The notification the factory makes; src: SHAPE
-struct Struct_141396e50_notification;
 struct Struct_141396e50_notification_vtbl {
-    void (*Add)(Struct_141396e50_notification* self, void* listenerObject);  // 00  // src: GUESS (low)
-    void (*AddLast)(Struct_141396e50_notification* self, void* listenerObject);  // 08  // src: GUESS (low)
-};
-struct Struct_141396e50_notification {
-    const Struct_141396e50_notification_vtbl* vtbl;  // 00
+    void (*Add)(PolymorphicObject* self, void* listenerObject);  // 00  // src: GUESS (low)
+    void (*AddLast)(PolymorphicObject* self, void* listenerObject);  // 08  // src: GUESS (low)
 };
 
 // Where a listener's object comes from; src: SHAPE
-struct Struct_141396e50_source;
 struct Struct_141396e50_source_vtbl {
     void* unk00[3];                     // 00
-    bnet::OwnedPointer* (*Get)(Struct_141396e50_source* self, bnet::OwnedPointer* result);  // 18  // src: GUESS (low)
-};
-struct Struct_141396e50_source {
-    const Struct_141396e50_source_vtbl* vtbl;  // 00
+    bnet::OwnedPointer* (*Get)(PolymorphicObject* self, bnet::OwnedPointer* result);  // 18  // src: GUESS (low)
 };
 
 // A listener of the event; src: SHAPE
 struct Struct_141396e50_listener {
     void* unk00;                        // 00
     void* queue;                        // 08  // src: GUESS (medium) (what sub_1412dd9e0 pushes the object to)
-    Struct_141396e50_source* source;    // 10
+    PolymorphicObject* source;    // 10
     void* unk18;                        // 18
 };
 static_assert(offsetof(Struct_141396e50_listener, source) == 0x10 && sizeof(Struct_141396e50_listener) == 0x20, "Struct_141396e50_listener layout");
@@ -89,14 +82,14 @@ extern "C" void sub_141396e50(Struct_141396e50_event* self /* src: GUESS (high) 
     bnet::OwnedPointer notification;  // src: GUESS (high)
     TakeOver(&notification, self->create(&made, &argument, &handler));
     made.Reset();
-    Struct_141396e50_notification* const target = (Struct_141396e50_notification*)notification.object;  // src: GUESS (high)
+    PolymorphicObject* const target = (PolymorphicObject*)notification.object;  // src: GUESS (high)
     if (target) {
         Listener* const first = FirstListener(self);  // src: GUESS (high)
         Listener* const lastOne = first + (self->listeners.size - 1);  // src: GUESS (high)
         for (Listener* listener = first; listener != lastOne; ++listener) {
             bnet::OwnedPointer object;  // src: GUESS (high)
-            listener->source->vtbl->Get(listener->source, &object);
-            target->vtbl->Add(target, object.object);
+            (*(const Struct_141396e50_source_vtbl **)listener->source)->Get(listener->source, &object);
+            (*(const Struct_141396e50_notification_vtbl **)target)->Add(target, object.object);
             bnet::OwnedPointer passed;  // src: GUESS (high)
             TakeOver(&passed, &object);
             bnet_JobQueueSet_Push_dd9e0(&listener->queue, &passed);
@@ -105,8 +98,8 @@ extern "C" void sub_141396e50(Struct_141396e50_event* self /* src: GUESS (high) 
         }
         Listener* const last = FirstListener(self) + (self->listeners.size - 1);  // src: GUESS (high)
         bnet::OwnedPointer object;  // src: GUESS (high)
-        last->source->vtbl->Get(last->source, &object);
-        target->vtbl->AddLast(target, object.object);
+        (*(const Struct_141396e50_source_vtbl **)last->source)->Get(last->source, &object);
+        (*(const Struct_141396e50_notification_vtbl **)target)->AddLast(target, object.object);
         bnet::OwnedPointer passed;  // src: GUESS (high)
         TakeOver(&passed, &object);
         bnet_QueueCallback(last, &passed);

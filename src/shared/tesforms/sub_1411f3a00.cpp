@@ -3,18 +3,11 @@
 // then release the recursive lock if owned by this thread.
 #include "mem_context.h"
 #include "types/PathManagerImpl.h"
+#include "types/_nested.h"
 #include "types/Struct_140ec3aa0.h"
 #include "types/BSPathManager.h"
 #include <intrin.h>
 
-namespace {
-// Struct_1411f3a00_mutex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f3a00_mutex {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f3a00_mutex) == 0x8, "Struct_1411f3a00_mutex layout");
-}
 // Opaque_140659a50_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140659a50_arg;
 
@@ -27,7 +20,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" void sub_1411f3a00(BSPathManager* objRef /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_NM_PATH);
     PathManagerImpl* obj = objRef->impl;  // src: GUESS (medium) (object pointer loaded from the parameter)
-    Struct_1411f3a00_mutex* mutex = (Struct_1411f3a00_mutex*)&(*(uint32_t*)&obj->updateSpinLock);  // src: GUESS (medium) (lock lives at +0x40)
+    clib::BSSpinLock* mutex = (clib::BSSpinLock*)&(*(uint32_t*)&obj->updateSpinLock);  // src: GUESS (medium) (lock lives at +0x40)
     BSRecursiveLock_Lock(mutex, 0);  // BSRecursiveLock::Lock
     PathManagerImpl_RequestPause(obj);  // TESForm::ExitLockedAccess
     unsigned spinCount = 0;  // src: GUESS (medium) (counts Sleep backoff iterations)
@@ -44,10 +37,10 @@ extern "C" void sub_1411f3a00(BSPathManager* objRef /* src: GUESS (medium) */) {
     }
     if (mutex) {
         _mm_lfence();
-        if (mutex->ownerThread == GetCurrentThreadId()) {
+        if (mutex->owningThread == GetCurrentThreadId()) {
             // Recursive lock: free the owner only when the count drops to zero.
             if (mutex->lockCount == 1) {
-                mutex->ownerThread = 0;
+                mutex->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&mutex->lockCount, 0, 1);
             } else {

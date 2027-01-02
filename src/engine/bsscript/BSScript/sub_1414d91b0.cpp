@@ -2,6 +2,7 @@
 // InstructionStream cursor: AppendArg(Value). Stores the value into the arg-block list and, when the
 // cursor collects pending args (+0xC), also records a copy in the cursor's BSTArray<Value> at +0x28.
 #include "types/Struct_1414d8fc0.h"
+#include "types/_nested.h"
 #include "pex7_common.h"
 
 namespace {
@@ -12,16 +13,6 @@ struct Struct_1414d91b0_value_el {
 };
 }
 
-namespace {
-// Struct_1414d91b0_pendingArgs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414d91b0_pendingArgs {
-    char* entries;                        // 00  src: GUESS (low)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414d91b0_pendingArgs) == 0x18, "Struct_1414d91b0_pendingArgs layout");
-}
 extern "C" void* BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* self /* src: GUESS (medium) */, void* value /* src: GUESS (medium) */);  // 1414d8e40
 
 extern "C" char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::vftable
@@ -40,14 +31,14 @@ extern "C" void sub_1414d91b0(Struct_1414d8fc0* cursor /* src: GUESS (medium) */
     BSScript_UnlinkedTypes_InstructionStream_AddArgument((char*)cursor->builder, value);
     ++cursor->argumentCount;
     if (cursor->mayBePropertyCall) {
-        Struct_1414d91b0_pendingArgs* pendingArgs = (Struct_1414d91b0_pendingArgs*)&cursor->pendingArguments;  // src: GUESS (medium) BSTArray<Value> at +0x28
+        clib::BSTArray<void>* pendingArgs = (clib::BSTArray<void>*)&cursor->pendingArguments;  // src: GUESS (medium) BSTArray<Value> at +0x28
         unsigned slot;  // src: GUESS (medium) index returned by array grow/find
         {
             AllocFunctor functor(((char*)pendingArgs));  // src: GUESS (low)
-            slot = BSTArrayBase_AddUninitialized(&pendingArgs->count, &functor, pendingArgs->capacity, 0xC);  // src: GUESS (low)
+            slot = BSTArrayBase_AddUninitialized(&pendingArgs->size, &functor, pendingArgs->capacity, 0xC);  // src: GUESS (low)
         }
         if (slot != 0xFFFFFFFFu) {
-            char* entries = pendingArgs->entries;  // src: GUESS (medium) array data pointer
+            char* entries = (char *)pendingArgs->data;  // src: GUESS (medium) array data pointer
             unsigned* entry = (unsigned*)&((Struct_1414d91b0_value_el*)entries)[slot];  // src: GUESS (medium) 12-byte element
             *entry = *value;
             unsigned long long* payload = (unsigned long long*)&((Struct_1414d91b0_value_el*)entries)[slot].payload[0];  // src: GUESS (low) element payload

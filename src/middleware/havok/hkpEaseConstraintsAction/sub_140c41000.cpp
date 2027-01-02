@@ -1,15 +1,8 @@
 // name: hkpEaseConstraintsAction::storeLimits  // src: GUESS (confidence: medium) (for ragdoll and limited hinge constraints adds the limits to the array; the constructor calls it)
 // sub_140c41000: for each source entry, call its vtable+0x58 query; on result 2 or 7, append 2 or 5 ints copied from fixed offsets of the object, growing the int array first if needed.
 #include "types/hkpConstraintData.h"
+#include "types/hkpConstraintInstance.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c41000_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c41000_off {
-    unsigned char _pad_0[0x18];
-    char* constraintData;  // 18  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140c41000_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -47,7 +40,7 @@ extern "C" void sub_140c41000(ArrData* dstArr /* src: GUESS (medium) */, SrcArr*
     if (srcList->count > 0) {
         size_t off = 0;
         do {
-            Struct_140c41000_v6* constraintRef = (Struct_140c41000_v6*)((Struct_140c41000_off*)(*(char**)((char*)srcList->data + off)))->constraintData;
+            Struct_140c41000_v6* constraintRef = (Struct_140c41000_v6*)((hkpConstraintInstance*)(*(char**)((char*)srcList->data + off)))->data;
             int r = ((hkpConstraintData*)constraintRef)->getType();
             if (r != 2) {
                 if (r == 7) {

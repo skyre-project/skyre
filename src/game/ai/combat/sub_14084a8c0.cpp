@@ -3,20 +3,8 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/CombatMagicCasterArmor.h"
 #include "creator_managers.h"
-
-namespace {
-// Struct_14084a8c0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14084a8c0_table {
-    void* registrationCaster;                        // 00  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationMagicItem;                        // 08  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationShoutItem;                        // 10  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationStaffItem;                        // 18  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationPotionItem;                        // 20  src: GUESS (medium) (holds the method table that registers this class)
-    void* registrationScrollItem;                        // 28  src: GUESS (medium) (holds the method table that registers this class)
-};
-static_assert(sizeof(Struct_14084a8c0_table) == 0x30, "Struct_14084a8c0_table layout");
-}
 
 struct Map;
 
@@ -46,7 +34,7 @@ extern "C" char DAT_14194fd58[];
 extern "C" char DAT_14194fd78[];
 
 
-extern "C" void** sub_14084a8c0(Struct_14084a8c0_table* table /* src: GUESS (medium) */) {
+extern "C" void** sub_14084a8c0(CombatMagicCasterArmor* table /* src: GUESS (medium) */) {
     auto_register::Creator* creators = (auto_register::Creator*)table;
     creator_managers::RegisterCombatObject(creators[0], CombatMagicCasterArmor_GetObjectType_507f0(table), AutoRegisterFactory_int_CombatObject_256_vftable_82,
                                            AutoRegisterCombatObject_CombatMagicCasterArmor_vftable);

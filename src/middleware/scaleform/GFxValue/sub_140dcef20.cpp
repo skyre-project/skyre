@@ -1,6 +1,7 @@
 // name: GASTextSnapshotProto::FindTextA  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.583, 5 matched callees agree; declared static void GASTextSnapshotProto::FindTextA(GASFnCall const &))
 // sub_140dcef20: TextSnapshot method (findText)
 #include "types/GString__DataDesc.h"
+#include "types/GASStringNode.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
@@ -15,15 +16,6 @@ struct Struct_140dcef20_obj {
     unsigned char textSnapshot[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcef20_obj) == 0x70, "Struct_140dcef20_obj layout");
-}
-
-namespace {
-// Struct_140dcef20_sObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dcef20_sObj {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dcef20_sObj) == 0x14, "Struct_140dcef20_sObj layout");
 }
 
 namespace {
@@ -124,7 +116,7 @@ extern "C" void sub_140dcef20(GASFnCall* fnCall /* src: GUESS (medium) */) {
     }
 
     Obj* sObj = (Obj*)patternNode;
-    if (--((Struct_140dcef20_sObj*)sObj)->refCount == 0) {
+    if (--((GASStringNode*)sObj)->RefCount == 0) {
         GASStringNode_ReleaseNode(sObj);
     }
 }

@@ -10,7 +10,6 @@ extern "C" char DAT_1418f6470[];
 extern "C" long long sub_1406dd900(void* self);
 
 // sub_1405c3450  name: BoundItemEffect::~BoundItemEffect  // src: LE_MAP (??1BoundItemEffect@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 9.0)
-// sub_1405c3450: class dtor thunk (vptr set, member dtor at +0x98, tail-call base dtor)
 void BoundItemEffect::Destruct() {
     SKD_FN(1405c3450);
     // Set the primary vtable, then the BSTEventSink vtable at +0x90.

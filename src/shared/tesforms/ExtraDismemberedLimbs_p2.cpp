@@ -32,14 +32,6 @@ struct Struct_1401806a0_entry {
 };
 static_assert(sizeof(Struct_1401806a0_entry) == 0x1A, "Struct_1401806a0_entry layout");
 }
-namespace {
-// Struct_1401806a0_graph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401806a0_graph {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401806a0_graph) == 0x1B, "Struct_1401806a0_graph layout");
-}
 extern "C" char DAT_1417e16e8[];
 extern "C" long long* DAT_143230778;
 extern "C" char* BSTArrayHeapAllocator_ctor(void*);
@@ -86,7 +78,7 @@ char ExtraDismemberedLimbs::CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs
 void ExtraDismemberedLimbs::Dismember(void* graph__p, unsigned long long sinkId /* src: GUESS (medium) */, unsigned long long flagByte /* src: GUESS (medium) */) {
     SKD_FN(1401806a0);
     Struct_1401806a0* owner /* src: GUESS (medium) */ = (Struct_1401806a0*)this;
-    Struct_1401806a0_graph* graph /* src: GUESS (medium) */ = (Struct_1401806a0_graph*)graph__p;
+    TESForm* graph /* src: GUESS (medium) */ = (TESForm*)graph__p;
     AutoMemContext tag(MC_GAME_EXTRADATA);
 
     // Skip if this sink id is already registered (bit set in owner's mask at +0x10).

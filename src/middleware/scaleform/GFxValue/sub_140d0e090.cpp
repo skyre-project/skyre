@@ -9,6 +9,7 @@
 //     with no member fall back to iface->vfn[1](env) string -> atof.
 // True extent 790 bytes (worklist 176 truncated).
 #include "types/GASEnvironment.h"
+#include "types/GRefCountBaseGC_323.h"
 #include <stdlib.h>
 
 namespace {
@@ -29,14 +30,6 @@ struct Struct_140d0e090_unkF0 {
 static_assert(sizeof(Struct_140d0e090_unkF0) == 0x2D0, "Struct_140d0e090_unkF0 layout");
 }
 
-namespace {
-// Struct_140d0e090_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d0e090_obj {
-    unsigned char _pad_0[0x10];
-    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0e090_obj) == 0x18, "Struct_140d0e090_obj layout");
-}
 extern "C" {
 double GASNumberUtil_NaN();  // returns NaN
 void* GASValue_ToObjectInterface(void* v, void* env);  // object interface for the value (rcx/rdx passed through)
@@ -59,7 +52,7 @@ struct Val {
 };
 struct Hold {
     void* obj;
-    Struct_140d0e090_obj* self;
+    GRefCountBaseGC_323* self;
     unsigned char flags;
 };
 struct CallCtx {
@@ -125,7 +118,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
                 hold.flags = 0;
                 hold.obj = member.obj;
                 if (hold.obj != 0) {
-                    unsigned* rc = (unsigned*)((Struct_140d0e090_obj*)hold.obj)->refCount;
+                    unsigned* rc = (unsigned*)&((GRefCountBaseGC_323*)hold.obj)->RefCount;
                     *rc = *rc + 1;
                     *rc = *rc & 0x8fffffffu;
                 }
@@ -160,7 +153,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
             else
                 result = GASNumberUtil_NaN();
             if (!(hold.flags & 2) && hold.obj != 0) {
-                unsigned* rc = (unsigned*)((Struct_140d0e090_obj*)hold.obj)->refCount;
+                unsigned* rc = (unsigned*)&((GRefCountBaseGC_323*)hold.obj)->RefCount;
                 if ((*rc & 0x3ffffffu) != 0) {
                     *rc = *rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal(hold.obj);
@@ -168,7 +161,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
             }
             hold.obj = 0;
             if (!(hold.flags & 1) && hold.self != 0) {
-                unsigned* rc = (unsigned*)(hold.self)->refCount;
+                unsigned* rc = (unsigned*)&(hold.self)->RefCount;
                 if ((*rc & 0x3ffffffu) != 0) {
                     *rc = *rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal(hold.self);

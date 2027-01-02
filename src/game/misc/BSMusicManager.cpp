@@ -7,27 +7,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-namespace {
-// Struct_1411b45f0_sub10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b45f0_sub10 {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1411b45f0_sub10) == 0x18, "Struct_1411b45f0_sub10 layout");
-}
-
-namespace {
-// Struct_1411b48b0_nextState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b48b0_nextState {
-    unsigned char _pad_0[0x8];
-    unsigned int nextFlags;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x3C];
-    int typeStatus;  // 48  src: GUESS (low) (field of BSIMusicType)
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_1411b48b0_nextState) == 0x50, "Struct_1411b48b0_nextState layout");
-}
-
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 #include "types/_nested.h"
@@ -199,14 +178,14 @@ BSMusicManager* BSMusicManager::InitSDM() {
     else
         g_pBSMusicManager = this;
     *(void**)this = BSMusicManager_vftable;
-    Struct_1411b45f0_sub10* sub10 = (Struct_1411b45f0_sub10*)&this->musicQueue;  // src: GUESS (medium) sub-object at +0x10
+    clib::BSTArray<BSIMusicType *>* sub10 = &this->musicQueue;  // src: GUESS (medium) sub-object at +0x10
     void* slot58 = sub10;  // src: GUESS (low) saved sub-object pointer
     BSTArrayHeapAllocator_ctor((char*)sub10);
-    BSTArrayBase_ctor((char*)&sub10->arraySize);
+    BSTArrayBase_ctor((char*)&sub10->size);
     void* args[4];  // src: GUESS (low) small arg block for sub_140ce09f0
     args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     args[1] = sub10;
-    BSTArrayBase_InitialReserve(&sub10->arraySize, (void***)args, 0, 8);
+    BSTArrayBase_InitialReserve(&sub10->size, (void***)args, 0, 8);
     args[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     *(void**)&this->current = g_BSIMusicType;
     this->pauseCount = 0;
@@ -253,23 +232,23 @@ void BSMusicManager::Update() {
     }
     {
         unsigned int queueFlags = queueFront->flags;  // src: GUESS (low)
-        Struct_1411b48b0_nextState* nextState;  // src: GUESS (low)
+        BSIMusicType* nextState;  // src: GUESS (low)
         if ((queueFlags & 0x20) != 0) {
             curState->DoApplyDuckingAttenuation(queueFront->ducksOtherMusicBy);
-            nextState = (Struct_1411b48b0_nextState*)*currentSlot;
+            nextState = (BSIMusicType*)*currentSlot;
         } else {
-            nextState = (Struct_1411b48b0_nextState*)*currentSlot;
+            nextState = (BSIMusicType*)*currentSlot;
             if (stateKind != 4 && stateKind != 3) {
                 curState->DoFinish((queueFlags & 2) != 0);
-                nextState = (Struct_1411b48b0_nextState*)*currentSlot;
+                nextState = (BSIMusicType*)*currentSlot;
             }
             if (nextState->typeStatus != 4)
                 goto LABEL_26;
         }
-        unsigned int nextFlags = nextState->nextFlags;  // src: GUESS (low)
+        unsigned int nextFlags = nextState->flags;  // src: GUESS (low)
         if ((nextFlags & 0x10) != 0) {
             void** slotRefNext = currentSlot;  // src: GUESS (low)
-            nextState->nextFlags = nextFlags & 0xFFFFFFEF;
+            nextState->flags = nextFlags & 0xFFFFFFEF;
             BSTPriorityQueue_Remove((char*)queueSlot, &slotRefNext);
         }
     }

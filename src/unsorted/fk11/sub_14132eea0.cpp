@@ -4,6 +4,7 @@
 // retail control-block releases: call [rax] / call [rax+8].
 // sub_14132eea0: builds a pagedContentSearch from a query filter array and submits it
 #include "types/BSPlatform__BSUserContentSearcherAgent.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -40,17 +41,6 @@ struct Struct_14132eea0_inner {
     void* defStr;  // E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132eea0_inner) == 0xF0, "Struct_14132eea0_inner layout");
-}
-
-namespace {
-// Struct_14132eea0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14132eea0_a2 {
-    Struct_14132eea0_unk00_el* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14132eea0_a2) == 0x18, "Struct_14132eea0_a2 layout");
 }
 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -142,7 +132,7 @@ struct SharedPtr {
 
 }  // namespace
 
-extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent /* src: GUESS (low) */, Struct_14132eea0_a2* request /* src: GUESS (low) */, FuncArg* callback /* src: GUESS (low) */) {
+extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent /* src: GUESS (low) */, clib::BSTArray<void>* request /* src: GUESS (low) */, FuncArg* callback /* src: GUESS (low) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)agent->bethesdaPlatform)) {
         SearchCtx ctx;
@@ -153,11 +143,11 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
             ctx.flagWord = 0x101;
         }
 
-        unsigned int count = request->count;
-        char* cur = count ? (char*)request->entries : nullptr;
+        unsigned int count = request->size;
+        char* cur = count ? (char*)request->data : nullptr;
         while (true) {
-            unsigned int n = request->count;
-            char* end = n ? ((char*)(request->entries)[(unsigned long long)n].unk00) : nullptr;
+            unsigned int n = request->size;
+            char* end = n ? ((char*)(((Struct_14132eea0_unk00_el *)request->data))[(unsigned long long)n].unk00) : nullptr;
             if (cur == end)
                 break;
 

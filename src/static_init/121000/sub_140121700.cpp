@@ -2,26 +2,22 @@
 // Destroys a 16-byte Scaleform object and, if asked to, frees its memory.
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+struct GRefCountImpl;
 
-struct HeapObject {
-    void* vtbl;   // 00
-    void* unk08;  // 08
-};
-static_assert(sizeof(HeapObject) == 0x10, "HeapObject layout");
+extern "C" void GRefCountImplCore_dtor_f3100(GRefCountImpl* self);  // 140cf3100: ~GRefCountImpl
+extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80: sized operator delete
+extern "C" GMemoryHeap* DAT_143275ae0;                               // GMemory's global heap
 
-extern "C" void GRefCountImplCore_dtor_f3100(HeapObject* self);  // 140cf3100: its destructor
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80: operator delete(void*, size_t)
-extern "C" GMemoryHeap* DAT_143275ae0;                          // the global Scaleform heap
-
-extern "C" HeapObject* sub_140121700(HeapObject* self, unsigned char flags) {
-    enum { kFreeMemory = 1, kGlobalDelete = 4 };
-
+extern "C" GRefCountImpl* sub_140121700(GRefCountImpl* self, unsigned flags) noexcept {
+    const char kFreeMemory = 1, kSizeKnown = 4;  // src: GUESS (high)
     GRefCountImplCore_dtor_f3100(self);
     if (flags & kFreeMemory) {
-        if (flags & kGlobalDelete)
-            crt_global_delete(self, sizeof(HeapObject));
-        else
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+        if (!(flags & kSizeKnown)) {
+            GMemoryHeap* heap = GMemory_pGlobalHeap;
+            heap->vtbl->Free(heap, self);
+            return self;
+        }
+        crt_global_delete(self, 0x10);
     }
     return self;
 }

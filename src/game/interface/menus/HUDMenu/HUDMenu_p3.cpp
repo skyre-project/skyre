@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with HUDMenu.cpp.
 #include "polymorphic_object.h"
 #include "types/HUDMenu.h"
+#include "tls_block.h"
 #include <windows.h>
 #include "types/ControlMap.h"
 #include "types/GMemoryHeap.h"
@@ -53,15 +54,6 @@ extern "C" char str_141817260[];
 extern "C" const char* DAT_1420abea0;
 extern "C" const char* DAT_1420abe88;
 extern "C" PlayerCharacter* DAT_143230778;
-namespace {
-// Struct_1409361f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409361f0_threadData {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_1409361f0_threadData) == 0x770, "Struct_1409361f0_threadData layout");
-}
 extern "C" char* DAT_14219e5c0;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_143257c68;
@@ -178,7 +170,7 @@ long long HUDMenu::ReinitializeHUD() {
         // Set the flag bit 0x2 in the game state block.
         *(unsigned char*)&gameState->playerFlags.goToJailQueued |= 2;
         // Per-thread block from the TLS slot; its +0x768 field holds the active tag.
-        Struct_1409361f0_threadData* threadData = (Struct_1409361f0_threadData*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+        ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         // Save the previous tag so it can be restored after both messages are posted.
         int savedTag = threadData->memContext;  // src: GUESS (medium)
         threadData->memContext = 0x46;

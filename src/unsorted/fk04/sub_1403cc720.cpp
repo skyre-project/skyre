@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403cc720: checks if an equip slot for a weapon (form type 0x29) is free
 #include "types/_A0xf44e5ea0__InitWornVisitor.h"
+#include "types/TESForm.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -12,15 +13,6 @@ struct Struct_1403cc720_v3 {
     unsigned char slots[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cc720_v3) == 0x18, "Struct_1403cc720_v3 layout");
-}
-
-namespace {
-// Struct_1403cc720_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403cc720_a3 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403cc720_a3) == 0x20, "Struct_1403cc720_a3 layout");
 }
 
 namespace {
@@ -41,9 +33,9 @@ struct SlotEntry {
 };
 }
 
-extern "C" bool sub_1403cc720(_A0xf44e5ea0__InitWornVisitor* visitor /* src: GUESS (medium) */, void* container /* src: GUESS (medium) */, Struct_1403cc720_a3* entryObject /* src: GUESS (medium) */) {
+extern "C" bool sub_1403cc720(_A0xf44e5ea0__InitWornVisitor* visitor /* src: GUESS (medium) */, void* container /* src: GUESS (medium) */, TESForm* entryObject /* src: GUESS (medium) */) {
     (void)container;
-    if (*((unsigned char*)entryObject->formType) != 0x29)
+    if (*((unsigned char*)&entryObject->formType) != 0x29)
         return true;
 
     Struct_1403cc720_v3* unk18 = (Struct_1403cc720_v3*)((Struct_1403cc720_a1*)visitor)->biped;

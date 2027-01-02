@@ -7,6 +7,8 @@
 // vertex count in the partition object (+0x20) and for every partition builds its index buffer (triangles @e+0x28,
 // count @e+0x3a), attaches it (sub_140f07550) and stores the vertex descriptor at e+0. Returns the descriptor.
 #include "types/MemoryManager.h"
+#include "types/NiAdditionalGeometryData.h"
+#include "types/NiSkinPartition.h"
 #include "types/Struct_14100bac0.h"
 #include "types/NiGeometryData.h"
 #include "types/BSLODTriShape.h"
@@ -43,21 +45,6 @@ static_assert(sizeof(Struct_14101ab30_e) == 0x50, "Struct_14101ab30_e layout");
 // Opaque_14101ab30_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14101ab30_buf;
 
-// Opaque_14101ab30_s: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14101ab30_s;
-
-namespace {
-// Struct_14101ab30_skin: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14101ab30_skin {
-    unsigned char _pad_0[0x10];
-    unsigned int numParts;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    void* parts;                        // 18  src: GUESS (low)
-    unsigned int count;                 // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_14101ab30_skin) == 0x28, "Struct_14101ab30_skin layout");
-}
 extern "C" {
 unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned a1, long long a2, long long a3, long long a4, long long a5, long long a6,
                                                             long long a7, long long a8, long long a9, int* a10, long long a11, long long a12,
@@ -98,9 +85,9 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
         bitang = norm + (unsigned long long)(unsigned int)(n * 2) * 0xc;
     }
     long long clr = (long long)src->color;  // src: GUESS (medium)
-    Struct_14101ab30_skin* skin = (Struct_14101ab30_skin*)self_->spSkinInstance->skinPartition;  // src: GUESS (medium)
-    char* parts = (char*)skin->parts;  // src: GUESS (medium)
-    unsigned int numParts = skin->numParts;  // src: GUESS (medium)
+    NiSkinPartition* skin = self_->spSkinInstance->skinPartition;  // src: GUESS (medium)
+    char* parts = (char*)skin->partitions.unk00;  // src: GUESS (medium)
+    unsigned int numParts = skin->numPartitions;  // src: GUESS (medium)
     ScrapHeap* heap = (ScrapHeap*)MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium)
     unsigned int count = self_->spModelData->vertices;  // src: GUESS (high)
     unsigned long long wsize = (unsigned long long)count << 4;  // src: GUESS (medium)
@@ -135,7 +122,7 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
     long long extra = 0;  // src: GUESS (medium)
     NiGeometryData* src2 = self_->spModelData;  // src: GUESS (medium)
     if (src2) {
-        Opaque_14101ab30_s* s = (Opaque_14101ab30_s*)*(char**)&src2->additionalGeomData;  // src: GUESS (medium)
+        NiAdditionalGeometryData* s = src2->additionalGeomData;  // src: GUESS (medium)
         if (s) {
             char* r = sub_140f1c2c0((char*)s, extraOut);  // src: GUESS (medium)
             if (r)
@@ -153,7 +140,7 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
     heap->Deallocate((unsigned long long)buf);
     heap->Deallocate((unsigned long long)bones);
     heap->Deallocate((unsigned long long)weights);
-    skin->count = count;
+    skin->vertexCount = count;
     if (numParts) {
         Struct_14101ab30_e* e = (Struct_14101ab30_e*)parts;  // src: GUESS (medium)
         for (unsigned long long k = numParts; k; --k, ++e) {  // src: GUESS (medium)

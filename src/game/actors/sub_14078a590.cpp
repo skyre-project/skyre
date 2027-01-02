@@ -1,6 +1,7 @@
 // name: ProcessLists::ChangeProcessLevel  // src: LE_MAP (?ChangeProcessLevel@ProcessLists@@QAEXPAV?$BSSimpleList@V?$NiPointer@VTESObjectREFR@@@@@@_N1@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 6.6)
 // Walks a (ptr,flag) entry array on a1, applying refcounted flush/release logic per live entry; returns accumulated status.
 #include "types/Actor.h"
+#include "types/TESForm.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/TESObjectREFR.h"
@@ -22,13 +23,6 @@ struct Struct_14078a590_entry_b {
 };
 }
 
-namespace {
-// Struct_14078a590_entry_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14078a590_entry_c {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-}
 struct Actor;
 struct ProcessLists;
 
@@ -52,13 +46,6 @@ static_assert(sizeof(Struct_14078a590_opts) == 0x8, "Struct_14078a590_opts layou
 namespace {
 // Struct_14078a590_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ProcessLists at the same offsets
-struct Struct_14078a590_container {
-    unsigned char _pad_0[0x4];
-    unsigned int statdetect;  // 04
-    unsigned char _pad_8[0x18];
-    void* movementSyncSema;  // 20
-};
-static_assert(sizeof(Struct_14078a590_container) == 0x28, "Struct_14078a590_container layout");
 }
 
 namespace {
@@ -78,7 +65,7 @@ extern "C" int Actor_GetCurrentProcessType(Actor* obj);  // 140675520
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" long long DAT_143230778;
 
-extern "C" unsigned int sub_14078a590(Struct_14078a590_container* container /* src: GUESS (medium) */, Struct_14078a590_opts* opts /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_14078a590(ProcessLists* container /* src: GUESS (medium) */, Struct_14078a590_opts* opts /* src: GUESS (medium) */) {
     long long* entry = nullptr;  // src: GUESS (medium)
     unsigned long long end = 0;  // src: GUESS (medium)
     long long* last = nullptr;  // src: GUESS (medium)
@@ -104,7 +91,7 @@ extern "C" unsigned int sub_14078a590(Struct_14078a590_container* container /* s
             result = 1;
             if (entry[0]) {
                 Actor* ref = nullptr;  // src: GUESS (medium)
-                if (((Struct_14078a590_entry_c*)entry[0])->formType == 0x3E) ref = (Actor*)entry[0];
+                if (((TESForm*)entry[0])->formType == 0x3E) ref = (Actor*)entry[0];
                 if (ref) {
                     _InterlockedIncrement((volatile long*)&ref->_refCount);
                     if (flags->updateLastSeen) ref->Actor::TryUpdateActorLastSeenTime();

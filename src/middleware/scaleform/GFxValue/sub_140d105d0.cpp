@@ -4,6 +4,8 @@
 // refcounted object at +0x18, value at +0x20, flag byte at +0x21). a1 = &table ptr, a2 = passed through to the grow check,
 // a3 = new entry {obj*, value@+8, flag@+9}, a4 = hash.
 #include "types/Struct_140d105d0.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 #include "types/Struct_140d11a80.h"
 
 namespace {
@@ -23,24 +25,6 @@ struct Struct_140d105d0_v9_2 {
     unsigned char memberValue[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d105d0_v9_2) == 0x28, "Struct_140d105d0_v9_2 layout");
-}
-
-namespace {
-// Struct_140d105d0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d105d0_unk18 {
-    unsigned char _pad_0[0x14];
-    unsigned int hashValue;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d105d0_unk18) == 0x18, "Struct_140d105d0_unk18 layout");
-}
-
-namespace {
-// Struct_140d105d0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d105d0_v8 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d105d0_v8) == 0x10, "Struct_140d105d0_v8 layout");
 }
 
 namespace {
@@ -80,7 +64,7 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
     GHashSetBase_GHashNode_GASString_GASMember_CheckExpand((long long**)self, pmemAddr);
     unsigned long long slotIndex = *(unsigned long long*)((long long*)*self + 1) & hashValue;
     ++*(long long*)*self;
-    Struct_140d105d0_v8* tableData = (Struct_140d105d0_v8*)*self;
+    GHashSetBase__TableType* tableData = (GHashSetBase__TableType*)*self;
     Struct_140d105d0_v9* unk00 = (Struct_140d105d0_v9*)((Struct_140d105d0_v8_el*)tableData)[slotIndex].entry;
     long long unk10 = unk00->freeIndex;
     if (unk10 == -2) {
@@ -92,13 +76,13 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
         result = key->memberFlags;
         unk00->memberFlags = result;
     } else {
-        unsigned long long unk08 = tableData->sizeMask;
+        unsigned long long unk08 = tableData->SizeMask;
         unsigned long long freeIndex = slotIndex;
         do {
             freeIndex = unk08 & (freeIndex + 1);
         } while (((Struct_140d105d0_v8_el*)tableData)[freeIndex].nextInChain != -2);
         Struct_140d105d0_v15* freeEntry = (Struct_140d105d0_v15*)((Struct_140d105d0_v8_el*)tableData)[freeIndex].entry;
-        unsigned long long naturalIndex = (unsigned long long)((Struct_140d105d0_unk18*)unk00->name)->hashValue & unk08;
+        unsigned long long naturalIndex = (unsigned long long)((GASStringNode*)unk00->name)->HashFlags & unk08;
         if (naturalIndex == slotIndex) {
             freeEntry->nextInChain = unk10;
             Struct_140d105d0* unk18 = (Struct_140d105d0*)unk00->name;

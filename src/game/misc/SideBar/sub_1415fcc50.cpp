@@ -1,6 +1,7 @@
 // name: SideBar::CreateChildElements  // src: GUESS (confidence: medium) (SideBar folder; builds Obj90A, UIImage3 and ArrowScroller children and binds callbacks on self)
 // sub_1415fcc50: SideBar UI panel setup (child elements, images, arrow scrollers, and callbacks)
 #include "types/UI_element.h"
+#include "types/ArrowScroller.h"
 #include "types/MenuPageHost.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -9,17 +10,6 @@
 #include <new>
 #include "types/SideBar.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1415fcc50_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415fcc50_r {
-    unsigned char _pad_0[0xC];
-    float left;  // 0C  src: GUESS (low) (field of ArrowScroller)
-    unsigned char _pad_10[0x4];
-    float right;  // 14  src: GUESS (low) (field of ArrowScroller)
-};
-static_assert(sizeof(Struct_1415fcc50_r) == 0x18, "Struct_1415fcc50_r layout");
-}
 
 typedef uint32_t u32;
 
@@ -71,7 +61,7 @@ struct UIImage3 : MMBase {
     }
 };
 
-struct ArrowScroller : MMBase {
+struct SideBarArrowScroller : MMBase {
     void* vptr;
     unsigned char flag8;
     char pad[0x67];
@@ -81,7 +71,7 @@ struct ArrowScroller : MMBase {
     uint32_t f88;
     unsigned char f8c;
     char pad2[3];
-    __forceinline ArrowScroller(void* parent) {
+    __forceinline SideBarArrowScroller(void* parent) {
         float rect[4];
         rect[0] = kVec4_0_0_1_1[0];
         rect[1] = kVec4_0_0_1_1[1];
@@ -120,7 +110,7 @@ extern "C" void sub_1415fcc50(SideBar* self /* src: GUESS (high) */, MenuPageHos
     self->pageHost = parent;
 
     Obj90A* headerPanel = new Obj90A(self);
-    self->bottomBar = headerPanel;
+    self->bottomBar = (UI_bottomBar*)headerPanel;
     UI_bottomBar_Initialize(headerPanel, parent);
 
     self->vf11();
@@ -223,24 +213,24 @@ done3:
         (*(void (**)(UIImage3*, float*))(*(uintptr_t*)img3 + 0x40))(img3, rect);
     }
 
-    ArrowScroller* upScroller = new ArrowScroller(self);
-    self->upArrow = upScroller;
+    SideBarArrowScroller* upScroller = new SideBarArrowScroller(self);
+    self->upArrow = (ArrowScroller*)upScroller;
     UIFrame_InitLayout((UI_element*)upScroller, 0);
-    ArrowScroller* upScrollerObj = (ArrowScroller*)self->upArrow;
+    SideBarArrowScroller* upScrollerObj = (SideBarArrowScroller*)self->upArrow;
     if (upScrollerObj->vptr == (void*)vtbl_141b59b80) {
         upScrollerObj->flag8 = 1;
     } else {
-        (*(void (**)(ArrowScroller*, bool))(*(uintptr_t*)upScrollerObj + 0x28))(upScrollerObj, true);
+        (*(void (**)(SideBarArrowScroller*, bool))(*(uintptr_t*)upScrollerObj + 0x28))(upScrollerObj, true);
     }
 
-    ArrowScroller* downScroller = new ArrowScroller(self);
+    SideBarArrowScroller* downScroller = new SideBarArrowScroller(self);
     self->downArrow = (UI_element*)downScroller;
     UIFrame_InitLayout((UI_element*)downScroller, 1);
-    ArrowScroller* downScrollerObj = (ArrowScroller*)self->downArrow;
+    SideBarArrowScroller* downScrollerObj = (SideBarArrowScroller*)self->downArrow;
     if (downScrollerObj->vptr == (void*)vtbl_141b59b80) {
         downScrollerObj->flag8 = 1;
     } else {
-        (*(void (**)(ArrowScroller*, bool))(*(uintptr_t*)downScrollerObj + 0x28))(downScrollerObj, true);
+        (*(void (**)(SideBarArrowScroller*, bool))(*(uintptr_t*)downScrollerObj + 0x28))(downScrollerObj, true);
     }
 
     FuncBuf fn;
@@ -256,7 +246,7 @@ done3:
     fn.self = &fn;
     sub_1415ebed0((char*)self->downArrow, (char*)&fn);
 
-    Struct_1415fcc50_r* r = (Struct_1415fcc50_r*)self->upArrow;
+    ArrowScroller* r = self->upArrow;
     r->left += 10.0f;
     r->right += 10.0f;
     self->dividerRow = 9;

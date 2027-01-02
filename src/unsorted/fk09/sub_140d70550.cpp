@@ -3,14 +3,6 @@
 #include "types/GStrFormatter.h"
 #include <stdint.h>
 
-namespace {
-// Struct_140d70550_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d70550_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d70550_self) == 0x8, "Struct_140d70550_self layout");
-}
-
 // Opaque_140d70550_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d70550_a2;
 
@@ -27,7 +19,7 @@ extern "C" char vtbl_141a2cfe0[];
 
 extern "C" GStrFormatter* sub_140d70550(GStrFormatter* self, Opaque_140d70550_a2* parent /* src: GUESS (medium) */, const Struct_140d70550_a3* text /* src: GUESS (low) */) {
     self->pParentFmt = parent;
-    (((Struct_140d70550_self*)self)->vtbl) = vtbl_141a2cfe0;
+    (self->vtbl) = (const GStrFormatter_vtbl *)vtbl_141a2cfe0;
     self->IsConverted = 0;
     *(unsigned long long*)&self->Value_pStr = text->text;
     self->Value_Size = text->length;

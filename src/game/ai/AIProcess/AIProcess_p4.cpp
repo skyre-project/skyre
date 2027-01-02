@@ -1,6 +1,7 @@
 // AIProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AIProcess.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
+#include <math.h>
 #include "types/TESBoundObject.h"
 #include "types/MiddleHighProcessData.h"
 #include "types/AIProcess.h"
@@ -64,38 +65,11 @@ struct Struct_1406f26e0_DAT_1420a44d0 {
 static_assert(sizeof(Struct_1406f26e0_DAT_1420a44d0) == 0xC, "Struct_1406f26e0_DAT_1420a44d0 layout");
 }
 
-namespace {
-// Struct_140718750_pendingRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140718750_pendingRef {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140718750_pendingRef) == 0x208, "Struct_140718750_pendingRef layout");
-}
-
-namespace {
-// Struct_140732a80_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140732a80_curRef {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140732a80_curRef) == 0x48, "Struct_140732a80_curRef layout");
-}
 // Opaque_1406f45c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f45c0_ctx;
 // Opaque_1406a57e0_e: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a57e0_e;
 
-namespace {
-// Struct_1406f12d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f12d0_obj {
-    unsigned char _pad_0[0x54];
-    unsigned int positionX;                 // 54  src: GUESS (low)
-    unsigned int positionY;                 // 58  src: GUESS (low)
-    unsigned int positionZ;                 // 5C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406f12d0_obj) == 0x60, "Struct_1406f12d0_obj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 namespace {
 struct ObjRef {
@@ -223,15 +197,6 @@ struct RefRel_140732a80 {
     }
 };
 }
-namespace {
-// Struct_1406ebf20_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406ebf20_refObj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406ebf20_refObj) == 0x18, "Struct_1406ebf20_refObj layout");
-}
 extern "C" TESPackage* AIProcess_GetRunOncePackage(void*);  // 140721f50
 extern "C" int* PackageTarget_GetTargReference(void*, void*);  // 1404a6610
 extern "C" void AIProcess_SetTarget_MiddleHigh(void*, Actor*, int*);  // 140720440
@@ -248,15 +213,15 @@ void AIProcess::UpdateMiddleHighTargetLocation() {
     if (self->high) {
         ObjRef objRef;  // src: GUESS (medium) (scoped refcount guard)
         objRef.p = 0;
-        Struct_1406f12d0_obj* obj = 0;  // src: GUESS (low) (object fetched by handle)
+        TESObjectREFR* obj = 0;  // src: GUESS (low) (object fetched by handle)
         BSPointerHandleManagerInterface_GetSmartPointer(&self->target, (char**)&obj);
         objRef.p = (char*)obj;
         if (obj) {
             // middleHigh data receives the target's position dwords (+0x54..+0x5C)
             MiddleHighProcessData* middleHighData = self->middleHigh;  // src: GUESS (medium)
-            *(unsigned int*)&middleHighData->lastSeenPosition.x = obj->positionX;
-            *(unsigned int*)&middleHighData->lastSeenPosition.y = obj->positionY;
-            *(unsigned int*)&middleHighData->lastSeenPosition.z = obj->positionZ;
+            *(unsigned int*)&middleHighData->lastSeenPosition.x = (*(unsigned int*)&obj->data.location.x);
+            *(unsigned int*)&middleHighData->lastSeenPosition.y = (*(unsigned int*)&obj->data.location.y);
+            *(unsigned int*)&middleHighData->lastSeenPosition.z = (*(unsigned int*)&obj->data.location.z);
         }
     }
 }
@@ -396,9 +361,9 @@ void AIProcess::ProcessPendingPackage(Actor* actor /* src: GUESS (medium) */) {
     RefRel releaseGuard;  // src: GUESS (medium)
     releaseGuard.p = pending;
     if (pending) {
-        Struct_140718750_pendingRef* pendingRef = 0;  // src: GUESS (low)
+        Actor* pendingRef = 0;  // src: GUESS (low)
         if (*(pending + 0x1A) == 0x3E)
-            pendingRef = (Struct_140718750_pendingRef*)pending;
+            pendingRef = (Actor*)pending;
         if (pendingRef) {
             if (pkgState && (char)pkgState->packData.packType == 0x17) {
                 if ((pendingRef->boolFlags >> 12) & 1) {
@@ -583,7 +548,7 @@ __forceinline void FollowActor(AIProcess* process, Actor* actor, TESPackage* pac
     const float z = last.z - now.z;
     const float y = last.y - now.y;
     const float x = last.x - now.x;
-    const float moved = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));
+    const float moved = sqrtf(x * x + y * y + z * z);
     if (!(moved > fAIMoveDistanceToRecalcFollowPath) && !(distanceSquared > radius * radius && Actor_IsPathingComplete(actor)))
         return;
     TESObjectCELL* cell = leader->parentCell;
@@ -729,12 +694,12 @@ char AIProcess::ProcessUseFurniture_MiddleHigh(Actor* target /* src: GUESS (low)
     char result;
     char* cachedRef = 0;  // src: GUESS (medium) out-param of sub_14017ebe0
     unsigned stateBits;  // src: GUESS (low) bits 14..17 of (char*)&target->actorState1.lifeState
-    Struct_140732a80_curRef* curRef;  // src: GUESS (medium) copy of cachedRef
+    TESObjectREFR* curRef;  // src: GUESS (medium) copy of cachedRef
     if (!refr || !TESObjectREFR_IsFurniture_ffa40((char*)refr))
         return 0;
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)((char*)this->middleHigh + 0x208), &cachedRef);
     stateBits = (target->actorState1.lifeState >> 0xe) & 0xf;
-    curRef = (Struct_140732a80_curRef*)cachedRef;
+    curRef = (TESObjectREFR*)cachedRef;
     if ((char*)curRef != (char*)refr) {
         if (stateBits) {
             // state 3 or 7 means the actor is still furniture-bound; ask it to get up
@@ -756,10 +721,10 @@ char AIProcess::ProcessUseFurniture_MiddleHigh(Actor* target /* src: GUESS (low)
         }
     }
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)((char*)this->middleHigh + 0x208), &cachedRef);
-    curRef = (Struct_140732a80_curRef*)cachedRef;
+    curRef = (TESObjectREFR*)cachedRef;
     if (curRef) {
         unsigned wantedState = 7;  // src: GUESS (low) 3 or 7 depending on sub_14026e680
-        if (TESFurniture_CanSitOn(curRef->baseObject))
+        if (TESFurniture_CanSitOn((char *)curRef->data.objectReference))
             wantedState = 3;
         if (stateBits == wantedState)
             goto L18;
@@ -811,7 +776,7 @@ void AIProcess::ResetTarget(Actor* arg /* src: GUESS (low) */) {
             Ref20 h;  // src: GUESS (low) out-holder, .p receives the resolved object
             h.p = 0;
             ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)(lookupId, &h.p);
-            Struct_1406ebf20_refObj* refObj = (Struct_1406ebf20_refObj*)h.p;  // src: GUESS (medium) resolved referenced object
+            TESObjectREFR* refObj = (TESObjectREFR*)h.p;  // src: GUESS (medium) resolved referenced object
             if (refObj && !((refObj->formFlags >> 5) & 1) && lookupId[0] != (int)this->target) {
                 if (this->middleHigh) {
                     int ownerId = lookupId[0];  // src: GUESS (low) copy passed by pointer to notify

@@ -51,7 +51,8 @@ struct BGSTerrainManager {
     clib::BSTArray<BGSTerrainNode*> immediateUpdates; // 80  BSTArray<BGSTerrainNode*>
     clib::BSSpinLock immediateUpdateLock;     // 98  BSSpinLock
     uint64_t lockedLOD;                       // A0  std::uint64_t  // src: FO4_PDB (confidence: medium) BGSTerrainManager::bLockedLOD (old: unkA0)
-    uint64_t unkA8;                           // A8  std::uint64_t
+    unsigned char unkA8[0x4];                 // A8
+    uint32_t totalChildNodes;                 // AC  src: FO4_PDB (confidence: high) BGSTerrainManager::uiTotalChildNodes
     uint64_t childNodeBufferStart;            // B0  std::uint64_t  // src: FO4_PDB +0xB0 (old: unkB0)
     uint64_t childNodeBufferCurr;             // B8  std::uint64_t  // src: FO4_PDB +0xB8 (old: unkB8)
     uint64_t childNodeBufferEnd;              // C0  std::uint64_t  // src: FO4_PDB +0xC0 (old: unkC0)

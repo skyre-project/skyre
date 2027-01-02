@@ -1,6 +1,7 @@
 // name: hkpSimpleConstraintContactMgr::hkpSimpleConstraintContactMgr  // src: HAVOK_SDK (between matched neighbours of the same object 0.671, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpSimpleConstraintContactMgr::hkpSimpleConstraintContactMgr(hkpWorld *,hkpRigidBody *,hkpRigidBody *))
 // sub_140b7d190: hkpSimpleConstraintContactMgr-style init; stores fmax of two shorts<<16 into [a1->0x68]+0x18.
 #include "types/hkpCollisionDispatcher.h"
+#include "types/hkpSimpleContactConstraintAtom.h"
 #include "types/hkpSimpleConstraintContactMgr.h"
 #include "types/hkpWorld.h"
 #include "types/hkpRigidBody.h"
@@ -32,15 +33,6 @@ struct Struct_140b7d190_base_el {
     unsigned short constraintPriority;               // 00  src: GUESS (medium)
     unsigned char _pad_2[0x3E];         // 02
 };
-}
-
-namespace {
-// Struct_140b7d190_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7d190_t {
-    unsigned char _pad_0[0x18];
-    short rollingFrictionMultiplier;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7d190_t) == 0x1A, "Struct_140b7d190_t layout");
 }
 
 extern "C" char DAT_1419f6168[];
@@ -76,7 +68,7 @@ extern "C" hkpSimpleConstraintContactMgr* sub_140b7d190(hkpSimpleConstraintConta
     u0.i = (int)(*(clib::hkpMaterial*)&bodyB->material).rollingFrictionMultiplier._value << 16;
     u1.i = (int)(*(clib::hkpMaterial*)&bodyA->material).rollingFrictionMultiplier._value << 16;
     u2.f = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(u0.f), _mm_set_ss(u1.f)));
-    Struct_140b7d190_t* t = (Struct_140b7d190_t*)*(char**)&self->contactConstraintData.atom;
-    t->rollingFrictionMultiplier = u2.i >> 16;
+    hkpSimpleContactConstraintAtom* t = self->contactConstraintData.atom;
+    t->info.rollingFrictionMultiplier.value = u2.i >> 16;
     return self;
 }

@@ -14,16 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141246ba0_oldSharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141246ba0_oldSharedObj {
-    char* _refCount;                        // 00  src: GUESS (low) (field of IMovementParameters)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141246ba0_oldSharedObj) == 0x10, "Struct_141246ba0_oldSharedObj layout");
-}
-
-namespace {
 // Struct_141246ba0_outState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141246ba0_outState {
     unsigned char _pad_0[0x4];
@@ -79,12 +69,12 @@ long long PathFollowerStateKeepLastDirection::Update(Struct_141246ba0* owner /* 
         if (sharedObj)
             _InterlockedIncrement((volatile long*)&sharedObj->_refCount);
         ((Struct_141246ba0_outState*)outState)->unk28 = 0x3F800000;
-        Struct_141246ba0_oldSharedObj* oldSharedObj = (Struct_141246ba0_oldSharedObj*)((Struct_141246ba0_outState*)outState)->movementParameters;  // src: GUESS (low)
+        IMovementParameters* oldSharedObj = (IMovementParameters*)((Struct_141246ba0_outState*)outState)->movementParameters;  // src: GUESS (low)
         if ((char*)sharedObj != (char*)oldSharedObj) {
             if (sharedObj)
                 _InterlockedIncrement((volatile long*)&sharedObj->_refCount);
             ((Struct_141246ba0_outState*)outState)->movementParameters = (char*)sharedObj;
-            if (oldSharedObj && _InterlockedExchangeAdd((volatile long*)&oldSharedObj->refCount, -1) == 1)
+            if (oldSharedObj && _InterlockedExchangeAdd((volatile long*)&oldSharedObj->_refCount, -1) == 1)
                 ((PolymorphicObject*)oldSharedObj)->DeletingDtor(1);
         }
         if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)

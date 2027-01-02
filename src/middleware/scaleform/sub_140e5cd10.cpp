@@ -1,6 +1,7 @@
 // name: GFxAmpMovieFunctionTreeStats::Read  // src: GUESS (confidence: medium) (reads the function trees and the table of function names)
 // sub_140e5cd10: deserializes array and hash table of GRefCountImpl-derived objects from a stream
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -18,15 +19,6 @@ struct Struct_140e5cd10_table_el {
     unsigned char keyValuePair[0x10];          // 00  src: GUESS (low)
     unsigned char chainNode[0x10];          // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140e5cd10_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5cd10_table {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5cd10_table) == 0x10, "Struct_140e5cd10_table layout");
 }
 
 namespace {
@@ -194,7 +186,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
             (*(ReadFn*)((char*)*stream + 0x50))(stream, &f2c, 4);
             item->unk2C = f2c;
 
-            Struct_140e5cd10_table* table = (Struct_140e5cd10_table*)stats->table;
+            GHashSetBase__TableType* table = (GHashSetBase__TableType*)stats->table;
             unsigned long long val = (unsigned long long)item;
             unsigned long long* pair[2];
             pair[0] = &key;
@@ -210,7 +202,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
                 goto insert_new;
             }
             {
-                uint64_t mask = table->sizeMask & hash;
+                uint64_t mask = table->SizeMask & hash;
                 int64_t idx2 = mask;
                 Struct_140e5cd10_entry* entry = (Struct_140e5cd10_entry*)&((Struct_140e5cd10_table_el*)table)[mask].chainNode[0];
                 if ((int64_t)entry->nextInChain == -2 || (int64_t)entry->hashValue != idx2) {

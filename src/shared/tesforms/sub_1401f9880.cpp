@@ -1,6 +1,9 @@
 // name: TESForm::GetOrCreateCacheEntry  // src: GUESS (confidence: low) (hashes key into cache buckets, creates entry on miss, then dispatches to sub_1401f9440 or sub_1401f8)
 // sub_1401f9880: cache lookup/insert keyed by hash of (a3,a4); dispatches to sub_1401f8d60 or sub_1401f9440.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
+#include "types/BSTScatterTableEntry_32_64.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include "types/TESWorldSpace.h"
 #include <windows.h>
@@ -14,41 +17,8 @@ struct Struct_1401f9880_newEntry_2 {
 static_assert(sizeof(Struct_1401f9880_newEntry_2) == 0x10, "Struct_1401f9880_newEntry_2 layout");
 }
 
-namespace {
-// Struct_1401f9880_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401f9880_newEntry {
-    unsigned char _pad_0[0x14];
-    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
-    char* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f9880_newEntry) == 0x30, "Struct_1401f9880_newEntry layout");
-}
-
 // Opaque_1401f9880_newEntryCopy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f9880_newEntryCopy;
-
-namespace {
-// Struct_1401f9880_innerForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401f9880_innerForm {
-    unsigned char _pad_0[0x18];
-    unsigned char flags;  // 18  src: GUESS (low)
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_1401f9880_innerForm) == 0x20, "Struct_1401f9880_innerForm layout");
-}
-
-namespace {
-// Struct_1401f9880_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f9880_bucket {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* storedValue;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f9880_bucket) == 0x18, "Struct_1401f9880_bucket layout");
-}
 
 namespace {
 // Struct_1401f9880_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -95,14 +65,14 @@ extern "C" char DAT_1420791f8[];
 
 extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (medium) */, TESWorldSpace* ctx /* src: GUESS (low) */, unsigned int keyLo /* src: GUESS (medium) */, unsigned int keyHi /* src: GUESS (medium) */, char* form /* src: GUESS (medium) */, int paramA /* src: GUESS (low) */, int paramB /* src: GUESS (low) */) {
     TESForm* formArg = (TESForm*)form;  // src: GUESS (medium) original a5, kept for later calls
-    Struct_1401f9880_innerForm* innerForm;  // src: GUESS (low) result of vtable slot 0x160
-    Struct_1401f9880_innerForm* innerFormChk;  // src: GUESS (low) copy of innerForm for null/flag test
+    TESObjectREFR* innerForm;  // src: GUESS (low) result of vtable slot 0x160
+    TESObjectREFR* innerFormChk;  // src: GUESS (low) copy of innerForm for null/flag test
     Struct_1401f9880_entry* entry;  // src: GUESS (medium) cached object at cache+0x30
     unsigned int hashKey;  // src: GUESS (medium) hash of keyLo/keyHi
     char* result;  // src: GUESS (medium) cache entry returned to caller
 
     // Fast path: form resolves to a valid inner form that is not flagged (bit 1 at +0x18).
-    if (form && (innerForm = (Struct_1401f9880_innerForm*)((TESForm*)form)->AsReference2(), (innerFormChk = innerForm) != 0) && TESObjectREFR_GetPermanentlyPersistent((char*)innerForm) && (innerFormChk->flags & 2) == 0) {
+    if (form && (innerForm = ((TESForm*)form)->AsReference2(), (innerFormChk = innerForm) != 0) && TESObjectREFR_GetPermanentlyPersistent((char*)innerForm) && ((*(unsigned char*)&innerFormChk->inGameFormFlags) & 2) == 0) {
         entry = (Struct_1401f9880_entry*)cache->persistentForms;
         if (!entry) {
             // Lazily allocate the per-cache object (0x38 bytes) on first use.
@@ -126,25 +96,25 @@ extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (
         clib::BSTScatterTableBody* bucketsLock = (clib::BSTScatterTableBody*)&cache->tableBody;  // src: GUESS (low) lock/table header passed to sub_1401fcc60 [retyped bucketsLock -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
         BSCRC32_CRC_4Bytes((unsigned*)&form, hashKey);
         char* buckets = (char*)cache->buckets;  // src: GUESS (medium) bucket array
-        Struct_1401f9880_bucket* bucket;  // src: GUESS (medium) current bucket node
-        if (buckets && (bucket = (Struct_1401f9880_bucket*)(buckets + 0x18ULL * ((unsigned)(unsigned long long)form & (cache->capacity - 1))),
+        BSTScatterTableEntry_32_64* bucket;  // src: GUESS (medium) current bucket node
+        if (buckets && (bucket = (BSTScatterTableEntry_32_64*)(buckets + 0x18ULL * ((unsigned)(unsigned long long)form & (cache->capacity - 1))),
                         *(char**)&bucket->next)) {
             while (bucket->key != hashKey) {
-                bucket = (Struct_1401f9880_bucket*)bucket->next;
+                bucket = (BSTScatterTableEntry_32_64*)bucket->next;
                 if ((char*)bucket == (char*)cache->sentinel)
                     goto LABEL_15;
             }
-            result = (char*)bucket->storedValue;
+            result = (char*)bucket->value;
         } else {
         LABEL_15:
             // Miss: create a new entry; initialize the one-time table if needed.
-            Struct_1401f9880_newEntry* newEntry = (Struct_1401f9880_newEntry*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) allocation via MemoryManager::GetThreadScrapHeap
+            clib::BSTScatterTable* newEntry = (clib::BSTScatterTable*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium) allocation via MemoryManager::GetThreadScrapHeap
             form = (char*)newEntry;
             result = (char*)newEntry;
             if (newEntry) {
                 *(unsigned long long*)((Struct_1401f9880_newEntry_2*)newEntry)->capacityAndFree = 0;
-                newEntry->lastFreeIndex = 0;
-                newEntry->sentinel = g_BGSConstructCellBlocksMap_AddCellForm_data;
+                newEntry->good = 0;
+                newEntry->sentinel = (void *)g_BGSConstructCellBlocksMap_AddCellForm_data;
                 newEntry->entries = 0;
             } else {
                 result = 0;

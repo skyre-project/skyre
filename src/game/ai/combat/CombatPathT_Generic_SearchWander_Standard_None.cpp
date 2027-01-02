@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/CombatPathingRequestGeneric.h"
+#include "types/BSHandleRefObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPath.h"
@@ -36,15 +37,6 @@ struct Struct_1408cca50_srcRef {
     int refCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cca50_srcRef) == 0x84, "Struct_1408cca50_srcRef layout");
-}
-
-namespace {
-// Struct_1408cc590_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408cc590_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cc590_ref) == 0x10, "Struct_1408cc590_ref layout");
 }
 
 namespace {
@@ -94,15 +86,6 @@ struct Struct_1408ccbd0_obj {
 static_assert(sizeof(Struct_1408ccbd0_obj) == 0x48, "Struct_1408ccbd0_obj layout");
 }
 
-namespace {
-// Struct_1408cc7c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408cc7c0_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1408cc590_ref* handleRefObject;        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cc7c0_refObj) == 0x30, "Struct_1408cc7c0_refObj layout");
-}
 namespace {
 // Struct_1408cca50_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408cca50_src {
@@ -166,11 +149,11 @@ void CombatPathT_Generic_SearchWander_Standard_None::SaveGame_1408cc590(BGSSaveG
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
     {
         Scoped scope((char*)writer);  // src: GUESS (medium) RAII temp, dtor runs at block end
-        Struct_1408cc590_ref* ref = (Struct_1408cc590_ref*)this->request;  // src: GUESS (medium) refcounted sub-object
+        CombatPathingRequest* ref = this->request;  // src: GUESS (medium) refcounted sub-object
         if (ref)
-            _InterlockedIncrement((volatile long*)ref->refCount);
+            _InterlockedIncrement((volatile long*)&ref->_refCount);
         (*(void (**)(void*, void*))(*(char**)scope.d + 0x60))(scope.d, &ref);
-        if (ref && _InterlockedExchangeAdd((volatile long*)ref->refCount, -1) == 1)
+        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     }
     int value = (this->unk40);  // src: GUESS (low) int field passed by pointer
@@ -198,7 +181,7 @@ long long CombatPathT_Generic_SearchWander_Standard_None::LoadGame_1408cc660(BGS
     if (newTarget != oldTarget) {
         if (newTarget)
             _InterlockedIncrement((volatile long*)(newTarget + 8));
-        this->request = newTarget;
+        this->request = (CombatPathingRequest*)newTarget;
         if (oldTarget && _InterlockedExchangeAdd((volatile long*)(oldTarget + 8), -1) == 1)
             ((PolymorphicObject*)oldTarget)->DeletingDtor(1);
     }
@@ -229,9 +212,9 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::RefreshDestination(
     static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
     handleState = 0;
     handle = this->actor;
-    Struct_1408cc7c0_refObj* refObj = 0;  // src: GUESS (medium) object resolved from the handle
+    Actor* refObj = 0;  // src: GUESS (medium) object resolved from the handle
     unsigned char result;  // src: GUESS (medium) success flag
-    Struct_1408cc7c0_refObj* refObjCopy;  // src: GUESS (low)
+    Actor* refObjCopy;  // src: GUESS (low)
     char* refHolder;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&handle, (char**)&refObj);
     refObjCopy = refObj;
@@ -247,7 +230,7 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::RefreshDestination(
     }
     hasRef = 1;
     handleState = 1;
-    if (Actor_SetPathfindingGoal_a56b0((Actor*)refObjCopy, &refHolder))
+    if (Actor_SetPathfindingGoal_a56b0(refObjCopy, &refHolder))
         result = 1;
     else
     LABEL_6:
@@ -261,9 +244,9 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::RefreshDestination(
         }
     }
     if (refObjCopy) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObjCopy->refCount, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObjCopy->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&refObjCopy->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObjCopy))->DeleteThis();
     }
     return (unsigned int)(unsigned char)(result);
 }
@@ -274,7 +257,7 @@ unsigned int CombatPathT_Generic_SearchWander_Standard_None::ValidateDestination
     RcRef ref;  // src: GUESS (medium)
     ref.p = this->request;
     if (ref.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408cc590_ref*)ref.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CombatPathingRequest*)ref.p)->_refCount);
     bool ok = ((bool (*)(void* self, void* obj, void** out))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &ref.p);  // src: GUESS (medium)
     return (unsigned int)(bool)(ok);
 }
@@ -308,7 +291,7 @@ long long CombatPathT_Generic_SearchWander_Standard_None::CreatePathingRequest_1
         return (long long)this->request;
     if (newRequest)
         _InterlockedIncrement((volatile long*)&newRequest->refCount);
-    this->request = newRequest;
+    this->request = (CombatPathingRequest*)newRequest;
     if (!oldRequest)
         return (long long)newRequest;
     // Drop the this's reference on the previous request; free it when the count hits zero.
@@ -355,7 +338,7 @@ void* CombatPathT_Generic_SearchWander_Standard_None::CloneRequest_1408cca50() {
         return this->request;
     if (clone)
         _InterlockedIncrement((volatile long*)&clone->refCount);
-    this->request = clone;
+    this->request = (CombatPathingRequest*)clone;
     if (!oldValue)
         return clone;  // src: GUESS (low)
     // Drop the reference on the previous value; destroy it when this was the last one.

@@ -8,6 +8,7 @@
 //    "Increase vector glyph cache capacity" warning to a10 when the tail is locked), takes a node from the
 //    free list/page pool, creates the payload (sub_140e24970), fills it (sub_140e70b50) and inserts it.
 #include "types/GFxFontResource.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GFxLog.h"
 #include "types/GFxFontCacheManagerImpl.h"
 #include "types/GFxShapeNoStyles.h"
@@ -65,24 +66,6 @@ static_assert(sizeof(Struct_140e6f580_unkD30_el) == 0x28, "Struct_140e6f580_unkD
 
 namespace {
 struct Struct_140e6f580_font;
-}
-
-namespace {
-// Struct_140e6f580_t2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6f580_t2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6f580_t2) == 0x10, "Struct_140e6f580_t2 layout");
-}
-
-namespace {
-// Struct_140e6f580_t1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6f580_t1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6f580_t1) == 0x10, "Struct_140e6f580_t1 layout");
 }
 
 namespace {
@@ -164,9 +147,9 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
     unsigned long long key2 = (unsigned long long)fontResource;
     // font set lookup
     bool found1 = false;
-    Struct_140e6f580_t1* t1 = (Struct_140e6f580_t1*)cache->KnownFonts;
+    GHashSetBase__TableType* t1 = (GHashSetBase__TableType*)cache->KnownFonts;
     if (t1) {
-        unsigned long long i = t1->sizeMask & ((unsigned long long)fontResource ^ ((unsigned long long)fontResource >> 6));
+        unsigned long long i = t1->SizeMask & ((unsigned long long)fontResource ^ ((unsigned long long)fontResource >> 6));
         long long idx = i;
         Struct_140e6f580_e* e = (Struct_140e6f580_e*)(&((unsigned long long*)t1)[(i + 2 * (i + 1))]);
         if (e->index != -2 && e->hashValue == (long long)i) {
@@ -194,9 +177,9 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* cache /* src: GU
     unsigned int styleBits = (unsigned char)(fauxItalic | (2 * fauxBold));
     unsigned long long hash = ((unsigned long long)fontResource >> 6) ^ (unsigned char)outline ^ (unsigned char)glyphVariant ^ (unsigned char)styleBits ^ (unsigned short)glyphIndex ^ (unsigned long long)fontResource;
     Struct_140e6f580_v27* cachedGlyph = 0;
-    Struct_140e6f580_t2* t2 = (Struct_140e6f580_t2*)cache->VectorGlyphCache;
+    GHashSetBase__TableType* t2 = (GHashSetBase__TableType*)cache->VectorGlyphCache;
     if (t2) {
-        unsigned long long i = t2->sizeMask & hash;
+        unsigned long long i = t2->SizeMask & hash;
         long long idx = i;
         long long off = 0x28 * i;
         if (((Struct_140e6f580_t2_b*)((char*)t2 + off))->nextInChain != -2 && ((Struct_140e6f580_t2_b*)((char*)t2 + off))->hashValue == i) {

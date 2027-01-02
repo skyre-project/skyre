@@ -27,7 +27,7 @@ struct Struct_141087720_a1 {
 }
 struct hkWorldObjectCinfo;
 
-extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
+extern "C" unsigned long long bhkWorldObject_CopyCinfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
 
 extern "C" __m128* sub_141087720(bhkRefObject* self, char* out /* src: GUESS (medium) */) {
     __m128 row0;  // src: GUESS (medium)
@@ -38,7 +38,7 @@ extern "C" __m128* sub_141087720(bhkRefObject* self, char* out /* src: GUESS (me
     __m128 fallback1;  // src: GUESS (low)
     __m128 fallback2;  // src: GUESS (low)
     __m128 fallback3;  // src: GUESS (low)
-    bhkWorldObject_GetCollisionFilterInfo(self, (hkWorldObjectCinfo*)out);
+    bhkWorldObject_CopyCinfo(self, (hkWorldObjectCinfo*)out);
     __m128* rows = (__m128*)self->referencedObject;  // src: GUESS (medium)
     if (rows) {
         row0 = rows[0xF];

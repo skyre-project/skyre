@@ -94,7 +94,6 @@ inline void DeleteFlightRefPath(void* object) noexcept { operator_delete_sized(o
 }
 
 // sub_1408ea9c0  name: CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestFlight@@VCombatPathDestinationRef@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestFlight@@VCombatPathDestinationRef@@)
-// CombatPathT<CombatPathRequestFlight,CombatPathDestinationRef> dtor (+optional delete when a2&1)
 // body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
 long long CombatPathT_Flight_Ref::Destruct_1408ea9c0(unsigned int flags /* src: GUESS (medium) */) throw(...) {
     SKD_FN(1408ea9c0);

@@ -2,26 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_140dd2a50: language-list setup (System/onSetSupportedLanguages) with refcounted pool bookkeeping.
 #include "types/GFxTaggedValueSlot.h"
+#include "types/GASObject.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
-
-namespace {
-// Struct_140dd2a50_stringContext_pContext: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140dd2a50_stringContext_pContext {
-    unsigned char _pad_0[0x4F8];
-    char* StringManager;  // 4F8  src: GUESS (low) (field of GASGlobalContext)
-    unsigned char _pad_500[0x50];
-    char* pGlobal;  // 550  src: GUESS (low) (field of GASGlobalContext)
-};
-}
-
-namespace {
-// Struct_140dd2a50_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd2a50_base {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd2a50_base) == 0x28, "Struct_140dd2a50_base layout");
-}
 
 namespace {
 // Struct_140dd2a50_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,35 +16,6 @@ struct Struct_140dd2a50_v20 {
 static_assert(sizeof(Struct_140dd2a50_v20) == 0x14, "Struct_140dd2a50_v20 layout");
 }
 
-namespace {
-// Struct_140dd2a50_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd2a50_v21 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd2a50_v21) == 0x14, "Struct_140dd2a50_v21 layout");
-}
-
-namespace {
-// Struct_140dd2a50_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd2a50_v5 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd2a50_v5) == 0x28, "Struct_140dd2a50_v5 layout");
-}
-
-namespace {
-// Struct_140dd2a50_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dd2a50_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    int length;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140dd2a50_v8) == 0x20, "Struct_140dd2a50_v8 layout");
-}
 struct Obj;
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
@@ -81,34 +36,34 @@ extern "C" void sub_140dd2a50(GASEnvironment* environment, GASEnvironment* suppo
     v16_ff_t& frameBuffer = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
     typedef long long v17_ff_t;
     v17_ff_t& callArgument = *reinterpret_cast<v17_ff_t*>(v16_ff + 0x8);
-    Struct_140dd2a50_v21* constStringNode;
+    GASStringNode* constStringNode;
     Struct_140dd2a50_v20* eventName;
     long long imeInterface;
-    Struct_140dd2a50_v5* systemObject;
+    GASObject* systemObject;
     long long pthis;
     int firstArgBottomIndex;
 
     buffer[0] = 0;
     memberValue[0] = 0;
-    constStringNode = (Struct_140dd2a50_v21*)GASStringManager_CreateConstStringNode(((Struct_140dd2a50_stringContext_pContext*)(*stringContext_pContext))->StringManager, "System", 6, 0);
-    ++constStringNode->refCount;
+    constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)(*stringContext_pContext))->StringManager, "System", 6, 0);
+    ++constStringNode->RefCount;
 
     {
-        Struct_140dd2a50_base* base = (Struct_140dd2a50_base*)((Struct_140dd2a50_stringContext_pContext*)(*stringContext_pContext))->pGlobal;
-        char* obj = (char*)&base->objectInterface;
+        GASObject* base = ((GASGlobalContext*)(*stringContext_pContext))->pGlobal;
+        char* obj = (char*)&base->objectInterfaceVtable;
         if ((*(unsigned char (**)(char*, char*, unsigned long long**, char*))(*(char**)obj + 0x58))(obj, (char*)stringContext_pContext, (unsigned long long**)&constStringNode, memberValue)) {
-            systemObject = (Struct_140dd2a50_v5*)GASValue_ToObject(memberValue, (long long*)environment);
-            char* obj2 = (char*)&systemObject->objectInterface;
+            systemObject = (GASObject*)GASValue_ToObject(memberValue, (long long*)environment);
+            char* obj2 = (char*)&systemObject->objectInterfaceVtable;
             if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)obj2 + 0x58))(obj2, (char*)stringContext_pContext, (char*)*stringContext_pContext + 0xC0, buffer)) {
                 imeInterface = GASValue_ToObject(buffer, (long long*)environment);
                 if (imeInterface) {
                     pthis = imeInterface + 0x20;
                     if (pthis) {
-                        Struct_140dd2a50_v8* vftable = (Struct_140dd2a50_v8*)supportedLangs->__vftable;
-                        if (vftable->length) {
+                        GASStringNode* vftable = (GASStringNode*)supportedLangs->__vftable;
+                        if (vftable->Size) {
                             frameBuffer[0] = 5;
                             *(char**)&callArgument = (char*)vftable;
-                            ++vftable->refCount;
+                            ++vftable->RefCount;
                             *(long long*)&environment->Stack += 0x20;
                             if ((unsigned long long)environment->Stack >= environment->Stack_pPageEnd) {
                                 GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
@@ -125,7 +80,7 @@ extern "C" void sub_140dd2a50(GASEnvironment* environment, GASEnvironment* suppo
                             p->valueType = 1;
                         }
                         firstArgBottomIndex = (int)(((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + (environment->Stack_Pages_Size << 5) - 0x20;
-                        eventName = (Struct_140dd2a50_v20*)GASStringManager_CreateConstStringNode(((Struct_140dd2a50_stringContext_pContext*)(*stringContext_pContext))->StringManager, "onSetSupportedLanguages", 0x17, 0);
+                        eventName = (Struct_140dd2a50_v20*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)(*stringContext_pContext))->StringManager, "onSetSupportedLanguages", 0x17, 0);
                         ++eventName->refCount;
                         GASAsBroadcaster_BroadcastMessage((char*)environment, (char*)pthis, (unsigned long long**)&eventName, 1, firstArgBottomIndex);
                         if (--eventName->refCount == 0)
@@ -139,7 +94,7 @@ extern "C" void sub_140dd2a50(GASEnvironment* environment, GASEnvironment* suppo
             }
         }
     }
-    if (--constStringNode->refCount == 0)
+    if (--constStringNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(memberValue);
     GASValue_dtor(buffer);

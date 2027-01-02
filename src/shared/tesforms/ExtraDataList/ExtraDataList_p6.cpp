@@ -2,6 +2,8 @@
 // retail proves their `this` is a ExtraDataList (it reaches members ExtraDataList has beyond its BaseExtraList part, or passes
 // `this` to such a method). Methods of BaseExtraList's class files keep their address tags and SKD_FN markers.
 #include "types/TESForm.h"
+#include "types/TESActorBase.h"
+#include "types/ExtraPackage.h"
 #include "types/MagicCaster.h"
 #include "placeholder_slots.h"
 #include "types/Struct_140528cd0.h"
@@ -58,14 +60,6 @@ struct Struct_1401749e0_x10 {
 }
 
 namespace {
-// Struct_1401749e0_1401749e0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401749e0_1401749e0_2 {
-    unsigned char _pad_0[0x68];
-    unsigned int changeFlags;  // 68  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1401749e0_1401749e0: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1401749e0_1401749e0 {
     unsigned char _pad_0[0x4];
@@ -84,14 +78,6 @@ namespace {
 struct Struct_1401749e0_ent {
     unsigned char _pad_0[0x10];
     unsigned int count;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401749e0_x19: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401749e0_x19 {
-    unsigned char _pad_0[0x10];
-    unsigned long long package;  // 10  src: GUESS (medium)
 };
 }
 
@@ -307,7 +293,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk18);
                 char* o = *(char**)&((Actor*)ctx)->data.objectReference;  // src: GUESS (low)
-                unsigned changeFlags = *(unsigned*)&((Struct_1401749e0_1401749e0_2*)o)->changeFlags;  // src: GUESS (low)
+                unsigned changeFlags = *(unsigned*)&((TESActorBase*)o)->changeFlags;  // src: GUESS (low)
                 W(&changeFlags, 4, 4);
                 unsigned saved = *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->changeFlags;  // src: GUESS (low)
                 *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->changeFlags = changeFlags;
@@ -468,7 +454,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                     long long saved = (long long)buf->GetForm();  // src: GUESS (low)
                     BSExtraData* packageExtra = (BSExtraData*)BaseExtraList_GetExtraByType(this, 0x19);  // src: GUESS (low)
                     if (packageExtra != 0)
-                        acc = *(unsigned long long*)&((Struct_1401749e0_x19*)packageExtra)->package;
+                        acc = *(unsigned long long*)&((ExtraPackage*)packageExtra)->package;
                     *(unsigned long long*)&((Struct_1401749e0_a0_2*)buf)->currentForm = acc;
                     char* savedObject = *(char**)&((Struct_1401749e0_n*)n)->unk10;  // src: GUESS (low)
                     ((VF1)(*(const SavedExtraObject_vtbl**)savedObject)->Save)(savedObject, buf);  // class: GUESS (confidence: low) (placeholder: class not known)

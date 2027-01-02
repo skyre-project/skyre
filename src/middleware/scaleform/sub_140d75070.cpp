@@ -2,13 +2,12 @@
 // sub_140d75070: calls sub_140d74ab0(a1); if (a2&1) { if !(a2&4) vcall[+0x60] on DAT_143275ae0 else sub_141177a80(a1,0x18) }; returns a1
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "types/GWaitable.h"
 #include "global_names.h"  // global names
-// Opaque_140d75070_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d75070_a1;
 extern "C" void GWaitable_dtor(void* p);  // 140d74ab0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d75070(Opaque_140d75070_a1* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
+extern "C" void* sub_140d75070(GWaitable* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     GWaitable_dtor(self);
     gfx::FinishDelete(self, flags, 0x18);
     return self;

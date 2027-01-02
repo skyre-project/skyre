@@ -7,15 +7,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-// Struct_1405a43e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405a43e0_self {
-    unsigned char _pad_0[0xB8];
-    long long readCursor;  // B8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405a43e0_self) == 0xC0, "Struct_1405a43e0_self layout");
-}
-
 // Opaque_1405a1460_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405a1460_data;
 
@@ -53,7 +44,7 @@ extern "C" long long sub_1405a43e0(MemoryManager* self /* src: GUESS (medium) */
     }
     imageTypeOk = ValidatePNGSignature(self);
     retval = 0;
-    ((Struct_1405a43e0_self*)self)->readCursor = ((long long)self->heapsByContext[22]);
+    self->heapsByContext[20] = (IMemoryHeap *)((long long)self->heapsByContext[22]);
     if (!imageTypeOk) {
         errMsg = "unknown image type";
         goto L21;

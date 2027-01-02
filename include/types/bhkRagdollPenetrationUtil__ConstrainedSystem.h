@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct bhkRagdollPenetrationUtil__ConstrainedSystem {
-    SKD_METHOD void Destruct_1410616b0();               // sub_1410616b0
+    __declspec(noinline) void Destruct_1410616b0() noexcept;               // sub_1410616b0
 };

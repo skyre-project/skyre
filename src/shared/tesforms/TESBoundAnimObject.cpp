@@ -31,7 +31,7 @@ TESBoundAnimObject* TESBoundAnimObject::Construct() {
 }
 
 // sub_140279140  name: TESBoundAnimObject::~TESBoundAnimObject  // src: COMMONLIB (vtable slot 0x0: ~TESBoundAnimObject() override)
-// TESObject scalar deleting destructor: reset vtable, base dtor, optional free(0x30) when flag bit0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESBoundAnimObject* TESBoundAnimObject::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140279140);
     *((void**)this) = TESObject_vftable;

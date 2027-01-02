@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a 0x40-byte hkDataArrayNative record (TLS allocator) for entry a2 of the array at a1; returns it.
 #include "types/hkDataArrayNative.h"
+#include "types/hkMemoryRouter.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkDataArrayImpl.h"
 #include <windows.h>
@@ -13,15 +14,6 @@ struct Struct_140c64920_ret {
     unsigned char _pad_0[0x10];
     short elementSize;  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140c64920_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c64920_tls {
-    unsigned char _pad_0[0x58];
-    char* heap;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c64920_tls) == 0x60, "Struct_140c64920_tls layout");
 }
 
 namespace {
@@ -60,8 +52,8 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
             elemSize = hkClass_getObjectSize((char*)self->elementClass);
         else
             elemSize = ((Struct_140c64920_ret*)(hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)unk28)))->elementSize;
-        Struct_140c64920_tls* tls = (Struct_140c64920_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tls->heap;
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        char* mm = (char *)tls->heap;
         result = (Struct_140c64920_v7*)(char*)((hkMemoryAllocator*)mm)->blockAlloc(0x40);
         *(unsigned short*)&result->sizeAndRefCount = 0x40;
         int unk3C = self->unk3C;
@@ -83,8 +75,8 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         else
             unk38 = dataObjectType - 0x10;
     } else {
-        Struct_140c64920_tls* tls = (Struct_140c64920_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tls->heap;
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        char* mm = (char *)tls->heap;
         result = (Struct_140c64920_v7*)(char*)((hkMemoryAllocator*)mm)->blockAlloc(0x40);
         *(unsigned short*)&result->sizeAndRefCount = 0x40;
         int unk20 = *((int*)unk18 + 2);

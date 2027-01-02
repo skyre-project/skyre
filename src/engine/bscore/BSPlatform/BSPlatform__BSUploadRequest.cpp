@@ -36,7 +36,7 @@ long long BSPlatform__BSUploadRequest::Destruct_1412b22e0() {
 }
 
 // sub_1412b39b0  name: BSPlatform::BSUploadRequest::~BSUploadRequest  // src: EXE (RTTI BSPlatform::BSUploadRequest; destructor slot 0 of vtbl_141ad9278)
-// BSPlatform::BSUploadRequest deleting-dtor body (sub_1412b39b0): vptr reset, release members, base dtor, optional free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPlatform__BSUploadRequest* BSPlatform__BSUploadRequest::Destruct_1412b39b0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1412b39b0);
     BSPlatform__BSUploadRequest* self /* src: GUESS (high) */ = this;

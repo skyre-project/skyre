@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSExtraData.h"
 
+struct BSCurrent__ActionArray;
 struct BSExtraData;
 struct ExtraWaterData;
 
@@ -33,7 +34,7 @@ struct ExtraWaterData : public BSExtraData {
 
     uint64_t waterUpdate;                     // 10  std::uint64_t  // src: GUESS (confidence: medium) (set by SetWaterData, returned by the getter FO4 names GetWater)
     void* water;                              // 18  // src: FO4_PDB +0x18 (old: unk18)
-    void* currentArray;                       // 20  BSCurrent::ActionArray*
+    BSCurrent__ActionArray* currentArray;     // 20  BSCurrent::ActionArray*  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14017de30

@@ -1,5 +1,6 @@
 // name: hkTrackerScanSnapshot::getBlocksOfType  // src: GUESS (confidence: low) (collects the blocks whose type at +28 is the one given)
 // Finds all blocks of a certain type.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stddef.h>
 #include "global_names.h"  // global names
 

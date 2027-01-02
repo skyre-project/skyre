@@ -1,5 +1,6 @@
 // NiTCBPosKey: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTCBPosKey.h
+#include <math.h>
 #include "types/NiTCBPosKey.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
@@ -276,7 +277,7 @@ float NiTCBPosKey::ComputeMaxCurvature(const char* keys /* src: GUESS (medium) *
                     float crossSq = cy * cy + cx * cx + cz * cz;  // src: GUESS (medium) squared cross length
                     float velSq = vy * vy + vx * vx + vz * vz;  // src: GUESS (medium) squared speed
 
-                    float crossLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(crossSq)));  // src: GUESS (medium) cross length
+                    float crossLen = sqrtf(crossSq);  // src: GUESS (medium) cross length
                     float curv = crossLen * (1.0f / velSq);  // src: GUESS (medium) curvature at this sample
                     maxCurvature = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(curv), _mm_set_ss(maxCurvature)));
                 } while (sampleIdx <= maxSteps);

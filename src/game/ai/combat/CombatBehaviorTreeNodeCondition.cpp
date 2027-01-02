@@ -15,7 +15,7 @@ extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_143255388[];
 
 // sub_1408af480  name: CombatBehaviorTreeNodeCondition<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpEquals> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeCondition<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpEquals> > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af480: scalar deleting destructor (base dtor, then sized free if flags&1), returns this
+// sub_1408af480: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeNodeCondition* CombatBehaviorTreeNodeCondition::DeletingDtor(unsigned int flags) {
     SKD_FN(1408af480);
     this->Destruct();

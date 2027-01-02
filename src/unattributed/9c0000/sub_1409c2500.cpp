@@ -1,6 +1,7 @@
 // name: SaveHandleTableEntries  // src: GUESS (confidence: low) (iterates 0x20-byte hash entries skipping empty slots, writes key then a u32 value when entry ref mat)
 // sub_1409c2500: serialise a hash table's occupied entries (key u32, then u32 at +8 if the entry's ref matches the global handle).
 #include "types/BSScript__IVirtualMachine.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
 #include <intrin.h>
@@ -20,17 +21,6 @@ static_assert(sizeof(Struct_1409c2500_it) == 0x20, "Struct_1409c2500_it layout")
 
 // Opaque_1409c2500_sink: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409c2500_sink;
-
-namespace {
-// Struct_1409c2500_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c2500_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c2500_table) == 0x28, "Struct_1409c2500_table layout");
-}
 
 namespace {
 // Struct_1409c2500_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -58,7 +48,7 @@ bool WriteU32(char* sink /* src: GUESS (medium) */, unsigned value /* src: GUESS
 }
 }
 
-extern "C" unsigned char sub_1409c2500(Struct_1409c2500_table* table /* src: GUESS (medium) */, Struct_1409c2500_writer* writer /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1409c2500(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, Struct_1409c2500_writer* writer /* src: GUESS (medium) */) {
     char* begin = (char*)table->entries;  // src: GUESS (medium)
     Struct_1409c2500_it* it = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)

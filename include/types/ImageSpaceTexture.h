@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct NiTexture;
 struct ImageSpaceTexture {
     SKD_METHOD void SetTextureRenderTarget(int value /* src: GUESS (low) */); // sub_141554f40
     SKD_METHOD unsigned long long SetTextureDepthBuffer(unsigned value /* src: GUESS (low) */); // sub_141554f90
@@ -14,7 +15,7 @@ struct ImageSpaceTexture {
     SKD_METHOD void ClearTexture();                     // sub_1415550d0
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
-    void* texture;                            // 00  // src: GUESS (confidence: low) (the name its methods used for it)
+    NiTexture* texture;                       // 00  // src: GUESS (confidence: low) (the name its methods used for it)  // type src: FO4_PDB
     uint32_t renderTarget;                    // 08  std::uint32_t  // src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t depthBuffer;                     // 0C  std::uint32_t  // src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t unk10;                           // 10  std::uint32_t

@@ -90,7 +90,7 @@ struct ArrayOfTuplesImplementation__View : public hkDataArrayImpl {
 
     // flat union member was: const ArrayOfTuplesImplementation__View_vtbl* vtbl; // classhdr: vtable access
 
-    void* owner;                              // 10  // src: FNV_XBOX_PDB +0x10 (old: unk10)
+    ArrayOfTuplesImplementation* owner;       // 10  // src: FNV_XBOX_PDB +0x10 (old: unk10)  // type src: FO4_PDB
     int32_t baseIndex;                        // 18  std::int32_t  // src: FNV_XBOX_PDB +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
 

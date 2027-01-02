@@ -1,18 +1,10 @@
 // name: TESObjectCELL::CollectReferencesOfBase  // src: GUESS (confidence: medium) (walks the cell's references under its lock and adds those with the wanted base object to an array)
 // sub_1404c8960: iterates scatter table at +0xB0 under spinlock at +0x120, appending unique entries matching a2[1] into scrap array *a2.
 #include "types/TESObjectCELL.h"
+#include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_1404c8960_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404c8960_item {
-    unsigned char _pad_0[0x40];
-    unsigned char data[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1404c8960_item) == 0x48, "Struct_1404c8960_item layout");
-}
 
 namespace {
 // Struct_1404c8960_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -156,7 +148,7 @@ extern "C" uintptr_t sub_1404c8960(TESObjectCELL* cell /* src: GUESS (low) */, C
     }
 
     while (cur != end2) {
-        Struct_1404c8960_item* item = (Struct_1404c8960_item*)cur->value;
+        TESObjectREFR* item = (TESObjectREFR*)cur->value;
         uintptr_t key = *(uintptr_t*)&item->data;
         if (key && key == context->target) {
             ScrapArray* arr = context->arr;

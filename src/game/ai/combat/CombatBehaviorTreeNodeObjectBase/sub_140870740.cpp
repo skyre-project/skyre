@@ -1,22 +1,12 @@
 // name: CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorIdle  // src: GUESS (confidence: medium) (reads header and count from stream, grows slot array, allocates 0x198-byte objects, then loads each )
 // Copies a 4-byte header, grows the slot array to the requested count, and allocates/initializes one 0x198-byte object per slot.
 #include "types/MemoryManager.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <intrin.h>
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-
-namespace {
-// Struct_140870740_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140870740_ctx {
-    unsigned char _pad_0[0x138];
-    void* currentNode;  // 138  src: GUESS (medium)
-    unsigned char _pad_140[0x18];
-    long long controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140870740_ctx) == 0x160, "Struct_140870740_ctx layout");
-}
 
 namespace {
 // Struct_140870740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -45,7 +35,7 @@ extern "C" long long CombatBehaviorThread_Load(BGSLoadGameBuffer* a, long long b
 extern "C" long long sub_140870740(Struct_140870740_self* self /* src: GUESS (high) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     stream->LoadDataEndian(&self->unk18, 4);
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) TLS block
-    Struct_140870740_ctx* ctx = (Struct_140870740_ctx*)threadBlock->currentThread;  // src: GUESS (low) passed as factory context
+    CombatBehaviorThread* ctx = (CombatBehaviorThread*)threadBlock->currentThread;  // src: GUESS (low) passed as factory context
     long long ret = stream->ReadVarCount();  // src: GUESS (medium) read count
     unsigned count = ret;  // src: GUESS (medium) element count from stream
     // Grow the slot array only when the count actually changes capacity.
@@ -63,7 +53,7 @@ extern "C" long long sub_140870740(Struct_140870740_self* self /* src: GUESS (hi
             // Each slot holds a CombatBehaviorTreeNodeObjectBase constructed in place.
             CombatBehaviorTreeNodeObjectBase* obj = (CombatBehaviorTreeNodeObjectBase*)MemoryManager::Instance().Allocate(0x198, 0, false);  // src: GUESS (medium) 0x198-byte object
             if (obj)
-                obj = (CombatBehaviorTreeNodeObjectBase*)CombatBehaviorThread_ctor((void**)obj, ctx->controller, ctx);
+                obj = (CombatBehaviorTreeNodeObjectBase*)CombatBehaviorThread_ctor((void**)obj, (long long)ctx->controller, ctx);
             *(void**)(slotArray + offset) = obj;
             CombatBehaviorThread_SetCurrentNode(obj, ctx->currentNode);
             ret = CombatBehaviorThread_Load(stream, *(long long*)(slotArray + offset));  // src: GUESS (low)

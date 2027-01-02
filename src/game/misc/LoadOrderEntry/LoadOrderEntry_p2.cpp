@@ -2,6 +2,7 @@
 // Layout: types/LoadOrderEntry.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LoadOrderEntry.cpp.
 #include "types/UIImageTextureSlot.h"
+#include "msvc_std.h"
 #include "types/Struct_1415fff20.h"
 #include "types/UIMenuListNode.h"
 #include "types/UI_image3.h"
@@ -17,40 +18,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141601360_nameSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141601360_nameSrc {
-    unsigned char _pad_0[0x18];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141601360_nameSrc) == 0x20, "Struct_141601360_nameSrc layout");
-}
-
-namespace {
 // Struct_141601360_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141601360_data {
     unsigned char _pad_0[0xE2];
     unsigned char unkE2;  // E2
 };
 static_assert(sizeof(Struct_141601360_data) == 0xE3, "Struct_141601360_data layout");
-}
-
-namespace {
-// Struct_141601360_nodeVal: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141601360_nodeVal {
-    unsigned char _pad_0[0x8];
-    float width;                        // 08  src: GUESS (medium)
-    float height;                        // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141601360_nodeVal) == 0x10, "Struct_141601360_nodeVal layout");
-}
-
-namespace {
-// Struct_141601360_unk90: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141601360_unk90 {
-    unsigned char _pad_0[0x59];
-    unsigned char unk59;  // 59
-};
-static_assert(sizeof(Struct_141601360_unk90) == 0x5A, "Struct_141601360_unk90 layout");
 }
 
 namespace {
@@ -138,7 +111,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     this->ownsContent = 0;
 
     char* nameChars = (char*)nameSrc;  // src: GUESS (medium) inline or heap chars of name
-    if (((Struct_141601360_nameSrc*)nameSrc)->capacity >= 0x10)
+    if (((msvc::String*)nameSrc)->capacity >= 0x10)
         nameChars = *(char**)nameSrc;
     u64 nameLen = suffixLen;  // src: GUESS (medium) length counter
     do ++nameLen;
@@ -216,15 +189,15 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
     float rectX = 50.0f;  // src: GUESS (medium) rect X
     float rectY = 50.0f;  // src: GUESS (medium) rect Y
     if (nodeVal) {
-        rectY = ((Struct_141601360_nodeVal*)nodeVal)->height;
-        rectX = ((Struct_141601360_nodeVal*)nodeVal)->width;
+        rectY = ((UIImageTextureSlot*)nodeVal)->height;
+        rectX = ((UIImageTextureSlot*)nodeVal)->width;
     }
     *(u64*)&vecTmp = 0;
     *(float*)((char*)&vecTmp + 8) = rectX;
     *(float*)((char*)&vecTmp + 0xc) = rectY;
     bar1->vf8(&vecTmp);
 
-    ((Struct_141601360_unk90*)this->highlightImage)->unk59 = 1;
+    ((UI_image3*)this->highlightImage)->isFrame = 1;
     UI_image* bar1Cur = (UI_image*)this->highlightImage;  // src: GUESS (medium) first bar
     *(unsigned int*)&bar1Cur->leftBorderInPicture = 0x3E99999A;
     *(unsigned int*)&bar1Cur->topBorderInPicture = 0x3E99999A;

@@ -28,12 +28,6 @@ struct Struct_141195ad0_vt {
     void (*vf0E)(void* self, unsigned int pos, int whence);  // 70
 };
 static_assert(sizeof(Struct_141195ad0_vt) == 0x78, "Struct_141195ad0_vt layout");
-// Struct_141195ad0_self: the wrapper being destroyed: vtable pointer at +0, owned record at +0x10; src: SHAPE (class not known)
-struct Struct_141195ad0_self {
-    void* unk00;
-    unsigned char _pad_8[8];
-    Struct_141195ad0* unk10;
-};
 }
 namespace {
 // Struct_141195cb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -59,28 +53,26 @@ static_assert(sizeof(Struct_1411960a0_unk10) == 0x74, "Struct_1411960a0_unk10 la
 extern "C" void BSZlibStream_Seek(Struct_141196120* obj /* src: GUESS (low) */, unsigned int v /* src: GUESS (low) */);
 
 // sub_141195ad0  name: GZLibFile::~GZLibFile  // src: SCALEFORM_SDK (similar code, object vote 0.923; declared GZLibFile::~GZLibFile(void))
-// sub_141195ad0: vtable-set + owned-object teardown, then tail-call sub_140cf3100
 void GZLibFile::Destruct_141195ad0() {
     SKD_FN(141195ad0);
-    Struct_141195ad0_self* self /* src: GUESS (medium) */ = (Struct_141195ad0_self*)this;
-    Struct_141195ad0* owned = self->unk10;  // src: GUESS (medium)
-    self->unk00 = Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember;  // install vtable first
+    Struct_141195ad0* owned = (Struct_141195ad0*)this->pImpl;  // src: GUESS (medium)
+    *(void**)this = Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember;  // install vtable first
     if (owned) {
         if (owned->unreadByteCount) {
             // Query live count, then release the difference through the owned object's vtable.
             int liveCount = ((const Struct_141195ad0_vt*)*(void**)owned->sourceFile)->vf04(owned->sourceFile);  // src: GUESS (low)
             ((const Struct_141195ad0_vt*)*(void**)owned->sourceFile)->vf0E(owned->sourceFile, liveCount - owned->unreadByteCount, 0);
-            owned = self->unk10;  // re-read in case the release changed it
+            owned = (Struct_141195ad0*)this->pImpl;  // re-read in case the release changed it
         }
         inflateEnd(((Struct_141195ad0_owned*)owned)->zStream);
-        Struct_141195ad0* current = self->unk10;  // src: GUESS (low)
+        Struct_141195ad0* current = (Struct_141195ad0*)this->pImpl;  // src: GUESS (low)
         if (current) {
             if (current->sourceFile)
                 RefCountImpl_Release(current->sourceFile);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, current);
         }
     }
-    GRefCountImplCore_dtor_f3100(self);  // base-class teardown (tail call)
+    GRefCountImplCore_dtor_f3100(this);  // base-class teardown (tail call)
 }
 
 // sub_141195cb0  name: GZLibFile::Close  // src: SCALEFORM_SDK (similar code, object vote 0.777; declared bool GZLibFile::Close(void))

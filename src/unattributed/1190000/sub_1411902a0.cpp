@@ -28,7 +28,7 @@ extern "C" char sub_1411902a0(Struct_1411902a0_self* self /* src: GUESS (high) *
     }
     // Three array slots starting at self+0xB0; each is dispatched only if non-null.
     char** slot = (char**)&self->extraTextures;  // src: GUESS (medium)
-    int remaining = 3;  // src: GUESS (medium)
+    long long remaining = 3;  // src: GUESS (medium)
     do {
         if (*slot) {
             char* subsystem = self->renderer->unk498;  // src: GUESS (medium)

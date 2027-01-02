@@ -51,7 +51,6 @@ bool BSLeafAnimNode::RegisterStreamables(NiStream* stream) {
 }
 
 // sub_1414e88f0  name: BSLeafAnimNode::BSLeafAnimNode  // src: LE_MAP (??0BSLeafAnimNode@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1414e88f0: BSLeafAnimNode constructor (base ctor, vtable, 1.0f fields, float from sub_1406c1190)
 BSLeafAnimNode* BSLeafAnimNode::Construct_1414e88f0() {
     SKD_FN(1414e88f0);
     this->Construct_1414e5a20();
@@ -98,7 +97,7 @@ void BSLeafAnimNode::OnVisible(NiCullingProcess* context /* src: GUESS (medium) 
 }
 
 // sub_1414e8af0  name: BSLeafAnimNode::`scalar deleting destructor'  // src: FO4_PDB (BSLeafAnimNode::`scalar deleting destructor', vtinherit sim 0.76)
-// sub_1414e8af0 -- BSLeafAnimNode scalar deleting destructor (size 0x170).
+// sub_1414e8af0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLeafAnimNode* BSLeafAnimNode::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects free) */) {
     SKD_FN(1414e8af0);
     // reset vtable to BSLeafAnimNode before running the base destructor

@@ -17,9 +17,6 @@ struct Struct_14047fff0_this {
 };
 }
 
-// Opaque_14047fff0_oldRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14047fff0_oldRef;
-
 // Actor in sub_14047fff0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -216,7 +213,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
             ((Struct_14047fff0_this*)((char*)this + (long long)this->procedure))->procedureCounters = 1;
             if (this->procedure == 2) {
                 this->procedure = -1;
-                Opaque_14047fff0_oldRef* oldRef /* src: GUESS (medium) */ = 0;
+                TESObjectREFR* oldRef /* src: GUESS (medium) */ = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer(&this->prevTargetObjectHandle, (char**)&oldRef);
                 if (oldRef) {
                     unsigned handleBuf[2] /* src: GUESS (low) */;
@@ -234,7 +231,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
                         rel((TESObjectREFR*)owner);
                 }
                 if (oldRef)
-                    rel((TESObjectREFR*)oldRef);
+                    rel(oldRef);
             }
             unsigned notify /* src: GUESS (low) */ = *curHandle;
             AIProcess_SetTarget((char*)actor->currentProcess, actor, &notify);

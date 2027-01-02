@@ -38,8 +38,7 @@ extern "C" void* hkRemoteObjectProcess_ctor(void*);
 // sub_141124000: hkRemoteObjectProcess constructor
 void* hkRemoteObjectProcess::Construct_141124000() {
     SKD_FN(141124000);
-    Struct_141124000_p* self = (Struct_141124000_p*)this;
-    Struct_141124000_p* p = self;
+    Struct_141124000_p* p = (Struct_141124000_p*)this;
     p->memSizeAndFlags = 0x1FFFF;
     p->unk18 = 1;
     p->vtbl = vtbl_141a98580;
@@ -47,7 +46,7 @@ void* hkRemoteObjectProcess::Construct_141124000() {
     p->entries = 0;
     p->entryCount = 0;
     p->capacityAndFlags = 0x80000000u;
-    return self;
+    return this;
 }
 
 // sub_141124360  name: hkRemoteObjectProcess::create  // src: FO4_PDB (hkRemoteObjectProcess::create, Diaphora partial match (Local affinity, ratio 0.533) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))

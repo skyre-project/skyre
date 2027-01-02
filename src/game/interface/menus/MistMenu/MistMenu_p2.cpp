@@ -218,7 +218,6 @@ static_assert(sizeof(SplitA) == 0x24, "");
 static_assert(sizeof(SplitB) == 0x24, "");
 
 // sub_140964980  name: MistMenu::~MistMenu  // src: LE_MAP (order: between 1409644d0 and 140964c50, callees or strings agree)
-// sub_140964980: MistMenu::~MistMenu
 void MistMenu::Destruct() {
     SKD_FN(140964980);
     MistMenu_140964980* self = (MistMenu_140964980*)this;

@@ -197,13 +197,6 @@ struct Struct_RefGuard_1407dd0f0_p {
 };
 }
 
-namespace {
-// Struct_1407dd0f0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407dd0f0_this {
-    unsigned char _pad_0[0x38];
-    void* graphManagerHolder;  // 38  src: GUESS (medium)
-};
-}
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -306,7 +299,7 @@ char FootIKUtils::ApplyFootIKErrorFeedback() {
     bhkCharacterController* charCtrl = (bhkCharacterController*)Actor_GetCharController((char*)((Actor*)this));  // src: GUESS (medium)
     RefGuard_1407dd0f0 graphManagerRef;
     if (charCtrl && (void*)((Actor*)this)->parentCell &&
-        ((bool (*)(char*, char**))(*(const IAnimationGraphManagerHolder_vtbl**)&((Struct_1407dd0f0_this*)((Actor*)this))->graphManagerHolder)->GetAnimationGraphManagerImpl)((char*)((Actor*)this) + 0x38, &graphManagerRef.p)) {
+        ((bool (*)(char*, char**))(*(const IAnimationGraphManagerHolder_vtbl**)&static_cast<IAnimationGraphManagerHolder&>(*((Actor*)this)))->GetAnimationGraphManagerImpl)((char*)((Actor*)this) + 0x38, &graphManagerRef.p)) {
         bool isIdle = ((unsigned int (*)(char* a))hkpCharacterContext_getState)((char*)&charCtrl->context) == 0;  // src: GUESS (low)
         __m128 charPosBlock[4];
         charCtrl->GetPositionImpl(charPosBlock, true);
@@ -398,7 +391,7 @@ char FootIKUtils::ApplyFootIKErrorFeedback() {
                 float dx = newX - posX;  // src: GUESS (low)
                 float distSq = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (low)
                 if (distSq > kFloat_1024) {
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (low)
+                    float dist = sqrtf(distSq);  // src: GUESS (low)
                     float ny, nz;  // src: GUESS (low)
                     if (dist > kFloat_1em6_copy2) {
                         float inv = one / dist;

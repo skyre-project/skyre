@@ -2,6 +2,7 @@
 // Layout: types/BSTempEffectWeaponBlood.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSTempEffectWeaponBlood.cpp.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/BSTempEffectWeaponBlood.h"
 #include "types/BSFadeNode.h"
 #include "types/BSTempEffect.h"
@@ -38,28 +39,12 @@ struct BSTempEffect;
 struct NiAVObject;
 struct TESObjectCELL;
 namespace {
-// Struct_1404b5b30_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b5b30_v {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of BSTempEffectWeaponBlood)
-};
-static_assert(sizeof(Struct_1404b5b30_v) == 0xC, "Struct_1404b5b30_v layout");
-}
-namespace {
 // Struct_1404b5b30_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b5b30_unk20_el {
     unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1404b5b30_unk20_el) == 0x18, "Struct_1404b5b30_unk20_el layout");
-}
-namespace {
-// Struct_1404b5b30_e: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404b5b30_e {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSTempEffectWeaponBlood)
-};
-static_assert(sizeof(Struct_1404b5b30_e) == 0x10, "Struct_1404b5b30_e layout");
 }
 struct ProcessLists;
 namespace {
@@ -69,22 +54,10 @@ namespace {
 // Struct_1404b5b30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b5b30_node {
     void* key;                        // 00  src: GUESS (medium)
-    Struct_1404b5b30_v* effect;          // 08  src: GUESS (medium)
+    BSTempEffectWeaponBlood* effect;          // 08  src: GUESS (medium)
     Struct_1404b5b30_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5b30_node) == 0x18, "Struct_1404b5b30_node layout");
-}
-namespace {
-// Struct_1404b5b30_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b5b30_tbl {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* sentinel;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404b5b30_tbl) == 0x28, "Struct_1404b5b30_tbl layout");
 }
 extern "C" char DAT_1420b2f68[];
 extern "C" char vtbl_1418d82b0[];
@@ -129,7 +102,7 @@ BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::GetEffectForWeapon(BSFadeNode*
     RefHold h;  // src: GUESS (medium) holds the returned effect reference
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, self);
-    Struct_1404b5b30_tbl* tbl = (Struct_1404b5b30_tbl*)g_BSTempEffectWeaponBlood_GetEffectForWeapon_data;  // src: GUESS (medium)
+    clib::BSTScatterTableBody* tbl = (clib::BSTScatterTableBody*)g_BSTempEffectWeaponBlood_GetEffectForWeapon_data;  // src: GUESS (medium)
     if (tbl->entries &&
         ((Struct_1404b5b30_unk00*)(((Struct_1404b5b30_unk20_el*)tbl->entries)[(hash & (tbl->capacity - 1))].key))->next) {
         Struct_1404b5b30_node* node = &((Struct_1404b5b30_node*)tbl->entries)[(hash & (tbl->capacity - 1))];  // src: GUESS (medium)
@@ -138,7 +111,7 @@ BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::GetEffectForWeapon(BSFadeNode*
             if ((char*)node == (char*)tbl->sentinel) goto miss;
         }
         {
-            Struct_1404b5b30_v* v = node->effect;  // src: GUESS (medium)
+            BSTempEffectWeaponBlood* v = node->effect;  // src: GUESS (medium)
             if (v) {
                 h.p = (char*)v;
                 _InterlockedIncrement((volatile long*)&v->_refCount);
@@ -148,7 +121,7 @@ BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::GetEffectForWeapon(BSFadeNode*
     miss:
         Eff* e = new Eff((void*)self);  // src: GUESS (medium)
         if (e) {
-            _InterlockedIncrement((volatile long*)((Struct_1404b5b30_e*)e)->_refCount);
+            _InterlockedIncrement((volatile long*)&((BSTempEffectWeaponBlood*)e)->_refCount);
             h.p = (char*)e;
         }
         char flag;  // src: GUESS (low) out-param for the insert; value unused here

@@ -1,20 +1,11 @@
 // name: MenuControls::ProcessMouseMoveInputEvent  // src: COMMUNITY (CrashLogger; the code agrees: creates event from menu cursor state, as type 1 does)
 // sub_140960320: sets TLS tag word +0x768 to 0x46 around a call to sub_141172c40, then restores it.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/MenuCursorState.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140960320_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140960320_DAT_143210e38 {
-    unsigned char _pad_0[0x4];
-    float cursorX;                        // 04  src: GUESS (medium)
-    float cursorY;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140960320_DAT_143210e38) == 0xC, "Struct_140960320_DAT_143210e38 layout");
-}
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_143210e30;
@@ -38,6 +29,6 @@ extern "C" __int64 sub_140960320(__int64 ctxA /* src: GUESS (low) */, __int64 ct
     // TLS slot lookup: per-thread block holding the tag word at +0x768
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope scope((char*)tlsBlock);  // src: GUESS (medium) RAII tag set/restore
-    float timeScale = ((Struct_140960320_DAT_143210e38*)g_pMenuCursor)->cursorY;  // src: GUESS (low)
-    return BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, ((Struct_140960320_DAT_143210e38*)g_pMenuCursor)->cursorX, timeScale, 0.0f, 0);  // retail xmm3 = [+4]
+    float timeScale = ((MenuCursorState*)g_pMenuCursor)->cursorY;  // src: GUESS (low)
+    return BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, ((MenuCursorState*)g_pMenuCursor)->cursorX, timeScale, 0.0f, 0);  // retail xmm3 = [+4]
 }

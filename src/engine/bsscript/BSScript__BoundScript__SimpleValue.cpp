@@ -1,6 +1,7 @@
 // BSScript__BoundScript__SimpleValue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__BoundScript__SimpleValue.h
 #include "types/BSScript__BoundScript__SimpleValue.h"
+#include "types/BSScript__Variable.h"
 #include <intrin.h>
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
@@ -67,17 +68,6 @@ struct Struct_141497440_entryOffset_d {
 }
 struct MemoryManager;
 extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(void* p);
-namespace {
-// Struct_141497140_srcRec: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141497140_srcRec {
-    unsigned char _pad_0[0x2];
-    unsigned short numHeaps;  // 02  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    long long heaps;                    // 08  src: GUESS (medium)
-    char* allowOtherContextAllocs;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141497140_srcRec) == 0x18, "Struct_141497140_srcRec layout");
-}
 extern "C" void BSScript_BoundScript_SimpleValue_ConstructArray(MemoryManager* dst, unsigned int n);
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
@@ -108,13 +98,6 @@ extern "C" void MemoryManager_Free_0bac0(void* p);
 namespace {
 // Struct_141497660_variant: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::BoundScript::SimpleValue at the same offsets
-struct Struct_141497660_variant {
-    unsigned short type;  // 00
-    unsigned char _pad_2[0x6];
-    int data;  // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141497660_variant) == 0x10, "Struct_141497660_variant layout");
 }
 namespace {
 // Struct_141497700_srcData_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -131,16 +114,6 @@ struct Struct_141497700_dstElemObj {
 };
 static_assert(sizeof(Struct_141497700_dstElemObj) == 0x10, "Struct_141497700_dstElemObj layout");
 }
-namespace {
-// Struct_141497700_srcArray: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141497700_srcArray {
-    unsigned char _pad_0[0x8];
-    unsigned int count;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    long long elements;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141497700_srcArray) == 0x18, "Struct_141497700_srcArray layout");
-}
 // Opaque_141497700_srcElemPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141497700_srcElemPtr;
 namespace {
@@ -152,16 +125,6 @@ struct Struct_141497700_dstElemBool {
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141497700_dstElemBool) == 0x10, "Struct_141497700_dstElemBool layout");
-}
-namespace {
-// Struct_141497700_dstElemFloat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141497700_dstElemFloat {
-    unsigned short typeTag;  // 00  src: GUESS (medium)
-    unsigned char _pad_2[0x6];
-    float floatValue;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141497700_dstElemFloat) == 0x10, "Struct_141497700_dstElemFloat layout");
 }
 namespace {
 // Struct_141497700_dstElemInt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -203,7 +166,7 @@ int BSScript__BoundScript__SimpleValue::FromFloat(float value /* src: GUESS (low
 void* BSScript__BoundScript__SimpleValue::SimpleValue(void* srcRec__p) {
     SKD_FN(141497140);
     MemoryManager* dst /* src: GUESS (medium) */ = (MemoryManager*)this;
-    Struct_141497140_srcRec* srcRec /* src: GUESS (medium) */ = (Struct_141497140_srcRec*)srcRec__p;
+    MemoryManager* srcRec /* src: GUESS (medium) */ = (MemoryManager*)srcRec__p;
     MemoryManager* const self_ = dst;  // src: GUESS (medium)
     MemoryManager* dstRec = dst;  // src: GUESS (medium)
     *(unsigned short*)dstRec = *(unsigned short*)srcRec;
@@ -213,7 +176,7 @@ void* BSScript__BoundScript__SimpleValue::SimpleValue(void* srcRec__p) {
         BSFixedString_ctor_b1040(&dstRec->heaps, &srcRec->heaps);  // src: GUESS (low)
         return dstRec;  // src: GUESS (low)
     } else if (type - 0xB > 4) {
-        *(long long*)&self_->heaps = srcRec->heaps;
+        *(long long*)&self_->heaps = (long long)srcRec->heaps;
         self_->allowOtherContextAllocs = srcRec->allowOtherContextAllocs;
         return dstRec;  // src: GUESS (low)
     } else {
@@ -235,7 +198,7 @@ void* BSScript__BoundScript__SimpleValue::SimpleValue(void* srcRec__p) {
             } else {
                 size_t byteOff = 0;  // src: GUESS (low)
                 do {
-                    char* srcArray = srcRec->allowOtherContextAllocs;  // src: GUESS (medium)
+                    char* srcArray = (char *)srcRec->allowOtherContextAllocs;  // src: GUESS (medium)
                     if (*(unsigned short*)dstRec == 0xC)
                         BSFixedString_assign_b11e0((char*)ARRAY_ELEMENT(Struct_Holder_cap_el, dstArray, (unsigned int)elemIndex), (char*)ARRAY_ELEMENT(Struct_Holder_cap_el, srcArray, (unsigned int)elemIndex));
                     else
@@ -541,10 +504,10 @@ void BSScript__BoundScript__SimpleValue::DestructValue(VariantBufferDescriptor* 
 // sub_141497660: variant of type 3 -> out = dword at +8, else 0.
 void BSScript__BoundScript__SimpleValue::AsInt(int* out /* src: GUESS (medium) */) {
     SKD_FN(141497660);
-    Struct_141497660_variant* variant /* src: GUESS (medium) */ = (Struct_141497660_variant*)this;
+    BSScript__BoundScript__SimpleValue* variant /* src: GUESS (medium) */ = this;
     // Tag word at +0; only type 3 carries the int payload at +8.
     if (variant->type == 3)
-        *out = variant->data;
+        *out = (*(int*)&variant->data);
     else
         *out = 0;
 }
@@ -555,7 +518,7 @@ void BSScript__BoundScript__SimpleValue::AsInt(int* out /* src: GUESS (medium) *
 // contents, resizes to the source count, then writes each element as a tagged variant (1=int64/ref, 2=object, 3=int, 4=float, 5=bool).
 char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /* src: GUESS (medium) */) {
     SKD_FN(141497700);
-    Struct_141497700_srcArray* srcArray /* src: GUESS (medium) */ = (Struct_141497700_srcArray*)this;
+    BSScript__BoundScript__SimpleValue* srcArray /* src: GUESS (medium) */ = this;
     char* dstElem = (char*)dstArray->data;  // src: GUESS (medium)
     unsigned elemIndex = 0;  // src: GUESS (medium)
     if (dstElem) {
@@ -574,7 +537,7 @@ char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /
     unsigned result = *(unsigned short*)srcArray - 0xB;  // src: GUESS (medium)
     if (result > 4)
         return result;
-    unsigned srcCount = srcArray->count;  // src: GUESS (medium)
+    unsigned srcCount = (*(unsigned int*)&srcArray->data);  // src: GUESS (medium)
     if (!srcCount) {
         char* dstElemCursor = (char*)dstArray->data;  // src: GUESS (medium)
         if (dstElemCursor) {
@@ -658,10 +621,10 @@ char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /
                 result = (unsigned short)(*(unsigned short*)srcArray - 0xE);
                 if (*(unsigned short*)srcArray == 0xE) {
                     float floatValue = *(float*)(srcOffset4 + srcArray->elements);  // src: GUESS (medium)
-                    Struct_141497700_dstElemFloat* dstElemFloat = (Struct_141497700_dstElemFloat*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
+                    BSScript__Variable* dstElemFloat = (BSScript__Variable*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
                     result = ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemFloat);
-                    dstElemFloat->typeTag = 4;
-                    dstElemFloat->floatValue = floatValue;
+                    (*(unsigned short*)&dstElemFloat->typeTag) = 4;
+                    dstElemFloat->value = floatValue;
                 } else if (*(unsigned short*)srcArray == 0xF) {
                     bool boolValue = *(long long*)(srcOffset8 + srcArray->elements) != 0;  // src: GUESS (medium)
                     Struct_141497700_dstElemBool* dstElemBool = (Struct_141497700_dstElemBool*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)

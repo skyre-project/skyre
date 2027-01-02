@@ -12,12 +12,6 @@ struct Opaque_140c3d7b0_key;
 namespace {
 // Struct_140c3d7b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of LOCALNAMESPACE::hkNativeResource at the same offsets
-struct Struct_140c3d7b0_self {
-    unsigned char _pad_0[0x20];
-    long long contents;                    // 20
-    long long contentsTypeName;                    // 28
-};
-static_assert(sizeof(Struct_140c3d7b0_self) == 0x30, "Struct_140c3d7b0_self layout");
 }
 extern "C" void* DAT_143260f70;
 extern "C" char* hkClass_isSuperClass(void* a, void* b, void* c);
@@ -40,7 +34,7 @@ void LOCALNAMESPACE__hkNativeResource::callDestructors() {
 // sub_140c3d7b0: virtual lookup chain on global object; returns 0 on success else *(a1+0x20)
 long long LOCALNAMESPACE__hkNativeResource::getContentsPointer(void* key__p) {
     SKD_FN(140c3d7b0);
-    Struct_140c3d7b0_self* self /* src: GUESS (low) */ = (Struct_140c3d7b0_self*)this;
+    LOCALNAMESPACE__hkNativeResource* self /* src: GUESS (low) */ = this;
     Opaque_140c3d7b0_key* key /* src: GUESS (low) */ = (Opaque_140c3d7b0_key*)key__p;
     char flag;  // src: GUESS (low) out-param for sub_140ab1720
     hkDefaultClassNameRegistry* manager;  // src: GUESS (medium) result of virtual getter on global [retyped manager -> hkDefaultClassNameRegistry: GUESS (confidence: medium), read off the code]
@@ -54,5 +48,5 @@ long long LOCALNAMESPACE__hkNativeResource::getContentsPointer(void* key__p) {
             return 0;
         }
     }
-    return self->contents;
+    return (long long)self->contents;
 }

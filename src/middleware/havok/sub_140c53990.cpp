@@ -1,6 +1,7 @@
 // name: hkQuaternion_UnpackSmallestThree  // src: GUESS (confidence: medium) (smallest-three packed quaternion: the largest component is dropped, its index is stored in two bits, and it is rebuilt from unit length)
 // sub_140c53990: reads a quaternion packed into three 16-bit fields and writes its four float components; the function returns the slot the second stored component went to, plus one.
 
+#include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -50,7 +51,7 @@ extern "C" long long sub_140c53990(const PackedQuat* packed /* src: GUESS (high)
     __m128 squares = _mm_mul_ps(*outQuat, *outQuat);
     __m128 pairs = _mm_add_ps(_mm_shuffle_ps(squares, squares, 0x4E), squares);
     __m128 total = _mm_add_ps(_mm_shuffle_ps(pairs, pairs, 0xB1), pairs);
-    float rest = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(kFloat_1_copy10 - _mm_cvtss_f32(total))));
+    float rest = sqrtf(kFloat_1_copy10 - _mm_cvtss_f32(total));
     outQuat->m128_f32[omitted] = rest;
     if (negative)
         outQuat->m128_f32[omitted] = -rest;

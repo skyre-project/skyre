@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 
@@ -15,18 +16,11 @@ struct Struct_141343c60_callback {
 };
 static_assert(sizeof(Struct_141343c60_callback) == 0x10, "Struct_141343c60_callback layout");
 
-// Struct_141343c60_refcount: control block of a shared pointer; src: SHAPE (uses at 8, weaks at C, vtbl slots destroy/delete)
-struct Struct_141343c60_refcount {
-    void** vtbl;                        // 00
-    volatile long uses;                 // 08  // src: GUESS (confidence: high) (decremented first, then slot 0)
-    volatile long weaks;                // 0C  // src: GUESS (confidence: high) (decremented second, then slot 1)
-};
-static_assert(offsetof(Struct_141343c60_refcount, weaks) == 0xC, "Struct_141343c60_refcount layout");
 
 // Struct_141343c60_shared: a shared pointer filled by sub_1413dd6b0; src: SHAPE
 struct Struct_141343c60_shared {
     void* object;                        // 00
-    Struct_141343c60_refcount* control;  // 08
+    std__Ref_count_base* control;  // 08
 };
 static_assert(sizeof(Struct_141343c60_shared) == 0x10, "Struct_141343c60_shared layout");
 
@@ -152,14 +146,14 @@ __forceinline const char* DataOrInline(char* begin, char* end, char* inlineBuffe
 }
 
 __forceinline void ReleaseShared(Struct_141343c60_shared* shared) {
-    Struct_141343c60_refcount* control = shared->control;
+    std__Ref_count_base* control = shared->control;
     if (!control)
         return;
-    if (_InterlockedExchangeAdd(&control->uses, -1) != 1)
+    if (_InterlockedExchangeAdd((long*)&control->useCount, -1) != 1)
         return;
-    ((void (*)(void*))control->vtbl[0])(control);
-    if (_InterlockedExchangeAdd(&control->weaks, -1) == 1)
-        ((void (*)(void*))control->vtbl[1])(control);
+    ((void (*)(void*))((void **)control->vtbl)[0])(control);
+    if (_InterlockedExchangeAdd((long*)&control->weakCount, -1) == 1)
+        ((void (*)(void*))((void **)control->vtbl)[1])(control);
 }
 
 __forceinline void DestroyResponse(Struct_141343c60_response* response) {

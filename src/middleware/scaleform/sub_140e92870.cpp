@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Conditional slot acquire/move keyed by a3 (sub_140e92870).
 #include <windows.h>
+#include "types/GTessellator.h"
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_140e92870_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GTessellator, field names from there)
-struct Struct_140e92870_a1 {
-    unsigned char _pad_0[0x40];
-    long long VisibleStyles;  // 40
-};
-static_assert(sizeof(Struct_140e92870_a1) == 0x48, "Struct_140e92870_a1 layout");
-}
 
 namespace {
 // Struct_140e92870_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -44,7 +36,7 @@ struct OW {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140e92870(Struct_140e92870_a1* self, Struct_140e92870_a2* object /* src: GUESS (low) */, int style /* src: GUESS (medium) */) {
+extern "C" long long sub_140e92870(GTessellator* self, Struct_140e92870_a2* object /* src: GUESS (low) */, int style /* src: GUESS (medium) */) {
     Struct_140e92870_result* result = (Struct_140e92870_result*)self->VisibleStyles;
     int unk14 = style;
     if (*(char*)((unsigned int)style + (long long)result)) {

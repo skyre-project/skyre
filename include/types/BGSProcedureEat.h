@@ -66,7 +66,7 @@ struct BGSProcedureEat : public BGSProcedureTyped {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Process(char*** params /* src: GUESS (medium) */); // sub_140464650
     SKD_METHOD BGSProcedureEat* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140465220
-    static SKD_METHOD void InitSDM();     // sub_1404648d0
+    static __declspec(noinline) void InitSDM();     // sub_1404648d0
 };
 
 static_assert(sizeof(BGSProcedureEat) == 0x38, "BGSProcedureEat layout");

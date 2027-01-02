@@ -2,16 +2,9 @@
 // sub_1407c6330 - push the ref-counted object *objPtr onto the pointer min-heap at heap (BSTArray: data +0, cap +8,
 // size +0x10), ordered by the float at object+0x44, and sift it up. Returns whether the slot could be reserved.
 #include "types/ActorKnowledge.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_1407c6330_objPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407c6330_objPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1407c6330_parentSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -52,7 +45,7 @@ extern "C" bool sub_1407c6330(clib::BSTArray<void>* heap /* src: GUESS (high) */
         heapData[slotIdx] = *objPtr;
         unsigned long long refObj = *objPtr;  // src: GUESS (medium) object being pushed
         if (refObj)
-            _InterlockedIncrement((volatile long*)&((Struct_1407c6330_objPtr*)refObj)->refCount[0]);  // AddRef on the pushed object
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)refObj)->refCount)[0]);  // AddRef on the pushed object
         heapData[slotIdx] = refObj;
         if (slotIdx) {
             unsigned curIdx = slotIdx;  // src: GUESS (medium) current position while sifting up

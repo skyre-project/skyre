@@ -3,6 +3,7 @@
 // sub_140d16ee0: resolve a target object, invoke its vfunc 0x48 with a local out-block, run the
 // sub_140d17b10 / sub_140d1f460 / sub_140d16900 sequence on it, then release the out-block temporaries.
 #include "types/GASObjectInterface.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASLocalFrame.h"
 #include "types/GFxASCharacter.h"
 #include "types/GASFnCall.h"
@@ -35,24 +36,6 @@ struct Struct_140d16ee0_v11 {
     unsigned short callDepth;  // 184  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d16ee0_v11) == 0x186, "Struct_140d16ee0_v11 layout");
-}
-
-namespace {
-// Struct_140d16ee0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d16ee0_v13 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d16ee0_v13) == 0x14, "Struct_140d16ee0_v13 layout");
-}
-
-namespace {
-// Struct_140d16ee0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d16ee0_v14 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d16ee0_v14) == 0x14, "Struct_140d16ee0_v14 layout");
 }
 
 namespace {
@@ -118,19 +101,19 @@ extern "C" char sub_140d16ee0(GASAsFunctionObject* self, GASFnCall* fnCall, GASL
         }
         result = (Struct_140d16ee0_v9*)f.v17;
         ((Struct_140d16ee0_v17*)f.v17)->callDepth = ((Struct_140d16ee0_v17*)f.v17)->callDepth - 1;
-        Struct_140d16ee0_v13* object = (Struct_140d16ee0_v13*)f.out[4];
+        GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)f.out[4];
         if (object) {
-            unsigned int t = object->refCount;
+            unsigned int t = object->RefCount;
             if ((t & 0x3FFFFFF) != 0) {
-                object->refCount = t - 1;
+                object->RefCount = t - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)object);
             }
         }
-        Struct_140d16ee0_v14* releasedFrame = (Struct_140d16ee0_v14*)f.out[3];
+        GRefCountBaseGC_323* releasedFrame = (GRefCountBaseGC_323*)f.out[3];
         if (releasedFrame) {
-            unsigned int t = releasedFrame->refCount;
+            unsigned int t = releasedFrame->RefCount;
             if ((t & 0x3FFFFFF) != 0) {
-                releasedFrame->refCount = t - 1;
+                releasedFrame->RefCount = t - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFrame);
             }
         }

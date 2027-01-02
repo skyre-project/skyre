@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/MagicItemTraversalFunctor.h"
 
+struct Actor;
 struct _A0xf43600f6__StopStartEquipabilityFunctor;
 
 struct _A0xf43600f6__StopStartEquipabilityFunctor_vtbl {
@@ -28,7 +29,7 @@ struct _A0xf43600f6__StopStartEquipabilityFunctor : public MagicItemTraversalFun
 
     // flat union member was: const _A0xf43600f6__StopStartEquipabilityFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    void* actor;                              // 10  // src: GUESS (confidence: high) (actor whose magic caster casts or removes the equip ability)
+    Actor* actor;                             // 10  // src: GUESS (confidence: high) (actor whose magic caster casts or removes the equip ability)  // type src: FO4_PDB
     uint8_t isStarting;                       // 18  std::uint8_t  // src: GUESS (confidence: high) (casts the equip ability when set and dispels it otherwise)
     unsigned char _pad_19[0x7];
 };

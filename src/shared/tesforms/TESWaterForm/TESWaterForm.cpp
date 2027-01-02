@@ -18,6 +18,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 // Opaque_1403065e0_editorIdBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403065e0_editorIdBuf;
@@ -464,9 +465,7 @@ void TESWaterForm::InitItemImpl() {
                     ((mgef->effectFlags >> 2) & 1) == 0) {
                     foundItem = item;
                     float val = EffectItem_GetMagnitude(item);  // src: GUESS (medium)
-                    float truncVal = (float)(int)val;  // src: GUESS (medium)
-                    if (val - truncVal < 0.0f)
-                        truncVal -= 1.0f;
+                    float truncVal = RoundDown(val);  // src: GUESS (medium)
                     *(int*)&this->resetNoiseTextures = truncVal;
                     spell = this->contactSpell;
                 }

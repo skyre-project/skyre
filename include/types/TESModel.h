@@ -40,7 +40,7 @@ struct BSAutoQueuedResourceCollection;  // classhdr: method type
 struct TESModel : public BaseFormComponent {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~TESModel();                         // slot 000
-    virtual SKD_METHOD void InitializeDataComponent() override; // slot 001  sub_1401eaaf0
+    virtual __declspec(noinline) void InitializeDataComponent() override; // slot 001  sub_1401eaaf0
     virtual SKD_METHOD void ClearDataComponent() override; // slot 002  sub_1401eabc0
     virtual void CopyComponent(BaseFormComponent* rhs) override; // slot 003  retail: sub_1401eacb0
     virtual const char* GetModel();                     // slot 004

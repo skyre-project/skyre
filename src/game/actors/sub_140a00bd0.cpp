@@ -5,15 +5,15 @@
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 
-// Opaque_140a00bd0_ignoredArg2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a00bd0_ignoredArg2;
-extern "C" unsigned long long TESNPC_GetWorstRelationship(void*);  // 1403bedf0
+// Opaque_140a00bd0_unused2: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140a00bd0_unused2;
+extern "C" long long TESNPC_GetWorstRelationship(void*);  // 1403bedf0
 extern "C" int BGSRelationship_GetRelationshipLevel_a4a80(void*);  // 1403a4a80
-extern "C" int DAT_14209a548[];
+extern "C" unsigned int DAT_14209a548[];
 
-extern "C" unsigned long long sub_140a00bd0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a00bd0_ignoredArg2* ignoredArg2 /* src: GUESS (low) */, Actor* ctx /* src: GUESS (low) */) {
-    Struct_1403a4a80* entry = (Struct_1403a4a80*)TESNPC_GetWorstRelationship(ctx->data.objectReference);  // src: GUESS (medium)
-    if (entry)
-        return BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel_a4a80(entry)];
-    return (unsigned long long)entry;
+extern "C" unsigned long long sub_140a00bd0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a00bd0_unused2* unused2 /* src: GUESS (low) */, Actor* ctx /* src: GUESS (low) */) {
+    Struct_1403a4a80* key = (Struct_1403a4a80*)TESNPC_GetWorstRelationship(ctx->data.objectReference);  // src: GUESS (medium)
+    if (key)  // null key means no table entry, return 0
+        return BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel_a4a80(key)];
+    return (unsigned long long)key;
 }

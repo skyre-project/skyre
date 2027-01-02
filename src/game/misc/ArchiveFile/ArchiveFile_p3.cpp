@@ -2,6 +2,7 @@
 // Layout: types/ArchiveFile.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ArchiveFile.cpp.
 #include "types/ArchiveFile.h"
+#include "types/Archive.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,17 +14,6 @@ struct Struct_140eb99d0_blockCache {
 static_assert(sizeof(Struct_140eb99d0_blockCache) == 0x1E8, "Struct_140eb99d0_blockCache layout");
 }
 
-namespace {
-// Struct_140eb99d0_archive: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eb99d0_archive {
-    unsigned char _pad_0[0x24];
-    int bufferReadSize;                          // 24  src: GUESS (medium)
-    int bufferPosition;                          // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x144];
-    int currentFilePos;  // 170  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140eb99d0_archive) == 0x174, "Struct_140eb99d0_archive layout");
-}
 typedef unsigned long long u64;
 extern "C" {
 char* NiFile_GetBuffer(void*);
@@ -76,12 +66,12 @@ unsigned ArchiveFile::ReadFromArchive(char* dst /* src: GUESS (medium) */, unsig
         readPos += copiedFromCache;
     }
     blockCache->pos = 0;
-    ((Struct_140eb99d0_archive*)this->archive)->bufferReadSize = 0;
+    ((Archive*)this->archive)->bufferReadSize = 0;
     if (readPos != cacheEnd) {
         // seek the backing stream to the requested position
         NiFile_seek_adc50(this->archive, readPos - cacheEnd, kInt32_1);
         outPtr = outPtr;
-        ((Struct_140eb99d0_archive*)this->archive)->currentFilePos = readPos;
+        ((Archive*)this->archive)->trueFilePos = readPos;
     }
     unsigned currentPos = this->trueFilePos;  // src: GUESS (medium)
     unsigned fileLimit = this->fileSize;  // src: GUESS (medium)
@@ -101,11 +91,11 @@ unsigned ArchiveFile::ReadFromArchive(char* dst /* src: GUESS (medium) */, unsig
         } else {
             // small request: refill the cache block, then copy out of it
             readCount = activeCache->NiFile::DiskRead(NiFile_GetBuffer(activeCache), blockSize);
-            ((Struct_140eb99d0_archive*)this->archive)->bufferPosition = 0;
+            ((Archive*)this->archive)->pos = 0;
             delivered = n;
             if (readCount < n)
                 delivered = readCount;
-            ((Struct_140eb99d0_archive*)this->archive)->bufferReadSize = readCount;
+            ((Archive*)this->archive)->bufferReadSize = readCount;
             char* refillSrc = NiFile_GetBuffer(this->archive);  // src: GUESS (medium)
             crt_memcpy(outPtr, refillSrc, delivered);
             activeCache = (ArchiveFile*)this->archive;

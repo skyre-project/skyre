@@ -124,10 +124,10 @@ void TES::LoadEffectModels() {
     RefObj* curHandles = (RefObj*)this->preloadedDefaultModels;  // src: GUESS (medium) previous TES+0x178 value
     if (curHandles != handles) {
         if (handles) _InterlockedIncrement(&handles->rc);
-        this->preloadedDefaultModels = handles;
+        this->preloadedDefaultModels = (QueuedFile*)handles;
         if (curHandles) relVt0(curHandles);
     }
-    QueuedFile* owner = (QueuedFile*)(this->preloadedDefaultModels);  // src: GUESS (medium) owner passed to the effect ctor
+    QueuedFile* owner = this->preloadedDefaultModels;  // src: GUESS (medium) owner passed to the effect ctor
     // queue descriptor for both nifs (rsp+0x40 in retail): {0, 3, 0x01010001} -- was not passed at all, so
     // sub_14020ca20 read through a garbage third argument (the New Game / coc crash at address 1)
     struct {

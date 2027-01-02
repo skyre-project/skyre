@@ -116,7 +116,7 @@ struct TESObjectLAND : public TESForm, public TESChildCell {
     LandTextureLayerData* loadedData;         // 40  LoadedLandData*  (retail code: LandTextureLayerData)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Construct();                       // sub_1402a8ff0
+    __declspec(noinline) void* Construct();                       // sub_1402a8ff0
     SKD_METHOD char BelongsInGroup(unsigned int* group, char allowParentGroups, bool currentOnly);           // sub_1402aa320
     SKD_METHOD float GetDefaultTexturePercent(int quad /* src: GUESS (high) */, int idx /* src: GUESS (high) */); // sub_1402aae40
     SKD_METHOD void SetTexturePercent(unsigned char quadrant /* src: GUESS (medium) */, unsigned short texelIdx /* src: GUESS (medium) */, unsigned short layerSlot /* src: GUESS (medium) */, float alpha /* src: GUESS (medium) */); // sub_1402aaf70
@@ -157,7 +157,7 @@ struct TESObjectLAND : public TESForm, public TESChildCell {
     SKD_METHOD __int64 GetWorldCellXY(float* outX /* src: GUESS (medium) */, float* outY /* src: GUESS (medium) */); // sub_1402ad0e0
     SKD_METHOD float GetWorldCellX();                   // sub_1402ad160
     SKD_METHOD float GetWorldCellY();                   // sub_1402ad1c0
-    SKD_METHOD void SetCell(TESObjectCELL* obj);        // sub_1402ad240
+    __declspec(noinline) void SetCell(TESObjectCELL* obj);        // sub_1402ad240
     __declspec(noinline) char CreateLandscape();                  // sub_1402b2a80
     SKD_METHOD void UpdateCullState();                  // sub_1402aee30
     SKD_METHOD bool GetLandColor(const clib::NiPoint3* position /* src: GUESS (high) */, clib::NiColorA* result /* src: GUESS (high) */);             // sub_1402b09e0

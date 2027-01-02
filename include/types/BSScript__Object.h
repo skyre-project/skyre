@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__ObjectTypeInfo;
 struct BSScript__IVMSaveLoadInterface;  // classhdr: method type
 struct BSMemStorage;  // classhdr: method type
 struct BSScript__IVirtualMachine;  // classhdr: method type
@@ -21,7 +22,7 @@ struct BSScript__Object {
 
     uint32_t constructed;                     // 00  std::uint32_t
     unsigned char _pad_4[0x4];
-    void* type;                               // 08  BSTSmartPointer<ObjectTypeInfo>
+    BSScript__ObjectTypeInfo* type;           // 08  BSTSmartPointer<ObjectTypeInfo>  // type src: FO4_PDB
     clib::BSFixedString currentState;         // 10  BSFixedString
     void* lockStructure;                      // 18
     uint64_t handle;                          // 20  volatile VMHandle

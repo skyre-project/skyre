@@ -39,7 +39,7 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
         if (buf && c) {
             self->numUOffsetKeys = c;
-            self->uOffsetKeys = buf;
+            self->uOffsetKeys = (NiFloatKey*)buf;
             self->uOffsetType = idx;
             self->uOffsetSize = NiAnimationKey_ms_keysizes[idx];
         } else {
@@ -66,7 +66,7 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
         if (buf && c) {
             self->numVOffsetKeys = c;
-            self->vOffsetKeys = buf;
+            self->vOffsetKeys = (NiFloatKey*)buf;
             self->vOffsetType = idx;
             self->vOffsetSize = NiAnimationKey_ms_keysizes[idx];
         } else {
@@ -92,7 +92,7 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
         if (buf && c) {
             self->numUTilingKeys = c;
-            self->uTilingKeys = buf;
+            self->uTilingKeys = (NiFloatKey*)buf;
             self->uTilingType = idx;
             self->uTilingSize = NiAnimationKey_ms_keysizes[idx];
         } else {
@@ -119,7 +119,7 @@ extern "C" void sub_140f89100(NiUVData* self, NiStream* ctx /* src: GUESS (low) 
         }
         if (buf && c) {
             self->numVTilingKeys = c;
-            self->vTilingKeys = buf;
+            self->vTilingKeys = (NiFloatKey*)buf;
             self->vTilingType = idx;
             self->vTilingSize = NiAnimationKey_ms_keysizes[idx];
         } else {

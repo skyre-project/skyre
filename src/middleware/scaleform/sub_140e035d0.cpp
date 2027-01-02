@@ -1,14 +1,7 @@
 // name: GHashSetBase<unsigned int>::add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts a 32-bit key into its chained place)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Open-addressing hash-table insert: grow if needed, then place (key=a4) and return *a3.
-
-namespace {
-// Struct_140e035d0_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140e035d0_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140e035d0_tb_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -17,15 +10,6 @@ struct Struct_140e035d0_tb_el {
     unsigned long long nextInChain;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e035d0_tb_el) == 0x18, "Struct_140e035d0_tb_el layout");
-}
-
-namespace {
-// Struct_140e035d0_tb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e035d0_tb {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e035d0_tb) == 0x10, "Struct_140e035d0_tb layout");
 }
 
 namespace {
@@ -56,7 +40,7 @@ extern "C" void GHashSetBase_unsigned_int_setRawCapacity(void* tbl, __int64 phea
 
 extern "C" __int64 sub_140e035d0(long long* self, __int64 pmemAddr /* src: GUESS (medium) */, unsigned int* key /* src: GUESS (medium) */, unsigned __int64 hashValue /* src: GUESS (medium) */) {
     if (*self) {
-        unsigned __int64 mask = *(unsigned __int64*)&((Struct_140e035d0_self*)(*self))->sizeMask;
+        unsigned __int64 mask = *(unsigned __int64*)&((GHashSetBase__TableType*)(*self))->SizeMask;
         if (5ULL * *(unsigned __int64*)*self <= 4 * mask + 4)
             goto LABEL_6;
         GHashSetBase_unsigned_int_setRawCapacity(self, pmemAddr, 2 * mask + 2);
@@ -64,9 +48,9 @@ extern "C" __int64 sub_140e035d0(long long* self, __int64 pmemAddr /* src: GUESS
         GHashSetBase_unsigned_int_setRawCapacity(self, pmemAddr, 8);
     }
 LABEL_6:
-    unsigned __int64 homeSlot = *(unsigned __int64*)&((Struct_140e035d0_self*)(*self))->sizeMask & hashValue;
+    unsigned __int64 homeSlot = *(unsigned __int64*)&((GHashSetBase__TableType*)(*self))->SizeMask & hashValue;
     ++*(unsigned __int64*)*self;
-    Struct_140e035d0_tb* tb = (Struct_140e035d0_tb*)*self;
+    GHashSetBase__TableType* tb = (GHashSetBase__TableType*)*self;
     unsigned __int64 unk10 = ((Struct_140e035d0_tb_el*)tb)[homeSlot].nextInChain;
     Struct_140e035d0_slot* slot = (Struct_140e035d0_slot*)((Struct_140e035d0_tb_el*)tb)[homeSlot].unk00;
     __int64 result;
@@ -76,7 +60,7 @@ LABEL_6:
     } else {
         unsigned __int64 freeSlot = homeSlot;
         do
-            freeSlot = tb->sizeMask & (freeSlot + 1);
+            freeSlot = tb->SizeMask & (freeSlot + 1);
         while (((Struct_140e035d0_tb_el*)tb)[freeSlot].nextInChain != 0xFFFFFFFFFFFFFFFEULL);
         Struct_140e035d0_v16* unk00 = (Struct_140e035d0_v16*)((Struct_140e035d0_tb_el*)tb)[freeSlot].unk00;
         unsigned __int64 unk18 = slot->homeSlot;

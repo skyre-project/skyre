@@ -1,6 +1,7 @@
 // RefrInteraction: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/RefrInteraction.h
 #include "types/RefrInteraction.h"
+#include "engine_views.h"
 #include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "types/MountInteraction.h"
@@ -67,13 +68,6 @@ struct RefTmp {
     operator void*() const { return p; }
 };
 }
-namespace {
-// Struct_14078d010_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078d010_refPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-}
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx /* src: GUESS (low) */);  // 1401573e0
 extern "C" bool TESObjectREFR_GetInteraction(Actor* self, long long* p /* src: GUESS (low) */);  // 1402e6710
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock /* src: GUESS (low) */);  // 140ce3250
@@ -100,41 +94,48 @@ struct RefHold {
     }
 };
 }
-namespace {
-// Struct_14078d610_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14078d610_p {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14078d610_p) == 0x78, "Struct_14078d610_p layout");
-}
 // Opaque_14078d610_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14078d610_arg;
 extern "C" unsigned DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void*, void*);  // 1402676c0
 extern "C" void ExtraDataList_SetInteraction(void*, void*);  // 1401739a0
 
+extern "C" unsigned* Actor_GetActorHandle(TESObjectREFR* actor, unsigned* handle) throw(...);  // 140687400
+extern "C" void sub_14078c520(void* interaction);  // the destructor of the base class: its vtable
+namespace {
+struct InteractionBase {
+    const void* vtbl;
+    long refCount;
+    __forceinline InteractionBase() : refCount(0) { vtbl = vtbl_14192d890; }
+    ~InteractionBase() { sub_14078c520(this); }
+};
+struct InteractionHandle {
+    unsigned value;
+    __forceinline InteractionHandle() : value(0) {}
+    __forceinline void operator=(const InteractionHandle& other) { value = other.value; }
+};
+struct InteractionConstructor : InteractionBase {
+    InteractionHandle actor;
+    InteractionHandle targetRefr;
+    char synced;
+
+    __forceinline InteractionConstructor(TESObjectREFR* first, TESObjectREFR* second) : synced(0) {
+        unsigned handle[2];
+        targetRefr = *(const InteractionHandle*)Actor_GetActorHandle(first, handle);
+        actor = *(const InteractionHandle*)second->GetHandle(handle);
+    }
+};
+}
+
 // sub_14078c580  name: RefrInteraction::RefrInteraction  // src: FO4_PDB (RefrInteraction::RefrInteraction, vtref sim 0.82)
-// sub_14078c580 -- RefrInteraction constructor(this, refA, refB): handle of A at +0x14, handle of B at +0x10
 RefrInteraction* RefrInteraction::Construct(TESObjectREFR* arActor /* name src: FO4_PDB */, TESObjectREFR* arTargetRefr /* name src: FO4_PDB */) {
     SKD_FN(14078c580);
-    RefrInteraction* self /* src: GUESS (high) */ = (RefrInteraction*)this;
-    this->_refCount = 0;
-    (*(void**)self) = vtbl_14192d890;
-    (*(long long*)&self->actor) = 0;
-    *(char*)&this->synced = 0;
-    char handleBuf[8];  // src: GUESS (medium) scratch buffer passed to both lookups
-    try {
-        unsigned* handle = ((Actor*)arActor)->GetActorHandle((unsigned*)handleBuf);  // src: GUESS (medium)
-        this->targetRefr = *handle;
-        handle = arTargetRefr->GetHandle((unsigned*)handleBuf);
-        this->actor = *handle;
-    } catch (...) { throw; }
-    return (RefrInteraction*)self;  // src: GUESS (low)
+    ((InteractionConstructor*)this)->InteractionConstructor::InteractionConstructor(arActor, arTargetRefr);
+    return this;
 }
 
 // sub_14078d9e0  name: RefrInteraction::~RefrInteraction  // src: COMMONLIB (vtable slot 0x0: ~RefrInteraction() override)
-// SyncQueueObj scalar deleting dtor (sub_14078d9e0): set vtable, optionally free 0x20 bytes.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 RefrInteraction* RefrInteraction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14078d9e0);
     void** self /* src: GUESS (high) */ = (void**)this;
@@ -171,7 +172,7 @@ int RefrInteraction::Desync(Actor* self) {
             result = ((char (*)(void*, unsigned int, unsigned int))(*(const RefrInteraction_vtbl**)ref)->DesyncImpl)((void*)ref, 0, 0);  // class: GUESS (confidence: medium) (read, not recorded)
         if (ref) {
             // drop our reference; call slot 0 when the count hits zero
-            volatile Struct_14078d010_refPtr* refPtr = (Struct_14078d010_refPtr*)ref;  // src: GUESS (low)
+            volatile CountedObject* refPtr = (CountedObject*)ref;  // src: GUESS (low)
             long refCount = _InterlockedExchangeAdd((volatile long*)&refPtr->refCount, -1);  // src: GUESS (low)
             if (refCount == 1)
                 result = (char)((PolymorphicObject*)refPtr)->DeletingDtor(1);
@@ -210,7 +211,7 @@ void RefrInteraction::ClearHelper(void* arg__p) {
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&id, &owner.p);
     if (owner.p) {
         NiP t;  // src: GUESS (low) (temporary NiPointer released after call)
-        ExtraDataList_SetInteraction(((Struct_14078d610_p*)owner.p)->extraList, &t.p);
+        ExtraDataList_SetInteraction(&((TESObjectREFR*)owner.p)->extraList, &t.p);
     }
     {
         NiP outPtr;  // src: GUESS (low) (NiPointer returned by vfunc[6])

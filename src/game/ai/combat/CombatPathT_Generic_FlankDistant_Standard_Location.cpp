@@ -19,15 +19,6 @@
 #include "types/Struct_CombatPathT_request.h"
 
 namespace {
-// Struct_140893e90_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140893e90_handle {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140893e90_handle) == 0x10, "Struct_140893e90_handle layout");
-}
-
-namespace {
 // Struct_140893e90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140893e90_this {
     unsigned char _pad_0[0x78];
@@ -138,13 +129,13 @@ long long CombatPathT_Generic_FlankDistant_Standard_Location::SaveGame_140893e90
         ((CombatPath*)this)->CombatPath::SaveGame(buf);
         PathingStreamSaveGame_ctor((char*)&h, (char*)buf);
         // Take a reference (refcount at +8) on the handle before using it.
-        Struct_140893e90_handle* handle = (Struct_140893e90_handle*)this->request;  // src: GUESS (medium)
+        CombatPathingRequest* handle = this->request;  // src: GUESS (medium)
         if (handle)
-            _InterlockedIncrement((volatile long*)handle->refCount);
+            _InterlockedIncrement((volatile long*)&handle->_refCount);
         (*(void (**)(void*, void*))(*(char**)&h + 0x60))(&h, &handle);
         // handleVtbl aliases the same object; its slot 0 is the release path.
         void (***handleVtbl)(void*, int) = (void (***)(void*, int))handle;  // src: GUESS (medium)
-        if (handle && _InterlockedExchangeAdd((volatile long*)handle->refCount, -1) == 1)
+        if (handle && _InterlockedExchangeAdd((volatile long*)&handle->_refCount, -1) == 1)
             ((PolymorphicObject*)handleVtbl)->DeletingDtor(1);
     }
     sub_14089b620((char*)&this->unk40, buf);
@@ -155,26 +146,26 @@ long long CombatPathT_Generic_FlankDistant_Standard_Location::SaveGame_140893e90
 long long CombatPathT_Generic_FlankDistant_Standard_Location::LoadGame_140893f40(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140893f40);
     void* handle[4];  // src: GUESS (medium)
-    Struct_140893e90_handle* rawObj;  // src: GUESS (medium)
+    CombatPathingRequest* rawObj;  // src: GUESS (medium)
     ((CombatPath*)this)->CombatPath::LoadGame(stream);
     PathingStreamLoadGame_ctor((char*)handle, (char*)stream);
     rawObj = 0;
     (*(void (**)(void*, void**))(*(char**)handle + 0x68))(handle, (void**)&rawObj);
-    Struct_140893e90_handle* newObj = rawObj;  // src: GUESS (medium)
+    CombatPathingRequest* newObj = rawObj;  // src: GUESS (medium)
     if (newObj)
-        _InterlockedIncrement((volatile long*)newObj->refCount);
-    Struct_140893e90_handle* oldObj = (Struct_140893e90_handle*)this->request;  // src: GUESS (medium)
+        _InterlockedIncrement((volatile long*)&newObj->_refCount);
+    CombatPathingRequest* oldObj = this->request;  // src: GUESS (medium)
     if (newObj != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)newObj->refCount);
+            _InterlockedIncrement((volatile long*)&newObj->_refCount);
         this->request = newObj;
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)oldObj->refCount, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
-    if (newObj && _InterlockedExchangeAdd((volatile long*)newObj->refCount, -1) == 1)
+    if (newObj && _InterlockedExchangeAdd((volatile long*)&newObj->_refCount, -1) == 1)
         ((PolymorphicObject*)newObj)->DeletingDtor(1);
     void* rawRef = rawObj;  // src: GUESS (low)
-    if (rawObj && _InterlockedExchangeAdd((volatile long*)rawObj->refCount, -1) == 1)
+    if (rawObj && _InterlockedExchangeAdd((volatile long*)&rawObj->_refCount, -1) == 1)
         ((PolymorphicObject*)rawRef)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(handle);
     stream->LoadDataEndian(&this->unk40, 0xCu);
@@ -237,7 +228,7 @@ unsigned int CombatPathT_Generic_FlankDistant_Standard_Location::ResolveDestinat
     RefGuard holder;  // src: GUESS (medium) (ref-counted guard over the +0x38 object)
     holder.p = this->request;
     if (holder.p)
-        _InterlockedIncrement((volatile long*)((Struct_140893e90_handle*)holder.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CombatPathingRequest*)holder.p)->_refCount);
     bool ok = CombatPathManager_QueueRequest(CombatPathManager_pInstance, this, &holder.p);  // src: GUESS (medium) (manager lookup result)
     return (unsigned int)(unsigned char)(ok);
 }
@@ -269,7 +260,7 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::SetPathingRequest() {
         return this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return request;  // ((char*)this): GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldRequest)->_refCount, -1) == 1)
@@ -301,7 +292,7 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::CopyOnWriteRequest() {
         return this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!previous)
         return request;  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)(previous + 8), -1) == 1)

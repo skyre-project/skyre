@@ -157,19 +157,6 @@ struct Struct_1402a78a0_ownerHolder {
 };
 static_assert(sizeof(Struct_1402a78a0_ownerHolder) == 0x38, "Struct_1402a78a0_ownerHolder layout");
 }
-namespace {
-// Struct_1402a78a0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a78a0_owner {
-    unsigned char _pad_0[0x10];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    void* keys;                        // 18  src: GUESS (low) (field of NiColorData)
-    unsigned int capacity;                 // 20  src: GUESS (low)
-    unsigned char keySize;                // 24  src: GUESS (low) (field of NiColorData)
-    unsigned char _pad_25[0x3];
-};
-static_assert(sizeof(Struct_1402a78a0_owner) == 0x28, "Struct_1402a78a0_owner layout");
-}
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" void __cdecl NiLinColorKey_ctor(void* p);  // 1402a8ae0
@@ -237,7 +224,6 @@ long long* TESImageSpaceModifier::Construct() {
 }
 
 // sub_1402a6d30  name: TESImageSpaceModifier::~TESImageSpaceModifier  // src: FO4_PDB (order: between 1402a6bc0 and 1402a6fb0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 532, here 505)
-// Teardown: resets vtable, releases 13 refcounted members at 0x268..0x2c8, frees array at 0x118, tail-calls base dtor.
 void TESImageSpaceModifier::Destruct() {
     SKD_FN(1402a6d30);
     // reset vtable to the base form vtable before releasing members
@@ -434,7 +420,7 @@ void TESImageSpaceModifier::MakeDefaultGetHit() {
 }
 
 // sub_1402a8df0  name: TESImageSpaceModifier::`scalar deleting destructor'  // src: FO4_PDB (order: between 1402a8db0 and 1402a8e70; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-// sub_1402a8df0: init base object at this, if (flags & 1) sized-free(this, 0x2e0); return this
+// sub_1402a8df0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESImageSpaceModifier* TESImageSpaceModifier::DeletingDtor(unsigned int flags) {
     SKD_FN(1402a8df0);
     this->Destruct();
@@ -484,14 +470,14 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     float ratio = g_Main_OnIdle_float / (this->data).duration;  // src: GUESS (medium)
     if (ratio == 0.0f || ratio == 1.0f)
         return 0;
-    Struct_1402a78a0_owner* owner = (Struct_1402a78a0_owner*)ownerHolder->ref;  // src: GUESS (medium)
+    NiColorData* owner = (NiColorData*)ownerHolder->ref;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     unsigned int capacity;  // src: GUESS (medium)
     char* data;  // src: GUESS (medium)
     unsigned char flag;  // src: GUESS (low)
     if (owner) {
-        count = owner->count;
-        capacity = owner->capacity;
+        count = owner->numKeys;
+        capacity = owner->type;
         flag = owner->keySize;
         data = (char*)owner->keys;
     } else {

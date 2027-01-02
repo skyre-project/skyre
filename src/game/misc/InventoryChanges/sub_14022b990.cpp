@@ -7,6 +7,8 @@
 //   actor (0x3e) and flag +0x19 is clear. Runs under TLS alloc-tag 0x62.
 #include "mem_context.h"
 #include "types/TESObjectWEAP.h"
+#include "types/_nested.h"
+#include "types/Actor.h"
 #include "types/InventoryEntryData.h"
 #include "types/TESBoundObject.h"
 #include "types/MemoryManager.h"
@@ -18,36 +20,11 @@
 #include "types/InventoryChanges.h"
 
 namespace {
-// Struct_14022b990_second: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
-struct Struct_14022b990_second {
-    unsigned char _pad_0[0x8];
-    void* next;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14022b990_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14022b990_actor {
-    unsigned char _pad_0[0x200];
-    unsigned int equippedWeight;  // 200  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14022b990_actor) == 0x204, "Struct_14022b990_actor layout");
-}
-
-namespace {
 struct Struct_14022b990_i;
 }
 
 // Opaque_14022b990_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14022b990_a4;
-
-namespace {
-// Struct_14022b990_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14022b990_e {
-    void* object;  // 00  src: GUESS (low) (field of InventoryEntryData)
-};
-static_assert(sizeof(Struct_14022b990_e) == 0x8, "Struct_14022b990_e layout");
-}
 
 namespace {
 // Struct_14022b990_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,24 +33,6 @@ struct Struct_14022b990_i {
     Struct_14022b990_i* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b990_i) == 0x10, "Struct_14022b990_i layout");
-}
-
-namespace {
-// Struct_14022b990_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14022b990_v29 {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_14022b990_v29) == 0x10, "Struct_14022b990_v29 layout");
-}
-
-namespace {
-// Struct_14022b990_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14022b990_tail {
-    void* list;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14022b990_tail) == 0x10, "Struct_14022b990_tail layout");
 }
 
 extern "C" long long BaseExtraList_GetExtraByType_0x6a(void*);  // 140171680
@@ -154,7 +113,7 @@ __forceinline void pushFront(void** head, void* item) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, Opaque_14022b990_a4* a4, char keepFlag /* src: GUESS (low) */) {
     AutoMemContext tag(MC_GAME_INVENTORY);
-    Struct_14022b990_actor* actor = 0;  // src: GUESS (medium) -- owner when it is an actor (0x3e)
+    Actor* actor = 0;  // src: GUESS (medium) -- owner when it is an actor (0x3e)
     int oldCount = 0;  // src: GUESS (medium) -- entry count before this add
     self->changed = true;
     TESObjectREFR* owner = self->owner;
@@ -175,7 +134,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         char go = 1;
         if (n) {
             while (go) {
-                Struct_14022b990_e* e = (Struct_14022b990_e*)n[0];
+                InventoryEntryData* e = (InventoryEntryData*)n[0];
                 if (e && *(void**)e->object == want)
                     go = 0;
                 else
@@ -246,19 +205,19 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
             }
         }
         {
-            Struct_14022b990_tail* tail = (Struct_14022b990_tail*)self->entryList;
+            clib::BSSimpleList<void *>* tail = (clib::BSSimpleList<void *>*)self->entryList;
             if (entry) {
-                for (Struct_14022b990_i* i = (Struct_14022b990_i*)tail->next; i; i = i->next) tail = (Struct_14022b990_tail*)i;
-                if (tail->list) {
+                for (Struct_14022b990_i* i = (Struct_14022b990_i*)tail->next; i; i = i->next) tail = (clib::BSSimpleList<void *>*)i;
+                if (tail->item) {
                     void** n = (void**)mmAlloc(0x10);
                     if (n) {
                         n[0] = entry;
                         *(void**)&((InventoryEntryData*)n)->extraLists = 0;
-                        tail->next = n;
+                        tail->next = (clib::BSSimpleList<void *> *)n;
                     } else
                         tail->next = 0;
                 } else {
-                    tail->list = entry;
+                    tail->item = entry;
                 }
             }
         }
@@ -271,19 +230,19 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
         oldCount = prevCount;
         entry->countDelta = prevCount + count;
         if (!TESObjectREFR_GetRefPersists(ref)) {
-            Struct_14022b990_tail* dupScan = (Struct_14022b990_tail*)entry->extraLists;
+            clib::BSSimpleList<void *>* dupScan = (clib::BSSimpleList<void *>*)entry->extraLists;
             char canMerge = 1;
             bool dropNew = false;
             if (dupScan) {
                 for (;;) {
-                    Struct_14022b990_v29* candidateList = (Struct_14022b990_v29*)dupScan->list;
+                    ExtraDataList* candidateList = (ExtraDataList*)dupScan->item;
                     if (!candidateList) break;
                     if (!canMerge) {
                         dropNew = true;
                         break;
                     }
                     if (!extraList || ExtraDataList_CompareListForContainer(extraList, candidateList, 0) || ExtraDataList_CompareListForContainer(candidateList, extraList, 0)) {
-                        dupScan = (Struct_14022b990_tail*)dupScan->next;
+                        dupScan = dupScan->next;
                         if (!dupScan) break;
                         continue;
                     }
@@ -291,7 +250,7 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                         unsigned short w = ExtraDataList_GetCount_648f0(candidateList) + (short)count;
                         ExtraDataList_SetCount(candidateList, w);
                     }
-                    if (!candidateList->unk08) {
+                    if (!candidateList->_extraData.data) {
                         void** head = (void**)entry->extraLists;
                         void** second = (void**)*(void**)&((InventoryEntryData*)head)->extraLists;
                         if (second || head[0]) {
@@ -312,9 +271,9 @@ extern "C" void sub_14022b990(InventoryChanges* self /* src: GUESS (high) */, TE
                                     *(void**)&((InventoryEntryData*)cur)->extraLists = 0;
                                     ExtraDataList_dtor_c6f30(cur, 1);
                                 } else if (second) {
-                                    *(void**)&((InventoryEntryData*)head)->extraLists = ((Struct_14022b990_second*)second)->next;
+                                    *(void**)&((InventoryEntryData*)head)->extraLists = ((clib::BSSimpleList<ExtraDataList *>*)second)->next;
                                     head[0] = second[0];
-                                    ((Struct_14022b990_second*)second)->next = 0;
+                                    ((clib::BSSimpleList<ExtraDataList *>*)second)->next = 0;
                                     ExtraDataList_dtor_c6f30(second, 1);
                                 } else {
                                     head[0] = 0;
@@ -396,9 +355,9 @@ L101: {
             if (found) {
                 if (cur == head) {
                     if (second) {
-                        *(void**)&((InventoryEntryData*)head)->extraLists = ((Struct_14022b990_second*)second)->next;
+                        *(void**)&((InventoryEntryData*)head)->extraLists = ((clib::BSSimpleList<ExtraDataList *>*)second)->next;
                         head[0] = second[0];
-                        ((Struct_14022b990_second*)second)->next = 0;
+                        ((clib::BSSimpleList<ExtraDataList *>*)second)->next = 0;
                         InventoryChanges_EntryList_dtor(second, 1);
                     } else {
                         head[0] = 0;
@@ -433,8 +392,8 @@ L170:
     {
         TESObjectREFR* o = self->owner;
         if (o) {
-            if ((char)o->formType == 0x3e) actor = (Struct_14022b990_actor*)o;
-            if (actor) actor->equippedWeight = 0xbf800000;
+            if ((char)o->formType == 0x3e) actor = (Actor*)o;
+            if (actor) actor->equippedWeight = -1.0f;
         }
     }
     if (!self->isInitializingLeveledItems) {

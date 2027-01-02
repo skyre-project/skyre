@@ -8,6 +8,7 @@
 #include "types/bhkObstacleRemovalListener.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -55,7 +56,6 @@ extern "C" char* DAT_1431df208;
 extern "C" char DAT_1431ecc80[];
 extern "C" void NavMeshObstacleManager_RemoveObstacleForReference(void* self, TESObjectREFR* keyRef);  // 1404c9730
 extern "C" char* Pathing_GetFormByNumericID(char* a, char* b);  // 1404db7d0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 // BSReadWriteLock::UnlockForWrite
@@ -85,11 +85,6 @@ struct RefGuard {
     __forceinline ~RefGuard() {}
 };
 
-struct Bucket64 {
-    unsigned long long key;  // src: GUESS (medium)
-    char* val;  // src: GUESS (medium)
-    Bucket64* next;  // src: GUESS (medium)
-};
 
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -114,33 +109,18 @@ void bhkObstacleRemovalListener::entityRemovedCallback(char* keyHolder__p /* src
     Struct_1404d1360_held* held = nullptr;  // src: GUESS (medium)
     RefGuard ref;
 
-    unsigned hash = 0;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, key);
-
-    Bucket64* buckets = (Bucket64*)mgr->colObjToObstacleMap.entries;  // src: GUESS (medium)
-    if (buckets) {
-        unsigned mask = mgr->colObjToObstacleMap.capacity - 1;  // src: GUESS (medium)
-        Bucket64* b = &buckets[hash & mask];  // src: GUESS (medium)
-        if (b->next != nullptr) {
-            Bucket64* sentinel = (Bucket64*)mgr->colObjToObstacleMap.sentinel;  // src: GUESS (medium)
-            do {
-                if (b->key == key) {
-                    Struct_1404d1360_val* val = (Struct_1404d1360_val*)b->val;  // src: GUESS (medium)
-                    if (val) {
-                        held = (Struct_1404d1360_held*)val;
-                        _InterlockedIncrement((volatile long*)&val->refCount);
-                        ref.target = (char*)val;
-                    }
-                    Struct_1404d1360_inner* inner = held->obstacle;  // src: GUESS (low)
-                    unsigned id = inner->formId;  // src: GUESS (low)
-                    TESObjectREFR* res = (TESObjectREFR*)Pathing_GetFormByNumericID(Pathing_pInstance, (char*)(uintptr_t)id);  // src: GUESS (low)
-                    if (res) {
-                        NavMeshObstacleManager_RemoveObstacleForReference(mgr, res);
-                    }
-                    break;
-                }
-                b = b->next;
-            } while (b != sentinel);
+    Struct_1404d1360_val* val;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint64_t, Struct_1404d1360_val*>(mgr->colObjToObstacleMap).Find(key, val)) {
+        if (val) {
+            held = (Struct_1404d1360_held*)val;
+            _InterlockedIncrement((volatile long*)&val->refCount);
+            ref.target = (char*)val;
+        }
+        Struct_1404d1360_inner* inner = held->obstacle;  // src: GUESS (low)
+        unsigned id = inner->formId;  // src: GUESS (low)
+        TESObjectREFR* res = (TESObjectREFR*)Pathing_GetFormByNumericID(Pathing_pInstance, (char*)(uintptr_t)id);  // src: GUESS (low)
+        if (res) {
+            NavMeshObstacleManager_RemoveObstacleForReference(mgr, res);
         }
     }
 
@@ -148,7 +128,7 @@ void bhkObstacleRemovalListener::entityRemovedCallback(char* keyHolder__p /* src
 }
 
 // sub_1404d3970  name: bhkObstacleRemovalListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkObstacleRemovalListener@@UAEPAXI@Z, matched by vtable slot 0x0 of bhkObstacleRemovalListener; was: bhkObstacleRemovalListener::~bhkObstacleRemovalListener (src: FNV_XBOX_PDB))
-// sub_1404d3970: hkpEntityListener scalar deleting dtor (set vtable; if (flags&1) free(this,8); return this)
+// sub_1404d3970: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkObstacleRemovalListener* bhkObstacleRemovalListener::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404d3970);
     *(void**)this = hkpEntityListener_vftable;

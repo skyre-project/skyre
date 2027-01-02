@@ -2,6 +2,7 @@
 // Reconstruct sub_140288c30: copy alternate-layout fields and lazily allocate +0x00 sub-struct (0x1C bytes).
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -72,27 +73,6 @@ static_assert(sizeof(Struct_140288c30_sub) == 0x8, "Struct_140288c30_sub layout"
 namespace {
 // Struct_140288c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESObjectWEAP::Data at the same offsets
-struct Struct_140288c30_self {
-    void* rangedData;                        // 00
-    unsigned int speed;                 // 08
-    unsigned int reach;                 // 0C
-    unsigned int minRange;                 // 10
-    unsigned int maxRange;                 // 14
-    unsigned int animationAttackMult;                 // 18
-    unsigned int damageToWeaponMult;                 // 1C
-    unsigned int staggerValue;                 // 20
-    unsigned int hitBehavior;                 // 24
-    unsigned int skill;                 // 28
-    unsigned int resistance;                 // 2C
-    unsigned short flags2;               // 30
-    unsigned char baseVATSToHitChance;                // 32
-    unsigned char attackAnimation;                // 33
-    unsigned char embeddedWeaponAV;                // 34
-    unsigned char animationType;                // 35
-    unsigned char flags;                // 36
-    unsigned char unk37;                // 37
-};
-static_assert(sizeof(Struct_140288c30_self) == 0x38, "Struct_140288c30_self layout");
 }
 
 
@@ -105,7 +85,7 @@ extern "C" float DAT_1431a56a4;
 extern "C" uint8_t DAT_14207b170;
 
 
-extern "C" char* sub_140288c30(Struct_140288c30_self* self /* src: GUESS (medium) */, const Struct_140288c30_src* src /* src: GUESS (medium) */) {
+extern "C" char* sub_140288c30(clib::TESObjectWEAP__Data* self /* src: GUESS (medium) */, const Struct_140288c30_src* src /* src: GUESS (medium) */) {
     Struct_140288c30_sub* sub = (Struct_140288c30_sub*)self->rangedData;  // src: GUESS (medium) lazily allocated +0x00 sub-struct
     if (sub) {
         goto fill_sub;
@@ -134,13 +114,13 @@ extern "C" char* sub_140288c30(Struct_140288c30_self* self /* src: GUESS (medium
             ((Struct_140288c30_unk00*)self->rangedData)->unk18 = src->unk22;
         }
     }
-    self->speed = src->speed;
-    self->reach = src->reach;
-    self->minRange = src->minRange;
-    self->maxRange = src->maxRange;
-    self->animationAttackMult = src->animationAttackMult;
-    self->damageToWeaponMult = src->damageToWeaponMult;
-    self->staggerValue = src->staggerValue;
+    (*(unsigned int*)&self->speed) = src->speed;
+    (*(unsigned int*)&self->reach) = src->reach;
+    (*(unsigned int*)&self->minRange) = src->minRange;
+    (*(unsigned int*)&self->maxRange) = src->maxRange;
+    (*(unsigned int*)&self->animationAttackMult) = src->animationAttackMult;
+    (*(unsigned int*)&self->damageToWeaponMult) = src->damageToWeaponMult;
+    (*(unsigned int*)&self->staggerValue) = src->staggerValue;
     self->hitBehavior = src->hitBehavior;
     self->skill = src->skill;
     self->resistance = src->resistance;

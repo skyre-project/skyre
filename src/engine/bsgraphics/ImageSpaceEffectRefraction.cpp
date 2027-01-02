@@ -77,7 +77,6 @@ extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(void*, int, float, 
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // sub_1415654b0  name: ImageSpaceEffectRefraction::ImageSpaceEffectRefraction  // src: LE_MAP (??0ImageSpaceEffectRefraction@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ImageSpaceEffectRefraction ctor: base init, vtable set, member zeroing; returns this.
 ImageSpaceEffectRefraction* ImageSpaceEffectRefraction::Construct() {
     SKD_FN(1415654b0);
     this->ImageSpaceEffect::Construct();

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Copies a 48-byte record, applies a signed Y offset to two lanes, and tail-calls sub_140b47110.
 #include "types/hkpSampledHeightFieldShape.h"
+#include "types/hkpRayHitCollector.h"
 #include <intrin.h>
 
 namespace {
@@ -16,8 +17,7 @@ static_assert(sizeof(Struct_140b46fd0_a2) == 0x28, "Struct_140b46fd0_a2 layout")
 
 extern "C" long long hkpSampledHeightFieldShape_castRayInternal(void* a1, void* a2, int a3, bool a4, float a5, void* a6);  // 140b47110
 
-struct Opaque_140b46fd0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140b46fd0(hkpSampledHeightFieldShape* self, Struct_140b46fd0_a2* object /* src: GUESS (low) */, int cdBody, Opaque_140b46fd0_a4* collector) {
+extern "C" long long sub_140b46fd0(hkpSampledHeightFieldShape* self, Struct_140b46fd0_a2* object /* src: GUESS (low) */, int cdBody, hkpRayHitCollector* collector) {
     float radius = ((float*)object)[12];
     // splitlocal_fix: retail stack record rsp+0x30..0x50 {v10 +0x0, v11 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x0 + 0x30];

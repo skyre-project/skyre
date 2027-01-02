@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "skd_ints.h"
+#include "tls_block.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -22,15 +23,6 @@ struct Struct_1408ce3b0_slot {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408ce3b0_slot) == 0x10, "Struct_1408ce3b0_slot layout");
-}
-
-namespace {
-// Struct_1408ce3b0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ce3b0_tlsBlock {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408ce3b0_tlsBlock) == 0x6A8, "Struct_1408ce3b0_tlsBlock layout");
 }
 
 namespace {
@@ -57,7 +49,7 @@ extern "C" void* BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
 // TLS-slot record lookup, init of out-struct, then sub-object init call.
 extern "C" void* sub_1408ce3b0(Struct_1408ce3b0_outStruct* outStruct /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */) throw(...) {
     char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)  // TEB ThreadLocalStoragePointer
-    Struct_1408ce3b0_tlsBlock* tlsBlock = (Struct_1408ce3b0_tlsBlock*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
     Struct_1408ce3b0_manager* manager = (Struct_1408ce3b0_manager*)tlsBlock->currentThread;  // src: GUESS (low)
     __m128i slotPair = *(__m128i*)manager->contextStack;  // src: GUESS (low)
     u64* heapBase = (u64*)_mm_cvtsi128_si64(slotPair);  // src: GUESS (low)

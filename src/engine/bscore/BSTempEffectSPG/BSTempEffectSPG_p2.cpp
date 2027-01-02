@@ -2,6 +2,7 @@
 // Layout: types/BSTempEffectSPG.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSTempEffectSPG.cpp.
 #include "types/TESForm.h"
+#include "types/NiAVObject.h"
 #include "types/BSTempEffectSPG.h"
 #include "types/MemoryManager.h"
 #include "types/BSTempEffect.h"
@@ -39,15 +40,6 @@ struct TESObjectCELL;
 namespace {
 // Struct_1404b5300_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiAVObject at the same offsets
-struct Struct_1404b5300_owner {
-    unsigned char _pad_0[0x30];
-    void* parent;  // 30
-    unsigned char _pad_38[0x34];
-    int posX;                          // 6C  src: GUESS (low)
-    int posY;                          // 70  src: GUESS (low)
-    int posZ;                          // 74  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404b5300_owner) == 0x78, "Struct_1404b5300_owner layout");
 }
 extern "C" char DAT_143230740[];
 extern "C" char DAT_143230778[];
@@ -120,21 +112,21 @@ void BSTempEffectSPG::KeepVisible() {
         target = *(char**)((char*)cellNode->children.data + 0x20);
     else
         target = 0;
-    Struct_1404b5300_owner* owner /* src: GUESS (medium) (object at ownerRef+0x38, passed to NiAVObject::Update) */ = (Struct_1404b5300_owner*)ownerRef->spg3D;
+    NiAVObject* owner /* src: GUESS (medium) (object at ownerRef+0x38, passed to NiAVObject::Update) */ = ownerRef->spg3D;
     if (target != (char*)owner->parent) {
         // Re-attach the target when its slot differs from the cached one
-        ((NiNode*)target)->AttachChild((NiAVObject*)ownerRef->spg3D, true);
-        owner = (Struct_1404b5300_owner*)ownerRef->spg3D;
+        ((NiNode*)target)->AttachChild(ownerRef->spg3D, true);
+        owner = ownerRef->spg3D;
     }
     Struct_140372ec0* config /* src: GUESS (medium) (global config block read for float slots) */ = (Struct_140372ec0*)*(char**)(*(char**)Main_spWorldRoot + 0x128);
-    owner->posX = config->unk6C;
-    owner->posY = config->unk70;
-    owner->posZ = config->unk74;
+    (*(int*)&owner->local.translate.x) = config->unk6C;
+    (*(int*)&owner->local.translate.y) = config->unk70;
+    (*(int*)&owner->local.translate.z) = config->unk74;
     struct {
         float f;
         int i;
     } tmp;
     tmp.f = 0.0f;
     tmp.i = 0;
-    NiAVObject_Update((NiAVObject*)owner, (NiUpdateData*)&tmp);
+    NiAVObject_Update(owner, (NiUpdateData*)&tmp);
 }

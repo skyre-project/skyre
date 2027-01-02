@@ -2,6 +2,7 @@
 // Layout: types/TeleportDoorSearch.h
 #include "scatter_table_erase.h"
 #include "types/BSTObjectArena.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESWorldSpace.h"
 #include "polymorphic_object.h"
 #include "types/AStarSearch.h"
@@ -12,7 +13,7 @@
 #include "types/PathingLockData.h"
 #include "types/TESObjectCELL.h"
 #include "types/TeleportDoorSearch.h"
-#include "array_allocator_pair_statics.h"
+#include "bst_array.h"
 #include "types/BSPathfindingTemporary.h"
 #include "types/PathingDoor.h"
 #include "types/TESForm.h"
@@ -128,22 +129,6 @@ static_assert(sizeof(Struct_1404e4cf0_next) == 0x50, "Struct_1404e4cf0_next layo
 }
 
 namespace {
-// Struct_1404e4cf0_door: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404e4cf0_door {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (medium)
-    int formID;                          // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x28];
-    void* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xC];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e4cf0_door) == 0x60, "Struct_1404e4cf0_door layout");
-}
-
-namespace {
 // Struct_1404e4cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e4cf0_node {
     float totalCost;                        // 00  src: GUESS (low)
@@ -185,10 +170,10 @@ struct RawInit {
         q->unk20 = 0;
         q->unk28 = 0;
         q->unk30 = 0;
-        *(long long*)&self->nodeMapCapacity = 0;
-        self->nodeMapGood = 0;
-        *(void**)&self->nodeMapSentinel = g_TeleportDoorSearch_ctor_data;
-        self->nodeMapEntries = 0;
+        *(long long*)&self->nodeMap.capacity = 0;
+        self->nodeMap.good = 0;
+        *(void**)&self->nodeMap.sentinel = g_TeleportDoorSearch_ctor_data;
+        self->nodeMap.entries = 0;
         self->searchQueueMaxFitness = 0xbf800000u;
         crt_memset(self->openNodeBuckets, 0, 0xa0);
         self->bestNodeSoFar = 0;
@@ -199,7 +184,8 @@ struct RawInit {
 struct MemA {
     unsigned cap;
     char pad[0xc];
-    PairB b;
+    bst_array::HeapArrayBase b;
+    unsigned pad14;
     char flag;
     char pad2[0x1f];
     __forceinline MemA() {
@@ -218,11 +204,10 @@ struct TDS {
     RawInit raw;
     MemA ma;
     MemB mb;
-    PairA pa;
-    PairB pb;
+    bst_array::HeapAllocator pa;
+    bst_array::HeapArrayBase pb;
 };
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 namespace {
 struct GA {
     char* o;
@@ -273,7 +258,6 @@ extern "C" void sub_140310d70(char* a);
 extern "C" void* PathingDoor_dtor_e0dc0(void* p);  // 1404e0dc0
 extern "C" PathingDoor* PathingDoor_ctor(void* self, int a2);  // 1404e0e00
 extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_delete(void* self, char flags);  // 1404e5c10
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_141835d38[];
 extern "C" void* vtbl_1418ddd40[];
@@ -567,7 +551,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
         unsigned int idx = 0;
         if (this->spaceDoors.size > 0) {
             do {
-                Struct_1404e4cf0_door* door = (Struct_1404e4cf0_door*)((char**)*arr)[idx];
+                TESObjectREFR* door = (TESObjectREFR*)((char**)*arr)[idx];
                 if ((door->formFlags >> 11) & 1) {
                     continue;
                 }
@@ -593,7 +577,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                 }
 
                 {
-                    TempPathingDoor tempDoor(door->formID);
+                    TempPathingDoor tempDoor((int)door->formID);
                     DoorPtr doorPtr(&tempDoor);
 
                     float costPenalty = 0.0f;
@@ -610,13 +594,13 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         }
                     }
 
-                    if (TESObjectDOOR_TestFlagsBit3((char*)door->baseForm) && this->doorLockDisposition != 3) {
+                    if (TESObjectDOOR_TestFlagsBit3((char*)door->data.objectReference) && this->doorLockDisposition != 3) {
                         costPenalty = fMinimalUsePathingCost_Pathfinding;
                     }
 
-                    float dx = door->positionX;
-                    float dy = door->positionY;
-                    float dz = door->positionZ;
+                    float dx = door->data.location.x;
+                    float dy = door->data.location.y;
+                    float dz = door->data.location.z;
                     float vx, vy, vz;
                     if (ctx->unk40) {
                         vz = ctx->unk30 - dz;
@@ -628,7 +612,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         vx = this->startLocationLocation.x - dx;
                     }
 
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((vx * vx + vy * vy) + vz * vz)));
+                    float dist = sqrtf((vx * vx + vy * vy) + vz * vz);
                     float maxCost = this->maxDist;
                     if (maxCost != 0.0f && (ctx->unk00 + dist) > maxCost) {
                         continue;
@@ -645,9 +629,9 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     int status = 0;
 
                     // walk the hash bucket; an existing node is re-linked only if the new cost is lower
-                    char* table = (char*)this->nodeMapEntries;
+                    char* table = (char*)this->nodeMap.entries;
                     if (table) {
-                        u64* entry = (u64*)(table + 0x18ULL * (hash & (this->nodeMapCapacity - 1)));
+                        u64* entry = (u64*)(table + 0x18ULL * (hash & (this->nodeMap.capacity - 1)));
                         if (entry[2] != 0) {
                             do {
                                 if (entry[0] == key) {
@@ -672,7 +656,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                                     goto found_label;
                                 }
                                 entry = (u64*)entry[2];
-                            } while (entry != (u64*)this->nodeMapSentinel);
+                            } while (entry != (u64*)this->nodeMap.sentinel);
                         }
                     }
 
@@ -687,7 +671,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     node->spaceKey = key;
                     node->totalCost = totalCost;
                     char dummyOut;
-                    call_4e5650((char*)this->nodeMap, &keyLocal, &nodeLocal, &dummyOut);
+                    call_4e5650((char*)&this->nodeMap, &keyLocal, &nodeLocal, &dummyOut);
                     status = 0;
 
                 found_label:

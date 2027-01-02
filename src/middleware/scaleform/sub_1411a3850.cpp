@@ -1,6 +1,7 @@
 // name: png_set_tRNS  // src: GUESS (confidence: medium) (libpng: stores the transparency table or colour)
 // sub_1411a3850 -- libpng png_set_tRNS(png, info, trans, num_trans, trans_values)
 #include <string.h>
+#include "types/png_struct.h"
 
 namespace {
 // Struct_1411a3850_values: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,23 +29,15 @@ struct Struct_1411a3850_info {
 static_assert(sizeof(Struct_1411a3850_info) == 0xE0, "Struct_1411a3850_info layout");
 }
 
-namespace {
-// Struct_1411a3850_png: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411a3850_png {
-    unsigned char _pad_0[0x2E0];
-    void* transAlpha;  // 2E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411a3850_png) == 0x2E8, "Struct_1411a3850_png layout");
-}
 extern "C" void png_free_data(void*, void*, int, int);  // 141196d20
 extern "C" void* png_malloc(void*, int);  // 1411a6f40
-extern "C" void sub_1411a3850(Struct_1411a3850_png* png, Struct_1411a3850_info* info, void* trans, int num, Struct_1411a3850_values* values) {
+extern "C" void sub_1411a3850(png_struct* png, Struct_1411a3850_info* info, void* trans, int num, Struct_1411a3850_values* values) {
     if (png != 0 && info != 0) {
         if (trans != 0) {
             png_free_data(png, info, 0x2000, 0);
             void* t = png_malloc(png, 0x100);
             info->transAlpha = t;
-            png->transAlpha = t;
+            png->trans = (uint8_t *)t;
             if (num <= 0x100) memcpy(info->transAlpha, trans, num);
             info->freeMask = info->freeMask | 0x2000;
         }

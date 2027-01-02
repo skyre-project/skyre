@@ -38,14 +38,6 @@
 #include "array_element.h"
 
 namespace {
-// Struct_140739c10_xF8: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140739c10_xF8 {
-    unsigned char _pad_0[0x28];
-    char* interruptData;                        // 28  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_140739c10_subPackage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140739c10_subPackage {
     unsigned char _pad_0[0x8];
@@ -90,22 +82,12 @@ struct Struct_140739c10_newPackage {
 static_assert(sizeof(Struct_140739c10_newPackage) == 0x25, "Struct_140739c10_newPackage layout");
 }
 
-namespace {
-// Struct_140739c10_aiProcess: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140739c10_aiProcess {
-    unsigned char _pad_0[0x20];
-    void* ownerPackage;                        // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140739c10_aiProcess) == 0x28, "Struct_140739c10_aiProcess layout");
-}
-
 // Opaque_140739c10_holder2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140739c10_holder2;
-extern "C" void Actor_ctor(void*, char);  // 140670c60
-extern "C" void ActorValueStorage_RemoveValue(void*, int);  // 1406e3120
+extern "C" void Actor_ctor(void*, char) throw(...);  // 140670c60
+extern "C" void ActorValueStorage_RemoveValue(void*, int) throw(...);  // 1406e3120
 extern "C" char vtbl_141923258[], vtbl_141923bb0[], vtbl_141923bc8[], vtbl_141923be0[], vtbl_141923c80[];
 extern "C" char vtbl_141923ce8[], vtbl_141923d38[], vtbl_141923df0[], vtbl_141923e08[], vtbl_141923e20[];
-#define EH(x) try { x; } catch (...) { throw; }
 struct BipedAnim;
 struct ExtraDataList;
 struct GarbageCollector;
@@ -278,31 +260,45 @@ extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c
 extern "C" float DAT_1420a19a8;
 extern "C" float DAT_1420a19c0;
 
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedActor {
+    __forceinline ConstructedActor() { Actor_ctor(this, 1); }
+    ~ConstructedActor() { ((Actor*)this)->Destruct_140670e20(); }
+};
+struct CharacterConstructor : ConstructedActor {
+    __forceinline CharacterConstructor() {
+        char* self /* src: GUESS (high) */ = (char*)this;
+        Character* character = (Character*)this;
+        // install the Character vtables for each base-class subobject, in order
+        ((Struct_140739180_self*)self)->vtbl = vtbl_141923258;
+        ((Struct_140739180_self*)self)->unk20 = vtbl_141923bb0;
+        ((Struct_140739180_self*)self)->unk30 = vtbl_141923bc8;
+        ((Struct_140739180_self*)self)->unk38 = vtbl_141923be0;
+        ((Struct_140739180_self*)self)->unkA0 = vtbl_141923c80;
+        ((Struct_140739180_self*)self)->unkB8 = vtbl_141923ce8;
+        ((Struct_140739180_self*)self)->unkC0 = vtbl_141923d38;
+        ((Struct_140739180_self*)self)->unkD0 = vtbl_141923df0;
+        ((Struct_140739180_self*)self)->unkD8 = vtbl_141923e08;
+        ((Struct_140739180_self*)self)->unkE0 = vtbl_141923e20;
+        character->formType = 0x3e;
+        ((Struct_140739180_self*)self)->armorRating = 0xbf800000;  // float -1.0f
+        ((Struct_140739180_self*)self)->armorBaseFactorSum = 0xbf800000;  // float -1.0f
+        ActorValueStorage_RemoveValue(&character->avStorage, 0x27);  // src: GUESS (low)
+        ((Struct_140739180_self*)self)->unk279[0] = 0;
+        ((Struct_140739180_self*)self)->unk279[1] = 0;
+        character->boolBits &= 0xbfff7fff;  // clear flag bits 30 and 15
+        character->thiefCrimeStamp = 0;
+    }
+};
+}
+
 // sub_140739180  name: Character::Character  // src: LE_MAP (??0Character@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 10.3)
 // sub_140739180 -- Character constructor: base ctor, install 10 vtable pointers, init fields.
 Character* Character::Construct() {
     SKD_FN(140739180);
-    char* self /* src: GUESS (high) */ = (char*)this;
-  EH(Actor_ctor(self, 1));  // src: GUESS (low)
-  // install the Character vtables for each base-class subobject, in order
-  ((Struct_140739180_self*)self)->vtbl = vtbl_141923258;
-  ((Struct_140739180_self*)self)->unk20 = vtbl_141923bb0;
-  ((Struct_140739180_self*)self)->unk30 = vtbl_141923bc8;
-  ((Struct_140739180_self*)self)->unk38 = vtbl_141923be0;
-  ((Struct_140739180_self*)self)->unkA0 = vtbl_141923c80;
-  ((Struct_140739180_self*)self)->unkB8 = vtbl_141923ce8;
-  ((Struct_140739180_self*)self)->unkC0 = vtbl_141923d38;
-  ((Struct_140739180_self*)self)->unkD0 = vtbl_141923df0;
-  ((Struct_140739180_self*)self)->unkD8 = vtbl_141923e08;
-  ((Struct_140739180_self*)self)->unkE0 = vtbl_141923e20;
-  this->formType = 0x3e;
-  ((Struct_140739180_self*)self)->armorRating = 0xbf800000;  // float -1.0f
-  ((Struct_140739180_self*)self)->armorBaseFactorSum = 0xbf800000;  // float -1.0f
-  EH(ActorValueStorage_RemoveValue(&((Character*)self)->avStorage, 0x27));  // src: GUESS (low)
-  *(unsigned short*)((Struct_140739180_self*)self)->unk279 = 0;
-  this->boolBits &= 0xbfff7fff;  // clear flag bits 30 and 15
-  this->thiefCrimeStamp = 0;
-  return (Character*)self;  // src: GUESS (low)
+    ((CharacterConstructor*)this)->CharacterConstructor::CharacterConstructor();
+    return this;
 }
 
 // sub_140739380  name: Character::Predestroy  // src: COMMONLIB (vtable slot 0x3b: void Predestroy(void) override)
@@ -421,7 +417,7 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                 unsigned flags = this->actorState1.lifeState;  // src: GUESS (medium)
                 if ((flags & 0x3C000) == 0 || (flags & 0x3C000) == 0xC000 || (flags & 0x3C000) == 0x1C000) {
                     if (!this->ShouldSkipFallOutBehavior(2)) {
-                        Struct_140739c10_aiProcess* aiProcess = (Struct_140739c10_aiProcess*)*(char**)&this->currentProcess;  // src: GUESS (medium)
+                        AIProcess* aiProcess = this->currentProcess;  // src: GUESS (medium)
                         if (aiProcess) {
                             TESNPC* linkedRef = (TESNPC*)*(char**)&this->data.objectReference;  // src: GUESS (low)
                             Struct_140739c10_newPackage* newPackage;  // src: GUESS (low)
@@ -430,7 +426,7 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                                 TESPackage_InitializeChosenPackage((long long)newPackage, (long long)this, nullptr, nullptr);
                                 AIProcess_SetCurrentPackage(*(char**)&this->currentProcess, newPackage, ((char*)this));
                                 if (newPackage->packType == 0x12) {
-                                    Struct_140739c10_subPackage* subPackage = (Struct_140739c10_subPackage*)((Struct_140739c10_xF8*)(*(char**)&this->currentProcess))->interruptData;  // src: GUESS (low)
+                                    Struct_140739c10_subPackage* subPackage = (Struct_140739c10_subPackage*)this->currentProcess->currentPackage.data;  // src: GUESS (low)
                                     if (subPackage) {
                                         unsigned targetHandleTmp;  // src: GUESS (low)
                                         unsigned* targetHandle = target->GetHandle(&targetHandleTmp);  // src: GUESS (low)
@@ -442,10 +438,10 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                                 long mask = 0x40024000;  // src: GUESS (medium)
                                 unsigned bit1;  // src: GUESS (low)
                                 if (!currentPackage || (bit1 = currentPackage->procedureType) > 0x1E || !_bittest(&mask, bit1)) {
-                                    TESPackage* ownerPackage = (TESPackage*)aiProcess->ownerPackage;  // src: GUESS (medium)
+                                    TESPackage* ownerPackage = (TESPackage*)aiProcess->currentPackage.package;  // src: GUESS (medium)
                                     unsigned bit2;  // src: GUESS (low)
                                     if (!ownerPackage || (bit2 = ownerPackage->procedureType) > 0x1E || !_bittest(&mask, bit2)) {
-                                        ((AIProcess*)*(char**)&this->currentProcess)->ClearRunOncePackage(this);
+                                        this->currentProcess->ClearRunOncePackage(this);
                                         AIProcess_ClearActionHeadtrackTarget(*(char**)&this->currentProcess, true);
                                         if (Actor_IsInSittingSleepingState(((char*)this), 0)) {
                                             ((void (*)(char*))(*(Character_vtbl**)this)->InitiateGetUpPackage)(((char*)this));
@@ -456,14 +452,14 @@ void Character::InitiateSpectator(Actor* target /* src: GUESS (medium) */) {
                                             TESPackage* ownerData = (TESPackage*)Actor_GetCurrentPackage_a15c0(((char*)this));  // src: GUESS (low)
                                             TESPackage_CopyAllFlags(spectatorPackage, ownerData);
                                         }
-                                        AIProcess* process = (AIProcess*)*(char**)&this->currentProcess;  // src: GUESS (low)
+                                        AIProcess* process = this->currentProcess;  // src: GUESS (low)
                                         if (process && process->GetPackageThatIsRunning()) {
-                                            TESPackage* processTarget = ((AIProcess*)*(char**)&this->currentProcess)->GetPackageThatIsRunning();  // src: GUESS (low)
+                                            TESPackage* processTarget = this->currentProcess->GetPackageThatIsRunning();  // src: GUESS (low)
                                             if (processTarget->IsInterruptPackage()) {
                                                 this->EndInterruptPackage(0);
                                             }
                                         }
-                                        ((AIProcess*)*(char**)&this->currentProcess)->SavePackageToExtraData(this);
+                                        this->currentProcess->SavePackageToExtraData(this);
                                         ((void (*)(char*, void*, uintptr_t, bool))(*(Character_vtbl**)this)->PutCreatedPackage)(((char*)this), spectatorPackage, 0, true);
                                         Actor_ClearPath(((char*)this));
                                         Actor* graphHolder = (Actor*)(((char* (*)(char*))(*(Character_vtbl**)this)->GetCurrentScene)(((char*)this)));  // src: GUESS (low)
@@ -723,7 +719,7 @@ void Character::PrecacheData() {
 }
 
 // sub_14073abc0  name: Character::~Character  // src: COMMONLIB (vtable slot 0x0: ~Character() override)
-// sub_14073abc0: call sub_140670e20(this); if (flags & 1) sized-free(this, 0x2b8); return this.
+// sub_14073abc0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* Character::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14073abc0);
     Actor* self /* src: GUESS (high) */ = this;

@@ -2,6 +2,7 @@
 // Layout: types/ExtraDataList.h
 // Part 21: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/BSExtraData.h"
+#include "types/ExtraCellGrassData.h"
 #include "types/ExtraHealth.h"
 #include "mem_tag_ref_rwlock_guards.h"
 #include "types/ExtraDataList.h"
@@ -64,14 +65,6 @@ struct SP {
 };
 }
 struct ExtraCellGrassData;
-namespace {
-// Struct_140173540_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140173540_entry {
-    unsigned char _pad_0[0x10];
-    unsigned char grassHandles[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140173540_entry) == 0x18, "Struct_140173540_entry layout");
-}
 extern "C" BSExtraData* ExtraDataList_Add(void* list, BSExtraData* e);
 extern "C" ExtraCellGrassData* ExtraCellGrassData_ctor(void* self);
 // 14018c200
@@ -133,13 +126,13 @@ bhkWorld* ExtraDataList::GetbhkWorld() {
 CellGrassArray* ExtraDataList::GetGrassHandleArray(char create /* src: GUESS (medium) */) {
     SKD_FN(140173540);
     BaseExtraList* self = (BaseExtraList*)this;
-    Struct_140173540_entry* entry = (Struct_140173540_entry*)self->GetExtraByType(0xA7);  // src: GUESS (medium)
+    ExtraCellGrassData* entry = (ExtraCellGrassData*)self->GetExtraByType(0xA7);  // src: GUESS (medium)
     if (entry == 0 && create != 0) {
         // Re-check under the lock so only one thread creates the entry.
         LockG2 g((char*)&((ExtraDataList*)self)->_lock);  // src: GUESS (low)
-        entry = (Struct_140173540_entry*)self->GetExtraByType(0xA7);
+        entry = (ExtraCellGrassData*)self->GetExtraByType(0xA7);
         if (entry == 0) {
-            entry = (Struct_140173540_entry*)new Obj30();
+            entry = (ExtraCellGrassData*)new Obj30();
             ExtraDataList_Add(self, (BSExtraData*)entry);
         }
     }

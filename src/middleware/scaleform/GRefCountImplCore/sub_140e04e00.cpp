@@ -1,19 +1,12 @@
 // name: GFxGradientData::CreateImageResource  // src: LE_MAP (?CreateImageResource@GFxGradientData@@QAEPAVGFxImageResource@@PAVGFxResourceWeakLib@@PAVGFxGradientParams@@PAVGFxImageCreator@@PAVGFxRenderConfig@@PAVGFxLog@@_N@Z, matched by unique string "Failed to create gradient")
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxImageResource.h"
+#include "engine_views.h"
 #include "types/GFxResourceKey.h"
 #include "types/GFxResourceWeakLib.h"
 
 // GFxResourceWeakLib in sub_140e04e00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140e04e00_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e04e00_v15 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e04e00_v15) == 0xC, "Struct_140e04e00_v15 layout");
-}
 // name: GFxGradientData::CreateImageResource  // src: SCALEFORM_SDK (same string literals 0.773, 4 matched callees agree; declared GFxImageResource * GFxGradientData::CreateImageResource(GFxResourceWeakLib *,GFxGradientParams *,GFxImageCreator *,GFxRenderConfig *,GFxLog *,bool))
 // flags: -Os
 // Gradient creation: resolves a key via 140d07810, allocates and initialises a 0x38-byte gradient object on success, else reports failure.
@@ -53,7 +46,7 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib, void* pparams, char* pimageCreator, void* prconfig, void* plog, char threadedLoading) {
     long long result = 0;
     long long imageHolder;
-    Struct_140e04e00_v15* creatorRecord;
+    CountedObject* creatorRecord;
     Struct_140e04e00_v18* pres;
     char* unk18;
     alignas(8) unsigned char v21_ff[0x10];  // frame_fix: retail frame object v21 (v21,v22), class 14
@@ -110,7 +103,7 @@ extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib,
         imageLog = 0;
         imageHeap = 0;
         if (pimageCreator) {
-            creatorRecord = (Struct_140e04e00_v15*)(*(long long (**)(void*, void*))(*(char**)pimageCreator + 8))(pimageCreator, createInfo);
+            creatorRecord = (CountedObject*)(*(long long (**)(void*, void*))(*(char**)pimageCreator + 8))(pimageCreator, createInfo);
         }
         pres = (Struct_140e04e00_v18*)(*(void* (**)(void*, unsigned, unsigned long long))(*(char**)unk48 + 0x50))((void*)unk48, 0x38u, 0);
         if (pres) {

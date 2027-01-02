@@ -157,7 +157,6 @@ struct AllocFunctor {
 }
 
 // sub_140434760  name: BSFaceGenDB::TRI::QueuedHandles::~QueuedHandles  // src: FO4_PDB (??1QueuedHandles@TRI@BSFaceGenDB@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 7.3 above the next one)
-// sub_140434760: QueuedHandles teardown: reset vtables, release members at +0x58/+0x80/+0x38, tail-call base.
 void* BSFaceGenDB__TRI__QueuedHandles::Destruct_140434760(long long unused /* src: GUESS (low) */) {
     SKD_FN(140434760);
     // reset the primary vtable before releasing members
@@ -185,7 +184,6 @@ BSFaceGenDB__TRI__QueuedHandles* BSFaceGenDB__TRI__QueuedHandles::Destruct_14043
 // sub_140428340  name: BSFaceGenDB::TRI::QueuedHandles::AddRequest  // src: FO4_PDB (order: between 1404282c0 and 140428520; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 726, here 468)
 long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GUESS (medium) */, void* arg__p) {
     SKD_FN(140428340);
-    Struct_140428340* out /* src: GUESS (low) */ = (Struct_140428340*)this;
     Opaque_140428340_arg* arg /* src: GUESS (low) */ = (Opaque_140428340_arg*)arg__p;
     long long res;  // src: GUESS (low)
     char* modelPath;  // src: GUESS (high)
@@ -207,7 +205,7 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
     resolved = BSResource_PrepareName(fullPath, 0x104u, modelPath, "meshes\\");
     BSFaceGenUtils_GetAsTRIFile(pathBuf, resolved);
     cachedRef = 0;
-    flagBits = (long long)(out->unk10) >> 0x10;
+    flagBits = (long long)this->unk10 >> 0x10;
     mgr = (Struct_140428340_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;
     key = (BSResource__ID*)BSResource_ID_ctor(keyBuf, pathBuf);
     res = (long long)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&mgr->entryTable, key);  // src: GUESS (low)
@@ -216,11 +214,11 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
         if ((int)res == 6) {
             ((void (*)(void))BSResource_IEntryDB_QRequestQueuedCB_instance)();
             BSFixedString_ctor_b0f90(tmpStr1, pathBuf);
-            sub_14042bf50(out, &cachedRef, true, tmpStr1);
+            sub_14042bf50(this, &cachedRef, true, tmpStr1);
             BSFixedString_Release(tmpStr1);  // retail 0x140428463: rcx = &temp
         } else if ((int)res == 0) {
             BSFixedString_ctor_b0f90(tmpStr2, pathBuf);
-            sub_14042bf50(out, &cachedRef, false, tmpStr2);
+            sub_14042bf50(this, &cachedRef, false, tmpStr2);
             BSFixedString_Release(tmpStr2);  // retail 0x140428494: rcx = &temp
         }
     }

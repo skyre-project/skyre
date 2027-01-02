@@ -3,15 +3,7 @@
 // Reconstructs sub_1412e2510: checks state and input buffer, then dispatches an async task or completes with an error.
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412e2510_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e2510_v13 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e2510_v13) == 0x1A78, "Struct_1412e2510_v13 layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" long long bnet_MakeOperation_AndQueueCallback_da8c0(long long self, long long a2, long long* a3);  // 1412da8c0
@@ -77,8 +69,8 @@ extern "C" long long sub_1412e2510(long long self /* src: GUESS (medium) */, __i
             void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
             void* task = bnet_ListCuratedRequest_ctor(requestMem, 0x11, options, callback);
             ScopedTask scopedTask(task, bnet_DeleteObject_d7280);
-            Struct_1412e2510_v13* globalContext = (Struct_1412e2510_v13*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(globalContext->network, (void*)self, &scopedTask);
+            bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
+            bnet_Network_StartRequest((char *)globalContext->network, (void*)self, &scopedTask);
         }
     }
     return self;

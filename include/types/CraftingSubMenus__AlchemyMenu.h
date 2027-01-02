@@ -44,7 +44,9 @@ struct CraftingSubMenus__AlchemyMenu : public CraftingSubMenus__CraftingSubMenu 
     // flat union member was: const CraftingSubMenus__AlchemyMenu_vtbl* vtbl; // classhdr: vtable access
 
     clib::BSTArray<void> ingredientEntries;   // 100  BSTArray<MenuIngredientEntry>
-    unsigned char selectedIndexes[0x18];               // 118  BSTSmallArray<std::uint32_t, 4>
+    unsigned char selectedIndexes[0x8];       // 118
+    void* indexStorage;                       // 120  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_128[0x8];
     uint32_t selectedIndexCount;              // 130  std::uint32_t  // src: GUESS (confidence: high) (number of entries in selectedIndexes; a potion needs at least two)
     unsigned char _pad_134[0x4];
     clib::CraftingSubMenus__AlchemyMenu__PotionCreationData potionCreationData; // 138  PotionCreationData

@@ -2,6 +2,7 @@
 // Layout: types/BSLimbIKModifier.h
 #include "polymorphic_object.h"
 #include "types/hkLifoAllocator.h"
+#include "types/hkMonitorStream.h"
 #include "types/BSILimbIKModifierSingleton.h"
 #include "types/hkbCharacter.h"
 #include "types/hkMemoryRouter.h"
@@ -73,17 +74,6 @@ static_assert(sizeof(Struct_140bb87f0_Mark_cur) == 0x18, "Struct_140bb87f0_Mark_
 }
 
 namespace {
-// Struct_140bb87f0_Mark_m: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140bb87f0_Mark_m {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-    unsigned char _pad_10[0x8];
-    char* unk18;  // 18
-};
-static_assert(sizeof(Struct_140bb87f0_Mark_m) == 0x20, "Struct_140bb87f0_Mark_m layout");
-}
-
-namespace {
 // Struct_140bb8930_skel: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb8930_skel {
     unsigned char _pad_0[0x18];
@@ -131,17 +121,6 @@ struct Struct_140bb8930_lp {
 static_assert(sizeof(Struct_140bb8930_lp) == 0x8, "Struct_140bb8930_lp layout");
 }
 
-namespace {
-// Struct_140bb8930_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb8930_t {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* cursor;                        // 18  src: GUESS (medium)
-    void* slabEnd;                        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb8930_t) == 0x28, "Struct_140bb8930_t layout");
-}
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a046e8[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
@@ -263,12 +242,12 @@ struct ShortList {  // hkArray<hkInt16>
 };
 
 static __forceinline void Mark(char* s) {
-    Struct_140bb87f0_Mark_m* m = (Struct_140bb87f0_Mark_m*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bb87f0_Mark_cur* cur = (Struct_140bb87f0_Mark_cur*)m->unk08;
-    if ((char*)cur < m->unk18) {
+    hkMonitorStream* m = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140bb87f0_Mark_cur* cur = (Struct_140bb87f0_Mark_cur*)m->end;
+    if ((char*)cur < m->capacityMinusPadding) {
         *(char**)cur = s;
         cur->unk08 = __rdtsc();
-        *(char**)&m->unk08 = (char*)cur->unk10;
+        *(char**)&m->end = (char*)cur->unk10;
     }
 }
 
@@ -296,26 +275,6 @@ struct Obj;
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-namespace {
-// Struct_140bb9aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb9aa0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x40];
-    unsigned char enable;  // 48  src: GUESS (medium)
-    unsigned char _pad_49[0x7];
-    unsigned int limitAngleDegrees;                 // 50  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned int currentAngle;                 // 54  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned short startBoneIndex;               // 58  src: GUESS (medium)
-    unsigned short endBoneIndex;               // 5A  src: GUESS (medium)
-    unsigned int gain;                 // 5C  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned int boneRadius;                 // 60  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned int castOffset;                 // 64  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned int timeStep;                 // 68  src: GUESS (low) (field of BSLimbIKModifier)
-    unsigned char _pad_6C[0x4];
-    unsigned long long skeletonMemory;  // 70  // src: FO4_PDB (confidence: medium) (BSLimbIKModifier::m_pSkeletonMemory)
-};
-static_assert(sizeof(Struct_140bb9aa0_self) == 0x78, "Struct_140bb9aa0_self layout");
-}
 extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);  // 140adbd30
 extern "C" char DAT_1419de6c8[];
 // BSLimbIKModifier ctor: init hkbNode base fields, sub-object at +0x38, then BSLimbIKModifier fields/vtable.
@@ -416,14 +375,14 @@ void BSLimbIKModifier::modify_140bb8930(hkbContext* ctx /* src: FO4_PDB */ /* sr
         ((short)this->startBoneIndex < nb || (short)this->endBoneIndex < nb) && BSILimbIKModifierSingleton_pInstanceS) {
         // hkaPose storage on the LIFO stack
         int bytes = ((((skel->boneCount + 3) & ~3) * 0x19 + ((skel->floatSlotCount + 3) & ~3)) * 4 + 0xf) & ~0xf;
-        Struct_140bb8930_t* t = (Struct_140bb8930_t*)Lifo();
+        hkMemoryRouter* t = (hkMemoryRouter*)Lifo();
         int psz = (bytes + 0x7f) & ~0x7f;
-        char* pmem = (char*)t->cursor;
+        char* pmem = (char*)t->stack.cur;
         char* pend = pmem + psz;
-        if (psz > t->slabSize || pend > (char*)t->slabEnd)
+        if (psz > t->stack.slabSize || pend > (char*)t->stack.end)
             pmem = (char*)hkLifoAllocator_allocateFromNewSlab(t, psz);
         else
-            t->cursor = pend;
+            t->stack.cur = pend;
         Pose pose;
         long long nbl = skel->boneCount;
         unsigned nbc = (unsigned)skel->boneCount | 0x80000000;
@@ -679,19 +638,19 @@ BSLimbIKModifier* BSLimbIKModifier::DeletingDtor(int flags /* src: GUESS (low) *
 // BSLimbIKModifier copy constructor: base copy, vtables, field copies, zero +0x70; returns this.
 void* BSLimbIKModifier::Construct_140bb9aa0(BSLimbIKModifier* mod /* name src: FO4_PDB */) {
     SKD_FN(140bb9aa0);
-    Struct_140bb9aa0_self* self /* src: GUESS (high) */ = (Struct_140bb9aa0_self*)this;
+    BSLimbIKModifier* self /* src: GUESS (high) */ = this;
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
-    self->vtbl = hkbModifier_vftable;
+    (*(void **)self) = hkbModifier_vftable;
     self->enable = mod->enable;
-    self->vtbl = BSLimbIKModifier_vftable;
-    self->limitAngleDegrees = *(uint32_t*)&mod->limitAngleDegrees;
-    self->currentAngle = *(uint32_t*)&mod->currentAngle;
+    (*(void **)self) = BSLimbIKModifier_vftable;
+    (*(unsigned int*)&self->limitAngleDegrees) = *(uint32_t*)&mod->limitAngleDegrees;
+    (*(unsigned int*)&self->currentAngle) = *(uint32_t*)&mod->currentAngle;
     self->startBoneIndex = mod->startBoneIndex;
     self->endBoneIndex = mod->endBoneIndex;
-    self->gain = *(uint32_t*)&mod->gain;
-    self->boneRadius = *(uint32_t*)&mod->boneRadius;
-    self->castOffset = *(uint32_t*)&mod->castOffset;
-    self->timeStep = *(uint32_t*)&mod->timeStep;
+    (*(unsigned int*)&self->gain) = *(uint32_t*)&mod->gain;
+    (*(unsigned int*)&self->boneRadius) = *(uint32_t*)&mod->boneRadius;
+    (*(unsigned int*)&self->castOffset) = *(uint32_t*)&mod->castOffset;
+    (*(unsigned int*)&self->timeStep) = *(uint32_t*)&mod->timeStep;
     self->skeletonMemory = 0;
     return self;
 }

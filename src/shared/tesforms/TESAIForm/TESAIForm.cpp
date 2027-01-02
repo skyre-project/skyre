@@ -1,6 +1,7 @@
 // TESAIForm: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESAIForm.h
 #include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
 #include "types/TESForm.h"
 #include "types/TESAIForm.h"
 #include "mem_tag_ref_rwlock_havok_alloc.h"
@@ -16,25 +17,6 @@ struct Struct_1401de750_this {
     unsigned char _pad_0[0x8];
     unsigned int aiFlags;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1401de830_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401de830_self {
-    unsigned char _pad_0[0x8];
-    unsigned char aiData[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESAIForm)
-    unsigned char aiPackages[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESAIForm)
-};
-static_assert(sizeof(Struct_1401de830_self) == 0x20, "Struct_1401de830_self layout");
-}
-
-namespace {
-// Struct_1401def00_apSaveGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401def00_apSaveGameBuffer {
-    unsigned char _pad_0[0x1B];
-    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
-};
-static_assert(sizeof(Struct_1401def00_apSaveGameBuffer) == 0x20, "Struct_1401def00_apSaveGameBuffer layout");
 }
 
 namespace {
@@ -79,7 +61,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" float* DAT_1420781e8[];
 
 // sub_1401de750  name: TESAIForm::TESAIForm  // src: FO4_PDB (TESAIForm::TESAIForm, vtref sim 0.84)
-// sub_1401de750 -- TESAIForm ctor
 void* TESAIForm::Construct() {
     SKD_FN(1401de750);
     *((long long*)this) = (long long)vtbl_1417f8f80;
@@ -122,20 +103,20 @@ TESAIForm* TESAIForm::CopyComponent_1401de830(BaseFormComponent* rhs) {
     TESAIForm* aiForm = (TESAIForm*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESAIForm_TypeDescriptor, 0);  // src: GUESS (medium)
     if (!aiForm)
         return aiForm;  // src: GUESS (low)
-    Struct_1401de830_dst* dst = (Struct_1401de830_dst*)((Struct_1401de830_self*)self)->aiData;  // src: GUESS (medium)
+    Struct_1401de830_dst* dst = (Struct_1401de830_dst*)&((TESAIForm*)self)->aiData;  // src: GUESS (medium)
     if (dst) {
         Struct_1401de830_payload* payload = (Struct_1401de830_payload*)&aiForm->aiData;  // src: GUESS (medium)
         if (payload) {
             dst->unk00 = payload->unk00;
             dst->unk08 = payload->unk08;
-            return (TESAIForm*)(PackageList_Copy(((Struct_1401de830_self*)self)->aiPackages, &aiForm->aiPackages));  // src: GUESS (low)
+            return (TESAIForm*)(PackageList_Copy(&((TESAIForm*)self)->aiPackages, &aiForm->aiPackages));  // src: GUESS (low)
         }
         *(unsigned long long*)dst = 0;
         dst->unk08 = 0;
     }
     *_errno() = 0x16;
     _invalid_parameter_noinfo();
-    return (TESAIForm*)(PackageList_Copy(((Struct_1401de830_self*)self)->aiPackages, &aiForm->aiPackages));  // src: GUESS (low)
+    return (TESAIForm*)(PackageList_Copy(&((TESAIForm*)self)->aiPackages, &aiForm->aiPackages));  // src: GUESS (low)
 }
 
 // sub_1401dec00  name: TESAIForm::SetAIData  // src: FO4_PDB (TESAIForm::SetAIData, grow rv6 G1)
@@ -208,7 +189,7 @@ void TESAIForm::SetAIData(unsigned char* pAIData /* name src: FO4_PDB */) {
 // sub_1401def00: if bit 3 of *(u32*)(a2+0x1B) is set, pack a1's fields into a 20-byte record and call sub_140639f00; else return *(u32*)(a2+0x1B) >> 3.
 __int64 TESAIForm::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1401def00);
-    unsigned int bits = *(unsigned int*)((Struct_1401def00_apSaveGameBuffer*)apSaveGameBuffer)->headerChangeFlags >> 3;  // src: GUESS (medium)
+    unsigned int bits = *(unsigned int*)&((BGSSaveFormBuffer*)apSaveGameBuffer)->headerChangeFlags >> 3;  // src: GUESS (medium)
     if ((unsigned char)bits & 1) {
         unsigned int packed = *(unsigned int*)&this->aiData.aggression1;  // src: GUESS (medium)
         // record layout: 8 packed bytes, then three 32-bit words, filled from this
@@ -248,7 +229,7 @@ void TESAIForm::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) {
 }
 
 // sub_1401df010  name: TESAIForm::~TESAIForm  // src: COMMONLIB (vtable slot 0x0: ~TESAIForm() override)
-// sub_1401df010: TESAIForm ctor -> BaseFormComponent vtbl, member +0x18 ctor/dtor, optional delete (size 0x28).
+// sub_1401df010: Destroys the object; the caller's flag says whether its memory is freed too.
 TESAIForm* TESAIForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401df010);
     *(void**)this = TESAIForm_vftable;

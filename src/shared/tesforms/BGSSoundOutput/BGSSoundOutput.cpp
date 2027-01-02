@@ -104,7 +104,6 @@ extern "C" unsigned int GetGlobal_5a430();  // 14055a430
 extern "C" char DAT_141835778[];
 
 // sub_14032aee0  name: BGSSoundOutput::BGSSoundOutput  // src: LE_MAP (??0BGSSoundOutput@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14032aee0: BGSSoundOutput-style ctor; base ctor call, byte flag at +0x1a, vtables at +0 and +0x20, zero +0x28..+0x38, returns this.
 long long* BGSSoundOutput::Construct_14032aee0() {
     SKD_FN(14032aee0);
     this->TESForm::Construct();
@@ -362,7 +361,7 @@ bool BGSSoundOutput::DoGetSupportsMonitor_14032b8d0(unsigned int a_arg1 /* src: 
 }
 
 // sub_14032b9e0  name: BGSSoundOutput::~BGSSoundOutput  // src: COMMONLIB (vtable slot 0x0: ~BGSSoundOutput() override)
-// BGSSoundOutput / BSISoundOutputModel ctor with optional deleting-free of this (a2&1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSoundOutput* BGSSoundOutput::DeletingDtor_14032b9e0(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14032b9e0);
     (*(void**)this) = BGSSoundOutput_vftable;

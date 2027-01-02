@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <math.h>
 #include "global_names.h"  // global names
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkpShapeRayCastOutput.h"
 
 namespace {
 // Struct_TimerEnd_TimerEnd: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -14,27 +16,6 @@ struct Struct_TimerEnd_TimerEnd {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
 };
-}
-
-namespace {
-// Struct_140b43160_output: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b43160_output {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeKeys[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int shapeKeyIndex;                          // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b43160_output) == 0x44, "Struct_140b43160_output layout");
-}
-
-namespace {
-// Struct_140b43160_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b43160_p {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b43160_p) == 0x18, "Struct_140b43160_p layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -67,11 +48,11 @@ __forceinline void TimerEnd() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char* sub_140b43160(__m128* self, unsigned char* ret, __m128* input, __m128* output) {
     unsigned long long* t = (unsigned long long*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b43160_p* p = (Struct_140b43160_p*)t[1];
+    hkMonitorStream__TimerCommand* p = (hkMonitorStream__TimerCommand*)t[1];
     if ((unsigned long long)p < t[3]) {
-        *(const char**)&p->timerName = "TtrcCylinder";
-        p->timestamp = (unsigned int)__rdtsc();
-        t[1] = (unsigned long long)&p->nextRecord;
+        *(const char**)&p->name = "TtrcCylinder";
+        p->timeStamp = (unsigned int)__rdtsc();
+        t[1] = (unsigned long long)&p->next;
     }
 
     const __m128 ones = *(const __m128*)kVec4_1_copy2;
@@ -179,7 +160,7 @@ extern "C" unsigned char* sub_140b43160(__m128* self, unsigned char* ret, __m128
             output[0] = _mm_mul_ps(_mm_set1_ps(sign), n);
         }
     hitDone:
-        ((int*)((Struct_140b43160_output*)output)->shapeKeys)[((Struct_140b43160_output*)output)->shapeKeyIndex] = -1;
+        ((int*)((hkpShapeRayCastOutput*)output)->shapeKeys)[((hkpShapeRayCastOutput*)output)->shapeKeyIndex] = -1;
         TimerEnd();
         *ret = 1;
         return ret;

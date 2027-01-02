@@ -1,6 +1,7 @@
 // MagicTargetEffectContainer: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicTargetEffectContainer.h
 #include "types/ActiveEffect.h"
+#include "types/_nested.h"
 #include "types/Character.h"
 #include "types/MagicTargetList.h"
 #include "types/MagicTargetEffectContainer.h"
@@ -15,35 +16,13 @@ struct Struct_14072a370_scan2 {
 static_assert(sizeof(Struct_14072a370_scan2) == 0x10, "Struct_14072a370_scan2 layout");
 }
 namespace {
-// Struct_14072a370_recordArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14072a370_recordArray {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14072a370_recordArray) == 0x18, "Struct_14072a370_recordArray layout");
-}
-namespace {
-struct Struct_14072a370_bestRef;
-}
-namespace {
 // Struct_14072a370_bestEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14072a370_bestEntry {
     unsigned int key;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    Struct_14072a370_bestRef* effect;  // 08  src: GUESS (low)
+    ActiveEffect* effect;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072a370_bestEntry) == 0x10, "Struct_14072a370_bestEntry layout");
-}
-namespace {
-// Struct_14072a370_bestRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14072a370_bestRef {
-    unsigned char _pad_0[0x70];
-    float elapsedSeconds;  // 70  src: GUESS (low) (field of ActiveEffect)
-    unsigned char _pad_74[0x4];
-};
-static_assert(sizeof(Struct_14072a370_bestRef) == 0x78, "Struct_14072a370_bestRef layout");
 }
 namespace {
 // Struct_14072a370_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -89,8 +68,8 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
     unsigned recordCount;  // src: GUESS (high)
     Struct_14072a370_scan2* scanPtr;  // src: GUESS (high)
     char* scanEnd;  // src: GUESS (high)
-    Struct_14072a370_bestRef* cand;  // src: GUESS (medium)
-    Struct_14072a370_bestRef* bestRef;  // src: GUESS (medium)
+    ActiveEffect* cand;  // src: GUESS (medium)
+    ActiveEffect* bestRef;  // src: GUESS (medium)
     Struct_14072a370_entryRef* entryRef;  // src: GUESS (medium)
     char* entryTarget;  // src: GUESS (low)
     int remaining;  // src: GUESS (medium)
@@ -99,9 +78,9 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
     unsigned count2;  // src: GUESS (medium)
     Struct_14072a370_scan2* scan2;  // src: GUESS (medium)
     char* end2;  // src: GUESS (medium)
-    Struct_14072a370_bestRef* cand2;  // src: GUESS (medium)
-    Struct_14072a370_bestRef* bestRef2;  // src: GUESS (medium)
-    Struct_14072a370_recordArray* recordArray;  // src: GUESS (medium)
+    ActiveEffect* cand2;  // src: GUESS (medium)
+    ActiveEffect* bestRef2;  // src: GUESS (medium)
+    clib::BSTArray<void>* recordArray;  // src: GUESS (medium)
     unsigned newIndex;  // src: GUESS (medium)
     Struct_14072a370_entry* newSlot;  // src: GUESS (medium)
     char* allocFunctor[4];  // src: GUESS (low)
@@ -123,7 +102,7 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
                 remaining = (this->entries->count) - (int)(float)((int)value + ((float)(value - (float)(int)value) >= 0.5f)) + 1;
                 while (remaining > 0) {
                     if (bestEntry) {
-                        effect = (ActiveEffect*)bestEntry->effect;
+                        effect = bestEntry->effect;
                         if (effect) effect->Dispel(0);
                         this->RemoveEntryByKey16((unsigned*)bestEntry);
                     }
@@ -136,7 +115,7 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
                             end2 = (char*)scan2 + ((unsigned long long)count2 << 4);
                             if ((char*)scan2 != end2) {
                                 while (*(unsigned*)scan2 != entry->key || scan2->effect != (char*)entry->entryRef) {
-                                    if (!bestEntry || (cand2 = (Struct_14072a370_bestRef*)scan2->effect) == 0 || ((bestRef2 = bestEntry->effect) != 0 && cand2->elapsedSeconds > bestRef2->elapsedSeconds)) {
+                                    if (!bestEntry || (cand2 = (ActiveEffect*)scan2->effect) == 0 || ((bestRef2 = bestEntry->effect) != 0 && cand2->elapsedSeconds > bestRef2->elapsedSeconds)) {
                                         bestEntry = (Struct_14072a370_bestEntry*)scan2;
                                     }
                                     ++scan2;
@@ -149,10 +128,10 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
                 LABEL_34:;
                 }
             }
-            recordArray = (Struct_14072a370_recordArray*)&this->entries->data;
+            recordArray = (clib::BSTArray<void>*)&this->entries->data;
             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocFunctor[1] = (char*)recordArray;
-            newIndex = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->count, (IAllocatorFunctor*)allocFunctor, recordArray->capacity, 0x10);
+            newIndex = BSTArrayBase_AddUninitialized((unsigned*)&recordArray->size, (IAllocatorFunctor*)allocFunctor, recordArray->capacity, 0x10);
             if (newIndex != 0xFFFFFFFFu) {
                 newSlot = (Struct_14072a370_entry*)(*(char**)recordArray + ((unsigned long long)newIndex << 4));
                 newSlot->key = 0;
@@ -161,7 +140,7 @@ void MagicTargetEffectContainer::AddTarget(void* entry__p, Character* target /* 
             }
         } else {
             while (*(unsigned*)scanPtr != entry->key || scanPtr->effect != (char*)entry->entryRef) {
-                if (!bestEntry || (cand = (Struct_14072a370_bestRef*)scanPtr->effect) == 0 || ((bestRef = bestEntry->effect) != 0 && cand->elapsedSeconds > bestRef->elapsedSeconds)) {
+                if (!bestEntry || (cand = (ActiveEffect*)scanPtr->effect) == 0 || ((bestRef = bestEntry->effect) != 0 && cand->elapsedSeconds > bestRef->elapsedSeconds)) {
                     bestEntry = (Struct_14072a370_bestEntry*)scanPtr;
                 }
                 ++scanPtr;

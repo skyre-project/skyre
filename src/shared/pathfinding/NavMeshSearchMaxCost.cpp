@@ -1,5 +1,6 @@
 // NavMeshSearchMaxCost: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchMaxCost.h
+#include <math.h>
 #include "types/NavMeshSearchMaxCost.h"
 #include <windows.h>
 #include "types/BSPathingLocation.h"
@@ -13,6 +14,7 @@
 #include <stddef.h>
 #include "types/NavMeshSearchNode.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 extern "C" char DAT_1418de918[];
 extern "C" void BSNavmeshSearch_dtor(void* a);  // 1411ff770
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -35,12 +37,8 @@ static_assert(sizeof(Struct_1404f01e0_entry) == 0x18, "Struct_1404f01e0_entry la
 namespace {
 // Struct_1404f01e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404f01e0_self {
-    unsigned char _pad_0[0x4C];
-    unsigned int nodeMapCapacity;                 // 4C  src: GUESS (low) (field of NavMeshSearchMaxCost)
-    unsigned int nodeMapFree;                 // 50  src: GUESS (low) (field of NavMeshSearchMaxCost)
-    unsigned int nodeMapGood;                 // 54  src: GUESS (low) (field of NavMeshSearchMaxCost)
-    unsigned char _pad_58[0x10];
-    void* nodeMapEntries;  // 68  src: GUESS (low) (field of NavMeshSearchMaxCost)
+    unsigned char _pad_0[0x48];
+    clib::BSTScatterTableBody nodeMap;            // 48  src: GUESS (low) (field of NavMeshSearchMaxCost)
     unsigned char _pad_70[0x8];
     unsigned char openNodeBuckets[0xA0];          // 78  src: GUESS (low) (field of NavMeshSearchMaxCost)
     unsigned long long bestNodeSoFar;          // 118  src: GUESS (low) (field of NavMeshSearchMaxCost)
@@ -265,7 +263,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost::Construct_1404f0140(void* pathReques
 }
 
 // sub_1404f09a0  name: NavMeshSearchMaxCost::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchMaxCost@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchMaxCost)
-// NavMeshSearchMaxCost scalar deleting dtor: set vptr, base dtor, optional sized free (0x1d0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchMaxCost* NavMeshSearchMaxCost::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404f09a0);
     *(void**)this = NavMeshSearchMaxCost_vftable;
@@ -297,10 +295,10 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
     }
 
     // Release each cached entry's extra reference before resetting the list.
-    Struct_1404f01e0_entry* entry = (Struct_1404f01e0_entry*)self->nodeMapEntries;  // src: GUESS (medium)
+    Struct_1404f01e0_entry* entry = (Struct_1404f01e0_entry*)self->nodeMap.entries;  // src: GUESS (medium)
     uint32_t count;  // src: GUESS (medium)
     if (entry) {
-        count = self->nodeMapCapacity;
+        count = self->nodeMap.capacity;
         if (count) {
             do {
                 --count;
@@ -310,14 +308,14 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
                 }
                 ++entry;
             } while (count);
-            count = self->nodeMapCapacity;
+            count = self->nodeMap.capacity;
         }
     } else {
-        self->nodeMapCapacity = 0;
+        self->nodeMap.capacity = 0;
         count = 0;
     }
-    self->nodeMapFree = count;
-    self->nodeMapGood = count;
+    self->nodeMap.free = count;
+    self->nodeMap.good = count;
 
     memset(&self->openNodeBuckets, 0, 0xA0);
     _ReadWriteBarrier();
@@ -354,7 +352,7 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, BSPat
     float dx = self->fromX - self->toX;
     float dy = self->fromY - self->toY;
     float dz = self->fromZ - self->toZ;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+    float dist = sqrtf(dx * dx + dy * dy + dz * dz);
 
     void* obj = (void*)startPoint->mesh;
     uint16_t handleHigh = (*(uint16_t (**)(void*))(*(uintptr_t*)obj + 0x8))(obj);  // src: GUESS (low)
@@ -413,7 +411,7 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
     float dx = cx - self->toX;
     float dy = cy - self->toY;
     float dz = cz - self->toZ;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance from previous centroid
+    float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium) distance from previous centroid
 
     void* fromMeshObject = self->fromMesh;
     uint32_t vret = (*(uint32_t (**)(void*))(*(char**)fromMeshObject + 8))(fromMeshObject);

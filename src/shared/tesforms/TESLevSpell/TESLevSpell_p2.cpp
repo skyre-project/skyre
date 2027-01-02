@@ -2,6 +2,7 @@
 // Layout: types/TESLevSpell.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESLevSpell.cpp.
 #include "types/TESForm.h"
+#include "types/_nested.h"
 #include "types/TESLevSpell.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
@@ -24,13 +25,6 @@ struct Opaque_1402729b0_r;
 // Opaque_1402729b0_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402729b0_tmp;
 
-namespace {
-// Struct_1402729b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402729b0_e {
-    void* form;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402729b0_e) == 0x8, "Struct_1402729b0_e layout");
-}
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba18[];
@@ -100,17 +94,17 @@ void* TESLevSpell::GetLeveledSpells(unsigned formID /* src: GUESS (medium) */, u
         }
         return head;
     }
-    Struct_1402729b0_e* arr = *(Struct_1402729b0_e**)&this->entries;  // src: GUESS (high) SimpleArray data pointer
+    clib::BV_TESLeveledList_entries* arr = *(clib::BV_TESLeveledList_entries**)&this->entries;  // src: GUESS (high) SimpleArray data pointer
     if (arr == 0) return 0;
     u64 i = 0;  // src: GUESS (medium) entry index
     if (this->numEntries != 0) {
         unsigned char k;  // src: GUESS (medium) next index, truncated to byte
         do {
-            Struct_1402729b0_e* e = (Struct_1402729b0_e*)((Struct_1402729b0_arr_el*)arr)[i].entry;  // src: GUESS (medium) current entry
+            clib::BV_TESLeveledList_entries* e = (clib::BV_TESLeveledList_entries*)((Struct_1402729b0_arr_el*)arr)[i].entry;  // src: GUESS (medium) current entry
             if (head == 0) head = mk0();
-            SpellItem* sp = (SpellItem*)RTDynamicCast_a97da(e->form, 0, desc_1420db9f8, desc_1420dba18, 0);  // src: GUESS (medium) SpellItem cast
+            SpellItem* sp = (SpellItem*)RTDynamicCast_a97da(e->unk00, 0, desc_1420db9f8, desc_1420dba18, 0);  // src: GUESS (medium) SpellItem cast
             if (sp == 0) {
-                TESLevSpell* lv = (TESLevSpell*)RTDynamicCast_a97da(e->form, 0, desc_1420db9f8, desc_1420e0570, 0);  // src: GUESS (medium) leveled-spell cast
+                TESLevSpell* lv = (TESLevSpell*)RTDynamicCast_a97da(e->unk00, 0, desc_1420db9f8, desc_1420e0570, 0);  // src: GUESS (medium) leveled-spell cast
                 if (lv == 0) goto next;
                 sp = (SpellItem*)::TESLevSpell_GetLeveledSpell(lv, formID, cc);
                 if (sp == 0) goto next;

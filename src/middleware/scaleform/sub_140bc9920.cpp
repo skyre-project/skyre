@@ -1,15 +1,7 @@
 // name: `anonymous namespace'::GraphPhysicsStepListener::FinishPhysicsStepImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of bhkIWorldStepListener; the LE vtable of the class has the same number of slots and this function there)
 #include "types/_A0xfa78e63f__GraphPhysicsStepListener.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140bc9920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bc9920_self {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bc9920_self) == 0x10, "Struct_140bc9920_self layout");
-}
 
 namespace {
 // Struct_140bc9920_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -42,10 +34,10 @@ extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
         do {
             Struct_140bc9920_v5* stepRecord = (Struct_140bc9920_v5*)(&((unsigned long long*)self)[(size_t)i]);
             BShkbAnimationGraph_ReadRagdollPostStep(stepRecord->listener, buf);
-            Struct_140bc9920_self* obj = (Struct_140bc9920_self*)stepRecord->listener;
+            CountedObject* obj = (CountedObject*)stepRecord->listener;
             if (obj) {
                 stepRecord->listener = 0;
-                if (_InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
             }
             ++i;
@@ -68,8 +60,8 @@ extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
             if (m) {
                 size_t cnt2 = m;
                 do {
-                    Struct_140bc9920_self* obj = (Struct_140bc9920_self*)*arr;
-                    if (obj && _InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1)
+                    CountedObject* obj = (CountedObject*)*arr;
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                         (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
                     ++arr;
                     --cnt2;

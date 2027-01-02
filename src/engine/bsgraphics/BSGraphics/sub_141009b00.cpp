@@ -1,6 +1,7 @@
 // name: BSGraphics::Renderer::CreateSwapChain  // src: COMMONLIB (CommonLibSSE-po3)
 // Reconstructed DXGI SwapChain setup routine (sub_141009b00)
 #include "d3d11_slots.h"
+#include "types/BSGraphics__Renderer.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -12,18 +13,6 @@ struct Struct_141009b00_self_2 {
     unsigned char refreshRate[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141009b00_self_2) == 0x20, "Struct_141009b00_self_2 layout");
-}
-
-namespace {
-// Struct_141009b00_self: a record only this function uses, as far as it is known; src: SHAPE (the class is BSGraphics::Renderer, field names from there)
-struct Struct_141009b00_self {
-    unsigned char _pad_0[0x30];
-    unsigned char appFullScreen;  // 30
-    unsigned char _pad_31[0x27];
-    unsigned char windowHandle[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char swapChain[0x8];           // 70  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141009b00_self) == 0x78, "Struct_141009b00_self layout");
 }
 
 extern "C" void* DAT_143330190;
@@ -55,7 +44,7 @@ struct SwapChainDescLocal {
 #pragma pack(pop)
 }  // namespace
 
-extern "C" unsigned int sub_141009b00(Struct_141009b00_self* self /* src: GUESS (high) */, HWND* windowHandle /* src: GUESS (medium) */, bool recordBackbuffer /* src: GUESS (low) */) {
+extern "C" unsigned int sub_141009b00(BSGraphics__Renderer* self /* src: GUESS (high) */, HWND* windowHandle /* src: GUESS (medium) */, bool recordBackbuffer /* src: GUESS (low) */) {
     void* factory;  // src: GUESS (low)
     void* adapter;  // src: GUESS (low)
     void* context;  // src: GUESS (low)

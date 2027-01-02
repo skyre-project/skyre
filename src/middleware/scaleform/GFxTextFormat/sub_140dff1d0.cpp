@@ -4,26 +4,11 @@
 // presence bits live in the word at +0x42 (0x10/0x20/0x40/0x80 booleans in byte +0x40, 1 colour+alpha, 2 size
 // (/20), 4 face name, 8 id, 0x100 url, 0x200 handle, 0x400 alpha, 0x800 object). Returns a2.
 #include "types/GFxTextFormat.h"
+#include "engine_views.h"
 #include "types/GFxTextFormatRecord.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140dff1d0_xfffffffffffffffcULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dff1d0_xfffffffffffffffcULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140dff1d0_xfffffffffffffffcULL_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dff1d0_xfffffffffffffffcULL_b {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dff1d0_secondFmt_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -32,24 +17,6 @@ struct Struct_140dff1d0_secondFmt_2 {
     unsigned char colorAlpha;  // 3B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dff1d0_secondFmt_2) == 0x3C, "Struct_140dff1d0_secondFmt_2 layout");
-}
-
-namespace {
-// Struct_140dff1d0_p28: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dff1d0_p28 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dff1d0_p28) == 0xC, "Struct_140dff1d0_p28 layout");
-}
-
-namespace {
-// Struct_140dff1d0_secondHandleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dff1d0_secondHandleRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dff1d0_secondHandleRef) == 0xC, "Struct_140dff1d0_secondHandleRef layout");
 }
 
 namespace {
@@ -259,7 +226,7 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
     if ((firstFmt->presentMask & 0x200) != 0 && (secondFmt->presentMask & 0x200) != 0) {
         long long secondHandle = GFxTextFormat_GetImageDesc_fef80(secondFmt);  // src: GUESS (medium)
         if (GFxTextFormat_GetImageDesc_fef80(firstFmt) == secondHandle) {
-            Struct_140dff1d0_secondHandleRef* secondHandleRef = (Struct_140dff1d0_secondHandleRef*)GFxTextFormat_GetImageDesc_fef80(secondFmt);  // src: GUESS (medium)
+            CountedObject* secondHandleRef = (CountedObject*)GFxTextFormat_GetImageDesc_fef80(secondFmt);  // src: GUESS (medium)
             if (secondHandleRef)
                 ++secondHandleRef->refCount;
             if (L.p28)
@@ -273,7 +240,7 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
     GStringDH_CopyConstructHelper((unsigned long long*)&outFmt->Url_pData, &L.o2a, (void*)L.o1b);  // src: GUESS (low)
     long long p28Copy = L.p28;  // src: GUESS (low)
     if (p28Copy)
-        ++((Struct_140dff1d0_p28*)L.p28)->refCount;
+        ++((CountedObject*)L.p28)->refCount;
     int* p30Copy = L.p30;  // src: GUESS (low)
     *(long long*)&outFmt->pImageDesc = L.p28;
     if (p30Copy)
@@ -288,9 +255,9 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         GFxFontHandle_Release(L.p30);
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dff1d0_xfffffffffffffffcULL*)(L.o2a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(L.o2a & 0xfffffffffffffffcULL))->refCount)[0], -1) == 1)
         freeBlock(L.o2a);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dff1d0_xfffffffffffffffcULL_b*)(L.o1a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(L.o1a & 0xfffffffffffffffcULL))->refCount)[0], -1) == 1)
         freeBlock(L.o1a);
     return (char*)outFmt;  // src: GUESS (low)
 }

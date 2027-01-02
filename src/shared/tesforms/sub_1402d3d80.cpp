@@ -4,39 +4,47 @@
 // swapfixA: the classifier's "4-qword functor" is Hex-Rays frame sizing -- every vfunc of vtbl_1417efb40
 // (0x14010fc90/fc80/fc70) is `mov rcx,[rcx+8]; jmp ...`, so the functor really is {vptr, array}. Kept that
 // layout as one object; dropped the invented try/catch(...){throw;} wrapper (retail has none).
+#include "types/TESObjectREFR.h"
 #include "types/_nested.h"
+#include <windows.h>
 #include <intrin.h>
+#include <stddef.h>
+#include "global_names.h"  // global names
 #include "skd_ints.h"
 
 namespace {
-// Struct_1402d3d80_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402d3d80_src {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
+// Struct_1402d3d80_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1402d3d80_newRef {
+    void* reference;  // 00  src: GUESS (medium)
 };
+static_assert(sizeof(Struct_1402d3d80_newRef) == 0x8, "Struct_1402d3d80_newRef layout");
 }
 
-extern "C" char vtbl_1417efb40[];
-extern "C" char vtbl_1417e1408[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned int cap, unsigned int elemSize);  // 140ce0a20
+struct IAllocatorFunctor;
+
+extern "C" char DAT_1417efb40[];
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
+
 namespace {
 struct ScrapFunctor {
     void* vt;
-    void* arr;
-    __forceinline ~ScrapFunctor() { vt = vtbl_1417e1408; }  // base reset (dead store, gives retail EH shape)
+    void* self;
 };
 }
-extern "C" void sub_1402d3d80(clib::BSScrapArray<void>* self /* src: GUESS (high) */, s64* src /* src: GUESS (medium) */) {
-    ScrapFunctor f;  // src: GUESS (medium)
-    f.vt = vtbl_1417efb40;
-    f.arr = self;
-    unsigned idx = BSTArrayBase_AddUninitialized(&self->size, &f, self->capacity, 8);  // src: GUESS (medium)
-    if (idx != 0xffffffffu) {
-        s64* slot = (s64*)(&((unsigned long long*)self->data)[(unsigned long long)idx]);  // src: GUESS (medium)
-        *slot = *src;
-        long long v = *src;  // src: GUESS (medium)
-        if (v)
-            _InterlockedIncrement((long*)&((Struct_1402d3d80_src*)v)->refCount[0]);
-        *slot = v;
+
+extern "C" unsigned sub_1402d3d80(clib::BSScrapArray<void>* self /* src: GUESS (high) */, Struct_1402d3d80_newRef* newRef /* src: GUESS (medium) */) noexcept {
+    ScrapFunctor allocFunctor;  // src: GUESS (high)
+    allocFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    allocFunctor.self = self;
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&self->size, &allocFunctor,  // src: GUESS (low)
+                                                       self->capacity, 8);  // src: GUESS (medium)
+    if (slotIndex != 0xFFFFFFFFu) {
+        Struct_1402d3d80_newRef* slot = &((Struct_1402d3d80_newRef*)self->data)[(size_t)slotIndex];  // src: GUESS (medium)
+        slot->reference = newRef->reference;
+        TESObjectREFR* obj = (TESObjectREFR*)newRef->reference;  // src: GUESS (medium)
+        if (obj)
+            _InterlockedIncrement((volatile long*)&obj->_refCount);  // AddRef on the stored object
+        slot->reference = obj;
     }
+    return slotIndex;  // src: GUESS (low)
 }

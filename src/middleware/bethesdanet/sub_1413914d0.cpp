@@ -2,15 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1413914d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413914d0_v3 {
-    unsigned char _pad_0[0xC];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413914d0_v3) == 0x10, "Struct_1413914d0_v3 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1413914d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,7 +47,7 @@ extern "C" void** sub_1413914d0(Struct_1413914d0_self* self) {
     if (cb)
         cb(self->callback);
     self->callback = nullptr;
-    Struct_1413914d0_v3* weakBlock = (Struct_1413914d0_v3*)self->weakBlock;
+    std__Ref_count_base* weakBlock = (std__Ref_count_base*)self->weakBlock;
     if (weakBlock && _InterlockedExchangeAdd((volatile long*)&weakBlock->weakCount, -1) == 1)
         (*(void (**)(char*))(*(char**)weakBlock + 8))((char*)weakBlock);
     bnet_Buffer_Close_90b30((char*)&self->socketBuffer);

@@ -1,6 +1,8 @@
 // name: LoadedAreaBound::WarpBody  // src: LE_MAP (?WarpBody@LoadedAreaBound@@IAEXPAVbhkRigidBody@@AAV?$hkArray@PBVhkpRigidBody@@UhkContainerHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140401e60: updates Havok rigid body / ragdoll positions and world transforms
 #include "types/hkMemoryAllocator.h"
+#include "types/hkReferencedObject.h"
+#include "types/hkpWorldObject.h"
 #include "polymorphic_object.h"
 #include "types/hkpConstraintData.h"
 #include "types/hkpBroadPhase.h"
@@ -28,15 +30,6 @@ struct Struct_RefGuard_p {
 }
 
 namespace {
-// Struct_140401e60_hkObjRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140401e60_hkObjRaw {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140401e60_hkObjRaw) == 0x28, "Struct_140401e60_hkObjRaw layout");
-}
-
-namespace {
 // Struct_140401e60_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140401e60_item {
     unsigned char _pad_0[0x18];
@@ -44,9 +37,6 @@ struct Struct_140401e60_item {
 };
 static_assert(sizeof(Struct_140401e60_item) == 0x20, "Struct_140401e60_item layout");
 }
-
-// Opaque_140401e60_hkpObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140401e60_hkpObj;
 
 namespace {
 struct Lifo {
@@ -188,7 +178,7 @@ extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkR
     if ((*(char*)&refObj->world >> 5) & 1)
         return;
 
-    Struct_140401e60_hkObjRaw* hkObjRaw = (Struct_140401e60_hkObjRaw*)*(char**)&refObj->referencedObject;  // src: GUESS (low)
+    hkpWorldObject* hkObjRaw = (hkpWorldObject*)*(char**)&refObj->referencedObject;  // src: GUESS (low)
     char* hkObjBody = hkObjRaw ? (char*)&hkObjRaw->collidable : nullptr;  // src: GUESS (low)
     TESObjectREFR* obj66 = (TESObjectREFR*)TESHavokUtilities_FindCollidableRef(hkObjBody);
 
@@ -234,7 +224,7 @@ extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkR
     float diffY = posOut[1] - posY;
     float diffX = posOut[0] - posX;
 
-    Opaque_140401e60_hkpObj* hkpObj = (Opaque_140401e60_hkpObj*)*(char**)&refObj->referencedObject;
+    hkReferencedObject* hkpObj = refObj->referencedObject;
     ahkpWorld* owner = (ahkpWorld*)((bhkSerializable*)refObj)->GetWorld1();
 
     {

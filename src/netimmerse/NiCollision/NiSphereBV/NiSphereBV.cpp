@@ -31,14 +31,6 @@ struct Struct_140f3c1c0_sphere {
 static_assert(sizeof(Struct_140f3c1c0_sphere) == 0x18, "Struct_140f3c1c0_sphere layout");
 }
 
-namespace {
-// Struct_140f3c270_kABV: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f3c270_kABV {
-    unsigned char _pad_0[0x8];
-    unsigned char sphereCenterX[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiSphereBV)
-};
-static_assert(sizeof(Struct_140f3c270_kABV) == 0x10, "Struct_140f3c270_kABV layout");
-}
 extern "C" char DAT_141a510d0[];
 extern "C" unsigned char NiSphere_Vector4_IsEqual(void* a, void* b);  // 140f49c00
 extern "C" char DAT_141a50e10[];
@@ -97,7 +89,7 @@ struct NiSphereBV_4 : NewObject<0x18> {
 // sub_140f3c1c0: allocate NiSphereBV (0x18 bytes) and copy center/radius from a1[2..5]
 NiSphereBV* NiSphereBV::Clone_140f3c1c0() {
     SKD_FN(140f3c1c0);
-    float* sphere = (float*)new made::NiSphereBV_4(((NiSphereBV*)this));  // src: GUESS (medium)
+    float* sphere = (float*)new made::NiSphereBV_4(this);  // src: GUESS (medium)
     return (NiSphereBV*)(sphere);  // ((NiSphereBV*)this): GUESS (low)
 }
 
@@ -108,7 +100,7 @@ bool NiSphereBV::operator==(NiBoundingVolume* kABV /* src: FO4_PDB */ /* name sr
     unsigned int r = ((unsigned int (*)(void*))(*(NiStream_vtbl**)kABV)->Load3)(kABV);
     if (r != 0)
         return false;
-    return NiSphere_Vector4_IsEqual(((Struct_140f3c270_kABV*)kABV)->sphereCenterX, &this->sphereCenterX) != 0;
+    return NiSphere_Vector4_IsEqual(&((NiSphereBV*)kABV)->sphereCenterX, &this->sphereCenterX) != 0;
 }
 
 // sub_140f3c2c0  name: NiSphereBV::operator!=  // src: FO4_PDB (NiSphereBV::operator!=, vtable sim 1.00)

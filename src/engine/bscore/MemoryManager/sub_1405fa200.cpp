@@ -2,34 +2,8 @@
 // sub_1405fa200: keyed lookup/create via fbe40/f7950/fba10, publish record into registry +0x48, release temps.
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405fa200_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405fa200_DAT_1432049c0 {
-    unsigned char _pad_0[0x8];
-    unsigned char pendingRequests[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405fa200_DAT_1432049c0) == 0x10, "Struct_1405fa200_DAT_1432049c0 layout");
-}
-
-namespace {
-// Struct_1405fa200_registry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405fa200_registry {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fa200_registry) == 0x50, "Struct_1405fa200_registry layout");
-}
-
-namespace {
-// Struct_1405fa200_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fa200_obj {
-    char* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fa200_obj) == 0x10, "Struct_1405fa200_obj layout");
-}
+#include "types/BNETRequester.h"
+#include "types/std__Ref_count_base.h"
 
 // Opaque_1405f81a0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f81a0_self;
@@ -93,7 +67,7 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
     void* pairCopy[2];  // src: GUESS (low) pair passed to the publish call
 
     BSStringRecord_InitEmpty(&o);
-    if (BNETRequestList_Take(((Struct_1405fa200_DAT_1432049c0*)g_pRequester)->pendingRequests, keyName, &o)) {
+    if (BNETRequestList_Take(&((BNETRequester*)g_pRequester)->pendingRequests, keyName, &o)) {
         id = recordId;
         Opaque_1405f81a0_self* registry = (Opaque_1405f81a0_self*)g_pRequester;  // src: GUESS (medium) registry, publish target at +0x48
         const char* nameText = str_Empty_19;  // src: GUESS (low) default empty string
@@ -111,19 +85,19 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
         BSString_Set_0d710(recName, labelText, 0);
         Opaque_1405fa200_refHolder* refHolder = (Opaque_1405fa200_refHolder*)pair[1];  // src: GUESS (low) refcounted holder
         if (refHolder) {
-            _InterlockedIncrement((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->pendingRequests);
+            _InterlockedIncrement((volatile long*)&((BNETRequester*)refHolder)->pendingRequests);
             refHolder = (Opaque_1405fa200_refHolder*)pair[1];
         }
         pairCopy[0] = pair[0];
         pairCopy[1] = pair[1];
-        BNETRequester_QueueResponse(((Struct_1405fa200_registry*)registry)->responseQueue, pairCopy);
+        BNETRequester_QueueResponse(&((BNETRequester*)registry)->responseQueue, pairCopy);
         if (refHolder) {
             // drop the extra reference taken above; destroy when last one goes
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->pendingRequests, -1) == 1) {
-                Struct_1405fa200_obj* obj = (Struct_1405fa200_obj*)pair[1];
+            if (_InterlockedExchangeAdd((volatile long*)&((BNETRequester*)refHolder)->pendingRequests, -1) == 1) {
+                std__Ref_count_base* obj = (std__Ref_count_base*)pair[1];
                 (*(void (**)(void*))(obj->vtbl))(obj);
                 if (_InterlockedExchangeAdd((volatile long*)&obj->weakCount, -1) == 1)
-                    (*(void (**)(void*))(obj->vtbl + 8))(obj);
+                    (*(void (**)(void*))((char *)obj->vtbl + 8))(obj);
             }
         }
     }

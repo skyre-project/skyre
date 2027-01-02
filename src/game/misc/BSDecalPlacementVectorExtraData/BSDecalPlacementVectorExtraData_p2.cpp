@@ -171,7 +171,6 @@ unsigned short* BSDecalPlacementVectorExtraData::CopyMembers(BSDecalPlacementVec
 }
 
 // sub_1410010e0  name: BSDecalPlacementVectorExtraData::~BSDecalPlacementVectorExtraData  // src: GUESS (confidence: high) (resets vtable twice, frees slot array and linked list, then tail-calls base dtor)
-// BSDecalPlacementVectorExtraData dtor body: free slots and list, reset vtable, tail-call base dtor.
 void BSDecalPlacementVectorExtraData::Destruct() {
     SKD_FN(1410010e0);
     (*(void**)this) = BSDecalPlacementVectorExtraData_vftable;

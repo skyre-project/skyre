@@ -117,7 +117,6 @@ __forceinline char* tableBase() {
 }
 
 // sub_1407dc930  name: BSRagdollContactListenerModifierInterface::BSRagdollContactListenerModifierInterface  // src: FO4_PDB (??0BSRagdollContactListenerModifierInterface@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 16.2, gap 16.2)
-// Constructor thunk: calls base ctor, stores (this != -8 ? this : 0) into DAT_1421a05d8, sets vtable at [this], returns this.
 BSRagdollContactListenerModifierInterface* BSRagdollContactListenerModifierInterface::Construct() {
     SKD_FN(1407dc930);
     BSIRagdollContactListenerModifierSingleton_ctor(this);  // src: GUESS (low)

@@ -2,15 +2,7 @@
 // sub_1412ef8d0: allocate, build result via 141378020, register cleanup 1412ede90, dispatch through 1413485b0, run cleanup, return a1.
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412ef8d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ef8d0_p {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ef8d0_p) == 0x1A78, "Struct_1412ef8d0_p layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_DownloadToFileRequest_ctor_78020(void* a, void* b, void* c);  // 141378020
@@ -34,7 +26,7 @@ extern "C" void* sub_1412ef8d0(void* self /* src: GUESS (medium) */, void* downl
     void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
     g.obj = bnet_DownloadToFileRequest_ctor_78020(requestMem, download, factory);
     g.fn = bnet_DeleteObject_ede90;
-    Struct_1412ef8d0_p* p = (Struct_1412ef8d0_p*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(p->network, self, &g.obj);
+    bnet__GlobalContext* p = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)p->network, self, &g.obj);
     return self;
 }

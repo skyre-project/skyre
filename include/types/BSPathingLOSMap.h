@@ -8,7 +8,7 @@
 #include "types/_nested.h"
 
 struct BSPathingLOSMap {
-    SKD_METHOD char* Construct_141202bd0(unsigned int* src /* src: GUESS (low) */, float value /* src: GUESS (medium) */); // sub_141202bd0
+    __declspec(noinline) char* Construct_141202bd0(unsigned int* src /* src: GUESS (low) */, float value /* src: GUESS (medium) */); // sub_141202bd0
     SKD_METHOD long long Destruct_141202c70();          // sub_141202c70
     SKD_METHOD bool Setup(void* list__p);               // sub_141202cb0
     SKD_METHOD char GetNavMeshAndTriangleForIndex(unsigned position /* src: GUESS (low) */, void* outRef__p, unsigned short* outRemainder /* src: GUESS (medium) */); // sub_141202e40

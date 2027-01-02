@@ -1,5 +1,6 @@
 // GuideEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GuideEffect.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
@@ -496,7 +497,7 @@ bool GuideEffect::CreateGuide(void** ctx /* src: GUESS (low) */) {
                         float dy = curY - prevY;
                         float dx = curX - prevX;
                         float distSq = dx * dx + dy * dy + dz * dz;
-                        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                        float dist = sqrtf(distSq);
                         if (dist < fMagicGuideSpacing) {
                             spawn = false;
                         }

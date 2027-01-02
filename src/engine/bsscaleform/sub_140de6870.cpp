@@ -1,15 +1,7 @@
 // name: HashMap::Insert  // src: GUESS (confidence: low) (open addressing, 0x20-byte entries)
 #include "skd_ints.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 // Hash-map insert (open addressing, 0x20-byte entries): grow if needed, link node, swap refcounted value.
-
-namespace {
-// Struct_140de6870_valueRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140de6870_valueRef {
-    void* key;                        // 00  src: GUESS (medium)
-    void* valueSlot;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140de6870_valueRef) == 0x10, "Struct_140de6870_valueRef layout");
-}
 
 namespace {
 // Struct_140de6870_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -28,7 +20,7 @@ extern "C" void* CopyRefcountedRecord(void* dst, void* src);  // 140de6fe0
 extern "C" long RefCountImpl_AddRef(void* obj);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* obj);  // 140cf3250
 
-extern "C" long long sub_140de6870(long long* map /* src: GUESS (medium) */, long long heap /* src: GUESS (medium) */, Struct_140de6870_valueRef* valueRef /* src: GUESS (medium) */, s64 hashMask /* src: GUESS (medium) */) {
+extern "C" long long sub_140de6870(long long* map /* src: GUESS (medium) */, long long heap /* src: GUESS (medium) */, BSTScatterTableEntry_64_64* valueRef /* src: GUESS (medium) */, s64 hashMask /* src: GUESS (medium) */) {
     s64 outValue;  // src: GUESS (low)
     char* table = (char*)map[0];  // src: GUESS (medium)
     if (table) {
@@ -51,7 +43,7 @@ L6:
     if (nextLink == -2) {
         entry->chainNext = -1;
         entry->key = *(long long*)valueRef->key;
-        long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
+        long long* valueSlot = (long long*)valueRef->value;  // src: GUESS (medium)
         if (*valueSlot)
             RefCountImpl_AddRef((void*)*valueSlot);
         outValue = *valueSlot;
@@ -67,7 +59,7 @@ L6:
         if (homeIdx == slotIdx) {
             CopyRefcountedRecord(&newEntry->chainNext, &entry->chainNext);
             entry->key = *(long long*)valueRef->key;
-            long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
+            long long* valueSlot = (long long*)valueRef->value;  // src: GUESS (medium)
             if (*valueSlot)
                 RefCountImpl_AddRef((void*)*valueSlot);
             long long oldVal = entry->refObject;  // src: GUESS (medium)
@@ -89,7 +81,7 @@ L6:
             newEntry->refObject = entry->refObject;
             *prevLink = probeIdx;
             entry->key = *(long long*)valueRef->key;
-            long long* valueSlot = (long long*)valueRef->valueSlot;  // src: GUESS (medium)
+            long long* valueSlot = (long long*)valueRef->value;  // src: GUESS (medium)
             if (*valueSlot)
                 RefCountImpl_AddRef((void*)*valueSlot);
             long long oldVal = entry->refObject;  // src: GUESS (medium)

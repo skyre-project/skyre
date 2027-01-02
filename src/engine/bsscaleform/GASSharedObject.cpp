@@ -15,13 +15,13 @@ struct Opaque_140dce3b0_a5;
 extern "C" char GASObject_SetMember(GASObject* owner, GASEnvironment* environment, void* a3, const GASValue* newVal, const GASPropFlags* propFlags);
 
 // sub_140dce3b0  name: GASSharedObject::SetMember  // src: SCALEFORM_SDK (slot 3 of GASSharedObject's vtable 141a377b0 in the GFx 3.3.94 library)
-// sub_140dce3b0: returns 1 if **a3 equals "Data", else tail-calls sub_140d13d30
+// sub_140dce3b0: returns 1 if the name is "data", else tail-calls sub_140d13d30
 bool GASSharedObject::SetMember(GASEnvironment* environment, s64* name, void* value__p, void* flags__p) {
     SKD_FN(140dce3b0);
     GASSharedObject* self = this;
     Opaque_140dce3b0_a4* value = (Opaque_140dce3b0_a4*)value__p;
     Opaque_140dce3b0_a5* flags = (Opaque_140dce3b0_a5*)flags__p;  // src: GUESS (confidence: low) (read off the code: a2 -> GASEnvironment)
-    if (strcmp(*(const char**)(*name), "Data") == 0)
+    if (strcmp(*(const char**)(*name), "data") == 0)
         return true;
     return GASObject_SetMember((GASObject*)self, environment, name, (const GASValue*)value, (const GASPropFlags*)flags) != 0;
 }

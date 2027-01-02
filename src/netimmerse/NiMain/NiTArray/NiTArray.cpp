@@ -75,12 +75,8 @@ void** NiTArray::Destruct_1403fb3c0() {
 void NiTArray::Destruct_1404b01b0() noexcept {
     SKD_FN(1404b01b0);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
-    try {
-        self->__vftable = NiTArray_NiAVObject_Ptr_NiTMallocInterface_NiAVObject_Ptr_vftable;
-        crt_NiFree((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+    self->__vftable = NiTArray_NiAVObject_Ptr_NiTMallocInterface_NiAVObject_Ptr_vftable;
+    crt_NiFree((char*)self->data);
 }
 
 // sub_1405e1c50  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (resets vtable, runs element dtor over buffer via callback, then frees the count-prefixed buffer)
@@ -279,12 +275,8 @@ void** NiTArray::Destruct_140fb4840() {
 void NiTArray::Destruct_140fe1ad0() noexcept {
     SKD_FN(140fe1ad0);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
-    try {
-        self->__vftable = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
-        ((void (*)(const char* buffer /* src: GUESS (low) */))crt_NiFree)((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+    self->__vftable = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
+    ((void (*)(const char* buffer /* src: GUESS (low) */))crt_NiFree)((char*)self->data);
 }
 
 // sub_140fe1b00  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (resets vtable on self, then frees the buffer held at self[1]; destructor body)
@@ -292,12 +284,8 @@ void NiTArray::Destruct_140fe1ad0() noexcept {
 void NiTArray::Destruct_140fe1b00() noexcept {
     SKD_FN(140fe1b00);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
-    try {
-        self->__vftable = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
-        crt_NiFree((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+    self->__vftable = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
+    crt_NiFree((char*)self->data);
 }
 
 // sub_140fece80  name: NiTArray::~NiTArray  // src: GUESS (confidence: high) (resets vtable, frees data buffer at offset 8, conditionally deletes self with size 0x18 scalar delet)
@@ -334,13 +322,9 @@ void** NiTArray::Destruct_14152b1f0() {
 void NiTArray::Destruct_1415549b0() noexcept {
     SKD_FN(1415549b0);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
-    try {
-        // store the vtable pointer first, then release the array held at self[1]
-        self->__vftable = NiTArray_ImageSpaceEffectParam_Ptr_NiTMallocInterface_ImageSpaceEffectParam_Ptr_vftable;
-        crt_NiFree((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+    // store the vtable pointer first, then release the array held at self[1]
+    self->__vftable = NiTArray_ImageSpaceEffectParam_Ptr_NiTMallocInterface_ImageSpaceEffectParam_Ptr_vftable;
+    crt_NiFree((char*)self->data);
 }
 
 // sub_141554a40  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (sets NiTArray vtable in slot 0, then frees data pointer in slot 1)
@@ -348,13 +332,9 @@ void NiTArray::Destruct_1415549b0() noexcept {
 void NiTArray::Destruct_141554a40() noexcept {
     SKD_FN(141554a40);
     clib::NiTArray<void>* array /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
-    try {
-        // Slot 0 holds the NiTArray vtable; slot 1 is the data pointer passed on.
-        array->__vftable = NiTArray_ImageSpaceEffectParam_Ptr_NiTMallocInterface_ImageSpaceEffectParam_Ptr_vftable;
-        crt_NiFree((char*)array->data);
-    } catch (...) {
-        throw;
-    }
+    // Slot 0 holds the NiTArray vtable; slot 1 is the data pointer passed on.
+    array->__vftable = NiTArray_ImageSpaceEffectParam_Ptr_NiTMallocInterface_ImageSpaceEffectParam_Ptr_vftable;
+    crt_NiFree((char*)array->data);
 }
 
 // sub_141554a70  name: NiTArray::~NiTArray  // src: GUESS (confidence: medium) (installs vtable at offset 0, then frees the buffer at +8; destructor body)
@@ -362,11 +342,7 @@ void NiTArray::Destruct_141554a40() noexcept {
 void NiTArray::Destruct_141554a70() noexcept {
     SKD_FN(141554a70);
     clib::NiTArray<void>* self /* src: GUESS (medium) */ = (clib::NiTArray<void>*)this;
-    try {
-        // Install the vtable pointer, then free the buffer stored at +8.
-        self->__vftable = NiTArray_ImageSpaceTexture_Ptr_NiTMallocInterface_ImageSpaceTexture_Ptr_vftable;
-        ((void (*)(const char* buffer /* src: GUESS (medium) */))crt_NiFree)((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+    // Install the vtable pointer, then free the buffer stored at +8.
+    self->__vftable = NiTArray_ImageSpaceTexture_Ptr_NiTMallocInterface_ImageSpaceTexture_Ptr_vftable;
+    ((void (*)(const char* buffer /* src: GUESS (medium) */))crt_NiFree)((char*)self->data);
 }

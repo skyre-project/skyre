@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/IPathBuilder.h"
 
+struct BSPathingSolution;
 struct PathingRequest;
 struct Struct_141204a20;
 struct BSPathBuilder;
@@ -39,7 +40,7 @@ struct BSPathBuilder : public IPathBuilder {
     // flat union member was: const BSPathBuilder_vtbl* vtbl;               // classhdr: vtable access
 
     PathingRequest* request;                  // 08  (retail code: PathingRequest)  // src: FO4_PDB +0x8 (old: unk08)
-    Struct_141204a20* solution;               // 10  (retail code: Struct_141204a20)  // src: FO4_PDB +0x10 (old: unk10)
+    BSPathingSolution* solution;              // 10  (retail code: Struct_141204a20)  // src: FO4_PDB +0x10 (old: unk10)  // type src: FO4_PDB
     uint64_t scrapHeap;                       // 18  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathBuilder::pScrapHeap (thread scrap heap stored in the constructor in both games)
     uint8_t pathUpdate;                       // 20  std::uint8_t  // src: FO4_PDB +0x20 (old: unk20)
     unsigned char _pad_21[0x7];

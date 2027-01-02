@@ -1,5 +1,6 @@
 // name: hkAabbTreeNodeManager<hkAabbTreeData::hkAabbTreeAabb16,u32>::releaseNode  // src: GUESS (confidence: medium) (adds a node index to the free list at +0x10; the rebuild of that tree calls it)
 // Append int to growable array at a1+0x10 (data ptr, count at +0x18, masked capacity at +0x1C); returns data ptr.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include "global_names.h"  // global names
 

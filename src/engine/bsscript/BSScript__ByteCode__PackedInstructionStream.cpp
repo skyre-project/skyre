@@ -11,17 +11,6 @@
 extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(BSScript__ByteCode__PackedInstructionStream* self) throw(...);  // 1414a39c0
 struct BSScript__ByteCode__PackedInstructionStream;
 namespace {
-// Struct_1414a3170_srcBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414a3170_srcBytes {
-    unsigned int numInstructionBits;                 // 00  src: GUESS (medium)
-    unsigned short jumpTargetBitCount;               // 04  src: GUESS (medium)
-    unsigned char variableBitCount;                // 06  src: GUESS (medium)
-    unsigned char memberVariableBitCount;                // 07  src: GUESS (medium)
-    unsigned long long instructions;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414a3170_srcBytes) == 0x10, "Struct_1414a3170_srcBytes layout");
-}
-namespace {
 // Struct_1414a3170_dstBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a3170_dstBytes {
     unsigned int unk00;                 // 00
@@ -84,15 +73,15 @@ void BSScript__ByteCode__PackedInstructionStream::Destruct_1414a3150() noexcept 
 long long BSScript__ByteCode__PackedInstructionStream::Adopt(void* srcBytes__p) {
     SKD_FN(1414a3170);
     BSScript__ByteCode__PackedInstructionStream* dst /* src: GUESS (medium) */ = this;
-    Struct_1414a3170_srcBytes* srcBytes /* src: GUESS (medium) */ = (Struct_1414a3170_srcBytes*)srcBytes__p;
+    BSScript__ByteCode__PackedInstructionStream* srcBytes /* src: GUESS (medium) */ = (BSScript__ByteCode__PackedInstructionStream*)srcBytes__p;
     BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(dst);
     BSScript__ByteCode__PackedInstructionStream* dstBytes = dst;  // src: GUESS (medium)
     // Copy the 16-byte record field by field: 4 + 2 + 1 + 1 bytes, then one qword.
     dstBytes->numInstructionBits = srcBytes->numInstructionBits;
     dstBytes->jumpTargetBitCount = srcBytes->jumpTargetBitCount;
-    dstBytes->localVariableBitCount = srcBytes->variableBitCount;
+    dstBytes->localVariableBitCount = srcBytes->localVariableBitCount;
     dstBytes->memberVariableBitCount = srcBytes->memberVariableBitCount;
-    *(unsigned long long*)&dstBytes->instructions = srcBytes->instructions;
+    *(unsigned long long*)&dstBytes->instructions = (unsigned long long)srcBytes->instructions;
     // Clear the source record so it no longer owns the copied data.
     *(uint64_t*)&srcBytes->numInstructionBits = 0;
     srcBytes->instructions = 0;

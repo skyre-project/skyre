@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Clones a/b sub-objects into *a1 via vfuncs, calls sub_1415e4910, then releases guards via vtbl+0x20.
 #include <windows.h>
+#include "types/std__function.h"
 
 namespace {
 // Struct_14012a490_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,15 +12,6 @@ struct Struct_14012a490_a1 {
     void* target;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012a490_a1) == 0x48, "Struct_14012a490_a1 layout");
-}
-
-namespace {
-// Struct_14012a490_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14012a490_a3 {
-    unsigned char _pad_0[0x38];
-    void* target;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14012a490_a3) == 0x40, "Struct_14012a490_a3 layout");
 }
 
 extern "C" void RegisterEventCallbackIfReady(unsigned a, long long* obj, unsigned b, long long c);  // 1415e4910
@@ -50,10 +42,10 @@ struct ObjGuard {
 };
 }
 
-extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (low) */, unsigned eventId /* src: GUESS (low) */, Struct_14012a490_a3* source /* src: GUESS (low) */, unsigned a4) {
+extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (low) */, unsigned eventId /* src: GUESS (low) */, std__function* source /* src: GUESS (low) */, unsigned a4) {
     Frame f;
     f.v16 = nullptr;
-    void** unk38 = (void**)source->target;
+    void** unk38 = (void**)source->impl;
     void* clonedTarget = nullptr;
     if (unk38) {
         void** vt = (void**)*unk38;
@@ -75,11 +67,11 @@ extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (lo
         ObjGuard g{f.v16, f.v15};
         RegisterEventCallbackIfReady(*(unsigned*)object, (long long*)f.v17, a4, (long long)object);
     }
-    char* c = (char*)source->target;
+    char* c = (char*)source->impl;
     if (c) {
         void** vt = *(void***)c;
         ((ReleaseFn)vt[4])(c, c != (char*)source);
     }
-    source->target = nullptr;
+    source->impl = nullptr;
     return (unsigned*)object;
 }

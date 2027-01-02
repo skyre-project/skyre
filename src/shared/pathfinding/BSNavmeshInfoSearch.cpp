@@ -1,6 +1,7 @@
 // BSNavmeshInfoSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshInfoSearch.h
 #include "types/BSTObjectArena.h"
+#include "types/NavMeshSearchNode.h"
 #include "types/AStarSearch.h"
 #include "types/BSPathingDoor.h"
 #include "ni_math.h"
@@ -19,14 +20,6 @@
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411c9c90_x118: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c9c90_x118 {
-    unsigned char _pad_0[0x4];
-    float heuristic;  // 04  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1411c9c90_bucket: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -217,10 +210,10 @@ struct AStarBase {
         q->currentAddPos = nullptr;
         q->currentHeadPos = nullptr;
         q->size = 0;
-        *(uint64_t*)&p->nodeMapCapacity = 0;
-        p->nodeMapGood = 0;
-        *(void**)&p->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
-        p->nodeMapEntries = 0;
+        *(uint64_t*)&p->nodeMap.capacity = 0;
+        p->nodeMap.good = 0;
+        *(void**)&p->nodeMap.sentinel = g_BSNavmeshInfoSearch_ctor_data;
+        p->nodeMap.entries = 0;
         p->searchQueueMaxFitness = 0xbf800000u;
         memset(p->openNodeBuckets, 0, 0xa0);
         _ReadWriteBarrier();
@@ -280,7 +273,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" float DAT_1418dddd0;
 
 // sub_1411c7d90  name: BSNavmeshInfoSearch::BSNavmeshInfoSearch  // src: LE_MAP (??0BSNavmeshInfoSearch@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1411c7d90: BSNavmeshInfoSearch constructor
 void* BSNavmeshInfoSearch::Construct() {
     SKD_FN(1411c7d90);
     __assume(this != nullptr);
@@ -505,7 +497,7 @@ bool BSNavmeshInfoSearch::Pathfind(PathingLockData* lockData /* src: GUESS (high
 }
 
 // sub_1411c9590  name: BSNavmeshInfoSearch::`scalar deleting destructor'  // src: FO4_PDB (BSNavmeshInfoSearch::`scalar deleting destructor', vtable sim 0.71)
-// sub_1411c9590: BSNavmeshInfoSearch scalar deleting destructor (vptr set, dtor, optional sized free)
+// sub_1411c9590: Destroys the object; the caller's flag says whether its memory is freed too.
 BSNavmeshInfoSearch* BSNavmeshInfoSearch::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1411c9590);
     // Reset the vptr to the BSNavmeshInfoSearch vtable before running the base dtor.
@@ -587,7 +579,7 @@ bool BSNavmeshInfoSearch::BuildPathStep() {
             *next_link = link;
             node->prevLink = slot;
             *slot = node;
-            if (dur < ((Struct_1411c9c90_x118*)(*(char**)&this->bestNodeSoFar))->heuristic) *(char**)&this->bestNodeSoFar = (char*)node;
+            if (dur < ((NavMeshSearchNode*)(*(char**)&this->bestNodeSoFar))->heuristicCost) *(char**)&this->bestNodeSoFar = (char*)node;
             ++cand_i;
         } while (cand_i < this->connectionCount);
     }

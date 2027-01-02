@@ -141,7 +141,7 @@ void NavMesh::FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* 
                         NavMeshPtr ptr(base);
 
                         if (!info->navMesh) {
-                            uint32_t formId = info->unk00;  // src: GUESS (medium) form id stored at entry start
+                            uint32_t formId = info->navMeshID;  // src: GUESS (medium) form id stored at entry start
                             Opaque_1404bb920_form* form = (Opaque_1404bb920_form*)((void*(__fastcall*)(char*, uintptr_t))Pathing_GetFormByNumericID)(Pathing_pInstance, formId);
                             if (form) {
                                 Opaque_1404bb920_casted* casted = (Opaque_1404bb920_casted*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420f9e00, 0);  // src: GUESS (medium) RTDynamicCast result

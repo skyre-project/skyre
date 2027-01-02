@@ -132,7 +132,7 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
                     unsigned int maxBits2 = 0x7F7FFFFF;
                     float outDist = *(float*)&maxBits2;
 
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((localX * localX + localY * localY) + localZ * localZ)));
+                    float len = sqrtf((localX * localX + localY * localY) + localZ * localZ);
                     MovementUtils_ComputeSpeedForSlowDownDistance(this->deceleration, this->unk24 - len, this->unk28, &outVal1, &outDist);
 
                     float factor = 1.0f - fTweeningMaxPercentSpeedDelta_Pathfinding;
@@ -160,7 +160,7 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
 }
 
 // sub_1412360d0  name: MovementSelectIdleUtils::SelectClosestIdleToPath::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of ISelectIdleFilter; the LE vtable of the class has the same number of slots and this function there)
-// sub_1412360d0: ISelectIdleFilter scalar deleting destructor (vtable store, optional free of 0x30 bytes, return this)
+// sub_1412360d0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementSelectIdleUtils__SelectClosestIdleToPath* MovementSelectIdleUtils__SelectClosestIdleToPath::Destruct_1412360d0(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1412360d0);
     *(void**)this = ISelectIdleFilter_vftable;

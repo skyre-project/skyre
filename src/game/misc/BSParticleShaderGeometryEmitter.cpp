@@ -1,6 +1,8 @@
 // BSParticleShaderGeometryEmitter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSParticleShaderGeometryEmitter.h
 #include "types/NiNode.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiObject.h"
 #include "types/BSTriShape.h"
@@ -41,15 +43,6 @@ struct Struct_141535650_partitionArr_el {
 }
 
 namespace {
-// Struct_1405e1910_emitterSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e1910_emitterSub {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405e1910_emitterSub) == 0x18, "Struct_1405e1910_emitterSub layout");
-}
-
-namespace {
 // Struct_141535650_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141535650_ptr {
     unsigned char _pad_0[0x30];
@@ -59,40 +52,6 @@ struct Struct_141535650_ptr {
 };
 static_assert(sizeof(Struct_141535650_ptr) == 0x138, "Struct_141535650_ptr layout");
 }
-
-namespace {
-// Struct_141535650_p0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141535650_p0 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141535650_p0) == 0x10, "Struct_141535650_p0 layout");
-}
-
-namespace {
-// Struct_141535650_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141535650_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141535650_arr) == 0x18, "Struct_141535650_arr layout");
-}
-
-namespace {
-// Struct_141535650_partitionArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141535650_partitionArr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141535650_partitionArr) == 0x18, "Struct_141535650_partitionArr layout");
-}
-
-// Opaque_141535650_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141535650_child;
 
 // Opaque_141535650_p0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141535650_p0;
@@ -356,9 +315,9 @@ BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::Construct() {
     this->targetRoot = nullptr;
     *(void**)self = BSParticleShaderGeometryEmitter_vftable;
     // embedded sub-object at +0xEE0; its second part is constructed at +0x10
-    Struct_1405e1910_emitterSub* emitterSub = (Struct_1405e1910_emitterSub*)&self->objects;  // src: GUESS (low)
+    clib::BSTArray<void>* emitterSub = &self->objects;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)emitterSub);
-    BSTArrayBase_ctor((char*)&emitterSub->arraySize);
+    BSTArrayBase_ctor((char*)&emitterSub->size);
     return self;  // src: GUESS (low)
 }
 
@@ -399,11 +358,11 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
                 return;
         }
 
-        Struct_141535650_arr* arr = (Struct_141535650_arr*)&this->objects;
+        clib::BSTArray<void>* arr = &this->objects;
         unsigned allocIdx;  // src: GUESS (low)
         {
             AllocFunctorScope af(((char*)arr));
-            allocIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &af.f, arr->capacity, 0x20u);  // src: GUESS (low)
+            allocIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &af.f, arr->capacity, 0x20u);  // src: GUESS (low)
         }
         if (allocIdx != 0xFFFFFFFFu) {
             char* elem = (char*)&((Struct_141535650_arr_el*)(*(char**)arr))[(size_t)allocIdx];  // src: GUESS (low)
@@ -423,10 +382,10 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
         if (!partitionCount)
             return;
 
-        Struct_141535650_partitionArr* partitionArr = (Struct_141535650_partitionArr*)(elem + 8);  // src: GUESS (low)
+        clib::BSTArray<void>* partitionArr = (clib::BSTArray<void>*)(elem + 8);  // src: GUESS (low)
         {
             NoResetFunctor rf(((char*)partitionArr));  // src: GUESS (low)
-            BSTArrayBase_SetAllocSize((unsigned*)&partitionArr->count, (void***)&rf, partitionArr->capacity, partitionCount, 0x20);  // src: GUESS (low)
+            BSTArrayBase_SetAllocSize((unsigned*)&partitionArr->size, (void***)&rf, partitionArr->capacity, partitionCount, 0x20);  // src: GUESS (low)
         }
 
         for (unsigned i = 0; i < partitionCount; ++i) {
@@ -453,18 +412,18 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
                 unsigned subIdx;
                 {
                     AllocFunctorScope partitionScope(((char*)partitionArr));  // src: GUESS (low)
-                    subIdx = BSTArrayBase_AddUninitialized((unsigned*)&partitionArr->count, &partitionScope.f, partitionArr->capacity, 0x20u);  // src: GUESS (low)
+                    subIdx = BSTArrayBase_AddUninitialized((unsigned*)&partitionArr->size, &partitionScope.f, partitionArr->capacity, 0x20u);  // src: GUESS (low)
                 }
                 if (subIdx != 0xFFFFFFFFu) {
                     Struct_141535650_dst* dst = (Struct_141535650_dst*)&((Struct_141535650_partitionArr_el*)(*(char**)partitionArr))[(size_t)subIdx];  // src: GUESS (low)
                     _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)&entry1));
                     Opaque_141535650_p0* firstRef = (Opaque_141535650_p0*)dst->firstRef;
                     if (firstRef)
-                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)firstRef)->refCount);
+                        _InterlockedIncrement((volatile long*)&((CountedObject*)firstRef)->refCount);
                     _mm_storeu_si128((__m128i*)&dst->secondRef, entryCopy);
                     Opaque_141535650_p1* secondRef = (Opaque_141535650_p1*)dst->secondRef;
                     if (secondRef)
-                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)secondRef)->refCount);
+                        _InterlockedIncrement((volatile long*)&((CountedObject*)secondRef)->refCount);
                 }
             }
         }
@@ -483,8 +442,8 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
             uint16_t nextDepth = depth + 1;
             unsigned i = 0;
             do {
-                Opaque_141535650_child* child = (Opaque_141535650_child*)((void**)node->children.data)[(size_t)i];
-                this->CollectObjects((NiAVObject*)child, maxDepth, nextDepth, (void*)filter);
+                NiAVObject* child = (NiAVObject*)((void**)node->children.data)[(size_t)i];
+                this->CollectObjects(child, maxDepth, nextDepth, (void*)filter);
                 ++i;
             } while (i < node->children.freeIdx);
         }

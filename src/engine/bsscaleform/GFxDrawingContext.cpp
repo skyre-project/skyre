@@ -1,6 +1,7 @@
 // GFxDrawingContext: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxDrawingContext.h
 #include "types/GFxDrawingContext.h"
+#include "types/GFxShapeWithStyles.h"
 #include "types/GFxDrawingContext.h"
 #include "types/Struct_140e323a0.h"
 #include "skd_ints.h"
@@ -8,15 +9,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-namespace {
-// Struct_140e06d70_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e06d70_v1 {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned long long unk58;           // 58
-};
-static_assert(sizeof(Struct_140e06d70_v1) == 0x60, "Struct_140e06d70_v1 layout");
-}
 namespace {
 // Struct_140e06d70_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e06d70_v2 {
@@ -34,28 +26,6 @@ struct Struct_140e06f20_unk00 {
     unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e06f20_unk00) == 0x60, "Struct_140e06f20_unk00 layout");
-}
-namespace {
-// Struct_140e06f20_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e06f20_unk10 {
-    unsigned char _pad_0[0x8];
-    unsigned char bounds[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    char flags;                         // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e06f20_unk10) == 0x39, "Struct_140e06f20_unk10 layout");
-}
-namespace {
-// Struct_140e06f20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e06f20_obj {
-    Struct_140e06f20_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    char flags;  // 38  src: GUESS (medium)
-    unsigned char _pad_39[0x57];
-    void* unk90;  // 90
-    unsigned char _pad_98[0x10];
-    void* unkA8;  // A8
-};
-static_assert(sizeof(Struct_140e06f20_obj) == 0xB0, "Struct_140e06f20_obj layout");
 }
 extern "C" char GFxDrawingContext_AcquirePath(void* self, char flag);  // 140e06ae0
 extern "C" char GFxShapeBase_Display_271e0(void* obj, void* arg, unsigned char b, char*);  // 140e271e0
@@ -81,10 +51,10 @@ extern "C" void GFxPathPacker_SetMoveTo(void* path, int deltaX, int deltaY, unsi
 void GFxDrawingContext::PackPath() {
     SKD_FN(140e06d70);
     GFxDrawingContext* object /* src: GUESS (low) */ = this;
-    Struct_140e06d70_v1* unk10 = (Struct_140e06d70_v1*)object->Shapes;
+    GFxShapeWithStyles* unk10 = object->Shapes;
     Struct_140e06d70_v2* unk18 = (Struct_140e06d70_v2*)&object->PathPacker_Fill0;
     if (unk18->count != 0)
-        GFxPathPacker_Pack(unk18, &unk10->unk40, &unk10->unk58);
+        GFxPathPacker_Pack(unk18, &unk10->PathAllocator, &unk10->Paths);
 }
 
 // sub_140e06f20  name: GFxDrawingContext::Display  // src: GUESS (confidence: high) (acquires the path, then calls the shape's Display with matrix, colour transform and blend mode)
@@ -110,15 +80,15 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
 #pragma pack(pop)
     static_assert(sizeof(Blk) == 0x5C, "Blk layout");
     char initResult = GFxDrawingContext_AcquirePath(self, 0);  // src: GUESS (medium)
-    Struct_140e06f20_obj* obj = (Struct_140e06f20_obj*)self->Shapes;  // src: GUESS (medium)
-    if (obj->unk90 || obj->unkA8) {
+    GFxShapeWithStyles* obj = self->Shapes;  // src: GUESS (medium)
+    if (obj->FillStyles.size || obj->LineStyles.size) {
         // Lazily initialise the object's state block once.
-        if (!(obj->flags & 0x10)) {
+        if (!(obj->Flags & 0x10)) {
             __m128i zeroVec = _mm_setzero_si128();  // src: GUESS (high)
-            (*(void (**)(char*, __m128i*))(obj->vtbl)->unk28)((char*)obj, &zeroVec);
-            *(__m128i*)((Struct_140e06f20_unk10*)self->Shapes)->bounds = zeroVec;
-            ((Struct_140e06f20_unk10*)self->Shapes)->flags |= 0x10;
-            obj = (Struct_140e06f20_obj*)self->Shapes;
+            (*(void (**)(char*, __m128i*))(((Struct_140e06f20_unk00 *)obj->vtbl))->unk28)((char*)obj, &zeroVec);
+            *(__m128i*)&self->Shapes->Bound = zeroVec;
+            (*(char*)&self->Shapes->Flags) |= 0x10;
+            obj = self->Shapes;
         }
         alignas(16) Blk blk;  // src: GUESS (medium)
         int a3Hi = *((int*)source + 5);  // src: GUESS (low)
@@ -134,7 +104,7 @@ char GFxDrawingContext::Display(Struct_140e323a0* arg /* src: GUESS (low) */, vo
         blk.v16[0] = arg;
         blk.v21 = a4Hi;
         blk.v22 = a5;
-        (*(void (**)(char*, void**))(obj->vtbl)->unk58)((char*)obj, blk.v16);
+        (*(void (**)(char*, void**))(((Struct_140e06f20_unk00 *)obj->vtbl))->unk58)((char*)obj, blk.v16);
         return GFxShapeBase_Display_271e0(self->Shapes, blk.v16, displayFlags, 0);
     }
     return initResult;  // src: GUESS (low)

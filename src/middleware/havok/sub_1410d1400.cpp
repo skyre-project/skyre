@@ -1,5 +1,6 @@
 // name: hkbCharacterAddedInfo::~hkbCharacterAddedInfo_Base  // src: GUESS (confidence: high) (destructor body: called only by hkbCharacterAddedInfo::~hkbCharacterAddedInfo; frees its arrays, destroys its strings and sets the vtable back)
 // sub_1410d1400: hkBaseObject-style teardown; frees buffer via allocator vtbl[4], runs 3 member dtors, sets vptr.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbCharacterAddedInfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names

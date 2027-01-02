@@ -31,22 +31,6 @@ struct Struct_140b830f0_v20 {
 static_assert(sizeof(Struct_140b830f0_v20) == 0x10, "Struct_140b830f0_v20 layout");
 }
 
-namespace {
-struct Struct_140b830f0_v17;
-}
-
-namespace {
-// Struct_140b830f0_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b830f0_v17 {
-    unsigned char _pad_0[0x24];
-    unsigned short unk24;               // 24
-    unsigned short unk26;               // 26
-    unsigned short unk28;               // 28
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_140b830f0_v17) == 0x30, "Struct_140b830f0_v17 layout");
-}
-
 extern "C" int hkpModifierConstraintAtom_addModifierDataToConstraintInfo(unsigned short* p, char* q, unsigned char* flags);  // 140b703a0
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
@@ -68,7 +52,7 @@ extern "C" __int64 sub_140b830f0(hkpConstraintInstance* instance, hkpConstraintO
         char* nextModifier = 0;
         if (*(unsigned short*)unk18 >= 0x1a)
             nextModifier = unk18;
-        instance->constraintModifiers = nextModifier;
+        instance->constraintModifiers = (hkpModifierConstraintAtom*)nextModifier;
     } else {
         Struct_140b830f0_v7* curConstraintModifiers = constraintModifiers;
         constraintModifiers = (Struct_140b830f0_v7*)*(unsigned short**)&constraintModifiers->child;
@@ -94,7 +78,7 @@ extern "C" __int64 sub_140b830f0(hkpConstraintInstance* instance, hkpConstraintO
         constraintOwner->constraintInfo.sizeOfSchemas += schemaSize;
         instance->internal->sizeOfSchemas += (unsigned short)schemaSize;
         hkpConstraintInstance* constraint = internal->constraint;
-        if ((Struct_140b830f0_v17*)constraint->internal) {
+        if (constraint->internal) {
             unsigned int w = ((Struct_140b830f0_v20*)cinfo)->sizeOfSchemas;
             unsigned int z = ((Struct_140b830f0_v20*)cinfo)->numSolverResults;
             unsigned int y = ((Struct_140b830f0_v20*)cinfo)->numSolverElemTemps;

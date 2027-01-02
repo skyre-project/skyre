@@ -48,10 +48,10 @@ extern "C" void sub_140abedb0(Struct_140abedb0_a1* self, unsigned long long ptr 
     }
     if (self->trackingEnabled) {
         unsigned long long innerIndex = hkMapBase_findKey((char*)&self->createdMap, ptr);
-        if ((int)innerIndex > self->createdMapHashMask)
-            hkMapBase_insert_a6a60((Map*)&self->deletedMap, hkDefaultMemoryTrackerAllocator_s_allocator, ptr, 1);
-        else
+        if ((int)innerIndex <= self->createdMapHashMask)
             hkMapBase_unsigned_long_long_unsigned_long_long_remove((long long*)&self->createdMap, innerIndex);
+        else
+            hkMapBase_insert_a6a60((Map*)&self->deletedMap, hkDefaultMemoryTrackerAllocator_s_allocator, ptr, 1);
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
 }

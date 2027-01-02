@@ -13,15 +13,6 @@
 struct Actor;
 struct TESObjectREFR;
 
-namespace {
-// Struct_14036a570_ptarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14036a570_ptarget {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14036a570_ptarget) == 0x1B, "Struct_14036a570_ptarget layout");
-}
-
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" char Actor_InitiateMountPackage(Actor* a, Actor* b);  // 1406abe40
@@ -39,14 +30,14 @@ __forceinline unsigned char tlsFlag() {
 extern "C" unsigned int sub_14036a570(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* actorA /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     Actor* mountTarget = 0;  // src: GUESS (medium) [retyped mountTarget -> Actor: GUESS (confidence: low), read off the code]
     unsigned char mountOk = 1;  // src: GUESS (medium)  // stays 1 unless the mount call fails
-    Struct_14036a570_ptarget* ptarget /* name src: FO4_PDB */ = 0;  // name was: pairResult (GUESS high)
+    Actor* ptarget /* name src: FO4_PDB */ = 0;  // name was: pairResult (GUESS high)
     Script_ParseParameters(self, (char*)data, off, actorA, secondRef, scriptObj, ctx, &ptarget);
     if (actorA && ptarget && ((long long)actorA) != (long long)ptarget) {
         TESForm* mountSource = 0;  // src: GUESS (medium)
         if (actorA->formType == 0x3e)
             mountSource = actorA;
         if (ptarget->formType == 0x3e)
-            mountTarget = (Actor*)ptarget;
+            mountTarget = ptarget;
         if (mountSource && mountTarget) {
             if ((mountTarget->boolFlags & 2) != 0) {
                 mountOk = Actor_InitiateMountPackage((Actor*)mountSource, mountTarget);

@@ -1,6 +1,7 @@
 // name: hkpCharacterProxy::fireContactAdded  // src: HAVOK_SDK (called from a matched function 0.870; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpCharacterProxy::fireContactAdded(hkpRootCdPoint const &)const)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reverse-iterates the object array at +0xC8 (count at +0xD0), dispatching vslot 2 on each element.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpRootCdPoint.h"
 #include "types/hkpCharacterProxy.h"
 #include "types/ahkpCharacterProxy.h"

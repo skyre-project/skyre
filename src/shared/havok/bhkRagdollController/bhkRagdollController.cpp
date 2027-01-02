@@ -45,7 +45,7 @@ extern "C" void NiAVObject_Update(void** self, void* arg) throw(...);  // 140ee0
 extern "C" bool bhkWorld_SetMotion(void* obj, int value, unsigned char b, char force, unsigned char extra) throw(...);  // 14104cb90
 extern "C" bhkCollisionObject* NiNode_FindCollisionObject(NiNode* self) throw(...);  // 141052030
 extern "C" __int64 SetCollisionEnabledRecursive(unsigned char enable, void* obj) throw(...);  // 141052750
-extern "C" int sub_14107a2a0(void* obj, void* ctx) throw(...);
+extern "C" int BSVisit_TraverseScenegraphAVObjects_CopyPoseFunctor(void* obj, void* ctx) throw(...);  // 14107a2a0
 struct SavedBones;
 extern "C" void ResetPose(NiNode* root, SavedBones* pose, bool enable, unsigned int motionType) throw(...);  // 14107c220
 extern "C" void bhkRagdollController_dtor_6c670(void* p);  // 14106c670
@@ -580,11 +580,11 @@ private:
         return taken;
     }
 };
-struct BoneNameQuery {  // what the search for a bone gets  src: SHAPE
+struct CopyPoseFunctor {  // name src: LE_MAP; members src: SHAPE
     NiNode* root;       // 00  src: GUESS (medium)
     SavedBones* saved;  // 08  src: GUESS (high) (the visitor adds the bones it changes)
     FixedString name;   // 10  src: GUESS (medium)
-    __forceinline BoneNameQuery(NiNode* node, SavedBones* bones, const char* text) : root(node), saved(bones), name(text) {}
+    __forceinline CopyPoseFunctor(NiNode* node, SavedBones* bones, const char* text) : root(node), saved(bones), name(text) {}
 };
 struct UpdateData {  // NiUpdateData
     float time = 0.0f;       // 00
@@ -629,8 +629,8 @@ __forceinline RagdollState::RagdollState(NiNode* source, NiAVObject* actor, cons
         }
         if (motionType != kMotionKeyframed)
             bhkWorld_SetMotion(root, kMotionKeyframed, true, false, true);
-        BoneNameQuery query(root, &savedBones, "Bip01 NonAccum");
-        sub_14107a2a0(poseRoot, &query);
+        CopyPoseFunctor copyPose(root, &savedBones, "Bip01 NonAccum");
+        BSVisit_TraverseScenegraphAVObjects_CopyPoseFunctor(poseRoot, &copyPose);
         UpdateData updateData;
         NiAVObject_Update((void**)root, &updateData);
     }
@@ -642,7 +642,6 @@ __forceinline RagdollState::RagdollState(NiNode* source, NiAVObject* actor, cons
 
 // sub_14106c040  name: bhkRagdollController::bhkRagdollController  // src: LE_MAP (??0bhkRagdollController@@QAE@PAVNiAVObject@@0PBD@Z, matched by call graph: the one unmatched caller of a matched callee)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14106c040: bhkRagdollController constructor
 bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /* src: GUESS (low) */, void* actor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) throw(...) {
     SKD_FN(14106c040);
     ((RagdollState*)this)->RagdollState::RagdollState(source, (NiAVObject*)actor, (const char*)extra);

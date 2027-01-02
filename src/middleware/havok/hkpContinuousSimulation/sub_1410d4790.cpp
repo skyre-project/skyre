@@ -1,6 +1,8 @@
 // name: hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous  // src: HAVOK_SDK (between matched neighbours of the same object 0.658, 6 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous(hkpEntity * *,int,hkpWorld *,signed char *))
 // sub_1410d4790: Havok hkpBroadPhase batch AABB gather, 3-axis sweep, and agent pair update
 #include "types/hkMemoryRouter.h"
+#include "types/hkpWorldObject.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpBroadPhase.h"
 #include "types/bhkMemorySystem.h"
@@ -46,24 +48,6 @@ struct Struct_1410d4790_d0 {
     unsigned char pairFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d4790_d0) == 0x18, "Struct_1410d4790_d0 layout");
-}
-
-namespace {
-// Struct_1410d4790_pf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4790_pf {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d4790_pf) == 0x28, "Struct_1410d4790_pf layout");
-}
-
-namespace {
-// Struct_1410d4790_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d4790_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d4790_DAT_1420bce08) == 0x28, "Struct_1410d4790_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -244,7 +228,7 @@ extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) *
             Struct_1410d4790_coll* coll = (Struct_1410d4790_coll*)*(char**)((char*)outPtr + delta);
             char* collLocal = (char*)coll;
             if (rem >= 4) {
-                Struct_1410d4790_pf* pf = (Struct_1410d4790_pf*)((Struct_1410d4790_outPtr*)((char*)outPtr + delta))->prefetchEntity;
+                hkpWorldObject* pf = (hkpWorldObject*)((Struct_1410d4790_outPtr*)((char*)outPtr + delta))->prefetchEntity;
                 _mm_prefetch((char*)&pf->collidable, _MM_HINT_T0);
             }
             *outPtr = (char*)&coll->broadPhaseHandle;
@@ -347,7 +331,7 @@ extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) *
         int capFlags = removed.capacityAndFlags;
         removed.size = 0;
         if (capFlags >= 0) {
-            (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410d4790_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
+            (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, removed.data, (capFlags & 0x3FFFFFFF) << 4);
         }
         removed.data = 0;
@@ -369,7 +353,7 @@ extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) *
         int capFlags = added.capacityAndFlags;
         added.size = 0;
         if (capFlags >= 0) {
-            (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410d4790_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
+            (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, added.data, (capFlags & 0x3FFFFFFF) << 4);
         }
     }

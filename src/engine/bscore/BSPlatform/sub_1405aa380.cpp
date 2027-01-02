@@ -3,6 +3,7 @@
 // reference and returns false, otherwise it handles code 0 itself, sends any other code to the platform listeners, then
 // drops the reference and returns true.
 #include <cstddef>
+#include "types/std__Ref_count_base.h"
 #include <cstring>
 #include <intrin.h>
 
@@ -18,20 +19,11 @@ static_assert(offsetof(Struct_1405aa380_payload, code) == 0x18, "code offset");
 static_assert(offsetof(Struct_1405aa380_payload, unk38) == 0x38, "unk38 offset");
 static_assert(sizeof(Struct_1405aa380_payload) == 0x40, "Struct_1405aa380_payload layout");
 
-// Struct_1405aa380_control: shared-pointer control block; src: SHAPE (vtable, use count, weak count)
-struct Struct_1405aa380_control {
-    void** vtbl;                        // 00
-    volatile long uses;                 // 08  // src: GUESS (confidence: high) (std::shared_ptr control block layout)
-    volatile long weaks;                // 0C  // src: GUESS (confidence: high)
-};
-static_assert(offsetof(Struct_1405aa380_control, uses) == 0x8, "uses offset");
-static_assert(offsetof(Struct_1405aa380_control, weaks) == 0xC, "weaks offset");
-static_assert(sizeof(Struct_1405aa380_control) == 0x10, "Struct_1405aa380_control layout");
 
 // Struct_1405aa380_event: the shared pointer passed by value; src: SHAPE (object pointer + control block)
 struct Struct_1405aa380_event {
     Struct_1405aa380_payload* object;   // 00
-    Struct_1405aa380_control* control;  // 08
+    std__Ref_count_base* control;  // 08
 };
 static_assert(sizeof(Struct_1405aa380_event) == 0x10, "Struct_1405aa380_event layout");
 
@@ -50,16 +42,16 @@ extern "C" void BSPlatform_DispatchListenerEvent(unsigned int event, void* argum
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 namespace {
-typedef void (*ControlFn)(Struct_1405aa380_control*);
+typedef void (*ControlFn)(std__Ref_count_base*);
 
-static __forceinline void ReleaseShared(Struct_1405aa380_control* control) {
+static __forceinline void ReleaseShared(std__Ref_count_base* control) {
     if (!control)
         return;
-    if (_InterlockedExchangeAdd(&control->uses, -1) - 1 != 0)
+    if (_InterlockedExchangeAdd((long*)&control->useCount, -1) - 1 != 0)
         return;
-    ((ControlFn)control->vtbl[0])(control);
-    if (_InterlockedExchangeAdd(&control->weaks, -1) == 1)
-        ((ControlFn)control->vtbl[1])(control);
+    ((ControlFn)((void **)control->vtbl)[0])(control);
+    if (_InterlockedExchangeAdd((long*)&control->weakCount, -1) == 1)
+        ((ControlFn)((void **)control->vtbl)[1])(control);
 }
 
 static __forceinline void FreeVector(Struct_1405aa380_vector* vec) {

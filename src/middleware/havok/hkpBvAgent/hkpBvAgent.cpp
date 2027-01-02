@@ -1,6 +1,7 @@
 // hkpBvAgent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpBvAgent.h
 #include "types/hkpBvAgent.h"
+#include "types/hkpShape.h"
 
 namespace {
 // Struct_140c7b510_disp_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -15,14 +16,6 @@ namespace {
 struct Struct_140c7b510_bodyA_b {
     unsigned char _pad_0[0x20];
     char* childShape;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c7b510_bodyB: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c7b510_bodyB {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
@@ -93,7 +86,7 @@ char* hkpBvAgent::ctor(char* bodyA, char* bodyB, char* input, void* mgr) {
     child.shape = childShape;
     child.shapeKey = 0xffffffff;
     long long typeA = childShape->typeA;
-    long long typeB = ((Struct_140c7b510_bodyB*)(*(char**)bodyB))->shapeType;
+    long long typeB = (*(int*)&((hkpShape*)(*(char**)bodyB))->type);
     unsigned char* table = (unsigned char*)disp + (((Struct_140c7b510_input*)input)->isPredictive != 0 ? 0x6b0 : 0x2b0);
     unsigned idx = table[(typeA << 5) + typeB];
     CreateAgentFn fn = *(CreateAgentFn*)&((Struct_140c7b510_disp_el*)((Struct_140c7b510_disp_h*)disp)->agentFunctions)[(unsigned long long)idx].createFunction[0];

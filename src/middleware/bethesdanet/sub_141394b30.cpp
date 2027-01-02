@@ -2,6 +2,7 @@
 // sub_141394b30: copies the two references, the text and the callable of this object into a local capture, builds a Functional from that capture with the given buffer and room, moves the owned result into out, and destroys the capture.
 
 #include <intrin.h>
+#include "polymorphic_object.h"
 
 namespace {
 
@@ -21,11 +22,6 @@ struct Struct_141394b30_text {
 };
 static_assert(sizeof(Struct_141394b30_text) == 0x20, "Struct_141394b30_text layout");
 
-// Struct_141394b30_callable: an object with a vtable; slot 3 (offset 0x18) writes 16 bytes to the buffer it is given; src: SHAPE (class not known)
-struct Struct_141394b30_callable {
-    void** vtbl;  // 00
-};
-
 // Struct_141394b30_source: the fields this function reads of its object (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_141394b30_source {
     unsigned char _pad_0[0x8];
@@ -41,7 +37,7 @@ struct Struct_141394b30_source {
     void* unk70;                          // 70
     void* unk78;                          // 78
     void* unk80;                          // 80
-    Struct_141394b30_callable* callable;  // 88
+    PolymorphicObject* callable;  // 88
 };
 static_assert(sizeof(Struct_141394b30_source) == 0x90, "Struct_141394b30_source layout");
 
@@ -113,7 +109,7 @@ extern "C" Struct_141394b30_owned* sub_141394b30(Struct_141394b30_source* source
     captured.unk78 = source->unk80;
 
     // the callable writes its 16-byte result into the capture
-    ((void (*)(Struct_141394b30_callable*, void*))source->callable->vtbl[3])(source->callable, captured.callableOut);
+    ((void (*)(PolymorphicObject*, void*))(*(void ***)source->callable)[3])(source->callable, captured.callableOut);
 
     // build the Functional into a temporary owned pointer, then move it into out
     Struct_141394b30_owned made;

@@ -2,6 +2,7 @@
 // sub_140af71c0 -- hkbStateMachine: begin a transition described by `ref` (from-state/transition/state-machine
 // triple + to-state).
 #include "types/hkbContext.h"
+#include "types/hkbCharacter.h"
 #include "types/Struct_140af4600.h"
 #include "types/hkbStateMachine.h"
 #include "global_names.h"  // global names
@@ -41,15 +42,6 @@ struct Struct_140af71c0_ret {
 namespace {
 struct Struct_140af71c0_graph;
 }
-namespace {
-// Struct_140af71c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af71c0_unk00 {
-    unsigned char _pad_0[0x58];
-    Struct_140af71c0_graph* behaviorGraph;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af71c0_unk00) == 0x60, "Struct_140af71c0_unk00 layout");
-}
-
 namespace {
 // Struct_140af71c0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af71c0_clone {
@@ -136,7 +128,7 @@ __forceinline Transition* lookup(char* sm, char* graph, short state, short idx, 
 __forceinline char* stateGen(char* sm, int idx) { return ((Struct_stateGen_idx*)(((char**)((hkbStateMachine*)sm)->states.data)[idx]))->unk58; }
 }
 extern "C" void sub_140af71c0(hkbStateMachine* self, hkbContext* ctx, Ref* ref, bool flag) {
-    Struct_140af71c0_graph* graph = ((Struct_140af71c0_unk00*)ctx->character)->behaviorGraph;
+    Struct_140af71c0_graph* graph = (Struct_140af71c0_graph *)ctx->character->behaviorGraph;
     if (lookup((char*)self, (char*)graph, ref->fromState, ref->transition, ref->smId)->flags & 0x2000) {
         Struct_140af71c0_sm* sm;
         int startId;
@@ -219,7 +211,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, hkbContext* ctx, Ref* ref, 
     hkbStateMachine_setStateInternal(self, toState, flag, ctx, viaTransition);
 done:
     *(unsigned char*)&self->stateOrTransitionChanged = 1;
-    Struct_140af4600* g = (Struct_140af4600*)((Struct_140af71c0_unk00*)ctx->character)->behaviorGraph;
+    Struct_140af4600* g = (Struct_140af4600*)ctx->character->behaviorGraph;
     g->hasStateChanged = (g->hasStateChanged != 0) | 1;
     (*(uint8_t*)&ctx->eventTriggeredTransition) = 1;
     self->delayedTransitions.size = 0;

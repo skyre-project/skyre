@@ -1,6 +1,8 @@
 // name: TESForm::RegisterFlaggedReference  // src: GUESS (confidence: low) (looks up key via sub_1411eaa10, scans 3 flag bits, appends missing ptr,idx,bit record to secondary a)
 // sub_1404d3d50: flag-bit scan of two (ptr,idx,flag) tables; appends missing record to a3; returns found-object flag
 #include "polymorphic_object.h"
+#include "types/BSNavmeshEdgeHandle.h"
+#include "types/NavmeshPathPoint.h"
 #include <intrin.h>
 
 namespace {
@@ -8,36 +10,6 @@ namespace {
 struct Struct_RefGuard_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
-};
-}
-
-namespace {
-// Struct_1404d3d50_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1404d3d50_base {
-    unsigned char _pad_0[0x8];
-    unsigned short triangleIndex;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    int edgeIndex;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404d3d50_secBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1404d3d50_secBase {
-    unsigned char _pad_0[0x8];
-    unsigned short triangleIndex;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    int edgeIndex;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404d3d50_secData: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1404d3d50_secData {
-    char* navMeshInfo;                        // 00  src: GUESS (medium)
-    unsigned short triangleIndex;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    int edgeIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -139,7 +111,7 @@ extern "C" bool sub_1404d3d50(Struct_1404d3d50_key* key /* src: GUESS (low) */,
                 if (count) {
                     while (foundIdx == 0xFFFFFFFFu) {
                         base = (char*)primary->entries;
-                        match = keyPtr == *(char**)(base + off) && keyIdx == ((Struct_1404d3d50_base*)((char*)base + off))->triangleIndex && bitIdx == ((Struct_1404d3d50_base*)((char*)base + off))->edgeIndex;
+                        match = keyPtr == *(char**)(base + off) && keyIdx == ((NavmeshPathPoint*)((char*)base + off))->triangleIndex && bitIdx == ((NavmeshPathPoint*)((char*)base + off))->edgeIndex;
                         foundIdx = i;
                         if (!match)
                             foundIdx = 0xFFFFFFFFu;
@@ -161,7 +133,7 @@ extern "C" bool sub_1404d3d50(Struct_1404d3d50_key* key /* src: GUESS (low) */,
                         while (secIdx == 0xFFFFFFFFu) {
                             char* secBase = (char*)secondary->entries;  // src: GUESS (medium)
                             bool secMatch = *(char**)(secBase + secOff) == keyPtr  // src: GUESS (low)
-                                            && ((Struct_1404d3d50_secBase*)((char*)secBase + secOff))->triangleIndex == keyIdx && ((Struct_1404d3d50_secBase*)((char*)secBase + secOff))->edgeIndex == bitIdx;
+                                            && ((NavmeshPathPoint*)((char*)secBase + secOff))->triangleIndex == keyIdx && ((NavmeshPathPoint*)((char*)secBase + secOff))->edgeIndex == bitIdx;
                             secIdx = secI;
                             if (!secMatch)
                                 secIdx = 0xFFFFFFFFu;
@@ -184,9 +156,9 @@ extern "C" bool sub_1404d3d50(Struct_1404d3d50_key* key /* src: GUESS (low) */,
                         if (newIdx != 0xFFFFFFFFu) {
                             char* secData = (char*)secondary->entries;  // src: GUESS (medium)
                             long long slot = 3LL * newIdx;  // src: GUESS (medium)
-                            ((Struct_1404d3d50_secData*)(&((unsigned long long*)secData)[slot]))->navMeshInfo = keyPtr;
-                            ((Struct_1404d3d50_secData*)(&((unsigned long long*)secData)[slot]))->triangleIndex = keyIdx;
-                            ((Struct_1404d3d50_secData*)(&((unsigned long long*)secData)[slot]))->edgeIndex = bitIdx;
+                            ((BSNavmeshEdgeHandle*)(&((unsigned long long*)secData)[slot]))->navMeshInfo = (BSNavmeshInfo *)keyPtr;
+                            ((BSNavmeshEdgeHandle*)(&((unsigned long long*)secData)[slot]))->triangle = keyIdx;
+                            ((BSNavmeshEdgeHandle*)(&((unsigned long long*)secData)[slot]))->edgeIndex = bitIdx;
                         }
                     }
                 }

@@ -1,6 +1,7 @@
 // name: GFx_SpriteCreateGradient  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.278, 2 matched callees agree; declared void GFx_SpriteCreateGradient(GASFnCall const &,GFxFillStyle *))
 // sub_140d5fa80: Scaleform GAS DrawingAPI beginGradientFill handler
 #include "types/GASEnvironment.h"
+#include "types/GFxGradientData.h"
 #include "types/GASGlobalContext.h"
 #include "types/Struct_140d57e90.h"
 #include "types/GASFnCall.h"
@@ -65,17 +66,6 @@ struct Struct_140d5fa80_colorsObj {
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d5fa80_colorsObj) == 0x80, "Struct_140d5fa80_colorsObj layout");
-}
-
-namespace {
-// Struct_140d5fa80_gradData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5fa80_gradData {
-    unsigned char _pad_0[0x18];
-    char* records;                        // 18  src: GUESS (low)
-    float focalRatio;                        // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140d5fa80_gradData) == 0x28, "Struct_140d5fa80_gradData layout");
 }
 
 namespace {
@@ -279,9 +269,9 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
                             GMemoryHeap* heap = GMemory_pGlobalHeap;
                             __int64 mem = (*(AllocFn*)(*(long long*)heap + 0x50))(heap, 0x28, 0);
                             if (mem) {
-                                Struct_140d5fa80_gradData* gradData = (Struct_140d5fa80_gradData*)GGradientData_ctor(mem, gradType, *(unsigned short*)&colorsObj->count, linearRGB);
+                                GFxGradientData* gradData = (GFxGradientData*)GGradientData_ctor(mem, gradType, *(unsigned short*)&colorsObj->count, linearRGB);
                                 if (gradData) {
-                                    gradData->focalRatio = focalRatio;
+                                    gradData->FocalRatio = focalRatio;
                                     if (colorsObj->count > 0) {
                                         unsigned int i = 0;
                                         size_t off = 0;
@@ -296,7 +286,7 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
                                             if (ratio > 255.0f) ratio = 255.0f;
                                             if (ratio < 0.0f) ratio = 0.0f;
 
-                                            char* records = gradData->records;
+                                            char* records = (char *)gradData->pRecords;
                                             off += 8;
                                             size_t idx = i++;
                                             records[idx * 8] = (char)(int)ratio;

@@ -1,6 +1,7 @@
 // name: hkpBvTreeStreamAgent::dispatchConvexListBvTree  // src: HAVOK_SDK (matching code by its callees, constants and strings (score 0.500))
 // sub_140c7f8b0: TLS-allocator-backed agent factory (dispatch on vtable result, a4==0 sets hkpSymmetricAgent vtable)
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpBvTreeStreamAgent.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpShapeCollectionAgent.h"
 #include <windows.h>
@@ -13,25 +14,6 @@ struct Struct_140c7f8b0_a3 {
     void* filter;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7f8b0_a3) == 0x28, "Struct_140c7f8b0_a3 layout");
-}
-
-namespace {
-// Struct_140c7f8b0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c7f8b0_q {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c7f8b0_q) == 0xA, "Struct_140c7f8b0_q layout");
-}
-
-namespace {
-// Struct_140c7f8b0_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c7f8b0_v {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned short memSize;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140c7f8b0_v) == 0x10, "Struct_140c7f8b0_v layout");
 }
 
 extern "C" void* hkpBvTreeStreamAgent_ctor(void*, void*, void*, void*, void*);  // 140c7f5e0
@@ -55,16 +37,16 @@ extern "C" void* sub_140c7f8b0(void* bodyA /* src: GUESS (medium) */, void* body
         }
         hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr2 = tls2->heap;
-        Struct_140c7f8b0_q* q = (Struct_140c7f8b0_q*)mgr2->blockAlloc(0x50);
-        q->memSize = 0x50;
+        hkpBvTreeStreamAgent* q = (hkpBvTreeStreamAgent*)mgr2->blockAlloc(0x50);
+        q->memSizeAndFlags = 0x50;
         return hkpBvTreeStreamAgent_ctor(q, bodyA, bodyB, input, collector);
     } else {
         hkMemoryRouter* tls3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr3 = tls3->heap;
-        Struct_140c7f8b0_v* v = (Struct_140c7f8b0_v*)mgr3->blockAlloc(0x50);
-        v->memSize = 0x50;
+        hkpBvTreeStreamAgent* v = (hkpBvTreeStreamAgent*)mgr3->blockAlloc(0x50);
+        v->memSizeAndFlags = 0x50;
         hkpBvTreeStreamAgent_ctor(v, bodyB, bodyA, input, 0);
-        v->vtbl = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
+        (*(void **)v) = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
         return v;
     }
 }

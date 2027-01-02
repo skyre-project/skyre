@@ -47,7 +47,7 @@ int CombatInventoryItemComposite::GetDebugName(char* apBuffer /* name src: FO4_P
 }
 
 // sub_14082f1e0  name: CombatInventoryItemComposite::~CombatInventoryItemComposite  // src: GUESS (confidence: medium) (slot 0 of composite vtable; calls base dtor then frees 0x38 bytes when flag bit 0 set)
-// sub_14082f1e0: CII-style dtor-flag wrapper; run member teardown, then conditionally free (size 0x38) and return self.
+// sub_14082f1e0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemComposite* CombatInventoryItemComposite::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(14082f1e0);
     CII* self = (CII*)this;

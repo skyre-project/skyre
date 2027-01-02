@@ -5,21 +5,11 @@
 #include "types/GFxMovieDataDef__LoadTaskData.h"
 #include <windows.h>
 
-namespace {
-// Struct_140d82850_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d82850_v4 {
-    unsigned long long pTagPtrList;           // 00  src: GUESS (medium)
-    unsigned int tagCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d82850_v4) == 0x10, "Struct_140d82850_v4 layout");
-}
-
 extern "C" void sub_140d82850(GFxMovieDataDef__LoadTaskData* self, GFxTimelineDef__Frame* frame) {
     EnterCriticalSection((LPCRITICAL_SECTION)self->PlaylistLock);
     unsigned long long idx = self->LoadingFrame;
-    Struct_140d82850_v4* playlistEntry = &((Struct_140d82850_v4*)(*(void**)self->Playlist))[idx];
-    playlistEntry->pTagPtrList = (unsigned long long)frame->pTagPtrList;
-    playlistEntry->tagCount = frame->TagCount;
+    GFxTimelineDef__Frame* playlistEntry = &((GFxTimelineDef__Frame*)(*(void**)self->Playlist))[idx];
+    playlistEntry->pTagPtrList = (void *)(unsigned long long)frame->pTagPtrList;
+    playlistEntry->TagCount = frame->TagCount;
     LeaveCriticalSection((LPCRITICAL_SECTION)self->PlaylistLock);
 }

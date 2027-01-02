@@ -68,7 +68,7 @@ extern "C" __int64 sub_1415c6ce0(Struct_1415c6ce0_self* self /* src: GUESS (medi
     UI_Button3_SetHighlighted((UI_Button3*)*(char**)((char*)self->buttons + 8 * slot), 0);
     Struct_1415c6ce0_item* item = (Struct_1415c6ce0_item*)self->fadeAnimation;  // src: GUESS (medium)
     float newValue = 1.0f;  // src: GUESS (medium)
-    float fadeTime = 0.1f;  // src: GUESS (low)
+    float fadeTime = 0.15f;  // src: EXE
     float oldValue = item->currentAlpha;  // src: GUESS (medium)
     // A value of exactly 1.0 means no fade is needed.
     if (oldValue == 1.0f)

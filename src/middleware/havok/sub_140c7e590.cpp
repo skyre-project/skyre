@@ -44,16 +44,6 @@ static_assert(sizeof(Struct_140c7e590_a2) == 0x18, "Struct_140c7e590_a2 layout")
 
 // hkpBvTreeAgent in sub_140c7e590: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140c7e590_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c7e590_v9 {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140c7e590_v9) == 0x10, "Struct_140c7e590_v9 layout");
-}
-
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141a19df8[];
 extern "C" void* hkpBvTreeAgent_ctor(void* obj, void* contactMgr);  // 140c7d920
@@ -62,10 +52,10 @@ struct Opaque_140c7e590_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c7e590(Struct_140c7e590_a1* bodyA, Struct_140c7e590_a2* bodyB, void* input, Opaque_140c7e590_a4* mgr) {
     if (bodyB->shape->unkA0 <= bodyA->shape->unkA0) {
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Struct_140c7e590_v9* result = (Struct_140c7e590_v9*)((hkMemoryAllocator*)(tls[0xB]))->blockAlloc(0x50);
+        hkpBvTreeAgent* result = (hkpBvTreeAgent*)((hkMemoryAllocator*)(tls[0xB]))->blockAlloc(0x50);
         result->memSizeAndFlags = 0x50;
         hkpBvTreeAgent_ctor(result, mgr);
-        result->vtbl = hkpSymmetricAgent_hkpBvTreeAgent_vftable;
+        (*(void **)result) = hkpSymmetricAgent_hkpBvTreeAgent_vftable;
         return result;
     } else {
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);

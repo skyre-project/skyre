@@ -1,20 +1,12 @@
 // UI_element: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_element.h
 #include "types/Struct_1415e7780.h"
+#include "types/UI_bar.h"
 #include "types/UIDisplayNode.h"
 #include "types/UI_element.h"
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1415e7780_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415e7780_this {
-    unsigned char _pad_0[0x50];
-    int hitId;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415e7780_this) == 0x54, "Struct_1415e7780_this layout");
-}
 
 namespace {
 // Struct_1415e7870_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -137,7 +129,7 @@ char UI_element::sub_1415e7780(float* point /* src: GUESS (medium) */, Struct_14
 noChildHit:
     // No child hit: report this node as the owner with its stored id.
     hitOut->unk00 = this;
-    hitOut->unk14 = ((Struct_1415e7780_this*)this)->hitId;
+    hitOut->unk14 = ((UI_bar*)this)->hitId;
     return 1;
 }
 

@@ -1,6 +1,7 @@
 // DisguiseEffect__DetectionChecker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DisguiseEffect__DetectionChecker.h
 #include "types/NiRefObject.h"
+#include "types/ActiveEffect.h"
 #include "types/MagicTarget.h"
 #include "types/DisguiseEffect.h"
 #include "types/Struct_1405c61e0.h"
@@ -17,24 +18,6 @@ struct Actor;
 struct DetectionCollector;
 struct MagicTarget;
 struct TESObjectREFR;
-
-namespace {
-// Struct_1405c61e0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c61e0_refPtr {
-    unsigned char _pad_0[0xA0];
-    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c61e0_refPtr) == 0xA8, "Struct_1405c61e0_refPtr layout");
-}
-
-namespace {
-// Struct_1405c61e0_disguiseEffect: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405c61e0_disguiseEffect {
-    unsigned char _pad_0[0x40];
-    char* spell;  // 40  src: GUESS (low) (field of ActiveEffect)
-};
-static_assert(sizeof(Struct_1405c61e0_disguiseEffect) == 0x48, "Struct_1405c61e0_disguiseEffect layout");
-}
 
 struct Obj;
 extern "C" void* DetectionCollector_ctor(DetectionCollector* self, int n);  // 1407c4d10
@@ -95,12 +78,12 @@ DisguiseEffect__DetectionChecker* DisguiseEffect__DetectionChecker::DetectionChe
 void DisguiseEffect__DetectionChecker::UpdateDetectionState() {
     SKD_FN(1405c61e0);
     if (!this->disguiseEffect) {
-        Struct_1405c61e0_refPtr* refPtr = nullptr;  // src: GUESS (medium)
+        Actor* refPtr = nullptr;  // src: GUESS (medium)
         // BSPointerHandleManagerInterface::GetSmartPointer resolves the handle at +0x38
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->effectTarget, &refPtr);
         RefGuard g{(char*)refPtr};  // src: GUESS (medium)
         if (refPtr)
-            this->disguiseEffect = MagicTarget_FindEffect_d2da0(&refPtr->magicTarget, 0x2c, true);
+            this->disguiseEffect = (DisguiseEffect*)MagicTarget_FindEffect_d2da0(&static_cast<MagicTarget&>(*refPtr), 0x2c, true);
     }
     Struct_1405c61e0* holder = (Struct_1405c61e0*)this->disguiseEffect;  // src: GUESS (low)
     if (holder) {
@@ -111,7 +94,7 @@ void DisguiseEffect__DetectionChecker::UpdateDetectionState() {
             }
             holder->state = 3;
             PlayerCharacter* ctx = g_pPlayer;  // src: GUESS (low)
-            char* item = ((Struct_1405c61e0_disguiseEffect*)this->disguiseEffect)->spell;  // src: GUESS (low)
+            char* item = (char *)((ActiveEffect*)this->disguiseEffect)->spell;  // src: GUESS (low)
             unsigned value = (*(unsigned (**)(void*))(*(char**)item + 0x298))(item);  // src: GUESS (low)
             ctx->PlayMagicFailureSound(value);
         } else {
@@ -121,7 +104,7 @@ void DisguiseEffect__DetectionChecker::UpdateDetectionState() {
 }
 
 // sub_1405c6460  name: DisguiseEffect::DetectionChecker::`scalar deleting destructor'  // src: LE_MAP (??_GDetectionChecker@DisguiseEffect@@UAEPAXI@Z, matched by vtable slot 0x0 of DisguiseEffect::DetectionChecker)
-// sub_1405c6460: call sub_1407c4da0(this); if (flags & 1) sub_1415a743c(this, 0x40); return this.
+// sub_1405c6460: Destroys the object; the caller's flag says whether its memory is freed too.
 DisguiseEffect__DetectionChecker* DisguiseEffect__DetectionChecker::Destruct_1405c6460(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405c6460);
     ((DetectionCollector*)this)->Destruct();

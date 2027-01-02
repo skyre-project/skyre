@@ -6,7 +6,7 @@ extern "C" char DAT_141a41940[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_140eb27a0  name: BSStringPool::IterationCallback::~IterationCallback  // src: EXE (RTTI BSStringPool::IterationCallback; scalar deleting destructor slot 2 of vtbl_141a41940)
-// BSStringPool::IterationCallback scalar deleting dtor: set vptr, free if flag bit 0 set, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSStringPool__IterationCallback* BSStringPool__IterationCallback::Destruct_140eb27a0(char flags /* src: GUESS (medium) */) {
     SKD_FN(140eb27a0);
     *((void**)this) = BSStringPool_IterationCallback_vftable;

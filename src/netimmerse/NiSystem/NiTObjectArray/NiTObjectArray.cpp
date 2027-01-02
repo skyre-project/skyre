@@ -4,6 +4,8 @@
 #include "ni_object_array.h"
 #include "ni_pointer.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
+#include "types/NiControllerSequence.h"
 #include "types/NiTObjectArray.h"
 #include <intrin.h>
 #include <windows.h>
@@ -29,54 +31,10 @@ struct Struct_1403fb9e0_oldArray {
 }
 
 namespace {
-// Struct_140f53d80_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140f53d80_src {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of NiControllerSequence)
-};
-}
-
-namespace {
 // Struct_140f53d80_oldArr: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140f53d80_oldArr {
     unsigned long long elementCount;  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1402d6180_curElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d6180_curElem {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d6180_curElem) == 0x10, "Struct_1402d6180_curElem layout");
-}
-
-namespace {
-// Struct_1402d6180_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d6180_elem {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d6180_elem) == 0x10, "Struct_1402d6180_elem layout");
-}
-
-namespace {
-// Struct_1402d6180_srcElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d6180_srcElem {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d6180_srcElem) == 0xC, "Struct_1402d6180_srcElem layout");
-}
-
-namespace {
-// Struct_1402d6180_tailElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d6180_tailElem {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d6180_tailElem) == 0x10, "Struct_1402d6180_tailElem layout");
 }
 
 namespace {
@@ -269,11 +227,11 @@ void NiTObjectArray::Resize(unsigned int newCount) {
     if (clampedCount < this->_freeIdx) {
         for (unsigned short idx = clampedCount; idx < this->_freeIdx; idx++) {  // src: GUESS (high)
             Struct_1402d6180_elemSlot* elemSlot = &((Struct_1402d6180_elemSlot*)this->_data)[(unsigned long long)idx];  // src: GUESS (high)
-            Struct_1402d6180_elem* elem = (Struct_1402d6180_elem*)elemSlot->tailElem;  // src: GUESS (high)
+            NiRefObject* elem = (NiRefObject*)elemSlot->tailElem;  // src: GUESS (high)
             if (elem) {
                 elemSlot->tailElem = 0;
-                if (_InterlockedExchangeAdd((long*)&elem->refCount, -1) == 1)
-                    ((NiRefObject*)elem)->DeleteThis();
+                if (_InterlockedExchangeAdd((long*)&elem->_refCount, -1) == 1)
+                    elem->DeleteThis();
                 *(short*)&this->_size -= 1;
             }
         }
@@ -309,14 +267,14 @@ void NiTObjectArray::Resize(unsigned int newCount) {
             do {
                 unsigned long long byteOff = (unsigned long long)idx * 8;  // src: GUESS (high)
                 char* curData = (char*)this->_data;  // src: GUESS (high)
-                Struct_1402d6180_curElem* curElem = (Struct_1402d6180_curElem*)*(char**)(curData + byteOff);  // src: GUESS (medium)
-                Struct_1402d6180_srcElem* srcElem = (Struct_1402d6180_srcElem*)*(char**)(oldBlock + byteOff);  // src: GUESS (medium)
+                NiRefObject* curElem = (NiRefObject*)*(char**)(curData + byteOff);  // src: GUESS (medium)
+                CountedObject* srcElem = (CountedObject*)*(char**)(oldBlock + byteOff);  // src: GUESS (medium)
                 if ((char*)curElem != (char*)srcElem) {
                     if (srcElem) _InterlockedIncrement((long*)&srcElem->refCount);
                     *(char**)(curData + byteOff) = (char*)srcElem;
                     if (curElem) {
-                        if (_InterlockedExchangeAdd((long*)&curElem->refCount, -1) == 1)
-                            ((NiRefObject*)curElem)->DeleteThis();
+                        if (_InterlockedExchangeAdd((long*)&curElem->_refCount, -1) == 1)
+                            curElem->DeleteThis();
                     }
                 }
                 idx++;
@@ -328,11 +286,11 @@ void NiTObjectArray::Resize(unsigned int newCount) {
         if (tailIdx < this->_capacity) {
             do {
                 Struct_1402d6180_elemSlot* tailSlot = &((Struct_1402d6180_elemSlot*)this->_data)[(unsigned long long)tailIdx];  // src: GUESS (medium)
-                Struct_1402d6180_tailElem* tailElem = (Struct_1402d6180_tailElem*)tailSlot->tailElem;  // src: GUESS (medium)
+                NiRefObject* tailElem = (NiRefObject*)tailSlot->tailElem;  // src: GUESS (medium)
                 if (tailElem) {
                     tailSlot->tailElem = 0;
-                    if (_InterlockedExchangeAdd((long*)&tailElem->refCount, -1) == 1)
-                        ((NiRefObject*)tailElem)->DeleteThis();
+                    if (_InterlockedExchangeAdd((long*)&tailElem->_refCount, -1) == 1)
+                        tailElem->DeleteThis();
                 }
                 tailIdx++;
             } while (tailIdx < this->_capacity);
@@ -705,7 +663,7 @@ void NiTObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */) {
                 char* src = *(char**)((char*)oldArr + offset);  // src: GUESS (medium)
                 if (dst != src) {
                     if (src)
-                        _InterlockedIncrement((volatile long*)&((Struct_140f53d80_src*)src)->_refCount[0]);
+                        _InterlockedIncrement((volatile long*)&((unsigned char*)&((NiControllerSequence*)src)->_refCount)[0]);
                     newArr[i] = src;
                     if (dst)
                         RcRelease(dst);

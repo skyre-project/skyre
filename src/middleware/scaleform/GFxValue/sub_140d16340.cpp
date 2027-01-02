@@ -2,15 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Releases refcounted entries in reverse (sub_140d0a7e0 on last ref), then tail-dispatches DAT_143275ae0 vtbl+0x60.
 #include "types/GMemoryHeap.h"
+#include "types/GASStringNode.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d16340_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d16340_cursor {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d16340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -32,7 +25,7 @@ extern "C" long long sub_140d16340(Struct_140d16340_a1* self) {
         long long* cursor = (long long*)(unk00 + 0x10 * self->count - 8);
         do {
             char* oldName = (char*)(*cursor);
-            if (--((Struct_140d16340_cursor*)(*cursor))->refCount == 0)
+            if (--((GASStringNode*)(*cursor))->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)oldName);
             cursor += -2;
             --unk08;

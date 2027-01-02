@@ -1,6 +1,8 @@
 // name: GFx_SpriteGetRect  // src: GUESS (confidence: medium) (ActionScript getRect: as getBounds, without the width of the lines)
 // sub_140d57110: Scaleform GFx MovieClip.getBounds implementation
 #include "types/GFxSprite.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASFnCall.h"
 #include "types/GFxASCharacter.h"
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
@@ -17,15 +19,6 @@ static_assert(sizeof(Struct_140d57110_target) == 0xA0, "Struct_140d57110_target 
 }
 
 namespace {
-// Struct_140d57110_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d57110_unkF0 {
-    unsigned char _pad_0[0x520];
-    void* heap;  // 520  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d57110_unkF0) == 0x528, "Struct_140d57110_unkF0 layout");
-}
-
-namespace {
 // Struct_140d57110_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d57110_unk20 {
     unsigned char _pad_0[0x50];
@@ -35,26 +28,8 @@ static_assert(sizeof(Struct_140d57110_unk20) == 0x58, "Struct_140d57110_unk20 la
 }
 
 namespace {
-// Struct_140d57110_a1_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d57110_a1::unk30; class not known)
-struct Struct_140d57110_a1_unk30 {
-    unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d57110_a1_unk30) == 0xF8, "Struct_140d57110_a1_unk30 layout");
-}
-
-namespace {
 // Struct_140d57110_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GASFnCall at the same offsets
-struct Struct_140d57110_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;  // 08
-    unsigned char _pad_10[0x20];
-    Struct_140d57110_a1_unk30* Env;   // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140d57110_a1) == 0x40, "Struct_140d57110_a1 layout");
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -95,7 +70,7 @@ struct GASValueOrMatrix {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d57110(Struct_140d57110_a1* fnCall /* src: GUESS (medium) */) {
+extern "C" void sub_140d57110(GASFnCall* fnCall /* src: GUESS (medium) */) {
     char* ownSprite = (char*)GFx_SpriteGetTarget((char*)fnCall);
     char* ownCharacter = ownSprite;
     if (!ownSprite)
@@ -131,14 +106,14 @@ extern "C" void sub_140d57110(Struct_140d57110_a1* fnCall /* src: GUESS (medium)
         GMatrix2D_EncloseTransform(mat, &bounds.left, rect);
     }
 
-    GASEnvironment* env = (GASEnvironment*)fnCall->Env;
-    void* heap = ((Struct_140d57110_unkF0*)(*(int64_t*)&env->StringContext_pContext))->heap;
+    GASEnvironment* env = fnCall->Env;
+    void* heap = env->StringContext_pContext->pHeap;
     typedef void**(__fastcall * AllocFn)(void*, size_t, size_t);
     void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem)
         boundsObject = (GASObject*)GASObject_ctor_10f50(mem, env);
 
-    char** psc = (char**)&fnCall->Env->unkF0;
+    char** psc = (char**)&fnCall->Env->StringContext_pContext;
     typedef void(__fastcall * SetMemberFn)(char*, char**, char*, void*, char*);
     char flags;
 

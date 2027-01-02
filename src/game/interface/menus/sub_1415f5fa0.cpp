@@ -10,29 +10,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-// Struct_1415f5fa0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f5fa0_unk00 {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415f5fa0_unk00) == 0x48, "Struct_1415f5fa0_unk00 layout");
-}
-
-namespace {
-// Struct_1415f5fa0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415f5fa0_target {
-    Struct_1415f5fa0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0xA0];
-    float fontSize;  // A8  src: GUESS (low) (field of UI_Text3)
-    unsigned char _pad_AC[0x2C];
-    void* cached;                        // D8  src: GUESS (low)
-    char isUpperCase;                         // E0  src: GUESS (medium)
-    unsigned char _pad_E1[0x7];
-};
-static_assert(sizeof(Struct_1415f5fa0_target) == 0xE8, "Struct_1415f5fa0_target layout");
-}
-
 struct Str {
     union {
         char buf[16];
@@ -78,12 +55,12 @@ extern "C" long long* sub_1415f5fa0(s64* out /* src: GUESS (medium) */) {
         record->debugText = 0;
         record->alignment = 1;
     }
-    Struct_1415f5fa0_target* target = (Struct_1415f5fa0_target*)(*out);  // src: GUESS (low)
+    UI_Text3* target = (UI_Text3*)(*out);  // src: GUESS (low)
     // +0xA8 float compared against a constant; reset when it differs
     if (target->fontSize != kFloat_57) {
-        void* cached = target->cached;  // src: GUESS (low)
+        void* cached = target->debugText;  // src: GUESS (low)
         if (cached) GRefCountNTSImpl_Release(cached);
-        target->cached = 0;
+        target->debugText = 0;
         target->fontSize = 57.0f;
     }
     UI_Text3* target2 = (UI_Text3*)(*out);  // src: GUESS (low)
@@ -94,9 +71,9 @@ extern "C" long long* sub_1415f5fa0(s64* out /* src: GUESS (medium) */) {
         target2->debugText = 0;
         target2->isUpperCase = 0;
     }
-    Struct_1415f5fa0_target* target3 = (Struct_1415f5fa0_target*)(*out);  // src: GUESS (low)
+    UI_Text3* target3 = (UI_Text3*)(*out);  // src: GUESS (low)
     rect = *(const Rect*)kVec4_1420_1730_1920_1820;
     // vtable slot +0x40 (index 8) called with a rect
-    (*(void (**)(void*, const Rect*))(target3->vtbl)->unk40)(target3, &rect);
+    (*(void (**)(void*, const Rect*))&((*(UI_Text3 **)target3))->childrenEnd)(target3, &rect);
     return out;  // src: GUESS (low)
 }

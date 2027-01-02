@@ -1,6 +1,7 @@
 // name: StartPapyrusFormProfile_Execute  // src: EXE (script command table entry 142092db0 "StartPapyrusFormProfile": its execute function)
 // Console command handler starting or toggling Papyrus profiling on an object.
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
+#include "types/TESForm.h"
 #include "polymorphic_object.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -13,15 +14,6 @@
 #include "global_names.h"  // global names
 struct SkyrimVM;
 struct TESObjectREFR;
-
-namespace {
-// Struct_14037b7a0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14037b7a0_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14037b7a0_target) == 0x1B, "Struct_14037b7a0_target layout");
-}
 
 extern "C" void* DAT_1431dfb70;
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -50,7 +42,7 @@ struct RefGuard {
 extern "C" bool sub_14037b7a0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused /* src: GUESS (high) */, unsigned* off /* src: GUESS (medium) */) {
     (void)unused;
     RefObj* debugInterface = nullptr;  // src: GUESS (medium)
-    Struct_14037b7a0_target* target = nullptr;  // src: GUESS (medium)
+    TESForm* target = nullptr;  // src: GUESS (medium)
     if (!Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, ctx, &target)) {
         return false;
     }

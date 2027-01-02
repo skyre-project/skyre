@@ -73,7 +73,7 @@ struct BSWin32SystemUtility : public BSSystemUtility {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Shutdown();                         // sub_14065dd90
-    static SKD_METHOD BSWin32SystemUtility* func();     // sub_141598ef0
+    static __declspec(noinline) BSWin32SystemUtility* func();     // sub_141598ef0
     SKD_METHOD BSWin32SystemUtility* Construct();           // sub_14159e300
     SKD_METHOD char EnumerateActiveControllers();       // sub_14159ea40
     SKD_METHOD BSWin32SystemUtility* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14159ec40

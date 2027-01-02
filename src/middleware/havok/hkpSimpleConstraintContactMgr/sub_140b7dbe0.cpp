@@ -1,5 +1,6 @@
 // name: hkpSimpleConstraintContactMgr::fireCallbacksForEarliestToi  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x11 of hkpDynamicsContactMgr; Havok's name for it; CommonLib: FireCallbacksForEarliestToi)
 #include "types/hkpSimpleConstraintContactMgr.h"
+#include "types/hkpEntity.h"
 #include <windows.h>
 
 namespace {
@@ -9,24 +10,6 @@ struct Struct_140b7dbe0_v13 {
     void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7dbe0_v13) == 0x18, "Struct_140b7dbe0_v13 layout");
-}
-
-namespace {
-// Struct_140b7dbe0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7dbe0_v8 {
-    unsigned char _pad_0[0x298];
-    short contactListenerCount;  // 298  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b7dbe0_v8) == 0x29A, "Struct_140b7dbe0_v8 layout");
-}
-
-namespace {
-// Struct_140b7dbe0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7dbe0_v9 {
-    unsigned char _pad_0[0x298];
-    short contactListenerCount;  // 298  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b7dbe0_v9) == 0x29A, "Struct_140b7dbe0_v9 layout");
 }
 
 namespace {
@@ -69,10 +52,10 @@ struct Frame {
 
 extern "C" bool* sub_140b7dbe0(hkpSimpleConstraintContactMgr* self, bool* out /* src: GUESS (medium) */, Struct_140b7dbe0_a3* toiEvent /* src: GUESS (medium) */, __int64 a4) {
     Frame f;
-    f.v14 = toiEvent->secondEntity;
     f.tag = 2;
-    f.v13 = toiEvent->entity;
+    f.v14 = toiEvent->secondEntity;
     f.v15 = (__int64)self;
+    f.v13 = toiEvent->entity;
     f.v16 = 0;
     f.v17 = (__int64)toiEvent + 0x70;
     f.v18 = (__int64)toiEvent + 0x28;
@@ -84,13 +67,13 @@ extern "C" bool* sub_140b7dbe0(hkpSimpleConstraintContactMgr* self, bool* out /*
     f.v24 = 0;
     f.v25 = 0;
     hkpWorldCallbackUtil_fireContactPointCallback(((Struct_140b7dbe0_v13*)f.v13)->world, &f);
-    Struct_140b7dbe0_v8* entity = (Struct_140b7dbe0_v8*)toiEvent->entity;
+    hkpEntity* entity = (hkpEntity*)toiEvent->entity;
     f.tag = 0;
-    if (entity->contactListenerCount)
+    if (entity->contactListeners.size)
         hkpEntityCallbackUtil_fireContactPointCallbackInternal((void*)entity, &f);
-    Struct_140b7dbe0_v9* unk18 = (Struct_140b7dbe0_v9*)toiEvent->secondEntity;
+    hkpEntity* unk18 = (hkpEntity*)toiEvent->secondEntity;
     f.tag = 1;
-    if (unk18->contactListenerCount)
+    if (unk18->contactListeners.size)
         hkpEntityCallbackUtil_fireContactPointCallbackInternal((void*)unk18, &f);
     short* constraintModifiers = (short*)self->constraint.constraintModifiers;
     *out = (!constraintModifiers || *constraintModifiers != 0x1E) && (toiEvent->flags & 8) == 0;

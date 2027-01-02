@@ -2,20 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412a5a10: bnet::Legal::AcceptLegalDocument wrapper
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412a5a10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a5a10_a3 {
-    unsigned char _pad_0[0x38];
-    void* callable;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412a5a10_a3) == 0x40, "Struct_1412a5a10_a3 layout");
-}
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
@@ -61,7 +53,7 @@ struct CallbackObj {
 };
 }
 
-extern "C" unsigned long long sub_1412a5a10(void** owner /* src: GUESS (medium) */, int docId /* src: GUESS (medium) */, Struct_1412a5a10_a3* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1412a5a10(void** owner /* src: GUESS (medium) */, int docId /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
     if (*owner && *((unsigned char*)*owner + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         int copy = docId;
@@ -101,10 +93,10 @@ extern "C" unsigned long long sub_1412a5a10(void** owner /* src: GUESS (medium) 
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, "bnet::Legal::AcceptLegalDocument", 0, 0);
         }
     }
-    void* unk38 = object->callable;
+    void* unk38 = object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(uint64_t*)unk38 + 0x20))(unk38, unk38 != (void*)object);
-        object->callable = nullptr;
+        object->impl = nullptr;
     }
     return handle;
 }

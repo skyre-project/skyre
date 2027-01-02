@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141b2d200[];
 
 // sub_1414dc900  name: BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor::`scalar deleting destructor'  // src: FO4_PDB (BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor::`scalar deleting destructor', vtable sim 0.73)
-// sub_1414dc900: InstructionFunctor scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_1414dc900: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor* BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor::Destruct_1414dc900(char flags /* src: GUESS (high) */) {
     SKD_FN(1414dc900);
     *(void**)this = BSScript_UnlinkedTypes_InstructionStream_InstructionFunctor_vftable;

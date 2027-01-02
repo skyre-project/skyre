@@ -3,15 +3,7 @@
 // Otherwise it returns the default text, unless that is empty, in which case it uses a per-object text at +0x2C0
 // or falls back to the shared lookup at sub_1413d67b0.
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1413bdba0_owner: the part of the owning object this function reads; src: SHAPE (unk<offset>)
-struct Struct_1413bdba0_owner {
-    unsigned char _pad_0[0x23028];
-    unsigned char* callback;  // 23028  // src: GUESS (confidence: low) (text block, its text starts at +0x2C0); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413bdba0_owner) == 0x23030, "Struct_1413bdba0_owner layout");
-}
+#include "types/bnet__Request.h"
 
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(void* self /* src: GUESS (high) */, int code /* src: GUESS (high) */);  // 1413d67b0
 
@@ -23,8 +15,8 @@ extern "C" const char* sub_1413bdba0(void* self /* src: GUESS (high) */, int cod
     if (*result)
         return result;
 
-    Struct_1413bdba0_owner* owner = (Struct_1413bdba0_owner*)self;
+    bnet__Request* owner = (bnet__Request*)self;
     if (owner->callback)
-        return (const char*)(owner->callback + 0x2C0);
+        return (const char*)((unsigned char *)owner->callback + 0x2C0);
     return bnet_Request_GetDefaultErrorMessage(self, code);
 }

@@ -7,16 +7,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140eed350_pkDest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eed350_pkDest {
-    unsigned char _pad_0[0x128];
-    unsigned short flags;  // 128  src: GUESS (medium)
-    unsigned char _pad_12A[0x2];
-    unsigned int index;  // 12C  src: GUESS (low) (field of NiSwitchNode)
-};
-static_assert(sizeof(Struct_140eed350_pkDest) == 0x130, "Struct_140eed350_pkDest layout");
-}
 extern "C" long long NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(void* self, unsigned int newSize);  // 140eee3f0
 namespace {
 // Struct_140eed630_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -40,9 +30,9 @@ long long NiSwitchNode::CopyMembers(char* pkDest /* name src: FO4_PDB */, NiClon
     // 0x14A is past the NiSwitchNode layout in the header, so it stays a raw byte offset
     NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(pkDest + 0x138, this->childRevID.freeIdx);
     this->NiNode::CopyMembers((NiNode*)pkDest, kCloning);
-    ((Struct_140eed350_pkDest*)pkDest)->flags = this->flags_128;
+    ((NiSwitchNode*)pkDest)->flags_128 = this->flags_128;
     unsigned int idx = this->index;  // src: GUESS (medium)
-    ((Struct_140eed350_pkDest*)pkDest)->index = idx;
+    ((NiSwitchNode*)pkDest)->index = idx;
     return idx;  // src: GUESS (low)
 }
 

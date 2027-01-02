@@ -1,6 +1,7 @@
 // name: hkpTriSampledHeightFieldBvTreeShape_finishLoadedObject  // src: HAVOK_SDK (the class name; hkTypeInfo record, its finish function)
 // sub_140b3f2e0: finishes a hkpTriSampledHeightFieldBvTreeShape read from a file: its vtables, and when finishing the
 // bv tree shape type and the kind of bv tree (first the base class's, then its own).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_finish_object.h"
 #include "types/hkpBvTreeShape.h"
 #include "global_names.h"  // global names

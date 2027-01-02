@@ -7,14 +7,6 @@
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141836cc8[];
 namespace {
-// Struct_1404963e0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404963e0_self {
-    unsigned char _pad_0[0x8];
-    signed char isFlagFound;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404963e0_self) == 0x9, "Struct_1404963e0_self layout");
-}
-namespace {
 struct Struct_1404963e0_typeRecord;
 }
 namespace {
@@ -42,7 +34,7 @@ static_assert(sizeof(Struct_1404963e0_typeRecord) == 0x28, "Struct_1404963e0_typ
 }
 
 // sub_1406efc40  name: BGSVisitProceduresProcess::`scalar deleting destructor'  // src: LE_MAP (??_GBGSVisitProceduresProcess@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// Scalar deleting dtor for IVisitProcedures: set vtable, optionally free, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSVisitProceduresProcess* BGSVisitProceduresProcess::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1406efc40);
     *(void**)this = IVisitProcedures_vftable;
@@ -59,6 +51,6 @@ long long BGSVisitProceduresProcess::Visit_1404963e0(BGSProcedureTyped* visitor 
     Struct_1404963e0_typeRecord* typeRecord = (refData->package)->unk18;  // src: GUESS (medium)
     // flag bit 3 at +0x24 marks the record; the caller reads this[8] as a result flag
     if ((typeRecord->flags >> 3) & 1)
-        ((Struct_1404963e0_self*)this)->isFlagFound = 1;
+        this->maintainSpeedThroughGoal = 1;
     return ((long long (*)(void*, void*))(*(const IProcedure_vtbl**)visitor)->Process)(visitor, refData);
 }

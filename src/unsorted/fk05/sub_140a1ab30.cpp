@@ -6,23 +6,6 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-namespace {
-struct Variant {
-    unsigned long long type;
-    unsigned long long val;
-    ~Variant();
-};
-}  // namespace
-
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-
-namespace {
-Variant::~Variant() {
-    BSScript_Variable_Cleanup(this);
-}
-
-}  // namespace
-
 extern "C" bool sub_140a1ab30(const NativeFunction9* self, const script::Variable* arSelf, script::VirtualMachine* arVM, unsigned auiStackID, script::Variable* arRetVal, BSScript__StackFrame* arStackFrame) throw(...) {
     return script::MarshallAndDispatch<BGSMessage, bool, float, float, float, float, float, float, float, float, float>(self, arSelf, arVM, auiStackID, arRetVal, arStackFrame);
 }

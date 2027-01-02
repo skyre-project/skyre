@@ -38,7 +38,6 @@ ExtraSayToTopicInfo* ExtraSayToTopicInfo::Construct_140186e30() {
 }
 
 // sub_140186e70  name: ExtraSayToTopicInfo::ExtraSayToTopicInfo  // src: LE_MAP (??0ExtraSayToTopicInfo@@QAE@PAVDialogueItem@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 3.8)
-// sub_140186e70 -- ExtraSayToTopicInfo ctor
 void* ExtraSayToTopicInfo::Construct_140186e70(long long owner /* src: GUESS (low) */) {
     SKD_FN(140186e70);
     this->next = nullptr;
@@ -91,7 +90,7 @@ struct SayToTopicInfo14018fa50 : ExtraDataBase14018fa50 {
 }
 
 // sub_14018fa50  name: ExtraSayToTopicInfo::~ExtraSayToTopicInfo  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraSayToTopicInfo())
-// sub_14018fa50: scalar deleting dtor for ExtraSayToTopicInfo (size 0x40); frees when flag&1.
+// sub_14018fa50: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/Obj18fa50.cpp)
 ExtraSayToTopicInfo* ExtraSayToTopicInfo::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) noexcept {
     SKD_FN(14018fa50);

@@ -1,6 +1,8 @@
 // MovementHandlerAgentAngleGain: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentAngleGain.h
+#include <math.h>
 #include "types/Struct_14122b6a0.h"
+#include "types/NiPoint3.h"
 #include "types/IMovementState.h"
 #include "types/MovementHandlerAgent.h"
 #include "types/MovementHandlerAgentAngleGain.h"
@@ -26,16 +28,6 @@ struct Struct_14122b6a0_out {
     float angularVelocityZ;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122b6a0_out) == 0x1C, "Struct_14122b6a0_out layout");
-}
-
-namespace {
-// Struct_14122b6a0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14122b6a0_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (low) (field of NiPoint3)
-    float y;                        // 04  src: GUESS (low) (field of NiPoint3)
-    float z;                        // 08  src: GUESS (low) (field of NiPoint3)
-};
-static_assert(sizeof(Struct_14122b6a0_DAT_14331c458) == 0xC, "Struct_14122b6a0_DAT_14331c458 layout");
 }
 
 namespace {
@@ -92,7 +84,6 @@ inline float Clamp01(float v) {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14122b590  name: MovementHandlerAgentAngleGain::MovementHandlerAgentAngleGain  // src: LE_MAP (??0MovementHandlerAgentAngleGain@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// MovementHandlerAgentAngleGain ctor: base init, set two vtable pointers, return this.
 MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::Construct() {
     SKD_FN(14122b590);
     this->MovementHandlerAgent::Construct();
@@ -113,9 +104,9 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     Struct_14122b6a0_in* in = (Struct_14122b6a0_in*)io->input;  // src: GUESS (high)
     if (in->deltaTime == 0.0f) {
         Struct_14122b6a0_out* out = (Struct_14122b6a0_out*)io->output;  // src: GUESS (high)
-        out->angularVelocityX = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->x;
-        out->angularVelocityY = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->y;
-        out->angularVelocityZ = ((Struct_14122b6a0_DAT_14331c458*)NiPoint3_ZERO)->z;
+        out->angularVelocityX = ((NiPoint3*)NiPoint3_ZERO)->x;
+        out->angularVelocityY = ((NiPoint3*)NiPoint3_ZERO)->y;
+        out->angularVelocityZ = ((NiPoint3*)NiPoint3_ZERO)->z;
         return;
     }
     const WholeObject<MovementHandlerAgentAngleGain, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
@@ -154,7 +145,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     float x = r[1];  // src: GUESS (medium)
     float y = r[2];  // src: GUESS (medium)
     float z = r[3];  // src: GUESS (medium)
-    float inv = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + w * w + y * y + z * z)));  // src: GUESS (medium)
+    float inv = 1.0f / sqrtf(x * x + w * w + y * y + z * z);  // src: GUESS (medium)
     x *= inv;
     y *= inv;
     w *= inv;
@@ -202,7 +193,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
 }
 
 // sub_14122bce0  name: MovementHandlerAgentAngleGain::~MovementHandlerAgentAngleGain  // src: GUESS (confidence: high) (runs class dtor sub_141223f50, frees 0x20-byte object when flag bit 0 set, returns this)
-// sub_14122bce0: scalar deleting destructor (dtor, then optional free of 0x20-byte object), returns this
+// sub_14122bce0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentAngleGain* MovementHandlerAgentAngleGain::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14122bce0);
     this->Destruct();

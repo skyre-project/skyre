@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ba7830: dispatch to one of three pre-passes, run vfunc+0x28 over a1's object array, then tail-call sub_140ba7f50.
 #include "types/hkpGravityGun.h"
+#include "types/hkpEntity.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140ba7830_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba7830_a4 {
-    unsigned char _pad_0[0x1A0];
-    unsigned char position[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ba7830_a4) == 0x1A8, "Struct_140ba7830_a4 layout");
-}
 
 namespace {
 // Struct_140ba7830_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,10 +19,10 @@ extern "C" void sub_140ba8240(char* a);
 extern "C" long long hkpGravityGun_moveGrabbedBodies(char* self, float timeStep, char* viewTransform, char* characterBody);  // 140ba7f50
 
 struct Opaque_140ba7830_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_140ba7830_a3* world, Struct_140ba7830_a4* body, Struct_140ba7830_a5* viewTransform, char fire, char fireRmb) {
+extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_140ba7830_a3* world, hkpEntity* body, Struct_140ba7830_a5* viewTransform, char fire, char fireRmb) {
     if (fire) {
         self->gravityGunPush(viewTransform, body, world);
-        __m128 bodyPosition = *(__m128*)&body->position;
+        __m128 bodyPosition = *(__m128*)&body->motion.motionState.transform.translation;
         int i = 0;
         if (self->listeners.size > 0) {
             size_t off = 0;
@@ -44,7 +36,7 @@ extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_1
     } else if (fireRmb) {
         if (self->grabbedBodies.size == self->maxNumObjectsPicked) {
             sub_140ba8240((char*)self);
-            __m128 secondVector = *(__m128*)&body->position;
+            __m128 secondVector = *(__m128*)&body->motion.motionState.transform.translation;
             int i = 0;
             if (self->listeners.size > 0) {
                 size_t off = 0;
@@ -58,7 +50,7 @@ extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_1
         } else {
             self->gravityGunPull(viewTransform, body, world);
             int i = 0;
-            __m128 bodyPosition = *(__m128*)&body->position;
+            __m128 bodyPosition = *(__m128*)&body->motion.motionState.transform.translation;
             __m128 secondVector = *(__m128*)&viewTransform->translation;
             if (self->listeners.size > 0) {
                 size_t off = 0;

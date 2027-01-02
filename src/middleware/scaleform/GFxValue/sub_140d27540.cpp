@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d27540: looks up a node by key, walks two vtable-dispatched child lookups, and returns the refcounted result (ownership transferred).
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASObject.h"
 #include <windows.h>
-
-namespace {
-// Struct_140d27540_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d27540_self_h {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
-};
-}
 
 namespace {
 // Struct_140d27540_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -27,16 +20,6 @@ struct Struct_140d27540_unk20 {
     unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d27540_unk20) == 0x60, "Struct_140d27540_unk20 layout");
-}
-
-namespace {
-// Struct_140d27540_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASGlobalContext, field names from there)
-struct Struct_140d27540_a1 {
-    unsigned char _pad_0[0x278];
-    unsigned char prototypeName[0x2D8];        // 278  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* pGlobal;                       // 550
-};
-static_assert(sizeof(Struct_140d27540_a1) == 0x558, "Struct_140d27540_a1 layout");
 }
 
 namespace {
@@ -83,24 +66,24 @@ __forceinline void rel_ref(char* p) {
 }
 }
 
-extern "C" GASObject* sub_140d27540(Struct_140d27540_a1* self, long long* environment, unsigned int type) {
+extern "C" GASObject* sub_140d27540(GASGlobalContext* self, long long* environment, unsigned int type) {
     long long savedType = (int)type;
     Struct_140d27540_v7* prototype = (Struct_140d27540_v7*)GASGlobalContext_GetPrototype((char*)self, type);
     if (prototype)
         prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffff;
-    char* scopeInterface = self->pGlobal + 0x20;
+    char* scopeInterface = (char *)self->pGlobal + 0x20;
     alignas(8) unsigned char flag_ff[0x20];  // frame_fix: retail frame object v17 (flag), class 20
     typedef unsigned char flag_ff_t;
     flag_ff_t& flag = *reinterpret_cast<flag_ff_t*>(flag_ff + 0x0);
     flag = 0;
     if ((*(unsigned char (**)(char*, long long*, char*, unsigned char*))(*(char**)scopeInterface + 0x58))(
-            scopeInterface, environment + 0x1E, (char*)&((Struct_140d27540_self_el*)((Struct_140d27540_self_h*)self)->unk10)[savedType], &flag)) {
+            scopeInterface, environment + 0x1E, (char*)&((Struct_140d27540_self_el*)self->Builtins)[savedType], &flag)) {
         Struct_140d27540_v9* constructor = (Struct_140d27540_v9*)GASValue_ToObject((char*)&flag, environment);
         char* heldConstructor = (char*)constructor;
         if (constructor) {
             constructor->unk10 = (constructor->unk10 + 1) & 0x8fffffff;
             if ((*(unsigned char (**)(char*, long long*, char*, unsigned char*))(constructor->unk20)->unk58)(
-                    (char*)&constructor->unk20, environment + 0x1E, (char*)&self->prototypeName, &flag)) {
+                    (char*)&constructor->unk20, environment + 0x1E, (char*)&self->Builtins[616], &flag)) {
                 Struct_140d27540_v11* prototypeObject = (Struct_140d27540_v11*)GASValue_ToObject((char*)&flag, environment);
                 char* prototypePointer = (char*)prototypeObject;
                 if (prototypeObject)

@@ -19,7 +19,6 @@ extern "C" void sub_140cd4a20(Struct_140cd4a20_slot* slot /* src: GUESS (low) */
     if (obj) {
         // slot 0x58 is not in BSAudio_vtbl; the object type is unknown, so the raw call stays
         obj->SetCategoryMute(false);
-        BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-        BSAudioManager_CategoryFade(audioManager, slot->category, msg, 0);
+        BSAudioManager_CategoryFade((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), slot->category, msg, 0);
     }
 }

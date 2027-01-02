@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a shared-state pair, registers a callback with the BNet stream service, runs the completion helpers, and releases the held refs.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -12,15 +13,6 @@ struct Struct_1405fe750_copy {
     unsigned char _pad_0[0x38];
     long long callbackImpl;  // 38  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1405fe750_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405fe750_a2 {
-    unsigned char _pad_0[0x38];
-    void* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405fe750_a2) == 0x40, "Struct_1405fe750_a2 layout");
 }
 
 namespace {
@@ -47,7 +39,7 @@ extern "C" void FileStreamRequests_AddEntry(long long, void* a, void* b, void* c
 extern "C" void ProcessTaskCompletion();  // 1405fef20
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struct_1405fe750_a2* object /* src: GUESS (low) */) {
+extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, std__function* object /* src: GUESS (low) */) {
     unsigned long long exceptionState = 0xFFFFFFFFFFFFFFFEull;
     (void)exceptionState;
     __int64 size = sub_141257e50(g_pBSPlatform_BSBethesdaPlatform);
@@ -79,7 +71,7 @@ extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struc
         BSPlatform_ContentId_ctor_5ac80(contentIdStorage);
         sub_141257a20((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)requestId, (char*)contentIdStorage);
         copyTarget = 0;
-        char** unk38 = (char**)object->function;
+        char** unk38 = (char**)object->impl;
         if (unk38)
             copyTarget = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, copy);
         struct {
@@ -102,10 +94,10 @@ extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struc
                 (*(void (**)(volatile signed __int32*))(*(char**)sizeCounter + 8))(sizeCounter);
         }
     }
-    __int64 function = (long long)object->function;
+    __int64 function = (long long)object->impl;
     if (function) {
         (*(void (**)(__int64, __int64))(*(char**)function + 0x20))(function, function != (__int64)object);
-        object->function = 0;
+        object->impl = 0;
     }
     return requestMarketplaceById;
 }

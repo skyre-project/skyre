@@ -1,28 +1,12 @@
 // name: BSPlatform::TitleStorage_MakeCallback  // src: GUESS (confidence: low) (puts two function objects into a callback for a title storage download)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/MemoryManager.h"
+#include "types/std__Ref_count_base.h"
+#include "types/std__function.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141281400_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141281400_v15 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141281400_v15) == 0xC, "Struct_141281400_v15 layout");
-}
-
-namespace {
-// Struct_141281400_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141281400_v17 {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141281400_v17) == 0x10, "Struct_141281400_v17 layout");
-}
 
 namespace {
 // Struct_141281400_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,21 +17,12 @@ struct Struct_141281400_a2 {
 static_assert(sizeof(Struct_141281400_a2) == 0x960, "Struct_141281400_a2 layout");
 }
 
-namespace {
-// Struct_141281400_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141281400_a3 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141281400_a3) == 0x40, "Struct_141281400_a3 layout");
-}
-
 extern "C" void std_function_Reset_move_85900(void* dst, void* src);  // 141285900
 extern "C" void std_shared_ptr_ctor_80eb0(void* out, void* p);  // 141280eb0
 
 // Builds a shared-pointer result from a functor-holder chain, then releases the old holder state.
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141281400(void* platformHandle /* src: GUESS (low) */, Struct_141281400_a2* requestInfo /* src: GUESS (low) */, Struct_141281400_a3* object /* src: GUESS (low) */) {
+extern "C" void* sub_141281400(void* platformHandle /* src: GUESS (low) */, Struct_141281400_a2* requestInfo /* src: GUESS (low) */, std__function* object /* src: GUESS (low) */) {
     unsigned long long* platform = (unsigned long long*)platformHandle;
     unsigned long long callbackPair[2];
     // retail: each functor holder is ONE 0x40-byte object (std::function-like: 0x38 inline storage + impl* at
@@ -72,7 +47,7 @@ extern "C" void* sub_141281400(void* platformHandle /* src: GUESS (low) */, Stru
     platform[2] = 0;
     platform[3] = requestInfo->bufferSize;
     h1.impl = 0;
-    vt = (void**)object->callback;
+    vt = (void**)object->impl;
     copy = 0;
     if (vt) {
         copy = (char*)((void* (*)(void*, void*, unsigned long long))((*(void***)vt)[0]))(vt, h1.s, 0);
@@ -116,15 +91,15 @@ LABEL_15:
         unsigned long long size = platform[3];
         {
             void* allocBlock = MemoryManager::Instance().Allocate(size, 0, false);
-            Struct_141281400_v15* newBlock;
+            CountedObject* newBlock;
             volatile long* useCount;
             callbackPair[0] = 0;
             callbackPair[1] = 0;
             std_shared_ptr_ctor_80eb0(callbackPair, allocBlock);
-            newBlock = (Struct_141281400_v15*)callbackPair[1];
+            newBlock = (CountedObject*)callbackPair[1];
             if (newBlock) {
                 _InterlockedIncrement((volatile long*)&newBlock->refCount);
-                newBlock = (Struct_141281400_v15*)callbackPair[1];
+                newBlock = (CountedObject*)callbackPair[1];
             }
             platform[0] = callbackPair[0];
             useCount = (volatile long*)platform[1];
@@ -135,23 +110,23 @@ LABEL_15:
                     if (_InterlockedExchangeAdd(useCount + 3, -1) == 1)
                         ((void (*)(volatile long*))((*(void***)useCount)[1]))(useCount);
                 }
-                newBlock = (Struct_141281400_v15*)callbackPair[1];
+                newBlock = (CountedObject*)callbackPair[1];
             }
             if (newBlock) {
                 if (_InterlockedExchangeAdd((volatile long*)&newBlock->refCount, -1) == 1) {
-                    Struct_141281400_v17* releasedBlock = (Struct_141281400_v17*)callbackPair[1];
-                    ((void (*)(char*))(((void**)releasedBlock->unk00)[0]))((char*)releasedBlock);
+                    std__Ref_count_base* releasedBlock = (std__Ref_count_base*)callbackPair[1];
+                    ((void (*)(char*))(((void**)releasedBlock->vtbl)[0]))((char*)releasedBlock);
                     if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1)
-                        ((void (*)(char*))(((void**)releasedBlock->unk00)[1]))((char*)releasedBlock);
+                        ((void (*)(char*))(((void**)releasedBlock->vtbl)[1]))((char*)releasedBlock);
                 }
             }
         }
     }
-    vt = (void**)object->callback;
+    vt = (void**)object->impl;
     if (vt) {
         bool f = ((char*)vt != (char*)object);
         ((void (*)(void*, bool))((*(void***)vt)[4]))(vt, f);
-        object->callback = 0;
+        object->impl = 0;
     }
     return platformHandle;
 }

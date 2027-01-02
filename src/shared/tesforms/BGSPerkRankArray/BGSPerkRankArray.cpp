@@ -78,16 +78,6 @@ struct Struct_1401db1d0_dstBase {
 static_assert(sizeof(Struct_1401db1d0_dstBase) == 0x10, "Struct_1401db1d0_dstBase layout");
 }
 
-namespace {
-// Struct_1401db120_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401db120_src {
-    unsigned char _pad_0[0x8];
-    long long perks;                    // 08  src: GUESS (low) (field of BGSPerkRankArray)
-    unsigned int count;                 // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401db120_src) == 0x18, "Struct_1401db120_src layout");
-}
 extern "C" void BGSPerkRankArray_ClearPerks(BGSPerkRankArray* self, unsigned int flag);  // 1401db450
 extern "C" char DAT_1417f8498[];
 extern "C" char DAT_1417df548[];
@@ -117,7 +107,6 @@ struct VisitorLocal {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1401db0c0  name: BGSPerkRankArray::~BGSPerkRankArray  // src: FO4_PDB (order: between 1401db0a0 and 1401db100; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 42, here 52)
-// sub_1401db0c0: BGSPerkRankArray-style dtor body; set derived vptr, call base teardown(this,0), set base vptr.
 void* BGSPerkRankArray::Destruct() {
     SKD_FN(1401db0c0);
     BGSPerkRankArray* self = this;
@@ -139,17 +128,17 @@ BGSPerkRankArray* BGSPerkRankArray::CopyComponent_1401db120(BaseFormComponent* r
     ((void (*)(BGSPerkRankArray* a1, bool b))BGSPerkRankArray_ClearPerks)(this, 1);
     __int64 offset = 0;  // src: GUESS (medium) byte offset into the record buffers
     __int64 castResult = (__int64)RTDynamicCast_a97da(rhsBytes, 0, desc_1420db9a8, desc_1420dfde0, 0);  // src: GUESS (medium) dynamic-cast result
-    Struct_1401db120_src* src = (Struct_1401db120_src*)castResult;  // src: GUESS (medium) source record array
+    BGSPerkRankArray* src = (BGSPerkRankArray*)castResult;  // src: GUESS (medium) source record array
     if (src) {
         if (src->perks) {
-            unsigned int count = src->count;  // src: GUESS (medium) record count
+            unsigned int count = src->perkCount;  // src: GUESS (medium) record count
             if (count) {
                 this->AllocatePerkRankArray(count);
                 size_t remaining = count;  // src: GUESS (medium) loop counter
                 do {
                     offset += 0x10;
-                    *(__int64*)&((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk00 = *(__int64*)&((Struct_1401db120_offset*)((char*)offset + src->perks))[-1].unk00;
-                    castResult = ((Struct_1401db120_offset*)((char*)offset + src->perks))[-1].unk08;
+                    *(__int64*)&((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk00 = *(__int64*)&((Struct_1401db120_offset*)((char*)offset + (long long)src->perks))[-1].unk00;
+                    castResult = ((Struct_1401db120_offset*)((char*)offset + (long long)src->perks))[-1].unk08;
                     ((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk08 = castResult;
                     --remaining;
                 } while (remaining);
@@ -252,7 +241,7 @@ void BGSPerkRankArray::ForEachPerk(void** arVisitor /* name src: FO4_PDB */) {
     if (this->perks != nullptr) {
         int result = 1;  // src: GUESS (medium) (return of visitor; loop continues only while 1)
         unsigned int index = 0;  // src: GUESS (medium) (loop counter over 0x10-byte entries)
-        if (this->perkCount != 0) {
+        if (this->perkCount > 0) {
             do {
                 // stop as soon as a callback reports anything other than 1
                 if (result != 1) return;
@@ -310,7 +299,7 @@ void* BGSPerkRankArray::AllocatePerkRankArray(unsigned int auiCount /* name src:
 }
 
 // sub_1401db650  name: BGSPerkRankArray::~BGSPerkRankArray  // src: COMMONLIB (vtable slot 0x0: ~BGSPerkRankArray() override)
-// sub_1401db650: scalar deleting dtor for BGSPerkRankArray/BaseFormComponent (vptr reset, base dtor, optional sized delete 0x18)
+// sub_1401db650: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPerkRankArray* BGSPerkRankArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401db650);
     *(void**)this = BGSPerkRankArray_vftable;

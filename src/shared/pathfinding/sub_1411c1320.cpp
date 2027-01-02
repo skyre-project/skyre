@@ -18,9 +18,9 @@ extern "C" char DAT_141b5bf44[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1411c1320(Struct_1411c1320_rec1* rec1 /* src: GUESS (medium) */, Struct_1411c1320_rec1* rec2 /* src: GUESS (medium) */) {
-    float lo = *(float*)kFloat_Neg64;  // src: GUESS (medium) range lower bound
     float hi = *(float*)kFloat_180;  // src: GUESS (medium) range upper bound
     float key1 = rec1->priorityKey;  // src: GUESS (medium) primary sort key
+    float lo = *(float*)kFloat_Neg64;  // src: GUESS (medium) range lower bound
     char inRangeA = (key1 > lo) && (key1 < hi);  // src: GUESS (medium) key inside range
     float key2 = rec2->priorityKey;  // src: GUESS (medium) primary sort key
     char inRangeB = (key2 > lo) && (key2 < hi);  // src: GUESS (medium) key inside range

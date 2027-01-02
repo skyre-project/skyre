@@ -25,14 +25,6 @@ extern "C" long long CraftingSubMenus_EnchantConstructMenu_UpdateInterface(Craft
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" char DAT_141b58020[];
 namespace {
-// Struct_140926720_DAT_1432309f8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140926720_DAT_1432309f8 {
-    unsigned char _pad_0[0x161];
-    unsigned char fitModelToBound[0x7];  // 161  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Inventory3DManager)
-};
-static_assert(sizeof(Struct_140926720_DAT_1432309f8) == 0x168, "Struct_140926720_DAT_1432309f8 layout");
-}
-namespace {
 // Struct_140926720_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140926720_ret {
     unsigned char _pad_0[0x10];
@@ -167,7 +159,7 @@ __int64 CraftingSubMenus__EnchantConstructMenu::SetSelectedCategory() {
             prevState = menu->currentCategory;
             menu->currentCategory = newState;
             menu->UpdateInterface();
-            *((unsigned char*)((Struct_140926720_DAT_1432309f8*)g_pInventory3DManager)->fitModelToBound) = menu->currentCategory != 3;
+            *((unsigned char*)&g_pInventory3DManager->fitModelToBound) = menu->currentCategory != 3;
             ret = (Struct_140926720_ret*)g_pInventory3DManager;
             *((unsigned char*)&g_pInventory3DManager->enableUserInput) = menu->currentCategory != 3;
             if (menu->currentCategory) {

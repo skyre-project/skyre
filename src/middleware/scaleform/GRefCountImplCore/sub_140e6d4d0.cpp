@@ -3,6 +3,7 @@
 // sub_140e6d4d0: GFx hash table insert (64-byte nodes: next@+0x10, home@+0x18, 48-byte value@+0x20).
 // Grows via sub_140e733b0 when load factor exceeds 4/5; relocates a displaced node (chained scatter table).
 #include "types/Struct_140e6ed20.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140e6d4d0.h"
 #include <intrin.h>
 
@@ -29,15 +30,6 @@ struct Struct_140e6d4d0_v17 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e6d4d0_v17) == 0x18, "Struct_140e6d4d0_v17 layout");
-}
-
-namespace {
-// Struct_140e6d4d0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6d4d0_v11 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6d4d0_v11) == 0x10, "Struct_140e6d4d0_v11 layout");
 }
 
 namespace {
@@ -94,7 +86,7 @@ extern "C" long long sub_140e6d4d0(Struct_140e6ed20* self, long long pmemAddr /*
     }
     unsigned long long homeSlot = *(unsigned long long*)&((Struct_140e6d4d0*)self->batchTable)->hashMask & hashValue;
     ++*(unsigned long long*)self->batchTable;
-    Struct_140e6d4d0_v11* table = (Struct_140e6d4d0_v11*)self->batchTable;
+    GHashSetBase__TableType* table = (GHashSetBase__TableType*)self->batchTable;
     Struct_140e6d4d0_v12* homeEntry = (Struct_140e6d4d0_v12*)((long long)table + (long long)(homeSlot << 6));
     long long unk10 = homeEntry->nextInChain;
     long long result;
@@ -107,7 +99,7 @@ extern "C" long long sub_140e6d4d0(Struct_140e6ed20* self, long long pmemAddr /*
     } else {
         unsigned long long r = homeSlot;
         do {
-            r = table->sizeMask & (r + 1);
+            r = table->SizeMask & (r + 1);
         } while (((Struct_140e6d4d0_table*)((char*)table + (long long)(r << 6)))->nextInChain != -2);
         long long unk18 = homeEntry->homeSlot;
         Struct_140e6d4d0_v16* freeEntry = (Struct_140e6d4d0_v16*)((long long)table + (long long)(r << 6));

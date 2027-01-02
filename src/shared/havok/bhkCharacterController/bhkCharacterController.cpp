@@ -3,6 +3,9 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpConvexShape.h"
+#include "types/_nested.h"
 #include "types/bhkCharacterState.h"
 #include "types/bhkShapeCollection.h"
 #include "types/bhkWorldObject.h"
@@ -47,15 +50,6 @@ struct Struct_141064d20_a1 {
 }
 
 namespace {
-// Struct_141064d20_vel: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141064d20_vel {
-    unsigned char _pad_0[0x4];
-    float velocityY;                        // 04  src: GUESS (medium)
-    float velocityZ;                        // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_141067390_a1: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141067390_a1 {
     unsigned char _pad_0[0x30];
@@ -68,14 +62,6 @@ struct Struct_141067390_a1 {
 }
 
 namespace {
-// Struct_141065ed0_supportNorm: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141065ed0_supportNorm {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-}
-
-namespace {
 // Struct_1406c2bb0_hkTimer_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406c2bb0_hkTimer_p {
     unsigned char _pad_0[0x8];
@@ -84,17 +70,6 @@ struct Struct_1406c2bb0_hkTimer_p {
     unsigned char unk10[0x8];  // 10
 };
 static_assert(sizeof(Struct_1406c2bb0_hkTimer_p) == 0x18, "Struct_1406c2bb0_hkTimer_p layout");
-}
-
-namespace {
-// Struct_1406c2bb0_hkTimer_s: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1406c2bb0_hkTimer_s {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-    unsigned char _pad_10[0x8];
-    char* unk18;  // 18
-};
-static_assert(sizeof(Struct_1406c2bb0_hkTimer_s) == 0x20, "Struct_1406c2bb0_hkTimer_s layout");
 }
 
 namespace {
@@ -113,17 +88,6 @@ struct Struct_141064d20_sd_v {
     signed char unk20;  // 20
 };
 static_assert(sizeof(Struct_141064d20_sd_v) == 0x21, "Struct_141064d20_sd_v layout");
-}
-
-namespace {
-// Struct_141064d20_self_v: the fields this code uses; src: SHAPE (2 accesses, used as bhkCharacterController by the code it comes from or goes to, field names from there)
-struct Struct_141064d20_self_v {
-    unsigned char _pad_0[0x31C];
-    signed char unk31C;  // 31C
-    unsigned char _pad_31D[0x2];
-    signed char calculatePitch;  // 31F
-};
-static_assert(sizeof(Struct_141064d20_self_v) == 0x320, "Struct_141064d20_self_v layout");
 }
 
 namespace {
@@ -169,16 +133,6 @@ static_assert(sizeof(Struct_141064d20_sd) == 0x1C, "Struct_141064d20_sd layout")
 }
 
 namespace {
-// Struct_141064d20_self_2: the part of an object this function uses; src: SHAPE (a view, used as bhkCharacterController by the code it comes from or goes to, field names from there)
-struct Struct_141064d20_self_2 {
-    unsigned char _pad_0[0x224];
-    unsigned char rotMod[0xE0];         // 224  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCharacterController)
-    unsigned char surfaceMaterial[0x4];          // 304  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141064d20_self_2) == 0x308, "Struct_141064d20_self_2 layout");
-}
-
-namespace {
 // Struct_141065c60_outBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141065c60_outBuf {
     unsigned char _pad_0[0x10];
@@ -211,15 +165,6 @@ struct Struct_141065d20_record2 {
     int vertexRadius;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141065d20_record2) == 0x50, "Struct_141065d20_record2 layout");
-}
-
-namespace {
-// Struct_141065d20_record3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141065d20_record3 {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141065d20_record3) == 0x24, "Struct_141065d20_record3 layout");
 }
 
 namespace {
@@ -292,33 +237,6 @@ struct Struct_141064d20_self {
 static_assert(sizeof(Struct_141064d20_self) == 0x2C0, "Struct_141064d20_self layout");
 }
 
-namespace {
-// Struct_141067d50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141067d50_cur {
-    unsigned char _pad_0[0x18];
-    Struct_141067d50_cur* parent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141067d50_cur) == 0x20, "Struct_141067d50_cur layout");
-}
-
-namespace {
-// Struct_141067d50_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141067d50_info {
-    unsigned char _pad_0[0x20];
-    int materialId;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141067d50_info) == 0x24, "Struct_141067d50_info layout");
-}
-
-namespace {
-// Struct_141067d50_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141067d50_walk {
-    unsigned char _pad_0[0x18];
-    Struct_141067d50_walk* parent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141067d50_walk) == 0x20, "Struct_141067d50_walk layout");
-}
-
 // Opaque_141064d20_support: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141064d20_support;
 
@@ -338,16 +256,6 @@ struct Struct_141064d20_w2 {
     unsigned int unkC6F4;  // C6F4
 };
 static_assert(sizeof(Struct_141064d20_w2) == 0xC6F8, "Struct_141064d20_w2 layout");
-}
-
-namespace {
-// Struct_141067e90_curShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141067e90_curShape {
-    unsigned char _pad_0[0x18];
-    unsigned int shapeType;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_141067e90_curShape) == 0x20, "Struct_141067e90_curShape layout");
 }
 
 namespace {
@@ -469,12 +377,12 @@ const char kTtUpdate[] = "Ttupdate character state";
 const char kTtMove[] = "TtCharacter movement";
 
 inline void hkTimer(const void* tag) {
-    Struct_1406c2bb0_hkTimer_s* s = (Struct_1406c2bb0_hkTimer_s*)TlsGetValue(*(unsigned*)hkMonitorStream_m_instance);
-    Struct_1406c2bb0_hkTimer_p* p = (Struct_1406c2bb0_hkTimer_p*)s->unk08;
-    if ((char*)p < s->unk18) {
+    hkMonitorStream* s = (hkMonitorStream*)TlsGetValue(*(unsigned*)hkMonitorStream_m_instance);
+    Struct_1406c2bb0_hkTimer_p* p = (Struct_1406c2bb0_hkTimer_p*)s->end;
+    if ((char*)p < s->capacityMinusPadding) {
         *(const void**)p = tag;
         p->unk08 = __rdtsc();
-        *(char**)&s->unk08 = (char*)p->unk10;
+        *(char**)&s->end = (char*)p->unk10;
     }
 }
 
@@ -735,16 +643,6 @@ struct Struct_1410663f0_owner {
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1410663f0_owner) == 0x168, "Struct_1410663f0_owner layout");
-}
-namespace {
-// Struct_1410663f0_rayCaster: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410663f0_rayCaster {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x10];
-    int shapeType;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1410663f0_rayCaster) == 0x20, "Struct_1410663f0_rayCaster layout");
 }
 namespace {
 // Struct_1410663f0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1064,7 +962,7 @@ int bhkCharacterController::Move(char* sd) {
                     _mm_storeu_ps((float*)&self->rotCenter, _mm_setzero_ps());
                     this->pushCount = 0;
                 }
-                *(unsigned long long*)((Struct_141064d20_self_2*)self)->rotMod = 0;
+                *(unsigned long long*)&((bhkCharacterController*)self)->rotMod = 0;
             }
             settled = false;
             this->flags = fl | 8;
@@ -1126,7 +1024,7 @@ int bhkCharacterController::Move(char* sd) {
             steps = 1;
         }
         bhkCharacterController_ChangeSize((char*)self, stepDt);
-        if (!support) *(unsigned long long*)((Struct_141064d20_self_2*)self)->surfaceMaterial = 0;
+        if (!support) *(unsigned long long*)&((bhkCharacterController*)self)->surfaceMaterial = 0;
         {
             float h = bhkCharacterController_ApplyRotationModifier((char*)self, ((Struct_141064d20_sd*)sd)->heading, F(sd, 0));  // src: GUESS (medium) (heading angle)
             ((Struct_141064d20_sd*)sd)->heading = h;
@@ -1176,8 +1074,8 @@ int bhkCharacterController::Move(char* sd) {
                 ((void (*)(char*, char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetLinearVelocityImpl)((char*)self, vel);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (settled && hkpCharacterContext_getState(st) != 2) self->unk98 = 0;
                 self->normVelX = F(vel, 0) * c;
-                self->stepData = ((Struct_141064d20_vel*)vel)->velocityY * c;
-                self->normVelZ = ((Struct_141064d20_vel*)vel)->velocityZ * c;
+                self->stepData = ((clib::BV_bhkCharacterController_outVelocity*)vel)->unk04 * c;
+                self->normVelZ = ((clib::BV_bhkCharacterController_outVelocity*)vel)->unk08 * c;
                 bool skip = false;  // src: GUESS (medium) (skip the state-flag update)
                 if (((Struct_141064d20_sd_v*)sd)->unk20 == 0 && hkpCharacterContext_getState(st) == 0 && !ne(gf(NiPoint3_ZERO), ((Struct_141064d20_sd*)sd)->velocityX) &&
                     !ne(gf(g_HighProcessData_ctor_float), ((Struct_141064d20_sd*)sd)->velocityY) && !ne(gf(g_HighProcessData_ctor_float_2), ((Struct_141064d20_sd*)sd)->velocityZ)) {
@@ -1196,7 +1094,7 @@ int bhkCharacterController::Move(char* sd) {
                     ((void (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->CheckSupportImpl)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
                     unsigned flagsCopy = this->flags & ~0x10000u;  // src: GUESS (medium) (flags after update)
                     this->flags = flagsCopy;
-                    bool onGround = self->supportState == 2 && ((Struct_141064d20_self_v*)self)->unk31C == 0;  // src: GUESS (medium) (on-ground test)
+                    bool onGround = self->supportState == 2 && ((bhkCharacterController*)self)->allSurfacesStopped == 0;  // src: GUESS (medium) (on-ground test)
                     unsigned e;  // src: GUESS (medium) (new flags)
                     if ((flagsCopy >> 0xd) & 1) {
                         e = flagsCopy;
@@ -1206,7 +1104,7 @@ int bhkCharacterController::Move(char* sd) {
                                 __m128 v = _mm_loadu_ps((float*)vel);  // src: GUESS (medium) (velocity vector)
                                 __m128 sq = _mm_mul_ps(v, v);  // src: GUESS (medium) (squared components)
                                 float l = dot3(sq);  // src: GUESS (medium) (squared length)
-                                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(l)));  // src: GUESS (medium) (length)
+                                float len = sqrtf(l);  // src: GUESS (medium) (length)
                                 if (len > 0.0f) {
                                     __m128 n = _mm_mul_ps(v, _mm_set1_ps(1.0f / len));  // src: GUESS (medium) (unit velocity)
                                     if (onGround && ((flagsCopy >> 9) & 1) && !((*(float*)&((bhkCharacterController*)self)->maxSlope) > ((float*)self->supportNorm)[2])) {
@@ -1243,7 +1141,7 @@ int bhkCharacterController::Move(char* sd) {
                 self->wantState = 0xb;
             } while (steps != 0);
         }
-        if (!(0.0f >= ((bhkCharacterController*)self)->calculatePitchTimer) && ((Struct_141064d20_self_v*)self)->calculatePitch != 0) {
+        if (!(0.0f >= ((bhkCharacterController*)self)->calculatePitchTimer) && ((bhkCharacterController*)self)->calculatePitch != 0) {
             if ((this->flags & 0x6000000) || ne(0.0f, ((bhkCharacterController*)self)->pitchAngle) || ne(0.0f, ((bhkCharacterController*)self)->rollAngle)) {
                 float v = ((bhkCharacterController*)self)->pitchMult;  // src: GUESS (low) (clamped value)
                 this->pitchMult = (v < 1.0f) ? v : 1.0f;
@@ -1340,7 +1238,7 @@ void bhkCharacterController::ChangeSize(float stepScale /* src: GUESS (medium) *
                 int stamp2 = record2->radius;  // src: GUESS (low) (copied tag field)
                 _mm_storeu_ps(&((Struct_141065d20_record2_2*)record2)->vertexB, posB);
                 record2->vertexRadius = stamp2;
-                Struct_141065d20_record3* record3 = (Struct_141065d20_record3*)*(char**)&node->referencedObject;  // src: GUESS (medium) (same object re-read)
+                hkpConvexShape* record3 = (hkpConvexShape*)*(char**)&node->referencedObject;  // src: GUESS (medium) (same object re-read)
                 if (record3) {
                     record3->radius = newValue;
                     done = true;
@@ -1578,12 +1476,12 @@ void bhkCharacterController::SetSupportMaterial(char* node /* src: GUESS (low) *
     if (!root)
         return;
     char* top = (char*)root;  // src: GUESS (medium)
-    for (Struct_141067d50_cur* cur = (Struct_141067d50_cur*)root->parent; cur; cur = cur->parent)
+    for (hkpCdBody* cur = root->parent; cur; cur = cur->parent)
         top = (char*)cur;
     int flags = ((hkpCollidable*)top)->broadPhaseHandle.collisionFilterInfo & 0x7F;  // src: GUESS (medium)
     this->supportLayer = flags;
     char* chainRoot = (char*)root;  // src: GUESS (medium)
-    for (Struct_141067d50_walk* walk = (Struct_141067d50_walk*)root->parent; walk; walk = walk->parent)
+    for (hkpCdBody* walk = root->parent; walk; walk = walk->parent)
         chainRoot = (char*)walk;
     signed char offset = ((hkpCollidable*)chainRoot)->ownerOffset;  // src: GUESS (medium)
     Struct_141067d50_base* base = (Struct_141067d50_base*)(chainRoot + offset);  // src: GUESS (medium)
@@ -1595,9 +1493,9 @@ void bhkCharacterController::SetSupportMaterial(char* node /* src: GUESS (low) *
     _mm_storeu_ps((float*)&this->up, _mm_loadu_ps((const float*)valueSrc));
     if (((Struct_141067d50_node*)node)->shapeKey == -1) {
         if (root->shape) {
-            Struct_141067d50_info* info = (Struct_141067d50_info*)(*(char**)&root->shape->userData);  // src: GUESS (low)
+            bhkShape* info = (bhkShape*)(*(char**)&root->shape->userData);  // src: GUESS (low)
             if (info)
-                value = info->materialId;
+                value = info->materialID;
         }
     } else if (flags != 0x11) {
         Struct_141067d50_obj* obj = (Struct_141067d50_obj*)sub_141051b10(root);  // src: GUESS (low)
@@ -1847,11 +1745,11 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
                 break;
             }
             void** dataPtr = arr.d.data;
-            Struct_141067e90_curShape* curShape;
-            if (!prevWasTag && (curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset), curShape->shapeType == 0xA)) {
+            hkpShape* curShape;
+            if (!prevWasTag && (curShape = (hkpShape*)*(void**)((char*)dataPtr + byteOffset), curShape->type == 0xA)) {
                 if (curSize == (arr.d.capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &arr.d, 8);
-                    curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset);
+                    curShape = (hkpShape*)*(void**)((char*)dataPtr + byteOffset);
                     curSize = arr.d.size;
                     dataPtr = arr.d.data;
                 }
@@ -2037,7 +1935,7 @@ long long bhkCharacterController::Reset() {
     this->flags &= ~4u;
     // supportNorm is the 16-byte vector at +0x110; zero it as two qwords
     *(unsigned long long*)(&this->supportNorm) = 0;
-    ((Struct_141065ed0_supportNorm*)(&this->supportNorm))->unk08 = 0;
+    (&this->supportNorm)->unk08 = 0;
     bhkICharOrientationController* orientation = this->orientationCtrl;  // src: GUESS (medium)
     return ((long long (*)(bhkICharOrientationController*))(*(bhkICharOrientationController_vtbl**)(orientation))->ResetSupportImpl)(orientation);
 }
@@ -2159,8 +2057,8 @@ bool bhkCharacterController::CheckInsideOfObject() {
             continue;
         default:
         LABEL_12: {
-            Struct_1410663f0_rayCaster* rayCaster = (Struct_1410663f0_rayCaster*)shapeEntry->rayCaster;  // src: GUESS (medium) (object whose vtbl slot 0x40 casts rays)
-            int32_t shapeType = rayCaster->shapeType;  // src: GUESS (medium)
+            hkpShape* rayCaster = (hkpShape*)shapeEntry->rayCaster;  // src: GUESS (medium) (object whose vtbl slot 0x40 casts rays)
+            int32_t shapeType = rayCaster->type;  // src: GUESS (medium)
             if (((shapeType - 6) & 0xFFFFFFF9) == 0 && shapeType != 0xC) {
                 RayInput rayIn;
                 RayOutput rayOut;
@@ -2187,7 +2085,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
                     rayOut.shapeKeys[0] = 0xFFFFFFFF;
                     rayIn.from.m128_f32[2] += zStep;
                     rayIn.to.m128_f32[2] += zStep;
-                    (*(void(__fastcall**)(int64_t, char*, RayInput*, RayOutput*))(rayCaster->unk00 + 0x40))(
+                    (*(void(__fastcall**)(int64_t, char*, RayInput*, RayOutput*))((*(unsigned long long*)rayCaster) + 0x40))(
                         (int64_t)rayCaster, &rayResultA, &rayIn, &rayOut);
                     hitA = !(rayOut.hitFraction >= one);
                 }
@@ -2205,7 +2103,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
                         rayOut.shapeKeys[0] = 0xFFFFFFFF;
                         rayIn.from.m128_f32[2] += zStep;
                         rayIn.to.m128_f32[2] += zStep;
-                        (*(void(__fastcall**)(int64_t, char*, RayInput*, RayOutput*))(rayCaster->unk00 + 0x40))(
+                        (*(void(__fastcall**)(int64_t, char*, RayInput*, RayOutput*))((*(unsigned long long*)rayCaster) + 0x40))(
                             (int64_t)rayCaster, &rayResultB, &rayIn, &rayOut);
                         anyHit = !(rayOut.hitFraction >= one);
                     }

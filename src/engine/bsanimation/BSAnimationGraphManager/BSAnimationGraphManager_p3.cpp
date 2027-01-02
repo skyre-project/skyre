@@ -149,7 +149,6 @@ struct Opaque_140bebd90_owner;
 extern "C" char* sub_140bec6b0(void*, unsigned int);
 
 // sub_140bc00b0  name: BSAnimationGraphManager::BSAnimationGraphManager  // src: FO4_PDB (??0BSAnimationGraphManager@@QEAA@AEBV?$BSTObjectArena@V?$BSTSmartPointer@VBShkbAnimationGraph@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@H@Z, matched within its source file (tools: small pool), confidence: medium: score 15.5, gap 12.2)
-// sub_140bc00b0 -- BSAnimationGraphManager constructor
 BSAnimationGraphManager* BSAnimationGraphManager::Construct_140bc00b0(void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(140bc00b0);
     Obj* self = (Obj*)this;
@@ -160,7 +159,7 @@ BSAnimationGraphManager* BSAnimationGraphManager::Construct_140bc00b0(void* ctx 
 
 // sub_140bc3c30  name: BSAnimationGraphManager::~BSAnimationGraphManager  // src: COMMONLIB (vtable slot 0x0: ~BSAnimationGraphManager() override)
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_140bc3c30: call sub_140bc0280(this); if (flags & 1) sub_1415a743c(this, 0xb8); return this.
+// sub_140bc3c30: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSAnimationGraphManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140bc3c30);
     Mgr* object = (Mgr*)this;

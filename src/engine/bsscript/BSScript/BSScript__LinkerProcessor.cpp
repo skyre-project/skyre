@@ -110,26 +110,6 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void BSScript_ErrorLogger_PostError_99d90(char* self, void* a, unsigned kind);  // 141499d90
 namespace {
-// Struct_1414e1430_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414e1430_self {
-    unsigned char _pad_0[0x50];
-    char* objectsToTypecheck;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e1430_self) == 0x58, "Struct_1414e1430_self layout");
-}
-namespace {
-// Struct_1414e1430_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e1430_map {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* bucketArr;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414e1430_map) == 0x30, "Struct_1414e1430_map layout");
-}
-namespace {
 // Struct_1414e1430_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e1430_entry {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -320,7 +300,7 @@ unsigned char BSScript__LinkerProcessor::LinkParent(void* link__p, void** classN
     if ((char*)*className != *(char**)GetEmptyUserEvent()) {
         BSScript_LinkerProcessor_AllocateScrapEntry((clib::BSScrapArray<void>*)(&this->loadedParents), &link->name);
         found = 0xFFFFFFFF;
-        count = this->loadedParentsSize;
+        count = this->loadedParents.size;
         i = 0;
         if (count) {
             while (found == 0xFFFFFFFF) {
@@ -346,8 +326,8 @@ unsigned char BSScript__LinkerProcessor::LinkParent(void* link__p, void** classN
                                                                                                                                                                                                                            (((unsigned*)parentFound)[8] & 3) == 3)) {
             LABEL_15:
                 // pop the class-name stack: release the BSFixedString slot itself (retail passes its address, lea rcx)
-                BSFixedString_Release((clib::BSFixedString*)ARRAY_ELEMENT(Struct_1414df3e0_unk30_el, (((Struct_1414df3e0_this*)this)->loadedParents), (unsigned)(this->loadedParentsSize - 1)));
-                --this->loadedParentsSize;
+                BSFixedString_Release((clib::BSFixedString*)ARRAY_ELEMENT(Struct_1414df3e0_unk30_el, (((Struct_1414df3e0_this*)this)->loadedParents), (unsigned)(this->loadedParents.size - 1)));
+                --this->loadedParents.size;
                 if (!result)
                     goto LABEL_23;
                 goto LABEL_16;
@@ -401,14 +381,14 @@ struct Struct_1414e1430_recBeg_a {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void BSScript__LinkerProcessor::TypeCheckObjects() {
     SKD_FN(1414e1430);
-    for (unsigned i = 0; i < this->objectsToTypechecksSize; ++i) {
+    for (unsigned i = 0; i < this->objectsToTypecheck.size; ++i) {
         Ref entryRef;  // src: GUESS (medium)
         entryRef.p = 0;
-        u64* keyPtr = &((u64*)(((Struct_1414e1430_self*)this)->objectsToTypecheck))[i];  // src: GUESS (medium)
-        Struct_1414e1430_map* map = (Struct_1414e1430_map*)this->classMap;  // src: GUESS (medium)
+        u64* keyPtr = &((u64*)this->objectsToTypecheck.data)[i];  // src: GUESS (medium)
+        clib::BSTScatterTable* map = (clib::BSTScatterTable*)this->classMap;  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-        char* bucketArr = (char*)map->bucketArr;  // src: GUESS (medium)
+        char* bucketArr = (char*)map->entries;  // src: GUESS (medium)
         if (!bucketArr) continue;
         Struct_1414e1430_entry* entry = &((Struct_1414e1430_entry*)bucketArr)[(hash & (map->capacity - 1))];  // src: GUESS (medium)
         if (!entry->next) continue;

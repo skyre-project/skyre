@@ -10,19 +10,15 @@
 
 
 struct Struct_1409b4dd0 {
-    unsigned char _pad_0[0xB4];
-    uint32_t tableCapacity;                   // B4  std::uint32_t  // src: GUESS (confidence: medium) (minus one it masks the hash)
-    unsigned char _pad_B8[0x8];
-    uint64_t chainEnd;                        // C0  std::uint64_t  // src: GUESS (confidence: medium) (marker that ends every hash chain)
-    unsigned char _pad_C8[0x8];
-    uint64_t entries;                         // D0  std::uint64_t  // src: GUESS (confidence: medium) (array of the hash table slots)
+    unsigned char _pad_0[0xA8];
+    clib::BSTScatterTable map;                // A8  src: GUESS (confidence: medium) (array of the hash table slots)
     uint32_t lock;                            // D8  std::uint32_t  // src: GUESS (confidence: medium) (lock taken before the table is searched)
     uint32_t unkDC;                           // DC  std::uint32_t
 };
 
 static_assert(sizeof(Struct_1409b4dd0) == 0xE0, "Struct_1409b4dd0 layout");
-static_assert(offsetof(Struct_1409b4dd0, tableCapacity) == 0xB4, "Struct_1409b4dd0 layout");
-static_assert(offsetof(Struct_1409b4dd0, chainEnd) == 0xC0, "Struct_1409b4dd0 layout");
-static_assert(offsetof(Struct_1409b4dd0, entries) == 0xD0, "Struct_1409b4dd0 layout");
+static_assert(offsetof(Struct_1409b4dd0, map.capacity) == 0xB4, "Struct_1409b4dd0 layout");
+static_assert(offsetof(Struct_1409b4dd0, map.sentinel) == 0xC0, "Struct_1409b4dd0 layout");
+static_assert(offsetof(Struct_1409b4dd0, map.entries) == 0xD0, "Struct_1409b4dd0 layout");
 static_assert(offsetof(Struct_1409b4dd0, lock) == 0xD8, "Struct_1409b4dd0 layout");
 static_assert(offsetof(Struct_1409b4dd0, unkDC) == 0xDC, "Struct_1409b4dd0 layout");

@@ -1,6 +1,8 @@
 // CombatController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatController.h
 #include "types/AIProcess.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatInventory.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -18,6 +20,7 @@
 #include "types/Struct_1405614a0.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/HighProcessData.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/CombatArea.h"
@@ -124,14 +127,6 @@ struct Pair128 {
     unsigned int pad;
 };
 }
-namespace {
-// Struct_1408d0ed0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d0ed0_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408d0ed0_currentThread) == 0x160, "Struct_1408d0ed0_currentThread layout");
-}
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* obj /* src: GUESS (low) */);  // 1406d9250
 namespace {
@@ -222,21 +217,6 @@ __forceinline HandleOrPtr GetRef2(char* a1) {
 
 }
 // CombatGroup: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_CombatController_inventory: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_CombatController_inventory {
-    unsigned char _pad_0[0x198];
-    unsigned int unk198;  // 198
-};
-}
-namespace {
-// Struct_1405614a0_curTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405614a0_curTarget {
-    unsigned char _pad_0[0x104];
-    unsigned int currentCombatTarget;  // 104  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1405614a0_curTarget) == 0x108, "Struct_1405614a0_curTarget layout");
-}
 namespace {
 // Struct_1405614a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405614a0_self {
@@ -410,8 +390,6 @@ struct Struct_140563ef0_self {
 };
 static_assert(sizeof(Struct_140563ef0_self) == 0x98, "Struct_140563ef0_self layout");
 }
-extern "C" char vtbl_1417e16e8[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 
 // sub_140560f10  name: CombatController::CallState  // src: GUESS (confidence: medium) (passes on the field at that offset; nothing else happens)
 long long CombatController::CallState() {
@@ -448,7 +426,7 @@ void CombatController::ForceStance(unsigned char b) {
 // static
 bool CombatController::IsCurrentTargetInvalid() {
     SKD_FN(1408d0ed0);
-    CombatController* ctx = (CombatController*)*(char**)(((Struct_1408d0ed0_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
+    CombatController* ctx = (CombatController*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     char* target;  // src: GUESS (medium)  // object the context currently points at
     unsigned int handle;  // src: GUESS (medium)  // cached handle to the target
     if (ctx->cacheCount != 0) {
@@ -608,7 +586,7 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
 
     label_20:
         (this->targetHandle) = newHandle;
-        ((Struct_1405614a0_curTarget*)curTarget)->currentCombatTarget = newHandle;
+        ((Actor*)curTarget)->currentCombatTarget = newHandle;
 
         if ((this->cacheCount) != 0) {
             Actor* oldRef = this->cachedTarget;  // src: GUESS (medium) previous ref being replaced
@@ -655,7 +633,7 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
         }
 
         CombatState_TargetChanged(this->state);
-        ((Struct_CombatController_inventory*)this->inventory)->unk198 = 0xBF800000;
+        this->inventory->updateTimer.targetTime = -1.0f;
     }
 }
 
@@ -776,19 +754,12 @@ void CombatController::RemoveCombatArea(void* key__p) {
 // sub_140563ef0 -- append NiPointer to array at this+0x80 (grow via functor), AddRef
 void CombatController::AddCombatArea(CombatAreaStandard* obj) {
     SKD_FN(140563ef0);
-    Struct_140563ef0_self* self = (Struct_140563ef0_self*)this;
-    struct {
-        void* vt;
-        void* a;
-    } fn = {vtbl_1417e16e8, (char*)&self->areas};
-    unsigned i;
-    try {
-        i = BSTArrayBase_AddUninitialized(&self->currentArea, &fn, self->areaCapacity, 8);
-    } catch (...) { throw; }
-    // 0xFFFFFFFF means the grow/append call failed; nothing is stored or ref-counted then
-    if (i != 0xFFFFFFFFu) {
-        (((char**)self->areas))[i] = (char*)obj;
-        if (obj) _InterlockedIncrement((long*)&obj->_refCount);
+    clib::BSTArray<CombatAreaStandard*>* array = (clib::BSTArray<CombatAreaStandard*>*)&((Struct_140563ef0_self*)this)->areas;
+    unsigned index = array_add_item::AddUninitialized(array);
+    if (index != array_add_item::kNoMemory) {
+        array->items[index] = obj;
+        if (obj)
+            _InterlockedIncrement((long*)&obj->_refCount);
     }
 }
 

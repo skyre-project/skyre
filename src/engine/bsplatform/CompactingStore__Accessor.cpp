@@ -1,32 +1,16 @@
 // CompactingStore__Accessor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CompactingStore__Accessor.h
 #include "types/CompactingStore__Accessor.h"
+#include "engine_views.h"
 #include "skd_ints.h"
 #include <intrin.h>
 #include <windows.h>
 // sub_140ce4880: copy *a2 into *a1, set a1[1] = non-null ? sub_140ce49c0(v, a2) : 0, return a1
 extern "C" long long CompactingStore_Accessor_BeginStoreBlockAccess(long long v, long long* apStoreBlock);
-namespace {
-// Struct_140ce48c0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ce48c0_held {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ce48c0_held) == 0xC, "Struct_140ce48c0_held layout");
-}
-namespace {
-// Struct_140ce4970_dstSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ce4970_dstSlot {
-    long long storeBlock;               // 00  // src: FO4_PDB (confidence: high) (CompactingStore::Accessor::pStoreBlock)
-    long long address;                  // 08  // src: FO4_PDB (confidence: high) (CompactingStore::Accessor::pAddress)
-};
-static_assert(sizeof(Struct_140ce4970_dstSlot) == 0x10, "Struct_140ce4970_dstSlot layout");
-}
-
 // sub_140ce4880  name: CompactingStore::Accessor::Accessor  // src: FO4_PDB (CompactingStore::Accessor::Accessor, exact hash of the masked bytes, unique on both sides)
 long long* CompactingStore__Accessor::Accessor(s64* aRhs /* name src: FO4_PDB */) {
     SKD_FN(140ce4880);
-    CompactingStore__Accessor* dst /* src: GUESS (medium) */ = (CompactingStore__Accessor*)this;
+    CompactingStore__Accessor* dst /* src: GUESS (medium) */ = this;
     s64 value = *aRhs;  // src: GUESS (medium)
     dst->storeBlock = (void*)*aRhs;
     if (value)
@@ -41,7 +25,7 @@ long long* CompactingStore__Accessor::Accessor(s64* aRhs /* name src: FO4_PDB */
 void* CompactingStore__Accessor::Destruct_140ce48c0() {
     SKD_FN(140ce48c0);
     CompactingStore__Accessor* slot /* src: GUESS (high) */ = this;
-    Struct_140ce48c0_held* held = (Struct_140ce48c0_held*)slot->storeBlock;  // src: GUESS (medium)
+    CountedObject* held = (CountedObject*)slot->storeBlock;  // src: GUESS (medium)
     if (held) _InterlockedDecrement((volatile long*)&held->refCount);
     return held;  // src: GUESS (low)
 }
@@ -72,16 +56,16 @@ long long* CompactingStore__Accessor::sub_140ce4920(s64* aRhs /* name src: FO4_P
 __int64 CompactingStore__Accessor::Replicate(void* arDest__p) {
     SKD_FN(140ce4970);
     s64* srcSlot /* src: GUESS (medium) */ = (s64*)this;
-    Struct_140ce4970_dstSlot* arDest /* name src: FO4_PDB */ = (Struct_140ce4970_dstSlot*)arDest__p;
+    CompactingStore__Accessor* arDest /* name src: FO4_PDB */ = (CompactingStore__Accessor*)arDest__p;
     __int64 handle = *srcSlot;  // src: GUESS (medium)
-    __int64 outValue = arDest->storeBlock;  // src: GUESS (medium)
-    if (*srcSlot != arDest->storeBlock) {
+    __int64 outValue = (long long)arDest->storeBlock;  // src: GUESS (medium)
+    if (*srcSlot != (long long)arDest->storeBlock) {
         if (outValue) {
             // release the old referent before overwriting the slot
             _InterlockedDecrement((volatile long*)(outValue + 8));
             handle = *srcSlot;
         }
-        arDest->storeBlock = handle;
+        arDest->storeBlock = (void *)handle;
         __int64 srcValue = *srcSlot;  // src: GUESS (medium)
         if (srcValue) {
             outValue = ((__int64 (*)(__int64 a, __int64 b))CompactingStore_Accessor_BeginStoreBlockAccess)(srcValue, handle);  // src: GUESS (low)

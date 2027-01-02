@@ -1,6 +1,8 @@
 // SneakHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SneakHandler.h
 #include "types/PlayerControls.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/UserEvents.h"
 #include "types/Struct_1407b5140.h"
@@ -23,16 +25,6 @@ static_assert(sizeof(Struct_1407b3a80_unk20) == 0x10, "Struct_1407b3a80_unk20 la
 struct PlayerControls;
 struct UserEvents;
 
-namespace {
-// Struct_1407b3a80_fetched: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b3a80_fetched {
-    unsigned char _pad_0[0x20];
-    Struct_1407b3a80_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b3a80_fetched) == 0x30, "Struct_1407b3a80_fetched layout");
-}
-
 extern "C" char DAT_1418ecbc8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -42,7 +34,7 @@ extern "C" PlayerControls* DAT_1431a5698;
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1d80  name: SneakHandler::~SneakHandler  // src: COMMONLIB (vtable slot 0x0: ~SneakHandler() override)
-// PlayerInputHandler scalar deleting destructor: set vtable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SneakHandler* SneakHandler::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1407b1d80);
     *((void**)this) = PlayerInputHandler_vftable;
@@ -61,15 +53,15 @@ long long SneakHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) 
         if (event->value != 0.0f && event->heldDownSecs == 0.0f) {
             if (((PlayerCharacter*)g_pPlayer)->playerFlags.dragonRideTargetLocked & 4) {
                 unsigned handle = g_pPlayer->lockedTargetHandle;  // src: GUESS (medium)
-                Struct_1407b3a80_fetched* fetched = 0;  // src: GUESS (medium)
+                TESObjectREFR* fetched = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &fetched);
-                Struct_1407b3a80_fetched* held = fetched;  // src: GUESS (medium)
+                TESObjectREFR* held = fetched;  // src: GUESS (medium)
                 sub_14075dc50(g_pPlayer, fetched);
                 if (held) {
                     // Drop one reference; release the owned object when the low bits hit zero.
-                    remainingRefs = (unsigned)(_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) - 1);
+                    remainingRefs = (unsigned)(_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) - 1);
                     if ((remainingRefs & 0x3ff) == 0)
-                        return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&held->handleRefObject)->DeleteThis)(&held->handleRefObject);
+                        return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*held))->DeleteThis)((Struct_1407b3a80_unk20 **)&static_cast<BSHandleRefObject&>(*held));
                 }
             } else {
                 g_pPlayer->ResetAIProcessFlags();

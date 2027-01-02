@@ -7,7 +7,7 @@ extern "C" char DAT_141b21cd0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14148d220  name: BSScript::IVMObjectBindInterface::`scalar deleting destructor'  // src: FO4_PDB (BSScript::IVMObjectBindInterface::`scalar deleting destructor', vtable sim 0.73)
-// sub_14148d220: IVMObjectBindInterface scalar deleting dtor (set vptr; if (flags&1) delete(this,8); return this)
+// sub_14148d220: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IVMObjectBindInterface* BSScript__IVMObjectBindInterface::Destruct_14148d220(char flags) {
     SKD_FN(14148d220);
     *(void**)this = BSScript_IVMObjectBindInterface_vftable;

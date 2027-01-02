@@ -1,5 +1,6 @@
 // hkpMultiSphereAgent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpMultiSphereAgent.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpCollisionDispatcher.h"
 #include "types/hkpCdBody.h"
 #include "types/hkpCollisionInput.h"

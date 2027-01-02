@@ -1,21 +1,13 @@
 // name: CombatPathBuilderStandard::Create  // src: GUESS (confidence: medium) (allocates 0x1A0 bytes via MemoryManager, calls the Standard builder ctor, returns it or null)
 // sub_1408cdd70: allocate 0x1A0-byte CombatPathBuilder, construct with two refcounted args, return it or null.
 #include "types/CombatPathBuilderStandard.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/CombatPathBuilder.h"
 #include "types/CombatPathBuilderT.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1408cdd70_ownerArg: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408cdd70_ownerArg {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cdd70_ownerArg) == 0x10, "Struct_1408cdd70_ownerArg layout");
-}
 
 // Opaque_1408cdd70_ctxArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408cdd70_ctxArg;
@@ -58,10 +50,10 @@ extern "C" CombatPathBuilderT* sub_1408cdd70(Opaque_1408cdd70_ownerArg* ownerArg
     if (builder) {
         guard.ownerRef = ownerArg;
         if (ownerArg)
-            _InterlockedIncrement((volatile long*)((Struct_1408cdd70_ownerArg*)ownerArg)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)ownerArg)->refCount);
         guard.builderRef = ownerArg;
         if (ownerArg)
-            _InterlockedIncrement((volatile long*)((Struct_1408cdd70_ownerArg*)ownerArg)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)ownerArg)->refCount);
         guard.flags = 3;
         ((CombatPathBuilderStandard*)builder)->Construct(&guard.builderRef, (volatile long**)ctxArg);
         *(void**)builder = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;

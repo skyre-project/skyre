@@ -15,9 +15,6 @@
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
 
-// Opaque_140cd5e10_fallbackModel: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140cd5e10_fallbackModel;
-
 // Opaque_140cd5e10_source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cd5e10_source;
 extern "C" char DAT_141a20668[];
@@ -38,14 +35,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 #pragma pack(pop)
 extern "C" char BSTArray_u32_SmallHeap_CopyAssign(void* src, void* dst);  // 140cd1240
 typedef long long (*VFn)(void*);
-namespace {
-// Struct_140cd5300_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd5300_ref {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_140cd5300_ref) == 0xC, "Struct_140cd5300_ref layout");
-}
 namespace {
 // Struct_140cd5300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd5300_self {
@@ -238,13 +227,13 @@ void BSGameSound::SetOutputModel(BSISoundOutputModel* model /* src: GUESS (mediu
         uint32_t typeBits = *soundTypePtr;  // src: GUESS (low)
 
         bool needF83 = true;  // src: GUESS (low)
-        Opaque_140cd5e10_fallbackModel* fallbackModel = 0;  // src: GUESS (low)
+        BSISoundOutputModel* fallbackModel = 0;  // src: GUESS (low)
         if (this->outputModel != 0) {
             void* s = this->outputModel;  // src: GUESS (low)
             if (((char (*)(void*))((const BSISoundOutputModel_vtbl*)(VT(s)))->DoGetAttenuatesWithDistance)(s) != 0 && ((char (*)(void*))((const BSISoundOutputModel_vtbl*)(VT(s)))->DoGetUsesHRTF)(s) != 0) {  // class: GUESS (confidence: low) (read, not recorded)
                 needF83 = false;
             } else {
-                fallbackModel = (Opaque_140cd5e10_fallbackModel*)s;
+                fallbackModel = (BSISoundOutputModel*)s;
             }
         }
         if (needF83) {
@@ -377,13 +366,13 @@ long long BSGameSound::SetVolume(float value /* src: GUESS (medium) */) {
 char* BSGameSound::Destruct_140cd5300(char flags /* src: GUESS (medium) */) {
     SKD_FN(140cd5300);
     Struct_140cd5300_self* self /* src: GUESS (high) */ = (Struct_140cd5300_self*)this;
-    Struct_140cd5300_ref* ref = (Struct_140cd5300_ref*)self->ref;  // src: GUESS (medium)
+    NiRefObject* ref = (NiRefObject*)self->ref;  // src: GUESS (medium)
     if (ref) {
         long long refCopy = (long long)ref;  // src: GUESS (medium)
         _InterlockedIncrement((volatile long*)&ref->_refCount);
         QueueNiRefObjectForDeferredRelease(&refCopy);
         long long held = refCopy;  // src: GUESS (medium)
-        if (held && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5300_ref*)held)->_refCount, -1) == 1)
+        if (held && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)held)->_refCount, -1) == 1)
             ((NiRefObject*)held)->DeleteThis();
         NiRefObject* current = (NiRefObject*)self->ref;  // src: GUESS (medium)
         if (current) {

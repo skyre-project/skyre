@@ -83,7 +83,7 @@ void* DisarmEffect::Update() {
 }
 
 // sub_1405c5ad0  name: DisarmEffect::~DisarmEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~DisarmEffect())
-// sub_1405c5ad0: scalar deleting destructor (base dtor, then sized delete of 0x90 bytes if flags&1)
+// sub_1405c5ad0: Destroys the object; the caller's flag says whether its memory is freed too.
 DisarmEffect* DisarmEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c5ad0);
     this->Destruct_1405bccd0();

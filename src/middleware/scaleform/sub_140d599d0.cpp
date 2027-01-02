@@ -2,17 +2,9 @@
 // sub_140d599d0: flag-gated dispatch to sub_140d62d50 / sub_140d310b0 / sub_140d36b00
 #include <stdint.h>
 #include "types/GFxSprite.h"
+#include "types/GFxMovieRoot.h"
 
 // GFxSprite in sub_140d599d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_140d599d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d599d0_p {
-    unsigned char _pad_0[0x24E0];
-    void* levelZeroMovie;  // 24E0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d599d0_p) == 0x24E8, "Struct_140d599d0_p layout");
-}
 
 extern "C" char GFxSprite_HasEventHandler(void** self, unsigned int* a2);  // 140d62d50
 extern "C" char GFxASCharacter_AddToOptimizedPlayList(char* self, void* movieRoot);  // 140d310b0
@@ -44,8 +36,8 @@ extern "C" __declspec(safebuffers) char sub_140d599d0(GFxSprite* self /* src: GU
     }
     forceRemove = 0;
     if (self->PlayStatePriv != 0) {
-        Struct_140d599d0_p* p = (Struct_140d599d0_p*)self->pRoot;
-        if ((char*)p->levelZeroMovie != (char*)self)
+        GFxMovieRoot* p = self->pRoot;
+        if ((char*)p->CurrentDragState.pCharacter != (char*)self)
             goto L8;
     }
     listenerBit ^= 1;

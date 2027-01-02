@@ -8,7 +8,6 @@ extern "C" char DAT_141809500[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14024fe70  name: TESRegionData::TESRegionData  // src: FO4_PDB (??0TESRegionData@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 6.9 above the next one)
-// sub_14024fe70: TESRegionData constructor
 TESRegionData* TESRegionData::Construct() {
     SKD_FN(14024fe70);
     *(uint16_t*)&this->dataHeader.flags = 0;
@@ -32,7 +31,7 @@ bool TESRegionData::LoadDataHeader(const uint8_t* src /* src: GUESS (medium) */)
 }
 
 // sub_14024ff20  name: TESRegionData::~TESRegionData  // src: COMMONLIB (vtable slot 0x0: virtual ~TESRegionData())
-// TESRegionData scalar deleting destructor: set vtable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESRegionData* TESRegionData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14024ff20);
     *(void**)this = TESRegionData_vftable;

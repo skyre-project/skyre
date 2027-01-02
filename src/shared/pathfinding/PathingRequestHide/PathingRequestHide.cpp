@@ -12,14 +12,6 @@ struct BSPathingStreamRead;
 struct BSPathingStreamWrite;
 struct PathingRequest;
 
-namespace {
-// Struct_1404f7ca0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404f7ca0_dst {
-    unsigned char _pad_0[0x130];
-    unsigned int minHideDistance;  // 130  src: GUESS (low) (field of PathingRequestHide)
-};
-static_assert(sizeof(Struct_1404f7ca0_dst) == 0x134, "Struct_1404f7ca0_dst layout");
-}
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" char DAT_1418dfca0[];
 struct Rec;
@@ -36,7 +28,6 @@ extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1404f7b80  name: PathingRequestHide::PathingRequestHide  // src: LE_MAP (??0PathingRequestHide@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// PathingRequestHide ctor: base ctor, vptr, member ctor at +0x100, set float 128.0 at +0x130, flag |= 2 at +0x82.
 PathingRequestHide* PathingRequestHide::Construct_1404f7b80() {
     SKD_FN(1404f7b80);
     this->Construct_1404e3260();
@@ -66,12 +57,12 @@ PathingRequestHide* PathingRequestHide::Construct_1404f7be0(void* src /* src: GU
 // sub_1404f7ca0: call cbb10(a1,a2); b6ae0(a2+0x100,a1+0x100); copy dword +0x130 from a1 to a2; return it.
 void PathingRequestHide::CopyTo(BSPathingRequest* dst__p /* src: GUESS (medium) */) {
     SKD_FN(1404f7ca0);
-    Struct_1404f7ca0_dst* dst = (Struct_1404f7ca0_dst*)dst__p;
+    PathingRequestHide* dst = (PathingRequestHide*)dst__p;
     // CopyTo first, then the 0x100 sub-object, then the dword at 0x130
     this->BSPathingRequest::CopyTo((BSPathingRequest*)dst);
     BSPathingLocation_assign((Rec*)((long long)dst + 0x100), (const Rec*)((long long)this + 0x100));
     unsigned int unk130Bits = *(unsigned int*)((long long)this + 0x130);  // this: GUESS (low)
-    dst->minHideDistance = unk130Bits;
+    (*(unsigned int*)&dst->minHideDistance) = unk130Bits;
     return;  // this: GUESS (low)
 }
 
@@ -105,7 +96,7 @@ long long PathingRequestHide::Read(PathingStreamLoadGame* target /* src: GUESS (
 }
 
 // sub_1404f7e10  name: PathingRequestHide::~PathingRequestHide  // src: GUESS (confidence: high) (tears down +0x100 subobject, calls base dtor, conditionally sized-frees 0x138 on flag bit0)
-// sub_1404f7e10: init-at-+0x100 + base init, optional sized release (0x138) when flag bit0 set; returns this
+// sub_1404f7e10: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestHide* PathingRequestHide::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f7e10);
     // embedded sub-object at +0x100 is initialised first

@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410552b0: pooled 0x20-byte slot alloc from block chain; assigns refcounted pair into new slot, returns index-1
 #include <intrin.h>
+#include "engine_views.h"
 #include <emmintrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_1410552b0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410552b0_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1410552b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -81,7 +74,7 @@ extern "C" unsigned int sub_1410552b0(Struct_1410552b0_a1* self /* src: GUESS (m
         long long newNode = object->node;
         if (unk20->node != newNode) {
             if (newNode)
-                _InterlockedIncrement((volatile long*)&((Struct_1410552b0_unk00*)newNode)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newNode)->refCount)[0]);
             unk20->node = newNode;
             if (unk00 && _InterlockedExchangeAdd((volatile long*)unk00 + 2, -1) == 1)
                 (*(void (**)(volatile long*))(*(char**)unk00 + 8))(unk00);

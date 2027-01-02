@@ -5,6 +5,7 @@
 // node from the pool at +0x25a8 (or allocates one), links it into the list at +0x2570/+0x2578 and tags it
 // with the entry of type 0 found in the 16-byte array at +0x40.
 #include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 #include <xmmintrin.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -27,15 +28,6 @@ struct Struct_140d53280_reloadedMovieLevels_el {
 }
 
 namespace {
-// Struct_140d53280_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d53280_a1 {
-    unsigned char _pad_0[0x25B4];
-    int freeEntryCount;  // 25B4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d53280_a1) == 0x25B8, "Struct_140d53280_a1 layout");
-}
-
-namespace {
 // Struct_140d53280_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d53280_a2 {
     unsigned char _pad_0[0x10];
@@ -44,15 +36,6 @@ struct Struct_140d53280_a2 {
     int viewportFlags;                          // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d53280_a2) == 0x34, "Struct_140d53280_a2 layout");
-}
-
-namespace {
-// Struct_140d53280_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d53280_v25 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d53280_v25) == 0xC, "Struct_140d53280_v25 layout");
 }
 
 namespace {
@@ -155,7 +138,7 @@ L17:
             if (unk25A8) {
                 *(long long*)&self->ActionQueue.pFreeEntry = unk25A8->nextEntry;
                 unk25A8->nextEntry = 0;
-                --((Struct_140d53280_a1*)self)->freeEntryCount;
+                --self->ActionQueue.FreeEntriesCount;
             } else {
                 void* heap = self->ActionQueue.pHeap;
                 Struct_140d53280_n* n = (Struct_140d53280_n*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
@@ -198,7 +181,7 @@ L17:
             unk25A8->sessionId = self->ActionQueue.CurrentSessionId;
             ++self->ActionQueue.ModId;
             unsigned long long levelCount = self->MovieLevels_Size;
-            Struct_140d53280_v25* rootSprite;
+            CountedObject* rootSprite;
             if (levelCount) {
                 char* reloadedMovieLevels = (char*)self->MovieLevels;
                 unsigned long long searchIndex = 0;
@@ -207,7 +190,7 @@ L17:
                     if (innerIndex >= levelCount)
                         goto L38;
                 }
-                rootSprite = (Struct_140d53280_v25*)((Struct_140d53280_reloadedMovieLevels_el*)reloadedMovieLevels)[searchIndex].sprite;
+                rootSprite = (CountedObject*)((Struct_140d53280_reloadedMovieLevels_el*)reloadedMovieLevels)[searchIndex].sprite;
             } else {
             L38:
                 rootSprite = 0;

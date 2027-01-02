@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141abc988[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-// EdgeFoundVisitor scalar deleting dtor: set vptr, optionally sized-free (0x20)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" _A0x6854232c__CheckSphereVisitor* sub_1411c5330(_A0x6854232c__CheckSphereVisitor* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = BSPathing_EdgeFoundVisitor_vftable;
     if ((flags & 1) != 0) {

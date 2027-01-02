@@ -2,6 +2,7 @@
 // Layout: types/ConeProjectile.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ConeProjectile.cpp.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpCollidable.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/bhkCollisionFilter.h"
@@ -14,25 +15,6 @@
 #include "types/Struct_1405cc430.h"
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_1407e2c80_shooterRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e2c80_shooterRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e2c80_shooterRef) == 0x2C, "Struct_1407e2c80_shooterRef layout");
-}
-
-namespace {
-// Struct_1407e2c80_hitObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e2c80_hitObj {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e2c80_hitObj) == 0x21, "Struct_1407e2c80_hitObj layout");
-}
 
 // Opaque_1403fd240_refNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403fd240_refNode;
@@ -208,7 +190,7 @@ bool ConeProjectile::DoPick(char* excludeNode /* src: GUESS (medium) */, char* c
     Struct_1407e2c80* outResult /* src: GUESS (medium) */ = outResult__p;
     Coll c;  // src: GUESS (medium)
     unsigned shooterHandle;  // src: GUESS (medium)
-    Struct_1407e2c80_shooterRef* shooterRef;  // src: GUESS (medium)
+    TESObjectREFR* shooterRef;  // src: GUESS (medium)
     unsigned long long handleBuf[2];  // src: GUESS (low)
     int hitCount;  // src: GUESS (medium)
     int index;  // src: GUESS (medium)
@@ -227,7 +209,7 @@ bool ConeProjectile::DoPick(char* excludeNode /* src: GUESS (medium) */, char* c
     if (c.size > 0) {
         offset = 0;
         do {
-            Struct_1407e2c80_hitObj* hitObj = (Struct_1407e2c80_hitObj*)*(char**)(c.data + offset + 0x50);  // src: GUESS (low)
+            hkpCollidable* hitObj = (hkpCollidable*)*(char**)(c.data + offset + 0x50);  // src: GUESS (low)
             Opaque_1407e2c80_hitBase* hitBase;  // src: GUESS (low)
             if (hitObj)
                 hitBase = (Opaque_1407e2c80_hitBase*)((char*)hitObj + hitObj->ownerOffset);
@@ -252,8 +234,8 @@ bool ConeProjectile::DoPick(char* excludeNode /* src: GUESS (medium) */, char* c
         } while (index < c.size);
     }
     if (shooterRef) {
-        char* shooterPtrHolder = (char*)&shooterRef->handleRefObject;  // src: GUESS (low)
-        if ((_InterlockedDecrement((volatile long*)&shooterRef->refCount) & 0x3FF) == 0)
+        char* shooterPtrHolder = (char*)&static_cast<BSHandleRefObject&>(*shooterRef);  // src: GUESS (low)
+        if ((_InterlockedDecrement((volatile long*)&shooterRef->_refCount) & 0x3FF) == 0)
             ((NiRefObject*)shooterPtrHolder)->DeleteThis();
     }
     c.vt = hkpAllRayHitTempCollector_vftable;

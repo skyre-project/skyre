@@ -29,16 +29,17 @@ struct Scaleform__Render__Text__DocView {
     void* unk00;                             // 00
     uint64_t unk08;                          // 08
     void* document;                          // 10  // src: FO4_PDB (confidence: medium) DocView::pDocument (same place in the run with document listener and highlighter)
-    unsigned char _pad_18[0x8];
+    void* unk18;                              // 18  src: SHAPE (as its methods read it)
     void* documentListener;                  // 20  // src: FO4_PDB (confidence: medium) DocView::pDocumentListener (same place in the run with document and highlighter)
     void* highlight;                         // 28  // src: FO4_PDB (confidence: high) DocView::pHighlight (passed to UpdateGlyphIndices with the editor's composition string)
     uint8_t unk30;                           // 30
     unsigned char _pad_31[0x7];
     unsigned char unk38[0x10];               // 38
     void* lineBuffer;                        // 48  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer (line buffer checked and filled by Format)
-    unsigned char _pad_50[0x20];
+    uint32_t unk50;                           // 50  src: SHAPE (as its methods read it)
+    unsigned char _pad_54[0x1C];
     uint32_t firstVisibleLine;               // 70  // src: GUESS (confidence: medium)
-    unsigned char textRect[0x10];            // 74  // where the text is drawn
+    float textRect[4];                        // 74  // where the text is drawn
     uint32_t lineBufferHScrollOffset;        // 84  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer.Geom.HScrollOffset (follows the visible rectangle and is tested for no clipping in Format)
     unsigned char _pad_88[0x48];
     uint8_t lineBufferFlags;                 // D0  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer.Geom.Flags (flag byte of the line buffer geometry set and cleared in Format)
@@ -48,7 +49,7 @@ struct Scaleform__Render__Text__DocView {
     uint16_t unk100;                         // 100
     unsigned char _pad_102[0x3E];
     unsigned char lineBufferLineAllocator[0x18]; // 140  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer.LineAllocator (allocator that frees the temporary line after Format)
-    unsigned char viewRect[0x10];            // 158  // src: FO4_PDB (confidence: high) DocView::ViewRect (rectangle compared with text width and height in Format)
+    float viewRect[4];                        // 158  // src: FO4_PDB (confidence: high) DocView::ViewRect (rectangle compared with text width and height in Format)
     uint32_t textWidth;                      // 168  // src: FO4_PDB (confidence: high) DocView::TextWidth (set from the formatted size, in a run that agrees)
     uint32_t textHeight;                     // 16C  // src: FO4_PDB (confidence: high) DocView::TextHeight (set from the formatted size, in a run that agrees)
     unsigned char _pad_170[0x4];

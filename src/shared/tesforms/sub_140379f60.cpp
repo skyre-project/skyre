@@ -17,8 +17,8 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void* DAT_1431dfb70;
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_140379f60(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* flags /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
     long long effectRef[2];  // src: GUESS (medium)
     unsigned char paramBuf[512];  // src: GUESS (medium)

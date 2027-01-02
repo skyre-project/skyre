@@ -19,18 +19,10 @@ static_assert(sizeof(Struct_141575ef0_list) == 0x18, "Struct_141575ef0_list layo
 }
 
 namespace {
-// Struct_141575ef0_entry_unk128: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141575ef0_entry::unk128; class not known)
-struct Struct_141575ef0_entry_unk128 {
-    unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141575ef0_entry_unk128) == 0x130, "Struct_141575ef0_entry_unk128 layout");
-}
-namespace {
 // Struct_141575ef0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141575ef0_entry {
     unsigned char _pad_0[0x128];
-    Struct_141575ef0_entry_unk128* room;  // 128  src: GUESS (medium)
+    BSMultiBoundRoom* room;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141575ef0_entry) == 0x130, "Struct_141575ef0_entry layout");
 }
@@ -77,9 +69,9 @@ void BSLight::AddLightToRoomAndPortals(BSPortalGraphEntry* registry /* src: GUES
         if (!entry) continue;
         NiNode* owner = (NiNode*)entry->room;  // src: GUESS (medium)
         if (registerNow && registry->GetVisibilityFromMap(owner)) {
-            registry->AddVisibilityToMap((BSMultiBoundRoom*)(entry->room), BSCompoundFrustum_Allocate());
+            registry->AddVisibilityToMap(entry->room, BSCompoundFrustum_Allocate());
         } else {
-            Struct_141575ef0_list* list = (Struct_141575ef0_list*)&entry->room->unk128;  // src: GUESS (medium)
+            Struct_141575ef0_list* list = (Struct_141575ef0_list*)&entry->room->multiBound;  // src: GUESS (medium)
             unsigned found = 0xffffffffu;  // src: GUESS (medium)
             unsigned cnt = list->count;  // src: GUESS (medium)
             unsigned i = 0;  // src: GUESS (medium)

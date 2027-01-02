@@ -34,7 +34,7 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
 extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" unsigned int GASValue_ToUInt32(Val* v, char* env);  // 140d0eff0
-extern "C" void sub_140e0a630(char* spans, unsigned long long begin, unsigned int end, bool a4);
+extern "C" void sub_140e0a630(char* spans, unsigned long long begin, unsigned long long end, bool a4);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dcf830(GASFnCall* fnCall /* src: GUESS (medium) */) {

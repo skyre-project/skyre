@@ -2,6 +2,8 @@
 // Layout: types/MagicUtilities.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with MagicUtilities.cpp.
 #include "types/MagicUtilities.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/MagicItem.h"
 #include "mem_tag_field_vcall.h"
 #include <stdint.h>
@@ -11,23 +13,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1405d5800_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405d5800_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405d5800_unk20) == 0x10, "Struct_1405d5800_unk20 layout");
-}
-namespace {
-// Struct_1405d5800_refHelper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d5800_refHelper {
-    unsigned char _pad_0[0x20];
-    Struct_1405d5800_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d5800_refHelper) == 0x30, "Struct_1405d5800_refHelper layout");
-}
 extern "C" unsigned int* ExtraDataList_GetAshPileRef(void* list, void* out);
 extern "C" bool ExtraDataList_GetExtraFlag(void* self, unsigned int mask);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);
@@ -151,17 +136,17 @@ float_check:
 bool MagicUtilities::CanBeReanimated(Actor* self /* src: GUESS (high) */) {
     SKD_FN(1405d5800);
     unsigned listCount;  // src: GUESS (low)
-    Struct_1405d5800_refHelper* refHelper = 0;  // src: GUESS (medium) out of sub_14017ed00
+    TESObjectREFR* refHelper = 0;  // src: GUESS (medium) out of sub_14017ed00
     unsigned* handle = ExtraDataList_GetAshPileRef(&self->extraList, &listCount);  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &refHelper);
     bool stateOk = self->IsDead(false);  // src: GUESS (medium)
-    Struct_1405d5800_refHelper* refHelperCopy = refHelper;  // src: GUESS (low)
+    TESObjectREFR* refHelperCopy = refHelper;  // src: GUESS (low)
     bool result = stateOk  // src: GUESS (medium)
                   && (*(unsigned*)&self->actorState1 & 0x1E00000) != 0xE00000 && !self->IsLimbGone(1) && !refHelperCopy && !ExtraDataList_GetExtraFlag(&self->extraList, (uintptr_t)refHelperCopy + 2);  // src: GUESS (low)
     if (refHelperCopy) {
         // Drop the helper's reference; the last release runs its destructor slot.
-        if (((_InterlockedExchangeAdd((volatile long*)&refHelperCopy->refCount, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&refHelperCopy->handleRefObject)->DeleteThis();
+        if (((_InterlockedExchangeAdd((volatile long*)&refHelperCopy->_refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refHelperCopy))->DeleteThis();
     }
     return result;
 }

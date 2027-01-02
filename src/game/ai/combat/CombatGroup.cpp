@@ -92,17 +92,10 @@ struct Struct_14081ce60_array_el {
 };
 }
 namespace {
-// Struct_14081ce60_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14081ce60_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-}
-namespace {
 // Struct_14081ce60_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081ce60_smartPtr {
     unsigned char _pad_0[0x20];
-    Struct_14081ce60_unk20* handleRefObject;      // 20  src: GUESS (low)
+    NiRefObject* handleRefObject;      // 20  src: GUESS (low)
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
@@ -600,19 +593,6 @@ static_assert(sizeof(Struct_14081f950_entry) == 0x10, "Struct_14081f950_entry la
 }
 // CombatState in sub_14081f950: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // CombatController in sub_14081f950: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_14081f950_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatGroup at the same offsets
-struct Struct_14081f950_self {
-    unsigned char _pad_0[0x20];
-    void* memberArray;  // 20
-    unsigned char _pad_28[0x8];
-    unsigned int entryCount;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x98];
-    float memberPlayerStrength;  // CC  src: GUESS (low) (field of CombatGroup)
-};
-static_assert(sizeof(Struct_14081f950_self) == 0xD0, "Struct_14081f950_self layout");
-}
 extern "C" unsigned int CombatController_IsFleeing(void* a);  // 140561300
 extern "C" void CombatGroup_UpdateCombatStrength(void* a);  // 14081f4d0
 // 14081f4d0
@@ -1372,16 +1352,15 @@ Struct_14081f450* CombatGroup::FailedToInvestigateSearchDoor(TESObjectREFR* ref 
 // sub_14081f950: average of per-entry float weights over an entry array; returns float in xmm0.
 float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */) {
     SKD_FN(14081f950);
-    Struct_14081f950_self* self /* src: GUESS (high) */ = (Struct_14081f950_self*)this;
-    CombatGroup_UpdateCombatStrength(self);  // refresh metrics before reading the cached default
+    CombatGroup_UpdateCombatStrength(this);  // refresh metrics before reading the cached default
     if (!target)
-        return self->memberPlayerStrength;
+        return this->memberPlayerStrength;
     float total = 0.0f;  // src: GUESS (medium)
     unsigned count = 0;  // src: GUESS (medium)
-    unsigned entryCount = self->entryCount;  // src: GUESS (medium)
+    unsigned entryCount = this->memberArray.size;  // src: GUESS (medium)
     if (!entryCount)
         return total;  // src: GUESS (low)
-    char* entries = (char*)self->memberArray;  // src: GUESS (medium)
+    char* entries = (char*)this->memberArray.data;  // src: GUESS (medium)
     u64 offset = 0;  // src: GUESS (medium)
     do {
         Struct_14081f950_entry* entry = (Struct_14081f950_entry*)(entries + offset);  // src: GUESS (medium)

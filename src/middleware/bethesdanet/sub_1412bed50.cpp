@@ -1,20 +1,10 @@
 // name: BSPlatform::BNet::UserContentManager::StartSearchAndWait  // src: GUESS (confidence: medium) (Clears a 0x2a8-stride callback holder, runs BNetContentSearch::Start with a lambda capturing it, drains the result and releases its control block)
 // Clears a 0x2a8-stride callback holder, runs sub_1412c0980 with a lambda capturing it, drains the result and releases its control block.
 #include "types/Struct_1412bdab0.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1412bed50_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412bed50_a3 {
-    char* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1412bed50_a3) == 0x18, "Struct_1412bed50_a3 layout");
-}
 
 extern "C" char DAT_141adeb70[];
 
@@ -23,10 +13,10 @@ extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  
 extern "C" void sub_1412c0980(void** a, void* out, void* b, void* fn);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_1412bed50(void** owner /* src: GUESS (medium) */, void* query /* src: GUESS (medium) */, Struct_1412bed50_a3* requests /* src: GUESS (medium) */) {
-    char* p = requests->entries;
+extern "C" unsigned sub_1412bed50(void** owner /* src: GUESS (medium) */, void* query /* src: GUESS (medium) */, clib::BSTArray<void>* requests /* src: GUESS (medium) */) {
+    char* p = (char *)requests->data;
     if (p) {
-        unsigned n = requests->entryCount;
+        unsigned n = requests->size;
         if (n) {
             do {
                 (*(void (**)(void*, unsigned))(*(char**)p))(p, 0);
@@ -34,7 +24,7 @@ extern "C" unsigned sub_1412bed50(void** owner /* src: GUESS (medium) */, void* 
             } while (--n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)requests);
-        requests->entryCount = 0;
+        requests->size = 0;
     }
     char* platform = (char*)*owner;
     if (!platform || !platform[0xa])

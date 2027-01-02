@@ -15,30 +15,8 @@ struct Struct_140237050_node {
 static_assert(sizeof(Struct_140237050_node) == 0x10, "Struct_140237050_node layout");
 }
 
-namespace {
-struct Struct_140237050_entryExtras;
-}
-
 // Opaque_140237050_form: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140237050_form;
-
-namespace {
-// Struct_140237050_entryExtras: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140237050_entryExtras {
-    void* extraList;                          // 00  src: GUESS (medium)
-    Struct_140237050_entryExtras* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140237050_entryExtras) == 0x10, "Struct_140237050_entryExtras layout");
-}
-
-namespace {
-// Struct_140237050_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140237050_cur {
-    void* extraList;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140237050_cur) == 0x10, "Struct_140237050_cur layout");
-}
 
 extern "C" bool ExtraDataList_IsWorn(void* self, char a, char b);  // 140164630
 extern "C" unsigned char ExtraDataList_HasLeveledItem(void* s);  // 140164840
@@ -55,11 +33,11 @@ extern "C" void sub_140237050(int*** entryLists /* src: GUESS (low) */, clib::BS
         InventoryEntryData* entry = (InventoryEntryData*)*(int**)node;  // src: GUESS (low) entry from node head
         if (!entry)
             break;
-        Struct_140237050_entryExtras* entryExtras = (Struct_140237050_entryExtras*)entry->extraLists;  // src: GUESS (low) extra-data list of entry
-        Struct_140237050_cur* cur = (Struct_140237050_cur*)entryExtras;  // src: GUESS (low) iterator over extras
-        while (cur && cur->extraList) {
-            unsigned char matched = ExtraDataList_HasLeveledItem(cur->extraList);  // src: GUESS (low) predicate result
-            cur = (Struct_140237050_cur*)cur->next;
+        clib::BSSimpleList<ExtraDataList *>* entryExtras = entry->extraLists;  // src: GUESS (low) extra-data list of entry
+        clib::BSSimpleList<ExtraDataList *>* cur = entryExtras;  // src: GUESS (low) iterator over extras
+        while (cur && cur->item) {
+            unsigned char matched = ExtraDataList_HasLeveledItem(cur->item);  // src: GUESS (low) predicate result
+            cur = cur->next;
             if (matched) {
                 if (entry->countDelta < 0)
                     ItemChange_SetWorn((InventoryEntryData*)entry, 0, 0, 1);
@@ -67,9 +45,9 @@ extern "C" void sub_140237050(int*** entryLists /* src: GUESS (low) */, clib::BS
             }
         }
         if (entryExtras) {
-            Struct_140237050_cur* extra = (Struct_140237050_cur*)entryExtras;  // src: GUESS (low) iterator for push pass
-            while (extra->extraList) {
-                if (ExtraDataList_IsWorn(extra->extraList, 1, 0)) {
+            clib::BSSimpleList<ExtraDataList *>* extra = entryExtras;  // src: GUESS (low) iterator for push pass
+            while (extra->item) {
+                if (ExtraDataList_IsWorn(extra->item, 1, 0)) {
                     Opaque_140237050_form* form = (Opaque_140237050_form*)*(char**)entry;  // src: GUESS (low) form stored in entry
                     void* allocFunctor[6];  // src: GUESS (low) allocator functor for ReserveSlot
                     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -80,7 +58,7 @@ extern "C" void sub_140237050(int*** entryLists /* src: GUESS (low) */, clib::BS
                     ((void**)outArray->data)[(size_t)slot] = form;
                     break;
                 }
-                extra = (Struct_140237050_cur*)extra->next;
+                extra = extra->next;
                 if (!extra)
                     break;
             }

@@ -1,8 +1,10 @@
 // NiPSysRotationModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysRotationModifier.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiParticlesData.h"
+#include "types/NiPoint3.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiParticleSystem.h"
 #include "ni_stream_binary.h"
@@ -34,15 +36,6 @@ struct Struct_NiPSysData_particleInfo_el {
 }
 
 namespace {
-// Struct_140fb8d60_dirBuf: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_140fb8d60_dirBuf {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140fb8d60_buffers: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fb8d60_buffers {
     unsigned char _pad_0[0x50];
@@ -52,15 +45,6 @@ struct Struct_140fb8d60_buffers {
     void* rotationSpeeds;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb8d60_buffers) == 0xA0, "Struct_140fb8d60_buffers layout");
-}
-
-namespace {
-// Struct_140fb8f20_targetData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fb8f20_targetData_2 {
-    unsigned char _pad_0[0x98];
-    void* rotationSpeeds;  // 98  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb8f20_targetData_2) == 0xA0, "Struct_140fb8f20_targetData_2 layout");
 }
 
 namespace {
@@ -239,17 +223,17 @@ void NiPSysRotationModifier::Initialize(void** buffers /* src: GUESS (low) */, u
             // random unit direction on a circle: cos from table, sin = sqrt(1 - cos^2)
             float cosVal = g_UpdateBranchAnimations_Impl_data[(int)((float)rand() * kFloat_0p007812738) & 0x1ff];  // src: GUESS (medium)
             float t = kFloat_1_copy10 - cosVal * cosVal;  // src: GUESS (medium)
-            float sinVal = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(t)));  // src: GUESS (medium)
+            float sinVal = sqrtf(t);  // src: GUESS (medium)
             int tableIdx = (int)((float)rand() * kFloat_0p01562548) & 0x1ff;  // src: GUESS (medium)
             float scaledCos = g_UpdateBranchAnimations_Impl_data[tableIdx] * sinVal;  // src: GUESS (medium)
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->x = sinVal * g_TESObjectLIGH_Update_data[tableIdx];
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->z = cosVal;
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->y = scaledCos;
+            *(float*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->x = sinVal * g_TESObjectLIGH_Update_data[tableIdx];
+            *(float*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->z = cosVal;
+            *(float*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->y = scaledCos;
         } else {
             // fixed direction: copy the three stored dwords
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->x = *(int*)&this->initialAxis.x;
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->y = *(int*)&this->initialAxis.y;
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->z = *(int*)&this->initialAxis.z;
+            *(int*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->x = *(int*)&this->initialAxis.x;
+            *(int*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->y = *(int*)&this->initialAxis.y;
+            *(int*)&((NiPoint3*)(&((unsigned int*)dirBuf)[elemOffset]))->z = *(int*)&this->initialAxis.z;
         }
     }
     if (((Struct_140fb8d60_buffers*)buffers)->rotationAngles) {
@@ -275,7 +259,7 @@ void NiPSysRotationModifier::ApplyLegacyRotationSpeedToTarget(NiStream* kStream 
     if (kStream->nifMaxVersion < 0x14000002u) {
         // target's data block is not in a shown header, so its fields stay as raw offsets
         NiParticlesData* targetData = this->target->particleData;  // src: GUESS (low)
-        uint32_t* list = (uint32_t*)(((Struct_140fb8f20_targetData_2*)targetData)->rotationSpeeds);  // src: GUESS (low) [retyped list -> uint32_t*: GUESS (confidence: low), read off the code]
+        uint32_t* list = (uint32_t*)(((NiPSysData*)targetData)->rotationSpeeds);  // src: GUESS (low) [retyped list -> uint32_t*: GUESS (confidence: low), read off the code]
         if (list) {
             uint16_t i = 0;  // src: GUESS (medium)
             if (i < targetData->active) {

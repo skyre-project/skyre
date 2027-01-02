@@ -13,7 +13,6 @@ extern "C" unsigned DAT_1431ee5b8;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1404e3260  name: PathingRequest::PathingRequest  // src: FO4_PDB (PathingRequest::PathingRequest, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// sub_1404e3260 -- PathingRequest ctor: base ctor, set vftable.
 PathingRequest* PathingRequest::Construct_1404e3260() {
     SKD_FN(1404e3260);
     this->Construct();
@@ -43,7 +42,7 @@ unsigned PathingRequest::DeleteThis() {
 }
 
 // sub_1404e35f0  name: PathingRequest::`scalar deleting destructor'  // src: LE_MAP (??_GPathingRequest@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingRequest; was: PathingRequest::~PathingRequest (src: FNV_XBOX_PDB))
-// sub_1404e35f0: PathingRequest scalar deleting destructor (vptr store, base dtor, optional free(this,0x100)).
+// sub_1404e35f0: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequest* PathingRequest::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404e35f0);
     // Store the PathingRequest vtable pointer before running the base destructor.

@@ -37,13 +37,6 @@ struct Struct_140f030a0_self {
 };
 static_assert(sizeof(Struct_140f030a0_self) == 0xA0, "Struct_140f030a0_self layout");
 }
-namespace {
-// Struct_140f030a0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f030a0_child {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140f030a0_child) == 0x8, "Struct_140f030a0_child layout");
-}
 extern "C" float NiTransform_MakeIdentity(char* a);
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);
 extern "C" char DAT_1420ced98[];
@@ -263,7 +256,7 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         float cx = (W0 * c0 + W3 * camAxisCy) + W6 * camAxisCz;
         float cy = (W1 * c0 + W4 * camAxisCy) + W7 * camAxisCz;
         float cz = (W2 * c0 + W5 * camAxisCy) + W8 * camAxisCz;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(cy * cy + by * by)));
+        float len = sqrtf(cy * cy + by * by);
         if (len > 1e-6f) {
             float inv = 1.0f / len;
             float p = by * inv;
@@ -294,7 +287,7 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         float is = 1.0f / this->world.scale;
         float sideProjA = ((dy * W[3] + dx * W[0]) + dz * W[6]) * is;
         float sideProjB = ((dy * W[5] + dx * W[2]) + dz * W[8]) * is;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sideProjB * sideProjB + sideProjA * sideProjA)));
+        float len = sqrtf(sideProjB * sideProjB + sideProjA * sideProjA);
         if (len < 1e-12f || len != len)
             goto done;
         float inv = 1.0f / len;
@@ -362,7 +355,7 @@ void NiBillboardNode::RotateToCamera(NiCamera* camera /* src: GUESS (medium) */)
         float is = 1.0f / this->world.scale;
         float sideProjA = ((dy * W[3] + dx * W[0]) + dz * W[6]) * is;
         float sideProjB = ((dy * W[4] + dx * W[1]) + dz * W[7]) * is;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sideProjB * sideProjB + sideProjA * sideProjA)));
+        float len = sqrtf(sideProjB * sideProjB + sideProjA * sideProjA);
         if (len < 1e-12f || len != len)
             goto done;
         float inv = 1.0f / len;
@@ -392,9 +385,9 @@ done: {
     if (n) {
         unsigned i = 0;
         do {
-            Struct_140f030a0_child* child = (Struct_140f030a0_child*)((char**)this->children.data)[(unsigned long long)i];
+            NiAVObject* child = (NiAVObject*)((char**)this->children.data)[(unsigned long long)i];
             if (child)
-                ((NiAVObject*)child)->UpdateDownwardPass((NiUpdateData*)&ud, 0);  // class: RECORDED (receiver seen in the original game)
+                child->UpdateDownwardPass((NiUpdateData*)&ud, 0);  // class: RECORDED (receiver seen in the original game)
             ++i;
         } while (i < this->children.freeIdx);
     }

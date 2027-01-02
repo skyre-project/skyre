@@ -16,15 +16,6 @@ struct BSShadowLight;
 struct BSTriShape;
 struct ShadowSceneNode;
 
-namespace {
-// Struct_14098a3c0_ctx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14098a3c0_ctx_2 {
-    unsigned char _pad_0[0x1D];
-    unsigned char extraParam[0x3];  // 1D  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSRenderPass)
-};
-static_assert(sizeof(Struct_14098a3c0_ctx_2) == 0x20, "Struct_14098a3c0_ctx_2 layout");
-}
-
 // BSRenderPass in sub_14098a3c0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 struct BSUtilityShader;
 
@@ -36,21 +27,6 @@ struct Struct_14098a3c0_subObj {
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_14098a3c0_subObj) == 0x60, "Struct_14098a3c0_subObj layout");
-}
-
-namespace {
-// Struct_14098a3c0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14098a3c0_item {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x138];
-    unsigned int shadowMapCount;  // 140  src: GUESS (low) (field of BSShadowLight)
-    unsigned char _pad_144[0x4];
-    void* shadowMapDataList;  // 148  src: GUESS (low) (field of BSShadowLight)
-    unsigned char _pad_150[0x3D0];
-    unsigned int index;  // 520  src: GUESS (low)
-    unsigned char _pad_524[0x4];
-};
-static_assert(sizeof(Struct_14098a3c0_item) == 0x528, "Struct_14098a3c0_item layout");
 }
 
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(void* a);  // 14100a460
@@ -128,20 +104,20 @@ extern "C" float sub_14098a3c0() {
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0x12, 0, 1);
 
     unsigned int offset = 0;  // src: GUESS (medium)  // running byte offset into the item list
-    Struct_14098a3c0_item* item = (Struct_14098a3c0_item*)ShadowSceneNode_GetShadowLight_0fee0((ShadowSceneNode*)g_pShadowSceneNode, 0);  // src: GUESS (medium)  // current list entry
+    BSShadowLight* item = ShadowSceneNode_GetShadowLight_0fee0((ShadowSceneNode*)g_pShadowSceneNode, 0);  // src: GUESS (medium)  // current list entry
 
     while (item) {
         int flag;  // src: GUESS (medium)  // state bits passed to the render-pass call
-        unsigned char (**vtable)(void*) = (unsigned char (**)(void*))item->unk00;  // src: GUESS (medium)  // item's vtable
-        if (((BSShadowLight*)item)->GetIsFrustumLight()) {
+        unsigned char (**vtable)(void*) = (unsigned char (**)(void*))(*(void **)item);  // src: GUESS (medium)  // item's vtable
+        if (item->GetIsFrustumLight()) {
             flag = 0x400000;
         } else {
             flag = 0x800000;
-            if (((BSShadowLight*)item)->GetIsOmniLight())
+            if (item->GetIsOmniLight())
                 flag = 0x1000000;
         }
 
-        Struct_14098a3c0_subObj* subObj = (Struct_14098a3c0_subObj*)item->shadowMapDataList;  // src: GUESS (medium)  // sub-object of item
+        Struct_14098a3c0_subObj* subObj = (Struct_14098a3c0_subObj*)item->shadowMapDataList.data;  // src: GUESS (medium)  // sub-object of item
         g_BSGraphics_RenderQueuedPasses_float = subObj->unk58;
 
         {
@@ -149,22 +125,22 @@ extern "C" float sub_14098a3c0() {
 
             BSTriShape* r8_val = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->screenTriShape);  // src: GUESS (low)  // value passed as third arg
             BSRenderPass* ctx = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, 0, r8_val, (flag | 0x2002) + 0x2B, 1, &item);  // src: GUESS (medium)  // render pass object
-            *(uint16_t*)((Struct_14098a3c0_ctx_2*)ctx)->extraParam = 0xFF;
+            *(uint16_t*)&ctx->extraParam = 0xFF;
 
-            uint32_t idx = item->index;  // src: GUESS (medium)  // index into table
+            uint32_t idx = item->maskIndex;  // src: GUESS (medium)  // index into table
             uint32_t val = Table_BSGraphics_RenderQueuedPasses[idx];  // src: GUESS (medium)  // looked-up state value
             if (g_BSGraphics_RenderLocalMap_int != val) {
                 g_BSGraphics_RenderLocalMap_int = val;
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
 
-            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)ctx, ctx->passEnum, 0, 0);
-            BSRenderPass_ClearRenderPass((BSRenderPass*)ctx);
+            BSBatchRenderer_RenderPassImmediately(ctx, ctx->passEnum, 0, 0);
+            BSRenderPass_ClearRenderPass(ctx);
             BSBatchRenderer_EndPass();
 
-            ((BSShadowLight*)item)->ReturnShadowmaps();
+            item->ReturnShadowmaps();
             offset += item->shadowMapCount;
-            item = (Struct_14098a3c0_item*)ShadowSceneNode_GetShadowLight_0fee0((ShadowSceneNode*)g_pShadowSceneNode, (char*)(uintptr_t)offset);
+            item = ShadowSceneNode_GetShadowLight_0fee0((ShadowSceneNode*)g_pShadowSceneNode, (char*)(uintptr_t)offset);
         }
     }
 

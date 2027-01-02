@@ -1,6 +1,7 @@
 // name: ScrollingList::RebindEntriesByName  // src: GUESS (confidence: low) (loops the entry array at +0xA0, matches each bound +0x58 owner by name from newOwner+0x80, then rebi)
 // Iterates the object array at a1+0xA0; for entries with a bound +0x58 owner, matches a2+0x80 (or Default) and rebinds it, calling vslot 0x70.
 #include "global_names.h"  // global names
+#include "types/UI_ScrollingList.h"
 
 namespace {
 // Struct_14161bb80_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -30,15 +31,6 @@ struct Struct_14161bb80_entry {
 static_assert(sizeof(Struct_14161bb80_entry) == 0x60, "Struct_14161bb80_entry layout");
 }
 
-namespace {
-// Struct_14161bb80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14161bb80_self {
-    unsigned char _pad_0[0xA0];
-    long long entries;                    // A0  src: GUESS (low)
-    long long entriesEnd;                    // A8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14161bb80_self) == 0xB0, "Struct_14161bb80_self layout");
-}
 extern "C" char DAT_141b58020[];
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, unsigned int reserve /* src: GUESS (low) */);  // 14010d710
@@ -51,10 +43,10 @@ struct TmpStr {
 };
 }
 
-extern "C" unsigned long long sub_14161bb80(Struct_14161bb80_self* self /* src: GUESS (high) */, Struct_14161bb80_newOwner* newOwner /* src: GUESS (medium) */) {
-    long long count = (self->entriesEnd - self->entries) >> 3;  // src: GUESS (medium)
-    long long entries = self->entries;  // src: GUESS (medium)
-    for (unsigned long long index = 0; index < (unsigned long long)count; count = (self->entriesEnd - entries) >> 3) {  // src: GUESS (medium)
+extern "C" unsigned long long sub_14161bb80(UI_ScrollingList* self /* src: GUESS (high) */, Struct_14161bb80_newOwner* newOwner /* src: GUESS (medium) */) {
+    long long count = ((long long)self->entriesEnd - (long long)self->entriesBegin) >> 3;  // src: GUESS (medium)
+    long long entries = (long long)self->entriesBegin;  // src: GUESS (medium)
+    for (unsigned long long index = 0; index < (unsigned long long)count; count = ((long long)self->entriesEnd - entries) >> 3) {  // src: GUESS (medium)
         Struct_14161bb80_entry* entry = (Struct_14161bb80_entry*)*(long long**)(entries + 8 * index);  // src: GUESS (medium)
         if (entry->marketplaceItem) {
             char* name = (char*)newOwner->name;  // src: GUESS (medium)
@@ -72,7 +64,7 @@ extern "C" unsigned long long sub_14161bb80(Struct_14161bb80_self* self /* src: 
                 (void)vtblPtr;
             }
         }
-        entries = self->entries;
+        entries = (long long)self->entriesBegin;
         ++index;  // src: GUESS (medium)
     }
     return count;

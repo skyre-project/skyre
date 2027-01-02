@@ -39,6 +39,7 @@
 #include "types/GMemoryHeap.h"
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TESModel.h"
 #include "types/TESModelTextureSwap.h"
@@ -140,15 +141,6 @@ struct Struct_1409644d0_defaultObjMgr {
 static_assert(sizeof(Struct_1409644d0_defaultObjMgr) == 0xCD0, "Struct_1409644d0_defaultObjMgr layout");
 }
 
-namespace {
-// Struct_140966320_bucketEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140966320_bucketEntry {
-    void* name;                          // 00  src: GUESS (medium)
-    Struct_140966320_newSequence* sequence;  // 08  src: GUESS (low)
-    Struct_140966320_bucketEntry* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140966320_bucketEntry) == 0x18, "Struct_140966320_bucketEntry layout");
-}
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder_ctor(char* self);  // 140556200
 extern "C" void MenuControls_RegisterHandler(char* self, char* entry);  // 14095f4b0
@@ -278,7 +270,6 @@ extern "C" unsigned char DAT_1420bb418;
 extern "C" float DAT_1420bb718;
 extern "C" i64 DAT_14332fe68;
 extern "C" char* DAT_1420bb730;
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" int BSModelDB_Demand_c92c0(void* a, char** out, void* params);  // 140fc92c0
@@ -640,9 +631,7 @@ void MistMenu::AdvanceMovie(float seconds /* src: GUESS (high) */, unsigned time
 }
 
 // sub_140965180  name: MistMenu::PostDisplay  // src: COMMONLIB (vtable slot 0x6: void PostDisplay() override)
-// sub_140965180: MistMenu draw (vfunc +0x30): unless the loading overlay is up (a1+0x137 and the global's +0x164),
-// save the current 0x48-byte render state into a local, apply the menu's state (a1+0x58), ask the sub-object at
-// a1+0x48 (vfunc +8) whether to draw, render through sub_1409899c0, then restore the saved state.
+// sub_140965180: Draws the mist with its own ambient colors; draws nothing when the effect is stopped and an item menu is open.
 long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
     SKD_FN(140965180);
     // loading overlay flag (the sub_ comment calls this a1+0x137)
@@ -667,7 +656,7 @@ long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
 }
 
 // sub_140965340  name: MistMenu::ProcessMouseMove  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of MenuEventHandler; CommonLib's name; its number is 0x4: this build has two more slots here, the order follows from the event types the functions read)
-// sub_140965340: gated float update of this+0xB8 with range check and callbacks
+// sub_140965340: Turns the loading screen model while the left button is held.
 char MistMenu::ProcessMouseMove(char* args /* src: GUESS (low) */) {
     SKD_FN(140965340);
     const WholeObject<MistMenu, 0x48> self(this);  // called through the MenuEventHandler part at 48
@@ -848,21 +837,10 @@ void MistMenu::InitCamera(char* pathName /* src: GUESS (medium) */) {
                 Struct_140966320_newSequence* newSequence = nullptr;  // src: GUESS (medium)
                 {
                     FixedStrGuard nameGuard(&szCameraPathName);  // src: GUESS (low)
-                    unsigned hashOut[4];  // src: GUESS (low)
-                    BSCRC32_CRC_8Bytes(hashOut, (unsigned long long)nameGuard.p);  // src: GUESS (low)
-                    char* bucketArr = (char*)pathController->stringMap.entries;  // src: GUESS (low)
-                    if (bucketArr) {
-                        Struct_140966320_bucketEntry* bucketEntry = &((Struct_140966320_bucketEntry*)bucketArr)[(hashOut[0] & (pathController->stringMap.capacity - 1))];  // src: GUESS (low)
-                        if (bucketEntry->next) {
-                            while (bucketEntry->name != nameGuard.p) {
-                                bucketEntry = bucketEntry->next;
-                                if ((void**)bucketEntry == (void**)pathController->stringMap.sentinel)
-                                    goto label_22;
-                            }
-                            newSequence = bucketEntry->sequence;
-                        }
+                    Struct_140966320_newSequence* value;
+                    if (hash_map::TableOf<hash_map::StringKey, Struct_140966320_newSequence*>(pathController->stringMap).GetAt(*(const hash_map::StringKey*)&nameGuard.p, value)) {
+                        newSequence = value;
                     }
-                label_22:;
                 }
 
                 NiControllerSequence* oldSequence = self_->cameraPathSequence;  // src: GUESS (medium)
@@ -943,7 +921,7 @@ MistMenu* MistMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
 }
 
 // sub_140965490  name: MistMenu::SetLogoNIF  // src: LE_MAP (?SetLogoNIF@MistMenu@@SAXPBVTESModel@@MVNiPoint3@@1PBDMM@Z, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 13.2)
-// sub_140965490: guarded state update of the global object at DAT_143258430 (handle relink, float commit).
+// sub_140965490: Sets the logo model of the loading screen.
 // static
 void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) */, float blend /* src: GUESS (low) */, float* fromPos /* src: GUESS (low) */, float* toPos /* src: GUESS (low) */, void* altTarget__p, float extraX /* src: GUESS (low) */, float extraY /* src: GUESS (low) */) {
     SKD_FN(140965490);
@@ -1064,7 +1042,7 @@ bool MistMenu::ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medium) */)
 }
 
 // sub_140965a30  name: MistMenu::Open  // src: GUESS (confidence: medium) (calls a UI-manager-style helper on a global, then sets two fields on the MistMenu global and returns)
-// sub_140965a30: calls sub_14116eb60 on qword_1421A05C8+0x178, then sets two dword fields of the global at 143258430 and returns it.
+// sub_140965a30: Asks to open the menu and resets its fade-out timer.
 // static
 MistMenu* MistMenu::Open() {
     SKD_FN(140965a30);
@@ -1080,7 +1058,7 @@ MistMenu* MistMenu::Open() {
 }
 
 // sub_140966c50  name: MistMenu::Create  // src: GUESS (confidence: medium) (allocates 0x140 bytes via memory manager, passes buffer to sub_1409644d0 likely placement constructo)
-// sub_140966c50: sets TLS tag 0x46, allocates 0x140 bytes via MM vtable+0x50, runs sub_1409644d0 on non-null, restores tag.
+// sub_140966c50: Creates the menu.
 // static
 MistMenu* MistMenu::Create() {
     SKD_FN(140966c50);

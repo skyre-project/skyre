@@ -1,6 +1,7 @@
 // name: Actor::UpdateAimPosition  // src: GUESS (confidence: medium) (updates tracker position with jitter timers, normalizes offset to target, returns tracked point)
 // sub_1406fe930: updates target tracking position and jitter timers
 #include "types/Actor.h"
+#include "types/TESObjectREFR.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -15,17 +16,6 @@ struct Struct_1406fe930_p {
     float holdTimer;                       // 174  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406fe930_p) == 0x178, "Struct_1406fe930_p layout");
-}
-
-namespace {
-// Struct_1406fe930_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406fe930_target {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-    float posZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406fe930_target) == 0x60, "Struct_1406fe930_target layout");
 }
 
 namespace {
@@ -82,7 +72,7 @@ extern "C" float DAT_14331c460;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (medium) */,
-                                Struct_1406fe930_target* target /* src: GUESS (medium) */,
+                                TESObjectREFR* target /* src: GUESS (medium) */,
                                 char* ref /* src: GUESS (medium) */,
                                 const float* newPos /* src: GUESS (medium) */,
                                 bool useAltTiming /* src: GUESS (medium) */) {
@@ -163,9 +153,9 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
     // Offset from the target's position to the tracked point, then normalise it
     Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->tracker;
     float diff[3];
-    float dz = p->targetZ - target->posZ;
-    float dy = p->targetY - target->posY;
-    float dx = p->targetX - target->posX;
+    float dz = p->targetZ - target->data.location.z;
+    float dy = p->targetY - target->data.location.y;
+    float dx = p->targetX - target->data.location.x;
     diff[2] = dz;
     diff[1] = dy;
     diff[0] = dx;

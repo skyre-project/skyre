@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "types/BSPathingRequest.h"
 #include "types/BGSAIWorldLocationRefRadius.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -12,15 +13,6 @@
 #include "global_names.h"  // global names
 struct BGSAIWorldLocationRefRadius;
 
-namespace {
-// Struct_140462f70_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140462f70_owner {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140462f70_owner) == 0x10, "Struct_140462f70_owner layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(void* a1, float a2);  // 140448940
 extern "C" float DAT_141820e34;
@@ -74,8 +66,8 @@ void** BGSProcedureDialogueActivateExecState::Destruct() {
     (*(void**)this) = BGSProcedureDialogueActivateExecState_vftable;
     this->RecycleChildren();
     BGSTopicSubtypeUnion_dtor(&this->topicSelection[0]);
-    Struct_140462f70_owner* owner = (Struct_140462f70_owner*)this->pathRequest;  // src: GUESS (low) refcounted object at +0x18
-    if (owner && _InterlockedExchangeAdd((volatile long*)&owner->refCount, -1) == 1) {
+    BSPathingRequest* owner = (BSPathingRequest*)this->pathRequest;  // src: GUESS (low) refcounted object at +0x18
+    if (owner && _InterlockedExchangeAdd((volatile long*)&owner->_refCount, -1) == 1) {
         ((PolymorphicObject*)owner)->DeletingDtor(1);
     }
     (*(void**)this) = IProcedureTreeExecState_vftable;

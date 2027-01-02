@@ -3,29 +3,20 @@
 // clamped to the grid; then for every grid entry inside the ranges with type byte 7 call sub_1402cb4f0(entry).
 // The range gate sub_14030db20(p1+0x148) must be non-null.
 #include "types/Struct_1401a82b0.h"
+#include "types/TES.h"
 #include "types/BGSTerrainManager.h"
 #include "global_names.h"  // global names
 struct BGSTerrainManager;
 struct TESWorldSpace;
 struct TESDataHandler;
 
-namespace {
-// Struct_1401a82b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a82b0_self {
-    unsigned char _pad_0[0x78];
-    void* gridCells;  // 78  src: GUESS (medium)
-    unsigned char _pad_80[0xC8];
-    void* worldSpace;  // 148  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a82b0_self) == 0x150, "Struct_1401a82b0_self layout");
-}
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" unsigned int DAT_142079eb0;
 extern "C" void** GridCellArray_Get(void* grid /* src: GUESS (medium) */, unsigned int x /* src: GUESS (medium) */, unsigned int y /* src: GUESS (medium) */);  // 140227120
 extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* gate /* src: GUESS (medium) */);  // 14030db20
 extern "C" void TESObjectCELL_ClearGrassFade(void* obj /* src: GUESS (medium) */);  // 1402cb4f0
 
-extern "C" void sub_1401a82b0(Struct_1401a82b0_self* self /* src: GUESS (medium) */, int centerX /* src: GUESS (medium) */, int centerY /* src: GUESS (medium) */) {
+extern "C" void sub_1401a82b0(TES* self /* src: GUESS (medium) */, int centerX /* src: GUESS (medium) */, int centerY /* src: GUESS (medium) */) {
     if (g_pTESDataHandler == nullptr) {
         return;
     }

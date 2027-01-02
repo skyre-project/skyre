@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 20: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/AIProcess.h"
+#include "types/BGSEquipSlot.h"
 #include "types/CombatController.h"
 #include "types/TESPackage.h"
 #include "types/Actor.h"
@@ -19,15 +20,6 @@ struct TESForm;
 extern "C" unsigned int CombatController_IsFleeing(void*);  // 140561300
 extern "C" unsigned char AIProcess_GetFleeing(void*);  // 140723600
 extern "C" char AIProcess_GetIgnoringCombat(void*);  // 1406e9330
-namespace {
-// Struct_1406d6d40_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d6d40_info {
-    unsigned char _pad_0[0x38];
-    unsigned char flags;  // 38  src: GUESS (medium)
-    unsigned char _pad_39[0x7];
-};
-static_assert(sizeof(Struct_1406d6d40_info) == 0x40, "Struct_1406d6d40_info layout");
-}
 extern "C" BGSEquipType* BGSEquipType_GetFormAsEquipType(TESForm*);  // 1401d7310
 extern "C" void Actor_DoSetSelectedSpell(Actor*, int, MagicItem*);  // 1406d9fa0
 
@@ -71,9 +63,9 @@ void Actor::SetSelectedSpell(int aeWhichHand /* name src: FO4_PDB */, SpellItem*
     TESBoundObject* target = apSelectedSpell ? apSelectedSpell : (TESBoundObject*)(F_(void*, this, 0x1c8 + slotIdx * 8));  // src: GUESS (medium)
     BGSEquipType* obj = BGSEquipType_GetFormAsEquipType(target);  // src: GUESS (low)
     if (obj != 0) {
-        Struct_1406d6d40_info* info = (Struct_1406d6d40_info*)(char*)obj->GetEquipSlot();  // src: GUESS (low)
+        BGSEquipSlot* info = obj->GetEquipSlot();  // src: GUESS (low)
         // flag bit 0x38 set: fall back to slot 0 before the tail call
-        if (info != 0 && (info->flags & 1) != 0) {
+        if (info != 0 && ((*(unsigned char*)&info->flags) & 1) != 0) {
             Actor_DoSetSelectedSpell(this, 0, apSelectedSpell);
             slotIdx = 1;
         }

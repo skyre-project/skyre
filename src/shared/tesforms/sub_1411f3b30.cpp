@@ -2,20 +2,13 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/PathManagerImpl.h"
+#include "types/_nested.h"
 #include "types/BSPathManager.h"
 #include "types/Struct_140ec3aa0.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1411f3b30_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f3b30_lock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f3b30_lock) == 0x8, "Struct_1411f3b30_lock layout");
-}
 // Opaque_140659a50_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140659a50_arg;
 
@@ -27,13 +20,13 @@ extern "C" bool sub_1411f3b30(BSPathManager* objHandle /* src: GUESS (medium) */
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium)
 
     PathManagerImpl* obj = objHandle->impl;  // src: GUESS (medium)
-    Struct_1411f3b30_lock* lock = (Struct_1411f3b30_lock*)&(*(uint32_t*)&obj->updateSpinLock);  // src: GUESS (medium)
+    clib::BSSpinLock* lock = (clib::BSSpinLock*)&(*(uint32_t*)&obj->updateSpinLock);  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
 
-    int refCount = (*(int32_t*)&obj->updateSpinLock[8]);  // src: GUESS (medium)
+    int refCount = *(int32_t*)&obj->requestPauseCount;  // src: GUESS (medium)
     bool wasLast = (refCount == 1);  // src: GUESS (medium)
     int newCount = refCount - 1;  // src: GUESS (medium)
-    (*(int32_t*)&obj->updateSpinLock[8]) = newCount;
+    *(int32_t*)&obj->requestPauseCount = newCount;
     if (!newCount) {
         // Last reference dropped: settle the state field at 0x28 before waiting on it.
         int state = obj->state;  // src: GUESS (low)
@@ -62,9 +55,9 @@ extern "C" bool sub_1411f3b30(BSPathManager* objHandle /* src: GUESS (medium) */
     // Release the lock; only the owning thread clears it.
     if (lock) {
         _mm_lfence();
-        if ((DWORD)lock->ownerThread == GetCurrentThreadId()) {
+        if ((DWORD)lock->owningThread == GetCurrentThreadId()) {
             if (lock->lockCount == 1) {
-                lock->ownerThread = 0;
+                lock->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {

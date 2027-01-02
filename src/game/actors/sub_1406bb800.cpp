@@ -1,6 +1,9 @@
 // name: `anonymous namespace'::ProcessDamageImpactsVisitor::operator()  // src: FO4_PDB (??RProcessDamageImpactsVisitor@?A0x91d23368@@QEAA?AW4ForEachResult@BSContainer@@PEAVbhkNPCollisionObject@@PEAUDamageImpactData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_1406bb800: processes a collision hit event on a target TESObjectREFR (actor hit or HitData damage).
+#include <math.h>
 #include "types/Projectile.h"
+#include "types/bhkNiCollisionObject.h"
+#include "types/Actor.h"
 #include "types/bhkCharacterController.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
@@ -28,24 +31,6 @@ struct Struct_1406bb800_unk00 {
     char* collidableObject;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bb800_unk00) == 0x18, "Struct_1406bb800_unk00 layout");
-}
-
-namespace {
-// Struct_1406bb800_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406bb800_unk00_2 {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1406bb800_unk00_2) == 0x100, "Struct_1406bb800_unk00_2 layout");
-}
-
-namespace {
-// Struct_1406bb800_hitRefHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406bb800_hitRefHandle {
-    unsigned char _pad_0[0x10];
-    char* sceneObject;  // 10  src: GUESS (low) (field of bhkNiCollisionObject)
-};
-static_assert(sizeof(Struct_1406bb800_hitRefHandle) == 0x18, "Struct_1406bb800_hitRefHandle layout");
 }
 
 namespace {
@@ -113,8 +98,8 @@ extern "C" int sub_1406bb800(Struct_1406bb800_hitData* sourceRef /* src: GUESS (
     (void)((void*)unusedArg);
     bhkCharacterController* hitShape = nullptr;  // src: GUESS (low)
     NiAVObject* hitRef;  // src: GUESS (low)
-    Struct_1406bb800_hitRefHandle* hitRefHandle;  // src: GUESS (low)
-    if (hitData->source && (hitRefHandle = (Struct_1406bb800_hitRefHandle*)bhkNiCollisionObject_Getbhk(((Struct_1406bb800_unk00*)hitData->source)->collidableObject)) != 0)
+    bhkNiCollisionObject* hitRefHandle;  // src: GUESS (low)
+    if (hitData->source && (hitRefHandle = (bhkNiCollisionObject*)bhkNiCollisionObject_Getbhk(((Struct_1406bb800_unk00*)hitData->source)->collidableObject)) != 0)
         hitRef = (NiAVObject*)hitRefHandle->sceneObject;
     else
         hitRef = nullptr;
@@ -141,7 +126,7 @@ extern "C" int sub_1406bb800(Struct_1406bb800_hitData* sourceRef /* src: GUESS (
                     hitDir[0] = hitFloats[2];
                     hitDir[1] = hitFloats[3];
                     hitDir[2] = hitFloats[4];
-                    AIProcess* sourceNode = (AIProcess*)((Struct_1406bb800_unk00_2*)sourceRef->source)->currentProcess;  // src: GUESS (low)
+                    AIProcess* sourceNode = (AIProcess*)((Actor*)sourceRef->source)->currentProcess;  // src: GUESS (low)
                     if (sourceNode)
                         hitShape = (bhkCharacterController*)AIProcess_GetCharController(sourceNode);
                     GrenadeProjectile_ReportCollision(targetActor, (char*)hitShape, hitDir, hitPos);
@@ -152,7 +137,7 @@ extern "C" int sub_1406bb800(Struct_1406bb800_hitData* sourceRef /* src: GUESS (
                 float y = hitFloats[9];  // src: GUESS (low)
                 float z = hitFloats[10];  // src: GUESS (low)
                 float lenSq = (x * x + y * y) + z * z;  // src: GUESS (low)
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (low)
+                float len = sqrtf(lenSq);  // src: GUESS (low)
                 Struct_1406bb800_hitActorBase* hitActorBase = (Struct_1406bb800_hitActorBase*)((Struct_1406bb800_unk00*)hitData->source)->collidableObject;  // src: GUESS (low)
                 float mass = hitActorBase ? bhkRigidBody_GetInverseMass((char*)&hitActorBase->motion) : 0.0f;  // src: GUESS (low)
                 float mag = TESHavokUtilities_GetDamageForImpact(mass, len);  // src: GUESS (medium)

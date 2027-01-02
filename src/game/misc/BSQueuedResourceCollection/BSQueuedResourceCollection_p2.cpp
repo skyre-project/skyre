@@ -2,6 +2,7 @@
 // Layout: types/BSQueuedResourceCollection.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSQueuedResourceCollection.cpp.
 #include "types/BSResource__IEntryDB.h"
+#include "types/BSResourceEntry.h"
 #include "types/BSQueuedResourceCollection.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -25,18 +26,9 @@ static_assert(sizeof(Struct_14019e7f0_resourceCtx) == 0xD8, "Struct_14019e7f0_re
 }
 
 namespace {
-// Struct_14019e7f0_entrySlot_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14019e7f0_entrySlot::unk00; class not known)
-struct Struct_14019e7f0_entrySlot_unk00 {
-    unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
-};
-static_assert(sizeof(Struct_14019e7f0_entrySlot_unk00) == 0x10, "Struct_14019e7f0_entrySlot_unk00 layout");
-}
-
-namespace {
 // Struct_14019e7f0_entrySlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e7f0_entrySlot {
-    Struct_14019e7f0_entrySlot_unk00* handle;  // 00  src: GUESS (medium)
+    BSResourceEntry* handle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e7f0_entrySlot) == 0x8, "Struct_14019e7f0_entrySlot layout");
 }
@@ -61,7 +53,7 @@ void BSQueuedResourceCollection::Run_14019e7f0() {
             Struct_14019e7f0_entrySlot* entrySlot = (Struct_14019e7f0_entrySlot*)(entryArray + byteOffset);  // src: GUESS (medium)
             if (entrySlot->handle != nullptr) {
                 int spinRetries = 8;  // src: GUESS (medium)
-                unsigned int flagBits = entrySlot->handle->unk0C & 0x70000000u;  // src: GUESS (medium)
+                unsigned int flagBits = entrySlot->handle->refCount & 0x70000000u;  // src: GUESS (medium)
                 while (flagBits != 0 && flagBits != 0x30000000u && flagBits != 0x40000000u && flagBits != 0x50000000u) {
                     if (spinRetries == 0) {
                         BSQueuedResourceCollection_ProcessRequest(((Struct_14019e7f0_resourceCtx*)resourceCtx)->loadQueue, entrySlot->handle);
@@ -69,7 +61,7 @@ void BSQueuedResourceCollection::Run_14019e7f0() {
                         BSQueuedResourceCollection_ProcessDeferredJobs(resourceCtx, 0);
                         --spinRetries;
                     }
-                    flagBits = entrySlot->handle->unk0C & 0x70000000u;
+                    flagBits = entrySlot->handle->refCount & 0x70000000u;
                 }
             }
             byteOffset += 0x10;

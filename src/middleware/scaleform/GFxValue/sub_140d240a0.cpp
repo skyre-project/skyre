@@ -5,6 +5,9 @@
 // them to objects, and when the first one's "prototype"-style member holds a function creates a 0xA8-byte
 // function object wrapping it and stores it as the second object's member; then pops both stack entries.
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GASObject.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASEnvironment.h"
 #include "types/GASExecutionContext.h"
 
 namespace {
@@ -13,36 +16,6 @@ struct Struct_140d240a0_unk00_b {
     unsigned char _pad_0[0xF0];
     long long globalContext;  // F0  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d240a0_unk00: the fields this code uses; src: SHAPE (7 accesses, class not known)
-struct Struct_140d240a0_unk00 {
-    unsigned char _pad_0[0x10];
-    long long stackTop;                    // 10  src: GUESS (medium)
-    unsigned long long pageStart;           // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    long long previousPageTop;  // 28  src: GUESS (low)
-    unsigned char _pad_30[0xC0];
-    long long unkF0;  // F0
-};
-}
-
-namespace {
-// Struct_140d240a0_xF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d240a0_xF0 {
-    unsigned char _pad_0[0x520];
-    long long heap;  // 520  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d240a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d240a0_p {
-    unsigned char _pad_0[0x20];
-    long long objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d240a0_p) == 0x28, "Struct_140d240a0_p layout");
 }
 
 namespace {
@@ -72,17 +45,6 @@ struct Struct_140d240a0_v9 {
 static_assert(sizeof(Struct_140d240a0_v9) == 0x28, "Struct_140d240a0_v9 layout");
 }
 
-namespace {
-// Struct_140d240a0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d240a0_v13 {
-    unsigned char _pad_0[0x10];
-    void* stackTop;                        // 10  src: GUESS (medium)
-    unsigned long long pageStart;           // 18  src: GUESS (medium)
-    unsigned char _pad_20[0xD0];
-    long long globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d240a0_v13) == 0xF8, "Struct_140d240a0_v13 layout");
-}
 extern "C" {
 void* GASValue_ctor_0b700(void* dst, long long src);
 long long GASValue_ToFunction(void* val, void* ref, long long ctx);
@@ -126,23 +88,23 @@ extern "C" long long sub_140d240a0(GASExecutionContext* self) {
     Val protoVal;
     Ref r27;
     Ref r30;
-    GASValue_ctor_0b700(&topVal, ((Struct_140d240a0_unk00*)self->environment)->stackTop);
-    unsigned long long stackTopAddress = *(unsigned long long*)&((Struct_140d240a0_unk00*)self->environment)->stackTop;
+    GASValue_ctor_0b700(&topVal, (long long)((GASEnvironment*)self->environment)->Stack);
+    unsigned long long stackTopAddress = *(unsigned long long*)&((GASEnvironment*)self->environment)->Stack;
     long long belowSlot = stackTopAddress - 0x20;
-    if (stackTopAddress <= ((Struct_140d240a0_unk00*)self->environment)->pageStart)
-        belowSlot = ((Struct_140d240a0_unk00*)self->environment)->previousPageTop;
+    if (stackTopAddress <= ((unsigned long long)((GASEnvironment*)self->environment)->Stack_pPageStart))
+        belowSlot = (long long)((GASEnvironment*)self->environment)->Stack_pPrevPageTop;
     GASValue_ctor_0b700(&belowVal, belowSlot);
     GASValue_ToFunction(&topVal, &r30, (long long)self->environment);
     GASValue_ToFunction(&belowVal, &r27, (long long)self->environment);
     if (r30.p && r27.p) {
-        Struct_140d240a0_v13* unk00 = (Struct_140d240a0_v13*)self->environment;
+        GASEnvironment* unk00 = (GASEnvironment*)self->environment;
         nameVal.b[0] = 0;
-        if ((*(VGet*)(((Struct_140d240a0_p*)r30.p)->objectInterface + 0x58))(r30.p + 0x20, (long long)&unk00->globalContext, unk00->globalContext + 0x278, &nameVal) &&
+        if ((*(VGet*)((long long)((GASObject*)r30.p)->objectInterfaceVtable + 0x58))(r30.p + 0x20, (long long)&unk00->StringContext_pContext, (long long)unk00->StringContext_pContext + 0x278, &nameVal) &&
             nameVal.b[0] == 6) {
             Struct_140d240a0_v6* object = (Struct_140d240a0_v6*)GASValue_ToObject(&nameVal, (long long)self->environment);
             if (object)
                 object->refCount = (object->refCount + 1) & 0x8FFFFFFF;
-            long long contextHeap = ((Struct_140d240a0_xF0*)(((Struct_140d240a0_unk00_b*)self->environment)->globalContext))->heap;
+            long long contextHeap = (long long)((GASGlobalContext*)(((Struct_140d240a0_unk00_b*)self->environment)->globalContext))->pHeap;
             long long protoMem = (*(AllocFn*)(*(long long*)contextHeap + 0x50))(contextHeap, 0xA8, 0);
             Struct_140d240a0_v9* objectProto;
             if (protoMem)
@@ -150,10 +112,10 @@ extern "C" long long sub_140d240a0(GASExecutionContext* self) {
             else
                 objectProto = 0;
             GASFunctionObject_SetPrototype(r27.p, (long long)self->environment + 0xF0, (long long)objectProto);
-            Struct_140d240a0_v13* environment = (Struct_140d240a0_v13*)self->environment;
+            GASEnvironment* environment = (GASEnvironment*)self->environment;
             char propertyFlags = 3;
             GASValue_ctor_0baa0(&protoVal, &r30);
-            (*(VSet*)(objectProto->objectInterface)->unk50)((long long)&objectProto->objectInterface, (long long)&environment->globalContext, environment->globalContext + 0x290, &protoVal, &propertyFlags);
+            (*(VSet*)(objectProto->objectInterface)->unk50)((long long)&objectProto->objectInterface, (long long)&environment->StringContext_pContext, (long long)environment->StringContext_pContext + 0x290, &protoVal, &propertyFlags);
             GASValue_dtor(&protoVal);
             if (objectProto)
                 Rel((long long)objectProto);
@@ -162,20 +124,20 @@ extern "C" long long sub_140d240a0(GASExecutionContext* self) {
         }
         GASValue_dtor(&nameVal);
     }
-    Struct_140d240a0_v13* currentEnvironment = (Struct_140d240a0_v13*)self->environment;
-    char* stackTop = *(char**)&((Struct_140d240a0_unk00*)self->environment)->stackTop;
-    if ((unsigned long long)(stackTop - 0x40) >= ((Struct_140d240a0_unk00*)self->environment)->pageStart) {
+    GASEnvironment* currentEnvironment = (GASEnvironment*)self->environment;
+    char* stackTop = *(char**)&((GASEnvironment*)self->environment)->Stack;
+    if ((unsigned long long)(stackTop - 0x40) >= ((unsigned long long)((GASEnvironment*)self->environment)->Stack_pPageStart)) {
         GASValue_dtor(stackTop);
-        *(long long*)&currentEnvironment->stackTop -= 0x20;
-        GASValue_dtor(currentEnvironment->stackTop);
-        *(long long*)&currentEnvironment->stackTop -= 0x20;
+        *(long long*)&currentEnvironment->Stack -= 0x20;
+        GASValue_dtor(currentEnvironment->Stack);
+        *(long long*)&currentEnvironment->Stack -= 0x20;
     } else {
         int remaining = 2;
         do {
-            GASValue_dtor(currentEnvironment->stackTop);
-            *(long long*)&currentEnvironment->stackTop -= 0x20;
-            if ((unsigned long long)currentEnvironment->stackTop < currentEnvironment->pageStart)
-                GASPagedStack_GASValue_32_PopPage(&currentEnvironment->stackTop);
+            GASValue_dtor(currentEnvironment->Stack);
+            *(long long*)&currentEnvironment->Stack -= 0x20;
+            if ((unsigned long long)currentEnvironment->Stack < ((unsigned long long)currentEnvironment->Stack_pPageStart))
+                GASPagedStack_GASValue_32_PopPage(&currentEnvironment->Stack);
             --remaining;
         } while (remaining);
     }

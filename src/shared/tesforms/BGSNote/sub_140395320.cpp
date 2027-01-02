@@ -14,37 +14,30 @@ struct Struct_140395320_child {
 static_assert(sizeof(Struct_140395320_child) == 0x10, "Struct_140395320_child layout");
 }
 
-namespace {
-// Struct_140395320_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140395320_list {
-    void* unk00;                        // 00
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140395320_list) == 0x10, "Struct_140395320_list layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 #include "call_noexcept.h"
+#include "types/_nested.h"
 
-extern "C" void sub_140395320(Struct_140395320_list* list /* src: GUESS (medium) */) throw(...);
+extern "C" void sub_140395320(clib::BSSimpleList<void *>* list /* src: GUESS (medium) */) throw(...);
 
-extern "C" void sub_140395320(Struct_140395320_list* list /* src: GUESS (low) */) throw(...) {
-    Struct_140395320_list* node = (Struct_140395320_list*)list->next;  // src: GUESS (medium)
+extern "C" void sub_140395320(clib::BSSimpleList<void *>* list /* src: GUESS (low) */) throw(...) {
+    clib::BSSimpleList<void *>* node = list->next;  // src: GUESS (medium)
     void** returnSlot = 0;  // src: GUESS (low)
     if (node) {
         do {
-            returnSlot = &node->next;
-            node = (Struct_140395320_list*)node->next;
+            returnSlot = (void **)&node->next;
+            node = node->next;
             *returnSlot = 0;
             Struct_140395320_child* child = (Struct_140395320_child*)list->next;  // src: GUESS (medium)
             if (child) {
-                CallNoexcept(sub_140395320, (Struct_140395320_list*)child);
+                CallNoexcept(sub_140395320, (clib::BSSimpleList<void *>*)child);
                 // the freed block is the 0x10-byte child node
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
             list->next = node;
         } while (node);
-        list->unk00 = 0;
+        list->item = 0;
     } else {
-        list->unk00 = 0;
+        list->item = 0;
     }
 }

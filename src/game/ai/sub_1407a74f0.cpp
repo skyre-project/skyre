@@ -4,6 +4,7 @@
 namespace {
 // Struct_1407a74f0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 #include "skd_ints.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_1407a74f0_dstWord: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -12,15 +13,6 @@ struct Struct_1407a74f0_dstWord {
     unsigned int unk04;  // 04
 };
 }
-struct Struct_1407a74f0_dst {
-    unsigned char _pad_0[0xC];
-    unsigned unk0C;  // 0C
-    unsigned char _pad_10[0x20];
-    unsigned int unk30;                 // 30
-    unsigned char unk34[0x8];           // 34
-    unsigned int unk3C;                 // 3C
-};
-static_assert(sizeof(Struct_1407a74f0_dst) == 0x40, "Struct_1407a74f0_dst layout");
 }
 
 namespace {
@@ -66,7 +58,7 @@ struct Part_7a74f0 {
 }
 
 // body: MUDCRAB (unmapped/support/Part71cc20.cpp)
-extern "C" void* sub_1407a74f0(Struct_1407a74f0_dst* dst /* src: GUESS (medium) */, Struct_1407a74f0_src* src /* src: GUESS (medium) */) {
+extern "C" void* sub_1407a74f0(clib::BSFixedString* dst /* src: GUESS (medium) */, Struct_1407a74f0_src* src /* src: GUESS (medium) */) {
     new (dst) Part_7a74f0(*(Part_7a74f0*)src);
     return dst;
 }

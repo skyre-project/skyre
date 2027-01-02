@@ -3,14 +3,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "types/hkpSphereShape.h"
-
-namespace {
-// Struct_140c8f0b0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c8f0b0_a2 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
+#include "types/hkpShape.h"
+#include "types/hkpCdBody.h"
 
 namespace {
 // Struct_140c8f0b0_disp: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -28,16 +22,6 @@ struct Struct_140c8f0b0_shapeList {
     unsigned char spheres[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8f0b0_shapeList) == 0x38, "Struct_140c8f0b0_shapeList layout");
-}
-
-namespace {
-// Struct_140c8f0b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c8f0b0_a1 {
-    void* shapeList;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    void* motion;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8f0b0_a1) == 0x18, "Struct_140c8f0b0_a1 layout");
 }
 
 extern "C" hkpSphereShape* hkpSphereShape_ctor(char* self, float radius);  // 140b3a8f0
@@ -80,9 +64,9 @@ struct TempCdBody {
 };
 }  // namespace
 
-extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* owner /* src: GUESS (medium) */, void** pairIn /* src: GUESS (medium) */, char** dispRef /* src: GUESS (medium) */, void* collectorOut /* src: GUESS (medium) */) {
+extern "C" void sub_140c8f0b0(hkpCdBody* owner /* src: GUESS (medium) */, void** pairIn /* src: GUESS (medium) */, char** dispRef /* src: GUESS (medium) */, void* collectorOut /* src: GUESS (medium) */) {
     const MotionBlock* srcMotion = static_cast<const MotionBlock*>(owner->motion);
-    Struct_140c8f0b0_shapeList* shapeList = (Struct_140c8f0b0_shapeList*)owner->shapeList;
+    Struct_140c8f0b0_shapeList* shapeList = (Struct_140c8f0b0_shapeList*)owner->shape;
 
     MotionBlock localMotion;
     __m128 c0 = srcMotion->col0;
@@ -117,7 +101,7 @@ extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* owner /* src: GUESS (medium) 
     int32_t i = 0;
     if (*(int32_t*)&shapeList->sphereCount > 0) {
         const __m128* sphPtr = reinterpret_cast<const __m128*>((char*)&shapeList->spheres);
-        intptr_t otherType = *(int32_t*)&((Struct_140c8f0b0_a2*)pairIn[0])->shapeType;
+        intptr_t otherType = *(int32_t*)&((hkpShape*)pairIn[0])->type;
         do {
             char* disp = *dispRef;
             __m128 sph = *sphPtr;

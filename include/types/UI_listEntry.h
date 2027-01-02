@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/UI_element.h"
 
+struct UI_listEntry__OnSale;
 struct Struct_141623c40;
 struct Struct_141624510;
 struct Struct_141626380;
@@ -76,7 +77,7 @@ struct UI_listEntry : public UI_element {
     UI_Text* bundleLabel;                     // A8  (retail code: UI_Text)  // src: GUESS (confidence: medium) (text next to the bundle icon, shown for bundles)
     UI_image* textPanel;                      // B0  (retail code: UI_image)  // src: GUESS (confidence: medium) (panel image under the title, below the picture)
     UI_image* shadowImage;                    // B8  (retail code: UI_image)  // src: GUESS (confidence: medium) (shadow picture placed around the tile)
-    void* saleBadge;                          // C0  // src: GUESS (confidence: medium) (on sale element placed over the old price)
+    UI_listEntry__OnSale* saleBadge;          // C0  // src: GUESS (confidence: medium) (on sale element placed over the old price)  // type src: EXE (the code stores or reads this class here)
     UI_image* pictureImage;                   // C8  (retail code: UI_image)  // src: GUESS (confidence: medium) (image that shows the downloaded picture or a loading background)
     UI_image* loadingImage;                   // D0  (retail code: UI_image)  // src: GUESS (confidence: medium) (centred stand-in, hidden once the picture has arrived)
     UI_image* ownedFrame;                     // D8  (retail code: UI_image)  // src: GUESS (confidence: medium) (frame picture for owned creations, replaces the text panel)

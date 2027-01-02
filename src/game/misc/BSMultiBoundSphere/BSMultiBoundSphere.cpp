@@ -1,6 +1,7 @@
 // BSMultiBoundSphere: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSMultiBoundSphere.h
 #include "types/BSMultiBound.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BSMultiBoundOBB.h"
 #include <windows.h>
@@ -17,15 +18,6 @@
 #include "global_names.h"  // global names
 #include <math.h>
 
-namespace {
-// Struct_140fe5770_aPlanes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe5770_aPlanes {
-    unsigned char _pad_0[0x8];
-    unsigned char planes[0x58];  // +08  src: GUESS (medium)
-    int activePlanes;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fe5770_aPlanes) == 0x64, "Struct_140fe5770_aPlanes layout");
-}
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -47,7 +39,7 @@ struct BSMultiBoundShape;
 struct NiCloningProcess;
 
 // sub_140213b30  name: BSMultiBoundSphere::`scalar deleting destructor'  // src: LE_MAP (??_GBSMultiBoundSphere@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: BSMultiBoundSphere::~BSMultiBoundSphere (src: FNV_XBOX_PDB))
-// sub_140213b30: NiRefObject scalar deleting dtor (vptr store, global refcount dec, conditional free of 0x28 bytes)
+// sub_140213b30: Destroys the object; the caller's flag says whether its memory is freed too.
 BSMultiBoundSphere* BSMultiBoundSphere::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(140213b30);
     // reset vptr to the base vtable before releasing the shared refcount
@@ -122,7 +114,6 @@ bool BSMultiBoundSphere::IsEqual(NiObject* apObject /* name src: FO4_PDB */) {
 }
 
 // sub_140fe5490  name: BSMultiBoundSphere::BSMultiBoundSphere  // src: FO4_PDB (BSMultiBoundSphere::BSMultiBoundSphere, Diaphora partial match (Same low complexity and names, ratio 0.873), agrees with candidate rank 1)
-// BSMultiBoundSphere ctor: base ctor call, vtable store, zero +0x18/+0x20, return this.
 BSMultiBoundSphere* BSMultiBoundSphere::Construct() {
     SKD_FN(140fe5490);
     BSMultiBoundShape_ctor(reinterpret_cast<char*>(this));
@@ -166,7 +157,7 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
             float dy = this->center.y - shape[7];  // src: GUESS (medium)
             float dz = this->center.z - shape[8];  // src: GUESS (medium)
             float distSq = dy * dy + dx * dx + dz * dz;  // src: GUESS (medium)
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+            float dist = sqrtf(distSq);  // src: GUESS (medium)
             if ((dist + shape[9]) - this->radius <= 0.0f)
                 return 2;
         }
@@ -200,8 +191,8 @@ unsigned int BSMultiBoundSphere::WithinFrustum(char* aPlanes /* name src: FO4_PD
     float centerY = this->center.y;  // src: GUESS (medium) (sphere center y)
     float centerZ = this->center.z;  // src: GUESS (medium) (sphere center z)
     float radius = this->radius;  // src: GUESS (medium) (threshold is -radius)
-    long enabledMask = ((Struct_140fe5770_aPlanes*)aPlanes)->activePlanes;  // src: GUESS (medium) (per-plane enable bits)
-    float* plane = (float*)&((Struct_140fe5770_aPlanes*)aPlanes)->planes[0];  // src: GUESS (medium) (6 planes, 4 floats each)
+    long enabledMask = ((clib::NiFrustumPlanes*)aPlanes)->activePlanes;  // src: GUESS (medium) (per-plane enable bits)
+    float* plane = (float*)&((unsigned char*)&((clib::NiFrustumPlanes*)aPlanes)->cullingPlanes[0].normal.z)[0];  // src: GUESS (medium) (6 planes, 4 floats each)
     for (; !_bittest(&enabledMask, planeIndex) || (float)((float)((float)((float)(centerY * plane[-1]) + (float)(centerX * plane[-2])) + (float)(centerZ * plane[0])) - plane[1]) > (float)-radius; plane += 4) {
         if (++planeIndex >= 6)
             return 1;
@@ -217,8 +208,8 @@ unsigned int BSMultiBoundSphere::CompletelyWithinFrustum(char* aPlanes /* name s
     float normalY = this->center.y;  // src: GUESS (low)
     float radius = this->radius;  // src: GUESS (low)
     float normalZ = this->center.z;  // src: GUESS (low)
-    int enabledMask = ((Struct_140fe5770_aPlanes*)aPlanes)->activePlanes;  // src: GUESS (medium)  // bit i enables plane record i
-    float* planeRecord = (float*)&((Struct_140fe5770_aPlanes*)aPlanes)->planes[0];  // src: GUESS (medium)  // 4 floats per plane: nx, ny, nz, d
+    int enabledMask = ((clib::NiFrustumPlanes*)aPlanes)->activePlanes;  // src: GUESS (medium)  // bit i enables plane record i
+    float* planeRecord = (float*)&((unsigned char*)&((clib::NiFrustumPlanes*)aPlanes)->cullingPlanes[0].normal.z)[0];  // src: GUESS (medium)  // 4 floats per plane: nx, ny, nz, d
     for (;; planeRecord += 4) {
         if (_bittest((const long*)&enabledMask, planeIndex)) {
             float dist = (float)((float)((float)(normalY * planeRecord[-1]) + (float)(normalX * planeRecord[-2])) + (float)(normalZ * *planeRecord)) - planeRecord[1];  // src: GUESS (low)
@@ -262,7 +253,7 @@ unsigned int BSMultiBoundSphere::CheckBound_140fe54f0(const float* otherBound /*
     float otherRadius = otherBound[3];
 
     float distSq = dy * dy + dx * dx + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    float dist = sqrtf(distSq);
 
     if (dist - (ownRadius - otherRadius) <= 0.0f)
         return 2;

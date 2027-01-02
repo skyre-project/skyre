@@ -48,16 +48,6 @@ static_assert(sizeof(Struct_140511960_material) == 0xB8, "Struct_140511960_mater
 // Opaque_140510d90_ownerPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140510d90_ownerPtr;
 
-namespace {
-// Struct_140510d90_chunkBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140510d90_chunkBase {
-    unsigned char _pad_0[0x6C];
-    float worldX;                        // 6C  src: GUESS (medium)
-    float worldY;                        // 70  src: GUESS (medium)
-    unsigned int worldZ;                 // 74  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140510d90_chunkBase) == 0x78, "Struct_140510d90_chunkBase layout");
-}
 extern "C" unsigned int DAT_1431fd090;
 extern "C" void* DAT_14331d7c0;
 namespace {
@@ -195,10 +185,10 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
         ((void (*)(void*, RefObj*, uint64_t))(*(BSShaderResourceManager_vtbl**)(chunkMgr))->ApplyMaterials)(chunkMgr, (RefObj*)self->chunk, 0);  // class: RECORDED (receiver seen in the original game)
 
         // Position is stored as cell coordinates shifted into fixed-point units.
-        Struct_140510d90_chunkBase* chunkBase = (Struct_140510d90_chunkBase*)self->chunk;  // src: GUESS (medium)
-        chunkBase->worldX = cellX << 12;
-        chunkBase->worldY = cellY << 12;
-        chunkBase->worldZ = 0;
+        BSMultiBoundNode* chunkBase = self->chunk;  // src: GUESS (medium)
+        chunkBase->local.translate.x = cellX << 12;
+        chunkBase->local.translate.y = cellY << 12;
+        chunkBase->local.translate.z = 0.0f;
 
         self->chunk->cullingMode = 1;
 

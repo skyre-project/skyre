@@ -2,39 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db29b0: builds a name from a1's children into a local array, resolves a node, updates tag/refcount at a1+8.
 #include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/GASValue.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140db29b0_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140db29b0_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    long long stringManager;  // 4F8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140db29b0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140db29b0_unk30 {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db29b0_unk30) == 0xF8, "Struct_140db29b0_unk30 layout");
-}
-
-namespace {
-// Struct_140db29b0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
-struct Struct_140db29b0_a1 {
-    unsigned char _pad_0[0x8];
-    char* Result;  // 08
-    unsigned char _pad_10[0x20];
-    char* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140db29b0_a1) == 0x40, "Struct_140db29b0_a1 layout");
-}
 
 namespace {
 // Struct_140db29b0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -59,19 +32,19 @@ extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GStringBuffer_AppendChar(char* a, long long b);  // 140cfdcb0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140db29b0(Struct_140db29b0_a1* object /* src: GUESS (low) */) {
+extern "C" void sub_140db29b0(GASFnCall* object /* src: GUESS (low) */) {
     long long bufferStorage[7];
     GStringBuffer_ctor_fcaa0((char*)bufferStorage, (char*)GMemory_pGlobalHeap);
     for (int i = 0; i < object->NArgs; ++i) {
         char* argValue = GASFnCall_Arg((char*)object, i);
-        double charCode = GASValue_ToNumber((Val*)argValue, object->Env);
+        double charCode = GASValue_ToNumber((Val*)argValue, (char *)object->Env);
         GStringBuffer_AppendChar((char*)bufferStorage, charCode);
     }
     char* resultText = str_Empty_19;
     if (bufferStorage[0])
         resultText = (char*)bufferStorage[0];
     GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
-        ((Struct_140db29b0_unkF0*)(((Struct_140db29b0_unk30*)object->Env)->globalContext))->stringManager,
+        (long long)object->Env->StringContext_pContext->StringManager,
         resultText, bufferStorage[1]);
     ++stringNode->RefCount;
     GASValue* unk08 = (GASValue*)object->Result;

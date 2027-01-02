@@ -3,15 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141386440_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141386440_t {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141386440_t) == 0xC, "Struct_141386440_t layout");
-}
+#include "engine_views.h"
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_UserProcessor_ctor_86490(void* obj, void* pair);  // 141386490
@@ -26,7 +18,7 @@ extern "C" void* sub_141386440(void** source /* src: GUESS (medium) */) {
     PairTmp v;
     v.a = 0;
     v.b = 0;
-    Struct_141386440_t* t = (Struct_141386440_t*)source[1];
+    CountedObject* t = (CountedObject*)source[1];
     if (t) {
         _InterlockedIncrement((volatile long*)&t->refCount);
     }

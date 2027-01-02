@@ -1,6 +1,7 @@
 // name: BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::Add  // src: GUESS (confidence: high) (reserves one slot, copy constructs a BSPathingLocation there and returns the index)
 // Array slot find (BSTArray-style, 0x30-byte elements): locate via allocator functor, then forward element to sub_1411b6600.
 #include "types/_nested.h"
+#include "types/BSPathingLocation.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -11,9 +12,6 @@ struct Struct_1404f3910_arr_el {
     unsigned char unk00[0x30];  // 00
 };
 }
-
-// Opaque_1404f3910_value: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f3910_value;
 
 struct IAllocatorFunctor;
 
@@ -30,7 +28,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_1404f3910(clib::BSTArray<void>* arr /* src: GUESS (medium) */, Opaque_1404f3910_value* value /* src: GUESS (low) */) {
+extern "C" unsigned sub_1404f3910(clib::BSTArray<void>* arr /* src: GUESS (medium) */, BSPathingLocation* value /* src: GUESS (low) */) {
     AllocFunctor allocator;  // src: GUESS (medium) allocator functor passed to the find routine
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.owner = arr;

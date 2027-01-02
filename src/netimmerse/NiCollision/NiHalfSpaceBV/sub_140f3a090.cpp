@@ -1,6 +1,7 @@
 // name: NiHalfSpaceBV::SphereReachesHalfSpace  // src: GUESS (confidence: low) (in NiHalfSpaceBV; the body tests a sphere, moved by a relative velocity for a time, against a plane)
 // sub_140f3a090: returns true when the sphere already touches the half-space, or when it moves towards the plane
 // fast enough to reach it within the given time.
+#include "types/NiPoint3.h"
 
 namespace {
 // a plane as this function reads it; src: SHAPE (normal at 08, constant at 14)
@@ -24,19 +25,13 @@ struct Struct_140f3a090_sphere {
 static_assert(sizeof(Struct_140f3a090_sphere) == 0x18, "Struct_140f3a090_sphere layout");
 
 // a 3-float vector; src: SHAPE
-struct Struct_140f3a090_vector {
-    float x;                            // 00
-    float y;                            // 04
-    float z;                            // 08
-};
-static_assert(sizeof(Struct_140f3a090_vector) == 0xC, "Struct_140f3a090_vector layout");
 }
 
 extern "C" bool sub_140f3a090(float time /* src: GUESS (medium) */,
                               const Struct_140f3a090_halfSpace* halfSpace /* src: GUESS (medium) */,
-                              const Struct_140f3a090_vector* velocityA /* src: GUESS (low) */,
+                              const NiPoint3* velocityA /* src: GUESS (low) */,
                               const Struct_140f3a090_sphere* sphere /* src: GUESS (medium) */,
-                              const Struct_140f3a090_vector* velocityB /* src: GUESS (low) */) {
+                              const NiPoint3* velocityB /* src: GUESS (low) */) {
     const float minDistance = -sphere->radius;
     const float distance = halfSpace->normalY * sphere->centerY + halfSpace->normalX * sphere->centerX +
                            halfSpace->normalZ * sphere->centerZ - halfSpace->constant;

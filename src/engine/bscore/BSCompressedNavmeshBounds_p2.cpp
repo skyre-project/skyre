@@ -8,23 +8,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1411ed090_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411ed090_src {
-    unsigned int minX;                 // 00  src: GUESS (medium)
-    unsigned int minY;                 // 04  src: GUESS (medium)
-    unsigned int minZ;                 // 08  src: GUESS (medium)
-    unsigned int maxX;                 // 0C  src: GUESS (medium)
-    unsigned int maxY;                 // 10  src: GUESS (medium)
-    unsigned int maxZ;                 // 14  src: GUESS (medium)
-    void* triangles;                        // 18  src: GUESS (low) (field of BSCompressedNavmeshBounds)
-    void* vertices;                        // 20  src: GUESS (low) (field of BSCompressedNavmeshBounds)
-    unsigned char numTriangles;                // 28  src: GUESS (low) (field of BSCompressedNavmeshBounds)
-    unsigned char numVertices;                // 29  src: GUESS (low) (field of BSCompressedNavmeshBounds)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_1411ed090_src) == 0x30, "Struct_1411ed090_src layout");
-}
 struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 
@@ -45,14 +28,14 @@ struct Triple_1411ed090 {
 // body: MUDCRAB (unmapped/support/RecordCopy_11ed090.cpp)
 void BSCompressedNavmeshBounds::CopyTo(void* dstRec__p) {
     SKD_FN(1411ed090);
-    Struct_1411ed090_src* src = (Struct_1411ed090_src*)this;      // src: GUESS (medium)
-    Struct_1411ed090_src* dst = (Struct_1411ed090_src*)dstRec__p;  // src: GUESS (medium)
-    dst->minX = src->minX;
-    dst->minY = src->minY;
-    dst->minZ = src->minZ;
-    dst->maxX = src->maxX;
-    dst->maxY = src->maxY;
-    dst->maxZ = src->maxZ;
+    BSCompressedNavmeshBounds* src = this;      // src: GUESS (medium)
+    BSCompressedNavmeshBounds* dst = (BSCompressedNavmeshBounds*)dstRec__p;  // src: GUESS (medium)
+    dst->boundingBoxMin.x = src->boundingBoxMin.x;
+    dst->boundingBoxMin.y = src->boundingBoxMin.y;
+    dst->boundingBoxMin.z = src->boundingBoxMin.z;
+    dst->max.x = src->max.x;
+    dst->max.y = src->max.y;
+    dst->max.z = src->max.z;
     dst->numTriangles = src->numTriangles;
     if (src->numTriangles != 0) {
         Triple_1411ed090* const first = new Triple_1411ed090[src->numTriangles];  // src: GUESS (medium)

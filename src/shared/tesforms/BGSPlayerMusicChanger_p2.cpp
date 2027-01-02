@@ -2,6 +2,8 @@
 // Layout: types/BGSPlayerMusicChanger.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSPlayerMusicChanger.cpp.
 #include "types/PlayerCharacter.h"
+#include "types/BSIMusicType.h"
+#include "types/BGSMusicType.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSPlayerMusicChanger.h"
 #include <windows.h>
@@ -10,24 +12,6 @@
 #include <stdint.h>
 #include "skd_ints.h"
 struct TESForm;
-
-namespace {
-// Struct_140737650_musicType: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140737650_musicType {
-    unsigned char _pad_0[0x20];
-    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140737650_musicType) == 0x28, "Struct_140737650_musicType layout");
-}
-
-namespace {
-// Struct_140737650_oldMusicType: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140737650_oldMusicType {
-    unsigned char _pad_0[0x20];
-    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140737650_oldMusicType) == 0x28, "Struct_140737650_oldMusicType layout");
-}
 
 extern "C" void BSTEventSource_BGSActorCellEvent_RegisterSink(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);  // 1405eb300
 extern "C" void* BSTEventSource_RegisterSink_377c0(void* self /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);  // 1407377c0
@@ -83,18 +67,18 @@ void BGSPlayerMusicChanger::LoadGame(BGSLoadGameBuffer* idString /* src: GUESS (
     int id = 0;  // src: GUESS (medium)
     idString->ReadTag3(&id);
     TESForm* form = TESForm_GetFormByNumericID(id);  // src: GUESS (medium)
-    Struct_140737650_musicType* musicType = (Struct_140737650_musicType*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420de250, 0);  // src: GUESS (medium)
-    Struct_140737650_oldMusicType* oldMusicType = (Struct_140737650_oldMusicType*)this->lastCellMusic;  // src: GUESS (medium)
+    BGSMusicType* musicType = (BGSMusicType*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420de250, 0);  // src: GUESS (medium)
+    BGSMusicType* oldMusicType = this->lastCellMusic;  // src: GUESS (medium)
     if ((char*)oldMusicType != (char*)musicType) {
         MusicArg arg;  // src: GUESS (medium)
         arg.flag = 2;
-        arg.ptr = oldMusicType ? (char*)&oldMusicType->musicType : nullptr;
+        arg.ptr = oldMusicType ? (char*)&static_cast<BSIMusicType&>(*oldMusicType) : nullptr;
         BSTEventSource_Notify_44ca0(&this->musicEventSource, &arg);
 
-        arg.ptr = musicType ? (char*)&musicType->musicType : nullptr;
+        arg.ptr = musicType ? (char*)&static_cast<BSIMusicType&>(*musicType) : nullptr;
         arg.flag = 0;
         BSTEventSource_Notify_44ca0(&this->musicEventSource, &arg);
 
-        this->lastCellMusic = (BGSMusicType*)musicType;
+        this->lastCellMusic = musicType;
     }
 }

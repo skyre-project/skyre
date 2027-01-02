@@ -15,7 +15,7 @@ bool BSStreamSystemUtility::RefreshCachedFlag() {
 }
 
 // sub_14159df20  name: BSStreamSystemUtility::~BSStreamSystemUtility  // src: GUESS (confidence: medium) (sets vtable then frees 0x10-byte object when flag bit 0 is set)
-// BSStreamSystemUtility scalar deleting dtor: set vptr, optionally free (size 0x10).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSStreamSystemUtility* BSStreamSystemUtility::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) {
     SKD_FN(14159df20);
     *(void**)this = BSStreamSystemUtility_vftable;

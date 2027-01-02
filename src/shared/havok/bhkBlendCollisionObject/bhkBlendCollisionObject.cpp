@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkWorldM.h"
+#include "types/hkpEntity.h"
 #include "types/hkpWorldObject.h"
 #include "types/bhkRigidBody.h"
 #include "types/NiCollisionObject.h"
@@ -40,38 +41,6 @@ struct Struct_14108cad0_DAT_1420d2260_el {
     unsigned int heirGain;                 // 00  src: GUESS (medium)
     unsigned int velGain;                 // 04  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1410809a0_source: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410809a0_source {
-    unsigned char _pad_0[0x10];
-    char* sceneObject;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    char* body;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410809a0_source) == 0x28, "Struct_1410809a0_source layout");
-}
-
-namespace {
-// Struct_1410809a0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410809a0_refObj {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410809a0_refObj) == 0x161, "Struct_1410809a0_refObj layout");
-}
-
-namespace {
-// Struct_14108c8e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108c8e0_obj {
-    unsigned char _pad_0[0x28];
-    float heirGain;                        // 28  src: GUESS (low) (field of bhkBlendCollisionObject)
-    float velGain;                        // 2C  src: GUESS (low) (field of bhkBlendCollisionObject)
-    unsigned char _pad_30[0x8];
-    unsigned long long storedWorld;  // 38  src: GUESS (low) (field of bhkBlendCollisionObject)
-};
-static_assert(sizeof(Struct_14108c8e0_obj) == 0x40, "Struct_14108c8e0_obj layout");
 }
 
 namespace {
@@ -237,28 +206,12 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void bhkCollisionObject_NitohkTransform(long long self);
 struct MemoryManager;
 namespace {
-// Struct_14108d610_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108d610_referenced {
-    unsigned char _pad_0[0x4C];
-    int collisionFilterInfo;  // 4C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14108d610_referenced) == 0x50, "Struct_14108d610_referenced layout");
-}
-namespace {
 // Struct_14108d610_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108d610_rtti {
     unsigned char _pad_0[0x8];
     char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108d610_rtti) == 0x10, "Struct_14108d610_rtti layout");
-}
-namespace {
-// Struct_14108d780_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108d780_ref {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14108d780_ref) == 0x168, "Struct_14108d780_ref layout");
 }
 namespace {
 // Struct_14108d780_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -303,11 +256,11 @@ unsigned int bhkBlendCollisionObject::InitWithBody(unsigned int flags /* src: GU
             *(unsigned int*)&self->velGain = 0x3F800000u;
             this->prevType = 4;
         }
-        bhkSimpleShapePhantom* prevRef = (bhkSimpleShapePhantom*)((Struct_1410809a0_source*)source)->body;  // src: GUESS (low)
+        bhkSimpleShapePhantom* prevRef = (bhkSimpleShapePhantom*)((bhkNiCollisionObject*)source)->body;  // src: GUESS (low)
         if (prevRef)
             _InterlockedIncrement((long*)&prevRef->_refCount);
         bhkNiCollisionObject_SetWorldObject(source, 0);
-        NiAVObject* owner = (NiAVObject*)((Struct_1410809a0_source*)source)->sceneObject;  // src: GUESS (low)
+        NiAVObject* owner = (NiAVObject*)((bhkNiCollisionObject*)source)->sceneObject;  // src: GUESS (low)
         NiCollisionObject* oldHolder = owner->collisionObject;  // src: GUESS (low)
         if ((char*)oldHolder != (char*)self) {
             _InterlockedIncrement((long*)&(*(unsigned char(*)[16])(&self->_refCount)));
@@ -324,8 +277,8 @@ unsigned int bhkBlendCollisionObject::InitWithBody(unsigned int flags /* src: GU
         WeaponObject_UpdateConstraints((char*)self, true, flags, ctxA, ctxB, updateFlag);
         bhkRefObject* collObj = (bhkRefObject*)bhkCollisionObject_func(self);  // src: GUESS (medium) (bhkCollisionObject::func)
         if (collObj) {
-            Struct_1410809a0_refObj* refObj = (Struct_1410809a0_refObj*)*(char**)&collObj->referencedObject;  // src: GUESS (low)
-            int layerIndex = refObj ? (int)refObj->motionType : 5;  // src: GUESS (low)
+            hkpEntity* refObj = (hkpEntity*)*(char**)&collObj->referencedObject;  // src: GUESS (low)
+            int layerIndex = refObj ? (int)refObj->motion.type : 5;  // src: GUESS (low)
             if (IsDynamicMotionType(&layerIndex)) {
                 this->prevType = 1;
                 *(unsigned long long*)&(*(unsigned int*)&self->heirGain) = 0;
@@ -344,9 +297,9 @@ void* bhkBlendCollisionObject::CreateClone(NiCloningProcess* cloning /* src: GUE
     AutoMemContext scope(MC_GB_COLLISION);  // this: GUESS (low)
     BlendCollisionObj* obj = new BlendCollisionObj();  // this: GUESS (medium)
     bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50((__int64)this, (__int64)obj, (__int64)cloning);
-    ((Struct_14108c8e0_obj*)obj)->velGain = this->velGain;
-    ((Struct_14108c8e0_obj*)obj)->heirGain = this->heirGain;
-    ((Struct_14108c8e0_obj*)obj)->storedWorld = (uint64_t)this->storedWorld;
+    ((bhkBlendCollisionObject*)obj)->velGain = this->velGain;
+    ((bhkBlendCollisionObject*)obj)->heirGain = this->heirGain;
+    ((bhkBlendCollisionObject*)obj)->storedWorld = (bhkWorldM *)(uint64_t)this->storedWorld;
     return obj;
 }
 
@@ -399,7 +352,6 @@ char bhkBlendCollisionObject::IsEqual(bhkBlendCollisionObject* other /* src: GUE
 }
 
 // sub_14108cd60  name: bhkBlendCollisionObject::bhkBlendCollisionObject  // src: GUESS (confidence: high) (constructs the bhkCollisionObject base, sets the vtable and the default gains and counts the instance)
-// sub_14108cd60: bhkBlendCollisionObject ctor (base ctor call, vptr set, field init, returns this)
 bhkBlendCollisionObject* bhkBlendCollisionObject::Construct_14108cd60(NiNode* ctorArg /* src: GUESS (low) */) {
     SKD_FN(14108cd60);
     this->Construct_14106ae10(ctorArg);  // src: GUESS (low)
@@ -795,7 +747,7 @@ void bhkBlendCollisionObject::UpdateAddedToWorld() {
         if (target) {
             hkReferencedObject* referenced = target->referencedObject;  // src: GUESS (low)
             if (referenced && (unsigned long long)referenced != 0xFFFFFFFFFFFFFFE0ull)
-                typeFlags = ((Struct_14108d610_referenced*)referenced)->collisionFilterInfo;
+                typeFlags = ((hkpWorldObject*)referenced)->collidable.broadPhaseHandle.collisionFilterInfo;
             int kind = typeFlags & 0x7F;  // src: GUESS (low)
             if (kind == 8 || (unsigned)(kind - 0x20) <= 1) {
                 // world pointer is passed in rdx in retail
@@ -835,14 +787,14 @@ void bhkBlendCollisionObject::SynchronizeMotionType() {
             int typeCode = this->prevType;  // src: GUESS (medium) (type code at +0x30)
             if (typeCode == 4) {
                 hkReferencedObject* ref = target->referencedObject;  // src: GUESS (medium) (referenced object at +0x10)
-                if (ref && *((unsigned char*)((Struct_14108d780_ref*)ref)->motionType) == (unsigned char)typeCode)
+                if (ref && *((unsigned char*)&((hkpEntity*)ref)->motion.type) == (unsigned char)typeCode)
                     return;
                 ((char (*)(bhkRefObject* p, int v))bhkRigidBody_SetMotionType)(target, typeCode);
                 return;
             }
             if (typeCode == 1) {
                 hkReferencedObject* ref = target->referencedObject;  // src: GUESS (medium) (referenced object at +0x10)
-                if (!ref || (unsigned char)(*((unsigned char*)((Struct_14108d780_ref*)ref)->motionType) - 4) <= 1u) {
+                if (!ref || (unsigned char)(*((unsigned char*)&((hkpEntity*)ref)->motion.type) - 4) <= 1u) {
                     ((char (*)(bhkRefObject* p, int v))bhkRigidBody_SetMotionType)(target, typeCode);
                     return;
                 }

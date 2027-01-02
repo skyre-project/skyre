@@ -29,15 +29,6 @@ struct Struct_ImageSpaceManager_underwaterBaseData {
 }
 
 namespace {
-// Struct_1415504c0_Entry_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1415504c0_Entry_a2 {
-    unsigned char _pad_0[0x28];
-    long long table;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415504c0_Entry_a2) == 0x30, "Struct_1415504c0_Entry_a2 layout");
-}
-
-namespace {
 // Struct_1415509a0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415509a0_data {
     unsigned char _pad_0[0x1];
@@ -116,7 +107,6 @@ struct Struct_141550d20_rec4 {
 static_assert(sizeof(Struct_141550d20_rec4) == 0x164, "Struct_141550d20_rec4 layout");
 }
 struct NiCamera;
-struct Opaque_141551820_tex108Ptr;
 
 // Opaque_1415509a0_effectParam1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415509a0_effectParam1;
@@ -212,8 +202,8 @@ __forceinline void* NewTarget() {
     return t;
 }
 // entry of a texture-like record from the view table at a2->+0x28, by its number; the record sits 0x90 into the object
-__forceinline long long Entry(Struct_1415504c0_Entry_a2* a2, unsigned index) {
-    long long* tbl = (long long*)a2->table;
+__forceinline long long Entry(ImageSpaceManager* a2, unsigned index) {
+    long long* tbl = (long long*)a2->effects.data;
     return tbl[index];
 }
 }
@@ -495,7 +485,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     ImageSpaceEffect_SetEffectCount(this, 5);
     ImageSpaceShaderParam* target = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
     ImageSpaceShaderParam_SetBlurClearMode(target);
-    s64 srcEntry = Entry((Struct_1415504c0_Entry_a2*)manager, 58);  // src: GUESS (medium)
+    s64 srcEntry = Entry((ImageSpaceManager*)manager, 58);  // src: GUESS (medium)
     Struct_141550d20_rec* rec = (Struct_141550d20_rec*)(srcEntry - 0x90);  // src: GUESS (medium)
     if (!srcEntry) rec = 0;
     target->AllocateConstantGroups(rec->vsConstantCount - 1, rec->psConstantCount);
@@ -525,10 +515,10 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     }
     *(long long*)&((Struct_14153d860*)this->effectParams.data)->unk08 = 0;
     this->SetEffectInputs(1, 2, 3, 0, 0);
-    ImageSpaceEffect_SetEffect(this, 1, Entry((Struct_1415504c0_Entry_a2*)manager, 11), 0, 2);
+    ImageSpaceEffect_SetEffect(this, 1, Entry((ImageSpaceManager*)manager, 11), 0, 2);
 
     ImageSpaceShaderParam* target2 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
-    s64 srcEntry2 = Entry((Struct_1415504c0_Entry_a2*)manager, 45);  // src: GUESS (medium)
+    s64 srcEntry2 = Entry((ImageSpaceManager*)manager, 45);  // src: GUESS (medium)
     Struct_141550d20_rec2* rec2 = (Struct_141550d20_rec2*)(srcEntry2 - 0x90);  // src: GUESS (medium)
     if (!srcEntry2) rec2 = 0;
     target2->AllocateConstantGroups(rec2->vsConstantCount - 1, rec2->psConstantCount);
@@ -550,7 +540,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     ImageSpaceEffect_SetEffect(this, 2, texEntry2, target2, 0);
 
     ImageSpaceShaderParam* target3 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
-    s64 srcEntry3 = Entry((Struct_1415504c0_Entry_a2*)manager, 46);  // src: GUESS (medium)
+    s64 srcEntry3 = Entry((ImageSpaceManager*)manager, 46);  // src: GUESS (medium)
     Struct_141550d20_rec3* rec3 = (Struct_141550d20_rec3*)(srcEntry3 - 0x90);  // src: GUESS (medium)
     if (!srcEntry3) rec3 = 0;
     target3->AllocateConstantGroups(rec3->vsConstantCount - 1, rec3->psConstantCount);
@@ -574,7 +564,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     this->SetEffect(3, texEntry3, target3, 0);
 
     ImageSpaceShaderParam* target4 = (ImageSpaceShaderParam*)NewTarget();  // src: GUESS (medium)
-    s64 srcEntry4 = Entry((Struct_1415504c0_Entry_a2*)manager, 47);  // src: GUESS (medium)
+    s64 srcEntry4 = Entry((ImageSpaceManager*)manager, 47);  // src: GUESS (medium)
     Struct_141550d20_rec4* rec4 = (Struct_141550d20_rec4*)(srcEntry4 - 0x90);  // src: GUESS (medium)
     if (!srcEntry4) rec4 = 0;
     target4->AllocateConstantGroups(rec4->vsConstantCount - 1, rec4->psConstantCount);
@@ -719,11 +709,11 @@ void ImageSpaceEffectDepthOfField::BorrowTextures(ImageSpaceEffectParam* param) 
     SKD_FN(141551820);
     PassObj* pass /* src: GUESS (high) */ = (PassObj*)this;
     ImageSpaceTexture* texC8Ptr = (ImageSpaceTexture*)(pass->texC8);  // src: GUESS (medium)
-    ImageSpaceTexture_SetTextureRenderTarget(texC8Ptr, ((ImageSpaceManager*)ImageSpaceManager_pInstance)->usesLDR != 0 ? 25 : 26);
+    ImageSpaceTexture_SetTextureRenderTarget(texC8Ptr, ImageSpaceManager_pInstance->usesLDR != 0 ? 25 : 26);
     SetSlot(pass, 2, texC8Ptr);
 
     ImageSpaceTexture* texE8Ptr = (ImageSpaceTexture*)(pass->texE8);  // src: GUESS (medium)
-    ImageSpaceTexture_SetTextureRenderTarget(texE8Ptr, (((ImageSpaceManager*)ImageSpaceManager_pInstance)->usesLDR != 0) + 22);
+    ImageSpaceTexture_SetTextureRenderTarget(texE8Ptr, (ImageSpaceManager_pInstance->usesLDR != 0) + 22);
     SetSlot(pass, 3, texE8Ptr);
 
     // Stage 6 is only bound when the unk98 flag byte is set; otherwise the slot is cleared.
@@ -735,7 +725,7 @@ void ImageSpaceEffectDepthOfField::BorrowTextures(ImageSpaceEffectParam* param) 
         SetSlot(pass, 6, nullptr);
     }
 
-    Opaque_141551820_tex108Ptr* tex108Ptr = (Opaque_141551820_tex108Ptr*)(pass->tex108);  // src: GUESS (medium)
+    ImageSpaceTexture* tex108Ptr = (ImageSpaceTexture*)(pass->tex108);  // src: GUESS (medium)
     int seed = GetDepthStencilTarget_MAIN();  // src: GUESS (low)
     ImageSpaceTexture_SetTextureDepthBuffer(tex108Ptr, seed);
     SetSlot(pass, 4, tex108Ptr);

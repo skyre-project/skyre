@@ -59,16 +59,6 @@ struct Struct_140931d60_item {
 static_assert(sizeof(Struct_140931d60_item) == 0x8, "Struct_140931d60_item layout");
 }
 namespace {
-// Struct_1409311c0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409311c0_list {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int messageCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409311c0_list) == 0x14, "Struct_1409311c0_list layout");
-}
-namespace {
 struct IAllocatorFunctor {
     void* vftable;
     void* allocator;
@@ -256,7 +246,7 @@ BSEventNotifyControl HelpMessageManager::ProcessEvent(void** objRef /* src: GUES
 }
 
 // sub_14093c160  name: HelpMessageManager::`scalar deleting destructor'  // src: LE_MAP (??_GHelpMessageManager@@UAEPAXI@Z, matched by vtable slot 0x0 of HelpMessageManager)
-// sub_14093c160: scalar deleting dtor for BSTEventSink<InputEvent*>; runs member dtors, resets vptr and global, frees if flag bit0 set.
+// sub_14093c160: Destroys the object; the caller's flag says whether its memory is freed too.
 HelpMessageManager* HelpMessageManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14093c160);
     BSTArray_BSFixedString_dtor((char**)((void**)this + 5));
@@ -272,11 +262,11 @@ HelpMessageManager* HelpMessageManager::DeletingDtor(unsigned int deleteFlags /*
 // Reconstructs sub_1409311c0: searches two arrays for a matching key, registering and appending a new entry if not found.
 void HelpMessageManager::AddHelpMessage(void* const* key1 /* src: GUESS (medium) */, void* const* key2 /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, float weight /* src: GUESS (low) */, int prio /* src: GUESS (low) */) {
     SKD_FN(1409311c0);
-    Struct_1409311c0_list* list = (Struct_1409311c0_list*)&this->activeArray;  // src: GUESS (medium)
+    clib::BSTArray<void>* list = &this->activeArray;  // src: GUESS (medium)
     int slotPrio = -1;  // src: GUESS (medium)
 
     unsigned int matchIdx1 = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned int count1 = list->messageCount;  // src: GUESS (medium)
+    unsigned int count1 = list->size;  // src: GUESS (medium)
     unsigned int loop1 = 0;  // src: GUESS (medium)
     if (count1) {
         do {
@@ -312,7 +302,7 @@ void HelpMessageManager::AddHelpMessage(void* const* key1 /* src: GUESS (medium)
     IAllocatorFunctor alloc;  // src: GUESS (medium)
     alloc.vftable = vtbl_1417e16e8;
     alloc.allocator = list;
-    unsigned int newIdx = BSTArrayBase_AddUninitialized(&list->messageCount, &alloc, list->capacity, 0x20);  // src: GUESS (medium)
+    unsigned int newIdx = BSTArrayBase_AddUninitialized(&list->size, &alloc, list->capacity, 0x20);  // src: GUESS (medium)
     alloc.vftable = vtbl_1417e1408;
 
     if (newIdx != 0xFFFFFFFF) {

@@ -2,6 +2,7 @@
 // Layout: types/CombatMagicCasterInvisibility.h
 #include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
+#include "engine_views.h"
 #include "types/CombatMagicCasterInvisibility.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -24,14 +25,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct Actor;
 struct CombatInventoryItemMagicT;
 struct MagicItem;
-namespace {
-// Struct_140836960_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140836960_oldRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140836960_oldRef) == 0xC, "Struct_140836960_oldRef layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int CombatController_IsFleeing(void* a);  // 140561300
 extern "C" bool CombatController_IsTargetReachable(CombatController* a, float b);  // 140563540
@@ -95,7 +88,7 @@ CombatMagicCasterInvisibility* CombatMagicCasterInvisibility::DeletingDtor(unsig
 bool CombatMagicCasterInvisibility::CheckShouldEquip(CombatController* apCombatController /* name src: FO4_PDB */, CombatInventoryItemMagicT* apMagicItem /* name src: FO4_PDB */) {
     SKD_FN(140836960);
     bool result = false;  // src: GUESS (medium)
-    Struct_140836960_oldRef* oldRef = 0;  // src: GUESS (low)
+    CountedObject* oldRef = 0;  // src: GUESS (low)
     char* pendingRelease = 0;  // src: GUESS (low)
     NiRefObject* refHandle = 0;  // src: GUESS (low)
     int flags;  // src: GUESS (low)
@@ -138,7 +131,7 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(CombatController* apCombatC
                             _InterlockedIncrement(ref + 2);
                         refHandle = (NiRefObject*)ref;
                         flags = 1;
-                        oldRef = (Struct_140836960_oldRef*)pendingRelease;
+                        oldRef = (CountedObject*)pendingRelease;
                     } else {
                         pendingRelease = 0;
                         flags = 2;
@@ -205,23 +198,21 @@ void* CombatMagicCasterInvisibility::Construct_14084b0c0() {
 // sub_14084c990: CombatMagicCasterInvisibility ctor (vtable chain, refcount take, vfunc(+0xB0) into +0x18)
 Struct_14084c990* CombatMagicCasterInvisibility::Construct_14084c990(CombatInventoryItemMagic* item /* src: GUESS (low) */) {
     SKD_FN(14084c990);
-    Struct_14084c990* self /* src: GUESS (high) */ = (Struct_14084c990*)this;
-    Struct_14084c990* base = self;  // src: GUESS (medium) alias of self, returned at the end
     {
         // vtable chain: base class, then derived class, then the final one
-        self->unk00 = NiRefObject_vftable;
-        self->_refCount = 0;
+        *(void**)this = NiRefObject_vftable;
+        this->_refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-        self->unk00 = CombatMagicCaster_vftable;
-        self->inventoryItem = item;
+        *(void**)this = CombatMagicCaster_vftable;
+        this->inventoryItem = (CombatInventoryItemMagic*)item;
         if (item) {
             // take a reference on the stored object
             _InterlockedIncrement((volatile long*)&item->_refCount);
-            item = (CombatInventoryItemMagic*)self->inventoryItem;
+            item = (CombatInventoryItemMagic*)this->inventoryItem;
         }
         // cache a value from a virtual getter (slot +0xB0) on the stored item
-        self->magicItem = item->GetMagic();
-        self->unk00 = CombatMagicCasterInvisibility_vftable;
-        return base;  // src: GUESS (low)
+        this->magicItem = (MagicItem*)item->GetMagic();
+        *(void**)this = CombatMagicCasterInvisibility_vftable;
+        return (Struct_14084c990*)this;  // src: GUESS (low)
     }
 }

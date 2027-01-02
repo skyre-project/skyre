@@ -10,15 +10,6 @@ extern "C" void* DAT_143435c48;
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140419fa0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140419fa0_sub {
-    void* unk00;                        // 00
-    unsigned char _refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_140419fa0_sub) == 0x10, "Struct_140419fa0_sub layout");
-}
-
-namespace {
 // Struct_140419fa0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140419fa0_e {
     unsigned char _pad_0[0x40];
@@ -38,12 +29,12 @@ extern "C" void sub_140419fa0(Struct_140419fa0* newp /* src: GUESS (high) */) {
         }
         while (it != end) {
             Struct_140419fa0_e* e = (Struct_140419fa0_e*)*it;  // src: GUESS (medium) current element
-            Struct_140419fa0_sub* sub = (Struct_140419fa0_sub*)e->attachedRef;  // src: GUESS (medium) per-element sub-object
+            NiRefObject* sub = (NiRefObject*)e->attachedRef;  // src: GUESS (medium) per-element sub-object
             if (sub != nullptr) {
                 e->attachedRef = nullptr;
                 long old_rc = _InterlockedExchangeAdd((long volatile*)&sub->_refCount, -1);  // src: GUESS (medium) refcount before decrement
                 if (old_rc == 1) {
-                    ((NiRefObject*)sub)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
+                    sub->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
                 }
             }
             ++it;

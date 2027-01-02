@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates and move-constructs a bnet Callback<shared_ptr<FileChunk>,HttpResponseInfo> into a2 (ptr + invoker).
 #include "types/Struct_14127e770.h"
+#include "types/bnet__CallbackBase.h"
 #include "types/Struct_1412847d0.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_141284a10_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141284a10_v4 {
-    unsigned char _pad_0[0x18];
-    unsigned char inlineStorage[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141284a10_v4) == 0x20, "Struct_141284a10_v4 layout");
-}
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" char DAT_141ad1548[];
 extern "C" char DAT_141ad1568[];
@@ -44,7 +37,7 @@ extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */
         if (sourceCallable && sourceCallable == (void*)&self->inlineStorage) {
             {
                 Holder h;
-                void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &h.p, ((Struct_141284a10_v4*)newCallback)->inlineStorage, 0x60);
+                void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &h.p, (unsigned char*)((bnet__CallbackBase*)newCallback)->inlineStorage, 0x60);
                 bnet_std_Functional_assign_82700(&newCallback->callable, copiedCallable);
             }
             void (*unk10)(void*) = (void (*)(void*))self->destroyFunction;

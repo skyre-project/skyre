@@ -94,14 +94,6 @@ struct BSPSysScaleModifier_141003d70 : Base {
 }
 struct NiCloningProcess;
 struct NiPSysModifier;
-namespace {
-// Struct_141003860_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141003860_dst {
-    unsigned char _pad_0[0x30];
-    void* tableCurve;  // 30  // src: FO4_PDB (confidence: medium) (BSPSysScaleModifier::spTableCurve)
-};
-static_assert(sizeof(Struct_141003860_dst) == 0x38, "Struct_141003860_dst layout");
-}
 struct MemoryManager;
 
 MADE_BY(NiPSysModifier, 0x38, 140fa12b0);
@@ -230,7 +222,6 @@ char BSPSysScaleModifier::FillSizesFromCurve(Opaque_141003bd0_unusedArg* unusedA
 }
 
 // sub_141003c80  name: BSPSysScaleModifier::BSPSysScaleModifier  // src: FO4_PDB (BSPSysScaleModifier::BSPSysScaleModifier, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.911), agrees with candidate rank 1)
-// sub_141003c80: BSPSysScaleModifier ctor -- base ctor, set vftable, zero +0x30, return this
 BSPSysScaleModifier* BSPSysScaleModifier::Construct_141003c80() {
     SKD_FN(141003c80);
     this->Construct_140fa12b0();
@@ -240,7 +231,7 @@ BSPSysScaleModifier* BSPSysScaleModifier::Construct_141003c80() {
 }
 
 // sub_141003d70  name: BSPSysScaleModifier::`scalar deleting destructor'  // src: LE_MAP (??_GBSPSysScaleModifier@@UAEPAXI@Z, matched by vtable slot 0x0 of BSPSysScaleModifier)
-// BSPSysScaleModifier scalar deleting dtor: release +0x30 refcount, base dtor, optional free(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPSysScaleModifier* BSPSysScaleModifier::DeletingDtor_141003d70(unsigned int shouldFree /* src: GUESS (high) */) {
     SKD_FN(141003d70);
     BSPSysScaleModifier_141003d70* self = (BSPSysScaleModifier_141003d70*)this;
@@ -256,7 +247,7 @@ BSPSysScaleModifier* BSPSysScaleModifier::DeletingDtor_141003d70(unsigned int sh
 long long BSPSysScaleModifier::CopyMembers_141003860(void* pkDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */) {
     SKD_FN(141003860);
     BSPSysScaleModifier* src /* src: GUESS (medium) */ = this;
-    Struct_141003860_dst* pkDest /* name src: FO4_PDB */ = (Struct_141003860_dst*)pkDest__p;
+    BSPSysScaleModifier* pkDest /* name src: FO4_PDB */ = (BSPSysScaleModifier*)pkDest__p;
     ((void (*)(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*))NiPSysModifier_CopyMembers)((NiPSysModifier*)src, (NiPSysModifier*)pkDest, kCloning);
     volatile long* oldCtrl = (volatile long*)pkDest->tableCurve;  // src: GUESS (medium)
     long long ctrl = (long long)src->tableCurve;  // src: GUESS (medium)

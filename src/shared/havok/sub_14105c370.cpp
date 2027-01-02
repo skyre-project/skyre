@@ -1,6 +1,7 @@
 // name: BSVisit::TraverseScenegraphAVObjectsPostOrder<CalculateCOMAndMassFunctor>  // src: LE_MAP (matched by reading the code, confidence: high: children first, then sums mass-weighted centres; bhkRigidBody::CalculateTotalCenterOfMass uses it; LE map)
 // Recursive child-tree walk with fallback: finds matching node and blends vector into *(blend)
 #include "types/bhkCollisionObject.h"
+#include "types/NiNode.h"
 #include "types/bhkRigidBody.h"
 #include "types/bhkRefObject.h"
 #include <windows.h>
@@ -44,18 +45,6 @@ struct Struct_14105c370_self {
 static_assert(sizeof(Struct_14105c370_self) == 0x48, "Struct_14105c370_self layout");
 }
 
-namespace {
-// Struct_14105c370_childTree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14105c370_childTree {
-    unsigned char _pad_0[0x118];
-    void* childArray;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14105c370_childTree) == 0x128, "Struct_14105c370_childTree layout");
-}
-
 struct Node1402fa190;
 extern "C" bhkRigidBody* bhkCollisionObject_func(void* self /* src: GUESS (medium) */);
 extern "C" float sub_14105c9d0(bhkRefObject* p);
@@ -66,16 +55,16 @@ extern "C" char DAT_14183dd50[];
 extern "C" int sub_14105c370(Struct_14105c370_self* self, Struct_14105c370_blend* blend /* src: GUESS (medium) */) {
     int childHit = 0;  // src: GUESS (low)
     if (!self) return 0;
-    Struct_14105c370_childTree* childTree = (Struct_14105c370_childTree*)(*(char* (**)(char*))(self->vtbl)->unk18)((char*)self);  // src: GUESS (medium)
+    NiNode* childTree = (NiNode*)(*(char* (**)(char*))(self->vtbl)->unk18)((char*)self);  // src: GUESS (medium)
     if (childTree) {
-        unsigned childCount = childTree->childCount;  // src: GUESS (medium)
+        unsigned childCount = childTree->children.freeIdx;  // src: GUESS (medium)
         if (childCount) {
             unsigned index = 0;  // src: GUESS (low)
             unsigned byteOffset = 0;  // src: GUESS (low)
             int childResult;  // src: GUESS (low)
             do {
                 if (childHit == 1) return 1;
-                childResult = sub_14105c370((Struct_14105c370_self*)(*(char**)((char*)childTree->childArray + byteOffset)), blend);
+                childResult = sub_14105c370((Struct_14105c370_self*)(*(char**)((char*)childTree->children.data + byteOffset)), blend);
                 index++;
                 byteOffset += 8;
                 childHit = childResult;

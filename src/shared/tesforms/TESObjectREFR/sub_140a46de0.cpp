@@ -4,6 +4,7 @@
 // (vfunc 0x448 / sub_1409cf6e0 notified when a7), or 0. The scrap array is ONE 0x20 stack object {heap, buf, cap, pad,
 // size[2]} (retail rbp-0x41); sub_140ce0970 zeroes size[0].
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/TESBoundObject.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESWorldSpace.h"
@@ -28,30 +29,12 @@ struct Struct_140a46de0_buf {
 }
 
 namespace {
-// Struct_140a46de0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a46de0_unk40 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a46de0_unk40) == 0x1B, "Struct_140a46de0_unk40 layout");
-}
-
-namespace {
 // Struct_140a46de0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a46de0_form {
     unsigned char _pad_0[0x30];
     long long leveledList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a46de0_form) == 0x38, "Struct_140a46de0_form layout");
-}
-
-namespace {
-// Struct_140a46de0_placedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a46de0_placedRef {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a46de0_placedRef) == 0x48, "Struct_140a46de0_placedRef layout");
 }
 
 extern "C" char DAT_1419ab4c0[];
@@ -160,16 +143,16 @@ extern "C" TESObjectREFR* /* src: LE_MAP */ sub_140a46de0(BSScript__Internal__Vi
         return (TESObjectREFR*)placed;  // src: GUESS (low)
     }
     if (lastHandle) {
-        Struct_140a46de0_placedRef* placedRef = 0;  // src: GUESS (medium)
+        TESObjectREFR* placedRef = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&lastHandle, (char**)&placedRef);
         placed = (char*)placedRef;
         if (placedRef && wantNotify) {
-            if (((Struct_140a46de0_unk40*)placedRef->baseObject)->formType == 0x57)
+            if (placedRef->data.objectReference->formType == 0x57)
                 SkyrimScript_LogFormError((TESForm*)placedRef, str_CannotBeInitiallyDisabledAsItIsAnExplosion, self, notifyArg, 1);
             else
-                ((TESObjectREFR*)placedRef)->Disable();  // class: RECORDED (receiver seen in the original game)
+                placedRef->Disable();  // class: RECORDED (receiver seen in the original game)
         }
-        release((TESObjectREFR*)placedRef);
+        release(placedRef);
     }
     release(placeAt);
     return (TESObjectREFR*)placed;  // src: GUESS (low)

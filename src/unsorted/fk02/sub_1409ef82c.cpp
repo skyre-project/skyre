@@ -2,9 +2,8 @@
 // sub_1409ef82c: adjustor thunk (-0x40) to sub_1409f0d90
 #include "types/SkyrimVM.h"
 struct SkyrimVM;
-struct Opaque_1409ef82c_a1;
 extern "C" SkyrimVM* SkyrimVM_dtor_f0d90(void* self, char deleteFlags);  // 1409f0d90
 
-extern "C" SkyrimVM* sub_1409ef82c(Opaque_1409ef82c_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
+extern "C" SkyrimVM* sub_1409ef82c(SkyrimVM* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return SkyrimVM_dtor_f0d90((char*)subobject - 0x40, deleteFlags);
 }

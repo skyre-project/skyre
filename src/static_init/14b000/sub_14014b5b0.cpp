@@ -1,13 +1,6 @@
 #include "array_functor.h"  // BSTArrayAllocatorFunctorImage: stack image of a BSTArrayAllocatorFunctor
+#include "types/EffectSetting.h"
 
-namespace {
-// Struct_14014b5b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14014b5b0_a1 {
-    unsigned char _pad_0[0x168];
-    unsigned char effectSounds[0x8];          // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14014b5b0_a1) == 0x170, "Struct_14014b5b0_a1 layout");
-}
 // name: SetKeyedArrayEntry  // src: GUESS (confidence: low) (linear key search in a1+0x168 array; updates, inserts via ReserveSlot, or erases when value is null)
 // Keyed find-or-insert/update in BSTArray<{int key; void* val}> at a1+0x168; erase (tail call sub_14014c910) when a3 is null.
 extern "C" char vtbl_1417e16e8[];
@@ -19,7 +12,7 @@ struct Arr { char* data; unsigned cap; unsigned pad; unsigned count; };
 struct Ent { int key; int pad; void* val; };
 }
 
-extern "C" void sub_14014b5b0(Struct_14014b5b0_a1* effectHost /* src: GUESS (low) */, int a2, void* entryTarget /* src: GUESS (low) */) {
+extern "C" void sub_14014b5b0(EffectSetting* effectHost /* src: GUESS (low) */, int a2, void* entryTarget /* src: GUESS (low) */) {
   Arr* arr = (Arr*)&effectHost->effectSounds;
   unsigned idx = 0;
   unsigned char found = 0;

@@ -38,8 +38,7 @@ BSTaskletManagerCallback* BSTaskletManagerCallback::Construct(int deferred /* sr
 }
 
 // sub_140ec3dd0  name: BSTaskletManagerCallback::`scalar deleting destructor'  // src: FO4_PDB (BSTaskletManagerCallback::`scalar deleting destructor', vtable sim 0.73)
-// sub_140ec3dd0 -- BSTaskletManagerCallback scalar deleting destructor: reset the vptr, free the
-// 8-byte object when bit 0 of the flags is set. Returns the object.
+// sub_140ec3dd0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTaskletManagerCallback* BSTaskletManagerCallback::DeletingDtor(unsigned flags) {
     SKD_FN(140ec3dd0);
     *((void**)this) = BSTaskletManagerCallback_vftable;

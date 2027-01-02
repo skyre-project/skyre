@@ -5,15 +5,8 @@
 // resolved, appends {owner, word} to the BSTArray at a1[2]. Always returns 1.
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "types/BSNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfoMap.h"
-
-namespace {
-// Struct_1404d35d0_slotTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404d35d0_slotTable_h {
-    unsigned char _pad_0[0x6];
-    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1404d35d0_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -30,15 +23,6 @@ extern "C" char vtbl_1417e16e8[];
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-
-namespace {
-// Struct_1404d35d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404d35d0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_1404d35d0_data_el) == 0xC, "Struct_1404d35d0_data_el layout");
-}
 
 namespace {
 // Struct_1404d35d0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -62,34 +46,11 @@ static_assert(sizeof(Struct_1404d35d0_entry) == 0x10, "Struct_1404d35d0_entry la
 }
 
 namespace {
-// Struct_1404d35d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d35d0_item {
-    void* navmeshInfo;                        // 00  src: GUESS (medium)
-    unsigned short triangleIndex;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-    unsigned int edgeIndex;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404d35d0_item) == 0x18, "Struct_1404d35d0_item layout");
-}
-
-namespace {
-// Struct_1404d35d0_pendingArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d35d0_pendingArr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d35d0_pendingArr) == 0x18, "Struct_1404d35d0_pendingArr layout");
-}
-
-namespace {
 // Struct_1404d35d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d35d0_ctx {
     void* list;                         // 00  src: GUESS (low)
     void* edgeRecords;                         // 08  src: GUESS (low)
-    Struct_1404d35d0_pendingArr* pendingArr;  // 10  src: GUESS (low)
+    clib::BSTArray<void>* pendingArr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d35d0_ctx) == 0x18, "Struct_1404d35d0_ctx layout");
 }
@@ -157,10 +118,10 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
         return 1;
     if (!(entry->triangleFlags & (1u << (unsigned)slotIdx)))
         return 1;
-    unsigned ownerIdx = ((unsigned short*)((Struct_1404d35d0_slotTable_h*)slotTable)->edgeLinks)[(slotIdx + (long long)slotWord * 8)];  // src: GUESS (low)
+    unsigned ownerIdx = ((unsigned short*)((clib::BSNavmeshTriangle*)slotTable)->triangles)[(slotIdx + (long long)slotWord * 8)];  // src: GUESS (low)
     if (ownerIdx >= tableOwner->extraEdgeInfo.size)
         return 1;
-    Struct_1404d35d0_candidate* ownerRec = (Struct_1404d35d0_candidate*)((Struct_1404d35d0_data_el*)tableOwner->extraEdgeInfo.data)[ownerIdx].unk00;  // src: GUESS (medium)
+    Struct_1404d35d0_candidate* ownerRec = (Struct_1404d35d0_candidate*)&((clib::BSNavmeshEdgeExtraInfo*)tableOwner->extraEdgeInfo.data)[ownerIdx].type;  // src: GUESS (medium)
     if (!ownerRec)
         return 1;
     BSNavmeshInfoMap* manager = *(BSNavmeshInfoMap**)BSNavmeshInfoMap_pInstance;  // src: GUESS (medium)
@@ -182,7 +143,7 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
                     if (found)
                         break;
                     if (bit & slotEntry->triangleFlags) {
-                        Struct_1404d35d0_candidate* candidate = (Struct_1404d35d0_candidate*)((Struct_1404d35d0_data_el*)resolvedTable->extraEdgeInfo.data)[*wordPtr].unk00;  // src: GUESS (medium)
+                        Struct_1404d35d0_candidate* candidate = (Struct_1404d35d0_candidate*)&((clib::BSNavmeshEdgeExtraInfo*)resolvedTable->extraEdgeInfo.data)[*wordPtr].type;  // src: GUESS (medium)
                         if (candidate) {
                             if (candidate->navmeshId == *(unsigned int*)ref->navmeshInfo && candidate->triangleIndex == ref->slotWord) {
                                 found = true;
@@ -198,8 +159,8 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
                                 bool append = false;
                                 if (count) {
                                     while (match == 0xffffffffu) {
-                                        Struct_1404d35d0_item* item = (Struct_1404d35d0_item*)&((Struct_1404d35d0_unk08_el*)list->entries)[(unsigned long long)i];  // src: GUESS (medium)
-                                        bool same = (owner == (char*)item->navmeshInfo) && ((unsigned short)word == item->triangleIndex) &&  // src: GUESS (low)
+                                        BSNavmeshEdgeHandle* item = (BSNavmeshEdgeHandle*)&((Struct_1404d35d0_unk08_el*)list->entries)[(unsigned long long)i];  // src: GUESS (medium)
+                                        bool same = (owner == (char*)item->navMeshInfo) && ((unsigned short)word == item->triangle) &&  // src: GUESS (low)
                                                     ((unsigned)idx == item->edgeIndex);
                                         match = i;
                                         if (!same)
@@ -229,13 +190,13 @@ extern "C" long long sub_1404d35d0(Struct_1404d35d0_ctx* ctx /* src: GUESS (medi
         }
     } else {
         unsigned short wordValue = ownerRec->triangleIndex;  // src: GUESS (medium)
-        Struct_1404d35d0_pendingArr* pendingArr = ctx->pendingArr;  // src: GUESS (medium)
+        clib::BSTArray<void>* pendingArr = ctx->pendingArr;  // src: GUESS (medium)
         Functor f;
         f.vtbl = vtbl_1417e16e8;
         f.arr = pendingArr;
-        unsigned newIdx = BSTArrayBase_AddUninitialized((unsigned*)&pendingArr->count, &f, pendingArr->capacity, 0x10);  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized((unsigned*)&pendingArr->size, &f, pendingArr->capacity, 0x10);  // src: GUESS (medium)
         if (newIdx != 0xffffffffu) {
-            Struct_1404d35d0_slot* slot = &((Struct_1404d35d0_slot*)pendingArr->entries)[(unsigned long long)newIdx];  // src: GUESS (medium)
+            Struct_1404d35d0_slot* slot = &((Struct_1404d35d0_slot*)pendingArr->data)[(unsigned long long)newIdx];  // src: GUESS (medium)
             slot->navmeshInfo = owner;
             slot->wordValue = wordValue;
         }

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1414877c0_rcx) == 0x1270, "Struct_1414877c0_rcx layo
 
 extern "C" char bnet_SocketHolder_Close(void* p);  // 14147bfd0
 
-extern "C" int sub_1414877c0(char*** handle /* src: GUESS (medium) */) {
+extern "C" char sub_1414877c0(char*** handle /* src: GUESS (medium) */) {
     char** rbx = *handle;
     Struct_1414877c0_rcx* rcx = (Struct_1414877c0_rcx*)**handle;
     char result = _InterlockedExchange8((char*)&rcx->isClosed, 1);

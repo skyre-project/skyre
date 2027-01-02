@@ -5,6 +5,8 @@
 #include "mem_context.h"
 #include "engine_slots.h"
 #include "types/TESFile.h"
+#include "types/TESFileChunkHeader.h"
+#include "types/BSMapBase.h"
 #include "polymorphic_object.h"
 #include <string.h>
 #include "types/NiTMapBase.h"
@@ -33,30 +35,11 @@
 #include "types/_nested.h"
 
 namespace {
-// Struct_1401cf2e0_body: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401cf2e0_body {
-    unsigned char _pad_0[0x4];
-    unsigned short chunkSize;  // 04  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_TESFile_masters_next: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_TESFile_masters_next {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
 };
-}
-
-namespace {
-// Struct_1401c9d00_tbl: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1401c9d00_tbl {
-    unsigned char _pad_0[0x8];
-    unsigned int bucketCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* buckets;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c9d00_tbl) == 0x18, "Struct_1401c9d00_tbl layout");
 }
 
 namespace {
@@ -88,17 +71,6 @@ struct Struct_1401cf680_vftable_2 {
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401cf680_vftable_2) == 0x30, "Struct_1401cf680_vftable_2 layout");
-}
-
-namespace {
-// Struct_1401ce980_hashTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ce980_hashTable {
-    unsigned char _pad_0[0x8];
-    unsigned int bucketCount;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* buckets;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401ce980_hashTable) == 0x18, "Struct_1401ce980_hashTable layout");
 }
 
 namespace {
@@ -543,28 +515,6 @@ __forceinline void swap_rec(char* rec /* src: GUESS (high) */) {
 }
 extern "C" void ByteSwapDwordPair(void* p);  // 1404a3350
 // Stream write helper: header/size-word framing via stream vtable, then sub_1401cfe50 payload write; errno=10 on short write.
-namespace {
-// Struct_1401ce180_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ce180_v10 {
-    unsigned char _pad_0[0x8];
-    unsigned int position;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    unsigned long long writeFunction;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ce180_v10) == 0x20, "Struct_1401ce180_v10 layout");
-}
-namespace {
-// Struct_1401ce180_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ce180_a1 {
-    int lastError;  // 00  // src: FO4_PDB (confidence: medium) (TESFile::m_lastError)
-    unsigned char _pad_4[0x34];
-    void* file;  // 38  src: GUESS (low) (field of TESFile)
-    unsigned char _pad_40[0x290];
-    int saveChunkOffset;  // 2D0  src: GUESS (low) (field of TESFile)
-    unsigned char _pad_2D4[0x4];
-};
-static_assert(sizeof(Struct_1401ce180_a1) == 0x2D8, "Struct_1401ce180_a1 layout");
-}
 typedef unsigned (*StreamWriteFn)(void*, void*, unsigned, int*, int);
 extern "C" int TESFile_EasyWrite(TESFile* self, void* buf, unsigned int count);  // 1401cfe50
 extern "C" void sub_140ec1910(void** slot);
@@ -701,7 +651,7 @@ void TESFile::Destruct_1401c9d00() noexcept {
     TESFile_RemoveFromOwnedIDMap((char*)this);
     unsigned saved2 = tls_memContext;  // src: GUESS (medium)
     tls_memContext = MC_GAME_MASTERFILE;
-    if (Struct_1401c9d00_tbl* h = (Struct_1401c9d00_tbl*)((char*)this->threadSafeFileMap)) {  // src: GUESS (medium) (child hash table)
+    if (BSMapBase* h = (BSMapBase*)((char*)this->threadSafeFileMap)) {  // src: GUESS (medium) (child hash table)
         HNode* it = 0;  // src: GUESS (medium)
         u32 n = h->bucketCount;  // src: GUESS (medium) (bucket count)
         if (n) {
@@ -715,9 +665,9 @@ void TESFile::Destruct_1401c9d00() noexcept {
             HNode* nx = it->next;  // src: GUESS (medium)
             if (!nx) {
                 u32 b = ((u32(*)(char*, u32))(*(const NiTMapBase_vtbl**)tbl)->KeyToHashIndex)((char*)tbl, it->key) + 1;  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-                u32 cnt = ((Struct_1401c9d00_tbl*)tbl)->bucketCount;  // src: GUESS (medium)
+                u32 cnt = ((BSMapBase*)tbl)->bucketCount;  // src: GUESS (medium)
                 for (; b < cnt; ++b)
-                    if ((nx = ((HNode**)((Struct_1401c9d00_tbl*)tbl)->buckets)[b]) != 0) break;
+                    if ((nx = ((HNode**)((BSMapBase*)tbl)->buckets)[b]) != 0) break;
                 if (b >= cnt) nx = 0;
             }
             if (child) {
@@ -1114,7 +1064,7 @@ void TESFile::SetFile(BSFile* file /* src: GUESS (high) */) {
 void TESFile::DestroyThreadSafeFileMap() {
     SKD_FN(1401ce980);
     AutoMemContext tag(MC_GAME_MASTERFILE);  // src: GUESS (low) RAII guard that restores the TLS tag on exit
-    Struct_1401ce980_hashTable* hashTable = (Struct_1401ce980_hashTable*)this->threadSafeFileMap;  // src: GUESS (medium) hashtable at +0x10
+    BSMapBase* hashTable = (BSMapBase*)this->threadSafeFileMap;  // src: GUESS (medium) hashtable at +0x10
     if (hashTable) {
         unsigned bucketIdx = 0;  // src: GUESS (medium) bucket scan index
         unsigned bucketCount = hashTable->bucketCount;  // src: GUESS (medium) bucket count
@@ -1231,7 +1181,7 @@ bool TESFile::ReadChunkHeader() {
         }
         if (off >= this->decompressedFormBufferSize) goto fail;
         h.sig = *(unsigned*)(body + off);
-        h.size = ((Struct_1401cf2e0_body*)((char*)body + off))->chunkSize;
+        h.size = (*(unsigned short*)&((TESFileChunkHeader*)((char*)body + off))->chunkSize);
         sig = h.sig;
     }
 
@@ -1341,7 +1291,7 @@ char* TESFile::GetThreadSafeCopy(unsigned int key /* src: GUESS (medium) */, uns
         root = (char*)p;
     *(char**)&clone->threadSafeParent = root;
 
-    TESFile_OpenTES_ca490((TESFile*)clone, &clone->path[0], &clone->fileName[0], 0, false);
+    TESFile_OpenTES_ca490(clone, &clone->path[0], &clone->fileName[0], 0, false);
 
     FileMap* targetMap = (FileMap*)this->threadSafeFileMap;  // src: GUESS (medium)
     if (!targetMap) {
@@ -2205,33 +2155,33 @@ int TESFile::AddChunk(int chunkId /* src: GUESS (medium) */, void* chunkData /* 
     slf_v17_t1& headerSize = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x4 + 0x4);
     static_assert(sizeof(slf_v17_t1) <= 0x2, "splitlocal_fix: headerSize overruns its retail slot");
     if (dataSize > 0xFFFF) {
-        Struct_1401ce180_v10* largeHeaderStream = (Struct_1401ce180_v10*)this->file;
-        ((Struct_1401ce180_a1*)this)->saveChunkOffset += 0xa;
+        BSFile* largeHeaderStream = this->file;
+        (*(int*)&this->saveChunkOffset) += 0xa;
         headerId = 0x58585858;
         headerSize = 4;
         itemCount = 1;
-        unsigned largeHeaderWritten = (((StreamWriteFn)largeHeaderStream->writeFunction))(largeHeaderStream, &headerId, 6, &itemCount, 1);
-        largeHeaderStream->position += largeHeaderWritten;
+        unsigned largeHeaderWritten = (((StreamWriteFn)largeHeaderStream->_writeFn))(largeHeaderStream, &headerId, 6, &itemCount, 1);
+        largeHeaderStream->_absoluteCurrentPos += largeHeaderWritten;
         if (largeHeaderWritten < 6) goto fail;
-        Struct_1401ce180_v10* largePayloadStream = (Struct_1401ce180_v10*)this->file;
+        BSFile* largePayloadStream = this->file;
         this->lastError = 0;
         itemCount = 1;
-        unsigned largePayloadWritten = (((StreamWriteFn)largePayloadStream->writeFunction))(largePayloadStream, &dataSize, 4, &itemCount, 1);
-        largePayloadStream->position += largePayloadWritten;
+        unsigned largePayloadWritten = (((StreamWriteFn)largePayloadStream->_writeFn))(largePayloadStream, &dataSize, 4, &itemCount, 1);
+        largePayloadStream->_absoluteCurrentPos += largePayloadWritten;
         if (largePayloadWritten < 4) goto fail;
         truncatedSize = 0;
         this->lastError = 0;
     }
-    Struct_1401ce180_v10* headerStream = (Struct_1401ce180_v10*)this->file;
+    BSFile* headerStream = this->file;
     headerSize = truncatedSize;
     headerId = chunkId;
-    ((Struct_1401ce180_a1*)this)->saveChunkOffset += dataSize + 6;
+    (*(int*)&this->saveChunkOffset) += dataSize + 6;
     itemCount = 1;
-    unsigned headerWritten = (((StreamWriteFn)headerStream->writeFunction))(headerStream, &headerId, 6, &itemCount, 1);
-    headerStream->position += headerWritten;
+    unsigned headerWritten = (((StreamWriteFn)headerStream->_writeFn))(headerStream, &headerId, 6, &itemCount, 1);
+    headerStream->_absoluteCurrentPos += headerWritten;
     if (headerWritten < 6) goto fail;
     this->lastError = 0;
-    return TESFile_EasyWrite((TESFile*)((Struct_1401ce180_a1*)this), chunkData, dataSize);
+    return TESFile_EasyWrite(this, chunkData, dataSize);
 fail:
     ((void (*)())_errno)();
     this->lastError = 0xa;

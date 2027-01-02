@@ -4,6 +4,8 @@
 // the active worldspace cell (param_2) and already present, else sub_1401a3b50) and retarget the
 // queued object (vfunc[0x40]) when it differs. Releases each ref. Returns 1.
 #include "types/TES.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/QueuedCharacter.h"
 #include "types/_nested.h"
@@ -36,17 +38,6 @@ struct Struct_1401998c0_entry {
     long long queued;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401998c0_entry) == 0x10, "Struct_1401998c0_entry layout");
-}
-
-namespace {
-// Struct_1401998c0_ref: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectREFR, field names from there)
-struct Struct_1401998c0_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* parentCell;                        // 60
-};
-static_assert(sizeof(Struct_1401998c0_ref) == 0x68, "Struct_1401998c0_ref layout");
 }
 
 namespace {
@@ -92,7 +83,7 @@ extern "C" unsigned long long sub_1401998c0(clib::BSTScatterTableBody* queue /* 
 
         unsigned handleKey[2];  // src: GUESS (medium)
         handleKey[0] = *(int*)entry;
-        Struct_1401998c0_ref* ref = 0;  // src: GUESS (medium)
+        TESObjectREFR* ref = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handleKey, &ref);
 
         unsigned* owner = 0;  // src: GUESS (medium)
@@ -101,7 +92,7 @@ extern "C" unsigned long long sub_1401998c0(clib::BSTScatterTableBody* queue /* 
         if (owner != 0) {
             unsigned curLod = ((Struct_1401998c0_unk08*)entry->queued)->priorityKey;  // src: GUESS (medium)
             unsigned wantedLod;  // src: GUESS (medium)
-            if (owner == (unsigned*)activeWorldCell->activeCell && TESObjectREFR_Is3DCritical((TESObjectREFR*)ref) != 0)
+            if (owner == (unsigned*)activeWorldCell->activeCell && TESObjectREFR_Is3DCritical(ref) != 0)
                 wantedLod = 0;
             else
                 wantedLod = g_tes->GetCellPriority((TESObjectCELL*)owner, 0);
@@ -113,9 +104,9 @@ extern "C" unsigned long long sub_1401998c0(clib::BSTScatterTableBody* queue /* 
 
         if (ref != 0) {
             // drop the reference taken by GetSmartPointer
-            long prevRefCount = _InterlockedExchangeAdd((long*)&ref->refCount, -1);  // src: GUESS (medium)
+            long prevRefCount = _InterlockedExchangeAdd((long*)&ref->_refCount, -1);  // src: GUESS (medium)
             if (((prevRefCount - 1) & 0x3ff) == 0) {
-                long long refHandle = (long long)&ref->handleRefObject;  // src: GUESS (low)
+                long long refHandle = (long long)&static_cast<BSHandleRefObject&>(*ref);  // src: GUESS (low)
                 ((NiRefObject*)refHandle)->DeleteThis();
             }
         }

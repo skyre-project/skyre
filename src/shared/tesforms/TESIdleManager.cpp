@@ -36,13 +36,6 @@ struct Struct_TESIdleForm_childIdles_el {
 struct NiFormArray;
 struct TESForm;
 namespace {
-// Struct_1403b88c0_bucket_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403b88c0_bucket_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1403b88c0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b88c0_it {
     unsigned char _pad_0[0x8];
@@ -156,16 +149,6 @@ struct Struct_1403b85a0_key {
 };
 static_assert(sizeof(Struct_1403b85a0_key) == 0x30, "Struct_1403b85a0_key layout");
 }
-namespace {
-// Struct_1403b8620_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403b8620_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESIdleForm)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403b8620_obj) == 0x18, "Struct_1403b8620_obj layout");
-}
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool TESIdleForm_InitParents(void* p);  // 1403b7390
 struct Opaque_1403b8780_unusedArg;
@@ -198,14 +181,6 @@ struct Str19 {
 struct Actor;
 struct BGSActionData;
 struct TESIdleForm;
-namespace {
-// Struct_1403b9040_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403b9040_handle {
-    unsigned char _pad_0[0x28];
-    unsigned int index;  // 28  src: GUESS (low) (field of BGSAction)
-};
-static_assert(sizeof(Struct_1403b9040_handle) == 0x2C, "Struct_1403b9040_handle layout");
-}
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int size);  // 140154440
 extern "C" long long TESIdleManager_GetIdleForSequence(void* a, BGSActionData* b, void* c, Actor* d);  // 1403ba100
 extern "C" NiFormArray* TESIdleManager_GetIdleAnimRoot_b8e80(void* a, TESForm* b);  // 1403b8e80
@@ -341,7 +316,7 @@ void TESIdleManager::DestroyRootIdleArrays() {
             do {
                 --n;
                 if (bucket->next) {
-                    EmptyFunction_bb1d0(bucket, ((Struct_1403b88c0_bucket_2*)bucket)->entryValue);
+                    EmptyFunction_bb1d0(bucket, &((NiFormArray*)bucket)->_data);
                     bucket->next = 0;
                     BSFixedString_Release(bucket);
                 }
@@ -490,7 +465,7 @@ long long TESIdleManager::InitLoadedIdles() {
         endPtr = count ? (long long)container->loadedIdleArrayBuffer + 8ULL * count : 0;
         if ((long long)cursor == endPtr)
             break;
-        Struct_1403b8620_obj* obj = (Struct_1403b8620_obj*)*cursor;  // src: GUESS (medium)
+        TESIdleForm* obj = (TESIdleForm*)*cursor;  // src: GUESS (medium)
         if (!obj || ((obj->formFlags >> 3) & 1)) {
             // null or flagged entry: remove it by shifting the tail down
             char* base = (char*)container->loadedIdleArrayBuffer;  // src: GUESS (medium)
@@ -624,7 +599,6 @@ NiFormArray* TESIdleManager::GetIdleAnimRoot_1403b8e80(TESObjectREFR* obj /* src
 // the decompiled control flow, not verified by diff.
 long long TESIdleManager::GetIdleToPlay(BGSActionData* actionData /* src: GUESS (medium) */) {
     SKD_FN(1403b9040);
-    Struct_1403b8390* resolver /* src: GUESS (low) */ = (Struct_1403b8390*)this;
     long long hit = 0;  // src: GUESS (medium)
     if (actionData == 0) return 0;
     TESObjectREFR* sourceRef = (TESObjectREFR*)(*(long long*)&actionData->source);  // src: GUESS (high)
@@ -632,12 +606,12 @@ long long TESIdleManager::GetIdleToPlay(BGSActionData* actionData /* src: GUESS 
         Actor* target = (Actor*)(*(void**)&actionData->target);  // src: GUESS (high)
         TESIdleForm* result = 0;  // src: GUESS (medium)
         if (actionData->sequence == nullptr) {
-            Struct_1403b9040_handle* handle = (Struct_1403b9040_handle*)*(long long*)&actionData->action;  // src: GUESS (medium)
-            if (handle == 0) handle = (Struct_1403b9040_handle*)BGSDefaultObjectManager_GetDefaultObject(0x40);
+            BGSAction* handle = actionData->action;  // src: GUESS (medium)
+            if (handle == 0) handle = (BGSAction*)BGSDefaultObjectManager_GetDefaultObject(0x40);
             char keyBuf[64];  // src: GUESS (low)
             result = 0;
             if (handle != 0) {
-                hit = (long long)TESIdleManager_GetIdleAnimRoot_b8e80(resolver, sourceRef);  // src: GUESS (low)
+                hit = (long long)TESIdleManager_GetIdleAnimRoot_b8e80(this, sourceRef);  // src: GUESS (low)
                 if (hit != 0) {
                     hit = (long long)NiFormArray_GetFormAt((NiFormArray*)hit, handle->index);  // src: GUESS (low)
                     if (hit != 0) {
@@ -649,13 +623,13 @@ long long TESIdleManager::GetIdleToPlay(BGSActionData* actionData /* src: GUESS 
                 }
             }
         } else {
-            result = (TESIdleForm*)TESIdleManager_GetIdleForSequence(resolver, actionData, sourceRef, target);
+            result = (TESIdleForm*)TESIdleManager_GetIdleForSequence(this, actionData, sourceRef, target);
         }
         if (result != 0) {
             if ((result->data.flags & 2) != 0) {
                 actionData->sequence = result;
                 actionData->sequenceIndex = 0;
-                result = (TESIdleForm*)TESIdleManager_GetIdleForSequence(resolver, actionData, actionData->source, (Actor*)(*(void**)&actionData->target));
+                result = (TESIdleForm*)TESIdleManager_GetIdleForSequence(this, actionData, actionData->source, (Actor*)(*(void**)&actionData->target));
             }
             if (result == 0) return 0;
             char blocked = BSFixedString_EqualsNoCase(&result->animEventName, 0);  // src: GUESS (medium)
@@ -675,7 +649,6 @@ long long TESIdleManager::GetIdleToPlay(BGSActionData* actionData /* src: GUESS 
 // sub_1403b91d0: resolve/allocate a 0x40 record if a4 is null, look up obj via 1403b8e80/14024aee0, then query 1403b78d0 and validate with 1403b78b0.
 TESIdleForm* TESIdleManager::GetIdleToPlay_1403b91d0(TESObjectREFR* ref /* src: GUESS (medium) */, Actor* extra /* src: GUESS (low) */, BGSKeyword* recordIn /* src: GUESS (medium) */) {
     SKD_FN(1403b91d0);
-    Struct_1403b8390* self /* src: GUESS (low) */ = (Struct_1403b8390*)this;
     Struct_1403b91d0_record* record = (Struct_1403b91d0_record*)recordIn;  // src: GUESS (medium) (allocated 0x40 record when input is null)
     NiFormArray* refLookup;  // src: GUESS (medium) (result of 1403b8e80 lookup)
     TESIdleForm* entry;  // src: GUESS (medium) (result of 14024aee0 lookup)
@@ -688,7 +661,7 @@ TESIdleForm* TESIdleManager::GetIdleToPlay_1403b91d0(TESObjectREFR* ref /* src: 
         return nullptr;
     if (!record)
         return nullptr;
-    refLookup = TESIdleManager_GetIdleAnimRoot_b8e80(self, ref);
+    refLookup = TESIdleManager_GetIdleAnimRoot_b8e80(this, ref);
     if (!refLookup)
         return nullptr;
     entry = refLookup->GetFormAt(record->actionIndex);
@@ -827,9 +800,8 @@ NiFormArray* TESIdleManager::GetLooseIdleArray(TESIdleForm* apForm /* name src: 
 // sub_1403b92a0: returns true if a2 and a3 are non-null, sub_1403b8e80(a1,a2) is non-null, and sub_14024aee0(that, a3->[0x28]) is non-null.
 bool TESIdleManager::HasAction(Actor* obj /* src: GUESS (medium) */, BGSAction* form /* src: GUESS (medium) */) {
     SKD_FN(1403b92a0);
-    Struct_1403b8390* self /* src: GUESS (high) */ = (Struct_1403b8390*)this;
     if (obj && form) {
-        NiFormArray* result = TESIdleManager_GetIdleAnimRoot_b8e80(self, obj);  // src: GUESS (low)
+        NiFormArray* result = TESIdleManager_GetIdleAnimRoot_b8e80(this, obj);  // src: GUESS (low)
         if (result)
             // +0x28 is read as a raw uint32 here, not as the IDLE_DATA member, so keep the byte offset.
             return result->GetFormAt(*(unsigned int*)&(*(int8_t*)&form->index)) != 0;
@@ -842,10 +814,9 @@ bool TESIdleManager::HasAction(Actor* obj /* src: GUESS (medium) */, BGSAction* 
 // and submit a 4-slot request record {b ? b : c, c, d, e} to sub_1403ba2c0.
 void TESIdleManager::DispatchFormRequest(Actor* requester /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (medium) */, void* d__p, void* e__p) {
     SKD_FN(1403b9b40);
-    Struct_1403b8390* ctx /* src: GUESS (low) */ = (Struct_1403b8390*)this;
     Opaque_1403b9b40_d* d /* src: GUESS (low) */ = (Opaque_1403b9b40_d*)d__p;
     Opaque_1403b9b40_e* e /* src: GUESS (low) */ = (Opaque_1403b9b40_e*)e__p;
-    NiFormArray* handler = TESIdleManager_GetIdleAnimRoot_b8e80(ctx, requester);  // src: GUESS (medium)
+    NiFormArray* handler = TESIdleManager_GetIdleAnimRoot_b8e80(this, requester);  // src: GUESS (medium)
     if (handler != 0) {
         Struct_1403b9b40_formRec* formRec = (Struct_1403b9b40_formRec*)BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (medium) (form type 0x37 lookup)
         if (formRec != 0) {

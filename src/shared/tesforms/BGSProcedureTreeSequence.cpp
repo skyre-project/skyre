@@ -1,6 +1,7 @@
 // BGSProcedureTreeSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTreeSequence.h
 #include "types/BGSProcedureTreeOneChildExecState.h"
+#include "types/Actor.h"
 #include "types/IProcedureTreeItem.h"
 #include "types/BGSProcedureTreeProcedure.h"
 #include "types/PackageProcedureNodeState.h"
@@ -35,23 +36,6 @@ struct Struct_14048b360_p1 {
     unsigned char _pad_0[0x10];
     unsigned long long package;  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14048b360_arContext_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14048b360_arContext_b {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-}
-
-namespace {
-// Struct_14048b360_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048b360_actor {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14048b360_actor) == 0x100, "Struct_14048b360_actor layout");
 }
 
 namespace {
@@ -90,7 +74,7 @@ struct CondEvalParams {
 }
 
 // sub_140459080  name: BGSProcedureTreeSequence::~BGSProcedureTreeSequence  // src: COMMONLIB (vtable slot 0x0: ~BGSProcedureTreeSequence() override)
-// sub_140459080: calls sub_14048a880; if (deleteFlags & 1) calls sub_1415a743c(this, 0x30); returns this.
+// sub_140459080: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureTreeSequence* BGSProcedureTreeSequence::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140459080);
     BGSProcedureTreeBranch_dtor(this);
@@ -108,7 +92,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     Struct_14048b360_state* state = (Struct_14048b360_state*)arContext[1];  // src: GUESS (medium)
     BGSProcedureTreeProcedure* node = nullptr;  // src: GUESS (medium)
     u64 actor = **arContext;  // src: GUESS (medium)
-    PackageProcedureNodeState* pkgInfo = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_actor*)actor)->currentProcess);  // src: GUESS (low)
+    PackageProcedureNodeState* pkgInfo = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Actor*)actor)->currentProcess);  // src: GUESS (low)
     u64 pkgSub = pkgInfo ? (u64)pkgInfo->package : 0;  // src: GUESS (low)
 
     if ((u64)state->execState != 0 && ((Struct_14048b360_arContext*)(*arContext))->isReevaluating == 0) {
@@ -177,7 +161,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     stepArgs.unk12 = successCompletes;
     ((void (*)(char*, StepArgs*))(*(const IProcedureTreeItem_vtbl**)node)->Process)((char*)node, &stepArgs);
 
-    PackageProcedureNodeState* pkgInfoAfter = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_arContext_b*)(**arContext))->currentProcess);  // src: GUESS (low)
+    PackageProcedureNodeState* pkgInfoAfter = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Actor*)(**arContext))->currentProcess);  // src: GUESS (low)
     u64 pkgSubAfter = pkgInfoAfter ? (u64)pkgInfoAfter->package : 0;  // src: GUESS (low)
 
     if (pkgInfoAfter == pkgInfo && pkgSubAfter == pkgSub && (uint8_t)stepArgs.unk10 != 0) {
@@ -189,7 +173,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
             nextIdx = 0;
         }
         if (cont) {
-            AIProcess_SetSandboxLocation(*(char**)&((Struct_14048b360_arContext_b*)(**arContext))->currentProcess, nullptr);
+            AIProcess_SetSandboxLocation(*(char**)&((Actor*)(**arContext))->currentProcess, nullptr);
             BGSProcedureTreeOneChildExecState_SetChildState((char*)state, 0, arContext);
             state->childIndex = nextIdx;
         } else {

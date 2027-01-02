@@ -5,50 +5,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140cc4c40_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cc4c40_v14 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc4c40_v14) == 0x18, "Struct_140cc4c40_v14 layout");
-}
-
-namespace {
-// Struct_140cc4c40_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cc4c40_v20 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int stampOut;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc4c40_v20) == 0x18, "Struct_140cc4c40_v20 layout");
-}
-
-namespace {
-// Struct_140cc4c40_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc4c40_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc4c40_Value) == 0x20, "Struct_140cc4c40_Value layout");
-}
-
-namespace {
-// Struct_140cc4c40_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc4c40_v19 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc4c40_v19) == 0x20, "Struct_140cc4c40_v19 layout");
-}
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a8e0;
@@ -59,8 +17,8 @@ extern "C" void sub_140cc8ea0(long long shapeA, long long shapeB, void* bToA, lo
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */, long long shapeB /* src: GUESS (medium) */, void* transform /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, long long cacheA /* src: GUESS (medium) */, long long cacheB /* src: GUESS (medium) */, long long collisionOut /* src: GUESS (medium) */, int solveFlags /* src: GUESS (medium) */, long long resultOut /* src: GUESS (medium) */) {
-    Struct_140cc4c40_Value* Value;
-    Struct_140cc4c40_v14* unk08;
+    hkMonitorStream* Value;
+    hkMonitorStream__TimerCommand* unk08;
     unsigned long long timeStamp;
     // retail builds ONE 0x90-byte record at rsp+0x30 and passes its address to sub_140cc5310:
     // {+0x00 a3[0..3], +0x40 splat(a4), +0x50 a4*a4, +0x58 a1, +0x60 a2, +0x68 int 0, +0x70 a5, +0x78 a6,
@@ -82,17 +40,17 @@ extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */
     Rec rec;
     unsigned int result;
     void* timerArgument;
-    Struct_140cc4c40_v19* monitorStream;
-    Struct_140cc4c40_v20* timerCommand;
+    hkMonitorStream* monitorStream;
+    hkMonitorStream__TimerCommand* timerCommand;
     unsigned long long stampOut;
 
-    Value = (Struct_140cc4c40_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    unk08 = (Struct_140cc4c40_v14*)Value->writeCursor;
-    if ((unsigned long long)unk08 < Value->bufferEnd) {
-        unk08->timerName = str_TtPenetration;
+    Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    unk08 = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
+        unk08->name = str_TtPenetration;
         timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->writeCursor = (unsigned long long)&unk08->nextRecord;
+        Value->end = (char *)(unsigned long long)&unk08->next;
     }
     rec.v23[0] = ((__m128*)transform)[0];
     rec.v23[2] = ((__m128*)transform)[2];
@@ -112,13 +70,13 @@ extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */
         sub_140cc8ea0(shapeA, shapeB, transform, cacheA, cacheB, resultOut);
         result = 1;
     }
-    monitorStream = (Struct_140cc4c40_v19*)TlsGetValue(hkMonitorStream_m_instance);
-    timerCommand = (Struct_140cc4c40_v20*)monitorStream->timerCommand;
-    if ((unsigned long long)timerCommand < monitorStream->bufferEnd) {
-        timerCommand->timerName = str_Et;
+    monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    timerCommand = (hkMonitorStream__TimerCommand*)monitorStream->end;
+    if ((unsigned long long)timerCommand < ((unsigned long long)monitorStream->capacityMinusPadding)) {
+        timerCommand->name = str_Et;
         stampOut = __rdtsc();
-        timerCommand->stampOut = stampOut;
-        monitorStream->timerCommand = (unsigned long long)&timerCommand->nextRecord;
+        timerCommand->timeStamp = stampOut;
+        monitorStream->end = (char *)(unsigned long long)&timerCommand->next;
     }
     return result;
 }

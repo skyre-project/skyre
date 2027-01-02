@@ -12,6 +12,5 @@ extern "C" char** sub_140cfb060(ButtonEvent* self, int deviceType /* src: GUESS 
     self->value = value0;
     self->device = deviceType;
     self->idCode = buttonCode;
-    Opaque_140cfb060_v6** userEventName = (Opaque_140cfb060_v6**)InputEvent_QUserEvent_7eed0();
-    return BSFixedString_assign_b11e0((char**)&self->userEvent, (char**)userEventName);
+    return BSFixedString_assign_b11e0((char**)&self->userEvent, (char**)((Opaque_140cfb060_v6**)InputEvent_QUserEvent_7eed0()));
 }

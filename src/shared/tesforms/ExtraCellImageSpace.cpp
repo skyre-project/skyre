@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c4d0  name: ExtraCellImageSpace::~ExtraCellImageSpace  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraCellImageSpace())
-// BSExtraData scalar deleting destructor: set vtable, conditionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraCellImageSpace::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c4d0);
     ExtraCellImageSpace* self /* src: GUESS (medium) */ = this;

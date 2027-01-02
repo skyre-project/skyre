@@ -1,6 +1,8 @@
 // BSTreeNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTreeNode.h
+#include <math.h>
 #include "types/NiCloningProcess.h"
+#include "types/BSResourceLocationTreeNode.h"
 struct NiAVObject;
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
@@ -123,21 +125,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 struct MemoryManager;
 struct NiRefObject;
 namespace {
-// Struct_1414e9450_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e9450_target {
-    unsigned char _pad_0[0x124];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e9450_target) == 0x126, "Struct_1414e9450_target layout");
-}
-namespace {
-// Struct_1414e9450_nodeArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e9450_nodeArray {
-    void* firstChild;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e9450_nodeArray) == 0x8, "Struct_1414e9450_nodeArray layout");
-}
-namespace {
 // Struct_1414e9450_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e9450_resolved {
     unsigned char _pad_0[0x118];
@@ -200,7 +187,7 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
             coeffRow[2] = ((K1 * M[7]) + (K0 * M[6])) + (K2 * M[8]);
             float px = particleSlot[-3];
             float py = particleSlot[-2];
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((px * px) + (py * py))));
+            float len = sqrtf((px * px) + (py * py));
             float nx, ny;
             if (len > 0.000001f) {
                 float inv = 1.0f / len;
@@ -421,7 +408,6 @@ BSTreeNode* BSTreeNode::Construct() {
 }
 
 // sub_1414e9310  name: BSTreeNode::~BSTreeNode  // src: FO4_PDB (order: between 1414e8f80 and 1414e9650; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 153, here 179)
-// sub_1414e9310: BSTreeNode-style teardown: reset vtable, release two member slots, tail-call base dtor.
 void BSTreeNode::Destruct() {
     SKD_FN(1414e9310);
     (*(void**)this) = BSTreeNode_vftable;
@@ -582,11 +568,11 @@ void BSTreeNode::KillSkinnedTreeData() {
             Struct_1414e9450_resolved* resolved = (Struct_1414e9450_resolved*)(*(char* (**)(char*))(*(char**)firstChild + 0x18))(firstChild);  // src: GUESS (medium) vfunc 0x18 result
             if (resolved) {
                 if (resolved->childCount != 0) {
-                    Struct_1414e9450_nodeArray* nodeArray = (Struct_1414e9450_nodeArray*)resolved->nodeArray;  // src: GUESS (medium) array of nodes
-                    Struct_1414e9450_target* target = (Struct_1414e9450_target*)nodeArray->firstChild;  // src: GUESS (medium) first node in array
+                    BSResourceLocationTreeNode* nodeArray = (BSResourceLocationTreeNode*)resolved->nodeArray;  // src: GUESS (medium) array of nodes
+                    NiNode* target = (NiNode*)nodeArray->firstChild;  // src: GUESS (medium) first node in array
                     *(char**)&this->switchNode = (char*)target;
                     if (target) {
-                        if (target->childCount > 1) {
+                        if (target->children.size > 1) {
                             NiRefObject* firstHolder = 0;  // src: GUESS (medium) refcounted out-value
                             (*(void (**)(char*, unsigned, char**))(*(char**)target + 0x1c8))((char*)target, 0, (char**)&firstHolder);
                             unsigned count = this->switchNode->children.freeIdx;  // src: GUESS (medium) child count

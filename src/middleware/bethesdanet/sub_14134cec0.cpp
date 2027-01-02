@@ -5,15 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14134cec0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14134cec0_a1 {
-    unsigned char _pad_0[0x23028];
-    unsigned char callback[0x8];  // 23028  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14134cec0_a1) == 0x23030, "Struct_14134cec0_a1 layout");
-}
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_14134cec0_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
@@ -98,7 +90,7 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_14134cec0(Struct_14134cec0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134cec0_a3* response /* src: GUESS (medium) */) {
+extern "C" void** sub_14134cec0(bnet__Request* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134cec0_a3* response /* src: GUESS (medium) */) {
     const char* jsonNode = reinterpret_cast<const char*>(out);
     bnet_Request_KeepResponse_4d290(self, response);
     long long errStatus = bnet_Mods_MapError(

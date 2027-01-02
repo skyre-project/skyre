@@ -1,5 +1,6 @@
 // MovementStateTweener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementStateTweener.h
+#include <math.h>
 #include "static_fixed_name.h"
 #include "types/MovementControllerAI.h"
 #include "types/IMovementQueryTweener.h"
@@ -234,7 +235,6 @@ void MovementStateTweener::DoGetEulerAngles(float* out /* src: GUESS (medium) */
 }
 
 // sub_141233870  name: MovementStateTweener::DoGetMovementSpeed  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x5 of IMovementState; the LE vtable of the class has 19 slots, here 20; between two slots with known names the same number is open, and this is the function there)
-// sub_141233870: cloned from sub_141234530 (same instruction shape; address references re-pointed by shapeclone.py)
 // Calls a vtable method on a sub-object, builds a 3x3 matrix via sub_14120e350, and returns the length of a transformed offset vector (or forwards a virtual call's float result).
 float MovementStateTweener::GetTweenDistance() {
     SKD_FN(141233870);
@@ -269,7 +269,7 @@ float MovementStateTweener::GetTweenDistance() {
         float dy = (mat[3] * dirX + mat[4] * dirY + mat[5] * dirZ) * scale - offset.y;  // src: GUESS (low)
         float dz = (mat[6] * dirX + mat[7] * dirY + mat[8] * dirZ) * scale - offset.z;  // src: GUESS (low)
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-        return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        return sqrtf(distSq);
     } else {
         // Fallback: forward the owner's virtual float result.
         return owner->DoGetMovementSpeed();
@@ -342,7 +342,7 @@ void MovementStateTweener::DoGetMovementRotation(char* out /* src: GUESS (low) *
 }
 
 // sub_141233dc0  name: MovementStateTweener::~MovementStateTweener  // src: GUESS (confidence: high) (dtor body, conditional delete on flag bit 0)
-// sub_141233dc0: MovementStateTweener dtor (+ conditional delete, size 0x28)
+// sub_141233dc0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementStateTweener* MovementStateTweener::DeletingDtor(unsigned int freeFlags /* src: GUESS (high) */) {
     SKD_FN(141233dc0);
     (*(void**)this) = MovementStateTweener_vftable;

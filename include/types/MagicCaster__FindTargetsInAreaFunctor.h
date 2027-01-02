@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct TESBoundObject;
+struct MagicCaster;
+struct EffectItem;
 struct Effect;  // classhdr: method type
 struct Actor;  // classhdr: method type
 struct MagicCaster__FindTargetsInAreaFunctor {
@@ -13,12 +16,12 @@ struct MagicCaster__FindTargetsInAreaFunctor {
     SKD_METHOD int sub_1405cf950(Actor* candidate /* src: GUESS (medium) */); // sub_1405cf950
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* caster;                            // 00  // src: FO4_PDB (confidence: medium) (MagicCaster::FindTargetsInAreaFunctor::rCaster)
+    MagicCaster* caster;                     // 00  // src: FO4_PDB (confidence: medium) (MagicCaster::FindTargetsInAreaFunctor::rCaster)  // type src: FO4_PDB
     void* target;                            // 08  // src: FO4_PDB (confidence: medium) (MagicCaster::FindTargetsInAreaFunctor::pTarget)
-    void* effectItem;                        // 10  // src: FO4_PDB (confidence: high) FindTargetsInAreaFunctor::pEffectItem (same run of constructor fields; spell effect item read for its area)
+    EffectItem* effectItem;                  // 10  // src: FO4_PDB (confidence: high) FindTargetsInAreaFunctor::pEffectItem (same run of constructor fields; spell effect item read for its area)  // type src: FO4_PDB
     void* dominantEffect;                    // 18  // src: FO4_PDB (confidence: high) FindTargetsInAreaFunctor::pDominantEffect (same slot of the constructor and the field run lines up with the same offsets)
     void* spell;                             // 20  // src: FO4_PDB (confidence: high) FindTargetsInAreaFunctor::pSpell (same slot of the constructor and the field run lines up with the same offsets)
-    void* sourceObject;                      // 28  // src: GUESS (confidence: medium) (copied into the add target data in the slot that holds the source)
+    TESBoundObject* sourceObject;            // 28  // src: GUESS (confidence: medium) (copied into the add target data in the slot that holds the source)  // type src: FO4_PDB
     void* actorCaster;                       // 30  // src: FO4_PDB (confidence: high) FindTargetsInAreaFunctor::pActorCaster (set from GetCasterAsActor at the end of the constructor in both)
     float effectivenessMult;                 // 38  // src: FO4_PDB (confidence: high) FindTargetsInAreaFunctor::fEffectivenessMult (same slot of the constructor and the field run lines up with the same offsets)
     unsigned char _pad_3C[0x4];

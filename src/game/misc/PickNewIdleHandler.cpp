@@ -21,7 +21,7 @@ char PickNewIdleHandler::executeHandler(Actor* actor /* src: GUESS (high) */) {
 }
 
 // sub_1407d4450  name: PickNewIdleHandler::~PickNewIdleHandler  // src: GUESS (confidence: high) (restores base vtable, then conditionally frees 0x10-byte object when bit 0 set)
-// sub_1407d4450: IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (vtbl store, optional sized free)
+// sub_1407d4450: Destroys the handler; the caller's flag says whether its memory is freed too.
 PickNewIdleHandler* PickNewIdleHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1407d4450);
     // Restore the base vtable, then free the 0x10-byte object when bit 0 (delete) is set.

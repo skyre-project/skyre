@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with QueuedCharacter.cpp.
 #include "mem_context.h"
 #include "types/BSHandleRefObject.h"
+#include "types/QueuedHead.h"
 #include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "types/Actor.h"
@@ -16,27 +17,6 @@
 #include "types/TESObjectCELL.h"
 #include "types/TESRace.h"
 #include "types/QueuedFile.h"
-
-namespace {
-// Struct_140198db0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140198db0_ref {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140198db0_ref) == 0x1B, "Struct_140198db0_ref layout");
-}
-
-namespace {
-// Struct_140198db0_qn: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140198db0_qn {
-    unsigned char _pad_0[0x38];
-    int refHandle;  // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-};
-static_assert(sizeof(Struct_140198db0_qn) == 0x50, "Struct_140198db0_qn layout");
-}
 
 namespace {
 // Struct_140198db0_refToRelease: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -112,7 +92,7 @@ void QueuedCharacter::FinishLoad() {
 
         if (dbHandle != 0) {
             unsigned char cullFlag = 0;  // src: GUESS (medium) (culling flags for scene bind)
-            Character* character = (Character*)((((Struct_140198db0_ref*)ref)->formType == '>') ? ref : 0);  // src: GUESS (medium) (character-type ref)
+            Character* character = (Character*)((((TESObjectREFR*)ref)->formType == '>') ? ref : 0);  // src: GUESS (medium) (character-type ref)
             if (character->parentCell != nullptr && ((character->parentCell->formFlags >> 0xd) & 1) != 0 &&
                 character->Get3D2() == nullptr) {
                 if (character->UpdateSkyCellSkin() != 0)
@@ -139,9 +119,9 @@ void QueuedCharacter::FinishLoad() {
                     int kv = *pk;
                     QueuedFile_ctor(qn, keyv, this);
                     qn[0] = (long long)vtbl_1417ef560;
-                    ((Struct_140198db0_qn*)qn)->refHandle = kv;
-                    ((Struct_140198db0_qn*)qn)->unk40 = 0;
-                    ((Struct_140198db0_qn*)qn)->unk48 = 0;
+                    ((QueuedHead*)qn)->refHandle = kv;
+                    ((QueuedHead*)qn)->faceGenNiNode = 0;
+                    ((QueuedHead*)qn)->faceGenGeomEntry = 0;
                     headFile = qn;
                 }
                 if (headFile != 0)

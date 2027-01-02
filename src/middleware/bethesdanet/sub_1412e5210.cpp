@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e5210_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,15 +21,6 @@ struct Struct_1412e5210_p {
     unsigned long long unk4B8;  // 4B8
 };
 static_assert(sizeof(Struct_1412e5210_p) == 0x4C0, "Struct_1412e5210_p layout");
-}
-
-namespace {
-// Struct_1412e5210_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e5210_mgr {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e5210_mgr) == 0x1A78, "Struct_1412e5210_mgr layout");
 }
 
 namespace {
@@ -124,8 +116,8 @@ extern "C" char* sub_1412e5210(char* self /* src: GUESS (medium) */, unsigned lo
             SP sp_arg2(sp);
             void* task = BNetUGCModReportRequest_ctor(mem, &sp_arg2, reportInfo, &h);
             TaskHolder th(task, &bnet_DeleteObject_d7700);
-            Struct_1412e5210_mgr* mgr = (Struct_1412e5210_mgr*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(mgr->network, self, &th);
+            bnet__GlobalContext* mgr = (bnet__GlobalContext*)bnet_GetGlobalContext();
+            bnet_Network_StartRequest((char *)mgr->network, self, &th);
             if (th.del)
                 th.del(th.p);
             th.p = 0;

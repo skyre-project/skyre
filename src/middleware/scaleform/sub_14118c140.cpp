@@ -2,26 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Swaps refcounted child pointers on `a1` (+0x38/+0x40) after a sequence of vtable calls; returns success.
 #include "types/GVClass_141ab7728.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <string.h>
-
-namespace {
-// Struct_14118c140_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14118c140_a3 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14118c140_a3) == 0xC, "Struct_14118c140_a3 layout");
-}
-
-namespace {
-// Struct_14118c140_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14118c140_a4 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14118c140_a4) == 0xC, "Struct_14118c140_a4 layout");
-}
 
 namespace {
 // Struct_14118c140_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -91,7 +74,7 @@ static_assert(sizeof(Struct_14118c140_v11) == 0x78, "Struct_14118c140_v11 layout
 extern "C" void GRenderTargetD3D1x_ReleaseTargets(void* self);  // 14118ebd0
 extern "C" void GTexture_CallHandlers(void* self, int flag);  // 1411a4490
 
-extern "C" char sub_14118c140(GVClass_141ab7728* self /* src: GUESS (medium) */, Struct_14118c140_a2* object /* src: GUESS (low) */, Struct_14118c140_a3* primaryTarget /* src: GUESS (low) */, Struct_14118c140_a4* fallbackTarget /* src: GUESS (low) */) {
+extern "C" char sub_14118c140(GVClass_141ab7728* self /* src: GUESS (medium) */, Struct_14118c140_a2* object /* src: GUESS (low) */, CountedObject* primaryTarget /* src: GUESS (low) */, CountedObject* fallbackTarget /* src: GUESS (low) */) {
     GRenderTargetD3D1x_ReleaseTargets(self);
     if (object)
         _InterlockedExchangeAdd((volatile long*)&object->refCount, 1);

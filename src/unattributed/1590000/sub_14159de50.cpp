@@ -1,23 +1,23 @@
 // name: BSStreamSystemUtility::QInstance  // src: GUESS (confidence: high) (returns the function static BSStreamSystemUtility, registering its destructor on first use)
 #include <intrin.h>
+#include "skd.h"
 #include "global_names.h"  // global names
-
-extern "C" int DAT_143699e78;
-extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_1420d9820[];
-extern "C" void sub_1417c7480(void);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" char DAT_141b522f8[];
 
 // Lazily initialises the object at DAT_1420d9820 once per guard (double-checked, call_once style).
+extern "C" void SKD_BY_ADDRESS(14159ed70)();
+
+namespace {
+struct StaticStreamUtility {
+    const void* vtable;  // 00
+    void* unk08;
+    void (*unk10)();
+    constexpr StaticStreamUtility() : vtable(BSStreamSystemUtility_vftable), unk08(nullptr), unk10(&SKD_BY_ADDRESS(14159ed70)) {}
+    __forceinline ~StaticStreamUtility() { vtable = BSStreamSystemUtility_vftable; }
+};
+}
+
 extern "C" void*** sub_14159de50() {
-    if (GetLazyStaticInstance_guard <= *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08))
-        return (void***)g_BSStreamSystemUtility;
-    crt_Init_thread_header(&GetLazyStaticInstance_guard);
-    if (GetLazyStaticInstance_guard != -1)
-        return (void***)g_BSStreamSystemUtility;
-    crt_atexit(sub_1417c7480);
-    crt_Init_thread_footer(&GetLazyStaticInstance_guard);
-    return (void***)g_BSStreamSystemUtility;
+    static StaticStreamUtility utility;
+    return (void***)&utility;
 }

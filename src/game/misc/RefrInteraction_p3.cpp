@@ -2299,29 +2299,12 @@ struct Struct_14078c720_data {
 static_assert(sizeof(Struct_14078c720_data) == 0x58, "Struct_14078c720_data layout");
 }
 namespace {
-// Struct_14078c720_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14078c720_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14078c720_unk20) == 0x10, "Struct_14078c720_unk20 layout");
-}
-namespace {
 // Struct_14078c720_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078c720_self {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14078c720_self) == 0x20, "Struct_14078c720_self layout");
-}
-namespace {
-// Struct_14078c720_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078c720_refB {
-    unsigned char _pad_0[0x20];
-    Struct_14078c720_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14078c720_refB) == 0x30, "Struct_14078c720_refB layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
@@ -2338,13 +2321,6 @@ static_assert(sizeof(Struct_14078c850_unk00) == 0x68, "Struct_14078c850_unk00 la
 namespace {
 // Struct_14078c850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of RefrInteraction at the same offsets
-struct Struct_14078c850_self {
-    Struct_14078c850_unk00* _refCount;  // 00  src: GUESS (low) (field of RefrInteraction)
-    unsigned char _pad_8[0x10];
-    char synced;  // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_14078c850_self) == 0x20, "Struct_14078c850_self layout");
 }
 namespace {
 // Struct_14078c540_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -2473,12 +2449,12 @@ long long RefrInteraction::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
     if (refA && ((_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) - 1) & 0x3ff) == 0)
         static_cast<BSHandleRefObject&>(*refA).DeleteThis();
     int handleB = self->size;  // src: GUESS (low)
-    Struct_14078c720_refB* resolvedB = 0;  // src: GUESS (low)
+    TESObjectREFR* resolvedB = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer(&handleB, &resolvedB);
-    Struct_14078c720_refB* refB = resolvedB;  // src: GUESS (low)
+    TESObjectREFR* refB = resolvedB;  // src: GUESS (low)
     saveBuffer->WriteTag3((unsigned long long)refB);
-    if (refB && ((_InterlockedExchangeAdd((volatile long*)&refB->refCount, -1) - 1) & 0x3ff) == 0)
-        ((NiRefObject*)&refB->handleRefObject)->DeleteThis();
+    if (refB && ((_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) - 1) & 0x3ff) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refB))->DeleteThis();
     saveBuffer->SaveDataEndian(((Struct_14078c720_self*)self)->unk18, 1);
     return (*(long long (**)(void*, void*))((Struct_14078c720_data*)self->data)->unk50)(self, saveBuffer);
 }
@@ -2487,15 +2463,14 @@ long long RefrInteraction::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
 // sub_14078c850: virtual +0x60 call; if this->flag(+0x18) then tail-call virtual +0x40, else return first result
 long long RefrInteraction::FinishLoadGame() {
     SKD_FN(14078c850);
-    Struct_14078c850_self* self /* src: GUESS (medium) */ = (Struct_14078c850_self*)this;
-    long long result = (*(long long (**)(void*))(self->_refCount)->unk60)(self);  // src: GUESS (medium)
+    RefrInteraction* self /* src: GUESS (medium) */ = this;
+    long long result = (*(long long (**)(void*))((*(Struct_14078c850_unk00 **)self))->unk60)(self);  // src: GUESS (medium)
     if (self->synced)
-        return (*(long long (**)(void*))(self->_refCount)->unk40)(self);
+        return (*(long long (**)(void*))((*(Struct_14078c850_unk00 **)self))->unk40)(self);
     return result;
 }
 
 // sub_14078c540  name: RefrInteraction::RefrInteraction  // src: GUESS (confidence: high) (writes vtbl_14192d890 at offset 0, zeroes fields, returns self; called from MountInteraction::Create)
-// sub_14078c540: RefrInteraction constructor
 MountInteraction* RefrInteraction::Construct_14078c540() {
     SKD_FN(14078c540);
     void* self = (void*)this;

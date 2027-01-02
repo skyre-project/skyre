@@ -1,6 +1,7 @@
 // BShkbUtils__SaveDataRestoreFunctor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BShkbUtils__SaveDataRestoreFunctor.h
 #include "types/hkbPoseMatchingGenerator.h"
+#include "types/_nested.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/BShkbUtils__SaveDataRestoreFunctor.h"
@@ -16,6 +17,7 @@
 #include "types/hkbStateMachineProspectiveTransitionInfo.h"
 #include "types/hkbStateMachine__StateInfo.h"
 #include "types/hkbStateMachine__TransitionInfoArray.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140c3f7c0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,18 +35,6 @@ struct Struct_140c3f7c0_record {
     char* behaviorGraph;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3f7c0_record) == 0x10, "Struct_140c3f7c0_record layout");
-}
-
-namespace {
-// Struct_140c3f7c0_tbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c3f7c0_tbl {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned char sentinel[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char entries[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3f7c0_tbl) == 0x30, "Struct_140c3f7c0_tbl layout");
 }
 
 namespace {
@@ -90,13 +80,10 @@ static_assert(sizeof(Struct_140c3fea0_ctx) == 0x10, "Struct_140c3fea0_ctx layout
 }
 
 namespace {
-struct Struct_140c3fea0_table;
-}
-namespace {
 // Struct_140c3fea0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c3fea0_unk08 {
     unsigned char _pad_0[0x58];
-    Struct_140c3fea0_table* poseStateTable;  // 58  src: GUESS (medium)
+    clib::BSTScatterTable* poseStateTable;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c3fea0_unk08) == 0x60, "Struct_140c3fea0_unk08 layout");
 }
@@ -129,18 +116,6 @@ struct Struct_140c3fea0_node {
 static_assert(sizeof(Struct_140c3fea0_node) == 0x28, "Struct_140c3fea0_node layout");
 }
 
-namespace {
-// Struct_140c3fea0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3fea0_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3fea0_table) == 0x30, "Struct_140c3fea0_table layout");
-}
 namespace {
 // BSScrapArray (retail rsp+0x20/+0x38 and +0x40/+0x58): {allocator, data, capacity u32, pad, size u32 +0x18}
 struct ScrapArray {
@@ -561,14 +536,6 @@ static __forceinline void Restore(Functor* self, hkbContext* context, hkbBehavio
 namespace {
 struct Struct_140c40d00_target;
 }
-namespace {
-// Struct_140c40d00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c40d00_unk00 {
-    unsigned char _pad_0[0x58];
-    Struct_140c40d00_target* graph;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c40d00_unk00) == 0x60, "Struct_140c40d00_unk00 layout");
-}
 // Opaque_140c40d00_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c40d00_resolved;
 namespace {
@@ -598,16 +565,16 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
             char** def = (char**)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&fs.data, def);
         }
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x18);
+        clib::BSTScatterTable* tbl = (clib::BSTScatterTable*)*(uintptr_t*)((uintptr_t)this->saveData + 0x18);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
-        uintptr_t entries = *(uintptr_t*)tbl->entries;
+        uintptr_t entries = *(uintptr_t*)&tbl->entries;
         if (entries) {
             Struct_140c3f7c0_entry* entry = (Struct_140c3f7c0_entry*)(entries + 0x18ULL * (hash & (tbl->capacity - 1)));
             if (*(uintptr_t*)entry->next) {
                 while (*(char**)entry != fs.data) {
                     entry = (Struct_140c3f7c0_entry*)*(uintptr_t*)entry->next;
-                    if ((uintptr_t)entry == *(uintptr_t*)tbl->sentinel)
+                    if ((uintptr_t)entry == *(uintptr_t*)&tbl->sentinel)
                         return 1;
                 }
                 ((Struct_140c3f7c0_target*)target)->unk61 = entry->savedState;
@@ -625,16 +592,16 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
             char** def = (char**)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&fs.data, def);
         }
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x30);
+        clib::BSTScatterTable* tbl = (clib::BSTScatterTable*)*(uintptr_t*)((uintptr_t)this->saveData + 0x30);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
-        uintptr_t entries = *(uintptr_t*)tbl->entries;
+        uintptr_t entries = *(uintptr_t*)&tbl->entries;
         if (entries) {
             Struct_140c3f7c0_entry* entry = (Struct_140c3f7c0_entry*)(entries + 0x18ULL * (hash & (tbl->capacity - 1)));
             if (*(uintptr_t*)entry->next) {
                 while (*(char**)entry != fs.data) {
                     entry = (Struct_140c3f7c0_entry*)*(uintptr_t*)entry->next;
-                    if ((uintptr_t)entry == *(uintptr_t*)tbl->sentinel)
+                    if ((uintptr_t)entry == *(uintptr_t*)&tbl->sentinel)
                         return 1;
                 }
                 ((Struct_140c3f7c0_target*)target)->unk54 = *(float*)&entry->savedState;
@@ -654,16 +621,16 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
         }
         ScrapVec vec1;
         ScrapVec vec2;
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x38);
+        clib::BSTScatterTable* tbl = (clib::BSTScatterTable*)*(uintptr_t*)((uintptr_t)this->saveData + 0x38);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
-        uintptr_t entries = *(uintptr_t*)tbl->entries;
+        uintptr_t entries = *(uintptr_t*)&tbl->entries;
         if (entries) {
             Struct_140c3f7c0_entry* entry = (Struct_140c3f7c0_entry*)(entries + 0x50ULL * (hash & (tbl->capacity - 1)));
             if (*(uintptr_t*)entry->arraysNext) {
                 while (*(char**)entry != fs.data) {
                     entry = (Struct_140c3f7c0_entry*)*(uintptr_t*)entry->arraysNext;
-                    if ((uintptr_t)entry == *(uintptr_t*)tbl->sentinel)
+                    if ((uintptr_t)entry == *(uintptr_t*)&tbl->sentinel)
                         goto done_vec;
                 }
                 BSTArray_16B_CopyFrom((char*)&entry->savedState, (char*)&vec1.base);
@@ -721,16 +688,16 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
             char** def = (char**)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&fs.data, def);
         }
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x40);
+        clib::BSTScatterTable* tbl = (clib::BSTScatterTable*)*(uintptr_t*)((uintptr_t)this->saveData + 0x40);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
-        uintptr_t entries = *(uintptr_t*)tbl->entries;
+        uintptr_t entries = *(uintptr_t*)&tbl->entries;
         if (entries) {
             Struct_140c3f7c0_entry* entry = (Struct_140c3f7c0_entry*)(entries + 0x18ULL * (hash & (tbl->capacity - 1)));
             if (*(uintptr_t*)entry->next) {
                 while (*(char**)entry != fs.data) {
                     entry = (Struct_140c3f7c0_entry*)*(uintptr_t*)entry->next;
-                    if ((uintptr_t)entry == *(uintptr_t*)tbl->sentinel)
+                    if ((uintptr_t)entry == *(uintptr_t*)&tbl->sentinel)
                         return 1;
                 }
                 ((Struct_140c3f7c0_target*)target)->unk90 = entry->savedState;
@@ -743,16 +710,16 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
         void* const* def = (void* const*)InputEvent_QUserEvent_7eed0();
         FixedStr fs(def);
         BSFixedString_write((u64*)&fs.data, (const char*)(*(uintptr_t*)((Struct_140c3f7c0_target*)target)->name & ~1ULL));
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x28);
+        clib::BSTScatterTable* tbl = (clib::BSTScatterTable*)*(uintptr_t*)((uintptr_t)this->saveData + 0x28);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
-        uintptr_t entries = *(uintptr_t*)tbl->entries;
+        uintptr_t entries = *(uintptr_t*)&tbl->entries;
         if (entries) {
             Struct_140c3f7c0_entry* entry = (Struct_140c3f7c0_entry*)(entries + 0x18ULL * (hash & (tbl->capacity - 1)));
             if (*(uintptr_t*)entry->next) {
                 while (*(char**)entry != fs.data) {
                     entry = (Struct_140c3f7c0_entry*)*(uintptr_t*)entry->next;
-                    if ((uintptr_t)entry == *(uintptr_t*)tbl->sentinel)
+                    if ((uintptr_t)entry == *(uintptr_t*)&tbl->sentinel)
                         return 1;
                 }
                 ((Struct_140c3f7c0_target*)target)->unk6C = *(float*)&entry->savedState;
@@ -770,16 +737,16 @@ char BShkbUtils__SaveDataRestoreFunctor::RestoreModifier(uintptr_t record /* src
             char** def = (char**)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&fs.data, def);
         }
-        Struct_140c3f7c0_tbl* tbl = (Struct_140c3f7c0_tbl*)*(uintptr_t*)((uintptr_t)this->saveData + 0x48);
+        clib::BSTScatterTable* tbl = (clib::BSTScatterTable*)*(uintptr_t*)((uintptr_t)this->saveData + 0x48);
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
-        uintptr_t entries = *(uintptr_t*)tbl->entries;
+        uintptr_t entries = *(uintptr_t*)&tbl->entries;
         if (entries) {
             Struct_140c3f7c0_entry* entry = (Struct_140c3f7c0_entry*)(entries + 0x48ULL * (hash & (tbl->capacity - 1)));
             if (*(uintptr_t*)entry->transformNext) {
                 while (*(char**)entry != fs.data) {
                     entry = (Struct_140c3f7c0_entry*)*(uintptr_t*)entry->transformNext;
-                    if ((uintptr_t)entry == *(uintptr_t*)tbl->sentinel)
+                    if ((uintptr_t)entry == *(uintptr_t*)&tbl->sentinel)
                         return 1;
                 }
                 __m128i chunk0 = _mm_loadu_si128((const __m128i*)&entry->savedState);  // src: GUESS (low)
@@ -807,7 +774,7 @@ char BShkbUtils__SaveDataRestoreFunctor::RestorePoseState(char* ctx /* src: GUES
     Out out;  // src: GUESS (medium)
     Handle h;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
-    Struct_140c3fea0_table* table;  // src: GUESS (medium)
+    clib::BSTScatterTable* table;  // src: GUESS (medium)
     Struct_140c3fea0_node* node;  // src: GUESS (medium)
     const char* key;  // src: GUESS (medium)
 
@@ -826,8 +793,8 @@ char BShkbUtils__SaveDataRestoreFunctor::RestorePoseState(char* ctx /* src: GUES
     table = ((Struct_140c3fea0_unk08*)this->saveData)->poseStateTable;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)h.s);
 
-    if (table->buckets) {
-        char* base = (char*)table->buckets;  // src: GUESS (medium)
+    if (table->entries) {
+        char* base = (char*)table->entries;  // src: GUESS (medium)
         // Bucket index from the hash, then walk the collision chain linked via +0x20.
         unsigned long long idx = (unsigned long long)(table->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         node = (Struct_140c3fea0_node*)(base + idx * 40);
@@ -858,7 +825,7 @@ LABEL_11:
 }
 
 // sub_140c407f0  name: BShkbUtils::SaveDataRestoreFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BShkbUtils::GraphInspectionFunctor; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// sub_140c407f0: GraphInspectionFunctor scalar deleting dtor (set vptr; if (flags&1) free)
+// sub_140c407f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BShkbUtils__SaveDataRestoreFunctor* BShkbUtils__SaveDataRestoreFunctor::Destruct_140c407f0(unsigned char flags /* src: GUESS (high) */) {
     SKD_FN(140c407f0);
     *(void**)this = BShkbUtils_GraphInspectionFunctor_vftable;
@@ -938,7 +905,7 @@ struct StateSwitchGraph {
 // body: MUDCRAB (gamebryo/nianimation/BShkbUtils__SaveDataRestoreFunctor_c40d00.cpp)
 void BShkbUtils__SaveDataRestoreFunctor::SetMachineState(hkbContext* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(140c40d00);
-    StateSwitchGraph* graph = (StateSwitchGraph*)((Struct_140c40d00_unk00*)state->character)->graph;
+    StateSwitchGraph* graph = (StateSwitchGraph*)state->character->behaviorGraph;
     hkbBehaviorGraph* behavior = (hkbBehaviorGraph*)*(char**)&(*(uint64_t*)&state->behavior);
     // the switch runs without a current behavior in the context
     *(char**)&(*(uint64_t*)&state->behavior) = 0;

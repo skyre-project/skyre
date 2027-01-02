@@ -69,17 +69,6 @@ struct Struct_1401ff100_entry {
 static_assert(sizeof(Struct_1401ff100_entry) == 0x141, "Struct_1401ff100_entry layout");
 }
 namespace {
-// Struct_1401ff100_handlerTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ff100_handlerTable {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401ff100_handlerTable) == 0x128, "Struct_1401ff100_handlerTable layout");
-}
-namespace {
 // Struct_1401ff100_activeHandler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ff100_activeHandler {
     void* unk00;  // 00
@@ -248,9 +237,8 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
 // with req = {src, force|DAT_1420792e8, src+0xc0 > 0, self+0xc, self+0x10, self+8, self+4, 0, extra}.
 void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, bool force /* src: GUESS (high) */, u64 extra /* src: GUESS (medium) */) {
     SKD_FN(1401fef30);
-    Struct_1401fee00* self = (Struct_1401fee00*)this;
     AutoMemContext tag(MC_RENDER_DECAL);  // src: GUESS (low)
-    self->unk14 = 1;
+    this->finalize = 1;
     if (bDecals_Decals) {
         char* owner = (char*)data->avObject;  // src: GUESS (medium)
         if (owner) {
@@ -261,14 +249,14 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) *
             if (dist <= fDecalLOD0_Display || data->modelSpace || force) {
                 NiNode* target = (NiNode*)(((void* (*)(char*))(*(const NiObject_vtbl**)owner)->AsNode)(owner));  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 if (target) {
-                    u32 c = self->unk08, b = self->skinnedDecalCount, a = self->simpleDecalCount;  // src: GUESS (low)
+                    u32 c = this->unk08, b = this->skinnedDecalCount, a = this->validSimpleDecalCount;  // src: GUESS (low)
                     Req r;  // src: GUESS (medium)
                     r.src = (float*)data;
                     r.has = data->sceneGraphIndex > 0;
                     r.a = a;
                     r.b = b;
                     r.c = c;
-                    r.d = self->unk04;
+                    r.d = this->unk04;
                     r.e = 0;
                     r.extra = extra;
                     r.flag = bForceAllDecals_Decals | (u8)force;
@@ -283,14 +271,14 @@ void BGSDecalManager::AddDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) *
 // sub_1401ff100: pick the active handler for an entry, create a record for it and queue it under a spin lock
 int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src: LE_MAP (type) */, char noRangeCheck /* src: GUESS (low) */) {
     SKD_FN(1401ff100);
-    Struct_1401ff100_handlerTable* handlerTable = (Struct_1401ff100_handlerTable*)((BSTriShape*)data->avObject)->parent;  // src: GUESS (medium)
+    NiNode* handlerTable = ((BSTriShape*)data->avObject)->parent;  // src: GUESS (medium)
     if (!handlerTable) return -1;
     Struct_1401ff100_activeHandler* activeHandler = 0;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
-    if (handlerTable->childCount) {
+    if (handlerTable->children.freeIdx) {
         do {
             if (activeHandler) break;
-            Struct_1401ff100_entry* entry = (Struct_1401ff100_entry*)((char**)handlerTable->children)[idx];  // src: GUESS (medium)
+            Struct_1401ff100_entry* entry = (Struct_1401ff100_entry*)((char**)handlerTable->children.data)[idx];  // src: GUESS (medium)
             if (entry) {
                 if (((NiObject*)entry)->GetRTTI() == g_BGSDecalManager_InitializeNonSkinnedDecal_data) {
                     activeHandler = (Struct_1401ff100_activeHandler*)entry;
@@ -298,7 +286,7 @@ int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA* data /* src:
                 }
             }
             ++idx;
-        } while (idx < handlerTable->childCount);
+        } while (idx < handlerTable->children.freeIdx);
     }
     char ok = 1;  // src: GUESS (low)
     // range check: skipped when noRangeCheck is set or no handler was picked

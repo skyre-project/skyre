@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d0f5e0: query via vtable on a1->+0x10 with optional meta check, store result byte and state into a1->+8 object, release refcount.
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140d0f6e0.h"
 #include "types/Struct_140d0f5e0.h"
 #include <windows.h>
-
-namespace {
-// Struct_140d0f5e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0f5e0_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f5e0_v9) == 0x14, "Struct_140d0f5e0_v9 layout");
-}
 
 struct Obj;
 
@@ -58,8 +50,8 @@ extern "C" int sub_140d0f5e0(GASFnCall* object /* src: GUESS (low) */) {
     GASValue_DropRefs((unsigned char*)resultValueAgain);
     resultValueAgain->boolValue = found;
     resultValueAgain->valueType = 2;
-    Struct_140d0f5e0_v9* keyNode = (Struct_140d0f5e0_v9*)propertyName;
-    if (--keyNode->refCount == 0)
+    GASStringNode* keyNode = (GASStringNode*)propertyName;
+    if (--keyNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)keyNode);
     return result;
 }

@@ -1,6 +1,8 @@
 // StatsMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/StatsMenu.h
 #include "types/FixedStrings.h"
+#include "types/BSUIMessageData.h"
+#include "types/BGSPerk.h"
 #include "slot_call.h"
 #include "polymorphic_object.h"
 #include "types/LegendarySkillResetConfirmCallback.h"
@@ -123,16 +125,6 @@ struct Struct_onUpdate_onUpdate {
 }
 
 namespace {
-// Struct_onUpdate_pos: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_onUpdate_pos {
-    unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
-};
-}
-
-namespace {
 // Struct_onHide_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_onHide_data {
     unsigned char _pad_0[0x18];
@@ -157,14 +149,6 @@ struct Struct_Str_strData {
 }
 
 namespace {
-// Struct_140976a50_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140976a50_x10 {
-    unsigned char _pad_0[0x18];
-    char* userEvent;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140975ff0_updateScene_e: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140975ff0_updateScene_e {
     unsigned char _pad_0[0x8];
@@ -172,15 +156,6 @@ struct Struct_140975ff0_updateScene_e {
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_140975ff0_updateScene_e) == 0x10, "Struct_140975ff0_updateScene_e layout");
-}
-
-namespace {
-// Struct_140975ff0_updateScene_g: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140975ff0_updateScene_g {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_140975ff0_updateScene_g) == 0x38, "Struct_140975ff0_updateScene_g layout");
 }
 
 namespace {
@@ -196,16 +171,6 @@ struct Struct_140975ff0_updateScene_n {
     signed char unk60;  // 60
 };
 static_assert(sizeof(Struct_140975ff0_updateScene_n) == 0x68, "Struct_140975ff0_updateScene_n layout");
-}
-
-namespace {
-// Struct_140976a50_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140976a50_data {
-    unsigned char _pad_0[0x10];
-    char* name;  // +10  src: GUESS (medium)
-    unsigned char eventTarget[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140976a50_data) == 0x20, "Struct_140976a50_data layout");
 }
 
 namespace {
@@ -245,15 +210,6 @@ struct Struct_140975ff0_v14 {
 static_assert(sizeof(Struct_140975ff0_v14) == 0x28, "Struct_140975ff0_v14 layout");
 }
 
-namespace {
-// Struct_140978580_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140978580_DAT_143210e38 {
-    unsigned char _pad_0[0x4];
-    float cursorX;  // 04  src: GUESS (low) (field of MenuCursorState)
-};
-static_assert(sizeof(Struct_140978580_DAT_143210e38) == 0x8, "Struct_140978580_DAT_143210e38 layout");
-}
-
 // Opaque_140978370_a_event: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140978370_a_event;
 
@@ -271,15 +227,6 @@ struct Opaque_140978580_v47;
 
 // Opaque_14097fa20_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14097fa20_item;
-
-namespace {
-// Struct_140978580_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140978580_v35 {
-    unsigned char _pad_0[0x50];
-    void* starNode;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140978580_v35) == 0x58, "Struct_140978580_v35 layout");
-}
 
 namespace {
 // Struct_140978580_v85: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -302,18 +249,6 @@ struct Struct_140978580_v45 {
     void* menu;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140978580_v45) == 0x18, "Struct_140978580_v45 layout");
-}
-
-namespace {
-// Struct_14097eef0_targetArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14097eef0_targetArr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int size;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14097eef0_targetArr) == 0x18, "Struct_14097eef0_targetArr layout");
 }
 
 namespace {
@@ -612,8 +547,8 @@ __forceinline void updateScene(char* self) {
                 continue;
         }
         n = ((char**)((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk2C0)[i];
-        Struct_140975ff0_updateScene_g* g = (Struct_140975ff0_updateScene_g*)((Struct_140975ff0_updateScene_n*)n)->unk50;
-        if (g && !g->unk30) {
+        NiNode* g = (NiNode*)((Struct_140975ff0_updateScene_n*)n)->unk50;
+        if (g && !g->parent) {
             IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(n, g);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(n, 0.0f);
             BSRandom* random = QInstance<BSRandom>();
@@ -836,9 +771,9 @@ tail: {
     char* pos = *(char**)&((StatsMenu*)self)->cameraPosition;
     char* cam = *(char**)&((StatsMenu*)self)->camera;
     if (pos && cam && *(unsigned*)&((StatsMenu*)self)->menuState - 2 <= 1) {
-        *(unsigned*)&((NiAVObject*)cam)->local.translate.x = *(unsigned*)&((Struct_onUpdate_pos*)pos)->unkA0;
-        *(unsigned*)&((NiAVObject*)cam)->local.translate.y = *(unsigned*)&((Struct_onUpdate_pos*)pos)->unkA4;
-        *(unsigned*)&((NiAVObject*)cam)->local.translate.z = *(unsigned*)&((Struct_onUpdate_pos*)pos)->unkA8;
+        *(unsigned*)&((NiAVObject*)cam)->local.translate.x = *(unsigned*)&((NiNode*)pos)->world.translate;
+        *(unsigned*)&((NiAVObject*)cam)->local.translate.y = *(unsigned*)&((NiNode*)pos)->world.translate.y;
+        *(unsigned*)&((NiAVObject*)cam)->local.translate.z = *(unsigned*)&((NiNode*)pos)->world.translate.z;
         unsigned long long ud = 0;
         NiAVObject_Update(*(char**)&((StatsMenu*)self)->camera, &ud);
     }
@@ -1515,31 +1450,12 @@ extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef92
 extern "C" void* NiQuaternion_Conjugate(void* a, void* b);  // 140ef8b10
 extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
 namespace {
-// Struct_1409790a0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409790a0_candidate {
-    unsigned char _pad_0[0x58];
-    unsigned char perkConditions[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPerk)
-};
-static_assert(sizeof(Struct_1409790a0_candidate) == 0x60, "Struct_1409790a0_candidate layout");
-}
-namespace {
-struct Struct_1409790a0_node;
-}
-namespace {
 // Struct_1409790a0_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409790a0_found {
     unsigned char _pad_0[0x40];
-    Struct_1409790a0_node* unk40;  // 40
+    BGSPerk* unk40;  // 40
 };
 static_assert(sizeof(Struct_1409790a0_found) == 0x48, "Struct_1409790a0_found layout");
-}
-namespace {
-// Struct_1409790a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409790a0_node {
-    unsigned char _pad_0[0x78];
-    Struct_1409790a0_node* nextPerk;  // 78  src: GUESS (low) (field of BGSPerk)
-};
-static_assert(sizeof(Struct_1409790a0_node) == 0x80, "Struct_1409790a0_node layout");
 }
 namespace {
 struct Provider_1409790a0;
@@ -1618,7 +1534,6 @@ struct Provider_1409790a0 {
 
 // sub_140975ff0  name: StatsMenu::StatsMenu  // src: LE_MAP (??0StatsMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 24.1, gap 15.5)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140975ff0: StatsMenu constructor
 StatsMenu* StatsMenu::Construct() {
     SKD_FN(140975ff0);
     void* tmp_slot;
@@ -1843,17 +1758,17 @@ unsigned StatsMenu::ProcessMessage_140976a50(UIMessage* msg) {
     case 6:
         return onScaleformEvent((char*)this, (char*)msg);
     case 7:
-        if (((Struct_140976a50_x10*)(((UIMessage*)msg)->data))->userEvent == g_pUserEvents->quickStats.data)
+        if (((BSUIMessageData*)(((UIMessage*)msg)->data))->fixedStr.data == g_pUserEvents->quickStats.data)
             requestClose((char*)this);
         return 0;
     case 0xc: {
-        Struct_140976a50_data* data = (Struct_140976a50_data*)*(char**)&msg->data;
+        BSUIMessageData* data = (BSUIMessageData*)*(char**)&msg->data;
         if (!data)
             return 0;
-        char* key = data->name;
+        char* key = (char *)data->str;
         for (int i = 0; i < 18; ++i) {
             if (key == *kTrees[i].key) {
-                StatsMenu_SelectSkill((char*)this, kTrees[i].rec, i, &data->eventTarget);
+                StatsMenu_SelectSkill((char*)this, kTrees[i].rec, i, &data->fixedStr);
                 return 0;
             }
         }
@@ -1878,7 +1793,7 @@ void StatsMenu::PostDisplay() {
 }
 
 // sub_140978020  name: StatsMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)
-// Registers two named callbacks via a2->vfunc[1] using temporary refcounted name strings.
+// Registers the menu's Scaleform callbacks.
 void StatsMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: COMMONLIB (Accept param a_processor) */) {
     SKD_FN(140978020);
     {
@@ -1907,7 +1822,7 @@ unsigned int StatsMenu::CanProcess(Opaque_140978370_a_event* a_event /* src: COM
 }
 
 // sub_140978550  name: StatsMenu::ProcessThumbstick  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of MenuEventHandler; CommonLib's name; its number is 0x3: this build has two more slots here, the order follows from the event types the functions read)
-// sub_140978550: if (a2) sub_14097c9d0(a1 - 0x30, a2->f28, a2->f2c); return 1;
+// sub_140978550: Moves through the skills by the thumbstick.
 char StatsMenu::ProcessThumbstick(ButtonEvent* event /* src: GUESS (high) */) {
     SKD_FN(140978550);
     const WholeObject<StatsMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -2066,7 +1981,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             return 1;
         }
         float v_cmp = self->screenWidth * kFloat_0p5_copy3;
-        if (v_cmp >= ((Struct_140978580_DAT_143210e38*)g_pMenuCursor)->cursorX) {
+        if (v_cmp >= ((MenuCursorState*)g_pMenuCursor)->cursorX) {
             StatsMenu_HandleMovement(self, kFloat_Neg0p9, 0.0f);
             return 1;
         }
@@ -2152,12 +2067,12 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             long long nodeSlots[25];
             StatsMenu_GetNodeInfo((char*)self, (long long*)&nodeInfo, nodeSlots, (long long**)&self->statsNode);
             if (nodeInfo != 0) {
-                Struct_140978580_v35* selectedStar = (Struct_140978580_v35*)self->statsNode;
+                StatsNode* selectedStar = self->statsNode;
                 if (selectedStar != nullptr) {
                     vec.x = nodeInfo->x;
                     vec.y = nodeInfo->y;
                     vec.z = nodeInfo->z;
-                    float* unk50 = (float*)selectedStar->starNode;
+                    float* unk50 = (float*)selectedStar->node3D;
                     float offsetZ = vec.z - (self->starLookAt.z + unk50[0x2a]);
                     float offsetY = vec.y - (self->starLookAt.y + unk50[0x29]);
                     vector.x = vec.x - (self->starLookAt.x + unk50[0x28]);
@@ -2172,7 +2087,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             float crossX = (crossVec.y * vector.x) - (crossVec.x * vector.y);
             float crossY = (crossVec.x * vector.z) - (crossVec.z * vector.x);
             float crossZ = (crossVec.z * vector.y) - (crossVec.y * vector.z);
-            float crossLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((crossZ * crossZ) + (crossY * crossY)) + (crossX * crossX))));
+            float crossLength = sqrtf(((crossZ * crossZ) + (crossY * crossY)) + (crossX * crossX));
             float copy, normCrossY;
             if (crossLength <= kFloat_1em6_copy2) {
                 normCrossY = moveX;
@@ -2204,7 +2119,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
                 float cursorOffsetX = menuCursorState->cursorX;
                 cursorOffsetY = (cursorOffsetY * kFloat_0p5_copy3) - cursorTop;
                 cursorOffsetX = cursorOffsetX - (self->screenWidth * kFloat_0p5_copy3);
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cursorOffsetY * cursorOffsetY) + (cursorOffsetX * cursorOffsetX))));
+                float len = sqrtf((cursorOffsetY * cursorOffsetY) + (cursorOffsetX * cursorOffsetX));
                 if (len <= kFloat_1em6_copy2) {
                     cursorOffsetY = moveX;
                 } else {
@@ -2271,7 +2186,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 }
 
 // sub_140979790  name: StatsMenu::InitSkills  // src: LE_MAP (?InitSkills@StatsMenu@@IAEXXZ, matched by unique string "StatsMenu.SkillStatsA")
-// sub_140979790: StatsMenu skill list and skill stats array update
+// sub_140979790: Sends the skills and their values to the movie.
 void StatsMenu::InitSkills() {
     SKD_FN(140979790);
     if (!this->uiMovie)
@@ -2450,7 +2365,7 @@ struct View {
         UnitCross_6f9e0((float*)&menu->unk1D4, &side.x, &direction.x);
         const Vector cross = {side.z * direction.y - side.y * direction.z, side.x * direction.z - side.z * direction.x,
                               side.y * direction.x - side.x * direction.y};
-        const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z)));
+        const float length = sqrtf(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z);
         Vector up = {0.0f, 0.0f, 0.0f};
         if (length > 1e-6f) {
             const float scale = 1.0f / length;
@@ -2548,7 +2463,7 @@ void StatsMenu::HandleMovement(float right, float up) {
 
 // sub_14097da30  name: StatsMenu::SetPlayerInfo  // src: LE_MAP (?SetPlayerInfo@StatsMenu@@IAEXXZ, matched by unique string "SetPlayerInfo")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14097da30: populates FxResponseArgs<13> and invokes "SetPlayerInfo" on the Scaleform movie
+// sub_14097da30: Sends the player's information to the movie.
 void StatsMenu::UpdatePlayerInfo() {
     SKD_FN(14097da30);
     StatsMenu* self /* src: GUESS (medium) */ = this;
@@ -2648,7 +2563,7 @@ void StatsMenu::AddConstellationStage() {
             FullVisitor vis(actorValueId, collected, (long long)starsRoot, (long long)linesRoot, offsetX, offsetY, offsetZ, originX, originY, originZ, treeWidth);  // src: GUESS (medium)
             sub_140981530((char*)avInfoNode, vis.pad);
 
-            Struct_14097eef0_targetArr* targetArr = (Struct_14097eef0_targetArr*)&this->statsNodes;  // src: GUESS (medium) (array at +0x2C0)
+            clib::BSTArray<StatsNode *>* targetArr = &this->statsNodes;  // src: GUESS (medium) (array at +0x2C0)
             unsigned int curSize = targetArr->size;
             unsigned int addCount = vis.arr.size;
             unsigned int reqCap = curSize + addCount;
@@ -2673,7 +2588,7 @@ void StatsMenu::AddConstellationStage() {
                             idx = BSTArrayBase_AddUninitialized(&targetArr->size, &gf, targetArr->capacity, 8);
                         }
                         if (idx != 0xFFFFFFFF) {
-                            char** dst = (char**)targetArr->entries;
+                            char** dst = (char**)targetArr->data;
                             dst[idx] = *cur;
                             Struct_14097eef0_p* p = (Struct_14097eef0_p*)*cur;
                             if (p) {
@@ -2738,8 +2653,7 @@ void StatsMenu::UpdatePerkText(char perkOnly /* src: GUESS (low) */) {
 }
 
 // sub_14097ff20  name: StatsMenu::InitOrderedSkills  // src: LE_MAP (?InitOrderedSkills@StatsMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 6.4)
-// Written from the retail asm (gaps6, 2026-11-22). 18 x BSTArray push_back: grow through sub_140ce0a20 with the
-// heap-allocator functor {0x1417e16e8, &array}, element size 4, then data[idx] = actor value.
+// Fills the list of skills in the order the menu shows them.
 void StatsMenu::InitOrderedSkills() {
     SKD_FN(14097ff20);
     char* arr = (char*)&this->skillTrees;  // src: GUESS (medium) (skillTrees array on StatsMenu)
@@ -2764,7 +2678,7 @@ void StatsMenu::InitOrderedSkills() {
 }
 
 // sub_140980280  name: StatsMenu::StartCameraAnimating  // src: LE_MAP (?StartCameraAnimating@StatsMenu@@IAEXABVNiMatrix3@@ABVNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 17.5, gap 8.2)
-// sub_140980280: sets scale/param fields, normalizes two 4-float vectors at +0x240/+0x25C, flips +0x25C if dot<0, then tail-calls sub_1409781d0.
+// sub_140980280: Starts the animation of the camera to its new place.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* rotationMatrix /* src: GUESS (medium) */, unsigned int* blendColor /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     SKD_FN(140980280);
@@ -2838,7 +2752,7 @@ StatsMenu* StatsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 }
 
 // sub_1409790a0  name: StatsMenu::SelectPerk  // src: LE_MAP (?SelectPerk@StatsMenu@@QAEXXZ, matched by unique string "UISkillsPerkSelect2D")
-// sub_1409790a0: StatsMenu perk selection and UI update handler
+// sub_1409790a0: Selects a perk and asks to confirm taking it.
 void StatsMenu::SelectPerk() {
     SKD_FN(1409790a0);  // src: GUESS (confidence: low) (read off the code: this -> StatsMenu)
     StatsMenu* const self = this;  // src: GUESS (high)
@@ -2860,12 +2774,12 @@ void StatsMenu::SelectPerk() {
     PerkFindData finder(targetIndex);
     BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(perkTree, finder.base);
 
-    Struct_1409790a0_candidate* candidate = nullptr;  // src: GUESS (low)
+    BGSPerk* candidate = nullptr;  // src: GUESS (low)
     unsigned int matchCount = 0;  // src: GUESS (medium)
     unsigned int nodeCount = 0;  // src: GUESS (medium)
 
     if (finder.found) {
-        Struct_1409790a0_node* node = (finder.found)->unk40;  // src: GUESS (medium)
+        BGSPerk* node = (finder.found)->unk40;  // src: GUESS (medium)
         if (node) {
             bool stopped = false;  // src: GUESS (low)
             do {
@@ -2875,7 +2789,7 @@ void StatsMenu::SelectPerk() {
                     } else {
                         stopped = true;
                     }
-                    candidate = (Struct_1409790a0_candidate*)node;
+                    candidate = node;
                 }
                 node = node->nextPerk;
                 ++nodeCount;

@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSQueuedTerrainUpdate.h"
 
+struct BGSTerrainNode;
 struct BGSQueuedTerrainUpgrade;
 
 struct BGSQueuedTerrainUpgrade_vtbl {
@@ -36,7 +37,7 @@ struct BGSQueuedTerrainUpgrade : public BGSQueuedTerrainUpdate {
 
     // flat union member was: const BGSQueuedTerrainUpgrade_vtbl* vtbl;     // classhdr: vtable access
 
-    void* terrainNode;                        // 08  // src: GUESS (confidence: high) (the node given to the constructor, later passed to UnloadData)
+    BGSTerrainNode* terrainNode;              // 08  // src: GUESS (confidence: high) (the node given to the constructor, later passed to UnloadData)  // type src: FO4_PDB
     uint32_t unk10;                           // 10  std::uint32_t
     uint8_t isCancelled;                      // 14  std::uint8_t  // src: GUESS (confidence: medium) (cleared at creation, set at the end of Cancel)
     unsigned char _pad_15[0x3];

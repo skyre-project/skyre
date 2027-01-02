@@ -5,17 +5,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/TESObjectDOOR.h"
+#include "types/TESObjectCELL.h"
 
-namespace {
-// Struct_140284b20_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140284b20_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x25];
-    unsigned char cellFlags;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140284b20_form) == 0x41, "Struct_140284b20_form layout");
-}
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
@@ -49,9 +40,9 @@ void TESObjectDOOR::AddRandomTeleport(char* form /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (low)  // RAII slot tag, restored on exit
     if (!form)
         return;
-    uint8_t formType = ((Struct_140284b20_form*)form)->formType;  // src: GUESS (medium)  // form type byte at +0x1A
+    uint8_t formType = ((TESObjectCELL*)form)->formType;  // src: GUESS (medium)  // form type byte at +0x1A
     if (formType == 0x3C) {
-        if ((((Struct_140284b20_form*)form)->cellFlags & 1) == 0)
+        if (((*(unsigned char*)&((TESObjectCELL*)form)->cellFlags) & 1) == 0)
             return;
     } else if (formType != 0x47) {
         return;

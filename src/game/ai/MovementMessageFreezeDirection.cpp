@@ -36,7 +36,7 @@ unsigned int MovementMessageFreezeDirection::Read(char* source /* src: GUESS (lo
 }
 
 // sub_14121ae70  name: MovementMessageFreezeDirection::`scalar deleting destructor'  // src: LE_MAP (??_GMovementMessageFreezeDirection@@UAEPAXI@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_14121ae70: MovementMessageFreezeDirection scalar deleting dtor (vptr set, base dtor, optional sized delete 0x18)
+// sub_14121ae70: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementMessageFreezeDirection* MovementMessageFreezeDirection::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14121ae70);
     *((void**)this) = MovementMessageFreezeDirection_vftable;

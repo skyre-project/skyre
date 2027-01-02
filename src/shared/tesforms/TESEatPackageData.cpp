@@ -104,7 +104,7 @@ void TESEatPackageData::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium
 }
 
 // sub_1404a08d0  name: TESEatPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GTESEatPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of TESEatPackageData)
-// TESEatPackageData scalar deleting destructor (size 0x10 free when a2&1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESEatPackageData* TESEatPackageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404a08d0);
     // Vtable is set to the derived class first, then reset to the base once the child is released.

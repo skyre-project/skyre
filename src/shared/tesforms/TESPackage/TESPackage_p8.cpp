@@ -1,6 +1,9 @@
 // TESPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESPackage.h
 #include "types/TESObjectREFR.h"
+#include "types/TESForm.h"
+#include "types/NiPoint3.h"
+#include "types/TESBoundObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESPackage.h"
 #include "field_vcall_fixed_strings_ref.h"
@@ -8,45 +11,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14049e410_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049e410_unk40 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049e410_unk40) == 0x1B, "Struct_14049e410_unk40 layout");
-}
-
-namespace {
-// Struct_14049e410_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049e410_form {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049e410_form) == 0x1B, "Struct_14049e410_form layout");
-}
-
-namespace {
-// Struct_14049e410_baseObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049e410_baseObj {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x25];
-    long long baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x14];
-    float locationZ;  // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049e410_baseObj) == 0x60, "Struct_14049e410_baseObj layout");
-}
-
-namespace {
-// Struct_14049e410_bound: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14049e410_bound {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049e410_bound) == 0xC, "Struct_14049e410_bound layout");
-}
 struct TESDataHandler;
 extern "C" char* PackageTarget_GetTargReference(void*, void*);  // 1404a6610
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
@@ -116,7 +80,7 @@ void TESPackage::SetNeverRun(long long target, char on) {
 // NiPointer dtor yields the -2 EH frame.
 float TESPackage::GetPackageRadiusActorToRefTarget(long long* form /* src: GUESS (low) */, long long resolveCtx /* src: GUESS (low) */, long long resolveFlags /* src: GUESS (low) */) {
     SKD_FN(14049e410);
-    Actor* ownerRef = (Actor*)((((Struct_14049e410_form*)form)->formType == '>') ? form : 0);  // src: GUESS (low)
+    Actor* ownerRef = (Actor*)((((TESForm*)form)->formType == '>') ? form : 0);  // src: GUESS (low)
     char resolveOut[8];  // src: GUESS (low)
     char boundBuf1[12];  // src: GUESS (low)
     char boundBuf2[44];  // src: GUESS (low)
@@ -125,7 +89,7 @@ float TESPackage::GetPackageRadiusActorToRefTarget(long long* form /* src: GUESS
     Ref28 baseGuard;  // src: GUESS (medium)
     baseGuard.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)resolved, &baseGuard.p);
-    Struct_14049e410_baseObj* baseObj = (Struct_14049e410_baseObj*)baseGuard.p;  // src: GUESS (medium)
+    TESObjectREFR* baseObj = (TESObjectREFR*)baseGuard.p;  // src: GUESS (medium)
     float value = fAIDistanceRadiusMinLocation;  // src: GUESS (medium)
 
     if (baseObj != 0) {
@@ -135,7 +99,7 @@ float TESPackage::GetPackageRadiusActorToRefTarget(long long* form /* src: GUESS
             return value;  // src: GUESS (low)
         }
         int cost;  // src: GUESS (high)
-        if (baseObj->baseObject == pXMarkerHeading || baseObj->baseObject == pXMarker) {
+        if ((long long)baseObj->data.objectReference == pXMarkerHeading || (long long)baseObj->data.objectReference == pXMarker) {
             cost = 0x14;
         } else {
             TESPackage* targetObj = (TESPackage*)ExtraDataList_GetPackageExtra((long long)&ownerRef->extraList);  // src: GUESS (low)
@@ -148,18 +112,18 @@ float TESPackage::GetPackageRadiusActorToRefTarget(long long* form /* src: GUESS
                     return value;  // src: GUESS (low)
                 value = TESObjectREFR_GetModelBoundSize((long long)baseObj);  // src: GUESS (low)
                 cost = value;
-                unsigned char formTypeId = ((Struct_14049e410_unk40*)baseObj->baseObject)->formType;  // src: GUESS (low)
+                unsigned char formTypeId = baseObj->data.objectReference->formType;  // src: GUESS (low)
                 if ((0x23 < formTypeId || (0xc11000000ULL >> (formTypeId & 0x3f) & 1) == 0) && ownerRef != 0) {
                     float halfSize = sub_1406874a0((long long)ownerRef);  // src: GUESS (low)
                     cost = cost + (int)halfSize;
                     value = Actor_GetEyeLevel(ownerRef);  // src: GUESS (low)
                     float dist = (value + ownerRef->data.location.z) - halfSize;  // src: GUESS (low)
-                    value = baseObj->locationZ;
-                    Struct_14049e410_bound* bound;  // src: GUESS (low)
+                    value = baseObj->data.location.z;
+                    NiPoint3* bound;  // src: GUESS (low)
                     if (value < dist &&
-                        (bound = (Struct_14049e410_bound*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf1),  // class: GUESS (confidence: medium) (read, not recorded)
+                        (bound = (NiPoint3*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf1),  // class: GUESS (confidence: medium) (read, not recorded)
                          dist - value < bound->z * 0.5f)) {
-                        bound = (Struct_14049e410_bound*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf2);  // class: GUESS (confidence: medium) (read, not recorded)
+                        bound = (NiPoint3*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf2);  // class: GUESS (confidence: medium) (read, not recorded)
                         cost = cost + (int)(bound->z * 0.5f);
                     }
                 }

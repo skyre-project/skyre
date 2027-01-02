@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSTObjectArena.h"
+#include "engine_views.h"
+#include "types/TESWorldSpace.h"
 #include "types/MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
@@ -30,6 +32,7 @@
 #include "types/BSPortalGraphEntry.h"
 #include "types/TES.h"
 #include <windows.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -48,14 +51,6 @@ struct Struct_140fee400_bucket {
     void* freeChunks;                        // 18  src: GUESS (medium)
     void* writeCursor;                        // 20  src: GUESS (medium)
     void* readCursor;                        // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14065e610_g_tes: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14065e610_g_tes {
-    unsigned char _pad_0[0xA0];
-    unsigned char flags;  // A0  src: GUESS (low) (field of TESWorldSpace)
 };
 }
 
@@ -94,27 +89,6 @@ struct Struct_140fed6e0_queueData {
     unsigned int freeWriteClaim;              // 3001C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fed6e0_queueData) == 0x30020, "Struct_140fed6e0_queueData layout");
-}
-
-namespace {
-// Struct_140fedfc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fedfc0_this {
-    unsigned char _pad_0[0x10140];
-    unsigned int pendingQueue;  // 10140  src: GUESS (medium)
-    unsigned char _pad_10144[0x1000C];
-    unsigned char freeRecordQueue[0x8];  // 20150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fedfc0_this) == 0x20158, "Struct_140fedfc0_this layout");
-}
-
-namespace {
-// Struct_140fee400_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fee400_this {
-    unsigned char _pad_0[0x10140];
-    unsigned char pendingQueue[0x10010];    // 10140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int freeQueue;              // 20150  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fee400_this) == 0x20154, "Struct_140fee400_this layout");
 }
 
 namespace {
@@ -362,16 +336,7 @@ struct IAllocatorFunctor_140fee400;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void* DefaultAllocator_Allocate(BSTObjectArena* self, unsigned long long size);  // 140ce3e60
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTScatterTable_uint64_t_bool_InsertOrAssign(void* table, const unsigned long long* key, const void* val, void* out);  // 140feeb30
-namespace {
-
-struct ScatterEntry {
-    unsigned long long key;
-    unsigned long long val;
-    ScatterEntry* next;
-};
-}
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" BSCullingProcess DAT_1433d57a0;
 extern "C" long long DAT_143405930;
@@ -390,14 +355,6 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSCullingProcess_Destroy_BSCullingProcess_On();  // 1417c1d40
 extern "C" void BSParabolicCullingProcess_Destroy_BSParabolicCullingProcess_On();  // 1417c1d50
-namespace {
-// Struct_14065e610_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065e610_v50 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14065e610_v50) == 0xC, "Struct_14065e610_v50 layout");
-}
 namespace {
 // Struct_14065e610_v56: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e610_v56 {
@@ -431,24 +388,6 @@ struct Opaque_14065e610_v46;
 struct Opaque_14065e610_v7;
 // Opaque_14065e610_v9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14065e610_v9;
-namespace {
-// Struct_14065e610_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065e610_v25 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_14065e610_v25) == 0xF8, "Struct_14065e610_v25 layout");
-}
-namespace {
-// Struct_14065e610_v52: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14065e610_v52 {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14065e610_v52) == 0x18, "Struct_14065e610_v52 layout");
-}
 extern "C" void BSTArray_NiPointer_NiAVObject_Add(void* self, NiAVObject* p);  // 140222820
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" unsigned long long TESWaterSystem_GetWaterRoot(char* a);  // 14052c540
@@ -517,7 +456,6 @@ struct AllocF {
 
 // sub_140fed6e0  name: BSCullingProcess::BSCullingProcess  // src: LE_MAP (??0BSCullingProcess@@QAE@PAVNiVisibleArray@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 4.9 above the next one)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140fed6e0 -- BSCullingProcess constructor
 BSCullingProcess* BSCullingProcess::Construct(long long owner /* src: GUESS (medium) */) {
     SKD_FN(140fed6e0);
     __assume(this != nullptr);
@@ -772,11 +710,11 @@ long long BSCullingProcess::AppendVirtual(BSGeometry* visible, int alphaGroupInd
         return ((long long (*)(BSCullingProcess*, BSGeometry*, unsigned int))(*(const BSCullingProcess_vtbl**)this)->AppendNonAccum)(
             this, visible, this->alphaGroupStopIndex);
     }
-    Struct_140fedfc0_rec* rec = (Struct_140fedfc0_rec*)BSLockFreeQueue_Pop_eef70(((Struct_140fedfc0_this*)this)->freeRecordQueue);  // src: GUESS (medium) queued record
+    Struct_140fedfc0_rec* rec = (Struct_140fedfc0_rec*)BSLockFreeQueue_Pop_eef70(&this->freeQueue);  // src: GUESS (medium) queued record
     rec->visible = (long long)visible;
     rec->alphaGroupIndex = alphaGroupIndex;
     rec->alphaGroupStopIndex = this->alphaGroupStopIndex;
-    return BSLockFreeQueue_Push_eee50(&((Struct_140fedfc0_this*)this)->pendingQueue, (s64)rec);
+    return BSLockFreeQueue_Push_eee50((unsigned int*)this->pendingQueue, (s64)rec);
 }
 
 // sub_140fee400  name: BSCullingProcess::ProcessPendingGeometry  // src: GUESS (confidence: medium) (tops up alpha-group bucket array, drains pending queue, dispatches negative indices via vtable, appe)
@@ -823,7 +761,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
     }
 
     for (;;) {
-        entry = (Struct_140fee400_entry*)BSLockFreeQueue_Pop_eef70(((Struct_140fee400_this*)this)->pendingQueue);
+        entry = (Struct_140fee400_entry*)BSLockFreeQueue_Pop_eef70(&this->pendingQueue);
         entryNode = entry;
         if (!entry)
             break;
@@ -831,7 +769,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
         if ((int)index <= -1) {
             ((void (*)(void*, void*, unsigned))(*(const BSCullingProcess_vtbl**)(self))->AppendNonAccum)(
                 this, entryNode->geometry, entryNode->appendFlags);
-            BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->freeQueue, (s64)entryNode);
+            BSLockFreeQueue_Push_eee50((unsigned int*)this->freeQueue, (s64)entryNode);
         } else {
             group = (BSTObjectArena*)((char**)self->alphaGroups.data)[index];
             Struct_140fee400_chunk* groupChunk = (Struct_140fee400_chunk*)group->current;  // src: GUESS (low)
@@ -854,7 +792,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
             *chunkSlot = (void**)chunk + 1;
             ++group->size;
             chunk->entries = entryNode->geometry;
-            BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->freeQueue, (s64)entryNode);
+            BSLockFreeQueue_Push_eee50((unsigned int*)this->freeQueue, (s64)entryNode);
         }
     }
     return (long long)entry;
@@ -865,26 +803,11 @@ long long BSCullingProcess::ProcessPendingGeometry() {
 bool BSCullingProcess::AddShared(BSPortalSharedNode* key) {
     SKD_FN(140fee7d0);
     AutoMemContext tag(MC_RENDER_SYSTEM);  // src: GUESS (low) allocation tag scope for the table op
-
-    unsigned hash;  // src: GUESS (medium) key hash selects the bucket
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-
-    ScatterEntry* entries = (ScatterEntry*)this->roomSharedMap.entries;
-    if (entries) {
-        unsigned mask = this->roomSharedMap.capacity - 1;  // src: GUESS (medium) power-of-two bucket mask
-        ScatterEntry* entry = &entries[hash & mask];  // src: GUESS (medium) bucket head
-        ScatterEntry* sentinel = (ScatterEntry*)this->roomSharedMap.sentinel;  // src: GUESS (medium) end marker
-        // Walk the chain; the key is already present if found.
-        for (bool done = (entry->next == nullptr); !done; done = (entry == sentinel)) {  // src: GUESS (low) chain-walk termination flag
-            if (entry->key == (unsigned long long)key)
-                return false;
-            entry = entry->next;
-        }
-    }
-
-    *(unsigned char*)&hash = 1;
-    void* dummy;  // src: GUESS (low) unused out-parameter
-    BSTScatterTable_uint64_t_bool_InsertOrAssign((char*)SCATTER_BODY(&this->roomSharedMap), &((unsigned long long)key), &hash, &dummy);
+    if (hash_map::TableOf<BSPortalSharedNode*, uint64_t>(this->roomSharedMap).Contains(key))
+        return false;
+    bool added = true;
+    void* inserted;
+    BSTScatterTable_uint64_t_bool_InsertOrAssign((char*)SCATTER_BODY(&this->roomSharedMap), (unsigned long long*)&key, &added, &inserted);
     return true;
 }
 
@@ -1046,7 +969,7 @@ void BSCullingProcess::GatherRenderableRoots() {
     }
 
     unsigned char visibleUnbound = *(unsigned char*)&portalEntry->visibleUnboundSpace;  // src: GUESS (medium) unbound-space flag
-    bool hasRoomCull = TES_GetWorldSpace((char*)g_tes) && (((Struct_14065e610_g_tes*)(TES_GetWorldSpace((char*)g_tes)))->flags & 0x40) != 0;  // src: GUESS (low) room-cull gate
+    bool hasRoomCull = TES_GetWorldSpace((char*)g_tes) && (((TESWorldSpace*)(TES_GetWorldSpace((char*)g_tes)))->flags & 0x40) != 0;  // src: GUESS (low) room-cull gate
     Opaque_14065e610_slot3* slot3;  // src: GUESS (low) fourth child of world root
     if (Count((char*)worldRoot) > 3)
         slot3 = (Opaque_14065e610_slot3*)Child((char*)worldRoot, 3);
@@ -1058,7 +981,7 @@ void BSCullingProcess::GatherRenderableRoots() {
 
     if (!visibleUnbound) {
         Struct_14065e610_v49* rootQueue = (Struct_14065e610_v49*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator;
-        Struct_14065e610_v50* waterRoot = (Struct_14065e610_v50*)TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);
+        CountedObject* waterRoot = (CountedObject*)TESWaterSystem_GetWaterRoot(TESWaterSystem_pInstance);
         unsigned slotIndex = PushSlot((char*)rootQueue, (char*)waterRoot);
         if (slotIndex != 0xFFFFFFFFu) {
             ((char**)rootQueue->entries)[slotIndex] = (char*)waterRoot;
@@ -1081,7 +1004,7 @@ void BSCullingProcess::GatherRenderableRoots() {
         }
         NiNode* node = TESObjectCELL_Get3D(((char*)g_tes->interiorCell));
         if (node) {
-            Struct_14065e610_v25* interiorNode = (Struct_14065e610_v25*)AsNode((char*)node);
+            NiNode* interiorNode = (NiNode*)AsNode((char*)node);
             if (interiorNode) {
                 if (!Culled((char*)interiorNode)) {
                     interiorNode->flags |= 0x4000000u;
@@ -1118,7 +1041,7 @@ void BSCullingProcess::GatherRenderableRoots() {
             do {
                 NiAVObject* avObject = (NiAVObject*)Child((char*)savedSlot3Node, index);
                 if (avObject) {
-                    Struct_14065e610_v25* slotNode = (Struct_14065e610_v25*)AsNode((char*)avObject);
+                    NiNode* slotNode = (NiNode*)AsNode((char*)avObject);
                     if (slotNode) {
                         if (!Culled((char*)slotNode)) {
                             slotNode->flags |= 0x4000000u;
@@ -1183,16 +1106,16 @@ void BSCullingProcess::GatherRenderableRoots() {
     }
 
     if (*(char*)&entryAlias->enableAccumulation) {
-        Struct_14065e610_v52* multiBoundRoomAccumList = (Struct_14065e610_v52*)&entryAlias->multiBoundRoomAccumList;
+        clib::BSTArray<BSMultiBoundRoom *>* multiBoundRoomAccumList = &entryAlias->multiBoundRoomAccumList;
         if (!portalGraph)
             multiBoundRoomAccumList = 0;
         if (multiBoundRoomAccumList) {
             unsigned long long* unk00 = 0;
-            if (multiBoundRoomAccumList->count)
-                unk00 = (unsigned long long*)multiBoundRoomAccumList->entries;
+            if (multiBoundRoomAccumList->size)
+                unk00 = (unsigned long long*)multiBoundRoomAccumList->data;
             while (1) {
-                unsigned long long unk10 = multiBoundRoomAccumList->count;
-                unsigned long long* arrayEnd = unk10 ? (unsigned long long*)(&((unsigned long long*)multiBoundRoomAccumList->entries)[unk10]) : 0;
+                unsigned long long unk10 = multiBoundRoomAccumList->size;
+                unsigned long long* arrayEnd = unk10 ? (unsigned long long*)(&((unsigned long long*)multiBoundRoomAccumList->data)[unk10]) : 0;
                 if (unk00 == arrayEnd)
                     break;
                 Struct_14065e610_v56* object = (Struct_14065e610_v56*)*unk00;

@@ -1,20 +1,12 @@
 // name: hkbServerDebugDisplay_CalcCharacterBounds  // src: GUESS (confidence: low) (finds a record by key and works out the box round a node and its children)
 // Computes the min/max AABB vectors for a node and its children using TLS LIFO scratch storage.
 #include "types/hkMemoryRouter.h"
+#include "types/hkbClientCharacterState.h"
 #include "types/Struct_141105150.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141105150_res: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141105150_res {
-    unsigned char _pad_0[0xC0];
-    unsigned char worldFromModel[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141105150_res) == 0xC8, "Struct_141105150_res layout");
-}
 
 namespace {
 struct Lifo {
@@ -45,7 +37,7 @@ extern "C" void* sub_141105150(int64_t clientRef /* src: GUESS (medium) */, int6
     if (!res)
         return res;
 
-    __m128 baseVec = *reinterpret_cast<__m128*>((char*)((Struct_141105150_res*)res)->worldFromModel);
+    __m128 baseVec = *reinterpret_cast<__m128*>((char*)&((hkbClientCharacterState*)res)->worldFromModel);
     boundsOut[0] = _mm_min_ps(minV, baseVec);
     boundsOut[1] = _mm_max_ps(maxV, baseVec);
 
@@ -63,7 +55,7 @@ extern "C" void* sub_141105150(int64_t clientRef /* src: GUESS (medium) */, int6
 
     hkQsTransform_SetMulArray(
         res->contactCount,
-        reinterpret_cast<__m128*>((char*)((Struct_141105150_res*)res)->worldFromModel),
+        reinterpret_cast<__m128*>((char*)&((hkbClientCharacterState*)res)->worldFromModel),
         (__m128*)res->contacts,
         reinterpret_cast<__int64>(buf));
 

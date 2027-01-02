@@ -361,7 +361,7 @@ void BSMultiBoundAABB::GetNiBound(NiBound* dst__p /* src: GUESS (low) */) {
 
     // radius = length of the extent vector
     float lenSq = (dy * dy + dx * dx) + dz * dz;  // this: GUESS (medium)
-    dst->radius = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+    dst->radius = sqrtf(lenSq);
 }
 
 // sub_140fcf1a0  name: BSMultiBoundAABB::GetPointWithin  // src: LE_MAP (?GetPointWithin@BSMultiBoundAABB@@UBE_NABVNiPoint3@@@Z in bsmain:BSMultiBoundAABB.obj, pair by rv1; the FO4 pair, by rv1, has the same name; CommonLib: BSMultiBoundAABB::GetWithinPoint)

@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct BSActorPathingMessageQueue {
@@ -12,7 +13,10 @@ struct BSActorPathingMessageQueue {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char messages[0x20];            // 08  // src: FO4_PDB (confidence: high) BSActorPathingMessageQueue::MessagesA (array that Push appends the message to in both games)
-    unsigned char messagesALock[0x8];        // 28  // src: FO4_PDB (confidence: high) BSActorPathingMessageQueue::MessagesALock (lock held around Push in both games)
+    int32_t messages;                         // 08  // src: FO4_PDB (confidence: high) BSActorPathingMessageQueue::MessagesA (array that Push appends the message to in both games)
+    unsigned char _pad_C[0x14];
+    uint32_t unk20;                           // 20  src: SHAPE (as its methods read it)
+    unsigned char _pad_24[0x4];
+    clib::BSSpinLock messagesALock;           // 28  // src: FO4_PDB (confidence: high) BSActorPathingMessageQueue::MessagesALock (lock held around Push in both games)
 };
 static_assert(offsetof(BSActorPathingMessageQueue, messagesALock) == 0x28, "BSActorPathingMessageQueue layout");

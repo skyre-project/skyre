@@ -160,7 +160,7 @@ float CombatAIFormulas::CalcCircleAngle(TESObjectREFR* self, float* rhs /* src: 
     float distSq = dy * dy;  // src: GUESS (low)
     distSq = distSq + dx * dx;
     distSq = distSq + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     float ratio = boundTerm / dist;  // src: GUESS (low)
     ratio = ratio * kFloat_57p29578;
     return ratio > rngTerm ? ratio : rngTerm;

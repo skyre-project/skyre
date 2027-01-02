@@ -25,7 +25,7 @@ void WerewolfFeedEffect::Start() {
 }
 
 // sub_1405e7d70  name: WerewolfFeedEffect::~WerewolfFeedEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~WerewolfFeedEffect())
-// sub_1405e7d70: scalar deleting destructor for a 0x90-byte object (dtor, then optional free when flags&1).
+// sub_1405e7d70: Destroys the object; the caller's flag says whether its memory is freed too.
 WerewolfFeedEffect* WerewolfFeedEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e7d70);
     this->Destruct_1405bccd0();

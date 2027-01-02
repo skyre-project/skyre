@@ -1,6 +1,7 @@
 // name: Actor::CollectNeighbours  // src: GUESS (confidence: low) (builds a position key from ref, runs a range-visitor callback into a scrap array, then links the res)
 // sub_1406f52d0: builds a 3-float key + context record, dispatches via sub_1401ba6c0, links a node into a1's list.
 #include "types/ExtraDataList.h"
+#include "types/AIProcess.h"
 #include "types/InventoryEntryData.h"
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
@@ -28,16 +29,6 @@ static_assert(sizeof(Struct_1406f52d0_entry) == 0x20, "Struct_1406f52d0_entry la
 namespace {
 // Struct_1406f52d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of AIProcess at the same offsets
-struct Struct_1406f52d0_list {
-    unsigned char _pad_0[0x10];
-    void* high;  // 10
-    unsigned char _pad_18[0x8];
-    void* package;  // 20  src: GUESS (low)
-    unsigned char _pad_28[0x38];
-    void* objects;                        // 60
-    void* objectsNext;                        // 68  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406f52d0_list) == 0x70, "Struct_1406f52d0_list layout");
 }
 struct ScrapArray;
 
@@ -63,7 +54,7 @@ struct ScrapGuard {
 };
 }
 
-extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) */, Actor* ref /* src: GUESS (medium) */, int flags /* src: GUESS (low) */) {
+extern "C" void* sub_1406f52d0(AIProcess* list /* src: GUESS (low) */, Actor* ref /* src: GUESS (medium) */, int flags /* src: GUESS (low) */) {
     InventoryEntryData* result = 0;  // src: GUESS (medium)
     if (list->high) {
         TESObjectCELL* cell = (TESObjectCELL*)*(void**)&ref->parentCell;  // src: GUESS (medium) parent cell at +0x60
@@ -120,7 +111,7 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
         float radius;  // src: GUESS (medium)
         Opaque_1406f52d0_unusedPtr* unusedPtr;  // src: GUESS (low)
         tmpPtr = 0;
-        if (list->package && TESPackage_GetAcquireRadius((char*)list->package, ref, &radiusOut)) {
+        if (list->currentPackage.package && TESPackage_GetAcquireRadius((char*)list->currentPackage.package, ref, &radiusOut)) {
             radius = radiusOut;
         } else {
             radius = fAIAcquireObjectDistance;
@@ -128,8 +119,8 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
         }
         TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, cell, key, radius, &ref->data.location, radius, (void*)AIProcessPriv_EvaluateReferenceforAcquire, rec);
         AIProcess_EvaluateOrderAcquireList_High((void**)list, rec);
-        if (list->objectsNext || list->objects) {
-            Struct_1406f52d0_entry* entry = (Struct_1406f52d0_entry*)list->objects;  // src: GUESS (low)
+        if (list->objects.next || list->objects.item) {
+            Struct_1406f52d0_entry* entry = (Struct_1406f52d0_entry*)list->objects.item;  // src: GUESS (low)
             InventoryEntryData* mem = (InventoryEntryData*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
             tmpPtr = mem;
             if (mem)

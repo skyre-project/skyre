@@ -2,15 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Hash-table insert/lookup-or-create: grows table, chains entries, refcounts value at +0x20.
 #include <windows.h>
+#include "types/GHashSetBase__TableType.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140d3d630_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d3d630_self {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d3d630_140d3d630_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -32,15 +25,6 @@ static_assert(sizeof(Struct_140d3d630_e) == 0x28, "Struct_140d3d630_e layout");
 }
 
 namespace {
-// Struct_140d3d630_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d3d630_h {
-    long long entryCount;                    // 00  src: GUESS (medium)
-    long long sizeMask;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3d630_h) == 0x10, "Struct_140d3d630_h layout");
-}
-
-namespace {
 // Struct_140d3d630_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3d630_v17 {
     unsigned char _pad_0[0x10];
@@ -58,11 +42,11 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_140d3d630(long long* self, __int64 heapOwner /* src: GUESS (medium) */, long long* state /* src: GUESS (medium) */, __int64 hash /* src: GUESS (medium) */) {
-    Struct_140d3d630_h* h = (Struct_140d3d630_h*)*self;
+    GHashSetBase__TableType* h = (GHashSetBase__TableType*)*self;
     __int64 newCapacity;
     if (h) {
-        unsigned __int64 unk08 = h->sizeMask;
-        if ((unsigned __int64)(5 * h->entryCount) <= (unsigned __int64)(4 * unk08 + 4))
+        unsigned __int64 unk08 = h->SizeMask;
+        if ((unsigned __int64)(5 * h->EntryCount) <= (unsigned __int64)(4 * unk08 + 4))
             goto L6;
         newCapacity = 2 * unk08 + 2;
     } else {
@@ -70,7 +54,7 @@ extern "C" __int64 sub_140d3d630(long long* self, __int64 heapOwner /* src: GUES
     }
     GHashSet_GPtr_GRefCountImpl_SetRawCapacity(self, heapOwner, newCapacity, heapOwner);
 L6: {
-    unsigned __int64 homeSlot = *(__int64*)&((Struct_140d3d630_self*)(*self))->sizeMask & hash;
+    unsigned __int64 homeSlot = *(__int64*)&((GHashSetBase__TableType*)(*self))->SizeMask & hash;
     ++*(__int64*)*self;
     char* d = (char*)*self;
     __int64 movedKey = *(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot].nextInChain;

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiUpdateData.h"
+#include "types/NiParticleMeshesData.h"
 #include "types/MemoryManager.h"
 #include "types/NiParticles.h"
 #include "types/NiParticleMeshes.h"
@@ -17,25 +18,14 @@ extern "C" unsigned DAT_14369a278;
 #include "global_names.h"  // global names
 
 namespace {
-struct Struct_140f15e40_obj;
-}
-namespace {
 // Struct_140f15e40_particleData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f15e40_particleData {
     unsigned char _pad_0[0x90];
-    Struct_140f15e40_obj* meshRoot;  // 90  src: GUESS (low)
+    NiAVObject* meshRoot;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f15e40_particleData) == 0x98, "Struct_140f15e40_particleData layout");
 }
 
-namespace {
-// Struct_140f15e40_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f15e40_obj {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_140f15e40_obj) == 0xF8, "Struct_140f15e40_obj layout");
-}
 extern "C" char DAT_141a4e498[];
 extern "C" void NiParticles_CopyMembers(NiParticles* a, __int64 b, __int64 c);  // 140f04e40
 namespace {
@@ -51,29 +41,9 @@ struct TagScope {
 }
 extern "C" void NiParticleMeshesData_UpdateParticles(void* p);  // 140f15820
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140f15c20_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f15c20_p {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x160];
-    int unk168;  // 168
-    unsigned char _pad_16C[0x4];
-};
-static_assert(sizeof(Struct_140f15c20_p) == 0x170, "Struct_140f15c20_p layout");
-}
 struct MemoryManager;
 struct NiParticles;
 extern "C" NiParticles* NiParticles_ctor_05720(NiParticles* self);
-namespace {
-// Struct_140f15ef0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f15ef0_obj {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x160];
-    int unk168;  // 168
-    unsigned char _pad_16C[0x4];
-};
-static_assert(sizeof(Struct_140f15ef0_obj) == 0x170, "Struct_140f15ef0_obj layout");
-}
 // sub_140f15ae0  name: NiParticleMeshes::CreateClone  // src: FO4_PDB (NiParticleMeshes::CreateClone, vttail_end sim 0.69)
 // sub_140f15ae0: TLS-tagged alloc of 0x170-byte NiParticleMeshes, init fields, then sub_140f04e40((NiParticles*)a1, obj, a2); returns obj. (src: GUESS (low))
 __int64 NiParticleMeshes::CreateClone(NiCloningProcess* data /* src: GUESS (low) (second arg forwarded to sub_140f04e40) */) {
@@ -109,15 +79,6 @@ NiParticleMeshes* NiParticleMeshes::Construct_140f15ce0(volatile signed __int32*
     return this;  // src: GUESS (low)
 }
 
-namespace {
-// Struct_140f15d80_pdata: a record only this function uses (the particle data viewed past NiParticlesData's known 0x90 bytes); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
-struct Struct_140f15d80_pdata {
-    unsigned char _pad_0[0x90];
-    NiAVObject* particleMeshes;  // 90  (local transform at +0x48 and NiAVObject vtable slots 0x2B/0x2C used on it)  src: GUESS (low) (field of NiParticleMeshesData)
-};
-static_assert(sizeof(Struct_140f15d80_pdata) == 0x98, "Struct_140f15d80_pdata layout");
-}
-
 // sub_140f15d80  name: NiParticleMeshes::UpdateWorldData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x30 of NiAVObject; 7 of 7 other sourced functions in this slot have the name)
 long long NiParticleMeshes::UpdateWorldData(char* data /* src: GUESS (medium) */) {
     SKD_FN(140f15d80);
@@ -125,7 +86,7 @@ long long NiParticleMeshes::UpdateWorldData(char* data /* src: GUESS (medium) */
     NiParticlesData* particleData = this->particleData;
     NiParticleMeshesData_UpdateParticles(particleData);
     // config block lives at particleData+0x90; filled from this's world transform
-    NiAVObject* configBlock = ((Struct_140f15d80_pdata*)particleData)->particleMeshes;  // src: GUESS (medium) (an NiAVObject: its local transform receives our world transform)
+    NiAVObject* configBlock = (NiAVObject *)((NiParticleMeshesData*)particleData)->particleMeshes;  // src: GUESS (medium) (an NiAVObject: its local transform receives our world transform)
     _mm_storeu_si128((__m128i*)&configBlock->local, _mm_loadu_si128((const __m128i*)&this->world));
     _mm_storeu_si128((__m128i*)&configBlock->local.rotate.entry[1][1], _mm_loadu_si128((const __m128i*)&this->world.rotate.entry[1][1]));
     configBlock->local.rotate.entry[2][2] = this->world.rotate.entry[2][2];
@@ -143,7 +104,7 @@ long long NiParticleMeshes::UpdateWorldData(char* data /* src: GUESS (medium) */
 void NiParticleMeshes::SetSelectiveUpdateFlags(bool* selectiveUpdate /* src: GUESS (medium) */, char unusedArg3 /* src: GUESS (low) */, char* clearedFlag /* src: GUESS (low) */) {
     SKD_FN(140f15e40);
     this->SetSelectiveUpdateFlags_140efc680(selectiveUpdate, true, clearedFlag);
-    Struct_140f15e40_obj* obj = ((Struct_140f15e40_particleData*)this->particleData)->meshRoot;  // src: GUESS (low)
+    NiAVObject* obj = ((Struct_140f15e40_particleData*)this->particleData)->meshRoot;  // src: GUESS (low)
     __int64 vcallResult = (*(__int64 (**)(void*, void*, bool, char*))(*(char**)obj + 0x158))(obj, selectiveUpdate, true, clearedFlag);  // src: GUESS (medium)
     *clearedFlag = 0;
     obj->flags &= ~0x10u;
@@ -177,13 +138,13 @@ NiParticleMeshes* NiParticleMeshes::DeletingDtor(unsigned int deleteFlags /* src
 NiParticleMeshes* NiParticleMeshes::CreateObject_140f15c20() {
     SKD_FN(140f15c20);
     AutoMemContext tag(MC_GB_SYSTEM);
-    Struct_140f15c20_p* p = (Struct_140f15c20_p*)MemoryManager::Instance().Allocate(0x170, 0, 0);
+    NiParticleMeshes* p = (NiParticleMeshes*)MemoryManager::Instance().Allocate(0x170, 0, 0);
     if (p) {
         NiParticles_ctor_05720((NiParticles*)p);
-        p->vtbl = NiParticleMeshes_vftable;
+        (*(void **)p) = NiParticleMeshes_vftable;
         ((char*)p)[0x16C] = 1;
-        p->unk168 = 0;
-        return (NiParticleMeshes*)p;
+        p->time = 0;
+        return p;
     }
     return nullptr;
 }
@@ -196,13 +157,13 @@ NiParticleMeshes* NiParticleMeshes::CreateClone_140f15ef0() {
     SKD_FN(140f15ef0);
     AutoMemContext tag(MC_GB_SYSTEM);
     // allocation past the NiParticleMeshes header; trailing fields (0x168, 0x16C) are not in the layout yet
-    Struct_140f15ef0_obj* obj = (Struct_140f15ef0_obj*)MemoryManager::Instance().Allocate(0x170, 0, 0);  // src: GUESS (medium)
+    NiParticleMeshes* obj = (NiParticleMeshes*)MemoryManager::Instance().Allocate(0x170, 0, 0);  // src: GUESS (medium)
     if (obj) {
         NiParticles_ctor_05720((NiParticles*)obj);  // src: GUESS (low)
-        obj->vtbl = NiParticleMeshes_vftable;  // installs the NiParticleMeshes vtable
+        (*(void **)obj) = NiParticleMeshes_vftable;  // installs the NiParticleMeshes vtable
         ((char*)obj)[0x16C] = 1;
-        obj->unk168 = 0;
-        return (NiParticleMeshes*)obj;  // src: GUESS (low)
+        obj->time = 0;
+        return obj;  // src: GUESS (low)
     }
     return nullptr;
 }

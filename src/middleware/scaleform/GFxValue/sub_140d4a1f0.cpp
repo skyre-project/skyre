@@ -19,7 +19,7 @@ extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" void GFxStream_SetPosition(char* a, int b);  // 140d79cc0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140d4a1f0(Struct_140d4a1f0_a1* stream /* src: GUESS (medium) */) {
+extern "C" char sub_140d4a1f0(Struct_140d4a1f0_a1* stream /* src: GUESS (medium) */) {
     int r8 = stream->dataSize;
     unsigned int edx = stream->nextPos;
     stream->unusedBits = 0;

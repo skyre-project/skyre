@@ -2,6 +2,7 @@
 // Layout: types/CombatThreat.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatThreat.cpp.
 #include "types/CombatThreat.h"
+#include "types/hkpEntity.h"
 #include "types/TESObjectREFR.h"
 #include "types/bhkWorldObject.h"
 #include "types/NiAVObject.h"
@@ -16,14 +17,6 @@ struct Struct_140863f50_entry {
     char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140863f50_entry) == 0x10, "Struct_140863f50_entry layout");
-}
-namespace {
-// Struct_140863f50_cachedBasis: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140863f50_cachedBasis {
-    unsigned char _pad_0[0x230];
-    float linearVelocity;  // 230  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140863f50_cachedBasis) == 0x234, "Struct_140863f50_cachedBasis layout");
 }
 namespace {
 // Struct_140863f50_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -110,8 +103,8 @@ void CombatThreat::UpdateThreatDirection(Projectile* projectile /* src: GUESS (m
                 }
                 bhkWorldObject* cachedNode = (bhkWorldObject*)self->cachedRigidBody;  // src: GUESS (medium)
                 if (cachedNode) {
-                    Struct_140863f50_cachedBasis* cachedBasis = (Struct_140863f50_cachedBasis*)cachedNode->referencedObject;  // src: GUESS (medium)
-                    float* basisVec = cachedBasis ? (float*)&cachedBasis->linearVelocity : kVec4_Zero_copy2;  // src: GUESS (medium)
+                    hkpEntity* cachedBasis = (hkpEntity*)cachedNode->referencedObject;  // src: GUESS (medium)
+                    float* basisVec = cachedBasis ? (float*)&cachedBasis->motion.linearVelocity.x : kVec4_Zero_copy2;  // src: GUESS (medium)
                     dir[0] = basisVec[0] * 69.991249f;
                     dir[1] = basisVec[1] * 69.991249f;
                     dir[2] = basisVec[2] * 69.991249f;

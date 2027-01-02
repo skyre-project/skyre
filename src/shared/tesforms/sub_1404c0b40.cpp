@@ -2,18 +2,9 @@
 // sub_1404c0b40: release a3 refcounted 16-byte entries at index a2, compact the array tail, decrement count.
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1404c0b40_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404c0b40_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404c0b40_refObj) == 0x10, "Struct_1404c0b40_refObj layout");
-}
 
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
@@ -28,7 +19,7 @@ extern "C" void sub_1404c0b40(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         unsigned int remaining = count;  // src: GUESS (high)
         do {
             // each slot holds a refcounted object; drop one ref and destroy at zero
-            Struct_1404c0b40_refObj* refObj = (Struct_1404c0b40_refObj*)*(char**)entry;  // src: GUESS (medium)
+            CountedObject* refObj = (CountedObject*)*(char**)entry;  // src: GUESS (medium)
             if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                 ((PolymorphicObject*)refObj)->DeletingDtor(1);
             entry += 16;

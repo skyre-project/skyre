@@ -5,6 +5,7 @@
 // intersects every following run's format into it (sub_140dff1d0), then copy-constructs the result into a2.
 // Returns a2.
 #include "types/Struct_140d8e400.h"
+#include "engine_views.h"
 #include "types/GMemoryHeap.h"
 #include "types/ScaleformStyledTextBuffer.h"
 #include "types/Struct_140e42450.h"
@@ -13,49 +14,9 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140e41f10_xfffffffffffffffcULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e41f10_xfffffffffffffffcULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140e41f10_xfffffffffffffffcULL_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e41f10_xfffffffffffffffcULL_b {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140e41f10_xfffffffffffffffcULL_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e41f10_xfffffffffffffffcULL_c {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140e41f10_xfffffffffffffffcULL_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e41f10_xfffffffffffffffcULL_d {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 struct GFxTextFormat;
 struct GFxTextFormatRecord;
 struct GMemoryHeap;
-
-namespace {
-// Struct_140e41f10_p28: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e41f10_p28 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e41f10_p28) == 0xC, "Struct_140e41f10_p28 layout");
-}
 
 // Opaque_140e41f10_v26: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e41f10_v26;
@@ -226,9 +187,9 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
                         GFxFontHandle_Release(T.p30);
                     if (T.p28)
                         GRefCountNTSImpl_Release((void*)T.p28);
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL*)(T.o2a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(T.o2a & 0xfffffffffffffffcULL))->refCount)[0], -1) == 1)
                         freeBlock0(T.o2a);
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_b*)(T.o1a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(T.o1a & 0xfffffffffffffffcULL))->refCount)[0], -1) == 1)
                         freeBlock0(T.o1a);
                 } else {
                     assignTF(L, (char*)unk18);
@@ -256,7 +217,7 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
     GStringDH_CopyConstructHelper(&textFormatRecord->fontList, &L.o1a, (void*)L.o1b);
     GStringDH_CopyConstructHelper(&textFormatRecord->url, &L.o2a, (void*)L.o1b);
     if (L.p28)
-        ++((Struct_140e41f10_p28*)L.p28)->refCount;
+        ++((CountedObject*)L.p28)->refCount;
     *(long long*)&textFormatRecord->imageDesc = L.p28;
     if (L.p30)
         ++*L.p30;
@@ -270,9 +231,9 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
         GFxFontHandle_Release(L.p30);
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_c*)(L.o2a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(L.o2a & 0xfffffffffffffffcULL))->refCount)[0], -1) == 1)
         freeBlock0(L.o2a);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_d*)(L.o1a & 0xfffffffffffffffcULL))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(L.o1a & 0xfffffffffffffffcULL))->refCount)[0], -1) == 1)
         freeBlock0(L.o1a);
     int* reloadedFmt = it.fmt;
     if (reloadedFmt) {

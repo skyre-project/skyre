@@ -6,24 +6,6 @@
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140ac6a00_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ac6a00_tls {
-    unsigned char _pad_0[0x58];
-    void* heap;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ac6a00_tls) == 0x60, "Struct_140ac6a00_tls layout");
-}
-
-namespace {
-// Struct_140ac6a00_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ac6a00_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ac6a00_DAT_1420bce08) == 0x28, "Struct_140ac6a00_DAT_1420bce08 layout");
-}
-
 struct Alloc140aa66b0;
 
 extern "C" char DAT_1419c07b0[];
@@ -49,7 +31,7 @@ extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
     }
     char* text = (char*)self->ragdollPoseHiResLocal;
     if (text) {
-        Struct_140ac6a00_tls* tls = (Struct_140ac6a00_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator_SizedHeaderFree(tls->heap, text);
     }
     hkMapBase_clearAndDeallocate_a66b0(&self->rigidBodyMap, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
@@ -57,7 +39,7 @@ extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
     int capFlags = self->reportingWhenKeyframed.capacityAndFlags;
     self->reportingWhenKeyframed.size = 0;
     if (capFlags >= 0) {
-        (*(void (**)(void*, void*, unsigned))((Struct_140ac6a00_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, void*, unsigned))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, self->reportingWhenKeyframed.data, ((unsigned)capFlags & 0x3fffffffu) << 2);
     }
     self->reportingWhenKeyframed.data = 0;

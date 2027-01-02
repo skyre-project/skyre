@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/CombatController.h"
+#include "types/BSHandleRefObject.h"
 #include "global_names.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -124,35 +125,7 @@ struct Struct_1406e67c0_p {
 };
 static_assert(sizeof(Struct_1406e67c0_p) == 0x2C, "Struct_1406e67c0_p layout");
 }
-namespace {
-// Struct_1406e67c0_a: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e67c0_a {
-    unsigned char _pad_0[0x48];
-    float hourLastProcessed;                        // 48  src: GUESS (low) (field of AIProcess)
-    unsigned int dateLastProcessed;                 // 4C  src: GUESS (low) (field of AIProcess)
-};
-static_assert(sizeof(Struct_1406e67c0_a) == 0x50, "Struct_1406e67c0_a layout");
-}
 struct TES;
-namespace {
-// Struct_1406e67c0_b0: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e67c0_b0 {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    float angleZ;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1406e67c0_b0) == 0x58, "Struct_1406e67c0_b0 layout");
-}
-namespace {
-// Struct_1406e67c0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e67c0_head {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406e67c0_head) == 0x10, "Struct_1406e67c0_head layout");
-}
 namespace {
 // Struct_1406e67c0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e67c0_cur {
@@ -262,14 +235,6 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char DAT_1420b7dc0[];
-namespace {
-// Struct_1406e8e30_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e8e30_p {
-    unsigned char _pad_0[0x60];
-    long long parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1406e8e30_p) == 0x68, "Struct_1406e8e30_p layout");
-}
 extern "C" char* sub_1407bf310(char* a, char* b);
 namespace {
 struct NiPointerActor {
@@ -288,25 +253,9 @@ struct NiPointerActor {
 extern "C" float DAT_1417e2820;
 extern "C" void AIProcess_ProcessFlee_High(AIProcess*, Actor*);  // 140709310
 extern "C" void AIProcess_ProcessFlee_MiddleHigh(AIProcess*, Actor*);  // 14072dbf0
-namespace {
-// Struct_1406eaa30_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406eaa30_block {
-    unsigned char _pad_0[0x24];
-    unsigned int packageFlags;  // 24  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406eaa30_block) == 0x28, "Struct_1406eaa30_block layout");
-}
 extern "C" void sub_1405626e0(char* obj);
 extern "C" void CombatController_StartBehaviorController(char* obj, char* a2, char* a3, unsigned long long oldFlag);  // 140563850
 extern "C" char BGSEquipSlot_CheckForSlotConflict(void*, BGSEquipSlot*);  // 14038f910
-namespace {
-// Struct_1406ed650_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406ed650_v20 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1406ed650_v20) == 0x1B, "Struct_1406ed650_v20 layout");
-}
 // Opaque_1406a58b0_loc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a58b0_loc;
 // Opaque_1406ed650_v32: an object the code only passes on; src: SHAPE (class not known)
@@ -357,25 +306,8 @@ struct Struct_1406f2910_data {
 };
 static_assert(sizeof(Struct_1406f2910_data) == 0x88, "Struct_1406f2910_data layout");
 }
-namespace {
-// Struct_1406f2910_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f2910_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406f2910_unk20) == 0x10, "Struct_1406f2910_unk20 layout");
-}
 // Opaque_1406f2910_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f2910_other;
-namespace {
-// Struct_1406f2910_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f2910_ref {
-    unsigned char _pad_0[0x20];
-    Struct_1406f2910_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f2910_ref) == 0x30, "Struct_1406f2910_ref layout");
-}
 struct Obj;
 struct ActionInput;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
@@ -562,14 +494,6 @@ struct LockGuard_1406f2ed0 {
     }
 };
 }
-namespace {
-// Struct_1406f3110_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f3110_arr {
-    unsigned char _pad_0[0x8];
-    void* entries;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f3110_arr) == 0x10, "Struct_1406f3110_arr layout");
-}
 extern "C" char DAT_141835d38[];
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -586,15 +510,6 @@ extern "C" float DAT_14209ea80;
 extern "C" char Actor_ShouldSkipFallOutBehavior(Actor*, int);  // 140674970
 extern "C" char PlayerCharacter_IsImportantConversationRunning(void*);  // 140756930
 extern "C" char TESPackage_IsInterruptPackage(void*);  // 14049c4d0
-namespace {
-// Struct_1406f3d30_tempObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f3d30_tempObj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f3d30_tempObj) == 0x2C, "Struct_1406f3d30_tempObj layout");
-}
 extern "C" int RandomDialogueFunctor_call(void* actorRef, void* handle);  // 14071ccf0
 typedef unsigned long long u64;
 extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
@@ -881,7 +796,7 @@ void AIProcess::Update(Actor* actor) {
         }
         actor->Resurrect(true, true);
         AIProcess_ClearAll3DUpdateFlags(this);
-        TESObjectCELL* rsi = (TESObjectCELL*)*(char**)&actor->parentCell;
+        TESObjectCELL* rsi = actor->parentCell;
         if (rsi && TES_IsCellLoaded(g_tes, rsi, 0)) {
             unsigned tid = GetCurrentThreadId();
             _mm_lfence();
@@ -921,7 +836,7 @@ void AIProcess::Update(Actor* actor) {
     TESPackage* cur = old;
     TESObjectREFR* targetRef = 0;  // [rbp-0x59]  handle at this+0x114
     Struct_1406e67c0_a8* arrestRef = 0;  // [rbp-0x49]  handle at this+0x118
-    Struct_1406e67c0_b0* arrestCopy = 0;  // [rbp-0x51]  extra counted ref to arrestRef (case 0)
+    TESObjectREFR* arrestCopy = 0;  // [rbp-0x51]  extra counted ref to arrestRef (case 0)
     char bufA[12], bufB[12], bufC[12];
     unsigned char force = 0;
     unsigned char flag6f;
@@ -965,14 +880,14 @@ void AIProcess::Update(Actor* actor) {
             case 0: {
                 if (arrestRef) {
                     _InterlockedIncrement((volatile long*)&arrestRef->refCount);
-                    arrestCopy = (Struct_1406e67c0_b0*)arrestRef;
+                    arrestCopy = (TESObjectREFR*)arrestRef;
                 }
                 if (((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) {
-                    if ((arrestCopy && arrestCopy->baseForm == pXMarkerHeading) ||
+                    if ((arrestCopy && (void *)arrestCopy->data.objectReference == pXMarkerHeading) ||
                         (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                         float v;
                         if (arrestCopy)
-                            v = arrestCopy->angleZ;
+                            v = arrestCopy->data.angle.z;
                         else
                             v = ((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, bufC)[2];
                         actor->SetHeading(v);
@@ -988,10 +903,10 @@ void AIProcess::Update(Actor* actor) {
                 if ((int)actor->Actor::GetProcessLevel() != 3) break;
                 if (!((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)cur)->IsActorAtLocation)(cur, actor, 0, negOne, 0)) break;
                 this->AddToProcedureIndexRunning(actor, 1);
-                if ((arrestCopy && arrestCopy->baseForm == pXMarkerHeading) ||
+                if ((arrestCopy && (void *)arrestCopy->data.objectReference == pXMarkerHeading) ||
                     (cur->packLoc && PackageLocation_GetLocType((char*)cur->packLoc) == 3)) {
                     if (arrestCopy)
-                        actor->SetHeading(arrestCopy->angleZ);
+                        actor->SetHeading(arrestCopy->data.angle.z);
                     else
                         actor->SetHeading(((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, bufB)[2]);
                 }
@@ -1118,38 +1033,38 @@ postSwitch:
             this->acquireObject = 0;
             {
                 // singly-linked list at +0x60: {item, next-node}; free every item and unlink its node
-                Struct_1406e67c0_head* head = (Struct_1406e67c0_head*)&this->objects;
+                clib::BSSimpleList<ObjectstoAcquire *>* head = &this->objects;
                 for (;;) {
-                    if (head->next == 0 && head->item == 0) break;
-                    long long item = head->item;
+                    if ((*(long long*)&head->next) == 0 && (*(long long*)&head->item) == 0) break;
+                    long long item = (*(long long*)&head->item);
                     if (item == 0) continue;
                     operator_delete_sized((void*)item, 0x28);
                     AIPackageListNode* nxt = (AIPackageListNode*)this->objects.next;
-                    if (nxt == 0 && head->item == 0) continue;
-                    Struct_1406e67c0_head* prev = head;
-                    Struct_1406e67c0_head* node = head;
+                    if (nxt == 0 && (*(long long*)&head->item) == 0) continue;
+                    clib::BSSimpleList<ObjectstoAcquire *>* prev = head;
+                    clib::BSSimpleList<ObjectstoAcquire *>* node = head;
                     while (node) {
-                        if (node->item == item) {
+                        if ((*(long long*)&node->item) == item) {
                             if (node == head) {
                                 if (nxt == 0) {
-                                    head->item = 0;
+                                    (*(long long*)&head->item) = 0;
                                 } else {
                                     *(long long*)&this->objects.next = (long long)nxt->next;
-                                    head->item = (long long)nxt->item;
+                                    (*(long long*)&head->item) = (long long)nxt->item;
                                     nxt->next = 0;
                                     ClearIntrusiveListNodes(nxt, 0, 0);
                                     operator_delete_sized(nxt, 0x10);
                                 }
                             } else {
-                                prev->next = node->next;
-                                node->next = 0;
+                                (*(long long*)&prev->next) = (*(long long*)&node->next);
+                                (*(long long*)&node->next) = 0;
                                 ClearIntrusiveListNodes(node, 0, 0);
                                 operator_delete_sized(node, 0x10);
                             }
                             break;
                         }
                         prev = node;
-                        node = (Struct_1406e67c0_head*)node->next;
+                        node = (clib::BSSimpleList<ObjectstoAcquire *>*)(*(long long*)&node->next);
                     }
                 }
             }
@@ -1182,9 +1097,9 @@ tail:
     if (Actor_IsWaitingOnPath(actor) && !flag6f) {
         this->skippedTimeStampForPathing = 1;
     } else {
-        Struct_1406e67c0_a* a = (Struct_1406e67c0_a*)*(char**)&actor->currentProcess;
+        AIProcess* a = actor->currentProcess;
         a->hourLastProcessed = AIProcess_fCurrentGameHour;
-        a->dateLastProcessed = (((unsigned)g_ProcessLists_UpdateProcessLists_int_2 << 4) | (unsigned)g_ProcessLists_UpdateProcessLists_int) << 9 | (unsigned)(int)g_ProcessLists_UpdateProcessLists_flag;
+        (*(unsigned int*)&a->dateLastProcessed) = (((unsigned)g_ProcessLists_UpdateProcessLists_int_2 << 4) | (unsigned)g_ProcessLists_UpdateProcessLists_int) << 9 | (unsigned)(int)g_ProcessLists_UpdateProcessLists_flag;
         this->skippedTimeStampForPathing = 0;
     }
     if (cur) _InterlockedDecrement(&cur->refCount);
@@ -1300,7 +1215,7 @@ TESObjectCELL* AIProcess::GetCurrentDestinationCell(TESObjectREFR* refr /* src: 
         case 0x1D:
         LABEL_12:
             if (actorPtr.p)
-                result = ((Struct_1406e8e30_p*)actorPtr.p)->parentCell;
+                result = (long long)((TESObjectREFR*)actorPtr.p)->parentCell;
             else
                 goto LABEL_19;
             break;
@@ -1317,7 +1232,7 @@ TESObjectCELL* AIProcess::GetCurrentDestinationCell(TESObjectREFR* refr /* src: 
                 NiPointerActor targetPtr;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handleRef, &targetPtr.p);
                 if (targetPtr.p) {
-                    result = ((Struct_1406e8e30_p*)targetPtr.p)->parentCell;
+                    result = (long long)((TESObjectREFR*)targetPtr.p)->parentCell;
                 }
             }
             break;
@@ -1420,10 +1335,10 @@ void AIProcess::UpdatePackageBit20Flag(Actor* actor /* src: GUESS (medium) */, T
         return;
     const bool wasSet = this->ignoringCombat;  // src: GUESS (medium) old state of the 0x139 flag byte
     // The running package decides; without one, the caller's package does.
-    Struct_1406eaa30_block* running = (Struct_1406eaa30_block*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);  // src: GUESS (medium)
+    clib::ActorPackage* running = (clib::ActorPackage*)(this->currentPackage.package ? (char*)&this->currentPackage : nullptr);  // src: GUESS (medium)
     bool isSet = false;  // src: GUESS (medium)
     if (running)
-        isSet = HasBit_1406eaa30(running->packageFlags, 0x14);
+        isSet = HasBit_1406eaa30(running->modifiedPackageFlag, 0x14);
     else if (package)
         isSet = HasBit_1406eaa30(package->packData.packFlags, 0x14);
     if (isSet) {
@@ -1541,7 +1456,7 @@ bool AIProcess::ProcessActivate_Low(Actor* subjectActor /* src: GUESS (low) */, 
         unsigned* acquireHandle = (unsigned*)self_->acquireObject;
         if (acquireHandle) {
             RefGuard acquireGuard(acquireHandle);
-            Struct_1406ed650_v20* acquireItem = (Struct_1406ed650_v20*)acquireGuard.p;
+            TESObjectREFR* acquireItem = (TESObjectREFR*)acquireGuard.p;
             typedef bool (*VFunc4C8)(char*, int);
             if (!acquireItem || (*(VFunc4C8*)(*(uintptr_t*)acquireItem + 0x4C8))((char*)acquireItem, 0) || acquireItem->formType != 0x3E) {
                 AIPackageProcedureSlot* slotNode = (AIPackageProcedureSlot*)self_->acquireObject;
@@ -1623,7 +1538,7 @@ bool AIProcess::ProcessActivate_Low(Actor* subjectActor /* src: GUESS (low) */, 
     }
 
     if (pkg->packData.packType == 2) {
-        ((AIProcess*)*(char**)&subjectActor->currentProcess)->AddToProcedureIndexRunning(subjectActor, 2);
+        subjectActor->currentProcess->AddToProcedureIndexRunning(subjectActor, 2);
         return true;
     }
 
@@ -1787,7 +1702,7 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
     unsigned char handled = 0;  // src: GUESS (high)
     MiddleHighProcessData* dispatcher = this->middleHigh;  // src: GUESS (medium)
     if (dispatcher) {
-        Struct_1406f2910_ref* ref = 0;  // src: GUESS (medium)
+        TESObjectREFR* ref = 0;  // src: GUESS (medium)
         // 0x60 request object; sub_1401f3a20 builds it, sub_14078db80 and sub_1406f2770 read it
         struct {
             void* base[5];
@@ -1819,7 +1734,7 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
                 }
             }
         }
-        Struct_1406f2910_ref* ref2 = ref;  // src: GUESS (medium)
+        TESObjectREFR* ref2 = ref;  // src: GUESS (medium)
         if (!ref2)
             goto LABEL_14;
         BGSKeyword* formObj = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (medium)
@@ -1847,9 +1762,9 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
         }
         if (ref2) {
             // drop the reference taken by sub_14017ebe0; release when the count hits a 0x400 boundary
-            long prevCount = _InterlockedExchangeAdd((volatile long*)&ref2->refCount, -1);  // src: GUESS (medium)
+            long prevCount = _InterlockedExchangeAdd((volatile long*)&ref2->_refCount, -1);  // src: GUESS (medium)
             if (((prevCount - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&ref2->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref2))->DeleteThis();
         }
     }
     return handled;  // src: GUESS (low)
@@ -1929,7 +1844,7 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
         if (newRef) {
             _InterlockedIncrement(&newRef->refCount);
         }
-        view2->weaponAnimationCallback = newRef;
+        view2->weaponAnimationCallback = (IAnimationSetCallbackFunctor*)newRef;
         if (prevRef && _InterlockedExchangeAdd(&prevRef->refCount, -1) == 1) {
             ((PolymorphicObject*)prevRef)->DeletingDtor(1);
         }
@@ -2035,16 +1950,16 @@ void AIProcess::QueueAnimationAction(unsigned* srcValue /* src: GUESS (high) */)
     SKD_FN(1406f3110);
     HighProcessData* subBlock = this->high;  // src: GUESS (medium) (pointer at this+0x10)
     if (subBlock) {
-        Struct_1406f3110_arr* arr = (Struct_1406f3110_arr*)&subBlock->queuedAnimationActions;  // src: GUESS (medium) (small array at +0x400)
+        clib::BSTSmallArray<8>* arr = &subBlock->queuedAnimationActions;  // src: GUESS (medium) (small array at +0x400)
         Functor allocator(((unsigned*)arr));  // src: GUESS (low)
         // arr[0] low 31 bits = capacity, high bit = storage is heap
         unsigned index = BSTArrayBase_AddUninitialized((unsigned*)arr + 4, (IAllocatorFunctor*)&allocator, *(unsigned*)arr & 0x7FFFFFFFu, 4);  // src: GUESS (low)
         if (index != 0xFFFFFFFFu) {
             unsigned* data;  // src: GUESS (medium) (inline vs heap storage)
             if ((*(unsigned*)arr & 0x80000000u) == 0)
-                data = (unsigned int*)arr->entries;
+                data = (unsigned int*)arr->data;
             else
-                data = (unsigned int*)&arr->entries;
+                data = (unsigned int*)&arr->data;
             data[index] = *srcValue;
         }
     }
@@ -2071,7 +1986,7 @@ bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* observer /* src: GUESS 
     float detectRadius = fDistancetoPlayerforConversations;  // src: GUESS (low) (squared against player distance)
     if (((float (*)(void*, TESObjectREFR*, int, int))TESObjectREFR_GetDistanceSqFromReference)((g_pPlayer), target, 0, 0) > detectRadius * detectRadius) return false;
     // target's AI process; no process means nothing to evaluate
-    AIProcess* process = (AIProcess*)((*(char**)&target->currentProcess));  // src: GUESS (medium)
+    AIProcess* process = target->currentProcess;  // src: GUESS (medium)
     if (process == 0) return false;
     if (process->high == nullptr) return false;
     char probeBuf[8];  // src: GUESS (low) (scratch buffer for sub_140726eb0)
@@ -2097,7 +2012,7 @@ bool AIProcess::ComputeCanRespondToDialogueFromNPC(Actor* checkArg /* src: GUESS
         if (!*(int*)this->GetCommandingActor((unsigned*)outHandle)) {
             HighProcessData* highPtr = this->high;  // src: GUESS (medium) kept as raw value for offset read
             if ((!highPtr || !highPtr->greetingPlayer) && !checkArg->ShouldSkipFallOutBehavior(1)) {
-                TESPackage* packagePtr = (TESPackage*)(*(long long*)&this->currentPackage.package);  // src: GUESS (medium) raw package pointer
+                TESPackage* packagePtr = this->currentPackage.package;  // src: GUESS (medium) raw package pointer
                 if (!packagePtr || !packagePtr->IsInterruptPackage())
                     return true;
             }
@@ -2128,7 +2043,7 @@ char AIProcess::CheckIfThereSomeoneTalkWith(unsigned int* actorRef /* src: GUESS
     SKD_FN(1406f3d30);
     if (this->high) {
         TESPackage* cachedTarget = this->GetPackageThatIsRunning();  // src: GUESS (low)
-        Struct_1406f3d30_tempObj* tempObj = 0;  // src: GUESS (low) ref-counted temp filled by sub_14017ebe0
+        TESObjectREFR* tempObj = 0;  // src: GUESS (low) ref-counted temp filled by sub_14017ebe0
         BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&tempObj);
         if (cachedTarget) {
             if (!cachedTarget->IsInterruptPackage() && !((unsigned char (*)(long long param_1, unsigned int param_2))Actor_ShouldSkipFallOutBehavior)((long long)actorRef, 1) && !((Actor*)actorRef)->IsInCombat()) {
@@ -2149,8 +2064,8 @@ char AIProcess::CheckIfThereSomeoneTalkWith(unsigned int* actorRef /* src: GUESS
             }
         }
         if (tempObj) {
-            NiRefObject* tempBase = (NiRefObject*)&tempObj->handleRefObject;  // src: GUESS (low) embedded object at +0x20
-            long rc = _InterlockedExchangeAdd((volatile long*)&tempObj->refCount, -1) - 1;
+            NiRefObject* tempBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*tempObj);  // src: GUESS (low) embedded object at +0x20
+            long rc = _InterlockedExchangeAdd((volatile long*)&tempObj->_refCount, -1) - 1;
             if ((rc & 0x3FF) == 0)
                 tempBase->DeleteThis();
         }
@@ -2468,7 +2383,7 @@ void AIProcess::InitiateCombatInterruptOverridePackage_MiddleHigh(Actor* actor /
         if (procSub) {
             unsigned handle;  // src: GUESS (medium) ref handle from CreateRefHandle or default
             if (targetRef == 0 || (targetRef->_refCount & 0x3ff) == 0) {
-                handle = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
+                handle = (*&BSUntypedPointerHandle_16_10_hNull);
             } else {
                 CreateRefHandle(&handle, targetRef);
             }

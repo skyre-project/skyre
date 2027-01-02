@@ -231,7 +231,6 @@ void* bhkSpringAction::GetOrCreateSpringData(bool* wasNull /* src: GUESS (high) 
 }
 
 // sub_1410c0df0  name: bhkSpringAction::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410c0df0: cloned from sub_1410c0570 (same instruction shape; address references re-pointed by shapeclone.py)
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
 // body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkSpringAction::KillCinfo(bool doFree /* src: GUESS (medium) */) {

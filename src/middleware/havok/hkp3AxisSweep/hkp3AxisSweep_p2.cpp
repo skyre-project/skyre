@@ -2,6 +2,7 @@
 // Layout: types/hkp3AxisSweep.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with hkp3AxisSweep.cpp.
 #include "types/hkp3AxisSweep.h"
+#include "types/hkp3AxisSweep__hkpBpEndPoint.h"
 #include <intrin.h>
 #include "types/hkMemoryAllocator.h"
 #include <stdint.h>
@@ -88,14 +89,6 @@ struct Struct_140c0e710_pZero {
     unsigned char nextQuad[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c0e710_pZero) == 0x18, "Struct_140c0e710_pZero layout");
-}
-namespace {
-// Struct_140c0e710_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c0e710_p {
-    unsigned char _pad_0[0x2];
-    unsigned short nodeIndex;  // 02  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c0e710_p) == 0x4, "Struct_140c0e710_p layout");
 }
 namespace {
 // Struct_140c0e710_pNode: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -236,7 +229,7 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long collector /* 
             Struct_140c0e710_nodeBase* nodeBase = (Struct_140c0e710_nodeBase*)&((Struct_140c0e710_m128_u64_el_b*)self[11].m128_u64[0])[(*marker)];
             unsigned char* xBase = (unsigned char*)self[12].m128_u64[0];
             unsigned char* xEnd = (unsigned char*)&((unsigned(*))xBase)[nodeBase->maxXIndex];
-            for (Struct_140c0e710_p* p = (Struct_140c0e710_p*)&((unsigned*)xBase)[(nodeBase->minXIndex + 1)]; (unsigned char*)p < xEnd; ++p) {
+            for (hkp3AxisSweep__hkpBpEndPoint* p = (hkp3AxisSweep__hkpBpEndPoint*)&((unsigned*)xBase)[(nodeBase->minXIndex + 1)]; (unsigned char*)p < xEnd; ++p) {
                 if ((*(unsigned char*)p & 1) == 0) {
                     int b = p->nodeIndex;
                     bitfield[b >> 5] &= ~(1 << (b & 0x1F));

@@ -214,7 +214,7 @@ bool HUDChargeMeter::ProcessMessage(UIMessage* message__p /* src: GUESS (medium)
 }
 
 // sub_14093be30  name: HUDChargeMeter::~HUDChargeMeter  // src: COMMONLIB (vtable slot 0x0: virtual ~HUDChargeMeter())
-// sub_14093be30: calls sub_14093ba60(self); if (flags & 1) sub_1415a743c(self, 0x30); returns self.
+// sub_14093be30: Destroys the object; the caller's flag says whether its memory is freed too.
 HUDChargeMeter* HUDChargeMeter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14093be30);
     this->Teardown();

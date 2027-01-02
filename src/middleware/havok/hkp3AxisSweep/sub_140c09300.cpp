@@ -3,16 +3,10 @@
 // the overlapping bucket lists (or emit the pair), remove its endpoints from the three axis arrays, move the last
 // node into its slot and fix every reference to the moved node.
 #include "types/hkp3AxisSweep.h"
+#include "types/hkp3AxisSweep__hkpBpMarker.h"
+#include "types/hkp3AxisSweep__hkpBpEndPoint.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c09300_markers_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c09300_markers_el {
-    unsigned short nodeIndex;               // 00  src: GUESS (medium)
-    unsigned char _pad_2[0x16];         // 02
-};
-}
 
 namespace {
 // Struct_140c09300_data_el_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -35,22 +29,6 @@ namespace {
 struct Struct_140c09300_nodesArr {
     unsigned char _pad_0[0x10];
     long long handleRef;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c09300_data_el_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140c09300_data_el_c {
-    unsigned char _pad_0[0x2];
-    unsigned short nodeIndex;  // 02  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c09300_data_el_d: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140c09300_data_el_d {
-    unsigned char _pad_0[0x2];
-    unsigned short nodeIndex;  // 02  src: GUESS (medium)
 };
 }
 
@@ -244,10 +222,10 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* sweep /* src: GUESS (medium) *
         if (*(unsigned int*)&node->handleRef & 1) {
             *(uint16_t*)(((long long)*(int*)&node->handleRef & ~1LL) + *(long long*)&sweep->markers) = (uint16_t)id;
         } else {
-            *(uint16_t*)&((Struct_140c09300_data_el_c*)sweep->axis[1].endPoints.data)[((uint16_t*)node)[0]].nodeIndex = (uint16_t)id;
-            *(uint16_t*)&((Struct_140c09300_data_el_c*)sweep->axis[1].endPoints.data)[*(uint16_t*)&node->maxYz].nodeIndex = (uint16_t)id;
-            *(uint16_t*)&((Struct_140c09300_data_el_d*)sweep->axis[2].endPoints.data)[((uint16_t*)node)[1]].nodeIndex = (uint16_t)id;
-            *(uint16_t*)&((Struct_140c09300_data_el_d*)sweep->axis[2].endPoints.data)[((uint16_t*)node)[3]].nodeIndex = (uint16_t)id;
+            *(uint16_t*)&((hkp3AxisSweep__hkpBpEndPoint*)sweep->axis[1].endPoints.data)[((uint16_t*)node)[0]].nodeIndex = (uint16_t)id;
+            *(uint16_t*)&((hkp3AxisSweep__hkpBpEndPoint*)sweep->axis[1].endPoints.data)[*(uint16_t*)&node->maxYz].nodeIndex = (uint16_t)id;
+            *(uint16_t*)&((hkp3AxisSweep__hkpBpEndPoint*)sweep->axis[2].endPoints.data)[((uint16_t*)node)[1]].nodeIndex = (uint16_t)id;
+            *(uint16_t*)&((hkp3AxisSweep__hkpBpEndPoint*)sweep->axis[2].endPoints.data)[((uint16_t*)node)[3]].nodeIndex = (uint16_t)id;
             **(int**)&node->handleRef = (int)id;
         }
         if (sweep->numMarkers && (*(uint16_t*)&node->handleRef & 1) == 0) {
@@ -256,7 +234,7 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* sweep /* src: GUESS (medium) *
             unsigned char sh = (unsigned char)(0x10 - *(unsigned char*)&sweep->ld2NumMarkers);
             int b0 = (int)(*(uint16_t*)&((Struct_140c09300_axisBase_el*)axisBase)[ax].position) >> sh;
             if (b0) {
-                if (*(uint16_t*)&((Struct_140c09300_nodesArr_el*)(*nodesArr))[*(uint16_t*)&((Struct_140c09300_markers_el*)(*(char**)&sweep->markers))[(b0 - 1)].nodeIndex].maxXIndex > (uint16_t)ax)
+                if (*(uint16_t*)&((Struct_140c09300_nodesArr_el*)(*nodesArr))[*(uint16_t*)&sweep->markers[(b0 - 1)].nodeIndex].maxXIndex > (uint16_t)ax)
                     --b0;
             }
             long long bi = b0;

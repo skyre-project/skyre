@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c6b0  name: ExtraCreatureAwakeSound::~ExtraCreatureAwakeSound  // src: COMMONLIB (vtable slot 0x0: ~ExtraCreatureAwakeSound() override)
-// BSExtraData scalar deleting dtor: set vtable, if (flags & 1) free(this, 0x20); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraCreatureAwakeSound::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017c6b0);
     ExtraCreatureAwakeSound* self /* src: GUESS (high) */ = this;

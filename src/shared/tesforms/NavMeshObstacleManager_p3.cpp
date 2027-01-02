@@ -15,6 +15,8 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include "types/BSNavmeshObstacleData.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TES.h"
 #include "polymorphic_object.h"
@@ -98,14 +100,6 @@ struct Struct_1404cbce0_ent {
     unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cbce0_ent) == 0x18, "Struct_1404cbce0_ent layout");
-}
-namespace {
-// Struct_1404cbce0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404cbce0_data_el {
-    unsigned char triangle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1404cbce0_data_el) == 0x10, "Struct_1404cbce0_data_el layout");
 }
 namespace {
 // Struct_1404cbce0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -438,22 +432,11 @@ extern "C" unsigned long long TESObjectCELL_GetNavMeshArray(char* a);  // 1402bc
 extern "C" void** NavMeshArray_GetNavMeshByIndex(char* self, void** out, unsigned idx);  // 1402d46a0
 extern "C" unsigned int Return1_d1530();  // 1404d1530
 extern "C" void BSTHashMap_ForEach(char* a1, int (*callback)(unsigned int, unsigned int*));  // 1404d1850
-extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned DAT_1431df4d0[];
 extern "C" TES* DAT_1432303b8;
 extern "C" __declspec(thread) char tls_saveLoad;
 namespace {
 
-struct ReadLockGuard {
-    unsigned* lock;
-    __forceinline ReadLockGuard(unsigned* l) : lock(l) {
-        BSReadWriteLock_LockForRead(l);
-    }
-    __forceinline ~ReadLockGuard() {
-        BSReadWriteLock_UnlockForRead(lock);
-    }
-};
 
 struct RefPtr30 {
     char* p;
@@ -480,12 +463,6 @@ struct RefPtr08 {
     }
 };
 
-struct ScatterEntry {
-    unsigned key;
-    unsigned pad;
-    char* val;
-    ScatterEntry* next;
-};
 
 }
 namespace {
@@ -706,7 +683,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                     break;
             }
             if (!found) {
-                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((Struct_1404cbce0_data_el*)navA->triangles.data)[(unsigned long long)tri0].triangle;
+                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((clib::BSNavmeshTriangle*)navA->triangles.data)[(unsigned long long)tri0].vertices;
                 if (t) {
                     t->edgeFlags &= ~(1u << (int)edge0);
                     ((unsigned short*)((Struct_1404cbce0_t_h*)t)->edgeLinks)[(long long)(int)edge0] = 0xffff;
@@ -788,7 +765,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
                     break;
             }
             if (!found) {
-                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((Struct_1404cbce0_data_el*)navJ->triangles.data)[(unsigned long long)triJ].triangle;
+                Struct_1404cbce0_t* t = (Struct_1404cbce0_t*)((clib::BSNavmeshTriangle*)navJ->triangles.data)[(unsigned long long)triJ].vertices;
                 t->edgeFlags &= ~(1u << (int)edgeJ);
                 ((unsigned short*)((Struct_1404cbce0_t_h*)t)->edgeLinks)[(long long)(int)edgeJ] = 0xffff;
                 pushEdge((char*)this, first, triJ, edgeJ);
@@ -917,7 +894,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
         float cx = uy * vz - vy * uz;  // src: GUESS (medium) (cross product components)
         float cy = uz * vx - ux * vz;  // src: GUESS (medium) (cross product components)
         float cz = ux * vy - uy * vx;  // src: GUESS (medium) (cross product components)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cy * cy + cx * cx) + cz * cz)));  // src: GUESS (medium) (cross length)
+        float len = sqrtf((cy * cy + cx * cx) + cz * cz);  // src: GUESS (medium) (cross length)
         if (len > 0.000001f) {
             float inv = 1.0f / len;  // src: GUESS (medium) (1/len)
             nx = inv * cx;
@@ -1112,26 +1089,8 @@ void NavMeshObstacleManager::CheckTasks() {
                 unsigned int key = x_shifted | (unsigned short)y_cur;
                 TESObjectCELL* found = nullptr;
                 {
-                    ReadLockGuard guard(CellMapLock);
-                    unsigned hash;
-                    ((void (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-                    ScatterEntry* table = (ScatterEntry*)map->cellMap.entries;
-                    if (table) {
-                        unsigned mask = map->cellMap.capacity - 1;
-                        ScatterEntry* entry = &table[hash & mask];
-                        if (entry->next != nullptr) {
-                            ScatterEntry* sentinel = (ScatterEntry*)map->cellMap.sentinel;
-                            while (true) {
-                                if (entry->key == key) {
-                                    found = (TESObjectCELL*)entry->val;
-                                    break;
-                                }
-                                entry = entry->next;
-                                if (entry == sentinel)
-                                    break;
-                            }
-                        }
-                    }
+                    rwlock::ScopedRead guard(CellMapLock);
+                    hash_map::TableOf<uint32_t, TESObjectCELL*>(map->cellMap).GetAt(key, found);
                 }
 
                 if (found && (((found->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0)) {

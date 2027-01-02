@@ -45,7 +45,6 @@ extern "C" char DAT_1420dbd58[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14029e8f0  name: BGSReferenceEffect::BGSReferenceEffect  // src: FO4_PDB (BGSReferenceEffect::BGSReferenceEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.869), agrees with candidate rank 1)
-// sub_14029e8f0: BGSReferenceEffect constructor (base ctor, vtable, field init); returns this.
 long long* BGSReferenceEffect::Construct() {
     SKD_FN(14029e8f0);
     this->TESForm::Construct();
@@ -155,7 +154,7 @@ unsigned int BGSReferenceEffect::InitItemImpl_14029eb40() {
 }
 
 // sub_14029ed80  name: BGSReferenceEffect::~BGSReferenceEffect  // src: COMMONLIB (vtable slot 0x0: ~BGSReferenceEffect() override)
-// BGSReferenceEffect scalar deleting destructor: set vtable, base dtor, optional free(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSReferenceEffect* BGSReferenceEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14029ed80);
     *((void**)this) = BGSReferenceEffect_vftable;

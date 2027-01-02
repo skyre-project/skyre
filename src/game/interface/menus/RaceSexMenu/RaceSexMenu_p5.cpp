@@ -88,7 +88,7 @@ RaceSexMenu* RaceSexMenu::Construct() {
     EHVectorConstructorIterator(&this->racesBySex[0], 0x18, 2, sub_140972570, BSTArray_dtor_72740);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)&this->unk170);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&this->unk170.size);  // src: GUESS (low)
-    this->raceIndex = 0;
+    (*(uint64_t*)&this->raceIndex) = 0;
     *(int*)&this->lookAtOnGain = 0;
     *(short*)&this->unk19C = 0;
     this->unk19E = 1;

@@ -116,7 +116,6 @@ void** bhkBreakableConstraint::Create(void* initData /* src: GUESS (low) */) {
 }
 
 // sub_1410bc340  name: bhkBreakableConstraint::CreateCinfo  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x2f of bhkSerializable; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
-// sub_1410bc340: cloned from sub_141092e30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410bc340: lazily allocates and caches an hkPrismaticConstraintCinfo at a1+0x18 under a TLS tag scope; returns the cached pointer.
 __int64 bhkBreakableConstraint::GetOrCreatePrismaticCinfo(bool* isNull /* src: GUESS (medium) */) {
     SKD_FN(1410bc340);
@@ -142,7 +141,6 @@ __int64 bhkBreakableConstraint::GetOrCreatePrismaticCinfo(bool* isNull /* src: G
 }
 
 // sub_1410bc430  name: bhkBreakableConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
-// sub_1410bc430: cloned from sub_1410b8a30 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410bc430: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkBreakableConstraint::KillCinfo(bool releaseSerial /* src: GUESS (medium) */) {
     SKD_FN(1410bc430);

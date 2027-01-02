@@ -23,9 +23,9 @@ extern "C" long long sub_140df0e00(GFxDisplayContext* displayContext /* src: GUE
         ((void**)(((Struct_140df0e00_self*)self)->maskStack))[(unsigned long long)unkF0] = pmask;
         unkF0 = self->MaskStackIndex;
     }
+    self->MaskStackIndex = unkF0 + 1;
     ++self->MaskStackIndexMax;
     ++self->MaskRenderCount;
-    self->MaskStackIndex = unkF0 + 1;
     char* vt = *(char**)unk18;
     unsigned r = ((unsigned (*)(GFxCharacter*))pmask->vtbl->Unk_05)(pmask);
     (*(void (**)(void*, unsigned))(vt + 0x88))(unk18, r);

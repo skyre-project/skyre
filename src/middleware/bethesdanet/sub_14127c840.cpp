@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a bnet search-default-content async request under the global mm lock and dispatches it via a3's callback slot.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -13,15 +14,6 @@ struct Struct_14127c840_rbp {
     char* contentId;  // 4A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127c840_rbp) == 0x4B0, "Struct_14127c840_rbp layout");
-}
-
-namespace {
-// Struct_14127c840_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14127c840_a3 {
-    unsigned char _pad_0[0x38];
-    void* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14127c840_a3) == 0x40, "Struct_14127c840_a3 layout");
 }
 
 namespace {
@@ -56,7 +48,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" void bnet_Mods_StartLookupContentRequest(void* self, unsigned long long v, void*** cb);  // 1412e20c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) */, char* object /* src: GUESS (low) */, Struct_14127c840_a3* callbackHolder /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) */, char* object /* src: GUESS (low) */, std__function* callbackHolder /* src: GUESS (medium) */) {
     unsigned char R[0x4D8];
     unsigned char* rbp = R + 0x80;
 #define RB(k) (*(unsigned long long*)(rbp + (k)))

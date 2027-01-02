@@ -4,6 +4,7 @@
 #include "static_name_hash.h"
 #include <stdint.h>
 #include "types/CombatCoverSearch.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/CombatCoverLocation.h"
@@ -14,26 +15,10 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1408142c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408142c0_owner {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408142c0_owner) == 0x8, "Struct_1408142c0_owner layout");
-}
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141945278[];
 extern "C" long DAT_14331c620;
 extern "C" void sub_140816a00(void*, char*);
-namespace {
-// Struct_1408141f0_recLock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408141f0_recLock {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408141f0_recLock) == 0x8, "Struct_1408141f0_recLock layout");
-}
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* p);
@@ -101,7 +86,7 @@ int CombatCoverSearch::SetCoverLocation(long long* srcRef /* src: GUESS (medium)
     *(int*)&this->coverLocation = *(int*)&srcObj->coverLocation.x;  // src: GUESS (confidence: low) (read off the code: member CombatCoverSearch)
     *(int*)&this->coverLocation[4] = *(int*)&srcObj->coverLocation.y;
     *(int*)&this->coverLocation[8] = *(int*)&srcObj->coverLocation.z;
-    Struct_1408141f0_recLock* ownerLock;  // src: GUESS (medium)
+    clib::BSSpinLock* ownerLock;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&ownerLock, (volatile unsigned long*)&this->coverLocation[12]);
     int result = 0;  // src: GUESS (medium)
     CombatCoverSearchResult* refHolder = (CombatCoverSearchResult*)this->coverSearchResult;  // src: GUESS (medium)
@@ -120,14 +105,14 @@ int CombatCoverSearch::SetCoverLocation(long long* srcRef /* src: GUESS (medium)
             }
         }
     }
-    Struct_1408141f0_recLock* recLock = ownerLock;  // src: GUESS (medium)
+    clib::BSSpinLock* recLock = ownerLock;  // src: GUESS (medium)
     if (recLock) {
         // Recursive lock release: owner thread drops one level, clears owner on last level.
         _mm_lfence();
         result = GetCurrentThreadId();
-        if ((long)recLock->ownerThread == (long)result) {
+        if ((long)recLock->owningThread == (long)result) {
             if ((long)recLock->lockCount == 1) {
-                recLock->ownerThread = 0;
+                recLock->owningThread = 0;
                 _mm_mfence();
                 result = _InterlockedCompareExchange((volatile long*)&recLock->lockCount, 0, 1);
             } else {
@@ -143,16 +128,16 @@ int CombatCoverSearch::SetCoverLocation(long long* srcRef /* src: GUESS (medium)
 unsigned long CombatCoverSearch::ReleaseSearchLock() {
     SKD_FN(1408142c0);
     DWORD status;  // src: GUESS (low)
-    Struct_1408142c0_owner* ownerRaw;  // src: GUESS (medium) guard word read back by sub_140199fa0
+    clib::BSSpinLock* ownerRaw;  // src: GUESS (medium) guard word read back by sub_140199fa0
     status = (DWORD)(ULONG_PTR)BSAutoLock_BSSpinLock_ctor((void**)&ownerRaw, (volatile unsigned long*)&this->coverLocation[12]);  // src: GUESS (low)
     this->coverSearchResult = nullptr;
-    Struct_1408142c0_owner* owner = ownerRaw;  // src: GUESS (medium)
+    clib::BSSpinLock* owner = ownerRaw;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
         status = GetCurrentThreadId();
-        if ((DWORD)owner->ownerThread == status) {
+        if ((DWORD)owner->owningThread == status) {
             if ((long)owner->lockCount == 1) {
-                owner->ownerThread = 0;
+                owner->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {

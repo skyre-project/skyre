@@ -1,6 +1,8 @@
 // name: GASEnvironment::CheckExceptions  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.227, 3 matched callees agree; declared int GASEnvironment::CheckExceptions(GASActionBuffer *,int,int *,GASValue *,GArrayLH_POD<GASWithStackEntry,323,GArrayDefaultPolicy> const *,GASActionBuffer::ExecuteType))
 // Scaleform GASActionBuffer try-block exception unwind and catch/finally dispatch
 #include "types/GMemoryHeap.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
 #include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
 #include "types/GASActionBuffer.h"
@@ -45,30 +47,12 @@ static_assert(sizeof(Struct_140d1e1b0_v53) == 0x14, "Struct_140d1e1b0_v53 layout
 }
 
 namespace {
-// Struct_140d1e1b0_oldSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1e1b0_oldSub {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1e1b0_oldSub) == 0x14, "Struct_140d1e1b0_oldSub layout");
-}
-
-namespace {
 // Struct_140d1e1b0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1e1b0_r {
     unsigned char _pad_0[0x28];
     Struct_140d1e1b0_unk28* nameHandle;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1e1b0_r) == 0x30, "Struct_140d1e1b0_r layout");
-}
-
-namespace {
-// Struct_140d1e1b0_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1e1b0_v30 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1e1b0_v30) == 0x14, "Struct_140d1e1b0_v30 layout");
 }
 
 namespace {
@@ -84,16 +68,6 @@ struct Struct_140d1e1b0_v16 {
     unsigned char regIndex;                // 07  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1e1b0_v16) == 0x8, "Struct_140d1e1b0_v16 layout");
-}
-
-namespace {
-// Struct_140d1e1b0_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d1e1b0_v22 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d1e1b0_v22) == 0x18, "Struct_140d1e1b0_v22 layout");
 }
 
 namespace {
@@ -217,9 +191,9 @@ LABEL_3:
                 }
             } else {
                 savedFrames = *(unsigned int*)&env->LocalFrames_Size;
-                Struct_140d1e1b0_v22* entryFromEnd = (Struct_140d1e1b0_v22*)GetEntryFromEnd(env, 0);
+                GRefCountBaseGC_323* entryFromEnd = (GRefCountBaseGC_323*)GetEntryFromEnd(env, 0);
                 if (entryFromEnd)
-                    entryFromEnd->refCount = (entryFromEnd->refCount + 1) & 0x8FFFFFFF;
+                    entryFromEnd->RefCount = (entryFromEnd->RefCount + 1) & 0x8FFFFFFF;
 
                 GMemoryHeap* allocObj = (GMemoryHeap*)(((GASGlobalContext*)((void*)env->StringContext_pContext))->pHeap);
                 Struct_140d1e1b0_v23* frameObj = (Struct_140d1e1b0_v23*)(char*)allocObj->vtbl->Alloc_A(allocObj, 0x88, 0);
@@ -262,12 +236,12 @@ LABEL_3:
                     frameObj->refCount = (rc + 1) & 0x8FFFFFFF;
                 }
                 if (entryFromEnd)
-                    entryFromEnd->refCount = (entryFromEnd->refCount + 1) & 0x8FFFFFFF;
-                Struct_140d1e1b0_oldSub* oldSub = (Struct_140d1e1b0_oldSub*)frameObj->entryFromEnd;
+                    entryFromEnd->RefCount = (entryFromEnd->RefCount + 1) & 0x8FFFFFFF;
+                GRefCountBaseGC_323* oldSub = (GRefCountBaseGC_323*)frameObj->entryFromEnd;
                 if (oldSub) {
-                    unsigned int rc = oldSub->refCount;
+                    unsigned int rc = oldSub->RefCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        oldSub->refCount = rc - 1;
+                        oldSub->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)oldSub);
                     }
                 }
@@ -276,13 +250,13 @@ LABEL_3:
                 u64 nameStr = *(u64*)(unsigned long long*)&((GASGlobalContext*)((void*)env->StringContext_pContext))->Builtins;
                 ++((Struct_140d1e1b0_v53*)nameStr)->refCount;
                 if (((const unsigned char)blockInfo->blockFlags & 1) != 0 && ((const unsigned char)blockInfo->blockFlags & 4) == 0) {
-                    Struct_140d1e1b0_v30* catchName = (Struct_140d1e1b0_v30*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)env->StringContext_pContext))->StringManager, &blockInfo->regIndex);
-                    catchName->refCount += 2;
+                    GASStringNode* catchName = (GASStringNode*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)env->StringContext_pContext))->StringManager, &blockInfo->regIndex);
+                    (*(unsigned int*)&catchName->RefCount) += 2;
                     u64 prev = nameStr;
                     if (--((Struct_140d1e1b0_v53*)prev)->refCount == 0)
                         GASStringNode_ReleaseNode((Obj*)prev);
                     nameStr = (u64)catchName;
-                    if (--catchName->refCount == 0)
+                    if (--(*(unsigned int*)&catchName->RefCount) == 0)
                         GASStringNode_ReleaseNode((Obj*)catchName);
                 }
 
@@ -309,9 +283,9 @@ LABEL_3:
                     }
                 }
                 if (entryFromEnd) {
-                    unsigned int rc = entryFromEnd->refCount;
+                    unsigned int rc = entryFromEnd->RefCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        entryFromEnd->refCount = rc - 1;
+                        entryFromEnd->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)entryFromEnd);
                     }
                 }

@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141ac71b8[];
 
 // sub_141226c70  name: IMovementPlannerSetArbitration::`scalar deleting destructor'  // src: FO4_PDB (IMovementPlannerSetArbitration::`scalar deleting destructor', vtable sim 0.71)
-// sub_141226c70: set IMovementPlannerSetArbitration vtable, base dtor, optional sized delete when flag&1; returns this
+// sub_141226c70: Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementPlannerSetArbitration* IMovementPlannerSetArbitration::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141226c70);
     *((void**)this) = IMovementPlannerSetArbitration_vftable;

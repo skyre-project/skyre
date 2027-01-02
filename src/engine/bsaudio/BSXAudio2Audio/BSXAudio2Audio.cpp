@@ -250,7 +250,6 @@ void* BSXAudio2Audio::ReleaseGameSound_140cd6fb0(BSGameSound* gameSound) {
 }
 
 // sub_140cd7020  name: BSXAudio2Audio::BSXAudio2Audio  // src: FO4_PDB (order: between 140cd6fb0 and 140cd7090; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 46, here 74)
-// sub_140cd7020: BSXAudio2Audio constructor (base ctor call, vptr store, field zeroing); returns this.
 BSXAudio2Audio* BSXAudio2Audio::Construct() {
     SKD_FN(140cd7020);
     BSAudio_ctor((char*)this);

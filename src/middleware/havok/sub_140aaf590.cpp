@@ -1,5 +1,6 @@
 // name: hkMemoryTrackStreamWriter::~hkMemoryTrackStreamWriter_Base  // src: GUESS (confidence: high) (puts the vtable back and frees the hkMemoryTrack when it is its own)
 // hkMemoryTrackStreamWriter dtor (sub_140aaf590): restore vptrs, release tracked buffer via TLS allocator vfunc.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkMemoryTrackStreamWriter.h"

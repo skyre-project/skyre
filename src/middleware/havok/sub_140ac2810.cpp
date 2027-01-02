@@ -1,17 +1,7 @@
 // name: hkTrackerLayoutCalculator::calcReferencedTypes  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 2 matched callees agree; declared void hkTrackerLayoutCalculator::calcReferencedTypes(hkTrackerTypeTreeNode const *,hkTrackerSnapshot const *,void *,hkArray<hkTrackerLayoutHandler::ReferenceInfo,hkContainerHeapAllocator> &))
 #include "types/hkTrackerSnapshot.h"
+#include "types/hkTrackerTypeLayout.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140ac2810_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ac2810_desc {
-    unsigned char _pad_0[0x18];
-    char* members;                        // 18  src: GUESS (medium)
-    int count;                          // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140ac2810_desc) == 0x28, "Struct_140ac2810_desc layout");
-}
 
 namespace {
 // Struct_140ac2810_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -40,14 +30,14 @@ extern "C" void sub_140ac2810(char* calc /* src: GUESS (medium) */, unsigned int
             } else {
                 char info[32];
                 if ((unsigned int)hkTrackerLayoutCalculator_calcTypeInfo(calc, typeKey, info) == 0 && info[0x0D] != 0) {
-                    Struct_140ac2810_desc* desc = (Struct_140ac2810_desc*)hkTrackerLayoutCalculator_getLayout((long long)calc, (unsigned long long)typeKey);
+                    hkTrackerTypeLayout* desc = (hkTrackerTypeLayout*)hkTrackerLayoutCalculator_getLayout((long long)calc, (unsigned long long)typeKey);
                     if (desc) {
-                        int count = desc->count;
+                        int count = desc->members.size;
                         int i = 0;
                         if (count > 0) {
                             uint64_t off = 0;
                             do {
-                                Struct_140ac2810_entry* entry = (Struct_140ac2810_entry*)(desc->members + off);
+                                Struct_140ac2810_entry* entry = (Struct_140ac2810_entry*)((char *)desc->members.data + off);
                                 sub_140ac2810(
                                     calc,
                                     (unsigned int*)entry->typeNode,
@@ -56,7 +46,7 @@ extern "C" void sub_140ac2810(char* calc /* src: GUESS (medium) */, unsigned int
                                     a5);
                                 ++i;
                                 off += 0x20;
-                            } while (i < desc->count);
+                            } while (i < desc->members.size);
                         }
                     }
                 }

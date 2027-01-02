@@ -2,7 +2,7 @@
 // sub_1400ac8c0 -- .CRT$XCU static initialiser, written from the original\'s instructions
 // (instruction-level translation; registers are locals, X16 = an xmm register)
 #include "global_names.h"  // global names
-extern "C" unsigned long long crt_atexit(unsigned long long, unsigned long long, unsigned long long, unsigned long long);  // 1415a7930
+extern "C" unsigned long long crt_atexit(unsigned long long);  // 1415a7930
 extern "C" unsigned long long IExplosionFactory_dtor_a0750(unsigned long long, unsigned long long, unsigned long long, unsigned long long);  // 1417a0750
 extern "C" char DAT_1420b9438[];
 extern "C" char DAT_143252940[];
@@ -18,5 +18,5 @@ L_1400ac8db:
     rax = (unsigned long long)g_ConcreteExplosionFactory_Explosion_0;
     rcx = (unsigned long long)IExplosionFactory_dtor_a0750;
     *(unsigned long long*)g_pConcreteExplosionFactory = rax;
-    return crt_atexit(rcx, rdx, r8, r9);
+    return crt_atexit(rcx);
 }

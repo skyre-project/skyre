@@ -2,6 +2,8 @@
 // Layout: types/NiPSysBombModifier.h
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
+#include "types/_nested.h"
+#include "types/NiParticleInfo.h"
 #include "types/NiParticleSystem.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
@@ -17,32 +19,8 @@
 #include <math.h>
 #include <intrin.h>
 #include <windows.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_NiPSysData_particleInfo_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_NiPSysData_particleInfo_el {
-    unsigned char unk00[0x20];  // 00
-};
-}
-
-namespace {
-// Struct_140fa71b0_fieldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa71b0_fieldObj {
-    unsigned char _pad_0[0x7C];
-    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa71b0_fieldObj) == 0x80, "Struct_140fa71b0_fieldObj layout");
-}
-
-namespace {
-// Struct_140fa77f0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa77f0_found {
-    unsigned char _pad_0[0x30];
-    unsigned long long bombObj;  // 30  src: GUESS (low) (field of NiPSysBombModifier)
-};
-static_assert(sizeof(Struct_140fa77f0_found) == 0x38, "Struct_140fa77f0_found layout");
-}
 
 namespace {
 // Struct_140fa77f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -54,18 +32,6 @@ struct Struct_140fa77f0_entry {
 static_assert(sizeof(Struct_140fa77f0_entry) == 0x18, "Struct_140fa77f0_entry layout");
 }
 
-namespace {
-// Struct_140fa77f0_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fa77f0_map {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* mapSentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fa77f0_map) == 0x30, "Struct_140fa77f0_map layout");
-}
 extern "C" char vtbl_141a61d98[];
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;
@@ -132,32 +98,15 @@ struct NiTransform {
 };
 
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 }
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct NiCloningProcess;
 struct NiPSysModifier;
-namespace {
-// Struct_140fa6cb0_pkDest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa6cb0_pkDest {
-    unsigned char _pad_0[0x38];
-    unsigned int bombAxis;  // 38  src: GUESS (low) (field of NiPSysBombModifier)
-};
-static_assert(sizeof(Struct_140fa6cb0_pkDest) == 0x3C, "Struct_140fa6cb0_pkDest layout");
-}
 extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*);
 struct MemoryManager;
-namespace {
-// Struct_140fa7020_p_2: the part of an object this function uses; src: SHAPE (a view, used as NiPSysBombModifier by the code it comes from or goes to, field names from there)
-struct Struct_140fa7020_p_2 {
-    unsigned char _pad_0[0x44];
-    unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
-    unsigned char decayType[0x4];           // 4C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fa7020_p_2) == 0x50, "Struct_140fa7020_p_2 layout");
-}
 extern "C" unsigned int DAT_14369a278;
 // 140fa12b0
 namespace {
@@ -168,16 +117,6 @@ struct TagGuard {
     ~TagGuard() { *slot = old; }
 };
 }
-namespace {
-// Struct_140fa7930_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa7930_p {
-    unsigned char _pad_0[0x44];
-    unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fa7930_p) == 0x50, "Struct_140fa7930_p layout");
-}
-
 // sub_140fa6b80  name: NiPSysBombModifier::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a61d98 (RTTI NiPSysBombModifier) = NiObject::CreateClone in include/RE/N/NiObject.h)
 // NiPSysBombModifier::CreateClone
 NiObject* NiPSysBombModifier::CreateClone(void* cloning__p /* src: GUESS (low) */) {
@@ -220,7 +159,7 @@ void NiPSysBombModifier::LinkObject(NiStream* stream /* src: GUESS (medium) */) 
     this->NiPSysModifier::LinkObject(stream);
     NiNode* node = (NiNode*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (low)  // stored in the +0x30 NiNode slot
     this->bombObj = node;
-    return (void)((NiNode*)node);
+    return (void)(node);
 }
 
 // sub_140fa6e60  name: NiPSysBombModifier::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysBombModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -289,9 +228,9 @@ char NiPSysBombModifier::Update(float time /* src: GUESS (medium) */, NiPSysData
     float dir_z = this->bombAxis.z;
 
     if (particleData->active != 0) {
-        Struct_140fa71b0_fieldObj* fieldObj = (Struct_140fa71b0_fieldObj*)this->bombObj;
+        NiNode* fieldObj = this->bombObj;
         if (fieldObj) {
-            NiTransform fieldTr = *(NiTransform*)fieldObj->worldTransform;
+            NiTransform fieldTr = *(NiTransform*)&fieldObj->world;
             NiParticleSystem* sysObj = this->target;
             NiTransform* sysTr = (NiTransform*)&sysObj->world;
 
@@ -350,7 +289,7 @@ char NiPSysBombModifier::Update(float time /* src: GUESS (medium) */, NiPSysData
     }
 
     for (uint16_t i = 0; i < particleData->active; ++i) {
-        float* part = (float*)&((Struct_NiPSysData_particleInfo_el*)particleData->particleInfo)[(size_t)i];
+        float* part = (float*)&particleData->particleInfo[(size_t)i];
         float lastUpdate = part[5];
         if (time > lastUpdate) {
             int decayType = this->decayType;
@@ -421,9 +360,9 @@ char NiPSysBombModifier::Update(float time /* src: GUESS (medium) */, NiPSysData
 // sub_140fa77f0  name: NiPSysBombModifier::ProcessClone  // src: LE_MAP (?ProcessClone@NiPSysBombModifier@@UAEXAAVNiCloningProcess@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 void NiPSysBombModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fa77f0);
-    Struct_140fa77f0_map* map = (Struct_140fa77f0_map*)kCloning;
+    clib::BSTScatterTable* map = (clib::BSTScatterTable*)kCloning;
     unsigned bucketHash;  // src: GUESS (low)
-    Struct_140fa77f0_found* found = 0;  // src: GUESS (low)
+    NiPSysBombModifier* found = 0;  // src: GUESS (low)
     unsigned long long key, result;  // src: GUESS (low)
     Struct_140fa77f0_entry* entry;  // src: GUESS (medium)
     char* buckets;  // src: GUESS (medium)
@@ -432,32 +371,32 @@ void NiPSysBombModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */
     BSCRC32_CRC_8Bytes(&bucketHash, (unsigned long long)this);
 
     // map lookup: buckets at +0x28, bucket count at +0xC, chain sentinel at +0x18, 0x18-byte nodes
-    buckets = (char*)map->buckets;
+    buckets = (char*)map->entries;
     if (buckets) {
-        entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->mapCapacity - 1))];
+        entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->capacity - 1))];
         if (entry->next) {
             while (entry->key != (unsigned long long)this) {
                 entry = (Struct_140fa77f0_entry*)entry->next;
-                if ((char*)entry == (char*)map->mapSentinel) goto L7;
+                if ((char*)entry == (char*)map->sentinel) goto L7;
             }
-            found = (Struct_140fa77f0_found*)entry->clone;
+            found = (NiPSysBombModifier*)entry->clone;
         }
     }
 L7:
     key = (unsigned long long)this->bombObj;
     BSCRC32_CRC_8Bytes(&bucketHash, key);
-    buckets = (char*)map->buckets;
-    if (buckets && (entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->mapCapacity - 1))], entry->next)) {
+    buckets = (char*)map->entries;
+    if (buckets && (entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->capacity - 1))], entry->next)) {
         while (entry->key != key) {
             entry = (Struct_140fa77f0_entry*)entry->next;
-            if ((char*)entry == (char*)map->mapSentinel) goto L11;
+            if ((char*)entry == (char*)map->sentinel) goto L11;
         }
         result = entry->clone;
     } else {
     L11:
         result = (unsigned long long)this->bombObj;
     }
-    found->bombObj = result;
+    found->bombObj = (NiNode *)result;
     return;
 }
 
@@ -492,10 +431,10 @@ NiPSysBombModifier* NiPSysBombModifier::DeletingDtor(unsigned int flags /* src: 
 // Calls sub_140fa0f00(src, dst), then copies dwords 0x38..0x50 from src to dst and returns the last one copied.
 unsigned int NiPSysBombModifier::CopyMembers_140fa6cb0(NiPSysModifier* pkDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140fa6cb0);
-    NiPSysBombModifier* src = (NiPSysBombModifier*)this;
+    NiPSysBombModifier* src = this;
     NiPSysModifier_CopyMembers((NiPSysModifier*)src, pkDest, kCloning);
     // Field block unk38..unk50 is copied as raw dwords, not by member type.
-    unsigned int* dstBlock = &((Struct_140fa6cb0_pkDest*)pkDest)->bombAxis;  // src: GUESS (medium)
+    unsigned int* dstBlock = (unsigned int*)&((NiPSysBombModifier*)pkDest)->bombAxis;  // src: GUESS (medium)
     unsigned int* srcBlock = (unsigned int*)&src->bombAxis;  // src: GUESS (medium)
     dstBlock[0] = srcBlock[0];
     dstBlock[1] = srcBlock[1];
@@ -523,9 +462,9 @@ NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
         p->bombAxis.x = g_BSCubeMapCamera_SetFace_float;
         p->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
         p->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
-        *(unsigned long long*)((Struct_140fa7020_p_2*)p)->unk44 = 0;
-        *(unsigned long long*)((Struct_140fa7020_p_2*)p)->decayType = 0;
-        return (NiPSysBombModifier*)p;
+        *(unsigned long long*)&p->decay = 0;
+        *(unsigned long long*)&p->decayType = 0;
+        return p;
     }
     return nullptr;
 }
@@ -536,17 +475,17 @@ NiPSysBombModifier* NiPSysBombModifier::CreateObject() {
 NiPSysBombModifier* NiPSysBombModifier::Create() {
     SKD_FN(140fa7930);
     TagGuard g((unsigned*)&tls_memContext);
-    Struct_140fa7930_p* p = (Struct_140fa7930_p*)MemoryManager::Instance().Allocate(0x58, 0, 0);
+    NiPSysBombModifier* p = (NiPSysBombModifier*)MemoryManager::Instance().Allocate(0x58, 0, 0);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
         *(void**)p = NiPSysBombModifier_vftable;
-        ((NiPSysBombModifier*)p)->bombObj = nullptr;
-        ((NiPSysBombModifier*)p)->bombAxis.x = g_BSCubeMapCamera_SetFace_float;  // src: GUESS (confidence: medium) (read off the code: member NiPSysBombModifier)
-        ((NiPSysBombModifier*)p)->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
-        ((NiPSysBombModifier*)p)->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
-        *(unsigned long long*)p->unk44 = 0;
-        *(unsigned long long*)p->unk4C = 0;
-        return (NiPSysBombModifier*)p;
+        p->bombObj = nullptr;
+        p->bombAxis.x = g_BSCubeMapCamera_SetFace_float;  // src: GUESS (confidence: medium) (read off the code: member NiPSysBombModifier)
+        p->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
+        p->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
+        *(unsigned long long*)&p->decay = 0;
+        *(unsigned long long*)&p->decayType = 0;
+        return p;
     }
     return nullptr;
 }

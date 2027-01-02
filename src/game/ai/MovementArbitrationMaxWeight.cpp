@@ -2,6 +2,7 @@
 // Layout: types/MovementArbitrationMaxWeight.h
 #include "engine_slots.h"
 #include "types/WeightedModifierVisitor.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/MovementArbitrationMaxWeight.h"
 #include "types/VisitReturnData.h"
@@ -16,21 +17,6 @@ struct Struct_RefRelease_v {
 };
 }
 
-namespace {
-// Struct_1411fdd50_candRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411fdd50_candRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411fdd50_outRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411fdd50_outRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 extern "C" char DAT_141ac12e0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141ac1328[];
@@ -56,7 +42,7 @@ MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_BSTSmar
 }
 
 // sub_1411fdac0  name: MovementArbitrationMaxWeight<NiPoint3>::`scalar deleting destructor'  // src: FO4_PDB (MovementArbitrationMaxWeight<NiPoint3>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411fdac0: MovementArbitrationScheme<NiPoint3> scalar deleting dtor (vptr set, optional free of 0x10-byte object)
+// sub_1411fdac0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_NiPoint3(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411fdac0);
     // Reset the vtable pointer to the scheme's vtable before the optional free.
@@ -83,9 +69,9 @@ bool MovementArbitrationMaxWeight::Arbitrate(VisitReturnData* visitor /* src: GU
         long long oldRef = *outRef;  // src: GUESS (medium)
         long long newRef = best.ref;  // src: GUESS (medium)
         if (newRef != oldRef) {
-            if (newRef) _InterlockedIncrement((volatile long*)&((Struct_1411fdd50_candRef*)newRef)->refCount[0]);
+            if (newRef) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newRef)->refCount)[0]);
             *outRef = newRef;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1411fdd50_outRef*)oldRef)->refCount[0], -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldRef)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
         float bestScore = best.score;  // src: GUESS (medium)
@@ -95,9 +81,9 @@ bool MovementArbitrationMaxWeight::Arbitrate(VisitReturnData* visitor /* src: GU
                 long long prevRef = *outRef;  // src: GUESS (medium)
                 long long candRef = best.ref;  // src: GUESS (medium)
                 if (candRef != prevRef) {
-                    if (candRef) _InterlockedIncrement((volatile long*)&((Struct_1411fdd50_candRef*)candRef)->refCount[0]);
+                    if (candRef) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)candRef)->refCount)[0]);
                     *outRef = candRef;
-                    if (prevRef && _InterlockedExchangeAdd((volatile long*)&((Struct_1411fdd50_outRef*)prevRef)->refCount[0], -1) == 1)
+                    if (prevRef && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)prevRef)->refCount)[0], -1) == 1)
                         ((PolymorphicObject*)prevRef)->DeletingDtor(1);
                 }
             }

@@ -2,14 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Guarded dispatch: init check on a1->[0x58], then build scratch from a1->[0x78] and forward to sub_140acedd0.
 #include "types/Struct_140ad7a00.h"
+#include "types/hkbBehaviorGraphInternalState.h"
 #include "types/hkbCharacter.h"
 #include "types/hkbBehaviorGraph.h"
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" void hkbCharacter_allocatePoseLocal(hkbCharacter* self);  // 140ad8060
 extern "C" void hkbBehaviorGraph_activateWithInternalState(char* a, char* b, void* c);  // 140acedd0
 
-struct Opaque_140ad7a80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140ad7a80(hkbCharacter* self, Opaque_140ad7a80_a2* internalState) {
+extern "C" void sub_140ad7a80(hkbCharacter* self, hkbBehaviorGraphInternalState* internalState) {
     char contextStorage[88];
     hkbBehaviorGraph* behaviorGraph = self->behaviorGraph;
     if (behaviorGraph && !behaviorGraph->isActive) {

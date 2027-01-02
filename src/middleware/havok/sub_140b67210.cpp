@@ -9,6 +9,7 @@
 // Each AABB is stored as 4+4 ints with the expansion deltas packed into the low bytes (+0x5c.., +0x6c..).
 // Timer markers go to the TLS stream DAT_14325a8e0.
 #include "types/hkLifoAllocator.h"
+#include "types/hkpShape.h"
 #include "havok_timer.h"
 #include "types/hkpProcessCollisionInput.h"
 #include <windows.h>
@@ -86,17 +87,6 @@ struct Struct_140b67210_m {
     unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b67210_m) == 0x38, "Struct_140b67210_m layout");
-}
-
-namespace {
-// Struct_140b67210_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b67210_shape {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x10];
-    int shapeType;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140b67210_shape) == 0x20, "Struct_140b67210_shape layout");
 }
 
 extern "C" unsigned long DAT_14325a844;
@@ -209,10 +199,10 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
     unsigned char halfLo = *(unsigned char*)&half;
     for (long long n = 0; n < count; ++n) {
         Struct_140b67210_e* e = (Struct_140b67210_e*)ents[n];
-        Struct_140b67210_shape* shape = (Struct_140b67210_shape*)e->shape;
+        hkpShape* shape = (hkpShape*)e->shape;
         alignas(16) __m128 aabb[2];
-        if (shape->shapeType == 0x11 || e->childKeyCapacity == 0) {
-            ((GetAabb)((void**)shape->unk00)[0x38 / 8])((char*)shape, ((Struct_140b67210_e_2*)e)->motionState, half, aabb);
+        if (shape->type == 0x11 || e->childKeyCapacity == 0) {
+            ((GetAabb)((void**)(*(void **)shape))[0x38 / 8])((char*)shape, ((Struct_140b67210_e_2*)e)->motionState, half, aabb);
             float r = e->objectRadius;
             __m128 c = *(__m128*)e->center;
             float rr = r * e->deltaAngle;
@@ -236,7 +226,7 @@ extern "C" void sub_140b67210(hkpProcessCollisionInput* info, char** ents, int c
             packDeltas((char*)&((Struct_140b67210_e_2*)e)->aabbMin, lo, hi, (char*)info);
             continue;
         }
-        char* cont = ((char* (*)(char*))((void**)shape->unk00)[0x20 / 8])((char*)shape);
+        char* cont = ((char* (*)(char*))((void**)(*(void **)shape))[0x20 / 8])((char*)shape);
         int kids = ((int (*)(char*))(*(void***)cont)[0x8 / 8])(cont);
         int bytesA = (kids * 0x20 + 0x7f) & 0xffffff80;
         char* A = lifoAlloc(bytesA);

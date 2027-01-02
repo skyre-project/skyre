@@ -3,15 +3,6 @@
 #include "types/GFxAmpMemItem.h"
 
 namespace {
-// Struct_140e596e0_nodeBytes_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e596e0_nodeBytes_2 {
-    unsigned char _pad_0[0x38];
-    unsigned long long childCount;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e596e0_nodeBytes_2) == 0x40, "Struct_140e596e0_nodeBytes_2 layout");
-}
-
-namespace {
 // Struct_140e596e0_nodeBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e596e0_nodeBytes {
     unsigned char _pad_0[0x18];
@@ -26,11 +17,11 @@ extern "C" void* sub_140e596e0(GFxAmpMemItem* node /* src: GUESS (high) */, unsi
     GFxAmpMemItem* nodeBytes = node;  // src: GUESS (medium) byte view for field offsets
     unsigned long long childIndex = 0;  // src: GUESS (high) loop counter over children
     nodeBytes->Value /= divisor;
-    if ((((Struct_140e596e0_nodeBytes_2*)nodeBytes)->childCount)) {
+    if ((nodeBytes->childCount)) {
         do {
             sub_140e596e0((GFxAmpMemItem*)(((void**)(*(void**)&nodeBytes->Children))[childIndex]), divisor);
             childIndex++;
-        } while (childIndex < (((Struct_140e596e0_nodeBytes_2*)nodeBytes)->childCount));
+        } while (childIndex < (nodeBytes->childCount));
     }
     return node;  // src: GUESS (low)
 }

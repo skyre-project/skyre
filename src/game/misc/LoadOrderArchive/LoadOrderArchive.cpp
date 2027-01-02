@@ -1,6 +1,7 @@
 // LoadOrderArchive: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LoadOrderArchive.h
 #include "types/UI_bottomBar.h"
+#include "types/UI_Button3.h"
 #include "types/_nested.h"
 #include "types/LoadOrderArchive.h"
 #include <windows.h>
@@ -8,60 +9,6 @@
 #include <xmmintrin.h>
 #include "ui_callback.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141618aa0_member: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141618aa0_member {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141618aa0_member) == 0x18, "Struct_141618aa0_member layout");
-}
-
-namespace {
-// Struct_141616d70_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141616d70_unk00 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141616d70_unk00) == 0x28, "Struct_141616d70_unk00 layout");
-}
-
-namespace {
-// Struct_1416170b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1416170b0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1416170b0_unk00) == 0x18, "Struct_1416170b0_unk00 layout");
-}
-
-namespace {
-// Struct_141616d70_button: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141616d70_button {
-    Struct_141616d70_unk00* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    float left;                        // 0C  src: GUESS (low) (field of UI_Button3)
-    float top;                        // 10  src: GUESS (low) (field of UI_Button3)
-    float right;                        // 14  src: GUESS (low) (field of UI_Button3)
-    float bottom;                        // 18  src: GUESS (low) (field of UI_Button3)
-    unsigned char _pad_1C[0x34];
-    int kind;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_141616d70_button) == 0x58, "Struct_141616d70_button layout");
-}
-
-namespace {
-// Struct_1416170b0_bar: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1416170b0_bar {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x30];
-    char* childBegin;                        // 38  src: GUESS (medium)
-    char* childEnd;                        // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1416170b0_bar) == 0x48, "Struct_1416170b0_bar layout");
-}
 
 namespace {
 // Struct_1416170b0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -83,17 +30,6 @@ struct Struct_141617230_child {
     long long childEnd;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141617230_child) == 0x48, "Struct_141617230_child layout");
-}
-
-namespace {
-// Struct_141617230_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141617230_root {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    long long childBegin;                    // 38  src: GUESS (medium)
-    long long childEnd;                    // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141617230_root) == 0x48, "Struct_141617230_root layout");
 }
 
 // Opaque_141616d70_result__p: an object the code only passes on; src: SHAPE (class not known)
@@ -202,15 +138,15 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
     char* buttons = (char*)this->buttons;  // src: GUESS (medium) (UI_Button3 array base)
     if ((((char*)this->buttonsEnd) - buttons) >> 3) {
         do {
-            Struct_141616d70_button* button = (Struct_141616d70_button*)*(char**)(buttons + 8 * i);  // src: GUESS (medium) (button record)
-            if (button->unk00 == (void*)UI_Button3_vftable) {
+            UI_Button3* button = (UI_Button3*)*(char**)(buttons + 8 * i);  // src: GUESS (medium) (button record)
+            if ((*(UI_Button3 **)button) == (void*)UI_Button3_vftable) {
                 // UI_Button3 hit test: enabled flags and point inside its bounds
                 if (((char*)button)[8] && ((char*)button)[9] && ((char*)button)[0xA] &&
                     point[0] <= button->right && point[0] >= button->left &&
                     point[1] <= button->bottom && point[1] >= button->top) {
                     UI_Button3_SetHighlighted((UI_Button3*)*(char**)(buttons + 8 * i), 1);
                     result->data = button;
-                    result->pad14 = button->kind;
+                    result->pad14 = button->unk50;
                     result->pad0C = (int)i;
                     hit = 1;
                     result->size = 0;
@@ -218,7 +154,7 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
                     goto next;
                 }
                 UI_Button3_SetHighlighted((UI_Button3*)*(char**)(buttons + 8 * i), 0);
-            } else if ((*(unsigned char(__fastcall**)(char*, float*, char*))(button->unk00)->unk20)((char*)button, point, (char*)result)) {
+            } else if ((*(unsigned char(__fastcall**)(char*, float*, char*))&((*(UI_Button3 **)button))->viewport)((char*)button, point, (char*)result)) {
                 result->pad0C = (int)i;
                 hit = 1;
                 result->size = 0;
@@ -232,7 +168,7 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
             return 1;
     }
     {
-        UI_bottomBar* bar = (UI_bottomBar*)this->bottomBar;  // src: GUESS (medium) (UI_bottomBar)
+        UI_bottomBar* bar = this->bottomBar;  // src: GUESS (medium) (UI_bottomBar)
         if (*(void**)bar == (void*)UI_bottomBar_vftable) {
             I_bottomBar_ResetButtonComponentModes(bar);
             float px = point[0];  // src: GUESS (medium) (point x)
@@ -361,23 +297,23 @@ unsigned __int64 LoadOrderArchive::Update() {
     }
     obj = this->selectionImage;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    Struct_1416170b0_bar* bar = (Struct_1416170b0_bar*)this->bottomBar;  // src: GUESS (low)
-    unsigned __int64 ret = bar->unk00;  // src: GUESS (low)
-    unsigned __int64 (*tailFn)(void*) = *(unsigned __int64 (**)(void*))((Struct_1416170b0_unk00*)bar->unk00)->unk10;  // src: GUESS (low)
-    if ((char*)bar->unk00 != UI_bottomBar_vftable)
+    UI_bottomBar* bar = this->bottomBar;  // src: GUESS (low)
+    unsigned __int64 ret = (*(unsigned long long*)bar);  // src: GUESS (low)
+    unsigned __int64 (*tailFn)(void*) = *(unsigned __int64 (**)(void*))&((UI_bottomBar_vtbl*)(*(unsigned long long*)bar))->vf2;  // src: GUESS (low)
+    if ((char*)(*(unsigned long long*)bar) != UI_bottomBar_vftable)
         return tailFn(bar);  // src: GUESS (low)
     if (!((char*)bar)[0x68]) {
         I_bottomBar_UpdateLayout(bar);
         ((char*)bar)[0x68] = 1;
     }
     if (((char*)bar)[8]) {
-        ret = (bar->childEnd - bar->childBegin) >> 3;
+        ret = ((char *)bar->childrenEnd - (char *)bar->childrenBegin) >> 3;
         if (ret) {
             do {
-                void* item = *(void**)(bar->childBegin + 8 * dispatched);  // src: GUESS (low)
+                void* item = *(void**)((char *)bar->childrenBegin + 8 * dispatched);  // src: GUESS (low)
                 (*(void (**)(void*))(*(char**)item + 0x10))(item);
                 ++dispatched;
-                ret = (bar->childEnd - bar->childBegin) >> 3;
+                ret = ((char *)bar->childrenEnd - (char *)bar->childrenBegin) >> 3;
             } while (dispatched < ret);
         }
     }
@@ -405,11 +341,11 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
         childIndex++;
     }
     unsigned long long idx = 0;  // src: GUESS (medium)
-    Struct_141617230_root* root = (Struct_141617230_root*)this->bottomBar;  // src: GUESS (medium)
-    void (*rootUpdate)(void*, float) = *(void (**)(void*, float))(root->unk00 + 0x18);  // src: GUESS (medium)
-    if (root->unk00 == UI_bottomBar_vftable) {
-        while (idx < (unsigned long long)((root->childEnd - root->childBegin) >> 3)) {
-            char* item = ((char**)root->childBegin)[idx];  // src: GUESS (medium)
+    UI_bottomBar* root = this->bottomBar;  // src: GUESS (medium)
+    void (*rootUpdate)(void*, float) = *(void (**)(void*, float))((*(char **)root) + 0x18);  // src: GUESS (medium)
+    if ((*(char **)root) == UI_bottomBar_vftable) {
+        while (idx < (unsigned long long)(((long long)root->childrenEnd - (long long)root->childrenBegin) >> 3)) {
+            char* item = ((char**)root->childrenBegin)[idx];  // src: GUESS (medium)
             (*(void (**)(void*, float))(*(char**)item + 0x18))(item, f);
             idx++;
         }
@@ -437,7 +373,6 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
 }
 
 // sub_141618840  name: LoadOrderArchive::~LoadOrderArchive  // src: GUESS (confidence: high) (resets vptr to class vtable, releases members, then tail-calls base dtor sub_1415e7980)
-// LoadOrderArchive dtor: reset vptr, release members at +0x58/+0xe8/+0xc0/+0x80/+0x68, tail-call base dtor sub_1415e7980.
 void LoadOrderArchive::Destruct() {
     SKD_FN(141618840);
     (*(void**)this) = LoadOrderArchive_vftable;
@@ -495,9 +430,9 @@ LoadOrderArchive* LoadOrderArchive::Construct() {
     this->buttonsEnd = nullptr;
     this->buttonsCapacityEnd = nullptr;
     // Embedded members at +0xE8 and +0xF8 (second init call is at member + 0x10).
-    Struct_141618aa0_member* member = (Struct_141618aa0_member*)&this->unkE8;  // src: GUESS (low)
+    clib::BSTArray<void>* member = &this->unkE8;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)member);
-    BSTArrayBase_ctor((char*)&member->arraySize);
+    BSTArrayBase_ctor((char*)&member->size);
     return this;
 }
 

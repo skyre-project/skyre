@@ -3,6 +3,10 @@
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Pathing.cpp.
 #include "mem_context.h"
 #include "types/TESObjectCELL.h"
+#include "types/PathingRequestCover.h"
+#include "types/ExtraPackageStartLocation.h"
+#include "types/TESForm.h"
+#include "engine_views.h"
 #include "types/TESWorldSpace.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 #include "types/Pathing.h"
@@ -72,14 +76,6 @@ static __forceinline const IPtr& NavInfo(IPtr&& r, void* a1, void* a2, void* a3,
     Pathing_GetPathingCell_db070((Pathing*)a1, pos, (TESObjectCELL*)a3, (TESWorldSpace*)a2, &r);
     return r;
 }
-}
-namespace {
-// Struct_1404d7630_rec0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404d7630_rec0 {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d7630_rec0) == 0x18, "Struct_1404d7630_rec0 layout");
 }
 extern "C" bool BGSWorldLocation_GetCellOrWorld(const void* pos, void* out, void* out2);  // 1402a0e50
 extern "C" unsigned int TESWorldSpace_GetKeyForWorldCoord(void* pos);  // 14030e860
@@ -179,15 +175,6 @@ struct Obj34 {
 };
 
 }
-namespace {
-// Struct_1404d8cc0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d8cc0_m {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d8cc0_m) == 0x10, "Struct_1404d8cc0_m layout");
-}
 // BSNavmesh in sub_1404d8cc0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1404d8cc0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -196,14 +183,6 @@ struct Struct_1404d8cc0_data_el {
     unsigned char _pad_8[0x60];
 };
 static_assert(sizeof(Struct_1404d8cc0_data_el) == 0x68, "Struct_1404d8cc0_data_el layout");
-}
-namespace {
-// Struct_1404d8cc0_req: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404d8cc0_req {
-    unsigned char _pad_0[0x118];
-    unsigned int maxResults;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d8cc0_req) == 0x11C, "Struct_1404d8cc0_req layout");
 }
 namespace {
 // Struct_1404d8cc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -349,14 +328,6 @@ struct CellKey {
 };
 }
 namespace {
-// Struct_1404db170_altObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404db170_altObj {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404db170_altObj) == 0x18, "Struct_1404db170_altObj layout");
-}
-namespace {
 // Struct_1404db6f0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404db6f0_request {
     unsigned char _pad_0[0x14];
@@ -378,22 +349,6 @@ static_assert(sizeof(Struct_1404dab30_v6_2) == 0x24, "Struct_1404dab30_v6_2 layo
 namespace {
 struct Struct_1404dab30_v5;
 struct Struct_1404dab30_v6;
-}
-namespace {
-// Struct_1404dab30_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404dab30_a2 {
-    unsigned char _pad_0[0x10];
-    Struct_1404dab30_v6* locationForm;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404dab30_a2) == 0x18, "Struct_1404dab30_a2 layout");
-}
-namespace {
-// Struct_1404dab30_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404dab30_a3 {
-    unsigned char _pad_0[0x10];
-    Struct_1404dab30_v5* locationForm;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404dab30_a3) == 0x18, "Struct_1404dab30_a3 layout");
 }
 struct ScrapArray_1404dab30;
 namespace {
@@ -517,10 +472,10 @@ long long Pathing::MakePathingLocation_1404d7630(long long outHandle /* src: GUE
         RelGuard refGuard{handle};  // src: GUESS (low)
         BGSWorldLocation_GetCellOrWorld(pos, &rec1, &rec0);
         if (rec0) {
-            key[0] = ((Struct_1404d7630_rec0*)rec0)->formID;
+            key[0] = ((TESForm*)rec0)->formID;
             key[1] = TESWorldSpace_GetKeyForWorldCoord(pos);
         } else {
-            key[1] = ((Struct_1404d7630_rec0*)rec1)->formID;
+            key[1] = ((TESForm*)rec1)->formID;
         }
         this->GetPathingCell(key, &handle);
     }
@@ -615,7 +570,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
     Pathing* pathingManager = this;
     float** requestSlot = requestHolder;
     unsigned int count = 0;
-    Struct_1404d8cc0_req* req = (Struct_1404d8cc0_req*)*requestHolder;
+    PathingRequestCover* req = (PathingRequestCover*)*requestHolder;
 
     void* func_init[2];
     func_init[0] = vtbl_1417efb40;
@@ -839,7 +794,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
                                                 float orthoX = (ey * nz) - (ez * ny);
 
                                                 float lenSq = (orthoX * orthoX) + (orthoY * orthoY);
-                                                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                                                float len = sqrtf(lenSq);
                                                 if (!(len > kFloat_1em6_copy2)) {
                                                     orthoX = 0.0f;
                                                     orthoY = 0.0f;
@@ -981,7 +936,7 @@ DONE:
         if (meshArr.size) {
             size_t n = meshArr.size;
             do {
-                Struct_1404d8cc0_m* m = (Struct_1404d8cc0_m*)*meshData;
+                CountedObject* m = (CountedObject*)*meshData;
                 if (m && _InterlockedExchangeAdd((volatile long*)&m->refCount, -1) == 1) {
                     ((PolymorphicObject*)m)->DeletingDtor(1);
                 }
@@ -1125,8 +1080,8 @@ bool Pathing::GetPathingCell_1404db170(float* pos /* src: GUESS (medium) */, s64
     SKD_FN(1404db170);
     AutoMemContext scope(MC_NM_SYSTEM);
     int searchKey[2] = {0, 0};  // src: GUESS (medium)
-    Struct_1404db170_altObj* hitObj = 0;  // src: GUESS (low)
-    Struct_1404db170_altObj* altObj = 0;  // src: GUESS (low)
+    TESForm* hitObj = 0;  // src: GUESS (low)
+    TESForm* altObj = 0;  // src: GUESS (low)
     BGSWorldLocation_GetCellOrWorld(pos, &altObj, &hitObj);
     if (hitObj) {
         searchKey[0] = hitObj->formID;
@@ -1193,13 +1148,13 @@ long long Pathing::GetPotentialNavMeshInfoForLocation_1404d77c0(TESObjectCELL* a
 // sub_1404dab30: compares two wrapped objects via sub_1404df3e0 using a 32-entry BSScrapArray.
 bool Pathing::CompareWrappedObjects(void* a2__p, void* a3__p) {
     SKD_FN(1404dab30);
-    Struct_1404dab30_a2* leftObject = (Struct_1404dab30_a2*)a2__p;
-    Struct_1404dab30_a3* rightObject = (Struct_1404dab30_a3*)a3__p;  // src: GUESS (confidence: low) (read off the code: class Pathing)
+    ExtraPackageStartLocation* leftObject = (ExtraPackageStartLocation*)a2__p;
+    ExtraPackageStartLocation* rightObject = (ExtraPackageStartLocation*)a3__p;  // src: GUESS (confidence: low) (read off the code: class Pathing)
     if (!((bool (*)(char* a))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)leftObject) || !((bool (*)(char* a))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)rightObject))
         return false;
 
-    Struct_1404dab30_v6_2* unk10 = (Struct_1404dab30_v6_2*)rightObject->locationForm;
-    Struct_1404dab30_v6_2* locationForm = (Struct_1404dab30_v6_2*)leftObject->locationForm;
+    Struct_1404dab30_v6_2* unk10 = (Struct_1404dab30_v6_2*)rightObject->worldLoc.locationForm;
+    Struct_1404dab30_v6_2* locationForm = (Struct_1404dab30_v6_2*)leftObject->worldLoc.locationForm;
     bool containsFormIdRecursive = false;
     if (locationForm == unk10) {
         containsFormIdRecursive = true;

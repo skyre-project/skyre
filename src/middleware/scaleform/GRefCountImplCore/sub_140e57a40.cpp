@@ -1,6 +1,7 @@
 // name: GFxAmpProfileFrame::GFxAmpProfileFrame  // src: SCALEFORM_SDK (similar code, object vote 0.802; declared GFxAmpProfileFrame::GFxAmpProfileFrame(void))
 // sub_140e57a40: constructor for a GRefCountImpl-derived Scaleform object (size 0x140) and its six heap-allocated sub-objects.
 #include "types/GFxAmpProfileFrame.h"
+#include "engine_views.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -50,15 +51,6 @@ struct Struct_140e57a40_p_2 {
     unsigned long long unk138;          // 138
 };
 static_assert(sizeof(Struct_140e57a40_p_2) == 0x140, "Struct_140e57a40_p_2 layout");
-}
-
-namespace {
-// Struct_140e57a40_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e57a40_s {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e57a40_s) == 0xC, "Struct_140e57a40_s layout");
 }
 
 namespace {
@@ -223,7 +215,7 @@ extern "C" void* sub_140e57a40(GFxAmpProfileFrame* self) {
             s[4] = 0;
             s[5] = 0;
             *(void**)s = vtbl_1418ef390;
-            ((Struct_140e57a40_s*)s)->refCount = 1;
+            ((CountedObject*)s)->refCount = 1;
             *(void**)s = vtbl_141a3fa50;
             s[2] = 0;
             s[3] = 0;
@@ -244,7 +236,7 @@ extern "C" void* sub_140e57a40(GFxAmpProfileFrame* self) {
             s[4] = 0;
             s[5] = 0;
             *(void**)s = vtbl_1418ef390;
-            ((Struct_140e57a40_s*)s)->refCount = 1;
+            ((CountedObject*)s)->refCount = 1;
             *(void**)s = vtbl_141a3fa80;
             s[2] = 0;
             s[3] = 0;
@@ -266,7 +258,7 @@ extern "C" void* sub_140e57a40(GFxAmpProfileFrame* self) {
             s[5] = 0;
             s[6] = 0;
             *(void**)s = vtbl_1418ef390;
-            ((Struct_140e57a40_s*)s)->refCount = 1;
+            ((CountedObject*)s)->refCount = 1;
             *(void**)s = vtbl_141a3fa70;
             GStringLH_ctor_fd1b0(s + 2);
             s[3] = 0;

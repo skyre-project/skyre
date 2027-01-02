@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // one hull triangle: plane equation and pointers to its three vertex indices; src: SHAPE (unk<offset>)
@@ -20,11 +21,6 @@ static_assert(offsetof(Struct_14112f6b0_triangle, vertex0) == 0x10, "vertex0");
 static_assert(offsetof(Struct_14112f6b0_triangle, vertex2) == 0x20, "vertex2");
 
 // array of triangles (data, size); src: SHAPE
-struct Struct_14112f6b0_triangles {
-    Struct_14112f6b0_triangle* data;    // 00
-    int size;                           // 08
-};
-static_assert(sizeof(Struct_14112f6b0_triangles) == 0x10, "Struct_14112f6b0_triangles layout");
 
 // an array view (data, size); src: SHAPE
 struct Struct_14112f6b0_array {
@@ -52,7 +48,7 @@ extern "C" bool* sub_14112f6b0(bool* result /* src: GUESS (high) */, void* point
                                Struct_14112f6b0_edges* edges /* src: GUESS (low) */,
                                Struct_14112f6b0_array* usedVertices /* src: GUESS (medium) */,
                                void* planeEquations /* src: GUESS (medium) */,
-                               Struct_14112f6b0_triangles* triangles /* src: GUESS (medium) */,
+                               clib::hkArray* triangles /* src: GUESS (medium) */,
                                float tolerance /* src: GUESS (medium) */) {
     *result = true;
     bool inside;
@@ -60,7 +56,7 @@ extern "C" bool* sub_14112f6b0(bool* result /* src: GUESS (high) */, void* point
 
     const int count = triangles->size;
     for (int i = 0; i < count; ++i) {
-        const Struct_14112f6b0_triangle* triangle = &triangles->data[i];
+        const Struct_14112f6b0_triangle* triangle = &((Struct_14112f6b0_triangle *)triangles->data)[i];
         *result = *result && *triangle->vertex0 != *triangle->vertex1 && *triangle->vertex1 != *triangle->vertex2;
 
         bool edge13Shared = false;
@@ -69,7 +65,7 @@ extern "C" bool* sub_14112f6b0(bool* result /* src: GUESS (high) */, void* point
         for (int j = 0; j < count; ++j) {
             if (j == i)
                 continue;
-            const Struct_14112f6b0_triangle* other = &triangles->data[j];
+            const Struct_14112f6b0_triangle* other = &((Struct_14112f6b0_triangle *)triangles->data)[j];
             const bool same = *triangle->vertex0 == *other->vertex0 && *triangle->vertex1 == *other->vertex1 &&
                               *triangle->vertex2 == *other->vertex2 &&
                               (_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(triangle->plane, other->plane), kMask_AllA_copy2),

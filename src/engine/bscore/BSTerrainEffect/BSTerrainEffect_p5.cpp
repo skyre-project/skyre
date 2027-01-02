@@ -36,7 +36,7 @@ __forceinline void relref(char* o /* src: GUESS (low) */) {
 void** BSTerrainEffect::ReleaseResources() {
     SKD_FN(1404b6fd0);
     (*(void**)this) = BSTerrainEffect_vftable;
-    (*(void**)((char*)(this) + 0x30)) = BSTerrainEffect_vftable;
+    (*(void**)((char*)(this) + 0x30)) = BSTerrainEffect_vftable_BSTEventSink;
     BSTEventSource_PositionPlayerEvent_UnregisterSink(g_pPlayer + 0x390, (char*)&static_cast<BSTEventSinkT<PositionPlayerEvent>&>(*this));
     if (TaskQueueInterface_ShouldUseTaskQueue()) {
         // Task queue in use: detach the node through the queue interface.

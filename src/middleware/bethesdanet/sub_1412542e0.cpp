@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBethesdaPlatform::Mods_UpdateContent  // src: GUESS (confidence: medium) (when the platform is enabled, passes the call and a copy of the callback on to BSPlatform::Mods_UpdateContent; -1 otherwise)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412542e0: conditional virtual-call result feed into sub_1412c54f0, then release a3->+0x38 object
+#include "types/std__function.h"
 
 namespace {
 // Struct_1412542e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,17 +12,9 @@ struct Struct_1412542e0_a1 {
 static_assert(sizeof(Struct_1412542e0_a1) == 0xE8, "Struct_1412542e0_a1 layout");
 }
 
-namespace {
-// Struct_1412542e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412542e0_a3 {
-    unsigned char _pad_0[0x38];
-    void* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412542e0_a3) == 0x40, "Struct_1412542e0_a3 layout");
-}
 extern "C" long long BSPlatform_Mods_UpdateContent(void* a, void* b, void* c);  // 1412c54f0
 
-extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medium) */, void* updateContext /* src: GUESS (medium) */, Struct_1412542e0_a3* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medium) */, void* updateContext /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     long long result = -1;
     if (((char*)self)[9]) {
         if (((char*)self)[0xA]) {
@@ -36,7 +29,7 @@ extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medi
                 slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
                 static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
                 copy = 0;
-                void** unk38 = (void**)object->function;
+                void** unk38 = (void**)object->impl;
                 if (unk38) {
                     copy = (*(long long (**)(void*, void*))(*(char**)unk38 + 0))(unk38, buf);
                     unkE0 = self->modsService;
@@ -45,11 +38,11 @@ extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medi
             }
         }
     }
-    char* function = (char*)object->function;
+    char* function = (char*)object->impl;
     if (function) {
         bool f = (function != (char*)object);
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, f);
-        object->function = 0;
+        object->impl = 0;
     }
     return result;
 }

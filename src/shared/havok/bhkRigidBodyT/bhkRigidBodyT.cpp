@@ -34,14 +34,6 @@ struct Struct_1410817f0_a1 {
 }
 
 namespace {
-// Struct_141081520_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141081520_a0 {
-    unsigned char _pad_0[0x40];
-    unsigned char rotation[0x8];  // 40  src: GUESS (low) (field of bhkRigidBodyT)
-};
-}
-
-namespace {
 // Struct_141080e60_innerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141080e60_innerObj {
     unsigned char _pad_0[0x8];
@@ -396,7 +388,7 @@ void bhkRigidBodyT::SetRotation_141081520(const float* newRotPtr /* src: GUESS (
     SKD_FN(141081520);
     bhkRigidBody* self = (bhkRigidBody*)this;
     __m128 newRot = _mm_loadu_ps(newRotPtr);
-    __m128 curRot = _mm_loadu_ps((const float*)&((Struct_141081520_a0*)self)->rotation[0]);
+    __m128 curRot = _mm_loadu_ps((const float*)&((bhkRigidBodyT*)self)->rotation[0]);
 
     __m128 crossTermA = _mm_mul_ps(_mm_shuffle_ps(curRot, curRot, 0xD2), _mm_shuffle_ps(newRot, newRot, 0xC9));
     __m128 crossTermB = _mm_mul_ps(_mm_shuffle_ps(curRot, curRot, 0xC9), _mm_shuffle_ps(newRot, newRot, 0xD2));

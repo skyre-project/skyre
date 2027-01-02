@@ -7,6 +7,8 @@
 // a2 == 0: just release the object and null the slot.
 // Finally clears the three member tables at +0x508/+0x510/+0x500 and the field at +0x518.
 #include "types/GVClass_141a28d10.h"
+#include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GVClass_141a290c0.h"
 
 namespace {
@@ -26,15 +28,6 @@ struct Struct_DecStr_a0 {
 }
 
 namespace {
-// Struct_140d2c950_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d2c950_p {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2c950_p) == 0x500, "Struct_140d2c950_p layout");
-}
-
-namespace {
 // Struct_140d2c950_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d2c950_unk20 {
     unsigned char _pad_0[0x50];
@@ -43,32 +36,6 @@ struct Struct_140d2c950_unk20 {
 static_assert(sizeof(Struct_140d2c950_unk20) == 0x58, "Struct_140d2c950_unk20 layout");
 }
 
-namespace {
-// Struct_140d2c950_s22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2c950_s22 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2c950_s22) == 0x14, "Struct_140d2c950_s22 layout");
-}
-
-namespace {
-// Struct_140d2c950_s24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2c950_s24 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2c950_s24) == 0x14, "Struct_140d2c950_s24 layout");
-}
-
-namespace {
-// Struct_140d2c950_s25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2c950_s25 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2c950_s25) == 0x14, "Struct_140d2c950_s25 layout");
-}
 extern "C" GVClass_141a290c0* GASGlobalObject_ctor(void* self, void* environment);  // 140d1c3d0
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -111,12 +78,12 @@ extern "C" long long sub_140d2c950(GVClass_141a28d10* globalCtx /* src: GUESS (m
         Val ctxVal;
         ctxVal.p = globalCtx;
         ctxVal.type = 8;
-        Struct_140d2c950_s25* s25 = (Struct_140d2c950_s25*)GASStringManager_CreateConstStringNode((char*)(globalCtx->unk4F8), "gfxPlayer", 9, 0);
-        ++s25->refCount;
-        Struct_140d2c950_s24* s24 = (Struct_140d2c950_s24*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)ctxVal.p)->stringManager, "gfxLanguage", 0xb, 0);
-        ++s24->refCount;
-        Struct_140d2c950_s22* s22 = (Struct_140d2c950_s22*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)ctxVal.p)->stringManager, "gfxArg", 6, 0);
-        ++s22->refCount;
+        GASStringNode* s25 = (GASStringNode*)GASStringManager_CreateConstStringNode((char*)(globalCtx->unk4F8), "gfxPlayer", 9, 0);
+        ++s25->RefCount;
+        GASStringNode* s24 = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)ctxVal.p)->StringManager, "gfxLanguage", 0xb, 0);
+        ++s24->RefCount;
+        GASStringNode* s22 = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)ctxVal.p)->StringManager, "gfxArg", 6, 0);
+        ++s22->RefCount;
 
         unsigned char argBuf[0x28];
         char ownedFlag;

@@ -1,16 +1,7 @@
 // name: ForEachInIndexedList  // src: GUESS (confidence: low) (walks a per-index array via self->owner+0x288, calls visitor per entry until non-1 returned)
 #include "types/PerkEntryVisitor.h"
+#include "types/_nested.h"
 #include <windows.h>
-
-namespace {
-// Struct_140728410_list_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140728410_list_el {
-    void** entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];         // 14
-};
-}
 
 namespace {
 struct Struct_140728410_owner;
@@ -41,9 +32,9 @@ extern "C" void sub_140728410(Struct_140728410_self* self /* src: GUESS (high) *
         char* list = (char*)owner->list;  // src: GUESS (medium)
         if (list) {
             if (index < 0x5C) {
-                unsigned long long count = ((Struct_140728410_list_el*)list)[(size_t)index].count;  // src: GUESS (low)
+                unsigned long long count = ((clib::BSTArray<void>*)list)[(size_t)index].size;  // src: GUESS (low)
                 if ((unsigned int)count) {
-                    void** cur = ((Struct_140728410_list_el*)list)[(size_t)index].entries;  // src: GUESS (low)
+                    void** cur = (void **)((clib::BSTArray<void>*)list)[(size_t)index].data;  // src: GUESS (low)
                     void** end = cur + count;  // src: GUESS (low)
                     for (; cur != end; ++cur) {
                         if (((unsigned int (*)(void*, void*))(*(const PerkEntryVisitor_vtbl**)visitor)->Visit)(visitor, *cur) != 1)

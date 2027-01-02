@@ -4,22 +4,13 @@
 #include <intrin.h>
 #include "types/NiRefObject.h"
 
-namespace {
-// Struct_140441060_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140441060_self {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140441060_self) == 0x18, "Struct_140441060_self layout");
-}
-
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" long long sub_140441060(clib::BSTArray<void>* self /* src: GUESS (high) */) {
     volatile long** entries = *(volatile long***)&self->data;  // src: GUESS (high) array storage at +0
-    unsigned* count = (unsigned*)((Struct_140441060_self*)self)->count;  // src: GUESS (high) element count at +0x10
+    unsigned* count = (unsigned*)&self->size;  // src: GUESS (high) element count at +0x10
     if (entries) {
         if (*count) {
             unsigned remaining = *count;  // src: GUESS (medium) loop counter

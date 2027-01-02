@@ -14,14 +14,6 @@
 
 MADE_BY(BSParentVelocityModifier, 0x58, 141001a30);
 
-namespace {
-// Struct_141001970_apObject: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141001970_apObject {
-    unsigned char _pad_0[0x38];
-    float damping;  // 38  src: GUESS (low) (field of BSParentVelocityModifier)
-};
-static_assert(sizeof(Struct_141001970_apObject) == 0x3C, "Struct_141001970_apObject layout");
-}
 extern "C" void NiPSysModifier_CopyMembers(char* src, char* dst);  // 140fa0f00
 extern "C" char DAT_141a72958[];
 extern "C" float DAT_14331c458;
@@ -76,7 +68,7 @@ bool BSParentVelocityModifier::IsEqual(NiObject* apObject /* name src: FO4_PDB *
     bool baseEqual = this->NiPSysModifier::IsEqual(apObject);  // src: GUESS (medium)
     if (baseEqual) {
         float selfValue = this->damping;  // src: GUESS (medium)
-        float otherValue = ((Struct_141001970_apObject*)apObject)->damping;  // src: GUESS (medium)
+        float otherValue = ((BSParentVelocityModifier*)apObject)->damping;  // src: GUESS (medium)
         if (selfValue != otherValue)
             return false;
         return true;

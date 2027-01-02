@@ -20,15 +20,6 @@ extern "C" char DAT_141a6b2d8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct NiCloningProcess;
 struct NiPSysModifier;
-namespace {
-// Struct_140fd8ba0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fd8ba0_dst {
-    unsigned char _pad_0[0x30];
-    unsigned int strength;  // 30  // src: FO4_PDB (confidence: medium) (BSWindModifier::fStrength)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140fd8ba0_dst) == 0x38, "Struct_140fd8ba0_dst layout");
-}
 extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*);
 extern "C" __m128 sincosf_a8050(float x, float unused1, float unused2);
 extern "C" float DAT_141b5bf14;
@@ -94,7 +85,6 @@ bool BSWindModifier::IsEqual(NiObject* object) {
 }
 
 // sub_140fd8d90  name: BSWindModifier::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// BSWindModifier-style ctor: base ctor, vptr, +0x30 = 1.0f, +0x18 = 0xFA0, return this
 BSWindModifier* BSWindModifier::Ctor() {
     SKD_FN(140fd8d90);
     this->Construct_140fa12b0();
@@ -105,7 +95,7 @@ BSWindModifier* BSWindModifier::Ctor() {
 }
 
 // sub_140fd8f50  name: BSWindModifier::~BSWindModifier  // src: COMMONLIB (vtable slot 0x0: ~BSWindModifier() override)
-// sub_140fd8f50: scalar deleting destructor (base dtor, then sized delete of 0x38 bytes if flag bit 0 set)
+// sub_140fd8f50: Destroys the object; the caller's flag says whether its memory is freed too.
 BSWindModifier* BSWindModifier::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140fd8f50);
     // base destructor takes the untyped object pointer
@@ -120,11 +110,11 @@ BSWindModifier* BSWindModifier::DeletingDtor(unsigned int flags /* src: GUESS (h
 // sub_140fd8ba0: call sub_140fa0f00(a1,a2), then copy dword a1+0x30 -> a2+0x30 and return it
 unsigned int BSWindModifier::CopyMembers_140fd8ba0(void* apDest__p, NiCloningProcess* arCloneData /* name src: FO4_PDB */) {
     SKD_FN(140fd8ba0);
-    Struct_140fd8ba0_dst* src /* src: GUESS (medium) */ = (Struct_140fd8ba0_dst*)this;
-    Struct_140fd8ba0_dst* apDest /* name src: FO4_PDB */ = (Struct_140fd8ba0_dst*)apDest__p;
+    BSWindModifier* src /* src: GUESS (medium) */ = this;
+    BSWindModifier* apDest /* name src: FO4_PDB */ = (BSWindModifier*)apDest__p;
     NiPSysModifier_CopyMembers((NiPSysModifier*)src, (NiPSysModifier*)apDest, arCloneData);
-    unsigned int value = src->strength;  // 0x30 is BSWindModifier::strength (float), copied as raw bits (src: GUESS (low))
-    apDest->strength = value;
+    unsigned int value = (*(unsigned int*)&src->strength);  // 0x30 is BSWindModifier::strength (float), copied as raw bits (src: GUESS (low))
+    (*(unsigned int*)&apDest->strength) = value;
     return value;  // src: GUESS (low)
 }
 

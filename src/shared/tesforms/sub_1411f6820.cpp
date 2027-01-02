@@ -1,6 +1,7 @@
 // name: TESForms::LookupEntryValueByKey  // src: GUESS (confidence: low) (locks self+0x1090, hashes a 64-bit key via CRC32, walks a bucket chain, addrefs the matched entry, r)
 // Lock-guarded hash-table lookup on this+0x1090 with refcounted holder release.
 #include "polymorphic_object.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -26,16 +27,6 @@ struct Struct_1411f6820_self {
     void* table;  // 10C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f6820_self) == 0x10C8, "Struct_1411f6820_self layout");
-}
-
-namespace {
-// Struct_1411f6820_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411f6820_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long mappedValue;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f6820_node) == 0x18, "Struct_1411f6820_node layout");
 }
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
@@ -76,11 +67,11 @@ extern "C" unsigned long long sub_1411f6820(Struct_1411f6820_self* self /* src: 
     if (table) {
         unsigned long long mask = self->capacity - 1;  // src: GUESS (medium) bucket count - 1
         mask &= (unsigned long long)idx;
-        Struct_1411f6820_node* node = (Struct_1411f6820_node*)(table + mask * 0x18);  // src: GUESS (medium) 0x18-byte bucket node
+        BSTScatterTableEntry_64_64* node = (BSTScatterTableEntry_64_64*)(table + mask * 0x18);  // src: GUESS (medium) 0x18-byte bucket node
         bool atEnd = node->next == 0;  // src: GUESS (low) chain link is null
         while (!atEnd) {
             if (node->key == key) {
-                char* entry = (char*)node->mappedValue;  // src: GUESS (medium) stored object pointer
+                char* entry = (char*)node->value;  // src: GUESS (medium) stored object pointer
                 if (entry) {
                     holderObj = (Struct_1411f6820_entry*)entry;
                     _InterlockedIncrement((volatile long*)(entry + 0x28));  // addref while lock is held
@@ -89,7 +80,7 @@ extern "C" unsigned long long sub_1411f6820(Struct_1411f6820_self* self /* src: 
                 }
                 break;
             }
-            node = (Struct_1411f6820_node*)node->next;
+            node = (BSTScatterTableEntry_64_64*)node->next;
             atEnd = ((char*)node == (char*)self->sentinel);  // src: GUESS (low) sentinel end of chain
         }
     }

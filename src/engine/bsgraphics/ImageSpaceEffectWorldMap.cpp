@@ -95,7 +95,6 @@ extern "C" char DAT_143698b74[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14156a0a0  name: ImageSpaceEffectWorldMap::ImageSpaceEffectWorldMap  // src: LE_MAP (??0ImageSpaceEffectWorldMap@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 10.7)
-// Ctor for ImageSpaceEffectWorldMap: base ctor call, vptr store, return this.
 ImageSpaceEffectWorldMap* ImageSpaceEffectWorldMap::Construct() {
     SKD_FN(14156a0a0);
     this->ImageSpaceEffect::Construct();  // src: GUESS (low)

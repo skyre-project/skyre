@@ -3,6 +3,7 @@
 // array, 13: +0x58, 8, 7: +0xb8/+0xc8/+0xd0 list, 4: +0xf0/+0xf8, 5: +0x108 array, 9: +0xe0 array, 3: +0x90,
 // 12: +0x10, 6: +0x138 list); idx selects a single element or -1 for all. mgr is the allocator owner.
 #include "types/png_info.h"
+#include "msvc_std.h"
 #include "field_vcall_ref_extra_handle.h"
 
 namespace {
@@ -35,14 +36,6 @@ struct Struct_141196d20_unkE0_el {
     unsigned char _pad_0[0x8];
     void* buffer;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];        // 10
-};
-}
-
-namespace {
-// Struct_141196d20_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141196d20_unk08_el {
-    void* buffer;                        // 00  src: GUESS (low)
-    unsigned char _pad_8[0x18];         // 08
 };
 }
 
@@ -165,7 +158,7 @@ extern "C" void sub_141196d20(char* mgr, png_info* obj, unsigned mask, int idx) 
         if (idx != -1) {
             if (obj->unknown_chunks) {
                 FREE_(((Struct_141196d20_unkE0_el*)(*(char**)&obj->unknown_chunks))[(long long)idx].buffer);
-                ((Struct_141196d20_unk08_el*)(((Struct_141196d20_unkE0*)obj->unknown_chunks)->firstBuffer))[(long long)idx].buffer = 0;
+                ((msvc::String*)(((Struct_141196d20_unkE0*)obj->unknown_chunks)->firstBuffer))[(long long)idx].heapChars = 0;
             }
         } else {
             if (obj->unknown_chunks_num) {

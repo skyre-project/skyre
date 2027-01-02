@@ -5,18 +5,18 @@
 // Build: -EHsc -Ot.
 #include "pkgdata_common.h"
 
-PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
-PKG_TC(1431ec710, 1418ca360, 14178b550)
+extern "C" char DAT_1418c9da8[];
+extern "C" char DAT_1418ca360[];
 extern "C" const void* GetStaticLocalInstance();  // 140468030
 extern "C" PkgRec DAT_1420b16c8[4];
 
 extern "C" void sub_140083640(void)
 {
-    const void* p_1431ec6d8 = &GetTC_1431ec6d8();
+    const void* p_1431ec6d8 = PackageDataTypeCheck<BGSPackageDataTypeCheck_IPackageDataAIWorldLocationHandle_BGSPackageDataLocation_vftable>();
     DAT_1420b16c8[0].flag = 1;
     DAT_1420b16c8[0].tc = p_1431ec6d8;
     DAT_1420b16c8[0].name = "SuspiciousOf";
-    const void* p_1431ec710 = &GetTC_1431ec710();
+    const void* p_1431ec710 = PackageDataTypeCheck<DAT_1418ca360>();
     DAT_1420b16c8[1].flag = 0;
     DAT_1420b16c8[1].tc = p_1431ec710;
     DAT_1420b16c8[1].name = "WarnOnlyRadius";

@@ -19,6 +19,8 @@
 #include "skd_ints.h"
 #include "types/BGSImpactData.h"
 #include "types/BGSImpactManager.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiControllerSequence.h"
 struct BSTempEffect;
@@ -330,28 +332,14 @@ struct Struct_1404af6e0_parent {
 static_assert(sizeof(Struct_1404af6e0_parent) == 0x20, "Struct_1404af6e0_parent layout");
 }
 namespace {
-// Struct_1404af6e0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404af6e0_bucket {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long sequence;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404af6e0_bucket) == 0x18, "Struct_1404af6e0_bucket layout");
-}
-namespace {
 // Struct_1404af6e0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404af6e0_target {
     void* unk00;  // 00
-    unsigned char _pad_8[0x74];
-    unsigned int bucketCount;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* buckets;  // 98  src: GUESS (low)
+    unsigned char _pad_8[0x68];         // 08
+    clib::BSTScatterTable map;          // 70
 };
 static_assert(sizeof(Struct_1404af6e0_target) == 0xA0, "Struct_1404af6e0_target layout");
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 // 140eb0f90: detail::BSFixedString::ctor8
 struct BSStringPool__Entry;
@@ -423,7 +411,6 @@ extern "C" char DAT_14331f120[];
 extern "C" char DAT_14331f140[];
 
 // sub_1404ae570  name: BSTempEffectParticle::BSTempEffectParticle  // src: GUESS (confidence: high) (calls base init, sets vtable pointer at offset 0, initializes default fields and embedded sub-object)
-// sub_1404ae570: BSTempEffectParticle constructor (base init, vtable, default fields, embedded sub-object init)
 BSTempEffectParticle* BSTempEffectParticle::Construct() {
     SKD_FN(1404ae570);
     this->Construct_1404a9860(0, 0.0f);
@@ -964,23 +951,10 @@ void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS
     if (target) {
         char* fixedName;  // src: GUESS (medium) (BSFixedString of name)
         void* key;  // src: GUESS (medium) (hash key from fixed string)
-        unsigned hash;  // src: GUESS (medium) (hash of key)
         NiControllerSequence* entry = 0;  // src: GUESS (medium) (matching entry payload)
         void* const* strRef = (void* const*)BSFixedString_ctor_b0f90(&fixedName, name);  // src: GUESS (medium)
         BSFixedString_ctor_b1040(&key, (void*)strRef);
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-        char* buckets = (char*)target->buckets;  // src: GUESS (medium) (hash bucket array)
-        if (buckets) {
-            Struct_1404af6e0_bucket* bucket = (Struct_1404af6e0_bucket*)(buckets + 0x18 * ((unsigned long long)(target->bucketCount - 1) & hash));  // src: GUESS (medium)
-            if (bucket->next) {
-                while (bucket->key != (unsigned long long)key) {
-                    bucket = (Struct_1404af6e0_bucket*)bucket->next;
-                    if (bucket == target->sentinel) goto l17;
-                }
-                entry = (NiControllerSequence*)bucket->sequence;
-            }
-        }
-    l17:
+        hash_map::TableOf<hash_map::StringKey, NiControllerSequence*>(target->map).GetAt(*(const hash_map::StringKey*)&key, entry);
         BSFixedString_Release(&key);
         BSFixedString_Release(&fixedName);
         if (entry) {

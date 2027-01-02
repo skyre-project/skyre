@@ -2,6 +2,7 @@
 // Layout: types/TESRegionObjectList.h
 #include "polymorphic_object.h"
 #include "types/TESRegionObject.h"
+#include "types/_nested.h"
 #include "types/TESRegionObjectList.h"
 #include "types/Struct_1402589f0.h"
 #include <windows.h>
@@ -21,26 +22,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 #include <stdint.h>
 struct MemoryManager;
 struct TESRegionObject;
-namespace {
-// Struct_140258d90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140258d90_node {
-    void* regionObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140258d90_node) == 0x10, "Struct_140258d90_node layout");
-}
 extern "C" TESRegionObject* TESRegionObject_Copy(TESRegionObject* item, bool b, TESRegionObject* c);  // 140258110
 extern "C" char TESRegionObjectList_Add(void* self, void* item);  // 140258810
 extern "C" char DAT_14180a4a8[];
 extern "C" char vtbl_14180a4a8[];
-namespace {
-// Struct_140258810_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140258810_self {
-    unsigned char _pad_0[0x8];
-    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionObjectList)
-};
-static_assert(sizeof(Struct_140258810_self) == 0x10, "Struct_140258810_self layout");
-}
 namespace {
 struct Struct_140258810_node;
 }
@@ -53,36 +38,12 @@ struct Struct_140258810_node {
 static_assert(sizeof(Struct_140258810_node) == 0x10, "Struct_140258810_node layout");
 }
 namespace {
-// Struct_140258810_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140258810_slot {
-    void* regionObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140258810_slot) == 0x10, "Struct_140258810_slot layout");
-}
-namespace {
 // Struct_140258c00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140258c00_unk00 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140258c00_unk00) == 0x18, "Struct_140258c00_unk00 layout");
-}
-namespace {
-// Struct_140258c00_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140258c00_unk00_2 {
-    unsigned char _pad_0[0x40];
-    TESRegionObjectList* children;  // 40  src: GUESS (low) (field of TESRegionObject)
-};
-static_assert(sizeof(Struct_140258c00_unk00_2) == 0x48, "Struct_140258c00_unk00_2 layout");
-}
-namespace {
-// Struct_140258c00_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140258c00_cursor {
-    void* regionObject;                        // 00  src: GUESS (medium)
-    Struct_140258c00_cursor* next;     // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140258c00_cursor) == 0x10, "Struct_140258c00_cursor layout");
 }
 extern "C" char TESRegionObjectList_IsInListTOL(TESRegionObjectList* list /* src: GUESS (medium) */, TESRegionGrassObject* target /* src: GUESS (medium) */, unsigned char skipFilter /* src: GUESS (low) */, unsigned char useFilter /* src: GUESS (low) */);
 extern "C" void* RTDynamicCast_a97da(void* obj, long edx, void* from, void* to, int flag);  // 1415a97da
@@ -155,39 +116,7 @@ struct Struct_140258d10_unk00 {
 };
 static_assert(sizeof(Struct_140258d10_unk00) == 0x48, "Struct_140258d10_unk00 layout");
 }
-namespace {
-// Struct_140258d10_r2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140258d10_r2 {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140258d10_r2) == 0x18, "Struct_140258d10_r2 layout");
-}
-namespace {
-// Struct_140258d10_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140258d10_slot {
-    long long regionObject;                    // 00  src: GUESS (medium)
-    Struct_140258d10_slot* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140258d10_slot) == 0x10, "Struct_140258d10_slot layout");
-}
 extern "C" long long TESRegionObjectList_FindByFormID(long long node, unsigned int key);  // 140258d10
-namespace {
-// Struct_140258ea0_container: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140258ea0_container {
-    unsigned char _pad_0[0x8];
-    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionObjectList)
-};
-static_assert(sizeof(Struct_140258ea0_container) == 0x10, "Struct_140258ea0_container layout");
-}
-namespace {
-// Struct_140258ea0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140258ea0_cursor {
-    void* regionObject;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140258ea0_cursor) == 0x10, "Struct_140258ea0_cursor layout");
-}
 namespace {
 // Struct_140258ea0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258ea0_node {
@@ -216,7 +145,7 @@ void TESRegionObjectList::Clear() {
         Struct_1402589f0* unlinked = (Struct_1402589f0*)this->next;  // src: GUESS (medium) (second list, popped first)
         if (unlinked) {
             this->next = unlinked->next;
-            this->item = unlinked->item;
+            this->item = (TESRegionObject*)unlinked->item;
             unlinked->next = 0;
             ClearSinglyLinkedList_590e0(unlinked, 0, 0);
             operator_delete_sized(unlinked, 0x10);
@@ -235,7 +164,7 @@ void TESRegionObjectList::Clear() {
 // Walks the list at a1+8; when a2 is null allocates a TESRegionObjectList-style object (flag from a1+0x18) and fills it from the list.
 TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto /* name src: FO4_PDB */) {
     SKD_FN(140258d90);
-    Struct_140258d90_node* node = (Struct_140258d90_node*)&this->item;  // list head at +8 (src: GUESS (high))
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&this->item;  // list head at +8 (src: GUESS (high))
     TESRegionObjectList* result = apCopyInto;  // src: GUESS (medium)
     if (!this)
         node = 0;
@@ -252,12 +181,12 @@ TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto /
             result = 0;
         }
     }
-    for (; node; node = (Struct_140258d90_node*)node->next) {
-        TESRegionObject* item = (TESRegionObject*)node->regionObject;  // list entry payload (src: GUESS (medium))
+    for (; node; node = node->next) {
+        TESRegionObject* item = (TESRegionObject*)node->item;  // list entry payload (src: GUESS (medium))
         if (!item)
             break;
         if (result->ownsTESRegionObjectMemory) {
-            char* entry = (char*)TESRegionObject_Copy((TESRegionObject*)item, 1, 0);  // src: GUESS (medium)
+            char* entry = (char*)TESRegionObject_Copy(item, 1, 0);  // src: GUESS (medium)
             if (!TESRegionObjectList_Add(result, entry) && entry)
                 ((PolymorphicObject*)entry)->DeletingDtor(1);
         } else {
@@ -289,23 +218,23 @@ char TESRegionObjectList::Add(void* item /* src: GUESS (medium) */) {
     if (!item)
         return 0;
     Struct_140258810_node* node = (Struct_140258810_node*)self->next;  // src: GUESS (medium) first list node
-    Struct_140258810_slot* slot = (Struct_140258810_slot*)((Struct_140258810_self*)self)->item;  // src: GUESS (medium) link slot to fill
+    clib::BSSimpleList<void *>* slot = (clib::BSSimpleList<void *>*)&self->item;  // src: GUESS (medium) link slot to fill
     while (node) {
-        slot = (Struct_140258810_slot*)node;
+        slot = (clib::BSSimpleList<void *>*)node;
         node = node->next;
     }
-    if (slot->regionObject) {
+    if (slot->item) {
         // allocate a new link node when the tail slot is already occupied
         void** newNode = (void**)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
         if (newNode) {
             *newNode = item;
             newNode[1] = 0;
-            slot->next = newNode;
+            slot->next = (clib::BSSimpleList<void *> *)newNode;
         } else {
             slot->next = 0;
         }
     } else {
-        slot->regionObject = item;
+        slot->item = item;
     }
     ++self->count;
     return 1;
@@ -318,30 +247,30 @@ char TESRegionObjectList::IsInListTOL(TESRegionGrassObject* target /* src: GUESS
     TESRegionObjectList* list /* src: GUESS (low) */ = this;
     if (!target)
         return 0;
-    Struct_140258c00_cursor* slot = (Struct_140258c00_cursor*)&list->item;  // src: GUESS (medium) list head at +8
+    clib::BSSimpleList<void *>* slot = (clib::BSSimpleList<void *>*)&list->item;  // src: GUESS (medium) list head at +8
     if (slot) {
         do {
-            if (slot->regionObject == target)
+            if (slot->item == target)
                 return 1;
             slot = slot->next;
         } while (slot);
     }
     if (!skipFilter && !useFilter)
         return 0;
-    Struct_140258c00_cursor* cursor = (Struct_140258c00_cursor*)&list->item;  // src: GUESS (medium) second walk from list head
+    clib::BSSimpleList<void *>* cursor = (clib::BSSimpleList<void *>*)&list->item;  // src: GUESS (medium) second walk from list head
     if (!list)
         cursor = nullptr;
     if (!cursor)
         return 0;
-    while (cursor->regionObject) {
-        Struct_140258c00_cursor* node = (Struct_140258c00_cursor*)cursor->regionObject;  // src: GUESS (medium) current list node
+    while (cursor->item) {
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)cursor->item;  // src: GUESS (medium) current list node
         // Filter: skipFilter bypasses the test; otherwise a virtual check on node, then a global-keyed lookup.
         if (skipFilter ||
             (useFilter &&
-             (*(void* (**)(void*))((Struct_140258c00_unk00*)node->regionObject)->unk10)(node) &&
-             (node = (Struct_140258c00_cursor*)cursor->regionObject) &&
+             (*(void* (**)(void*))((Struct_140258c00_unk00*)node->item)->unk10)(node) &&
+             (node = (clib::BSSimpleList<void *>*)cursor->item) &&
              RTDynamicCast_a97da(node->next, 0, TESForm_TypeDescriptor, TESLandTexture_TypeDescriptor, 0))) {
-            if (TESRegionObjectList_IsInListTOL(((Struct_140258c00_unk00_2*)cursor->regionObject)->children, target, skipFilter, useFilter))  // src: GUESS (low)
+            if (TESRegionObjectList_IsInListTOL(((TESRegionObject*)cursor->item)->children, target, skipFilter, useFilter))  // src: GUESS (low)
                 return 1;
         }
         cursor = cursor->next;
@@ -368,7 +297,7 @@ void* TESRegionObjectList::Destruct_140259000(uint32_t flags) {
 // Removes node keyed by a2 from intrusive list at a1+8; frees it; decrements count; notifies if flagged.
 char TESRegionObjectList::RemoveObject(void (***item)(void*, int) /* src: GUESS (medium) */) {
     SKD_FN(1402588d0);
-    TESRegionObjectList* self /* src: GUESS (medium) */ = (TESRegionObjectList*)this;
+    TESRegionObjectList* self /* src: GUESS (medium) */ = this;
     Node* head;  // src: GUESS (medium)
     Node* cur;  // src: GUESS (medium)
     Node* first;  // src: GUESS (medium)
@@ -425,20 +354,20 @@ long long TESRegionObjectList::FindByFormID(unsigned int key /* src: GUESS (medi
     long long node /* src: GUESS (low) */ = (long long)this;
     if (key == 0)
         return 0;
-    Struct_140258d10_slot* slot = (Struct_140258d10_slot*)(node ? (long long*)(node + 8) : (long long*)0);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* slot = (clib::BSSimpleList<void *>*)(node ? (long long*)(node + 8) : (long long*)0);  // src: GUESS (medium)
     if (!slot)
         return 0;
-    while (slot->regionObject) {
-        void* obj = (void*)slot->regionObject;  // src: GUESS (medium)
+    while (slot->item) {
+        void* obj = (void*)slot->item;  // src: GUESS (medium)
         long long r = (*(long long (**)(void*))(*(char**)obj + 0x10))(obj);  // src: GUESS (low)
         if (r) {
-            void* obj2 = (void*)slot->regionObject;  // src: GUESS (medium)
-            Struct_140258d10_r2* lookedNode = (Struct_140258d10_r2*)(*(long long (**)(void*))(*(char**)obj2 + 0x10))(obj2);  // src: GUESS (low)
-            if (lookedNode->formId == key)
-                return slot->regionObject;  // src: GUESS (low)
+            void* obj2 = (void*)slot->item;  // src: GUESS (medium)
+            TESForm* lookedNode = (TESForm*)(*(long long (**)(void*))(*(char**)obj2 + 0x10))(obj2);  // src: GUESS (low)
+            if (lookedNode->formID == key)
+                return (long long)slot->item;  // src: GUESS (low)
         }
         // recurse into this entry's child list at +0x40
-        long long res = TESRegionObjectList_FindByFormID(((Struct_140258d10_unk00*)slot->regionObject)->children, key);  // src: GUESS (medium)
+        long long res = TESRegionObjectList_FindByFormID(((Struct_140258d10_unk00*)slot->item)->children, key);  // src: GUESS (medium)
         if (res)
             return res;
         slot = slot->next;
@@ -454,11 +383,11 @@ void* TESRegionObjectList::CheckForZeroRadius(void* parentNode__p) {
     SKD_FN(140258ea0);
     TESRegionObjectList* container /* src: GUESS (medium) */ = this;
     Struct_140258ea0_node* parentNode /* src: GUESS (medium) */ = (Struct_140258ea0_node*)parentNode__p;
-    Struct_140258ea0_cursor* cursor = (Struct_140258ea0_cursor*)((Struct_140258ea0_container*)container)->item;  // src: GUESS (medium) list head slot
+    clib::BSSimpleList<void *>* cursor = (clib::BSSimpleList<void *>*)&container->item;  // src: GUESS (medium) list head slot
     if (!container)
         cursor = 0;
     while (cursor) {
-        Struct_140258ea0_node* node = (Struct_140258ea0_node*)cursor->regionObject;  // src: GUESS (medium) list entry
+        Struct_140258ea0_node* node = (Struct_140258ea0_node*)cursor->item;  // src: GUESS (medium) list entry
         if (!node)
             break;
         TESForm* boundObj = (TESForm*)node->form;  // src: GUESS (medium) payload object
@@ -480,7 +409,7 @@ void* TESRegionObjectList::CheckForZeroRadius(void* parentNode__p) {
             if (found)
                 return found;  // src: GUESS (low) first match in subtree
         }
-        cursor = (Struct_140258ea0_cursor*)cursor->next;  // next entry
+        cursor = cursor->next;  // next entry
     }
     return 0;
 }

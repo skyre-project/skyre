@@ -3,6 +3,7 @@
 // **keyRef (case-insensitive), or -1.  Entries are 0x20 bytes: +0x10 next/state (-2 empty, -1 end), +0x18 home index,
 // +0x20 key string (tagged pointer; characters at +0xC, length in the first word).
 #include "types/Struct_140d5d610.h"
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140d7ad60_unk00_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -10,15 +11,6 @@ struct Struct_140d7ad60_unk00_el {
     unsigned char _pad_0[0x10];
     unsigned char chainEntry[0x10];  // 10  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140d7ad60_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d7ad60_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7ad60_unk00) == 0x10, "Struct_140d7ad60_unk00 layout");
 }
 
 namespace {
@@ -50,7 +42,7 @@ extern "C" unsigned long long sub_140d7ad60(Struct_140d5d610* hashSet /* src: GU
                                         (const void*)((*(unsigned long long*)keyRef->keyString & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                                         *(unsigned long long*)(*(unsigned long long*)keyRef->keyString & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull,
                                         0x1505) &
-                                    ((Struct_140d7ad60_unk00*)hashSet->table)->sizeMask;
+                                    ((GHashSetBase__TableType*)hashSet->table)->SizeMask;
         unsigned long long index = bucket;  // src: GUESS (medium) running index along the collision chain
         Struct_140d7ad60_entry* entry = (Struct_140d7ad60_entry*)&((Struct_140d7ad60_unk00_el*)hashSet->table)[bucket].chainEntry[0];  // src: GUESS (medium) current entry
         if (entry->index == 0xFFFFFFFFFFFFFFFEull || entry->homeIndex != bucket)

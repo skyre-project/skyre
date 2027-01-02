@@ -79,12 +79,6 @@ static_assert(sizeof(Struct_140fcc8a0_start) == 0x30, "Struct_140fcc8a0_start la
 namespace {
 // Struct_140fcc8a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSCurrent::ActionArray at the same offsets
-struct Struct_140fcc8a0_self {
-    unsigned long long buffer;  // 00
-    unsigned char _pad_8[0x4];
-    unsigned int effectiveSize;  // 0C
-};
-static_assert(sizeof(Struct_140fcc8a0_self) == 0x10, "Struct_140fcc8a0_self layout");
 }
 namespace {
 // Struct_140fcca40_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -213,14 +207,14 @@ int KindOf_140fcc8a0(unsigned __int64 entry) {
 
 namespace {
 // First_140fcc8a0: the entry a search starts at: start, or the first entry without one; 0 when the list is empty
-unsigned __int64 First_140fcc8a0(const Struct_140fcc8a0_self* self, unsigned __int64 start) {
-    return self->effectiveSize ? (start ? start : self->buffer) : 0;
+unsigned __int64 First_140fcc8a0(const BSCurrent__ActionArray* self, unsigned __int64 start) {
+    return self->effectiveSize ? (start ? start : ((unsigned long long)self->buffer)) : 0;
 }
 
 // Next_140fcc8a0: the entry after entry, or 0 when entry is the last one; the stride comes from a per-kind table
-unsigned __int64 Next_140fcc8a0(const Struct_140fcc8a0_self* self, unsigned __int64 entry) {
+unsigned __int64 Next_140fcc8a0(const BSCurrent__ActionArray* self, unsigned __int64 entry) {
     unsigned __int64 next = entry + 0x10ULL * ((unsigned int*)BSCurrent_Action_Size)[KindOf_140fcc8a0(entry)];  // src: GUESS (medium)
-    return next < self->buffer + 0x10ULL * self->effectiveSize ? next : 0;
+    return next < (unsigned long long)self->buffer + 0x10ULL * ((unsigned int)self->effectiveSize) ? next : 0;
 }
 }
 
@@ -228,9 +222,8 @@ unsigned __int64 Next_140fcc8a0(const Struct_140fcc8a0_self* self, unsigned __in
 // body: MUDCRAB (unmapped/support/Objfcc5a0_fcc8a0.cpp)
 unsigned __int64 BSCurrent__ActionArray::GetFirstActionOfType(int key /* src: GUESS (medium) */, unsigned __int64 start /* src: GUESS (medium) */) {
     SKD_FN(140fcc8a0);
-    Struct_140fcc8a0_self* self /* src: GUESS (medium) */ = (Struct_140fcc8a0_self*)this;
     unsigned __int64 match = 0;  // src: GUESS (medium)
-    for (unsigned __int64 entry = First_140fcc8a0(self, start); match == 0 && entry != 0; entry = Next_140fcc8a0(self, entry)) {
+    for (unsigned __int64 entry = First_140fcc8a0(this, start); match == 0 && entry != 0; entry = Next_140fcc8a0(this, entry)) {
         if (KindOf_140fcc8a0(entry) == key)
             match = entry;
     }
@@ -242,7 +235,7 @@ unsigned __int64 BSCurrent__ActionArray::GetFirstActionOfType(int key /* src: GU
 // Walks a 16-byte-entry chain (rcx->[0], count [0x10]), accumulates bounds via sub_140fcbad0, then blends the out-rect at a2.
 __int64 BSCurrent__ActionArray::Do(void* rect__p) {
     SKD_FN(140fcca40);
-    BSCurrent__ActionArray* chainp /* src: GUESS (medium) */ = (BSCurrent__ActionArray*)this;
+    BSCurrent__ActionArray* chainp /* src: GUESS (medium) */ = this;
     Struct_140fcca40_rect* rect /* src: GUESS (medium) */ = (Struct_140fcca40_rect*)rect__p;
     BSCurrent__ActionArray* chain = chainp;  // src: GUESS (medium)
     __m128 defaultVec = *(const __m128*)kVec4_Zero_copy3;  // src: GUESS (low)

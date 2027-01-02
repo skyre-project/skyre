@@ -14,7 +14,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const vo
 extern "C" void sub_14018fe30(void* hdr);
 
 // sub_14017d220  name: ExtraMissingRefIDs::~ExtraMissingRefIDs  // src: COMMONLIB (vtable slot 0x0: ~ExtraMissingRefIDs() override)
-// BSExtraData scalar deleting-destructor body: reset fields, set vtable, optional sized free (0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraMissingRefIDs* ExtraMissingRefIDs::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d220);
     // Release the owned buffer only when its capacity exceeds the inline limit.

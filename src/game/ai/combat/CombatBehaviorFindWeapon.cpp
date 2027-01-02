@@ -1,6 +1,7 @@
 // CombatBehaviorFindWeapon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFindWeapon.h
 #include "types/CombatBehaviorFindWeapon.h"
+#include "types/CombatPathT.h"
 #include "types/CombatSearchLocation.h"
 #include <intrin.h>
 #include <float.h>
@@ -250,17 +251,17 @@ __forceinline TESObjectREFR* Find(uint32_t isCached, Actor* cached, unsigned han
 __forceinline float ReadBlackboard(const CombatBlackboard* blackboard, const void* key) {
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, key);
-    const auto* entries = (const BlackboardEntry*)blackboard->mapEntries;
+    const auto* entries = (const BlackboardEntry*)blackboard->map.entries;
     if (!entries)
         return 0.0f;
-    const BlackboardEntry* entry = &entries[hash & (blackboard->mapCapacity - 1)];
+    const BlackboardEntry* entry = &entries[hash & (blackboard->map.capacity - 1)];
     if (!entry->next)
         return 0.0f;
     do {
         if (entry->key == key)
             return *(const float*)((const char*)blackboard->stackBuffer + entry->offset);
         entry = entry->next;
-    } while (entry != blackboard->mapSentinel);
+    } while (entry != blackboard->map.sentinel);
     return 0.0f;
 }
 
@@ -438,22 +439,6 @@ static_assert(sizeof(Struct_140876dd0_unk6A0) == 0x130, "Struct_140876dd0_unk6A0
 // Opaque_140876dd0_slotA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140876dd0_slotA;
 namespace {
-// Struct_140876dd0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140876dd0_refObj {
-    unsigned char _pad_0[0x14];
-    unsigned int pathState;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140876dd0_refObj) == 0x18, "Struct_140876dd0_refObj layout");
-}
-namespace {
-// Struct_140876dd0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140876dd0_slot {
-    unsigned char _pad_0[0x6A0];
-    Struct_140876dd0_unk6A0* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140876dd0_slot) == 0x6A8, "Struct_140876dd0_slot layout");
-}
-namespace {
 // Struct_140876dd0_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140876dd0_dest {
     unsigned int unk00;  // 00
@@ -519,9 +504,9 @@ void CombatBehaviorFindWeapon::Enter() {
 // sub_140876dd0: TLS-slot dispatch; copies a 0x38-byte record into the thread's slot and swaps a refcounted ref
 void CombatBehaviorFindWeapon::Update() {
     SKD_FN(140876dd0);
-    CombatPath_Update((Struct_140876dd0_refObj*)this->ref);  // CombatBehaviorTreeNodeObjectBase::Update
-    Struct_140876dd0_refObj* refObj = (Struct_140876dd0_refObj*)this->ref;  // src: GUESS (medium)
-    unsigned int kind = refObj->pathState;  // src: GUESS (medium)
+    CombatPath_Update((CombatPathT*)this->ref);  // CombatBehaviorTreeNodeObjectBase::Update
+    CombatPathT* refObj = (CombatPathT*)this->ref;  // src: GUESS (medium)
+    unsigned int kind = refObj->state;  // src: GUESS (medium)
     unsigned int kindIdx = kind - 4;  // src: GUESS (low)
     if (kindIdx <= 1) {
         ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
@@ -531,8 +516,8 @@ void CombatBehaviorFindWeapon::Update() {
             ((void (*)(void* a))CombatBehaviorThread_Ascend)(slotA);  // CombatBehaviorThread::Ascend
             return;
         } else {
-            Struct_140876dd0_slot* slot = (Struct_140876dd0_slot*)tlsBlock[g_tls_index];  // src: GUESS (low)
-            __m128i slotPair = _mm_loadu_si128((__m128i*)(slot->currentThread)->unk128);  // src: GUESS (low)
+            ModuleTlsBlock* slot = tlsBlock[g_tls_index];  // src: GUESS (low)
+            __m128i slotPair = _mm_loadu_si128((__m128i*)(((Struct_140876dd0_unk6A0 *)slot->currentThread))->unk128);  // src: GUESS (low)
             Struct_140876dd0_dest* dest;  // src: GUESS (low)
             if (_mm_cvtsi128_si64(slotPair))
                 dest = (Struct_140876dd0_dest*)(*(unsigned long long*)_mm_cvtsi128_si64(slotPair) +
@@ -560,7 +545,7 @@ void CombatBehaviorFindWeapon::Update() {
                         oldRef->DeleteThis();
                 }
             }
-            ((void (*)(void* a))CombatBehaviorThread_Ascend)(slot->currentThread);  // CombatBehaviorThread::Ascend
+            ((void (*)(void* a))CombatBehaviorThread_Ascend)((Struct_140876dd0_unk6A0 *)slot->currentThread);  // CombatBehaviorThread::Ascend
             return;
         }
     }

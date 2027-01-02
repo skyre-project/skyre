@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
+#include "types/ahkpWorld.h"
 #include "types/bhkSerializable.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
@@ -281,8 +282,6 @@ __forceinline void AddQuarter(CellMopp* cell, const HeightFields& fields, unsign
 }
 
 }
-// Opaque_1403faf70_childField: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403faf70_childField;
 // Opaque_1403faf70_unusedA4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403faf70_unusedA4;
 namespace {
@@ -306,14 +305,6 @@ static_assert(sizeof(Struct_1403fadb0_slotPtr) == 0x8, "Struct_1403fadb0_slotPtr
 }
 // Opaque_1403fadb0_notifyList: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403fadb0_notifyList;
-namespace {
-// Struct_1403fadb0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403fadb0_manager {
-    unsigned char _pad_0[0x430];
-    void* havokWorld;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403fadb0_manager) == 0x438, "Struct_1403fadb0_manager layout");
-}
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -382,7 +373,7 @@ void** CellMopp::Destruct() {
 }
 
 // sub_1403fb6f0  name: CellMopp::`scalar deleting destructor'  // src: LE_MAP (??_GCellMopp@@UAEPAXI@Z, matched by vtable slot 0x0 of CellMopp; was: CellMopp::~CellMopp (src: FNV_XBOX_PDB))
-// sub_1403fb6f0: call sub_1403fa4e0(p); if (flag & 1) sub_1415a743c(p, 0xf0); return p;
+// sub_1403fb6f0: Destroys the object; the caller's flag says whether its memory is freed too.
 CellMopp* CellMopp::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1403fb6f0);
     this->Destruct();
@@ -479,7 +470,7 @@ unsigned char CellMopp::Make(bhkWorld* callbackArg /* src: GUESS (low) */, float
             do {
                 bhkRefObject* childObj = (bhkRefObject*)((char**)this->rigidBodyEntries)[childIndex];  // src: GUESS (medium)
                 if (childObj) ((void (*)(char*, char*))(*(const bhkRigidBody_vtbl**)((char*)childObj))->MoveToWorld)((char*)childObj, (char*)callbackArg);  // class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_1403faf70_childField* childField = (Opaque_1403faf70_childField*)*(char**)&childObj->referencedObject;  // src: GUESS (medium)
+                hkReferencedObject* childField = childObj->referencedObject;  // src: GUESS (medium)
                 unsigned colour = hkColor_rgbFromChars((void*)0xdc, (void*)0x96, (void*)0x28, (void*)0xff);  // src: GUESS (medium)
                 EmptyFunction_824a0(childField, colour);
                 childIndex = (unsigned)(childIndex + 1);
@@ -497,8 +488,8 @@ unsigned int CellMopp::ClearRefArrays() {
         bhkSerializable* holder = (bhkSerializable*)*(char**)(this->rigidBodyEntries);  // src: GUESS (low)
         if (holder) {
             // Virtual slot 0x138 yields a manager; its +0x430 field is the list to notify.
-            Struct_1403fadb0_manager* manager = (Struct_1403fadb0_manager*)((void* (*)(void*))(*(bhkSerializable_vtbl**)holder)->GetWorld1)(holder);  // src: GUESS (low)
-            Opaque_1403fadb0_notifyList* notifyList = (Opaque_1403fadb0_notifyList*)(manager ? manager->havokWorld : (void*)0);  // src: GUESS (low)
+            ahkpWorld* manager = (ahkpWorld*)((void* (*)(void*))(*(bhkSerializable_vtbl**)holder)->GetWorld1)(holder);  // src: GUESS (low)
+            Opaque_1403fadb0_notifyList* notifyList = (Opaque_1403fadb0_notifyList*)(manager ? ((void *)manager->userData) : (void*)0);  // src: GUESS (low)
             if (notifyList) {
                 for (unsigned int i = 0; i < this->rigidBodyCount; ++i) {  // src: GUESS (medium)
                     char* item = *ARRAY_ELEMENT(char*, this->rigidBodyEntries, i);  // src: GUESS (medium)

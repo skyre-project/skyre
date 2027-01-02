@@ -6,12 +6,13 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CombatPath;
 struct CombatBehaviorPursueTarget {
     SKD_METHOD long long Enter();                       // sub_1408b2f60
     SKD_METHOD void Update();                           // sub_1408ad0f0
     SKD_METHOD char* Update_1408b3100();                // sub_1408b3100
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* path;                               // 00  src: GUESS (medium)
+    CombatPath* path;                         // 00  src: GUESS (medium)  // type src: FO4_PDB
 };
 static_assert(offsetof(CombatBehaviorPursueTarget, path) == 0x00, "CombatBehaviorPursueTarget layout");

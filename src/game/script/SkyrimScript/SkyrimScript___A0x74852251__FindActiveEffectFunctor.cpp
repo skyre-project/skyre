@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141840138[];
 
 // sub_1409bb490  name: SkyrimScript::`anonymous namespace'::FindActiveEffectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
-// sub_1409bb490: MagicTarget::ForEachActiveEffectVisitor scalar deleting dtor (vftable store, sized delete if flags&1), returns this.
+// sub_1409bb490: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript___A0x74852251__FindActiveEffectFunctor* SkyrimScript___A0x74852251__FindActiveEffectFunctor::Destruct_1409bb490(char flags) {
     SKD_FN(1409bb490);
     *((void**)this) = MagicTarget_ForEachActiveEffectVisitor_vftable;

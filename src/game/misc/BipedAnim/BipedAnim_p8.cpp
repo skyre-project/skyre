@@ -24,35 +24,6 @@ struct Struct_14021ce30_ret {
 }
 
 namespace {
-// Struct_14021ce30_ctl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021ce30_ctl {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14021ce30_ctl) == 0x10, "Struct_14021ce30_ctl layout");
-}
-
-namespace {
-// Struct_14021ce30_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021ce30_link {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021ce30_link) == 0xC, "Struct_14021ce30_link layout");
-}
-
-namespace {
-// Struct_14021ce30_parentObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021ce30_parentObj {
-    void* unk00;                        // 00
-    unsigned char refCount[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* link;                        // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14021ce30_parentObj) == 0x38, "Struct_14021ce30_parentObj layout");
-}
-
-namespace {
 // Struct_14021ce30_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021ce30_rtti {
     unsigned char _pad_0[0x8];
@@ -69,17 +40,6 @@ struct Struct_14021ce30_controller {
 static_assert(sizeof(Struct_14021ce30_controller) == 0x8, "Struct_14021ce30_controller layout");
 }
 
-namespace {
-// Struct_14021ce30_nodeScene: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14021ce30_nodeScene {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14021ce30_nodeScene) == 0x128, "Struct_14021ce30_nodeScene layout");
-}
 extern "C" char NiAVObject_HasSkinInstanceRecursive(long long* o);  // 14021cd70
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
@@ -124,9 +84,9 @@ struct QueryRec {
 NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, int slotIndex /* src: GUESS (medium) */, bool useFlag /* src: GUESS (low) */, char flagByte /* src: GUESS (low) */, char* extra /* src: GUESS (low) */) {
     SKD_FN(14021ce30);
     s64 slotIdx = slotIndex;
-    NiNode* result = (NiNode*)scene;  // src: GUESS (medium) (returned unless replaced)
+    NiNode* result = scene;  // src: GUESS (medium) (returned unless replaced)
     NiAVObject* clone = 0;  // src: GUESS (medium) (attach result) [retyped clone -> NiAVObject: GUESS (confidence: medium), read off the code]
-    Struct_14021ce30_nodeScene* nodeScene = 0;  // src: GUESS (medium) (scene kept if it is a node)
+    NiNode* nodeScene = 0;  // src: GUESS (medium) (scene kept if it is a node)
     if (scene) {
         char found = 0;  // src: GUESS (high) (RTTI match flag)
         Struct_14021ce30_rtti* rtti = (Struct_14021ce30_rtti*)(char*)scene->GetRTTI();  // src: GUESS (medium) (RTTI walk)
@@ -138,14 +98,14 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
             rtti = (Struct_14021ce30_rtti*)rtti->next;
         }
         if (found)
-            nodeScene = (Struct_14021ce30_nodeScene*)result;
+            nodeScene = result;
     }
     if (!result)
-        return (NiNode*)result;
+        return result;
     long long slot = 0x78 * (slotIdx + 1);
     *(char*)((char*)this + slot) = NiAVObject_HasSkinInstanceRecursive((long long*)result);
     if (!this->root)
-        return (NiNode*)result;
+        return result;
     char* handle = 0;  // src: GUESS (medium) (resolved handle)
     BSPointerHandleManagerInterface_GetSmartPointer(&this->actorRef, &handle);
     if (handle) {
@@ -158,15 +118,15 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
                 _InterlockedIncrement((volatile long*)&found2->_refCount);
                 attachParent = owned = (char*)found2;
             } else {
-                Struct_14021ce30_parentObj* parentObj = (Struct_14021ce30_parentObj*)(*(char**)&this->root->parent);  // src: GUESS (medium)
+                NiNode* parentObj = this->root->parent;  // src: GUESS (medium)
                 if (parentObj) {
-                    _InterlockedIncrement((volatile long*)&parentObj->refCount);
+                    _InterlockedIncrement((volatile long*)&parentObj->_refCount);
                     attachParent = owned = (char*)parentObj;
                     if (!(long long)((NiObject*)parentObj)->AsFadeNode()) {
-                        Struct_14021ce30_link* link = (Struct_14021ce30_link*)parentObj->link;  // src: GUESS (low)
+                        NiNode* link = parentObj->parent;  // src: GUESS (low)
                         if ((char*)parentObj != (char*)link) {
                             if (link)
-                                _InterlockedIncrement((volatile long*)&link->refCount);
+                                _InterlockedIncrement((volatile long*)&link->_refCount);
                             owned = (char*)link;
                             releaseRef((char*)parentObj);
                             attachParent = owned;
@@ -176,11 +136,11 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
             }
             if (nodeScene) {
                 unsigned i = 0;  // src: GUESS (high) (child index)
-                if (nodeScene->childCount) {
+                if (nodeScene->children.freeIdx) {
                     do {
-                        NiNode* child = (NiNode*)((char**)nodeScene->children)[i++];  // src: GUESS (high)
+                        NiNode* child = (NiNode*)((char**)nodeScene->children.data)[i++];  // src: GUESS (high)
                         clone = (NiAVObject*)BipedAnim_AttachSkinnedObject((char*)this, (char*)child, 0, slotIndex, useFlag, flagByte, extra);
-                    } while (i < nodeScene->childCount);
+                    } while (i < nodeScene->children.freeIdx);
                 }
             } else {
                 clone = (NiAVObject*)BipedAnim_AttachSkinnedObject((char*)this, (char*)result, attachParent, slotIdx, useFlag, flagByte, extra);
@@ -207,11 +167,11 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
         result = (NiNode*)(char*)clone;
     }
     if (handle) {
-        Struct_14021ce30_ctl* ctl = (Struct_14021ce30_ctl*)(handle + 0x20);  // src: GUESS (medium) (handle control block)
-        if (((_InterlockedExchangeAdd((volatile long*)&ctl->refCount, -1) - 1) & 0x3ff) == 0)
-            ((NiRefObject*)ctl)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
+        NiRefObject* ctl = (NiRefObject*)(handle + 0x20);  // src: GUESS (medium) (handle control block)
+        if (((_InterlockedExchangeAdd((volatile long*)&ctl->_refCount, -1) - 1) & 0x3ff) == 0)
+            ctl->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    return (NiNode*)result;
+    return result;
 }
 
 // sub_14021d9c0  name: BipedAnim::AdjustSkinComplexion  // src: LE_MAP (?AdjustSkinComplexion@BipedAnim@@IAEXPAVNiAVObject@@W4BIPED_OBJECT@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -4,6 +4,7 @@
 // children only) into a LIFO buffer terminated by -1 and runs hkAgent1nMachine_Process (sub_140c9df80) on the
 // agent track at this+0x20.
 #include "types/hkMemoryRouter.h"
+#include "types/hkpListShape.h"
 #include "types/hkpProcessCollisionOutput.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpCdBody.h"
@@ -11,15 +12,6 @@
 #include <xmmintrin.h>
 #include <stdlib.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c8b090_shape_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c8b090_shape_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char enabledChildren[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8b090_shape_2) == 0x78, "Struct_140c8b090_shape_2 layout");
-}
 
 namespace {
 // Struct_140c8b090_mA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -139,7 +131,7 @@ extern "C" void sub_140c8b090(hkpListAgent* self, hkpCdBody* bodyA, hkpCdBody* b
         unsigned mask = 1;
         unsigned* out = keys;
         do {
-            if (i >= 0x100 || (((unsigned*)(((Struct_140c8b090_shape_2*)shape)->enabledChildren))[(unsigned long long)(i >> 5)] & mask) != 0) {
+            if (i >= 0x100 || (((unsigned*)(((hkpListShape*)shape)->enabledChildren))[(unsigned long long)(i >> 5)] & mask) != 0) {
                 ++count;
                 *out++ = i;
             }

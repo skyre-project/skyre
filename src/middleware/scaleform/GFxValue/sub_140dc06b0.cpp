@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Computes two 20-unit-quantized float pair values from a table entry and dispatches to a helper object.
 #include "types/GASFnCall.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASPointObject.h"
 #include <string.h>
 #include "types/GASEnvironment.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140dc06b0_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dc06b0_unkF0 {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dc06b0_movieRoot_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -69,7 +62,7 @@ extern "C" void sub_140dc06b0(GASFnCall* object /* src: GUESS (low) */) {
         Struct_140dc06b0_p* p = (Struct_140dc06b0_p*)&((Struct_140dc06b0_movieRoot_el*)((Struct_140dc06b0_movieRoot_h*)movieRoot)->mouseStates)[(size_t)idx];
         float unk00 = p->x;
         float unk04 = p->y;
-        char* heapOwner = ((Struct_140dc06b0_unkF0*)((GASEnvironment*)object->Env)->StringContext_pContext)->heap;
+        char* heapOwner = (char *)((GASEnvironment*)object->Env)->StringContext_pContext->pHeap;
         char* pointBlock = (char*)(*(void* (**)(void*, int))(*(char**)heapOwner + 0x50))(heapOwner, 0x68);
         if (pointBlock)
             pointObject = (GASPointObject*)GASPointObject_ctor_ae910(pointBlock, (char*)(GASEnvironment*)object->Env);

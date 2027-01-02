@@ -18,19 +18,7 @@
 #include "types/TESFile.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1401bcf40_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401bcf40_cell {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_14[0x2C];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0xE7];
-    char* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1401bcf40_cell) == 0x130, "Struct_1401bcf40_cell layout");
-}
+#include "round_down.h"
 
 // Opaque_1401bab60_form: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401bab60_form;
@@ -49,16 +37,6 @@ struct Cell : MMObj {
     Cell() { TESObjectCELL_ctor(this); }
     char body[0x148];
 };
-}
-namespace {
-// Struct_1401baca0_cell: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401baca0_cell {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x38];
-    unsigned short cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_42[0x6];
-};
-static_assert(sizeof(Struct_1401baca0_cell) == 0x48, "Struct_1401baca0_cell layout");
 }
 extern "C" void sub_1401c9750(void* ring, unsigned newCap);
 // ring src: GUESS (low), newCap src: GUESS (low)
@@ -180,14 +158,10 @@ extern "C" void* DAT_1431df288;
 extern "C" char str_141b58020[];
 namespace {
 __forceinline long long* LookupCell(TESDataHandler* self /* src: GUESS (medium) */, float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, char* world /* src: GUESS (medium) */) {
-    float ix = (float)(int)x;  // src: GUESS (low)
-    if (x - ix < 0.0f)
-        ix -= 1.0f;
+    float ix = RoundDown(x);  // src: GUESS (low)
     int cx = (int)ix >> 12;  // src: GUESS (medium) cell x index (4096-unit cells)
 
-    float iy = (float)(int)y;  // src: GUESS (low)
-    if (y - iy < 0.0f)
-        iy -= 1.0f;
+    float iy = RoundDown(y);  // src: GUESS (low)
     int cy = (int)iy >> 12;  // src: GUESS (medium) cell y index (4096-unit cells)
 
     if (!world)
@@ -201,14 +175,6 @@ __forceinline long long* LookupCell(TESDataHandler* self /* src: GUESS (medium) 
     }
     return cell;
 }
-}
-namespace {
-// Struct_1401bd730_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401bd730_node {
-    void* file;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401bd730_node) == 0x10, "Struct_1401bd730_node layout");
 }
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 
@@ -225,7 +191,7 @@ long long* TESDataHandler::NewCell(Opaque_1401bab60_form* form /* src: GUESS (me
     if (form != 0)
         cell->SetFormEditorID((const char*)form);
     TESObjectCELL_SetInterior(cell, 0);
-    cell->cellFlags = (ushort)cell->cellFlags | 2;  // temporary flag
+    cell->cellFlags = cell->cellFlags | 2;  // temporary flag
     cell->CreateCellData();
     TESObjectCELL_SetDataCoord(cell, x, y);
     // register with owner; on failure, slot 0 destroys the cell
@@ -244,16 +210,16 @@ long long* TESDataHandler::NewCell(Opaque_1401bab60_form* form /* src: GUESS (me
 long long* TESDataHandler::NewCell(Opaque_1401baca0_form* form /* src: GUESS (medium) */) {
     SKD_FN(1401baca0);
     AutoMemContext tag(MC_GAME_CELL);  // tag src: GUESS (medium)
-    Struct_1401baca0_cell* cell = (Struct_1401baca0_cell*)(new Cell_1401baca0());  // src: GUESS (medium)
-    ((void (*)(void*, void*))((void**)cell->unk00)[0x198 / 8])(cell, form);
+    TESObjectCELL* cell = (TESObjectCELL*)(new Cell_1401baca0());  // src: GUESS (medium)
+    ((void (*)(void*, void*))((void**)(*(void **)cell))[0x198 / 8])(cell, form);
     TESObjectCELL_SetInterior(cell, 1);
-    cell->cellFlags = (ushort)cell->cellFlags & 0xfffd;  // clear temporary flag
-    ((TESObjectCELL*)cell)->CreateCellData();
+    cell->cellFlags = cell->cellFlags & 0xfffd;  // clear temporary flag
+    cell->CreateCellData();
     ushort idx = this->interiorCells.freeIdx;  // idx src: GUESS (medium)
-    if ((uint)(ushort)this->interiorCells.capacity <= (uint)idx)
-        sub_1401c9750(&this->interiorCells, (uint)(ushort)this->interiorCells.growthSize + (uint)idx);  // grow ring when full
+    if ((uint)this->interiorCells.capacity <= (uint)idx)
+        sub_1401c9750(&this->interiorCells, (uint)this->interiorCells.growthSize + (uint)idx);  // grow ring when full
     long long base;  // src: GUESS (low)
-    if (idx < (ushort)this->interiorCells.freeIdx) {
+    if (idx < this->interiorCells.freeIdx) {
         base = (long long)this->interiorCells.data;
         if (*(long long*)(base + (ulonglong)idx * 8) == 0)
             this->interiorCells.size = (short)this->interiorCells.size + 1;
@@ -263,7 +229,7 @@ long long* TESDataHandler::NewCell(Opaque_1401baca0_form* form /* src: GUESS (me
         this->interiorCells.size = (short)this->interiorCells.size + 1;
     }
     *(long long**)(base + (ulonglong)idx * 8) = (long long*)cell;
-    ((void (*)(void*, int))((void**)cell->unk00)[0x120 / 8])(cell, 1);
+    ((void (*)(void*, int))((void**)(*(void **)cell))[0x120 / 8])(cell, 1);
     return (long long*)cell;
 }
 
@@ -414,42 +380,38 @@ bool TESDataHandler::PlaceReferenceInCell(TESObjectREFR* ref /* src: GUESS (medi
     if (!world)
         world = (TESWorldSpace*)TES_GetWorldSpace(g_tes);
 
-    float ix = (float)(int)x;  // src: GUESS (low)
-    if (x - ix < 0.0f)
-        ix -= 1.0f;
+    float ix = RoundDown(x);  // src: GUESS (low)
     int cx = (int)ix >> 12;  // src: GUESS (medium) cell x index
 
-    float iy = (float)(int)y;  // src: GUESS (low)
-    if (y - iy < 0.0f)
-        iy -= 1.0f;
+    float iy = RoundDown(y);  // src: GUESS (low)
     int cy = (int)iy >> 12;  // src: GUESS (medium) cell y index
 
-    Struct_1401bcf40_cell* cell = nullptr;  // src: GUESS (medium)
+    TESObjectCELL* cell = nullptr;  // src: GUESS (medium)
     if (world) {
-        cell = (Struct_1401bcf40_cell*)world->LookupFormByID(cx, cy);
+        cell = (TESObjectCELL*)world->LookupFormByID(cx, cy);
         if (!cell) {
             if (!tls_saveLoad) {
-                cell = (Struct_1401bcf40_cell*)this->NewCell((Opaque_1401bab60_form*)str_141b58020, cx, cy, world);
+                cell = (TESObjectCELL*)this->NewCell((Opaque_1401bab60_form*)str_141b58020, cx, cy, world);
             }
         }
     }
 
     if (!cell) {
-        cell = (Struct_1401bcf40_cell*)this->NewCell((Opaque_1401bab60_form*)str_141b58020, cx, cy, world);
+        cell = (TESObjectCELL*)this->NewCell((Opaque_1401bab60_form*)str_141b58020, cx, cy, world);
         if (!cell)
             return false;
     }
 
     float refPosX = ref->data.location.x;  // src: GUESS (low) re-read position
     float refPosY = ref->data.location.y;  // src: GUESS (low) re-read position
-    Opaque_1401bcf40_cellWorld* cellWorld = (Opaque_1401bcf40_cellWorld*)((cell->cellFlags & 1) ? nullptr : cell->worldSpace);  // src: GUESS (medium) parent worldspace
+    Opaque_1401bcf40_cellWorld* cellWorld = (Opaque_1401bcf40_cellWorld*)(((*(unsigned char*)&cell->cellFlags) & 1) ? nullptr : ((char *)cell->worldSpace));  // src: GUESS (medium) parent worldspace
 
     long long* checkCell = LookupCell(this, refPosX, refPosY, (char*)cellWorld);  // src: GUESS (medium)
     if ((long long*)cell != checkCell)
         return false;
 
     bool flag = ((cell->formFlags >> 1) & 1) != 0;  // src: GUESS (low) cell flag bit 1
-    ((TESObjectCELL*)cell)->AddReference(ref, 0);
+    cell->AddReference(ref, 0);
 
     TESBoundObject* baseObj = ref->data.objectReference;  // src: GUESS (medium) reference base form
     if (baseObj == pDoorMarker || baseObj == pTravelMarker) {
@@ -464,10 +426,10 @@ bool TESDataHandler::PlaceReferenceInCell(TESObjectREFR* ref /* src: GUESS (medi
 // ({item, next} nodes); returns the first item whose name (item+0x58) matches case-insensitively.
 TESFile* TESDataHandler::GetListFile(const char* pname /* name src: FO4_PDB */) {
     SKD_FN(1401bd730);
-    Struct_1401bd730_node* node = (Struct_1401bd730_node*)&this->files;  // src: GUESS (medium) list head at D60, same address as this+0xd60
+    clib::BSSimpleList<TESFile *>* node = &this->files;  // src: GUESS (medium) list head at D60, same address as this+0xd60
     if (pname) {
-        for (; node && node->file; node = (Struct_1401bd730_node*)node->next) {
-            TESFile* item = (TESFile*)node->file;  // src: GUESS (medium) list item, fileName is at 0x58
+        for (; node && node->item; node = node->next) {
+            TESFile* item = (TESFile*)node->item;  // src: GUESS (medium) list item, fileName is at 0x58
             if (_stricmp(pname, item->fileName) == 0) return item;
         }
     }

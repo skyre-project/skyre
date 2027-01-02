@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140dcf080_obj) == 0x70, "Struct_140dcf080_obj layout
 
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" unsigned int sub_140e09260(void* self);
+extern "C" unsigned long long sub_140e09260(void* self);
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
 extern "C" void sub_140dcf080(GASFnCall* fnCall /* src: GUESS (high) */) {

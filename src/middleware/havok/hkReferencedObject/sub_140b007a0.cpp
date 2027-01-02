@@ -3,6 +3,7 @@
 // sub_140b007a0: append a tagged record to arrays at this+0x20/+0x50/+0x60 and this->[0x78]->[0x30], then tail-call sub_140adc0c0.
 #include "global_names.h"  // global names
 #include "types/hkbBehaviorGraphStringData.h"
+#include "types/hkbBehaviorGraphData.h"
 
 // hkbBehaviorGraphStringData in sub_140b007a0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
@@ -12,19 +13,6 @@ struct Struct_140b007a0_data_el {
     unsigned char unk00[0x6];  // 00  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b007a0_data_el) == 0x6, "Struct_140b007a0_data_el layout");
-}
-
-namespace {
-// Struct_140b007a0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkbBehaviorGraphData, field names from there)
-struct Struct_140b007a0_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char variableInfos[0x30];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char wordMinVariableValues[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char wordMaxVariableValues[0x10];          // 60  src: SHAPE (embedded object: address only)
-    char* variableInitialValues;                        // 70
-    hkbBehaviorGraphStringData* stringData;         // 78
-};
-static_assert(sizeof(Struct_140b007a0_a1) == 0x80, "Struct_140b007a0_a1 layout");
 }
 
 namespace {
@@ -52,7 +40,7 @@ extern "C" unsigned int hkbVariableValueSet_addObject(char* self, long long obj)
 struct Opaque_140b007a0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b007a0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a0_a2* nameChars /* src: GUESS (low) */, void* name, Opaque_140b007a0_a4* object) {
+extern "C" unsigned int sub_140b007a0(hkbBehaviorGraphData* self, Opaque_140b007a0_a2* nameChars /* src: GUESS (low) */, void* name, Opaque_140b007a0_a4* object) {
     volatile unsigned short unk04;
     volatile unsigned int zero = 0;
     unsigned long long nameStr;
@@ -84,5 +72,5 @@ extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a
     if (D->count == (D->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, D, 4);
     ((int*)D->data)[D->count++] = 0;
-    return hkbVariableValueSet_addObject(self->variableInitialValues, (long long)name);
+    return hkbVariableValueSet_addObject((char *)self->variableInitialValues, (long long)name);
 }

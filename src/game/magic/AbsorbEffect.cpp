@@ -59,7 +59,6 @@ struct MemoryManager;
 extern "C" unsigned DAT_14369a278;
 
 // sub_1405b9d60  name: AbsorbEffect::AbsorbEffect  // src: FO4_PDB (AbsorbEffect::AbsorbEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// sub_1405b9d60: AbsorbEffect constructor -- base ctor call, set vftable, return this.
 AbsorbEffect* AbsorbEffect::Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405b9d60);
     this->ValueModifierEffect::Construct(apCaster, apSpell, (long long)apEffect);
@@ -115,7 +114,7 @@ void AbsorbEffect::ModifyOnFinish(Actor* caster /* src: GUESS (medium) */, Actor
 }
 
 // sub_1405ba020  name: AbsorbEffect::~AbsorbEffect  // src: COMMONLIB (vtable slot 0x13: ~AbsorbEffect() override)
-// Calls sub_1405bccd0(self); if (flags & 1) calls sub_1415a743c(self, 0x98) (sized delete); returns self.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AbsorbEffect* AbsorbEffect::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(1405ba020);
     this->Destruct_1405bccd0();

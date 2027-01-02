@@ -34,15 +34,6 @@ struct Opaque_140273420_arg;
 struct Opaque_140272510_p;
 
 namespace {
-// Struct_140272cb0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140272cb0_next {
-    unsigned char _pad_0[0x8];
-    long long next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140272cb0_next) == 0x10, "Struct_140272cb0_next layout");
-}
-
-namespace {
 // Struct_140272fa0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140272fa0_entry {
     void* form;  // 00  src: GUESS (medium)
@@ -145,7 +136,6 @@ TESLevSpell* TESLevSpell::Construct() {
 }
 
 // sub_1402724b0  name: TESLevSpell::~TESLevSpell  // src: LE_MAP (order: between 140272220 and 140272510, callees or strings agree)
-// sub_1402724b0: TESLevSpell-style dtor body: set vptrs, base/member teardown, tail-call sub_140276980.
 void TESLevSpell::Destruct() {
     SKD_FN(1402724b0);
     // vptr at 0x00 is TESLevSpell's, the one at 0x30 is the embedded TESLeveledList base's
@@ -311,14 +301,14 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
                         result->item = nodeKey;
                     }
                 }
-                node = (LevSpellEntryNode*)node->next;
+                node = node->next;
             } while (node);
-            Struct_140272cb0_next* next;  // src: GUESS (medium)
-            for (next = (Struct_140272cb0_next*)head->next; next; head->next = (long long)next) {
-                long long* nextSlot = &next->next;  // src: GUESS (medium)
-                next = (Struct_140272cb0_next*)next->next;
+            LevSpellEntryNode* next;  // src: GUESS (medium)
+            for (next = head->next; next; head->next = next) {
+                long long* nextSlot = (int64_t*)&next->next;  // src: GUESS (medium)
+                next = next->next;
                 *nextSlot = 0;
-                long long tempList = head->next;  // src: GUESS (medium)
+                long long tempList = (long long)head->next;  // src: GUESS (medium)
                 if (tempList) {
                     BSSimpleList_SpellItem_RemoveAll((L*)tempList, 0, 0);
                     operator_delete_sized((void*)tempList, 0x10);
@@ -327,13 +317,13 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
             head->item = 0;
             if (next) {
                 do {
-                    long long* nextSlot = &next->next;  // src: GUESS (medium)
-                    next = (Struct_140272cb0_next*)next->next;
+                    long long* nextSlot = (int64_t*)&next->next;  // src: GUESS (medium)
+                    next = next->next;
                     *nextSlot = 0;
-                    LevSpellEntryNode* tempList = (LevSpellEntryNode*)head->next;  // src: GUESS (medium)
+                    LevSpellEntryNode* tempList = head->next;  // src: GUESS (medium)
                     if (tempList)
                         BSSimpleList_SpellItem_dtor(tempList, 1);
-                    head->next = (long long)next;
+                    head->next = next;
                 } while (next);
             }
             head->item = 0;

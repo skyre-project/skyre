@@ -102,6 +102,8 @@ struct NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier {
 
     float frequency;                          // 50  // src: FNV_XBOX_PDB
     float frequencyUpdateTime;                // 54  // src: FNV_XBOX_PDB
+    float lastUpdateTime;                     // 58  src: FO4_PDB (confidence: medium) NiPSysTurbulenceFieldModifier::m_fLastUpdateTime
+    unsigned char _pad_5C[0x4];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPSysTurbulenceFieldModifier* CreateField(void* kCloning /* name src: FO4_PDB */); // sub_140fbaf90
@@ -116,7 +118,7 @@ struct NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier {
     static __declspec(noinline) NiPSysTurbulenceFieldModifier* Create(); // sub_140fbbdf0
 };
 
-static_assert(sizeof(NiPSysTurbulenceFieldModifier) == 0x58, "NiPSysTurbulenceFieldModifier layout");
+static_assert(sizeof(NiPSysTurbulenceFieldModifier) == 0x60, "NiPSysTurbulenceFieldModifier layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(NiPSysTurbulenceFieldModifier, _refCount) == 0x08, "NiPSysTurbulenceFieldModifier layout");
 static_assert(offsetof(NiPSysTurbulenceFieldModifier, unk0C) == 0x0C, "NiPSysTurbulenceFieldModifier layout");
 static_assert(offsetof(NiPSysTurbulenceFieldModifier, name) == 0x10, "NiPSysTurbulenceFieldModifier layout");

@@ -80,7 +80,7 @@ struct MagicTarget {
     SKD_METHOD bool CheckAddiction(char* spell /* src: GUESS (medium) */);         // sub_1405d2750
     SKD_METHOD unsigned int GetMagicTargetFormID();     // sub_1405d2e40
     SKD_METHOD void VisitEffects(SkyrimVM__EffectEventRelayFunctor* visitor); // sub_1405d2ed0
-    SKD_METHOD void RemoveActiveEffect(void** obj /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_1405d3980
+    __declspec(noinline) void RemoveActiveEffect(void** obj /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_1405d3980
     SKD_METHOD void DispelQueuedSpells();               // sub_1405d3ca0
     SKD_METHOD void QueueSpellDispel(void* apSpell /* name src: FO4_PDB */, unsigned* ahCaster /* name src: FO4_PDB */, void* arspEffect /* name src: FO4_PDB */); // sub_1405d3bb0
     SKD_METHOD void Dispel(int targetArchetype /* src: GUESS (medium) */);                   // sub_1405d10a0

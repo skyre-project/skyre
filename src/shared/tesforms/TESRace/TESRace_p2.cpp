@@ -70,18 +70,6 @@ static_assert(sizeof(Struct_1403e3da0_e_2) == 0x68, "Struct_1403e3da0_e_2 layout
 }
 
 namespace {
-// Struct_1403e3da0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e3da0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char fullName[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char description[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char spellList[0x48];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char attackDataForm[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e3da0_this) == 0x90, "Struct_1403e3da0_this layout");
-}
-
-namespace {
 // Struct_1403e3da0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e3da0_e {
     unsigned char _pad_0[0x2];
@@ -102,15 +90,6 @@ static_assert(sizeof(Struct_1403e3da0_hd) == 0x98, "Struct_1403e3da0_hd layout")
 }
 
 namespace {
-// Struct_1403e3da0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e3da0_arr {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e3da0_arr) == 0x14, "Struct_1403e3da0_arr layout");
-}
-
-namespace {
 // Struct_1403e3da0_tint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e3da0_tint {
     unsigned char _pad_0[0x2];
@@ -123,14 +102,6 @@ struct Struct_1403e3da0_tint {
     unsigned char presetIndices[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e3da0_tint) == 0x58, "Struct_1403e3da0_tint layout");
-}
-
-namespace {
-// Struct_1403e3da0_model: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e3da0_model {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1403e3da0_model) == 0x8, "Struct_1403e3da0_model layout");
 }
 
 extern "C" char DAT_1431e0400[];
@@ -320,7 +291,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 *(unsigned long long*)&this->morphRace = readU32((char*)apFile);
                 break;
             case 0x43534544:  // 'DESC'
-                ::TESDescription_LoadDescriptionData(this ? (char*)((Struct_1403e3da0_this*)this)->description : 0, apFile);
+                ::TESDescription_LoadDescriptionData(this ? (char*)&static_cast<TESDescription&>(*this) : 0, apFile);
                 break;
             case 0x44414D56:  // 'VMAD'
                 this->LoadVMData(apFile);
@@ -355,7 +326,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
             }
             case 0x444B5441:  // 'ATKD'
             case 0x524B5441:  // 'ATKR'
-                BGSAttackDataForm_Load((char*)((Struct_1403e3da0_this*)this)->attackDataForm, this, apFile);
+                BGSAttackDataForm_Load((char*)&static_cast<BGSAttackDataForm&>(*this), this, apFile);
                 break;
             case 0x444E424F:  // 'OBND'
                 this->LoadObjectBound(apFile);
@@ -446,13 +417,13 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 break;
             }
             case 0x4C4C5546:  // 'FULL'
-                TESFullName_LoadFullNameChunk(this ? (char*)((Struct_1403e3da0_this*)this)->fullName : 0, apFile);
+                TESFullName_LoadFullNameChunk(this ? (char*)&static_cast<TESFullName&>(*this) : 0, apFile);
                 break;
             case 0x4D414E41: {  // 'ANAM'
                 char* buf = (char*)_alloca(apFile->actualChunkSize);  // src: GUESS (medium)
                 TESFile_GetChunkData((char*)apFile, buf);
-                Struct_1403e3da0_model* model = (Struct_1403e3da0_model*)&((Struct_TESRace_skeletonModels_el*)this->skeletonModels)[(long long)sex];  // src: GUESS (medium)
-                ((TESModel*)model)->SetModel(buf);  // class: GUESS (confidence: medium) (read, not recorded)
+                TESModel* model = (TESModel*)&((Struct_TESRace_skeletonModels_el*)this->skeletonModels)[(long long)sex];  // src: GUESS (medium)
+                model->SetModel(buf);  // class: GUESS (confidence: medium) (read, not recorded)
                 break;
             }
             case 0x4D414E44:  // 'DNAM'
@@ -499,9 +470,9 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 break;
             case 0x4D414E51: {  // 'QNAM'
                 unsigned long long v = readU32((char*)apFile);  // src: GUESS (medium)
-                Struct_1403e3da0_arr* arr = (Struct_1403e3da0_arr*)&this->equipSlots;  // src: GUESS (medium)
+                clib::BSTArray<BGSEquipSlot *>* arr = &this->equipSlots;  // src: GUESS (medium)
                 unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
-                unsigned n = arr->count;  // src: GUESS (medium)
+                unsigned n = arr->size;  // src: GUESS (medium)
                 for (unsigned i = 0; i < n && found == 0xFFFFFFFFu; ++i)
                     found = ((*(unsigned long long**)arr)[i] == v) ? i : 0xFFFFFFFFu;
                 if (found == 0xFFFFFFFFu) {
@@ -565,7 +536,7 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 break;
             }
             case 0x4F4C5053:  // 'SPLO'
-                TESSpellList_AddSpell_f1ab0((char*)((Struct_1403e3da0_this*)this)->spellList, readU32((char*)apFile));
+                TESSpellList_AddSpell_f1ab0((char*)&static_cast<TESSpellList&>(*this), readU32((char*)apFile));
                 break;
             case 0x504E4954: {  // 'TINP'
                 if (!tint) goto nullTint;

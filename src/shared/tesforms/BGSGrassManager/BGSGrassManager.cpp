@@ -2,6 +2,7 @@
 // Layout: types/BGSGrassManager.h
 #include "mem_context.h"
 #include "types/BGSGrassManager.h"
+#include "engine_views.h"
 #include "types/BSRandom.h"
 #include "types/NiNode.h"
 #include "types/BSInstanceTriShape.h"
@@ -214,39 +215,12 @@ struct GrassNode {
 
 }
 namespace {
-// Struct_1402085e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402085e0_p {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402085e0_p) == 0xC, "Struct_1402085e0_p layout");
-}
-namespace {
 // Struct_1402085e0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402085e0_val {
     unsigned char _pad_0[0x8];
     void* modelEntry;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402085e0_val) == 0x10, "Struct_1402085e0_val layout");
-}
-namespace {
-// Struct_1402085e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402085e0_self {
-    unsigned char _pad_0[0x18];
-    unsigned int freeCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    void* sentinel;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x10];
-    unsigned char cellLock[0x8];           // 38  src: GUESS (low)
-    long shapeLock;                         // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-    void* shapes;  // 48  src: GUESS (medium)
-    unsigned char _pad_50[0x8];
-    unsigned int shapeCount;  // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0xC];
-    void* grassNode;  // 68  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402085e0_self) == 0x70, "Struct_1402085e0_self layout");
 }
 extern "C" void ExtraDataList_ClearGrassHandleArray(BaseExtraList*);  // 140173630
 extern "C" void BSAutoLock_ctor(void*, void*);  // 140ce3560
@@ -439,7 +413,7 @@ extern "C" float DAT_1417ff7e0;
 extern "C" char DAT_1417eab80[];
 // {0,0,0,1}
 namespace {
-__forceinline float fsqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float fsqrt(float x) { return sqrtf(x); }
 __forceinline void put(char* a1, unsigned& idx, float v) {
     unsigned short s = ConvertFloatToHalfFloat(v);
     (*(unsigned short**)&((BGSGrassManager*)a1)->instanceBuffer)[idx] = s;
@@ -471,7 +445,7 @@ static_assert(sizeof(Struct_140208f60_cur) == 0x188, "Struct_140208f60_cur layou
 // sub_140207980: deserialises navmesh / pathing data records and populates array entries
 bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL* cellData /* src: GUESS (low) */) {
     SKD_FN(140207980);
-    BGSGrassManager* grassMgr /* src: GUESS (medium) */ = (BGSGrassManager*)this;
+    BGSGrassManager* grassMgr /* src: GUESS (medium) */ = this;
     unsigned long long srcAddr = 0;
     unsigned int srcSize = 0;
 
@@ -665,7 +639,7 @@ bool BGSGrassManager::AddCellGrassFromBuffer(TESObjectCELL* cellData /* src: GUE
 // sub_1402081a0: loads Grass\%sx%04dy%04d.gid stream and populates grass instance data for a cell
 unsigned char BGSGrassManager::AddCellGrassFromFile(TESObjectCELL* targetCell /* src: GUESS (high) */) {
     SKD_FN(1402081a0);
-    BGSGrassManager* manager = (BGSGrassManager*)this;
+    BGSGrassManager* manager = this;
     TESObjectCELL* cell = targetCell;
     unsigned int idx = 0;
     int x = 0;
@@ -807,29 +781,29 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
     Struct_1402085e0_val* val;  // src: GUESS (medium) mapped value kept for the final free
     for (u32 i = 0; i < (u32)list->capacity; ++i) {  // src: GUESS (high) loop index over records
         GrassCellEntry* rec = (GrassCellEntry*)(((char**)list->data)[i]);  // src: GUESS (medium) current 0x48-byte record
-        Guard g(&((Struct_1402085e0_self*)this)->cellLock);  // src: GUESS (medium) guard over registry lock
+        Guard g((unsigned char(*)[8])&this->shapeTableLock);  // src: GUESS (medium) guard over registry lock
         if (Entry* e = Bucket((char*)this, rec->vtable)) {  // src: GUESS (medium) hash bucket hit
             while (e->key != (u64)rec->vtable) {
                 e = e->next;
-                if (e == ((Struct_1402085e0_self*)this)->sentinel) goto done;
+                if (e == this->shapeTable.sentinel) goto done;
             }
             BSMultiStreamInstanceTriShape* obj = (BSMultiStreamInstanceTriShape*)*(char**)e->value;  // src: GUESS (medium) live object from map value
             if (!obj) goto done;
             for (u32 j = 0; j < (u32)rec->count; ++j) ((void (*)(char*, unsigned int))(*(const BSInstanceTriShape_vtbl**)((char*)obj))->RemoveGroup)((char*)obj, ((u32*)rec->owner)[j]);  // src: GUESS (medium) replay ids
             if (obj->activeGroupCount != 0) goto done;  // src: GUESS (medium) still referenced
             {
-                SimpleLock sl(&((Struct_1402085e0_self*)this)->shapeLock);  // src: GUESS (medium) registry spin lock
-                char* mgr = (char*)((Struct_1402085e0_self*)this)->grassNode;  // src: GUESS (medium) manager detached from
+                SimpleLock sl((long*)&this->attachQueueLock);  // src: GUESS (medium) registry spin lock
+                char* mgr = (char*)this->grassNode;  // src: GUESS (medium) manager detached from
                 ((void (*)(char*, char*))(*(const NiNode_vtbl**)mgr)->DetachChild2)(mgr, (char*)obj);
-                for (u32 k = 0; k < (u32)((Struct_1402085e0_self*)this)->shapeCount; ++k) {  // src: GUESS (high) scan of NiPointer array
-                    Struct_1402085e0_p* p = (Struct_1402085e0_p*)((char**)((Struct_1402085e0_self*)this)->shapes)[k];  // src: GUESS (medium) current NiPointer slot
+                for (u32 k = 0; k < (u32)this->attachQueueCount; ++k) {  // src: GUESS (high) scan of NiPointer array
+                    CountedObject* p = (CountedObject*)((char**)this->attachQueue)[k];  // src: GUESS (medium) current NiPointer slot
                     if ((char*)p == (char*)obj) {
-                        u32 rest = (u32)((Struct_1402085e0_self*)this)->shapeCount - k - 1;  // src: GUESS (low) elements after k
+                        u32 rest = (u32)this->attachQueueCount - k - 1;  // src: GUESS (low) elements after k
                         u32 cnt = 1;  // src: GUESS (low) elements to move
                         if (rest < cnt) cnt = rest;
                         if (p && _InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1) ((void (*)(char*))(*(const NiRefObject_vtbl**)p)->DeleteThis)((char*)p);  // class: GUESS (confidence: high) (read, not recorded)
-                        BSTArrayBase_MoveItems(&((Struct_1402085e0_self*)this)->shapeCount, ((Struct_1402085e0_self*)this)->shapes, k, (u32)((Struct_1402085e0_self*)this)->shapeCount - cnt, cnt, 8);
-                        --((Struct_1402085e0_self*)this)->shapeCount;
+                        BSTArrayBase_MoveItems(&this->attachQueueCount, this->attachQueue, k, (u32)this->attachQueueCount - cnt, cnt, 8);
+                        --this->attachQueueCount;
                         --k;
                     }
                 }
@@ -843,10 +817,10 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                     if (b->key == key) {
                         val = (Struct_1402085e0_val*)b->value;
                         Entry* nx = b->next;  // src: GUESS (low) successor entry
-                        if (nx == ((Struct_1402085e0_self*)this)->sentinel) {
+                        if (nx == this->shapeTable.sentinel) {
                             if (prev) prev->next = nx;
                             b->next = 0;
-                            ++((Struct_1402085e0_self*)this)->freeCount;
+                            ++this->shapeTable.free;
                         } else {
                             b->next = 0;
                             if (nx) {
@@ -859,13 +833,13 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                                 _invalid_parameter_noinfo();
                             }
                             nx->next = 0;
-                            ++((Struct_1402085e0_self*)this)->freeCount;
+                            ++this->shapeTable.free;
                         }
                         break;
                     }
                     prev = b;
                     b = b->next;
-                } while (b != ((Struct_1402085e0_self*)this)->sentinel);
+                } while (b != this->shapeTable.sentinel);
             }
             if (val) {
                 BSModelDB_ReleaseEntry(val->modelEntry);
@@ -884,7 +858,7 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
 // sub_140208c20: this->+0x88 = flag && DAT_1420793a0 && DAT_1420793e8 >= DAT_1420793b8 + 0.5
 void BGSGrassManager::SetEnabled(char flag /* src: GUESS (medium) */) {
     SKD_FN(140208c20);
-    BGSGrassManager* self = (BGSGrassManager*)this;
+    BGSGrassManager* self = this;
     unsigned char result = 0;  // src: GUESS (medium)
     if (flag && bDrawShaderGrass_Grass) {
         // threshold is the base float plus a global offset (0.5 per the summary above)
@@ -899,7 +873,7 @@ void BGSGrassManager::SetEnabled(char flag /* src: GUESS (medium) */) {
 #pragma float_control(precise, on, push)  // /fp:fast swaps the minimum, the original does not
 void BGSGrassManager::UpdateGrassRadius() {
     SKD_FN(140208c60);
-    BGSGrassManager* self /* src: GUESS (medium) */ = (BGSGrassManager*)this;
+    BGSGrassManager* self /* src: GUESS (medium) */ = this;
     float sum = fGrassFadeRange_Grass + fGrassStartFadeDistance_Grass;  // src: GUESS (medium)
     self->renderDistance = sum;
     float clamped = (float)(uint32_t)(uGridsToLoad_General << 12);  // src: GUESS (medium)
@@ -1034,7 +1008,7 @@ L26:
 // Returns (record ushorts written) / dword_142079394. Runs under alloc tag 0x22.
 unsigned BGSGrassManager::CreateGrass(void* a2__p) {
     SKD_FN(140209020);
-    BGSGrassManager* manager = (BGSGrassManager*)this;
+    BGSGrassManager* manager = this;
     Struct_140209020_a2* settings = (Struct_140209020_a2*)a2__p;
     AutoMemContext tag(MC_RENDER_GRASS);
     Struct_140209020_X* X = (Struct_140209020_X*)settings->grassForm;
@@ -1306,7 +1280,7 @@ bool BGSGrassManager::CheckCreateFromDensity(float scale /* src: GUESS (medium) 
 // sub_140208f60  name: BGSGrassManager::UpdateGrassScale  // src: GUESS (confidence: low) (reads a scale from self+0x60, clamps it, then pushes the scaled value into child entries of type 0xA)
 long long BGSGrassManager::UpdateGrassScale(void* ctx__p, void* extra__p) {
     SKD_FN(140208f60);
-    BGSGrassManager* self /* src: GUESS (high) */ = (BGSGrassManager*)this;
+    BGSGrassManager* self /* src: GUESS (high) */ = this;
     Opaque_140208f60_ctx* ctx /* src: GUESS (low) */ = (Opaque_140208f60_ctx*)ctx__p;
     Opaque_140208f60_extra* extra /* src: GUESS (low) */ = (Opaque_140208f60_extra*)extra__p;
     float scale = self->renderDistance;  // src: GUESS (low)

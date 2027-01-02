@@ -2,20 +2,13 @@
 // sub_140b5e070: updates broadphase bounds for an entity or queues command 3 if locked
 // Allocator DAT_1420bce08 called through ONE dereference (vtable = qword at the symbol), as retail.
 #include "types/hkpBroadPhase.h"
+#include "types/hkpCollisionFilter.h"
+#include "types/hkpCollidableCollidableFilter.h"
 #include "types/hkpWorld.h"
 #include "types/hkpRigidBody.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b5e070_d0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b5e070_d0 {
-    unsigned char _pad_0[0x10];
-    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5e070_d0) == 0x18, "Struct_140b5e070_d0 layout");
-}
 
 namespace {
 // Struct_140b5e070_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -233,8 +226,8 @@ extern "C" void sub_140b5e070(hkpWorld* world /* src: GUESS (high) */, hkpRigidB
         if (added.size + removed.size > 0) {
             hkpTypedBroadPhaseDispatcher_removeDuplicates((PairArr*)&added, (PairArr*)&removed);
             hkpTypedBroadPhaseDispatcher_removePairs((char*)world->broadPhaseDispatcher, removed.data, removed.size);
-            Struct_140b5e070_d0* d0 = (Struct_140b5e070_d0*)world->collisionFilter;
-            char** cmp = d0 ? (char**)&d0->collidableFilter : nullptr;
+            hkpCollisionFilter* d0 = world->collisionFilter;
+            char** cmp = d0 ? (char**)&static_cast<hkpCollidableCollidableFilter&>(*d0) : nullptr;
             hkpTypedBroadPhaseDispatcher_addPairs((char*)world->broadPhaseDispatcher, added.data, added.size, cmp);
         }
     }

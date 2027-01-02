@@ -68,22 +68,6 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-namespace {
-// Struct_141088f50_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141088f50_refBase {
-    unsigned char _pad_0[0x40];
-    unsigned char vertexB[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141088f50_refBase) == 0x48, "Struct_141088f50_refBase layout");
-}
-namespace {
-// Struct_141088f50_refBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141088f50_refBytes {
-    unsigned char _pad_0[0x30];
-    float vertexA;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141088f50_refBytes) == 0x34, "Struct_141088f50_refBytes layout");
-}
 extern "C" char DAT_1419ba670[];
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, void* out);  // 141083d00
 
@@ -268,7 +252,7 @@ struct DtorBody141089140 : DtorBase141089140 {
 }
 
 // sub_141089140  name: bhkCapsuleShape::~bhkCapsuleShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCapsuleShape, by order between named slots)
-// bhkCapsuleShape scalar deleting destructor: vptr set, base dtor chain, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkCapsuleShape_1089140.cpp)
 bhkCapsuleShape* bhkCapsuleShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(141089140);
@@ -284,14 +268,14 @@ void* bhkCapsuleShape::GetCapsuleData(float* outF /* src: GUESS (medium) */) {
     SKD_FN(141088f50);
     bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;  // src: GUESS (confidence: low) (read off the code: out -> float*)
     bhkConvexShape_GetCinfo(self, outF);
-    Struct_141088f50_refBytes* refBytes = (Struct_141088f50_refBytes*)self->referencedObject;  // src: GUESS (medium)
-    float* srcA = refBytes ? (float*)&refBytes->vertexA : (float*)kVec4_Zero_copy2;  // src: GUESS (medium)
+    hkpCapsuleShape* refBytes = (hkpCapsuleShape*)self->referencedObject;  // src: GUESS (medium)
+    float* srcA = refBytes ? (float*)&refBytes->vertexA.x : (float*)kVec4_Zero_copy2;  // src: GUESS (medium)
     _mm_store_ss(outF + 4, _mm_load_ss(srcA + 0));
     _mm_store_ss(outF + 5, _mm_load_ss(srcA + 1));
     _mm_store_ss(outF + 6, _mm_load_ss(srcA + 2));
     _mm_store_ss(outF + 7, _mm_load_ss(srcA + 3));
     char* result = kVec4_Zero_copy2;
-    Struct_141088f50_refBase* refBase = (Struct_141088f50_refBase*)self->referencedObject;  // src: GUESS (medium)
+    hkpCapsuleShape* refBase = (hkpCapsuleShape*)self->referencedObject;  // src: GUESS (medium)
     if (refBase)
         result = (char*)&refBase->vertexB;
     float* srcB = (float*)result;  // src: GUESS (medium)

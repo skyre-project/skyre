@@ -14,14 +14,6 @@ extern "C" NiObject* NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_14181e710[];
 extern "C" char vtbl_14181e860[];
 extern "C" float DAT_1431a5810;
-namespace {
-// Struct_1402a4400_DAT_1431a57d0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a4400_DAT_1431a57d0 {
-    unsigned char _pad_0[0x24];
-    unsigned int flags;  // 24  src: GUESS (low) (field of ImageSpaceModifierInstanceForm)
-};
-static_assert(sizeof(Struct_1402a4400_DAT_1431a57d0) == 0x28, "Struct_1402a4400_DAT_1431a57d0 layout");
-}
 struct RC {
     void** vt;
     volatile long rc;
@@ -49,7 +41,6 @@ extern "C" char* DAT_1432303b8;
 extern "C" char* DAT_1431a57c8;
 
 // sub_1402a35b0  name: ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm  // src: FO4_PDB (ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm, vtref sim 0.80)
-// sub_1402a35b0 -- ImageSpaceModifierInstanceForm ctor
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Construct_1402a35b0(TESImageSpaceModifier* imod /* src: GUESS (high) */, float age /* src: GUESS (high) */, float strength /* src: GUESS (high) */, NiAVObject* target /* src: GUESS (high) */) {
     SKD_FN(1402a35b0);
     NiObject_ctor(this);  // base class ctor runs first
@@ -164,7 +155,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::StopCrossFade(fl
     if (nextObj) {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = (RC*)nextObj;
         nextObj->flags &= ~2u;
-        ((Struct_1402a4400_DAT_1431a57d0*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->flags |= 4u;
+        ((ImageSpaceModifierInstanceForm*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->flags |= 4u;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = 0;
     }

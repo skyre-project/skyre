@@ -1,6 +1,7 @@
 // CombatPathManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathManager.h
 #include "types/CombatPathManager.h"
+#include "engine_views.h"
 struct BSPathingRequest;
 #include "polymorphic_object.h"
 #include "types/CombatPathT.h"
@@ -13,16 +14,9 @@ struct BSPathingRequest;
 #include "types/Struct_1408dd390.h"
 #include <windows.h>
 #include "skd_ints.h"
+#include "static_path_manager.h"
 #include "global_names.h"  // global names
 // sub_1408dc950: stores singleton, calls sub_140ce3230(this+4), initializes fields at +0x1c/+0x24/+0x28/+0x38, returns this.
-namespace {
-// Struct_1408dc950_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408dc950_self_2 {
-    unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408dc950_self_2) == 0x20, "Struct_1408dc950_self_2 layout");
-}
 extern "C" void* DAT_143254a80;
 extern "C" char DAT_1420b9fb8[];
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
@@ -40,38 +34,14 @@ struct Struct_1408dc9d0_node {
 };
 static_assert(sizeof(Struct_1408dc9d0_node) == 0x30, "Struct_1408dc9d0_node layout");
 }
-namespace {
-// Struct_1408dc9d0_key: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408dc9d0_key {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408dc9d0_key) == 0x10, "Struct_1408dc9d0_key layout");
-}
-namespace {
-// Struct_1408dc9d0_keyObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dc9d0_keyObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408dc9d0_keyObj) == 0xC, "Struct_1408dc9d0_keyObj layout");
-}
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" char* sub_1411f2d90(void* tbl);
 extern "C" bool BSPathManager_BuildPath(void* tbl, void* key, void* out, bool flag);  // 1411f30e0
 extern "C" void BSTScatterTable_Insert_dd390(void* self, void* a, void* b, void* c);  // 1408dd390
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* p);  // 1411d7300
 extern "C" void ReleaseRefCountedArrayElements(void* p);  // 14071c030
-extern "C" void dtor_14178dcb0(void);
-extern "C" volatile int DAT_1431ecca8;
-extern "C" char DAT_1431ecc98[];
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct Req {
     long long a2;
@@ -196,15 +166,6 @@ struct PairGuard {
     }
 };
 }
-namespace {
-// Struct_1408dcc50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dcc50_self {
-    unsigned char _pad_0[0x4];
-    unsigned char lock[0x14];          // 04  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPathManager)
-    unsigned char pathMap[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408dcc50_self) == 0x20, "Struct_1408dcc50_self layout");
-}
 // Opaque_1408dcc50_second: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408dcc50_second;
 // 1415a743c
@@ -263,7 +224,7 @@ char* CombatPathManager::Construct_1408dc950() {
     CombatPathManager* self /* src: GUESS (medium) */ = this;
     CombatPathManager_pInstance = self;
     BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
-    *(long long*)((Struct_1408dc950_self_2*)self)->unk1C = 0;
+    *(long long*)&self->pathMap.capacity = 0;
     self->pathMap.good = 0;
     self->pathMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_15;
     self->pathMap.entries = 0;
@@ -301,15 +262,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
     volatile int* nodeRef = (volatile int*)node;  // src: GUESS (medium) (holds the node's ref for this call)
     if (node)
         _InterlockedIncrement((volatile long*)node);
-    if (CombatPathManager_QueueRequest_guard > _Init_thread_epoch) {
-        crt_Init_thread_header((void*)&CombatPathManager_QueueRequest_guard);
-        if (CombatPathManager_QueueRequest_guard == -1) {
-            sub_1411f2d90(CombatPathManager_QueueRequest_static_data);
-            crt_atexit(dtor_14178dcb0);
-            crt_Init_thread_footer((void*)&CombatPathManager_QueueRequest_guard);
-        }
-    }
-    if (BSPathManager_BuildPath(CombatPathManager_QueueRequest_static_data, keyPtr, &nodeRef, true)) {
+    if (BSPathManager_BuildPath(GetPathManager(), keyPtr, &nodeRef, true)) {
         Held h;  // src: GUESS (medium) (temporary refs to release at the end)
         h.node = 0;
         h.key = 0;
@@ -319,7 +272,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
             _InterlockedIncrement((volatile long*)heldNode);
             h.node = heldNode;
         }
-        Struct_1408dc9d0_keyObj* keyObj = (Struct_1408dc9d0_keyObj*)*keyPtr;  // src: GUESS (medium) (object the key points to)
+        CountedObject* keyObj = (CountedObject*)*keyPtr;  // src: GUESS (medium) (object the key points to)
         if (keyObj) {
             _InterlockedIncrement((volatile long*)&keyObj->refCount);
             h.key = (long long*)keyObj;
@@ -337,7 +290,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
             BSPathingSolution_dtor((MovementControllerAI*)h.extra);
             operator_delete_sized((void*)h.extra, 0xb0);
         }
-        if (h.key && _InterlockedExchangeAdd((volatile long*)((Struct_1408dc9d0_key*)h.key)->refCount, -1) == 1)
+        if (h.key && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)h.key)->refCount, -1) == 1)
             ((PolymorphicObject*)h.key)->DeletingDtor(1);
         if (h.node && _InterlockedExchangeAdd((volatile long*)h.node, -1) == 1) {
             volatile int* nodeToFree = h.node;  // src: GUESS (low) (last ref dropped, free it)
@@ -497,11 +450,10 @@ unsigned char CombatPathManager::GetPathData(s64 inValue /* src: GUESS (low) */,
 // sub_1408dcc50: inserts a refcounted 3-pointer tuple into a locked hash table
 char CombatPathManager::SetPath(u64 hashKey /* src: GUESS (medium) */, char** first /* src: GUESS (low) */, void* second__p) {
     SKD_FN(1408dcc50);
-    Struct_1408dcc50_self* self /* src: GUESS (medium) */ = (Struct_1408dcc50_self*)this;
     Opaque_1408dcc50_second* second /* src: GUESS (low) */ = (Opaque_1408dcc50_second*)second__p;
     EntryTuple entry(first, (char**)second);
     u64 key = hashKey;
-    SpinLockGuard lockGuard((char*)&self->lock);
-    ((char (*)(void* table /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */))BSTScatterTable_Insert_dd390)(&self->pathMap, &key, &entry);
+    SpinLockGuard lockGuard((char*)&this->lock);
+    ((char (*)(void* table /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */))BSTScatterTable_Insert_dd390)(&this->pathMap.pad08, &key, &entry);
     return 1;
 }

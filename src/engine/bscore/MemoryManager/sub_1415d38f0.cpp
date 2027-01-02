@@ -2,6 +2,7 @@
 // Copies a 16-byte value into a stack struct, then calls vtable+0x130 on the global object with a refcounted pointer ref'd around the call.
 #include "polymorphic_object.h"
 #include "types/UIImageTextureSlot.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -14,15 +15,6 @@ struct Struct_1415d38f0_stackBuf {
     unsigned int color;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d38f0_stackBuf) == 0x24, "Struct_1415d38f0_stackBuf layout");
-}
-
-namespace {
-// Struct_1415d38f0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415d38f0_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415d38f0_ref) == 0x10, "Struct_1415d38f0_ref layout");
 }
 
 // Opaque_1415d38f0_ref: an object the code only passes on; src: SHAPE (class not known)
@@ -62,7 +54,7 @@ extern "C" void sub_1415d38f0(Opaque_1415d38f0_src* src /* src: GUESS (medium) *
         Opaque_1415d38f0_ref* ref = (Opaque_1415d38f0_ref*)refOut->texture;  // src: GUESS (medium)
         // take a reference on the object so it stays alive across the dispatch call
         if (ref)
-            _InterlockedExchangeAdd((volatile long*)((Struct_1415d38f0_ref*)ref)->refCount, 1);
+            _InterlockedExchangeAdd((volatile long*)&((CountedObject*)ref)->refCount, 1);
         ref = (Opaque_1415d38f0_ref*)refOut->texture;
         RefGuard g;
         g.p = ref;

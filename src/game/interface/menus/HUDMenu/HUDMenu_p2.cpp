@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/CompassMarkers.h"
+#include "types/_nested.h"
+#include "types/BSUIMessageData.h"
 #include "types/NiRefObject.h"
 #include "types/HUDObject.h"
 #include "types/GFxMovieView.h"
@@ -54,15 +56,6 @@ struct Struct_140933180_x_2 {
     unsigned char _pad_41[0x3];
     unsigned int unk44;  // 44
 };
-}
-
-namespace {
-// Struct_140933180_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140933180_d {
-    unsigned char _pad_0[0x18];
-    char* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140933180_d) == 0x20, "Struct_140933180_d layout");
 }
 
 namespace {
@@ -133,15 +126,6 @@ struct Struct_140933180_raw {
 static_assert(sizeof(Struct_140933180_raw) == 0xE8, "Struct_140933180_raw layout");
 }
 struct UIMessageQueue;
-
-namespace {
-// Struct_140933180_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140933180_guard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140933180_guard) == 0x8, "Struct_140933180_guard layout");
-}
 
 extern "C" {
 bool UI_GetMenuOpen_69530(char* self, char* name);
@@ -231,7 +215,7 @@ struct GFxValue {  // 0x18
 inline bool isDO(unsigned type) { return (unsigned char)(type & 0x8f) == 8; }
 
 inline void invoke(char* m, const char* name, void* args, unsigned long long n) {
-    GFxValue_ObjectInterface_Invoke(((HUDMenu*)m)->root.objectInterface, (void*)((HUDMenu*)m)->root.value, 0, name, args, n, isDO((unsigned)((HUDMenu*)m)->root.type));
+    GFxValue_ObjectInterface_Invoke(((HUDMenu*)m)->root.objectInterface, (void*)((HUDMenu*)m)->root.value, 0, name, args, n, isDO(((HUDMenu*)m)->root.type));
 }
 
 inline void gfxRelease(GFxValue* v) {
@@ -326,15 +310,15 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
         this->wasSwimming = swim;
         g_pPlayer->RefreshQuestTargets();
         char* pl = (char*)g_pPlayer;
-        Struct_140933180_guard* guard;  // rbp+0x48
+        clib::BSSpinLock* guard;  // rbp+0x48
         BSAutoLock_BSSpinLock_ctor((void**)&guard, (char*)&((PlayerCharacter*)pl)->questTargetsLock);
         HUDMenu_UpdateQuestTargetMarkers((char*)&((PlayerCharacter*)pl)->questTargets.pad08, g_FloatingQuestMarker_Update_pGFxValue);
-        Struct_140933180_guard* lk = guard;
+        clib::BSSpinLock* lk = guard;
         if (lk) {
             _mm_lfence();
-            if (lk->ownerThread == GetCurrentThreadId()) {
+            if (lk->owningThread == GetCurrentThreadId()) {
                 if (lk->lockCount == 1) {
-                    lk->ownerThread = 0;
+                    lk->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&lk->lockCount, 0, 1);
                 } else {
@@ -389,7 +373,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
 
     {
         char* d = *(char**)&msg->data;
-        if (*(char**)&((Struct_140933180_d*)d)->userEvent == ((Struct_140933180_DAT_1432048d0*)(*(char**)g_pUserEvents))->favorCancelEvent) {
+        if (*(char**)&((BSUIMessageData*)d)->fixedStr.data == ((Struct_140933180_DAT_1432048d0*)(*(char**)g_pUserEvents))->favorCancelEvent) {
             char* r = PlayerCharacter_GetActorDoingPlayerCommand((char*)g_pPlayer);
             if (r)
                 Actor_SetCommandState(r, 0);
@@ -681,7 +665,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
                 }
             }
         }
-        if (!(ControlMap_pInstance->enabledControls & 1))
+        if (!((*(int8_t*)&ControlMap_pInstance->enabledControls) & 1))
             HUDData_GenerateHUDMessage("MovementDisabled", 1);
         // meter pointers are the HUDMenu health/stamina/magicka/shout members
         HUDMeter_SetPercent(this->health, 1);

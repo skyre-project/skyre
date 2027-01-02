@@ -3,6 +3,7 @@
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
+#include "types/hkpWorldObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/hkpConvexShape.h"
 #include "types/hkMemoryAllocator.h"
@@ -134,14 +135,6 @@ struct Struct_1402edbb0_bmem {
 static_assert(sizeof(Struct_1402edbb0_bmem) == 0xC, "Struct_1402edbb0_bmem layout");
 }
 namespace {
-// Struct_1402edbb0_shapeHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402edbb0_shapeHolder {
-    unsigned char _pad_0[0x20];
-    unsigned char shape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402edbb0_shapeHolder) == 0x28, "Struct_1402edbb0_shapeHolder layout");
-}
-namespace {
 // Struct_1402edbb0_planes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402edbb0_planes {
     unsigned char _pad_0[0x10];
@@ -168,16 +161,6 @@ static_assert(sizeof(Struct_1402edbb0_item) == 0x1C, "Struct_1402edbb0_item layo
 // Opaque_1402edbb0_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402edbb0_first;
 namespace {
-// Struct_1402edbb0_cellPh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402edbb0_cellPh {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402edbb0_cellPh) == 0x18, "Struct_1402edbb0_cellPh layout");
-}
-namespace {
 // Struct_1402edbb0_hmem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_hmem {
     unsigned char _pad_0[0x8];
@@ -187,14 +170,6 @@ struct Struct_1402edbb0_hmem {
 static_assert(sizeof(Struct_1402edbb0_hmem) == 0x10, "Struct_1402edbb0_hmem layout");
 }
 namespace {
-// Struct_1402edbb0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402edbb0_ref {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402edbb0_ref) == 0xF8, "Struct_1402edbb0_ref layout");
-}
-namespace {
 // Struct_1402edbb0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402edbb0_shape {
     unsigned char _pad_0[0x18];
@@ -202,17 +177,6 @@ struct Struct_1402edbb0_shape {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402edbb0_shape) == 0x20, "Struct_1402edbb0_shape layout");
-}
-namespace {
-// Struct_1402edbb0_grp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402edbb0_grp {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1402edbb0_grp) == 0x128, "Struct_1402edbb0_grp layout");
 }
 namespace {
 // Struct_1402edbb0_phantom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -283,7 +247,7 @@ template <int off, class R, class... A>
 __forceinline R VC(void* o, A... a) {
     return ((R(*)(void*, A...))(*(void***)o)[off / 8])(o, a...);
 }
-// Havok-side allocation through the per-thread memory router (TlsGetValue(DAT_14325a844)->+0x58, vslot 1)
+// Allocates from the Havok memory router of this thread.
 __forceinline char* HkAlloc(unsigned n) {
     char* router = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
     return CallSlot<char*>(&hkMemoryAllocator_vtbl::blockAlloc, router, n);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -336,8 +300,8 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     const float margin = g_bhkConvexVerticesShape_Create_af070_float;
                     alignas(16) float box[8];
                     bhkRigidBody_GetAabbLocal(src, box);
-                    Struct_1402edbb0_shapeHolder* shapeHolder = (Struct_1402edbb0_shapeHolder*)*(char**)&src->referencedObject;
-                    char* shapePtr = shapeHolder ? (char*)&shapeHolder->shape : 0;
+                    hkpWorldObject* shapeHolder = (hkpWorldObject*)*(char**)&src->referencedObject;
+                    char* shapePtr = shapeHolder ? (char*)&shapeHolder->collidable : 0;
                     Struct_1402edbb0_shape* shape = (Struct_1402edbb0_shape*)(shapePtr ? *(char**)shapePtr : 0);
 
                     alignas(16) __m128 halfExt = _mm_mul_ps(_mm_sub_ps(_mm_load_ps(box + 4), _mm_load_ps(box)),
@@ -359,13 +323,13 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     phantom->collisionManager = BGSWaterCollisionManager_bhkWaterfall_vftable_BGSWaterCollisionManager_BGSWaterUpdateI;
                     ExtraDataList_SetWaterData(&this->extraList, phantom);
 
-                    Struct_1402edbb0_cellPh* cellPh = (Struct_1402edbb0_cellPh*)&this->parentCell->waterfallObjects;
+                    clib::BSTArray<void *>* cellPh = &this->parentCell->waterfallObjects;
                     unsigned long long fn[2];
                     fn[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     fn[1] = (unsigned long long)cellPh;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&cellPh->count, fn, cellPh->capacity, 8);
+                    unsigned idx = BSTArrayBase_AddUninitialized(&cellPh->size, fn, cellPh->capacity, 8);
                     if (idx != 0xFFFFFFFFu)
-                        ((char**)cellPh->entries)[idx] = (char*)phantom;
+                        ((char**)cellPh->data)[idx] = (char*)phantom;
 
                     NiObjectNET* node = (NiObjectNET*)(CallSlot<char*>(&NiObjectNET_vtbl::AsNode, obj3));  // class: GUESS (confidence: medium) (read, not recorded)
                     alignas(16) float q[4];
@@ -480,12 +444,12 @@ void TESObjectREFR::InitHavokForWaterfall() {
                             ExtraDataList_ClearWaterCurrentActionArray(&this->extraList);
                         blk = (BSCurrent__ActionArray*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 1, 4 * count);
                         for (unsigned i = 0; i < count; ++i) {
-                            Struct_1402edbb0_ref* ref = (Struct_1402edbb0_ref*)(*(char***)planes)[i];
+                            NiAVObject* ref = (NiAVObject*)(*(char***)planes)[i];
                             ref->flags |= 1;
                             float* p = CallSlot<float*>(&NiAVObject_vtbl::AsTriShape, ref);  // class: GUESS (confidence: medium) (read, not recorded)
                             if (!p) {
-                                Struct_1402edbb0_grp* grp = (Struct_1402edbb0_grp*)CallSlot<char*>(&NiAVObject_vtbl::AsNode, ref);  // class: GUESS (confidence: medium) (read, not recorded)
-                                Opaque_1402edbb0_first* first = (Opaque_1402edbb0_first*)((grp && grp->childCount) ? *(char**)grp->children : 0);
+                                NiNode* grp = (NiNode*)CallSlot<char*>(&NiAVObject_vtbl::AsNode, ref);  // class: GUESS (confidence: medium) (read, not recorded)
+                                Opaque_1402edbb0_first* first = (Opaque_1402edbb0_first*)((grp && grp->children.freeIdx) ? *(char**)grp->children.data : 0);
                                 if (first)
                                     p = CallSlot<float*>(&NiAVObject_vtbl::AsTriShape, first);  // class: GUESS (confidence: medium) (read, not recorded)
                             }

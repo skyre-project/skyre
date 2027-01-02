@@ -1,6 +1,7 @@
 // name: TESForm::AppendToArray  // src: GUESS (confidence: low) (appends uint64 to array at self+0xA0 via ReserveSlot under spinlock)
 // sub_1404ca9a0: appends an element to the BSTArray at self + 0xA0 under spinlock DAT_1431ecc90.
 #include "mem_context.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -14,17 +15,6 @@ struct Struct_1404ca9a0_self {
     unsigned char items[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ca9a0_self) == 0xA8, "Struct_1404ca9a0_self layout");
-}
-
-namespace {
-// Struct_1404ca9a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ca9a0_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ca9a0_arr) == 0x18, "Struct_1404ca9a0_arr layout");
 }
 
 extern "C" unsigned int DAT_1431ecc90;
@@ -70,13 +60,13 @@ extern "C" void sub_1404ca9a0(Struct_1404ca9a0_self* self /* src: GUESS (high) *
     AutoMemContext tag(MC_NM_OBSTACLE);  // src: GUESS (low) tag scope value
     SpinLockGuard lock(&g_TESForm_AppendToArray_lock);  // src: GUESS (low) guards the array append
 
-    Struct_1404ca9a0_arr* arr = (Struct_1404ca9a0_arr*)&self->items;  // src: GUESS (medium) BSTArray embedded at +0xA0
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->items;  // src: GUESS (medium) BSTArray embedded at +0xA0
     unsigned idx;  // src: GUESS (medium) index returned by the array grow/insert helper
     {
         IAllocatorFunctor func(((char*)arr));  // src: GUESS (low) allocator functor over the array
-        idx = BSTArrayBase_AddUninitialized(&arr->count, &func, arr->capacity, 8);
+        idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->capacity, 8);
     }
     if (idx != 0xFFFFFFFF) {
-        ((uint64_t*)arr->entries)[idx] = value;
+        ((uint64_t*)arr->data)[idx] = value;
     }
 }

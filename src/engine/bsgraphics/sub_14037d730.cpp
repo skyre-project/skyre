@@ -11,10 +11,10 @@ extern "C" char sub_14037d730() {
     char* blurState = ((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISVolumetricLightingBlurHCS);  // src: GUESS (medium)
     // Flip the blur-enabled flag at +0x40 of the state object.
     blurState[0x40] = (blurState[0x40] == 0);
-    const char* stateText = "OFF";  // src: GUESS (medium)
+    const char* stateText = "ON";  // src: GUESS (medium)
     // State is re-read from the global before the print, so the text reflects the stored flag.
-    if (*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISVolumetricLightingBlurHCS) + 0x40))
-        stateText = "ON";
+    if (!(*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISVolumetricLightingBlurHCS) + 0x40)))
+        stateText = "OFF";
     ConsoleLog_PrintLine(g_pConsoleLog, " BlurCS is now %s", stateText);
     return 1;
 }

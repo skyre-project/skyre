@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141adfc20[];
 
 // sub_1412c9930  name: BSUserContentOperations::~BSUserContentOperations  // src: GUESS (confidence: high) (stores vtable pointer, then conditionally frees 0x10-byte object when flags bit 0 is set)
-// sub_1412c9930: BSUserContentOperations scalar deleting dtor (vtable store; if (flags&1) sized delete 0x10)
+// sub_1412c9930: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPlatform__BSUserContentOperations* BSPlatform__BSUserContentOperations::Destruct_1412c9930(char flags /* src: GUESS (high) */) {
     SKD_FN(1412c9930);
     void** self /* src: GUESS (medium) */ = (void**)this;

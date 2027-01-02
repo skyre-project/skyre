@@ -21,9 +21,6 @@
 #include "second_base.h"
 
 namespace {
-}
-
-namespace {
 // Struct_14055c7f0_cameraState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055c7f0_cameraState {
     unsigned char _pad_0[0xB4];
@@ -33,32 +30,12 @@ struct Struct_14055c7f0_cameraState {
 static_assert(sizeof(Struct_14055c7f0_cameraState) == 0xBC, "Struct_14055c7f0_cameraState layout");
 }
 
-namespace {
-// Struct_14055cc60_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055cc60_refHolder {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14055cc60_refHolder) == 0x2C, "Struct_14055cc60_refHolder layout");
-}
-
 // Opaque_14055c690_param3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14055c690_param3;
 
 // Opaque_14055c7f0_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14055c7f0_extra;
 
-namespace {
-// Struct_14055cdf0_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055cdf0_targetRef {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14055cdf0_targetRef) == 0x60, "Struct_14055cdf0_targetRef layout");
-}
 extern "C" char DAT_1418eccd0[];
 extern "C" char DAT_1418ecd58[];
 extern "C" unsigned int DAT_14219e55c;
@@ -146,7 +123,6 @@ extern "C" float DAT_1420b3e70;
 extern "C" float DAT_1420b3e88;
 
 // sub_14055c690  name: DragonCameraState::DragonCameraState  // src: GUESS (confidence: high) (Base ctor call, vtable stores at offsets 0 and 0x20, field defaults, returns this, in the DragonCame)
-// DragonCameraState-style ctor: base ctor call, two vtable stores, field init at +0xE8..+0x10C, returns this.
 DragonCameraState* DragonCameraState::Construct(PlayerCamera* playerCamera /* src: GUESS (low) */, Opaque_14055c690_param3* param3 /* src: GUESS (low) */) {
     SKD_FN(14055c690);
     this->ThirdPersonState::Construct(playerCamera, (int)param3);
@@ -291,7 +267,7 @@ void DragonCameraState::Revert(BGSLoadGameBuffer* buf) {
 // sub_14055cc60: updates float state (+0xD4/+0xD8), clamps angle, writes +0x88, releases ref-counted helper.
 long long DragonCameraState::HandleLookInput(const clib::NiPoint2* input /* src: GUESS (medium) */) {
     SKD_FN(14055cc60);
-    Struct_14055cc60_refHolder* refHolder = 0;  // src: GUESS (medium)
+    TESObjectREFR* refHolder = 0;  // src: GUESS (medium)
     float newFreeRotY;  // src: GUESS (medium)
     float pitchClamped;  // src: GUESS (medium)
     if (!((unsigned char (*)(char*, void*))PlayerCamera_GetCameraTarget)((char*)this->camera, &refHolder))
@@ -331,8 +307,8 @@ L8:
 L9: {
     long long result = (long long)refHolder;
     if (refHolder) {
-        char* helperObj = (char*)&refHolder->handleRefObject;  // src: GUESS (medium)
-        int oldCount = _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1);  // src: GUESS (medium)
+        char* helperObj = (char*)&static_cast<BSHandleRefObject&>(*refHolder);  // src: GUESS (medium)
+        int oldCount = _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1);  // src: GUESS (medium)
         unsigned refCountAfter = oldCount - 1;  // src: GUESS (medium)
         result = refCountAfter;
         // release the helper when its refcount reaches a 0x400 boundary
@@ -412,7 +388,7 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
         unsigned playerHandle = player->lockedTargetHandle;  // src: GUESS (medium) player's target handle
         RefGuard targetGuard;  // src: GUESS (medium) resolved target ref
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&playerHandle, &targetGuard.p);
-        Struct_14055cdf0_targetRef* targetRef = (Struct_14055cdf0_targetRef*)targetGuard.p;  // src: GUESS (medium) target ref pointer
+        TESObjectREFR* targetRef = (TESObjectREFR*)targetGuard.p;  // src: GUESS (medium) target ref pointer
         if (targetRef) {
             PlayerCharacter* playerNow = g_pPlayer;
             if (camGuard.p != (char*)playerNow) {
@@ -420,9 +396,9 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
                 playerNow = g_pPlayer;
             }
             float toPos[3];
-            toPos[0] = targetRef->positionX;
-            toPos[1] = targetRef->positionY;
-            toPos[2] = targetRef->positionZ;
+            toPos[0] = targetRef->data.location.x;
+            toPos[1] = targetRef->data.location.y;
+            toPos[2] = targetRef->data.location.z;
 
             float fromPos[3];
             fromPos[0] = playerNow->data.location.x;

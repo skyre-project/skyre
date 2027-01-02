@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/NiObject.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
@@ -36,14 +38,6 @@ struct Struct_1402a3940_node {
 static_assert(sizeof(Struct_1402a3940_node) == 0x10, "Struct_1402a3940_node layout");
 }
 
-namespace {
-// Struct_1402a3940_listSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a3940_listSlot {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a3940_listSlot) == 0x10, "Struct_1402a3940_listSlot layout");
-}
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_14181e860[];
 typedef long long (*VF)(...);
@@ -131,28 +125,12 @@ struct Array880 {
 };
 }
 namespace {
-// Struct_1402a4100_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a4100_curNode {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a4100_curNode) == 0xC, "Struct_1402a4100_curNode layout");
-}
-namespace {
 // Struct_1402a4100_DAT_1431a57c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a4100_DAT_1431a57c8 {
     unsigned char _pad_0[0x24];
     unsigned int flags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4100_DAT_1431a57c8) == 0x28, "Struct_1402a4100_DAT_1431a57c8 layout");
-}
-namespace {
-// Struct_1402a4100_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a4100_newNode {
-    unsigned char _pad_0[0x24];
-    unsigned int flags;  // 24  src: GUESS (low) (field of ImageSpaceModifierInstanceForm)
-};
-static_assert(sizeof(Struct_1402a4100_newNode) == 0x28, "Struct_1402a4100_newNode layout");
 }
 namespace {
 // Struct_1402a4100_firstEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -177,29 +155,6 @@ struct NodeRef {
 };
 }
 namespace {
-// Struct_1402a4270_DAT_1431a57d0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a4270_DAT_1431a57d0 {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ImageSpaceModifierInstanceForm)
-};
-static_assert(sizeof(Struct_1402a4270_DAT_1431a57d0) == 0x10, "Struct_1402a4270_DAT_1431a57d0 layout");
-}
-namespace {
-// Struct_1402a4270_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a4270_a2 {
-    unsigned char _pad_0[0x8];
-    long long next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a4270_a2) == 0x10, "Struct_1402a4270_a2 layout");
-}
-namespace {
-// Struct_1402a4270_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a4270_listHead {
-    void* item;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a4270_listHead) == 0x8, "Struct_1402a4270_listHead layout");
-}
-namespace {
 // Struct_1402a4270_firstNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a4270_firstNode {
     unsigned char _pad_0[0x8];
@@ -207,18 +162,9 @@ struct Struct_1402a4270_firstNode {
 };
 static_assert(sizeof(Struct_1402a4270_firstNode) == 0x10, "Struct_1402a4270_firstNode layout");
 }
-namespace {
-// Struct_1402a4270_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402a4270_cursor {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402a4270_cursor) == 0x10, "Struct_1402a4270_cursor layout");
-}
 extern "C" float DAT_1420d68d4;
 
 // sub_1402a3560  name: ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm  // src: FO4_PDB (??0ImageSpaceModifierInstanceForm@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 5.5 above the next one)
-// sub_1402a3560: ImageSpaceModifierInstanceForm ctor (base ctor call, vptr set, zero fields)
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Construct_1402a3560() {
     SKD_FN(1402a3560);
     NiObject_ctor(this);
@@ -256,13 +202,13 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
         if (result != 0)
             _InterlockedExchangeAdd((long*)&result->_refCount, 1);
         if (result != 0) {
-            Struct_1402a3940_listSlot* listSlot = (Struct_1402a3940_listSlot*)&g_tes->activeImageSpaceModifiers.item;  // src: GUESS (medium)
+            clib::BSSimpleList<void *>* listSlot = (clib::BSSimpleList<void *>*)&g_tes->activeImageSpaceModifiers.item;  // src: GUESS (medium)
             for (Struct_1402a3940_node* node = (Struct_1402a3940_node*)*(long long**)&g_tes->activeImageSpaceModifiers.next; node != 0;  // src: GUESS (medium)
                  node = (Struct_1402a3940_node*)node->next)
-                listSlot = (Struct_1402a3940_listSlot*)node;
+                listSlot = (clib::BSSimpleList<void *>*)node;
             if (listSlot->item == 0) {
                 _InterlockedExchangeAdd((long*)&result->_refCount, 1);
-                listSlot->item = (long long)result;
+                listSlot->item = (void *)(long long)result;
             } else {
                 long long* newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                 if (newNode == 0) {
@@ -272,7 +218,7 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
                     _InterlockedExchangeAdd((long*)&result->_refCount, 1);
                     *newNode = (long long)result;
                     ((Struct_1402a3940_result*)newNode)->next = 0;
-                    listSlot->next = (long long)newNode;
+                    listSlot->next = (clib::BSSimpleList<void *> *)(long long)newNode;
                 }
             }
         }
@@ -506,13 +452,13 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerCrossFade
     char** cursor;  // src: GUESS (medium) list walk position
     char** prevEntry;  // src: GUESS (medium) element before cursor
     NiRefObject* staleNode;  // src: GUESS (medium) node to release
-    Struct_1402a4100_newNode* newNode;  // src: GUESS (medium) freshly built node
-    Struct_1402a4100_curNode* curNode;  // src: GUESS (medium) current node from the global slot
+    ImageSpaceModifierInstanceForm* newNode;  // src: GUESS (medium) freshly built node
+    CountedObject* curNode;  // src: GUESS (medium) current node from the global slot
 
     {
         NodeRef g;
         g.p = nullptr;
-        curNode = (Struct_1402a4100_curNode*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
+        curNode = (CountedObject*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
         if (!curNode)
             goto L19;
         _InterlockedIncrement((volatile long*)&curNode->refCount);
@@ -558,12 +504,12 @@ L19:
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = nullptr;
     }
-    newNode = (Struct_1402a4100_newNode*)self->Trigger(0.0f, 0);
+    newNode = (ImageSpaceModifierInstanceForm*)self->Trigger(0.0f, 0);
     ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = newNode;
     newNode->flags |= 2u;
     ImageSpaceModifierInstanceForm_fCrossFadeDuration = strength;
     g_BGSSaveLoadGlobalData_float = 0;
-    return (ImageSpaceModifierInstanceForm*)newNode;
+    return newNode;
 }
 
 // sub_1402a4270  name: ImageSpaceModifierInstanceForm::UpdateCrossFade  // src: FO4_PDB (?UpdateCrossFade@ImageSpaceModifierInstanceForm@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 7.2)
@@ -572,7 +518,7 @@ L19:
 // static
 long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2__p) {
     SKD_FN(1402a4270);
-    Struct_1402a4270_a2* previous = (Struct_1402a4270_a2*)a2__p;
+    clib::BSSimpleList<ImageSpaceModifierInstance *>* previous = (clib::BSSimpleList<ImageSpaceModifierInstance *>*)a2__p;
     volatile long* heldRef = (volatile long*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;  // src: GUESS (medium) cached ref held for this frame
     long long returnValue = 0;  // src: GUESS (low) return value, the second cached ref or 0
     if (ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance || ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance) {
@@ -584,9 +530,9 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
         }
         float blend = timer / ImageSpaceModifierInstanceForm_fCrossFadeDuration;  // src: GUESS (medium) normalized progress 0..1
         float complement = kFloat_1_copy10 - blend;  // src: GUESS (medium) inverse blend weight
-        Struct_1402a4270_listHead* listHead;  // src: GUESS (medium) address of mgr+0x108 list head
+        clib::BSSimpleList<ImageSpaceModifierInstance *>* listHead;  // src: GUESS (medium) address of mgr+0x108 list head
         Struct_1402a4270_firstNode* firstNode;  // src: GUESS (medium) first entry of the list
-        Struct_1402a4270_cursor* cursor;  // src: GUESS (medium) list walk cursor
+        clib::BSSimpleList<ImageSpaceModifierInstance *>* cursor;  // src: GUESS (medium) list walk cursor
         if (!ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)
             goto LABEL_29;
         // not != 0: with a duration of 0 it is not a number, and the fade is over
@@ -599,24 +545,24 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
             return returnValue;  // src: GUESS (low)
         }
         if (ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)
-            _InterlockedIncrement((volatile long*)((Struct_1402a4270_DAT_1431a57d0*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->_refCount);
-        listHead = (Struct_1402a4270_listHead*)&g_tes->activeImageSpaceModifiers;
+            _InterlockedIncrement((volatile long*)&((ImageSpaceModifierInstanceForm*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->_refCount);
+        listHead = &g_tes->activeImageSpaceModifiers;
         if (heldRef) {
             firstNode = (Struct_1402a4270_firstNode*)*(void***)&g_tes->activeImageSpaceModifiers.next;
-            if (firstNode || listHead->item) {
-                cursor = (Struct_1402a4270_cursor*)&g_tes->activeImageSpaceModifiers;
-                previous = (Struct_1402a4270_a2*)&g_tes->activeImageSpaceModifiers;
-                while (cursor->item != (void*)heldRef) {
-                    previous = (Struct_1402a4270_a2*)cursor;
-                    cursor = (Struct_1402a4270_cursor*)cursor->next;
+            if (firstNode || (*(void **)&listHead->item)) {
+                cursor = &g_tes->activeImageSpaceModifiers;
+                previous = &g_tes->activeImageSpaceModifiers;
+                while ((*(void **)&cursor->item) != (void*)heldRef) {
+                    previous = cursor;
+                    cursor = (clib::BSSimpleList<ImageSpaceModifierInstance *>*)(*(void **)&cursor->next);
                     if (!cursor)
                         goto LABEL_24;
                 }
                 if ((void**)cursor == (void**)listHead) {
                     if (!firstNode) {
-                        volatile long* held = (volatile long*)listHead->item;  // src: GUESS (medium) head ref to release
+                        volatile long* held = (volatile long*)(*(void **)&listHead->item);  // src: GUESS (medium) head ref to release
                         if (held) {
-                            listHead->item = nullptr;
+                            (*(void **)&listHead->item) = nullptr;
                             if (_InterlockedExchangeAdd(held + 2, 0xFFFFFFFF) == 1)
                                 ((void (*)(volatile long*, long long))(*(const NiRefObject_vtbl**)held)->DeleteThis)(held, (long long)previous);  // class: GUESS (confidence: high) (read, not recorded)
                         }
@@ -625,10 +571,10 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
                     *(void**)&g_tes->activeImageSpaceModifiers.next = firstNode->next;
                     ((void* (*)(void* a, void* b))NiPointer_ImageSpaceModifierInstance_assign)(listHead, firstNode);
                     firstNode->next = nullptr;
-                    cursor = (Struct_1402a4270_cursor*)firstNode;
+                    cursor = (clib::BSSimpleList<ImageSpaceModifierInstance *>*)firstNode;
                 } else {
-                    previous->next = (long long)cursor->next;
-                    cursor->next = nullptr;
+                    (*(long long*)&previous->next) = (long long)(*(void **)&cursor->next);
+                    (*(void **)&cursor->next) = nullptr;
                 }
                 BSSimpleList_delete_a5460(cursor, 1);
             }

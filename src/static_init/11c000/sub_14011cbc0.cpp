@@ -1,4 +1,4 @@
-// name: StaticInit_CallAndAdvanceCursor  // src: GUESS (confidence: low) (calls sub_8 on *p+8, then advances that cursor by 0x170 stride)
+// name: StaticInit_CallAndAdvanceCursor  // src: GUESS (confidence: low) (copies an object to *p+8, then advances that cursor by 0x170 stride)
 // sub_14011cbc0 -- f(p->cursor); p->cursor += 0x170 (e24b family H, tricks.md #7).
 
 namespace {
@@ -9,9 +9,9 @@ struct Struct_14011cbc0_p {
 };
 static_assert(sizeof(Struct_14011cbc0_p) == 0x10, "Struct_14011cbc0_p layout");
 }
-extern "C" void sub_8(void* obj);
+extern "C" void* MarketplaceContent_ctor(void* self, const void* source);  // 14011e4b0: copy constructor: MarketplaceContent
 
-extern "C" void sub_14011cbc0(Struct_14011cbc0_p* p) {
-  sub_8(p->last);
+extern "C" void sub_14011cbc0(Struct_14011cbc0_p* p, const void* source /* src: GUESS (medium) */) {
+  MarketplaceContent_ctor(p->last, source);
   *(unsigned long long*)&p->last += 0x170;
 }

@@ -1,18 +1,10 @@
 // name: BSTArray_InsertElem16  // src: GUESS (confidence: low) (insert-at-index into 16-byte element array, copies entry, AddRefs payload; owner class unclear)
 // sub_14071e6a0: BSTArray<elem16> insert-at-index with heap allocator functor; copies element and AddRefs payload.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14071e6a0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14071e6a0_payload {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14071e6a0_payload) == 0xC, "Struct_14071e6a0_payload layout");
-}
 
 namespace {
 // Struct_14071e6a0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,7 +36,7 @@ extern "C" bool sub_14071e6a0(clib::BSTArray<void>* array /* src: GUESS (medium)
         Struct_14071e6a0_dst* dst = &((Struct_14071e6a0_dst*)array->data)[(size_t)index];  // src: GUESS (medium)
         dst->unk00 = src->unk00;
         dst->payload = src->payload;
-        Struct_14071e6a0_payload* payload = (Struct_14071e6a0_payload*)src->payload;  // src: GUESS (medium)
+        CountedObject* payload = (CountedObject*)src->payload;  // src: GUESS (medium)
         if (payload)
             _InterlockedIncrement((volatile long*)&payload->refCount);
         dst->payload = payload;

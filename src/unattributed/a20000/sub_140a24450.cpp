@@ -2,18 +2,11 @@
 // FindClosestReferenceOfType(this, formType, _, baseObj, x, y, z, radius) -> ref handle or 0
 // GetSmartPointer is BSPointerHandleManagerInterface::GetSmartPointer (sub_14017ed00)
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/TESForm.h"
 
-namespace {
-// Struct_140a24450_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a24450_handle {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a24450_handle) == 0x30, "Struct_140a24450_handle layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" bool sub_1401aa4b0(void* mgr, void* base, float* pos, float radius, long long* out);
 extern "C" unsigned DAT_14219e55c;
@@ -41,12 +34,12 @@ extern "C" long long sub_140a24450(BSScript__Internal__VirtualMachine* self /* s
         pos[1] = y;
         pos[2] = z;
         bool found = sub_1401aa4b0(g_tes, baseObj, pos, radius, handleOut);  // src: GUESS (medium)
-        Struct_140a24450_handle* handle = (Struct_140a24450_handle*)handleOut[0];  // src: GUESS (medium)
+        TESObjectREFR* handle = (TESObjectREFR*)handleOut[0];  // src: GUESS (medium)
         if (found) result = (long long)handle;
         if (handle) {
             // release the handle's refcount; free the block when it drops to zero
-            char* handleCounter = (char*)&handle->handleRefObject;  // src: GUESS (medium)
-            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&handle->refCount, -1);  // src: GUESS (medium)
+            char* handleCounter = (char*)&static_cast<BSHandleRefObject&>(*handle);  // src: GUESS (medium)
+            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&handle->_refCount, -1);  // src: GUESS (medium)
             if ((((unsigned)prevRefCount - 1) & 0x3ff) == 0)
                 ((NiRefObject*)handleCounter)->DeleteThis();
         }

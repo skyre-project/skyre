@@ -106,7 +106,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 
 // sub_1405c2ac0  name: RefAttachTechniqueInput::~RefAttachTechniqueInput  // src: COMMONLIB (vtable slot 0x0: ~RefAttachTechniqueInput() override)
-// sub_1405c2ac0: calls sub_140eb1100(this+0x40), sub_140fe0170(this), and if (flags&1) sub_1415a743c(this,0x48); returns this.
+// sub_1405c2ac0: Destroys the object; the caller's flag says whether its memory is freed too.
 RefAttachTechniqueInput* RefAttachTechniqueInput::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c2ac0);
     BSFixedString_Release(&this->nodeName);

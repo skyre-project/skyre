@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureEat.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/TESObjectREFR.h"
 #include "types/BGSProcedureEatExecState.h"
 #include "types/NiRefObject.h"
 #include "types/TESQuest.h"
@@ -10,16 +11,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "procedure_name.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140464650_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140464650_p {
-    unsigned char _pad_0[0x40];
-    void* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140464650_p) == 0x48, "Struct_140464650_p layout");
-}
 
 namespace {
 // Struct_140464650_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -88,19 +81,8 @@ struct RefGuard {
 }
 extern "C" char DAT_1418ca588[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431ec720[];
 extern "C" char DAT_1418ca6e8[];
-extern "C" char DAT_1418c885c[];
-namespace {
-struct StrTmp {
-    char* buf;
-    __forceinline ~StrTmp() { reinterpret_cast<void (*)(void*)>(BSFixedString_Release)(&buf); }
-};
-}
-
 // sub_140464650  name: BGSProcedureEat::Process  // src: LE_MAP (?Process@BGSProcedureEat@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureEat)
 // sub_140464650: resolves target ref/keyword and flag on a2[1] then dispatches by sub_1406af250
 void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
@@ -117,7 +99,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
                 RefGuard guard;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &guard.p);  // src: GUESS (low)
                 if (guard.p)
-                    data->targetFoodObject = ((Struct_140464650_p*)guard.p)->baseObject;
+                    data->targetFoodObject = ((TESObjectREFR*)guard.p)->data.objectReference;
                 break;
             }
             case 1: {
@@ -144,7 +126,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
                     RefGuard guard;  // src: GUESS (low)
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &guard.p);  // src: GUESS (low)
                     if (guard.p)
-                        data->targetFoodObject = ((Struct_140464650_p*)guard.p)->baseObject;
+                        data->targetFoodObject = ((TESObjectREFR*)guard.p)->data.objectReference;
                 }
                 break;
             }
@@ -176,7 +158,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
 }
 
 // sub_140465220  name: BGSProcedureEat::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureEat@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureEat)
-// BGSProcedureEat scalar deleting destructor (vtbl store, base dtor, optional sized delete 0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureEat* BGSProcedureEat::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140465220);
     // store the class vtable pointer first, then run the base destructor
@@ -193,11 +175,6 @@ BGSProcedureEat* BGSProcedureEat::DeletingDtor(unsigned int flags /* src: GUESS 
 // static
 void BGSProcedureEat::InitSDM() {
     SKD_FN(1404648d0);
-    char* eatStr;  // src: GUESS (medium)
-    {
-        StrTmp t;
-        eatStr = (char*)BSFixedString_ctor_b0f90((char**)&t, str_Eat);
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, eatStr);
-    }
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, "Eat");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_6);
 }

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d7c4f0: teardown/destructor body for a critical-section-guarded object (sets vtable, releases members, tail-calls base dtor).
 #include "types/Struct_140d7c4f0.h"
+#include "engine_views.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieDataDef__LoadTaskData.h"
 #include <intrin.h>
@@ -15,15 +16,6 @@ struct Struct_140d7c4f0_unk1A0_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140d7c4f0_unk1A0_el) == 0x10, "Struct_140d7c4f0_unk1A0_el layout");
-}
-
-namespace {
-// Struct_140d7c4f0_v10x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7c4f0_v10x {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7c4f0_v10x) == 0xC, "Struct_140d7c4f0_v10x layout");
 }
 
 extern "C" char DAT_141a2dd98[];
@@ -91,7 +83,7 @@ extern "C" void sub_140d7c4f0(void** loadTaskData /* src: GUESS (medium) */) {
     if (frameUpdate)
         RefCountImpl_Release(frameUpdate);
     GFxExporterInfoImpl_dtor(&self->Header_ExporterInfo_SI_Format);
-    Struct_140d7c4f0_v10x* urlData = (Struct_140d7c4f0_v10x*)(((uintptr_t)self->FileURL & ~(uintptr_t)3));
+    CountedObject* urlData = (CountedObject*)(((uintptr_t)self->FileURL & ~(uintptr_t)3));
     if (_InterlockedExchangeAdd((volatile long*)&urlData->refCount, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->FileURL & ~(uintptr_t)3));
     void* imageHeap = (void*)(*(uint64_t*)&self->pImageHeap);

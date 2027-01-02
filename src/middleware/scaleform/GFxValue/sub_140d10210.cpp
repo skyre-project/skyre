@@ -7,6 +7,7 @@
 //   +0x20 and sub_140d0b670 on +0x38); empty slot sentinel -2. Final: decrement
 //   cached object (this+0x30) refcount, if bit27 clear splice into ctx+0x58 list.
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GRefCountCollector_323.h"
 
 namespace {
@@ -14,14 +15,6 @@ namespace {
 struct Struct_140d10210_tbl_el {
     unsigned char _pad_0[0x20];
     unsigned char memberValue[0x10];  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d10210_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d10210_slot {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -41,14 +34,6 @@ struct Struct_140d10210_tbl_el_2 {
 }
 
 namespace {
-// Struct_140d10210_slot_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d10210_slot_b {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d10210_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d10210_unk18 {
     unsigned char _pad_0[0x8];
@@ -62,15 +47,6 @@ struct Struct_140d10210_unk08 {
     unsigned char _pad_0[0x18];
     void* prevRoot;  // 18  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d10210_tbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d10210_tbl {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d10210_tbl) == 0x10, "Struct_140d10210_tbl layout");
 }
 
 namespace {
@@ -113,7 +89,7 @@ __forceinline It begin6(long long* slot) {
         if (*e != -2) break;
         i = i + 1;
         e = e + 6;
-    } while ((unsigned long long)i <= ((Struct_140d10210_tbl*)tbl)->sizeMask);
+    } while ((unsigned long long)i <= ((GHashSetBase__TableType*)tbl)->SizeMask);
     return It{slot, i};
 }
 __forceinline It begin9(long long* slot) {
@@ -125,7 +101,7 @@ __forceinline It begin9(long long* slot) {
         if (*e != -2) break;
         i = i + 1;
         e = e + 9;
-    } while ((unsigned long long)i <= ((Struct_140d10210_tbl*)tbl)->sizeMask);
+    } while ((unsigned long long)i <= ((GHashSetBase__TableType*)tbl)->SizeMask);
     return It{slot, i};
 }
 }
@@ -133,11 +109,11 @@ __forceinline It begin9(long long* slot) {
 extern "C" void sub_140d10210(Struct_140d10210_p1* owner /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (low) */) {
     It it = begin6((long long*)&owner->Members);
     for (;;) {
-        Struct_140d10210_tbl* tbl;
-        if (it.slot == 0 || (tbl = (Struct_140d10210_tbl*)*it.slot) == 0 || *(long long*)&tbl->sizeMask < it.idx)
+        GHashSetBase__TableType* tbl;
+        if (it.slot == 0 || (tbl = (GHashSetBase__TableType*)*it.slot) == 0 || *(long long*)&tbl->SizeMask < it.idx)
             break;
         GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((unsigned long long)&((Struct_140d10210_tbl_el*)tbl)[it.idx].memberValue[0], (long long)collector);
-        long long cnt = ((Struct_140d10210_slot*)(*it.slot))->sizeMask;
+        long long cnt = ((GHashSetBase__TableType*)(*it.slot))->SizeMask;
         if (it.idx <= cnt && (it.idx = it.idx + 1, it.idx <= cnt)) {
             long long* e = (long long*)&((Struct_140d10210_slot_el*)(*it.slot))[it.idx].firstEntry[0];
             do {
@@ -154,13 +130,13 @@ extern "C" void sub_140d10210(Struct_140d10210_p1* owner /* src: GUESS (medium) 
     if (slot2) {  // swapfixA: retail skips the second table when the slot pointer at +0x58 is null
         It it2 = begin9(slot2);
         for (;;) {
-            Struct_140d10210_tbl* tbl;
-            if (it2.slot == 0 || (tbl = (Struct_140d10210_tbl*)*it2.slot) == 0 || *(long long*)&tbl->sizeMask < it2.idx)
+            GHashSetBase__TableType* tbl;
+            if (it2.slot == 0 || (tbl = (GHashSetBase__TableType*)*it2.slot) == 0 || *(long long*)&tbl->SizeMask < it2.idx)
                 break;
             long long ent = (unsigned long long)&((Struct_140d10210_tbl_el_2*)tbl)[it2.idx];
             GASFunctionRefBase_ForEachChild_GC_15c20(ent + 0x20, (long long)collector);
             GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(ent + 0x38, (long long)collector);
-            long long cnt = ((Struct_140d10210_slot_b*)(*it2.slot))->sizeMask;
+            long long cnt = ((GHashSetBase__TableType*)(*it2.slot))->SizeMask;
             if (it2.idx <= cnt && (it2.idx = it2.idx + 1, it2.idx <= cnt)) {
                 long long* e = &((long long*)(*it2.slot))[(it2.idx * 9 + 2)];
                 do {

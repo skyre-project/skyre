@@ -40,15 +40,6 @@ struct Struct_140bbdc20_modelPose_el {
 }
 
 namespace {
-// Struct_140bbdc20_skeleton: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bbdc20_skeleton {
-    unsigned char _pad_0[0x18];
-    char* parentIndices;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bbdc20_skeleton) == 0x20, "Struct_140bbdc20_skeleton layout");
-}
-
-namespace {
 // Struct_140bbdc20_wSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbdc20_wSlot {
     unsigned char _pad_0[0x10];
@@ -434,7 +425,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */
                 if (pose.boneFlags[bIdx * 4] & 1) {
                     int64_t bOff = bIdx * 0x30;
                     char* mBase = pose.modelPose;
-                    int16_t pb = ((int16_t*)((((Struct_140bbdc20_skeleton*)pose.skeleton)->parentIndices)))[bIdx];
+                    int16_t pb = ((int16_t*)((((hkaSkeleton*)pose.skeleton)->parentIndices.data)))[bIdx];
                     if (pb == -1) {
                         Xf* dst = (Xf*)(pose.localPose + bOff);
                         Xf* src = (Xf*)(mBase + bOff);

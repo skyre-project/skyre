@@ -82,7 +82,7 @@ void NiBoolData::SaveBinary_140f74f60(NiStream* stream /* name src: FO4_PDB */) 
     NiStreamSaveBinary(*stream, this->numKeys);
     if (this->numKeys > 0) {
         NiStreamSaveBinary(*stream, this->type);
-        ((void (*)(NiStream*, void*, unsigned int))((void**)g_NiBoolData_SaveBinary_data)[this->type])(stream, this->pkKeys, this->numKeys);
+        ((void (*)(NiStream*, void*, unsigned int))((void**)g_NiBoolData_SaveBinary_data)[this->type])(stream, (void *)this->pkKeys, this->numKeys);
     }
 }
 

@@ -41,18 +41,6 @@ void BSShaderProperty::SetAlpha(float val /* src: GUESS (medium) */) {
     this->alpha = val;
 }
 
-namespace {
-// Struct_141519810_state_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_141519810_state_a {
-    unsigned char _pad_0[0xA8];
-    void* landscapeDiffuseTexture[1];  // A8  src: GUESS (low) (field of BSLightingShaderMaterialLandscape)
-    unsigned char _pad_B0[0x68];
-    float textureIsSnow[1];  // 118  src: GUESS (low) (field of BSLightingShaderMaterialLandscape)
-    unsigned char _pad_11C[0x14];
-    float textureIsSpecPower[1];  // 130  src: GUESS (low) (field of BSLightingShaderMaterialLandscape)
-};
-}
-
 // sub_141519810  name: BSShaderProperty::SetTextureSlot  // src: GUESS (confidence: medium) (indexes material slot arrays by slotIndex, sets weights, swaps refcounted texture refs, updates a sl)
 // Sets per-slot float weights and refcounted slot pointers on a sub-object (Skyrim sub_141519810).
 void BSShaderProperty::SetTextureSlot(unsigned int slotIndex /* src: GUESS (medium) */, BSTextureSet* source /* src: GUESS (low) */, float weight /* src: GUESS (medium) */, unsigned char value /* src: GUESS (low) */) {
@@ -83,8 +71,8 @@ void BSShaderProperty::SetTextureSlot(unsigned int slotIndex /* src: GUESS (medi
         slotRef0 = (volatile long**)((char*)state + slotOffset);
         slotRef1 = (volatile long**)((char*)state + slotOffset2);
         scanIndex = 0;
-        ((Struct_141519810_state_a*)state)->textureIsSpecPower[(size_t)slotIndex] = weight;
-        ((Struct_141519810_state_a*)state)->textureIsSnow[(size_t)slotIndex] = value;
+        state->textureIsSpecPower[(size_t)slotIndex] = weight;
+        state->textureIsSnow[(size_t)slotIndex] = value;
         if (source) {
             source->SetTexture(0, (NiSourceTexture*)slotRef0);
             source->SetTexture(1, (NiSourceTexture*)slotRef1);
@@ -128,7 +116,7 @@ void BSShaderProperty::SetTextureSlot(unsigned int slotIndex /* src: GUESS (medi
                     nextIndex = scanIndex + 1;
                     state->numLandscapeTextures = nextIndex;
                     ++scanIndex;
-                } while (((Struct_141519810_state_a*)state)->landscapeDiffuseTexture[(size_t)nextIndex]);
+                } while (((void **)state->landscapeDiffuseTexture)[(size_t)nextIndex]);
             }
         }
     }

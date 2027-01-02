@@ -1,4 +1,5 @@
 // name: hkQsTransform::copyToTransformNoScale  // src: HAVOK_SDK (declared in hkQsTransform.h; rotation matrix from the quaternion, translation copied)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 
 namespace {

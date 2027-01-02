@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenModel.cpp.
 #include "mem_context.h"
 #include "types/BSResourceEntry.h"
+#include "engine_views.h"
+#include "types/NiSkinInstance.h"
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include "types/BSTriShape.h"
@@ -28,24 +30,6 @@ static_assert(sizeof(Struct_1404357a0_AnimHandleGuard_base) == 0x34, "Struct_140
 }
 
 namespace {
-// Struct_1404357a0_newNif: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404357a0_newNif {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404357a0_newNif) == 0xC, "Struct_1404357a0_newNif layout");
-}
-
-namespace {
-// Struct_1404357a0_oldNif: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404357a0_oldNif {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404357a0_oldNif) == 0xC, "Struct_1404357a0_oldNif layout");
-}
-
-namespace {
 struct Struct_1404357a0_ctrl;
 }
 
@@ -59,14 +43,6 @@ struct Struct_1404357a0_root {
 static_assert(sizeof(Struct_1404357a0_root) == 0x128, "Struct_1404357a0_root layout");
 }
 
-namespace {
-// Struct_1404357a0_sub130: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404357a0_sub130 {
-    unsigned char _pad_0[0x20];
-    Struct_1404357a0_ctrl* ctrl;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404357a0_sub130) == 0x28, "Struct_1404357a0_sub130 layout");
-}
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" unsigned int DAT_14331c600;
@@ -248,14 +224,14 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
                 LoadContext ctx;
 
                 DataObj* d = (DataObj*)this->modelMeshData;
-                Struct_1404357a0_oldNif* oldNif = (Struct_1404357a0_oldNif*)d->nifRoot;
-                Struct_1404357a0_newNif* newNif = (Struct_1404357a0_newNif*)nif.p;
+                NiRefObject* oldNif = (NiRefObject*)d->nifRoot;
+                CountedObject* newNif = (CountedObject*)nif.p;
                 if ((char*)oldNif != (char*)newNif) {
                     if (newNif)
                         _InterlockedIncrement((volatile long*)&newNif->refCount);
                     d->nifRoot = newNif;
-                    if (oldNif && _InterlockedExchangeAdd((volatile long*)&oldNif->refCount, -1) == 1) {
-                        ((NiRefObject*)oldNif)->DeleteThis();
+                    if (oldNif && _InterlockedExchangeAdd((volatile long*)&oldNif->_refCount, -1) == 1) {
+                        oldNif->DeleteThis();
                     }
                 }
 
@@ -288,9 +264,9 @@ bool BSFaceGenModel::LoadModelMesh(void* modelDB /* src: GUESS (medium) */, cons
                         NiObjectNET_RemoveAllExtraData_eb0f0(((DataObj*)this->modelMeshData)->controller);
                         DataObj* ctrlObj = (DataObj*)this->modelMeshData;
                         char* ctrl = ctrlObj->controller;
-                        Struct_1404357a0_sub130* sub130 = (Struct_1404357a0_sub130*)*(char**)&((BSGeometry*)ctrl)->skinInstance;
+                        NiSkinInstance* sub130 = ((BSGeometry*)ctrl)->skinInstance;
                         if (sub130) {
-                            *(char**)&sub130->ctrl = ctrl;
+                            *(char**)&sub130->rootParent = ctrl;
                             ctrlObj = (DataObj*)this->modelMeshData;
                         }
                         ((NiAVObject*)ctrlObj->controller)->flags |= 2u;

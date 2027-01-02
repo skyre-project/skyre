@@ -16,20 +16,6 @@ static_assert(sizeof(Struct_140d60ff0_a2) == 0x10, "Struct_140d60ff0_a2 layout")
 }
 
 namespace {
-// Struct_140d60ff0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d60ff0_b {
-    unsigned char _pad_0[0x58];
-    float matrixScaleX;                        // 58  src: GUESS (medium)
-    float matrixShearX;                        // 5C  src: GUESS (low)
-    float matrixTranslateX;                        // 60  src: GUESS (medium)
-    float matrixShearY;                        // 64  src: GUESS (low)
-    float matrixScaleY;                        // 68  src: GUESS (medium)
-    float matrixTranslateY;                        // 6C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d60ff0_b) == 0x70, "Struct_140d60ff0_b layout");
-}
-
-namespace {
 // Struct_140d60ff0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d60ff0_t {
     unsigned char _pad_0[0x98];
@@ -56,13 +42,13 @@ extern "C" long long sub_140d60ff0(GFxSprite* self, Struct_140d60ff0_a2* out /* 
     }
     GFxMatrix2D_SetIdentity(localMatrix);
     if (rbx) {
-        Struct_140d60ff0_b* b = (Struct_140d60ff0_b*)rbx;
-        localMatrix[0] = b->matrixScaleX;
-        localMatrix[1] = b->matrixShearX;
-        localMatrix[2] = b->matrixTranslateX;
-        localMatrix[3] = b->matrixShearY;
-        localMatrix[4] = b->matrixScaleY;
-        localMatrix[5] = b->matrixTranslateY;
+        GFxSprite* b = (GFxSprite*)rbx;
+        localMatrix[0] = b->Matrix_1_M_;
+        localMatrix[1] = b->unk5C;
+        localMatrix[2] = b->unk60;
+        localMatrix[3] = b->unk64;
+        localMatrix[4] = b->unk68;
+        localMatrix[5] = b->unk6C;
         (*(void (**)(void*, float*))(*(char**)b + 0x1e8))(b, boundsMatrix);
         out->topLeft = 0;
         out->bottomRight = 0;

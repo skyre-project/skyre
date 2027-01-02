@@ -215,7 +215,7 @@ long long SleepWaitMenu::Accept_140975190(FxDelegateHandler__CallbackProcessor* 
 }
 
 // sub_140975640  name: SleepWaitMenu::~SleepWaitMenu  // src: COMMONLIB (vtable slot 0x0: ~SleepWaitMenu() override)
-// sub_140975640: SleepWaitMenu scalar deleting destructor
+// sub_140975640: Destroys the object; the caller's flag says whether its memory is freed too.
 SleepWaitMenu* SleepWaitMenu::DeletingDtor(unsigned int flags) {
     SKD_FN(140975640);
     SleepWaitMenu_140975640* self = (SleepWaitMenu_140975640*)this;
@@ -232,7 +232,6 @@ SleepWaitMenu* SleepWaitMenu::DeletingDtor(unsigned int flags) {
 }
 
 // sub_140974e00  name: SleepWaitMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
-// SleepWaitMenu::ProcessMessage (sub_140974e00)
 __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
     SKD_FN(140974e00);
     int type = msg->type;

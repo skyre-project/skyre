@@ -2,6 +2,7 @@
 // Layout: types/ExtraDataList.h
 // Part 13: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "types/BaseExtraList.h"
+#include "types/ExtraWeaponIdleSound.h"
 #include "mem_tag_rwlock_extra_list.h"
 #include "types/ExtraDataList.h"
 #include "types/ExtraLocationRefType.h"
@@ -61,17 +62,6 @@ namespace {
 struct Struct_140164b30_out {
     unsigned char _pad_0[0x4];
     char unk04;  // 04
-};
-}
-namespace {
-// Struct_140164b30_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140164b30_extra {
-    unsigned char _pad_0[0x10];
-    int soundID;                          // 10  src: GUESS (medium)
-    char unk14;                         // 14
-    unsigned char _pad_15[0x3];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x4];
 };
 }
 extern "C" int DAT_14219e55c;
@@ -163,11 +153,11 @@ void ExtraDataList::GetWeaponIdleSound(void* out__p) {
     SKD_FN(140164b30);
     BaseExtraList* self = (BaseExtraList*)this;
     Struct_140164b30_out* out /* src: GUESS (medium) */ = (Struct_140164b30_out*)out__p;
-    Struct_140164b30_extra* extra = (Struct_140164b30_extra*)self->GetExtraByType(0x7f);  // src: GUESS (medium)
+    ExtraWeaponIdleSound* extra = (ExtraWeaponIdleSound*)self->GetExtraByType(0x7f);  // src: GUESS (medium)
     if (extra != 0) {
-        ((int*)out)[0] = extra->soundID;
-        out->unk04 = extra->unk14;
-        ((int*)out)[2] = extra->unk18;
+        ((int*)out)[0] = extra->handle.soundID;
+        out->unk04 = extra->handle.assumeSuccess;
+        ((int*)out)[2] = extra->handle.state;
         return;
     }
     // No type 0x7f extra: write the sentinel values.

@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/DoorTeleportData.h"
+#include "types/ControlMap.h"
+#include "types/NiCamera.h"
 #include "ref_handle.h"
 #include "types/AIProcess.h"
 #include "types/ActorValueOwner.h"
@@ -82,17 +84,6 @@ struct Struct_140285080_otherObjRef {
     unsigned char doorFlags;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285080_otherObjRef) == 0xB1, "Struct_140285080_otherObjRef layout");
-}
-
-namespace {
-// Struct_140285820_tnamHandles: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140285820_tnamHandles {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140285820_tnamHandles) == 0x18, "Struct_140285820_tnamHandles layout");
 }
 
 // Opaque_140282ae0_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -250,16 +241,6 @@ struct Struct_140283ad0_DAT_143230778 {
 };
 static_assert(sizeof(Struct_140283ad0_DAT_143230778) == 0xBE9, "Struct_140283ad0_DAT_143230778 layout");
 }
-namespace {
-// Struct_140283ad0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140283ad0_entry {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140283ad0_entry) == 0x48, "Struct_140283ad0_entry layout");
-}
-// Opaque_140283ad0_inner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140283ad0_inner;
 extern "C" int DAT_14219e55c;
 extern "C" char byte_1431A5620;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -420,28 +401,12 @@ struct Actor;
 struct TESObjectCELL;
 struct TESWorldSpace;
 namespace {
-// Struct_140284040_camera: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140284040_camera {
-    unsigned char _pad_0[0xA0];
-    unsigned char position[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140284040_camera) == 0xA8, "Struct_140284040_camera layout");
-}
-namespace {
 // Struct_140284040_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140284040_ret {
     unsigned char _pad_0[0xA0];
     char* menuSound;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140284040_ret) == 0xA8, "Struct_140284040_ret layout");
-}
-namespace {
-// Struct_140284040_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140284040_ctx {
-    unsigned char _pad_0[0x40];
-    long long baseObject;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140284040_ctx) == 0x48, "Struct_140284040_ctx layout");
 }
 extern "C" SceneGraph* DAT_143230740;
 extern "C" char DAT_1420bc7c0;
@@ -464,29 +429,11 @@ struct Struct_140284370_ref_unk40 {
 };
 static_assert(sizeof(Struct_140284370_ref_unk40) == 0xB1, "Struct_140284370_ref_unk40 layout");
 }
-namespace {
-// Struct_140284370_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140284370_ref {
-    unsigned char _pad_0[0x40];
-    Struct_140284370_ref_unk40* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x18];
-    void* parentCell;  // 60  // src: FO4_PDB (confidence: high) (TESObjectREFR::pParentCell)
-};
-static_assert(sizeof(Struct_140284370_ref) == 0x68, "Struct_140284370_ref layout");
-}
 extern "C" char DoorLock_CanActorIgnoreDoorLock_679c0(Struct_140267bf0* a, Actor* b, unsigned char c, unsigned char d);  // 1402679c0
 extern "C" bool TESObjectCELL_IsActorTrespassing(TESObjectCELL* a, TESObjectREFR* b);  // 1402bb7e0
 extern "C" unsigned char TESObjectCELL_CheckOwnership(void* a, TESForm* b, int c);  // 1402bb9a0
 // Opaque_1402844d0_listEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402844d0_listEntry;
-namespace {
-// Struct_1402846b0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402846b0_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402846b0_DAT_1431a5690) == 0x124, "Struct_1402846b0_DAT_1431a5690 layout");
-}
 namespace {
 // Struct_1402846b0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402846b0_payload {
@@ -591,35 +538,8 @@ __forceinline unsigned int NextRandomIndex(unsigned int mod) {
 }
 
 }
-namespace {
-// Struct_140285360_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140285360_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140285360_unk20) == 0x10, "Struct_140285360_unk20 layout");
-}
-namespace {
-// Struct_140285360_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140285360_object {
-    unsigned char _pad_0[0x20];
-    Struct_140285360_unk20* handleRef;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140285360_object) == 0x30, "Struct_140285360_object layout");
-}
 extern "C" void TESObjectREFR_RemoveTeleport(char* a);  // 140301030
 #pragma optimize("t", on)
-namespace {
-// Struct_140284a90_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140284a90_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low)
-    unsigned char _pad_1B[0x25];
-    unsigned char cellFlags;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140284a90_form) == 0x41, "Struct_140284a90_form layout");
-}
 namespace {
 struct PtrArray {
     void** data;
@@ -1211,18 +1131,18 @@ TESObjectDOOR* TESObjectDOOR::DeletingDtor(unsigned int flags /* src: GUESS (med
     unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsSlot;  // src: GUESS (low)
     *tlsSlot = MC_GAME_FORMS;
-    Struct_140285820_tnamHandles* tnamHandles = (Struct_140285820_tnamHandles*)&this->randomTeleports;  // src: GUESS (medium) (TNAM handle array per header comment)
-    if (tnamHandles->entries) {
+    clib::BSTArray<TESForm *>* tnamHandles = &this->randomTeleports;  // src: GUESS (medium) (TNAM handle array per header comment)
+    if (tnamHandles->data) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)tnamHandles);
-        tnamHandles->count = 0;
+        tnamHandles->size = 0;
     }
     *tlsSlot = savedTag;
 
-    if (tnamHandles->entries) {
+    if (tnamHandles->data) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)tnamHandles);
-        tnamHandles->count = 0;
+        tnamHandles->size = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&tnamHandles->count);
+        BSTArrayBase_dtor_e0ca0(&tnamHandles->size);
     }
     BSTArrayHeapAllocator_dtor(tnamHandles);
 
@@ -1249,9 +1169,9 @@ unsigned int TESObjectDOOR::HandlePlayerTeleport(unsigned* ahActivatedDoor /* na
     RefRel rr;  // src: GUESS (medium) (RAII guard releasing the ref'd entry on exit)
     char* found = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(ahActivatedDoor, &found);
-    Struct_140283ad0_entry* entry = (Struct_140283ad0_entry*)found;  // src: GUESS (medium)
+    TESObjectREFR* entry = (TESObjectREFR*)found;  // src: GUESS (medium)
     rr.p = (char*)entry;
-    if (entry && entry->baseForm == key) {
+    if (entry && (char *)entry->data.objectReference == key) {
         if (!g_pPlayer->GetInterior()) {
             TESWorldSpace* worldSpace = g_pPlayer->GetWorldSpace();  // src: GUESS (medium)
             if (!TESWorldSpace_CantTravelFrom((char*)worldSpace)) {
@@ -1261,7 +1181,7 @@ unsigned int TESObjectDOOR::HandlePlayerTeleport(unsigned* ahActivatedDoor /* na
         }
         ((Struct_140283ad0_DAT_143230778*)g_pPlayer)->playerFlags |= 2;
         sub_1407556a0((char*)g_pPlayer);
-        Opaque_140283ad0_inner* inner = (Opaque_140283ad0_inner*)((char* (*)(char* a))TESObjectREFR_GetTeleport)((char*)entry);  // src: GUESS (low)
+        DoorTeleportData* inner = (DoorTeleportData*)((char* (*)(char* a))TESObjectREFR_GetTeleport)((char*)entry);  // src: GUESS (low)
         PlayerCharacter* player;  // src: GUESS (medium)
         if (inner) {
             TESObjectCELL* form = (TESObjectCELL*)DoorTeleportData_GetTeleportCell((int*)inner);  // src: GUESS (low)
@@ -1358,11 +1278,11 @@ void TESObjectDOOR::Destruct() {
 // static
 long long TESObjectDOOR::DoorTeleportPlayerArrivalCallback(void* ctx__p) {
     SKD_FN(140284040);
-    Struct_140284040_ctx* ctx /* src: GUESS (low) */ = (Struct_140284040_ctx*)ctx__p;
+    TESObjectREFR* ctx /* src: GUESS (low) */ = (TESObjectREFR*)ctx__p;
     long long ret;
     float pos[4];  // src: GUESS (medium) location copied for the callees
     int updateFlag;  // src: GUESS (low) out-param passed by address
-    TESObjectCELL* cell = (TESObjectCELL*)(*(char**)&g_pPlayer->parentCell);  // src: GUESS (medium)
+    TESObjectCELL* cell = g_pPlayer->parentCell;  // src: GUESS (medium)
     TESWorldSpace* worldSpace = g_pPlayer->GetWorldSpace();  // src: GUESS (medium)
     float angleZ = g_pPlayer->data.angle.z;  // src: GUESS (low)
     pos[0] = g_pPlayer->data.location.x;
@@ -1373,7 +1293,7 @@ long long TESObjectDOOR::DoorTeleportPlayerArrivalCallback(void* ctx__p) {
     ret = Actor_WarpTo(g_pPlayer, pos, angleZ, angleX, cell, worldSpace, 0);  // src: GUESS (low)
     if (ctx) {
         TESObjectDOOR_PlayerPullFollower();
-        ret = ctx->baseObject;
+        ret = (long long)ctx->data.objectReference;
         BGSSoundDescriptorForm* menuSound = (BGSSoundDescriptorForm*)((Struct_140284040_ret*)ret)->menuSound;  // src: GUESS (medium) passed to PlayMenuSound
         if (menuSound)
             ((void (*)(BGSSoundDescriptorForm* menuSound /* src: GUESS (medium) */))UIUtils_PlayMenuSound_92170)(menuSound);
@@ -1384,10 +1304,10 @@ long long TESObjectDOOR::DoorTeleportPlayerArrivalCallback(void* ctx__p) {
             if (ret) {
                 TESObjectCELL_SkipVisibleDistantFadeForLoadedCells();
                 updateFlag = 1;
-                Struct_140284040_camera* camera = (Struct_140284040_camera*)*(char**)&Main_spWorldRoot->camera;
+                NiCamera* camera = Main_spWorldRoot->camera;
                 TESWorldSpace* worldSpaceRef = g_pPlayer->GetWorldSpace();  // src: GUESS (low)
                 BGSTerrainManager* handle = TESWorldSpace_GetTerrainManager(worldSpaceRef);  // src: GUESS (low)
-                ret = BGSTerrainManager_Update(handle, &camera->position, &updateFlag);  // src: GUESS (low)
+                ret = BGSTerrainManager_Update(handle, &camera->world.translate, &updateFlag);  // src: GUESS (low)
                 goto LABEL_11;
             }
             if ((((char*)cell)[0x40] & 1) == 0)
@@ -1411,14 +1331,14 @@ LABEL_11:
 // static
 char TESObjectDOOR::CanActorIgnoreLock(Struct_140267bf0* context /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, void* ref__p, unsigned char checkMode /* src: GUESS (low) */, unsigned char checkSubMode /* src: GUESS (low) */) {
     SKD_FN(140284370);
-    Struct_140284370_ref* ref /* src: GUESS (low) */ = (Struct_140284370_ref*)ref__p;
+    TESObjectREFR* ref /* src: GUESS (low) */ = (TESObjectREFR*)ref__p;
     Opaque_140284370_ownerIdp* ownerIdp;  // src: GUESS (low)
     TESForm* ownerForm;  // src: GUESS (low)
     TESWorldSpace* ownerData;  // src: GUESS (low)
     TESForm* ownerTarget;  // src: GUESS (low)
     long long targetHandle;  // src: GUESS (low)
     // Ref-level flag 0x2 short-circuits the check as allowed.
-    if ((ref->baseForm->unkB0 & 2) != 0) return 1;
+    if ((((Struct_140284370_ref_unk40 *)ref->data.objectReference)->unkB0 & 2) != 0) return 1;
     if (!actor || !context) return 0;
     ownerIdp = (Opaque_140284370_ownerIdp*)((void* (*)(char*))TESObjectREFR_GetTeleport)((char*)ref);
     if (!ownerIdp) return DoorLock_CanActorIgnoreDoorLock_679c0(context, actor, checkMode, checkSubMode);
@@ -1428,7 +1348,7 @@ char TESObjectDOOR::CanActorIgnoreLock(Struct_140267bf0* context /* src: GUESS (
         if ((long long)actor != (*(long long*)&TESObjectREFR_pPlayerRefr)) return DoorLock_CanActorIgnoreDoorLock_679c0(context, actor, checkMode, checkSubMode);
         if (!((TESWorldSpace * (*)(void* idp)) DoorTeleportData_GetTeleportWorldSpace)(ownerIdp)) return DoorLock_CanActorIgnoreDoorLock_679c0(context, actor, checkMode, checkSubMode);
         {
-            TESObjectCELL* linkedData = (TESObjectCELL*)ref->parentCell;  // src: GUESS (low)
+            TESObjectCELL* linkedData = ref->parentCell;  // src: GUESS (low)
             long long objRef;
             if (!linkedData || (((char*)linkedData)[0x40] & 1) == 0) return DoorLock_CanActorIgnoreDoorLock_679c0(context, actor, checkMode, checkSubMode);  // src: GUESS (low)
             objRef = (long long)actor->data.objectReference;
@@ -1530,7 +1450,7 @@ long long TESObjectDOOR::AutoDoorCallback(BSFadeNode* refHandle /* src: GUESS (l
                         if (process) {
                             if (process->GetFadeState() != 4) {
                                 if (PlayerControls_IsActivateDisabled(PlayerControls_pInstance) ||
-                                    (((Struct_1402846b0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x40) == 0) {
+                                    (ControlMap_pInstance->enabledControls & 0x40) == 0) {
                                     if (((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 1) == 0) {
                                         if (mode) {
                                             if (forceFlag && mode == 1) {
@@ -1648,17 +1568,17 @@ void TESObjectDOOR::BreakTeleportLink(char* input /* src: GUESS (medium) */) {
     if (!lookup)
         return;
     unsigned handle = *(unsigned*)lookup;  // src: GUESS (medium)
-    Struct_140285360_object* resolved = 0;  // src: GUESS (medium)
+    TESObjectREFR* resolved = 0;  // src: GUESS (medium)
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&handle, &resolved);
-    Struct_140285360_object* object = resolved;  // src: GUESS (medium)
+    TESObjectREFR* object = resolved;  // src: GUESS (medium)
     if (object)
         TESObjectREFR_RemoveTeleport((char*)object);
     TESObjectREFR_RemoveTeleport(input);
     if (object) {
         // Refcount decrement; the release path runs when the count's low bits reach zero.
-        long newCount = _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) - 1;  // src: GUESS (medium)
+        long newCount = _InterlockedExchangeAdd((volatile long*)&object->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((newCount & 0x3FF) == 0)
-            ((NiRefObject*)&object->handleRef)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*object))->DeleteThis();
     }
 }
 
@@ -1698,12 +1618,12 @@ void TESObjectDOOR::fk03_SetFlag0x08(bool enable) {
 bool TESObjectDOOR::HasRandomTeleport(void* form__p) {
     SKD_FN(140284a90);
     char* self = (char*)this;
-    Struct_140284a90_form* form = (Struct_140284a90_form*)form__p;
+    TESObjectCELL* form = (TESObjectCELL*)form__p;
     if (!form)
         return false;
     uint8_t formType = form->formType;
     if (formType == 0x3C) {
-        if ((form->cellFlags & 1) == 0)
+        if (((*(unsigned char*)&form->cellFlags) & 1) == 0)
             return false;
     } else if (formType != 0x47) {
         return false;

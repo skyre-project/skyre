@@ -1,5 +1,6 @@
 // BGSProcedureWanderExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureWanderExecState.h
+#include <math.h>
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ActorValueOwner.h"
@@ -42,32 +43,6 @@ struct Struct_AddRef_a0_5 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140495370_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140495370_a0 {
-    unsigned char _pad_0[0x20];
-    unsigned char preferredTrisOnly;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140495370_eff: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140495370_eff {
-    unsigned char _pad_0[0x83];
-    signed char flags;  // 83  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140495370_eff) == 0x84, "Struct_140495370_eff layout");
-}
-
-namespace {
-// Struct_140495060_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140495060_this {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140495060_this) == 0x28, "Struct_140495060_this layout");
 }
 
 namespace {
@@ -164,7 +139,7 @@ inline float F(unsigned u) {
     c.u = u;
     return c.f;
 }
-inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+inline float Sqrt(float v) { return sqrtf(v); }
 inline float Max(float a, float b) { return a > b ? a : b; }
 // atomic release of an intrusive ref (count at +8); on the last release calls vtable slot 0 (deleting dtor) with 1.
 inline char Release(char* o) {
@@ -324,7 +299,6 @@ long long BGSProcedureWanderExecState::Process(char*** recPtr /* src: GUESS (med
 }
 
 // sub_140494ef0  name: BGSProcedureWanderExecState::~BGSProcedureWanderExecState  // src: GUESS (confidence: medium) (resets vptr twice, releases held sub-state and refcounted member at +0x18, returns base vtable)
-// BGSProcedureWanderExecState dtor-like teardown; resets vptr to IProcedureTreeExecState and releases members.
 void** BGSProcedureWanderExecState::Destruct() {
     SKD_FN(140494ef0);
     *((void**)this) = BGSProcedureWanderExecState_vftable;
@@ -388,7 +362,7 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)radius)->SaveGame)(radius, buf);
     }
     buf->SaveDataEndian(&this->delayTimer, 4);
-    buf->SaveDataEndian(((Struct_140495060_this*)this)->unk20, 1);
+    buf->SaveDataEndian(&this->preferredTrisOnly, 1);
     buf->SaveDataEndian(&this->minDist, 4);
     Guard g((char*)buf);
     PathingRequest* pathReq = this->pathRequest;  // src: GUESS (medium)
@@ -466,7 +440,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
         float retryTimer = this->delayTimer;
         if (retryTimer <= 0.0f) {
             if (shouldTrack) {
-                PathingRequest* pathRequest = (PathingRequest*)*(char**)&this->pathRequest;
+                PathingRequest* pathRequest = this->pathRequest;
                 if (((Struct_140495370_v34*)pathRequest)->unk13A) {
                     groundPoint[0] = pathRequest->goal.location.location.x;
                     groundPoint[1] = pathRequest->goal.location.location.y;
@@ -506,7 +480,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     actor->BuildRequest(&pathHolder, groundPoint, cell, worldSpace, arg, nullptr);
                     Release((char*)pathHolder);
                     char* eff = *(char**)&this->pathRequest;
-                    ((Struct_140495370_eff*)eff)->flags = (((Struct_140495370_eff*)eff)->flags & 0xfd) | 1;
+                    ((PathingRequest*)eff)->goal.location.clientData = (((PathingRequest*)eff)->goal.location.clientData & 0xfd) | 1;
                     BSPathingRequest* flagRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
                     SetFlag(flagRequest, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
 
@@ -534,7 +508,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     facePoint[0] = (sinAngle * dirX + cosAngle * dirY) * rnd2 * maxDistance + targetPosition[0];
                     facePoint[1] = y;
                     facePoint[2] = z;
-                    BSPathingGoal_SetPointToFace((char*)&((PathingRequest*)(*(char**)&this->pathRequest))->goal.targetPoint.x, facePoint, *(float*)fDefaultAngleTolerance * *(float*)kFloat_0p01745329, 1);
+                    BSPathingGoal_SetPointToFace((char*)&this->pathRequest->goal.targetPoint.x, facePoint, *(float*)fDefaultAngleTolerance * *(float*)kFloat_0p01745329, 1);
                     BSPathingRequest* goalHolder = (BSPathingRequest*)*(char**)&this->pathRequest;
                     AddRef((char*)goalHolder);
                     bool goalAccepted = Actor_SetPathfindingGoal_a56b0(actor, (char**)&goalHolder);
@@ -568,7 +542,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                 BSPathingLocation_assign(&pathingRequestClosePoint->minDistLoc[0], minDistSource);
                 BSPathingLocation_dtor_b6ab0(evaluationContext);
                 pathingRequestClosePoint->maxDistance = maxDistance;
-                pathingRequestClosePoint->preferredTrisOnly = ((Struct_140495370_a0*)this)->preferredTrisOnly;
+                pathingRequestClosePoint->preferredTrisOnly = this->preferredTrisOnly;
                 SetFlag(pathingRequestClosePoint, 0x10, sub_140673b20((char*)actor) != 0);
                 SetFlag(pathingRequestClosePoint, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
                 pathingRequestClosePoint->stochastic = 1;
@@ -607,7 +581,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
             actor->BuildRequest(&effectRequest, targetCoord, targetCell, targetWorld, searchRadius, nullptr);
             Release((char*)effectRequest);
             char* eff = *(char**)&this->pathRequest;
-            ((Struct_140495370_eff*)eff)->flags = (((Struct_140495370_eff*)eff)->flags & 0xfe) | 2;
+            ((PathingRequest*)eff)->goal.location.clientData = (((PathingRequest*)eff)->goal.location.clientData & 0xfe) | 2;
             BSPathingRequest* wanderRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
             SetFlag(wanderRequest, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
             BSPathingRequest* wanderHolder = (BSPathingRequest*)*(char**)&this->pathRequest;

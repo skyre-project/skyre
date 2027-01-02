@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatches a no-alloc functor via vtable at a3; forwards result or failure code to 0x1405f6f50/0x1405f7140.
 #include "types/Struct_1405759c0.h"
+#include "types/BNETRequester.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -12,14 +13,6 @@ struct Struct_140573d00_ret {
 };
 }
 
-namespace {
-// Struct_1405f3ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f3ee0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f3ee0_a1) == 0x10, "Struct_1405f3ee0_a1 layout");
-}
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -27,7 +20,7 @@ extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
 extern "C" char DAT_1418efac8[];
 extern "C" long long DAT_1431e0138;
 
-extern "C" long long sub_1405f3ee0(Struct_1405f3ee0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405759c0* object /* src: GUESS (low) */, void* srcName /* src: GUESS (medium) */) {
+extern "C" long long sub_1405f3ee0(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405759c0* object /* src: GUESS (low) */, void* srcName /* src: GUESS (medium) */) {
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         long long platformObject = g_pBSPlatform_BSBethesdaPlatform + (int)object->unk08;
         void* callbackStorage[9];
@@ -38,7 +31,7 @@ extern "C" long long sub_1405f3ee0(Struct_1405f3ee0_a1* self /* src: GUESS (medi
         if (r == -1)
             BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
         else
-            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)r);
+            BNETRequestList_Add((char*)&self->pendingRequests, requestCode, srcName, (void*)r);
         return r;
     } else {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 0x30);

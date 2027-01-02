@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShaderAccumulator.cpp.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSSpinLockState.h"
+#include "types/_nested.h"
 #include "types/BSRenderPass.h"
 #include "types/BSShaderProperty.h"
 #include "types/NiCamera.h"
@@ -17,14 +18,6 @@ struct BSShaderProperty;
 struct BSTriShape;
 struct NiCamera;
 struct BSSkyShader;
-namespace {
-// Struct_141520db0_guardObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141520db0_guardObj {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141520db0_guardObj) == 0x8, "Struct_141520db0_guardObj layout");
-}
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" char DAT_14369a278[];
 extern "C" char DAT_143331f40[];
@@ -91,7 +84,7 @@ unsigned int BSShaderAccumulator::SetupDepth(BSGeometry* geometry /* src: GUESS 
                 sub_1410106d0(BSGraphics_gRenderer, cached);
                 ((char*)this)[0x18 * slot + 0x84] = 1;
                 ((Struct_141520db0_this_a_e70*)&this->sunOcclusionTests[0])[slot].unk10 = 0;
-                Struct_141520db0_guardObj* guardObj = (Struct_141520db0_guardObj*)guard[0];  // src: GUESS (medium)
+                clib::BSSpinLock* guardObj = (clib::BSSpinLock*)guard[0];  // src: GUESS (medium)
                 if (guardObj) {
                     _mm_lfence();
                     if (*(volatile long*)&guardObj->owningThread == (long)GetCurrentThreadId()) {

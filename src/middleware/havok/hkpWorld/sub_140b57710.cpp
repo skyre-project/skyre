@@ -1,6 +1,7 @@
 // name: hkpWorld::updateCollisionFilterOnPhantom  // src: HAVOK_SDK (similar code, object vote 0.809, 2 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpWorld::updateCollisionFilterOnPhantom(hkpPhantom *,hkpUpdateCollectionFilterMode))
 // hkpWorld: recompute overlaps for a phantom/entity under a profiler marker stream, with a scrap-allocated pair list
 #include "types/hkpPhantom.h"
+#include "types/hkMemoryRouter.h"
 #include "types/hkpWorld.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -31,19 +32,6 @@ struct Struct_140b57710_off {
     unsigned char _pad_0[0x8];
     long long handle;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b57710_ts: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
-struct Struct_140b57710_ts {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-    unsigned char _pad_14[0x4];
-    long long cur;                    // 18
-    unsigned long long end;           // 20
-    long long firstNonLifoEnd;                    // 28
-};
-static_assert(sizeof(Struct_140b57710_ts) == 0x30, "Struct_140b57710_ts layout");
 }
 
 namespace {
@@ -122,14 +110,14 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* phantom /* src: GUESS 
         a.alloc = 0;
         a.n = n;
         if (n != 0) {
-            Struct_140b57710_ts* ts = (Struct_140b57710_ts*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            a.alloc = ts->cur;
+            hkMemoryRouter* ts = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            a.alloc = (long long)ts->stack.cur;
             unsigned sz = (n * 0x10 + 0x7f) & 0xffffff80;
             unsigned long long nx = (long long)(int)sz + a.alloc;
-            if (ts->slabSize < (int)sz || ts->end < nx)
+            if (ts->stack.slabSize < (int)sz || ((unsigned long long)ts->stack.end) < nx)
                 a.alloc = hkLifoAllocator_allocateFromNewSlab(ts, sz);  // retail 0x140b577dc: rcx = TLS lifo, edx = size
             else
-                ts->cur = nx;
+                ts->stack.cur = (void *)nx;
         }
         a.cap = n | 0x80000000;
         a.data = a.alloc;
@@ -165,12 +153,12 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* phantom /* src: GUESS 
         if (al == a.data) sz2 = 0;
         unsigned fsz = (a.n * 0x10 + 0x7f) & 0xffffff80;
         a.size = sz2;
-        Struct_140b57710_ts* ts = (Struct_140b57710_ts*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* ts = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         unsigned r8 = (fsz + 0xf) & 0xfffffff0;
-        if ((int)fsz > ts->slabSize || (long long)(int)r8 + al != ts->cur || ts->firstNonLifoEnd == al)
+        if ((int)fsz > ts->stack.slabSize || (long long)(int)r8 + al != (long long)ts->stack.cur || (long long)ts->stack.firstNonLifoEnd == al)
             hkLifoAllocator_slowBlockFree(ts, al, r8);
         else
-            ts->cur = al;
+            ts->stack.cur = (void *)al;
         a.size = 0;
         if ((int)a.cap >= 0)
             ((FreeFn)((void**)hkContainerHeapAllocator_s_alloc[0])[4])(hkContainerHeapAllocator_s_alloc, (void*)a.data, (a.cap & 0x3fffffff) << 4);

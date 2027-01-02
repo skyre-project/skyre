@@ -33,7 +33,6 @@ uint64_t* TESModelTri::SetModel(const char* model /* src: GUESS (medium) */) {
 }
 
 // sub_140390cc0  name: TESModelTri::TESModelTri  // src: FO4_PDB (TESModelTri::TESModelTri, vtref sim 1.00)
-// sub_140390cc0: TESModelTri constructor (base ctor call, vptr store, return this)
 TESModelTri* TESModelTri::Construct() {
     SKD_FN(140390cc0);
     this->TESModel::Construct();

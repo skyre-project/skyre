@@ -101,13 +101,6 @@ struct TextureSwap : ModelBase {
     }
 };
 }
-namespace {
-// Struct_1401edbc0_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401edbc0_hit {
-    unsigned char _pad_0[0x30];
-    int numAlternateTextures;  // 30  src: GUESS (low) (field of TESModelTextureSwap)
-};
-}
 extern "C" char DAT_1420db9f8[];
 extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
 extern "C" char* TESBipedModelForm_GetWorldTESModel_df810(TESForm* form, TESObjectREFR* ref);
@@ -125,10 +118,10 @@ TESModelTextureSwap* BGSModelMaterialSwap::Construct() {
 // static
 bool BGSModelMaterialSwap::HasMaterialSwap(TESForm* self, TESObjectREFR* key /* src: GUESS (low) */) {
     SKD_FN(1401edbc0);
-    Struct_1401edbc0_hit* hit = (Struct_1401edbc0_hit*)TESBipedModelForm_GetWorldTESModel_df810(self, key);  // src: GUESS (medium) (result of lookup call)
+    TESModelTextureSwap* hit = (TESModelTextureSwap*)TESBipedModelForm_GetWorldTESModel_df810(self, key);  // src: GUESS (medium) (result of lookup call)
     if (!hit) {
         // Fall back to an RTTI cast of self when the lookup misses.
-        hit = (Struct_1401edbc0_hit*)RTDynamicCast_a97da(self, (long)(intptr_t)hit, TESForm_TypeDescriptor, TESModelTextureSwap_TypeDescriptor, (int)(intptr_t)hit);
+        hit = (TESModelTextureSwap*)RTDynamicCast_a97da(self, (long)(intptr_t)hit, TESForm_TypeDescriptor, TESModelTextureSwap_TypeDescriptor, (int)(intptr_t)hit);
         if (!hit)
             return false;
     }

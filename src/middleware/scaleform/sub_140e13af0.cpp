@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140e13af0_v1) == 0x40, "Struct_140e13af0_v1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GLock_dtor();  // 140d6eb90
 
-extern "C" long long sub_140e13af0(char** self) {
+extern "C" void sub_140e13af0(char** self) {
     Struct_140e13af0_v1* object = (Struct_140e13af0_v1*)*self;
     long long result;
     if (object) {
@@ -45,7 +45,7 @@ extern "C" long long sub_140e13af0(char** self) {
         object->queueHead = 0;
         ((void (*)(void*))GLock_dtor)(object);
         GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-        return ((long long (*)(void*, void*))mm2->vtbl->Free)(mm2, object);
+        ((long long (*)(void*, void*))mm2->vtbl->Free)(mm2, object);
+        return;
     }
-    return result;
 }

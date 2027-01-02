@@ -71,7 +71,7 @@ struct BGSProcedureGuard : public BGSProcedureTyped {
     SKD_METHOD bool CheckGuardWarnTargets(Struct_140473420* arContext /* name src: FO4_PDB */, char* arFormList /* name src: FO4_PDB */);   // sub_140473420
     SKD_METHOD void ProcessTargetMovement(char*** args /* src: GUESS (low) */); // sub_140473620
     SKD_METHOD BGSProcedureGuard* DeletingDtor(unsigned int flags);       // sub_140473f20
-    static SKD_METHOD void InitSDM();                   // sub_140473540
+    static __declspec(noinline) void InitSDM();                   // sub_140473540
 };
 
 static_assert(sizeof(BGSProcedureGuard) == 0x38, "BGSProcedureGuard layout");

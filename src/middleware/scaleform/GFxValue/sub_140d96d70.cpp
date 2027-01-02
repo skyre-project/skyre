@@ -1,6 +1,8 @@
 // name: GFxEditTextCharacter::ProceedImageSubstitution  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.605, 4 matched callees agree; declared void GFxEditTextCharacter::ProceedImageSubstitution(GASFnCall const &,int,GASValue const *))
 // sub_140d96d70: Scaleform GFx TextField setImageSubstitutions element handler
 #include "types/GASFnCall.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASGlobalContext.h"
 #include "types/GFxImageResource.h"
 #include "types/GASValue.h"
 #include "types/GFxEditTextCharacter.h"
@@ -42,14 +44,6 @@ struct Struct_GetMemberBuiltin_xF0 {
 }
 
 namespace {
-// Struct_140d96d70_xF0: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d96d70_xF0 {
-    unsigned char _pad_0[0x520];
-    void* heap;  // 520  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d96d70_unk118: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d96d70_unk118 {
     unsigned char _pad_0[0x1C8];
@@ -81,16 +75,6 @@ struct Struct_140d96d70_d {
     float translateY;                        // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96d70_d) == 0x48, "Struct_140d96d70_d layout");
-}
-
-namespace {
-// Struct_140d96d70_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d96d70_r {
-    unsigned char _pad_0[0xF0];
-    unsigned char viewportTranslateX[0x24F0];        // F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieRoot)
-    unsigned int Flags;               // 25E0  src: GUESS (low) (field of GFxMovieRoot)
-};
-static_assert(sizeof(Struct_140d96d70_r) == 0x25E4, "Struct_140d96d70_r layout");
 }
 
 namespace {
@@ -247,7 +231,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
         Struct_140d96d70_imgObj* imgObj = (Struct_140d96d70_imgObj*)GASValue_ToObject(val, (long long*)(void*)call->Env);
         if (imgObj && (*(unsigned int (**)(long long))(imgObj->objectInterface + 0x10))((long long)&imgObj->objectInterface) == 0x1A) {
             GFxImageResource* bmpRes = imgObj->bmpRes;
-            void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)call->Env)->globalContext))->heap;
+            void* heap = ((GASGlobalContext*)(((Struct_140d96d70_unk30*)call->Env)->globalContext))->pHeap;
             void* mem = (*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0xD0, 0);
             if (mem)
                 imgRes = GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0);
@@ -315,7 +299,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
         ReleaseGASString((unsigned long long*)idStrObj);
     }
 
-    void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)call->Env)->globalContext))->heap;
+    void* heap = ((GASGlobalContext*)(((Struct_140d96d70_unk30*)call->Env)->globalContext))->pHeap;
     Struct_140d96d70_desc* desc = (Struct_140d96d70_desc*)(*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0x48, 0);
     if (desc) {
         desc->vtbl = vtbl_1418ef390;
@@ -363,7 +347,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
 
     Scaleform_Render_Text_DocView_ImageSubstitutor_AddImageDesc(docView, &substDef);
     ((Struct_140d96d70_unk118*)textField->textDocView)->documentFlags |= 2;
-    Struct_140d96d70_r* r = (Struct_140d96d70_r*)((long long (*)(long long*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((long long*)textField);
+    GFxMovieRoot* r = (GFxMovieRoot*)((long long (*)(long long*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((long long*)textField);
     if (r)
         r->Flags |= 0x400;
 

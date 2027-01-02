@@ -1,6 +1,7 @@
 // TESWaterReflections: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWaterReflections.h
 #include "types/SceneGraph.h"
+#include "types/BSFogProperty.h"
 #include "types/NiSourceTexture.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESWaterSystem.h"
@@ -27,9 +28,6 @@
 #include "types/NiAVObject.h"
 
 namespace {
-}
-
-namespace {
 // Struct_1405282a0_this_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405282a0_this_el {
     unsigned int sideIndex;                 // 00  src: GUESS (medium)
@@ -44,33 +42,6 @@ struct Struct_140527fe0_self_2 {
     long long unk58;  // 58
 };
 static_assert(sizeof(Struct_140527fe0_self_2) == 0x60, "Struct_140527fe0_self_2 layout");
-}
-
-namespace {
-// Struct_1405282a0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405282a0_unk20 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405282a0_unk20) == 0xF8, "Struct_1405282a0_unk20 layout");
-}
-
-namespace {
-// Struct_1405282a0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405282a0_n {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of BSCubeMapCamera)
-};
-static_assert(sizeof(Struct_1405282a0_n) == 0xC, "Struct_1405282a0_n layout");
-}
-
-namespace {
-// Struct_1405282a0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405282a0_r {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405282a0_r) == 0xF8, "Struct_1405282a0_r layout");
 }
 
 namespace {
@@ -104,25 +75,6 @@ static_assert(sizeof(Struct_140527fe0_self) == 0x80, "Struct_140527fe0_self layo
 }
 struct SceneGraph;
 
-namespace {
-// Struct_1405282a0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405282a0_inner {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405282a0_inner) == 0xF8, "Struct_1405282a0_inner layout");
-}
-
-namespace {
-// Struct_1405282a0_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405282a0_v25 {
-    unsigned char _pad_0[0x44];
-    float colorScaleRed;                        // 44  src: GUESS (low)
-    float colorScaleGreen;                        // 48  src: GUESS (low)
-    float colorScaleBlue;                        // 4C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405282a0_v25) == 0x50, "Struct_1405282a0_v25 layout");
-}
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_1418e5e58[];
 extern "C" long DAT_14331c620;
@@ -327,7 +279,7 @@ char TESWaterReflections::Update() {
         PlayerCharacter* playerChar = g_pPlayer;
         if (playerChar->Get3D2()) {
             PlayerCharacter* g778_2 = g_pPlayer;
-            Struct_1405282a0_r* r = (Struct_1405282a0_r*)g778_2->Get3D2();
+            NiAVObject* r = g778_2->Get3D2();
             r->flags |= 1u;
         }
 
@@ -336,11 +288,11 @@ char TESWaterReflections::Update() {
         g5e8->waterVisible = 0;
         for (uint32_t i = 0; i < g5e8->waterObjects.size; ++i) {
             Struct_1405282a0_elem* elem = (Struct_1405282a0_elem*)((char**)(g5e8->waterObjects.data))[i];
-            ((Struct_1405282a0_unk20*)elem->geometry)->flags |= 1u;
+            ((NiAVObject*)elem->geometry)->flags |= 1u;
         }
 
         if (!self_->cubeMapCamera) {
-            Struct_1405282a0_n* n = (Struct_1405282a0_n*)(new HeapObj1C8());
+            BSCubeMapCamera* n = (BSCubeMapCamera*)(new HeapObj1C8());
             BSCubeMapCamera* old = self_->cubeMapCamera;
             if (((char*)old) != (char*)n) {
                 if (n) {
@@ -419,12 +371,12 @@ char TESWaterReflections::Update() {
 
         if ((*(uint8_t*)&this->flags & 0x10) != 0) {
             float* rawFloats = (float*)g_tes->sky;
-            Struct_1405282a0_v25* fogStruct = (Struct_1405282a0_v25*)*(char**)&g_pMainShadowSceneNode->fogProperty;
-            __m128 warmVec = _mm_set_ss(fogStruct->colorScaleRed * ((Sky*)rawFloats)->skyColor[3].red);
+            BSFogProperty* fogStruct = g_pMainShadowSceneNode->fogProperty;
+            __m128 warmVec = _mm_set_ss(fogStruct->farColor.red * ((Sky*)rawFloats)->skyColor[3].red);
             __m128 shiftVecA = _mm_shuffle_ps(warmVec, warmVec, 0xE1);
-            shiftVecA = _mm_move_ss(shiftVecA, _mm_set_ss(fogStruct->colorScaleGreen * ((Sky*)rawFloats)->skyColor[3].green));
+            shiftVecA = _mm_move_ss(shiftVecA, _mm_set_ss(fogStruct->farColor.green * ((Sky*)rawFloats)->skyColor[3].green));
             __m128 shiftVecB = _mm_shuffle_ps(shiftVecA, shiftVecA, 0xC6);
-            shiftVecB = _mm_move_ss(shiftVecB, _mm_set_ss(fogStruct->colorScaleBlue * ((Sky*)rawFloats)->skyColor[3].blue));
+            shiftVecB = _mm_move_ss(shiftVecB, _mm_set_ss(fogStruct->farColor.blue * ((Sky*)rawFloats)->skyColor[3].blue));
             __m128 clearVec = _mm_shuffle_ps(shiftVecB, shiftVecB, 0x27);
             clearVec = _mm_move_ss(clearVec, _mm_set_ss(kFloat_1_copy10));
             _mm_storeu_ps((float*)&self_->cubeMapCamera->silhouetteColor, _mm_shuffle_ps(clearVec, clearVec, 0x39));
@@ -467,7 +419,7 @@ char TESWaterReflections::Update() {
             PlayerCharacter* g778_4 = g_pPlayer;
             if (g778_4->Get3D2()) {
                 PlayerCharacter* g778_5 = g_pPlayer;
-                Struct_1405282a0_r* r = (Struct_1405282a0_r*)g778_5->Get3D2();
+                NiAVObject* r = g778_5->Get3D2();
                 r->flags &= ~1u;
             }
         }
@@ -476,7 +428,7 @@ char TESWaterReflections::Update() {
         *(uint8_t*)&g5e8_2->waterVisible = savedBA;
         for (uint32_t k = 0; k < g5e8_2->waterObjects.size; ++k) {
             Struct_1405282a0_elem* elem = (Struct_1405282a0_elem*)((char**)(*(char**)&g5e8_2->waterObjects.data))[k];
-            Struct_1405282a0_inner* inner = (Struct_1405282a0_inner*)elem->geometry;
+            NiAVObject* inner = (NiAVObject*)elem->geometry;
             if (savedBA) {
                 inner->flags &= ~1u;
             } else {

@@ -31,8 +31,7 @@ struct SpinCount_140ec09d0 {
 }
 
 // sub_140ec0160  name: BSSystemFileAsyncFunctor::`scalar deleting destructor'  // src: FO4_PDB (BSSystemFileAsyncFunctor::`scalar deleting destructor', vtable sim 0.73)
-// sub_140ec0160 -- BSSystemFileAsyncFunctor scalar deleting destructor (0x30 bytes): reset vptr,
-// free the storage when bit0 of flags is set.
+// sub_140ec0160: Destroys the object; the caller's flag says whether its memory is freed too.
 BSSystemFileAsyncFunctor* BSSystemFileAsyncFunctor::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140ec0160);
     *((void**)this) = vtbl_141a42c70;

@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/UI_element.h"
 
+struct UI_bottomBar;
 struct UI_page;
 
 struct Opaque_1415f2490_query;  // classhdr: method type
@@ -60,7 +61,7 @@ struct UI_page : public UI_element {
 
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    void* bottomBar;                          // 58  // src: GUESS (confidence: medium) (the page's setup creates a bottom bar and keeps it here)
+    UI_bottomBar* bottomBar;                  // 58  // src: GUESS (confidence: medium) (the page's setup creates a bottom bar and keeps it here)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD UI_page* Construct();                    // sub_1415f29d0

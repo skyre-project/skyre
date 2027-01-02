@@ -41,64 +41,9 @@ struct Struct_1407bc2c0_handleOut {
 };
 }
 
-namespace {
-// Struct_1407bc2c0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bc2c0_entry_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bc2c0_entry_2) == 0x30, "Struct_1407bc2c0_entry_2 layout");
-}
-
-namespace {
-// Struct_1407bc2c0_managed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bc2c0_managed {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bc2c0_managed) == 0x2C, "Struct_1407bc2c0_managed layout");
-}
-
-namespace {
-// Struct_1407bce20_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bce20_entryRef {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407bce20_entryRef) == 0x78, "Struct_1407bce20_entryRef layout");
-}
-
-namespace {
-// Struct_1407bc2c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bc2c0_entry {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bc2c0_entry) == 0x28, "Struct_1407bc2c0_entry layout");
-}
-
-namespace {
-// Struct_1407bc590_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bc590_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407bc590_unk20) == 0x10, "Struct_1407bc590_unk20 layout");
-}
-
 // Opaque_1407bc700_dst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407bc700_dst;
 
-namespace {
-// Struct_1407bc590_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bc590_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1407bc590_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bc590_refObj) == 0x30, "Struct_1407bc590_refObj layout");
-}
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void dtor_140ce0cb0(void*);
@@ -236,7 +181,6 @@ struct TESObjectREFR;
 extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*) throw(...);  // 140302050
 
 // sub_1407bc0f0  name: PatrolActorPackageData::PatrolActorPackageData  // src: LE_MAP (??0PatrolActorPackageData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407bc0f0 -- PatrolActorPackageData constructor.
 void* PatrolActorPackageData::Construct() {
     SKD_FN(1407bc0f0);
     return new ((void*)this) PAPD;
@@ -350,7 +294,7 @@ unsigned char PatrolActorPackageData::SetNextReferenceForPatrol(char forward /* 
                     char* entries = (char*)self->references.data;  // src: GUESS (medium)
                     char* handleOut = 0;  // src: GUESS (medium)
                     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(entries + offset), &handleOut);
-                    Struct_1407bc2c0_entry* entry = (Struct_1407bc2c0_entry*)handleOut;  // src: GUESS (medium)
+                    TESObjectREFR* entry = (TESObjectREFR*)handleOut;  // src: GUESS (medium)
                     BaseExtraList* entryForm = (BaseExtraList*)(handleOut ? (char*)&((Struct_1407bc2c0_handleOut*)handleOut)->extraList[0] : 0);  // src: GUESS (medium)
                     if (i == self->currentReference) {
                         if (handleOut) {
@@ -360,29 +304,29 @@ unsigned char PatrolActorPackageData::SetNextReferenceForPatrol(char forward /* 
                         }
                     } else {
                         bool keep = true;  // src: GUESS (medium)
-                        Struct_1407bc2c0_managed* managed;  // src: GUESS (medium)
+                        Actor* managed;  // src: GUESS (medium)
                         if (entryForm) {
                             managed = 0;
                             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->actor, (char**)&managed);
                             flags |= 1;
-                            if (ExtraDataList_GetPatrolRefCanBeUsedBy((ExtraDataList*)entryForm, (Actor*)managed))
+                            if (ExtraDataList_GetPatrolRefCanBeUsedBy((ExtraDataList*)entryForm, managed))
                                 keep = false;
                         }
                         if (flags & 1) {
                             flags &= ~1;
                             if (managed) {
-                                BSHandleRefObject* managedRefBase = (BSHandleRefObject*)&managed->handleRefObject;  // src: GUESS (medium)
-                                if (((_InterlockedExchangeAdd((volatile long*)&managed->refCount, -1) - 1) & 0x3FF) == 0)
+                                BSHandleRefObject* managedRefBase = &static_cast<BSHandleRefObject&>(*managed);  // src: GUESS (medium)
+                                if (((_InterlockedExchangeAdd((volatile long*)&managed->_refCount, -1) - 1) & 0x3FF) == 0)
                                     ((void (*)(void*))(*(BSHandleRefObject_vtbl**)managedRefBase)->DeleteThis)(managedRefBase);
-                                entry = (Struct_1407bc2c0_entry*)handleOut;
+                                entry = (TESObjectREFR*)handleOut;
                             }
                         }
                         unsigned nextPending = pending - 1;  // src: GUESS (low)
                         if (!keep)
                             nextPending = pending;
                         pending = nextPending;
-                        if (entry && ((_InterlockedExchangeAdd((volatile long*)((Struct_1407bc2c0_entry_2*)entry)->refCount, -1) - 1) & 0x3FF) == 0)
-                            ((NiRefObject*)&entry->handleRefObject)->DeleteThis();
+                        if (entry && ((_InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) - 1) & 0x3FF) == 0)
+                            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*entry))->DeleteThis();
                     }
                     ++i;
                     offset += 4;
@@ -431,14 +375,14 @@ void PatrolActorPackageData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* nam
         unsigned long long remainingCount = count;  // src: GUESS (medium) (loop counter)
         do {
             unsigned handleId = *(unsigned*)(byteOffset + *(char**)handleListField);  // src: GUESS (medium) (handle id read from list)
-            Struct_1407bc590_refObj* refObject = 0;  // src: GUESS (medium) (object returned by lookup)
+            TESObjectREFR* refObject = 0;  // src: GUESS (medium) (object returned by lookup)
             BSPointerHandleManagerInterface_GetSmartPointer(&handleId, (char**)&refObject);
-            Struct_1407bc590_refObj* refObj = refObject;  // src: GUESS (medium) (same object as refObject, typed as pointer)
+            TESObjectREFR* refObj = refObject;  // src: GUESS (medium) (same object as refObject, typed as pointer)
             BGSSaveGameBuffer_SaveFormID_39b00(apSaveGameBuffer, (unsigned long long)refObject, 0);
             if (refObj) {
                 // release the ref-counted object when its refcount drops to zero
-                if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3ff) == 0)
-                    ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+                if ((_InterlockedDecrement((volatile long*)&refObj->_refCount) & 0x3ff) == 0)
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
             }
             byteOffset += 4;
             --remainingCount;
@@ -611,9 +555,9 @@ bool PatrolActorPackageData::SetCurrentReference(int index /* src: GUESS (medium
             char* entry = nullptr;  // src: GUESS (medium)
             RefGuard entryGuard{nullptr};  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(&arr[clamped], &entry);
-            Struct_1407bce20_entryRef* entryRef = (Struct_1407bce20_entryRef*)entry;  // src: GUESS (medium)
+            TESObjectREFR* entryRef = (TESObjectREFR*)entry;  // src: GUESS (medium)
             entryGuard.p = (char*)entryRef;
-            if (entryRef && (&entryRef->extraList) != nullptr) {
+            if (entryRef && ((unsigned char(*)[8])&entryRef->extraList) != nullptr) {
                 Actor* targetKey = (Actor*)target;  // src: GUESS (low)
                 if (ExtraDataList_GetPatrolRefCanBeUsedBy((ExtraDataList*)&entryRef->extraList, targetKey)) {
                     PatrolActorPackageData_ClearReservedPatrolRef(this);

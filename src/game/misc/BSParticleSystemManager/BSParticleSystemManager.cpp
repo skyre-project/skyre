@@ -2,6 +2,7 @@
 // Layout: types/BSParticleSystemManager.h
 #include "mem_context.h"
 #include "types/Struct_140ff0110.h"
+#include "engine_views.h"
 #include "types/Struct_140ec39f0.h"
 #include "types/Struct_140fef310.h"
 #include "types/MemoryManager.h"
@@ -32,50 +33,12 @@ struct Struct_SmartPtr_a0_2 {
 }
 
 namespace {
-// Struct_140fef480_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fef480_subobj {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fef480_subobj) == 0x18, "Struct_140fef480_subobj layout");
-}
-
-namespace {
-// Struct_140fef790_refreshed: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fef790_refreshed {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fef790_refreshed) == 0x10, "Struct_140fef790_refreshed layout");
-}
-
-namespace {
 // Struct_140fefda0_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fefda0_handle {
     unsigned char _pad_0[0x28];
     char* particleSystem;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fefda0_handle) == 0x30, "Struct_140fefda0_handle layout");
-}
-
-namespace {
-// Struct_140fef850_detached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fef850_detached {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140fef850_detached) == 0x10, "Struct_140fef850_detached layout");
-}
-
-namespace {
-// Struct_140fef950_childOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fef950_childOut {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140fef950_childOut) == 0x10, "Struct_140fef950_childOut layout");
 }
 
 namespace {
@@ -242,7 +205,7 @@ struct SpinLockGuard {
 };
 
 struct RefObj {
-    Struct_140fef790_refreshed* vtbl;
+    CountedObject* vtbl;
     volatile long refCount;
 };
 
@@ -449,14 +412,6 @@ struct LockGuard_140ff03c0 {
 };
 }
 namespace {
-// Struct_140ff0530_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff0530_obj_2 {
-    unsigned char _pad_0[0x192];
-    char isWorldspace;  // 192  src: GUESS (low) (field of NiParticleSystem)
-};
-static_assert(sizeof(Struct_140ff0530_obj_2) == 0x193, "Struct_140ff0530_obj_2 layout");
-}
-namespace {
 // Struct_140ff0530_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff0530_unk00 {
     unsigned char _pad_0[0x10];
@@ -484,17 +439,6 @@ static_assert(sizeof(Struct_140ff0530_cursor) == 0x10, "Struct_140ff0530_cursor 
 }
 // Opaque_140ff0530_gate: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ff0530_gate;
-namespace {
-// Struct_140ff0530_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ff0530_children {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140ff0530_children) == 0x128, "Struct_140ff0530_children layout");
-}
 namespace {
 // Struct_140ff0530_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff0530_chain {
@@ -549,27 +493,6 @@ struct Struct_140ff0440_cur {
 };
 static_assert(sizeof(Struct_140ff0440_cur) == 0x98, "Struct_140ff0440_cur layout");
 }
-namespace {
-// Struct_140ff0440_child_list_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff0440_child_list_owner {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140ff0440_child_list_owner) == 0x128, "Struct_140ff0440_child_list_owner layout");
-}
-namespace {
-// Struct_140ff0440_vtbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ff0440_vtbl {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-};
-static_assert(sizeof(Struct_140ff0440_vtbl) == 0x20, "Struct_140ff0440_vtbl layout");
-}
-
 // sub_140fef310  name: BSParticleSystemManager::CreateClone  // src: LE_MAP (?CreateClone@BSParticleSystemManager@@UAEPAVNiObject@@AAVNiCloningProcess@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Allocates and initializes a BSParticleSystemManager (0x148 bytes) under a TLS tag scope; returns it or null.
 void* BSParticleSystemManager::CreateClone(NiCloningProcess* ctx /* src: GUESS (low) */) {
@@ -606,9 +529,9 @@ BSParticleSystemManager* BSParticleSystemManager::Construct() {
     SKD_FN(140fef480);
     NiNode_Ctor((Node*)this, 0);
     *(void**)this = BSParticleSystemManager_vftable;
-    Struct_140fef480_subobj* subobj = (Struct_140fef480_subobj*)&this->addQueue;  // src: GUESS (medium) inline sub-object at +0x128, no header member
+    clib::BSTArray<void>* subobj = &this->addQueue;  // src: GUESS (medium) inline sub-object at +0x128, no header member
     BSTArrayHeapAllocator_ctor((char*)subobj);
-    BSTArrayBase_ctor((char*)&subobj->arraySize);
+    BSTArrayBase_ctor((char*)&subobj->size);
     void** alloc = (void**)MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium) 8-byte allocation stored at +0x140
     if (alloc)
         *alloc = 0;
@@ -703,13 +626,13 @@ void BSParticleSystemManager::DetachChild1(NiAVObject* child /* src: GUESS (medi
     Obj* newRef = refreshed;  // src: GUESS (medium) new holder
     if (oldRef != refreshed) {
         if (refreshed)
-            _InterlockedIncrement((volatile long*)((Struct_140fef790_refreshed*)refreshed)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)refreshed)->refCount);
         *outRef = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldRef)->_refCount, -1) == 1)  // src: GUESS (confidence: medium) (read off the code: oldRef -> NiRefObject)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
     Obj* tmpRef = refreshed;  // src: GUESS (low) temp copy for the release below
-    if (refreshed && _InterlockedExchangeAdd((volatile long*)((Struct_140fef790_refreshed*)refreshed)->refCount, -1) == 1)
+    if (refreshed && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)refreshed)->refCount, -1) == 1)
         ((NiRefObject*)tmpRef)->DeleteThis();
     BSReadWriteLock_UnlockForWrite(ParticleSystemManagerLock);
 }
@@ -717,7 +640,7 @@ void BSParticleSystemManager::DetachChild1(NiAVObject* child /* src: GUESS (medi
 // sub_140fef850  name: BSParticleSystemManager::DetachChildAt2  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x3a of NiNode; the name our header has for it from CommonLib; LE: DetachChildAt)
 long long BSParticleSystemManager::DetachChildAt2(ptrdiff_t idx /* src: GUESS (medium) */) {
     SKD_FN(140fef850);
-    Struct_140fef850_detached* detached = 0;  // src: GUESS (medium)
+    CountedObject* detached = 0;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
     {
         result = ((long long (*)(void*, long long, void**))(*(const BSParticleSystemManager_vtbl**)this)->DetachChildAt1)(this, idx, (void**)&detached);
@@ -758,7 +681,7 @@ void BSParticleSystemManager::DetachChildAt1(unsigned int idx /* src: GUESS (med
 // sub_140fef950  name: BSParticleSystemManager::SetAt2  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x3c of NiNode; the name our header has for it from CommonLib; LE: SetAt)
 __int64 BSParticleSystemManager::SetAt2(Opaque_140fef950_idx* idx /* src: GUESS (low) */, NiAVObject* child /* src: GUESS (medium) */) {
     SKD_FN(140fef950);
-    Struct_140fef950_childOut* childOut = 0;  // out-param of SetAt1; holds a refcounted object (src: GUESS (low))
+    CountedObject* childOut = 0;  // out-param of SetAt1; holds a refcounted object (src: GUESS (low))
     __int64 result;
     // SetAt1 is called through a cast: the slot is reached with one extra trailing argument, which must stay.
     result = ((__int64 (*)(void*, void*, void*, void**, size_t))(*(const BSParticleSystemManager_vtbl**)this)->SetAt1)(this, idx, child, (void**)&childOut, -2);
@@ -898,7 +821,7 @@ __int64 BSParticleSystemManager::QueueMPS(Struct_140ff0110* ownedPtr /* src: GUE
 }
 
 // sub_140ff08d0  name: BSParticleSystemManager::`scalar deleting destructor'  // src: LE_MAP (??_GBSParticleSystemManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BSParticleSystemManager; was: BSParticleSystemManager::~BSParticleSystemManager (src: FNV_XBOX_PDB))
-// sub_140ff08d0: BSParticleSystemManager scalar deleting destructor
+// sub_140ff08d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSParticleSystemManager* BSParticleSystemManager::DeletingDtor(unsigned int flags) {
     SKD_FN(140ff08d0);
     BSParticleSystemManager_140ff08d0* self = (BSParticleSystemManager_140ff08d0*)this;
@@ -1121,7 +1044,7 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
     Opaque_140ff0530_gate* gate = (Opaque_140ff0530_gate*)((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->AsParticlesGeom)(obj);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     if (gate) {
         if (((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->GetRTTI)(obj) == (void*)NiParticleSystem_ms_RTTI) {  // class: GUESS (confidence: medium) (read, not recorded)
-            if ((((Struct_140ff0530_obj_2*)obj)->isWorldspace)) {
+            if ((((NiParticleSystem*)obj)->isWorldspace)) {
                 Struct_140ff0530_chain* chain = (Struct_140ff0530_chain*)obj->controllers;  // src: GUESS (low)
                 if (chain) {
                     while ((*(void* (**)(void*))(chain->vtbl)->unk10)(chain) != (void*)g_strBSPSysMultiTargetEmitterCtlr) {
@@ -1147,13 +1070,13 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
         return 0;
     }
     // Non-gated path: recurse into every child; any false child fails the whole subtree.
-    Struct_140ff0530_children* children = (Struct_140ff0530_children*)((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->AsNode)(obj);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+    NiNode* children = (NiNode*)((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->AsNode)(obj);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (children) {
-        unsigned childCount = children->childCount;  // src: GUESS (medium)
+        unsigned childCount = children->children.freeIdx;  // src: GUESS (medium)
         unsigned idx = 0;  // src: GUESS (medium)
         if (childCount) {
             for (size_t offset = 0;; offset += 8) {
-                NiAVObject* child = (NiAVObject*)(*(void**)(offset + (char*)children->children));  // src: GUESS (medium)
+                NiAVObject* child = (NiAVObject*)(*(void**)(offset + (char*)children->children.data));  // src: GUESS (medium)
                 if (child) {
                     if (!BSParticleSystemManager_CheckEmitterRecurse(child, target)) break;
                 }
@@ -1189,20 +1112,20 @@ char BSParticleSystemManager::ReplaceEmitterRecurse(NiParticleSystem* self /* sr
     if (!self)
         return 0;
     NiParticles* hit = (*(const NiParticleSystem_vtbl**)(self))->AsParticlesGeom(self);  // src: GUESS (low)
-    Struct_140ff0440_vtbl* vtbl = (Struct_140ff0440_vtbl*)*(char**)self;  // src: GUESS (medium)
+    NiParticleSystem_vtbl* vtbl = (NiParticleSystem_vtbl*)*(char**)self;  // src: GUESS (medium)
     if (!hit) {
         // no direct hit: descend into the child container and recurse into each child
-        Struct_140ff0440_child_list_owner* subtree = (Struct_140ff0440_child_list_owner*)((char* (*)(char*))(*(const NiParticleSystem_vtbl**)((char*)self))->AsNode)((char*)self);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        Struct_140ff0440_child_list_owner* child_list_owner = subtree;  // src: GUESS (low)
+        NiNode* subtree = (NiNode*)((char* (*)(char*))(*(const NiParticleSystem_vtbl**)((char*)self))->AsNode)((char*)self);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+        NiNode* child_list_owner = subtree;  // src: GUESS (low)
         if (!subtree)
             return 1;
-        unsigned childCount = subtree->childCount;  // src: GUESS (medium)
+        unsigned childCount = subtree->children.freeIdx;  // src: GUESS (medium)
         unsigned index = 0;  // src: GUESS (medium)
         if (childCount == 0)
             return 1;
         // walk the child array; recurse into every non-null child
         for (size_t byteOff = 0;; byteOff += 8) {
-            NiParticleSystem* child = (NiParticleSystem*)*(char**)((char*)child_list_owner->children + byteOff);  // src: GUESS (medium)
+            NiParticleSystem* child = (NiParticleSystem*)*(char**)((char*)child_list_owner->children.data + byteOff);  // src: GUESS (medium)
             if (child) {
                 if (!BSParticleSystemManager_ReplaceEmitterRecurse(child, value))
                     return 0;

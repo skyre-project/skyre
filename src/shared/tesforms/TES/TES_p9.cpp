@@ -29,14 +29,6 @@
 struct TESDataHandler;
 // Opaque_1401a73e0_g: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a73e0_g;
-namespace {
-// Struct_1401a73e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401a73e0_node {
-    void* entry;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a73e0_node) == 0x10, "Struct_1401a73e0_node layout");
-}
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(void*, u64, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, int, int, int);  // 140639f00
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(void*, u64, int);  // 140639a80
@@ -68,14 +60,6 @@ struct TmpArr {
         BSTArrayHeapAllocator_dtor(&data);
     }
 };
-namespace {
-// Struct_1401a7980_asObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a7980_asObj {
-    unsigned char _pad_0[0x38];
-    unsigned char graphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a7980_asObj) == 0x40, "Struct_1401a7980_asObj layout");
-}
 extern "C" void TESObjectCELL_UpdateSoundAttachments(void*);  // 1402c0f80
 extern "C" void LoadedAreaBound_Clear(void*);  // 140400d80
 extern "C" void BSTArrayBase_InitialReserve(void*, void*, int, int);  // 140ce09f0
@@ -141,8 +125,8 @@ void TES::SaveGame(BGSSaveGameBuffer* ar) {
     u64 zero = 0;  // src: GUESS (medium) (zero constant used as the empty cell id)
     u32 mark = ar->StartVariableSizedValue();  // src: GUESS (low) (marker returned by the writer, reused as a count slot)
     unsigned written = 0;  // src: GUESS (medium) (count of keyed entries written)
-    for (Struct_1401a73e0_node* node = (Struct_1401a73e0_node*)&this->deadCount; node != 0; node = (Struct_1401a73e0_node*)node->next) {  // src: GUESS (medium) (walks the keyed list at +0x150)
-        u64* entry = (u64*)node->entry;  // src: GUESS (medium) (keyed entry payload)
+    for (clib::BSSimpleList<void *>* node = &this->deadCount; node != 0; node = node->next) {  // src: GUESS (medium) (walks the keyed list at +0x150)
+        u64* entry = (u64*)node->item;  // src: GUESS (medium) (keyed entry payload)
         if (entry != 0) {
             BGSSaveGameBuffer_SaveFormID_39b00(ar, entry[0], 0);
             BGSSaveGameBuffer_SaveDataEndian(ar, entry + 1, 2, 2, 0);
@@ -333,10 +317,10 @@ void TES::FinishLoadGame() {
                     if (slot != 0xffffffff) aS.data[slot] = parent;
                 }
             have:
-                Struct_1401a7980_asObj* asObj = 0;  // src: GUESS (medium) reference if its type tag is '>'
-                if (*(char*)((char*)r + 0x1a) == '>') asObj = (Struct_1401a7980_asObj*)r;
+                TESObjectREFR* asObj = 0;  // src: GUESS (medium) reference if its type tag is '>'
+                if (*(char*)((char*)r + 0x1a) == '>') asObj = r;
                 if (asObj != 0 && *(u64*)((char*)asObj + 0xf8) != 0) {
-                    IAnimationGraphManagerHolder_RevertAnimationGraphManager(&asObj->graphHolder);
+                    IAnimationGraphManagerHolder_RevertAnimationGraphManager(&static_cast<IAnimationGraphManagerHolder&>(*asObj));
                     AIProcess_InitActorAnimPose(*(u64*)((char*)asObj + 0xf8), asObj);
                 }
             }
@@ -442,7 +426,7 @@ enum CellPart : unsigned { kLand = 2,
                            kMultiBounds = 7 };  // src: GUESS (medium)
 __forceinline NiNode* PartOf(TESObjectCELL* cell, CellPart part) {
     NiNode* const node = (NiNode*)TESObjectCELL_Get3D(cell);
-    return node && node->children.size > part ? (NiNode*)((NiAVObject**)node->children.data)[part] : nullptr;
+    return node && node->children.size > part ? (NiNode*)node->children.data[part] : nullptr;
 }
 template <class Visit>
 __forceinline void ForEachChild(NiNode* node, Visit visit) {

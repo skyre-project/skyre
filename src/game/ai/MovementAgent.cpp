@@ -3,17 +3,10 @@
 #include "types/MovementAgentPathFollowerVirtual.h"
 #include "types/MovementAgent.h"
 #include "skd_ints.h"
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 
 extern "C" char DAT_141ac6210[];
-extern "C" char DAT_141ac4278[];
-extern "C" void IMovementInterface_dtor_b6a50(void);  // 1417b6a50
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" int DAT_143350a60;
-extern "C" void* DAT_143350a58;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_14079beb0: constructs two sub-objects at this+0x0 and this+0x50, sets the global back-pointer, and links them.
 namespace {
@@ -69,20 +62,12 @@ MovementAgent* MovementAgent::Construct() {
     this->_refCount = 0;
     *(void**)this = MovementAgent_vftable;
     // Thread-safe magic static: first caller runs the initialiser and registers the atexit dtor.
-    if (MovementArbiter_ctor_207f0_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MovementArbiter_ctor_207f0_guard);
-        if (MovementArbiter_ctor_207f0_guard == -1) {
-            g_NullMovementState = NullMovementState_vftable;
-            crt_atexit(IMovementInterface_dtor_b6a50);
-            crt_Init_thread_footer(&MovementArbiter_ctor_207f0_guard);
-        }
-    }
-    *(void**)&this->movementState = &g_NullMovementState;
+    *(void**)&this->movementState = GetNullMovementState();
     return this;  // src: GUESS (low)
 }
 
 // sub_1412204c0  name: MovementAgent::~MovementAgent  // src: GUESS (confidence: high) (scalar deleting dtor: vftable store, optional free of 0x18 bytes)
-// MovementAgent scalar deleting destructor: set vftable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementAgent* MovementAgent::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1412204c0);
     *((void**)this) = MovementAgent_vftable;

@@ -2,6 +2,9 @@
 // Layout: types/Actor.h
 // Part 16: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/CombatState.h"
+#include "engine_views.h"
+#include "types/CombatGroup.h"
+#include "types/TESCameraState.h"
 #include "types/CombatSearchLocation.h"
 #include "types/RefrInteraction.h"
 #include <xmmintrin.h>
@@ -55,6 +58,8 @@
 #include "types/CombatController.h"
 #include "types/TESCombatStyle.h"
 #include "types/CombatBlackboard.h"
+#include "array_add_item.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/MiddleHighUtil.h"
@@ -122,7 +127,7 @@ struct BlockRef {
     }
 };
 
-// Entries are 0x78 bytes; marks the owner's flag word dirty when the entry's kind is 0x1a or 0x1f.
+// Marks the owner of the entry for an update when the entry is of one of two kinds.
 __forceinline void MarkEntry(char* block /* src: GUESS (medium) */, long long idx /* src: GUESS (medium) */) {
     if (block && (int)idx != -1) {
         char* entry = block + idx * 0x78;  // src: GUESS (medium)
@@ -147,14 +152,6 @@ extern "C" char* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned DAT_143230774;
 
-namespace {
-// Struct_14074a1a0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14074a1a0_state {
-    unsigned char _pad_0[0x18];
-    unsigned int cameraStateId;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14074a1a0_state) == 0x1C, "Struct_14074a1a0_state layout");
-}
 extern "C" char DAT_1420b763c;
 extern "C" int DAT_143275610;
 extern "C" float DAT_1420b7634;
@@ -237,25 +234,8 @@ struct Query {
 };
 }
 extern "C" char PlayerCharacter_CancelDragonLanding();  // 140762c30
-namespace {
-// Struct_140762f00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140762f00_result {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140762f00_result) == 0x2C, "Struct_140762f00_result layout");
-}
 extern "C" bool Actor_InitiateDismountPackage(char* actor);  // 1406ac260
 extern "C" void Actor_InitiateClearMountPosition(Actor* self);  // 1406ac730
-namespace {
-// Struct_140762fb0_resultBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140762fb0_resultBits {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140762fb0_resultBits) == 0x28, "Struct_140762fb0_resultBits layout");
-}
 extern "C" void Actor_Dismount_5db50(void* a, int b);  // 14075db50
 extern "C" void PlayerCharacter_MoveDragonPatrolMarker(int p1);  // 140762950
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* ctx, bool dedupe);  // 140991a30
@@ -265,24 +245,6 @@ extern "C" const char* DAT_1420af548;
 extern "C" const char* DAT_1420af530;
 extern "C" float DAT_1420b75b0;
 extern "C" const char* DAT_1420af560;
-namespace {
-// Struct_140763170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140763170_p {
-    unsigned char _pad_0[0x104];
-    unsigned int currentCombatTarget;  // 104  src: GUESS (low) (field of Actor)
-    unsigned char _pad_108[0x58];
-    char* combatController;  // 160  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140763170_p) == 0x168, "Struct_140763170_p layout");
-}
-namespace {
-// Struct_140763170_task: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140763170_task {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140763170_task) == 0x10, "Struct_140763170_task layout");
-}
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void CombatController_ShutdownCombat(char* self);  // 140562710
 extern "C" void Actor_AttackAlarm_82e70(char* self, void* p, unsigned char flag);  // 140682e70
@@ -481,14 +443,6 @@ static_assert(sizeof(Struct_140852300_self) == 0x14, "Struct_140852300_self layo
 namespace {
 // Struct_140852300_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatGroup at the same offsets
-struct Struct_140852300_child {
-    unsigned char _pad_0[0x20];
-    void* memberArray;  // 20
-    unsigned char _pad_28[0x8];
-    unsigned int recordCount;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140852300_child) == 0x38, "Struct_140852300_child layout");
 }
 extern "C" bool CombatGroup_IsTarget_18c50(void*, void*);  // 140818c50
 namespace {
@@ -609,17 +563,6 @@ extern "C" float DAT_1420a2818;
 extern "C" float DAT_1420a2830;
 extern "C" char DAT_1420a1948[];
 extern "C" char DAT_1420a1960[];
-namespace {
-// Struct_1408f2d80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408f2d80_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int valueOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f2d80_node) == 0x18, "Struct_1408f2d80_node layout");
-}
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char off_1420b9ff0[];
 extern "C" unsigned dword_1420a1618;
 namespace {
@@ -628,16 +571,6 @@ struct OutPair {
     unsigned zero;  // src: GUESS (low)
 };
 
-}
-namespace {
-// Struct_1408f3030_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408f3030_entry {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int valueOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f3030_entry) == 0x18, "Struct_1408f3030_entry layout");
 }
 extern "C" float BSTCRC32Map_GetFloat(CombatBlackboard* obj, void* key);  // 1405642e0
 extern "C" float CombatUtilities_CalculateAttackRange(Actor* actor /* src: GUESS (medium) */, char* flag /* src: GUESS (low) */);  // 14086b240
@@ -660,22 +593,6 @@ extern "C" float DAT_1420a1b10;
 extern "C" float DAT_1420a1b28;
 extern "C" float DAT_1420a1b40;
 extern "C" float DAT_1420a1b58;
-namespace {
-// Struct_140688470_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140688470_a1_2 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140688470_a1_2) == 0xC0, "Struct_140688470_a1_2 layout");
-}
-namespace {
-// Struct_140688470_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140688470_DAT_143230778 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140688470_DAT_143230778) == 0xC0, "Struct_140688470_DAT_143230778 layout");
-}
 namespace {
 struct Obj1dd3b0;
 struct Obj_140688470;
@@ -779,7 +696,8 @@ void Actor::sub_1407416b0() {
 }
 
 // sub_14074a1a0  name: PlayerCharacter::UpdateDialogueRotation  // src: FO4_PDB (?UpdateDialogueRotation@PlayerCharacter@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 5.5)
-// sub_14074a1a0: cos-eased ramp update of a1's float field, gated on a global flag and a1+0xc8 bits.
+// sub_14074a1a0: Turns the actor, or the camera while it sits, step by step to the stored angles with a cosine
+// ease.
 void Actor::UpdateLookAtBlend() {
     SKD_FN(14074a1a0);
     // Global flag latches once the ramp has completed; nothing to do after that.
@@ -805,7 +723,7 @@ void Actor::UpdateLookAtBlend() {
     // Actor flag bits 0x3C000 select the camera-driven path; otherwise set heading directly.
     if (this->actorState1.lifeState & 0x3C000) {
         PlayerCamera* camera = PlayerCamera_pInstance;  // src: GUESS (medium)
-        Struct_14074a1a0_state* state = (Struct_14074a1a0_state*)*(char**)&camera->currentState;  // src: GUESS (medium)
+        TESCameraState* state = camera->currentState;  // src: GUESS (medium)
         if ((char*)state == (char*)camera->cameraStates[0]) {
             float heading = this->GetHeading(0);  // src: GUESS (medium)
             PlayerCamera_SetSittingRotation((char*)camera, lerpYaw - heading);
@@ -813,7 +731,7 @@ void Actor::UpdateLookAtBlend() {
         } else {
             bool hasState = false;  // src: GUESS (low)
             if (state)
-                hasState = state->cameraStateId >= 9u;
+                hasState = state->id >= 9u;
             if (hasState) {
                 struct {
                     float f;
@@ -831,9 +749,7 @@ void Actor::UpdateLookAtBlend() {
 }
 
 // sub_14075e1b0  name: Actor::ClampMovementModeForMount  // src: GUESS (confidence: medium) (calls Actor::GetMount when mounted, checks mount flags at +0xc8, forces mode to 2 otherwise returns )
-// sub_14075e1b0 -- clamp helper (this, mode): when sub_1406abb10(this) holds and mode < 2, fetch the referenced
-// object via sub_1406d32c0(this,&out); if its +0xc8 bits (0x1c0000) are non-zero and not 0x140000 force mode = 2.
-// The temporary ref is released.  Returns mode.
+// sub_14075e1b0: Forces the movement mode to 2 on a flying mount in certain states.
 unsigned Actor::ClampMovementModeForMount(unsigned mode /* src: GUESS (medium) */) {
     SKD_FN(14075e1b0);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
@@ -851,7 +767,7 @@ unsigned Actor::ClampMovementModeForMount(unsigned mode /* src: GUESS (medium) *
 }
 
 // sub_140762a20  name: Actor::UpdatePlayerMount  // src: GUESS (confidence: low) (clears flag, gets mount of global player actor via sub_1406d32c0, then evaluates the mount's package)
-// Clears a flag, runs two engine helpers on the global singleton, then releases a refcounted ref (vtbl+8 at zero).
+// Evaluates the package of the player's mount again.
 // static
 long long Actor::UpdatePlayerMount() {
     SKD_FN(140762a20);
@@ -881,8 +797,8 @@ long long Actor::UpdatePlayerMount() {
 }
 
 // sub_140762c30  name: PlayerCharacter::CancelDragonLanding  // src: GUESS (confidence: medium) (clears both dismount states and puts the dragon orbit marker at the mount; ActivatePickRef shows the cancel landing message)
-// sub_140762c30: resolve the tracked reference (DAT_143230778 handle), clear its flag, reposition the object cast from
-// form id DAT_1420a0418 to the tracked reference's position (via a physics/ray query if available, else ground snap).
+// sub_140762c30: Cancels a dragon's landing: ends the riding of both and moves the orbit marker to the ground below
+// the dragon.
 // static
 void Actor::CancelDragonLanding() {
     SKD_FN(140762c30);
@@ -946,7 +862,7 @@ void Actor::CancelDragonLanding() {
 }
 
 // sub_140762ec0  name: Actor::FlushDeferredUpdate  // src: GUESS (confidence: low) (global dirty flags gate a call to sub_140762c30, then both flags are cleared)
-// sub_140762ec0: if (dword_143244A84 == 1 || byte_143244A81) { result = sub_140762c30(); clear both flags; } return result;
+// sub_140762ec0: Carries out a queued cancel of the dragon landing.
 // static
 char Actor::FlushDeferredUpdate() {
     SKD_FN(140762ec0);
@@ -966,7 +882,7 @@ long long Actor::UpdateMountState() {
     Actor* mount = 0;  // src: GUESS (high) (filled by GetMount, sub_1406d32c0)
     g_PlayerCharacter_LoadGame_data = 0;
     Actor_GetMount(g_pPlayer, (char**)&mount);
-    Struct_140762f00_result* result = (Struct_140762f00_result*)mount;
+    Actor* result = mount;
     // Mount flag bits 0x1c0000 gate the dispatch; 0x140000 is excluded.
     if (mount && (mount->actorState1.lifeState & 0x1c0000) != 0 &&
         (mount->actorState1.lifeState & 0x1c0000) != 0x140000) {
@@ -974,12 +890,12 @@ long long Actor::UpdateMountState() {
             Actor_InitiateDismountPackage(g_pPlayer);  // TryDismountFromMount
         else
             Actor_InitiateClearMountPosition(mount);  // QueueCreatedProcedurePackage
-        result = (Struct_140762f00_result*)mount;
+        result = mount;
     }
     if (result) {
-        NiRefObject* refBase = (NiRefObject*)&result->handleRefObject;  // src: GUESS (medium) (BSHandleRefObject subobject at 0x20)
-        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&result->refCount, -1) - 1;  // src: GUESS (high) (value after decrement)
-        result = (Struct_140762f00_result*)newRefCount;
+        NiRefObject* refBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*result);  // src: GUESS (medium) (BSHandleRefObject subobject at 0x20)
+        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&result->_refCount, -1) - 1;  // src: GUESS (high) (value after decrement)
+        result = (Actor*)newRefCount;
         // Release the object when the low 10 bits of the count reach zero.
         if ((newRefCount & 0x3ff) == 0)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)refBase)->DeleteThis)(refBase);
@@ -988,15 +904,16 @@ long long Actor::UpdateMountState() {
 }
 
 // sub_140762fb0  name: Actor::CheckMountRestrictions  // src: GUESS (confidence: low) (gets the player's mount, tests a flag mask on it, then dismounts/stops combat or shows a HUD message)
-// sub_140762fb0: conditional object check/refresh under a float gate, then refcount release of object+0x20 (returns 64-bit result)
+// sub_140762fb0: Handles the player's request to land a flying mount: lands it when landing is allowed, else says
+// that it cannot land.
 // static
 unsigned long long Actor::CheckMountRestrictions() {
     SKD_FN(140762fb0);
-    Struct_140762fb0_resultBits* resultBits = 0;  // src: GUESS (medium) (holds the actor pointer as 64-bit return value)
+    Actor* resultBits = 0;  // src: GUESS (medium) (holds the actor pointer as 64-bit return value)
     Actor* actor = 0;  // src: GUESS (medium) (out param of Actor::GetMount)
     if (g_PlayerCharacter_ActivatePickRef_float <= 0.0f) {
         bool found = Actor_GetMount(g_pPlayer, (char**)&actor);  // src: GUESS (medium) (success flag of GetMount)
-        resultBits = (Struct_140762fb0_resultBits*)actor;
+        resultBits = actor;
         if (found && ((((actor->actorState1.lifeState) & 0x1c0000u) - 0x100000u) & 0xfffbffffu) != 0) {
             if (g_PlayerCharacter_LoadGame_flag) {
                 actor->StopHover();
@@ -1008,12 +925,12 @@ unsigned long long Actor::CheckMountRestrictions() {
             } else {
                 SendHUDMessage_ShowHUDMessage(sTESVDLC2FlyingMountCannotLandMessage, 0, true);
             }
-            resultBits = (Struct_140762fb0_resultBits*)actor;
+            resultBits = actor;
         }
     }
     if (resultBits) {
         // release the refcount held at object+0x20 (BSHandleRefObject subobject)
-        NiRefObject* refcountBase = (NiRefObject*)&resultBits->handleRefObject;  // src: GUESS (medium) (subobject address used for refcount)
+        NiRefObject* refcountBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*resultBits);  // src: GUESS (medium) (subobject address used for refcount)
         unsigned int refCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refcountBase->_refCount, -1) - 1u;  // src: GUESS (medium) (post-decrement refcount)
         if ((refCount & 0x3ffu) == 0)
             return ((unsigned long long (*)(char*))(*(const NiRefObject_vtbl**)refcountBase)->DeleteThis)((char*)refcountBase);
@@ -1023,7 +940,8 @@ unsigned long long Actor::CheckMountRestrictions() {
 }
 
 // sub_1407630a0  name: Actor::UpdateNotificationTimer  // src: GUESS (confidence: low) (float countdown re-armed on expiry, then shows HUD message and runs follow-up calls)
-// sub_1407630a0: if (g_float <= 0) { g_float = g_init; sub_140991a30(g_text, 0, true); sub_14075db50(g_obj, 0x15); return sub_140762c30(); } return <undefined>;
+// sub_1407630a0: Tells the player that the landing is cancelled, dismounts and cancels the landing, at most once
+// per timer period.
 // static
 char Actor::UpdateNotificationTimer() {
     SKD_FN(1407630a0);
@@ -1039,7 +957,7 @@ char Actor::UpdateNotificationTimer() {
 }
 
 // sub_140763100  name: Actor::Dismount  // src: GUESS (confidence: medium) (fetches mount via GetMount, sets a graph variable on it, then drops its refcount)
-// sub_140763100: clears DAT_143244a84, fetches an object via sub_1406d32c0, releases it and maybe destroys it.
+// sub_140763100: Sets the player's mount to injured.
 // static
 __int64 Actor::Dismount_140763100() {
     SKD_FN(140763100);
@@ -1074,7 +992,7 @@ void Actor::MountHorse() {
             if (((unsigned char)(formFlags >> 5) & 1) == 0 && (formFlags & 0x820) == 0) {
                 if (((PlayerCharacter*)g_pPlayer)->IsOnMount()) {
                     if (((PlayerCharacter*)g_pPlayer)->GetMount(&mountGuard.p)) {
-                        unsigned int mountHandle = ((Struct_140763170_p*)mountGuard.p)->currentCombatTarget;  // src: GUESS (medium)
+                        unsigned int mountHandle = ((Actor*)mountGuard.p)->currentCombatTarget;  // src: GUESS (medium)
                         RefGuard targetGuard;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&mountHandle, &targetGuard.p);
                         if (targetGuard.p == (char*)actor) {
@@ -1097,13 +1015,13 @@ void Actor::MountHorse() {
                                     Actor_AttackAlarm_82e70((char*)actor, g_pPlayer, 0);
                                 }
                                 Actor_Dismount_5db50(g_pPlayer, 0x16);
-                                CombatController_ShutdownCombat(((Struct_140763170_p*)mountGuard.p)->combatController);
-                                Struct_140763170_task* task = (Struct_140763170_task*)(new MountTask((void*)((Struct_140763170_p*)mountGuard.p)->combatController, (char*)actor, 3));  // src: GUESS (medium)
+                                CombatController_ShutdownCombat((char *)((Actor*)mountGuard.p)->combatController);
+                                CountedObject* task = (CountedObject*)(new MountTask((void*)((Actor*)mountGuard.p)->combatController, (char*)actor, 3));  // src: GUESS (medium)
                                 void* current = g_Actor_MountHorse_pNiRefObject;  // src: GUESS (medium)
                                 if (current != task) {
                                     NiRefObject* previous = (NiRefObject*)current;  // src: GUESS (medium)
                                     if (task) {
-                                        _InterlockedIncrement((volatile long*)task->refCount);
+                                        _InterlockedIncrement((volatile long*)&task->refCount);
                                     }
                                     current = task;
                                     g_Actor_MountHorse_pNiRefObject = task;
@@ -1127,7 +1045,7 @@ void Actor::MountHorse() {
 }
 
 // sub_1407633e0  name: Actor::UpdateMountPackage  // src: GUESS (confidence: low) (clears a global flag, gets a mount via GetMount, evaluates its package, then releases the refcount)
-// sub_1407633e0: clear dword flag, query global object via sub_1406d32c0, call sub_14067f7b0 on hit, then release the returned object's refcount (virtual dtor on last ref).
+// sub_1407633e0: Evaluates the package of the player's mount.
 // static
 void Actor::UpdateMountPackage() {
     SKD_FN(1407633e0);
@@ -1149,7 +1067,8 @@ void Actor::UpdateMountPackage() {
 
 // sub_140763610  name: Actor::CheckPlayerRangeAndAdvanceStage  // src: GUESS (confidence: low) (resolves a ref from the player handle, tests player distance to a fixed point, calls virtual 0x728 a)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Checks the player-relative distance of a ref against a fixed threshold, calls its virtual 0x728 method and sub_140762950(4) when it is out of range, and returns whether DAT_143244a84 == 4.
+// Moves the dragon patrol marker when the player is too far from where the fast travel started; returns whether
+// the landing stage is 4.
 // static
 bool Actor::CheckPlayerRangeAndAdvanceStage() {
     SKD_FN(140763610);
@@ -1174,7 +1093,8 @@ bool Actor::CheckPlayerRangeAndAdvanceStage() {
 }
 
 // sub_140764340  name: Actor::IsValidTarget  // src: GUESS (confidence: low) (returns bool after a chain of exclusion checks: not expected/global handle, two vcalls, a helper, th)
-// sub_140764340: validates object a1 (vcalls, sub_140679460, flags at +0x60->+0x46 and +0xf8->+0x137); returns true if all pass.
+// sub_140764340: Says whether the actor qualifies as a target: not the excluded one or the player, in an
+// attached cell, at high processing.
 bool Actor::IsValidTarget(void* expected__p) {
     SKD_FN(140764340);
     Struct_140764340_expected* expected /* src: GUESS (low) */ = (Struct_140764340_expected*)expected__p;
@@ -1197,7 +1117,7 @@ bool Actor::IsValidTarget(void* expected__p) {
 }
 
 // sub_140787b80  name: ProcessLists::GetActorsWithinRangeOfReference  // src: LE_MAP (?GetActorsWithinRangeOfReference@ProcessLists@@QBEXPAVTESObjectREFR@@MAAV?$BSScrapArray@V?$NiPointer@VActor@@@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Releases refcounted entries of a4's array (count reset to 0), then forwards to sub_14078aad0.
+// Releases the references of the array and passes the actor's position on.
 void Actor::ReleaseRefArrayAndDispatch(Actor* actor /* src: GUESS (medium) */, float f /* src: GUESS (low) */, void* refArray__p, char flag /* src: GUESS (low) */) {
     SKD_FN(140787b80);
     Struct_140787b80_arrayRef* refArray /* src: GUESS (medium) */ = (Struct_140787b80_arrayRef*)refArray__p;
@@ -1227,8 +1147,7 @@ void Actor::ReleaseRefArrayAndDispatch(Actor* actor /* src: GUESS (medium) */, f
 }
 
 // sub_14078c980  name: RefrInteraction::GetActor  // src: FO4_PDB (order: between 14078c890 and 14078d9e0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 160, here 167)
-// sub_14078c980 -- (self, out): fetch the ref-counted object for the id at self+0x14 (sub_1402676c0) and assign it to the
-// smart pointer *out (add-ref new, release old); returns whether *out is non-null.
+// sub_14078c980: Resolves a handle into a smart pointer; returns whether there is an object.
 bool Actor::ResolveHandleIntoRefPtr(void* out__p) {
     SKD_FN(14078c980);
     Struct_14078c980_out* out /* src: GUESS (medium) */ = (Struct_14078c980_out*)out__p;
@@ -1245,7 +1164,7 @@ bool Actor::ResolveHandleIntoRefPtr(void* out__p) {
 }
 
 // sub_1407ae9f0  name: Actor::StopBlockingIfActive  // src: GUESS (confidence: low) (checks IsBlocking on player actor, then sends action 0x2f to PlayerControls; otherwise returns false)
-// sub_1407ae9f0: if sub_1406aef60(DAT_143230778) then tail-call sub_1407ae440(DAT_1431a5698, 0x2f, 2), else return its bool result.
+// sub_1407ae9f0: Ends the player's blocking.
 // static
 long long Actor::StopBlockingIfActive() {
     SKD_FN(1407ae9f0);
@@ -1257,39 +1176,29 @@ long long Actor::StopBlockingIfActive() {
 }
 
 // sub_1407baad0  name: Actor::AddUniqueToFormArray  // src: GUESS (confidence: medium) (sub_1407baad0 scans then appends into the int array at +0xe0)
-// sub_1407baad0 -- add-unique into the int array at this+0xe0 (data ptr, +0xe8 capacity, +0xf0
-// size): returns if *val is already present, otherwise grows through sub_140ce0a20 (allocator
-// functor with vtable 0x1417e16e8) and stores *val at the new slot.
+// sub_1407baad0: Adds the value to the array when it is not in it.
 void Actor::AddUniqueToFormArray(int* val /* src: GUESS (medium) */) {
     SKD_FN(1407baad0);
-    // +0xe0 holds the array data pointer; the allocator functor takes its address
-    IPostAnimationChannelUpdateFunctor* arrField = &static_cast<IPostAnimationChannelUpdateFunctor&>(*this);  // src: GUESS (medium)
+    // an array of 4-byte items at +0xe0 (the owner is not an actor then: the fields named there are others)
+    clib::BSTArray<int>* array = (clib::BSTArray<int>*)&static_cast<IPostAnimationChannelUpdateFunctor&>(*this);  // src: GUESS (medium)
     int found = -1;  // src: GUESS (medium)
-    unsigned count = this->criticalStage;  // src: GUESS (medium)
-    if (count != 0) {
-        unsigned scan = 0;  // src: GUESS (low)
-        do {
-            if (found != -1) return;
-            found = scan;
-            if (((int*)*(char**)arrField)[scan] != *val) found = -1;
-            scan++;
-        } while (scan < count);
-        if (found != -1) return;
+    unsigned count = array->size;  // src: GUESS (medium)
+    for (unsigned i = 0; i < count; ++i) {
+        if (found != -1)
+            return;
+        found = i;
+        if (array->items[i] != *val)
+            found = -1;
     }
-    Functor allocFunctor;  // src: GUESS (medium)
-    allocFunctor.vtbl = vtbl_1417e16e8;
-    allocFunctor.arr = arrField;
-    unsigned newSlot;  // src: GUESS (medium)
-    // sub_140ce0a20 is BSTArrayBase::ReserveSlot; boolBits is passed as the capacity field
-    try {
-        newSlot = BSTArrayBase_AddUninitialized(&this->criticalStage, &allocFunctor, this->boolBits, 4);
-    } catch (...) { throw; }
-    // 0xffffffff means the grow failed; nothing is stored in that case
-    if (newSlot != 0xffffffff) ((int*)(*(char**)arrField))[(unsigned long long)newSlot] = *val;
+    if (found != -1)
+        return;
+    unsigned newSlot = array_add_item::AddUninitialized(array);  // src: GUESS (medium)
+    if (newSlot != array_add_item::kNoMemory)
+        array->items[newSlot] = *val;
 }
 
 // sub_1407cf580  name: Actor::SetProcessValue  // src: GUESS (confidence: low) (forwards to +0xc0 subobject vtable when process level >1, otherwise pushes value into currentProcess)
-// sub_1407cf580: dispatch on this->+0xf8 subobject; forward via vtable[0xa0] or notify and return 1.
+// sub_1407cf580: Sets the sit or sleep state, through the furniture handling at the higher process levels.
 char Actor::SetProcessValue(unsigned* valueRef /* src: GUESS (low) */, char withHandle /* src: GUESS (low) */) {
     SKD_FN(1407cf580);
     AIProcess* process = this->currentProcess;  // src: GUESS (high) (field read)
@@ -1316,10 +1225,8 @@ char Actor::SetProcessValue(unsigned* valueRef /* src: GUESS (low) */, char with
 }
 
 // sub_1407d9cd0  name: Actor::CanSendInteractionStopEvent  // src: GUESS (confidence: low) (static fixed string from literal, two-stage predicate on actor, caller is StopInteractingQuick)
-// sub_1407d9cd0 -- (a, b, c): retail's thread-safe static handle DAT_14219e540 (guard DAT_14219e548), built once from
-// DAT_141b58020 (ctor sub_140eb0f90, atexit dtor_14173dc40), copied to a stack temp (sub_140eb1040 / dtor sub_140eb1100),
-// and used for the two-stage test sub_1407db1c0(a, b, &tmp) && sub_1405477a0(a, &tmp, c). Uses retail's own object and
-// guard (a private function-local static would split it from other code that reads DAT_14219e540).
+// sub_1407d9cd0: Performs the default action for a stop event and says whether the animation graph has a clip
+// for it.
 bool Actor::CanSendInteractionStopEvent(void* actionTarget__p, clib::BSScrapArray<void>* dispatchArg /* src: GUESS (low) */) {
     SKD_FN(1407d9cd0);
     Opaque_1407d9cd0_actionTarget* actionTarget /* src: GUESS (low) */ = (Opaque_1407d9cd0_actionTarget*)actionTarget__p;
@@ -1333,10 +1240,7 @@ bool Actor::CanSendInteractionStopEvent(void* actionTarget__p, clib::BSScrapArra
 }
 
 // sub_140852300  name: CombatManager::GetActorsTargeting  // src: GUESS (confidence: medium) (collects the member handles of every combat group that has the actor as target; called on pCombatManager)
-// sub_140852300 -- clear `out` (BSTArray<u32>) and, for every child (u16 count at self+0x12, pointer array at
-// self+8) that accepts `key` (sub_140818c50), append the first dword of each of its 12-byte records
-// (child+0x20, count child+0x30); returns the total record count appended (0 when key is null).
-// EH unwind map: alloc functor dtor sub_14010fd00.
+// sub_140852300: Lists the members of the combat groups that target the given actor and returns their number.
 unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* out__p) {
     SKD_FN(140852300);
     TESForm* self /* src: GUESS (high) */ = this;
@@ -1346,13 +1250,13 @@ unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* o
     if (!key) return 0;
     for (unsigned i = 0; i < ((Struct_140852300_self*)self)->groupCount; ++i) {  // src: GUESS (medium)
         char** children = (char**)self->sourceFiles.array;  // src: GUESS (medium)
-        Struct_140852300_child* child = (Struct_140852300_child*)children[i];  // src: GUESS (medium)
+        CombatGroup* child = (CombatGroup*)children[i];  // src: GUESS (medium)
         if (child && CombatGroup_IsTarget_18c50(child, key)) {
-            unsigned recordCount = child->recordCount;  // src: GUESS (medium)
+            unsigned recordCount = child->memberArray.size;  // src: GUESS (medium)
             total += recordCount;
             Rec* rec = 0;  // src: GUESS (medium)
             for (u64 remaining = recordCount; remaining; --remaining, ++rec) {  // src: GUESS (low)
-                unsigned firstDword = ((Rec*)((char*)rec + (unsigned long long)child->memberArray))->id;  // src: GUESS (medium)
+                unsigned firstDword = ((Rec*)((char*)rec + (unsigned long long)child->memberArray.data))->id;  // src: GUESS (medium)
                 unsigned slot;  // src: GUESS (medium)
                 {
                     Functor_140852300 functor(out);  // src: GUESS (low)
@@ -1366,7 +1270,8 @@ unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* o
 }
 
 // sub_140867610  name: CombatUtilities::CalculateProjectileSpeed  // src: LE_MAP (?CalculateProjectileSpeed@CombatUtilities@@SAMPAVActor@@PAVBGSProjectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140867610: scales a2->0x88 float by a virtual-derived factor and returns it, or FLT_MAX when a2->0x80 flag bits match.
+// sub_140867610: Returns the speed of the projectile, changed for a bow by an actor value; without limit for two
+// projectile types.
 float Actor::GetAmmoSpeedMultiplier(BGSProjectile* item /* src: GUESS (low) */) {
     SKD_FN(140867610);
     float scale = item->data_80.speed;  // scale value at +0x88 (src: GUESS (low))
@@ -1493,7 +1398,7 @@ __forceinline float SpeedOf(const BGSProjectile* projectile, Actor* shooter) {
     return type == kBeam || type == kFlamethrower ? FLT_MAX : speed;  // is there at once
 }
 
-__forceinline float SquareRoot(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float SquareRoot(float x) { return sqrtf(x); }
 __forceinline float ArcSine(float x) {  // NiASin
     if (x <= -1.0f)
         return kFloat_Neg1p570796;  // -pi / 2
@@ -1739,7 +1644,7 @@ float Actor::CombatNavmeshSearchT_CalcSquaredDistanceWithRadii(Actor* objB /* sr
 }
 
 // sub_1408ae790  name: CanAttackTarget  // src: LE_MAP (?CanAttackTarget@@YA_NPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1408ae790: loads a1->[0x160], calls sub_1402f0b70(a2,&buf), then returns sub_140563180(obj,result,0.0f)
+// sub_1408ae790: Runs the movement check of the combat controller against the location of the given actor.
 char Actor::UpdateCombatController(Actor* ctx /* src: GUESS (low) */) {
     SKD_FN(1408ae790);
     CombatController* combat = this->combatController;  // src: GUESS (medium) (combat controller, passed as obj to callee)
@@ -1749,7 +1654,7 @@ char Actor::UpdateCombatController(Actor* ctx /* src: GUESS (low) */) {
 }
 
 // sub_1408ae7d0  name: ShouldAttackerTakeOff  // src: LE_MAP (?ShouldAttackerTakeOff@@YA_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1408ae7d0: predicate on self->flags(+0xc8) bits 0x1c0000, gated by sub_140673bb0.
+// sub_1408ae7d0: Says whether the actor can fly from its present fly state, or is in fly state 3 or 4.
 // body: MUDCRAB (skyrim_shared/actors/Actor_8ae7d0.cpp)
 bool Actor::IsFlagFieldInAllowedState() {
     SKD_FN(1408ae7d0);
@@ -1763,7 +1668,7 @@ bool Actor::IsFlagFieldInAllowedState() {
 }
 
 // sub_1408f2340  name: Actor::Combat_GetNormalizedValue  // src: GUESS (confidence: low) (resolves an object via sub_1406c8000, reads float +0x7c, clamps/scales with constants)
-// sub_1408f2340: fetch float at obj(ret of sub_1406c8000)+0x7c and tail-call sub_1408f1b70 with two constant floats.
+// sub_1408f2340: Returns the chance to hover in combat, set from the combat style.
 float Actor::Combat_GetNormalizedValue() {
     SKD_FN(1408f2340);
     // sub_1406c8000 is Actor::GetCombatStyle; its return value is read at +0x7C
@@ -1772,7 +1677,7 @@ float Actor::Combat_GetNormalizedValue() {
 }
 
 // sub_1408f2900  name: CombatAIFormulas::CalcSpecialAttackChance  // src: FO4_PDB (order: between 1408f2830 and 1408f2be0; same size, bytes alike, no other candidate close, callees or strings agree; FO4 size 39, here 39)
-// sub_1408f2900: v1 = sub_1406c8000(a1); tail-call sub_1408f1b70(v1->f64, DAT_1420a1948, DAT_1420a1960)
+// sub_1408f2900: Returns the special attack multiplier for melee, set from the combat style.
 float Actor::GetSubObjectFloatScaled() {
     SKD_FN(1408f2900);
     // sub_1406c8000 is Actor::GetCombatStyle; returns the sub-object whose float at +0x64 is passed on
@@ -1781,7 +1686,8 @@ float Actor::GetSubObjectFloatScaled() {
 }
 
 // sub_1408f2d80  name: Actor::GetCombatControllerValue  // src: GUESS (confidence: low) (reads combatController, hash-looks up a static key, returns float clamped to a global floor when act)
-// sub_1408f2d80: keyed table lookup returning float, clamped to a floor when flags 0x1C0000 are set.
+// sub_1408f2d80: Returns a distance from the combat controller's data; when flying, not below the minimum flight
+// range.
 float Actor::GetCombatControllerValue_1408f2d80() {
     SKD_FN(1408f2d80);
     CombatController* controller = this->combatController;  // src: GUESS (medium)
@@ -1791,18 +1697,10 @@ float Actor::GetCombatControllerValue_1408f2d80() {
         OutPair slot;  // src: GUESS (medium)
         slot.zero = 0;
         char* keyAddr = off_1420b9ff0;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&slot.hash, (unsigned long long)keyAddr);
-        char* buckets = (char*)table->mapEntries;  // src: GUESS (low)
-        Struct_1408f2d80_node* node;  // src: GUESS (low)
-        if (buckets && (node = &((Struct_1408f2d80_node*)buckets)[(slot.hash & (table->mapCapacity - 1))], *(char**)&node->next)) {
-            while ((char*)node->key != keyAddr) {
-                node = (Struct_1408f2d80_node*)node->next;
-                if ((char*)node == (char*)table->mapSentinel)
-                    goto L6;
-            }
-            value = *(float*)((uintptr_t)table->stackBuffer + node->valueOffset);
+        uint32_t found;
+        if (hash_map::TableOf<uint64_t, uint32_t>(table->map).Find((unsigned long long)keyAddr, found)) {
+            value = *(float*)((uintptr_t)table->stackBuffer + found);
         } else {
-        L6:
             value = 0.0f;
         }
     } else {
@@ -1814,7 +1712,8 @@ float Actor::GetCombatControllerValue_1408f2d80() {
 }
 
 // sub_1408f3030  name: CombatAIFormulas::CalcAcquireWeaponRadius  // src: LE_MAP (?CalcAcquireWeaponRadius@CombatAIFormulas@@SAXPAVActor@@AAM1@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 11.6)
-// sub_1408f3030: sets two float out-params (a2, a3) from actor state, via lookup table and threshold checks
+// sub_1408f3030: Returns the shortest and longest distance at which the actor would go for a weapon in combat, from
+// how it is armed.
 void Actor::GetCombatMovementWeights(float* outFloat0 /* src: GUESS (low) */, float* outFloat1 /* src: GUESS (low) */) {
     SKD_FN(1408f3030);
     CombatController* combatCtrl = this->combatController;  // src: GUESS (medium)
@@ -1823,20 +1722,11 @@ void Actor::GetCombatMovementWeights(float* outFloat0 /* src: GUESS (low) */, fl
     if (combatCtrl) {
         CombatBlackboard* ctrlState = combatCtrl->blackboard;  // src: GUESS (low)
         unsigned sentinel = 0;  // src: GUESS (low)
-        unsigned hash;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimeStamp);
-        char* table = (char*)ctrlState->mapEntries;  // src: GUESS (low)
-        Struct_1408f3030_entry* entry = 0;  // src: GUESS (low)
         float* valuePtr;  // src: GUESS (low)
-        if (table && (entry = &((Struct_1408f3030_entry*)table)[(hash & (unsigned)(ctrlState->mapCapacity - 1))], *(char**)&entry->next)) {
-            while (entry->key != (void*)g_CombatBlackboardKey_AITimeStamp) {
-                entry = (Struct_1408f3030_entry*)entry->next;
-                if ((char*)entry == (char*)ctrlState->mapSentinel)
-                    goto LABEL_6;
-            }
-            valuePtr = (float*)((char*)ctrlState->stackBuffer + entry->valueOffset);
+        uint32_t found;
+        if (hash_map::TableOf<uint64_t, uint32_t>(ctrlState->map).Find((unsigned long long)g_CombatBlackboardKey_AITimeStamp, found)) {
+            valuePtr = (float*)((char*)ctrlState->stackBuffer + found);
         } else {
-        LABEL_6:
             valuePtr = (float*)&sentinel;
             sentinel = 0xFF7FFFFF;
         }
@@ -1870,7 +1760,7 @@ void Actor::GetCombatMovementWeights(float* outFloat0 /* src: GUESS (low) */, fl
 }
 
 // sub_1408f3380  name: Actor::GetCombatScore  // src: GUESS (confidence: low) (Takes Actor, reads combatController, adds a clamped gap term to a base value; exact purpose unclear)
-// sub_1408f3380: computes a float from a1 via helper calls, adds a clamped term when a1->+0x160 is set.
+// sub_1408f3380: Returns the chance of a ranged attack, raised by the time since the last attack.
 float Actor::GetCombatScore() {
     SKD_FN(1408f3380);
     float baseValue = CombatAIFormulas_CalcModifiedOffensiveMult(this);  // src: GUESS (low)
@@ -1888,13 +1778,13 @@ float Actor::GetCombatScore() {
 
 // sub_140688470  name: Actor::CalculateBribeAmount  // src: FO4_PDB (Actor::CalculateBribeAmount, grow rv6 G3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140688470: computes an integer actor-value/level formula (powf + perk entry 0x2E) against the player singleton.
+// sub_140688470: Returns the price of bribing this actor, from the levels, morality, speechcraft and perks.
 int64_t Actor::CalculateBribeAmount() {
     SKD_FN(140688470);
-    Actor* actor = (Actor*)this;
+    Actor* actor = this;
     typedef float(__fastcall * GetAVFn)(void*, int);
 
-    void* avTarget = ((Struct_140688470_a1_2*)actor)->actorValueOwner;
+    void* avTarget = &static_cast<ActorValueOwner&>(*(actor));
     float mult = (*(GetAVFn*)(*(char**)avTarget + 0x8))(avTarget, 3) * fBribeMoralityMult + 1.0f;
 
     uint16_t playerLvl = TESActorBaseData_func((const Obj1dd3b0*)((char*)(*(PlayerCharacter**)&g_pPlayer)->data.objectReference + 0x30));
@@ -1903,7 +1793,7 @@ int64_t Actor::CalculateBribeAmount() {
     float fPlayerLvl = (float)(int)playerLvl;
     float fTargetLvl = (float)(int)targetLvl * fBribeNPCLevelMult + fPlayerLvl;
 
-    void* avPlayer = ((Struct_140688470_DAT_143230778*)(*(PlayerCharacter**)&g_pPlayer))->actorValueOwner;
+    void* avPlayer = &static_cast<ActorValueOwner&>(*((Actor*)(*(PlayerCharacter**)&g_pPlayer)));
     float playerSkill = (*(GetAVFn*)(*(char**)avPlayer + 0x8))(avPlayer, 0x11);
     float targetSkill = (*(GetAVFn*)(*(char**)avTarget + 0x8))(avTarget, 0x11);
 
@@ -1915,9 +1805,7 @@ int64_t Actor::CalculateBribeAmount() {
 }
 
 // sub_14069fc00  name: Actor::Stagger  // src: FO4_PDB (?Stagger@Actor@@QEAAXW4STAGGER_MAGNITUDE@@PEAVBGSAction@@PEBVHitData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_14069fc00 -- apply an impact/stagger of magnitude `mag` to actor `self` from `src`:
-// clamp via event filter (0x22/0x21), push two anim variables (magnitude + facing angle),
-// then run a TESActionData(2) on the actor; flags |= 0x2000 and notifies on success.
+// sub_14069fc00: Staggers the actor by the given strength, away from the source; perks can change the strength.
 void Actor::Stagger(float mag, Character* src) {
     SKD_FN(14069fc00);
     // slot 0x70 = Get3D2; non-null 3D required before impact

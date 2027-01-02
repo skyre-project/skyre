@@ -2,6 +2,9 @@
 // Layout: types/GiftMenu.h
 #include "mem_context.h"
 #include "types/GFxValue__ObjectInterface.h"
+#include "types/BSHandleRefObject.h"
+#include "engine_views.h"
+#include "types/BSUIMessageData.h"
 #include "mem_context.h"
 #include "types/GRefCountImplCore.h"
 #include "polymorphic_object.h"
@@ -37,34 +40,6 @@
 #include "types/Struct_1409112b0.h"
 #include "types/ControlMap.h"
 #include "types/_nested.h"
-
-namespace {
-// Struct_14092ed20_evtData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14092ed20_evtData_2 {
-    unsigned char _pad_0[0x18];
-    unsigned char userEvent[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14092ed20_evtData_2) == 0x20, "Struct_14092ed20_evtData_2 layout");
-}
-
-namespace {
-// Struct_14092ed20_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092ed20_holder {
-    unsigned long long unk00;           // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14092ed20_holder) == 0x10, "Struct_14092ed20_holder layout");
-}
-
-namespace {
-// Struct_140930040_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140930040_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140930040_refObj) == 0x10, "Struct_140930040_refObj layout");
-}
 
 namespace {
 // Struct_14092ed20_eventTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -203,43 +178,6 @@ struct ItemList;
 struct TESBoundObject;
 struct TESForm;
 struct TESObjectREFR;
-namespace {
-// Struct_14092fb30_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14092fb30_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14092fb30_unk20) == 0x10, "Struct_14092fb30_unk20 layout");
-}
-namespace {
-// Struct_14092fb30_ownerActor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092fb30_ownerActor {
-    unsigned char _pad_0[0x50];
-    unsigned char updatePending;  // 50  src: GUESS (low) (field of ItemList)
-    unsigned char _pad_51[0x7];
-};
-static_assert(sizeof(Struct_14092fb30_ownerActor) == 0x58, "Struct_14092fb30_ownerActor layout");
-}
-namespace {
-// Struct_14092fb30_pairRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092fb30_pairRef {
-    unsigned char _pad_0[0x20];
-    Struct_14092fb30_unk20* unk20;      // 20
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092fb30_pairRef) == 0x30, "Struct_14092fb30_pairRef layout");
-}
-namespace {
-// Struct_14092fb30_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14092fb30_owner {
-    unsigned char _pad_0[0x48];
-    Struct_14092fb30_ownerActor* ownerActor;  // 48  src: GUESS (low)
-    unsigned char _pad_50[0x20];
-    int totalValueTransferred;  // 70  src: GUESS (low) (field of GiftMenu)
-    unsigned char _pad_74[0x4];
-};
-static_assert(sizeof(Struct_14092fb30_owner) == 0x78, "Struct_14092fb30_owner layout");
-}
 extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* p);  // 140905370
 extern "C" void* DisableHeavyItemsFunc_ctor(void* out, void* a, void* b);  // 14090f790
 extern "C" char DisableHeavyItemsFunc_IsItemTooHeavy(void* self, TESForm* a, int v, char f, void* p);  // 14090f7d0
@@ -253,14 +191,6 @@ extern "C" char DAT_141975580[];
 extern "C" char DAT_1418f4e60[];
 extern "C" char DAT_14196f460[];
 struct Inventory3DManager;
-namespace {
-// Struct_14092f9b0_itemData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14092f9b0_itemData {
-    unsigned char _pad_0[0x48];
-    void* itemList;  // 48  src: GUESS (low) (field of GiftMenu)
-};
-static_assert(sizeof(Struct_14092f9b0_itemData) == 0x50, "Struct_14092f9b0_itemData layout");
-}
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager*, InventoryEntryData*);  // 14093ddd0
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" void* DAT_143204b30;
@@ -498,7 +428,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         if (g_GiftMenu_ptr) {
             (*(void(__fastcall**)(void*, uint32_t))(*(uint64_t*)g_GiftMenu_ptr + 8))(
                 g_GiftMenu_ptr, self_->totalValueTransferred);
-            Struct_14092ed20_holder* holder = (Struct_14092ed20_holder*)g_GiftMenu_ptr;  // src: GUESS (medium) refcounted holder
+            CountedObject* holder = (CountedObject*)g_GiftMenu_ptr;  // src: GUESS (medium) refcounted holder
             if (holder) {
                 g_GiftMenu_ptr = nullptr;
                 if (_InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
@@ -619,13 +549,13 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         unsigned char flagResult = 1;  // src: GUESS (medium) result flag
         if (value != kDouble_Neg1) {
             flagResult = ItemMenu_InvokeSelectCategory((char*)&this->root, value - kDouble_11);
-            Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->userEvent, flagResult);
+            Menu_SendUserEvent(&((BSUIMessageData*)evtData)->fixedStr, flagResult);
             break;
         }
         uint64_t targetId = evtData->targetId;  // src: GUESS (medium) target identifier
         if (targetId == ((uint64_t)g_pInterfaceStrings->closeMenu.data)) {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->giftMenu, 3, nullptr);
-            Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->userEvent, flagResult);
+            Menu_SendUserEvent(&((BSUIMessageData*)evtData)->fixedStr, flagResult);
             break;
         }
         uint32_t newState;  // src: GUESS (medium) next sortType state
@@ -636,12 +566,12 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         } else if (targetId == g_strSortValue_3) {
             newState = (self_->sortType != 6) + 5;
         } else {
-            Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->userEvent, flagResult);
+            Menu_SendUserEvent(&((BSUIMessageData*)evtData)->fixedStr, flagResult);
             break;
         }
         self_->sortType = newState;
         GiftMenu_UpdateItemList((char*)this);
-        Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->userEvent, flagResult);
+        Menu_SendUserEvent(&((BSUIMessageData*)evtData)->fixedStr, flagResult);
         break;
     }
     default:
@@ -670,7 +600,7 @@ long long GiftMenu::PostDisplay_14092f670() {
 // sub_140930040  name: GiftMenu::OpenMenu_Impl  // src: COMMONLIB (CommonLibSSE-po3)
 void GiftMenu::OpenMenu_Impl(TESObjectREFR* srcObj /* src: GUESS (low) */, void** refHandle /* src: GUESS (low) */, void* cbData /* src: GUESS (low) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(140930040);
-    Struct_140930040_refObj* refObj = (Struct_140930040_refObj*)*refHandle;  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)*refHandle;  // src: GUESS (medium)
     if (g_GiftMenu_ptr) {
         // already initialised: drop the new ref via vtbl slot 1
         if (refObj)
@@ -705,10 +635,10 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     char resultBuf;  // src: GUESS (low) out-param of vtable call
     handles[1] = (void*)(intptr_t)-2;
 
-    Struct_14092fb30_owner* owner = (Struct_14092fb30_owner*)*(char**)&self->_handler;  // src: GUESS (medium) object at self+0x18
+    GiftMenu* owner = (GiftMenu*)*(char**)&self->_handler;  // src: GUESS (medium) object at self+0x18
     if (!owner)
         return;
-    InventoryEntryData* cachePair = ItemList_GetSelectedEntry((ItemList*)owner->ownerActor);  // src: GUESS (medium) lookup result
+    InventoryEntryData* cachePair = ItemList_GetSelectedEntry(owner->itemList);  // src: GUESS (medium) lookup result
     if (!cachePair)
         return;
 
@@ -737,13 +667,13 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     }
 
     TESObjectREFR* ctx = handle;  // src: GUESS (low) dispatch object
-    Struct_14092fb30_pairRef* pairRef = (Struct_14092fb30_pairRef*)handles[0];  // src: GUESS (low) second handle for release
+    TESObjectREFR* pairRef = (TESObjectREFR*)handles[0];  // src: GUESS (low) second handle for release
     handle->RemoveItem((unsigned int*)&resultBuf, target, flags, 4, (long long)candidate, (long long)(handles[0]), 0, 0);
     g_pPlayer->PlayPickUpSound(target, GiftMenu_hDestRef == (*(unsigned*)&hPlayer), 0);
     owner->totalValueTransferred += count * (int)flags;
 
     {
-        Struct_14092fb30_ownerActor* ownerActor = owner->ownerActor;  // src: GUESS (low) actor owning the cache
+        ItemList* ownerActor = owner->itemList;  // src: GUESS (low) actor owning the cache
         unsigned* tag = &tls_memContext;  // src: GUESS (low) TLS slot pointer
         AutoMemContext ts(MC_UI_SYSTEM);  // src: GUESS (low) RAII guard; TLS tag 0x46 held across the call
         ownerActor->updatePending = 1;
@@ -751,9 +681,9 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     }
 
     if (pairRef) {
-        long old = _InterlockedExchangeAdd((volatile long*)&pairRef->refCount, -1);  // src: GUESS (low) previous refcount
+        long old = _InterlockedExchangeAdd((volatile long*)&pairRef->_refCount, -1);  // src: GUESS (low) previous refcount
         if (((old - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&pairRef->unk20)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*pairRef))->DeleteThis();
         ctx = handle;
     }
     {
@@ -824,11 +754,11 @@ void GiftMenu::UpdateItem3D() {
     SKD_FN(14092f9b0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
     FxDelegateArgs* base = self;  // src: GUESS (medium)
-    Struct_14092f9b0_itemData* itemData = (Struct_14092f9b0_itemData*)base->_handler;  // src: GUESS (low)
+    GiftMenu* itemData = (GiftMenu*)base->_handler;  // src: GUESS (low)
     if (itemData) {
         Struct_1409112b0* flagOwner = (Struct_1409112b0*)base->_args;  // src: GUESS (low)
         if (flagOwner->unk10) {
-            InventoryEntryData* inventoryItem = ItemList_GetSelectedEntry((ItemList*)itemData->itemList);  // src: GUESS (low)
+            InventoryEntryData* inventoryItem = ItemList_GetSelectedEntry(itemData->itemList);  // src: GUESS (low)
             if (inventoryItem)
                 Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, inventoryItem);
         } else {

@@ -4,6 +4,8 @@
 // +0xC0, validates every state's transition list (reporting "no event set" and "fixed time transition" errors),
 // picks the start state (sub_140af8d30), enters it (sub_140af7e60/sub_140af8b20) and marks the machine active.
 #include "types/hkError.h"
+#include "types/hkbStateMachine__StateInfo.h"
+#include "types/hkbStateMachineTransitionInfo.h"
 #include "types/hkbStateMachine__TransitionInfoArray.h"
 #include "types/hkbStateMachine.h"
 #include "types/hkMemoryAllocator.h"
@@ -35,45 +37,12 @@ struct Struct_report_a2 {
 }
 
 namespace {
-// Struct_140af2340_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af2340_index {
-    unsigned char _pad_0[0x50];
-    char* transitions;  // 50  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140af2340_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af2340_unk50 {
     unsigned char _pad_0[0x10];
     char* unk10;  // 10
 };
 static_assert(sizeof(Struct_140af2340_unk50) == 0x18, "Struct_140af2340_unk50 layout");
-}
-
-namespace {
-// Struct_140af2340_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140af2340_ent {
-    int triggerEnterEventId;                          // 00  src: GUESS (medium)
-    int triggerExitEventId;                          // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int initiateEnterEventId;                          // 10  src: GUESS (medium)
-    int initiateExitEventId;                          // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x18];
-    int eventId;                          // 30  src: GUESS (medium)
-    unsigned char toStateId[0xE];           // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned short transitionFlags;               // 42  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af2340_ent) == 0x44, "Struct_140af2340_ent layout");
-}
-
-namespace {
-// Struct_140af2340_st: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140af2340_st {
-    unsigned char _pad_0[0x50];
-    Struct_140af2340_unk50* transitions;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af2340_st) == 0x58, "Struct_140af2340_st layout");
 }
 
 namespace {
@@ -148,7 +117,7 @@ extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPrevio
     long long index = 0;
     if (reloadedSize > 0) {
         for (; index < reloadedSize; ++index) {
-            Struct_140af2340_tr* tr = (Struct_140af2340_tr*)((Struct_140af2340_index*)(((char**)self_->states.data)[index]))->transitions;
+            Struct_140af2340_tr* tr = (Struct_140af2340_tr*)((hkbStateMachine__StateInfo*)(((char**)self_->states.data)[index]))->transitions;
             int unk18 = 0;
             if (tr)
                 unk18 = tr->transitionCount;
@@ -158,15 +127,15 @@ extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPrevio
             if (unk18 > 0) {
                 long long offset = 0;
                 do {
-                    Struct_140af2340_st* st = (Struct_140af2340_st*)((char**)self_->states.data)[index];
-                    char* ents = st->transitions->unk10;
-                    Struct_140af2340_ent* ent = (Struct_140af2340_ent*)(ents + offset);
+                    hkbStateMachine__StateInfo* st = (hkbStateMachine__StateInfo*)((char**)self_->states.data)[index];
+                    char* ents = ((Struct_140af2340_unk50 *)st->transitions)->unk10;
+                    hkbStateMachineTransitionInfo* ent = (hkbStateMachineTransitionInfo*)(ents + offset);
                     if (ent->eventId == -1) {
                         report((char*)self, (char*)st, (char*)ent, "%s: Transition from state %s to state id %d has no event set.", 0x53D);
                     } else {
-                        unsigned short fl = ent->transitionFlags;
-                        if (((fl & 1) && ent->triggerEnterEventId == -1 && ent->triggerExitEventId == -1) ||
-                            ((fl & 2) && ent->initiateEnterEventId == -1 && ent->initiateExitEventId == -1)) {
+                        unsigned short fl = ent->flags;
+                        if (((fl & 1) && ent->triggerInterval.enterEventId == -1 && ent->triggerInterval.exitEventId == -1) ||
+                            ((fl & 2) && ent->initiateInterval.enterEventId == -1 && ent->initiateInterval.exitEventId == -1)) {
                             report((char*)self, (char*)st, (char*)ent,
                                    "%s: Transition from state %s to state id %d has a fixed time transition, not supported by "
                                    "Bethesda Game Studios.",

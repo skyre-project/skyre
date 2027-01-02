@@ -6,6 +6,7 @@
 //   (0x4000000), point it at the ref's handle-ref object (ref+0x20, sub_14017bdc0), stamp the
 //   ref and advance the free list (an entry linking to itself ends the list).
 #include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -16,14 +17,6 @@ namespace {
 struct Struct_Bits_BSPointerHandleManager_5_HandleEntries_el {
     unsigned int unk00;                 // 00
     unsigned char _pad_4[0xC];          // 04
-};
-}
-
-namespace {
-// Struct_1405c8a80_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405c8a80_a0 {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;  // 20  src: GUESS (medium)
 };
 }
 
@@ -73,7 +66,7 @@ extern "C" unsigned* sub_1405c8a80(unsigned* out /* src: GUESS (high) */, TESObj
             bits = age | (bits & 0xfc0fffff) | 0x4000000;
             Bits(slot) = bits;
             *out = g_BSPointerHandleManager_GetHandle_int | (bits & 0x3f00000);
-            ::NiPointer_BSHandleRefObject_assign((char*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[slot].unk08, &(((Struct_1405c8a80_a0*)ref)->handleRefObject));
+            ::NiPointer_BSHandleRefObject_assign((char*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[slot].unk08, &(static_cast<BSHandleRefObject&>(*(ref))));
             unsigned head = g_BSPointerHandleManager_GetHandle_int;  // src: GUESS (low)
             *(volatile unsigned*)&ref->_refCount &= 0x3ff;
             *(volatile unsigned*)&ref->_refCount |= (head << 11) | 0x400;

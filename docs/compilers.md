@@ -30,13 +30,13 @@ only match with the other setting, "lost" those that only match with ours.
 
 | Library | Setting | Files | Gained | Lost |
 |---|---|---|---|---|
-| Havok | Visual C++ 2015 Update 3 | 598 | 17 | 8 |
+| Havok | Visual C++ 2015 Update 3 | 7,323 (all) | 296 | 240 |
 | Scaleform | Visual C++ 2015 Update 3 | 350 | 0 | 25 |
 | Bethesda.net | Visual C++ 2015 Update 3 | 346 | 0 | 17 |
 | Bethesda.net | `/GS` | 350 | 1 | 1 |
 
-- Some Havok files are 2015 code, most are not, so the compiler is set for each file (below). Switching the whole
-  library would lose matches too.
+- Havok is a mix. 289 of its files only gain matches with 2015, 222 only lose some, and one file does both. So the
+  compiler is set for each file (below). For the files without such a function the compiler is not known.
 - A sign of Visual C++ 2015: a field is set to all ones by an OR with -1, where 2017 stores the constant. Of
   41 functions with only this difference, 18 match with 2015.
 - No setting measured here moves a whole library. Update 2, which made most of the 2015 files, was not tested.

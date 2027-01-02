@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct MagicTarget__ResultsCollector;
 struct Effect;
 struct MagicItem;
 struct TESBoundObject;
@@ -22,7 +23,7 @@ struct MagicTarget__AddTargetData {
     Effect* effect;                           // 10
     TESBoundObject* source;                   // 18
     void* postCreationCallback;               // 20  IPostCreationModification*
-    void* resultsCollector;                   // 28  ResultsCollector*
+    MagicTarget__ResultsCollector* resultsCollector;  // 28  ResultsCollector*  // type src: FO4_PDB
     clib::NiPoint3 explosionPoint;            // 30  NiPoint3
     float magnitude;                          // 3C
     float power;                              // 40

@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141a6b480[];
 
 // sub_140fd9270  name: BSTempNode::`scalar deleting destructor'  // src: LE_MAP (??_GBSTempNode@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTempNode; was: BSTempNode::~BSTempNode (src: FNV_XBOX_PDB))
-// sub_140fd9270: BSTempNode deleting destructor (vptr set, base dtor, optional sized delete).
+// sub_140fd9270: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTempNode* BSTempNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140fd9270);
     *(void**)this = BSTempNode_vftable;

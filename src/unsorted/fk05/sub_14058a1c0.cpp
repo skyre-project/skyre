@@ -10,15 +10,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14058a1c0_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14058a1c0_a2_2 {
-    unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14058a1c0_a2_2) == 0xA0, "Struct_14058a1c0_a2_2 layout");
-}
-
-namespace {
 // Struct_14058a1c0_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058a1c0_arr_2 {
     unsigned char _pad_0[0x10];
@@ -190,7 +181,7 @@ __forceinline void ReleaseCtrl(RefBlock* volatile& slot) {
 extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium) */, MarketplaceContentRecord* record /* src: GUESS (medium) */) {
     const char* defStr = str_Empty_19;
     {
-        Rec rec((const Rec*)((Struct_14058a1c0_a2_2*)record)->unk98);
+        Rec rec((const Rec*)&record->unk98);
         content->versionNumber = rec.val;
         const char* s = defStr;
         if (rec.str)

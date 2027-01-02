@@ -2,6 +2,8 @@
 // Layout: types/BipedAnim.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/BSFadeNode.h"
+#include "types/TESForm.h"
 #include "types/BipedAnim.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
@@ -42,28 +44,18 @@ struct Struct_14021c5f0_biped_el {
 };
 }
 
-namespace {
-// Struct_14021b950_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14021b950_owner {
-    unsigned char _pad_0[0x1A];
-    char formType;                         // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021b950_owner) == 0x1B, "Struct_14021b950_owner layout");
-}
-
 // Opaque_140217c10_owner__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140217c10_owner__p;
 struct Obj;
 extern "C" void BIPOBJECT_Clear(void* p);  // 1402178d0
 extern "C" void __cdecl sub_14021e940(void* p);
-extern "C" void __cdecl BipedAnim_ReleaseResources(void* p);  // 14021ece0
+extern "C" void __cdecl BipedAnim_ReleaseResources(void* p) throw(...);  // 14021ece0
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (__cdecl* ctor)(void*), void (__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" int DAT_14219e55c;
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-#define CALL_EH(stmt) try { stmt; } catch (...) { throw; }
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" SpinLock DAT_1421a3f68;
 extern "C" char DAT_1431df320;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
@@ -92,8 +84,6 @@ struct Struct_14021c5f0_h {
     Struct_14021c5f0_o* unk28;                        // 28
 };
 }
-// Opaque_14021c5f0_geom: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14021c5f0_geom;
 namespace {
 // Struct_14021c5f0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021c5f0_o {
@@ -212,14 +202,6 @@ struct Mat3 {
 struct BipedAnim;
 extern "C" void BipedAnim_RemovePart_18000(BipedAnim* self, void* partData, char clear, int param_4);  // 140218000
 struct QueuedCharacter;
-namespace {
-// Struct_14021bd50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14021bd50_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;                // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14021bd50_obj) == 0x1B, "Struct_14021bd50_obj layout");
-}
 extern "C" long long DAT_14219e5e8;
 extern "C" void ModelLoader_GetOrCreateCollection(void*, void*, void*, unsigned int, QueuedCharacter*, int);  // 140195980
 
@@ -264,11 +246,11 @@ BipedAnim* BipedAnim::Construct(TESObjectREFR* ref /* src: GUESS (medium) */, Op
 // sub_140217d30  name: BipedAnim::~BipedAnim  // src: LE_MAP (??1BipedAnim@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BipedAnim::Dtor)
 // sub_140217d30 -- destructor body: run sub_140217e30(this) then destroy two arrays of 0x2a
 // 0x78-byte elements (this+0x13c0, this+0x10) with the CRT eh vector destructor iterator.
-void BipedAnim::Destruct() {
+void BipedAnim::Destruct() noexcept {
     SKD_FN(140217d30);
-    CALL_EH(this->RemoveAllParts());
-    CALL_EH(CRT_EHVectorDestructorIterator((char*)this->bufferedObjects, 0x78, 0x2a, BipedAnim_ReleaseResources));
-    CALL_EH(CRT_EHVectorDestructorIterator((char*)this->objects, 0x78, 0x2a, BipedAnim_ReleaseResources));
+    this->RemoveAllParts();
+    CRT_EHVectorDestructorIterator((char*)this->bufferedObjects, 0x78, 0x2a, BipedAnim_ReleaseResources);
+    CRT_EHVectorDestructorIterator((char*)this->objects, 0x78, 0x2a, BipedAnim_ReleaseResources);
 }
 
 // sub_140217e30  name: BipedAnim::RemoveAllParts  // src: COMMONLIB (CommonLibSSE-po3)
@@ -300,7 +282,7 @@ long long* BipedAnim::GetShieldObject() {
     int slotIndex = TESObjectREFR_GetRaceShieldBipedObject(handle.p);  // src: GUESS (medium) index into the slot array, -1 if none
     if (slotIndex != -1) {
       slot = (long long*)&((Struct_14021b950_objects_el*)(&this->objects[0]))[(long long)slotIndex];
-      Struct_14021b950_owner* owner = (Struct_14021b950_owner*)*slot;  // src: GUESS (medium) owner of the slot
+      TESForm* owner = (TESForm*)*slot;  // src: GUESS (medium) owner of the slot
       if (owner == 0 || owner->formType != 0x1a) goto skip;
     }
   }
@@ -367,7 +349,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* self, int slot /* src: GUESS
     if (ptrB.p) NiObjectNET_AddExtraData_eac90(clone, BSBehaviorGraphExtraData_TagS, ptrB.p);
     if (ptrC.p) NiObjectNET_AddExtraData_eac90(clone, BSXFlags_TagS, ptrC.p);
     if (clone) {
-      Opaque_14021c5f0_geom* geom = (Opaque_14021c5f0_geom*)CallSlot<void*>(&NiObject_vtbl::AsFadeNode, clone);  // src: GUESS (medium)
+      BSFadeNode* geom = (BSFadeNode*)CallSlot<void*>(&NiObject_vtbl::AsFadeNode, clone);  // src: GUESS (medium)
       if (geom) BSFadeNode_SetLODMultType(geom, 7);
       clone->local.translate.x = NiPoint3_ZERO[0];
       clone->local.translate.y = NiPoint3_ZERO[1];
@@ -403,7 +385,7 @@ void BipedAnim::QueueHelmetLoad(unsigned priority /* src: GUESS (low) */, Queued
   long long handle = *(long long*)(self + 0x78 * (long long)index + 0x20);  // src: GUESS (medium)
   if (!handle)
     return;
-  Struct_14021bd50_obj* obj = (Struct_14021bd50_obj*)*(long long*)(self + 0x78 * (long long)index + 0x10);  // src: GUESS (medium)
+  TESForm* obj = (TESForm*)*(long long*)(self + 0x78 * (long long)index + 0x10);  // src: GUESS (medium)
   if (!obj)
     return;
   // object type byte at +0x1a must be 0x1a and the handle must be valid

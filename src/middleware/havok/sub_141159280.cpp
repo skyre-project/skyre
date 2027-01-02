@@ -1,6 +1,7 @@
 // name: hkObjectSerialize::writeObject  // src: LE_MAP (?writeObject@hkObjectSerialize@@SAHPAVhkStreamWriter@@ABVhkStructureLayout@@_KPBXABVhkClass@@AAV?$hkArray@UGlobalFixup@hkObjectSerialize@@UhkContainerHeapAllocator@@@@PAVCache@hkPlatformObjectWriter@@V?$hkFlags@W4ObjectCopierFlagBits@hkObje..., grow rv6 G1)
 // Serializes a hkArrayStreamWriter-backed buffer into a 0x18-stride array and dispatches via sub_14115a210, then tears down.
 #include "types/hkMemoryRouter.h"
+#include "types/hkReferencedObject.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkPlatformObjectWriter.h"
@@ -55,9 +56,8 @@ extern "C" unsigned int crt_writeData(void* stream, unsigned long long objectId,
 extern "C" void hkPlatformObjectWriter_writeObject(void* a, void* b, unsigned long long c, unsigned long long d, void* e);  // 140cba150
 extern "C" void hkPlatformObjectWriter_dtor_ba110(void* a);  // 140cba110
 
-struct Opaque_141159280_a7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned int sub_141159280(long long stream /* src: GUESS (medium) */, char* layout /* src: GUESS (medium) */, unsigned long long objectId /* src: GUESS (high) (written whole by sub_14115a210) */, unsigned long long rootObjId /* src: GUESS (low) */, unsigned long long classId /* src: GUESS (low) */, char* outArr /* src: GUESS (low) */, Opaque_141159280_a7* cache /* src: GUESS (medium) */, int writerFlags /* src: GUESS (low) */) {
+extern "C" unsigned int sub_141159280(long long stream /* src: GUESS (medium) */, char* layout /* src: GUESS (medium) */, unsigned long long objectId /* src: GUESS (high) (written whole by sub_14115a210) */, unsigned long long rootObjId /* src: GUESS (low) */, unsigned long long classId /* src: GUESS (low) */, char* outArr /* src: GUESS (low) */, hkReferencedObject* cache /* src: GUESS (medium) */, int writerFlags /* src: GUESS (low) */) {
     unsigned long long writerState[4];
     ArrData v26arr;
     Writer w;

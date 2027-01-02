@@ -82,15 +82,6 @@ static_assert(sizeof(Struct_1404cf2c0_refObj) == 0x28, "Struct_1404cf2c0_refObj 
 }
 
 namespace {
-// Struct_140ee0680_nw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee0680_nw {
-    unsigned char _pad_0[0x8];
-    int _refCount;                          // 08  src: GUESS (low) (field of NiCollisionObject)
-};
-static_assert(sizeof(Struct_140ee0680_nw) == 0xC, "Struct_140ee0680_nw layout");
-}
-
-namespace {
 // Struct_1410527f0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_v24 {
     unsigned char _pad_0[0x60];
@@ -259,9 +250,6 @@ static_assert(sizeof(Struct_1410527f0_rtti) == 0x10, "Struct_1410527f0_rtti layo
 
 namespace { struct Struct_1406b8cb0_root; struct Struct_141052e20_v10; }
 
-// Opaque_1401900a0_runtimeType: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401900a0_runtimeType;
-
 // Opaque_1402f7090_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402f7090_p;
 
@@ -282,26 +270,6 @@ struct Opaque_141052e20_v29;
 
 // Opaque_141052e20_v30: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141052e20_v30;
-
-namespace {
-// Struct_1402d55d0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d55d0_tlsBlock {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;                // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_1402d55d0_tlsBlock) == 0x770, "Struct_1402d55d0_tlsBlock layout");
-}
-
-namespace {
-// Struct_1406b8be0_flagged: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b8be0_flagged {
-    unsigned char _pad_0[0x18];
-    unsigned short flags;               // 18  src: GUESS (low) (field of bhkNiCollisionObject)
-    unsigned char _pad_1A[0x6];
-};
-static_assert(sizeof(Struct_1406b8be0_flagged) == 0x20, "Struct_1406b8be0_flagged layout");
-}
 
 namespace {
 // Struct_1406b8cb0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -364,28 +332,6 @@ struct Struct_141519b70_v9 {
     void* unk128;                       // 128
 };
 static_assert(sizeof(Struct_141519b70_v9) == 0x130, "Struct_141519b70_v9 layout");
-}
-
-namespace {
-// Struct_1402241a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402241a0_node {
-    unsigned char _pad_0[0x118];
-    void* children;                       // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;              // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1402241a0_node) == 0x128, "Struct_1402241a0_node layout");
-}
-
-namespace {
-// Struct_140ee0a60_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ee0a60_child {
-    void* unk00;                        // 00
-    unsigned char _pad_8[0x38];
-    void* next;                        // 40  src: GUESS (low) (field of NiTimeController)
-};
-static_assert(sizeof(Struct_140ee0a60_child) == 0x48, "Struct_140ee0a60_child layout");
 }
 
 namespace {
@@ -530,9 +476,8 @@ __forceinline void Release(char* refObj /* src: GUESS (medium) */) {
   if (_InterlockedExchangeAdd(&((NiRefObject*)refObj)->_refCount, -1) == 1) ((NiRefObject*)refObj)->DeleteThis();
 }
 }
-extern "C" void NiTransform_MakeIdentity(void* p);  // 140ef5b60
+extern "C" void NiTransform_MakeIdentity(void* p) throw(...);  // 140ef5b60
 extern "C" float DAT_14331c4b8, DAT_14331c4bc, DAT_14331c4c0, DAT_14331c4c4;
-#define EHC(x) try { x; } catch (...) { throw; }
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long bytes);  // 1415a743c
 namespace {
 struct BaseGuard {
@@ -770,8 +715,8 @@ bhkNiCollisionObject* NiAVObject::GetBhkCollisionObject() {
     void** collision = (void**)this->collisionObject;  // src: GUESS (medium) attached collision object (+0x40)
     if (collision == 0) return nullptr;
     typedef char* (*Fn)(void*);
-    Opaque_1401900a0_runtimeType* runtimeType = (Opaque_1401900a0_runtimeType*)(char *)((NiObject*)collision)->GetRTTI();  // src: GUESS (medium) first RTTI link from vtbl slot 2; class: RECORDED (receiver seen in the original game)
-    return (bhkNiCollisionObject*)(Derives((RttiLink*)runtimeType) ? collision : 0);
+    RttiLink* runtimeType = (RttiLink*)(char *)((NiObject*)collision)->GetRTTI();  // src: GUESS (medium) first RTTI link from vtbl slot 2; class: RECORDED (receiver seen in the original game)
+    return (bhkNiCollisionObject*)(Derives(runtimeType) ? collision : 0);
 }
 
 // sub_14021e870  name: BSVisit::TraverseScenegraphGeometries<`anonymous namespace'::RemoveDecalsFunctor>  // src: LE_MAP (??$TraverseScenegraphGeometries@VRemoveDecalsFunctor@?A0xab9ca015@@@BSVisit@@YA?AW4BSVisitControl@0@PAVNiAVObject@@AAVRemoveDecalsFunctor@?A0xab9ca015@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiAVObject::RemoveDecals)
@@ -811,19 +756,19 @@ void* NiAVObject::FindMultiTargetControllerRecursive() {
     NiMultiTargetTransformController* found = this->GetController(NiTimeController_ms_RTTI);  // src: GUESS (medium)
     if (found == nullptr) {
         // vt[3] (AsNode slot) yields the child container; it is not typed here
-        Struct_1402241a0_node* node = (Struct_1402241a0_node*)this->AsNode();  // src: GUESS (medium)
-        if (node != nullptr && node->childCount != 0) {
+        NiNode* node = this->AsNode();  // src: GUESS (medium)
+        if (node != nullptr && node->children.freeIdx != 0) {
             unsigned int index = 0;  // src: GUESS (medium)
             do {
                 if (found != nullptr) {
                     return found;  // src: GUESS (low)
                 }
-                void** children = (void**)node->children;  // src: GUESS (medium)
+                void** children = (void**)node->children.data;  // src: GUESS (medium)
                 if (children[index] != nullptr) {
                     found = (NiMultiTargetTransformController*)FindFirstNiTimeControllerRecurse((NiAVObject*)children[index]);  // src: GUESS (low)
                 }
                 index++;
-            } while (index < node->childCount);
+            } while (index < node->children.freeIdx);
         }
     }
     return found;  // src: GUESS (low)
@@ -881,7 +826,7 @@ int NiAVObject::QueueParticleUpdate() {
     SKD_FN(1402d55d0);
     BSRecursiveLock_Lock((unsigned*)&g_ProcessDeferredDispatch_lock, 0);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    Struct_1402d55d0_tlsBlock* tlsBlock = (Struct_1402d55d0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
+    ModuleTlsBlock* tlsBlock = tlsSlots[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
     unsigned savedTls = tlsBlock->memContext;  // src: GUESS (low) (per-thread guard word)
     tlsBlock->memContext = savedTls;
     unsigned count = g_ClearFormCaches_BSTArrayBase;  // src: GUESS (medium) (array element count)
@@ -1075,9 +1020,9 @@ unsigned long long NiAVObject::FindCollisionObjectByLayer(unsigned int* query /*
     }
 
     unsigned long long ret = found;  // src: GUESS (medium) -- return value, updated by the recursion
-    Struct_1402241a0_node* parent = (Struct_1402241a0_node*)(char *)this->AsNode();  // src: GUESS (low) -- child container
+    NiNode* parent = this->AsNode();  // src: GUESS (low) -- child container
     if (parent) {
-        unsigned short childCount = parent->childCount;  // src: GUESS (high) -- count word
+        unsigned short childCount = parent->children.freeIdx;  // src: GUESS (high) -- count word
         if (childCount) {
             unsigned int idx = 0;  // src: GUESS (high) -- loop index
             do {
@@ -1085,7 +1030,7 @@ unsigned long long NiAVObject::FindCollisionObjectByLayer(unsigned int* query /*
                     ret = found;
                     break;
                 }
-                NiAVObject* child = (NiAVObject*)((char**)parent->children)[(size_t)idx];  // src: GUESS (medium) -- current child node
+                NiAVObject* child = (NiAVObject*)((char**)parent->children.data)[(size_t)idx];  // src: GUESS (medium) -- current child node
                 ret = child->FindCollisionObjectByLayer(query);
                 found = ret;
                 idx++;
@@ -1208,20 +1153,20 @@ unsigned long long NiAVObject::ClearNodeFlagRecursive(void* ctx /* src: GUESS (l
   if (this == 0) return 0;
   NiCollisionObject* subObj = this->collisionObject;  // src: GUESS (low)
   if (subObj != 0) {
-    Struct_1406b8be0_flagged* flagged = (Struct_1406b8be0_flagged*)subObj->AsBhkNiCollisionObject();  // src: GUESS (low)
+    bhkNiCollisionObject* flagged = subObj->AsBhkNiCollisionObject();  // src: GUESS (low)
     // clear flag bit 0x400 in the returned object's flags word
-    if (flagged != 0) flagged->flags = flagged->flags & 0xfbff;
+    if (flagged != 0) (*(unsigned short*)&flagged->flags) = (*(unsigned short*)&flagged->flags) & 0xfbff;
   }
-  Struct_1402241a0_node* node = (Struct_1402241a0_node*)this->AsNode();  // src: GUESS (low)
+  NiNode* node = this->AsNode();  // src: GUESS (low)
   if (node != 0) {
-    unsigned short n = node->childCount;  // src: GUESS (low)
+    unsigned short n = node->children.freeIdx;  // src: GUESS (low)
     if (n != 0) {
       unsigned int i = 0;
       unsigned long long off = 0;
       do {
         // stop walking once a child reports 1
         if ((unsigned int)ret == 1) return ret;
-        NiAVObject* child = (NiAVObject*)*(void**)((char*)node->children + off);  // src: GUESS (low)
+        NiAVObject* child = (NiAVObject*)*(void**)((char*)node->children.data + off);  // src: GUESS (low)
         ret = ::ClearNodeFlagRecursive_b8be0((char*)child, ctx);
         off += 8;
         ++i;
@@ -1343,7 +1288,7 @@ void NiAVObject::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
 void NiAVObject::LinkObject(NiStream* stream) {
     SKD_FN(140ee0680);
   this->NiObjectNET::LinkObject(stream);
-  Struct_140ee0680_nw* nw = (Struct_140ee0680_nw*)NiStream_GetObjectFromLinkID(stream);
+  NiCollisionObject* nw = (NiCollisionObject*)NiStream_GetObjectFromLinkID(stream);
   NiCollisionObject* old = this->collisionObject;
   if (((char*)old) != (char*)nw) {
     if (nw) _InterlockedIncrement((volatile long*)&nw->_refCount);
@@ -1420,12 +1365,12 @@ void NiAVObject::UpdateControllers(NiUpdateData* updateData /* src: GUESS (mediu
 // for a child whose vfunc 0x148 returns true; writes *a4 (no-block flag) and *a2 (needs-update flag), then rewrites bits 1/2 (+0x10).
 void NiAVObject::SetSelectiveUpdateFlags(bool* needsUpdateOut /* src: GUESS (high) */, char selectiveUpdateTransforms /* src: GUESS (high) */, char* rigidOut /* src: GUESS (high) */) {
     SKD_FN(140ee0a60);
-    Struct_140ee0a60_child* child = (Struct_140ee0a60_child*)this->controllers;  // src: GUESS (medium) first controller in the child list
+    NiTimeController* child = this->controllers;  // src: GUESS (medium) first controller in the child list
     char noBlock;  // src: GUESS (medium) no-block flag written to *rigidOut
     if (child) {
         // vfunc 0x148 is a match predicate on each child; stop at the first child that returns true
-        while (!((unsigned char(*)(void*))((void**)child->unk00)[0x148 / 8])(child)) {
-            child = (Struct_140ee0a60_child*)child->next;
+        while (!((unsigned char(*)(void*))((void**)(*(void **)child))[0x148 / 8])(child)) {
+            child = child->next;
             if (!child) goto L4;
         }
         goto L6;
@@ -1558,40 +1503,54 @@ void NiAVObject::ProcessClone(long long cloning__p /* src: COMMONLIB (ProcessClo
     return;  // src: GUESS (low)
 }
 
+extern "C" void NiObjectNET_dtor_eabc0(void* object);  // 140eeabc0: ~NiObjectNET
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedObjectNET {
+    __forceinline ConstructedObjectNET() { ((NiObjectNET*)this)->Construct(); }
+    ~ConstructedObjectNET() { NiObjectNET_dtor_eabc0(this); }
+};
+struct AVObjectConstructor : ConstructedObjectNET {
+    __forceinline AVObjectConstructor() {
+        NiAVObject* object = (NiAVObject*)this;
+        *(void**)object = vtbl_141a45ff8;
+        object->parent = nullptr;
+        object->parentIndex = 0xffffffff;
+        object->collisionObject = nullptr;
+        // raw writes below land inside the local/world transform blocks, which have no typed members
+        *(unsigned long long*)&object->local.translate.x = 0;
+        object->local.translate.z = 0.0f;
+        *(unsigned long long*)&object->world.translate.x = 0;
+        object->world.translate.z = 0.0f;
+        *(unsigned long long*)&object->previousWorld.translate.x = 0;
+        object->previousWorld.translate.z = 0.0f;
+        object->worldBound.center.x = NiAVObject_NullBoundS;
+        object->worldBound.center.y = g_NiMainSDM_Init_float;
+        object->worldBound.center.z = g_NiMainSDM_Init_float_2;
+        object->worldBound.radius = g_NiMainSDM_Init_float_3;
+        *(unsigned*)&object->worldBound.radius = *(unsigned*)&g_NiMainSDM_Init_float_3;
+        object->userData = nullptr;
+        *(unsigned long long*)&object->fadeAmount = 0x3f800000;
+        object->lodMode = 0;
+        object->flags02 &= 0xbf;
+        object->flags = 0;
+        // init the three embedded NiTransform blocks (local, world, previousWorld)
+        NiTransform_MakeIdentity(&object->local);
+        NiTransform_MakeIdentity(&object->world);
+        NiTransform_MakeIdentity(&object->previousWorld);
+        object->flags = (object->flags | 0xe) & 0xffffffef;
+        object->flags02 &= 0xdf;
+    }
+};
+}
+
 // sub_140ee10b0  name: NiAVObject::NiAVObject  // src: FO4_PDB (NiAVObject::NiAVObject, name bridge: our GUESS name, sim 0.61, call graph consistent)
 // sub_140ee10b0 -- NiAVObject constructor: base ctor, vtable, zero/default the transform & bound fields from the
 // global defaults (DAT_14331c4b8..c4), init three sub-objects, set default flags.
 NiAVObject* NiAVObject::Construct_140ee10b0() {
     SKD_FN(140ee10b0);
-  EHC(this->Construct());
-  *(void**)this = vtbl_141a45ff8;
-  this->parent = nullptr;
-  this->parentIndex = 0xffffffff;
-  this->collisionObject = nullptr;
-  // raw writes below land inside the local/world transform blocks, which have no typed members
-  *(unsigned long long*)&this->local.translate.x = 0;
-  this->local.translate.z = 0.0f;
-  *(unsigned long long*)&this->world.translate.x = 0;
-  this->world.translate.z = 0.0f;
-  *(unsigned long long*)&this->previousWorld.translate.x = 0;
-  this->previousWorld.translate.z = 0.0f;
-  this->worldBound.center.x = NiAVObject_NullBoundS;
-  this->worldBound.center.y = g_NiMainSDM_Init_float;
-  this->worldBound.center.z = g_NiMainSDM_Init_float_2;
-  this->worldBound.radius = g_NiMainSDM_Init_float_3;
-  *(unsigned*)&this->worldBound.radius = *(unsigned*)&g_NiMainSDM_Init_float_3;
-  this->userData = nullptr;
-  *(unsigned long long*)&this->fadeAmount = 0x3f800000;
-  this->lodMode = 0;
-  this->flags02 &= 0xbf;
-  this->flags = 0;
-  // init the three embedded NiTransform blocks (local, world, previousWorld)
-  NiTransform_MakeIdentity(&this->local);
-  NiTransform_MakeIdentity(&this->world);
-  NiTransform_MakeIdentity(&this->previousWorld);
-  this->flags = (this->flags | 0xe) & 0xffffffef;
-  this->flags02 &= 0xdf;
-  return this;
+    ((AVObjectConstructor*)this)->AVObjectConstructor::AVObjectConstructor();
+    return this;
 }
 
 // sub_140ee1250  name: NiAVObject::~NiAVObject  // src: COMMONLIB (vtable slot 0x0: ~NiAVObject() override)
@@ -1825,8 +1784,8 @@ unsigned int NiAVObject::SetCollisionFlagRecursive(unsigned int* flagPtr /* src:
   if (selfNode == 0) return 0;
   NiCollisionObject* collision = self->collisionObject;  // src: GUESS (high) -- collision object at +0x40
   if (collision != 0) {
-    Struct_1406b8be0_flagged* subObject = (Struct_1406b8be0_flagged*)collision->AsBhkNiCollisionObject();  // src: GUESS (medium) -- vt[18] result
-    if (subObject != 0) subObject->flags = subObject->flags | 0x40;
+    bhkNiCollisionObject* subObject = collision->AsBhkNiCollisionObject();  // src: GUESS (medium) -- vt[18] result
+    if (subObject != 0) (*(unsigned short*)&subObject->flags) = (*(unsigned short*)&subObject->flags) | 0x40;
   }
   result = *flagPtr;
   if (result == 2) return 0;
@@ -1932,7 +1891,7 @@ struct LightPointer {
     __forceinline volatile long* RefCount() const { return (volatile long*)((Struct_1401900a0_RefCount_p*)p)->unk08; }
 };
 
-__forceinline float Length(const clib::NiPoint3& v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((v.x * v.x + v.y * v.y) + v.z * v.z))); }
+__forceinline float Length(const clib::NiPoint3& v) { return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z); }
 __forceinline clib::NiPoint3 Unit(const clib::NiPoint3& v, float length) {
     if (!(length > 0.000001f))
         return {0.0f, 0.0f, 0.0f};
@@ -2107,7 +2066,7 @@ void NiAVObject::UpdateSelected(void* a2__p) {
     SKD_FN(140ee0970);
     NiAVObject* self = this;
     Opaque_140ee0970_a2* passData = (Opaque_140ee0970_a2*)a2__p;
-  ((NiAVObject*)self)->UpdateSelectedDownwardPass(passData, 0);
+  self->UpdateSelectedDownwardPass(passData, 0);
   BSFadeNode* o = (BSFadeNode*)self->parent;  // src: GUESS (confidence: medium) (read off the code: vcall BSFadeNode)
   if (o) o->UpdateUpwardPass();
 }

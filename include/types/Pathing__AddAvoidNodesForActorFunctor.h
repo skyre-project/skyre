@@ -7,13 +7,14 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct BSPathingAvoidNodeArray;
 struct Pathing__AddAvoidNodesForActorFunctor {
     SKD_METHOD char sub_1404db970(void* handle /* src: GUESS (medium) */); // sub_1404db970
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     clib::NiPoint3 thisActorLocation;         // 00  NiPoint3  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::ThisActorLocation (x: x subtracted from each actor location in the same distance test; y: y subtracted from each actor location in the same distance test; z: z subtracted from each actor location in the same distance test)
     unsigned char _pad_C[0x4];
-    void* outArray;                          // 10  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::rOutArray (array the new avoid node is appended to in both games)
+    BSPathingAvoidNodeArray* outArray;       // 10  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::rOutArray (array the new avoid node is appended to in both games)  // type src: FO4_PDB
     void* thisActor;                         // 18  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::rThisActor (actor skipped by the pointer comparison in both games)
     float thisActorRadius;                   // 20  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::fThisActorRadius (added to the other actor radius for the stored node radius)
     float maxDistance;                       // 24  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::fMaxDistance (added to the movement radius and squared as the distance limit)

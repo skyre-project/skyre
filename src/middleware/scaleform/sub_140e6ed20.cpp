@@ -4,6 +4,8 @@
 // makes sure it owns a zeroed 0x78-byte payload object (allocated through a2's vtable +0x50), tears down the old
 // payload when a9 is set, then hands the payload to sub_140e71250 and updates a1+0x90.
 #include "types/GFxDisplayContext.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GFxRenderConfig.h"
 #include "types/GFxFontCacheManagerImpl.h"
 #include "types/GFxTextLineBuffer__Iterator.h"
 #include "types/GFxTextFieldParam.h"
@@ -50,24 +52,6 @@ struct Struct_140e6ed20_unk00_b {
     unsigned char _pad_0[0x10];
     unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140e6ed20_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e6ed20_unk68 {
-    unsigned char _pad_0[0x18];
-    char* renderer;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6ed20_unk68) == 0x20, "Struct_140e6ed20_unk68 layout");
-}
-
-namespace {
-// Struct_140e6ed20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e6ed20_unk00 {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6ed20_unk00) == 0x10, "Struct_140e6ed20_unk00 layout");
 }
 
 namespace {
@@ -124,7 +108,7 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
                                     GFxTextFieldParam* fieldParam /* src: GUESS (medium) */, int numGlyphs /* src: GUESS (low) */) {
     EnterCriticalSection(&cache->lock);
     if (!a2) a2 = (GMemoryHeap*)(int64_t)cache->pHeap;
-    GFxFontCacheManagerImpl_setRenderer((char*)cache, ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->renderer);
+    GFxFontCacheManagerImpl_setRenderer((char*)cache, (char *)displayCtx->pRenderConfig->pRenderer);
     bool fresh = false;
     if (!pkg) {
         fresh = true;
@@ -173,7 +157,7 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
                 payload->unk40 = 0;
                 if (payload->batchTable) {
                     long long off = 0;
-                    long long cnt = ((Struct_140e6ed20_unk00*)payload->batchTable)->sizeMask + 1;
+                    long long cnt = (long long)((GHashSetBase__TableType*)payload->batchTable)->SizeMask + 1;
                     do {
                         if (((Struct_140e6ed20_unk00_b*)((char*)payload->batchTable + off))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                             *(unsigned long long*)((char*)payload->batchTable + off + 0x10) = 0xFFFFFFFFFFFFFFFEull;
@@ -192,7 +176,7 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
         }
     }
     GFxFontCacheManagerImpl_fillBatchPackage(cache, (char*)pkg->batchData, (long long)linesIt, displayCtx, offset, (long long)geom, (long long)fieldParam, numGlyphs);
-    GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)cache + 0x12), ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->renderer);
+    GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)cache + 0x12), displayCtx->pRenderConfig->pRenderer);
     LeaveCriticalSection(&cache->lock);
     return (long long*)pkg;
 }

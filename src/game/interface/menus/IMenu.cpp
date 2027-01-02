@@ -109,7 +109,6 @@ extern "C" void* FxDelegate_ctor(void*);  // 14117a900
 extern "C" long long FxDelegate_RegisterHandler(FxDelegate*, void*);  // 14117a940
 extern "C" long long sub_14117b8c0(void*);
 // sub_14116ed40  name: IMenu::IMenu  // src: GUESS (confidence: high) (stores base vtable then derived vtable, initializes fields; all callers are menu constructors/Create)
-// sub_14116ed40: IMenu constructor
 IMenu* IMenu::Construct() {
     SKD_FN(14116ed40);
     (*(void**)this) = vtbl_1418ef390;
@@ -211,7 +210,7 @@ struct MenuPart : MenuHandlerPart {
 }
 
 // sub_14116f370  name: IMenu::~IMenu  // src: COMMONLIB (vtable slot 0x0: ~IMenu() override = default)
-// IMenu/FxDelegateHandler scalar-deleting-style dtor (sub_14116f370)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (skyrim/interface/IMenu_116f370.cpp)
 IMenu* IMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14116f370);

@@ -136,16 +136,6 @@ struct CombatBehaviorResource_140871650 : NiRefObjectBase {
 
 }
 struct CombatBehaviorResource;
-namespace {
-// Struct_140871950_active: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140871950_active {
-    unsigned char _pad_0[0x148];
-    int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_14C[0x14];
-    void* parent;  // 160  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140871950_active) == 0x168, "Struct_140871950_active layout");
-}
 extern "C" void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* self, void* expectedKey);  // 140871ab0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
@@ -309,7 +299,7 @@ void CombatBehaviorResource::ClearOwner(char* expectedKey /* src: GUESS (medium)
 }
 
 // sub_140872810  name: CombatBehaviorResource::`scalar deleting destructor'  // src: LE_MAP (??_GCombatBehaviorResource@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatBehaviorResource)
-// CombatBehaviorResource dtor (vftable reset, member release, optional free of 0x58-byte object)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatBehaviorResource* CombatBehaviorResource::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140872810);
     (*(void**)this) = CombatBehaviorResource_vftable;
@@ -337,7 +327,6 @@ CombatBehaviorResource* CombatBehaviorResource::DeletingDtor(unsigned int flags 
 }
 
 // sub_140871650  name: CombatBehaviorResource::CombatBehaviorResource  // src: LE_MAP (??0CombatBehaviorResource@@QAE@PAVCombatBehaviorController@@ABVBSFixedString@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140871650: CombatBehaviorResource constructor
 void* CombatBehaviorResource::Construct_140871650(char* owner /* src: GUESS (medium) */, void* const* fixedName /* src: GUESS (medium) */) {
     SKD_FN(140871650);
     CombatBehaviorResource_140871650* self = (CombatBehaviorResource_140871650*)this;
@@ -379,7 +368,7 @@ void CombatBehaviorResource::ReleaseResource(char* target /* src: GUESS (high) *
             }
         }
     }
-    Struct_140871950_active* active = (Struct_140871950_active*)self->f20;  // src: GUESS (medium)
+    CombatBehaviorThread* active = (CombatBehaviorThread*)self->f20;  // src: GUESS (medium)
     if (active && self->size != 0) {
         if ((char*)active->parent == target) {
             // CombatBehaviorTreeNodeObjectBase::PopActiveNode

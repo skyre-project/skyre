@@ -1,6 +1,8 @@
 // name: operator<<(hkOstream &, hkScanReportUtil::MemorySize const &)  // src: HAVOK_SDK (between matched neighbours of the same object 0.811, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkOstream & operator<<(hkOstream &,hkScanReportUtil::MemorySize const &))
 // sub_140ac0630: build a stack string buffer, append/transfer via helpers, then virtual-call the global sink (slot 4) and return a1.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
+#include "types/hkOstream.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -27,8 +29,7 @@ extern "C" void hkOstream_isOk(void* a, void* b);  // 140aaf2f0
 extern "C" void hkScanReportUtil_memorySizeToText(void* p, unsigned n, void* out);  // 140ac06f0
 extern "C" char DAT_1420bce00[];
 
-struct Opaque_140ac0630_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ac0630(Opaque_140ac0630_a1* a1, Struct_140ac0630_a2* source /* src: GUESS (medium) */) {
+extern "C" void* sub_140ac0630(hkOstream* a1, Struct_140ac0630_a2* source /* src: GUESS (medium) */) {
     // retail rsp+0x20..0x130: ONE inplace string buffer {data +0, size +8, capacity|flags +0xC, inline 0x80 bytes +0x10}
     // followed by a second 0x80-byte inline area (+0x90) that sub_140aaebb0's result is pointed at. The capacity word
     // was a separate local (recneighbour_audit, 2026-11-22): the callees grow the buffer through the record pointer,

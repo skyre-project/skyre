@@ -149,17 +149,6 @@ struct SlotGuard {
 extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct NiKeyBasedInterpolator;
-namespace {
-// Struct_140f63a90_p: the part of an object this function uses; src: SHAPE (a view, used as NiTransformData by the code it comes from or goes to, field names from there)
-struct Struct_140f63a90_p {
-    unsigned char _pad_0[0x10];
-    unsigned short numRotKeys;               // 10
-    unsigned short numPosKeys;               // 12
-    unsigned short numScaleKeys;               // 14
-};
-static_assert(sizeof(Struct_140f63a90_p) == 0x16, "Struct_140f63a90_p layout");
-}
-
 // sub_140f631d0  name: NiTransformInterpolator::CreateClone  // src: FO4_PDB (NiTransformInterpolator::CreateClone, vttail_end sim 0.64)
 // Allocates and copies a NiTransformInterpolator from self's state (TLS-tagged), returns new object.
 NiTransformInterpolator* NiTransformInterpolator::CreateClone(char* extra /* src: GUESS (low) */) {
@@ -818,15 +807,15 @@ NiTransformInterpolator* NiTransformInterpolator::CreateObject() {
 uint16_t NiTransformInterpolator::GetKeyCount_140f63a90(uint16_t channel /* src: GUESS (medium) */) {
     SKD_FN(140f63a90);
     if (channel == 0) {
-        const Struct_140f63a90_p* p = (Struct_140f63a90_p*)this->data;
+        const NiTransformData* p = this->data;
         if (p)
             return p->numPosKeys;
     } else if (channel == 1) {
-        const Struct_140f63a90_p* p = (Struct_140f63a90_p*)this->data;
+        const NiTransformData* p = this->data;
         if (p)
             return p->numRotKeys;
     } else if (channel == 2) {
-        const Struct_140f63a90_p* p = (Struct_140f63a90_p*)this->data;
+        const NiTransformData* p = this->data;
         if (p)
             return p->numScaleKeys;
     }

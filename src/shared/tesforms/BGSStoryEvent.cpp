@@ -80,26 +80,6 @@ static_assert(sizeof(Struct_140532790_dst) == 0x38, "Struct_140532790_dst layout
 extern "C" __declspec(dllimport) int* sub_1000000000001a1(void);
 extern "C" __declspec(dllimport) void sub_1000000000001a3(void);
 namespace {
-// Struct_140532a80_a1_2: the part of an object this function uses; src: SHAPE (a view, used as BGSStoryEvent by the code it comes from or goes to, field names from there)
-struct Struct_140532a80_a1_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char members[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140532a80_a1_2) == 0x10, "Struct_140532a80_a1_2 layout");
-}
-// Opaque_140532a80_mgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140532a80_mgr;
-namespace {
-// Struct_140532a80_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140532a80_arr {
-    void* entries;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140532a80_arr) == 0x18, "Struct_140532a80_arr layout");
-}
-namespace {
 // Struct_140532a80_def: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140532a80_def {
     unsigned int defId;  // 00  src: GUESS (low)
@@ -241,27 +221,27 @@ QuestAliasLoadContext* BGSStoryEvent::ctor(int* src /* src: GUESS (medium) */) {
 void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium) */) {
     SKD_FN(140532a80);
     clib::BGSStoryEvent* eventRecord = (clib::BGSStoryEvent*)this;
-    Opaque_140532a80_mgr* mgr = (Opaque_140532a80_mgr*)BGSStoryEventManager_func();
-    Struct_140532a80_def* def = (Struct_140532a80_def*)BGSStoryEventManager_GetEventData((BGSStoryEventManager*)mgr, (char*)(uintptr_t)eventRecord->index);
+    BGSStoryEventManager* mgr = (BGSStoryEventManager*)BGSStoryEventManager_func();
+    Struct_140532a80_def* def = (Struct_140532a80_def*)BGSStoryEventManager_GetEventData(mgr, (char*)(uintptr_t)eventRecord->index);
 
     SaveBytes(saveBuffer, eventRecord, 4, 4, 0);
 
     unsigned defId = def->defId;
     SaveBytes(saveBuffer, &defId, 4, 4, 0);
 
-    Struct_140532a80_arr* arr = (Struct_140532a80_arr*)def->memberDefs;
-    unsigned count = arr->count;
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)def->memberDefs;
+    unsigned count = arr->size;
     SaveBytes(saveBuffer, &count, 4, 4, 0);
 
     for (unsigned i = 0; i < count; ++i) {
-        Struct_140532a80_arr* curArr = (Struct_140532a80_arr*)def->memberDefs;
-        unsigned* entries = (unsigned int*)curArr->entries;
+        clib::BSTArray<void>* curArr = (clib::BSTArray<void>*)def->memberDefs;
+        unsigned* entries = (unsigned int*)curArr->data;
         unsigned kind = entries[i * 6];
         SaveBytes(saveBuffer, &kind, 4, 4, 0);
 
         switch (kind) {
         case 0: {
-            unsigned handle = *(unsigned*)((char*)((Struct_140532a80_a1_2*)eventRecord)->members + (size_t)i * 8);
+            unsigned handle = *(unsigned*)((char*)eventRecord->members + (size_t)i * 8);
             RefGuard ref;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
             SaveFormID(saveBuffer, (unsigned long long)ref.p, 0);
@@ -270,10 +250,10 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium
         case 1:
         case 2:
         case 4:
-            SaveFormID(saveBuffer, *(unsigned long long*)((char*)((Struct_140532a80_a1_2*)eventRecord)->members + (size_t)i * 8), 0);
+            SaveFormID(saveBuffer, *(unsigned long long*)((char*)eventRecord->members + (size_t)i * 8), 0);
             break;
         case 3: {
-            unsigned val = *(unsigned*)((char*)((Struct_140532a80_a1_2*)eventRecord)->members + (size_t)i * 8);
+            unsigned val = *(unsigned*)((char*)eventRecord->members + (size_t)i * 8);
             SaveBytes(saveBuffer, &val, 4, 4, 0);
             break;
         }

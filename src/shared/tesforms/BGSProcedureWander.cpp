@@ -2,6 +2,8 @@
 // Layout: types/BGSProcedureWander.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessParams.h"
+#include "types/Actor.h"
 #include "types/BGSPackageDataList.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/BGSProcessContext.h"
@@ -14,6 +16,7 @@
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include <windows.h>
 #include <intrin.h>
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -43,24 +46,6 @@ struct Struct_140494c00_state_2 {
     unsigned char _pad_21[0x3];
 };
 static_assert(sizeof(Struct_140494c00_state_2) == 0x24, "Struct_140494c00_state_2 layout");
-}
-
-namespace {
-// Struct_140494aa0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140494aa0_ret {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140494aa0_ret) == 0x100, "Struct_140494aa0_ret layout");
-}
-
-namespace {
-// Struct_140494aa0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140494aa0_unk00 {
-    unsigned char _pad_0[0x34];
-    int processLevel;  // 34  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140494aa0_unk00) == 0x38, "Struct_140494aa0_unk00 layout");
 }
 
 namespace {
@@ -101,9 +86,6 @@ extern "C" char DAT_1418d2c08[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140494cd0_factoryEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140494cd0_factoryEntry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431eca30[];
 extern "C" char DAT_1418d2e08[];
 
@@ -125,8 +107,8 @@ __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4
                                                                                                                 (child = inner->location) != 0 &&
                                                                                                                     (ret = ((unsigned char (*)(__int64))(*(IAIWorldLocation_vtbl**)child)->IsValid)((__int64)child), (unsigned char)ret))) {
         ret = *(long long*)arContext->processParams;
-        if (((Struct_140494aa0_ret*)ret)->currentProcess) {
-            int mode = ((Struct_140494aa0_unk00*)arContext->processParams)->processLevel;  // src: GUESS (medium)
+        if (((Actor*)ret)->currentProcess) {
+            int mode = ((BGSProcessParams*)arContext->processParams)->processLevel;  // src: GUESS (medium)
             if (mode) {
                 ret = (unsigned int)(mode - 1);
                 if ((unsigned int)ret <= 2)
@@ -191,7 +173,7 @@ void* BGSProcedureWander::InitExecState(void* arContext /* name src: FO4_PDB */)
 }
 
 // sub_140496170  name: BGSProcedureWander::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureWander@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureWander)
-// BGSProcedureWander scalar deleting dtor: set vtable, base dtor, optional sized free (size 0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureWander* BGSProcedureWander::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140496170);
     *((void**)this) = BGSProcedureWander_vftable;
@@ -207,14 +189,6 @@ BGSProcedureWander* BGSProcedureWander::DeletingDtor(unsigned int deleteFlags /*
 // static
 void BGSProcedureWander::InitSDM() {
     SKD_FN(140494cd0);
-    char* fixedStr[1];  // src: GUESS (medium) BSFixedString out-param for "Wander"
-    char** nameStr;  // src: GUESS (medium) fixed string returned by ctor
-
-    // BSFixedString::ctor8 builds "Wander"
-    nameStr = BSFixedString_ctor_b0f90(fixedStr, "Wander");
-    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, (char*)nameStr);
-    // BSFixedString::Release on the temporary
-    BSFixedString_Release((clib::BSFixedString*)fixedStr);
-    // Init_thread guard: run registration only once
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, "Wander");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_32);
 }

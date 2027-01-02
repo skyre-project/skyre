@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript___A0xa72c052e__SetAngleFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0xa72c052e__SetAngleFunctor(); // slot 000 (no vtable struct)
@@ -18,7 +19,7 @@ struct SkyrimScript___A0xa72c052e__SetAngleFunctor {
     uint32_t stackID;                         // 0C  VMStackID
     uint8_t targetHandle[4];                  // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolves to the reference that is rotated)
     clib::NiPoint3 angle;                     // 14  NiPoint3  // src: GUESS (confidence: high) (x: X of the rotation passed to MoveTo_Impl as the new angle; y: second component of the rotation saved, loaded and applied; z: third component of the rotation saved, loaded and applied)
-    void* virtualMachine;                     // 20  // src: GUESS (confidence: high) (IVirtualMachine used to post script errors, reloaded from the GameVM's implementation)
+    BSScript__IVirtualMachine* virtualMachine;  // 20  // src: GUESS (confidence: high) (IVirtualMachine used to post script errors, reloaded from the GameVM's implementation)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* RotateTo(unsigned long long* out /* src: GUESS (medium) */); // sub_140a43200

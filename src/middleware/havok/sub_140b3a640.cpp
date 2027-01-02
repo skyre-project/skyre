@@ -5,19 +5,13 @@
 // axes the contact point is inside of (retail leaves the stack address of the return slot when the sphere does not cross).
 
 #include <cstring>
+#include "types/hkpPlaneShape.h"
+#include "polymorphic_object.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 
 namespace {
 
-// Struct_140b3a640_planeShape: the plane and the box it is limited to; src: SHAPE (hkpPlaneShape fields as this function uses them)
-struct Struct_140b3a640_planeShape {
-    unsigned char _pad_0[0x20];
-    __m128 plane;                       // 20  xyz normal, w the plane constant  // src: GUESS (medium)
-    __m128 aabbCenter;                  // 30  centre of the box  // src: GUESS (medium) (hkpPlaneShape aabb centre)
-    __m128 aabbHalfExtents;             // 40  half size of the box  // src: GUESS (medium) (hkpPlaneShape aabb half extents)
-};
-static_assert(sizeof(Struct_140b3a640_planeShape) == 0x50, "Struct_140b3a640_planeShape layout");
 
 // Struct_140b3a640_sweep: the sphere sweep the caller asks for; src: SHAPE (class not known)
 struct Struct_140b3a640_sweep {
@@ -43,11 +37,6 @@ struct Struct_140b3a640_hit {
 };
 static_assert(sizeof(Struct_140b3a640_hit) == 0x50, "Struct_140b3a640_hit layout");
 
-// Struct_140b3a640_hitSink: an object whose first slot takes the hit; src: SHAPE (vtable only)
-struct Struct_140b3a640_hitSink {
-    void** vtbl;  // 00
-};
-static_assert(sizeof(Struct_140b3a640_hitSink) == 0x8, "Struct_140b3a640_hitSink layout");
 
 typedef long long (*HitFn)(void* self, void* context, Struct_140b3a640_hit* hit);
 
@@ -65,15 +54,15 @@ __forceinline float PlaneDistance(__m128 plane, __m128 point, float radius) {
 }  // namespace
 
 extern "C" long long sub_140b3a640(
-    Struct_140b3a640_planeShape* shape /* src: GUESS (high) */,
+    hkpPlaneShape* shape /* src: GUESS (high) */,
     Struct_140b3a640_sweep* sweep /* src: GUESS (high) */,
     void* castContext /* src: GUESS (low) */,
-    Struct_140b3a640_hitSink* sink /* src: GUESS (high) */) {
+    PolymorphicObject* sink /* src: GUESS (high) */) {
     // Retail leaves this value in RAX when the sphere does not cross the plane.
     long long result = reinterpret_cast<long long>(_AddressOfReturnAddress());
 
-    const float startDist = PlaneDistance(shape->plane, sweep->start, sweep->radius);
-    const float endDist = PlaneDistance(shape->plane, sweep->end, sweep->radius);
+    const float startDist = PlaneDistance((*(__m128*)&shape->plane), sweep->start, sweep->radius);
+    const float endDist = PlaneDistance((*(__m128*)&shape->plane), sweep->end, sweep->radius);
 
     // Written as !(x >= 0) so that a NaN end distance takes the same branch as retail's COMISS.
     if (!(endDist >= 0.0f) && (startDist - endDist) >= sweep->crossMin) {
@@ -85,20 +74,20 @@ extern "C" long long sub_140b3a640(
         int insideMask = 0;
         for (int axis = 0; axis < 3; ++axis) {
             const float point = (1.0f - fraction) * sweep->start.m128_f32[axis] + sweep->end.m128_f32[axis] * fraction;
-            if (AbsF(point - shape->aabbCenter.m128_f32[axis]) <= shape->aabbHalfExtents.m128_f32[axis])
+            if (AbsF(point - (*(__m128*)&shape->aabbCenter).m128_f32[axis]) <= (*(__m128*)&shape->aabbHalfExtents).m128_f32[axis])
                 insideMask |= 1 << axis;
         }
         result = insideMask;
 
         if (insideMask == 7) {
             Struct_140b3a640_hit hit;
-            hit.plane = shape->plane;
+            hit.plane = (*(__m128*)&shape->plane);
             hit.fraction = fraction;
             const unsigned long long allOnes = ~0ull;
             memcpy(hit._pad_14, &allOnes, sizeof allOnes);
             hit.shapeKey = 0xFFFFFFFFu;
             hit.shapeKeyIndex = 0;
-            return ((HitFn)sink->vtbl[0])(sink, castContext, &hit);
+            return ((HitFn)(*(void ***)sink)[0])(sink, castContext, &hit);
         }
     }
     return result;

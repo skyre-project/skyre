@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESPackage.cpp.
 #include "mem_context.h"
 #include "types/PackageTarget.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/TESQuest.h"
@@ -51,15 +52,6 @@ static_assert(sizeof(Struct_14049d800_parentData) == 0x38, "Struct_14049d800_par
 }
 
 namespace {
-// Struct_14049d800_parentPkg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14049d800_parentPkg {
-    unsigned char _pad_0[0x60];
-    unsigned char packConditions[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESPackage)
-};
-static_assert(sizeof(Struct_14049d800_parentPkg) == 0x68, "Struct_14049d800_parentPkg layout");
-}
-
-namespace {
 // Struct_1404989d0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404989d0_d {
     unsigned char _pad_0[0x8];
@@ -68,16 +60,6 @@ struct Struct_1404989d0_d {
     void* followLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404989d0_d) == 0x20, "Struct_1404989d0_d layout");
-}
-
-namespace {
-// Struct_1404989d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404989d0_p {
-    unsigned char _pad_0[0x8];
-    unsigned short behaviorFlags;               // 08  src: GUESS (medium)
-    unsigned short specificFlags;               // 0A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404989d0_p) == 0xC, "Struct_1404989d0_p layout");
 }
 
 namespace {
@@ -306,14 +288,6 @@ struct Struct_14049aa90_a1 {
     unsigned int targetHandle;  // E4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049aa90_a1) == 0xE8, "Struct_14049aa90_a1 layout");
-}
-namespace {
-// Struct_14049aa90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049aa90_p {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049aa90_p) == 0x68, "Struct_14049aa90_p layout");
 }
 namespace {
 // Struct_14049aa90_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -575,11 +549,11 @@ bool TESPackage::Load(TESFile* mod) {
                 continue;  // the reader advanced the record itself
             }
             case 0x54444B50: {  // 'PKDT'
-                Struct_1404989d0_p* p;
+                clib::PACKAGE_DATA* p;
                 if (mod->currentform.formVersion >= 0x15) {
-                    p = (Struct_1404989d0_p*)&this->packData;
+                    p = &this->packData;
                     *(unsigned long long*)p = 0;
-                    *(unsigned*)&p->behaviorFlags = 0;
+                    *(unsigned*)&p->foBehaviorFlags = 0;
                     mod->ReadData(p, 0xc);
                 } else {
                     struct {
@@ -596,14 +570,14 @@ bool TESPackage::Load(TESFile* mod) {
                     *(unsigned short*)&this->packData.packType = o.type;
                     this->packData.foBehaviorFlags = o.w6;
                     this->packData.packageSpecificFlags = o.w8;
-                    p = (Struct_1404989d0_p*)&this->packData;
+                    p = &this->packData;
                     *(unsigned*)p = o.flags;
                     this->packData.maxSpeed = 2;
                 }
                 if (isBE((char*)mod)) {
                     *(unsigned*)p = _byteswap_ulong(*(unsigned*)p);
-                    p->behaviorFlags = _rotr16(p->behaviorFlags, 8);
-                    p->specificFlags = _rotr16(p->specificFlags, 8);
+                    p->foBehaviorFlags = _rotr16(p->foBehaviorFlags, 8);
+                    p->packageSpecificFlags = _rotr16(p->packageSpecificFlags, 8);
                 }
                 this->SetPackType((int)(signed char)this->packData.packType);
                 goto next;
@@ -845,7 +819,7 @@ sched: {
             // Types 0x12/0x13 also require the parent package's conditions to pass.
             TESPackageData* parentData = this->data;  // src: GUESS (medium)
             if (parentData) {
-                Struct_14049d800_parentPkg* parentPkg = (Struct_14049d800_parentPkg*)(((Struct_14049d800_parentData*)parentData)->parentPackage);  // src: GUESS (medium)
+                TESPackage* parentPkg = (TESPackage*)(((Struct_14049d800_parentData*)parentData)->parentPackage);  // src: GUESS (medium)
                 if (parentPkg) valid = TESCondition_IsTrue_a6e70(&parentPkg->packConditions, &evalCtx) ? valid : false;  // src: GUESS (low)
             }
         }
@@ -1095,14 +1069,14 @@ void* TESPackage::GetSecondLocationCell(Actor* queryPerson /* src: GUESS (medium
                     RefHandleGuard guardHolder;
                     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(hPtr, &guardHolder.p);
                     if (guardHolder.p)
-                        res = ((Struct_14049aa90_p*)guardHolder.p)->parentCell;
+                        res = ((TESObjectREFR*)guardHolder.p)->parentCell;
                     else
                         res = queryPerson->parentCell;
                 } else if ((char*)queryPerson == g_pPlayer && self_->packData.packType == 0x1C) {
                     RefHandleGuard guardTarget;
                     BSPointerHandleManagerInterface_GetSmartPointer(&ownerRec->targetHandle, &guardTarget.p);
                     if (guardTarget.p)
-                        res = ((Struct_14049aa90_p*)guardTarget.p)->parentCell;
+                        res = ((TESObjectREFR*)guardTarget.p)->parentCell;
                 }
                 break;
             case 6:

@@ -2,6 +2,8 @@
 // Reconstruct sub_1404f9980: navmesh triangle center resolution and pathing update
 #include "mem_context.h"
 #include "types/BSPathingSolution.h"
+#include "types/_nested.h"
+#include "types/BSNavmesh.h"
 #include "polymorphic_object.h"
 #include "types/PathingQueryObject.h"
 #include <stdint.h>
@@ -16,26 +18,6 @@ struct Struct_1404f9980_data_el {
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_1404f9980_data_el) == 0x20, "Struct_1404f9980_data_el layout");
-}
-
-namespace {
-// Struct_1404f9980_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404f9980_unk28_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1404f9980_unk28_el) == 0x10, "Struct_1404f9980_unk28_el layout");
-}
-
-namespace {
-// Struct_1404f9980_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f9980_mesh {
-    unsigned char _pad_0[0x10];
-    void* vertices;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    Struct_1404f9980_unk28_el* triangles;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404f9980_mesh) == 0x30, "Struct_1404f9980_mesh layout");
 }
 
 namespace {
@@ -157,7 +139,7 @@ struct RecGuard {
 };
 
 struct Elem32 {
-    Struct_1404f9980_mesh* mesh;
+    BSNavmesh* mesh;
     uint16_t tri;
     uint8_t pad[22];
 };
@@ -199,27 +181,27 @@ extern "C" uint8_t sub_1404f9980(void* ignoredPointer /* src: GUESS (low) */, Pa
                 PathingQueryObject* targetQuery = *queryPtr;
                 if (!targetQuery->useGoalPoint) {
                     Elem32* elem = (Elem32*)(arr1.arr.alloc.data)[arr1.arr.size - 1].unk00;
-                    Struct_1404f9980_mesh* mesh = elem->mesh;
+                    BSNavmesh* mesh = elem->mesh;
                     uint32_t triIdx = elem->tri;
 
                     float verts[9] = {0.0f};
                     float center[3] = {0.0f};
 
-                    uint16_t* triPtr = (uint16_t*)(mesh->triangles)[triIdx].unk00;
+                    uint16_t* triPtr = (uint16_t*)(((clib::BSNavmeshTriangle *)mesh->triangles.data))[triIdx].vertices;
 
-                    float* vbase0 = (float*)mesh->vertices;
+                    float* vbase0 = (float*)mesh->vertices.data;
                     uint32_t offsetA = triPtr[0] * 3;
                     verts[0] = vbase0[offsetA];
                     verts[1] = vbase0[offsetA + 1];
                     verts[2] = vbase0[offsetA + 2];
 
-                    float* vbase1 = (float*)mesh->vertices;
+                    float* vbase1 = (float*)mesh->vertices.data;
                     uint32_t offsetB = triPtr[1] * 3;
                     verts[3] = vbase1[offsetB];
                     verts[4] = vbase1[offsetB + 1];
                     verts[5] = vbase1[offsetB + 2];
 
-                    float* vbase2 = (float*)mesh->vertices;
+                    float* vbase2 = (float*)mesh->vertices.data;
                     uint32_t offsetC = triPtr[2] * 3;
                     verts[6] = vbase2[offsetC];
                     verts[7] = vbase2[offsetC + 1];

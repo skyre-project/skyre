@@ -3,25 +3,8 @@
 // are set, temporarily zero the world field +0x124, clear/set flag bits and run sub_140b608c0; then reset each child's two
 // float limits to FLT_MAX-ish (0x7f7fffee) and finish with sub_140b61da0.
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpWorld.h"
 #include "types/Struct_140b4b0c0.h"
-
-namespace {
-// Struct_140b4b0c0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b4b0c0_unk10 {
-    unsigned char _pad_0[0x124];
-    unsigned int lockCount;  // 124  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b4b0c0_unk10) == 0x128, "Struct_140b4b0c0_unk10 layout");
-}
-
-namespace {
-// Struct_140b4b0c0_unk130: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b4b0c0_unk130 {
-    unsigned char _pad_0[0x31];
-    unsigned char activationFlags;  // 31  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b4b0c0_unk130) == 0x32, "Struct_140b4b0c0_unk130 layout");
-}
 
 namespace {
 // Struct_140b4b0c0_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -54,12 +37,12 @@ extern "C" void sub_140b4b0c0(Struct_140b4b0c0* self) {
     if (a != 0 && ((a->activeState >> 2) & 3) != 0) {
         int i = 0;
         if ((a->activationFlags & 0xc) != 0 || (a->activationFlags & 3) != 0) {
-            unsigned saved = ((Struct_140b4b0c0_unk10*)self->world)->lockCount;
-            ((Struct_140b4b0c0_unk10*)self->world)->lockCount = 0;
-            ((Struct_140b4b0c0_unk130*)self->simulationIsland)->activationFlags &= 0xf3;
-            ((Struct_140b4b0c0_unk130*)self->simulationIsland)->activationFlags = (((Struct_140b4b0c0_unk130*)self->simulationIsland)->activationFlags & 0xfd) | 1;
+            unsigned saved = ((hkpWorld*)self->world)->minDesiredIslandSize;
+            ((hkpWorld*)self->world)->minDesiredIslandSize = 0;
+            (*(unsigned char*)&((hkpSimulationIsland*)self->simulationIsland)->actionListCleanupNeeded) &= 0xf3;
+            (*(unsigned char*)&((hkpSimulationIsland*)self->simulationIsland)->actionListCleanupNeeded) = ((*(unsigned char*)&((hkpSimulationIsland*)self->simulationIsland)->actionListCleanupNeeded) & 0xfd) | 1;
             hkpWorldOperationUtil_updateIslandActiveState(self->world, self->simulationIsland);
-            ((Struct_140b4b0c0_unk10*)self->world)->lockCount = saved;
+            ((hkpWorld*)self->world)->minDesiredIslandSize = saved;
         }
         hkpSimulationIsland* b = (hkpSimulationIsland*)self->simulationIsland;
         if (b->entities.unk08 > 0) {

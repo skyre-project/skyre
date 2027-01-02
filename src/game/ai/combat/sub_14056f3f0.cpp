@@ -7,8 +7,8 @@
 struct Opaque_14056c160_shapeB;
 extern "C" unsigned DAT_1432049a4;
 extern "C" bool TestConvexShapesOverlap(void* p, void* q);  // 14056c160
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14056f3f0(float* input /* src: GUESS (low) */, Opaque_14056c160_shapeB* other /* src: GUESS (low) */) {
     float packed[9];  // src: GUESS (low) -- 9-float buffer passed to sub_14056c160
     packed[1] = input[2];

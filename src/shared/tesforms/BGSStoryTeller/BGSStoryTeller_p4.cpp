@@ -1,6 +1,7 @@
 // BGSStoryTeller: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryTeller.h
 #include "types/BGSStoryTeller.h"
+#include "tls_block.h"
 #include "types/TESDataHandler.h"
 #include "types/TESQuest.h"
 #include <windows.h>
@@ -9,14 +10,6 @@
 #include "types/Struct_1403d3d10.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14053bbf0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14053bbf0_blk {
-    unsigned char _pad_0[0x768];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14053bbf0_blk) == 0x76C, "Struct_14053bbf0_blk layout");
-}
 extern "C" unsigned long long TES_ShowLoadingMenu(char freeze, BGSLocation* arg, unsigned char arg3, char flag4);  // 1401a6540
 extern "C" unsigned int DAT_14369a278;
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -79,8 +72,8 @@ long long* BGSStoryTeller::RunStartUpQuests() {
     SKD_FN(14053bbf0);
     long long* ret = (long long*)__readgsqword(0x58);  // src: GUESS (low)
     unsigned int idx = g_tls_index;  // src: GUESS (medium)
-    Struct_14053bbf0_blk* blk = (Struct_14053bbf0_blk*)ret[idx];  // src: GUESS (medium)
-    TagScope tag((unsigned int*)&blk->allocTag, 0x6F);  // src: GUESS (medium)
+    ModuleTlsBlock* blk = (ModuleTlsBlock*)ret[idx];  // src: GUESS (medium)
+    TagScope tag((unsigned int*)&blk->memContext, 0x6F);  // src: GUESS (medium)
     if (!this->startUpQuestsInitialized) {  // first call only
         TES_ShowLoadingMenu(1, 0, 0, 1);
         TESDataHandler* listOwner = g_pTESDataHandler;  // src: GUESS (low)

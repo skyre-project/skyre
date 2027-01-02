@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b60a10: scan a2's entry array; for entries owned by a1->obj, register them into a3 and a1's list, updating flags.
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpAction.h"
 #include "types/hkpRigidBody.h"
 #include "types/ahkpWorld.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b60a10_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b60a10_v8 {
-    unsigned char _pad_0[0x18];
-    char* island;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b60a10_v8) == 0x20, "Struct_140b60a10_v8 layout");
-}
 
 struct ArrData {
     void** data;
@@ -34,8 +26,8 @@ extern "C" long long sub_140b60a10(ahkpWorld* self, hkpRigidBody* entity, ArrDat
     if (entity->actions.size) {
         unsigned long long offset = 0;
         do {
-            Struct_140b60a10_v8* action = (Struct_140b60a10_v8*)*(char**)((char*)entity->actions.data + offset);
-            if (action->island == (char*)self->fixedIsland) {
+            hkpAction* action = (hkpAction*)*(char**)((char*)entity->actions.data + offset);
+            if ((char *)action->island == (char*)self->fixedIsland) {
                 if (actionsToBeMoved->count == (int)(actionsToBeMoved->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, actionsToBeMoved, 8);
                 actionsToBeMoved->data[(int)(actionsToBeMoved->count)++] = action;

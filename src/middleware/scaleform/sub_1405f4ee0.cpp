@@ -3,6 +3,7 @@
 // build a request record (id + two strings from the content), dispatch it through the net
 // manager with a callback, and record the returned handle; otherwise report error 0x30.
 #include "global_names.h"  // global names
+#include "types/BNETRequester.h"
 
 namespace {
 // Struct_1405f4ee0_f: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -12,14 +13,6 @@ struct Struct_1405f4ee0_f {
 };
 }
 
-namespace {
-// Struct_1405f4ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f4ee0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f4ee0_a1) == 0x10, "Struct_1405f4ee0_a1 layout");
-}
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1419000a0[];  // std::_Func_impl_no_alloc<void(*)(BNetResult,u64,const BSUserContent&)> vftable
 extern "C" void* DAT_1431e0138;
@@ -65,7 +58,7 @@ struct Fn {  // std::function<void(BNetResult, u64, const BSUserContent&)> with 
 };
 }
 
-extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, void* srcName /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
+extern "C" long long sub_1405f4ee0(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, void* srcName /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
     if (!BSWin32SystemUtility_func()[0x11f]) {
         BNETRequester_QueueRequestResponse(self, requestCode, srcName, 0x30);
         return -1;
@@ -99,6 +92,6 @@ extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medi
     if (h == -1)
         BNETRequester_QueueRequestResponse(self, requestCode, srcName, 2);
     else
-        BNETRequestList_Add(&self->requestList, requestCode, srcName, h);
+        BNETRequestList_Add(&self->pendingRequests, requestCode, srcName, h);
     return h;
 }

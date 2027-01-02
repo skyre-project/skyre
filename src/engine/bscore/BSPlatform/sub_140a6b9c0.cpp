@@ -1,19 +1,11 @@
 // name: BSUserContentMgr::QueryEligibleContent  // src: GUESS (confidence: low) (filters records via predicate, copies name/desc into temp array, then queries platform or falls back)
 // sub_140a6b9c0: collects eligible BSUserContent records into a temporary BSTArray and invokes platform query or fallback
 #include "types/Struct_140a67fa0.h"
+#include "types/BSPlatformNamedEntry.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140a6b9c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a6b9c0_elem {
-    unsigned char _pad_0[0x48];
-    unsigned char contentId[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a6b9c0_elem) == 0x50, "Struct_140a6b9c0_elem layout");
-}
 
 namespace {
 // Struct_140a6b9c0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -122,8 +114,8 @@ extern "C" void sub_140a6b9c0(Struct_140a67fa0* self /* src: GUESS (medium) */) 
 
     unsigned count = self->entryCount;  // src: GUESS (medium)
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high)
-        Struct_140a6b9c0_elem* elem = (Struct_140a6b9c0_elem*)((char**)*(void**)&self->entries)[i];  // src: GUESS (medium)
-        BSPlatform_ContentId_ContentId_Copy(&scratch.rec, &elem->contentId);
+        BSPlatformNamedEntry* elem = (BSPlatformNamedEntry*)((char**)*(void**)&self->entries)[i];  // src: GUESS (medium)
+        BSPlatform_ContentId_ContentId_Copy(&scratch.rec, &elem->contentID);
         if (BSPlatform_ContentId_IsSet_AndRelease(&scratch.rec)) {
             Struct_140a6b9c0_item* item = (Struct_140a6b9c0_item*)((char**)*(void**)&self->entries)[i];  // src: GUESS (medium)
             Rec copy;  // src: GUESS (medium)

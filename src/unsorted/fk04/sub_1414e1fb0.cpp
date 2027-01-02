@@ -1,17 +1,7 @@
 // name: BSScript::ObjectTypeInfo::ForEachProperty  // src: GUESS (confidence: high) (runs the property type check over all property records, with parents first or last by argument)
 // sub_1414e1fb0: recursive table/member entry visitor
 #include <stdint.h>
-
-namespace {
-// Struct_1414e1fb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414e1fb0_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_1414e1fb0_a2) == 0x18, "Struct_1414e1fb0_a2 layout");
-}
+#include "types/BSScript__PropertyTypeCheck.h"
 
 extern "C" long long BSScript_PropertyTypeCheck_call(void* self, const void* propName, void* prop);  // 1414e3890
 
@@ -28,7 +18,7 @@ struct Node {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned int sub_1414e1fb0(Node* entry /* src: GUESS (low) */, Struct_1414e1fb0_a2* context /* src: GUESS (low) */, int phase /* src: GUESS (low) */) {
+extern "C" unsigned int sub_1414e1fb0(Node* entry /* src: GUESS (low) */, BSScript__PropertyTypeCheck* context /* src: GUESS (low) */, int phase /* src: GUESS (low) */) {
     uint64_t nodeFlags = entry->flags20;
     unsigned int res = 1;
     if ((nodeFlags & 3) == 3) {

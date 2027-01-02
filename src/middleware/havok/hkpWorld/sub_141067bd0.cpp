@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_141067bd0: updates physics entity reference under lock and notifies broadphase.
 #include "types/bhkRefObject.h"
+#include "types/hkpWorldObject.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -14,32 +16,12 @@ struct Struct_flag_flag {
 }
 
 namespace {
-// Struct_141067bd0_rcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141067bd0_rcObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141067bd0_rcObj) == 0xC, "Struct_141067bd0_rcObj layout");
-}
-
-namespace {
 // Struct_141067bd0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067bd0_v10 {
     unsigned char _pad_0[0x10];
     char* rcObj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141067bd0_v10) == 0x18, "Struct_141067bd0_v10 layout");
-}
-
-namespace {
-// Struct_141067bd0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141067bd0_v5 {
-    unsigned char _pad_0[0x10];
-    char* world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141067bd0_v5) == 0x28, "Struct_141067bd0_v5 layout");
 }
 
 namespace {
@@ -86,11 +68,11 @@ struct WriteLockGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
     typedef char*(__fastcall * VFunc80)(char*, char*, char*);
-    Struct_141067bd0_v5* phantomObject = (Struct_141067bd0_v5*)(*(VFunc80*)(*(char**)a1 + 0x80))(a1, (char*)refObject, a3);  // retail forwards rdx / r8 untouched
+    hkpWorldObject* phantomObject = (hkpWorldObject*)(*(VFunc80*)(*(char**)a1 + 0x80))(a1, (char*)refObject, a3);  // retail forwards rdx / r8 untouched
     if (!phantomObject)
         return 0;
 
-    char* unk10 = phantomObject->world;
+    char* unk10 = (char *)phantomObject->world;
     char* newShape = (char*)refObject->referencedObject;
     WriteLockGuard guard(unk10);
 
@@ -128,7 +110,7 @@ extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
         }
 
         if (unk00) {
-            Struct_141067bd0_rcObj* rcObj = (Struct_141067bd0_rcObj*)unk00->rcObj;
+            CountedObject* rcObj = (CountedObject*)unk00->rcObj;
             if (_InterlockedExchangeAdd((volatile long*)&rcObj->refCount, -1) == 1) {
                 typedef void(__fastcall * VFunc08)(char*);
                 (*(VFunc08*)(*(char**)rcObj + 0x8))((char*)rcObj);

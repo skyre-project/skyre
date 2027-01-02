@@ -1,6 +1,7 @@
 // TESWeatherList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWeatherList.h
 #include "types/TESWeatherList.h"
+#include "types/_nested.h"
 #include "types/TESRegionDataWeather.h"
 #include <new>
 #include <windows.h>
@@ -34,13 +35,6 @@ namespace {
 struct Struct_14030a1c0_srcRec {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;  // 10
-};
-}
-namespace {
-// Struct_14030a1c0_newLink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14030a1c0_newLink {
-    void* weatherEntry;                        // 00  src: GUESS (medium)
-    unsigned long long next;           // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -304,9 +298,9 @@ void TESWeatherList::CopyComponent(Struct_14030a1c0* srcList /* src: GUESS (medi
                     walk = walk->next;
                 }
                 if (tail->weatherEntry) {
-                    Struct_14030a1c0_newLink* newLink = (Struct_14030a1c0_newLink*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+                    clib::BSSimpleList<void *>* newLink = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                     if (newLink) {
-                        newLink->weatherEntry = newRec;
+                        newLink->item = newRec;
                         newLink->next = 0;
                         tail->next = newLink;
                     } else {
@@ -457,9 +451,8 @@ void TESWeatherList::LoadWeatherListChunk(void* list__p, TESFile* file /* src: G
 // Scan list of {item,next} nodes; return item with mask bit a2 set and minimal priority (float@+0x34 or dword@+8).
 long long TESWeatherList::GetWeatherOfType(char bitIndex /* src: GUESS (high) */) {
     SKD_FN(14030a500);
-    Struct_14030a500_node* nodes /* src: GUESS (medium) */ = (Struct_14030a500_node*)this;
     long long result = 0;  // src: GUESS (medium) selected item
-    Struct_14030a500_node* node = nodes;  // src: GUESS (medium) list cursor
+    Struct_14030a500_node* node = (Struct_14030a500_node*)this;  // src: GUESS (medium) list cursor
     unsigned int bestPriority = 0xFFFFFFFFu;  // src: GUESS (medium) lowest priority seen so far
     while (node) {
         Struct_14030a500_entry* entry = (Struct_14030a500_entry*)node->entry;  // src: GUESS (medium) list node {item,next}
@@ -504,7 +497,6 @@ bool TESWeatherList::UsesWeather(TESWeather* key /* src: GUESS (medium) */) {
 }
 
 // sub_14030a880  name: TESWeatherList::ClearLinkedNodes  // src: GUESS (confidence: low) (walks next-pointer at +8, unlinks and deletes each node, zeroes the head's field)
-// sub_14030a880: cloned from sub_1404195d0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14030a880 -- intrusive singly-linked list clear (next at +8): unlink each node, run the node dtor (recursive clear) and sized-free 0x10.
 void TESWeatherList::ClearLinkedNodes() {
     SKD_FN(14030a880);

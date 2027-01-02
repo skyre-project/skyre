@@ -1,17 +1,10 @@
 // name: hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier_140b40c40  // src: EXE (constructor, RTTI: sets the vtable of hkpRemoveTerminalsMoppModifier and the reference count)
 // hkpRemoveTerminalsMoppModifier constructor computing combined AABB of terminal shapes.
 #include "types/hkpRemoveTerminalsMoppModifier.h"
+#include "types/hkpMoppModifier.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b40c40_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b40c40_a0 {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-}
 
 extern "C" char vtbl_1419e9c58[];
 extern "C" char vtbl_1419e9c78[];
@@ -34,7 +27,7 @@ struct hkArrayU32 {
 extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40c40(hkpRemoveTerminalsMoppModifier* self /* src: GUESS (medium) */, uintptr_t moppCode /* src: GUESS (medium) */, uintptr_t shapeCont /* src: GUESS (medium) */, hkArrayU32* toRemove /* src: GUESS (medium) */) {
     *(uint32_t*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)((uintptr_t)self + 0x0) = vtbl_1419e9c58;
-    ((Struct_140b40c40_a0*)self)->unk10 = vtbl_1419e9c78;
+    (*(void **)&static_cast<hkpMoppModifier&>(*(self))) = vtbl_1419e9c78;
     self->removeInfo.data = 0;
     self->removeInfo.size = 0;
     int32_t i = 1;

@@ -13,8 +13,7 @@ struct FlipBlk {
     void* a5;
 };
 }
-struct Opaque_140c83d20_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c83d20(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, Opaque_140c83d20_a3* bodyA /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) {
+extern "C" void* sub_140c83d20(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) {
     FlipBlk b;
     b.vt = hkpSymmetricAgentFlipCollector_vftable;
     b.a5 = collector;

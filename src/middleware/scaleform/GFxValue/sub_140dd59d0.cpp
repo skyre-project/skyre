@@ -1,34 +1,22 @@
 // name: GASIme::OnSetSupportedLanguages_FnCall  // src: GUESS (confidence: low) (takes the first argument's text and calls the broadcast function; BroadcastSetSupportedLanguages queues it)
 // sub_140dd59d0: if a1->+0x30 is non-null, resolve via sub_140d0c7f0/0ead0, then release refcount and call sub_140d0a7e0 on zero.
+#include "gfx_fn_call.h"
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 
-namespace {
-// Struct_140dd59d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd59d0_v4 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dd59d0_v4) == 0x18, "Struct_140dd59d0_v4 layout");
-}
-struct Obj;
-extern "C" char* GASFnCall_Arg(GASFnCall* self, int flag);
-extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" void GASIme_BroadcastOnSetSupportedLanguages(long long ctx, long long* out);  // 140dd2a50
-extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
+extern "C" void GASValue_ToStringImpl(const gfx::Value* value, gfx::ActionStringNode** text, void* environment, int precision,
+                                      bool isDebug);  // GASValue::ToStringImpl
+extern "C" void GASIme_BroadcastOnSetSupportedLanguages(void* environment, gfx::ActionStringNode* const* imeName);  // 140dd2a50: GASIme::BroadcastOnSetIMEName
 
-// locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140dd59d0(GASFnCall* self /* src: GUESS (medium) */) {
-    long long unk30 = (long long)self->Env;
-    if (unk30) {
-        char* argValue = GASFnCall_Arg(self, 0);
-        long long supportedLangs;
-        GASValue_ToStringImpl(argValue, &supportedLangs, unk30, -1, 0);
-        GASIme_BroadcastOnSetSupportedLanguages((long long)self->Env, &supportedLangs);
-        Struct_140dd59d0_v4* stringNode = (Struct_140dd59d0_v4*)supportedLangs;
-        if (--stringNode->refCount == 0)
-            GASStringNode_ReleaseNode((Obj*)stringNode);
-    }
+extern "C" void sub_140dd59d0(const gfx::FunctionCall* call) {
+    void* environment = call->environment;
+    if (!environment)
+        return;
+    const gfx::Value* argument = GASFnCall_Arg(call, 0);
+    gfx::ActionStringNode* imeName;
+    GASValue_ToStringImpl(argument, &imeName, environment, -1, false);
+    GASIme_BroadcastOnSetSupportedLanguages(call->environment, &imeName);
+    gfx::ReleaseString(imeName);
 }

@@ -1,17 +1,10 @@
 // name: `anonymous namespace'::CandidateListLoader::NotifyOnLoadError  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.792, 4 matched callees agree; declared void `anonymous namespace'::CandidateListLoader::NotifyOnLoadError(GASEnvironment *,GFxASCharacter *,char const *,int))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/GVClass_141a38b00.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140dd5490_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dd5490_xFFFFFFFFFFFFFFFCULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dd5490_unk78: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -63,7 +56,7 @@ extern "C" void sub_140dd5490(GVClass_141a38b00* self /* src: GUESS (medium) */,
             GFxValue_ObjectInterface_ObjectRelease((void*)errorValue, (char*)&errorValue, (int*)*(void**)&numberValue);
             errorValue = 0;
         }
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dd5490_xFFFFFFFFFFFFFFFCULL*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(ppath & 0xFFFFFFFFFFFFFFFCULL))->refCount)[0], -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCULL));
         }
     }

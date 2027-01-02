@@ -1,6 +1,7 @@
 // name: BSPlatform::CopyFrom  // src: GUESS (confidence: low) (sets default "Untitled" and author strings, then clones each src entry into a new 0x38 record and ap)
 // sub_140a77b60: init panel record (names, two BST arrays), then clone each input entry into a new 0x38 record and append it.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140a77b60_arrays: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,16 +53,6 @@ struct Opaque_140a77b60_entry;
 // Opaque_140a77b60_newRec: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a77b60_newRec;
 
-namespace {
-// Struct_140a77b60_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a77b60_src {
-    void* entries;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140a77b60_src) == 0x18, "Struct_140a77b60_src layout");
-}
 struct Rec;
 struct IAllocatorFunctor;
 
@@ -78,7 +69,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
-extern "C" char* sub_140a77b60(Struct_140a77b60_panel* panel /* src: GUESS (medium) */, Struct_140a77b60_src* src /* src: GUESS (medium) */) {
+extern "C" char* sub_140a77b60(Struct_140a77b60_panel* panel /* src: GUESS (medium) */, clib::BSTArray<void>* src /* src: GUESS (medium) */) {
     unsigned entryIndex = 0;  // src: GUESS (medium)
     BSFixedString_ctor_b0f90(panel, "Untitled");  // src: GUESS (low)
     BSFixedString_ctor_b0f90(&panel->author, "Justin Halter - Panic Button");  // src: GUESS (low)
@@ -86,13 +77,13 @@ extern "C" char* sub_140a77b60(Struct_140a77b60_panel* panel /* src: GUESS (medi
     Struct_140a77b60_arrays* arrays = (Struct_140a77b60_arrays*)&panel->entries;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(arrays);
     BSTArrayBase_ctor(&arrays->count);
-    if (!src->entryCount)
+    if (!src->size)
         return (char*)panel;  // src: GUESS (low)
     do {
         Opaque_140a77b60_newRec* newRec = (Opaque_140a77b60_newRec*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (medium)
         Struct_140a77b60_rec* rec = (Struct_140a77b60_rec*)newRec;  // src: GUESS (medium)
         if (rec) {
-            void** entries = (void**)src->entries;  // src: GUESS (medium)
+            void** entries = (void**)src->data;  // src: GUESS (medium)
             Opaque_140a77b60_entry* entry = (Opaque_140a77b60_entry*)entries[entryIndex];  // src: GUESS (medium)
             BSFixedString_ctor_b1040(rec, entry);
             BSFixedString_ctor_b1040(&rec->author, ((Struct_140a77b60_entry*)entry)->author);
@@ -107,6 +98,6 @@ extern "C" char* sub_140a77b60(Struct_140a77b60_panel* panel /* src: GUESS (medi
         functor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         ((void**)panel->entries)[slot] = newRec;
         entryIndex = entryIndex + 1;
-    } while (entryIndex < src->entryCount);
+    } while (entryIndex < src->size);
     return (char*)panel;  // src: GUESS (low)
 }

@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/CombatAimController.h"
 
+struct NiAVObject;
 struct BGSLoadGameBuffer;
 struct BGSProjectile;
 struct BGSSaveGameBuffer;
@@ -69,7 +70,7 @@ struct CombatProjectileAimController : public CombatAimController {
     float rangeMaxRange;                      // 9C  // src: FO4_PDB (confidence: high) CombatProjectileAimController::Range.fMaxRange (set from the maximum range and saved just before the blocked time stamp)
     uint32_t aimVariance;                     // A0  std::uint32_t  // src: FO4_PDB (confidence: high) CombatProjectileAimController::fAimVariance (4 bytes saved right after the offset vectors in SaveGame and LoadGame)
     unsigned char _pad_A4[0x4];
-    void* fireNode;                           // A8  // src: FO4_PDB +0xA8
+    NiAVObject* fireNode;                     // A8  // src: FO4_PDB +0xA8  // type src: FO4_PDB
     float blockedTimeStamp;                   // B0  // src: FO4_PDB (confidence: medium) CombatProjectileAimController::fBlockedTimeStamp
     clib::NiPoint3 releaseOffset;             // B4  NiPoint3  // src: GUESS (confidence: high) (x: x of the offset CalculateReleaseOffset computes, caches and returns; y: y of the offset CalculateReleaseOffset computes, caches and returns; z: z of the offset CalculateReleaseOffset computes, caches and returns)
     float releaseOffsetTime;                  // C0  // src: GUESS (confidence: high) (AI timer value when the offset was cached; recomputed when it differs)

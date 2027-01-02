@@ -269,7 +269,7 @@ BSEventNotifyControl MenuControls::ProcessEvent(InputEvent* const* events, BSTEv
 }
 
 // sub_140960be0  name: MenuControls::~MenuControls  // src: COMMONLIB (vtable slot 0x0: ~MenuControls() override)
-// sub_140960be0: calls sub_14095ee10(this); if (flags & 1) thunk(this, 0x88); returns this.
+// sub_140960be0: Destroys the object; the caller's flag says whether its memory is freed too.
 MenuControls* MenuControls::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140960be0);
     reinterpret_cast<BSTEventSink*>(this)->Destruct_14095ee10();  // the family header's class method on the sink base at 00

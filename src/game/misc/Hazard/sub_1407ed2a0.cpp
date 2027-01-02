@@ -7,15 +7,6 @@
 #include <stdint.h>
 struct HazardHandleArray;
 
-namespace {
-// Struct_1407ed2a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ed2a0_self {
-    unsigned char _pad_0[0x4];
-    unsigned char lock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ed2a0_self) == 0x8, "Struct_1407ed2a0_self layout");
-}
-
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void HandleArray_ReleaseAndRemove(HazardHandleArray* self, unsigned int idx);  // 1407ed620
 
@@ -52,7 +43,7 @@ struct SpinLockGuard {
 extern "C" void sub_1407ed2a0(HazardHandleArray* arr /* src: GUESS (medium) */) {
     HazardHandleArray* self = arr;  // src: GUESS (high) [retyped self -> HazardHandleArray: GUESS (confidence: medium), read off the code]
     AutoMemContext tag(MC_GAME_HAZARD);
-    SpinLockGuard guard((volatile unsigned long*)((Struct_1407ed2a0_self*)self)->lock);
+    SpinLockGuard guard((volatile unsigned long*)&self->unk04);
     // Remove element 0 until the count at +0x20 reaches zero
     while (self->size != 0) {
         HandleArray_ReleaseAndRemove(self, 0);

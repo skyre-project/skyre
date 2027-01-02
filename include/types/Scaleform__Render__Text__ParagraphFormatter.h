@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "skd_ints.h"
 
+struct Scaleform__Render__Text__DocView;
 struct Scaleform__Render__Text__ParagraphFormatter {
     SKD_METHOD long long FinalizeLine();                // sub_140e49670
     SKD_METHOD uint64_t Format(unsigned long long* paragraph /* src: GUESS (medium) */);                // sub_140e4a3c0
@@ -14,7 +15,7 @@ struct Scaleform__Render__Text__ParagraphFormatter {
     SKD_METHOD bool HandleCustomWordWrap();             // sub_140e4df70
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned long long docView;               // 00  src: GUESS (low)
+    Scaleform__Render__Text__DocView* docView;  // 00  src: GUESS (low)  // type src: FO4_PDB
     unsigned char _pad_8[0x8];
     unsigned long long paraStyle;             // 10  src: GUESS (low)
     void* tempLine;                           // 18  src: GUESS (medium)

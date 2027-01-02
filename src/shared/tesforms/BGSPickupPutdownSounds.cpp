@@ -10,16 +10,6 @@
 struct TESFile;
 struct TESForm;
 
-namespace {
-// Struct_1401db720_cast: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401db720_cast {
-    unsigned char _pad_0[0x8];
-    long long pickupSound;                    // 08  src: GUESS (low) (field of BGSPickupPutdownSounds)
-    long long putdownSound;                    // 10  src: GUESS (low) (field of BGSPickupPutdownSounds)
-};
-static_assert(sizeof(Struct_1401db720_cast) == 0x18, "Struct_1401db720_cast layout");
-}
-
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbc30[];
@@ -34,13 +24,13 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 void BGSPickupPutdownSounds::CopyComponent(BaseFormComponent* apCopyFC /* name src: FO4_PDB */) {
     SKD_FN(1401db720);
     BGSPickupPutdownSounds* dst /* src: GUESS (medium) */ = this;
-    Struct_1401db720_cast* self = (Struct_1401db720_cast*)dst;  // src: GUESS (medium) (byte-offset view of dst, offsets +0x8/+0x10 have no header members)
+    BGSPickupPutdownSounds* self = dst;  // src: GUESS (medium) (byte-offset view of dst, offsets +0x8/+0x10 have no header members)
     // RTDynamicCast of rhs; the copy only runs when the cast succeeds
-    Struct_1401db720_cast* cast = (Struct_1401db720_cast*)RTDynamicCast_a97da(apCopyFC, 0, BaseFormComponent_TypeDescriptor, BGSPickupPutdownSounds_TypeDescriptor, 0);  // src: GUESS (medium) (RTDynamicCast result)
+    BGSPickupPutdownSounds* cast = (BGSPickupPutdownSounds*)RTDynamicCast_a97da(apCopyFC, 0, BaseFormComponent_TypeDescriptor, BGSPickupPutdownSounds_TypeDescriptor, 0);  // src: GUESS (medium) (RTDynamicCast result)
     if (cast) {
-        self->pickupSound = cast->pickupSound;
-        cast = (Struct_1401db720_cast*)cast->putdownSound;
-        self->putdownSound = (long long)cast;
+        self->pickupSound = (BGSSoundDescriptorForm *)(long long)cast->pickupSound;
+        cast = (BGSPickupPutdownSounds*)cast->putdownSound;
+        self->putdownSound = (BGSSoundDescriptorForm *)(long long)cast;
     }
     return;  // src: GUESS (low)
 }
@@ -70,7 +60,7 @@ long long BGSPickupPutdownSounds::InitComponent(ScrollItem* form /* src: GUESS (
 }
 
 // sub_1401db880  name: BGSPickupPutdownSounds::~BGSPickupPutdownSounds  // src: COMMONLIB (vtable slot 0x0: ~BGSPickupPutdownSounds() override)
-// BaseFormComponent scalar deleting dtor: set vptr, conditionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPickupPutdownSounds* BGSPickupPutdownSounds::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401db880);
     *(void**)this = BaseFormComponent_vftable;

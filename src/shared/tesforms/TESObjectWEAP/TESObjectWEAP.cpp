@@ -3,6 +3,10 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/PlayerCharacter.h"
+#include "types/BSFixedString.h"
+#include "types/BGSReferenceEffect.h"
+#include "engine_views.h"
+#include "types/Actor.h"
 #include "types/AIProcess.h"
 #include "polymorphic_object.h"
 #include "types/BGSEquipType.h"
@@ -39,42 +43,6 @@
 #include "second_base.h"
 
 namespace {
-// Struct_14028c330_refForm: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14028c330_refForm {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-}
-
-namespace {
-// Struct_14028b110_scopeArt: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14028b110_scopeArt {
-    unsigned char _pad_0[0x28];
-    void* effectShader;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14028b110_scopeArt) == 0x30, "Struct_14028b110_scopeArt layout");
-}
-
-namespace {
-// Struct_14028d7f0_dispatchObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14028d7f0_dispatchObj {
-    unsigned char _pad_0[0x20];
-    unsigned char preloadable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14028d7f0_dispatchObj) == 0x28, "Struct_14028d7f0_dispatchObj layout");
-}
-
-namespace {
-// Struct_14028d7f0_oldResource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14028d7f0_oldResource {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14028d7f0_oldResource) == 0x10, "Struct_14028d7f0_oldResource layout");
-}
-
-namespace {
 // Struct_14028d7f0_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028d7f0_payload {
     unsigned char _pad_0[0x10];
@@ -88,32 +56,10 @@ static_assert(sizeof(Struct_14028d7f0_payload) == 0x18, "Struct_14028d7f0_payloa
 // Opaque_14028d7f0_payload__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14028d7f0_payload__p;
 
-// Opaque_140289810_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140289810_r;
-
 // Opaque_14028b110_s: an object the code only passes on; src: SHAPE (class not known)
 
 // Opaque_14028b6c0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14028b6c0_arg;
-
-namespace {
-// Struct_140288f40_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140288f40_tls {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_140288f40_tls) == 0x770, "Struct_140288f40_tls layout");
-}
-
-namespace {
-// Struct_14028b6c0_srcArt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14028b6c0_srcArt {
-    unsigned char _pad_0[0x28];
-    void* effectShader;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14028b6c0_srcArt) == 0x30, "Struct_14028b6c0_srcArt layout");
-}
 
 namespace {
 // Struct_140289810_rangeData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -552,7 +498,7 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
     this->formType = 0x29;
 
     ModuleTlsBlock** arr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_140288f40_tls* tls = (Struct_140288f40_tls*)arr[g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* tls = arr[g_tls_index];  // src: GUESS (medium)
     unsigned int saved = tls->memContext;  // src: GUESS (medium)
     tls->memContext = 0x65;
     ((void (*)(void*, unsigned int))(void*)&operator_delete_sized)(this->weaponData.rangedData, 0x1C);
@@ -879,7 +825,7 @@ bool TESObjectWEAP::Load(TESFile* mod) {
             f.vtbl = vtbl_1417e1408;
             TESFile_GetChunkData((char*)mod, s.v.arr.data);
             FixedStr fs;
-            Opaque_140289810_r* r = (Opaque_140289810_r*)BSFixedString_ctor_b0f90(&fs.s, s.v.arr.data);
+            BSFixedString* r = (BSFixedString*)BSFixedString_ctor_b0f90(&fs.s, s.v.arr.data);
             BSFixedString_MoveAssign((char**)&this->embeddedNode, (char**)r);
             break;
         }
@@ -1056,7 +1002,7 @@ void TESObjectWEAP::InitItemImpl() {
         ::BGSBlockBashData_InitComponent((char*)static_cast<BGSBlockBashData*>(this), (char*)this);
         BGSKeywordForm_InitComponent((char*)static_cast<BGSKeywordForm*>(this), (char*)this);
 
-        void* scopeEffect = this->scopeArt ? ((Struct_14028b110_scopeArt*)this->scopeArt)->effectShader : nullptr;  // a TESEffectShader
+        void* scopeEffect = this->scopeArt ? ((void *)((BGSReferenceEffect*)this->scopeArt)->data.effectShader) : nullptr;  // a TESEffectShader
         if ((unsigned)(size_t)scopeEffect) {
             FindForm(this, scopeEffect, desc_1420dbd58);
             this->GetOrCreateScopeArt((Opaque_14028c040_payload*)scopeEffect);
@@ -1094,8 +1040,8 @@ void TESObjectWEAP::CopyHelper(TESObjectWEAP* srcForm /* src: GUESS (medium) */)
             this->scopeArt = scopeArt;
         }
         ((void (*)(void*, void*))(*(TESModel_vtbl**)scopeArt)->CopyComponent)(scopeArt, srcForm->scopeArt);
-        Struct_14028b6c0_srcArt* srcArt = (Struct_14028b6c0_srcArt*)*(char**)&srcForm->scopeArt;  // src: GUESS (medium) source ScopeArt pointer
-        Opaque_14028b6c0_arg* arg = (Opaque_14028b6c0_arg*)(srcArt ? srcArt->effectShader : nullptr);  // src: GUESS (low) sub-object handed to sub_14028c040
+        BGSReferenceEffect* srcArt = (BGSReferenceEffect*)*(char**)&srcForm->scopeArt;  // src: GUESS (medium) source ScopeArt pointer
+        Opaque_14028b6c0_arg* arg = (Opaque_14028b6c0_arg*)(srcArt ? ((void *)srcArt->data.effectShader) : nullptr);  // src: GUESS (low) sub-object handed to sub_14028c040
         this->GetOrCreateScopeArt((Opaque_14028c040_payload*)arg);
     }
     this->impactDataSet = srcForm->impactDataSet;
@@ -1192,7 +1138,7 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
             } else {
                 resource = 0;
             }
-            Struct_14028d7f0_oldResource* oldResource = (Struct_14028d7f0_oldResource*)payload->data;  // src: GUESS (medium)
+            CountedObject* oldResource = (CountedObject*)payload->data;  // src: GUESS (medium)
             if ((char*)resource != (char*)oldResource) {
                 if (resource)
                     _InterlockedIncrement((long*)&resource->refCount);
@@ -1203,9 +1149,9 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
         }
         TESModelDB_TESQueuedHandles_AddRequest(payload->data, self->scopeArt, &arg);
     }
-    Struct_14028d7f0_dispatchObj* dispatchObj = (Struct_14028d7f0_dispatchObj*)self->impactDataSet;  // src: GUESS (medium)
+    BGSImpactDataSet* dispatchObj = self->impactDataSet;  // src: GUESS (medium)
     if (dispatchObj) {
-        BGSPreloadable* dispatchSub = (BGSPreloadable*)&dispatchObj->preloadable;  // src: GUESS (medium) [retyped dispatchSub -> BGSPreloadable: GUESS (confidence: medium), read off the code]
+        BGSPreloadable* dispatchSub = &static_cast<BGSPreloadable&>(*dispatchObj);  // src: GUESS (medium) [retyped dispatchSub -> BGSPreloadable: GUESS (confidence: medium), read off the code]
         ((void (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)dispatchSub)->QueueModelsImpl)(dispatchSub, payload, flags, ctx);
     }
 }
@@ -1356,7 +1302,7 @@ void TESObjectWEAP::GetLinkedRefPosition(void* outTriple__p, TESObjectREFR* refO
     if (refObj != 0) {
         // form type 0x3E marks a reference; only then is the linked record read
         if ((char)refObj->formType == 0x3e) refForm = (long long*)refObj;
-        if (refForm != 0) linkedRec = (AIProcess*)((Struct_14028c330_refForm*)refForm)->currentProcess;
+        if (refForm != 0) linkedRec = (AIProcess*)((Actor*)refForm)->currentProcess;
     }
     NiNode* lookupRec;  // src: GUESS (medium)
     TESObjectREFR* key;  // src: GUESS (low)

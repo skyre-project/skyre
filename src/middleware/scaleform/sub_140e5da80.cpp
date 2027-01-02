@@ -1,6 +1,7 @@
 // name: GFxAmpMovieSourceLineStats::Read  // src: GUESS (confidence: medium) (reads the array of line times and the table of file names)
 // sub_140e5da80: deserializes array entries and a hash table of refcounted records from a stream
 #include "types/Struct_140de6a70.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -41,15 +42,6 @@ struct Struct_140e5da80_obj {
     int unk2C;                          // 2C
 };
 static_assert(sizeof(Struct_140e5da80_obj) == 0x30, "Struct_140e5da80_obj layout");
-}
-
-namespace {
-// Struct_140e5da80_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5da80_table {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5da80_table) == 0x10, "Struct_140e5da80_table layout");
 }
 
 namespace {
@@ -192,7 +184,7 @@ extern "C" void sub_140e5da80(Struct_140e5da80_a1* stats /* src: GUESS (low) */,
                 }
             }
 
-            Struct_140e5da80_table* table = (Struct_140e5da80_table*)*mapPtr;
+            GHashSetBase__TableType* table = (GHashSetBase__TableType*)*mapPtr;
             unsigned long long val = (unsigned long long)obj;
             unsigned long long* pair[2];
             pair[0] = &key;
@@ -208,7 +200,7 @@ extern "C" void sub_140e5da80(Struct_140e5da80_a1* stats /* src: GUESS (low) */,
                 goto insert_new;
 
             {
-                uint64_t idx = hash & table->sizeMask;
+                uint64_t idx = hash & table->SizeMask;
                 int64_t cur = idx;
                 Struct_140e5da80_entry* entry = (Struct_140e5da80_entry*)&((Struct_140e5da80_table_el*)table)[idx].chainNode[0];
                 if (entry->nextInChain == 0xFFFFFFFFFFFFFFFEULL || entry->hashValue != idx)

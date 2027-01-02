@@ -7,13 +7,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140532820_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140532820_self_h {
-    unsigned char _pad_0[0x8];
-    unsigned char argValues[0x8];  // 08  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_140532820_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140532820_unk00_el {
     unsigned int unk00;  // 00
@@ -72,7 +65,7 @@ BGSStoryEventManager* BGSStoryEventArgs::Construct_140532820(unsigned int eventK
             do {
                 unsigned int argType = argTable->eventMembers[idx].unk00;  // src: GUESS (medium)
                 if (argType == 0 || argType == 3) {
-                    ((unsigned long long*)((Struct_140532820_self_h*)self)->argValues)[idx] = *(unsigned int*)argBuf;
+                    ((unsigned long long*)&self->registeredEvents.capacity)[idx] = *(unsigned int*)argBuf;
                     argBuf += 4;
                     count = argTable->count;
                     if (idx + 1 < count) {
@@ -83,7 +76,7 @@ BGSStoryEventManager* BGSStoryEventArgs::Construct_140532820(unsigned int eventK
                             argBuf += 4;
                     }
                 } else {
-                    ((unsigned long long*)((Struct_140532820_self_h*)self)->argValues)[idx] = *(unsigned long long*)argBuf;
+                    ((unsigned long long*)&self->registeredEvents.capacity)[idx] = *(unsigned long long*)argBuf;
                     argBuf += 8;
                     count = argTable->count;
                 }

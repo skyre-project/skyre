@@ -3,6 +3,7 @@
 // scale vector when that is not 1), its extra vector and its radius. Returns the shape, or null when the index is out of range.
 // While it runs it sets a thread-local marker (slot 0x768 of the thread block) to 0x35 and puts the old value back on exit.
 #include "types/hkPackedNiTriStripsShape.h"
+#include "types/hkPackedNiTriStripsData.h"
 #include "second_base.h"
 
 #include <cstddef>
@@ -47,22 +48,12 @@ struct Struct_141086720_triangleRef {
 };
 static_assert(sizeof(Struct_141086720_triangleRef) == 0x14, "Struct_141086720_triangleRef layout");
 
-// Struct_141086720_mesh: the triangle and vertex tables of the shape; src: SHAPE (fields as this function reads them)
-struct Struct_141086720_mesh {
-    unsigned char _pad_0[0x10];
-    unsigned int triangleCount;  // 10  // src: GUESS (confidence: high) (the valid index range is below this)
-    unsigned char _pad_14[0xC];
-    Struct_141086720_triangleRef* triangles;  // 20  // src: GUESS (confidence: medium)
-    Struct_141086720_point* vertices;         // 28  // src: GUESS (confidence: medium)
-};
-static_assert(sizeof(Struct_141086720_mesh) == 0x30, "Struct_141086720_mesh layout");
-static_assert(offsetof(Struct_141086720_mesh, triangles) == 0x20, "triangles offset");
 
 // Struct_141086720_shape: the mesh shape this function is a member of; src: SHAPE (fields as this function reads them)
 struct Struct_141086720_shape {
     void* vtbl;  // 00  // src: GUESS (confidence: medium) (vtbl_141a84098)
     unsigned char _pad_8[0x70];
-    Struct_141086720_mesh* mesh;        // 78  // src: GUESS (confidence: medium)
+    hkPackedNiTriStripsData* mesh;        // 78  // src: GUESS (confidence: medium)
     float scale[4];                     // 80  // src: GUESS (confidence: medium) (per-axis scale of the triangle vertices; 1 means no scaling)
     float radius;                       // 90  // src: GUESS (confidence: medium) (copied into the triangle shape)
     unsigned char _pad_94[0x4];
@@ -126,14 +117,14 @@ extern "C" void* sub_141086720(void* basePart /* src: GUESS (high) */,
     threadBlock->threadMarker = 0x35;
 
     const WholeObject<hkPackedNiTriStripsShape, 0x20> self(basePart);  // called through the hkpShapeContainer part at 20
-    const Struct_141086720_mesh* mesh = (Struct_141086720_mesh*)self->meshData;
+    const hkPackedNiTriStripsData* mesh = (hkPackedNiTriStripsData*)self->meshData;
     index &= 0xFFFFFFu;
     if (index >= mesh->triangleCount) {
         threadBlock->threadMarker = savedMarker;
         return nullptr;
     }
 
-    const Struct_141086720_triangleRef* triangle = &mesh->triangles[index];
+    const Struct_141086720_triangleRef* triangle = &((Struct_141086720_triangleRef *const)mesh->triangles)[index];
 
     if (triangleShape) {
         triangleShape->radius = self->radius;
@@ -145,9 +136,9 @@ extern "C" void* sub_141086720(void* basePart /* src: GUESS (high) */,
         triangleShape->vtbl = &vtbl_141a83bf0;
     }
 
-    StoreCorner(&triangleShape->vertex[0], ((Struct_141086720_mesh*)self->meshData)->vertices[triangle->vertex0]);
-    StoreCorner(&triangleShape->vertex[1], ((Struct_141086720_mesh*)self->meshData)->vertices[triangle->vertex1]);
-    StoreCorner(&triangleShape->vertex[2], ((Struct_141086720_mesh*)self->meshData)->vertices[triangle->vertex2]);
+    StoreCorner(&triangleShape->vertex[0], ((Struct_141086720_point *)((hkPackedNiTriStripsData*)self->meshData)->vertices)[triangle->vertex0]);
+    StoreCorner(&triangleShape->vertex[1], ((Struct_141086720_point *)((hkPackedNiTriStripsData*)self->meshData)->vertices)[triangle->vertex1]);
+    StoreCorner(&triangleShape->vertex[2], ((Struct_141086720_point *)((hkPackedNiTriStripsData*)self->meshData)->vertices)[triangle->vertex2]);
 
     // Scale the three corners unless the x scale is exactly 1. An unordered (NaN) x is left alone, as the retail compare does.
     const float scaleX = ((float*)&self->scale)[0];

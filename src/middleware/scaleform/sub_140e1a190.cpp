@@ -1,6 +1,7 @@
 // name: GFxFontData::GetCharValue  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.895; declared int GFxFontData::GetCharValue(unsigned int)const)
 // Probe a chained slot table at a1+0x48 for key a2; returns the paired 16-bit value or -1.
 #include "types/GFxFontData.h"
+#include "types/GHashSetBase__TableType.h"
 #include <intrin.h>
 
 namespace {
@@ -27,15 +28,6 @@ struct Struct_140e1a190_node_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140e1a190_node_el) == 0x10, "Struct_140e1a190_node_el layout");
-}
-
-namespace {
-// Struct_140e1a190_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e1a190_node {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e1a190_node) == 0x10, "Struct_140e1a190_node layout");
 }
 
 namespace {
@@ -84,10 +76,10 @@ extern "C" int sub_140e1a190(GFxFontData* fontData /* src: GUESS (medium) */, un
     char** slot = (char**)w->table;
     unsigned long long k = w->index;
     while (slot) {
-        Struct_140e1a190_node* node = (Struct_140e1a190_node*)*slot;
+        GHashSetBase__TableType* node = (GHashSetBase__TableType*)*slot;
         if (!node)
             break;
-        unsigned long long n = node->sizeMask;
+        unsigned long long n = node->SizeMask;
         if ((long long)k > (long long)n)
             break;
         if (((Struct_140e1a190_node_el_b*)((Struct_140e1a190_node_h*)node)->entries)[k].charCode == charCode)

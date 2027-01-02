@@ -3,6 +3,9 @@
 // `this` to such a method). Methods of BaseExtraList's class files keep their address tags and SKD_FN markers.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
+#include "types/ExtraCellAcousticSpace.h"
+#include "types/ExtraCanTalkToPlayer.h"
 #include "types/MemoryManager.h"
 #include "types/CellMopp.h"
 #include "types/ExtraFollowerSwimBreadcrumbs.h"
@@ -63,39 +66,6 @@ struct Struct_RefHold_p {
 }
 
 namespace {
-// Struct_140169940_newEntry: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140169940_newEntry {
-    unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* scene;                        // 10  src: GUESS (low) (field of ExtraSceneData)
-};
-}
-
-namespace {
-// Struct_1401642e0_newPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401642e0_newPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401642e0_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401642e0_slot {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401701c0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401701c0_r {
-    unsigned char _pad_0[0x10];
-    unsigned char canTalkToPlayer[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401701c0_r) == 0x18, "Struct_1401701c0_r layout");
-}
-namespace {
 // Struct_1401696d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401696d0_node {
     unsigned char _pad_0[0x10];
@@ -103,14 +73,6 @@ struct Struct_1401696d0_node {
     long long valueB;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401696d0_node) == 0x20, "Struct_1401696d0_node layout");
-// Struct_140171180_extraData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140171180_extraData {
-    unsigned char _pad_0[0x28];
-    long long crimeFaction;                    // 28  src: GUESS (low) (field of ExtraFactionChanges)
-    char removeCrimeFaction;                         // 30  src: GUESS (low) (field of ExtraFactionChanges)
-    unsigned char _pad_31[0x7];
-};
-static_assert(sizeof(Struct_140171180_extraData) == 0x38, "Struct_140171180_extraData layout");
 }
 extern "C" void* vtbl_1417e99a8[];
 struct BSExtraData;
@@ -298,29 +260,7 @@ struct RefHold {
 extern "C" char* ExtraActivateRef_GetData_82fb0(BSExtraData*, TESObjectREFR*);
 extern "C" float ExtraLevCreaModifier_GetMultiplier(void* n);
 extern "C" int ExtraLevCreaModifier_GetAllBelowForce(void* n);
-namespace {
-// Struct_140169670_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140169670_record {
-    unsigned char _pad_0[0x10];
-    void* originalBase;  // 10  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1401696a0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401696a0_record {
-    unsigned char _pad_0[0x18];
-    void* templateBase;  // 18  src: GUESS (medium)
-};
-}
 extern "C" unsigned DAT_14219e55c;
-namespace {
-// Struct_14016f7e0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016f7e0_record {
-    unsigned char _pad_0[0x10];
-    unsigned long long acousticSpace;  // 10  src: GUESS (medium)
-};
-}
-
 // sub_140157420  name: ExtraDataList::ExtraDataList  // src: FO4_PDB (??0ExtraDataList@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 10.8)
 // sub_140157420 -- BaseExtraList ctor: vptr = vtbl_1417e99a8; +8 = +0x10 = 0; lock member at +0x18 (sub_140ce3230).
 // Compile: -EHs (member-ctor EH frame reproduced with a per-call try/catch(...){throw;}).
@@ -427,9 +367,9 @@ void ExtraDataList::SetSceneExtra(BGSScene* value /* src: GUESS (low) */) {
     } else if (value) {
         void** newEntry = (void**)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (newEntry) {
-            ((Struct_140169940_newEntry*)newEntry)->unk08 = 0;
+            ((ExtraSceneData*)newEntry)->next = 0;
             newEntry[0] = ExtraSceneData_vftable;
-            ((Struct_140169940_newEntry*)newEntry)->scene = value;
+            ((ExtraSceneData*)newEntry)->scene = value;
             this->Add((BSExtraData*)newEntry);
         } else {
             this->Add(0);
@@ -651,9 +591,9 @@ void ExtraDataList::SetCanTalkToPlayer(char isTalkAllowed /* src: GUESS (medium)
     TagScope_1401701c0 tag((volatile unsigned*)&tls_memContext);
     volatile unsigned long* lock = (volatile unsigned long*)&this->_lock;
     BSReadWriteLock_LockForWrite((void*)lock);
-    Struct_1401701c0_r* r = (Struct_1401701c0_r*)((BaseExtraList*)this)->GetExtraByType(0x54);
+    ExtraCanTalkToPlayer* r = (ExtraCanTalkToPlayer*)((BaseExtraList*)this)->GetExtraByType(0x54);
     if (r) {
-        *((char*)r->canTalkToPlayer) = isTalkAllowed;
+        *((char*)&r->talk) = isTalkAllowed;
     } else {
         BSExtraData* extraData = (BSExtraData*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (confidence: medium)
         if (extraData) {
@@ -688,19 +628,19 @@ void ExtraDataList::SetCrimeFaction_71180(TESFaction* val /* src: GUESS (medium)
     SKD_FN(140171180);
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
     LockScope_140171180 lock((char*)&this->_lock);  // src: GUESS (medium)
-    Struct_140171180_extraData* extraData = (Struct_140171180_extraData*)((BaseExtraList*)this)->GetExtraByType(0x5B);  // src: GUESS (medium)
+    ExtraFactionChanges* extraData = (ExtraFactionChanges*)((BaseExtraList*)this)->GetExtraByType(0x5B);  // src: GUESS (medium)
     if (!extraData) {
         // Lazily initialise the once-flag before allocating
         ExtraFactionChanges* allocation = (ExtraFactionChanges*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium)
         if (allocation)
-            extraData = (Struct_140171180_extraData*)allocation->Construct_14017b1f0();
+            extraData = allocation->Construct_14017b1f0();
         else
             extraData = 0;
         this->Add((BSExtraData*)extraData);
     }
     if (!val)
         extraData->removeCrimeFaction = 1;
-    extraData->crimeFaction = (long long)val;
+    extraData->crimeFaction = (TESFaction *)(long long)val;
 }
 // sub_140171b40  name: ExtraDataList::IsIgnoredBySandbox  // src: GUESS (confidence: medium) (read-locks self+0x18, tests one flag bit in the presence block, called by GetIgnoredBySandbox)
 // sub_140171b40: acquire lock at self+0x18, return bit 4 of byte +0xF of *(self+0x10), release lock.
@@ -778,10 +718,10 @@ bool ExtraDataList::GetAnimationGraphManager(long long* slot /* src: GUESS (medi
     long long newPtr = hold.p;  // src: GUESS (medium) newly acquired refcounted pointer
     if (newPtr != oldPtr) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&((Struct_1401642e0_newPtr*)newPtr)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newPtr)->refCount)[0]);
         *slot = newPtr;
         // release the old reference; destroy the object when the count hits zero
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&((Struct_1401642e0_slot*)oldPtr)->refCount[0], -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldPtr)->refCount)[0], -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     bool result = *slot != 0;  // src: GUESS (medium) return value: slot is non-null
@@ -906,7 +846,7 @@ TESForm* ExtraDataList::GetLevCreaOriginalBase() {
     BaseExtraList* self = (BaseExtraList*)this;
     BSExtraData* record = self->GetExtraByType(0x2d);  // src: GUESS (medium)
     if (record)
-        return (TESForm*)(((Struct_140169670_record*)record)->originalBase);
+        return (TESForm*)(((ExtraLeveledCreature*)record)->originalBase);
     return nullptr;
 }
 
@@ -915,7 +855,7 @@ void* ExtraDataList::GetLevCreaTemplate() {
     SKD_FN(1401696a0);
     BaseExtraList* self = (BaseExtraList*)this;
     BSExtraData* record = self->GetExtraByType(0x2d);  // src: GUESS (medium) record for type id 0x2d
-    if (record) return ((Struct_1401696a0_record*)record)->templateBase;
+    if (record) return ((ExtraLeveledCreature*)record)->templateBase;
     return 0;
 }
 
@@ -947,7 +887,7 @@ void* ExtraDataList::GetSpellEffectLight() {
     SKD_FN(140169dc0);
     BaseExtraList* self = (BaseExtraList*)this;
     BSExtraData* record = self->GetExtraByType(0x3f);  // src: GUESS (medium)
-    if (record) return ((Struct_140169670_record*)record)->originalBase;
+    if (record) return ((ExtraLeveledCreature*)record)->originalBase;
     return 0;
 }
 
@@ -1024,7 +964,7 @@ unsigned long long ExtraDataList::GetAcousticSpace() {
     if (record == nullptr) {
         return 0;
     }
-    return ((Struct_14016f7e0_record*)record)->acousticSpace;
+    return (unsigned long long)((ExtraCellAcousticSpace*)record)->space;
 }
 
 // sub_14016fa80  name: ExtraDataList::GetImageSpace  // src: FO4_PDB (?GetImageSpace@ExtraDataList@@QEBAPEAVTESImageSpace@@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.0, gap 8.6)

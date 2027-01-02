@@ -10,7 +10,7 @@ extern "C" char DAT_1417e32a0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140152790  name: MagicItemFindKeywordFunctor::~MagicItemFindKeywordFunctor  // src: COMMONLIB (vtable slot 0x0: ~MagicItemFindKeywordFunctor() override)
-// MagicItemTraversalFunctor scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x20); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MagicItemFindKeywordFunctor* MagicItemFindKeywordFunctor::DeletingDtor(unsigned int flags) {
     SKD_FN(140152790);
     *(void**)this = MagicItemTraversalFunctor_vftable;

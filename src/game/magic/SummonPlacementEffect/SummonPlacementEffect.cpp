@@ -39,15 +39,6 @@ struct Struct_RefRelease_obj {
 }
 
 namespace {
-// Struct_1405e4b40_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e4b40_subObj {
-    unsigned char _pad_0[0x30];
-    unsigned char model[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e4b40_subObj) == 0x38, "Struct_1405e4b40_subObj layout");
-}
-
-namespace {
 // Struct_1405e4c60_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e4c60_params {
     unsigned char _pad_0[0x8];
@@ -172,7 +163,7 @@ SummonPlacementEffect* SummonPlacementEffect::Construct_1405e46a0(int* arLocatio
     this->loadedDataSubBuffer.buffer.buffer = nullptr;
     this->cloneTask = nullptr;
     this->animationComplete = false;
-    this->artObject = (BGSArtObject*)(((ActiveEffectReferenceEffectController*)arController)->GetHitEffectArt());
+    this->artObject = ((ActiveEffectReferenceEffectController*)arController)->GetHitEffectArt();
     return this;
 }
 
@@ -303,9 +294,9 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high)
     BGSLoadGameSubBuffer_LoadGame(&this->loadedDataSubBuffer, buf);
     ReferenceEffectController* controllerObj = this->controller;  // src: GUESS (medium)
     if (controllerObj) {
-        Struct_1405e4b40_subObj* subObj = (Struct_1405e4b40_subObj*)controllerObj->GetHitEffectArt();  // src: GUESS (low)
+        BGSArtObject* subObj = controllerObj->GetHitEffectArt();  // src: GUESS (low)
         if (subObj) {
-            char* subObjField = (char*)&subObj->model;  // src: GUESS (low)
+            char* subObjField = (char*)&static_cast<TESModelTextureSwap&>(*subObj);  // src: GUESS (low)
             if ((*(void* (**)(void*))(*(char**)subObjField + 0x20))(subObjField)) {
                 formKey = 0;
                 Hold h = {&formKey};  // src: GUESS (low)
@@ -409,7 +400,6 @@ char SummonPlacementEffect::SetupAnimEventSinks(long long* arspAnimGraph /* name
 }
 
 // sub_1405e5120  name: SummonPlacementEffect::SummonPlacementEffect  // src: FO4_PDB (order: between 1405e5080 and 1405e5250; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 106, here 128)
-// sub_1405e5120: SummonPlacementEffect ctor (base ctor, member ctor at +0x48, vtable stores, zero-init tail fields)
 SummonPlacementEffect* SummonPlacementEffect::Construct_1405e5120() {
     SKD_FN(1405e5120);
     this->Construct_1405dafd0();
@@ -428,7 +418,7 @@ SummonPlacementEffect* SummonPlacementEffect::Construct_1405e5120() {
 }
 
 // sub_1405e5300  name: SummonPlacementEffect::`scalar deleting destructor'  // src: FO4_PDB (order: between 1405e5250 and 1405e5350; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-// Scalar deleting dtor: base dtor, conditional sized free (0xA0 bytes), returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SummonPlacementEffect* SummonPlacementEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405e5300);
     this->DtorBody();

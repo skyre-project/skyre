@@ -8,12 +8,12 @@ struct Struct_140148380_a1 {
 };
 static_assert(sizeof(Struct_140148380_a1) == 0x28, "Struct_140148380_a1 layout");
 }
-extern "C" void TESCondition_ClearAllConditionItems(void* p);  // 1404a6d90
+extern "C" void TESCondition_ClearAllConditionItems(void* p) throw(...);  // 1404a6d90
 extern "C" void TESCondition_dtor(void** list);  // 1404a6810
 
 // Thunk: forwards (elem+0x20) to sub_1404a6d90, then tail-calls sub_1404a6810 on it.
-extern "C" void sub_140148380(Struct_140148380_a1* elem /* src: GUESS (low) */) {
+extern "C" void sub_140148380(Struct_140148380_a1* elem /* src: GUESS (low) */) noexcept {
   void** v1 = (void**)&elem->conditions;
-  try { TESCondition_ClearAllConditionItems(v1); } catch (...) { throw; }
+  TESCondition_ClearAllConditionItems(v1);
   return TESCondition_dtor(v1);
 }

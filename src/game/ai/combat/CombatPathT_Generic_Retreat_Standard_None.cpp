@@ -30,31 +30,6 @@ struct Struct_ReleaseGuard_p {
 }
 
 namespace {
-// Struct_140888d30_oldRequest: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140888d30_oldRequest {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14088c670_owner: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14088c670_owner {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140888d30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140888d30_this {
-    unsigned char _pad_0[0x50];
-    unsigned char searchPolicy[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140888d30_this) == 0x58, "Struct_140888d30_this layout");
-}
-
-namespace {
 // Struct_140888d30_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140888d30_request {
     void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
@@ -201,7 +176,7 @@ void* CombatPathT_Generic_Retreat_Standard_None::CreatePathingRequest() {
         request->unk11C = this->unk44;
         request->unk120 = this->unk48;
         request->unk124 = this->unk4C;
-        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_140888d30_this*)this)->searchPolicy));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)this->searchPolicy));
     } else {
         request = 0;
     }
@@ -211,10 +186,10 @@ void* CombatPathT_Generic_Retreat_Standard_None::CreatePathingRequest() {
         return this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return request;  // src: GUESS (low)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140888d30_oldRequest*)oldRequest)->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CombatPathingRequest*)oldRequest)->_refCount)[0], -1) == 1)
         ((PolymorphicObject*)oldRequest)->DeletingDtor(1);
     return this->request;
 }
@@ -240,7 +215,7 @@ long long CombatPathT_Generic_Retreat_Standard_None::Load_14088bda0(BGSLoadGameB
     if (ref != oldRef) {
         if (ref)
             _InterlockedIncrement((volatile long*)(ref + 8));
-        this->request = ref;
+        this->request = (CombatPathingRequest*)ref;
         // release old value when this was its last reference
         if (oldRef && _InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -251,7 +226,7 @@ long long CombatPathT_Generic_Retreat_Standard_None::Load_14088bda0(BGSLoadGameB
         ((PolymorphicObject*)newRef)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(fetcher);
     CombatPathingGoalPolicyRetreat_LoadGame((char*)&this->unk40, reader);
-    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_140888d30_this*)this)->searchPolicy, reader);
+    CombatPathingSearchPolicyStandard_LoadGame((char*)this->searchPolicy, reader);
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
     }
@@ -279,7 +254,7 @@ long long CombatPathT_Generic_Retreat_Standard_None::SaveGame_14088c1e0(BGSSaveG
         (*(void (**)(void*, void*))(*(char**)g.d + 0x60))(g.d, &r.p);
     }
     CombatPathingGoalPolicyRetreat_SaveGame((char*)&this->unk40, buf);
-    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_140888d30_this*)this)->searchPolicy, buf);
+    return CombatPathingSearchPolicyStandard_SaveGame((char*)this->searchPolicy, buf);
 }
 // sub_14088c670  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
 // Reads a ref-counted pointer via sub_1402676c0, optionally bumps/calls sub_1406a56b0, releases refs; returns success flag.
@@ -305,7 +280,7 @@ unsigned int CombatPathT_Generic_Retreat_Standard_None::UpdateTargetRef() {
     if (ref_ptr) {
         owner = (char*)this->request;
         if (owner)
-            _InterlockedIncrement((volatile long*)&((Struct_14088c670_owner*)owner)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CombatPathingRequest*)owner)->_refCount)[0]);
         has_ref = true;
         acquired = 1;
         if (Actor_SetPathfindingGoal_a56b0(ref_ptr, &owner))
@@ -318,7 +293,7 @@ unsigned int CombatPathT_Generic_Retreat_Standard_None::UpdateTargetRef() {
     if (has_ref) {
         if (owner) {
             // drop the extra count taken above; last release runs the object's vtbl dtor
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_14088c670_owner*)owner)->refCount[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CombatPathingRequest*)owner)->_refCount)[0], -1) == 1)
                 ((PolymorphicObject*)owner)->DeletingDtor(1);
         }
     }
@@ -346,7 +321,7 @@ void* CombatPathT_Generic_Retreat_Standard_None::Clone() {
         return this->request;
     if (copy)
         _InterlockedIncrement((volatile long*)&copy->refCount);  // take a reference for the new holder
-    this->request = copy;
+    this->request = (CombatPathingRequest*)copy;
     if (!old)
         return copy;  // src: GUESS (low)
     // last reference dropped: destroy the old object through its vtable slot 0 (scalar deleting dtor)

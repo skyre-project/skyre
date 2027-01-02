@@ -1,5 +1,6 @@
 // name: hkResourceContainer::findAllResourceRecursively  // src: HAVOK_SDK (similar code, object vote 0.902, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkResourceContainer::findAllResourceRecursively(hkArray<hkResourceHandle *,hkContainerHeapAllocator> &))
 // sub_140b32860: recursive child walk over vtable +0x68 / +0x40 enumerators, appending results into a2 array.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkResourceContainer.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1420bce08[];

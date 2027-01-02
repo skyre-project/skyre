@@ -1,6 +1,7 @@
 // name: MemoryManager::GetAllocationNameForAddress  // src: GUESS (confidence: medium) (scans address ranges in a per-heap table under a critical section, then copies the matching name str)
 // sub_140eb5ad0: look up the string for address a2 in table a1 (CS-guarded), copy to a3, return found.
 #include "types/NiRefObject.h"
+#include "types/Archive.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -22,21 +23,6 @@ struct Struct_140eb5ad0_addr {
 static_assert(sizeof(Struct_140eb5ad0_addr) == 0x10, "Struct_140eb5ad0_addr layout");
 }
 
-namespace {
-// Struct_140eb5ad0_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Archive, field names from there)
-struct Struct_140eb5ad0_entry {
-    unsigned char _pad_0[0x180];
-    Struct_140eb5ad0_unk180* __vftable_NiRefObject_;    // 180
-    unsigned char _refCount[0x18];         // 188  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Archive)
-    unsigned int directories;                // 1A0
-    unsigned char _pad_1A4[0x14];
-    void* directoryEntries;  // 1B8
-    unsigned char _pad_1C0[0x20];
-    unsigned char archiveCriticalSection[0x8];  // 1E0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140eb5ad0_entry) == 0x1E8, "Struct_140eb5ad0_entry layout");
-}
-
 extern "C" char DAT_1433017f0[];
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
@@ -56,7 +42,7 @@ extern "C" bool sub_140eb5ad0(int tableIndex /* src: GUESS (low) */, Struct_140e
     bool found = false;  // src: GUESS (medium)
     unsigned long long heapSel = addr->sizeFlags >> 31;  // src: GUESS (low)
     long long tableSlot = (long long)tableIndex + heapSel * 9;  // src: GUESS (low)
-    Struct_140eb5ad0_entry* entry = (Struct_140eb5ad0_entry*)*(char**)(g_ArchiveManager_OpenMasterArchives_b4740_pBSArchiveFile + tableSlot * 8);  // src: GUESS (medium)
+    Archive* entry = (Archive*)*(char**)(g_ArchiveManager_OpenMasterArchives_b4740_pBSArchiveFile + tableSlot * 8);  // src: GUESS (medium)
     if (entry) {
         _InterlockedIncrement((volatile long*)&entry->_refCount);
         CSGuard g((char*)&entry->archiveCriticalSection);

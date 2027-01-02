@@ -1,6 +1,7 @@
 // name: bnet::User::GetSession_Locked_1413048b0  // src: GUESS (confidence: medium) (under SRWLock a1+8, copy-out shared_ptr a1[2]/a1[3] into *a2 (returns a2))
 // sub_1413048b0: under SRWLock a1+8, copy-out shared_ptr a1[2]/a1[3] into *a2 (returns a2)
 #include <windows.h>
+#include "engine_views.h"
 #include <intrin.h>
 
 namespace {
@@ -12,15 +13,6 @@ struct Struct_1413048b0_a1 {
     void* ctl;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413048b0_a1) == 0x20, "Struct_1413048b0_a1 layout");
-}
-
-namespace {
-// Struct_1413048b0_ctl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413048b0_ctl {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413048b0_ctl) == 0xC, "Struct_1413048b0_ctl layout");
 }
 
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
@@ -73,10 +65,10 @@ extern "C" void** sub_1413048b0(Struct_1413048b0_a1* srw /* src: GUESS (low) */,
         }
         out[0] = 0;
         out[1] = 0;
-        Struct_1413048b0_ctl* ctl = (Struct_1413048b0_ctl*)srw->ctl;
+        CountedObject* ctl = (CountedObject*)srw->ctl;
         if (ctl)
             _InterlockedIncrement((volatile long*)&ctl->refCount);
-        ctl = (Struct_1413048b0_ctl*)srw->ctl;
+        ctl = (CountedObject*)srw->ctl;
         out[0] = srw->session;
         out[1] = ctl;
         if (lk)

@@ -47,7 +47,6 @@ BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_1406
 }
 
 // sub_140650f00  name: PlayerSleepWaitMovementControllerAdapter::ProcessEvent  // src: LE_MAP (?ProcessEvent@PlayerSleepWaitMovementControllerAdapter@@UAE?AW4NotifyControl@BSEvent@@ABUTESWaitStartEvent@@PAV?$BSTEventSource@UTESWaitStartEvent@@@@@Z, matched by vtable slot 0x1 of PlayerSleepWaitMovementControllerAdapter (+0x10))
-// sub_140650f00: cloned from sub_140650e90 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140650f00: vtable-store functor thunk; calls sub_1407881b0(global, &f) then sub_14077a070(&f); returns 0.
 BSEventNotifyControl PlayerSleepWaitMovementControllerAdapter::ProcessEvent_140650f00() {
     SKD_FN(140650f00);

@@ -2,6 +2,7 @@
 // sub_14117ae60 -- Scaleform hash-table insert. Entries are 0x28 bytes: next@+0x10 (-2 = empty), home index@+0x18, key@+0x20, refcounted value {obj@+0x28, +0x30}.
 // Open-addressing hash-table insert: grow check, probe, displace chain head, copy key + refcounted value pair.
 #include "types/Struct_14117ae60.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_14117acc0.h"
 #include "skd_ints.h"
 
@@ -10,23 +11,6 @@ namespace {
 struct Struct_14117ae60_entries_el {
     unsigned char unk00[0x28];  // 00
 };
-}
-
-namespace {
-// Struct_14117ae60_entries: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_14117ae60_entries {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14117ae60_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14117ae60_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14117ae60_unk00) == 0x10, "Struct_14117ae60_unk00 layout");
 }
 
 struct GString;
@@ -98,7 +82,7 @@ extern "C" unsigned long long sub_14117ae60(Struct_14117acc0* table /* src: GUES
     }
     BSScaleformImageLoader_LoadProtocolImage(table, growHint, newCapacity);
 LABEL_6:
-    slot = hash & ((Struct_14117ae60_unk00*)table->table)->sizeMask;
+    slot = hash & ((GHashSetBase__TableType*)table->table)->SizeMask;
     ++((unsigned long long*)table->table)[0];
     entries = (unsigned long long*)table->table;
     entry = (Struct_14117ae60_entry*)&((Struct_14117ae60_entries_el*)entries)[slot];
@@ -119,7 +103,7 @@ LABEL_6:
         // Collision: find a free slot by linear probing.
         probe = slot;
         do {
-            probe = ((Struct_14117ae60_entries*)entries)->sizeMask & (probe + 1);
+            probe = ((GHashSetBase__TableType*)entries)->SizeMask & (probe + 1);
             probeEntry = (Struct_14117ae60_probeEntry*)&((Struct_14117ae60_entries_el*)entries)[probe];
         } while (probeEntry->nextInChain != 0xFFFFFFFFFFFFFFFEULL);
         headHome = entry->headHome;

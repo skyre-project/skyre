@@ -1,6 +1,7 @@
 // name: GFxValue::ObjectInterface::ToString  // src: SCALEFORM_SDK (similar code, object vote 0.800, 2 matched callees agree; declared void GFxValue::ObjectInterface::ToString(GString *,GFxValue const &)const)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxSprite.h"
+#include "engine_views.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GString.h"
 #include "types/GFxValue__ObjectInterface.h"
@@ -9,14 +10,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140cf8960_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140cf8960_xFFFFFFFFFFFFFFFCULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140cf8960_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -53,7 +46,7 @@ extern "C" unsigned long long sub_140cf8960(GFxValue__ObjectInterface* self, GSt
     GASValue_ToStringImpl(pdestVal, (long long*)&textValue, envHandle, -1, 0);
     GString_ctor_fc860((void**)&stringHolder, (const char*)textValue->chars);
     GString_assign_fd1f0((unsigned long long*)pstr, &stringHolder);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140cf8960_xFFFFFFFFFFFFFFFCULL*)(stringHolder & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(stringHolder & 0xFFFFFFFFFFFFFFFCULL))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(stringHolder & 0xFFFFFFFFFFFFFFFCULL));
     Struct_140cf8960_v12* textRef = textValue;
     if (--textRef->refCount == 0)

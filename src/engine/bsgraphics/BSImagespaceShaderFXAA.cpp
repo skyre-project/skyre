@@ -23,15 +23,6 @@ struct ImageSpaceEffectParam;
 struct ImageSpaceShaderParam;
 
 namespace {
-// Struct_1414f9440_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414f9440_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414f9440_arr) == 0xC, "Struct_1414f9440_arr layout");
-}
-
-namespace {
 // Struct_14150b5b0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150b5b0_data {
     unsigned char _pad_0[0x8];
@@ -94,7 +85,7 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::Construct() {
         f.owner = arr;
         if (cap > n)
             n = cap;
-        BSTArrayBase_SetAllocSize(&this->psConstantNames.size, &f, ((Struct_1414f9440_arr*)arr)->capacity, n, 8);
+        BSTArrayBase_SetAllocSize(&this->psConstantNames.size, &f, ((clib::BSTArray<clib::BSFixedString>*)arr)->capacity, n, 8);
     }
     PUSH_NAME(arr, "Offsets0");
     PUSH_NAME(arr, "Offsets1");
@@ -119,7 +110,7 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::Construct() {
 }
 
 // sub_141508380  name: BSImagespaceShaderFXAA::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderFXAA::`scalar deleting destructor', vtinherit sim 0.73)
-// sub_141508380: tears down this+0x1A8 and this, conditionally frees (size 0x228) if flag bit0 set; returns this.
+// sub_141508380: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderFXAA* BSImagespaceShaderFXAA::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508380);
     ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&this->shaderParam[0]);

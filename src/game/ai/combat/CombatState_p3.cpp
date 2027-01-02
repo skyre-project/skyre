@@ -2,6 +2,7 @@
 // Layout: types/CombatState.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatState.cpp.
 #include "types/CombatState.h"
+#include "types/CombatController.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "types/CombatInventory.h"
@@ -19,20 +20,6 @@ static_assert(sizeof(Struct_140856df0_ctl_unk18) == 0x44, "Struct_140856df0_ctl_
 namespace {
 // Struct_140856df0_ctl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatController at the same offsets
-struct Struct_140856df0_ctl {
-    unsigned char _pad_0[0x10];
-    void* inventory;                        // 10
-    Struct_140856df0_ctl_unk18* blackboard;  // 18
-    unsigned char _pad_20[0x8];
-    unsigned int attackerHandle;                 // 28
-    unsigned int targetHandle;                 // 2C
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;                        // D0
-    void* cachedTarget;                        // D8
-};
-static_assert(sizeof(Struct_140856df0_ctl) == 0xE0, "Struct_140856df0_ctl layout");
 }
 extern "C" char DAT_1432551e0[];
 extern "C" char DAT_14324430c[];
@@ -69,11 +56,11 @@ unsigned int CombatState::CheckShouldHide() {
     SKD_FN(140856df0);
     CombatState* self /* src: GUESS (high) */ = this;
     bool result = false;  // src: GUESS (medium) condition result
-    Struct_140856df0_ctl* ctl = (Struct_140856df0_ctl*)self->combatController;  // src: GUESS (medium) combat controller
+    CombatController* ctl = self->combatController;  // src: GUESS (medium) combat controller
     CombatInventory* st = (CombatInventory*)ctl->inventory;  // src: GUESS (medium) controller state
     unsigned epsBits = 0x38d1b717u;  // 0.0001f
     if (st->actorExtents + st->maximumOptimalOffensiveRange > st->minimumRange + *(float*)&epsBits) return (unsigned int)(bool)(false);
-    if (*(unsigned*)g_CombatState_CheckShouldHide_int & ctl->blackboard->unk40) return (unsigned int)(bool)(true);
+    if (*(unsigned*)g_CombatState_CheckShouldHide_int & ((Struct_140856df0_ctl_unk18 *)ctl->blackboard)->unk40) return (unsigned int)(bool)(true);
     if (!(*(float*)AITimer_fTimer - self->lastDamagedTimeStamp >= 1.0f)) return (unsigned int)(bool)(true);
 
     Actor* targetRef = 0;  // src: GUESS (medium) owned target ref, released at exit
@@ -90,7 +77,7 @@ unsigned int CombatState::CheckShouldHide() {
     if (h) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, (char**)&attackerRef);
         attacker = attackerRef;
-        ctl = (Struct_140856df0_ctl*)self->combatController;
+        ctl = self->combatController;
     }
     Actor* target;  // src: GUESS (medium) target actor
     unsigned targetHandleKey;  // src: GUESS (medium) target handle

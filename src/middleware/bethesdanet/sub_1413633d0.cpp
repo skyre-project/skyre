@@ -31,7 +31,7 @@ extern "C" void* sub_1413633d0(unsigned long long* self, unsigned long long* sha
     unsigned long long destination[506];
     unsigned long long copy[2];
     destination[0] = 0;
-    long long* url = (long long*)bnet_Url_ctor((char*)destination, "/ugcmods/v2/content");
+    long long* url = (long long*)bnet_Url_ctor((char*)destination, "/ugcmods/v2/collection");
     flag = 1;
     bnet_Url_AppendPath((char*)destination, (const char*)uploadInfo[0]);
     bnet_Url_AppendPath((char*)destination, str_media_3);

@@ -33,9 +33,9 @@ struct IntSeenData : public SeenData {
 
     // flat union member was: const IntSeenData_vtbl* vtbl;                 // classhdr: vtable access
 
-    unsigned char seenBits[0x20];             // 08  // src: FO4_PDB (confidence: high) IntSeenData::pSeenBits (32 byte block saved and loaded after the section coordinates in both games)
-    unsigned char sectionX[0x1];              // 28  // src: FO4_PDB (confidence: high) IntSeenData::cSectionX (first constructor argument, saved first for each node in both games)
-    unsigned char sectionY[0x7];              // 29  // src: FO4_PDB (confidence: high) IntSeenData::cSectionY (second constructor argument, saved second for each node in both games)
+    char sectionX;                            // 28  // src: FO4_PDB (confidence: high) IntSeenData::cSectionX (first constructor argument, saved first for each node in both games)
+    char sectionY;                            // 29  // src: FO4_PDB (confidence: high) IntSeenData::cSectionY (second constructor argument, saved second for each node in both games)
+    unsigned char _pad_2A[0x6];
     void* nextSection;                        // 30  // src: FNV_XBOX_PDB +0x30 (old: unk30)
 
     // ---- class methods (classhdr.py) ----

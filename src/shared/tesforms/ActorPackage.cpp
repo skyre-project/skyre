@@ -17,22 +17,6 @@
 #include "spin_guard_fenced_release.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-namespace {
-// Struct_1406e08a0_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e08a0_refObj_2 {
-    unsigned char _pad_0[0xDC];
-    unsigned char refCount[0x4];  // DC  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESPackage)
-};
-static_assert(sizeof(Struct_1406e08a0_refObj_2) == 0xE0, "Struct_1406e08a0_refObj_2 layout");
-}
-namespace {
-// Struct_1406e08a0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e08a0_refObj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406e08a0_refObj) == 0x1B, "Struct_1406e08a0_refObj layout");
-}
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -51,25 +35,6 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" long long DAT_143223e18;
 struct BGSSaveLoadGame;
 struct TESDataHandler;
-namespace {
-// Struct_1406e0b40_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406e0b40_q {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0xC0];
-    int procedureType;  // D8  src: GUESS (medium)
-    unsigned char _pad_DC[0x4];
-};
-static_assert(sizeof(Struct_1406e0b40_q) == 0xE0, "Struct_1406e0b40_q layout");
-}
-namespace {
-// Struct_1406e0b40_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e0b40_v8 {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406e0b40_v8) == 0x8, "Struct_1406e0b40_v8 layout");
-}
 extern "C" void TESPackage_CalculateProcedureType(long long* self, long long apLinkedRef);  // 14049c530
 extern "C" unsigned int BGSSaveLoadGame_GetChangedFormID(char* self, unsigned long long key);  // 1406180b0
 extern "C" char* sub_1406e13b0(char* a, char* b, char* c);
@@ -100,14 +65,6 @@ extern "C" char str_14191e3b0[];
 // Opaque_1406e0e20_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e0e20_arg;
 extern "C" void ActorPackage_ClearPackage(ActorPackage* self, BGSTypedItem* obj, Opaque_1406e0e20_arg* arg);  // 1406e0e60
-namespace {
-// Struct_1406e0e60_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406e0e60_ownedRef {
-    unsigned char _pad_0[0xDC];
-    int refCount;  // DC  src: GUESS (low) (field of TESPackage)
-};
-static_assert(sizeof(Struct_1406e0e60_ownedRef) == 0xE0, "Struct_1406e0e60_ownedRef layout");
-}
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char TESPackage_GetIsCreated(void*);  // 140497360
 
@@ -131,7 +88,7 @@ void ActorPackage::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium)
             *(uintptr_t*)&((ActorPackage*)this)->package = (unsigned int)rawFormId;
         } else {
             TESForm* form = (TESForm*)TESPackage::CreatePackage((unsigned int)(int)cpackType, 0, 0, 0);  // src: GUESS (medium)
-            ((ActorPackage*)this)->package = form;
+            ((ActorPackage*)this)->package = (TESPackage*)form;
             BGSSaveLoadGame_AddChangedFormID(pSaveLoadGame, rawFormId, form->formID);
             TESForm* obj = (TESForm*)((ActorPackage*)this)->package;
             obj->LoadGame((BGSLoadFormBuffer*)loadBuffer);
@@ -139,19 +96,19 @@ void ActorPackage::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium)
             _InterlockedIncrement((volatile long*)(refObj + 0xDC));
         }
     } else {
-        Struct_1406e08a0_refObj* refObj = (Struct_1406e08a0_refObj*)TESForm_GetFormByNumericID(rawFormId);  // src: GUESS (low)
+        TESForm* refObj = TESForm_GetFormByNumericID(rawFormId);  // src: GUESS (low)
         if (!refObj || refObj->formType != 0x4F)
             refObj = nullptr;
-        ((ActorPackage*)this)->package = refObj;
+        ((ActorPackage*)this)->package = (TESPackage*)refObj;
         if (refObj)
-            _InterlockedIncrement((volatile long*)((Struct_1406e08a0_refObj_2*)refObj)->refCount);
+            _InterlockedIncrement((volatile long*)&((TESPackage*)refObj)->refCount);
     }
 
     signed char cpackDataType /* name src: FO4_PDB */ = -1;  // name was: kindOrNone (GUESS medium) -1 means no secondary handler is stored
     loadBuffer->LoadDataEndian(&cpackDataType, 1u);
     if ((unsigned char)cpackDataType != 0xFF) {
         ActorPackage_SetPackageData(((ActorPackage*)this), nullptr);
-        TESPackage* cachedObj = (TESPackage*)((ActorPackage*)this)->package;  // src: GUESS (low)
+        TESPackage* cachedObj = ((ActorPackage*)this)->package;  // src: GUESS (low)
         if (cachedObj) {
             cachedObj->SetPackType(cpackDataType);  // src: GUESS (low)
             void** handler = (void**)ActorPackageData_CreateActorPackageData((char*)((ActorPackage*)this)->package);  // src: GUESS (low)
@@ -202,7 +159,7 @@ LABEL_20:
 int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1406e0b40);
     clib::ActorPackage* packageSelf = (clib::ActorPackage*)this;
-    Struct_1406e0b40_v8* lockGuard;
+    clib::BSSpinLock* lockGuard;
     char outputBuffer[32];
     int r;
     ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&lockGuard, (volatile unsigned long*)packageSelf);
@@ -216,16 +173,16 @@ int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
             (*(void**)&packageSelf->package) = 0;
         }
     } else {
-        Struct_1406e0b40_q* q = (Struct_1406e0b40_q*)packageSelf->package;
+        TESPackage* q = packageSelf->package;
         if (q && TESDataHandler_IsFormIDCreated((char*)(*(TESDataHandler**)&g_pTESDataHandler), (char*)(unsigned long long)q->formID)) {
             ((TESForm*)packageSelf->package)->InitLoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
         }
     }
-    Struct_1406e0b40_q* currentPackage = (Struct_1406e0b40_q*)packageSelf->package;
+    TESPackage* currentPackage = packageSelf->package;
     if (currentPackage) {
         if (currentPackage->procedureType == -1) {
             TESPackage_CalculateProcedureType((long long*)(*(void**)&packageSelf->package), 0);
-            currentPackage = (Struct_1406e0b40_q*)packageSelf->package;
+            currentPackage = packageSelf->package;
         }
         r = TESPackage_GetProcedureCountForType(currentPackage->procedureType);
         if (packageSelf->currentProcedureIndex >= r) {
@@ -238,7 +195,7 @@ int ActorPackage::InitLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
         void* obj = (*(void**)&packageSelf->data);
         r = (*(int (**)(void*, void*))(*(char**)obj + 0x38))(obj, outputBuffer);
     }
-    Struct_1406e0b40_v8* lockRecord = lockGuard;
+    clib::BSSpinLock* lockRecord = lockGuard;
     if (lockRecord) {
         _mm_lfence();
         r = GetCurrentThreadId();
@@ -268,23 +225,23 @@ char ActorPackage::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name sr
         result = flags & 0xFE;
         (((Struct_1406e0c90_self_2*)self)->flags) = result;
     } else {
-        data = (TESPackage*)self->package;
+        data = self->package;
         if (data) {
             if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, (char*)(uintptr_t)data->formID)) {
-                TESPackage* pkg = (TESPackage*)self->package;  // src: GUESS (medium)
+                TESPackage* pkg = self->package;  // src: GUESS (medium)
                 result = ((char (*)(TESPackage*, void*))(*(TESPackage_vtbl**)pkg)->FinishLoadGame)(pkg, apLoadGameBuffer);
             }
         }
     }
     char* target = (char*)self->packageData;  // src: GUESS (medium)
     if (target) {
-        data = (TESPackage*)self->package;
+        data = self->package;
         if (data) {
             int dataType = (signed char)data->packData.packType;  // src: COMMONLIB (TESPackage::packData.packType)
             int targetType = (*(int (**)(void*))(*(char**)target + 8))(target);  // src: GUESS (medium)
             if (dataType != targetType) {
                 // type changed: log the transition and replace the package data
-                TESPackage* pkgData = (TESPackage*)self->package;  // src: GUESS (medium)
+                TESPackage* pkgData = self->package;  // src: GUESS (medium)
                 int formId = pkgData->formID;  // src: GUESS (medium)
                 s64 dataTypeIdx = (signed char)pkgData->packData.packType;  // src: GUESS (medium)
                 TESPackage* dataAlias = pkgData;  // src: GUESS (low)
@@ -324,12 +281,12 @@ void ActorPackage::ClearPackage(BGSTypedItem* obj /* src: GUESS (medium) */, voi
     if (obj) ((void (*)(void*, void*))(*(const BGSTypedItem_vtbl**)obj)->vf1)(obj, arg);  // class: RECORDED (receiver seen in the original game)
     SpinG lock;  // src: GUESS (medium) -- recursive lock guarding self
     BSAutoLock_BSSpinLock_ctor(&lock.l, self);  // BSAutoLock ctor: takes self's lock
-    Struct_1406e0e60_ownedRef* ownedRef = (Struct_1406e0e60_ownedRef*)self->package;  // src: GUESS (medium) -- ref owned at self+8
+    TESPackage* ownedRef = self->package;  // src: GUESS (medium) -- ref owned at self+8
     if (ownedRef) {
         PlayerCharacter* cache = g_pPlayer;  // src: GUESS (low) -- global owner cache
         if (cache && (char*)ownedRef == ((char*)cache->closestConversation)) {
             cache->closestConversation = nullptr;  // drop the cached pointer before releasing
-            ownedRef = (Struct_1406e0e60_ownedRef*)self->package;
+            ownedRef = self->package;
         }
         // Last reference: destroy the object after the gate check.
         if (_InterlockedExchangeAdd((long*)&ownedRef->refCount, -1) == 1) {

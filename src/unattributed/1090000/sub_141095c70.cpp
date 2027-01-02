@@ -1,5 +1,6 @@
 // name: HashTable_LookupAndSwapRef  // src: GUESS (confidence: low) (hashes 64-bit key, probes bucket chain, swaps refcounted value in *slot, frees old on last release)
 #include "types/Struct_141095c70.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -10,8 +11,9 @@ struct Struct_141095c70_self {
     unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0xC00];
-    void* bucketTable;  // C20  src: GUESS (low)
+    unsigned char _pad_20[0xBD8];       // 20
+    unsigned char _pad_BF8[0x28];
+    void* entries;                     // C20
 };
 static_assert(sizeof(Struct_141095c70_self) == 0xC28, "Struct_141095c70_self layout");
 }
@@ -34,7 +36,7 @@ extern "C" void HavokThread_dtor(void* p);  // 1410a0ea0
 extern "C" bool sub_141095c70(Struct_141095c70_self* self /* src: GUESS (medium) */, Struct_141095c70* key /* src: GUESS (medium) */, volatile long** slot /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (high)
     BSCRC32_CRC_8Bytes(&hash, key->threadId);
-    char* bucketTable = (char*)self->bucketTable;  // src: GUESS (medium)
+    char* bucketTable = (char*)self->entries;  // src: GUESS (medium)
     if (bucketTable) {
         unsigned long long bucketMask = (unsigned)(self->capacity - 1);  // src: GUESS (medium)
         unsigned long long bucketIndex = (unsigned long long)hash & bucketMask;  // src: GUESS (medium)

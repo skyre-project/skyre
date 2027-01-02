@@ -2,6 +2,7 @@
 // sub_140d4bf30: takes the text of a value (its string, or the word it keeps when there is no string), and when the loader
 // is idle hands the text to the movie root's LoadVars. Returns 1 when the text was handed on or a load is already running, else 0.
 #include "types/GString__DataDesc.h"
+#include "types/GFxLoadStates.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GFxLoadVarsTask.h"
 #include "types/GFxLoadQueueEntryMT_LoadVars.h"
@@ -9,9 +10,6 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-// Opaque_140d4bf30_loadStates: an object the code only passes on, never accesses; src: SHAPE (opaque placeholder; third argument of GFxMovieRoot::LoadVars, SCALEFORM_SDK)
-struct Opaque_140d4bf30_loadStates;
 
 namespace {
 
@@ -31,7 +29,7 @@ struct Struct_140d4bf30_self {
     GFxMovieRoot* movieRoot;  // 18  // src: SCALEFORM_SDK (the movie root that runs LoadVars)
     Struct_140d4bf30_loader* loader;        // 20  // src: GUESS (medium) (the load queue entry that LoadVars fills)
     Struct_140d4bf30_source* source;        // 28  // src: GUESS (medium) (where the value's text comes from)
-    Opaque_140d4bf30_loadStates* states;    // 30  // src: SCALEFORM_SDK (the load states passed to LoadVars)
+    GFxLoadStates* states;    // 30  // src: SCALEFORM_SDK (the load states passed to LoadVars)
 };
 static_assert(offsetof(Struct_140d4bf30_self, movieRoot) == 0x18, "Struct_140d4bf30_self movieRoot");
 static_assert(offsetof(Struct_140d4bf30_self, loader) == 0x20, "Struct_140d4bf30_self loader");
@@ -68,7 +66,7 @@ extern "C" void GString_ctor_fc9d0(Struct_140d4bf30_string* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(Struct_140d4bf30_string* self, Struct_140d4bf30_string* other);  // 140cfd1f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GFxMovieRoot_LoadVars(GFxMovieRoot* root, Struct_140d4bf30_loader* loader,
-                                      Opaque_140d4bf30_loadStates* states, Struct_140d4bf30_string* text, int fileLength);
+                                      GFxLoadStates* states, Struct_140d4bf30_string* text, int fileLength);
 
 // the global heap that frees string buffers; src: GUESS (low) (its vtable slot 12 frees the buffer)
 extern "C" void* DAT_143275ae0;
@@ -119,7 +117,7 @@ extern "C" unsigned int sub_140d4bf30(GFxLoadQueueEntryMT_LoadVars* self /* src:
             GASValue_DropRefs(&loader->state);
             loader = (Struct_140d4bf30_loader*)self->pQueueEntry;
         }
-        GFxMovieRoot_LoadVars((GFxMovieRoot*)self->pMovieRoot, loader, (Opaque_140d4bf30_loadStates*)self->pLoadStates, &text, fileLength);
+        GFxMovieRoot_LoadVars((GFxMovieRoot*)self->pMovieRoot, loader, self->pLoadStates, &text, fileLength);
         started = true;
     }
 

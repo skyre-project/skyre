@@ -28,6 +28,6 @@ struct DoorTeleportData {
     uint32_t linkedDoor;                     // 00  // src: GUESS (confidence: medium) (reference handle of the door on the other side)
     clib::NiPoint3 position;                  // 04  NiPoint3  // src: FO4_PDB (confidence: high) DoorTeleportData::position (x: first vector checked and reset to zero in InitItem in both games; y: second part of the first vector checked in InitItem; z: third part of the first vector checked in InitItem)
     clib::NiPoint3 rotation;                  // 10  NiPoint3  // src: FO4_PDB (confidence: high) DoorTeleportData::rotation (x: second vector checked and reset to zero in InitItem in both games; y: second part of the second vector checked in InitItem; z: third part of the second vector checked in InitItem)
-    uint8_t unk1C;                           // 1C
+    uint8_t flags;                            // 1C  src: FO4_PDB (confidence: medium) DoorTeleportData::cFlags (old: unk1C)
 };
-static_assert(offsetof(DoorTeleportData, unk1C) == 0x1C, "DoorTeleportData layout");
+static_assert(offsetof(DoorTeleportData, flags) == 0x1C, "DoorTeleportData layout");

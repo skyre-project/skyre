@@ -1,17 +1,10 @@
 // SkySound: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkySound.h
 #include "types/SkySound.h"
+#include "types/UI.h"
 #include <windows.h>
 #include "types/BSAudio.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140410810_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140410810_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_140410810_DAT_14219e5c0) == 0x164, "Struct_140410810_DAT_14219e5c0 layout");
-}
 extern "C" bool BSSoundHandle_Play(void* self);
 extern "C" bool BSSoundHandle_IsPlaying(void* p);
 extern "C" bool BSSoundHandle_IsValid(void* self);
@@ -42,7 +35,7 @@ void SkySound::Play(float targetVolume /* src: GUESS (medium) */) {
     SKD_FN(140410810);
     unsigned int* handle /* src: GUESS (medium) */ = (unsigned int*)this;
     // global gate: skip when the audio state flag or the disable byte is set
-    if (((Struct_140410810_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0 && !TES_bLoadingMenuOpen) {
+    if (((UI*)UI_pInstance)->numPausesGame == 0 && !TES_bLoadingMenuOpen) {
         unsigned handleKind = handle[6];  // src: GUESS (low)
         if (!BSSoundHandle_IsValid(handle)) {
             unsigned baseFlags = handle[0];  // src: GUESS (low)

@@ -3,6 +3,7 @@
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with ProcessLists.cpp.
 #include "ref_handle.h"
 #include "types/CombatController.h"
+#include "types/ExtraPackage.h"
 #include "types/PackageProcedureNodeState.h"
 #include "types/Actor.h"
 #include "types/ProcessLists.h"
@@ -214,22 +215,6 @@ struct Struct_140780240_HitAndRemove_p3 {
     void* unk40;  // 40
 };
 static_assert(sizeof(Struct_140780240_HitAndRemove_p3) == 0x48, "Struct_140780240_HitAndRemove_p3 layout");
-}
-namespace {
-// Struct_140780240_extraEntry: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140780240_extraEntry {
-    unsigned char _pad_0[0x18];
-    unsigned int targetHandle;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140780240_extraEntry) == 0x1C, "Struct_140780240_extraEntry layout");
-}
-namespace {
-// Struct_140780240_ref_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140780240_ref_p {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140780240_ref_p) == 0x14, "Struct_140780240_ref_p layout");
 }
 namespace {
 // Struct_140780240_handleList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -590,7 +575,7 @@ void ProcessLists::ReferDestructorNullOut(TESForm* who) {
         do {
             RefGuard ref;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((unsigned int*)handleList->handles)[i], &ref.p);
-            if (ref.p && !(((Struct_140780240_ref_p*)ref.p)->formFlags & 0x200000)) {
+            if (ref.p && !(((TESObjectREFR*)ref.p)->formFlags & 0x200000)) {
                 char* refPtr = (char*)ref.p;  // src: GUESS (medium)
                 char* midProc = (char*)((Actor*)refPtr)->currentProcess;  // src: GUESS (medium) -- middle-high process
                 unsigned refHandle = ((Actor*)refPtr)->dialogueItemTarget;  // src: GUESS (medium)
@@ -622,7 +607,7 @@ void ProcessLists::ReferDestructorNullOut(TESForm* who) {
                     unsigned procHandleArg = whoHandle;  // src: GUESS (low)
                     AIProcess_ClearPathLookTarget(midProc, &procHandleArg);
                     char* extraEntry = BaseExtraList_GetExtraByType(&((Actor*)refPtr)->extraList, 0x19);  // src: GUESS (medium)
-                    if (extraEntry && ((Struct_140780240_extraEntry*)extraEntry)->targetHandle == whoHandle) ((Struct_140780240_extraEntry*)extraEntry)->targetHandle = BSUntypedPointerHandle_16_10_hNull;
+                    if (extraEntry && ((ExtraPackage*)extraEntry)->index == whoHandle) ((ExtraPackage*)extraEntry)->index = BSUntypedPointerHandle_16_10_hNull;
                     void* container = ((Actor*)refPtr)->combatController;  // src: GUESS (low)
                     if (container) sub_1405610b0(container, who);
                     if (player) {
@@ -684,8 +669,8 @@ void ProcessLists::ReferDestructorNullOut(TESForm* who) {
                         listLock.Release();
                         if (extraEntry) {
                             RefGuard g;
-                            BSPointerHandleManagerInterface_GetSmartPointer(&((Struct_140780240_extraEntry*)extraEntry)->targetHandle, &g.p);
-                            if (g.p == (char*)who) ((Struct_140780240_extraEntry*)extraEntry)->targetHandle = BSUntypedPointerHandle_16_10_hNull;
+                            BSPointerHandleManagerInterface_GetSmartPointer(&((ExtraPackage*)extraEntry)->index, &g.p);
+                            if (g.p == (char*)who) ((ExtraPackage*)extraEntry)->index = BSUntypedPointerHandle_16_10_hNull;
                         }
                         void* container = ((Actor*)refPtr)->combatController;  // src: GUESS (low)
                         if (container) sub_1405610b0(container, who);

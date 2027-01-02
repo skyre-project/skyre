@@ -1,6 +1,8 @@
 // name: BuildNodeTransformTable  // src: GUESS (confidence: low) (walks root NiNode children at +0x118, indexes by atoinode name, fills per-child transform and angle )
 // sub_14055b7c0: builds a table of per-node transform/parameter arrays from a NiNode hierarchy and registers it.
 #include "types/MemoryManager.h"
+#include "types/NiUpdateData.h"
+#include "types/NiNode.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -15,9 +17,6 @@ struct Struct_14055b7c0_owner {
 static_assert(sizeof(Struct_14055b7c0_owner) == 0x10, "Struct_14055b7c0_owner layout");
 }
 
-// Opaque_14055b7c0_dummy: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14055b7c0_dummy;
-
 namespace {
 // Struct_14055b7c0_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055b7c0_root {
@@ -28,20 +27,6 @@ struct Struct_14055b7c0_root {
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_14055b7c0_root) == 0x128, "Struct_14055b7c0_root layout");
-}
-
-namespace {
-// Struct_14055b7c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14055b7c0_node {
-    unsigned char _pad_0[0x10];
-    void* name;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x100];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_14055b7c0_node) == 0x128, "Struct_14055b7c0_node layout");
 }
 
 namespace {
@@ -114,7 +99,7 @@ extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUES
     arr.size = count;
     memset(entries, 0, 16ull * count);
 
-    Opaque_14055b7c0_dummy* dummy = nullptr;  // src: GUESS (low) out-param for Update
+    NiUpdateData* dummy = nullptr;  // src: GUESS (low) out-param for Update
     NiAVObject_Update((void**)root, &dummy);  // NiAVObject::Update on the root
 
     uint32_t i = 0;  // src: GUESS (medium) loop index over root children
@@ -122,22 +107,22 @@ extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUES
         do {
             void** children = (void**)root->children;  // src: GUESS (medium) root child array
             void* child = children[i];  // src: GUESS (medium) current root child
-            Struct_14055b7c0_node* node = (Struct_14055b7c0_node*)(*(char* (**)(void*))(*(char**)child + 0x18))(child);  // src: GUESS (medium) child node
-            unsigned int idx = atoi((const char*)node->name);  // src: GUESS (medium) index parsed from node name
+            NiNode* node = (NiNode*)(*(char* (**)(void*))(*(char**)child + 0x18))(child);  // src: GUESS (medium) child node
+            unsigned int idx = atoi((const char*)node->name.data);  // src: GUESS (medium) index parsed from node name
             if (entries[idx].ptr != nullptr) {
                 return idx;
             }
 
-            uint16_t subCount = node->childCount;  // src: GUESS (medium)
+            uint16_t subCount = node->children.size;  // src: GUESS (medium)
             SubEntry* subEntries = new SubEntry[subCount];
             entries[idx].ptr = subEntries;
-            entries[idx].count = node->childCount;
+            entries[idx].count = node->children.size;
 
             uint32_t j = 0;  // src: GUESS (medium) loop index over node children
-            if (node->childCount != 0) {
+            if (node->children.size != 0) {
                 do {
                     SubEntry* curBase = entries[idx].ptr;  // src: GUESS (medium)
-                    Struct_14055b7c0_subChild* subChild = (Struct_14055b7c0_subChild*)((char**)node->children)[j];
+                    Struct_14055b7c0_subChild* subChild = (Struct_14055b7c0_subChild*)((char**)node->children.data)[j];
 
                     curBase[j].x = subChild->posX;
                     curBase[j].y = subChild->posY;
@@ -164,7 +149,7 @@ extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUES
                     curBase[j].val10 = val;
 
                     ++j;
-                } while (j < node->childCount);
+                } while (j < node->children.size);
             }
             ++i;
         } while (i < root->count);

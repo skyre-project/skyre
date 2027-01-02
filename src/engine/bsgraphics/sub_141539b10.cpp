@@ -1,6 +1,7 @@
 // name: BSShaderAccumulator::ProcessPassList  // src: GUESS (confidence: low) (walks a global pass list, builds render commands via MakeRenderPass under a spin lock, then clears e)
 // sub_141539b10: iterates shader/effect passes from DAT_1434362f0 and dispatches render commands under spin lock
 #include "types/BSShadowLight.h"
+#include "types/BSRenderPass.h"
 #include "types/BSSpinLockState.h"
 #include <windows.h>
 #include <intrin.h>
@@ -29,16 +30,6 @@ struct BSShadowLight;
 struct BSTriShape;
 struct ShadowSceneNode;
 
-namespace {
-// Struct_141539b10_renderCmd: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSRenderPass, field names from there)
-struct Struct_141539b10_renderCmd {
-    unsigned char _pad_0[0x18];
-    unsigned int passEnum;  // 18
-    unsigned char _pad_1C[0x1];
-    unsigned char extraParam[0x3];  // 1D  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSRenderPass)
-};
-static_assert(sizeof(Struct_141539b10_renderCmd) == 0x20, "Struct_141539b10_renderCmd layout");
-}
 struct BSUtilityShader;
 
 namespace {
@@ -49,23 +40,6 @@ struct Struct_141539b10_subObject {
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_141539b10_subObject) == 0x60, "Struct_141539b10_subObject layout");
-}
-
-namespace {
-// Struct_141539b10_renderItem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141539b10_renderItem {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x138];
-    unsigned int shadowMapCount;  // 140  src: GUESS (low) (field of BSShadowLight)
-    unsigned char _pad_144[0x4];
-    void* subObject;  // 148  src: GUESS (low)
-    unsigned char _pad_150[0x3D0];
-    unsigned int valueIndex;  // 520  src: GUESS (low)
-    unsigned char _pad_524[0x34];
-    unsigned char hasFocusShadows;  // 558  src: GUESS (low) (field of BSShadowLight)
-    unsigned char _pad_559[0x7];
-};
-static_assert(sizeof(Struct_141539b10_renderItem) == 0x560, "Struct_141539b10_renderItem layout");
 }
 
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
@@ -144,7 +118,7 @@ extern "C" char* sub_141539b10() {
 
     unsigned int iterOffset = 0;  // src: GUESS (medium) running offset used as the next search start
     BSShadowLight* pass = ShadowSceneNode_GetShadowLight_0fee0((ShadowSceneNode*)g_pShadowSceneNode_2, nullptr);  // src: GUESS (medium) current pass in the list [retyped pass -> BSShadowLight: GUESS (confidence: medium), read off the code]
-    Struct_141539b10_renderItem* renderItem = (Struct_141539b10_renderItem*)pass;  // src: GUESS (low) item handed to the command builder
+    BSShadowLight* renderItem = pass;  // src: GUESS (low) item handed to the command builder
 
     while (pass) {
         void** vtable = *(void***)pass;  // src: GUESS (high) vtable read from the object
@@ -153,51 +127,51 @@ extern "C" char* sub_141539b10() {
             BSTriShape* cmdContext = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->screenTriShape);  // src: GUESS (low) third argument of the command builder
             unsigned char sceneIndex = sub_14153b0c0();  // src: GUESS (low) value folded into the flags
             int cmdFlags = ((((unsigned int)sceneIndex + 0x20u) << 8) | 0x200002u) + 0x2Bu;  // src: GUESS (medium) command flags
-            Struct_141539b10_renderCmd* renderCmd = (Struct_141539b10_renderCmd*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
-            *(uint16_t*)renderCmd->extraParam = 0xFF;
-            unsigned int valueIndex = renderItem->valueIndex;  // src: GUESS (medium) index into the value table
+            BSRenderPass* renderCmd = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
+            *(uint16_t*)&renderCmd->extraParam = 0xFF;
+            unsigned int valueIndex = renderItem->maskIndex;  // src: GUESS (medium) index into the value table
             unsigned int newValue = Table_BSShaderAccumulator_ProcessPassList[valueIndex];  // src: GUESS (low) value looked up by index
             if (g_BSGraphics_RenderLocalMap_int != newValue) {
                 g_BSGraphics_RenderLocalMap_int = newValue;
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
-            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderCmd, renderCmd->passEnum, 0, 0);
-            BSRenderPass_ClearRenderPass((BSRenderPass*)renderCmd);
+            BSBatchRenderer_RenderPassImmediately(renderCmd, renderCmd->passEnum, 0, 0);
+            BSRenderPass_ClearRenderPass(renderCmd);
             BSBatchRenderer_EndPass();
         } else {
             int baseFlags;  // src: GUESS (medium) flag bits chosen from the item's type checks
-            if (((BSShadowLight*)renderItem)->GetIsFrustumLight()) {
+            if (renderItem->GetIsFrustumLight()) {
                 baseFlags = 0x400100;
                 if (!renderItem->hasFocusShadows)
                     baseFlags = 0x400000;
             } else {
                 baseFlags = 0x800000;
-                if (((BSShadowLight*)renderItem)->GetIsOmniLight())
+                if (renderItem->GetIsOmniLight())
                     baseFlags = 0x1000000;
             }
-            Struct_141539b10_subObject* subObject = (Struct_141539b10_subObject*)renderItem->subObject;  // src: GUESS (medium) sub-object owned by the item
+            Struct_141539b10_subObject* subObject = (Struct_141539b10_subObject*)renderItem->shadowMapDataList.data;  // src: GUESS (medium) sub-object owned by the item
             g_BSGraphics_RenderQueuedPasses_float = subObject->unk58;
 
             SpinLockGuard guard((BSSpinLock*)BSGraphics_GetThreadRenderContext());
             BSTriShape* cmdContext = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->screenTriShape);  // src: GUESS (low) third argument of the command builder
             int cmdFlags = (baseFlags | 0x2002) + 0x2B;  // src: GUESS (medium) command flags
-            Struct_141539b10_renderCmd* renderCmd = (Struct_141539b10_renderCmd*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
-            *(uint16_t*)renderCmd->extraParam = 0xFF;
-            unsigned int valueIndex = renderItem->valueIndex;  // src: GUESS (medium) index into the value table
+            BSRenderPass* renderCmd = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, nullptr, cmdContext, cmdFlags, 1, &renderItem);  // src: GUESS (medium) built render command
+            *(uint16_t*)&renderCmd->extraParam = 0xFF;
+            unsigned int valueIndex = renderItem->maskIndex;  // src: GUESS (medium) index into the value table
             unsigned int newValue = Table_BSShaderAccumulator_ProcessPassList[valueIndex];  // src: GUESS (low) value looked up by index
             if (g_BSGraphics_RenderLocalMap_int != newValue) {
                 g_BSGraphics_RenderLocalMap_int = newValue;
                 g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
             }
-            BSBatchRenderer_RenderPassImmediately((BSRenderPass*)renderCmd, renderCmd->passEnum, 0, 0);
-            BSRenderPass_ClearRenderPass((BSRenderPass*)renderCmd);
+            BSBatchRenderer_RenderPassImmediately(renderCmd, renderCmd->passEnum, 0, 0);
+            BSRenderPass_ClearRenderPass(renderCmd);
             BSBatchRenderer_EndPass();
         }
 
         iterOffset += renderItem->shadowMapCount;
-        ((BSShadowLight*)renderItem)->ReturnShadowmaps();
+        renderItem->ReturnShadowmaps();
         pass = ShadowSceneNode_GetShadowLight_0fee0((ShadowSceneNode*)g_pShadowSceneNode_2, (char*)(uintptr_t)iterOffset);  // src: GUESS (low)
-        renderItem = (Struct_141539b10_renderItem*)pass;
+        renderItem = pass;
     }
 
     if (g_BSGraphics_RenderLocalMap_int != 1) {

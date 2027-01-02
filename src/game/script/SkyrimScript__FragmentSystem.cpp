@@ -1,6 +1,7 @@
 // SkyrimScript__FragmentSystem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__FragmentSystem.h
 #include "types/SkyrimScript__FragmentSystem.h"
+#include "types/BSFixedString.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/_nested.h"
@@ -64,10 +65,6 @@ struct Struct_1409b2f50_self {
 };
 static_assert(sizeof(Struct_1409b2f50_self) == 0x38, "Struct_1409b2f50_self layout");
 }
-// Opaque_1409b2f50_outA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b2f50_outA;
-// Opaque_1409b2f50_outB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b2f50_outB;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock /* src: GUESS (medium) */, unsigned spins /* src: GUESS (low) */);  // 1401b4d80
 // 1401b4d80
 struct BSStringPool__Entry;
@@ -230,8 +227,8 @@ extern "C" char DAT_1420bc9e0[];
 bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low) */, int key1 /* src: GUESS (low) */, int key2 /* src: GUESS (low) */, void* outA__p, void* outB__p) {
     SKD_FN(1409b2f50);
     SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */ = this;
-    Opaque_1409b2f50_outA* outA /* src: GUESS (medium) */ = (Opaque_1409b2f50_outA*)outA__p;
-    Opaque_1409b2f50_outB* outB /* src: GUESS (medium) */ = (Opaque_1409b2f50_outB*)outB__p;
+    BSFixedString* outA /* src: GUESS (medium) */ = (BSFixedString*)outA__p;
+    BSFixedString* outB /* src: GUESS (medium) */ = (BSFixedString*)outB__p;
     // Lock lives at +0x30 of the owner object.
     Guard g((char*)((Struct_1409b2f50_self*)self)->lock);
     Struct_1409b2f50_nodeA* nodeA = 0;  // src: GUESS (medium)

@@ -1,6 +1,7 @@
 // name: CombatBehaviorFindObject::SearchData::CheckLocation  // src: FO4_PDB (?CheckLocation@SearchData@CombatBehaviorFindObject@@QEBA?AW4ACQUIRE_RESULT@@AEBVBGSWorldLocation@@M@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 4.8)
 // Refcounted TLS-handle lookup via callback, then sub_1408bc1b0 call; returns a2.
 #include "types/CombatBehaviorThread.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -14,15 +15,6 @@ struct Struct_140878440_unk6A0 {
     unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140878440_unk6A0) == 0x130, "Struct_140878440_unk6A0 layout");
-}
-
-namespace {
-// Struct_140878440_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140878440_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140878440_obj) == 0x10, "Struct_140878440_obj layout");
 }
 
 namespace {
@@ -82,13 +74,13 @@ extern "C" long long sub_140878440(CombatBehaviorThread* base /* src: GUESS (low
     Struct_140878440_result* result = (Struct_140878440_result*)(*getFn)(handle, &outRef);  // src: GUESS (medium)
     Opaque_140878440_obj* obj = (Opaque_140878440_obj*)result->path;  // src: GUESS (medium)
     if (obj)
-        _InterlockedIncrement((volatile long*)((Struct_140878440_obj*)obj)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)obj)->refCount);
     rel((void*)outRef);
     // Hold a second reference for the duration of the call below.
     RcHold hold;  // src: GUESS (medium)
     hold.p = obj;
     if (obj)
-        _InterlockedIncrement((volatile long*)((Struct_140878440_obj*)obj)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)obj)->refCount);
     rel(obj);
     CombatBehaviorFollowPath_ctor_bc1b0((void*)target, &hold.p);
     return (long long)out;

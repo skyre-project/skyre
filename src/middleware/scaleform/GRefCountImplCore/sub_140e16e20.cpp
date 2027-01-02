@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 // the font data object; src: SHAPE (unk<offset>)
@@ -65,12 +66,9 @@ static_assert(offsetof(Struct_140e16e20_path, edgeBuffer) == 0x20, "unk20");
 static_assert(offsetof(Struct_140e16e20_path, edgeCount) == 0x38, "unk38");
 static_assert(sizeof(Struct_140e16e20_path) == 0x48, "Struct_140e16e20_path layout");
 
-struct Struct_140e16e20_heap {
-    void** vtbl;
-};
 }
 
-extern "C" Struct_140e16e20_heap* DAT_143275ae0;
+extern "C" PolymorphicObject* DAT_143275ae0;
 
 extern "C" void GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(void* reader, unsigned int pos);  // 140e1d6e0
 extern "C" int UnpackEdge(void* reader, unsigned int position, void* edge);  // 140e1e140
@@ -115,7 +113,7 @@ extern "C" char* sub_140e16e20(Struct_140e16e20_font* font /* src: GUESS (medium
 
     const int unitsPerEm = font->unitsPerEm;
     int allocInfo = 0x102;
-    void* memory = ((void* (*)(void*, void*, int, int*))GMemory_pGlobalHeap->vtbl[0x70 / 8])(GMemory_pGlobalHeap, font, 0x70, &allocInfo);
+    void* memory = ((void* (*)(void*, void*, int, int*))(*(void ***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, font, 0x70, &allocInfo);
     char* shape = memory ? GFxShapeNoStyles_ctor(memory, 0xF2) : nullptr;
 
     Struct_140e16e20_path path;
@@ -225,6 +223,6 @@ extern "C" char* sub_140e16e20(Struct_140e16e20_font* font /* src: GUESS (medium
             ((void (*)(void*, unsigned int))(*(void***)shape)[0])(shape, 1);
         shape = nullptr;
     }
-    ((void (*)(void*, void*))GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, path.edgeBuffer);
+    ((void (*)(void*, void*))(*(void ***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, path.edgeBuffer);
     return shape;
 }

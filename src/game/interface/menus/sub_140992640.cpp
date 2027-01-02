@@ -1,18 +1,11 @@
 // name: ConsoleCommandScope::ConsoleCommandScope  // src: GUESS (confidence: low) (holds a script handle with its reference count and an extra value and takes over the compiled script; Console::ExecuteCommand uses it)
 // sub_140992640: smart-pointer copy/move-assign (ptr+refcount at +0x28, vtbl slot 0 dtor, slot 1 release)
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_140992640_copyFrom: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140992640_copyFrom {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140992640_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -30,7 +23,7 @@ extern "C" long long* sub_140992640(Struct_140992640_dst* dst /* src: GUESS (med
     long long ptr = *copyFrom;  // src: GUESS (medium)
     // take a reference on the new object before releasing the old one
     if (ptr)
-        _InterlockedIncrement((volatile long*)&((Struct_140992640_copyFrom*)ptr)->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)ptr)->_refCount)[0]);
     dst->reference = ptr;
     dst->unk10 = extra;
     if ((long long*)dst != moveFrom) {
@@ -44,7 +37,7 @@ extern "C" long long* sub_140992640(Struct_140992640_dst* dst /* src: GUESS (med
     if (*copyFrom) {
         char* ctrl = (char*)(*copyFrom + 0x20);  // src: GUESS (low)
         // last reference dropped when the masked count reaches zero
-        if ((_InterlockedDecrement((volatile long*)&((Struct_140992640_copyFrom*)(*copyFrom))->refCount[0]) & 0x3FF) == 0)
+        if ((_InterlockedDecrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)(*copyFrom))->_refCount)[0]) & 0x3FF) == 0)
             ((NiRefObject*)ctrl)->DeleteThis();
     }
     return (long long*)dst;  // src: GUESS (low)

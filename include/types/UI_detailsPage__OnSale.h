@@ -41,7 +41,7 @@ struct UI_detailsPage__OnSale : public UI_element {
     virtual ~UI_detailsPage__OnSale();           // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415c2a30
     virtual void vf3(float a2) override;                    // slot 003  retail: sub_1415c2c00
-    virtual void vfB() override;                        // slot 00B  retail: sub_1415c2a20
+    virtual float vfB() override;                       // slot 00B  retail: sub_1415c2a20
     virtual void vfC() override;                        // slot 00C  retail: sub_1415c2a10
 
     // flat union member was: const UI_detailsPage__OnSale_vtbl* vtbl;      // classhdr: vtable access

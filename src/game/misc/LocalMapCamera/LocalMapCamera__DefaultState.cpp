@@ -101,7 +101,7 @@ __forceinline float maxf_ss(float a, float b) {
 }
 
 // sub_140249f60  name: LocalMapCamera::DefaultState::`scalar deleting destructor'  // src: LE_MAP (??_GDefaultState@LocalMapCamera@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// sub_140249f60: TESCameraState scalar deleting destructor (sets vtable, frees 0x48-byte object if flag bit0 set).
+// sub_140249f60: Destroys the object; the caller's flag says whether its memory is freed too.
 void* LocalMapCamera__DefaultState::Destruct_140249f60(char flags /* src: GUESS (medium) */) {
     SKD_FN(140249f60);
     LocalMapCamera__DefaultState* self /* src: GUESS (high) */ = this;

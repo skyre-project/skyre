@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <new>
 #include "types/BGSQueuedTerrainUpgrade.h"
+#include "types/BGSTerrainNode.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -21,15 +22,6 @@ struct Struct_14051a9b0_handleSlot {
     unsigned char _pad_0[0x28];
     void* terrainChunk;  // 28  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14051a9b0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14051a9b0_unk08 {
-    unsigned char _pad_0[0x30];
-    char* quads;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14051a9b0_unk08) == 0x38, "Struct_14051a9b0_unk08 layout");
 }
 
 namespace {
@@ -59,16 +51,6 @@ struct Struct_14051a9b0_newHandle {
     int refCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051a9b0_newHandle) == 0x10, "Struct_14051a9b0_newHandle layout");
-}
-
-namespace {
-// Struct_14051a9b0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14051a9b0_result {
-    unsigned char _pad_0[0x40];
-    unsigned int flags;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_14051a9b0_result) == 0x48, "Struct_14051a9b0_result layout");
 }
 
 namespace {
@@ -192,7 +174,6 @@ __forceinline SubEntry* get_entry(Owner* o, uint32_t i) {
 }
 
 // sub_14051a840  name: BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade  // src: LE_MAP (??0BGSQueuedTerrainUpgrade@@QAE@PAVBGSTerrainNode@@@Z, LE matcher vtref pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_14051a840: BGSQueuedTerrainUpgrade constructor
 void* BGSQueuedTerrainUpgrade::Construct(char* apNode /* name src: FO4_PDB */) {
     SKD_FN(14051a840);
     __assume(this != nullptr);
@@ -206,7 +187,7 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
     char** handleSlot = (char**)(&this->newChunks[0]);  // src: GUESS (medium) (walks the 4 handle slots at this+0x18)
     do {
         if (*handleSlot) {
-            char* entryTable = ((Struct_14051a9b0_unk08*)this->terrainNode)->quads;  // src: GUESS (medium) (per-slot entry array)
+            char* entryTable = (char *)((BGSTerrainNode*)this->terrainNode)->children;  // src: GUESS (medium) (per-slot entry array)
             Struct_14051a9b0_entry* entry;  // src: GUESS (medium) (entry for this slot, null if no table)
             if (entryTable)
                 entry = (Struct_14051a9b0_entry*)ARRAY_ELEMENT(Struct_14051a9b0_entryTable_el, entryTable, slot);
@@ -246,10 +227,10 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
         ++handleSlot;
     } while (slot < 4);
     BGSTerrainNode_UnloadData(this->terrainNode, 1);
-    Struct_14051a9b0_result* result = (Struct_14051a9b0_result*)*(__int64*)&this->terrainNode;
+    BGSTerrainNode* result = (BGSTerrainNode*)*(__int64*)&this->terrainNode;
     // Final state flags on the object: clear and set bit 3.
-    result->flags &= 0xFFFFFFE9;
-    result->flags |= 8u;
+    result->nodeState &= 0xFFFFFFE9;
+    result->nodeState |= 8u;
     return (__int64)result;
 }
 

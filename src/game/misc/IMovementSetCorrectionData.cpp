@@ -7,7 +7,7 @@ extern "C" void IMovementInterface_dtor_15fa0(void* a);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1412232c0  name: IMovementSetCorrectionData::`scalar deleting destructor'  // src: FO4_PDB (IMovementSetCorrectionData::`scalar deleting destructor', vtable sim 0.71)
-// IMovementSetCorrectionData scalar deleting dtor: set vptr, base dtor, optional delete(this,8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementSetCorrectionData* IMovementSetCorrectionData::DeletingDtor(unsigned int shouldFree /* src: GUESS (high) */) {
     SKD_FN(1412232c0);
     *((void**)this) = IMovementSetCorrectionData_vftable;

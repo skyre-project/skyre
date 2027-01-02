@@ -28,10 +28,7 @@ struct Opaque_140c2b500_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140c2b500(Opaque_140c2b500_a1* object /* name src: FO4_PDB */, hkClass* klass /* src: FO4_PDB */ /* name src: FO4_PDB */, hkStreamWriter* writer /* src: FO4_PDB */ /* name src: FO4_PDB */, void* userListener /* name src: FO4_PDB */, unsigned int options /* name src: FO4_PDB */) {
     char worldBuf[80];
-    union {
-        char contentsRef;
-        char v17_room[0x8];
-    };  // stackobj: retail rsp0+0x20 next 0x8 room 0x8; sub_140c64120 touches 0x8 through it
+    unsigned long long contentsRef;  // filled by the callee
     Lister L;
     hkDataWorldNative_ctor(worldBuf, (options & 2) != 0);
     hkDataWorldNative_setContents(worldBuf, object, klass);
@@ -39,8 +36,7 @@ extern "C" unsigned int sub_140c2b500(Opaque_140c2b500_a1* object /* name src: F
     L.flags = 0x1FFFF;
     L.a4 = userListener;
     L.buf = worldBuf;
-    void* contents = hkDataWorldNative_getContents(worldBuf, &contentsRef);
-    unsigned int res = crt_saveTagfile(contents, writer, &L, &options);
+    unsigned int res = crt_saveTagfile((void*)hkDataWorldNative_getContents(worldBuf, &contentsRef), writer, &L, &options);
     hkRefPtr_Release(&contentsRef);
     L.vt = (void**)hkBaseObject_vftable;
     hkDataWorldNative_dtor_64040(worldBuf);

@@ -4,22 +4,15 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 
-// Struct_14145f2b0_refCount: the control block of a shared pointer; src: SHAPE (std::_Ref_count_base-like)
-struct Struct_14145f2b0_refCount {
-    void** vtbl;                        // 00  [0] destroy the object, [1] delete this
-    long uses;                          // 08
-    long weaks;                         // 0C
-};
-static_assert(offsetof(Struct_14145f2b0_refCount, uses) == 0x8, "uses");
-static_assert(offsetof(Struct_14145f2b0_refCount, weaks) == 0xC, "weaks");
 
 // Struct_14145f2b0_sharedPtr: object pointer plus control block; src: SHAPE
 struct Struct_14145f2b0_sharedPtr {
     void* ptr;                          // 00
-    Struct_14145f2b0_refCount* ctrl;    // 08
+    std__Ref_count_base* ctrl;    // 08
 };
 static_assert(sizeof(Struct_14145f2b0_sharedPtr) == 0x10, "Struct_14145f2b0_sharedPtr layout");
 
@@ -30,7 +23,7 @@ struct Struct_14145f2b0_request {
     unsigned short unk10;               // 010
     unsigned char _pad_12[0x6];
     void* ownerPtr;                        // 018  // src: GUESS (confidence: medium) (copy of the owner's shared pointer)
-    Struct_14145f2b0_refCount* ownerCtrl;  // 020
+    std__Ref_count_base* ownerCtrl;  // 020
     unsigned char name[0x120];             // 028  // src: GUESS (confidence: medium) (string built by sub_1414605e0)
     unsigned short key;                    // 148
     unsigned char _pad_14a[0x6];
@@ -111,9 +104,9 @@ extern "C" unsigned long long sub_14145f2b0(Struct_14145f2b0_sharedPtr* owner /*
     callable.vtbl = vtbl_141b1ca78;
 
     // local copy of the owner's shared pointer
-    Struct_14145f2b0_refCount* ownerCtrl = owner->ctrl;
+    std__Ref_count_base* ownerCtrl = owner->ctrl;
     if (ownerCtrl) {
-        _InterlockedIncrement(&ownerCtrl->uses);
+        _InterlockedIncrement((long*)&ownerCtrl->useCount);
         ownerCtrl = owner->ctrl;
     }
     void* ownerPtr = owner->ptr;
@@ -126,7 +119,7 @@ extern "C" unsigned long long sub_14145f2b0(Struct_14145f2b0_sharedPtr* owner /*
     request->ownerPtr = nullptr;
     request->ownerCtrl = nullptr;
     if (ownerCtrl)
-        _InterlockedIncrement(&ownerCtrl->uses);
+        _InterlockedIncrement((long*)&ownerCtrl->useCount);
     request->ownerPtr = ownerPtr;
     request->ownerCtrl = ownerCtrl;
     FixedString_ctor_605e0(request->name, text);
@@ -136,10 +129,10 @@ extern "C" unsigned long long sub_14145f2b0(Struct_14145f2b0_sharedPtr* owner /*
     bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)request->operation);
 
     // drop the local copy of the owner's shared pointer
-    if (ownerCtrl && _InterlockedExchangeAdd(&ownerCtrl->uses, -1) == 1) {
-        ((void (*)(Struct_14145f2b0_refCount*))ownerCtrl->vtbl[0])(ownerCtrl);
-        if (_InterlockedExchangeAdd(&ownerCtrl->weaks, -1) == 1)
-            ((void (*)(Struct_14145f2b0_refCount*))ownerCtrl->vtbl[1])(ownerCtrl);
+    if (ownerCtrl && _InterlockedExchangeAdd((long*)&ownerCtrl->useCount, -1) == 1) {
+        ((void (*)(std__Ref_count_base*))((void **)ownerCtrl->vtbl)[0])(ownerCtrl);
+        if (_InterlockedExchangeAdd((long*)&ownerCtrl->weakCount, -1) == 1)
+            ((void (*)(std__Ref_count_base*))((void **)ownerCtrl->vtbl)[1])(ownerCtrl);
     }
 
     if (callable.storage.unk78) {

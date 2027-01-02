@@ -1,5 +1,6 @@
 // name: PlayerCameraTransitionState::Update  // src: COMMONLIB (vtable slot 0x3: virtual void Update(BSTSmartPointer<TESCameraState>& a_nextState) override)
 // sub_1408fcd50: interpolates between two camera states and updates the target node transform
+#include <math.h>
 #include "types/NiAVObject.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -184,7 +185,7 @@ extern "C" void sub_1408fcd50(PlayerCameraTransitionState* self /* src: GUESS (h
                 float dy = pos2.y - pos1.y;  // src: GUESS (low) position delta
                 float dx = pos2.x - pos1.x;  // src: GUESS (low) position delta
                 float lenSq = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (medium) squared distance
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium) distance
+                float len = sqrtf(lenSq);  // src: GUESS (medium) distance
                 float ny, nz;  // src: GUESS (low) normalized y and z
                 if (len <= 0.000001f) {
                     ny = 0.0f;

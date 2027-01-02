@@ -25,6 +25,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "slot_call.h"
 #include "types/BSDynamicTriShape.h"
@@ -33,15 +34,6 @@
 #include "types/BSLODTriShape.h"
 #include "types/BSEffectShaderProperty.h"
 #include "types/NiTriShapeData.h"
-
-namespace {
-// Struct_140f0b850_newModel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f0b850_newModel {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiSkinInstance)
-};
-static_assert(sizeof(Struct_140f0b850_newModel) == 0xC, "Struct_140f0b850_newModel layout");
-}
 
 namespace {
 // Struct_140f0aec0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -93,15 +85,6 @@ struct Opaque_140f0abb0_vfuncArg;
 // Opaque_14101b640_tris: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14101b640_tris;
 
-namespace {
-// Struct_140f0b850_nodeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f0b850_nodeA {
-    void* key;                        // 00  src: GUESS (medium)
-    void* clone;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f0b850_nodeA) == 0x18, "Struct_140f0b850_nodeA layout");
-}
 
 namespace {
 // Struct_140f0b850_nodeB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -680,33 +663,16 @@ long long NiGeometry::ProcessClone(NiCloningProcess* cloning /* src: GUESS (medi
     SKD_FN(140f0b850);
     NiGeometry* clone = 0;  // src: GUESS (medium) (object found in cloning table for this)
     long long ret;  // src: GUESS (low)
-    unsigned keyHash;  // src: GUESS (medium) (hash of this)
     unsigned skinHash;  // src: GUESS (medium) (hash of spSkinInstance)
-    char* bucketsA;  // src: GUESS (low)
     char* bucketsB;  // src: GUESS (low)
-    Struct_140f0b850_nodeA* nodeA;  // src: GUESS (low)
     Struct_140f0b850_nodeB* nodeB;  // src: GUESS (low)
     char* skin;  // src: GUESS (medium) (this->spSkinInstance)
-    Struct_140f0b850_newModel* newSkin;  // src: GUESS (medium) (result of virtual clone of spSkinInstance)
+    NiSkinInstance* newSkin;  // src: GUESS (medium) (result of virtual clone of spSkinInstance)
     volatile NiSkinInstance* oldSkin;  // src: GUESS (medium) (previous clone->spSkinInstance value)
     volatile NiSkinInstance* prevSkin;  // src: GUESS (medium) (previous clone->spSkinInstance value)
 
     this->NiAVObject::ProcessClone((long long)cloning);
-    BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)this);
-    bucketsA = (char*)cloning->cloneMap.entries;
-    if (bucketsA) {
-        unsigned long long idx = keyHash & (cloning->cloneMap.capacity - 1);
-        nodeA = (Struct_140f0b850_nodeA*)(bucketsA + idx * 3 * 8);
-        if (nodeA->next) {
-            while ((char*)nodeA->key != (char*)this) {
-                nodeA = (Struct_140f0b850_nodeA*)nodeA->next;
-                if ((char*)nodeA == (char*)cloning->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            clone = (NiGeometry*)nodeA->clone;
-        }
-    }
-LABEL_7:
+    hash_map::TableOf<uint64_t, NiGeometry*>(cloning->cloneMap).GetAt((unsigned long long)this, clone);
     skin = (char*)this->spSkinInstance;
     if (skin) {
         BSCRC32_CRC_8Bytes(&skinHash, (unsigned long long)skin);
@@ -733,12 +699,12 @@ LABEL_7:
         } else {
         LABEL_12:
             skin = (char*)this->spSkinInstance;
-            newSkin = (Struct_140f0b850_newModel*)((void* (*)(void*, void*))(*(NiSkinInstance_vtbl**)skin)->CreateClone)(skin, cloning);
+            newSkin = (NiSkinInstance*)((void* (*)(void*, void*))(*(NiSkinInstance_vtbl**)skin)->CreateClone)(skin, cloning);
             oldSkin = clone->spSkinInstance;
             if ((char*)oldSkin != (char*)newSkin) {
                 if (newSkin)
                     _InterlockedIncrement((volatile long*)&newSkin->_refCount);
-                clone->spSkinInstance = (NiSkinInstance*)newSkin;
+                clone->spSkinInstance = newSkin;
                 if (oldSkin) {
                     if (_InterlockedExchangeAdd((volatile long*)&*(volatile int*)&oldSkin->_refCount, -1) == 1)
                         ((NiRefObject*)oldSkin)->DeleteThis();

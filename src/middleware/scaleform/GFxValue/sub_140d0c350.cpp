@@ -3,6 +3,7 @@
 // string (tag 5) the result is the string concatenation, otherwise the numeric sum (tag 3). a1 is the result
 // slot, a2 the environment (tag/context at +0xF0/+0xF8), a3 the left/other operand (a1 is the first operand).
 #include "types/GASEnvironment.h"
+#include "types/GASStringNode.h"
 
 namespace {
 // Struct_140d0c350_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -13,15 +14,6 @@ struct Struct_140d0c350_ctx {
     void* undefinedString;  // 1A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0c350_ctx) == 0x1B0, "Struct_140d0c350_ctx layout");
-}
-
-namespace {
-// Struct_140d0c350_joined: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0c350_joined {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0c350_joined) == 0x14, "Struct_140d0c350_joined layout");
 }
 
 namespace {
@@ -103,7 +95,7 @@ extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironm
             GASValue_ToStringImpl(&r, (void**)&rnode, env, -1, 0);
         }
         void* lstr;
-        Struct_140d0c350_joined* joined;
+        GASStringNode* joined;
         GASValue_ToStringImpl(&l, &lstr, env, -1, 0);
         GASString_plus_08f30(&lstr, (long long*)&joined, (void**)&rnode);
         int* lp = (int*)lstr;
@@ -111,7 +103,7 @@ extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironm
         GASValue_DropRefs(&l);
         l.type = 5;
         l.bits = (long long)joined;
-        ++joined->refCount;
+        ++joined->RefCount;
         int* jp = (int*)joined;
         if (--jp[4] == 0) GASStringNode_ReleaseNode(jp);
         if (--rnode[4] == 0) GASStringNode_ReleaseNode(rnode);

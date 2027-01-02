@@ -4,6 +4,7 @@
 // answer is empty for now); the receiver's async read (sub_141418970) gets the bytes, no options, and that callback. Everything
 // local is destroyed afterwards.
 #include "bnet_b_callback_copy.h"
+#include "polymorphic_object.h"
 
 namespace {
 // Struct_14141faa0_answer: the answer of the wrapping callback; src: SHAPE
@@ -20,14 +21,9 @@ using Callback = bnet::CallbackOf<Params>;
 static_assert(offsetof(Params, error) == 0x90 && offsetof(Params, userData) == 0x2B8 && offsetof(Callback, params) == 0x78 && offsetof(Callback, hasAnswer) == 0x338,
               "Callback layout");
 
-// Struct_14141faa0_callback: the caller's callback, only cloned; src: SHAPE
-struct Struct_14141faa0_callback;
 struct Struct_14141faa0_callback_vtbl {
     void* unk00[4];                     // 00
-    bnet::OwnedPointer* (*Clone)(Struct_14141faa0_callback* self, bnet::OwnedPointer* result);  // 20  // src: GUESS (medium)
-};
-struct Struct_14141faa0_callback {
-    const Struct_14141faa0_callback_vtbl* vtbl;  // 00
+    bnet::OwnedPointer* (*Clone)(PolymorphicObject* self, bnet::OwnedPointer* result);  // 20  // src: GUESS (medium)
 };
 
 // Struct_14141faa0_lambda: what sub_14141c480 builds (vtable DAT_141b130a8); src: SHAPE
@@ -58,10 +54,10 @@ extern "C" Opaque_14141faa0_operation* bnet_Connection_Start_Forward_18970(Opaqu
 
 extern "C" Opaque_14141faa0_operation* sub_14141faa0(Opaque_14141faa0_receiver* receiver /* src: GUESS (high) */, Opaque_14141faa0_operation* result /* src: GUESS (high) */,
                                                      Struct_14141faa0_span* bytes /* src: GUESS (high) */, void** runner /* src: GUESS (high) */,
-                                                     Struct_14141faa0_callback* callback /* src: GUESS (high) */) noexcept {
+                                                     PolymorphicObject* callback /* src: GUESS (high) */) noexcept {
     void* const runnerValue = *runner;  // src: GUESS (high)
     bnet::OwnedPointer next;  // src: GUESS (high)
-    callback->vtbl->Clone(callback, &next);
+    (*(const Struct_14141faa0_callback_vtbl **)callback)->Clone(callback, &next);
 
     Callback wrapping;  // src: GUESS (high)
     Struct_14141faa0_lambda* lambda = (Struct_14141faa0_lambda*)wrapping.callableBuffer;  // src: GUESS (high)

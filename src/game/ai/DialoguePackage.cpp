@@ -20,34 +20,8 @@
 #include "types/PlayerCharacter.h"
 #include "placeholder_slots.h"
 
-namespace {
-// Struct_1407b8f70_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b8f70_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407b8f70_unk20) == 0x10, "Struct_1407b8f70_unk20 layout");
-}
-
-namespace {
-// Struct_1407b9340_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b9340_p {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407b9340_p) == 0x100, "Struct_1407b9340_p layout");
-}
 struct PlayerCharacter;
 
-namespace {
-// Struct_1407b8f70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b8f70_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1407b8f70_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b8f70_refObj) == 0x30, "Struct_1407b8f70_refObj layout");
-}
 extern "C" void DialoguePackage_dtor_b8f10(DialoguePackage*);  // 1407b8f10
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -87,14 +61,6 @@ struct LookB : Ref28 {
     __forceinline LookB(unsigned* h) : Ref28(0) { BSPointerHandleManagerInterface_GetSmartPointer_676c0(h, &p); }
 };
 }
-namespace {
-// Struct_1407b91d0_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b91d0_objA {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407b91d0_objA) == 0x208, "Struct_1407b91d0_objA layout");
-}
 extern "C" char DAT_143275608[];
 namespace {
 struct Rel {
@@ -114,7 +80,7 @@ __forceinline void* vcall(char* o) {
 }
 
 // sub_14049e850  name: DialoguePackage::~DialoguePackage  // src: COMMONLIB (vtable slot 0x0: ~DialoguePackage() override)
-// sub_14049e850: calls sub_1407b8f10((DialoguePackage*)()); if (deleteFlags & 1) sub_1415a743c(a1, 0x100); returns a1.
+// sub_14049e850: Destroys the object; the caller's flag says whether its memory is freed too.
 DialoguePackage* DialoguePackage::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14049e850);
     DialoguePackage_dtor_b8f10(this);
@@ -165,7 +131,7 @@ void DialoguePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: 
     unsigned actorHandle1;  // src: GUESS (medium) copy of unk0E8 (ActorHandle)
     unsigned actorHandle2;  // src: GUESS (medium) copy of unk0EC (ActorHandle)
     unsigned refHandle;  // src: GUESS (medium) copy of unk0E4 (ObjectRefHandle)
-    Struct_1407b8f70_refObj* refObj;  // src: GUESS (medium) ref-counted object taken from refOut
+    TESObjectREFR* refObj;  // src: GUESS (medium) ref-counted object taken from refOut
     refOut[1] = (char*)(long long)-2;
     this->TESPackage::SaveGame(apSaveGameBuffer);
     actorHandle1 = this->actorHandle;
@@ -175,13 +141,13 @@ void DialoguePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: 
     refHandle = this->genericSecondLocHandle;
     refOut[0] = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&refHandle, refOut);
-    refObj = (Struct_1407b8f70_refObj*)refOut[0];
+    refObj = (TESObjectREFR*)refOut[0];
     apSaveGameBuffer->WriteTag3((unsigned long long)refObj);
     if (refObj) {
         // Drop our reference; destroy the object when the count reaches a multiple of 0x400.
-        long newRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (low)
+        long newRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (low)
         if ((newRefCount & 0x3ff) == 0)
-            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
     }
     apSaveGameBuffer->SaveDataEndian((unsigned*)this + 0x3C, 1u);
     apSaveGameBuffer->SaveDataEndian((char*)this + 0xF1, 1u);
@@ -237,7 +203,7 @@ void DialoguePackage::SetSceneGenerated(char flag /* src: GUESS (medium) */) {
     uint32_t formHandle = this->targetActorHandle;  // src: GUESS (medium)
     LookB handleB(&formHandle);  // src: GUESS (low)
     Actor* targetPtr = (Actor*)handleB.p;  // src: GUESS (medium)
-    if (handleA.p != 0 && targetPtr != 0 && ((Struct_1407b9340_p*)handleA.p)->currentProcess != 0) {
+    if (handleA.p != 0 && targetPtr != 0 && ((Actor*)handleA.p)->currentProcess != 0) {
         targetPtr->PutCreatedPackage(this, 0, 1);
         Actor_StopMoving(targetPtr, 1.0f);
     }
@@ -255,8 +221,8 @@ bool DialoguePackage::Update() {
     Rel handleB_ref;  // src: GUESS (low)
     handleB_ref.p = 0;
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->targetActorHandle, &handleB_ref.p);  // src: GUESS (low)
-    Struct_1407b91d0_objA* objB = (Struct_1407b91d0_objA*)handleB_ref.p;  // src: GUESS (medium)
-    Struct_1407b91d0_objA* objA = (Struct_1407b91d0_objA*)handleA_ref.p;  // src: GUESS (medium)
+    Actor* objB = (Actor*)handleB_ref.p;  // src: GUESS (medium)
+    Actor* objA = (Actor*)handleA_ref.p;  // src: GUESS (medium)
     if (objA && objB && ((objA->boolFlags >> 4) & 1) && ((objB->boolFlags >> 4) & 1) && ((*(float*)&self->eventWaitTimer) >= 0.0f || (vcall((char*)objA) != 0 && vcall((char*)objB) == vcall((char*)objA))) && (!vcall((char*)objA) || !vcall((char*)objB))) {
         // Gate passed: decrement the float at +0xF4 by the global constant.
         (*(float*)&self->eventWaitTimer) = (*(float*)&self->eventWaitTimer) - *(float*)appTimer_2;
@@ -268,7 +234,6 @@ bool DialoguePackage::Update() {
 }
 
 // sub_1407b8f10  name: DialoguePackage::~DialoguePackage  // src: GUESS (confidence: medium) (resets vtable, clears two manager slots pointing to self, then tail-calls TESPackage::~TESPackage; l)
-// sub_1407b8f10: DialoguePackage destructor
 void** DialoguePackage::Destruct_1407b8f10() {
     SKD_FN(1407b8f10);
     *((void**)this) = vtbl_1418d5468;

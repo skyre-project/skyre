@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cf45a0: allocs/initializes a 0x78 object, manages refcounted handles, then calls sub_140cf3700 and cleans up.
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxValue.h"
 #include "types/GFxFunctionHandler.h"
 #include "types/GFxSprite.h"
@@ -23,24 +25,6 @@ struct Struct_140cf45a0_v11 {
 static_assert(sizeof(Struct_140cf45a0_v11) == 0x78, "Struct_140cf45a0_v11 layout");
 }
 
-namespace {
-// Struct_140cf45a0_v9_unkF0: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140cf45a0_v9::unkF0; class not known)
-struct Struct_140cf45a0_v9_unkF0 {
-    unsigned char _pad_0[0x280];
-    unsigned char unk280[0x2A0];        // 280  src: SHAPE (embedded object: address only)
-    char* unk520;                       // 520
-};
-static_assert(sizeof(Struct_140cf45a0_v9_unkF0) == 0x528, "Struct_140cf45a0_v9_unkF0 layout");
-}
-
-namespace {
-// Struct_140cf45a0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cf45a0_v9 {
-    unsigned char _pad_0[0xF0];
-    Struct_140cf45a0_v9_unkF0* stringContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf45a0_v9) == 0xF8, "Struct_140cf45a0_v9 layout");
-}
 extern "C" void GASFunctionObject_ctor_16220(char* self, char* other);  // 140d16220
 extern "C" void RefCountImpl_AddRef(char* p);  // 140cf31e0
 extern "C" void GASValue_SetAsFunction(char* out, long long* pp);  // 140d0d660
@@ -79,27 +63,27 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
     v26_ff_t& valueFlags = *reinterpret_cast<v26_ff_t*>(v24_ff + 0x10);
     char storage[32];
     GFxSprite* level0Movie = self->pLevel0Movie;
-    Struct_140cf45a0_v9* environment = (Struct_140cf45a0_v9*)((char* (*)(char*))level0Movie->vtbl->vf1C)((char*)level0Movie);
+    GASEnvironment* environment = (GASEnvironment*)((char* (*)(char*))level0Movie->vtbl->vf1C)((char*)level0Movie);
     storage[0] = 0;
-    char* memoryHeap = environment->stringContext->unk520;
+    char* memoryHeap = (char *)environment->StringContext_pContext->pHeap;
     Struct_140cf45a0_v11* functionMemory = (Struct_140cf45a0_v11*)(*(void* (**)(char*, int))(*(char**)memoryHeap + 0x50))(memoryHeap, 0x78);
     Struct_140cf45a0_v11* object = functionMemory;
     if (object) {
-        GASFunctionObject_ctor_16220((char*)object, (char*)&environment->stringContext);
+        GASFunctionObject_ctor_16220((char*)object, (char*)&environment->StringContext_pContext);
         object->vtbl = GASUserDefinedFunctionObject_vftable;
         object->gasUserDefinedFunctionObjectVtbl = GASUserDefinedFunctionObject_vftable_GASObjectInterface;
         if (pfc)
             RefCountImpl_AddRef((char*)pfc);
         object->pfc = pfc;
         object->puserData = puserData;
-        char* prototype = (char*)GASGlobalContext_GetPrototype((char*)environment->stringContext, 7);
+        char* prototype = (char*)GASGlobalContext_GetPrototype((char*)environment->StringContext_pContext, 7);
         if (!object->prototype) {
             char* unk20 = (char*)object->gasUserDefinedFunctionObjectVtbl;
-            char* unk280 = (char*)&environment->stringContext->unk280;
+            char* unk280 = (char*)&environment->StringContext_pContext->Builtins[624];
             propertyFlags = 3;
             *(char*)&frameValue = 0xa;
             (*(void (**)(char*, char*, char*, long long*, char*))(unk20 + 0x50))(
-                (char*)&object->gasUserDefinedFunctionObjectVtbl, (char*)&environment->stringContext, unk280, &frameValue, &propertyFlags);
+                (char*)&object->gasUserDefinedFunctionObjectVtbl, (char*)&environment->StringContext_pContext, unk280, &frameValue, &propertyFlags);
             GASValue_dtor((char*)&frameValue);
         }
         if (prototype)

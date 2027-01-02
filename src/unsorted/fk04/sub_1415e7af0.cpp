@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1415e7af0_a3) == 0x18, "Struct_1415e7af0_a3 layout")
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1415e7af0(UI_image3* uiImage, const float* point /* src: GUESS (medium) */, Struct_1415e7af0_a3* out /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1415e7af0(UI_image3* uiImage, const float* point /* src: GUESS (medium) */, Struct_1415e7af0_a3* out /* src: GUESS (medium) */) {
     UIDisplayNode* cur = uiImage->button3;
     float x = point[0];
     float y = point[1];

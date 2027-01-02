@@ -1,6 +1,7 @@
 // name: hkbEvaluateExpressionModifier_AssignResult  // src: GUESS (confidence: medium) (writes the result of an expression to its variable by type, or raises its event by the event mode; update calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
+#include "types/hkbBehaviorGraphData.h"
 
 namespace {
 // Struct_140b08f90_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -39,15 +40,6 @@ static_assert(sizeof(Struct_140b08f90_unk00) == 0x60, "Struct_140b08f90_unk00 la
 }
 
 namespace {
-// Struct_140b08f90_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b08f90_v7 {
-    unsigned char _pad_0[0x20];
-    char* variableInfos;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b08f90_v7) == 0x28, "Struct_140b08f90_v7 layout");
-}
-
-namespace {
 // Struct_140b08f90_pa: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b08f90_pa {
     Struct_140b08f90_unk00* context;      // 00  src: GUESS (low)
@@ -72,7 +64,7 @@ namespace {
 // Struct_140b08f90_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b08f90_v5 {
     unsigned char _pad_0[0x88];
-    Struct_140b08f90_v7* graphData;  // 88  src: GUESS (medium)
+    hkbBehaviorGraphData* graphData;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x38];
     void* symbolIdMap;  // C8  src: GUESS (medium)
 };
@@ -105,14 +97,14 @@ extern "C" char sub_140b08f90(int varIdx /* src: GUESS (low) */, Struct_140b08f9
     Struct_140b08f90_pa* pa = pair;
     Struct_140b08f90_v5* unk08 = (Struct_140b08f90_v5*)pa->behaviorGraph;
     float curValue = value;
-    Struct_140b08f90_v7* unk88 = unk08->graphData;
+    hkbBehaviorGraphData* unk88 = unk08->graphData;
     long long translateId = hkbSymbolIdMap_translateId(unk08->symbolIdMap, ((Struct_140b08f90_unk58*)pa->context->unk58)->symbolIdMap, varIdx);
     Struct_140b08f90_v9* unk58 = (Struct_140b08f90_v9*)(pa->context)->unk58;
     Struct_140b08f90_v10* graphData = (Struct_140b08f90_v10*)unk58->graphData;
     int cnt = graphData->count;
     bool g = cnt > 0;
     char ret = g;
-    char* unk20 = unk88->variableInfos;
+    char* unk20 = (char *)unk88->variableInfos.data;
     switch (((Struct_140b08f90_unk20_el*)unk20)[(long long)varIdx].variableType) {
     case 0: {
         int convertedValue = value != 0.0f;

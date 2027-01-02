@@ -25,31 +25,12 @@
 #include "second_base.h"
 
 namespace {
-// Struct_1408fe720_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fe720_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fe720_refObj) == 0x2C, "Struct_1408fe720_refObj layout");
-}
-
-namespace {
 // Struct_1408fe260_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fe260_this {
     unsigned char _pad_0[0xC4];
     float animationTranslationY;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fe260_this) == 0xC8, "Struct_1408fe260_this layout");
-}
-
-namespace {
-// Struct_1408fd390_cameraHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408fd390_cameraHandle {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408fd390_cameraHandle) == 0x28, "Struct_1408fd390_cameraHandle layout");
 }
 
 namespace {
@@ -193,7 +174,7 @@ typedef void (*GetRotationFn)(ThirdPersonStateView*, Quat*);
 
 }
 // sub_14055d4e0  name: ThirdPersonState::~ThirdPersonState  // src: COMMONLIB (vtable slot 0x0: ~ThirdPersonState() override)
-// Scalar deleting destructor wrapper for a 0xE8-byte object: runs dtor, frees when flags&1, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ThirdPersonState* ThirdPersonState::DeletingDtor(unsigned int flags) {
     SKD_FN(14055d4e0);
     ThirdPersonState_dtor_5d3d0(this);
@@ -205,9 +186,9 @@ ThirdPersonState* ThirdPersonState::DeletingDtor(unsigned int flags) {
 // sub_1408fd390  name: ThirdPersonState::Begin  // src: COMMONLIB (vtable slot 0x1: void Begin() override)
 void* ThirdPersonState::Begin_1408fd390() {
     SKD_FN(1408fd390);
-    Struct_1408fd390_cameraHandle* cameraHandle = 0;  // src: GUESS (low) out-object filled from camera
+    Actor* cameraHandle = 0;  // src: GUESS (low) out-object filled from camera
     if (PlayerCamera_GetCameraTarget((char*)this->camera, (void**)&cameraHandle)) {
-        float yaw = ((Actor*)cameraHandle)->GetHeading(0);  // src: GUESS (medium)
+        float yaw = cameraHandle->GetHeading(0);  // src: GUESS (medium)
         this->currentYaw = yaw;
         this->targetYaw = yaw;
     }
@@ -233,9 +214,9 @@ void* ThirdPersonState::Begin_1408fd390() {
             }
         }
     }
-    Actor* outObj = (Actor*)cameraHandle;  // src: GUESS (low)
+    Actor* outObj = cameraHandle;  // src: GUESS (low)
     if (cameraHandle) {
-        BSHandleRefObject* refCountBase = (BSHandleRefObject*)&cameraHandle->handleRefObject;  // src: GUESS (low) embedded refcounted sub-object
+        BSHandleRefObject* refCountBase = &static_cast<BSHandleRefObject&>(*cameraHandle);  // src: GUESS (low) embedded refcounted sub-object
         if (((_InterlockedExchangeAdd(&refCountBase->_refCount, -1) - 1) & 0x3FF) == 0)
             return ((void* (*)(void*))(*(const BSHandleRefObject_vtbl**)refCountBase)->DeleteThis)(refCountBase);
     }
@@ -584,16 +565,16 @@ void ThirdPersonState::Revert(BGSLoadGameBuffer* buf) {
 // sub_1408fe720: refcounted-object update of float fields at +0x7C/+0x80 with release of the held ref.
 long long ThirdPersonState::UpdateRotation() {
     SKD_FN(1408fe720);
-    Struct_1408fe720_refObj* refObj = 0;  // src: GUESS (low) (held refcounted object from camera lookup)
+    Actor* refObj = 0;  // src: GUESS (low) (held refcounted object from camera lookup)
     unsigned long long retVal;  // src: GUESS (low) (return value holding refcount result)
     if (((bool (*)(char* a, char** out))PlayerCamera_GetCameraTarget)((char*)this->camera, (char**)&refObj)) {
-        this->targetYaw = ((Actor*)refObj)->GetHeading(0);
+        this->targetYaw = refObj->GetHeading(0);
         float angleX = 0.0f;  // src: GUESS (low) (first float arg to EulerAnglesToQuaternion)
         if (this->applyOffsets) {
             bool isOnMount = ((bool (*)(void* self))Actor_IsOnFlyingMount)(g_pPlayer);  // src: GUESS (medium) (Actor::IsOnFlyingMount result)
             Actor* zoomTarget = g_pPlayer;  // src: GUESS (low) (object chosen for zoom query)
             if (!isOnMount)
-                zoomTarget = (Actor*)refObj;
+                zoomTarget = refObj;
             angleX = Actor_GetAngleX((char*)zoomTarget);
             if (this->GetFreeRotationMode() && this->applyOffsets) {
                 angleX = angleX - this->freeRotation.y;
@@ -606,8 +587,8 @@ long long ThirdPersonState::UpdateRotation() {
     }
     retVal = (unsigned long long)refObj;
     if (refObj) {
-        BSHandleRefObject* releaseObj = (BSHandleRefObject*)&refObj->handleRefObject;  // src: GUESS (low) (sub-object whose release is called)
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium) (refcount before decrement)
+        BSHandleRefObject* releaseObj = &static_cast<BSHandleRefObject&>(*refObj);  // src: GUESS (low) (sub-object whose release is called)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (medium) (refcount before decrement)
         retVal = (unsigned)(prevCount - 1);
         if ((retVal & 0x3FF) == 0)
             return ((long long (*)(char*))(*(BSHandleRefObject_vtbl**)releaseObj)->DeleteThis)((char*)releaseObj);
@@ -616,7 +597,6 @@ long long ThirdPersonState::UpdateRotation() {
 }
 
 // sub_14055d3d0  name: ThirdPersonState::~ThirdPersonState  // src: EXE (stores the vtables ThirdPersonState -> TESCameraState into its object in this order (RTTI))
-// ThirdPersonState dtor body: vtable resets, member dtor at +0xa8, refcount release at +0xa0.
 void* ThirdPersonState::Destruct_14055d3d0() {
     SKD_FN(14055d3d0);
     DragonCameraState* self /* src: GUESS (high) */ = (DragonCameraState*)this;

@@ -1,6 +1,9 @@
 // CameraCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CameraCaster.h
 #include "types/CameraCaster.h"
+#include "types/hkpCollidable.h"
+#include "types/NiPoint3.h"
+#include "types/hkpCollisionDispatcher.h"
 #include "types/BSFadeNode.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/ahkpWorld.h"
@@ -22,30 +25,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/hkpShape.h"
-namespace {
-// Struct_agentTable: the fields this code uses; src: SHAPE (class not known)
-struct Struct_agentTable {
-    unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[32];  // 2B0
-};
-}
-
-namespace {
-// Struct_140557ad0_dispatcher_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140557ad0_dispatcher_h {
-    unsigned char _pad_0[0xAC0];
-    unsigned char agentFunctions[0x8];  // AC0  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1405574f0_VATS_pInstance: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405574f0_VATS_pInstance {
-    unsigned char _pad_0[0x20];
-    int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-}
-
 namespace {
 // Struct_1405574f0_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405574f0_off {
@@ -69,45 +48,12 @@ struct Struct_140557ad0_dispatcher_el {
 };
 }
 namespace {
-// Struct_1405574f0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405574f0_o {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_o) == 0x28, "Struct_1405574f0_o layout");
-}
-namespace {
-// Struct_1405574f0_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405574f0_o2 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_o2) == 0x28, "Struct_1405574f0_o2 layout");
-}
-namespace {
 // Struct_1405574f0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405574f0_r {
     unsigned char _pad_0[0x20];
     float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405574f0_r) == 0x24, "Struct_1405574f0_r layout");
-}
-namespace {
-// Struct_1405574f0_rdx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405574f0_rdx {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_rdx) == 0x2C, "Struct_1405574f0_rdx layout");
-}
-namespace {
-// Struct_1405574f0_hitOut_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405574f0_hitOut_2 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_hitOut_2) == 0xC, "Struct_1405574f0_hitOut_2 layout");
 }
 namespace {
 // Struct_1405574f0_hitOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -137,14 +83,6 @@ namespace {
 struct Struct_1405574f0_q;
 }
 namespace {
-// Struct_1405574f0_cd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405574f0_cd {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_cd) == 0x30, "Struct_1405574f0_cd layout");
-}
-namespace {
 // Struct_1405574f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_p {
     unsigned char _pad_0[0x10];
@@ -159,14 +97,6 @@ struct Struct_1405574f0_q {
     void* innerShape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405574f0_q) == 0x18, "Struct_1405574f0_q layout");
-}
-namespace {
-// Struct_1405574f0_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405574f0_ent {
-    unsigned char _pad_0[0x430];
-    void* havokWorld;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405574f0_ent) == 0x438, "Struct_1405574f0_ent layout");
 }
 namespace {
 // Struct_1405574f0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -225,22 +155,6 @@ struct CastInput {
     unsigned long long ent;
     int zero;
 };
-}
-namespace {
-// Struct_140557ad0_p27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140557ad0_p27 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140557ad0_p27) == 0x28, "Struct_140557ad0_p27 layout");
-}
-namespace {
-// Struct_140557ad0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140557ad0_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140557ad0_refObj) == 0x28, "Struct_140557ad0_refObj layout");
 }
 namespace {
 // Struct_140557ad0_agentRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -337,12 +251,12 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
     Struct_1405573c0* collidableRef /* src: GUESS (medium) */ = (Struct_1405573c0*)this;
     Struct_1405574f0_hitOut* hitOut /* src: GUESS (medium) */ = (Struct_1405574f0_hitOut*)hitOut__p;
     Struct_1405574f0_nearestOut* nearestOut /* src: GUESS (medium) */ = (Struct_1405574f0_nearestOut*)nearestOut__p;
-    int mode = ((Struct_1405574f0_VATS_pInstance*)(*(char**)VATS_pInstance))->mode;
+    int mode = ((VATS*)(*(char**)VATS_pInstance))->mode;
     bhkRefObject* body = (bhkRefObject*)(collidableRef->body);
     if (!body) return false;
 
     float scale = *(float*)kFloat_0p0142875;
-    Struct_1405574f0_o* o = (Struct_1405574f0_o*)*(char**)&body->referencedObject;
+    hkpWorldObject* o = (hkpWorldObject*)*(char**)&body->referencedObject;
     char* t = o ? (char*)&o->collidable : 0;
     if (t) {
         Struct_1405574f0_p* p = (Struct_1405574f0_p*)*(char**)t;
@@ -377,20 +291,20 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
     body->SetPosition(from);
     in.zero = 0;
 
-    Struct_1405574f0_ent* ent;
+    ahkpWorld* ent;
     if (owner) {
-        ent = (Struct_1405574f0_ent*)owner->GetWorld2();
+        ent = owner->GetWorld2();
         in.ent = (unsigned long long)ent;
-        if (ent && ent->havokWorld) bhkWorld_LockForRead((char*)ent->havokWorld);
+        if (ent && ent->userData) bhkWorld_LockForRead((char*)ent->userData);
     } else {
         ent = 0;
         in.ent = 0;
     }
-    Struct_1405574f0_o2* pickObject = (Struct_1405574f0_o2*)*(char**)&((bhkRefObject*)collidableRef->body)->referencedObject;
+    hkpWorldObject* pickObject = (hkpWorldObject*)*(char**)&((bhkRefObject*)collidableRef->body)->referencedObject;
     char* coll = pickObject ? (char*)&pickObject->collidable : 0;
     ahkpWorld* world = (ahkpWorld*)owner->GetWorld1();
     hkpWorld_LinearCast(world, coll, &in, &col, &col);
-    if (ent && ent->havokWorld) bhkWorld_UnlockForRead((char*)ent->havokWorld);
+    if (ent && ent->userData) bhkWorld_UnlockForRead((char*)ent->userData);
 
     bool result = col.size > 0;
     if (col.size > 0) {
@@ -415,7 +329,7 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
             if (filterId == 0) {
                 char* rdx = (char*)g_pPlayer;
                 unsigned tmp;
-                if (rdx && (((Struct_1405574f0_rdx*)rdx)->refCount & 0x3ff) == 0) {
+                if (rdx && (((TESObjectREFR*)rdx)->_refCount & 0x3ff) == 0) {
                     filterId = *(int*)BSUntypedPointerHandle_16_10_hNull;
                 } else {
                     CreateRefHandle(&tmp, (long long)rdx);
@@ -437,8 +351,8 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
                 result = false;
                 break;
             }
-            Struct_1405574f0_cd* cd = (Struct_1405574f0_cd*)((Struct_1405574f0_off*)((char*)(col.data) + off))->collidable;
-            int type = cd->collisionFilterInfo & 0x7f;
+            hkpCollidable* cd = (hkpCollidable*)((Struct_1405574f0_off*)((char*)(col.data) + off))->collidable;
+            int type = cd->broadPhaseHandle.collisionFilterInfo & 0x7f;
             BSFadeNode* obj = (BSFadeNode*)bhkUtilFunctions_GetNiAVObject((char*)cd);
             bool process = type == 0x11 || (obj && (*(unsigned char*)&obj->flags & 1) == 0);
             if (!process) {
@@ -485,9 +399,9 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
             hitOut->casterShapeKey = src->casterShapeKey;
             hitOut->hitCollidable = src->hitCollidable;
             hitOut->hitShapeKey = src->hitShapeKey;
-            toPt[0] = ((Struct_1405574f0_hitOut_2*)hitOut)->x * inv;
-            toPt[1] = ((Struct_1405574f0_hitOut_2*)hitOut)->y * inv;
-            toPt[2] = ((Struct_1405574f0_hitOut_2*)hitOut)->z * inv;
+            toPt[0] = ((NiPoint3*)hitOut)->x * inv;
+            toPt[1] = ((NiPoint3*)hitOut)->y * inv;
+            toPt[2] = ((NiPoint3*)hitOut)->z * inv;
             break;
         }
         if (!bestRef) {
@@ -575,10 +489,10 @@ bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, fl
             ahkpWorld* worldForLock = sceneWorld->GetWorld2();  // src: GUESS (low)
             WorldLockGuard lockGuard((char*)worldForLock);
 
-            Struct_140557ad0_refObj* refObj = (Struct_140557ad0_refObj*)*(char**)&target->referencedObject;  // src: GUESS (medium)
+            hkpWorldObject* refObj = (hkpWorldObject*)*(char**)&target->referencedObject;  // src: GUESS (medium)
             refBody = refObj ? (char*)&refObj->collidable : nullptr;
 
-            hkpWorldObject* probeTarget = (hkpWorldObject*)probeObj->GetBodyImpl();  // src: GUESS (low)
+            hkpWorldObject* probeTarget = probeObj->GetBodyImpl();  // src: GUESS (low)
             if (probeTarget) {
                 partnerRef = (char*)&probeTarget->collidable;
             }
@@ -596,12 +510,12 @@ bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, fl
 
             int typeB = ((hkpShape*)(*(char**)partnerRef))->type;
             int typeA = ((Struct_140557ad0_refBody*)(*(char**)refBody))->shapeType;
-            unsigned char agentIdx = ((unsigned char(*)[32])((Struct_agentTable*)dispatcher)->unk2B0)[typeA][typeB];
+            unsigned char agentIdx = ((unsigned char(*)[32])((hkpCollisionDispatcher*)dispatcher)->agent2Types)[typeA][typeB];
 
             typedef void (*AgentFunc)(char*, char*, CollisionInput*, hkpAllCdPointTempCollector*);
-            AgentFunc fn = *(AgentFunc*)&((Struct_140557ad0_dispatcher_el*)((Struct_140557ad0_dispatcher_h*)dispatcher)->agentFunctions)[(__int64)agentIdx].queryFunction[0];
+            AgentFunc fn = *(AgentFunc*)&((Struct_140557ad0_dispatcher_el*)&((hkpCollisionDispatcher*)dispatcher)->agent2Func[0].getClosestPointFunc)[(__int64)agentIdx].queryFunction[0];
             if (fn) {
-                Struct_140557ad0_p27* targetObject = (Struct_140557ad0_p27*)*(char**)&target->referencedObject;
+                hkpWorldObject* targetObject = (hkpWorldObject*)*(char**)&target->referencedObject;
                 char** agentField = targetObject ? (char**)&targetObject->collidable : nullptr;
                 Struct_140557ad0_agentRecord* agentRecord = (Struct_140557ad0_agentRecord*)(agentField ? *agentField : nullptr);  // src: GUESS (low)
 

@@ -6,16 +6,8 @@
 // "constructed" byte at +0x94 cleared, is sized to nargs (sub_140d6c840) and filled with the arguments (sub_140d6d860);
 // the result Value is the array length (type 4, dword at +8 = array's +0x78).
 #include "types/GASValue.h"
+#include "types/GASArrayObject.h"
 #include "types/GASFnCall.h"
-
-namespace {
-// Struct_140d69550_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d69550_v4 {
-    unsigned char _pad_0[0x78];
-    unsigned long long elementCount;  // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d69550_v4) == 0x80, "Struct_140d69550_v4 layout");
-}
 
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
@@ -32,7 +24,7 @@ extern "C" void sub_140d69550(GASFnCall* fnCall) {
     }
     char* thisPtr = (char*)fnCall->ThisPtr;
     int index = 0;
-    Struct_140d69550_v4* thisArray = (Struct_140d69550_v4*)(thisPtr ? thisPtr - 0x20 : (char*)0);
+    GASArrayObject* thisArray = (GASArrayObject*)(thisPtr ? thisPtr - 0x20 : (char*)0);
     ((char*)thisArray)[0x94] = 0;
     int n = fnCall->NArgs;
     if (n > 0) {
@@ -45,8 +37,8 @@ extern "C" void sub_140d69550(GASFnCall* fnCall) {
             } while (index < fnCall->NArgs);
         }
     }
+    unsigned long long unk78 = thisArray->elementCount;
     GASValue* result = fnCall->Result;
-    unsigned int unk78 = thisArray->elementCount;
     if (result->T >= 5) GASValue_DropRefs((unsigned char*)result);
     *(unsigned int*)&result->payload = unk78;
     result->T = 4;

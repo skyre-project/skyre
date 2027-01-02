@@ -1,6 +1,7 @@
 // BGSDecalGroup: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSDecalGroup.h
 #include "types/BGSDecalGroup.h"
+#include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
 #include <intrin.h>
@@ -14,8 +15,6 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* base, void* functor,
 #include "game_memory.h"
 #include "types/BGSLoadFormBuffer.h"
 // sub_1402015f0 (SkyrimSE.exe 1.7.104.0): if (g && count) for each u32 handle in array(+8): f(g, handle, p->+0 byte); then if (array) { release(&array); count = 0 }
-namespace {
-}
 extern "C" unsigned char BGSDecalManager_RemoveDecal(void*, unsigned int, char);  // 1401ff8e0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" void* DAT_1421a3df8;
@@ -26,8 +25,6 @@ struct Struct_140201670_unk00 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140201670_unk00) == 0x18, "Struct_140201670_unk00 layout");
-}
-namespace {
 }
 namespace {
 // Struct_140201670_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -43,14 +40,6 @@ static_assert(sizeof(Struct_140201670_ref) == 0x58, "Struct_140201670_ref layout
 extern "C" unsigned char sub_1404a9b30(void* out, int id, char flag);
 extern "C" unsigned char BSTempEffectSimpleDecal_SaveDecal(void* obj, BGSSaveGameBuffer* buf);  // 1404b3e60
 extern "C" char DAT_1431ecc20[];
-namespace {
-// Struct_140201a10_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140201a10_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140201a10_newRef) == 0xC, "Struct_140201a10_newRef layout");
-}
 namespace {
 // Struct_140201a10_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140201a10_entry {
@@ -88,11 +77,6 @@ extern "C" void BSTempEffectSimpleDecal_LoadDecal(BGSLoadFormBuffer* buffer, DEC
 // 1404b4240: reads a decal
 namespace {
 // src: SHAPE (CommonLib has BGSDecalGroup without members)
-struct Struct_140201780_decalGroup {
-    unsigned char unk00[0x20];
-    clib::BSTArray<DECAL_CREATION_DATA*> orders;  // 20  // src: GUESS (confidence: medium) (decals that are still to be made)
-};
-static_assert(sizeof(Struct_140201780_decalGroup) == 0x38, "Struct_140201780_decalGroup layout");
 }
 
 // sub_1402015f0  name: BGSDecalGroup::RemoveAllDecals  // src: FO4_PDB (?RemoveAllDecals@BGSDecalGroup@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 13.3)
@@ -152,11 +136,10 @@ void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer* saveBuf /* src: GUESS (med
 // Refreshes each entry's refcounted handle, dispatches it to sub_1401fef30, then releases entries and resets the holder.
 void BGSDecalGroup::FlushPendingDecals() {
     SKD_FN(140201a10);
-    Struct_1407eb550* self = (Struct_1407eb550*)this;
-    ScopeGuard guard = {(char*)self};  // src: GUESS (low) scope guard, no effect beyond its destructor
+    ScopeGuard guard = {(char*)this};  // src: GUESS (low) scope guard, no effect beyond its destructor
     TESObjectREFR* resolved = 0;  // src: GUESS (medium) out-param filled by sub_14017ebe0
-    for (unsigned i = 0; i < self->pendingDecalCount; ++i) {  // src: GUESS (high) loop index over entry array
-        Struct_140201a10_entry* entry = (Struct_140201a10_entry*)((char**)self->pendingDecals)[i];  // src: GUESS (medium) entry from array at +0x20
+    for (unsigned i = 0; i < this->pendingDecals.size; ++i) {  // src: GUESS (high) loop index over entry array
+        Struct_140201a10_entry* entry = (Struct_140201a10_entry*)((char**)this->pendingDecals.data)[i];  // src: GUESS (medium) entry from array at +0x20
         if (!entry)
             continue;
         if (!entry->ref && entry->refHandle != BSUntypedPointerHandle_16_10_hNull) {
@@ -165,11 +148,11 @@ void BGSDecalGroup::FlushPendingDecals() {
             TESObjectREFR* handle = resolved;  // src: GUESS (medium) resolved refcounted handle
             if (handle) {
                 if (handle->Get3D2()) {
-                    Struct_140201a10_newRef* newRef = (Struct_140201a10_newRef*)handle->Get3D2();  // src: GUESS (medium) new refcounted target
+                    NiAVObject* newRef = handle->Get3D2();  // src: GUESS (medium) new refcounted target
                     char* oldRef = entry->ref;  // src: GUESS (medium) previously held target
                     if (oldRef != (char*)newRef) {
                         if (newRef)
-                            _InterlockedIncrement((volatile long*)&newRef->refCount);
+                            _InterlockedIncrement((volatile long*)&newRef->_refCount);
                         entry->ref = (char*)newRef;
                         if (oldRef) {
                             // drop the old target's refcount; free it when this was the last ref
@@ -189,11 +172,11 @@ void BGSDecalGroup::FlushPendingDecals() {
             }
         }
         // dispatch the entry to the sound system (BSSoundHandle::PlayAtPosition)
-        BGSDecalManager_AddDecal(BGSDecalManager_pInstance, entry, true, (u64)self);
+        BGSDecalManager_AddDecal(BGSDecalManager_pInstance, entry, true, (u64)this);
     }
-    unsigned count = self->pendingDecalCount;  // src: GUESS (medium) entry count
+    unsigned count = this->pendingDecals.size;  // src: GUESS (medium) entry count
     if (count) {
-        char** cursor = (char**)self->pendingDecals;  // src: GUESS (medium) walks the entry array
+        char** cursor = (char**)this->pendingDecals.data;  // src: GUESS (medium) walks the entry array
         char** endPtr = cursor + count;  // src: GUESS (medium) one past the last entry
         if (cursor != endPtr) {
             do {
@@ -211,20 +194,20 @@ void BGSDecalGroup::FlushPendingDecals() {
         }
     }
     // free the entry array (BSTArrayBase::FreeBuffer) and reset the count
-    if (self->pendingDecals)
-        BSTArrayHeapAllocator_Deallocate(&self->pendingDecals);
-    self->pendingDecalCount = 0;
+    if (this->pendingDecals.data)
+        BSTArrayHeapAllocator_Deallocate(&this->pendingDecals);
+    this->pendingDecals.size = 0;
 }
 
 // sub_140201780  name: BGSDecalGroup::Load  // src: GUESS (confidence: medium) (the other half of sub_140201670, which saves the decals of a projectile's group)
 // sub_140201780: reads the decals that a projectile had made when the game was saved, and keeps them as orders for new decals.
 void BGSDecalGroup::Load(BGSLoadFormBuffer* buffer /* src: GUESS (high) */) {
     SKD_FN(140201780);
-    Struct_140201780_decalGroup* self /* src: GUESS (high) */ = (Struct_140201780_decalGroup*)this;
+    BGSDecalGroup* self /* src: GUESS (high) */ = this;
     const unsigned int count = buffer->ReadVarCount();
     for (unsigned int i = 0; i < count; ++i) {
         DECAL_CREATION_DATA* decal = new NewDecal;  // src: GUESS (high)
         BSTempEffectSimpleDecal_LoadDecal(buffer, decal);
-        bstarray::PushBack(self->orders, decal);
+        bstarray::PushBack((*(clib::BSTArray<DECAL_CREATION_DATA *>*)&self->pendingDecals), decal);
     }
 }

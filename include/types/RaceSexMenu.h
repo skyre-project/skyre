@@ -54,7 +54,8 @@ struct RaceSexMenu : public IMenu, public MenuEventHandler {
     clib::RaceSexCamera camera;               // E8  RaceSexCamera
     clib::BSTArray<void*> racesBySex[2];      // 140  BSTArray<void*> [2]  // src: GUESS (confidence: high) (indexed by sex; 0x28-byte race records, TESRace first, used by SwitchRace)
     clib::BSTArray<void*> unk170;             // 170  BSTArray<void*>
-    uint64_t raceIndex;                       // 188  std::uint64_t  // src: GUESS (confidence: high) (set to the chosen race in ChangeRace; indexes the per-sex race list)
+    uint32_t raceIndex;                       // 188  // src: GUESS (confidence: high) (set to the chosen race in ChangeRace; indexes the per-sex race list)
+    uint32_t presetSliderIndex;               // 18C  // src: GUESS (confidence: medium) (index kept beside the race index by the preset slider)
     float lookAtOnGain;                       // 190  // src: EXE +0x190 (old: unk190)
     uint32_t unk194;                          // 194  std::uint32_t
     uint32_t sex;                             // 198  REX::TEnumSet<SEX, std::uint32_t>
@@ -142,6 +143,7 @@ static_assert(offsetof(RaceSexMenu, camera) == 0xE8, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, racesBySex) == 0x140, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk170) == 0x170, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, raceIndex) == 0x188, "RaceSexMenu layout");
+static_assert(offsetof(RaceSexMenu, presetSliderIndex) == 0x18C, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, lookAtOnGain) == 0x190, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk194) == 0x194, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, sex) == 0x198, "RaceSexMenu layout");

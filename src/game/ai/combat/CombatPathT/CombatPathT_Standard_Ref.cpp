@@ -2,6 +2,7 @@
 // retail proves their `this` is a CombatPathT_Standard_Ref (it reaches members CombatPathT_Standard_Ref has beyond its CombatPathT part, or passes
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -31,14 +32,6 @@ struct Struct_CombatPathT_Standard_Ref_request {
 struct BGSLoadGameBuffer;
 struct BGSSaveGameBuffer;
 
-namespace {
-// Struct_1408eab60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408eab60_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408eab60_p) == 0x10, "Struct_1408eab60_p layout");
-}
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
@@ -105,7 +98,7 @@ unsigned int CombatPathT_Standard_Ref::ProcessHeldTargetRef() {
     RefGuard guard;  // src: GUESS (medium) holds a temporary ref to the object at +0x38
     guard.p = this->request;
     if (guard.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408eab60_p*)guard.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)guard.p)->refCount);
     bool callResult = ((bool (*)(void*, void*, void**))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard.p);  // src: GUESS (medium) result of the helper call
     return (unsigned int)(bool)(callResult);
 }

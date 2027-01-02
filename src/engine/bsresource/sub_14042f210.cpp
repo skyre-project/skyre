@@ -2,11 +2,11 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "types/BSResourceEntryRecord.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "global_names.h"  // global names
 
 namespace {
-struct Struct_14042f210_info;
 struct Struct_14042f210_owner;
 }
 
@@ -22,20 +22,10 @@ static_assert(sizeof(Struct_14042f210_entry) == 0x30, "Struct_14042f210_entry la
 }
 
 namespace {
-// Struct_14042f210_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14042f210_info {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14042f210_info) == 0x10, "Struct_14042f210_info layout");
-}
-
-namespace {
 // Struct_14042f210_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042f210_owner {
     unsigned char _pad_0[0x58];
-    Struct_14042f210_info* sharedInfo;  // 58  src: GUESS (low)
+    CountedObject* sharedInfo;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042f210_owner) == 0x60, "Struct_14042f210_owner layout");
 }
@@ -95,7 +85,7 @@ extern "C" void sub_14042f210(Struct_14042f210_table* table /* src: GUESS (mediu
     unsigned long long slot;  // src: GUESS (medium) current hash slot
     unsigned long long* slots;  // src: GUESS (medium) slot array at +0x40
     Struct_14042f210_owner* owner;  // src: GUESS (low) entry->+0x28 holder
-    Struct_14042f210_info* info;  // src: GUESS (low) owner->+0x58 record
+    CountedObject* info;  // src: GUESS (low) owner->+0x58 record
     bool canFree;  // src: GUESS (low) owner state check
     // table lock at +0x5C: 0x80000000 = held by another thread, so requeue
     if (_InterlockedCompareExchange((volatile long*)&table->lock, 0x80000000, 0))

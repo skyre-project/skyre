@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017cf20  name: ExtraLeveledItemBase::~ExtraLeveledItemBase  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraLeveledItemBase())
-// BSExtraData scalar deleting dtor: set vtable, if (flags&1) free(this, 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraLeveledItemBase::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cf20);
     ExtraLeveledItemBase* self /* src: GUESS (high) */ = this;

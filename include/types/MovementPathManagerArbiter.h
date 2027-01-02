@@ -17,6 +17,7 @@
 #include "types/IMovementSetGoal.h"
 #include "types/IMovementQueryPathingState.h"
 
+struct BSActorPathingMessageQueue;
 struct MovementControllerNPC;
 struct MovementPathManagerNullTracker;
 struct PathingRequest;
@@ -74,7 +75,7 @@ struct MovementPathManagerArbiter : public MovementArbiter, public IMovementSetG
     unsigned char _pad_4C[0x4];
     PathingRequest* request;                  // 50  (run time: PathingRequest)  // src: FO4_PDB +0x50 (old: unk50)
     void* path;                               // 58  // src: FO4_PDB +0x58 (old: unk58)
-    Struct_1411d31c0* messageQueue;           // 60  (retail code: Struct_1411d31c0)  // src: FO4_PDB +0x60 (old: unk60)
+    BSActorPathingMessageQueue* messageQueue;  // 60  (retail code: Struct_1411d31c0)  // src: FO4_PDB +0x60 (old: unk60)  // type src: FO4_PDB
     clib::BSReadWriteLock lock;               // 68  BSReadWriteLock  // src: FO4_PDB (confidence: high) MovementPathManagerArbiter::Lock
     uint32_t myID;                            // 70  std::uint32_t  // src: FO4_PDB +0x70 (old: unk70)
     unsigned char _pad_74[0x4];

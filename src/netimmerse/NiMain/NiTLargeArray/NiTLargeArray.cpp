@@ -64,13 +64,9 @@ void** NiTLargeArray::Destruct_140ee8a80() {
 void NiTLargeArray::Destruct_140ee8b40() noexcept {
     SKD_FN(140ee8b40);
     clib::NiTLargeArray<void>* self /* src: GUESS (medium) */ = (clib::NiTLargeArray<void>*)this;
-    try {
-        // write the NiTLargeArray vtable pointer into the object header
-        self->__vftable = NiTLargeArray_int_NiTMallocInterface_int_vftable;
-        crt_NiFree(((char**)self)[1]);
-    } catch (...) {
-        throw;
-    }
+    // write the NiTLargeArray vtable pointer into the object header
+    self->__vftable = NiTLargeArray_int_NiTMallocInterface_int_vftable;
+    crt_NiFree(((char**)self)[1]);
 }
 
 // sub_141084a40  name: NiTLargeArray::~NiTLargeArray  // src: GUESS (confidence: medium) (sets vtable, destroys count-prefixed element buffer, then frees the header block)

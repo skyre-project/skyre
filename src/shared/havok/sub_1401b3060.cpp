@@ -1,17 +1,9 @@
 // name: ReleaseHeldInnerObject  // src: GUESS (confidence: low) (reads holder's object and inner at +0x430, dispatches on holder+8, then nulls holder and sets state )
 #include <windows.h>
+#include "types/ahkpWorld.h"
 
 // Opaque_1401b3060_inner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401b3060_inner;
-
-namespace {
-// Struct_1401b3060_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401b3060_obj {
-    unsigned char _pad_0[0x430];
-    void* worldWrapper;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401b3060_obj) == 0x438, "Struct_1401b3060_obj layout");
-}
 
 namespace {
 // Struct_1401b3060_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -28,9 +20,9 @@ extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00
 
 // Release-and-reset of the object pointed to by holder (state word at +8 set to 2).
 extern "C" void sub_1401b3060(Struct_1401b3060_holder* holder /* src: GUESS (medium) */) throw(...) {
-    Struct_1401b3060_obj* obj = (Struct_1401b3060_obj*)holder->world;  // src: GUESS (medium)
+    ahkpWorld* obj = (ahkpWorld*)holder->world;  // src: GUESS (medium)
     if (obj) {
-        Opaque_1401b3060_inner* inner = (Opaque_1401b3060_inner*)obj->worldWrapper;  // src: GUESS (medium)
+        Opaque_1401b3060_inner* inner = (Opaque_1401b3060_inner*)obj->userData;  // src: GUESS (medium)
         if (holder->lockMode) {
             if (inner) bhkWorld_UnlockForWrite(inner);
         } else if (inner) {

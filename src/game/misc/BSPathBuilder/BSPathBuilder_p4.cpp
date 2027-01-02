@@ -45,7 +45,7 @@ extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(void* a);  //
 extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* self);  // 141203bc0
 extern "C" long long BSPathingLocation_ctor_b6600(char* out, char* src);  // 1411b6600
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* a, void* b, const NiPoint3* c);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* a, void* b, const NiPoint3* c);  // 141203cd0
 extern "C" void BSPathingNode_SetActionAtNode(void* a, void* b);  // 141204030
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -64,14 +64,14 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
     unsigned idx = firstIdx;  // src: GUESS (medium) loop index
     if (firstIdx <= lastIdx) {
         do {
-            Struct_141204a20* store = this->solution;  // src: GUESS (medium) BST container base
+            Struct_141204a20* store = (Struct_141204a20 *)this->solution;  // src: GUESS (medium) BST container base
             char* entries = (char*)&store->virtualNodes;  // src: GUESS (low) inline vs heap storage
             if (store->virtualNodeCapacity >= 0)
                 entries = (char*)store->virtualNodes;
             long long entryOff = 0x38LL * idx;  // src: GUESS (medium) 0x38-byte entry stride
             char tmpA[48];  // src: GUESS (medium) entry copy
             BSPathingLocation_ctor_b6600(tmpA, entries + entryOff);
-            Struct_141204a20* store2 = this->solution;  // src: GUESS (low) container base re-read
+            Struct_141204a20* store2 = (Struct_141204a20 *)this->solution;  // src: GUESS (low) container base re-read
             char* entries2 = (char*)&store2->virtualNodes;  // src: GUESS (low) inline vs heap storage
             if (store2->virtualNodeCapacity >= 0)
                 entries2 = (char*)store2->virtualNodes;
@@ -80,7 +80,7 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
                 unsigned long long resolvedRec = BSPathingLocation_GetBestNavMeshInfo(tmpA);  // src: GUESS (low) owned sub-object handle
                 BSPathingLocation_SetLocation(tmpA, (char*)(resolvedRec + 4));
             }
-            store = this->solution;
+            store = (Struct_141204a20 *)this->solution;
             char tmpB[48];  // src: GUESS (medium) second copy used for insert
             long long insertedEntry = BSPathingLocation_ctor_b6600(tmpB, tmpA);  // src: GUESS (medium) copy handle
             float vecX = NiPoint3_ZERO;
@@ -99,7 +99,7 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
                 vec[0] = vecX;
                 vec[1] = vecY;
                 vec[2] = vecZ;
-                BSPathBuilder_ctor_03cd0(((Struct_141207430_unk90_el*)store->pathNodes)[slotIdx].pathNode, (void*)payload, (const NiPoint3*)vec);
+                BSPathingNode_ctor_03cd0(((Struct_141207430_unk90_el*)store->pathNodes)[slotIdx].pathNode, (void*)payload, (const NiPoint3*)vec);
                 BSPathingLocation_dtor_b6ab0((char*)payload);
             }
             BSPathingLocation_dtor_b6ab0((char*)insertedEntry);
@@ -107,12 +107,12 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
             ++idx;
         } while (idx <= (unsigned)last);
     }
-    Struct_141204a20* tail = this->solution;  // src: GUESS (medium) container base for tail update
+    Struct_141204a20* tail = (Struct_141204a20 *)this->solution;  // src: GUESS (medium) container base for tail update
     char* tailEntries = (char*)&tail->virtualNodes;  // src: GUESS (low) inline vs heap storage
     if (tail->virtualNodeCapacity >= 0)
         tailEntries = (char*)tail->virtualNodes;
     if (BSVirtualPathingNode_IsVirtualTeleportDoorNode(&((Struct_1408e0290_a1_el*)tailEntries)[last])) {
-        Struct_141204a20* tailStore = this->solution;  // src: GUESS (medium) container base for tail fixup
+        Struct_141204a20* tailStore = (Struct_141204a20 *)this->solution;  // src: GUESS (medium) container base for tail fixup
         char* tailBase = (char*)&tailStore->virtualNodes;  // src: GUESS (low) inline vs heap storage
         if (tailStore->virtualNodeCapacity >= 0)
             tailBase = (char*)tailStore->virtualNodes;

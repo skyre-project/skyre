@@ -16,28 +16,6 @@
 struct NiCloningProcess;
 struct NiPSysModifier;
 
-namespace {
-// Struct_140faa820_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140faa820_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiColorData)
-};
-static_assert(sizeof(Struct_140faa820_newRef) == 0x10, "Struct_140faa820_newRef layout");
-}
-
-namespace {
-// Struct_140faa820_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140faa820_current {
-    unsigned char _pad_0[0x10];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    void* keys;  // 18  src: GUESS (low) (field of NiColorData)
-    unsigned char _pad_20[0x4];
-    unsigned char stride;  // 24  src: GUESS (low)
-    unsigned char _pad_25[0x3];
-};
-static_assert(sizeof(Struct_140faa820_current) == 0x28, "Struct_140faa820_current layout");
-}
 extern "C" void NiPSysModifier_CopyMembers(NiPSysModifier* src, NiPSysModifier* dst, NiCloningProcess*);  // 140fa0f00
 struct MemoryManager;
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier*);
@@ -74,17 +52,17 @@ __int64 NiPSysColorModifier::SetColorData(volatile long* newRef /* src: GUESS (m
     NiColorData* oldRef = this->colorData;  // src: GUESS (high)
     if ((volatile long*)oldRef != newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)((Struct_140faa820_newRef*)newRef)->_refCount);
+            _InterlockedIncrement((volatile long*)&((NiColorData*)newRef)->_refCount);
         this->colorData = (NiColorData*)(newRef);
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
     // Clear unk38 and unk3C together as one 64-bit store.
     *(s64*)&this->loKeyTime = 0;  // src: GUESS (confidence: medium) (read off the code: member s64)
-    Struct_140faa820_current* current = (Struct_140faa820_current*)*(__int64*)&this->colorData;  // src: GUESS (high)
+    NiColorData* current = this->colorData;  // src: GUESS (high)
     if (current) {
-        int count = current->count;  // src: GUESS (medium)
-        unsigned char stride = current->stride;  // src: GUESS (low)
+        int count = current->numKeys;  // src: GUESS (medium)
+        unsigned char stride = current->keySize;  // src: GUESS (low)
         unsigned int* data = (unsigned int*)current->keys;  // src: GUESS (low)
         if (count) {
             *(unsigned int*)&this->loKeyTime = *data;

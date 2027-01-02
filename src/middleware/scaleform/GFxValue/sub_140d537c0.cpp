@@ -2,49 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d537c0: iterate a1's 0x2628 array (count at 0x2630), release each entry's refs and vtable-free it, then tail-call sub_140d452f0.
 #include "types/GFxMovieRoot.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d537c0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d537c0_v12 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d537c0_v12) == 0x18, "Struct_140d537c0_v12 layout");
-}
-
-namespace {
-// Struct_140d537c0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d537c0_v15 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d537c0_v15) == 0x18, "Struct_140d537c0_v15 layout");
-}
-
-namespace {
-// Struct_140d537c0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d537c0_v6 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d537c0_v6) == 0x18, "Struct_140d537c0_v6 layout");
-}
-
-namespace {
-// Struct_140d537c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d537c0_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d537c0_v9) == 0x18, "Struct_140d537c0_v9 layout");
-}
 
 namespace {
 // Struct_140d537c0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -84,9 +46,9 @@ extern "C" __int64 sub_140d537c0(GFxMovieRoot* self) {
                 }
             }
             GArray_GASValue_2_GArrayDefaultPolicy_dtor(&object->arguments);
-            Struct_140d537c0_v6* unk28 = (Struct_140d537c0_v6*)object->methodName;
-            int old6 = unk28->refCount;
-            unk28->refCount = old6 - 1;
+            GASStringNode* unk28 = (GASStringNode*)object->methodName;
+            int old6 = unk28->RefCount;
+            unk28->RefCount = old6 - 1;
             if (old6 == 1)
                 GASStringNode_ReleaseNode((Obj*)unk28);
             int* unk20 = (int*)object->unk20;
@@ -96,21 +58,21 @@ extern "C" __int64 sub_140d537c0(GFxMovieRoot* self) {
                 if (old8 == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk20);
             }
-            Struct_140d537c0_v9* unk18 = (Struct_140d537c0_v9*)object->localFrame;
+            GRefCountBaseGC_323* unk18 = (GRefCountBaseGC_323*)object->localFrame;
             if (unk18) {
-                int unk10 = unk18->refCount;
+                int unk10 = unk18->RefCount;
                 if ((unk10 & 0x3FFFFFF) != 0) {
-                    unk18->refCount = unk10 - 1;
+                    unk18->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)unk18);
                 }
             }
             unsigned char refFlags = object->refFlags;
             if ((refFlags & 2) == 0) {
-                Struct_140d537c0_v12* unk00 = (Struct_140d537c0_v12*)object->function;
+                GRefCountBaseGC_323* unk00 = (GRefCountBaseGC_323*)object->function;
                 if (unk00) {
-                    int unk10 = unk00->refCount;
+                    int unk10 = unk00->RefCount;
                     if ((unk10 & 0x3FFFFFF) != 0) {
-                        unk00->refCount = unk10 - 1;
+                        unk00->RefCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)unk00);
                         refFlags = object->refFlags;
                     }
@@ -118,11 +80,11 @@ extern "C" __int64 sub_140d537c0(GFxMovieRoot* self) {
             }
             object->function = 0;
             if ((refFlags & 1) == 0) {
-                Struct_140d537c0_v15* unk08 = (Struct_140d537c0_v15*)object->targetObject;
+                GRefCountBaseGC_323* unk08 = (GRefCountBaseGC_323*)object->targetObject;
                 if (unk08) {
-                    int unk10 = unk08->refCount;
+                    int unk10 = unk08->RefCount;
                     if ((unk10 & 0x3FFFFFF) != 0) {
-                        unk08->refCount = unk10 - 1;
+                        unk08->RefCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)unk08);
                     }
                 }

@@ -42,7 +42,6 @@ struct MemoryManager;
 // 140cde250
 
 // sub_1405c55f0  name: DarknessEffect::DarknessEffect  // src: FO4_PDB (DarknessEffect::DarknessEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// DarknessEffect ctor: base ctor call, then set vptr, return this.
 DarknessEffect* DarknessEffect::Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c55f0);
     this->ValueModifierEffect::Construct(apCaster, apSpell, (long long)apEffect);
@@ -102,7 +101,7 @@ void* DarknessEffect::Finish_1405c57b0() {
 }
 
 // sub_1405c5850  name: DarknessEffect::~DarknessEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~DarknessEffect())
-// Scalar deleting destructor: base dtor, then sized free (0x98) when flags & 1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 DarknessEffect* DarknessEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c5850);
     this->Destruct_1405bccd0();

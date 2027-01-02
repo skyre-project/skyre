@@ -258,7 +258,7 @@ void BGSCameraShot::SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */
     } else if (apLocation) {
         char buf[0x118];
         const char* nm = apLocation->name.data;
-        crt_sprintf_s_18990(buf, 0x104, "Don't follow location, '%s'", nm ? nm : "");
+        crt_sprintf_s_18990(buf, 0x104, "Don't follow location, '%s'", nm ? nm : "NO NAME");
         Node* n = new Node();
         assign((void**)&this->locationNode, n);
         {
@@ -326,7 +326,7 @@ char* BGSCameraShot::GetTargetPos(char* outPosition /* src: GUESS (low) */) {
 }
 
 // sub_14031a0c0  name: BGSCameraShot::~BGSCameraShot  // src: COMMONLIB (vtable slot 0x0: ~BGSCameraShot() override)
-// sub_14031a0c0: calls sub_1403189e0(this, flags); if (flags & 1) calls sub_1415a743c(this, 0xC0); returns this.
+// sub_14031a0c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSCameraShot* BGSCameraShot::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031a0c0);
     BGSCameraShot_dtor_189e0(this, deleteFlags);

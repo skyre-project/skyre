@@ -1,22 +1,13 @@
 // sub_1415fc130: init side-bar menu sizers and register "Select"/"Back" entries, then tail-call bottom-bar vfunc 0x2c.
 // name: SideBar::InitMenuEntries  // src: GUESS (confidence: medium) (registers two button rows, then tails into bottom-bar vfunc)
 #include "types/Struct_14161d870.h"
+#include "types/UI_bottomBar.h"
 #include "types/Struct_1415fc130.h"
 #include "types/Struct_141611f30.h"
 #include "types/SideBar.h"
 #include "global_names.h"  // global names
 struct SideBar;
 struct UI_bottomBar;
-
-namespace {
-// Struct_1415fc130_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415fc130_unk58 {
-    unsigned char _pad_0[0x70];
-    char* rootElement;                        // 70  src: GUESS (low) (field of UI_bottomBar)
-    char* sizers;                        // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415fc130_unk58) == 0x80, "Struct_1415fc130_unk58 layout");
-}
 
 // Opaque_1415fc130_unusedA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415fc130_unusedA;
@@ -60,7 +51,7 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
     } f;  // src: GUESS (low)
 
     Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)self->bottomBar);
-    entryRef = (Struct_1415fc130*)*(long long***)&((Struct_1415fc130_unk58*)self->bottomBar)->sizers;
+    entryRef = (Struct_1415fc130*)*(long long***)&((UI_bottomBar*)self->bottomBar)->sizers.data;
     entryObj = entryRef->firstSizer;
     entryVtbl = (Struct_141611f30*)*(long long*)entryRef->firstSizer;
     entryReleaseFn = (void (*)(void*, long long))entryVtbl->unk98;
@@ -69,14 +60,14 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
     else
         entryReleaseFn(entryObj, 1);
 
-    obj2 = *(long long*)(((Struct_1415fc130_unk58*)self->bottomBar)->sizers + 8);
+    obj2 = *(long long*)((char *)((UI_bottomBar*)self->bottomBar)->sizers.data + 8);
     fn2 = *(void (**)(long long, long long))(*(long long*)obj2 + 0x98);
     if (*(char**)obj2 == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)obj2 + 0x70))(obj2, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
     else
         fn2(obj2, 1);
 
-    obj3 = *(long long*)(((Struct_1415fc130_unk58*)self->bottomBar)->sizers + 0x10);
+    obj3 = *(long long*)((char *)((UI_bottomBar*)self->bottomBar)->sizers.data + 0x10);
     fn3 = *(void (**)(long long, long long))(*(long long*)obj3 + 0x98);
     if (*(char**)obj3 == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)obj3 + 0x70))(obj3, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
@@ -106,7 +97,7 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
     UIMenu_AddButtonRow((char*)self->bottomBar, text2, textId2, &f, nullptr, nullptr, 0);
 
     {
-        char* ob = ((Struct_1415fc130_unk58*)self->bottomBar)->rootElement;  // src: GUESS (low)
+        char* ob = (char *)((UI_bottomBar*)self->bottomBar)->rootElement;  // src: GUESS (low)
         return (*(long long (**)(char*))(*(char**)ob + 0xB0))(ob);
     }
 }

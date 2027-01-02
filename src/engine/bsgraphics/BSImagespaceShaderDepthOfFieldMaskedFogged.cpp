@@ -13,7 +13,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" char DAT_141b58020[];
 
 // sub_141508240  name: BSImagespaceShaderDepthOfFieldSplitScreen::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderDepthOfFieldSplitScreen::`scalar deleting destructor', tufill sim 0.74)
-// sub_141508240: calls sub_1415647f0(self); if (flags & 1) sub_1415a743c(self, 0x1a8); returns self
+// sub_141508240: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderDepthOfFieldMaskedFogged* BSImagespaceShaderDepthOfFieldMaskedFogged::Destruct_141508240(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508240);
     // teardown first, then the optional free when bit 0 (delete flag) is set

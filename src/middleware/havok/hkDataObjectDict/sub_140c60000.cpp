@@ -20,15 +20,6 @@ struct Struct_140c60000_unk18_el {
 }
 
 namespace {
-// Struct_140c60000_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c60000_src {
-    unsigned char _pad_0[0x18];
-    char* members;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c60000_src) == 0x20, "Struct_140c60000_src layout");
-}
-
-namespace {
 // Struct_140c60000_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c60000_val {
     unsigned char _pad_0[0xC];
@@ -58,19 +49,19 @@ extern "C" Out* hkDataObjectDict_readAccess(char* dict, Out* outRecord, long lon
 extern "C" __int64 hkDataObjectDict_writeAccess(__int64 self, __int64 result, __int64 name);  // 140c5f220
 
 extern "C" int64_t sub_140c60000(hkDataObjectDict* self, int64_t key /* src: GUESS (low) */, Struct_140c60000_a3* sourceLink /* src: GUESS (low) */) {
-    Struct_140c60000_src* src = (Struct_140c60000_src*)sourceLink->dict;
+    hkDataObjectDict* src = (hkDataObjectDict*)sourceLink->dict;
     Out out;
     hkDataObjectDict_readAccess((char*)src, &out, sourceLink->memberKey);
 
     intptr_t srcIdx = out.index;
-    Struct_140c60000_val* val = (Struct_140c60000_val*)((Struct_140c60000_unk18_el_2*)src->members)[srcIdx].memberValue;
+    Struct_140c60000_val* val = (Struct_140c60000_val*)((Struct_140c60000_unk18_el_2*)src->memberEntries)[srcIdx].memberValue;
     if ((out.ptr[0x18] & 0x18) != 0 && val != nullptr) {
         ++val->refCount;
     }
 
     hkDataObjectDict_writeAccess((__int64)self, (__int64)&out, key);
 
-    int64_t res = *(int64_t*)&((Struct_140c60000_unk18_el_2*)src->members)[srcIdx].memberValue;
+    int64_t res = *(int64_t*)&((Struct_140c60000_unk18_el_2*)src->memberEntries)[srcIdx].memberValue;
     *(int64_t*)&((Struct_140c60000_unk18_el*)(char*)self->memberEntries)[(intptr_t)out.index].memberValue = res;
     return res;
 }

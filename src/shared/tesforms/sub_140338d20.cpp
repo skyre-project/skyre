@@ -1,20 +1,12 @@
 // name: IsKillerObject_Condition  // src: EXE (script command table entry 142086a60 "IsKillerObject": its condition function)
 // sub_140338d20: IsKillerObject-style check; on success stores 1.0 into *a4, debug-logs when TLS flag 0x600 is set, returns 1.
 #include "types/BGSListForm.h"
+#include "types/Actor.h"
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140338d20_killer_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140338d20_killer_2 {
-    unsigned char _pad_0[0xF8];
-    void* aiProcess;  // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140338d20_killer_2) == 0x100, "Struct_140338d20_killer_2 layout");
-}
 
 namespace {
 // Struct_140338d20_killer: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,7 +41,7 @@ extern "C" char sub_140338d20(TESObjectREFR* self /* src: GUESS (medium) */, BGS
         // Only objects with type byte 0x3e qualify as killer objects.
         if (((char*)self)[0x1a] == 0x3e)
             killer = self;
-        if (killer && (((Struct_140338d20_killer_2*)killer)->aiProcess) && killer->IsDead(0) && target) {
+        if (killer && (((Actor*)killer)->currentProcess) && killer->IsDead(0) && target) {
             Struct_140338d20_info* info = (Struct_140338d20_info*)((char* (*)(char*))ExtraDataList_GetDismembermentExtra)((char*)&killer->extraList);  // src: GUESS (low)
             TESForm* form = (TESForm*)info->form;  // src: GUESS (low)
             // Match is a non-negative index into the formlist; report success as 1.0.

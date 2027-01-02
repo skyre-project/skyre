@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include "types/Actor.h"
 #include "slot_call.h"
 #include "types/TESActorBaseData.h"
@@ -29,42 +30,12 @@ struct Struct_1401dcba0_actor {
 }
 
 namespace {
-// Struct_1401dc840_factions_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1401dc840_factions_data_el {
-    unsigned char unk00[0x10];  // 00
-};
-static_assert(sizeof(Struct_1401dc840_factions_data_el) == 0x10, "Struct_1401dc840_factions_data_el layout");
-}
-
-namespace {
-// Struct_1401dcba0_ref_v: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1401dcba0_ref_v {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x25];
-    char* baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xB0];
-    void* currentProcess;  // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401dcba0_ref_v) == 0x100, "Struct_1401dcba0_ref_v layout");
-}
-
-namespace {
 // Struct_1401dcba0_levForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dcba0_levForm {
     unsigned char _pad_0[0x30];
     unsigned char leveledList[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dcba0_levForm) == 0x38, "Struct_1401dcba0_levForm layout");
-}
-
-namespace {
-// Struct_1401dcba0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401dcba0_ref {
-    unsigned char _pad_0[0x90];
-    unsigned char referenceLock[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1401dcba0_ref) == 0x98, "Struct_1401dcba0_ref layout");
 }
 
 namespace {
@@ -185,7 +156,7 @@ void TESActorBaseData::InitComponent(TESNPC* ctx) {
     for (;;) {
         long long* rankEnd = 0;  // src: GUESS (medium)
         if (rankCount)
-            rankEnd = (long long*)&((Struct_1401dc840_factions_data_el*)this->factions.data)[rankCount];
+            rankEnd = (long long*)&((clib::FACTION_RANK*)this->factions.data)[rankCount];
         if (rankIt == rankEnd)
             break;
         unsigned formId = 0;  // src: GUESS (medium)
@@ -217,7 +188,7 @@ void TESActorBaseData::InitComponent(TESNPC* ctx) {
                 rankCount = --this->factions.size;
             }
             if (rankCount) {
-                rankIt = (long long*)((long long)&((Struct_1401dc840_factions_data_el*)this->factions.data)[(unsigned)index]);
+                rankIt = (long long*)((long long)&((clib::FACTION_RANK*)this->factions.data)[(unsigned)index]);
             } else {
                 rankCount = 0;
                 rankIt = 0;
@@ -280,9 +251,9 @@ void TESActorBaseData::CalcTemplateForRef(void** ref, bool keepState) {
         return;
     }
     if ((!pSaveLoadGame || !((unsigned char)(tls_threadSpecificFlags >> 2) & 1)) && CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, ref)) {  // class: GUESS (confidence: medium) (read, not recorded)
-        char* actor = ((Struct_1401dcba0_ref_v*)ref)->formType == '>' ? (char*)ref : 0;
-        if (actor && ((Struct_1401dcba0_ref_v*)ref)->currentProcess) CallSlot<void*>(&Actor_vtbl::MovetoLow, ref);  // class: GUESS (confidence: medium) (read, not recorded)
-        RefLock* lk = (RefLock*)((Struct_1401dcba0_ref*)ref)->referenceLock;
+        char* actor = ((Actor*)ref)->formType == '>' ? (char*)ref : 0;
+        if (actor && ((Actor*)ref)->currentProcess) CallSlot<void*>(&Actor_vtbl::MovetoLow, ref);  // class: GUESS (confidence: medium) (read, not recorded)
+        RefLock* lk = (RefLock*)&((TESObjectREFR*)ref)->referenceLock;
         unsigned tid = GetCurrentThreadId();
         _mm_lfence();
         bool one = true;
@@ -306,7 +277,7 @@ void TESActorBaseData::CalcTemplateForRef(void** ref, bool keepState) {
         }
     }
 unlocked:
-    TESForm* baseForm = (TESForm*)((Struct_1401dcba0_ref_v*)ref)->baseForm;  // ref's base form  // src: GUESS (medium)
+    TESForm* baseForm = (TESForm*)((Actor*)ref)->data.objectReference;  // ref's base form  // src: GUESS (medium)
     TESForm* npc;
     {
         AutoMemContext tag2(MC_GAME_REF);
@@ -323,7 +294,7 @@ unlocked:
     }
     TESObjectREFR_SetLeveledCreature(ref, baseForm, calcedNpc);  // src: GUESS (low)
     ((TESObjectREFR*)ref)->SetObjectReference((TESBoundObject*)npc);  // class: RECORDED (receiver seen in the original game)
-    char* actor = ((Struct_1401dcba0_ref_v*)ref)->formType == '>' ? (char*)ref : 0;
+    char* actor = ((Actor*)ref)->formType == '>' ? (char*)ref : 0;
     if (!keepState) {
         sub_1402e87b0(ref);
         TESObjectREFR_RefreshInventoryScripts(ref);

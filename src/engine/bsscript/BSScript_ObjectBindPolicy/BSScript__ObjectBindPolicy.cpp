@@ -79,15 +79,6 @@ static_assert(sizeof(Struct_141489380_node) == 0x20, "Struct_141489380_node layo
 }
 
 namespace {
-// Struct_141489380_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141489380_prev {
-    unsigned char _pad_0[0x18];
-    char* sentinel;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141489380_prev) == 0x20, "Struct_141489380_prev layout");
-}
-
-namespace {
 // Struct_14148a0c0_t8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148a0c0_t8 {
     void* unk00;  // 00
@@ -331,14 +322,6 @@ struct Struct_141488da0_sItem {
     unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141488da0_sItem) == 0x10, "Struct_141488da0_sItem layout");
-}
-namespace {
-// Struct_141488da0_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141488da0_lockPtr {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141488da0_lockPtr) == 0x8, "Struct_141488da0_lockPtr layout");
 }
 namespace {
 struct ScrapArray {
@@ -627,7 +610,7 @@ void BSScript__ObjectBindPolicy::sub_1409bbfc0(void* dst /* src: GUESS (low) */,
 }
 
 // sub_1409f0a60  name: BSScript::ObjectBindPolicy::~ObjectBindPolicy  // src: GUESS (confidence: medium) (calls Teardown, then frees 0x50 bytes when flag bit 0 is set)
-// sub_1409f0a60: call sub_141488250((BSScript__ObjectBindPolicy*)this); if (flags & 1) sub_1415a743c(this, 0x50); return this.
+// sub_1409f0a60: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__ObjectBindPolicy* BSScript__ObjectBindPolicy::Destruct_1409f0a60(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1409f0a60);
     this->Teardown();
@@ -737,9 +720,9 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
             if (table) {
                 Struct_141489380_node* node = &((Struct_141489380_node*)table)[(hash & (self->attachedScripts.capacity - 1))];  // src: GUESS (medium)
                 if (node->next) {
-                    Struct_141489380_prev* prev = nullptr;  // src: GUESS (medium)
+                    clib::BSTScatterTable* prev = nullptr;  // src: GUESS (medium)
                     while (node->handle != key) {
-                        prev = (Struct_141489380_prev*)node;
+                        prev = (clib::BSTScatterTable*)node;
                         node = (Struct_141489380_node*)node->next;
                         if ((char*)node == (char*)self->attachedScripts.sentinel) {
                             goto done;
@@ -751,7 +734,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
                     char* sentinel = (char*)self->attachedScripts.sentinel;
                     if ((char*)next == sentinel) {
                         if (prev) {
-                            prev->sentinel = sentinel;
+                            prev->sentinel = (void *)sentinel;
                         }
                         node->next = 0;
                         if (node->typeTag == 1) {
@@ -1291,7 +1274,7 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
     }
 
     if (arrSize > 0) {
-        Struct_141488da0_lockPtr* lockPtr = nullptr;
+        clib::BSSpinLock* lockPtr = nullptr;
         ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&lockPtr, (volatile unsigned long*)&this->attachedScriptsLock);
 
         struct {

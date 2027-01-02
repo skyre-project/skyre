@@ -5,6 +5,7 @@
 // (vtable 0x141a19af8, early-out 0x7F7FFFEE, original path) and forward to the heightfield agent.
 #include <intrin.h>
 #include "global_names.h"
+#include "types/hkpCdBody.h"
 
 extern "C" char DAT_141a19af8[];  // hkpSymmetricAgentFlipCastCollector vftable
 extern "C" void hkpIterativeLinearCastAgent_staticLinearCast(void* bodyA, void* bodyB, const void* input, void* castCollector,
@@ -23,8 +24,7 @@ struct FlipCastCollector {
 }
 
 struct Opaque_140c84240_bodyA;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140c84240_bodyB;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c84240(Opaque_140c84240_bodyA* bodyA, Opaque_140c84240_bodyB* bodyB, const __m128* input, void* castCollector,
+extern "C" void sub_140c84240(Opaque_140c84240_bodyA* bodyA, hkpCdBody* bodyB, const __m128* input, void* castCollector,
                               void* startCollector) {
     CastInput flipped;
     flipped.v[0] = input[0];

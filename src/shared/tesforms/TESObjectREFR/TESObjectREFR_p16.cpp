@@ -65,18 +65,6 @@ struct Rec {
     }
 };
 }
-namespace {
-// Struct_140301b00_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140301b00_ref {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x2C];
-    long long baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x28];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140301b00_ref) == 0x78, "Struct_140301b00_ref layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" long long DAT_1431df240, DAT_1431df250;
 extern "C" unsigned long long ExtraDataList_GetMultiBoundData(void*);  // 14016a870
@@ -84,7 +72,7 @@ extern "C" long long MultiBoundMarkerData_CreateMultiBoundForRef(void*);  // 140
 extern "C" void ExtraDataList_SetMultiBound(void*, BSMultiBound*);  // 14016a8a0
 
 // sub_1402f6480  name: TESObjectREFR::CreateLoadedData  // src: LE_MAP (?CreateLoadedData@TESObjectREFR@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402f6480 -- lazily allocate and initialise the 0x78-byte record at this+0x68, drop its two intrusive refs
+// Creates the loaded data of the reference with default values, unless it exists.
 void TESObjectREFR::CreateLoadedData() {
     SKD_FN(1402f6480);
     if (this->loadedData == 0) {
@@ -116,11 +104,11 @@ void TESObjectREFR::CreateLoadedData() {
 BSMultiBound* TESObjectREFR::GetMultiBound(unsigned* formId /* src: GUESS (high) */) {
     SKD_FN(140301b00);
     BSMultiBound* subObject = 0;  // src: GUESS (medium) [retyped subObject -> BSMultiBound: GUESS (confidence: low), read off the code]
-    Struct_140301b00_ref* ref = 0;  // src: GUESS (low)
+    TESObjectREFR* ref = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer(formId, &ref);  // BSPointerHandle::GetAndInvalidate
     SP20nn guard;  // src: GUESS (low)
     guard.p = (char*)ref;
-    if ((ref->baseObject == pBoundMarker || ref->baseObject == pRoomMarker) && ((ref->formFlags >> 5) & 1) == 0) {
+    if (((long long)ref->data.objectReference == pBoundMarker || (long long)ref->data.objectReference == pRoomMarker) && ((ref->formFlags >> 5) & 1) == 0) {
         subObject = (BSMultiBound*)ExtraDataList_GetMultiBoundData(&ref->extraList);  // src: GUESS (low)
         if (subObject == 0) {
             unsigned lookupId = *formId;  // src: GUESS (medium)

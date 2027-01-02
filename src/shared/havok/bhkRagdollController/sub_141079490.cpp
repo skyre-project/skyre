@@ -1,6 +1,8 @@
 // name: bhkRagdollController::UpdateTargetTracking  // src: GUESS (confidence: medium) (Gates on target distance and a timer, copies target position into self, then dispatches pose updates)
 // sub_141079490: distance/timer-gated update with TLS bump-allocation and callee dispatch (size 640).
+#include <math.h>
 #include "types/hkMemoryRouter.h"
+#include "types/_hk.h"
 #include "types/NiAVObject.h"
 #include "types/bhkRagdollController.h"
 #include "types/hkaRagdollInstance.h"
@@ -8,9 +10,6 @@
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-
-// Opaque_141079490_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141079490_ctx;
 
 // Opaque_141079490_outBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141079490_outBuf;
@@ -36,13 +35,13 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" float DAT_1420d1a78;
 extern "C" float DAT_1420ccad4;
 
-extern "C" long long sub_141079490(bhkRagdollController* self /* src: GUESS (medium) */, Opaque_141079490_ctx* ctx /* src: GUESS (low) */, Opaque_141079490_outBuf* outBuf /* src: GUESS (low) */, Struct_141079490_doneFlag* doneFlag /* src: GUESS (medium) */) {
+extern "C" long long sub_141079490(bhkRagdollController* self /* src: GUESS (medium) */, clib::hkQsTransformf* ctx /* src: GUESS (low) */, Opaque_141079490_outBuf* outBuf /* src: GUESS (low) */, Struct_141079490_doneFlag* doneFlag /* src: GUESS (medium) */) {
     NiAVObject* target = self->rootNode;  // src: GUESS (medium)
     float dx = self->lastRootPosition.x - target->world.translate.x;  // src: GUESS (medium)
     float dy = self->lastRootPosition.y - target->world.translate.y;  // src: GUESS (medium)
     float dz = self->lastRootPosition.z - target->world.translate.z;  // src: GUESS (medium)
     float sum = dx * dx + dy * dy + dz * dz;  // src: GUESS (high)
-    float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));  // src: GUESS (medium)
+    float distance = sqrtf(sum);  // src: GUESS (medium)
     // GetPerfCounterTicks elapsed since last update
     long long result = BSPrecisionTimer_GetTimer() - self->lastPoseMatchTime;  // src: GUESS (medium)
     if (result > self->poseMatchInterval || (self->unk395 && distance > self->maxRootDistance) || self->pendingPoseIndex != -1) {

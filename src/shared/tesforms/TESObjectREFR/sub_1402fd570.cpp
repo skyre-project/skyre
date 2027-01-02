@@ -2,19 +2,10 @@
 // sub_1402fd570: lazy-init pool alloc, retarget refcounted slot *a2 to new object, return slot != null
 #include "polymorphic_object.h"
 #include "types/BShkbAnimationGraph.h"
+#include "engine_views.h"
 #include "types/MemoryManager.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1402fd570_oldGraph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402fd570_oldGraph {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1402fd570_oldGraph) == 0x10, "Struct_1402fd570_oldGraph layout");
-}
 
 // Opaque_1402fd570_unusedArg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402fd570_unusedArg3;
@@ -38,9 +29,9 @@ MADE_BY_WITH_ALIGNED(BShkbAnimationGraph, 0x250, 16, 140bc9aa0, (void*, int), "P
 
 extern "C" bool sub_1402fd570(IAnimationGraphManagerHolder* self /* src: GUESS (medium) */, Struct_1402fd570_graphSlot* graphSlot /* src: GUESS (medium) */, Opaque_1402fd570_unusedArg3* unusedArg3 /* src: GUESS (low) */, Opaque_1402fd570_unusedArg4* unusedArg4 /* src: GUESS (low) */) throw(...) {
     BShkbAnimationGraph* graph;  // src: GUESS (low)
-    Struct_1402fd570_oldGraph* oldGraph;  // src: GUESS (low)
+    CountedObject* oldGraph;  // src: GUESS (low)
     graph = (BShkbAnimationGraph*)new made::BShkbAnimationGraph((void*)(TESObjectREFR*)((char*)self - 0x38), 0);
-    oldGraph = (Struct_1402fd570_oldGraph*)graphSlot->graph;
+    oldGraph = (CountedObject*)graphSlot->graph;
     if (graph != graphSlot->graph) {
         // refcount lives at +8 of the object (BSTSmartPointer-style intrusive count)
         if (graph)

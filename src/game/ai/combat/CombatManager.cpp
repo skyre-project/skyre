@@ -2,6 +2,7 @@
 // Layout: types/CombatManager.h
 #include "mem_context.h"
 #include "types/CombatManager.h"
+#include "types/CombatTarget.h"
 #include "types/NiTPrimitiveArray.h"
 #include <windows.h>
 #include <stdint.h>
@@ -17,6 +18,7 @@
 #include "types/Struct_140851a00.h"
 #include "types/BSMusicManager.h"
 #include "types/BGSSaveLoadGame.h"
+#include "combat_behavior_trees.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 #include "types/NiRefObject.h"
@@ -40,15 +42,6 @@
 extern "C" void CombatManager_AddLocalActor(char* self, TESObjectREFR* obj);  // 140853180
 extern "C" void SpectatorPackage_AddThreatFromActorToCombatTarget(char* self, Actor* actor);  // 1407c1530
 namespace {
-// Struct_140851200_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140851200_base_2 {
-    unsigned char _pad_0[0x4C];
-    unsigned char combatMusicStopTimer[0x8];           // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char combatMusicUpdateTimer[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140851200_base_2) == 0x58, "Struct_140851200_base_2 layout");
-}
-namespace {
 // Struct_140851200_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851200_base {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -69,18 +62,6 @@ extern "C" char DAT_141953fe0[];
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" void* CombatManager_InitializeData(void* p);  // 1408512d0
 struct CombatGroup;
-namespace {
-// Struct_140851910_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140851910_self {
-    unsigned char _pad_0[0x8];
-    void* combatGroupsBase;                        // 08  src: GUESS (low) (field of CombatManager)
-    unsigned char _pad_10[0x2];
-    unsigned short combatGroupCount;               // 12  src: GUESS (medium)
-    unsigned char _pad_14[0x14];
-    void* threatMap;                        // 28  src: GUESS (low) (field of CombatManager)
-};
-static_assert(sizeof(Struct_140851910_self) == 0x30, "Struct_140851910_self layout");
-}
 extern "C" bool sub_1408197f0(void* item /* src: GUESS (medium) */) throw(...);
 extern "C" void CombatGroup_Update(CombatGroup* item /* src: GUESS (medium) */) throw(...);  // 140818570
 extern "C" float VATS_GetPlayerUpdateMult(void* self /* src: GUESS (medium) */) throw(...);  // 1408082d0
@@ -90,14 +71,6 @@ extern "C" float DAT_143275608;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_1431a5720;
 struct TESForm;
-namespace {
-// Struct_140851a00_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140851a00_self_2 {
-    unsigned char _pad_0[0x12];
-    unsigned short groupCount;               // 12  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140851a00_self_2) == 0x14, "Struct_140851a00_self_2 layout");
-}
 namespace {
 // Struct_140851a00_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140851a00_cursor {
@@ -120,29 +93,12 @@ extern "C" float DAT_1420a5060;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" char** DAT_1431a57a0;
 namespace {
-// Struct_140851c70_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140851c70_v {
-    unsigned char _pad_0[0x28];
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140851c70_v) == 0x2C, "Struct_140851c70_v layout");
-}
-namespace {
 // Struct_140851c70_timerObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140851c70_timerObj {
     unsigned char _pad_0[0x4C];
     float deltaTime;                        // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140851c70_timerObj) == 0x50, "Struct_140851c70_timerObj layout");
-}
-namespace {
-// Struct_140851c70_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140851c70_r {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x138];         // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* timerObj;                       // 160  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140851c70_r) == 0x168, "Struct_140851c70_r layout");
 }
 namespace {
 // Struct_140851c70_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -232,14 +188,6 @@ extern "C" bool CombatGroup_SplitGroup(void* key, void* cur);  // 1408198e0
 extern "C" void CombatGroup_RemoveAllMembers(void* cur);  // 140819730
 extern "C" void CombatGroup_RemoveTarget_18bd0(CombatGroup*, TESObjectREFR*);  // 140818bd0
 namespace {
-// Struct_140852560_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140852560_items_el {
-    unsigned int targetHandle;                 // 00  src: GUESS (medium)
-    unsigned char _pad_4[0xA4];
-};
-static_assert(sizeof(Struct_140852560_items_el) == 0xA8, "Struct_140852560_items_el layout");
-}
-namespace {
 // Struct_140852560_owner_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140852560_owner_el {
     unsigned int memberHandle;                 // 00  src: GUESS (medium)
@@ -327,19 +275,6 @@ struct Struct_140852df0_unk20_el {
 };
 static_assert(sizeof(Struct_140852df0_unk20_el) == 0xC, "Struct_140852df0_unk20_el layout");
 }
-namespace {
-// Struct_140852df0_self: the part of an object this function uses; src: SHAPE (a view, used as CombatManager by the code it comes from or goes to, field names from there)
-struct Struct_140852df0_self {
-    unsigned char _pad_0[0x8];
-    char* combatGroupsBase;                        // 08
-    unsigned char _pad_10[0x2];
-    unsigned short combatGroupCount;               // 12  src: GUESS (medium)
-    unsigned char _pad_14[0x34];
-    float combatMusicStartedTimeStamp;                        // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_140852df0_self) == 0x50, "Struct_140852df0_self layout");
-}
 // CombatState in sub_140852df0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" unsigned Actor_RequestDetectionLevel(char* self, Actor* b, int c);  // 1406a2520
 extern "C" float Actor_CalculateCombatStrength(char* self, float x);  // 1406c9130
@@ -372,19 +307,6 @@ struct RefGuard_140852df0 {
 
 }
 struct TESObjectREFR;
-namespace {
-// Struct_140853270_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140853270_tbl {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned int freeCount;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* sentinel;                        // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140853270_tbl) == 0x30, "Struct_140853270_tbl layout");
-}
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
@@ -643,18 +565,6 @@ struct EventData {
 };
 
 }
-namespace {
-// Struct_1408540a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatManager by the code it comes from or goes to, field names from there)
-struct Struct_1408540a0_self {
-    unsigned char _pad_0[0x8];
-    char* combatGroupsBase;                        // 08
-    unsigned char _pad_10[0x2];
-    unsigned short groupCount;               // 12  src: GUESS (medium)
-    unsigned char _pad_14[0x48];
-    unsigned int combatantCount;        // 5C  // src: FO4_PDB (confidence: medium) (CombatManager::uiCombatantCount)
-};
-static_assert(sizeof(Struct_1408540a0_self) == 0x60, "Struct_1408540a0_self layout");
-}
 extern "C" void CombatGroup_FinishLoadGame_20ab0(Struct_140818d90* obj, void* arg);  // 140820ab0
 namespace {
 // Struct_140854120_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -685,32 +595,7 @@ static_assert(sizeof(Struct_140854120_found) == 0x28, "Struct_140854120_found la
 struct BSMusicManager;
 extern "C" void CombatGroup_StopCombat(void* p);  // 1408195c0
 extern "C" void CombatManager_ClearData(NiTPrimitiveArray* p);  // 1408514f0
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143254a78;
-extern "C" int DAT_143204980;
-extern "C" char DAT_143204950[];
-extern "C" char DAT_1420b3f78[];
-namespace {
-// Struct_140851710_obj_2: the part of an object this function uses; src: SHAPE (a view, used as CombatManager by the code it comes from or goes to, field names from there)
-struct Struct_140851710_obj_2 {
-    unsigned char _pad_0[0x4C];
-    unsigned char combatMusicStopTimer[0x8];           // 4C  src: SHAPE (embedded object: address only)
-    unsigned char combatMusicUpdateTimer[0x4];           // 54  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140851710_obj_2) == 0x58, "Struct_140851710_obj_2 layout");
-}
-namespace {
-// Struct_140851710_DAT_143204950: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140851710_DAT_143204950 {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-};
-static_assert(sizeof(Struct_140851710_DAT_143204950) == 0x30, "Struct_140851710_DAT_143204950 layout");
-}
 namespace {
 // Struct_140851710_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851710_obj {
@@ -733,10 +618,6 @@ extern "C" long long sub_140866220(void);
 extern "C" void InitCollisionPairDispatchTable(void);  // 140566ec0
 extern "C" void sub_140816f00(void);
 extern "C" void CombatBehaviorTreeManager_Init(void* p);  // 140874720
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void sub_141790dc0(void);
 namespace {
 // Struct_140852450_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140852450_self {
@@ -794,24 +675,6 @@ struct Struct_140853970_cur {
 };
 static_assert(sizeof(Struct_140853970_cur) == 0x18, "Struct_140853970_cur layout");
 }
-namespace {
-// Struct_140853970_record: a record only this function uses, as far as it is known; src: SHAPE (used as CombatManager by the code it comes from or goes to, field names from there)
-struct Struct_140853970_record {
-    unsigned char _pad_0[0x8];
-    char* combatGroupsBase;                        // 08
-    unsigned char _pad_10[0x2];
-    unsigned short groupCount;               // 12  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    Struct_140853970_unk20* localActorTargetingMap;                        // 20
-    void* threatMap;                        // 28
-    unsigned char _pad_30[0x18];
-    unsigned char combatMusicStartedTimeStamp[0x4]; // 48  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatManager::fCombatMusicStartedTimeStamp)
-    unsigned char combatMusicStopTimer[0x8]; // 4C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicStopTimer)
-    unsigned char combatMusicUpdateTimer[0xC]; // 54  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicUpdateTimer)
-    unsigned char nextGroupID[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatManager)
-};
-static_assert(sizeof(Struct_140853970_record) == 0x68, "Struct_140853970_record layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned m, unsigned z);  // 140639f00
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned long long v, unsigned long long off, void* a4);  // 140639de0
@@ -862,8 +725,8 @@ NiTPrimitiveArray* CombatManager::Construct_140851200() {
     BSReadWriteLock_ctor(&base->localActorLock);  // init embedded member at +0x18
     base->unk40 = 0;
     base->combatMusicStartedTimeStamp = 0xFF7FFFFF;  // -FLT_MAX sentinel
-    *(long long*)((Struct_140851200_base_2*)base)->combatMusicStopTimer = 0;
-    *(long long*)((Struct_140851200_base_2*)base)->combatMusicUpdateTimer = 0;
+    *(long long*)&((CombatManager*)base)->combatMusicStopTimer = 0;
+    *(long long*)&((CombatManager*)base)->combatMusicUpdateTimer = 0;
     base->combatantCount = 0;
     base->nextGroupID = 1;
     CombatManager_InitializeData(self);  // post-init hook
@@ -875,12 +738,12 @@ NiTPrimitiveArray* CombatManager::Construct_140851200() {
 // body: MUDCRAB (unmapped/support/CombatManager_851910.cpp)
 void CombatManager::Update(bool skipCallbacks /* src: GUESS (low) */) throw(...) {
     SKD_FN(140851910);
-    Struct_140851910_self* self /* src: GUESS (medium) */ = (Struct_140851910_self*)this;
+    CombatManager* self /* src: GUESS (medium) */ = this;
     // Tag 0x74 is active for every call made below.
     AutoMemContext scope(MC_AI_COMBAT);  // src: GUESS (medium)
     if (!skipCallbacks) {
         // Count is a 16-bit field at +0x12; entries live in the array at +0x08.
-        for (unsigned int i = 0; i < self->combatGroupCount; ++i) {  // src: GUESS (medium)
+        for (unsigned int i = 0; i < self->combatGroupsSize; ++i) {  // src: GUESS (medium)
             CombatGroup* item = ((CombatGroup**)self->combatGroupsBase)[i];  // src: GUESS (medium)
             if (item && !sub_1408197f0(item))
                 CombatGroup_Update(item);
@@ -896,7 +759,7 @@ void CombatManager::Update(bool skipCallbacks /* src: GUESS (low) */) throw(...)
 void CombatManager::UpdateMainThread(char skipExtra /* src: GUESS (low) */) {
     SKD_FN(140851a00);
     CombatManager* self /* src: GUESS (medium) */ = this;
-  unsigned count = ((Struct_140851a00_self_2*)self)->groupCount;  // src: GUESS (medium)
+  unsigned count = self->combatGroupsSize;  // src: GUESS (medium)
   if (count) {
     unsigned i = 0;  // src: GUESS (medium)
     do {
@@ -904,21 +767,21 @@ void CombatManager::UpdateMainThread(char skipExtra /* src: GUESS (low) */) {
       if (entry && ((bool (*)(void* e))sub_1408197f0)(entry)) {
         CombatGroup_dtor_18310(entry);
         operator_delete_sized(entry);
-        if (i < ((Struct_140851a00_self_2*)self)->groupCount) {
+        if (i < self->combatGroupsSize) {
           if (*ARRAY_ELEMENT(void*, self->combatGroupsBase, i))
             --self->combatGroupsESize;
         } else {
-          ((Struct_140851a00_self_2*)self)->groupCount = i + 1;
+          self->combatGroupsSize = i + 1;
         }
         *ARRAY_ELEMENT(void*, self->combatGroupsBase, i) = 0;
       }
       ++i;
     } while (i < count);
     if (!self->combatGroupsESize) {
-      if (((Struct_140851a00_self_2*)self)->groupCount) {
+      if (self->combatGroupsSize) {
         Opaque_140851910_arr* oldArray = (Opaque_140851910_arr*)self->combatGroupsBase;  // src: GUESS (medium)
         self->combatGroupsBase = 0;
-        self->unk10 = 0;
+        (*(uint32_t*)&self->combatGroupsMaxSize) = 0;
         crt_NiFree((const char*)oldArray);
       }
       Struct_140851a00* subOwner = (Struct_140851a00*)self->localActorTargetingMap;  // src: GUESS (low)
@@ -1000,12 +863,12 @@ void CombatManager::UpdateLowMovement() {
             unsigned handle = *(unsigned*)((char*)bucket->members + off);  // src: GUESS (medium) (ref handle)
             RefGuard ref = { nullptr };
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &ref.p);
-            Struct_140851c70_r* r = (Struct_140851c70_r*)ref.p;  // src: GUESS (medium) (resolved ref)
+            Actor* r = (Actor*)ref.p;  // src: GUESS (medium) (resolved ref)
             if (r) {
-                Struct_140851c70_timerObj* timerObj = (Struct_140851c70_timerObj*)r->timerObj;  // src: GUESS (medium) (per-ref timer owner)
+                Struct_140851c70_timerObj* timerObj = (Struct_140851c70_timerObj*)r->combatController;  // src: GUESS (medium) (per-ref timer owner)
                 if (timerObj && timerObj->deltaTime > 0.0f) {
                     RefGuard tmp = { (char*)r };
-                    _InterlockedIncrement((volatile long*)&r->refCount);
+                    _InterlockedIncrement((volatile long*)&r->_refCount);
                     tmp.p = ref.p;
 
                     IAllocatorFunctor func;
@@ -1015,13 +878,13 @@ void CombatManager::UpdateLowMovement() {
                     func.vt = vtbl_1417e1408;
 
                     if (idx != 0xFFFFFFFFu) {
-                        Struct_140851c70_v* v = (Struct_140851c70_v*)tmp.p;  // src: GUESS (medium) (ref being stored)
+                        Actor* v = (Actor*)tmp.p;  // src: GUESS (medium) (ref being stored)
                         if (v)
-                            _InterlockedIncrement((volatile long*)&v->refCount);
+                            _InterlockedIncrement((volatile long*)&v->_refCount);
                         char** d = arr.data();  // src: GUESS (medium) (array storage)
                         d[idx] = (char*)v;
                         if (v)
-                            _InterlockedIncrement((volatile long*)&v->refCount);
+                            _InterlockedIncrement((volatile long*)&v->_refCount);
                         d[idx] = (char*)v;
                         ReleaseRef((char*)v);
                     }
@@ -1132,7 +995,7 @@ bool CombatManager::GetWanttoHelpGroup(Actor* actor /* src: GUESS (medium) */, A
 
     unsigned count1 = subObj->count;
     for (unsigned i = 0; i < count1; ++i) {
-        unsigned handle = ((Struct_140852560_items_el*)subObj->items)[(uintptr_t)i].targetHandle;
+        unsigned handle = ((CombatTarget*)subObj->items)[(uintptr_t)i].targetHandle.value;
         char* out = nullptr;
         RefGuard_140852560 g{nullptr};
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &out);
@@ -1280,14 +1143,14 @@ void CombatManager::UpdateCombatMusic() {
 // sub_140852df0: evaluates condition across array of elements in self (+0x08/+0x12) against player singleton
 bool CombatManager::ShouldPlayCombatMusic() {
     SKD_FN(140852df0);
-    Struct_140852df0_self* self /* src: GUESS (high) */ = (Struct_140852df0_self*)this;
+    CombatManager* self /* src: GUESS (high) */ = this;
     bool done = false;                                   // src: GUESS (high) set to break the element loop
     bool fieldNonZero = self->combatMusicStartedTimeStamp != kFloat_NegMax; // src: GUESS (low) compares a float field against a constant
     float accumWeight = 0.0f;                            // src: GUESS (low) accumulated in the second branch
     bool hasMatch = false;                               // src: GUESS (medium) set once a linked ref passes the check
     float threshold = Actor_CalculateCombatStrength((*(char**)&g_pPlayer), kFloat_Neg1); // src: GUESS (low) scaled reference value
 
-    for (unsigned int i = 0; i < self->combatGroupCount; ++i) { // src: GUESS (medium) i indexes the element array
+    for (unsigned int i = 0; i < self->combatGroupsSize; ++i) { // src: GUESS (medium) i indexes the element array
         if (done)
             break;
         CombatGroup* elem = (CombatGroup*)((char**)self->combatGroupsBase)[i]; // src: GUESS (medium) element pointer from array at +0x08
@@ -1366,10 +1229,10 @@ void CombatManager::RemoveLocalActor(TESObjectREFR* refr /* src: GUESS (medium) 
         key = BSUntypedPointerHandle_16_10_hNull;
     }
 
-    Struct_140853270_tbl* tbl = (Struct_140853270_tbl*)table->localActorTargetingMap;  // src: GUESS (medium) (bucket table object pointed to by +0x20)
+    clib::BSTScatterTable* tbl = (clib::BSTScatterTable*)table->localActorTargetingMap;  // src: GUESS (medium) (bucket table object pointed to by +0x20)
     BSCRC32_CRC_4Bytes(&tmp, key);
 
-    Entry* buckets = (Entry*)tbl->buckets;  // src: GUESS (medium) (bucket array)
+    Entry* buckets = (Entry*)tbl->entries;  // src: GUESS (medium) (bucket array)
     if (buckets) {
         uint32_t mask = tbl->capacity - 1;  // src: GUESS (medium) (bucket count minus one)
         Entry* cur = &buckets[tmp & mask];  // src: GUESS (medium) (bucket head for hash)
@@ -1401,7 +1264,7 @@ void CombatManager::RemoveLocalActor(TESObjectREFR* refr /* src: GUESS (medium) 
                 }
                 next->next = nullptr;
             }
-            ++tbl->freeCount;
+            ++tbl->free;
         }
     }
 }
@@ -1551,7 +1414,7 @@ void CombatManager::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
             Actor* actor = (Actor*)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420df628, 0);
             unsigned handle;
             if (actor && (actor->_refCount & 0x3FF) == 0) {
-                handle = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
+                handle = (*&BSUntypedPointerHandle_16_10_hNull);
             } else {
                 ((unsigned* (*)(unsigned* param_1, TESObjectREFR* param_2))BSPointerHandleManager_GetHandle)(&handle, actor);
             }
@@ -1579,14 +1442,14 @@ void CombatManager::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
 // Iterates a u16-counted pointer array at +0x8, calls sub_140820ab0 on each entry and accumulates entry+0x30 into +0x5c.
 void CombatManager::FinishLoadGame(BGSLoadGameBuffer* arg /* src: GUESS (low) */) {
     SKD_FN(1408540a0);
-    Struct_1408540a0_self* self = (Struct_1408540a0_self*)this;
+    CombatManager* self = this;
     unsigned int index = 0;  // src: GUESS (high)
     self->combatantCount = 0;
-    for (; index < self->groupCount; index = index + 1) {
+    for (; index < self->combatGroupsSize; index = index + 1) {
         Struct_140818d90* entry = (Struct_140818d90*)*(char**)(self->combatGroupsBase + index * 8);  // src: GUESS (medium)
         if (entry) {
             CombatGroup_FinishLoadGame_20ab0(entry, arg);
-            self->combatantCount += entry->memberCount;
+            (*(unsigned int*)&self->combatantCount) += entry->memberCount;
         }
     }
 }
@@ -1655,8 +1518,8 @@ void CombatManager::Init() {
         BSReadWriteLock_ctor(&obj->localActorLock);
         obj->unk40 = 0;
         obj->combatMusicStartedTimeStamp = 0xff7fffff;
-        *(unsigned long long*)((Struct_140851710_obj_2*)obj)->combatMusicStopTimer = 0;
-        *(unsigned long long*)((Struct_140851710_obj_2*)obj)->combatMusicUpdateTimer = 0;
+        *(unsigned long long*)&((CombatManager*)obj)->combatMusicStopTimer = 0;
+        *(unsigned long long*)&((CombatManager*)obj)->combatMusicUpdateTimer = 0;
         obj->combatantCount = 0;
         obj->nextGroupID = 1;
         CombatManager_InitializeData(obj);
@@ -1667,18 +1530,7 @@ void CombatManager::Init() {
     sub_140866220();
     InitCollisionPairDispatchTable();
     sub_140816f00();
-    if (CombatBehaviorTree_ctor_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&CombatBehaviorTree_ctor_guard);
-        if (CombatBehaviorTree_ctor_guard == -1) {
-            *(unsigned long long*)((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk0C = 0;   // DAT_14320495c
-            ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk14 = 0;             // DAT_143204964
-            ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->sentinel = CombatBehaviorTree_ctor_static_data;    // DAT_143204968
-            ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk28 = 0;   // DAT_143204978
-            crt_atexit(sub_141790dc0);
-            crt_Init_thread_footer(&CombatBehaviorTree_ctor_guard);
-        }
-    }
-    CombatBehaviorTreeManager_Init(g_CombatBehaviorTreeManager_func_data);
+    CombatBehaviorTreeManager_Init(GetCombatBehaviorTrees());
     tls_memContext = oldTag;
 }
 
@@ -1713,7 +1565,7 @@ float CombatManager::GetStealthPoints(Actor* apTarget /* name src: FO4_PDB */) {
 // published through TLS slot +0x690 and a second marker through +0x698 while it runs.
 long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */) {
     SKD_FN(140853970);
-    Struct_140853970_record* record /* src: GUESS (medium) */ = (Struct_140853970_record*)this;
+    CombatManager* record /* src: GUESS (medium) */ = this;
   ArrScope sc;  // src: GUESS (medium)
   *(__m128i*)(sc.arrA) = _mm_setzero_si128();
   ((Struct_140853970_arrA*)sc.arrA)->unk10 = 0;
@@ -1744,7 +1596,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
   unsigned count = 0;  // src: GUESS (medium)
   unsigned pos = saveBuf->StartVariableSizedValue();  // src: GUESS (medium)
   unsigned i = 0;  // src: GUESS (high)
-  if (record->groupCount) {
+  if (record->combatGroupsSize) {
     do {
       unsigned* e = *(unsigned**)(record->combatGroupsBase + 8ull * i);  // src: GUESS (medium)
       if (e) {
@@ -1754,7 +1606,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
         ++count;
       }
       ++i;
-    } while (i < record->groupCount);
+    } while (i < record->combatGroupsSize);
   }
   BGSSaveGameBuffer_WriteVariableSizedInt(saveBuf, count, pos, 0);
   CombatThreatMap_SaveGame(record->threatMap, saveBuf, 0, 0);
@@ -1765,9 +1617,9 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
 
   Struct_140853970_cur* cur = 0;  // src: GUESS (medium)
   char* end = 0;  // src: GUESS (medium)
-  char* base = record->localActorTargetingMap->unk28;  // src: GUESS (medium)
+  char* base = ((Struct_140853970_unk20 *)record->localActorTargetingMap)->unk28;  // src: GUESS (medium)
   if (base) {
-    end = base + 0x18ull * record->localActorTargetingMap->unk0C;
+    end = base + 0x18ull * ((Struct_140853970_unk20 *)record->localActorTargetingMap)->unk0C;
     bool hit = false;  // src: GUESS (high)
     cur = (Struct_140853970_cur*)base;
     do {
@@ -1794,7 +1646,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
       ++cur;
     } while ((char*)cur < end && !cur->next);
   }
-  AITimeStamp_SaveGame((float*)&record->combatMusicStartedTimeStamp, saveBuf);
+  AITimeStamp_SaveGame(&record->combatMusicStartedTimeStamp, saveBuf);
   AITimer_SaveGame((float*)&record->combatMusicStopTimer, saveBuf);
   AITimer_SaveGame((float*)&record->combatMusicUpdateTimer, saveBuf);
   *slot698 = 0;

@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "types/PackageList__IPackageVisitor.h"
 #include "global_names.h"  // global names
-extern "C" void PackageList_FreePackageList(Struct_1404a2c50* self /* src: GUESS (low) */);
+extern "C" void PackageList_FreePackageList(Struct_1404a2c50* self /* src: GUESS (low) */) throw(...);
 extern "C" long long sub_1404a3040(Struct_1404a2c50* self /* src: GUESS (low) */);
 struct MemoryManager;
 struct Opaque_1404a2670_value;
@@ -39,13 +39,10 @@ static_assert(sizeof(Struct_1404a2ff0_list) == 0x10, "Struct_1404a2ff0_list layo
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 
 // sub_1404a2620  name: PackageList::~PackageList  // src: FO4_PDB (??1PackageList@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 11.6)
-long long PackageList::Destruct_1404a2620() {
+long long PackageList::Destruct_1404a2620() noexcept {
     SKD_FN(1404a2620);
-    Struct_1404a2c50* self /* src: GUESS (low) */ = (Struct_1404a2c50*)this;
-    try {
-        PackageList_FreePackageList(self);
-    } catch (...) { throw; }
-    return sub_1404a3040(self);
+    PackageList_FreePackageList((Struct_1404a2c50*)this);
+    return sub_1404a3040((Struct_1404a2c50*)this);
 }
 
 // sub_1404a2670  name: PackageList::AddPackage  // src: FO4_PDB (?AddPackage@PackageList@@QEAAXPEAVTESPackage@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 2.5 above the next one)

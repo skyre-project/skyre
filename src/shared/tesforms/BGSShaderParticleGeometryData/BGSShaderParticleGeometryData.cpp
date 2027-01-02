@@ -1,6 +1,7 @@
 // BGSShaderParticleGeometryData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSShaderParticleGeometryData.h
 #include "types/NiRefObject.h"
+#include "types/NiPoint3.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiShadeProperty.h"
 #include "types/BSParticleShaderSnowEmitter.h"
@@ -24,15 +25,6 @@
 #include "types/NiCamera.h"
 #include "free_global_block.h"
 #include <math.h>
-
-namespace {
-// Struct_14029f130_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14029f130_threadBlock {
-    unsigned char _pad_0[0x768];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14029f130_threadBlock) == 0x76C, "Struct_14029f130_threadBlock layout");
-}
 
 // NiSourceTexture in sub_14029f4e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
@@ -59,20 +51,6 @@ struct Struct_14029f4e0_DAT_1420cee1e {
 };
 static_assert(sizeof(Struct_14029f4e0_DAT_1420cee1e) == 0x8, "Struct_14029f4e0_DAT_1420cee1e layout");
 }
-
-namespace {
-// Struct_14029f370_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14029f370_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int size;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14029f370_arr) == 0x14, "Struct_14029f370_arr layout");
-}
-
-// Opaque_14029f4e0_posBuf: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14029f4e0_posBuf;
 
 // Opaque_14029f4e0_uvBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14029f4e0_uvBuf;
@@ -256,7 +234,6 @@ long long BGSShaderParticleGeometryData::Construct() {
 }
 
 // sub_14029f0b0  name: BGSShaderParticleGeometryData::~BGSShaderParticleGeometryData  // src: LE_MAP (??1BGSShaderParticleGeometryData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14029f0b0: BGSShaderParticleGeometryData-style dtor body (vtbl store, member teardown, tail-free).
 void** BGSShaderParticleGeometryData::Destruct_14029f0b0() {
     SKD_FN(14029f0b0);
     // Reset the vtable pointer to the base class vtable before tearing members down.
@@ -311,8 +288,8 @@ unsigned int BGSShaderParticleGeometryData::Load_14029f130(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {
-                Struct_14029f130_threadBlock* threadBlock = (Struct_14029f130_threadBlock*)tls[tlsIndex];  // src: GUESS (medium) (per-thread block from TLS)
-                unsigned* tlsSlot = &threadBlock->allocTag;  // src: GUESS (low) (flag slot saved and restored around the read)
+                ModuleTlsBlock* threadBlock = tls[tlsIndex];  // src: GUESS (medium) (per-thread block from TLS)
+                unsigned* tlsSlot = &threadBlock->memContext;  // src: GUESS (low) (flag slot saved and restored around the read)
                 unsigned oldValue = *tlsSlot;  // src: GUESS (medium) (value to restore after the read)
                 *tlsSlot = 0x65;
                 char* editorIdBuf;  // src: GUESS (medium) (heap buffer for the editor ID string)
@@ -359,7 +336,7 @@ unsigned int BGSShaderParticleGeometryData::Load_14029f130(TESFile* mod) {
 // others 0 (the "Undefined data type" BSString branch is kept as retail has it; no id in 0..11 reaches it).
 void BGSShaderParticleGeometryData::InitializeData() {
     SKD_FN(14029f370);
-    Struct_14029f370_arr* arr = (Struct_14029f370_arr*)&this->data;  // src: GUESS (medium) {data +0, capacity +8, size +0x10}
+    clib::BSTArray<void>* arr = &this->data;  // src: GUESS (medium) {data +0, capacity +8, size +0x10}
     unsigned size = arr->size;  // src: GUESS (medium) current element count
     bool ok = true;  // src: GUESS (medium) grow succeeded
     if (size != 0xc) {
@@ -408,7 +385,7 @@ void BGSShaderParticleGeometryData::ClearData() {
 // (Rain type != 1, Snow type 1) with its random seed table, and publishes the shape through outShape.
 void BGSShaderParticleGeometryData::CreateShaderGeometry(float scale /* src: GUESS (low) */, float rotAngle /* src: GUESS (low) */, void** outShape /* src: GUESS (medium) */) {
     SKD_FN(14029f4e0);
-    Opaque_14029f4e0_posBuf* posBuf = (Opaque_14029f4e0_posBuf*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0xBB80, 8);  // src: GUESS (medium)
+    NiPoint3* posBuf = (NiPoint3*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0xBB80, 8);  // src: GUESS (medium)
     Opaque_14029f4e0_uvBuf* uvBuf = (Opaque_14029f4e0_uvBuf*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0x7D00, 8);  // src: GUESS (medium)
     Opaque_14029f4e0_vecBuf* vecBuf = (Opaque_14029f4e0_vecBuf*)MemoryManager::Instance().GetThreadScrapHeap(0)->Allocate(0xFA00, 8);  // src: GUESS (medium)
     unsigned short* indexBuf = (unsigned short*)MemoryManager::Instance().Allocate(0x2EE0, 0, false);  // src: GUESS (medium)

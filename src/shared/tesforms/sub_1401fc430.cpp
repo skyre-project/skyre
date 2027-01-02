@@ -10,20 +10,10 @@ struct Struct_1401fc430_holder {
 static_assert(sizeof(Struct_1401fc430_holder) == 0x8, "Struct_1401fc430_holder layout");
 }
 
-namespace {
-// Struct_1401fc430_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401fc430_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESForm)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401fc430_obj) == 0x18, "Struct_1401fc430_obj layout");
-}
 extern "C" int sub_1401fc430(Struct_1401fc430_holder* holder /* src: GUESS (low) */) {
-    Struct_1401fc430_obj* obj = (Struct_1401fc430_obj*)holder->form;  // src: GUESS (medium)
+    TESForm* obj = (TESForm*)holder->form;  // src: GUESS (medium)
     // Bit 3 of the flags word at +0x10 gates the vfunc call at slot +0x98.
     if (((obj->formFlags >> 3) & 1) == 0)
-        ((TESForm*)obj)->InitItemImpl();
+        obj->InitItemImpl();
     return 1;
 }

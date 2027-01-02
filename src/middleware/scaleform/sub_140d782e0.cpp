@@ -4,14 +4,6 @@
 #include "types/GFxStream.h"
 #include "global_names.h"
 
-namespace {
-// Struct_140d782e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d782e0_self {
-    unsigned char _pad_0[0x40];
-    unsigned char tagEndPositions[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d782e0_self) == 0x48, "Struct_140d782e0_self layout");
-}
 extern "C" bool GFxStream_PopulateBuffer(GFxStream* self, int need);  // 140d78540
 extern "C" void GFxLogBase_LogParse_634c0(char* self, const void* p, unsigned int a, unsigned int b, unsigned int c);  // 140d634c0
 extern "C" char DAT_141a2dad0[];
@@ -55,7 +47,7 @@ extern "C" unsigned int sub_140d782e0(GFxStream* self, unsigned int* out /* src:
     if ((self->ParseFlags & 1) != 0)
         GFxLogBase_LogParse_634c0((char*)self, str_TagTypeTagLengthOffset, result, tagLength, tagPosition);
     unsigned int idx = self->TagStackEntryCount;
-    ((unsigned int*)(((Struct_140d782e0_self*)self)->tagEndPositions))[(size_t)idx] = (unsigned int)tagLength + self->Pos + (unsigned int)self->FilePos - (unsigned int)self->DataSize;
+    ((unsigned int*)(&self->TagStack))[(size_t)idx] = (unsigned int)tagLength + self->Pos + (unsigned int)self->FilePos - (unsigned int)self->DataSize;
     ++self->TagStackEntryCount;
     return result;
 }

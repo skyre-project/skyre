@@ -18,17 +18,18 @@ static __forceinline void* EnvironmentOf(GFxSprite* sprite) {
 }
 
 extern "C" bool sub_140d4b430(GFxMovieRoot* self, const char* functionName, GFxValue* result, const char* argumentFormat, char* arguments) {
-    if (!self->pLevel0Movie)
-        return false;
-    gfx::Value value;
-    value.type = gfx::kUndefined;
+    if (self->pLevel0Movie) {
+        gfx::Value value;
+        value.type = gfx::kUndefined;
 
-    const bool hasAliases = self->pInvokeAliases != 0;
-    GFxMovieRoot__InvokeAliasInfo* alias = hasAliases ? GFxMovieRoot_ResolveInvokeAlias(self, functionName) : nullptr;
-    const bool isOk = alias ? GFxMovieRoot_InvokeAliasArgs(self, functionName, alias, &value, argumentFormat, arguments)
-                            : GFxSprite_InvokeArgs(self->pLevel0Movie, functionName, &value, argumentFormat, arguments);
-    if (isOk && result)
-        GFxMovieRoot_ASValue2GFxValue(self, EnvironmentOf(self->pLevel0Movie), &value, result);
-    GASValue_dtor(&value);
-    return isOk;
+        const bool hasAliases = self->pInvokeAliases != 0;
+        GFxMovieRoot__InvokeAliasInfo* alias = hasAliases ? GFxMovieRoot_ResolveInvokeAlias(self, functionName) : nullptr;
+        const bool isOk = alias ? GFxMovieRoot_InvokeAliasArgs(self, functionName, alias, &value, argumentFormat, arguments)
+                                : GFxSprite_InvokeArgs(self->pLevel0Movie, functionName, &value, argumentFormat, arguments);
+        if (isOk && result)
+            GFxMovieRoot_ASValue2GFxValue(self, EnvironmentOf(self->pLevel0Movie), &value, result);
+        GASValue_dtor(&value);
+        return isOk;
+    }
+    return false;
 }

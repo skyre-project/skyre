@@ -26,15 +26,6 @@ struct Struct_140407bc0_next {
 };
 static_assert(sizeof(Struct_140407bc0_next) == 0x10, "Struct_140407bc0_next layout");
 }
-namespace {
-// Struct_140407920_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140407920_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    Struct_140407920_node* next;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140407920_node) == 0x18, "Struct_140407920_node layout");
-}
 extern "C" char DAT_141867ed0[];
 extern "C" char DAT_141867ef0[];
 extern "C" char DAT_141867f48[];
@@ -61,8 +52,8 @@ void** TESTrapListener::Destruct_140407920() {
     (*(void**)this) = TESTrapListener_vftable;
     (*(void**)((char*)(this) + 0x10)) = TESTrapListener_vftable_bhkTrapListener;
     this->__vftable_hkpPhantomListener_ = TESTrapListener_vftable_hkpPhantomListener;
-    Struct_140407920_node* node = (Struct_140407920_node*)this->triggerHead;  // src: GUESS (medium) head of listener list
-    Struct_140407920_node* next;  // src: GUESS (medium) next list node
+    TrapListenerNode* node = this->triggerHead;  // src: GUESS (medium) head of listener list
+    TrapListenerNode* next;  // src: GUESS (medium) next list node
     // walk the listener list, destroying each node (deleting flag 1)
     if (node) {
         do {

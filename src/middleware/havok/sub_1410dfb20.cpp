@@ -1,6 +1,7 @@
 // name: hkpCharacterRigidBodyListener::processCollisionEntries  // src: GUESS (confidence: low) (goes through the contact atoms of the character's body and calls the listener for active ones; CharacterCallback calls it)
 // sub_1410dfb20: iterates constraint atoms from hkpConstraintData and invokes visitor callback on active entries
 #include "types/ahkpWorld.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpCharacterRigidBody.h"
 #include <windows.h>
 #include <stdint.h>
@@ -13,15 +14,6 @@ struct Struct_1410dfb20_elem {
     unsigned char _pad_0[0x8];
     char* rigidBody;  // 08  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_1410dfb20_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410dfb20_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410dfb20_DAT_1420bce08) == 0x28, "Struct_1410dfb20_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -141,7 +133,7 @@ extern "C" void sub_1410dfb20(void* listener /* src: GUESS (medium) */, ahkpWorl
 
                 subArr.size = 0;
                 if (subArr.capacityAndFlags >= 0) {
-                    (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410dfb20_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+                    (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         &hkContainerHeapAllocator_s_alloc,
                         subArr.data,
                         2u * (subArr.capacityAndFlags & 0x3FFFFFFFu));
@@ -154,7 +146,7 @@ extern "C" void sub_1410dfb20(void* listener /* src: GUESS (medium) */, ahkpWorl
 
     arr.size = 0;
     if (arr.capacityAndFlags >= 0) {
-        (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_1410dfb20_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             arr.data,
             (arr.capacityAndFlags & 0x3FFFFFFFu) << 4);

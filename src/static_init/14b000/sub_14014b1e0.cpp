@@ -7,20 +7,11 @@
 #include "types/EffectSetting.h"
 #include "mem_tag_ref_rwlock_assign.h"
 
-namespace {
-// Struct_14014b1e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14014b1e0_p {
-    unsigned char _pad_0[0x80];
-    short effectCount;                        // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14014b1e0_p) == 0x82, "Struct_14014b1e0_p layout");
-}
-
 extern "C" void BSSimpleList_Clear_4c970(void*, long long, long long);  // 14014c970
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void sub_14014b1e0(EffectSetting* self, long long* chain /* src: GUESS (low) */) throw(...) {
-    Struct_14014b1e0_p* p = (Struct_14014b1e0_p*)((long long)self);
+    EffectSetting* p = self;
     long long node = *(long long*)&self->counterEffects.next;
     while (node != 0) {
         long long* nextp = (long long*)(node + 8);
@@ -34,7 +25,7 @@ extern "C" void sub_14014b1e0(EffectSetting* self, long long* chain /* src: GUES
         *(long long*)&self->counterEffects.next = node;
     }
     *(long long*)&self->counterEffects.item = 0;
-    p->effectCount = 0;
+    p->data.numCounterEffects = 0;
 
     for (; chain != 0; chain = (long long*)chain[1]) {
         long long v = *chain;
@@ -51,6 +42,6 @@ extern "C" void sub_14014b1e0(EffectSetting* self, long long* chain /* src: GUES
             *(long long**)&self->counterEffects.next = n;
         }
         *(long long*)&self->counterEffects.item = v;
-        p->effectCount = (short)(p->effectCount + 1);
+        p->data.numCounterEffects = (short)(p->data.numCounterEffects + 1);
     }
 }

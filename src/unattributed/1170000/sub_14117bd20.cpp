@@ -3,26 +3,16 @@
 #include <windows.h>
 
 namespace {
-// Struct_14117bd20_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14117bd20_slot {
-    void* refObject;  // 00  src: GUESS (medium)
+// Struct_14117bd20_lockHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_14117bd20_lockHandle {
+    void* lock;  // 00  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_14117bd20_slot) == 0x8, "Struct_14117bd20_slot layout");
+static_assert(sizeof(Struct_14117bd20_lockHandle) == 0x8, "Struct_14117bd20_lockHandle layout");
 }
 
-// Opaque_14117bd20_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14117bd20_obj;
+extern "C" void RefCountImpl_Release(void* p) throw(...);  // 140cf3250
 
-// Opaque_14117bd20_ret: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14117bd20_ret;
-
-extern "C" void* RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void* sub_14117bd20(Struct_14117bd20_slot* slot /* src: GUESS (medium) */) throw(...) {
-    Opaque_14117bd20_ret* ret;  // src: GUESS (low) - uninitialised fallthrough value
-    {
-        Opaque_14117bd20_obj* obj = (Opaque_14117bd20_obj*)slot->refObject;  // src: GUESS (medium)
-        if (obj)
-            return RefCountImpl_Release(obj);
-        return ret;  // src: GUESS (low)
-    }
+// Scope-guard cleanup: releases the read lock only if it was actually taken.
+extern "C" void sub_14117bd20(Struct_14117bd20_lockHandle* lockHandle /* src: GUESS (low) */) noexcept {
+    if (lockHandle->lock != nullptr) RefCountImpl_Release(lockHandle->lock);
 }

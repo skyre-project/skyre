@@ -18,21 +18,6 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "skd_ints.h"
 
-namespace {
-// Struct_140191c00_fetchedRaw: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140191c00_fetchedRaw {
-    unsigned char _pad_0[0x20];
-    void* handleRef;  // 20  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1401918a0_g_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401918a0_g_obj {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1401918a0_g_obj) == 0x68, "Struct_1401918a0_g_obj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 // 14017ed00
 namespace {
@@ -65,19 +50,6 @@ struct RefRelease {
 }
 struct TESObjectCELL;
 extern "C" long long TESObjectCELL_SetWarnToLeave(TESObjectCELL* self, char v);  // 1402bf630
-namespace {
-// Struct_140191ce0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of DoorTeleportData at the same offsets
-struct Struct_140191ce0_self {
-    unsigned int linkedDoor;                 // 00  src: GUESS (medium)
-    unsigned char position[0x10];          // 04  src: GUESS (low) (field of DoorTeleportData)
-    float angleY;                        // 14  src: GUESS (low)
-    float angleZ;                        // 18  src: GUESS (low)
-    unsigned char tailByte;                // 1C  src: GUESS (low)
-    unsigned char _pad_1D[0x3];
-};
-static_assert(sizeof(Struct_140191ce0_self) == 0x20, "Struct_140191ce0_self layout");
-}
 struct TESFile;
 struct TESForm;
 extern "C" __declspec(dllimport) int __cdecl _finite(double);
@@ -159,7 +131,7 @@ TESForm* DoorTeleportData::GetTeleportCell() {
     TESForm* form = 0;  // src: GUESS (medium) resolved object, returned to caller
     RefG g;  // src: GUESS (medium) RAII guard releasing the resolved reference
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &g.obj);
-    if (g.obj) form = (TESForm*)(((Struct_1401918a0_g_obj*)g.obj)->parentCell);
+    if (g.obj) form = (TESForm*)(((TESObjectREFR*)g.obj)->parentCell);
     return form;
 }
 
@@ -194,7 +166,7 @@ void DoorTeleportData::SetConnectedCellsPublic(TESObjectREFR* ref /* src: GUESS 
         // The fetched object is a TESObjectREFR; its handle-ref refcount is released below.
         TESObjectREFR* fetched = fetchedRaw;  // src: GUESS (low)
         cell = fetched->parentCell;
-        BSHandleRefObject* handleObj = (BSHandleRefObject*)&(((Struct_140191c00_fetchedRaw*)fetched)->handleRef);  // src: GUESS (low)
+        BSHandleRefObject* handleObj = (BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(fetched)));  // src: GUESS (low)
         if ((_InterlockedDecrement((volatile long*)&fetched->_refCount) & 0x3ff) == 0)
             handleObj->DeleteThis();
     }
@@ -212,8 +184,7 @@ void DoorTeleportData::SetConnectedCellsPublic(TESObjectREFR* ref /* src: GUESS 
 // sub_140191ce0  name: DoorTeleportData::Load  // src: FO4_PDB (DoorTeleportData::Load, Diaphora partial match (Same rare constant, ratio 0.712), agrees with candidate rank 1)
 void DoorTeleportData::Load(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(140191ce0);
-    Struct_140191ce0_self* self /* src: GUESS (low) (destination object) */ = (Struct_140191ce0_self*)this;
-    if (!apFile || (unsigned)apFile->GetCurrentSubRecordType() != 0x4C455458) return;
+    if (!apFile || apFile->GetCurrentSubRecordType() != 0x4C455458) return;
     union {
         unsigned long long q[4];
         unsigned u[8];
@@ -237,12 +208,12 @@ void DoorTeleportData::Load(TESFile* apFile /* name src: FO4_PDB */) {
     }
     __m128i block16 = _mm_loadu_si128((const __m128i*)&xtel.u[1]);  // src: GUESS (medium) (16-byte block at payload +4)
     float tailFloat6 = xtel.f[6];  // src: GUESS (medium) (dword at payload +0x18)
-    self->linkedDoor = xtel.u[0];
+    this->linkedDoor = xtel.u[0];
     unsigned char tailByte = xtel.b[0x1c];  // src: GUESS (medium) (byte at payload +0x1c)
-    _mm_storeu_si128((__m128i*)&self->position, block16);
-    self->angleY = xtel.f[5];
-    self->angleZ = tailFloat6;
-    self->tailByte = tailByte;
+    _mm_storeu_si128((__m128i*)&this->position, block16);
+    this->rotation.y = xtel.f[5];
+    this->rotation.z = tailFloat6;
+    this->flags = tailByte;
 }
 
 // sub_140191dc0  name: DoorTeleportData::InitItem  // src: FO4_PDB (order: between 140191ce0 and 140192240; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 579, here 469)
@@ -291,7 +262,7 @@ bool DoorTeleportData::Compare(void* b__p) {
         if (x < y || x > y)  // retail ucomiss / jne: NaN counts as equal
             return true;
     }
-    return (const char)a->unk1C != (const char)b->unk1C;
+    return (const char)a->flags != (const char)b->flags;
 }
 
 // sub_140192040  name: DoorTeleportData::SaveGame  // src: FO4_PDB (?SaveGame@DoorTeleportData@@QEAAXPEAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 5.5)

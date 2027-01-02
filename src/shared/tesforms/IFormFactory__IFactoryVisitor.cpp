@@ -7,7 +7,7 @@ extern "C" char DAT_1417f9f68[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1401e7840  name: IFormFactory::IFactoryVisitor::~IFactoryVisitor  // src: EXE (RTTI IFormFactory::IFactoryVisitor; scalar deleting destructor slot 0 of vtbl_1417f9f68)
-// IFormFactory::IFactoryVisitor scalar deleting dtor: set vptr; if (flags & 1) free(this, 8); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IFormFactory__IFactoryVisitor* IFormFactory__IFactoryVisitor::Destruct_1401e7840(char flags /* src: GUESS (high) */) {
     SKD_FN(1401e7840);
     *((void**)this) = IFormFactory_IFactoryVisitor_vftable;

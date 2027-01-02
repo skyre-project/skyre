@@ -1,6 +1,9 @@
 // name: hkbGenerateUtils::generateMultiThreaded  // src: LE_MAP (?generateMultiThreaded@hkbGenerateUtils@@SAXAAUhkbSceneCharacters@@AAVhkJobQueue@@AAVhkJobThreadPool@@_N@Z, matched by unique string "LtgenerateMultiThreading")
 // sub_140afe130: generates, dispatches, and finalizes multithreaded Havok behavior jobs
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -24,14 +27,6 @@ struct Struct_140afe130_a1_el {
 }
 
 namespace {
-// Struct_140afe130_curIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140afe130_curIdx {
-    unsigned char _pad_0[0x58];
-    long long behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140afe130_unk98: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140afe130_unk98 {
     unsigned char _pad_0[0x8];
@@ -51,22 +46,6 @@ namespace {
 struct Struct_140afe130_cur2 {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
-};
-}
-
-namespace {
-// Struct_140afe130_cur2_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140afe130_cur2_b {
-    unsigned char _pad_0[0x58];
-    long long behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140afe130_v53: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140afe130_v53 {
-    unsigned char _pad_0[0x58];
-    long long behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -128,37 +107,6 @@ static_assert(sizeof(Struct_140afe130_dst) == 0x12F, "Struct_140afe130_dst layou
 }
 
 namespace {
-// Struct_140afe130_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140afe130_elem {
-    unsigned char _pad_0[0x58];
-    long long behaviorGraph;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140afe130_elem) == 0x60, "Struct_140afe130_elem layout");
-}
-
-namespace {
-// Struct_140afe130_monCur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140afe130_monCur2 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe130_monCur2) == 0x18, "Struct_140afe130_monCur2 layout");
-}
-
-namespace {
-// Struct_140afe130_monCurEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140afe130_monCurEnd {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe130_monCurEnd) == 0x18, "Struct_140afe130_monCurEnd layout");
-}
-
-namespace {
 // Struct_140afe130_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140afe130_v26 {
     unsigned char _pad_0[0x98];
@@ -179,28 +127,6 @@ static_assert(sizeof(Struct_140afe130_v54) == 0x118, "Struct_140afe130_v54 layou
 }
 
 namespace {
-// Struct_140afe130_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140afe130_mon {
-    unsigned char _pad_0[0x8];
-    void* monCur;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe130_mon) == 0x20, "Struct_140afe130_mon layout");
-}
-
-namespace {
-// Struct_140afe130_mon2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140afe130_mon2 {
-    unsigned char _pad_0[0x8];
-    void* current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe130_mon2) == 0x20, "Struct_140afe130_mon2 layout");
-}
-
-namespace {
 // Struct_140afe130_monCur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afe130_monCur {
     void* name;                        // 00  src: GUESS (medium)
@@ -209,17 +135,6 @@ struct Struct_140afe130_monCur {
     void* sectionName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140afe130_monCur) == 0x18, "Struct_140afe130_monCur layout");
-}
-
-namespace {
-// Struct_140afe130_monEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140afe130_monEnd {
-    unsigned char _pad_0[0x8];
-    void* monCurEnd;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140afe130_monEnd) == 0x20, "Struct_140afe130_monEnd layout");
 }
 
 namespace {
@@ -274,14 +189,14 @@ extern "C" void hkJobQueue_addJob_f9700(void* cs, __int64 job, unsigned priority
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) */, void* jobQueue /* src: GUESS (low) */, void* waiter /* src: GUESS (low) */, char flagValue /* src: GUESS (low) */) {
-    Struct_140afe130_mon* mon = (Struct_140afe130_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140afe130_monCur* monCur = (Struct_140afe130_monCur*)mon->monCur;
-    if ((uintptr_t)monCur < (uintptr_t)mon->end) {
+    hkMonitorStream* mon = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140afe130_monCur* monCur = (Struct_140afe130_monCur*)mon->end;
+    if ((uintptr_t)monCur < (uintptr_t)mon->capacityMinusPadding) {
         monCur->name = "LtgenerateMultiThreading";
         monCur->sectionName = "Stadd jobs";
         unsigned __int64 tsc = __rdtsc();
         monCur->tsc = tsc;
-        mon->monCur = (void*)((uintptr_t)monCur + 0x18);
+        mon->end = (char *)(void*)((uintptr_t)monCur + 0x18);
     }
 
     unsigned int count = jobSet->count & 0x7FFFFFFFu;
@@ -317,7 +232,7 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
             if (item != nullptr) {
                 __int64 valFirst = val->valFirst;
                 __int64 valSecond = val->valSecond;
-                Struct_140afe130_v26* nodeRef = (Struct_140afe130_v26*)*(__int64*)&((Struct_140afe130_curIdx*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[curIdx].unk00))->behaviorGraph;
+                Struct_140afe130_v26* nodeRef = (Struct_140afe130_v26*)*(__int64*)&((hkbCharacter*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[curIdx].unk00))->behaviorGraph;
                 *(void**)item = nullptr;
                 *(unsigned*)((char*)cursor - 0x24) = 0;
                 *(unsigned*)((char*)cursor - 0x20) = 0x80000000u;
@@ -409,13 +324,13 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
         } while (curIdx <= (int)hashMod);
     }
 
-    Struct_140afe130_mon2* mon2 = (Struct_140afe130_mon2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140afe130_monCur2* monCur2 = (Struct_140afe130_monCur2*)mon2->current;
-    if ((uintptr_t)monCur2 < (uintptr_t)mon2->end) {
+    hkMonitorStream* mon2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* monCur2 = (hkMonitorStream__TimerCommand*)mon2->end;
+    if ((uintptr_t)monCur2 < (uintptr_t)mon2->capacityMinusPadding) {
         monCur2->name = "StprocessAllJobs";
         unsigned __int64 tsc = __rdtsc();
-        monCur2->tsc = tsc;
-        mon2->current = &monCur2->next;
+        monCur2->timeStamp = tsc;
+        mon2->end = (char *)&monCur2->next;
     }
 
     (*(void (**)(void*, void*, unsigned))(*(char**)waiter + 0x18))(waiter, jobQueue, 0x15u);
@@ -449,14 +364,14 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
         do {
             int k = 0;
             __int64 dstRoot = *(__int64*)&((Struct_140afe130_cur2*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[cur2].unk08))->unk08;
-            Struct_140afe130_v54* elemRef = (Struct_140afe130_v54*)*(__int64*)&((Struct_140afe130_cur2_b*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[cur2].unk00))->behaviorGraph;
+            Struct_140afe130_v54* elemRef = (Struct_140afe130_v54*)*(__int64*)&((hkbCharacter*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[cur2].unk00))->behaviorGraph;
             if (elemRef->linkedCharacterCount > 0) {
                 __int64 off = 0;
                 do {
-                    Struct_140afe130_dst* dst = (Struct_140afe130_dst*)*(__int64*)&((Struct_140afe130_v53*)(*(__int64*)dstRoot))->behaviorGraph;
+                    Struct_140afe130_dst* dst = (Struct_140afe130_dst*)*(__int64*)&((hkbCharacter*)(*(__int64*)dstRoot))->behaviorGraph;
                     off += 8;
                     bool curFlag = dst->unk12E != 0;
-                    Struct_140afe130_elem* elem = (Struct_140afe130_elem*)*(__int64*)(elemRef->linkedCharacters + off - 8);
+                    hkbCharacter* elem = (hkbCharacter*)*(__int64*)(elemRef->linkedCharacters + off - 8);
                     ++k;
                     unsigned char srcFlag = ((Struct_140afe130_unk58*)elem->behaviorGraph)->unk5C;
                     dst->unk12E = srcFlag | (unsigned char)curFlag;
@@ -486,15 +401,15 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) *
     else
         lifoEnd->stack.cur = buf;
 
-    Struct_140afe130_monEnd* monEnd = (Struct_140afe130_monEnd*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* monEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     void* result = monEnd;
-    Struct_140afe130_monCurEnd* monCurEnd = (Struct_140afe130_monCurEnd*)monEnd->monCurEnd;
-    if ((uintptr_t)monCurEnd < (uintptr_t)monEnd->end) {
+    hkMonitorStream__TimerCommand* monCurEnd = (hkMonitorStream__TimerCommand*)monEnd->end;
+    if ((uintptr_t)monCurEnd < (uintptr_t)monEnd->capacityMinusPadding) {
         monCurEnd->name = "lt";
         unsigned __int64 tsc = __rdtsc();
         result = (void*)tsc;
-        monCurEnd->tsc = tsc;
-        monEnd->monCurEnd = &monCurEnd->next;
+        monCurEnd->timeStamp = tsc;
+        monEnd->end = (char *)&monCurEnd->next;
     }
     return result;
 }

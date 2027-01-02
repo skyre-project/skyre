@@ -13,17 +13,6 @@
 // Opaque_140192b90_held: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140192b90_held;
 
-namespace {
-// Struct_140192b90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140192b90_node {
-    unsigned char _pad_0[0x118];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140192b90_node) == 0x128, "Struct_140192b90_node layout");
-}
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self);  // 140fc8380
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -251,12 +240,12 @@ void QueuedHelmet::DoOnCollectionFinished() {
                         if (prevRepl != 0)
                             nirefDec(prevRepl);
                     }
-                    Struct_140192b90_node* node = (Struct_140192b90_node*)*slotRefs;
+                    NiNode* node = (NiNode*)*slotRefs;
                     if (node != 0) {
                         bool hasActiveCtrl = false;  // src: GUESS (low)
-                        if (node->childCount != 0) {
+                        if (node->children.freeIdx != 0) {
                             do {
-                                long long* entry = *(long long**)(node->children + ctrlIdx * 8);
+                                long long* entry = *(long long**)((long long)node->children.data + ctrlIdx * 8);
                                 if (entry != 0 &&
                                     (*(long long (**)(long long*))(*entry + 0x38))(entry) != 0 &&
                                     entry[0x26] != 0) {
@@ -264,8 +253,8 @@ void QueuedHelmet::DoOnCollectionFinished() {
                                     break;
                                 }
                                 ctrlIdx = (unsigned)((int)ctrlIdx + 1);
-                                node = (Struct_140192b90_node*)*slotRefs;
-                            } while ((unsigned)ctrlIdx < (unsigned short)node->childCount);
+                                node = (NiNode*)*slotRefs;
+                            } while ((unsigned)ctrlIdx < (unsigned short)node->children.freeIdx);
                         }
                         if (!hasActiveCtrl) {
                             long long* fallbackRef = 0;

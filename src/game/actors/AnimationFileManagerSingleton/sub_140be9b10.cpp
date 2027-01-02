@@ -10,6 +10,7 @@
 // entry to the manager's release queue sub_140bc8620(mgr+0x1f8, e, mgr[0x228]+1)).
 // Returns whether the request is complete.
 #include "types/BSResourceEntry.h"
+#include "types/_nested.h"
 #include "types/Struct_140be9b10.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 #include "global_names.h"  // global names
@@ -59,17 +60,6 @@ struct Struct_140be9b10_Release_q {
     int unk30;  // 30
 };
 static_assert(sizeof(Struct_140be9b10_Release_q) == 0x34, "Struct_140be9b10_Release_q layout");
-}
-
-namespace {
-// Struct_140be9b10_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140be9b10_arr {
-    char** entries;  // +00  src: GUESS (medium)
-    unsigned int capacity;  // +08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140be9b10_arr) == 0x18, "Struct_140be9b10_arr layout");
 }
 
 // Opaque_140be9b10_e: an object the code only passes on; src: SHAPE (class not known)
@@ -173,14 +163,14 @@ extern "C" bool sub_140be9b10(Struct_140be9b10* self) {
             done = false;
             ++i;
         } else {
-            Struct_140be9b10_arr* arr = (Struct_140be9b10_arr*)&self->unk20;  // src: GUESS (high) loaded entry array
+            clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->unk20;  // src: GUESS (high) loaded entry array
             u32 slot;  // src: GUESS (medium) index returned by ReserveSlot
             {
                 Functor f(((char*)arr));
                 slot = BSTArrayBase_AddUninitialized(&arr->size, &f, (u32)arr->capacity, 8);
             }
             if (slot != 0xffffffff) {
-                (*(char***)&arr->entries)[slot] = cur.p;
+                (*(char***)&arr->data)[slot] = cur.p;
                 cur.p = 0;
             }
             u32 size = self->idCount;  // src: GUESS (medium) pending count

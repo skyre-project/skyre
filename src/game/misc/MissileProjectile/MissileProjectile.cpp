@@ -1,6 +1,9 @@
 // MissileProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MissileProjectile.h
 #include "types/TESBoundObject.h"
+#include "types/NiUpdateData.h"
+#include "types/hkpCollidable.h"
+#include "types/BSImagespaceShader.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Struct_1407dfe20.h"
 #include "types/Actor.h"
@@ -84,33 +87,12 @@ static_assert(sizeof(Struct_1407f2150_objRef) == 0xA4, "Struct_1407f2150_objRef 
 }
 
 namespace {
-// Struct_1407f2150_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f2150_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1407f2150_node) == 0x128, "Struct_1407f2150_node layout");
-}
-
-namespace {
 // Struct_1407f4f90_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f4f90_item {
     unsigned char _pad_0[0x48];
     unsigned char unk48;  // 48
 };
 static_assert(sizeof(Struct_1407f4f90_item) == 0x49, "Struct_1407f4f90_item layout");
-}
-
-namespace {
-// Struct_1407f4f90_collidable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f4f90_collidable {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f4f90_collidable) == 0x30, "Struct_1407f4f90_collidable layout");
 }
 
 namespace {
@@ -156,16 +138,6 @@ static_assert(sizeof(Struct_1407f2310_v12) == 0x28, "Struct_1407f2310_v12 layout
 }
 
 namespace {
-// Struct_1407f2ab0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f2ab0_manager {
-    unsigned char _pad_0[0x48];
-    char* firstProjectile;                        // 48  src: GUESS (low) (field of VATS)
-    char* lastProjectile;                        // 50  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1407f2ab0_manager) == 0x58, "Struct_1407f2ab0_manager layout");
-}
-
-namespace {
 // Struct_1407f4f90_impact: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f4f90_impact {
     unsigned char _pad_0[0x40];
@@ -196,9 +168,6 @@ struct Opaque_1407f2310_v14;
 
 // Opaque_1407f2310_v22: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407f2310_v22;
-
-// Opaque_1407f2310_v3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407f2310_v3;
 
 namespace {
 // Struct_1407f2080_namedNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -300,28 +269,12 @@ extern "C" bool BGSProjectile_DecideIsTracer(char* self);  // 140266500
 extern "C" float DAT_141b5be28;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_1407f2c00_worldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f2c00_worldObj {
-    unsigned char _pad_0[0x7C];
-    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-}
-namespace {
-// Struct_1407f2c00_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f2c00_DAT_1431a5720 {
-    unsigned char _pad_0[0x50];
-    char* lastProjectile;  // 50  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_1407f2c00_shapeInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f2c00_shapeInfo {
     unsigned char _pad_0[0x88];
     float bounceMultiplier;  // 88  src: GUESS (low)
 };
 }
-// Opaque_1407f2c00_v43: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407f2c00_v43;
 namespace {
 // Struct_1407f2c00_srcVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f2c00_srcVec {
@@ -357,7 +310,6 @@ struct Vec3_1407f2c00 {
 }
 
 // sub_1407f1fc0  name: MissileProjectile::MissileProjectile  // src: EXE (RTTI MissileProjectile; constructor stores vtbl_141940e58)
-// MissileProjectile::MissileProjectile(this) -- base ctor call, vtable stores, field init; returns this.
 MissileProjectile* MissileProjectile::Construct_1407f1fc0() {
     SKD_FN(1407f1fc0);
     MissileProjectile* self /* src: GUESS (high) */ = this;
@@ -373,7 +325,6 @@ MissileProjectile* MissileProjectile::Construct_1407f1fc0() {
 }
 
 // sub_1407f2020  name: MissileProjectile::MissileProjectile  // src: LE_MAP (??0MissileProjectile@@QAE@ABVLaunchData@Projectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407f2020 -- MissileProjectile constructor.
 MissileProjectile* MissileProjectile::Construct_1407f2020(Struct_1407dfe20* initData /* src: GUESS (low) */) {
     SKD_FN(1407f2020);
     MissileProjectile* self /* src: GUESS (high) */ = (MissileProjectile*)this;
@@ -440,8 +391,8 @@ void MissileProjectile::Process3D() {
 
     TESBoundObject* objRef = self->data.objectReference;  // src: GUESS (low)
     if (((Struct_1407f2150_objRef*)objRef)->unkA0 > 0.0f) {
-        if (((Struct_1407f2150_node*)node)->childCount > 0) {
-            NiAVObject* firstChild = (NiAVObject*)*(char**)((Struct_1407f2150_node*)node)->children;  // src: GUESS (low)
+        if (((NiNode*)node)->children.freeIdx > 0) {
+            NiAVObject* firstChild = (NiAVObject*)*(char**)((NiNode*)node)->children.data;  // src: GUESS (low)
             if (firstChild) {
                 uint32_t flags = firstChild->flags;  // src: GUESS (medium)
                 if (((self->flags >> 4) & 1) != 0)
@@ -451,8 +402,8 @@ void MissileProjectile::Process3D() {
                 firstChild->flags = flags;
             }
         }
-        if (((Struct_1407f2150_node*)node)->childCount > 1) {
-            NiAVObject* secondChild = (NiAVObject*)((NiNode*)node)->children.data[1];  // src: GUESS (low)
+        if (((NiNode*)node)->children.freeIdx > 1) {
+            NiAVObject* secondChild = ((NiNode*)node)->children.data[1];  // src: GUESS (low)
             if (secondChild) {
                 uint32_t flags = secondChild->flags;  // src: GUESS (medium)
                 if ((~(self->flags >> 4) & 1) != 0)
@@ -475,7 +426,7 @@ void MissileProjectile::Process3D() {
         pos.x = 0.0f;
         pos.z = 0.0f;
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-        pos.y = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) + rad;
+        pos.y = sqrtf(distSq) + rad;
 
         self->Move(&pos.x);
         self->Sync3DWithReference(0, 1, nullptr);
@@ -507,7 +458,7 @@ void MissileProjectile::UpdateImpl(float dt) {
     NiRefObject* node = (NiRefObject*)Node(self);  // src: GUESS (medium) -- node of the projectile
     if (bProjectileOnReflection_Display) {
         if (!((unsigned char (*)(char*))(*(const MissileProjectile_vtbl**)self)->Unk_C2)(self)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            Opaque_1407f2310_v3* reflectionList = (Opaque_1407f2310_v3*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing);
+            BSImagespaceShader* reflectionList = ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing;
             if (reflectionList) {
                 NiRefObject* ref = node;
                 if (node) _InterlockedIncrement((volatile long*)&node->_refCount);
@@ -635,7 +586,7 @@ void MissileProjectile::UpdateImpl(float dt) {
                     if (!((projectileFlags >> 0x18) & 1)) {
                         float nearDistance = cameraShot ? cameraShot->data.nearTargetDistance : 0.0f;
                         if (nearDistance > 0.0f) {
-                            float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+                            float d = sqrtf((dy * dy + dx * dx) + dz * dz);
                             if (d < nearDistance) {
                                 projectileFlags |= 0x1000000;
                                 this->flags = projectileFlags;
@@ -648,20 +599,20 @@ void MissileProjectile::UpdateImpl(float dt) {
                     float rz = target->data.location.z, ry = target->data.location.y, rx = target->data.location.x;
                     float e2z = rz - az, e2y = ry - ay, e2x = rx - this->data.location.x;
                     float e1z = rz - aimPoint[2], e1y = ry - aimPoint[1], e1x = rx - aimPoint[0];
-                    float D1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((e2x * e2x + e2y * e2y) + e2z * e2z)));
-                    float D2 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((e1x * e1x + e1y * e1y) + e1z * e1z)));
+                    float D1 = sqrtf((e2x * e2x + e2y * e2y) + e2z * e2z);
+                    float D2 = sqrtf((e1x * e1x + e1y * e1y) + e1z * e1z);
                     isReorientAllowed = 1;
                     if (D1 > D2) {
                         float lim = (cameraShot && (int)cameraShot->data.cameraAction == 2) ? 600.0f : 300.0f;
                         isReorientAllowed = 0;
-                        float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+                        float d = sqrtf((dy * dy + dx * dx) + dz * dz);
                         if (d > lim) {
                             VATS_QuitVATSPlayback((char*)mgr, true, true, true);
                             isReorientAllowed = 0;
                         }
                     }
                 }
-                float dd = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+                float dd = sqrtf((dy * dy + dx * dx) + dz * dz);
                 if (dd > fProjectileReorientTracerMin) isReorienting = isReorientAllowed;
             }
             Projectile_UpdatePitchForGravity(self, dt);
@@ -691,7 +642,7 @@ unsigned int MissileProjectile::ProcessImpacts() {
     SKD_FN(1407f2ab0);
     unsigned char impactResult;  // src: GUESS (low)
     float threshold, travelDist;  // src: GUESS (low)
-    Struct_1407f2ab0_manager* manager;  // src: GUESS (low)
+    VATS* manager;  // src: GUESS (low)
     if ((*(unsigned char*)&this->flags & 1) != 0 && (this->flags & 0x400000) == 0 && (this->impacts.next || this->impacts.item) && (threshold = this->range, travelDist = fabsf(Projectile_GetSpeed((char*)this) * 0.0333f), 0.0f < this->alpha) && (float)(threshold - travelDist) >= this->distanceMoved) {
         impactResult = 1;
     } else {
@@ -699,12 +650,12 @@ unsigned int MissileProjectile::ProcessImpacts() {
         if (!impactResult)
             return (unsigned int)(unsigned char)(impactResult);
     }
-    manager = (Struct_1407f2ab0_manager*)VATS_pInstance;
-    if (manager->firstProjectile == (char*)this) {
+    manager = (VATS*)VATS_pInstance;
+    if ((char *)manager->firstProjectile == (char*)this) {
         VATS_SetFirstProjectile(VATS_pInstance, 0);
-        manager = (Struct_1407f2ab0_manager*)VATS_pInstance;
+        manager = (VATS*)VATS_pInstance;
     }
-    if (manager->lastProjectile == (char*)this)
+    if ((char *)manager->lastProjectile == (char*)this)
         VATS_SetLastProjectile((char*)manager, 0);
     switch (this->impactResult) {
     case 1:
@@ -775,7 +726,7 @@ char* MissileProjectile::AddImpact(TESObjectREFR* ref /* src: COMMONLIB (high) *
         gateOpen = ((Struct_1407f4f90_item*)this->impacts.item)->unk48 != 0;
     }
     if (collidable)
-        shapeKind = ((Struct_1407f4f90_collidable*)collidable)->collisionFilterInfo & 0x7F;
+        shapeKind = ((hkpCollidable*)collidable)->broadPhaseHandle.collisionFilterInfo & 0x7F;
     else
         shapeKind = 0;
     if (!gateOpen)
@@ -841,7 +792,7 @@ void MissileProjectile::Handle3DLoaded() {
 }
 
 // sub_1407f5210  name: MissileProjectile::~MissileProjectile  // src: COMMONLIB (vtable slot 0x0: ~MissileProjectile() override)
-// MissileProjectile dtor (sub_1407f5210): reset vtables, release ref, base dtors, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* MissileProjectile::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(1407f5210);
     MissileProjectile* self /* src: GUESS (high) */ = this;
@@ -873,7 +824,7 @@ bool MissileProjectile::ProcessBounce() {
     SKD_FN(1407f2c00);
     void* (*get380)(char*) = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
     if (get380((char*)((Projectile*)this)) && (((Projectile*)this)->impacts.next || ((Projectile*)this)->impacts.item)) {
-        if (((Struct_1407f2c00_DAT_1431a5720*)VATS_pInstance)->lastProjectile == (char*)((Projectile*)this)) {
+        if ((char *)((VATS*)VATS_pInstance)->lastProjectile == (char*)((Projectile*)this)) {
             VATS_SetLastProjectile(VATS_pInstance, nullptr);
         }
         get380 = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -887,7 +838,7 @@ bool MissileProjectile::ProcessBounce() {
                 *(uint32_t*)&avObj->local.translate.x = srcVec->positionX;
                 *(uint32_t*)&avObj->local.translate.y = srcVec->positionY;
                 *(uint32_t*)&avObj->local.translate.z = srcVec->positionZ;
-                Opaque_1407f2c00_v43* updateOutput = nullptr;
+                NiUpdateData* updateOutput = nullptr;
                 NiAVObject_Update(avObj, &updateOutput);
             }
             bhkWorld::SetMotion(avObj, 1, 1, 0, 1);
@@ -946,7 +897,7 @@ bool MissileProjectile::ProcessBounce() {
             angVel.z = g_HighProcessData_ctor_float_2;
 
             get380 = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
-            Struct_1407f2c00_worldObj* worldObj = (Struct_1407f2c00_worldObj*)get380((char*)((Projectile*)this));  // src: GUESS (medium)
+            NiAVObject* worldObj = (NiAVObject*)get380((char*)((Projectile*)this));  // src: GUESS (medium)
             float mat[9];
             NiMatrix3_Inverse(&worldObj->world, mat);
 

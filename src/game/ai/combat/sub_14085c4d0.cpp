@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct CombatTargetLocation;
 struct MemoryManager;
@@ -32,7 +33,6 @@ struct IAllocatorFunctor;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" char BSTScatterTable_Insert_5fd60(void* table, void* key, void* val, void* out);  // 14085fd60
@@ -112,38 +112,18 @@ struct Sector {
     uint64_t ptr;
 };
 
-struct MapBucket {
-    unsigned key;
-    unsigned pad;
-    Entry* val;
-    MapBucket* next;
-};
 
 }  // namespace
 
-extern "C" unsigned int sub_14085c4d0(clib::BSTScatterTable* self /* src: GUESS (medium) */, CombatTargetLocation* query /* src: GUESS (low) */) {
+extern "C" unsigned int sub_14085c4d0(clib::BSTScatterTable* self /* src: GUESS (medium) */, CombatTargetLocation* query /* src: GUESS (low) */) throw(...) {
     LockGuard guard((char*)((Struct_14085c4d0_self*)self)->lock);
 
     unsigned key = query->targetID;
-    unsigned hash;
-    BSCRC32_CRC_4Bytes(&hash, key);
-
-    MapBucket* buckets = (MapBucket*)self->entries;
     Entry* entry = nullptr;
-    if (buckets) {
-        MapBucket* b = &buckets[hash & (self->capacity - 1)];
-        if (b->next != nullptr) {
-            MapBucket* sentinel = (MapBucket*)self->sentinel;
-            while (true) {
-                if (b->key == key) {
-                    entry = b->val;
-                    goto found;
-                }
-                b = b->next;
-                if (b == sentinel)
-                    break;
-            }
-        }
+    Entry* value;
+    if (hash_map::TableOf<uint32_t, Entry*>(*self).Find(key, value)) {
+        entry = value;
+        goto found;
     }
 
     entry = new Entry(key);

@@ -2,6 +2,8 @@
 // Layout: types/MovementPlannerAgentKeepOffset.h
 #include "static_fixed_name.h"
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
+#include "types/IMovementSetKeepOffsetFromActor.h"
 #include "types/MovementControllerAI.h"
 #include "types/MovementPlannerAgent.h"
 #include "types/MovementPlannerAgentKeepOffset.h"
@@ -21,19 +23,6 @@ struct Struct_1407a8b90_unk20 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407a8b90_unk20) == 0x10, "Struct_1407a8b90_unk20 layout");
-}
-
-namespace {
-// Struct_1407a8b90_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a8b90_heldObj {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_18[0x8];
-    void* handleRefObject;                        // 20  src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_1407a8b90_heldObj) == 0x30, "Struct_1407a8b90_heldObj layout");
 }
 
 namespace {
@@ -61,22 +50,11 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-namespace {
-// Struct_1407a8610_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a8610_a1_2 {
-    unsigned char _pad_0[0x20];
-    unsigned char keepOffsetInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407a8610_a1_2) == 0x28, "Struct_1407a8610_a1_2 layout");
-}
-namespace {
-}
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14324fe58;
 extern "C" char DAT_14324fe50[];
 
 // sub_1407a84d0  name: MovementPlannerAgentKeepOffset::MovementPlannerAgentKeepOffset  // src: EXE (RTTI MovementPlannerAgentKeepOffset; stores vtbl_1419317a8 as its own vptr)
-// MovementPlannerAgentKeepOffset::ctor (sub_1407a84d0): base ctor, vtables, member ctor, field init.
 MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::Construct_1407a84d0() {
     SKD_FN(1407a84d0);
     this->Construct();
@@ -127,7 +105,7 @@ void MovementPlannerAgentKeepOffset::Shutdown() {
 // sub_1407a8b90  name: MovementPlannerAgentKeepOffset::SaveGame  // src: LE_MAP (?SaveGame@MovementPlannerAgentKeepOffset@@UBEXAAVBSPathingStreamWrite@@@Z, matched by vtable slot 0xb of MovementPlannerAgentKeepOffset)
 long long MovementPlannerAgentKeepOffset::SaveGame(PathingStreamSaveGame* target /* src: GUESS (low) */) {
     SKD_FN(1407a8b90);
-    Struct_1407a8b90_heldObj* heldObj = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
+    Actor* heldObj = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->targetHandle, (char**)&heldObj);
     Struct_1407a8b90_refObj* refObj = (Struct_1407a8b90_refObj*)heldObj;  // src: GUESS (medium) object behind the handle
     unsigned count;  // src: GUESS (medium) count read at refObj+0x14
@@ -199,7 +177,7 @@ struct DtorBody1407a8de0 {
 }
 
 // sub_1407a8de0  name: MovementPlannerAgentKeepOffset::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentKeepOffset@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentKeepOffset)
-// MovementPlannerAgentKeepOffset deleting dtor: the class destructor body on this, then optional sized delete 0x60.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/MovementPlannerAgentKeepOffset_7a8de0.cpp)
 MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1407a8de0);
@@ -216,7 +194,7 @@ int64_t MovementPlannerAgentKeepOffset::RegisterWithController_1407a8610(Movemen
     SKD_FN(1407a8610);
     MovementPlannerAgentKeepOffset* agent = this;
     agent->movementController = controller;
-    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)controller)->RegisterInterface)(controller, IMovementSetKeepOffsetFromActor_TypeString, ((Struct_1407a8610_a1_2*)agent)->keepOffsetInterface);
+    return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)controller)->RegisterInterface)(controller, IMovementSetKeepOffsetFromActor_TypeString, (unsigned char*)&static_cast<IMovementSetKeepOffsetFromActor&>(*(agent)));
 }
 
 // sub_1407a8690  name: MovementPlannerAgentKeepOffset::GetAgentType  // src: LE_MAP (?GetAgentType@MovementPlannerAgentKeepOffset@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x1 of MovementPlannerAgentKeepOffset)

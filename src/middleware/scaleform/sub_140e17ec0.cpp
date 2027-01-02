@@ -1,17 +1,8 @@
 // name: GFxFontResource::GFxFontResource  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.787, 1 matched callees agree; declared GFxFontResource::GFxFontResource(GFxFont *,GFxResourceKey const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxFontResource.h"
+#include "engine_views.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140e17ec0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e17ec0_v7 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140e17ec0_v7) == 0x10, "Struct_140e17ec0_v7 layout");
-}
 
 extern "C" char DAT_141a2b938[];
 extern "C" char DAT_141a3e110[];
@@ -36,9 +27,9 @@ extern "C" char* sub_140e17ec0(GFxFontResource* self, char* pfont, void** src /*
     if (unk18)
         RefCountImpl_Release(unk18);
     self->pFont = pfont;
-    Struct_140e17ec0_v7* fontData;
+    CountedObject* fontData;
     if (pfont)
-        fontData = (Struct_140e17ec0_v7*)(*(char* (**)(char*))(*(char**)pfont + 0x8))(pfont);
+        fontData = (CountedObject*)(*(char* (**)(char*))(*(char**)pfont + 0x8))(pfont);
     else
         fontData = 0;
     if (fontData)

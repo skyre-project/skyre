@@ -32,17 +32,6 @@
 #include "types/bhkCharacterController.h"
 #include "types/hkpWorld.h"
 
-namespace {
-// Struct_140400e30_nb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140400e30_nb {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of bhkAabbPhantom)
-    unsigned char _pad_C[0x1C];
-    unsigned char phantomFlags[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkAabbPhantom)
-};
-static_assert(sizeof(Struct_140400e30_nb) == 0x30, "Struct_140400e30_nb layout");
-}
-
 // Opaque_140400e30_w: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140400e30_w;
 
@@ -55,14 +44,6 @@ struct Struct_140400e30_cur_unk10 {
 static_assert(sizeof(Struct_140400e30_cur_unk10) == 0x18, "Struct_140400e30_cur_unk10 layout");
 }
 
-namespace {
-// Struct_140400e30_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140400e30_cur {
-    unsigned char _pad_0[0x10];
-    Struct_140400e30_cur_unk10* referencedObject;  // 10  src: GUESS (low) (field of bhkAabbPhantom)
-};
-static_assert(sizeof(Struct_140400e30_cur) == 0x18, "Struct_140400e30_cur layout");
-}
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141867458[];
 extern "C" char DAT_14209e31c[];
@@ -227,22 +208,6 @@ static_assert(sizeof(Struct_140400d80_self) == 0x78, "Struct_140400d80_self layo
 extern "C" void EmptyFunction_03550(void*, void*);
 struct Actor;
 struct LoadedAreaBound;
-namespace {
-// Struct_140402570_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140402570_ref {
-    unsigned char _pad_0[0x54];
-    unsigned char position[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140402570_ref) == 0x58, "Struct_140402570_ref layout");
-}
-namespace {
-// Struct_140402570_notifyTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140402570_notifyTarget {
-    unsigned char _pad_0[0x218];
-    unsigned int flags;  // 218  src: GUESS (low) (field of bhkCharacterController)
-};
-static_assert(sizeof(Struct_140402570_notifyTarget) == 0x21C, "Struct_140402570_notifyTarget layout");
-}
 extern "C" void LoadedAreaBound_FindWarpLocation(LoadedAreaBound* a, void* b, const void* c, void* d);
 extern "C" bhkCharacterController* Actor_GetCharController(Actor* a);
 struct TESObjectCELL;
@@ -286,14 +251,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431e0b40;
 extern "C" void* DAT_1431e0b38;
 extern "C" void* bhkCharacterPointCollector_Derived_delete(void*, int);
-namespace {
-// Struct_140401b10_lockedWorld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140401b10_lockedWorld {
-    unsigned char _pad_0[0x430];
-    void* unk430;  // 430
-};
-static_assert(sizeof(Struct_140401b10_lockedWorld) == 0x438, "Struct_140401b10_lockedWorld layout");
-}
 namespace {
 // Struct_140401b10_refList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140401b10_refList {
@@ -440,10 +397,10 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
         }
         info.filter = c << 16;
 
-        Struct_140400e30_cur* cur = (Struct_140400e30_cur*)*faceSlot;
+        bhkAabbPhantom* cur = (bhkAabbPhantom*)*faceSlot;
         bool updated = false;
         if (cur) {
-            Opaque_140400e30_w* w = (Opaque_140400e30_w*)cur->referencedObject->unk10;
+            Opaque_140400e30_w* w = (Opaque_140400e30_w*)((Struct_140400e30_cur_unk10 *)cur->referencedObject)->unk10;
             void* (*getWorld)(void*) = ((void* (*)(void*))(*(const bhkSerializable_vtbl**)world)->GetWorld1);  // class: RECORDED (receiver seen in the original game)
             if (getWorld(world) == w) {
                 hkpAabbPhantom_setAabb((char*)cur->referencedObject, aabb);
@@ -451,7 +408,7 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
             }
         }
         if (!updated) {
-            Struct_140400e30_nb* nb = (Struct_140400e30_nb*)MemoryManager::Instance().Allocate(0x30, 0, false);
+            bhkAabbPhantom* nb = (bhkAabbPhantom*)MemoryManager::Instance().Allocate(0x30, 0, false);
             if (nb) {
                 bhkWorldObject_ctor((void**)nb);
                 ((void**)nb)[0] = vtbl_1418272c0;
@@ -556,11 +513,11 @@ long long LoadedAreaBound::WarpActor(TESForm* ref /* src: GUESS (medium) */) {
     static_assert(sizeof(slf_v5_t1) <= 0x4, "splitlocal_fix: component overruns its retail slot");
     warpPosition = 0;
     component = 0;
-    LoadedAreaBound_FindWarpLocation(this, ref, ((Struct_140402570_ref*)ref)->position, &warpPosition);
+    LoadedAreaBound_FindWarpLocation(this, ref, &((TESObjectREFR*)ref)->data.location, &warpPosition);
     ((Actor*)ref)->SetPosition((unsigned*)&warpPosition, true);  // notify ref via vtable slot 0x548
-    Struct_140402570_notifyTarget* notifyTarget = (Struct_140402570_notifyTarget*)Actor_GetCharController((Actor*)ref);  // object returned by sub_140675310, cleared below if non-null (src: GUESS (low))
+    bhkCharacterController* notifyTarget = Actor_GetCharController((Actor*)ref);  // object returned by sub_140675310, cleared below if non-null (src: GUESS (low))
     if (notifyTarget) {
-        notifyTarget = (Struct_140402570_notifyTarget*)Actor_GetCharController((Actor*)ref);  // src: GUESS (low)
+        notifyTarget = Actor_GetCharController((Actor*)ref);  // src: GUESS (low)
         notifyTarget->flags &= ~0x20u;
     }
     return (long long)notifyTarget;  // src: GUESS (low)
@@ -692,10 +649,10 @@ long long LoadedAreaBound::ResetCharControllersInBounds(void* box__p, void* refL
                 bhkSerializable* serializable = ahkpWorld_GetUserData((char*)world);  // src: GUESS (medium)
                 int worldLocked = 0;  // src: GUESS (medium)
                 ahkpWorld* lockedWorld;  // src: GUESS (medium)
-                Struct_140401b10_lockedWorld* lockedWorldVal;
+                ahkpWorld* lockedWorldVal;
                 if (serializable) {
                     lockedWorld = serializable->GetWorld2();
-                    lockedWorldVal = (Struct_140401b10_lockedWorld*)lockedWorld;
+                    lockedWorldVal = lockedWorld;
                     if (lockedWorld) {
                         bhkWorld* worldLock = lockedWorld->userData;  // src: GUESS (low)
                         if (worldLock)

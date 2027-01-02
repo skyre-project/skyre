@@ -168,7 +168,6 @@ BSValueNode* BSValueNode::Construct_140fd3510() {
 }
 
 // sub_140fd3550  name: BSValueNode::BSValueNode  // src: FO4_PDB (order: between 140fd3510 and 140fd35f0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 150, here 146)
-// BSValueNode ctor: base init, vtable store, zero fields, list walk to set flag bit 0 of +0x128.
 BSValueNode* BSValueNode::Construct_140fd3550(BSValueNode* src /* src: GUESS (medium) */) {
     SKD_FN(140fd3550);
     this->Construct_141005070((char*)src, 0);

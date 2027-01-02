@@ -5,9 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-// Opaque_1405979b0_rec: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405979b0_rec;
+#include "types/BSPlatform__ContentId.h"
 
 namespace {
 
@@ -100,7 +98,7 @@ struct TempVec {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1405979b0(Opaque_1405979b0_rec* rec /* src: GUESS (medium) */) {
+extern "C" void sub_1405979b0(BSPlatform__ContentId* rec /* src: GUESS (medium) */) {
     BSStr name;  // src: GUESS (medium) (name string from record lookup)
     Rec tempRec;  // src: GUESS (medium) (scratch copy of input record)
     Rec* recPtr = BSPlatform_ContentId_ContentId_Copy(&tempRec, (const Rec*)rec);

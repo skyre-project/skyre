@@ -2,6 +2,7 @@
 // sub_1410caa50: walk the +0x18 chain from a2 to its last node; if that node has byte[+0x28]==1 and
 // node + (signed char)node[+0x20] != 0, tail-forward (a1, a2, a3) to sub_140b3a200.
 #include "types/hkpClosestRayHitCollector.h"
+#include "types/hkpShapeRayCastCollectorOutput.h"
 #include "types/_A0xa5798209__bhkClosestRBRayHitCollector.h"
 
 namespace {
@@ -33,11 +34,9 @@ struct Struct_1410caa50_lastNode {
 static_assert(sizeof(Struct_1410caa50_lastNode) == 0x29, "Struct_1410caa50_lastNode layout");
 }
 
-// Opaque_1410caa50_hitInfo: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410caa50_hitInfo;
 extern "C" void hkpClosestRayHitCollector_addRayHit(hkpClosestRayHitCollector* collector /* src: GUESS (medium) */, void* hitChain /* src: GUESS (low) */, void* hitInfo /* src: GUESS (low) */);  // 140b3a200
 
-extern "C" void sub_1410caa50(_A0xa5798209__bhkClosestRBRayHitCollector* self /* src: GUESS (medium) */, Struct_1410caa50_hitChain* hitChain /* src: GUESS (low) */, Opaque_1410caa50_hitInfo* hitInfo /* src: GUESS (low) */) {
+extern "C" void sub_1410caa50(_A0xa5798209__bhkClosestRBRayHitCollector* self /* src: GUESS (medium) */, Struct_1410caa50_hitChain* hitChain /* src: GUESS (low) */, hkpShapeRayCastCollectorOutput* hitInfo /* src: GUESS (low) */) {
     Struct_1410caa50_lastNode* lastNode = (Struct_1410caa50_lastNode*)hitChain;  // src: GUESS (low)  // tracks the tail of the +0x18 chain
     for (Struct_1410caa50_cursor* cursor = (Struct_1410caa50_cursor*)hitChain->parent; cursor; cursor = (Struct_1410caa50_cursor*)cursor->parent)  // src: GUESS (low)
         lastNode = (Struct_1410caa50_lastNode*)cursor;

@@ -1,6 +1,8 @@
 // name: GFxMovieRoot::GetVariableArray  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.357, 5 matched callees agree; declared bool GFxMovieRoot::GetVariableArray(GFxMovie::SetArrayType,char const *,unsigned int,void *,unsigned int))
 // sub_140d49150: GFxMovieRoot::GetVariableArray
 #include "types/GFxSprite.h"
+#include "types/GFxMovieRoot__ReturnValueHolder.h"
+#include "types/GASGlobalContext.h"
 #include "types/Struct_140985670.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieRoot.h"
@@ -10,29 +12,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d49150_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d49150_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    void* stringManager;  // 4F8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d49150_a5_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d49150_a5_el {
     unsigned char outValue[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140d49150_a5_el) == 0x18, "Struct_140d49150_a5_el layout");
-}
-
-namespace {
-// Struct_140d49150_unk24A8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d49150_unk24A8 {
-    unsigned char _pad_0[0x10];
-    unsigned char stringArray[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d49150_unk24A8) == 0x18, "Struct_140d49150_unk24A8 layout");
 }
 
 // GASEnvironment in sub_140d49150: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -109,7 +94,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
         return false;
 
     GASEnvironment* env = (GASEnvironment*)((char* (*)(void*))clip->vtbl->vf1C)(clip);
-    void* strMgr = ((Struct_140d49150_unkF0*)(*(uintptr_t*)&env->StringContext_pContext))->stringManager;
+    void* strMgr = env->StringContext_pContext->StringManager;
     GASStringNode* pathNode = GASStringManager_CreateStringNode_09c80(strMgr, str);
     GASStringNode* pathStr = pathNode;
     ++pathNode->RefCount;
@@ -126,7 +111,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                 if ((*(unsigned int (**)(uintptr_t))(*(uintptr_t*)obj20 + 0x10))(obj20) == 7) {
                     TempHolder* holder = (TempHolder*)movieRoot->pRetValHolder;
                     holder->CurIndex = 0;
-                    GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->stringArray, 1);
+                    GArrayDataBase_GASString_Resize((Arr*)&((GFxMovieRoot__ReturnValueHolder*)movieRoot->pRetValHolder)->StringArray, 1);
 
                     unsigned int arrLen = obj->arrLength;
                     switch (type) {
@@ -194,7 +179,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                         if (arrLen < maxCount)
                             count = arrLen;
                         unsigned int resizeCount = count < 1 ? 1 : count;
-                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->stringArray, resizeCount);
+                        GArrayDataBase_GASString_Resize((Arr*)&((GFxMovieRoot__ReturnValueHolder*)movieRoot->pRetValHolder)->StringArray, resizeCount);
                         if (count) {
                             const char** dst = (const char**)outBuffer;
                             for (unsigned int i = 0; i < count; ++i, ++dst) {
@@ -227,7 +212,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                         if (arrLen < maxCount)
                             count = arrLen;
                         unsigned int resizeCount = count < 1 ? 1 : count;
-                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->stringArray, resizeCount);
+                        GArrayDataBase_GASString_Resize((Arr*)&((GFxMovieRoot__ReturnValueHolder*)movieRoot->pRetValHolder)->StringArray, resizeCount);
                         unsigned int totalChars = 0;
                         if (arrLen) {
                             for (unsigned int i = 0; i < arrLen; ++i) {
@@ -276,7 +261,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                                 dst[i] = startPtr;
                             }
                         }
-                        GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->stringArray, 1);
+                        GArrayDataBase_GASString_Resize((Arr*)&((GFxMovieRoot__ReturnValueHolder*)movieRoot->pRetValHolder)->StringArray, 1);
                         break;
                     }
                     default:

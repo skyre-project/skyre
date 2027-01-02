@@ -1,6 +1,8 @@
 // BGSProcedureAcquire: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureAcquire.h
 #include "types/ProcedureFactory.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSPackageDataList.h"
 #include "types/BGSPackageDataRef.h"
 #include "types/PackageTarget.h"
@@ -25,14 +27,6 @@
 #include "types/ExtraDataList.h"
 #include "types/BaseExtraList.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14045da00_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14045da00_arContext {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14045db50_actionData: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -156,15 +150,6 @@ struct FS {
     ~FS() { BSFixedString_Release(this); }
 };
 }
-namespace {
-// Struct_14045dd80_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14045dd80_refPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14045dd80_refPtr) == 0x30, "Struct_14045dd80_refPtr layout");
-}
 // Opaque_14045dd80_cachedObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045dd80_cachedObj;
 // Opaque_14045dd80_mgr: an object the code only passes on; src: SHAPE (class not known)
@@ -210,21 +195,6 @@ struct QueryBlock {
 }
 // Opaque_14045e000_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045e000_mgr;
-namespace {
-// Struct_14045e000_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14045e000_state {
-    unsigned char _pad_0[0x8];
-    unsigned int budget;                 // 08  src: GUESS (low)
-    unsigned int acquireRefHandle;                 // 0C  src: GUESS (low) (field of BGSProcedureAcquireExecState)
-    unsigned int acquireType;                 // 10  src: GUESS (low) (field of BGSProcedureAcquireExecState)
-    unsigned char _pad_14[0x4];
-    unsigned long long acquireObject;           // 18  src: GUESS (low) (field of BGSProcedureAcquireExecState)
-    void* handler;                        // 20  src: GUESS (low)
-    unsigned char _pad_28[0x18];
-    void* list;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14045e000_state) == 0x48, "Struct_14045e000_state layout");
-}
 extern "C" void PackageTarget_SetTargType(char* a, unsigned int z);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404a5c90
 extern "C" unsigned int DAT_14219e55c;
@@ -338,7 +308,7 @@ long long BGSProcedureAcquire::Process(char** arContext /* name src: FO4_PDB */)
         return 0;
     }
     long long firstField = *(long long*)arContext;  // src: GUESS (low)
-    if (((Struct_14045da00_arContext*)(*(char**)*arContext))->currentProcess)
+    if (((Actor*)(*(char**)*arContext))->currentProcess)
         return BGSProcedureAcquire_ProcessHigh((char*)this, arContext);
     return firstField;  // src: GUESS (low)
 }
@@ -401,7 +371,7 @@ void BGSProcedureAcquire::ProcessHigh(unsigned long long* actionData /* src: GUE
 }
 
 // sub_14045ec50  name: BGSProcedureAcquire::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureAcquire@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureAcquire)
-// BGSProcedureAcquire-style deleting dtor: set vptr, base dtor, conditional free (size 0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureAcquire* BGSProcedureAcquire::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14045ec50);
     *((void**)this) = BGSProcedureAcquire_vftable;
@@ -466,7 +436,7 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
         unsigned* handle = PackageTarget_GetRef((char*)state->unk40, &handleOut, keyCtx);  // src: GUESS (medium)
         RefGuard_14045dd80 handleRef;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &handleRef.p);
-        Struct_14045dd80_refPtr* refPtr = (Struct_14045dd80_refPtr*)handleRef.p;  // src: GUESS (medium)
+        TESObjectREFR* refPtr = (TESObjectREFR*)handleRef.p;  // src: GUESS (medium)
         if (!refPtr)
             return;
         Struct_14045dd80_srcPair* reloaded = (Struct_14045dd80_srcPair*)args->params;  // src: GUESS (low)
@@ -489,8 +459,8 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
         char* obj = rawResult ? (rawResult - 8) : nullptr;  // src: GUESS (low)
         unsigned flagsRaw = (*reinterpret_cast<unsigned (**)(char*)>(*reinterpret_cast<char**>(obj) + 0x50))(obj);  // src: GUESS (low)
         BGSProcedureActivateExecState_Init((char*)state->unk20, (char*)&state->unk28, reinterpret_cast<char*>(static_cast<uintptr_t>(flagsRaw)), (char*)state->unk18, keyVal, 0);
-        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refPtr->refCount), -1) - 1 & 0x3FF) == 0) {
-            char* rcObj = (char*)&refPtr->handleRefObject;  // src: GUESS (medium)
+        if ((_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&refPtr->_refCount), -1) - 1 & 0x3FF) == 0) {
+            char* rcObj = (char*)&static_cast<BSHandleRefObject&>(*refPtr);  // src: GUESS (medium)
             ((NiRefObject*)rcObj)->DeleteThis();
         }
         handleRef.p = nullptr;
@@ -512,7 +482,7 @@ void BGSProcedureAcquire::SubProcessActivate(Struct_14045df30* args /* src: GUES
 // sub_14045e000: dispatch via vtable on looked-up object, update counters at a2/a1 record, reset fields
 void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_PDB */, bool abAcquired /* name src: FO4_PDB */) {
     SKD_FN(14045e000);
-    Struct_14045e000_state* state;  // src: GUESS (medium)
+    BGSProcedureAcquireExecState* state;  // src: GUESS (medium)
     char* found;  // src: GUESS (medium)
     IAITarget* obj;  // src: GUESS (medium)
     unsigned int cost;  // src: GUESS (medium)
@@ -524,21 +494,21 @@ void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_P
     PackageTarget* list;  // src: GUESS (low)
     unsigned int stamp;  // src: GUESS (low)
 
-    state = (Struct_14045e000_state*)((Struct_14045e000_a1*)arContext)->execState;
+    state = (BGSProcedureAcquireExecState*)((Struct_14045e000_a1*)arContext)->execState;
     found = ((char* (*)(char* self, unsigned int z, u64 key))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, ((Struct_14045e000_arContext*)(*arContext))->packageData);
     obj = (IAITarget*)(found - 8);
     if (!found)
         obj = 0;
     cost = obj->GetCount_A();
     if (abAcquired) {
-        budget = state->budget;
+        budget = state->acquireCount;
         if (cost >= budget) {
             // budget exhausted: clear it and drop the record
-            state->budget = 0;
+            state->acquireCount = 0;
             ((void (*)(void* a))BGSProcessContext_SetNodeSucceeded)(arContext);
             goto LABEL_10;
         }
-        state->budget = budget - cost;
+        state->acquireCount = budget - cost;
     }
     if (obj->GetHasFurtherTargets())  // class: GUESS (confidence: medium) (read, not recorded)
         ((IAITarget*)obj)->GetCount();  // class: GUESS (confidence: medium) (read, not recorded)
@@ -546,7 +516,7 @@ void BGSProcedureAcquire::SubProcedureComplete(u64* arContext /* name src: FO4_P
         BGSProcessContext_SetNodeFailed((char*)arContext);
 LABEL_10:
     // shared tail: detach the handler and reset the record state
-    handler = (char*)state->handler;
+    handler = (char*)state->activateExecState;
     if (handler) {
         keyOut = ((char* (*)(char*))(*(const IProcedureTreeExecState_vtbl**)handler)->QType)(handler);  // class: GUESS (confidence: medium) (read, not recorded)
         mgr = (Opaque_14045e000_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
@@ -555,10 +525,10 @@ LABEL_10:
             ((void (*)(char*, char*))(*(const AutoRegisterCreator_vtbl**)entry)->Destroy)((char*)entry, handler);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     state->acquireRefHandle = BSUntypedPointerHandle_16_10_hNull;
-    list = (PackageTarget*)state->list;
+    list = (PackageTarget*)state->targetWrapperPointer;
     state->acquireObject = 0;
     state->acquireType = 0;
-    state->handler = 0;
+    state->activateExecState = 0;
     PackageTarget_SetTargType((char*)list, 0);
     stamp = BSUntypedPointerHandle_16_10_hNull;
     PackageTarget_SetTargReferenceHandle((char*)list, (char*)&stamp);

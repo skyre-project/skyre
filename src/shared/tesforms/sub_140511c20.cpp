@@ -1,6 +1,7 @@
 // name: AddOrRemoveLODWater  // src: COMMUNITY (CrashLogger; the code agrees: adds or removes LOD water per shape according to flag)
 // sub_140511c20: table visitor updating entry registration state
 #include "types/BSResourceEntry.h"
+#include "types/BSMultiBoundNode.h"
 #include "types/NiObject.h"
 #include "types/TESWaterSystem.h"
 #include "types/NiAVObject.h"
@@ -78,23 +79,11 @@ static_assert(sizeof(Struct_140511c20_flags) == 0x8, "Struct_140511c20_flags lay
 }
 
 namespace {
-// Struct_140511c20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140511c20_obj {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_140511c20_obj) == 0x128, "Struct_140511c20_obj layout");
-}
-
-namespace {
 // Struct_140511c20_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140511c20_sub {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140511c20_obj* multiBoundNode;  // 10  src: GUESS (medium)
+    BSMultiBoundNode* multiBoundNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x9];
     unsigned char hasWater;                // 21  src: GUESS (medium)
     unsigned char isWaterAdded;                // 22  src: GUESS (medium)
@@ -171,14 +160,14 @@ extern "C" void sub_140511c20(Struct_140511c20_table* table /* src: GUESS (low) 
                     Struct_140511c20_flagPtr* flagPtr = flags->flagPtr;  // src: GUESS (medium)
                     Struct_140511c20_sub* sub = ((Struct_140511c20_p*)ref.p)->terrainNode;  // src: GUESS (medium)
                     if (sub) {
-                        Struct_140511c20_obj* obj = sub->multiBoundNode;  // src: GUESS (medium)
+                        BSMultiBoundNode* obj = sub->multiBoundNode;  // src: GUESS (medium)
                         if (obj && sub->isWaterAdded != flagPtr->showWater && sub->hasWater != 0) {
-                            for (unsigned int i = 0; i < obj->childCount; ++i) {  // src: GUESS (medium)
-                                NiObject* item = (NiObject*)((void**)obj->children)[i];  // src: GUESS (medium)
+                            for (unsigned int i = 0; i < obj->children.size; ++i) {  // src: GUESS (medium)
+                                NiObject* item = (NiObject*)((void**)obj->children.data)[i];  // src: GUESS (medium)
                                 BSTriShape* res = item->AsTriShape();  // src: GUESS (low)
                                 if (flagPtr->showWater) {
                                     TESWorldSpace* worldSpace = (TESWorldSpace*)((Struct_140511c20_unk00*)(*(char**)sub->unk00))->worldSpace;  // src: GUESS (low)
-                                    TESWaterSystem_pInstance->AddLODWater(res, worldSpace, (NiNode*)NiPointer_NiNode_BGSTerrainManager_spWaterNode, (BSMultiBoundNode*)obj, true);
+                                    TESWaterSystem_pInstance->AddLODWater(res, worldSpace, (NiNode*)NiPointer_NiNode_BGSTerrainManager_spWaterNode, obj, true);
                                     sub->isWaterAdded = 1;
                                 } else {
                                     TESWaterSystem_pInstance->RemoveLODWater(res, (NiNode*)NiPointer_NiNode_BGSTerrainManager_spWaterNode);

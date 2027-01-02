@@ -63,7 +63,7 @@ unsigned int TOStream::Destruct() {
 }
 
 // sub_140fe4dd0  name: BSTIOStream::TOStream<BSIOStreamTraits>::`scalar deleting destructor'  // src: LE_MAP (??_G?$TOStream@UBSIOStreamTraits@@@BSTIOStream@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$TOStream@UBSIOStreamTraits@@@BSTIOStream)
-// sub_140fe4dd0: calls sub_140fe4cc0(p); if (flags & 1) sub_1415a743c(p, 0x20); returns p.
+// sub_140fe4dd0: Destroys the object; the caller's flag says whether its memory is freed too.
 TOStream* TOStream::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fe4dd0);
     this->Destruct();

@@ -7,15 +7,6 @@ extern "C" char DAT_141acaf08[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_141241420 -- (a1, a2 = float[4]{?, x, y, z}, a3 = {kind, x, y, z}): true when
 // max(1.44*(dx^2+dy^2), r*r) >= dz^2, with r = *(float*)(a1+8) if a3->kind == 3 else DAT_1420d4c10.
-namespace {
-// Struct_141241420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141241420_self {
-    unsigned char _pad_0[0x8];
-    float radius;  // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141241420_self) == 0x10, "Struct_141241420_self layout");
-}
 extern "C" char DAT_1420d4c10[];
 namespace {
 // Struct_141241490_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,7 +27,7 @@ static_assert(sizeof(Struct_141241490_a3) == 0x28, "Struct_141241490_a3 layout")
 }
 
 // sub_141243ba0  name: GroundPathRayValidator::`scalar deleting destructor'  // src: FO4_PDB (GroundPathRayValidator::`scalar deleting destructor', vtable sim 0.73)
-// sub_141243ba0: ISmoothingRayValidator scalar deleting dtor (vptr store, optional sized delete 0x10)
+// sub_141243ba0: Destroys the object; the caller's flag says whether its memory is freed too.
 GroundPathRayValidator* GroundPathRayValidator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141243ba0);
     *((void**)this) = ISmoothingRayValidator_vftable;
@@ -50,10 +41,9 @@ GroundPathRayValidator* GroundPathRayValidator::DeletingDtor(unsigned int delete
 // max(1.44*(dx^2+dy^2), r*r) >= dz^2, with r = *(float*)(a1+8) if a3->kind == 3 else DAT_1420d4c10.
 bool GroundPathRayValidator::ValidateZDelta_141241420(float* origin /* src: GUESS (medium) */, float* target /* src: GUESS (medium) */) {
     SKD_FN(141241420);
-    Struct_141241420_self* self /* src: GUESS (low) */ = (Struct_141241420_self*)this;
     float radius;  // src: GUESS (medium) -- kind-dependent radius
     if (*(int*)target == 3)
-        radius = self->radius;
+        radius = this->goalZDelta;
     else
         radius = *(float*)fSmoothingStepHeight_Pathfinding;  // src: GUESS (low)
     float dy = target[2] - origin[2];  // src: GUESS (medium)

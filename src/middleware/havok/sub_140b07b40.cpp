@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b07b40: bone / world transform raycast query and distance threshold check
 #include "types/hkbDetectCloseToGroundModifier.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
+#include "types/hkbCharacter.h"
+#include "types/hkaRagdollInstance.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"
@@ -33,20 +36,6 @@ static_assert(sizeof(Struct_140b07b40_rax_ptr) == 0x16, "Struct_140b07b40_rax_pt
 }
 
 namespace {
-// Struct_140b07b40_a3_val: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b07b40_a3_val {
-    unsigned char _pad_0[0x4];
-    int trackCount;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0xC];
-    unsigned short worldDataOffset;  // 14  src: GUESS (low)
-    unsigned char _pad_16[0x1C];
-    unsigned short boneCount;  // 32  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140b07b40_a3_val) == 0x38, "Struct_140b07b40_a3_val layout");
-}
-
-namespace {
 // Struct_140b07b40_v12_unk50: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b07b40_v12::unk50; class not known)
 struct Struct_140b07b40_v12_unk50 {
     unsigned char _pad_0[0x20];
@@ -56,34 +45,12 @@ static_assert(sizeof(Struct_140b07b40_v12_unk50) == 0x28, "Struct_140b07b40_v12_
 }
 
 namespace {
-// Struct_140b07b40_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b07b40_v12 {
-    unsigned char _pad_0[0x30];
-    void* ragdollDriver;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x18];
-    Struct_140b07b40_v12_unk50* setup;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b07b40_v12) == 0x58, "Struct_140b07b40_v12 layout");
-}
-
-namespace {
 // Struct_140b07b40_v14_unk30: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b07b40_v14::unk30; class not known)
 struct Struct_140b07b40_v14_unk30 {
     unsigned char _pad_0[0x4];
     int unk04;  // 04
 };
 static_assert(sizeof(Struct_140b07b40_v14_unk30) == 0x8, "Struct_140b07b40_v14_unk30 layout");
-}
-
-namespace {
-// Struct_140b07b40_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b07b40_v14 {
-    unsigned char _pad_0[0x10];
-    void* rigidBodies;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x18];
-    Struct_140b07b40_v14_unk30* boneToBodyMap;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b07b40_v14) == 0x38, "Struct_140b07b40_v14 layout");
 }
 
 extern "C" void* hkbCharacter_getRaycastInterface(void* self);  // 140ad7f70
@@ -102,7 +69,7 @@ extern "C" __m128 xmmword_141B5C730;
 extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** context, char** output) {
     void* physicsInterface = hkbCharacter_getRaycastInterface(*context);
     Struct_140b07b40_v7* attachedBody = nullptr;
-    Struct_140b07b40_a3_val* a3_val = (Struct_140b07b40_a3_val*)*output;
+    hkbGeneratorOutput__Tracks* a3_val = (hkbGeneratorOutput__Tracks*)*output;
     int unk32;
     if (a3_val->trackCount <= 2)
         unk32 = 0;
@@ -113,7 +80,7 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
     if (animBoneIndex < unk32) {
         bool is_neg1 = (self->boneIndex == -1);
         float dist = kFloat_3p40282e38;
-        Struct_140b07b40_v12* character = (Struct_140b07b40_v12*)*context;
+        hkbCharacter* character = (hkbCharacter*)*context;
 
         __m128 castEnd;
         __m128 castStart;
@@ -124,14 +91,14 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
         __m128 bonePosition;
         if (!is_neg1) {
             char* unk30 = (char*)character->ragdollDriver;
-            Struct_140b07b40_v14* ragdollInstance = (Struct_140b07b40_v14*)(unk30 ? (char*)hkbRagdollDriver_getRagdoll(unk30) : (char*)attachedBody);
-            int64_t bodyIndex = ((int32_t*)ragdollInstance->boneToBodyMap)[self->boneIndex];
+            hkaRagdollInstance* ragdollInstance = (hkaRagdollInstance*)(unk30 ? (char*)hkbRagdollDriver_getRagdoll(unk30) : (char*)attachedBody);
+            int64_t bodyIndex = ((int32_t*)ragdollInstance->boneToRigidBodyMap.data)[self->boneIndex];
             if (bodyIndex >= 0)
-                attachedBody = (Struct_140b07b40_v7*)((char**)ragdollInstance->rigidBodies)[bodyIndex];
+                attachedBody = (Struct_140b07b40_v7*)((char**)ragdollInstance->rigidBodies.data)[bodyIndex];
             bonePosition = *(__m128*)&attachedBody->position;
             castStart = bonePosition;
         } else {
-            void* r8_ptr = character->setup->unk20;
+            void* r8_ptr = ((Struct_140b07b40_v12_unk50 *)character->setup)->unk20;
             hkbGeneratorOutputUtils_calcBoneModelSpace(animBoneIndex, output, r8_ptr, modelBones);
             Struct_140b07b40_rax_ptr* rax_ptr = (Struct_140b07b40_rax_ptr*)*output;
             hkVector4_setTransformedPos_a7390(&castStart, (__m128*)((char*)rax_ptr + (int16_t)rax_ptr->worldDataOffset), modelBones);

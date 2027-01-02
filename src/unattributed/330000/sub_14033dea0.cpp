@@ -2,19 +2,11 @@
 // sub_14033dea0: sets *outValue to 1.0 if the chain's weapon type is 5..7 or 9 (else 0.0); logs when TLS flag is set; returns 1.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/InventoryEntryData.h"
+#include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include "types/AIProcess.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14033dea0_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14033dea0_refr {
-    unsigned char _pad_0[0xF8];
-    void* equipped;  // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14033dea0_refr) == 0x100, "Struct_14033dea0_refr layout");
-}
 
 // Opaque_14033dea0_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033dea0_arg2;
@@ -29,11 +21,11 @@ extern "C" void* DAT_1431dfb70;
 extern "C" char sub_14033dea0(TESObjectREFR* self /* src: GUESS (medium) */, Opaque_14033dea0_arg2* arg2 /* src: GUESS (low) */, Opaque_14033dea0_arg3* arg3 /* src: GUESS (low) */, double* outValue /* src: GUESS (high) */) {
     *outValue = 0;
     if (self) {
-        Struct_14033dea0_refr* refr = 0;  // src: GUESS (medium) — set only if form byte 0x1a is 0x3e
+        Actor* refr = 0;  // src: GUESS (medium) — set only if form byte 0x1a is 0x3e
         if (self->formType == 0x3e)
-            refr = (Struct_14033dea0_refr*)self;
+            refr = (Actor*)self;
         if (refr) {
-            AIProcess* equipped = (AIProcess*)refr->equipped;  // src: GUESS (medium) — object at +0xf8
+            AIProcess* equipped = (AIProcess*)refr->currentProcess;  // src: GUESS (medium) — object at +0xf8
             if (equipped) {
                 InventoryEntryData* weaponSlot = equipped->GetCurrentWeapon(0);  // src: GUESS (medium) — AIProcess::GetCurrentWeapon
                 if (weaponSlot) {

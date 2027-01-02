@@ -1,12 +1,10 @@
 // name: ClearEntryArray  // src: GUESS (confidence: low) (loops over ptr array at +0x10 freeing each entry, then deallocates the array and zeroes count)
 // Walks the pointer array at +0x10 (count at +0x18), releases each entry, then frees the array and clears it.
 #include "types/MemoryManager.h"
+#include "types/TESQuestTarget.h"
 #include <windows.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-// Opaque_14039b000_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14039b000_entry;
 
 // Opaque_14039b000_entryArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14039b000_entryArray;
@@ -32,7 +30,7 @@ extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium)
         if (index < self->entryCount) {
             do {
                 entryArray = (Opaque_14039b000_entryArray*)self->entryArray;
-                Opaque_14039b000_entry* entry = (Opaque_14039b000_entry*)((char**)entryArray)[index];  // src: GUESS (medium)
+                TESQuestTarget* entry = (TESQuestTarget*)((char**)entryArray)[index];  // src: GUESS (medium)
                 if (entry) {
                     TESQuestTarget_dtor(entry);
                     operator_delete_sized(entry, 0x60);  // called with (p, size) in retail; declared without args here

@@ -1,26 +1,11 @@
 // name: GFxASCharacter::OnFocus  // src: SCALEFORM_SDK (slot of a matched vtable 0.536, 11 matched callees agree; declared void GFxASCharacter::OnFocus(GFxASCharacter::FocusEventType,GFxASCharacter *,unsigned int,GFxFocusMovedType))
 // sub_140d364b0: Scaleform GFx ActionScript method invocation helper
 #include "types/GFxASCharacter.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
+#include "types/GASEnvironment.h"
 #include "types/GFxTaggedValueSlot.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140d364b0_sp: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d364b0_sp {
-    unsigned char _pad_0[0x8];
-    double argExtra;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d364b0_sp) == 0x10, "Struct_140d364b0_sp layout");
-}
-
-namespace {
-// Struct_140d364b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d364b0_p {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d364b0_p) == 0x14, "Struct_140d364b0_p layout");
-}
 
 namespace {
 // Struct_140d364b0_nameObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,45 +17,12 @@ static_assert(sizeof(Struct_140d364b0_nameObj) == 0x14, "Struct_140d364b0_nameOb
 }
 
 namespace {
-// Struct_140d364b0_fn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d364b0_fn {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d364b0_fn) == 0x14, "Struct_140d364b0_fn layout");
-}
-
-namespace {
-// Struct_140d364b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d364b0_obj {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d364b0_obj) == 0x14, "Struct_140d364b0_obj layout");
-}
-
-namespace {
 // Struct_140d364b0_env_unkF0: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d364b0_env::unkF0; class not known)
 struct Struct_140d364b0_env_unkF0 {
     unsigned char _pad_0[0x558];
     unsigned char unk558;  // 558
 };
 static_assert(sizeof(Struct_140d364b0_env_unkF0) == 0x559, "Struct_140d364b0_env_unkF0 layout");
-}
-
-namespace {
-// Struct_140d364b0_env: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d364b0_env {
-    unsigned char _pad_0[0x10];
-    void* stackTop;                        // 10  src: GUESS (medium)
-    long long pageStart;                    // 18  src: GUESS (medium)
-    unsigned long long pageEnd;           // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x10];
-    int pageCount;  // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0xB4];
-    Struct_140d364b0_env_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d364b0_env) == 0xF8, "Struct_140d364b0_env layout");
 }
 
 namespace {
@@ -123,53 +75,53 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
     char* nameHold;
 
     funcVal[0] = 0;
-    Struct_140d364b0_env* env = (Struct_140d364b0_env*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)target)->vf1C)(target);
+    GASEnvironment* env = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)target)->vf1C)(target);
     if (env) {
         long long scOffset = (scopeKind == 1) ? 0x2D0 : 0x2D8;
-        char* sc = (char*)env->globalContext;
+        char* sc = (char*)env->StringContext_pContext;
         Struct_140d364b0_nameObj* nameObj = (Struct_140d364b0_nameObj*)*(char**)(sc + scOffset);
         nameHold = (char*)nameObj;
         ++nameObj->refCount;
 
         char* member = (char*)&target->objectInterface;
         if ((*(unsigned char (**)(char*, char*, char**, char*))(*(long long*)member + 0x58))(
-                member, (char*)&env->globalContext, &nameHold, funcVal)) {
+                member, (char*)&env->StringContext_pContext, &nameHold, funcVal)) {
             GASValue_ToFunction(funcVal, (long long*)&funcRef, 0);
-            Struct_140d364b0_fn* fn = (Struct_140d364b0_fn*)funcRef.fn;
+            GRefCountBaseGC_323* fn = (GRefCountBaseGC_323*)funcRef.fn;
             if (fn) {
                 int nargs = 1;
-                if (env->globalContext->unk558 == 1) {
-                    *(long long*)&env->stackTop += 0x20;
-                    Struct_140d364b0_sp* sp = (Struct_140d364b0_sp*)env->stackTop;
-                    if ((unsigned long long)sp >= env->pageEnd) {
-                        GASPagedStack_GASValue_32_PushPage((long long*)&env->stackTop);
-                        sp = (Struct_140d364b0_sp*)env->stackTop;
+                if (((Struct_140d364b0_env_unkF0 *)env->StringContext_pContext)->unk558 == 1) {
+                    *(long long*)&env->Stack += 0x20;
+                    GFxTaggedValueSlot* sp = env->Stack;
+                    if ((unsigned long long)sp >= env->Stack_pPageEnd) {
+                        GASPagedStack_GASValue_32_PushPage((long long*)&env->Stack);
+                        sp = env->Stack;
                     }
-                    sp->argExtra = argExtra;
+                    (*(double*)&sp->valueData) = argExtra;
                     nargs = 2;
                     *(char*)sp = 3;
                 }
                 if (argCharacter) {
                     char* charValue = (char*)GASValue_ctor_0bc90(&temp, (long long)argCharacter);
-                    *(long long*)&env->stackTop += 0x20;
-                    char* sp = (char*)env->stackTop;
-                    if ((unsigned long long)sp >= env->pageEnd) {
-                        GASPagedStack_GASValue_32_PushPage((long long*)&env->stackTop);
-                        sp = (char*)env->stackTop;
+                    *(long long*)&env->Stack += 0x20;
+                    char* sp = (char*)env->Stack;
+                    if ((unsigned long long)sp >= env->Stack_pPageEnd) {
+                        GASPagedStack_GASValue_32_PushPage((long long*)&env->Stack);
+                        sp = (char*)env->Stack;
                     }
                     GASValue_ctor_0b700(sp, charValue);
                     GASValue_dtor((char*)&temp);
                 } else {
-                    *(long long*)&env->stackTop += 0x20;
-                    char* sp = (char*)env->stackTop;
-                    if ((unsigned long long)sp >= env->pageEnd) {
-                        GASPagedStack_GASValue_32_PushPage((long long*)&env->stackTop);
-                        sp = (char*)env->stackTop;
+                    *(long long*)&env->Stack += 0x20;
+                    char* sp = (char*)env->Stack;
+                    if ((unsigned long long)sp >= env->Stack_pPageEnd) {
+                        GASPagedStack_GASValue_32_PushPage((long long*)&env->Stack);
+                        sp = (char*)env->Stack;
                     }
                     *sp = 1;
                 }
 
-                int firstArgIdx = (int)(((long long)env->stackTop - env->pageStart) >> 5) - 0x20 + (env->pageCount << 5);
+                int firstArgIdx = (int)(((long long)env->Stack - (long long)env->Stack_pPageStart) >> 5) - 0x20 + (env->Stack_Pages_Size << 5);
                 returnVal[0] = 0;
                 GFxTaggedValueSlot* receiverVal = GASValue_ctor_0bc90(receiverSlot, (long long)target);
                 fnCall.vtbl = vtbl_141a23588;
@@ -188,11 +140,11 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
                     GASFunctionRefBase_Assign(&fnCall.thisFuncRef_fn, r);
                     unsigned char fl = temp.ref.flags;
                     if ((fl & 2) == 0) {
-                        Struct_140d364b0_p* p = (Struct_140d364b0_p*)temp.ref.fn;
+                        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)temp.ref.fn;
                         if (p) {
-                            int rc = p->refCount;
+                            int rc = p->RefCount;
                             if ((rc & 0x3FFFFFF) != 0) {
-                                p->refCount = rc - 1;
+                                p->RefCount = rc - 1;
                                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                                 fl = temp.ref.flags;
                             }
@@ -200,11 +152,11 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
                     }
                     temp.ref.fn = 0;
                     if ((fl & 1) == 0) {
-                        Struct_140d364b0_p* p = (Struct_140d364b0_p*)temp.ref.localFrame;
+                        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)temp.ref.localFrame;
                         if (p) {
-                            int rc = p->refCount;
+                            int rc = p->RefCount;
                             if ((rc & 0x3FFFFFF) != 0) {
-                                p->refCount = rc - 1;
+                                p->RefCount = rc - 1;
                                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                             }
                         }
@@ -217,22 +169,22 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
                 GASFnCall_dtor((char*)&fnCall);
                 GASValue_dtor(receiverSlot);
                 do {
-                    GASValue_dtor((char*)env->stackTop);
-                    *(long long*)&env->stackTop -= 0x20;
-                    if ((unsigned long long)env->stackTop < (unsigned long long)env->pageStart)
-                        GASPagedStack_GASValue_32_PopPage((long long*)&env->stackTop);
+                    GASValue_dtor((char*)env->Stack);
+                    *(long long*)&env->Stack -= 0x20;
+                    if ((unsigned long long)env->Stack < (unsigned long long)env->Stack_pPageStart)
+                        GASPagedStack_GASValue_32_PopPage((long long*)&env->Stack);
                     --nargs;
                 } while (nargs);
                 GASValue_dtor(returnVal);
-                fn = (Struct_140d364b0_fn*)funcRef.fn;
+                fn = (GRefCountBaseGC_323*)funcRef.fn;
             }
 
             unsigned char fl = funcRef.flags;
             if ((fl & 2) == 0) {
                 if (fn) {
-                    int rc = fn->refCount;
+                    int rc = fn->RefCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        fn->refCount = rc - 1;
+                        fn->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)fn);
                         fl = funcRef.flags;
                     }
@@ -240,19 +192,19 @@ extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, 
             }
             funcRef.fn = 0;
             if ((fl & 1) == 0) {
-                Struct_140d364b0_p* p = (Struct_140d364b0_p*)funcRef.localFrame;
+                GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)funcRef.localFrame;
                 if (p) {
-                    int rc = p->refCount;
+                    int rc = p->RefCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        p->refCount = rc - 1;
+                        p->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)p);
                     }
                 }
             }
         }
 
-        Struct_140d364b0_obj* obj = (Struct_140d364b0_obj*)nameHold;
-        if (--obj->refCount == 0)
+        GASStringNode* obj = (GASStringNode*)nameHold;
+        if (--obj->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)obj);
     }
     GASValue_dtor(funcVal);

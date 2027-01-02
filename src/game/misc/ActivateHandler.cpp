@@ -46,7 +46,7 @@ struct RefGuard {
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1990  name: ActivateHandler::~ActivateHandler  // src: COMMONLIB (vtable slot 0x0: ~ActivateHandler() override)
-// PlayerInputHandler scalar deleting destructor: set vptr, conditionally free (size 0x20), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ActivateHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1990);
     ActivateHandler* self /* src: GUESS (high) */ = this;

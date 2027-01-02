@@ -200,7 +200,7 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
 }
 
 // sub_140527a80  name: BGSWaterCollisionManager::bhkAutoWater::~bhkAutoWater  // src: GUESS (confidence: high) (scalar deleting dtor: base dtor, then free when flag bit 0 set)
-// Scalar deleting destructor thunk: base dtor, then optional free(this, 0x30) when flag bit 0 set; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::Destruct_140527a80(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140527a80);
     this->Destruct();

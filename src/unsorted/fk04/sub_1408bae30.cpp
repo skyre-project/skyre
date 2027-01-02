@@ -1,17 +1,9 @@
 // name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpecialAttack>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
 // sub_1408bae30: resolves current TLS actor/object ref and invokes sub_1408b8b40 + sub_140872fa0 if not flagged
 #include "types/NiRefObject.h"
+#include "types/CombatBehaviorController.h"
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_1408bae30_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bae30_unk158 {
-    unsigned char _pad_0[0x20];
-    char* context;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bae30_unk158) == 0x28, "Struct_1408bae30_unk158 layout");
-}
 
 namespace {
 // Struct_1408bae30_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -94,7 +86,7 @@ struct CmdPair {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1408bae30() {
     Struct_1408bae30_tlsPtr* tlsPtr = (Struct_1408bae30_tlsPtr*)&tls_currentThread;
-    Struct_1408bae30_v1* state = (Struct_1408bae30_v1*)((Struct_1408bae30_unk158*)tlsPtr->thread->unk158)->context;
+    Struct_1408bae30_v1* state = (Struct_1408bae30_v1*)((CombatBehaviorController*)tlsPtr->thread->unk158)->combatController;
     Opaque_1408bae30_v2* target = nullptr;
 
     HandleAndPtr hp;

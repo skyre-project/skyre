@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/BNETRequester.h"
 
 namespace {
 // Struct_140573d00_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -11,15 +12,6 @@ struct Struct_140573d00_ret {
     unsigned char _pad_0[0x11F];
     unsigned char unk11F;  // 11F
 };
-}
-
-namespace {
-// Struct_1405f4380_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f4380_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f4380_a1) == 0x10, "Struct_1405f4380_a1 layout");
 }
 
 namespace {
@@ -58,7 +50,7 @@ struct CleanupGuard {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, Struct_1405f4380_a4* request /* src: GUESS (medium) */) {
+extern "C" long long sub_1405f4380(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, Struct_1405f4380_a4* request /* src: GUESS (medium) */) {
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F == 0) {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);
         return -1;
@@ -95,6 +87,6 @@ extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medi
     if (platformHandle == -1)
         BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
     else
-        BNETRequestList_AddWithText(&self->requestList, requestCode, srcName, platformHandle, srcName);
+        BNETRequestList_AddWithText(&self->pendingRequests, requestCode, srcName, platformHandle, srcName);
     return result;
 }

@@ -1,6 +1,7 @@
 // hkbDelayedModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbDelayedModifier.h
 #include "types/hkbCharacter.h"
+#include "types/_nested.h"
 #include "types/hkbGeneratorSyncInfo.h"
 #include "types/hkbContext.h"
 #include "types/hkbDelayedModifier.h"
@@ -8,15 +9,6 @@
 #include "global_names.h"  // global names
 #include <stdint.h>
 
-namespace {
-// Struct_140b07620_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b07620_v5 {
-    unsigned char _pad_0[0x8];
-    int childCount;                          // 08  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b07620_v5) == 0x10, "Struct_140b07620_v5 layout");
-}
 struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
@@ -47,7 +39,7 @@ struct TimerObj {
 void hkbDelayedModifier::getChildren_07620(char flags /* src: GUESS (medium) */, void** childrenInfo /* src: GUESS (medium) */) {
     SKD_FN(140b07620);
     if ((flags & 2) == 0 && ((flags & 1) == 0 || (this->isActive && this->enable))) {
-        Struct_140b07620_v5* object = (Struct_140b07620_v5*)*childrenInfo;
+        clib::hkArray* object = (clib::hkArray*)*childrenInfo;
         int c = object->capacityAndFlags & 0x3fffffff;
         if (c < 1) {
             c += c;
@@ -55,7 +47,7 @@ void hkbDelayedModifier::getChildren_07620(char flags /* src: GUESS (medium) */,
             if (c > 1) n = c;
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, n, 0x10);
         }
-        object->childCount = 1;
+        object->size = 1;
         **(long long**)*childrenInfo = (long long)this->modifier;
     }
 }

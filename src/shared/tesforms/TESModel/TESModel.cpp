@@ -4,6 +4,7 @@
 struct BipedAnim;
 #include "mem_context.h"
 #include "types/NiNode.h"
+#include "engine_views.h"
 #include "slot_call.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
@@ -32,6 +33,7 @@ struct BipedAnim;
 #include "types/FixedStrings.h"
 #include "skd_ints.h"
 #include <windows.h>
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "mem_tag_scope_core_tls.h"
 #include <string.h>
@@ -102,14 +104,6 @@ struct Struct_1401ea8e0_a0 {
 }
 
 namespace {
-// Struct_1401eb7e0_oldObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401eb7e0_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1401d1510_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d1510_unk28_el {
     void* unk00;  // 00
@@ -149,31 +143,15 @@ struct Struct_14021c5f0_o {
 static_assert(sizeof(Struct_14021c5f0_o) == 0x10, "Struct_14021c5f0_o layout");
 }
 
-namespace {
-// Struct_1401d1510_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401d1510_owner {
-    unsigned char _pad_0[0x28];
-    Struct_1401d1510_unk28_el* alternateTextures;   // 28  src: GUESS (low) (field of TESModelTextureSwap)
-    unsigned int count;                 // 30  src: GUESS (low)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1401d1510_owner) == 0x38, "Struct_1401d1510_owner layout");
-}
 extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet*, unsigned, QueuedFile*, int);  // 14032dad0
 extern "C" void sub_1401d1510(TESModel* obj, QueuedFile* src);
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" {
-extern __declspec(thread) int _Init_thread_epoch;
-void __cdecl _Init_thread_header(int* guard);
-void __cdecl _Init_thread_footer(int* guard);
-void __cdecl _Init_thread_abort(int* guard);
 int atexit(void(__cdecl*)(void));
 void dtor_141741290(void);
 void* InputEvent_QUserEvent_7eed0(void);
 void BSFixedString_ctor_b1040(void*, void*);
 void BSFixedString_assign_b11e0(void*, void*);
-extern char DAT_1421a3cb0[];
-extern int DAT_1421a3cb8;
 extern char vtbl_1417faf50[];
 }
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -184,7 +162,6 @@ extern "C" char DAT_1420dbb20[];
 struct BSStringPool__Entry;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
-extern "C" unsigned int DAT_14369a278;
 extern "C" void TESFile_GetChunkData(void*, void*);  // 1401cdf30
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_eaf50(void*, void*, void*, void*, TESFile*);  // 1401eaf50
 struct Holder;
@@ -459,26 +436,11 @@ struct Mat3 {
     float m[9];
 };
 }
-namespace {
-// Struct_1401d92f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d92f0_self {
-    unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1401d92f0_self) == 0x18, "Struct_1401d92f0_self layout");
-}
 typedef unsigned long long u64;
 
 // 1415a743c
 struct E8;
 struct W4;
-namespace {
-// Struct_1401eb370_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401eb370_found {
-    unsigned char _pad_0[0x8];
-    unsigned char model[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESModel)
-};
-}
 extern "C" char DAT_1420db9f8[];
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" char* TESBipedModelForm_GetWorldTESModel_df810(TESForm* form, TESObjectREFR* ref);  // 1401df810
@@ -498,14 +460,6 @@ struct Struct_1401eb7e0_slot {
 };
 static_assert(sizeof(Struct_1401eb7e0_slot) == 0x20, "Struct_1401eb7e0_slot layout");
 }
-namespace {
-// Struct_1401eb7e0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401eb7e0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401eb7e0_newObj) == 0x10, "Struct_1401eb7e0_newObj layout");
-}
 // Opaque_1401eb7e0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401eb7e0_mem;
 struct BSTextureDB__QueuedHandles;
@@ -518,17 +472,17 @@ extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6a60(void* obj, void* p, i
 void TESModel::sub_1401d1510(QueuedFile* src /* src: GUESS (medium) */) {
     SKD_FN(1401d1510);
     if (this == nullptr) return;
-    Struct_1401d1510_owner* owner = (Struct_1401d1510_owner*)this->GetAsModelTextureSwap();  // src: GUESS (medium) virtual slot 6 returns the owning sub-object
+    TESModelTextureSwap* owner = (TESModelTextureSwap*)this->GetAsModelTextureSwap();  // src: GUESS (medium) virtual slot 6 returns the owning sub-object
     if (owner == 0) return;
     unsigned char flagByte = (src->priority) >> 0x10;  // src: GUESS (low) bits 16-23 of src+0x10
     unsigned int index = 0;  // src: GUESS (high) loop counter
-    unsigned int count = owner->count;  // src: GUESS (medium) entry count
+    unsigned int count = owner->numAlternateTextures;  // src: GUESS (medium) entry count
     if (count != 0) {
         do {
-            BGSTextureSet* entry = (BGSTextureSet*)(owner->alternateTextures[(unsigned long long)index].unk00);  // src: GUESS (medium) entry array, stride 0x18
+            BGSTextureSet* entry = (BGSTextureSet*)(((Struct_1401d1510_unk28_el *)owner->alternateTextures)[(unsigned long long)index].unk00);  // src: GUESS (medium) entry array, stride 0x18
             if (entry != 0) BGSTextureSet_QueueTextureSet(entry, flagByte, src, 0);
             index = index + 1;
-            count = owner->count;
+            count = owner->numAlternateTextures;
         } while (index < count);
     }
 }
@@ -545,15 +499,7 @@ TESModel* TESModel::Construct() {
     ((void**)this)[0] = vtbl_1417faf50;
     BSFixedString_ctor_b1040(&this->model, InputEvent_QUserEvent_7eed0());
     AutoMemContext g(MC_GAME_FORMS);  // src: GUESS (low) (RAII allocation-tag scope guard)
-    if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSFixedString_QEmptyString_guard);
-        if (BSFixedString_QEmptyString_guard == -1) {
-            BSFixedString_ctor_b1040(BSFixedString_QEmptyString_empty, InputEvent_QUserEvent_7eed0());
-            atexit(dtor_141741290);
-            _Init_thread_footer(&BSFixedString_QEmptyString_guard);
-        }
-    }
-    BSFixedString_assign_b11e0(&this->model, BSFixedString_QEmptyString_empty);
+    BSFixedString_assign_b11e0(&this->model, SharedEmptyString());
     this->textures = 0;
     this->addons = 0;
     ((Struct_1401ea8e0_a0*)((void**)this))->unk20 = 0;
@@ -684,7 +630,7 @@ void TESModel::QueueChildData(QueuedReference* ref /* src: GUESS (medium) */, in
 
 // sub_1401ec350  name: TESModel::~TESModel  // src: COMMONLIB (vtable slot 0x0: ~TESModel() override)
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_1401ec350: TESModel scalar deleting destructor
+// sub_1401ec350: Destroys the object; the caller's flag says whether its memory is freed too.
 void* TESModel::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401ec350);
     TESModelObj* model = (TESModelObj*)this;
@@ -759,11 +705,11 @@ long long TESModel::LoadModelChildDataChunk(TESModelTextureSwap* self_1401eaf00,
 // static
 long long TESModel::GetModelLength(TESForm* self) {
     SKD_FN(1401eb370);
-    Struct_1401eb370_found* found = (Struct_1401eb370_found*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESModel_TypeDescriptor, 0);  // src: GUESS (medium)
+    TESModel* found = (TESModel*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESModel_TypeDescriptor, 0);  // src: GUESS (medium)
     if (found)
         return BSFixedString_length((char* const*)&found->model);
     TESObjectREFR* castResult = (TESObjectREFR*)RTDynamicCast_a97da(self, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);  // src: GUESS (low)
-    found = (Struct_1401eb370_found*)TESBipedModelForm_GetWorldTESModel_df810(self, castResult);
+    found = (TESModel*)TESBipedModelForm_GetWorldTESModel_df810(self, castResult);
     if (!found)
         return (long long)found;
     return BSFixedString_length((char* const*)&found->model);
@@ -811,10 +757,10 @@ unsigned long long TESModel::QueueTextures(BSAutoQueuedResourceCollection* slot 
                 char* oldObj = (char*)((slot->queuedHandles));  // src: GUESS (medium)
                 if (newObj != oldObj) {
                     if (newObj)
-                        _InterlockedIncrement((volatile long*)((Struct_1401eb7e0_newObj*)newObj)->refCount);
+                        _InterlockedIncrement((volatile long*)&((CountedObject*)newObj)->refCount);
                     (slot->queuedHandles) = newObj;
                     if (oldObj) {
-                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401eb7e0_oldObj*)oldObj)->refCount[0], -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldObj)->refCount)[0], -1) == 1)
                             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                     }
                 }

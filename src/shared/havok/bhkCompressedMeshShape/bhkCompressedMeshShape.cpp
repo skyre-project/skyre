@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpCompressedMeshShape.h"
 #include "types/hkMemoryRouter.h"
 #include "types/NiCloningProcess.h"
 #include "types/Struct_1410a90e0.h"
@@ -26,15 +27,6 @@
 #include "new_object.h"
 
 namespace {
-// Struct_1410a91a0_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410a91a0_refObj_2 {
-    unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410a91a0_refObj_2) == 0x128, "Struct_1410a91a0_refObj_2 layout");
-}
-
-namespace {
 // Struct_1410a9e80_shape_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a9e80_shape_2 {
     unsigned char _pad_0[0xD0];
@@ -53,15 +45,6 @@ struct Struct_1410a9040_dataBlock {
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410a9040_dataBlock) == 0x28, "Struct_1410a9040_dataBlock layout");
-}
-
-namespace {
-// Struct_1410a91a0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410a91a0_refObj {
-    unsigned char _pad_0[0x40];
-    float unk40;  // 40
-};
-static_assert(sizeof(Struct_1410a91a0_refObj) == 0x44, "Struct_1410a91a0_refObj layout");
 }
 
 namespace {
@@ -114,17 +97,6 @@ struct Struct_1410a9ca0_vec {
     unsigned char scaling[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a9ca0_vec) == 0x28, "Struct_1410a9ca0_vec layout");
-}
-
-namespace {
-// Struct_1410a9d30_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410a9d30_source {
-    unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
-    unsigned char _pad_44[0xDC];
-    unsigned char scale[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410a9d30_source) == 0x128, "Struct_1410a9d30_source layout");
 }
 
 namespace {
@@ -297,10 +269,10 @@ void bhkCompressedMeshShape::SaveBinary(NiStream* stream /* src: GUESS (high) */
     SKD_FN(1410a91a0);
     unsigned char savedFlags;  // src: GUESS (low)
     this->CreateCinfo((bool*)&savedFlags);
-    Struct_1410a91a0_refObj* refObj = (Struct_1410a91a0_refObj*)this->referencedObject;  // src: GUESS (medium)
+    hkpCompressedMeshShape* refObj = (hkpCompressedMeshShape*)this->referencedObject;  // src: GUESS (medium)
     this->bhkShape::SaveBinary(stream);
-    NiStreamSaveBinary(*stream, refObj->unk40);
-    NiStreamSaveBinary(*stream, *(const NiStreamBlock<16>*)((Struct_1410a91a0_refObj_2*)refObj)->unk120);
+    NiStreamSaveBinary(*stream, refObj->radius);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<16>*)&refObj->scaling);
     stream->SaveLinkID(this->data);
     ((__int64 (*)(void*, unsigned char))(*(const bhkCompressedMeshShape_vtbl**)this)->KillCinfo)(this, savedFlags);
 }
@@ -372,7 +344,7 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
         *(u64*)&owner->serializable = (u64)block;
         if (owner->referencedObject) {
             bhkShape_GetCinfo((u64*)owner, block);
-            Struct_1410a9d30_source* source = (Struct_1410a9d30_source*)owner->referencedObject;  // src: GUESS (low)
+            hkpCompressedMeshShape* source = (hkpCompressedMeshShape*)owner->referencedObject;  // src: GUESS (low)
             NiRefObject* oldRef = (NiRefObject*)block->ref;  // src: GUESS (low)
             volatile long* newRef = (volatile long*)owner->data;  // src: GUESS (low)
             if ((volatile long*)oldRef != newRef) {
@@ -382,8 +354,8 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
                 if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                     oldRef->DeleteThis();
             }
-            block->unk10 = source->unk40;
-            _mm_storeu_si128((__m128i*)&block->scale, _mm_loadu_si128((__m128i*)&source->scale));
+            block->unk10 = (*(unsigned int*)&source->radius);
+            _mm_storeu_si128((__m128i*)&block->scale, _mm_loadu_si128((__m128i*)&source->scaling));
         }
     }
     u64 finalValue = (u64)owner->serializable;  // src: GUESS (low)

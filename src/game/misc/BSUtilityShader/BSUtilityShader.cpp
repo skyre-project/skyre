@@ -1,6 +1,9 @@
 // BSUtilityShader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSUtilityShader.h
 #include "types/BSFadeNode.h"
+#include "types/NiAlphaProperty.h"
+#include "types/_nested.h"
+#include "types/BSShaderAccumulator.h"
 #include "types/BSLeafAnimNode.h"
 #include "engine_slots.h"
 #include "d3d11_slots.h"
@@ -60,43 +63,12 @@ struct Struct_141566710_v32 {
 }
 
 namespace {
-// Struct_1415673f0_dst_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1415673f0_dst_b {
-    unsigned char _pad_0[0x4];
-    float green;                        // 04  src: GUESS (medium)
-    float blue;                        // 08  src: GUESS (medium)
-    unsigned int alpha;                 // 0C  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1415673f0_dst_c: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_1415673f0_dst_c {
-    unsigned int red;                 // 00  src: GUESS (medium)
-    unsigned int green;                 // 04  src: GUESS (medium)
-    float blue;                        // 08  src: GUESS (medium)
-    unsigned int alpha;                 // 0C  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1415673f0_dst_d: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1415673f0_dst_d {
     float alphaTestRef;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
     float fadeAlpha;  // 0C  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1415673f0_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415673f0_mgr_2 {
-    unsigned char _pad_0[0xD0];
-    unsigned char fadeNodeMap[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSShaderAccumulator)
-    unsigned char _pad_D8[0x40];
-    unsigned char silhouetteColor[0x8];  // 118  src: GUESS (low) (field of BSShaderAccumulator)
-};
-static_assert(sizeof(Struct_1415673f0_mgr_2) == 0x120, "Struct_1415673f0_mgr_2 layout");
 }
 
 namespace {
@@ -234,18 +206,6 @@ static_assert(sizeof(Struct_1415673f0_v36) == 0x80, "Struct_1415673f0_v36 layout
 }
 
 namespace {
-// Struct_1415673f0_v68: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415673f0_v68 {
-    unsigned char _pad_0[0x30];
-    char flags;  // 30  src: GUESS (medium)
-    unsigned char _pad_31[0x1];
-    char alphaThreshold;  // 32  src: GUESS (medium)
-    unsigned char _pad_33[0x5];
-};
-static_assert(sizeof(Struct_1415673f0_v68) == 0x38, "Struct_1415673f0_v68 layout");
-}
-
-namespace {
 // Struct_1415673f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415673f0_node {
     unsigned char _pad_0[0xA0];
@@ -288,22 +248,6 @@ struct Struct_1415673f0_v12 {
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1415673f0_v12) == 0x110, "Struct_1415673f0_v12 layout");
-}
-
-namespace {
-// Struct_1415673f0_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415673f0_v20 {
-    unsigned char _pad_0[0x38];
-    unsigned char perGeometryBuffer[0x18];          // 38  src: GUESS (low) (field of BSShaderProgramData)
-    unsigned char worldOffset;                // 50  src: GUESS (medium)
-    unsigned char _pad_51[0x1];
-    unsigned char eyePositionOffset;  // 52  src: GUESS (medium)
-    unsigned char _pad_53[0x2];
-    unsigned char shadowFadeOffset;                // 55  src: GUESS (medium)
-    unsigned char index;                // 56  src: GUESS (low)
-    unsigned char waterOffset;                // 57  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415673f0_v20) == 0x58, "Struct_1415673f0_v20 layout");
 }
 
 namespace {
@@ -914,7 +858,7 @@ struct Struct_1415673f0_dstBase_a {
 void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medium) */) {
     SKD_FN(1415673f0);
     BSLeafAnimNode* leafAnimNode = nullptr;
-    Struct_1415673f0_v20* programData = (Struct_1415673f0_v20*)(*(unsigned char**)&BSGraphics_pDefaultContext);
+    BSShaderProgramData* programData = (BSShaderProgramData*)(*(unsigned char**)&BSGraphics_pDefaultContext);
     BSPixelShaderState* pixelShaderState = (BSPixelShaderState*)(*(unsigned char**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
     Struct_141568300* vertexCBuffer = (Struct_141568300*)&programData->perGeometryBuffer;
     void* mapOut[2];  // src: GUESS (medium)
@@ -946,7 +890,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
     NiTransformBuf trans;  // src: GUESS (medium)
     float mat90[16];  // src: GUESS (medium)
 
-    Struct_1415673f0_v20* programDataCopy;
+    BSShaderProgramData* programDataCopy;
     if ((technique & 4) == 0) {
         if (shape->AsParticlesGeom()) {
             __m128 rotationRowA = _mm_loadu_ps((const float*)&shape->world);  // src: GUESS (low)
@@ -975,7 +919,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
             NiTransform_ToCameraRelativeMatrix(mat90, &shape->world);
         }
         programDataCopy = programData;
-        D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->mappedMemory)[programData->worldOffset], mat90);
+        D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->mappedMemory)[programData->constantOffsets[0]], mat90);
         technique = this->currentTechnique;
         worldTransform = worldBase;
     } else {
@@ -1004,7 +948,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
             ((unsigned int*)pixelCBuffer->mappedMemory)[pixelShaderState->constantOffsets[constants::kShadowLightParam]] = sceneLight->shadowMaskIndex;
         }
 
-        Struct_1415673f0_v20* programDataAlias;
+        BSShaderProgramData* programDataAlias;
         if ((this->currentTechnique & 0x200000) == 0) {
             BSGraphics_SetScissorRect(
                 BSGraphics_gRenderer,
@@ -1029,7 +973,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                 ratio = 0.0f;
             }
             programDataAlias = programData;
-            ((Struct_1415673f0_unk08_a2*)vertexCBuffer->mappedMemory)->constants[programData->shadowFadeOffset] = ratio;
+            ((Struct_1415673f0_unk08_a2*)vertexCBuffer->mappedMemory)->constants[programData->constantOffsets[5]] = ratio;
         } else {
             programDataAlias = programData;
         }
@@ -1097,7 +1041,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
             unsigned int techniqueWord = this->currentTechnique;
             if ((techniqueWord & 0x1e00100) == 0x100) {
                 NiTransform_ToCameraRelativeMatrix(&trans, worldTransform);
-                D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->mappedMemory)[programDataCopy->worldOffset], &trans);
+                D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->mappedMemory)[programDataCopy->constantOffsets[0]], &trans);
                 techniqueWord = this->currentTechnique;
                 waterMode = (g_BSWaterShader_SetupGeometry_int);
                 stateBits = (g_BSGraphics_RenderLocalMap_pStateCache);
@@ -1123,11 +1067,11 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                         stateBits &= ~4u;
                     g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                 }
-                ((float*)vertexCBuffer->mappedMemory)[programDataCopy->waterOffset] = g_TESWaterSystem_UpdateWaterSystem_float_2;
+                ((float*)vertexCBuffer->mappedMemory)[programDataCopy->constantOffsets[7]] = g_TESWaterSystem_UpdateWaterSystem_float_2;
                 ReleaseHeldRef_10220((__int64)BSGraphics_gRenderer, (char*)pixelShaderState);
             } else {
                 if ((techniqueWord & 0x200) != 0) {
-                    Struct_1415673f0_v44* waterParams = (Struct_1415673f0_v44*)(&((float*)vertexCBuffer->mappedMemory)[programDataCopy->eyePositionOffset]);  // src: GUESS (low)
+                    Struct_1415673f0_v44* waterParams = (Struct_1415673f0_v44*)(&((float*)vertexCBuffer->mappedMemory)[programDataCopy->constantOffsets[2]]);  // src: GUESS (low)
                     if ((techniqueWord & 0x400) != 0) {
                         BSUtilities_GetInverseWorldMatrix(worldBase, 0, &trans);
                         unsigned long long accumulator = BSShaderManager_GetCurrentAccumulator();
@@ -1148,7 +1092,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                         if (g_BSGraphics_SetWireframeMode_int == 10) {
                             Opaque_1415673f0_key* key = (Opaque_1415673f0_key*)propertyData->prop;  // src: GUESS (medium)
                             Struct_1415673f0_mgr* mgr = (Struct_1415673f0_mgr*)BSShaderManager_GetCurrentAccumulator();  // src: GUESS (medium)
-                            Struct_1415673f0_tbl* tbl = (Struct_1415673f0_tbl*)((Struct_1415673f0_mgr_2*)mgr)->fadeNodeMap;  // src: GUESS (medium)
+                            Struct_1415673f0_tbl* tbl = (Struct_1415673f0_tbl*)((BSShaderAccumulator*)mgr)->fadeNodeMap;  // src: GUESS (medium)
                             unsigned int bucket = ((unsigned int (*)(char*, void*))(*(NiTMapBase_vtbl**)tbl)->KeyToHashIndex)((char*)tbl, key);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                             Struct_1415673f0_entry* entry = (Struct_1415673f0_entry*)((void***)tbl->buckets)[bucket];  // src: GUESS (low)
                             int foundVal = 0;  // src: GUESS (low)
@@ -1177,11 +1121,11 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                         size_t off = 4ULL * pixelShaderState->constantOffsets[constants::kDebugColor];  // src: GUESS (low)
                         char* dst = (char*)pixelCBuffer->mappedMemory;  // src: GUESS (low)
                         char* mgr = (char*)BSShaderManager_GetCurrentAccumulator();  // src: GUESS (low)
-                        __m128 colorRow = _mm_loadu_ps((const float*)&((Struct_1415673f0_mgr_2*)mgr)->silhouetteColor[0]);
-                        ((Struct_1415673f0_dst_b*)((char*)dst + off))->alpha = 0x3f800000;
+                        __m128 colorRow = _mm_loadu_ps((const float*)&((unsigned char*)&((BSShaderAccumulator*)mgr)->silhouetteColor)[0]);
+                        ((clib::NiColorA*)((char*)dst + off))->alpha = 1.0f;
                         *(float*)(dst + off + 0) = _mm_cvtss_f32(colorRow);
-                        ((Struct_1415673f0_dst_b*)((char*)dst + off))->blue = _mm_cvtss_f32(_mm_shuffle_ps(colorRow, colorRow, 0xaa));
-                        ((Struct_1415673f0_dst_b*)((char*)dst + off))->green = _mm_cvtss_f32(_mm_shuffle_ps(colorRow, colorRow, 0x55));
+                        ((clib::NiColorA*)((char*)dst + off))->blue = _mm_cvtss_f32(_mm_shuffle_ps(colorRow, colorRow, 0xaa));
+                        ((clib::NiColorA*)((char*)dst + off))->green = _mm_cvtss_f32(_mm_shuffle_ps(colorRow, colorRow, 0x55));
                     }
                 }
             }
@@ -1191,7 +1135,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
     if ((this->currentTechnique & 0x4000000) != 0) {
         void* prop = propertyData->prop;  // src: GUESS (medium)
         char* dstBase = (char*)vertexCBuffer->mappedMemory;  // src: GUESS (low)
-        size_t idx = programData->index;  // src: GUESS (low)
+        size_t idx = programData->constantOffsets[6];  // src: GUESS (low)
         float animSpeed;
         if (prop != NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode && prop != nullptr && (leafAnimNode = ((BSFadeNode*)prop)->AsLeafAnimNode()) != nullptr) {
             animSpeed = leafAnimNode->runningTime * kFloat_6_copy2;
@@ -1226,30 +1170,30 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
         ((Struct_1415673f0_dstBase_a*)dstBase)->leafFrequency[idx] = leafAnimNode ? leafAnimNode->leafFrequency : one;
     }
 
-    Struct_1415673f0_v68* alphaProperty = (Struct_1415673f0_v68*)BSRenderPass_GetAlphaProperty((char*)renderPass);
+    NiAlphaProperty* alphaProperty = (NiAlphaProperty*)BSRenderPass_GetAlphaProperty((char*)renderPass);
     if (pixelShaderState) {
         unsigned int flg = this->currentTechnique;  // src: GUESS (low)
-        if ((alphaProperty && (alphaProperty->flags & 1) != 0) || (int8_t)flg < 0 || (flg & 0x14000) == 0x10000) {
+        if ((alphaProperty && ((*(char*)&alphaProperty->alphaFlags) & 1) != 0) || (int8_t)flg < 0 || (flg & 0x14000) == 0x10000) {
             char* dst = (char*)pixelCBuffer->mappedMemory;  // src: GUESS (low)
             size_t idx40 = pixelShaderState->constantOffsets[constants::kAlphaTestRef];  // src: GUESS (low)
             if ((this->currentTechnique & 0x20000000) != 0) {
                 unsigned int* col = (unsigned int*)propertyData->col;  // src: GUESS (low)
                 size_t idx44 = pixelShaderState->constantOffsets[constants::kPropertyColor];  // src: GUESS (low)
                 if (col) {
-                    ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->red = col[0];
-                    ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->green = col[1];
+                    (*(unsigned int*)&((clib::NiColorA*)(&((unsigned int*)dst)[idx44]))->red) = col[0];
+                    (*(unsigned int*)&((clib::NiColorA*)(&((unsigned int*)dst)[idx44]))->green) = col[1];
                     one = *(float*)&col[2];
                 } else {
-                    ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->red = 0x3f800000;
-                    ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->green = 0x3f800000;
+                    ((clib::NiColorA*)(&((unsigned int*)dst)[idx44]))->red = 1.0f;
+                    ((clib::NiColorA*)(&((unsigned int*)dst)[idx44]))->green = 1.0f;
                 }
-                ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->blue = one;
-                ((Struct_1415673f0_dst_c*)(&((unsigned int*)dst)[idx44]))->alpha = *(unsigned int*)&propertyData->alpha;
+                ((clib::NiColorA*)(&((unsigned int*)dst)[idx44]))->blue = one;
+                (*(unsigned int*)&((clib::NiColorA*)(&((unsigned int*)dst)[idx44]))->alpha) = *(unsigned int*)&propertyData->alpha;
             }
             if (opacityBlock) {
                 ((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->alphaTestRef = (float)opacityBlock->alphaThreshold * kFloat_0p003921569;
             } else if (alphaProperty) {
-                if ((alphaProperty->flags & 1) != 0) {
+                if (((*(char*)&alphaProperty->alphaFlags) & 1) != 0) {
                     *(unsigned int*)&((Struct_1415673f0_dst_d*)(&((unsigned int*)dst)[idx40]))->alphaTestRef = 0x3f7efeff;
                 } else {
                     float scale = kFloat_0p003921569;  // src: GUESS (low)
@@ -1340,7 +1284,7 @@ void BSUtilityShader::RestoreGeometry(BSRenderPass* pass__p /* src: GUESS (low) 
 }
 
 // sub_141568e30  name: BSUtilityShader::~BSUtilityShader  // src: COMMONLIB (vtable slot 0x0: ~BSUtilityShader() override)
-// BSUtilityShader scalar deleting dtor: set vtables, clear global, base dtor, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSUtilityShader* BSUtilityShader::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141568e30);
     // Primary vtable, then the secondary interface vtables at +0x10 and +0x18.

@@ -12,6 +12,7 @@
 // Float compares keep retail's NaN branch: comiss a,b; jbe -> `!(a > b)` on the jump side, comiss a,b; jae ->
 // `!(a >= b)` on the fall-through (11 sites in 0x8/0x9/0xA/0xD/0xE/0xF/0x15/0x17/0x18/0x19; verified by a
 // differential run against retail).
+#include <math.h>
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -93,7 +94,7 @@ static inline float HS(__m128 v) {
     float s = v.m128_f32[1] + v.m128_f32[0];
     return v.m128_f32[2] + s;
 }
-static inline float SQRT(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float SQRT(float x) { return sqrtf(x); }
 static inline float FABS(float x) {
     return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(x), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
 }

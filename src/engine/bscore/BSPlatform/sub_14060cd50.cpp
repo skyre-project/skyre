@@ -1,19 +1,10 @@
 // name: BSPlatform::CollectManifestFiles  // src: GUESS (confidence: medium) (recursive directory walk, appends ".manifest" paths to BSTArray at *a2, recurses via a3 flag)
 // sub_14060cd50: recursive directory scan; appends ".manifest" entries (found via strchr '-' / strrchr '.') to the BSTArray at *a2.
 #include "types/BSSystemDir.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14060cd50_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14060cd50_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14060cd50_arr) == 0x10, "Struct_14060cd50_arr layout");
-}
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, struct IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -83,7 +74,7 @@ extern "C" unsigned int sub_14060cd50(const char* dirPath /* src: GUESS (medium)
                 if (dash) {
                     if (dot) {
                         if (!((int (*)(const char*, const char*))import_stricmp)((char*)dot, str_Manifest)) {
-                            Struct_14060cd50_arr* arr = (Struct_14060cd50_arr*)(*manifest);  // src: GUESS (medium) (BSTArray header pointed to by *manifest)
+                            clib::BSTArray<void>* arr = (clib::BSTArray<void>*)(*manifest);  // src: GUESS (medium) (BSTArray header pointed to by *manifest)
                             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                             allocFunctor[1] = arr;
                             unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)((__int64)arr + 0x10),  // src: GUESS (medium) (index of new slot)
@@ -91,7 +82,7 @@ extern "C" unsigned int sub_14060cd50(const char* dirPath /* src: GUESS (medium)
                                                                          arr->capacity, 8);
                             allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                             if (idx != 0xFFFFFFFF)
-                                BSFixedString_ctor_b0f90(((char**)arr->entries + (unsigned long long)idx), path);
+                                BSFixedString_ctor_b0f90(((char**)arr->data + (unsigned long long)idx), path);
                         }
                     }
                 }

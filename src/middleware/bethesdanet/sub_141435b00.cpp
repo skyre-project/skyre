@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141435b00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,17 +21,6 @@ struct Struct_141435b00_a1 {
 static_assert(sizeof(Struct_141435b00_a1) == 0x68, "Struct_141435b00_a1 layout");
 }
 
-namespace {
-// Struct_141435b00_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141435b00_v3 {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141435b00_v3) == 0x10, "Struct_141435b00_v3 layout");
-}
-
 extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" char DAT_141b164c8[];
 extern "C" char DAT_141b16500[];
@@ -45,7 +35,7 @@ extern "C" void* sub_141435b00(Struct_141435b00_a1* self) noexcept {
     if (f)
         f(self->callback);
     self->callback = nullptr;
-    volatile Struct_141435b00_v3* controlBlock = (Struct_141435b00_v3*)*(volatile long**)&self->controlBlock;
+    volatile std__Ref_count_base* controlBlock = (std__Ref_count_base*)*(volatile long**)&self->controlBlock;
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);

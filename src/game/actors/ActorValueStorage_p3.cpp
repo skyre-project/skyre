@@ -29,6 +29,6 @@ void ActorValueStorage::ClearData() {
         self->modifiers = 0;
         BSReadWriteLock_UnlockForWrite(AVLock);
     }
-    BSFixedString_write(&self->unk10[0], str_Empty_19);
+    BSFixedString_write(&self->unk10, str_Empty_19);
     ActorValueStorage_ClearBaseValues(self);
 }

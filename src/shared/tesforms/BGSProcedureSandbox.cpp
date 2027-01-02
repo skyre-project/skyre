@@ -1,6 +1,7 @@
 // BGSProcedureSandbox: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureSandbox.h
 #include "types/ProcedureFactory.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSPackageDataList.h"
 #include "types/NiRefObject.h"
 #include "types/IAIWorldLocation.h"
@@ -12,6 +13,8 @@
 #include <windows.h>
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "types/BGSProcedureSandboxExecState.h"
+#include "procedure_creator.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 #include "types/BGSProcessContext.h"
 
@@ -102,15 +105,6 @@ static_assert(sizeof(Struct_14047da90_DAT_14219e5c0) == 0x164, "Struct_14047da90
 }
 
 namespace {
-// Struct_14047da90_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047da90_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14047da90_unk20) == 0x10, "Struct_14047da90_unk20 layout");
-}
-
-namespace {
 // Struct_14047dc00_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047dc00_handle {
     unsigned char _pad_0[0x8];
@@ -127,18 +121,6 @@ struct Struct_14047da90_tempObj_unk40 {
     unsigned char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_14047da90_tempObj_unk40) == 0x1B, "Struct_14047da90_tempObj_unk40 layout");
-}
-
-namespace {
-// Struct_14047da90_tempObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14047da90_tempObj {
-    unsigned char _pad_0[0x20];
-    Struct_14047da90_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    long handleRefCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x14];
-    Struct_14047da90_tempObj_unk40* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047da90_tempObj) == 0x48, "Struct_14047da90_tempObj layout");
 }
 
 namespace {
@@ -231,26 +213,8 @@ extern "C" long long BGSVisitProceduresInitActorLocation_SetInitialRef(char* a, 
 extern "C" char* DAT_14219e5c0;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418cf7c0[];
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" char** BSFixedString_ctor_b0f90(char** out /* src: GUESS (medium) output slot for the string */, const char* str /* src: GUESS (medium) literal "Sandbox" */);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a /* src: GUESS (low) first operand */, char* b /* src: GUESS (low) second operand */);  // 140eb1250
-extern "C" int crt_atexit(void (*func /* src: GUESS (medium) callback registered at exit */)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard /* src: GUESS (medium) once-guard flag */);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard /* src: GUESS (medium) once-guard flag */);  // 1415a7d0c
-extern "C" void AtExit_AutoRegisterFactory_8b970(void);  // 14178b970
 extern "C" char DAT_1418cf9c0[];
 extern "C" char DAT_1431ec908[];
-extern "C" int DAT_1431ec918;
-extern "C" void* DAT_1420b1b28;
-extern "C" int DAT_14369a278;
-namespace {
-struct Tmp {
-    char* d;
-    ~Tmp() { BSFixedString_Release((clib::BSFixedString*)this); }
-};
-}
 
 // sub_14047d660  name: BGSProcedureSandbox::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureSandbox@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureSandbox)
 // Reconstructs sub_14047d660: initializes quest/pack data flags, float properties, and object handle ref.
@@ -393,9 +357,9 @@ long long BGSProcedureSandbox::InitActorLocation(long long* ctx /* src: GUESS (l
             return ret;  // src: GUESS (low)
         }
     }
-    Struct_14047da90_tempObj* tmpRef = 0;  // src: GUESS (medium)
+    TESObjectREFR* tmpRef = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(&rec->currentTargetObjectHandle, (char**)&tmpRef);
-    Struct_14047da90_tempObj* tempObj = 0;  // refcounted temp, released at L14 -- src: GUESS (medium)
+    TESObjectREFR* tempObj = 0;  // refcounted temp, released at L14 -- src: GUESS (medium)
     if (((Struct_14047da90_DAT_14219e5c0*)UI_pInstance)->unk160 == 0)
         goto L10;
     if (rec->shouldPickNewProcedure || (tempObj = tmpRef) == 0) {
@@ -409,7 +373,7 @@ L10:
     if (!tempObj)
         goto L13;
 L11:
-    if (tempObj->baseForm->unk1A == 0x2F) {
+    if (((Struct_14047da90_tempObj_unk40 *)tempObj->data.objectReference)->unk1A == 0x2F) {
         unsigned formId = rec->currentTargetObjectHandle;  // src: GUESS (medium)
         ret = BGSVisitProceduresInitActorLocation_SetInitialRef((char*)outRec, &formId);  // src: GUESS (low)
         goto L14;
@@ -421,10 +385,10 @@ L13:
     outRec->preferredTrisOnly = ret;
 L14:
     if (tempObj) {
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd(&tempObj->handleRefCount, -1) - 1;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((long*)&tempObj->_refCount, -1) - 1;  // src: GUESS (medium)
         ret = remaining;
         if ((remaining & 0x3FF) == 0)
-            ((NiRefObject*)&tempObj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*tempObj))->DeleteThis();
     }
     return ret;  // src: GUESS (low)
 }
@@ -454,7 +418,7 @@ long long BGSProcedureSandbox::Process(void** arContext /* name src: FO4_PDB */)
 }
 
 // sub_140482b80  name: BGSProcedureSandbox::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSandbox@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSandbox)
-// BGSProcedureSandbox scalar deleting dtor: set vtable, base dtor, optional sized delete(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureSandbox* BGSProcedureSandbox::DeletingDtor(unsigned int flags) {
     SKD_FN(140482b80);
     *((void**)this) = BGSProcedureSandbox_vftable;
@@ -467,27 +431,8 @@ BGSProcedureSandbox* BGSProcedureSandbox::DeletingDtor(unsigned int flags) {
 // sub_14047dcb0  name: BGSProcedureSandbox::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureSandbox@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Sandbox procedure one-time init: TLS-state guarded registration, vtable store, atexit.
 // static
-unsigned long long BGSProcedureSandbox::InitSDM() {
+void BGSProcedureSandbox::InitSDM() {
     SKD_FN(14047dcb0);
-    unsigned long long result;  // src: GUESS (low) per-thread slot value read from TLS block
-    {
-        Tmp t;
-        char** sandboxName = BSFixedString_ctor_b0f90((char**)&t, "Sandbox");  // src: GUESS (medium) result of "Sandbox" string init
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName, (char*)sandboxName);
-    }
-    // TLS block lookup: per-thread slot value gates the one-time init below
-    result = *(unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2a08);
-    if (BGSProcedureSandbox_InitSDM_guard > (int)result) {
-        crt_Init_thread_header(&BGSProcedureSandbox_InitSDM_guard);
-        // guard reads -1 only on first registration; the body runs once
-        if (BGSProcedureSandbox_InitSDM_guard == -1) {
-            void** vtblPtr = &g_AutoRegisterFactory_BSFixedString_IProcedure_256_23;  // src: GUESS (low) address of vtable pointer global, passed by ref
-            ProcedureFactory::CreatorMap* registry = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (low) object returned by sub_14045d250 plus 8
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)registry, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName, (long long*)&vtblPtr);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_23 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_22;
-            crt_atexit(AtExit_AutoRegisterFactory_8b970);
-            crt_Init_thread_footer(&BGSProcedureSandbox_InitSDM_guard);
-        }
-    }
-    return result;
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName, "Sandbox");
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_22);
 }

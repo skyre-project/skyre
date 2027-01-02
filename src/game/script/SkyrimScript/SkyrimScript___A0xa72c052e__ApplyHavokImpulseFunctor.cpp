@@ -34,25 +34,6 @@ struct Struct_140a43fe0_newPtr {
 static_assert(sizeof(Struct_140a43fe0_newPtr) == 0xC, "Struct_140a43fe0_newPtr layout");
 }
 
-namespace {
-// Struct_140a43fe0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a43fe0_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a43fe0_oldPtr) == 0x10, "Struct_140a43fe0_oldPtr layout");
-}
-
-namespace {
-// Struct_140a43fe0_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a43fe0_stream {
-    unsigned char _pad_0[0xC];
-    unsigned char swapBytes;  // 0C  src: GUESS (low) (field of BSStorage)
-};
-static_assert(sizeof(Struct_140a43fe0_stream) == 0xD, "Struct_140a43fe0_stream layout");
-}
-
 // Opaque_140a43ca0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a43ca0_src;
 
@@ -269,7 +250,7 @@ unsigned int SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Load(char* st
     float axisX;  // src: GUESS (low)
     float axisY;  // src: GUESS (low)
     unsigned char ok = 0;  // src: GUESS (high)
-    Struct_140a43fe0_oldPtr* oldPtr;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldPtr;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newPtr;  // src: GUESS (medium)
 
     if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->refHandle[0]))
@@ -277,22 +258,22 @@ unsigned int SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Load(char* st
     if (((BSStorage*)stream)->Read(4, (void*)&axisX))
         goto L16;
     this->impulseAxis.x = axisX;
-    if (((Struct_140a43fe0_stream*)stream)->swapBytes)
+    if (((BSStorage*)stream)->swapBytes)
         *(unsigned int*)&this->impulseAxis.x = _byteswap_ulong((*(unsigned*)&this->impulseAxis.x));
     if (((BSStorage*)stream)->Read(4, (void*)&axisY))
         goto L16;
     this->impulseAxis.y = axisY;
-    if (((Struct_140a43fe0_stream*)stream)->swapBytes)
+    if (((BSStorage*)stream)->swapBytes)
         *(unsigned int*)&this->impulseAxis.y = _byteswap_ulong((*(unsigned*)&this->impulseAxis.y));
     if (((BSStorage*)stream)->Read(4, (void*)&f1C))
         goto L16;
     this->impulseAxis.z = f1C;
-    if (((Struct_140a43fe0_stream*)stream)->swapBytes)
+    if (((BSStorage*)stream)->swapBytes)
         *(unsigned int*)&this->impulseAxis.z = _byteswap_ulong((*(unsigned*)&this->impulseAxis.z));
     if (((BSStorage*)stream)->Read(4, (void*)&impulseStrength))
         goto L16;
     this->magnitude = impulseStrength;
-    if (((Struct_140a43fe0_stream*)stream)->swapBytes)
+    if (((BSStorage*)stream)->swapBytes)
         *(unsigned int*)&this->magnitude = _byteswap_ulong((*(unsigned*)&this->magnitude));
     ok = 1;
     goto L_tail;
@@ -300,13 +281,13 @@ L16:
     ok = 0;
 L_tail:
     // Swap the refcounted pointer at +0x28 for the one held by the VM singleton.
-    oldPtr = (Struct_140a43fe0_oldPtr*)this->vm;
+    oldPtr = (BSScript__IVirtualMachine*)this->vm;
     newPtr = GameVM_pInstance->impl;
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
         this->vm = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return (unsigned int)(unsigned char)(ok);

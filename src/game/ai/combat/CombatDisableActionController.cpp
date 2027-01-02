@@ -2,6 +2,7 @@
 // Layout: types/CombatDisableActionController.h
 #include "static_name_hash.h"
 #include "types/CombatDisableActionController.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <intrin.h>
@@ -14,24 +15,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
 namespace {
-// Struct_1408c0bb0_refTarget_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c0bb0_refTarget_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c0bb0_refTarget_2) == 0x30, "Struct_1408c0bb0_refTarget_2 layout");
-}
-
-namespace {
-// Struct_1408bcbc0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bcbc0_target {
-    unsigned char _pad_0[0x204];
-    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1408bcbc0_target) == 0x208, "Struct_1408bcbc0_target layout");
-}
-
-namespace {
 // Struct_1408bcc40_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bcc40_unk20 {
     unsigned char _pad_0[0x8];
@@ -40,24 +23,6 @@ struct Struct_1408bcc40_unk20 {
 static_assert(sizeof(Struct_1408bcc40_unk20) == 0x10, "Struct_1408bcc40_unk20 layout");
 }
 
-namespace {
-// Struct_1408c0bb0_refTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c0bb0_refTarget {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c0bb0_refTarget) == 0x28, "Struct_1408c0bb0_refTarget layout");
-}
-
-namespace {
-// Struct_1408bcc40_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bcc40_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1408bcc40_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bcc40_refObj) == 0x30, "Struct_1408bcc40_refObj layout");
-}
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141962d30[];
 extern "C" long DAT_14331c620;
@@ -101,17 +66,16 @@ char* CombatDisableActionController::Construct(Actor* target /* src: GUESS (medi
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(void**)this = CombatDisableActionController_vftable;
-    ((Actor*)target)->GetActorHandle(&this->actor);  // src: GUESS (low)
+    target->GetActorHandle(&this->actor);  // src: GUESS (low)
     target->boolFlags |= 0x300000u;
     return (char*)this;  // src: GUESS (low)
 }
 
 // sub_1408bcbc0  name: CombatDisableActionController::~CombatDisableActionController  // src: FO4_PDB (order: between 1408bc6b0 and 1408bcc40; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 110, here 120)
-// sub_1408bcbc0: CombatDisableActionController teardown (vtbl store, handle release, tail-call base dtor)
 void** CombatDisableActionController::Destruct() {
     SKD_FN(1408bcbc0);
     (*(void**)this) = CombatDisableActionController_vftable;
-    Struct_1408bcbc0_target* target = 0;  // src: GUESS (medium) smart pointer result
+    Actor* target = 0;  // src: GUESS (medium) smart pointer result
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, (char**)&target);
     {
         // clear flag bits 20-21 on the resolved object
@@ -131,13 +95,13 @@ __int64 CombatDisableActionController::GetTarget(BGSSaveGameBuffer* dest /* src:
     CombatObject_SaveGame();
     s.handle = this->actor;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&s.handle, &s.obj);
-    Struct_1408bcc40_refObj* refObj = (Struct_1408bcc40_refObj*)s.obj;  // src: GUESS (medium)
+    TESObjectREFR* refObj = (TESObjectREFR*)s.obj;  // src: GUESS (medium)
     dest->WriteTag3((unsigned long long)refObj);
     if (refObj) {
         // Drop one reference; when the count hits a multiple of 0x400, release via the object's vtable slot.
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((remaining & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis)((Struct_1408bcc40_unk20 **)&static_cast<BSHandleRefObject&>(*refObj));
         return remaining;  // src: GUESS (low)
     }
     return 0;
@@ -166,20 +130,20 @@ unsigned int CombatDisableActionController::ResolveActorFromFormID(BGSLoadGameBu
 }
 
 // sub_1408c0bb0  name: CombatDisableActionController::`scalar deleting destructor'  // src: LE_MAP (??_GCombatDisableActionController@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatDisableActionController)
-// CombatDisableActionController deleting dtor (sub_1408c0bb0): reset vptr, release handle, base dtor, optional delete(this,0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatDisableActionController* CombatDisableActionController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c0bb0);
     (*(void**)this) = CombatDisableActionController_vftable;
-    Struct_1408bcbc0_target* target = 0;  // src: GUESS (low)
+    Actor* target = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, (char**)&target);
-    Struct_1408c0bb0_refTarget* refTarget = (Struct_1408c0bb0_refTarget*)target;  // src: GUESS (low)
+    Actor* refTarget = target;  // src: GUESS (low)
     if (target)
         target->boolFlags &= 0xffcfffffu;
     if (refTarget) {
         // Drop one reference; free through the object's vtable slot 1 when it reaches zero.
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1408c0bb0_refTarget_2*)refTarget)->refCount, -1) - 1u;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refTarget->_refCount, -1) - 1u;  // src: GUESS (medium)
         if ((remaining & 0x3ffu) == 0)
-            ((NiRefObject*)&refTarget->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refTarget))->DeleteThis();
     }
     NiRefObject_dtor_54f30(this);
     if ((flags & 1) != 0)

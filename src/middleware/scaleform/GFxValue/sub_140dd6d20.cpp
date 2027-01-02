@@ -2,17 +2,10 @@
 // Object teardown: reset vtables, release +0x148 refcounted member, destroy +0x120 array, optionally free self (a2&1; a2&4 -> sub_141177a80 variant).
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GFxButtonCharacter.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140dd6d20_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd6d20_o {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd6d20_o) == 0x14, "Struct_140dd6d20_o layout");
-}
 extern "C" char DAT_141a39110[];
 extern "C" char DAT_141a393e0[];
 extern "C" char DAT_141a393f0[];
@@ -26,17 +19,17 @@ extern "C" void* sub_140dd6d20(void* self, unsigned flags /* src: GUESS (medium)
     GFxButtonCharacter* p = (GFxButtonCharacter*)self;
     *(char**)p = DAT_141a39110;
     void* rd = p->scaleGrid;
-    p->unk98 = DAT_141a393f0;
     p->__vftable_GFxLogBase = DAT_141a393e0;
+    p->unk98 = DAT_141a393f0;
     {
         void* mm = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, rd);
     }
-    Struct_140dd6d20_o* o = (Struct_140dd6d20_o*)p->scriptObject;
+    GRefCountBaseGC_323* o = (GRefCountBaseGC_323*)p->scriptObject;
     if (o) {
-        unsigned int v = o->refCount;
+        unsigned int v = o->RefCount;
         if (v & 0x3ffffff) {
-            o->refCount = v - 1;
+            o->RefCount = v - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)o);
         }
     }

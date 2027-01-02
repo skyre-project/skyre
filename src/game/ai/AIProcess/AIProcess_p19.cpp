@@ -2,6 +2,7 @@
 // Layout: types/AIProcess.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "types/TESWorldSpace.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESObjectCELL.h"
 #include "types/Actor.h"
 #include "types/TESPackage.h"
@@ -10,14 +11,6 @@
 #include "global_names.h"  // global names
 struct PlayerCharacter;
 
-namespace {
-// Struct_1406eca70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406eca70_p {
-    unsigned char _pad_0[0x60];
-    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1406eca70_p) == 0x68, "Struct_1406eca70_p layout");
-}
 // check global gating, fetch (or resolve) the current target handle (+0x114), then either
 // re-evaluate procedures when the target is acceptable, or consider re-targeting by
 // distance (squared compare) via sub_1406a57e0.
@@ -91,7 +84,7 @@ void AIProcess::ProcessFollow_Low(Actor* actor /* src: GUESS (medium) */) {
         bool sameHandle = ((void*)actorHandle) == TESObjectREFR_GetWorldSpace(targetRef.p);  // src: GUESS (low)
         if (!actor->IsPathing() && targetRef.p &&
             (!sameHandle || actor->GetDistanceSqFromReference((TESObjectREFR*)targetRef.p, 0, 0) > dist * dist)) {
-            TESObjectCELL* targetData = (TESObjectCELL*)((Struct_1406eca70_p*)targetRef.p)->parentCell;  // src: GUESS (low)
+            TESObjectCELL* targetData = (TESObjectCELL*)((TESObjectREFR*)targetRef.p)->parentCell;  // src: GUESS (low)
             TESWorldSpace* targetHandle = (TESWorldSpace*)TESObjectREFR_GetWorldSpace(targetRef.p);  // src: GUESS (low)
             Actor_SetPathfindingGoal_a57e0(actor, targetRef.p + 0x54, targetData, targetHandle, dist, 0);
         }

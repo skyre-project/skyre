@@ -2,21 +2,12 @@
 // sub_140bd9ad0: locked find-or-insert of a refcounted owner pointer into inline (<30) or heap owner array
 #include "array_element.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/BShkbAnimationGraph.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bd9ad0_oldOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bd9ad0_oldOwner {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140bd9ad0_oldOwner) == 0x10, "Struct_140bd9ad0_oldOwner layout");
-}
 
 namespace {
 // Struct_140bd9ad0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -144,7 +135,7 @@ extern "C" char sub_140bd9ad0(Struct_140bd9ad0_owner* owner /* src: GUESS (low) 
                 Struct_140bd9ad0_slot* slot = (Struct_140bd9ad0_slot*)(&((unsigned long long*)owner)[(size_t)inlineCount]);  // src: GUESS (medium)
                 ret = inlineCount + 1;
                 owner->inlineCount = inlineCount + 1;
-                Struct_140bd9ad0_oldOwner* oldOwner = (Struct_140bd9ad0_oldOwner*)slot->graph;  // src: GUESS (medium)
+                CountedObject* oldOwner = (CountedObject*)slot->graph;  // src: GUESS (medium)
                 if (((void*)graph) != oldOwner) {
                     if (graph)
                         _InterlockedIncrement((volatile long*)&graph->_refCount);

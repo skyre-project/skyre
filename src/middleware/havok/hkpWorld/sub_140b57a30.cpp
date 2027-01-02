@@ -36,17 +36,6 @@ struct Struct_140b57a30_unk18 {
 }
 
 namespace {
-// Struct_140b57a30_e: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b57a30_e {
-    unsigned char _pad_0[0x60];
-    char* entities;                        // 60  src: GUESS (medium)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140b57a30_e) == 0x70, "Struct_140b57a30_e layout");
-}
-
-namespace {
 // Struct_140b57a30_collisionFilter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b57a30_collisionFilter {
     unsigned char _pad_0[0x10];
@@ -134,14 +123,14 @@ extern "C" void sub_140b57a30(hkpWorld* self, int mode, int flag) {
         if (0 < self->activeSimulationIslands.size) {
             do {
                 int i = 0;
-                Struct_140b57a30_e* e = (Struct_140b57a30_e*)*(char**)((char*)self->activeSimulationIslands.data + off);
-                if (0 < e->entityCount) {
+                hkpSimulationIsland* e = (hkpSimulationIsland*)*(char**)((char*)self->activeSimulationIslands.data + off);
+                if (0 < e->entities.unk08) {
                     long long o2 = 0;
                     do {
-                        hkpWorld_updateCollisionFilterOnEntity(self, *(void**)(e->entities + o2), 0, flag);
+                        hkpWorld_updateCollisionFilterOnEntity(self, *(void**)((char *)e->entities.unk00 + o2), 0, flag);
                         i = i + 1;
                         o2 = o2 + 8;
-                    } while (i < e->entityCount);
+                    } while (i < e->entities.unk08);
                 }
                 n = (int)a + 1;
                 a = n;
@@ -153,14 +142,14 @@ extern "C" void sub_140b57a30(hkpWorld* self, int mode, int flag) {
         if (0 < self->inactiveSimulationIslands.size) {
             do {
                 int i = 0;
-                Struct_140b57a30_e* e = (Struct_140b57a30_e*)*(char**)((char*)self->inactiveSimulationIslands.data + off);
-                if (0 < e->entityCount) {
+                hkpSimulationIsland* e = (hkpSimulationIsland*)*(char**)((char*)self->inactiveSimulationIslands.data + off);
+                if (0 < e->entities.unk08) {
                     long long o2 = 0;
                     do {
-                        hkpWorld_updateCollisionFilterOnEntity(self, *(void**)(e->entities + o2), 0, flag);
+                        hkpWorld_updateCollisionFilterOnEntity(self, *(void**)((char *)e->entities.unk00 + o2), 0, flag);
                         i = i + 1;
                         o2 = o2 + 8;
-                    } while (i < e->entityCount);
+                    } while (i < e->entities.unk08);
                 }
                 n = (int)a + 1;
                 a = n;

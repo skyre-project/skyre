@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14110c830: scans indexed vec4 triples; on a hit builds a 0x70-byte node and calls sub_14110cd80
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpSimpleMeshShape.h"
+#include "types/hkpShapeContainer.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpMoppBvTreeShape.h"
 #include <windows.h>
@@ -24,15 +26,6 @@ struct Struct_14110c830_a1_3 {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14110c830_a1_3) == 0x20, "Struct_14110c830_a1_3 layout");
-}
-
-namespace {
-// Struct_14110c830_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14110c830_v11 {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110c830_v11) == 0x28, "Struct_14110c830_v11 layout");
 }
 
 namespace {
@@ -80,7 +73,7 @@ extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14110c830(Struct_14110c830_a1_2* geometry /* src: GUESS (medium) */, long long weldingType /* src: GUESS (medium) */, long long weldOpenEdges /* src: GUESS (medium) */, float degenerateTolerance /* src: GUESS (medium) */, float weldTolerance /* src: GUESS (medium) */) {
-    Struct_14110c830_v11* meshShape = 0;
+    hkpSimpleMeshShape* meshShape = 0;
     char* shapeContainer = 0;
     int triangleIndex = 0;
     if ((((Struct_14110c830_a1_3*)geometry)->triangleCount) > 0) {
@@ -97,11 +90,11 @@ extern "C" void sub_14110c830(Struct_14110c830_a1_2* geometry /* src: GUESS (med
             if (++triangleIndex >= (((Struct_14110c830_a1_3*)geometry)->triangleCount)) return;
             i += 0x10;
         }
-        meshShape = (Struct_14110c830_v11*)hkpSimpleMeshShape_CreateFromGeometry(geometry);
+        meshShape = (hkpSimpleMeshShape*)hkpSimpleMeshShape_CreateFromGeometry(geometry);
         unsigned char req[0x30];
         hkpMoppCompilerInput_ctor(req);
         req[0x1E] = 1;
-        if (meshShape) shapeContainer = (char*)&meshShape->shapeContainer;
+        if (meshShape) shapeContainer = (char*)&static_cast<hkpShapeContainer&>(*meshShape);
         hkpMoppCode* moppCode = hkpMoppUtility_buildCode(shapeContainer, req, 0);
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;

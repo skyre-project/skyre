@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410f4470: if mass properties are missing, log the error via vtable call, then return this->+0x10 + 0x180.
 #include "types/hkError.h"
+#include "types/hkgpConvexHull.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410f4470_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkgpConvexHull, field names from there)
-struct Struct_1410f4470_a1 {
-    unsigned char _pad_0[0x10];
-    char* data;  // 10
-};
-static_assert(sizeof(Struct_1410f4470_a1) == 0x18, "Struct_1410f4470_a1 layout");
-}
 
 namespace {
 // Struct_1410f4470_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -35,7 +27,7 @@ extern "C" char DAT_141a977b0[];
 extern "C" char DAT_141a97700[];
 extern "C" void* DAT_14325a898;
 
-extern "C" char* sub_1410f4470(Struct_1410f4470_a1* self) {
+extern "C" char* sub_1410f4470(hkgpConvexHull* self) {
     Struct_1410f4470_v1* unk10 = (Struct_1410f4470_v1*)self->data;
     if (!unk10->hasMassProperties) {
         void* errorStream[4];
@@ -51,5 +43,5 @@ extern "C" char* sub_1410f4470(Struct_1410f4470_a1* self) {
         }
         hkOstream_dtor_aeed0(errorStream);
     }
-    return self->data + 0x180;
+    return (char *)self->data + 0x180;
 }

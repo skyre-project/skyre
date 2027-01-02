@@ -91,33 +91,12 @@ struct TESObjectREFR;
 struct TESWorldSpace;
 
 namespace {
-// Struct_140721110_payloadObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140721110_payloadObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140721110_payloadObj) == 0x10, "Struct_140721110_payloadObj layout");
-}
-
-namespace {
 // Struct_1407300e0_follow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407300e0_follow {
     unsigned char _pad_0[0x58];
     float pathingLocation;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407300e0_follow) == 0x5C, "Struct_1407300e0_follow layout");
-}
-
-namespace {
-// Struct_1406e8920_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406e8920_p {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406e8920_p) == 0x60, "Struct_1406e8920_p layout");
 }
 
 namespace {
@@ -130,43 +109,12 @@ static_assert(sizeof(Struct_140726ce0_p) == 0x100, "Struct_140726ce0_p layout");
 }
 
 namespace {
-// Struct_14072b070_altRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14072b070_altRef {
-    unsigned char _pad_0[0x60];
-    void* parentCell;                        // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14072b070_altRef) == 0x68, "Struct_14072b070_altRef layout");
-}
-
-namespace {
 // Struct_14072c6b0_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14072c6b0_v8 {
     unsigned char _pad_0[0x22];
     unsigned char waitingFlags;                // 22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072c6b0_v8) == 0x23, "Struct_14072c6b0_v8 layout");
-}
-
-namespace {
-// Struct_14072c6b0_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14072c6b0_v20 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;                // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14072c6b0_v20) == 0x1B, "Struct_14072c6b0_v20 layout");
-}
-
-namespace {
-// Struct_1407319d0_mh: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407319d0_mh {
-    unsigned char _pad_0[0xA0];
-    void* chairBedRef;                        // A0  src: GUESS (medium)
-    void* chairBedNext;                        // A8  src: GUESS (medium)
-    unsigned char _pad_B0[0x158];
-    unsigned int currentFurnitureHandle; // 208  // src: FO4_PDB (confidence: medium) (MiddleHighProcessData::hCurrentFurniture)
-    unsigned char _pad_20C[0x4];
-};
-static_assert(sizeof(Struct_1407319d0_mh) == 0x210, "Struct_1407319d0_mh layout");
 }
 
 namespace {
@@ -183,9 +131,6 @@ struct TESDataHandler;
 
 
 namespace { struct Struct_1407311a0_v12; }
-
-// Opaque_1406e8920_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406e8920_r;
 
 // Opaque_1406e9020_v11: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e9020_v11;
@@ -207,12 +152,6 @@ struct Opaque_1407246a0_v89;
 
 // Opaque_14072c6b0_v33: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14072c6b0_v33;
-
-// Opaque_1407300e0_hreq: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407300e0_hreq;
-
-// Opaque_1407300e0_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407300e0_p;
 
 namespace {
 // Struct_140725ef0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -430,7 +369,7 @@ struct Struct_140721110_node {
     long long item;                    // 08  src: GUESS (medium)
     void* extraList;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x20];
-    Struct_140721110_payloadObj* loadTask;                        // 38  src: GUESS (medium)
+    IOTask* loadTask;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140721110_node) == 0x40, "Struct_140721110_node layout");
 }
@@ -617,19 +556,6 @@ extern "C" void ActorState_DoSetMoveMode(ActorState*, unsigned short);  // 1406e
 extern "C" unsigned char AIProcess_SetupPathFinding(AIProcess* self, Actor* obj, void* a, TESObjectCELL* b, TESWorldSpace* c);  // 1406eb870
 extern "C" int DAT_14209fdd0;
 extern "C" const float DAT_14209fe48;
-namespace {
-// Struct_14072d370_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14072d370_v9 {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x40];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-    void* targetCellRef;                        // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14072d370_v9) == 0x68, "Struct_14072d370_v9 layout");
-}
 namespace {
 struct RefGuard_14072d370 {
     char* p;
@@ -843,8 +769,8 @@ float* AIProcess::GetCurrentDestinationCoordinate(float* outPos /* src: GUESS (l
             TESObjectREFR* castRef = (TESObjectREFR*)((curRef->formType == 0x3E) ? (char*)curRef : nullptr);
             if (castRef) {
                 RawRefGuard g40(((char*)curRef));
-                Opaque_1406e8920_r* r = (Opaque_1406e8920_r*)curRefGuard.p;
-                TESPackage* subPkg = Actor_GetCurrentPackage_a15c0((Actor*)r);
+                Actor* r = (Actor*)curRefGuard.p;
+                TESPackage* subPkg = Actor_GetCurrentPackage_a15c0(r);
                 if (subPkg) {
                     Point3 tmp41;
                     float* res = (float*)subPkg->GetLocationCoord((unsigned*)&tmp41, (long long*)r, nullptr);
@@ -871,9 +797,9 @@ float* AIProcess::GetCurrentDestinationCoordinate(float* outPos /* src: GUESS (l
                 RefGuard targetRefGuard;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &targetRefGuard.p);
                 if (targetRefGuard.p) {
-                    x = ((Struct_1406e8920_p*)targetRefGuard.p)->positionX;
-                    y = ((Struct_1406e8920_p*)targetRefGuard.p)->positionY;
-                    z = ((Struct_1406e8920_p*)targetRefGuard.p)->positionZ;
+                    x = ((TESObjectREFR*)targetRefGuard.p)->data.location.x;
+                    y = ((TESObjectREFR*)targetRefGuard.p)->data.location.y;
+                    z = ((TESObjectREFR*)targetRefGuard.p)->data.location.z;
                 } else {
                     x = subject->data.location.x;
                     y = subject->data.location.y;
@@ -1331,12 +1257,12 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* key /* src: GUESS (low) */, voi
     while (node) {
         if (matched) break;
         if (node->item == ((long long)key) && (void*)node->extraList == key2) {
-            IOTask* pendingJob = (IOTask*)node->loadTask;  // src: GUESS (medium)
+            IOTask* pendingJob = node->loadTask;  // src: GUESS (medium)
             matched = 1;
             if (pendingJob)
                 IOManager_TryCancelTask(pIOManager, pendingJob, 0);
             *listLink = node->listLink;
-            Struct_140721110_payloadObj* payloadObj = node->loadTask;  // src: GUESS (medium)
+            IOTask* payloadObj = node->loadTask;  // src: GUESS (medium)
             if (payloadObj) {
                 if (_InterlockedExchangeAdd((volatile long*)&payloadObj->refCount, -1) == 1)
                     ((PolymorphicObject*)payloadObj)->DeletingDtor(1);
@@ -1606,7 +1532,7 @@ void AIProcess::FindBedChairs(TESObjectREFR* origin /* src: GUESS (medium) */, c
     ctx.owner = (char*)origin;
     ctx.flag = flag;
     if (altRef) {
-        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (TESObjectCELL*)(((Struct_14072b070_altRef*)altRef)->parentCell), altRef + 0x54, radius, altRef + 0x54, radius, (void*)EvaluateReferenceforSitSleep, &ctx);
+        TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, (TESObjectCELL*)(((TESObjectREFR*)altRef)->parentCell), altRef + 0x54, radius, altRef + 0x54, radius, (void*)EvaluateReferenceforSitSleep, &ctx);
     } else {
         struct alignas(8) tmp_frame {    // frame_fix: retail frame object v37 (tmp), class 20
             void * tmp;  // 00
@@ -1795,11 +1721,11 @@ void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, flo
                     RefPtr ref42;
                     unsigned* h = &this->target;
                     BSPointerHandleManagerInterface_GetSmartPointer(h, &ref42.p);
-                    Struct_14072c6b0_v20* followTarget = (Struct_14072c6b0_v20*)ref42.p;
+                    TESObjectREFR* followTarget = (TESObjectREFR*)ref42.p;
                     if (!followTarget) {
                         this->SetTargetForPackage(subjectActor);
                         BSPointerHandleManagerInterface_GetSmartPointer(h, &ref42.p);
-                        followTarget = (Struct_14072c6b0_v20*)ref42.p;
+                        followTarget = (TESObjectREFR*)ref42.p;
                     }
                     if (!followTarget) {
                         this->AddToProcedureIndexRunning(subjectActor, 1);
@@ -2076,13 +2002,13 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low)
     TESObjectCELL* targetPtr = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &targetPtr);
     RefGuard_14072d370 guard;
-    Struct_14072d370_v9* targetRef = (Struct_14072d370_v9*)targetPtr;
+    TESObjectREFR* targetRef = (TESObjectREFR*)targetPtr;
     guard.p = (char*)targetRef;
 
     if (!targetRef || ((targetRef->formFlags >> 5) & 1) != 0) {
         this->SetTargetForPackage(actor);
         BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &targetPtr);
-        targetRef = (Struct_14072d370_v9*)targetPtr;
+        targetRef = (TESObjectREFR*)targetPtr;
         guard.p = (char*)targetRef;
         if (!targetRef) {
             if (advance)
@@ -2090,9 +2016,9 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low)
             return false;
         }
         int* highSlots = (int*)this->middleHigh;
-        highSlots[0x38] = *(int*)&targetRef->positionX;
-        highSlots[0x39] = *(int*)&targetRef->positionY;
-        highSlots[0x3A] = *(int*)&targetRef->positionZ;
+        highSlots[0x38] = *(int*)&targetRef->data.location.x;
+        highSlots[0x39] = *(int*)&targetRef->data.location.y;
+        highSlots[0x3A] = *(int*)&targetRef->data.location.z;
     }
 
     if ((char)followPackage->packData.packType == 1) {
@@ -2121,25 +2047,25 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor* actor /* src: GUESS (low)
         }
     }
 
-    float distToTarget = actor->GetDistanceSqFromReference((TESObjectREFR*)targetRef, false, false);
+    float distToTarget = actor->GetDistanceSqFromReference(targetRef, false, false);
     float reachRadius = TESPackage_GetPackageRadiusActorToRefTarget(followPackage, actor, 0);
     float* pos = (float*)((char*)this->middleHigh + 0xE0);
-    float dz = pos[2] - targetRef->positionZ;
-    float dy = pos[1] - targetRef->positionY;
-    float dx = pos[0] - targetRef->positionX;
+    float dz = pos[2] - targetRef->data.location.z;
+    float dy = pos[1] - targetRef->data.location.y;
+    float dx = pos[0] - targetRef->data.location.x;
     float distSq = dx * dx + dy * dy + dz * dz;
     float thresh = (*(float*)&fAIMoveDistanceToRecalcFollowPath);
     if (distSq <= thresh * thresh && (distToTarget <= reachRadius * reachRadius || !Actor_IsPathingComplete(actor))) {
         return false;
     }
 
-    TESObjectCELL* targetCellRef = (TESObjectCELL*)targetRef->targetCellRef;
-    TESWorldSpace* targetWorld = ((TESObjectREFR*)targetRef)->GetWorldSpace();
-    if (AIProcess_SetupPathFinding(this, actor, &targetRef->positionX, targetCellRef, targetWorld)) {
+    TESObjectCELL* targetCellRef = (TESObjectCELL*)targetRef->parentCell;
+    TESWorldSpace* targetWorld = targetRef->GetWorldSpace();
+    if (AIProcess_SetupPathFinding(this, actor, &targetRef->data.location.x, targetCellRef, targetWorld)) {
         int* highCoords = (int*)this->middleHigh;
-        highCoords[0x38] = *(int*)&targetRef->positionX;
-        highCoords[0x39] = *(int*)&targetRef->positionY;
-        highCoords[0x3A] = *(int*)&targetRef->positionZ;
+        highCoords[0x38] = *(int*)&targetRef->data.location.x;
+        highCoords[0x39] = *(int*)&targetRef->data.location.y;
+        highCoords[0x3A] = *(int*)&targetRef->data.location.z;
         return false;
     }
 
@@ -2222,7 +2148,7 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
     if (partner) {
       RequestPathToRef((char*)actor, req, (char*)partner, r);
     } else {
-      Opaque_1407300e0_hreq* hreq = (Opaque_1407300e0_hreq*)req;
+      PathingRequest* hreq = (PathingRequest*)req;
       ObjAddRef(req);
       TESWorldSpace* locWorldSpace = (TESWorldSpace*)((void* (*)(TESPackage* pkg, Actor* actor))TESPackage_GetLocationWorld)(pkg, actor);
       TESObjectCELL* locCell = (TESObjectCELL*)TESPackage_GetLocationCell(pkg, actor);
@@ -2269,7 +2195,7 @@ void AIProcess::ProcessSandBox_MiddleHigh(Actor* actor) {
       if (SandBoxActorPackageData_ShouldPickNewProcedure(data, actor)) {
         if (data->MoveToNextLocation()) {
           unsigned hp = data->locationHandle;
-          Opaque_1407300e0_p* p = nullptr;
+          Actor* p = nullptr;
           BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hp, &p);
           if (p) {
             TESPackage* pk = this->GetPackageThatIsRunning();
@@ -2461,7 +2387,7 @@ __forceinline float Distance(const clib::NiPoint3& a, const clib::NiPoint3& b) {
     const float x = a.x - b.x;
     const float y = a.y - b.y;
     const float z = a.z - b.z;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));
+    return sqrtf(x * x + y * y + z * z);
 }
 
 // Both actors are there: their packages go on. True if the package of the receiver was only made for this, and ends.
@@ -2614,20 +2540,20 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
 
     if (state != 3) {
         if (!ref) {
-            Struct_1407319d0_mh* mh = (Struct_1407319d0_mh*)this->middleHigh;  // src: GUESS (medium) (middle-high process data)
-            ListNode_1407319d0* head = (ListNode_1407319d0*)&mh->chairBedRef;  // src: GUESS (medium) (candidate list head)
+            MiddleHighProcessData* mh = this->middleHigh;  // src: GUESS (medium) (middle-high process data)
+            ListNode_1407319d0* head = (ListNode_1407319d0*)&mh->refListChairBed.item;  // src: GUESS (medium) (candidate list head)
             unsigned count = 0;  // src: GUESS (medium) (number of live candidates)
             for (ListNode_1407319d0* n = head; n; n = n->next)  // src: GUESS (medium) (list walk cursor)
                 if (n->item)
                     ++count;
             if (count) {
                 unsigned tmp;  // src: GUESS (low) (scratch handle out-param)
-                mh->currentFurnitureHandle = HandleOf(head->item, &tmp);
+                mh->occupiedFurniture = HandleOf(head->item, &tmp);
                 BSPointerHandleManagerInterface_GetSmartPointer(&this->middleHigh->occupiedFurniture, &ref);
                 if (TESObjectREFR_GetOwner((TESObjectREFR*)ref)) {
                     // remove ref from the candidate list
-                    mh = (Struct_1407319d0_mh*)this->middleHigh;
-                    head = (ListNode_1407319d0*)&mh->chairBedRef;
+                    mh = this->middleHigh;
+                    head = (ListNode_1407319d0*)&mh->refListChairBed.item;
                     ListNode_1407319d0* next = head->next;  // src: GUESS (medium) (second list node)
                     if (ref && (next || head->item)) {
                         ListNode_1407319d0* prev = head;  // src: GUESS (medium) (node before cur)
@@ -2686,8 +2612,8 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
         if (ref)
             goto finish;
         {
-            Struct_1407319d0_mh* mh = (Struct_1407319d0_mh*)this->middleHigh;  // src: GUESS (medium) (middle-high process data)
-            if (mh->chairBedNext || mh->chairBedRef)
+            MiddleHighProcessData* mh = this->middleHigh;  // src: GUESS (medium) (middle-high process data)
+            if (mh->refListChairBed.next || mh->refListChairBed.item)
                 goto finish;
         }
     }
@@ -2701,8 +2627,8 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
     }
     AIProcess_SetCurrentActionComplete(this, true);
     {
-        Struct_1407319d0_mh* mh = (Struct_1407319d0_mh*)this->middleHigh;  // src: GUESS (medium) (middle-high process data)
-        ListNode_1407319d0* head = (ListNode_1407319d0*)&mh->chairBedRef;  // src: GUESS (medium) (candidate list head)
+        MiddleHighProcessData* mh = this->middleHigh;  // src: GUESS (medium) (middle-high process data)
+        ListNode_1407319d0* head = (ListNode_1407319d0*)&mh->refListChairBed.item;  // src: GUESS (medium) (candidate list head)
         for (ListNode_1407319d0* n = head->next; n;) {  // src: GUESS (medium) (list drain cursor)
             ListNode_1407319d0* next = n->next;  // src: GUESS (medium) (following node)
             n->next = nullptr;

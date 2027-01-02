@@ -10,17 +10,8 @@ struct Opaque_14016af10_table;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417ea418[];
 extern "C" char DAT_1417e5f20[];
-namespace {
-// Struct_140186370_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140186370_a2 {
-    unsigned char _pad_0[0x10];
-    unsigned long long data;  // 10  src: GUESS (low) (field of ExtraOcclusionPlaneRefData)
-};
-static_assert(sizeof(Struct_140186370_a2) == 0x18, "Struct_140186370_a2 layout");
-}
-
 // sub_14017d3e0  name: ExtraOcclusionPlaneRefData::~ExtraOcclusionPlaneRefData  // src: COMMONLIB (vtable slot 0x0: ~ExtraOcclusionPlaneRefData() override)
-// sub_14017d3e0: calls sub_140186320(); if (a2 & 1) sub_1415a743c(a1, 0x18); returns a1
+// sub_14017d3e0: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraOcclusionPlaneRefData* ExtraOcclusionPlaneRefData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d3e0);
     this->Destruct();  // src: GUESS (low)
@@ -30,7 +21,6 @@ ExtraOcclusionPlaneRefData* ExtraOcclusionPlaneRefData::DeletingDtor(unsigned in
 }
 
 // sub_140186320  name: ExtraOcclusionPlaneRefData::~ExtraOcclusionPlaneRefData  // src: GUESS (confidence: medium) (resets vtable to derived then base, releases owned +0x10 object, dtor-shaped; caller is the same-nam)
-// ExtraOcclusionPlaneRefData dtor: release owned +0x10 object (size 0x10), reset to BSExtraData vtable.
 void** ExtraOcclusionPlaneRefData::Destruct() {
     SKD_FN(140186320);
     ((void**)this)[0] = ExtraOcclusionPlaneRefData_vftable;
@@ -47,7 +37,7 @@ void** ExtraOcclusionPlaneRefData::Destruct() {
 // Compares two 4-dword arrays at +0x10 for inequality (handling null pointers).
 unsigned int ExtraOcclusionPlaneRefData::IsNotEqual_140186370(void* a2__p) {
     SKD_FN(140186370);
-    const Struct_140186370_a2* rhs = (const Struct_140186370_a2*)a2__p;
+    const ExtraOcclusionPlaneRefData* rhs = (const ExtraOcclusionPlaneRefData*)a2__p;
     const int32_t* lhsWords = (const int32_t* const)this->data;
     const int32_t* rhsWords = (const int32_t* const)rhs->data;
     if (!lhsWords) {

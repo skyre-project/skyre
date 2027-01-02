@@ -1,7 +1,10 @@
 // BSNavmeshSearchFilters: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshSearchFilters.h
+#include <math.h>
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "engine_views.h"
+#include "types/_nested.h"
 #include "types/BSPathingLockData.h"
 #include "types/BSNavmeshSearchFilters.h"
 #include "types/BSPathingRequest.h"
@@ -10,22 +13,6 @@
 #include <windows.h>
 #include "types/RefCountedArray.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411ff100_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411ff100_tris_h {
-    unsigned char _pad_0[0x6];
-    unsigned char extraEdgeIndices[0x8];  // 06  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411fee00_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411fee00_ref {
-    unsigned char _pad_0[0x18];
-    unsigned char refCount[0x8];  // 18  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1411ff100_unk48: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -86,25 +73,6 @@ struct Struct_1411fee00_EntryMatches_e {
     unsigned int unk10;  // 10
 };
 static_assert(sizeof(Struct_1411fee00_EntryMatches_e) == 0x14, "Struct_1411fee00_EntryMatches_e layout");
-}
-
-namespace {
-// Struct_1411ff100_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411ff100_data_el {
-    unsigned char edgeInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_1411ff100_data_el) == 0xC, "Struct_1411ff100_data_el layout");
-}
-
-namespace {
-// Struct_1411fee00_request: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411fee00_request {
-    unsigned char _pad_0[0xA0];
-    unsigned char filterCenter[0xC];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float filterRadius;                        // AC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411fee00_request) == 0xB0, "Struct_1411fee00_request layout");
 }
 
 namespace {
@@ -205,7 +173,7 @@ struct AllocFunctor {
     ~AllocFunctor() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 }
-static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float Sqrt(float x) { return sqrtf(x); }
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* self, unsigned short a2, unsigned long long* visitorRef, float* accum);  // 1411b8e30
 extern "C" float SumAvoidanceShapeWeights(char* shapeList, const float* point);  // 1411fe8a0
@@ -225,23 +193,6 @@ extern "C" void BSTSmallArray_Clear_e94a0(int* self);  // 1404e94a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141ac17d8[];
 struct BSPathingRequest;
-namespace {
-// Struct_1404ee600_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ee600_item {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404ee600_item) == 0x10, "Struct_1404ee600_item layout");
-}
-namespace {
-// Struct_1404ee600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ee600_self {
-    unsigned char _pad_0[0x18];
-    char* lockMeshArray;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ee600_self) == 0x20, "Struct_1404ee600_self layout");
-}
 extern "C" void INavmeshSearchFilterSet_dtor(void* a);
 
 // sub_1411fee00  name: BSNavmeshSearchFilters::BSNavmeshSearchFilters  // src: LE_MAP (??0BSNavmeshSearchFilters@@QAE@ABVBSPathingRequest@@ABV?$BSScrapArray@PBVBSNavmeshInfo@@@@ABV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -254,10 +205,10 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
     this->allowedNavmeshInfos = navmesh;
     BSNavmeshArrayLock_ctor(&this->highLevelSolutionFilterLockMeshes[0], navmesh);  // src: GUESS (low)
     unsigned fltMax = 0x7F7FFFFF;
-    float radius = ((Struct_1411fee00_request*)request)->filterRadius;
+    float radius = (*(float*)&request->restrictions.areaRestrictions[3]);
     if (radius == *(float*)&fltMax)
         radius = 0.0f;
-    this->distFromCenterFilterCenter = ((Struct_1411fee00_request*)request)->filterCenter;
+    this->distFromCenterFilterCenter = request->restrictions.areaRestrictions;
     this->distFromCenterFilterSqrRadius = radius * radius;
     unsigned flags = request->actorAttributes.data;
     this->doorFilterActorLockData = request->actorAttributes.lockData;
@@ -322,7 +273,7 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
     *(unsigned long long*)&this->avoidNodeFilterAvoidNodes = (unsigned long long)(request->restrictions).avoidNodeArray;
     char* ref = (char*)(request->restrictions).avoidNodeArray;
     if (ref)
-        _InterlockedIncrement((volatile long*)&((Struct_1411fee00_ref*)ref)->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((RefCountedArray*)ref)->refCount)[0]);
     *(char**)&this->avoidNodeFilterAvoidNodes = ref;
     this->maxEdgeLength = fMaxEdgeLength_Pathfinding;
     return this;  // src: GUESS (low)
@@ -383,9 +334,9 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
         char* tris = (char*)mesh->triangles.data;  // src: GUESS (medium)
         unsigned short tri = ((Struct_1411ff100_arTraversalData*)arTraversalData)->sourceTriangleIndex;  // src: GUESS (medium)
         if ((*(unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)tris)[tri].unk0C >> edgeIndex) & 1) {
-            unsigned idx = ((unsigned short*)((Struct_1411ff100_tris_h*)tris)->extraEdgeIndices)[(edgeIndex + 8ULL * tri)];  // src: GUESS (low)
+            unsigned idx = ((unsigned short*)((clib::BSNavmeshTriangle*)tris)->triangles)[(edgeIndex + 8ULL * tri)];  // src: GUESS (low)
             if (idx < mesh->extraEdgeInfo.size) {
-                unsigned* rec = (unsigned*)((Struct_1411ff100_data_el*)mesh->extraEdgeInfo.data)[idx].edgeInfo;  // src: GUESS (low)
+                unsigned* rec = (unsigned*)&((clib::BSNavmeshEdgeExtraInfo*)mesh->extraEdgeInfo.data)[idx].type;  // src: GUESS (low)
                 if (rec && (*rec & 0xFFFFFFFDu))
                     return 0;
             }
@@ -432,7 +383,7 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
 }
 
 // sub_1411ff560  name: BSNavmeshSearchFilters::~BSNavmeshSearchFilters  // src: GUESS (confidence: high) (scalar deleting dtor pattern; resets vftable, releases members, frees 0x1c0-byte object when bit 0 s)
-// Scalar deleting dtor for INavmeshSearchFilterSet-derived object (size 0x1c0); frees self when a2&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 long long BSNavmeshSearchFilters::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(1411ff560);
     sub_1404ee980(&this->avoidNodeFilterAvoidNodes, (long long*)this->avoidNodeFilterAvoidNodes);
@@ -471,8 +422,8 @@ void BSNavmeshSearchFilters::Destruct_1404ee600() {
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, 0xFFFFFFFF) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     int capField = (*(int*)&this->highLevelSolutionFilterLockMeshes);  // src: GUESS (low) (signed; sign bit selects storage)
-    char** arrData = &((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (pointer slot of array)
-    char* arrBase = (char*)&((Struct_1404ee600_self*)this)->lockMeshArray;  // src: GUESS (low) (array base, inline or heap)
+    char** arrData = (char**)this->lockMeshArray;  // src: GUESS (low) (pointer slot of array)
+    char* arrBase = (char*)this->lockMeshArray;  // src: GUESS (low) (array base, inline or heap)
     if (capField >= 0)
         arrBase = *arrData;
     unsigned int* arrCount = (unsigned int*)&this->unk118;  // src: GUESS (medium) (element count of array)
@@ -483,7 +434,7 @@ void BSNavmeshSearchFilters::Destruct_1404ee600() {
         if (count) {
             size_t remaining = count;  // src: GUESS (medium) (loop counter)
             do {
-                Struct_1404ee600_item* item = (Struct_1404ee600_item*)*arrData;  // src: GUESS (low) (ref-counted element)
+                CountedObject* item = (CountedObject*)*arrData;  // src: GUESS (low) (ref-counted element)
                 if (item && _InterlockedExchangeAdd((volatile long*)&item->refCount, 0xFFFFFFFF) == 1)
                     ((PolymorphicObject*)item)->DeletingDtor(1);
                 arrData++;

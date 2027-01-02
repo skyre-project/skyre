@@ -74,12 +74,12 @@ extern "C" std::uint64_t sub_140d91d90(Struct_140d91d90_owner* self /* src: GUES
             return 0;
     }
 
-    if (!state)
-        return 0;
-
-    Struct_140d91d90_data* data = state->selection;
-    std::uint64_t result = data->selectionEnd;
-    if (data->selectionStart < result)
-        return data->selectionStart;
-    return result;
+    if (state) {
+        Struct_140d91d90_data* data = state->selection;
+        std::uint64_t result = data->selectionEnd;
+        if (data->selectionStart < result)
+            return data->selectionStart;
+        return result;
+    }
+    return 0;
 }

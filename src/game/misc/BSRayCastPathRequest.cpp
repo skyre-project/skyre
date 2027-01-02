@@ -1,20 +1,13 @@
 // BSRayCastPathRequest: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSRayCastPathRequest.h
 #include "types/BSRayCastPathRequest.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include <intrin.h>
 #include "types/BSPathingSearchRayCast.h"
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
-namespace {
-// Struct_1408e3420_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e3420_owner {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -34,7 +27,7 @@ void BSRayCastPathRequest::Destruct() {
     BSTArrayHeapAllocator_dtor(&self->type);
     BSPathingLocation_dtor_b6ab0(&self->goalLocationLocationZ);
     BSPathingLocation_dtor_b6ab0(&self->startLocation[8]);
-    Struct_1408e3420_owner* owner = (Struct_1408e3420_owner*)*(char**)&self->startLocation;  // held self at +8; class not known (src: GUESS (low))
+    CountedObject* owner = (CountedObject*)*(char**)&self->startLocation;  // held self at +8; class not known (src: GUESS (low))
     if (owner) {
         long prevRefCount = _InterlockedExchangeAdd((volatile long*)&owner->refCount, -1);  // refcount value before decrement (src: GUESS (medium))
         if (prevRefCount == 1) {

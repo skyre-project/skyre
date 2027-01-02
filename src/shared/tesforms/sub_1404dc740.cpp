@@ -15,6 +15,9 @@
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
+extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
+
 struct BSPathingCell;
 struct PathSmoother;
 

@@ -4,15 +4,6 @@
 #include <stdint.h>
 #include <string.h>
 
-namespace {
-// Struct_141199d60_png_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141199d60_png_ptr {
-    unsigned char _pad_0[0x158];
-    unsigned char zstream[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141199d60_png_ptr) == 0x160, "Struct_141199d60_png_ptr layout");
-}
-
 extern "C" int deflateEnd(char* self);  // 140a99250
 extern "C" void png_free(char* ctx, void* ptr);  // 1411a6ee0
 
@@ -23,7 +14,7 @@ struct JmpBufBlock {
 }
 
 extern "C" void sub_141199d60(png_struct* png_ptr) {
-    deflateEnd((char*)((Struct_141199d60_png_ptr*)png_ptr)->zstream);
+    deflateEnd((char*)&png_ptr->zstream);
     png_free((char*)png_ptr, png_ptr->zbuf);
     png_free((char*)png_ptr, png_ptr->row_buf);
     png_free((char*)png_ptr, png_ptr->prev_row);

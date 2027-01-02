@@ -1,5 +1,6 @@
 // PathSmootherRayCastUsePreferredTris: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathSmootherRayCastUsePreferredTris.h
+#include <math.h>
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshTriangle.h"
 #include "types/NavmeshPathPoint.h"
@@ -15,19 +16,6 @@ struct Struct_14120aac0_src_b {
     unsigned char _pad_0[0x28];
     char* triangles;  // 28  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14120aac0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14120aac0_src {
-    unsigned char _pad_0[0x8];
-    unsigned short triangleIndex;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0xE];
-    float x;                        // 18  src: GUESS (medium)
-    float y;                        // 1C  src: GUESS (medium)
-    float z;                        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14120aac0_src) == 0x24, "Struct_14120aac0_src layout");
 }
 
 namespace {
@@ -70,29 +58,29 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
     flagBytes[0] = this->isLargeActor;
     flagBytes[1] = this->canSwim;
     flagBytes[2] = this->canWalk;
-    probe.x = ((Struct_14120aac0_src*)src)->x;
-    probe.y = ((Struct_14120aac0_src*)src)->y;
-    probe.z = ((Struct_14120aac0_src*)src)->z;
+    probe.x = ((NavmeshPathPoint*)src)->pos.x;
+    probe.y = ((NavmeshPathPoint*)src)->pos.y;
+    probe.z = ((NavmeshPathPoint*)src)->pos.z;
     probeArgs.a3 = ctx;
     probe.scale = this->paramsPreferredCostMultiplier;
     probeArgs.a2 = src;
     probe.flags = flagBytes;
     probe.outBuf = &outSlot;
     probe.offset = 0.0f;
-    Struct_14120aac0_srcSlot* srcSlot = &((Struct_14120aac0_srcSlot*)(((Struct_14120aac0_src_b*)(*(char**)src))->triangles))[((Struct_14120aac0_src*)src)->triangleIndex];  // src: GUESS (low)
+    Struct_14120aac0_srcSlot* srcSlot = &((Struct_14120aac0_srcSlot*)(((Struct_14120aac0_src_b*)(*(char**)src))->triangles))[((NavmeshPathPoint*)src)->triangleIndex];  // src: GUESS (low)
     if (srcSlot)
         probe.slotFlag = (srcSlot->flags & 0x40) != 0;
     else
         probe.slotFlag = false;
     unsigned char hit = CombatNavmeshSearch_WalkStraightPathWithCost(&probeArgs, &outSlot, &probe, (char*)dst);  // src: GUESS (medium)
     if (hit) {
-        BSNavmeshTriangle* dstSlot = (BSNavmeshTriangle*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)dst->triangle)->triangles.data))[dst->triangleIndex];  // src: GUESS (low)
+        BSNavmeshTriangle* dstSlot = (BSNavmeshTriangle*)&((clib::BSNavmeshTriangle*)(dst->navmesh->triangles.data))[dst->triangleIndex];  // src: GUESS (low)
         if (dstSlot) {
             float dx = dst->pos.x - probe.x;
             float dy = dst->pos.y - probe.y;
             float dz = dst->pos.z - probe.z;
             float s = (dy * dy + dx * dx) + dz * dz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));  // src: GUESS (medium)
+            float dist = sqrtf(s);  // src: GUESS (medium)
             float offsetDist;  // src: GUESS (low)
             if (probe.slotFlag)
                 offsetDist = probe.scale * dist;
@@ -109,7 +97,7 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
 }
 
 // sub_14120dde0  name: PathSmootherRayCastUsePreferredTris::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IPathSmootherRayCast; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// IPathSmootherRayCast scalar deleting dtor: set vtable, optional sized delete(this, 16).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14120dde0);
     // Install the IPathSmootherRayCast vtable.

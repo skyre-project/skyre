@@ -2,6 +2,7 @@
 // Layout: types/bhkCharacterController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkCharacterController.cpp.
 #include "types/bhkCharacterController.h"
+#include "types/hkpCollidable.h"
 #include "types/NiObject.h"
 #include "slot_call.h"
 #include "mem_tag_vcall_ref_rwlock_guards.h"
@@ -25,16 +26,6 @@ struct Struct_141063e80_collB {
     unsigned int unk2C;  // 2C
 };
 static_assert(sizeof(Struct_141063e80_collB) == 0x30, "Struct_141063e80_collB layout");
-}
-namespace {
-// Struct_141063e80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141063e80_obj {
-    unsigned char _pad_0[0x10];
-    char* world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141063e80_obj) == 0x28, "Struct_141063e80_obj layout");
 }
 struct bhkCollisionFilter;
 // Opaque_141063e80_arg: an object the code only passes on; src: SHAPE (class not known)
@@ -60,15 +51,6 @@ struct Struct_141063e80_b {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141063e80_b) == 0x28, "Struct_141063e80_b layout");
-}
-namespace {
-// Struct_141063e80_coll: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141063e80_coll {
-    void* shape;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x24];
-    unsigned int filterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141063e80_coll) == 0x30, "Struct_141063e80_coll layout");
 }
 extern "C" float DAT_1433378e4;
 extern "C" float DAT_14198085c;
@@ -205,14 +187,6 @@ static_assert(sizeof(Struct_1410646d0_block) == 0x50, "Struct_1410646d0_block la
 extern "C" char DAT_1419ba670[];
 // Conditionally dispatches vtable calls on the object at this+0x270 when its flag byte (+0x38) differs from a2.
 namespace {
-// Struct_141064c30_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141064c30_unk00 {
-    unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141064c30_unk00) == 0x80, "Struct_141064c30_unk00 layout");
-}
-namespace {
 // Struct_141064c30_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141064c30_unk00_2 {
     unsigned char _pad_0[0x148];
@@ -276,8 +250,8 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
     depthLimit = depthLimit > s ? depthLimit : s;
     float castDepthLimit = -fGoodPosCastCheckDepth_HAVOK;
     castDepthLimit = castDepthLimit > s ? castDepthLimit : s;
-    Struct_141063e80_obj* obj = (Struct_141063e80_obj*)CallSlot<void*>(&bhkCharacterController_vtbl::GetBodyImpl, ((Actor*)this));  // class: GUESS (confidence: medium) (read, not recorded)
-    char* world = obj ? obj->world : 0;
+    hkpWorldObject* obj = (hkpWorldObject*)CallSlot<void*>(&bhkCharacterController_vtbl::GetBodyImpl, ((Actor*)this));  // class: GUESS (confidence: medium) (read, not recorded)
+    char* world = obj ? ((char *)obj->world) : 0;
     if (!world || !obj) return !blocked;
     ClosestCollector closest;
     AllCollector all;
@@ -312,7 +286,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
         }
     }
     if (moved && doSecond && !blocked) {
-        Struct_141063e80_coll* coll = (Struct_141063e80_coll*)&obj->collidable;
+        hkpCollidable* coll = (hkpCollidable*)&obj->collidable;
         if (coll) {
             WorldLock lk(world, 0);
             AllCollector start;
@@ -322,7 +296,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
             unsigned long long m = flags->unk00 ? 0x1c15000ull : 0;
             m = flags->unk01 ? (m | 0x340000100ull) : m;
             m = flags->unk02 ? (m | 0x20000ull) : m;
-            unsigned fi = (coll->filterInfo & 0xffffffab) | 0x2b;
+            unsigned fi = (coll->broadPhaseHandle.collisionFilterInfo & 0xffffffab) | 0x2b;
             m = flags->unk03 ? (m | 0x9c00220eull) : m;
             bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2b, m);
             struct alignas(16) Body {
@@ -397,7 +371,7 @@ void bhkCharacterController::Jump(float jumpHeightRaw /* src: GUESS (medium) */)
 // Adjusts the 0x280-linked record's vector blocks by a2 and stores a2 at +0x20.
 void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS (low) */) {
     SKD_FN(1410646d0);
-    bhkCharacterController* self /* src: GUESS (medium) */ = (bhkCharacterController*)this;
+    bhkCharacterController* self /* src: GUESS (medium) */ = this;
     bhkShape* linked = (bhkShape*)(*(void**)&self->shapes);  // src: GUESS (medium)
     if (!linked) return;
     Struct_1410646d0_block* block = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
@@ -433,11 +407,11 @@ void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS 
 // Conditionally dispatches vtable calls on the object at this+0x270 when its flag byte (+0x38) differs from a2.
 void bhkCharacterController::SyncSubobjectActiveState(bool flag /* src: GUESS (medium) */) {
     SKD_FN(141064c30);
-    bhkCharacterController* self /* src: GUESS (medium) */ = (bhkCharacterController*)this;
+    bhkCharacterController* self /* src: GUESS (medium) */ = this;
     Struct_141064c30_obj* obj = (Struct_141064c30_obj*)self->collisionBox;  // src: GUESS (medium)
     if (obj && obj->isActive != flag) {
         if (flag) {
-            long long value = (*(long long (**)(void*))((*(Struct_141064c30_unk00**)self))->unk78)(self);  // src: GUESS (low)
+            long long value = (*(long long (**)(void*))&((*(bhkCharacterController**)self))->forwardVec[8])(self);  // src: GUESS (low)
             (*(void (**)(void*, long long))(obj->vtbl)->unk148)(obj, value);
         } else {
             (*(void (**)(void*))(obj->vtbl)->unk150)(obj);

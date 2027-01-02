@@ -2,15 +2,8 @@
 // sub_140de2150: ctor for 0x148-byte object (3 vtables, base inits); optional virtual dispatch or sized free on flags.
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140de2150_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de2150_v4 {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de2150_v4) == 0x8, "Struct_140de2150_v4 layout");
-}
 
 namespace {
 // Struct_140de2150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -40,8 +33,8 @@ extern "C" void* sub_140de2150(Struct_140de2150_self* prototype /* src: GUESS (m
     Struct_140de2150_self* self = prototype;
     self->vtbl = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_20;
-    Struct_140de2150_v4* unk108 = (Struct_140de2150_v4*)&self->prototypeBase;
-    unk108->vtbl = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_108;
+    PolymorphicObject* unk108 = (PolymorphicObject*)&self->prototypeBase;
+    (*(void **)unk108) = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_108;
     GASPrototypeBase_dtor((Rec*)unk108);
     self->vtbl = GASBlurFilterObject_vftable;
     self->unk20 = GASBlurFilterObject_vftable_GASObjectInterface;

@@ -2,20 +2,12 @@
 // Layout: types/CombatTargetLocationSearchResult.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatTargetLocationSearchResult.cpp.
 #include "types/_nested.h"
+#include "types/CombatTargetLocationSearch.h"
 #include "types/NiRefObject.h"
 #include "types/CombatTargetLocationSearchResult.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/CombatProjectileAimController.h"
-
-namespace {
-// Struct_14085a890_targetLocationSearch: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14085a890_targetLocationSearch {
-    unsigned char _pad_0[0x70];
-    unsigned char resultLock[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatTargetLocationSearch)
-};
-static_assert(sizeof(Struct_14085a890_targetLocationSearch) == 0x78, "Struct_14085a890_targetLocationSearch layout");
-}
 
 // Opaque_14085a890_heldObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14085a890_heldObj;
@@ -61,7 +53,7 @@ char CombatTargetLocationSearchResult::GetResult(void** outRef /* src: GUESS (me
     }
     if (this->targetLocation) {
         // Guard the swap below with the lock owned by unk10 + 0x70.
-        LockGuard g((volatile unsigned long*)((Struct_14085a890_targetLocationSearch*)this->targetLocationSearch)->resultLock);
+        LockGuard g((volatile unsigned long*)&((CombatTargetLocationSearch*)this->targetLocationSearch)->resultLock);
         char* prevObj = (char*)*outRef;  // src: GUESS (medium)
         CombatProjectileAimController* newObj = this->targetLocation;  // src: GUESS (medium)
         if (prevObj != (char*)newObj) {

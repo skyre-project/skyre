@@ -8,6 +8,7 @@
 #include "types/_nested.h"
 #include "types/_hk.h"
 
+struct hkaSkeleton;
 struct Struct_140a9f000;  // classhdr: method type
 struct hkaPose {
     SKD_METHOD char* accessBoneLocalSpace(int bone /* src: GUESS (high) */); // sub_140a9f6c0
@@ -22,13 +23,16 @@ struct hkaPose {
     SKD_METHOD void setToReferencePose();               // sub_140aa0150
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
-    uint64_t skeleton;                        // 00  // src: GUESS (confidence: medium) (holds the parent indices of the bones)
+    hkaSkeleton* skeleton;                    // 00  // src: GUESS (confidence: medium) (holds the parent indices of the bones)  // type src: FO4_PDB
     uint64_t localPose;                       // 08  // src: GUESS (confidence: low) (the name its methods used for it)
-    unsigned char _pad_10[0x8];
+    uint32_t localPoseSize;                   // 10  src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t localPoseCapacity;               // 14  src: GUESS (confidence: low) (the name its methods used for it)
     void* modelSpacePose;                     // 18  // src: GUESS (confidence: medium) (bone transforms in model space, indexed by bone)
-    unsigned char _pad_20[0x8];
+    uint32_t modelSpacePoseSize;              // 20  src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t modelSpacePoseCapacity;          // 24  src: GUESS (confidence: low) (the name its methods used for it)
     void* boneFlags;                          // 28  // src: GUESS (confidence: medium) (bits per bone, one says the model transform is outdated)
-    unsigned char _pad_30[0x8];
+    uint32_t boneFlagsSize;                   // 30  src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t boneFlagsCapacity;               // 34  src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t isModelInSync;                    // 38  // src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t unk39;                            // 39
     unsigned char _pad_3A[0x6];

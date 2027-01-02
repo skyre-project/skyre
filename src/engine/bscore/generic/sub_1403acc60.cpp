@@ -3,7 +3,7 @@
 extern "C" void REFREventCallbacks_IEventCallback_dtor(void* a);  // 1402fe850
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-// Scalar deleting dtor: base cleanup, optional free (size 0x18) when bit0 of flags set, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" _A0x77e528f2__SceneActionResultsCallBack* sub_1403acc60(_A0x77e528f2__SceneActionResultsCallBack* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (high) */) {
     REFREventCallbacks_IEventCallback_dtor(self);  // src: GUESS (low)
     if ((flags & 1) != 0)

@@ -3,15 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412d93c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412d93c0_v7 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412d93c0_v7) == 0xC, "Struct_1412d93c0_v7 layout");
-}
+#include "engine_views.h"
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Mods_PublishContentRequest_ctor(void* self, void* pair, void* x, void* y);  // 141365940
@@ -19,7 +11,7 @@ extern "C" void* bnet_Mods_PublishContentRequest_ctor(void* self, void* pair, vo
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412d93c0(void** sharedRef /* src: GUESS (medium) */, void** collectionIdPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d93c0_v7* controlBlock = (Struct_1412d93c0_v7*)sharedRef[1];
+    CountedObject* controlBlock = (CountedObject*)sharedRef[1];
     union {
         __m128i x;
         struct {
@@ -30,7 +22,7 @@ extern "C" void* sub_1412d93c0(void** sharedRef /* src: GUESS (medium) */, void*
     pair.x = _mm_setzero_si128();
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->refCount);
-        controlBlock = (Struct_1412d93c0_v7*)sharedRef[1];
+        controlBlock = (CountedObject*)sharedRef[1];
     }
     void* sessionObject = sharedRef[0];
     void* collectionId = *collectionIdPtr;

@@ -1,6 +1,7 @@
 // BSLookAtModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLookAtModifier.h
 #include "types/hkaSkeleton.h"
+#include "types/hkReferencedObject.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbCharacterSetup.h"
 #include "types/hkbCharacter.h"
@@ -52,25 +53,6 @@ struct Struct_140bb9d90_arContext {
     unsigned char _pad_0[0x50];
     char* character;  // 50  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140bba0c0_x50: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140bba0c0_x50 {
-    unsigned char _pad_0[0x20];
-    void* animationSkeleton;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140bb9c10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb9c10_self {
-    char* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x88];
-    float targetLocation;  // 90  src: GUESS (low)
-    unsigned char _pad_94[0x4];
-};
-static_assert(sizeof(Struct_140bb9c10_self) == 0x98, "Struct_140bb9c10_self layout");
 }
 
 namespace {
@@ -230,8 +212,6 @@ struct Struct_140bba2e0_mod {
 };
 static_assert(sizeof(Struct_140bba2e0_mod) == 0x94, "Struct_140bba2e0_mod layout");
 }
-// Opaque_140bba2e0_ro: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bba2e0_ro;
 namespace {
 // Struct_140bba2e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bba2e0_self {
@@ -317,32 +297,14 @@ __forceinline void CopyArray(char* dstObj /* src: GUESS (medium) */, char* srcOb
     }
 }
 }
-namespace {
-// Struct_140bbac30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bbac30_self {
-    unsigned char _pad_0[0x38];
-    unsigned char name[0x20];          // 38  src: GUESS (low) (field of BSLookAtModifier)
-    void* bonesData;                        // 58  src: GUESS (low) (field of BSLookAtModifier)
-    int bonesSize;                          // 60  src: GUESS (low) (field of BSLookAtModifier)
-    int bufferBitsB;                          // 64  src: GUESS (low)
-    void* eyeBonesData;                        // 68  src: GUESS (low) (field of BSLookAtModifier)
-    int eyeBonesSize;                          // 70  src: GUESS (low) (field of BSLookAtModifier)
-    int bufferBitsA;                          // 74  src: GUESS (low)
-    unsigned char _pad_78[0x38];
-    void* refHandle;  // B0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bbac30_self) == 0xB8, "Struct_140bbac30_self layout");
-}
 struct RefObj_140bbac30;
 struct Obj;
 extern "C" void hkbNode_dtor_d1a70(Obj* self);
 extern "C" void hkStringPtr_dtor(void* p);
 
 // sub_140bb9c10  name: BSLookAtModifier::BSLookAtModifier  // src: FO4_PDB (??0BSLookAtModifier@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 3.0)
-// sub_140bb9c10: BSLookAtModifier-style node constructor (sets vptrs, inits fields, returns this)
 BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     SKD_FN(140bb9c10);
-    Struct_140bb9c10_self* self /* src: GUESS (high) */ = (Struct_140bb9c10_self*)this;
     // Field defaults; the vptr is written twice, first the base class and then the derived class.
     *(uint32_t*)&this->memSizeAndFlags = 0x1ffff;
     this->variableBindingSet = 0;
@@ -350,13 +312,13 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     this->cachedBindables.size = 0;
     *(uint32_t*)&this->cachedBindables.capacityAndFlags = 0x80000000;
     this->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;
+    *(char**)this = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&this->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
-    self->vtbl = BSLookAtModifier_vftable;
+    *(char**)this = BSLookAtModifier_vftable;
     this->lookAtTarget = 1;
     this->bonesData = nullptr;
     this->bonesSize = 0;
@@ -369,7 +331,7 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     this->onGain = 0x3d4ccccd;
     this->offGain = 0x3d4ccccd;
     this->useBoneGains = 0;
-    _mm_store_ps(&self->targetLocation, _mm_setzero_ps());
+    _mm_store_ps((float*)this->targetLocation, _mm_setzero_ps());
     this->targetOutsideLimits = 0;
     this->targetOutOfLimitEventId = 0xFFFFFFFFu;
     this->targetOutOfLimitEventPayload = 0;
@@ -378,11 +340,10 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     *(unsigned long long*)&this->lookAtCameraZ = 0;
     this->skeletonMemory = 0;
     this->userData = 0;
-    return (BSLookAtModifier*)self;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_140bb9d10  name: BSLookAtModifier::BSLookAtModifier  // src: FO4_PDB (??0BSLookAtModifier@@QEAA@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_140bb9d10: BSLookAtModifier ctor (hkbNode base init, vtable install, field zeroing); returns this.
 BSLookAtModifier* BSLookAtModifier::Construct_140bb9d10() {
     SKD_FN(140bb9d10);
     BSLookAtModifier* self /* src: GUESS (high) (ctor returns this) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSLookAtModifier)
@@ -583,7 +544,7 @@ void BSLookAtModifier::modify(void** context /* name src: FO4_PDB */, void* inOu
         *(unsigned long long*)&scratchArena->stack.cur = frameEnd;
 
     Frame frame;  // src: GUESS (low)
-    frame.p0 = ((Struct_140bba0c0_x50*)(*(char**)&((hkbCharacter*)(*context))->setup))->animationSkeleton;
+    frame.p0 = ((hkbCharacter*)(*context))->setup->animationSkeleton;
     frame.i18 = ((Struct_140bba0c0_p0*)frame.p0)->boneCount;
     frame.i19 = (unsigned)frame.i18 | 0x80000000u;
     frame.p1 = frameBase;
@@ -600,7 +561,7 @@ void BSLookAtModifier::modify(void** context /* name src: FO4_PDB */, void* inOu
     frame.i29 = (((unsigned)frame.i28 + 3) & 0x7FFFFFFCu) | 0x80000000u;
 
     Struct_140bba0c0_recPtr* recPtr = (Struct_140bba0c0_recPtr*)hkaPose_accessUnsyncedPoseLocalSpace(&frame);  // src: GUESS (low) build record
-    hkbGeneratorOutputUtils_getPoseLocalSpace(inOut, ((Struct_140bba0c0_x50*)(*(char**)&((hkbCharacter*)(*context))->setup))->animationSkeleton, recPtr->bonePoses);  // src: GUESS (low)
+    hkbGeneratorOutputUtils_getPoseLocalSpace(inOut, ((hkbCharacter*)(*context))->setup->animationSkeleton, recPtr->bonePoses);  // src: GUESS (low)
     BSLookAtModifierUtils_modifyInternal(this, &frame, inOut, context);  // src: GUESS (low)
     hkaPose_dtor(&frame);  // src: GUESS (low)
 
@@ -667,7 +628,7 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
     self->targetOutsideLimits = mod->targetOutsideLimits;
     self->targetOutOfLimitEventId = mod->targetOutOfLimitEventId;
     self->limitEventPayload = 0;
-    Opaque_140bba2e0_ro* ro = (Opaque_140bba2e0_ro*)mod->targetOutOfLimitEventPayload;  // src: GUESS (medium) shared ref-counted object
+    hkReferencedObject* ro = (hkReferencedObject*)mod->targetOutOfLimitEventPayload;  // src: GUESS (medium) shared ref-counted object
     if (ro) hkReferencedObject_AddReference((char*)ro);
     RefObj_140bba2e0* old = (RefObj_140bba2e0*)self->limitEventPayload;  // src: GUESS (medium) previous shared object
     if (old) ((void (*)(RefObj_140bba2e0* obj))hkReferencedObject_RemoveReference)(old);
@@ -692,25 +653,25 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
 void BSLookAtModifier::Destruct_140bbac30() {
     SKD_FN(140bbac30);
     Obj* obj /* src: GUESS (high) */ = (Obj*)this;
-    Struct_140bbac30_self* self = (Struct_140bbac30_self*)obj;
-    RefObj_140bbac30* refHandle = (RefObj_140bbac30*)self->refHandle;  // src: GUESS (medium) owned refcounted object
+    BSLookAtModifier* self = (BSLookAtModifier*)obj;
+    RefObj_140bbac30* refHandle = (RefObj_140bbac30*)self->targetOutOfLimitEventPayload;  // src: GUESS (medium) owned refcounted object
     if (refHandle)
         ((void (*)(RefObj_140bbac30* obj))hkReferencedObject_RemoveReference)(refHandle);  // drop the owned reference
-    self->refHandle = 0;
-    int bufferBitsA = self->bufferBitsA;  // src: GUESS (medium) buffer capacity/flags
+    self->targetOutOfLimitEventPayload = 0;
+    int bufferBitsA = self->eyeBonesCapacityAndFlags;  // src: GUESS (medium) buffer capacity/flags
     self->eyeBonesSize = 0;
     // high bit set means the buffer is not heap-owned; only free when bit 31 is clear
     if (bufferBitsA >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->eyeBonesData, (unsigned)((bufferBitsA & 0x3fffffff) << 6));
     self->eyeBonesData = 0;
-    self->bufferBitsA = 0x80000000;
-    int bufferBitsB = self->bufferBitsB;  // src: GUESS (medium) second buffer capacity/flags
+    self->eyeBonesCapacityAndFlags = 0x80000000;
+    int bufferBitsB = self->bonesCapacityAndFlags;  // src: GUESS (medium) second buffer capacity/flags
     self->bonesSize = 0;
     // same ownership check for the second buffer
     if (bufferBitsB >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->bonesData, (unsigned)((bufferBitsB & 0x3fffffff) << 6));
     self->bonesData = 0;
-    self->bufferBitsB = 0x80000000;
+    self->bonesCapacityAndFlags = 0x80000000;
     hkStringPtr_dtor(&self->name);
     return hkbNode_dtor_d1a70(obj);
 }

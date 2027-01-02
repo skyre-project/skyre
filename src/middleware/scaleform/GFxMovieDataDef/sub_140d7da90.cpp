@@ -7,15 +7,6 @@
 #include "types/GFxMovieDataDef__LoadTaskData.h"
 #include <windows.h>
 
-namespace {
-// Struct_140d7da90_locked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7da90_locked {
-    unsigned char _pad_0[0x138];
-    unsigned char lock[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d7da90_locked) == 0x140, "Struct_140d7da90_locked layout");
-}
-
 extern "C" void GFxResource_AddRef_077d0(void* handle /* src: GUESS (medium) */);  // 140d077d0
 extern "C" void GFxObjectMap_Insert(void* table /* src: GUESS (medium) */, void* table2 /* src: GUESS (medium) */,
                                     void* args /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (medium) */);
@@ -24,7 +15,7 @@ extern "C" void GFxResource_Release_07fb0(void* handle /* src: GUESS (medium) */
 extern "C" void sub_140d7da90(GFxMovieDataDef__LoadTaskData* self /* src: GUESS (medium) */,
                               unsigned int* key /* src: GUESS (medium) */,
                               GFxResource* handle /* src: GUESS (medium) */) {
-    Struct_140d7da90_locked* locked = 0;  // src: GUESS (medium)
+    GFxMovieDataDef__LoadTaskData* locked = 0;  // src: GUESS (medium)
     struct Frame {
         int result;  // src: GUESS (low)
         void* held;  // src: GUESS (low)
@@ -33,7 +24,7 @@ extern "C" void sub_140d7da90(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     } frame;  // src: GUESS (low)
     // Lock only while the thread-mode counter is below 2.
     if (*(int32_t*)&self->LoadState < 2) {
-        locked = (Struct_140d7da90_locked*)self;
+        locked = self;
         EnterCriticalSection((LPCRITICAL_SECTION)self->ResourceLock);
     }
     frame.result = 0;
@@ -48,5 +39,5 @@ extern "C" void sub_140d7da90(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     if (!frame.result && frame.held)
         GFxResource_Release_07fb0(frame.held);
     if (locked)
-        LeaveCriticalSection((LPCRITICAL_SECTION)&locked->lock);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&locked->ResourceLock);
 }

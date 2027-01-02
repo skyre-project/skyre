@@ -5,6 +5,10 @@
 struct NiAVObject;
 #include "mem_context.h"
 #include "types/TESObjectCELL__IDecalRefFunctor.h"
+#include "types/UI.h"
+#include "types/TESImageSpace.h"
+#include "types/BSFadeNode.h"
+#include "types/TESFileArray.h"
 #include "tes_sub_record.h"
 #include "types/TESDataHandler.h"
 #include "module_tls.h"
@@ -84,14 +88,6 @@ struct NiAVObject;
 #include "static_fixed_name.h"
 #include "free_global_block.h"
 #include "new_object.h"
-
-namespace {
-// Struct_1402bd290_TimerUpdateMultibound: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402bd290_TimerUpdateMultibound {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_RefGuard_1402bf490_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -201,59 +197,12 @@ static_assert(sizeof(Struct_1402beb40_userData) == 0x18, "Struct_1402beb40_userD
 }
 
 namespace {
-// Struct_1402cb870_extra: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402cb870_extra {
-    unsigned char _pad_0[0x40];
-    signed char cellFlags;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402cb870_extra) == 0x41, "Struct_1402cb870_extra layout");
-}
-
-namespace {
 // Struct_1402bd290_unk118_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402bd290_unk118_2 {
     unsigned char _pad_0[0x30];
     char* unk30;  // 30
 };
 static_assert(sizeof(Struct_1402bd290_unk118_2) == 0x38, "Struct_1402bd290_unk118_2 layout");
-}
-
-namespace {
-// Struct_1402d9100_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d9100_obj_2 {
-    unsigned char _pad_0[0x20];
-    void* handleRef;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d9100_obj_2) == 0x28, "Struct_1402d9100_obj_2 layout");
-}
-
-namespace {
-// Struct_1402ba8b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ba8b0_e {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ba8b0_e) == 0x2C, "Struct_1402ba8b0_e layout");
-}
-
-namespace {
-// Struct_1402ba8b0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402ba8b0_elem {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ba8b0_elem) == 0x2C, "Struct_1402ba8b0_elem layout");
-}
-
-namespace {
-// Struct_1402bee50_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402bee50_base {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char waterRefList[0x668];        // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char unk768[0x8];          // 768  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402bee50_base) == 0x770, "Struct_1402bee50_base layout");
 }
 
 namespace {
@@ -284,17 +233,6 @@ static_assert(sizeof(Struct_1402cb870_singleton) == 0x1C0, "Struct_1402cb870_sin
 }
 
 namespace {
-// Struct_1402db280_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402db280_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402db280_refObj) == 0x2C, "Struct_1402db280_refObj layout");
-}
-
-namespace {
 // Struct_1402ba8b0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ba8b0_arr {
     unsigned char _pad_0[0x8];
@@ -307,45 +245,12 @@ static_assert(sizeof(Struct_1402ba8b0_arr) == 0x20, "Struct_1402ba8b0_arr layout
 }
 
 namespace {
-struct Struct_1402bd290_innerTable;
-}
-namespace {
 // Struct_1402bd290_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402bd290_unk118 {
     unsigned char _pad_0[0x10];
-    Struct_1402bd290_innerTable* unk10;  // 10
+    NiNode* unk10;  // 10
 };
 static_assert(sizeof(Struct_1402bd290_unk118) == 0x18, "Struct_1402bd290_unk118 layout");
-}
-
-namespace {
-// Struct_1402bd290_slotTable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402bd290_slotTable {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x4];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-    unsigned char _pad_126[0x2];
-};
-static_assert(sizeof(Struct_1402bd290_slotTable) == 0x128, "Struct_1402bd290_slotTable layout");
-}
-
-namespace {
-// Struct_1402c24e0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402c24e0_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1402c24e0_DAT_14219e5c0) == 0x164, "Struct_1402c24e0_DAT_14219e5c0 layout");
-}
-
-namespace {
-// Struct_1402c35c0_pos: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402c35c0_pos {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-};
-static_assert(sizeof(Struct_1402c35c0_pos) == 0xC, "Struct_1402c35c0_pos layout");
 }
 
 namespace {
@@ -396,15 +301,6 @@ static_assert(sizeof(Struct_1402beb40_entryData) == 0x30, "Struct_1402beb40_entr
 }
 
 namespace {
-// Struct_1402bf340_dataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402bf340_dataPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char data[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESImageSpace)
-};
-static_assert(sizeof(Struct_1402bf340_dataPtr) == 0x28, "Struct_1402bf340_dataPtr layout");
-}
-
-namespace {
 // Struct_1402c18e0_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c18e0_entryRef {
     unsigned char _pad_0[0x20];
@@ -412,15 +308,6 @@ struct Struct_1402c18e0_entryRef {
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c18e0_entryRef) == 0x30, "Struct_1402c18e0_entryRef layout");
-}
-
-namespace {
-// Struct_1402c4f50_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c4f50_spinLock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c4f50_spinLock) == 0x8, "Struct_1402c4f50_spinLock layout");
 }
 
 namespace {
@@ -434,25 +321,6 @@ struct Struct_1402cb870_arr {
 static_assert(sizeof(Struct_1402cb870_arr) == 0x18, "Struct_1402cb870_arr layout");
 }
 
-namespace {
-// Struct_1402db380_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402db380_found {
-    unsigned char _pad_0[0x20];
-    char* handleRef;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402db380_found) == 0x30, "Struct_1402db380_found layout");
-}
-
-namespace {
-// Struct_1402db430_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402db430_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402db430_obj) == 0x2C, "Struct_1402db430_obj layout");
-}
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;
 
@@ -478,12 +346,6 @@ struct Opaque_1402b9750_owner;
 
 // Opaque_1402b9750_v18: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402b9750_v18;
-
-// Opaque_1402bcdf0_heldRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402bcdf0_heldRef;
-
-// Opaque_1402bcdf0_targetRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402bcdf0_targetRef;
 
 // Opaque_1402c1be0_kind: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c1be0_kind;
@@ -519,24 +381,6 @@ static_assert(sizeof(Struct_1402b9750_arr) == 0x28, "Struct_1402b9750_arr layout
 }
 
 namespace {
-// Struct_1402bd290_innerTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402bd290_innerTable {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402bd290_innerTable) == 0x120, "Struct_1402bd290_innerTable layout");
-}
-
-namespace {
-// Struct_1402c1be0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c1be0_p {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c1be0_p) == 0x48, "Struct_1402c1be0_p layout");
-}
-
-namespace {
 // Struct_1402cbf50_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cbf50_slot {
     void* reference;  // 00  src: GUESS (medium)
@@ -555,28 +399,6 @@ static_assert(sizeof(Struct_1402bee50_data) == 0x28, "Struct_1402bee50_data layo
 }
 
 namespace {
-// Struct_1402bee50_world_unk128: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402bee50_world::unk128; used as BSMultiBound by the code it comes from or goes to, field names from there)
-struct Struct_1402bee50_world_unk128 {
-    unsigned char _pad_0[0x18];
-    Struct_1402bee50_data* data;  // 18
-};
-static_assert(sizeof(Struct_1402bee50_world_unk128) == 0x20, "Struct_1402bee50_world_unk128 layout");
-}
-
-namespace {
-// Struct_1402bfb10_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402bfb10_obj {
-    void* unk00;  // 00
-    unsigned char _pad_8[0xEC];
-    unsigned int flags;  // F4  src: GUESS (low) (field of BSFadeNode)
-    unsigned char _pad_F8[0x38];
-    unsigned int currentFade;  // 130  src: GUESS (low) (field of BSFadeNode)
-    unsigned char _pad_134[0x4];
-};
-static_assert(sizeof(Struct_1402bfb10_obj) == 0x138, "Struct_1402bfb10_obj layout");
-}
-
-namespace {
 // Struct_1402c24e0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c24e0_cur {
     unsigned int largeAnimatedRefs;  // 00  src: GUESS (medium)
@@ -584,19 +406,6 @@ struct Struct_1402c24e0_cur {
     void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c24e0_cur) == 0x10, "Struct_1402c24e0_cur layout");
-}
-
-namespace {
-// Struct_1402b9750_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402b9750_p {
-    unsigned char _pad_0[0x40];
-    void* baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xC];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402b9750_p) == 0x60, "Struct_1402b9750_p layout");
 }
 
 namespace {
@@ -636,7 +445,7 @@ struct LockRelease {
     ~LockRelease() {
         if (lk) {
             _mm_lfence();
-            if ((unsigned)lk[0] == (unsigned)GetCurrentThreadId()) {
+            if (lk[0] == GetCurrentThreadId()) {
                 if (lk[1] == 1) {
                     lk[0] = 0;
                     _mm_mfence();
@@ -1852,7 +1661,7 @@ struct TableEntry_1402dbec0 {
 }
 
 // sub_1401ace20  name: TESObjectCELL::ForEachReference  // src: GUESS (confidence: medium) (iterates cell pair table at +0xB0 under lock at +0x120, invoking per-entry visitor callback with ctx)
-// Lock-guarded scan of pair table at this+0xB0 (count at +0x94), calls sub_1401b3d80 per live entry; releases lock at this+0x120.
+// Calls the callback for each reference in the cell, under the cell lock.
 unsigned int TESObjectCELL::ForEachReference(long long* ctx /* src: GUESS (low) */) {
     SKD_FN(1401ace20);
     unsigned* lock = (unsigned*)&this->spinLock;  // src: GUESS (medium)
@@ -2222,7 +2031,7 @@ void TESObjectCELL::InitItemImpl() {
 
 // sub_1402b9750  name: TESObjectCELL::UpdateLightingAndProximity  // src: GUESS (confidence: medium) (scene node update, handle array walk)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Reconstructs sub_1402b9750: updates scene node state and processes proximity handle array.
+// Updates the activate parents, and the lighting and proximity of the cell.
 void TESObjectCELL::UpdateLightingAndProximity(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1402b9750);
     AutoMemContext tag(MC_GAME_CELL);
@@ -2273,12 +2082,12 @@ void TESObjectCELL::UpdateLightingAndProximity(float deltaTime /* src: GUESS (me
                 unsigned* handles = (unsigned int*)sub->flickeringLightRefs.data;  // src: GUESS (medium) (handle array)
                 RefGuard ref;
                 BSPointerHandleManagerInterface_GetSmartPointer(&handles[i], &ref.p);
-                Struct_1402b9750_p* p = (Struct_1402b9750_p*)ref.p;
+                TESObjectREFR* p = (TESObjectREFR*)ref.p;
                 if (p) {
-                    Opaque_1402b9750_owner* owner = (Opaque_1402b9750_owner*)p->baseObject;  // src: GUESS (low) (owner pointer)
-                    float dx = p->positionX - playerPos[0x15];  // src: GUESS (medium) (offset delta)
-                    float dy = p->positionY - playerPos[0x16];  // src: GUESS (medium) (offset delta)
-                    float dz = p->positionZ - playerPos[0x17];  // src: GUESS (medium) (offset delta)
+                    Opaque_1402b9750_owner* owner = (Opaque_1402b9750_owner*)p->data.objectReference;  // src: GUESS (low) (owner pointer)
+                    float dx = p->data.location.x - playerPos[0x15];  // src: GUESS (medium) (offset delta)
+                    float dy = p->data.location.y - playerPos[0x16];  // src: GUESS (medium) (offset delta)
+                    float dz = p->data.location.z - playerPos[0x17];  // src: GUESS (medium) (offset delta)
                     if ((dy * dy + dx * dx + dz * dz) < radiusSq) {
                         auto fn = (char* (*)(char*))sub_1402e7560;
                         Opaque_1402b9750_v18* proximityNode = (Opaque_1402b9750_v18*)fn((char*)p);  // src: GUESS (low) (helper result)
@@ -2327,7 +2136,7 @@ void TESObjectCELL::RunReferenceMovement(char* arr /* src: GUESS (high) */) {
     for (;;) {
         LOADED_CELL_DATA* ex = this->loadedData;  // src: GUESS (medium) handle array owner
         u32 n = ex->movingRefs.size;  // src: GUESS (medium) handle count
-        u32* end = n ? (u32*)(&((unsigned int*)ex->movingRefs.data)[(u64)n]) : 0;  // src: GUESS (medium) end iterator
+        u32* end = n ? &((unsigned int*)ex->movingRefs.data)[(u64)n] : 0;  // src: GUESS (medium) end iterator
         if (it == end)
             break;
         unsigned handle = *it;  // src: GUESS (medium) handle value
@@ -2365,9 +2174,9 @@ void TESObjectCELL::RunReferenceMovement(char* arr /* src: GUESS (high) */) {
                 int nx = gridOf(pos[0]);  // src: GUESS (medium) new grid x
                 int ny = gridOf(pos[1]);  // src: GUESS (medium) new grid y
                 if (ox != nx || oy != ny) {
-                    Struct_1402ba8b0_elem* elem = (Struct_1402ba8b0_elem*)ref;  // src: GUESS (medium) scrap element
-                    _InterlockedIncrement((volatile long*)&elem->refCount);
-                    elem = (Struct_1402ba8b0_elem*)holder;
+                    TESObjectREFR* elem = ref;  // src: GUESS (medium) scrap element
+                    _InterlockedIncrement((volatile long*)&elem->_refCount);
+                    elem = holder;
                     Functor f;  // src: GUESS (medium) allocator functor
                     f.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     f.arr = arr;
@@ -2375,13 +2184,13 @@ void TESObjectCELL::RunReferenceMovement(char* arr /* src: GUESS (high) */) {
                     unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&((Struct_1402ba8b0_arr*)arr)->count[0], &f, ((Struct_1402ba8b0_arr*)arr)->capacity, 8);  // src: GUESS (medium) scrap slot
                     f.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (idx != 0xffffffffu) {
-                        Struct_1402ba8b0_e* e = (Struct_1402ba8b0_e*)elem;  // src: GUESS (medium) scrap element
+                        TESObjectREFR* e = elem;  // src: GUESS (medium) scrap element
                         if (e)
-                            _InterlockedIncrement((volatile long*)&e->refCount);
+                            _InterlockedIncrement((volatile long*)&e->_refCount);
                         char** data = (char**)((Struct_1402ba8b0_arr*)arr)->entries;  // src: GUESS (medium) scrap data
                         data[idx] = (char*)e;
                         if (e)
-                            _InterlockedIncrement((volatile long*)&e->refCount);
+                            _InterlockedIncrement((volatile long*)&e->_refCount);
                         data[idx] = (char*)e;
                         if (e)
                             releaseSub((char*)e);
@@ -2423,8 +2232,7 @@ const char* TESObjectCELL::GetFormEditorID() {
 }
 
 // sub_1402bb0c0  name: TESObjectCELL::SetFormEditorID  // src: COMMONLIB (vtable slot 0x33: bool SetFormEditorID(const char* a_str) override)
-// sub_1402bb0c0 -- TESObjectCELL vtbl+0x198 (SetEditorID): under allocation tag 0x65, if the C string is
-// non-empty, assign it to the editor-id string field at +0x48. Always returns true.
+// sub_1402bb0c0: Sets the editor ID of the cell.
 bool TESObjectCELL::SetFormEditorID(const char* edid /* src: GUESS (high) */) {
     SKD_FN(1402bb0c0);
     AutoMemContext tag(MC_GAME_FORMS);  // src: GUESS (medium) allocation tag scope for the string write
@@ -2438,10 +2246,7 @@ bool TESObjectCELL::SetFormEditorID(const char* edid /* src: GUESS (high) */) {
 }
 
 // sub_1402bb180  name: TESObjectCELL::GetLocation  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402bb180 - ensure a reference's owning cell has a valid encounter-zone /
-// location. Resolves the candidate form (worldspace+0x160, or the cell's
-// persistent ref +0x220), dynamic_casts it to BGSEncounterZone then BGSLocation;
-// if neither resolves, triggers the fallback location assignment sub_14030e3b0.
+// sub_1402bb180: Returns the location of the cell, from its encounter zone or its own data.
 BGSLocation* TESObjectCELL::GetLocation() {
     SKD_FN(1402bb180);
     long long candidate;  // src: GUESS (medium)
@@ -2521,7 +2326,7 @@ int TESObjectCELL::GetFormDetailedString(char* buf /* src: GUESS (high) */, unsi
 }
 
 // sub_1402bc790  name: TESObjectCELL::GetDataDirectionalAmbientColors  // src: LE_MAP (?GetDataDirectionalAmbientColors@TESObjectCELL@@QBEXQAY01VNiColor@@AAV2@AAM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402bc790: unpacks cell directional ambient lighting colors or queries sky lighting
+// sub_1402bc790: Returns the ambient light colors of the cell, from its lighting data or the sky.
 void TESObjectCELL::GetDataDirectionalAmbientColors(void* outColors__p, void* outSpecColor__p, float* outFresnel /* src: GUESS (high) */) {
     SKD_FN(1402bc790);
     NiColor* outColors /* src: GUESS (high) */ = (NiColor*)outColors__p;
@@ -2567,7 +2372,7 @@ void TESObjectCELL::SetNavMeshArray(void* arr /* src: GUESS (medium) */) {
 }
 
 // sub_1402bcdf0  name: TESObjectCELL::ReplaceNavmesh  // src: FO4_PDB (?ReplaceNavmesh@TESObjectCELL@@QEAA_NAEBV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 20.3, gap 9.8)
-// sub_1402bcdf0: conditional ref-acquire on a1+0x80 under lock a1+0x120, then lock release.
+// sub_1402bcdf0: Replaces a navmesh of the cell; says whether it was found.
 bool TESObjectCELL::ReplaceNavmesh(void** formRef /* src: GUESS (low) */, void** newRef /* src: GUESS (low) */) {
     SKD_FN(1402bcdf0);
     // Lock word at +0x120: [0] = owner thread id, [1] = recursion count.
@@ -2576,13 +2381,13 @@ bool TESObjectCELL::ReplaceNavmesh(void** formRef /* src: GUESS (low) */, void**
     BSRecursiveLock_Lock(lockWord, 0);  // BSRecursiveLock::Lock
     if ((*(clib::BSTScatterTable*)&this->navMeshes).pad00) {
         if ((TESForm_GetFile((TESForm*)*formRef, -1) && !((bool (*)(char* a))TESFile_GetMaster)((char*)TESForm_GetFile((TESForm*)*formRef, -1))) || (*(char*)&this->cellFlags & 0x10)) {
-            Opaque_1402bcdf0_heldRef* heldRef = (Opaque_1402bcdf0_heldRef*)*newRef;  // src: GUESS (medium)
+            NavMesh* heldRef = (NavMesh*)*newRef;  // src: GUESS (medium)
             if (heldRef)
-                _InterlockedIncrement((volatile long*)&((NavMesh*)heldRef)->_refCount);
+                _InterlockedIncrement((volatile long*)&heldRef->_refCount);
             NavMeshArray_AddNavMesh((void**)*(void**)&(*(clib::BSTScatterTable*)&this->navMeshes).pad00, (char**)&heldRef);
-            Opaque_1402bcdf0_targetRef* targetRef = (Opaque_1402bcdf0_targetRef*)*formRef;  // src: GUESS (medium)
+            NavMesh* targetRef = (NavMesh*)*formRef;  // src: GUESS (medium)
             if (targetRef)
-                _InterlockedIncrement((volatile long*)&((NavMesh*)targetRef)->_refCount);
+                _InterlockedIncrement((volatile long*)&targetRef->_refCount);
             sub_1404c1e80((void*)(*(clib::BSTScatterTable*)&this->navMeshes).pad00, (void**)&targetRef);
             acquired = true;
         }
@@ -2603,7 +2408,7 @@ bool TESObjectCELL::ReplaceNavmesh(void** formRef /* src: GUESS (low) */, void**
 
 // sub_1402bcef0  name: TESObjectCELL::AttachToWorld  // src: FO4_PDB (order: between 1402bbf30 and 1402be530; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 895, here 912)
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_1402bcef0: attaches a TESObjectCELL, processes its actor references, and sends attach events
+// sub_1402bcef0: Attaches the cell to the world and sends the attach events of its actors.
 void TESObjectCELL::AttachToWorld(NiNode* parentNode /* src: GUESS (medium) */) {
     SKD_FN(1402bcef0);
     AutoMemContext tag(MC_GAME_CELL);
@@ -2776,7 +2581,7 @@ void TESObjectCELL::AttachToPortalGraph() {
 
     slotObj = nullptr;
     if (((Struct_UI3DSceneManager_shadowSceneNode*)(*(void**)&g_pMainShadowSceneNode))->unk122 > 5)
-        slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_x118*)(((Struct_1402bd290_TimerUpdateMultibound*)(*(void**)&g_pMainShadowSceneNode))->children))->unk28;
+        slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_x118*)(((NiNode*)(*(void**)&g_pMainShadowSceneNode))->children.data))->unk28;
     owner->AddAlwaysRenderChild((NiNode*)slotObj);
 
     if (!(*(unsigned char*)&this->cellFlags & 1) && this->worldSpace &&
@@ -2787,9 +2592,9 @@ void TESObjectCELL::AttachToPortalGraph() {
             if (wp) {
                 Struct_1401d3420* ownerTable = (Struct_1401d3420*)*(char**)&wp->sourceFiles.array;  // src: GUESS (low) (table of the template)
                 if (ownerTable && ownerTable->childCount > 2) {
-                    Struct_1402bd290_innerTable* innerTable = ((Struct_1402bd290_unk118*)ownerTable->unk118)->unk10;  // src: GUESS (low) (nested slot table)
+                    NiNode* innerTable = ((Struct_1402bd290_unk118*)ownerTable->unk118)->unk10;  // src: GUESS (low) (nested slot table)
                     if (innerTable)
-                        slotEntry = (NiNode*)((char**)innerTable->children)[(size_t)slotIndex];
+                        slotEntry = (NiNode*)((char**)innerTable->children.data)[(size_t)slotIndex];
                 }
             }
             owner->AddAlwaysRenderChild(slotEntry);
@@ -2808,9 +2613,9 @@ void TESObjectCELL::AttachToPortalGraph() {
     if (*(unsigned char*)&this->cellFlags & 1) {
         slotObj = nullptr;
         if (tmpl) {
-            Struct_1402bd290_slotTable* slotTable = (Struct_1402bd290_slotTable*)*(char**)&tmpl->sourceFiles.array;  // src: GUESS (low) (slot table of the template)
-            if (slotTable && slotTable->childCount > 6)
-                slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_unk118_2*)slotTable->children)->unk30;
+            NiNode* slotTable = (NiNode*)*(char**)&tmpl->sourceFiles.array;  // src: GUESS (low) (slot table of the template)
+            if (slotTable && slotTable->children.size > 6)
+                slotObj = (Struct_1402bd290_slotObj*)((Struct_1402bd290_unk118_2*)slotTable->children.data)->unk30;
         }
         ((NiNode*)slotObj)->AttachChild((NiAVObject*)owner->portalSharedNode, true);  // class: RECORDED (receiver seen in the original game)
     }
@@ -3032,10 +2837,7 @@ NiNode* TESObjectCELL::Load3D() {
 }
 
 // sub_1402be420  name: TESObjectCELL::Clear3D  // src: FO4_PDB (order: between 1402bbf30 and 1402be530; position, no other candidate close, 1 direct neighbour paired; FO4 size 261, here 251)
-// sub_1402be420 -- under alloc-tag scope 0x6a: notify the manager DAT_1431def30 about the
-// sub-object at +0x48 (via its virtual +0x138 result), mark busy (+0x44), run the update steps
-// (sub_1402cc340 / sub_1402be380 / sub_1407dc990(DAT_1421a05d8) / sub_14016f000(+0x48, 0)), zero
-// the three counters of the object at +0x130 (null-checking each time) and clear the busy flags.
+// sub_1402be420: Releases the 3D of the cell.
 void TESObjectCELL::Clear3D() {
     SKD_FN(1402be420);
     AutoMemContext tag(MC_GAME_CELL);
@@ -3064,7 +2866,7 @@ void TESObjectCELL::Clear3D() {
 }
 
 // sub_1402be610  name: TESObjectCELL::SetDetachTime  // src: FO4_PDB (TESObjectCELL::SetDetachTime, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
-// sub_1402be610: conditional list call, then vtable dispatch (0x40000000 / 0x70000000 / 0x10000000 / 0x20000000) based on a2 and object state
+// sub_1402be610: Records or clears the time the cell was detached.
 long long TESObjectCELL::SetDetachTime(unsigned int enable /* src: GUESS (low) */, char force /* src: GUESS (low) */) {
     SKD_FN(1402be610);
     BGSSaveLoadGame* g = (BGSSaveLoadGame*)(pSaveLoadGame);  // src: GUESS (low)
@@ -3085,7 +2887,7 @@ long long TESObjectCELL::SetDetachTime(unsigned int enable /* src: GUESS (low) *
 }
 
 // sub_1402be6d0  name: TESObjectCELL::SetCellOwnership  // src: FO4_PDB (order: between 1402be610 and 1402be9b0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 41, here 38)
-// sub_1402be6d0 -- sub_14015fda0(p + 0x48); then tail vcall slot 10 (+0x50) on p with arg 8.
+// sub_1402be6d0: Sets the owner of the cell.
 void TESObjectCELL::SetCellOwnership(TESForm* extraPtr /* src: GUESS (medium) */) {
     SKD_FN(1402be6d0);
     ExtraDataList_SetOwnership((ExtraDataList*)&this->extraList, extraPtr);
@@ -3093,7 +2895,7 @@ void TESObjectCELL::SetCellOwnership(TESForm* extraPtr /* src: GUESS (medium) */
 }
 
 // sub_1402be980  name: TESObjectCELL::SetDetachTime  // src: FO4_PDB (order: between 1402be610 and 1402be9b0; same size, bytes alike, no other candidate close; FO4 size 39, here 39)
-// sub_1402be980 -- v = sub_140646040(DAT_1421a05d0); sub_1402be610(self, v, 0).
+// sub_1402be980: Records the current game time as the detach time.
 void TESObjectCELL::SetDefaultFormID() {
     SKD_FN(1402be980);
     unsigned int id = Calendar_GetHoursPassed((*(char**)Calendar_pInstance));  // src: GUESS (low)
@@ -3142,7 +2944,7 @@ char* TESObjectCELL::QueryCellCenterSpatial() {
 }
 
 // sub_1402beb40  name: TESObjectCELL::Pick  // src: LE_MAP (?Pick@TESObjectCELL@@QAEPAVNiAVObject@@AAVbhkPickData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402beb40 -- gated lookup: pick owner (self+0x48 lookup or global), vcall 0x198(arg); inspect node type bits (0x11) and return self->+0x130->+8 or tail-call sub_141048940.
+// sub_1402beb40: Casts a pick ray in the cell.
 void* TESObjectCELL::Pick(void* target /* src: GUESS (low) */) {
     SKD_FN(1402beb40);
     void** owner;  // src: GUESS (medium)
@@ -3170,7 +2972,7 @@ void* TESObjectCELL::Pick(void* target /* src: GUESS (low) */) {
 }
 
 // sub_1402bec10  name: TESObjectCELL::GetLandHeight  // src: FO4_PDB (TESObjectCELL::GetLandHeight, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.872), agrees with candidate rank 1)
-// sub_1402bec10 -- resolve via sub_1402bcbf0(a); if found forward to sub_1402b04b0((TESObjectLAND*)found, b, out) else *out=0, return 0.
+// sub_1402bec10: Returns the land height at a point; false when the cell has no land there.
 unsigned char TESObjectCELL::GetLandHeight(void* b /* src: GUESS (low) */, unsigned* out /* src: GUESS (medium) */) {
     SKD_FN(1402bec10);
     TESObjectLAND* land = this->GetLand();  // src: GUESS (high) sub_1402bcbf0 is TESObjectCELL::GetLand
@@ -3182,7 +2984,7 @@ unsigned char TESObjectCELL::GetLandHeight(void* b /* src: GUESS (low) */, unsig
 MADE_BY_WITH(TESRegionList, 0x20, 1402550a0, (int), "H");
 
 // sub_1402bec60  name: TESObjectCELL::GetRegionList  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402bec60: TLS-tagged lazy getter; returns cached object at a1+0x48, creating it via MM pool when a2 is set.
+// sub_1402bec60: Returns the region list of the cell, creating it when asked.
 TESRegionList* TESObjectCELL::GetRegionList(bool create /* src: GUESS (medium) */) {
     SKD_FN(1402bec60);
     AutoMemContext context(MC_GAME_FORMS);
@@ -3202,7 +3004,7 @@ TESRegionList* TESObjectCELL::GetRegionList(bool create /* src: GUESS (medium) *
 
 // sub_1402bee50  name: TESObjectCELL::GetWaterHeight  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402bee50: queries water/trigger height over a cell's handle list at a 3D point
+// sub_1402bee50: Returns the height of the water at a point of the cell.
 bool TESObjectCELL::GetWaterHeight(const float* pos /* src: GUESS (medium) */, float* outHeight /* src: GUESS (medium) */) {
     SKD_FN(1402bee50);
     bool result = false;
@@ -3236,9 +3038,9 @@ bool TESObjectCELL::GetWaterHeight(const float* pos /* src: GUESS (medium) */, f
 
     if (this->loadedData != nullptr) {
         SpinLockGuard_1402bee50 guard((SpinLock*)&this->spinLock);
-        Struct_1402bee50_base* base = (Struct_1402bee50_base*)this->loadedData;
+        LOADED_CELL_DATA* base = this->loadedData;
         if (base) {
-            Node_1402bee50* curr = (Node_1402bee50*)&base->waterRefList;
+            Node_1402bee50* curr = (Node_1402bee50*)&base->unk100;
             if (curr) {
                 do {
                     RefPtr_1402bee50 ref;
@@ -3263,7 +3065,7 @@ bool TESObjectCELL::GetWaterHeight(const float* pos /* src: GUESS (medium) */, f
                                 NiObject* niNodeChild = (NiObject*)*(void**)niNode->children.data;  // src: GUESS (low)
                                 BSMultiBoundNode* world = niNodeChild->AsMultiBoundNode();  // src: GUESS (low)
                                 if (world) {
-                                    Struct_1402bee50_data* data = ((Struct_1402bee50_world_unk128*)world->multiBound)->data;  // src: GUESS (low)
+                                    Struct_1402bee50_data* data = (Struct_1402bee50_data *)world->multiBound->data;  // src: GUESS (low)
                                     if (((BSMultiBoundShape*)data)->GetType() == 1) {
                                         pt.z = data->height;
                                     }
@@ -3294,7 +3096,7 @@ bool TESObjectCELL::GetWaterHeight(const float* pos /* src: GUESS (medium) */, f
 }
 
 // sub_1402bf1e0  name: TESObjectCELL::GetMusicType  // src: LE_MAP (?GetMusicType@TESObjectCELL@@QAEPAVBGSMusicType@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Resolves a handle under the a1+0x120 spin lock (acquire/recursive release via thread id).
+// Returns the music type of the cell.
 unsigned long long TESObjectCELL::GetMusicType() {
     SKD_FN(1402bf1e0);
     unsigned* spinLock = (unsigned*)&this->spinLock;  // src: GUESS (medium) lock at +0x120
@@ -3330,7 +3132,7 @@ L10:
 }
 
 // sub_1402bf340  name: TESObjectCELL::GetImageSpaceBaseData  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESObjectCELL::GetImageSpaceBaseData: gives the image space data of the cell, of its world space or the default, by the cell's flags; the sky blends its values)
-// sub_1402bf340: flag-gated lookup returning &DAT_1431df470 or (object + 0x20), with RTTI-cast fallback.
+// sub_1402bf340: Returns the image space data of the cell.
 void* TESObjectCELL::GetImageSpaceBaseData() {
     SKD_FN(1402bf340);
     unsigned short flags = this->cellFlags;  // src: GUESS (medium)
@@ -3341,17 +3143,17 @@ void* TESObjectCELL::GetImageSpaceBaseData() {
         if (!loadedData || !loadedData->lightingTemplate)
             return TESWeather_kImageSpaceBaseData;
     }
-    Struct_1402bf340_dataPtr* dataPtr = (Struct_1402bf340_dataPtr*)ExtraDataList_GetImageSpace(&this->extraList);  // src: GUESS (low)
+    TESImageSpace* dataPtr = (TESImageSpace*)ExtraDataList_GetImageSpace(&this->extraList);  // src: GUESS (low)
     if (!dataPtr) {
         // Cache miss: resolve the form and fall back to RTTI-based lookup.
         TESForm* lookupForm = TESForm_GetFormByNumericID(0x167);  // src: GUESS (medium)
-        dataPtr = (Struct_1402bf340_dataPtr*)RTDynamicCast_a97da(lookupForm, 0, (void*)TESForm_TypeDescriptor, (void*)TESImageSpace_TypeDescriptor, 0);
+        dataPtr = (TESImageSpace*)RTDynamicCast_a97da(lookupForm, 0, (void*)TESForm_TypeDescriptor, (void*)TESImageSpace_TypeDescriptor, 0);
     }
     return &dataPtr->data;
 }
 
 // sub_1402bf3e0  name: TESObjectCELL::GetWaterType  // src: FO4_PDB (TESObjectCELL::GetWaterType, Diaphora partial match (Same rare KOKA hash, ratio 0.849), agrees with candidate rank 1)
-// sub_1402bf3e0 -- resolve a linked object: direct lookup, else via +0x128 child, else the global default
+// sub_1402bf3e0: Returns the water type of the cell, from itself, its worldspace or the default.
 // body: MUDCRAB (unmapped/support/Owner2bf3e0.cpp)
 TESForm* TESObjectCELL::GetWaterType() {
     SKD_FN(1402bf3e0);
@@ -3404,7 +3206,7 @@ unsigned char TESObjectCELL::GetHideLand(unsigned int bitIndex /* src: GUESS (me
 }
 
 // sub_1402bfb10  name: TESObjectCELL::UpdateFadeNodes  // src: FO4_PDB (?UpdateFadeNodes@TESObjectCELL@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.9, gap 12.9)
-// sub_1402bfb10: locks table at +0x120 and updates fade state on active entries
+// sub_1402bfb10: Updates the fade nodes of the references in the cell.
 void TESObjectCELL::UpdateFadeNodes() {
     SKD_FN(1402bfb10);
     // guard the table at +0x120 for the whole walk
@@ -3435,10 +3237,10 @@ void TESObjectCELL::UpdateFadeNodes() {
             {
                 EntryRefGuard ref(cur->ptr);  // src: GUESS (medium) holds a ref on the entry
                 if (ref.p) {
-                    Struct_1402bfb10_obj* obj = (Struct_1402bfb10_obj*)TESObjectREFR_Get3D2(ref.p);  // src: GUESS (medium) resolved object
+                    BSFadeNode* obj = (BSFadeNode*)TESObjectREFR_Get3D2(ref.p);  // src: GUESS (medium) resolved object
                     // if the object's vtable slot 5 reports true, set its fade to 1.0f and flag bit 0x4000
                     if (obj && ((NiObject*)obj)->AsFadeNode()) {
-                        obj->currentFade = 0x3F800000;  // 1.0f
+                        obj->currentFade = 1.0f;  // 1.0f
                         obj->flags |= 0x4000u;
                     }
                 }
@@ -3474,7 +3276,7 @@ void TESObjectCELL::VisitLightingRefs(void* visitor /* src: GUESS (medium) */) {
 
 // sub_1402bfe20  name: TESObjectCELL::RemoveReference  // src: FO4_PDB (order: between 1402bf3e0 and 1402c03b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1053, here 935)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402bfe20 -- detach actor (param_2) from process manager (param_1), firing observer and combat-group cleanup
+// sub_1402bfe20: Removes the reference from the cell.
 void TESObjectCELL::RemoveReference(TESObjectREFR* ref /* src: GUESS (medium) */) {
     SKD_FN(1402bfe20);
     if (!ref)
@@ -3671,7 +3473,7 @@ void TESObjectCELL::RemoveAutoWaterFromWaterCollisionManager() {
 }
 
 // sub_1402c09a0  name: TESObjectCELL::ChangeProcessLevel  // src: LE_MAP (?ChangeProcessLevel@TESObjectCELL@@QAEX_N0@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 5.0)
-// sub_1402c09a0 -- if a global is set and passes a check, lock this+0x120 and dispatch
+// sub_1402c09a0: Changes the process level of the actors in the cell.
 void TESObjectCELL::ChangeProcessLevel(unsigned char mode /* src: GUESS (low) */, unsigned char slot /* src: GUESS (low) */) {
     SKD_FN(1402c09a0);
     if (g_pTESDataHandler) {
@@ -3686,7 +3488,7 @@ void TESObjectCELL::ChangeProcessLevel(unsigned char mode /* src: GUESS (low) */
 }
 
 // sub_1402c0e00  name: TESObjectREFR::UpdateAttachedSounds  // src: GUESS (confidence: medium) (iterates a refcounted entry table under a lock, calls UpdateSoundAttachment on each live entry)
-// Iterates table entries at +0x90 under lock +0x120 and updates attachment state via sub_1402f4cc0.
+// Updates the sounds attached to references in the cell.
 void TESObjectCELL::UpdateAttachedSounds(bool attach /* src: GUESS (high) */) {
     SKD_FN(1402c0e00);
     // Bail out when the global gate or the flag at +0x340 says updates are disabled.
@@ -3792,7 +3594,7 @@ void TESObjectCELL::SetWaterObjectsDisabled(unsigned char flag /* src: GUESS (me
 }
 
 // sub_1402c18e0  name: TESObjectCELL::AttachLights  // src: LE_MAP (?AttachLights@TESObjectCELL@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Walks the refcounted entry table at this+0xB0 under the lock at this+0x120, calling 7860/7930 per live entry, then releases the lock.
+// Attaches the lights of the references in the cell.
 unsigned long TESObjectCELL::AttachLights(char flag /* src: GUESS (medium) */) {
     SKD_FN(1402c18e0);
     unsigned* lockWords = (unsigned*)&this->spinLock;  // src: GUESS (low)
@@ -3860,7 +3662,7 @@ unsigned long TESObjectCELL::AttachLights(char flag /* src: GUESS (medium) */) {
 
 // sub_1402c1be0  name: TESObjectCELL::UpdateReferences3DandProcess  // src: LE_MAP (?UpdateReferences3DandProcess@TESObjectCELL@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_1402c1be0: iterates and processes entries on object +0x90 scatter table under lock
+// sub_1402c1be0: Builds the 3D of the cell's references and sets their process levels.
 void TESObjectCELL::UpdateReferences3DandProcess() {
     SKD_FN(1402c1be0);
     if (g_pTESDataHandler && !(unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler)) {
@@ -3893,9 +3695,9 @@ void TESObjectCELL::UpdateReferences3DandProcess() {
         while (cur != stop) {
             {
                 SmartPtr sp(cur->val);
-                Struct_1402c1be0_p* p = (Struct_1402c1be0_p*)sp.p;  // src: GUESS (medium)
+                TESObjectREFR* p = (TESObjectREFR*)sp.p;  // src: GUESS (medium)
                 if (p) {
-                    Opaque_1402c1be0_kind* kind = (Opaque_1402c1be0_kind*)p->baseForm;  // src: GUESS (low)
+                    Opaque_1402c1be0_kind* kind = (Opaque_1402c1be0_kind*)p->data.objectReference;  // src: GUESS (low)
                     if (kind == pRoomMarker || kind == pBoundMarker || kind == pPortalMarker) {
                         TESObjectREFR_UpdateReference3D((char*)p);
                     }
@@ -3938,7 +3740,7 @@ struct Struct_1402c22e0_entry {
 static_assert(sizeof(Struct_1402c22e0_entry) == 0x10, "Struct_1402c22e0_entry layout");
 }
 // sub_1402c22e0  name: TESObjectCELL::CalcRefCenterPoint  // src: LE_MAP (?CalcRefCenterPoint@TESObjectCELL@@QAEXAAVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// Computes the bounding box center of valid entries in the scatter table at +0x90.
+// Returns the center point of the references in the cell.
 void TESObjectCELL::CalcRefCenterPoint(float* outCenter /* src: GUESS (high) */) {
     SKD_FN(1402c22e0);
     outCenter[0] = NiPoint3_ZERO;
@@ -4043,7 +3845,7 @@ void TESObjectCELL::UpdateActivateParents() {
     LOADED_CELL_DATA* holder = this->loadedData;  // src: GUESS (medium) -- owner of the handle list
     if (!holder)
         return;
-    if (((Struct_1402c24e0_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0)
+    if (((UI*)UI_pInstance)->numPausesGame != 0)
         return;
     Struct_1402c24e0_cur* prev = 0;  // src: GUESS (medium) -- last kept node
     Struct_1402c24e0_cur* cur = (Struct_1402c24e0_cur*)&holder->activatingRefs;  // src: GUESS (medium) -- current list node
@@ -4103,7 +3905,7 @@ void TESObjectCELL::UpdateActivateParents() {
 }
 
 // sub_1402c3060  name: BSScatterTable::Visit  // src: GUESS (confidence: medium) (iterates pairs at +0xb0 with count at +0x94, skipping empty slots, calling a visitor under a thread-)
-// Visits valid entries in the scatter table at +0x90 with sub_1402d1e70 under TLS tag 0x67.
+// Calls the visitor for each reference in the cell.
 void TESObjectCELL::Visit(long long visitContext /* src: GUESS (low) */) {
     SKD_FN(1402c3060);
     AutoMemContext tag(MC_GAME_REF);  // src: GUESS (medium)
@@ -4173,7 +3975,7 @@ void TESObjectCELL::Visit(long long visitContext /* src: GUESS (low) */) {
 }
 
 // sub_1402c35c0  name: TESObjectCELL::GetCOCPlacementInfo  // src: FO4_PDB (order: between 1402c2e60 and 1402c42d0; same size, bytes alike, no other candidate close; FO4 size 240, here 240)
-// Sets up a position/rotation pair from self+0x68 with a 2048 bias, then dispatches to helper calls.
+// Returns where a coc command places the player in the cell.
 void TESObjectCELL::GetCOCPlacementInfo(float* pos /* src: GUESS (medium) output position pair */, float* rot /* src: GUESS (medium) output rotation triple */, bool flag /* src: GUESS (low) optional extra call flag */) {
     SKD_FN(1402c35c0);
     float x, y;  // src: GUESS (medium) land-relative origin components
@@ -4185,7 +3987,7 @@ void TESObjectCELL::GetCOCPlacementInfo(float* pos /* src: GUESS (medium) output
         x = *(float*)&land->inGameFormFlags;
         y = *(float*)&land->pad1C;
     }
-    ((Struct_1402c35c0_pos*)pos)->unk08 = 0;
+    ((TESFileArray*)pos)->numElements = 0;
     pos[0] = x + kFloat_2048;
     pos[1] = y + kFloat_2048;
     rot[0] = NiPoint3_ZERO;
@@ -4265,7 +4067,7 @@ void TESObjectCELL::ChangeWorldSpace(TESWorldSpace* newWorldSpace) {
 }
 
 // sub_1402c3dc0  name: TESObjectCELL::HandleExpiredReferences  // src: FO4_PDB (?HandleExpiredReferences@TESObjectCELL@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 9.2)
-// sub_1402c3dc0: checks timer/state at +0x48 and visits scatter-table entries at +0x90
+// sub_1402c3dc0: Handles the references that have expired.
 bool TESObjectCELL::HandleExpiredReferences() {
     SKD_FN(1402c3dc0);
     if ((pSaveLoadGame->globalFlags >> 1) & 1)
@@ -4364,7 +4166,7 @@ bool TESObjectCELL::HandleExpiredReferences() {
 }
 
 // sub_1402c4050  name: TESObjectCELL::GetLocationCleared  // src: FO4_PDB (order: between 1402c2e60 and 1402c42d0; same size, bytes alike, no other candidate close, callees or strings agree; FO4 size 31, here 31)
-// sub_1402c4050 -- r = sub_1402bb180(); return r ? r->+0xec (byte) : 0.
+// sub_1402c4050: Says whether the location of the cell is cleared.
 unsigned char TESObjectCELL::GetLocationCleared() {
     SKD_FN(1402c4050);
     BGSLocation* loc = this->GetLocation();  // src: GUESS (medium)
@@ -4374,9 +4176,7 @@ unsigned char TESObjectCELL::GetLocationCleared() {
 }
 
 // sub_1402c4cc0  name: TESObjectCELL::SetAltered  // src: COMMONLIB (vtable slot 0x24: void SetAltered(bool a_set) override)
-// sub_1402c4cc0 -- TESObjectCELL vtbl+0x120: run the base-form handler, then (if the cell is not flagged
-// bit14, has bit1 set, and is an interior-flag-clear cell with a worldspace at +0x128) forward the same
-// virtual (arg = true) to the worldspace.
+// sub_1402c4cc0: Marks the cell as altered, and for some exterior cells the worldspace too.
 void TESObjectCELL::SetAltered(bool arg /* src: GUESS (low) */) {
     SKD_FN(1402c4cc0);
     TESForm_SetAltered(this, arg);
@@ -4397,17 +4197,17 @@ void TESObjectCELL::SetAltered(bool arg /* src: GUESS (low) */) {
 // sub_1402c4f50  name: TESObjectCELL::GetLootBag  // src: FO4_PDB (?GetLootBag@TESObjectCELL@@QEAAPEAVTESObjectREFR@@XZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 long long TESObjectCELL::GetLootBag() {
     SKD_FN(1402c4f50);
-    Struct_1402c4f50_spinLock* spinLock = (Struct_1402c4f50_spinLock*)&this->spinLock;  // src: GUESS (medium) lock object at +0x120
+    clib::BSSpinLock* spinLock = &this->spinLock;  // src: GUESS (medium) lock object at +0x120
     s64 result = 0;  // src: GUESS (medium) value returned to caller
     BSRecursiveLock_Lock((unsigned*)spinLock, 0);
     Opaque_1402c4f50_resultPtr* resultPtr = (Opaque_1402c4f50_resultPtr*)&result;  // src: GUESS (low) out-param holder
     Opaque_1402c4f50_resultPtrPtr* resultPtrPtr = (Opaque_1402c4f50_resultPtrPtr*)&resultPtr;  // src: GUESS (low) out-param holder
     sub_1402cf710((char*)SCATTER_BODY(&this->references), &resultPtrPtr);
     _mm_lfence();
-    if (spinLock->ownerThread == (unsigned)GetCurrentThreadId()) {
+    if (spinLock->owningThread == GetCurrentThreadId()) {
         // owner matches current thread: unwind one recursion level
         if (*(volatile long*)&spinLock->lockCount == 1) {
-            spinLock->ownerThread = 0;
+            spinLock->owningThread = 0;
             _mm_mfence();
             _InterlockedCompareExchange((volatile long*)&spinLock->lockCount, 0, 1);
             return result;
@@ -4467,13 +4267,7 @@ void* TESObjectCELL::CreateLootBagAtRef(TESObjectREFR* ref /* src: GUESS (medium
 }
 
 // sub_1402c51e0  name: TESObjectCELL::FindInFileFast  // src: COMMONLIB (vtable slot 0xc: bool FindInFileFast(TESFile* a_mod) override)
-// sub_1402c51e0 -- TESObjectCELL: position a TESFile at this cell record (used by the on-demand
-// children loader). Returns true when, afterwards, the file current header is a CELL record whose
-// formID equals this cell.
-//   interior cell: if the file (or its master/dup, sub_1401ce8b0) is the cell own source file
-//                  (sub_1401e5ae0(cell,0)), seek by the stored offset in the CellData (+0x5C);
-//                  otherwise by the per-file offset (sub_1401cb6a0).
-//   exterior cell: ask the worldspace (+0x128) to seek, passing the cell grid coords.
+// sub_1402c51e0: Moves the file to the record of this cell; says whether it was found.
 bool TESObjectCELL::FindInFileFast(TESFile* mod) {
     SKD_FN(1402c51e0);
     if (!mod || !TESFile_GetMaster(mod))
@@ -4515,11 +4309,7 @@ bool TESObjectCELL::FindInFileFast(TESFile* mod) {
 }
 
 // sub_1402c52d0  name: TESObjectCELL::LoadAllTempData  // src: LE_MAP (?LoadAllTempData@TESObjectCELL@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402c52d0 -- PARTIAL. Under the global critical section DAT_14331f570 (taken only when the current thread
-// is not the owner), walk the node's child entries (count at node[1]+8): resolve each through sub_1401e5ae0 /
-// sub_1401ce7e0 and apply the type-specific filter (sub_1401ccd50 or sub_1401cd860 + sub_1402c5490). Then mark
-// flag 0x10 on node, call vtbl[19], and run the finishing helpers (sub_1402bb180, sub_14029a0d0, sub_140291560,
-// sub_1402c3dc0). Returns whether every entry succeeded. Not verified against retail byte layout.
+// sub_1402c52d0: Loads all temporary data of the cell; says whether all of it loaded.
 bool TESObjectCELL::LoadAllTempData() {
     SKD_FN(1402c52d0);
     if (*(unsigned char*)&this->cellFlags & 0x10)
@@ -4531,7 +4321,7 @@ bool TESObjectCELL::LoadAllTempData() {
         IOManager_Pause(critSection);
 
     bool allOk = true;  // src: GUESS (medium)
-    unsigned int entryCount = this->sourceFiles.array ? ((Struct_1402c35c0_pos*)this->sourceFiles.array)->unk08 : 0u;  // src: GUESS (high)
+    unsigned int entryCount = this->sourceFiles.array ? this->sourceFiles.array->numElements : 0u;  // src: GUESS (high)
     for (unsigned int idx = 0; idx < entryCount; idx++) {  // src: GUESS (high)
         TESFile* entry = TESForm_GetFile(this, idx);  // src: GUESS (medium)
         TESFile* child = entry->GetThreadSafeFile(0x4000);  // src: GUESS (medium)
@@ -4571,7 +4361,7 @@ bool TESObjectCELL::LoadAllTempData() {
 }
 
 // sub_1402c5ce0  name: TESObjectCELL::QCanHideLOD  // src: COMMUNITY (CrashLogger; the code agrees: loaded cell past a timer; gates hiding LOD segments)
-// sub_1402c5ce0 -- true when the object at +0x130 exists and DAT_143275610 (unsigned) is above its dword at +0x178.
+// sub_1402c5ce0: Says whether the lighting needs an update: the time has passed the stored one.
 bool TESObjectCELL::NeedsLightingUpdate() {
     SKD_FN(1402c5ce0);
     BGSLightingTemplate* lighting = (BGSLightingTemplate*)this->loadedData;  // src: GUESS (medium) (lighting template held at +0x130)
@@ -4635,7 +4425,7 @@ void* TESObjectCELL::InitHavok() {
 }
 
 // sub_1402c8010  name: TESObjectCELL::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)
-// sub_1402c8010: flag-gated update of record a2 (flags at +0x1b) using this=a1 fields; calls helpers per bit 1/2/3.
+// sub_1402c8010: Saves the changed data of the cell.
 unsigned long long TESObjectCELL::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1402c8010);
     this->TESForm::SaveGame((BGSSaveFormBuffer*)buf);
@@ -4666,7 +4456,7 @@ unsigned long long TESObjectCELL::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
 }
 
 // sub_1402c80e0  name: TESObjectCELL::LoadGame  // src: COMMONLIB (vtable slot 0xf: void LoadGame(BGSLoadFormBuffer* a_buf) override)
-// Flag-driven object init/dispatch under a TLS tag scope (0x6A/0x65).
+// Loads the changed data of the cell from a save.
 long long TESObjectCELL::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (high) */) {
     SKD_FN(1402c80e0);
     int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
@@ -4730,14 +4520,11 @@ long long TESObjectCELL::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (high
 }
 
 // sub_1402c8330  name: TESObjectCELL::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
-// sub_1402c8330 -- TESObjectCELL vtbl load-game handler: under TLS tag 0x6a, clear the cell's
-// extra flag word (+0x42); if the record flag word (a2+0x44) has bit31 set drop the extra-data
-// holder at +0x48 (sub_14016e5c0(.., 0)), clear bit0 of +0x42 and dispatch vtbl+0x58 with 0x80000000;
-// if bit30 is set reset the holder via sub_140169820 and dispatch vtbl+0x58 with 0x70000000.
+// sub_1402c8330: Reverts the changes made to the cell.
 void TESObjectCELL::Revert(BGSLoadFormBuffer* record__p /* src: GUESS (medium) */) {
     SKD_FN(1402c8330);
     BGSLoadFormBuffer* record = record__p;
-    TagScope_1402c8330 tag((unsigned*)&tls_memContext);  // src: GUESS (medium) scoped TLS tag guard
+    TagScope_1402c8330 tag(&tls_memContext);  // src: GUESS (medium) scoped TLS tag guard
 
     TESForm_Revert((char*)this);
     this->cellGameFlags = 0;
@@ -4754,15 +4541,7 @@ void TESObjectCELL::Revert(BGSLoadFormBuffer* record__p /* src: GUESS (medium) *
 }
 
 // sub_1402c89c0  name: TESObjectCELL::UpdateSeenData  // src: LE_MAP (?UpdateSeenData@TESObjectCELL@@QAEXABVNiPoint3@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
-// sub_1402c89c0: updates the "loaded" state of a cell/area object `self` for a world position `pos` under alloc
-// tag 0x6a.
-//  * Flagged objects (bit 0 of +0x40): the embedded record at +0x48 (sub_14016e440 gives its radius-like float).
-//    Zero: looks up the cells overlapped by a DAT_14207b9e0-radius disc (self cell + up to 3 neighbours) via
-//    sub_1402c8fe0; non-zero: all 3x3 cells around the position. Each found cell is tested with sub_140666480
-//    against its cell-centre position.
-//  * Otherwise: lazily allocates the 0x28-byte record at +0x48 (sub_140666320), tests the position against the
-//    object's origin (+0x68 -> +0x18/+0x1c) and, when it passes, clears the record and cycles flag bit 1 through
-//    virtual slots 0x58/0x50.
+// sub_1402c89c0: Updates the cells seen around the position, for the map.
 void TESObjectCELL::UpdateSeenData(float* pos) {
     SKD_FN(1402c89c0);
     AutoMemContext guard(MC_GAME_CELL);
@@ -4900,8 +4679,7 @@ bool TestBit_1402c9900(uint32_t flags, uint32_t bit) {
 }
 
 // sub_1402c9900  name: TESObjectCELL::DecQueuedDistantRefCount  // src: FO4_PDB (TESObjectCELL::DecQueuedDistantRefCount, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.798), agrees with candidate rank 1)
-// sub_1402c9900 -- walk up the owner chain (while bit13 of +0x10 is set) to a type-7 object holding a +0x130 sub-object,
-// then atomically decrement its counter at +0x174, clamp at 0 and, when it reaches 0, stamp a timestamp at +0x178.
+// sub_1402c9900: Lowers the count of queued distant references, and notes the time when it reaches zero.
 // body: MUDCRAB (unmapped/support/TESObjectCELL2c9900.cpp)
 void TESObjectCELL::DecQueuedDistantRefCount(TESObjectREFR* other /* src: GUESS (low) */) {
     SKD_FN(1402c9900);
@@ -4925,7 +4703,7 @@ void TESObjectCELL::DecQueuedDistantRefCount(TESObjectREFR* other /* src: GUESS 
 }
 
 // sub_1402cb870  name: TESObjectCELL::AttachToWorldRefHelper  // src: LE_MAP (?AttachToWorldRefHelper@TESObjectCELL@@IBEXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402cb870 — detach / cleanup object reference and associated extra data
+// sub_1402cb870: Attaches the reference to the world with its extra data.
 void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (medium) */) {
     SKD_FN(1402cb870);
     RefGuard_1402cb870 guard;  // src: GUESS (low)
@@ -4944,7 +4722,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
         if (refr->GetObstacle()) {
             NavMeshObstacleManager_AddObstacleForReference(NavMeshObstacleManager_pInstance, refr);
         }
-        if (((TESBoundObject*)refr->data.objectReference)->formType == 0x1D) {
+        if (refr->data.objectReference->formType == 0x1D) {
             if (BGSOpenCloseForm_GetOpenState(refr) == 1) {
                 if (!TESObjectDOOR_TestFlagsBit4((char*)refr->data.objectReference)) {
                     NavMeshObstacleManager_AddObstacleForReference(NavMeshObstacleManager_pInstance, refr);
@@ -4957,14 +4735,14 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
             refr->AddWaterRefToWaterSystem();
         }
         if (ExtraDataList_GetOcclusionShape(&refr->extraList)) {
-            TESObjectCELL* cell = (TESObjectCELL*)(*(long long*)&refr->parentCell);  // src: GUESS (medium)
+            TESObjectCELL* cell = refr->parentCell;  // src: GUESS (medium)
             if (cell) {
                 cell->TestObjectAgainstMultibounds(refr, 1, 0);
             }
         }
         refr->AddLight(0);
         if (refr->ShouldLoad3D_1402f51b0() && sub_1402f5210((char*)refr) &&
-            (refr->Get3D2() || ((TESBoundObject*)refr->data.objectReference)->formType == 0xF)) {
+            (refr->Get3D2() || refr->data.objectReference->formType == 0xF)) {
             refr->AttachSound(1);
         }
         Struct_1402cb870_extraList* extraList = (Struct_1402cb870_extraList*)((BaseExtraList*)&refr->extraList)->GetExtraByType(0xB3);  // src: GUESS (medium)
@@ -5022,11 +4800,11 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
                 } while (count);
             }
         }
-        if (bPreloadLinkedInteriors_General && (*(char*)&this->cellFlags & 1) != 0 && ((TESBoundObject*)refr->data.objectReference)->formType == 0x1D) {
+        if (bPreloadLinkedInteriors_General && (*(char*)&this->cellFlags & 1) != 0 && refr->data.objectReference->formType == 0x1D) {
             int* holder = (int*)TESObjectREFR_GetTeleport((char*)refr);  // src: GUESS (low)
             if (holder) {
                 TESForm* extra = DoorTeleportData_GetTeleportCell(holder);  // src: GUESS (low)
-                if (extra && (((Struct_1402cb870_extra*)extra)->cellFlags & 1) != 0) {
+                if (extra && ((*(signed char*)&((TESObjectCELL*)extra)->cellFlags) & 1) != 0) {
                     TES_PreloadInterior(g_tes, extra);
                 }
             }
@@ -5041,7 +4819,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
 
 // sub_1402cbf50  name: TESObjectCELL::CreateLoadedData  // src: FO4_PDB (order: between 1402cb090 and 1402cc340; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1258, here 994)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402cbf50: processes pending refs/handles, updates parent links, and syncs state under lock
+// sub_1402cbf50: Creates the loaded data of the cell and updates its references.
 void TESObjectCELL::CreateLoadedData() {
     SKD_FN(1402cbf50);
     AutoMemContext tag(MC_GAME_CELL);
@@ -5154,11 +4932,11 @@ void TESObjectCELL::CreateLoadedData() {
         if (cellWorldSpace)
             nodeCache = cellWorldSpace->encounterZone;
     }
-    this->loadedData->encounterZone = nodeCache;
+    this->loadedData->encounterZone = (BGSEncounterZone*)nodeCache;
 }
 
 // sub_1402d39c0  name: TESObjectCELL::~TESObjectCELL  // src: COMMONLIB (vtable slot 0x0: ~TESObjectCELL() override)
-// sub_1402d39c0: call sub_1402b7f10(this); if (flag & 1) sub_1415a743c(this, 0x148); return this
+// sub_1402d39c0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESObjectCELL* TESObjectCELL::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402d39c0);
     this->ReleaseMembers();
@@ -5168,7 +4946,7 @@ TESObjectCELL* TESObjectCELL::DeletingDtor(unsigned int deleteFlags /* src: GUES
 }
 
 // sub_1402d6dc0  name: TESObjectCELL::ClearRefList  // src: LE_MAP (?ClearRefList@TESObjectCELL@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402d6dc0: release ref-counted slot arrays at +0xb0/+0xc0 of an object and reset them, under a TLS tag scope.
+// sub_1402d6dc0: Releases and empties the reference arrays.
 unsigned TESObjectCELL::ClearRefCountedArrays() {
     SKD_FN(1402d6dc0);
     TESObjectCELL* self /* src: GUESS (medium) */ = this;
@@ -5246,7 +5024,7 @@ bool TESObjectCELL::AddMovingRef(int* lookupKey /* src: GUESS (low) */) {
 }
 
 // sub_1402d9010  name: TESObjectCELL::RemoveMovingRef  // src: LE_MAP (?RemoveMovingRef@TESObjectCELL@@QAEXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.4)
-// sub_1402d9010 -- under alloc tag 0x6a, remove first element equal to *key from the int array in the sub-object at +0x130
+// sub_1402d9010: Removes the reference from the moving references.
 void TESObjectCELL::RemoveMovingRef(int* key /* src: GUESS (high) */) {
     SKD_FN(1402d9010);
     AutoMemContext tg(MC_GAME_CELL);
@@ -5278,7 +5056,7 @@ void TESObjectCELL::RemoveMovingRef(int* key /* src: GUESS (high) */) {
 }
 
 // sub_1402d9100  name: TESObjectCELL::AddAnimatedRef  // src: LE_MAP (?AddAnimatedRef@TESObjectCELL@@QAEXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.1, gap 4.5)
-// sub_1402d9100: TLS-tagged lookup of an object via sub_14017ebe0, conditional list-node insert on float threshold, then refcount release.
+// sub_1402d9100: Adds the reference to the animated references.
 unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
     SKD_FN(1402d9100);
     AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium) RAII TLS tag restore
@@ -5315,13 +5093,13 @@ unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
     if (obj) {
         long prevRefs = _InterlockedExchangeAdd((long*)&obj->_refCount, -1);  // src: GUESS (medium) refcount before release
         if (((prevRefs - 1) & 0x3FF) == 0)
-            ((BSHandleRefObject*)&(((Struct_1402d9100_obj_2*)obj)->handleRef))->DeleteThis();
+            (&(static_cast<BSHandleRefObject&>(*(obj))))->DeleteThis();
     }
     return tag.iOldMemContext;
 }
 
 // sub_1402da2e0  name: TESObjectCELL::UpdateAllDecals  // src: GUESS (confidence: medium) (builds UpdateAllDecalsRefFunctor and passes it to VisitLightingRefs, then destroys it)
-// sub_1402da2e0: builds a UpdateAllDecalsRefFunctor vtable-holding local, calls sub_1402bfd50(a1,&f) then sub_1402bfca0(&f).
+// sub_1402da2e0: Updates all decals in the cell.
 void TESObjectCELL::UpdateAllDecals() {
     SKD_FN(1402da2e0);
     // functor local is initialised from the vtable global
@@ -5345,7 +5123,7 @@ void TESObjectCELL::VisitDecalRefs() {
 }
 
 // sub_1402dac90  name: TESObjectCELL::AttachMultiBoundNodes  // src: LE_MAP (?AttachMultiBoundNodes@TESObjectCELL@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402dac90: iterates cell map entries and dispatches vfunc +0x1A8 for entries with null +0x30
+// sub_1402dac90: Attaches the multibound nodes of the cell.
 void TESObjectCELL::AttachMultiBoundNodes() {
     SKD_FN(1402dac90);
     AutoMemContext tag(MC_GAME_CELL);  // src: GUESS (medium)
@@ -5354,7 +5132,7 @@ void TESObjectCELL::AttachMultiBoundNodes() {
         return;
     if (cell->children.size <= 7)
         return;
-    NiAVObject** sub = (NiAVObject**)*(char**)&cell->children.data;  // src: GUESS (low)
+    NiAVObject** sub = cell->children.data;  // src: GUESS (low)
     NiNode* mgr = (NiNode*)sub[7];  // src: GUESS (low)
     if (!mgr)
         return;
@@ -5419,7 +5197,7 @@ void TESObjectCELL::AttachMultiBoundNodes() {
 }
 
 // sub_1402daf50  name: TESForm::Reset  // src: GUESS (confidence: low) (calls two helpers on self then tail-returns one; zeroed flag passed to member at +0x90 suggests a re)
-// sub_1402daf50: calls sub_1402cbed0, then sub_1402dbbe0 on a1+0x90 with a zeroed byte, then tail-calls sub_1402cbef0.
+// sub_1402daf50: Resets the references of the cell.
 unsigned TESObjectCELL::Reset() {
     SKD_FN(1402daf50);
     char zeroByte;  // src: GUESS (medium)
@@ -5451,10 +5229,10 @@ void* TESObjectCELL::FindFirstReferenceOfBaseByName(const char* name /* src: GUE
     argList[0] = argPack;
     TESObjectCELL_FindFirstReferenceOfBase((char*)SCATTER_BODY(&this->references), (char***)argList);  // TESObjectCELL_FindFirstReferenceOfBase
     BSRecursiveLock_Unlock_cbef0(this);  // BSRecursiveLock::Unlock
-    Struct_1402db280_refObj* refObj = (Struct_1402db280_refObj*)resultObj;  // src: GUESS (low)
+    TESObjectREFR* refObj = (TESObjectREFR*)resultObj;  // src: GUESS (low)
     if (refObj) {
-        NiRefObject* obj = (NiRefObject*)&refObj->handleRef;  // src: GUESS (low)
-        volatile long* refCount = (volatile long*)&refObj->refCount;  // src: GUESS (medium)
+        NiRefObject* obj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj);  // src: GUESS (low)
+        volatile long* refCount = (volatile long*)&refObj->_refCount;  // src: GUESS (medium)
         long oldCount = _InterlockedExchangeAdd(refCount, -1);  // src: GUESS (medium)
         if (((oldCount - 1) & 0x3FF) == 0)
             ((NiRefObject*)obj)->DeleteThis();
@@ -5468,7 +5246,7 @@ char* TESObjectCELL::GetFirstReferenceOfBase(void* form /* src: GUESS (low) */, 
     void* result = 0;  // src: GUESS (medium)
     void* argSlots[3];  // src: GUESS (low)
     void* argRef[2];  // src: GUESS (low)
-    Struct_1402db380_found* found = 0;  // src: GUESS (medium)
+    TESObjectREFR* found = 0;  // src: GUESS (medium)
     argRef[1] = (void*)(long long)-2;
     result = 0;
     if (form) {
@@ -5479,12 +5257,12 @@ char* TESObjectCELL::GetFirstReferenceOfBase(void* form /* src: GUESS (low) */, 
         argRef[0] = argSlots;
         TESObjectCELL_FindFirstReferenceOfBase((char*)SCATTER_BODY(&this->references), (char***)argRef);
         BSRecursiveLock_Unlock_cbef0(this);
-        found = (Struct_1402db380_found*)result;
+        found = (TESObjectREFR*)result;
     }
     if (found) {
-        int prevCount = _InterlockedExchangeAdd((volatile long*)&found->refCount, -1);  // src: GUESS (low)
+        int prevCount = _InterlockedExchangeAdd((volatile long*)&found->_refCount, -1);  // src: GUESS (low)
         if (((prevCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&found->handleRef)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*found))->DeleteThis();
     }
     return (char*)found;  // src: GUESS (low)
 }
@@ -5510,11 +5288,11 @@ long long TESObjectCELL::GetLockedChildRef(char valueA /* src: GUESS (low) */, c
     sub_1402dbd40((char*)SCATTER_BODY(&this->references), &argTablePtr);
     // BSRecursiveLock::Unlock
     BSRecursiveLock_Unlock_cbef0(this);
-    Struct_1402db430_obj* obj = (Struct_1402db430_obj*)refObj;  // src: GUESS (medium) (returned refcounted object)
+    TESObjectREFR* obj = (TESObjectREFR*)refObj;  // src: GUESS (medium) (returned refcounted object)
     if (obj) {
         // Release: refcount at +0x28, object base at +0x20; free via vtable slot 1 when it hits zero.
-        NiRefObject* base = (NiRefObject*)&obj->handleRef;  // src: GUESS (medium)
-        unsigned oldRefCount = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);  // src: GUESS (medium)
+        NiRefObject* base = (NiRefObject*)&static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium)
+        unsigned oldRefCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)
             ((NiRefObject*)base)->DeleteThis();
     }

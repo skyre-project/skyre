@@ -1,6 +1,8 @@
 // name: hkJobQueue::finishJobAndGetNextJob  // src: LE_MAP (?finishJobAndGetNextJob@hkJobQueue@@QAE?AW4JobStatus@1@PBUJobQueueEntry@1@AAU31@W4WaitStatus@1@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140bf9980: TtGetNextJob-style job pop loop with TLS trace stamps and per-bucket copy
 #include "types/hkJobQueue__DynamicData.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkJobQueue.h"
 #include "types/Struct_1410db0c0.h"
 #include <windows.h>
@@ -43,50 +45,6 @@ struct Struct_140bf9980_140bf9980 {
 }
 
 namespace {
-// Struct_140bf9980_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bf9980_cur {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9980_cur) == 0x18, "Struct_140bf9980_cur layout");
-}
-
-namespace {
-// Struct_140bf9980_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bf9980_cur2 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9980_cur2) == 0x18, "Struct_140bf9980_cur2 layout");
-}
-
-namespace {
-// Struct_140bf9980_tv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bf9980_tv {
-    unsigned char _pad_0[0x8];
-    void* cursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9980_tv) == 0x20, "Struct_140bf9980_tv layout");
-}
-
-namespace {
-// Struct_140bf9980_tv2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bf9980_tv2 {
-    unsigned char _pad_0[0x8];
-    void* cursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9980_tv2) == 0x20, "Struct_140bf9980_tv2 layout");
-}
-
-namespace {
 // Struct_140bf9980_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9980_v14 {
     void* entries;                        // 00  src: GUESS (medium)
@@ -112,12 +70,12 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
     int jobStatus[4];
     char jobScratch[256];
     char lockStorage[688];
-    Struct_140bf9980_tv* tv = (Struct_140bf9980_tv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9980_cur* cur = (Struct_140bf9980_cur*)tv->cursor;
-    if ((char*)cur < (char*)tv->end) {
-        cur->label = str_TtGetNextJob;
-        cur->timestamp = __rdtsc();
-        tv->cursor = &cur->nextRecord;
+    hkMonitorStream* tv = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tv->end;
+    if ((char*)cur < (char*)tv->capacityMinusPadding) {
+        cur->name = (const char *)str_TtGetNextJob;
+        cur->timeStamp = __rdtsc();
+        tv->end = (char *)&cur->next;
     }
     unsigned int jobResult;
     do {
@@ -162,12 +120,12 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
         }
         jobResult = hkJobQueue_findJobInternal(lpCriticalSection, idx, lockedQueue, waitStatus, jobOut);
     } while (jobResult == 0xFFFFFFFFu);
-    Struct_140bf9980_tv2* tv2 = (Struct_140bf9980_tv2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9980_cur2* cur2 = (Struct_140bf9980_cur2*)tv2->cursor;
-    if ((char*)cur2 < (char*)tv2->end) {
-        cur2->label = str_Et;
-        cur2->timestamp = __rdtsc();
-        tv2->cursor = &cur2->nextRecord;
+    hkMonitorStream* tv2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tv2->end;
+    if ((char*)cur2 < (char*)tv2->capacityMinusPadding) {
+        cur2->name = (const char *)str_Et;
+        cur2->timeStamp = __rdtsc();
+        tv2->end = (char *)&cur2->next;
     }
     return jobResult;
 }

@@ -1,6 +1,7 @@
 // name: hkCpuWorldLinearCastCollector_GetEarlyOutFraction  // src: GUESS (confidence: low) (asks the filter about the collidable and returns the float at +8 of the object at +0x28)
 // sub_141125f90: conditional table-dispatch on a2 via predicate, then return float at (*(this+0x28))+8
 #include <stdint.h>
+#include "types/hkpShape.h"
 
 namespace {
 // Struct_141125f90_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -22,15 +23,6 @@ namespace {
 struct Struct_141125f90_base_el_2 {
     unsigned char unk00[0x28];  // 00
 };
-}
-
-namespace {
-// Struct_141125f90_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141125f90_v2 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141125f90_v2) == 0x1C, "Struct_141125f90_v2 layout");
 }
 
 namespace {
@@ -71,7 +63,7 @@ typedef void (*DispFn)(void*, void*, void*, void*, void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_141125f90(Struct_141125f90_a1* walker /* src: GUESS (medium) */, void** keyPtr /* src: GUESS (medium) */) {
-    Struct_141125f90_v2* nodeRec = (Struct_141125f90_v2*)*keyPtr;
+    hkpShape* nodeRec = (hkpShape*)*keyPtr;
     if (nodeRec) {
         void* r8 = walker->queryCollidable;
         if (r8 != (void*)keyPtr) {
@@ -82,7 +74,7 @@ extern "C" float sub_141125f90(Struct_141125f90_a1* walker /* src: GUESS (medium
                 char** tblp = (char**)&walker->dispatcher;
                 char* base = *tblp;
                 char* row = (char*)&((Struct_141125f90_base_el*)base)[(long long)walker->queryShapeType];
-                unsigned long long b = ((Struct_141125f90_row*)((char*)row + nodeRec->shapeType))->dispatchIndex;
+                unsigned long long b = ((Struct_141125f90_row*)((char*)row + (int)nodeRec->type))->dispatchIndex;
                 DispFn f = *(DispFn*)&((Struct_141125f90_base_el_2*)base)[(b + 0x45)].unk00[0];
                 f(walker->queryCollidable, keyPtr, tblp, walker->collector, 0);
             }

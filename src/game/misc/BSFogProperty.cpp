@@ -55,7 +55,7 @@ NiObject* BSFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (me
 }
 
 // sub_14155c460  name: BSFogProperty::~BSFogProperty  // src: COMMONLIB (vtable slot 0x0: ~NiProperty() override)
-// sub_14155c460: BSFogProperty scalar deleting dtor (vtable store, base dtor, optional free of 0x90 bytes)
+// sub_14155c460: Destroys the object; the caller's flag says whether its memory is freed too.
 BSFogProperty* BSFogProperty::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14155c460);
     Node* self = (Node*)this;
@@ -67,7 +67,6 @@ BSFogProperty* BSFogProperty::DeletingDtor(unsigned int deleteFlags /* src: GUES
 }
 
 // sub_14155c300  name: BSFogProperty::BSFogProperty  // src: FO4_PDB (??0BSFogProperty@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 12.3)
-// sub_14155c300: BSFogProperty-style ctor (base ctor, vtable set, field init, returns this)
 NiObjectNET* BSFogProperty::Construct_14155c300() {
     SKD_FN(14155c300);
     NiObjectNET* self /* src: GUESS (medium) */ = (NiObjectNET*)this;

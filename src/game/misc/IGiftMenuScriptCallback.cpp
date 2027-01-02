@@ -6,7 +6,7 @@ extern "C" char DAT_141994ec0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140a0d410  name: IGiftMenuScriptCallback::~IGiftMenuScriptCallback  // src: COMMONLIB (vtable slot 0x0: virtual ~IGiftMenuScriptCallback() = default)
-// sub_140a0d410: IGiftMenuScriptCallback scalar deleting dtor (set vptr; if (flags&1) free(this,0x10); return this)
+// sub_140a0d410: Destroys the object; the caller's flag says whether its memory is freed too.
 IGiftMenuScriptCallback* IGiftMenuScriptCallback::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a0d410);
     *(char**)this = IGiftMenuScriptCallback_vftable;

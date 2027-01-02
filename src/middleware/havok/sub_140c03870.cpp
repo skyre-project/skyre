@@ -3,21 +3,13 @@
 // followed by a sort of the result when the owner's mode byte is 5.
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpEntity.h"
 
 namespace {
 // Struct_140c03870_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c03870_data_el {
     unsigned char collisionEntry[0x10];  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140c03870_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c03870_self_2 {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c03870_self_2) == 0x168, "Struct_140c03870_self_2 layout");
 }
 
 namespace {
@@ -79,7 +71,7 @@ extern "C" long long sub_140c03870(Struct_140c03870_self* self, Arr16* dest /* s
     }
     dest->size = n;
     long long result = self->ownerOffset;
-    if (*(unsigned char*)(result + (char*)((Struct_140c03870_self_2*)self)->motionType) == 5 && n > 1)
+    if (*(unsigned char*)(result + (char*)&((hkpEntity*)self)->motion.type) == 5 && n > 1)
         hkAlgorithm_quickSortRecursive_03a10(dest->data, 0, n - 1, (void*)sub_140c039f0);
     return result;
 }

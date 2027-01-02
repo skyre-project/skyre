@@ -60,7 +60,7 @@ BGSKeyword* BGSKeyword::Construct() {
 
 // sub_140391fa0  name: BGSKeyword::~BGSKeyword  // src: FO4_PDB (order: between 140391f50 and 140391fe0; position, no other candidate close, 1 direct neighbour paired; FO4 size 46, here 57)
 // BGSKeyword dtor thunk: set vptr, base dtor, member dtor at +0x20, tail-jump to parent dtor.
-void** BGSKeyword::Destruct() {
+void** BGSKeyword::Destruct() noexcept {
     SKD_FN(140391fa0);
     *((void**)this) = BGSKeyword_vftable;
     ((void (*)(void*))TESForm_ClearData)(this);
@@ -99,7 +99,7 @@ bool BGSKeyword::Load(TESFile* mod /* src: GUESS (high) */) {
 }
 
 // sub_140392150  name: BGSKeyword::~BGSKeyword  // src: COMMONLIB (vtable slot 0x0: ~BGSKeyword() override)
-// BGSKeyword scalar deleting dtor (sub_140392150): vptr set, base/member dtors, optional delete(this, 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSKeyword* BGSKeyword::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140392150);
     *((void**)this) = BGSKeyword_vftable;

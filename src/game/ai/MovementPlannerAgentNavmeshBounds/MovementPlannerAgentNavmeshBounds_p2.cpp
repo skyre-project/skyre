@@ -263,7 +263,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* start /* src: GUESS
                 float startZ = start[2];
                 float dz = closest[2] - startZ;
 
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+                float len = sqrtf((dy * dy + dx * dx) + dz * dz);
                 float nx, ny, nz;
                 if (len > 0.000001f) {
                     float inv = 1.0f / len;

@@ -1,6 +1,7 @@
 // UI_Text: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_Text.h
 #include "types/DebugText.h"
+#include "msvc_std.h"
 #include "types/UI_Text.h"
 #include "ui_element_rect.h"
 #include "skd_ints.h"
@@ -8,15 +9,6 @@
 #include <xmmintrin.h>
 struct DebugText;
 
-namespace {
-// Struct_1415f4760_strField: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415f4760_strField {
-    void* buffer;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415f4760_strField) == 0x20, "Struct_1415f4760_strField layout");
-}
 extern "C" long long PopMenuViewport();  // 1415d3220
 extern "C" unsigned long long PushMenuViewport(void* request /* src: GUESS (medium) */);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
@@ -48,39 +40,6 @@ struct Str {
     unsigned long long cap;
     const char* data() const { return cap >= 16 ? ptr : buf; }
 };
-}
-namespace {
-// Struct_1415f44e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415f44e0_self {
-    void* unk00;                        // 00
-    char visible;                         // 08  src: GUESS (medium)
-    char enabled;                         // 09  src: GUESS (medium)
-    char unk0A;                         // 0A
-    unsigned char _pad_B[0x1];
-    unsigned int width;                 // 0C  src: GUESS (low)
-    float top;                        // 10  src: GUESS (low) (field of UI_Text)
-    float right;                        // 14  src: GUESS (low) (field of UI_Text)
-    float bottom;                        // 18  src: GUESS (low) (field of UI_Text)
-    unsigned char _pad_1C[0x4];
-    unsigned long long viewport;           // 20  src: GUESS (medium)
-    unsigned int unk28;                 // 28
-    unsigned char _pad_2C[0x4];
-    unsigned long long parent;           // 30  src: GUESS (medium)
-    unsigned char childrenBegin[0x8];           // 38  src: GUESS (low) (field of UI_Text)
-    void* childrenEnd;                        // 40  src: GUESS (low) (field of UI_Text)
-    void* childrenCapacityEnd;                        // 48  src: GUESS (low) (field of UI_Text)
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-    unsigned char text[0x20];          // 58  src: GUESS (medium)
-    unsigned char upperText[0x20];          // 78  src: GUESS (low) (field of UI_Text)
-    unsigned char textFormat[0x38];          // 98  src: GUESS (medium)
-    unsigned int drawColor;                 // D0  src: GUESS (medium)
-    unsigned char _pad_D4[0x4];
-    void* debugText;                        // D8  src: GUESS (low) (field of UI_Text)
-    char isUpperCase;                         // E0  src: GUESS (medium)
-    unsigned char _pad_E1[0x7];
-};
-static_assert(sizeof(Struct_1415f44e0_self) == 0xE8, "Struct_1415f44e0_self layout");
 }
 namespace {
 // Struct_1415f44e0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -154,11 +113,11 @@ long long UI_Text::sub_1415f46f0() {
 void UI_Text::sub_1415f4760() {
     SKD_FN(1415f4760);
     if (this->unk68) {
-        Struct_1415f4760_strField* strField = (Struct_1415f4760_strField*)&this->upperText;  // src: GUESS (medium) (string-like field at +0x78, fallback +0x58)
+        msvc::String* strField = (msvc::String*)&this->upperText;  // src: GUESS (medium) (string-like field at +0x78, fallback +0x58)
         if (!this->isUpperCase)
-            strField = (Struct_1415f4760_strField*)&this->plainText;
+            strField = (msvc::String*)&this->plainText;
         // SSO-style string: heap pointer when capacity >= 16, otherwise inline buffer
-        void* keyStr = (strField->capacity >= 0x10ULL) ? strField->buffer : (void*)strField;  // src: GUESS (medium)
+        void* keyStr = (strField->capacity >= 0x10ULL) ? ((void *)strField->heapChars) : (void*)strField;  // src: GUESS (medium)
         DebugText* resolved = CreateTextField_815b0(g_pGFxDrawTextManager, keyStr, &this->left, &this->textColor);  // src: GUESS (medium)
         DebugText* oldResolved = this->debugText;  // src: GUESS (medium)
         DebugText* newResolved = resolved;  // src: GUESS (medium)
@@ -238,43 +197,43 @@ void UI_Text::SetText(void* src__p) {
 // sub_1415f44e0: Copy-assigns a UI_Text from another, clearing the current state, copying strings, scalars, and the pointer vector.
 void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
     SKD_FN(1415f44e0);
-    Struct_1415f44e0_self* self = (Struct_1415f44e0_self*)this;
+    UI_Text* self = this;
     if ((char*)self == (char*)src) return self;
     u64 idx = 0;  // src: GUESS (medium) -- element loop index
     typedef void (*Fn)(void*);
-    Fn clearFn = (Fn)((void**)self->unk00)[1];  // src: GUESS (medium) -- vfunc[1] = Clear
+    Fn clearFn = (Fn)((void**)(*(void **)self))[1];  // src: GUESS (medium) -- vfunc[1] = Clear
     if (clearFn == sub_1415f4cd0) {
         // Inlined UI_Text::Clear defaults
         self->viewport = 0;
-        self->parent = 0;
+        self->button3 = 0;
         self->unk50 = 0x10;
         self->unk28 = 0;
-        *(unsigned long long*)&self->width = 0;
+        *(unsigned long long*)&self->left = 0;
         self->right = 1.0f;
         self->bottom = 1.0f;
         if (self->debugText) GRefCountNTSImpl_Release(self->debugText);
         self->debugText = 0;
         self->visible = 1;
-        std_string_assign_0d1b0(&self->text, str_141b58020, 0);
+        std_string_assign_0d1b0(&self->plainText, str_141b58020, 0);
     } else {
         clearFn(self);
     }
     if (self->debugText) GRefCountNTSImpl_Release(self->debugText);
     self->debugText = 0;
-    StrAssign((char*)&self->text, (char*)&(*(unsigned char(*)[32])(&src->plainText)));
+    StrAssign((char*)&self->plainText, (char*)&(*(unsigned char(*)[32])(&src->plainText)));
     StrAssign((char*)&self->upperText, (char*)&(*(unsigned char(*)[32])(&src->upperText)));
     self->isUpperCase = src->isUpperCase;
-    UI_TextFormat_ctor(&self->textFormat, &(*(unsigned char(*)[56])(&src->textColor)));
+    UI_TextFormat_ctor(&self->textColor, &(*(unsigned char(*)[56])(&src->textColor)));
     self->drawColor = src->drawColor;
     self->viewport = src->viewport;
     self->unk50 = src->unk50;
-    self->parent = (unsigned long long)src->button3;
+    self->button3 = (UIDisplayNode *)(unsigned long long)src->button3;
     self->enabled = src->enabled;
     unsigned width = *(unsigned int*)&src->left;  // src: GUESS (low) -- copied scalar at +0xc
     __m128 vz = _mm_load_ss(&src->bottom);  // src: GUESS (low) -- float at +0x18
     __m128 vy = _mm_load_ss(&src->right);  // src: GUESS (low) -- float at +0x14
     __m128 vx = _mm_load_ss(&src->top);  // src: GUESS (low) -- float at +0x10
-    self->width = width;
+    (*(unsigned int*)&self->left) = width;
     _mm_store_ss(&self->top, vx);
     _mm_store_ss(&self->right, vy);
     _mm_store_ss(&self->bottom, vz);
@@ -286,8 +245,8 @@ void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
     if ((((long long)src->childrenEnd - (long long)begin) >> 3) != 0) {
         do {
             u64* elem = (u64*)(begin + idx * 8);  // src: GUESS (medium) -- current element slot
-            if (self->childrenCapacityEnd == self->childrenEnd) {
-                std_vector_void_Reallocate_insert_2cb60(&self->childrenBegin, self->childrenEnd, elem);  // full: slow path
+            if ((void *)self->childrenCapacityEnd == (void *)self->childrenEnd) {
+                std_vector_void_Reallocate_insert_2cb60(&self->childrenBegin, (void *)self->childrenEnd, elem);  // full: slow path
             } else {
                 *(unsigned long long*)self->childrenEnd = *elem;
                 *(long long*)&self->childrenEnd += 8;

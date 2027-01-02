@@ -185,17 +185,16 @@ struct StreamBuf {
 // sub_1411fd4f0  name: MovementManager::MovementManager  // src: FO4_PDB (MovementManager::MovementManager, vtref sim 0.90)
 Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     SKD_FN(1411fd4f0);
-    Struct_14121c9e0* self = (Struct_14121c9e0*)this;
     Struct_1404f9830* block;  // src: GUESS (medium) raw allocation from the memory manager
     Struct_1404f9830* part;  // src: GUESS (medium) component object wrapped around block
     volatile long* refCount;  // src: GUESS (high) refcount field at +8 of an object
 
-    MovementManager_pInstance = self;
+    MovementManager_pInstance = this;
     block = (Struct_1404f9830*)MemoryManager::Instance().Allocate(0x10, 0, 0);
     part = 0;
     if (block)
         part = (Struct_1404f9830*)MovementArbitrationVectorAdd_ctor(block);
-    self->unk00 = (MovementArbitrationVectorAdd*)part;
+    this->vectorAdd = (MovementArbitrationVectorAdd*)part;
     if (part)
         _InterlockedIncrement((volatile long*)&part->unk08);
 
@@ -206,7 +205,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     } else {
         block = 0;
     }
-    self->unk08 = (MovementArbitrationAverageFloat*)block;
+    this->floatAverage = (MovementArbitrationAverageFloat*)block;
     if (block) {
         refCount = (volatile long*)&*(int*)&block->unk08;
         _InterlockedIncrement(refCount);
@@ -219,7 +218,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     } else {
         block = 0;
     }
-    self->unk10 = (MovementArbitrationMaxWeightPoint*)block;
+    this->vectorMaxWeight = (MovementArbitrationMaxWeightPoint*)block;
     if (block) {
         refCount = (volatile long*)&*(int*)&block->unk08;
         _InterlockedIncrement(refCount);
@@ -232,7 +231,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     } else {
         block = 0;
     }
-    self->unk18 = (MovementArbitrationMaxWeightParameters*)block;
+    this->parametersMaxWeight = (MovementArbitrationMaxWeightParameters*)block;
     if (block) {
         refCount = (volatile long*)&*(int*)&block->unk08;
         _InterlockedIncrement(refCount);
@@ -242,7 +241,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     part = 0;
     if (block)
         part = (Struct_1404f9830*)MovementMessageBlocked_ctor(block);
-    self->unk20 = (MovementMessageBlocked*)part;
+    this->movementBlockedMessage = (MovementMessageBlocked*)part;
     if (part)
         _InterlockedIncrement((volatile long*)&part->unk08);
 
@@ -251,7 +250,7 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
         (*(void**)block) = NullMovementSelectIdleResult_vftable;
     else
         block = 0;
-    self->idleResult = (NullMovementSelectIdleResult*)block;
+    this->nullPlayIdleResult = (IMovementPlayIdleResult*)(NullMovementSelectIdleResult*)block;
     if (block)
         ((IMovementPlayIdleResult*)block)->SelectIdleResultIncRef();
 
@@ -259,11 +258,11 @@ Struct_14121c9e0* MovementManager::Construct_1411fd4f0() {
     part = 0;
     if (block)
         part = (Struct_1404f9830*)BSPathingSolution_ctor(block);
-    self->unk30 = part;
+    this->emptySolution = part;
     if (part)
         _InterlockedIncrement((volatile long*)part);
 
-    return self;
+    return (Struct_14121c9e0*)this;
 }
 
 // sub_1411fd7a0  name: MovementManager::~MovementManager  // src: FO4_PDB (MovementManager::~MovementManager, Diaphora partial match (Local affinity, ratio 0.713), agrees with candidate rank 1)

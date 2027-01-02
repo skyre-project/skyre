@@ -1,6 +1,7 @@
 // NiTStringTemplateMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTStringTemplateMap.h
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include "stream_small_array_alloc.h"
 #include "types/NiTStringTemplateMap.h"
@@ -17,33 +18,6 @@ struct Struct_140f7e3e0_pkItem {
     void* sequence;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e3e0_pkItem) == 0x18, "Struct_140f7e3e0_pkItem layout");
-}
-
-namespace {
-// Struct_140f7e3e0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f7e3e0_ret {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f7e3e0_ret) == 0x10, "Struct_140f7e3e0_ret layout");
-}
-
-namespace {
-// Struct_140f7e3e0_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f7e3e0_curRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f7e3e0_curRef) == 0xC, "Struct_140f7e3e0_curRef layout");
-}
-
-namespace {
-// Struct_140f7e3e0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f7e3e0_oldRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f7e3e0_oldRef) == 0xC, "Struct_140f7e3e0_oldRef layout");
 }
 
 // Opaque_140ee8c40_key: an object the code only passes on; src: SHAPE (class not known)
@@ -92,7 +66,7 @@ extern "C" void NiTMapBase_RemoveAll_7e130(char* map /* src: GUESS (low) */);  /
 // sub_140ee8c40 -- destructor of NiTStringTemplateMap<NiTPointerMap<char const*, unsigned short>>:
 // when the map owns its keys (+0x20), free every chained node's key string; then step down the vtable
 // hierarchy clearing the map at each level and free the bucket array (+0x10).
-void NiTStringTemplateMap::Destruct_140ee8c40() {
+void NiTStringTemplateMap::Destruct_140ee8c40() noexcept {
     SKD_FN(140ee8c40);
     *(void**)this = vtbl_141a47598;
     // flag at +0x20: map owns the keys stored in its chained nodes
@@ -102,15 +76,15 @@ void NiTStringTemplateMap::Destruct_140ee8c40() {
             while (node) {
                 Opaque_140ee8c40_key* key = (Opaque_140ee8c40_key*)node->key;  // src: GUESS (medium)
                 node = node->next;
-                TC(crt_NiFree(key));
+                crt_NiFree(key);
             }
         }
     }
     *(void**)this = vtbl_141a47558;
-    TC(NiTMapBase_RemoveAll(this));
+    NiTMapBase_RemoveAll(this);
     *(void**)this = vtbl_141a47518;
-    TC(NiTMapBase_RemoveAll(this));
-    TC(crt_NiFree(this->ppkHashTable));
+    NiTMapBase_RemoveAll(this);
+    crt_NiFree(this->ppkHashTable);
 }
 
 // sub_140ee8ce0  name: NiTStringTemplateMap::~NiTStringTemplateMap  // src: GUESS (confidence: medium) (resets vptr per base step, walks buckets freeing chained entries, calls base dtors)
@@ -229,11 +203,11 @@ long long NiTStringTemplateMap::SetValue(void* pkItem /* name src: FO4_PDB */, c
     } else {
         *(const char**)&((Struct_140f7e3e0_pkItem*)pkItem)->key = pcKey;
     }
-    Struct_140f7e3e0_oldRef* oldRef = (Struct_140f7e3e0_oldRef*)((Struct_140f7e3e0_pkItem*)pkItem)->sequence;  // src: GUESS (medium)
+    CountedObject* oldRef = (CountedObject*)((Struct_140f7e3e0_pkItem*)pkItem)->sequence;  // src: GUESS (medium)
     ret = (long long)*val;
     if (oldRef != (void*)ret) {
         if (ret)
-            _InterlockedIncrement((volatile long*)((Struct_140f7e3e0_ret*)ret)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)ret)->refCount);
         *(long long*)&((Struct_140f7e3e0_pkItem*)pkItem)->sequence = ret;
         if (oldRef) {
             // release the previous referenced object; destroy it when count hits zero
@@ -242,7 +216,7 @@ long long NiTStringTemplateMap::SetValue(void* pkItem /* name src: FO4_PDB */, c
                 ret = ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)(oldRef);
         }
     }
-    Struct_140f7e3e0_curRef* curRef = (Struct_140f7e3e0_curRef*)*val;  // src: GUESS (medium)
+    CountedObject* curRef = (CountedObject*)*val;  // src: GUESS (medium)
     if (curRef) {
         // drop the reference taken from *srcRef; destroy at zero
         if (_InterlockedExchangeAdd((volatile long*)&curRef->refCount, -1) == 1)

@@ -7,14 +7,6 @@
 #include "types/NiStream.h"
 #include <intrin.h>
 #include "types/NiRefObject.h"
-namespace {
-// Struct_140f599e0_refPair: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f599e0_refPair {
-    unsigned char _pad_0[0x19];
-    unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140f599e0_refPair) == 0x20, "Struct_140f599e0_refPair layout");
-}
 extern "C" NiObject* NiStream_ResolveLinkID(NiStream*);
 // Calls vfunc +0xD0 on a1[0] (no arg), then on a1[1] with a2; returns the last call's result.
 namespace {
@@ -30,18 +22,6 @@ static_assert(sizeof(Struct_140f59970_unk00) == 0x68, "Struct_140f59970_unk00 la
 struct Opaque_140f59ab0_ptrB;
 // Opaque_140f59ab0_subB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f59ab0_subB;
-namespace {
-// Struct_140f59ab0_recB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f59ab0_recB {
-    void* interpolator;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    unsigned char _pad_10[0x9];
-    char priority;  // 19  src: GUESS (medium)
-    unsigned char _pad_1A[0x6];
-};
-static_assert(sizeof(Struct_140f59ab0_recB) == 0x20, "Struct_140f59ab0_recB layout");
-}
-
 // sub_140f599e0  name: NiControllerSequence::InterpArrayItem::LoadBinary  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 159, here 191)
 void NiControllerSequence__InterpArrayItem::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f599e0);
@@ -66,19 +46,19 @@ void NiControllerSequence__InterpArrayItem::LoadBinary(NiStream* stream /* src: 
         if (oldRef1 && _InterlockedExchangeAdd((volatile long*)&oldRef1->_refCount, -1) == 1)
             oldRef1->DeleteThis();
     }
-    NiStreamLoadBinary(*stream, (unsigned char*)(((char*)((Struct_140f599e0_refPair*)refPair)->unk19)), 1);
+    NiStreamLoadBinary(*stream, (unsigned char*)(((char*)&((NiControllerSequence__InterpArrayItem*)refPair)->priority)), 1);
 }
 
 // sub_140f59920  name: NiControllerSequence::InterpArrayItem::RegisterStreamables  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 65, here 65)
 // Calls vfunc +0xD0 on a1[0] (no arg), then on a1[1] with a2; returns the last call's result.
 long long NiControllerSequence__InterpArrayItem::RegisterStreamables(long long arg /* src: GUESS (low) */) {
     SKD_FN(140f59920);
-    NiControllerSequence__InterpArrayItem* objects /* src: GUESS (medium) */ = (NiControllerSequence__InterpArrayItem*)this;
+    NiControllerSequence__InterpArrayItem* objects /* src: GUESS (medium) */ = this;
     long long result;  // src: GUESS (high)
     void* first = objects->interpolator;  // src: GUESS (medium)
     if (first)
         result = (*(long long (**)(void*))(*(char**)first + 0xD0))(first);
-    void* second = objects->unk08;  // src: GUESS (medium)
+    void* second = objects->interpCtlr;  // src: GUESS (medium)
     if (second)
         return (*(long long (**)(void*, long long))(*(char**)second + 0xD0))(second, arg);
     return result;
@@ -87,10 +67,10 @@ long long NiControllerSequence__InterpArrayItem::RegisterStreamables(long long a
 // sub_140f59970  name: NiControllerSequence::InterpArrayItem::SaveBinary  // src: FO4_PDB (order: between 140f58fb0 and 140f5a030; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 82, here 99)
 void NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
     SKD_FN(140f59970);
-    NiControllerSequence__InterpArrayItem* pair /* src: GUESS (low) */ = (NiControllerSequence__InterpArrayItem*)this;
+    NiControllerSequence__InterpArrayItem* pair /* src: GUESS (low) */ = this;
     NiStream* target /* src: GUESS (low) */ = (NiStream*)target__p;
     ((NiStream*)target)->SaveLinkID((NiObject*)pair->interpolator);
-    ((NiStream*)target)->SaveLinkID((NiObject*)pair->unk08);
+    ((NiStream*)target)->SaveLinkID((NiObject*)pair->interpCtlr);
     NiStreamSaveBinary(*(NiStream*)target, *(unsigned char*)&pair->priority);
 }
 
@@ -98,11 +78,9 @@ void NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
 // Compares two records: vfunc+0xe0 equality on pointer fields at +0 and +8, then byte at +0x19.
 bool NiControllerSequence__InterpArrayItem::IsEqual(void* recordB__p) {
     SKD_FN(140f59ab0);
-    Struct_140f59ab0_recB* recordA /* src: GUESS (low) */ = (Struct_140f59ab0_recB*)this;
-    Struct_140f59ab0_recB* recordB /* src: GUESS (low) */ = (Struct_140f59ab0_recB*)recordB__p;
-    Struct_140f59ab0_recB* recA = recordA;  // src: GUESS (medium)
-    Struct_140f59ab0_recB* recB = recordB;  // src: GUESS (medium)
-    void* ptrA = recA->interpolator;  // src: GUESS (medium)
+    NiControllerSequence__InterpArrayItem* recordB /* src: GUESS (low) */ = (NiControllerSequence__InterpArrayItem*)recordB__p;
+    NiControllerSequence__InterpArrayItem* recB = recordB;  // src: GUESS (medium)
+    void* ptrA = this->interpolator;  // src: GUESS (medium)
     Opaque_140f59ab0_ptrB* ptrB = (Opaque_140f59ab0_ptrB*)recB->interpolator;  // src: GUESS (medium)
     // vfunc at +0xE0 (slot 0x1C) is an equality test on the sub-object.
     if (ptrA) {
@@ -111,14 +89,14 @@ bool NiControllerSequence__InterpArrayItem::IsEqual(void* recordB__p) {
     } else if (ptrB) {
         return false;
     }
-    void* subA = recA->unk08;  // src: GUESS (medium)
-    Opaque_140f59ab0_subB* subB = (Opaque_140f59ab0_subB*)recB->unk08;  // src: GUESS (medium)
+    void* subA = this->interpCtlr;  // src: GUESS (medium)
+    Opaque_140f59ab0_subB* subB = (Opaque_140f59ab0_subB*)(*(void **)&recB->interpCtlr);  // src: GUESS (medium)
     if (!subA) {
         if (!subB)
-            return recA->priority == recB->priority;
+            return (char)this->priority == (*(char*)&recB->priority);
         return false;
     }
     if (!subB || !(*(unsigned char (**)(void*, void*))(*(char**)subA + 0xE0))(subA, subB))
         return false;
-    return recA->priority == recB->priority;
+    return (char)this->priority == (*(char*)&recB->priority);
 }

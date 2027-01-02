@@ -1,5 +1,6 @@
 // name: CalcLowPathToPoint_Execute  // src: EXE (script command table entry 14208df90 "CalcLowPathToPoint": its execute function)
 // sub_140352100: pathfinding diagnostic console command handler (high-level + navmesh path verification)
+#include <math.h>
 #include "types/MemoryManager.h"
 #include "types/ConsoleLog.h"
 #include "types/TESObjectREFR.h"
@@ -14,15 +15,6 @@
 #include "types/Script.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140352100_ws: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140352100_ws {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140352100_ws) == 0x18, "Struct_140352100_ws layout");
-}
 
 namespace {
 // Struct_140352100_timeScaleSetting: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -40,15 +32,6 @@ struct Struct_140352100_dObj {
     unsigned int dId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140352100_dObj) == 0x18, "Struct_140352100_dObj layout");
-}
-
-namespace {
-// Struct_140352100_prevDoor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140352100_prevDoor {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140352100_prevDoor) == 0x18, "Struct_140352100_prevDoor layout");
 }
 
 namespace {
@@ -301,13 +284,13 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             uint64_t baseAddr = pathGuard.p.unk0[0];
             ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;
             if (*(uint8_t*)(baseAddr + offset * 8) != 0) {
-                Struct_140352100_ws* ws = (Struct_140352100_ws*)*(char**)(baseAddr + offset * 8 + 8);
-                unsigned formId = ws->formId;
+                TESForm* ws = (TESForm*)*(char**)(baseAddr + offset * 8 + 8);
+                unsigned formId = ws->formID;
                 const char* name = (*(const char* (**)(char*))(*(uint64_t*)ws + 0x190))((char*)ws);
                 ConsoleLog_PrintLine(logger, "Worldspace %s (%08x)", name, formId);
             } else {
-                Struct_140352100_ws* cell = (Struct_140352100_ws*)*(char**)(baseAddr + offset * 8 + 0x10);
-                unsigned formId = cell->formId;
+                TESForm* cell = (TESForm*)*(char**)(baseAddr + offset * 8 + 0x10);
+                unsigned formId = cell->formID;
                 const char* name = (*(const char* (**)(char*))(*(uint64_t*)cell + 0x190))((char*)cell);
                 ConsoleLog_PrintLine(logger, "Interior cell %s (%08x)", name, formId);
             }
@@ -376,9 +359,9 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             if (!navOk) {
                 if (idx != 0) {
                     uint64_t d = pathGuard.p.doors;
-                    Struct_140352100_ws* curDoor = (Struct_140352100_ws*)*(char**)(d + offset * 8);
-                    Struct_140352100_prevDoor* prevDoor = (Struct_140352100_prevDoor*)*(char**)(d + (uint64_t)(idx - 1) * 24);
-                    unsigned curId = curDoor->formId;
+                    TESForm* curDoor = (TESForm*)*(char**)(d + offset * 8);
+                    TESForm* prevDoor = (TESForm*)*(char**)(d + (uint64_t)(idx - 1) * 24);
+                    unsigned curId = curDoor->formID;
                     unsigned prevId = prevDoor->formID;
                     ConsoleLog* log2 = (ConsoleLog*)g_pConsoleLog;
                     const char* curName = (*(const char* (**)(char*))(*(uint64_t*)curDoor + 0x190))((char*)curDoor);
@@ -391,8 +374,8 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
                         curName,
                         curId);
                 } else {
-                    Struct_140352100_ws* curDoor = (Struct_140352100_ws*)*(char**)(pathGuard.p.doors + offset * 8);
-                    unsigned curId = curDoor->formId;
+                    TESForm* curDoor = (TESForm*)*(char**)(pathGuard.p.doors + offset * 8);
+                    unsigned curId = curDoor->formID;
                     ConsoleLog* log2 = (ConsoleLog*)g_pConsoleLog;
                     const char* curName = (*(const char* (**)(char*))(*(uint64_t*)curDoor + 0x190))((char*)curDoor);
                     ConsoleLog_PrintLine(
@@ -420,7 +403,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             }
 
             float distSq = (dx * dx + dy * dy) + dz * dz;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            float dist = sqrtf(distSq);
             ConsoleLog_PrintLine(g_pConsoleLog, "Travel %f units", (double)dist);
 
             TESObjectREFR* doorObj = (TESObjectREFR*)*(char**)(pathGuard.p.doors + offset * 8);
@@ -476,13 +459,13 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
     uint64_t baseAddr = pathGuard.p.unk0[0];
     ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;
     if (*(uint8_t*)(baseAddr + endOffset * 8) != 0) {
-        Struct_140352100_ws* ws = (Struct_140352100_ws*)*(char**)(baseAddr + endOffset * 8 + 8);
-        unsigned formId = ws->formId;
+        TESForm* ws = (TESForm*)*(char**)(baseAddr + endOffset * 8 + 8);
+        unsigned formId = ws->formID;
         const char* name = (*(const char* (**)(char*))(*(uint64_t*)ws + 0x190))((char*)ws);
         ConsoleLog_PrintLine(logger, "Worldspace %s (%08x)", name, formId);
     } else {
-        Struct_140352100_ws* cell = (Struct_140352100_ws*)*(char**)(baseAddr + endOffset * 8 + 0x10);
-        unsigned formId = cell->formId;
+        TESForm* cell = (TESForm*)*(char**)(baseAddr + endOffset * 8 + 0x10);
+        unsigned formId = cell->formID;
         const char* name = (*(const char* (**)(char*))(*(uint64_t*)cell + 0x190))((char*)cell);
         ConsoleLog_PrintLine(logger, "Interior cell %s (%08x)", name, formId);
     }
@@ -551,7 +534,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
     float fdy = sy - pathGuard.p.goalY;
     float fdz = sz - pathGuard.p.goalZ;
     float fDistSq = (fdx * fdx + fdy * fdy) + fdz * fdz;
-    float fDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(fDistSq)));
+    float fDist = sqrtf(fDistSq);
     ConsoleLog_PrintLine(g_pConsoleLog, "Travel %f units", (double)fDist);
 
     float totalDist = PathingRoute_GetLength(&pathGuard.p);

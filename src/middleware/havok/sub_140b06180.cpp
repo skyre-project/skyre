@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkbCharacterControllerModifier.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 namespace {
 // Struct_140b06180_context: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -21,34 +24,6 @@ struct Struct_140b06180_pOut_b {
     unsigned char _pad_0[0x10];
     unsigned char rotation[0x8];  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b06180_self: the part of an object this function uses; src: SHAPE (a view, the class is hkbCharacterControllerModifier, field names from there)
-struct Struct_140b06180_self {
-    unsigned char _pad_0[0x50];
-    unsigned int subV;                 // 50  src: GUESS (low)
-    unsigned int velocityY;                 // 54  src: GUESS (low)
-    unsigned int velocityZ;                 // 58  src: GUESS (low)
-    unsigned int velocityW;                 // 5C  src: GUESS (medium)
-    unsigned int controlData_verticalGain;                 // 60
-    unsigned int controlData_horizontalCatchUpGain;                 // 64
-    unsigned int controlData_maxVerticalSeparation;                 // 68
-    unsigned int controlData_maxHorizontalSeparation;                 // 6C
-    unsigned char initialVelocity[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char initialVelocityCoordinates;                // 80
-    unsigned char motionMode;                // 81
-    unsigned char forceDownwardMomentum;                // 82
-    unsigned char applyGravity;                // 83
-    unsigned char setInitialVelocity;                // 84
-    unsigned char isTouchingGround;                // 85
-    unsigned char _pad_86[0xA];
-    unsigned char gravity[0x10];          // 90  src: SHAPE (embedded object: address only)
-    float timestep;                        // A0
-    unsigned char isInitialVelocityAdded;                // A4
-    unsigned char _pad_A5[0x3];
-};
-static_assert(sizeof(Struct_140b06180_self) == 0xA8, "Struct_140b06180_self layout");
 }
 
 namespace {
@@ -75,56 +50,12 @@ static_assert(sizeof(Struct_140b06180_ctx) == 0x40, "Struct_140b06180_ctx layout
 }
 
 namespace {
-// Struct_140b06180_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b06180_cur {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b06180_cur) == 0x18, "Struct_140b06180_cur layout");
-}
-
-namespace {
-// Struct_140b06180_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b06180_curEnd {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b06180_curEnd) == 0x18, "Struct_140b06180_curEnd layout");
-}
-
-namespace {
 // Struct_140b06180_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06180_out {
     unsigned char _pad_0[0x4];
     int trackCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b06180_out) == 0x8, "Struct_140b06180_out layout");
-}
-
-namespace {
-// Struct_140b06180_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b06180_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b06180_tls) == 0x20, "Struct_140b06180_tls layout");
-}
-
-namespace {
-// Struct_140b06180_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b06180_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b06180_tlsEnd) == 0x20, "Struct_140b06180_tlsEnd layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -175,14 +106,14 @@ __forceinline __m128 RotateInvDir(__m128 q, __m128 v) {
 
 }  // namespace
 
-extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* name src: FO4_PDB */, void** inOut /* name src: FO4_PDB */) {
-    Struct_140b06180_tls* tls = (Struct_140b06180_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b06180_cur* cur = (Struct_140b06180_cur*)tls->current;
-    if ((uint64_t)cur < tls->end) {
+extern "C" void sub_140b06180(hkbCharacterControllerModifier* self, void** context /* name src: FO4_PDB */, void** inOut /* name src: FO4_PDB */) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
         cur->name = str_TtCharacterControllerModifier;
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->current = (uint64_t)&cur->next;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     Struct_140b06180_ctx* ctx = (Struct_140b06180_ctx*)*context;
@@ -190,33 +121,33 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
         Struct_140b06180_out* out = (Struct_140b06180_out*)*inOut;
         if (out->trackCount > 12) {
             __m128 zero = _mm_setzero_ps();
-            *(__m128*)&self->subV = zero;
+            *(__m128*)&self->controlData = zero;
             if (self->timestep > 0.0f) {
                 void* cc = ((Struct_140b06180_context*)(*context))->world;
-                self->isTouchingGround = (*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)cc + 0x40))(cc);
+                (*(unsigned char*)&self->isTouchingGround) = (*(uint8_t(__fastcall**)(void*))(*(uintptr_t*)cc + 0x40))(cc);
                 __m128* velPtr = (*(__m128 * (__fastcall**)(void*))(*(uintptr_t*)cc + 0x38))(cc);
 
-                if (self->motionMode == 1) {
-                    uint8_t f84 = self->setInitialVelocity;
-                    bool doImpulse = (f84 != 0 && self->isInitialVelocityAdded == 0);
-                    bool doAddVel = (f84 == 0 || self->isInitialVelocityAdded != 0);
+                if ((*(unsigned char*)&self->motionMode) == 1) {
+                    uint8_t f84 = (*(unsigned char*)&self->setInitialVelocity);
+                    bool doImpulse = (f84 != 0 && (*(unsigned char*)&self->isInitialVelocityAdded) == 0);
+                    bool doAddVel = (f84 == 0 || (*(unsigned char*)&self->isInitialVelocityAdded) != 0);
 
                     if (doImpulse) {
                         __m128 imp;
-                        if (self->initialVelocityCoordinates != 0) {
-                            __m128 v = *(__m128*)self->initialVelocity;
+                        if ((*(unsigned char*)&self->initialVelocityCoordinates) != 0) {
+                            __m128 v = *(__m128*)&self->initialVelocity;
                             Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
                             intptr_t off = pOut->off;
                             __m128 q = *(__m128*)&((Struct_140b06180_pOut_b*)((char*)pOut + off))->rotation[0];
                             imp = RotateDir(q, v);
                         } else {
-                            imp = *(__m128*)self->initialVelocity;
+                            imp = *(__m128*)&self->initialVelocity;
                         }
-                        *(__m128*)&self->subV = _mm_add_ps(*(__m128*)&self->subV, imp);
-                        self->isInitialVelocityAdded = 1;
+                        *(__m128*)&self->controlData = _mm_add_ps(*(__m128*)&self->controlData, imp);
+                        (*(unsigned char*)&self->isInitialVelocityAdded) = 1;
                     }
                     if (doAddVel) {
-                        *(__m128*)&self->subV = _mm_add_ps(*(__m128*)&self->subV, *velPtr);
+                        *(__m128*)&self->controlData = _mm_add_ps(*(__m128*)&self->controlData, *velPtr);
                     }
                 } else {
                     Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
@@ -235,9 +166,9 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                     __m128 rot2 = RotateInvDir(q1, diff);
 
                     __m128 invDt = _mm_set_ss(kFloat_1_copy10 / self->timestep);
-                    *(__m128*)&self->subV = _mm_mul_ps(rot2, _mm_shuffle_ps(invDt, invDt, 0x00));
+                    *(__m128*)&self->controlData = _mm_mul_ps(rot2, _mm_shuffle_ps(invDt, invDt, 0x00));
 
-                    if (self->forceDownwardMomentum != 0) {
+                    if ((*(unsigned char*)&self->forceDownwardMomentum) != 0) {
                         __m128* upPtr = hkbContext_getWorldUpWS(context);
                         __m128 up = *upPtr;
                         __m128 vp = _mm_mul_ps(*velPtr, up);
@@ -250,7 +181,7 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                         _mm_store_ss((float*)&dotSpill, vpz);
                         __m128 minDot = _mm_min_ss(_mm_set_ss(dotSpill), zero);
                         if (_mm_comilt_ss(minDot, zero)) {
-                            __m128 curV = *(__m128*)&self->subV;
+                            __m128 curV = *(__m128*)&self->controlData;
                             __m128 cp = _mm_mul_ps(curV, up);
                             __m128 cpy = _mm_shuffle_ps(cp, cp, 0x55);
                             cpy = _mm_add_ss(cpy, cp);
@@ -260,16 +191,16 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
                             __m128 minVec = _mm_shuffle_ps(minDot, minDot, 0x00);
                             __m128 cpVec = _mm_shuffle_ps(cpz, cpz, 0x00);
                             __m128 subV = _mm_sub_ps(curV, _mm_mul_ps(cpVec, up));
-                            *(__m128*)&self->subV = subV;
-                            *(__m128*)&self->subV = _mm_add_ps(_mm_mul_ps(minVec, *upPtr), subV);
+                            *(__m128*)&self->controlData = subV;
+                            *(__m128*)&self->controlData = _mm_add_ps(_mm_mul_ps(minVec, *upPtr), subV);
                         }
                     }
                 }
 
-                if (self->isTouchingGround == 0 && self->applyGravity != 0) {
+                if ((*(unsigned char*)&self->isTouchingGround) == 0 && (*(unsigned char*)&self->applyGravity) != 0) {
                     __m128 dt = _mm_set_ss(self->timestep);
                     dt = _mm_shuffle_ps(dt, dt, 0x00);
-                    *(__m128*)&self->subV = _mm_add_ps(_mm_mul_ps(dt, *(__m128*)self->gravity), *(__m128*)&self->subV);
+                    *(__m128*)&self->controlData = _mm_add_ps(_mm_mul_ps(dt, *(__m128*)&self->gravity), *(__m128*)&self->controlData);
                 }
                 *(uint32_t*)&self->timestep = 0;
             }
@@ -277,25 +208,25 @@ extern "C" void sub_140b06180(Struct_140b06180_self* self, void** context /* nam
             Struct_140b06180_pOut* pOut = (Struct_140b06180_pOut*)*inOut;
             uint32_t* dst = (uint32_t*)((char*)pOut + pOut->characterControlOffset);
             if (pOut->characterControlCount > 0) {
-                dst[0] = self->subV;
-                dst[1] = self->velocityY;
-                dst[2] = self->velocityZ;
-                dst[3] = self->velocityW;
-                dst[4] = self->controlData_verticalGain;
-                dst[5] = self->controlData_horizontalCatchUpGain;
-                dst[6] = self->controlData_maxVerticalSeparation;
-                dst[7] = self->controlData_maxHorizontalSeparation;
+                dst[0] = (*(unsigned int*)&self->controlData.desiredVelocity.x);
+                dst[1] = (*(unsigned int*)&self->controlData.desiredVelocity.y);
+                dst[2] = (*(unsigned int*)&self->controlData.desiredVelocity.z);
+                dst[3] = (*(unsigned int*)&self->controlData.desiredVelocity.w);
+                dst[4] = (*(unsigned int*)&self->controlData.verticalGain);
+                dst[5] = (*(unsigned int*)&self->controlData.horizontalCatchUpGain);
+                dst[6] = (*(unsigned int*)&self->controlData.maxVerticalSeparation);
+                dst[7] = (*(unsigned int*)&self->controlData.maxHorizontalSeparation);
                 pOut->characterControlWeight = 0x3F800000;
             }
         }
     }
 
-    Struct_140b06180_tlsEnd* tlsEnd = (Struct_140b06180_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b06180_curEnd* curEnd = (Struct_140b06180_curEnd*)tlsEnd->current;
-    if ((uint64_t)curEnd < tlsEnd->end) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         curEnd->name = str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->tsc = tsc;
-        tlsEnd->current = (uint64_t)&curEnd->next;
+        curEnd->timeStamp = tsc;
+        tlsEnd->end = (char *)(uint64_t)&curEnd->next;
     }
 }

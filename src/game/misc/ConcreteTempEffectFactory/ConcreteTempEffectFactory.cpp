@@ -19,15 +19,6 @@
 #include "temp_effect_factory.h"
 
 namespace {
-// Struct_1404b6940_part: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b6940_part {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404b6940_part) == 0x18, "Struct_1404b6940_part layout");
-}
-
-namespace {
 // Struct_1404a9500_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a9500_self {
     unsigned char _pad_0[0x10];
@@ -331,12 +322,12 @@ BSTerrainEffect* ConcreteTempEffectFactory::Create_BSTerrainEffect() {
         p->location.x = NiPoint3_INFINITY_POINT3;
         p->location.y = g_ConstructElem34Range_float;
         p->location.z = g_ConstructElem34Range_float_2;
-        Struct_1404b6940_part* part = (Struct_1404b6940_part*)&p->terrainAdjustments;  // src: GUESS (low)
+        clib::BSTArray<void>* part = &p->terrainAdjustments;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)part);
-        BSTArrayBase_ctor((char*)&part->arraySize);
-        part = (Struct_1404b6940_part*)&p->dynamicAdjustments;
+        BSTArrayBase_ctor((char*)&part->size);
+        part = &p->dynamicAdjustments;
         BSTArrayHeapAllocator_ctor((char*)part);
-        BSTArrayBase_ctor((char*)&part->arraySize);
+        BSTArrayBase_ctor((char*)&part->size);
         p->model = 0;
         *(unsigned long long*)&p->modelID.fileCRC = 0;
         *(unsigned long long*)&p->modelID.dirCRC = 0;
@@ -429,7 +420,7 @@ struct DtorScope_1405d6770 {
 }
 
 // sub_1405d6770  name: ConcreteTempEffectFactory<ModelReferenceEffect,9>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08)
-// sub_1405d6770: ConcreteTempEffectFactory<ModelReferenceEffect,9> scalar deleting dtor (flag bit0 = delete)
+// sub_1405d6770: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (skyrim_shared/refs/FormFactory5d6770_5d6770.cpp)
 ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ModelReferenceEffect(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1405d6770);

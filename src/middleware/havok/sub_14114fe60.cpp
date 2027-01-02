@@ -1,6 +1,7 @@
 // name: hkgpTriangulatorBase_EdgeData_Remove  // src: GUESS (confidence: medium) (finds the record of an edge by its two vertices, releases its list and takes it out of the table)
 // Hash-map lookup-and-erase keyed by a pointer pair; releases the value via sub_141157f20 and swap-removes the entry.
 #include <intrin.h>
+#include "types/_nested.h"
 
 namespace {
 // Struct_14114fe60_node_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -57,26 +58,6 @@ static_assert(sizeof(Struct_14114fe60_item) == 0x20, "Struct_14114fe60_item layo
 }
 
 namespace {
-// Struct_14114fe60_b2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14114fe60_b2 {
-    void* entries;                        // 00  src: GUESS (medium)
-    int entryCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14114fe60_b2) == 0x10, "Struct_14114fe60_b2 layout");
-}
-
-namespace {
-// Struct_14114fe60_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14114fe60_bucket {
-    void* entries;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14114fe60_bucket) == 0x10, "Struct_14114fe60_bucket layout");
-}
-
-namespace {
 // Struct_14114fe60_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14114fe60_tbl {
     void* buckets;                        // 00  src: GUESS (medium)
@@ -106,11 +87,11 @@ extern "C" void sub_14114fe60(long long* tableRef /* src: GUESS (medium) */, __m
     long long hashB = (long long)h6 * 0x3442a5LL;
     unsigned key = hashB ^ hashA;
     unsigned idx = key % tbl->bucketCount;
-    Struct_14114fe60_bucket* bucket = &((Struct_14114fe60_bucket*)tbl->buckets)[(long long)(int)idx];
-    int cnt = bucket->count;
+    clib::hkArray* bucket = &((clib::hkArray*)tbl->buckets)[(long long)(int)idx];
+    int cnt = bucket->size;
     int found = 0;
     if (cnt > 0) {
-        char* data = (char*)bucket->entries;
+        char* data = (char*)bucket->data;
         Struct_14114fe60_p* p = (Struct_14114fe60_p*)data;
         int i = 0;
         while (*(char**)p != (char*)edgeRecA || p->vertexB != (char*)edgeRecB) {
@@ -126,11 +107,11 @@ extern "C" void sub_14114fe60(long long* tableRef /* src: GUESS (medium) */, __m
                 tbl = (Struct_14114fe60_tbl*)tableRef[0];
                 unsigned idx2 = key % tbl->bucketCount;
                 --tbl->entryCount;
-                Struct_14114fe60_b2* b2 = &((Struct_14114fe60_b2*)tbl->buckets)[(long long)(int)idx2];
-                int cnt2 = b2->entryCount;
+                clib::hkArray* b2 = &((clib::hkArray*)tbl->buckets)[(long long)(int)idx2];
+                int cnt2 = b2->size;
                 int dropIdx = 0;
                 if (cnt2 > 0) {
-                    char* d2 = (char*)b2->entries;
+                    char* d2 = (char*)b2->data;
                     Struct_14114fe60_p* scanRec = (Struct_14114fe60_p*)d2;
                     int k = 0;
                     int f2 = 0;
@@ -152,7 +133,7 @@ extern "C" void sub_14114fe60(long long* tableRef /* src: GUESS (medium) */, __m
                                 break;
                             }
                         }
-                        b2->entryCount = cnt2 - 1;
+                        b2->size = cnt2 - 1;
                         if (cnt2 - 1 != dropIdx) {
                             char* dst = (char*)&((Struct_14114fe60_d2_el*)d2)[(long long)dropIdx];
                             char* src = (char*)&((Struct_14114fe60_d2_el*)d2)[(long long)(cnt2 - 1)];

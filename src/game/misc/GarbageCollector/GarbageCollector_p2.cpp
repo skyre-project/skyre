@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "ref_release.h"
 #include "types/BSHandleRefObject.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESDataHandler.h"
 #include "types/BipedAnim.h"
@@ -49,57 +50,7 @@ struct Struct_DropUseOfNavMesh_a0 {
 };
 }
 
-namespace {
-// Struct_14064e290_garbageCollection: the part of an object this function uses; src: SHAPE (a view, used as GarbageCollection by the code it comes from or goes to, field names from there)
-struct Struct_14064e290_garbageCollection {
-    unsigned char _pad_0[0x80];
-    unsigned char queuedUniqueObjects[0x8];  // 80  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14064e290_garbageCollection) == 0x88, "Struct_14064e290_garbageCollection layout");
-}
-
-namespace {
-// Struct_14064e400_garbageCollection: the part of an object this function uses; src: SHAPE (a view, used as GarbageCollection by the code it comes from or goes to, field names from there)
-struct Struct_14064e400_garbageCollection {
-    unsigned char _pad_0[0x68];
-    unsigned char queuedBipedAnims[0x8];  // 68  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14064e400_garbageCollection) == 0x70, "Struct_14064e400_garbageCollection layout");
-}
-
-namespace {
-// Struct_14064e550_garbageCollection: the part of an object this function uses; src: SHAPE (a view, used as GarbageCollection by the code it comes from or goes to, field names from there)
-struct Struct_14064e550_garbageCollection {
-    unsigned char _pad_0[0xC8];
-    unsigned char queuedNavMeshes[0x8];  // C8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14064e550_garbageCollection) == 0xD0, "Struct_14064e550_garbageCollection layout");
-}
-
 struct TESDataHandler;
-
-namespace {
-// Struct_14064e290_dedupArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064e290_dedupArr {
-    void* storage;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14064e290_dedupArr) == 0x18, "Struct_14064e290_dedupArr layout");
-}
-
-namespace {
-// Struct_14064e400_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064e400_table {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064e400_table) == 0x18, "Struct_14064e400_table layout");
-}
 
 struct TESForm;
 extern "C" long _tls_index;
@@ -218,14 +169,6 @@ struct Obj {
 };
 }
 struct TESObjectREFR;
-namespace {
-// Struct_14064f140_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064f140_handle {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064f140_handle) == 0x2C, "Struct_14064f140_handle layout");
-}
 // 1402e4ac0
 namespace {
 struct RefGuard {
@@ -313,14 +256,14 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
     AutoMemContext tag(MC_GAME_SYSTEM);  // src: GUESS (medium) -- scope guard for the alloc tag
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     if (tls_collectGarbage) {
-        Struct_14064e290_dedupArr* dedupArr = (Struct_14064e290_dedupArr*)((Struct_14064e290_garbageCollection*)this->garbageCollection)->queuedUniqueObjects;  // src: GUESS (medium) -- de-duplicated pointer array
+        clib::BSTArray<void>* dedupArr = &this->garbageCollection->queuedUniqueObjects;  // src: GUESS (medium) -- de-duplicated pointer array
         unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of an equal entry, or -1
-        unsigned count = dedupArr->count;  // src: GUESS (medium) -- element count
+        unsigned count = dedupArr->size;  // src: GUESS (medium) -- element count
         unsigned i = 0;  // src: GUESS (low) -- scan index
         if (count) {
             while (matchIdx == 0xFFFFFFFFu) {
                 matchIdx = i;
-                if (((long long*)dedupArr->storage)[i] != *pendingItem) matchIdx = 0xFFFFFFFFu;
+                if (((long long*)dedupArr->data)[i] != *pendingItem) matchIdx = 0xFFFFFFFFu;
                 if (++i >= count) {
                     if (matchIdx != 0xFFFFFFFFu) break;
                     goto insert;
@@ -330,9 +273,9 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
         insert:
             long long item = *pendingItem;  // src: GUESS (medium) -- value to insert
             Functor_14064e290 functor = {vtbl_1417e16e8, (char*)dedupArr};  // src: GUESS (medium) -- growth functor for the array
-            unsigned idx = BSTArrayBase_AddUninitialized(&dedupArr->count, &functor, dedupArr->capacity, 8);  // src: GUESS (medium) -- slot index
+            unsigned idx = BSTArrayBase_AddUninitialized(&dedupArr->size, &functor, dedupArr->capacity, 8);  // src: GUESS (medium) -- slot index
             if (idx != 0xFFFFFFFFu) {
-                ((long long*)dedupArr->storage)[idx] = item;
+                ((long long*)dedupArr->data)[idx] = item;
                 if (item) _InterlockedIncrement((volatile long*)&((Struct_14064e290_pendingItem*)item)->refCount[0]);  // take a reference on the stored item
             }
             ((Struct_14064e290_pendingItem*)(*pendingItem))->backLink = 0;  // clear back link
@@ -364,14 +307,14 @@ unsigned GarbageCollector::DeferredRelease(volatile long** lockRef /* src: GUESS
     // Queue the held ref only when the per-thread flag is set and the global is not flagged.
     if (tls->collectGarbage &&
         (pSaveLoadGame == 0 || ((pSaveLoadGame)->globalFlags & 2) == 0)) {
-        Struct_14064e400_table* table = (Struct_14064e400_table*)((Struct_14064e400_garbageCollection*)this->garbageCollection)->queuedBipedAnims;  // src: GUESS (low)
+        clib::BSTArray<void>* table = &this->garbageCollection->queuedBipedAnims;  // src: GUESS (low)
         void* allocFunctor[2];  // src: GUESS (low)
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = table;
-        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&table->entryCount, allocFunctor,  // src: GUESS (low)
+        unsigned slot = BSTArrayBase_AddUninitialized(&table->size, allocFunctor,  // src: GUESS (low)
                                                       table->capacity, 8);  // src: GUESS (low)
         if (slot != 0xFFFFFFFFu) {
-            ((void**)table->entries)[slot] = (void*)*lockRef;
+            ((void**)table->data)[slot] = (void*)*lockRef;
             if (*lockRef)
                 _InterlockedIncrement(*lockRef);
         }
@@ -414,13 +357,13 @@ void GarbageCollector::RegisterHandle(long long* item /* src: GUESS (medium) */)
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     if (threadLocal->collectGarbage != 0) {
         long long entry = *item;  // src: GUESS (medium)
-        Struct_14064e400_table* handleArray = (Struct_14064e400_table*)((Struct_14064e550_garbageCollection*)this->garbageCollection)->queuedNavMeshes;  // src: GUESS (medium)
+        clib::BSTArray<void>* handleArray = &this->garbageCollection->queuedNavMeshes;  // src: GUESS (medium)
         void* allocCtx[2];  // src: GUESS (low)
         allocCtx[0] = vtbl_1417e16e8;
         allocCtx[1] = handleArray;
-        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&handleArray->entryCount, allocCtx, handleArray->capacity, 8);  // src: GUESS (medium)
+        unsigned slot = BSTArrayBase_AddUninitialized(&handleArray->size, allocCtx, handleArray->capacity, 8);  // src: GUESS (medium)
         if (slot != 0xffffffffu) {
-            ((long long*)handleArray->entries)[(unsigned long long)slot] = entry;
+            ((long long*)handleArray->data)[(unsigned long long)slot] = entry;
             if (entry != 0) _InterlockedIncrement((long*)&((Struct_14064e550_item*)entry)->refCount[0]);  // take a reference
         }
     }
@@ -699,10 +642,10 @@ char GarbageCollector::HasInvalidHandles() {
             if (bad)
                 break;
             char* handles = *(char**)(((char*)this->garbageCollection) + 0x38);  // src: GUESS (medium)
-            Struct_14064f140_handle* handle = 0;  // src: GUESS (medium)
+            TESObjectREFR* handle = 0;  // src: GUESS (medium)
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(handles + 4 * (size_t)i, &handle);
             char* ref = (char*)handle;  // src: GUESS (medium)
-            if (!handle || (handle->refCount & 0x3ff) <= 2 || ((bool (*)(TESObjectREFR* a))TESObjectREFR_GetRefPersists)((TESObjectREFR*)handle))
+            if (!handle || (handle->_refCount & 0x3ff) <= 2 || ((bool (*)(TESObjectREFR* a))TESObjectREFR_GetRefPersists)(handle))
                 bad = 1;
             RefGuard guard = {ref};  // src: GUESS (medium)
         }

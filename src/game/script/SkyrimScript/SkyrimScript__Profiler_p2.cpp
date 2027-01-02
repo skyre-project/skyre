@@ -1,8 +1,11 @@
 // SkyrimScript__Profiler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimScript__Profiler.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SkyrimScript__Profiler.cpp.
+#include "scatter_body.h"
 #include "record_of.h"
 #include "types/BSScript__Object.h"
+#include "types/_nested.h"
+#include "types/BSScript__IVirtualMachine.h"
 #include "polymorphic_object.h"
 #include "types/BSLog.h"
 #include "types/SkyrimScript__Profiler.h"
@@ -20,6 +23,7 @@
 #include <new>
 #include "types/Struct_140ff9ac0.h"
 #include <ctype.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "static_fixed_name.h"
@@ -50,15 +54,6 @@ struct Struct_1409c3260_slots40 {
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c3260_slots40) == 0x18, "Struct_1409c3260_slots40 layout");
-}
-
-namespace {
-// Struct_1409c49f0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c49f0_vtbl {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409c49f0_vtbl) == 0x60, "Struct_1409c49f0_vtbl layout");
 }
 
 namespace {
@@ -247,12 +242,6 @@ struct LogObj {
     }
 };
 
-struct HashNode {
-    unsigned int key;
-    unsigned int pad;
-    uint64_t val;
-    HashNode* next;
-};
 }
 namespace {
 // Struct_1409c3640_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -286,34 +275,9 @@ struct Guard_1409c3640 {  // src: GUESS (medium)
     }
 };
 }
-namespace {
-// Struct_1409c37c0_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c37c0_lockOwner {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c37c0_lockOwner) == 0x8, "Struct_1409c37c0_lockOwner layout");
-}
 extern "C" int BSTScatterTable_BSFixedString_u64_InsertOrAssign_c4eb0(SkyrimScript__Profiler* self48, const void* name, void* a, void* b);  // 1409c4eb0
 extern "C" void* DAT_1420bca30;
-namespace {
-// Struct_1409c3b60_vmSystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409c3b60_vmSystem {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c3b60_vmSystem) == 0xC, "Struct_1409c3b60_vmSystem layout");
-}
 struct SkyrimVM;
-namespace {
-// Struct_1409c3b60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c3b60_node {
-    long long handle;                    // 00  src: GUESS (medium)
-    long long log;                    // 08  src: GUESS (medium)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c3b60_node) == 0x18, "Struct_1409c3b60_node layout");
-}
 struct ScrapHeap;
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* alloc, void* p);  // 140cdfc60
 extern "C" bool BSTScatterTable_u64_u64_InsertOrAssign_c5050(void* table, const void* key, const void* val, void* out);  // 1409c5050
@@ -592,9 +556,9 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
     RecGuard recGuard(rec);
     if (rec) {
         SkyrimScript__HandlePolicy* mgr = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
-        Struct_1409c49f0_vtbl* vtbl = (Struct_1409c49f0_vtbl*)*(void**)mgr; // src: GUESS (medium)
+        SkyrimScript__HandlePolicy_vtbl* vtbl = (SkyrimScript__HandlePolicy_vtbl*)*(void**)mgr; // src: GUESS (medium)
         void* handle = ((BSScript__Object*)rec)->GetHandle(); // src: GUESS (medium)
-        ((void (*)(void *, void *, const char **))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->ConvertHandleToString)(mgr, handle, &strGuard.data);
+        ((void (*)(void *, void *, const char **))vtbl->ConvertHandleToString)(mgr, handle, &strGuard.data);
     }
 
     long long now = BSTimer_GetHighPrecisionTime(&this->timer, 0); // src: GUESS (medium)
@@ -628,7 +592,6 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
 }
 
 // sub_1409c5280  name: SkyrimScript::Profiler::ClearEntries  // src: GUESS (confidence: medium) (Destructor-only callers; clears a counted 0x18-byte element array at +0x20, frees storage via Memory)
-// sub_1409c5280: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1409c5280 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1409c5890(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
@@ -689,7 +652,6 @@ if (entry) {
 }
 
 // sub_1409c5400  name: SkyrimScript::Profiler::ClearEntries  // src: GUESS (confidence: medium) (Frees a counted 0x18-byte element array on self, nulls the header; both callers are Profiler destruc)
-// sub_1409c5400: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1409c5400 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1409c58b0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
@@ -729,21 +691,10 @@ void SkyrimScript__Profiler::RegisterStackForProfile(unsigned int formId /* src:
     Struct_1409c33f0* self /* src: GUESS (medium) */ = (Struct_1409c33f0*)this;
     SpinLockGuard guard((volatile unsigned long*)&self->lock[0]);  // src: GUESS (medium) scoped lock over the profiling table
 
-    unsigned int hash;  // src: GUESS (medium) hash of formId used as bucket index
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, formId);
-
-    // Look up an existing cached log entry for this formId
-    HashNode* table = (HashNode*)self->unk38;  // src: GUESS (medium) bucket array
-    if (table) {
-        HashNode* node = &table[hash & (self->unk1C - 1)];  // src: GUESS (medium) bucket head
-        for (bool done = (node->next == nullptr); !done; done = (node == (HashNode*)self->unk28)) {  // src: GUESS (low) chain end flag
-            if (node->key == formId) {
-                if (node->val != 0)
-                    return;
-                break;
-            }
-            node = node->next;
-        }
+    uint64_t value;
+    if (hash_map::TableOf<uint32_t, uint64_t>(self->map10).Find(formId, value)) {
+        if (value != 0)
+            return;
     }
 
     char buffer[0x104];  // src: GUESS (high) filled by sprintf_s with the log name
@@ -778,7 +729,7 @@ void SkyrimScript__Profiler::RegisterStackForProfile(unsigned int formId /* src:
 after_sanitize:
     LogObj* obj = new LogObj(buffer);  // src: GUESS (medium) logger object for this stack
     unsigned long long objBits = (unsigned long long)obj;  // src: GUESS (medium) holds LogObj pointer for the logger call
-    BSTScatterTable_InsertOrUpdate_c4d20((SkyrimScript__Profiler*)&self->unk18[0], &formId, &objBits);
+    BSTScatterTable_InsertOrUpdate_c4d20((SkyrimScript__Profiler*)&self->map10, &formId, &objBits);
 
     long long timestamp = BSTimer_GetHighPrecisionTime(&self->frameTimer[0], 0);  // src: GUESS (medium) current high-res timer ticks
     double diff = (double)(timestamp - (long long)self->unkA8) / (double)g_fTimerTicksPerMs;  // src: GUESS (medium) elapsed time since last stamp
@@ -799,9 +750,9 @@ unsigned long SkyrimScript__Profiler::UnregisterStackForProfile(unsigned int key
     Guard_1409c3640 g(((char*)self));  // src: GUESS (medium)
     unsigned bucketHash;  // hash of key, masked to bucket index (src: GUESS (low))
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&bucketHash, key);  // src: GUESS (low)
-    char* buckets = (char*)self->unk38;  // src: GUESS (medium)
+    char* buckets = (char*)self->map10.entries;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1409c3640_entry* entry = (Struct_1409c3640_entry*)(buckets + 0x18ULL * (bucketHash & (unsigned)((int)self->unk1C - 1)));  // src: GUESS (medium)
+        Struct_1409c3640_entry* entry = (Struct_1409c3640_entry*)(buckets + 0x18ULL * (bucketHash & (unsigned)((int)self->map10.capacity - 1)));  // src: GUESS (medium)
         bool hasNext = entry->next != nullptr;  // src: GUESS (medium)
         while (hasNext) {
             if (entry->stackId == key) {
@@ -821,7 +772,7 @@ unsigned long SkyrimScript__Profiler::UnregisterStackForProfile(unsigned int key
                 break;
             }
             entry = (Struct_1409c3640_entry*)entry->next;
-            hasNext = (char*)entry != (char*)self->unk28;
+            hasNext = (char*)entry != (char*)self->map10.sentinel;
         }
     }
     return result;
@@ -842,7 +793,7 @@ int SkyrimScript__Profiler::RegisterScriptForProfile(const char** name /* src: G
     u64 remaining;                          // src: GUESS (low)
     Struct_140ff9ac0* mm;                                              // src: GUESS (medium)
     Struct_140ff9ac0* builtObj;                                        // src: GUESS (medium)
-    Struct_1409c37c0_lockOwner* lockOwner;                                       // src: GUESS (medium)
+    clib::BSSpinLock* lockOwner;                                       // src: GUESS (medium)
     unsigned nameHash;                                     // src: GUESS (medium)
     Struct_140ff9ac0* entryTmp;                                        // src: GUESS (low)
     Struct_140ff9ac0* resultTmp;                                       // src: GUESS (low)
@@ -851,18 +802,18 @@ int SkyrimScript__Profiler::RegisterScriptForProfile(const char** name /* src: G
 
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEull;
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(guard, &table->lock[0]);
-    subTable = (SkyrimScript__Profiler*)&table->unk48[0];
+    subTable = (SkyrimScript__Profiler*)SCATTER_BODY(&table->scriptTable);
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&nameHash, (unsigned long long)*name);
-    buckets = (char*)table->scriptTableEntries;
+    buckets = (char*)table->scriptTable.entries;
     if (!buckets)
         goto L8;
-    node = (const char**)(buckets + 0x18ull * (nameHash & (unsigned)(table->scriptTableCapacity - 1)));
+    node = (const char**)(buckets + 0x18ull * (nameHash & (unsigned)(table->scriptTable.capacity - 1)));
     if (!node[2])
         goto L8;
     nameKey = *name;
     while (*node != nameKey) {
         node = (const char**)node[2];
-        if (node == (const char**)table->scriptTableChainEnd)
+        if (node == (const char**)table->scriptTable.sentinel)
             goto L8;
     }
     if (node[1]) {
@@ -900,7 +851,7 @@ L18:
     resultTmp = builtObj;
     result = BSTScatterTable_BSFixedString_u64_InsertOrAssign_c4eb0(subTable, name, &resultTmp, &entryTmp);
 L24:
-    lockOwner = (Struct_1409c37c0_lockOwner*)guard[0];
+    lockOwner = (clib::BSSpinLock*)guard[0];
     if (lockOwner) {
         _mm_lfence();
         result = GetCurrentThreadId();
@@ -926,31 +877,20 @@ L24:
 void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: GUESS (medium) */) {
     SKD_FN(1409c3b60);
   VmRef vm;
-  Struct_1409c3b60_vmSystem* vmSystem = (Struct_1409c3b60_vmSystem*)GameVM_pInstance->impl; // src: GUESS (low)
+  BSScript__IVirtualMachine* vmSystem = GameVM_pInstance->impl; // src: GUESS (low)
   if (vmSystem)
-    _InterlockedIncrement((volatile long*)&vmSystem->refCount);
+    _InterlockedIncrement((volatile long*)&vmSystem->_refCount);
   vm.p = (char*)vmSystem;
   long long vmgr = (*(long long (**)(char*))(*(char**)vmSystem + 0x168))((char*)vmSystem); // src: GUESS (low)
   if (handle == (*(long long (**)(long long))(*(long long*)vmgr + 0x18))(vmgr))
     return;
 
   LockGuard lock((char*)&this->lock);
-  char* objTable = (char*)&((Struct_1409c33f0*)this)->unk78[0]; // src: GUESS (medium)
-  unsigned hash; // src: GUESS (medium)
-  ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, handle);
-  char* entries = (char*)this->objectLogs.entries; // src: GUESS (low)
-  if (entries) {
-    Struct_1409c3b60_node* node = (Struct_1409c3b60_node*)(entries + 0x18LL * (hash & (this->objectLogs.capacity - 1))); // src: GUESS (low)
-    bool atEnd = node->next == 0; // src: GUESS (low)
-    while (!atEnd) {
-      if (node->handle == handle) {
-        if (node->log)
-          return;
-        break;
-      }
-      node = (Struct_1409c3b60_node*)node->next;
-      atEnd = (long long*)node == (long long*)this->objectLogs.sentinel;
-    }
+  char* objTable = (char*)SCATTER_BODY(&((Struct_1409c33f0*)this)->map70); // src: GUESS (medium)
+  long long value;
+  if (hash_map::TableOf<uint64_t, long long>(this->objectLogs).Find(handle, value)) {
+      if (value)
+        return;
   }
 
   NameStr name;

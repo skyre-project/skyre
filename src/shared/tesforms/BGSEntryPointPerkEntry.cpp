@@ -2,6 +2,7 @@
 // Layout: types/BGSEntryPointPerkEntry.h
 #include "polymorphic_object.h"
 #include "types/BSHandleRefObject.h"
+#include "types/_nested.h"
 #include "types/TESBoundObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -21,29 +22,6 @@
 #include "types/TESCondition.h"
 #include "array_element.h"
 
-namespace {
-// Struct_140398120_conditionData: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140398120_conditionData {
-    unsigned long long count;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140398120_entryData: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140398120_entryData {
-    unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
-};
-}
-
-namespace {
-// Struct_1403960d0_created: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403960d0_created {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403960d0_created) == 0x2C, "Struct_1403960d0_created layout");
-}
 extern "C" char DAT_141857280[];
 extern "C" char DAT_141857148[];
 struct Node;
@@ -142,7 +120,6 @@ extern "C" void sub_14069f950(char* a);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140396030  name: BGSEntryPointPerkEntry::~BGSEntryPointPerkEntry  // src: GUESS (confidence: medium) (resets vtable to base then frees array at +0x20 and releases object at +0x18; class name from the ex)
-// BGSEntryPointPerkEntry dtor: free array at +0x20, release object at +0x18, reset to BGSPerkEntry vtable.
 void** BGSEntryPointPerkEntry::Destruct() {
     SKD_FN(140396030);
     *(void***)this = (void**)BGSEntryPointPerkEntry_vftable;
@@ -185,13 +162,13 @@ unsigned int BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int numArgs 
             if (checkFn((char*)item)) {
                 TESObjectREFR* cur = (TESObjectREFR*)spTempConditionsRefG;  // src: GUESS (low)
                 if (!cur) {
-                    Struct_1403960d0_created* created = (Struct_1403960d0_created*)new HelperObj();  // src: GUESS (low)
+                    TESObjectREFR* created = (TESObjectREFR*)new HelperObj();  // src: GUESS (low)
                     TESObjectREFR* old = (TESObjectREFR*)spTempConditionsRefG;  // src: GUESS (low)
                     if (((char*)old) != (char*)created) {
                         if (created) {
-                            _InterlockedIncrement((volatile long*)&created->refCount);
+                            _InterlockedIncrement((volatile long*)&created->_refCount);
                         }
-                        cur = (TESObjectREFR*)created;
+                        cur = created;
                         spTempConditionsRefG = (char*)created;
                         if (old) {
                             BSHandleRefObject* refBase = &static_cast<BSHandleRefObject&>(*old);  // src: GUESS (low)
@@ -207,7 +184,7 @@ unsigned int BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int numArgs 
                 cur->SetObjectReference(item);
                 target = (TESObjectREFR*)spTempConditionsRefG;
             } else {
-                target = (TESObjectREFR*)(char*)item->AsReference2();
+                target = item->AsReference2();
             }
         }
         Script_ClearCachedValues();
@@ -375,7 +352,7 @@ void BGSEntryPointPerkEntry::ApplyPerkEntry(Actor* apActor /* name src: FO4_PDB 
 }
 
 // sub_140398120  name: BGSEntryPointPerkEntry::~BGSEntryPointPerkEntry  // src: COMMONLIB (vtable slot 0x3: ~BGSEntryPointPerkEntry() override)
-// sub_140398120: BGSEntryPointPerkEntry scalar deleting dtor (array + owned ptr teardown, optional delete)
+// sub_140398120: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEntryPointPerkEntry* BGSEntryPointPerkEntry::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140398120);
     // Reset vtable to the base-class value before tearing down members.
@@ -384,14 +361,14 @@ BGSEntryPointPerkEntry* BGSEntryPointPerkEntry::DeletingDtor(unsigned int flags 
     char* conditionData = *(char**)(&this->conditions);  // src: GUESS (medium)
     if (conditionData) {
         unsigned long long* header = (unsigned long long*)(conditionData - 8);  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(conditionData, 8, ((Struct_140398120_conditionData*)conditionData)[-1].count, (void (*)(void*))TESCondition_dtor);
+        CRT_EHVectorDestructorIterator(conditionData, 8, (unsigned long long)((TESCondition*)conditionData)[-1].head, (void (*)(void*))TESCondition_dtor);
         operator_delete_array_sized(header, 8 * *header + 8);
     }
     BGSEntryPointFunctionData* functionData = this->functionData;
     if (functionData)
         ((void (*)(void*, int))(*(BGSEntryPointFunctionData_vtbl**)(functionData))->__vecDelDtor)(functionData, 1);
     *(unsigned short*)(&this->entryData) = 0;
-    ((Struct_140398120_entryData*)(&this->entryData))->unk02 = 0;
+    (&this->entryData)->numArgs = 0;
     *(void**)(&this->conditions) = 0;
     this->functionData = 0;
     // Restore the base vtable so the dtor chain sees a consistent object.

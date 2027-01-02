@@ -2,33 +2,7 @@
 // sub_14064a680: releases handle and resets three embedded function objects
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14064a680_owner0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064a680_owner0 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064a680_owner0) == 0x40, "Struct_14064a680_owner0 layout");
-}
-
-namespace {
-// Struct_14064a680_owner1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064a680_owner1 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064a680_owner1) == 0x40, "Struct_14064a680_owner1 layout");
-}
-
-namespace {
-// Struct_14064a680_owner2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064a680_owner2 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064a680_owner2) == 0x40, "Struct_14064a680_owner2 layout");
-}
+#include "types/std__function.h"
 
 namespace {
 // Struct_14064a680_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -58,25 +32,25 @@ extern "C" void sub_14064a680(Struct_14064a680_self* self /* src: GUESS (medium)
             (*(void (**)(void*, int*, int*))(*(char**)func0 + 0x10))(func0, &key, &zeroValue);
             void* func0Reloaded = self->resultCallback;  // src: GUESS (low)
             if (func0Reloaded) {
-                Struct_14064a680_owner0* owner0 = (Struct_14064a680_owner0*)&self->resultCallbackStorage;  // src: GUESS (low)
+                std__function* owner0 = (std__function*)&self->resultCallbackStorage;  // src: GUESS (low)
                 (*(void (**)(void*, bool))(*(char**)func0Reloaded + 0x20))(func0Reloaded, func0Reloaded != (void*)owner0);
-                owner0->callback = nullptr;
+                owner0->impl = nullptr;
             }
         }
     }
 
-    Struct_14064a680_owner1* owner1 = (Struct_14064a680_owner1*)&self->unk48;  // src: GUESS (low)
-    void* func1 = owner1->callback;  // src: GUESS (medium)
+    std__function* owner1 = (std__function*)&self->unk48;  // src: GUESS (low)
+    void* func1 = owner1->impl;  // src: GUESS (medium)
     if (func1) {
         (*(void (**)(void*, bool))(*(char**)func1 + 0x20))(func1, func1 != (void*)owner1);
-        owner1->callback = nullptr;
+        owner1->impl = nullptr;
     }
 
-    Struct_14064a680_owner2* owner2 = (Struct_14064a680_owner2*)&self->unk88;  // src: GUESS (low)
-    void* func2 = owner2->callback;  // src: GUESS (medium)
+    std__function* owner2 = (std__function*)&self->unk88;  // src: GUESS (low)
+    void* func2 = owner2->impl;  // src: GUESS (medium)
     if (func2) {
         (*(void (**)(void*, bool))(*(char**)func2 + 0x20))(func2, func2 != (void*)owner2);
-        owner2->callback = nullptr;
+        owner2->impl = nullptr;
     }
 
     *(int64_t*)&self->requestHandle = -1;

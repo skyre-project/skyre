@@ -2,18 +2,10 @@
 // sub_14153abb0: init two globals via sub_14101c660 / sub_1410155b0, then tail-call sub_141520cb0(DAT_143436250).
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/ScreenSplatter.h"
 struct BSGraphics__State;
 struct BSShaderAccumulator;
 struct NiCamera;
-
-namespace {
-// Struct_14153abb0_DAT_1431a5000: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14153abb0_DAT_1431a5000 {
-    unsigned char _pad_0[0x10];
-    void* camera;  // 10  src: GUESS (low) (field of ScreenSplatter)
-};
-static_assert(sizeof(Struct_14153abb0_DAT_1431a5000) == 0x18, "Struct_14153abb0_DAT_1431a5000 layout");
-}
 
 extern "C" char DAT_1433363a0[];
 extern "C" char DAT_143335600[];
@@ -26,7 +18,7 @@ extern "C" long long BSShaderAccumulator_ResetAccumulator(BSShaderAccumulator* v
 
 extern "C" long long sub_14153abb0() {
     // sub_14101c660 = BSGraphics::State::SetCameraData
-    BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, (NiCamera*)((Struct_14153abb0_DAT_1431a5000*)g_ScreenSplatter_Init_pScreenSplatter)->camera, 0);
+    BSGraphics_State_SetCameraData((BSGraphics__State*)g_BSGraphics_State, (NiCamera*)((ScreenSplatter*)g_ScreenSplatter_Init_pScreenSplatter)->camera, 0);
     // sub_1410155b0 = BSGraphics::Renderer::SetRenderTarget
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0, 3, 0);
     return BSShaderAccumulator_ResetAccumulator((BSShaderAccumulator*)g_pBSShaderAccumulator_6);

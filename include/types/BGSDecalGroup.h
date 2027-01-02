@@ -19,5 +19,7 @@ struct BGSDecalGroup {
     uint8_t permanentGroup;                  // 00  // src: FO4_PDB (confidence: high) BGSDecalGroup::bPermanentGroup (passed to the decal removal for each id in RemoveAllDecals)
     unsigned char _pad_1[0x7];
     clib::BSTArray<void> decalGroups;         // 08  BSTArray  // src: FO4_PDB (confidence: high) BGSDecalGroup::kDecalGroupA (id array walked and freed in RemoveAllDecals) // size: src: FO4_PDB (confidence: high) BGSDecalGroup::kDecalGroupA.iSize (loop bound over the ids, cleared when the array is freed)
+    clib::BSTArray<void> pendingDecals;       // 20  src: FO4_PDB (confidence: medium) BGSDecalGroup::PendingDecalsA
 };
+static_assert(sizeof(BGSDecalGroup) == 0x38, "BGSDecalGroup layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(BGSDecalGroup, decalGroups.size) == 0x18, "BGSDecalGroup layout");

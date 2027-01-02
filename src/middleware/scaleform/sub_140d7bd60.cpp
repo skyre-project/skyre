@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Release refcounted entries (stride 0x20, state -2 = released) of *a1, free via DAT_143275ae0 vtbl+0x60, clear *a1.
 #include "types/GString__DataDesc.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -32,21 +33,12 @@ struct Struct_140d7bd60_LL {
 };
 }
 
-namespace {
-// Struct_140d7bd60_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7bd60_result {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7bd60_result) == 0x10, "Struct_140d7bd60_result layout");
-}
-
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140d7bd60(long long* table /* src: GUESS (low) */) {
-    Struct_140d7bd60_result* result = (Struct_140d7bd60_result*)(*table);
+    GHashSetBase__TableType* result = (GHashSetBase__TableType*)(*table);
     if (result) {
         char* cursor = nullptr;
-        long long remaining = result->sizeMask + 1;
+        long long remaining = (long long)result->SizeMask + 1;
         do {
             long long entries = *table;
             if (((Struct_140d7bd60_cursor*)((char*)cursor + entries))->nextIndex != -2) {
@@ -57,7 +49,7 @@ extern "C" long long sub_140d7bd60(long long* table /* src: GUESS (low) */) {
             cursor += 0x20;
             --remaining;
         } while (remaining);
-        result = (Struct_140d7bd60_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *table));
+        result = (GHashSetBase__TableType*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *table));
         *table = 0;
     }
     return (long long)result;

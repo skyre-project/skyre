@@ -7,19 +7,10 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_141099760_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141099760_unk10 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141099760_unk10) == 0x10, "Struct_141099760_unk10 layout");
-}
-
-namespace {
 // Struct_141099760_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141099760_refObj {
     unsigned char _pad_0[0x10];
-    Struct_141099760_unk10* refBase;      // 10  src: GUESS (low)
+    NiRefObject* refBase;      // 10  src: GUESS (low)
     int refCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };

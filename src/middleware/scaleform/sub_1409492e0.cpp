@@ -6,8 +6,10 @@
 #include <stddef.h>
 #include <string.h>
 #include "types/MemoryManager.h"
+#include "types/MagicItem.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 namespace {
 // Struct_1409492e0_DAT_1420aefb8: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,18 +18,6 @@ struct Struct_1409492e0_DAT_1420aefb8 {
     char* stringValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409492e0_DAT_1420aefb8) == 0x10, "Struct_1409492e0_DAT_1420aefb8 layout");
-}
-
-namespace {
-// Struct_1409492e0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of MagicItem, field names from there)
-struct Struct_1409492e0_a2 {
-    unsigned char _pad_0[0x58];
-    void* effects;  // 58
-    unsigned char _pad_60[0x8];
-    unsigned int effectCount;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1409492e0_a2) == 0x70, "Struct_1409492e0_a2 layout");
 }
 
 namespace {
@@ -147,14 +137,14 @@ __forceinline void BSString_Set(BSString* str, const char* src) {
 }
 }  // namespace
 
-extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: GUESS (low) */, BSString* descriptionOut /* src: GUESS (low) */) {
+extern "C" void sub_1409492e0(void* a1, MagicItem* magicItem /* src: GUESS (low) */, BSString* descriptionOut /* src: GUESS (low) */) {
     (void)a1;
     bool hasPrev = false;
     uint32_t idx = 0;
     Struct_1409492e0_eff* eff = nullptr;
     if (magicItem) {
-        if (magicItem->effectCount > 0)
-            eff = (Struct_1409492e0_eff*)*(char**)magicItem->effects;
+        if (magicItem->effects.size > 0)
+            eff = (Struct_1409492e0_eff*)*(char**)magicItem->effects.data;
         else
             eff = nullptr;
         idx = 1;
@@ -260,20 +250,14 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                         const char* unitStr;
                         if (d >= 3600.0f) {
                             d = d * 0.00027777778f;
-                            float fl = (float)(int)d;
-                            if (d - fl < 0.0f)
-                                fl = fl - 1.0f;
+                            float fl = RoundDown(d);
                             unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHour_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHours_Setting)->stringValue;
                         } else if (d >= 60.0f) {
                             d = d * 0.016666668f;
-                            float fl = (float)(int)d;
-                            if (d - fl < 0.0f)
-                                fl = fl - 1.0f;
+                            float fl = RoundDown(d);
                             unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMin_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMins_Setting)->stringValue;
                         } else {
-                            float fl = (float)(int)d;
-                            if (d - fl < 0.0f)
-                                fl = fl - 1.0f;
+                            float fl = RoundDown(d);
                             unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySec_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySecs_Setting)->stringValue;
                         }
                         crt_sprintf_s_18990(source, 0x800, " %s%.0f%s %s", g_strFontFaceEverywhereMediumFontSize20Color, (double)d, g_strFont, unitStr);
@@ -283,8 +267,8 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                     hasPrev = true;
                 }
 
-                if (idx < magicItem->effectCount)
-                    eff = (Struct_1409492e0_eff*)((char**)magicItem->effects)[idx];
+                if (idx < magicItem->effects.size)
+                    eff = (Struct_1409492e0_eff*)((char**)magicItem->effects.data)[idx];
                 else
                     eff = nullptr;
                 ++idx;

@@ -82,7 +82,7 @@ typedef size_t (*sub_100000000000001dc_fn)(void*, size_t, size_t, void*);
 extern "C" __declspec(dllimport) long long sub_1417c86b0_xsgetn(void*, void*, long long);
 
 // sub_140a74970  name: basic_filebuf::~basic_filebuf  // src: GUESS (confidence: medium) (calls a destructor helper, then frees 0x98 bytes when flags bit 0 is set)
-// Calls sub_140a74560(this); if (flags & 1) sub_1415a743c(this, 0x98); returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 basic_filebuf* basic_filebuf::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a74970);
     std_basic_filebuf_char_dtor(this);  // src: GUESS (low)

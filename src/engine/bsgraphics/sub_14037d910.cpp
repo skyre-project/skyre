@@ -24,10 +24,10 @@ extern "C" char DAT_141840898[];
 extern "C" char sub_14037d910() {
     Struct_14037d910_lightingComposite* lightingComposite = (Struct_14037d910_lightingComposite*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISLightingComposite);  // src: GUESS (medium)
     lightingComposite->isEnabled = (lightingComposite->isEnabled == 0);
-    const char* stateText = str_OFF;  // src: GUESS (medium)
+    const char* stateText = str_ON;  // src: GUESS (medium)
     lightingComposite = (Struct_14037d910_lightingComposite*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISLightingComposite);
-    if (lightingComposite->isEnabled)
-        stateText = str_ON;
+    if (!lightingComposite->isEnabled)
+        stateText = str_OFF;
     ConsoleLog_PrintLine(g_pConsoleLog, str_LightingCompositeIsNowS, stateText);
     return 1;
 }

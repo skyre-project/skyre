@@ -32,15 +32,6 @@ static_assert(sizeof(Struct_140876fc0_cursor) == 0x38, "Struct_140876fc0_cursor 
 }
 
 namespace {
-// Struct_140876fc0_newSrc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140876fc0_newSrc {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140876fc0_newSrc) == 0x10, "Struct_140876fc0_newSrc layout");
-}
-
-namespace {
 // Struct_140876fc0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140876fc0_arr {
     Struct_140876fc0_unk00_el* entries;   // 00  src: GUESS (medium)
@@ -116,7 +107,7 @@ extern "C" unsigned long long sub_140876fc0(Struct_140876fc0_arr* arr /* src: GU
     volatile long* oldSrc = (volatile long*)arr->aimController;  // src: GUESS (medium)
     if (oldSrc != (volatile long*)newSrc) {
         if (newSrc)
-            _InterlockedIncrement((volatile long*)((Struct_140876fc0_newSrc*)newSrc)->refCount);
+            _InterlockedIncrement((volatile long*)&((CombatProjectileAimController*)newSrc)->_refCount);
         *(unsigned long long*)&arr->aimController = newSrc;
         if (oldSrc) {
             newSrc = (unsigned)_InterlockedExchangeAdd(oldSrc + 2, -1);

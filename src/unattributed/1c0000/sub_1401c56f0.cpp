@@ -1,6 +1,7 @@
 // name: ReleaseAndClearEntries  // src: GUESS (confidence: medium) (iterates 0x18-stride entries calling releaseFn, drops refcounts on owners, then zeroes the array und)
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <intrin.h>
 // Releases array entries at table+0x20 (stride 0x18, count at table+4), optionally clears the table under lock.
 #include <windows.h>
@@ -38,23 +39,10 @@ struct Struct_1401c56f0_owner {
 static_assert(sizeof(Struct_1401c56f0_owner) == 0x18, "Struct_1401c56f0_owner layout");
 }
 
-namespace {
-// Struct_1401c56f0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401c56f0_table {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (medium)
-    int freeIndex;                          // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x10];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401c56f0_table) == 0x28, "Struct_1401c56f0_table layout");
-}
-
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
-extern "C" void sub_1401c56f0(Struct_1401c56f0_table* table /* src: GUESS (medium) */,
+extern "C" void sub_1401c56f0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */,
                               void (*releaseFn)(void*, void*) /* src: GUESS (medium) */,
                               bool clearTable /* src: GUESS (high) */) {
     Struct_1401c56f0_entries* entries = (Struct_1401c56f0_entries*)table->entries;  // src: GUESS (medium)
@@ -94,10 +82,10 @@ extern "C" void sub_1401c56f0(Struct_1401c56f0_table* table /* src: GUESS (mediu
             count = 0;
             table->entries = 0;
         }
-        table->freeCount = count;
-        table->freeIndex = count;
+        table->free = count;
+        table->good = count;
     } else {
         *(long long*)&table->capacity = 0;
-        table->freeIndex = 0;
+        table->good = 0;
     }
 }

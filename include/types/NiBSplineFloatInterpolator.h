@@ -135,8 +135,6 @@ struct NiBSplineFloatInterpolator : public NiBSplineInterpolator {
 
     // flat union member was: const NiBSplineFloatInterpolator_vtbl* vtbl;  // classhdr: vtable access
 
-    void* splineData;                         // 20  // src: GUESS (confidence: high) (passed as the NiBSplineData to the value evaluation in Update)
-    uint64_t basisData;                       // 28  std::uint64_t  // src: GUESS (confidence: high) (passed to GetValueDegree3, which builds the degree 3 basis from it)
     float floatValue;                         // 30  // src: FNV_XBOX_PDB
     uint32_t floatCPHandle;                   // 34  std::uint32_t  // src: FNV_XBOX_PDB
 

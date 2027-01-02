@@ -2,6 +2,7 @@
 // sub_140a485f0: Papyrus ObjectReference.Say / topic info dialogue dispatch
 #include "default_objects.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/AIProcess.h"
 #include "types/DialogueItem.h"
 #include "types/Actor.h"
 #include "types/TESTopic.h"
@@ -13,40 +14,11 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-namespace {
-// Struct_140a485f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a485f0_unk00 {
-    unsigned char _pad_0[0x200];
-    unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a485f0_unk00) == 0x208, "Struct_140a485f0_unk00 layout");
-}
-
-// Opaque_140a485f0_actorProc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a485f0_actorProc;
-
 // Opaque_140a485f0_dialogueData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a485f0_dialogueData;
 
 // Opaque_140a485f0_refPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a485f0_refPtr;
-
-namespace {
-// Struct_140a485f0_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a485f0_actor {
-    Struct_140a485f0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0xC];
-    unsigned int formID;  // 14  src: GUESS (low) (field of Actor)
-    unsigned char _pad_18[0xB0];
-    unsigned int stateFlags;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x2C];
-    void* actorProc;  // F8  src: GUESS (low)
-    unsigned char _pad_100[0x10];
-    unsigned int voiceTimer;  // 110  src: GUESS (low) (field of Actor)
-    unsigned char _pad_114[0x4];
-};
-static_assert(sizeof(Struct_140a485f0_actor) == 0x118, "Struct_140a485f0_actor layout");
-}
 
 typedef uint64_t u64;
 struct VObj;
@@ -113,26 +85,26 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
             dialogueData = nullptr;
         }
 
-        Struct_140a485f0_actor* actor = nullptr;  // src: GUESS (medium)
+        Actor* actor = nullptr;  // src: GUESS (medium)
         if (speaker->formType == FormType::kActorCharacter)
-            actor = (Struct_140a485f0_actor*)speaker;
+            actor = (Actor*)speaker;
 
         if (actor) {
-            if (actor->actorProc &&
+            if (actor->currentProcess &&
                 !((TESObjectREFR*)actor)->IsDead(true)) {
-                actor->voiceTimer = 0xBF800000u;
-                AIProcess_ClearLipAnim((char*)actor->actorProc, (char*)actor);
-                AIProcess_ClearDialogTarget((char*)actor->actorProc);
+                actor->voiceTimer = -1.0f;
+                AIProcess_ClearLipAnim((char*)actor->currentProcess, (char*)actor);
+                AIProcess_ClearDialogTarget((char*)actor->currentProcess);
                 if (!Actor_GetCurrentProcessType((char*)actor)) {
                     unsigned int handleValue = 0;  // src: GUESS (low)
-                    unsigned* handlePtr = AIProcess_GetCurrentHeadTrackTarget((char*)actor->actorProc, &handleValue, 2);  // src: GUESS (low)
+                    unsigned* handlePtr = AIProcess_GetCurrentHeadTrackTarget((char*)actor->currentProcess, &handleValue, 2);  // src: GUESS (low)
                     {
                         RefGuard guard;  // src: GUESS (low)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handlePtr, &guard.p);
-                        AIProcess_ClearScriptHeadTrackTarget((char*)actor->actorProc, 0);
+                        AIProcess_ClearScriptHeadTrackTarget((char*)actor->currentProcess, 0);
                         Opaque_140a485f0_refPtr* refPtr = (Opaque_140a485f0_refPtr*)guard.p;  // src: GUESS (low)
-                        AIProcess_SetActionHeadtrackTarget((char*)actor->actorProc, (char*)refPtr);
-                        AIProcess_ClearGreetingInfoData((char*)actor->actorProc);
+                        AIProcess_SetActionHeadtrackTarget((char*)actor->currentProcess, (char*)refPtr);
+                        AIProcess_ClearGreetingInfoData((char*)actor->currentProcess);
                     }
                 } else {
                     if (useOverride) {
@@ -142,15 +114,15 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
                         outParam.f8 = 0;
                         Actor_VoiceSoundFunctionEx((char*)actor, &outParam, topicInfo, (char*)actor, dialogueData, false, false, true);
                         Actor_SayToCallBack(actor->formID, true);
-                        (*(void (**)(char*))(actor->vtbl)->unk200)((char*)actor);
+                        (*(void (**)(char*))&((*(Actor **)actor))->equippedWeight)((char*)actor);
                         return;
                     }
                 }
 
                 if (PlayerCharacter_IsSleepingorResting(g_pPlayer) ||
                     Actor_GetProcessLevel_af250((char*)actor) ||
-                    (Actor_GetEssential((char*)actor, true) && (actor->stateFlags & 0x1E00000u) == 0xE00000u)) {
-                    DialogueItem* dialogueObj = topicInfo->CreateDialogueItem((Actor*)actor, nullptr, nullptr, nullptr, nullptr);  // src: GUESS (low)
+                    (Actor_GetEssential((char*)actor, true) && (actor->actorState1.lifeState & 0x1E00000u) == 0xE00000u)) {
+                    DialogueItem* dialogueObj = topicInfo->CreateDialogueItem(actor, nullptr, nullptr, nullptr, nullptr);  // src: GUESS (low)
                     if (dialogueObj) {
                         DialogueItem_FirstResponse(dialogueObj);
                         DialogueItem_RunResult(dialogueObj, 0, false);
@@ -159,10 +131,10 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
                         operator_delete_sized(dialogueObj, 0x48);
                     }
                 } else {
-                    AIProcess_ProcessGreet_e9d90((long long)actor->actorProc, (long long*)actor, topicInfo, 0, false, false, true, true);
+                    AIProcess_ProcessGreet_e9d90((long long)actor->currentProcess, (long long*)actor, topicInfo, 0, false, false, true, true);
                 }
             } else {
-                Opaque_140a485f0_actorProc* actorProc = (Opaque_140a485f0_actorProc*)actor->actorProc;  // src: GUESS (low)
+                AIProcess* actorProc = actor->currentProcess;  // src: GUESS (low)
                 if (actorProc)
                     sub_1406f1bd0((char*)actorProc, nullptr);
             }

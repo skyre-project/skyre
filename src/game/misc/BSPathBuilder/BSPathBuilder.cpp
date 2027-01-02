@@ -2,6 +2,9 @@
 // Layout: types/BSPathBuilder.h
 #include "mem_context.h"
 #include "types/Pathing.h"
+#include "types/NiPoint3.h"
+#include "engine_views.h"
+#include "types/_nested.h"
 #include "types/IPathBuilderTracker.h"
 #include "types/BSPathingDoor.h"
 #include "ref_release.h"
@@ -31,7 +34,7 @@
 #include <xmmintrin.h>
 #include "types/BSNavmeshSearchFilters.h"
 #include <new>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "types/BSPathingLocation.h"
 #include "types/BSPathManager.h"
@@ -41,14 +44,6 @@
 #include "types/Struct_1411f6c20.h"
 #include "types/Struct_CombatNavmeshSearchT_unk28_el_2.h"
 #include <string.h>
-
-namespace {
-// Struct_141204570_aspRequest: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141204570_aspRequest {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1404fae40_a0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -170,26 +165,6 @@ struct Struct_141204d70_arr2Data {
     void* door;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141204d70_arr2Data) == 0x8, "Struct_141204d70_arr2Data layout");
-}
-
-namespace {
-// Struct_141208400_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141208400_elem {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141208400_elem) == 0x10, "Struct_141208400_elem layout");
-}
-
-namespace {
-// Struct_141204d70_arr1Data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141204d70_arr1Data {
-    void* startInfo;                        // 00  src: GUESS (medium)
-    void* nextInfo;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141204d70_arr1Data) == 0x10, "Struct_141204d70_arr1Data layout");
 }
 
 namespace {
@@ -335,17 +310,9 @@ extern "C" char DAT_1420d42a8;
 extern "C" char DAT_141ac2be0[];
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" char DAT_141abd2d8[];
-extern "C" void* DAT_143350938;
-extern "C" int DAT_143350940;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" long long* BSPathingRequest_GetSingleton(void);  // 1411cc020
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_1417b5d40();
 namespace {
 struct ScrapArr {  // BSScrapArray<12-byte element>
     void* alloc;
@@ -360,15 +327,7 @@ struct AllocFunctor {
 };
 
 inline long long* GetTracker() {
-    if (BSPathBuilder_GetNullPathTracker_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&BSPathBuilder_GetNullPathTracker_guard);
-        if (BSPathBuilder_GetNullPathTracker_guard == -1) {
-            g_NullPathBuilderTracker = NullPathBuilderTracker_vftable;
-            crt_atexit(sub_1417b5d40);
-            crt_Init_thread_footer(&BSPathBuilder_GetNullPathTracker_guard);
-        }
-    }
-    return (long long*)&g_NullPathBuilderTracker;
+    return (long long*)GetNullPathBuilderTracker();
 }
 }
 extern "C" char vtbl_1417efb40[];
@@ -454,7 +413,7 @@ struct OutArray {
 };
 
 }
-static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float Sqrt(float x) { return sqrtf(x); }
 extern "C" char DAT_1420d42d0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_1420d40c0;
@@ -519,7 +478,7 @@ inline void FreeElems(ScrapArr_141205d20& a) {
 }
 // path-node table of the request: 0x38-byte nodes behind a small-array header at +0x10
 inline char* NodeBase(BSPathBuilder* a1) {
-    Struct_141204a20* h = a1->solution;
+    Struct_141204a20* h = (Struct_141204a20 *)a1->solution;
     return ((int)h->virtualNodeCapacity >= 0) ? (char*)h->virtualNodes : (char*)&h->virtualNodes;
 }
 inline void Log(char* a1, const char* msg) {
@@ -730,15 +689,6 @@ struct AStarSolver {
 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" unsigned int DAT_14369a278;
-namespace {
-// Struct_141207b30_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141207b30_old {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141207b30_old) == 0xC, "Struct_141207b30_old layout");
-}
 namespace {
 // Struct_141207b30_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141207b30_out {
@@ -910,10 +860,6 @@ struct FilterAdapter {
 struct IPathSmootherRayCast;
 struct NiPoint3;
 struct PathSmootherRayCastUsePreferredTris;
-// Opaque_141209dd0_extra2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141209dd0_extra2;
-// Opaque_141209dd0_extra3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141209dd0_extra3;
 // Opaque_141209dd0_extra4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141209dd0_extra4;
 // Opaque_141209dd0_extra5: an object the code only passes on; src: SHAPE (class not known)
@@ -931,14 +877,6 @@ struct ReleaseGuard {
 };
 }
 struct BSNavmesh;
-namespace {
-// Struct_141209550_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141209550_data_el {
-    unsigned char vertexIndices[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_141209550_data_el) == 0x10, "Struct_141209550_data_el layout");
-}
 namespace {
 struct Rec_141209550;
 struct ScrapArray_141209550;
@@ -1004,7 +942,7 @@ BSPathBuilder* BSPathBuilder::Construct(PathingRequest** aspRequest /* name src:
     *(void**)this = BSPathBuilder_vftable;
     this->request = *aspRequest;
     if (*aspRequest)
-        _InterlockedIncrement((volatile long*)&((Struct_141204570_aspRequest*)(*aspRequest))->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*aspRequest))->refCount)[0]);
     *(void**)&this->solution = (void*)*aspSolution;
     if (*aspSolution)
         _InterlockedIncrement(*aspSolution);
@@ -1040,7 +978,7 @@ unsigned int BSPathBuilder::BuildPath_141204690() {
     float destHeight = nav->GetWaterHeight(&this->request->goal.location);  // src: GUESS (low)
     FindTriangleForLocationWaterFilter_ctor(destNavBuf, destHeight);
 
-    if (this->solution->virtualNodeCount == 0) {
+    if (((Struct_141204a20 *)this->solution)->virtualNodeCount == 0) {
         unsigned int* originNavmesh = nullptr;  // src: GUESS (medium) (navmesh id pointer for origin)
         unsigned int* destNavmesh = nullptr;  // src: GUESS (medium) (navmesh id pointer for destination)
 
@@ -1073,10 +1011,10 @@ unsigned int BSPathBuilder::BuildPath_141204690() {
                     IPathBuilderTracker_Error((NullPathBuilderTracker*)this->GetNullPathTracker(), "NavmeshInfo Search Failed");
                     goto fail_high;
                 }
-                unsigned int count = this->solution->virtualNodeCount;  // src: GUESS (medium) (virtual navmesh info count)
+                unsigned int count = ((Struct_141204a20 *)this->solution)->virtualNodeCount;  // src: GUESS (medium) (virtual navmesh info count)
                 IPathBuilderTracker_Message(this->GetNullPathTracker(), (long long)"NavmeshInfo Search Succeeded and returned %d virtual navmesh infos", count);
             }
-            if (this->solution->virtualNodeCount > 1u)
+            if (((Struct_141204a20 *)this->solution)->virtualNodeCount > 1u)
                 goto ok_high;
         } else if (bCreateDebugInfo_Pathfinding || BSPathBuilder_bCreateDebugText) {
             NullPathBuilderTracker* log = (NullPathBuilderTracker*)this->GetNullPathTracker();
@@ -1093,7 +1031,7 @@ unsigned int BSPathBuilder::BuildPath_141204690() {
     fail_high:
         res = false;
         IPathBuilderTracker_Error((NullPathBuilderTracker*)this->GetNullPathTracker(), "Cannot build High-level path");
-        if (!this->solution->isIncomplete)
+        if (!((Struct_141204a20 *)this->solution)->isIncomplete)
             return (unsigned int)(bool)(res);
         goto detailed;
     }
@@ -1142,15 +1080,15 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
     if (pair.arr1.size >= 2) {
         PathBuilderFlight_AppendWaypoint((char*)this->solution, &this->request->start);
         Struct_141204d70_arr2Data* arr2Data = (Struct_141204d70_arr2Data*)pair.arr2.data;  // src: GUESS (medium) door objects
-        Struct_141204d70_arr1Data* arr1Data = (Struct_141204d70_arr1Data*)pair.arr1.data;  // src: GUESS (medium) door path entries
+        clib::BSSimpleList<void *>* arr1Data = (clib::BSSimpleList<void *>*)pair.arr1.data;  // src: GUESS (medium) door path entries
         if (arr2Data->door) {
             DoorLoc loc1;
             DoorLoc loc2;
             void* door = arr2Data->door;
             unsigned char (**vt)(void*, void*) = *(unsigned char (***)(void*, void*))door;
             if (((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetThisSideDoorLoc)(door, &loc1) && ((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetOtherSideDoorLoc)(door, &loc2)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                sub_14120a2a0((char*)this->solution, arr1Data->startInfo, &loc1, arr2Data);
-                BSPathingSolution_AddVirtualPathingNode(this->solution, loc2.buf, arr1Data->nextInfo);
+                sub_14120a2a0((char*)this->solution, arr1Data->item, &loc1, arr2Data);
+                BSPathingSolution_AddVirtualPathingNode((Struct_141204a20 *)this->solution, loc2.buf, arr1Data->next);
             } else {
                 IPathBuilderTracker* errSink = (IPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (medium) log sink
                 IPathBuilderTracker_Error((NullPathBuilderTracker*)errSink, "Found an invalid Teleport Door location");
@@ -1177,7 +1115,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
                             void** curArr1 = (void**)pair.arr1.data;  // src: GUESS (medium)
                             sub_14120a2a0((char*)this->solution, curArr1[idx], &loc3, &((void**)pair.arr2.data)[idx]);
                             curArr1 = (void**)pair.arr1.data;
-                            BSPathingSolution_AddVirtualPathingNode(this->solution, loc4.buf, curArr1[idx + 1]);
+                            BSPathingSolution_AddVirtualPathingNode((Struct_141204a20 *)this->solution, loc4.buf, curArr1[idx + 1]);
                             goto next_iter;
                         }
                     }
@@ -1187,7 +1125,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
                 next_iter:;
                 } else if (idx < pair.arr1.size - 2 || !curArr2[idx - 1]) {
                     unsigned int* pathEntry = ((unsigned int**)pair.arr1.data)[idx];  // src: GUESS (medium)
-                    Struct_141204d70_pathList* pathList = (Struct_141204d70_pathList*)&this->solution->virtualNodeCapacity;  // src: GUESS (medium) transition list
+                    Struct_141204d70_pathList* pathList = (Struct_141204d70_pathList*)&((Struct_141204a20 *)this->solution)->virtualNodeCapacity;  // src: GUESS (medium) transition list
                     IAllocatorFunctor_141204d70 func;
                     func.vtbl = vtbl_1418defb8;
                     func.alloc = pathList;
@@ -1210,7 +1148,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
         if (ok) {
             PathBuilderFlight_AppendWaypoint((char*)this->solution, &this->request->goal.location);
         } else {
-            this->solution->isIncomplete = 1;  // flags failure on the builder
+            ((Struct_141204a20 *)this->solution)->isIncomplete = 1;  // flags failure on the builder
             ok = false;
         }
     }
@@ -1221,7 +1159,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
 // sub_141205300  name: BSPathBuilder::FindLoadedNodeIndices  // src: FO4_PDB (order: between 1412051a0 and 1412054a0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 423, here 396)
 unsigned char BSPathBuilder::FindLoadedNodeIndices(unsigned int startIndex /* src: GUESS (medium) */, unsigned int* matchIndex /* src: GUESS (medium) */, int* nextIndex /* src: GUESS (medium) */) {
     SKD_FN(141205300);
-    Struct_141204a20* container = this->solution;  // src: GUESS (medium)
+    Struct_141204a20* container = (Struct_141204a20 *)this->solution;  // src: GUESS (medium)
     char* entries = (char*)&container->virtualNodes;  // src: GUESS (medium)
     if (container->virtualNodeCapacity >= 0)
         entries = (char*)container->virtualNodes;
@@ -1237,7 +1175,7 @@ unsigned char BSPathBuilder::FindLoadedNodeIndices(unsigned int startIndex /* sr
     int scanIndex = startIndex + 1;  // src: GUESS (medium)
     *nextIndex = scanIndex;
     char done = 0;  // src: GUESS (medium)
-    Struct_141204a20* container2 = this->solution;  // src: GUESS (medium)
+    Struct_141204a20* container2 = (Struct_141204a20 *)this->solution;  // src: GUESS (medium)
     if (scanIndex >= (int)container2->virtualNodeCount)
         goto LABEL_24;
     while (!done) {
@@ -1247,7 +1185,7 @@ unsigned char BSPathBuilder::FindLoadedNodeIndices(unsigned int startIndex /* sr
         volatile long* item = *(volatile long**)BSPathingLocation_GetCell((char*)&((Struct_1408e0290_a1_el*)entries2)[(size_t)(unsigned int)scanIndex]);  // src: GUESS (medium)
         if (item && (_InterlockedIncrement(item + 2),
                      (unsigned char)((PathingCell*)item)->QAttached())) {  // src: GUESS (confidence: medium) (read off the code: item -> PathingCell)
-            Struct_141204a20* container3 = this->solution;  // src: GUESS (medium)
+            Struct_141204a20* container3 = (Struct_141204a20 *)this->solution;  // src: GUESS (medium)
             char* entries3 = (char*)&container3->virtualNodes;  // src: GUESS (medium)
             if (container3->virtualNodeCapacity >= 0)
                 entries3 = (char*)container3->virtualNodes;
@@ -1262,7 +1200,7 @@ unsigned char BSPathBuilder::FindLoadedNodeIndices(unsigned int startIndex /* sr
             ((PolymorphicObject*)item)->DeletingDtor(1);
         scanIndex = *nextIndex + 1;
         *nextIndex = scanIndex;
-        container2 = this->solution;
+        container2 = (Struct_141204a20 *)this->solution;
         if (scanIndex >= (int)container2->virtualNodeCount)
             break;
     }
@@ -1285,15 +1223,15 @@ char BSPathBuilder::BuildDetailedPath(unsigned pathFlags /* src: GUESS (low) */)
     BSPathingSolution_ClearCurrentDetailedPath(this->solution);
     if (!this->FindLoadedNodeIndices(pathFlags, &startNode, (int*)&goalNode))
         return 1;
-    this->solution->firstLoadedVirtualNodeIndex = startNode;
-    this->solution->lastLoadedVirtualNodeIndex = goalNode;
+    ((Struct_141204a20 *)this->solution)->firstLoadedVirtualNodeIndex = startNode;
+    ((Struct_141204a20 *)this->solution)->lastLoadedVirtualNodeIndex = goalNode;
     detailed = this->BuildDetailedPathForLoadedVirtualNodes();  // src: GUESS (low)
     if (!detailed) {
         // Failed detailed build: log the node range, then bail out unless a flag at 0xA0 is set.
-        Struct_141204a20* nodeData = this->solution;  // src: GUESS (medium)
+        Struct_141204a20* nodeData = (Struct_141204a20 *)this->solution;  // src: GUESS (medium)
         NullPathBuilderTracker* logTarget = (NullPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (low)
         IPathBuilderTracker_Error(logTarget, str_CouldNotBuildDetailedPathForLoadedVirtual, nodeData->firstLoadedVirtualNodeIndex, (unsigned int)nodeData->lastLoadedVirtualNodeIndex);
-        if (!this->solution->pathNodeCount)
+        if (!((Struct_141204a20 *)this->solution)->pathNodeCount)
             return 0;
     }
     BSPathing_AdjustPathStartTangent(((void*)BSPathing_pInstance), this->request, this->solution);
@@ -1329,7 +1267,7 @@ unsigned char BSPathBuilder::BuildDetailedPathForLoadedVirtualNodes() {
                 unsigned* rec = (unsigned*)&((Struct_1412055e0_data_el*)arr.data)[i];  // src: GUESS (medium) (current 12-byte pair record)
                 if (*(((Struct_1412055e0_rec*)rec)->isLoaded)) {
                     if (i && ((Struct_1412055e0_data_el*)arr.data)[(i - 1)].isLoaded && !fallbackOk) {
-                        this->solution->isIncomplete = 1;
+                        ((Struct_141204a20 *)this->solution)->isIncomplete = 1;
                         result = 0;
                         break;
                     }
@@ -1374,7 +1312,7 @@ unsigned char BSPathBuilder::FindVirtualNodeSegments(void* outSpans__p) {
     if (outSpans->data)
         outSpans->size = 0;
 
-    Struct_141204a20* entries = this->solution;  // src: GUESS (medium)
+    Struct_141204a20* entries = (Struct_141204a20 *)this->solution;  // src: GUESS (medium)
     int firstIdx = entries->firstLoadedVirtualNodeIndex;  // src: GUESS (medium)
     int lastIdx = entries->lastLoadedVirtualNodeIndex;  // src: GUESS (medium)
 
@@ -1390,7 +1328,7 @@ unsigned char BSPathBuilder::FindVirtualNodeSegments(void* outSpans__p) {
     }
 
     for (int i = firstIdx; i <= lastIdx; ++i) {
-        Struct_141204a20* entryBlock = this->solution;  // src: GUESS (low)
+        Struct_141204a20* entryBlock = (Struct_141204a20 *)this->solution;  // src: GUESS (low)
         char* entryStorage = (char*)&entryBlock->virtualNodes;  // src: GUESS (low)
         if (entryBlock->virtualNodeCapacity >= 0)
             entryStorage = (char*)entryBlock->virtualNodes;
@@ -1454,7 +1392,7 @@ unsigned char BSPathBuilder::FindVirtualNodeSegments(void* outSpans__p) {
                     if (loStart < hiEnd) {
                         int probe = loStart + 1;  // src: GUESS (low)
                         while (1) {
-                            Struct_141204a20* blk = this->solution;  // src: GUESS (low)
+                            Struct_141204a20* blk = (Struct_141204a20 *)this->solution;  // src: GUESS (low)
                             int kind = blk->virtualNodeCapacity;  // src: GUESS (low)
                             char* bufA = (char*)&blk->virtualNodes;  // src: GUESS (low)
                             char* bufBase = bufA;  // src: GUESS (low)
@@ -1614,7 +1552,7 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
     float straightDist = 0.0f;
 
     if (!startStatus || !goalStatus) {
-        this->solution->isIncomplete = 0;
+        ((Struct_141204a20 *)this->solution)->isIncomplete = 0;
         ret = 0;
         goto done;
     }
@@ -1656,7 +1594,7 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
             char* nb = NodeBase(this);
             int rc = BSPathBuilder_BuildStraightPathUsingRayCasts(this, &((Struct_1408e0290_a1_el*)nb)[startNode], &((Struct_1408e0290_a1_el*)nb)[goalNode], &E);
             if (!rc) {
-                this->solution->isIncomplete = 0;
+                ((Struct_141204a20 *)this->solution)->isIncomplete = 0;
                 ret = 0;
                 FreeElems(E.arr);
                 goto done;
@@ -1667,19 +1605,19 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
                     BSTArray_Add_f9830((char*)this->solution, E.arr.data + 0x30ULL * i, &NiPoint3_ZERO);
                 char* node = NodeBase(this) + 0x38ULL * goalNode;
                 if (BSVirtualPathingNode_IsVirtualTeleportDoorNode(node)) {
-                    BSPathingNode_SetActionAtNode(LastSeg(this->solution), node + 0x30);
+                    BSPathingNode_SetActionAtNode(LastSeg((Struct_141204a20 *)this->solution), node + 0x30);
                     ret = 1;
                     FreeElems(E.arr);
                     goto done;
                 }
-                if (goalNode < this->solution->virtualNodeCount - 1) {
+                if (goalNode < ((Struct_141204a20 *)this->solution)->virtualNodeCount - 1) {
                     char** goalCell = (char**)*((char** (*)(char* a))BSPathingLocation_GetCell)(node);
                     unsigned long long next = 0x38ULL * (goalNode + 1);
                     char* vt = *(char**)goalCell;
                     char** nextCell = ((char** (*)(char* a))BSPathingLocation_GetCell)(NodeBase(this) + next);
                     if (((unsigned char(__fastcall*)(char**, char**))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(goalCell, nextCell)) {  // class: GUESS (confidence: medium) (read, not recorded)
                         BSTArray_Add_f9830((char*)this->solution, NodeBase(this) + next, &NiPoint3_ZERO);
-                        Struct_141205d20_seg* seg = (Struct_141205d20_seg*)LastSeg(this->solution);
+                        Struct_141205d20_seg* seg = (Struct_141205d20_seg*)LastSeg((Struct_141204a20 *)this->solution);
                         seg->flags |= 4;
                         ret = 1;
                         FreeElems(E.arr);
@@ -1697,7 +1635,7 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
 
     {
         // LABEL_36 in the decompiler output
-        Struct_141204a20* req = this->solution;
+        Struct_141204a20* req = (Struct_141204a20 *)this->solution;
         if (startStatus == 2) {
             req->isIncomplete = 0;
             ret = 0;
@@ -1742,32 +1680,32 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
             }
             char* node = NodeBase(this) + 0x38ULL * goalNode;
             if (BSVirtualPathingNode_IsVirtualTeleportDoorNode(node)) {
-                BSPathingNode_SetActionAtNode(LastSeg(this->solution), node + 0x30);
-            } else if (goalNode < this->solution->virtualNodeCount - 1) {
+                BSPathingNode_SetActionAtNode(LastSeg((Struct_141204a20 *)this->solution), node + 0x30);
+            } else if (goalNode < ((Struct_141204a20 *)this->solution)->virtualNodeCount - 1) {
                 char** goalCell = (char**)*((char** (*)(char* a))BSPathingLocation_GetCell)(node);
                 char* vt = *(char**)goalCell;
                 unsigned long long next = 0x38ULL * (goalNode + 1);
                 char** nextCell = ((char** (*)(char* a))BSPathingLocation_GetCell)(NodeBase(this) + next);
                 if (((unsigned char(__fastcall*)(char**, char**))((const BSPathingCell_vtbl*)vt)->IsInSameSpace)(goalCell, nextCell)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     BSTArray_Add_f9830((char*)this->solution, NodeBase(this) + next, &NiPoint3_ZERO);
-                    Struct_141205d20_seg* seg = (Struct_141205d20_seg*)LastSeg(this->solution);
+                    Struct_141205d20_seg* seg = (Struct_141205d20_seg*)LastSeg((Struct_141204a20 *)this->solution);
                     seg->flags |= 4;
                 }
             }
-            this->solution->isIncomplete = priorFlag;
+            ((Struct_141204a20 *)this->solution)->isIncomplete = priorFlag;
             ret = (priorFlag == 0);
         } else if (rc == 1) {
-            this->solution->isIncomplete = 1;
+            ((Struct_141204a20 *)this->solution)->isIncomplete = 1;
             ret = 0;
         } else if (rc == 2) {
             PathingRequest* mgr = this->request;
             if (straightDist >= 512.0f || mgr->actorAttributes.radius >= fPathingLargeActorRadius_Pathfinding) {
-                this->solution->isIncomplete = 0;
+                ((Struct_141204a20 *)this->solution)->isIncomplete = 0;
                 ret = 0;
             } else {
                 char* nb = NodeBase(this);
                 if (BSPathing_CheckLineOfSight_bae00((long long)(*(char**)&BSPathing_pInstance), (long long)(&((Struct_1408e0290_a1_el*)nb)[startNode]), (long long)(&((Struct_1408e0290_a1_el*)nb)[goalNode]), 0, 0)) {
-                    this->solution->isIncomplete = 0;
+                    ((Struct_141204a20 *)this->solution)->isIncomplete = 0;
                     ret = 0;
                 } else {
                     Log((char*)this, "Trying raycast search");
@@ -1777,11 +1715,11 @@ unsigned char BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned startNode 
                         Log((char*)this, "Raycast search succeeded");
                         for (unsigned j = 0; j < E.arr.size; ++j)
                             BSTArray_Add_f9830((char*)this->solution, E.arr.data + 0x30ULL * j, &NiPoint3_ZERO);
-                        this->solution->isIncomplete = priorFlag;
+                        ((Struct_141204a20 *)this->solution)->isIncomplete = priorFlag;
                         ret = (priorFlag == 0);
                     } else {
                         Log((char*)this, "Raycast search failed");
-                        this->solution->isIncomplete = 0;
+                        ((Struct_141204a20 *)this->solution)->isIncomplete = 0;
                         ret = 0;
                     }
                     BSPathBuilder_ClearPathEntries(&E);
@@ -1807,7 +1745,7 @@ done:
 unsigned BSPathBuilder::BuildPathToNavMeshSearchStart(unsigned int nodeIndex /* src: GUESS (medium) */, Struct_141207b30* outNode /* src: GUESS (medium) */, __int64 ctx /* src: GUESS (low) */) {
     SKD_FN(141207650);
     char* search /* src: GUESS (medium) */ = (char*)this;
-    Struct_141204a20* nodeList = this->solution;  // src: GUESS (medium)
+    Struct_141204a20* nodeList = (Struct_141204a20 *)this->solution;  // src: GUESS (medium)
     int capacityField = nodeList->virtualNodeCapacity;  // src: GUESS (low) sign selects heap or inline storage
     char* inlineData = (char*)&nodeList->virtualNodes;  // src: GUESS (medium)
     char* nodes = inlineData;  // src: GUESS (medium)
@@ -1878,7 +1816,7 @@ char BSPathBuilder::GetStartLocation(void* apPrevNode /* name src: FO4_PDB */, v
     if (nodeA) {
         // flag bit 1: first fallback path; bit 2: second fallback path
         if ((*(char*)&nodeA->clientData) & 1) {
-            Struct_141204a20* nodeTable = self->solution;  // src: GUESS (low)
+            Struct_141204a20* nodeTable = (Struct_141204a20 *)self->solution;  // src: GUESS (low)
             unsigned idxA = findIdx((char*)nodeTable, (char*)nodeA);  // src: GUESS (low)
             unsigned idxB = findIdx((char*)nodeTable, (char*)nodeB);  // src: GUESS (low)
             unsigned idxA2 = findIdx((char*)nodeTable, (char*)nodeA);  // src: GUESS (low)
@@ -1920,12 +1858,12 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS
 
     BSNavmesh_GetEdgeVertices_df7f0((char*)navmeshSearch, triIndex, edgeIndex, &nearPos, &farPos);  // src: GUESS (low)
 
-    Struct_141204a20* solutionRef = this->solution;
+    Struct_141204a20* solutionRef = (Struct_141204a20 *)this->solution;
     char* elemBase = (char*)&solutionRef->virtualNodes;
     if (solutionRef->virtualNodeCapacity >= 0)
         elemBase = (char*)solutionRef->virtualNodes;
 
-    Struct_141208400_elem* elem = (Struct_141208400_elem*)&((Struct_1408e0290_a1_el*)elemBase)[(size_t)pointIndex];
+    NiPoint3* elem = (NiPoint3*)&((Struct_1408e0290_a1_el*)elemBase)[(size_t)pointIndex];
     V3_1411df7f0 start;  // src: GUESS (low)
     start.x = elem->x;
     start.y = elem->y;
@@ -2046,7 +1984,7 @@ bool BSPathBuilder::RunNavMeshSearch(float* aStartLocation /* name src: FO4_PDB 
 }
 
 // sub_141209fb0  name: BSPathBuilder::~BSPathBuilder  // src: GUESS (confidence: high) (scalar deleting dtor, frees 0x28 bytes)
-// sub_141209fb0: scalar deleting destructor; calls base dtor, conditionally sized-frees (0x28), returns this.
+// sub_141209fb0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPathBuilder* BSPathBuilder::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141209fb0);
     this->Destruct();
@@ -2064,18 +2002,7 @@ long long* BSPathBuilder::GetNullPathTracker() {
     PathingRequest* req = this->request;  // src: GUESS (medium)
     if (req)
         return (long long*)((void* (*)(void* p))BSPathingRequest_GetSingleton)(req);
-    unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    // Per-thread guard: skip initialisation if this thread already passed it.
-    if (BSPathBuilder_GetNullPathTracker_guard <= tlsData->initThreadEpoch)
-        return &(*(long long*)&g_NullPathBuilderTracker);
-    crt_Init_thread_header(&BSPathBuilder_GetNullPathTracker_guard);
-    if (BSPathBuilder_GetNullPathTracker_guard != -1)
-        return &(*(long long*)&g_NullPathBuilderTracker);
-    g_NullPathBuilderTracker = NullPathBuilderTracker_vftable;
-    crt_atexit(sub_1417b5d40);
-    crt_Init_thread_footer(&BSPathBuilder_GetNullPathTracker_guard);
-    return &(*(long long*)&g_NullPathBuilderTracker);
+    return (long long*)GetNullPathBuilderTracker();
 }
 
 // sub_141204c60  name: BSPathBuilder::UpdatePathMoveToLow  // src: FO4_PDB (BSPathBuilder::UpdatePathMoveToLow, tufill sim 1.00)
@@ -2124,7 +2051,7 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
             BSPathingLocation_assign(q.rec2, req);
             q.flag = flagIn ^ 1u;
             PathingRequest* np = this->request;  // src: GUESS (medium)
-            Struct_141207b30_old* old = (Struct_141207b30_old*)q.ptr;  // src: GUESS (medium)
+            CountedObject* old = (CountedObject*)q.ptr;  // src: GUESS (medium)
             result = 1;
             if ((char*)np != (char*)old) {
                 if (np)
@@ -2275,8 +2202,8 @@ unsigned char BSPathBuilder::TryBuildStraightPath(float* from /* src: GUESS (med
 unsigned char BSPathBuilder::RunPathSmoother(void* extra2__p, void* extra3__p, void* extra4__p, void* extra5__p, void* extra6__p) {
     SKD_FN(141209dd0);
     BSPathBuilder* self /* src: GUESS (medium) */ = this;
-    Opaque_141209dd0_extra2* extra2 /* src: GUESS (low) */ = (Opaque_141209dd0_extra2*)extra2__p;
-    Opaque_141209dd0_extra3* extra3 /* src: GUESS (low) */ = (Opaque_141209dd0_extra3*)extra3__p;
+    NiPoint3* extra2 /* src: GUESS (low) */ = (NiPoint3*)extra2__p;
+    NiPoint3* extra3 /* src: GUESS (low) */ = (NiPoint3*)extra3__p;
     Opaque_141209dd0_extra4* extra4 /* src: GUESS (low) */ = (Opaque_141209dd0_extra4*)extra4__p;
     Opaque_141209dd0_extra5* extra5 /* src: GUESS (low) */ = (Opaque_141209dd0_extra5*)extra5__p;
     Opaque_141209dd0_extra6* extra6 /* src: GUESS (low) */ = (Opaque_141209dd0_extra6*)extra6__p;
@@ -2285,7 +2212,7 @@ unsigned char BSPathBuilder::RunPathSmoother(void* extra2__p, void* extra3__p, v
     ReleaseGuard guard = {temp};  // src: GUESS (high) releases temp on scope exit
     BSPathingRequest_GetSmoothingParameters(self->request, stackArgs);
     PathSmootherRayCastUsePreferredTris_ctor(temp, stackArgs);
-    unsigned char result = BSPathing_PiecewiseSmoothPath((*(void**)&BSPathing_pInstance), (BSPathingRequest*)self->request, self->solution, (IPathSmootherRayCast*)temp, (const NiPoint3*)extra2, (const NiPoint3*)extra3, (long long)extra4, extra5, extra6);  // src: GUESS (medium)
+    unsigned char result = BSPathing_PiecewiseSmoothPath((*(void**)&BSPathing_pInstance), (BSPathingRequest*)self->request, self->solution, (IPathSmootherRayCast*)temp, extra2, extra3, (long long)extra4, extra5, extra6);  // src: GUESS (medium)
     return result;
 }
 
@@ -2321,7 +2248,7 @@ bool BSPathBuilder::FindNearestOpenEdge(char* location /* src: GUESS (medium) */
                 long long edgePts[2];
                 BSNavmesh_GetEdgeVertices_df780(mesh, edgePts, tri, edgeIdx);
 
-                unsigned short* triPtr = (unsigned short*)((Struct_141209550_data_el*)mesh->triangles.data)[tri].vertexIndices;
+                unsigned short* triPtr = (unsigned short*)((clib::BSNavmeshTriangle*)mesh->triangles.data)[tri].vertices;
                 float* verts = (float*)mesh->vertices.data;
                 size_t firstVertOffset = 3ULL * triPtr[0];
                 Vec3 center;

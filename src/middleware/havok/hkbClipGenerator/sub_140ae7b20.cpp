@@ -1,6 +1,8 @@
 // name: hkbClipGenerator::Activate  // src: COMMONLIB (vtable slot 0x4: void Activate(const hkbContext& a_context) override)
 // sub_140ae7b20: hkbClipGenerator::activate
 #include "types/hkbBehaviorGraphStringData.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkError.h"
@@ -42,34 +44,6 @@ static_assert(sizeof(Struct_140ae7b20_mapObj) == 0x28, "Struct_140ae7b20_mapObj 
 // hkaDefaultAnimationControl in sub_140ae7b20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
-// Struct_140ae7b20_r0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ae7b20_r0 {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ae7b20_r0) == 0x60, "Struct_140ae7b20_r0 layout");
-}
-
-namespace {
-// Struct_140ae7b20_s1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ae7b20_s1 {
-    unsigned char _pad_0[0x38];
-    unsigned char name[0x50];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* graphData;                        // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ae7b20_s1) == 0x90, "Struct_140ae7b20_s1 layout");
-}
-
-namespace {
-// Struct_140ae7b20_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ae7b20_DAT_1420bce00 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ae7b20_DAT_1420bce00) == 0x28, "Struct_140ae7b20_DAT_1420bce00 layout");
-}
-
-namespace {
 // Struct_140ae7b20_bundle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae7b20_bundle {
     unsigned char _pad_0[0x10];
@@ -82,28 +56,6 @@ static_assert(sizeof(Struct_140ae7b20_bundle) == 0x40, "Struct_140ae7b20_bundle 
 }
 
 namespace {
-// Struct_140ae7b20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ae7b20_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ae7b20_cur) == 0x18, "Struct_140ae7b20_cur layout");
-}
-
-namespace {
-// Struct_140ae7b20_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ae7b20_curEnd {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ae7b20_curEnd) == 0x18, "Struct_140ae7b20_curEnd layout");
-}
-
-namespace {
 // Struct_140ae7b20_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae7b20_info {
     unsigned char _pad_0[0x10];
@@ -113,17 +65,6 @@ struct Struct_140ae7b20_info {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ae7b20_info) == 0x28, "Struct_140ae7b20_info layout");
-}
-
-namespace {
-// Struct_140ae7b20_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ae7b20_tlsEnd {
-    unsigned char _pad_0[0x8];
-    void* writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ae7b20_tlsEnd) == 0x20, "Struct_140ae7b20_tlsEnd layout");
 }
 
 namespace {
@@ -181,12 +122,12 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbContext* context /* name src: FO4_PDB */) {
     hkbClipGenerator* const self_ = self;
-    Struct_140ae7b20_tlsEnd* tlsTimer = (Struct_140ae7b20_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae7b20_cur* cur = (Struct_140ae7b20_cur*)tlsTimer->writeCursor;
-    if ((char*)cur < (char*)tlsTimer->bufferEnd) {
-        cur->timerName = "TthkbClipGenerator::activate";
-        cur->timestamp = __rdtsc();
-        tlsTimer->writeCursor = &cur->nextRecord;
+    hkMonitorStream* tlsTimer = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tlsTimer->end;
+    if ((char*)cur < (char*)tlsTimer->capacityMinusPadding) {
+        cur->name = "TthkbClipGenerator::activate";
+        cur->timeStamp = __rdtsc();
+        tlsTimer->end = (char *)&cur->next;
     }
 
     if (self_->userData == 0 && IAnimationClipLoaderSingleton_pInstance != nullptr) {
@@ -318,12 +259,12 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
                                     sb.m_size = 1;
                                     sb.m_storage[0] = 0;
 
-                                    Struct_140ae7b20_r0* r0 = (Struct_140ae7b20_r0*)context->character;
-                                    Struct_140ae7b20_s1* s1 = (Struct_140ae7b20_s1*)r0->behaviorGraph;
+                                    hkbCharacter* r0 = context->character;
+                                    hkbBehaviorGraph* s1 = r0->behaviorGraph;
                                     hkbBehaviorGraphStringData* evNames = nullptr;
                                     int numEv = 0;
                                     if (s1) {
-                                        hkbBehaviorGraphData* s2 = (hkbBehaviorGraphData*)s1->graphData;
+                                        hkbBehaviorGraphData* s2 = (hkbBehaviorGraphData*)s1->data;
                                         if (s2) {
                                             evNames = (hkbBehaviorGraphStringData*)(char*)s2->stringData;
                                             if (evNames) {
@@ -355,7 +296,7 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
                                     int capFlags = sb.m_capacityAndFlags;
                                     sb.m_size = 0;
                                     if (capFlags >= 0) {
-                                        (*(void (**)(void**, char*, int))((Struct_140ae7b20_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->bufferFree)(
+                                        (*(void (**)(void**, char*, int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
                                             (void**)(&hkContainerTempAllocator_s_alloc), sb.m_data, capFlags & 0x3FFFFFFF);
                                     }
                                 } else {
@@ -382,11 +323,11 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
             sb.m_size = 1;
             sb.m_storage[0] = 0;
 
-            Struct_140ae7b20_r0* r0 = (Struct_140ae7b20_r0*)context->character;
-            Struct_140ae7b20_s1* s1 = (Struct_140ae7b20_s1*)r0->behaviorGraph;
+            hkbCharacter* r0 = context->character;
+            hkbBehaviorGraph* s1 = r0->behaviorGraph;
             const char* charName = "null";
             if (s1) {
-                charName = (const char*)(*(uintptr_t*)s1->name & ~1ULL);
+                charName = (const char*)(*(uintptr_t*)&s1->name & ~1ULL);
             }
 
             hkStringBuf_printf(
@@ -398,7 +339,7 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
             int capFlags = sb.m_capacityAndFlags;
             sb.m_size = 0;
             if (capFlags >= 0) {
-                (*(void (**)(void**, char*, int))((Struct_140ae7b20_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->bufferFree)(
+                (*(void (**)(void**, char*, int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
                     (void**)(&hkContainerTempAllocator_s_alloc), sb.m_data, capFlags & 0x3FFFFFFF);
             }
         }
@@ -428,13 +369,13 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* self /* src: LE_MAP */, hkbCont
         hkbClipGenerator_activateInternal(self);
     }
 
-    Struct_140ae7b20_tlsEnd* tlsEnd = (Struct_140ae7b20_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ae7b20_curEnd* curEnd = (Struct_140ae7b20_curEnd*)tlsEnd->writeCursor;
-    if ((char*)curEnd < (char*)tlsEnd->bufferEnd) {
-        curEnd->timerName = str_Et;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((char*)curEnd < (char*)tlsEnd->capacityMinusPadding) {
+        curEnd->name = (const char *)str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->tsc = tsc;
-        tlsEnd->writeCursor = &curEnd->nextRecord;
+        curEnd->timeStamp = tsc;
+        tlsEnd->end = (char *)&curEnd->next;
         return (void*)tsc;
     }
     return tlsEnd;

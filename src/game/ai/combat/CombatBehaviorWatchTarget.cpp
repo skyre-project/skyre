@@ -1,6 +1,9 @@
 // CombatBehaviorWatchTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorWatchTarget.h
 #include "types/CombatBehaviorWatchTarget.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorThread.h"
+#include "tls_block.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatTrackTargetAimController.h"
@@ -12,10 +15,7 @@
 #include "types/CombatProjectileAimController.h"
 namespace {
 struct Struct_1408bb120_subsystem;
-struct Struct_1408bb120_tlsData;
 }
-// Opaque_1408bb120_param: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408bb120_param;
 namespace {
 // Struct_1408bb120_subsystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb120_subsystem {
@@ -24,23 +24,7 @@ struct Struct_1408bb120_subsystem {
 };
 static_assert(sizeof(Struct_1408bb120_subsystem) == 0x28, "Struct_1408bb120_subsystem layout");
 }
-namespace {
-// Struct_1408bb120_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb120_threadBlock {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408bb120_tlsData* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408bb120_threadBlock) == 0x6A8, "Struct_1408bb120_threadBlock layout");
-}
 struct MemoryManager;
-namespace {
-// Struct_1408bb120_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb120_tlsData {
-    unsigned char _pad_0[0x158];
-    Struct_1408bb120_subsystem* subsystem;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bb120_tlsData) == 0x160, "Struct_1408bb120_tlsData layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
 struct BGSSaveGameBuffer;
@@ -59,11 +43,11 @@ char* CombatBehaviorWatchTarget::Construct_1408bb120(float offsetX /* src: GUESS
     outRef->aimController = 0;
     CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
     if (obj) {
-        Struct_1408bb120_threadBlock* threadBlock = (Struct_1408bb120_threadBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_1408bb120_tlsData* tlsData = threadBlock->currentThread;  // src: GUESS (low)
-        Struct_1408bb120_subsystem* subsystem = tlsData->subsystem;  // src: GUESS (low)
-        Opaque_1408bb120_param* param = (Opaque_1408bb120_param*)subsystem->param;  // src: GUESS (low)
-        obj = obj->Construct((CombatController*)param, 2, aimScale, forceAim);
+        ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
+        CombatBehaviorThread* tlsData = (CombatBehaviorThread *)threadBlock->currentThread;  // src: GUESS (low)
+        Struct_1408bb120_subsystem* subsystem = (Struct_1408bb120_subsystem *)tlsData->controller;  // src: GUESS (low)
+        CombatController* param = (CombatController*)subsystem->param;  // src: GUESS (low)
+        obj = obj->Construct(param, 2, aimScale, forceAim);
     }
     NiRefObject* oldObj = (NiRefObject*)outRef->aimController;  // src: GUESS (medium)
     if (outRef->aimController != obj) {

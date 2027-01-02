@@ -7,15 +7,6 @@
 #include "types/bhkTransformShape.h"
 
 namespace {
-// Struct_1410b40e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b40e0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b40e0_obj) == 0x10, "Struct_1410b40e0_obj layout");
-}
-
-namespace {
 // Struct_1410b40e0_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b40e0_referenced {
     unsigned char _pad_0[0x28];
@@ -41,11 +32,11 @@ extern "C" void sub_1410b40e0(bhkTransformShape* self /* src: GUESS (high) */) t
         // +0x28 of the referenced object holds the next owner in the chain
         Struct_1410b40e0_inner* inner = (Struct_1410b40e0_inner*)((Struct_1410b40e0_referenced*)referenced)->nextOwner;  // src: GUESS (medium)
         if (inner) {
-            Struct_1410b40e0_obj* obj = (Struct_1410b40e0_obj*)inner->owner;  // src: GUESS (medium)
+            NiRefObject* obj = (NiRefObject*)inner->owner;  // src: GUESS (medium)
             if (obj) {
                 // release the last reference: call slot 1 (DeleteThis) when it drops to zero
-                if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
-                    ((NiRefObject*)obj)->DeleteThis();
+                if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
+                    obj->DeleteThis();
                 }
             }
         }

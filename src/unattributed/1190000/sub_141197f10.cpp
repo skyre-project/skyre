@@ -5,15 +5,8 @@
 // stop flag bit 2 and records the last chunk length at +0x234.
 // The handlers get (png, info, length).
 #include "types/png_struct.h"
+#include "types/png_info.h"
 
-namespace {
-// Struct_141197f10_info: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141197f10_info {
-    unsigned char _pad_0[0x24];
-    unsigned char signature[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141197f10_info) == 0x28, "Struct_141197f10_info layout");
-}
 extern "C" void png_read_data_a18c0(void* a, void* b, int c);  // 1411a18c0
 extern "C" int png_get_uint_31(png_struct* a, void* b);  // 1411a85b0
 extern "C" void png_reset_crc(png_struct* a);  // 141197330
@@ -42,7 +35,7 @@ extern "C" void png_handle_tIME(png_struct* png, void* info, unsigned len);  // 
 extern "C" void png_handle_tRNS(png_struct* png, void* info, unsigned len);  // 1411aa9f0
 extern "C" void png_handle_zTXt(void* png, void* info, unsigned len);  // 1411aae80
 
-extern "C" void sub_141197f10(png_struct* self /* src: GUESS (medium) */, Struct_141197f10_info* info /* src: GUESS (medium) */) {
+extern "C" void sub_141197f10(png_struct* self /* src: GUESS (medium) */, png_info* info /* src: GUESS (medium) */) {
     if (self == nullptr) return;
     unsigned char sigFilled = self->sig_bytes;  // src: GUESS (medium) bytes of signature already read
     if (sigFilled < 8) {

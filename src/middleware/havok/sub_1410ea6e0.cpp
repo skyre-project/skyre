@@ -1,6 +1,7 @@
 // name: hkpCompressedMeshShapeBuilder::filterGeometry  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.308, 2 matched callees agree; declared void hkpCompressedMeshShapeBuilder::filterGeometry(hkpCompressedMeshShapeBuilder::MappingTree *))
 // sub_1410ea6e0: filters/subdivides mesh triangles by degeneracy, vertex locks, and max extent, then compacts and remaps vertices.
 #include "types/hkpCompressedMeshShapeBuilder.h"
+#include "types/hkMemoryAllocator.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -44,15 +45,6 @@ struct Struct_1410ea6e0_dst {
     int unk10;  // 10
 };
 static_assert(sizeof(Struct_1410ea6e0_dst) == 0x14, "Struct_1410ea6e0_dst layout");
-}
-
-namespace {
-// Struct_1410ea6e0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ea6e0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410ea6e0_DAT_1420bce08) == 0x28, "Struct_1410ea6e0_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -246,7 +238,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
     int extraCap = extraOut.capAndFlags;
     extraOut.size = 0;
     if (extraCap >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410ea6e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void***)(&hkContainerHeapAllocator_s_alloc), extraOut.data, (extraCap & 0x3FFFFFFF) * 0x14);
     }
     extraOut.data = nullptr;
@@ -255,7 +247,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
 
     int remapCap = remap.capAndFlags;
     if (remapCap >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410ea6e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             (void***)(&hkContainerHeapAllocator_s_alloc), remap.data, (remapCap & 0x3FFFFFFF) * 4);
     }
 }

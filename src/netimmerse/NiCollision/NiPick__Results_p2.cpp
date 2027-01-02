@@ -34,8 +34,6 @@ struct Struct_140f1fc40_element {
 };
 static_assert(sizeof(Struct_140f1fc40_element) == 0x24, "Struct_140f1fc40_element layout");
 }
-namespace {
-}
 // sub_140f1fd10 -- heap-style slot update: picks the entry with the smallest float key at +0x20
 // among the pointer array at self+8 (count self+0x18), then keeps the bounded list (self+0x12
 // length, self+0x14 live count) consistent by writing the chosen slot back.
@@ -50,17 +48,6 @@ static_assert(sizeof(Struct_140f1fd10_minEntry) == 0x24, "Struct_140f1fd10_minEn
 namespace {
 // Struct_140f1fd10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of NiPick::Results at the same offsets
-struct Struct_140f1fd10_self {
-    unsigned char _pad_0[0x8];
-    void* _data;  // 08
-    unsigned char _pad_10[0x2];
-    unsigned short _freeIdx;               // 12
-    short _size;                        // 14
-    unsigned char _pad_16[0x2];
-    unsigned int resultsCount;  // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140f1fd10_self) == 0x20, "Struct_140f1fd10_self layout");
 }
 namespace {
 // Struct_140f22f60_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -228,10 +215,10 @@ l12:
 // length, self+0x14 live count) consistent by writing the chosen slot back.
 void NiPick__Results::FindClosest() {
     SKD_FN(140f1fd10);
-    Struct_140f1fd10_self* self = (Struct_140f1fd10_self*)this;
+    NiPick__Results* self = this;
     unsigned int entryCount = self->resultsCount;  // src: GUESS (medium) array element count at +0x18
     if (entryCount != 0) {
-        long long* slots = (long long*)self->_data;  // src: GUESS (medium) pointer array at +0x08
+        long long* slots = (long long*)(*(void **)&self->_data);  // src: GUESS (medium) pointer array at +0x08
         unsigned int minIndex = 0;  // src: GUESS (medium) index of the chosen entry
         long long firstEntry = slots[0];  // src: GUESS (medium) original value of slot 0
         unsigned int idx = 1;  // src: GUESS (medium) loop index
@@ -252,27 +239,27 @@ void NiPick__Results::FindClosest() {
         // keep the live count in step with whether slots become empty or filled
         if (minIndex < self->_freeIdx) {
             if (firstEntry == 0) {
-                if (slots[minIndex] != 0) self->_size = self->_size - 1;
+                if (slots[minIndex] != 0) (*(short*)&self->_size) = (*(short*)&self->_size) - 1;
             } else if (slots[minIndex] == 0) {
-                self->_size = self->_size + 1;
+                (*(short*)&self->_size) = (*(short*)&self->_size) + 1;
             }
         } else {
             self->_freeIdx = (short)minIndex + 1;
-            if (firstEntry != 0) self->_size = self->_size + 1;
+            if (firstEntry != 0) (*(short*)&self->_size) = (*(short*)&self->_size) + 1;
         }
         slots[minIndex] = firstEntry;
         if (self->_freeIdx == 0) {
             self->_freeIdx = 1;
-            if (minEntry != 0) self->_size = self->_size + 1;
-            *((long long*)self->_data) = minEntry;
+            if (minEntry != 0) (*(short*)&self->_size) = (*(short*)&self->_size) + 1;
+            *((long long*)(*(void **)&self->_data)) = minEntry;
             self->resultsCount = 1;
             return;
         }
-        slots = (long long*)self->_data;
+        slots = (long long*)(*(void **)&self->_data);
         if (minEntry == 0) {
-            if (*slots != 0) self->_size = self->_size - 1;
+            if (*slots != 0) (*(short*)&self->_size) = (*(short*)&self->_size) - 1;
         } else if (*slots == 0) {
-            self->_size = self->_size + 1;
+            (*(short*)&self->_size) = (*(short*)&self->_size) + 1;
             *slots = minEntry;
             self->resultsCount = 1;
             return;

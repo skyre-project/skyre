@@ -1,17 +1,9 @@
 // name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttack>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; 40 of 40 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_1408bad30: resolves current TLS context object and dispatches cleanup if not flagged
 #include "types/NiRefObject.h"
+#include "types/CombatBehaviorController.h"
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_1408bad30_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bad30_unk158 {
-    unsigned char _pad_0[0x20];
-    char* context;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408bad30_unk158) == 0x28, "Struct_1408bad30_unk158 layout");
-}
 
 namespace {
 // Struct_1408bad30_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -90,7 +82,7 @@ struct Data128 {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1408bad30() {
     Struct_1408bad30_rsi* rsi = (Struct_1408bad30_rsi*)&tls_currentThread;
-    Struct_1408bad30_v1* state = (Struct_1408bad30_v1*)((Struct_1408bad30_unk158*)rsi->thread->unk158)->context;
+    Struct_1408bad30_v1* state = (Struct_1408bad30_v1*)((CombatBehaviorController*)rsi->thread->unk158)->combatController;
 
     Struct_1408bad30_ptr* ptr = nullptr;
     unsigned handle;

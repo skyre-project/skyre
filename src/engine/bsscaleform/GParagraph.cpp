@@ -11,23 +11,8 @@ struct Struct_140e3b590_ctx {
 };
 static_assert(sizeof(Struct_140e3b590_ctx) == 0x2C, "Struct_140e3b590_ctx layout");
 }
-namespace {
-}
 // sub_140e3ce20: zero self+8, call sub_140e44ee0(self+0x20, self+0x20, 0), increment word at self+0x44
 struct IntervalRangeArray;
-namespace {
-// Struct_140e3ce20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e3ce20_self {
-    unsigned char _pad_0[0x8];
-    long long length;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x10];
-    void* formatRuns;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x1C];
-    unsigned short modCount;  // 44  src: GUESS (medium)
-    unsigned char _pad_46[0x2];
-};
-static_assert(sizeof(Struct_140e3ce20_self) == 0x48, "Struct_140e3ce20_self layout");
-}
 extern "C" void BSTArray_Resize_44ee0(IntervalRangeArray* v, IntervalRangeArray* a, unsigned long long n);
 // Makes an iterator that stands at the end of a container's list, which is the list's own head node.
 namespace {
@@ -80,9 +65,9 @@ void* GParagraph::Construct_140e3b590(void* ctx__p) {
 // sub_140e3ce20: zero self+8, call sub_140e44ee0(self+0x20, self+0x20, 0), increment word at self+0x44
 void GParagraph::Clear() {
     SKD_FN(140e3ce20);
-    Struct_140e3ce20_self* self = (Struct_140e3ce20_self*)this;
+    GParagraph* self = this;
     self->length = 0;
-    BSTArray_Resize_44ee0((IntervalRangeArray*)&(self->formatRuns), (IntervalRangeArray*)&(self->formatRuns), 0);
+    BSTArray_Resize_44ee0((IntervalRangeArray*)&(self->unk20), (IntervalRangeArray*)&(self->unk20), 0);
     ++self->modCount;
 }
 

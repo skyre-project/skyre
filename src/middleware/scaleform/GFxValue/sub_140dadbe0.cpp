@@ -1,6 +1,7 @@
 // name: GASPointProto::ToString  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.471, 2 matched callees agree; declared static void GASPointProto::ToString(GASFnCall const &))
 // sub_140dadbe0 — Scaleform GFx AS3 Point.prototype.toString ("(x=..., y=...)")
 #include "types/GString__DataDesc.h"
+#include "types/GASObject.h"
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
 #include "types/GASValue.h"
@@ -12,15 +13,6 @@
 #include "global_names.h"  // global names
 #include "types/GASGlobalContext.h"
 #include "types/Struct_140d67a50.h"
-
-namespace {
-// Struct_140dadbe0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dadbe0_v3 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dadbe0_v3) == 0x28, "Struct_140dadbe0_v3 layout");
-}
 
 namespace {
 struct Obj {
@@ -60,7 +52,7 @@ extern "C" void sub_140dadbe0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         return;
     }
     char* p = (char*)fnCall->ThisPtr;
-    Struct_140dadbe0_v3* pointBase = (Struct_140dadbe0_v3*)(p ? (p - 0x20) : 0);
+    GASObject* pointBase = (GASObject*)(p ? (p - 0x20) : 0);
     if (!pointBase)
         return;
 
@@ -69,7 +61,7 @@ extern "C" void sub_140dadbe0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     vals[1].data[0] = 0;
 
     GASEnvironment* env = fnCall->Env;
-    char* obj = (char*)&pointBase->objectInterface;
+    char* obj = (char*)&pointBase->objectInterfaceVtable;
     typedef void(__fastcall * GetPropFn)(void*, void*, long long, void*);
     (*(GetPropFn*)(*(char**)obj + 0x58))(obj, &env->StringContext_pContext, (unsigned long long)&((Struct_140d67a50*)(env->StringContext_pContext))->unk418, &vals[0]);
     (*(GetPropFn*)(*(char**)obj + 0x58))(obj, &env->StringContext_pContext, (long long)(Struct_140d67a50*)env->StringContext_pContext + 0x420LL, &vals[1]);

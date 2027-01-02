@@ -2,6 +2,7 @@
 // Layout: types/CombatNavmeshSearch.h
 #include <intrin.h>
 #include "types/CombatNavmeshSearch.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "skd_ints.h"
 
@@ -52,16 +53,6 @@ struct Struct_1408e1eb0_owner {
 };
 static_assert(sizeof(Struct_1408e1eb0_owner) == 0x10, "Struct_1408e1eb0_owner layout");
 }
-namespace {
-// Struct_1408e1eb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408e1eb0_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long searchNode;           // 08  src: GUESS (medium)
-    Struct_1408e1eb0_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408e1eb0_node) == 0x18, "Struct_1408e1eb0_node layout");
-}
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 
 // sub_1408e1d60  name: CombatNavmeshSearch::CombatNavmeshSearch  // src: LE_MAP (??0CombatNavmeshSearch@@QAE@PAVCombatPathBuilder@@ABV?$BSTSmartPointer@VCombatPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Constructor: sets the base AStarSearch vtable and fields, then the derived
@@ -79,9 +70,9 @@ CombatNavmeshSearch* CombatNavmeshSearch::Construct(void* actor /* src: GUESS (m
     ((CombatNavmeshSearch*)self)->oldestNodeSlot = 0;
     self->allocatedNodeCount = 0;
     *(long long*)((Struct_1408e1d60_self_2*)self)->unk4C = 0;
-    self->nodeMapGood = 0;
-    *(void**)&((CombatNavmeshSearch*)self)->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-    ((CombatNavmeshSearch*)self)->nodeMapEntries = 0;
+    self->nodeMap.good = 0;
+    *(void**)&((CombatNavmeshSearch*)self)->nodeMap.sentinel = g_NavMeshSearchClosePoint_ctor_data;
+    ((CombatNavmeshSearch*)self)->nodeMap.entries = 0;
     self->searchQueueMaxFitness = 0xbf800000;
     memset((void**)self + 0xf, 0, 0xa0);
     ((CombatNavmeshSearch*)self)->bestNodeSoFar = 0;
@@ -108,7 +99,7 @@ CombatNavmeshSearch* CombatNavmeshSearch::Construct(void* actor /* src: GUESS (m
 }
 
 // sub_1408e3810  name: CombatNavmeshSearch::`scalar deleting destructor'  // src: LE_MAP (??_GCombatNavmeshSearch@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatNavmeshSearch)
-// sub_1408e3810: calls sub_140860940(a1,a2); if (a2&1) sub_1415a743c(a1,0x1e8); returns a1
+// sub_1408e3810: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatNavmeshSearch* CombatNavmeshSearch::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408e3810);
     CombatNavmeshSearchT_dtor(this, flags);
@@ -132,20 +123,6 @@ unsigned long long CombatNavmeshSearch::GetOrAddNode(void* owner__p, void* extra
     u64 notFound = 0;  // src: GUESS (medium)
     unsigned long long hashKey = (unsigned long long)((*(unsigned int (**)(void*))(*(char**)owner->navmesh + 8))(owner->navmesh) << 0x10)  // src: GUESS (medium)
                                  | (unsigned long long)owner->triangleIndex;
-    unsigned bucketHash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&bucketHash, hashKey);
-    char* buckets = (char*)self->nodeMapEntries;  // src: GUESS (medium)
-    if (buckets) {
-        Struct_1408e1eb0_node* bucketHead = (Struct_1408e1eb0_node*)(buckets + 0x18ULL * (bucketHash & (unsigned int)(self->nodeMapCapacity - 1)));  // src: GUESS (medium)
-        if (bucketHead->next) {
-            Struct_1408e1eb0_node* node = bucketHead;  // src: GUESS (medium)
-            while (node->key != hashKey) {
-                node = node->next;
-                if ((unsigned long long*)node == (unsigned long long*)self->nodeMapSentinel)
-                    return 0;
-            }
-            return node->searchNode;  // src: GUESS (low)
-        }
-    }
+    hash_map::TableOf<uint64_t, u64>(self->nodeMap).GetAt(hashKey, notFound);
     return notFound;  // src: GUESS (low)
 }

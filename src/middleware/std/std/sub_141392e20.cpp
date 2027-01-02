@@ -14,7 +14,7 @@ extern "C" void crt_std_exception_destroy(void*);  // 1415a9816
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_1419b5980[];
 
-extern "C" void* sub_141392e20(Struct_141392e20_a1* self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
+extern "C" void* sub_141392e20(Struct_141392e20_a1* self /* src: GUESS (medium) */, int freeSelf /* src: GUESS (medium) */) {
     self->vtbl = std_exception_vftable;
     crt_std_exception_destroy(&self->message);
     if (freeSelf & 1)

@@ -50,7 +50,7 @@ BSImagespaceShaderISSAOCompositeFog* BSImagespaceShaderISSAOCompositeFog::Constr
 }
 
 // sub_141508e90  name: BSImagespaceShaderISSAOCompositeFog::~BSImagespaceShaderISSAOCompositeFog  // src: GUESS (confidence: high) (calls a base-teardown routine, then frees the 0x1a8-byte object when flag bit0 is set; the scalar de)
-// Deleting-dtor wrapper: run sub_1415647f0 on the object; if flag bit0 set, free it (size 0x1a8); return object.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISSAOCompositeFog* BSImagespaceShaderISSAOCompositeFog::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508e90);
     this->Destruct_1415647f0();

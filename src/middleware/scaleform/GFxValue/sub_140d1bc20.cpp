@@ -5,6 +5,7 @@
 // A slot whose chain-link is -2 is empty; -1 terminates a chain. Colliding residents are relocated
 // to the next free slot (either extending the chain of the home slot, or evicting a foreign resident).
 #include "types/GASBitmapFilterCtorFunction.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140d2f370.h"
 #include "types/Struct_140d1e7a0.h"
 
@@ -61,15 +62,6 @@ struct Struct_140d1bc20_home {
     long long constructorFunction;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1bc20_home) == 0x28, "Struct_140d1bc20_home layout");
-}
-
-namespace {
-// Struct_140d1bc20_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d1bc20_old {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d1bc20_old) == 0x14, "Struct_140d1bc20_old layout");
 }
 
 namespace {
@@ -164,9 +156,9 @@ extern "C" void sub_140d1bc20(Struct_140d1e7a0* pt, void* ctx, GASBitmapFilterCt
             long long* pv = (long long*)kv->pRCC;
             char* nv = (char*)*pv;
             if (nv) AddRef(nv);
-            Struct_140d1bc20_old* old = (Struct_140d1bc20_old*)home->constructorFunction;
-            if (old && (old->refCount & 0x3ffffffu) != 0) {
-                old->refCount -= 1;
+            GRefCountBaseGC_323* old = (GRefCountBaseGC_323*)home->constructorFunction;
+            if (old && (old->RefCount & 0x3ffffffu) != 0) {
+                old->RefCount -= 1;
                 GRefCountBaseGC_323_ReleaseInternal(old);
             }
             home->constructorFunction = *pv;

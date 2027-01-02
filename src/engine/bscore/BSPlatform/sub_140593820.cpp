@@ -1,6 +1,7 @@
 // name: ProcessRecordHandle  // src: GUESS (confidence: low) (switches on record type at +0x18, decrements a tick at self+0x70, resets a sub-array, releases a ref)
 // sub_140593820: classify record type (bool result), tick counter at +0x70, reset sub-array at +0x58 via vcall loop, release refcounted handle at a2[1].
 #include "polymorphic_object.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -27,17 +28,6 @@ struct Struct_140593820_self {
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140593820_self) == 0x78, "Struct_140593820_self layout");
-}
-
-namespace {
-// Struct_140593820_entryArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140593820_entryArray {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140593820_entryArray) == 0x18, "Struct_140593820_entryArray layout");
 }
 
 namespace {
@@ -93,16 +83,16 @@ extern "C" unsigned char sub_140593820(Struct_140593820_self* self /* src: GUESS
         self->tick = tick;
     }
     Struct_140593820_record* record = (Struct_140593820_record*)recordHandle->result;  // src: GUESS (medium)
-    Struct_140593820_entryArray* entryArray = (Struct_140593820_entryArray*)&self->pendingEntries;  // src: GUESS (medium)
+    clib::BSTArray<void>* entryArray = (clib::BSTArray<void>*)&self->pendingEntries;  // src: GUESS (medium)
     if (!record->resultCode) {
         BSTArray_AppendAndInitElement(entryArray, (BSPlatform__BSUserContent*)&record->content);
         tick = self->tick;
     }
     if (!tick) {
         BSPlatform_NotifyUserContentEvent(0x26, entryArray, recordHandle->result->unk24, 0);
-        char* entry = (char*)entryArray->entries;  // src: GUESS (medium)
+        char* entry = (char*)entryArray->data;  // src: GUESS (medium)
         if (entry) {
-            unsigned count = entryArray->count;  // src: GUESS (medium)
+            unsigned count = entryArray->size;  // src: GUESS (medium)
             if (count) {
                 u64 remaining = count;  // src: GUESS (medium)
                 do {
@@ -113,7 +103,7 @@ extern "C" unsigned char sub_140593820(Struct_140593820_self* self /* src: GUESS
                 } while (remaining);
             }
             BSTArrayHeapAllocator_Deallocate(entryArray);
-            entryArray->count = 0;
+            entryArray->size = 0;
         }
     }
     volatile long* refHandle = (volatile long*)recordHandle->refHandle;  // src: GUESS (medium)

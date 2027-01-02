@@ -31,8 +31,8 @@ struct NiPick {
     uint32_t pad4C;                           // 4C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiPick* Construct(unsigned short cap /* src: GUESS (medium) array capacity */, unsigned short w /* src: GUESS (low) second 16-bit field */); // sub_140f1f810
-    SKD_METHOD void Destruct();                         // sub_140f1f8d0
+    __declspec(noinline) NiPick* Construct(unsigned short cap /* src: GUESS (medium) array capacity */, unsigned short w /* src: GUESS (low) second 16-bit field */); // sub_140f1f810
+    __declspec(noinline) void Destruct() noexcept;                         // sub_140f1f8d0
     SKD_METHOD unsigned long long PickObjects(void* query /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, char resetCount /* src: GUESS (medium) */); // sub_140f1f920
     SKD_METHOD unsigned char PickNodeRecursive(float* point /* src: GUESS (medium) */, void* pickOut /* src: GUESS (low) */, float slack /* src: GUESS (medium) */, char* node /* src: GUESS (medium) */); // sub_140fcd210
     SKD_METHOD unsigned char PickWithTolerance(void* ctxA__p, void* ctxB__p, float tolerance /* src: GUESS (medium) */, NiAVObject* target /* src: GUESS (medium) */, char resetRoot /* src: GUESS (medium) */); // sub_140fcd130

@@ -1,6 +1,7 @@
 // name: ReleaseTypedObjectRef  // src: GUESS (confidence: low) (switches on object type id to return a flag, clears holder array at self+0x38, then drops refcounted)
 // Switch on object type id, reset/destroy a holder array at a1+0x38, release refcounted a2[1]; returns bool flag.
 #include "polymorphic_object.h"
+#include "types/_nested.h"
 #include <intrin.h>
 struct BSPlatform__BSUserContent;
 
@@ -24,17 +25,6 @@ struct Struct_1405934c0_self {
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1405934c0_self) == 0x58, "Struct_1405934c0_self layout");
-}
-
-namespace {
-// Struct_1405934c0_holderArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405934c0_holderArr {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405934c0_holderArr) == 0x18, "Struct_1405934c0_holderArr layout");
 }
 
 namespace {
@@ -87,16 +77,16 @@ extern "C" __int64 sub_1405934c0(Struct_1405934c0_self* self /* src: GUESS (low)
     if (count)
         self->count = --count;
     Struct_1405934c0_object* object = (Struct_1405934c0_object*)objRef->response;  // src: GUESS (medium)
-    Struct_1405934c0_holderArr* holderArr = (Struct_1405934c0_holderArr*)&self->contents;  // src: GUESS (medium)
+    clib::BSTArray<void>* holderArr = (clib::BSTArray<void>*)&self->contents;  // src: GUESS (medium)
     if (!object->resultCode) {
         BSTArray_AppendAndInitElement(holderArr, (BSPlatform__BSUserContent*)&object->content);
         count = self->count;
     }
     if (!count) {
         BSPlatform_NotifyUserContentEvent(0x25, holderArr, objRef->response->unk24, true);
-        char* entry = (char*)holderArr->entries;  // src: GUESS (medium)
+        char* entry = (char*)holderArr->data;  // src: GUESS (medium)
         if (entry) {
-            unsigned entryCount = holderArr->entryCount;  // src: GUESS (medium)
+            unsigned entryCount = holderArr->size;  // src: GUESS (medium)
             if (entryCount) {
                 size_t remaining = entryCount;  // src: GUESS (medium)
                 do {
@@ -106,7 +96,7 @@ extern "C" __int64 sub_1405934c0(Struct_1405934c0_self* self /* src: GUESS (low)
                 } while (remaining);
             }
             BSTArrayHeapAllocator_Deallocate(holderArr);
-            holderArr->entryCount = 0;
+            holderArr->size = 0;
         }
     }
     volatile long* refCount = (volatile long*)objRef->controlBlock;  // src: GUESS (medium)

@@ -1,6 +1,7 @@
 // name: BNETRequester::QueueStringStringRequest  // src: GUESS (confidence: medium) (builds a shared StringStringRequestResponse and enqueues it on self+0x48 the requester queue)
 // sub_1405f8ba0: constructs a shared StringStringRequestResponse and queues it on BNETRequester (+0x48)
 #include "types/MemoryManager.h"
+#include "types/BNETRequester.h"
 #include "types/Struct_1405f81a0.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -8,15 +9,6 @@
 #include <new>
 #include "global_names.h"  // global names
 struct MemoryManager;
-
-namespace {
-// Struct_1405f8ba0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f8ba0_self {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f8ba0_self) == 0x50, "Struct_1405f8ba0_self layout");
-}
 
 struct BSStr {
     char* data;
@@ -113,7 +105,7 @@ struct TempPtr {
 
 }  // namespace
 
-extern "C" void sub_1405f8ba0(Struct_1405f8ba0_self* self /* src: GUESS (medium) */, uint32_t flags /* src: GUESS (low) */, Struct_1405f81a0* info /* src: GUESS (low) */, const char* text1 /* src: GUESS (low) */, const char* text2 /* src: GUESS (low) */) {
+extern "C" void sub_1405f8ba0(BNETRequester* self /* src: GUESS (medium) */, uint32_t flags /* src: GUESS (low) */, Struct_1405f81a0* info /* src: GUESS (low) */, const char* text1 /* src: GUESS (low) */, const char* text2 /* src: GUESS (low) */) {
     const char* def = str_Empty_19;  // src: GUESS (low) (default URL string when info+0x20 is empty)
     const char* s_url = def;  // src: GUESS (low) (URL taken from info+0x8, falling back to the default)
     if (info->unk08)

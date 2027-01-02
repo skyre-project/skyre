@@ -1,20 +1,12 @@
 // name: GFxTextEditorKit::PasteFromClipboard  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.631; declared unsigned __int64 GFxTextEditorKit::PasteFromClipboard(unsigned __int64,unsigned __int64,bool))
 // sub_140e53160: flag-gated range/notify helper; returns offset-plus-length or ~0ull on failure.
 #include "types/GFxTextClipboard.h"
+#include "engine_views.h"
 #include "types/GFxTextEditorKit.h"
 #include <windows.h>
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e53160_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e53160_ref {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e53160_ref) == 0xC, "Struct_140e53160_ref layout");
-}
 
 namespace {
 // Struct_140e53160_span: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,7 +43,7 @@ extern "C" unsigned long long sub_140e53160(GFxTextEditorKit* self /* src: GUESS
         maxOffset = boundB;
     }
     if (useStyled && (unsigned long long)stream->pStyledText) {
-        Struct_140e53160_ref* ref = (Struct_140e53160_ref*)sub_140d93fb0((char*)stream);  // src: GUESS (low)
+        CountedObject* ref = (CountedObject*)sub_140d93fb0((char*)stream);  // src: GUESS (low)
         if (ref) {
             // take a reference on the object while it is in use
             ++ref->refCount;

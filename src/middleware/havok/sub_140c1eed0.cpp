@@ -1,5 +1,6 @@
 // name: hkpBroadPhase::~hkpBroadPhase  // src: HAVOK_SDK (between matched neighbours of the same object 0.984; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpBroadPhase::~hkpBroadPhase(void))
 // sub_140c1eed0: class dtor; sets vptrs, deletes CS at +0x28 and frees via TLS allocator (vslot +0x10), returns base vtable.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpBroadPhase.h"
 #include "types/hkp3AxisSweep.h"
 #include <windows.h>

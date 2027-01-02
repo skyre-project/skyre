@@ -34,15 +34,6 @@ static_assert(sizeof(Struct_140ef3980_node) == 0x48, "Struct_140ef3980_node layo
 }
 
 namespace {
-// Struct_140ef3980_oldHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ef3980_oldHolder {
-    unsigned char _pad_0[0x10];
-    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ef3980_oldHolder) == 0x18, "Struct_140ef3980_oldHolder layout");
-}
-
-namespace {
 // Struct_140ef3980_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef3980_vec {
     double unk00;                       // 00
@@ -88,7 +79,7 @@ extern "C" NiSourceTexture* sub_140ef3980(void** holder /* src: GUESS (medium) *
     ((NiSourceTexture*)node)->flags |= (char)(flagBit3 << 3);
     Struct_140ef3980_newHolder* newHolder = (Struct_140ef3980_newHolder*)*holder;  // src: GUESS (medium)
     if (newHolder) {
-        Struct_140ef3980_oldHolder* oldHolder = (Struct_140ef3980_oldHolder*)node->rendererTexture;  // src: GUESS (medium)
+        BSGraphics__Texture* oldHolder = (BSGraphics__Texture*)node->rendererTexture;  // src: GUESS (medium)
         if ((char*)newHolder != (char*)oldHolder) {
             long observed = *(volatile long*)&newHolder->refCount;  // src: GUESS (low)
             long expected;  // src: GUESS (low)
@@ -98,13 +89,13 @@ extern "C" NiSourceTexture* sub_140ef3980(void** holder /* src: GUESS (medium) *
             } while (observed != expected);
             node->rendererTexture = (char*)newHolder;
             if (oldHolder) {
-                long oldRef = *(volatile long*)&oldHolder->refCount;  // src: GUESS (low)
+                long oldRef = *(volatile long*)&oldHolder->resourceView;  // src: GUESS (low)
                 long newRef;  // src: GUESS (low)
                 long expectedOld;  // src: GUESS (low)
                 do {
                     expectedOld = oldRef;
                     newRef = expectedOld - 0x1000;
-                    oldRef = _InterlockedCompareExchange((volatile long*)&oldHolder->refCount, newRef, expectedOld);
+                    oldRef = _InterlockedCompareExchange((volatile long*)&oldHolder->resourceView, newRef, expectedOld);
                 } while (oldRef != expectedOld);
                 if ((newRef & 0xfffff000) == 0) ((PolymorphicObject*)oldHolder)->DeletingDtor(1);
             }

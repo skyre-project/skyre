@@ -2,6 +2,8 @@
 // Layout: types/BSLightingShaderProperty.h
 #include "mem_context.h"
 #include "types/BSShaderProperty__ForEachVisitor.h"
+#include "types/BSTextureSet.h"
+#include "types/_nested.h"
 #include "types/NiProperty.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -48,39 +50,6 @@
 MADE_BY(BSLightingShaderProperty, 0x160, 141518dd0);
 
 namespace {
-// Struct_141518dd0_shadowMapOrMaskPasses: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141518dd0_shadowMapOrMaskPasses {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-}
-
-namespace {
-// Struct_141518dd0_occlusionPasses: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141518dd0_occlusionPasses {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-}
-
-namespace {
-// Struct_141518dd0_volumetricShadowUtilityPasses: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141518dd0_volumetricShadowUtilityPasses {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-}
-
-namespace {
-// Struct_141518b80_mat: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141518b80_mat {
-    unsigned char _pad_0[0x78];
-    void* textureSet;  // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141518b80_mat) == 0x80, "Struct_141518b80_mat layout");
-}
-
-namespace {
 // Struct_141518fc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141518fc0_this {
     unsigned char _pad_0[0x98];
@@ -101,15 +70,6 @@ static_assert(sizeof(Struct_14151bcb0_material) == 0x84, "Struct_14151bcb0_mater
 }
 
 namespace {
-// Struct_14151bcb0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14151bcb0_r {
-    unsigned char _pad_0[0x1C];
-    char accumulationHint;  // 1C  src: GUESS (low) (field of BSRenderPass)
-};
-static_assert(sizeof(Struct_14151bcb0_r) == 0x1D, "Struct_14151bcb0_r layout");
-}
-
-namespace {
 // Struct_14151c400_shaderData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14151c400_shaderData {
     unsigned char _pad_0[0x30];
@@ -118,13 +78,6 @@ struct Struct_14151c400_shaderData {
 static_assert(sizeof(Struct_14151c400_shaderData) == 0x32, "Struct_14151c400_shaderData layout");
 }
 
-namespace {
-// Struct_141518b80_ts: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141518b80_ts {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_141518b80_ts) == 0x8, "Struct_141518b80_ts layout");
-}
 struct BSEffectShader;
 struct BSUtilityShader;
 
@@ -265,16 +218,6 @@ struct Struct_1415199b0_candidate {
     Struct_1415199b0_candidate* unk128;  // 128
 };
 }
-namespace {
-// Struct_1415199b0_node1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415199b0_node1 {
-    unsigned char _pad_0[0x118];
-    void* unk118;  // 118
-    unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
-    unsigned char _pad_124[0x4];
-};
-}
 extern "C" void* BSLightingShaderProperty_FindPerPixelLighting_Recurse(char* self);  // 141519a90
 namespace {
 typedef void* (*VFn0)(void*);
@@ -404,8 +347,8 @@ bool BSLightingShaderProperty::RegisterStreamables(NiStream* kStream /* name src
     BSShaderMaterial* mat = this->material;  // src: GUESS (medium) material is BSShaderMaterial, no member layout for +0x78
     if (mat) {
         // texture set pointer is held at material+0x78 (no header layout yet)
-        Struct_141518b80_ts* ts = (Struct_141518b80_ts*)*(void***)&((Struct_141518b80_mat*)mat)->textureSet;  // src: GUESS (medium) texture set pointer held at material+0x78
-        ((void (*)(void*, void*))((void**)ts->unk00)[0xd0 / 8])(ts, kStream);
+        BSTextureSet* ts = ((BSLightingShaderMaterialBase*)mat)->textureSet;  // src: GUESS (medium) texture set pointer held at material+0x78
+        ((void (*)(void*, void*))((void**)(*(void **)ts))[0xd0 / 8])(ts, kStream);
     }
     return true;
 }
@@ -417,7 +360,7 @@ void BSLightingShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB
     int value = ((int (*)(void*))(*(BSShaderMaterial_vtbl**)material)->GetFeature)(material);  // src: GUESS (low)
     NiStreamSaveBinary(*kStream, value);
     this->BSShaderProperty::SaveBinary(kStream);
-    kStream->SaveLinkID((NiObject*)(((Struct_141518b80_mat*)this->material)->textureSet));
+    kStream->SaveLinkID((NiObject*)(((BSLightingShaderMaterialBase*)this->material)->textureSet));
     NiColor* emissiveColor = this->emissiveColor;  // src: GUESS (medium)
     if (emissiveColor) {
         NiColor_SaveBinary(emissiveColor, kStream);
@@ -455,11 +398,11 @@ BSLightingShaderProperty* BSLightingShaderProperty::Construct() {
     // render pass arrays: 3 entries of 0x10 bytes with ctor/dtor callbacks
     EHVectorConstructorIterator(&self->arrayQueue, 0x10, 3, (void(__cdecl*)(void*))BSLightingShaderProperty_Element16_ctor, (void(__cdecl*)(void*))RenderPassList_Clear);
     *(unsigned long long*)&self->shadowMapOrMaskPasses = 0;
-    ((Struct_141518dd0_shadowMapOrMaskPasses*)(&self->shadowMapOrMaskPasses))->unk08 = 0;
+    (&self->shadowMapOrMaskPasses)->unk08 = 0;
     *(unsigned long long*)&self->occlusionPasses = 0;
-    ((Struct_141518dd0_occlusionPasses*)(&self->occlusionPasses))->unk08 = 0;
+    (&self->occlusionPasses)->unk08 = 0;
     *(unsigned long long*)&self->volumetricShadowUtilityPasses = 0;
-    ((Struct_141518dd0_volumetricShadowUtilityPasses*)(&self->volumetricShadowUtilityPasses))->unk08 = 0;
+    (&self->volumetricShadowUtilityPasses)->unk08 = 0;
     self->depthPass = nullptr;
     // 0x3F800000 (1.0f) stored as 8 bytes over emissiveMult/forcedDarkness
     *(unsigned long long*)&self->emissiveMult = 0x3F800000u;
@@ -761,7 +704,7 @@ __forceinline float FadeDecal(BSLightingShaderProperty* property, const BSGeomet
         const float z = geometry->worldBound.center.z - accumulator->eyePosition.z;
         const float y = geometry->worldBound.center.y - accumulator->eyePosition.y;
         const float x = geometry->worldBound.center.x - accumulator->eyePosition.x;
-        const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));
+        const float length = sqrtf(x * x + y * y + z * z);
         const float relative = maxss(minss((length - geometry->worldBound.radius) * kFloat_3p333333em5, 1.0f), 0.0f);
         decalFade = 1.0f;
         isVisible = BSShaderProperty_ProcessFadingLODFeature_e8420(relative, g_BSLightingShaderProperty_float_5, g_BSLightingShaderProperty_float_6, &decalFade);
@@ -1396,7 +1339,7 @@ void* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, u
                 int utilityDecl = this->DetermineUtilityShaderDecl();  // src: GUESS (medium) utility shader decl
                 int passCode = (utilityDecl | 0x10000000) + 0x2B;  // src: GUESS (medium) pass code
                 BSShader* s = (BSShader*)sub_1414e9f60((char*)3);
-                Struct_14151bcb0_r* r = (Struct_14151bcb0_r*)BSShaderProperty_RenderPassArray_Add((long long*)&this->renderPassList, s, this, geometry, passCode, 0, 0, 0, 0, 0);
+                BSRenderPass* r = BSShaderProperty_RenderPassArray_Add((long long*)&this->renderPassList, s, this, geometry, passCode, 0, 0, 0, 0, 0);
                 r->accumulationHint = 0;
             }
             result = (long long)(&this->renderPassList);
@@ -1414,7 +1357,7 @@ void* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, u
                     utilityDecl |= 0x80;
                 }
                 int passCode = (utilityDecl | 0x2000000) + 0x2B;  // src: GUESS (medium) pass code
-                Struct_14151bcb0_r* r = (Struct_14151bcb0_r*)BSShaderProperty_RenderPassArray_Add(passEntry, (BSShader*)BSUtilityShader_pInstance, this, geometry, passCode, 0, 0, 0, 0, 0);
+                BSRenderPass* r = BSShaderProperty_RenderPassArray_Add(passEntry, (BSShader*)BSUtilityShader_pInstance, this, geometry, passCode, 0, 0, 0, 0, 0);
                 r->accumulationHint = 0;
             } else {
                 passEntry = (long long*)&this->renderPassList;
@@ -1548,7 +1491,7 @@ void BSLightingShaderProperty::DoClearRenderPasses() {
 }
 
 // sub_14151d350  name: BSLightingShaderProperty::~BSLightingShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderProperty() override)
-// BSLightingShaderProperty scalar deleting destructor body (sub_14151d350).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSLightingShaderProperty::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14151d350);
     // Byte view of the object; offsets below are used directly.
@@ -1601,13 +1544,13 @@ void* BSLightingShaderProperty::FindPerPixelLighting(NiNode* self) {
         idx = next;
         Opaque_1415199b0_entry* entry = ((Opaque_1415199b0_entry*)self->children.data[idx]);  // src: GUESS (medium) array element
         if (entry != nullptr) {
-            Struct_1415199b0_node1* node1 = (Struct_1415199b0_node1*)((VFn0)((const NiObject_vtbl*)(vtab(entry)))->AsNode)(entry);  // src: GUESS (low) first probe result; class: GUESS (confidence: medium) (read, not recorded)
+            NiNode* node1 = (NiNode*)((VFn0)((const NiObject_vtbl*)(vtab(entry)))->AsNode)(entry);  // src: GUESS (low) first probe result; class: GUESS (confidence: medium) (read, not recorded)
             void* node2 = ((VFn0)((const NiObject_vtbl*)(vtab(entry)))->AsGeometry)(entry);  // src: GUESS (low) second probe result; class: GUESS (confidence: medium) (read, not recorded)
             bool go = true;  // src: GUESS (medium) continue-scan flag
             if (node1 == nullptr) {
                 if (node2 == nullptr) go = false;
             } else if (node2 == nullptr) {
-                NiNode* childNode = (NiNode*)node1;  // src: GUESS (low) node1 viewed as bytes
+                NiNode* childNode = node1;  // src: GUESS (low) node1 viewed as bytes
                 if (childNode->children.freeIdx == 0) {
                     go = false;
                 } else {

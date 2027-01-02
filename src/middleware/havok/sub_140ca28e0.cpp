@@ -1,5 +1,6 @@
 // name: hkxEnvironment::findVariableByName  // src: HAVOK_SDK (called from a matched function 0.985; the same declaration in the 2010.2.0-r1 x86 libraries; declared int hkxEnvironment::findVariableByName(char const *)const)
 // Find index of entry whose (ptr & ~1) compares equal (callee returns 0) to key; -1 if none.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 
 namespace {
 // Struct_140ca28e0_e: the part of an object this function uses; src: SHAPE (a view, class not known)

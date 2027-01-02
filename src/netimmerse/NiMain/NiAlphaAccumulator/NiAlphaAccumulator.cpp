@@ -52,16 +52,6 @@ extern "C" char DAT_141a4c860[];
 extern "C" void* NiBackToFrontAccumulator_dtor_1e7c0(void*);  // 140f1e7c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct Opaque_140f0f210_a3;
-namespace {
-// Struct_140f0f210_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f0f210_dst {
-    unsigned char _pad_0[0x50];
-    unsigned char observeNoSortHint;                // 50  src: GUESS (low) (field of NiAlphaAccumulator)
-    unsigned char sortByClosestPoint;                // 51  src: GUESS (low) (field of NiAlphaAccumulator)
-    unsigned char _pad_52[0x6];
-};
-static_assert(sizeof(Struct_140f0f210_dst) == 0x58, "Struct_140f0f210_dst layout");
-}
 extern "C" int DAT_14369a278;
 // module TLS +0x768
 namespace {
@@ -117,15 +107,14 @@ NiAlphaAccumulator* NiAlphaAccumulator::DeletingDtor(unsigned int flags /* src: 
 // sub_140f0f210  name: NiAlphaAccumulator::CopyMembers  // src: FO4_PDB (NiAlphaAccumulator::CopyMembers, exact hash of the masked bytes, unique on both sides)
 __int64 NiAlphaAccumulator::CopyMembers(void* pkDest__p, void* kCloning__p) {
     SKD_FN(140f0f210);
-    Struct_140f0f210_dst* src /* src: GUESS (low) */ = (Struct_140f0f210_dst*)this;
-    Struct_140f0f210_dst* pkDest /* name src: FO4_PDB */ = (Struct_140f0f210_dst*)pkDest__p;
+    NiAlphaAccumulator* pkDest /* name src: FO4_PDB */ = (NiAlphaAccumulator*)pkDest__p;
     Opaque_140f0f210_a3* kCloning /* name src: FO4_PDB */ = (Opaque_140f0f210_a3*)kCloning__p;
     (void)kCloning;
     // Base-class copy first; the two trailing bytes below are copied by this function.
-    NiBackToFrontAccumulator_CopyMembers(src, pkDest, kCloning);
-    pkDest->observeNoSortHint = src->observeNoSortHint;
-    unsigned char byte51 = src->sortByClosestPoint;  // src: GUESS (low)
-    pkDest->sortByClosestPoint = byte51;
+    NiBackToFrontAccumulator_CopyMembers(this, pkDest, kCloning);
+    (*(unsigned char*)&pkDest->observeNoSortHint) = this->observeNoSortHint;
+    unsigned char byte51 = this->sortByClosestPoint;  // src: GUESS (low)
+    (*(unsigned char*)&pkDest->sortByClosestPoint) = byte51;
     return byte51;
 }
 

@@ -9,17 +9,6 @@
 #include "types/CombatBehaviorThread.h"
 
 namespace {
-// Struct_140870380_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140870380_currentThread {
-    unsigned char _pad_0[0x148];
-    int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
-    unsigned char _pad_14C[0x4];
-    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140870380_currentThread) == 0x154, "Struct_140870380_currentThread layout");
-}
-
-namespace {
 // Struct_140870380_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870380_child {
     unsigned char _pad_0[0x138];
@@ -95,10 +84,10 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
         return;
     }
     unsigned flags = self->flags;  // src: GUESS (medium) (node flags; bit 31 = started)
-    if (!(flags >> 31) && (((Struct_140870380_currentThread*)tls_currentThread)->status == 1 || !(flags & 1))) {
+    if (!(flags >> 31) && (((CombatBehaviorThread*)tls_currentThread)->status == 1 || !(flags & 1))) {
         int last = (int)self->childCount - 1;  // src: GUESS (medium) (last child index)
         self->flags = flags | 0x80000000u;
         for (long long i = last; i >= 0; --i) CombatBehaviorThread_Abort(((char**)self->childThreads)[i]);  // src: GUESS (medium) (loop index, last to first)
     }
-    ((Struct_140870380_currentThread*)tls_currentThread)->flags |= 1;
+    (*(unsigned int*)&((CombatBehaviorThread*)tls_currentThread)->flags) |= 1;
 }

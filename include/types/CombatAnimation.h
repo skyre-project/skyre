@@ -23,7 +23,7 @@ struct CombatAnimation {
     SKD_METHOD unsigned int ConstructAndExecute(int formIndex /* src: GUESS (medium) */); // sub_14080e4c0
     SKD_METHOD bool ConstructAndExecute(TESObjectREFR* target /* src: GUESS (medium) */, int actionIndex /* src: GUESS (medium) */);           // sub_14080e5d0
     SKD_METHOD bool LoadClipData();                     // sub_14080e6e0
-    SKD_METHOD double GetLength();                      // sub_14080e450
+    SKD_METHOD float GetLength();                       // sub_14080e450
     static SKD_METHOD void ExecuteFromScript();         // sub_1408b9880
     SKD_METHOD char GetEventData(void* queryCtx /* src: GUESS (low) */, float* inVec /* src: GUESS (medium) */, float* outVec /* src: GUESS (medium) */); // sub_14080e250
     SKD_METHOD char GetTranslation(float* vec /* src: GUESS (medium) */); // sub_14080e320

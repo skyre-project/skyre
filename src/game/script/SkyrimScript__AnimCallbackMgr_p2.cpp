@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SkyrimScript__AnimCallbackMgr.cpp.
 #include "mem_context.h"
 #include "types/SkyrimScript__AnimCallbackMgr.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__Internal__AnimationCallbacks.h"
 #include "types/Struct_1409af0d0.h"
@@ -13,15 +14,6 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1409af230_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409af230_inner {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409af230_inner) == 0x10, "Struct_1409af230_inner layout");
-}
 namespace {
 // Struct_1409af230_tmp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409af230_tmp {
@@ -51,7 +43,6 @@ extern "C" long long SkyrimScript_Internal_AnimationCallbacks_AddLatent(SkyrimSc
 // sub_1409af230: TLS-tagged loop dispatching entries of a2 via sub_1409afdc0/sub_1409ae710, with refcounted temp.
 bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* src: GUESS (medium) */, BSScript__Internal__VirtualMachine* owner /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1409af230);
-    Struct_1409af0d0* ctx /* src: GUESS (low) */ = (Struct_1409af0d0*)this;
     void* outSlots[3];  // src: GUESS (low)
     SkyrimScript__Internal__AnimationCallbacks* resolved = nullptr;  // src: GUESS (low) [retyped resolved -> SkyrimScript__Internal__AnimationCallbacks: GUESS (confidence: medium), read off the code]
     AutoMemContext tag(MC_VM_SYSTEM);
@@ -86,7 +77,7 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
             if (!ok)
                 break;
             unsigned long long offset = (unsigned long long)index << 4;  // src: GUESS (medium)
-            bool found = RegisterAnimationCallbackSink(ctx, *(unsigned*)((char*)entries->data + offset), &resolved);  // src: GUESS (medium)
+            bool found = RegisterAnimationCallbackSink(this, *(unsigned*)((char*)entries->data + offset), &resolved);  // src: GUESS (medium)
             tmp = resolved;
             if (found && resolved) {
                 ok = true;
@@ -100,7 +91,7 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
     if (block) {
         // drop the block reference; on last release, drop owner ref and free
         if (_InterlockedExchangeAdd((long*)block, -1) == 1) {
-            Struct_1409af230_inner* inner = (Struct_1409af230_inner*)block->virtualMachine;  // src: GUESS (low)
+            CountedObject* inner = (CountedObject*)block->virtualMachine;  // src: GUESS (low)
             if (inner && _InterlockedExchangeAdd((long*)&inner->refCount, -1) == 1)
                 ((PolymorphicObject*)inner)->DeletingDtor(1);
             operator_delete_sized(block, 0x18);

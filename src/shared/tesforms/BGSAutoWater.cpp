@@ -2,6 +2,7 @@
 // Layout: types/BGSAutoWater.h
 #include "mem_context.h"
 #include "types/BSMultiBoundShape.h"
+#include "types/NiNode.h"
 #include "ref_release.h"
 #include "types/LandTextureLayerData.h"
 #include "types/MemoryManager.h"
@@ -26,14 +27,6 @@
 #include <stddef.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405210d0_AsNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405210d0_AsNode {
-    unsigned char _pad_0[0x124];
-    unsigned short childCount;  // 124  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140521a50_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -73,15 +66,6 @@ struct Struct_140521a50_box {
     unsigned int halfHeight;                 // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140521a50_box) == 0x38, "Struct_140521a50_box layout");
-}
-
-namespace {
-// Struct_1405210d0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405210d0_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405210d0_node) == 0x120, "Struct_1405210d0_node layout");
 }
 
 namespace {
@@ -153,14 +137,6 @@ struct Struct_1405212f0_shader {
     unsigned char _pad_B9[0x3];
 };
 static_assert(sizeof(Struct_1405212f0_shader) == 0xBC, "Struct_1405212f0_shader layout");
-}
-namespace {
-// Struct_1405212f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405212f0_self {
-    unsigned char _pad_0[0x1008];
-    unsigned char flowMapQueue[0x8];  // 1008  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405212f0_self) == 0x1010, "Struct_1405212f0_self layout");
 }
 namespace {
 // Struct_1405212f0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -361,9 +337,9 @@ void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* cell /* src: GUE
 
     Struct_1405210d0_rootObject* rootObject;  // src: GUESS (low)
     if ((char*)cloneObj->AsNode() &&
-        ((Struct_1405210d0_AsNode*)(cloneObj->AsNode()))->childCount != 0) {
-        Struct_1405210d0_node* node = (Struct_1405210d0_node*)(char*)cloneObj->AsNode();  // src: GUESS (medium)
-        rootObject = (Struct_1405210d0_rootObject*)*(void**)node->children;
+        cloneObj->AsNode()->children.size != 0) {
+        NiNode* node = cloneObj->AsNode();  // src: GUESS (medium)
+        rootObject = (Struct_1405210d0_rootObject*)*(void**)node->children.data;
     } else {
         rootObject = nullptr;
     }
@@ -605,7 +581,7 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
             }
         }
 
-        g_pRefObj_9->rendererTexture = flowTex;
+        g_pRefObj_9->rendererTexture = (BSGraphics__Texture*)flowTex;
     }
 
     unsigned int cellY = TESObjectCELL_GetDataY((char*)cellRef);  // src: GUESS (medium)
@@ -670,7 +646,7 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
     slot->destX = remX << 6;
     slot->destY = ((gridSize - ((Struct_1405212f0_shader*)shader)->flowOffsetY) << 6) - 0x40;
 
-    BSLockFreeQueue_Enqueue_22720(((Struct_1405212f0_self*)this)->flowMapQueue, slot);
+    BSLockFreeQueue_Enqueue_22720(&this->flowMapQueue, slot);
 
     unsigned int flags = ((Struct_1405212f0_shader*)shader)->flags | 0x8000u;  // src: GUESS (low)
     ((Struct_1405212f0_shader*)shader)->flags = flags;

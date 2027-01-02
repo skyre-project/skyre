@@ -3,6 +3,8 @@
 // "img://" / "imgps://" image resource, bind a freshly created image shape to the record's target object (+0)
 // and rescale the target's size/transform fields.
 #include "types/GASEnvironment.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASGlobalContext.h"
 #include "types/GFxImageResource.h"
 #include "types/GString__DataDesc.h"
 #include "types/GString.h"
@@ -42,15 +44,6 @@ static_assert(sizeof(Struct_140d97610_unk00) == 0x18, "Struct_140d97610_unk00 la
 }
 
 namespace {
-// Struct_140d97610_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d97610_unkF0 {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d97610_unkF0) == 0x528, "Struct_140d97610_unkF0 layout");
-}
-
-namespace {
 // Struct_140d97610_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d97610_unk118 {
     unsigned char _pad_0[0x1C8];
@@ -68,15 +61,6 @@ struct Struct_140d97610_img {
     GFxImageResource* image;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d97610_img) == 0x70, "Struct_140d97610_img layout");
-}
-
-namespace {
-// Struct_140d97610_menuRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d97610_menuRoot {
-    unsigned char _pad_0[0x25E0];
-    unsigned int Flags;  // 25E0  src: GUESS (low) (field of GFxMovieRoot)
-};
-static_assert(sizeof(Struct_140d97610_menuRoot) == 0x25E4, "Struct_140d97610_menuRoot layout");
 }
 
 namespace {
@@ -139,7 +123,7 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
     if (!cnt)
         return;
     {
-        Struct_140d97610_menuRoot* menuRoot = (Struct_140d97610_menuRoot*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((char*)textField);  // src: GUESS (low)
+        GFxMovieRoot* menuRoot = (GFxMovieRoot*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((char*)textField);  // src: GUESS (low)
         if (menuRoot)
             menuRoot->Flags |= 0x400u;
     }
@@ -211,7 +195,7 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
                 GFxImageResource* r15 = img->image;
                 char* shapeMem;
                 {
-                    char* heap = ((Struct_140d97610_unkF0*)loader->StringContext_pContext)->heap;
+                    char* heap = (char *)loader->StringContext_pContext->pHeap;
                     shapeMem = (*(char* (**)(char*, unsigned int, unsigned long long))(*(char**)heap + 0x50))(heap, 0xD0, 0);
                 }
                 char* shape = 0;

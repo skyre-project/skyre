@@ -1,6 +1,7 @@
 // BSOcclusionPlane: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSOcclusionPlane.h
 #include "types/Struct_140fe8640.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BSOcclusionShape.h"
 #include "types/BSOcclusionPlane.h"
@@ -93,15 +94,6 @@ struct Struct_140fe8770_this {
     float heightAxisZ;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe8770_this) == 0x40, "Struct_140fe8770_this layout");
-}
-
-namespace {
-// Struct_140fe93c0_frustum: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe93c0_frustum {
-    unsigned char _pad_0[0x60];
-    unsigned int activePlanes;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fe93c0_frustum) == 0x64, "Struct_140fe93c0_frustum layout");
 }
 
 namespace {
@@ -526,7 +518,7 @@ bool BSOcclusionPlane::CompletelyWithinFrustum(char* frustum /* src: GUESS (medi
         _mm_storeu_ps(corners + 8, cornerChunk2);
     }
     float* planes = (float*)&((Struct_140fdb980*)frustum)->planes;  // src: GUESS (medium)
-    unsigned planeMask = ((Struct_140fe93c0_frustum*)frustum)->activePlanes;  // src: GUESS (high)
+    unsigned planeMask = ((clib::NiFrustumPlanes*)frustum)->activePlanes;  // src: GUESS (high)
     int planeIdx = 0;  // src: GUESS (medium)
     do {
         if ((planeMask >> (planeIdx & 0x1f)) & 1) {

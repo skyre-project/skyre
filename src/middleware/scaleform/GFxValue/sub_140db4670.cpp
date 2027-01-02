@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scaleform Number constructor object initializer
 #include "types/GVClass_141a33ae0.h"
+#include "types/GASGlobalContext.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "types/GASCFunctionObject.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140db4670_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db4670_v10 {
-    unsigned char _pad_0[0x4F8];
-    void* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db4670_v10) == 0x500, "Struct_140db4670_v10 layout");
-}
 
 namespace {
 struct Obj {
@@ -57,14 +49,14 @@ extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /*
             double count = GASNumberConstTable[curIndex].getter();
             const char* name = tableEntry->name;
             size_t position = -1;
-            Struct_140db4670_v10* globalContext = (Struct_140db4670_v10*)*stringContext;
+            GASGlobalContext* globalContext = (GASGlobalContext*)*stringContext;
             ASVal asVal;
             asVal.num = count;
             asVal.type = 3;
             do {
                 ++position;
             } while (name[position] != 0);
-            Obj* constStringNode = (Obj*)GASStringManager_CreateConstStringNode((char*)globalContext->stringManager, name, position, 0);
+            Obj* constStringNode = (Obj*)GASStringManager_CreateConstStringNode((char*)globalContext->StringManager, name, position, 0);
             ++constStringNode->refCount;
             (*(void (**)(void**, void**, Obj**, char*, char*))(*(uintptr_t*)self->objectInterface + 0x50))(
                 &self->objectInterface,

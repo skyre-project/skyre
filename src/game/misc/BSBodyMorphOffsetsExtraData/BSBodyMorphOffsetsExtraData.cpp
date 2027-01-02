@@ -69,7 +69,6 @@ BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::Construct(unsigned int
 }
 
 // sub_140feac50  name: BSBodyMorphOffsetsExtraData::~BSBodyMorphOffsetsExtraData  // src: GUESS (confidence: high) (resets vtable, frees self[4] buffer via MemoryManager, tail-calls base dtor)
-// BSBodyMorphOffsetsExtraData dtor: reset vtable, free +0x20 buffer via MM, tail-call base dtor.
 void BSBodyMorphOffsetsExtraData::Destruct() {
     SKD_FN(140feac50);
     *((void**)this) = BSBodyMorphOffsetsExtraData_vftable;
@@ -81,7 +80,7 @@ void BSBodyMorphOffsetsExtraData::Destruct() {
 }
 
 // sub_140feaeb0  name: BSBodyMorphOffsetsExtraData::`scalar deleting destructor'  // src: LE_MAP (??_GBSBodyMorphOffsetsExtraData@@UAEPAXI@Z, matched by vtable slot 0x0 of BSBodyMorphOffsetsExtraData)
-// BSBodyMorphOffsetsExtraData scalar deleting dtor (vptr reset, buffer free, base dtor, optional delete).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSBodyMorphOffsetsExtraData* BSBodyMorphOffsetsExtraData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140feaeb0);
     // Reset the vptr to this class's vtable before releasing members.

@@ -27,7 +27,7 @@ SkyrimScript__SoundCallbackMgr* SkyrimScript__SoundCallbackMgr::SoundCallbackMgr
     char* singletonRef = (char*)&static_cast<BSTSingletonSDM&>(*this);  // src: GUESS (low) (pointer offset by 8 before the -8 below)
     GameScript_SoundCallbackMgr_pInstance = singletonRef ? singletonRef - 8 : nullptr;
     *(void**)this = vtbl_14198cd18;
-    *(uint64_t*)&this->unk0C = 0;
+    *(uint64_t*)&this->lock = 0;
     ((Struct_1409cd2c0_self*)this)->sentinel = g_SkyrimScript_SoundCallbackMgr_ctor_data;
     *(uint64_t*)((Struct_1409cd2c0_self*)this)->tableCapacity = 0;
     ((Struct_1409cd2c0_self*)this)->freeIndex = 0;

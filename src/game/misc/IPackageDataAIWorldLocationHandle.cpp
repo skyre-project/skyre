@@ -12,7 +12,7 @@ extern "C" char DAT_1418c5518[];
 extern "C" char DAT_1418c5588[];
 
 // sub_1404508b0  name: IPackageDataAIWorldLocationHandle::~IPackageDataAIWorldLocationHandle  // src: COMMONLIB (vtable slot 0x0: ~IPackageDataAIWorldLocationHandle() override)
-// Scalar deleting dtor: set IPackageData (+8) and IAIWorldLocationHandle (+0) vptrs; free if flags&1; return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IPackageDataAIWorldLocationHandle* IPackageDataAIWorldLocationHandle::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404508b0);
     ((void**)this)[1] = IPackageData_vftable;  // IPackageData base vptr (+8)

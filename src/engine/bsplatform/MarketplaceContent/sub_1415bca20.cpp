@@ -1,6 +1,7 @@
 // name: MarketplaceContent::AddUniqueEntry  // src: GUESS (confidence: medium) (scans keyed array at this+0x158 case-insensitively via _stricmp; appends a new slot if no match, ret)
 // Scan 16-byte {BSString key; int value} array at this+0x158 for a case-insensitive key match; otherwise append entry.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -33,18 +34,6 @@ struct Struct_1415bca20_slot {
 static_assert(sizeof(Struct_1415bca20_slot) == 0x10, "Struct_1415bca20_slot layout");
 }
 
-namespace {
-// Struct_1415bca20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415bca20_table {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1415bca20_table) == 0x18, "Struct_1415bca20_table layout");
-}
-
 struct BSStr;
 struct IAllocatorFunctor;
 
@@ -63,13 +52,13 @@ struct Str {
 }
 
 extern "C" char sub_1415bca20(Struct_1415bca20_self* self /* src: GUESS (low) */, Struct_1415bca20_request* request /* src: GUESS (low) */) {
-    Struct_1415bca20_table* table = (Struct_1415bca20_table*)&self->names;  // src: GUESS (medium)
-    unsigned count = table->count;  // src: GUESS (medium)
+    clib::BSTArray<void>* table = (clib::BSTArray<void>*)&self->names;  // src: GUESS (medium)
+    unsigned count = table->size;  // src: GUESS (medium)
     const char* defaultStr = str_Empty_19;  // src: GUESS (medium)
     char* matched = 0;  // src: GUESS (medium)
     Str tmp;  // src: GUESS (medium)
     if (count) {
-        char** cur = (char**)table->entries;  // src: GUESS (medium)
+        char** cur = (char**)table->data;  // src: GUESS (medium)
         char** end = (char**)((char*)cur + ((unsigned long long)count << 4));  // src: GUESS (medium)
         while (cur != end) {
             const char* keyStr = str_Empty_19;  // src: GUESS (medium)
@@ -107,11 +96,11 @@ extern "C" char sub_1415bca20(Struct_1415bca20_self* self /* src: GUESS (low) */
         defaultStr = (char*)request->name;
     *(void**)&tmp = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     *(char**)((char*)&tmp + 8) = (char*)table;
-    unsigned idx = BSTArrayBase_AddUninitialized(&table->count, &tmp,  // src: GUESS (low)
+    unsigned idx = BSTArrayBase_AddUninitialized(&table->size, &tmp,  // src: GUESS (low)
                                                  table->capacity, 0x10u);
     *(void**)&tmp = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu) {
-        Struct_1415bca20_slot* slot = (Struct_1415bca20_slot*)((char*)(table->entries) + ((unsigned long long)idx << 4));  // src: GUESS (medium)
+        Struct_1415bca20_slot* slot = (Struct_1415bca20_slot*)((char*)(table->data) + ((unsigned long long)idx << 4));  // src: GUESS (medium)
         slot->matched = matched;
         slot->lengthAndCapacity = 0;
         BSString_Set_0d710(slot, defaultStr, 0);

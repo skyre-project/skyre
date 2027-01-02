@@ -3,17 +3,10 @@
 // obj's owner list via vfn[4] into a small stack array, register obj in each owner's +0x2a0 array,
 // reconcile owners' group (+0x130), then drop the busy count and run deferred work.
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpEntity.h"
 #include "types/hkpRigidBody.h"
 #include "types/hkpWorld.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b55c00_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b55c00_p {
-    unsigned char _pad_0[0x130];
-    void* simulationIsland;  // 130  src: GUESS (low) (field of hkpRigidBody)
-};
-}
 
 namespace {
 // Struct_140b55c00_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -89,7 +82,7 @@ extern "C" long long* sub_140b55c00(hkpWorld* self, long long* o) {
         } while (i < arr.size);
         if (first != 0) goto done;
     }
-    hkpSimulationIsland_addAction(((Struct_140b55c00_p*)arr.p[0])->simulationIsland, o);
+    hkpSimulationIsland_addAction(((hkpEntity*)arr.p[0])->simulationIsland, o);
 done: {
     int* c = &self->criticalOperationsLockCount;
     *c = *c - 1;

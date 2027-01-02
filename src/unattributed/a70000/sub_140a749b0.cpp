@@ -3,7 +3,7 @@
 extern "C" void std_basic_ifstream_char_dtor(void* p);  // 140a74880
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140a749b0(char* self /* src: GUESS (medium) */, char freeAfter /* src: GUESS (low) */) {
+extern "C" void* sub_140a749b0(char* self /* src: GUESS (medium) */, int freeAfter /* src: GUESS (low) */) {
     char* base = self - 0xB0;  // src: GUESS (medium) (base of the enclosing object)
     std_basic_ifstream_char_dtor(base);  // src: GUESS (low)
     if ((freeAfter & 1) != 0)

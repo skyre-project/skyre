@@ -2,29 +2,14 @@
 // Layout: types/PlayerCharacter.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include "types/MemoryManager.h"
+#include "types/Actor.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/PlayerCharacter.h"
 #include "mem_tag_vcall_ref_rwlock_guards.h"
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140777b20_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140777b20_old {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140777b20_old) == 0x28, "Struct_140777b20_old layout");
-}
-
-namespace {
-// Struct_140777b20_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140777b20_resolved {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140777b20_resolved) == 0x2C, "Struct_140777b20_resolved layout");
-}
 struct MemoryManager;
 extern "C" void FormatString_27190(void*, char*, void*);  // 140127190
 extern "C" char* DAT_1420ada60;
@@ -82,21 +67,21 @@ void PlayerCharacter::GetAutoAimActor(void** out /* src: GUESS (medium) */) {
     RefGuard g(0);
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->autoAimActor, &g.p);
     int decrement = -1;  // src: GUESS (medium) (addend used for the release below)
-    Struct_140777b20_resolved* resolved = (Struct_140777b20_resolved*)g.p;  // src: GUESS (medium) (handle result, refcounted object)
-    Struct_140777b20_old* old;  // src: GUESS (medium) (previous value of *out)
+    Actor* resolved = (Actor*)g.p;  // src: GUESS (medium) (handle result, refcounted object)
+    TESObjectREFR* old;  // src: GUESS (medium) (previous value of *out)
     if (resolved && ((long long (*)(void*))(*(const TESObjectREFR_vtbl**)resolved)->Get3D2)(resolved) != 0) {  // class: GUESS (confidence: medium) (read, not recorded)
-        old = (Struct_140777b20_old*)*out;
+        old = (TESObjectREFR*)*out;
         if ((char*)old == (char*)resolved) return;
-        _InterlockedIncrement((long*)&resolved->refCount);
+        _InterlockedIncrement((long*)&resolved->_refCount);
         *out = g.p;
         if (old == 0) return;
     } else {
-        old = (Struct_140777b20_old*)*out;
+        old = (TESObjectREFR*)*out;
         if (old == 0) return;
         *out = 0;
     }
     {
-        NiRefObject* refBlock = (NiRefObject*)&old->handleRefObject;  // src: GUESS (low) (control block embedded at old+0x20)
+        NiRefObject* refBlock = (NiRefObject*)&static_cast<BSHandleRefObject&>(*old);  // src: GUESS (low) (control block embedded at old+0x20)
         if (((_InterlockedExchangeAdd((long*)&refBlock->_refCount, decrement) - 1) & 0x3ff) == 0) refBlock->DeleteThis();
     }
 }

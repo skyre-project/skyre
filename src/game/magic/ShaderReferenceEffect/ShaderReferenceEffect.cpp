@@ -6,6 +6,8 @@
 #include "slot_call.h"
 #include "ref_release.h"
 #include "types/Actor.h"
+#include "engine_views.h"
+#include "types/BSParticleShaderObjectEmitter.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSResourceEntry.h"
@@ -102,15 +104,6 @@ struct Struct_1405e07b0_arr_el {
 }
 
 namespace {
-// Struct_1405df880_attachedRef_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405df880_attachedRef_2 {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;                        // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405df880_attachedRef_2) == 0x28, "Struct_1405df880_attachedRef_2 layout");
-}
-
-namespace {
 // Struct_1405e07b0_f8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e07b0_f8_2 {
     unsigned char _pad_0[0x48];
@@ -119,33 +112,6 @@ struct Struct_1405e07b0_f8_2 {
     float rotationRowY;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_f8_2) == 0x5C, "Struct_1405e07b0_f8_2 layout");
-}
-
-namespace {
-// Struct_1405e07b0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e07b0_v23 {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e07b0_v23) == 0xC, "Struct_1405e07b0_v23 layout");
-}
-
-namespace {
-// Struct_1405e07b0_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e07b0_v29 {
-    unsigned char _pad_0[0x8];
-    int refCount;                          // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e07b0_v29) == 0xC, "Struct_1405e07b0_v29 layout");
-}
-
-namespace {
-// Struct_1405e1440_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e1440_oldRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e1440_oldRef) == 0x10, "Struct_1405e1440_oldRef layout");
 }
 
 namespace {
@@ -167,30 +133,12 @@ static_assert(sizeof(Struct_1405de900_data) == 0x10, "Struct_1405de900_data layo
 }
 
 namespace {
-// Struct_1405df6c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405df6c0_node {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1405df6c0_node) == 0x14, "Struct_1405df6c0_node layout");
-}
-
-namespace {
 // Struct_1405df880_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405df880_unk20 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405df880_unk20) == 0x10, "Struct_1405df880_unk20 layout");
-}
-
-namespace {
-// Struct_1405dfee0_resolvedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405dfee0_resolvedRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;                // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1405dfee0_resolvedRef) == 0x1B, "Struct_1405dfee0_resolvedRef layout");
 }
 
 namespace { struct Struct_1405dfee0_resolvedData; }
@@ -204,15 +152,6 @@ static_assert(sizeof(Struct_1405dfee0_resolvedActor) == 0x200, "Struct_1405dfee0
 }
 
 namespace {
-// Struct_1405e07b0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e07b0_r {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;                // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e07b0_r) == 0xF5, "Struct_1405e07b0_r layout");
-}
-
-namespace {
 // Struct_1405e07b0_f8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e07b0_f8 {
     unsigned char _pad_0[0x68];
@@ -222,30 +161,12 @@ static_assert(sizeof(Struct_1405e07b0_f8) == 0x6C, "Struct_1405e07b0_f8 layout")
 }
 
 namespace {
-// Struct_1405e07b0_p108: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e07b0_p108 {
-    unsigned char _pad_0[0x118];
-    void* addonModels;                       // 118  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405e07b0_p108) == 0x120, "Struct_1405e07b0_p108 layout");
-}
-
-namespace {
 // Struct_1405e07b0_addonModels: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e07b0_addonModels {
     unsigned char _pad_0[0x28];
     unsigned char modelList[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_addonModels) == 0x30, "Struct_1405e07b0_addonModels layout");
-}
-
-namespace {
-// Struct_1405de900_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405de900_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;                // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1405de900_ref) == 0x1B, "Struct_1405de900_ref layout");
 }
 
 namespace {
@@ -295,16 +216,6 @@ static_assert(sizeof(Struct_1405def30_effectShaderData) == 0x10, "Struct_1405def
 }
 
 namespace {
-// Struct_1405df7a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405df7a0_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405df7a0_obj) == 0x18, "Struct_1405df7a0_obj layout");
-}
-
-namespace {
 // Struct_1405dfee0_resolvedData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405dfee0_resolvedData {
     unsigned char _pad_0[0x108];
@@ -345,24 +256,6 @@ struct Struct_1405de900_root {
 static_assert(sizeof(Struct_1405de900_root) == 0x138, "Struct_1405de900_root layout");
 }
 
-namespace {
-// Struct_1405e07b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e07b0_cur {
-    void* slotShader;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e07b0_cur) == 0x10, "Struct_1405e07b0_cur layout");
-}
-
-namespace {
-// Struct_1405e1440_emitter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e1440_emitter {
-    unsigned long long unk00;           // 00
-    unsigned char _pad_8[0xEC8];
-    void* attachRoot;                       // ED0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e1440_emitter) == 0xED8, "Struct_1405e1440_emitter layout");
-}
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char DAT_1418fb610[];
@@ -830,11 +723,11 @@ __forceinline SRE::SRE(void* src /* src: GUESS (low) */) : Mid(src) {
   if ((void*)ref.p == (void*)playerSingleton &&
       (singletonState = (Struct_1405de270_SRE_singletonState*)(char*)((VFn2)(*(const TESObjectREFR_vtbl**)playerSingleton)->Get3D1)(playerSingleton, 0)) != nullptr &&  // class: GUESS (confidence: medium) (read, not recorded)
       (singletonState->unkF4 & 1) == 0) {
-    *(unsigned*)&self->flags |= 1u;
+    *&self->flags |= 1u;
   } else {
-    *(unsigned*)&self->flags &= ~1u;
+    *&self->flags &= ~1u;
   }
-  if (!((bool (*)(void *))(*(const ReferenceEffectController_vtbl**)src)->GetAllowTargetRoot)(src)) *(unsigned*)&self->flags |= 0x80u;  // class: GUESS (confidence: medium) (read, not recorded)
+  if (!((bool (*)(void *))(*(const ReferenceEffectController_vtbl**)src)->GetAllowTargetRoot)(src)) *&self->flags |= 0x80u;  // class: GUESS (confidence: medium) (read, not recorded)
   TESEffectShader* cachedRef = (TESEffectShader*)*(char**)&self->effectData;  // src: GUESS (medium)
   if (cachedRef) {
     char* listHead = *(char**)&cachedRef->data.addonModels;  // src: GUESS (medium)
@@ -850,7 +743,7 @@ __forceinline SRE::SRE(void* src /* src: GUESS (low) */) : Mid(src) {
           bool failed = loadRc != 0;
           if (!failed) {
             Functor appendFn((char*)&self->modelHandles);  // src: GUESS (low)
-            unsigned slot = ((unsigned int (*)(void* tbl, void* functor, unsigned int n, unsigned int sz))BSTArrayBase_AddUninitialized)((char*)&self->modelHandles.size, &appendFn, *(unsigned*)&self->modelHandles.capacity, 8);  // src: GUESS (low)
+            unsigned slot = ((unsigned int (*)(void* tbl, void* functor, unsigned int n, unsigned int sz))BSTArrayBase_AddUninitialized)((char*)&self->modelHandles.size, &appendFn, self->modelHandles.capacity, 8);  // src: GUESS (low)
             failed = slot == 0xFFFFFFFFu;
             if (!failed) {
               ((clib::ModelDBHandle*)(*(char**)&self->modelHandles.data))[slot].entry = loaded;
@@ -868,17 +761,6 @@ __forceinline SRE::SRE(void* src /* src: GUESS (low) */) : Mid(src) {
 }
 struct NiAVObject;
 struct TESEffectShader;
-namespace {
-// Struct_1405e12f0_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e12f0_resolved {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0xC];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e12f0_resolved) == 0x30, "Struct_1405e12f0_resolved layout");
-}
 struct PlayerCharacter;
 // Opaque_1405e12f0_playerItemA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e12f0_playerItemA;
@@ -1028,10 +910,10 @@ unsigned int ShaderReferenceEffect::Update_1405de900(float dt /* src: GUESS (med
 
     RefGuard guard;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &guard.p);
-    Struct_1405de900_ref* ref = (Struct_1405de900_ref*)guard.p;
+    TESObjectREFR* ref = (TESObjectREFR*)guard.p;
 
     bool hasRoot = false;
-    if (ref && ((TESObjectREFR*)ref)->Get3D2()) {
+    if (ref && ref->Get3D2()) {
         hasRoot = true;
     } else {
         ReferenceEffectController* controller = this->controller;
@@ -1208,10 +1090,10 @@ struct Type {                       // NiRTTI
 __forceinline bool IsPlayer(const TESObjectREFR* reference) { return reference && (const void*)reference == TESObjectREFR_pPlayerRefr; }
 
 __forceinline void MoveToRoot(ShaderReferenceEffect* effect, TESObjectREFR* target, NiAVObject* root) {
-    NiAVObject* const old = (NiAVObject*)effect->targetRoot;
+    NiAVObject* const old = effect->targetRoot;
     if (!*(const bool*)&effect->finished && old && effect->effectData && effect->effectShaderData && !effect->pushCount) {
-        TESEffectShader_StopEffectShader((TESEffectShader*)effect->effectData, (long long*)old, (long long*)effect->effectShaderData);
-        TESEffectShader_StartEffectShader((TESEffectShader*)effect->effectData, root, (void*)effect->effectShaderData, 0);
+        TESEffectShader_StopEffectShader(effect->effectData, (long long*)old, (long long*)effect->effectShaderData);
+        TESEffectShader_StartEffectShader(effect->effectData, root, (void*)effect->effectShaderData, 0);
     }
     effect->flags &= ~kUnk4;
     if (old != root && effect->targetRoot) {
@@ -1287,7 +1169,7 @@ void ShaderReferenceEffect::UpdatePosition() {
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&target.p);
     const bool isInFirstPerson = IsPlayer(target.p) && !target.p->Is3rdPersonVisible();
     NiAVObject* const root = (NiAVObject*)this->GetAttachRoot();
-    if ((NiAVObject*)this->targetRoot != root || this->flags & kUnk4) MoveToRoot(this, target.p, root);
+    if (this->targetRoot != root || this->flags & kUnk4) MoveToRoot(this, target.p, root);
 
     const bool isInParentCell = this->controller && this->controller->GetShaderUseParentCell();
     if (this->lastRootNode && root && !(this->flags & kRootChanged)) {
@@ -1325,7 +1207,7 @@ int ShaderReferenceEffect::Suspend_1405df6c0() {
         NodeRef g;  // src: GUESS (medium) RAII guard that releases the looked-up node
         *(unsigned char*)&result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &out);
         g.node = out;
-        if (g.node && (((Struct_1405df6c0_node*)g.node)->formFlags & 0x820) == 0) {
+        if (g.node && (((TESObjectREFR*)g.node)->formFlags & 0x820) == 0) {
           NiAVObject* attachRoot = (*(const ShaderReferenceEffect_vtbl**)(this))->GetAttachRoot(this);  // src: GUESS (medium) root passed as filter
           TESEffectShader_StopEffectShader(this->effectData, (long long*)attachRoot, (long long*)this->effectShaderData);
         }
@@ -1347,7 +1229,7 @@ void ShaderReferenceEffect::Resume() {
             unsigned handle = this->target;  // src: GUESS (medium)
             RefGuard_1405df7a0 ref;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
-            Struct_1405df7a0_obj* obj = (Struct_1405df7a0_obj*)ref.p;  // src: GUESS (low)
+            TESObjectREFR* obj = (TESObjectREFR*)ref.p;  // src: GUESS (low)
             if (obj && (obj->formFlags & 0x820) == 0) {
                 NiAVObject* attachRoot = (*(const ShaderReferenceEffect_vtbl**)(this))->GetAttachRoot(this);  // src: GUESS (medium)
                 TESEffectShader_StartEffectShader(this->effectData, attachRoot, this->effectShaderData, 0);
@@ -1384,7 +1266,7 @@ void ShaderReferenceEffect::ClearTarget() {
     if (attachedRef) {
       long oldCount = _InterlockedExchangeAdd((long*)&attachedRef->_refCount, -1);  // src: GUESS (medium) (refcount decrement)
       if (((oldCount - 1) & 0x3FF) == 0)
-        ((BSHandleRefObject*)&(((Struct_1405df880_attachedRef_2*)attachedRef)->handleRefObject))->DeleteThis();
+        ((BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(attachedRef))))->DeleteThis();
     }
   }
   {
@@ -1537,7 +1419,7 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect /* src: GUESS
     return false;
   bool result = true;  // src: GUESS (high) return value
   unsigned handle = this->target;  // src: GUESS (medium) handle passed to resolver
-  Struct_1405dfee0_resolvedRef* resolvedRef = 0;  // src: GUESS (medium) out-param of sub_14017ed00
+  TESObjectREFR* resolvedRef = 0;  // src: GUESS (medium) out-param of sub_14017ed00
   BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&resolvedRef);
   RefHold holder;  // src: GUESS (low) RAII release of resolvedRef
   holder.p = (char*)resolvedRef;
@@ -1665,8 +1547,8 @@ void ShaderReferenceEffect::StartParticleShaders() {
 
     PlayerCharacter* player = (PlayerCharacter*)(*(char**)&g_pPlayer);
     if ((char*)targetForm == ((char*)player) && ((TESObjectREFR*)player)->Get3D1(0)) {
-        Struct_1405e07b0_r* r = (Struct_1405e07b0_r*)(char *)((TESObjectREFR*)g_pPlayer)->Get3D1(false);
-        if ((r->flags & 1) == 0) {
+        NiAVObject* r = ((TESObjectREFR*)g_pPlayer)->Get3D1(false);
+        if (((*(unsigned char*)&r->flags) & 1) == 0) {
             self->flags |= 1u;
         } else {
             self->flags &= ~1u;
@@ -1737,12 +1619,12 @@ void ShaderReferenceEffect::StartParticleShaders() {
                         idx = BSTArrayBase_AddUninitialized(&self->particleShaders.size, &af, self->particleShaders.capacity, 0x10);
                     }
                     if (idx != 0xFFFFFFFF) {
-                        Struct_1405e07b0_v23* slotShader = (Struct_1405e07b0_v23*)pendingShader;
+                        CountedObject* slotShader = (CountedObject*)pendingShader;
                         if (slotShader) {
                             _InterlockedIncrement((volatile long*)&slotShader->refCount);
                         }
-                        Struct_1405e07b0_cur* slot = &((Struct_1405e07b0_cur*)self->particleShaders.data)[idx];
-                        slot->slotShader = slotShader;
+                        clib::BSSimpleList<void *>* slot = &((clib::BSSimpleList<void *>*)self->particleShaders.data)[idx];
+                        slot->item = slotShader;
                         if (slotShader) {
                             _InterlockedIncrement((volatile long*)&slotShader->refCount);
                         }
@@ -1762,11 +1644,11 @@ void ShaderReferenceEffect::StartParticleShaders() {
                 shaderProperty->isWorldSpace = 0;
                 shaderEntries = (char*)self->particleShaders.data;
             }
-            Struct_1405e07b0_v29* particleBatch = (Struct_1405e07b0_v29*)self->CreateEmitter((BSShaderProperty*)shaderProperty);
+            BSParticleShaderObjectEmitter* particleBatch = self->CreateEmitter((BSShaderProperty*)shaderProperty);
             char* oldEmitter = ((Struct_ShaderReferenceEffect_particleShaders_data_el*)shaderEntries)[j].unk08;
             if (oldEmitter != (char*)particleBatch) {
                 if (particleBatch) {
-                    _InterlockedIncrement((volatile long*)&particleBatch->refCount);
+                    _InterlockedIncrement((volatile long*)&particleBatch->_refCount);
                 }
                 ((Struct_ShaderReferenceEffect_particleShaders_data_el*)shaderEntries)[j].unk08 = (char*)particleBatch;
                 ReleaseRef(oldEmitter);
@@ -1819,12 +1701,12 @@ void ShaderReferenceEffect::StartParticleShaders() {
     }
 
     if (self->addonObjects.size == 0) {
-        Struct_1405e07b0_p108* shaderForm = (Struct_1405e07b0_p108*)self->effectData;
-        if (shaderForm && shaderForm->addonModels && self->particleShaders.size > 0) {
+        TESEffectShader* shaderForm = self->effectData;
+        if (shaderForm && shaderForm->data.addonModels && self->particleShaders.size > 0) {
             char* debrisTargets = ((Struct_1405de900_data*)self->particleShaders.data)->emitter;
             if (debrisTargets && ((unsigned int (*)(char *))(*(ParticleShaderTargets_vtbl**)debrisTargets)->GetCount)(debrisTargets)) {  // class: GUESS (confidence: low) (read, not recorded)
                 DebrisTable table;
-                Struct_1405e07b0_cur* cur = (Struct_1405e07b0_cur*)((Struct_1405e07b0_addonModels*)self->effectData->data.addonModels)->modelList;
+                clib::BSSimpleList<void *>* cur = (clib::BSSimpleList<void *>*)((Struct_1405e07b0_addonModels*)self->effectData->data.addonModels)->modelList;
                 char** handleCursor = (char**)self->modelHandles.data;
                 if (handleCursor) {
                     uint32_t n = self->modelHandles.size;
@@ -1838,16 +1720,16 @@ void ShaderReferenceEffect::StartParticleShaders() {
                 }
 
                 while (cur) {
-                    if (!cur->next && !cur->slotShader) {
+                    if (!cur->next && !cur->item) {
                         break;
                     }
                     char* loaded = nullptr;
                     uint32_t loadArgs[3] = { 0, 3, 0x01010001 };
-                    Struct_1405def30_effectShaderData* entry = (Struct_1405def30_effectShaderData*)cur->slotShader;
+                    Struct_1405def30_effectShaderData* entry = (Struct_1405def30_effectShaderData*)cur->item;
                     if (BSModelDB_Demand_c8fe0((char*)entry->unk08, &loaded, loadArgs) == 0) {
                         char* held = loaded;
                         loaded = nullptr;
-                        int w = *(signed char*)cur->slotShader;
+                        int w = *(signed char*)cur->item;
                         if (table.count < 20) {
                             table.totalWeight += w;
                             table.weights[table.count] = w;
@@ -1874,7 +1756,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                         }
                     }
                     BSResourceEntry* toFree = (BSResourceEntry*)loaded;
-                    cur = (Struct_1405e07b0_cur*)cur->next;
+                    cur = cur->next;
                     BSModelDB_ReleaseEntry((char*)toFree);
                 }
 
@@ -1970,13 +1852,13 @@ void ShaderReferenceEffect::StartParticleShaders() {
 // sub_1405e1440: creates and initializes a BSParticleShaderEmitter subclass (Ray, Geometry, or Collision)
 BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProperty* dest /* src: GUESS (low) */) {
     SKD_FN(1405e1440);
-    Struct_1405e1440_emitter* emitter = nullptr; // src: GUESS (medium) BSParticleShaderEmitter being built
+    BSParticleShaderCollisionEmitter* emitter = nullptr; // src: GUESS (medium) BSParticleShaderEmitter being built
     NiAVObject* attachRoot = (*(const ShaderReferenceEffect_vtbl**)(this))->GetAttachRoot(this); // src: GUESS (medium) attach root of the effect
     ReferenceEffectController* controller = this->controller;
     if (controller && controller->GetUseParticleAttachExtent()) {
         ReferenceEffectController* ctrl = this->controller; // src: GUESS (low) controller re-read for the call
         float f = ctrl->GetParticleAttachExtent();
-        emitter = (Struct_1405e1440_emitter*)new RayEmitter(f);
+        emitter = (BSParticleShaderCollisionEmitter*)new RayEmitter(f);
     } else {
         RefGuard_1405e1440 guard{nullptr};
         BSPointerHandleManagerInterface_GetSmartPointer(&this->target, &guard.p);
@@ -1999,7 +1881,7 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
                 if (defaults->objectInit[DefaultObject::kKeywordUseGeometryEmitter] && (void*)defaults->objects[DefaultObject::kKeywordUseGeometryEmitter] &&
                     (*(bool (**)(char*, void*))((uintptr_t)shaderObj->keywordForm + 0x20))((char*)&shaderObj->keywordForm, (void*)defaults->objects[DefaultObject::kKeywordUseGeometryEmitter])) {
                 label_30:
-                    emitter = (Struct_1405e1440_emitter*)new GeometryEmitterMM();
+                    emitter = (BSParticleShaderCollisionEmitter*)new GeometryEmitterMM();
                 } else {
                 label_35:
                     BSParticleShaderCollisionEmitter* emitterMem = (BSParticleShaderCollisionEmitter*)MemoryManager_Allocate_0b9f0(0xf00); // src: GUESS (medium) raw emitter allocation
@@ -2023,24 +1905,24 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
                         *(unsigned int*)&emitterSub->_size = 0x10000;
                         emitterSub->_data = 0;
                         *(void**)emitterSub = vtbl_1418fb580;
-                        emitter = (Struct_1405e1440_emitter*)emitterMem;
+                        emitter = emitterMem;
                     }
                 }
             } else if (attachRoot->AsGeometry()) {
-                emitter = (Struct_1405e1440_emitter*)new GeometryEmitterHeap();
+                emitter = (BSParticleShaderCollisionEmitter*)new GeometryEmitterHeap();
             }
         }
     }
     if (emitter) {
         TESEffectShader* effectShader = this->effectData;  // src: GUESS (low)
-        (*(void (**)(char*, char*, unsigned int, uint64_t, bool (*)(void*)))((uintptr_t)emitter->unk00 + 0x20))(
+        (*(void (**)(char*, char*, unsigned int, uint64_t, bool (*)(void*)))((uintptr_t)(*(unsigned long long*)emitter) + 0x20))(
             (char*)emitter, (char*)attachRoot, *(unsigned short*)&effectShader->data.sceneGraphEmitDepthLimit, 0, CombinedNodeFilterFunction);
-        Struct_1405e1440_oldRef* oldRef = (Struct_1405e1440_oldRef*)emitter->attachRoot; // src: GUESS (medium) previously held ref
+        NiAVObject* oldRef = emitter->targetRoot; // src: GUESS (medium) previously held ref
         if ((char*)oldRef != (char*)attachRoot) {
             if (attachRoot)
                 _InterlockedIncrement((volatile long*)&attachRoot->_refCount);
-            emitter->attachRoot = attachRoot;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1) {
+            emitter->targetRoot = attachRoot;
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1) {
                 ((NiRefObject*)oldRef)->DeleteThis();
             }
         }
@@ -2051,7 +1933,7 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
 }
 
 // sub_1405e2100  name: ShaderReferenceEffect::~ShaderReferenceEffect  // src: COMMONLIB (vtable slot 0x0: ~ShaderReferenceEffect() override)
-// sub_1405e2100: calls sub_1405de540((ShaderReferenceEffect*)self); if (flag & 1) sub_1415a743c(self, 0x138); returns self
+// sub_1405e2100: Destroys the object; the caller's flag says whether its memory is freed too.
 ShaderReferenceEffect* ShaderReferenceEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405e2100);
     this->Destruct();
@@ -2126,7 +2008,7 @@ void ShaderReferenceEffect::ClearEffectShaderData(int* form /* src: GUESS (high)
                 if (playerItemB)
                     ((void (*)(TESEffectShader* list, void* item, void* req))TESEffectShader_StopEffectShader)(list, playerItemB, (void*)req);
             } else if (*form != (*(int*)&BSUntypedPointerHandle_16_10_hNull)) {
-                Struct_1405e12f0_resolved* resolved = 0;  // src: GUESS (medium)
+                TESObjectREFR* resolved = 0;  // src: GUESS (medium)
                 ((void (*)(void* form, void* outRef))BSPointerHandleManagerInterface_GetSmartPointer)(form, &resolved);
                 if (resolved) {
                     void* item = CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, resolved);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
@@ -2134,8 +2016,8 @@ void ShaderReferenceEffect::ClearEffectShaderData(int* form /* src: GUESS (high)
                     if (item || ((resolved->formFlags & 0x800) == 0 && (item = fallback) != 0))
                         ((void (*)(TESEffectShader* list, void* item, void* req))TESEffectShader_StopEffectShader)(list, item, (void*)req);
                 }
-                if (resolved && (_InterlockedDecrement((volatile long*)&resolved->refCount) & 0x3FF) == 0)
-                    CallSlot<void>(&BSHandleRefObject_vtbl::DeleteThis, &resolved->handleRefObject);
+                if (resolved && (_InterlockedDecrement((volatile long*)&resolved->_refCount) & 0x3FF) == 0)
+                    CallSlot<void>(&BSHandleRefObject_vtbl::DeleteThis, &static_cast<BSHandleRefObject&>(*resolved));
             }
         }
     }

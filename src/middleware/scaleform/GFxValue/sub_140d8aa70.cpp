@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d8aa70: Scaleform method handler resolving string by index via sub_140e4d950
 #include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASFnCall.h"
 #include "types/GString__DataDesc.h"
 #include "types/GASValue.h"
@@ -12,14 +13,6 @@
 #include <stdint.h>
 #include "types/GASEnvironment.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d8aa70_unkF0: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d8aa70_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    long long stringManager;  // 4F8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d8aa70_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -81,7 +74,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
         GString_AppendString_fde30(&tempString, (void*)lineText, plen);
 
         unsigned long long node = tempString & ~3ULL;
-        long long pool = ((Struct_140d8aa70_unkF0*)((GASEnvironment*)self->Env)->StringContext_pContext)->stringManager;
+        long long pool = (long long)((GASEnvironment*)self->Env)->StringContext_pContext->StringManager;
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(pool, (char*)&((GString__DataDesc*)node)->Data[0], *(unsigned long long*)node & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->RefCount;
 
@@ -103,7 +96,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, stringData);
         }
     } else {
-        char* pool = *(char**)&((Struct_140d8aa70_unkF0*)((GASEnvironment*)self->Env)->StringContext_pContext)->stringManager;
+        char* pool = *(char**)&((GASEnvironment*)self->Env)->StringContext_pContext->StringManager;
         Struct_140d0cbf0* constStringNode = (Struct_140d0cbf0*)GASStringManager_CreateConstStringNode(pool, &str_Empty_19, 0, 0);
         ++constStringNode->refCount;
 

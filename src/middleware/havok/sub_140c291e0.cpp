@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c291e0: hkpStorageExtendedMeshShape copy-construct from a source mesh shape (returns this).
 #include "types/hkpExtendedMeshShape.h"
+#include "types/hkpShapeContainer.h"
 #include "types/hkpStorageExtendedMeshShape.h"
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
@@ -23,15 +24,6 @@ struct Struct_140c291e0_unk110_el {
     unsigned char _pad_8[0x58];
 };
 static_assert(sizeof(Struct_140c291e0_unk110_el) == 0x60, "Struct_140c291e0_unk110_el layout");
-}
-
-namespace {
-// Struct_140c291e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c291e0_a1 {
-    unsigned char _pad_0[0x20];
-    void* hkpStorageExtendedMeshShapeVtbl;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c291e0_a1) == 0x28, "Struct_140c291e0_a1 layout");
 }
 
 namespace {
@@ -80,7 +72,7 @@ extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShap
 
     self->ctor(object->unk13C, object->unkF8);
     *(void**)self = hkpStorageExtendedMeshShape_vftable;
-    ((Struct_140c291e0_a1*)self)->hkpStorageExtendedMeshShapeVtbl = hkpStorageExtendedMeshShape_vftable_20;
+    (*(void **)&static_cast<hkpShapeContainer&>(*(self))) = hkpStorageExtendedMeshShape_vftable_20;
     self->meshstorage.data = 0;
     self->meshstorage.size = 0;
     self->meshstorage.capacityAndFlags = 0x80000000;

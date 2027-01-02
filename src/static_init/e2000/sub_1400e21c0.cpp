@@ -4,7 +4,7 @@ extern "C" char DAT_143272470[];
 extern "C" char DAT_143271de0[];
 extern "C" char DAT_141a13790[];
 extern "C" char DAT_141a138e0[];
-extern "C" void* hkClass_ctor(void* a, const char* name, void* b, int size, void* c, int d, void* e, int f, void* g, int h, void* i, long long j, void* k, int l);  // 140ab1660
+extern "C" void* hkClass_ctor(void* a, const char* name, void* b, int size, void* c, int d, void* e, int f, void* g, int h, void* i, long long j, int k, int l);  // 140ab1660
 
 extern "C" void* sub_1400e21c0(void) {
     return hkClass_ctor(
@@ -20,6 +20,6 @@ extern "C" void* sub_1400e21c0(void) {
         9,
         (void*)0,
         0,
-        (void*)0,
+        0,
         1);
 }

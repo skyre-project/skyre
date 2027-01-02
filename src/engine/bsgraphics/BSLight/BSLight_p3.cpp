@@ -147,7 +147,7 @@ void BSLight::ParseObjectAddRadiusRec(NiAVObject* sceneObject /* src: GUESS (med
             float* p = (g_BSShaderManager_SetRenderMode_int == 0x16 || g_BSShaderManager_SetRenderMode_int == 0x11) ? (float*)&g_pMainShadowSceneNode->lightingOffset
                                                                                                                     : (float*)NiPoint3_ZERO;
             float ex = dy + p[1], ey = dx + p[0], ez = dz + p[2];
-            float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(ex * ex + ey * ey + ez * ez))) - sceneObject->worldBound.radius;
+            float d = sqrtf(ex * ex + ey * ey + ez * ez) - sceneObject->worldBound.radius;
             if (d >= light->radius.x) return;
         }
     }

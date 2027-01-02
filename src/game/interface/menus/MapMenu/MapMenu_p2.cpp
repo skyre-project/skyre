@@ -4,6 +4,10 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/TESObjectREFR.h"
+#include "types/NiPoint3.h"
+#include "types/BSHandleRefObject.h"
+#include "types/MapLookHandler.h"
 #include "types/GFxMovieView.h"
 #include "types/MenuOpenCloseEvent.h"
 #include <windows.h>
@@ -25,27 +29,6 @@
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14099ea50_smartObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14099ea50_smartObj {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int refCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x28];
-    unsigned char location[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099ea50_smartObj) == 0x58, "Struct_14099ea50_smartObj layout");
-}
-
-namespace {
-// Struct_14099ea50_posSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14099ea50_posSrc {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099ea50_posSrc) == 0xC, "Struct_14099ea50_posSrc layout");
-}
 struct PlayerCharacter;
 
 // Opaque_14099d000_unusedCtx: an object the code only passes on; src: SHAPE (class not known)
@@ -130,40 +113,6 @@ struct ScrapGuard {
     Scrap* s;
     ~ScrapGuard() { NiPick_dtor((char*)s); }
 };
-}
-namespace {
-// Struct_14099b4e0_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099b4e0_unk48 {
-    unsigned char _pad_0[0x18];
-    unsigned char isEnabled;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14099b4e0_unk48) == 0x19, "Struct_14099b4e0_unk48 layout");
-}
-namespace {
-// Struct_14099b4e0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14099b4e0_refPtr {
-    unsigned char _pad_0[0x54];
-    float position;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099b4e0_refPtr) == 0x58, "Struct_14099b4e0_refPtr layout");
-}
-namespace {
-// Struct_14099b4e0_mapMenu: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099b4e0_mapMenu {
-    unsigned char _pad_0[0x40];
-    char* moveHandler;                        // 40  src: GUESS (low) (field of MapMenu)
-    char* lookHandler;                        // 48  src: GUESS (low) (field of MapMenu)
-    char* zoomHandler;                        // 50  src: GUESS (low) (field of MapMenu)
-    unsigned int mapMarker;                 // 58  src: GUESS (low) (field of MapMenu)
-    unsigned char _pad_5C[0x30414];
-    char* markers;  // 30470  src: GUESS (medium)
-    unsigned char _pad_30478[0x8];
-    unsigned int markerCount;  // 30480  src: GUESS (medium)
-    unsigned char _pad_30484[0x108];
-    unsigned char controlsReady;  // 3058C  src: GUESS (low) (field of MapMenu)
-    unsigned char _pad_3058D[0x3];
-};
-static_assert(sizeof(Struct_14099b4e0_mapMenu) == 0x30590, "Struct_14099b4e0_mapMenu layout");
 }
 namespace {
 // Struct_14099b4e0_marker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -405,10 +354,10 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
 // sub_14099ea50: decrements owner counter, refreshes scrap-handle state and cached float triple
 unsigned long long MapMenu::ExecutePick() {
     SKD_FN(14099ea50);
-    unsigned long long result = *(unsigned int*)&this->markerPickCountdown;
+    unsigned long long result = this->markerPickCountdown;
     if ((unsigned)result) {
         result = (unsigned)(result - 1);
-        *(unsigned int*)&this->markerPickCountdown = result;
+        *&this->markerPickCountdown = result;
         TESWorldSpace* worldSpace = this->worldSpace;  // src: GUESS (high) (field read)
         if (worldSpace) {
             result = (unsigned long long)TESWorldSpace_GetTerrainManager(worldSpace);
@@ -432,7 +381,7 @@ unsigned long long MapMenu::ExecutePick() {
                     s.d[3] = 1;
                     char* pickDirection = (char*)&this->cameraPickDirection;  // src: GUESS (high) (cameraPickDirection)
                     char* pickOrigin = (char*)&this->cameraPickOrigin;  // src: GUESS (high) (cameraPickOrigin)
-                    if (*(unsigned int*)&this->markerPickCountdown) {
+                    if (this->markerPickCountdown) {
                         NiPick_PickObjects((int*)&s, pickOrigin, pickDirection, 0);
                     } else if ((unsigned char)NiPick_PickObjects((int*)&s, pickOrigin, pickDirection, 0)) {
                         Struct_14099ea50_pickRecord* pickRecord = (Struct_14099ea50_pickRecord*)*s.q;  // src: GUESS (low) (NiPick result record)
@@ -448,15 +397,15 @@ unsigned long long MapMenu::ExecutePick() {
                         MapMarker_UpdatePlayerSetMarker(&copyC, markers);
                         long long handleBuf;  // src: GUESS (low) (handle scratch)
                         unsigned* markerHandle = (unsigned*)MapMarker_UpdatePlayerSetMarker(&handleBuf, markers);  // src: GUESS (medium)
-                        Struct_14099ea50_smartObj* smartObj = 0;  // src: GUESS (low) (smart pointer out-param)
+                        TESObjectREFR* smartObj = 0;  // src: GUESS (low) (smart pointer out-param)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(markerHandle, (char**)&smartObj);
-                        Struct_14099ea50_posSrc* posSrc = (Struct_14099ea50_posSrc*)(smartObj ? (char*)&smartObj->location : NiPoint3_ZERO);  // src: GUESS (low)
+                        NiPoint3* posSrc = (NiPoint3*)(smartObj ? (char*)&smartObj->data.location : NiPoint3_ZERO);  // src: GUESS (low)
                         g_MapMenu_float = posSrc->x;
                         g_MapMenu_float_2 = posSrc->y;
                         g_MapMenu_float_3 = posSrc->z;
                         if (smartObj) {
-                            char* refCounted = (char*)&smartObj->unk20;  // src: GUESS (low)
-                            if ((_InterlockedDecrement((volatile long*)&smartObj->refCount) & 0x3ff) == 0)
+                            char* refCounted = (char*)&static_cast<BSHandleRefObject&>(*smartObj);  // src: GUESS (low)
+                            if ((_InterlockedDecrement((volatile long*)&smartObj->_refCount) & 0x3ff) == 0)
                                 ((NiRefObject*)refCounted)->DeleteThis();
                         }
                     } else {
@@ -477,12 +426,12 @@ unsigned long long MapMenu::ExecutePick() {
 // static
 void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
     SKD_FN(14099b4e0);
-    Struct_14099b4e0_mapMenu* mapMenu = (Struct_14099b4e0_mapMenu*)*(char**)&self->_handler;  // src: GUESS (medium)
+    MapMenu* mapMenu = (MapMenu*)*(char**)&self->_handler;  // src: GUESS (medium)
     if (!mapMenu || self->_numArgs != 1)
         return;
 
     uint32_t markerIndex = (uint32_t)(int64_t)*(double*)((char*)self->_args + 0x10);  // src: GUESS (medium)
-    Struct_14099b4e0_marker* marker = (Struct_14099b4e0_marker*)(mapMenu->markers + 0x38ULL * markerIndex);  // src: GUESS (medium)
+    Struct_14099b4e0_marker* marker = (Struct_14099b4e0_marker*)((char *)mapMenu->mapMarkers.data + 0x38ULL * markerIndex);  // src: GUESS (medium)
     mapMenu->mapMarker = BSUntypedPointerHandle_16_10_hNull;
     uint32_t target = 0;  // src: GUESS (medium)
 
@@ -492,10 +441,10 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
     if (markerKind == 0) {
         target = marker->refHandle;
     } else if (markerKind == 1) {
-        for (uint32_t i = 0; i < mapMenu->markerCount; ++i) {
+        for (uint32_t i = 0; i < mapMenu->mapMarkers.size; ++i) {
             if (mapMenu->mapMarker != BSUntypedPointerHandle_16_10_hNull)
                 break;
-            Struct_14099b4e0_candidate* candidate = (Struct_14099b4e0_candidate*)(mapMenu->markers + 0x38ULL * i);  // src: GUESS (medium)
+            Struct_14099b4e0_candidate* candidate = (Struct_14099b4e0_candidate*)((char *)mapMenu->mapMarkers.data + 0x38ULL * i);  // src: GUESS (medium)
             if (candidate->markerKind == 0 && candidate->refHandle == marker->refHandle) {
                 target = marker->refHandle;
                 marker = (Struct_14099b4e0_marker*)candidate;
@@ -505,8 +454,8 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
         uint32_t handle = marker->refHandle;
         RefGuard ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
-        Struct_14099b4e0_refPtr* refPtr = (Struct_14099b4e0_refPtr*)ref.p;  // src: GUESS (medium)
-        if (refPtr && TESWorldSpace_IsPointInBorderRegion((char*)TESObjectREFR_GetWorldSpace((void**)(*(char**)&g_pPlayer)), &refPtr->position)) {
+        TESObjectREFR* refPtr = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
+        if (refPtr && TESWorldSpace_IsPointInBorderRegion((char*)TESObjectREFR_GetWorldSpace((void**)(*(char**)&g_pPlayer)), &refPtr->data.location.x)) {
             target = marker->refHandle;
         } else {
             target = BSUntypedPointerHandle_16_10_hNull;
@@ -532,9 +481,9 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
                 MessageBoxMenu_Create_62940(&str.str.data, (char**)&cb.p, true, 0x19, 4, arr.s1.data);
             }
             char* ptrs[3];
-            ptrs[0] = mapMenu->zoomHandler;
-            ptrs[1] = mapMenu->lookHandler;
-            ptrs[2] = mapMenu->moveHandler;
+            ptrs[0] = (char *)mapMenu->zoomHandler;
+            ptrs[1] = (char *)mapMenu->lookHandler;
+            ptrs[2] = (char *)mapMenu->moveHandler;
             uint32_t mask = 1;
             for (size_t k = 0; k < 3; ++k) {
                 if ((mask & 7) != 0) {
@@ -544,7 +493,7 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
                 }
                 mask = _rotl(mask, 1);
             }
-            ((Struct_14099b4e0_unk48*)mapMenu->lookHandler)->isEnabled = 0;
+            mapMenu->lookHandler->isLookModeHeld = 0;
             mapMenu->controlsReady = 0;
         }
     } else {
@@ -567,9 +516,9 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
         *(uint32_t*)&msgBox->unk48 = 4;
         MessageBoxMenu_QueueMessage((long long)msgBox);
         char* ptrs[3];
-        ptrs[0] = mapMenu->zoomHandler;
-        ptrs[1] = mapMenu->lookHandler;
-        ptrs[2] = mapMenu->moveHandler;
+        ptrs[0] = (char *)mapMenu->zoomHandler;
+        ptrs[1] = (char *)mapMenu->lookHandler;
+        ptrs[2] = (char *)mapMenu->moveHandler;
         for (size_t k = 0; k < 3; ++k) {
             if ((mask & 7) != 0) {
                 MenuEventHandler* item = (MenuEventHandler*)ptrs[k];
@@ -578,7 +527,7 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
             }
             mask = _rotl(mask, 1);
         }
-        ((Struct_14099b4e0_unk48*)mapMenu->lookHandler)->isEnabled = 0;
+        mapMenu->lookHandler->isLookModeHeld = 0;
         mapMenu->controlsReady = 0;
     }
 }

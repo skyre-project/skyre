@@ -1,6 +1,7 @@
 // name: GFxTextAllocator::AllocateTextFormat  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.701, 1 matched callees agree; declared GFxTextFormat * GFxTextAllocator::AllocateTextFormat(GFxTextFormat const &))
 // sub_140dfe290 -- intern param_2 into the hash table at param_1+0x10, allocating and registering a new entry on a miss.
 #include "types/GFxTextFormat.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include "types/BSScaleformResourceTable.h"
 #include <stdint.h>
@@ -12,14 +13,6 @@ namespace {
 struct Struct_140dfe290_tableData_h {
     unsigned char _pad_0[0x20];
     unsigned char entries[0x8];  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140dfe290_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dfe290_data {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -82,7 +75,7 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
         if (table->data != nullptr) {
             *(int*)key = *(int*)key + 1;
             unsigned long long hash = BSScaleformTextFormat_ComputeHash(&hashOut, (Format*)key);  // src: GUESS (low)
-            bucket = ((Struct_140dfe290_data*)table->data)->sizeMask & hash;
+            bucket = ((GHashSetBase__TableType*)table->data)->SizeMask & hash;
             *(int*)key = *(int*)key + -1;
             if (*(int*)key == 0) {
                 GFxTextFormat_dtor((char*)key);

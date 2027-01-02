@@ -1,14 +1,6 @@
 // name: BSPlatform::BNet::UserContentManager::Query_1412bdc00  // src: GUESS (confidence: low) (passes a copy of the callback on to the content query sub_1412c0450; -1 otherwise)
 #include <intrin.h>
-
-namespace {
-// Struct_1412bdc00_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412bdc00_a2 {
-    unsigned char _pad_0[0x38];
-    void* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412bdc00_a2) == 0x40, "Struct_1412bdc00_a2 layout");
-}
+#include "types/std__function.h"
 
 namespace {
 // Struct_1412bdc00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -31,7 +23,7 @@ extern "C" unsigned long long sub_1412bdc00(void* owner /* src: GUESS (medium) *
         typedef long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
-        void** callbackFn = (void**)((Struct_1412bdc00_a2*)callbackOwner)->callbackImpl;
+        void** callbackFn = (void**)((std__function*)callbackOwner)->impl;
         if (callbackFn)
             copy = (*(long long (**)(void*, void*))(*(char**)callbackFn + 0))(callbackFn, callback);
         struct {
@@ -49,10 +41,10 @@ extern "C" unsigned long long sub_1412bdc00(void* owner /* src: GUESS (medium) *
             }
         }
     }
-    void** tailFn = (void**)((Struct_1412bdc00_a2*)callbackOwner)->callbackImpl;
+    void** tailFn = (void**)((std__function*)callbackOwner)->impl;
     if (tailFn) {
         (*(void (**)(void*, bool))(*(char**)tailFn + 0x20))(tailFn, tailFn != callbackOwner);
-        ((Struct_1412bdc00_a2*)callbackOwner)->callbackImpl = 0;
+        ((std__function*)callbackOwner)->impl = 0;
     }
     return rbp;
 }

@@ -4,16 +4,11 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141348a90(void* self /* src: GUESS (medium) */) throw(...) {
-    void* result = 0;
-    {
-        if (self)
-            result = (*(void* (**)(void*, int))(*(char**)self + 0x10))(self, 0);
-        if (g_bnet_ModDetails_dtor_pItem) {
-            result = g_bnet_ModDetails_dtor_ptr;
-            if (result)
-                return (*(void* (**)(void*)) & result)(self);
-        }
-        return result;
+extern "C" void sub_141348a90(void* self /* src: GUESS (medium) */) noexcept {
+    if (self)
+        (*(void (**)(void*, int))(*(char**)self + 0x10))(self, 0);
+    if (g_bnet_ModDetails_dtor_pItem) {
+        if (g_bnet_ModDetails_dtor_ptr)
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
     }
 }

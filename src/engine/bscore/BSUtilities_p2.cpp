@@ -2,6 +2,8 @@
 // Layout: types/BSUtilities.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSUtilities.cpp.
 #include "types/BSUtilities.h"
+#include "types/BSFixedString.h"
+#include "types/NiControllerSequence.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 #include <math.h>
 #include "field_vcall_dyn_cast.h"
@@ -26,19 +28,9 @@ struct Struct_140fddc20_out {
 static_assert(sizeof(Struct_140fddc20_out) == 0x28, "Struct_140fddc20_out layout");
 }
 namespace {
-__forceinline float sq(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float sq(float x) { return sqrtf(x); }
 __forceinline float ab(float x) { return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(x), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)))); }
 }
-namespace {
-// Struct_140fde260_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fde260_self {
-    unsigned char _pad_0[0x10];
-    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiControllerSequence)
-};
-static_assert(sizeof(Struct_140fde260_self) == 0x18, "Struct_140fde260_self layout");
-}
-// Opaque_140fde260_registered: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fde260_registered;
 extern "C" char* NiFilename_ctor(void* rec, const char* fullPath);  // 140eb0090
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -290,7 +282,7 @@ void BSUtilities::GetRotationZToVectorTranspose(float* dir /* src: GUESS (high) 
 // static
 void BSUtilities::SetSequenceFileName(void* self__p, const char* fullPath /* src: GUESS (medium) */) {
     SKD_FN(140fde260);
-    Struct_140fde260_self* self /* src: GUESS (medium) */ = (Struct_140fde260_self*)self__p;
+    NiControllerSequence* self /* src: GUESS (medium) */ = (NiControllerSequence*)self__p;
     char** pathField = (char**)&self->name;  // src: GUESS (medium)
     const char* prefix = *pathField;  // src: GUESS (medium)
     char record[0x418];  // src: GUESS (medium)
@@ -303,7 +295,7 @@ void BSUtilities::SetSequenceFileName(void* self__p, const char* fullPath /* src
     strcat_s(path, 0x100, "_:");
     strcat_s(path, 0x100, record + 0x203);
     Tmp tmp;  // src: GUESS (medium)
-    Opaque_140fde260_registered* registered = (Opaque_140fde260_registered*)BSFixedString_ctor_b0f90(&tmp, path);  // src: GUESS (medium)
+    BSFixedString* registered = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, path);  // src: GUESS (medium)
     BSFixedString_assign_b11e0(pathField, registered);
 }
 

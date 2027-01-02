@@ -1,5 +1,6 @@
 // name: BSResource::QueueLookupJob  // src: GUESS (confidence: low) (resolves a job, swaps it into jobSlot releasing the old entry, then pushes it onto a pending ring se)
 #include "types/Struct_140245e00.h"
+#include "types/BSResourceEntry.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
@@ -31,16 +32,6 @@ struct Struct_1402474c0_ring {
     void* tail;                        // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402474c0_ring) == 0x78, "Struct_1402474c0_ring layout");
-}
-
-namespace {
-// Struct_1402474c0_job: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402474c0_job {
-    unsigned char _pad_0[0x10];
-    long long expected;                    // 10  src: GUESS (low)
-    unsigned char next[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402474c0_job) == 0x20, "Struct_1402474c0_job layout");
 }
 
 namespace {
@@ -78,10 +69,10 @@ inline void SpinLock(volatile long* lock) {
 // queue (8 rings of 0x18 bytes at +0x60, current index +0x120) through sub_140246c20 and appends job to the ring
 // selected by (index + ringBias) & 7.
 extern "C" unsigned sub_1402474c0(Struct_140245e00* mgr /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */,
-                                  Struct_1402474c0_job* job /* src: GUESS (medium) */, long long* jobSlot /* src: GUESS (medium) */,
+                                  BSResourceEntry* job /* src: GUESS (medium) */, long long* jobSlot /* src: GUESS (medium) */,
                                   int ringBias /* src: GUESS (low) */) {
     uint32_t flag = 0;
-    unsigned result = sub_140247820(mgr, (BSResourceEntry*)job, &flag);  // src: GUESS (high)
+    unsigned result = sub_140247820(mgr, job, &flag);  // src: GUESS (high)
     long long old = *jobSlot;
     if ((long long)job != old) {
         *jobSlot = (long long)job;
@@ -130,7 +121,7 @@ extern "C" unsigned sub_1402474c0(Struct_140245e00* mgr /* src: GUESS (medium) *
             }
             got = true;
             _mm_mfence();
-            job->expected = expected;
+            job->loadRequest = (void *)expected;
             BSFixedString_ctor_b1040((void**)(expected + 8), nameCopy);
         }
         BSFixedString_Release(&nameBuf);

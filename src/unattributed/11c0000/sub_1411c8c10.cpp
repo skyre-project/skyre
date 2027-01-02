@@ -4,24 +4,9 @@
 // arrays are reversed in place.
 #include "polymorphic_object.h"
 #include "types/BSPrecomputedNavmeshInfoSearch.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1411c8c10_refs: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c8c10_refs {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411c8c10_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c8c10_unk10 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1411c8c10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -77,7 +62,7 @@ extern "C" void sub_1411c8c10(BSPrecomputedNavmeshInfoSearch* self /* src: GUESS
             u64 remaining = refCount;  // src: GUESS (low)
             do {
                 long long ref = *refs;  // src: GUESS (medium)
-                if (ref && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c8c10_refs*)ref)->refCount[0], -1) == 1) ((PolymorphicObject*)ref)->DeletingDtor(1);
+                if (ref && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)ref)->refCount)[0], -1) == 1) ((PolymorphicObject*)ref)->DeletingDtor(1);
                 ++refs;
                 --remaining;
             } while (remaining);
@@ -113,7 +98,7 @@ extern "C" void sub_1411c8c10(BSPrecomputedNavmeshInfoSearch* self /* src: GUESS
             if (refSlot != 0xFFFFFFFFu) {
                 refArr->data[refSlot] = cur->infoRef;
                 long long ref2 = cur->infoRef;  // src: GUESS (medium)
-                if (ref2) _InterlockedIncrement((volatile long*)&((Struct_1411c8c10_unk10*)ref2)->refCount[0]);
+                if (ref2) _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)ref2)->refCount)[0]);
             }
             cur = (Struct_1411c8c10_cur*)*next;
             next = (void**)&cur->parent;

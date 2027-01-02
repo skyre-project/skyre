@@ -1,6 +1,8 @@
 // name: GFxEditTextCharacter::CreateCompositionString  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.836, 2 matched callees agree; declared void GFxEditTextCharacter::CreateCompositionString(void))
 // sub_140d90520: refcount/flag update on a1->+0x118 object, returns result (vtable +0xa8) or sub_140cf3270(v4).
 #include "types/GASTextFieldObject.h"
+#include "types/GFxTextCompositionString.h"
+#include "types/GFxTextDocView.h"
 #include "types/GFxValueStorage.h"
 #include "types/GFxEditTextCharacter.h"
 #include "global_names.h"  // global names
@@ -14,27 +16,8 @@ struct Struct_140d90520_objectPtr {
 static_assert(sizeof(Struct_140d90520_objectPtr) == 0x18, "Struct_140d90520_objectPtr layout");
 }
 
-namespace {
-// Struct_140d90520_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d90520_unk118 {
-    unsigned char _pad_0[0x180];
-    char* editorKit;  // 180  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d90520_unk118) == 0x188, "Struct_140d90520_unk118 layout");
-}
-
 // Opaque_140d90520_id: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d90520_id;
-
-namespace {
-// Struct_140d90520_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d90520_handle {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d90520_handle) == 0x10, "Struct_140d90520_handle layout");
-}
 
 namespace {
 // Struct_140d90520_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -60,9 +43,9 @@ extern "C" char DAT_141a273a8[];
 extern "C" char* sub_140d90520(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
     Struct_140d90520_owner* owner = (Struct_140d90520_owner*)self->textDocView;  // src: GUESS (low) (object at +0x118 of self)
     if (owner->editorKit) {
-        Struct_140d90520_handle* handle = (Struct_140d90520_handle*)GFxTextEditorKit_CreateCompositionString((char*)owner->editorKit);  // src: GUESS (medium) (refcounted handle built from owner+0x180)
+        GFxTextCompositionString* handle = (GFxTextCompositionString*)GFxTextEditorKit_CreateCompositionString((char*)owner->editorKit);  // src: GUESS (medium) (refcounted handle built from owner+0x180)
         if (handle)
-            ++handle->refCount;
+            ++(*(unsigned int*)&handle->RefCount);
         GASTextFieldObject* linked = self->textFieldObject;  // src: GUESS (low) (optional linked object at +0x1a8)
         if (linked) {
             char* name = (char*)linked->pIMECompositionStringStyles;  // src: GUESS (low) (cached name at +0x70)
@@ -75,7 +58,7 @@ extern "C" char* sub_140d90520(GFxEditTextCharacter* self /* src: GUESS (medium)
                 CopyMaskedEntries((char*)handle, name);
         }
         GFxTextCompositionString_SetText((char*)handle, str_Empty_15, 0xFFFFFFFFFFFFFFFFull);
-        Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos(((Struct_140d90520_unk118*)self->textDocView)->editorKit);  // src: GUESS (low) (key derived from owner+0x180)
+        Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos((char *)((GFxTextDocView*)self->textDocView)->pEditorKit);  // src: GUESS (low) (key derived from owner+0x180)
         sub_140e538a0((char*)handle, (char*)id);
         owner = (Struct_140d90520_owner*)((char* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)((char*)self))->GetMovieRoot)((char*)self);  // vtable slot +0xa8 on self; class: GUESS (confidence: medium) (read, not recorded)
         if (owner)

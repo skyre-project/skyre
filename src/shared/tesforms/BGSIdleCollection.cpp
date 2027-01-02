@@ -17,7 +17,7 @@
 #include <stddef.h>
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
-#include "array_allocator_functor.h"
+#include "bst_array.h"
 #include "skd_ints.h"
 #include "free_global_block.h"
 #include "global_names.h"  // global names
@@ -69,15 +69,6 @@ extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401
 extern "C" char Actor_CanUseIdle(Actor*, void*);  // 140673760
 extern "C" char TESIdleForm_CheckConditions(TESIdleForm*, TESObjectREFR*, TESObjectREFR*, int);  // 1403b7af0
 extern "C" char DAT_1417efb40[];
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
-namespace {
-// the allocator functor retail builds: {vtable, array} (HeapAF from array_allocator_functor.h is an invented C++ class --
-// a compiler vtable with empty Alloc/Free -- so the grow callee never allocated)
-struct RetailAF {
-    void* vt;
-    void* arr;
-};
-}
 struct MemoryManager;
 // 1415a97ec
 namespace {
@@ -125,7 +116,6 @@ struct BGSIdleCollection_1401d84c0 : BaseFormComponent_1401d84c0 {
 }
 
 // sub_1401d75f0  name: BGSIdleCollection::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1401d75f0: BGSIdleCollection constructor
 BGSIdleCollection* BGSIdleCollection::Ctor() {
     SKD_FN(1401d75f0);
     BGSIdleCollection* self /* src: GUESS (high) */ = this;
@@ -348,8 +338,7 @@ int BGSIdleCollection::GetIdlesForActor(Actor* owner /* src: GUESS (medium) */, 
             TESIdleForm* child = (TESIdleForm*)*(char**)(off + (long long)this->idles);  // src: GUESS (medium) -- table entry
             if (child != 0 && ((bool (*)(Actor*, void*))Actor_CanUseIdle)(owner, child) && ((bool (*)(TESIdleForm*, TESObjectREFR*, TESObjectREFR*, bool))TESIdleForm_CheckConditions)(child, owner, ctx, true)) {
                 if (out != 0) {
-                    unsigned idx = BSTArrayBase_AddUninitialized(&out->size, AddrOf(RetailAF{BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, (void*)(out)}), out->capacity, 8);  // src: GUESS (medium) -- scrap array slot index
-                    if (idx != 0xffffffff) ((char**)out->data)[idx] = (char*)child;
+                    ((bst_array::ScrapArray<TESIdleForm*>*)out)->Append(child);
                 }
                 ++n;
             }
@@ -395,7 +384,7 @@ void BGSIdleCollection::RemoveIdleAtIndex(unsigned int index /* src: GUESS (medi
 }
 
 // sub_1401d84c0  name: BGSIdleCollection::~BGSIdleCollection  // src: COMMONLIB (vtable slot 0x0: ~BGSIdleCollection() override)
-// sub_1401d84c0: BGSIdleCollection scalar deleting destructor
+// sub_1401d84c0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BGSIdleCollection::Destruct_1401d84c0(unsigned int flags) {
     SKD_FN(1401d84c0);
     BGSIdleCollection_1401d84c0* self = (BGSIdleCollection_1401d84c0*)this;

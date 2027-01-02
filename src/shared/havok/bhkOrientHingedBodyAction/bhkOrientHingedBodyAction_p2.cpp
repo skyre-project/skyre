@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkOrientHingedBodyAction.cpp.
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/hkOrientHingedBodyAction.h"
 #include "types/ScrapHeap.h"
 #include "types/bhkSerializable.h"
 #include "types/bhkRefObject.h"
@@ -12,26 +13,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1410c0430_refData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c0430_refData_2 {
-    unsigned char _pad_0[0x40];
-    float hingeAxis;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0xC];
-    float hingePoint;  // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c0430_refData_2) == 0x54, "Struct_1410c0430_refData_2 layout");
-}
-
-namespace {
-// Struct_1410c0430_refData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c0430_refData {
-    unsigned char _pad_0[0x70];
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-};
-static_assert(sizeof(Struct_1410c0430_refData) == 0x78, "Struct_1410c0430_refData layout");
-}
 typedef uint64_t u64;
 extern "C" __m128 DAT_1419ba670;
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 141090fa0
@@ -71,9 +52,9 @@ bhkSerializable* bhkOrientHingedBodyAction::GetOrCreateSerializable(bool* wasCre
         if (this->referencedObject != nullptr) {
             // Copy the 0x40-byte payload from the referenced object into the new block.
             bhkUnaryAction_CopyCinfo(this, block);
-            Struct_1410c0430_refData* refData = (Struct_1410c0430_refData*)this->referencedObject;  // src: GUESS (low)
-            _mm_storeu_ps((float*)&block->f10, _mm_loadu_ps(&((Struct_1410c0430_refData_2*)refData)->hingeAxis));
-            _mm_storeu_ps((float*)&block->f20, _mm_loadu_ps(&((Struct_1410c0430_refData_2*)refData)->hingePoint));
+            hkOrientHingedBodyAction* refData = (hkOrientHingedBodyAction*)this->referencedObject;  // src: GUESS (low)
+            _mm_storeu_ps((float*)&block->f10, _mm_loadu_ps(&refData->unk40));
+            _mm_storeu_ps((float*)&block->f20, _mm_loadu_ps(&refData->unk50));
             block->f30 = refData->unk70;
             block->f34 = refData->unk74;
         }

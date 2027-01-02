@@ -22,14 +22,6 @@ struct Opaque_140254100_vf3Result;
 // Opaque_1402541c0_reqTex: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402541c0_reqTex;
 
-namespace {
-// Struct_1402541c0_reqTex2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402541c0_reqTex2 {
-    unsigned char _pad_0[0x14];
-    int formId;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402541c0_reqTex2) == 0x18, "Struct_1402541c0_reqTex2 layout");
-}
 extern "C" char DAT_141809f60[];
 extern "C" TESDataHandler* DAT_14219ded8;  // class: TESDataHandler (te: singleton (methods retail calls on it))
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -169,8 +161,8 @@ float TESRegionGrassObject::GetGenerateChance(float* pos /* src: GUESS (medium) 
         if (!cellTex)
             return 0.0f;
         int cellTexId = cellTex->formID;  // src: GUESS (low)
-        Struct_1402541c0_reqTex2* reqTex2 = (Struct_1402541c0_reqTex2*)((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetParentTexture)(this);  // src: GUESS (low)
-        if (cellTexId != reqTex2->formId)
+        TESForm* reqTex2 = (TESForm*)((void* (*)(void*))(*(const TESRegionGrassObject_vtbl**)this)->GetParentTexture)(this);  // src: GUESS (low)
+        if (cellTexId != reqTex2->formID)
             return 0.0f;
     }
 
@@ -246,7 +238,7 @@ float TESRegionGrassObject::GetGenerateChance(float* pos /* src: GUESS (medium) 
 }
 
 // sub_140254510  name: TESRegionGrassObject::`scalar deleting destructor'  // src: LE_MAP (??_GTESRegionGrassObject@@UAEPAXI@Z, matched by vtable slot 0x0 of TESRegionGrassObject)
-// TESRegionObjectBase scalar deleting destructor: set vtable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESRegionGrassObject* TESRegionGrassObject::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140254510);
     *((void**)this) = TESRegionObjectBase_vftable;

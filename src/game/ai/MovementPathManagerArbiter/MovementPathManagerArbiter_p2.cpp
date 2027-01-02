@@ -2,6 +2,7 @@
 // Layout: types/MovementPathManagerArbiter.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementPathManagerArbiter.cpp.
 #include "types/IMovementMessageInterface.h"
+#include "types/MovementMessageSetStaticPath.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1411d31c0.h"
 #include "types/MovementMessagePathEvent.h"
@@ -28,25 +29,6 @@ struct Struct_1411d4880_rec_b {
     unsigned short unk06;               // 06
     unsigned char _pad_8[0x30];         // 08
 };
-}
-
-namespace {
-// Struct_1411d4e50_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d4e50_handle {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411d4e50_handle) == 0x10, "Struct_1411d4e50_handle layout");
-}
-
-namespace {
-// Struct_1411d4e50_handleRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d4e50_handleRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d4e50_handleRef) == 0xC, "Struct_1411d4e50_handleRef layout");
 }
 
 namespace {
@@ -92,8 +74,6 @@ static_assert(sizeof(Struct_1411d50c0_oldObj) == 0xC, "Struct_1411d50c0_oldObj l
 // Opaque_1411d4650_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d4650_arg;
 
-// Opaque_1411d4e50_node: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411d4e50_node;
 namespace {
 // Struct_1411d4880_rec2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d4880_rec2 {
@@ -222,19 +202,19 @@ void MovementPathManagerArbiter::SetStaticPathState(unsigned char key /* src: GU
     if (!controller) return;
     IMovementMessageInterface* service = (IMovementMessageInterface*)((char* (*)(char*, char*))(*(MovementControllerNPC_vtbl**)(controller))->GetInterface_3)((char*)controller, IMovementMessageInterface_TypeString);  // src: GUESS (low)
     if (!service) return;
-    Opaque_1411d4e50_node* node = (Opaque_1411d4e50_node*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte refcounted block)
-    Struct_1411d4e50_handle* handle = (Struct_1411d4e50_handle*)(node ? MovementMessageSetStaticPath_ctor((char*)node, (char*)(uintptr_t)key) : 0);  // src: GUESS (medium)
+    MovementMessageSetStaticPath* node = (MovementMessageSetStaticPath*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (0x18-byte refcounted block)
+    MovementMessageSetStaticPath* handle = (MovementMessageSetStaticPath*)(node ? MovementMessageSetStaticPath_ctor((char*)node, (char*)(uintptr_t)key) : 0);  // src: GUESS (medium)
     if (handle)
-        _InterlockedIncrement((volatile long*)&handle->refCount);
-    Struct_1411d4e50_handleRef* handleRef = (Struct_1411d4e50_handleRef*)handle;  // src: GUESS (medium)
+        _InterlockedIncrement((volatile long*)&handle->_refCount);
+    MovementMessageSetStaticPath* handleRef = handle;  // src: GUESS (medium)
     if (handle)
-        _InterlockedIncrement((volatile long*)&handle->refCount);
+        _InterlockedIncrement((volatile long*)&handle->_refCount);
     service->PostMessage(&handleRef);
     char* releasedRef = (char*)handleRef;  // src: GUESS (medium)
-    if (handleRef && _InterlockedExchangeAdd((volatile long*)&handleRef->refCount, -1) == 1)
+    if (handleRef && _InterlockedExchangeAdd((volatile long*)&handleRef->_refCount, -1) == 1)
         ((PolymorphicObject*)releasedRef)->DeletingDtor(1);
     if (handle) {
-        if (_InterlockedExchangeAdd((volatile long*)&handle->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&handle->_refCount, -1) == 1)
             ((PolymorphicObject*)handle)->DeletingDtor(1);
     }
 }
@@ -275,7 +255,7 @@ void MovementPathManagerArbiter::ClearPath(char flag /* src: GUESS (medium) */) 
             } else {
                 newObj = nullptr;
             }
-            volatile Struct_1411d31c0* oldObj = this->messageQueue;  // src: GUESS (medium) previous object at +0x60
+            volatile Struct_1411d31c0* oldObj = (volatile Struct_1411d31c0 *)this->messageQueue;  // src: GUESS (medium) previous object at +0x60
             if (&newObj->refCount != &oldObj->unk00) {
                 if (newObj) INCR(newObj);
                 *(volatile int**)&this->messageQueue = &newObj->refCount;

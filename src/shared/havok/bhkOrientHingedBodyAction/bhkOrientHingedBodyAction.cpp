@@ -2,6 +2,7 @@
 // Layout: types/bhkOrientHingedBodyAction.h
 #include "mem_context.h"
 #include "types/hkReferencedObject.h"
+#include "types/hkOrientHingedBodyAction.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkOrientHingedBodyAction.h"
@@ -29,15 +30,6 @@ struct Struct_1410c00b0_ctorArgs {
 static_assert(sizeof(Struct_1410c00b0_ctorArgs) == 0x38, "Struct_1410c00b0_ctorArgs layout");
 }
 
-namespace {
-// Struct_1410c00b0_hingeAction: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410c00b0_hingeAction {
-    unsigned char _pad_0[0x8];
-    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410c00b0_hingeAction) == 0x10, "Struct_1410c00b0_hingeAction layout");
-}
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" char DAT_141865328[];
 extern "C" char DAT_1418654c8[];
@@ -128,7 +120,7 @@ bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Construct_1410c00b0(void* 
         char* tls = ((char**)__readgsqword(0x58))[g_tls_index];
         TagScope tag(tls + 0x768, 0x31);
         char* hkAllocator = (char*)*((void**)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0xB);  // src: GUESS (low)
-        Struct_1410c00b0_hingeAction* hingeAction = (Struct_1410c00b0_hingeAction*)(*(void* (**)(char*, int))(*(char**)hkAllocator + 8))(hkAllocator, 0x80);  // src: GUESS (low)
+        hkOrientHingedBodyAction* hingeAction = (hkOrientHingedBodyAction*)(*(void* (**)(char*, int))(*(char**)hkAllocator + 8))(hkAllocator, 0x80);  // src: GUESS (low)
         hingeAction->memSizeAndFlags = 0x80;
         hkReferencedObject* hingeCtor = (hkReferencedObject*)hkOrientHingedBodyAction_ctor(  // src: GUESS (low)
             hingeAction,

@@ -28,8 +28,8 @@ struct Blk {
     float a, b, c;
 };
 }
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14056ed10(Struct_14056ed10_self* self /* src: GUESS (medium) */, float* ctx /* src: GUESS (low) */) {
     Blk probe;  // src: GUESS (medium) (filled from self, then passed to the sweep probe)
     _mm_storeu_ps(probe.v1, _mm_loadu_ps((float*)&self->unk08));

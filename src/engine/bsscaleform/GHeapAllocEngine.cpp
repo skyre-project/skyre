@@ -1,6 +1,7 @@
 // GHeapAllocEngine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GHeapAllocEngine.h
 #include "types/GHeapAllocEngine.h"
+#include "types/GHeapSegment.h"
 #include "types/GHeapAllocEngine.h"
 #include <windows.h>
 #include <stdint.h>
@@ -31,18 +32,6 @@ struct Struct_1411955e0_handler {
 };
 static_assert(sizeof(Struct_1411955e0_handler) == 0x8, "Struct_1411955e0_handler layout");
 }
-namespace {
-// Struct_1411955e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411955e0_a2 {
-    unsigned char _pad_0[0x1C];
-    unsigned int Alignment;                 // 1C  src: GUESS (low) (field of GHeapSegment)
-    unsigned int UseCount;                 // 20  src: GUESS (low) (field of GHeapSegment)
-    unsigned char _pad_24[0xC];
-    unsigned long long size;           // 30  src: GUESS (medium)
-    void* pData;                        // 38  src: GUESS (low) (field of GHeapSegment)
-};
-static_assert(sizeof(Struct_1411955e0_a2) == 0x40, "Struct_1411955e0_a2 layout");
-}
 extern "C" char* DAT_14333fdf0;
 extern "C" unsigned long long* DAT_1433408b0;
 extern "C" bool GHeapPageTable_RemapRange(void* self, const void* address, unsigned long long newSize, unsigned long long oldSize);
@@ -54,10 +43,10 @@ extern "C" void GHeapAllocEngine_Free(void* self, void* segment, void* memory);
 // sub_1411955e0: Scaleform AllocEngineMH realloc
 void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUESS (medium) */, unsigned long long requestedSize /* src: GUESS (medium) */) {
     SKD_FN(1411955e0);
-    Struct_1411955e0_a2* allocRecord = (Struct_1411955e0_a2*)a2__p;
+    GHeapSegment* allocRecord = (GHeapSegment*)a2__p;
     unsigned int alignShift = allocRecord->Alignment;
-    if ((allocRecord->UseCount & 0x80000000u) != 0) {
-        unsigned long long oldSize = allocRecord->size;
+    if (((*(unsigned int*)&allocRecord->UseCount) & 0x80000000u) != 0) {
+        unsigned long long oldSize = allocRecord->DataSize;
         void* pNew = GHeapAllocEngine_Alloc_93770(((GHeapAllocEngine*)this), requestedSize, 1ULL << (unsigned char)alignShift);
         if (pNew) {
             if (oldSize < requestedSize)
@@ -69,7 +58,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
     }
 
     unsigned long long pageSize = ((GHeapAllocEngine*)this)->SysGranularity;
-    unsigned long long oldSize = allocRecord->size;
+    unsigned long long oldSize = allocRecord->DataSize;
     u64 align = 1ULL << alignShift;
     unsigned long long alignedSize = ((requestedSize - 1 + align) & ~(align - 1)) + pageSize - 1;
     unsigned long long newSize = alignedSize - (alignedSize % pageSize);
@@ -123,7 +112,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
                 }
                 ((GHeapAllocEngine*)this)->Footprint += newSize - oldSize;
                 ((GHeapAllocEngine*)this)->SysDirectSpace += newSize - oldSize;
-                allocRecord->size = newSize;
+                allocRecord->DataSize = newSize;
                 void* res = allocRecord->pData;
                 LeaveCriticalSection(cs);
                 return res;

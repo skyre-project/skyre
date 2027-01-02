@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "types/PathingStreamLoadGame.h"
 #include "types/PathingRequest.h"
 #include "types/MemoryManager.h"
@@ -42,15 +44,6 @@ static_assert(sizeof(Struct_14048dfa0_oldRequest) == 0xC, "Struct_14048dfa0_oldR
 }
 
 namespace {
-// Struct_14048d9d0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048d9d0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14048d9d0_unk20) == 0x10, "Struct_14048d9d0_unk20 layout");
-}
-
-namespace {
 // Struct_14048dfa0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048dfa0_p {
     unsigned char _pad_0[0x50];
@@ -59,25 +52,6 @@ struct Struct_14048dfa0_p {
 static_assert(sizeof(Struct_14048dfa0_p) == 0x54, "Struct_14048dfa0_p layout");
 }
 
-namespace {
-// Struct_14048db30_tmpObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14048db30_tmpObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14048db30_tmpObj) == 0x10, "Struct_14048db30_tmpObj layout");
-}
-
-namespace {
-// Struct_14048d9d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14048d9d0_obj {
-    unsigned char _pad_0[0x20];
-    Struct_14048d9d0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14048d9d0_obj) == 0x30, "Struct_14048d9d0_obj layout");
-}
 extern "C" char DAT_1418d17c0[];
 extern "C" unsigned DAT_14219e55c;
 extern "C" __int64* BGSProcedureUseIdleMarkerExecState_ProcessLow(__int64 self, __int64** actionContext);  // 14048dfa0
@@ -239,14 +213,6 @@ struct Struct_14048e600_baseForm_2 {
 static_assert(sizeof(Struct_14048e600_baseForm_2) == 0x60, "Struct_14048e600_baseForm_2 layout");
 }
 namespace {
-// Struct_14048e600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048e600_self {
-    unsigned char _pad_0[0xC];
-    unsigned int targetHandle;  // 0C  src: GUESS (low) (field of BGSProcedureUseIdleMarkerExecState)
-};
-static_assert(sizeof(Struct_14048e600_self) == 0x10, "Struct_14048e600_self layout");
-}
-namespace {
 // Struct_14048e600_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048e600_baseForm {
     unsigned char _pad_0[0x60];
@@ -374,16 +340,16 @@ void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveGameBuffer* stream /* s
     char* refs[2];  // src: GUESS (low) (slot 0 holds unk20 ref, slot 1 sentinel)
     StreamObj buf;  // src: GUESS (low) (local stream object, released at exit)
     unsigned handle;  // src: GUESS (medium) (passed by address as callee's handle)
-    Struct_14048d9d0_obj* outObj;  // src: GUESS (medium) (out-param of sub_14017ebe0)
+    TESObjectREFR* outObj;  // src: GUESS (medium) (out-param of sub_14017ebe0)
     refs[1] = (char*)0xFFFFFFFFFFFFFFFEull;
     stream->SaveDataEndian(&this->newPackage, 1);
     handle = this->targetHandle;
     outObj = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, (char**)&outObj);
-    Struct_14048d9d0_obj* obj = outObj;  // src: GUESS (medium) (ref-counted object from the lookup)
+    TESObjectREFR* obj = outObj;  // src: GUESS (medium) (ref-counted object from the lookup)
     stream->WriteTag3((unsigned long long)outObj);
-    if (obj && ((_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1) & 0x3FF) == 0)
-        ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+    if (obj && ((_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1) & 0x3FF) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
     stream->WriteTag3((unsigned long long)this->currentIdle);
     stream->SaveDataEndian(&this->packageIdleNumber[0], 4);
     PathingStreamSaveGame_ctor((char*)buf.p, (char*)stream);
@@ -438,7 +404,7 @@ void BGSProcedureUseIdleMarkerExecState::LoadGame(BGSLoadGameBuffer* reader /* s
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     reader->LoadDataEndian(&this->skipMovement, 1);
-    Struct_14048db30_tmpObj* tmpObj = (Struct_14048db30_tmpObj*)resultPtr[0];  // src: GUESS (medium) reference to release
+    CountedObject* tmpObj = (CountedObject*)resultPtr[0];  // src: GUESS (medium) reference to release
     if (tmpObj && _InterlockedExchangeAdd((volatile long*)&tmpObj->refCount, -1) == 1)
         ((PolymorphicObject*)tmpObj)->DeletingDtor(1);
 }
@@ -651,7 +617,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(char*** actorHandle /* s
     AIProcess* self = (AIProcess*)this;
     char* out = nullptr;
     RefGuard_14048e600 ref;
-    BSPointerHandleManagerInterface_GetSmartPointer(&((Struct_14048e600_self*)self)->targetHandle, &out);
+    BSPointerHandleManagerInterface_GetSmartPointer(&((BGSProcedureUseIdleMarkerExecState*)self)->targetHandle, &out);
     Actor* actor = (Actor*)(**actorHandle);  // src: GUESS (high)
     AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (low)
     TESObjectREFR* furnitureRef = (TESObjectREFR*)out;  // src: GUESS (medium)

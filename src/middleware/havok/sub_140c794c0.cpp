@@ -1,6 +1,8 @@
 // name: hkpPredGskfAgent::processCollision  // src: HAVOK_SDK (vtable slot 0x6 of hkpPredGskfAgent, declared by hkpCollisionAgent: void processCollision(hkpCdBody* a, hkpCdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* result))
 // sub_140c794c0: Havok GJK / manifold agent collision processing
 #include "types/hkpShape.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkpCollisionQualityInfo.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpProcessCollisionOutput.h"
@@ -44,28 +46,6 @@ static_assert(sizeof(Struct_140c794c0_a1) == 0x48, "Struct_140c794c0_a1 layout")
 }
 
 namespace {
-// Struct_140c794c0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c794c0_p1 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c794c0_p1) == 0x18, "Struct_140c794c0_p1 layout");
-}
-
-namespace {
-// Struct_140c794c0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c794c0_p2 {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c794c0_p2) == 0x18, "Struct_140c794c0_p2 layout");
-}
-
-namespace {
 // Struct_140c794c0_v35: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c794c0_v35 {
     unsigned char _pad_0[0x20];
@@ -96,28 +76,6 @@ struct Struct_140c794c0_a4 {
     void* unk70;  // 70
 };
 static_assert(sizeof(Struct_140c794c0_a4) == 0x78, "Struct_140c794c0_a4 layout");
-}
-
-namespace {
-// Struct_140c794c0_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c794c0_tls1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long startRec;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c794c0_tls1) == 0x20, "Struct_140c794c0_tls1 layout");
-}
-
-namespace {
-// Struct_140c794c0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c794c0_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long endRec;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c794c0_tls2) == 0x20, "Struct_140c794c0_tls2 layout");
 }
 
 namespace {
@@ -177,12 +135,12 @@ struct alignas(16) BigBuf {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
-    Struct_140c794c0_tls1* tls1 = (Struct_140c794c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c794c0_p1* startRec = (Struct_140c794c0_p1*)tls1->startRec;
-    if ((uint64_t)startRec < tls1->streamEnd) {
-        startRec->timerName = str_TtGsk;
+    hkMonitorStream* tls1 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* startRec = (hkMonitorStream__TimerCommand*)tls1->end;
+    if ((uint64_t)startRec < ((unsigned long long)tls1->capacityMinusPadding)) {
+        startRec->name = (const char *)str_TtGsk;
         startRec->timeStamp = __rdtsc();
-        tls1->startRec = (uint64_t)&startRec->nextCommand;
+        tls1->end = (char *)(uint64_t)&startRec->next;
     }
 
     Buf32 b40;
@@ -389,11 +347,11 @@ extern "C" void sub_140c794c0(__m128* agent /* src: GUESS (low) */, hkpCdBody* b
     }
 
 epilogue:
-    Struct_140c794c0_tls2* tls2 = (Struct_140c794c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c794c0_p2* endRec = (Struct_140c794c0_p2*)tls2->endRec;
-    if ((uint64_t)endRec < tls2->streamEnd) {
-        endRec->timerName = str_Et;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* endRec = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)endRec < ((unsigned long long)tls2->capacityMinusPadding)) {
+        endRec->name = (const char *)str_Et;
         endRec->timeStamp = __rdtsc();
-        tls2->endRec = (uint64_t)&endRec->nextCommand;
+        tls2->end = (char *)(uint64_t)&endRec->next;
     }
 }

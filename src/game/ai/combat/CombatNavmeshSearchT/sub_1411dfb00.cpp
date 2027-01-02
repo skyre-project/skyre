@@ -47,7 +47,7 @@ extern "C" char sub_1411dfb00(CombatNavmeshSearchT* self /* src: GUESS (medium) 
         Struct_1411dfb00_rec* rec = 0;  // src: GUESS (medium)
         if ((unsigned)slot <= 2) {
             unsigned long long idx = *(unsigned short*)(table + 2 * ((long long)slot + 8 * (long long)entryIndex) + 6);  // src: GUESS (low)
-            if ((unsigned)idx < self->nodeMapFree)
+            if ((unsigned)idx < self->nodeMap.free)
                 rec = (Struct_1411dfb00_rec*)(((char*)self->unk40) + 0xC * idx);
         }
         if (rec->navmeshId) {

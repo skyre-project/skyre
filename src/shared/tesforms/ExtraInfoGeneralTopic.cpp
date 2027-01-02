@@ -61,7 +61,7 @@ void** ExtraInfoGeneralTopic::Destruct() {
 }
 
 // sub_14018f360  name: ExtraInfoGeneralTopic::~ExtraInfoGeneralTopic  // src: COMMONLIB (vtable slot 0x0: ~ExtraInfoGeneralTopic() override)
-// ExtraInfoGeneralTopic scalar deleting dtor: reset vptrs, free owned 0x58 object, optionally free this (0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraInfoGeneralTopic* ExtraInfoGeneralTopic::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14018f360);
     (*(const ExtraInfoGeneralTopic_vtbl**)(this)) = (const ExtraInfoGeneralTopic_vtbl*)ExtraInfoGeneralTopic_vftable;

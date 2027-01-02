@@ -1,5 +1,6 @@
 // FloatingQuestMarker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FloatingQuestMarker.h
+#include <math.h>
 #include "types/CompassMarkers.h"
 #include "types/PlayerCharacter.h"
 #include "types/Struct_14093a090.h"
@@ -207,7 +208,7 @@ void FloatingQuestMarker::Update() {
         float dz = pos.z - cam->data.location.z;  // src: GUESS (medium) offset to camera
         float dy = pos.y - cam->data.location.y;  // src: GUESS (medium) offset to camera
         float dx = pos.x - cam->data.location.x;  // src: GUESS (medium) offset to camera
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance to camera
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium) distance to camera
 
         float screenY = (this->screenBottom - this->screenTop) * (kFloat_1_copy10 - outXY[1]) + this->screenTop;  // src: GUESS (medium) screen Y
         float screenX = (this->screenRight - this->screenLeft) * outXY[0] + this->screenLeft;  // src: GUESS (medium) screen X
@@ -267,7 +268,7 @@ long long* FloatingQuestMarker::RegisterHUDComponent(Struct_14093a090* ctx /* sr
 }
 
 // sub_14093bda0  name: FloatingQuestMarker::`scalar deleting destructor'  // src: LE_MAP (??_GFloatingQuestMarker@@UAEPAXI@Z, matched by vtable slot 0x0 of FloatingQuestMarker)
-// sub_14093bda0: teardown of +0x88 (flag 0x40 in +0x90), sub_14093ba60, optional sub_1415a743c; returns this.
+// sub_14093bda0: Destroys the object; the caller's flag says whether its memory is freed too.
 FloatingQuestMarker* FloatingQuestMarker::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14093bda0);
     BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(&this->markerClips);

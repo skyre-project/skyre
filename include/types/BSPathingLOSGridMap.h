@@ -42,7 +42,7 @@ struct BSPathingLOSGridMap {
     unsigned char _pad_84[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSPathingLOSGridMap* Construct();           // sub_141200230
+    __declspec(noinline) BSPathingLOSGridMap* Construct();           // sub_141200230
     __declspec(noinline) void Destruct() noexcept;                    // sub_1412002b0
     SKD_METHOD void Initialize(Opaque_1412002f0_a2* sourceLocation /* src: GUESS (medium) */, float searchRadius /* src: GUESS (medium) */);             // sub_1412002f0
     SKD_METHOD __int64 Read(char* stream /* src: GUESS (medium) */); // sub_141200e20

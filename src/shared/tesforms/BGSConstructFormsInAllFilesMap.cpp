@@ -1,6 +1,9 @@
 // BGSConstructFormsInAllFilesMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSConstructFormsInAllFilesMap.h
+#include "scatter_body.h"
 #include "types/BGSConstructFormsInAllFilesMap.h"
+#include "tls_block.h"
+#include "types/TESNPC.h"
 #include <windows.h>
 #include "types/_nested.h"
 #include "skd_ints.h"
@@ -174,23 +177,6 @@ struct TESFile;
 struct TESForm;
 extern "C" long long BGSConstructFormsInFileMap_AddCellForm_fa670(void*, TESForm*, unsigned int, unsigned int, void*, int, int);  // 1401fa670
 namespace {
-// Struct_1401fbec0_tlsBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401fbec0_tlsBase_2 {
-    unsigned char _pad_0[0x5D8];
-    unsigned char saveLoad[0x8];  // 5D8  // src: FO4_PDB (TESDataHandler::bSaveLoad)
-};
-static_assert(sizeof(Struct_1401fbec0_tlsBase_2) == 0x5E0, "Struct_1401fbec0_tlsBase_2 layout");
-}
-namespace {
-// Struct_1401fbec0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401fbec0_tlsBase {
-    unsigned char _pad_0[0x670];
-    unsigned char threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
-    unsigned char _pad_671[0x7];
-};
-static_assert(sizeof(Struct_1401fbec0_tlsBase) == 0x678, "Struct_1401fbec0_tlsBase layout");
-}
-namespace {
 // Struct_1401fbec0_tlsSaved: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fbec0_tlsSaved {
     unsigned char unk00;  // 00
@@ -217,16 +203,6 @@ struct FlagGuard {
             *p |= 1u;
     }
 };
-}
-namespace {
-// Struct_1401fc100_altRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1401fc100_altRef {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (low) (field of TESForm)
-    unsigned char _pad_1B[0x15];
-    unsigned char actorBaseData[0x8];  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401fc100_altRef) == 0x38, "Struct_1401fc100_altRef layout");
 }
 struct AIProcess;
 struct ProcessLists;
@@ -256,15 +232,14 @@ extern "C" TESDataHandler* DAT_14219ded8;
 // sub_1401fb5f0: ctor — zero fields, set vtable at +0x18, construct 3x0x18 vector at +0x30, zero +0x78; returns self.
 void* BGSConstructFormsInAllFilesMap::Construct_1401fb5f0() {
     SKD_FN(1401fb5f0);
-    Struct_1401fb5f0_base* self = (Struct_1401fb5f0_base*)this;
-    Struct_1401fb5f0_base* base = self;  // src: GUESS (medium) byte view of self for fixed offsets
+    Struct_1401fb5f0_base* base = (Struct_1401fb5f0_base*)this;  // src: GUESS (medium) byte view of self for fixed offsets
     (*(unsigned long long*)&base->mapCapacityAndFree) = 0;
     base->lastFree = 0;
     base->sentinel = g_BGSConstructFormsInAllFilesMap_ctor_data;  // vtable pointer
     base->mapEntries = 0;
     EHVectorConstructorIterator(&base->constructedForms, 0x18, 3, sub_1401fd430, BGSConstructedForms_dtor);  // 3-element array at +0x30
     base->unk78 = 0;
-    return self;
+    return this;
 }
 
 // sub_1401fb670  name: BGSConstructFormsInAllFilesMap::~BGSConstructFormsInAllFilesMap  // src: FO4_PDB (??1BGSConstructFormsInAllFilesMap@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.2, gap 3.4)
@@ -322,10 +297,10 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
             TESFile* entryKey = (TESFile*)entry;  // src: GUESS (medium)
             unsigned long long hashValue = 0;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hashValue, (unsigned long long)entry);  // derive hash from the lookup result
-            long long* buckets = (long long*)((Struct_1401fb790*)this)->fileTableEntries;  // src: GUESS (medium)
+            long long* buckets = (long long*)((Struct_1401fb790*)this)->fileTable.entries;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (high)
             if (buckets != 0) {
-                unsigned long long bucketIndex = (((Struct_1401fb790*)this)->fileTableCapacity - 1u) & (unsigned int)hashValue;  // src: GUESS (medium)
+                unsigned long long bucketIndex = (((Struct_1401fb790*)this)->fileTable.capacity - 1u) & (unsigned int)hashValue;  // src: GUESS (medium)
                 Struct_1401fb910_node* node = &((Struct_1401fb910_node*)buckets)[bucketIndex];  // src: GUESS (medium)
                 if (node->next != 0) {
                     do {
@@ -335,7 +310,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
                             break;
                         }
                         node = (Struct_1401fb910_node*)node->next;
-                    } while ((long long*)node != (long long*)((Struct_1401fb790*)this)->fileTableChainEnd);
+                    } while ((long long*)node != (long long*)((Struct_1401fb790*)this)->fileTable.sentinel);
                 }
             }
             if (!found) {
@@ -356,7 +331,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
                 (void)newNode;
                 (void)newNodeCopy;
                 hashValue = (unsigned long long)newNodeAlias;
-                BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->fileTable[0], &entryKey, &newNodeCopy, &hashValue);  // insert into the bucket table
+                BSScatterTable_InsertOrAssign(SCATTER_BODY(&((Struct_1401fb790*)this)->fileTable), &entryKey, &newNodeCopy, &hashValue);  // insert into the bucket table
             }
             BGSConstructFormsInFileMap_AddCellForm(entry, form, 0, key, addFlags);  // populate the node with the form
             ((Struct_1401fb790*)this)->addedFormCount = ((Struct_1401fb790*)this)->addedFormCount + 1;  // src: GUESS (medium)
@@ -375,11 +350,11 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
             unsigned long long hash = 0;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)entry);
             // bucket table pointer at +0x28, bucket count at +0xc
-            long long* bucketTable = (long long*)((Struct_1401fb790*)this)->fileTableEntries;  // src: GUESS (medium)
+            long long* bucketTable = (long long*)((Struct_1401fb790*)this)->fileTable.entries;  // src: GUESS (medium)
             Struct_1401fa3f0* result = 0;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (medium)
             if (bucketTable != 0) {
-                unsigned long long bucketIndex = (((Struct_1401fb790*)this)->fileTableCapacity - 1u) & (unsigned int)hash;  // src: GUESS (medium)
+                unsigned long long bucketIndex = (((Struct_1401fb790*)this)->fileTable.capacity - 1u) & (unsigned int)hash;  // src: GUESS (medium)
                 Struct_1401fba60_cursor* cursor = &((Struct_1401fba60_cursor*)bucketTable)[bucketIndex];  // src: GUESS (medium)
                 if (cursor->next != 0) {
                     do {
@@ -389,7 +364,7 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                             break;
                         }
                         cursor = (Struct_1401fba60_cursor*)cursor->next;
-                    } while ((long long*)cursor != (long long*)((Struct_1401fb790*)this)->fileTableChainEnd);
+                    } while ((long long*)cursor != (long long*)((Struct_1401fb790*)this)->fileTable.sentinel);
                 }
             }
             if (!found) {
@@ -407,7 +382,7 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                     result = (Struct_1401fa3f0*)newNode;
                 }
                 void* resultOut = result;  // src: GUESS (low)
-                BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->fileTable[0], &keyPtr, &resultOut, &hash);
+                BSScatterTable_InsertOrAssign(SCATTER_BODY(&((Struct_1401fb790*)this)->fileTable), &keyPtr, &resultOut, &hash);
             }
             BGSConstructFormsInFileMap_AddCellForm_fa670(result, target, keyLo, keyHi, 0, formKey, arg6);
             // counter at +0x78 bumped on every successful forward
@@ -421,11 +396,11 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
 unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUESS (low) */) {
     SKD_FN(1401fbec0);
     clib::BGSConstructFormsInAllFilesMap* self /* src: GUESS (medium) */ = (clib::BGSConstructFormsInAllFilesMap*)this;
-    Struct_1401fbec0_tlsBase* tlsBase = (Struct_1401fbec0_tlsBase*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot base)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot base)
     unsigned* flag = (unsigned*)&tlsBase->threadSpecificFlags;  // src: GUESS (medium) (TLS flag word, returned)
     FlagGuard g;  // src: GUESS (medium) (RAII restore of TLS flag)
     g.p = flag;
-    g.old = (tlsBase->threadSpecificFlags & 1) == 0;
+    g.old = ((*(unsigned char*)&tlsBase->threadSpecificFlags) & 1) == 0;
     *flag |= 1u;
     int reqSize = (*(int*)&self->count);  // src: GUESS (low) (passed as req to sub_140ce0c10)
     char* arr = (char*)&self->constructedForms.data[0].size;  // src: GUESS (medium) (3 entries, stride 0x18)
@@ -438,7 +413,7 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
         callArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         arr += 0x18;
     } while (--loopCount);
-    Struct_1401fbec0_tlsSaved* tlsSaved = (Struct_1401fbec0_tlsSaved*)((Struct_1401fbec0_tlsBase_2*)tlsBase)->saveLoad;  // src: GUESS (low) (TLS byte, set to 1 while iterating)
+    Struct_1401fbec0_tlsSaved* tlsSaved = (Struct_1401fbec0_tlsSaved*)&tlsBase->saveLoad;  // src: GUESS (low) (TLS byte, set to 1 while iterating)
     Struct_1401fbec0_tlsSaved* savedSlot = tlsSaved;  // src: GUESS (low)
     unsigned char savedByte = tlsSaved->unk00;  // src: GUESS (low)
     tlsSaved->unk00 = 1;
@@ -515,7 +490,7 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(bool keepLockFlag /* sr
     NiAVObject* lockedRefSub;  // src: GUESS (low)
     Actor* lockedObj;  // src: GUESS (medium)
     AIProcess* oldSideBlock;  // src: GUESS (medium)
-    Struct_1401fc100_altRef* altRef;  // src: GUESS (low)
+    TESNPC* altRef;  // src: GUESS (low)
     TESActorBaseData* subObj;  // src: GUESS (low)
     void* newSideBlock;  // src: GUESS (medium)
     ProcessLists* processList;  // src: GUESS (low)
@@ -593,9 +568,9 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(bool keepLockFlag /* sr
             }
         }
     } else {
-        altRef = (Struct_1401fc100_altRef*)(char*)(*refSlot);
+        altRef = (TESNPC*)(char*)(*refSlot);
         if (altRef->formType == 0x2b) {
-            subObj = (TESActorBaseData*)altRef->actorBaseData;
+            subObj = &static_cast<TESActorBaseData&>(*altRef);
             if (!altRef)
                 subObj = 0;
             subObj->CopyFromTemplateForms(nullptr);

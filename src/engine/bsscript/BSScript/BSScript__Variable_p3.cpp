@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSScript__Variable.cpp.
 #include "types/BSScript__Variable.h"
 #include "pex7_common.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_1414dc360_dstWords: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -14,14 +15,6 @@ static_assert(sizeof(Struct_1414dc360_dstWords) == 0x8, "Struct_1414dc360_dstWor
 }
 // Opaque_1414d8e40_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414d8e40_value;
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
-extern "C" void __cdecl _Init_thread_header(int* guard);
-extern "C" void __cdecl _Init_thread_footer(int* guard);
-extern "C" void __cdecl _Init_thread_abort(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
-extern "C" void dtor_1417c04f0(void);
-extern "C" extern char DAT_1433d3788[];
-extern "C" extern int DAT_1433d3790;
 namespace {
 struct Variant {
     unsigned long long tag;
@@ -70,20 +63,8 @@ void* BSScript__Variable::Variable(const unsigned* srcWords /* src: GUESS (mediu
 void* BSScript__Variable::AsStringReference() {
     SKD_FN(141490600);
     Variant* variant /* src: GUESS (high) */ = (Variant*)this;
-    if (BSScript_Variable_AsStringReference_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSScript_Variable_AsStringReference_guard);
-        if (BSScript_Variable_AsStringReference_guard == -1) {
-            try {
-                ((void (*)(void*, void*))BSFixedString_ctor_b1040)(BSScript_Variable_AsStringReference_static_BSFixedString, ((void* (*)())InputEvent_QUserEvent_7eed0)());
-                atexit(dtor_1417c04f0);
-            } catch (...) {
-                _Init_thread_abort(&BSScript_Variable_AsStringReference_guard);
-                throw;
-            }
-            _Init_thread_footer(&BSScript_Variable_AsStringReference_guard);
-        }
-    }
+    static StaticEmptyString empty;
     unsigned kind = KindOf(variant, variant->tag);  // src: GUESS (medium)
-    if (kind != 2 || (variant->data == 0)) return BSScript_Variable_AsStringReference_static_BSFixedString;
+    if (kind != 2 || (variant->data == 0)) return &empty.data;
     return &variant->data;
 }

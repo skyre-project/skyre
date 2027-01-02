@@ -17,18 +17,6 @@ struct Opaque_1404dd910_ctxB;
 // Opaque_1404dd910_ctxC: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404dd910_ctxC;
 
-namespace {
-// Struct_1404dd910_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404dd910_node {
-    unsigned char _pad_0[0x18];
-    void* childArray;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x2];
-    unsigned short childCount;  // 22  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1404dd910_node) == 0x28, "Struct_1404dd910_node layout");
-}
-
 extern "C" int BSTArray_PushBackIfAbsent(void* a, void* b);  // 1404dee10: BSTArray_PushBackIfAbsent
 extern "C" void* BSNavmeshBounds_ctor(void* p);  // 1411ebd20
 extern "C" void BSNavmeshBounds_dtor(void* p);  // 1411ebd60: BSPathingLocation::ReleaseHandles
@@ -36,18 +24,18 @@ extern "C" bool BSNavmeshInfo_GetBounds(void* a, void* b);  // 1411eaad0: Proces
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10: BSTSmartPointer_AssignFromMember
 extern "C" bool BSNavmesh_GetBounds(BSNavmesh* a, void* b, void* c);  // 1411e22c0
 extern "C" bool BSPathing_DoAABBsOverlap(void* g, void* a, void* b, void* c, void* d);  // 1411bc2c0
-extern "C" bool sub_1404dd910(Struct_1404dd910_node* a, Opaque_1404dd910_ctxA* b, Opaque_1404dd910_ctxB* c, Opaque_1404dd910_ctxC* d);
+extern "C" bool sub_1404dd910(BSNavmeshInfo* a, Opaque_1404dd910_ctxA* b, Opaque_1404dd910_ctxB* c, Opaque_1404dd910_ctxC* d);
 extern "C" void* DAT_1431ecc58;
 extern "C" void* DAT_1431ec8d8;
 
-extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium) */, Opaque_1404dd910_ctxA* ctxA /* src: GUESS (low) */, Opaque_1404dd910_ctxB* ctxB /* src: GUESS (low) */, Opaque_1404dd910_ctxC* ctxC /* src: GUESS (low) */) {
+extern "C" bool sub_1404dd910(BSNavmeshInfo* node /* src: GUESS (medium) */, Opaque_1404dd910_ctxA* ctxA /* src: GUESS (low) */, Opaque_1404dd910_ctxB* ctxB /* src: GUESS (low) */, Opaque_1404dd910_ctxC* ctxC /* src: GUESS (low) */) {
     bool aggregate = node != 0;  // src: GUESS (medium)
     if (node && BSTArray_PushBackIfAbsent(ctxC, node) == 1) {
         unsigned short index = 0;  // src: GUESS (high)
         do {
-            if (index >= node->childCount)
+            if (index >= node->adjacentMeshCount)
                 break;
-            char* childArray = (char*)node->childArray;  // src: GUESS (medium)
+            char* childArray = (char*)node->adjacentMeshes;  // src: GUESS (medium)
             unsigned int childId;  // src: GUESS (medium)
             if (childArray)
                 childId = *(unsigned int*)(childArray + 4 * index);
@@ -65,7 +53,7 @@ extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium)
                 BSNavmeshBounds_ctor(entryBuf);
                 if (BSNavmeshInfo_GetBounds(child, entryBuf)) {
                     if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, entryBuf, &entryTail, ctxA, ctxB))
-                        aggregate = aggregate && sub_1404dd910((Struct_1404dd910_node*)child, ctxA, ctxB, ctxC);  // src: GUESS (low)
+                        aggregate = aggregate && sub_1404dd910(child, ctxA, ctxB, ctxC);  // src: GUESS (low)
                 } else {
                     BSNavmesh* resolved = 0;  // src: GUESS (low)
                     if (BSNavmeshInfo_GetNavMesh(child, &resolved)) {
@@ -91,7 +79,7 @@ extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium)
                         recD = 0;
                         if (BSNavmesh_GetBounds(resolved, &recA, &recC)) {
                             if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, &recA, &recC, ctxA, ctxB))
-                                aggregate = aggregate && sub_1404dd910((Struct_1404dd910_node*)child, ctxA, ctxB, ctxC);  // src: GUESS (low)
+                                aggregate = aggregate && sub_1404dd910(child, ctxA, ctxB, ctxC);  // src: GUESS (low)
                         }
                     }
                     // drop our reference on the resolved object; the last reference releases it

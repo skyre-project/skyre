@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 
@@ -16,18 +17,11 @@ struct Struct_140591080_arguments {
 };
 static_assert(offsetof(Struct_140591080_arguments, nameSlot) == 0x0, "Struct_140591080_arguments nameSlot offset");
 
-// Struct_14059b9c0_control: the count block a shared pointer refers to; src: SHAPE (vtable, use count, weak count)
-struct Struct_14059b9c0_control {
-    void** vtbl;                        // 00  // slot 0 destroys the object, slot 1 deletes the block
-    volatile long useCount;             // 08
-    volatile long weakCount;            // 0C
-};
-static_assert(sizeof(Struct_14059b9c0_control) == 0x10, "Struct_14059b9c0_control layout");
 
 // Struct_14059b9c0_shared: a shared pointer as sub_1405889f0 fills it; src: SHAPE (object and its count block)
 struct Struct_14059b9c0_shared {
     void* object;                       // 00
-    Struct_14059b9c0_control* control;  // 08
+    std__Ref_count_base* control;  // 08
 };
 static_assert(sizeof(Struct_14059b9c0_shared) == 0x10, "Struct_14059b9c0_shared layout");
 
@@ -44,14 +38,14 @@ extern "C" void* DAT_143211178;  // the log object
 namespace {
 
 // Releases one reference to the count block; the object and then the block are freed when the last reference goes.
-__forceinline void ReleaseShared(Struct_14059b9c0_control* control) {
+__forceinline void ReleaseShared(std__Ref_count_base* control) {
     if (!control)
         return;
-    if (_InterlockedDecrement(&control->useCount) != 0)
+    if (_InterlockedDecrement((long*)&control->useCount) != 0)
         return;
-    ((void (*)(Struct_14059b9c0_control*))control->vtbl[0])(control);
-    if (_InterlockedDecrement(&control->weakCount) == 0)
-        ((void (*)(Struct_14059b9c0_control*))control->vtbl[1])(control);
+    ((void (*)(std__Ref_count_base*))((void **)control->vtbl)[0])(control);
+    if (_InterlockedDecrement((long*)&control->weakCount) == 0)
+        ((void (*)(std__Ref_count_base*))((void **)control->vtbl)[1])(control);
 }
 
 // Looks the name up and asks the requester for the file with this request id; 0 when the lookup found nothing.
@@ -64,7 +58,7 @@ __forceinline long long RequestNamedFile(const char* name, unsigned int requestI
         request.object = nullptr;
         request.control = nullptr;
         if (found.control)
-            _InterlockedIncrement(&found.control->useCount);
+            _InterlockedIncrement((long*)&found.control->useCount);
         request = found;
         result = BNETRequester_StartRequest_f6220(g_pRequester, requestId, name, &request);
     }

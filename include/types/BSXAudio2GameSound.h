@@ -81,7 +81,8 @@ struct BSXAudio2GameSound : public BSGameSound {
     uint32_t buffersSubmitted;                // D8  std::uint32_t
     uint16_t buffersQueued;                   // DC  std::uint16_t
     uint16_t packetIndex;                     // DE  std::uint16_t
-    unsigned char volumeCurve[0xC];                   // E0  X3DAUDIO_DISTANCE_CURVE
+    unsigned char volumeCurve[0x8];           // E0
+    uint32_t curvePointCount;                 // E8  src: GUESS (confidence: low) (the name its methods used for it)
     clib::X3DAUDIO_DISTANCE_CURVE_POINT curvePoints[6]; // EC  X3DAUDIO_DISTANCE_CURVE_POINT [6]
     uint32_t lastUpdateTime;                  // 11C  std::uint32_t
     uint32_t samplesPlayed;                   // 120  std::uint32_t

@@ -1,24 +1,19 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
+#include "native_function_object.h"
 #include "mem_context.h"
-#include "types/Struct_140a0b670.h"
-#include "types/NativeFunction1.h"
 #include "types/NativeFunction1.h"
 struct BSScript__IVirtualMachine;
 extern "C" char vtbl_1419a0f98[];
-extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
-extern "C" long long* BSScript_TypeTraits_TESWordOfPower_QTypeInfo(void* out, BSScript__IVirtualMachine* obj);  // 140a2e9b0
+extern "C" long long* BSScript_TypeTraits_TESWordOfPower_QTypeInfo(void* out, BSScript__IVirtualMachine* obj) throw(...);  // 140a2e9b0
+
+struct NativeFunction1_140a29b60 : native_function::Function<native_function::Void, LOOKUP(BSScript_TypeTraits_TESWordOfPower_QTypeInfo)> {
+    NativeFunction1_140a29b60(const char* name, const char* className, void* callback, const native_function::VirtualMachinePointer& vm) throw(...);
+};
 
 // sub_140a29b60  name: NativeFunction1::NativeFunction1  // src: GUESS (confidence: high) (calls NativeFunctionBase ctor first, then sets the vtable and stores the arg at +0x50)
 // sub_140a29b60: NativeFunction1<StaticFunctionTag,void,TESWordOfPower*> ctor
-NativeFunction1* NativeFunction1::Construct_140a29b60(long long name /* src: GUESS (low) */, long long cls /* src: GUESS (low) */, long long stubPtr /* src: GUESS (low) */, void** vmHandle /* src: GUESS (low) */) {
+NativeFunction1_140a29b60::NativeFunction1_140a29b60(const char* name, const char* className, void* callback, const native_function::VirtualMachinePointer& vm) throw(...)
+    : Function(vtbl_1419a0f98, true, name, className, callback, vm) {
     SKD_FN(140a29b60);
-    BSScript_NF_util_NativeFunctionBase_ctor(this /* src: GUESS (low) */, (const char*)name, (const char*)cls, 1, 1);
-    ((*(void**)this)) = vtbl_1419a0f98;  // vtable pointer lives at +0x00
-    (*(int64_t*)&this->stub) = stubPtr;
-    AutoMemContext tag(MC_VM_SYSTEM);
-    ((*(int64_t*)&this->_retType)) = 0;
-    Struct_140a0b670* inner = (Struct_140a0b670*)(*(void**)&this->_descTable);  // src: GUESS (low)
-    *(long long*)&inner->second = *BSScript_TypeTraits_TESWordOfPower_QTypeInfo(&vmHandle, (BSScript__IVirtualMachine*)*vmHandle);  // src: GUESS (low)
-    return this;  // src: GUESS (low)
 }

@@ -1,5 +1,6 @@
 // name: hkp3AxisSweep::getAllAabbs  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0xf of hkpBroadPhase; Havok's name for it; CommonLib: GetAllAabbs)
 // The boxes of everything in the broad phase. The helper nodes that divide the axes are not counted.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_object.h"
 #include "types/hkAabb.h"
 #include "types/hkp3AxisSweep.h"

@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSWin32TaskletData.h"
 
+struct BSNavmesh;
 struct BSWin32TaskletData;
 struct ObstacleTaskData;
 
@@ -33,8 +34,8 @@ struct ObstacleTaskData : public BSWin32TaskletData {
     // flat union member was: const ObstacleTaskData_vtbl* vtbl;            // classhdr: vtable access
 
     void* info;                               // 28  // src: FO4_PDB (confidence: high) ObstacleTaskData::pInfo (old: unk28)
-    void* srcMesh;                            // 30  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spSrcMesh (old: unk30)
-    void* newNavMesh;                         // 38  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spNewNavMesh (old: unk38)
+    BSNavmesh* srcMesh;                       // 30  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spSrcMesh (old: unk30)  // type src: FO4_PDB
+    BSNavmesh* newNavMesh;                    // 38  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spNewNavMesh (old: unk38)  // type src: FO4_PDB
     clib::BSTArray<void> operations;          // 40  BSTArray<void>  // src: FO4_PDB (confidence: high) ObstacleTaskData::Operations (array filled by AddOperation and run by Process in both games)
     clib::BSTArray<void> portalSwaps;         // 58  BSTArray<void>  // src: GUESS (confidence: medium) (TaskPortalSwap output of BSNavmesh AddObstacle and RemoveObstacle)
     void* obstacles;                          // 70  // src: GUESS (confidence: low) (records with navmesh info, matched into the obstacle table)

@@ -2,6 +2,7 @@
 // Layout: types/CombatAreaStandard.h
 #include "static_name_hash.h"
 #include "types/_nested.h"
+#include "types/CombatState.h"
 #include "types/ExtraDataList.h"
 #include "types/Actor.h"
 #include "types/CombatController.h"
@@ -21,15 +22,6 @@ struct Struct_ReleaseRef_a0_4 {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_14080f270_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14080f270_state {
-    unsigned char _pad_0[0x28];
-    float lastAttackedTime;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14080f270_state) == 0x2C, "Struct_14080f270_state layout");
 }
 
 namespace {
@@ -142,7 +134,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
     bool active = !(int)self->Actor::GetProcessLevel() && !CombatController_IsFleeing((char*)this->combatController);  // src: GUESS (high)
     this->isActive = active;
     if (active) {
-        float held = AITimer_fTimer - ((Struct_14080f270_state*)this->combatController->state)->lastAttackedTime;  // src: GUESS (medium)
+        float held = AITimer_fTimer - this->combatController->state->lastDamagedTimeStamp;  // src: GUESS (medium)
         bool take = true;  // src: GUESS (medium)
         Pos pos;
         if (held >= 1.0f && wasActive == (unsigned char)active) {
@@ -195,7 +187,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
 }
 
 // sub_14080f930  name: CombatAreaStandard::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-// sub_14080f930: CombatArea scalar deleting destructor (vftable store, base dtor, optional free of 0x50 bytes)
+// sub_14080f930: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatAreaStandard* CombatAreaStandard::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14080f930);
     *(void**)this = CombatArea_vftable;
@@ -215,7 +207,6 @@ unsigned CombatAreaStandard::GetObjectType_1408101b0() {
 
 // sub_14080f1f0  name: CombatAreaStandard::CombatAreaStandard  // src: GUESS (confidence: high) (constructor chain sets vtables, copies AreaParam into fields, returns self)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14080f1f0: CombatAreaStandard constructor
 CombatAreaStandard* CombatAreaStandard::Construct_14080f1f0(CombatController* ownerController /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(14080f1f0);
     const AreaParam* spec = (const AreaParam*)a3__p;

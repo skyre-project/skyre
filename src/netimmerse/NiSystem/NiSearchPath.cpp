@@ -28,15 +28,6 @@ struct Locals {
 extern "C" char vtbl_141a41640[];
 extern "C" void operator_delete_sized(void* p, unsigned long long bytes);  // 1415a743c
 // sub_140eaefd0: copy name into a1+0xC via strncpy_s (IAT), else clear first byte; tail-call sub_140ead760
-namespace {
-// Struct_140eaefd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eaefd0_obj {
-    unsigned char _pad_0[0xC];
-    unsigned char filePath;  // 0C  src: GUESS (medium)
-    unsigned char _pad_D[0x3];
-};
-static_assert(sizeof(Struct_140eaefd0_obj) == 0x10, "Struct_140eaefd0_obj layout");
-}
 extern "C" __declspec(dllimport) int strncpy_s(char* dst, unsigned __int64 size, const char* src, unsigned __int64 count);
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 #pragma optimize("t", on)
@@ -96,14 +87,13 @@ NiSearchPath* NiSearchPath::DeletingDtor(unsigned int flags) {
 // sub_140eaefd0: copy name into a1+0xC via strncpy_s (IAT), else clear first byte; tail-call sub_140ead760
 bool NiSearchPath::SetFilePath(const char* pcFilePath /* name src: FO4_PDB */) {
     SKD_FN(140eaefd0);
-    Struct_140eaefd0_obj* obj /* src: GUESS (medium) */ = (Struct_140eaefd0_obj*)this;
     bool result;  // uninitialised on the empty-name path; kept as in the original
     // name buffer lives at obj+0xC; copy up to 0x103 chars when a non-empty name is given
     if (pcFilePath && *pcFilePath) {
-        strncpy_s((char*)&obj->filePath, 0x104, pcFilePath, 0x103);
+        strncpy_s((char*)this->filePath, 0x104, pcFilePath, 0x103);
         return ((bool (*)())ReturnFalse_ad760)();
     } else {
-        obj->filePath = 0;
+        this->filePath[0] = 0;
     }
     return result;
 }

@@ -3,31 +3,22 @@
 // with the module root (DAT_14332e070) using '/' normalisation, optionally allocates a6 bytes of scratch,
 // then registers the new entry in the global registry array (once) under the registry's recursive lock.
 #include "types/Struct_140ff9ac0.h"
+#include "types/BSFixedString.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
 #include "skd_ints.h"
 
-// Opaque_140ff9ac0_joined: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ff9ac0_joined;
-
 // Opaque_140ff9ac0_scratch: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ff9ac0_scratch;
 
 namespace {
-// Struct_140ff9ac0_list: a record only this function uses (the registry's entry array at +0x60); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
-struct Struct_140ff9ac0_list {
-    Struct_140ff9ac0** entries;           // 00  entries  src: GUESS (medium)
-    unsigned int capacity;                 // 08  capacity  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  count  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ff9ac0_list) == 0x18, "Struct_140ff9ac0_list layout");
 // Struct_140ff9ac0_registry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff9ac0_registry {
     unsigned char _pad_0[0x54];
     unsigned char lock[0xC];           // 54  src: SHAPE (embedded object: address only; the lock); name src: GUESS (medium)
-    Struct_140ff9ac0_list logs;        // 60  src: GUESS (low)
+    clib::BSTArray<void> logs;        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff9ac0_registry) == 0x78, "Struct_140ff9ac0_registry layout");
 }
@@ -137,7 +128,7 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
         strcat_s(dest, 0x104u, "/");
     }
     long long tmpStr;  // src: GUESS (medium) temporary string handle
-    Opaque_140ff9ac0_joined* joined = (Opaque_140ff9ac0_joined*)BSFixedString_ctor_b0f90(&tmpStr, dest);  // src: GUESS (medium) joined path string
+    BSFixedString* joined = (BSFixedString*)BSFixedString_ctor_b0f90(&tmpStr, dest);  // src: GUESS (medium) joined path string
     BSFixedString_MoveAssign(&*(long long*)&entry->unk08, joined);  // src: GUESS (low)
     BSFixedString_Release(&tmpStr);
     BSLog_CycleLog(entry);  // src: GUESS (low)
@@ -146,14 +137,14 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
         LockHold hold;
         hold.p = 0;
         BSAutoLock_BSSpinLock_ctor(&hold.p, registry->lock);
-        Struct_140ff9ac0_list* list = &registry->logs;  // src: GUESS (medium) registry entry array
+        clib::BSTArray<void>* list = &registry->logs;  // src: GUESS (medium) registry entry array
         unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of entry if already present
-        unsigned count = list->count;  // src: GUESS (medium) current entry count
+        unsigned count = list->size;  // src: GUESS (medium) current entry count
         unsigned idx = 0;  // src: GUESS (medium) scan index
         if (count) {
             while (foundIdx == 0xFFFFFFFFu) {
                 foundIdx = idx;
-                if (list->entries[idx] != entry)
+                if (((Struct_140ff9ac0 **)list->data)[idx] != entry)
                     foundIdx = 0xFFFFFFFFu;
                 if (++idx >= count) {
                     if (foundIdx != 0xFFFFFFFFu)
@@ -166,9 +157,9 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
             Functor functor;  // src: GUESS (medium) allocator functor for the registry array
             functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functor.arr = list;
-            unsigned newIdx = BSTArrayBase_AddUninitialized(&list->count, &functor, list->capacity, 8u);  // src: GUESS (medium) slot index from insert
+            unsigned newIdx = BSTArrayBase_AddUninitialized(&list->size, &functor, list->capacity, 8u);  // src: GUESS (medium) slot index from insert
             if (newIdx != 0xFFFFFFFFu)
-                list->entries[newIdx] = entry;
+                ((Struct_140ff9ac0 **)list->data)[newIdx] = entry;
         }
     }
     return (long long)entry;  // src: GUESS (low)

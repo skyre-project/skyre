@@ -35,17 +35,6 @@ static_assert(sizeof(Struct_140d4f710_a1_el) == 0x50, "Struct_140d4f710_a1_el la
 }
 
 namespace {
-// Struct_140d4f710_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d4f710_cur {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x24];
-    void* parent;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d4f710_cur) == 0x38, "Struct_140d4f710_cur layout");
-}
-
-namespace {
 // Struct_140d4f710_proxy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4f710_proxy {
     int refCount;  // 00  src: GUESS (medium)
@@ -62,16 +51,16 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d4f710(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, GFxASCharacter* focusTarget /* src: GUESS (medium) */, GFxASCharacter* imeOwner /* src: GUESS (medium) */, unsigned controllerIdx /* src: GUESS (medium) */, unsigned fmt /* src: GUESS (medium) */) {
     char* newFocus = (char*)focusTarget;
-    Struct_140d4f710_cur* cur = 0;
+    GFxASCharacter* cur = 0;
     unsigned long long group = (unsigned long long)((Struct_140d4f710_a1*)((char*)movieRoot + controllerIdx))->focusGroupMap + 0x7b;
     char** slot = (char**)((char*)((Struct_140d4f710_a1_el*)movieRoot)[group].lastFocused);
     Struct_140d4f710_proxy* proxy = (Struct_140d4f710_proxy*)*slot;
     if (proxy) {
         char* obj = (char*)proxy->character;
         if (obj) {
-            cur = (Struct_140d4f710_cur*)obj;
-            cur->refCount = cur->refCount + 1;
-            cur->refCount = cur->refCount + 1;
+            cur = (GFxASCharacter*)obj;
+            cur->RefCount = cur->RefCount + 1;
+            cur->RefCount = cur->RefCount + 1;
             GRefCountNTSImpl_Release(cur);
         } else {
             if (--proxy->refCount == 0)
@@ -89,8 +78,8 @@ extern "C" void sub_140d4f710(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                 same = true;
         }
         if (!same) {
-            if (!cur || !cur->parent ||
-                ((bool (*)(void*, void*, unsigned, unsigned))((void**)cur->unk00)[0x1e0 / 8])(cur, newFocus, controllerIdx, fmt)) {
+            if (!cur || !cur->pParent ||
+                ((bool (*)(void*, void*, unsigned, unsigned))((void**)cur->vtbl)[0x1e0 / 8])(cur, newFocus, controllerIdx, fmt)) {
                 if (newFocus)
                     ((void (*)(void*, unsigned))(*(void***)newFocus)[0x1d8 / 8])(newFocus, controllerIdx);
                 unsigned long long count = movieRoot->MovieLevels_Size;

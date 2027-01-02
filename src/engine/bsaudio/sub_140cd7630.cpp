@@ -5,6 +5,7 @@
 // DAT_143273ae0 and sets per-send gain (hiword/65535 splatted) via voice vtbl+0x80. Returns the voice.
 #include "mem_context.h"
 #include "types/BSXAudio2Audio.h"
+#include "types/_nested.h"
 #include "public_slots.h"
 #include <windows.h>
 #include <intrin.h>
@@ -12,16 +13,6 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140cd7630_format: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd7630_format {
-    unsigned char _pad_0[0x2];
-    unsigned short channels;  // 02  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-};
-static_assert(sizeof(Struct_140cd7630_format) == 0x8, "Struct_140cd7630_format layout");
-}
 
 
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -143,7 +134,7 @@ __forceinline uint64_t GetEntryVoice(uint16_t idx) {
 
 }  // namespace
 
-extern "C" void* sub_140cd7630(BSXAudio2Audio* self /* src: GUESS (low) */, Struct_140cd7630_format* format /* src: GUESS (medium) */,
+extern "C" void* sub_140cd7630(BSXAudio2Audio* self /* src: GUESS (low) */, clib::BV_BSXAudio2DataSrc_format* format /* src: GUESS (medium) */,
                                SmallArray* sendTargets /* src: GUESS (medium) */, u64 callbackCtx /* src: GUESS (low) */,
                                uint8_t voiceFlags /* src: GUESS (low) */) {
     AutoMemContext tagScope(MC_AUDIO_SOUND);
@@ -178,7 +169,7 @@ extern "C" void* sub_140cd7630(BSXAudio2Audio* self /* src: GUESS (low) */, Stru
         if (createSourceVoice(xaudio, &voice, (uint64_t)format, static_cast<uint32_t>(voiceFlags) << 4, 2.0f, callbackCtx, &sendList, nullptr) >= 0) {
             __m128 zeroMatrix = _mm_setzero_ps();
             auto setOutputMatrix = ((void (*)(void*, uint64_t, uint32_t, uint32_t, const void*, uint32_t))(*(const IXAudio2Voice_vtbl**)voice)->SetOutputMatrix);  // class: GUESS (confidence: medium) (read, not recorded)
-            setOutputMatrix(voice, pReverbSend, format->channels, 2, &zeroMatrix, 0);
+            setOutputMatrix(voice, pReverbSend, format->unk02, 2, &zeroMatrix, 0);
 
             for (uint32_t i = 0; i < sendTargets->size; ++i) {
                 uint32_t elem = sendTargets->data()[i];
@@ -191,7 +182,7 @@ extern "C" void* sub_140cd7630(BSXAudio2Audio* self /* src: GUESS (low) */, Stru
 
                     u64 targetVoice = GetEntryVoice(elem);
                     auto setMat = ((void (*)(void*, uint64_t, uint32_t, uint32_t, const void*, uint32_t))(*(const IXAudio2Voice_vtbl**)voice)->SetOutputMatrix);  // class: GUESS (confidence: medium) (read, not recorded)
-                    setMat(voice, targetVoice, format->channels, 2, &mat, 0);
+                    setMat(voice, targetVoice, format->unk02, 2, &mat, 0);
                 }
             }
         }

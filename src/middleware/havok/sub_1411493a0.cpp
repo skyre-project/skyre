@@ -1,18 +1,11 @@
 // name: hkgpMesh::generateEmptySpaceSamples  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.231, 3 matched callees agree; declared void hkgpMesh::generateEmptySpaceSamples(int,float,hkArray<hkVector4,hkContainerHeapAllocator> &,bool)const)
 // sub_1411493a0: subdivides AABB octree nodes against geometry and appends matching spheres to output array
+#include <math.h>
 #include "types/hkgpMesh.h"
+#include "types/hkMemoryAllocator.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1411493a0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411493a0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411493a0_DAT_1420bce08) == 0x28, "Struct_1411493a0_DAT_1420bce08 layout");
-}
 
 namespace {
 struct ArrData {
@@ -81,7 +74,7 @@ extern "C" void** sub_1411493a0(hkgpMesh* mesh /* src: GUESS (medium) */, int de
 
     if (hullVertCount == 3) {
         if (cap50 >= 0) {
-            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, u50.arr.data, (cap50 & 0x3FFFFFFF) << 4);
         }
 
@@ -148,7 +141,7 @@ extern "C" void** sub_1411493a0(hkgpMesh* mesh /* src: GUESS (medium) */, int de
                     if (*res != 0) {
                         int outCap = boxesOut->capacityAndFlags & 0x3FFFFFFF;
                         __m128 outVec = u50.vec;
-                        float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist))) * scaleOut;
+                        float r = sqrtf(dist) * scaleOut;
                         u70.vec = outVec;
                         u70.vec.m128_f32[3] = r;
                         if (boxesOut->size == outCap) {
@@ -221,14 +214,14 @@ extern "C" void** sub_1411493a0(hkgpMesh* mesh /* src: GUESS (medium) */, int de
         int cap38 = stackArr.capacityAndFlags;
         stackArr.size = 0;
         if (cap38 >= 0) {
-            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, stackArr.data, (cap38 & 0x3FFFFFFF) << 5);
         }
         stackArr.data = nullptr;
         stackArr.capacityAndFlags = 0x80000000;
     } else {
         if (cap50 >= 0) {
-            (*(void (**)(void***, void*, unsigned int))((Struct_1411493a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            (*(void (**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, u50.arr.data, (cap50 & 0x3FFFFFFF) << 4);
         }
     }

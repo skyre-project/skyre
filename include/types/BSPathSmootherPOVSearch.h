@@ -110,11 +110,11 @@ static_assert(offsetof(BSPathSmootherPOVSearch, nextNodeSlot) == 0x28, "BSPathSm
 static_assert(offsetof(BSPathSmootherPOVSearch, oldestNodeSlot) == 0x30, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, allocatedNodeCount) == 0x38, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk40) == 0x40, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapCapacity) == 0x4C, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapFree) == 0x50, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapGood) == 0x54, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapSentinel) == 0x58, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, nodeMapEntries) == 0x68, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nodeMap.capacity) == 0x4C, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nodeMap.free) == 0x50, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nodeMap.good) == 0x54, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nodeMap.sentinel) == 0x58, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nodeMap.entries) == 0x68, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, searchQueueMaxFitness) == 0x70, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, openNodeBuckets) == 0x78, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk110) == 0x110, "BSPathSmootherPOVSearch layout");

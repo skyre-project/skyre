@@ -1,5 +1,6 @@
 // name: BuildPathNodeArray  // src: GUESS (confidence: medium) (fills output array per path node, normalizes tangents, stores squared segment lengths at +0x30)
 // sub_1411c69d0: builds path node array with normalized tangents and squared segment lengths
+#include <math.h>
 #include "types/Struct_141204a20.h"
 #include "types/BSPathingLocation.h"
 #include "types/Struct_1411c69d0.h"
@@ -98,7 +99,7 @@ struct TempObj {
 };
 
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 }
 

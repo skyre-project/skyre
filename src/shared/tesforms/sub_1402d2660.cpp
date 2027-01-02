@@ -1,6 +1,7 @@
 // name: TESObjectCELL::VisitReferenceForLighting  // src: GUESS (confidence: low) (ref-walk callback returning 1; queues type-0x3E refs; applies sun/north rotation and light direction)
 // sub_1402d2660: processes a cell/reference entry, queuing or updating it and applying sun/directional light transform
 #include "types/BGSSaveLoadGame.h"
+#include "types/TESWorldSpace.h"
 #include "types/TESForm.h"
 #include "types/_nested.h"
 #include "types/NiRefObject.h"
@@ -8,15 +9,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1402d2660_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d2660_p {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402d2660_p) == 0x14, "Struct_1402d2660_p layout");
-}
 
 namespace {
 // Struct_1402d2660_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,35 +24,11 @@ static_assert(sizeof(Struct_1402d2660_list) == 0x20, "Struct_1402d2660_list layo
 struct BGSSaveLoadGame;
 
 namespace {
-// Struct_1402d2660_refCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d2660_refCur {
-    unsigned char _pad_0[0x40];
-    void* baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x8];
-    float angleZ;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1402d2660_refCur) == 0x58, "Struct_1402d2660_refCur layout");
-}
-
-namespace {
 // Struct_1402d2660_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d2660_refSlot {
     void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d2660_refSlot) == 0x8, "Struct_1402d2660_refSlot layout");
-}
-
-namespace {
-// Struct_1402d2660_process: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402d2660_process {
-    unsigned char _pad_0[0xA0];
-    unsigned char flags;  // A0  src: GUESS (low)
-    unsigned char _pad_A1[0x2A7];
-    float northRotation;  // 348  src: GUESS (medium)
-    unsigned char _pad_34C[0x4];
-};
-static_assert(sizeof(Struct_1402d2660_process) == 0x350, "Struct_1402d2660_process layout");
 }
 
 namespace {
@@ -173,20 +141,20 @@ extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, S
             } else {
                 ref->InitItemImpl();
                 if (!pSaveLoadGame->LoadForm((TESForm*)held.p, (BGSLoadFormBuffer*)ctx->loadBuffer)) {
-                    ((Struct_1402d2660_p*)held.p)->formFlags &= ~0x200000u;
+                    ((TESObjectREFR*)held.p)->formFlags &= ~0x200000u;
                 }
             }
         }
 
-        Struct_1402d2660_refCur* refCur = (Struct_1402d2660_refCur*)held.p;  // src: GUESS (medium) (same reference after the visit)
-        if (refCur->baseObject == pNorthMarker) {
+        TESObjectREFR* refCur = (TESObjectREFR*)held.p;  // src: GUESS (medium) (same reference after the visit)
+        if ((void *)refCur->data.objectReference == pNorthMarker) {
             Struct_1402d2660_sceneCtx* sceneCtx = (Struct_1402d2660_sceneCtx*)ctx->sceneContext;  // src: GUESS (low) (scene/light context)
             if ((sceneCtx->cellFlags & 1) != 0) {
-                ExtraDataList_SetNorthRotation((char*)&sceneCtx->extraList, -refCur->angleZ);
+                ExtraDataList_SetNorthRotation((char*)&sceneCtx->extraList, -refCur->data.angle.z);
             } else {
-                Struct_1402d2660_process* process = (Struct_1402d2660_process*)sceneCtx->process;  // src: GUESS (low) (attached process object)
+                TESWorldSpace* process = (TESWorldSpace*)sceneCtx->process;  // src: GUESS (low) (attached process object)
                 if (process && (process->flags & 0x40) != 0) {
-                    process->northRotation = -refCur->angleZ;
+                    process->northRotation = -refCur->data.angle.z;
                 }
             }
         }

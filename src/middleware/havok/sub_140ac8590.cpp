@@ -150,15 +150,6 @@ static_assert(sizeof(Struct_140ac8590_b0) == 0x18, "Struct_140ac8590_b0 layout")
 }
 
 namespace {
-// Struct_140ac8590_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ac8590_body {
-    unsigned char _pad_0[0x160];
-    unsigned char type;  // 160  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ac8590_body) == 0x161, "Struct_140ac8590_body layout");
-}
-
-namespace {
 // Struct_140ac8590_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac8590_first {
     unsigned char _pad_0[0x10];
@@ -372,8 +363,8 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (me
         int i = 0;
         long long off = 0;
         do {
-            Struct_140ac8590_body* body = (Struct_140ac8590_body*)*(char**)(off + *(char**)&((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)self)->ragdoll))->rigidBodies);
-            unsigned type = body->type;
+            hkpEntity* body = (hkpEntity*)*(char**)(off + *(char**)&((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)self)->ragdoll))->rigidBodies);
+            unsigned type = body->motion.type;
             sub_140acb120(context);
             unsigned r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->bodyOverrideMap, (unsigned long long)body, 0);
             if (r == 0 && type == 4) hkpRigidBody_setMotionType((char*)body, 1, 1, 0);
@@ -397,8 +388,8 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (me
                     hkpWorld_addConstraint(world, (char*)con);
                 }
                 char tmp[8];
-                if ((unsigned char)(*(unsigned char*)&((hkpEntity*)con->entities[0])->motion.type - 4) > 1 ||
-                    (unsigned char)(*(unsigned char*)&((hkpEntity*)con->entities[1])->motion.type - 4) > 1) {
+                if ((unsigned char)(*(unsigned char*)&con->entities[0]->motion.type - 4) > 1 ||
+                    (unsigned char)(*(unsigned char*)&con->entities[1]->motion.type - 4) > 1) {
                     sub_140acb120(context);
                     long long found = FindSlot(((((Struct_140ac8590_a1_3*)self)->ragdoll)), (char*)con);
                     if (*hkpConstraintInstance_isEnabled(con, tmp) == 0 && found != -1 &&

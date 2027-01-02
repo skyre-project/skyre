@@ -266,7 +266,6 @@ void GiftMenu::UpdatePlayerInfo() {
 }
 
 // sub_14092fd90  name: GiftMenu::ZoomItemModel  // src: EXE (FxDelegate callback "ZoomItemModel" registered by sub_14092f6b0, vtable slot of that class)
-// sub_14092fd90: cloned from sub_140911ac0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14092fd90: Scaleform callback handler for ToggleMenuFade
 void GiftMenu::ZoomItemModel() {
     SKD_FN(14092fd90);

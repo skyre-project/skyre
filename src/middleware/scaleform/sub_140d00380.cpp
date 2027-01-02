@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Recursive-slot dispatch over 0x18-stride table, helper call, then refcounted slot swap.
 #include "types/GFxMovieRoot.h"
+#include "types/GASEnvironment.h"
+#include "types/GASStringNode.h"
 #include "types/GFxValue.h"
 
 namespace {
@@ -12,44 +14,6 @@ struct Struct_140d00380_unk24A8 {
     unsigned char _pad_18[0x18];
     int stringCount;  // 30  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d00380_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d00380_v25 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d00380_v25) == 0x14, "Struct_140d00380_v25 layout");
-}
-
-namespace {
-// Struct_140d00380_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d00380_v27 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d00380_v27) == 0x14, "Struct_140d00380_v27 layout");
-}
-
-namespace {
-// Struct_140d00380_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d00380_v29 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d00380_v29) == 0x14, "Struct_140d00380_v29 layout");
-}
-
-namespace {
-// Struct_140d00380_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d00380_v11 {
-    unsigned char _pad_0[0x10];
-    long long Stack;                    // 10  src: GUESS (low) (field of GASEnvironment)
-    long long Stack_pPageStart;                    // 18  src: GUESS (low) (field of GASEnvironment)
-    long long Stack_pPageEnd;                    // 20  src: GUESS (low) (field of GASEnvironment)
-};
-static_assert(sizeof(Struct_140d00380_v11) == 0x28, "Struct_140d00380_v11 layout");
 }
 
 namespace {
@@ -87,18 +51,18 @@ extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /*
     char presult[32];
     presult[0] = 0;
     int argumentIndex = (int)argCount - 1;
-    Struct_140d00380_v11* environment = (Struct_140d00380_v11*)(*(long long* (**)(void*))(*(char**)unk58 + 0xE0))((void*)unk58);
+    GASEnvironment* environment = (GASEnvironment*)(*(long long* (**)(void*))(*(char**)unk58 + 0xE0))((void*)unk58);
     if ((int)(numArgs - 1) >= 0) {
         char* gfxVal = (char*)&((GFxValue*)arguments)[argumentIndex];
         do {
             char pdestVal[32];
             pdestVal[0] = 0;
             GFxMovieRoot_GFxValue2ASValue((long long*)self, gfxVal, pdestVal);
-            environment->Stack += 0x20;
-            long long unk10 = environment->Stack;
+            (*(long long*)&environment->Stack) += 0x20;
+            long long unk10 = (long long)environment->Stack;
             if ((unsigned long long)unk10 >= (unsigned long long)environment->Stack_pPageEnd) {
-                GASPagedStack_GASValue_32_PushPage(&environment->Stack);
-                unk10 = environment->Stack;
+                GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
+                unk10 = (long long)environment->Stack;
             }
             GASValue_ctor_0b700((char*)unk10, pdestVal);
             GASValue_dtor(pdestVal);
@@ -112,7 +76,7 @@ extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /*
         i = GFxMovieRoot_InvokeAlias((long long*)self, pmethodName, invokeAlias, presult, numArgs);
     else
         i = GFxSprite_Invoke((long long)(void*)self->pLevel0Movie, pmethodName, presult, numArgs);
-    long long* stackCursor = &environment->Stack;
+    long long* stackCursor = (long long*)&environment->Stack;
     for (; numArgs; --numArgs) {
         GASValue_dtor((char*)*stackCursor);
         *stackCursor -= 0x20;
@@ -136,15 +100,15 @@ extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /*
         long long resultText;
         GASValue_ToStringImpl(presult, &resultText, ctx, -1, 0);
         unsigned long long slotOffset = 8 * unk30;
-        Struct_140d00380_v25* savedResultText = (Struct_140d00380_v25*)resultText;
+        GASStringNode* savedResultText = (GASStringNode*)resultText;
         long long slotArray = ((Struct_140d00380_unk24A8*)(int64_t)self->pRetValHolder)->strings;
-        ++savedResultText->refCount;
-        Struct_140d00380_v27* previousNode = (Struct_140d00380_v27*)*(long long*)(slotArray + slotOffset);
-        if (--previousNode->refCount == 0)
+        ++savedResultText->RefCount;
+        GASStringNode* previousNode = (GASStringNode*)*(long long*)(slotArray + slotOffset);
+        if (--previousNode->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)previousNode);
         *(long long*)(slotArray + slotOffset) = (long long)savedResultText;
-        Struct_140d00380_v29* releasedResult = (Struct_140d00380_v29*)resultText;
-        if (--releasedResult->refCount == 0)
+        GASStringNode* releasedResult = (GASStringNode*)resultText;
+        if (--releasedResult->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)releasedResult);
         result = **(long long**)(slotOffset + ((Struct_140d00380_unk24A8*)(int64_t)self->pRetValHolder)->strings);
     }

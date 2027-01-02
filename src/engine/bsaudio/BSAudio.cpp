@@ -9,7 +9,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" char DAT_1420ced88[];
 
 // sub_140cd4be0  name: BSAudio::~BSAudio  // src: COMMONLIB (vtable slot 0x0: virtual ~BSAudio())
-// sub_140cd4be0 -- BSAudio (deleting) destructor: set the vtable, free the 0x18-byte object when flags&1.
+// sub_140cd4be0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSAudio* BSAudio::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140cd4be0);
     (*(void**)this) = vtbl_141a204c8;

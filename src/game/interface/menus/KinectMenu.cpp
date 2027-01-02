@@ -262,7 +262,7 @@ BSEventNotifyControl KinectMenu::ProcessEvent(const MenuOpenCloseEvent* a_event,
 }
 
 // sub_1405b8a40  name: KinectMenu::~KinectMenu  // src: COMMONLIB (vtable slot 0x0: ~KinectMenu() override)
-// sub_1405b8a40: KinectMenu scalar deleting destructor
+// sub_1405b8a40: Destroys the object; the caller's flag says whether its memory is freed too.
 KinectMenu* KinectMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405b8a40);
     KinectMenu_1405b8a40* self /* src: GUESS (high) */ = (KinectMenu_1405b8a40*)this;

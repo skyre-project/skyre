@@ -1,17 +1,12 @@
 // BSResource___A0xac99f91c__DevNull: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSResource___A0xac99f91c__DevNull.h
 #include "types/BSResource__Location.h"
+#include "types/BGSDynamicPersistenceManager.h"
 #include "polymorphic_object.h"
 #include "types/BSResource__StreamBase.h"
 #include "types/BSResource___A0xac99f91c__DevNull.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-// Opaque_140ed0a20_refAt18: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ed0a20_refAt18;
-
-// Opaque_140ed0a20_refAt20: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ed0a20_refAt20;
 
 namespace {
 // Struct_140ed1450_oldObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -48,10 +43,10 @@ BSResource___A0xac99f91c__DevNull* BSResource___A0xac99f91c__DevNull::Destruct_1
     SKD_FN(140ed0a20);
     *(void**)this = vtbl_141a44da8;
     // first embedded reference at +0x20
-    Opaque_140ed0a20_refAt20* refAt20 = (Opaque_140ed0a20_refAt20*)this->nullWriter;  // src: GUESS (high)
+    BGSDynamicPersistenceManager* refAt20 = (BGSDynamicPersistenceManager*)this->nullWriter;  // src: GUESS (high)
     if (refAt20) Release((void**)refAt20);
     // second embedded reference at +0x18
-    Opaque_140ed0a20_refAt18* refAt18 = (Opaque_140ed0a20_refAt18*)this->nullReader;  // src: GUESS (high)
+    BGSDynamicPersistenceManager* refAt18 = (BGSDynamicPersistenceManager*)this->nullReader;  // src: GUESS (high)
     if (refAt18) Release((void**)refAt18);
     g_pBSResource_Location_5 = 0;
     *(void**)this = vtbl_1417ff5b8;

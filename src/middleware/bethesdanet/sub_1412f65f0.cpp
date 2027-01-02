@@ -3,15 +3,7 @@
 // sub_1412f65f0: builds and dispatches a deferred task via sub_1413485b0, then releases two shared refs
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412f65f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f65f0_obj {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f65f0_obj) == 0x1A78, "Struct_1412f65f0_obj layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" unsigned long long crt_Xtime_get_ticks();  // 1415a6ede
 extern "C" void bnet_SharedOperation_GetUser(void* self, void* out);  // 141305700
@@ -72,8 +64,8 @@ extern "C" __int64 sub_1412f65f0(__int64 self /* src: GUESS (medium) */, __int64
     void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
     t22.arg = (__int64)bnet_SessionRequest_ctor_811a0(mem, eventType, a4, a6, 0, ticks, 0u, persistentUuid, userText, text, callback);
     t22.fn = bnet_DeleteObject_ede90;
-    Struct_1412f65f0_obj* obj = (Struct_1412f65f0_obj*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(obj->network, (void*)self, &t22);
+    bnet__GlobalContext* obj = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)obj->network, (void*)self, &t22);
     if (t22.fn)
         t22.fn(t22.arg);
     t22.arg = 0;

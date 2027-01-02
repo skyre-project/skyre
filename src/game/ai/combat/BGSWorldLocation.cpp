@@ -18,22 +18,6 @@
 #include "types/BGSSaveGameBuffer.h"
 
 namespace {
-// Struct_1402a0e50_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402a0e50_form {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1402a0ef0_a1_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402a0ef0_a1_2 {
-    unsigned char _pad_0[0x10];
-    long long locationSpace;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1402a0ef0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402a0ef0_a1 {
     unsigned char _pad_0[0x10];
@@ -71,20 +55,6 @@ struct TaggedPos {
     uint32_t pad0C;
     uint64_t space;
 };
-}
-namespace {
-// Struct_1402a0cf0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a0cf0_owner {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // +1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x49];
-    unsigned int bucketCount;  // 64  src: GUESS (medium)
-    unsigned char _pad_68[0x8];
-    char* sentinel;  // 70  src: GUESS (medium)
-    unsigned char _pad_78[0x8];
-    char* buckets;  // 80  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402a0cf0_owner) == 0x88, "Struct_1402a0cf0_owner layout");
 }
 namespace {
 // Struct_1402a0cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -139,12 +109,12 @@ TESForm* BGSWorldLocation::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium
 // Checks form at +0x10 for formType 0x47 or 0x3C and writes to the matching output slot.
 bool BGSWorldLocation::GetCellOrWorld(void* out3C__p, void* out47__p) {
     SKD_FN(1402a0e50);
-    const BGSWorldLocation* self = (const BGSWorldLocation*)this;
+    const BGSWorldLocation* self = this;
     Struct_1402a0e50_out3C* out3C = (Struct_1402a0e50_out3C*)out3C__p;
     Struct_1402a0e50_out3C* out47 = (Struct_1402a0e50_out3C*)out47__p;
     void* form = (void* const)self->cellOrWorld;
     if (form) {
-        uint8_t formType = ((Struct_1402a0e50_form*)form)->formType;
+        uint8_t formType = ((TESForm*)form)->formType;
         if (formType == 0x47) {
             out47->form = form;
             out3C->form = nullptr;
@@ -177,7 +147,7 @@ float BGSWorldLocation::GetDistanceSquared(const float* pos2 /* src: GUESS (medi
     SKD_FN(1402a0ef0);
     const float* pos1 /* src: GUESS (medium) */ = (const float*)this;
     // Positions in different parents are not comparable; return the sentinel stored at DAT_1417ed6a8.
-    if (((Struct_1402a0ef0_a1_2*)pos1)->locationSpace != ((Struct_1402a0ef0_a1*)pos2)->locationSpace)
+    if ((unsigned long long)((BGSWorldLocation*)pos1)->cellOrWorld != ((Struct_1402a0ef0_a1*)pos2)->locationSpace)
         return *(float*)kFloat_Max;
     float dy = pos2[1] - pos1[1];  // src: GUESS (high)
     float dx = pos2[0] - pos1[0];  // src: GUESS (high)
@@ -200,7 +170,7 @@ float BGSWorldLocation::GetDistance(void* b__p) {
     float dy = b->y - a->y;
     float dz = b->z - a->z;
     float distSq = dy * dy + dx * dx + dz * dz;
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+    return sqrtf(distSq);
 }
 
 // sub_1402a0fa0  name: BGSWorldLocation::GetModifiedDistanceSquared  // src: FO4_PDB (BGSWorldLocation::GetModifiedDistanceSquared, Diaphora partial match (Local affinity, ratio 0.957), agrees with candidate rank 1)
@@ -235,11 +205,11 @@ static __forceinline int CellCoordinate(float value) {
 // body: MUDCRAB (unmapped/support/FreeFunction_2a0cf0.cpp)
 TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
     SKD_FN(1402a0cf0);
-    BGSWorldLocation* pos /* src: GUESS (medium) */ = (BGSWorldLocation*)this;
-    Struct_1402a0cf0_owner* owner = (Struct_1402a0cf0_owner*)pos->cellOrWorld;  // src: GUESS (low)
+    BGSWorldLocation* pos /* src: GUESS (medium) */ = this;
+    TESObjectCELL* owner = (TESObjectCELL*)pos->cellOrWorld;  // src: GUESS (low)
     if (owner) {
         if (owner->formType == 0x3c)
-            return (TESObjectCELL*)owner;
+            return owner;
         if (owner->formType == 0x47) {
             const int cellX = CellCoordinate(pos->x);
             const int cellY = CellCoordinate(pos->y);
@@ -250,9 +220,9 @@ TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
                 LockGuard g((unsigned*)CellMapLock);  // src: GUESS (medium)
                 unsigned hash;
                 BSCRC32_CRC_4Bytes(&hash, cellKey);
-                Struct_1402a0cf0_node* buckets = (Struct_1402a0cf0_node*)owner->buckets;
+                Struct_1402a0cf0_node* buckets = (Struct_1402a0cf0_node*)owner->navMeshes;
                 if (buckets) {
-                    Struct_1402a0cf0_node* node = &buckets[(unsigned long long)(owner->bucketCount - 1) & (unsigned long long)hash];
+                    Struct_1402a0cf0_node* node = &buckets[(unsigned long long)(owner->extraList._lock._lock - 1) & (unsigned long long)hash];
                     if (node->next) {
                         do {
                             if (node->cellKey == cellKey) {
@@ -260,7 +230,7 @@ TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
                                 break;
                             }
                             node = (Struct_1402a0cf0_node*)node->next;
-                        } while ((char*)node != owner->sentinel);
+                        } while ((char*)node != (char *)owner->cellLand);
                     }
                 }
             }
@@ -291,7 +261,7 @@ unsigned char BGSWorldLocation::IsLocationLoaded() {
 // then passes dst and the qword at src+0x10 to sub_140639b00.
 void BGSWorldLocation::SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medium) */) {
     SKD_FN(1402a1070);
-    BGSWorldLocation* src /* src: GUESS (medium) */ = (BGSWorldLocation*)this;
+    BGSWorldLocation* src /* src: GUESS (medium) */ = this;
     dst->SaveDataEndian(src, 12);
-    dst->WriteTag3(src->cellOrWorld);
+    dst->WriteTag3((unsigned long long)src->cellOrWorld);
 }

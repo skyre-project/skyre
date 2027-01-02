@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d4c720: float-scaled seek/advance helper on a stream-like object; returns true.
 #include "types/GVClass_141a2e140.h"
+#include "types/GFxMovieRoot__MemoryContextImpl.h"
 #include "types/GVClass_141a2e128.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -13,15 +14,6 @@ struct Struct_140d4c720_unk00 {
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d4c720_unk00) == 0xA8, "Struct_140d4c720_unk00 layout");
-}
-
-namespace {
-// Struct_140d4c720_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d4c720_unk08 {
-    unsigned char _pad_0[0x28];
-    char* textAllocator;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4c720_unk08) == 0x30, "Struct_140d4c720_unk08 layout");
 }
 
 namespace {
@@ -65,7 +57,7 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
     GVClass_141a2e140* p = (GVClass_141a2e140*)self->unk08;
     if (p->unk28) {
         GFxTextAllocator_PurgeUnreferencedEntries((char*)p->unk28, true);
-        GFxTextAllocator_PurgeUnreferenced(((Struct_140d4c720_unk08*)self->unk08)->textAllocator, true);
+        GFxTextAllocator_PurgeUnreferenced((char *)((GFxMovieRoot__MemoryContextImpl*)self->unk08)->TextAllocator, true);
         p = (GVClass_141a2e140*)self->unk08;
     }
     GASRefCountCollector_ForceEmergencyCollect(p->unk18);

@@ -11,6 +11,7 @@
 #include "types/Struct_140859230.h"
 #include <string.h>
 #include <intrin.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include <math.h>
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
@@ -118,12 +119,6 @@ struct Node {
     __forceinline Node(unsigned int k) : key(k), inner() {}
 };
 
-struct Bucket {
-    unsigned int key;
-    unsigned int pad;
-    int* val;
-    Bucket* next;
-};
 
 }
 extern "C" void MergeAngularSectors(void* arr, unsigned int idx);  // 14085f280
@@ -218,19 +213,6 @@ struct Struct_14085bfa0_node {
 static_assert(sizeof(Struct_14085bfa0_node) == 0x10, "Struct_14085bfa0_node layout");
 }
 namespace {
-struct Struct_14085bfa0_bucket;
-}
-namespace {
-// Struct_14085bfa0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085bfa0_bucket {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* reservations;                        // 08  src: GUESS (medium)
-    Struct_14085bfa0_bucket* next;     // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085bfa0_bucket) == 0x18, "Struct_14085bfa0_bucket layout");
-}
-namespace {
 // Struct_14085bfa0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085bfa0_p {
     unsigned char _pad_0[0x10];
@@ -298,10 +280,10 @@ struct ScrapArray {
 CombatTargetMap* CombatTargetMap::Construct_14085bd20() {
     SKD_FN(14085bd20);
     CombatTargetMap* self /* src: GUESS (medium) */ = (CombatTargetMap*)this;
-    *(unsigned long long*)&self->tableCapacity = 0;
-    self->unk14 = 0;
-    self->chainEnd = g_CombatTargetMap_ctor_data;
-    self->entries = 0;
+    *(unsigned long long*)&self->map.capacity = 0;
+    self->map.good = 0;
+    self->map.sentinel = g_CombatTargetMap_ctor_data;
+    self->map.entries = 0;
     MemberInit memberInit((unsigned int*)&self->lock);  // src: GUESS (low) member constructed at +0x30
     return self;  // src: GUESS (low)
 }
@@ -366,20 +348,11 @@ CombatTargetLocation* CombatTargetMap::ReserveTarget(unsigned int key /* src: GU
     LockGuard guard((char*)((Struct_14085c1a0_self*)self)->lock);  // src: GUESS (medium) lock held for the whole lookup
 
     clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)((Struct_14085c1a0_self*)self)->reservations;  // src: GUESS (medium) scatter table base [retyped table -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
-    unsigned int hash;  // src: GUESS (medium) hash of key
-    BSCRC32_CRC_4Bytes(&hash, key);
-
-    Bucket* buckets = (Bucket*)self->entries;
     int* entry = nullptr;  // src: GUESS (medium) found or new entry
-    if (buckets) {
-        Bucket* b = &buckets[hash & (self->capacity - 1)];  // src: GUESS (medium) bucket chain head
-        for (bool done = (b->next == nullptr); !done; done = (b == (Bucket*)self->sentinel)) {
-            if (b->key == key) {
-                entry = b->val;
-                goto found;
-            }
-            b = b->next;
-        }
+    int* value;
+    if (hash_map::TableOf<uint32_t, int*>(*self).Find(key, value)) {
+        entry = value;
+        goto found;
     }
 
     entry = (int*)new Node(key);
@@ -399,17 +372,16 @@ found:
 // sub_14085c300: removes an entry from a bucketed array in a lock-protected scatter table, deleting and unlinking the bucket if emptied.
 void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUESS (medium) */) {
     SKD_FN(14085c300);
-    Struct_140859230* map = (Struct_140859230*)this;
-    SpinLockGuard guard((char*)&map->lock[0]);
+    SpinLockGuard guard((char*)this->lock);
 
     uint32_t key = location->targetID;
     unsigned hash;
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    TableNode* table = (TableNode*)map->entries;
+    TableNode* table = (TableNode*)this->map.entries;
     if (table) {
-        TableNode* node = &table[hash & (map->tableCapacity - 1)];
-        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)map->chainEnd)) {
+        TableNode* node = &table[hash & (this->map.capacity - 1)];
+        for (bool empty = (node->next == nullptr); !empty; empty = (node == (TableNode*)this->map.sentinel)) {
             if (node->key == key) {
                 BucketObj* b = node->val;
                 uint32_t idx = 0;
@@ -427,19 +399,19 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUE
 
                     uint32_t key2 = location->targetID;
                     BSCRC32_CRC_4Bytes(&hash, key2);
-                    TableNode* table2 = (TableNode*)map->entries;
+                    TableNode* table2 = (TableNode*)this->map.entries;
                     if (table2) {
-                        TableNode* cur = &table2[hash & (map->tableCapacity - 1)];
+                        TableNode* cur = &table2[hash & (this->map.capacity - 1)];
                         if (cur->next != nullptr) {
                             TableNode* prev = nullptr;
                             while (cur->key != key2) {
                                 prev = cur;
                                 cur = cur->next;
-                                if (cur == (TableNode*)map->chainEnd)
+                                if (cur == (TableNode*)this->map.sentinel)
                                     return;
                             }
                             TableNode* nextNode = cur->next;
-                            TableNode* sentinel = (TableNode*)map->chainEnd;
+                            TableNode* sentinel = (TableNode*)this->map.sentinel;
                             if (nextNode == sentinel) {
                                 if (prev)
                                     prev->next = sentinel;
@@ -455,7 +427,7 @@ void CombatTargetMap::UnreserveTarget(CombatTargetLocation* location /* src: GUE
                                 }
                                 nextNode->next = nullptr;
                             }
-                            ++map->unk10;
+                            ++this->map.free;
                         }
                     }
                 }
@@ -528,70 +500,60 @@ bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (me
     CombatTargetMap* lockedMap = (CombatTargetMap*)this;
     LockGuard_14085bfa0 guard((unsigned*)&lockedMap->lock);
 
-    unsigned int hash;
-    BSCRC32_CRC_4Bytes(&hash, reserveKey);
+    Struct_14085bfa0_node* node;
+    if (hash_map::TableOf<uint32_t, Struct_14085bfa0_node*>(lockedMap->map).Find(reserveKey, node)) {
+        int target = *refKey;
+        bool res = false;
 
-    char* table = (char*)lockedMap->entries;
-    if (table) {
-        Struct_14085bfa0_bucket* bucket = &((Struct_14085bfa0_bucket*)table)[(hash & ((unsigned int)lockedMap->tableCapacity - 1))];
-        for (bool empty = (bucket->next == nullptr); !empty; empty = ((char*)bucket == (char*)lockedMap->chainEnd)) {
-            if (bucket->key == reserveKey) {
-                Struct_14085bfa0_node* node = (Struct_14085bfa0_node*)bucket->reservations;
-                int target = *refKey;
-                bool res = false;
+        ScrapArray arr;
+        BSTArray_CombatSector_Assign_5f470(&node->sectors, &arr);
 
-                ScrapArray arr;
-                BSTArray_CombatSector_Assign_5f470(&node->sectors, &arr);
-
-                unsigned int idx = 0;
-                unsigned int count = arr.alloc.size;
-                Entry* entries = arr.data;
-                if (count) {
-                    while (true) {
-                        Struct_14085bfa0_p* p = (Struct_14085bfa0_p*)entries[idx].ptr;
-                        if (p && p->ownerHandle == target) {
-                            CombatTargetReservationUtilities_ClearReservation(&arr, idx);
-                            count = arr.alloc.size;
-                            entries = arr.data;
-                            break;
-                        }
-                        if (++idx >= count)
-                            break;
-                    }
-
-                    if (count) {
-                        unsigned int i = 0;
-                        while (true) {
-                            if (!entries[i].ptr) {
-                                float diff = windowRange[0] - entries[i].angle;
-                                if (diff != 0.0f) {
-                                    if (diff < 0.0f) {
-                                        if (diff <= -3.1415927f)
-                                            diff += 6.2831855f;
-                                    } else {
-                                        if (diff > 3.1415927f)
-                                            diff = 6.2831855f - diff;
-                                    }
-                                }
-                                float abs_diff = fabsf(diff);
-                                if (entries[i].limit - (abs_diff + abs_diff) > windowRange[1]) {
-                                    res = true;
-                                    break;
-                                }
-                            }
-                            if (++i >= count)
-                                break;
-                        }
-                    } else {
-                        res = true;
-                    }
-                } else {
-                    res = true;
+        unsigned int idx = 0;
+        unsigned int count = arr.alloc.size;
+        Entry* entries = arr.data;
+        if (count) {
+            while (true) {
+                Struct_14085bfa0_p* p = (Struct_14085bfa0_p*)entries[idx].ptr;
+                if (p && p->ownerHandle == target) {
+                    CombatTargetReservationUtilities_ClearReservation(&arr, idx);
+                    count = arr.alloc.size;
+                    entries = arr.data;
+                    break;
                 }
-                return res;
+                if (++idx >= count)
+                    break;
             }
-            bucket = bucket->next;
+
+            if (count) {
+                unsigned int i = 0;
+                while (true) {
+                    if (!entries[i].ptr) {
+                        float diff = windowRange[0] - entries[i].angle;
+                        if (diff != 0.0f) {
+                            if (diff < 0.0f) {
+                                if (diff <= -3.1415927f)
+                                    diff += 6.2831855f;
+                            } else {
+                                if (diff > 3.1415927f)
+                                    diff = 6.2831855f - diff;
+                            }
+                        }
+                        float abs_diff = fabsf(diff);
+                        if (entries[i].limit - (abs_diff + abs_diff) > windowRange[1]) {
+                            res = true;
+                            break;
+                        }
+                    }
+                    if (++i >= count)
+                        break;
+                }
+            } else {
+                res = true;
+            }
+        } else {
+            res = true;
         }
+        return res;
     }
     return true;
 }

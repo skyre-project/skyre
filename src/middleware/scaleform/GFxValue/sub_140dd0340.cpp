@@ -1,6 +1,7 @@
 // name: GASTextSnapshotProto_GetTextRunInfo_Visitor::OnVisit  // src: GUESS (confidence: medium) (makes an object with place, colour, font, height and box of a glyph and adds it to the array)
 // sub_140dd0340: Scaleform text-run info GASObject builder and array pusher
 #include "types/GASEnvironment.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASObject.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -21,15 +22,6 @@ struct Struct_SetMemberCStr_xF0 {
     unsigned char _pad_0[0x4F8];
     char* unk4F8;  // 4F8
 };
-}
-
-namespace {
-// Struct_140dd0340_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dd0340_unkF0 {
-    unsigned char _pad_0[0x520];
-    void* pHeap;  // 520  src: GUESS (low) (field of GASGlobalContext)
-};
-static_assert(sizeof(Struct_140dd0340_unkF0) == 0x528, "Struct_140dd0340_unkF0 layout");
 }
 
 namespace {
@@ -60,24 +52,6 @@ static_assert(sizeof(Struct_140dd0340_ctx2_unkF0) == 0x410, "Struct_140dd0340_ct
 }
 
 namespace {
-// Struct_140dd0340_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd0340_ctx2 {
-    unsigned char _pad_0[0xF0];
-    Struct_140dd0340_ctx2_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
-};
-static_assert(sizeof(Struct_140dd0340_ctx2) == 0xF8, "Struct_140dd0340_ctx2 layout");
-}
-
-namespace {
-// Struct_140dd0340_a1_unk58: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140dd0340_a1::unk58; class not known)
-struct Struct_140dd0340_a1_unk58 {
-    unsigned char _pad_0[0xF0];
-    Struct_140dd0340_unkF0_2* unkF0;  // F0
-};
-static_assert(sizeof(Struct_140dd0340_a1_unk58) == 0xF8, "Struct_140dd0340_a1_unk58 layout");
-}
-
-namespace {
 // Struct_140dd0340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd0340_a1 {
     unsigned char _pad_0[0x8];
@@ -98,7 +72,7 @@ struct Struct_140dd0340_a1 {
     int colorInt;                          // 4C  src: GUESS (low)
     unsigned char sel;                // 50  src: GUESS (low)
     unsigned char _pad_51[0x7];
-    Struct_140dd0340_a1_unk58* context;   // 58  src: GUESS (low)
+    GASEnvironment* context;   // 58  src: GUESS (low)
     void* resultArray;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd0340_a1) == 0x68, "Struct_140dd0340_a1 layout");
@@ -163,8 +137,8 @@ __forceinline void SetMemberCStr(char* obj, char* ctx, const char* name, GASValu
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) */) {
-    GASEnvironment* ctx = (GASEnvironment*)runState->context;
-    void* heap = ((Struct_140dd0340_unkF0*)(*(int64_t*)&ctx->StringContext_pContext))->pHeap;
+    GASEnvironment* ctx = runState->context;
+    void* heap = ctx->StringContext_pContext->pHeap;
     typedef void** (*AllocFn)(void*, size_t, unsigned);
     void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
     GASObject* obj = (GASObject*)(mem ? (char*)GASObject_ctor_10f50(mem, ctx) : nullptr);
@@ -180,7 +154,7 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
     void* fontSrc = runState->fontSrc;
     typedef const void* (*GetNameFn)(void*);
     const void* fontNamePtr = (*(GetNameFn*)(*(char**)fontSrc + 0x78))(fontSrc);
-    char* mgr = runState->context->unkF0->unk4F8;
+    char* mgr = ((Struct_140dd0340_unkF0_2 *)runState->context->StringContext_pContext)->unk4F8;
     Obj* fontStr = (Obj*)GASStringManager_CreateStringNode_09c80(mgr, fontNamePtr);
     fontStr->refCount++;
     val2.u.ptr = fontStr;
@@ -201,7 +175,7 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
     float heightVal = runState->heightVal;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
-    Struct_140dd0340_ctx2* ctx2 = (Struct_140dd0340_ctx2*)runState->context;
+    GASEnvironment* ctx2 = runState->context;
     val1.type = 3;
     flagsSlot = 0;
     val1.u.num = heightVal;
@@ -209,7 +183,7 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
     (*(SetFnRaw*)((Struct_140dd0340_unk20*)obj->objectInterfaceVtable)->unk18)(
         (char*)&obj->objectInterfaceVtable,
         (char*)ctx2,
-        (char*)&ctx2->StringContext_pContext->unk408,
+        (char*)&((Struct_140dd0340_ctx2_unkF0 *)ctx2->StringContext_pContext)->unk408,
         &val1,
         &flagsSlot);
 

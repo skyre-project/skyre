@@ -3,6 +3,9 @@
 // world: a ball-and-socket joint at the two local frames' positions, or a ragdoll joint along their frames' x (twist)
 // and z (plane) axes with all its limits closed. A missing local frame counts as the body's origin.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkReferencedObject.h"
+#include "types/hkpRagdollConstraintData.h"
+#include "types/_hk.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140afc150.h"
 #include <windows.h>
@@ -16,21 +19,6 @@ struct Struct_140afd810_definition {  // the constraint's description
 };
 static_assert(sizeof(Struct_140afd810_definition) == 0x2D, "Struct_140afd810_definition layout");
 
-struct Struct_140afd810_ragdollData {  // hkpRagdollConstraintData
-    unsigned char _pad_0[0x134];
-    float twistLimits[2];  // 134  src: GUESS (low)
-    unsigned char _pad_13C[0x10];
-    float coneLimit;  // 14C  src: GUESS (low)
-    unsigned char _pad_150[0xC];
-    float planeLimits[2];  // 15C  src: GUESS (low)
-    unsigned char _pad_164[0x1C];
-};
-static_assert(sizeof(Struct_140afd810_ragdollData) == 0x180, "Struct_140afd810_ragdollData layout");
-
-struct Struct_140afd810_object {  // hkReferencedObject, its start
-    void* vtbl;
-    unsigned short memSizeAndFlags;  // 08  src: HAVOK_SDK (m_memSizeAndFlags)
-};
 
 // The behavior constraint (Struct_140afc150) as this function reads it.
 struct Struct_140afd810_link {
@@ -46,11 +34,6 @@ struct Struct_140afd810_link {
 };
 static_assert(sizeof(Struct_140afd810_link) == sizeof(Struct_140afc150), "Struct_140afd810_link layout");
 
-struct Struct_140afd810_transform {  // hkTransform
-    __m128 rotation[3];                 // 00 columns
-    __m128 translation;                 // 30
-};
-static_assert(sizeof(Struct_140afd810_transform) == 0x40, "Struct_140afd810_transform layout");
 
 const signed char kBallAndSocket = 1;  // src: GUESS (high)
 const signed char kRagdoll = 2;  // src: GUESS (high)
@@ -68,30 +51,30 @@ extern "C" void hkpRagdollConstraintData_setInBodySpace(void* data, const __m128
 extern "C" void* hkpConstraintInstance_ctor_63680(void* memory, void* entityA, void* entityB, void* data, int priority);  // 140b63680: hkpConstraintInstance::hkpConstraintInstance (retail passes the priority as a whole register)
 extern "C" void hkReferencedObject_RemoveReference(void* object);  // 140aa2770: hkReferencedObject::removeReference
 extern "C" void hkLocalFrame_getPositionInRoot(void* localFrame, __m128* position);  // 140ab5180: hkLocalFrame::getPosition
-extern "C" void hkLocalFrame_getTransformToRoot(void* localFrame, Struct_140afd810_transform* rootFromFrame);  // 140ab50f0: hkLocalFrame::getTransformToRoot
-extern "C" void hkVector4_setRotatedDir(__m128* result, const Struct_140afd810_transform* rotation, const __m128* direction);  // 140aa7180: hkVector4::setRotatedDir
+extern "C" void hkLocalFrame_getTransformToRoot(void* localFrame, clib::hkTransformf* rootFromFrame);  // 140ab50f0: hkLocalFrame::getTransformToRoot
+extern "C" void hkVector4_setRotatedDir(__m128* result, const clib::hkTransformf* rotation, const __m128* direction);  // 140aa7180: hkVector4::setRotatedDir
 extern "C" void hkpWorld_lock(void* world);  // 140b58b50: hkpWorld::lock
 extern "C" void hkpWorld_addConstraint(void* world, void* constraint);  // 140b55940: hkpWorld::addConstraint  src: GUESS (medium)
 extern "C" void hkpWorld_unlock(void* world);  // 140b58b80: hkpWorld::unlock  src: GUESS (high)
 
 static __forceinline void* NewObject(int bytes) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Struct_140afd810_object* object = (Struct_140afd810_object*)router->heap->blockAlloc(bytes);
+    hkReferencedObject* object = (hkReferencedObject*)router->heap->blockAlloc(bytes);
     object->memSizeAndFlags = bytes;
     return object;
 }
 
-static __forceinline void GetFrame(void* localFrame, Struct_140afd810_transform* frame) {
+static __forceinline void GetFrame(void* localFrame, clib::hkTransformf* frame) {
     if (localFrame) {
         hkLocalFrame_getTransformToRoot(localFrame, frame);
     } else {
-        frame->rotation[0] = _mm_setzero_ps();
-        frame->rotation[1] = _mm_setzero_ps();
-        frame->rotation[2] = _mm_setzero_ps();
-        frame->rotation[0].m128_f32[0] = 1.0f;
-        frame->rotation[1].m128_f32[1] = 1.0f;
-        frame->rotation[2].m128_f32[2] = 1.0f;
-        frame->translation = _mm_setzero_ps();
+        ((__m128*)&frame->rotation)[0] = _mm_setzero_ps();
+        ((__m128*)&frame->rotation)[1] = _mm_setzero_ps();
+        ((__m128*)&frame->rotation)[2] = _mm_setzero_ps();
+        ((__m128*)&frame->rotation)[0].m128_f32[0] = 1.0f;
+        ((__m128*)&frame->rotation)[1].m128_f32[1] = 1.0f;
+        ((__m128*)&frame->rotation)[2].m128_f32[2] = 1.0f;
+        (*(__m128*)&frame->translation) = _mm_setzero_ps();
     }
 }
 
@@ -122,10 +105,10 @@ extern "C" void sub_140afd810(void* self /* src: GUESS (high) unused */, void* w
         void* bodyB = link->bodyB;
         if (!bodyA || !bodyB)
             return;
-        Struct_140afd810_ragdollData* data = (Struct_140afd810_ragdollData*)hkpRagdollConstraintData_ctor_64e80(NewObject(kRagdollBytes));
-        Struct_140afd810_transform frameA;
+        hkpRagdollConstraintData* data = (hkpRagdollConstraintData*)hkpRagdollConstraintData_ctor_64e80(NewObject(kRagdollBytes));
+        clib::hkTransformf frameA;
         GetFrame(link->localFrameA, &frameA);
-        Struct_140afd810_transform frameB;
+        clib::hkTransformf frameB;
         GetFrame(link->localFrameB, &frameB);
         const __m128 xAxis = _mm_setr_ps(1.0f, 0.0f, 0.0f, 0.0f);
         const __m128 zAxis = _mm_setr_ps(0.0f, 0.0f, 1.0f, 0.0f);
@@ -134,12 +117,12 @@ extern "C" void sub_140afd810(void* self /* src: GUESS (high) unused */, void* w
         hkVector4_setRotatedDir(&twistAxisB, &frameB, &xAxis);
         hkVector4_setRotatedDir(&planeAxisA, &frameA, &zAxis);
         hkVector4_setRotatedDir(&planeAxisB, &frameB, &zAxis);
-        hkpRagdollConstraintData_setInBodySpace(data, &frameA.translation, &frameB.translation, &planeAxisA, &planeAxisB, &twistAxisA, &twistAxisB);
-        data->twistLimits[0] = 0.0f;
-        data->twistLimits[1] = 0.0f;
-        data->planeLimits[0] = 0.0f;
-        data->planeLimits[1] = 0.0f;
-        data->coneLimit = 0.0f;
+        hkpRagdollConstraintData_setInBodySpace(data, (__m128*)&frameA.translation, (__m128*)&frameB.translation, &planeAxisA, &planeAxisB, &twistAxisA, &twistAxisB);
+        ((float*)&data->atoms.twistLimit.minAngle)[0] = 0.0f;
+        ((float*)&data->atoms.twistLimit.minAngle)[1] = 0.0f;
+        ((float*)&data->atoms.planesLimit.minAngle)[0] = 0.0f;
+        ((float*)&data->atoms.planesLimit.minAngle)[1] = 0.0f;
+        data->atoms.coneLimit.maxAngle = 0.0f;
         constraint = hkpConstraintInstance_ctor_63680(NewObject(kConstraintInstanceBytes), bodyA, bodyB, data, 1);
         hkReferencedObject_RemoveReference(data);
     } else {

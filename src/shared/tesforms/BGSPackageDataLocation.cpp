@@ -120,7 +120,7 @@ long long BGSPackageDataLocation::InternalLoad(TESFile* apFile /* name src: FO4_
 }
 
 // sub_14044f5f0  name: BGSPackageDataLocation::~BGSPackageDataLocation  // src: COMMONLIB (vtable slot 0x0: ~BGSPackageDataLocation() override)
-// sub_14044f5f0: call sub_140450690(this); if (flags & 1) sub_1415a743c(this, 0x20); return this
+// sub_14044f5f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataLocation* BGSPackageDataLocation::DeletingDtor_14044f5f0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14044f5f0);
     BGSPackageDataPointerTemplate_dtor_50690(this);

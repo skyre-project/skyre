@@ -1,6 +1,8 @@
 // BSPathingLOSGrid: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPathingLOSGrid.h
 #include "types/BSPathingStreamRead.h"
+#include "engine_views.h"
+#include "types/_nested.h"
 #include "types/BSNavmeshInfoMap.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingStreamWrite.h"
@@ -34,45 +36,12 @@ struct Struct_TempRef_p {
 }
 
 namespace {
-// Struct_141201a60_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201a60_v15 {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141201a60_v15) == 0x18, "Struct_141201a60_v15 layout");
-}
-
-namespace {
 // Struct_1412017d0_key: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412017d0_key {
     unsigned char _pad_0[0x28];
     unsigned short triangleIndex;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412017d0_key) == 0x2A, "Struct_1412017d0_key layout");
-}
-
-namespace {
-// Struct_141201a60_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201a60_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141201a60_arr) == 0x14, "Struct_141201a60_arr layout");
-}
-
-namespace {
-// Struct_141201a60_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201a60_o {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned char seenTriangleList[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingLOSGridCell)
-    long long navMeshInfo;                    // 28  src: GUESS (low) (field of BSPathingLOSGridCell)
-    int navMeshGridCellIndex;                          // 30  src: GUESS (low) (field of BSPathingLOSGridCell)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_141201a60_o) == 0x38, "Struct_141201a60_o layout");
 }
 
 namespace {
@@ -193,15 +162,6 @@ struct Ref {
         }
     }
 };
-}
-namespace {
-// Struct_141201910_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141201910_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141201910_obj) == 0x10, "Struct_141201910_obj layout");
 }
 // BSScrapArray: the size block is at +0x18 (sub_1411e71f0 reads and grows it there; it was at +0x14)
 struct ScrapArray {
@@ -479,31 +439,31 @@ long long BSPathingLOSGrid::Read(char* loadGame /* src: GUESS (medium) */) {
     SKD_FN(141201a60);
     BSPathingLOSGrid* pathingLOSGrid = this;
     char* curPathingLOSGrid = (char*)this;
-    Struct_141201a60_arr* arr = (Struct_141201a60_arr*)&this->LOSGridCells;
+    clib::BSTArray<void>* arr = &this->LOSGridCells;
     unsigned readCount = 0;  // src: GUESS (confidence: medium)
     ((BSPathingStreamRead*)loadGame)->DoRead_4((void*)&readCount);
     unsigned copy = readCount;
     unsigned unk10 = readCount;
-    unsigned oldCount = arr->count;
+    unsigned oldCount = arr->size;
     unsigned unk08 = arr->capacity;
     bool store = true;
     if (readCount != 0 && readCount != oldCount && readCount > unk08) {
         store = unk08 ? BSTArrayHeapAllocator_Reallocate((void**)arr, readCount, oldCount, 0, 0, 8)
                       : BSTArrayHeapAllocator_Allocate((void**)arr, readCount, 8);
     }
-    if (store) arr->count = unk10;
+    if (store) arr->size = unk10;
     copy = readCount;
     unsigned index = 0;
     if (copy) {
         do {
             Struct_141201a60_slot* slot = (Struct_141201a60_slot*)(*(char**)arr + 8ull * index);
-            Struct_141201a60_o* o = (Struct_141201a60_o*)MemoryManager::Instance().Allocate(0x38, 0, 0);
+            BSPathingLOSGridCell* o = (BSPathingLOSGridCell*)MemoryManager::Instance().Allocate(0x38, 0, 0);
             char* unk00 = (char*)o;
             if (o) {
-                o->vtbl = BSPathingLOSGridCell_vftable;
-                Struct_141201a60_v15* grid = (Struct_141201a60_v15*)&o->seenTriangleList;
+                (*(void **)o) = BSPathingLOSGridCell_vftable;
+                clib::BSTArray<void>* grid = &o->seenTriangleList;
                 BSTArrayHeapAllocator_ctor((char*)grid);
-                BSTArrayBase_ctor((char*)&grid->count);
+                BSTArrayBase_ctor((char*)&grid->size);
                 ((char*)o)[8] = 0;
                 o->navMeshInfo = 0;
                 o->navMeshGridCellIndex = -1;
@@ -619,7 +579,7 @@ unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GU
         }
         BSTArrayBase_dtor_e0ca0(&arr.n);
     }
-    Struct_141201910_obj* obj = (Struct_141201910_obj*)resolved;  // src: GUESS (medium) refcounted object behind the handle
+    CountedObject* obj = (CountedObject*)resolved;  // src: GUESS (medium) refcounted object behind the handle
     if (resolved && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
@@ -627,7 +587,7 @@ unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GU
 }
 
 // sub_141202670  name: BSPathingLOSGrid::~BSPathingLOSGrid  // src: GUESS (confidence: high) (scalar deleting dtor; runs dtor body then conditionally frees via operator delete)
-// sub_141202670: BSPathingLOSGrid scalar deleting destructor
+// sub_141202670: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSPathingLOSGrid::Destruct_141202670(unsigned int flags) {
     SKD_FN(141202670);
     BSPathingLOSGrid_141202670* self = (BSPathingLOSGrid_141202670*)this;

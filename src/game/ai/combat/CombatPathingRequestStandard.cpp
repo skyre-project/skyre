@@ -32,8 +32,6 @@ extern "C" char DAT_141954488[];
 extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-// Opaque_1408e7090_block: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408e7090_block;
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b1b0[];
 namespace {
@@ -73,12 +71,11 @@ CombatPathingRequestStandard* CombatPathingRequestStandard::DeletingDtor(unsigne
 }
 
 // sub_1408e7090  name: CombatPathingRequestStandard::CreateBuilder  // src: LE_MAP (?CreateBuilder@CombatPathingRequestStandard@@UAEPAVCombatPathBuilder@@ABV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0xa of CombatPathingRequestStandard)
-// sub_1408e7090: cloned from sub_1408e6f70 (same instruction shape; address references re-pointed by shapeclone.py)
 CombatPathBuilderT* CombatPathingRequestStandard::CreateBuilder(volatile int** arspSolution /* name src: FO4_PDB */) {
     SKD_FN(1408e7090);
     CleanupGuard g;  // src: GUESS (high)
     void** builder;  // src: GUESS (medium)
-    Opaque_1408e7090_block* block = (Opaque_1408e7090_block*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (high)
+    CombatPathBuilderStandard* block = (CombatPathBuilderStandard*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (high)
     builder = (void**)block;
     if (block) {
         // hold two refs for the builder; guard releases them on failure
@@ -89,7 +86,7 @@ CombatPathBuilderT* CombatPathingRequestStandard::CreateBuilder(volatile int** a
         if (this)
             _InterlockedIncrement((volatile long*)&this->_refCount);
         g.flags = 3;
-        ((CombatPathBuilderStandard*)block)->Construct(&g.heldB, (volatile long**)arspSolution);
+        block->Construct(&g.heldB, (volatile long**)arspSolution);
         *builder = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;
     } else {
         builder = nullptr;

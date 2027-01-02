@@ -13,6 +13,7 @@
 #include <string.h>
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
+#include "creator_create.h"
 
 extern "C" void BSFixedString_Release(void* string);  // 140eb1100
 namespace {
@@ -22,15 +23,6 @@ struct Struct_14090f1e0_history_el {
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_14090f1e0_history_el) == 0x20, "Struct_14090f1e0_history_el layout");
-}
-
-namespace {
-// Struct_14090f1e0_history: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14090f1e0_history {
-    unsigned char _pad_0[0x8];
-    unsigned char messages[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
-};
-static_assert(sizeof(Struct_14090f1e0_history) == 0x10, "Struct_14090f1e0_history layout");
 }
 
 namespace {
@@ -46,15 +38,6 @@ struct Struct_14090f1e0_entry {
 static_assert(sizeof(Struct_14090f1e0_entry) == 0x20, "Struct_14090f1e0_entry layout");
 }
 
-namespace {
-// Struct_14090f1e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14090f1e0_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    void* creator;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090f1e0_node) == 0x18, "Struct_14090f1e0_node layout");
-}
 extern "C" float ConsoleLog_Print(void* a, void* b, va_list ap);  // 14090f1e0
 extern "C" __declspec(dllimport) int __stdio_common_vsprintf(unsigned __int64 options, char* buf, size_t size,
                                                              const char* fmt, void* locale, char* va);
@@ -63,7 +46,6 @@ extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 #include "singletons.h"
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -100,41 +82,21 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
     if (this->buffer.size == 0) {
         InterfaceStrings* logCtx = g_pInterfaceStrings;  // src: GUESS (medium)
         char* category = 0;  // src: GUESS (medium)
-        creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
-        unsigned hash;  // src: GUESS (high)
-        BSCRC32_CRC_8Bytes(&hash, (uint64_t)logCtx->consoleData.data);
-        char* tbl = ((char*)messageData->creators.entries);  // src: GUESS (medium)
-        if (tbl) {
-            unsigned mask = messageData->creators.capacity - 1;  // src: GUESS (medium)
-            Struct_14090f1e0_node* node = &((Struct_14090f1e0_node*)tbl)[(unsigned long long)(mask & hash)];  // src: GUESS (medium)
-            if (node->next != nullptr) {
-                unsigned long long key = (uint64_t)logCtx->consoleData.data;  // src: GUESS (medium)
-                void* sentinel = ((void*)messageData->creators.sentinel);  // src: GUESS (medium)
-                for (;;) {
-                    if (node->key == key) {
-                        char* f = (char*)node->creator;  // src: GUESS (low)
-                        if (f) category = ((char* (*)(char*, void*))(*(const IBSTCreator_vtbl**)f)->CreateImpl)(f, sentinel);
-                        break;
-                    }
-                    node = (Struct_14090f1e0_node*)node->next;
-                    if (node == sentinel) break;
-                }
-            }
-        }
+        category = creator_managers::Make<creator_managers::UIMessageData, char>(*(const hash_map::StringKey*)&logCtx->consoleData.data);
         ((ConsoleData*)category)->type = 0;
         InterfaceStrings* ctx = g_pInterfaceStrings;  // src: GUESS (medium)
-        Struct_14090f1e0_history* history = (Struct_14090f1e0_history*)g_pUIMessageQueue;  // src: GUESS (medium)
-        unsigned count = ((UIMessageQueue*)history)->poolUsed;  // src: GUESS (medium)
+        UIMessageQueue* history = (UIMessageQueue*)g_pUIMessageQueue;  // src: GUESS (medium)
+        unsigned count = history->poolUsed;  // src: GUESS (medium)
         if (count < 0x40) {
             Struct_14090f1e0_entry* entry = &((Struct_14090f1e0_entry*)history)[((unsigned long long)count + 0x1C)];  // src: GUESS (medium)
             BSFixedString_assign_b11e0((char**)entry, (char**)&ctx->console);
             entry->messageType = 0;
             entry->category = category;
             entry->isPooled = 1;
-            unsigned long long slot = (unsigned long long)((Struct_14090f1e0_history_el*)history)[((unsigned long long)((UIMessageQueue*)history)->poolUsed + 0x1C)].message;  // src: GUESS (low)
+            unsigned long long slot = (unsigned long long)((Struct_14090f1e0_history_el*)history)[((unsigned long long)history->poolUsed + 0x1C)].message;  // src: GUESS (low)
             BSTCommonStaticMessageQueue* pushSink = (BSTCommonStaticMessageQueue*)&history->messages;  // src: GUESS (low) [retyped pushSink -> BSTCommonStaticMessageQueue: GUESS (confidence: medium), read off the code]
             pushSink->Push(&slot);
-            ++((UIMessageQueue*)history)->poolUsed;
+            ++history->poolUsed;
         } else {
             Struct_14090f1e0_entry* entry = (Struct_14090f1e0_entry*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
             if (entry) {

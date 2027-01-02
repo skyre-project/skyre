@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiPSysFieldModifier.h"
+#include "types/NiPSysData.h"
 #include "types/NiPSysTurbulenceFieldModifier.h"
 #include <stdint.h>
 #include "types/MemoryManager.h"
@@ -15,16 +16,6 @@
 extern "C" float DAT_1417ed698;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1417f6ba8;
-namespace {
-// Struct_140fbba40_particleData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fbba40_particleData {
-    unsigned char _pad_0[0x7C];
-    unsigned short active;  // 7C  src: GUESS (low) (field of NiPSysData)
-    unsigned char _pad_7E[0x12];
-    void* particleInfo;  // 90  src: GUESS (low) (field of NiPSysData)
-};
-static_assert(sizeof(Struct_140fbba40_particleData) == 0x98, "Struct_140fbba40_particleData layout");
-}
 extern "C" __declspec(dllimport) int rand(void);
 extern "C" float DAT_141a5f438;
 extern "C" int DAT_14369a278;
@@ -59,7 +50,7 @@ long long NiPSysTurbulenceFieldModifier::CopyMembers(NiPSysTurbulenceFieldModifi
 // sub_140fbba40: particle array random jitter modifier
 void NiPSysTurbulenceFieldModifier::UpateNoAttenuationNoDistance(void* unusedArg /* src: GUESS (high) */, void* particleData__p) {
     SKD_FN(140fbba40);
-    Struct_140fbba40_particleData* particleData /* src: GUESS (low) */ = (Struct_140fbba40_particleData*)particleData__p;
+    NiPSysData* particleData /* src: GUESS (low) */ = (NiPSysData*)particleData__p;
     (void)unusedArg;
     // particleData+0x7C holds the particle count; +0x90 holds the particle array base
     for (uint16_t i /* src: GUESS (medium) */ = 0; i < particleData->active;) {

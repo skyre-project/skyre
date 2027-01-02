@@ -1,6 +1,7 @@
 // CombatBehaviorContextAcquireObject: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextAcquireObject.h
 #include "types/CombatBehaviorContextAcquireObject.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140875cb0.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -13,15 +14,6 @@
 #include "types/CombatTargetSaveRecord.h"
 #include "types/BGSSaveGameBuffer.h"
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_140876280_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140876280_oldRef {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140876280_oldRef) == 0xC, "Struct_140876280_oldRef layout");
-}
 extern "C" void CombatAcquireItem_LoadGame(void* a, BGSLoadGameBuffer* b);  // 140875cb0
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct TESForm;
@@ -34,14 +26,6 @@ extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420dba80[];
 extern "C" unsigned DAT_14219e55c;
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_140876240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140876240_self {
-    unsigned char _pad_0[0x18];
-    unsigned char secondaryItem[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140876240_self) == 0x20, "Struct_140876240_self layout");
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(CombatTargetSaveRecord* a, BGSSaveGameBuffer* b);  // 140875bf0
@@ -53,7 +37,7 @@ void* CombatBehaviorContextAcquireObject::LoadGame(BGSLoadGameBuffer* stream /* 
     CombatAcquireItem_LoadGame(self, stream);
     CombatAcquireItem_LoadGame(&self->secondaryItem[0], stream);
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile Struct_140876280_oldRef* oldRef = (Struct_140876280_oldRef*)self->unk30;  // src: GUESS (medium)
+    volatile CountedObject* oldRef = (CountedObject*)self->unk30;  // src: GUESS (medium)
     if ((void*)oldRef != newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
@@ -101,6 +85,6 @@ void CombatBehaviorContextAcquireObject::SaveGame(BGSSaveGameBuffer* stream /* s
     SKD_FN(140876240);
     CombatTargetSaveRecord* self /* src: GUESS (medium) */ = (CombatTargetSaveRecord*)this;
     CombatBehaviorContextAcquireWeapon_SaveGame(self, stream);
-    CombatBehaviorContextAcquireWeapon_SaveGame((CombatTargetSaveRecord*)((Struct_140876240_self*)self)->secondaryItem, stream);
+    CombatBehaviorContextAcquireWeapon_SaveGame((CombatTargetSaveRecord*)&self->unk18, stream);
     CombatObject_Save(stream, self->target);
 }

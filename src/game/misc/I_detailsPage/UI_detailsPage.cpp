@@ -1,6 +1,9 @@
 // UI_detailsPage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_detailsPage.h
 #include "types/Struct_1415c7b20.h"
+#include "types/UI_detailsPage__OnSale.h"
+#include "types/UI_bottomBar.h"
+#include "types/UIDisplayNode.h"
 #include "types/UI_Text.h"
 #include "types/_nested.h"
 #include "types/UIImageTextureSlot.h"
@@ -58,15 +61,12 @@ static_assert(sizeof(Struct_1415c8860_found) == 0xC, "Struct_1415c8860_found lay
 }
 
 namespace {
-struct Struct_1415c8860_p;
-}
-namespace {
 // Struct_1415c8860_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_item {
     unsigned char _pad_0[0x10];
     float offsetY;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1C];
-    Struct_1415c8860_p* parent;  // 30  src: GUESS (medium)
+    UIDisplayNode* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x64];
     unsigned int unk9C;  // 9C
 };
@@ -83,18 +83,6 @@ static_assert(sizeof(Struct_1415c8860_unk138) == 0x10, "Struct_1415c8860_unk138 
 }
 
 namespace {
-// Struct_1415c8860_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415c8860_p {
-    unsigned char _pad_0[0xC];
-    float offsetX;                        // 0C  src: GUESS (medium)
-    float offsetY;                        // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x1C];
-    Struct_1415c8860_p* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415c8860_p) == 0x38, "Struct_1415c8860_p layout");
-}
-
-namespace {
 // Struct_1415c8860_layoutRect: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c8860_layoutRect {
     unsigned char _pad_0[0x8];
@@ -104,15 +92,6 @@ struct Struct_1415c8860_layoutRect {
     unsigned int elapsedTime;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c8860_layoutRect) == 0x18, "Struct_1415c8860_layoutRect layout");
-}
-
-namespace {
-// Struct_1415ca750_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415ca750_unk00 {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415ca750_unk00) == 0x38, "Struct_1415ca750_unk00 layout");
 }
 
 namespace {
@@ -159,15 +138,6 @@ struct Struct_1415c8860_unk180 {
     void* image;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_unk180) == 0x70, "Struct_1415c8860_unk180 layout");
-}
-
-namespace {
-// Struct_1415c8860_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415c8860_unk58 {
-    unsigned char _pad_0[0x70];
-    void* sizer;  // 70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415c8860_unk58) == 0x78, "Struct_1415c8860_unk58 layout");
 }
 
 namespace {
@@ -232,7 +202,7 @@ struct Struct_1415c8860_v132 {
     float measuredWidth;                        // 14  src: GUESS (low)
     float bottomEdge;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    Struct_1415c8860_p* parent;  // 30  src: GUESS (medium)
+    UIDisplayNode* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c8860_v132) == 0x38, "Struct_1415c8860_v132 layout");
 }
@@ -271,19 +241,6 @@ struct Struct_1415ca750_button_unk70 {
 static_assert(sizeof(Struct_1415ca750_button_unk70) == 0xA8, "Struct_1415ca750_button_unk70 layout");
 }
 
-namespace {
-// Struct_1415ca750_button: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415ca750_button {
-    Struct_1415ca750_unk00* unk00;  // 00
-    unsigned char _pad_8[0x1];
-    unsigned char enabled;  // 09  src: GUESS (low) (field of UI_Button3)
-    unsigned char _pad_A[0x5A];
-    unsigned int state;                    // 64  src: GUESS (low)
-    void* label;                           // 68  src: GUESS (medium)
-    Struct_1415ca750_button_unk70* lastResult;  // 70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415ca750_button) == 0x78, "Struct_1415ca750_button layout");
-}
 struct DetailsPageSlot;
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* menuObj, bool focused);  // 1415c5000
@@ -489,39 +446,8 @@ struct Struct_1415c7e60_input {
 };
 static_assert(sizeof(Struct_1415c7e60_input) == 0x1F4, "Struct_1415c7e60_input layout");
 
-// Struct_1415c7e60_text: UI_Text with the members this function uses; src: SHAPE (unk<offset>)
-struct Struct_1415c7e60_text {
-    unsigned char _pad_0[0x98];
-    unsigned int color;  // 98  colour  src: GUESS (low)
-    unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8  the text as laid out for that colour
-};
-static_assert(sizeof(Struct_1415c7e60_text) == 0xE0, "Struct_1415c7e60_text layout");
 
-// Struct_1415c7e60_button: UI_Button3 with the members this function uses; src: SHAPE (unk<offset>)
-struct Struct_1415c7e60_button {
-    unsigned char _pad_0[0x9];
-    bool unk09;  // 09  can be pressed
-    unsigned char _pad_A[0x5E];
-    Struct_1415c7e60_text* unk68;  // 68  its text
-    unsigned char _pad_70[0x24];
-    unsigned int unk94;                 // 94  a colour
-    unsigned int unk98;                 // 98  the colour of its text
-    unsigned char _pad_9C[0x4];
-};
-static_assert(sizeof(Struct_1415c7e60_button) == 0xA0, "Struct_1415c7e60_button layout");
 
-// Struct_1415c7e60_description: DescriptionBox with the members this function uses; src: SHAPE (unk<offset>)
-struct Struct_1415c7e60_description {
-    unsigned char _pad_0[0xA8];
-    ui::Tween unkA8;                    // A8  how far it is scrolled
-    float unkC4;                        // C4  the height of a step
-    int unkC8;                          // C8  the step it is at
-    unsigned char _pad_CC[0x4];
-    ui::Tween unkD0;                    // D0  how bright its frame is
-    bool unkEC;                         // EC  it was scrolled
-};
-static_assert(sizeof(Struct_1415c7e60_description) == 0xF0, "Struct_1415c7e60_description layout");
 
 // DetailsPageEntry in sub_1415c7e60: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
@@ -531,26 +457,6 @@ struct Struct_1415c7e60_history {
     int* last;                          // 08
 };
 
-// Struct_1415c7e60_page: UI_detailsPage with the members this function uses; src: SHAPE (unk<offset>)
-struct Struct_1415c7e60_page {
-    unsigned char _pad_0[0x60];
-    Struct_1415c7e60_history* history;  // 60  src: GUESS (low)
-    unsigned char _pad_68[0x8];
-    Struct_1415c7e60_button** buttons;  // 70  the buttons  src: GUESS (medium)
-    unsigned char _pad_78[0x10];
-    int focusArea;                          // 88  where the player is  src: GUESS (medium)
-    int previousFocusArea;                          // 8C  where the player was before the screenshots  src: GUESS (medium)
-    unsigned char _pad_90[0x40];
-    int selectedIndex;                          // D0  the chosen button  src: GUESS (medium)
-    int count;                          // D4  how many there are  src: GUESS (low)
-    unsigned char _pad_D8[0x8];
-    Struct_1415c7e60_button* bottomButton;  // E0  the button below them  src: GUESS (medium)
-    unsigned char _pad_E8[0x18];
-    Struct_1415c7e60_description* description;  // 100  src: GUESS (medium)
-    unsigned char _pad_108[0x88];
-    DetailsPageEntry* screenshots;  // 190  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415c7e60_page) == 0x198, "Struct_1415c7e60_page layout");
 
 const unsigned int kColor_White = 0xFFFFFFFF;  // src: GUESS (confidence: medium)
 const unsigned int kColor_Faded = 0x89FFFFFF;  // src: GUESS (confidence: medium)
@@ -565,9 +471,9 @@ const unsigned int kAction_4B = 0x4B;  // src: GUESS (confidence: low)
 
 }
 extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
-extern "C" void ScrollBar_ScrollToNextStep(Struct_1415c7e60_description* box);  // 1415ea640
-extern "C" void ScrollBar_StepForward(Struct_1415c7e60_description* box);  // 1415ea7d0
-extern "C" void I_detailsPage_StepToPrevIndex(Struct_1415c7e60_description* box);  // 1415ea900
+extern "C" void ScrollBar_ScrollToNextStep(DescriptionBox* box);  // 1415ea640
+extern "C" void ScrollBar_StepForward(DescriptionBox* box);  // 1415ea7d0
+extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* box);  // 1415ea900
 extern "C" void UIPageManager_NavigateToPage_ee420(Struct_1415c7e60_history* history, int page, void* details, bool back);  // 1415ee420
 // UI_Button3::SetChosen
 namespace {
@@ -580,26 +486,26 @@ __forceinline bool Take(bool& key) {
 }
 
 // Retail reads the index as an unsigned number.
-__forceinline Struct_1415c7e60_button* Button(Struct_1415c7e60_page* page, unsigned int index) { return page->buttons[index]; }
+__forceinline UI_Button3* Button(UI_detailsPage* page, unsigned int index) { return ((UI_Button3 **)page->buttons.data)[index]; }
 
 __forceinline void PlaySound(const char* sound) { ((void (*)(unsigned int code, const char* sound))SendMarketplaceEvent_c1cc0)(kEvent_Sound, sound); }
 
 // Retail's compares in this function take a NaN as equal (a ui::Tween compare does not).
 __forceinline bool SameOrNaN(float a, float b) { return !(a < b || a > b); }
 
-__forceinline void Accept(Struct_1415c7e60_page* page) {
-    if (page->focusArea == kFocus_LowerButton) {
-        ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(page->bottomButton);
-    } else if (page->focusArea == kFocus_Buttons) {
-        if (page->selectedIndex >= page->count) {
-            ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->screenshots, false);
-            page->previousFocusArea = page->focusArea;
-            page->focusArea = kFocus_Screenshots;
+__forceinline void Accept(UI_detailsPage* page) {
+    if (page->focusedSection == kFocus_LowerButton) {
+        ((void (*)(UI_Button3* button))UI_Button3_Activate)(page->authorButton);
+    } else if (page->focusedSection == kFocus_Buttons) {
+        if (((int)page->selectedIndex) >= page->buttonCount) {
+            ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->imageScroller, false);
+            page->previousFocusedSection = page->focusedSection;
+            page->focusedSection = kFocus_Screenshots;
         } else {
-            Struct_1415c7e60_button* button = Button(page, page->selectedIndex);
-            if (!button->unk09)
+            UI_Button3* button = Button(page, page->selectedIndex);
+            if (!button->enabled)
                 return;
-            ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(button);
+            ((void (*)(UI_Button3* button))UI_Button3_Activate)(button);
         }
     } else {
         return;
@@ -607,49 +513,49 @@ __forceinline void Accept(Struct_1415c7e60_page* page) {
     PlaySound("UIMenuOK");
 }
 
-__forceinline void SetTextColor(Struct_1415c7e60_text* text, unsigned int color) {
-    if (text->color == color)
+__forceinline void SetTextColor(UI_Text3* text, unsigned int color) {
+    if (text->textColor == color)
         return;
-    if (text->unkD8)
-        GRefCountNTSImpl_Release(text->unkD8);
-    text->unkD8 = nullptr;
-    text->color = color;
+    if (text->debugText)
+        GRefCountNTSImpl_Release(text->debugText);
+    text->debugText = nullptr;
+    text->textColor = color;
 }
 
 // The second button goes back to its plain look.
-__forceinline void FadeSecondButton(Struct_1415c7e60_page* page) {
-    if (Button(page, 1)->unk94 != kColor_White)
-        Button(page, 1)->unk94 = kColor_White;
-    Struct_1415c7e60_button* button = Button(page, 1);
-    if (button->unk98 == kColor_Faded)
+__forceinline void FadeSecondButton(UI_detailsPage* page) {
+    if (Button(page, 1)->highlightTextColor != kColor_White)
+        Button(page, 1)->highlightTextColor = kColor_White;
+    UI_Button3* button = Button(page, 1);
+    if (button->normalTextColor == kColor_Faded)
         return;
-    button->unk98 = kColor_Faded;
-    if (button->unk68)
-        SetTextColor(button->unk68, kColor_Faded);
+    button->normalTextColor = kColor_Faded;
+    if (button->label)
+        SetTextColor(button->label, kColor_Faded);
 }
 
-__forceinline void Cancel(Struct_1415c7e60_page* page) {
-    if (page->focusArea == kFocus_Screenshots) {
-        page->focusArea = page->previousFocusArea;
-        ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->screenshots, true);
-        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->screenshots, true);
+__forceinline void Cancel(UI_detailsPage* page) {
+    if (page->focusedSection == kFocus_Screenshots) {
+        page->focusedSection = page->previousFocusedSection;
+        ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->imageScroller, true);
+        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->imageScroller, true);
     } else {
         FadeSecondButton(page);
-        const Struct_1415c7e60_history* history = page->history;
+        const Struct_1415c7e60_history* history = (const Struct_1415c7e60_history *)page->unk60;
         const unsigned long long count = (unsigned long long)(history->last - history->first);
-        UIPageManager_NavigateToPage_ee420(page->history, count <= 1 ? 0 : history->first[count - 2], nullptr, true);
+        UIPageManager_NavigateToPage_ee420((Struct_1415c7e60_history *)page->unk60, count <= 1 ? 0 : history->first[count - 2], nullptr, true);
     }
     PlaySound("UIMenuCancel");
 }
 
 // Up from the first button goes to the button below them all.
-__forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
+__forceinline void Up(UI_detailsPage* page, bool withSound) {
     const int index = page->selectedIndex;
     const int above = index - 1;
     if (above < 0) {
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, index), false);
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->bottomButton, true);
-        page->focusArea = kFocus_LowerButton;
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, index), false);
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(page->authorButton, true);
+        page->focusedSection = kFocus_LowerButton;
         if (withSound)
             PlaySound("UIMenuFocus");
         return;
@@ -658,69 +564,69 @@ __forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
         return;
     if (withSound)
         PlaySound("UIMenuFocus");
-    if (page->selectedIndex < page->count) {
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
+    if (((int)page->selectedIndex) < page->buttonCount) {
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
         page->selectedIndex = above;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, above), true);
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, above), true);
         return;
     }
-    page->selectedIndex = page->count - 1;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
-    ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->screenshots, false);
+    page->selectedIndex = page->buttonCount - 1;
+    ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
+    ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->imageScroller, false);
 }
 
 // Below the last button are the screenshots.
-__forceinline void Down(Struct_1415c7e60_page* page, int below) {
-    const int count = page->count;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
+__forceinline void Down(UI_detailsPage* page, int below) {
+    const int count = page->buttonCount;
+    ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
     page->selectedIndex = below;
     if (below < count)
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, below), true);
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, below), true);
     else
-        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->screenshots, true);
+        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->imageScroller, true);
 }
 
-__forceinline void DownWithController(Struct_1415c7e60_page* page) {
-    if (page->focusArea == kFocus_LowerButton) {
-        page->focusArea = kFocus_Buttons;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->bottomButton, false);
+__forceinline void DownWithController(UI_detailsPage* page) {
+    if (page->focusedSection == kFocus_LowerButton) {
+        page->focusedSection = kFocus_Buttons;
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(page->authorButton, false);
         page->selectedIndex = 0;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, 0), true);
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, 0), true);
         PlaySound("UIMenuFocus");
         return;
     }
-    if (page->focusArea != kFocus_Buttons)
+    if (page->focusedSection != kFocus_Buttons)
         return;
     const int index = page->selectedIndex;
-    const int below = index + 1 <= page->count ? index + 1 : page->count;
+    const int below = index + 1 <= page->buttonCount ? index + 1 : page->buttonCount;
     if (below == index)
         return;
     PlaySound("UIMenuFocus");
     Down(page, below);
 }
 
-__forceinline void DownWithKeys(Struct_1415c7e60_page* page) {
-    if (page->focusArea == kFocus_LowerButton) {
-        page->focusArea = kFocus_Buttons;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->bottomButton, false);
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
+__forceinline void DownWithKeys(UI_detailsPage* page) {
+    if (page->focusedSection == kFocus_LowerButton) {
+        page->focusedSection = kFocus_Buttons;
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(page->authorButton, false);
+        ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
         return;
     }
-    if (page->focusArea == kFocus_Description) {
-        ScrollBar_StepForward(page->description);
+    if (page->focusedSection == kFocus_Description) {
+        ScrollBar_StepForward(page->descriptionBox);
         return;
     }
-    if (page->focusArea != kFocus_Buttons)
+    if (page->focusedSection != kFocus_Buttons)
         return;
     const int index = page->selectedIndex;
-    const int below = index + 1 > page->count ? 4 : index + 1;  // retail jumps to 4 here, not to the count
+    const int below = index + 1 > page->buttonCount ? 4 : index + 1;  // retail jumps to 4 here, not to the count
     if (below == index)
         return;
     Down(page, below);
 }
 
-__forceinline void ShowScreenshot(Struct_1415c7e60_page* page, bool next) {
-    DetailsPageEntry* screenshots = page->screenshots;
+__forceinline void ShowScreenshot(UI_detailsPage* page, bool next) {
+    DetailsPageEntry* screenshots = page->imageScroller;
     const int shown = screenshots->state;
     int index;
     if (!next) {
@@ -734,30 +640,30 @@ __forceinline void ShowScreenshot(Struct_1415c7e60_page* page, bool next) {
         ((void (*)(DetailsPageEntry* screenshots, int index))I_detailsPage_SetFocusedSlot)(screenshots, index);
 }
 
-__forceinline bool OnScreenshots(const Struct_1415c7e60_page* page) {
-    return page->focusArea == kFocus_Screenshots || page->selectedIndex >= page->count;
+__forceinline bool OnScreenshots(const UI_detailsPage* page) {
+    return page->focusedSection == kFocus_Screenshots || ((int)page->selectedIndex) >= page->buttonCount;
 }
 
 // With the keys, left goes from the description back to the buttons and lights the frame up at once.
-__forceinline void Left(Struct_1415c7e60_page* page) {
+__forceinline void Left(UI_detailsPage* page) {
     if (OnScreenshots(page)) {
         ShowScreenshot(page, false);
         return;
     }
-    page->focusArea = kFocus_Buttons;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
-    page->description->unkD0.Set(0.6f, 3);
+    page->focusedSection = kFocus_Buttons;
+    ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), true);
+    (*(ui::Tween*)&page->descriptionBox->brightness).Set(0.6f, 3);
 }
 
 // And right goes from the buttons to the description, whose frame fades to full brightness.
-__forceinline void Right(Struct_1415c7e60_page* page) {
+__forceinline void Right(UI_detailsPage* page) {
     if (OnScreenshots(page)) {
         ShowScreenshot(page, true);
         return;
     }
-    page->focusArea = kFocus_Description;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
-    ui::Tween& frame = page->description->unkD0;
+    page->focusedSection = kFocus_Description;
+    ((void (*)(UI_Button3* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->selectedIndex), false);
+    ui::Tween& frame = (*(ui::Tween*)&page->descriptionBox->brightness);
     const float current = frame.value;
     const bool there = SameOrNaN(current, 1.0f);
     frame.value = there ? 1.0f : current;
@@ -769,27 +675,27 @@ __forceinline void Right(Struct_1415c7e60_page* page) {
     frame.duration = there ? 0.0f : 0.15f;
 }
 
-__forceinline void GoToPage(Struct_1415c7e60_page* page, int target) {
-    UIPageManager_NavigateToPage_ee420(page->history, target, nullptr, false);
+__forceinline void GoToPage(UI_detailsPage* page, int target) {
+    UIPageManager_NavigateToPage_ee420((Struct_1415c7e60_history *)page->unk60, target, nullptr, false);
     PlaySound("UIMenuOK");
 }
 
-__forceinline void ScrollUp(Struct_1415c7e60_description* box) {
-    const int step = box->unkC8 - 1 >= 0 ? box->unkC8 - 1 : 0;
-    if (step == box->unkC8)
+__forceinline void ScrollUp(DescriptionBox* box) {
+    const int step = (int)box->scrollIndex - 1 >= 0 ? (int)box->scrollIndex - 1 : 0;
+    if (step == box->scrollIndex)
         return;
-    box->unkEC = true;
-    box->unkC8 = step;
-    const float current = box->unkA8.value;
-    const float target = (float)step * box->unkC4;
+    box->canScrollDown = true;
+    box->scrollIndex = step;
+    const float current = (*(ui::Tween*)&box->scrollOffset).value;
+    const float target = (float)step * (*(float*)&box->scrollStep);
     const bool there = SameOrNaN(current, target);
-    box->unkA8.value = there ? target : current;
-    box->unkA8.from = current;
-    box->unkA8.to = target;
-    box->unkA8.duration = there ? 0.0f : 0.35f;
-    box->unkA8.curve = 1;
-    box->unkA8.elapsed = 0.0f;
-    box->unkA8.delay = 0.0f;
+    (*(ui::Tween*)&box->scrollOffset).value = there ? target : current;
+    (*(ui::Tween*)&box->scrollOffset).from = current;
+    (*(ui::Tween*)&box->scrollOffset).to = target;
+    (*(ui::Tween*)&box->scrollOffset).duration = there ? 0.0f : 0.35f;
+    (*(ui::Tween*)&box->scrollOffset).curve = 1;
+    (*(ui::Tween*)&box->scrollOffset).elapsed = 0.0f;
+    (*(ui::Tween*)&box->scrollOffset).delay = 0.0f;
 }
 
 }
@@ -817,14 +723,6 @@ struct Struct_1415cc240_vt148 {
     unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1415cc240_vt148) == 0x90, "Struct_1415cc240_vt148 layout");
-}
-namespace {
-// Struct_1415cc240_p178: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415cc240_p178 {
-    unsigned char _pad_0[0xC];
-    unsigned char bounds[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415cc240_p178) == 0x10, "Struct_1415cc240_p178 layout");
 }
 // Opaque_1415cc240_img1E8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415cc240_img1E8;
@@ -1406,7 +1304,7 @@ char UI_detailsPage::HitTest(float* pos /* src: GUESS (high) */, Opaque_1415c7c1
     if (pos[0] < this->left) goto LABEL_37;
     posY = pos[1];
     if (posY > this->bottom || posY < this->top) goto LABEL_37;
-    if (((VFn0)(*(void**)(*(char**)this->bottomBar + 0x20)))(this->bottomBar)) {
+    if (((VFn0)(*(void**)(*(char**)this->bottomBar + 0x20)))((void *)this->bottomBar)) {
         result->size = 1;
         return 1;
     }
@@ -1526,7 +1424,7 @@ long long UI_detailsPage::Shutdown() {
     ((void (*)(void* obj, bool flag))ImageScroller_SetCompact)(this->imageScroller, this->focusedSection != 2);
     if (this->focusedSection == 2)
         (*(void (**)(void*))((Struct_1415c86e0_vtable*)this->imageScroller->vtable)->unk10)(this->imageScroller);
-    ret = (*(long long (**)(void*))(*(char**)this->bottomBar + 0x10))(this->bottomBar);
+    ret = (*(long long (**)(void*))(*(char**)this->bottomBar + 0x10))((void *)this->bottomBar);
     // Tail call: the object at self+0x190 is released only when the state at self+0x88 is not 2.
     if (this->focusedSection != 2)
         return (*(long long (**)(void*))((Struct_1415c86e0_vtable*)this->imageScroller->vtable)->unk10)(this->imageScroller);
@@ -1552,7 +1450,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     Struct_1415c8860_layoutRect* layoutRect = (Struct_1415c8860_layoutRect*)&this->titleScrollOffset;  // src: GUESS (low)
     AnimatedFloat_Update((char*)layoutRect, alpha);
 
-    void* obj58_70 = ((Struct_1415c8860_unk58*)this->bottomBar)->sizer;
+    void* obj58_70 = this->bottomBar->rootElement;
     (*(void(__fastcall**)(void*))(*(uint64_t*)obj58_70 + 0xB0))(obj58_70);
 
     void* obj58 = this->bottomBar;
@@ -1791,7 +1689,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         float highlightRight = highlightLeft + 50.0f;
         Struct_1415c8860_item* item = (Struct_1415c8860_item*)((char**)this->buttons.data)[selectedIndex];
         float y = item->offsetY;
-        for (Struct_1415c8860_p* p = item->parent; p; p = p->parent)
+        for (UIDisplayNode* p = item->parent; p; p = p->parent)
             y += p->offsetY;
         float highlightTop = y + 5.0f;
         float highlightBottom = highlightTop + 55.0f;
@@ -1805,12 +1703,12 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         UI_Button3* item = this->authorButton;
         float x = item->left;
         char* chainItem = ((char*)item->button3);
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)chainItem; p; p = p->parent)
+        for (UIDisplayNode* p = (UIDisplayNode*)chainItem; p; p = p->parent)
             x += p->offsetX;
         float highlightLeft = x - 45.0f;
         float highlightRight = highlightLeft + 43.0f;
         float y = item->top;
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)chainItem; p; p = p->parent)
+        for (UIDisplayNode* p = (UIDisplayNode*)chainItem; p; p = p->parent)
             y += p->offsetY;
         float highlightTop = y + 8.0f;
         float highlightBottom = highlightTop + 49.5f;
@@ -1970,14 +1868,14 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         UI_Text3* priceAnchor = this->priceText;
         float py = priceAnchor->top;
         float px = priceAnchor->left;
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)*(char**)&priceAnchor->button3; p; p = p->parent) {
+        for (UIDisplayNode* p = (UIDisplayNode*)*(char**)&priceAnchor->button3; p; p = p->parent) {
             px += p->offsetX;
             py += p->offsetY;
         }
 
         Struct_1415c8860* saleBox = this->saleDisplay;
         Struct_1415c8860_v132* saleRect = (Struct_1415c8860_v132*)saleBox->unk58;
-        for (Struct_1415c8860_p* p = saleRect->parent; p; p = p->parent) {
+        for (UIDisplayNode* p = saleRect->parent; p; p = p->parent) {
             px -= p->offsetX;
             py -= p->offsetY;
         }
@@ -2028,24 +1926,24 @@ __int64 UI_detailsPage::ResetButtons(__int64 unused /* src: GUESS (low) */) {
     do {
         // clears the owned element vector at +0x78 of each slot
         ClearOwnedElementVector((char**)(*(char**)(slotOffset + (long long)this->buttons.data) + 0x78));
-        Struct_1415ca750_button* button = (Struct_1415ca750_button*)*(char**)(slotOffset + (long long)this->buttons.data);  // src: GUESS (medium) slot object
-        if ((char*)button->unk00 == UI_Button3_vftable) {
+        UI_Button3* button = (UI_Button3*)*(char**)(slotOffset + (long long)this->buttons.data);  // src: GUESS (medium) slot object
+        if ((char*)(*(UI_Button3 **)button) == UI_Button3_vftable) {
             // UI_Button3 path: reset state and set the three 0.1f values
             UI_Text* child = (UI_Text*)button->label;  // src: GUESS (low) sub-object passed to sub_1415f51f0
             button->enabled = 0;
             button->state = 2;
             if (child)
                 UI_Text_SetColor((char*)child, 0x61a0a0a0);
-            lastResult = (Struct_1415ca750_lastResult*)button->lastResult;
+            lastResult = (Struct_1415ca750_lastResult*)button->image3;
             if (lastResult) {
                 lastResult->unkA0 = 0x3DCCCCCD;
-                button->lastResult->unkA4 = 0x3DCCCCCD;
-                lastResult = (Struct_1415ca750_lastResult*)button->lastResult;
+                ((Struct_1415ca750_button_unk70 *)button->image3)->unkA4 = 0x3DCCCCCD;
+                lastResult = (Struct_1415ca750_lastResult*)button->image3;
                 lastResult->unkA8 = 0x3DCCCCCD;
             }
         } else {
             // other objects: call vtable slot 6 (+0x30)
-            lastResult = (Struct_1415ca750_lastResult*)(*(__int64 (**)(void*, int))(button->unk00)->unk30)(button, 0);
+            lastResult = (Struct_1415ca750_lastResult*)(*(__int64 (**)(void*, int))&((*(UI_Button3 **)button))->button3)(button, 0);
         }
         slotOffset += 8;
         --remaining;
@@ -2058,71 +1956,69 @@ __int64 UI_detailsPage::ResetButtons(__int64 unused /* src: GUESS (low) */) {
 // description; left and right page through the screenshots; Accept presses the button, Cancel goes back. The mouse wheel scrolls the description.
 void UI_detailsPage::ProcessInput(void* input__p) {
     SKD_FN(1415c7e60);
-    Struct_1415c7e60_page* page /* src: GUESS (high) */ = (Struct_1415c7e60_page*)this;
     Struct_1415c7e60_input* input /* src: GUESS (high) */ = (Struct_1415c7e60_input*)input__p;
     if (Take(input->isAcceptPressed))
-        Accept(page);
+        Accept(this);
     if (Take(input->isCancelPressed))
-        Cancel(page);
+        Cancel(this);
 
     if (Take(input->isUpPressed)) {
         if (input->isUsingController) {
             if (Take(input->isFromStick))
-                I_detailsPage_StepToPrevIndex(page->description);
-            else if (page->focusArea == kFocus_Buttons)
-                Up(page, true);
-        } else if (page->focusArea == kFocus_Buttons) {
-            Up(page, false);
-        } else if (page->focusArea == kFocus_Description) {
-            I_detailsPage_StepToPrevIndex(page->description);
+                I_detailsPage_StepToPrevIndex(this->descriptionBox);
+            else if (this->focusedSection == kFocus_Buttons)
+                Up(this, true);
+        } else if (this->focusedSection == kFocus_Buttons) {
+            Up(this, false);
+        } else if (this->focusedSection == kFocus_Description) {
+            I_detailsPage_StepToPrevIndex(this->descriptionBox);
         }
     }
 
     if (Take(input->isDownPressed)) {
         if (!input->isUsingController)
-            DownWithKeys(page);
+            DownWithKeys(this);
         else if (Take(input->isFromStick))
-            ScrollBar_StepForward(page->description);
+            ScrollBar_StepForward(this->descriptionBox);
         else
-            DownWithController(page);
+            DownWithController(this);
     }
 
     // With a controller, left and right only page through the screenshots.
     if (Take(input->isLeftPressed)) {
         if (!input->isUsingController)
-            Left(page);
-        else if (!Take(input->isFromStick) && OnScreenshots(page))
-            ShowScreenshot(page, false);
+            Left(this);
+        else if (!Take(input->isFromStick) && OnScreenshots(this))
+            ShowScreenshot(this, false);
     }
     if (Take(input->isRightPressed)) {
         if (!input->isUsingController)
-            Right(page);
-        else if (!Take(input->isFromStick) && OnScreenshots(page))
-            ShowScreenshot(page, true);
+            Right(this);
+        else if (!Take(input->isFromStick) && OnScreenshots(this))
+            ShowScreenshot(this, true);
     }
 
     if (Take(input->isPageFivePressed))
-        GoToPage(page, kPage_5);
+        GoToPage(this, kPage_5);
     if (Take(input->isPageSevenPressed))
-        GoToPage(page, kPage_7);
+        GoToPage(this, kPage_7);
     if (Take(input->isActionPressed)) {
         SendMarketplaceEvent(kAction_4B);
         PlaySound("UIMenuOK");
     }
     if (Take(input->isPageTwoPressed))
-        GoToPage(page, kPage_2);
+        GoToPage(this, kPage_2);
     if (Take(input->isPageThreePressed))
-        GoToPage(page, kPage_3);
+        GoToPage(this, kPage_3);
 
     for (; input->wheelUpCount > 0; --input->wheelUpCount)
-        ScrollUp(page->description);
+        ScrollUp(this->descriptionBox);
     for (; input->wheelDownCount > 0; --input->wheelDownCount)
-        ScrollBar_ScrollToNextStep(page->description);
+        ScrollBar_ScrollToNextStep(this->descriptionBox);
 }
 
 // sub_1415cc240  name: UI_detailsPage::UI_detailsPage  // src: GUESS (confidence: high) (writes the page vtable to a1, initializes member arrays, and builds child text, button, image, and s)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1415cc240: UI_detailsPage constructor
 UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     SKD_FN(1415cc240);
     __m128 rectTmp = kVec4_0_0_1_1;
@@ -2497,9 +2393,9 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     this->itemImage = AllocImage3_Heap(this);
     this->unk1B0 = AllocImage3_Heap(this);
 
-    Struct_1415cc240_p178* saleWidget = (Struct_1415cc240_p178*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x80, 0, false);
+    UI_detailsPage__OnSale* saleWidget = (UI_detailsPage__OnSale*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x80, 0, false);
     if (saleWidget)
-        saleWidget = (Struct_1415cc240_p178*)UI_detailsPage_OnSale_ctor(saleWidget, this->priceRowSizer);
+        saleWidget = (UI_detailsPage__OnSale*)UI_detailsPage_OnSale_ctor(saleWidget, this->priceRowSizer);
     else
         saleWidget = nullptr;
     *(void**)&this->saleDisplay = saleWidget;
@@ -2516,7 +2412,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
             item->textSizer = textSizer;
             item->unk08 = 0;
             item->unk10 = 0;
-            *(__m128*)&item->bounds = *(__m128*)saleWidget->bounds;
+            *(__m128*)&item->bounds = *(__m128*)&saleWidget->left;
         } else {
             item = nullptr;
         }

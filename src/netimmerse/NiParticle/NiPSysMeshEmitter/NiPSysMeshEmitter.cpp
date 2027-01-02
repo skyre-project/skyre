@@ -19,23 +19,11 @@
 #include "types/NiPSysModifier.h"
 #include "types/Struct_140fb3780.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
 
 MADE_BY(NiPSysMeshEmitter, 0xB8, 140fb3780);
-
-namespace {
-// Struct_140fb2e30_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb2e30_arr {
-    unsigned char _pad_0[0x8];
-    void* _data;                        // 08  src: GUESS (low) (field of NiTObjectArray)
-    unsigned short _capacity;               // 10  src: GUESS (low) (field of NiTObjectArray)
-    unsigned short size;               // 12  src: GUESS (low)
-    unsigned short _size;               // 14  src: GUESS (low) (field of NiTObjectArray)
-    unsigned short _growthSize;               // 16  src: GUESS (low) (field of NiTObjectArray)
-};
-static_assert(sizeof(Struct_140fb2e30_arr) == 0x18, "Struct_140fb2e30_arr layout");
-}
 
 // Opaque_140fb2e30_objRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fb2e30_objRef;
@@ -67,20 +55,6 @@ struct Struct_140fb3780_arr {
 static_assert(sizeof(Struct_140fb3780_arr) == 0x18, "Struct_140fb3780_arr layout");
 }
 
-namespace {
-// Struct_140fb2be0_clone: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fb2be0_clone {
-    unsigned char _pad_0[0x70];
-    unsigned char geomEmitterArray[0x30];          // 70  src: GUESS (low) (field of NiPSysMeshEmitter)
-    unsigned int initVelocityType;                 // A0  src: GUESS (medium)
-    unsigned int emissionType;                 // A4  src: GUESS (medium)
-    unsigned int emitAxisX;                 // A8  src: GUESS (low)
-    unsigned int emitAxisY;                 // AC  src: GUESS (low)
-    unsigned int emitAxisZ;                 // B0  src: GUESS (low)
-    unsigned char _pad_B4[0x4];
-};
-static_assert(sizeof(Struct_140fb2be0_clone) == 0xB8, "Struct_140fb2be0_clone layout");
-}
 extern "C" char* NiPSysMeshEmitter_ctor_b3780(void* self);  // 140fb3780
 extern "C" unsigned int NiPSysEmitter_CopyMembers(char* src, char* dst, __int64 aw3);  // 140f9fdc0
 extern "C" long long NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0(NiTObjectArray* self, unsigned int newCount);  // 140fb51c0
@@ -150,14 +124,14 @@ struct MemoryManager;
 void* NiPSysMeshEmitter::CreateClone(__int64 cloneArg /* src: GUESS (low) */) {
     SKD_FN(140fb2be0);
     AutoMemContext scope(MC_GB_PARTICLES);
-    Struct_140fb2be0_clone* clone = (Struct_140fb2be0_clone*)(new ClonedObj());  // src: GUESS (high)
+    NiPSysMeshEmitter* clone = (NiPSysMeshEmitter*)(new ClonedObj());  // src: GUESS (high)
     NiPSysEmitter_CopyMembers((char*)this, (char*)clone, cloneArg);  // src: GUESS (low)
     NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0((NiTObjectArray*)&clone->geomEmitterArray, this->geomEmitterArray.freeIdx);  // src: GUESS (low)
     clone->initVelocityType = this->initVelocityType;
     clone->emissionType = this->emissionType;
-    clone->emitAxisX = (*(uint32_t*)&this->emitAxis.x);
-    clone->emitAxisY = (*(uint32_t*)&this->emitAxis.y);
-    clone->emitAxisZ = (*(uint32_t*)&this->emitAxis.z);
+    (*(unsigned int*)&clone->emitAxis.x) = (*(uint32_t*)&this->emitAxis.x);
+    (*(unsigned int*)&clone->emitAxis.y) = (*(uint32_t*)&this->emitAxis.y);
+    (*(unsigned int*)&clone->emitAxis.z) = (*(uint32_t*)&this->emitAxis.z);
     return clone;  // src: GUESS (low)
 }
 
@@ -188,7 +162,7 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
     if (!count)
         return;
     NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0((NiTObjectArray*)&this->geomEmitterArray, count);
-    Struct_140fb2e30_arr* arr = (Struct_140fb2e30_arr*)&this->skinnedEmitterData;  // src: GUESS (high)
+    clib::NiTArray<void *>* arr = &this->skinnedEmitterData;  // src: GUESS (high)
     for (u64 left = count; left; --left) {  // src: GUESS (medium)
         if (stream->header.version >= 0x64u) {
             Opaque_140fb2e30_objRef* objRef = (Opaque_140fb2e30_objRef*)NiStream_GetObjectFromLinkID((char*)stream);  // src: GUESS (medium)
@@ -200,10 +174,10 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
         if (obj) {
             IncRef(obj);
             unsigned short idx = 0;  // src: GUESS (medium)
-            unsigned short size = arr->size;  // src: GUESS (medium)
+            unsigned short size = arr->freeIdx;  // src: GUESS (medium)
             bool found = false;  // src: GUESS (high)
             if (idx < size) {
-                char** data = (char**)arr->_data;  // src: GUESS (medium)
+                char** data = (char**)arr->data;  // src: GUESS (medium)
                 do {
                     if (!data[idx]) {
                         found = true;
@@ -213,26 +187,26 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
                 } while (idx < size);
             }
             if (found) {
-                AssignSlot(&((char**)arr->_data)[idx], obj);
-                ++arr->_size;
+                AssignSlot(&((char**)arr->data)[idx], obj);
+                ++arr->size;
             } else {
                 unsigned pos = size;  // src: GUESS (medium)
-                if (pos >= arr->_capacity)
-                    NiTObjectArray_SetSize_b5360((char*)arr, (unsigned)arr->_growthSize + pos);
-                if (pos >= arr->size) {
-                    arr->size = size + 1;
+                if (pos >= arr->capacity)
+                    NiTObjectArray_SetSize_b5360((char*)arr, (unsigned)arr->growthSize + pos);
+                if (pos >= arr->freeIdx) {
+                    arr->freeIdx = size + 1;
                     if (obj != (char*)EmptyAddSlot())
-                        ++arr->_size;
+                        ++arr->size;
                 } else {
-                    char** data = (char**)arr->_data;  // src: GUESS (medium)
+                    char** data = (char**)arr->data;  // src: GUESS (medium)
                     if (obj == (char*)EmptyAddSlot()) {
                         if (data[pos] != (char*)EmptyAddSlot())
-                            --arr->_size;
+                            --arr->size;
                     } else if (data[pos] == (char*)EmptyAddSlot()) {
-                        ++arr->_size;
+                        ++arr->size;
                     }
                 }
-                AssignSlot(&((char**)arr->_data)[pos], obj);
+                AssignSlot(&((char**)arr->data)[pos], obj);
             }
         }
     }
@@ -292,25 +266,11 @@ void NiPSysMeshEmitter::ProcessClone(NiCloningProcess* mapRaw /* src: GUESS (med
     NiCloningProcess* map = mapRaw;  // src: GUESS (medium) clone-map hash table keyed by object pointer
     unsigned entryIdx = 0;  // src: GUESS (high) loop index over entries
     NiPSysMeshEmitter* selfMapped = 0;  // src: GUESS (medium) this remapped via table [retyped selfMapped -> NiPSysMeshEmitter: GUESS (confidence: low), read off the code]
-    unsigned selfHash = 0;  // src: GUESS (medium) CRC of this
     unsigned entryHash = 0;  // src: GUESS (medium) CRC of current entry
     // ProcessClone of the base modifier runs first
     this->NiPSysModifier::ProcessClone((unsigned long long)mapRaw);
-    BSCRC32_CRC_8Bytes(&selfHash, (unsigned long long)this);
-    unsigned long long bucketTable = (unsigned long long)map->cloneMap.entries;  // src: GUESS (medium) hash bucket array
-    if (bucketTable) {
-        unsigned long long bucketIdx = (unsigned long long)selfHash & (unsigned)((int)map->cloneMap.capacity - 1);
-        Struct_140fb3670_bucketNode* bucketNode = &((Struct_140fb3670_bucketNode*)bucketTable)[bucketIdx];  // src: GUESS (medium) first node in bucket
-        if (bucketNode->next) {
-            while (bucketNode->key != (unsigned long long)this) {
-                bucketNode = (Struct_140fb3670_bucketNode*)bucketNode->next;
-                if ((unsigned long long)bucketNode == (unsigned long long)map->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            selfMapped = (NiPSysMeshEmitter*)bucketNode->clone;
-        }
-    }
-LABEL_7: {
+    hash_map::TableOf<uint64_t, NiPSysMeshEmitter*>(map->cloneMap).GetAt((unsigned long long)this, selfMapped);
+{
     unsigned short entryCount = obj->geomEmitterArray.size;  // src: GUESS (medium) number of entries
     if (entryCount) {
         do {

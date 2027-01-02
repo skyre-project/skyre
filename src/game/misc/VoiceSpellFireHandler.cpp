@@ -1,20 +1,13 @@
 // VoiceSpellFireHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VoiceSpellFireHandler.h
 #include "types/ActorValueOwner.h"
+#include "types/TESShout.h"
 #include "types/VoiceSpellFireHandler.h"
 #include "types/AIProcess.h"
 #include "types/Actor.h"
 #include "types/MagicCaster.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407cc750_scaleTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407cc750_scaleTable_h {
-    unsigned char _pad_0[0x70];
-    unsigned char shoutWords[0x8];  // 70  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_1407cc750_scaleTable_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -55,7 +48,7 @@ char VoiceSpellFireHandler::executeHandler(Actor* self /* src: GUESS (high) */) 
     if ((unsigned)scaleIndex > 3)
         scaleValue = 0.0f;
     else
-        scaleValue = ((Struct_1407cc750_scaleTable_el*)((Struct_1407cc750_scaleTable_h*)scaleTable)->shoutWords)[scaleIndex].recoveryTime;
+        scaleValue = ((Struct_1407cc750_scaleTable_el*)&((TESShout*)scaleTable)->variations[0].recoveryTime)[scaleIndex].recoveryTime;
     float speedMult = static_cast<ActorValueOwner&>(*self).GetActorValue(0x56);  // src: GUESS (low) actor value 0x56 scale
     AIProcess_SetVoiceRecoveryTime(process, speedMult * scaleValue);  // src: GUESS (low)
     if (((char*)self) == TESObjectREFR_pPlayerRefr)  // src: GUESS (medium) player-only branch
@@ -64,7 +57,7 @@ char VoiceSpellFireHandler::executeHandler(Actor* self /* src: GUESS (high) */) 
 }
 
 // sub_1407d4780  name: VoiceSpellFireHandler::~VoiceSpellFireHandler  // src: COMMONLIB (vtable slot 0x0: ~VoiceSpellFireHandler() override)
-// IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting destructor (vtable store, conditional free of 0x10 bytes).
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 VoiceSpellFireHandler* VoiceSpellFireHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407d4780);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

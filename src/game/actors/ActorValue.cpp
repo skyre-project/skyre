@@ -9,13 +9,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140445550_slotTable_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140445550_slotTable_h {
-    unsigned char _pad_0[0x8];
-    unsigned char actorValues[0x8];  // 08  src: GUESS (medium)
-};
-}
 extern "C" int DAT_1431e7758;
 extern "C" int DAT_1431e775c;
 extern "C" char DAT_1431e7760;
@@ -57,7 +50,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
     char* slotTable /* src: GUESS (medium) */ = (char*)this;
     long long slotIdx = slot;  // src: GUESS (medium)
     // Slot already populated: nothing to create.
-    if (((long long*)((Struct_140445550_slotTable_h*)slotTable)->actorValues)[slotIdx])
+    if (((long long*)((ActorValue*)slotTable)->hardcodedActorValues)[slotIdx])
         return nullptr;
     ActorValueInfo* rawMem = (ActorValueInfo*)MemoryManager::Instance().Allocate(0x128, 0, 0);  // src: GUESS (medium)
     ActorValueInfo* rec;  // src: GUESS (medium)
@@ -100,6 +93,6 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
         rec->isNthAICachedCurrentValue = ActorValue_iFullCacheIndexCounter++;
     if ((flags & 0x80000) != 0)
         rec->isNthAICachedMaxValue = ActorValue_iPermanentCacheIndexCounter++;
-    ((char**)((Struct_140445550_slotTable_h*)slotTable)->actorValues)[slotIdx] = (char*)rec;
+    ((char**)((ActorValue*)slotTable)->hardcodedActorValues)[slotIdx] = (char*)rec;
     return rec;
 }

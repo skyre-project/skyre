@@ -1,18 +1,8 @@
 // name: Response::Response  // src: GUESS (confidence: low) (returns self after initializing fields, a name string, and a BSTArray copied from a source array; th)
 // Response object constructor with BSTArray<void*> copy via sub_140eb1040
 #include <stdint.h>
+#include "types/_nested.h"
 #include <new>
-
-namespace {
-// Struct_1405f3a20_items: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f3a20_items {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f3a20_items) == 0x18, "Struct_1405f3a20_items layout");
-}
 
 namespace {
 // Struct_1405f3a20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -87,13 +77,13 @@ extern "C" char* sub_1405f3a20(Struct_1405f3a20_self* self /* src: GUESS (high) 
     self->unk28 = 0;
     self->unk30 = 0;
 
-    Struct_1405f3a20_items* items = (Struct_1405f3a20_items*)&self->names;  // src: GUESS (medium)
+    clib::BSTArray<void>* items = (clib::BSTArray<void>*)&self->names;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(items);
-    BSTArrayBase_ctor(&items->count);
+    BSTArrayBase_ctor(&items->size);
 
     {
         FunctorGuard guard(((char*)items));  // src: GUESS (medium)
-        BSTArrayBase_InitialReserve(&items->count, &guard.f, arrSrc->size, 8);
+        BSTArrayBase_InitialReserve(&items->size, &guard.f, arrSrc->size, 8);
     }
 
     uint32_t count = arrSrc->size;  // src: GUESS (medium)
@@ -105,7 +95,7 @@ extern "C" char* sub_1405f3a20(Struct_1405f3a20_self* self /* src: GUESS (high) 
                 unsigned idx;  // src: GUESS (medium)
                 {
                     FunctorGuard guard2(((char*)items));  // src: GUESS (medium)
-                    idx = BSTArrayBase_AddUninitialized(&items->count, &guard2.f, items->capacity, 8);
+                    idx = BSTArrayBase_AddUninitialized(&items->size, &guard2.f, items->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFFu) {
                     BSFixedString_ctor_b1040(*(void***)items + idx, cur);

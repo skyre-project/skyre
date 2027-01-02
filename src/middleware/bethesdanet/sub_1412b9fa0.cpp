@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412b9fa0: builds and dispatches a bnet telemetry binary-download callback, then clears a2+0x38 (returns ret).
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -34,14 +35,6 @@ struct Struct_1412b9fa0_B {
 static_assert(sizeof(Struct_1412b9fa0_B) == 0x488, "Struct_1412b9fa0_B layout");
 }
 
-namespace {
-// Struct_1412b9fa0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412b9fa0_a2 {
-    unsigned char _pad_0[0x38];
-    char* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412b9fa0_a2) == 0x40, "Struct_1412b9fa0_a2 layout");
-}
 extern "C" char* DAT_1431e0138;
 extern "C" char DAT_141adda78[];
 extern "C" char DAT_141adddb8[];
@@ -58,7 +51,7 @@ extern "C" void DestroyObject_bd570(void*** a);  // 1412bd570
 extern "C" unsigned int sub_1412e28b0();
 extern "C" void Ugc_SendDownloadStartEvent(void* out, void* a, void* b, void* c);  // 141328c10
 
-extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struct_1412b9fa0_a2* object /* src: GUESS (low) */) throw(...) {
+extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) throw(...) {
     char F[0x550];
     Struct_1412b9fa0_B* B = (Struct_1412b9fa0_B*)(F + 0x100);
     long long ret = -1;
@@ -105,7 +98,7 @@ extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struc
         }
         std_shared_ptr_dtor_84e80((void**)(F + 0x70));
     }
-    char* unk38 = object->impl;
+    char* unk38 = (char *)object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
         object->impl = nullptr;

@@ -16,15 +16,6 @@ struct Struct_140f247c0_objA {
 static_assert(sizeof(Struct_140f247c0_objA) == 0x48, "Struct_140f247c0_objA layout");
 }
 
-namespace {
-// Struct_140f247c0_ownerB: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f247c0_ownerB {
-    unsigned char _pad_0[0x24];
-    unsigned char worldVelocity[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f247c0_ownerB) == 0x28, "Struct_140f247c0_ownerB layout");
-}
-
 // Opaque_140f247c0_linkB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f247c0_linkB;
 
@@ -51,7 +42,7 @@ extern "C" char sub_140f247c0(float weight /* src: GUESS (low) */, char* objA /*
         return 0;
     Opaque_140f247c0_linkB* linkB = (Opaque_140f247c0_linkB*)ownerB->modelBoundingVolume;  // src: GUESS (medium)
     char* dataA = (char*)&ownerA->worldVelocity;  // src: GUESS (low)
-    char* dataB = (char*)((Struct_140f247c0_ownerB*)ownerB)->worldVelocity;  // src: GUESS (low)
+    char* dataB = (char*)&ownerB->unk24;  // src: GUESS (low)
     if (ownerA->modelBound != nullptr) {
         if (linkB != 0)
             return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)ownerA->worldBound, (const NiPoint3*)dataA,

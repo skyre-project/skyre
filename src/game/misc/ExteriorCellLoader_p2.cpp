@@ -43,15 +43,6 @@ struct BusyScope {
 }
 // QueuedPromoteReferencesTask in sub_1402a2210: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_1402a2210_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a2210_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1402a2210_oldRef) == 0x10, "Struct_1402a2210_oldRef layout");
-}
-namespace {
 // Struct_1402a2210_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a2210_cur {
     unsigned char _pad_0[0x8];
@@ -81,17 +72,16 @@ struct Pair {
 // Walks 0x18-stride handle entries under lock, swapping refcounted handles with TLS busy flag set; returns skipped count.
 unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
     SKD_FN(1402a2030);
-    Struct_1402a1b90* self /* src: GUESS (high) */ = (Struct_1402a1b90*)this;
-    Struct_1402a1b90* owner = self;  // src: GUESS (low)
-    BSReadWriteLock_LockForWrite(self);
+    Struct_1402a1b90* owner = (Struct_1402a1b90*)this;  // src: GUESS (low)
+    BSReadWriteLock_LockForWrite(this);
     unsigned int skipped = 0;  // src: GUESS (medium)
     Struct_1402a2030_cur* cur = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)
-    char* begin = (char*)owner->entries;  // src: GUESS (medium)
+    char* begin = (char*)owner->map.entries;  // src: GUESS (medium)
     if (begin) {
-        end = (char*)&((Struct_1402a1b90_unk30_el*)begin)[owner->capacity];
+        end = (char*)&((Struct_1402a1b90_unk30_el*)begin)[owner->map.capacity];
         unsigned char found = 0;  // src: GUESS (medium)
-        cur = (Struct_1402a2030_cur*)owner->entries;
+        cur = (Struct_1402a2030_cur*)owner->map.entries;
         do {
             if ((char*)cur >= end)
                 break;
@@ -105,7 +95,7 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
     char* range_out[2];  // src: GUESS (low)
     range[0] = (char*)cur;
     range[1] = end;
-    char* stop = begin ? (char*)&((Struct_1402a1b90_unk30_el*)begin)[owner->capacity] : 0;  // src: GUESS (medium)
+    char* stop = begin ? (char*)&((Struct_1402a1b90_unk30_el*)begin)[owner->map.capacity] : 0;  // src: GUESS (medium)
     volatile long* held = 0;  // src: GUESS (low)
     volatile long* held_next = 0;  // src: GUESS (low)
     {
@@ -137,13 +127,13 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
                     range[0] = (char*)cur;
                     ++skipped;
                 } else {
-                    BSTHashMap_RemoveAndAdvance((char*)&owner->unk10[0], range_out, range);
+                    BSTHashMap_RemoveAndAdvance((char*)SCATTER_BODY(&owner->map), range_out, range);
                     range[0] = range_out[0];
                     range[1] = range_out[1];
                     cur = (Struct_1402a2030_cur*)range_out[0];
                 }
             } while ((char*)cur != stop);
-            owner = self;
+            owner = (Struct_1402a1b90*)this;
         }
     }
     if (held && _InterlockedExchangeAdd(held + 2, -1) == 1)
@@ -188,10 +178,10 @@ void ExteriorCellLoader::RefreshGridRefs() {
         if (iter.cur) {
             QueuedPromoteReferencesTask* newRef = ((Struct_1402a2210_cur*)iter.cur)->task;  // src: GUESS (medium) ref from entry
             if ((char*)heldRef != (char*)newRef) {
-                Struct_1402a2210_oldRef* oldRef = (Struct_1402a2210_oldRef*)heldRef;  // src: GUESS (low)
-                heldRef = (QueuedPromoteReferencesTask*)((Struct_1402a2210_cur*)iter.cur)->task;
+                QueuedPromoteReferencesTask* oldRef = heldRef;  // src: GUESS (low)
+                heldRef = ((Struct_1402a2210_cur*)iter.cur)->task;
                 if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
-                entryRef = (QueuedPromoteReferencesTask*)newRef;
+                entryRef = newRef;
                 if (oldRef) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);

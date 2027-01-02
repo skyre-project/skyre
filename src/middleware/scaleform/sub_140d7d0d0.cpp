@@ -2,13 +2,12 @@
 // sub_140d7d0d0: calls sub_140d7c1b0(this); if (flags&1) { if (!(flags&4)) vcall[0x60] on global obj with this; else sub_141177a80(this,0x60); } returns this.
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "types/GFxMovieBindProcess.h"
 #include "global_names.h"  // global names
-// Opaque_140d7d0d0_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d7d0d0_a1;
 extern "C" void GFxMovieBindProcess_dtor(void*);  // 140d7c1b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d7d0d0(Opaque_140d7d0d0_a1* self, unsigned flags) {
+extern "C" void* sub_140d7d0d0(GFxMovieBindProcess* self, unsigned flags) {
     GFxMovieBindProcess_dtor(self);
     gfx::FinishDelete(self, flags, 0x60);
     return self;

@@ -2,6 +2,7 @@
 // sub_140238070 -- for each outer entry whose object kind (+0x1a) is 0x1a or ')', scan its child list (+8) and
 // unlink every child with a null +8 link: relink/unlink in place, release it via sub_1401c6f30 and free it
 // (sub_140157470 + sub_1415a743c). Restarts the child scan after each removal.
+#include "types/_nested.h"
 
 namespace {
 // Struct_140238070_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -29,56 +30,48 @@ struct Struct_140238070_childHead_unk00 {
 static_assert(sizeof(Struct_140238070_childHead_unk00) == 0x20, "Struct_140238070_childHead_unk00 layout");
 }
 
-namespace {
-// Struct_140238070_childHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140238070_childHead {
-    Struct_140238070_childHead_unk00* entry;  // 00  src: GUESS (medium)
-    void* next;                              // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140238070_childHead) == 0x10, "Struct_140238070_childHead layout");
-}
 extern "C" long long* ExtraDataList_dtor_c6f30(void* o, unsigned int x);  // 1401c6f30
 extern "C" void ExtraDataList_dtor_57470(void* o);  // 140157470
 extern "C" void operator_delete_sized(void* o, unsigned long long sz);  // 1415a743c
 
 extern "C" void sub_140238070(Struct_140238070_outerHead* outerHead /* src: GUESS (medium) */) {
-    Struct_140238070_childHead* outerNode = (Struct_140238070_childHead*)outerHead->outerNode;  // src: GUESS (medium) (walks the outer list from its head)
+    clib::BSSimpleList<void *>* outerNode = (clib::BSSimpleList<void *>*)outerHead->outerNode;  // src: GUESS (medium) (walks the outer list from its head)
     while (true) {
         if (outerNode == nullptr) {
             return;
         }
-        Struct_140238070_childHead* outerEntry = (Struct_140238070_childHead*)outerNode->entry;  // src: GUESS (medium) (entry whose +8 is a child list head)
+        clib::BSSimpleList<void *>* outerEntry = (clib::BSSimpleList<void *>*)outerNode->item;  // src: GUESS (medium) (entry whose +8 is a child list head)
         if (outerEntry == nullptr) {
             return;
         }
-        if (*(char*)&outerEntry->entry->unk1A == 0x1a || *(char*)&outerEntry->entry->unk1A == ')') {
-            Struct_140238070_childHead* childNode = (Struct_140238070_childHead*)outerEntry->next;  // src: GUESS (medium) (current child node)
-            Struct_140238070_childHead* childHead = childNode;  // src: GUESS (medium) (head of the child list being edited)
+        if (*(char*)&((Struct_140238070_childHead_unk00 *)outerEntry->item)->unk1A == 0x1a || *(char*)&((Struct_140238070_childHead_unk00 *)outerEntry->item)->unk1A == ')') {
+            clib::BSSimpleList<void *>* childNode = outerEntry->next;  // src: GUESS (medium) (current child node)
+            clib::BSSimpleList<void *>* childHead = childNode;  // src: GUESS (medium) (head of the child list being edited)
             while (childNode != nullptr) {
-                Struct_140238070_child* child = (Struct_140238070_child*)childNode->entry;  // src: GUESS (medium) (candidate child object)
+                Struct_140238070_child* child = (Struct_140238070_child*)childNode->item;  // src: GUESS (medium) (candidate child object)
                 if (child == nullptr || child->head != nullptr) {
-                    childNode = (Struct_140238070_childHead*)childNode->next;
+                    childNode = childNode->next;
                 } else {
-                    childNode = (Struct_140238070_childHead*)childHead->next;
+                    childNode = childHead->next;
                     void** matchNode = (void**)childHead;  // src: GUESS (low) (node holding the child to unlink)
                     void** prevNode = (void**)childHead;  // src: GUESS (low) (predecessor during the scan)
                     void** scanNode = (void**)childHead;  // src: GUESS (low) (scan cursor)
-                    void** scanNext = (void**)childHead->entry;  // src: GUESS (low) (next link during the scan)
+                    void** scanNext = (void**)childHead->item;  // src: GUESS (low) (next link during the scan)
                     if (childNode != nullptr) {
                         goto LAB_scan;
                     }
                     scanNode = (void**)childHead;
-                    scanNext = (void**)childHead->entry;
+                    scanNext = (void**)childHead->item;
                     while (matchNode = scanNode, scanNext != nullptr) {
                     LAB_scan:
                         if (*matchNode == child) {
                             if (matchNode == (void**)childHead) {
                                 if (childNode == nullptr) {
-                                    childHead->entry = nullptr;
+                                    childHead->item = nullptr;
                                     break;
                                 }
                                 childHead->next = childNode->next;
-                                childHead->entry = childNode->entry;
+                                childHead->item = (void *)(Struct_140238070_childHead_unk00 *)childNode->item;
                                 childNode->next = nullptr;
                                 matchNode = (void**)childNode;
                             } else {
@@ -94,11 +87,11 @@ extern "C" void sub_140238070(Struct_140238070_outerHead* outerHead /* src: GUES
                     }
                     ExtraDataList_dtor_57470(child);
                     operator_delete_sized(child, 0x20);
-                    childNode = (Struct_140238070_childHead*)outerEntry->next;
+                    childNode = outerEntry->next;
                     childHead = childNode;
                 }
             }
         }
-        outerNode = (Struct_140238070_childHead*)outerNode->next;
+        outerNode = outerNode->next;
     }
 }

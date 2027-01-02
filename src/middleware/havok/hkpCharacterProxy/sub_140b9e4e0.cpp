@@ -9,6 +9,9 @@
 // hkLocalArray-style scratch arrays {data, size, cap|flags, origData, initCap} at rsp+0x58, rsp+0x78, rbp-0x68,
 // trigger array {data, size, cap} at rsp+0x48.
 #include "types/hkStepInfo.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpRootCdPoint.h"
+#include "types/hkpCollidable.h"
 #include "types/hkLifoAllocator.h"
 #include "types/_hk.h"
 #include "types/hkpAllCdPointCollector.h"
@@ -145,53 +148,6 @@ struct Struct_140b9e4e0_dst {
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140b9e4e0_dst) == 0x40, "Struct_140b9e4e0_dst layout");
-}
-
-namespace {
-// Struct_140b9e4e0_first: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b9e4e0_first {
-    unsigned char _pad_0[0x10];
-    unsigned char normal[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float distance;                        // 1C  src: GUESS (medium)
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
-    unsigned char _pad_2C[0x4];
-    unsigned long long body;           // 30  src: GUESS (low)
-    unsigned int unk38;                 // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140b9e4e0_first) == 0x40, "Struct_140b9e4e0_first layout");
-}
-
-namespace {
-// Struct_140b9e4e0_mem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b9e4e0_mem {
-    unsigned long long shape;           // 00  src: GUESS (medium)
-    unsigned int shapeKey;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* motion;                        // 10  src: GUESS (medium)
-    unsigned long long parent;           // 18  src: GUESS (low)
-    unsigned char unk20;                // 20
-    unsigned char unk21;                // 21
-    unsigned short unk22;               // 22
-    unsigned char broadPhaseHandle[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int collisionFilterInfo;                 // 2C  src: GUESS (medium)
-    unsigned char boundingVolumeData[0x38];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int unk68;                 // 68
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140b9e4e0_mem) == 0x70, "Struct_140b9e4e0_mem layout");
-}
-
-namespace {
-// Struct_140b9e4e0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b9e4e0_s {
-    unsigned char _pad_0[0x8];
-    void* writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b9e4e0_s) == 0x20, "Struct_140b9e4e0_s layout");
 }
 
 extern "C" char DAT_14325a8e0[];  // TLS slot of the Havok monitor stream
@@ -336,19 +292,19 @@ __forceinline void InitScratch(ScratchArr* a, int n, int elemShiftOrMul, bool mu
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */, hkStepInfo* stepInfo /* src: GUESS (medium) */, clib::hkVector4f* supportVec /* src: GUESS (medium) */, Struct_140b9e4e0* moveOut /* src: GUESS (medium) */, hkpAllCdPointCollector* hitsOut /* src: GUESS (medium) */, hkpAllCdPointCollector* collector /* src: GUESS (medium) */) {
     {
-        Struct_140b9e4e0_s* s = (Struct_140b9e4e0_s*)Tls(hkMonitorStream_m_instance);
-        Struct_140b9e4e0_cur* cur = (Struct_140b9e4e0_cur*)s->writeCursor;
-        if ((char*)cur < (char*)s->bufferEnd) {
+        hkMonitorStream* s = (hkMonitorStream*)Tls(hkMonitorStream_m_instance);
+        Struct_140b9e4e0_cur* cur = (Struct_140b9e4e0_cur*)s->end;
+        if ((char*)cur < (char*)s->capacityMinusPadding) {
             cur->timerName = "LtupdateCharacter";
             cur->sectionName = "StCast";
             cur->timestamp = __rdtsc();
-            s->writeCursor = &cur->nextRecord;
+            s->end = (char *)&cur->nextRecord;
         }
     }
 
     Struct_140b9e4e0_phantom* phantom = (Struct_140b9e4e0_phantom*)*(char**)&proxy->shapePhantom;
     bool hasOut = moveOut != nullptr;
-    Struct_140b9e4e0_mem* linInput = nullptr;
+    hkpCollidable* linInput = nullptr;
 
     CastInput castIn;
     castIn.maxExtraPenetration = proxy->keepContactTolerance + proxy->keepDistance;
@@ -363,28 +319,28 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
     if (hasOut) {
         ((Struct_140b9e4e0_unk18*)moveOut->unk18)->body = 0;
         hkMemoryAllocator* router = *(hkMemoryAllocator**)&((Struct_140b9e4e0_ret*)(Tls(hkMemoryRouter_s_memoryRouter)))->heapAllocator;
-        Struct_140b9e4e0_mem* mem = (Struct_140b9e4e0_mem*)router->blockAlloc(0x70);
+        hkpCollidable* mem = (hkpCollidable*)router->blockAlloc(0x70);
         linInput = mem;
         if (mem) {
             Struct_140b9e4e0_sub* sub = (Struct_140b9e4e0_sub*)&mem->broadPhaseHandle;
-            mem->shape = *(uint64_t*)&proxy->shapePhantom->collidable.shape;
+            mem->shape = (hkpShape *)*(uint64_t*)&proxy->shapePhantom->collidable.shape;
             mem->motion = &transform[0];
             mem->parent = 0;
             mem->shapeKey = 0xFFFFFFFFu;
-            mem->unk20 = 0;
+            mem->ownerOffset = 0;
             sub->unk00 = 0;
             sub->unk04 = 0x7F00;
             sub->collisionFilterInfo = 0;
             sub->unk06 = 0xFF;
             hkpCollidable_BoundingVolumeData_ctor(&mem->boundingVolumeData);
-            mem->unk68 = 0xBF800000u;
+            mem->allowedPenetrationDepth = -1.0f;
             ((Struct_140b9e4e0_sub_2*)sub)->ownerOffset = (uint8_t)(uintptr_t)mem - (uint8_t)(uintptr_t)sub;
-            mem->unk21 = 8;
-            mem->unk22 = 0;
+            mem->forceCollideOntoPpu = 8;
+            mem->shapeSizeOnSpu = 0;
         } else {
             linInput = nullptr;
         }
-        linInput->collisionFilterInfo = proxy->shapePhantom->collidable.broadPhaseHandle.collisionFilterInfo;  // retail: no null check
+        linInput->broadPhaseHandle.collisionFilterInfo = proxy->shapePhantom->collidable.broadPhaseHandle.collisionFilterInfo;  // retail: no null check
     }
 
     TrigArr trig;
@@ -493,7 +449,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
             sIn.position = _mm_setzero_ps();
             int total = proxy->userPlanes + cons.size;
             char* inter = total ? LifoAlloc(total << 4) : nullptr;
-            Struct_140b9e4e0_first* hit = nullptr;
+            hkpRootCdPoint* hit = nullptr;
             int interCap = total | (int)0x80000000;
             __m128 vel = (*(__m128*)&proxy->velocity.x);
             sIn.velocity = vel;
@@ -559,7 +515,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
                     ScaleDistances((char*)hitsOut, sOut.position, signMask);
 
                     while (hitsOut->hits.size > 0) {
-                        Struct_140b9e4e0_first* first = (Struct_140b9e4e0_first*)hitsOut->hits.data;
+                        hkpRootCdPoint* first = (hkpRootCdPoint*)hitsOut->hits.data;
                         if (hkpCharacterProxy_findContact(proxy, first, &proxy->manifold) == 0xFFFFFFFFu) {
                             // new contact: append to the manifold (hkArray<0x40> at (char*)&proxy->manifold.data)
                             if (proxy->manifold.size == (proxy->manifold.capacityAndFlags & 0x3FFFFFFF))
@@ -567,17 +523,17 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* proxy /* src: GUESS (medium) */
                             Struct_140b9e4e0_dst* dst = (Struct_140b9e4e0_dst*)&((Struct_140b9e4e0_manifold_data_el*)proxy->manifold.data)[(intptr_t)proxy->manifold.size];
                             if (dst) {
                                 *(__m128*)dst = *(__m128*)first;
-                                (*(__m128*)&dst->normal) = *(__m128*)&first->normal;
-                                dst->unk20 = first->unk20;
-                                dst->unk28 = first->unk28;
-                                dst->body = first->body;
-                                dst->unk38 = first->unk38;
+                                (*(__m128*)&dst->normal) = *(__m128*)&first->contact.separatingNormal;
+                                dst->unk20 = (unsigned long long)first->rootCollidableA;
+                                dst->unk28 = first->shapeKeyA;
+                                dst->body = (unsigned long long)first->rootCollidableB;
+                                dst->unk38 = first->shapeKeyB;
                             }
                             ++proxy->manifold.size;
                             hkpCharacterProxy_fireContactAdded(proxy, first);
                             if (!*(uint8_t*)&proxy->refreshManifoldInCheckSupport && !hasOut)
-                                hkpCharacterProxy_addEntityOrPhantom(proxy, first->body, &proxy->bodies, &proxy->phantoms);
-                            hkpCharacterProxy_updateNearTriggerVolumes(proxy, &arrA, &arrB, &trig, first->distance);
+                                hkpCharacterProxy_addEntityOrPhantom(proxy, (unsigned long long)first->rootCollidableB, &proxy->bodies, &proxy->phantoms);
+                            hkpCharacterProxy_updateNearTriggerVolumes(proxy, &arrA, &arrB, &trig, first->contact.separatingNormal.w);
                             hit = first;
                             break;
                         }

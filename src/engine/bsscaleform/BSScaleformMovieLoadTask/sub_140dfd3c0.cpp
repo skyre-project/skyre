@@ -1,13 +1,6 @@
 // name: BSTScatterTable::Insert  // src: GUESS (confidence: medium) (rehash-if-needed on count/mask, chained buckets with next-index links, value refcount, calls resize )
 // hash-table insert (chained, refcounted value): rehash-if-needed, place key/value at hashed slot
-
-namespace {
-// Struct_140dfd3c0_unk00: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_140dfd3c0_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140dfd3c0_newNode: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 6 accesses, class not known)
@@ -26,15 +19,6 @@ struct Struct_140dfd3c0_buckets_el {
     unsigned long long chainNext;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfd3c0_buckets_el) == 0x18, "Struct_140dfd3c0_buckets_el layout");
-}
-
-namespace {
-// Struct_140dfd3c0_buckets_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dfd3c0_buckets_2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dfd3c0_buckets_2) == 0x10, "Struct_140dfd3c0_buckets_2 layout");
 }
 
 namespace {
@@ -70,7 +54,7 @@ extern "C" int* sub_140dfd3c0(Struct_140dfd3c0_table* table /* src: GUESS (mediu
     int* result;  // src: GUESS (medium)
     u64* hdr = (u64*)table->buckets;
     if (table->buckets) {
-        u64 oldMask = ((Struct_140dfd3c0_unk00*)hdr)->sizeMask;  // src: GUESS (medium)
+        u64 oldMask = ((GHashSetBase__TableType*)hdr)->SizeMask;  // src: GUESS (medium)
         if (5ULL * hdr[0] > (u64)(4 * oldMask + 4)) {
             u64 newBucketCount = 2 * oldMask + 2;  // src: GUESS (medium)
             BSTHashMap_Resize_00d10(table, ctx, newBucketCount);
@@ -78,10 +62,10 @@ extern "C" int* sub_140dfd3c0(Struct_140dfd3c0_table* table /* src: GUESS (mediu
     } else {
         BSTHashMap_Resize_00d10(table, ctx, 8);
     }
-    Struct_140dfd3c0_buckets_2* buckets = (Struct_140dfd3c0_buckets_2*)table->buckets;  // src: GUESS (medium)
-    u64 index = key & buckets->sizeMask;  // src: GUESS (medium)
+    GHashSetBase__TableType* buckets = (GHashSetBase__TableType*)table->buckets;  // src: GUESS (medium)
+    u64 index = key & buckets->SizeMask;  // src: GUESS (medium)
     ++*(u64*)buckets;
-    buckets = (Struct_140dfd3c0_buckets_2*)table->buckets;
+    buckets = (GHashSetBase__TableType*)table->buckets;
     u64* node = (u64*)((Struct_140dfd3c0_buckets_el*)buckets)[index].unk00;  // src: GUESS (medium)
     u64 nodeNext = ((Struct_140dfd3c0_node*)node)->chainNext;  // src: GUESS (medium)
     if (nodeNext == (u64)-2) {
@@ -96,7 +80,7 @@ extern "C" int* sub_140dfd3c0(Struct_140dfd3c0_table* table /* src: GUESS (mediu
     } else {
         u64 probe = index;  // src: GUESS (medium)
         do {
-            probe = buckets->sizeMask & (probe + 1);
+            probe = buckets->SizeMask & (probe + 1);
         } while (((Struct_140dfd3c0_buckets_el*)buckets)[probe].chainNext != (u64)-2);
         u64* newNode = (u64*)((Struct_140dfd3c0_buckets_el*)buckets)[probe].unk00;  // src: GUESS (medium)
         u64 homeIndex = ((Struct_140dfd3c0_node*)node)->homeBucket;  // src: GUESS (medium)

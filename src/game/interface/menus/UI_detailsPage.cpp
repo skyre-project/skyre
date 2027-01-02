@@ -12,7 +12,6 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void Sizing_mpSizer_DeleteAllChildren(UI_bottomBar* self);  // 1415e6ae0
 
 // sub_1415cc150  name: UI_detailsPage::~UI_detailsPage  // src: GUESS (confidence: medium) (resets vtable first, releases owned entries, then tail-calls the base-class destructor)
-// sub_1415cc150: UI_detailsPage destructor body (vtable reset, releases, base dtor tail call)
 void UI_detailsPage::Destruct() {
     SKD_FN(1415cc150);
     // reset vtable first so nothing virtual runs during teardown

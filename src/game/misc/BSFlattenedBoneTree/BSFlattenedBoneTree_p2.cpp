@@ -2,6 +2,8 @@
 // Layout: types/BSFlattenedBoneTree.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFlattenedBoneTree.cpp.
 #include "types/Struct_140ef4e10.h"
+#include "types/NiRefObject.h"
+#include "types/BSFlattenedBoneRef.h"
 #include "types/MemoryManager.h"
 #include "types/NiNode.h"
 #include "types/BSFlattenedBoneTree.h"
@@ -14,18 +16,12 @@
 #include <emmintrin.h>
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/Struct_BSFlattenedBoneTree_boneEntries_el.h"
 #include "free_global_block.h"
 #include "types/_nested.h"
 
-namespace {
-// Struct_140ef4a40_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140ef4a40_unk10_el {
-    unsigned char unk00[0x10];          // 00
-    long long next;                    // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140ef4f50_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -33,24 +29,6 @@ struct Struct_140ef4f50_entries {
     unsigned char _pad_0[0x70];
     char* linkedNode;  // 70  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140ef54c0_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ef54c0_entries_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ef54c0_entries_2) == 0x10, "Struct_140ef54c0_entries_2 layout");
-}
-
-namespace {
-// Struct_140ef5580_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ef5580_base {
-    unsigned char _pad_0[0x78];
-    unsigned char boneName[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ef5580_base) == 0x80, "Struct_140ef5580_base layout");
 }
 
 namespace {
@@ -69,15 +47,6 @@ struct Struct_140ef54c0_entries {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140ef54c0_entries) == 0x18, "Struct_140ef54c0_entries layout");
-}
-
-namespace {
-// Struct_140ef4030_dstInner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ef4030_dstInner {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ef4030_dstInner) == 0x8, "Struct_140ef4030_dstInner layout");
 }
 
 namespace {
@@ -118,7 +87,6 @@ struct Struct_140ef4f50_entry {
 static_assert(sizeof(Struct_140ef4f50_entry) == 0x70, "Struct_140ef4f50_entry layout");
 }
 struct BSStringPool__Entry;
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" char BSTScatterTable_Insert_f51b0(char* self, unsigned long long* key, unsigned* value);  // 140ef51b0
@@ -179,15 +147,6 @@ struct ScatterTable {
     ScatterEntry* entries;
 };
 
-}
-namespace {
-// Struct_140ef4a40_chainNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ef4a40_chainNode {
-    long long key;                    // 00  src: GUESS (medium)
-    long long index;                    // 08  src: GUESS (low)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ef4a40_chainNode) == 0x18, "Struct_140ef4a40_chainNode layout");
 }
 namespace {
 // Struct_140ef4af0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -267,15 +226,6 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 struct NiNode;
 // Opaque_140ef4930_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef4930_key;
-namespace {
-// Struct_140ef4930_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ef4930_out {
-    long long baseObj;                  // 00  // src: FO4_PDB (confidence: medium) (BSFlattenedBoneRef::spBaseObj)
-    unsigned int bone;                  // 08  // src: FO4_PDB (confidence: medium) (BSFlattenedBoneRef::iBone)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140ef4930_out) == 0x10, "Struct_140ef4930_out layout");
-}
 extern "C" unsigned long long sub_140ef5350(NiNode*, void*);
 namespace {
 // Struct_140ef5080_slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -342,7 +292,7 @@ struct Handle141536850 {
 // sub_140ef4030: clones an object's 0x80-stride element array, scatter table, and remaps cloned element pointers.
 void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (medium) */, Opaque_140ef4030_ctx* ctx /* src: GUESS (medium) */) {
     SKD_FN(140ef4030);
-    BSFlattenedBoneTree* const self_ = (BSFlattenedBoneTree*)this;
+    BSFlattenedBoneTree* const self_ = this;
     if (!dst) {
         return;
     }
@@ -358,7 +308,7 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (me
     unsigned tmpHash = 0;
 
     if (srcTbl != dstTbl) {
-        Struct_140ef4030_dstInner* dstInner = (Struct_140ef4030_dstInner*)SCATTER_BODY(&dst->boneMap);
+        clib::BSTScatterTableBody* dstInner = SCATTER_BODY(&dst->boneMap);
         ScatterEntry* p = dstTbl->entries;
         if (p) {
             uint32_t n = dstTbl->cap;
@@ -432,24 +382,7 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (me
             uint64_t key = (uint64_t)destElement->ptr;
             if (key) {
                 uint64_t mapped = 0;
-                BSCRC32_CRC_8Bytes(&tmpHash, key);
-                ScatterTable* ctxTbl = (ScatterTable*)ctx;
-                ScatterEntry* base = ctxTbl->entries;
-                if (base) {
-                    ScatterEntry* cur = base + (tmpHash & (ctxTbl->cap - 1));
-                    if (cur->next != nullptr) {
-                        for (;;) {
-                            if (cur->key == key) {
-                                mapped = cur->val;
-                                break;
-                            }
-                            cur = cur->next;
-                            if (cur == ctxTbl->sentinel) {
-                                break;
-                            }
-                        }
-                    }
-                }
+                hash_map::TableOf<uint64_t, uint64_t>(*((ScatterTable*)ctx)).GetAt(key, mapped);
                 ((Elem*)(*(char**)&dst->boneEntries + off))->ptr = (void*)mapped;
             }
             ++idx;
@@ -465,22 +398,12 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* dst /* src: GUESS (me
 int BSFlattenedBoneTree::GetBoneIndex(Struct_14069e080* key /* src: GUESS (medium) */) {
     SKD_FN(140ef4a40);
     int result = -1;  // src: GUESS (high) (default return when not found)
-    unsigned hash[2];  // src: GUESS (medium) (64-bit key hash output)
-    BSCRC32_CRC_8Bytes(hash, (long long)key->unk00);
-    char* bucketArray = (char*)this->boneMap.entries;  // src: GUESS (medium) (bucket storage base)
-    if (bucketArray != 0) {
-        unsigned long long bucketIndex = (unsigned long long)(this->boneMap.capacity - 1u & hash[0]);  // src: GUESS (medium) (masked hash index)
-        Struct_140ef4a40_chainNode* chainNode = (Struct_140ef4a40_chainNode*)&((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex];  // src: GUESS (medium) (current chain node)
-        if (((Struct_140ef4a40_unk10_el*)bucketArray)[bucketIndex].next != 0) {
-            while (chainNode->key != (long long)key->unk00) {
-                chainNode = (Struct_140ef4a40_chainNode*)chainNode->next;
-                if ((long long*)chainNode == (long long*)this->boneMap.sentinel) return -1;
-            }
-            int storedIndex = (int)chainNode->index;  // src: GUESS (medium) (index stored with matching key)
-            if (-1 < storedIndex) {
-                result = -1;
-                if (storedIndex < (int)this->numBones) result = storedIndex;
-            }
+    long long value;
+    if (hash_map::TableOf<hash_map::StringKey, long long>(this->boneMap).Find(*(const hash_map::StringKey*)&key->unk00, value)) {
+        int storedIndex = (int)value;  // src: GUESS (medium) (index stored with matching key)
+        if (-1 < storedIndex) {
+            result = -1;
+            if (storedIndex < (int)this->numBones) result = storedIndex;
         }
     }
     return result;
@@ -642,7 +565,7 @@ void BSFlattenedBoneTree::ReleaseEntries() {
             do {
                 --remaining;
                 if (entries->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_f5710)(entries, (char*)((Struct_140ef54c0_entries_2*)entries)->unk08);
+                    ((void (*)(void*, void*))EmptyFunction_f5710)(entries, (char*)&((NiRefObject*)entries)->_refCount);
                     entries->unk10 = 0;
                     BSFixedString_Release((clib::BSFixedString*)entries);  // retail 0x140ef550f: rcx = rbx = the entry (key string at +0)
                 }
@@ -664,7 +587,7 @@ void BSFlattenedBoneTree::ReleaseEntries() {
 // sub_140ef5580: array-cookie deleting destructor helper (bit1 = array dtor, bit0 = free); returns block base.
 void* BSFlattenedBoneTree::DeletingDtor_140ef5580(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ef5580);
-    Struct_140ef5580_base* base = (Struct_140ef5580_base*)this;  // src: GUESS (medium) object start, element count stored 8 bytes before
+    BSFlattenedBoneTree* base = this;  // src: GUESS (medium) object start, element count stored 8 bytes before
     if (flags & 2) {
         // array case: count cookie lives at base - 8
         CRT_EHVectorDestructorIterator(base, 0x80, *(unsigned long long*)((char*)base - 8), sub_140ef5070);  // src: GUESS (low)
@@ -673,7 +596,7 @@ void* BSFlattenedBoneTree::DeletingDtor_140ef5580(unsigned int flags /* src: GUE
         return (char*)base - 8;
     } else {
         // single case: destroy the member at +0x78 only
-        BSFixedString_Release((clib::BSFixedString*)&base->boneName);
+        BSFixedString_Release((clib::BSFixedString*)&base->local.scale);
         if (flags & 1)
             operator_delete_sized(base, 0x80);
         return base;  // src: GUESS (low)
@@ -687,7 +610,7 @@ void* BSFlattenedBoneTree::DeletingDtor_140ef5580(unsigned int flags /* src: GUE
 bool BSFlattenedBoneTree::GetBoneByName(BSFlattenedBoneTree* self /* src: GUESS (low) */, void* key__p, void* out__p) {
     SKD_FN(140ef4930);
     Opaque_140ef4930_key* key /* src: GUESS (medium) */ = (Opaque_140ef4930_key*)key__p;
-    Struct_140ef4930_out* out /* src: GUESS (medium) */ = (Struct_140ef4930_out*)out__p;
+    BSFlattenedBoneRef* out /* src: GUESS (medium) */ = (BSFlattenedBoneRef*)out__p;
     struct {
         void* key;
         long long val;
@@ -698,7 +621,7 @@ bool BSFlattenedBoneTree::GetBoneByName(BSFlattenedBoneTree* self /* src: GUESS 
     query.key = key;
     sub_140ef5350(self, &query);
     out->bone = query.tag;
-    out->baseObj = query.val;
+    out->baseObj = (void *)query.val;
     return query.val != 0;
 }
 

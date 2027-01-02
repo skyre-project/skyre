@@ -254,7 +254,6 @@ long long BGSStoryManager::AddEventNode(long long registeredEvent /* src: GUESS 
 }
 
 // sub_1405340e0  name: BGSStoryManager::~BGSStoryManager  // src: COMMUNITY (CrashLogger; the code agrees: writes BGSStoryManager vtable, frees members, clears singleton)
-// sub_1405340e0: destructor-like teardown; resets vtable, releases +0x58 and +0x48 members, runs sub_1405350d0 on +0x20.
 void BGSStoryManager::dtor() {
     SKD_FN(1405340e0);
     // Read the owned block first; the vtable is overwritten below.

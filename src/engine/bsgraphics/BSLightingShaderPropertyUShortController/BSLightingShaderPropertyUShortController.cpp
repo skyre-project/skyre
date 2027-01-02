@@ -105,7 +105,6 @@ void BSLightingShaderPropertyUShortController::SaveBinary_14157b270(NiStream* ct
 }
 
 // sub_14157b390  name: BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController  // src: FO4_PDB (BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController, name bridge: our GUESS name, sim 0.95, call graph consistent)
-// BSLightingShaderPropertyUShortController ctor: base ctor, set vtable, return this
 BSLightingShaderPropertyUShortController* BSLightingShaderPropertyUShortController::Construct() {
     SKD_FN(14157b390);
     this->NiFloatInterpController::Construct();

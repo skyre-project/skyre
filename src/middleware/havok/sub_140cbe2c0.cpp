@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cbe2c0: flag-dispatched pair/value combine (0x20 / 0x10 / default paths).
 #include <windows.h>
+#include "types/hkDataWorldCloner.h"
 #include <intrin.h>
 
 namespace {
@@ -32,9 +33,8 @@ extern "C" char* hkDataArray_dtor(char* a);  // 140c5b120
 extern "C" void hkDataWorldCloner_copyArray(void* a, char* b, char* c, int d);  // 140cbdcf0
 extern "C" long long CopyValue_bed30(void* self, char* to, char* from);  // 140cbed30
 
-struct Opaque_140cbe2c0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" long long sub_140cbe2c0(Opaque_140cbe2c0_a1* clonerObj /* src: GUESS (low) */, char* object /* src: GUESS (low) */, char* sourceObject /* src: GUESS (medium) */, Struct_140cbe2c0_a4* memberInfo /* src: GUESS (medium) */) {
+extern "C" long long sub_140cbe2c0(hkDataWorldCloner* clonerObj /* src: GUESS (low) */, char* object /* src: GUESS (low) */, char* sourceObject /* src: GUESS (medium) */, Struct_140cbe2c0_a4* memberInfo /* src: GUESS (medium) */) {
     __m128i arrayBuf, memberHandle;
     char buffer[16];
     long long arrayHandle;

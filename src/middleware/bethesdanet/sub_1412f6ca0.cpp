@@ -2,16 +2,8 @@
 // Calls sub_1412f5e40 with a shared_ptr from sub_141305700 and a tick stamp, then releases the pointer and control block; returns a1.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
-namespace {
-// Struct_1412f6ca0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f6ca0_c {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f6ca0_c) == 0x10, "Struct_1412f6ca0_c layout");
-}
 extern "C" long long DAT_1420da488;
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
@@ -57,12 +49,12 @@ extern "C" long long sub_1412f6ca0(long long self /* src: GUESS (medium) */, lon
         if (fn)
             ((void (*)(long long))fn)(b.v15);
     }
-    Struct_1412f6ca0_c* c = (Struct_1412f6ca0_c*)sp.ctrl;
+    std__Ref_count_base* c = (std__Ref_count_base*)sp.ctrl;
     if (c) {
         if (_InterlockedExchangeAdd((volatile long*)&c->useCount, -1) == 1) {
             (*(void (**)(void*))(c->vtbl))(c);
             if (_InterlockedExchangeAdd((volatile long*)&c->weakCount, -1) == 1)
-                (*(void (**)(void*))((c->vtbl) + 8))(c);
+                (*(void (**)(void*))(((char *)c->vtbl) + 8))(c);
         }
     }
     crt_security_check_cookie(cookie ^ (unsigned long long)&cookie);

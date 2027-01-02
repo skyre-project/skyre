@@ -42,18 +42,6 @@ static_assert(sizeof(Struct_1402e0c70_parent_2) == 0x28, "Struct_1402e0c70_paren
 }
 
 namespace {
-// Struct_1402e0c70_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e0c70_parent {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x44];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402e0c70_parent) == 0x78, "Struct_1402e0c70_parent layout");
-}
-
-namespace {
 // Struct_1402e0c70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e0c70_this {
     unsigned char _pad_0[0x13];
@@ -234,7 +222,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
     if (mask & flags) {
         ExtraDataList_LoadGame((char*)&this->extraList, (char*)buf);
         char tmp[8];
-        Struct_1402e0c70_parent* parent = 0;
+        TESObjectREFR* parent = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ExtraDataList_GetAshPileRef((char*)&this->extraList, tmp), &parent);
         if (parent) {
             unsigned id;
@@ -255,8 +243,8 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
             DebugPrint_Stripped_c9850(5, str_FoundReferenceHandleExtraOnInvalidSRefSX, typeName, refName, formId);
             BaseExtraList_RemoveExtraByType((char*)&this->extraList, 0x1c);
         }
-        if (parent && (_InterlockedDecrement((volatile long*)&parent->refCount) & 0x3ff) == 0)
-            ((NiRefObject*)&parent->handleRefBase)->DeleteThis();
+        if (parent && (_InterlockedDecrement((volatile long*)&parent->_refCount) & 0x3ff) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*parent))->DeleteThis();
         flags = buf->changeFlags;
     }
 

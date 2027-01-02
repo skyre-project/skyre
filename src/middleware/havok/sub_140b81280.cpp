@@ -6,6 +6,8 @@
 #include <emmintrin.h>
 #include "global_names.h"  // global names
 #include "types/hkpEndOfStepCallbackUtil.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "second_base.h"
 
 namespace {
@@ -22,50 +24,6 @@ struct Struct_140b81280_unk10 {
     void* unk08;                        // 08
     int unk10;                          // 10
 };
-}
-
-namespace {
-// Struct_140b81280_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b81280_v23 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b81280_v23) == 0x18, "Struct_140b81280_v23 layout");
-}
-
-namespace {
-// Struct_140b81280_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b81280_v3 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b81280_v3) == 0x18, "Struct_140b81280_v3 layout");
-}
-
-namespace {
-// Struct_140b81280_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b81280_result {
-    unsigned char _pad_0[0x8];
-    void* monitorEntry;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b81280_result) == 0x20, "Struct_140b81280_result layout");
-}
-
-namespace {
-// Struct_140b81280_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b81280_value {
-    unsigned char _pad_0[0x8];
-    void* current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b81280_value) == 0x20, "Struct_140b81280_value layout");
 }
 
 struct ArrData;
@@ -87,13 +45,13 @@ extern "C" void hkpEndOfStepCallbackUtil_mergeSortedCollisions(char* a, char* b)
 extern "C" void* sub_140b81280(void* basePart) {
     const WholeObject<hkpEndOfStepCallbackUtil, 0x10> self(basePart);  // called through the hkpWorldPostSimulationListener part at 10
     unsigned char less = 0;  // HARMLESS: empty comparator by value (retail reads its never-written rcx home slot [rsp+40h])
-    Struct_140b81280_value* value = (Struct_140b81280_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b81280_v3* unk08 = (Struct_140b81280_v3*)value->current;
-    if ((char*)unk08 < (char*)value->end) {
-        unk08->name = str_TtEndOfStepCbs;
+    hkMonitorStream* value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)value->end;
+    if ((char*)unk08 < (char*)value->capacityMinusPadding) {
+        unk08->name = (const char *)str_TtEndOfStepCbs;
         unsigned long long t = __rdtsc();
-        unk08->timestamp = t;
-        value->current = &unk08->next;
+        unk08->timeStamp = t;
+        value->end = (char *)&unk08->next;
     }
     hkpEndOfStepCallbackUtil_cancelAddedAndRemoved((char*)&self->removedCollisions, (char*)&self->newCollisions, value);
     sub_140b81660((char*)&self->removedCollisions, (char*)&self->collisions);
@@ -144,14 +102,14 @@ extern "C" void* sub_140b81280(void* basePart) {
         } while (remaining);
     }
     self->sequenceNumber = 0;
-    Struct_140b81280_result* result = (Struct_140b81280_result*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     void* ret = result;
-    Struct_140b81280_v23* monitorEntry = (Struct_140b81280_v23*)result->monitorEntry;
-    if ((char*)monitorEntry < (char*)result->end) {
-        monitorEntry->name = str_Et;
+    hkMonitorStream__TimerCommand* monitorEntry = (hkMonitorStream__TimerCommand*)result->end;
+    if ((char*)monitorEntry < (char*)result->capacityMinusPadding) {
+        monitorEntry->name = (const char *)str_Et;
         unsigned long long t2 = __rdtsc();
-        monitorEntry->timestamp = t2;
-        result->monitorEntry = &monitorEntry->next;
+        monitorEntry->timeStamp = t2;
+        result->end = (char *)&monitorEntry->next;
         ret = (void*)t2;
     }
     return ret;

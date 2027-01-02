@@ -18,7 +18,7 @@ extern "C" char DAT_1418610e8[];
 extern "C" char DAT_1418e7bc8[];
 
 // sub_1403892b0  name: ConcreteFormFactory<BGSAssociationType,123>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<BGSAssociationType,123> -> IFormFactory into its object in this order (RTTI))
-// FormFactory<BGSAssociationType,123> scalar teardown: set vptrs, base teardown, optional free(this,0x10).
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403892b0(char freeFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403892b0);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<123, ConcreteFormFactory_BGSAssociationType_123_vftable>*)this)->DeletingDestructor(freeFlag);
@@ -44,21 +44,21 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403931f0(char fl
 }
 
 // sub_1403a4520  name: ConcreteObjectFormFactory<BGSRelationship,121,80,5>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1403a4520: ConcreteFormFactory<BGSRelationship,121> ctor/deleting-dtor body; optional free of size 0x10
+// sub_1403a4520: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSRelationship(unsigned int freeFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403a4520);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<121, ConcreteFormFactory_BGSRelationship_121_vftable>*)this)->DeletingDestructor(freeFlag);
 }
 
 // sub_1403aeaf0  name: ConcreteFormFactory<BGSVoiceType,98>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<BGSVoiceType,98> -> IFormFactory into its object in this order (RTTI))
-// sub_1403aeaf0: ConcreteFormFactory<BGSVoiceType,98> ctor; sets vtables, optional delete on flag bit 0, returns this
+// sub_1403aeaf0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403aeaf0(unsigned char flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403aeaf0);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<98, ConcreteFormFactory_BGSVoiceType_98_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_1403b26e0  name: ConcreteFormFactory<TESClass,10>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<TESClass,10> -> IFormFactory into its object in this order (RTTI))
-// ctor: ConcreteFormFactory<TESClass,10> -> IFormFactory vtable, optional sized free when flags&1
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::ConcreteFormFactory_1403b26e0(char flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403b26e0);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<10, ConcreteFormFactory_TESClass_10_vftable>*)this)->DeletingDestructor(flags);

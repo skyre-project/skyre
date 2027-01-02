@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
@@ -15,8 +16,7 @@ struct CombatPathingGoalPolicyRetreat {
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medium) */); // sub_1408ee6e0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408ee740
 
-    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];                // 0C
+    clib::NiPoint3 location;                  // 00  src: FO4_PDB (confidence: medium) CombatPathingGoalPolicyRetreat::Location
+    float minDistance;                        // 0C  src: FO4_PDB (confidence: medium) CombatPathingGoalPolicyRetreat::fMinDistance
 };
-static_assert(offsetof(CombatPathingGoalPolicyRetreat, unk0C) == 0xC, "CombatPathingGoalPolicyRetreat layout");
+static_assert(sizeof(CombatPathingGoalPolicyRetreat) == 0x10, "CombatPathingGoalPolicyRetreat layout");

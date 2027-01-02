@@ -209,7 +209,7 @@ void FxDelegate::Callback(GFxMovieView* movieView /* src: GUESS (high) */, const
 }
 
 // sub_14117b270  name: FxDelegate::~FxDelegate  // src: COMMONLIB (vtable slot 0x0: virtual ~FxDelegate() = default)
-// Scalar deleting dtor for GFxState-derived object: base dtors, vtable reset, conditional free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 FxDelegate* FxDelegate::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14117b270);
     sub_14117b0c0((void**)this + 3);  // src: GUESS (low)

@@ -1,6 +1,8 @@
 // hkaSplineCompressedAnimation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkaSplineCompressedAnimation.h
 #include "types/Struct_140c4ca40.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkaSplineCompressedAnimation.h"
 #include <windows.h>
 #include <intrin.h>
@@ -15,49 +17,6 @@ struct Struct_DAT_14325a8d0_el {
 };
 }
 
-namespace {
-// Struct_140c4ca40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c4ca40_cur {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c4ca40_cur) == 0x18, "Struct_140c4ca40_cur layout");
-}
-
-namespace {
-// Struct_140c4ca40_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c4ca40_curEnd {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c4ca40_curEnd) == 0x18, "Struct_140c4ca40_curEnd layout");
-}
-
-namespace {
-// Struct_140c4ca40_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c4ca40_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c4ca40_tls) == 0x20, "Struct_140c4ca40_tls layout");
-}
-
-namespace {
-// Struct_140c4ca40_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c4ca40_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c4ca40_tlsEnd) == 0x20, "Struct_140c4ca40_tlsEnd layout");
-}
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 extern "C" unsigned long long hkaSplineCompressedAnimation_sampleRotation(void* self, float time, int quantizedTime, int mask, int type, unsigned long long* dataInOut, unsigned long long out);  // 140c4d720
@@ -82,12 +41,12 @@ long long hkaSplineCompressedAnimation::sampleTracks_140c4ca00(long long a2, lon
 // sub_140c4ca40: samples spline-compressed transform and float tracks at time time
 void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float time /* src: GUESS (medium) */, unsigned int maxTransforms /* src: GUESS (medium) */, char* transformOut /* src: GUESS (medium) */, unsigned int maxFloats /* src: GUESS (medium) */, float* floatOut /* src: GUESS (medium) */) {
     SKD_FN(140c4ca40);
-    Struct_140c4ca40_tls* tls = (Struct_140c4ca40_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4ca40_cur* cur = (Struct_140c4ca40_cur*)tls->timerCursor;
-    if ((uint64_t)cur < tls->timerEnd) {
-        cur->label = "TtSampleSpline";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = "TtSampleSpline";
         cur->timeStamp = __rdtsc();
-        tls->timerCursor = (uint64_t)&cur->unk10;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     int numFrames = this->getNumOriginalFrames();
@@ -159,12 +118,12 @@ void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float time /* s
         }
     }
 
-    Struct_140c4ca40_tlsEnd* tlsEnd = (Struct_140c4ca40_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4ca40_curEnd* curEnd = (Struct_140c4ca40_curEnd*)tlsEnd->timerCursor;
-    if ((uint64_t)curEnd < tlsEnd->timerEnd) {
-        curEnd->label = str_Et;
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
+        curEnd->name = (const char *)str_Et;
         curEnd->timeStamp = __rdtsc();
-        tlsEnd->timerCursor = (uint64_t)&curEnd->unk10;
+        tlsEnd->end = (char *)(uint64_t)&curEnd->next;
     }
 }
 

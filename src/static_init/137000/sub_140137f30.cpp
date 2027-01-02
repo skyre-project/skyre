@@ -1,55 +1,76 @@
 // name: std::vector<T>::_Emplace_reallocate  // src: GUESS (confidence: high) (grows capacity 1.5x, checks 2^61-1 max, places the value at `where`, memmoves head and tail, frees o)
 // sub_140137f30 -- std::vector<8-byte T>::_Emplace_reallocate(where, val): grow by 1.5x (length_error at 2^61-1 elements),
 // place `*val` at `where`, memmove the head/tail across, free the old block and return the address of the new element.
+#include <memory>
+#include <stdlib.h>
+#include "skd_ints.h"
 #include "field_vcall_array_lock_bit_helpers.h"
-extern "C" void operator_delete_sized(void*, size_t);  // 1415a743c
-extern "C" void* MemoryManager_AllocAligned_0ec50(size_t);  // 14010ec50
-extern "C" void* crt_memmove(void*, const void*, size_t);  // 1415a97f2
-extern "C" __declspec(noreturn) void ThrowVectorTooLongError_38110();
-extern "C" long long sub_140137f30(long long* v, char* where, long long* val) {
-  long long first = v[0];
-  long long idx = (long long)(where - first) >> 3;
-  long long size = (v[1] - first) >> 3;
-  if (size == 0x1fffffffffffffffll) ThrowVectorTooLongError_38110();
-  unsigned long long cap = (unsigned long long)(v[2] - first) >> 3;
-  unsigned long long newSize = (unsigned long long)size + 1;
-  unsigned long long newCap = newSize;
-  if (cap <= 0x1fffffffffffffffull - (cap >> 1)) {
-    newCap = (cap >> 1) + cap;
-    if (newCap < newSize) newCap = newSize;
-  }
-  size_t bytes = newCap * 8;
-  if (newCap > 0x1fffffffffffffffull) bytes = (size_t)-1;
-  char* nd = (char*)MemoryManager_AllocAligned_0ec50(bytes);
-  *(long long*)(nd + idx * 8) = *val;
-  char* src = (char*)v[0];
-  char* dst2;
-  char* mid;
-  size_t tail;
-  if (where == (char*)v[1]) {
-    tail = (size_t)(v[1] - (long long)src);
-    dst2 = nd;
-    mid = src;
-  } else {
-    crt_memmove(nd, src, (size_t)(where - src));
-    tail = (size_t)(v[1] - (long long)where);
-    dst2 = nd + (idx + 1) * 8;
-    mid = where;
-  }
-  crt_memmove(dst2, mid, tail);
-  long long p = v[0];
-  if (p != 0) {
-    unsigned long long b = (unsigned long long)(v[2] - p) & ~7ull;
-    long long base = p;
-    if (b >= 0x1000) {
-      base = *(long long*)(p - 8);
-      b += 0x27;
-      if ((unsigned long long)((p - base) - 8) > 0x1f) _invalid_parameter_noinfo_noreturn();
+
+// Opaque_140137f30_where: an object the code only passes on; src: SHAPE (class not known)
+struct Opaque_140137f30_where;
+
+extern "C" void* MemoryManager_AllocAligned_0ec50(unsigned long long bytes);  // 14010ec50: operator new
+extern "C" void operator_delete_sized(void* p, unsigned long long bytes);  // 1415a743c: sized operator delete
+extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2: memmove
+extern "C" __declspec(noreturn) void ThrowVectorTooLongError_38110();  // std::_Xlength_error
+
+typedef unsigned long long uptr_;
+// MSVC 14.16 STL _Adjust_manually_vector_aligned (blocks >= 0x1000 bytes carry the real pointer 8 bytes below)
+static __forceinline void AdjustAligned(void*& p /* src: GUESS (medium) */, unsigned long long& bytes /* src: GUESS (medium) */) {
+    bytes += 0x27;
+    uptr_ container = *((uptr_*)p - 1);  // src: GUESS (medium)
+    uptr_ delta = (uptr_)p - container;  // src: GUESS (medium)
+    if (!(delta >= 8 && delta <= 0x27)) _invalid_parameter_noinfo_noreturn();
+    p = (void*)container;
+}
+
+struct Vec14011d870 {
+    unsigned long long* first;
+    unsigned long long* last;
+    unsigned long long* end;
+};
+
+// body: MUDCRAB (unmapped/support/Obj5847f0.cpp)
+extern "C" long long sub_140137f30(long long* v /* src: GUESS (medium) */, Opaque_140137f30_where* where /* src: GUESS (medium) */, u64* val /* src: GUESS (medium) */) {
+    void**& myFirst = *(void***)&v[0];
+    void**& myLast = *(void***)&v[1];
+    void**& myEnd = *(void***)&v[2];
+    void** const at = (void**)where;
+    const size_t maxSize = static_cast<size_t>(-1) / sizeof(void*);
+    const size_t whereOff = static_cast<size_t>(at - myFirst);
+    const size_t oldSize = static_cast<size_t>(myLast - myFirst);
+    if (oldSize == maxSize)
+        ThrowVectorTooLongError_38110();
+    const size_t newSize = oldSize + 1;
+    const size_t oldCapacity = static_cast<size_t>(myEnd - myFirst);
+    size_t newCapacity;
+    if (oldCapacity > maxSize - oldCapacity / 2) {
+        newCapacity = newSize;
+    } else {
+        newCapacity = oldCapacity + oldCapacity / 2;
+        if (newCapacity < newSize)
+            newCapacity = newSize;
     }
-    operator_delete_sized((void*)base, b);
-  }
-  v[0] = (long long)nd;
-  v[1] = (long long)nd + (long long)newSize * 8;
-  v[2] = (long long)(newCap * 8 + (unsigned long long)nd);
-  return v[0] + idx * 8;
+    size_t bytes = newCapacity * sizeof(void*);
+    if (newCapacity > maxSize)
+        bytes = static_cast<size_t>(-1);  // the allocator then fails the request
+    void** const newVec = static_cast<void**>(MemoryManager_AllocAligned_0ec50(bytes));
+    newVec[whereOff] = *(void**)val;
+    if (at == myLast) {
+        std::uninitialized_copy(myFirst, myLast, newVec);
+    } else {
+        std::uninitialized_copy(myFirst, at, newVec);
+        std::uninitialized_copy(at, myLast, newVec + whereOff + 1);
+    }
+    if (myFirst) {
+        void* block = myFirst;
+        unsigned long long blockBytes = static_cast<size_t>(myEnd - myFirst) * sizeof(void*);
+        if (blockBytes >= 0x1000)
+            AdjustAligned(block, blockBytes);
+        operator_delete_sized(block, blockBytes);
+    }
+    myFirst = newVec;
+    myLast = newVec + newSize;
+    myEnd = newVec + newCapacity;
+    return (long long)(myFirst + whereOff);
 }

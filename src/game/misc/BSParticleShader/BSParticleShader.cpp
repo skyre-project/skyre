@@ -92,18 +92,14 @@ BSParticleShader* BSParticleShader::Construct() {
 }
 
 // sub_141579850  name: BSParticleShader::~BSParticleShader  // src: FO4_PDB (order: between 1415797f0 and 14157a6a0; position, no other candidate close, 1 direct neighbour paired; FO4 size 59, here 80)
-void** BSParticleShader::Destruct() {
+void** BSParticleShader::Destruct() noexcept {
     SKD_FN(141579850);
     // Install this class's vtables before running the base-class teardown.
     (*(void**)this) = BSParticleShader_vftable;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSParticleShader_vftable_NiBoneMatrixSetterI;
     this->__vftable_BSReloadShaderI_ = BSParticleShader_vftable_BSReloadShaderI;
     g_BSParticleShader_ptr = 0;
-    try {
-        this->DeleteShaders();
-    } catch (...) {
-        throw;
-    }
+    this->DeleteShaders();
     return this->BSShader::Destruct();
 }
 

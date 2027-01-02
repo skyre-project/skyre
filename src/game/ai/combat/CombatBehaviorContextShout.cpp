@@ -1,6 +1,8 @@
 // CombatBehaviorContextShout: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorContextShout.h
 #include "types/CombatBehaviorContextShout.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1408d0b00.h"
 #include "types/CombatInventoryItemMagicT.h"
@@ -19,25 +21,6 @@ struct Struct_1408d0b00_unk158 {
     Struct_1408d0b00_info* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408d0b00_unk158) == 0x28, "Struct_1408d0b00_unk158 layout");
-}
-namespace {
-struct Struct_1408d0b00_owner;
-}
-namespace {
-// Struct_1408d0b00_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d0b00_owner {
-    unsigned char _pad_0[0x158];
-    Struct_1408d0b00_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d0b00_owner) == 0x160, "Struct_1408d0b00_owner layout");
-}
-namespace {
-// Struct_1408d0b00_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d0b00_tlsData {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408d0b00_owner* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408d0b00_tlsData) == 0x6A8, "Struct_1408d0b00_tlsData layout");
 }
 namespace {
 // Struct_1408d0b00_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -83,9 +66,9 @@ long long* CombatBehaviorContextShout::Construct_1408d0b00(CombatInventoryItemMa
     *(long long*)&dst->unk20 = cached;
     if (dst->unk18) {
         RefRel guard;  // src: GUESS (medium) (refcount release on scope exit)
-        Struct_1408d0b00_tlsData* tlsData = (Struct_1408d0b00_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_1408d0b00_owner* owner = tlsData->currentThread;  // src: GUESS (low)
-        Struct_1408d0b00_info* info = (owner->controller)->unk20;  // src: GUESS (low)
+        ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
+        CombatBehaviorThread* owner = (CombatBehaviorThread *)tlsData->currentThread;  // src: GUESS (low)
+        Struct_1408d0b00_info* info = (((Struct_1408d0b00_unk158 *)owner->controller))->unk20;  // src: GUESS (low)
         long long refTemp = 0;  // src: GUESS (low)
         long long pairB;  // src: GUESS (low)
         unsigned pairA;  // src: GUESS (low)

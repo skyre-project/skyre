@@ -1,4 +1,5 @@
 // name: hkgpConvexHullImpl::buildMassProperties<hkgpConvexHullImpl::PositionAsTransform>  // src: FO4_PDB (hkgpConvexHullImpl::buildMassProperties<hkgpConvexHullImpl::PositionAsTransform>, string sim 0.92)
+#include <math.h>
 #include "types/hkError.h"
 #include "types/Struct_141100d40.h"
 #include "types/Struct_1410f67e0.h"
@@ -147,7 +148,7 @@ extern "C" int sub_1410f67e0(Struct_1410f67e0* self) {
             __m128 n = Cross(_mm_sub_ps(c, a), _mm_sub_ps(b, a));
             n = _mm_mul_ps(n, n);
             const float len2 = HSum3(n);
-            const float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len2)));
+            const float len = sqrtf(len2);
             surface = surface + len;
 
             sum = _mm_add_ps(sum, _mm_mul_ps(_mm_add_ps(_mm_add_ps(b, a), c), Splat(_mm_set_ss(vol))));

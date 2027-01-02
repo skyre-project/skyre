@@ -4,17 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141431d60_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141431d60_v11 {
-    long vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141431d60_v11) == 0x10, "Struct_141431d60_v11 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141431d60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -101,7 +91,7 @@ extern "C" void* sub_141431d60(void* steps /* src: GUESS (medium) */, Struct_141
     __m128i z = _mm_setzero_si128();
     unsigned long long copy[2];
     Struct_141431d60_v10* unk08;
-    volatile Struct_141431d60_v11* controlBlock;
+    volatile std__Ref_count_base* controlBlock;
 
     bnet_TaskList_ctor(self);
     self->vtbl = off_141AE8860;
@@ -140,7 +130,7 @@ extern "C" void* sub_141431d60(void* steps /* src: GUESS (medium) */, Struct_141
     self->listener = listener;
     self->response = response;
 
-    controlBlock = (Struct_141431d60_v11*)object->controlBlock;
+    controlBlock = (std__Ref_count_base*)object->controlBlock;
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(*(void**)controlBlock))((void*)controlBlock);

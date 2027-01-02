@@ -7,15 +7,6 @@
 #include "types/TESModelTextureSwap.h"
 #include <intrin.h>
 
-namespace {
-// Struct_1401ec530_member8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ec530_member8 {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ec530_member8) == 0x18, "Struct_1401ec530_member8 layout");
-}
-
 // Opaque_1401ec8e0_tb: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ec8e0_tb;
 
@@ -46,13 +37,12 @@ struct TagScope {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1401ec530  name: TESModelLODList::TESModelLODList  // src: GUESS (confidence: high) (stores vtable at self, constructs members at +0x8 and +0x18, returns this)
-// ctor: TESModelLODList vtable store, member ctors at +0x8 and +0x18, returns this
 TESModelLODList* TESModelLODList::Construct() {
     SKD_FN(1401ec530);
     (*(void**)this) = TESModelLODList_vftable;  // vtable pointer store at offset 0x0
-    Struct_1401ec530_member8* member8 = (Struct_1401ec530_member8*)&this->lodModels;  // src: GUESS (medium) sub-object at +0x8, constructed first
+    clib::BSTArray<void>* member8 = &this->lodModels;  // src: GUESS (medium) sub-object at +0x8, constructed first
     BSTArrayHeapAllocator_ctor((char*)member8);
-    BSTArrayBase_ctor((char*)&member8->count);
+    BSTArrayBase_ctor((char*)&member8->size);
     return this;
 }
 
@@ -119,7 +109,7 @@ long long TESModelLODList::CopyFrom(void* input /* src: GUESS (low) */) {
 }
 
 // sub_1401ecb00  name: TESModelLODList::~TESModelLODList  // src: GUESS (confidence: high) (resets vptr, runs base cleanup, frees conditionally on flags bit 0 with size 0x20)
-// sub_1401ecb00: TESModelLODList dtor body (vptr set, base cleanup, conditional free with size 0x20).
+// sub_1401ecb00: Destroys the object; the caller's flag says whether its memory is freed too.
 TESModelLODList* TESModelLODList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ecb00);
     // reset vptr to the base-class vtable before cleaning up bases

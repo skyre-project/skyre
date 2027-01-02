@@ -4,6 +4,9 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "types/ExtraLinkedRef.h"
+#include "types/ExtraEnableStateParent.h"
+#include "types/BGSMessage.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -99,62 +102,15 @@ extern "C" void ExtraDataList_RemoveExtra(BaseExtraList* self, void* a, bool b);
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void* ExtraFriendHits_GetHitCount(ExtraFriendHits* p);  // 140185260
-namespace {
-// Struct_140164ee0_instance: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140164ee0_instance {
-    unsigned char _pad_0[0x28];
-    unsigned char name[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140164ee0_instance) == 0x30, "Struct_140164ee0_instance layout");
-}
 extern "C" void* BGSLocalizedString_ctor_0d060(long long* out /* src: GUESS (low) */, const char* name /* src: GUESS (low) */);  // 14020d060
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-namespace {
-// Struct_1401658a0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401658a0_holder {
-    unsigned char _pad_0[0x10];
-    unsigned char flags;  // 10  src: GUESS (low)
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_1401658a0_holder) == 0x18, "Struct_1401658a0_holder layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-namespace {
-// Struct_140167860_extra_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140167860_extra_2 {
-    unsigned char _pad_0[0x18];
-    unsigned char entries[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140167860_extra_2) == 0x20, "Struct_140167860_extra_2 layout");
-}
-namespace {
-// Struct_140167860_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140167860_extra {
-    unsigned char _pad_0[0x10];
-    int capacity;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x14];
-    unsigned int count;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140167860_extra) == 0x2C, "Struct_140167860_extra layout");
-}
 namespace {
 struct Pair {
     uint64_t first;  // src: GUESS (low)
     uint64_t second;  // src: GUESS (low)
 };
-}
-namespace {
-// Struct_140167b80_extraData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140167b80_extraData {
-    unsigned char _pad_0[0x10];
-    int storageFlag;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    unsigned char entries[0x10];          // 18  src: GUESS (medium)
-    unsigned int entryCount;                 // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140167b80_extraData) == 0x30, "Struct_140167b80_extraData layout");
 }
 extern "C" void BaseExtraList_RemoveLinkedRefChild(void* self, int* handle /* src: GUESS (low) */);  // 140167f30
 namespace {
@@ -282,9 +238,9 @@ void* BaseExtraList::GetDefaultActivateText() {
     SKD_FN(140164ee0);
     ExtraTeleportName* lookupResult = (ExtraTeleportName*)this->GetExtraByType(0xA8);  // src: GUESS (medium)
     if (lookupResult) {
-        Struct_140164ee0_instance* instance = (Struct_140164ee0_instance*)lookupResult->message;  // src: GUESS (medium) // holder slot +0x10
+        BGSMessage* instance = lookupResult->message;  // src: GUESS (medium) // holder slot +0x10
         if (instance)
-            return &instance->name;
+            return &instance->fullName;
     }
     return QEmptyString<BGSLocalizedString>();
 }
@@ -293,7 +249,7 @@ void* BaseExtraList::GetDefaultActivateText() {
 // sub_1401658a0: call sub_14017e840(a1,0x36); if non-null, set (a2) or clear bit 0x04 of byte at +0x10
 long long BaseExtraList::SetChildNodeFlag04(bool setFlag /* src: GUESS (medium) */) {
     SKD_FN(1401658a0);
-    Struct_1401658a0_holder* holder = (Struct_1401658a0_holder*)this->GetExtraByType(0x36);  // src: GUESS (medium) -- sub-object looked up by id 0x36
+    ExtraEnableStateParent* holder = (ExtraEnableStateParent*)this->GetExtraByType(0x36);  // src: GUESS (medium) -- sub-object looked up by id 0x36
     if (holder) {
         unsigned char flags = holder->flags;  // src: GUESS (medium) -- flag byte at +0x10
         if (setFlag)
@@ -309,21 +265,21 @@ long long BaseExtraList::SetChildNodeFlag04(bool setFlag /* src: GUESS (medium) 
 bool BaseExtraList::TESForm_FindPairFirstBySecond(u64 target /* src: GUESS (medium) */, u64* out /* src: GUESS (medium) */) {
     SKD_FN(140167860);
     bool found = false;  // src: GUESS (medium)
-    Struct_140167860_extra* extra = (Struct_140167860_extra*)this->GetExtraByType(0x50);  // src: GUESS (medium)
+    ExtraLinkedRef* extra = (ExtraLinkedRef*)this->GetExtraByType(0x50);  // src: GUESS (medium)
     if (extra) {
         unsigned int index = 0;  // src: GUESS (medium)
         do {
-            if (index >= extra->count) {
+            if (index >= extra->linkedRefCount) {
                 break;
             }
-            int cap = extra->capacity;  // src: GUESS (low) sign bit selects inline vs heap storage
-            Pair* entries = (Pair*)((Struct_140167860_extra_2*)extra)->entries;  // src: GUESS (medium)
+            int cap = extra->linkedRefs.unk00;  // src: GUESS (low) sign bit selects inline vs heap storage
+            Pair* entries = (Pair*)&extra->linkedRefs.unk08;  // src: GUESS (medium)
             if (cap >= 0) {
                 entries = *(Pair**)entries;  // heap-allocated array pointer
             }
             if (entries[index].second == target) {
                 if (out) {
-                    Pair* entries2 = (Pair*)((Struct_140167860_extra_2*)extra)->entries;  // src: GUESS (medium)
+                    Pair* entries2 = (Pair*)&extra->linkedRefs.unk08;  // src: GUESS (medium)
                     if (cap >= 0) {
                         entries2 = *(Pair**)entries2;
                     }
@@ -341,12 +297,12 @@ bool BaseExtraList::TESForm_FindPairFirstBySecond(u64 target /* src: GUESS (medi
 // sub_140167b80: broadcast sub_140167f30 across extra-data 0x50 entries
 void BaseExtraList::BroadcastToLinkedTargets(TESObjectREFR* src /* src: GUESS (low) */) {
     SKD_FN(140167b80);
-    Struct_140167b80_extraData* extraData = (Struct_140167b80_extraData*)this->GetExtraByType(0x50);  // src: GUESS (medium)
+    ExtraLinkedRef* extraData = (ExtraLinkedRef*)this->GetExtraByType(0x50);  // src: GUESS (medium)
     if (extraData) {
-        unsigned int entryCount = extraData->entryCount;  // src: GUESS (high)
+        unsigned int entryCount = extraData->linkedRefCount;  // src: GUESS (high)
         if (entryCount) {
-            int storageFlag = extraData->storageFlag;  // src: GUESS (low)
-            Entry* base = (Entry*)&extraData->entries;  // src: GUESS (medium)
+            int storageFlag = extraData->linkedRefs.unk00;  // src: GUESS (low)
+            Entry* base = (Entry*)&extraData->linkedRefs.unk08;  // src: GUESS (medium)
             Entry* cur = base;  // src: GUESS (medium)
             if (storageFlag >= 0) {
                 // Sign bit set: entries are stored behind a pointer at base.

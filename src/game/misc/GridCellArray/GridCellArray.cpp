@@ -74,7 +74,6 @@ L6:
 }
 
 // sub_140227090  name: GridCellArray::~GridCellArray  // src: FO4_PDB (order: between 140226fa0 and 140227120; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 199, here 132)
-// sub_140227090: GridCellArray dtor body (vtable set, cleanup calls, tail-call to base dtor)
 void GridCellArray::Destruct() {
     SKD_FN(140227090);
     (*(void**)this) = GridCellArray_vftable;

@@ -5,17 +5,10 @@
 // root compares the depth (+0x24) of the first differing ancestors walking down from the root. Returns early when
 // the character is already in the array. The temporaries are freed through the global heap (vfunc +0x60).
 #include "types/GMemoryHeap.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GFxSprite.h"
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d42f50_unk98_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d42f50_unk98_b {
-    unsigned char _pad_0[0x308];
-    int depthIndex;  // 308  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_140d42f50_unk98: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -94,13 +87,6 @@ static_assert(sizeof(Struct_140d42f50_ch) == 0xA0, "Struct_140d42f50_ch layout")
 namespace {
 // Struct_140d42f50_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxMovieRoot at the same offsets
-struct Struct_140d42f50_root {
-    Struct_140d42f50_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x25E0];
-    void* TopmostLevelCharacters;                      // 25E8
-    unsigned long long TopmostLevelCharacters_Size;         // 25F0
-};
-static_assert(sizeof(Struct_140d42f50_root) == 0x25F8, "Struct_140d42f50_root layout");
 }
 
 extern "C" GFxSprite* GASObjectInterface_ToSprite_14810(void* self);  // 140d14810
@@ -134,9 +120,9 @@ inline void PushBack(GArr& a, char* v)  // inlined GArray::PushBack (resize(size
 }
 }
 
-extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* ch) {
+extern "C" void sub_140d42f50(GFxMovieRoot* root, Struct_140d42f50_ch* ch) {
     if ((*(int (**)(char*))(ch->unk98)->unk10)((char*)&ch->unk98) == 2 &&
-        ((Struct_140d42f50_unk98_b*)(GASObjectInterface_ToSprite_14810(&ch->unk98)))->depthIndex >= 0)
+        GASObjectInterface_ToSprite_14810(&ch->unk98)->Level >= 0)
         return;
 
     unsigned long long idx = 0;
@@ -145,12 +131,12 @@ extern "C" void sub_140d42f50(Struct_140d42f50_root* root, Struct_140d42f50_ch* 
         a.data = nullptr;
         a.size = 0;
         a.cap = 0;
-        a.heap = (*(void* (**)(char*))(root->vtbl)->unk1E8)((char*)root);
+        a.heap = (*(void* (**)(char*))((*(Struct_140d42f50_unk00 **)root))->unk1E8)((char*)root);
         GArr b;
         b.data = nullptr;
         b.size = 0;
         b.cap = 0;
-        b.heap = (*(void* (**)(char*))(root->vtbl)->unk1E8)((char*)root);
+        b.heap = (*(void* (**)(char*))((*(Struct_140d42f50_unk00 **)root))->unk1E8)((char*)root);
 
         Struct_140d42f50_lastA* lastA = nullptr;
         for (Struct_140d42f50_c* c = (Struct_140d42f50_c*)ch; c; c = c->parent) {

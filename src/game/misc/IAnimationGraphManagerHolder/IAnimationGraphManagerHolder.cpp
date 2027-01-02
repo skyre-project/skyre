@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/IAnimationStreamWrite.h"
 #include "types/IAnimationStreamRead.h"
@@ -32,40 +33,6 @@ struct Struct_140547c60_Rel0_p {
 static_assert(sizeof(Struct_140547c60_Rel0_p) == 0x10, "Struct_140547c60_Rel0_p layout");
 }
 
-namespace {
-// Struct_140553430_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140553430_refHolder {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140553430_refHolder) == 0x10, "Struct_140553430_refHolder layout");
-}
-
-namespace {
-// Struct_1405554f0_tableRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405554f0_tableRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1405554f0_tableRef) == 0x10, "Struct_1405554f0_tableRef layout");
-}
-
-namespace {
-// Struct_1405554f0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405554f0_table {
-    unsigned char _pad_0[0x40];
-    int graphCapacity;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-    char* entries;                        // 48  src: GUESS (low)
-    unsigned int graphCount;                 // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4C];
-    unsigned char updateLock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
-};
-static_assert(sizeof(Struct_1405554f0_table) == 0xA8, "Struct_1405554f0_table layout");
-}
-
 // Opaque_140553430_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140553430_arg3;
 
@@ -83,24 +50,6 @@ struct Opaque_140554520_items;
 
 // Opaque_140554650_items: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140554650_items;
-
-namespace {
-// Struct_140554520_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140554520_lockGuard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140554520_lockGuard) == 0x8, "Struct_140554520_lockGuard layout");
-}
-
-namespace {
-// Struct_140555ac0_lockNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140555ac0_lockNode {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140555ac0_lockNode) == 0x8, "Struct_140555ac0_lockNode layout");
-}
 
 namespace {
 // Struct_140553430_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -471,14 +420,6 @@ extern "C" char BShkbAnimationGraph_InitImpl(BShkbAnimationGraph*, const char*, 
 // Opaque_140555030_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140555030_entries;
 namespace {
-// Struct_140555030_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140555030_spinLock {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140555030_spinLock) == 0x8, "Struct_140555030_spinLock layout");
-}
-namespace {
 // Struct_140555030_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140555030_obj {
     unsigned char _pad_0[0x40];
@@ -531,19 +472,6 @@ namespace {
 struct Struct_140554060_unk48_el {
     unsigned char graph[0x8];  // 00  src: GUESS (low)
 };
-}
-namespace {
-// Struct_140554060_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140554060_entry {
-    unsigned char _pad_0[0x40];
-    int graphCapacity;  // 40  src: GUESS (medium)
-    unsigned char _pad_44[0x4];
-    void* graphs;                        // 48  src: GUESS (medium)
-    unsigned int graphCount;                 // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4C];
-    unsigned char updateLock[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
-};
-static_assert(sizeof(Struct_140554060_entry) == 0xA8, "Struct_140554060_entry layout");
 }
 extern "C" unsigned long long RagdollSystemUtils_SetPhysicsWorldFunctor_call(void* visitor, void* item);  // 140556020
 namespace {
@@ -674,7 +602,7 @@ unsigned char IAnimationGraphManagerHolder::GetGraphVariableNiPoint3(void* varia
             }
         }
     }
-    Struct_140553430_refHolder* refHolder = (Struct_140553430_refHolder*)resolved;  // src: GUESS (medium)
+    CountedObject* refHolder = (CountedObject*)resolved;  // src: GUESS (medium)
     if (resolved && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     return result;
@@ -807,7 +735,7 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
     bool found = false;  // src: GUESS (high)
     RefHold_140554520 holder;  // src: GUESS (low)
     holder.ref = nullptr;
-    Struct_140554520_lockGuard* lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
     if (this->GetAnimationGraphManagerImpl(&holder.ref)) {
         Struct_140554520_container* container = (Struct_140554520_container*)holder.ref;  // src: GUESS (medium)
         AutoMemContext tag(MC_HAVOK_BEHAVIOR);
@@ -820,12 +748,12 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
             if (item)
                 found = item->GetGraphVariableInt(key, out);
         }
-        Struct_140554520_lockGuard* guardNode = lockGuard;  // src: GUESS (medium)
+        clib::BSSpinLock* guardNode = lockGuard;  // src: GUESS (medium)
         if (guardNode) {
             _mm_lfence();
-            if (guardNode->ownerThread == GetCurrentThreadId()) {
+            if (guardNode->owningThread == GetCurrentThreadId()) {
                 if (guardNode->lockCount == 1) {
-                    guardNode->ownerThread = 0;
+                    guardNode->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&guardNode->lockCount, 0, 1);
                 } else {
@@ -838,14 +766,13 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl2(long long* key 
 }
 
 // sub_140554650  name: IAnimationGraphManagerHolder::GetGraphVariableImpl1  // src: COMMONLIB (vtable slot 0x10: virtual bool GetGraphVariableImpl1(const BSFixedString& a_variableName, float& a_out) const)
-// sub_140554650: cloned from sub_140554520 (same instruction shape; address references re-pointed by shapeclone.py)
 // Visits the indexed item of a locked, refcounted container and restores the TLS tag; returns the visitor result.
 unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     SKD_FN(140554650);
     bool found = false;  // src: GUESS (high) set only when the item visitor succeeds
     RefHold_140554650 holder;  // src: GUESS (medium) keeps the locked container alive
     holder.p = nullptr;
-    Struct_140554520_lockGuard* guard;  // src: GUESS (medium) lock record filled by sub_140199fa0
+    clib::BSSpinLock* guard;  // src: GUESS (medium) lock record filled by sub_140199fa0
     if (this->GetAnimationGraphManagerImpl(&holder.p)) {
         Struct_140554520_container* container = (Struct_140554520_container*)holder.p;  // src: GUESS (medium)
         AutoMemContext tag(MC_HAVOK_BEHAVIOR);
@@ -858,13 +785,13 @@ unsigned int IAnimationGraphManagerHolder::GetGraphVariableImpl1(long long* key 
             if (item)
                 found = BShkbAnimationGraph_GetGraphVariableFloat(item, key, out);
         }
-        Struct_140554520_lockGuard* guardPtr = guard;  // src: GUESS (medium)
+        clib::BSSpinLock* guardPtr = guard;  // src: GUESS (medium)
         // release the lock record taken by sub_140199fa0 if this thread owns it
         if (guardPtr) {
             _mm_lfence();
-            if (guardPtr->ownerThread == GetCurrentThreadId()) {
+            if (guardPtr->owningThread == GetCurrentThreadId()) {
                 if (guardPtr->lockCount == 1) {
-                    guardPtr->ownerThread = 0;
+                    guardPtr->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&guardPtr->lockCount, 0, 1);
                 } else {
@@ -889,15 +816,15 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableIntLocked(void* cons
         Ref16 fixedNameGuard(&fixedName, srcName);  // src: GUESS (low)
         int value = *valPtr;  // src: GUESS (medium)
         unsigned char aggregate = 1;  // src: GUESS (medium)
-        Struct_1405554f0_table* table = (Struct_1405554f0_table*)tableHandle;  // src: GUESS (medium)
+        BSAnimationGraphManager* table = (BSAnimationGraphManager*)tableHandle;  // src: GUESS (medium)
         // Per-thread TLS slot is set to 0x3A for the duration of the loop and restored after.
         AutoMemContext tag(MC_HAVOK_BEHAVIOR);
         BSAutoLock_BSSpinLock_ctor(autoLock, (volatile unsigned long*)&table->updateLock);
         unsigned int idx;  // src: GUESS (high)
-        for (idx = 0; idx < table->graphCount; ++idx) {
-            char* entries = (char*)&table->entries;  // src: GUESS (medium)
-            if (table->graphCapacity >= 0)
-                entries = table->entries;
+        for (idx = 0; idx < table->graphs.size; ++idx) {
+            char* entries = (char*)&table->graphs.data;  // src: GUESS (medium)
+            if (((int)table->graphs.capacity) >= 0)
+                entries = (char *)table->graphs.data;
             BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((char**)entries)[idx]);  // src: GUESS (medium)
             if (entry) {
                 bool wasSet;  // src: GUESS (medium)
@@ -905,12 +832,12 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableIntLocked(void* cons
                     aggregate = 1;
             }
         }
-        Struct_140554520_lockGuard* lockOwner = (Struct_140554520_lockGuard*)autoLock[0];  // src: GUESS (medium)
+        clib::BSSpinLock* lockOwner = (clib::BSSpinLock*)autoLock[0];  // src: GUESS (medium)
         if (lockOwner) {
             _mm_lfence();
-            if (lockOwner->ownerThread == GetCurrentThreadId()) {
+            if (lockOwner->owningThread == GetCurrentThreadId()) {
                 if (lockOwner->lockCount == 1) {
-                    lockOwner->ownerThread = 0;
+                    lockOwner->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 } else {
@@ -920,7 +847,7 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableIntLocked(void* cons
         }
         returnFlag = aggregate;
     }
-    Struct_1405554f0_tableRef* tableRef = (Struct_1405554f0_tableRef*)tableHandle;  // src: GUESS (medium)
+    CountedObject* tableRef = (CountedObject*)tableHandle;  // src: GUESS (medium)
     if (tableRef && _InterlockedExchangeAdd((volatile long*)&tableRef->refCount, -1) == 1)
         ((PolymorphicObject*)tableRef)->DeletingDtor(1);
     return returnFlag;  // src: GUESS (low)
@@ -958,7 +885,7 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableBoolLocked(void* con
                     }
                 }
             }
-            Struct_140555ac0_lockNode* lockNode = (Struct_140555ac0_lockNode*)guard[0];  // src: GUESS (medium)
+            clib::BSSpinLock* lockNode = (clib::BSSpinLock*)guard[0];  // src: GUESS (medium)
             if (lockNode) {
                 _mm_lfence();
                 if (lockNode->owningThread == GetCurrentThreadId()) {
@@ -1154,12 +1081,12 @@ bool IAnimationGraphManagerHolder::GetGraphVariableInt(Struct_140bca010* key /* 
                 result = entry->GetGraphVariableInt((long long*)key, out);
         }
         // release the lock guard acquired above, only if the current thread owns it
-        Struct_140555030_spinLock* spinLock = (Struct_140555030_spinLock*)lockGuard[0];  // src: GUESS (medium)
+        clib::BSSpinLock* spinLock = (clib::BSSpinLock*)lockGuard[0];  // src: GUESS (medium)
         if (spinLock) {
             _mm_lfence();
-            if (spinLock->ownerThread == GetCurrentThreadId()) {
+            if (spinLock->owningThread == GetCurrentThreadId()) {
                 if (spinLock->lockCount == 1) {
-                    spinLock->ownerThread = 0;
+                    spinLock->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&spinLock->lockCount, 0, 1);
                 } else {
@@ -1203,13 +1130,13 @@ bool IAnimationGraphManagerHolder::SetAnimationGraphManager(s64* handle /* src: 
         visitor.b = 0;
         Ref obj;  // src: GUESS (medium)
         if (CallSlot<bool>(&IAnimationGraphManagerHolder_vtbl::GetAnimationGraphManagerImpl, this, &obj.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            Struct_140554060_entry* entry = (Struct_140554060_entry*)obj.p;  // src: GUESS (medium)
+            BSAnimationGraphManager* entry = (BSAnimationGraphManager*)obj.p;  // src: GUESS (medium)
             AutoMemContext tag(MC_HAVOK_BEHAVIOR);
             LockGuard_140554060 lg;  // src: GUESS (low)
-            ((void* (*)(void* lockOut, void* src))BSAutoLock_BSSpinLock_ctor)(&lg.p, &entry->updateLock);
+            ((void* (*)(void* lockOut, void* src))BSAutoLock_BSSpinLock_ctor)(&lg.p, (unsigned char(*)[8])&entry->updateLock);
             int visitResult = 1;  // src: GUESS (medium)
             {
-                for (unsigned i = 0; i < entry->graphCount; visitResult = RagdollSystemUtils_SetPhysicsWorldFunctor_call(&visitor, (char*)&((Struct_140554060_unk48_el*)(entry->graphCapacity >= 0 ? (char*)entry->graphs : (char*)&entry->graphs))[i++])) {  // src: GUESS (low) i
+                for (unsigned i = 0; i < entry->graphs.size; visitResult = RagdollSystemUtils_SetPhysicsWorldFunctor_call(&visitor, (char*)&((Struct_140554060_unk48_el*)(((int)entry->graphs.capacity) >= 0 ? (char*)entry->graphs.data : (char*)&entry->graphs.data))[i++])) {  // src: GUESS (low) i
                     if (visitResult != 1)
                         break;
                 }

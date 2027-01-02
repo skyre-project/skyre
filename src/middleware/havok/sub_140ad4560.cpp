@@ -1,5 +1,6 @@
 // name: hkbFootIkDriver::adjustHipOrientation  // src: HAVOK_SDK (declared in hkbFootIkDriver.h (context, inOut, pose, ...); doFootIk calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
+#include <math.h>
 #include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/hkaPose.h"
 #include "types/Struct_140ad4560.h"
@@ -180,7 +181,7 @@ extern "C" void sub_140ad4560(void* self, long long* context, hkbGeneratorOutput
         __m128 splatDot = _mm_set1_ps(sum3(vectorProducts));
         __m128 scalarPart = _mm_sub_ps(vectorProducts, splatDot);
         __m128 pelvisWorld = _mm_shuffle_ps(vectorPart, _mm_unpackhi_ps(vectorPart, scalarPart), 0xc4);
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum3(tiltSquares))));
+        float len = sqrtf(sum3(tiltSquares));
         if (len > F(kFloat_1p192093em7)) {
             __m128 tiltAxis = normalize3(tiltValue);
             if (_mm_movemask_ps(_mm_cmplt_ps(tiltValue, _mm_setzero_ps())) & 8)

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017dd40  name: ExtraTimeLeft::~ExtraTimeLeft  // src: COMMONLIB (vtable slot 0x0: ~ExtraTimeLeft() override)
-// sub_14017dd40: BSExtraData scalar deleting dtor (set vtable; if (flags&1) free(this, 0x18)); returns this.
+// sub_14017dd40: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraTimeLeft* ExtraTimeLeft::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14017dd40);
     // reset vtable to ExtraTimeLeft before the optional free

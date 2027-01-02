@@ -2,6 +2,8 @@
 // Layout: types/NiSkinPartition.h
 #include "mem_context.h"
 #include "types/BSDynamicTriShape.h"
+#include "types/BGSDirectionalAmbientLightingColors.h"
+#include "types/BSGeometry.h"
 #include "mem_context.h"
 #include "types/NiBoneMatrixSetterI.h"
 #include "types/BSShaderResourceManager.h"
@@ -28,14 +30,6 @@ namespace {
 // Struct_NiSkinPartition_partitions_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_NiSkinPartition_partitions_el {
     unsigned char unk00[0x50];  // 00
-};
-}
-
-namespace {
-// Struct_140f084c0_ctx_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140f084c0_ctx_b {
-    unsigned char _pad_0[0x130];
-    void* skinInstance;  // 130  src: GUESS (medium)
 };
 }
 
@@ -90,15 +84,6 @@ static_assert(sizeof(Struct_140f084c0_ctx) == 0x28, "Struct_140f084c0_ctx layout
 }
 
 namespace {
-// Struct_140f084c0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f084c0_child {
-    unsigned char _pad_0[0x178];
-    unsigned char dynamicData[0x8];  // 178  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f084c0_child) == 0x180, "Struct_140f084c0_child layout");
-}
-
-namespace {
 // Struct_140f07040_partitionData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f07040_partitionData {
     unsigned long long vertexDesc;  // 00  src: GUESS (medium)
@@ -118,9 +103,6 @@ struct Opaque_140f06bd0_vertexBlock;
 
 // Opaque_140f07200_otherPtr20: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f07200_otherPtr20;
-
-// Opaque_140f07200_ptr20: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f07200_ptr20;
 
 namespace {
 // Struct_140f084c0_ctxFirst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -150,14 +132,6 @@ struct Struct_140f084c0_rec {
     void* rendererData;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f084c0_rec) == 0x50, "Struct_140f084c0_rec layout");
-}
-
-namespace {
-// Struct_140f084c0_second: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f084c0_second {
-    Struct_140f084c0_secondRefVt* unk00;  // 00
-};
-static_assert(sizeof(Struct_140f084c0_second) == 0x8, "Struct_140f084c0_second layout");
 }
 
 namespace {
@@ -415,7 +389,7 @@ bool NiSkinPartition::IsEqual(NiObject* object) {
                 }
                 if (memcmp((const void*)rec->triangles, otherRec->triangles, 2 * len28))
                     break;
-                Opaque_140f07200_ptr20* ptr20 = (Opaque_140f07200_ptr20*)*(void**)&rec->boneIndices;  // src: GUESS (low) optional pointer
+                BGSDirectionalAmbientLightingColors* ptr20 = (BGSDirectionalAmbientLightingColors*)*(void**)&rec->boneIndices;  // src: GUESS (low) optional pointer
                 Opaque_140f07200_otherPtr20* otherPtr20 = (Opaque_140f07200_otherPtr20*)otherRec->boneIndices;  // src: GUESS (low) optional pointer
                 if ((ptr20 == nullptr) != (otherPtr20 == nullptr) || (ptr20 && memcmp(ptr20, otherPtr20, bytes4)))
                     break;
@@ -451,17 +425,17 @@ char NiSkinPartition::Render(void** ctx /* src: GUESS (low) */, unsigned int rec
         return 0;
     Struct_140f084c0_ctxFirst* ctxFirst = (Struct_140f084c0_ctxFirst*)ctx[0];  // src: GUESS (low)
     Struct_140f084c0_firstVt* firstVt = ctxFirst->firstVt;  // src: GUESS (low)
-    ((void (*)(void*, void*, void*, void*))(*(const NiBoneMatrixSetterI_vtbl**)ctxFirst)->SetupBoneMatrices)(ctxFirst, ((Struct_140f084c0_ctx_b*)((Struct_140f084c0_ctx*)ctx)->geometry)->skinInstance, rec, (char*)((Struct_140f084c0_ctx*)ctx)->geometry + 0x7c);
-    Struct_140f084c0_second* second = (Struct_140f084c0_second*)((Struct_140f084c0_ctx*)ctx)->geometry;  // src: GUESS (low)
-    Struct_140f084c0_secondRefVt* secondVt = second->unk00;  // src: GUESS (low)
-    if (((NiObject*)second)->AsDynamicTriShape()) {  // class: RECORDED (receiver seen in the original game)
-        Struct_140f084c0_second* secondRef = (Struct_140f084c0_second*)((Struct_140f084c0_ctx*)ctx)->geometry;  // src: GUESS (low)
-        Struct_140f084c0_secondRefVt* secondRefVt = secondRef->unk00;  // src: GUESS (low)
-        BSDynamicTriShape* child = ((NiObject*)secondRef)->AsDynamicTriShape();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+    ((void (*)(void*, void*, void*, void*))(*(const NiBoneMatrixSetterI_vtbl**)ctxFirst)->SetupBoneMatrices)(ctxFirst, (void *)((BSGeometry*)((Struct_140f084c0_ctx*)ctx)->geometry)->skinInstance, rec, (char*)((Struct_140f084c0_ctx*)ctx)->geometry + 0x7c);
+    NiObject* second = (NiObject*)((Struct_140f084c0_ctx*)ctx)->geometry;  // src: GUESS (low)
+    Struct_140f084c0_secondRefVt* secondVt = (*(Struct_140f084c0_secondRefVt **)second);  // src: GUESS (low)
+    if (second->AsDynamicTriShape()) {  // class: RECORDED (receiver seen in the original game)
+        NiObject* secondRef = (NiObject*)((Struct_140f084c0_ctx*)ctx)->geometry;  // src: GUESS (low)
+        Struct_140f084c0_secondRefVt* secondRefVt = (*(Struct_140f084c0_secondRefVt **)secondRef);  // src: GUESS (low)
+        BSDynamicTriShape* child = secondRef->AsDynamicTriShape();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
         void* mgr = IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager
         void** mgrVt = *(void***)mgr;  // src: GUESS (low)
         ((void (*)(void*, void*, void*, void*, unsigned, unsigned))((const BSShaderResourceManager_vtbl*)mgrVt)->vf6)(  // class: GUESS (confidence: medium) (read, not recorded)
-            mgr, rec->rendererData, ((Struct_140f084c0_child*)child)->dynamicData, nullptr,
+            mgr, rec->rendererData, (unsigned char*)&child->dynamicDataOffset, nullptr,
             rec->unk3A, ((Struct_140f084c0_ctx*)ctx)->unk24);
     } else {
         void* mgr = IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager

@@ -5,13 +5,6 @@
 #include "types/_nested.h"
 #include <intrin.h>
 
-namespace {
-// Struct_1401c5de0_chainNode: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_1401c5de0_chainNode {
-    unsigned char _pad_0[0x10];
-    void* next;  // 10  src: GUESS (medium)
-};
-}
 struct HashMapEntry;
 
 namespace {
@@ -88,7 +81,7 @@ retry:
         } else {
             // Occupant is a foreign entry: move it to the free slot and fix its predecessor link.
             void** chainNode;  // src: GUESS (medium) (walks chain to predecessor of bucket)
-            for (chainNode = (void**)*(void**)&((HashMapEntry*)homeBucket)->next; chainNode != (void**)bucket; chainNode = (void**)((Struct_1401c5de0_chainNode*)chainNode)->next)
+            for (chainNode = (void**)*(void**)&((HashMapEntry*)homeBucket)->next; chainNode != (void**)bucket; chainNode = (void**)((HashMapEntry*)chainNode)->next)
                 homeBucket = chainNode;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
             freeNode->next = bucket->next;

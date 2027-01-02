@@ -1,6 +1,7 @@
 // TESWaterDisplacement: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWaterDisplacement.h
 #include "types/NiNode.h"
+#include "types/BSGeometry.h"
 #include "types/TESWaterSystem.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -97,16 +98,6 @@ struct Struct_140528b30_resolved_unk128 {
 };
 static_assert(sizeof(Struct_140528b30_resolved_unk128) == 0x90, "Struct_140528b30_resolved_unk128 layout");
 }
-namespace {
-// Struct_140528b30_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140528b30_resolved {
-    unsigned char _pad_0[0x128];
-    Struct_140528b30_resolved_unk128* shaderProperty;  // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140528b30_resolved) == 0x130, "Struct_140528b30_resolved layout");
-}
-namespace {
-}
 extern "C" int DAT_14320403c;
 
 // sub_140528900  name: TESWaterDisplacement::TESWaterDisplacement  // src: GUESS (confidence: medium) (placement-new wrapper around ctor)
@@ -178,10 +169,10 @@ unsigned int TESWaterDisplacement::SetStencilBit() {
     NiAVObject* /* src: FO4_PDB */ owner = (NiAVObject*)self->displacementGeometry;  // src: GUESS (low)
     if (owner) {
         // vcall slot 0x38 resolves a sub-object; set its flag bit for this id
-        Struct_140528b30_resolved* resolved = (Struct_140528b30_resolved*)owner->AsGeometry();  // src: GUESS (low)
+        BSGeometry* resolved = owner->AsGeometry();  // src: GUESS (low)
         // one flag bit per assigned id, stored in the resolved sub-object's table
         if (resolved)
-            resolved->shaderProperty->unk8C = 1u << self->stencilBit;
+            ((Struct_140528b30_resolved_unk128 *)resolved->shaderProperty)->unk8C = 1u << self->stencilBit;
         return self->stencilBit;
     }
     return newId;  // src: GUESS (low)

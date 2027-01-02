@@ -2,6 +2,7 @@
 // Layout: types/AutoRegisterPathBuilderFactory.h
 #include "polymorphic_object.h"
 #include "types/AutoRegisterPathBuilderFactory.h"
+#include "types/BSPathingRequest.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 struct MovementControllerAI;
@@ -15,15 +16,6 @@ struct Struct_1404f2790_this {
 static_assert(sizeof(Struct_1404f2790_this) == 0x10, "Struct_1404f2790_this layout");
 }
 
-namespace {
-// Struct_1404f2790_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f2790_ref {
-    char* _refCount;                        // 00  src: GUESS (low) (field of BSPathingRequest)
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404f2790_ref) == 0x10, "Struct_1404f2790_ref layout");
-}
 extern "C" unsigned DAT_1431ee920;
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
@@ -45,12 +37,12 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_PathingRequestClosestGoal
             typeId = PathingRequestClosestGoal_GetClassType_icrc;
         }
         if ((unsigned)(*(int (**)(void*))(*(char**)dispatched + 8))(dispatched) == typeId) {
-            Struct_1404f2790_ref* ref = (Struct_1404f2790_ref*)*pp;  // src: GUESS (medium)
+            BSPathingRequest* ref = (BSPathingRequest*)*pp;  // src: GUESS (medium)
             void* refCopy = ref;  // src: GUESS (medium)
             if (ref)
-                InterlockedIncrement((volatile long*)&ref->refCount);
+                InterlockedIncrement((volatile long*)&ref->_refCount);
             selectResult = PathingRequestClosestGoal_PathBuilder_BuildPath(((Struct_1404f2790_this*)this)->pathBuilder, &refCopy, pr);
-            if (ref && InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
+            if (ref && InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
                 ((PolymorphicObject*)ref)->DeletingDtor(1);
         }
     }

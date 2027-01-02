@@ -1,7 +1,9 @@
 // name: hkpSpringAction::applyAction  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of hkpAction; the LE vtable of the class has the same number of slots and this function there; 8 of 9 other sourced functions in this slot have the name; CommonLib: ApplyAction)
 // sub_140ba35c0: the spring between two rigid bodies: from the distance of the two attachment points and their relative
 // speed along the spring it computes a force and applies it with opposite signs to body B and body A at their points.
+#include <math.h>
 #include <cstddef>
+#include "types/hkpSpringAction.h"
 #include <xmmintrin.h>
 
 namespace {
@@ -24,25 +26,6 @@ static_assert(offsetof(Struct_140ba35c0_body, centerOfMass) == 0x1C0, "com");
 static_assert(offsetof(Struct_140ba35c0_body, linearVelocity) == 0x230, "linvel");
 static_assert(offsetof(Struct_140ba35c0_body, angularVelocity) == 0x240, "angvel");
 
-// Struct_140ba35c0_springAction: hkpSpringAction as this function uses it; src: SHAPE (field names after the Havok layout)
-struct alignas(16) Struct_140ba35c0_springAction {
-    unsigned char _pad_0[0x30];
-    Struct_140ba35c0_body* entityA;     // 30  // src: GUESS (confidence: high) (hkpBinaryAction::m_entityA)
-    Struct_140ba35c0_body* entityB;     // 38  // src: GUESS (confidence: high) (hkpBinaryAction::m_entityB)
-    __m128 lastForce;                   // 40  // src: GUESS (confidence: high) (written with the applied force)
-    __m128 positionAinA;                // 50  // src: GUESS (confidence: high)
-    __m128 positionBinB;                // 60  // src: GUESS (confidence: high)
-    float restLength;                   // 70  // src: GUESS (confidence: high)
-    float strength;                     // 74  // src: GUESS (confidence: high)
-    float damping;                      // 78  // src: GUESS (confidence: high)
-    unsigned char onCompression;        // 7C  // src: GUESS (confidence: high)
-    unsigned char onExtension;          // 7D  // src: GUESS (confidence: high)
-    unsigned char _pad_7e[0x2];
-};
-static_assert(sizeof(Struct_140ba35c0_springAction) == 0x80, "Struct_140ba35c0_springAction layout");
-static_assert(offsetof(Struct_140ba35c0_springAction, lastForce) == 0x40, "lastForce");
-static_assert(offsetof(Struct_140ba35c0_springAction, restLength) == 0x70, "restLength");
-static_assert(offsetof(Struct_140ba35c0_springAction, onCompression) == 0x7C, "onCompression");
 
 // Struct_140ba35c0_stepInfo: hkStepInfo; src: SHAPE
 struct Struct_140ba35c0_stepInfo {
@@ -75,10 +58,10 @@ static __forceinline __m128 PointVelocity(const Struct_140ba35c0_body* body, __m
 extern "C" void hkVector4_setTransformedPos_a71c0(void* out, void* transform, void* localPoint);  // 140aa71c0: hkVector4::setTransformedPos
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0: hkpEntity::Activate
 
-extern "C" void sub_140ba35c0(Struct_140ba35c0_springAction* self /* src: GUESS (high) */,
+extern "C" void sub_140ba35c0(hkpSpringAction* self /* src: GUESS (high) */,
                               const Struct_140ba35c0_stepInfo* stepInfo /* src: GUESS (high) */) {
-    Struct_140ba35c0_body* bodyA = self->entityA;
-    Struct_140ba35c0_body* bodyB = self->entityB;
+    Struct_140ba35c0_body* bodyA = (Struct_140ba35c0_body *)self->entityA;
+    Struct_140ba35c0_body* bodyB = (Struct_140ba35c0_body *)self->entityB;
 
     alignas(16) __m128 pointB;
     alignas(16) __m128 pointA;
@@ -86,7 +69,7 @@ extern "C" void sub_140ba35c0(Struct_140ba35c0_springAction* self /* src: GUESS 
     hkVector4_setTransformedPos_a71c0(&pointB, bodyB->transform, &self->positionBinB);
 
     __m128 offset = _mm_sub_ps(pointB, pointA);
-    float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(HorizontalSum3(_mm_mul_ps(offset, offset)))));
+    float length = sqrtf(HorizontalSum3(_mm_mul_ps(offset, offset)));
     if (!(length >= 0.001f))
         return;
 
@@ -102,13 +85,13 @@ extern "C" void sub_140ba35c0(Struct_140ba35c0_springAction* self /* src: GUESS 
     float speed = HorizontalSum3(_mm_mul_ps(relativeVelocity, direction));
     float force = (length - self->restLength) * self->strength + speed * self->damping;
 
-    self->lastForce = _mm_mul_ps(_mm_set1_ps(-force), direction);
+    (*(__m128*)&self->lastForce) = _mm_mul_ps(_mm_set1_ps(-force), direction);
     float deltaTime = stepInfo->deltaTime;
     hkpEntity_Activate((char*)bodyB);
-    ((ApplyForceFn)bodyB->motionVtbl[0xB0 / 8])(&bodyB->motionVtbl, deltaTime, &self->lastForce, &pointB);
+    ((ApplyForceFn)bodyB->motionVtbl[0xB0 / 8])(&bodyB->motionVtbl, deltaTime, (__m128*)&self->lastForce, &pointB);
 
-    self->lastForce = _mm_mul_ps(_mm_set1_ps(force), direction);
+    (*(__m128*)&self->lastForce) = _mm_mul_ps(_mm_set1_ps(force), direction);
     deltaTime = stepInfo->deltaTime;
     hkpEntity_Activate((char*)bodyA);
-    ((ApplyForceFn)bodyA->motionVtbl[0xB0 / 8])(&bodyA->motionVtbl, deltaTime, &self->lastForce, &pointA);
+    ((ApplyForceFn)bodyA->motionVtbl[0xB0 / 8])(&bodyA->motionVtbl, deltaTime, (__m128*)&self->lastForce, &pointA);
 }

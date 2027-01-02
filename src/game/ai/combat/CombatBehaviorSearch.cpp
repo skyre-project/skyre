@@ -1,6 +1,10 @@
 // CombatBehaviorSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSearch.h
 #include "types/CombatBehaviorSearch.h"
+#include "engine_views.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "polymorphic_object.h"
 #include "types/Actor.h"
 #include "types/CombatSearchLocation.h"
@@ -45,21 +49,6 @@ struct Struct_1408c69a0_unk20_el {
 }
 
 namespace {
-// Struct_1408c7060_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408c7060_unk158_b {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1408c69a0_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c69a0_unk158_2 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c69a0_unk158_2) == 0x28, "Struct_1408c69a0_unk158_2 layout");
-}
-namespace {
 // Struct_1408c69a0_obj1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c69a0_obj1 {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -79,47 +68,12 @@ struct Struct_1408c69a0_subObj {
 static_assert(sizeof(Struct_1408c69a0_subObj) == 0x50, "Struct_1408c69a0_subObj layout");
 }
 namespace {
-// Struct_1408c69a0_v58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c69a0_v58 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c69a0_v58) == 0xC, "Struct_1408c69a0_v58 layout");
-}
-namespace {
-// Struct_1408c69a0_v60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c69a0_v60 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c69a0_v60) == 0xC, "Struct_1408c69a0_v60 layout");
-}
-namespace {
-// Struct_1408c69a0_v68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c69a0_v68 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c69a0_v68) == 0xC, "Struct_1408c69a0_v68 layout");
-}
-namespace {
-struct Struct_1408c69a0_searchCtx;
-}
-namespace {
 // Struct_1408c69a0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c69a0_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408c69a0_searchCtx* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408c69a0_unk158) == 0x28, "Struct_1408c69a0_unk158 layout");
-}
-namespace {
-// Struct_1408c69a0_e0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c69a0_e0 {
-    unsigned char _pad_0[0x80];
-    unsigned char refCount[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c69a0_e0) == 0x88, "Struct_1408c69a0_e0 layout");
 }
 namespace {
 // Struct_1408c69a0_ptr0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -128,14 +82,6 @@ struct Struct_1408c69a0_ptr0 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408c69a0_ptr0) == 0x10, "Struct_1408c69a0_ptr0 layout");
-}
-namespace {
-// Struct_1408c69a0_t6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c69a0_t6a0 {
-    unsigned char _pad_0[0x158];
-    char* behaviorContext;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408c69a0_t6a0) == 0x160, "Struct_1408c69a0_t6a0 layout");
 }
 // Opaque_1408c69a0_e0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c69a0_e0;
@@ -147,26 +93,6 @@ struct Struct_1408c69a0_tctx {
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1408c69a0_tctx) == 0x30, "Struct_1408c69a0_tctx layout");
-}
-namespace {
-// Struct_1408c69a0_currentThread: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c69a0_currentThread {
-    unsigned char _pad_0[0x158];
-    Struct_1408c69a0_unk158* behaviorContext;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408c69a0_currentThread) == 0x160, "Struct_1408c69a0_currentThread layout");
-}
-namespace {
-// Struct_1408c69a0_searchCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408c69a0_searchCtx {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int isActorCached;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c69a0_searchCtx) == 0xD8, "Struct_1408c69a0_searchCtx layout");
 }
 struct TESObjectREFR;
 struct IAllocatorFunctor;
@@ -251,22 +177,6 @@ struct AllocFunc {
 
 }
 namespace {
-// Struct_1408c7060_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c7060_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c7060_unk158) == 0x28, "Struct_1408c7060_unk158 layout");
-}
-namespace {
-// Struct_1408c7060_tlsObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c7060_tlsObj {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c7060_tlsObj) == 0x160, "Struct_1408c7060_tlsObj layout");
-}
-namespace {
 // Struct_1408c7060_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7060_unk00 {
     unsigned char _pad_0[0xE0];
@@ -288,18 +198,6 @@ struct Struct_1408c7060_proc2 {
     Struct_1408c7060_unk00* combatGroup;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7060_proc2) == 0x8, "Struct_1408c7060_proc2 layout");
-}
-namespace {
-// Struct_1408c7060_proc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c7060_proc {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* targetPtr;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408c7060_proc) == 0xD8, "Struct_1408c7060_proc layout");
 }
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_1420a3b08;
@@ -379,9 +277,9 @@ void CombatBehaviorSearch::Enter() {
     SKD_FN(1408c69a0);
     Struct_1408c7060* searchBase = (Struct_1408c7060*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408c69a0_currentThread* tls_currentThread = (Struct_1408c69a0_currentThread*)tls->currentThread;
+    CombatBehaviorThread* tls_currentThread = (CombatBehaviorThread*)tls->currentThread;
     // per-thread combat search context
-    Struct_1408c69a0_searchCtx* searchCtx = (tls_currentThread->behaviorContext)->unk20;  // src: GUESS (low)
+    CombatController* searchCtx = (((Struct_1408c69a0_unk158 *)tls_currentThread->controller))->unk20;  // src: GUESS (low)
 
     struct {
         unsigned int h;
@@ -389,7 +287,7 @@ void CombatBehaviorSearch::Enter() {
         char* p;
     } hpair;
 
-    if (searchCtx->isActorCached != 0) {
+    if (searchCtx->cacheCount != 0) {
         hpair.p = (char*)searchCtx->cachedAttacker;
         hpair.h = 0;
     } else {
@@ -402,10 +300,10 @@ void CombatBehaviorSearch::Enter() {
     if (hpair.h != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hpair.h, &mainRef.p);
         targetRef = (Actor*)mainRef.p;
-        tls_currentThread = (Struct_1408c69a0_currentThread*)tls->currentThread;
+        tls_currentThread = (CombatBehaviorThread*)tls->currentThread;
     }
 
-    Struct_1408c69a0* groupState = (Struct_1408c69a0*)*(char**)tls_currentThread->behaviorContext->unk20;
+    Struct_1408c69a0* groupState = (Struct_1408c69a0*)*(char**)((Struct_1408c69a0_unk158 *)tls_currentThread->controller)->unk20;
 
     float posBuf[36];
     targetRef->GetWorldLocation(posBuf);
@@ -442,7 +340,7 @@ void CombatBehaviorSearch::Enter() {
             Opaque_1408c69a0_e0* groupTable = (Opaque_1408c69a0_e0*)groupState->unkE0;
             sa.data.ptr8 = groupTable;
             if (groupTable != nullptr) {
-                _InterlockedIncrement((volatile long*)((Struct_1408c69a0_e0*)groupTable)->refCount);
+                _InterlockedIncrement((volatile long*)&((BSPathingLOSGridMap*)groupTable)->refCount);
             }
             BSTArrayHeapAllocator_ctor((char*)&sa.data.arrData);
             BSTArrayBase_ctor((char*)sa.data.arrBase);
@@ -545,9 +443,9 @@ void CombatBehaviorSearch::Enter() {
             }
 
             PathingLockData* lockHolder = nullptr;
-            Struct_1408c69a0_v68* lockPrimary = nullptr;
-            Struct_1408c69a0_v60* lockSecondary = nullptr;
-            Struct_1408c69a0_v58* lockTertiary = nullptr;
+            PathingLockData* lockPrimary = nullptr;
+            CountedObject* lockSecondary = nullptr;
+            CountedObject* lockTertiary = nullptr;
             char** lockArg = nullptr;
 
             TESRace* actorProcess = targetRef->race;
@@ -560,8 +458,8 @@ void CombatBehaviorSearch::Enter() {
             } else {
                 PathingLockData* lockData = (PathingLockData*)MemoryManager::Instance().Allocate(0x48, 0, false);
                 if (lockData != nullptr) {
-                    Struct_1408c69a0_t6a0* t6a0 = (Struct_1408c69a0_t6a0*)tls->currentThread;
-                    Struct_1408c69a0_tctx* tctx = (Struct_1408c69a0_tctx*)((Struct_1408c69a0_unk158_2*)t6a0->behaviorContext)->combatController;
+                    CombatBehaviorThread* t6a0 = (CombatBehaviorThread*)tls->currentThread;
+                    Struct_1408c69a0_tctx* tctx = (Struct_1408c69a0_tctx*)t6a0->controller->combatController;
                     unsigned int lockId = tctx->lockId;
                     lockData->Construct_1404e2480(&lockId, 1);
                     *(void**)lockData = vtbl_141964b18;
@@ -573,7 +471,7 @@ void CombatBehaviorSearch::Enter() {
                     _InterlockedIncrement((volatile long*)&lockData->_refCount);
                 }
                 ehFlags |= 1;
-                lockPrimary = (Struct_1408c69a0_v68*)lockData;
+                lockPrimary = lockData;
                 if (lockData != nullptr) {
                     _InterlockedIncrement((volatile long*)&lockData->_refCount);
                 }
@@ -604,7 +502,7 @@ void CombatBehaviorSearch::Enter() {
             if (ehFlags & 2) {
                 ehFlags &= ~2u;
                 if (lockPrimary != nullptr) {
-                    if (_InterlockedExchangeAdd((volatile long*)&lockPrimary->refCount, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&lockPrimary->_refCount, -1) == 1) {
                         ((PolymorphicObject*)lockPrimary)->DeletingDtor(1);
                     }
                 }
@@ -660,12 +558,12 @@ void CombatBehaviorSearch::Update() {
     PathQuery query;  // src: GUESS (medium) (path query with position and triangle index)
     if ((AITimer_fTimer - self->checkStartTime) > self->checkInterval &&
         CombatPath_GetPathDestination(self->path, &query)) {
-        Struct_1408c7060_tlsObj* tlsObj = (Struct_1408c7060_tlsObj*)tls_currentThread;  // src: GUESS (medium) (thread-local actor/thread object)
-        Struct_1408c7060_proc* proc = (Struct_1408c7060_proc*)((Struct_1408c7060_unk158*)tlsObj->behaviorController)->combatController;  // src: GUESS (medium) (process/state object)
+        CombatBehaviorThread* tlsObj = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium) (thread-local actor/thread object)
+        CombatController* proc = tlsObj->controller->combatController;  // src: GUESS (medium) (process/state object)
         float* targetPtr;  // src: GUESS (medium) (target position pointer)
         unsigned handle;  // src: GUESS (medium) (target pointer handle)
         if (proc->cacheCount != 0) {
-            targetPtr = (float*)proc->targetPtr;
+            targetPtr = (float*)proc->cachedAttacker;
             handle = 0;
         } else {
             handle = proc->attackerHandle;
@@ -691,7 +589,7 @@ void CombatBehaviorSearch::Update() {
         if (distSq < maxDist * maxDist &&
             BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)&query) &&
             BSPathingLocation_HasNavMeshData((char*)&query)) {
-            Struct_1408c7060_proc2* proc2 = (Struct_1408c7060_proc2*)((Struct_1408c7060_unk158_b*)(((Struct_1408c7060_tlsObj*)tls_currentThread)->behaviorController))->combatController;  // src: GUESS (medium) (process/state object)
+            Struct_1408c7060_proc2* proc2 = (Struct_1408c7060_proc2*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;  // src: GUESS (medium) (process/state object)
             BSPathingLOSGridMap* navObj = (BSPathingLOSGridMap*)(proc2->combatGroup)->unkE0;  // src: GUESS (medium) (navmesh object)
             if (navObj && BSPathingLOSGridMap_IsLocationSeen(navObj, (char*)&query)) {
                 NavMeshPtr navMesh;  // src: GUESS (medium) (navmesh reference, released in destructor)

@@ -15,14 +15,6 @@
 #include <stdint.h>
 struct TESFile;
 struct TESForm;
-namespace {
-// Struct_140155dd0_refs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140155dd0_refs {
-    unsigned char _pad_0[0x8];
-    unsigned int globalVariable;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140155dd0_refs) == 0xC, "Struct_140155dd0_refs layout");
-}
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);
@@ -38,7 +30,7 @@ extern "C" void ExtraDataList_SetHealth(ExtraDataList* a, float scale);
 // sub_140155d30: validate 'COED' tag, read 3 dwords (byte-swap if flag at +0x2e9), store {u64,u32,float} to out.
 bool ContainerItemExtra::Load(TESFile* file /* src: GUESS (medium) */) {
     SKD_FN(140155d30);
-    ContainerItemExtra* out /* src: GUESS (medium) */ = (ContainerItemExtra*)this;
+    ContainerItemExtra* out /* src: GUESS (medium) */ = this;
     // the record is ONE u32[3] (retail [rsp+0x20..0x28]): sub_1401cdd10 reads all 12 bytes through one pointer.
     unsigned fields[3];  // src: GUESS (medium) COED subrecord payload: u64, u32, float
     if (!file || file->GetCurrentSubRecordType() != 0x44454F43)
@@ -69,20 +61,20 @@ TESGlobal* ContainerItemExtra::InitItem(TESObjectCONT* name /* src: GUESS (low) 
         *refs = form;
         if (form) {
             if (((TESForm*)form)->formType == 0x2b) {
-                form = *(long long*)&((Struct_140155dd0_refs*)refs)->globalVariable;
+                form = *(long long*)&((ContainerItemExtra*)refs)->conditionValue;
                 if (form) {
-                    itempint = *(long long*)&((Struct_140155dd0_refs*)refs)->globalVariable;
+                    itempint = *(long long*)&((ContainerItemExtra*)refs)->conditionValue;
                     TESFile* mod2 = TESForm_GetFile(name, -1);  // src: GUESS (low)
                     TESForm_AddCompileIndex((TESForm*)&itempint, mod2);
                     TESForm* refForm = TESForm_GetFormByNumericID(itempint);  // src: GUESS (low)
                     form = (long long)RTDynamicCast_a97da(refForm, 0, TESForm_TypeDescriptor, TESGlobal_TypeDescriptor, 0);
-                    *(long long*)&((Struct_140155dd0_refs*)refs)->globalVariable = form;
+                    *(long long*)&((ContainerItemExtra*)refs)->conditionValue = form;
                 }
             }
             return (TESGlobal*)form;
         }
     }
-    ((Struct_140155dd0_refs*)refs)->globalVariable = 0;
+    ((ContainerItemExtra*)refs)->conditionValue = 0;
     return (TESGlobal*)form;
 }
 
@@ -91,7 +83,7 @@ TESGlobal* ContainerItemExtra::InitItem(TESObjectCONT* name /* src: GUESS (low) 
 // 0x2b -> (self->+8 ptr) sub_14015fed0(a,ptr). If b with kind 0x1a/0x29 and self->float(+0x10) not within (0.9999,1.0001) -> sub_140160630(a).
 void ContainerItemExtra::AddToExtraDataList(ExtraDataList* a, TESBoundObject* b) {
     SKD_FN(140156060);
-    ContainerItemExtra* self = (ContainerItemExtra*)this;
+    ContainerItemExtra* self = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) allocation-tag scope guard, name from the tag value
     if (a != nullptr) {
         if (*(char**)self != nullptr) {

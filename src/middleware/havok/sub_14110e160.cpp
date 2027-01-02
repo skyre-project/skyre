@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_14110e160_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,16 +12,6 @@ struct Struct_14110e160_unk10_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14110e160_unk10_el) == 0x10, "Struct_14110e160_unk10_el layout");
-}
-
-namespace {
-// Struct_14110e160_DAT_1420bce00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14110e160_DAT_1420bce00 {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14110e160_DAT_1420bce00) == 0x28, "Struct_14110e160_DAT_1420bce00 layout");
 }
 
 namespace {
@@ -75,7 +66,7 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
 
     if (count) {
         reqBytes = count * 16;
-        entries = (SortEntry*)(*(void*(__fastcall**)(void***, int*))((Struct_14110e160_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk18)(&hkContainerTempAllocator_s_alloc, &reqBytes);
+        entries = (SortEntry*)(*(void*(__fastcall**)(void***, int*))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufAlloc)(&hkContainerTempAllocator_s_alloc, &reqBytes);
         allocCount = reqBytes / 16;
     } else {
         entries = nullptr;
@@ -197,12 +188,12 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
     int oldCap = meshIn->capacity;
     if ((oldCap & 0x3FFFFFFF) < finalSize) {
         if (oldCap >= 0) {
-            (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14110e160_DAT_1420bce00*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, meshIn->buffer, (oldCap & 0x3FFFFFFF) * 16);
             finalSize = tempArr.size;
         }
         tmpBytes = finalSize * 16;
-        void* newBuf = (*(void*(__fastcall**)(void***, int*))((Struct_14110e160_DAT_1420bce00*)hkContainerHeapAllocator_s_alloc)->unk18)(&hkContainerHeapAllocator_s_alloc, &tmpBytes);
+        void* newBuf = (*(void*(__fastcall**)(void***, int*))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufAlloc)(&hkContainerHeapAllocator_s_alloc, &tmpBytes);
         finalSize = tempArr.size;
         meshIn->buffer = newBuf;
         meshIn->capacity = tmpBytes / 16;
@@ -224,14 +215,14 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
 
     tempArr.size = 0;
     if (tempArr.capacityAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14110e160_DAT_1420bce00*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, tempArr.data, (tempArr.capacityAndFlags & 0x3FFFFFFF) * 16);
     }
     tempArr.data = nullptr;
     tempArr.capacityAndFlags = 0x80000000;
 
     if (entriesCap >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14110e160_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerTempAllocator_s_alloc)->bufFree)(
             &hkContainerTempAllocator_s_alloc, entries, (entriesCap & 0x3FFFFFFF) * 16);
     }
 }

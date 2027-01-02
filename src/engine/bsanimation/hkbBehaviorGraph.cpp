@@ -86,15 +86,6 @@ static_assert(sizeof(Struct_140acc490_record) == 0xB, "Struct_140acc490_record l
 }
 
 namespace {
-// Struct_140acc5e0_activeNodes_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140acc5e0_activeNodes_el {
-    unsigned char nodeInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_140acc5e0_activeNodes_el) == 0x10, "Struct_140acc5e0_activeNodes_el layout");
-}
-
-namespace {
 // Struct_140acbb50_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140acbb50_unk00 {
     unsigned char _pad_0[0x8];
@@ -437,7 +428,7 @@ void hkbBehaviorGraph::calcContentStatistics(char* ar /* src: GUESS (high) */) {
             ((hkStatisticsCollector*)ar)->addChunk(3, ("activeNodes"), nodeArray->data, 0x90 * nodeArray->size, nodeArrayId);
         }
         for (int i = 0; i < this->activeNodes->size; ++i) {  // src: GUESS (high)
-            hkStatisticsCollector_addNormalChunk(ar, "activeNodes", ((Struct_140acc5e0_activeNodes_el*)this->activeNodes)[(long long)i].nodeInfo, 0x90, 0);
+            hkStatisticsCollector_addNormalChunk(ar, "activeNodes", &this->activeNodes[(long long)i].data, 0x90, 0);
         }
         clib::hkArray* templateMap = (clib::hkArray*)this->activeNodeTemplateToIndexMap.unk00;  // src: GUESS (medium)
         unsigned templateMapSize = sub_140aa68c0((char*)templateMap);  // src: GUESS (medium)

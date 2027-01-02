@@ -2,18 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413a0d40: object init (vtables, member setup, two shared-ref copies of a2, release of a2 control block)
 #include "bnet_request_object.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1413a0d40_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413a0d40_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413a0d40_c) == 0xC, "Struct_1413a0d40_c layout");
-}
 
 extern "C" char DAT_141b017b0[];
 extern "C" char DAT_141afa730[];
@@ -57,10 +49,10 @@ extern "C" char* sub_1413a0d40(bnet::JsonRequest* self, void** sessionPair /* sr
     void* tokenSession[2];
     tokenSession[0] = 0;
     tokenSession[1] = 0;
-    Struct_1413a0d40_c* c = (Struct_1413a0d40_c*)sessionPair[1];
+    CountedObject* c = (CountedObject*)sessionPair[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->refCount);
-        c = (Struct_1413a0d40_c*)sessionPair[1];
+        c = (CountedObject*)sessionPair[1];
     }
     tokenSession[0] = sessionPair[0];
     tokenSession[1] = c;
@@ -71,10 +63,10 @@ extern "C" char* sub_1413a0d40(bnet::JsonRequest* self, void** sessionPair /* sr
     void* userSession[2];
     userSession[0] = 0;
     userSession[1] = 0;
-    c = (Struct_1413a0d40_c*)sessionPair[1];
+    c = (CountedObject*)sessionPair[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->refCount);
-        c = (Struct_1413a0d40_c*)sessionPair[1];
+        c = (CountedObject*)sessionPair[1];
     }
     userSession[0] = sessionPair[0];
     userSession[1] = c;

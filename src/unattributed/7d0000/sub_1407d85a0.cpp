@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/Struct_1407d7ce0.h"
+#include "engine_views.h"
 #include "types/TESObjectREFR.h"
 #include "types/Struct_1407d7dc0.h"
 #include "types/NiRefObject.h"
@@ -17,37 +18,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1407d85a0_obj: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1407d85a0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1407d85a0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d85a0_actor {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d85a0_actor) == 0x1B, "Struct_1407d85a0_actor layout");
-}
-
-namespace {
 // Struct_1407d85a0_pBiped: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d85a0_pBiped {
     void* biped;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407d85a0_pBiped) == 0x8, "Struct_1407d85a0_pBiped layout");
-}
-
-namespace {
-// Struct_1407d85a0_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d85a0_node2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d85a0_node2) == 0xF8, "Struct_1407d85a0_node2 layout");
 }
 
 extern "C" float DAT_141b5be28;
@@ -136,13 +111,13 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
         TESObjectREFRGuard refGuard;
         BSPointerHandleManagerInterface_GetSmartPointer(&entries[idx].handle, &refGuard.ptr);
 
-        Struct_1407d85a0_actor* actor = (Struct_1407d85a0_actor*)refGuard.ptr;  // src: GUESS (medium)
+        TESObjectREFR* actor = (TESObjectREFR*)refGuard.ptr;  // src: GUESS (medium)
         if (!actor) {
             Entry* arr = (Entry*)self_->entries;
             char* obj = arr[idx].obj18;  // src: GUESS (medium)
             if (obj) {
                 arr[idx].obj18 = nullptr;
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1407d85a0_obj*)obj)->refCount[0], -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)obj)->refCount)[0], -1) == 1) {
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }
             }
@@ -155,12 +130,12 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
             BSTArrayBase_MoveItems(&queue->entryCount, (char*)self_->entries, idx, self_->count - moveCount, moveCount, 0x28);
             --self_->count;
         } else {
-            if (((TESObjectREFR*)actor)->Get3D2()) {
+            if (actor->Get3D2()) {
                 Entry* arr = (Entry*)self_->entries;
                 char* obj = arr[idx].obj18;  // src: GUESS (medium)
                 if (obj) {
                     arr[idx].obj18 = nullptr;
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_1407d85a0_obj*)obj)->refCount[0], -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)obj)->refCount)[0], -1) == 1) {
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     }
                 }
@@ -206,7 +181,7 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
                     arr3 = (Entry*)self_->entries;
                 }
                 if (!arr3[idx].flag20) {
-                    Struct_1407d85a0_node2* node2 = (Struct_1407d85a0_node2*)arr3[idx].node10;  // src: GUESS (medium)
+                    NiAVObject* node2 = (NiAVObject*)arr3[idx].node10;  // src: GUESS (medium)
                     if (node2) {
                         node2->flags |= 1u;  // flag set on the node
                     }

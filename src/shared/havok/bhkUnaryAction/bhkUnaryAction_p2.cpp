@@ -3,20 +3,12 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkUnaryAction.cpp.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/HavokError.h"
+#include "types/hkpUnaryAction.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/bhkUnaryAction.h"
 #include "types/hkOstream.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141090bf0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141090bf0_base {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_141090bf0_base) == 0x76C, "Struct_141090bf0_base layout");
-}
 
 namespace {
 // Struct_141090bf0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -36,16 +28,6 @@ struct Struct_141090bf0_target {
     int lockCount;  // C6E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141090bf0_target) == 0xC6E4, "Struct_141090bf0_target layout");
-}
-namespace {
-// Struct_141090bf0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141090bf0_t {
-    unsigned char _pad_0[0x18];
-    void* worldObj;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x10];
-    void* entity;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141090bf0_t) == 0x38, "Struct_141090bf0_t layout");
 }
 namespace {
 // Struct_141090bf0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -76,16 +58,16 @@ void* bhkUnaryAction::ProcessEntity(char* target /* src: GUESS (medium) */) {
     SKD_FN(141090bf0);
     char logBuf[512];  // src: GUESS (medium) log message buffer
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage block
-    Struct_141090bf0_base* base = (Struct_141090bf0_base*)tls[(unsigned)g_tls_index];  // src: GUESS (medium) per-thread data base
+    ModuleTlsBlock* base = tls[(unsigned)g_tls_index];  // src: GUESS (medium) per-thread data base
     void* r = base;  // src: GUESS (low) return value, seeded from TLS base
     unsigned* slot = &base->memContext;  // src: GUESS (medium) thread-state slot holding a tag
     unsigned saved = *slot;  // src: GUESS (medium) previous tag value, restored on exit
     *slot = 0x31;
-    Struct_141090bf0_t* t = (Struct_141090bf0_t*)this->referencedObject;  // src: GUESS (low)
+    hkpUnaryAction* t = (hkpUnaryAction*)this->referencedObject;  // src: GUESS (low)
     if (t)
-        t = (Struct_141090bf0_t*)t->entity;
+        t = (hkpUnaryAction*)t->entity;
     if (t) {
-        Struct_141090bf0_v7* worldObj = (Struct_141090bf0_v7*)t->worldObj;  // src: GUESS (low) world/entity object
+        Struct_141090bf0_v7* worldObj = (Struct_141090bf0_v7*)t->island;  // src: GUESS (low) world/entity object
         if (worldObj) {
             r = (*(void* (**)(void*))(worldObj->vtbl)->unk138)(worldObj);
             if (!r && !((Struct_141090bf0_target*)target)->lockCount) {

@@ -5,34 +5,9 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405f8d60_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f8d60_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f8d60_refObj) == 0xC, "Struct_1405f8d60_refObj layout");
-}
-
-namespace {
-// Struct_1405f8d60_released: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f8d60_released {
-    char* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f8d60_released) == 0x10, "Struct_1405f8d60_released layout");
-}
-
-namespace {
-// Struct_1405f8d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f8d60_self {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f8d60_self) == 0x50, "Struct_1405f8d60_self layout");
-}
+#include "types/BNETRequester.h"
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 
 // Opaque_1405f8d60_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405f8d60_ctx;
@@ -68,7 +43,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void BNETRequester_QueueResponse(void* self, void* src);  // 1405f7ea0: BSTaskPool::EnqueueRequest
 extern "C" unsigned long long* BNETRequester_UInt32ListRequestResponse_make_shared(void* out, const void* a3, const void* ps, const void* pi, const void* srcArr);  // 1405fba10: BNETRequester::UInt32ListRequestResponse::make_shared
 
-extern "C" void sub_1405f8d60(Struct_1405f8d60_self* self /* src: GUESS (medium) */, int id /* src: GUESS (low) */, Struct_1405f8d60_info* info /* src: GUESS (low) */, Opaque_1405f8d60_ctx* ctx /* src: GUESS (low) */) {
+extern "C" void sub_1405f8d60(BNETRequester* self /* src: GUESS (medium) */, int id /* src: GUESS (low) */, Struct_1405f8d60_info* info /* src: GUESS (low) */, Opaque_1405f8d60_ctx* ctx /* src: GUESS (low) */) {
     int idCopy = id;  // src: GUESS (low)
     const char* name = str_Empty_19;  // src: GUESS (medium)
     const char* primaryName = str_Empty_19;  // src: GUESS (medium)
@@ -82,17 +57,17 @@ extern "C" void sub_1405f8d60(Struct_1405f8d60_self* self /* src: GUESS (medium)
     if (info->name) name = (char*)info->name;
     BSString_Set_0d710(&record->unk28, name, 0);
     __m128i copy = _mm_setzero_si128();  // src: GUESS (medium)
-    Struct_1405f8d60_refObj* refObj = (Struct_1405f8d60_refObj*)*(char**)((char*)&rec + 8);  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)*(char**)((char*)&rec + 8);  // src: GUESS (medium)
     if (refObj) {
         _InterlockedIncrement((volatile long*)&refObj->refCount);
-        refObj = (Struct_1405f8d60_refObj*)*(char**)((char*)&rec + 8);
+        refObj = (CountedObject*)*(char**)((char*)&rec + 8);
     }
     copy = rec;
     BNETRequester_QueueResponse(&self->responseQueue, &copy);
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
-        Struct_1405f8d60_released* released = (Struct_1405f8d60_released*)*(char**)((char*)&rec + 8);  // src: GUESS (low)
+        std__Ref_count_base* released = (std__Ref_count_base*)*(char**)((char*)&rec + 8);  // src: GUESS (low)
         (*(void (**)(void*))(released->vtbl))(released);
         if (_InterlockedExchangeAdd((volatile long*)&released->weakCount, -1) == 1)
-            (*(void (**)(void*))(released->vtbl + 8))(released);
+            (*(void (**)(void*))((char *)released->vtbl + 8))(released);
     }
 }

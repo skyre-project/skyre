@@ -37,28 +37,6 @@ struct Ctx {
 };
 extern "C" unsigned int BGSScene_ProcessActions_a92b0(BGSScene* self /* src: GUESS (high) */);  // 1403a92b0
 extern "C" int BGSScene_SetCurrentActionCompleteFunctor_call(Ctx* ctx /* src: GUESS (medium) */, BGSSceneAction* action /* src: GUESS (medium) */);  // 1403a97a0
-namespace {
-// Struct_1403a9330_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403a9330_entry {
-    void* unk00;  // 00
-    unsigned char _pad_8[0xC];
-    unsigned char runStateFlags;  // 14  src: GUESS (low) (field of BGSSceneAction)
-    unsigned char _pad_15[0x3];
-};
-static_assert(sizeof(Struct_1403a9330_entry) == 0x18, "Struct_1403a9330_entry layout");
-}
-namespace {
-// Struct_1403a9330_vtbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403a9330_vtbl {
-    unsigned char _pad_0[0x28];
-    void* unk28;  // 28
-    unsigned char _pad_30[0x38];
-    void* unk68;  // 68
-    unsigned char _pad_70[0x18];
-    void* unk88;  // 88
-};
-static_assert(sizeof(Struct_1403a9330_vtbl) == 0x90, "Struct_1403a9330_vtbl layout");
-}
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
 // BSPointerHandleManagerInterface::GetSmartPointer
 namespace {
@@ -173,16 +151,16 @@ void BGSScene::ProcessActions_1403a9330() {
     char** cursor = (char**)this->actions.data;  // src: GUESS (medium)
     char** endPtr = cursor + entryCount;  // src: GUESS (medium)
     for (; cursor != endPtr; ++cursor) {
-        Struct_1403a9330_entry* entry = (Struct_1403a9330_entry*)*cursor;  // src: GUESS (medium)
-        Struct_1403a9330_vtbl* vtbl = (Struct_1403a9330_vtbl*)entry->unk00;  // src: GUESS (medium)
+        BGSSceneAction* entry = (BGSSceneAction*)*cursor;  // src: GUESS (medium)
+        BGSSceneAction_vtbl* vtbl = (BGSSceneAction_vtbl*)(*(void **)entry);  // src: GUESS (medium)
         // flag bit 0 = needs processing
         if (entry->runStateFlags & 1) {
-            char ok = ((BGSSceneAction*)entry)->Loops();  // src: GUESS (medium)
+            char ok = entry->Loops();  // src: GUESS (medium)
             // bit 1 records a failed check
             if (ok == 0) entry->runStateFlags |= 2;
-            ((void (*)(void*, void*))((const BGSSceneAction_vtbl*)vtbl)->EndAction)(entry, this);
+            ((void (*)(void*, void*))vtbl->EndAction)(entry, this);
         }
-        ((void (*)(void*, void*))((const BGSSceneAction_vtbl*)vtbl)->ResetActionData)(entry, this);
+        ((void (*)(void*, void*))vtbl->ResetActionData)(entry, this);
     }
 }
 

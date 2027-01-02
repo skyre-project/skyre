@@ -2,6 +2,7 @@
 // Layout: types/BSTempEffectSimpleDecal.h
 #include "mem_context.h"
 #include "types/BSShaderMaterial.h"
+#include "types/BGSDecalManager.h"
 #include "ref_release.h"
 #include "types/ShadowSceneNode.h"
 #include "types/NiRefObject.h"
@@ -115,15 +116,6 @@ struct Struct_1404b0900_source {
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_1404b0900_source) == 0xC8, "Struct_1404b0900_source layout");
-}
-
-namespace {
-// Struct_1404b0c40_DAT_1421a3df8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404b0c40_DAT_1421a3df8 {
-    unsigned char _pad_0[0xC];
-    int validSimpleDecalCount;  // 0C  src: GUESS (low) (field of BGSDecalManager)
-};
-static_assert(sizeof(Struct_1404b0c40_DAT_1421a3df8) == 0x10, "Struct_1404b0c40_DAT_1421a3df8 layout");
 }
 
 namespace {
@@ -665,15 +657,6 @@ struct Struct_BSTempEffectSimpleDecal_unk130_el {
 }
 // Opaque_1404b0dc0_holder150: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404b0dc0_holder150;
-namespace {
-// Struct_1404b2b90_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404b2b90_res {
-    unsigned char _pad_0[0x158];
-    unsigned short count;  // 158  src: GUESS (low)
-    unsigned char _pad_15A[0x6];
-};
-static_assert(sizeof(Struct_1404b2b90_res) == 0x160, "Struct_1404b2b90_res layout");
-}
 typedef uint64_t u64;
 struct ScrapHeap;
 struct IAllocatorFunctor_1404b2b90;
@@ -694,16 +677,6 @@ struct VertNode {
     __m128 pos;
     int16_t idx;
 };
-}
-namespace {
-// Struct_1404b3b70_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404b3b70_base {
-    unsigned char _pad_0[0x38];
-    long long occlusionQuery;                    // 38  src: GUESS (low) (field of BSTempEffectSimpleDecal)
-    int occlusionQueryResult;                          // 40  src: GUESS (low) (field of BSTempEffectSimpleDecal)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_1404b3b70_base) == 0x48, "Struct_1404b3b70_base layout");
 }
 extern "C" void sub_1410106a0(void*);
 extern "C" int sub_1410106f0(void*, void*, char, unsigned char);
@@ -877,7 +850,7 @@ void** BSTempEffectSimpleDecal::Destruct() {
     }
     this->CleanUpMemory();
     if (this->validDecal && BGSDecalManager_pInstance)
-        --((Struct_1404b0c40_DAT_1421a3df8*)BGSDecalManager_pInstance)->validSimpleDecalCount;
+        --((BGSDecalManager*)BGSDecalManager_pInstance)->validSimpleDecalCount;
     BSTriShape* avShapeRef = this->avShape;  // src: GUESS (low)
     if (avShapeRef)
         release_ref(avShapeRef);
@@ -1309,7 +1282,7 @@ void* BSTempEffectSimpleDecal::ClipMesh(void* source /* src: GUESS (low) */) {
 // sub_1404b3650: six-stage chained dispatch over sub-objects at this+0x98..0xE8, short-circuiting on zero
 int BSTempEffectSimpleDecal::ClipPolygon(int seed /* src: GUESS (low) */, void* inA__p, void* inB__p, void* inC__p, void* outA__p, void* outB__p, void* outC__p) {
     SKD_FN(1404b3650);
-    BSTempEffectSimpleDecal* self /* src: GUESS (high) */ = (BSTempEffectSimpleDecal*)this;
+    BSTempEffectSimpleDecal* self /* src: GUESS (high) */ = this;
     Opaque_1404b3650_inA* inA /* src: GUESS (low) */ = (Opaque_1404b3650_inA*)inA__p;
     Opaque_1404b3650_inB* inB /* src: GUESS (low) */ = (Opaque_1404b3650_inB*)inB__p;
     Opaque_1404b3650_inC* inC /* src: GUESS (low) */ = (Opaque_1404b3650_inC*)inC__p;
@@ -1429,10 +1402,10 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
         *(u64**)&this->buildTriangleIndices = sh->Allocate(0x1800, 8);
 
         BSTriShape* obj = this->avShape;
-        Struct_1404b2b90_res* res = (Struct_1404b2b90_res*)obj->AsTriShape();
+        BSTriShape* res = obj->AsTriShape();
         u64 count = 0;
         if (res)
-            count = res->count;
+            count = res->triangleCount;
         size_t sz = count * 6;
         Opaque_1404b0dc0_holder150* buf = (Opaque_1404b0dc0_holder150*)crt_NiMalloc(sz);
         *(void**)&this->vertexRemap = buf;
@@ -1480,7 +1453,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     __m128 colorBlue = _mm_load_ss(&this->color.blue);
                     float dot = ny * this->direction2.y + nx * this->direction2.x + nz * this->direction2.z;
                     float lenSq = ny * ny + nx * nx + nz * nz;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                    float len = sqrtf(lenSq);
                     float alpha = (dot / len - BSTempEffectSimpleDecal_fDecalEpsilon) * scale;
                     __m128 ca = _mm_max_ss(_mm_set_ss(alpha), zero);
 
@@ -1559,7 +1532,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
                     __m128 colorBlue = _mm_load_ss(&this->color.blue);
                     float dot = ny * this->direction2.y + nx * this->direction2.x + nz * this->direction2.z;
                     float lenSq = ny * ny + nx * nx + nz * nz;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                    float len = sqrtf(lenSq);
                     float alpha = (dot / len - BSTempEffectSimpleDecal_fDecalEpsilon) * scale;
                     __m128 ca = _mm_max_ss(_mm_set_ss(alpha), zero);
 
@@ -1611,7 +1584,7 @@ bool BSTempEffectSimpleDecal::AddPolygon(unsigned int vertCount /* src: GUESS (m
 // sub_1404b3b70: release handle at +0x38 via sub_1410106f0/sub_1410106a0; store result at +0x40; return 2 / (result==0)
 int BSTempEffectSimpleDecal::CheckOcclusionQueryResults() {
     SKD_FN(1404b3b70);
-    Struct_1404b3b70_base* self /* src: GUESS (high) */ = (Struct_1404b3b70_base*)this;
+    BSTempEffectSimpleDecal* self /* src: GUESS (high) */ = this;
     long long handle = (long long)this->occlusionQuery;  // src: GUESS (medium) handle stored at +0x38
     if (!handle)
         return 2;

@@ -2,6 +2,7 @@
 // Layout: types/CombatBehaviorTreeCreateContextNode1.h
 #include "stored_function.h"
 #include "types/_nested.h"
+#include "types/CombatBehaviorContextMagic.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeCreateContextNode1.h"
 #include <intrin.h>
@@ -102,9 +103,6 @@ struct Opaque_14055f2f0_dstPtr;
 // Opaque_14055f2f0_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14055f2f0_srcPtr;
 
-// Opaque_1408b6c10_arrBase: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408b6c10_arrBase;
-
 // Opaque_1408b6c10_slotPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b6c10_slotPtr;
 
@@ -154,7 +152,7 @@ extern "C" long long* CombatBehaviorContextMagic_ctor(long long* combat, CombatI
 extern "C" void sub_1408d1b00(void* a, void* b, void* c);
 
 // sub_14055edd0  name: CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextRanged,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// sub_14055edd0: calls sub_140875320(this); if (flag & 1) sub_1415a743c(this, 0x30); returns this.
+// sub_14055edd0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNode1* CombatBehaviorTreeCreateContextNode1::DeletingDtor_CombatBehaviorContextRanged(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14055edd0);
     this->Destruct();
@@ -206,7 +204,7 @@ void CombatBehaviorTreeCreateContextNode1::ResolveAndSwapSlot(char* self /* src:
 }
 
 // sub_14087bff0  name: CombatBehaviorTreeCreateContextNode1<CombatBehaviorEquipContext,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread,unsigned int (__cdecl CombatBehaviorThread::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeCreateContextNode1<CombatBehaviorEquipContext,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorThread,unsigned int (__cdecl CombatBehaviorThread::*)(void)const __ptr64> > >::`scalar deleting destructor', tufill sim 0.74)
-// sub_14087bff0: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) calls sub_1415a743c(self, 0x30); returns self.
+// sub_14087bff0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNode1* CombatBehaviorTreeCreateContextNode1::DeletingDtor_CombatBehaviorEquipContext(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14087bff0);
     this->Destruct();
@@ -237,7 +235,7 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorEquipContext(char
 }
 
 // sub_1408b67f0  name: CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextMagic,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & __ptr64 (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextMagic,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & __ptr64 (__cdecl CombatBehaviorEquipContext::*)(void)const _, tufill sim 0.74)
-// sub_1408b67f0: base dtor call, then if (flags & 1) sized delete (0x30); returns this.
+// sub_1408b67f0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNode1* CombatBehaviorTreeCreateContextNode1::DeletingDtor_CombatBehaviorContextMagic(unsigned int flags) {
     SKD_FN(1408b67f0);
     this->Destruct();
@@ -256,7 +254,7 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextMagic(char
     __m128i* dest = 0;  // src: GUESS (low) destination written with slot
 
     ByteBuffer_ReserveAdvance((void**)self, (void**)&savedSlot, 0x20);
-    Opaque_1408b6c10_arrBase* arrBase = (Opaque_1408b6c10_arrBase*)(*(char**)self + ((Struct_1408b6c10_savedSlot*)(&savedSlot))->offset);  // src: GUESS (low) base pointer into self's array
+    CombatBehaviorContextMagic* arrBase = (CombatBehaviorContextMagic*)(*(char**)self + ((Struct_1408b6c10_savedSlot*)(&savedSlot))->offset);  // src: GUESS (low) base pointer into self's array
 
     ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) per-thread data
     Struct_14055f2f0_threadState* mgr = (Struct_14055f2f0_threadState*)threadLocal->currentThread;  // src: GUESS (low) manager object in TLS block
@@ -281,7 +279,7 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextMagic(char
 }
 
 // sub_1408d1cc0  name: CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextShout,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d1cc0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) sub_1415a743c(self, 0x30); return self.
+// sub_1408d1cc0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNode1* CombatBehaviorTreeCreateContextNode1::DeletingDtor_CombatBehaviorContextShout(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408d1cc0);
     this->Destruct();
@@ -311,7 +309,7 @@ void CombatBehaviorTreeCreateContextNode1::InitializeContextSlot(char* ctx /* sr
 }
 
 // sub_1408d84f0  name: CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextUsePotion,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d84f0: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) releases self with size 0x30; returns self.
+// sub_1408d84f0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNode1* CombatBehaviorTreeCreateContextNode1::DeletingDtor_CombatBehaviorContextUsePotion(unsigned int flag) {
     SKD_FN(1408d84f0);
     this->Destruct();

@@ -2,19 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d7c1b0: derived-object teardown (vtable reset, guarded releases, array sentinel fill, tail-call base dtor)
 #include "types/GFxTempBindData.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GFxLoadUpdateSync.h"
 #include "types/GFxMovieDefImpl__BindTaskData.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieBindProcess.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d7c1b0_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d7c1b0_unk00_b {
-    unsigned char _pad_0[0x8];
-    unsigned long long hashMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d7c1b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -69,7 +62,7 @@ extern "C" long long sub_140d7c1b0(GFxMovieBindProcess* self) {
         if (tempBindData) {
             if (*(void**)&tempBindData->FillStyleImageWrap) {
                 long long offset = 0;
-                unsigned long long remaining = ((Struct_140d7c1b0_unk00_b*)*(void**)&tempBindData->FillStyleImageWrap)->hashMask + 1;
+                unsigned long long remaining = ((GHashSetBase__TableType*)*(void**)&tempBindData->FillStyleImageWrap)->SizeMask + 1;
                 do {
                     if (*(unsigned long long*)(offset + (char*)((Struct_140d7c1b0_unk00*)*(void**)&tempBindData->FillStyleImageWrap)->entries) != 0xFFFFFFFFFFFFFFFEull)
                         *(unsigned long long*)(offset + (char*)((Struct_140d7c1b0_unk00*)*(void**)&tempBindData->FillStyleImageWrap)->entries) = 0xFFFFFFFFFFFFFFFEull;

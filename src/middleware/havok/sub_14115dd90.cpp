@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpWorldRayCastCommand.h"
 
 namespace {
 // a tree node: box plus child indices and flags; src: SHAPE (unk<offset>)
@@ -36,16 +37,6 @@ struct alignas(16) Struct_14115dd90_ray {
 static_assert(sizeof(Struct_14115dd90_ray) == 0x20, "Struct_14115dd90_ray layout");
 
 // one ray-cast command; src: SHAPE (unk<offset>)
-struct Struct_14115dd90_command {
-    unsigned char _pad_0[0x30];
-    void* buffer;                        // 30  result buffer  src: GUESS (low)
-    int capacity;                          // 38  result capacity  src: GUESS (low)
-    unsigned char _pad_3C[0x4];
-    unsigned char useFixedCollector;  // 40  use a fixed-buffer collector  src: GUESS (medium)
-    unsigned char _pad_41[0xF];
-};
-static_assert(sizeof(Struct_14115dd90_command) == 0x50, "Struct_14115dd90_command layout");
-static_assert(offsetof(Struct_14115dd90_command, useFixedCollector) == 0x40, "Struct_14115dd90_command unk40");
 
 // a per-ray query slot; holds an embedded collector with a vtable at +0x10; src: SHAPE (unk<offset>)
 struct alignas(16) Struct_14115dd90_query {
@@ -87,7 +78,7 @@ extern "C" void hkpFixedBufferRayHitCollector_addRayHitImplementation(void*, voi
 extern "C" void sub_14115cab0(Struct_14115dd90_bundle* out, const __m128* origin0, const __m128* dir0,
                               const __m128* origin1, const __m128* dir1, const __m128* origin2, const __m128* dir2,
                               const __m128* origin3, const __m128* dir3, int mask);
-extern "C" void hkCpuWorldRayCastCollector_init(Struct_14115dd90_query* query, Struct_14115dd90_command* command, void* filter);  // 14115cbb0
+extern "C" void hkCpuWorldRayCastCollector_init(Struct_14115dd90_query* query, hkpWorldRayCastCommand* command, void* filter);  // 14115cbb0
 
 extern "C" __m128 DAT_1419ba670;  // earliest hit (lower clamp)
 extern "C" __m128 DAT_141829440;  // latest hit (upper clamp)
@@ -130,7 +121,7 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
                               const Struct_14115dd90_ray* rays /* src: GUESS (high) */,
                               Struct_14115dd90_query* queries /* src: GUESS (medium) */,
                               Struct_14115dd90_fixedCollector* scratch /* src: GUESS (medium) */,
-                              Struct_14115dd90_command* commands /* src: GUESS (high) */,
+                              hkpWorldRayCastCommand* commands /* src: GUESS (high) */,
                               void* filter /* src: GUESS (medium) */,
                               float* fractions /* src: GUESS (high) */,
                               const int* indices /* src: GUESS (high) */,
@@ -175,16 +166,16 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
             for (int j = 0; j < n; ++j) {
                 const int idx = batchSource[j];
                 batchIndex[j] = idx;
-                Struct_14115dd90_command* command = &commands[idx];
+                hkpWorldRayCastCommand* command = &commands[idx];
                 Struct_14115dd90_query* query = &queries[j];
                 hkCpuWorldRayCastCollector_init(query, command, filter);
                 _mm_store_ps(query->unk90, _mm_set1_ps(fractions[idx]));
                 batchFraction[j] = fractions[idx];
-                if (command->useFixedCollector) {
+                if (command->useCollector) {
                     Struct_14115dd90_fixedCollector* collector = &scratch[j];
                     if (collector) {
-                        void* buffer = command->buffer;
-                        const int capacity = command->capacity;
+                        void* buffer = command->results;
+                        const int capacity = command->resultsCapacity;
                         collector->vtbl = vtbl_141a987e8;
                         collector->hitBuffer = buffer;
                         collector->nextFreeOutput = buffer;

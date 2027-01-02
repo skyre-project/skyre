@@ -1,5 +1,6 @@
 // WaterPathPathingNodeGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/WaterPathPathingNodeGenerator.h
+#include <math.h>
 #include "array_element.h"
 #include "types/Struct_141243470.h"
 #include "types/Struct_1412418c0.h"
@@ -13,30 +14,11 @@
 #include "types/BSPathingNode.h"
 
 namespace {
-// Struct_141241f80_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141241f80_this {
-    unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-};
-}
-
-namespace {
 // Struct_141241da0_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141241da0_unk08_el {
     unsigned char pathingNode[0x48];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141241da0_unk08_el) == 0x48, "Struct_141241da0_unk08_el layout");
-}
-
-namespace {
-// Struct_141241da0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141241da0_this {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0xC];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141241da0_this) == 0x30, "Struct_141241da0_this layout");
 }
 
 namespace {
@@ -179,8 +161,8 @@ unsigned char WaterPathPathingNodeGenerator::AddPathingNode(Struct_1412418c0* ar
     u.f[2] = z;
     u.f[1] = y;
     BSTArray_Add_42160(this->outNodes, resultBuf, u.f);
-    u.p[0] = ((Struct_141241da0_this*)this)->unk20;
-    u.p[1] = ((Struct_141241da0_this*)this)->unk2C;
+    u.p[0] = &this->planeOrigin;
+    u.p[1] = &this->planeNormal;
     unsigned char found = WaterNodeAndTangentModifyFunctor_call(u.p,  // src: GUESS (medium) boolean lookup result
                                                                 (char*)ARRAY_ELEMENT(BSPathingNode, (((Struct_141241da0_owner*)this->outNodes)->outNodes), (unsigned)(((Struct_141241da0_owner*)this->outNodes)->nodeCount - 1)));  // src: GUESS (confidence: low) (read off the code: member Struct_141241da0_owner)
     if (!found) {
@@ -212,8 +194,8 @@ unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate 
     slf_v14_t2& edgeFlag = *reinterpret_cast<slf_v14_t2*>(slf_v14 + 0x0 + 0x20);
     static_assert(sizeof(slf_v14_t2) <= 0x4, "splitlocal_fix: edgeFlag overruns its retail slot");
     alignas(8) char outFloats[8];  // src: GUESS (medium) sub_141243d70 stores two floats through r9
-    rangeRefs[0] = ((Struct_141241da0_this*)this)->unk20;
-    rangeRefs[1] = ((Struct_141241da0_this*)this)->unk2C;
+    rangeRefs[0] = &this->planeOrigin;
+    rangeRefs[1] = &this->planeNormal;
     args[0] = this->outNodes;
     args[1] = rangeRefs;
     float rangeValue = AngleSinCosArc_GetAngleLength(candidate);  // src: GUESS (medium) value compared against range bounds
@@ -228,7 +210,7 @@ unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate 
 }
 
 // sub_141243c30  name: WaterPathPathingNodeGenerator::`scalar deleting destructor'  // src: FO4_PDB (WaterPathPathingNodeGenerator::`scalar deleting destructor', vtable sim 0.73)
-// sub_141243c30: IPathingNodeGenerator scalar deleting dtor (vtable store; if (flag&1) free(this, 0x38)); returns this.
+// sub_141243c30: Destroys the object; the caller's flag says whether its memory is freed too.
 WaterPathPathingNodeGenerator* WaterPathPathingNodeGenerator::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(141243c30);
     void** self = (void**)this;
@@ -248,7 +230,7 @@ bool WaterPathPathingNodeGenerator::GenerateNodesForSegment_141241f80(float* arE
     float dx = endPos[0] - arExitLocation[6];  // src: GUESS (high) (delta of position components)
     float dy = endPos[1] - arExitLocation[7];  // src: GUESS (high) (delta of position components)
     float dz = endPos[2] - arExitLocation[8];  // src: GUESS (high) (delta of position components)
-    float segLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));  // src: GUESS (high) (euclidean length)
+    float segLen = sqrtf((dy * dy + dx * dx) + dz * dz);  // src: GUESS (high) (euclidean length)
 
     union {
         u64 q;
@@ -265,8 +247,8 @@ bool WaterPathPathingNodeGenerator::GenerateNodesForSegment_141241f80(float* arE
         dir.f[2] = 0.0f;
     }
 
-    float scaleParam = ((Struct_141241f80_this*)this)->unk1C;  // src: GUESS (low) (float at this+0x1C)
-    float param18 = ((Struct_141241f80_this*)this)->unk18;  // src: GUESS (low) (float at this+0x18)
+    float scaleParam = this->actorHeight;  // src: GUESS (low) (float at this+0x1C)
+    float param18 = this->actorRadius;  // src: GUESS (low) (float at this+0x18)
     Struct_141241da0* ctxPtr8 = (Struct_141241da0*)self_->outNodes;  // src: GUESS (low) (pointer at this+0x8)
 
     NavLocScrapArrayEx state(arExitLocation, arEntryLocation, dir.f, param18, fMaxDistanceFromNavmeshMult_Pathfinding * scaleParam, (uintptr_t)this, (char*)ctxPtr8);  // src: GUESS (medium) (raycast working state)

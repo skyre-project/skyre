@@ -10,6 +10,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/_nested.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -68,10 +69,6 @@ struct Opaque_140494620_factory;
 struct Opaque_140494620_factoryEntry;
 // 14045d250
 struct BSStringPool__Entry;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
-extern "C" char DAT_141b54550[];
 extern "C" char DAT_1431eca18[];
 extern "C" char DAT_1418d2938[];
 
@@ -135,9 +132,6 @@ BGSProcedureWait* BGSProcedureWait::DeletingDtor(unsigned int flags) {
 // static
 void BGSProcedureWait::InitSDM() {
     SKD_FN(140494620);
-    char* nameHandle;  // src: GUESS (low)
-    BSFixedString_ctor_b0f90(&nameHandle, str_Wait);  // builds BSFixedString for the procedure name
-    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, &nameHandle);  // assign takes the source handle by pointer
-    BSFixedString_Release(&nameHandle);
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, "Wait");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_31);
 }

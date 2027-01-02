@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" unsigned int sub_1402294f0(InventoryEntryData* p);
 
 // sub_1402406e0  name: InventoryUtils::`anonymous namespace'::IsWornVisitor::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of InventoryChanges::IItemChangeVisitor; 6 of 6 other sourced functions in this slot have the name)
-// sub_1402406e0: IItemChangeVisitor scalar deleting dtor (set vptr; if (flags & 1) free(this, 0x10)); returns this.
+// sub_1402406e0: Destroys the object; the caller's flag says whether its memory is freed too.
 InventoryUtils___A0x3f954fdf__IsWornVisitor* InventoryUtils___A0x3f954fdf__IsWornVisitor::Destruct_1402406e0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1402406e0);
     *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;

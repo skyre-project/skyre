@@ -177,15 +177,6 @@ static_assert(sizeof(Struct_14157e8f0_data) == 0xD0, "Struct_14157e8f0_data layo
 }
 
 namespace {
-// Struct_14157ea50_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14157ea50_data {
-    unsigned char _pad_0[0x5C];
-    unsigned char cullingPlanes[0x4];  // 5C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14157ea50_data) == 0x60, "Struct_14157ea50_data layout");
-}
-
-namespace {
 // Struct_14157ebb0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ebb0_record {
     unsigned char _pad_0[0x54];
@@ -505,7 +496,7 @@ long long BSShadowDirectionalLight::TransformClipSpacePlanes(void* matrix1 /* sr
     // clipSpacePlanesReady is a one-shot flag: planes are transformed once per light
     if (!this->clipSpacePlanesReady) {
         for (uint32_t shadowMapIndex = 0; shadowMapIndex < this->shadowMapCount; ++shadowMapIndex)  // src: GUESS (high)
-            lastResult = TransformCullingPlanes(matrix1, matrix2, (char*)((Struct_14157ea50_data*)this->shadowMapDataList.data)->cullingPlanes + 0xF0ULL * shadowMapIndex);  // src: GUESS (low)
+            lastResult = TransformCullingPlanes(matrix1, matrix2, (char*)&((clib::BSShadowLight__ShadowMapData*)this->shadowMapDataList.data)->clipPlanes + 0xF0ULL * shadowMapIndex);  // src: GUESS (low)
         this->clipSpacePlanesReady = 1;
     }
     return lastResult;  // src: GUESS (low)
@@ -663,7 +654,7 @@ void BSShadowDirectionalLight::UpdateFullFrustumCulling(char** contextTable /* s
 
 // sub_141581e90  name: BSShadowDirectionalLight::~BSShadowDirectionalLight  // src: COMMONLIB (vtable slot 0x0: ~BSShadowDirectionalLight() override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// BSShadowDirectionalLight-style teardown with optional deleting-dtor tail (sub_141581e90).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSShadowDirectionalLight::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141581e90);
     BSShadowDirectionalLight* base = this;  // src: GUESS (low) byte-offset alias of this

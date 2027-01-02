@@ -45,16 +45,6 @@ struct Struct_140870250_tlsData {
 static_assert(sizeof(Struct_140870250_tlsData) == 0x8, "Struct_140870250_tlsData layout");
 }
 namespace {
-// Struct_140870250_combat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140870250_combat {
-    unsigned char _pad_0[0x150];
-    unsigned int flags;  // 150  src: GUESS (medium)
-    unsigned char _pad_154[0x4];
-    void* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140870250_combat) == 0x160, "Struct_140870250_combat layout");
-}
-namespace {
 // Struct_140870250_combatData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870250_combatData {
     unsigned char _pad_0[0x20];
@@ -140,7 +130,7 @@ __int64 CombatBehaviorParallel::Enter() {
     unsigned i;  // src: GUESS (high)
     void* child;  // src: GUESS (medium)
     unsigned slot;  // src: GUESS (medium)
-    Struct_140870250_combat* combat;  // src: GUESS (low)
+    CombatBehaviorThread* combat;  // src: GUESS (low)
     __int64 notifyResult;  // src: GUESS (low)
 
     if (required > capacity) {
@@ -162,8 +152,8 @@ __int64 CombatBehaviorParallel::Enter() {
             ++i;
         } while (i < (unsigned int)combatData->count);
     }
-    combat = (Struct_140870250_combat*)tlsData->combat;
+    combat = (CombatBehaviorThread*)tlsData->combat;
     notifyResult = CombatBehaviorController_AddThreads(combat->controller, array);  // src: GUESS (low)
-    combat->flags |= 1u;
+    (*(unsigned int*)&combat->flags) |= 1u;
     return notifyResult;  // src: GUESS (low)
 }

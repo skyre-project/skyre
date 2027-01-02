@@ -1,17 +1,7 @@
 // name: BSStringArray::AppendString  // src: GUESS (confidence: medium) (reserves a 0x10-byte slot via ReserveSlot, zeroes it, assigns the string, returns index)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14010dad0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14010dad0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14010dad0_a1) == 0x18, "Struct_14010dad0_a1 layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_14010dad0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,11 +28,11 @@ struct AllocFunctor {
 }
 
 // BSTArray-style slot allocate + string assign; returns slot index or -1.
-extern "C" unsigned sub_14010dad0(Struct_14010dad0_a1* object /* src: GUESS (low) */, char** source /* src: GUESS (medium) */) {
+extern "C" unsigned sub_14010dad0(clib::BSTArray<void>* object /* src: GUESS (low) */, char** source /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)object;
-    unsigned index = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)&f,
+    unsigned index = BSTArrayBase_AddUninitialized((unsigned*)&object->size, (IAllocatorFunctor*)&f,
                                 object->capacity, 0x10);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFFu) {

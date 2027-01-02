@@ -24,15 +24,6 @@ struct Struct_140bc5800_base {
 static_assert(sizeof(Struct_140bc5800_base) == 0x22C, "Struct_140bc5800_base layout");
 }
 
-namespace {
-// Struct_140bc5800_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc5800_resolved {
-    unsigned char _pad_0[0xC];
-    int refCount;  // 0C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bc5800_resolved) == 0x10, "Struct_140bc5800_resolved layout");
-}
-
 // Opaque_140bc5800_req: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc5800_req;
 extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_c8380(void* self, unsigned char prio, QueuedFile* arg);  // 140fc8380
@@ -105,7 +96,7 @@ long long BShkbHkxDB__QueuedHandles::QueuedHandles_140bc55e0() {
 void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (medium) */, unsigned char create /* src: GUESS (medium) */, char reqFlag0 /* src: GUESS (low) */, char reqFlag1 /* src: GUESS (low) */) {
     SKD_FN(140bc5800);
     AutoMemContext tag(MC_HAVOK_BEHAVIOR);  // src: GUESS (medium) (RAII alloc-tag override for this call)
-    Struct_140bc5800_resolved* resolved = 0;  // src: GUESS (medium) (refcounted resource handle)
+    BSResourceEntry* resolved = 0;  // src: GUESS (medium) (refcounted resource handle)
     long long resolvedRef = 0;  // src: GUESS (medium) (out param of resolver)
     ReqData rd;  // src: GUESS (low) (request data block passed to sub_140bc8d50)
     rd.q = 0;
@@ -129,12 +120,12 @@ void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (
             status = BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(mgr, fullPath, req, &resolvedRef, 0, &rd);
             if (status == 6)
                 BSResource_IEntryDB_QRequestQueuedCB_instance();
-            resolved = (Struct_140bc5800_resolved*)resolvedRef;
+            resolved = (BSResourceEntry*)resolvedRef;
         }
         if (status) {
             if (status != 6) {
                 if (resolved) {
-                    BSResourceEntry* refToRelease = (BSResourceEntry*)resolved;  // src: GUESS (medium) (ref being dropped)
+                    BSResourceEntry* refToRelease = resolved;  // src: GUESS (medium) (ref being dropped)
                     resolved = 0;
                     resolvedRef = 0;
                     BSResource_DecRefAndRelease(refToRelease);
@@ -149,7 +140,7 @@ void BShkbHkxDB__QueuedHandles::ResolveAndReleaseFile(char* path /* src: GUESS (
             BSQueuedResourceCollection_Add(this, &resolvedRef, false, pathStr);
             BSFixedString_Release(&tmpPath);
         }
-        resolved = (Struct_140bc5800_resolved*)resolvedRef;
+        resolved = (BSResourceEntry*)resolvedRef;
     }
 LABEL_15:
     if (resolved) {
@@ -172,7 +163,7 @@ LABEL_15:
 }
 
 // sub_140bc6f40  name: BShkbHkxDB::QueuedHandles::~QueuedHandles  // src: GUESS (confidence: medium) (resets vtable, tears down members, frees 0x98 bytes when flag bit0 set, returns this)
-// sub_140bc6f40: BShkbHkxDB::QueuedHandles ctor/scalar-deleting dtor (flag bit0 -> free 0x98 bytes), returns this
+// sub_140bc6f40: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (bssystem/QueuedHandles_bc6f40.cpp)
 long long BShkbHkxDB__QueuedHandles::Destruct_140bc6f40(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bc6f40);

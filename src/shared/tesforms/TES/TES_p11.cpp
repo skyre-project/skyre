@@ -233,7 +233,7 @@ void TES::PreloadForms() {
     RefObj* oldHandle = (RefObj*)this->preloadedForms;  // src: GUESS (medium)
     if (oldHandle != handle) {
         if (handle) _InterlockedIncrement(&handle->rc);
-        this->preloadedForms = handle;
+        this->preloadedForms = (QueuedFile*)handle;
         if (oldHandle && _InterlockedExchangeAdd(&oldHandle->rc, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }

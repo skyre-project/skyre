@@ -2,6 +2,8 @@
 // sub_140374630: build a SetPapyrusVar functor from parsed "name_var" text and dispatch it on the VM object.
 #include "polymorphic_object.h"
 #include "types/BSScript__IVirtualMachine.h"
+#include "types/TESForm.h"
+#include "engine_views.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/ScriptLocals.h"
@@ -14,24 +16,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140374630_pquest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140374630_pquest {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140374630_pquest) == 0x1B, "Struct_140374630_pquest layout");
-}
-
-namespace {
-// Struct_140374630_functorPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140374630_functorPtr {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140374630_functorPtr) == 0xC, "Struct_140374630_functorPtr layout");
-}
 
 namespace {
 // Struct_140374630_vmIface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -64,14 +48,14 @@ struct Functor {
 };
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140374630(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */ /* src: GUESS (low) */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     unsigned char parsed;  // src: GUESS (medium) result of ParseParameters
     volatile BSScript__IVirtualMachine* vmIface;  // src: GUESS (medium) DAT_1421a36e0->debugInterface
     BSScript__IVirtualMachine* dispatchObj;  // src: GUESS (medium) same debug interface, dispatched via vtable +0xD8
-    Struct_140374630_pquest* pquest /* name src: FO4_PDB */ = 0;  // name was: parsedRef (GUESS low) object filled in by ParseParameters
+    TESForm* pquest /* name src: FO4_PDB */ = 0;  // name was: parsedRef (GUESS low) object filled in by ParseParameters
     void* fixedName;  // src: GUESS (medium) BSFixedString built from the parsed name
     void* fixedRef;  // src: GUESS (low) BSFixedString copy of the global
     // splitlocal_fix: retail stack record rsp+0x88..0x9c {recordPair +0x0, recordFlag +0x10} as ONE object (were separate locals)
@@ -118,7 +102,7 @@ extern "C" unsigned int sub_140374630(SCRIPT_PARAMETER* apParameters /* name src
         dispatchObj->ForEachBoundObject(objHandle, &fn);
         BSScript_Object_ReleaseHeld(recordPair);
         BSFixedString_Release((BSStringPool__Entry*)&fixedRef);
-        volatile Struct_140374630_functorPtr* functorPtr = (Struct_140374630_functorPtr*)fn.p;  // src: GUESS (medium) functor's refcounted object
+        volatile CountedObject* functorPtr = (CountedObject*)fn.p;  // src: GUESS (medium) functor's refcounted object
         if (functorPtr && _InterlockedExchangeAdd((volatile long*)&functorPtr->refCount, -1) == 1)
             ((PolymorphicObject*)functorPtr)->DeletingDtor(1);
         BSScript_IForEachScriptObjectFunctor_dtor((void**)&fn);

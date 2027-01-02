@@ -13,10 +13,10 @@
 #include "types/bhkWorld.h"
 #include "bhk_convert.h"
 #include "bhk_ragdoll_nodes.h"
+#include "static_fixed_name.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
 struct MemoryManager;
-extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a82a78[];
 extern "C" bhkBlendCollisionObject* bhkBlendCollisionObject_ctor_8cd10(bhkBlendCollisionObject* self);  // 14108cd10
 // bhkBlendCollisionObject::CopyFrom
@@ -67,15 +67,9 @@ struct Pair {
 struct NiNode;
 struct Obj;
 extern "C" char DAT_143337678[];
-extern "C" char* DAT_1433377e0;
-extern "C" int DAT_1433377e8;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void WeaponObject_Constrain(unsigned char isAttached, int collisionGroup, void* node, void* above, char isKeyframed);  // 1410800b0
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_b4ec0();  // 1417b4ec0
 // 1417b4ec0
 namespace {
 struct InitGuard {
@@ -198,7 +192,6 @@ WeaponObject* WeaponObject::sub_14107faf0() {
 }
 
 // sub_14107fb20  name: WeaponObject::~WeaponObject  // src: GUESS (confidence: high) (resets vtable first, frees child at +0x10 under a TLS tag, then chains to base dtor sub_14108cdb0)
-// sub_14107fb20: WeaponObject destructor
 void WeaponObject::Destruct() {
     SKD_FN(14107fb20);
     *(void**)this = vtbl_141a82a78;
@@ -226,7 +219,7 @@ bhkBlendCollisionObject* WeaponObject::Construct(int initArg /* src: GUESS (low)
 }
 
 // sub_141080ce0  name: WeaponObject::~WeaponObject  // src: GUESS (confidence: high) (calls the inlined dtor, which resets the vtable and releases unk10, then frees self when flags&1)
-// sub_141080ce0: WeaponObject scalar deleting destructor
+// sub_141080ce0: Destroys the object; the caller's flag says whether its memory is freed too.
 WeaponObject* WeaponObject::DeletingDtor(unsigned int flags) {
     SKD_FN(141080ce0);
     WeaponObject_141080ce0* self = (WeaponObject_141080ce0*)this;
@@ -293,16 +286,9 @@ void WeaponObject::UpdateConstraints(unsigned char mode /* src: GUESS (low) */, 
     }
 
     // one-time lazy init of the "Backpack" name, guarded by a TLS-compared counter
-    if (WeaponObject_UpdateConstraints_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&WeaponObject_UpdateConstraints_guard);
-        if (WeaponObject_UpdateConstraints_guard == -1) {
-            InitGuard guard{&WeaponObject_UpdateConstraints_guard};  // src: GUESS (low)
-            BSFixedString_ctor_b0f90(&g_strBackpack, "Backpack");
-            crt_atexit(BSFixedString_Release_On_b4ec0);
-        }
-    }
+    static StaticFixedName backpack("Backpack");
 
-    NiNode* ancestorNode /* src: GUESS (medium) */ = BSUtilities_GetObjectByName(stopLimit, &g_strBackpack, false);
+    NiNode* ancestorNode /* src: GUESS (medium) */ = BSUtilities_GetObjectByName(stopLimit, &backpack, false);
     NiNode* ancestorStop /* src: GUESS (medium) */ = FindStopNode(ancestorNode, stopLimit);
     if (ancestorNode && ancestorStop) {
         WeaponObject_Constrain(mode, index, ancestorNode, ancestorStop, flag);

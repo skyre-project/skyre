@@ -275,8 +275,8 @@ struct BarrierProjectile : public Projectile {
     clib::BSTArray<clib::CollisionData> collisionData; // 1E8  BSTArray<CollisionData>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD Projectile* Construct_1407deaa0();       // sub_1407deaa0
-    SKD_METHOD BarrierProjectile* Construct_1407deb30(void* unused /* src: GUESS (high) */, int radius /* src: GUESS (medium) */); // sub_1407deb30
+    __declspec(noinline) Projectile* Construct_1407deaa0();       // sub_1407deaa0
+    __declspec(noinline) BarrierProjectile* Construct_1407deb30(void* launchData /* src: LE_MAP (the type of the first argument) */, int radius /* src: GUESS (medium) */); // sub_1407deb30
     __declspec(noinline) long long Destruct() noexcept;                    // sub_1407debd0
     SKD_METHOD BarrierProjectile* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1407dfc10
     SKD_METHOD void UpdateImpl_1407df690();             // sub_1407df690

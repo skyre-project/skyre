@@ -72,13 +72,13 @@ extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* self, float val
 extern "C" void CombatFormulas_CheckDismemberOrExplode(void* self, void* p, unsigned n, int a, int b, bool c, char* d, bool* e);  // 140420060
 
 // sub_1407ef9e0  name: HitData::HitData  // src: LE_MAP (??0HitData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407ef9e0 -- release the intrusive ref at this->+0x28 (xadd -1 at +8; last -> vf[1](obj)). Compile: -EHs + per-call wrapper.
-void HitData::Construct() {
+// sub_1407ef9e0 -- release the intrusive ref at this->+0x28 (xadd -1 at +8; last -> vf[1](obj)).
+void HitData::Construct() noexcept {
     SKD_FN(1407ef9e0);
     BGSAttackData* intrusiveRef = this->attackData;  // src: GUESS (medium) intrusive ref held at +0x28
     if (intrusiveRef) {
         // refcount lives at +8; the thread that drops it to zero destroys the object
-        if (_InterlockedExchangeAdd((long*)&intrusiveRef->_refCount, -1) == 1) { T_(((void (*)(void*))(*(const NiRefObject_vtbl**)intrusiveRef)->DeleteThis)(intrusiveRef)); }  // class: GUESS (confidence: medium) (read, not recorded)
+        if (_InterlockedExchangeAdd((long*)&intrusiveRef->_refCount, -1) == 1) { ((void (*)(void*))(*(const NiRefObject_vtbl**)intrusiveRef)->DeleteThis)(intrusiveRef); }  // class: GUESS (confidence: medium) (read, not recorded)
     }
 }
 

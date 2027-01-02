@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14137dbe0: processes GetMultiMessageRequest JSON response and populates result handle
 #include "types/Struct_14137dbe0.h"
+#include "types/bnet__Request.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -13,15 +14,6 @@ struct Struct_14137dbe0_p {
     long long error;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137dbe0_p) == 0x98, "Struct_14137dbe0_p layout");
-}
-
-namespace {
-// Struct_14137dbe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14137dbe0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14137dbe0_a1) == 0x23030, "Struct_14137dbe0_a1 layout");
 }
 
 extern "C" bool bnet_Logger_GoesToReport(int a, unsigned int b);  // 14128c1a0
@@ -74,14 +66,14 @@ struct ErrorBuffer {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
+extern "C" void** sub_14137dbe0(bnet__Request* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
     bnet_Messages_ListRequest_StoreErrorMessage(self, object);
     long long unk1E30 = bnet_ResultFromCoreError(object->httpStatus, object->errorCode, object->errorBody);
     if (object->httpStatus == 0x194 && object->errorCode == 0x1389) {
         ResponseGuard g(bnet_Messages_NewListResponse(), &bnet_Messages_DeleteMessageNode_7b9c0);
         Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->callback;
         p->error = 0;
-        bnet_Callback_SetAnswer_7bd10(self->callback, &g.ptr);
+        bnet_Callback_SetAnswer_7bd10((char *)self->callback, &g.ptr);
         void* unk23028 = self->callback;
         self->callback = nullptr;
         out[0] = unk23028;
@@ -121,7 +113,7 @@ extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium)
             } else {
                 Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->callback;
                 p->error = unk1E30;
-                bnet_Callback_SetAnswer_7bd10(self->callback, &g.ptr);
+                bnet_Callback_SetAnswer_7bd10((char *)self->callback, &g.ptr);
                 void* unk23028 = self->callback;
                 self->callback = nullptr;
                 out[0] = unk23028;

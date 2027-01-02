@@ -1,6 +1,7 @@
 // CRC32Calculator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CRC32Calculator.h
 #include "types/CRC32Calculator.h"
+#include "types/BSTScatterTableEntry_32.h"
 #include "mem_tag_ref_rwlock_spin_assign.h"
 namespace {
 // Struct_14017ae00_oldHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -9,15 +10,6 @@ struct Struct_14017ae00_oldHome {
     void* prev;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14017ae00_oldHome) == 0x10, "Struct_14017ae00_oldHome layout");
-}
-namespace {
-// Struct_14017ae00_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14017ae00_prev {
-    int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14017ae00_prev) == 0x10, "Struct_14017ae00_prev layout");
 }
 namespace {
 // Struct_14017ae00_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -104,8 +96,8 @@ unsigned long long CRC32Calculator::SizeOf32(int* key /* src: GUESS (medium) */,
                     emptySlot->next = next;
                     *(int**)&bucket->next = &emptySlot->key;
                 } else {
-                    Struct_14017ae00_prev* prev;  // src: GUESS (medium) predecessor of the displaced entry in its home chain
-                    for (prev = (Struct_14017ae00_prev*)oldHome->prev; &prev->key != &bucket->key; prev = (Struct_14017ae00_prev*)prev->next)
+                    BSTScatterTableEntry_32* prev;  // src: GUESS (medium) predecessor of the displaced entry in its home chain
+                    for (prev = (BSTScatterTableEntry_32*)oldHome->prev; (int*)&prev->key != &bucket->key; prev = (BSTScatterTableEntry_32*)prev->next)
                         oldHome = (Struct_14017ae00_oldHome*)&prev->key;
                     long long next = bucket->next;  // src: GUESS (medium) chain link to keep
                     *(long long*)emptySlot = *(long long*)bucket;

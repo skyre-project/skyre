@@ -1,67 +1,7 @@
-// name: BSScript::Internal::VirtualMachine::DispatchToVariantObject  // src: GUESS (confidence: low) (resolves a Variant to an object via handle-policy vtable checks, invokes callback with it, copies a )
-#include "types/SkyrimScript__HandlePolicy.h"
-#include <intrin.h>
-#include "types/BSScript__Object.h"
-#include "global_names.h"  // global names
-#include "singletons.h"
+// name: BSScript::NativeFunction1<BGSShaderParticleGeometryData,void,float>::Dispatch  // src: GUESS (confidence: medium) (the second half of that class's MarshallAndDispatch, sub_140a1e3d0, which ends with a jump to it)
+// Calls the C++ function for the object in `self` with the arguments that the wrapper has read; the script gets no result. False when `self` holds no such object.
+#include "script_classes.h"
 
-// Opaque_140a1e1f0_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a1e1f0_ctx;
-
-// Opaque_140a1e1f0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a1e1f0_obj;
-// sub_140a1e1f0: type-checked vtable dispatch into a2 callback with TLS-guarded lazy init; returns success flag
-struct Variant;
-extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
-extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
-
-// sub_14148e250 is BSScript::Object::GetHandle (known name, comment only)
-extern "C" unsigned char sub_140a1e1f0(int* varData /* src: GUESS (low) */, void (*callback /* src: GUESS (medium) */)(void*, unsigned, void*, float), float scale /* src: GUESS (low) */, Opaque_140a1e1f0_ctx* ctx /* src: GUESS (low) */, unsigned ctxArg /* src: GUESS (low) */, unsigned long long* outVal /* src: GUESS (low) */) {
-    unsigned char success = 1;  // src: GUESS (medium)
-    unsigned kind = *(unsigned*)varData;  // src: GUESS (low)
-    if (kind >= 0x10) {
-        bool kindOk = (kind - 0xB) <= 4u || (*(unsigned char*)varData & 1) != 0;  // src: GUESS (low)
-        kind = 1;
-        if (kindOk)
-            kind = 0xB;
-    }
-    bool found = false;  // src: GUESS (medium)
-    Opaque_140a1e1f0_obj* obj = 0;  // src: GUESS (medium)
-    if (kind == 1) {
-        BSScript__Object* ptr = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(varData));  // src: GUESS (low)
-        if (ptr) {
-            char* vtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-            void* key = ptr->GetHandle();  // src: GUESS (low)
-            if (((unsigned char (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x38u, key)) {
-                BSScript__Object* ptr2 = (BSScript__Object*)(*(void**)BSScript_Variable_AsObjectReference(varData));  // src: GUESS (low)
-                if (ptr2) {
-                    void* key2 = ptr2->GetHandle();  // src: GUESS (low)
-                    char* vtbl2 = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-                    if (BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)key2)) {
-                        char* vtbl3 = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
-                        obj = (Opaque_140a1e1f0_obj*)((void* (*)(void*, unsigned int, void*))(*(const SkyrimScript__HandlePolicy_vtbl**)BSScript_Object_pHandlePolicy)->GetObjectForHandle)(BSScript_Object_pHandlePolicy, 0x38u, key2);  // class: GUESS (confidence: medium) (read, not recorded)
-                        found = (obj != 0);
-                    }
-                }
-            }
-        }
-    }
-    if (found) {
-        callback(ctx, ctxArg, obj, scale);
-    } else {
-        success = 0;
-    }
-    // TLS-guarded lazy init of the shared cache
-    unsigned long long* none = (unsigned long long*)QNoneValue();
-    unsigned long long tmp[3];  // src: GUESS (low)
-    tmp[0] = 0;
-    *(unsigned*)&tmp[0] = 0;
-    tmp[1] = 0;
-    BSScript_Variable_Assign(tmp, none);
-    BSScript_Variable_Assign(outVal, tmp);
-    BSScript_Variable_Cleanup(tmp);
-    return success;  // src: GUESS (low)
+extern "C" bool sub_140a1e1f0(const script::Variable* self, void* function, float value, script::VirtualMachine* vm, unsigned stack, script::Variable* result) throw(...) {
+    return script::DispatchTo<script::Inline<BGSShaderParticleGeometryData>, script::InlineNone, float>(self, function, vm, stack, result, value);
 }

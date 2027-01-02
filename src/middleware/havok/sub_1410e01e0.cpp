@@ -6,6 +6,7 @@
 // collector; a hit (id != 0xffff) is appended to the proxy's point array (a3+0x78, 0x30-byte elements) and its id to
 // a6 (both grown via sub_140aa3780 on the container heap DAT_1420bce08).
 #include "types/hkpCharacterRigidBodyListener.h"
+#include "types/hkpPhantomAgent.h"
 #include "types/hkpWorld.h"
 #include "types/hkpCharacterRigidBody.h"
 #include <new>
@@ -21,16 +22,6 @@ struct Struct_1410e01e0_pt {
     unsigned char distance[0x4];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e01e0_pt) == 0x20, "Struct_1410e01e0_pt layout");
-}
-
-namespace {
-// Struct_1410e01e0_ev: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410e01e0_ev {
-    unsigned char _pad_0[0x18];
-    void* collidableA;                        // 18  src: GUESS (medium)
-    void* collidableB;                        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e01e0_ev) == 0x28, "Struct_1410e01e0_ev layout");
 }
 
 extern "C" char DAT_1420bce08[];
@@ -69,7 +60,7 @@ __forceinline float dot3(__m128 a) {
 }  // namespace
 
 extern "C" void sub_1410e01e0(hkpCharacterRigidBodyListener* a1, hkpWorld* world /* src: GUESS (medium) */, hkpCharacterRigidBody* charBody /* src: GUESS (medium) */, char** entryRef /* src: GUESS (medium) */, void** contactMgr /* src: GUESS (medium) */, U16Array* pointIds /* src: GUESS (medium) */) {
-    Struct_1410e01e0_ev* ev = (Struct_1410e01e0_ev*)*entryRef;
+    hkpPhantomAgent* ev = (hkpPhantomAgent*)*entryRef;
     char* cA = (char*)ev->collidableA;
     char* cB = (char*)ev->collidableB;
     char* bodyA = cA[0x28] == 1 ? cA + (signed char)cA[0x20] : 0;

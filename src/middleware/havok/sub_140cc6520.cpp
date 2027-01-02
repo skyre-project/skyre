@@ -1,6 +1,7 @@
 // name: Polytope::initFromSimplex  // src: GUESS (confidence: low) (the expanding polytope of the penetration depth search, hkCalcMultiPenetrationDepth 140cc4de0 (LE_MAP), starts from the four points of the final simplex)
 // sub_140cc6520: makes the four points of a simplex (each with the support points on the two shapes) the first vertices of
 // the polytope, then builds its first four faces.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <xmmintrin.h>
 
 namespace {

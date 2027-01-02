@@ -1,6 +1,7 @@
 // VATSCameraState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VATSCameraState.h
 #include "types/NiRefObject.h"
+#include "types/NiNode.h"
 #include "types/VATSCameraState.h"
 #include "types/PlayerCamera.h"
 #include <stdint.h>
@@ -9,15 +10,6 @@
 #include "types/TESCamera.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1408ffac0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ffac0_p {
-    unsigned char _pad_0[0x48];
-    unsigned char local[0x24];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
-    unsigned char translation[0x4];           // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ffac0_p) == 0x70, "Struct_1408ffac0_p layout");
-}
 extern "C" char vtbl_14196ea58[];
 extern "C" float DAT_1420ccc28;
 extern "C" float DAT_1420ccc2c;
@@ -74,7 +66,6 @@ extern "C" char DAT_141806460[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1408ffa20  name: VATSCameraState::VATSCameraState  // src: GUESS (confidence: medium) (constructor sets vtable, stores camera pointer and id, initializes float fields; class taken from th)
-// sub_1408ffa20: VATSCameraState constructor
 VATSCameraState* VATSCameraState::Construct(PlayerCamera* camera /* src: GUESS (medium) */, int id /* src: GUESS (low) */) {
     SKD_FN(1408ffa20);
     this->_refCount = 0;
@@ -135,11 +126,11 @@ void VATSCameraState::Update() {
         mat.entry[1][2] = yzProduct - wxProduct;
         mat.entry[2][2] = 1.0f - (yyProduct + xxProduct);
 
-        *(NiMatrix3*)((Struct_1408ffac0_p*)guard.p)->local = mat;
+        *(NiMatrix3*)&((NiNode*)guard.p)->local = mat;
 
         PlayerCamera_ApplyCameraCaster((char*)this->camera, &pos, 0);
 
-        NiPoint3* dstPos = (NiPoint3*)((Struct_1408ffac0_p*)guard.p)->translation;  // src: GUESS (medium) (destination position inside node)
+        NiPoint3* dstPos = (NiPoint3*)&((NiNode*)guard.p)->local.translate;  // src: GUESS (medium) (destination position inside node)
         dstPos->x = pos.x;
         dstPos->y = pos.y;
         dstPos->z = pos.z;
@@ -247,7 +238,7 @@ void VATSCameraState::GetRotation(float* out /* src: GUESS (high) */) {
 }
 
 // sub_1409002c0  name: VATSCameraState::~VATSCameraState  // src: COMMONLIB (vtable slot 0x0: ~VATSCameraState() override)
-// sub_1409002c0: TESCameraState scalar deleting dtor (vptr set, conditional free of 0x38 bytes)
+// sub_1409002c0: Destroys the object; the caller's flag says whether its memory is freed too.
 VATSCameraState* VATSCameraState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409002c0);
     // Reset the vtable pointer to the base class before any free.

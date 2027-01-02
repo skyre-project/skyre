@@ -17,13 +17,6 @@
 #include <math.h>
 #include "global_names.h"  // global names
 #include "types/Struct_140855c70.h"
-namespace {
-// Struct_140856a80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140856a80_self {
-    unsigned char _pad_0[0x6D];
-    unsigned char currentConfidence;  // 6D  src: GUESS (low) (field of CombatState)
-};
-}
 extern "C" float TESAIForm_GetConfidenceLevel_dea10(unsigned char v);
 struct Actor;
 extern "C" void sub_140856ac0(void*);
@@ -37,10 +30,10 @@ char CombatState::BoostConfidence() {
     SKD_FN(140856a80);
     Actor* self = (Actor*)this;
     // +0x6d is inside the untyped extraList block, so it is accessed by raw offset
-    unsigned char count = ((Struct_140856a80_self*)self)->currentConfidence;  // src: GUESS (medium)
+    unsigned char count = ((CombatState*)self)->currentConfidence;  // src: GUESS (medium)
     if (count >= 4u || TESAIForm_GetConfidenceLevel_dea10(count) >= 100.0f)
         return 0;
-    ++((Struct_140856a80_self*)self)->currentConfidence;
+    ++((CombatState*)self)->currentConfidence;
     return 1;
 }
 

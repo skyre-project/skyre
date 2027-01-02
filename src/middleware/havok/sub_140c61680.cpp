@@ -1,6 +1,7 @@
 // name: hkSerializeMultiMap<hkDataClassDict*,hkDataClassDict*>::insert  // src: GUESS (confidence: medium) (puts the value into a free node, links it before the key's other values and enters its index)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c61680: insert {*a3, idx} record into a1's table, then tail-call sub_140aa6a60 with DAT_1420bce08.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "global_names.h"  // global names
 
 namespace {

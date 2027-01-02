@@ -67,7 +67,6 @@ void UI_MarkdownText::Destruct() {
 
 
 // sub_14160fc70  name: UI_MarkdownText::UI_MarkdownText  // src: GUESS (confidence: low) (sets vtable, zeroes members, std::string-style capacity 0xf, calls base init; class name only inferr)
-// sub_14160fc70 -- UI_MarkdownText-style ctor
 // body: MUDCRAB (skyrim/interface/UI_MarkdownText.cpp)
 UI_MarkdownText* UI_MarkdownText::Construct(void* parent /* src: GUESS (low) */, Opaque_14160fc70_a3* a3 /* src: GUESS (low) */, Opaque_14160fc70_a4* a4 /* src: GUESS (low) */, Opaque_14160fc70_initRect__p* initRect__p) {
     SKD_FN(14160fc70);

@@ -25,17 +25,6 @@ struct Struct_14043d7f0_ctx {
 static_assert(sizeof(Struct_14043d7f0_ctx) == 0x18, "Struct_14043d7f0_ctx layout");
 }
 
-namespace {
-// Struct_14043d7f0_childOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14043d7f0_childOwner {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14043d7f0_childOwner) == 0x128, "Struct_14043d7f0_childOwner layout");
-}
 extern "C" char DAT_1431e76d8[];
 struct ShadowSceneNode;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
@@ -47,16 +36,16 @@ extern "C" int sub_14043d7f0(NiObject* node /* src: GUESS (medium) */, Struct_14
     int result = 0;  // src: GUESS (medium) last recursive result
     if (!node)
         return 0;
-    Struct_14043d7f0_childOwner* childOwner = (Struct_14043d7f0_childOwner*)node->AsNode();  // src: GUESS (low)
+    NiNode* childOwner = node->AsNode();  // src: GUESS (low)
     if (childOwner) {
-        unsigned childCount = childOwner->childCount;  // src: GUESS (medium)
+        unsigned childCount = childOwner->children.freeIdx;  // src: GUESS (medium)
         if (childCount) {
             unsigned i = 0;  // src: GUESS (medium)
             size_t byteOffset = 0;  // src: GUESS (medium) pointer-array offset
             do {
                 if (childHit == 1)
                     return 1;
-                result = sub_14043d7f0((NiObject*)(*(char**)((char*)childOwner->children + byteOffset)), ctx);
+                result = sub_14043d7f0((NiObject*)(*(char**)((char*)childOwner->children.data + byteOffset)), ctx);
                 ++i;
                 byteOffset += 8;
                 childHit = result;

@@ -58,7 +58,7 @@ struct FutBinaryFileC {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_140427820();               // sub_140427820
-    SKD_METHOD FutBinaryFileC* Construct_14159fbf0(char* a_fileId /* name src: FO4_PDB */); // sub_14159fbf0
+    __declspec(noinline) FutBinaryFileC* Construct_14159fbf0(char* a_fileId /* name src: FO4_PDB */); // sub_14159fbf0
     SKD_METHOD long long* changeFileId(void* other__p); // sub_14159fcb0
     SKD_METHOD char readHeader_1415a0890(void* buf__p, unsigned int size /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_1415a0890
     SKD_METHOD bool openForAppend_1415a0620(void* a2__p); // sub_1415a0620

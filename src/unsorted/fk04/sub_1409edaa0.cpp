@@ -1,52 +1,10 @@
 // name: `anonymous namespace'::SingleSimpleArgument<float>::operator()  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of BSScript::IFunctionArguments; 16 of 16 other sourced functions in this slot have the name)
-// sub_1409edaa0: packs float at self+8 into a Variant and stores it into a 1-element array
-#include "mem_context.h"
+#include "script_arguments.h"
 #include "types/SingleSimpleArgument.h"
-#include <stdint.h>
 
-
-namespace {
-struct Arr {
-    void* pad0;
-    unsigned long long* data;
-};
-
-struct Variant {
-    unsigned long long type;
-    unsigned long long val;
-    ~Variant();
-};
-}  // namespace
-
-extern "C" bool BSTArray_T_SetSize(Arr* a, unsigned n);  // 1409d5630
-extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-
-namespace {
-__forceinline Variant::~Variant() {
-    BSScript_Variable_Cleanup(this);
-}
-
-union BitCast {
-    unsigned long long q;
-    unsigned int d;
-    float f;
-};
-}  // namespace
-
-extern "C" bool sub_1409edaa0(SingleSimpleArgument* self, Arr* a) {
-    AutoMemContext tag(MC_VM_SYSTEM);
-    BSTArray_T_SetSize(a, 1u);
-    {
-        float f = self->argument;
-        Variant v;
-        BitCast bc;
-        bc.q = 0;
-        bc.d = 4;
-        v.type = bc.q;
-        bc.f = f;
-        v.val = bc.d;
-        BSScript_Variable_Assign(a->data, &v.type);
-    }
+extern "C" bool sub_1409edaa0(const SingleSimpleArgument* self, script::Variables* arguments) throw(...) {
+    AutoMemContext context(MC_VM_SYSTEM);
+    arguments->SetSize(1);
+    arguments->Set(0, self->argument);
     return true;
 }

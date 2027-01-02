@@ -26,17 +26,6 @@ static_assert(sizeof(Struct_14018a010_data_el) == 0x18, "Struct_14018a010_data_e
 // Opaque_140189ea0_e: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140189ea0_e;
 
-namespace {
-// Struct_14017b0d0_arrHdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14017b0d0_arrHdr {
-    void* elems;                        // 00  src: GUESS (low)
-    unsigned int capacity;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14017b0d0_arrHdr) == 0x18, "Struct_14017b0d0_arrHdr layout");
-}
 extern "C" char DAT_1417ea658[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -102,19 +91,19 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
     unsigned oldCount;  // src: GUESS (medium)
     unsigned capacity;  // src: GUESS (medium)
     bool grown;  // src: GUESS (medium)
-    Struct_14017b0d0_arrHdr* arrHdr;  // src: GUESS (medium)
+    clib::BSTArray<void>* arrHdr;  // src: GUESS (medium)
 
     this->next = nullptr;
     *(char**)this = ExtraAttachedArrows3D_vftable;
-    arrHdr = (Struct_14017b0d0_arrHdr*)&this->data;
+    arrHdr = &this->data;
     BSTArrayHeapAllocator_ctor((char*)arrHdr);
-    BSTArrayBase_ctor((char*)&arrHdr->count);
+    BSTArrayBase_ctor((char*)&arrHdr->size);
     *(unsigned int*)&this->nextStorage = 0;
     if (!count) {
         // Count 0: release every held element reference before resetting.
-        elems = (volatile long**)arrHdr->elems;
-        if (arrHdr->elems) {
-            totalCount = arrHdr->count;
+        elems = (volatile long**)arrHdr->data;
+        if (arrHdr->data) {
+            totalCount = arrHdr->size;
             if (totalCount) {
                 remaining = totalCount;
                 do {
@@ -128,7 +117,7 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
         }
         goto L18;
     }
-    oldCount = arrHdr->count;
+    oldCount = arrHdr->size;
     if (count == oldCount)
         goto L18;
     capacity = arrHdr->capacity;
@@ -144,18 +133,18 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
     else
         grown = BSTArrayHeapAllocator_Allocate((void**)arrHdr, count, 0x18);
     if (grown) {
-        oldCount = arrHdr->count;
+        oldCount = arrHdr->size;
     L17:
         sub_14017e460((char*)arrHdr, oldCount, count - oldCount);
     L18:
-        arrHdr->count = count;
+        arrHdr->size = count;
         return this;  // src: GUESS (low)
     }
     return this;  // src: GUESS (low)
 }
 
 // sub_14017c330  name: ExtraAttachedArrows3D::~ExtraAttachedArrows3D  // src: COMMONLIB (vtable slot 0x0: ~ExtraAttachedArrows3D() override)
-// sub_14017c330: run sub_140189ea0 on self; if flags&1, release self (size 0x30); return self.
+// sub_14017c330: Destroys the object; the caller's flag says whether its memory is freed too.
 char* ExtraAttachedArrows3D::DeletingDtor_14017c330(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c330);
     ExtraAttachedArrows3D* self = this;

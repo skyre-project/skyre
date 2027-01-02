@@ -2,6 +2,7 @@
 // Layout: types/CombatInventoryItemDataMap.h
 #include "types/CombatInventoryItemDataMap.h"
 #include "types/TESObjectWEAP.h"
+#include "hash_map.h"
 #include <stdint.h>
 
 namespace {
@@ -12,25 +13,12 @@ struct Struct_1408247e0_obj {
 };
 }
 namespace {
-}
-namespace {
 struct Slot {
     char* obj;
     long long pad;
 };
 }
-namespace {
-}
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 // 140ce25f0
-namespace {
-struct Entry {
-    unsigned long long key;
-    unsigned val;
-    unsigned pad;
-    Entry* next;
-};
-}
 
 // sub_1408247e0  name: CombatInventoryItemDataMap::GetCount  // src: LE_MAP (?GetCount@CombatInventoryItemDataMap@@QBEIPAVTESForm@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 3.7)
 // sub_1408247e0: returns true if any entry in a1->array[0..a1->count) has obj->+0x10 == a2
@@ -60,23 +48,11 @@ unsigned CombatInventoryItemDataMap::GetCount_14082bca0(unsigned long long key /
     CombatInventoryItemDataMap* self /* src: GUESS (low) */ = this;
     CombatInventoryItemDataMap* base = self;  // src: GUESS (medium)
     unsigned value = 0;  // src: GUESS (medium)
-    unsigned crc;  // src: GUESS (medium) (filled by the CRC32 helper)
-    BSCRC32_CRC_8Bytes(&crc, key);
-    Entry* buckets = (Entry*)base->map.entries;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (high)
-    if (buckets) {
-        // Bucket index: CRC masked by (bucket count - 1), bucket count stored at +0xC.
-        Entry* node = &buckets[crc & (base->map.capacity - 1)];  // src: GUESS (medium)
-        if (node->next != nullptr) {
-            while (node->key != key) {
-                node = node->next;
-                if (node == (Entry*)base->map.sentinel)
-                    goto done;
-            }
-            value = node->val;
-            found = true;
-        }
+    unsigned foundValue;
+    if (hash_map::TableOf<uint64_t, unsigned>(base->map).GetAt(key, foundValue)) {
+        value = foundValue;
+        found = true;
     }
-done:
     return found ? value : 0xFFFFFFFFu;
 }

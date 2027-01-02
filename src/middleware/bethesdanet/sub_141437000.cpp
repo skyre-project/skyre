@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141437000: builds the /login request (username/password/language fields) and releases a2[1].
 #include <intrin.h>
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141437000_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -13,15 +14,6 @@ struct Struct_141437000_a1 {
 static_assert(sizeof(Struct_141437000_a1) == 0x21FC0, "Struct_141437000_a1 layout");
 }
 
-namespace {
-// Struct_141437000_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141437000_v12 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141437000_v12) == 0x10, "Struct_141437000_v12 layout");
-}
 extern "C" void SessionTokenRequest_ctor(void*, const char*, int, void*, int);  // 14145a330
 extern "C" char DAT_141b168c0[];
 extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
@@ -49,12 +41,12 @@ extern "C" void* sub_141437000(Struct_141437000_a1* self, long long* session /* 
     void* languageTag = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
     JsonWriter_WriteTextMember(&self->jsonWriter, "language", languageTag);
     JsonWriter_EndObject((Q*)&self->jsonWriter);
-    Struct_141437000_v12* controlBlock = (Struct_141437000_v12*)session[1];
+    std__Ref_count_base* controlBlock = (std__Ref_count_base*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(controlBlock->vtbl))(controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))(controlBlock->vtbl + 8))(controlBlock);
+                (*(void (**)(void*))((char *)controlBlock->vtbl + 8))(controlBlock);
         }
     }
     return self;

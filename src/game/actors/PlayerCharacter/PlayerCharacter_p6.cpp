@@ -1,7 +1,9 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include <math.h>
 #include "types/ProcessLists.h"
+#include "types/BGSDynamicPersistenceManager.h"
 #include "types/hkpShape.h"
 #include "types/hkpConstraintData.h"
 #include "types/hkMemoryAllocator.h"
@@ -21,6 +23,9 @@
 #include "types/MemoryManager.h"
 #include "types/InventoryChanges.h"
 #include <stdint.h>
+#include "ref_handle.h"
+#include "hash_map.h"
+#include "crime_gold.h"
 #include "global_names.h"  // global names
 #include "types/UI.h"
 #include "types/ActiveEffect.h"
@@ -39,9 +44,6 @@ struct Struct_140753580_hk;
 struct Struct_140753580_hk;
 struct Struct_14075c610_entry;
 }
-
-// Opaque_140753580_ref: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140753580_ref;
 
 namespace {
 // Struct_140753580_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -234,7 +236,7 @@ static __forceinline void Body(char* self /* src: GUESS (high) */, char* ref /* 
     hkVector4_setTransformedPos_a71c0(&diff, xf, &local);
     diff = _mm_sub_ps(diff, mouse);
     __m128 sq = _mm_mul_ps(diff, diff);
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]))));
+    float len = sqrtf(sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]));
     const float K = 69.99125f;  // src: GUESS (medium) (havok unit scale, inverse of k)
     float L = len * K;
     if (*(int*)(self + 0xb04) != 2 && L > 96.0f) {
@@ -398,7 +400,7 @@ extern "C" void TESObjectREFR_SetTargeted(TESForm*, bool);  // 1402e4920
 extern "C" void CreateRefHandle(unsigned*, TESObjectREFR*);  // 14017e640
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" float DAT_14209fae8;
-extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*);  // 14018ff80
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void*, void*) throw(...);  // 14018ff80
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void BSCRC32_CRC_4Bytes(int*, unsigned);  // 140ce2570
 extern "C" volatile unsigned DAT_143244cf8;
@@ -452,7 +454,6 @@ struct LockGuard {
 extern "C" void* MagicSystem_GetCannotCastString(int);  // 1401537e0
 extern "C" void SendHUDMessage_ShowHUDMessage(void*, const char*, bool);  // 140991a30
 extern "C" void TutorialMenu_OpenTutorialMenu(int);  // 140987240
-extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
 extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" void InventoryChanges_MarkCurrentlyWornItems(InventoryChanges*);  // 1402381a0
 namespace {
@@ -495,21 +496,7 @@ struct RelGuard {
     }
 };
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 // 140ce25f0
-namespace {
-struct ValuePair {
-    int a;
-    int b;
-    uint64_t c;
-};
-
-struct ScatterEntry {
-    uint64_t key;
-    ValuePair val;
-    ScatterEntry* next;
-};
-}
 struct ActorState;
 struct BGSLocation;
 struct BSTEventSource;
@@ -578,7 +565,7 @@ extern "C" void sub_140669480(char* self, long long a2, char a3);
 // eye + dir * distance (+30 * dir in mode 2, + actor value 0xa0 height for actors), under the world lock.
 void PlayerCharacter::UpdateMouseSprings() {
     SKD_FN(140753580);
-    Opaque_140753580_ref* ref = 0;  // src: GUESS (medium) (grabbed reference from handle +0x8d8)
+    BGSDynamicPersistenceManager* ref = 0;  // src: GUESS (medium) (grabbed reference from handle +0x8d8)
     BSPointerHandleManagerInterface_GetSmartPointer(&this->grabbedObject, &ref);
     bool ok = false;  // src: GUESS (medium)
     if (ref && Elems((char*)this)[0]) {
@@ -670,22 +657,18 @@ void PlayerCharacter::AddPlayerAction(int aeAction /* name src: FO4_PDB */, TESO
     this->mostRecentAction = aeAction;
 }
 
+namespace {
+struct ReferenceOfHandle : refhandle::ReferencePointer {
+    __forceinline ReferenceOfHandle(void* handle) { BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, this); }
+};
+}
+
 // sub_14075adf0  name: PlayerCharacter::GetActorDoingPlayerCommand  // src: FO4_PDB (matched by hand, confidence: medium: object order, body, callers; PlayerCharacter::GetActorDoingPlayerCommand: resolves the player's handle of the actor who carries out a command; ActivateHandler and the activate texts ask for it)
 // sub_14075adf0 -- fetch a ref-counted object via sub_14018ff80(this+0x8a4, &p), drop the temporary reference and return the pointer.
 Actor* PlayerCharacter::GetActorDoingPlayerCommand() {
     SKD_FN(14075adf0);
-    char* volatile resolved = 0;  // src: GUESS (medium) (out-param filled by handle lookup)
-    try {
-        BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actorDoingPlayerCommand, (void*)&resolved);
-    } catch (...) { throw; }
-    if (resolved) {
-        // release the temporary reference taken by the lookup
-        try {
-            RelRef(resolved);
-        } catch (...) { throw; }
-        return (Actor*)resolved;
-    }
-    return nullptr;
+    ReferenceOfHandle actor(&this->actorDoingPlayerCommand);
+    return (Actor*)actor.object;
 }
 
 // sub_14075c610  name: PlayerCharacter::HasDroppedRefForForm  // src: GUESS (confidence: low) (locks a recursive spin-lock, hashes form->formID, probes a bucket chain in self's hash set, returns )
@@ -749,7 +732,7 @@ void PlayerCharacter::SetCurrentCommandTarget(TESObjectREFR* obj /* src: GUESS (
         this->actorDoingPlayerCommand = (*(int*)&BSUntypedPointerHandle_16_10_hNull);
         return;
     }
-    BSPointerHandleManager_GetHandle(buf, obj);
+    BSPointerHandleManager_GetHandle((unsigned int*)buf, obj);
     this->actorDoingPlayerCommand = buf[0];
 }
 
@@ -819,34 +802,13 @@ bool PlayerCharacter::IsStandingOnFurniture() {
 // sub_1407591a0: scatter-table lookup of a 64-bit key, returning sum of positive halves of its value pair
 int PlayerCharacter::GetCrimeGoldValue_1407591a0(TESFaction* faction) {
     SKD_FN(1407591a0);
-    if (!faction)
-        return 0;
-
-    ValuePair val;
-    *(uint64_t*)&val = 0;
-
-    unsigned hash;
-    BSCRC32_CRC_8Bytes(&hash, (uint64_t)faction);
-
-    ScatterEntry* table = ((ScatterEntry*)this->crimeGoldMap.entries);
-    if (table) {
-        unsigned mask = this->crimeGoldMap.capacity - 1;
-        ScatterEntry* entry = &table[hash & mask];
-        if (entry->next) {
-            ScatterEntry* sentinel = (ScatterEntry*)this->crimeGoldMap.sentinel;
-            while (entry->key != (uint64_t)faction) {
-                entry = entry->next;
-                if (entry == sentinel)
-                    goto done;
-            }
-            val = entry->val;
-        }
+    int result = 0;
+    if (faction) {
+        CrimeGold gold;
+        hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(faction, gold);
+        result = (gold.violent > 0 ? gold.violent : 0) + (gold.nonViolent > 0 ? gold.nonViolent : 0);
     }
-
-done:
-    int a = val.a > 0 ? val.a : 0;
-    int b = val.b > 0 ? val.b : 0;
-    return a + b;
+    return result;
 }
 
 // sub_140759e50  name: PlayerCharacter::GoToPrison  // src: COMMONLIB (vtable slot 0xb9: virtual void GoToPrison(TESFaction* a_faction, bool a_removeInventory, bool a_realJail))

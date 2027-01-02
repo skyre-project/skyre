@@ -1,6 +1,7 @@
 // name: SystemUtilityEventNotificationCallback  // src: FO4_PDB (?SystemUtilityEventNotificationCallback@@YAXW4EVENT_NOTIFICATION@BSSystemUtility@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // Dispatch on small int code (2..6): init/shutdown sequence with global-state calls and tail jumps.
 #include "types/BSWin32AwardsSystemUtility.h"
+#include "types/IOManager.h"
 #include "types/BSWin32TaskletManager.h"
 #include "types/BSAudioManager.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
@@ -12,14 +13,6 @@ struct IOManager;
 struct IUIMessageData;
 struct UIMessageQueue;
 
-namespace {
-// Struct_14065f070_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065f070_i {
-    unsigned char _pad_0[0xA4];
-    int pauseCount;  // A4  src: GUESS (low) (field of IOManager)
-};
-static_assert(sizeof(Struct_14065f070_i) == 0xA8, "Struct_14065f070_i layout");
-}
 extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
 extern "C" void sub_1403fd7e0();
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
@@ -68,7 +61,7 @@ extern "C" void sub_14065f070(int code /* src: GUESS (medium) */) {
                 AppResourceCaching_Exit();
                 BGSMoviePlayer_Destroy();
                 // Drain the pending-idle list: pump the idle callback while the item's flag at +0xa4 is set.
-                for (Struct_14065f070_i* i = (Struct_14065f070_i*)pIOManager; pIOManager; i = (Struct_14065f070_i*)pIOManager) {  // src: GUESS (medium)
+                for (IOManager* i = (IOManager*)pIOManager; pIOManager; i = (IOManager*)pIOManager) {  // src: GUESS (medium)
                     if (i->pauseCount == 0)
                         break;
                     IOManager_Resume((IOManager*)pIOManager);

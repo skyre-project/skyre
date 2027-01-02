@@ -4,6 +4,7 @@
 #include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/VATS.h"
+#include "types/_nested.h"
 #include "slot_call.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/UI.h"
@@ -55,24 +56,6 @@ namespace {
 struct Struct_p_p_2 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];  // 20
-};
-}
-
-namespace {
-// Struct_VATS_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_VATS_target {
-    unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
-};
-}
-
-namespace {
-// Struct_140679a70_140679a70: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140679a70_140679a70 {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x90];
-    void* actorValueOwner;  // B8  src: GUESS (medium)
 };
 }
 
@@ -131,15 +114,6 @@ struct Struct_1406794c0_handleValid_p {
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_1406794c0_handleValid_p) == 0xC, "Struct_1406794c0_handleValid_p layout");
-}
-
-namespace {
-// Struct_1406ca640_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406ca640_form {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406ca640_form) == 0x18, "Struct_1406ca640_form layout");
 }
 
 namespace {
@@ -460,14 +434,6 @@ struct Struct_1406ca640_hub {
 static_assert(sizeof(Struct_1406ca640_hub) == 0x5E0, "Struct_1406ca640_hub layout");
 }
 namespace {
-// Struct_1406ca640_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406ca640_n {
-    void* limbIndex;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406ca640_n) == 0x10, "Struct_1406ca640_n layout");
-}
-namespace {
 // Struct_1406ca640_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ca640_h {
     unsigned char _pad_0[0x18];
@@ -657,7 +623,7 @@ void Actor::ExitFurniture() {
 // vf8 = GetActorValue, vf10 = GetPermanentActorValue; retail keeps a2 in EDX for the first call.
 float Actor::GetActorValuePercentage(uint32_t actorValue /* src: GUESS (high) */) {
     SKD_FN(140679a00);
-    ActorValueOwner* actorValueOwner = (ActorValueOwner*)&(((Struct_VATS_target*)this)->unkB8);  // src: GUESS (medium)
+    ActorValueOwner* actorValueOwner = &static_cast<ActorValueOwner&>(*this);  // src: GUESS (medium)
     float permanentValue = actorValueOwner->GetPermanentActorValue(actorValue);  // src: GUESS (medium)
     if (permanentValue == 0.0f)
         return kFloat_1_copy10;
@@ -672,7 +638,7 @@ float Actor::GetStaminaPercentage() {
     float r;  // src: GUESS (medium) (result: 1.0 or 0.0)
     if (this->GetControllingActor(&h)) {
         float oneValue = kFloat_1_copy10;  // src: GUESS (medium) (1.0 constant)
-        ActorValueOwner* sub = (ActorValueOwner*)&(((Struct_140679a70_140679a70*)h)->actorValueOwner);  // src: GUESS (medium) (ActorValueOwner interface at +0xB8)
+        ActorValueOwner* sub = (ActorValueOwner*)&(static_cast<ActorValueOwner&>(*(h)));  // src: GUESS (medium) (ActorValueOwner interface at +0xB8)
         float a = sub->GetPermanentActorValue(0x1a);  // src: GUESS (low) (stamina max)
         float ratio;  // src: GUESS (low) (current / max)
         if (a == 0.0f)
@@ -685,7 +651,7 @@ float Actor::GetStaminaPercentage() {
     if (h) {
         // release the handle reference; destroy the handle when the count hits zero
         if (((_InterlockedExchangeAdd((long*)&h->_refCount, -1) - 1) & 0x3ff) == 0) {
-            BSHandleRefObject* o = (BSHandleRefObject*)&(((Struct_140679a70_140679a70*)h)->handleRefObject);  // src: GUESS (medium) (BSHandleRefObject base of h)
+            BSHandleRefObject* o = (BSHandleRefObject*)&(static_cast<BSHandleRefObject&>(*(h)));  // src: GUESS (medium) (BSHandleRefObject base of h)
             o->DeleteThis();
         }
     }
@@ -717,7 +683,7 @@ float Actor::GetVATSAreaFree(float unusedArg /* src: GUESS (low) */, float headi
     __m128 dir = sincosf_a8050(baseHeading + headingOffset);  // src: GUESS (medium)
     float dirX = dir.m128_f32[0];  // src: GUESS (medium)
     float dirY = _mm_shuffle_ps(dir, dir, 1).m128_f32[0];  // src: GUESS (medium)
-    float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dirX * dirX + dirY * dirY)));  // src: GUESS (medium)
+    float dirLen = sqrtf(dirX * dirX + dirY * dirY);  // src: GUESS (medium)
     float unitX, unitY;  // src: GUESS (medium)
     if (dirLen > 0.000001f) {
         float invLen = 1.0f / dirLen;  // src: GUESS (medium)
@@ -1050,14 +1016,14 @@ long long Actor::ConstructorInitialize(bool registerActor /* src: GUESS (medium)
 void Actor::StopAttack() {
     SKD_FN(1406c8830);
     if (!this->currentProcess) return;
-    unsigned attackState = ((Actor*)((void**)this))->actorState1.lifeState;  // src: GUESS (medium) (attack state word, top nibble = state)
+    unsigned attackState = this->actorState1.lifeState;  // src: GUESS (medium) (attack state word, top nibble = state)
     if ((attackState >> 28) == 0) return;
     if ((attackState >> 28) - 9 <= 1) {
         if ((char*)this == ((char*)TESObjectREFR_pPlayerRefr)) {
             PlayerControls_pInstance->DoAction(0x34, 2);
-            attackState = ((Actor*)((void**)this))->actorState1.lifeState;
+            attackState = this->actorState1.lifeState;
         }
-        ((Actor*)((void**)this))->actorState1.lifeState = attackState & 0xfffffff;
+        this->actorState1.lifeState = attackState & 0xfffffff;
         if (!this->currentProcess) return;
         void** pk = (void**)this->currentProcess->GetCurrentWeapon(0);  // src: GUESS (medium) (process current package)
         if (!pk || !*pk) return;
@@ -1073,7 +1039,7 @@ void Actor::StopAttack() {
         ActionData d(1, (void**)this, BGSDefaultObjectManager_GetDefaultObject(0x40), 0);  // src: GUESS (medium) (stack attackStop action data)
         BSFixedString_assign_b11e0(&d.s, (char*)&attackStopName.data);
         TESActionData_Process(&d);
-        ((Actor*)((void**)this))->actorState1.lifeState &= 0xfffffff;
+        this->actorState1.lifeState &= 0xfffffff;
     }
 }
 
@@ -1203,9 +1169,9 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
         if (this->currentProcess) AIProcess_SetLastHitData(this->currentProcess, arData);
     }
     ActorPtr aggrP(h->aggressorHandle);  // src: GUESS (medium) (aggressor handle at hit+0x18)
-    Struct_1406ca640_form* form = (Struct_1406ca640_form*)h->form;  // src: GUESS (medium) (source weapon/form at hit+0x30)
-    if (!(char*)form) form = (Struct_1406ca640_form*)pUnarmed;
-    unsigned srcId = *(unsigned*)&form->formID;  // src: GUESS (medium) (form ID of source)
+    TESForm* form = (TESForm*)h->form;  // src: GUESS (medium) (source weapon/form at hit+0x30)
+    if (!(char*)form) form = (TESForm*)pUnarmed;
+    unsigned srcId = form->formID;  // src: GUESS (medium) (form ID of source)
     char selfHandle[4];  // src: GUESS (low) (scratch buffer for ref lookup)
     RefPtr tgt(this->GetHandle((unsigned*)selfHandle), 0);  // src: GUESS (medium) (target ref)
     Struct_1406ca640* aggr = (Struct_1406ca640*)aggrP.p;
@@ -1289,11 +1255,11 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             if (e) {
                 BGSBodyPartData* stats = (BGSBodyPartData*)Actor_GetBodyPartData(this);  // src: GUESS (low) (actor stats)
                 if (stats) {
-                    for (Struct_1406ca640_n* n = (Struct_1406ca640_n*)Explosion_GetAffectedLimbArray(e, this); n;) {  // src: GUESS (low) (iterator node)
+                    for (clib::BSSimpleList<void *>* n = (clib::BSSimpleList<void *>*)Explosion_GetAffectedLimbArray(e, this); n;) {  // src: GUESS (low) (iterator node)
                         void** next = (void**)n->next;  // src: GUESS (low) (next node)
-                        if (!next && !n->limbIndex) break;
-                        BGSBodyPart* it = (BGSBodyPart*)stats->GetBodyPart(*(unsigned*)n->limbIndex);  // src: GUESS (low) (matching entry)
-                        n = (Struct_1406ca640_n*)next;
+                        if (!next && !n->item) break;
+                        BGSBodyPart* it = (BGSBodyPart*)stats->GetBodyPart(*(unsigned*)n->item);  // src: GUESS (low) (matching entry)
+                        n = (clib::BSSimpleList<void *>*)next;
                         if (it) {
                             int av = (signed char)(*(char*)&it->actorValue);  // src: GUESS (low) (actor value index)
                             if (av >= 0) {
@@ -1416,7 +1382,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
             if (((char*)this) != ((char*)TESObjectREFR_pPlayerRefr) && (this->visibilityFlags & 7) == 7) {
                 Struct_1407dbc80* det = (Struct_1407dbc80*)g_BGSAnimationSystemUtils_InitSDM_ptr;  // src: GUESS (low) (detection manager)
                 char selfHandleBuf[4];  // src: GUESS (low) (scratch buffer)
-                BSPhysicsHitHandler_Hit(det, ((Actor*)this)->GetActorHandle((unsigned*)selfHandleBuf), arData);
+                BSPhysicsHitHandler_Hit(det, this->GetActorHandle((unsigned*)selfHandleBuf), arData);
             }
         }
         unsigned fl = Actor_CalcRestrictions(this, appTimer_2);  // src: GUESS (low) (reaction flags)
@@ -1440,7 +1406,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
                 ra = fRumbleHitStrength;
                 rb = fRumbleHitTime;
                 if (((VATS*)VATS_pInstance)->mode != 0) {
-                    if (((VATS*)VATS_pInstance)->unk78 && ((UI*)UI_pInstance)->numPausesGame == 0) ((VATS*)VATS_pInstance)->unk78 = false;
+                    if (((VATS*)VATS_pInstance)->wantsStranger && ((UI*)UI_pInstance)->numPausesGame == 0) ((VATS*)VATS_pInstance)->wantsStranger = false;
                     rb *= g_BSTimer_SetGlobalTimeMultiplier_float;
                 }
             }

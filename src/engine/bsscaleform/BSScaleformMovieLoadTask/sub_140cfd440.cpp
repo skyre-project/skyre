@@ -6,19 +6,11 @@
 // shared empty block DAT_1420cce00.  The new block is stored (keeping the tag bits) and the old
 // block's refcount is dropped, freeing it through DAT_143275ae0 (slot 0x60) at zero.
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/GStringDH.h"
 #include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140cfd440_oldBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cfd440_oldBlock {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cfd440_oldBlock) == 0xC, "Struct_140cfd440_oldBlock layout");
-}
 
 namespace {
 // Struct_140cfd440_newBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,7 +60,7 @@ extern "C" void sub_140cfd440(GStringDH* self, const char* str) {
     }
     memcpy(&newBlock->chars, str, len);
     self->HeapTypeBits = (unsigned long long)((unsigned)self->HeapTypeBits & 3) | (unsigned long long)newBlock;
-    Struct_140cfd440_oldBlock* oldBlock = (Struct_140cfd440_oldBlock*)(oldBits & ~3ull);  // src: GUESS (medium)
+    CountedObject* oldBlock = (CountedObject*)(oldBits & ~3ull);  // src: GUESS (medium)
     // Drop the old block's reference; free it through the global allocator when it hits zero.
     if (_InterlockedExchangeAdd((volatile long*)&oldBlock->refCount, minusOne) == 1)
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldBlock);

@@ -2,6 +2,7 @@
 // sub_140ba5f20: two collidables may collide unless either belongs to one of the disabled entities.
 // Virtual (slot 1 of the hkpCollidableCollidableFilter part of hkpDisableEntityCollisionFilter, vtable 1419fa5d0 at
 // +0x10); reached only in a world that uses this filter (Skyrim uses its own bhkCollisionFilter), so probably never.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stddef.h>
 #include "types/hkpDisableEntityCollisionFilter.h"
 #include "types/hkpWorldObject.h"

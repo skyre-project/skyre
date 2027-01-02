@@ -6,6 +6,7 @@
 #include "polymorphic_object.h"
 #include <intrin.h>
 #include "types/SkyrimVM.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -27,16 +28,6 @@ struct Struct_1409c94f0_status {
 static_assert(sizeof(Struct_1409c94f0_status) == 0x10, "Struct_1409c94f0_status layout");
 }
 
-namespace {
-// Struct_1409c94f0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c94f0_table {
-    Struct_1409c94f0_unk00_el* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1409c94f0_table) == 0x18, "Struct_1409c94f0_table layout");
-}
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" SkyrimVM* DAT_1421a36e0;  // class: SkyrimVM (te: singleton (methods retail calls on it + heap scan))
@@ -83,11 +74,11 @@ bool writeRec(char* s /* src: GUESS (medium) */, char* rec /* src: GUESS (medium
 }
 }
 
-extern "C" unsigned char sub_1409c94f0(Struct_1409c94f0_table* table /* src: GUESS (medium) */, Struct_1409c94f0_status* status /* src: GUESS (medium) */) {
-    unsigned int count = table->count;  // src: GUESS (high)
+extern "C" unsigned char sub_1409c94f0(clib::BSTArray<void>* table /* src: GUESS (medium) */, Struct_1409c94f0_status* status /* src: GUESS (medium) */) {
+    unsigned int count = table->size;  // src: GUESS (high)
     if (count) {
-        char* end = (char*)(table->entries)[(unsigned long long)count].unk00;  // src: GUESS (medium)
-        char* rec = (char*)table->entries;  // src: GUESS (medium)
+        char* end = (char*)(((Struct_1409c94f0_unk00_el *)table->data))[(unsigned long long)count].unk00;  // src: GUESS (medium)
+        char* rec = (char*)table->data;  // src: GUESS (medium)
         if (rec != end) {
             unsigned char result = status->isSuccess;  // src: GUESS (medium)
             rec += 4;

@@ -2,6 +2,7 @@
 // sub_140d08160 -- publish a loaded resource into its slot under the owner lock: addref, state=1, store; if the owner
 // map has an entry for the slot key, point it at the resource (state 0), parent the resource to the owner and signal.
 #include "types/GFxResourceWeakLib.h"
+#include "types/GFxResource.h"
 #include "types/GFxResourceLib__ResourceSlot.h"
 #include <intrin.h>
 
@@ -24,30 +25,21 @@ struct Struct_140d08160_e {
 static_assert(sizeof(Struct_140d08160_e) == 0x10, "Struct_140d08160_e layout");
 }
 
-namespace {
-// Struct_140d08160_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d08160_res {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* pLib;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d08160_res) == 0x18, "Struct_140d08160_res layout");
-}
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" int* GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt(void*, void*);  // 140d06360
 extern "C" void GEvent_SetEvent(void*);  // 140d76740
-extern "C" void sub_140d08160(GFxResourceLib__ResourceSlot* self, Struct_140d08160_res* res) {
+extern "C" void sub_140d08160(GFxResourceLib__ResourceSlot* self, GFxResource* res) {
     GFxResourceWeakLib* owner = self->pLib;
     EnterCriticalSection(&owner->lock);
-    _InterlockedExchangeAdd((long*)&res->refCount, 1);
+    _InterlockedExchangeAdd((long*)&res->RefCount, 1);
     self->pResource = res;
     self->State = 1;
     Struct_140d08160_e* e = (Struct_140d08160_e*)GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt(&self->pLib->unk40, &self->Key_pKeyInterface);
     if (e) {
         e->resource = (char*)res;
         e->state = 0;
-        res->pLib = self->pLib;
+        res->pLib = (GFxResourceLibBase *)self->pLib;
         GEvent_SetEvent(((Struct_140d08160_unk10*)self)->resolveEvent);
     }
     LeaveCriticalSection(&owner->lock);

@@ -14,6 +14,7 @@
 #include "skd_ints.h"
 #include "types/IProcedure.h"
 
+struct BGSPackageFlagOverrides;
 struct BGSProcedureBase;
 
 struct TESFile;  // classhdr: method type
@@ -92,7 +93,7 @@ struct BGSProcedureBase : public IProcedure {
     unsigned char _pad_21[0x7];
     uint32_t flags;                           // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
-    void* flagOverrides;                      // 30  // src: FO4_PDB +0x30 (old: unk30)
+    BGSPackageFlagOverrides* flagOverrides;   // 30  // src: FO4_PDB +0x30 (old: unk30)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Load(TESFile* apFile /* name src: FO4_PDB */);     // sub_14045ba80
@@ -101,7 +102,7 @@ struct BGSProcedureBase : public IProcedure {
     SKD_METHOD bool ValidateExecState(BGSProcedureBase* arState /* name src: FO4_PDB */); // sub_14045bfe0
     SKD_METHOD uint64_t GetRegisteredInstance();        // sub_14045c020
     SKD_METHOD void SetFlagOverrides(Opaque_14045c240_newValue* newValue /* src: GUESS (low) */); // sub_14045c240
-    SKD_METHOD void Destruct();                         // sub_14045cc90
+    __declspec(noinline) void Destruct() noexcept;                         // sub_14045cc90
     SKD_METHOD BGSProcedureBase* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14045ce60
     SKD_METHOD BGSProcedureBase* Construct_14045eaa0() noexcept; // sub_14045eaa0
     SKD_METHOD long long* AllocateLocation(BGSProcessContext* arContext /* name src: FO4_PDB */, unsigned int aiParamIndex /* name src: FO4_PDB */, long long* arpLocation /* name src: FO4_PDB */); // sub_14045c070

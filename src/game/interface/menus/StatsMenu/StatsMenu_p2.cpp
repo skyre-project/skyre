@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/_A0xd9af04ff__GetStatsNode.h"
+#include "types/NiUpdateData.h"
+#include "types/BGSPerk.h"
 #include "types/BSTEventSink.h"
 #include "ref_release.h"
 #include "types/MenuControls.h"
@@ -52,29 +54,12 @@ struct Struct_StatsMenu_statsNodes_data_el {
 }
 
 namespace {
-// Struct_14097e710_treeId: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14097e710_treeId {
-    unsigned char _pad_0[0x118];
-    char* perkTree;  // 118  src: GUESS (low) (field of ActorValueInfo)
-};
-}
-
-namespace {
 // Struct_1409794f0_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409794f0_q {
     unsigned char _pad_0[0x50];
     long long node;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409794f0_q) == 0x58, "Struct_1409794f0_q layout");
-}
-
-namespace {
-// Struct_1409794f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409794f0_unk00 {
-    unsigned char _pad_0[0x48];
-    int perkNodeIndex;  // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409794f0_unk00) == 0x4C, "Struct_1409794f0_unk00 layout");
 }
 
 namespace {
@@ -620,30 +605,6 @@ __forceinline void AddArg(FxResponseArgs2& args, const InlineGFxValue& v) {
 }
 
 }
-namespace {
-// Struct_14097bd30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14097bd30_node {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_14097bd30_node) == 0xC, "Struct_14097bd30_node layout");
-}
-namespace {
-// Struct_14097bd30_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14097bd30_old {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_14097bd30_old) == 0xC, "Struct_14097bd30_old layout");
-}
-namespace {
-// Struct_14097bd30_cam: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14097bd30_cam {
-    unsigned char _pad_0[0x184];
-    unsigned int lodAdjust;  // 184  src: GUESS (low) (field of NiCamera)
-};
-static_assert(sizeof(Struct_14097bd30_cam) == 0x188, "Struct_14097bd30_cam layout");
-}
 extern "C" void NiFrustum_ctor_f89d0(float* frustum, bool ortho);  // 140ef89d0
 extern "C" void NiCamera_SetViewFrustum(char* self, const float* frustum);  // 140eefae0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -674,8 +635,6 @@ typedef void (*VDel)(char*);
 inline void* vfn(void* obj, int off) { return *(void**)(*(char**)obj + off); }
 inline float& F_14097bd30(char* b, int o) { return *(float*)(b + o); }
 }
-// Opaque_14097c4b0_unusedOut: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14097c4b0_unusedOut;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_CreateInstance(char* a1);  // 1402a37d0
 extern "C" void StatsMenu_SetupCamera(StatsMenu* self);  // 14097bd30
@@ -748,20 +707,6 @@ struct TagScope {
 namespace {
 // Struct_1409796c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of StatsMenu at the same offsets
-struct Struct_1409796c0_self {
-    unsigned char _pad_0[0x50];
-    void* skillTrees;  // 50
-    unsigned char _pad_58[0x8];
-    unsigned int skillTreeCount;  // 60  src: GUESS (medium)
-    unsigned char _pad_64[0x15C];
-    unsigned int selectedTree;  // 1C0
-    unsigned char _pad_1C4[0xFC];
-    void* statsNodes;  // 2C0
-    unsigned char _pad_2C8[0x8];
-    unsigned int callResult;  // 2D0  src: GUESS (low)
-    unsigned char _pad_2D4[0x4];
-};
-static_assert(sizeof(Struct_1409796c0_self) == 0x2D8, "Struct_1409796c0_self layout");
 }
 extern "C" char DAT_141980348[];
 namespace {
@@ -771,25 +716,14 @@ struct Functor_1409796c0 {
 };
 }
 namespace {
-struct Struct_14097f8b0_entry;
-}
-namespace {
 // Struct_14097f8b0_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14097f8b0_v16 {
     unsigned char _pad_0[0x40];
-    Struct_14097f8b0_entry* unk40;  // 40
+    BGSPerk* unk40;  // 40
 };
 static_assert(sizeof(Struct_14097f8b0_v16) == 0x48, "Struct_14097f8b0_v16 layout");
 }
 struct PlayerCharacter;
-namespace {
-// Struct_14097f8b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14097f8b0_entry {
-    unsigned char _pad_0[0x78];
-    Struct_14097f8b0_entry* nextPerk;  // 78  src: GUESS (low) (field of BGSPerk)
-};
-static_assert(sizeof(Struct_14097f8b0_entry) == 0x80, "Struct_14097f8b0_entry layout");
-}
 extern "C" char TESCondition_IsTrue_a6e20(void* condition /* src: GUESS (low) */, void* ref /* src: GUESS (low) */, void* unused /* src: GUESS (low) */);  // 1404a6e20
 extern "C" char Actor_HasPerk(char* actor /* src: GUESS (low) */, char* perk /* src: GUESS (low) */);  // 14069f920
 // 14069f920
@@ -804,7 +738,6 @@ struct Blk {
 }
 
 // sub_1409765b0  name: StatsMenu::~StatsMenu  // src: LE_MAP (??1StatsMenu@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.4, gap 4.8)
-// sub_1409765b0: StatsMenu::~StatsMenu
 void StatsMenu::Destruct() {
     SKD_FN(1409765b0);
     StatsMenu_1409765b0* self = (StatsMenu_1409765b0*)this;
@@ -818,11 +751,6 @@ struct Struct_1409781d0_this_a_eA0 {
     unsigned int unk04;                 // 04
 };
 static_assert(sizeof(Struct_1409781d0_this_a_eA0) == 0x8, "Struct_1409781d0_this_a_eA0 layout");
-// Struct_1409781d0_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_1409781d0_this_a {
-    unsigned char _pad_0[0xA0];
-    Struct_1409781d0_this_a_eA0 glowStates[1];  // A0  src: GUESS (low)
-};
 }
 
 // sub_1409781d0  name: StatsMenu::InterpolateCamera  // src: LE_MAP (?InterpolateCamera@StatsMenu@@QAEXM@Z, matched within its source file (tools: small pool), confidence: medium: score 19.0, gap 11.2)
@@ -863,8 +791,8 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
         }
         if (!treeState && !this->unk31E) {
             long long treeOffset = 2LL * (int)this->selectedTree;  // src: GUESS (medium)
-            ((Struct_1409781d0_this_a*)this)->glowStates[treeOffset].unk04 = appTimer;
-            ((Struct_1409781d0_this_a*)this)->glowStates[treeOffset].unk00 = 1;
+            ((Struct_1409781d0_this_a_eA0*)&this->treeLines[0].state)[treeOffset].unk04 = appTimer;
+            ((Struct_1409781d0_this_a_eA0*)&this->treeLines[0].state)[treeOffset].unk00 = 1;
             UIUtils_PlayMenuSound_920a0(str_UISkillsGlow);
             this->hasReachedTree = 0;
         }
@@ -912,7 +840,7 @@ void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long l
         }
         // perkTree lives at +0x118 of the resolved ActorValueInfo.
         BGSSkillPerkTreeNode* form = ActorValueList_GetActorValueInfo(id)->perkTree;  // src: GUESS (medium)
-        int v = ((Struct_1409794f0_unk00*)recRef->statsNode)->perkNodeIndex;  // src: GUESS (low)
+        int v = ((StatsNode*)recRef->statsNode)->perkNodeIndex;  // src: GUESS (low)
         Query q;  // src: GUESS (low)
         BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor((clib::BSTScatterTable*)&q);
         q.out = 0;
@@ -925,9 +853,7 @@ void StatsMenu::GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long l
 
 // sub_14097d150  name: StatsMenu::GetRotationAngle  // src: LE_MAP (?GetRotationAngle@StatsMenu@@IAE?BMXZ, matched within its source file (tools: small pool), confidence: medium: score 14.2, gap 9.5)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Written from the retail asm (gaps6, 2026-11-22). tree = sub_14097f1c0(self, 0); angle1 = acos(dot(normXY(tree +0xa0),
-// normXY(camera +0x7c/+0x88))); angle2 = acos(dot(the same tree axis, norm(camera +0x84/+0x90/+0x9c) x/y parts));
-// returns -angle1 when angle2 is more than 90 degrees, else angle1 (0 without a tree).
+// Returns the angle between the camera and the selected skill tree.
 float StatsMenu::GetCameraTreeAngle() {
     SKD_FN(14097d150);
     NiNode* tree = this->GetSkillNode(0);  // src: GUESS (medium)
@@ -979,10 +905,7 @@ float StatsMenu::GetCameraTreeAngle() {
 }
 
 // sub_14097d350  name: StatsMenu::RotateSkills  // src: LE_MAP (?RotateSkills@StatsMenu@@IAEXM@Z, matched by unique string "UISkillsFocus")
-// Written from the retail asm (gaps6, 2026-11-22). Called every frame by StatsMenu::ProcessMessage(update) with 0 and
-// by sub_14097c9d0 with the input. A new scroll direction plays UISkillsFocus and eases the speed from the current
-// velocity to +-1/DAT_1420ada78 over DAT_1420aeb10 ms (cosine ease); without input the camera keeps turning, slowing
-// to stop on the nearest tree sector (360 / tree count), then plays UISkillsGlow and starts that tree's fade-in.
+// Turns the view between the skill trees: by input, or easing to rest on the nearest tree.
 void StatsMenu::RotateSkills(float input) {
     SKD_FN(14097d350);
     // raw byte view for offsets the header does not type (0x31e, 0xa0 table, 0x1c0 signed read)
@@ -1094,7 +1017,7 @@ void StatsMenu::RotateSkills(float input) {
 
 // sub_14097d860  name: StatsMenu::SetSkillTextDirection  // src: LE_MAP (?SetSkillTextDirection@StatsMenu@@IAEXXZ, matched by unique string "SetDirection")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14097d860: invokes Scaleform "SetDirection" with normalized direction angle
+// sub_14097d860: Sends the direction to the selected tree to the movie.
 void StatsMenu::SendDirectionToMovie() {
     SKD_FN(14097d860);
     // uiMovie is null before the menu's movie is created; nothing to send
@@ -1143,7 +1066,7 @@ unsigned StatsMenu::GetAvailablePerkCount() {
     } else if (selected < this->skillTrees.size) {
         treeId = *ARRAY_ELEMENT(unsigned, this->skillTrees.data, selected);
     }
-    BGSSkillPerkTreeNode* targetRecord = (BGSSkillPerkTreeNode*)(((Struct_14097e710_treeId*)(((char* (*)(int index))ActorValueList_GetActorValueInfo)(treeId)))->perkTree);  // src: GUESS (medium)
+    BGSSkillPerkTreeNode* targetRecord = (BGSSkillPerkTreeNode*)(((ActorValueInfo*)(((char* (*)(int index))ActorValueList_GetActorValueInfo)(treeId)))->perkTree);  // src: GUESS (medium)
     Tmp scratch;  // src: GUESS (low)
     scratch.value = 0;
     StatsMenu_perk_tree_CountAvailablePerks(targetRecord, scratch.d);
@@ -1157,7 +1080,7 @@ unsigned StatsMenu::GetAvailablePerkCount() {
 }
 
 // sub_140979680  name: StatsMenu::GetTreeActorValue  // src: GUESS (confidence: medium) (gives the actor value of the skill tree with an index, or the two of the werewolf and vampire trees; callers use the result as actor value)
-// sub_140979680: lookup index/ID from array at +0x50/+0x60 or override for indices 0/1 when DAT_143258650 is set
+// sub_140979680: Returns the actor value of the skill tree with the given index.
 unsigned int StatsMenu::GetTreeActorValue(unsigned int idx) {
     SKD_FN(140979680);
     if ((*(bool*)&g_StatsMenu_flag)) {
@@ -1172,7 +1095,7 @@ unsigned int StatsMenu::GetTreeActorValue(unsigned int idx) {
 }
 
 // sub_14097a0d0  name: StatsMenu::SetStatsMode  // src: GUESS (confidence: medium) (invokes Scaleform "SetStatsMode" on uiMovie with bool and double args; called from UpdateDescription)
-// sub_14097a0d0: invokes Scaleform "SetStatsMode" with two GFxValue args via FxResponseArgs<2>
+// sub_14097a0d0: Sends the perk count to the movie.
 void StatsMenu::SetStatsMode() {
     SKD_FN(14097a0d0);
     IMenu* const self_ = this;
@@ -1184,11 +1107,7 @@ void StatsMenu::SetStatsMode() {
 
 // sub_14097bd30  name: StatsMenu::SetupCamera  // src: GUESS (confidence: medium) (creates the menu's NiCamera, stores it at StatsMenu +0x40 = CommonLib `camera`, finds the "CameraPosition" node)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Written from the retail asm (gaps6, 2026-11-22). Called by sub_14097c4b0 when the three StatsMenu models are loaded.
-// New NiCamera (0x188): viewport {0,1,1,0} at +0x174, frustum from the FOV setting DAT_1420adbb0 (deg) and the
-// screen aspect, near = DAT_1420aeb70, far = vfunc 0x1f0 of DAT_143230740; position from the "CameraPosition" node
-// of the sky dome (+0x80; note retail copies its x/z swapped), rotation looking at the selected tree; the up axis
-// (+0x1d4) = normalized cross(first tree, second tree (werewolf: tree 2)), stored negated.
+// Creates the camera of the skill sky and points it at the selected tree.
 void StatsMenu::SetupCamera() {
     SKD_FN(14097bd30);
     NiCamera* mem = (NiCamera*)MemoryManager::Instance().Allocate(0x188, 0, false);  // src: GUESS (medium)
@@ -1220,8 +1139,8 @@ void StatsMenu::SetupCamera() {
     BSFadeNode* sky = this->skydomeNode;  // src: GUESS (medium)
     char* name;  // src: GUESS (low)
     char** key = BSFixedString_ctor_b0f90(&name, "CameraPosition");  // src: GUESS (low)
-    Struct_14097bd30_node* node = (Struct_14097bd30_node*)((VFind)vfn(sky, 0x150))((char*)sky, key);  // src: GUESS (medium)
-    Struct_14097bd30_old* old = (Struct_14097bd30_old*)this->cameraPosition;  // src: GUESS (medium)
+    NiNode* node = (NiNode*)((VFind)vfn(sky, 0x150))((char*)sky, key);  // src: GUESS (medium)
+    NiNode* old = this->cameraPosition;  // src: GUESS (medium)
     if ((char*)old != (char*)node) {
         if (node)
             _InterlockedIncrement((volatile long*)&node->_refCount);
@@ -1375,13 +1294,13 @@ void StatsMenu::SetupCamera() {
             ((VDel)vfn(prev, 8))((char*)prev);
         *(unsigned int*)&this->camera->lodAdjust = 0;
     } else {
-        ((Struct_14097bd30_cam*)cam)->lodAdjust = 0;
+        ((NiCamera*)cam)->lodAdjust = 0.0f;
     }
 }
 
 // sub_14097c4b0  name: StatsMenu::InitializeScene  // src: GUESS (confidence: medium) (builds scene root, caches cImage%02i shader props, loads three named animation sequences; called fro)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14097c4b0: initializes scene node, image geometry array, animation sequences, and lights/cameras.
+// sub_14097c4b0: Builds the 3D scene of the menu: sky dome, animations, lights and camera.
 long long StatsMenu::InitializeScene() {
     SKD_FN(14097c4b0);
     this->is3dInitialized = 1;
@@ -1396,7 +1315,7 @@ long long StatsMenu::InitializeScene() {
 
     UI3DSceneManager_pInstance->AttachChild(this->skydomeNode, 6);
 
-    Opaque_14097c4b0_unusedOut* unusedOut = nullptr;  // src: GUESS (low)
+    NiUpdateData* unusedOut = nullptr;  // src: GUESS (low)
     NiAVObject_Update(this->skydomeNode, &unusedOut);
     StatsMenu_SetupCamera(this);
 
@@ -1533,7 +1452,7 @@ long long StatsMenu::InitializeScene() {
 }
 
 // sub_140983b30  name: StatsMenu::Create  // src: GUESS (confidence: medium) (allocates sizeof(StatsMenu) = 0x328, then post-processes)
-// Allocates 0x328 bytes via MM vtable slot 0x50 under a TLS tag scope (0x46), post-processes via sub_140975ff0.
+// Creates the menu.
 // static
 StatsMenu* StatsMenu::Create() {
     SKD_FN(140983b30);
@@ -1546,10 +1465,10 @@ StatsMenu* StatsMenu::Create() {
 }
 
 // sub_1409796c0  name: StatsMenu::UpdateConstellationAnims  // src: GUESS (confidence: low) (builds an ActorValueInfo functor from self state, then iterates the self+0x2c0 callback array until )
-// sub_1409796c0: builds a UpdateConstellationAnims functor from self->[0x1c0]/[0x50] state, then invokes it over the self->[0x2c0] pointer array until a callback returns non-1.
+// sub_1409796c0: Updates the animations of the constellation stars.
 long long StatsMenu::UpdateConstellationAnims() {
     SKD_FN(1409796c0);
-    Struct_1409796c0_self* self = (Struct_1409796c0_self*)this;
+    StatsMenu* self = this;
     Functor_1409796c0 functor;  // src: GUESS (medium)
     unsigned int avIndex = self->selectedTree;  // src: GUESS (medium)
     unsigned int avId = 0xb;  // src: GUESS (medium)
@@ -1562,8 +1481,8 @@ long long StatsMenu::UpdateConstellationAnims() {
         unsigned int altId = 0x9f;  // src: GUESS (low)
         if (avIndex != 1) altId = 0xb;
         avId = altId;
-    } else if (avIndex < self->skillTreeCount) {
-        avId = ((unsigned int*)(self->skillTrees))[avIndex];
+    } else if (avIndex < self->skillTrees.size) {
+        avId = ((unsigned int*)(self->skillTrees.data))[avIndex];
     }
     functor.vt = (void**)UpdateConstellationAnims_vftable;
     if (avId == 0xa4)  // 0xa4 is treated as "no value" by the callee
@@ -1572,9 +1491,9 @@ long long StatsMenu::UpdateConstellationAnims() {
         functor.val = ((ActorValueInfo * (*)(unsigned int)) ActorValueList_GetActorValueInfo)(avId);
 L12: {
     // count of callbacks, then the last callback result
-    long long callResult = self->callResult;  // src: GUESS (medium)
+    long long callResult = self->statsNodes.size;  // src: GUESS (medium)
     if ((unsigned int)callResult) {
-        void** cbIt = (void**)self->statsNodes;  // src: GUESS (medium)
+        void** cbIt = (void**)self->statsNodes.data;  // src: GUESS (medium)
         void** cbEnd = cbIt + (unsigned int)callResult;  // src: GUESS (medium)
         for (; cbIt != cbEnd; ++cbIt) {
             callResult = (*(int (**)(void*, void*))functor.vt)(&functor, *cbIt);
@@ -1587,7 +1506,7 @@ L12: {
 }
 
 // sub_14097f8b0  name: StatsMenu::HasUnmetPerkRequirements  // src: GUESS (confidence: low) (called from StatsMenu::ProcessMessage; walks skill perk-tree nodes via HasPerk and TESCondition::IsT)
-// sub_14097f8b0: gated list scan over a1 state; returns true if some node failed the predicate.
+// sub_14097f8b0: Says whether a requirement of the selected perk is not met.
 bool StatsMenu::HasUnmetPerkRequirements() {
     SKD_FN(14097f8b0);
     bool result = false;  // src: GUESS (high)
@@ -1606,7 +1525,7 @@ bool StatsMenu::HasUnmetPerkRequirements() {
                 valueId = *ARRAY_ELEMENT(unsigned int, this->skillTrees.data, index);
             }
             BGSSkillPerkTreeNode* perkTree = ActorValueList_GetActorValueInfo(valueId)->perkTree;
-            int rank = ((StatsNode*)this->statsNode)->perkNodeIndex;  // src: GUESS (low)
+            int rank = this->statsNode->perkNodeIndex;  // src: GUESS (low)
             Blk blk;  // src: GUESS (medium)
             ((char* (*)(void* blk /* src: GUESS (low) */))BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor)(&blk);
             long long lastNode = 0;  // src: GUESS (low)
@@ -1616,7 +1535,7 @@ bool StatsMenu::HasUnmetPerkRequirements() {
             unsigned int passCount = 0;  // src: GUESS (medium)
             unsigned int nodeCount = 0;  // src: GUESS (medium)
             if (blk.v16) {
-                Struct_14097f8b0_entry* entry = (blk.v16)->unk40;  // src: GUESS (low)
+                BGSPerk* entry = (blk.v16)->unk40;  // src: GUESS (low)
                 if (entry) {
                     bool stopped = false;  // src: GUESS (medium)
                     do {

@@ -106,7 +106,6 @@ bool BSMultiBoundCapsule::IsEqual(NiObject* apObject /* name src: FO4_PDB */) {
 }
 
 // sub_141002700  name: BSMultiBoundCapsule::BSMultiBoundCapsule  // src: FO4_PDB (BSMultiBoundCapsule::BSMultiBoundCapsule, name bridge: our GUESS name, sim 0.83, call graph consistent)
-// BSMultiBoundCapsule-style ctor: base ctor, set vtable, zero +0x18/+0x20/+0x28, return this.
 BSMultiBoundCapsule* BSMultiBoundCapsule::Construct() {
     SKD_FN(141002700);
     this->BSMultiBoundShape::Construct();
@@ -131,7 +130,7 @@ long long BSMultiBoundCapsule::ProcessChildBound(BSMultiBound* aTargetBound /* n
 }
 
 // sub_141002830  name: BSMultiBoundCapsule::`scalar deleting destructor'  // src: LE_MAP (??_GBSMultiBoundCapsule@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: BSMultiBoundCapsule::~BSMultiBoundCapsule (src: FNV_XBOX_PDB))
-// NiRefObject scalar deleting dtor: set vptr, lock-dec global refcount, optional sized free (0x38), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSMultiBoundCapsule* BSMultiBoundCapsule::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141002830);
     (*(void**)this) = NiRefObject_vftable;

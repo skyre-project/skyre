@@ -47,8 +47,8 @@ extern "C" void* sub_141384130(void* self) {
     _ReadWriteBarrier();
     uint64_t unk220 = p->unk220;
     _ReadWriteBarrier();
-    p->unk228 = unk220;
     _ReadWriteBarrier();
+    p->unk228 = unk220;
 
     p->unk440 = 0;
     p->unk442 = 0;

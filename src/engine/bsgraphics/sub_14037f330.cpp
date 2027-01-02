@@ -23,8 +23,8 @@ extern "C" void* DAT_1431dfb70;
 
 #pragma intrinsic(strcmp)
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14037f330(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (medium) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
     char valBuf[512];  // src: GUESS (high) (value string parsed after the command name)
     char cmdBuf[512];  // src: GUESS (high) (command name compared against sharp/lf/hf/ps/po)

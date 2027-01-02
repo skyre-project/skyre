@@ -1,6 +1,7 @@
 // CombatBehaviorSurround: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorSurround.h
 #include "types/CombatBehaviorSurround.h"
+#include "types/CombatPathT.h"
 #include "types/CombatSearchLocation.h"
 #include "polymorphic_object.h"
 #include "types/CombatPath.h"
@@ -19,14 +20,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 #include "types/CombatInventory.h"
-
-namespace {
-// Struct_1408835e0_newProc: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408835e0_newProc {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1408835e0_rawTail: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -152,21 +145,6 @@ struct CombatBehaviorTreeNode;
 struct MemoryManager;
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a) throw(...);  // 1408752f0
 extern "C" char DAT_14195ad38[];
-namespace {
-// Struct_1408839f0_obj_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408839f0_obj::unk00; class not known)
-struct Struct_1408839f0_obj_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408839f0_obj_unk00) == 0x18, "Struct_1408839f0_obj_unk00 layout");
-}
-namespace {
-// Struct_1408839f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408839f0_obj {
-    Struct_1408839f0_obj_unk00* path;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408839f0_obj) == 0x8, "Struct_1408839f0_obj layout");
-}
 // Opaque_1408839f0_tlsObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408839f0_tlsObj;
 extern "C" unsigned int DAT_14369a278;
@@ -255,7 +233,7 @@ void CombatBehaviorSurround::Enter() {
             long long oldProc = *procSlot;  // src: GUESS (medium)
             if (oldProc != newProc) {
                 if (newProc) {
-                    _InterlockedIncrement((volatile long*)&((Struct_1408835e0_newProc*)newProc)->refCount[0]);
+                    _InterlockedIncrement((volatile long*)&((unsigned char*)&((CombatPathT*)newProc)->_refCount)[0]);
                 }
                 *procSlot = newProc;
                 if (oldProc && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldProc)->_refCount, -1) == 1) {
@@ -355,9 +333,8 @@ CombatBehaviorTreeNodeObject* CombatBehaviorSurround::Create() throw(...) {
 // sub_1408839f0: dispatch on object type field +0x14 (==5 path, 1..3 path, else), TLS-slot helper calls
 char CombatBehaviorSurround::Update() {
     SKD_FN(1408839f0);
-    Struct_1408839f0_obj* obj /* src: GUESS (medium) */ = (Struct_1408839f0_obj*)this;
-    CombatPath_Update(obj->path);
-    int typeId = obj->path->unk14;  // src: GUESS (high) (type field at +0x14)
+    CombatPath_Update((CombatPath*)this->path);
+    int typeId = ((CombatPath*)this->path)->state;  // src: GUESS (high) (type field at +0x14)
     if (typeId == 5) {
         Opaque_1408839f0_tlsObj* tlsObj = (Opaque_1408839f0_tlsObj*)TlsSlot6A0();  // src: GUESS (medium)
         ((void (*)(void* thread /* src: GUESS (low) */, void* flag /* src: GUESS (low) */))CombatBehaviorThread_SetStatus)(tlsObj, (char*)1);
@@ -368,7 +345,7 @@ char CombatBehaviorSurround::Update() {
         ((void (*)(void* thread /* src: GUESS (low) */))CombatBehaviorThread_Ascend)(TlsSlot6A0());
         return 0;
     }
-    char checkResult = CombatBehavior_CheckTargetChanged(obj);  // src: GUESS (medium) (CombatBehavior::CheckTargetChanged)
+    char checkResult = CombatBehavior_CheckTargetChanged(this);  // src: GUESS (medium) (CombatBehavior::CheckTargetChanged)
     if (checkResult) {
         ((void (*)(void* thread /* src: GUESS (low) */))CombatBehaviorThread_Ascend)(TlsSlot6A0());
         return 0;

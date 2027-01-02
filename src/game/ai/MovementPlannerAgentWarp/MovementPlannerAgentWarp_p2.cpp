@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementPlannerAgentWarp.cpp.
 #include "polymorphic_object.h"
 #include "types/Struct_1407aa5f0.h"
+#include "engine_views.h"
 #include "types/Struct_1407a8fe0.h"
 #include "types/BSPathingRequest.h"
 #include "types/BSTDerivedCreator.h"
@@ -24,15 +25,6 @@ struct Struct_1407aa3f0_outRef {
 }
 
 namespace {
-// Struct_1407aa3f0_old: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407aa3f0_old {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407aa3f0_old) == 0x10, "Struct_1407aa3f0_old layout");
-}
-
-namespace {
 // Struct_1407aa3f0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407aa3f0_sub {
     unsigned char _pad_0[0x18];
@@ -49,24 +41,6 @@ struct Struct_1407aa7a0_this {
     unsigned int unk1C;                 // 1C
 };
 static_assert(sizeof(Struct_1407aa7a0_this) == 0x20, "Struct_1407aa7a0_this layout");
-}
-
-namespace {
-// Struct_1407aa3f0_created: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407aa3f0_created {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407aa3f0_created) == 0xC, "Struct_1407aa3f0_created layout");
-}
-
-namespace {
-// Struct_1407aa3f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407aa3f0_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407aa3f0_obj) == 0xC, "Struct_1407aa3f0_obj layout");
 }
 
 namespace {
@@ -100,7 +74,7 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(void** outRef /* src: GUESS (
     SKD_FN(1407aa3f0);
     (void)((void*)this);
     unsigned int key = source->GetType();  // src: GUESS (medium)
-    Struct_1407aa3f0_created* created = nullptr;  // src: GUESS (medium)
+    CountedObject* created = nullptr;  // src: GUESS (medium)
 
     creator_managers::PathingRequests* pathingRequests = creator_managers::PathingRequests::GetSingleton();
 
@@ -120,8 +94,8 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(void** outRef /* src: GUESS (
             }
             BSTDerivedCreator* factory = (BSTDerivedCreator*)entry->val;  // src: GUESS (medium)
             if (factory) {
-                Struct_1407aa3f0_obj* obj = (Struct_1407aa3f0_obj*)factory->CreateImpl();  // src: GUESS (medium)
-                created = (Struct_1407aa3f0_created*)obj;
+                CountedObject* obj = (CountedObject*)factory->CreateImpl();  // src: GUESS (medium)
+                created = obj;
                 if (obj)
                     _InterlockedIncrement((volatile long*)&obj->refCount);
             }
@@ -134,7 +108,7 @@ done_lookup:
         if (created)
             _InterlockedIncrement((volatile long*)&created->refCount);
         *outRef = created;
-        if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1407aa3f0_old*)old)->refCount, -1) == 1)
+        if (old && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)old)->refCount, -1) == 1)
             ((PolymorphicObject*)old)->DeletingDtor(1);
     }
     if (created && _InterlockedExchangeAdd((volatile long*)&created->refCount, -1) == 1)
@@ -176,7 +150,7 @@ void MovementPlannerAgentWarp::ResetStateToIdle() {
         if (newA != oldA) {
             if (newA)
                 _InterlockedIncrement((volatile long*)newA);
-            this->backwardPathQueue = newA;
+            this->backwardPathQueue = (BSActorPathingMessageQueue*)newA;
             // last reference to the old object: release its array and free it
             if (oldA && _InterlockedExchangeAdd((volatile long*)oldA, -1) == 1) {
                 ReleaseRefCountedArrayElements(&oldA->unk08);
@@ -196,7 +170,7 @@ void MovementPlannerAgentWarp::ResetStateToIdle() {
         if (newB != oldB) {
             if (newB)
                 _InterlockedIncrement((volatile long*)newB);
-            this->forwardPathQueue = newB;
+            this->forwardPathQueue = (BSActorPathingMessageQueue*)newB;
             if (oldB) {
                 unsigned oldRefs = _InterlockedExchangeAdd((volatile long*)oldB, -1);  // src: GUESS (medium)
                 if (oldRefs == 1) {

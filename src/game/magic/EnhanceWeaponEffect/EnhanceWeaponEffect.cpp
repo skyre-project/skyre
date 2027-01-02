@@ -23,14 +23,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_14064d0e0_rawSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064d0e0_rawSelf {
-    unsigned char _pad_0[0xA0];
-    unsigned char inventoryEventSink[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14064d0e0_rawSelf) == 0xA8, "Struct_14064d0e0_rawSelf layout");
-}
 extern "C" Actor* MagicTarget_GetTargetAsActor(void* magicTarget);  // 1405d26e0
 extern "C" void ValueModifierEffect_ClearTargetImpl(ValueModifierEffect* p);  // 1405e6e50
 extern "C" void sub_140728540(char* a);
@@ -56,23 +48,6 @@ struct ActiveEffect;
 struct Actor;
 struct EffectSetting;
 struct MagicTarget;
-namespace {
-// Struct_14064d720_enchantCandidate: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14064d720_enchantCandidate {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064d720_enchantCandidate) == 0x1B, "Struct_14064d720_enchantCandidate layout");
-}
-namespace {
-// Struct_14064d720_effectRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064d720_effectRaw {
-    unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
-    int pendingActorValue;                          // A8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14064d720_effectRaw) == 0xAC, "Struct_14064d720_effectRaw layout");
-}
 struct Obj_14064d720;
 extern "C" void sub_140728520(void*, void*);
 extern "C" BGSSaveLoadGame* DAT_143223e18;
@@ -107,8 +82,7 @@ void EnhanceWeaponEffect::Start() {
 // sub_14064d0e0: resolve/refresh the owner's cached handles (a1+0x50 chain), then tail-call sub_1405e7570.
 void EnhanceWeaponEffect::Finish() {
     SKD_FN(14064d0e0);
-    Struct_14064d0e0_rawSelf* rawSelf /* src: GUESS (high) */ = (Struct_14064d0e0_rawSelf*)this;
-    EnhanceWeaponEffect* const self_ = (EnhanceWeaponEffect*)rawSelf;
+    EnhanceWeaponEffect* const self_ = this;
     void* secondWeapon = 0;  // src: GUESS (low)
     MagicTarget* targetRaw = self_->target;  // src: GUESS (medium)
     AIProcess* aiProcess = 0;  // src: GUESS (medium)
@@ -116,12 +90,12 @@ void EnhanceWeaponEffect::Finish() {
         Actor* targetActor = MagicTarget_GetTargetAsActor(targetRaw);  // src: GUESS (medium)
         if (targetActor) aiProcess = targetActor->currentProcess;
     }
-    if (aiProcess) ((void (*)(char* a, void* b))sub_140728540)((char*)aiProcess, &rawSelf->inventoryEventSink);
+    if (aiProcess) ((void (*)(char* a, void* b))sub_140728540)((char*)aiProcess, &static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
 
     char* enchantEffect = 0;  // src: GUESS (medium)
-    if (*(void**)(ActiveEffect_QEffectSetting((char*)rawSelf) + 0x70)) {
-        if (*(unsigned char*)(*(char**)(ActiveEffect_QEffectSetting((char*)rawSelf) + 0x70) + 0x1a) == 0x15)
-            enchantEffect = *(char**)(ActiveEffect_QEffectSetting((char*)rawSelf) + 0x70);
+    if (*(void**)(ActiveEffect_QEffectSetting((char*)this) + 0x70)) {
+        if (*(unsigned char*)(*(char**)(ActiveEffect_QEffectSetting((char*)this) + 0x70) + 0x1a) == 0x15)
+            enchantEffect = *(char**)(ActiveEffect_QEffectSetting((char*)this) + 0x70);
     }
 
     void* primaryWeapon = 0;  // src: GUESS (low)
@@ -215,7 +189,7 @@ BSEventNotifyControl EnhanceWeaponEffect::ProcessEvent(const ActorInventoryEvent
 }
 
 // sub_14064d410  name: EnhanceWeaponEffect::~EnhanceWeaponEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~EnhanceWeaponEffect())
-// BSTEventSink<ActorInventoryEvent> scalar deleting dtor: set vptr, base dtor, optional free(size 0xb0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 EnhanceWeaponEffect* EnhanceWeaponEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14064d410);
     *(void**)((char*)this + 0xa0) = BSTEventSink_ActorInventoryEvent_vftable;
@@ -233,7 +207,7 @@ struct EnhanceWeaponEffect : DualValueModifierEffect {
         ::EnhanceWeaponEffect* weaponEffect = (::EnhanceWeaponEffect*)this;
         (*(void**)weaponEffect) = EnhanceWeaponEffect_vftable;
         (*(void**)((char*)(weaponEffect) + 0xA0)) = EnhanceWeaponEffect_vftable_BSTEventSink;
-        *(int*)weaponEffect->secondaryActorValue = -1;
+        weaponEffect->secondaryActorValue = -1;
     }
 };
 }
@@ -252,13 +226,12 @@ EnhanceWeaponEffect* EnhanceWeaponEffect::Instantiate_14064d630(Actor* ctorArg1 
 // sub_14064d720: conditional dispatch on a1's +0x50 object; updates a1+0xa8 and calls vfunc +0xc8.
 char EnhanceWeaponEffect::SetWeaponEnchantment() {
     SKD_FN(14064d720);
-    Struct_14064d720_effectRaw* effectRaw /* src: GUESS (medium) */ = (Struct_14064d720_effectRaw*)this;
-    EnhanceWeaponEffect* const self = (EnhanceWeaponEffect*)effectRaw;
+    EnhanceWeaponEffect* const self = this;
     SpellItem* candidate = 0;  // src: GUESS (low)
-    if (*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)effectRaw)) + 0x70) != 0) {
-        Struct_14064d720_enchantCandidate* enchantCandidate = (Struct_14064d720_enchantCandidate*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)effectRaw)) + 0x70);  // src: GUESS (low)
+    if (*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)this)) + 0x70) != 0) {
+        TESForm* enchantCandidate = (TESForm*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)this)) + 0x70);  // src: GUESS (low)
         if (enchantCandidate->formType == 0x15)
-            candidate = (SpellItem*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)effectRaw)) + 0x70);
+            candidate = (SpellItem*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)this)) + 0x70);
     }
     MagicTarget* obj = self->target;  // src: GUESS (medium)
     if (!obj || !candidate)
@@ -272,7 +245,7 @@ char EnhanceWeaponEffect::SetWeaponEnchantment() {
         secondaryWeapon = actor->currentProcess->GetCurrentWeapon(false);
     if (!primaryWeapon && !secondaryWeapon)
         return 0;
-    sub_140728520(actor->currentProcess, &effectRaw->unkA0);
+    sub_140728520(actor->currentProcess, &static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
     if (primaryWeapon) {
         if (((TESForm * (*)(Actor * p, bool b)) Actor_GetEquippedWeaponEnchantment)(actor, true)) {
             if (!(pSaveLoadGame->globalFlags & 2))
@@ -293,16 +266,16 @@ char EnhanceWeaponEffect::SetWeaponEnchantment() {
     }
     if (primaryWeapon) {
         if (!secondaryWeapon) {
-            ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)effectRaw, 0x84);
-            effectRaw->pendingActorValue = -1;
+            ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)this, 0x84);
+            this->secondaryActorValue = -1;
             return 1;
         }
     } else if (secondaryWeapon) {
-        ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)effectRaw, 0x55);
-        effectRaw->pendingActorValue = -1;
+        ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)this, 0x55);
+        this->secondaryActorValue = -1;
         return 1;
     }
-    ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)effectRaw, 0x55);
-    effectRaw->pendingActorValue = 0x84;
+    ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)this, 0x55);
+    this->secondaryActorValue = 0x84;
     return 1;
 }

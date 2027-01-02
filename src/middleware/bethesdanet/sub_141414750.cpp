@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_141414750_text: a text span inside the JSON answer, filled by the lookup; src: SHAPE (unk<offset>)
@@ -45,12 +46,6 @@ static_assert(offsetof(Struct_141414750_request, errorLength) == 0x2F0, "Struct_
 static_assert(offsetof(Struct_141414750_request, errorBuffer) == 0x2F8, "Struct_141414750_request errorBuffer");
 static_assert(offsetof(Struct_141414750_request, hasResponse) == 0x500, "Struct_141414750_request hasResponse");
 
-// Struct_141414750_self: the object this handler belongs to; src: SHAPE (unk<offset>)
-struct Struct_141414750_self {
-    unsigned char _pad_0[0x23028];
-    Struct_141414750_request* callback;  // 23028  // src: GUESS (confidence: medium) (handed out and cleared)
-};
-static_assert(offsetof(Struct_141414750_self, callback) == 0x23028, "Struct_141414750_self request");
 
 // Struct_141414750_response: the HTTP answer; src: SHAPE (unk<offset>)
 // field names: those of HttpResponse at the same offsets
@@ -73,7 +68,7 @@ struct Struct_141414750_result {
 static_assert(sizeof(Struct_141414750_result) == 0x10, "Struct_141414750_result layout");
 }
 
-extern "C" long long sub_141414b70(Struct_141414750_self* self, Struct_141414750_response* response);
+extern "C" long long sub_141414b70(bnet__Request* self, Struct_141414750_response* response);
 extern "C" unsigned long long bnet_ResultFromCoreError(int status, int code, unsigned long long extra);  // 1413401a0
 extern "C" bool bnet_HttpResponse_HasError(Struct_141414750_response* response);  // 1413e0e90
 extern "C" char* bnet_HttpResponse_GetJson(Struct_141414750_response* response);  // 1413e05f0
@@ -106,8 +101,8 @@ static __forceinline void FreeBuffer(void* buffer) {
         g_bnet_ModDetails_dtor_ptr(buffer);
 }
 
-static __forceinline Struct_141414750_result* HandOver(Struct_141414750_self* self, Struct_141414750_result* out) {
-    Struct_141414750_request* request = self->callback;
+static __forceinline Struct_141414750_result* HandOver(bnet__Request* self, Struct_141414750_result* out) {
+    Struct_141414750_request* request = (Struct_141414750_request *)self->callback;
     self->callback = nullptr;
     out->request = request;
     out->deleter = &bnet_DeleteObject_09e30;
@@ -141,14 +136,14 @@ static __forceinline void MoveString(Struct_141414750_string* target, Struct_141
 
 }  // namespace
 
-extern "C" Struct_141414750_result* sub_141414750(Struct_141414750_self* self /* src: GUESS (high) */,
+extern "C" Struct_141414750_result* sub_141414750(bnet__Request* self /* src: GUESS (high) */,
                                                   Struct_141414750_result* out /* src: GUESS (high) */,
                                                   Struct_141414750_response* response /* src: GUESS (high) */) {
     sub_141414b70(self, response);
     unsigned long long result = bnet_ResultFromCoreError(response->status, response->code, response->context);
 
     if (bnet_HttpResponse_HasError(response)) {
-        self->callback->resultCode = result;
+        ((Struct_141414750_request *)self->callback)->resultCode = result;
         return HandOver(self, out);
     }
 
@@ -156,7 +151,7 @@ extern "C" Struct_141414750_result* sub_141414750(Struct_141414750_self* self /*
     text.begin = nullptr;
     text.end = nullptr;
     if (bnet_JsonNode_ReadStringView(bnet_HttpResponse_GetJson(response), str_platformResponse, &text)) {
-        Struct_141414750_request* request = self->callback;
+        Struct_141414750_request* request = (Struct_141414750_request *)self->callback;
         if (request->errorLength == 0) {
             request->errorLength = 0;
             request->errorBuffer[0] = 0;
@@ -168,11 +163,11 @@ extern "C" Struct_141414750_result* sub_141414750(Struct_141414750_self* self /*
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn_6);
         }
-        self->callback->resultCode = kResultMissingResponse;
+        ((Struct_141414750_request *)self->callback)->resultCode = kResultMissingResponse;
         return HandOver(self, out);
     }
 
-    self->callback->resultCode = result;
+    ((Struct_141414750_request *)self->callback)->resultCode = result;
     Struct_141414750_string unescaped;
     unescaped.data = nullptr;
     unescaped.heapEnd = nullptr;
@@ -181,7 +176,7 @@ extern "C" Struct_141414750_result* sub_141414750(Struct_141414750_self* self /*
     unescaped.cursor = nullptr;
     UnescapeJsonText_bf730(&text, &unescaped);
 
-    Struct_141414750_request* request = self->callback;
+    Struct_141414750_request* request = (Struct_141414750_request *)self->callback;
     MoveString(&request->response, &unescaped);
     unescaped.length = 0;
     unescaped.inlineBuffer[0] = 0;

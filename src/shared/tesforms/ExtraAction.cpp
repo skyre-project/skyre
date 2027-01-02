@@ -19,7 +19,6 @@ void** ExtraAction::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
 }
 
 // sub_1401811f0  name: ExtraAction::ExtraAction  // src: GUESS (confidence: medium) (ctor writes vptr and fields at +0x8..+0x18)
-// sub_1401811f0 -- ExtraAction ctor: +0x10 = 1, vptr, +8 = 0, +0x18 = 0.
 ExtraAction* ExtraAction::Construct_1401811f0() {
     SKD_FN(1401811f0);
     this->action = 1;

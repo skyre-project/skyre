@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SummonCreatureEffect.cpp.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/MagicCaster.h"
 #include "types/MagicTarget.h"
 #include "types/ExtraDataList.h"
@@ -23,14 +24,6 @@
 #include "types/SummonCreatureEffect.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1405e31c0_eff: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e31c0_eff {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e31c0_eff) == 0x10, "Struct_1405e31c0_eff layout");
-}
 struct ProcessLists;
 namespace {
 struct Obj;
@@ -251,7 +244,7 @@ void SummonCreatureEffect::Start() {
     SummonPlacementEffect* oldEff = this->summonPlacementEffect;
     if (((char*)oldEff) != (char*)eff) {
         if (eff) {
-            _InterlockedIncrement((volatile long*)((Struct_1405e31c0_eff*)eff)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)eff)->refCount);
         }
         *(SummonPlacementEffect_1405e31c0**)&this->summonPlacementEffect = eff;
         if (oldEff) {

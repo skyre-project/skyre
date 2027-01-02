@@ -10,22 +10,6 @@
 #include <intrin.h>
 #include <stdint.h>
 namespace {
-// Struct_1403a9a00_cur_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403a9a00_cur_v {
-    unsigned char _pad_0[0xB0];
-    signed char isPlaying;  // B0  src: GUESS (low) (field of BGSScene)
-};
-static_assert(sizeof(Struct_1403a9a00_cur_v) == 0xB1, "Struct_1403a9a00_cur_v layout");
-}
-namespace {
-// Struct_1403a9a00_prevRefr: a record only this function uses, as far as it is known; src: SHAPE (used as BGSScene by the code it comes from or goes to, field names from there)
-struct Struct_1403a9a00_prevRefr {
-    unsigned char _pad_0[0xA0];
-    unsigned int flags;  // A0
-};
-static_assert(sizeof(Struct_1403a9a00_prevRefr) == 0xA4, "Struct_1403a9a00_prevRefr layout");
-}
-namespace {
 // Struct_1403a9a00_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a9a00_cur {
     unsigned char _pad_0[0x98];
@@ -94,7 +78,7 @@ int BGSScene__CanActorsRunSceneFunctor::sub_1403a9a00(unsigned int aliasId /* sr
                 if (refr) {
                     SpinLockGuard lock((volatile long*)&refr->unk280);
                     BGSScene* curRefr = refr->GetCurrentScene();  // src: GUESS (low)
-                    Struct_1403a9a00_prevRefr* prevRefr = (Struct_1403a9a00_prevRefr*)curRefr;  // src: GUESS (low)
+                    BGSScene* prevRefr = curRefr;  // src: GUESS (low)
                     if (curRefr && !curRefr->isPlaying) {
                         refr->SetCurrentScene(nullptr);
                         prevRefr = nullptr;
@@ -135,12 +119,12 @@ int BGSScene__CanActorsRunSceneFunctor::sub_1403a9a00(unsigned int aliasId /* sr
                             }
                         }
                     }
-                    Struct_1403a9a00_cur_v* cur = (Struct_1403a9a00_cur_v*)*(char**)state;  // src: GUESS (medium)
+                    BGSScene* cur = (BGSScene*)*(char**)state;  // src: GUESS (medium)
                     if (cur->isPlaying) {
                         if (prevRefr && (char*)prevRefr != (char*)cur) {
                             if (((prevRefr->flags >> 4) & 1) != 0) {
                                 refr->EndDialogue();
-                                ((BGSScene*)prevRefr)->SetSceneActive(0, 0, 0);
+                                prevRefr->SetSceneActive(0, 0, 0);
                                 refr->SetCurrentScene(nullptr);
                                 refr->boolFlags &= ~0x10u;
                             } else {

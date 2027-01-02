@@ -19,25 +19,6 @@
 #include "types/Struct_1402887e0_unk10_el.h"
 
 namespace {
-// Struct_140fc1c50_newObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140fc1c50_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of NiPSysPlanarCollider)
-};
-}
-
-namespace {
-// Struct_140fc1fe0_cloneEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc1fe0_cloneEntry {
-    unsigned char _pad_0[0x18];
-    unsigned long long spawnModifier;  // 18  src: GUESS (low) (field of NiPSysCollider)
-    unsigned char _pad_20[0x10];
-    unsigned long long manager;  // 30  src: GUESS (low) (field of NiPSysCollider)
-};
-static_assert(sizeof(Struct_140fc1fe0_cloneEntry) == 0x38, "Struct_140fc1fe0_cloneEntry layout");
-}
-
-namespace {
 // Struct_140fc1fe0_colliderNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc1fe0_colliderNode {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -128,7 +109,7 @@ void NiPSysCollider::LinkObject_140fc1c50(NiStream* stream /* src: GUESS (medium
     NiPSysPlanarCollider* oldCollider = this->next;  // src: GUESS (high) (old unk38 released below)
     if ((__int64)oldCollider != newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&((Struct_140fc1c50_newObj*)newObj)->_refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((NiPSysPlanarCollider*)newObj)->_refCount)[0]);
         *(__int64*)&this->next = newObj;
         if (oldCollider) {
             newObj = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCollider->_refCount, 0xFFFFFFFF);
@@ -238,7 +219,7 @@ uint64_t NiPSysCollider::ProcessClone(char* cloneMap__p /* src: GUESS (medium) *
     SKD_FN(140fc1fe0);
     unsigned hash;  // src: GUESS (medium) (hash of the object key)
     this->NiObject::ProcessClone((long long)cloneMap);
-    Struct_140fc1fe0_cloneEntry* cloneEntry = nullptr;  // src: GUESS (low) (destination entry for the this mapping)
+    NiPSysCollider* cloneEntry = nullptr;  // src: GUESS (low) (destination entry for the this mapping)
     uint64_t remapped = BSCRC32_CRC_8Bytes(&hash, (uint64_t)this);  // src: GUESS (medium)
     uint64_t buckets = (uint64_t)cloneMap->entries;  // src: GUESS (medium) (scatter bucket array)
     if (buckets) {
@@ -250,7 +231,7 @@ uint64_t NiPSysCollider::ProcessClone(char* cloneMap__p /* src: GUESS (medium) *
                 if ((uint64_t**)node == (uint64_t**)cloneMap->sentinel)
                     goto LABEL_7;
             }
-            cloneEntry = (Struct_140fc1fe0_cloneEntry*)node->cloneEntry;
+            cloneEntry = (NiPSysCollider*)node->cloneEntry;
         }
     }
 LABEL_7:
@@ -270,7 +251,7 @@ LABEL_7:
         LABEL_12:
             remapped = (uint64_t)this->spawnModifier;
         }
-        cloneEntry->spawnModifier = remapped;
+        cloneEntry->spawnModifier = (NiPSysSpawnModifier *)remapped;
     }
     uint64_t colliderManager = (uint64_t)this->manager;  // src: GUESS (medium) (NiPSysColliderManager at +0x30)
     if (colliderManager) {
@@ -288,7 +269,7 @@ LABEL_7:
         LABEL_19:
             remapped = (uint64_t)this->manager;
         }
-        cloneEntry->manager = remapped;
+        cloneEntry->manager = (NiPSysColliderManager *)remapped;
     }
     NiPSysPlanarCollider* planarCollider = this->next;  // src: GUESS (medium) (NiPSysPlanarCollider at +0x38)
     if (planarCollider)

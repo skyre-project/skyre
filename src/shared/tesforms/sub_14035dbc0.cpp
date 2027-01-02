@@ -2,6 +2,7 @@
 // sub_14035dbc0: script command handler that applies shader/art effects from an effect setting onto a reference
 #include "mem_context.h"
 #include "types/TESObjectCELL.h"
+#include "types/BGSReferenceEffect.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -26,16 +27,6 @@ struct Struct_14035dbc0_effectObj {
     void* effectData;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14035dbc0_effectObj) == 0x128, "Struct_14035dbc0_effectObj layout");
-}
-
-namespace {
-// Struct_14035dbc0_effectData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14035dbc0_effectData {
-    unsigned char _pad_0[0x20];
-    void* artObject;                        // 20  src: GUESS (medium)
-    void* effectShader;                        // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14035dbc0_effectData) == 0x30, "Struct_14035dbc0_effectData layout");
 }
 
 
@@ -64,9 +55,9 @@ extern "C" bool sub_14035dbc0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
             AutoMemContext scope(MC_GAME_EFFECTS);  // tags allocations made while applying the visuals
 
             Struct_14035dbc0_effectObj* effect = effectObj;  // src: GUESS (medium) effect setting being applied
-            Struct_14035dbc0_effectData* effectData = (Struct_14035dbc0_effectData*)effect->effectData;  // src: GUESS (medium) optional override data on the setting
-            BGSArtObject* target1 = (BGSArtObject*)(effectData ? effectData->artObject : effect->artObject);
-            TESEffectShader* target2 = (TESEffectShader*)(effectData ? effectData->effectShader : effect->effectShader);
+            BGSReferenceEffect* effectData = (BGSReferenceEffect*)effect->effectData;  // src: GUESS (medium) optional override data on the setting
+            BGSArtObject* target1 = (BGSArtObject*)(effectData ? ((void *)effectData->data.artObject) : effect->artObject);
+            TESEffectShader* target2 = (TESEffectShader*)(effectData ? ((void *)effectData->data.effectShader) : effect->effectShader);
 
             if (target1) {
                 ref->ApplyArtObject(target1, duration, nullptr, false, false, nullptr, false);

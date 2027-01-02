@@ -13,15 +13,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140558e70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140558e70_this {
-    unsigned char _pad_0[0x14];
-    float translationY;                        // 14  src: GUESS (medium)
-    float translationZ;                        // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140558e70_this) == 0x1C, "Struct_140558e70_this layout");
-}
 extern "C" char DAT_1418ebbe0[];
 namespace {
 struct RefHold20 {
@@ -110,8 +101,8 @@ void TESCamera::Update() {
     this->rotationInput.unk00 = g_PlayerCamera_SetCameraRoot_float;
     this->rotationInput.unk04 = g_MapMenu_UpdateEdgePan_float;
     *(float*)&this->translationInput = g_TESCamera_ctor_float;
-    ((Struct_140558e70_this*)this)->translationY = g_TESCamera_ctor_float_2;
-    ((Struct_140558e70_this*)this)->translationZ = g_TESCamera_ctor_float_3;
+    this->translationInput.y = g_TESCamera_ctor_float_2;
+    this->translationInput.z = g_TESCamera_ctor_float_3;
     *(int*)&this->zoomInput = 0;  // clears zoom input bits
 }
 

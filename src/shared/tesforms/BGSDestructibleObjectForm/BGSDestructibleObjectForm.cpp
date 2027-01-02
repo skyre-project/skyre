@@ -3,6 +3,7 @@
 #include "array_element.h"
 #include "polymorphic_object.h"
 #include "types/ActorValueOwner.h"
+#include "engine_views.h"
 #include "types/Struct_1401d5ac0.h"
 #include "types/Struct_1401d2af0.h"
 #include "types/TESModel.h"
@@ -34,22 +35,6 @@ struct Struct_1401d2dc0_idx {
     long long debris;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     long long textureSwap;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401d2dc0_a1: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1401d2dc0_a1 {
-    unsigned char _pad_0[0xE8];
-    void* actorValueOwner;  // E8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_BGSDestructibleObjectForm_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_BGSDestructibleObjectForm_data {
-    unsigned char _pad_0[0x18];
-    void* preloadedReplacementModels;  // 18  // src: FO4_PDB (confidence: high) (DestructibleObjectData::spPreloadedReplacementModels)
 };
 }
 
@@ -196,24 +181,6 @@ extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void BGSDestructibleObjectForm_UpdateDamageStageNodes(void** obj, unsigned int flag);  // 1401d4ae0
 extern "C" char DAT_1417f7c50[];
 extern "C" char DAT_1417df548[];
-namespace {
-// Struct_1401d5ac0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d5ac0_oldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401d5ac0_oldObj) == 0x10, "Struct_1401d5ac0_oldObj layout");
-}
-namespace {
-// Struct_1401d5ac0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d5ac0_slot {
-    unsigned char _pad_0[0x10];
-    unsigned char useCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    void* preloadedModels;                        // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401d5ac0_slot) == 0x20, "Struct_1401d5ac0_slot layout");
-}
 extern "C" QueuedFile* QueuedFile_ctor(char* self, unsigned char prio, void* arg);  // 140fc7900
 extern "C" int QueuedFile_GetChildCount(void* self);  // 140fc7a10
 extern "C" void BGSDestructibleObjectForm_QueueFiles(TESForm* self, TESBoundObject* a2, unsigned int prio, void* obj);  // 1401d5820
@@ -357,7 +324,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
         }
         Opaque_1401d2af0_ptrArray* ptrArray = (Opaque_1401d2af0_ptrArray*)table->stagesArray;  // src: GUESS (medium)
         MemoryManager::Instance().Deallocate(ptrArray, 0);
-        ((DestructibleObjectData*)this->data)->stagesArray = 0;
+        this->data->stagesArray = 0;
     } else {
         Struct_1401d5ac0* newTable = (Struct_1401d5ac0*)MemoryManager::Instance().Allocate(0x20, 0, 0);  // src: GUESS (medium)
         if (newTable) {
@@ -371,13 +338,13 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
             this->data = nullptr;
         }
     }
-    (*(char*)&((DestructibleObjectData*)this->data)->flags) = srcTable->unk05;
+    (*(char*)&this->data->flags) = srcTable->unk05;
     *(int*)this->data = srcTable->unk00;
-    (*(char*)&((DestructibleObjectData*)this->data)->numStages) = srcTable->unk04;
+    (*(char*)&this->data->numStages) = srcTable->unk04;
     DestructibleObjectData* t = this->data;
     if (!t->numStages)
         return;
-    ((DestructibleObjectData*)this->data)->stagesArray = BGSDestructibleObjectForm_AllocateStages(this, (*(char*)&((DestructibleObjectData*)this->data)->numStages));
+    this->data->stagesArray = (DestructibleObjectStage**)BGSDestructibleObjectForm_AllocateStages(this, (*(char*)&this->data->numStages));
     unsigned stageIdx = 0;  // src: GUESS (medium)
     DestructibleObjectData* dstTable = this->data;  // src: GUESS (medium)
     if (!dstTable->numStages)
@@ -467,8 +434,8 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
         } while ((unsigned int)idx < recs->numStages);
     }
     if (form->formType == '+') {
-        Struct_1401d2dc0_subObj* subObj = (Struct_1401d2dc0_subObj*)(((Struct_1401d2dc0_a1*)form)->actorValueOwner);  // src: GUESS (low) vtable-bearing sub-object at +0xE8
-        float value = ((fn_f_t)(*(const ActorValueOwner_vtbl**)(&(((Struct_1401d2dc0_a1*)form)->actorValueOwner)))->GetActorValue)(&(((Struct_1401d2dc0_a1*)form)->actorValueOwner), 0x18);  // src: GUESS (low) vfunc result
+        Struct_1401d2dc0_subObj* subObj = (Struct_1401d2dc0_subObj*)((*(void **)&static_cast<TESModelTextureSwap&>(*(form))));  // src: GUESS (low) vtable-bearing sub-object at +0xE8
+        float value = ((fn_f_t)(*(const ActorValueOwner_vtbl**)(&(static_cast<TESModelTextureSwap&>(*(form)))))->GetActorValue)((void **)&(static_cast<TESModelTextureSwap&>(*(form))), 0x18);  // src: GUESS (low) vfunc result
         *(int*)this->data = value;
     }
 }
@@ -515,7 +482,7 @@ char BGSDestructibleObjectForm::UpdateCurrentDamageStage(TESObjectREFR* ref /* s
 }
 
 // sub_1401d67f0  name: BGSDestructibleObjectForm::~BGSDestructibleObjectForm  // src: COMMONLIB (vtable slot 0x0: ~BGSDestructibleObjectForm() override)
-// sub_1401d67f0: scalar deleting dtor for BGSDestructibleObjectForm (releases +8, optional sized free)
+// sub_1401d67f0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSDestructibleObjectForm* BGSDestructibleObjectForm::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401d67f0);
     (*(void**)this) = BGSDestructibleObjectForm_vftable;
@@ -532,14 +499,14 @@ BGSDestructibleObjectForm* BGSDestructibleObjectForm::DeletingDtor(unsigned int 
 // sub_1401d5ac0  name: BGSDestructibleObjectForm::PreloadReplacementModels  // src: FO4_PDB (order: between 1401d5580 and 1401d6a60; position, no other candidate close, 1 direct neighbour paired; FO4 size 308, here 300)
 void* BGSDestructibleObjectForm::PreloadReplacementModels(TESObjectACTI* owner /* src: GUESS (low) */) {
     SKD_FN(1401d5ac0);
-    Struct_1401d5ac0_slot* slot = (Struct_1401d5ac0_slot*)*(char**)&(*(TESFileArray**)&this->data);  // src: GUESS (medium) holder node at +0x8
+    DestructibleObjectData* slot = (DestructibleObjectData*)*(char**)&(*(TESFileArray**)&this->data);  // src: GUESS (medium) holder node at +0x8
     if (slot) {
-        if (!slot->preloadedModels) {
+        if (!slot->preloadedReplacementModels) {
             QueuedFile* fresh = (QueuedFile*)MemoryManager::Instance().Allocate(0x38, 0, false);  // src: GUESS (medium) newly allocated object [retyped fresh -> QueuedFile: GUESS (confidence: medium), read off the code]
             if (fresh)
                 fresh = QueuedFile_ctor((char*)fresh, 5, 0);
             Struct_1401d3420* slotReload = (Struct_1401d3420*)*(char**)&(*(TESFileArray**)&this->data);  // src: GUESS (low) re-read of holder node
-            Struct_1401d5ac0_oldObj* oldObj = (Struct_1401d5ac0_oldObj*)slotReload->unk18;  // src: GUESS (medium) previously held object
+            CountedObject* oldObj = (CountedObject*)slotReload->unk18;  // src: GUESS (medium) previously held object
             if ((char*)oldObj != (char*)fresh) {
                 if (fresh)
                     _InterlockedIncrement((volatile long*)&fresh->refCount);
@@ -547,8 +514,8 @@ void* BGSDestructibleObjectForm::PreloadReplacementModels(TESObjectACTI* owner /
                 if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
             }
-            BGSDestructibleObjectForm_QueueFiles((TESForm*)this, owner, 5, ((Struct_BGSDestructibleObjectForm_data*)(*(TESFileArray**)&this->data))->preloadedReplacementModels);
-            if (!QueuedFile_GetChildCount(((Struct_BGSDestructibleObjectForm_data*)(*(TESFileArray**)&this->data))->preloadedReplacementModels)) {
+            BGSDestructibleObjectForm_QueueFiles((TESForm*)this, owner, 5, this->data->preloadedReplacementModels);
+            if (!QueuedFile_GetChildCount(this->data->preloadedReplacementModels)) {
                 Struct_1401d3420* node2 = (Struct_1401d3420*)*(char**)&(*(TESFileArray**)&this->data);  // src: GUESS (low) holder node
                 QueuedFile* staleObj = (QueuedFile*)node2->unk18;  // src: GUESS (medium) object rejected by check
                 if (staleObj) {
@@ -558,9 +525,9 @@ void* BGSDestructibleObjectForm::PreloadReplacementModels(TESObjectACTI* owner /
                 }
             }
         }
-        slot = (Struct_1401d5ac0_slot*)*(char**)&(*(TESFileArray**)&this->data);
-        if (slot->preloadedModels)
-            _InterlockedIncrement((volatile long*)&slot->useCount);
+        slot = (DestructibleObjectData*)*(char**)&(*(TESFileArray**)&this->data);
+        if (slot->preloadedReplacementModels)
+            _InterlockedIncrement((volatile long*)&slot->replacementModelRefCount);
     }
     return slot;  // src: GUESS (low)
 }

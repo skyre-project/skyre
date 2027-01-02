@@ -1,6 +1,8 @@
 // name: hkpBoxBoxAgent::staticGetPenetrations  // src: HAVOK_SDK (declared in hkpBoxBoxAgent.h; tells the collector when the boxes overlap)
 // sub_140c79ff0: hkpBoxBoxAgent::staticGetPenetrations. TLS trace-record bracketed vector update; calls sub_140c91a20 and falls back to a4 vtable slot 1 when it returns 0.
 #include "types/hkpCdBodyPairCollector.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -32,50 +34,6 @@ struct Struct_140c79ff0_a3 {
     float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79ff0_a3) == 0x14, "Struct_140c79ff0_a3 layout");
-}
-
-namespace {
-// Struct_140c79ff0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c79ff0_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c79ff0_cur) == 0x18, "Struct_140c79ff0_cur layout");
-}
-
-namespace {
-// Struct_140c79ff0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c79ff0_cur2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c79ff0_cur2) == 0x18, "Struct_140c79ff0_cur2 layout");
-}
-
-namespace {
-// Struct_140c79ff0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c79ff0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c79ff0_tls) == 0x20, "Struct_140c79ff0_tls layout");
-}
-
-namespace {
-// Struct_140c79ff0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c79ff0_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c79ff0_tls2) == 0x20, "Struct_140c79ff0_tls2 layout");
 }
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
@@ -118,13 +76,13 @@ static_assert(sizeof(BoxBoxCtx) == 0x150, "retail box-box context");
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c79ff0(__m128** boxA /* src: GUESS (medium) */, __m128** boxB /* src: GUESS (medium) */, Struct_140c79ff0_a3* settings /* src: GUESS (medium) */, hkpCdBodyPairCollector* pairCollector /* src: GUESS (medium) */) {
-    Struct_140c79ff0_tls* tls = (Struct_140c79ff0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c79ff0_cur* cur = (Struct_140c79ff0_cur*)tls->streamCursor;
-    if ((unsigned long long)cur < tls->streamEnd) {
-        cur->timerName = "TtBoxBox";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((unsigned long long)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = "TtBoxBox";
         unsigned long long t = __rdtsc();
         cur->timeStamp = t;
-        tls->streamCursor = (unsigned long long)&cur->nextCommand;
+        tls->end = (char *)(unsigned long long)&cur->next;
     }
 
     __m128 s2 = _mm_load_ss((float*)&((Struct_140c79ff0_a2*)(*boxB))->convexRadius[0]);
@@ -170,13 +128,13 @@ extern "C" void* sub_140c79ff0(__m128** boxA /* src: GUESS (medium) */, __m128**
     if (!hkpBoxBoxCollisionDetection_checkIntersection_91a20(&c, &t))
         pairCollector->addCdBodyPair((hkpCdBody*)boxA, (hkpCdBody*)boxB);
 
-    Struct_140c79ff0_tls2* tls2 = (Struct_140c79ff0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c79ff0_cur2* cur2 = (Struct_140c79ff0_cur2*)tls2->streamCursor;
-    if ((unsigned long long)cur2 < tls2->streamEnd) {
-        cur2->timerName = str_Et;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((unsigned long long)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
+        cur2->name = str_Et;
         unsigned long long t2 = __rdtsc();
         cur2->timeStamp = t2;
-        tls2->streamCursor = (unsigned long long)&cur2->nextCommand;
+        tls2->end = (char *)(unsigned long long)&cur2->next;
     }
     return tls2;
 }

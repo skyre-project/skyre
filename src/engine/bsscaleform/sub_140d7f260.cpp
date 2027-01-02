@@ -1,6 +1,8 @@
 // name: BSScaleform::ValueTable::InsertOrUpdate  // src: GUESS (confidence: low) (locks self+0x138, upserts a tag/ptr value into a table at +0x168, then inserts a 4-byte key into a h)
 // sub_140d7f260: locked table upsert keyed by a2 (ptr-to-ptr) plus a 4-byte-keyed hash-bucket insert.
 #include "types/GFxMovieDataDef__LoadTaskData.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GFxResource.h"
 #include <windows.h>
 #include "skd_ints.h"
 
@@ -12,15 +14,6 @@ struct Struct_140d7f260_entriesBase_el {
 }
 
 namespace {
-// Struct_140d7f260_lockedSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7f260_lockedSelf {
-    unsigned char _pad_0[0x138];
-    unsigned char ResourceLock[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieDataDef__LoadTaskData)
-};
-static_assert(sizeof(Struct_140d7f260_lockedSelf) == 0x140, "Struct_140d7f260_lockedSelf layout");
-}
-
-namespace {
 // Struct_140d7f260_hashTable_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d7f260_hashTable_el {
     unsigned char resourceEntry[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -28,24 +21,6 @@ struct Struct_140d7f260_hashTable_el {
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140d7f260_hashTable_el) == 0x20, "Struct_140d7f260_hashTable_el layout");
-}
-
-namespace {
-// Struct_140d7f260_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7f260_entries {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7f260_entries) == 0x10, "Struct_140d7f260_entries layout");
-}
-
-namespace {
-// Struct_140d7f260_hashTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d7f260_hashTable {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d7f260_hashTable) == 0x10, "Struct_140d7f260_hashTable layout");
 }
 
 namespace {
@@ -67,9 +42,6 @@ struct Struct_140d7f260_newNode {
 };
 static_assert(sizeof(Struct_140d7f260_newNode) == 0x10, "Struct_140d7f260_newNode layout");
 }
-
-// Opaque_140d7f260_old: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d7f260_old;
 
 // Opaque_140d7f260_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d7f260_ptr;
@@ -118,11 +90,11 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
                               u64* keyPtr /* src: GUESS (medium) */,
                               unsigned char* keyBytes /* src: GUESS (medium) */,
                               Val* value /* src: GUESS (medium) */) {
-    Struct_140d7f260_lockedSelf* lockedSelf = 0;  // src: GUESS (medium) // non-null only if the lock was taken
+    GFxMovieDataDef__LoadTaskData* lockedSelf = 0;  // src: GUESS (medium) // non-null only if the lock was taken
     char** tableSlot = 0;  // src: GUESS (medium)
-    Struct_140d7f260_entries* entries = 0;  // src: GUESS (medium)
+    GHashSetBase__TableType* entries = 0;  // src: GUESS (medium)
     Struct_140d7f260_entry* entry = 0;  // src: GUESS (medium)
-    Struct_140d7f260_hashTable* hashTable = 0;  // src: GUESS (medium)
+    GHashSetBase__TableType* hashTable = 0;  // src: GUESS (medium)
     char* entriesBase = 0;  // src: GUESS (medium)
     Opaque_140d7f260_slotValue* slotValue = 0;  // src: GUESS (medium)
     Struct_140d7f260_keyNode* keyNode = 0;  // src: GUESS (medium)
@@ -140,13 +112,13 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     void* kvPair[2];  // src: GUESS (medium)
 
     if (*(int32_t*)&self->LoadState < 2) {
-        lockedSelf = (Struct_140d7f260_lockedSelf*)self;
+        lockedSelf = self;
         EnterCriticalSection((LPCRITICAL_SECTION)self->ResourceLock);
     }
     tableSlot = (char**)&self->Exports;
     keyArg = keyPtr;
     index = BSTHashMap_BSFixedString_FindIndex(&self->Exports, &keyArg);
-    if (index < 0 || (entries = (Struct_140d7f260_entries*)*tableSlot) == 0 || index > entries->sizeMask) {
+    if (index < 0 || (entries = (GHashSetBase__TableType*)*tableSlot) == 0 || index > ((long long)entries->SizeMask)) {
         keyNode = (Struct_140d7f260_keyNode*)(*keyPtr & 0xFFFFFFFFFFFFFFFCULL);
         kvPair[0] = keyPtr;
         kvPair[1] = value;
@@ -160,7 +132,7 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
                 GFxResource_AddRef_077d0(ptr);
         }
         if (!entry->handleType) {
-            Opaque_140d7f260_old* old = (Opaque_140d7f260_old*)entry->resource;  // src: GUESS (low)
+            GFxResource* old = (GFxResource*)entry->resource;  // src: GUESS (low)
             if (old)
                 GFxResource_Release_07fb0(old);  // src: GUESS (low)
         }
@@ -174,7 +146,7 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
         tableSlot = 0;
         index2 = 0;
     }
-    hashTable = (Struct_140d7f260_hashTable*)self->InvExports;
+    hashTable = (GHashSetBase__TableType*)self->InvExports;
     rowOffset = 5 * index2;
     entriesBase = *tableSlot;
     kvPair[0] = keyBytes;
@@ -184,7 +156,7 @@ extern "C" void sub_140d7f260(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     hash = keyBytes[0] + 0x1003FULL * (keyBytes[1] + 0x1003FULL * hashLo) - 0x476F700348970FFBULL;
     if (!hashTable)
         goto LABEL_26;
-    bucketIdx = hash & hashTable->sizeMask;
+    bucketIdx = hash & hashTable->SizeMask;
     idx = (long long)bucketIdx;
     node = (Struct_140d7f260_node*)((Struct_140d7f260_hashTable_el*)hashTable)[bucketIdx].chainNode;
     if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->homeIndex != bucketIdx)

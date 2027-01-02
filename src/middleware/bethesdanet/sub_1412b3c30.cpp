@@ -1,206 +1,190 @@
 // name: std::_Tree::_Extract_1412b3c30  // src: GUESS (confidence: high) (std::_Tree::_Extract (red-black tree node extraction and rebalancing))
 // sub_1412b3c30: std::_Tree::_Extract (red-black tree node extraction and rebalancing)
 #include <stdint.h>
+#include <utility>
 #include <stddef.h>
 
 extern "C" void std_Tree_val_Lrotate_b3fa0(void* tree, void* node);  // 1412b3fa0
 extern "C" void std_Tree_val_Rrotate_b40e0(void* tree, void* node);  // 1412b40e0
 
 namespace {
+
 struct TreeNode {
     TreeNode* left;                     // +0x00
     TreeNode* parent;                   // +0x08
     TreeNode* right;                    // +0x10
-    uint8_t color;                      // +0x18 (0 = red, 1 = black)
-    uint8_t isNil;                      // +0x19
+    char color;                         // +0x18
+    char is_nil;                        // +0x19
 };
 
-struct Tree {
+struct TreeVal {
     TreeNode* head;                     // +0x00
-    size_t size;                        // +0x08
+    uint64_t size;                      // +0x08
+};
+
+}  // namespace
+
+namespace {
+inline TreeNode* Min(TreeNode* node) {
+    while (!node->left->is_nil) node = node->left;
+    return node;
+}
+inline TreeNode* Max(TreeNode* node) {
+    while (!node->right->is_nil) node = node->right;
+    return node;
+}
+// a place in the tree, stepped in key order
+struct TreeCursor {
+    TreeNode* node;
+    void Next() {
+        if (node->right->is_nil) {
+            TreeNode* up;
+            while (!(up = node->parent)->is_nil && node == up->right) node = up;
+            node = up;
+        } else {
+            node = Min(node->right);
+        }
+    }
 };
 }
 
-extern "C" TreeNode* sub_1412b3c30(Tree* tree, TreeNode* erasedNode) {
-    TreeNode* node = erasedNode;
-    TreeNode* pnode = node->right;
-    if (pnode->isNil) {
-        for (pnode = node->parent; !pnode->isNil; pnode = pnode->parent) {
-            if (node != pnode->right) {
-                break;
-            }
-            node = pnode;
-        }
+// body: MUDCRAB (std/StdElement58f430.cpp)
+extern "C" TreeNode* sub_1412b3c30(TreeVal* tree, TreeCursor where) {
+    TreeNode* const erased = where.node;
+    where.Next();  // src: GUESS (medium) in-order successor of erased
+
+    TreeNode* fix_node;    // src: GUESS (medium) node that replaces erased in the tree
+    TreeNode* fix_parent;  // src: GUESS (medium) parent of fix_node during rebalance
+    TreeNode* moved = erased;  // src: GUESS (medium) the node that leaves its place
+
+    if (moved->left->is_nil) {
+        fix_node = moved->right;
+    } else if (moved->right->is_nil) {
+        fix_node = moved->left;
     } else {
-        TreeNode* next = pnode->left;
-        if (!next->isNil) {
-            do {
-                pnode = next;
-                next = next->left;
-            } while (!next->isNil);
-        }
+        moved = where.node;
+        fix_node = moved->right;
     }
 
-    TreeNode* fixNode;
-    TreeNode* fixNodeParent;
-
-    if (erasedNode->left->isNil) {
-        fixNode = erasedNode->right;
-        goto single_child;
-    } else if (erasedNode->right->isNil) {
-        fixNode = erasedNode->left;
-    single_child:
-        fixNodeParent = erasedNode->parent;
-        if (!fixNode->isNil) {
-            fixNode->parent = fixNodeParent;
-        }
-        if (tree->head->parent == erasedNode) {
-            tree->head->parent = fixNode;
-        } else if (fixNodeParent->left == erasedNode) {
-            fixNodeParent->left = fixNode;
+    if (moved == erased) {  // at most one child
+        fix_parent = erased->parent;
+        if (!fix_node->is_nil)
+            fix_node->parent = fix_parent;
+        if (tree->head->parent == erased) {
+            tree->head->parent = fix_node;
+        } else if (fix_parent->left == erased) {
+            fix_parent->left = fix_node;
         } else {
-            fixNodeParent->right = fixNode;
+            fix_parent->right = fix_node;
         }
 
-        if (tree->head->left == erasedNode) {
-            TreeNode* newLeft;
-            if (fixNode->isNil) {
-                newLeft = fixNodeParent;
-            } else {
-                TreeNode* cur = fixNode->left;
-                for (newLeft = fixNode; !cur->isNil; cur = cur->left) {
-                    newLeft = cur;
-                }
-            }
-            tree->head->left = newLeft;
+        if (tree->head->left == erased)
+            tree->head->left = fix_node->is_nil ? fix_parent : Min(fix_node);
+
+        if (tree->head->right == erased)
+            tree->head->right = fix_node->is_nil ? fix_parent : Max(fix_node);
+    } else {  // two children: the successor takes the place of erased
+        erased->left->parent = moved;
+        moved->left = erased->left;
+        if (moved == erased->right) {
+            fix_parent = moved;
+        } else {
+            fix_parent = moved->parent;
+            if (!fix_node->is_nil)
+                fix_node->parent = fix_parent;
+            fix_parent->left = fix_node;
+            moved->right = erased->right;
+            erased->right->parent = moved;
         }
 
-        if (tree->head->right == erasedNode) {
-            if (fixNode->isNil) {
-                tree->head->right = fixNodeParent;
-            } else {
-                TreeNode* cur = fixNode->right;
-                TreeNode* newRight = fixNode;
-                for (; !cur->isNil; cur = cur->right) {
-                    newRight = cur;
-                }
-                tree->head->right = newRight;
-            }
-        }
-    } else {
-        fixNode = pnode->right;
-        if (pnode == erasedNode) {
-            goto single_child;
-        }
-        erasedNode->left->parent = pnode;
-        pnode->left = erasedNode->left;
-        if (pnode == erasedNode->right) {
-            fixNodeParent = pnode;
+        if (tree->head->parent == erased) {
+            tree->head->parent = moved;
+        } else if (erased->parent->left == erased) {
+            erased->parent->left = moved;
         } else {
-            fixNodeParent = pnode->parent;
-            if (!fixNode->isNil) {
-                fixNode->parent = fixNodeParent;
-            }
-            fixNodeParent->left = fixNode;
-            pnode->right = erasedNode->right;
-            erasedNode->right->parent = pnode;
+            erased->parent->right = moved;
         }
-        if (tree->head->parent == erasedNode) {
-            tree->head->parent = pnode;
-        } else if (erasedNode->parent->left == erasedNode) {
-            erasedNode->parent->left = pnode;
-        } else {
-            erasedNode->parent->right = pnode;
-        }
-        pnode->parent = erasedNode->parent;
-        uint8_t tmpColor = pnode->color;
-        pnode->color = erasedNode->color;
-        erasedNode->color = tmpColor;
+
+        moved->parent = erased->parent;
+        std::swap(moved->color, erased->color);
     }
 
-    if (erasedNode->color == 1) {
-        if (fixNode != tree->head->parent) {
-            do {
-                TreeNode* savedParent = fixNodeParent;
-                if (fixNode->color != 1) {
-                    break;
+    if (erased->color == 1) {
+        for (; fix_node != tree->head->parent && fix_node->color == 1; fix_parent = fix_node->parent) {
+            if (fix_node == fix_parent->left) {
+                TreeNode* sib = fix_parent->right;
+                if (sib->color == 0) {
+                    sib->color = 1;
+                    fix_parent->color = 0;
+                    TreeNode* r = fix_parent->right;
+                    fix_parent->right = r->left;
+                    if (!r->left->is_nil)
+                        r->left->parent = fix_parent;
+                    r->parent = fix_parent->parent;
+                    if (fix_parent == tree->head->parent) {
+                        tree->head->parent = r;
+                    } else if (fix_parent == fix_parent->parent->left) {
+                        fix_parent->parent->left = r;
+                    } else {
+                        fix_parent->parent->right = r;
+                    }
+                    r->left = fix_parent;
+                    fix_parent->parent = r;
+                    sib = fix_parent->right;
                 }
-                TreeNode* sibling = fixNodeParent->left;
-                if (fixNode == sibling) {
-                    sibling = fixNodeParent->right;
-                    if (sibling->color == 0) {
-                        sibling->color = 1;
-                        TreeNode* rightChild = fixNodeParent->right;
-                        fixNodeParent->color = 0;
-                        fixNodeParent->right = rightChild->left;
-                        if (!rightChild->left->isNil) {
-                            rightChild->left->parent = fixNodeParent;
-                        }
-                        rightChild->parent = fixNodeParent->parent;
-                        if (fixNodeParent == tree->head->parent) {
-                            tree->head->parent = rightChild;
-                        } else if (fixNodeParent == fixNodeParent->parent->left) {
-                            fixNodeParent->parent->left = rightChild;
-                        } else {
-                            fixNodeParent->parent->right = rightChild;
-                        }
-                        rightChild->left = fixNodeParent;
-                        fixNodeParent->parent = rightChild;
-                        sibling = fixNodeParent->right;
-                    }
-                    if (!sibling->isNil) {
-                        if (sibling->left->color != 1 || sibling->right->color != 1) {
-                            if (sibling->right->color == 1) {
-                                sibling->left->color = 1;
-                                sibling->color = 0;
-                                std_Tree_val_Rrotate_b40e0(tree, sibling);
-                                sibling = fixNodeParent->right;
-                            }
-                            sibling->color = fixNodeParent->color;
-                            fixNodeParent->color = 1;
-                            sibling->right->color = 1;
-                            std_Tree_val_Lrotate_b3fa0(tree, fixNodeParent);
-                            break;
-                        }
-                        sibling->color = 0;
-                    }
+
+                if (sib->is_nil) {
+                    fix_node = fix_parent;
+                } else if (sib->left->color == 1 && sib->right->color == 1) {
+                    sib->color = 0;
+                    fix_node = fix_parent;
                 } else {
-                    if (sibling->color == 0) {
-                        sibling->color = 1;
-                        fixNodeParent->color = 0;
-                        std_Tree_val_Rrotate_b40e0(tree, fixNodeParent);
-                        sibling = fixNodeParent->left;
+                    if (sib->right->color == 1) {
+                        sib->left->color = 1;
+                        sib->color = 0;
+                        std_Tree_val_Rrotate_b40e0(tree, sib);
+                        sib = fix_parent->right;
                     }
-                    if (!sibling->isNil) {
-                        TreeNode* sibRight = sibling->right;
-                        if (sibRight->color != 1 || sibling->left->color != 1) {
-                            if (sibling->left->color == 1) {
-                                sibRight->color = 1;
-                                sibling->color = 0;
-                                std_Tree_val_Lrotate_b3fa0(tree, sibling);
-                                sibling = fixNodeParent->left;
-                            }
-                            sibling->color = fixNodeParent->color;
-                            fixNodeParent->color = 1;
-                            sibling->left->color = 1;
-                            std_Tree_val_Rrotate_b40e0(tree, fixNodeParent);
-                            break;
-                        }
-                        sibling->color = 0;
-                    }
-                }
-                fixNode = fixNodeParent;
-                fixNodeParent = fixNodeParent->parent;
-                if (savedParent == tree->head->parent) {
+                    sib->color = fix_parent->color;
+                    fix_parent->color = 1;
+                    sib->right->color = 1;
+                    std_Tree_val_Lrotate_b3fa0(tree, fix_parent);
                     break;
                 }
-            } while (true);
+            } else {
+                TreeNode* sib = fix_parent->left;
+                if (sib->color == 0) {
+                    sib->color = 1;
+                    fix_parent->color = 0;
+                    std_Tree_val_Rrotate_b40e0(tree, fix_parent);
+                    sib = fix_parent->left;
+                }
+
+                if (sib->is_nil) {
+                    fix_node = fix_parent;
+                } else if (sib->right->color == 1 && sib->left->color == 1) {
+                    sib->color = 0;
+                    fix_node = fix_parent;
+                } else {
+                    if (sib->left->color == 1) {
+                        sib->right->color = 1;
+                        sib->color = 0;
+                        std_Tree_val_Lrotate_b3fa0(tree, sib);
+                        sib = fix_parent->left;
+                    }
+                    sib->color = fix_parent->color;
+                    fix_parent->color = 1;
+                    sib->left->color = 1;
+                    std_Tree_val_Rrotate_b40e0(tree, fix_parent);
+                    break;
+                }
+            }
         }
-        fixNode->color = 1;
+        fix_node->color = 1;
     }
 
-    if (tree->size != 0) {
+    if (tree->size > 0)
         --tree->size;
-    }
-    return erasedNode;
+
+    return erased;
 }

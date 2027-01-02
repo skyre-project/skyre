@@ -9,6 +9,7 @@
 //         a2+8 at bucket.start + bucket.used, clipping against the view rect.
 // Transcribed from the asm (Hex-Rays drops the xmm1 size arg of sub_140e9e5b0 and the rdx survivor of sub_140e6f260).
 #include "types/GFxDisplayContext.h"
+#include "types/GFxLog.h"
 #include "types/GFxFontCacheManagerImpl.h"
 #include "types/GFxGlyphNode.h"
 #include "types/GImageInfoBase.h"
@@ -241,15 +242,6 @@ struct Struct_140e71250_tmp {
     unsigned char _pad_0[0x20];
     unsigned int color;  // 20  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140e71250_log: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e71250_log {
-    unsigned char _pad_0[0x18];
-    unsigned char log[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e71250_log) == 0x20, "Struct_140e71250_log layout");
 }
 
 namespace {
@@ -779,9 +771,9 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                                 slot->pSlot->TextureId |= 0x8000;
                             } else {
                                 if (gl) {
-                                    Struct_140e71250_log* log = (Struct_140e71250_log*)(void*)a4->pLog;
+                                    GFxLog* log = a4->pLog;
                                     if (log && cache->RasterCacheWarning)
-                                        GFxLogBase_GFxLog_LogWarning((char*)&log->log,
+                                        GFxLogBase_GFxLog_LogWarning((char*)&log->__vftable_GFxLogBase,
                                                                      "Warning: Increase raster glyph cache capacity - TextureConfig.\n");
                                 }
                                 cache->RasterCacheWarning = 0;

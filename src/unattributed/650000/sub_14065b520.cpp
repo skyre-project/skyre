@@ -1,6 +1,7 @@
 // name: InitGameUIAndAudioState  // src: GUESS (confidence: low) (allocates a record, posts it to UIMessageQueue, flushes a list, then sets audio and flags before tai)
 // sub_14065b520: init chain (alloc record, register, flush list, flag update), then tail-jump to sub_141257f90.
 #include "types/TESDataHandler.h"
+#include "types/BSUIMessageData.h"
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"
 #include "types/BSAudioManager.h"
@@ -9,23 +10,6 @@
 #include "global_names.h"  // global names
 struct IUIMessageData;
 
-namespace {
-// Struct_14065b520_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14065b520_record_2 {
-    unsigned char _pad_0[0x18];
-    char* eventName;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14065b520_record_2) == 0x20, "Struct_14065b520_record_2 layout");
-}
-
-namespace {
-// Struct_14065b520_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14065b520_record {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
-};
-static_assert(sizeof(Struct_14065b520_record) == 0x21, "Struct_14065b520_record layout");
-}
 struct ControlMap;
 struct PlayerCharacter;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -57,9 +41,9 @@ extern "C" void EmptyFunction_66aa0();  // 140a66aa0
 extern "C" void BSPlatform_LogStub_On_57f90(void*);  // 141257f90
 
 extern "C" long long sub_14065b520() {
-    Struct_14065b520_record* record = (Struct_14065b520_record*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium) allocated record
-    record->unk20 = 1;
-    BSFixedString_assign_b11e0(&((Struct_14065b520_record_2*)record)->eventName, &g_pInterfaceStrings->userSettingsLoaded);
+    BSUIMessageData* record = (BSUIMessageData*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium) allocated record
+    record->data[0] = 1;
+    BSFixedString_assign_b11e0(&record->fixedStr.data, &g_pInterfaceStrings->userSettingsLoaded);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->mainMenu, 0, (IUIMessageData*)record);  // UIMessageQueue::AddMessage
     PlayerCharacter_SetDifficultyLevel(g_pPlayer, iDifficulty_GamePlay);
     TESDataHandler* flushOwner = g_pTESDataHandler;  // src: GUESS (low) container whose list is flushed

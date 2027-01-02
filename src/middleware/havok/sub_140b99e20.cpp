@@ -3,22 +3,11 @@
 // matrix at the point, damps linear/angular velocity (+0x6c), solves for the impulse, clamps it to
 // maxRelativeForce (+0x68) * mass * dt, applies it as a point impulse and calls the applied callbacks (+0x78).
 #include "types/hkpEntity.h"
+#include "types/hkpMaxSizeMotion.h"
 #include "types/hkStepInfo.h"
 #include "types/hkpMouseSpringAction.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b99e20_body_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b99e20_body_2 {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x50];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char centerOfMass[0x70];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b99e20_body_2) == 0x248, "Struct_140b99e20_body_2 layout");
-}
 
 namespace {
 // Struct_140b99e20_body: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,26 +18,6 @@ struct Struct_140b99e20_body {
     unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b99e20_body) == 0x248, "Struct_140b99e20_body layout");
-}
-
-namespace {
-// Struct_140b99e20_m: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b99e20_m {
-    unsigned char _pad_0[0x70];
-    unsigned char centerOfMass[0x70];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char linearVelocity[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b99e20_m) == 0xF8, "Struct_140b99e20_m layout");
-}
-
-namespace {
-// Struct_140b99e20_motion: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b99e20_motion {
-    unsigned char _pad_0[0xDC];
-    float invMass;  // DC  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b99e20_motion) == 0xE0, "Struct_140b99e20_motion layout");
 }
 
 extern "C" float DAT_1419f6ab8;  // 1e-7f
@@ -76,17 +45,17 @@ extern "C" void sub_140b99e20(hkpMouseSpringAction* self, hkStepInfo* stepInfo) 
     __m128 tmpB[3];  // rbp+0x40
 
     hkpEntity* body = self->entity;
-    hkVector4_setTransformedPos_a71c0(&pRb, ((Struct_140b99e20_body_2*)body)->transform, &self->positionInRbLocal);
+    hkVector4_setTransformedPos_a71c0(&pRb, &body->motion.motionState, &self->positionInRbLocal);
     __m128 ptDif = _mm_sub_ps(pRb, (*(__m128*)&self->mousePositionInWorld.x));
 
-    Struct_140b99e20_motion* motion;
+    hkpMaxSizeMotion* motion;
     if (hkpRigidBody_getStoredDynamicMotion(body))
-        motion = (Struct_140b99e20_motion*)hkpRigidBody_getStoredDynamicMotion(body);
+        motion = (hkpMaxSizeMotion*)hkpRigidBody_getStoredDynamicMotion(body);
     else
-        motion = (Struct_140b99e20_motion*)&body->motion;
-    float invMass = motion->invMass;
+        motion = &body->motion;
+    float invMass = motion->inertiaAndMassInv.w;
 
-    arm = _mm_sub_ps(pRb, *(__m128*)(*(unsigned char(*)[112])((Struct_140b99e20_body_2*)body)->centerOfMass));
+    arm = _mm_sub_ps(pRb, *(__m128*)(*(unsigned char(*)[112])&body->motion.motionState.sweptTransform.centerOfMass1));
     hkMatrix3_setCrossSkewSymmetric(rHat, &arm);
     (*(void (**)(char*, __m128*))(*(char**)motion + 0x50))((char*)motion, invInertia);
 
@@ -102,22 +71,22 @@ extern "C" void sub_140b99e20(hkpMouseSpringAction* self, hkStepInfo* stepInfo) 
     if (hkMatrix3_invert(mass, kFloat_1em7) != 0) return;
 
     __m128 damp = _mm_load_ss(&self->objectDamping);
-    linVel = _mm_mul_ps(_mm_shuffle_ps(damp, damp, 0), *(__m128*)(*(unsigned char(*)[16])((Struct_140b99e20_body_2*)body)->linearVelocity));
+    linVel = _mm_mul_ps(_mm_shuffle_ps(damp, damp, 0), *(__m128*)(*(unsigned char(*)[16])&body->motion.linearVelocity));
     body->Activate();
-    Struct_140b99e20_m* m = (Struct_140b99e20_m*)&body->motion;
+    hkpMaxSizeMotion* m = &body->motion;
     (*(void (**)(char*, __m128*))(*(char**)m + 0x80))((char*)m, &linVel);
 
     damp = _mm_load_ss(&self->objectDamping);
-    angVel = _mm_mul_ps(_mm_shuffle_ps(damp, damp, 0), *(__m128*)(*(unsigned char(*)[8])((Struct_140b99e20_body_2*)body)->angularVelocity));
+    angVel = _mm_mul_ps(_mm_shuffle_ps(damp, damp, 0), *(__m128*)(*(unsigned char(*)[8])&body->motion.angularVelocity));
     body->Activate();
     (*(void (**)(char*, __m128*))(*(char**)m + 0x88))((char*)m, &angVel);
 
-    __m128 av = *(__m128*)m->angularVelocity;
-    __m128 r = _mm_sub_ps(pRb, *(__m128*)m->centerOfMass);
+    __m128 av = *(__m128*)&m->angularVelocity;
+    __m128 r = _mm_sub_ps(pRb, *(__m128*)&m->motionState.sweptTransform.centerOfMass1);
     __m128 cross = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(r, r, 0xD2), _mm_shuffle_ps(av, av, 0xC9)),
                               _mm_mul_ps(_mm_shuffle_ps(r, r, 0xC9), _mm_shuffle_ps(av, av, 0xD2)));
     __m128 sd = _mm_load_ss(&self->springDamping);
-    __m128 velTerm = _mm_mul_ps(_mm_add_ps(cross, *(__m128*)m->linearVelocity), _mm_shuffle_ps(sd, sd, 0));
+    __m128 velTerm = _mm_mul_ps(_mm_add_ps(cross, *(__m128*)&m->linearVelocity), _mm_shuffle_ps(sd, sd, 0));
     __m128 se = _mm_mul_ss(_mm_load_ss(&self->springElasticity), _mm_load_ss(&stepInfo->invDeltaTime));
     rhs = _mm_add_ps(velTerm, _mm_mul_ps(_mm_shuffle_ps(se, se, 0), ptDif));
     hkMatrix3_TransformVector(&impulse, mass, &rhs);

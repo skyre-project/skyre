@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSTypedItem.h"
 
+struct BSPathingRequest;
 struct BGSProcedureFleeExecState;
 
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -47,7 +48,7 @@ struct BGSProcedureFleeExecState : public BGSTypedItem {
 
     void* location;                           // 08  // src: FO4_PDB +0x8 (old: unk08)
     void* travelExecState;                    // 10  // src: FO4_PDB +0x10 (old: unk10)
-    void* request;                            // 18  // src: FO4_PDB +0x18 (old: unk18)
+    BSPathingRequest* request;                // 18  // src: FO4_PDB +0x18 (old: unk18)  // type src: FO4_PDB
     float fleePoint;                          // 20  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint (point set to zero in the constructor and saved and loaded as twelve bytes)
     float fleePointY;                         // 24  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint.y (second part of the same point)
     float fleePointZ;                         // 28  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint.z (third part of the same point)
@@ -60,8 +61,12 @@ struct BGSProcedureFleeExecState : public BGSTypedItem {
     clib::BSTArray<void> avoidRefsA;          // 48  BSTArray<void>  // src: FO4_PDB +0x48 (old: unk48)
     uint32_t teleportDoorHandle;              // 60  std::uint32_t  // src: FO4_PDB +0x60 (old: unk60)
     uint32_t refFleeToHandle;                 // 64  std::uint32_t  // src: FO4_PDB +0x64 (old: unk64)
-    uint32_t unk68;                           // 68  std::uint32_t
-    uint16_t unk6C;                           // 6C  std::uint16_t
+    bool fleeSucceeded;                       // 68  src: FO4_PDB (confidence: low) BGSProcedureFleeExecState::bFleeSucceeded (old: unk68)
+    bool unk69;                               // 69  // src: SHAPE (as its methods read it; with it set, doors out of the cell are looked for)
+    bool unk6A;                               // 6A  // src: SHAPE (set with its neighbours by the constructor)
+    bool unk6B;                               // 6B  // src: SHAPE (set with its neighbours by the constructor)
+    bool forgetDeadThreats;                   // 6C  src: GUESS (confidence: medium) (dead threats are skipped while it is set)
+    char suppressDialogue;                    // 6D  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_6E[0x2];
 
     // ---- class methods (classhdr.py) ----
@@ -103,5 +108,5 @@ static_assert(offsetof(BGSProcedureFleeExecState, maxDistRemaining) == 0x40, "BG
 static_assert(offsetof(BGSProcedureFleeExecState, avoidRefsA) == 0x48, "BGSProcedureFleeExecState layout");
 static_assert(offsetof(BGSProcedureFleeExecState, teleportDoorHandle) == 0x60, "BGSProcedureFleeExecState layout");
 static_assert(offsetof(BGSProcedureFleeExecState, refFleeToHandle) == 0x64, "BGSProcedureFleeExecState layout");
-static_assert(offsetof(BGSProcedureFleeExecState, unk68) == 0x68, "BGSProcedureFleeExecState layout");
-static_assert(offsetof(BGSProcedureFleeExecState, unk6C) == 0x6C, "BGSProcedureFleeExecState layout");
+static_assert(offsetof(BGSProcedureFleeExecState, fleeSucceeded) == 0x68, "BGSProcedureFleeExecState layout");
+static_assert(offsetof(BGSProcedureFleeExecState, forgetDeadThreats) == 0x6C, "BGSProcedureFleeExecState layout");

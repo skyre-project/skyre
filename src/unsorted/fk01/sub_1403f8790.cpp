@@ -3,6 +3,10 @@
 #include "shared_names.h"
 #include "mem_context.h"
 #include "types/bhkRigidBodyCinfo.h"
+#include "types/ahkpWorld.h"
+#include "types/BSFixedString.h"
+#include "types/hkpCollidable.h"
+#include "types/_nested.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
@@ -24,15 +28,6 @@
 #include "static_fixed_name.h"
 
 namespace {
-// Struct_1403f8790_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f8790_ext {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403f8790_ext) == 0x18, "Struct_1403f8790_ext layout");
-}
-
-namespace {
 // Struct_1403f8790_hk3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f8790_hk3 {
     unsigned char _pad_0[0x20];
@@ -40,42 +35,6 @@ struct Struct_1403f8790_hk3 {
 };
 static_assert(sizeof(Struct_1403f8790_hk3) == 0x28, "Struct_1403f8790_hk3 layout");
 }
-
-namespace {
-// Struct_1403f8790_hk3Coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f8790_hk3Coll {
-    unsigned char _pad_0[0x2C];
-    unsigned int filterInfo;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f8790_hk3Coll) == 0x30, "Struct_1403f8790_hk3Coll layout");
-}
-
-namespace {
-// Struct_1403f8790_newRb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f8790_newRb {
-    unsigned char _pad_0[0x28];
-    unsigned char constraints[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkRigidBody)
-};
-static_assert(sizeof(Struct_1403f8790_newRb) == 0x30, "Struct_1403f8790_newRb layout");
-}
-
-namespace {
-// Struct_1403f8790_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f8790_world {
-    unsigned char _pad_0[0x430];
-    void* havokWorld;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f8790_world) == 0x438, "Struct_1403f8790_world layout");
-}
-
-// Opaque_1403f8790_pLeft: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403f8790_pLeft;
-
-// Opaque_1403f8790_pPole: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403f8790_pPole;
-
-// Opaque_1403f8790_pRight: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403f8790_pRight;
 
 namespace {
 // Struct_1403f8790_hkBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -208,8 +167,8 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
         bhkRigidBody_AddLinkedObject((char*)horseBody, (char*)action);
         Struct_1403f8790_hkBody* hkBody = (Struct_1403f8790_hkBody*)horseBody->field10;
         if (hkBody && hkBody->world) {
-            Struct_1403f8790_world* world = (Struct_1403f8790_world*)((bhkRigidBody*)horseBody)->GetWorld1();
-            bhkWorld* worldPtr = (bhkWorld*)(world ? world->havokWorld : nullptr);
+            ahkpWorld* world = (ahkpWorld*)((bhkRigidBody*)horseBody)->GetWorld1();
+            bhkWorld* worldPtr = (bhkWorld*)(world ? ((void *)world->userData) : nullptr);
             if (worldPtr)
                 bhkRigidBody_AddActConToWorld((bhkRigidBody*)horseBody, worldPtr);
         }
@@ -251,20 +210,20 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
 
     if (frontBarCo && a3Co) {
         char* strPole = nullptr;
-        Opaque_1403f8790_pPole* pPole = (Opaque_1403f8790_pPole*)BSFixedString_ctor_b0f90(&strPole, sHarnessBoneCart_Cart);
+        BSFixedString* pPole = (BSFixedString*)BSFixedString_ctor_b0f90(&strPole, sHarnessBoneCart_Cart);
         Obj* poleObj = (Obj*)BSUtilities_GetObjectByName(frontBar, pPole, true);
         BSFixedString_Release(&strPole);
 
         char* poleNode = nullptr;
         if (poleObj && (poleNode = (char*)((NiNode*)poleObj)->AsNode()) != nullptr) {
             char* strLeft = nullptr;
-            Opaque_1403f8790_pLeft* pLeft = (Opaque_1403f8790_pLeft*)BSFixedString_ctor_b0f90(&strLeft, sHarnessBoneLeft_Cart);
+            BSFixedString* pLeft = (BSFixedString*)BSFixedString_ctor_b0f90(&strLeft, sHarnessBoneLeft_Cart);
             NiNode* leftBone = BSUtilities_GetObjectByName(cartNode, pLeft, true);
             BSFixedString_Release(&strLeft);
 
             if (leftBone) {
                 char* strRight = nullptr;
-                Opaque_1403f8790_pRight* pRight = (Opaque_1403f8790_pRight*)BSFixedString_ctor_b0f90(&strRight, sHarnessBoneRight_Cart);
+                BSFixedString* pRight = (BSFixedString*)BSFixedString_ctor_b0f90(&strRight, sHarnessBoneRight_Cart);
                 NiNode* rightBone = BSUtilities_GetObjectByName(cartNode, pRight, true);
                 BSFixedString_Release(&strRight);
 
@@ -344,25 +303,25 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
 
             Node1402fa190* cartBody = bhkCollisionObject_func(a3Co);
             Struct_1403f8790_hk3* cartHavok = (Struct_1403f8790_hk3*)cartBody->field10;
-            Struct_1403f8790_hk3Coll* hk3Coll = (Struct_1403f8790_hk3Coll*)(cartHavok ? (char*)&cartHavok->collidable : nullptr);
+            hkpCollidable* hk3Coll = (hkpCollidable*)(cartHavok ? (char*)&cartHavok->collidable : nullptr);
             uint32_t filterInfo = 0;
             if (cartHavok && hk3Coll)
-                filterInfo = hk3Coll->filterInfo;
+                filterInfo = hk3Coll->broadPhaseHandle.collisionFilterInfo;
 
             bhkWorld_SetCollisionGroup(mountNode, filterInfo >> 16, 1, 0);
             cinfo.collisionFilterInfo = (filterInfo & 0xFFFFFF80u) | 0x21u;
             cinfo.shape = (hkpShape*)sphere->referencedObject;
 
-            Struct_1403f8790_newRb* newRb = (Struct_1403f8790_newRb*)MemoryManager_Allocate_0b9f0(0x40);
+            bhkRigidBody* newRb = (bhkRigidBody*)MemoryManager_Allocate_0b9f0(0x40);
             if (newRb) {
                 bhkWorldObject_ctor((void**)newRb);
                 ((void**)newRb)[0] = vtbl_141827120;
                 ++g_TESObjectREFR_BuildAcousticSpaceRigidBody_count;
                 ((void**)newRb)[0] = vtbl_141828198;
-                Struct_1403f8790_ext* ext = (Struct_1403f8790_ext*)&newRb->constraints;
+                clib::BSTArray<void *>* ext = &newRb->constraints;
                 BSTArrayHeapAllocator_ctor((char*)ext);
-                BSTArrayBase_ctor((char*)&ext->unk10);
-                ((bhkRigidBody*)newRb)->bhkRigidBody::Init((char*)&cinfo);
+                BSTArrayBase_ctor((char*)&ext->size);
+                newRb->bhkRigidBody::Init((char*)&cinfo);
                 ++bhkRigidBody_iCount;
             } else {
                 newRb = nullptr;

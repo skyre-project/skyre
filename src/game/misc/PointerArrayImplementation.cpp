@@ -72,7 +72,6 @@ static_assert(sizeof(Struct_140c5d680_p) == 0x8, "Struct_140c5d680_p layout");
 extern "C" char vtbl_141a18288[];
 
 // sub_140c5d900  name: PointerArrayImplementation::~PointerArrayImplementation  // src: LE_MAP (??1PointerArrayImplementation@@UAE@XZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140c5d900: PointerArrayImplementation teardown (release elements, free buffer, reset vtable)
 void** PointerArrayImplementation::Destruct() {
     SKD_FN(140c5d900);
     int index = 0;  // src: GUESS (medium) loop counter over element array
@@ -90,7 +89,7 @@ void** PointerArrayImplementation::Destruct() {
     Struct_140c5d900_owner* owner = (Struct_140c5d900_owner*)this->dataClass;  // src: GUESS (low) trailing refcounted object
     release_ref((Struct_140c5d900_release_ref_obj*)owner);
     this->dataClass = 0;
-    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (medium) allocator used to free buffer
+    hkMemoryAllocator* allocator = this->allocator;  // src: GUESS (medium) allocator used to free buffer
     *(void**)this = BasicArrayImplementation_hkDataObjectImpl_Ptr_8_vftable;
     int capacity = this->capacityAndFlags;  // src: GUESS (medium) element capacity, sign bit = unowned
     this->elementCount = 0;
@@ -136,7 +135,6 @@ void* PointerArrayImplementation::getClass() {
 }
 
 // sub_140c5d680  name: PointerArrayImplementation::PointerArrayImplementation  // src: GUESS (confidence: medium) (sets vtable, grow-size 0xFFFF and capacity fields, stores a2 and refcount-bumps classDict at +0x28)
-// sub_140c5d680: PointerArrayImplementation constructor
 void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkDataClassDict* classDict /* src: GUESS (medium) */) {
     SKD_FN(140c5d680);
     void* self = (void*)this;  // src: GUESS (confidence: low) (read off the code: classDict -> hkDataClassDict)
@@ -146,7 +144,7 @@ void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkD
     p->elementCount = 0;
     p->capacityAndFlags = 0x80000000u;
     *reinterpret_cast<void**>((char*)((Struct_140c5d680_p*)p)->vtbl) = vtbl_141a18288;
-    p->allocator = a2;
+    p->allocator = (hkMemoryAllocator*)a2;
     if (classDict) {
         ++*reinterpret_cast<uint32_t*>(&classDict->count);
     }

@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiExtraData.h"
 #include "types/bhkExtraData.h"
@@ -12,24 +13,6 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410c1ab0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c1ab0_dst {
-    unsigned char _pad_0[0x18];
-    unsigned char objects[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkExtraData)
-};
-static_assert(sizeof(Struct_1410c1ab0_dst) == 0x20, "Struct_1410c1ab0_dst layout");
-}
-
-namespace {
-// Struct_1410c1ab0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c1ab0_clone {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c1ab0_clone) == 0x10, "Struct_1410c1ab0_clone layout");
-}
 
 namespace {
 // Struct_1410c21f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -151,7 +134,7 @@ __int64 bhkExtraData::CopyTo(NiExtraData* dst /* src: GUESS (low) */, NiCloningP
     *tagSlot = MC_GB_EXTRADATA;
     NiExtraData_CopyMembers(this, dst, cloning);
     unsigned count = this->objects.size;  // src: GUESS (medium)
-    NiExtraData* children = (NiExtraData*)((Struct_1410c1ab0_dst*)dst)->objects;  // src: GUESS (medium)
+    NiExtraData* children = (NiExtraData*)&((bhkExtraData*)dst)->objects;  // src: GUESS (medium)
     __int64 resizeResult = BSTArray_NiPointer_Resize(children, count);  // src: GUESS (medium)
     if (count) {
         size_t offset = 0;  // src: GUESS (medium)
@@ -167,7 +150,7 @@ __int64 bhkExtraData::CopyTo(NiExtraData* dst /* src: GUESS (low) */, NiCloningP
                     descr[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (index != 0xFFFFFFFF) {
                         ((void**)*(void**)children)[index] = clone;
-                        _InterlockedIncrement((volatile long*)((Struct_1410c1ab0_clone*)clone)->refCount);
+                        _InterlockedIncrement((volatile long*)&((CountedObject*)clone)->refCount);
                     }
                 }
             }
@@ -235,7 +218,7 @@ long long bhkExtraData::FindHKEExtraEntry() {
 }
 
 // sub_1410c2450  name: bhkExtraData::~bhkExtraData  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkExtraData, by order between named slots)
-// sub_1410c2450: bhkExtraData scalar deleting destructor
+// sub_1410c2450: Destroys the object; the caller's flag says whether its memory is freed too.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* bhkExtraData::DeletingDtor(unsigned int flags) {
     SKD_FN(1410c2450);

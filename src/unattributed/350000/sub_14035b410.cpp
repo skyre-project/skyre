@@ -1,6 +1,7 @@
 // name: GetParentRef_Execute  // src: EXE (script command table entry 142084080 "GetParentRef": its execute function)
 // GetParentRef-style lookup: resolves a handle, copies its +0x14 value to *a7, releases the ref, optionally logs.
 #include "types/NiRefObject.h"
+#include "types/TESForm.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
@@ -8,15 +9,6 @@
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14035b410_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14035b410_p {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14035b410_p) == 0x18, "Struct_14035b410_p layout");
-}
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" unsigned int Script_PutNumericIDInFloat(const void* a, void* b);  // 140345810
@@ -48,7 +40,7 @@ extern "C" char sub_14035b410(SCRIPT_PARAMETER* self /* src: GUESS (low) unused 
         g.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(p, &g.p);
         if (g.p) {
-            refId = ((Struct_14035b410_p*)g.p)->formID;
+            refId = ((TESForm*)g.p)->formID;
             Script_PutNumericIDInFloat(&refId, outRefId);
         }
     }

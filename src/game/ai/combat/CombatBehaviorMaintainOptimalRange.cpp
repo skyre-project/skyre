@@ -1,6 +1,8 @@
 // CombatBehaviorMaintainOptimalRange: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorMaintainOptimalRange.h
+#include <math.h>
 #include "types/CombatBehaviorMaintainOptimalRange.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatPathT.h"
 #include "types/Actor.h"
 #include "types/CombatInventory.h"
@@ -14,13 +16,10 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 namespace {
-struct Struct_1408c45b0_ctx1;
-}
-namespace {
 // Struct_1408c45b0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c45b0_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408c45b0_ctx1* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408c45b0_unk158) == 0x28, "Struct_1408c45b0_unk158 layout");
 }
@@ -35,33 +34,8 @@ struct Struct_1408c45b0_tgtRef {
 static_assert(sizeof(Struct_1408c45b0_tgtRef) == 0x60, "Struct_1408c45b0_tgtRef layout");
 }
 namespace {
-// Struct_1408c45b0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c45b0_m {
-    unsigned char _pad_0[0x158];
-    Struct_1408c45b0_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c45b0_m) == 0x160, "Struct_1408c45b0_m layout");
-}
-namespace {
 // CombatBehaviorMaintainOptimalRange: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatBehaviorMaintainOptimalRange at the same offsets
-}
-namespace {
-// Struct_1408c45b0_ctx1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408c45b0_ctx1 {
-    unsigned char _pad_0[0x8];
-    void* combatState;                        // 08  src: GUESS (low)
-    void* inventory;                        // 10  src: GUESS (low)
-    unsigned char _pad_18[0x10];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int tgtHandle;                 // 2C  src: GUESS (low)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* ref;                        // D0  src: GUESS (low)
-    Struct_1408c45b0_tgtRef* tgtRef;     // D8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408c45b0_ctx1) == 0xE0, "Struct_1408c45b0_ctx1 layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" __declspec(thread) void* tls_currentThread;
@@ -117,13 +91,13 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     SKD_FN(1408c45b0);
     CombatBehaviorMaintainOptimalRange* outRef /* src: GUESS (medium) */ = (CombatBehaviorMaintainOptimalRange*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408c45b0_m* mgr = (Struct_1408c45b0_m*)tlsBase->currentThread;  // src: GUESS (medium)
-    Struct_1408c45b0_ctx1* ctx1 = (mgr->behaviorController)->unk20;  // src: GUESS (medium)
+    CombatBehaviorThread* mgr = (CombatBehaviorThread*)tlsBase->currentThread;  // src: GUESS (medium)
+    CombatController* ctx1 = (((Struct_1408c45b0_unk158 *)mgr->controller))->unk20;  // src: GUESS (medium)
 
     Actor* srcRef;  // src: GUESS (medium)
     unsigned int srcHandle;  // src: GUESS (medium)
     if (ctx1->cacheCount != 0) {
-        srcRef = (Actor*)ctx1->ref;
+        srcRef = (Actor*)ctx1->cachedAttacker;
         srcHandle = 0;
     } else {
         srcHandle = ctx1->attackerHandle;
@@ -138,18 +112,18 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     if (srcHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&srcPair.h, &srcGuard.ref);  // BSPointerHandle::get
         srcRef = (Actor*)srcGuard.ref;
-        mgr = (Struct_1408c45b0_m*)tlsBase->currentThread;
+        mgr = (CombatBehaviorThread*)tlsBase->currentThread;
     }
     srcGuard.ptr = (char*)srcRef;
 
-    Struct_1408c45b0_ctx1* ctx2 = (mgr->behaviorController)->unk20;
+    CombatController* ctx2 = (((Struct_1408c45b0_unk158 *)mgr->controller))->unk20;
     Struct_1408c45b0_tgtRef* tgtRef;  // src: GUESS (medium)
     unsigned int tgtHandle;  // src: GUESS (medium)
     if (ctx2->cacheCount != 0) {
-        tgtRef = ctx2->tgtRef;
+        tgtRef = (Struct_1408c45b0_tgtRef *)ctx2->cachedTarget;
         tgtHandle = 0;
     } else {
-        tgtHandle = ctx2->tgtHandle;
+        tgtHandle = ctx2->targetHandle;
         tgtRef = nullptr;
     }
 
@@ -161,11 +135,11 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     if (tgtHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&tgtPair.h, &tgtGuard.ref);  // BSPointerHandle::get
         tgtRef = (Struct_1408c45b0_tgtRef*)tgtGuard.ref;
-        mgr = (Struct_1408c45b0_m*)tlsBase->currentThread;
+        mgr = (CombatBehaviorThread*)tlsBase->currentThread;
     }
     tgtGuard.ptr = (char*)tgtRef;
 
-    CombatController* ctx = (CombatController*)(mgr->behaviorController)->unk20;  // src: GUESS (medium)
+    CombatController* ctx = (((Struct_1408c45b0_unk158 *)mgr->controller))->unk20;  // src: GUESS (medium)
 
     float tgtZ = tgtRef->tgtZ;  // src: GUESS (medium)
     float dz = srcRef->data.location.z - tgtZ;
@@ -174,7 +148,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     float dx = srcRef->data.location.x - tgtRef->tgtX;
 
     float distSq = (dx * dx + dy * dy) + dz * dz;
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
 
     float nx, ny, nz;  // src: GUESS (medium)
     if (dist > kFloat_1em6_copy2) {
@@ -232,7 +206,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     }
 
     if (outRef->path == nullptr) {
-        Struct_1408c45b0_m* m = (Struct_1408c45b0_m*)tlsBase->currentThread;  // src: GUESS (medium)
+        CombatBehaviorThread* m = (CombatBehaviorThread*)tlsBase->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)m, (char*)1);
         CombatBehaviorThread_Ascend((char*)m);  // CombatBehaviorThread::Ascend
     }

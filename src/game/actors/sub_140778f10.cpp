@@ -1,6 +1,7 @@
 // name: CollectResolvedRefKeys  // src: GUESS (confidence: low) (loops items and sub-items, resolves BSPointerHandles, pushes each key dword into a BSTArray via Rese)
 // Walks a container of object refs, pushes each item's dword into a BSTArray keyed by sub-object, releasing refs.
 #include "types/TESObjectREFR.h"
+#include "types/CombatGroup.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include <windows.h>
@@ -38,14 +39,6 @@ static_assert(sizeof(Struct_140778f10_target) == 0x18, "Struct_140778f10_target 
 namespace {
 // Struct_140778f10_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatGroup at the same offsets
-struct Struct_140778f10_item {
-    unsigned char _pad_0[0x20];
-    void* memberArray;  // 20
-    unsigned char _pad_28[0x8];
-    unsigned int memberCount;  // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_140778f10_item) == 0x38, "Struct_140778f10_item layout");
 }
 
 namespace {
@@ -89,13 +82,13 @@ extern "C" void sub_140778f10(Struct_140778f10_self* self /* src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium) loop index over items
     for (; index < self->groupCount; index++) {
         Opaque_140778f10_items* items = (Opaque_140778f10_items*)self->items;  // src: GUESS (medium) item array
-        Struct_140778f10_item* item = (Struct_140778f10_item*)((char**)items)[index];  // src: GUESS (medium) current item
+        CombatGroup* item = (CombatGroup*)((char**)items)[index];  // src: GUESS (medium) current item
         if (item) {
             if (CombatGroup_IsTarget_18c50(item, (Character*)g_pPlayer)) {
                 unsigned subIdx = 0;  // src: GUESS (medium) sub-item index
-                if (item->memberCount) {
+                if (item->memberArray.size) {
                     do {
-                        unsigned handle = *(unsigned*)((char*)item->memberArray + 12 * subIdx);  // src: GUESS (medium) BSPointerHandle value
+                        unsigned handle = *(unsigned*)((char*)item->memberArray.data + 12 * subIdx);  // src: GUESS (medium) BSPointerHandle value
                         TESObjectREFR* refObj = 0;  // src: GUESS (medium) object resolved from handle [retyped refObj -> TESObjectREFR: GUESS (confidence: medium), read off the code]
                         unsigned objOut;  // src: GUESS (low) scratch out-param
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &refObj);
@@ -116,7 +109,7 @@ extern "C" void sub_140778f10(Struct_140778f10_self* self /* src: GUESS (medium)
                             }
                         }
                         subIdx++;
-                    } while (subIdx < item->memberCount);
+                    } while (subIdx < item->memberArray.size);
                 }
             }
         }

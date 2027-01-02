@@ -28,7 +28,7 @@ extern "C" char DAT_1417e1408[];
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Reallocate(unsigned* arr, unsigned newCount, unsigned nFront, unsigned gap, unsigned nBack, unsigned elemSize, unsigned inlineBytes);  // 140ce2780
 
 // sub_14017c060  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vptr, optionally free(this, 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_14017c060(char flags /* src: GUESS (medium) */) {
     SKD_FN(14017c060);
     // bit 0 = deleting-destructor flag: free the 0x10-byte object after the vptr is set
@@ -47,7 +47,7 @@ bool BSTArrayAllocatorFunctor::Reallocate(unsigned newCount /* src: GUESS (mediu
 }
 
 // sub_14019bb80  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vptr; if (flags & 1) free(this, 0x10); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_14019bb80(char flags) {
     SKD_FN(14019bb80);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -64,7 +64,7 @@ bool BSTArrayAllocatorFunctor::Resize(unsigned newCount /* src: GUESS (low) */, 
 }
 
 // sub_1401de360  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vptr, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1401de360(char flags /* src: GUESS (medium) */) {
     SKD_FN(1401de360);
     *(void**)this = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -82,7 +82,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1401de660(unsigned newCount /* src: GU
 }
 
 // sub_14020b280  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vtable, free(this, 0x10) if (flags & 1), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_14020b280(char flags /* src: GUESS (medium) */) {
     SKD_FN(14020b280);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -146,7 +146,7 @@ BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1404e9690(unsig
 }
 
 // sub_1404e96c0  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vtable, conditionally free(this, 0x10).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1404e96c0(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1404e96c0);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -170,7 +170,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1404ea530(unsigned newCount /* src: GU
 }
 
 // sub_1404f3890  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor (sets vtable; frees if DL&1, size 0x10)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1404f3890(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(1404f3890);
     // Install the IAllocatorFunctor vtable before any optional free.
@@ -189,7 +189,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1404f3ba0(unsigned newCount /* src: GU
 }
 
 // sub_1405244d0  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vtable, optional sized free, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1405244d0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405244d0);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -208,7 +208,7 @@ bool BSTArrayAllocatorFunctor::AppendElements(unsigned newCount /* src: GUESS (m
 }
 
 // sub_140551820  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<72> >::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x3 of BSTArrayBase::IAllocatorFunctor; 26 of 27 other sourced functions in this slot have the name)
-// sub_140551820: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, optional free of 0x10 bytes)
+// sub_140551820: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_140551820(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140551820);
     // Install the functor's vtable pointer first, as the dtor does.
@@ -260,7 +260,7 @@ BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1407a1f20(unsig
 }
 
 // sub_1407a1f50  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vptr, optional sized delete(this, 0x10)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1407a1f50(char freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1407a1f50);
     *(char**)this = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -270,7 +270,7 @@ BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1407a1f50(char free
 }
 
 // sub_1407a1f80  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vptr, optionally free(this, 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1407a1f80(char flags /* src: GUESS (medium) */) {
     SKD_FN(1407a1f80);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -329,7 +329,7 @@ bool BSTArrayAllocatorFunctor::GrowArray(unsigned newCount /* src: GUESS (medium
 }
 
 // sub_1407dcf60  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vtable, free(this, 0x10) if flag bit0.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_1407dcf60(char flags /* src: GUESS (medium) */) {
     SKD_FN(1407dcf60);
     // Reset the vtable pointer first; the free below happens only for the deleting variant.
@@ -347,7 +347,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1407dd0c0(unsigned newCount /* src: GU
 }
 
 // sub_14082b9b0  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048> >::`scalar deleting destructor'  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14082b9b0: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, conditional free of 0x10 bytes)
+// sub_14082b9b0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14082b9b0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14082b9b0);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -388,7 +388,7 @@ char* BSTArrayAllocatorFunctor::sub_140860ba0(char* src__p /* src: GUESS (high) 
 }
 
 // sub_1408fc480  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<104> >::`scalar deleting destructor'  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<104> >::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for BSTArrayBase::IAllocatorFunctor: set vtable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1408fc480(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1408fc480);
     *(void**)this = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -406,7 +406,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1408fc980(unsigned newCount /* src: GU
 }
 
 // sub_14091d0e0  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0M@@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0M@@@)
-// sub_14091d0e0: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, optional free(this,0x10)).
+// sub_14091d0e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14091d0e0(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14091d0e0);
     *(char**)this = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -424,7 +424,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_140924a10(unsigned newCount /* src: GU
 }
 
 // sub_14093f700  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<224> >::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x3 of BSTArrayBase::IAllocatorFunctor; 26 of 27 other sourced functions in this slot have the name)
-// sub_14093f700: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, optional free of 0x10 bytes, returns this)
+// sub_14093f700: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14093f700(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14093f700);
     *((void**)this) = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -460,7 +460,7 @@ bool BSTArrayAllocatorFunctor::ReallocateWithGap(unsigned newCount /* src: GUESS
 }
 
 // sub_140cd8550  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<128> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0IA@@@@@UAEPAXI@Z, matched by vtable slot 0x3 of ?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0IA@@@)
-// sub_140cd8550: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vptr store, optional free(this, 0x10))
+// sub_140cd8550: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_140cd8550(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140cd8550);
     *(void**)this = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -478,7 +478,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_140cd8980(unsigned newCount /* src: GU
 }
 
 // sub_1411c9560  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<176> >::`scalar deleting destructor'  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<176> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_1411c9560: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (set vptr, optional free of 0x10-byte object, return this)
+// sub_1411c9560: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_1411c9560(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411c9560);
     *(void**)this = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -495,7 +495,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1411c9f40(unsigned newCount /* src: GU
 }
 
 // sub_141226ac0  name: BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor  // src: EXE (RTTI BSTArrayBase::IAllocatorFunctor; scalar deleting destructor stores vtbl_1417e1408)
-// BSTArrayBase::IAllocatorFunctor scalar deleting dtor: set vptr, free(this, 16) if flag bit 0
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::Destruct_141226ac0(char flags /* src: GUESS (high) */) {
     SKD_FN(141226ac0);
     // Install the IAllocatorFunctor vtable pointer first.
@@ -516,7 +516,7 @@ bool BSTArrayAllocatorFunctor::Reallocate_1412273b0(unsigned newCount /* src: GU
 }
 
 // sub_14123e080  name: BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96> >::`scalar deleting destructor'  // src: FO4_PDB (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96> >::`scalar deleting destructor', vtable sim 0.73)
-// sub_14123e080: BSTArrayBase::IAllocatorFunctor scalar deleting dtor (vtable store, free if flag&1, return this)
+// sub_14123e080: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTArrayAllocatorFunctor* BSTArrayAllocatorFunctor::DeletingDtor_14123e080(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14123e080);
     // Store the IAllocatorFunctor vtable pointer into the object's first slot.

@@ -2,6 +2,7 @@
 // Layout: types/Explosion.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Explosion.cpp.
 #include "types/hkMemoryAllocator.h"
+#include "types/ActorCause.h"
 #include "types/Projectile.h"
 #include "slot_call.h"
 #include "types/ahkpWorld.h"
@@ -172,8 +173,6 @@ static_assert(sizeof(Struct_1407e42b0_base) == 0xE0, "Struct_1407e42b0_base layo
 struct Explosion;
 struct TESObjectREFR;
 struct Opaque_1407e42b0_w;
-// Opaque_1407e42b0_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407e42b0_mem;
 // Opaque_1407e42b0_old: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407e42b0_old;
 namespace {
@@ -238,17 +237,6 @@ struct Struct_1407e8570_self_unk40 {
     long long unk98;  // 98
 };
 static_assert(sizeof(Struct_1407e8570_self_unk40) == 0xA0, "Struct_1407e8570_self_unk40 layout");
-}
-namespace {
-// Struct_1407e8570_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407e8570_self {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x38];
-    Struct_1407e8570_self_unk40* baseObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xA8];
-    void* light;  // F0  src: GUESS (low) (field of Explosion)
-};
-static_assert(sizeof(Struct_1407e8570_self) == 0xF8, "Struct_1407e8570_self layout");
 }
 extern "C" char DAT_143275608[];
 extern "C" char DAT_1420b6a48[];
@@ -437,7 +425,7 @@ Struct_1401d36e0* Explosion::SpawnExplosion(void* d__p) {
             TESObjectREFR* actor = (TESObjectREFR*)(owner.p[0x1a] == '>' ? owner.p : 0);  // src: GUESS (low) (actor type tag check)
             Opaque_1407e42b0_w* w = 0;  // src: GUESS (medium) (owner/caster wrapper)
             if (actor) {
-                Opaque_1407e42b0_mem* mem = (Opaque_1407e42b0_mem*)MMAlloc(0x18);  // src: GUESS (medium) (0x18-byte wrapper record)
+                ActorCause* mem = (ActorCause*)MMAlloc(0x18);  // src: GUESS (medium) (0x18-byte wrapper record)
                 if (mem) w = (Opaque_1407e42b0_w*)(ActorCause_ctor(mem, actor));
             } else {
                 w = (Opaque_1407e42b0_w*)(CallSlot<void*>(&TESObjectREFR_vtbl::GetActorCause, owner.p));  // class: GUESS (confidence: medium) (read, not recorded)
@@ -460,20 +448,18 @@ Struct_1401d36e0* Explosion::SpawnExplosion(void* d__p) {
 // sub_1407e8570  name: Explosion::AttachLight  // src: LE_MAP (?AttachLight@Explosion@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void Explosion::AttachLight() {
     SKD_FN(1407e8570);
-    Struct_1407e8570_self* ref /* src: GUESS (medium) */ = (Struct_1407e8570_self*)this;
-    Struct_1407e8570_self* self = ref;
     if (*(float*)appTimer_2 < *(float*)fHitEffectThresholdMod_Combat) {
-        if (((TESObjectREFR*)self)->Get3D2()) {
-            TESObjectLIGH* anchorObj = (TESObjectLIGH*)self->baseObject->unk98;  // src: GUESS (low)
+        if (((TESObjectREFR*)this)->Get3D2()) {
+            TESObjectLIGH* anchorObj = (TESObjectLIGH*)((Struct_1407e8570_self_unk40*)this->data.objectReference)->unk98;  // src: GUESS (low)
             if (anchorObj) {
-                long long anchorRef = (long long)((TESObjectREFR*)self)->Get3D2();  // src: GUESS (low)
-                NiPointLight* dynLight = (NiPointLight*)anchorObj->GenDynamic((long long*)self, (long long*)anchorRef, 0, 1, 0);  // src: GUESS (medium)
-                NiRefObject* oldLight = (NiRefObject*)self->light;  // src: GUESS (medium)
+                long long anchorRef = (long long)((TESObjectREFR*)this)->Get3D2();  // src: GUESS (low)
+                NiPointLight* dynLight = (NiPointLight*)anchorObj->GenDynamic((long long*)this, (long long*)anchorRef, 0, 1, 0);  // src: GUESS (medium)
+                NiRefObject* oldLight = (NiRefObject*)this->light;  // src: GUESS (medium)
                 if ((void*)oldLight != (void*)dynLight) {
                     // Take a reference on the new light before swapping it in.
                     if (dynLight)
                         _InterlockedIncrement((volatile long*)&dynLight->_refCount);
-                    self->light = dynLight;
+                    this->light = (NiPointLight*)dynLight;
                     if (oldLight) {
                         // Release the previous light; destroy it when this was the last reference.
                         if (_InterlockedExchangeAdd((volatile long*)&oldLight->_refCount, -1) == 1)

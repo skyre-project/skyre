@@ -1,6 +1,7 @@
 // name: TESObjectREFR_CollectMatchingValues  // src: GUESS (confidence: low) (walks refcounted entry list, type-checks refs, appends matched values via ReserveSlot into a BSTArra)
 // sub_1402ce1f0: walk live refcounted entries, route matching objects' values into a BST array slot.
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -40,17 +41,6 @@ struct Struct_1402ce1f0_dest {
 static_assert(sizeof(Struct_1402ce1f0_dest) == 0x8, "Struct_1402ce1f0_dest layout");
 }
 
-namespace {
-// Struct_1402ce1f0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402ce1f0_list {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ce1f0_list) == 0x28, "Struct_1402ce1f0_list layout");
-}
-
 struct IAllocatorFunctor;
 
 extern "C" char DAT_1417efb40[];
@@ -78,7 +68,7 @@ struct ObjRef {
 }
 
 // list: container whose entry array lives at +0x20, count at +4 (layout not in a header)
-extern "C" int sub_1402ce1f0(Struct_1402ce1f0_list* list /* src: GUESS (low) */, Struct_1402ce1f0_dest* dest /* src: GUESS (low) */) {
+extern "C" int sub_1402ce1f0(clib::BSTScatterTableBody* list /* src: GUESS (low) */, Struct_1402ce1f0_dest* dest /* src: GUESS (low) */) {
     Struct_1402ce1f0_dest* dest_ = dest;  // src: GUESS (low) alias of the destination slot
     long long* end = 0;  // src: GUESS (medium) one-past-last live entry
     long long* cur = 0;  // src: GUESS (medium) current live entry

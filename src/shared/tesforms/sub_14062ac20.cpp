@@ -1,10 +1,12 @@
 // name: TESForm::InsertFormEntriesIntoTable  // src: GUESS (confidence: low) (queries a vtable+0x60 entry list, keys 0x1A0-byte records by name and flag, inserts each into a hash)
 // sub_14062ac20: walks 0x1A0-byte entries from a vtable +0x60 query, keys each by name/flag and inserts into the table at *outTable.
 #include "types/BSSaveDataSystemUtility.h"
+#include "types/BSFixedString.h"
 #include "skd_ints.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
 #include "types/BSSaveDataSystemUtility__Entry.h"
 #include <windows.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,9 +15,6 @@ struct Struct_14062ac20_node;
 
 // Opaque_14062ac20_form: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14062ac20_form;
-
-// Opaque_14062ac20_inserted: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14062ac20_inserted;
 
 // BSSaveDataSystemUtility::Entry in sub_14062ac20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -48,12 +47,8 @@ static_assert(sizeof(Struct_14062ac20_node) == 0x18, "Struct_14062ac20_node layo
 namespace {
 // Struct_14062ac20_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14062ac20_owner {
-    unsigned char _pad_0[0x7C];
-    unsigned int capacity;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* buckets;  // 98  src: GUESS (low)
+    unsigned char _pad_0[0x70];         // 00
+    clib::BSTScatterTable map;          // 70
 };
 static_assert(sizeof(Struct_14062ac20_owner) == 0xA0, "Struct_14062ac20_owner layout");
 }
@@ -125,20 +120,20 @@ extern "C" long long sub_14062ac20(Opaque_14062ac20_form* form /* src: GUESS (lo
             if (key.d[0] && (unsigned)BSFixedString_length((char* const*)nameStr)) {
                 Struct_14062ac20_owner* owner = (Struct_14062ac20_owner*)outTable->name;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, key.q);
-                char* buckets = (char*)owner->buckets;  // src: GUESS (medium)
+                char* buckets = (char*)owner->map.entries;  // src: GUESS (medium)
                 Struct_14062ac20_node* node = 0;  // src: GUESS (medium)
-                unsigned long long idx = (unsigned long long)((owner->capacity) - 1) & hash;
+                unsigned long long idx = (unsigned long long)((owner->map.capacity) - 1) & hash;
                 if (buckets && (node = (Struct_14062ac20_node*)(buckets + 0x18 * idx), *(char**)&node->next)) {
                     while (!SaveCharacterID_Equal((char*)node, (char*)&key)) {
                         node = node->next;
-                        if ((char*)node == (char*)owner->sentinel)
+                        if ((char*)node == (char*)owner->map.sentinel)
                             goto L12;
                     }
                 } else {
                 L12:
                     if (key.d[1] & 1)
                         TranslatePlayerIDToPlayerNameSuffix(nameStr);
-                    Opaque_14062ac20_inserted* inserted = (Opaque_14062ac20_inserted*)BSFixedString_ctor_b1040((void**)keyHolder, (void* const*)nameStr);  // src: GUESS (medium)
+                    BSFixedString* inserted = (BSFixedString*)BSFixedString_ctor_b1040((void**)keyHolder, (void* const*)nameStr);  // src: GUESS (medium)
                     BSTScatterTable_InsertOrAssign_2b390(&outTable->name->unk78, &key, inserted, tmp);
                     BSFixedString_Release((clib::BSFixedString*)keyHolder);
                 }

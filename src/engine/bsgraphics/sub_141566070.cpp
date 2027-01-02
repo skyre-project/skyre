@@ -67,7 +67,7 @@ extern "C" bool sub_141566070(const float* sphere /* src: GUESS (high) */,
         float dy = (1.0f - ndcY) - (1.0f - ndcY2);  // src: GUESS (medium)
         float dx = ndcX - ndcX2;  // src: GUESS (medium)
         float distSq = (dy * dy) + (dx * dx);  // src: GUESS (medium)
-        float rad = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) * 0.5f;  // src: GUESS (medium)
+        float rad = sqrtf(distSq) * 0.5f;  // src: GUESS (medium)
         *screenRadius = rad;
         if (rad > 0.5f)
             *screenRadius = 0.5f;

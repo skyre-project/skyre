@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/NiInterpolator.h"
 
+struct NiBlendInterpolator__InterpArrayItem;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -133,7 +134,7 @@ struct NiBlendInterpolator : public NiInterpolator {
     int8_t highPriority;                      // 1C  std::int8_t  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
     uint8_t nextHighPriority;                 // 1D  std::uint8_t  // src: GAMEBRYO_SRC +0x1D (old: unk1D)
     unsigned char _pad_1E[0x2];
-    void* interpArray;                        // 20  // src: GAMEBRYO_SRC +0x20 (old: unk20)
+    NiBlendInterpolator__InterpArrayItem* interpArray;  // 20  // src: GAMEBRYO_SRC +0x20 (old: unk20)  // type src: FO4_PDB
     NiKeyBasedInterpolator* singleInterpolator; // 28  (run time: NiKeyBasedInterpolator)  // src: GAMEBRYO_SRC +0x28 (old: unk28)
     float weightThreshold;                    // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     float singleTime;                         // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)

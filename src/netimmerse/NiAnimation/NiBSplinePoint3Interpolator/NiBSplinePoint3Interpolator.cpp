@@ -158,7 +158,7 @@ unsigned int NiBSplinePoint3Interpolator::Update(float keyTime /* src: GUESS (me
     unsigned cacheIndex = this->point3CPHandle;  // src: GUESS (medium)
     if (cacheIndex != 0xFFFF) {
         float splinePos[4];  // src: GUESS (medium)
-        NiBSplineData_GetValueDegree3((int64_t)this->splineData, (keyTime - this->startTime) / (this->endTime - this->startTime), splinePos, 3u, this->unk28, cacheIndex);
+        NiBSplineData_GetValueDegree3((int64_t)this->splineData, (keyTime - this->startTime) / (this->endTime - this->startTime), splinePos, 3u, (int64_t)this->basisData, cacheIndex);
         this->point3Value.x = splinePos[0];
         this->point3Value.z = splinePos[2];
         this->point3Value.y = splinePos[1];

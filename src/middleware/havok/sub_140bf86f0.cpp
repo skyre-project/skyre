@@ -14,15 +14,6 @@ static_assert(sizeof(Struct_140bf86f0_v2) == 0x2B8, "Struct_140bf86f0_v2 layout"
 }
 
 namespace {
-// Struct_140bf86f0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bf86f0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140bf86f0_DAT_1420bce08) == 0x28, "Struct_140bf86f0_DAT_1420bce08 layout");
-}
-
-namespace {
 // Struct_140bf86f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf86f0_a1 {
     unsigned char _pad_0[0x28];
@@ -53,12 +44,12 @@ extern "C" void* DAT_1420bce08;
 extern "C" void sub_140bf86f0(Struct_140bf86f0_a1* self) {
     Struct_140bf86f0_v2* unk28 = (Struct_140bf86f0_v2*)self->jobQueueState;
     if (unk28) {
-        int remaining = 0x1a;
+        long long remaining = 0x1a;
         char* unk2B0 = (char*)&unk28->entriesEnd;
         do {
             unk2B0 -= 0x18;
-            hkQueue_hkJobQueue_JobQueueEntry_releaseMemory(unk2B0);
             --remaining;
+            hkQueue_hkJobQueue_JobQueueEntry_releaseMemory(unk2B0);
         } while (remaining);
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* obj = tls[11];
@@ -84,7 +75,7 @@ extern "C" void sub_140bf86f0(Struct_140bf86f0_a1* self) {
     int unk41C = self->jobCapacityAndFlags;
     self->jobEntryCount = 0;
     if (unk41C >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_140bf86f0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             self->jobEntries,
             12u * ((unsigned int)unk41C & 0x3fffffffu));

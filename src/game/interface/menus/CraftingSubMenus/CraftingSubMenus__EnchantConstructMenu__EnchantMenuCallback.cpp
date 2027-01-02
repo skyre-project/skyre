@@ -30,7 +30,7 @@ struct Callback_14091d710 : CallbackBase_14091d710 {
 
 // body: MUDCRAB (skyrim/ui/ExtraHolderNonDelDtor.cpp)
 // sub_14091d710  name: CraftingSubMenus::EnchantConstructMenu::EnchantMenuCallback::`scalar deleting destructor'  // src: LE_MAP (??_GEnchantMenuCallback@EnchantConstructMenu@CraftingSubMenus@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// IMessageBoxCallback scalar deleting destructor: release +0x10, set vptr, optional sized delete(0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback* CraftingSubMenus__EnchantConstructMenu__EnchantMenuCallback::Destruct_14091d710(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14091d710);
     ((Callback_14091d710*)this)->~Callback_14091d710();

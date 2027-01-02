@@ -2,6 +2,8 @@
 // Layout: types/CombatCoverSearchResult.h
 #include "static_name_hash.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "types/_nested.h"
+#include "types/CombatCoverLocation.h"
 #include "types/CombatObject.h"
 #include "types/NiRefObject.h"
 #include "types/CombatCoverSearchResult.h"
@@ -13,15 +15,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140814640_owner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140814640_owner_2 {
-    unsigned char _pad_0[0x80];
-    unsigned char lock[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140814640_owner_2) == 0x88, "Struct_140814640_owner_2 layout");
-}
-
-namespace {
 // Struct_140814640_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140814640_owner {
     unsigned char _pad_0[0x68];
@@ -30,36 +23,9 @@ struct Struct_140814640_owner {
 static_assert(sizeof(Struct_140814640_owner) == 0x70, "Struct_140814640_owner layout");
 }
 
-namespace {
-// Struct_140816150_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140816150_owner {
-    unsigned char _pad_0[0x68];
-    unsigned long long coverSearchResult;  // 68  src: GUESS (low) (field of CombatCoverSearch)
-};
-static_assert(sizeof(Struct_140816150_owner) == 0x70, "Struct_140816150_owner layout");
-}
-
-namespace {
-// Struct_140814850_oldRef18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140814850_oldRef18 {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140814850_oldRef18) == 0xC, "Struct_140814850_oldRef18 layout");
-}
-
 // Opaque_140814810_stream: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140814810_stream;
 
-namespace {
-// Struct_140816150_guardState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140816150_guardState {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140816150_guardState) == 0x8, "Struct_140816150_guardState layout");
-}
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" long long NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
 extern "C" char DAT_1419452a8[];
@@ -80,15 +46,15 @@ long long CombatCoverSearchResult::Destruct() {
     SKD_FN(140814640);
     (*(void**)this) = CombatCoverSearchResult_vftable;
     Struct_140814640_owner* owner = (Struct_140814640_owner*)this->coverSearch;  // src: GUESS (low)
-    Struct_140816150_guardState* guard = 0;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)((Struct_140814640_owner_2*)owner)->lock);
+    clib::BSSpinLock* guard = 0;  // src: GUESS (medium)
+    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&((CombatCoverSearch*)owner)->coverLocation[12]);
     owner->unk68 = 0;
-    Struct_140816150_guardState* lockState = guard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockState = guard;  // src: GUESS (medium)
     if (lockState) {
         _mm_lfence();
-        if (*(volatile int*)&lockState->ownerThread == (int)GetCurrentThreadId()) {
+        if (*(volatile int*)&lockState->owningThread == (int)GetCurrentThreadId()) {
             if (*(volatile int*)&lockState->lockCount == 1) {
-                lockState->ownerThread = 0;
+                lockState->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
             } else {
@@ -128,14 +94,14 @@ __int64 CombatCoverSearchResult::Load(BGSLoadGameBuffer* stream /* src: FO4_PDB 
             ((NiRefObject*)oldRef)->DeleteThis();
     }
     CombatProjectileAimController* newRef18 = ReadTaggedObject_55090(stream);  // src: GUESS (medium) -- acquired ref for slot +0x18 [retyped newRef18 -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
-    volatile Struct_140814850_oldRef18* oldRef18 = (Struct_140814850_oldRef18*)this->coverLocation;  // src: GUESS (medium) -- previous ref in slot +0x18
+    volatile CombatCoverLocation* oldRef18 = (CombatCoverLocation*)this->coverLocation;  // src: GUESS (medium) -- previous ref in slot +0x18
     if ((__int64)oldRef18 != (__int64)newRef18) {
         if (newRef18)
             _InterlockedIncrement((volatile long*)&newRef18->_refCount);
         this->coverLocation = newRef18;
         if (oldRef18) {
             // Release the old ref; return the destructor result when this was the last one.
-            if (_InterlockedExchangeAdd((volatile long*)&oldRef18->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldRef18->_refCount, -1) == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldRef18)->DeleteThis)((void*)oldRef18);
         }
     }
@@ -146,17 +112,17 @@ __int64 CombatCoverSearchResult::Load(BGSLoadGameBuffer* stream /* src: FO4_PDB 
 // CombatCoverSearchResult dtor: reset vtable, release guard lock and two refcounted members, optional delete (a2&1).
 CombatCoverSearchResult* CombatCoverSearchResult::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140816150);
-    Struct_140816150_guardState* guardState;  // src: GUESS (medium)
+    clib::BSSpinLock* guardState;  // src: GUESS (medium)
     *((void**)this) = CombatCoverSearchResult_vftable;
-    Struct_140816150_owner* owner = (Struct_140816150_owner*)this->coverSearch;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&guardState, (volatile unsigned long*)((Struct_140814640_owner_2*)owner)->lock);
+    CombatCoverSearch* owner = (CombatCoverSearch*)this->coverSearch;  // src: GUESS (medium)
+    BSAutoLock_BSSpinLock_ctor((void**)&guardState, (volatile unsigned long*)&owner->coverLocation[12]);
     owner->coverSearchResult = 0;
-    Struct_140816150_guardState* guardRecord = guardState;  // src: GUESS (medium)
+    clib::BSSpinLock* guardRecord = guardState;  // src: GUESS (medium)
     if (guardRecord) {
         _mm_lfence();
-        if (guardRecord->ownerThread == (int)GetCurrentThreadId()) {
+        if (guardRecord->owningThread == (int)GetCurrentThreadId()) {
             if (guardRecord->lockCount == 1) {
-                guardRecord->ownerThread = 0;
+                guardRecord->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&guardRecord->lockCount, 0, 1);
             } else {

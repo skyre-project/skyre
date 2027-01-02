@@ -152,38 +152,11 @@ struct Struct_RefRelease_14033a8d0_a0 {
 };
 }
 
-namespace {
-// Struct_14033a360_tlsThreadBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14033a360_tlsThreadBase {
-    unsigned char _pad_0[0x600];
-    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-};
-}
-
-namespace {
-// Struct_14033a8d0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14033a8d0_p {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140333580_blk: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140333580_blk {
-    unsigned char _pad_0[0x600];
-    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-};
-static_assert(sizeof(Struct_140333580_blk) == 0x601, "Struct_140333580_blk layout");
-}
-
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" long _tls_index;
 extern "C" char DAT_141836e20[];
-// Opaque_140331740_refContainer: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140331740_refContainer;
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 namespace {
 __forceinline int abs32(int t) {
@@ -203,13 +176,6 @@ __forceinline char TlsDbgFlag() {
 }
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
 extern "C" unsigned BGSListForm_GetItemIndex(char* self, char* e);  // 140320140
-namespace {
-// Struct_140333790_refTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140333790_refTarget {
-    unsigned char _pad_0[0x158];
-    char* race;  // 158  src: GUESS (medium)
-};
-}
 extern "C" char DAT_1418373d8[];
 extern "C" double DAT_141b5be38;
 extern "C" int TESActorBase_GetSex(void* a);  // 1403afeb0
@@ -220,23 +186,8 @@ extern "C" char DAT_141837478[];
 extern "C" char* DAT_1431dfb60;
 extern "C" long long DAT_1431dfb58;
 extern "C" char DAT_141837428[];
-namespace {
-// Struct_1403340e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403340e0_tls {
-    unsigned char _pad_0[0x600];
-    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x7];
-};
-}
 struct IFormFactory;
 extern "C" char DAT_1418374e0[];
-namespace {
-// Struct_140337fe0_debugBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140337fe0_debugBlock {
-    unsigned char _pad_0[0x600];
-    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-};
-}
 // Opaque_140337fe0_tlsBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140337fe0_tlsBase;
 extern "C" void* DAT_1431df410;
@@ -247,15 +198,6 @@ extern "C" bool TESContainer_ContainerCanHoldType(char type);  // 1401e0bf0
 extern "C" void TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
 extern "C" char str_1418382b8[];
 extern "C" char str_1418382c8[];
-namespace {
-// Struct_14033a6f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14033a6f0_threadData {
-    unsigned char _pad_0[0x600];
-    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x1F];
-    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
-};
-}
 extern "C" char str_141838570[];
 // Opaque_14033a8d0_oldRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033a8d0_oldRef;
@@ -403,10 +345,10 @@ char Script::GetItemCountConditionFunction(TESObjectREFR* self_140331740, TESFor
         if (container && container->IsBoundObject())
             filter = container;
         if (self) {
-            Opaque_140331740_refContainer* refContainer = (Opaque_140331740_refContainer*)((char* (*)(char*))TESObjectREFR_GetInventoryChanges)((char*)self);  // src: GUESS (medium)
+            InventoryChanges* refContainer = (InventoryChanges*)((char* (*)(char*))TESObjectREFR_GetInventoryChanges)((char*)self);  // src: GUESS (medium)
             if (refContainer) {
                 if (filter) {
-                    *(double*)out = abs32(((InventoryChanges*)refContainer)->GetObjectCount(filter));
+                    *(double*)out = abs32(refContainer->GetObjectCount(filter));
                 } else if (container && container->formType == 0x5B) {
                     double total = 0.0;  // src: GUESS (medium)
                     char** cur;  // src: GUESS (medium) (iterator over container entries)
@@ -421,7 +363,7 @@ char Script::GetItemCountConditionFunction(TESObjectREFR* self_140331740, TESFor
                             break;
                         TESForm* entryForm = (TESForm*)*cur;  // src: GUESS (medium)
                         if (entryForm->IsBoundObject())
-                            total = total + (double)abs32(((InventoryChanges*)refContainer)->GetObjectCount(entryForm));
+                            total = total + (double)abs32(refContainer->GetObjectCount(entryForm));
                         ++cur;
                     }
                     *(double*)out = total + *(double*)out;
@@ -510,7 +452,7 @@ LABEL_12:
 LABEL_CHECK: {
     // Debug trace is gated by a per-thread flag block.
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_140333580_blk* blk = (Struct_140333580_blk*)((char**)tls)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* blk = (ModuleTlsBlock*)((char**)tls)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
     if (blk->systemOutput) {
         double d = *(double*)result;  // src: GUESS (medium)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetInWorldspace >> %0.2f", d);
@@ -531,7 +473,7 @@ char Script::GetIsRaceConditionFunction(TESObjectREFR* self, TESRace* form /* sr
     if (form && form->formType == 0x0e)
         argForm = form;
     double outValue = 0.0;  // src: GUESS (low)
-    if (refTarget && argForm && ((Struct_140333790_refTarget*)refTarget)->race == (char*)argForm) {
+    if (refTarget && argForm && (char *)((TESNPC*)refTarget)->race == (char*)argForm) {
         outValue = kDouble_1;
         *outFlag = 0x3FF0000000000000LL;
     }
@@ -639,7 +581,7 @@ char Script::GetIsUsedItemTypeConditionFunction(TESObjectREFR* self, int expecte
         }
     }
     // per-thread TLS block; the debug log is gated by a flag byte at +0x600
-    Struct_1403340e0_tls* tls = (Struct_1403340e0_tls*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     if (tls->systemOutput) {
         double flagValue = *(double*)outBits;  // src: GUESS (low)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsUsedItemTypeF, flagValue);
@@ -661,7 +603,7 @@ char Script::IsInInteriorConditionFunction(TESObjectREFR* self, void* arg2 /* sr
         }
     }
     Opaque_140337fe0_tlsBase* tlsBase = (Opaque_140337fe0_tlsBase*)__readgsqword(0x58);  // src: GUESS (low) thread-local block base
-    Struct_140337fe0_debugBlock* debugBlock = (Struct_140337fe0_debugBlock*)((void**)tlsBase)[g_tls_index];  // src: GUESS (low) per-thread block holding debug flag
+    ModuleTlsBlock* debugBlock = (ModuleTlsBlock*)((void**)tlsBase)[g_tls_index];  // src: GUESS (low) per-thread block holding debug flag
     if (debugBlock->systemOutput) {
         ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) log output handle
         const char* formName = self->GetFullName();  // src: GUESS (medium) name string for the form
@@ -704,7 +646,7 @@ char Script::GetIsObjectTypeConditionFunction(TESObjectREFR* self, int expectedT
         }
     }
     // per-thread storage slot; debug flag byte at +0x600 gates the log line
-    Struct_1403340e0_tls* tls = (Struct_1403340e0_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long)(*(unsigned long*)&g_tls_index) * 8);  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long)(*(unsigned long*)&g_tls_index) * 8);  // src: GUESS (medium)
     if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsObjectTypeIsF, *(double*)outValue);
     return 1;
@@ -784,7 +726,7 @@ char Script::LocationHasRefTypeConditionFunction(TESObjectREFR* self, BGSLocatio
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     char* tlsThreadBase = (char*)tlsSlots[tlsIndex];  // src: GUESS (low)
     // Debug logging gated by a per-thread flag byte
-    if (((Struct_14033a360_tlsThreadBase*)tlsThreadBase)->systemOutput)
+    if (((ModuleTlsBlock*)tlsThreadBase)->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "HasRefType >> %0.2f", *(double*)outBits);
     return 1;
 }
@@ -799,7 +741,7 @@ char Script::GetIsAliasRefConditionFunction(TESObjectREFR* self, unsigned aliasI
     // Per-thread data is indexed by a global slot id stored in DAT_14369a278.
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    Struct_14033a6f0_threadData* threadData = (Struct_14033a6f0_threadData*)tls[tlsSlot];  // src: GUESS (medium)
+    ModuleTlsBlock* threadData = tls[tlsSlot];  // src: GUESS (medium)
     // Current quest lives at +0x620 in thread data.
     TESQuest* quest = (TESQuest*)threadData->scopeQuest;  // src: GUESS (medium)
     if (quest) {
@@ -824,7 +766,7 @@ char Script::IsInSameLocAsRefAliasConditionFunction(TESObjectREFR* self, unsigne
     *((long long*)result) = 0;
     int handle = (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (medium) global handle key
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&handle, (long long*)&curRef.p);
-    Struct_14033a6f0_threadData* threadData = (Struct_14033a6f0_threadData*)((void**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) TLS block
+    ModuleTlsBlock* threadData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium) TLS block
     TESQuest* quest = (TESQuest*)threadData->scopeQuest;  // src: GUESS (medium) per-thread quest
     if (quest) {
         unsigned localHandle;  // src: GUESS (medium) handle out of CreateRefHandleByAliasID
@@ -833,7 +775,7 @@ char Script::IsInSameLocAsRefAliasConditionFunction(TESObjectREFR* self, unsigne
         BSPointerHandleManagerInterface_GetSmartPointer(&localHandle, (TESObjectREFR**)&newRef.p);
         if (curRef.p != newRef.p) {
             if (newRef.p)
-                _InterlockedIncrement((volatile long*)&((Struct_14033a8d0_p*)newRef.p)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)newRef.p)->_refCount)[0]);
             Opaque_14033a8d0_oldRef* oldRef = (Opaque_14033a8d0_oldRef*)curRef.p;  // src: GUESS (medium) ref being replaced
             curRef.p = newRef.p;
             RefRelease_14033a8d0((char*)oldRef);

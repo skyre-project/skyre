@@ -50,21 +50,6 @@ static_assert(sizeof(Struct_1401df3e0_worldModels) == 0x39, "Struct_1401df3e0_wo
 }
 
 namespace {
-// Struct_1401df4c0_otherForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401df4c0_otherForm {
-    unsigned char _pad_0[0x8];
-    unsigned char worldModels[0x38];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
-    unsigned char unk40[0x38];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char inventoryIcons[0x10];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
-    unsigned char unk88[0x10];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char messageIcons[0x18];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
-    unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char constraintTemplate[0x8];           // C8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESBipedModelForm)
-};
-static_assert(sizeof(Struct_1401df4c0_otherForm) == 0xD0, "Struct_1401df4c0_otherForm layout");
-}
-
-namespace {
 // Struct_1401df8d0_worldModels_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401df8d0_worldModels_el {
     unsigned char model[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -100,17 +85,6 @@ struct Struct_1401df4c0_unk00 {
 static_assert(sizeof(Struct_1401df4c0_unk00) == 0x20, "Struct_1401df4c0_unk00 layout");
 }
 
-namespace {
-// Struct_1401dfc30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401dfc30_self {
-    unsigned char _pad_0[0x88];
-    unsigned char femaleIcon[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401dfc30_self) == 0x90, "Struct_1401dfc30_self layout");
-}
-
-// Opaque_1401df4c0_castResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401df4c0_castResult;
 extern "C" char DAT_1417f90c0[];
 extern "C" char DAT_1417df548[];
 extern "C" void TESTexture_dtor_46420() throw(...);  // 140146420
@@ -200,7 +174,7 @@ struct BipedModelForm_1401df2e0 : FormBase_1401df2e0 {
 };
 }
 
-// sub_1401df2e0: TESBipedModelForm dtor body: vptr reset, member dtors, array dtors, base vptr; returns base vtable.
+// sub_1401df2e0:
 // body: MUDCRAB (skyrim_shared/forms/TESBipedModelForm_1df2e0.cpp)
 void** TESBipedModelForm::Destruct() noexcept {
     SKD_FN(1401df2e0);
@@ -236,16 +210,16 @@ void TESBipedModelForm::ClearDataComponent() {
 // sub_1401df4c0  name: TESBipedModelForm::CopyComponent  // src: COMMONLIB (vtable slot 0x3: void CopyComponent(BaseFormComponent* a_rhs) override)
 void TESBipedModelForm::CopyComponent(BaseFormComponent* rhs) {
     SKD_FN(1401df4c0);
-    Opaque_1401df4c0_castResult* castResult = (Opaque_1401df4c0_castResult*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESBipedModelForm_TypeDescriptor, 0);  // src: GUESS (medium) RTDynamicCast result
+    TESBipedModelForm* castResult = (TESBipedModelForm*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESBipedModelForm_TypeDescriptor, 0);  // src: GUESS (medium) RTDynamicCast result
     if (castResult) {
-        Struct_1401df4c0_otherForm* otherForm = (Struct_1401df4c0_otherForm*)castResult;  // cast target; its slots pair with self's (src: GUESS (low))
+        TESBipedModelForm* otherForm = castResult;  // cast target; its slots pair with self's (src: GUESS (low))
         ((BaseFormComponent*)this->worldModels)->CopyComponent((BaseFormComponent*)&otherForm->worldModels);
-        ((BaseFormComponent*)&this->worldModels[1])->CopyComponent((BaseFormComponent*)&otherForm->unk40);
+        ((BaseFormComponent*)&this->worldModels[1])->CopyComponent((BaseFormComponent*)&otherForm->worldModels[1].__vftable);
         ((BaseFormComponent*)&this->inventoryIcons)->CopyComponent((BaseFormComponent*)&otherForm->inventoryIcons);
         ((BaseFormComponent*)this->messageIcons)->CopyComponent((BaseFormComponent*)&otherForm->messageIcons);
-        ((BaseFormComponent*)&((Struct_1401df2e0_base*)this)->unk88)->CopyComponent((BaseFormComponent*)&otherForm->unk88);
-        ((BaseFormComponent*)&this->messageIcons[1])->CopyComponent((BaseFormComponent*)&otherForm->unkB0);
-        return (void)(((void* (*)(void*, void*))(*(const BaseFormComponent_vtbl**)&this->constraintTemplate)->CopyComponent)((char*)&this->constraintTemplate, &otherForm->constraintTemplate));
+        ((BaseFormComponent*)&((Struct_1401df2e0_base*)this)->unk88)->CopyComponent((BaseFormComponent*)&otherForm->inventoryIcons[16]);
+        ((BaseFormComponent*)&this->messageIcons[1])->CopyComponent((BaseFormComponent*)&otherForm->messageIcons[1].__vftable);
+        return (void)(((void* (*)(void*, void*))(*(const BaseFormComponent_vtbl**)&this->constraintTemplate)->CopyComponent)((char*)&this->constraintTemplate, (unsigned char(*)[8])&otherForm->constraintTemplate));
     }
     return;  // src: GUESS (low)
 }
@@ -267,7 +241,7 @@ TESBipedModelForm* TESBipedModelForm::DeletingDtor(unsigned int flags /* src: GU
     vcall10(&self->worldModels[0]);
     vcall10(&self->worldModels[1]);
     vcall10(&self->inventoryIcons);
-    vcall10(((Struct_1401dfc30_self*)self)->femaleIcon);
+    vcall10(&self->inventoryIcons[16]);
     vcall10((char*)&self->constraintTemplate);
     TESModel_dtor_ea9e0((void**)&self->constraintTemplate);
     CRT_EHVectorDestructorIterator(&self->messageIcons[0], 0x18, 2, (void (*)(void*))BGSMessageIcon_dtor_d91a0);

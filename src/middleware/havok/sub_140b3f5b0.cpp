@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 #include "havok_b_delete.h"
 
-namespace {
-// Struct_140b3f5b0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b3f5b0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b3f5b0_DAT_1420bce08) == 0x28, "Struct_140b3f5b0_DAT_1420bce08 layout");
-}
-
 extern "C" void* DAT_1420bce08;
 extern "C" void hkBaseObject_dtor_46df0(void** a);  // 140b46df0
 
@@ -26,7 +17,7 @@ extern "C" hkpStorageSampledHeightFieldShape* sub_140b3f5b0(hkpStorageSampledHei
     if (cap >= 0) {
         void* buf = self->storage.data;
         uint32_t byteSize = (uint32_t)(cap & 0x3FFFFFFF) << 2;
-        (*(void (**)(void*, void*, uint32_t))((Struct_140b3f5b0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, buf, byteSize);
+        (*(void (**)(void*, void*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, buf, byteSize);
     }
     self->storage.data = nullptr;
     self->storage.capacityAndFlags = 0x80000000u;

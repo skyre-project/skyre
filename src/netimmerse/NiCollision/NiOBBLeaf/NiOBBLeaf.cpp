@@ -225,7 +225,7 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
             float nz = (e2y * e1x) - (e2x * e1y);
 
             float lenSq = (ny * ny) + (nx * nx) + (nz * nz);
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+            float len = sqrtf(lenSq);
 
             if (len > kFloat_1em6_copy2) {
                 float invLen = kFloat_1_copy10 / len;

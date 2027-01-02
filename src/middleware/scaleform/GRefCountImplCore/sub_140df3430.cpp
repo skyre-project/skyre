@@ -7,19 +7,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140df3430_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140df3430_src {
-    unsigned char _pad_0[0x28];
-    void* stateBag;                        // 28  src: GUESS (medium)
-    void* weakResourceLib;                        // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x38];
-    unsigned char debugHeap;  // 70  src: GUESS (medium)
-    unsigned char _pad_71[0x7];
-};
-static_assert(sizeof(Struct_140df3430_src) == 0x78, "Struct_140df3430_src layout");
-}
-
-namespace {
 // Struct_140df3430_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3430_v10 {
     void* vtbl;                        // 00  src: GUESS (medium)
@@ -68,9 +55,9 @@ extern "C" void* GFxFontCacheManager_ctor_6d8d0(void* p, bool b, unsigned char c
 
 // GFx object ctor: init refs, copy child, build GFxLog sub-objects via MM allocator
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* sourceState /* src: GUESS (medium) */) {
+extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, GFxLoaderImpl* sourceState /* src: GUESS (medium) */) {
     GFxLoaderImpl* self = loaderImpl;
-    Struct_140df3430_src* src = sourceState;
+    GFxLoaderImpl* src = sourceState;
     void* fontCacheManager = 0;
     void* t;
     Struct_140df3430_v7* stateBag;
@@ -82,16 +69,16 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     self->unk20 = GFxLoaderImpl_vftable_GFxLogBase;
     self->RefCount = 1;
     self->pStateBag = 0;
-    t = src->weakResourceLib;
+    t = src->pWeakResourceLib;
     if (t) {
         RefCountImpl_AddRef(t);
-        t = src->weakResourceLib;
+        t = src->pWeakResourceLib;
     }
     *(void**)&self->pWeakResourceLib = t;
     self->LoadProcesses = &self->LoadProcesses;
     self->firstLoadProcess = &self->LoadProcesses;
     GLock_ctor(&(*(unsigned char(*)[40])(&self->LoadProcessesLock_cs)), 0);
-    self->DebugHeap = src->debugHeap;
+    self->DebugHeap = src->DebugHeap;
 
     mm = GMemory_pGlobalHeap;
     stateBag = (Struct_140df3430_v7*)mm->vtbl->Alloc_A(mm, 0x60, 0);
@@ -121,8 +108,8 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     }
     *(void**)&self->pStateBag = stateBag;
     if (stateBag) {
-        if (src->stateBag) {
-            GFxStateBagImpl_CopyStatesFrom(stateBag, src->stateBag);  // retail rdx = src->+0x28
+        if (src->pStateBag) {
+            GFxStateBagImpl_CopyStatesFrom(stateBag, src->pStateBag);  // retail rdx = src->+0x28
         } else {
             Struct_140df3430_v10* parseControl;
             Struct_140df3430_v10* parseControlMemory;

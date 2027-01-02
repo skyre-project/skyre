@@ -3,14 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"
-
-namespace {
-// Struct_141147f70_off_1420BCE08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141147f70_off_1420BCE08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: GUESS (medium)
-};
-}
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 struct ArrData {
@@ -97,7 +90,7 @@ extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float targetDist /* src:
     arr.size = 0;
     if (static_cast<int32_t>(cap) >= 0) {
         typedef void (*FreeFn)(void***, void*, uint32_t);
-        FreeFn fn = *(FreeFn*)&((Struct_141147f70_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->bufFree[0];
+        FreeFn fn = *(FreeFn*)&((unsigned char*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)[0];
         fn(&hkContainerHeapAllocator_s_alloc, arr.data, (cap & 0x3FFFFFFFu) << 4);
     }
 

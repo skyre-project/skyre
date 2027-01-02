@@ -5,6 +5,7 @@
 // sub_1411b6600, 3 dwords at +0x40. Only caller sub_1408edbf0 (combat path setup). Written by cellfix4 from the retail
 // asm (was a trap stub; stepped over in aaaMarkers -> the 0x58 CombatPath copied a garbage array: huge alloc).
 #include <intrin.h>
+#include "types/_nested.h"
 
 namespace {
 // Struct_1408db320_e_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,17 +30,6 @@ struct Struct_1408db320_e {
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1408db320_e) == 0x50, "Struct_1408db320_e layout");
-}
-
-namespace {
-// Struct_1408db320_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408db320_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408db320_arr) == 0x18, "Struct_1408db320_arr layout");
 }
 
 namespace {
@@ -88,13 +78,13 @@ struct Functor {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1408db320(long long* self, const Struct_1408db320_src* src) {
     self[0] = 0;
-    Struct_1408db320_arr* arr = (Struct_1408db320_arr*)(self + 1);  // rsi
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)(self + 1);  // rsi
     BSTArrayHeapAllocator_ctor(arr);
-    BSTArrayBase_ctor(&arr->count);
+    BSTArrayBase_ctor(&arr->size);
     Functor reserveFunctor;
     reserveFunctor.vt = vtbl_1417e16e8;
     reserveFunctor.arr = arr;
-    BSTArrayBase_InitialReserve(&arr->count, &reserveFunctor, src->count, 0x50);
+    BSTArrayBase_InitialReserve(&arr->size, &reserveFunctor, src->count, 0x50);
     reserveFunctor.vt = vtbl_1417e1408;
     unsigned n = src->count;
     if (n) {
@@ -104,7 +94,7 @@ extern "C" void* sub_1408db320(long long* self, const Struct_1408db320_src* src)
             Functor f;
             f.vt = vtbl_1417e16e8;
             f.arr = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 0x50);
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 0x50);
             f.vt = vtbl_1417e1408;
             if (idx != 0xFFFFFFFFu) {
                 Struct_1408db320_d* d = (Struct_1408db320_d*)(*(char**)arr + (unsigned long long)idx * 0x50);

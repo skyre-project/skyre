@@ -482,9 +482,9 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD char SaveAnimation(BGSSaveGameBuffer* streamBuf /* src: GUESS (low) */);      // sub_1402fc3e0
     SKD_METHOD char LoadAnimation(BGSLoadGameBuffer* buf /* src: GUESS (medium) */);     // sub_1402fc5e0
     SKD_METHOD long long ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */);           // sub_1402fcb80
-    SKD_METHOD char PopulateGraphNodesToTarget(char* nodes__p /* src: GUESS (high) */);           // sub_1402fd4f0
+    __declspec(noinline) char PopulateGraphNodesToTarget(char* nodes__p /* src: GUESS (high) */);           // sub_1402fd4f0
     SKD_METHOD long long PostChangeAnimationManager(unsigned long long* graph1 /* src: GUESS (medium) */, void* graph2 /* src: GUESS (medium) */);           // sub_1402fd630
-    SKD_METHOD bool SetAnimationGraphManagerImpl(unsigned long long* manager /* src: GUESS (medium) */);           // sub_1402fd6a0
+    __declspec(noinline) bool SetAnimationGraphManagerImpl(unsigned long long* manager /* src: GUESS (medium) */);           // sub_1402fd6a0
     SKD_METHOD bool GetAnimationGraphManagerImpl(long long* outPtr /* src: GUESS (medium) */);           // sub_1402fd720
     SKD_METHOD char SetupAnimEventSinks(long long* animGraphPtr /* src: GUESS (medium) (smart pointer to BShkbAnimationGraph) */);           // sub_1402fd750
     SKD_METHOD void UpdateAnimation_RootDelays();       // sub_1402fdd30
@@ -498,7 +498,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD float GetFade(float add);                // sub_140300020
     SKD_METHOD void* GetOwnershipGlobal();              // sub_140300560
     SKD_METHOD int GetOwnershipRank();                  // sub_140300640
-    SKD_METHOD void SetOwner(TESForm* a /* src: GUESS (low) */); // sub_140300740
+    __declspec(noinline) void SetOwner(TESForm* a /* src: GUESS (low) */); // sub_140300740
     SKD_METHOD unsigned char IsAnOwner(long long* candidate /* src: GUESS (medium) */, char checkOwnership /* src: GUESS (medium) */, unsigned char defaultResult /* src: GUESS (medium) */); // sub_140300cf0
     SKD_METHOD void* AddTeleport();                     // sub_140300f80
     SKD_METHOD void* AddLock();                         // sub_140301160
@@ -511,7 +511,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD unsigned long ResetRecordsByKey();       // sub_1404420d0
     SKD_METHOD bool sub_140449940(long long* other__p /* src: GUESS (medium) */, float baseRadius /* src: GUESS (medium) */); // sub_140449940
     SKD_METHOD bool HasCollidableBody();                // sub_1405d54b0
-    SKD_METHOD unsigned long long UnloadWornItemEnchants(); // sub_1405d5b30
+    __declspec(noinline) void UnloadWornItemEnchants(); // sub_1405d5b30
     SKD_METHOD char RestoreRagDollData(Struct_14024b340* ragDollData /* src: GUESS (low) */); // sub_1402e6780
     SKD_METHOD unsigned int GetInventoryItemCount(char globalSlot /* src: GUESS (low) */, unsigned char slotArg /* src: GUESS (low) */); // sub_1402e8520
     SKD_METHOD void AttachWeapon(TESObjectWEAP* weapon /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_1402ef830
@@ -570,7 +570,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void SetFormFlags0x01000000(bool set);   // sub_1401e6560
     SKD_METHOD bool InitInventoryIfRequired(bool keep /* src: GUESS (medium) */); // sub_14022b060
     SKD_METHOD void** Destruct();                       // sub_1402dd6e0
-    SKD_METHOD TESObjectREFR* Construct(Struct_1407e16e0* unusedArg2 /* src: GUESS (low) */, Struct_1402cdb80* handleArg3 /* src: GUESS (low) */, Opaque_1402dd7d0_handleArg4* handleArg4 /* src: GUESS (low) */);           // sub_1402dd7d0
+    __declspec(noinline) TESObjectREFR* Construct(Struct_1407e16e0* unusedArg2 /* src: GUESS (low) */, Struct_1402cdb80* handleArg3 /* src: GUESS (low) */, Opaque_1402dd7d0_handleArg4* handleArg4 /* src: GUESS (low) */);           // sub_1402dd7d0
     SKD_METHOD void SetLastFinishedSequence(Opaque_140162670_sequence* apSequenceName /* name src: FO4_PDB */); // sub_1402dfa00
     SKD_METHOD void Speak(TESTopic* b);                 // sub_1402e0990
     SKD_METHOD void GatherHavokSaveData(Struct_1402e1700* out__p); // sub_1402e1700
@@ -581,7 +581,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void SetLightOff(unsigned char flag /* src: GUESS (medium) */); // sub_1402e3b80
     SKD_METHOD bool IsProceduralWater();                // sub_1402e3f50
     SKD_METHOD long long SetRefPersists(char attachFlag /* src: GUESS (medium) (b selects attach vs detach path) */);     // sub_1402e4b20
-    SKD_METHOD bool HasNonStartsEnabledAlias();         // sub_1402e5b20
+    __declspec(noinline) bool HasNonStartsEnabledAlias();         // sub_1402e5b20
     SKD_METHOD char GetOriginalOpenByDefaultState();    // sub_1402e64a0
     SKD_METHOD void* GetMapNameForLocation();           // sub_1402e64f0
     SKD_METHOD void EnsureStartingPosition();           // sub_1402e7310
@@ -673,7 +673,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void RefreshInventoryScripts(void* unusedParam2 /* src: GUESS (low) */, TESLevItem* unusedParam3 /* src: GUESS (low) */, void* unusedParam4 /* src: GUESS (low) */); // sub_1402e7400
     SKD_METHOD void SetLightNodesOn(void* refr__p, bool show /* src: GUESS (medium) */); // sub_1402e7640
     SKD_METHOD void* SetSpellEffectLight(NiPointLight* refHandle /* src: GUESS (low) */); // sub_1402e7700
-    SKD_METHOD void FindOverlappedCells(clib::BSScrapArray<void>* outList /* src: GUESS (medium) */);    // sub_1402f59b0
+    __declspec(noinline) void FindOverlappedCells(clib::BSScrapArray<void>* outList /* src: GUESS (medium) */);    // sub_1402f59b0
     SKD_METHOD bool GetEditorDead();                    // sub_1402e3c90
     SKD_METHOD char GetObstacle(void* arg2__p, void* arg3__p, void* arg4__p);           // sub_1402e3dc0
     __declspec(noinline) bool IsPromoted();                       // sub_1402e4f00

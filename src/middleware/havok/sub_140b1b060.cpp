@@ -1,6 +1,7 @@
 // name: hkbRealVariableSequencedData::update  // src: LE_MAP (matched by vtable slot 0x3 of hkbRealVariableSequencedData; the Fallout 4 name agrees)
 // sub_140b1b060: interpolates the keyed value at a local time, moving a forward-only cursor through the key list, and writes it into the character's float variable whose id is translated through the symbol maps.
 #include "types/hkbRealVariableSequencedData.h"
+#include "types/hkbSymbolIdMap.h"
 #include <cstddef>
 
 namespace {
@@ -55,9 +56,6 @@ struct Struct_140b1b060_context {
 static_assert(sizeof(Struct_140b1b060_context) == 0x8, "Struct_140b1b060_context layout");
 }
 
-// Opaque_140b1b060_localMap: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140b1b060_localMap;
-
 extern "C" int hkbSymbolIdMap_translateId(void* a, void* b, int c);  // 140af0420: hkbSymbolIdMap::translateId  // src: GUESS (confidence: medium) (from one map's own number by way of the external one to the other's)
 
 extern "C" void sub_140b1b060(hkbRealVariableSequencedData* self /* src: GUESS (high) */,
@@ -65,7 +63,7 @@ extern "C" void sub_140b1b060(hkbRealVariableSequencedData* self /* src: GUESS (
                               Struct_140b1b060_context* context /* src: GUESS (high) */,
                               float localTime /* src: GUESS (high) */,
                               int unusedA5 /* src: GUESS (high) (passed by the caller, never read) */,
-                              Opaque_140b1b060_localMap* localMap /* src: GUESS (high) */,
+                              hkbSymbolIdMap* localMap /* src: GUESS (high) */,
                               int* cursor /* src: GUESS (high) (index of the first key after the local time, only moves forward) */) {
     (void)sequence;
     (void)unusedA5;

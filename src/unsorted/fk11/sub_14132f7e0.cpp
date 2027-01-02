@@ -1,16 +1,8 @@
 // name: AsyncTaskCompletionHandler  // src: GUESS (confidence: low) (invokes std::function at ctx+0x40 with error code, bumps counter at ctx+0x6A0, then signals shared c)
 // sub_14132f7e0: async task completion handler with std::function callback and payload deleter
 #include <stdint.h>
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_14132f7e0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14132f7e0_ctrl {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14132f7e0_ctrl) == 0xC, "Struct_14132f7e0_ctrl layout");
-}
 
 namespace {
 // Struct_14132f7e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -118,10 +110,10 @@ extern "C" void sub_14132f7e0(Struct_14132f7e0_a1* owner /* src: GUESS (low) */,
         }
 
         SharedPtrPair sp = {nullptr, nullptr};
-        Struct_14132f7e0_ctrl* ctrl = (Struct_14132f7e0_ctrl*)owner->ctrl;
+        CountedObject* ctrl = (CountedObject*)owner->ctrl;
         if (ctrl) {
             _InterlockedIncrement((volatile long*)&ctrl->refCount);
-            ctrl = (Struct_14132f7e0_ctrl*)owner->ctrl;
+            ctrl = (CountedObject*)owner->ctrl;
         }
         sp.ptr = owner->context;
         sp.ctrl = ctrl;

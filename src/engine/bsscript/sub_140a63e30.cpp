@@ -79,8 +79,6 @@ struct Struct_140a63e30_nativeForceActive {
 static_assert(sizeof(Struct_140a63e30_nativeForceActive) == 0x58, "Struct_140a63e30_nativeForceActive layout");
 }
 
-// Opaque_140a63e30_tmp: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a63e30_tmp;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, bool isStatic, int np);  // 1414aa0f0
 extern "C" void** BSScript_TypeTraits_TESWeather_QTypeInfo(void** out, void* owner);  // 140a65050
 extern "C" void Papyrus_Weather_ReleaseOverride();  // 140a651b0
@@ -112,7 +110,7 @@ namespace {
 
 extern "C" long long sub_140a63e30(void** registrar /* src: GUESS (medium) */) {
     AutoMemContext scope(MC_VM_GAME);
-    Opaque_140a63e30_tmp* tmp;
+    BSScript__IVirtualMachine* tmp;
 
     {
         ALLOC(nativeReleaseOverride)  // src: GUESS (high) (name string "ReleaseOverride")

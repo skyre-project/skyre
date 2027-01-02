@@ -3,6 +3,7 @@
 // advances the pending state via the target's vtable, pops the stack counter and releases the owner flag.
 #include "mem_context.h"
 #include "types/Struct_140872dd0.h"
+#include "types/CombatBehaviorThread.h"
 #include "mem_tag_field_ref_release.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 
@@ -28,16 +29,6 @@ struct Struct_140872dd0_head {
 static_assert(sizeof(Struct_140872dd0_head) == 0x18, "Struct_140872dd0_head layout");
 }
 
-namespace {
-// Struct_140872dd0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140872dd0_owner {
-    unsigned char _pad_0[0x150];
-    unsigned int flags;  // 150  src: GUESS (low)
-    unsigned char _pad_154[0x4];
-    void* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140872dd0_owner) == 0x160, "Struct_140872dd0_owner layout");
-}
 extern "C" {
 void BSTSmallArray_Push_73bc0(void*, void*, unsigned int);
 void CombatBehaviorController_QueueThread(void*, void*);
@@ -85,7 +76,7 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
     self->unk140 = target;
     if (target != (CombatBehaviorTreeNodeObjectBase*)self->currentNode && !self->stackDepth) {
         self->currentNode = 0;
-        Struct_140872dd0_owner* owner = (Struct_140872dd0_owner*)self->unk160;  // src: GUESS (medium)
+        CombatBehaviorThread* owner = (CombatBehaviorThread*)self->unk160;  // src: GUESS (medium)
         if (owner) {
             unsigned flags = owner->flags & 0xfffffffe;  // src: GUESS (medium)
             owner->flags = flags;

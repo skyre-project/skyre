@@ -2,20 +2,13 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d19760: state update on a0+0x38==1 path; ref-count release via XADD, conditional vtable call on DAT_143275ae0.
 #include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASFnCall.h"
 #include "types/GString__DataDesc.h"
 #include "types/GASValue.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d19760_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d19760_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    long long stringManager;  // 4F8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d19760_ULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -84,7 +77,7 @@ extern "C" char sub_140d19760(GASFnCall* fnCall /* src: GUESS (medium) */) {
         unsigned int length = GASString_GetLength((long long*)&srcText);
         GString_EscapeSpecialHTML(unk00, length, &escaped);
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
-            ((Struct_140d19760_unkF0*)(((Struct_140d19760_unk30*)(long long)fnCall->Env)->globalContext))->stringManager,
+            (long long)((GASGlobalContext*)(((Struct_140d19760_unk30*)(long long)fnCall->Env)->globalContext))->StringManager,
             ((GString__DataDesc*)(escaped & ~3ULL))->Data,
             *(unsigned long long*)(escaped & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->RefCount;

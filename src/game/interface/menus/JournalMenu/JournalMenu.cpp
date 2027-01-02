@@ -1,6 +1,7 @@
 // JournalMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/JournalMenu.h
 #include "types/GFxMovieView.h"
+#include "types/UIMessageQueue.h"
 #include "types/GMemoryHeap.h"
 #include "types/JournalMenu.h"
 #include "types/UISaveLoadManager.h"
@@ -140,14 +141,6 @@ struct FxResponseArgs2 {
 }
 extern "C" char DAT_143258ec4[];
 namespace {
-// Struct_1409ac6d0_cameraState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409ac6d0_cameraState_2 {
-    unsigned char _pad_0[0xE0];
-    unsigned char isClosing[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409ac6d0_cameraState_2) == 0xE8, "Struct_1409ac6d0_cameraState_2 layout");
-}
-namespace {
 // Struct_1409ac6d0_slotPool_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ac6d0_slotPool_el {
     unsigned char menuName[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -163,15 +156,6 @@ struct Struct_1409ac6d0_cameraState {
     float cursorY;                        // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ac6d0_cameraState) == 0xE0, "Struct_1409ac6d0_cameraState layout");
-}
-namespace {
-// Struct_1409ac6d0_slotPool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409ac6d0_slotPool {
-    unsigned char _pad_0[0x8];
-    unsigned char messages[0x370];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
-    unsigned int slotCount;                // 378  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409ac6d0_slotPool) == 0x37C, "Struct_1409ac6d0_slotPool layout");
 }
 struct InterfaceStrings;
 struct MenuControls;
@@ -332,7 +316,7 @@ void JournalMenu::CloseMenu() {
     SKD_FN(1409ac6d0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
     Struct_1409ac6d0_cameraState* cameraState = (Struct_1409ac6d0_cameraState*)*(char**)&self->_handler;  // src: GUESS (medium)
-    if (cameraState && !*((char*)((Struct_1409ac6d0_cameraState_2*)cameraState)->isClosing)) {
+    if (cameraState && !*((char*)&((JournalMenu*)cameraState)->isClosing)) {
         Struct_1409112b0* slotSource = (Struct_1409112b0*)*(char**)&self->_args;  // src: GUESS (low)
         if ((slotSource->unk20 & 0x8F) == 3 && (slotSource->unk38 & 0x8F) == 3) {
             double sourceY = slotSource->unk40;  // src: GUESS (low)
@@ -341,8 +325,8 @@ void JournalMenu::CloseMenu() {
         }
         sub_14095f710((char*)g_pMenuControls, cameraState->cursorX, cameraState->cursorY);
         InterfaceStrings* srcRoot = g_pInterfaceStrings;  // src: GUESS (low)
-        Struct_1409ac6d0_slotPool* slotPool = (Struct_1409ac6d0_slotPool*)g_pUIMessageQueue;  // src: GUESS (medium)
-        unsigned slotCount = slotPool->slotCount;  // src: GUESS (medium)
+        UIMessageQueue* slotPool = (UIMessageQueue*)g_pUIMessageQueue;  // src: GUESS (medium)
+        unsigned slotCount = slotPool->poolUsed;  // src: GUESS (medium)
         if (slotCount < 0x40) {
             Struct_1409ac6d0_pendingObj* newSlot = &((Struct_1409ac6d0_pendingObj*)slotPool)[((unsigned long long)slotCount + 0x1C)];  // src: GUESS (medium)
             // BSFixedString::operator= on the new slot's name field
@@ -350,9 +334,9 @@ void JournalMenu::CloseMenu() {
             newSlot->messageType = 3;
             newSlot->payload = 0;
             newSlot->isPooled = 1;
-            Opaque_1409ac6d0_slotRef* slotRef = (Opaque_1409ac6d0_slotRef*)((Struct_1409ac6d0_slotPool_el*)slotPool)[((unsigned long long)slotPool->slotCount + 0x1C)].menuName;  // src: GUESS (low)
+            Opaque_1409ac6d0_slotRef* slotRef = (Opaque_1409ac6d0_slotRef*)((Struct_1409ac6d0_slotPool_el*)slotPool)[((unsigned long long)slotPool->poolUsed + 0x1C)].menuName;  // src: GUESS (low)
             ((BSTCommonStaticMessageQueue*)&slotPool->messages)->Push(&slotRef);  // src: GUESS (confidence: medium) (read off the code: vcall BSTCommonStaticMessageQueue)
-            ++*(int*)&slotPool->slotCount;
+            ++*(int*)&slotPool->poolUsed;
         } else {
             // Pool is full: fall back to a fresh allocation via MemoryManager
             Struct_1409ac6d0_pendingObj* allocSlot = (Struct_1409ac6d0_pendingObj*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)  // MemoryManager::GetThreadScrapHeap
@@ -381,7 +365,7 @@ void JournalMenu::CloseMenu() {
                 }
             }
         }
-        *((char*)((Struct_1409ac6d0_cameraState_2*)cameraState)->isClosing) = 1;
+        *((char*)&((JournalMenu*)cameraState)->isClosing) = 1;
     }
 }
 

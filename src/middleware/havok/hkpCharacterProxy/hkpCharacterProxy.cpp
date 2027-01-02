@@ -1,6 +1,7 @@
 // hkpCharacterProxy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpCharacterProxy.h
 #include "types/hkpMotion.h"
+#include "types/hkpEntity.h"
 #include "types/hkpCharacterProxy.h"
 #include <xmmintrin.h>
 #include "types/hkpWorldObject.h"
@@ -85,30 +86,6 @@ struct Struct_140ba0bb0_ent {
     char ownerType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba0bb0_ent) == 0x29, "Struct_140ba0bb0_ent layout");
-}
-
-namespace {
-// Struct_140ba0ff0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ba0ff0_this {
-    unsigned char _pad_0[0x10];
-    unsigned char entityListener[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ba0ff0_this) == 0x18, "Struct_140ba0ff0_this layout");
-}
-
-namespace {
-// Struct_140b9ffa0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b9ffa0_v18 {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x10];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char motionType;               // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x5F];
-    unsigned char centerOfMass[0x6C];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float inverseMass;                       // 22C  src: GUESS (low)
-    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b9ffa0_v18) == 0x248, "Struct_140b9ffa0_v18 layout");
 }
 
 namespace {
@@ -264,9 +241,9 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
             }
         }
         if ((!hasTrigger || ((Struct_140b9ffa0_a4*)triggerInfo)->remainingSlots) && unk30->broadPhaseType == 1) {
-            Struct_140b9ffa0_v18* body = (Struct_140b9ffa0_v18*)((char*)unk30 + unk30->ownerOffset);
+            hkpEntity* body = (hkpEntity*)((char*)unk30 + unk30->ownerOffset);
             if (body) {
-                if ((unsigned char)(body->motionType - 4) > 1) {
+                if ((unsigned char)(body->motion.type - 4) > 1) {
                     char* unk150 = (char*)&body->motion;
                     Contact c;
                     c.p = *(const __m128*)rec;
@@ -274,15 +251,15 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                     __m128 contactNormal = *(const __m128*)&rec->normal;
                     c.n = contactNormal;
                     c.body = (char*)body;
-                    __m128 leverArm = _mm_sub_ps(c.p, *(const __m128*)&body->centerOfMass);
-                    __m128 q = *(const __m128*)&body->angularVelocity;
+                    __m128 leverArm = _mm_sub_ps(c.p, *(const __m128*)&body->motion.motionState.sweptTransform.centerOfMass1);
+                    __m128 q = *(const __m128*)&body->motion.angularVelocity;
                     __m128 velocityProduct = _mm_mul_ps(
                         _mm_sub_ps(
                             _mm_add_ps(
                                 _mm_sub_ps(
                                     _mm_mul_ps(_mm_shuffle_ps(q, q, 0xC9), _mm_shuffle_ps(leverArm, leverArm, 0xD2)),
                                     _mm_mul_ps(_mm_shuffle_ps(q, q, 0xD2), _mm_shuffle_ps(leverArm, leverArm, 0xC9))),
-                                (*(const __m128*)&body->linearVelocity)),
+                                (*(const __m128*)&body->motion.linearVelocity)),
                             *(const __m128*)&this->velocity.x),
                         contactNormal);
                     float approachVelocity = dot3(velocityProduct);
@@ -295,11 +272,11 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                     __m128 totalImpulse = _mm_setzero_ps();
                     if (impulse >= 0.0f) {
                         c.impulse = 0;
-                        c.v44 = body->inverseMass;
+                        c.v44 = body->motion.inertiaAndMassInv.w;
                     } else {
                         __m128 columns[3];
                         ((hkpMotion*)unk150)->getInertiaInvWorld((void*)columns);
-                        __m128 armFromCenter = _mm_sub_ps(c.p, *(const __m128*)&body->centerOfMass);
+                        __m128 armFromCenter = _mm_sub_ps(c.p, *(const __m128*)&body->motion.motionState.sweptTransform.centerOfMass1);
                         __m128 armCross = _mm_sub_ps(
                             _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xD2), _mm_shuffle_ps(armFromCenter, armFromCenter, 0xC9)),
                             _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xC9), _mm_shuffle_ps(armFromCenter, armFromCenter, 0xD2)));
@@ -307,7 +284,7 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                         hkMatrix3_TransformVector(&inertiaProduct, columns, &armCross);
                         float d = dot3(_mm_mul_ps(inertiaProduct, armCross));
                         c.v44 = d;
-                        float unk22C = body->inverseMass;
+                        float unk22C = body->motion.inertiaAndMassInv.w;
                         impulse = impulse / (unk22C + d);
                         c.v44 = unk22C + d;
                         float lim = -(this->characterStrength * ((Struct_140b9ffa0_a2*)object)->deltaTime);
@@ -556,7 +533,7 @@ void hkpCharacterProxy::processTriggerVolumes(uintptr_t* volumes /* src: GUESS (
             }
             if ((*(unsigned char*)volumes & 1) == 0) {
                 if (this)
-                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
+                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->rigidBody, &static_cast<hkpEntityListener&>(*this));
                 else
                     ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->rigidBody, 0);
                 rr = 2;
@@ -574,7 +551,7 @@ void hkpCharacterProxy::processTriggerVolumes(uintptr_t* volumes /* src: GUESS (
                 arr.data[arr.count] = (void*)volume;
                 arr.count++;
                 if (this)
-                    hkpEntity_addEntityListener(volume->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
+                    hkpEntity_addEntityListener(volume->rigidBody, &static_cast<hkpEntityListener&>(*this));
                 else
                     hkpEntity_addEntityListener(volume->rigidBody, 0);
                 rr = 1;
@@ -594,7 +571,7 @@ L29:
     cnt = this->overlappingTriggerVolumes.size;
     for (i = 0; i < cnt; i++) {
         tab = (void**)this->overlappingTriggerVolumes.data;
-        ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(((Struct_140ba0ff0_i*)tab[i])->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
+        ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(((Struct_140ba0ff0_i*)tab[i])->rigidBody, &static_cast<hkpEntityListener&>(*this));
         tab = (void**)this->overlappingTriggerVolumes.data;
         o = (char*)tab[i];
         (*(void (**)(void*, char*, int))(*(char**)o + 0x18))(o, (char*)this, 2);

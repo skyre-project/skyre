@@ -6,6 +6,7 @@
 //   * walk the 0xb6-entry type mask table (DAT_142076db0): every type whose mask intersects state+0x44 (and, unless
 //     the reference allows it, isn't flagged bit 30) is removed from the list -- except 0x2c/0x2d/0x48/0x53/0x5c/0x8c.
 #include "types/NiRefObject.h"
+#include "types/ExtraPersistentCell.h"
 #include "polymorphic_object.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/ExtraItemDropper.h"
@@ -17,14 +18,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1401793e0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401793e0_arr {
-    unsigned char _pad_0[0x10];
-    unsigned char droppedItems[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401793e0_arr) == 0x18, "Struct_1401793e0_arr layout");
-}
 struct TESDataHandler;
 
 extern "C" {
@@ -110,9 +103,9 @@ extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
             BSPointerHandleManagerInterface_GetSmartPointer(handle, &back);
             if (back != 0)
                 DropRef((char*)back);
-            Struct_1401793e0_arr* arr;
-            if (back != 0 && (arr = (Struct_1401793e0_arr*)BaseExtraList_GetExtraByType(ow + 0x70, 0x39)) != 0) {
-                BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(&arr->droppedItems, handle, 0, 0);
+            ExtraPersistentCell* arr;
+            if (back != 0 && (arr = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(ow + 0x70, 0x39)) != 0) {
+                BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(&arr->persistentCell, handle, 0, 0);
                 if (FLD<long long>(arr, 0x18) == 0 && FLD<int>(arr, 0x10) == 0)
                     ExtraDataList_RemoveExtra(ow + 0x70, arr, 1);
             }

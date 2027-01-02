@@ -12,7 +12,6 @@ extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1404f9620  name: PathingRequestStopMoving::PathingRequestStopMoving  // src: LE_MAP (??0PathingRequestStopMoving@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1404f9620 -- PathingRequestStopMoving constructor.
 PathingRequestStopMoving* PathingRequestStopMoving::Construct() {
     SKD_FN(1404f9620);
     this->Construct_1404e3260();
@@ -36,7 +35,7 @@ int PathingRequestStopMoving::GetType_1404f9670() {
 }
 
 // sub_1404f96f0  name: PathingRequestStopMoving::~PathingRequestStopMoving  // src: GUESS (confidence: high) (vtable slot 0 of PathingRequestStopMoving; calls base destructor then frees self when flags&1)
-// sub_1404f96f0: calls sub_1404e3290(this); if (flags & 1) sub_1415a743c(this, 0x100); returns this.
+// sub_1404f96f0: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestStopMoving* PathingRequestStopMoving::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404f96f0);
     PathingRequest_dtor(this);  // src: GUESS (low)

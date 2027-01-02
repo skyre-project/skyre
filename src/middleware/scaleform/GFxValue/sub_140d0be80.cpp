@@ -4,6 +4,7 @@
 // masked 26-bit count; type 6 resolves a lazily-bound handle through its vtbl and may promote the
 // result to a type-8 value; kinds 8/0xc also forward the secondary link via sub_140d17890).
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140d0be80_o: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,15 +24,6 @@ struct Struct_140d0be80_unk08 {
     void* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0be80_unk08) == 0x28, "Struct_140d0be80_unk08 layout");
-}
-
-namespace {
-// Struct_140d0be80_a: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d0be80_a {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0be80_a) == 0x14, "Struct_140d0be80_a layout");
 }
 
 namespace {
@@ -87,8 +79,8 @@ extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
         }
         *(unsigned char*)dst = 8;
         struct Tmp {
-            Struct_140d0be80_a* a;
-            Struct_140d0be80_a* b;
+            GRefCountBaseGC_323* a;
+            GRefCountBaseGC_323* b;
             unsigned char fl;
         } tmp;
         typedef long long* (*ResFn)(void*, void*);
@@ -99,13 +91,13 @@ extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
         if (a) MaskedInc(a);
         dst->localFrame = 0;
         if (r->localFrame != 0) GASFunctionRefBase_SetLocalFrame(slot, (void*)r->localFrame, r->isWeakFrame & 1);
-        if ((tmp.fl & 2) == 0 && tmp.a != 0 && (tmp.a->refCount & 0x3ffffffu) != 0) {
-            tmp.a->refCount -= 1;
+        if ((tmp.fl & 2) == 0 && tmp.a != 0 && (tmp.a->RefCount & 0x3ffffffu) != 0) {
+            tmp.a->RefCount -= 1;
             GRefCountBaseGC_323_ReleaseInternal(tmp.a);
         }
         tmp.a = 0;
-        if ((tmp.fl & 1) == 0 && tmp.b != 0 && (tmp.b->refCount & 0x3ffffffu) != 0) {
-            tmp.b->refCount -= 1;
+        if ((tmp.fl & 1) == 0 && tmp.b != 0 && (tmp.b->RefCount & 0x3ffffffu) != 0) {
+            tmp.b->RefCount -= 1;
             GRefCountBaseGC_323_ReleaseInternal(tmp.b);
         }
         return;

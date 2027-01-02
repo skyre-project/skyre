@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPath.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -27,24 +28,6 @@ struct Struct_ObjRel_p {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_14085eb50_shared: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085eb50_shared {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085eb50_shared) == 0xC, "Struct_14085eb50_shared layout");
-}
-
-namespace {
-// Struct_14085e9a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14085e9a0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085e9a0_obj) == 0x10, "Struct_14085e9a0_obj layout");
 }
 
 namespace {
@@ -205,7 +188,7 @@ long long CombatPathT_Generic_FindTargetLocation_Standard_Ref::LoadGame_14085e6f
         char* oldRef = (char*)this->request;  // src: GUESS (medium)
         if (newRef != oldRef) {
             if (newRef) _InterlockedIncrement((volatile long*)(newRef + 8));
-            this->request = newRef;
+            this->request = (CombatPathingRequest*)newRef;
             if (oldRef && _InterlockedExchangeAdd((volatile long*)(oldRef + 8), -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
@@ -249,7 +232,6 @@ void CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdateState_14085e850(
 }
 // sub_14085e8c0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationRef>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14085e8c0: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_FindTargetLocation_Standard_Ref::RefreshTargetRef_14085e8c0() {
     SKD_FN(14085e8c0);
     ObjRel g;  // src: GUESS (low) (owns the object to release on exit)
@@ -296,10 +278,10 @@ unsigned int CombatPathT_Generic_FindTargetLocation_Standard_Ref::TryResolveDest
     SKD_FN(14085e9a0);
     RefGuard g;  // src: GUESS (low) scope guard releasing the out-ref on return
     g.p = nullptr;
-    Struct_14085e9a0_obj* obj = (Struct_14085e9a0_obj*)this->request;  // src: GUESS (medium) ref-counted object at +0x38
+    CombatPathingRequest* obj = this->request;  // src: GUESS (medium) ref-counted object at +0x38
     void* outRef = obj;  // src: GUESS (medium) out-ref passed to the lookup
     if (obj)
-        _InterlockedIncrement((volatile long*)obj->refCount);
+        _InterlockedIncrement((volatile long*)&obj->_refCount);
     bool found = CombatPathManager_QueueRequest(CombatPathManager_pInstance, this, &outRef);  // src: GUESS (medium) lookup result
     g.p = outRef;
     return (unsigned int)(bool)(found);
@@ -333,7 +315,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdatePathingRequest_
         return this->request;
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return request;  // ((char*)this): GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldRequest)->_refCount, -1) == 1)
@@ -372,7 +354,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
         clone->shared = srcReq->shared;
         {
             // Refcounted pointer at +0x138: take a reference on the shared object (refcount at +8).
-            Struct_14085eb50_shared* shared = (Struct_14085eb50_shared*)srcReq->shared;  // src: GUESS (low)
+            CountedObject* shared = (CountedObject*)srcReq->shared;  // src: GUESS (low)
             if (shared)
                 _InterlockedIncrement((volatile long*)&shared->refCount);
             clone->shared = shared;
@@ -387,7 +369,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
         return this->request;
     if (clone)
         _InterlockedIncrement((volatile long*)&clone->refCount);
-    this->request = clone;
+    this->request = (CombatPathingRequest*)clone;
     if (!oldReq)
         return clone;  // src: GUESS (low)
     // Release the old request; the last reference calls its vtable destructor.

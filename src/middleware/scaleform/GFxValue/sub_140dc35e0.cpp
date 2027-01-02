@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Refcounted-slot update: sets *(a1+8) to -1.0 state, resolves slot via a1+0x30 and releases/forwards its ref.
 #include "types/GASValue.h"
+#include "types/GASFnCall.h"
+#include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
@@ -32,28 +34,6 @@ static_assert(sizeof(Struct_140dc35e0_unk00) == 0x300, "Struct_140dc35e0_unk00 l
 }
 
 namespace {
-// Struct_140dc35e0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc35e0_v4 {
-    unsigned char _pad_0[0xF0];
-    Struct_140dc35e0_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
-};
-static_assert(sizeof(Struct_140dc35e0_v4) == 0xF8, "Struct_140dc35e0_v4 layout");
-}
-
-namespace {
-// Struct_140dc35e0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
-struct Struct_140dc35e0_a1 {
-    unsigned char _pad_0[0x8];
-    char* Result;  // 08
-    unsigned char _pad_10[0x20];
-    char* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140dc35e0_a1) == 0x40, "Struct_140dc35e0_a1 layout");
-}
-
-namespace {
 // Struct_140dc35e0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc35e0_v10 {
     int refCount;  // 00  src: GUESS (medium)
@@ -81,7 +61,7 @@ extern "C" void GASValue_SetNumber(char* a, double d);  // 140d2e430
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (medium) */) {
+extern "C" long long sub_140dc35e0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     long long result;
     GASValue* unk08 = (GASValue*)fnCall->Result;
     if (unk08->T >= 5)
@@ -89,14 +69,14 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
     result = 0xBFF0000000000000ULL;
     unk08->T = 3;
     *(unsigned long long*)&unk08->payload = 0xBFF0000000000000ULL;
-    Struct_140dc35e0_v4* unk30 = (Struct_140dc35e0_v4*)fnCall->Env;
+    GASEnvironment* unk30 = fnCall->Env;
     if (unk30) {
         char* movieBase = (char*)unk30;
         unsigned int controllerIndex = 0;
-        if (unk30->StringContext_pContext->unk558 == 1 && fnCall->NArgs >= 1) {
+        if (((Struct_140dc35e0_unkF0 *)unk30->StringContext_pContext)->unk558 == 1 && fnCall->NArgs >= 1) {
             char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
             unsigned int indexValue = ((unsigned int (*)(char*, char*))GASValue_ToUInt32)(argumentSlot, (char*)unk30);
-            movieBase = fnCall->Env;
+            movieBase = (char *)fnCall->Env;
             controllerIndex = indexValue;
         }
         result = ((long long (*)(char*))GASEnvironment_GetMovieRoot)(movieBase);
@@ -111,7 +91,7 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
                 GRefCountNTSImpl_Release((char*)focusedCharacter);
                 if ((*(unsigned int (**)(void*))(focusedCharacter->vtbl)->unk160)(focusedCharacter) == 4) {
                     long long x = (*(long long (**)(void*))(focusedCharacter->vtbl)->unk2F8)(focusedCharacter);
-                    GASValue_SetNumber(fnCall->Result, x);
+                    GASValue_SetNumber((char *)fnCall->Result, x);
                 }
                 return GRefCountNTSImpl_Release((char*)focusedCharacter);
             } else {

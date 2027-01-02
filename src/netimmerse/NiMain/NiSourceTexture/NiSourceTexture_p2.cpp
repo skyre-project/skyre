@@ -2,19 +2,12 @@
 // Layout: types/NiSourceTexture.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiSourceTexture.cpp.
 #include "types/NiObject.h"
+#include "types/NiTexture.h"
 #include "types/NiSourceTexture.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct NiObject;
 
-namespace {
-// Struct_140ef3c00_DAT_14331d888: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ef3c00_DAT_14331d888 {
-    unsigned char _pad_0[0x38];
-    char* next;  // 38  src: GUESS (low) (field of NiTexture)
-};
-static_assert(sizeof(Struct_140ef3c00_DAT_14331d888) == 0x40, "Struct_140ef3c00_DAT_14331d888 layout");
-}
 extern "C" NiObject* NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_141a48e48[];
 extern "C" char vtbl_141a48fa8[];
@@ -37,7 +30,7 @@ NiSourceTexture* NiSourceTexture::Construct() {
     EnterCriticalSection(g_NiSourceTexture_ctor_data);
     if (g_pNiTexture == 0) g_pNiTexture = (char*)this;
     if (g_pNiSourceTexture != 0) {
-        ((Struct_140ef3c00_DAT_14331d888*)g_pNiSourceTexture)->next = (char*)this;
+        ((NiTexture*)g_pNiSourceTexture)->next = (NiTexture *)(char*)this;
         this->prev = (NiTexture*)g_pNiSourceTexture;
     } else {
         this->prev = nullptr;

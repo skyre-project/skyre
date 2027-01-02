@@ -3,6 +3,7 @@
 // at 0x1A0, a copy of the callback (told the operation's number), the value at `unk4` and the 16 bytes at `values`.
 // `result` gets the task's operation, the library's queue gets the task. Returns `result`. The allocation is not checked.
 #include "bnet_b_async_operation.h"
+#include "polymorphic_object.h"
 #include "bnet_callback.h"
 #include "bnet_library_task.h"
 #include "global_names.h"  // global names
@@ -14,14 +15,9 @@ struct Struct_14147c140_values {
     unsigned long long unk08;           // 08
 };
 
-// Struct_14147c140_callback: an object that makes a copy of itself (bnet::Callback); src: SHAPE
-struct Struct_14147c140_callback;
 struct Struct_14147c140_callbackVtbl {
     void* slots00[3];                   // 00
-    bnet::OwnedPointer* (*Clone)(const Struct_14147c140_callback* self, bnet::OwnedPointer* result);  // 18
-};
-struct Struct_14147c140_callback {
-    const Struct_14147c140_callbackVtbl* vtbl;  // 00
+    bnet::OwnedPointer* (*Clone)(const PolymorphicObject* self, bnet::OwnedPointer* result);  // 18
 };
 
 // Struct_14147c140_task: src: SHAPE
@@ -66,7 +62,7 @@ extern "C" void bnet_DeleteObject_79020(void* task);  // 141479020: deletes a ta
 
 extern "C" bnet_task::Operation* sub_14147c140(Struct_14147c140_self* self /* src: GUESS (high) */, bnet_task::Operation* result /* src: GUESS (high) */,
                                                const Struct_14147c140_values* values /* src: GUESS (medium) */, const unsigned long long* unk4 /* src: GUESS (low) */,
-                                               const Struct_14147c140_callback* callback /* src: GUESS (medium) */) {
+                                               const PolymorphicObject* callback /* src: GUESS (medium) */) {
     Struct_14147c140_library* library = *self->library;  // src: GUESS (high)
     Struct_14147c140_task* task = (Struct_14147c140_task*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_14147c140_task));  // src: GUESS (high)
     void* unk1A0 = library->unk1A0;  // src: GUESS (high)
@@ -77,7 +73,7 @@ extern "C" bnet_task::Operation* sub_14147c140(Struct_14147c140_self* self /* sr
     task->vtbl = bnet_Socket_SendOperation_vftable;
     task->operation.vtbl = bnet_Socket_SendOperation_vftable_for_Observable;
     task->unk40 = unk1A0;
-    callback->vtbl->Clone(callback, &task->callback);
+    (*(const Struct_14147c140_callbackVtbl *const*)callback)->Clone(callback, &task->callback);
     task->unk58 = *unk4;
     task->unk60 = false;
     task->values = *values;

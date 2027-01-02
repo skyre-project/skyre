@@ -1,5 +1,6 @@
 // name: hkVectorN::length  // src: HAVOK_SDK (declared in hkVectorN.h; the root of lengthSquared)
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 // sqrt of the vector returned by sub_140c462f0, broadcast lane 0 into *a2, return a2.
 #include <xmmintrin.h>

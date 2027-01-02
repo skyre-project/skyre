@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d66970: lazy-create 0x70-byte record at this+0x340, set float at +8, flag |=2, self-pointer at +0x58, return rec+8.
 #include "types/GMemoryHeap.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/Struct_140d66970.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
-
-namespace {
-// Struct_140d66970_unk258: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d66970_unk258 {
-    unsigned char _pad_0[0x4F8];
-    void* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d66970_unk258) == 0x500, "Struct_140d66970_unk258 layout");
-}
 
 namespace {
 // Struct_140d66970_unk340: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,16 +15,6 @@ struct Struct_140d66970_unk340 {
     unsigned char presentFlags;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66970_unk340) == 0x6D, "Struct_140d66970_unk340 layout");
-}
-
-namespace {
-// Struct_140d66970_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66970_v4 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d66970_v4) == 0x18, "Struct_140d66970_v4 layout");
 }
 
 namespace {
@@ -57,9 +40,9 @@ extern "C" long long sub_140d66970(GFxSprite* self, float count) {
         GMemoryHeap* obj = (GMemoryHeap*)self->pRoot->pHeap;
         userData = (Struct_140d66970_v2*)obj->vtbl->Alloc_A(obj, 0x70, 0);
         if (userData) {
-            Struct_140d66970_v4* stringNode = (Struct_140d66970_v4*)GASStringManager_CreateStringNode_09c80(((Struct_140d66970_unk258*)self->ASEnvironment_StringContext_pContext)->stringManager, 0);
+            GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(((GASGlobalContext*)self->ASEnvironment_StringContext_pContext)->StringManager, 0);
             userData->stringNode = stringNode;
-            ++stringNode->refCount;
+            ++stringNode->RefCount;
             *(int*)&userData->numberValue = 0;
             userData->unk50 = 0;
             userData->numberPointer = 0;

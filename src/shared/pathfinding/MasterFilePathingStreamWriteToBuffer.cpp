@@ -15,15 +15,6 @@ struct Struct_1404e45b0_unk00 {
 };
 static_assert(sizeof(Struct_1404e45b0_unk00) == 0x28, "Struct_1404e45b0_unk00 layout");
 }
-namespace {
-// Struct_1404e45b0_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404e45b0_writer {
-    Struct_1404e45b0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* writeCursor;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e45b0_writer) == 0x18, "Struct_1404e45b0_writer layout");
-}
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 extern "C" long long BSFixedString_length(void* self);
 
@@ -43,13 +34,12 @@ unsigned int MasterFilePathingStreamWriteToBuffer::GetType() {
 // Calls sub_140eb1380 for a count, invokes vtable slot 4, copies count bytes to a1[2], advances it, returns 1.
 char MasterFilePathingStreamWriteToBuffer::DoWrite(const void** stream /* src: GUESS (medium) */) {
     SKD_FN(1404e45b0);
-    Struct_1404e45b0_writer* writer /* src: GUESS (medium) */ = (Struct_1404e45b0_writer*)this;
     unsigned int count = BSFixedString_length(stream);  // src: GUESS (medium)
     // vtable slot 4 (0x20) of the writer is called with the count before the copy
-    (*(void (**)(void*, unsigned int))(writer->vtbl)->unk20)(writer, count);
+    (*(void (**)(void*, unsigned int))((Struct_1404e45b0_unk00*)this->vtbl)->unk20)(this, count);
     if (count) {
-        crt_memcpy_s_0c240(writer->writeCursor, count, *stream, count);
-        writer->writeCursor = (char*)writer->writeCursor + count;
+        crt_memcpy_s_0c240(this->writeCursor, count, *stream, count);
+        this->writeCursor = (char*)this->writeCursor + count;
     }
     return 1;
 }

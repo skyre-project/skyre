@@ -128,7 +128,8 @@ struct bhkWorld : public bhkSerializable {
     // flat union member was: const bhkWorld_vtbl* vtbl;                    // classhdr: vtable access
 
     uint8_t pendingActions[800];              // 20  std::uint8_t [0x320]  // src: GUESS (confidence: high) (queue of 100 action pointers, sized by the pending action count)
-    uint8_t pendingConstraintsAndRemovals[25600]; // 340  std::uint8_t [0x6400]  // src: GUESS (confidence: medium) (200 queued constraints at the start, then 3000 entity removals from 0x980)
+    unsigned char pendingConstraintsAndRemovals[0x640];// 340  std::uint8_t [0x6400]  // src: GUESS (confidence: medium) (200 queued constraints at the start, then 3000 entity removals from 0x980)
+    unsigned char pendingRemoveEntities[0x5DC0];// 980  src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t pendingAddEntities[24000];        // 6740  std::uint8_t [0x5DC0]  // src: GUESS (confidence: high) (3000 entity pointers queued by Add while batching)
     clib::BSTArray<void*> pendingAddPhantoms; // C500  BSTArray<void*>  // src: GUESS (confidence: high) (phantoms queued while batching, then added with addPhantomBatch)
     clib::BSTArray<void*> pendingRemovePhantoms; // C518  BSTArray<void*>  // src: GUESS (confidence: high) (phantoms queued by RemovePhantom, removed in a batch by ReleasePendingObjects)

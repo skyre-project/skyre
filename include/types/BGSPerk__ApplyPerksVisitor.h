@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/PerkRankVisitor.h"
 
+struct Actor;
 struct BGSPerk__ApplyPerksVisitor;
 
 struct Struct_140397ab0;  // classhdr: method type
@@ -22,6 +23,7 @@ struct BGSPerk__ApplyPerksVisitor_vtbl {
 static_assert(sizeof(BGSPerk__ApplyPerksVisitor_vtbl) == 0x8, "BGSPerk__ApplyPerksVisitor vtable");
 
 struct BGSPerk__ApplyPerksVisitor : public PerkRankVisitor {
+    Actor* owner;                             // 08  src: FO4_PDB (confidence: medium) BGSPerk::ApplyPerksVisitor::pOwner
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSPerk__ApplyPerksVisitor();       // slot 000
 
@@ -31,4 +33,4 @@ struct BGSPerk__ApplyPerksVisitor : public PerkRankVisitor {
     SKD_METHOD int VisitEntry(Struct_140397ab0* apPerkRankData /* name src: FO4_PDB */); // sub_140397ab0
 };
 
-static_assert(sizeof(BGSPerk__ApplyPerksVisitor) == 0x8, "BGSPerk__ApplyPerksVisitor layout");
+static_assert(sizeof(BGSPerk__ApplyPerksVisitor) == 0x10, "BGSPerk__ApplyPerksVisitor layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read

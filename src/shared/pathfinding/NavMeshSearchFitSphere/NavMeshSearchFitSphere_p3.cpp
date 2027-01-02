@@ -2,6 +2,7 @@
 // Layout: types/NavMeshSearchFitSphere.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NavMeshSearchFitSphere.cpp.
 #include "types/NavMeshSearchFitSphere.h"
+#include "types/BSPathingLocation.h"
 #include "types/BSWin32TaskletManager.h"
 #include "types/BSNavmesh.h"
 #include <intrin.h>
@@ -15,8 +16,6 @@ struct Struct_1404eaa20_data_el {
 };
 static_assert(sizeof(Struct_1404eaa20_data_el) == 0x20, "Struct_1404eaa20_data_el layout");
 }
-// Opaque_1404eaa20_outLoc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404eaa20_outLoc;
 // Opaque_1404eaa20_user: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404eaa20_user;
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(void*);  // 1411b70b0
@@ -146,7 +145,7 @@ bool NavMeshSearchFitSphere::FindClosestLocationForSphere(void* loc__p, float ra
     SKD_FN(1404eaa20);
     Search* self = (Search*)this;
     Pt* loc = (Pt*)loc__p;
-    Opaque_1404eaa20_outLoc* outLoc = (Opaque_1404eaa20_outLoc*)outLoc__p;
+    BSPathingLocation* outLoc = (BSPathingLocation*)outLoc__p;
     Opaque_1404eaa20_user* user = (Opaque_1404eaa20_user*)user__p;
     bool found = false;
     self->center.x = loc->x;

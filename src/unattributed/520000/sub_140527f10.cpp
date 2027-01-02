@@ -2,6 +2,7 @@
 // Setter: propagates a2->[8] into this/child/subobject fields and calls sub_140ee0930.
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/BSGeometry.h"
 struct NiAVObject;
 struct NiUpdateData;
 
@@ -36,15 +37,6 @@ static_assert(sizeof(Struct_140527f10_sibling) == 0x28, "Struct_140527f10_siblin
 namespace {
 struct Struct_140527f10_node;
 }
-namespace {
-// Struct_140527f10_subobjRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140527f10_subobjRoot {
-    unsigned char _pad_0[0x128];
-    Struct_140527f10_node* shaderProperty;  // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140527f10_subobjRoot) == 0x130, "Struct_140527f10_subobjRoot layout");
-}
-
 namespace {
 struct Struct_140527f10_subobj;
 }
@@ -122,9 +114,9 @@ extern "C" void sub_140527f10(Struct_140527f10_self* selfRef /* src: GUESS (medi
             subobj->positionX = oldX;
             subobj->positionY = oldY;
             subobj->positionZ = newZ;
-            Struct_140527f10_subobjRoot* subobjRoot = (Struct_140527f10_subobjRoot*)(*(void* (**)(void*))(subobj->unk00)->unk38)(subobj);  // src: GUESS (low) virtual slot 7 result
+            BSGeometry* subobjRoot = (BSGeometry*)(*(void* (**)(void*))(subobj->unk00)->unk38)(subobj);  // src: GUESS (low) virtual slot 7 result
             if (subobjRoot) {
-                Struct_140527f10_node* node = subobjRoot->shaderProperty;  // src: GUESS (low) node at +0x128
+                Struct_140527f10_node* node = (Struct_140527f10_node *)subobjRoot->shaderProperty;  // src: GUESS (low) node at +0x128
                 if (node) {
                     // only update the node when its vtable query matches the known singleton
                     if ((*(void* (**)(void*))(node->vtbl)->unk10)(node) == (void*)g_SetShaderPropertyValueRecursive_data)

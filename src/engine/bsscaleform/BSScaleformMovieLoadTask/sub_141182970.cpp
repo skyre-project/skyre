@@ -8,12 +8,10 @@
 // -1), reads its two extents (sub_140e4de60 / sub_140e4dea0), then tears the temporaries down.
 // No C++ EH frame in retail -- all releases are explicit.
 #include "types/GMemoryHeap.h"
+#include "types/GFxTextDocView.h"
 #include "types/Struct_141181360.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-// Opaque_141182970_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141182970_obj;
 
 // Opaque_141182970_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141182970_owner;
@@ -110,7 +108,7 @@ extern "C" float* sub_141182970(Struct_141181360* self, float* out, void* text /
     tc.w28 = style->w28;
     tc.w2c = style->w2c;
     tc.w30 = style->w30;
-    Opaque_141182970_obj* obj = (Opaque_141182970_obj*)GFxDrawTextManager_CreateTempDoc(self, &tc, &ta, &tb, scale * 20.0f, 0.0f);  // src: GUESS (medium)
+    GFxTextDocView* obj = (GFxTextDocView*)GFxDrawTextManager_CreateTempDoc(self, &tc, &ta, &tb, scale * 20.0f, 0.0f);  // src: GUESS (medium)
     _ReadWriteBarrier();
     *(unsigned short*)&tc.b21 = 0;
     ApplyTextStyle(self, obj, &tc, &ta, &tb);

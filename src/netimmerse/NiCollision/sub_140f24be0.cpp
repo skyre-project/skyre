@@ -5,15 +5,6 @@
 #include "types/NiCollisionTarget.h"
 #include <windows.h>
 
-namespace {
-// Struct_140f24be0_listA: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f24be0_listA {
-    unsigned char _pad_0[0x24];
-    unsigned char velocity[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f24be0_listA) == 0x28, "Struct_140f24be0_listA layout");
-}
-
 extern "C" bool NiCollisionData_GetWorldTriangle();  // 140f241c0
 extern "C" char sub_140f274e0(void* a, float b, void* c, void* d, char e, void* f, void* g);  // SeparatingAxisTest::Evaluate
 extern "C" void* TriTriContext_ctor(void* a, const void* b, const void* c, const void* d, const void* e);  // 140f262f0
@@ -53,7 +44,7 @@ outer:
 inner:
     if (NiCollisionData_GetWorldTriangle()) {
         if (NiCollisionData_GetWorldTriangle()) {
-            TriTriContext_ctor(scratch, pairLocalA, ((Struct_140f24be0_listA*)listA)->velocity, pairLocalB, ((Struct_140f24be0_listA*)listB)->velocity);
+            TriTriContext_ctor(scratch, pairLocalA, &listA->unk24, pairLocalB, &listB->unk24);
             if (sub_140f274e0(scratch, tolerance, &outSlots->collisionTime, &outSlots->contactPoint, flag,
                               &outSlots->normalA, &outSlots->normalB))
                 goto found;

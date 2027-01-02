@@ -1,19 +1,10 @@
 // name: hkbStateMachine::StateInfo::StateInfo  // src: LE_MAP (??0StateInfo@hkbStateMachine@@AAE@ABV01@ABV?$hkLocalArray@PAVhkbStateListener@@@@@Z, matched by the vtables it references: hkbBindable,hkbStateMachine::StateInfo)
 #include "types/hkbStateMachine__StateInfo.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140af3880_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140af3880_a3 {
-    void* listeners;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140af3880_a3) == 0x10, "Struct_140af3880_a3 layout");
-}
 
 extern "C" char DAT_1419c07d8[];
 extern "C" char DAT_1419e2968[];
@@ -25,7 +16,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkStringPtr_ctor_a7740(unsigned long long* out, unsigned long long* src);  // 140aa7740
 
-extern "C" hkbStateMachine__StateInfo* sub_140af3880(hkbStateMachine__StateInfo* self /* src: GUESS (high) */, hkbStateMachine__StateInfo* stateInfo /* name src: FO4_PDB */, Struct_140af3880_a3* clonedListeners /* name src: FO4_PDB */) {
+extern "C" hkbStateMachine__StateInfo* sub_140af3880(hkbStateMachine__StateInfo* self /* src: GUESS (high) */, hkbStateMachine__StateInfo* stateInfo /* name src: FO4_PDB */, clib::hkArray* clonedListeners /* name src: FO4_PDB */) {
     *(int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkbBindable_vftable;
     char* v = (char*)stateInfo->variableBindingSet;
@@ -64,20 +55,20 @@ extern "C" hkbStateMachine__StateInfo* sub_140af3880(hkbStateMachine__StateInfo*
     v = (char*)self->exitNotifyEvents;
     if (v) hkReferencedObject_RemoveReference((RefObj*)v);
     self->exitNotifyEvents = stateInfo->exitNotifyEvents;
-    if ((self->listeners.capacityAndFlags & 0x3fffffff) < clonedListeners->count) {
+    if ((self->listeners.capacityAndFlags & 0x3fffffff) < clonedListeners->size) {
         if (self->listeners.capacityAndFlags >= 0) {
             unsigned int sz = (self->listeners.capacityAndFlags & 0x3fffffff) * 8;
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->listeners.data, sz);
         }
-        int tmp = 8 * clonedListeners->count;
+        int tmp = 8 * clonedListeners->size;
         self->listeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&tmp);
         self->listeners.capacityAndFlags = tmp / 8;
     }
     unsigned long long* p = (unsigned long long*)self->listeners.data;
-    long long cnt = clonedListeners->count;
+    long long cnt = clonedListeners->size;
     self->listeners.size = cnt;
     if ((int)cnt > 0) {
-        char* base = (char*)clonedListeners->listeners;
+        char* base = (char*)clonedListeners->data;
         do {
             long long off = base - (char*)p;
             *p = *(unsigned long long*)((char*)p + off);

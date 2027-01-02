@@ -12,15 +12,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140361630_subForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140361630_subForm {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_140361630_subForm) == 0x18, "Struct_140361630_subForm layout");
-}
-
-namespace {
 // Struct_140361630_extra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140361630_extra {
     unsigned char _pad_0[0x10];
@@ -146,7 +137,7 @@ got_ref_name:
                         outfitBuf);
 
                     for (unsigned int j = 0; j < item->soundLevel; ++j) {
-                        Struct_140361630_subForm* subForm = (Struct_140361630_subForm*)((char**)item->templateWeapon)[j];
+                        TESForm* subForm = (TESForm*)((char**)item->templateWeapon)[j];
                         if (subForm) {
                             const char* edid = "BAD EDITOR ID";
                             if (!g_BGSBipedModelList_ResolveListFormRef_flag) {

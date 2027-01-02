@@ -1,5 +1,6 @@
 // name: hkxEnum::~hkxEnum  // src: GUESS (confidence: high) (frees the names and the array of hkxEnum::items)
 // Frees the names of the values.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_object.h"
 #include "types/hkxEnum.h"
 #include "types/hkxEnum__Item.h"

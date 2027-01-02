@@ -29,7 +29,7 @@ BSImagespaceShaderWaterBlendHeightmaps* BSImagespaceShaderWaterBlendHeightmaps::
 }
 
 // sub_141509850  name: BSImagespaceShaderWaterBlendHeightmaps::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderWaterBlendHeightmaps::`scalar deleting destructor', vtinherit sim 0.74)
-// Deleting-dtor shape: base cleanup, then conditional sized free (size 0x1a8) when flags bit 0 is set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderWaterBlendHeightmaps* BSImagespaceShaderWaterBlendHeightmaps::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509850);
     this->Destruct_1415647f0();

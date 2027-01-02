@@ -63,7 +63,7 @@ void BGSSoundDescriptor::LoadSound(TESFile* mod /* src: GUESS (high) */) {
 }
 
 // sub_14032c8a0  name: BGSSoundDescriptor::~BGSSoundDescriptor  // src: COMMONLIB (vtable slot 0x0: ~BGSSoundDescriptor() override)
-// BSISoundDescriptor scalar deleting destructor: set vtable, optionally free (size 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSoundDescriptor* BGSSoundDescriptor::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14032c8a0);
     // Vtable pointer is the first qword of the object.

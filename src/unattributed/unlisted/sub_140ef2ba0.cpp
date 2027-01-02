@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_14331c6e0;
 #pragma warning(disable : 4716)
-extern "C" unsigned long long sub_140ef2ba0() {
+extern "C" unsigned int sub_140ef2ba0() {
     NiAlphaProperty* alphaProp = (NiAlphaProperty*)g_pNiAlphaProperty;  // src: GUESS (high) (global named in header comment)
     if (alphaProp) {
         g_pNiAlphaProperty = 0;

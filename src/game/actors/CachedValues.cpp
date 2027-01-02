@@ -77,15 +77,6 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*
 extern "C" long long SaveMappedEntryArray(BGSSaveGameBuffer* buf, const char* src, const void* fn);  // 140738f60
 extern "C" __int64 sub_140443200(int a1);
 extern "C" void FindEntryIndexById();  // 140443290
-namespace {
-// Struct_140738a90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140738a90_obj {
-    unsigned char _pad_0[0xC];
-    unsigned char cachedForwardLength[0x18];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CachedValues)
-    unsigned char cachedFastWalkSpeed[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CachedValues)
-};
-static_assert(sizeof(Struct_140738a90_obj) == 0x28, "Struct_140738a90_obj layout");
-}
 extern "C" long long LoadCachedActorValues(BGSLoadGameBuffer* s, char* dst, unsigned int (*fn)(char*));  // 140738e80
 
 // sub_140738640  name: CachedValues::CachedValues  // src: FO4_PDB (CachedValues::CachedValues, grow rv6 G1)
@@ -118,31 +109,29 @@ void* CachedValues::Construct() {
 // sub_140738750 -- dtor of an object holding two BSTArrays (+0x30 and +0x48): each is first cleared if it owns storage, then
 // destroyed (clear again if needed, release the allocator state at +0x10 via sub_140ce0ca0, free the header via
 // sub_140ce0f30); the +0x48 array is torn down before the +0x30 one.
-void CachedValues::Destruct() {
+extern "C" void SKD_MAY_THROW(140ce0ed0)(void* allocator) throw(...);  // BSTArrayHeapAllocator::Deallocate
+extern "C" void SKD_MAY_THROW(140ce0ca0)(void* base) throw(...);       // BSTArrayBase::~BSTArrayBase
+extern "C" void SKD_MAY_THROW(140ce0f30)(void* allocator) throw(...);  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+namespace {
+__forceinline void ClearCache(clib::BSTArray<void>* array) {
+    if (array->data) {
+        SKD_MAY_THROW(140ce0ed0)(array);
+        array->size = 0;
+    }
+}
+__forceinline void DestroyCache(clib::BSTArray<void>* array) noexcept {
+    ClearCache(array);
+    SKD_MAY_THROW(140ce0ca0)(&array->size);
+    SKD_MAY_THROW(140ce0f30)(array);
+}
+}
+// noexcept: the original ends the program if this throws.
+void CachedValues::Destruct() noexcept {
     SKD_FN(140738750);
-    clib::BSTArray<void>* arr30 = (clib::BSTArray<void>*)&this->actorValueCache;  // src: GUESS (medium) BSTArray at +0x30
-    if ((long long)arr30->data != 0) {
-        GUARD(BSTArrayHeapAllocator_Deallocate(arr30));
-        arr30->size = 0;
-    }
-    clib::BSTArray<void>* arr48 = (clib::BSTArray<void>*)&this->maxActorValueCache;  // src: GUESS (medium) BSTArray at +0x48
-    if ((long long)arr48->data != 0) {
-        GUARD(BSTArrayHeapAllocator_Deallocate(arr48));
-        arr48->size = 0;
-    }
-    if ((long long)arr48->data != 0) {
-        GUARD(BSTArrayHeapAllocator_Deallocate(arr48));
-        arr48->size = 0;
-    }
-    // +0x48 array is destroyed first
-    GUARD(BSTArrayBase_dtor_e0ca0(&arr48->size));
-    GUARD(BSTArrayHeapAllocator_dtor(arr48));
-    if ((long long)arr30->data != 0) {
-        GUARD(BSTArrayHeapAllocator_Deallocate(arr30));
-        arr30->size = 0;
-    }
-    GUARD(BSTArrayBase_dtor_e0ca0(&arr30->size));
-    GUARD(BSTArrayHeapAllocator_dtor(arr30));
+    ClearCache((clib::BSTArray<void>*)&this->actorValueCache);
+    ClearCache((clib::BSTArray<void>*)&this->maxActorValueCache);
+    DestroyCache((clib::BSTArray<void>*)&this->maxActorValueCache);
+    DestroyCache((clib::BSTArray<void>*)&this->actorValueCache);
 }
 
 namespace {
@@ -207,19 +196,18 @@ long long CachedValues::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) *
 // sub_140738a90: serialises 12 dword fields of a1 via sub_140637e70, then two sub_140738e80 calls (tail).
 long long CachedValues::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140738a90);
-    Struct_140399070* obj /* src: GUESS (low) */ = (Struct_140399070*)this;
-    stream->LoadDataEndian(&obj->unk2C[0], 4u);
-    stream->LoadDataEndian(&obj->unk28, 4u);
-    stream->LoadDataEndian(obj, 4u);
-    stream->LoadDataEndian(&obj->unk04, 4u);
-    stream->LoadDataEndian(&obj->unk08, 4u);
-    stream->LoadDataEndian(((Struct_140738a90_obj*)obj)->cachedForwardLength, 4u);
-    stream->LoadDataEndian(&obj->unk10, 4u);
-    stream->LoadDataEndian(&obj->unk14[0], 4u);
-    stream->LoadDataEndian(&obj->unk18, 4u);
-    stream->LoadDataEndian(&obj->unk1C[0], 4u);
-    stream->LoadDataEndian(&obj->unk20, 4u);
-    stream->LoadDataEndian(((Struct_140738a90_obj*)obj)->cachedFastWalkSpeed, 4u);
-    LoadCachedActorValues(stream, (char*)&obj->unk30, (unsigned int (*)(char*))sub_1404431d0);
-    return LoadCachedActorValues(stream, (char*)&obj->unk48[0], (unsigned int (*)(char*))sub_140443260);
+    stream->LoadDataEndian(&this->flags, 4u);
+    stream->LoadDataEndian(&this->booleanValues, 4u);
+    stream->LoadDataEndian(this, 4u);
+    stream->LoadDataEndian(&this->cachedWidth, 4u);
+    stream->LoadDataEndian(&this->cachedLength, 4u);
+    stream->LoadDataEndian(&this->cachedForwardLength, 4u);
+    stream->LoadDataEndian(&this->cachedDPS, 4u);
+    stream->LoadDataEndian(&this->cachedEyeLevel, 4u);
+    stream->LoadDataEndian(&this->cachedWalkSpeed, 4u);
+    stream->LoadDataEndian(&this->cachedRunSpeed, 4u);
+    stream->LoadDataEndian(&this->cachedJogSpeed, 4u);
+    stream->LoadDataEndian(&this->cachedFastWalkSpeed, 4u);
+    LoadCachedActorValues(stream, (char*)&this->actorValueCache, (unsigned int (*)(char*))sub_1404431d0);
+    return LoadCachedActorValues(stream, (char*)&this->maxActorValueCache, (unsigned int (*)(char*))sub_140443260);
 }

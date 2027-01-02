@@ -1,5 +1,6 @@
 // name: hkGeometryProcessing::PoolAllocator::~PoolAllocator  // src: FO4_PDB (order: between 141150a40 and 141150b20; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 111, here 111)
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 

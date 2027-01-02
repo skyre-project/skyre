@@ -2,20 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Wide-string collate helper: copies both strings to wchar buffers (stack or vtable-allocated) and compares with wcscoll/wcsicoll.
 #include "types/GMemoryHeap.h"
+#include "types/GASStringNode.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d0a4e0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d0a4e0_v8 {
-    void* chars;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0xC];
-    unsigned int hashFlags;                 // 14  src: GUESS (medium)
-    unsigned int byteLength;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140d0a4e0_v8) == 0x20, "Struct_140d0a4e0_v8 layout");
-}
 
 extern "C" unsigned long long DAT_1420da488;
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -36,10 +25,10 @@ extern "C" int sub_140d0a4e0(char*** stringHolder /* src: GUESS (high) */, const
             ++position;
         } while (putf8str[position]);
     }
-    Struct_140d0a4e0_v8* stringNode = (Struct_140d0a4e0_v8*)*stringHolder;
-    unsigned int unk18 = stringNode->byteLength;
-    if ((stringNode->hashFlags & 0x8000000u) == 0) {
-        unsigned int characterCount = Utf8Length((const unsigned char*)stringNode->chars, unk18);
+    GASStringNode* stringNode = (GASStringNode*)*stringHolder;
+    unsigned int unk18 = stringNode->Size;
+    if ((stringNode->HashFlags & 0x8000000u) == 0) {
+        unsigned int characterCount = Utf8Length((const unsigned char*)stringNode->pData, unk18);
         if (characterCount == unk18)
             *((unsigned int*)*stringHolder + 5) |= 0x8000000u;
         unk18 = characterCount;

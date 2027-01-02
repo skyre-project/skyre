@@ -1,6 +1,7 @@
 // BSBoneMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSBoneMap.h
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/NiExtraData.h"
 #include "types/BSBoneMap.h"
 #include <windows.h>
@@ -10,6 +11,7 @@
 #include "types/NiObjectNET.h"
 #include "types/BSFadeNode.h"
 #include "types/NiNode.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -22,16 +24,6 @@ static_assert(sizeof(Struct_140ff3a80_entry_2) == 0x10, "Struct_140ff3a80_entry_
 }
 
 namespace {
-// Struct_140ff3a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff3a00_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned char boneNames[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSBoneMap)
-};
-static_assert(sizeof(Struct_140ff3a00_self) == 0x20, "Struct_140ff3a00_self layout");
-}
-
-namespace {
 // Struct_140ff3a80_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff3a80_entry {
     unsigned char _pad_0[0x10];
@@ -40,27 +32,6 @@ struct Struct_140ff3a80_entry {
 static_assert(sizeof(Struct_140ff3a80_entry) == 0x18, "Struct_140ff3a80_entry layout");
 }
 
-namespace {
-// Struct_140ff3a80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff3a80_this {
-    unsigned char _pad_0[0x20];
-    unsigned char scatterTable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ff3a80_this) == 0x28, "Struct_140ff3a80_this layout");
-}
-
-namespace {
-// Struct_140ff3a00_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ff3a00_r {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* endEntry;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ff3a00_r) == 0x30, "Struct_140ff3a00_r layout");
-}
 extern "C" char DAT_14332e3e0[];
 extern "C" char DAT_141a6fff8[];
 extern "C" char DAT_1420cf08c[];
@@ -68,7 +39,6 @@ struct BSStringPool__Entry;
 struct NiCloningProcess;
 extern "C" void NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dst, NiCloningProcess* ctx);  // 140ef9840
 extern "C" NiExtraData* NiExtraData_ctor_f9aa0(char* self, void* name) throw(...);  // 140ef9aa0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 namespace {
 struct Entry {
     unsigned long long key;
@@ -128,27 +98,6 @@ struct Struct_140ff3d10_slots {
     long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff3d10_slots) == 0x18, "Struct_140ff3d10_slots layout");
-}
-namespace {
-// Struct_140ff3d10_created: the part of an object this function uses; src: SHAPE (a view, used as BSBoneMap by the code it comes from or goes to, field names from there)
-struct Struct_140ff3d10_created {
-    unsigned char _pad_0[0x18];
-    unsigned char boneNames[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ff3d10_created) == 0x20, "Struct_140ff3d10_created layout");
-}
-namespace {
-// Struct_140ff3d10_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ff3d10_found {
-    unsigned char _pad_0[0x18];
-    unsigned char boneNames[0xC];           // 18  src: GUESS (low) (field of BSBoneMap)
-    int capacity;                          // 24  src: GUESS (medium)
-    int freeCount;                          // 28  src: GUESS (medium)
-    int freeIndex;                          // 2C  src: GUESS (low)
-    unsigned char _pad_30[0x10];
-    void* slots;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ff3d10_found) == 0x48, "Struct_140ff3d10_found layout");
 }
 extern "C" unsigned char NiObjectNET_AddExtraData_eac90(NiObjectNET* a, void* key, NiExtraData* entry);  // 140eeac90
 // Opaque_140ff3ea0_scratch: an object the code only passes on; src: SHAPE (class not known)
@@ -234,24 +183,11 @@ bool BSBoneMap::IsEqual(BSBoneMap* other /* src: GUESS (high) */) {
     }
     while (it != end && go == 1) {
         u64 value = it->value;  // src: GUESS (medium) entry value
-        unsigned hash;  // src: GUESS (medium) hash of the key
-        BSCRC32_CRC_8Bytes(&hash, it->key);
         match = false;
-        Entry* oe = (Entry*)other->boneNames.entries;  // src: GUESS (medium) other map's bucket array
-        if (oe) {
-            Entry* e = oe + ((unsigned long long)(other->boneNames.capacity - 1) & (unsigned long long)hash);  // src: GUESS (medium) probe position
-            if (e->next) {
-                for (;;) {
-                    if (e->key == it->key) {
-                        if (e->value == value)
-                            match = true;
-                        break;
-                    }
-                    e = e->next;
-                    if (e == (Entry*)other->boneNames.sentinel)
-                        break;
-                }
-            }
+        unsigned long long found;
+        if (hash_map::TableOf<uint64_t, uint64_t>(other->boneNames).Find(it->key, found)) {
+            if (found == value)
+                match = true;
         }
         go = match;
         do
@@ -262,7 +198,6 @@ bool BSBoneMap::IsEqual(BSBoneMap* other /* src: GUESS (high) */) {
 }
 
 // sub_140ff39b0  name: BSBoneMap::BSBoneMap  // src: FO4_PDB (order: between 140ff37f0 and 140ff3f80; same size, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 64, here 64)
-// BSBoneMap-style ctor: base init via sub_140ef9aa0, set vptr and fields, return this.
 BSBoneMap* BSBoneMap::Construct_140ff39b0() {
     SKD_FN(140ff39b0);
     // base init first, then vptr, then zero the fields
@@ -279,17 +214,16 @@ BSBoneMap* BSBoneMap::Construct_140ff39b0() {
 // sub_140ff3a00: BSBoneMap-style ctor: base init, vtable store, field init, register self+0x18 via sub_140ff3ea0, return self.
 BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* boneMap /* src: GUESS (medium) */) {
     SKD_FN(140ff3a00);
-    Struct_140ff3a00_self* self = (Struct_140ff3a00_self*)this;
-    NiExtraData_ctor_f9aa0((char*)self, BSBoneMap_TagS);
-    self->vtbl = BSBoneMap_vftable;
-    Struct_140ff3a00_r* r = (Struct_140ff3a00_r*)&self->boneNames;
-    (*(uint64_t*)&r->unk0C) = 0;
-    r->unk14 = 0;
-    r->endEntry = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
+    NiExtraData_ctor_f9aa0((char*)this, BSBoneMap_TagS);
+    *(void**)this = BSBoneMap_vftable;
+    clib::BSTScatterTable* r = &this->boneNames;
+    (*(uint64_t*)&r->capacity) = 0;
+    r->good = 0;
+    r->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
     r->entries = 0;
     void* rootArg = r;  // src: GUESS (confidence: low)
     BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(boneMap, &rootArg);
-    return (BSBoneMap*)self;
+    return this;
 }
 
 // sub_140ff3a80  name: BSBoneMap::~BSBoneMap  // src: EXE (RTTI BSBoneMap; destructor stores vtbl_141a6fff8)
@@ -322,7 +256,7 @@ void** BSBoneMap::Destruct() {
     this->boneNames.free = remaining;
     this->boneNames.good = remaining;
     // ReleaseSlotArray on the sub-object at +0x20
-    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->scatterTable);
+    BSTScatterTableBase_dtor_00830(&this->boneNames.pad08);
     // tail-call NiExtraData::~NiExtraData (base dtor)
     return ((void** (*)(void*))NiExtraData_dtor_f9b00)(this);
 }
@@ -355,7 +289,7 @@ BSBoneMap* BSBoneMap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     }
     this->boneNames.free = count;
     this->boneNames.good = count;
-    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->scatterTable);
+    BSTScatterTableBase_dtor_00830(&this->boneNames.pad08);
     this->Destruct_140ef9b00();
     // flag bit 0 set: this is the deleting variant, so free the object (size 0x48)
     if ((flags & 1) != 0)
@@ -380,12 +314,12 @@ void BSBoneMap::Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */) {
     SKD_FN(140ff3d10);
     if (!self) return;
     // Existing entry for this key: release its slots, then re-register it.
-    Struct_140ff3d10_found* found = (Struct_140ff3d10_found*)self->GetExtraData((long long*)BSBoneMap_TagS);  // src: GUESS (medium)
+    BSBoneMap* found = (BSBoneMap*)self->GetExtraData((long long*)BSBoneMap_TagS);  // src: GUESS (medium)
     if (found) {
-        Struct_140ff3d10_slots* slots = (Struct_140ff3d10_slots*)found->slots;  // src: GUESS (low)
+        Struct_140ff3d10_slots* slots = (Struct_140ff3d10_slots*)found->boneNames.entries;  // src: GUESS (low)
         int remaining;  // src: GUESS (low)
         if (slots) {
-            remaining = found->capacity;
+            remaining = found->boneNames.capacity;
             if (remaining) {
                 do {
                     --remaining;
@@ -396,14 +330,14 @@ void BSBoneMap::Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */) {
                     }
                     ++slots;
                 } while (remaining);
-                remaining = found->capacity == 0 ? 0 : found->capacity;
+                remaining = found->boneNames.capacity == 0 ? 0 : ((int)found->boneNames.capacity);
             }
         } else {
-            found->capacity = 0;
+            found->boneNames.capacity = 0;
             remaining = 0;
         }
-        found->freeCount = remaining;
-        found->freeIndex = remaining;
+        found->boneNames.free = remaining;
+        found->boneNames.good = remaining;
         void* slotRef = &found->boneNames;  // src: GUESS (low)
         ((int (*)(void* self, void* out))BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor)(self, &slotRef);
     } else {
@@ -416,7 +350,7 @@ void BSBoneMap::Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */) {
             created->boneNames.good = 0;
             created->boneNames.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
             created->boneNames.entries = 0;
-            void* slotRef = ((Struct_140ff3d10_created*)created)->boneNames;  // src: GUESS (low)
+            void* slotRef = &created->boneNames;  // src: GUESS (low)
             ((int (*)(void* self, void* out))BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor)(self, &slotRef);
         } else {
             created = 0;

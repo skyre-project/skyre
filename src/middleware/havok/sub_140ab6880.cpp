@@ -2,6 +2,7 @@
 // sub_140ab6880: moves the write position of an array stream writer to an offset from the start, the current position or the end.
 // The array is grown (and zero-filled up to the new position) when the position goes past its end. Returns 1 for a negative position, else 0.
 #include "types/hkArrayStreamWriter.h"
+#include "types/_nested.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -10,13 +11,6 @@
 
 namespace {
 
-// Struct_140ab6880_array: the growable byte array the stream writes into; src: SHAPE (hkArray-like, class not known)
-struct Struct_140ab6880_array {
-    void* data;                         // 00  // src: GUESS (confidence: high) (first byte of the storage)
-    int size;                           // 08  // src: GUESS (confidence: high) (number of bytes in use)
-    unsigned int capacityAndFlags;      // 0C  // src: GUESS (confidence: high) (capacity in the low 30 bits, flags above)
-};
-static_assert(sizeof(Struct_140ab6880_array) == 0x10, "Struct_140ab6880_array layout");
 
 // SeekWhence values; src: GUESS (confidence: high) (the origin codes the seek switches on)
 enum SeekWhence {
@@ -42,7 +36,7 @@ extern "C" void hkArrayUtil_reserve(void* allocator, void* array, int count, int
 extern "C" int sub_140ab6880(hkArrayStreamWriter* self /* src: GUESS (high) */,
                              int offset /* src: GUESS (high) */,
                              int whence /* src: GUESS (high) */) {
-    Struct_140ab6880_array* array = (Struct_140ab6880_array*)self->arr;
+    clib::hkArray* array = (clib::hkArray*)self->arr;
 
     // Work out the target position from the origin; an unknown origin leaves the position where it is.
     int target = self->offset;

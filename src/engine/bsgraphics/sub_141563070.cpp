@@ -2,6 +2,7 @@
 // sub_141563070: walk a singly linked list of nodes, unlink/free matching entries from each bucket table, then publish a3 through *a2.
 #include "record_of.h"
 #include "types/BSShaderPackageManager.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -42,19 +43,6 @@ struct Struct_141563070_outHead {
 static_assert(sizeof(Struct_141563070_outHead) == 0x8, "Struct_141563070_outHead layout");
 }
 
-namespace {
-// Struct_141563070_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141563070_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    int freeCount;                          // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* sentinel;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    void* entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141563070_table) == 0x30, "Struct_141563070_table layout");
-}
 extern "C" unsigned int BSLightingShaderMacros_GetVertexShaderID(void* a);  // 1415896f0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" long long BSGraphics_Renderer_DestroyPixelShader(void* a, void* b);  // 141010250
@@ -62,7 +50,7 @@ extern "C" char DAT_143331f40[];
 
 extern "C" void sub_141563070(BSShaderPackageManager* ctx /* src: GUESS (low) */, Struct_141563070_outHead* outHead /* src: GUESS (medium) */, s64* listHead /* src: GUESS (medium) */) {
     Struct_141563070_node* node;  // src: GUESS (medium)
-    Struct_141563070_table* table;  // src: GUESS (medium)
+    clib::BSTScatterTable* table;  // src: GUESS (medium)
     unsigned int** cur;  // src: GUESS (medium)
     unsigned __int64 end;  // src: GUESS (medium)
     __int64 buckets;  // src: GUESS (medium)
@@ -81,7 +69,7 @@ extern "C" void sub_141563070(BSShaderPackageManager* ctx /* src: GUESS (low) */
     node = (Struct_141563070_node*)(*listHead);
     if (node) {
         while (1) {
-            table = (Struct_141563070_table*)node->table;
+            table = (clib::BSTScatterTable*)node->table;
             cur = 0;
             end = 0;
             buckets = (long long)table->entries;
@@ -128,7 +116,7 @@ extern "C" void sub_141563070(BSShaderPackageManager* ctx /* src: GUESS (low) */
                             if (next < (unsigned int*)cur) cur += 2;
                         }
                         *(__int64*)&((HashSetSlot*)next)->next = 0;
-                        ++table->freeCount;
+                        ++table->free;
                     }
                     found2 = 0;
                     do {

@@ -2,7 +2,9 @@
 // Layout: types/CombatState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatState.cpp.
 #include "types/CombatState.h"
+#include "types/BSHandleRefObject.h"
 #include "mem_tag_field_ref_release.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiRefObject.h"
 #include "types/ActorValueOwner.h"
@@ -650,12 +652,7 @@ namespace {
 // Struct_140856190_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140856190_manager {
     unsigned char _pad_0[0x8];
-    unsigned char timeStampMap[0x4];           // 08  src: GUESS (medium)
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTableBody timeStampMap;// 08  src: GUESS (medium)
     void* valueBuffer;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140856190_manager) == 0x38, "Struct_140856190_manager layout");
@@ -682,25 +679,10 @@ struct AllocOut {
 }
 // CombatController in sub_1408562e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
-// Struct_1408562e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408562e0_entry {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int storageOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408562e0_entry) == 0x18, "Struct_1408562e0_entry layout");
-}
-namespace {
 // Struct_1408562e0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408562e0_table {
     unsigned char _pad_0[0x8];
-    unsigned char keyMap[0x4];           // 08  src: GUESS (medium)
-    unsigned int mapCapacity;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* bucketHead;                        // 28  src: GUESS (low)
+    clib::BSTScatterTableBody keyMap;   // 08  src: GUESS (medium)
     void* storage;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408562e0_table) == 0x38, "Struct_1408562e0_table layout");
@@ -757,23 +739,6 @@ static_assert(sizeof(Struct_1408568a0_newRec) == 0x20, "Struct_1408568a0_newRec 
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
-namespace {
-// Struct_140856ac0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140856ac0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140856ac0_unk20) == 0x10, "Struct_140856ac0_unk20 layout");
-}
-namespace {
-// Struct_140856ac0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140856ac0_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_140856ac0_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140856ac0_refObj) == 0x30, "Struct_140856ac0_refObj layout");
-}
 extern "C" float Actor_CalculateCombatStrength(Actor* self, float x);  // 1406c9130
 extern "C" float Actor_GetCachedDPS(Actor* self);  // 14068c020
 namespace {
@@ -846,8 +811,7 @@ void CombatState::Destruct_140855b10() noexcept {
 // sub_140855b90: resolve child object via v2 (+0x98), call helper, set two flag bytes from a virtual float query, release ref.
 __int64 CombatState::DoInitialUpdate() {
     SKD_FN(140855b90);
-    Struct_1406c6e80* self /* src: GUESS (medium) */ = (Struct_1406c6e80*)this;
-    Struct_140855b90_child* child = (Struct_140855b90_child*)self->combatController;  // src: GUESS (medium)
+    Struct_140855b90_child* child = (Struct_140855b90_child*)this->combatController;  // src: GUESS (medium)
     Struct_140855b90_target* target;  // src: GUESS (medium)
     int handleId;  // src: GUESS (medium)
     char* resolved = 0;  // src: GUESS (medium)
@@ -865,12 +829,12 @@ __int64 CombatState::DoInitialUpdate() {
         guard.refBlock = resolved;
         target = (Struct_140855b90_target*)resolved;
     }
-    CombatState_Update(self);
+    CombatState_Update(this);
     float queryValue = ((ActorValueOwner*)&target->actorValueOwner)->GetActorValue(1);  // src: GUESS (medium) [retyped target -> ActorValueOwner: GUESS (confidence: medium), read off the code]
     unsigned result = (unsigned)(int)queryValue;  // src: GUESS (medium)
-    self->unk6C = result;
-    self->unk6D = result;
-    self->unkA0 = 0;
+    this->startingConfidence = result;
+    this->currentConfidence = result;
+    this->unkA0 = 0;
     return result;
 }
 
@@ -878,29 +842,28 @@ __int64 CombatState::DoInitialUpdate() {
 // sub_140855c70: periodic AI/actor timer updates, threat/detection array sync, and dialogue/idle trigger check
 void CombatState::Update() {
     SKD_FN(140855c70);
-    Struct_140855c70* self /* src: GUESS (high) (Actor-shaped object, offsets not in headers) */ = (Struct_140855c70*)this;
     float now = (*(float*)&AITimer_fTimer);  // src: GUESS (medium) (current game time)
-    if (now - self->lastStrengthUpdateTime > self->combatStrengthUpdateTime) {
-        sub_140856ac0(self);
+    if (now - this->lastStrengthUpdateTime > this->combatStrengthUpdateTime) {
+        sub_140856ac0((Struct_140855c70*)this);
         float nextDelay = fCombatStrengthUpdateTime;  // src: GUESS (medium) (reset interval)
-        self->lastStrengthUpdateTime = (*(float*)&AITimer_fTimer);
-        self->combatStrengthUpdateTime = nextDelay;
+        this->lastStrengthUpdateTime = (*(float*)&AITimer_fTimer);
+        this->combatStrengthUpdateTime = nextDelay;
         now = (*(float*)&AITimer_fTimer);
     }
 
-    if (now - self->lastThreatRatioUpdateTime > self->combatThreatRatioUpdateTime) {
-        CombatState_UpdateThreatRatio(self);
+    if (now - this->lastThreatRatioUpdateTime > this->combatThreatRatioUpdateTime) {
+        CombatState_UpdateThreatRatio((Struct_140855c70*)this);
         float nextDelay = fCombatThreatRatioUpdateTime;  // src: GUESS (medium) (reset interval)
-        self->lastThreatRatioUpdateTime = (*(float*)&AITimer_fTimer);
-        self->combatThreatRatioUpdateTime = nextDelay;
+        this->lastThreatRatioUpdateTime = (*(float*)&AITimer_fTimer);
+        this->combatThreatRatioUpdateTime = nextDelay;
         now = (*(float*)&AITimer_fTimer);
     }
 
-    float lastUpdate = self->unkB4;  // src: GUESS (medium) (last sync timestamp)
+    float lastUpdate = this->threatUpdateTimer.startTime;  // src: GUESS (medium) (last sync timestamp)
     if (now - lastUpdate > fCombatThreatUpdateTimeMin) {
         Struct_140855c70_mgr* mgr = (Struct_140855c70_mgr*)((Struct_140855c70_DAT_143254a78*)pCombatManager)->threatMap;  // src: GUESS (medium) (manager singleton)
-        if (mgr->lastChangeTime > lastUpdate || (now - lastUpdate) > self->combatThreatUpdateTimeMax) {
-            CombatController* owner = (CombatController*)self->combatController;  // src: GUESS (medium) (owning actor ref) [retyped owner -> CombatController: GUESS (confidence: medium), read off the code]
+        if (mgr->lastChangeTime > lastUpdate || (now - lastUpdate) > this->threatUpdateTimer.targetTime) {
+            CombatController* owner = (CombatController*)this->combatController;  // src: GUESS (medium) (owning actor ref) [retyped owner -> CombatController: GUESS (confidence: medium), read off the code]
             char* target;  // src: GUESS (medium) (resolved target ref)
             unsigned int h;  // src: GUESS (medium) (target handle)
             if (owner->cacheCount != 0) {
@@ -928,10 +891,10 @@ void CombatState::Update() {
             {
                 ScrapPtrArray threatArray;  // src: GUESS (medium) (detection list)
                 char* mgr2 = ((Struct_140855c70_DAT_143254a78*)pCombatManager)->threatMap;  // src: GUESS (medium) (manager singleton)
-                self->unk4C = CombatThreatMap_FindAnticipatedThreats(mgr2, target, fCombatThreatAnticipateTime, &threatArray);
+                this->threatScore = CombatThreatMap_FindAnticipatedThreats(mgr2, target, fCombatThreatAnticipateTime, &threatArray);
 
                 unsigned int newCount = threatArray.size;  // src: GUESS (medium) (new list size)
-                unsigned int curCount = self->unk60;  // src: GUESS (medium) (current list size)
+                unsigned int curCount = this->anticipatedThreatArray.size;  // src: GUESS (medium) (current list size)
                 if (newCount <= curCount) {
                     unsigned int newIdx = 0;  // src: GUESS (low) (new list index)
                     if (newCount != 0) {
@@ -940,20 +903,20 @@ void CombatState::Update() {
                             unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (low) (match index, -1 = none)
                             unsigned int curIdx = 0;  // src: GUESS (low) (current list index)
                             if (curCount == 0) {
-                                self->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
+                                this->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
                                 break;
                             }
                             do {
                                 if (foundIdx != 0xFFFFFFFF)
                                     break;
                                 foundIdx = curIdx;
-                                if (((char**)(*(char**)&self->unk50))[curIdx] != newData[newIdx])
+                                if (((char**)this->anticipatedThreatArray.data)[curIdx] != newData[newIdx])
                                     foundIdx = 0xFFFFFFFF;
                                 ++curIdx;
                             } while (curIdx < curCount);
 
                             if (foundIdx == 0xFFFFFFFF) {
-                                self->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
+                                this->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
                                 break;
                             }
                             if (++newIdx >= newCount)
@@ -961,20 +924,20 @@ void CombatState::Update() {
                         }
                     }
                 } else {
-                    self->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
+                    this->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
                 }
 
-                BSTArray_CopyRefCountedElements((char*)&threatArray, (char*)&self->unk50);
+                BSTArray_CopyRefCountedElements((char*)&threatArray, (char*)&this->anticipatedThreatArray);
                 float nextB8 = fCombatThreatUpdateTimeMax;  // src: GUESS (medium) (next sync interval)
-                self->unkB4 = (*(float*)&AITimer_fTimer);
-                self->combatThreatUpdateTimeMax = nextB8;
+                this->threatUpdateTimer.startTime = (*(float*)&AITimer_fTimer);
+                this->threatUpdateTimer.targetTime = nextB8;
             }
             now = (*(float*)&AITimer_fTimer);
         }
     }
 
-    if (now - self->unk34 > self->unk38) {
-        CombatController* owner = (CombatController*)self->combatController;  // src: GUESS (medium) (owning actor ref)
+    if (now - this->tauntDialogueTimerStart > this->unk38) {
+        CombatController* owner = (CombatController*)this->combatController;  // src: GUESS (medium) (owning actor ref)
         char* target;  // src: GUESS (medium) (resolved target ref)
         unsigned int h;  // src: GUESS (medium) (target handle)
         if (owner->cacheCount != 0) {
@@ -995,24 +958,24 @@ void CombatState::Update() {
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handlePair2.handle, &resolvedRef2);
             refGuard2.p = resolvedRef2;
             target = resolvedRef2;
-            owner = (CombatController*)self->combatController;
+            owner = (CombatController*)this->combatController;
         }
         volatile char* keepAlive2 = target;  // src: GUESS (low) (keeps target live)
         (void)keepAlive2;
 
         // Any of these checks true means a trigger is active: restart the idle timer with a random delay.
         if (CombatController_IsSearching((char*)owner) ||
-            self->unk04 != 0 ||
+            this->unk04 != 0 ||
             Actor_IsTalking(target) ||
             CombatUtilities_IsStaggeredOrRecoiling(target) ||
             Actor_IsAttacking_cb920(target) ||
             Actor_IsCasting(target, 0) ||
             Actor_IsIgnoringCombat(target)) {
             float delay = BSRandom_Float(kFloat_0p25, kFloat_1_copy10);  // src: GUESS (medium) (random delay)
-            self->unk34 = (*(float*)&AITimer_fTimer);
-            self->unk38 = delay;
+            this->tauntDialogueTimerStart = (*(float*)&AITimer_fTimer);
+            this->unk38 = delay;
         } else {
-            CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, (long long)*(char**)&self->combatController, 3, 0x24, 0);
+            CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, (long long)this->combatController, 3, 0x24, 0);
         }
     }
 }
@@ -1481,12 +1444,12 @@ void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (med
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)targetKey);
 
     uint32_t slotOffset;  // src: GUESS (medium) (table offset of the key's slot)
-    Entry* buckets = (Entry*)manager->buckets;  // src: GUESS (medium)
+    Entry* buckets = (Entry*)manager->timeStampMap.entries;  // src: GUESS (medium)
     if (buckets) {
-        uint32_t mask = manager->capacity - 1;  // src: GUESS (low)
+        uint32_t mask = manager->timeStampMap.capacity - 1;  // src: GUESS (low)
         Entry* cur = &buckets[hash & mask];  // src: GUESS (medium)
         if (cur->next != nullptr) {
-            Entry* sentinel = (Entry*)manager->sentinel;  // src: GUESS (low)
+            Entry* sentinel = (Entry*)manager->timeStampMap.sentinel;  // src: GUESS (low)
             while (cur->key != targetKey) {
                 cur = cur->next;
                 if (cur == sentinel)
@@ -1522,35 +1485,20 @@ long long CombatState::InitializeCachedFloatSlots() {
     CombatState* self /* src: GUESS (medium) */ = (CombatState*)this;
     float defaultValue = AITimer_fTimer;  // src: GUESS (low) (value stored into slot)
     Struct_1408562e0_table* table = (Struct_1408562e0_table*)self->combatController->blackboard;  // src: GUESS (medium) (keyed table at self+0x98)
-    unsigned hash;  // src: GUESS (medium) (hash output of CRC32 call)
     struct {
         void* slotPtr;
         unsigned slotOffset;
     } slotOut;  // src: GUESS (medium) (out-params of sub_14055f110)
     unsigned valueOffset;  // src: GUESS (medium) (offset of slot written by first pass)
     void* keyStorage;  // src: GUESS (medium) (key pointer passed to insert)
-    char* bucketHead;  // src: GUESS (low)
-    Struct_1408562e0_entry* entry;  // src: GUESS (low)
     unsigned offsetA;  // src: GUESS (low)
     float valueA;  // src: GUESS (low)
     float valueB;  // src: GUESS (low)
     Struct_1408562e0_table* table2;  // src: GUESS (medium) (second lookup on same table)
-    char* bucketHead2;  // src: GUESS (low)
-    Struct_1408562e0_entry* entry2;  // src: GUESS (low)
     unsigned offsetB;  // src: GUESS (low)
     long long result;  // src: GUESS (medium) (block base returned)
 
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)&g_CombatBlackboardKey_AITimeStamp[0]);
-    bucketHead = (char*)table->bucketHead;
-    if (bucketHead && (entry = (Struct_1408562e0_entry*)(bucketHead + 0x18ULL * (hash & (unsigned)(table->mapCapacity - 1))), *(char**)&entry->next)) {
-        while (entry->key != &g_CombatBlackboardKey_AITimeStamp[0]) {
-            entry = (Struct_1408562e0_entry*)entry->next;
-            if (entry == table->sentinel)
-                goto L5;
-        }
-        offsetA = entry->storageOffset;
-    } else {
-    L5:
+    if (!hash_map::TableOf<uint64_t, uint32_t>(table->keyMap).Find((unsigned long long)&g_CombatBlackboardKey_AITimeStamp[0], offsetA)) {
         ByteBuffer_ReserveAdvance(&table->storage, &slotOut.slotPtr, 4);
         offsetA = slotOut.slotOffset;
         valueOffset = offsetA;
@@ -1563,17 +1511,7 @@ long long CombatState::InitializeCachedFloatSlots() {
     valueA = AITimer_fTimer;
     valueB = fCombatAcquireWeaponDisarmedAcquireTime;
     table2 = (Struct_1408562e0_table*)self->combatController->blackboard;
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)&g_CombatBlackboardKey_AITimer[0]);
-    bucketHead2 = (char*)table2->bucketHead;
-    if (bucketHead2 && (entry2 = (Struct_1408562e0_entry*)(bucketHead2 + 0x18ULL * (hash & (unsigned)(table2->mapCapacity - 1))), *(char**)&entry2->next)) {
-        while (entry2->key != &g_CombatBlackboardKey_AITimer[0]) {
-            entry2 = (Struct_1408562e0_entry*)entry2->next;
-            if (entry2 == table2->sentinel)
-                goto L10;
-        }
-        offsetB = entry2->storageOffset;
-    } else {
-    L10:
+    if (!hash_map::TableOf<uint64_t, uint32_t>(table2->keyMap).Find((unsigned long long)&g_CombatBlackboardKey_AITimer[0], offsetB)) {
         ByteBuffer_ReserveAdvance(&table2->storage, &slotOut.slotPtr, 8);
         offsetB = slotOut.slotOffset;
         valueOffset = offsetB;
@@ -1638,7 +1576,7 @@ long long CombatState::AppendRecord(void* srcRecord__p) {
 void CombatState::UpdateCombatStrength() {
     SKD_FN(140856ac0);
     Struct_140856ac0* subobj = (Struct_140856ac0*)this->combatController;  // src: GUESS (medium)
-    Struct_140856ac0_refObj* refObj = 0;  // src: GUESS (medium)
+    TESObjectREFR* refObj = 0;  // src: GUESS (medium)
     char* target;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     if (subobj->unkC8) {
@@ -1662,7 +1600,7 @@ void CombatState::UpdateCombatStrength() {
     handleOut = 0;
     if (handle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair.a, &handleOut);
-        refObj = (Struct_140856ac0_refObj*)handleOut;
+        refObj = (TESObjectREFR*)handleOut;
         target = handleOut;
         resultRef = handleOut;
     } else {
@@ -1673,8 +1611,8 @@ void CombatState::UpdateCombatStrength() {
     float cachedB = Actor_CalculateCombatStrength((Actor*)target, cachedA);  // src: GUESS (low)
     this->confidenceModifier = cachedB;
     if (refObj) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
     }
 }

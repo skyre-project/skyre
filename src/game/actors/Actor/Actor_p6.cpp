@@ -1,7 +1,11 @@
 // Actor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Actor.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
+#include <math.h>
 #include "types/TESModel.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/hkpWorldObject.h"
+#include "types/bhkWorldObject.h"
 #include "types/bhkWorld.h"
 #include "types/bhkShapeCollection.h"
 #include "types/bhkShape.h"
@@ -85,39 +89,12 @@ struct Struct_1406cd850_data_el {
 }
 
 namespace {
-// Struct_1406cd850_aggrPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cd850_aggrPtr {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406cd850_aggrPtr) == 0x2C, "Struct_1406cd850_aggrPtr layout");
-}
-
-namespace {
 // Struct_1406cd850_evtMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_evtMgr {
     unsigned char _pad_0[0x5D8];
     unsigned char unk5D8[0x8];  // 5D8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406cd850_evtMgr) == 0x5E0, "Struct_1406cd850_evtMgr layout");
-}
-
-namespace {
-// Struct_1406cd850_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cd850_shape {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406cd850_shape) == 0x28, "Struct_1406cd850_shape layout");
-}
-
-namespace {
-// Struct_1406cd850_targetNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cd850_targetNode {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406cd850_targetNode) == 0xC, "Struct_1406cd850_targetNode layout");
 }
 
 namespace {
@@ -148,15 +125,6 @@ static_assert(sizeof(Struct_1406cd850_cdInfo) == 0x24, "Struct_1406cd850_cdInfo 
 }
 
 namespace {
-// Struct_1406cd850_coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cd850_coll {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilter;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406cd850_coll) == 0x30, "Struct_1406cd850_coll layout");
-}
-
-namespace {
 // Struct_1406cd850_collPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_collPtr {
     unsigned char _pad_0[0x2C];
@@ -183,15 +151,6 @@ struct Struct_1406cd850_hitColl2 {
     unsigned char broadPhaseType;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cd850_hitColl2) == 0x29, "Struct_1406cd850_hitColl2 layout");
-}
-
-namespace {
-// Struct_1406cd850_hkpBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406cd850_hkpBody {
-    unsigned char _pad_0[0x10];
-    char* shape;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406cd850_hkpBody) == 0x18, "Struct_1406cd850_hkpBody layout");
 }
 
 namespace {
@@ -532,12 +491,12 @@ char* Actor::ObjectHit() {
                 if (co) {
                     bhkNiCollisionObject* body = co->AsBhkNiCollisionObject();
                     if (body) {
-                        Struct_1406cd850_hkpBody* hkpBody = (Struct_1406cd850_hkpBody*)*(char**)&body->body;
+                        bhkWorldObject* hkpBody = body->body;
                         if (hkpBody) {
-                            Struct_1406cd850_shape* shape = (Struct_1406cd850_shape*)hkpBody->shape;
-                            Struct_1406cd850_coll* coll = (Struct_1406cd850_coll*)(shape ? (char*)&shape->collidable : nullptr);
+                            hkpWorldObject* shape = (hkpWorldObject*)hkpBody->referencedObject;
+                            hkpLinkedCollidable* coll = (hkpLinkedCollidable*)(shape ? (char*)&shape->collidable : nullptr);
                             if (shape && coll) {
-                                colFilter = coll->collisionFilter >> 16;
+                                colFilter = coll->broadPhaseHandle.collisionFilterInfo >> 16;
                             }
                         }
                     }
@@ -605,7 +564,7 @@ char* Actor::ObjectHit() {
                     float dy = toPos[1] - fromPos[1];
                     dirX = toPos[0] - fromPos[0];
                     float lenSq = (dy * dy + dirX * dirX) + dz * dz;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+                    float len = sqrtf(lenSq);
                     if (len > kFloat_1em6_copy2) {
                         float invLen = kFloat_1_copy10 / len;
                         dirX *= invLen;
@@ -722,7 +681,7 @@ char* Actor::ObjectHit() {
 
                 unsigned int selfHandle;
                 unsigned* pH2 = this->GetHandle(&selfHandle);
-                Struct_1406cd850_aggrPtr* aggrPtr = nullptr;
+                TESObjectREFR* aggrPtr = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(pH2, (char**)&aggrPtr);
 
                 Struct_1406cd850_evtMgr* evtMgr = (Struct_1406cd850_evtMgr*)ScriptEventSourceHolder::GetSingleton();
@@ -730,7 +689,7 @@ char* Actor::ObjectHit() {
                 evt.target = targetPtr;
                 if (targetPtr) _InterlockedIncrement((volatile long*)&((Struct_1406cd850_targetPtr*)targetPtr)->refCount[0]);
                 evt.aggressor = (char*)aggrPtr;
-                if (aggrPtr) _InterlockedIncrement((volatile long*)&aggrPtr->refCount);
+                if (aggrPtr) _InterlockedIncrement((volatile long*)&aggrPtr->_refCount);
                 evt.sourceFormID = weapFormID;
                 evt.projFormID = 0;
                 evt.flags &= 0xF0;
@@ -832,7 +791,7 @@ char* Actor::ObjectHit() {
                 for (int i = 0; i < numHits; ++i) {
                     Struct_1406cd850_cdBody* cdBody = (Struct_1406cd850_cdBody*)((Struct_1406cd850_data_el*)collector.data)[(long long)i].cdBody;
                     if (!cdBody) continue;
-                    uint32_t cdKey = *(uint32_t*)&((Struct_1406cd850_data_el*)collector.data)[(long long)i].shapeKey;
+                    uint32_t cdKey = *&((Struct_1406cd850_data_el*)collector.data)[(long long)i].shapeKey;
                     uint32_t cdMat = 0;
                     Struct_1406cd850_cdShape* cdShape = cdBody->cdShape;
                     if (!cdShape) continue;
@@ -850,15 +809,15 @@ char* Actor::ObjectHit() {
 
                     if (cdMat == materialID) {
                         uint32_t cdLayer = cdBody->collisionFilter >> 16;
-                        Struct_1406cd850_targetNode* targetNode = nullptr;
+                        NiAVObject* targetNode = nullptr;
                         if (cdLayer == 1) {
                             NiAVObject* land = g_tes->GetLandGeometry(hitPos);
-                            targetNode = (Struct_1406cd850_targetNode*)land;
+                            targetNode = land;
                             if (land && land->parent) {
-                                targetNode = (Struct_1406cd850_targetNode*)*(char**)&land->parent;
+                                targetNode = (NiAVObject*)*(char**)&land->parent;
                             }
                         } else {
-                            targetNode = (Struct_1406cd850_targetNode*)bhkUtilFunctions_GetNiAVObject((char*)cdBody);
+                            targetNode = (NiAVObject*)bhkUtilFunctions_GetNiAVObject((char*)cdBody);
                         }
 
                         TESObjectREFR* nodeRef = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D((char*)targetNode);
@@ -883,8 +842,8 @@ char* Actor::ObjectHit() {
                             decal.depth = impactEffect->dData.data.depth;
 
                             if (targetNode) {
-                                _InterlockedIncrement((volatile long*)&targetNode->refCount);
-                                decal.avObject = (NiAVObject*)targetNode;
+                                _InterlockedIncrement((volatile long*)&targetNode->_refCount);
+                                decal.avObject = targetNode;
                             }
                             decal.textureSet = (BGSTextureSet*)decalTexSet;
                             decal.textureSet2 = impactEffect->decalTextureSet2;

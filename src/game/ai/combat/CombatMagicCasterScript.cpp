@@ -31,19 +31,6 @@ struct Actor;
 struct CombatInventoryItemMagicT;
 struct MagicItem;
 namespace {
-// Struct_140838340_apCombatController: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140838340_apCombatController {
-    unsigned char _pad_0[0x2C];
-    unsigned int targetHandle;  // 2C  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    char* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
-    char* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_140838340_apCombatController) == 0xE0, "Struct_140838340_apCombatController layout");
-}
-namespace {
 // Struct_140838340_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140838340_node {
     void* key;                        // 00  src: GUESS (medium)
@@ -177,19 +164,19 @@ bool CombatMagicCasterScript::CheckShouldEquip(CombatInventoryItemMagicT* apComb
             Actor* selected;  // src: GUESS (medium) (handle pointer chosen below) [retyped selected -> Actor: GUESS (confidence: medium), read off the code]
             unsigned selectedId;  // src: GUESS (medium) (handle id chosen below)
             if (!(*(unsigned (**)(char*))(*(char**)ownerRef + 0x2B8))(ownerRef)) {
-                if (((Struct_140838340_apCombatController*)apCombatController)->cacheCount) {
-                    selected = (Actor*)((Struct_140838340_apCombatController*)apCombatController)->cachedAttacker;
+                if (((CombatController*)apCombatController)->cacheCount) {
+                    selected = (Actor*)((CombatController*)apCombatController)->cachedAttacker;
                     selectedId = 0;
                 } else {
                     selectedId = apCombatController->itemSlot.unk08;
                     selected = 0;
                 }
             } else {
-                if (((Struct_140838340_apCombatController*)apCombatController)->cacheCount) {
-                    selected = (Actor*)((Struct_140838340_apCombatController*)apCombatController)->cachedTarget;
+                if (((CombatController*)apCombatController)->cacheCount) {
+                    selected = (Actor*)((CombatController*)apCombatController)->cachedTarget;
                     selectedId = 0;
                 } else {
-                    selectedId = ((Struct_140838340_apCombatController*)apCombatController)->targetHandle;
+                    selectedId = ((CombatController*)apCombatController)->targetHandle;
                     selected = 0;
                 }
             }
@@ -225,19 +212,17 @@ unsigned int CombatMagicCasterScript::GetObjectType_140850cf0() {
 // sub_14084cb60  name: CombatMagicCasterScript::CombatMagicCasterScript  // src: GUESS (confidence: high) (writes three vtable pointers in sequence, addrefs the held object at +0x10, stores a virtual call re)
 Struct_14084cb60* CombatMagicCasterScript::Construct_14084cb60(CombatInventoryItemMagicT* inner /* src: GUESS (medium) */) {
     SKD_FN(14084cb60);
-    Struct_14084cb60* mem /* src: GUESS (high) */ = (Struct_14084cb60*)this;  // src: GUESS (confidence: medium) (read off the code: inner -> CombatInventoryItemMagicT)
-    Struct_14084cb60* self = mem;  // src: GUESS (high)
-    self->unk00 = NiRefObject_vftable;
-    self->_refCount = 0;
+    *(void**)this = NiRefObject_vftable;
+    this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    self->unk00 = CombatMagicCaster_vftable;
-    self->inventoryItem = inner;
+    *(void**)this = CombatMagicCaster_vftable;
+    this->inventoryItem = (CombatInventoryItemMagic*)inner;
     if (inner) {
         // addref the held object, then reload it in case the field changed
         _InterlockedIncrement((volatile long*)&inner->_refCount);
-        inner = (CombatInventoryItemMagicT*)self->inventoryItem;
+        inner = (CombatInventoryItemMagicT*)this->inventoryItem;
     }
-    self->magicItem = inner->GetMagic();
-    self->unk00 = CombatMagicCasterScript_vftable;
-    return mem;
+    this->magicItem = (MagicItem*)inner->GetMagic();
+    *(void**)this = CombatMagicCasterScript_vftable;
+    return (Struct_14084cb60*)this;
 }

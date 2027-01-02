@@ -11,16 +11,7 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bef390_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bef390_DAT_1420bce08 {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140bef390_DAT_1420bce08) == 0x28, "Struct_140bef390_DAT_1420bce08 layout");
-}
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 struct ArrData {
@@ -169,9 +160,9 @@ extern "C" MapperData* sub_140bef390(MapperData* dest /* src: GUESS (high) */, c
         int cap = capFlags & 0x3FFFFFFF;
         if (cap < source->arr3.size) {
             if (capFlags >= 0)  // not DONT_DEALLOCATE: blockFree(data, cap * 2)
-                (*(void (**)(void*, void*, int))((Struct_140bef390_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, dest->arr3.data, cap * 2);
+                (*(void (**)(void*, void*, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(&hkContainerHeapAllocator_s_alloc, dest->arr3.data, cap * 2);
             int bytes = source->arr3.size * 2;  // bufAlloc(&bytes): may round the size up
-            dest->arr3.data = (*(void* (**)(void*, int*))((Struct_140bef390_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(&hkContainerHeapAllocator_s_alloc, &bytes);
+            dest->arr3.data = (*(void* (**)(void*, int*))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufAlloc)(&hkContainerHeapAllocator_s_alloc, &bytes);
             dest->arr3.capacityAndFlags = bytes / 2;
         }
         int count = source->arr3.size;

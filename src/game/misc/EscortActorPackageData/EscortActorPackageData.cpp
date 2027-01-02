@@ -20,17 +20,6 @@ struct TESObjectREFR;
 struct TESPackage;
 
 namespace {
-// Struct_1407b94a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b94a0_this {
-    unsigned char _pad_0[0x20];
-    unsigned int firstHandle;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    void* nextNode;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b94a0_this) == 0x30, "Struct_1407b94a0_this layout");
-}
-
-namespace {
 // Struct_1407b9740_apCustomLoadGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b9740_apCustomLoadGameBuffer {
     unsigned char _pad_0[0x28];
@@ -64,15 +53,6 @@ extern "C" char DAT_1420de2e8[];
 extern "C" unsigned int DAT_14219e55c;
 struct MemoryManager;
 namespace {
-// Struct_1407b9580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b9580_self {
-    unsigned char _pad_0[0x20];
-    unsigned char escortedActors[0x8];  // 20  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (EscortActorPackageData::EscortedActors)
-    long long next;                    // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b9580_self) == 0x30, "Struct_1407b9580_self layout");
-}
-namespace {
 // Struct_1407b9580_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b9580_cur {
     int actorHandle;  // 00  src: GUESS (medium)
@@ -94,15 +74,6 @@ struct Node {
 };
 }
 struct TESBoundObject;
-namespace {
-// Struct_1407b9800_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b9800_list {
-    unsigned char _pad_0[0x20];
-    unsigned char escortedList[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* spare;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407b9800_list) == 0x30, "Struct_1407b9800_list layout");
-}
 // Opaque_14078c2b0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14078c2b0_arg;
 namespace {
@@ -136,20 +107,20 @@ struct RefHold {
 void EscortActorPackageData::Destruct() {
     SKD_FN(1407b94a0);
     *(void**)this = EscortActorPackageData_vftable;  // reset vtable before freeing owned nodes
-    Struct_1407b94a0_entry* entry = (Struct_1407b94a0_entry*)((Struct_1407b94a0_this*)this)->nextNode;  // src: GUESS (medium)
+    Struct_1407b94a0_entry* entry = (Struct_1407b94a0_entry*)this->nextNode;  // src: GUESS (medium)
     while (entry) {
         void** nextField = (void**)&entry->next;  // src: GUESS (medium)
         entry = (Struct_1407b94a0_entry*)*nextField;
         *nextField = 0;
-        Opaque_1407b94a0_old* old = (Opaque_1407b94a0_old*)((Struct_1407b94a0_this*)this)->nextNode;  // src: GUESS (low)
+        Opaque_1407b94a0_old* old = (Opaque_1407b94a0_old*)this->nextNode;  // src: GUESS (low)
         if (old) {
             EscortActorPackageData_ClearNodeList(old);
             operator_delete_sized(old, 0x10);
         }
-        ((Struct_1407b94a0_this*)this)->nextNode = entry;
+        this->nextNode = entry;
     }
-    ((Struct_1407b94a0_this*)this)->firstHandle = 0;
-    EscortActorPackageData_ClearNodeList(&((Struct_1407b94a0_this*)this)->firstHandle);
+    this->firstHandle = 0;
+    EscortActorPackageData_ClearNodeList(&this->firstHandle);
     ActorPackageData_dtor(this);
 }
 
@@ -184,8 +155,7 @@ unsigned long long EscortActorPackageData::LoadGame(BGSLoadGameBuffer* apCustomL
 // a duplicate is ignored; if the head is occupied, push it into a new 16-byte node from the global pool.
 void EscortActorPackageData::AddEscortedActor(int* ahActor /* name src: FO4_PDB */) {
     SKD_FN(1407b9580);
-    Struct_1407b9580_self* self = (Struct_1407b9580_self*)this;
-    int* listHead = (int*)&self->escortedActors;  // src: GUESS (medium)
+    int* listHead = (int*)&this->firstHandle;  // src: GUESS (medium)
     if (listHead != 0) {
         Struct_1407b9580_cur* cur = (Struct_1407b9580_cur*)listHead;  // src: GUESS (medium)
         do {
@@ -198,8 +168,8 @@ void EscortActorPackageData::AddEscortedActor(int* ahActor /* name src: FO4_PDB 
         if (*listHead != 0) {
             // head is occupied: move its value into a pooled node chained at +0x28
             Node* node = new Node(*listHead);  // src: GUESS (medium)
-            node->next = self->next;
-            *(Node**)&self->next = node;
+            node->next = (long long)this->nextNode;
+            this->nextNode = node;
             id = *ahActor;
         }
         *listHead = id;
@@ -210,8 +180,7 @@ void EscortActorPackageData::AddEscortedActor(int* ahActor /* name src: FO4_PDB 
 // Walks the 0x20-rooted intrusive list at a1: removes/erases entries matching a key from a2, then counts entries accepted by sub_1402f05b0(a3).
 unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: GUESS (medium) */, long long param /* src: GUESS (medium) */) {
     SKD_FN(1407b9800);
-    Struct_1407b9800_list* list /* src: GUESS (medium) */ = (Struct_1407b9800_list*)this;
-    Struct_1407b9800_head* head = (Struct_1407b9800_head*)&list->escortedList;  // src: GUESS (medium)
+    Struct_1407b9800_head* head = (Struct_1407b9800_head*)&this->firstHandle;  // src: GUESS (medium)
     Struct_1407b9800_head* cur = head;  // src: GUESS (medium)
     Struct_1407b9800_head* spare;  // src: GUESS (medium)
     Struct_1407b9800_head* node;  // src: GUESS (medium)
@@ -226,7 +195,7 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
             RefHold hold((char*)obj);  // src: GUESS (medium)
             if (obj && ((obj->formFlags & 0x20) != 0 || !obj->IsFollowing(key))) {
                 if (handle) {
-                    spare = (Struct_1407b9800_head*)list->spare;
+                    spare = (Struct_1407b9800_head*)this->nextNode;
                     if (spare || head->handle) {
                         node = head;
                         prev = head;
@@ -245,7 +214,7 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
                                 goto label17;
                             }
                             if (spare) {
-                                list->spare = spare->next;
+                                this->nextNode = spare->next;
                                 head->handle = spare->handle;
                                 spare->next = 0;
                                 BSSimpleList_RemoveAll_8c2b0((L*)spare, nullptr, 0);

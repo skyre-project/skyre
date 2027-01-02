@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Telemetry: builds a Callback from a lambda over (a1[0],a1[1]), invokes sub_141329c50, then posts SendCollectionViewEvent via sub_1412b2ab0/sub_1412b1d50 and releases a2->+0x38.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -14,15 +15,6 @@ struct Struct_1412ba520_a1 {
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1412ba520_a1) == 0x10, "Struct_1412ba520_a1 layout");
-}
-
-namespace {
-// Struct_1412ba520_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ba520_a2 {
-    unsigned char _pad_0[0x38];
-    void* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ba520_a2) == 0x40, "Struct_1412ba520_a2 layout");
 }
 
 extern "C" void* DAT_1431e0138;
@@ -40,7 +32,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" void sub_1412b71c0();
 extern "C" void DestroyObject_bd5b0(void*** a);  // 1412bd5b0
 
-extern "C" long long sub_1412ba520(Struct_1412ba520_a1* self /* src: GUESS (medium) */, Struct_1412ba520_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412ba520(Struct_1412ba520_a1* self /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     long long ret = -1;
     unsigned long long callbackStorage[18];
     unsigned char hasStatus = 0, hasDetail = 0, hasText = 0;
@@ -85,11 +77,11 @@ extern "C" long long sub_1412ba520(Struct_1412ba520_a1* self /* src: GUESS (medi
         }
         std_shared_ptr_dtor_84e80(tmp);
     }
-    void* o = object->callbackImpl;
+    void* o = object->impl;
     if (o) {
         unsigned char dl = (o != (void*)object);
         (*(void (**)(void*, unsigned char))(*(char**)o + 0x20))(o, dl);
-        object->callbackImpl = 0;
+        object->impl = 0;
     }
     return ret;
 }

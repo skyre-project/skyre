@@ -4,15 +4,6 @@
 #include "types/GFxAmpMemItem.h"
 #include <stdint.h>
 
-namespace {
-// Struct_140e609b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e609b0_a1 {
-    unsigned char _pad_0[0x38];
-    unsigned long long childCount;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e609b0_a1) == 0x40, "Struct_140e609b0_a1 layout");
-}
-
 extern "C" unsigned long long writeString(char* stream, unsigned long long* taggedPtr);  // 140e626f0
 
 namespace {
@@ -72,15 +63,15 @@ extern "C" void sub_140e609b0(GFxAmpMemItem* item /* src: GUESS (medium) */, cha
         s->Write(&tmp, 4);
     }
 
-    tmp = *(uint32_t*)&((Struct_140e609b0_a1*)item)->childCount;
+    tmp = *(uint32_t*)&item->childCount;
     s->Write(&tmp, 4);
 
     uint64_t i = 0;
-    if (((Struct_140e609b0_a1*)item)->childCount != 0) {
+    if (item->childCount != 0) {
         do {
             char* child = ((char**)(*(uintptr_t*)&item->Children))[i];
             sub_140e609b0((GFxAmpMemItem*)child, stream, version);
             ++i;
-        } while (i < ((Struct_140e609b0_a1*)item)->childCount);
+        } while (i < item->childCount);
     }
 }

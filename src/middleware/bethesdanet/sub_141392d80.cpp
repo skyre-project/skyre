@@ -2,15 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_141392d80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141392d80_v5 {
-    unsigned char _pad_0[0xC];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141392d80_v5) == 0x10, "Struct_141392d80_v5 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141392d80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,7 +29,7 @@ extern "C" void* sub_141392d80(Struct_141392d80_self* self, unsigned flags) noex
     if (function)
         function(self->resource);
     self->resource = 0;
-    volatile Struct_141392d80_v5* unk10 = (Struct_141392d80_v5*)self->weakControl;
+    volatile std__Ref_count_base* unk10 = (std__Ref_count_base*)self->weakControl;
     if (unk10 && _InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
         (*(void (**)(void*))(*(char**)unk10 + 8))((void*)unk10);
     self->vtbl = bnet_NotificationConnection_CounterBase_vftable;

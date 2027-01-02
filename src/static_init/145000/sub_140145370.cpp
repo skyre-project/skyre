@@ -8,7 +8,7 @@
 extern "C" char DAT_141b5bb88[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140145370(ViewAllEntry* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_140145370(ViewAllEntry* self /* src: GUESS (medium) */, int freeFlag /* src: GUESS (medium) */) {
   *(void**)self = UI_listEntry_vftable;
   self->Destruct();
   if ((freeFlag & 1) != 0)

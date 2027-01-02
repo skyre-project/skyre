@@ -12,5 +12,5 @@ struct BGSSaveLoadFormIDMap {
     SKD_METHOD __int64 Destruct_140614b40();            // sub_140614b40
     SKD_METHOD int Clear();                             // sub_140614b70
     SKD_METHOD long long ClearMaps(unsigned char flag /* src: GUESS (medium) */); // sub_140614ca0
-    SKD_METHOD long long Save(NiBinaryStream* out /* src: GUESS (low) */); // sub_140614e70
+    SKD_METHOD void Save(NiBinaryStream* out /* src: GUESS (low) */); // sub_140614e70
 };

@@ -16,7 +16,7 @@ extern "C" long long Inventory3DManager_LoadInventoryItem_3de00(void* self, TESF
 extern "C" Inventory3DManager* DAT_1432309f8;
 
 // sub_14091d890  name: CraftingSubMenus::EnchantConstructMenu::CategoryListEntry::~CategoryListEntry  // src: EXE (RTTI CraftingSubMenus::EnchantConstructMenu::CategoryListEntry; scalar deleting destructor stores vtbl_141973d48)
-// CraftingSubMenus::EnchantConstructMenu::CategoryListEntry scalar deleting dtor (vtable store + sized delete)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry* CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry::Destruct_14091d890(char flags /* src: GUESS (high) */) {
     SKD_FN(14091d890);
     *((void**)this) = CraftingSubMenus_EnchantConstructMenu_CategoryListEntry_vftable;

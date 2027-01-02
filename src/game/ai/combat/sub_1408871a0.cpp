@@ -21,18 +21,6 @@ static_assert(sizeof(Struct_1408871a0_owner) == 0x105, "Struct_1408871a0_owner l
 // Opaque_1408871a0_initData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408871a0_initData;
 
-namespace {
-// Struct_1408871a0_heldRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408871a0_heldRef {
-    void* unk00;                        // 00
-    long unk08;                         // 08
-    unsigned char _pad_C[0xF8];
-    unsigned char unk104;  // 104
-    unsigned char _pad_105[0x3];
-};
-static_assert(sizeof(Struct_1408871a0_heldRef) == 0x108, "Struct_1408871a0_heldRef layout");
-}
-
 extern "C" char DAT_14195b1b0[];
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b530[];
@@ -49,8 +37,8 @@ extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS
     PathingRequest* refStdB = 0;  // src: GUESS (low) second owner ref (Standard path)
     PathingRequest* refOpenA = 0;  // src: GUESS (low) first owner ref (Open path)
     PathingRequest* refOpenB = 0;  // src: GUESS (low) second owner ref (Open path)
-    Struct_1408871a0_heldRef* heldRef;  // src: GUESS (medium) ref being released
-    Struct_1408871a0_heldRef* lastRef;  // src: GUESS (medium) ref being released
+    PathingRequest* heldRef;  // src: GUESS (medium) ref being released
+    PathingRequest* lastRef;  // src: GUESS (medium) ref being released
 
     if (((((Struct_1408871a0_owner*)owner)->requestFlags) & 1) != 0) {
         // one-time init of the memory manager slot before allocating
@@ -70,7 +58,7 @@ extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS
         }
         if ((pendingMask & 2) != 0) {
             pendingMask &= ~2;
-            heldRef = (Struct_1408871a0_heldRef*)refStdB;
+            heldRef = refStdB;
             if (refStdB) {
                 if (_InterlockedExchangeAdd((volatile long*)&refStdB->_refCount, -1) == 1)
                     ((PolymorphicObject*)heldRef)->DeletingDtor(1);
@@ -78,7 +66,7 @@ extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS
         }
         if ((pendingMask & 1) != 0 && refStdA &&
             _InterlockedExchangeAdd(&*(long*)&refStdA->_refCount, -1) == 1) {
-            lastRef = (Struct_1408871a0_heldRef*)refStdA;
+            lastRef = refStdA;
             ((PolymorphicObject*)lastRef)->DeletingDtor(1);
         }
     } else {
@@ -99,7 +87,7 @@ extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS
         }
         if ((pendingMask & 8) != 0) {
             pendingMask &= ~8;
-            heldRef = (Struct_1408871a0_heldRef*)refOpenB;
+            heldRef = refOpenB;
             if (refOpenB) {
                 if (_InterlockedExchangeAdd((volatile long*)&refOpenB->_refCount, -1) == 1)
                     ((PolymorphicObject*)heldRef)->DeletingDtor(1);
@@ -107,7 +95,7 @@ extern "C" CombatPathBuilderT* sub_1408871a0(PathingRequest* owner /* src: GUESS
         }
         if ((pendingMask & 4) != 0 && refOpenA &&
             _InterlockedExchangeAdd(&*(long*)&refOpenA->_refCount, -1) == 1) {
-            lastRef = (Struct_1408871a0_heldRef*)refOpenA;
+            lastRef = refOpenA;
             ((PolymorphicObject*)lastRef)->DeletingDtor(1);
         }
     }

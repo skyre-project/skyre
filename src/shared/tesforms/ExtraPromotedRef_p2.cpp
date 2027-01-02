@@ -7,14 +7,6 @@
 #include "global_spin_lock.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140188e00_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140188e00_arr {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140188e00_arr) == 0x18, "Struct_140188e00_arr layout");
-}
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizePtr, void* functor, unsigned int cap, unsigned int elemSize);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 // BSTArrayAllocatorFunctor vftable
@@ -59,7 +51,7 @@ void ExtraPromotedRef::sub_140188e00(TESForm* item /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low) (alloc-tag RAII guard)
     GlobalSpinLock();
 
-    Struct_140188e00_arr* arr = (Struct_140188e00_arr*)&this->promotedRefOwners;  // src: GUESS (medium) (BSTArray header at +0x10)
+    clib::BSTArray<TESForm *>* arr = &this->promotedRefOwners;  // src: GUESS (medium) (BSTArray header at +0x10)
     unsigned foundIdx = 0xffffffff;  // src: GUESS (high) (sentinel compared against 0xffffffff)
     unsigned count = FLD<unsigned>(arr, 0x10);  // src: GUESS (high) (loop bound read from size field)
     unsigned idx = 0;  // src: GUESS (high) (loop counter)
@@ -79,7 +71,7 @@ void ExtraPromotedRef::sub_140188e00(TESForm* item /* src: GUESS (medium) */) {
         AllocFunctor allocFn;  // src: GUESS (medium) (functor passed to grow call)
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.arr = arr;
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->count, &allocFn, FLD<unsigned>(arr, 8), 8);  // src: GUESS (medium) (index returned by grow)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->size, &allocFn, FLD<unsigned>(arr, 8), 8);  // src: GUESS (medium) (index returned by grow)
         if (newIdx != 0xffffffff)
             FLD<void**>(arr, 0)[newIdx] = item;
     }

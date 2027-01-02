@@ -1,15 +1,8 @@
 // sub_140cd4ea0: drain intrusive node list at a1 (head a1[0], tail a1[1]), releasing per-node refs.
 // name: ListDrain  // src: GUESS (confidence: low) (only the list shape is known)
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140cd4ea0_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140cd4ea0_unk18 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140cd4ea0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -43,7 +36,7 @@ extern "C" void sub_140cd4ea0(Struct_140cd4ea0_list* list /* src: GUESS (medium)
             long long ref = (long long)node->heldRef;  // src: GUESS (medium)
             if (ref) {
                 long long tmpRef = ref;  // src: GUESS (medium)
-                _InterlockedIncrement((volatile long*)&((Struct_140cd4ea0_unk18*)ref)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)ref)->refCount)[0]);
                 QueueNiRefObjectForDeferredRelease(&tmpRef);
                 long long heldRef = tmpRef;  // src: GUESS (medium)
                 if (heldRef && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)heldRef)->_refCount, -1) == 1)

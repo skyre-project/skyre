@@ -40,7 +40,7 @@ static_assert(__builtin_offsetof(DerivedObj, flag14) == 0x14 && sizeof(DerivedOb
 }
 
 // sub_1403fe7d0  name: HavokStreambufWriter::~HavokStreambufWriter  // src: FNV_XBOX_PDB (vtable slot 0x0 of HavokStreambufWriter, by order between named slots)
-// Scalar deleting destructor for hkReferencedObject-derived 0x18-byte object
+// Destroys the object; the caller's flag says whether its memory is freed too.
 HavokStreambufWriter* HavokStreambufWriter::DeletingDtor(unsigned int flags) {
     SKD_FN(1403fe7d0);
     DerivedObj* self = (DerivedObj*)this;

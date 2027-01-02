@@ -26,14 +26,6 @@ struct Struct_140259ae0_unk00 {
 }
 
 namespace {
-// Struct_14025ad80_nextNode: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_14025ad80_nextNode {
-    unsigned char _pad_0[0x8];
-    long long next;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14025ad80_node: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14025ad80_node {
     unsigned char _pad_0[0x4];
@@ -56,14 +48,6 @@ static_assert(sizeof(Struct_140259ae0_records) == 0x8, "Struct_140259ae0_records
 }
 // Opaque_140259ae0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140259ae0_p;
-namespace {
-// Struct_140259ae0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140259ae0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long next;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140259ae0_node) == 0x10, "Struct_140259ae0_node layout");
-}
 struct MemoryManager;
 namespace {
 // TESRegionPointList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -94,21 +78,6 @@ struct Opaque_14025a220_oldHead;
 namespace {
 // Struct_14025a220_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESRegionPointList at the same offsets
-struct Struct_14025a220_self {
-    void* item;                        // 00
-    void* next;                        // 08
-    unsigned char _pad_10[0x8];
-    char ownsPointMemory;  // 18
-    unsigned char _pad_19[0x3];
-    unsigned int minX;                 // 1C
-    unsigned int minY;                 // 20
-    unsigned int maxX;                 // 24
-    unsigned int maxY;                 // 28
-    unsigned char _pad_2C[0x4];
-    int count;  // 30
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_14025a220_self) == 0x38, "Struct_14025a220_self layout");
 }
 namespace {
 // Struct_14025aa30_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -183,14 +152,6 @@ struct Opaque_14025b250_ctxB;
 // Opaque_14025b250_curForm: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14025b250_curForm;
 namespace {
-// Struct_14025b250_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14025b250_cur {
-    void* form;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14025b250_cur) == 0x10, "Struct_14025b250_cur layout");
-}
-namespace {
 struct ListNode {
     float* item;
     ListNode* next;
@@ -228,31 +189,6 @@ struct Node_14025a5f0 {
 };
 }
 // Nested-list pair scan: calls sub_140259680 on node-pairs, returns 1 on first hit.
-namespace {
-// Struct_14025acb0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14025acb0_cur {
-    void* point;                        // 00  src: GUESS (medium)
-    char* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14025acb0_cur) == 0x10, "Struct_14025acb0_cur layout");
-}
-namespace {
-// Struct_14025acb0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14025acb0_next {
-    void* point;                        // 00  src: GUESS (medium)
-    char* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14025acb0_next) == 0x10, "Struct_14025acb0_next layout");
-}
-namespace {
-// Struct_14025acb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14025acb0_node {
-    void* point;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14025acb0_node) == 0x10, "Struct_14025acb0_node layout");
-}
-
 // sub_1402599f0  name: TESRegionPointList::~TESRegionPointList  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESRegionPointList::~TESRegionPointList: frees the points of a region's border and sets the bounds back; ~TESRegion calls it for each border)
 // Clears a pooled node list at a1 (frees nodes/blocks, resets float bounds), then tail-calls sub_14025b410(a1).
 void* TESRegionPointList::Destruct_1402599f0() {
@@ -298,7 +234,7 @@ void* TESRegionPointList::Destruct_1402599f0() {
 // sub_140259ae0: validate blob (RPDR tag, size fields), build 8-byte records with bswap, update bounds and linked list in a1.
 char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(140259ae0);
-    TESRegionPointList* list /* src: GUESS (low) */ = (TESRegionPointList*)this;
+    TESRegionPointList* list /* src: GUESS (low) */ = this;
     if (!apFile)
         return 0;
     if (apFile->GetCurrentSubRecordType() != 0x444C5052)
@@ -336,15 +272,15 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
             list->maxY = rec[1];
         if (list->item != nullptr) {
             unsigned long long* node = (unsigned long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
-            Struct_140259ae0_node* nodeOut = (Struct_140259ae0_node*)node;  // src: GUESS (medium)
+            TESRegionPointList* nodeOut = (TESRegionPointList*)node;  // src: GUESS (medium)
             if (node) {
                 *node = (unsigned long long)list->item;
                 ((Struct_140259ae0_unk00*)node)->unk08 = 0;
             } else {
                 nodeOut = 0;
             }
-            nodeOut->next = (unsigned long long)list->next;
-            list->next = (void*)(unsigned long long)nodeOut;
+            nodeOut->next = list->next;
+            list->next = nodeOut;
         }
         list->item = rec;
         ++list->count;
@@ -391,7 +327,7 @@ char TESRegionPointList::Add(float* point /* src: GUESS (medium) */, float minDi
             newNode = nullptr;
         }
         newNode->next = (long long)list->next;
-        list->next = newNode;
+        list->next = (TESRegionPointList*)newNode;
     }
 LABEL_11:
     list->item = point;
@@ -431,7 +367,7 @@ LABEL_11:
             // prune: unlink the head node and free it
             removed = (Struct_140259d60*)list->next;
             if (removed) {
-                list->next = removed->next;
+                list->next = (TESRegionPointList*)removed->next;
                 list->item = removed->point;
                 removed->next = 0;
                 BSSimpleList_TESRegionPoint_RemoveAll(removed, 0, 0);
@@ -601,7 +537,7 @@ char TESRegionPointList::RemoveRPL(void* node__p, float bound /* src: GUESS (low
 // Not TESRegion: the +0x28 field here is a float, not the TESRegion pointLists pointer, so the header does not apply.
 void TESRegionPointList::Clear() {
     SKD_FN(14025a220);
-    Struct_14025a220_self* self /* src: GUESS (medium) */ = (Struct_14025a220_self*)this;
+    TESRegionPointList* self /* src: GUESS (medium) */ = this;
     Opaque_14025a220_oldHead* oldHead;  // src: GUESS (medium) list head read before unlinking
     Struct_140259d60* node;  // src: GUESS (medium) node being unlinked
     int remaining;  // src: GUESS (medium) node count after decrement
@@ -610,7 +546,7 @@ void TESRegionPointList::Clear() {
             oldHead = (Opaque_14025a220_oldHead*)self->item;
             node = (Struct_140259d60*)self->next;
             if (node) {
-                self->next = node->next;
+                self->next = (TESRegionPointList*)node->next;
                 self->item = node->point;
                 node->next = 0;
                 BSSimpleList_TESRegionPoint_RemoveAll(node, 0, 0);
@@ -618,7 +554,7 @@ void TESRegionPointList::Clear() {
             } else {
                 self->item = 0;
             }
-            remaining = self->count - 1;
+            remaining = (int)self->count - 1;
             self->count = remaining;
             if (oldHead && self->ownsPointMemory) {
                 operator_delete_sized(oldHead, 8);
@@ -628,10 +564,10 @@ void TESRegionPointList::Clear() {
     }
     // reset bounds to +FLT_MAX / -FLT_MAX
     self->count = 0;
-    self->minY = 0x7F7FFFFFu;
-    self->minX = 0x7F7FFFFFu;
-    self->maxY = 0xFF7FFFFFu;
-    self->maxX = 0xFF7FFFFFu;
+    self->minY = 340282346638528859811704183484516925440.0f;
+    self->minX = 340282346638528859811704183484516925440.0f;
+    self->maxY = -340282346638528859811704183484516925440.0f;
+    self->maxX = -340282346638528859811704183484516925440.0f;
 }
 
 // sub_14025aa30  name: TESRegionPointList::Copy  // src: FO4_PDB (?Copy@TESRegionPointList@@QEAAPEAV1@PEAV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.0, gap 9.9)
@@ -668,7 +604,7 @@ void* TESRegionPointList::Copy(void* existingNode__p) {
         } else {
             TESRegionPointList_Add(node, itemList->item, 0.0f);  // src: GUESS (low)
         }
-        itemList = (TESRegionPointList*)itemList->next;
+        itemList = itemList->next;
     }
     return node;  // src: GUESS (low)
 }
@@ -716,7 +652,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
                 float* p = (float*)*node;  // src: GUESS (medium)
                 minX = running;
                 if (p == 0) break;
-                node = (long long*)((Struct_14025ad80_nextNode*)node)->next;
+                node = (long long*)((TESRegionPointList*)node)->next;
                 minX = *p;
                 if (minX <= running) running = minX;
                 minX = running;
@@ -732,7 +668,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
                     float* p = (float*)*node;  // src: GUESS (medium)
                     maxXOut = maxX;
                     if (p == 0) break;
-                    node = (long long*)((Struct_14025ad80_nextNode*)node)->next;
+                    node = (long long*)((TESRegionPointList*)node)->next;
                     maxXOut = *p;
                     if (maxX <= maxXOut) maxX = maxXOut;
                     maxXOut = maxX;
@@ -747,7 +683,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
                         float* p = (float*)*node;  // src: GUESS (medium) [retyped p -> float*: GUESS (confidence: low), read off the code]
                         minY = minYRun;
                         if (p == 0) break;
-                        node = (long long*)((Struct_14025ad80_nextNode*)node)->next;
+                        node = (long long*)((TESRegionPointList*)node)->next;
                         minY = p[1];
                         if (minYRun <= minY) minY = minYRun;
                         minYRun = minY;
@@ -773,7 +709,7 @@ bool TESRegionPointList::IsInsideRegion(float* pt /* src: GUESS (medium) */) {
                         long long* nextNode;  // src: GUESS (medium)
                         do {
                             float* edgeStart = (float*)*node;  // src: GUESS (medium)
-                            nextNode = (long long*)((Struct_14025ad80_nextNode*)node)->next;
+                            nextNode = (long long*)((TESRegionPointList*)node)->next;
                             if (nextNode == 0) nextNode = (long long*)this;
                             float* edgeEnd = (float*)*nextNode;  // src: GUESS (medium)
                             if (*edgeStart <= ptX) {
@@ -857,7 +793,7 @@ float TESRegionPointList::GetScaleBasedOnLocation(float* point /* src: GUESS (me
             cur = next;
         } while (!done);
 
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(curDistSq)));
+        float dist = sqrtf(curDistSq);
         if (dist < radius) {
             result = dist / radius;
         }
@@ -897,7 +833,7 @@ float* TESRegionPointList::GetNearestPoint(float* target /* src: GUESS (medium) 
                     bestDist = dist;
                 }
             }
-            cursor = (TESRegionPointList*)cursor->next;  // next pointer at +8
+            cursor = cursor->next;  // next pointer at +8
         } while (cursor);
     }
     return best;  // src: GUESS (low)
@@ -913,15 +849,15 @@ char TESRegionPointList::SegmentIntersects(void* ctxA__p, void* ctxB__p) {
     // this must hold at least 3 entries; the count lives at +0x30
     if (!ctxA || !ctxB || this->count < 3u)
         return 0;
-    Struct_14025b250_cur* cur = (Struct_14025b250_cur*)this;  // src: GUESS (medium)
+    TESRegionPointList* cur = this;  // src: GUESS (medium)
     for (;;) {
         void** next = (void**)cur->next;  // src: GUESS (medium)
-        Opaque_14025b250_curForm* curForm = (Opaque_14025b250_curForm*)cur->form;  // src: GUESS (medium)
+        Opaque_14025b250_curForm* curForm = (Opaque_14025b250_curForm*)cur->item;  // src: GUESS (medium)
         if (!next)
             next = (void**)this;
         if (TESRegionPoint_LineSegmentsIntersect(ctxA, ctxB, curForm, *next))
             break;
-        cur = (Struct_14025b250_cur*)next;
+        cur = (TESRegionPointList*)next;
         if (next == (void**)this)
             return 0;
     }
@@ -958,7 +894,7 @@ float TESRegionPointList::CalcDistanceToPoint(float* point /* src: GUESS (medium
         node = next;
         best = minValue;
     } while (!done);
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(minValue)));
+    return sqrtf(minValue);
 }
 
 // sub_14025a430  name: TESRegionPointList::Find  // src: FO4_PDB (order: between 140259ae0 and 14025ab40; same size, bytes alike, no other candidate close; FO4 size 147, here 147)
@@ -1075,31 +1011,31 @@ char TESRegionPointList::SelfIntersects(char allowWrap /* src: GUESS (low) */) {
     SKD_FN(14025acb0);
     TESRegionPointList* list /* src: GUESS (medium) */ = this;
     if (list->count >= 4u) {
-        Struct_14025acb0_node* node = (Struct_14025acb0_node*)list->next;  // src: GUESS (medium)
+        TESRegionPointList* node = list->next;  // src: GUESS (medium)
         char* prev = (char*)list;  // src: GUESS (medium)
-        Struct_14025acb0_cur* cur = (Struct_14025acb0_cur*)node->next;  // src: GUESS (medium)
+        TESRegionPointList* cur = node->next;  // src: GUESS (medium)
         char** nextSlot = (char**)&node->next;  // src: GUESS (medium)
         if (cur) {
             for (;;) {
-                Struct_14025acb0_next* next = (Struct_14025acb0_next*)cur->next;  // src: GUESS (medium)
+                TESRegionPointList* next = cur->next;  // src: GUESS (medium)
                 char reachedEnd = 0;  // src: GUESS (medium)
                 do {
                     if (!next) {
                         // Wrap to list head when allowed and we have moved past it.
                         if (allowWrap && prev != (char*)list)
-                            next = (Struct_14025acb0_next*)list;
+                            next = list;
                         reachedEnd = 1;
                     }
                     if (prev && cur && next &&
-                        TESRegionPoint_LineSegmentsIntersect(*(void**)prev, node->point, cur->point, next->point))
+                        TESRegionPoint_LineSegmentsIntersect(*(void**)prev, node->item, cur->item, next->item))
                         return 1;
-                    cur = (Struct_14025acb0_cur*)next;
+                    cur = next;
                     if (next)
-                        next = (Struct_14025acb0_next*)next->next;
+                        next = next->next;
                 } while (!reachedEnd);
                 prev = (char*)node;
-                node = (Struct_14025acb0_node*)*nextSlot;
-                cur = (Struct_14025acb0_cur*)node->next;
+                node = (TESRegionPointList*)*nextSlot;
+                cur = node->next;
                 nextSlot = (char**)&node->next;
                 if (!cur)
                     break;

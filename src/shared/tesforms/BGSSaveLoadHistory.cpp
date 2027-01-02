@@ -85,17 +85,6 @@ struct PtrArray {
 }
 extern "C" unsigned int BGSSaveLoadHistory_AddNote(void* a1, const char* s);  // 14061f980
 struct IAllocatorFunctor_14061f980;
-namespace {
-// Struct_14061fef0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14061fef0_a1 {
-    unsigned long long entries;           // 00  src: GUESS (medium)
-    unsigned int index;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int stamp;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14061fef0_a1) == 0x18, "Struct_14061fef0_a1 layout");
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -284,20 +273,20 @@ int BGSSaveLoadHistory::AddNote(const char* fmt /* src: GUESS (high) */, ...) {
 // Swaps the +0x10 (u32), +0x08 (u32), and +0x00 (u64) fields of two structures.
 void BGSSaveLoadHistory::SwapEntries(void* a2__p) {
     SKD_FN(14061fef0);
-    Struct_14061fef0_a1* entryA = (Struct_14061fef0_a1*)this;
-    Struct_14061fef0_a1* entryB = (Struct_14061fef0_a1*)a2__p;
-    uint32_t savedStamp = entryB->stamp;
-    entryB->stamp = entryA->stamp;
-    entryA->stamp = savedStamp;
+    BGSSaveLoadHistory* entryA = this;
+    BGSSaveLoadHistory* entryB = (BGSSaveLoadHistory*)a2__p;
+    uint32_t savedStamp = entryB->notes.size;
+    entryB->notes.size = entryA->notes.size;
+    entryA->notes.size = savedStamp;
 
-    uint32_t savedIndex = entryB->index;
-    entryB->index = entryA->index;
-    entryA->index = savedIndex;
+    uint32_t savedIndex = entryB->notes.capacity;
+    entryB->notes.capacity = entryA->notes.capacity;
+    entryA->notes.capacity = savedIndex;
 
-    uint64_t t00_a1 = entryA->entries;
-    uint64_t t00_a2 = entryB->entries;
-    entryB->entries = t00_a1;
-    entryA->entries = t00_a2;
+    uint64_t t00_a1 = (unsigned long long)entryA->notes.data;
+    uint64_t t00_a2 = (unsigned long long)entryB->notes.data;
+    entryB->notes.data = (void *)t00_a1;
+    entryA->notes.data = (void *)t00_a2;
 }
 
 // sub_140620040  name: BGSSaveLoadHistory::~BGSSaveLoadHistory  // src: FO4_PDB (??1BGSSaveLoadHistory@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 2.2 above the next one)

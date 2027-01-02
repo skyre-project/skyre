@@ -1,5 +1,6 @@
 // name: hkpPoweredChainMapper::getMotors  // src: HAVOK_SDK (similar code, object vote 0.849, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpPoweredChainMapper::getMotors(int,int,hkArray<hkpConstraintMotor *,hkContainerHeapAllocator> &))
 // Collects the motors of one link: one link can be driven by several chains at once.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_object.h"
 #include "types/hkpPoweredChainData.h"
 #include "types/hkpPoweredChainData__ConstraintInfo.h"

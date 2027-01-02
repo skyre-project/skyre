@@ -1,19 +1,10 @@
 // name: BSScrapArray::Resize  // src: GUESS (confidence: medium) (resizes the array via BSScrapArray::Init/Grow callees, zero-fills new slots, releases refcounted ent)
 // sub_1411c7850: resize refcounted pointer array (data +8, cap +0x10, size +0x18); count 0 releases all entries
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1411c7850_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411c7850_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411c7850_obj) == 0x10, "Struct_1411c7850_obj layout");
-}
 
 struct ScrapArr {
     char _0[8];
@@ -33,7 +24,7 @@ extern "C" bool sub_1411c7850(ScrapArr* arr /* src: GUESS (high) */, unsigned in
     void** cursor;  // src: GUESS (high)
     unsigned int oldCount;  // src: GUESS (medium)
     s64 remaining;  // src: GUESS (medium)
-    Struct_1411c7850_obj* obj;  // src: GUESS (high)
+    CountedObject* obj;  // src: GUESS (high)
     unsigned int oldSize;  // src: GUESS (high)
     unsigned int cap;  // src: GUESS (high)
     unsigned int zeroStart;  // src: GUESS (medium)
@@ -50,7 +41,7 @@ extern "C" bool sub_1411c7850(ScrapArr* arr /* src: GUESS (high) */, unsigned in
             if (oldCount) {
                 remaining = oldCount;
                 do {
-                    obj = (Struct_1411c7850_obj*)*cursor;
+                    obj = (CountedObject*)*cursor;
                     // refcount lives at +8 of the entry; release the object when it hits zero
                     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1 == 0)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);

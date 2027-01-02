@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/NiRefObject.h"
+#include "types/hkpMoppCachedShapeMediator.h"
 #include "stored_function.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkMemoryRouter.h"
@@ -35,15 +36,6 @@
 #include "ni_stream_binary.h"
 
 namespace {
-// Struct_1410b2d60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b2d60_owner {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b2d60_owner) == 0x28, "Struct_1410b2d60_owner layout");
-}
-
-namespace {
 // Struct_1410b2670_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b2670_body {
     unsigned char _pad_0[0x44];
@@ -72,9 +64,6 @@ static_assert(sizeof(Struct_1410b2b60_refObj) == 0x78, "Struct_1410b2b60_refObj 
 
 // Opaque_1410b2610_outValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410b2610_outValue;
-
-// Opaque_1410b2af0_refObject: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1410b2af0_refObject;
 
 // Opaque_1410b2b60_sub28: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410b2b60_sub28;
@@ -252,22 +241,6 @@ struct RefObj_1410b31c0;
 }
 extern "C" void bhkSerializable_PostInit(void*** a);  // 141082bd0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-namespace {
-// Struct_1410b30e0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b30e0_inner {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b30e0_inner) == 0x28, "Struct_1410b30e0_inner layout");
-}
-namespace {
-// Struct_1410b30e0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b30e0_ctx {
-    unsigned char _pad_0[0x10];
-    void* referencedObject;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b30e0_ctx) == 0x18, "Struct_1410b30e0_ctx layout");
-}
 extern "C" float DAT_141b5be28;
 // 1410ec6c0
 namespace {
@@ -425,7 +398,7 @@ long long bhkMoppBvTreeShape::CopyMembers(bhkMoppBvTreeShape* destShape /* src: 
     char scratch;  // src: GUESS (low) out-param for the vtable call
     // Slot 0x2F returns a subobject; the caller scales its cached float by other->0x68.
     Struct_1410b2af0_subobject* subobject = (Struct_1410b2af0_subobject*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
-    Opaque_1410b2af0_refObject* refObject = (Opaque_1410b2af0_refObject*)subobject->refObject;  // src: GUESS (medium) hkRefPtr at +0x10
+    hkReferencedObject* refObject = (hkReferencedObject*)subobject->refObject;  // src: GUESS (medium) hkRefPtr at +0x10
     subobject->scale = ((Struct_1410b2af0_other*)other)->scale * subobject->scale;
     if (refObject)
         hkReferencedObject_AddReference((char*)refObject);
@@ -493,7 +466,7 @@ long long bhkMoppBvTreeShape::Init(void* input /* src: GUESS (medium) */) {
     if (!moppCode) {
         char buf[48];  // src: GUESS (low)
         hkpMoppCompilerInput_ctor(buf);
-        Struct_1410b2d60_owner* owner = (Struct_1410b2d60_owner*)rec->ownerNode;  // src: GUESS (medium)
+        hkpMoppCachedShapeMediator* owner = (hkpMoppCachedShapeMediator*)rec->ownerNode;  // src: GUESS (medium)
         char* ctx = owner ? (char*)&owner->shapeContainer : 0;  // src: GUESS (low)
         ownedRef = (RefObj*)hkpMoppUtility_buildCode(ctx, buf, 0);
         moppCode = (hkpMoppCode*)rec->moppCode;
@@ -599,7 +572,7 @@ struct DtorBody1410b34b0 : DtorBase1410b34b0 {
 }
 
 // sub_1410b34b0  name: bhkMoppBvTreeShape::~bhkMoppBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkMoppBvTreeShape, by order between named slots)
-// bhkMoppBvTreeShape scalar deleting destructor: vtable reset, base/member cleanup, optional free(0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkMoppBvTreeShape_10b34b0.cpp)
 bhkMoppBvTreeShape* bhkMoppBvTreeShape::DeletingDtor_1410b34b0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b34b0);
@@ -613,7 +586,7 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::DeletingDtor_1410b34b0(unsigned int dele
 // sub_1410b30e0: builds a shape-info descriptor on the stack and calls vfunc +0x170
 void bhkMoppBvTreeShape::Init_1410b30e0(void* ctx__p, bool flag /* src: GUESS (low) */) {
     SKD_FN(1410b30e0);
-    Struct_1410b30e0_ctx* ctx /* src: GUESS (low) */ = (Struct_1410b30e0_ctx*)ctx__p;
+    bhkRefObject* ctx /* src: GUESS (low) */ = (bhkRefObject*)ctx__p;
     AutoMemContext scope(MC_HAVOK_MOPP);  // src: GUESS (medium) tag scope for the duration of the call
     StackParam desc;  // src: GUESS (medium) descriptor passed to vfunc +0x170
     desc.field0 = 0;
@@ -625,7 +598,7 @@ void bhkMoppBvTreeShape::Init_1410b30e0(void* ctx__p, bool flag /* src: GUESS (l
     ((void* (*)(void* a1))hkpMoppCompilerInput_ctor)(info);
     info[0x1E] = flag;
 
-    Struct_1410b30e0_inner* inner = (Struct_1410b30e0_inner*)ctx->referencedObject;  // src: GUESS (low)
+    hkpMoppCachedShapeMediator* inner = (hkpMoppCachedShapeMediator*)ctx->referencedObject;  // src: GUESS (low)
     void* subObj = inner ? (char*)&inner->shapeContainer : nullptr;  // src: GUESS (low)
     desc.field10 = hkpMoppUtility_buildCode(subObj, info, nullptr);
 

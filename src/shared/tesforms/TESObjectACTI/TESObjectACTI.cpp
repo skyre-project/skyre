@@ -27,8 +27,11 @@
 #include "types/NiNode.h"
 #include "types/BGSKeyword.h"
 #include "types/InterfaceStrings.h"
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
+extern "C" clib::BSTScatterTableBody g_TESObjectACTI_LoadActivatorData_data;  // the whole hash map
 
 namespace {
 // Struct_140279690_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -39,50 +42,9 @@ struct Struct_140279690_a0 {
 };
 }
 
-namespace {
-// Struct_14027a320_xowner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14027a320_xowner {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_14027a320_xowner) == 0x78, "Struct_14027a320_xowner layout");
-}
-
-namespace {
-// Struct_14027a5a0_apSaveGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14027a5a0_apSaveGameBuffer {
-    unsigned char _pad_0[0x1B];
-    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
-};
-static_assert(sizeof(Struct_14027a5a0_apSaveGameBuffer) == 0x20, "Struct_14027a5a0_apSaveGameBuffer layout");
-}
-
-namespace {
-// Struct_14027a5f0_apLoadGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14027a5f0_apLoadGameBuffer {
-    unsigned char _pad_0[0x40];
-    unsigned int changeFlags;  // 40  src: GUESS (low) (field of BGSLoadFormBuffer)
-};
-static_assert(sizeof(Struct_14027a5f0_apLoadGameBuffer) == 0x44, "Struct_14027a5f0_apLoadGameBuffer layout");
-}
-
 // Opaque_1403b9ec0_outStr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403b9ec0_outStr;
 
-namespace {
-struct Struct_14027a320_entry;
-}
-
-namespace {
-// Struct_14027a320_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14027a320_entry {
-    unsigned int formID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned char activationText[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_14027a320_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14027a320_entry) == 0x18, "Struct_14027a320_entry layout");
-}
 
 namespace {
 // Struct_140279d20_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -267,16 +229,6 @@ extern "C" __int64 UpdateTaggedString(char* self, char* str);  // 14020d150
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(const char* a1, NiNode* a2, void* a3);  // 1403b9f30
 extern "C" bool TESNPC_GetRootBehaviorGraphName(char* self, void* x);  // 1403be360
-namespace {
-// Struct_14027a090_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14027a090_entry {
-    unsigned int formID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* keyword;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14027a090_entry) == 0x18, "Struct_14027a090_entry layout");
-}
 #pragma optimize("t", on)
 
 // sub_140279580  name: TESObjectACTI::TESObjectACTI  // src: FO4_PDB (TESObjectACTI::TESObjectACTI, grow rv6 G1)
@@ -507,24 +459,12 @@ char TESObjectACTI::GetActivateText(TESObjectREFR* activator, void* dst /* src: 
     SKD_FN(14027a320);
     FixedStr str;  // src: GUESS (medium)
     unsigned int formID = this->formID;
-    unsigned int hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, formID);
     bool flag = false;  // src: GUESS (low)
-    char* table = ((char*)g_TESObjectACTI_ptr_2);  // src: GUESS (medium)
-    if (table) {
-        Struct_14027a320_entry* entry = &((Struct_14027a320_entry*)table)[(hash & ((g_TESObjectACTI_int)-1))];  // src: GUESS (medium)
-        if (entry->next) {
-            char* sentinel = ((char*)g_TESObjectACTI_ptr);  // src: GUESS (medium)
-            while (entry->formID != formID) {
-                entry = entry->next;
-                if ((char*)entry == sentinel)
-                    goto after_lookup;
-            }
-            BSFixedString_assign_b11e0(&str.data, (char**)&entry->activationText);
-            flag = true;
-        }
+    char* value;
+    if (hash_map::TableOf<uint32_t, char*>(g_TESObjectACTI_LoadActivatorData_data).Find(formID, value)) {
+        BSFixedString_assign_b11e0(&str.data, &value);
+        flag = true;
     }
-after_lookup:
     unsigned int handleTmp;  // src: GUESS (low)
     unsigned int* hPtr = ExtraDataList_GetAshPileRef((char*)&activator->extraList, &handleTmp);  // src: GUESS (medium)
     RefrPtr ref;  // src: GUESS (medium)
@@ -535,7 +475,7 @@ after_lookup:
         if (!res) {
             RefrPtr droppedRef;  // src: GUESS (low)
             RefrPtr firstDroppedRef;  // src: GUESS (low)
-            Struct_14027a320_xowner* xowner = (Struct_14027a320_xowner*)((ref.p[0x1A] == 0x3E) ? ref.p : nullptr);  // src: GUESS (medium)
+            TESObjectREFR* xowner = (TESObjectREFR*)((ref.p[0x1A] == 0x3E) ? ref.p : nullptr);  // src: GUESS (medium)
             if (xowner) {
                 BaseExtraList* xlist = (BaseExtraList*)&xowner->extraList;  // src: GUESS (medium)
                 xlist->GetDroppedItemRef(&droppedRef);
@@ -567,7 +507,7 @@ after_lookup:
 long long TESObjectACTI::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(14027a5a0);
     ((TESForm*)this)->TESForm::SaveGame((BGSSaveFormBuffer*)apSaveGameBuffer);
-    unsigned bufFlags = *(unsigned*)((Struct_14027a5a0_apSaveGameBuffer*)apSaveGameBuffer)->headerChangeFlags;  // src: GUESS (medium) save-buffer flags at +0x1b
+    unsigned bufFlags = *(unsigned*)&((BGSSaveFormBuffer*)apSaveGameBuffer)->headerChangeFlags;  // src: GUESS (medium) save-buffer flags at +0x1b
     unsigned result = bufFlags >> 2;  // src: GUESS (low) flag bit 2 shifted down
     if ((bufFlags >> 2) & 1) {
         // +0x30 is the embedded TESFullName subobject; its first qword is used as a vtable pointer.
@@ -583,8 +523,8 @@ __int64 TESObjectACTI::LoadGame(char* apLoadGameBuffer /* name src: FO4_PDB */) 
     SKD_FN(14027a5f0);
     // base TESForm load first, then the flagged extra step
     ((TESForm*)this)->TESForm::LoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
-    __int64 result = ((Struct_14027a5f0_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags >> 2;  // src: GUESS (medium)
-    if ((((Struct_14027a5f0_apLoadGameBuffer*)apLoadGameBuffer)->changeFlags & 4) != 0) {
+    __int64 result = ((BGSLoadFormBuffer*)apLoadGameBuffer)->changeFlags >> 2;  // src: GUESS (medium)
+    if ((((BGSLoadFormBuffer*)apLoadGameBuffer)->changeFlags & 4) != 0) {
         char tempBuf[272];  // src: GUESS (low)
         BGSLoadGameBuffer_LoadStringA_37b30(apLoadGameBuffer, tempBuf);
         AutoMemContext tag(MC_GAME_FORMS);
@@ -642,22 +582,9 @@ char TESObjectACTI::GetCanInteract(TESObjectREFR* ref /* src: GUESS (low) */) {
     SKD_FN(14027a090);
     TESForm* self = this;
     unsigned key = self->formID;  // src: GUESS (medium) form ID used as hash key
-    unsigned hash;  // src: GUESS (medium) hash output of sub_140ce2570
-    BSCRC32_CRC_4Bytes(&hash, key);
-    char* table = (char*)g_FormRegistry_Shutdown_ptr;  // src: GUESS (medium) hash table base
-    if (!table)
+    BGSKeyword* keyword;
+    if (!hash_map::TableOf<uint32_t, BGSKeyword*>(*(const clib::BSTScatterTableBody*)&g_TESObjectACTI_data).Find(key, keyword))
         return 1;
-    unsigned long long bucket = (unsigned long long)(g_FormRegistry_Shutdown_qword - 1) & hash;  // src: GUESS (medium) bucket index
-    Struct_14027a090_entry* entry = &((Struct_14027a090_entry*)table)[bucket];  // src: GUESS (medium) bucket entry
-    if (!entry->next)
-        return 1;
-    char* tableEnd = (char*)g_TESObjectACTI_ptr_3;  // src: GUESS (medium) end sentinel of chain
-    while (entry->formID != key) {
-        entry = (Struct_14027a090_entry*)entry->next;
-        if ((char*)entry == tableEnd)
-            return 1;
-    }
-    BGSKeyword* keyword = (BGSKeyword*)entry->keyword;  // src: GUESS (medium) value stored in entry
     if (!keyword)
         return 1;
     char r = ref->HasKeywordHelper(keyword);

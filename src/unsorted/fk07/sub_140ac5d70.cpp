@@ -1,6 +1,7 @@
 // name: hkTrackerArrayLayoutHandler::calcTypeLayout  // src: LE_MAP (?calcTypeLayout@hkTrackerArrayLayoutHandler@@UAEPAVhkTrackerTypeLayout@@PBVhkTrackerTypeTreeNode@@PAVhkTrackerLayoutCalculator@@@Z, matched by vtable slot 0x3 of hkTrackerArrayLayoutHandler)
 // sub_140ac5d70: constructs hkTrackerTypeLayout for hkArray / hkInplaceArray
 #include "types/hkMemoryAllocator.h"
+#include "types/hkTrackerTypeTreeNode.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkTrackerTypeTreeCache.h"
 #include "types/hkTrackerTypeLayout.h"
@@ -9,15 +10,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140ac5d70_memberType: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ac5d70_memberType {
-    unsigned char _pad_0[0x20];
-    void* elemType;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ac5d70_memberType) == 0x28, "Struct_140ac5d70_memberType layout");
-}
 
 namespace {
 struct Struct_140ac5d70_subLayout;
@@ -130,8 +122,8 @@ extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, S
     (*(unsigned short*)&layout->isVirtual) = 0;
     layout->hasReferenceInfo = 1;
 
-    Struct_140ac5d70_memberType* memberType = (Struct_140ac5d70_memberType*)hkTrackerTypeTreeCache_newNode(builder, 1);
-    memberType->elemType = elemType;
+    hkTrackerTypeTreeNode* memberType = hkTrackerTypeTreeCache_newNode(builder, 1);
+    memberType->contains = (hkTrackerTypeTreeNode *)elemType;
 
     ArrData* arr = (ArrData*)&layout->members.data;
     if (arr->size == (arr->capAndFlags & 0x3fffffff))

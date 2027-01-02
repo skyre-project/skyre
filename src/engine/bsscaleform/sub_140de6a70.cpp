@@ -1,6 +1,7 @@
 // name: GHashSet::Add  // src: GUESS (confidence: medium) (grows via SetCapacity, claims a bucket or free slot via chained free list, stores key and addrefs va)
 // Hash-map insert (open addressing, chained free list): resize if needed, place node, addref/release value object.
 #include "types/Struct_140de8280.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/Struct_140de6a70.h"
 #include "skd_ints.h"
 
@@ -22,15 +23,6 @@ static_assert(sizeof(Struct_140de6a70_buckets_el) == 0x20, "Struct_140de6a70_buc
 }
 
 namespace {
-// Struct_140de6a70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140de6a70_entry {
-    void* key;                        // 00  src: GUESS (medium)
-    void* valueRef;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140de6a70_entry) == 0x10, "Struct_140de6a70_entry layout");
-}
-
-namespace {
 // Struct_140de6a70_freeNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6a70_freeNode {
     unsigned char _pad_0[0x10];
@@ -48,7 +40,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 extern "C" long long sub_140de6a70(Struct_140de8280* table /* src: GUESS (medium) */,
                                    Struct_140de8280* owner /* src: GUESS (low) */,
-                                   Struct_140de6a70_entry* entry /* src: GUESS (medium) */,
+                                   BSTScatterTableEntry_64_64* entry /* src: GUESS (medium) */,
                                    unsigned long long hash /* src: GUESS (medium) */) {
     unsigned long long newCap = 0;  // src: GUESS (medium)  // 0 = no resize needed
     unsigned long long bucket;  // src: GUESS (medium)
@@ -74,7 +66,7 @@ LABEL_6:
         // bucket is free: claim it directly
         node->chainNext = 0xFFFFFFFFFFFFFFFFULL;
         node->key = *(unsigned long long*)entry->key;
-        unsigned long long* valueRef = (unsigned long long*)entry->valueRef;  // src: GUESS (medium)
+        unsigned long long* valueRef = (unsigned long long*)entry->value;  // src: GUESS (medium)
         result = *valueRef;
         if (result) {
             RefCountImpl_AddRef((void*)result);
@@ -93,7 +85,7 @@ LABEL_6:
             // occupant belongs to this bucket: chain the new node after it
             sub_140de7040(&freeNode->chainNext, &node->chainNext);  // src: GUESS (low)
             node->key = *(unsigned long long*)entry->key;
-            unsigned long long* valueRef = (unsigned long long*)entry->valueRef;  // src: GUESS (medium)
+            unsigned long long* valueRef = (unsigned long long*)entry->value;  // src: GUESS (medium)
             if (*valueRef)
                 RefCountImpl_AddRef((void*)*valueRef);
             unsigned long long oldValue = node->refObject;  // src: GUESS (low)
@@ -121,7 +113,7 @@ LABEL_6:
             freeNode->refObject = oldVal;
             *link = freeIdx;
             node->key = *(unsigned long long*)entry->key;
-            u64* valueRef2 = (u64*)entry->valueRef;  // src: GUESS (medium)
+            u64* valueRef2 = (u64*)entry->value;  // src: GUESS (medium)
             if (*valueRef2)
                 RefCountImpl_AddRef((void*)(*valueRef2));
             unsigned long long oldValue2 = node->refObject;  // src: GUESS (low)

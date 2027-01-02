@@ -3,6 +3,10 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESForm.cpp.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
+#include "types/TESAttackDamageForm.h"
+#include "types/BSHandleRefObject.h"
+#include "types/TESFileArray.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_14036efb0.h"
 #include "types/TESWorldSpace.h"
@@ -36,6 +40,7 @@
 #include "types/BGSPerk.h"
 #include "types/AIProcess.h"
 #include "types/Character.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/FactionCrimeGoldRecord.h"
 #include "types/TESFaction.h"
@@ -272,7 +277,6 @@ extern "C" char DAT_1421a3c98[];
 extern "C" char DAT_1421a3ca0[];
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" void* DAT_14219ded8;
-extern "C" void BSCRC32_CRC_4Bytes(unsigned*, unsigned);  // 140ce2570
 extern "C" void BSTHashMap_RemoveKey(void*, void*, void*);  // 1401e7fb0
 extern "C" void BGSSaveLoadGame_RemoveChanges(void*, TESObjectREFR*);  // 140616ee0
 extern "C" void TESDataHandler_RemoveIDFromDataHandler(void*, unsigned);  // 1401bd9f0
@@ -282,12 +286,6 @@ struct WriteGuard {
     void* l;
     __forceinline WriteGuard(void* p) : l(p) { BSReadWriteLock_LockForWrite(p); }
     __forceinline ~WriteGuard() { BSReadWriteLock_UnlockForWrite(l); }
-};
-struct Entry {
-    unsigned key;
-    unsigned pad;
-    char* val;
-    Entry* next;
 };
 }
 extern "C" void BSTHashMap_Insert_e73b0(void*, void*, void*, void*);  // 1401e73b0
@@ -353,19 +351,6 @@ extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 extern "C" void* PTR_DAT_142078218[];
 #include "form_components.h"
 #include "singletons.h"
-namespace {
-// Struct_1401e6eb0_tbl2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401e6eb0_tbl2 {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
-    void* sentinel;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401e6eb0_tbl2) == 0x28, "Struct_1401e6eb0_tbl2 layout");
-}
 extern "C" unsigned long _tls_index;
 extern "C" char DAT_142078f3c[];
 extern "C" char DAT_142078f38[];
@@ -430,14 +415,6 @@ __forceinline void FreeOld(char* oldData) noexcept {
     FreeGameBlock(oldData);
 }
 }
-namespace {
-// Struct_1402ef690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ef690_self {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1402ef690_self) == 0x78, "Struct_1402ef690_self layout");
-}
 extern "C" Struct_1401806a0* ExtraDataList_AddDismembermentExtra(char* list);  // 140171280
 extern "C" void ExtraDismemberedLimbs_Dismember(Struct_1401806a0* self, long long* param_2, unsigned long long sinkId, unsigned long long flagByte);
 namespace {
@@ -476,14 +453,6 @@ struct Struct_1403ad770_table {
 };
 static_assert(sizeof(Struct_1403ad770_table) == 0xB8, "Struct_1403ad770_table layout");
 }
-namespace {
-// Struct_1403c6570_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c6570_self {
-    unsigned char _pad_0[0x158];
-    char* race;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c6570_self) == 0x160, "Struct_1403c6570_self layout");
-}
 extern "C" unsigned int TESActorBase_GetSex(void* self);  // 1403afeb0
 extern "C" float DAT_141b5be28;
 struct IAllocatorFunctor;
@@ -503,21 +472,6 @@ struct Struct_14046c370_link {
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14046c370_link) == 0x10, "Struct_14046c370_link layout");
-}
-namespace {
-// Struct_14046c370_cand: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14046c370_cand {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
-    unsigned char _pad_14[0x48];
-    float threshold;                        // 5C  src: GUESS (low)
-    long long parentCell;                    // 60  src: GUESS (low) (field of Actor)
-    unsigned char _pad_68[0x80];
-    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
-    unsigned char _pad_EC[0x4];
-};
-static_assert(sizeof(Struct_14046c370_cand) == 0xF0, "Struct_14046c370_cand layout");
 }
 extern "C" unsigned char CombatController_IsTarget(char* a);  // 1405610d0
 extern "C" unsigned char Actor_SwimsOnly(char* a);  // 140673ac0
@@ -563,24 +517,6 @@ struct Struct_1406b82a0_self {
 static_assert(sizeof(Struct_1406b82a0_self) == 0x14, "Struct_1406b82a0_self layout");
 }
 namespace {
-// Struct_1406b82a0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406b82a0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406b82a0_unk20) == 0x10, "Struct_1406b82a0_unk20 layout");
-}
-namespace {
-// Struct_1406b82a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b82a0_ref {
-    unsigned char _pad_0[0x20];
-    Struct_1406b82a0_unk20* handleRefBase;      // 20  src: GUESS (medium)
-    unsigned char refCount[0xD0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* handler;                        // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406b82a0_ref) == 0x100, "Struct_1406b82a0_ref layout");
-}
-namespace {
 // Struct_1406b82a0_sourceFile: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b82a0_sourceFile {
     unsigned char _pad_0[0x20];
@@ -609,8 +545,6 @@ extern "C" int DAT_14219e55c;
 extern "C" void* DAT_143250798;
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" char DAT_1417eaaa0[];
-// Opaque_1401e37d0_atk: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401e37d0_atk;
 namespace {
 // Struct_1401e37d0_health: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e37d0_health {
@@ -676,15 +610,6 @@ struct Rd {
 };
 }
 #pragma optimize("t", on)
-namespace {
-// Struct_1401e5ae0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401e5ae0_list {
-    void* files;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401e5ae0_list) == 0x10, "Struct_1401e5ae0_list layout");
-}
 extern "C" unsigned DAT_142078220[];
 extern "C" unsigned DAT_1421a3ca8;
 extern "C" unsigned DAT_1421a3cac;
@@ -739,21 +664,9 @@ void TESForm::RemoveFromDataStructures(bool force /* src: GUESS (medium) */) {
         WriteGuard g1(TESForm_AllFormsMapLock);  // src: GUESS (low) -- first form-map write lock
         WriteGuard g2(TESForm_AllFormsEditorIDMapLock);  // src: GUESS (low) -- second form-map write lock
         Struct_14036efb0* m = (Struct_14036efb0*)TESForm_pAllForms;  // src: GUESS (medium) -- form-ID map
-        unsigned h;  // src: GUESS (medium) -- hash of the form ID
-        BSCRC32_CRC_4Bytes(&h, self->formID);
-        Entry* tbl = (Entry*)m->buckets;  // src: GUESS (medium) -- bucket array
-        if (tbl) {
-            Entry* e = &tbl[(m->bucketCount - 1) & h];  // src: GUESS (medium) -- bucket chain cursor
-            if (e->next) {
-                for (;;) {
-                    if (e->key == self->formID) {
-                        if (e->val && e->val != (char*)self) goto done;
-                        break;
-                    }
-                    e = e->next;
-                    if (e == m->unk18) break;
-                }
-            }
+        char* value;
+        if (hash_map::TableOf<uint32_t, char*>(m->map).Find(self->formID, value)) {
+            if (value && value != (char*)self) goto done;
         }
         BSTHashMap_RemoveKey(TESForm_pAllForms, &self->formID, &none);
         removed = true;
@@ -1075,7 +988,7 @@ void TESForm::InitializeFormDataStructures() {
         char* table1Obj;  // src: GUESS (medium) (result stored to DAT_1421a3808)
         char* obj = (char*)new Obj;  // src: GUESS (medium) (freshly allocated 0x30-byte object)
         if (obj) {
-            Struct_1401e6eb0_tbl2* tbl1 = (Struct_1401e6eb0_tbl2*)(obj + 8);  // src: GUESS (low) (hash-table header inside object)
+            clib::BSTScatterTableBody* tbl1 = (clib::BSTScatterTableBody*)(obj + 8);  // src: GUESS (low) (hash-table header inside object)
             unsigned cap1 = 1;  // src: GUESS (medium) (power-of-two bucket count)
             int shifts1 = 0x1f;  // src: GUESS (medium) (remaining doublings allowed)
             do {
@@ -1083,8 +996,8 @@ void TESForm::InitializeFormDataStructures() {
                 cap1 *= 2;
             } while (cap1 < 0x40000);
             tbl1->capacity = cap1;
-            tbl1->freeCount = cap1;
-            tbl1->lastFreeIndex = cap1;
+            tbl1->free = cap1;
+            tbl1->good = cap1;
             tbl1->sentinel = g_TESForm_InitializeFormDataStructures_data_2;
             unsigned long long* entries = (unsigned long long*)MemoryManager::Instance().Allocate(0x18ull * cap1, 0, 0);  // src: GUESS (medium) (24-byte entry table)
             tbl1->entries = entries;
@@ -1109,14 +1022,14 @@ void TESForm::InitializeFormDataStructures() {
         char* table2Obj;  // src: GUESS (medium) (result stored to DAT_1421a3c60)
         char* obj = (char*)new Obj;  // src: GUESS (medium) (freshly allocated 0x30-byte object)
         if (obj) {
-            Struct_1401e6eb0_tbl2* tbl2 = (Struct_1401e6eb0_tbl2*)(obj + 8);  // src: GUESS (low) (hash-table header inside object)
+            clib::BSTScatterTableBody* tbl2 = (clib::BSTScatterTableBody*)(obj + 8);  // src: GUESS (low) (hash-table header inside object)
             do {
                 if (!shifts2--) break;
                 cap2 *= 2;
             } while (cap2 < 0xfa1);
             tbl2->capacity = cap2;
-            tbl2->freeCount = cap2;
-            tbl2->lastFreeIndex = cap2;
+            tbl2->free = cap2;
+            tbl2->good = cap2;
             tbl2->sentinel = g_TESForm_InitializeFormDataStructures_data;
             unsigned long long* entries = (unsigned long long*)MemoryManager::Instance().Allocate(0x18ull * cap2, 0, 0);  // src: GUESS (medium) (24-byte entry table)
             tbl2->entries = entries;
@@ -1234,14 +1147,14 @@ void TESForm::InitGlobalFormTable() {
                     break;
                 capacity *= 2;
             } while (capacity < 0x20);
-            table->capacity = capacity;
-            table->unk18 = capacity;
-            table->unk1C = capacity;
-            table->unk20 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
+            table->map.capacity = capacity;
+            table->map.free = capacity;
+            table->map.good = capacity;
+            table->map.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
             Opaque_1402a17c0_entries* entries = (Opaque_1402a17c0_entries*)MemoryManager::Instance().Allocate(0x18ULL * capacity, 0, false);  // src: GUESS (medium)
-            table->entries = entries;
+            table->map.entries = entries;
             if (entries) {
-                int remaining = table->capacity;  // src: GUESS (medium)
+                int remaining = table->map.capacity;  // src: GUESS (medium)
                 if (remaining) {
                     unsigned long long* entryKey = &((Struct_1402a17c0_entries*)entries)->next;  // src: GUESS (medium)
                     do {
@@ -1334,7 +1247,7 @@ void TESForm::BuildMapTexturePath(void* outPath__p) {
 // sub_1402ef690: allocate record via sub_140171280, optionally init it from sub_1401806a0, store fields, tail-call vtable slot 0x50.
 long long TESForm::AddChangeRecord(int slot /* src: GUESS (low) */, long long value /* src: GUESS (low) */, int a4 /* src: GUESS (low) */, int fallback /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(1402ef690);
-    Struct_1401806a0* record = ExtraDataList_AddDismembermentExtra((char*)((Struct_1402ef690_self*)this)->extraList);  // src: GUESS (low)
+    Struct_1401806a0* record = ExtraDataList_AddDismembermentExtra((char*)&((TESObjectREFR*)this)->extraList);  // src: GUESS (low)
     if (slot != -1)
         ExtraDismemberedLimbs_Dismember(record, (long long*)this, (unsigned long long)(unsigned int)slot, (unsigned long long)(unsigned char)flag);
     record->unk14 = a4;
@@ -1392,7 +1305,7 @@ void* TESForm::MarkFormSlotDirty() {
 // sub_1403c6570: returns a1->[0x158][idx] float (idx from sub_1403afeb0; 0.0 if idx>1; DAT_141b5be28 if no array).
 float TESForm::GetIndexedFloatValue() {
     SKD_FN(1403c6570);
-    char* floatArray = ((Struct_1403c6570_self*)this)->race;  // src: GUESS (medium)
+    char* floatArray = (char *)((TESNPC*)this)->race;  // src: GUESS (medium)
     if (floatArray) {
         unsigned int idx = TESActorBase_GetSex(this);  // src: GUESS (medium)
         if (idx > 1)
@@ -1443,7 +1356,7 @@ char TESForm::ValidateStealTarget(void* link__p) {
     SKD_FN(14046c370);
     Struct_14046c370_link* link /* src: GUESS (low) */ = (Struct_14046c370_link*)link__p;
     Actor* target;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
-    Struct_14046c370_cand* cand;  // src: GUESS (medium)
+    Actor* cand;  // src: GUESS (medium)
     unsigned char isOwned;  // src: GUESS (low)
     float threshold;  // src: GUESS (low)
     if (!this || !link)
@@ -1460,11 +1373,11 @@ char TESForm::ValidateStealTarget(void* link__p) {
     cand = 0;
     // only form type 0x3E is a valid candidate
     if (this->formType == 0x3E)
-        cand = (Struct_14046c370_cand*)this;
+        cand = (Actor*)this;
     isOwned = 0;
     if (!cand)
         return 0;
-    if (((Actor*)cand)->IsInCombat()) {
+    if (cand->IsInCombat()) {
         isOwned = 1;
     } else if (target->IsInCombat()) {
         isOwned = ((unsigned char (*)(char*, char*))CombatController_IsTarget)((char*)target->combatController, (char*)cand) != 0;
@@ -1476,7 +1389,7 @@ char TESForm::ValidateStealTarget(void* link__p) {
         (cand->formFlags & 0x20) ||
         !(cand->boolBits & 0x40000000))
         return 0;
-    threshold = cand->threshold;
+    threshold = cand->data.location.z;
     // distance test: reject when too far (or too close, on the other branch)
     if (Actor_DoesSwim((char*)target) && Actor_IsAllowedToSwim((long long*)target)) {
         if (Actor_SwimsOnly((char*)target)) {
@@ -1532,12 +1445,12 @@ __int64 TESForm::DispatchActionToReferences(int* actionCode /* src: GUESS (low) 
                 if (sourceFile->handleCount > 0) {
                     do {
                         unsigned handle = sourceFile->handles[(__int64)handleIndex].unk00;  // src: GUESS (medium)
-                        Struct_1406b82a0_ref* resolvedRef = 0;  // src: GUESS (medium)
+                        Actor* resolvedRef = 0;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, (char**)&resolvedRef);
-                        Struct_1406b82a0_ref* ref = resolvedRef;  // src: GUESS (medium)
+                        Actor* ref = resolvedRef;  // src: GUESS (medium)
                         if (ref) {
                             if ((char*)ref != ((char*)TESObjectREFR_pPlayerRefr)) {
-                                AIProcess* handler = (AIProcess*)(ref->handler);  // src: GUESS (medium)
+                                AIProcess* handler = (AIProcess*)(ref->currentProcess);  // src: GUESS (medium)
                                 if (handler) {
                                     int actionArg = *actionCode;  // src: GUESS (medium)
                                     AIProcess_AddActorToDeadBodyArray(handler, &actionArg);
@@ -1545,9 +1458,9 @@ __int64 TESForm::DispatchActionToReferences(int* actionCode /* src: GUESS (low) 
                             }
                         }
                         if (ref) {
-                            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);  // src: GUESS (medium)
+                            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium)
                             if (((oldRefCount - 1) & 0x3FF) == 0)
-                                ((NiRefObject*)&ref->handleRefBase)->DeleteThis();
+                                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
                         }
                         ++handleIndex;
                     } while (handleIndex < sourceFile->handleCount);
@@ -1885,7 +1798,7 @@ void TESForm::LoadData(TESFile* rec /* src: GUESS (medium) */, char* dst /* src:
     TESValueForm* value = (TESValueForm*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESValueForm_TypeDescriptor, 0);  // src: GUESS (high) TESValueForm mix-in
     Struct_1401e37d0_health* health = (Struct_1401e37d0_health*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESHealthForm_TypeDescriptor, 0);  // src: GUESS (high) TESHealthForm mix-in
     Struct_1401e37d0_health* weight = (Struct_1401e37d0_health*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESWeightForm_TypeDescriptor, 0);  // src: GUESS (high) TESWeightForm mix-in
-    Opaque_1401e37d0_atk* atk = (Opaque_1401e37d0_atk*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESAttackDamageForm_TypeDescriptor, 0);  // src: GUESS (high) TESAttackDamageForm mix-in
+    TESAttackDamageForm* atk = (TESAttackDamageForm*)__RTDynamicCast(self, 0, TESForm_TypeDescriptor, TESAttackDamageForm_TypeDescriptor, 0);  // src: GUESS (high) TESAttackDamageForm mix-in
     if (rec->currentform.formVersion < 0x11 && self->formType == FormType::kAmmo)
         used -= 4;
     if (value) {
@@ -1973,10 +1886,10 @@ bool TESForm::QHasCurrents() {
 // an out-of-range or negative index yields the last entry; empty/absent list -> null.
 TESFile* TESForm::GetFile(int n /* src: GUESS (medium) */) {
     SKD_FN(1401e5ae0);
-    Struct_1401e5ae0_list* list = (Struct_1401e5ae0_list*)*(char**)&this->sourceFiles.array;  // src: GUESS (medium) -- entry list header
+    TESFileArray* list = this->sourceFiles.array;  // src: GUESS (medium) -- entry list header
     if (!list)
         return nullptr;
-    int count = list->count;  // src: GUESS (medium) -- entry count at +8
+    int count = list->numElements;  // src: GUESS (medium) -- entry count at +8
     if (count <= 0)
         return nullptr;
     if (n < 0 || n >= count)

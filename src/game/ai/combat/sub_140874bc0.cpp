@@ -1,18 +1,9 @@
 // name: CombatBehaviorStack::Allocate  // src: GUESS (confidence: high) (grows the behaviour stack buffer by 0x20 bytes, constructs the object there, returns buffer plus offset)
 // Grow-and-append buffer reserve (size+0x20 check), publishes {self,oldsize} to out, inits tail record.
 #include "types/MemoryManager.h"
+#include "msvc_std.h"
 #include "types/_nested.h"
 #include <windows.h>
-
-namespace {
-// Struct_140874bc0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140874bc0_tail {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int unk18;                 // 18
-};
-static_assert(sizeof(Struct_140874bc0_tail) == 0x1C, "Struct_140874bc0_tail layout");
-}
 
 // Opaque_140874bc0_newData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140874bc0_newData;
@@ -58,9 +49,9 @@ extern "C" void* sub_140874bc0(clib::CombatBehaviorStack* self, Struct_140874bc0
     result->buffer = buf;
     result->count = oldCount;
     buf->size = needed;
-    Struct_140874bc0_tail* tail = (Struct_140874bc0_tail*)((char*)buf->buffer + oldCount);  // src: GUESS (medium) — new tail record slot
+    msvc::String* tail = (msvc::String*)((char*)buf->buffer + oldCount);  // src: GUESS (medium) — new tail record slot
     BSTArrayHeapAllocator_ctor(tail);
-    BSTArrayBase_ctor(&tail->count);
-    tail->unk18 = 0;
+    BSTArrayBase_ctor(&tail->size);
+    (*(unsigned int*)&tail->capacity) = 0;
     return result;
 }

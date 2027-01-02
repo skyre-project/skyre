@@ -2,6 +2,7 @@
 // Layout: types/FavoritesHandler.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
 #include "ref_release.h"
 #include "types/Struct_1407b4e80.h"
 #include "types/ButtonEvent.h"
@@ -23,15 +24,6 @@
 namespace {
 struct Struct_140961410_ext;
 }
-namespace {
-// Struct_140961410_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140961410_p {
-    unsigned char _pad_0[0x40];
-    Struct_140961410_ext* baseForm;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140961410_p) == 0x48, "Struct_140961410_p layout");
-}
-
 namespace {
 // Struct_140961410_ext: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961410_ext {
@@ -231,7 +223,7 @@ unsigned long long FavoritesHandler::ProcessKinect(Opaque_140961410_buttonEvent*
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(favHandle, &ref.p);
     bool blocked;  // src: GUESS (medium)
     Struct_140961410_ext* ext;  // src: GUESS (medium)
-    if (ref.p && (ext = ((Struct_140961410_p*)ref.p)->baseForm) != 0 && ext->unkE0)
+    if (ref.p && (ext = (Struct_140961410_ext *)((TESObjectREFR*)ref.p)->data.objectReference) != 0 && ext->unkE0)
         blocked = true;
     else
         blocked = false;

@@ -22,7 +22,7 @@ struct Struct_140267460_apSaveGameBuffer {
 };
 static_assert(sizeof(Struct_140267460_apSaveGameBuffer) == 0x20, "Struct_140267460_apSaveGameBuffer layout");
 }
-extern "C" unsigned int TESObjectACTI_InitializeData(char* a);  // 140279750
+extern "C" unsigned int TESObjectACTI_InitializeData(char* a) throw(...);  // 140279750
 extern "C" char DAT_14180f4c8[];
 extern "C" char DAT_14180f770[];
 extern "C" char DAT_14180f7a8[];
@@ -59,70 +59,47 @@ extern "C" char DAT_1420de278[];
 extern "C" void TESForm_Revert();  // 1401e5850
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
-// Struct_140267410_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140267410_a2 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedActivator {
+    __forceinline ConstructedActivator() { ((TESObjectACTI*)this)->TESObjectACTI::Construct(); }
+    ~ConstructedActivator() { ((TESObjectACTI*)this)->TESObjectACTI::Destruct(); }
 };
-static_assert(sizeof(Struct_140267410_a2) == 0x20, "Struct_140267410_a2 layout");
-}
-namespace {
-// Struct_140267410_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BGSTalkingActivator at the same offsets
-struct Struct_140267410_a1 {
-    void* unk00;  // 00
-    unsigned char _pad_8[0xC0];
-    void* tempRef;  // C8
+struct TalkingActivatorConstructor : ConstructedActivator {
+    __forceinline TalkingActivatorConstructor() {
+        BGSTalkingActivator* activator = (BGSTalkingActivator*)this;
+        (*(void**)activator) = BGSTalkingActivator_vftable;
+        (*(void**)&static_cast<TESFullName&>(*activator)) = BGSTalkingActivator_vftable_TESFullName;
+        (*(void**)&static_cast<TESModelTextureSwap&>(*activator)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
+        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*activator)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
+        (*(void**)&static_cast<BGSOpenCloseForm&>(*activator)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
+        (*(void**)&static_cast<BGSKeywordForm&>(*activator)) = BGSTalkingActivator_vftable_BGSKeywordForm;
+        activator->formType = 0x19;
+        activator->voiceType = nullptr;
+        TESObjectACTI_InitializeData((char*)activator);
+    }
 };
-static_assert(sizeof(Struct_140267410_a1) == 0xD0, "Struct_140267410_a1 layout");
-}
-namespace {
-// Struct_140267410_vtbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140267410_vtbl {
-    unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-};
-static_assert(sizeof(Struct_140267410_vtbl) == 0x60, "Struct_140267410_vtbl layout");
 }
 
 // sub_1402670d0  name: BGSTalkingActivator::BGSTalkingActivator  // src: LE_MAP (??0BGSTalkingActivator@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402670d0: BGSTalkingActivator ctor (base init, vtables at 6 offsets, byte +0x1A, qword +0xD0, second init, returns this)
 BGSTalkingActivator* BGSTalkingActivator::Construct() {
     SKD_FN(1402670d0);
-    try {
-        this->TESObjectACTI::Construct();
-        (*(void**)this) = BGSTalkingActivator_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = BGSTalkingActivator_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSTalkingActivator_vftable_BGSKeywordForm;
-        this->formType = 0x19;
-        this->voiceType = nullptr;
-        TESObjectACTI_InitializeData((char*)this);
-    } catch (...) {
-        throw;
-    }
+    ((TalkingActivatorConstructor*)this)->TalkingActivatorConstructor::TalkingActivatorConstructor();
     return this;
 }
 
 // sub_140267160  name: BGSTalkingActivator::~BGSTalkingActivator  // src: LE_MAP (??1BGSTalkingActivator@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Ctor: installs six vtable slots for BGSTalkingActivator bases, runs base ctor, tail-calls sub_140279690.
-long long BGSTalkingActivator::Destruct() noexcept {
+void BGSTalkingActivator::Destruct() noexcept {
     SKD_FN(140267160);
-    try {
-        (*(void**)this) = BGSTalkingActivator_vftable;
-        (*(void**)&static_cast<TESFullName&>(*this)) = BGSTalkingActivator_vftable_TESFullName;
-        (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
-        (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
-        (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
-        (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSTalkingActivator_vftable_BGSKeywordForm;
-        this->TESObjectACTI::ClearData();
-        this->TESObjectACTI::Destruct();
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BGSTalkingActivator_vftable;
+    (*(void**)&static_cast<TESFullName&>(*this)) = BGSTalkingActivator_vftable_TESFullName;
+    (*(void**)&static_cast<TESModelTextureSwap&>(*this)) = BGSTalkingActivator_vftable_TESModelTextureSwap;
+    (*(void**)&static_cast<BGSDestructibleObjectForm&>(*this)) = BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
+    (*(void**)&static_cast<BGSOpenCloseForm&>(*this)) = BGSTalkingActivator_vftable_BGSOpenCloseForm;
+    (*(void**)&static_cast<BGSKeywordForm&>(*this)) = BGSTalkingActivator_vftable_BGSKeywordForm;
+    this->TESObjectACTI::ClearData();
+    this->TESObjectACTI::Destruct();
 }
 
 // sub_140267200  name: BGSTalkingActivator::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
@@ -238,7 +215,7 @@ long long BGSTalkingActivator::Revert(BGSLoadGameBuffer* apLoadGameBuffer /* nam
 }
 
 // sub_1402675e0  name: BGSTalkingActivator::~BGSTalkingActivator  // src: COMMONLIB (vtable slot 0x0: ~BGSTalkingActivator() override)
-// BGSTalkingActivator scalar deleting destructor (size 0xd8)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSTalkingActivator* BGSTalkingActivator::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1402675e0);
     // Reset each base-class vtable pointer in turn, as the destructor chain unwinds.
@@ -261,15 +238,14 @@ BGSTalkingActivator* BGSTalkingActivator::DeletingDtor(unsigned int deleteFlags 
 // sub_140267410: sets form at +0xC8 if null or formType == 0x3E, then notifies via vtable +0x50/+0x58
 void BGSTalkingActivator::SetTempRef(void* a2__p) {
     SKD_FN(140267410);
-    Struct_140267410_a1* object /* src: GUESS (low) */ = (Struct_140267410_a1*)this;
-    Struct_140267410_a2* tempRef = (Struct_140267410_a2*)a2__p;
+    TESObjectREFR* tempRef = (TESObjectREFR*)a2__p;
     if (!tempRef || (*(unsigned char*)&tempRef->formType == 0x3E ? (void*)tempRef : nullptr) != nullptr) {
-        object->tempRef = tempRef;
-        Struct_140267410_vtbl* vtbl = (Struct_140267410_vtbl*)object->unk00;
+        this->tempRef = tempRef;
+        BGSTalkingActivator_vtbl* vtbl = (BGSTalkingActivator_vtbl*)*(void**)this;
         if (tempRef)
-            (((void (*)(void*, uint32_t))vtbl->unk50))(object, 0x800000);
+            (((void (*)(void*, uint32_t))vtbl->AddChange))(this, 0x800000);
         else
-            (((void (*)(void*, uint32_t))vtbl->unk58))(object, 0x800000);
+            (((void (*)(void*, uint32_t))vtbl->RemoveChange))(this, 0x800000);
     }
 }
 

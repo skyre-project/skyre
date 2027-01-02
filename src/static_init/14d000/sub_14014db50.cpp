@@ -7,14 +7,10 @@ extern "C" char DAT_1417e1aa0[];
 extern "C" char DAT_1417e1e30[];
 extern "C" char DAT_1417e1e68[];
 
-extern "C" void sub_14014db50(EnchantmentItem* self) {
-  try {
-    *(void**)self = EnchantmentItem_vftable;
-    *(void**)&static_cast<TESFullName&>(*self) = EnchantmentItem_vftable_30;
-    *(void**)&static_cast<BGSKeywordForm&>(*self) = EnchantmentItem_vftable_40;
-    self->ClearEffects();
-  } catch (...) {
-    throw;
-  }
+extern "C" void sub_14014db50(EnchantmentItem* self) noexcept {
+  *(void**)self = EnchantmentItem_vftable;
+  *(void**)&static_cast<TESFullName&>(*self) = EnchantmentItem_vftable_30;
+  *(void**)&static_cast<BGSKeywordForm&>(*self) = EnchantmentItem_vftable_40;
+  self->ClearEffects();
   self->Destruct();
 }

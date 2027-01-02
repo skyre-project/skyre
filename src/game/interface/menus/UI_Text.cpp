@@ -1,20 +1,13 @@
 // UI_Text: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_Text.h
 #include "types/UI_Text.h"
+#include "engine_views.h"
 #include <new>
 #include <intrin.h>
 #include <stdlib.h>
 #include "global_names.h"  // global names
 struct UI_element;
 
-namespace {
-// Struct_1415f4d50_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415f4d50_blk {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415f4d50_blk) == 0xC, "Struct_1415f4d50_blk layout");
-}
 extern "C" void* UI_element_ctor_2ddc0(UI_element*, const void* arg);  // 14012ddc0
 extern "C" void UI_element_dtor(UI_element*);  // 1415e7980
 extern "C" void std_basic_string_Tidy_0cad0(void*);  // 14010cad0
@@ -114,7 +107,7 @@ void UI_Text::Destruct_1415f4d50() noexcept {
     if (this->debugText) GRefCountNTSImpl_Release(this->debugText);
     this->debugText = 0;
     unsigned long long tag = this->unkB0;  // src: GUESS (medium) (tagged pooled-string pointer)
-    Struct_1415f4d50_blk* blk = (Struct_1415f4d50_blk*)(tag & 0xfffffffffffffffcULL);  // src: GUESS (medium) (pool block with refcount at +8)
+    CountedObject* blk = (CountedObject*)(tag & 0xfffffffffffffffcULL);  // src: GUESS (medium) (pool block with refcount at +8)
     if (_InterlockedExchangeAdd((volatile long*)&blk->refCount, -1) == 1)
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[12])(GMemory_pGlobalHeap, blk);
     StrFree((char*)&this->upperText);

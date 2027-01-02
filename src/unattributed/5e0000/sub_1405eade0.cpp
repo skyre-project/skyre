@@ -4,13 +4,6 @@
 #include "task_msg_handle_lock_ref_helpers.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1405eade0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405eade0_a0 {
-    unsigned char _pad_0[0x8];
-    float radiusSquared;  // 08  src: GUESS (medium)
-};
-}
 struct Actor;
 
 namespace {
@@ -42,7 +35,7 @@ extern "C" int sub_1405eade0(clib::BSTArray<void>* self, Struct_1405eade0_p* p /
             float dy = pos[1] - target->data.location.y;
             float dx = pos[0] - target->data.location.x;
             void* desc;  // src: GUESS (medium) callback record chosen by the distance test
-            if (((Struct_1405eade0_a0*)((void**)self))->radiusSquared <= dx * dx + dy * dy + dz * dz) {
+            if ((*(float*)&self->capacity) <= dx * dx + dy * dy + dz * dz) {
                 desc = desc_1420b4c10;
             } else {
                 desc = desc_1420b4c00;

@@ -2,6 +2,7 @@
 // Layout: types/SkyrimScript___A0x3a897ab3__LatentPlayerMover.h
 #include "polymorphic_object.h"
 #include "types/SkyrimScript___A0x3a897ab3__LatentPlayerMover.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <windows.h>
 #include "types/BGSActorCellEvent.h"
@@ -10,25 +11,6 @@
 #include "global_names.h"  // global names
 struct BSTEventSource;
 
-namespace {
-// Struct_140a21830_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a21830_ref {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a21830_ref) == 0x10, "Struct_140a21830_ref layout");
-}
-
-namespace {
-// Struct_140a227b0_heldRefToRelease: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a227b0_heldRefToRelease {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a227b0_heldRefToRelease) == 0x10, "Struct_140a227b0_heldRefToRelease layout");
-}
 extern "C" char DAT_14199d7a0[];
 extern "C" char DAT_1418e4b78[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -45,7 +27,7 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 SkyrimScript___A0x3a897ab3__LatentPlayerMover* SkyrimScript___A0x3a897ab3__LatentPlayerMover::Destruct_140a21830(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a21830);
     *(char**)this = SkyrimScript_LatentPlayerMover_vftable;
-    Struct_140a21830_ref* ref = (Struct_140a21830_ref*)this->vm;  // src: GUESS (medium) held object at +0x18
+    CountedObject* ref = (CountedObject*)this->vm;  // src: GUESS (medium) held object at +0x18
     // Drop our reference; the last release runs the object's virtual destructor.
     if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
         ((PolymorphicObject*)ref)->DeletingDtor(1);
@@ -79,7 +61,7 @@ BSEventNotifyControl SkyrimScript___A0x3a897ab3__LatentPlayerMover::Stop(BGSActo
                 heldRef, self_->stackID, &msg);
             BSScript_Variable_Cleanup(&msg);
         }
-        Struct_140a227b0_heldRefToRelease* heldRefToRelease = (Struct_140a227b0_heldRefToRelease*)self_->vm;  // src: GUESS (low)
+        CountedObject* heldRefToRelease = (CountedObject*)self_->vm;  // src: GUESS (low)
         if (heldRefToRelease) {
             // drop our reference; free the held object when the count hits zero
             self_->vm = 0;

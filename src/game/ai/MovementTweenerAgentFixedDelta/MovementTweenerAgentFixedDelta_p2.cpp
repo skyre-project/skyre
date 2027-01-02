@@ -82,7 +82,6 @@ const float kHermite[16] = {
 }
 
 // sub_1412220d0  name: MovementTweenerAgentFixedDelta::~MovementTweenerAgentFixedDelta  // src: FO4_PDB (??1MovementTweenerAgentFixedDelta@@UEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 7.1 above the next one)
-// Destructor-style teardown for MovementTweenerAgentFixedDelta (vtables, member release, base dtor chain).
 void MovementTweenerAgentFixedDelta::Destruct() {
     SKD_FN(1412220d0);
     MovementControllerNPC* npc;  // src: GUESS (medium)

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 struct BSPathingRequest;
 #include "types/BSPathManager.h"
+#include "types/BSActorPathingMessageQueue.h"
 #include "types/Struct_1411f30e0.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1404f9830.h"
@@ -13,15 +14,6 @@ struct BSPathingRequest;
 #include "global_names.h"  // global names
 #include "placeholder_slots.h"
 #include "polymorphic_object.h"
-namespace {
-// Struct_1411f30e0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f30e0_arr {
-    unsigned char _pad_0[0x8];
-    unsigned char messages[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSActorPathingMessageQueue)
-    unsigned char messagesALock[0x8];   // 28  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSActorPathingMessageQueue::MessagesALock)
-};
-static_assert(sizeof(Struct_1411f30e0_arr) == 0x30, "Struct_1411f30e0_arr layout");
-}
 namespace {
 // Struct_1411f30e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f30e0_unk00 {
@@ -183,7 +175,7 @@ bool BSPathManager::BuildPath(BSPathingRequest** src /* src: GUESS (medium) */, 
     Request req(0xffffffffu, v.p);  // src: GUESS (medium)
     req.kind = !BSPathing_BuildPath(BSPathing_pInstance, (char**)src, (long**)&v);
     {
-        Struct_1411f30e0_arr* arr = (Struct_1411f30e0_arr*)dst->ptr;  // src: GUESS (medium)
+        BSActorPathingMessageQueue* arr = (BSActorPathingMessageQueue*)dst->ptr;  // src: GUESS (medium)
         LockGuard g((char*)&arr->messagesALock);  // src: GUESS (low)
         Struct_1411f30e0_sa* sa = (Struct_1411f30e0_sa*)&arr->messages;  // src: GUESS (medium)
         SmallFn fn(((char*)sa));  // src: GUESS (low)

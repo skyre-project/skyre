@@ -1,6 +1,8 @@
 // name: InvokeContext::Cleanup  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.700, 4 matched callees agree; declared void InvokeContext::Cleanup(void))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_140d0c870.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASObject.h"
 #include <string.h>
 
 namespace {
@@ -11,30 +13,12 @@ struct Struct_140d16900_unk188_el {
 }
 
 namespace {
-// Struct_140d16900_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d16900_v1 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d16900_v1) == 0x28, "Struct_140d16900_v1 layout");
-}
-
-namespace {
 // Struct_140d16900_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d16900_result {
     unsigned char _pad_0[0xCB];
     unsigned char registerCount;  // CB  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d16900_result) == 0xCC, "Struct_140d16900_result layout");
-}
-
-namespace {
-// Struct_140d16900_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d16900_v15 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d16900_v15) == 0x14, "Struct_140d16900_v15 layout");
 }
 
 namespace {
@@ -92,8 +76,8 @@ extern "C" void GArrayData_GPtr_Resize_177d0(char* a, char* b, unsigned long lon
 extern "C" void GArrayDataBase_GASValue_Resize_17710(char* a, unsigned long long n);  // 140d17710
 
 extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
-    Struct_140d16900_v1* unk40 = (Struct_140d16900_v1*)self->thisObject;
-    char* thisInterface = unk40 ? (char*)&unk40->objectInterface : 0;
+    GASObject* unk40 = (GASObject*)self->thisObject;
+    char* thisInterface = unk40 ? (char*)&unk40->objectInterfaceVtable : 0;
     if (thisInterface && (*(unsigned char (**)(void*))(*(char**)thisInterface + 0x78))(thisInterface))
         GASSuperObject_ResetAltProto(thisInterface - 0x20);
 
@@ -133,11 +117,11 @@ extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
     Struct_140d0c870* localFrame = (Struct_140d0c870*)self->frame;
     if (localFrame) {
         char* unk100 = (char*)localFrame->stackTop;
-        Struct_140d16900_v15* scriptObject = (Struct_140d16900_v15*)*(char**)unk100;
+        GRefCountBaseGC_323* scriptObject = (GRefCountBaseGC_323*)*(char**)unk100;
         if (scriptObject) {
-            unsigned int unk10 = scriptObject->refCount;
+            unsigned int unk10 = scriptObject->RefCount;
             if (unk10 & 0x3ffffff) {
-                scriptObject->refCount = unk10 - 1;
+                scriptObject->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)scriptObject);
                 unk100 = (char*)localFrame->stackTop;
             }

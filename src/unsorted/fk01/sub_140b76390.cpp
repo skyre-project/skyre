@@ -1,5 +1,6 @@
 // name: hkpBreakableConstraintData::buildJacobianCallback  // src: LE_MAP (?buildJacobianCallback@hkpBreakableConstraintData@@UAEXABVhkpConstraintQueryIn@@@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // sub_140b76390: Havok breakable/malleable constraint impulse check and pivot interpolation
+#include <math.h>
 #include "types/ahkpBreakableConstraintData.h"
 #include "types/Struct_140b760c0.h"
 #include <intrin.h>
@@ -49,7 +50,7 @@ extern "C" void sub_140b76390(ahkpBreakableConstraintData* breakData /* src: GUE
 
         float threshold = (breakData->solverResultLimit);
         if (sumSq > threshold * threshold) {
-            float mag = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));
+            float mag = sqrtf(sumSq);
             hkpBreakableConstraintData_setBroken(breakData, (hkpConstraintInstance*)bodyPair->constraintInstance, 1, mag);
             if (((*(char*)&breakData->revertBackVelocityOnBreak)) != 0) {
                 __m128* bodyA = (__m128*)bodyPair->bodyA;

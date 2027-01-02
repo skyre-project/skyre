@@ -1,6 +1,8 @@
 // TESRace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRace.h
 #include "types/TESRace.h"
+#include "types/SlotBitmaskSet.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 
@@ -19,9 +21,6 @@ struct Opaque_1403e8850_entry;
 // Opaque_1403e8850_arrMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e8850_arrMem;
 
-// Opaque_1403e8850_tableMem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403e8850_tableMem;
-
 namespace {
 // Struct_1403e8850_slotBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e8850_slotBase {
@@ -29,17 +28,6 @@ struct Struct_1403e8850_slotBase {
     void* slotTable;  // 4A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e8850_slotBase) == 0x4B0, "Struct_1403e8850_slotBase layout");
-}
-namespace {
-// Struct_1403e8850_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403e8850_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403e8850_arr) == 0x18, "Struct_1403e8850_arr layout");
 }
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -69,31 +57,31 @@ void TESRace::CreateFacialBoneRegion(int slot /* src: GUESS (medium) */, Opaque_
     Struct_1403e8850_slotTable* slotTable = (Struct_1403e8850_slotTable*)slotBase->slotTable;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
     if (!slotTable) {
-        Opaque_1403e8850_tableMem* tableMem = (Opaque_1403e8850_tableMem*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
+        SlotBitmaskSet* tableMem = (SlotBitmaskSet*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
         if (tableMem)
             slotTable = (Struct_1403e8850_slotTable*)TESRace_FaceRelatedData_ctor(tableMem);
         else
             slotTable = 0;
         slotBase->slotTable = slotTable;
     }
-    Struct_1403e8850_arr* arr = (Struct_1403e8850_arr*)slotTable->boneRegions;  // src: GUESS (medium)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)slotTable->boneRegions;  // src: GUESS (medium)
     if (!arr) {
         Opaque_1403e8850_arrMem* arrMem = (Opaque_1403e8850_arrMem*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)
-        arr = (Struct_1403e8850_arr*)arrMem;
+        arr = (clib::BSTArray<void>*)arrMem;
         if (arrMem) {
             BSTArrayHeapAllocator_ctor(arr);
-            BSTArrayBase_ctor(&arr->count);
+            BSTArrayBase_ctor(&arr->size);
         } else {
             arr = 0;
         }
         slotTable->boneRegions = (char*)arr;
     }
     unsigned found = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned count = arr->count;  // src: GUESS (medium)
+    unsigned count = arr->size;  // src: GUESS (medium)
     if (count) {
         while (found == 0xFFFFFFFF) {
             found = i;
-            if (((void**)arr->entries)[i] != entry)
+            if (((void**)arr->data)[i] != entry)
                 found = 0xFFFFFFFF;
             if (++i >= count) {
                 if (found != 0xFFFFFFFF)
@@ -106,9 +94,9 @@ void TESRace::CreateFacialBoneRegion(int slot /* src: GUESS (medium) */, Opaque_
         void* allocFunctor[4];  // src: GUESS (medium)
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = arr;
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->count, allocFunctor,  // src: GUESS (medium)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(&arr->size, allocFunctor,  // src: GUESS (medium)
                                                         arr->capacity, 8);
         if (newIdx != 0xFFFFFFFF)
-            ((void**)arr->entries)[newIdx] = entry;
+            ((void**)arr->data)[newIdx] = entry;
     }
 }

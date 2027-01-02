@@ -1,15 +1,7 @@
 // name: bnet::StartUpload_1412f0880  // src: GUESS (confidence: low) (dispatches on bnet::Library::IsRunning; both branches fill a Holder and return a2)
 // sub_1412f0880: dispatches on sub_1412fce70; both branches fill a Holder and return a2.
 #include <windows.h>
-
-namespace {
-// Struct_1412f0880_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f0880_p {
-    unsigned char _pad_0[0x1A70];
-    void* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f0880_p) == 0x1A78, "Struct_1412f0880_p layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 struct Holder {
@@ -32,7 +24,7 @@ extern "C" void* sub_1412f0880(void* self /* src: GUESS (medium) */, void* out /
     Holder h2;
     if (bnet_Library_IsRunning(self)) {
         bnet_FileUpload_Start(self, &h1, callback);
-        Struct_1412f0880_p* p = (Struct_1412f0880_p*)bnet_GetGlobalContext();
+        bnet__GlobalContext* p = (bnet__GlobalContext*)bnet_GetGlobalContext();
         bnet_Client_QueueTask_ee740(p->network, out, &h1);
         return out;
     } else {

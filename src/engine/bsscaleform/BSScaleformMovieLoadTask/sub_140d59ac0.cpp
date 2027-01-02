@@ -3,6 +3,8 @@
 // sub_140d59ac0: hash-table insert (open addressing with chaining, 0x20-byte nodes; relocates a colliding node that
 // is not in its home bucket); grows the table when load exceeds 4/5. Returns the value pointer a3[1].
 #include "types/Struct_140d59ac0.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/Struct_140d5d610.h"
 #include "skd_ints.h"
 
@@ -13,15 +15,6 @@ struct Struct_140d59ac0_nodes_el {
     unsigned long long chainNext;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];         // 18
 };
-}
-
-namespace {
-// Struct_140d59ac0_nodes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d59ac0_nodes {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d59ac0_nodes) == 0x10, "Struct_140d59ac0_nodes layout");
 }
 
 namespace {
@@ -37,20 +30,11 @@ struct Struct_140d59ac0_freeNode {
 static_assert(sizeof(Struct_140d59ac0_freeNode) == 0x30, "Struct_140d59ac0_freeNode layout");
 }
 
-namespace {
-// Struct_140d59ac0_kv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d59ac0_kv {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long valuePtr;           // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d59ac0_kv) == 0x10, "Struct_140d59ac0_kv layout");
-}
-
 extern "C" void GHashSetBase_GStringLH_HashNode_unsigned_int_SetRawCapacity(void* self, void* a2, unsigned long long n, void* a4);  // 140d67660
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0
 
-extern "C" unsigned int* sub_140d59ac0(Struct_140d5d610* table /* src: GUESS (medium) */, Struct_140d5d610* ctx /* src: GUESS (low) */, Struct_140d59ac0_kv* kv /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
+extern "C" unsigned int* sub_140d59ac0(Struct_140d5d610* table /* src: GUESS (medium) */, Struct_140d5d610* ctx /* src: GUESS (low) */, BSTScatterTableEntry_64_64* kv /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
     Struct_140d59ac0* block = (Struct_140d59ac0*)table->table;  // src: GUESS (medium) table storage header
     u64 newCapacity;  // src: GUESS (medium) new bucket count when growing
     if (block) {
@@ -73,13 +57,13 @@ L6:
     if (storedKey == 0xFFFFFFFFFFFFFFFEULL) {
         homeNode->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         GStringLH_CopyConstructHelper(&homeNode->key, (unsigned long long*)kv->key);
-        valuePtr = (unsigned int*)kv->valuePtr;
+        valuePtr = (unsigned int*)kv->value;
         homeNode->unk28 = *valuePtr;
         homeNode->homeBucket = home;
     } else {
         unsigned long long freeIdx = home;  // src: GUESS (medium) probe for a free node
         do {
-            freeIdx = ((Struct_140d59ac0_nodes*)nodes)->sizeMask & (freeIdx + 1);
+            freeIdx = ((GHashSetBase__TableType*)nodes)->SizeMask & (freeIdx + 1);
         } while (((Struct_140d59ac0_nodes_el*)nodes)[freeIdx].chainNext != 0xFFFFFFFFFFFFFFFEULL);
         unsigned long long occupantHome = homeNode->homeBucket;  // src: GUESS (medium) home index of colliding node
         Struct_140d59ac0_freeNode* freeNode = (Struct_140d59ac0_freeNode*)&((Struct_140d59ac0_nodes_el*)nodes)[freeIdx];  // src: GUESS (medium) free node found by probe
@@ -89,7 +73,7 @@ L6:
             GStringLH_CopyConstructHelper(&freeNode->key, &homeNode->key);
             freeNode->unk28 = homeNode->unk28;
             GString_assign_fd1f0(&homeNode->key, (unsigned long long*)kv->key);
-            valuePtr = (unsigned int*)kv->valuePtr;
+            valuePtr = (unsigned int*)kv->value;
             homeNode->unk28 = *valuePtr;
             homeNode->freeIndex = freeIdx;
         } else {
@@ -102,7 +86,7 @@ L6:
             freeNode->unk28 = homeNode->unk28;
             *link = freeIdx;
             GString_assign_fd1f0(&homeNode->key, (unsigned long long*)kv->key);
-            valuePtr = (unsigned int*)kv->valuePtr;
+            valuePtr = (unsigned int*)kv->value;
             homeNode->unk28 = *valuePtr;
             homeNode->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         }

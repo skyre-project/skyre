@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141ac41f0[];
 
 // sub_141216c40  name: IMovementControllerRegisterInterface::~IMovementControllerRegisterInterface  // src: COMMONLIB (vtable slot 0x0: virtual ~IMovementControllerRegisterInterface())
-// Scalar deleting dtor for IMovementControllerRegisterInterface: set vptr, optional sized delete(8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementControllerRegisterInterface* IMovementControllerRegisterInterface::DeletingDtor(unsigned int flag) {
     SKD_FN(141216c40);
     *(void**)this = IMovementControllerRegisterInterface_vftable;

@@ -2,6 +2,8 @@
 // Layout: types/BSRagdollContactListenerModifier.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSRagdollContactListenerModifier.cpp.
 #include "types/hkReferencedObject.h"
+#include "types/hkaRagdollInstance.h"
+#include "types/hkbVariableBindingSet.h"
 #include "types/hkpEntity.h"
 #include "types/RagdollContactModifierHolder.h"
 #include "types/BSRagdollContactListenerModifier.h"
@@ -17,56 +19,8 @@
 #include "global_names.h"  // global names
 #include "second_base.h"
 
-namespace {
-// Struct_140bb2500_list: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bb2500_list {
-    unsigned char _pad_0[0x30];
-    long long indices;                    // 30  src: GUESS (medium)
-    int indexCount;                          // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140bb2500_list) == 0x40, "Struct_140bb2500_list layout");
-}
-
-namespace {
-// Struct_140bb2790_srcShape: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bb2790_srcShape {
-    unsigned char _pad_0[0x10];
-    char* shapeData;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bb2790_srcShape) == 0x18, "Struct_140bb2790_srcShape layout");
-}
-
 // hkbBoneIndexArray in sub_140bb2790: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140bb2790_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb2790_shapeData {
-    unsigned char _pad_0[0x18];
-    int indexCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140bb2790_shapeData) == 0x20, "Struct_140bb2790_shapeData layout");
-}
-
-namespace {
-// Struct_140bb2790_tlsSlots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb2790_tlsSlots {
-    unsigned char _pad_0[0x58];
-    void* memMgr;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bb2790_tlsSlots) == 0x60, "Struct_140bb2790_tlsSlots layout");
-}
-namespace {
-// Struct_140bb2500_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb2500_owner {
-    unsigned char _pad_0[0x10];
-    long long rigidBodies;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x18];
-    long long boneMap;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb2500_owner) == 0x38, "Struct_140bb2500_owner layout");
-}
 extern "C" long long hkbRagdollDriver_getRagdoll(long long);  // 140ac6cb0
 extern "C" long long hkbContext_getWorld(void* p);  // 140acae70
 extern "C" void hkArrayUtil_reserve(void* tag, void* arr, int n, int elem);  // 140aa36f0
@@ -164,20 +118,20 @@ void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHold
     if (this->bones != nullptr && (long long)holder->character != 0 && *(long long*)((long long)holder->character + 0x30) != 0 && hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30)) != 0 && hkbContext_getWorld(holder) != 0) {
         int childCount = *(int*)((long long)this->bones + 0x38);  // src: GUESS (medium)
         if ((int)(this->ragdollRigidBodiesCapacityAndFlags & 0x3fffffff) < childCount) hkArrayUtil_reserve(vtbl_1420bce08, &this->ragdollRigidBodiesData, childCount, 8);
-        Struct_140bb2500_list* list = (Struct_140bb2500_list*)*(long long*)&this->bones;  // src: GUESS (medium)
+        hkbBoneIndexArray* list = this->bones;  // src: GUESS (medium)
         int loopIdx = 0;  // src: GUESS (high)
-        if (0 < list->indexCount) {
+        if (0 < list->boneIndices.size) {
             long long byteOff = 0;  // src: GUESS (medium)
             do {
-                list = (Struct_140bb2500_list*)list->indices;
-                Struct_140bb2500_owner* owner;  // src: GUESS (medium)
+                list = (hkbBoneIndexArray*)list->boneIndices.data;
+                hkaRagdollInstance* owner;  // src: GUESS (medium)
                 if (*(long long*)((long long)holder->character + 0x30) == 0)
                     owner = 0;
                 else
-                    owner = (Struct_140bb2500_owner*)hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30));  // retail 0x140bb25c7: rcx = (*holder)+0x30 (src: GUESS (low))
-                int childIdx = *(int*)(owner->boneMap + (long long)*(short*)((long long)list + byteOff) * 4);  // src: GUESS (medium)
+                    owner = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(*(long long*)((long long)holder->character + 0x30));  // retail 0x140bb25c7: rcx = (*holder)+0x30 (src: GUESS (low))
+                int childIdx = *(int*)((long long)owner->boneToRigidBodyMap.data + (long long)*(short*)((long long)list + byteOff) * 4);  // src: GUESS (medium)
                 hkpEntity* child;  // src: GUESS (medium)
-                if (-1 < childIdx && (child = (hkpEntity*)*(char**)(owner->rigidBodies + (long long)childIdx * 8)) != 0 && (child->memSizeAndFlags & 0x7fff) != 0) {
+                if (-1 < childIdx && (child = (hkpEntity*)*(char**)((long long)owner->rigidBodies.data + (long long)childIdx * 8)) != 0 && (child->memSizeAndFlags & 0x7fff) != 0) {
                     if ((char)child->motion.type == 4) {
                         child->collidable.broadPhaseHandle.objectQualityType = 9;
                         if (child->world != nullptr) hkpWorld_updateCollisionFilterOnEntity(child->world, child, 0, 1);
@@ -188,10 +142,10 @@ void BSRagdollContactListenerModifier::attachListener(RagdollContactModifierHold
                     *(char**)(this->ragdollRigidBodiesData + (long long)*(int*)&this->ragdollRigidBodiesSize * 8) = (char*)child;
                     *(int*)&this->ragdollRigidBodiesSize += 1;
                 }
-                list = (Struct_140bb2500_list*)*(long long*)&this->bones;
+                list = this->bones;
                 loopIdx++;
                 byteOff += 2;
-            } while (loopIdx < list->indexCount);
+            } while (loopIdx < list->boneIndices.size);
         }
     }
 }
@@ -264,19 +218,19 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
     this->ragdollRigidBodiesSize = 0;
     this->ragdollRigidBodiesCapacityAndFlags = 0x80000000;
     this->userData |= 2ULL;
-    Struct_140bb2790_srcShape* srcShape = (Struct_140bb2790_srcShape*)*(char**)&src->bones;  // src: GUESS (low)
+    hkbBoneIndexArray* srcShape = src->bones;  // src: GUESS (low)
     if (srcShape) {
-        Struct_140bb2790_shapeData* shapeData = (Struct_140bb2790_shapeData*)srcShape->shapeData;  // src: GUESS (low)
-        if (shapeData && shapeData->indexCount > 0) {
-            Struct_140bb2790_tlsSlots* tlsSlots = (Struct_140bb2790_tlsSlots*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
-            void* memMgr = tlsSlots->memMgr;  // src: GUESS (low)
+        hkbVariableBindingSet* shapeData = srcShape->variableBindingSet;  // src: GUESS (low)
+        if (shapeData && shapeData->bindings.size > 0) {
+            hkMemoryRouter* tlsSlots = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
+            void* memMgr = tlsSlots->heap;  // src: GUESS (low)
             hkbBoneIndexArray* newBlock = (hkbBoneIndexArray*)(*(void* (**)(void*, unsigned int))(*(char**)memMgr + 8))(memMgr, 0x40);  // src: GUESS (low)
             newBlock->memSizeAndFlags = 0x40;
             void* newShape = hkbBoneIndexArray_ctor(newBlock, src->bones);  // src: GUESS (low)
             char* oldShape = (char*)this->bones;  // src: GUESS (low)
             if (oldShape && oldShape != (char*)newShape)
                 hkReferencedObject_RemoveReference(oldShape);
-            this->bones = newShape;
+            this->bones = (hkbBoneIndexArray*)newShape;
         } else {
             char* shapeRef = (char*)src->bones;  // src: GUESS (low)
             if (shapeRef)
@@ -291,7 +245,6 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
 }
 
 // sub_140bb1db0  name: BSRagdollContactListenerModifier::BSRagdollContactListenerModifier  // src: LE_MAP (??0BSRagdollContactListenerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 4.8)
-// sub_140bb1db0: constructor for BSRagdollContactListenerModifier (hkbNode base), returns this.
 BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_140bb1db0() {
     SKD_FN(140bb1db0);
     this->cachedBindablesCapacityAndFlags = 0x80000000u;
@@ -330,7 +283,7 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
         return false;
     }
 
-    hkbBoneIndexArray* boneArrayCheck = (hkbBoneIndexArray*)this->bones;  // src: GUESS (confidence: medium)
+    hkbBoneIndexArray* boneArrayCheck = this->bones;  // src: GUESS (confidence: medium)
     if (!boneArrayCheck || boneArrayCheck->variableBindingSet != nullptr) {
         return ok;
     }
@@ -343,7 +296,7 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
         arr.capacityAndFlags = 0x80000000;
         arr.initialCapacity = count;
 
-        hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue((*(unsigned int*)&hkMemoryRouter_s_memoryRouter));
+        hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         int allocSize1 = (count * 2 + 0x7f) & ~0x7f;
         char* mem1 = (char*)lifo1->stack.cur;
         char* next1 = mem1 + allocSize1;
@@ -353,7 +306,7 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
             lifo1->stack.cur = next1;
         }
 
-        hkbBoneIndexArray* boneArrayRead = (hkbBoneIndexArray*)this->bones;  // src: GUESS (confidence: medium)
+        hkbBoneIndexArray* boneArrayRead = this->bones;  // src: GUESS (confidence: medium)
         int cap = count | 0x80000000;
         arr.data = (int16_t*)mem1;
         arr.capacityAndFlags = cap;
@@ -374,7 +327,7 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
                     arr.data[sz] = *(int16_t*)(src + offset);
                     offset += 2;
                     sz = arr.size;
-                    boneArrayRead = (hkbBoneIndexArray*)this->bones;
+                    boneArrayRead = this->bones;
                     ++sz;
                     arr.size = sz;
                     if (i >= boneArrayRead->boneIndices.size) {
@@ -388,7 +341,7 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
         TableView map;
         uint32_t mapBytes = hkMapBase_getSizeInBytesFor(count);
         map.m_size = mapBytes;
-        hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue((*(unsigned int*)&hkMemoryRouter_s_memoryRouter));
+        hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         int allocSize2 = (mapBytes + 0x7f) & ~0x7f;
         char* mem2 = (char*)lifo2->stack.cur;
         char* next2 = mem2 + allocSize2;
@@ -425,7 +378,7 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
         hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&map, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
         int freeSize2 = (map.m_size + 0x7f) & ~0x7f;
         char* localMem2 = map.m_localMemory;
-        hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue((*(unsigned int*)&hkMemoryRouter_s_memoryRouter));
+        hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         int aligned2 = (freeSize2 + 0xf) & ~0xf;
         if (freeSize2 > lifo3->stack.slabSize || localMem2 + aligned2 != (char*)lifo3->stack.cur || (char*)lifo3->stack.firstNonLifoEnd == localMem2) {
             hkLifoAllocator_slowBlockFree((Lifo*)lifo3, localMem2, aligned2);
@@ -442,7 +395,7 @@ bool BSRagdollContactListenerModifier::isValid(void* a2__p) {
         }
         arr.size = finalSize;
         int freeSize1 = (arr.initialCapacity * 2 + 0x7f) & ~0x7f;
-        hkMemoryRouter* lifo4 = (hkMemoryRouter*)TlsGetValue((*(unsigned int*)&hkMemoryRouter_s_memoryRouter));
+        hkMemoryRouter* lifo4 = (hkMemoryRouter*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));
         int aligned1 = (freeSize1 + 0xf) & ~0xf;
         if (freeSize1 > lifo4->stack.slabSize || localMem1 + aligned1 != (char*)lifo4->stack.cur || (char*)lifo4->stack.firstNonLifoEnd == localMem1) {
             hkLifoAllocator_slowBlockFree((Lifo*)lifo4, localMem1, aligned1);

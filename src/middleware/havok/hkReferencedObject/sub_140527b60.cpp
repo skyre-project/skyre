@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140527b60: reserve an entry in a BST array (via allocator functor) and store (a2, a2+off) with refcount calls
 #include "global_names.h"  // global names
+#include "types/hkpCollidable.h"
 
 namespace {
 // Struct_140527b60_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -12,14 +13,6 @@ struct Struct_140527b60_a1 {
 static_assert(sizeof(Struct_140527b60_a1) == 0x10, "Struct_140527b60_a1 layout");
 }
 
-namespace {
-// Struct_140527b60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140527b60_a2 {
-    unsigned char _pad_0[0x20];
-    char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140527b60_a2) == 0x21, "Struct_140527b60_a2 layout");
-}
 struct RefObj;
 struct IAllocatorFunctor;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
@@ -28,7 +21,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" char DAT_1417eab50[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140527b60(Struct_140527b60_a1* object /* src: GUESS (low) */, Struct_140527b60_a2* form /* src: GUESS (low) */) {
+extern "C" __int64 sub_140527b60(Struct_140527b60_a1* object /* src: GUESS (low) */, hkpCollidable* form /* src: GUESS (low) */) {
     __int64 owner = (__int64)form + (signed char)form->ownerOffset;
     void* allocFunctor[2];
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;

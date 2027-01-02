@@ -4,6 +4,8 @@
 #include "public_slots.h"
 #include "engine_slots.h"
 #include "types/BSResource__StreamBase.h"
+#include "types/GHashSetBase__TableType.h"
+#include "engine_views.h"
 #include "types/BSResource__Stream.h"
 #include "types/GRenderer.h"
 #include "types/GTexture.h"
@@ -55,14 +57,6 @@ struct Struct_14117b660_base {
 }
 
 namespace {
-// Struct_14117b660_ULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14117b660_ULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_141173430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141173430_self {
     unsigned char _pad_0[0x18];
@@ -79,18 +73,6 @@ struct Struct_141172f90_importObj {
     unsigned int renderTargetHandle;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141172f90_importObj) == 0xC, "Struct_141172f90_importObj layout");
-}
-
-namespace {
-// Struct_141172f90_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141172f90_s {
-    unsigned char _pad_0[0x8];
-    unsigned int totalSize;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char flags;  // 10  src: GUESS (medium)
-    unsigned char _pad_11[0x3];
-};
-static_assert(sizeof(Struct_141172f90_s) == 0x14, "Struct_141172f90_s layout");
 }
 
 // Opaque_141172f90_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -269,14 +251,6 @@ struct Struct_14117b660_obj {
 static_assert(sizeof(Struct_14117b660_obj) == 0x10, "Struct_14117b660_obj layout");
 }
 namespace {
-// Struct_14117b660_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14117b660_result {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14117b660_result) == 0x10, "Struct_14117b660_result layout");
-}
-namespace {
 // Struct_14117b660_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117b660_ent {
     unsigned char _pad_0[0x10];
@@ -299,14 +273,6 @@ struct TblGuard {
 };
 }
 // sub_141172d00: BSScaleformImageLoader ctor (Scaleform state id 5, the loader's image creator).
-namespace {
-// Struct_141172d00_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141172d00_self_2 {
-    unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141172d00_self_2) == 0x28, "Struct_141172d00_self_2 layout");
-}
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a9af88[];
 extern "C" char DAT_1420d306c[];
@@ -380,7 +346,7 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
                     Opaque_141172f90_buf* buf = nullptr;
                     unsigned int size = 0;
 
-                    volatile long* lockWord = (volatile long*)&((Struct_141172f90_s*)s)->flags;
+                    volatile long* lockWord = (volatile long*)&s->flags;
                     _m_prefetchw(lockWord);
                     long v;
                     do {
@@ -389,18 +355,18 @@ bool BSScaleformImageLoader::AddTexture(char* importObj /* src: GUESS (high) */)
 
                     if (!((unsigned int (*)(RCObj*))(*(const BSResource__Stream_vtbl**)s)->DoOpen)((RCObj*)s)) {
                         s = (BSResource__Stream*)stream.p;
-                        size = ((Struct_141172f90_s*)s)->totalSize;
+                        size = s->totalSize;
                         ScrapHeap* sh = MemoryManager_GetThreadScrapHeap_dd7e0((MemoryManager*)MemoryManager_func_0b9b0(), nullptr);
                         buf = (Opaque_141172f90_buf*)ScrapHeap_Allocate(sh, size, 8);
                         uint64_t readOut = 0;
                         s = (BSResource__Stream*)stream.p;
-                        if ((((Struct_141172f90_s*)s)->flags & 1) == 0) {
+                        if (((*(unsigned char*)&s->flags) & 1) == 0) {
                             ((void (*)(RCObj*, unsigned long long*, unsigned int, unsigned long long*))(*(const BSResource__Stream_vtbl**)s)->DoRead)((RCObj*)s, (uint64_t*)buf, size, &readOut);
                         }
                     }
 
                     s = (BSResource__Stream*)stream.p;
-                    lockWord = (volatile long*)&((Struct_141172f90_s*)s)->flags;
+                    lockWord = (volatile long*)&s->flags;
                     _m_prefetchw(lockWord);
                     do {
                         v = *lockWord;
@@ -545,23 +511,23 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
         g.p = 0;
         return sub_14117b0c0(&g.p);
     } else {
-        Struct_14117b660_result* result = (Struct_14117b660_result*)table_slot->table;  // src: GUESS (medium) (old table pointer)
+        GHashSetBase__TableType* result = (GHashSetBase__TableType*)table_slot->table;  // src: GUESS (medium) (old table pointer)
         if (result) {
             long long entry_off = 0;  // src: GUESS (medium) (byte offset of entry, stride 0x28)
-            long long remaining = result->sizeMask + 1;  // src: GUESS (medium)
+            long long remaining = (long long)result->SizeMask + 1;  // src: GUESS (medium)
             do {
                 char* base = (char*)table_slot->table;  // src: GUESS (medium)
                 if (((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain != -2) {
                     void* o = ((Struct_14117b660_base*)((char*)base + entry_off))->image;  // src: GUESS (medium) (value object)
                     if (o) ((void (*)(void*))RefCountImpl_Release)(o);
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117b660_ULL*)(((Struct_14117b660_base_b*)((char*)base + entry_off))->keyString & ~3ULL))->refCount[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(((Struct_14117b660_base_b*)((char*)base + entry_off))->keyString & ~3ULL))->refCount)[0], -1) == 1)
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(((Struct_14117b660_base*)((char*)base + entry_off))->keyString & ~3ULL));
                     ((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain = -2;
                 }
                 entry_off += 0x28;
                 --remaining;
             } while (remaining);
-            result = (Struct_14117b660_result*)((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table_slot->table);
+            result = (GHashSetBase__TableType*)((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, table_slot->table);
             table_slot->table = 0;
         }
         return (long long)result;
@@ -572,21 +538,20 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
 // sub_141172d00: BSScaleformImageLoader ctor (Scaleform state id 5, the loader's image creator).
 char* BSScaleformImageLoader::Construct_141172d00() {
     SKD_FN(141172d00);
-    BSScaleformImageLoader* self /* src: GUESS (high) */ = (BSScaleformImageLoader*)this;
+    BSScaleformImageLoader* self /* src: GUESS (high) */ = this;
     self->stateType = 5;
     // first vtable store is the base class vtable, overwritten below by the final one
     (*(void**)self) = vtbl_1418ef390;
     self->refCount = 1;
     (*(void**)self) = vtbl_141a9af88;
     self->textures.sentinel = g_BSScaleformImageLoader_ctor_data;
-    *(unsigned long long*)((Struct_141172d00_self_2*)self)->unk24 = 0;
+    *(unsigned long long*)&self->textures.capacity = 0;
     self->textures.good = 0;
     self->textures.entries = 0;
     return (char*)self;  // src: GUESS (low)
 }
 
 // sub_141172d50  name: BSScaleformImageLoader::~BSScaleformImageLoader  // src: GUESS (confidence: medium) (resets vptr, destroys member at +0x20, then tail-calls base GFxState dtor; ctor reading contradicts )
-// sub_141172d50: BSScaleformImageLoader ctor (vptr set, member init at +0x20, GFxState base dtor tail call).
 void BSScaleformImageLoader::Destruct_141172d50() {
     SKD_FN(141172d50);
     *((void**)this) = BSScaleformImageLoader_vftable;

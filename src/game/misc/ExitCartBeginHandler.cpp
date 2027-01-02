@@ -21,7 +21,7 @@ char ExitCartBeginHandler::executeHandler(Actor* target /* src: GUESS (low) */) 
 }
 
 // sub_1407d3dc0  name: ExitCartBeginHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// sub_1407d3dc0: IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting destructor (vtbl store, optional sized free of 0x10 bytes).
+// sub_1407d3dc0: Destroys the handler; the caller's flag says whether its memory is freed too.
 ExitCartBeginHandler* ExitCartBeginHandler::DeletingDtor(unsigned int flags) {
     SKD_FN(1407d3dc0);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

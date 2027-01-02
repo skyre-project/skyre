@@ -153,7 +153,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     __declspec(noinline) IPackageData* Create_BGSPackageDataBool(); // sub_14044ff80
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataBool(unsigned int flags /* src: GUESS (medium) */); // sub_140450000
     SKD_METHOD IPackageData* Create_BGSPackageDataLocationWrapper(); // sub_140450090
-    SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataLocationWrapper(bool del); // sub_140450140
+    SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataLocationWrapper(unsigned int flags); // sub_140450140
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataObjectList(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140452780
     SKD_METHOD IPackageData* CreateImpl_BGSPackageDataRef(); // sub_1404541b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BGSPackageDataRef(unsigned int flags /* src: GUESS (medium) */); // sub_1404542d0
@@ -328,7 +328,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestFlyHover(unsigned int flags /* src: GUESS (medium) */); // sub_1404f6000
     __declspec(noinline) BSPathingRequest* CreateImpl_PathingRequestFlyLand(); // sub_1404f6b60
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestFlyLand(unsigned int flags); // sub_1404f6c40
-    SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestFlyOrbit(bool freeSelf /* src: GUESS (medium) */); // sub_1404f7170
+    SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestFlyOrbit(unsigned int flags /* src: GUESS (medium) */); // sub_1404f7170
     __declspec(noinline) BSPathingRequest* Create_PathingRequestFlyOrbit(); // sub_1404f7230
     __declspec(noinline) BSPathingRequest* Create_PathingRequestFlyTakeOff(); // sub_1404f7720
     SKD_METHOD BSTDerivedCreator* DeletingDtor_PathingRequestFlyTakeOff(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1404f77c0

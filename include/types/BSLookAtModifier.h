@@ -16,6 +16,8 @@
 #include "types/hkbModifier.h"
 
 struct hkbVariableBindingSet;
+struct BSLookAtModifierBoneData;
+
 struct BSLookAtModifier;
 
 struct Opaque_140bb9f20_reportCtx;  // classhdr: method type
@@ -63,10 +65,10 @@ struct BSLookAtModifier : public hkbModifier {
 
     uint8_t lookAtTarget;                     // 50  std::uint8_t  // src: EXE +0x50 (old: unk50)
     unsigned char _pad_51[0x7];
-    void* bonesData;                          // 58  // src: EXE +0x58 (old: unk58)
+    BSLookAtModifierBoneData* bonesData;      // 58  // src: EXE +0x58 (old: unk58)  // type src: GUESS (confidence: high) (the code reads it as that in BSLookAtModifier functions)
     int32_t bonesSize;                        // 60  std::int32_t  // src: EXE +0x60 (old: unk60)
     uint32_t bonesCapacityAndFlags;           // 64  std::uint32_t  // src: EXE +0x64 (old: unk64)
-    void* eyeBonesData;                       // 68  // src: EXE +0x68 (old: unk68)
+    BSLookAtModifierBoneData* eyeBonesData;   // 68  // src: EXE +0x68 (old: unk68)  // type src: GUESS (confidence: high) (the code reads it as that in BSLookAtModifier functions)
     int32_t eyeBonesSize;                     // 70  std::int32_t  // src: EXE +0x70 (old: unk70)
     uint32_t eyeBonesCapacityAndFlags;        // 74  std::uint32_t  // src: EXE +0x74 (old: unk74)
     float limitAngleDegrees;                  // 78  // src: EXE +0x78 (old: unk78)
@@ -77,7 +79,7 @@ struct BSLookAtModifier : public hkbModifier {
     uint32_t offGain;                         // 88  std::uint32_t  // src: EXE +0x88 (old: unk88)
     uint8_t useBoneGains;                     // 8C  std::uint8_t  // src: EXE +0x8C (old: unk8C)
     unsigned char _pad_8D[0x3];
-    void* unk90;                              // 90  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    unsigned char targetLocation[0x8];        // 90  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_98[0x8];
     int8_t targetOutsideLimits;               // A0  std::int8_t  // src: EXE +0xA0 (old: unkA0)
     unsigned char _pad_A1[0x7];
@@ -131,7 +133,7 @@ static_assert(offsetof(BSLookAtModifier, continueLookOutsideOfLimit) == 0x80, "B
 static_assert(offsetof(BSLookAtModifier, onGain) == 0x84, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, offGain) == 0x88, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, useBoneGains) == 0x8C, "BSLookAtModifier layout");
-static_assert(offsetof(BSLookAtModifier, unk90) == 0x90, "BSLookAtModifier layout");
+static_assert(offsetof(BSLookAtModifier, targetLocation) == 0x90, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, targetOutsideLimits) == 0xA0, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, targetOutOfLimitEventId) == 0xA8, "BSLookAtModifier layout");
 static_assert(offsetof(BSLookAtModifier, targetOutOfLimitEventPayload) == 0xB0, "BSLookAtModifier layout");

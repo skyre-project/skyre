@@ -52,13 +52,18 @@ struct CombatArea : public CombatObject {
 
     CombatController* combatController;       // 10  (retail code: CombatController)  // src: FO4_PDB +0x10 (old: unk10)
     TESForm* owner;                           // 18  (retail code: TESForm)  // src: FO4_PDB +0x18 (old: unk18)
+    uint64_t updateTimer;                     // 20  std::uint64_t  // src: GUESS (confidence: medium) (AI timer saved with the area and reset to now in Update)
+    uint32_t priority;                        // 28  std::uint32_t  // src: GUESS (confidence: medium) (1 by default, 3 for hold position and reference; saved by CombatArea as priority)
+    int8_t isEnabled;                         // 2C  std::int8_t  // src: GUESS (confidence: medium) (starts at 1, cleared when the reference is lost or the combatant flees)
+    uint8_t isActive;                         // 2D  std::uint8_t  // src: GUESS (confidence: medium) (set from being at high process and not fleeing; saved as the active byte)
+    unsigned char _pad_2E[0x2];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14080e7f0
     SKD_METHOD CombatArea* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14080f870
 };
 
-static_assert(sizeof(CombatArea) == 0x20, "CombatArea layout");
+static_assert(sizeof(CombatArea) == 0x30, "CombatArea layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(CombatArea, _refCount) == 0x08, "CombatArea layout");
 static_assert(offsetof(CombatArea, unk0C) == 0x0C, "CombatArea layout");
 static_assert(offsetof(CombatArea, combatController) == 0x10, "CombatArea layout");

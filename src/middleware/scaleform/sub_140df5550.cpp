@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140df5550: refresh cached child at a1+0x40 via request/lookup, then release temporaries.
 #include "types/GFxImageResource.h"
+#include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "types/GFxMovieImageLoadTask.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -64,20 +65,11 @@ static_assert(sizeof(Struct_140df5550_v1) == 0x80, "Struct_140df5550_v1 layout")
 }
 
 namespace {
-// Struct_140df5550_v14_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140df5550_v14::unk40; class not known)
-struct Struct_140df5550_v14_unk40 {
-    unsigned char _pad_0[0x50];
-    int unk50;  // 50
-};
-static_assert(sizeof(Struct_140df5550_v14_unk40) == 0x54, "Struct_140df5550_v14_unk40 layout");
-}
-
-namespace {
 // Struct_140df5550_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df5550_v14 {
     Struct_140df5550_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
-    Struct_140df5550_v14_unk40* loadData;  // 40  src: GUESS (medium)
+    GFxMovieDataDef__LoadTaskData* loadData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df5550_v14) == 0x48, "Struct_140df5550_v14 layout");
 }
@@ -152,7 +144,7 @@ extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
         int v13 = (*(int (**)(char*))(*(char**)o2 + 0x30))(o2);
         GFxMovieDataDef_LoadTaskData_InitImageFileMovie((char*)unk20->loadData, v13, pres, true);
         Struct_140df5550_v14* object = (Struct_140df5550_v14*)self->movieDataDef;
-        int unk50 = object->loadData->unk50;
+        int unk50 = object->loadData->Header_FileLength;
         char* unk38 = ((Struct_140df5550_unk28*)self->movieDefImpl)->bindData;
         int imageHeight = (*(int (**)(char*))(object->vtbl)->unk70)((char*)object);
         sub_140d82b90(unk38, (char*)(size_t)(unsigned)imageHeight, (char*)(size_t)(unsigned)unk50);

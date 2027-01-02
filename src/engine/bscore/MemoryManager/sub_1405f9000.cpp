@@ -2,20 +2,12 @@
 // sub_1405f9000: cloned from sub_1405f8e60 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1405f9000: build a ref-counted StringListRequestResponse, pass a ref to sub_1405f7ea0, release refs.
 #include "types/Struct_1405fbbc0.h"
+#include "types/BNETRequester.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1405f81a0.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1405f9000_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f9000_self {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9000_self) == 0x50, "Struct_1405f9000_self layout");
-}
 
 namespace {
 // Struct_1405f9000_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -65,7 +57,7 @@ struct RefRelease {
 };
 }
 
-extern "C" void sub_1405f9000(Struct_1405f9000_self* self /* src: GUESS (medium) */, int key /* src: GUESS (low) */, Struct_1405f81a0* srcInfo /* src: GUESS (medium) */, Struct_1405fbbc0* callback /* src: GUESS (low) */) {
+extern "C" void sub_1405f9000(BNETRequester* self /* src: GUESS (medium) */, int key /* src: GUESS (low) */, Struct_1405f81a0* srcInfo /* src: GUESS (medium) */, Struct_1405fbbc0* callback /* src: GUESS (low) */) {
     RefRelease requestGuard;  // src: GUESS (medium) releases the request ref on exit
     requestGuard.p = 0;
     const char* defaultStr = str_Empty_19;  // src: GUESS (medium) fallback string when srcInfo has none

@@ -1,6 +1,7 @@
 // name: TESObjectCELL::RenderTestCell  // src: LE_MAP (?RenderTestCell@TESObjectCELL@@SAXPAV1@PAURENDER_TEST_DATA@1@PAVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402c5fb0: iterates navmesh/cell triangles or single point to run path/los check (sub_1402c63f0 / sub_1402cff30)
 #include "types/SceneGraph.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/BGSLightingTemplate.h"
 #include "types/Struct_1402c5890.h"
@@ -38,9 +39,6 @@ struct SceneGraph;
 
 // Opaque_1402c5fb0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c5fb0_a2;
-
-// Opaque_1402c5fb0_a3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402c5fb0_a3;
 
 // Opaque_1402c5fb0_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c5fb0_tmp;
@@ -119,7 +117,7 @@ __forceinline char* getFirstElem(char* mgr) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1402c5fb0(TESObjectCELL* cell /* src: GUESS (medium) */, const void* renderParams /* src: GUESS (medium) */, const Opaque_1402c5fb0_a3* testPoint /* src: GUESS (medium) */) {
+extern "C" void sub_1402c5fb0(TESObjectCELL* cell /* src: GUESS (medium) */, const void* renderParams /* src: GUESS (medium) */, const clib::NiPoint3* testPoint /* src: GUESS (medium) */) {
     if (!cell)
         return;
 

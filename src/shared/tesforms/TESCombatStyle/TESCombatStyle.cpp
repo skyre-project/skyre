@@ -310,7 +310,7 @@ void TESCombatStyle::InitItemImpl() {
 }
 
 // sub_14026a890  name: TESCombatStyle::~TESCombatStyle  // src: COMMONLIB (vtable slot 0x0: ~TESCombatStyle() override)
-// TESCombatStyle scalar deleting destructor (sub_14026a890)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESCombatStyle* TESCombatStyle::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14026a890);
     (*(void**)this) = TESCombatStyle_vftable;

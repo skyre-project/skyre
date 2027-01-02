@@ -1,18 +1,11 @@
 // name: GFxMovieRoot::SetModalClip  // src: SCALEFORM_SDK (called from a matched function 0.841, 3 matched callees agree; declared void GFxMovieRoot::SetModalClip(GFxSprite *,unsigned int))
 // Scaleform slot setter/releaser with refcounted object cleanup
 #include "types/GFxCharacterHandle.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GFxASCharacter.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d52310_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d52310_self {
-    unsigned char _pad_0[0x2B4C];
-    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d52310_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -35,7 +28,7 @@ extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharact
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d52310(char* self, GFxASCharacter* pmovie, unsigned int controllerIdx) {
-    Struct_140d52310_slot* slot = (Struct_140d52310_slot*)&((Struct_140d52310_self_el*)self)[((Struct_140d52310_self*)((char*)self + controllerIdx))->focusGroupIndexes];
+    Struct_140d52310_slot* slot = (Struct_140d52310_slot*)&((Struct_140d52310_self_el*)self)[((GFxMovieRoot*)((char*)self + controllerIdx))->FocusGroupIndexes[0]];
     if (!pmovie) {
         int* old = (int*)slot->characterHandle;
         if (old) {

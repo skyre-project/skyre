@@ -1,5 +1,6 @@
 // MovementArbitrationVectorAdd: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementArbitrationVectorAdd.h
+#include <math.h>
 #include "types/WeightedModifierVisitor.h"
 #include "types/Struct_1412509b0.h"
 #include "types/VisitReturnData.h"
@@ -22,7 +23,7 @@ struct Sample {  // retail [rsp+0x30]
     float scale;                        // +0x10
 };
 static_assert(sizeof(Sample) == 0x14, "Sample");
-__forceinline float fsqrt_(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float fsqrt_(float x) { return sqrtf(x); }
 // ucomiss + JZ/JNZ: unordered counts as equal
 __forceinline bool eq_or_unordered(float a, float b) { return !(a < b) && !(a > b); }
 }

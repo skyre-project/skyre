@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Rehash/grow a 0x20-entry open hash table (allocate new, reinsert live entries, free old); returns new table.
 #include "types/Struct_140e5b0c0.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140e5b1a0.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e62250_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e62250_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140e62250_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -72,7 +65,7 @@ extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */,
 
     void* r8 = 0;
     if (self->table) {
-        unsigned long long remaining = ((Struct_140e62250_unk00*)self->table)->sizeMask + 1;
+        unsigned long long remaining = ((GHashSetBase__TableType*)self->table)->SizeMask + 1;
         do {
             Struct_140e62250_ent* ent = (Struct_140e62250_ent*)((char*)self->table + offset);
             if (ent->nextInChain != -2) {

@@ -11,12 +11,11 @@ struct Struct_1413a7e90_dc {
 };
 static_assert(sizeof(Struct_1413a7e90_dc) == 0x21, "Struct_1413a7e90_dc layout");
 }
-extern "C" void bnet_DownloadParams_DownloadParams_Move(void* self, void* src);  // 1412eea70
-extern "C" void FixedString_Append_a91c0(unsigned long long* self, const char* text, unsigned long long length);  // 1413a91c0
+extern "C" void bnet_DownloadParams_DownloadParams_Move(void* self, void* src) throw(...);  // 1412eea70
+extern "C" void FixedString_Append_a91c0(unsigned long long* self, const char* text, unsigned long long length) throw(...);  // 1413a91c0
 
-#define EH(x) try { x; } catch (...) { throw; }
 
-extern "C" void* sub_1413a7e90(char* buf /* src: GUESS (low) */, char* source /* src: GUESS (medium) */) {
+extern "C" void* sub_1413a7e90(char* buf /* src: GUESS (low) */, char* source /* src: GUESS (medium) */) noexcept {
     unsigned long long* d = (unsigned long long*)buf;
     unsigned long long* s = (unsigned long long*)source;
     d[0] = s[0];
@@ -39,13 +38,13 @@ extern "C" void* sub_1413a7e90(char* buf /* src: GUESS (low) */, char* source /*
         }
         dc[3] = sc[3];
     } else {
-        EH(FixedString_Append_a91c0(dc, (const char*)(sc + 4), sc[3]));
+        FixedString_Append_a91c0(dc, (const char*)(sc + 4), sc[3]);
     }
     sc[3] = 0;
     ((Struct_1413a7e90_dc*)sc)->unk20 = 0;
     sc[1] = sc[0];
     d[0xFF] = s[0xFF];
-    EH(bnet_DownloadParams_DownloadParams_Move(buf + 0x800, source + 0x800));
+    bnet_DownloadParams_DownloadParams_Move(buf + 0x800, source + 0x800);
     d[0x185] = s[0x185];
     return buf;
 }

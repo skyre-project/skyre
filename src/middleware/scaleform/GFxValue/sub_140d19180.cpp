@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_140d19180: checks two kinds of value, looks up an object via vtable, and releases refcounted temporaries.
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 #include <windows.h>
@@ -17,15 +18,6 @@ struct Struct_140d19180_v11 {
 static_assert(sizeof(Struct_140d19180_v11) == 0x14, "Struct_140d19180_v11 layout");
 }
 
-namespace {
-// Struct_140d19180_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d19180_v13 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d19180_v13) == 0x14, "Struct_140d19180_v13 layout");
-}
-
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
@@ -37,7 +29,7 @@ extern "C" void GAS_ASnativeMouseButtonStates(char* fnCall);  // 140d261c0
 namespace {
 struct Frame {
     void* p;
-    Struct_140d19180_v13* q;
+    GRefCountBaseGC_323* q;
     unsigned char flag;
 };
 }
@@ -86,11 +78,11 @@ extern "C" char sub_140d19180(GASFnCall* fnCall) {
             }
             f.p = nullptr;
             if ((flag & 1) == 0) {
-                Struct_140d19180_v13* object = f.q;
+                GRefCountBaseGC_323* object = f.q;
                 if (object) {
-                    unsigned r = object->refCount;
+                    unsigned r = object->RefCount;
                     if (r & 0x3ffffff) {
-                        object->refCount = r - 1;
+                        object->RefCount = r - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)object);
                     }
                 }

@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/NiAVObject.h"
 
 namespace {
 // Struct_141051f10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,15 +29,6 @@ struct Struct_141051f10_entry {
     Struct_141051f10_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141051f10_entry) == 0x10, "Struct_141051f10_entry layout");
-}
-
-namespace {
-// Struct_141051f10_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141051f10_item {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141051f10_item) == 0xF8, "Struct_141051f10_item layout");
 }
 
 namespace {
@@ -114,7 +106,7 @@ extern "C" void sub_141051f10(void* self /* src: GUESS (medium) */) {
                 if (flagIndex < count) {
                     do {
                         size_t idx = flagIndex++;  // src: GUESS (medium)
-                        Struct_141051f10_item* item = (Struct_141051f10_item*)((char**)target->targets)[idx];  // src: GUESS (medium)
+                        NiAVObject* item = (NiAVObject*)((char**)target->targets)[idx];  // src: GUESS (medium)
                         // clears flag 0x200 on each item
                         item->flags &= ~0x200u;
                     } while (flagIndex < (*(unsigned short (**)(void*))((Struct_141051f10_unk00_2*)target->vtbl)->unk178)(target));

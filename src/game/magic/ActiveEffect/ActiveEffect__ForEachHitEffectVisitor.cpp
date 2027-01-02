@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418f5b80[];
 
 // sub_1405beca0  name: ActiveEffect::ForEachHitEffectVisitor::`scalar deleting destructor'  // src: LE_MAP (??_GForEachHitEffectVisitor@ActiveEffect@@UAEPAXI@Z, matched by vtable slot 0x0 of ActiveEffect::ForEachHitEffectVisitor)
-// sub_1405beca0: ForEachHitEffectVisitor scalar deleting dtor (sets vptr, frees if flag&1, returns this)
+// sub_1405beca0: Destroys the object; the caller's flag says whether its memory is freed too.
 ActiveEffect__ForEachHitEffectVisitor* ActiveEffect__ForEachHitEffectVisitor::Destruct_1405beca0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1405beca0);
     *((void**)this) = ActiveEffect_ForEachHitEffectVisitor_vftable;
@@ -18,7 +18,7 @@ ActiveEffect__ForEachHitEffectVisitor* ActiveEffect__ForEachHitEffectVisitor::De
 }
 
 // sub_1405becd0  name: ActiveEffect::ForEachHitEffectVisitor::~ForEachHitEffectVisitor  // src: EXE (RTTI ActiveEffect::ForEachHitEffectVisitor; scalar deleting destructor stores vtbl_1418f5b80)
-// ActiveEffect::ForEachHitEffectVisitor scalar deleting dtor: set vtable, delete if flag bit0.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 _A0xfba8dc38__StopHitEffectsVisitor* ActiveEffect__ForEachHitEffectVisitor::Destruct_1405becd0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1405becd0);
     _A0xfba8dc38__StopHitEffectsVisitor* self /* src: GUESS (high) */ = (_A0xfba8dc38__StopHitEffectsVisitor*)this;
@@ -29,7 +29,7 @@ _A0xfba8dc38__StopHitEffectsVisitor* ActiveEffect__ForEachHitEffectVisitor::Dest
 }
 
 // sub_1405c9c10  name: ActiveEffect::ForEachHitEffectVisitor::~ForEachHitEffectVisitor  // src: EXE (RTTI ActiveEffect::ForEachHitEffectVisitor; scalar deleting destructor stores vtbl_1418f5b80)
-// ActiveEffect::ForEachHitEffectVisitor scalar deleting dtor: set vtable, optionally sized-free (0x20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 AttachLightHitEffectVisitor* ActiveEffect__ForEachHitEffectVisitor::Destruct_1405c9c10(char flags /* src: GUESS (medium) */) {
     SKD_FN(1405c9c10);
     AttachLightHitEffectVisitor* self /* src: GUESS (high) */ = (AttachLightHitEffectVisitor*)this;

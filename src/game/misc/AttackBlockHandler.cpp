@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "types/UserEvents.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 #include "types/BSHandleRefObject.h"
 #include "types/MagicItem.h"
@@ -24,24 +25,6 @@
 #include "types/TESObjectREFR.h"
 #include "skd_ints.h"
 #include "types/InputEvent.h"
-
-namespace {
-// Struct_1407b1fb0_procMgr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407b1fb0_procMgr_h {
-    unsigned char _pad_0[0x1C8];
-    unsigned char selectedSpells[0x8];  // 1C8  src: GUESS (low) (field of PlayerCharacter)
-};
-}
-
-namespace {
-// Struct_1407b24e0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b24e0_vt {
-    unsigned char _pad_0[0x2E0];
-    unsigned char unk2E0[0x250];        // 2E0  src: SHAPE (embedded object: address only)
-    unsigned char unk530[0x8];          // 530  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407b24e0_vt) == 0x538, "Struct_1407b24e0_vt layout");
-}
 
 struct PlayerControls;
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -134,16 +117,8 @@ extern "C" void* SpellAttack_QEventSource();  // 1407b4740
 extern "C" long long BSTEventSource_SpellAttack_Event_Notify(void* self, void* p);  // 1407b4500
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char** ButtonEvent_Init(char* self, int deviceType, int buttonCode, float a4, float a5);  // 140cfb060
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void BSFixedString_Release_On_9fb30(void);  // 14179fb30
 extern "C" float DAT_1420b8898;
 extern "C" uint64_t DAT_143250750;
-extern "C" char* DAT_143250758;
-extern "C" int DAT_143250760;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct ButtonEvent_1407b20d0 {
     void** vtbl;
@@ -197,11 +172,11 @@ char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* buttonEvent /* src: 
                 result = AttackBlockHandler_HandleMagicEvent(this, buttonEvent, 0);
             } else {
                 PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (low)
-                Struct_1407b24e0_vt* vt = (Struct_1407b24e0_vt*)*(void**)mgr;
+                PlayerCharacter_vtbl* vt = (PlayerCharacter_vtbl*)*(void**)mgr;
                 if ((mgr->actorState2.weaponState & 0xe0u) < 0x60u) {
                     result = ((char (*)(void*, bool))(*(const PlayerCharacter_vtbl**)mgr)->DrawWeaponMagicHands)(mgr, true);
                 } else {
-                    MagicCaster* target = (MagicCaster*)(((long long (*)(void*, unsigned int))((const PlayerCharacter_vtbl*)vt)->GetMagicCaster)(mgr, 0));  // src: GUESS (low)
+                    MagicCaster* target = (MagicCaster*)(((long long (*)(void*, unsigned int))vt->GetMagicCaster)(mgr, 0));  // src: GUESS (low)
                     result = AttackBlockHandler_CastSpell(this, target, true);
                 }
             }
@@ -573,12 +548,12 @@ long long AttackBlockHandler::CastSpell(MagicCaster* caster /* src: GUESS (high)
     PlayerCharacter* procMgr = g_pPlayer;  // src: GUESS (low)
     // slot index comes from the caster's virtual GetCastingSource (stored as a raw slot, not a typed fn ptr)
     int slot = ((int (*)(void*))(*(MagicCaster_vtbl**)(caster))->GetCastingSource)(caster);  // src: GUESS (medium)
-    SpellItem* castObj = (SpellItem*)(((char**)((Struct_1407b1fb0_procMgr_h*)procMgr)->selectedSpells)[(long long)slot]);  // src: GUESS (low)
+    SpellItem* castObj = (SpellItem*)(((char**)procMgr->selectedSpells)[(long long)slot]);  // src: GUESS (low)
     bool casterValid = castObj->IsSelfTargetedOnly();  // src: GUESS (low)
     Actor* refObj = 0;  // src: GUESS (medium)
     Actor* outRef = 0;  // src: GUESS (medium)
     // only resolve the extra reference when the flag bit is set and the caster is not valid
-    if ((((PlayerCharacter*)g_pPlayer)->playerFlags.dragonRideTargetLocked & 4) && !casterValid) {
+    if ((g_pPlayer->playerFlags.dragonRideTargetLocked & 4) && !casterValid) {
         unsigned handle = g_pPlayer->lockedTargetHandle;  // src: GUESS (high)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &outRef);
         refObj = outRef;
@@ -612,41 +587,31 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
     AttackBlockHandler* attackHandler = this;
     ButtonEvent_1407b20d0* buttonEvent = (ButtonEvent_1407b20d0*)a2__p;
     ButtonEvent* outEvent = (ButtonEvent*)a3__p;
-    if (AttackBlockHandler_CheckForDualAttackInput_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&AttackBlockHandler_CheckForDualAttackInput_guard);
-        if (AttackBlockHandler_CheckForDualAttackInput_guard == -1) {
-            {
-                void* emptyStr = InputEvent_QUserEvent_7eed0();
-                BSFixedString_ctor_b1040(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, emptyStr);
-            }
-            crt_atexit(BSFixedString_Release_On_9fb30);
-            crt_Init_thread_footer(&AttackBlockHandler_CheckForDualAttackInput_guard);
-        }
-    }
+    static StaticEmptyString firstButtonEvent;
 
     float val = buttonEvent->value;
     if (val != 0.0f && buttonEvent->duration == 0.0f) {
         if (AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S == 0) {
             AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = GetTickCount();
             char** id = buttonEvent->GetControlID();
-            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, id);
+            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&firstButtonEvent.data, id);
             char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
             ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&outEvent->userEvent, emptyStr);
             goto check_timer;
         }
         char** id = buttonEvent->GetControlID();
-        if (*id == AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent) {
+        if (*id == firstButtonEvent.data) {
             goto check_timer;
         }
         attackHandler->dualAttackStartTime = GetTickCount();
         AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = 0;
         char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
-        ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, emptyStr);
+        ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&firstButtonEvent.data, emptyStr);
         goto check_timer;
     }
 
     if (AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S != 0) {
-        if ((val != 0.0f && fDualCastChordTime_Controls <= buttonEvent->duration && *buttonEvent->GetControlID() == AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent) ||
+        if ((val != 0.0f && fDualCastChordTime_Controls <= buttonEvent->duration && *buttonEvent->GetControlID() == firstButtonEvent.data) ||
             (buttonEvent->value == 0.0f && buttonEvent->duration >= 0.0f)) {
             if (buttonEvent->value != 0.0f && buttonEvent->duration >= 0.0f) {
                 ButtonEvent_Init((char*)outEvent, buttonEvent->field_08, buttonEvent->field_20, buttonEvent->value, 0.0f);
@@ -655,7 +620,7 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
             }
             AttackBlockHandler_CheckForDualAttackInput_uifirstButtonPressTime_S = 0;
             char** emptyStr = (char**)InputEvent_QUserEvent_7eed0();
-            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&AttackBlockHandler_CheckForDualAttackInput_strFirstButtonEvent, emptyStr);
+            ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&firstButtonEvent.data, emptyStr);
         }
     }
 

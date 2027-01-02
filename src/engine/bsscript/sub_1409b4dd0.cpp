@@ -1,14 +1,9 @@
 // name: BSScript::Internal::VirtualMachine::FindTypeNames  // src: GUESS (confidence: low) (spinlocked hash lookup by key; copies two BSFixedString outputs, returns found flag)
 // sub_1409b4dd0: looks up a key in a locked scatter table and copies the two associated strings out
 #include "types/Struct_1409b4dd0.h"
+#include "types/BSFixedString.h"
 #include <windows.h>
 #include <intrin.h>
-
-// Opaque_1409b4dd0_outA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b4dd0_outA;
-
-// Opaque_1409b4dd0_outB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b4dd0_outB;
 
 namespace {
 // Struct_1409b4dd0_foundEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -72,19 +67,19 @@ struct EntryPtr {
 }  // namespace
 
 // Lookup key -> (nameA, nameB). Both outputs are filled even on a miss (fallback empty string).
-extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, Opaque_1409b4dd0_outA* outA /* src: GUESS (medium) */, Opaque_1409b4dd0_outB* outB /* src: GUESS (medium) */) {
+extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, BSFixedString* outA /* src: GUESS (medium) */, BSFixedString* outB /* src: GUESS (medium) */) {
     SpinLockGuard guard((unsigned*)&self->lock);
     EntryPtr entry;
     volatile Struct_1409b4dd0_foundEntry* foundEntry = nullptr;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
     // bucket array at +0xD0; bucket count (power of two) at +0xB4; list tail sentinel at +0xC0
-    __int64 bucketTable = self->entries;  // src: GUESS (medium)
+    __int64 bucketTable = (__int64)self->map.entries;  // src: GUESS (medium)
     bool found;  // src: GUESS (medium)
     char** nameA;  // src: GUESS (medium)
     if (bucketTable) {
-        Struct_1409b4dd0_slot* slot = &((Struct_1409b4dd0_slot*)bucketTable)[(hash & (self->tableCapacity - 1))];  // src: GUESS (medium)
-        for (bool done = (slot->next == 0); !done; done = ((__int64)slot == self->chainEnd)) {
+        Struct_1409b4dd0_slot* slot = &((Struct_1409b4dd0_slot*)bucketTable)[(hash & (self->map.capacity - 1))];  // src: GUESS (medium)
+        for (bool done = (slot->next == 0); !done; done = ((void*)slot == self->map.sentinel)) {
             if (slot->key == key) {
                 volatile long* candidate = (volatile long*)slot->entry;  // src: GUESS (medium)
                 if (candidate) {

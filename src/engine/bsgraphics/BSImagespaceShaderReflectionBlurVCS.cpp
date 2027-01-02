@@ -34,7 +34,7 @@ BSImagespaceShaderReflectionBlurVCS* BSImagespaceShaderReflectionBlurVCS::Constr
 }
 
 // sub_1415096d0  name: BSImagespaceShaderReflectionBlurVCS::~BSImagespaceShaderReflectionBlurVCS  // src: GUESS (confidence: medium) (calls base dtor, then conditionally frees 0x1a8-byte object when flags bit 0 set)
-// sub_1415096d0: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_1415096d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderReflectionBlurVCS* BSImagespaceShaderReflectionBlurVCS::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1415096d0);
     this->Destruct_1415647f0();

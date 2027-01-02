@@ -1,18 +1,10 @@
 // name: GASStageCtorFunction::SetMemberRaw  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.864, 1 matched callees agree; declared bool GASStageCtorFunction::SetMemberRaw(GASStringContext *,GASString const &,GASValue const &,GASPropFlags const &))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
 #include "types/GASStageCtorFunction.h"
 #include "types/GASPropFlags.h"
 #include "types/GASStringContext.h"
-
-namespace {
-// Struct_140db17e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db17e0_v8 {
-    unsigned char _pad_0[0x8];
-    long long lowercaseNode;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db17e0_v8) == 0x10, "Struct_140db17e0_v8 layout");
-}
 
 namespace {
 // Struct_140db17e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -56,14 +48,14 @@ extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long
 
 extern "C" unsigned char sub_140db17e0(GASStageCtorFunction* self, GASStringContext* stringContext, void** name, GASValue* value, GASPropFlags* flags) {
     Struct_140db17e0_v12* context = (Struct_140db17e0_v12*)stringContext->pContext;
-    Struct_140db17e0_v8* nameNode = (Struct_140db17e0_v8*)*name;
+    GASStringNode* nameNode = (GASStringNode*)*name;
     bool isScaleMode;
     if (stringContext->SWFVersion <= 6) {
-        if (!nameNode->lowercaseNode) {
+        if (!nameNode->pLower) {
             GASString_ResolveLowercase_Impl((unsigned long long*)nameNode);
-            nameNode = (Struct_140db17e0_v8*)*name;
+            nameNode = (GASStringNode*)*name;
         }
-        isScaleMode = context->scaleModeName->unk08 == nameNode->lowercaseNode;
+        isScaleMode = context->scaleModeName->unk08 == (long long)nameNode->pLower;
     } else {
         isScaleMode = (char*)context->scaleModeName == (char*)nameNode;
     }
@@ -72,11 +64,11 @@ extern "C" unsigned char sub_140db17e0(GASStageCtorFunction* self, GASStringCont
     Struct_140db17e0_v12* reloadedContext = (Struct_140db17e0_v12*)stringContext->pContext;
     bool isAlign;
     if (stringContext->SWFVersion <= 6) {
-        if (!nameNode->lowercaseNode) {
+        if (!nameNode->pLower) {
             GASString_ResolveLowercase_Impl((unsigned long long*)nameNode);
-            nameNode = (Struct_140db17e0_v8*)*name;
+            nameNode = (GASStringNode*)*name;
         }
-        isAlign = reloadedContext->alignName->unk08 == nameNode->lowercaseNode;
+        isAlign = reloadedContext->alignName->unk08 == (long long)nameNode->pLower;
     } else {
         isAlign = (char*)reloadedContext->alignName == (char*)nameNode;
     }

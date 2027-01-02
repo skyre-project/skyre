@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017dab0  name: ExtraScale::~ExtraScale  // src: COMMONLIB (vtable slot 0x0: ~ExtraScale() override)
-// BSExtraData scalar deleting destructor: set vtable, optionally free(this, 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraScale* ExtraScale::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017dab0);
     // Reset the vtable to the base ExtraScale table before any free.

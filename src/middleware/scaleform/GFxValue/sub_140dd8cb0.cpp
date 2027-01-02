@@ -1,6 +1,8 @@
 // name: GFxButtonCharacter::OnButtonEvent  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.667, 5 matched callees agree; declared bool GFxButtonCharacter::OnButtonEvent(GFxEventId const &))
 // sub_140dd8cb0: Scaleform GFx sprite/button input event handler (state transitions + action queueing)
 #include "types/GFxEventId.h"
+#include "types/GASEnvironment.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot__ActionEntry.h"
 #include "types/GFxButtonCharacter.h"
 #include <stdint.h>
@@ -24,15 +26,6 @@ struct Struct_140dd8cb0_parent {
     unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd8cb0_parent) == 0xA0, "Struct_140dd8cb0_parent layout");
-}
-
-namespace {
-// Struct_140dd8cb0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd8cb0_root {
-    unsigned char _pad_0[0xF0];
-    unsigned char StringContext_pContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASEnvironment)
-};
-static_assert(sizeof(Struct_140dd8cb0_root) == 0xF8, "Struct_140dd8cb0_root layout");
 }
 
 namespace {
@@ -62,18 +55,6 @@ struct Struct_140dd8cb0_item {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140dd8cb0_item) == 0x20, "Struct_140dd8cb0_item layout");
-}
-
-namespace {
-// Struct_140dd8cb0_strPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dd8cb0_strPtr {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned int length;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140dd8cb0_strPtr) == 0x20, "Struct_140dd8cb0_strPtr layout");
 }
 
 namespace {
@@ -207,13 +188,13 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
         }
     }
 
-    Struct_140dd8cb0_root* root = (Struct_140dd8cb0_root*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
+    GASEnvironment* root = (GASEnvironment*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
     if (root) {
         char** envPtr = (char**)&root->StringContext_pContext;
         unsigned long long strObj = 0;
         GASValueProperty_delete_27890(keyEvent, &strObj, envPtr);
-        Struct_140dd8cb0_strPtr* strPtr = (Struct_140dd8cb0_strPtr*)strObj;
-        if (strPtr->length > 0) {
+        GASStringNode* strPtr = (GASStringNode*)strObj;
+        if (strPtr->Size > 0) {
             char localBuf[40];
             localBuf[0] = 0;
             void* subObj = &buttonCharacter->unk98;
@@ -237,9 +218,9 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
                 }
             }
             GASValue_dtor(localBuf);
-            strPtr = (Struct_140dd8cb0_strPtr*)strObj;
+            strPtr = (GASStringNode*)strObj;
         }
-        if ((strPtr->refCount -= 1) == 0)
+        if ((strPtr->RefCount -= 1) == 0)
             GASStringNode_ReleaseNode((Obj*)strPtr);
     }
     return (unsigned int)(unsigned char)(handled ? 1 : 0);

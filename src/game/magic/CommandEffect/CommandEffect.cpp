@@ -17,37 +17,8 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1405c4bb0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405c4bb0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405c4bb0_unk20) == 0x10, "Struct_1405c4bb0_unk20 layout");
-}
-
-namespace {
-// Struct_1405c4bb0_commandedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c4bb0_commandedRef {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c4bb0_commandedRef) == 0x30, "Struct_1405c4bb0_commandedRef layout");
-}
-
 // Opaque_1405c4d80_casterRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c4d80_casterRef;
-
-namespace {
-// Struct_1405c4bb0_casterPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405c4bb0_casterPtr {
-    unsigned char _pad_0[0x20];
-    Struct_1405c4bb0_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405c4bb0_casterPtr) == 0x30, "Struct_1405c4bb0_casterPtr layout");
-}
 
 extern "C" char DAT_1418f68d0[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
@@ -118,13 +89,10 @@ CommandEffect* CommandEffect::Construct(TESObjectREFR* apCaster /* name src: FO4
 }
 
 // sub_1405c4760  name: CommandEffect::~CommandEffect  // src: GUESS (confidence: high) (sets vtable, runs base dtor, tail-calls ActiveEffect::~ActiveEffect; called by ReanimateEffect dtor)
-// ~ExternalContextBase: set vftable, base dtor, tail-call sub_1405bccd0
-void CommandEffect::Destruct() {
+void CommandEffect::Destruct() noexcept {
     SKD_FN(1405c4760);
     *((void**)this) = CommandEffect_vftable;
-    try {
-        this->ClearTarget();
-    } catch (...) { throw; }
+    this->ClearTarget();
     return this->Destruct_1405bccd0();
 }
 
@@ -266,8 +234,8 @@ unsigned long long CommandEffect::FinishLoadGame(BGSLoadGameBuffer* buf /* src: 
     int casterHandle = this->caster;  // src: GUESS (high)
     long long casterPtr = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&casterHandle, (char**)&casterPtr);
-    Struct_1405c4bb0_casterPtr* casterRef = (Struct_1405c4bb0_casterPtr*)casterPtr;  // src: GUESS (medium)
-    Struct_1405c4bb0_commandedRef* commandedRef = (Struct_1405c4bb0_commandedRef*)commandedPtr;  // src: GUESS (medium)
+    TESObjectREFR* casterRef = (TESObjectREFR*)casterPtr;  // src: GUESS (medium)
+    TESObjectREFR* commandedRef = (TESObjectREFR*)commandedPtr;  // src: GUESS (medium)
     if (commandedPtr && casterPtr && commandedPtr != casterPtr)
         ((Actor*)commandedPtr)->InitCommandedActor((Actor*)casterPtr, this);
     long long loadResult = this->ActiveEffect::FinishLoadGame(buf);  // src: GUESS (medium)
@@ -275,13 +243,13 @@ unsigned long long CommandEffect::FinishLoadGame(BGSLoadGameBuffer* buf /* src: 
         int newRefCount = _InterlockedExchangeAdd((volatile long*)((long long)casterRef + 0x28), -1) - 1;  // src: GUESS (medium)
         loadResult = (unsigned int)newRefCount;
         if ((newRefCount & 0x3FF) == 0)
-            ((NiRefObject*)&casterRef->handleRefObject)->DeleteThis();
-        commandedRef = (Struct_1405c4bb0_commandedRef*)commandedPtr;
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*casterRef))->DeleteThis();
+        commandedRef = (TESObjectREFR*)commandedPtr;
     }
     if (commandedRef) {
-        if ((_InterlockedExchangeAdd((volatile long*)&commandedRef->refCount, -1) - 1) & 0x3FF) {
+        if ((_InterlockedExchangeAdd((volatile long*)&commandedRef->_refCount, -1) - 1) & 0x3FF) {
         } else {
-            ((NiRefObject*)&commandedRef->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*commandedRef))->DeleteThis();
         }
     }
     return loadResult;  // src: GUESS (low)
@@ -299,7 +267,7 @@ char CommandEffect::Start_1405c4c90() {
     casterHandle = this->caster;
     casterRef = 0;
     result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &casterRef);
-    Struct_1405c4bb0_casterPtr* casterSaved = (Struct_1405c4bb0_casterPtr*)casterRef;  // src: GUESS (low) kept for the final release
+    TESObjectREFR* casterSaved = (TESObjectREFR*)casterRef;  // src: GUESS (low) kept for the final release
     TESObjectREFR* commandedSaved = (TESObjectREFR*)commandedRef;  // src: GUESS (low) kept for the final release
     if (commandedRef && casterRef && commandedRef != casterRef) {
         ((Actor*)commandedRef)->InitCommandedActor((Actor*)casterRef, this);
@@ -309,10 +277,10 @@ char CommandEffect::Start_1405c4c90() {
     }
     if (casterSaved) {
         // drop our ref; release the object when the low 10 bits of the count reach zero
-        long refCountAfter = _InterlockedDecrement((volatile long*)&casterSaved->refCount);  // src: GUESS (medium) refcount after release
+        long refCountAfter = _InterlockedDecrement((volatile long*)&casterSaved->_refCount);  // src: GUESS (medium) refcount after release
         result = refCountAfter;
         if ((refCountAfter & 0x3FF) == 0)
-            ((NiRefObject*)&casterSaved->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*casterSaved))->DeleteThis();
         commandedSaved = (TESObjectREFR*)commandedRef;
     }
     if (commandedSaved && (_InterlockedDecrement((volatile long*)&commandedSaved->_refCount) & 0x3FF) == 0)
@@ -362,7 +330,7 @@ struct CommandEffectPart : ActiveEffectPart {
 }
 
 // sub_1405c4e40  name: CommandEffect::~CommandEffect  // src: COMMONLIB (vtable slot 0x13: ~CommandEffect() override)
-// sub_1405c4e40: CommandEffect scalar deleting destructor (vtable store, base/member dtors, sized free if flags&1)
+// sub_1405c4e40: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
 CommandEffect* CommandEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c4e40);

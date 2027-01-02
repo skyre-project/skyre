@@ -3,6 +3,7 @@
 // sub_140aca440: updates/blends pose and bone transforms using TLS Lifo scratch buffers
 // v87/v91 16-aligned like retail (see the declarations).
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbCharacterSetup.h"
 #include "types/hkaSkeleton.h"
 #include "types/Struct_140ac8b80.h"
 #include "types/hkbGeneratorOutput__Tracks.h"
@@ -24,14 +25,6 @@ namespace {
 struct Struct_140aca440_inOut_b {
     unsigned char _pad_0[0x50];
     char* setup;  // 50  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140aca440_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140aca440_x50 {
-    unsigned char _pad_0[0x20];
-    char* animationSkeleton;  // 20  src: GUESS (medium)
 };
 }
 
@@ -141,15 +134,6 @@ struct Struct_140aca440_v36 {
     short unk14;  // 14
 };
 static_assert(sizeof(Struct_140aca440_v36) == 0x16, "Struct_140aca440_v36 layout");
-}
-
-namespace {
-// Struct_140aca440_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140aca440_v16 {
-    unsigned char _pad_0[0x30];
-    int boneCount;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140aca440_v16) == 0x34, "Struct_140aca440_v16 layout");
 }
 
 namespace {
@@ -309,8 +293,8 @@ extern "C" void sub_140aca440(
 
     int unk32 = 0;
     uint32_t numBones = 0;
-    Struct_140aca440_v16* animationSkeletonData = (Struct_140aca440_v16*)((Struct_140aca440_x50*)(((Struct_140aca440_unk80*)self->unk80)->setup))->animationSkeleton;
-    hkaSkeleton* skeleton = (hkaSkeleton*)animationSkeletonData;
+    hkaSkeleton* animationSkeletonData = (hkaSkeleton*)((hkbCharacterSetup*)(((Struct_140aca440_unk80*)self->unk80)->setup))->animationSkeleton;
+    hkaSkeleton* skeleton = animationSkeletonData;
 
     // retail keeps tempArray at [rsp+0x40] (16-aligned) and reuses it as the hkQsTransform out-buffer of
     // sub_140bf4da0 -> sub_140aa8220 (movaps stores); an 8-aligned slot faults there (c0000005 at -1).
@@ -319,7 +303,7 @@ extern "C" void sub_140aca440(
     __declspec(align(16)) char storage[0x30];  // retail [rsp+0xa0]
 
     if (matchesPose && unk50 != -1 && unk52 != -1 && unk54 != -1 && sub_140ac6af0(self) && sub_140ac6b20(self)) {
-        int unk30 = animationSkeletonData->boneCount;
+        int unk30 = animationSkeletonData->bones.size;
         int32_t partialBytes = (0x30 * unk30 + 0x7F) & ~0x7F;
         void* partialModel = lifoAlloc(hkMemoryRouter_s_memoryRouter, partialBytes, hkLifoAllocator_allocateFromNewSlab);
 

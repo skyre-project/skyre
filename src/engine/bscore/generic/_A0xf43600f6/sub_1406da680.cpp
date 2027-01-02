@@ -5,8 +5,8 @@
 struct Effect;
 extern "C" unsigned char MagicSystem_CheckBoundItemEffects(const Effect* a, const Effect* b);  // 140153790
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// this is a virtual method, so a caller may test all of it.
 extern "C" unsigned int sub_1406da680(_A0xf43600f6__CanCastWornEnchantmentVisitor* self /* src: GUESS (high) */, ActiveEffect* other /* src: GUESS (low) */) {
     // Flag 0x100 at other+0x7C gates the callee check.
     if (other && (other->flags & 0x100) != 0 &&

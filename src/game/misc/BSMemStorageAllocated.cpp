@@ -12,7 +12,6 @@ extern "C" char DAT_1419924f0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1409ec120  name: BSMemStorageAllocated::~BSMemStorageAllocated  // src: GUESS (confidence: low) (resets vptr, frees +0x28 block via MemoryManager, then tail-calls BSStorage::~BSStorage)
-// BSMemStorageAllocated-derived dtor thunk: reset vptr, free owned block via MM, tail-call base dtor.
 void BSMemStorageAllocated::Destruct() {
     SKD_FN(1409ec120);
     *(char**)this = BSMemStorageAllocated_BSMemStorageHeapAllocator_vftable;

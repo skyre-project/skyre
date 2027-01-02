@@ -1,6 +1,8 @@
 // name: CombatDisableAimController::Create  // src: GUESS (confidence: medium) (allocates 0x48 object into out slot, refcounted swap)
 // Allocates a 0x48 CombatDisableAimController into *a1 (refcounted swap), returns a1.
 #include "types/CombatAimController.h"
+#include "types/CombatController.h"
+#include "tls_block.h"
 #include "types/CombatDisableAimController.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -24,9 +26,6 @@ struct Struct_1408bb700_ownerState;
 struct Struct_1408bb700_threadState;
 }
 
-// Opaque_1408bb700_aimTarget: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408bb700_aimTarget;
-
 // Opaque_1408bb700_tls: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408bb700_tls;
 
@@ -37,15 +36,6 @@ struct Struct_1408bb700_ownerState {
     void* aimTarget;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb700_ownerState) == 0x28, "Struct_1408bb700_ownerState layout");
-}
-
-namespace {
-// Struct_1408bb700_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb700_threadBlock {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408bb700_threadState* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408bb700_threadBlock) == 0x6A8, "Struct_1408bb700_threadBlock layout");
 }
 
 namespace {
@@ -62,11 +52,11 @@ extern "C" void** sub_1408bb700(Struct_1408bb700_outSlot* outSlot /* src: GUESS 
     CombatDisableAimController* controller = (CombatDisableAimController*)MemoryManager::Instance().Allocate(0x48, 0, 0);  // src: GUESS (high)
     if (controller) {
         Opaque_1408bb700_tls* tls = (Opaque_1408bb700_tls*)__readgsqword(0x58);  // src: GUESS (medium)
-        Struct_1408bb700_threadBlock* threadBlock = (Struct_1408bb700_threadBlock*)((char**)tls)[g_tls_index];  // src: GUESS (medium)
-        Struct_1408bb700_threadState* threadState = threadBlock->currentThread;  // src: GUESS (low)
+        ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)tls)[g_tls_index];  // src: GUESS (medium)
+        Struct_1408bb700_threadState* threadState = (Struct_1408bb700_threadState *)threadBlock->currentThread;  // src: GUESS (low)
         Struct_1408bb700_ownerState* ownerState = threadState->ownerState;  // src: GUESS (low)
-        Opaque_1408bb700_aimTarget* aimTarget = (Opaque_1408bb700_aimTarget*)ownerState->aimTarget;  // src: GUESS (low)
-        controller->Construct_140809ee0((CombatController*)aimTarget, flags);
+        CombatController* aimTarget = (CombatController*)ownerState->aimTarget;  // src: GUESS (low)
+        controller->Construct_140809ee0(aimTarget, flags);
         *(char**)controller = CombatDisableAimController_vftable;  // vtable of the new controller
         *(unsigned int*)&controller->ownerID |= 0x11u;  // set flag bits 0x10 and 0x01
     } else {

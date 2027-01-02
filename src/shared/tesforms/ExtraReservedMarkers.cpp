@@ -1,6 +1,7 @@
 // ExtraReservedMarkers: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraReservedMarkers.h
 #include "types/ExtraReservedMarkers.h"
+#include "types/_nested.h"
 #include "mem_tag_ref20_spin_guards.h"
 #include <new>
 #include "skd_ints.h"
@@ -73,13 +74,6 @@ extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 namespace {
-// Struct_1401824d0_entry: a record only this function uses (one 12-byte reserved-marker entry: handle, key, time); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
-struct Struct_1401824d0_entry {
-    unsigned int reserverHandle;                 // 00  handle  src: GUESS (medium)
-    int markerIndex;                          // 04  key  src: GUESS (medium)
-    float expireTime;                        // 08  expiry time  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401824d0_entry) == 0xC, "Struct_1401824d0_entry layout");
 // Struct_1401824d0_obj: a record only this function uses (the object a handle-table slot points to); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1401824d0_obj {
     unsigned char _pad_0[0x8];
@@ -102,12 +96,12 @@ unsigned* ExtraReservedMarkers::sub_1401824d0(unsigned* out /* src: GUESS (high)
     unsigned* countPtr = &this->reservedMarkerArray.size;  // src: GUESS (medium)
     unsigned count = *countPtr;  // src: GUESS (medium)
     if (count != 0) {
-        Struct_1401824d0_entry* entries = ((Struct_1401824d0_entry*)this->reservedMarkerArray.data);  // src: GUESS (medium)
+        clib::MarkerUsedData* entries = ((clib::MarkerUsedData*)this->reservedMarkerArray.data);  // src: GUESS (medium)
         unsigned next;  // src: GUESS (low)
         do {
-            if (key == entries[index].markerIndex) {
-                if (0.0f < entries[index].expireTime - AITimer_fTimer) {
-                    unsigned handle = entries[index].reserverHandle;  // src: GUESS (medium)
+            if (key == entries[index].markerID) {
+                if (0.0f < entries[index].expiration.timeStamp - AITimer_fTimer) {
+                    unsigned handle = entries[index].actorinMarker;  // src: GUESS (medium)
                     unsigned handleIndex = handle & 0xfffff;  // src: GUESS (medium)
                     Struct_1401824d0_handleSlot* handleSlot = &((Struct_1401824d0_handleSlot*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)handleIndex];  // src: GUESS (medium)
                     if (((((unsigned*)handleSlot)[0] >> 0x1a) & 1) && ((((unsigned*)handleSlot)[0] & 0x3f00000) == (handle & 0x3f00000)) &&

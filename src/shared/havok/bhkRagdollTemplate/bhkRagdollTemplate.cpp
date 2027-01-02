@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/NiExtraData.h"
@@ -15,24 +16,6 @@
 #include "types/MemoryManager.h"
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14109dc90_member18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109dc90_member18 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14109dc90_member18) == 0x18, "Struct_14109dc90_member18 layout");
-}
-
-namespace {
-// Struct_14109d9f0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14109d9f0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14109d9f0_newObj) == 0x10, "Struct_14109d9f0_newObj layout");
-}
 
 // Opaque_14109d9f0_newObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14109d9f0_newObj;
@@ -51,14 +34,6 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 struct NiExtraData;
-namespace {
-// Struct_14109dbb0_field18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109dbb0_field18 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14109dbb0_field18) == 0x18, "Struct_14109dbb0_field18 layout");
-}
 extern "C" char DAT_14331d820[];
 extern "C" void* NiExtraData_SetName(NiExtraData* object /* src: GUESS (low) */, void* table /* src: GUESS (low) */);
 // 140ef9b50
@@ -124,7 +99,7 @@ void bhkRagdollTemplate::RefreshSlots(NiStream* stream /* src: GUESS (high) */) 
         NiRefObject* oldRef = (NiRefObject*)*(volatile long**)(slots + 8 * i);  // src: GUESS (medium) (currently held slot object)
         if ((volatile long*)oldRef != (volatile long*)newObj) {
             if (newObj)
-                _InterlockedIncrement((volatile long*)((Struct_14109d9f0_newObj*)newObj)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)newObj)->refCount);
             *(void**)(slots + 8 * i) = newObj;
             // Release the replaced object; the last reference frees it via its vtable slot 1.
             if (oldRef) {
@@ -175,9 +150,9 @@ bhkRagdollTemplate* bhkRagdollTemplate::Construct() {
     SKD_FN(14109dc90);
     this->Construct_140ef9a70();
     *(void**)this = bhkRagdollTemplate_vftable;
-    Struct_14109dc90_member18* member18 = (Struct_14109dc90_member18*)&this->ragdollTemplateA;  // src: GUESS (medium) (field at 0x18, constructed first)
+    clib::BSTArray<void>* member18 = &this->ragdollTemplateA;  // src: GUESS (medium) (field at 0x18, constructed first)
     BSTArrayHeapAllocator_ctor((char*)member18);
-    BSTArrayBase_ctor((char*)&member18->unk10);
+    BSTArrayBase_ctor((char*)&member18->size);
     return this;
 }
 
@@ -211,7 +186,7 @@ void bhkRagdollTemplate::Destruct() {
 }
 
 // sub_14109e660  name: bhkRagdollTemplate::~bhkRagdollTemplate  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkRagdollTemplate, by order between named slots)
-// sub_14109e660: bhkRagdollTemplate-style dtor; releases ref array at +0x18, optional free when a2&1.
+// sub_14109e660: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkRagdollTemplate* bhkRagdollTemplate::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14109e660);
     // reset vtable to this class's before releasing members
@@ -251,9 +226,9 @@ bhkRagdollTemplate* bhkRagdollTemplate::Create_14109dbb0() {
     if (obj) {
         obj->Construct_140ef9a70();
         (*(void**)obj) = bhkRagdollTemplate_vftable;
-        Struct_14109dbb0_field18* templateSlots = (Struct_14109dbb0_field18*)&obj->ragdollTemplateA;  // src: GUESS (low)
+        clib::BSTArray<void>* templateSlots = &obj->ragdollTemplateA;  // src: GUESS (low)
         ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayHeapAllocator_ctor)(templateSlots);
-        ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayBase_ctor)(&templateSlots->unk10);
+        ((char* (*)(void* field /* src: GUESS (low) */))BSTArrayBase_ctor)((unsigned char(*)[8])&templateSlots->size);
         object = obj;
     } else {
         object = 0;

@@ -19,7 +19,7 @@ extern "C" void BSDynamicTriShape_SetDynamicDataSize(void* self, unsigned int si
 extern "C" void BSParticleShaderProperty_FillParticleVertexBuffer(BSParticleShaderProperty* a, void* b, unsigned int c);  // 141533870
 
 // sub_14026d310  name: BSParticleShaderGeometry::~BSParticleShaderGeometry  // src: GUESS (confidence: medium) (size 0x180 matches struct; calls BSDynamicTriShape dtor)
-// sub_14026d310: calls sub_140efd640; if (a2 & 1) calls sub_1415a743c(a1, 0x180); returns a1.
+// sub_14026d310: Destroys the object; the caller's flag says whether its memory is freed too.
 BSParticleShaderGeometry* BSParticleShaderGeometry::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14026d310);
     BSDynamicTriShape_dtor_fd640(this);

@@ -22,7 +22,7 @@ int LargestAreaFunctor::operator()(Opaque_1401522e0_arg* arg) {
 }
 
 // sub_140152600  name: LargestAreaFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GLargestAreaFunctor@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// MagicItemTraversalFunctor scalar deleting dtor: set vftable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 LargestAreaFunctor* LargestAreaFunctor::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140152600);
     *((void**)this) = MagicItemTraversalFunctor_vftable;

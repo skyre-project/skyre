@@ -3,6 +3,7 @@
 // Deleting dtor for vtable 0x141a27a10 object: tears down +0x10 child, marks/frees +0x18 array, base dtor, optional free.
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GFxResourceLib.h"
 #include "global_names.h"  // global names
 
@@ -14,14 +15,6 @@ struct Struct_140d07380_reloadedPinSet {
 };
 }
 
-namespace {
-// Struct_140d07380_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d07380_v4 {
-    unsigned char _pad_0[0x8];
-    long long hashMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d07380_v4) == 0x10, "Struct_140d07380_v4 layout");
-}
 extern "C" char DAT_141a27a10[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -35,10 +28,10 @@ extern "C" void** sub_140d07380(GFxResourceLib* self, unsigned flags) {
         GFxResourceWeakLib_UnpinAll(self->pWeakLib);
         RefCountImpl_Release(self->pWeakLib);
     }
-    Struct_140d07380_v4* pinSet = (Struct_140d07380_v4*)self->PinSet;
+    GHashSetBase__TableType* pinSet = (GHashSetBase__TableType*)self->PinSet;
     if (pinSet) {
         long long offset = 0;
-        long long remaining = pinSet->hashMask + 1;
+        long long remaining = (long long)pinSet->SizeMask + 1;
         do {
             char* reloadedPinSet = (char*)self->PinSet;
             if (((Struct_140d07380_reloadedPinSet*)((char*)reloadedPinSet + offset))->nextInChain != -2)

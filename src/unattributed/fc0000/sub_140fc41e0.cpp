@@ -1,6 +1,7 @@
 // name: NodeList::DrainAndFreeTls  // src: GUESS (confidence: low) (drains per-object node lists, then TlsFree)
 // Drains per-object node lists under the TLS tag word, then releases the TLS slot.
 #include "types/SynchronizedMap.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -37,15 +38,6 @@ struct Struct_140fc41e0_nodeTable {
     char* entries;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc41e0_nodeTable) == 0x10, "Struct_140fc41e0_nodeTable layout");
-}
-
-namespace {
-// Struct_140fc41e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc41e0_node {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc41e0_node) == 0x10, "Struct_140fc41e0_node layout");
 }
 
 namespace {
@@ -108,7 +100,7 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
                         crt_memcpy(buf, owner->hazards, bytes);
                         char* freeHead = nullptr;  // src: GUESS (medium)
                         int freedCount = 0;  // src: GUESS (medium)
-                        for (Struct_140fc41e0_node* node = (Struct_140fc41e0_node*)obj->freeHead; node; node = (Struct_140fc41e0_node*)obj->freeHead) {  // src: GUESS (medium)
+                        for (clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)obj->freeHead; node; node = (clib::BSSimpleList<void *>*)obj->freeHead) {  // src: GUESS (medium)
                             obj->freeHead = node->next;
                             unsigned int k = 0;  // src: GUESS (medium)
                             if (count) {
@@ -120,7 +112,7 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
                                     if (k >= count)
                                         goto LABEL_11;
                                 }
-                                node->next = freeHead;
+                                node->next = (clib::BSSimpleList<void *> *)freeHead;
                                 freeHead = (char*)node;
                                 ++freedCount;
                             } else {
@@ -128,7 +120,7 @@ extern "C" int sub_140fc41e0(Struct_140fc41e0_nodeTable* nodeTable /* src: GUESS
                                 // Node not in the snapshot: release its owned reference.
                                 node->next = nullptr;
                                 ((void (*)(void*, void*))(*(const SynchronizedMap_vtbl**)owner)->ReleaseItem)(owner, node->item);  // class: RECORDED (receiver seen in the original game)
-                                Struct_140fc41e0_node* ref = (Struct_140fc41e0_node*)node->next;  // src: GUESS (medium)
+                                clib::BSSimpleList<void *>* ref = node->next;  // src: GUESS (medium)
                                 if (ref && _InterlockedExchangeAdd((volatile long*)&ref->next, -1) == 1)
                                     ((PolymorphicObject*)ref)->DeletingDtor(1);
                                 operator_delete_sized(node, 0x18);

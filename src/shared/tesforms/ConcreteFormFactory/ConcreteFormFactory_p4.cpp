@@ -275,15 +275,12 @@ struct Movt : FormBase0 {
 // BGSRelationship::vftable
 
 // sub_140261b00  name: ConcreteFormFactory<BGSHazard,51>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140261b00: BGSHazard factory constructor
 TESForm* ConcreteFormFactory::CreateImpl_BGSHazard() {
     SKD_FN(140261b00);
     return (TESForm*)(new BGSHazard());
 }
 
 // sub_140388430  name: ConcreteFormFactory<TESSound,15>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IFormFactory; the name our header has for it from CommonLib; LE: Create)
-// sub_140388430 -- SOUN ConcreteFormFactory::CreateImpl_ScrollItem: allocate a 0x38-byte TESSound (TESBoundObject
-// base ctor sub_1402790a0), install the vtable, form type 0xF, clear the descriptor id at +0x30.
 TESForm* ConcreteFormFactory::CreateImpl_TESSound() {
     SKD_FN(140388430);
     return (TESForm*)(new Soun);

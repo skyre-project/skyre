@@ -43,7 +43,6 @@ extern "C" void* DAT_143336438;
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 
 // sub_141526760  name: BSLightingShaderMaterialFacegen::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// BSLightingShaderMaterialFacegen ctor: base ctor, set vtable, zero +0xa0..+0xb0, return this.
 BSLightingShaderMaterialFacegen* BSLightingShaderMaterialFacegen::Ctor() {
     SKD_FN(141526760);
     this->BSLightingShaderMaterialBase::Construct();
@@ -55,7 +54,6 @@ BSLightingShaderMaterialFacegen* BSLightingShaderMaterialFacegen::Ctor() {
 }
 
 // sub_1415267a0  name: BSLightingShaderMaterialFacegen::~BSLightingShaderMaterialFacegen  // src: GUESS (confidence: medium) (resets vptr, releases refcounted members at +0xa0/+0xa8/+0xb0, tail-calls base dtor)
-// BSLightingShaderMaterialFacegen dtor: reset vptr, release refcounted members at +0xa0/+0xa8/+0xb0, tail-call base dtor.
 void BSLightingShaderMaterialFacegen::Destruct() {
     SKD_FN(1415267a0);
     *(void**)this = BSLightingShaderMaterialFacegen_vftable;
@@ -261,7 +259,7 @@ long long BSLightingShaderMaterialFacegen::ReceiveValuesFromRootMaterial(char a_
 }
 
 // sub_141528e80  name: BSLightingShaderMaterialFacegen::~BSLightingShaderMaterialFacegen  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterialFacegen() override)
-// sub_141528e80 -- BSLightingShaderMaterialFacegen scalar deleting destructor (flags bit0 = also free the 0xb8-byte object).
+// sub_141528e80: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLightingShaderMaterialFacegen* BSLightingShaderMaterialFacegen::DeletingDtor(unsigned flags) {
     SKD_FN(141528e80);
     this->Destruct();

@@ -19,7 +19,7 @@ void NiRotData::ReplaceAnim(void* keys /* src: GUESS (medium) */, unsigned int n
     if (keys && numKeys) {
         this->keySize = g_NiRotData_LoadBinary_data[type];
         this->numKeys = numKeys;
-        this->pkKeys = keys;
+        this->pkKeys = (NiRotKey*)keys;
         this->type = type;
     } else {
         this->keySize = 0;

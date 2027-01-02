@@ -1,6 +1,7 @@
 // name: NavMeshGenerator::SplitIntersectingEdges  // src: GUESS (confidence: medium) (finds crossing edge pairs, inserts split vertex, replaces edges with new halves)
 // sub_14124d9a0: splits intersecting navmesh/generation edges at intersection points
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/BSNavmesh.h"
 #include "types/BSNavmeshObstacleCutter.h"
 #include <stdint.h>
@@ -15,28 +16,6 @@ struct Struct_14124d9a0_vtbl {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14124d9a0_vtbl) == 0x10, "Struct_14124d9a0_vtbl layout");
-}
-
-namespace {
-// Struct_14124d9a0_edgeArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14124d9a0_edgeArr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14124d9a0_edgeArr) == 0x18, "Struct_14124d9a0_edgeArr layout");
-}
-
-namespace {
-// Struct_14124d9a0_vertArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14124d9a0_vertArr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14124d9a0_vertArr) == 0x18, "Struct_14124d9a0_vertArr layout");
 }
 
 extern "C" char vtbl_1417e1408[];
@@ -116,11 +95,11 @@ extern "C" void sub_14124d9a0(BSNavmeshObstacleCutter* self) {
     if (!count)
         return;
 
-    Struct_14124d9a0_edgeArr* edgeArr = (Struct_14124d9a0_edgeArr*)&self->edges;
+    clib::BSTArray<void>* edgeArr = (clib::BSTArray<void>*)&self->edges;
     float eps = kFloat_0p0001;
 
     do {
-        Edge* edgeA = ((Edge**)edgeArr->entries)[i];
+        Edge* edgeA = ((Edge**)edgeArr->data)[i];
         if (edgeA->type != 1)
             goto next_i;
 
@@ -142,7 +121,7 @@ extern "C" void sub_14124d9a0(BSNavmeshObstacleCutter* self) {
         Vec3 isect;
 
         while (true) {
-            edgeB = ((Edge**)edgeArr->entries)[j];
+            edgeB = ((Edge**)edgeArr->data)[j];
             if ((uint32_t)(edgeB->type - 3) <= 1) {
                 e2_v0 = edgeB->v0;
                 e2_v1 = edgeB->v1;
@@ -184,14 +163,14 @@ extern "C" void sub_14124d9a0(BSNavmeshObstacleCutter* self) {
             Vec3 newPos = isect;
             unsigned short idx = self->navmesh->AppendRecord((unsigned*)&newPos);
             splitVert = (uint16_t*)sub_14124fc10(self, idx, 1, 0, 1);
-            Struct_14124d9a0_vertArr* vertArr = (Struct_14124d9a0_vertArr*)&self->cutVertices;
+            clib::BSTArray<void>* vertArr = (clib::BSTArray<void>*)&self->cutVertices;
             unsigned vIdx;
             {
                 IAllocatorFunctor fn(((char*)vertArr));
-                vIdx = BSTArrayBase_AddUninitialized((unsigned*)&vertArr->count, &fn, vertArr->capacity, 8);
+                vIdx = BSTArrayBase_AddUninitialized((unsigned*)&vertArr->size, &fn, vertArr->capacity, 8);
             }
             if (vIdx != 0xFFFFFFFF)
-                ((uint16_t**)vertArr->entries)[vIdx] = splitVert;
+                ((uint16_t**)vertArr->data)[vIdx] = splitVert;
             split1 = true;
             split2 = true;
         }
@@ -285,20 +264,20 @@ extern "C" void sub_14124d9a0(BSNavmeshObstacleCutter* self) {
         if (split1) {
             if (split2) {
                 if (i > j) {
-                    ClearRef(((Edge**)edgeArr->entries)[i]->ref28);
-                    ClearRef(((Edge**)edgeArr->entries)[j]->ref28);
+                    ClearRef(((Edge**)edgeArr->data)[i]->ref28);
+                    ClearRef(((Edge**)edgeArr->data)[j]->ref28);
                     BSTArrayBase_RemoveRange_507b0((char*)edgeArr, i, 1);
                     BSTArrayBase_RemoveRange_507b0((char*)edgeArr, j, 1);
                     i -= 2;
                 } else {
-                    ClearRef(((Edge**)edgeArr->entries)[i]->ref28);
-                    ClearRef(((Edge**)edgeArr->entries)[j]->ref28);
+                    ClearRef(((Edge**)edgeArr->data)[i]->ref28);
+                    ClearRef(((Edge**)edgeArr->data)[j]->ref28);
                     BSTArrayBase_RemoveRange_507b0((char*)edgeArr, j, 1);
                     BSTArrayBase_RemoveRange_507b0((char*)edgeArr, i, 1);
                     i -= 1;
                 }
             } else {
-                ClearRef(((Edge**)edgeArr->entries)[i]->ref28);
+                ClearRef(((Edge**)edgeArr->data)[i]->ref28);
                 BSTArrayBase_RemoveRange_507b0((char*)edgeArr, i, 1);
                 i -= 1;
             }
@@ -306,22 +285,22 @@ extern "C" void sub_14124d9a0(BSNavmeshObstacleCutter* self) {
             unsigned idxA;
             {
                 IAllocatorFunctor fn(((char*)edgeArr));
-                idxA = BSTArrayBase_AddUninitialized((unsigned*)&edgeArr->count, &fn, edgeArr->capacity, 8);
+                idxA = BSTArrayBase_AddUninitialized((unsigned*)&edgeArr->size, &fn, edgeArr->capacity, 8);
             }
             if (idxA != 0xFFFFFFFF)
-                ((Edge**)edgeArr->entries)[idxA] = new1_a;
+                ((Edge**)edgeArr->data)[idxA] = new1_a;
 
             unsigned idxB;
             {
                 IAllocatorFunctor fn(((char*)edgeArr));
-                idxB = BSTArrayBase_AddUninitialized((unsigned*)&edgeArr->count, &fn, edgeArr->capacity, 8);
+                idxB = BSTArrayBase_AddUninitialized((unsigned*)&edgeArr->size, &fn, edgeArr->capacity, 8);
             }
             if (idxB != 0xFFFFFFFF)
-                ((Edge**)edgeArr->entries)[idxB] = new1_b;
+                ((Edge**)edgeArr->data)[idxB] = new1_b;
         } else {
             if (!split2)
                 goto next_i;
-            ClearRef(((Edge**)edgeArr->entries)[j]->ref28);
+            ClearRef(((Edge**)edgeArr->data)[j]->ref28);
             BSTArrayBase_RemoveRange_507b0((char*)edgeArr, j, 1);
             if (i > j)
                 i -= 1;
@@ -331,18 +310,18 @@ extern "C" void sub_14124d9a0(BSNavmeshObstacleCutter* self) {
             unsigned idxA;
             {
                 IAllocatorFunctor fn(((char*)edgeArr));
-                idxA = BSTArrayBase_AddUninitialized((unsigned*)&edgeArr->count, &fn, edgeArr->capacity, 8);
+                idxA = BSTArrayBase_AddUninitialized((unsigned*)&edgeArr->size, &fn, edgeArr->capacity, 8);
             }
             if (idxA != 0xFFFFFFFF)
-                ((Edge**)edgeArr->entries)[idxA] = new2_a;
+                ((Edge**)edgeArr->data)[idxA] = new2_a;
 
             unsigned idxB;
             {
                 IAllocatorFunctor fn(((char*)edgeArr));
-                idxB = BSTArrayBase_AddUninitialized((unsigned*)&edgeArr->count, &fn, edgeArr->capacity, 8);
+                idxB = BSTArrayBase_AddUninitialized((unsigned*)&edgeArr->size, &fn, edgeArr->capacity, 8);
             }
             if (idxB != 0xFFFFFFFF)
-                ((Edge**)edgeArr->entries)[idxB] = new2_b;
+                ((Edge**)edgeArr->data)[idxB] = new2_b;
         }
 
     next_i:

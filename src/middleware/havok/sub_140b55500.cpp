@@ -1,6 +1,8 @@
 // name: hkpWorld::removeEntityBatch  // src: HAVOK_SDK (called from a matched function 0.707, 7 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpWorld::removeEntityBatch(hkpEntity * const *,int))
 // sub_140b55500 -- world: remove `n` entities (or enqueue command 8 if a batch is already open).
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpWorld.h"
 #include <windows.h>
 #include <intrin.h>
@@ -15,37 +17,6 @@ struct Struct_TIMER_STAMP__tl {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
-}
-
-namespace {
-// Struct_140b55500_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b55500_cur {
-    unsigned char _pad_0[0x8];
-    int timestamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b55500_cur) == 0xC, "Struct_140b55500_cur layout");
-}
-
-namespace {
-// Struct_140b55500_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b55500_e {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-    unsigned char _pad_28[0x1C];
-    unsigned char broadPhaseHandle[0x4];  // 44  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b55500_e) == 0x48, "Struct_140b55500_e layout");
-}
-
-namespace {
-// Struct_140b55500_tl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b55500_tl {
-    unsigned char _pad_0[0x8];
-    void* writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b55500_tl) == 0x20, "Struct_140b55500_tl layout");
 }
 
 namespace {
@@ -130,13 +101,13 @@ extern "C" void sub_140b55500(hkpWorld* self, void** ents, int n) {
         }
         self->criticalOperationsLockCount = 1;
         {
-            Struct_140b55500_tl* tl = (Struct_140b55500_tl*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b55500_cur* cur = (Struct_140b55500_cur*)tl->writeCursor;
-            if ((unsigned long long*)cur < (unsigned long long*)tl->bufferEnd) {
+            hkMonitorStream* tl = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+            hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tl->end;
+            if ((unsigned long long*)cur < (unsigned long long*)tl->capacityMinusPadding) {
                 ((unsigned long long*)cur)[0] = (unsigned long long)"LtRemEntities";
                 ((unsigned long long*)cur)[2] = (unsigned long long)"StInit+CallBck";
-                cur->timestamp = __rdtsc();
-                tl->writeCursor = (unsigned long long*)cur + 3;
+                cur->timeStamp = __rdtsc();
+                tl->end = (char *)((unsigned long long*)cur + 3);
             }
         }
         void** listener = (void**)self->simulation;
@@ -153,9 +124,9 @@ extern "C" void sub_140b55500(hkpWorld* self, void** ents, int n) {
         }
         void** end = (void**)ents + n;
         for (void** p = ents; p != end; p = p + 1) {
-            Struct_140b55500_e* e = (Struct_140b55500_e*)*p;
-            if (e->unk20 != (void*)zero) {
-                ((void**)bodyList.data)[sz] = &e->broadPhaseHandle;
+            hkpWorldObject* e = (hkpWorldObject*)*p;
+            if ((void *)e->collidable.shape != (void*)zero) {
+                ((void**)bodyList.data)[sz] = &e->collidable.broadPhaseHandle;
                 sz = bodyList.size + 1;
                 bodyList.size = sz;
             }

@@ -6,6 +6,7 @@
 #include "types/BSTDerivedCreator.h"
 #include "skd_ints.h"
 #include "array_element.h"
+#include "types/_nested.h"
 #pragma comment(linker, "/alternatename:sub_1415a743c_s=sub_1415a743c")
 namespace {
 // Struct_14045ab50_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -14,8 +15,9 @@ struct Struct_14045ab50_manager {
     unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x1800];
-    void* bucketArray;  // 1820  src: GUESS (low)
+    unsigned char _pad_20[0x17D8];      // 20
+    unsigned char _pad_17F8[0x28];
+    void* entries;                     // 1820
 };
 }
 namespace {
@@ -38,7 +40,7 @@ void BGSProcedureTreeExecStateFactory::DestroySafe(BGSTypedItem* self) {
     Struct_14045ab50_manager* manager = (Struct_14045ab50_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (singleton map owner)
     unsigned keyHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&keyHash, *key);
-    char* bucketArray = (char*)manager->bucketArray;  // src: GUESS (medium)
+    char* bucketArray = (char*)manager->entries;  // src: GUESS (medium)
     if (bucketArray) {
         // Bucket index is hash masked by (bucket count - 1), so the count is a power of two.
         Struct_14045ab50_entry* entry = ARRAY_ELEMENT(Struct_14045ab50_entry, bucketArray, (keyHash & (manager->capacity - 1)));  // src: GUESS (medium)

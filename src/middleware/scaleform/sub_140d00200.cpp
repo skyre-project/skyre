@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d00200: variadic dispatch via a refcounted slot table at +0x24a8; returns first qword of the resolved slot object
 #include "types/GFxSprite.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot__ReturnValueHolder.h"
 #include "types/GFxMovieRoot.h"
 
@@ -17,24 +18,6 @@ struct Struct_140d00200_unk24A8 {
 static_assert(sizeof(Struct_140d00200_unk24A8) == 0x38, "Struct_140d00200_unk24A8 layout");
 }
 
-namespace {
-// Struct_140d00200_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d00200_old {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d00200_old) == 0x14, "Struct_140d00200_old layout");
-}
-
-namespace {
-// Struct_140d00200_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d00200_v16 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d00200_v16) == 0x18, "Struct_140d00200_v16 layout");
-}
 struct Arr;
 struct Obj;
 
@@ -79,15 +62,15 @@ L8:
         long long ctx = ((long long (*)(void*))obj->vtbl->vf1C)(obj);
         long long resultText;
         GASValue_ToStringImpl(presult, &resultText, ctx, -1, 0);
-        Struct_140d00200_v16* object = (Struct_140d00200_v16*)resultText;
+        GASStringNode* object = (GASStringNode*)resultText;
         char* unk10 = ((Struct_140d00200_unk24A8*)self->pRetValHolder)->strings;
-        ++object->refCount;
+        ++object->RefCount;
         char** slot = &((char**)unk10)[unk30];
-        Struct_140d00200_old* old = (Struct_140d00200_old*)*slot;
-        if (--old->refCount == 0)
+        GASStringNode* old = (GASStringNode*)*slot;
+        if (--old->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)old);
         *slot = (char*)object;
-        if (--object->refCount == 0)
+        if (--object->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)object);
         char* base2 = ((Struct_140d00200_unk24A8*)self->pRetValHolder)->strings;
         result = *((long long**)base2)[unk30];

@@ -1,6 +1,8 @@
 // PathingLockData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathingLockData.h
 #include "types/NiRefObject.h"
+#include "types/BSHandleRefObject.h"
+#include "types/ActorState.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -35,16 +37,6 @@ struct Struct_1404e26d0_target {
 static_assert(sizeof(Struct_1404e26d0_target) == 0x48, "Struct_1404e26d0_target layout");
 }
 
-namespace {
-// Struct_1404e28f0_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e28f0_resolved {
-    unsigned char _pad_0[0x20];
-    Struct_1404e28f0_unkC0* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x98];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1404e28f0_unkC0* formVtable;      // C0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404e28f0_resolved) == 0xC8, "Struct_1404e28f0_resolved layout");
-}
 extern "C" char* ActorLockData_ctor_68110(char* obj /* src: GUESS (low) */);  // 140268110
 extern "C" char DAT_1418dd818[];
 namespace {
@@ -125,14 +117,11 @@ struct Guard {
 }
 extern "C" char DAT_1418dd7e0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-// Opaque_140268210_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140268210_owner;
 extern "C" unsigned char Actor_IsAlarmed(Actor*);  // 140681d60
 extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" void sub_140234840(void*, void*);
 
 // sub_1404e2430  name: PathingLockData::PathingLockData  // src: FO4_PDB (??0PathingLockData@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 7.5)
-// PathingLockData ctor: vtbl store, zero fields, member ctor at +0x18, flag byte at +0x40, returns this.
 PathingLockData* PathingLockData::Construct_1404e2430() {
     SKD_FN(1404e2430);
     // +0x08 is still unnamed in the layout, so it is accessed by offset
@@ -256,18 +245,18 @@ unsigned int PathingLockData::EvaluateTargetWeight(void* refIn__p, float* outWei
 // sub_1404e28f0: resolve handle at a1+0x10, drive a2 vtable calls, release handle refcount.
 long long PathingLockData::Visit(PathingStreamSaveGame* sink /* src: GUESS (low) */) {
     SKD_FN(1404e28f0);
-    Struct_1404e28f0_resolved* resolved = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
+    Actor* resolved = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->actorHandle, (char**)&resolved);
-    Struct_1404e28f0_resolved* target = resolved;  // src: GUESS (low) object the handle points to
+    Actor* target = resolved;  // src: GUESS (low) object the handle points to
     long long result = ((long long (*)(void*, bool))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWrite_A)(sink, target != 0);  // src: GUESS (low) call status from sink
     if (target) {
-        unsigned subValue = (*(unsigned (**)(void*))(target->formVtable)->unk08)(&target->formVtable);  // src: GUESS (low)
+        unsigned subValue = (*(unsigned (**)(void*))((*(Struct_1404e28f0_unkC0 **)&static_cast<ActorState&>(*target)))->unk08)((Struct_1404e28f0_unkC0 **)&static_cast<ActorState&>(*target));  // src: GUESS (low)
         ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWriteNumericID)(sink, subValue);
         ((void (*)(void*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWrite_A)(sink, this->respectMinUse);
         // Release the handle's refcount; destroy the object when the low bits reach zero.
-        result = (unsigned int)_InterlockedDecrement((volatile long*)&target->handleRefCount);
+        result = (unsigned int)_InterlockedDecrement((volatile long*)&target->_refCount);
         if ((result & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&target->handleRefObject)->DeleteThis)(&target->handleRefObject);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*target))->DeleteThis)((Struct_1404e28f0_unkC0 **)&static_cast<BSHandleRefObject&>(*target));
     }
     return result;
 }
@@ -335,7 +324,7 @@ unsigned int PathingLockData::GetClassType() {
 // sub_140268210 -- snapshot ctor from a source object, register with its owner if present
 void* PathingLockData::Construct_140268210(Actor* src) {
     SKD_FN(140268210);
-    PathingLockData* self = (PathingLockData*)this;
+    PathingLockData* self = this;
     (*(void**)self) = src->data.objectReference;
     (*(long long*)&self->_refCount) = 0;
     (*(long long*)&self->actorHandle) = 0;
@@ -344,7 +333,7 @@ void* PathingLockData::Construct_140268210(Actor* src) {
     self->isAlarmed = Actor_IsAlarmed(src);
     self->actorFlag = (src->boolBits >> 0x1e) & 1;
     // extraList sits at Actor+0x70; the owner lookup takes its address
-    Opaque_140268210_owner* owner = (Opaque_140268210_owner*)ExtraDataList_GetInventoryChanges(&src->extraList);  // src: GUESS (medium)
+    PathingLockData* owner = (PathingLockData*)ExtraDataList_GetInventoryChanges(&src->extraList);  // src: GUESS (medium)
     if (owner) sub_140234840(owner, self);
     return self;
 }

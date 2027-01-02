@@ -1,6 +1,7 @@
 // AlarmPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/AlarmPackage.h
 #include "types/Crime.h"
+#include "types/_nested.h"
 #include "types/AlarmEntryNode.h"
 #include "types/BGSLoadFormBuffer.h"  // sigunify retype: slot parameter type
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
@@ -12,14 +13,6 @@
 #include "skd_ints.h"
 #include <stddef.h>
 
-namespace {
-// Struct_1407b7ee0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b7ee0_node {
-    unsigned char _pad_0[0x8];
-    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b7ee0_node) == 0x10, "Struct_1407b7ee0_node layout");
-}
 struct ProcessLists;
 
 namespace {
@@ -41,23 +34,6 @@ struct Struct_1407b7fa0_newNode {
 static_assert(sizeof(Struct_1407b7fa0_newNode) == 0x10, "Struct_1407b7fa0_newNode layout");
 }
 
-namespace {
-// Struct_1407b7fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b7fa0_node {
-    long long crime;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b7fa0_node) == 0x10, "Struct_1407b7fa0_node layout");
-}
-
-namespace {
-// Struct_1407b8300_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b8300_link {
-    void* crime;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b8300_link) == 0x10, "Struct_1407b8300_link layout");
-}
 extern "C" char vtbl_141935a20[];
 extern "C" void* FreeIntrusiveNodeList(void** a1) throw(...);  // 14017b7e0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -130,7 +106,6 @@ struct AlarmPackage_1407b8740 : BasePackage {
 }
 
 // sub_1407b7e30  name: AlarmPackage::AlarmPackage  // src: FO4_PDB (AlarmPackage::AlarmPackage, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.772), agrees with candidate rank 1)
-// sub_1407b7e30 -- AlarmPackage default constructor
 long long* AlarmPackage::Construct_1407b7e30() {
     SKD_FN(1407b7e30);
     this->Construct();
@@ -162,12 +137,12 @@ void** AlarmPackage::Destruct() {
     try {
         // reset vtable pointer to the AlarmPackage vtable before tearing down members
         *((void**)this) = AlarmPackage_vftable;
-        Struct_1407b7ee0_node* node;  // src: GUESS (medium) list node being freed
+        AlarmEntryNode* node;  // src: GUESS (medium) list node being freed
         AlarmEntryNode* head;  // src: GUESS (medium) current list head reloaded each pass
         void** nextPtr;  // src: GUESS (medium) link field inside the node
-        for (node = (Struct_1407b7ee0_node*)(*(void**)&this->crimesNext); node; *(void**)& this->crimesNext = node) {
+        for (node = this->crimesNext; node; *(void**)& this->crimesNext = node) {
             nextPtr = (void**)&node->next;
-            node = (Struct_1407b7ee0_node*)*nextPtr;
+            node = (AlarmEntryNode*)*nextPtr;
             *nextPtr = 0;
             head = this->crimesNext;
             if (head) {
@@ -204,10 +179,10 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
     long long result = 0;
     AlarmPackage* castResult = (AlarmPackage*)RTDynamicCast_a97da(other, 0, TESForm_TypeDescriptor, AlarmPackage_TypeDescriptor, 0);  // src: GUESS (medium)
     if (castResult) {
-        Struct_1407b7fa0_node* node = (Struct_1407b7fa0_node*)&castResult->crimes;  // src: GUESS (medium)
-        if (node && node->crime) {
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&castResult->crimes;  // src: GUESS (medium)
+        if (node && node->item) {
             do {
-                result = node->crime;
+                result = (long long)node->item;
                 if (!result)
                     break;
                 if (this->crimes) {
@@ -221,10 +196,10 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
                     }
                     newNode->crimesNext = (unsigned long long)this->crimesNext;
                     *(void**)&this->crimesNext = newNode;
-                    result = node->crime;
+                    result = (long long)node->item;
                 }
                 this->crimes = result;
-                node = (Struct_1407b7fa0_node*)node->next;
+                node = node->next;
             } while (node);
         }
     }
@@ -236,16 +211,16 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
 void AlarmPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1407b8300);
     unsigned count = 0;  // src: GUESS (medium) number of records written
-    Struct_1407b8300_link* link;  // src: GUESS (medium) list cursor
+    clib::BSSimpleList<void *>* link;  // src: GUESS (medium) list cursor
     unsigned countOffset;  // src: GUESS (medium) buffer offset of the count field
     this->TESPackage::SaveGame(buf);
     count = 0;
     // list head lives in the crimes field of AlarmPackage
-    link = (Struct_1407b8300_link*)&this->crimes;
+    link = (clib::BSSimpleList<void *>*)&this->crimes;
     countOffset = buf->StartVariableSizedValue();
     if (link) {
         do {
-            Struct_1407b8300_node* node = (Struct_1407b8300_node*)link->crime;  // src: GUESS (medium) list entry payload
+            Struct_1407b8300_node* node = (Struct_1407b8300_node*)link->item;  // src: GUESS (medium) list entry payload
             if (node) {
                 char tag = node->crimeType;  // src: GUESS (medium) record tag at +4
                 short word = ProcessLists_GetCrimeIndex(ProcessLists_pInstance, tag, node);  // src: GUESS (low) per-node value
@@ -253,7 +228,7 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) */) {
                 buf->SaveDataEndian(&word, 2u);
                 ++count;
             }
-            link = (Struct_1407b8300_link*)link->next;
+            link = link->next;
         } while (link);
     }
     buf->WriteVariableSizedInt(count, countOffset);
@@ -313,7 +288,7 @@ bool AlarmPackage::IsCrimeInList(Crime* crime /* src: GUESS (high) */) {
 }
 
 // sub_1407b8740  name: AlarmPackage::`scalar deleting destructor'  // src: LE_MAP (??_GAlarmPackage@@UAEPAXI@Z, matched by vtable slot 0x0 of AlarmPackage)
-// sub_1407b8740: AlarmPackage scalar deleting destructor
+// sub_1407b8740: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/AlarmPackage_7b8740.cpp)
 void* AlarmPackage::sub_1407b8740(unsigned int flags) noexcept {
     SKD_FN(1407b8740);

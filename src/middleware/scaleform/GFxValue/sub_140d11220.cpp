@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d11220 -- constructs a Scaleform multiple-inheritance object (primary vtbl at +0, secondary at +0x20, subobject at +0x68).
 #include <intrin.h>
+#include "types/GRefCountBaseGC_323.h"
 
 namespace {
 // Struct_140d11220_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,16 +34,6 @@ struct Struct_140d11220_p {
     long long unkA0;  // A0
 };
 static_assert(sizeof(Struct_140d11220_p) == 0xA8, "Struct_140d11220_p layout");
-}
-
-namespace {
-// Struct_140d11220_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d11220_v7 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d11220_v7) == 0x18, "Struct_140d11220_v7 layout");
 }
 
 extern "C" void* GASGlobalContext_GetGC(void* p);  // 140d27aa0
@@ -80,11 +71,11 @@ extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext 
     p->unk58 = 0;
     p->unk60 = 0;
     _ReadWriteBarrier();
-    Struct_140d11220_v7* unk30 = (Struct_140d11220_v7*)p->proto;
+    GRefCountBaseGC_323* unk30 = (GRefCountBaseGC_323*)p->proto;
     if (unk30) {
-        int unk10 = unk30->refCount;
+        int unk10 = unk30->RefCount;
         if (unk10 & 0x3ffffff) {
-            unk30->refCount = unk10 - 1;
+            unk30->RefCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
         }
     }

@@ -11,7 +11,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // sub_140d7a060  name: BSScaleformObject::~BSScaleformObject  // src: GUESS (confidence: medium) (sets vtable then conditionally frees 8-byte object when flags&1; scalar deleting dtor pattern)
-// sub_140d7a060: scalar deleting dtor; set vtable, if (flags&1) free(this,8), return this
+// sub_140d7a060: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSScaleformObject::Destruct_140d7a060(char flags /* src: GUESS (high) */) {
     SKD_FN(140d7a060);
     BSScaleformObject* self /* src: GUESS (high) */ = this;

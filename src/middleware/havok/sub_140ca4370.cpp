@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ca4370_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ca4370_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ca4370_DAT_1420bce08) == 0x28, "Struct_140ca4370_DAT_1420bce08 layout");
-}
-
-namespace {
 // Struct_140ca4370_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ca4370_a2 {
     unsigned char _pad_0[0x8];
@@ -129,7 +120,7 @@ extern "C" void sub_140ca4370(ParentContainer* container /* src: GUESS (low) */,
             int iCap = bufs.iCap;
             bufs.iSize = 0;
             if (iCap >= 0) {
-                (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_140ca4370_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc, bufs.iData, (iCap & 0x3FFFFFFF) << 4);
             }
             bufs.iData = nullptr;
@@ -138,7 +129,7 @@ extern "C" void sub_140ca4370(ParentContainer* container /* src: GUESS (low) */,
             int vCap = bufs.vCap;
             bufs.vSize = 0;
             if (vCap >= 0) {
-                (*(void(__fastcall**)(void*, void*, unsigned int))((Struct_140ca4370_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void(__fastcall**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc, bufs.vData, (vCap & 0x3FFFFFFF) << 4);
             }
 

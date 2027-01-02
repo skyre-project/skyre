@@ -1,18 +1,9 @@
 // name: BSTSmallArray<BSTSmartPointer>::operator=(BSTSmallArray&&)  // src: GUESS (confidence: medium) (releases its own entries (inline or on the heap), then takes over those of the other array)
 // Releases the refcounted slots at a1+8 (count at a1+0x18), then moves a2's array into a1 via sub_140ce2970.
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
 struct MovementPlannerAgentNavmeshBounds;
-
-namespace {
-// Struct_1412161e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412161e0_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1412161e0_obj) == 0x10, "Struct_1412161e0_obj layout");
-}
 
 namespace {
 // Struct_1412161e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -54,7 +45,7 @@ extern "C" unsigned long long sub_1412161e0(Struct_1412161e0_self* selfp /* src:
             do {
                 bool wasNull = (*(unsigned long long*)slots & ~1ULL) == 0;  // src: GUESS (medium)
                 *(unsigned long long*)slots &= ~1ULL;
-                Struct_1412161e0_obj* obj = (Struct_1412161e0_obj*)*(char**)slots;  // src: GUESS (medium)
+                CountedObject* obj = (CountedObject*)*(char**)slots;  // src: GUESS (medium)
                 // Drop the reference; the last owner frees the object.
                 if (!wasNull && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);

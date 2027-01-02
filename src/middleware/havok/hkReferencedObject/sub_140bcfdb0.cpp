@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bcfdb0: updates target reference (+0x218), rebuilds array at +0x178, and resets state
 #include "types/NiNode.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/BSFadeNode.h"
 #include "types/NiObject.h"
 #include "types/BShkbAnimationGraph.h"
@@ -112,28 +113,6 @@ struct Struct_140bcfdb0_v34 {
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140bcfdb0_v34) == 0x68, "Struct_140bcfdb0_v34 layout");
-}
-
-namespace {
-// Struct_140bcfdb0_v42: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bcfdb0_v42 {
-    unsigned char _pad_0[0x4];
-    int trackCount;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x2A];
-    unsigned short boneCount;  // 32  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bcfdb0_v42) == 0x34, "Struct_140bcfdb0_v42 layout");
-}
-
-namespace {
-// Struct_140bcfdb0_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bcfdb0_v46 {
-    unsigned char _pad_0[0x4];
-    int trackCount;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x2A];
-    unsigned short boneCount;  // 32  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bcfdb0_v46) == 0x34, "Struct_140bcfdb0_v46 layout");
 }
 
 namespace {
@@ -396,42 +375,42 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
             void** firstOutput = (void**)self->generatorOutputs[0];
             if (firstOutput) {
                 int32_t index = 0;
-                Struct_140bcfdb0_v42* firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
+                hkbGeneratorOutput__Tracks* firstHeader = (hkbGeneratorOutput__Tracks*)*firstOutput;
                 if (firstHeader->trackCount > 0) {
                     uintptr_t firstOffset = 0;
                     do {
                         *(uint32_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + firstOffset))->weight = 0;
                         *(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + firstOffset))->trackFlags &= ~1;
-                        firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
+                        firstHeader = (hkbGeneratorOutput__Tracks*)*firstOutput;
                         if ((*(char*)&((Struct_140bcfdb0_firstOutput*)((char*)(*firstOutput) + firstOffset))->trackFlags & 6) != 0) {
                             *(uint16_t*)&((Struct_140bcfdb0_firstHeader*)((char*)firstHeader + firstOffset))->dataCount = 0;
-                            firstHeader = (Struct_140bcfdb0_v42*)*firstOutput;
+                            firstHeader = (hkbGeneratorOutput__Tracks*)*firstOutput;
                         }
                         ++index;
                         firstOffset += 0x10;
                     } while (index < firstHeader->trackCount);
-                    firstHeader = (Struct_140bcfdb0_v42*)*(char**)self->generatorOutputs[0];
+                    firstHeader = (hkbGeneratorOutput__Tracks*)*(char**)self->generatorOutputs[0];
                 }
                 firstHeader->boneCount = 0;
             }
             void** secondOutput = (void**)self->generatorOutputs[1];
             if (secondOutput) {
                 int32_t index = 0;
-                Struct_140bcfdb0_v46* secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
+                hkbGeneratorOutput__Tracks* secondHeader = (hkbGeneratorOutput__Tracks*)*secondOutput;
                 if (secondHeader->trackCount > 0) {
                     uintptr_t secondOffset = 0;
                     do {
                         *(uint32_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + secondOffset))->weight = 0;
                         *(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + secondOffset))->trackFlags &= ~1;
-                        secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
+                        secondHeader = (hkbGeneratorOutput__Tracks*)*secondOutput;
                         if ((*(char*)&((Struct_140bcfdb0_secondOutput*)((char*)(*secondOutput) + secondOffset))->trackFlags & 6) != 0) {
                             *(uint16_t*)&((Struct_140bcfdb0_secondHeader*)((char*)secondHeader + secondOffset))->dataCount = 0;
-                            secondHeader = (Struct_140bcfdb0_v46*)*secondOutput;
+                            secondHeader = (hkbGeneratorOutput__Tracks*)*secondOutput;
                         }
                         ++index;
                         secondOffset += 0x10;
                     } while (index < secondHeader->trackCount);
-                    secondHeader = (Struct_140bcfdb0_v46*)*(char**)self->generatorOutputs[1];
+                    secondHeader = (hkbGeneratorOutput__Tracks*)*(char**)self->generatorOutputs[1];
                 }
                 secondHeader->boneCount = 0;
             }

@@ -1,14 +1,9 @@
 // name: BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::CopyTo<BSPathingLocation,BSTArrayHeapAllocator>  // src: FO4_PDB (BSTArray<BSPathingLocation,BSTArrayHeapAllocator>::CopyTo<BSPathingLocation,BSTArrayHeapAllocator>, grow rv6 G1)
 // sub_1404f3370: copy-assign 0x30-byte array elements from a1 into a2, growing a2 if needed
 #include "types/_nested.h"
+#include "types/BSPathingLocation.h"
 #include <string.h>
 #include "global_names.h"  // global names
-
-// Opaque_1404f3370_dstElem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f3370_dstElem;
-
-// Opaque_1404f3370_dstElem2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404f3370_dstElem2;
 
 struct Rec;
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
@@ -26,7 +21,7 @@ extern "C" char sub_1404f3370(clib::BSTArray<void>* src /* src: GUESS (medium) *
             char* srcEnd = srcCur + 0x30 * (size_t)count;  // src: GUESS (medium)
             if ((char*)src->data != srcEnd) {
                 do {
-                    Opaque_1404f3370_dstElem* dstElem = (Opaque_1404f3370_dstElem*)(*(char**)arDestArray + 0x30 * (size_t)copied);  // src: GUESS (medium)
+                    BSPathingLocation* dstElem = (BSPathingLocation*)(*(char**)arDestArray + 0x30 * (size_t)copied);  // src: GUESS (medium)
                     copied = copied + 1;
                     BSPathingLocation_assign(dstElem, srcCur);
                     srcCur += 0x30;
@@ -58,7 +53,7 @@ extern "C" char sub_1404f3370(clib::BSTArray<void>* src /* src: GUESS (medium) *
                     if (index >= size) {
                         BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add(arDestArray, srcCur2);
                     } else {
-                        Opaque_1404f3370_dstElem2* dstElem2 = (Opaque_1404f3370_dstElem2*)(*(char**)arDestArray + 0x30 * (size_t)index);  // src: GUESS (medium)
+                        BSPathingLocation* dstElem2 = (BSPathingLocation*)(*(char**)arDestArray + 0x30 * (size_t)index);  // src: GUESS (medium)
                         index = index + 1;
                         BSPathingLocation_assign(dstElem2, srcCur2);
                     }

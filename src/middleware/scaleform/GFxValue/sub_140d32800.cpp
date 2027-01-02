@@ -4,17 +4,12 @@
 // Pushes event arguments on the movie's value stack, dispatches through the (a1+0x98) handler, logs
 // "ExecuteEvent started/finished" when verbose, returns whether any step ran.
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GFxCharacterHandle.h"
 #include "types/Struct_140d2b700.h"
 #include "types/GFxASCharacter.h"
-
-namespace {
-// Struct_140d32800_movieRoot_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d32800_movieRoot_h {
-    unsigned char _pad_0[0xA80];
-    unsigned char keyboardStates[0x8];  // A80  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_pushVal_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -59,24 +54,6 @@ static_assert(sizeof(Struct_140d32800_v57) == 0xE, "Struct_140d32800_v57 layout"
 }
 
 namespace {
-// Struct_140d32800_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d32800_unkF0 {
-    unsigned char _pad_0[0x558];
-    unsigned char gfxExtensions;  // 558  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d32800_unkF0) == 0x559, "Struct_140d32800_unkF0 layout");
-}
-
-namespace {
-// Struct_140d32800_o: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d32800_o {
-    unsigned char _pad_0[0x18];
-    void* namePath;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d32800_o) == 0x20, "Struct_140d32800_o layout");
-}
-
-namespace {
 // Struct_140d32800_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d32800_a2 {
     unsigned int eventFlags;                 // 00  src: GUESS (medium)
@@ -90,27 +67,6 @@ struct Struct_140d32800_a2 {
 static_assert(sizeof(Struct_140d32800_a2) == 0x10, "Struct_140d32800_a2 layout");
 }
 
-namespace {
-// Struct_140d32800_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d32800_v6 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d32800_v6) == 0xC, "Struct_140d32800_v6 layout");
-}
-
-namespace {
-// Struct_140d32800_v83: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d32800_v83 {
-    long long text;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned int length;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140d32800_v83) == 0x20, "Struct_140d32800_v83 layout");
-}
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void* GFxKeyboardState_UpdateListeners(char* self, unsigned short a2, unsigned char a3, unsigned int a4);  // 140ded770
 extern "C" long long GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex(long long* tablePtr, unsigned int* event);  // 140d30130
@@ -184,14 +140,14 @@ inline void pushVal(char* v5, int v) {
 extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2* id) {
     if (self) ++self->RefCount;
     Struct_140d2b700* object = (Struct_140d2b700*)((char* (*)(char*))(*(void***)self)[0xe0 / 8])((char*)self);
-    Struct_140d32800_v6* unkE8 = (Struct_140d32800_v6*)object->unkE8;
-    if (unkE8) ++unkE8->refCount;
+    GFxASCharacter* unkE8 = (GFxASCharacter*)object->unkE8;
+    if (unkE8) ++unkE8->RefCount;
     unsigned int evt = *(unsigned int*)id;
     if (((evt - 0x40) & 0xFFFFFFBF) == 0) {
         char* movieRoot = GASEnvironment_GetMovieRoot((char*)object);
         if (movieRoot) {
             int idx = id->index;
-            char* keyboardSlot = ((unsigned)idx >= 4) ? 0 : (char*)&((Struct_140d32800_movieRoot_el*)((Struct_140d32800_movieRoot_h*)movieRoot)->keyboardStates)[(long long)idx];
+            char* keyboardSlot = ((unsigned)idx >= 4) ? 0 : (char*)&((Struct_140d32800_movieRoot_el*)((GFxMovieRoot*)movieRoot)->keyboardStates)[(long long)idx];
             GFxKeyboardState_UpdateListeners(keyboardSlot, id->keyCode, id->asciiCode, id->charCode);
         }
     }
@@ -218,10 +174,10 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
         GFxASCharacter_InvokeEventHandlers(self, object, (unsigned int*)id);
         index = 1;
     }
-    Struct_140d32800_v83* handlerName;
+    GASStringNode* handlerName;
     GASValueProperty_delete_27890(id, (unsigned long long*)&handlerName, (char**)&object->stringContext);
-    Struct_140d32800_v83* obj83 = handlerName;
-    if (obj83->length != 0 &&
+    GASStringNode* obj83 = handlerName;
+    if (obj83->Size != 0 &&
         ((char (*)(void*, void*, void*, void*))((void**)self->objectInterface)[0x58 / 8])(&self->objectInterface, &object->stringContext, &handlerName, &eventVal)) {
         if (eventVal.type == 9) {
             Val propVal;
@@ -232,7 +188,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
         }
         if (eventVal.type != 1) {
             unsigned char c = id->extraArgCount;
-            if (((Struct_140d32800_unkF0*)object->stringContext)->gfxExtensions == 1) {
+            if (((GASGlobalContext*)object->stringContext)->GFxExtensions[0] == 1) {
                 bool ok = true;
                 if (c) {
                     RefPair p;
@@ -247,12 +203,12 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                     ++index;
                     int keyboardIndex = 1;
                     if (GASEnvironment_IsVerboseAction(object)) {
-                        Struct_140d32800_o* o = (Struct_140d32800_o*)self->pNameHandle;
-                        if (!o) o = (Struct_140d32800_o*)GFxASCharacter_CreateCharacterHandle(self);
-                        long long x = *(long long*)o->namePath;
+                        GFxCharacterHandle* o = self->pNameHandle;
+                        if (!o) o = GFxASCharacter_CreateCharacterHandle(self);
+                        long long x = *(long long*)o->NamePath;
                         RefPair p;
                         long long* r = GASValue_ToFunction((char*)&eventVal, (long long*)&p, object);
-                        GFxLogBase_LogAction((long long)object, "\n!!! ExecuteEvent started '%s' = %p for %s\n", handlerName->text, *r, x);
+                        GFxLogBase_LogAction((long long)object, "\n!!! ExecuteEvent started '%s' = %p for %s\n", (long long)handlerName->pData, *r, x);
                         destroyPair(p);
                     }
                     char* unk10 = (char*)&object->stackTop;
@@ -275,7 +231,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                     GAS_Invoke_26750(&eventVal, 0, (long long)&self->objectInterface, (long long)object, remaining,
                                      (int)(((long long)object->stackTop - (long long)object->stackPageStart) >> 5) + -0x20 +
                                          (int)(object->unk38 << 5),
-                                     handlerName->text);
+                                     (long long)handlerName->pData);
                     do {
                         GASValue_dtor(*(void**)unk10);
                         *(long long*)unk10 -= 0x20;
@@ -283,24 +239,24 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                         --remaining;
                     } while (remaining);
                     if (GASEnvironment_IsVerboseAction(object)) {
-                        Struct_140d32800_o* o = (Struct_140d32800_o*)self->pNameHandle;
-                        if (!o) o = (Struct_140d32800_o*)GFxASCharacter_CreateCharacterHandle(self);
-                        long long x = *(long long*)o->namePath;
+                        GFxCharacterHandle* o = self->pNameHandle;
+                        if (!o) o = GFxASCharacter_CreateCharacterHandle(self);
+                        long long x = *(long long*)o->NamePath;
                         RefPair p;
                         long long* r = GASValue_ToFunction((char*)&eventVal, (long long*)&p, object);
-                        GFxLogBase_LogAction((long long)object, "!!! ExecuteEvent finished '%s' = %p for %s\n\n", handlerName->text, *r, x);
+                        GFxLogBase_LogAction((long long)object, "!!! ExecuteEvent finished '%s' = %p for %s\n\n", (long long)handlerName->pData, *r, x);
                         destroyPair(p);
                     }
                 }
             } else if (!c) {
                 ++index;
                 if (GASEnvironment_IsVerboseAction(object)) {
-                    Struct_140d32800_o* o = (Struct_140d32800_o*)self->pNameHandle;
-                    if (!o) o = (Struct_140d32800_o*)GFxASCharacter_CreateCharacterHandle(self);
-                    long long x = *(long long*)o->namePath;
+                    GFxCharacterHandle* o = self->pNameHandle;
+                    if (!o) o = GFxASCharacter_CreateCharacterHandle(self);
+                    long long x = *(long long*)o->NamePath;
                     RefPair p;
                     long long* r = GASValue_ToFunction((char*)&eventVal, (long long*)&p, object);
-                    GFxLogBase_LogAction((long long)object, "\n!!! ExecuteEvent started '%s' = %p for %s\n", handlerName->text, *r, x);
+                    GFxLogBase_LogAction((long long)object, "\n!!! ExecuteEvent started '%s' = %p for %s\n", (long long)handlerName->pData, *r, x);
                     destroyPair(p);
                 }
                 GAS_Invoke_26750(&eventVal, 0, (long long)&self->objectInterface, (long long)object, 0,
@@ -308,18 +264,18 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                                      (int)((object->unk38 << 5) - 0x1f),
                                  0);
                 if (GASEnvironment_IsVerboseAction(object)) {
-                    Struct_140d32800_o* o = (Struct_140d32800_o*)self->pNameHandle;
-                    if (!o) o = (Struct_140d32800_o*)GFxASCharacter_CreateCharacterHandle(self);
-                    long long x = *(long long*)o->namePath;
+                    GFxCharacterHandle* o = self->pNameHandle;
+                    if (!o) o = GFxASCharacter_CreateCharacterHandle(self);
+                    long long x = *(long long*)o->NamePath;
                     RefPair p;
                     long long* r = GASValue_ToFunction((char*)&eventVal, (long long*)&p, object);
-                    GFxLogBase_LogAction((long long)object, "!!! ExecuteEvent finished '%s' = %p for %s\n\n", handlerName->text, *r, x);
+                    GFxLogBase_LogAction((long long)object, "!!! ExecuteEvent finished '%s' = %p for %s\n\n", (long long)handlerName->pData, *r, x);
                     destroyPair(p);
                 }
             }
         }
     }
-    if (--obj83->refCount == 0) GASStringNode_ReleaseNode(obj83);
+    if (--obj83->RefCount == 0) GASStringNode_ReleaseNode(obj83);
     GASValue_dtor(&eventVal);
     if (unkE8) GRefCountNTSImpl_Release(unkE8);
     GRefCountNTSImpl_Release(self);

@@ -2,6 +2,8 @@
 // Layout: types/BGSDecalManager.h
 #include "mem_context.h"
 #include "types/BGSDecalManager.h"
+#include "types/NiAVObject.h"
+#include "types/TESBoundObject.h"
 #include "engine_views.h"
 #include "ref_handle.h"
 #include "polymorphic_object.h"
@@ -41,16 +43,6 @@
 #include "types/MemoryManager.h"
 #include "types/BGSLoadGameBuffer.h"
 
-namespace {
-// Struct_1401ff9d0_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1401ff9d0_p {
-    unsigned char _pad_0[0x30];
-    void** parent;  // 30  src: GUESS (low) (field of BGSDecalNode)
-    unsigned char _pad_38[0x100];
-    int decalCount;  // 138  src: GUESS (medium)
-};
-}
-
 // Opaque_1401ff090_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ff090_entry;
 struct IAllocatorFunctor;
@@ -64,16 +56,6 @@ struct AllocFunctorLocal {
 }
 // Opaque_1401ff700_pt: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ff700_pt;
-namespace {
-// Struct_1401ff700_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ff700_node {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x138];
-    char isSkinned;  // 140  src: GUESS (low) (field of BGSDecalNode)
-    unsigned char _pad_141[0x7];
-};
-static_assert(sizeof(Struct_1401ff700_node) == 0x148, "Struct_1401ff700_node layout");
-}
 extern "C" char DAT_1421a3e10[];
 struct BGSDecalNode;
 typedef void (*VFv)(void*);
@@ -204,16 +186,6 @@ struct Struct_1401ffdf0_entry {
 };
 static_assert(sizeof(Struct_1401ffdf0_entry) == 0x58, "Struct_1401ffdf0_entry layout");
 }
-namespace {
-// Struct_1401ffdf0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ffdf0_slot {
-    void* entryArray;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401ffdf0_slot) == 0x18, "Struct_1401ffdf0_slot layout");
-}
 extern "C" char DAT_143331f40[];
 extern "C" void BSGraphics_Renderer_Lock(void* renderer /* src: GUESS (medium) */);  // 141009cf0
 extern "C" void BSGraphics_Renderer_Unlock(void* renderer /* src: GUESS (medium) */);  // 141009d10
@@ -340,14 +312,6 @@ struct SmartPtr {
 };
 }
 
-namespace {
-// Struct_140200340_data_objectReference: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140200340_data_objectReference {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140200340_data_objectReference) == 0x1B, "Struct_140200340_data_objectReference layout");
-}
 extern "C" void BGSDecalManager_RemoveAllDecals(void* self, bool keepLive);  // 1401ff9d0
 extern "C" void DecalCaster_DestroyInstances();  // 14105e2c0
 extern "C" long long sub_1402021e0(void* p);
@@ -402,14 +366,6 @@ struct Functor {  // retail BSTArrayAllocatorFunctor pair: {vtable, array} (was 
     void* arr;
     __forceinline Functor(const void* a) : vt(vtbl_1417e16e8), arr((void*)a) {}
 };
-}
-namespace {
-// Struct_1401ff5e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401ff5e0_entry {
-    unsigned char _pad_0[0x30];
-    long long parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ff5e0_entry) == 0x38, "Struct_1401ff5e0_entry layout");
 }
 extern "C" void BGSDecalManager_UpdateSimpleDecals(void* self);  // 1402003a0
 extern "C" void* BGSDecalManager_UpdateDecalEmitters(void* self);  // 1402005e0
@@ -533,7 +489,7 @@ bool BGSDecalManager::IsValidDecalImpact(TESObjectREFR* self) {
     SKD_FN(140200340);
     bool isWater = self->IsWater();  // src: GUESS (high) (vslot 0x2a is IsWater)
     if (isWater == 0) {
-        char ownerFormType = ((Struct_140200340_data_objectReference*)self->data.objectReference)->formType;  // src: GUESS (medium) (byte 0x1a of owner form is formType)
+        char ownerFormType = self->data.objectReference->formType;  // src: GUESS (medium) (byte 0x1a of owner form is formType)
         if (ownerFormType == 0x2b || ownerFormType == 0x32) return false;
     }
     return isWater == 0;  // src: GUESS (low)
@@ -575,7 +531,7 @@ BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* parentNode /* src: GUESS
         do {
             // Stop once a match has been found on an earlier iteration.
             if (prevFound != 0) return (BGSDecalNode*)prevFound;
-            Struct_1401ff700_node* node = (Struct_1401ff700_node*)((void***)*(void**)&parentNode->children.data)[idx];  // src: GUESS (high) child at current index
+            BGSDecalNode* node = (BGSDecalNode*)((void***)*(void**)&parentNode->children.data)[idx];  // src: GUESS (high) child at current index
             found = prevFound;
             if (node != 0) {
                 Opaque_1401ff700_pt* pt = (Opaque_1401ff700_pt*)((NiObject*)node)->GetRTTI();  // src: GUESS (medium) RTTI pointer from vtbl[2]; class: RECORDED (receiver seen in the original game)
@@ -638,10 +594,10 @@ void BGSDecalManager::RemoveAllDecals(bool keepLive /* src: GUESS (medium) */) {
             BGSDecalNode* n /* src: GUESS (medium) */ = (BGSDecalNode*)*it.p;
             if (!n) goto next;
             if (n->parent) {
-                BGSDecalNode_RemoveTempDecals((BGSDecalNode*)n, 0);
-                if (((Struct_1401ff9d0_p*)(*it.p))->decalCount != 0) goto next;
+                BGSDecalNode_RemoveTempDecals(n, 0);
+                if (((BGSDecalNode*)(*it.p))->decals.size != 0) goto next;
                 g_pMainShadowSceneNode->RemoveObject((NiNode*)*it.p, true, true);
-                void** r /* src: GUESS (medium) */ = ((Struct_1401ff9d0_p*)(*it.p))->parent;
+                void** r /* src: GUESS (medium) */ = (void **)((BGSDecalNode*)(*it.p))->parent;
                 ((NiNode*)r)->DetachChild2((NiAVObject*)(*it.p));  // retail rdx = the child (DetachChild)
             }
             unsigned idx /* src: GUESS (medium) */ = it.p - pend.data;
@@ -673,7 +629,6 @@ void BGSDecalManager::RemoveAllDecals(bool keepLive /* src: GUESS (medium) */) {
 // sub_1401ffc40 -- pick owner (obj+0x30, or obj+0x128->+0x60 when obj+0x130 set), look it up, then register obj with it
 void BGSDecalManager::RemoveAllDecalsFrom3D(BSGeometry* obj /* src: GUESS (medium) */) {
     SKD_FN(1401ffc40);
-    Struct_1401fee00* self /* src: GUESS (high) */ = (Struct_1401fee00*)this;
     if (obj != 0) {
         char flag = 0;  // src: GUESS (low)
         NiNode* owner;  // src: GUESS (medium)
@@ -688,7 +643,7 @@ void BGSDecalManager::RemoveAllDecalsFrom3D(BSGeometry* obj /* src: GUESS (mediu
                 owner = (NiNode*)*(char**)&obj->shaderProperty->fadeNode;
         }
         if (owner != 0) {
-            BGSDecalNode* e = BGSDecalManager_FindBGSDecalNode(self, owner, flag);  // src: GUESS (medium)
+            BGSDecalNode* e = BGSDecalManager_FindBGSDecalNode(this, owner, flag);  // src: GUESS (medium)
             if (e != 0) e->RemoveTempDecals((BSTriShape*)obj);
         }
     }
@@ -698,15 +653,14 @@ void BGSDecalManager::RemoveAllDecalsFrom3D(BSGeometry* obj /* src: GUESS (mediu
 // sub_1401ffca0: walk objects (back to front) and their child entries, dispatching to sub_1401ff8e0 on key match
 void BGSDecalManager::RemoveAllDecalsFromCell(TESObjectCELL* key /* src: GUESS (medium) */) {
     SKD_FN(1401ffca0);
-    Struct_1401fee00* self = (Struct_1401fee00*)this;
-    unsigned count = self->decalCount;  // src: GUESS (medium)
+    unsigned count = this->decalNodes.size;  // src: GUESS (medium)
     char** cur;  // src: GUESS (medium) iterator over the child array, walked back to front
     long long stop = 0;  // src: GUESS (medium) sentinel one slot before the array start
     if (count)
-        cur = (char**)(&((unsigned long long*)self->decals)[count - 1]);
+        cur = (char**)(&((unsigned long long*)this->decalNodes.data)[count - 1]);
     else
         cur = 0;
-    if (count) stop = (long long)self->decals - 8;
+    if (count) stop = (long long)this->decalNodes.data - 8;
     if ((long long)cur != stop)
         do {
             Ref obj(*cur);  // src: GUESS (medium) object held for this iteration
@@ -722,7 +676,7 @@ void BGSDecalManager::RemoveAllDecalsFromCell(TESObjectCELL* key /* src: GUESS (
                                 void* typeTag = ((NiObject*)entry.p)->GetRTTI();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
                                 // match only entries of the expected type whose key equals the argument
                                 if (typeTag == BSTempEffectSimpleDecal_ms_RTTI && ((Struct_1401ffca0_p_2*)entry.p)->parentCell == (long long)key)
-                                    BGSDecalManager_RemoveDecal(self, ((Struct_1401ffca0_p_2*)entry.p)->effectID, ((Struct_1401ffca0_p_2*)entry.p)->removeFlag);
+                                    BGSDecalManager_RemoveDecal((Struct_1401fee00*)this, ((Struct_1401ffca0_p_2*)entry.p)->effectID, ((Struct_1401ffca0_p_2*)entry.p)->removeFlag);
                             }
                         }
                     }
@@ -753,8 +707,8 @@ void BGSDecalManager::FlushPendingSimpleDecals() {
                 ++self->validSimpleDecalCount;
         }
     }
-    Struct_1401ffdf0_slot* slot = (Struct_1401ffdf0_slot*)&self->pendingSimpleDecals;  // src: GUESS (medium) // address of the entry array pointer
-    void** entryArray = (void**)slot->entryArray;  // src: GUESS (medium)
+    clib::BSTArray<void>* slot = &self->pendingSimpleDecals;  // src: GUESS (medium) // address of the entry array pointer
+    void** entryArray = (void**)slot->data;  // src: GUESS (medium)
     if (entryArray) {
         unsigned int count = self->pendingSimpleDecals.size;  // src: GUESS (medium)
         if (count) {
@@ -770,7 +724,7 @@ void BGSDecalManager::FlushPendingSimpleDecals() {
             } while (remaining);
         }
         ((void (*)(void* holder /* src: GUESS (medium) */))BSTArrayHeapAllocator_Deallocate)(slot);
-        slot->unk10 = 0;
+        slot->size = 0;
     }
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
 }
@@ -810,21 +764,20 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* target /* src: GUESS (med
 // locals: src: GUESS (confidence: low) (named from their use)
 void BGSDecalManager::UpdateSimpleDecals() {
     SKD_FN(1402003a0);
-    Struct_1401fee00* self = (Struct_1401fee00*)this;
     AutoMemContext guard(MC_RENDER_DECAL);
     int removeCount = 1;  // src: GUESS (low) count of entries to drop from the tail
     // Spin-acquire the global task lock.
     while (_InterlockedCompareExchange(&(*(volatile long*)&PendingDecalQueueProtect), 1, 0)) Sleep(0);
     _mm_mfence();
-    if (self->pendingDecalCount) {
+    if (this->pendingSimpleDecals.size) {
         ((void (*)(void* lock))BSGraphics_Renderer_Lock)(BSGraphics_gRenderer);
-        u64* cursor = self->pendingDecalCount ? (u64*)self->pendingDecals : nullptr;  // src: GUESS (medium) current task slot
+        u64* cursor = this->pendingSimpleDecals.size ? (u64*)this->pendingSimpleDecals.data : nullptr;  // src: GUESS (medium) current task slot
         int budget = iMaxDecalsPerFrame_Display;  // src: GUESS (medium) per-pass step limit
         for (;;) {
             BSTempEffectSimpleDecal* task;  // src: GUESS (medium) task object at cursor
             do {
-                u32 count = self->pendingDecalCount;  // src: GUESS (medium) live task count
-                u64* end = count ? (u64*)(&((unsigned long long*)self->pendingDecals)[count]) : nullptr;
+                u32 count = this->pendingSimpleDecals.size;  // src: GUESS (medium) live task count
+                u64* end = count ? (u64*)(&((unsigned long long*)this->pendingSimpleDecals.data)[count]) : nullptr;
                 if (cursor == end || !budget) {
                     ((void (*)(void* lock))BSGraphics_Renderer_Unlock)(BSGraphics_gRenderer);
                     goto done;
@@ -838,7 +791,7 @@ void BGSDecalManager::UpdateSimpleDecals() {
                 if (state == 0) {
                     if (task->usesOcclusionQuery) {
                         task->state = 3;
-                        BSTArray_InsertAddRef(&self->occlusionQueryDecals[0], task);
+                        BSTArray_InsertAddRef(&this->occlusionQueryDecals, task);
                     } else {
                     L35:
                         task->state = 5;
@@ -871,19 +824,19 @@ void BGSDecalManager::UpdateSimpleDecals() {
                 }
             L22:
                 // Finished task: bump the counter if flagged, then release its owner and remove it from the array.
-                if (task->validDecal) ++*(int*)&self->simpleDecalCount;
-                char* taskArr = (char*)self->pendingDecals;  // src: GUESS (medium) task pointer array
+                if (task->validDecal) ++this->validSimpleDecalCount;
+                char* taskArr = (char*)this->pendingSimpleDecals.data;  // src: GUESS (medium) task pointer array
                 long long index = ((char*)cursor - taskArr) >> 3;  // src: GUESS (medium) index of cursor in array
-                if ((u32)self->pendingDecalCount - (u32)index == 1) removeCount = (u32)self->pendingDecalCount - (u32)index - 1;
+                if ((u32)this->pendingSimpleDecals.size - (u32)index == 1) removeCount = (u32)this->pendingSimpleDecals.size - (u32)index - 1;
                 u64 offset = 8ull * (u32)index;  // src: GUESS (medium) byte offset of cursor
                 NiRefObject* refObj = (NiRefObject*)*(volatile long**)(offset + taskArr);  // src: GUESS (medium) refcounted owner of task
                 if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                     refObj->DeleteThis();
-                BSTArrayBase_MoveItems(&self->pendingDecalCount, (void*)self->pendingDecals, index, (u32)self->pendingDecalCount - removeCount, removeCount, 8);
-                if ((self->pendingDecalCount)-- == 1)
+                BSTArrayBase_MoveItems(&this->pendingSimpleDecals.size, (void*)this->pendingSimpleDecals.data, index, (u32)this->pendingSimpleDecals.size - removeCount, removeCount, 8);
+                if (this->pendingSimpleDecals.size-- == 1)
                     cursor = nullptr;
                 else
-                    cursor = (u64*)(offset + (char*)self->pendingDecals);  // src: GUESS (low)
+                    cursor = (u64*)(offset + (char*)this->pendingSimpleDecals.data);  // src: GUESS (low)
                 removeCount = 1;
             }
         }
@@ -986,44 +939,43 @@ void BGSDecalManager::UpdateDecalNodeA() {
 // sub_1401fee00  name: BGSDecalManager::ReleaseSharedStateAndSubObjects  // src: GUESS (confidence: low) (releases refcounted +0x78/+0x80 pointers, tears down sub-objects, clears a global; class unclear)
 long long BGSDecalManager::ReleaseSharedStateAndSubObjects() {
     SKD_FN(1401fee00);
-    Struct_1401fee00* self /* src: GUESS (high) */ = (Struct_1401fee00*)this;
-    BGSDecalManager_RemoveAllDecals(self, false);
+    BGSDecalManager_RemoveAllDecals(this, false);
     DecalCaster_DestroyInstances();
-    sub_140201c10(&self->decalEmitters, true);
+    sub_140201c10(&this->decalEmitters, true);
 
     // Release the refcounted object at +0x80 (control block refcount at +8).
-    BSShaderAccumulator* sharedAt80 = self->shaderAccumulator;  // src: GUESS (medium)
+    BSShaderAccumulator* sharedAt80 = this->shaderAccumulator;  // src: GUESS (medium)
     if (sharedAt80) {
-        self->shaderAccumulator = 0;
+        this->shaderAccumulator = 0;
         if (_InterlockedExchangeAdd((volatile long*)sharedAt80 + 2, -1) == 1)
             sharedAt80->DeleteThis();
     }
     // Release the refcounted object at +0x78 the same way.
-    NiCamera* sharedAt78 = self->camera;  // src: GUESS (medium)
+    NiCamera* sharedAt78 = this->camera;  // src: GUESS (medium)
     if (sharedAt78) {
-        self->camera = 0;
+        this->camera = 0;
         if (_InterlockedExchangeAdd((volatile long*)sharedAt78 + 2, -1) == 1)
             sharedAt78->DeleteThis();
     }
     // Second pass: drop the references again if they are still set.
-    BSShaderAccumulator* sharedAt80Again = self->shaderAccumulator;  // src: GUESS (low)
+    BSShaderAccumulator* sharedAt80Again = this->shaderAccumulator;  // src: GUESS (low)
     if (sharedAt80Again && _InterlockedExchangeAdd((volatile long*)sharedAt80Again + 2, -1) == 1)
         sharedAt80Again->DeleteThis();
-    NiCamera* sharedAt78Again = self->camera;  // src: GUESS (low)
+    NiCamera* sharedAt78Again = this->camera;  // src: GUESS (low)
     if (sharedAt78Again && _InterlockedExchangeAdd((volatile long*)sharedAt78Again + 2, -1) == 1)
         sharedAt78Again->DeleteThis();
 
-    sub_1402021e0(&self->occlusionQueryDecals[0]);
-    sub_140202140(&self->decals);
+    sub_1402021e0(&this->occlusionQueryDecals);
+    sub_140202140(&this->decalNodes);
 
-    if (self->decalEmitters) {
-        BSTArrayHeapAllocator_Deallocate(&self->decalEmitters);
-        self->decalEmitterCount = 0;
+    if (this->decalEmitters.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->decalEmitters);
+        this->decalEmitters.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->decalEmitterCount);
-    BSTArrayHeapAllocator_dtor(&self->decalEmitters);
+    BSTArrayBase_dtor_e0ca0(&this->decalEmitters.size);
+    BSTArrayHeapAllocator_dtor(&this->decalEmitters);
 
-    s64 released = sub_1402021e0(&self->pendingDecals);  // src: GUESS (low)
+    s64 released = sub_1402021e0(&this->pendingSimpleDecals);  // src: GUESS (low)
     BGSDecalManager_pInstance = 0;
     return released;  // src: GUESS (low)
 }
@@ -1032,7 +984,6 @@ long long BGSDecalManager::ReleaseSharedStateAndSubObjects() {
 // sub_1401ff3d0: find-or-create the handle record for an entry, register it, then process it
 char BGSDecalManager::FindOrCreateHandleRecord(DECAL_CREATION_DATA* data /* src: GUESS (high) */) {
     SKD_FN(1401ff3d0);
-    Struct_1401fee00* self = (Struct_1401fee00*)this;
     NiObject* obj = (NiObject*)data->avObject;  // src: GUESS (low)
     BSTriShape* owner = obj->AsTriShape();  // src: GUESS (medium)
     BSShaderProperty* ext = 0;  // src: GUESS (low)
@@ -1065,10 +1016,10 @@ char BGSDecalManager::FindOrCreateHandleRecord(DECAL_CREATION_DATA* data /* src:
         Ref_1401ff3d0 local(((char*)handle));
         unsigned idx;  // src: GUESS (medium)
         {
-            Functor functor((char*)&self->decals);  // src: GUESS (medium)
-            idx = BSTArrayBase_AddUninitialized(&self->decalCount, &functor, self->unk50, 8);
+            Functor functor(&this->decalNodes);  // src: GUESS (medium)
+            idx = BSTArrayBase_AddUninitialized(&this->decalNodes.size, &functor, this->decalNodes.capacity, 8);
         }
-        Opaque_1401ff3d0_slotArr* slotArr = (Opaque_1401ff3d0_slotArr*)self->decals;  // src: GUESS (medium)
+        Opaque_1401ff3d0_slotArr* slotArr = (Opaque_1401ff3d0_slotArr*)this->decalNodes.data;  // src: GUESS (medium)
         ((char**)slotArr)[idx] = (char*)handle;
         if (handle) _InterlockedIncrement((volatile long*)&handle->refCount);
         ((char**)slotArr)[idx] = (char*)handle;
@@ -1077,7 +1028,7 @@ char BGSDecalManager::FindOrCreateHandleRecord(DECAL_CREATION_DATA* data /* src:
         return 0;
     {
         AutoMemContext tag(MC_RENDER_DECAL);  // src: GUESS (low)
-        BGSDecalManager_InitializeSkinnedDecal(self, data, handle, owner);
+        BGSDecalManager_InitializeSkinnedDecal(this, data, handle, owner);
     }
     return 1;
 }
@@ -1109,7 +1060,7 @@ void* BGSDecalManager::ProcessDeferredReleases() {
             cursor = clampedCursor;
             ret = self->decals;
             entry = (NiRefObject*)((void**)ret)[cursor];
-            if (((Struct_1401ff5e0_entry*)entry)->parent) {
+            if (((NiAVObject*)entry)->parent) {
                 cursor++;
             } else {
                 moveCount = 1;
@@ -1139,14 +1090,13 @@ void* BGSDecalManager::ProcessDeferredReleases() {
 // sub_140200160: iterates over pending decals on loadBuffer, populates a decal data struct, and submits each to decalManager.
 void BGSDecalManager::BGSDecalManager_LoadDecalsFromLoadBuffer(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(140200160);
-    Struct_1401fee00* decalManager = (Struct_1401fee00*)this;
     unsigned count = loadBuffer->ReadVarCount();
     if (count) {
         u64 i = count;
         do {
             DecalData data;
             BSTempEffectSimpleDecal_LoadDecal(loadBuffer, &data);
-            BGSDecalManager_AddDecal(decalManager, &data, true, 0);
+            BGSDecalManager_AddDecal(this, &data, true, 0);
             --i;
         } while (i);
     }

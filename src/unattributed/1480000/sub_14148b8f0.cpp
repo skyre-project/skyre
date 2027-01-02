@@ -1,13 +1,11 @@
 // name: SerializeRecordTree  // src: GUESS (confidence: low) (writes two header bytes, a child count with optional byteswap, then recurses into children via sub_1)
 // sub_14148b8f0: serializes a field record (byte, word, dword) into the stream via the value vtable; returns 1.
 #include "types/SaveStorageWrapper.h"
+#include "types/BSFixedString.h"
 #include "types/Struct_14148b8f0.h"
 #include <intrin.h>
 #include "types/SaveBufferedWriter.h"
 struct ScriptVariableRange;
-
-// Opaque_14148b8f0_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14148b8f0_r;
 
 namespace {
 // Struct_14148b8f0_o3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -53,7 +51,7 @@ extern "C" void SerializeVMValue(void* a, void* b);  // 14148bb00
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14148b8f0(Struct_14148b8f0* streamRef /* src: GUESS (medium) */, void* const* src /* src: GUESS (medium) */, char* rec /* src: GUESS (medium) */) {
     Guard g;
-    Opaque_14148b8f0_r* r = (Opaque_14148b8f0_r*)BSFixedString_ctor_b1040(g.p, (void*)src);
+    BSFixedString* r = (BSFixedString*)BSFixedString_ctor_b1040(g.p, (void*)src);
     Struct_14148b8f0_o3* s = (Struct_14148b8f0_o3*)streamRef->stream;
     BSScript_ObjectBindPolicy_WriteString(s, r);  // BSScript_CheckNameAvailable
     BSFixedString_Release(&g);  // BSFixedString::Release

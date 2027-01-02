@@ -1,5 +1,6 @@
 // hkCpuJobThreadPool: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkCpuJobThreadPool.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkCpuJobThreadPool.h"
 #include <windows.h>
 #include <stdint.h>

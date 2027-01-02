@@ -2,19 +2,12 @@
 // Layout: types/BGSStoryEventManager.h
 #include "mem_context.h"
 #include "types/BGSStoryEventManager.h"
+#include "types/_nested.h"
 #include "mem_ref_release_rwlock_read_spin.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
 struct BGSStoryEventManager;
 
-namespace {
-// Struct_1405339b0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405339b0_data_el {
-    unsigned char storyEvent[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char _pad_8[0x30];
-};
-static_assert(sizeof(Struct_1405339b0_data_el) == 0x38, "Struct_1405339b0_data_el layout");
-}
 extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void*);  // 140532f90
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int size, unsigned int elem);  // 140ce0a20
 extern "C" BGSStoryEventManager* BGSStoryEventArgs_ctor_32820(BGSStoryEventManager* slot, unsigned int a, void* b);  // 140532820
@@ -56,6 +49,6 @@ unsigned BGSStoryEventManager::AddEvent_Impl(unsigned eventType /* src: GUESS (l
     fn.arr = &this->events;
     unsigned idx = BSTArrayBase_AddUninitialized(&this->events.size, &fn, this->events.capacity, 0x38);  // src: GUESS (medium)
     fn.vt = vtbl_1417e1408;
-    if (idx != 0xffffffffu) BGSStoryEventArgs_ctor_32820((BGSStoryEventManager*)((Struct_1405339b0_data_el*)this->events.data)[(unsigned long long)idx].storyEvent, eventType, eventData);
-    return BGSStoryEventManager_GetOrAssignEventID(((Struct_1405339b0_data_el*)this->events.data)[(unsigned long long)idx].storyEvent);
+    if (idx != 0xffffffffu) BGSStoryEventArgs_ctor_32820((BGSStoryEventManager*)&((clib::BGSStoryEvent*)this->events.data)[(unsigned long long)idx].id, eventType, eventData);
+    return BGSStoryEventManager_GetOrAssignEventID(&((clib::BGSStoryEvent*)this->events.data)[(unsigned long long)idx].id);
 }

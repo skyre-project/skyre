@@ -1,4 +1,5 @@
 // name: ClearEntryArray  // src: GUESS (confidence: low) (loops 0x28-stride entries releasing each, frees buffer, zeroes count at +0x18)
+#include "bst_item_array.h"
 #include "task_msg_ref28_spin_guard.h"
 
 namespace {
@@ -36,27 +37,23 @@ struct Struct_140734f10_self {
 };
 static_assert(sizeof(Struct_140734f10_self) == 0x20, "Struct_140734f10_self layout");
 }
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-#define EHCALL(x) try { x; } catch (...) { throw; }
-extern "C" void sub_140734f10(Struct_140734f10_self* self /* src: GUESS (low) */) {
-  unsigned* count = (unsigned*)&self->entryCount;  // src: GUESS (medium) element count at +0x18
-  if (self->entries != nullptr) {  // array pointer at +8
-    if (*count != 0) {
-      char* entry = (char*)&self->entries->unk20;  // src: GUESS (medium) first element, 0x28 stride
-      unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
-      do {
-        if (((Struct_140734f10_entry_b*)entry)[-1].arrayData != 0) {
-          EHCALL(BSScrapArrayAllocator_Deallocate(entry - 0x18));
-          ((Struct_140734f10_entry*)entry)->arrayCount = 0;
+namespace {
+struct ScrapArray : bst_item_array::ScrapAllocator {
+    bst_item_array::ArrayBase base;
+    __forceinline ~ScrapArray() noexcept(false) {
+        if (data) {
+            Deallocate();
+            base.size = 0;
         }
-        EHCALL(BSTArrayBase_dtor_e0ca0(entry));
-        entry += 0x28;
-        remaining--;
-      } while (remaining != 0);
     }
-    EHCALL(BSScrapArrayAllocator_Deallocate(self));
-    *count = 0;
-  }
-  BSTArrayBase_dtor_e0ca0(count);
+};
+struct Entry {
+    void* unk00;
+    ScrapArray items;
+    __forceinline ~Entry() noexcept(false) {}
+};
+static_assert(sizeof(Entry) == 0x28, "Entry layout");
+}
+extern "C" void sub_140734f10(Struct_140734f10_self* self /* src: GUESS (low) */) noexcept {
+    ((bst_item_array::Array<Entry, bst_item_array::ScrapAllocator>*)self)->~Array();
 }

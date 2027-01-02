@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbBehaviorGraph.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -24,15 +25,6 @@ struct Struct_140aef4f0_a1 {
     char* rootNode;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aef4f0_a1) == 0x60, "Struct_140aef4f0_a1 layout");
-}
-
-namespace {
-// Struct_140aef4f0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140aef4f0_v5 {
-    unsigned char _pad_0[0x80];
-    void* unk80;  // 80
-};
-static_assert(sizeof(Struct_140aef4f0_v5) == 0x88, "Struct_140aef4f0_v5 layout");
 }
 
 namespace {
@@ -54,12 +46,12 @@ extern "C" void hkStringPtr_dtor(char* a, char* b);  // 140aa77d0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140aef4f0(Struct_140aef4f0_a1* owner /* src: GUESS (medium) */, ArrData* object /* src: GUESS (low) */, ArrData* unnamedOut /* src: GUESS (medium) */, ArrData* namesOut /* src: GUESS (medium) */) {
-    Struct_140aef4f0_v5* unk58 = (Struct_140aef4f0_v5*)owner->rootNode;
+    hkbBehaviorGraph* unk58 = (hkbBehaviorGraph*)owner->rootNode;
     ArrData arr;
     arr.data = 0;
     arr.size = 0;
     arr.cap = 0x80000000;
-    hkbUtils_collectNodesLeafFirst(unk58->unk80, unk58, 0, &arr, 0);
+    hkbUtils_collectNodesLeafFirst(unk58->rootGenerator, unk58, 0, &arr, 0);
     unsigned int result = 0;
     char slot[80];
     hkbContext_ctor(slot, (char*)owner, 0, 0, 0);

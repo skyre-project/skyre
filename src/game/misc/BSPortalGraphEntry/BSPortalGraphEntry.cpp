@@ -2,6 +2,7 @@
 // Layout: types/BSPortalGraphEntry.h
 #include "record_of.h"
 #include "types/NiRefObject.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include <intrin.h>
 #include "types/BSPortalGraphEntry.h"
 #include <windows.h>
@@ -17,6 +18,10 @@
 #include "skd_ints.h"
 #include "types/BSPortalGraph.h"
 #include <new>
+#include "ni_pointer.h"
+#include "array_add_item.h"
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -29,15 +34,6 @@ static_assert(sizeof(Struct_140fd9370_entries) == 0x18, "Struct_140fd9370_entrie
 }
 
 namespace {
-// Struct_140fd92c0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fd92c0_self_2 {
-    unsigned char _pad_0[0x44];
-    unsigned char unk44[0x4];           // 44  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fd92c0_self_2) == 0x48, "Struct_140fd92c0_self_2 layout");
-}
-
-namespace {
 // Struct_140fd96a0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd96a0_entries {
     unsigned char _pad_0[0x10];
@@ -46,23 +42,13 @@ struct Struct_140fd96a0_entries {
 static_assert(sizeof(Struct_140fd96a0_entries) == 0x18, "Struct_140fd96a0_entries layout");
 }
 
-namespace {
-// Struct_140fd9900_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fd9900_entry {
-    long long key;                    // 00  src: GUESS (medium)
-    long long frustum;                    // 08  src: GUESS (medium)
-    Struct_140fd9900_entry* next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fd9900_entry) == 0x18, "Struct_140fd9900_entry layout");
-}
-extern "C" void BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void BSTArrayBase_ctor(void* a);  // 140ce0970
-extern "C" void BSCompoundFrustum_ctor(void* a);  // 140ff70f0
+extern "C" void BSTArrayHeapAllocator_ctor(void* a) throw(...);  // 140ce0cb0
+extern "C" void BSTArrayBase_ctor(void* a) throw(...);  // 140ce0970
+extern "C" void BSCompoundFrustum_ctor(void* a) throw(...);  // 140ff70f0
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141a6ba60[];
 extern "C" char DAT_1420cf700[];
 extern "C" volatile long DAT_14331c620;
-#define EHCALL(x) try { x; } catch (...) { throw; }
 struct Pair19;
 extern "C" char DAT_141a6ba60[];
 extern "C" char DAT_1417fffb8[];
@@ -71,7 +57,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder /* src: GUESS (lo
 extern "C" void BSCompoundFrustum_dtor(Pair19* p /* src: GUESS (low) */);  // 140ff72a0
 extern "C" void BSCompoundFrustum_Free(char* poolBlock);  // 140ff7430
 extern "C" void ClearCountedArray_db0d0(char* p /* src: GUESS (low) */);  // 140fdb0d0
-extern "C" void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(char* p /* src: GUESS (low) */);  // 140fdaf80
+extern "C" void BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(void* rooms);  // 140fdaf80
 // ReleaseRefCountedArray
 namespace {
 // Drops one reference; calls the object's vfunc slot 1 when the count hits zero.
@@ -109,31 +95,13 @@ struct Lk {
 };
 }
 extern "C" void BSCRC32_CRC_8Bytes(unsigned*, long long);  // 140ce25f0
-namespace {
-struct LockGuard_140fd9900 {
-  void* lk;
-  explicit LockGuard_140fd9900(void* p) : lk(p) { BSReadWriteLock_LockForRead(p); }
-  ~LockGuard_140fd9900() { if (lk) BSReadWriteLock_UnlockForRead(lk); }
-};
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 // 140ce0a20
-namespace { struct Tmp { void* p; __forceinline ~Tmp() { if (p) ni_dec(p); } }; }
 struct BSCompoundFrustum;
 namespace { struct Struct_140fd99a0_chainEnd; }
 // Opaque_140fd99a0_removedValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fd99a0_removedValue;
-namespace {
-// Struct_140fd99a0_chainEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fd99a0_chainEnd {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    void* removedValue;                        // 08  src: GUESS (low)
-    Struct_140fd99a0_chainEnd* next;   // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fd99a0_chainEnd) == 0x18, "Struct_140fd99a0_chainEnd layout");
-}
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 namespace {
@@ -144,33 +112,80 @@ struct HashLock {
 };
 }
 
+extern "C" void NiRefObject_dtor_139a0(void* object);  // 1402139a0: ~NiRefObject
+extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30: ~BSTArrayHeapAllocator
+extern "C" void ReleaseRefCountedObject(void* pointer);  // 1401b2940: ~NiPointer
+extern "C" void sub_140fdb0c0(void* map);             // ~BSTHashMap<NiNode*, BSCompoundFrustum*>
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedRefObject {
+    void* vtbl;
+    unsigned int refCount;
+    __forceinline ConstructedRefObject() {
+        vtbl = vtbl_1417fffb8;
+        refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        vtbl = vtbl_141a6ba60;
+    }
+    ~ConstructedRefObject() { NiRefObject_dtor_139a0(this); }
+};
+struct RoomArrayAllocator {
+    void* data;
+    unsigned int capacity;
+    __forceinline RoomArrayAllocator() { BSTArrayHeapAllocator_ctor(this); }
+    ~RoomArrayAllocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct RoomArrayParts : RoomArrayAllocator {
+    unsigned int size;
+    __forceinline RoomArrayParts() { BSTArrayBase_ctor(&size); }
+};
+struct RootRoom {
+    void* room;
+    __forceinline RootRoom() : room(nullptr) {}
+    ~RootRoom() { ReleaseRefCountedObject(&room); }
+};
+struct VisibilityMap {
+    unsigned int unk00[3];
+    unsigned int capacityAndFree[2];
+    unsigned int good;
+    const void* sentinel;
+    unsigned long long unk20;
+    void* entries;
+    __forceinline VisibilityMap() {
+        *(unsigned long long*)capacityAndFree = 0;
+        good = 0;
+        sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_19;
+        entries = nullptr;
+    }
+    ~VisibilityMap() { sub_140fdb0c0(this); }
+};
+struct EntryConstructor : ConstructedRefObject {
+    void* portalGraph;
+    RoomArrayParts rooms;
+    RootRoom root;
+    VisibilityMap visibilityMap;
+    __forceinline EntryConstructor() {
+        BSPortalGraphEntry* entry = (BSPortalGraphEntry*)this;
+        BSCompoundFrustum_ctor(&entry->compoundFrustum);
+        ((bool*)&entry->visibleUnboundSpace)[0] = true;
+        ((bool*)&entry->visibleUnboundSpace)[1] = true;
+        entry->portalGraph = nullptr;
+        entry->cellId = 0;
+    }
+};
+static_assert(sizeof(EntryConstructor) == offsetof(BSPortalGraphEntry, compoundFrustum), "EntryConstructor layout");
+}
+
 // sub_140fd92c0  name: BSPortalGraphEntry::BSPortalGraphEntry  // src: LE_MAP (??0BSPortalGraphEntry@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140fd92c0 -- BSPortalGraphEntry-style ctor: vtbl_1417fffb8, rc=0, ++DAT_14331c620 (instance counter), vtbl_141a6ba60; sub_140ce0cb0(self+0x18); sub_140ce0970(self+0x28);
 // +0x30/+0x44 = 0, +0x4c = 0, +0x50 = &DAT_1420cf700, +0x60 = 0, sub_140ff70f0(self+0x68), u16 @+0x130 = 0x101, +0x10 = 0, +0x138 = 0. Returns self.
 BSPortalGraphEntry* BSPortalGraphEntry::Construct() {
     SKD_FN(140fd92c0);
-    BSPortalGraphEntry* self = (BSPortalGraphEntry*)this;
-  *(void**)self = vtbl_1417fffb8;
-  (*(int*)&self->_refCount) = 0;
-  _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-  *(void**)self = vtbl_141a6ba60;
-  char* subobj18 = (char*)&self->multiBoundRoomAccumList;  // src: GUESS (medium) (sub-object passed to sub_140ce0cb0)
-  EHCALL(BSTArrayHeapAllocator_ctor(subobj18));
-  EHCALL(BSTArrayBase_ctor(subobj18 + 0x10));
-  (*(long long*)&self->multiBoundRoomRoot) = 0;
-  *(long long*)((Struct_140fd92c0_self_2*)self)->unk44 = 0;
-  (*(int*)&self->visibilityMap.good) = 0;
-  self->visibilityMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_19;
-  (*(long long*)&self->visibilityMap.entries) = 0;
-  BSCompoundFrustum_ctor(&self->compoundFrustum);
-  (*(unsigned short*)&self->visibleUnboundSpace) = 0x101;
-  (*(long long*)&self->portalGraph) = 0;
-  (*(int*)&self->cellId) = 0;
-  return (BSPortalGraphEntry*)self;
+    ((EntryConstructor*)this)->EntryConstructor::EntryConstructor();
+    return this;
 }
 
 // sub_140fd9370  name: BSPortalGraphEntry::~BSPortalGraphEntry  // src: EXE (stores the vtables BSPortalGraphEntry -> NiRefObject into its object in this order (RTTI))
-// sub_140fd9370: BSPortalGraphEntry dtor body (releases refcounted members, resets vtable, returns NiRefObject vftable)
 void** BSPortalGraphEntry::Destruct() {
     SKD_FN(140fd9370);
     *(char**)this = BSPortalGraphEntry_vftable;
@@ -234,7 +249,7 @@ void** BSPortalGraphEntry::Destruct() {
     BSMultiBoundRoom* ref3 = this->multiBoundRoomRoot;   // src: GUESS (low)
     ReleaseRef((char*)ref3);
 
-    BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor((char*)&this->multiBoundRoomAccumList);
+    BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(&this->multiBoundRoomAccumList);
     *(char**)this = NiRefObject_vftable;
     _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
     return (void**)NiRefObject_vftable;
@@ -312,23 +327,10 @@ void BSPortalGraphEntry::AddVisibilityToMap(BSMultiBoundRoom* a, void* b) {
 // {key, value, next} at +0x60, count +0x44, end sentinel +0x50, hash from sub_140ce25f0. Returns value or 0.
 long long BSPortalGraphEntry::GetVisibilityFromMap(NiNode* key /* src: GUESS (medium) */) {
     SKD_FN(140fd9900);
-  LockGuard_140fd9900 guard(VisMapLock);  // src: GUESS (low)
-  long long result = 0;  // src: GUESS (high)
-  unsigned hash[2];  // src: GUESS (medium)
-  // hash of the key (CRC32Calculator::SizeOf64) selects the bucket
-  BSCRC32_CRC_8Bytes(hash, (long long)key);
-  char* table = ((char*)this->visibilityMap.entries);  // src: GUESS (medium)
-  if (table) {
-    unsigned long long index = (this->visibilityMap.capacity - 1U) & hash[0];  // src: GUESS (medium)
-    Struct_140fd9900_entry* entry = &((Struct_140fd9900_entry*)table)[index];  // src: GUESS (medium)
-    bool isEmpty = entry->next == 0;  // src: GUESS (medium)
-    while (!isEmpty) {
-      if (entry->key == (long long)key) { result = entry->frustum; break; }
-      entry = entry->next;
-      isEmpty = ((long long*)entry == ((long long*)this->visibilityMap.sentinel));
-    }
-  }
-  return result;
+    rwlock::ScopedRead lock(VisMapLock);
+    long long result = 0;  // src: GUESS (medium)
+    hash_map::TableOf<NiNode*, long long>(this->visibilityMap).GetAt(key, result);
+    return result;
 }
 
 // sub_140fdb1f0  name: BSPortalGraphEntry::~BSPortalGraphEntry  // src: COMMONLIB (vtable slot 0x0: ~BSPortalGraphEntry() override)
@@ -364,28 +366,17 @@ unsigned long long BSPortalGraphEntry::SetRoomRoot(volatile long* newRoot /* src
 // sub_140fd95c0 -- AddUnique(NiPointer) into array at this+0x18 (cap +0x20, size +0x28)
 void BSPortalGraphEntry::AddRoomToAccumList(BSMultiBoundRoom* obj /* src: GUESS (medium) object being added */) {
     SKD_FN(140fd95c0);
-  void** arr = (void**)&this->multiBoundRoomAccumList;  // src: GUESS (medium) pointer to the item array at +0x18
-  int matchIdx = -1;  // src: GUESS (medium) index of obj if already present
-  u64 i = 0;  // src: GUESS (medium) scan index
-  if (this->multiBoundRoomAccumList.size != 0) {
-    do {
-      if (matchIdx != -1) return;
-      matchIdx = i;
-      if (((void**)*arr)[i] != (void*)obj) matchIdx = -1;
-      unsigned n = (unsigned)i + 1;  // src: GUESS (low) next scan index
-      i = n;
-    } while ((unsigned)i < this->multiBoundRoomAccumList.size);
-    if (matchIdx != -1) return;
-  }
-  Tmp guard; guard.p = obj;  // src: GUESS (medium) holds a temp ref released on scope exit
-  if (obj) ni_inc(obj);
-  struct { void* vt; void* a; } cmpFn = { vtbl_1417e16e8, arr };  // src: GUESS (low) comparator/functor passed to sub_140ce0a20
-  unsigned insertIdx;  // src: GUESS (medium) slot returned by sub_140ce0a20
-  try { insertIdx = BSTArrayBase_AddUninitialized(&this->multiBoundRoomAccumList.size, &cmpFn, this->multiBoundRoomAccumList.capacity, 8); } catch (...) { throw; }
-  void** items = (void**)*arr;  // src: GUESS (medium) reloaded array data pointer
-  items[insertIdx] = obj;
-  if (obj) ni_inc(obj);
-  items[insertIdx] = obj;
+    typedef ni::Pointer<BSMultiBoundRoom> RoomPointer;
+    clib::BSTArray<BSMultiBoundRoom*>& rooms = this->multiBoundRoomAccumList;
+    unsigned int found = array_add_item::kNoMemory;
+    for (unsigned int i = 0; i < rooms.size && found == array_add_item::kNoMemory; ++i)
+        found = ((RoomPointer*)rooms.data)[i].object == obj ? i : array_add_item::kNoMemory;
+    if (found != array_add_item::kNoMemory)
+        return;
+    const RoomPointer room(obj);
+    const unsigned int slot = array_add_item::AddUninitialized(&rooms, 8);
+    RoomPointer* const items = (RoomPointer*)rooms.data;
+    items[slot].RoomPointer::Pointer(room);
 }
 
 // sub_140fd9760  name: BSPortalGraphEntry::SetPortalGraph  // src: FO4_PDB (order: between 140fd96a0 and 140fd98a0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 39, here 47)
@@ -408,7 +399,7 @@ long long BSPortalGraphEntry::SetPortalGraph(BSPortalGraph* portalGraph /* src: 
 // Looks up key in the locked hash table at self, unlinks its node, and frees the removed value outside the lock.
 void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(140fd99a0);
-    BSPortalGraphEntry* self /* src: GUESS (medium) */ = (BSPortalGraphEntry*)this;
+    BSPortalGraphEntry* self /* src: GUESS (medium) */ = this;
     Opaque_140fd99a0_removedValue* removedValue = 0;  // src: GUESS (high) value unlinked from the table, freed after unlock
     {
         HashLock guard(VisMapLock);  // src: GUESS (high) RAII lock held for the lookup
@@ -417,17 +408,17 @@ void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: 
         char* table = (char*)self->visibilityMap.entries;  // src: GUESS (medium) bucket array
         if (table) {
             unsigned int bucket = hash & (self->visibilityMap.capacity - 1);  // src: GUESS (medium) bucket index, mask is size-1
-            Struct_140fd99a0_chainEnd* node = (Struct_140fd99a0_chainEnd*)(table + (unsigned long long)bucket * 0x18);  // src: GUESS (medium) first node in bucket
+            BSTScatterTableEntry_64_64* node = (BSTScatterTableEntry_64_64*)(table + (unsigned long long)bucket * 0x18);  // src: GUESS (medium) first node in bucket
             if (node->next) {
-                Struct_140fd99a0_chainEnd* prev = 0;  // src: GUESS (medium) node before the current one
+                BSTScatterTableEntry_64_64* prev = 0;  // src: GUESS (medium) node before the current one
                 while (node->key != key) {
                     prev = node;
-                    node = node->next;
+                    node = (BSTScatterTableEntry_64_64 *)node->next;
                     if ((char*)node == (char*)self->visibilityMap.sentinel)
                         goto done;
                 }
-                removedValue = (Opaque_140fd99a0_removedValue*)node->removedValue;
-                Struct_140fd99a0_chainEnd* next = node->next;  // src: GUESS (medium) successor of the removed node
+                removedValue = (Opaque_140fd99a0_removedValue*)node->value;
+                BSTScatterTableEntry_64_64* next = (BSTScatterTableEntry_64_64 *)node->next;  // src: GUESS (medium) successor of the removed node
                 char* chainEnd = (char*)self->visibilityMap.sentinel;  // src: GUESS (medium) chain sentinel
                 if ((char*)next == chainEnd) {
                     if (prev)
@@ -437,10 +428,10 @@ void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: 
                     node->next = 0;
                     if (next) {
                         _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)next));
-                        node->next = next->next;
+                        node->next = (void *)(BSTScatterTableEntry_64_64 *)next->next;
                     } else {
                         node->key = 0;
-                        node->removedValue = 0;
+                        node->value = 0;
                         node->next = 0;
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();

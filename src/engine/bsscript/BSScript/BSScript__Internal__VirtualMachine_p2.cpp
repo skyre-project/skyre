@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "types/BSScript__Object.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -32,16 +33,6 @@ struct Struct_1414bb2c0_result {
 static_assert(sizeof(Struct_1414bb2c0_result) == 0x30, "Struct_1414bb2c0_result layout");
 }
 
-namespace {
-// Struct_1414bb2c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414bb2c0_entry {
-    unsigned char _pad_0[0x8];
-    void* type;  // 08  src: GUESS (low) (field of BSScript__Object)
-    unsigned char _pad_10[0x8];
-    unsigned long long lockStructure;  // 18  src: GUESS (low) (field of BSScript__Object)
-};
-static_assert(sizeof(Struct_1414bb2c0_entry) == 0x20, "Struct_1414bb2c0_entry layout");
-}
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned BSScript_Object_IncRef(void* obj);  // 14148eeb0
@@ -131,14 +122,14 @@ void BSScript__Internal__VirtualMachine::ProcessPendingObjects(float budgetScale
     unsigned index = 0;  // src: GUESS (high) (walks pending array)
     bool hasMore;  // src: GUESS (high) (loop continuation flag)
     do {
-        Struct_1414bb2c0_entry* obj = 0;  // src: GUESS (medium) (current pending object)
+        BSScript__Object* obj = 0;  // src: GUESS (medium) (current pending object)
         if (index >= self_->objectsAwaitingReset.size || (BSPrecisionTimer_GetTimer() - startTicks > budgetTicks)) {
             hasMore = false;
         } else {
             hasMore = true;
-            Struct_1414bb2c0_entry* entry = (Struct_1414bb2c0_entry*)((char**)self_->objectsAwaitingReset.data)[index];  // src: GUESS (medium) (array element)
+            BSScript__Object* entry = (BSScript__Object*)((char**)self_->objectsAwaitingReset.data)[index];  // src: GUESS (medium) (array element)
             if (entry != obj) {
-                Struct_1414bb2c0_entry* prevObj = obj;  // src: GUESS (medium) (previous object to release)
+                BSScript__Object* prevObj = obj;  // src: GUESS (medium) (previous object to release)
                 obj = entry;
                 if (entry)
                     BSScript_Object_IncRef(entry);
@@ -146,7 +137,7 @@ void BSScript__Internal__VirtualMachine::ProcessPendingObjects(float budgetScale
                     releaseObj(prevObj);
             }
             if (obj) {
-                if (obj->lockStructure & ~1ull) {
+                if (((unsigned long long)obj->lockStructure) & ~1ull) {
                     ++index;
                 } else {
                     void* typeInfo = BSScript_Object_GetHandle(obj);

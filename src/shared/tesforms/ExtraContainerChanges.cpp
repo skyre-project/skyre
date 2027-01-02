@@ -9,7 +9,6 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140181340  name: ExtraContainerChanges::~ExtraContainerChanges  // src: LE_MAP (??1ExtraContainerChanges@@UAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 4.6 above the next one)
-// ExtraContainerChanges dtor body: reset vtable, free owned ptr at +0x10 (size 0x20), set BSExtraData vtable.
 void** ExtraContainerChanges::Destruct() {
     SKD_FN(140181340);
     InventoryChanges* owned = (InventoryChanges*)(((void**)this)[2]);  // src: GUESS (medium) owned pointer at +0x10
@@ -25,7 +24,7 @@ void** ExtraContainerChanges::Destruct() {
 }
 
 // sub_14018ef60  name: ExtraContainerChanges::~ExtraContainerChanges  // src: COMMONLIB (vtable slot 0x0: ~ExtraContainerChanges() override)
-// sub_14018ef60: ExtraContainerChanges dtor (vtable reset, release owned ptr, optional free of this); returns this
+// sub_14018ef60: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraContainerChanges* ExtraContainerChanges::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018ef60);
     InventoryChanges* inventoryChanges = this->changes;  // src: GUESS (medium) (field at +0x10 released in dtor)

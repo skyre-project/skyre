@@ -39,7 +39,7 @@ extern "C" long long bhkRefObject_SetReferencedObject(bhkRefObject* self, hkRefe
 // sub_141082a20: TLS-tagged (0x2F) scope; if a2, release/clear *(a1+0x18) via heap helpers.
 typedef unsigned long long u64;
 // sub_1402f9520  name: bhkSerializable::~bhkSerializable  // src: COMMONLIB (vtable slot 0x0: ~bhkSerializable() override)
-// sub_1402f9520: call sub_1410828c0; if (deleteFlags & 1) call sub_1415a743c(a1, 0x20); return a1.
+// sub_1402f9520: Destroys the object; the caller's flag says whether its memory is freed too.
 long long bhkSerializable::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9520);
     this->Destruct();

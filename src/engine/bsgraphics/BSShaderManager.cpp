@@ -1,6 +1,8 @@
 // BSShaderManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSShaderManager.h
 #include "types/BSShaderManager.h"
+#include "types/NiNode.h"
+#include "types/TemporalAAPass.h"
 #include "types/NiObject.h"
 #include "types/BSFadeNode.h"
 #include "skd_ints.h"
@@ -32,13 +34,6 @@ struct Struct_14101d750_a0 {
 };
 }
 
-namespace {
-// Struct_14101e360_BSImagespaceShaderISTemporalAA: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14101e360_BSImagespaceShaderISTemporalAA {
-    unsigned char _pad_0[0x18];
-    signed char unk18;  // 18
-};
-}
 struct NiObject;
 extern "C" unsigned int sub_1414ed030(NiObject* self, void* valuePtr /* src: GUESS (medium) */);
 // Opaque_14101d750_self: an object the code only passes on; src: SHAPE (class not known)
@@ -332,8 +327,6 @@ struct Struct_1414ecbb0_unk00_2 {
 };
 static_assert(sizeof(Struct_1414ecbb0_unk00_2) == 0x18, "Struct_1414ecbb0_unk00_2 layout");
 }
-// Opaque_1414ecbb0_childObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ecbb0_childObj;
 namespace {
 struct Struct_1414ecbb0_linked;
 }
@@ -353,18 +346,6 @@ struct Struct_1414ecbb0_linked {
     float afForcedDarkness;  // FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ecbb0_linked) == 0x100, "Struct_1414ecbb0_linked layout");
-}
-namespace {
-// Struct_1414ecbb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ecbb0_self {
-    Struct_1414ecbb0_unk00* unk00;  // 00
-    unsigned char _pad_8[0x110];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1414ecbb0_self) == 0x128, "Struct_1414ecbb0_self layout");
 }
 extern "C" char DAT_1433d49d8[];
 extern "C" char DAT_1433d4a10[];
@@ -580,7 +561,7 @@ void BSShaderManager::GenerateNormalizationCubeMap(void* self__p) {
 void BSShaderManager::SetFlatAmbientColor(void* self__p) {
     SKD_FN(14101e360);
     Struct_14101e360_self* self = (Struct_14101e360_self*)self__p;
-    if (*(char*)&((Struct_14101e360_BSImagespaceShaderISTemporalAA*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA)->unk18) {
+    if (*(char*)&((TemporalAAPass*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA)->isEnabled) {
         unsigned int jitterIndex = (self->jitterIndex + 1) & 7;  // src: GUESS (high) 8-entry wrap via & 7
         self->jitterIndex = jitterIndex;
         float jitterX = ((float*)(((Struct_14101e360_self_2*)self)->jitterOffsetsX))[jitterIndex];  // src: GUESS (medium) x table entry
@@ -883,8 +864,8 @@ unsigned BSShaderManager::SetLoadedRange(int* rect /* src: GUESS (medium) */) {
 // static
 long long BSShaderManager::RecursiveSetForcedDarkness(NiAVObject* apObj /* src: FO4_PDB */ /* name src: FO4_PDB */, float afForcedDarkness /* name src: FO4_PDB */) {
     SKD_FN(1414ecbb0);
-    Struct_1414ecbb0_self* self = (Struct_1414ecbb0_self*)apObj;  // src: GUESS (medium)
-    Struct_1414ecbb0_child* child = (Struct_1414ecbb0_child*)(*(void* (**)(void*))((char*)(self->unk00)->unk38))(self);  // src: GUESS (medium)
+    NiNode* self = (NiNode*)apObj;  // src: GUESS (medium)
+    Struct_1414ecbb0_child* child = (Struct_1414ecbb0_child*)(*(void* (**)(void*))((char*)((*(Struct_1414ecbb0_unk00 **)self))->unk38))(self);  // src: GUESS (medium)
     if (child) {
         Struct_1414ecbb0_linked* linked = child->linked;  // src: GUESS (medium)
         if (linked) {
@@ -897,12 +878,12 @@ long long BSShaderManager::RecursiveSetForcedDarkness(NiAVObject* apObj /* src: 
     long long childCount = (long long)((NiAVObject*)self)->AsNode();  // src: GUESS (low)
     if (childCount) {
         unsigned int i = 0;  // src: GUESS (high)
-        if ((unsigned short)i < self->childCount) {
+        if ((unsigned short)i < self->children.freeIdx) {
             do {
-                Opaque_1414ecbb0_childObj* childObj = (Opaque_1414ecbb0_childObj*)*(void**)((char*)self->children + i * 8);  // src: GUESS (medium)
+                NiAVObject* childObj = (NiAVObject*)*(void**)((char*)self->children.data + i * 8);  // src: GUESS (medium)
                 if (childObj)
-                    BSShaderManager_RecursiveSetForcedDarkness((NiAVObject*)childObj, afForcedDarkness);
-                childCount = self->childCount;
+                    BSShaderManager_RecursiveSetForcedDarkness(childObj, afForcedDarkness);
+                childCount = self->children.freeIdx;
                 i = (unsigned int)(i + 1);
             } while (i < (unsigned int)childCount);
         }

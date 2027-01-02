@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESSpellCastEvent;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__SpellCastArguments;
 
 struct _A0x025735f6__SpellCastArguments_vtbl {
@@ -28,10 +30,10 @@ struct _A0x025735f6__SpellCastArguments : public BSScript__IFunctionArguments {
 
     // flat union member was: const _A0x025735f6__SpellCastArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* virtualMachine;                     // 10  // src: GUESS (confidence: high) (constructed from the VM and used to bind the form to a variable)
+    TESSpellCastEvent* event;                 // 08  // src: GUESS (confidence: high) (its form id at 08 is the spell)
+    BSScript__IVirtualMachine* virtualMachine;// 10  // src: GUESS (confidence: high) (constructed from the VM and used to bind the form to a variable)
 };
 
 static_assert(sizeof(_A0x025735f6__SpellCastArguments) == 0x18, "_A0x025735f6__SpellCastArguments layout");
-static_assert(offsetof(_A0x025735f6__SpellCastArguments, unk08) == 0x08, "_A0x025735f6__SpellCastArguments layout");
+static_assert(offsetof(_A0x025735f6__SpellCastArguments, event) == 0x08, "_A0x025735f6__SpellCastArguments layout");
 static_assert(offsetof(_A0x025735f6__SpellCastArguments, virtualMachine) == 0x10, "_A0x025735f6__SpellCastArguments layout");

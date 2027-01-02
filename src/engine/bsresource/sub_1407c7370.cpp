@@ -8,21 +8,12 @@
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct BSResourceNiBinaryStream;
 struct MemoryManager;
 
-namespace {
-// Struct_1407c7370_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c7370_mem {
-    unsigned char _pad_0[0x10];
-    unsigned char responseMap[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407c7370_mem) == 0x18, "Struct_1407c7370_mem layout");
-}
-
 typedef uint32_t u32;
-struct ScatterTable;
 struct RefTarget;
 struct RCObj;
 
@@ -38,7 +29,6 @@ extern "C" char* StripTrailingWhitespace(void* str);  // 140ce7730
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
 extern "C" bool sub_1407c8730(void* self, void* a2, void* a3);
 extern "C" long long sub_1407c8800(void* self, const void* key, void* out);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSTScatterTable_InsertOrAssign_c7cb0(void* self, void* keyPtr, void* valPtr);  // 1407c7cb0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long BSTHashMap_ctor(void* dst, void* src);  // 1407c7eb0
@@ -62,21 +52,6 @@ struct RCObj {
     volatile long ctrl;
 };
 
-struct ScatterEntry {
-    const char* key;
-    RefTarget* val;
-    ScatterEntry* next;
-};
-
-struct ScatterTable {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    void* sentinel;
-    uint64_t unk18;
-    ScatterEntry* entries;
-};
 
 namespace {
 struct PathBuf {
@@ -120,10 +95,10 @@ extern "C" uint8_t sub_1407c7370(const void** srcName /* src: GUESS (medium) */,
         if (isValid(reader)) {
             struct {
                 uint64_t unk58;
-                ScatterTable table;
+                clib::BSTScatterTableBody table;
             } mapWrap;  // src: GUESS (medium)
             *reinterpret_cast<uint64_t*>(&mapWrap.table.capacity) = 0;
-            mapWrap.table.freeOffset = 0;
+            mapWrap.table.good = 0;
             mapWrap.table.sentinel = g_BSResponse_LoadTable_data;
             mapWrap.table.entries = nullptr;
 
@@ -150,25 +125,14 @@ extern "C" uint8_t sub_1407c7370(const void** srcName /* src: GUESS (medium) */,
                             if (static_cast<uint8_t>(sub_1407c8800(g_pBSTObjectDictionary_2, &valStr, &foundObj))) {
                                 RefTarget* existing = nullptr;  // src: GUESS (medium)
                                 RefTarget* existingSpill = nullptr;  // src: GUESS (medium)
-                                unsigned hash = 0;  // src: GUESS (medium)
-                                BSCRC32_CRC_8Bytes(&hash, reinterpret_cast<unsigned long long>(keyStr));
-                                if (mapWrap.table.entries) {
-                                    ScatterEntry* entry = &mapWrap.table.entries[hash & (mapWrap.table.capacity - 1)];  // src: GUESS (medium)
-                                    if (entry->next) {
-                                        while (entry->key != keyStr) {
-                                            entry = entry->next;
-                                            if (entry == mapWrap.table.sentinel)
-                                                goto insert_entry;
-                                        }
-                                        RefTarget* v = entry->val;  // src: GUESS (low)
-                                        if (v) {
-                                            existing = v;
-                                            _InterlockedIncrement(&v->refCount);
-                                            existingSpill = v;
-                                        }
+                                RefTarget* v;  // src: GUESS (low)
+                                if (hash_map::TableOf<uint64_t, RefTarget*>(mapWrap.table).Find(reinterpret_cast<unsigned long long>(keyStr), v)) {
+                                    if (v) {
+                                        existing = v;
+                                        _InterlockedIncrement(&v->refCount);
+                                        existingSpill = v;
                                     }
                                 }
-                            insert_entry:
                                 BSTScatterTable_InsertOrAssign_c7cb0(&mapWrap.table, &keyStr, &foundObj);
                                 if (existing && _InterlockedExchangeAdd(&existing->refCount, -1) == 1) {
                                     ((PolymorphicObject*)existingSpill)->DeletingDtor(1);
@@ -187,7 +151,7 @@ extern "C" uint8_t sub_1407c7370(const void** srcName /* src: GUESS (medium) */,
             if (mem) {
                 mem->_refCount = 0;
                 *reinterpret_cast<void**>(mem) = &vtbl_141937b18;
-                BSTHashMap_ctor(((Struct_1407c7370_mem*)mem)->responseMap, &mapWrap.unk58);
+                BSTHashMap_ctor(&mem->unk10, &mapWrap.unk58);
                 mem->backupResponse = backupResp;
                 if (backupResp)
                     _InterlockedIncrement(&backupResp->refCount);

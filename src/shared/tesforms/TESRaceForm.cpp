@@ -65,7 +65,7 @@ TESRace* TESRaceForm::InitComponent(TESForm* form /* src: GUESS (medium) */) {
 }
 
 // sub_1401ef910  name: TESRaceForm::~TESRaceForm  // src: COMMONLIB (vtable slot 0x0: ~TESRaceForm() override)
-// BaseFormComponent scalar deleting dtor: set vptr, conditionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESRaceForm* TESRaceForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401ef910);
     *(void**)this = BaseFormComponent_vftable;

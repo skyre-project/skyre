@@ -63,9 +63,8 @@ void ScriptVariable::Load(TESFile* apFile /* name src: FO4_PDB */) {
 // Copies a 0x18-byte settings record and assigns its embedded string (or the Default global when null).
 void* ScriptVariable::Construct_1403874b0(void* other__p) {
     SKD_FN(1403874b0);
-    Struct_1403874b0_dst* self /* src: GUESS (medium) */ = (Struct_1403874b0_dst*)this;
     Struct_1403874b0_in* other /* src: GUESS (medium) */ = (Struct_1403874b0_in*)other__p;
-    Struct_1403874b0_dst* dst = self;  // src: GUESS (medium)
+    Struct_1403874b0_dst* dst = (Struct_1403874b0_dst*)this;  // src: GUESS (medium)
     Struct_1403874b0_in* in = other;  // src: GUESS (medium)
     dst->variableID = 0;
     dst->storedValue = 0;
@@ -81,5 +80,5 @@ void* ScriptVariable::Construct_1403874b0(void* other__p) {
     if (srcText)
         src = srcText;
     BSString_Set_0d710(text, src, 0);
-    return self;
+    return this;
 }

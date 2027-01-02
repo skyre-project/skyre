@@ -1,6 +1,7 @@
 // name: SyncCharacterFromSaveFile_Execute  // src: EXE (script command table entry 142094ca0 "SyncCharacterFromSaveFile": its execute function)
 // sub_14037f730: friend/henchman feature command; validates state, fills buffer via sub_140344ca0, iterates the character data file list.
 #include "types/PlayerCharacter.h"
+#include "types/_nested.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -13,17 +14,6 @@ struct BGSSaveLoadManager;
 struct TESForm;
 struct TESObjectREFR;
 struct PlayerCharacter;
-
-namespace {
-// Struct_14037f730_charDataList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14037f730_charDataList {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14037f730_charDataList) == 0x18, "Struct_14037f730_charDataList layout");
-}
 
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_143223e60;
@@ -65,10 +55,10 @@ extern "C" char sub_14037f730(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     listSpec[0] = -1;
     listSpec[1] = 1;
     BGSSaveLoadManager_WriteSaveFile((BGSSaveLoadManager*)pSaveLoadManager, listSpec);
-    Struct_14037f730_charDataList* charDataList = (Struct_14037f730_charDataList*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (low)
-    long long entryCount = charDataList->entryCount;
+    clib::BSTArray<void>* charDataList = (clib::BSTArray<void>*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (low)
+    long long entryCount = charDataList->size;
     if (entryCount) {
-        long long** entry = (long long**)charDataList->entries;
+        long long** entry = (long long**)charDataList->data;
         long long** end = entry + entryCount;
         argv[0] = (long long)paramBuf;
         argv[1] = (long long)&keyForm;

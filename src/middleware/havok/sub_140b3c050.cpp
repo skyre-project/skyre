@@ -2,20 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkpGroupFilter-style constructor: base ctor, 5 vptr stores, 0x20-dword fill, returns this
 #include "types/hkpGroupFilter.h"
+#include "types/hkpShapeCollectionFilter.h"
+#include "types/hkpRayShapeCollectionFilter.h"
+#include "types/hkpRayCollidableFilter.h"
+#include "types/hkpCollidableCollidableFilter.h"
 #include "global_names.h"
 
-namespace {
-// Struct_140b3c050_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b3c050_a1 {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* hkpGroupFilterVtbl;                        // 10  src: GUESS (medium)
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-};
-static_assert(sizeof(Struct_140b3c050_a1) == 0x30, "Struct_140b3c050_a1 layout");
-}
 extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
 extern "C" char DAT_1419e72f0[];
 extern "C" char DAT_1419e7320[];
@@ -29,10 +21,10 @@ extern "C" hkpGroupFilter* sub_140b3c050(hkpGroupFilter* self) {
     (*(void**)self) = hkpGroupFilter_vftable;
     unsigned* cursor = &self->collisionLookupTable[0];
     unsigned remaining = 0x20;
-    ((Struct_140b3c050_a1*)self)->hkpGroupFilterVtbl = hkpGroupFilter_vftable_10;
-    ((Struct_140b3c050_a1*)self)->unk18 = hkpGroupFilter_vftable_18;
-    ((Struct_140b3c050_a1*)self)->unk20 = hkpGroupFilter_vftable_20;
-    ((Struct_140b3c050_a1*)self)->unk28 = hkpGroupFilter_vftable_28;
+    (*(void **)&static_cast<hkpCollidableCollidableFilter&>(*(self))) = hkpGroupFilter_vftable_10;
+    (*(void **)&static_cast<hkpShapeCollectionFilter&>(*(self))) = hkpGroupFilter_vftable_18;
+    (*(void **)&static_cast<hkpRayShapeCollectionFilter&>(*(self))) = hkpGroupFilter_vftable_20;
+    (*(void **)&static_cast<hkpRayCollidableFilter&>(*(self))) = hkpGroupFilter_vftable_28;
     while (remaining) {
         *cursor++ = 0xFFFFFFFFu;
         --remaining;

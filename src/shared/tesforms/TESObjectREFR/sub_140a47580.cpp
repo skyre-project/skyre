@@ -1,6 +1,7 @@
 // name: Papyrus_ObjectReference_PlayGamebryoAnimation  // src: EXE (Papyrus native registration "ObjectReference"."PlayGamebryoAnimation")
 // Plays a named animation on a 3D object's animation controller; on failure reports via sub_1409cf6e0 and returns 0.
 #include "types/NiTimeController.h"
+#include "types/NiControllerManager.h"
 #include "types/NiAVObject.h"
 #include "types/NiControllerSequence.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
@@ -44,26 +45,6 @@ struct Struct_140a47580_node {
 static_assert(sizeof(Struct_140a47580_node) == 0x18, "Struct_140a47580_node layout");
 }
 
-namespace {
-// Struct_140a47580_activeMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a47580_activeMgr {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned short flags;  // 10  src: GUESS (low) (field of NiControllerManager)
-    unsigned char _pad_12[0x3E];
-    void* sequences;  // 50  src: GUESS (medium)
-    unsigned char _pad_58[0x2];
-    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
-    unsigned char _pad_5C[0x20];
-    unsigned int tableCapacity;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* table;  // 98  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140a47580_activeMgr) == 0xA0, "Struct_140a47580_activeMgr layout");
-}
-
 struct VObj;
 
 extern "C" char DAT_14331dd58[];
@@ -89,7 +70,7 @@ extern "C" char sub_140a47580(BSScript__Internal__VirtualMachine* owner /* src: 
     char* animMgr;  // src: GUESS (medium)
     Struct_140a47580_entry* entry;  // src: GUESS (low)
     char found;  // src: GUESS (low)
-    Struct_140a47580_activeMgr* activeMgr;  // src: GUESS (medium)
+    NiControllerManager* activeMgr;  // src: GUESS (medium)
     NiControllerSequence* seq;  // src: GUESS (medium)
     unsigned i;  // src: GUESS (high)
 
@@ -117,7 +98,7 @@ extern "C" char sub_140a47580(BSScript__Internal__VirtualMachine* owner /* src: 
     }
     activeMgr = 0;
     if (found)
-        activeMgr = (Struct_140a47580_activeMgr*)animMgr;
+        activeMgr = (NiControllerManager*)animMgr;
     if (!activeMgr) {
         errMsg = "has no animation controller manager and cannot have an animation played on it";
         goto L26;
@@ -126,14 +107,14 @@ extern "C" char sub_140a47580(BSScript__Internal__VirtualMachine* owner /* src: 
     BSFixedString_ctor_b1040(animName, animNameArg);
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)animName[0]);
     {
-        char* table = (char*)activeMgr->table;  // src: GUESS (medium)
+        char* table = (char*)activeMgr->stringMap.entries;  // src: GUESS (medium)
         if (table) {
-            unsigned idx = hash & (activeMgr->tableCapacity - 1);  // src: GUESS (medium)
+            unsigned idx = hash & (activeMgr->stringMap.capacity - 1);  // src: GUESS (medium)
             Struct_140a47580_node* node = (Struct_140a47580_node*)(table + (unsigned long long)idx * 24);  // src: GUESS (medium)
             if (node->next) {
                 while (node->key != animName[0]) {
                     node = (Struct_140a47580_node*)node->next;
-                    if ((void**)node == (void**)activeMgr->sentinel) goto L17;
+                    if ((void**)node == (void**)activeMgr->stringMap.sentinel) goto L17;
                 }
                 seq = (NiControllerSequence*)node->seq;
             }
@@ -148,8 +129,8 @@ L17:
     }
     // Clear the animation-update flag on the owner before rebinding the sequence.
     self->AddChange(0x10000000u);
-    for (i = 0; i < activeMgr->sequenceCount; ++i) {
-        void** arr = (void**)activeMgr->sequences;  // src: GUESS (medium)
+    for (i = 0; i < activeMgr->sequenceArray.freeIdx; ++i) {
+        void** arr = (void**)activeMgr->sequenceArray.data;  // src: GUESS (medium)
         void** item = (void**)arr[i];  // src: GUESS (medium)
         if (_stricmp((const char*)item[2], animGroupInfo)) {
             ((void (*)(void*, float, void*))(*(TESForm_vtbl**)item)->SaveObjectBound)(item, 0.0f, 0);

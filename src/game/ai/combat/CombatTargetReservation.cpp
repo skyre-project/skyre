@@ -1,6 +1,7 @@
 // CombatTargetReservation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetReservation.h
 #include "types/CombatTargetReservation.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <math.h>
 #include <intrin.h>
@@ -11,15 +12,7 @@
 #include "types/CombatTargetLocation.h"
 #include "global_names.h"  // global names
 #include "types/Struct_14085bcc0.h"
-namespace {
-// Struct_14085aad0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085aad0_target {
-    unsigned char _pad_0[0x10];
-    unsigned int ownerHandle;  // 10  src: GUESS (low) (field of CombatTargetLocation)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14085aad0_target) == 0x18, "Struct_14085aad0_target layout");
-}
+#include "round_down.h"
 struct IAllocatorFunctor;
 struct ScrapArray;
 extern "C" void CombatTargetReservationUtilities_ClearReservation(char* self, unsigned int idx);  // 14085f090
@@ -110,15 +103,6 @@ __forceinline float WrapTwoPi(float val) {
 }
 // Opaque_14085b170_nullTarget: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14085b170_nullTarget;
-namespace {
-// Struct_14085b170_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085b170_t {
-    unsigned char _pad_0[0x10];
-    int ownerHandle;  // 10  src: GUESS (low) (field of CombatTargetLocation)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14085b170_t) == 0x18, "Struct_14085b170_t layout");
-}
 namespace {
 struct IAllocatorFunctor_14085b170;
 struct ScrapArray_14085b170;
@@ -225,15 +209,6 @@ struct Struct_14085b510_rec {
 static_assert(sizeof(Struct_14085b510_rec) == 0x18, "Struct_14085b510_rec layout");
 }
 namespace {
-// Struct_14085b510_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14085b510_req {
-    unsigned char _pad_0[0x18];
-    float angleAngle;                        // 18  src: GUESS (low) (field of CombatTargetLocation)
-    float angleWidth;                        // 1C  src: GUESS (low) (field of CombatTargetLocation)
-};
-static_assert(sizeof(Struct_14085b510_req) == 0x20, "Struct_14085b510_req layout");
-}
-namespace {
 // Struct_14085b510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085b510_self {
     unsigned char _pad_0[0x8];
@@ -252,15 +227,6 @@ struct Functor {
     char* vft;
     char* data;
 };
-}
-namespace {
-// Struct_14085b750_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085b750_owner {
-    unsigned char _pad_0[0x10];
-    unsigned int ownerHandle;  // 10  src: GUESS (low) (field of CombatTargetLocation)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14085b750_owner) == 0x18, "Struct_14085b750_owner layout");
 }
 namespace {
 struct SectorEntry_14085b750 {
@@ -298,16 +264,6 @@ struct ScrapArray_14085b750 {
         BSTArrayBase_dtor_e0ca0();
     }
 };
-}
-namespace {
-// Struct_14085b980_arrHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085b980_arrHeader {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14085b980_arrHeader) == 0x18, "Struct_14085b980_arrHeader layout");
 }
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" void* vtbl_1417e16e8[];
@@ -354,26 +310,13 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 // sub_14085b4b0: linear search of 0x18-byte entries (key at +0x10); calls sub_14085f280(this+8) on hit; returns count==0
 extern "C" void MergeAngularSectors(void* arr, unsigned int index);  // 14085f280
 namespace {
-struct Struct_14085bcc0_entry;
-}
-namespace {
 // Struct_14085bcc0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085bcc0_unk08_el {
     unsigned char _pad_0[0x10];
-    Struct_14085bcc0_entry* location;  // 10  src: GUESS (medium)
+    CombatTargetLocation* location;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085bcc0_unk08_el) == 0x18, "Struct_14085bcc0_unk08_el layout");
 }
-namespace {
-// Struct_14085bcc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14085bcc0_entry {
-    unsigned char _pad_0[0x10];
-    unsigned int ownerHandle;  // 10  src: GUESS (low) (field of CombatTargetLocation)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14085bcc0_entry) == 0x18, "Struct_14085bcc0_entry layout");
-}
-
 // sub_14085aad0  name: CombatTargetReservation::FindTargetReservations  // src: FO4_PDB (?FindTargetReservations@CombatTargetReservation@@QEBA_NV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@IAEAV?$BSScrapArray@VCombatTargetLocationAngle@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 10.8)
 // sub_14085aad0: builds angular sector intervals in a BSScrapArray
 bool CombatTargetReservation::FindTargetReservations(unsigned int* targetIdPtr /* src: GUESS (medium) */, unsigned int sectorCount /* src: GUESS (medium) */, void* outArray__p) {
@@ -399,7 +342,7 @@ bool CombatTargetReservation::FindTargetReservations(unsigned int* targetIdPtr /
     unsigned int count = tempArr.base.size;  // src: GUESS (medium)
     if (count != 0) {
         while (true) {
-            Struct_14085aad0_target* target = (Struct_14085aad0_target*)tempArr.data[idx].target;  // src: GUESS (medium)
+            CombatTargetLocation* target = (CombatTargetLocation*)tempArr.data[idx].target;  // src: GUESS (medium)
             if (target && target->ownerHandle == targetId) {
                 CombatTargetReservationUtilities_ClearReservation((char*)&tempArr, idx);
                 count = tempArr.base.size;
@@ -441,10 +384,7 @@ bool CombatTargetReservation::FindTargetReservations(unsigned int* targetIdPtr /
                 int startIdx = minTrunc;  // src: GUESS (medium)
 
                 float maxScaled = (entry->maxAngle * countF) * 0.15915494f;  // src: GUESS (medium)
-                float maxTrunc = (float)(int)maxScaled;  // src: GUESS (medium)
-                if (maxScaled - maxTrunc < 0.0f) {
-                    maxTrunc -= 1.0f;
-                }
+                float maxTrunc = RoundDown(maxScaled);  // src: GUESS (medium)
                 int endIdx = maxTrunc;  // src: GUESS (medium)
 
                 int curIdx = startIdx - (int)sectorCount;  // src: GUESS (medium)
@@ -506,7 +446,7 @@ void* CombatTargetReservation::ReserveTarget(int* targetIdPtr /* src: GUESS (med
     AngleEntry* data = arr.data;  // src: GUESS (high)
     if (count) {
         while (true) {
-            Struct_14085b170_t* t = (Struct_14085b170_t*)data[idx].target;
+            CombatTargetLocation* t = (CombatTargetLocation*)data[idx].target;
             if (t && t->ownerHandle == targetId) {
                 CombatTargetReservationUtilities_ClearReservation(reinterpret_cast<char*>(&arr), idx);
                 count = arr.base.size;
@@ -605,9 +545,9 @@ void* CombatTargetReservation::ReserveTarget(int* targetIdPtr /* src: GUESS (med
 char CombatTargetReservation::ReserveTarget_14085b510(void* a2__p) {
     SKD_FN(14085b510);
     Struct_14085b510* owner /* src: GUESS (medium) */ = (Struct_14085b510*)this;
-    Struct_14085b510_req* request = (Struct_14085b510_req*)a2__p;
+    CombatTargetLocation* request = (CombatTargetLocation*)a2__p;
     Struct_14085b510* self = owner;  // src: GUESS (medium) record-array owner
-    Struct_14085b510_req* req = request;  // src: GUESS (medium) query record
+    CombatTargetLocation* req = request;  // src: GUESS (medium) query record
     unsigned count = self->sectorCount;  // src: GUESS (high) loop bound
     unsigned idx = 0;  // src: GUESS (high) loop index
     if (!count) {
@@ -655,7 +595,7 @@ char CombatTargetReservation::ReserveTarget_14085b510(void* a2__p) {
             }
             float absDelta = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(delta), _mm_load_ss((float*)kMask_AllA)));  // src: GUESS (medium) |delta|
             if ((rec->arcWidth - (absDelta + absDelta)) > req->angleWidth) {
-                ((void (*)(void* a1, CombatTargetLocation* request, unsigned int idx))CombatTargetReservation_ReserveArc)(owner, (CombatTargetLocation*)request, idx);
+                ((void (*)(void* a1, CombatTargetLocation* request, unsigned int idx))CombatTargetReservation_ReserveArc)(owner, request, idx);
                 return 1;
             }
         }
@@ -681,7 +621,7 @@ char CombatTargetReservation::GetUnreservedAngle(uint32_t* targetId /* src: GUES
         goto compute_default;
 
     while (true) {
-        Struct_14085b750_owner* owner = (Struct_14085b750_owner*)entries[idx].owner;  // src: GUESS (medium)
+        CombatTargetLocation* owner = (CombatTargetLocation*)entries[idx].owner;  // src: GUESS (medium)
         if (owner && owner->ownerHandle == target)
             break;
         if (++idx >= count)
@@ -766,8 +706,8 @@ check_existing:
 void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(14085b980);
     Struct_14085b510* owner /* src: GUESS (medium) */ = (Struct_14085b510*)this;  // src: GUESS (confidence: medium) (read off the code: entry -> CombatTargetLocation)
-    Struct_14085b980_arrHeader* arrHeader = (Struct_14085b980_arrHeader*)&owner->sectors;  // BSTArray header at +8 (src: GUESS (low))
-    IntervalEntry* data = (IntervalEntry*)arrHeader->entries;  // src: GUESS (low)
+    clib::BSTArray<void>* arrHeader = (clib::BSTArray<void>*)&owner->sectors;  // BSTArray header at +8 (src: GUESS (low))
+    IntervalEntry* data = (IntervalEntry*)arrHeader->data;  // src: GUESS (low)
     float oldC = data[index].c;  // src: GUESS (medium)
     float oldD = data[index].d;  // src: GUESS (medium)
 
@@ -796,8 +736,8 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
 
         unsigned int nextIdx = index + 1;  // src: GUESS (medium)
         AllocFunctor fn(((char*)arrHeader));  // src: GUESS (low)
-        if (BSTArrayBase_InsertUninitialized(&arrHeader->entryCount, &fn.vftbl, arrHeader->entries /* src: GUESS (low) */, arrHeader->capacity, nextIdx, 0x18)) {
-            ((IntervalEntry*)arrHeader->entries)[nextIdx] = ins;
+        if (BSTArrayBase_InsertUninitialized(&arrHeader->size, &fn.vftbl, arrHeader->data /* src: GUESS (low) */, arrHeader->capacity, nextIdx, 0x18)) {
+            ((IntervalEntry*)arrHeader->data)[nextIdx] = ins;
         }
     }
 
@@ -812,8 +752,8 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
         ins.ptr = nullptr;
 
         AllocFunctor fn(((char*)arrHeader));  // src: GUESS (low)
-        if (BSTArrayBase_InsertUninitialized(&arrHeader->entryCount, &fn.vftbl, arrHeader->entries /* src: GUESS (low) */, arrHeader->capacity, index, 0x18)) {
-            ((IntervalEntry*)arrHeader->entries)[index] = ins;
+        if (BSTArrayBase_InsertUninitialized(&arrHeader->size, &fn.vftbl, arrHeader->data /* src: GUESS (low) */, arrHeader->capacity, index, 0x18)) {
+            ((IntervalEntry*)arrHeader->data)[index] = ins;
         }
     }
 }
@@ -862,7 +802,7 @@ long long CombatTargetReservation::ClearReservation(Struct_14085bcc0* table /* s
     (void)ctx;
     if (count) {
         for (;;) {
-            Struct_14085bcc0_entry* entry = ((Struct_14085bcc0_unk08_el*)table->entries)[(unsigned long long)index].location;  // src: GUESS (medium)
+            CombatTargetLocation* entry = ((Struct_14085bcc0_unk08_el*)table->entries)[(unsigned long long)index].location;  // src: GUESS (medium)
             if (entry) {
                 keyVal = *key;
                 // match on the entry's 32-bit key field

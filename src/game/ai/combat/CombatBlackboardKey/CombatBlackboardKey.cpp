@@ -6,6 +6,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/TESForm.h"
+#include "combat_blackboard_keys.h"
 #include "global_names.h"  // global names
 #include "types/CombatBlackboardKeyBase.h"
 
@@ -34,25 +35,6 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void CombatBlackboardKeyBase_dtor(void** a);  // 140810230
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141949a60[];
-extern "C" char DAT_1420b96e8[];
-extern "C" char DAT_1420b96e4[];
-extern "C" char DAT_143254340[];
-extern "C" volatile int DAT_1432543a0;
-extern "C" long long DAT_14325434c;
-extern "C" int DAT_143254354;
-extern "C" void* DAT_143254358;
-extern "C" long long DAT_143254368;
-extern "C" long long DAT_14325437c;
-extern "C" int DAT_143254384;
-extern "C" void* DAT_143254388;
-extern "C" long long DAT_143254398;
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_1417a12e0(void);
-extern "C" long long CombatBlackboardKey_ctor_108f0(char* self, CombatBlackboardKey* source);  // 1408108f0
 extern "C" char DAT_141954090[];
 extern "C" void AITimeStamp_SaveGame(float* p, BGSSaveGameBuffer* s);  // 140736f90
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -91,26 +73,8 @@ CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_AITimer(unsigned int flag
 // alloc tag 0x74) run the thread-safe static init of the shared registry table and register this key in it.
 CombatBlackboardKey* CombatBlackboardKey::Construct_14084c6c0(Opaque_14084c6c0_name* name /* src: GUESS (medium) */) {
     SKD_FN(14084c6c0);
-    (*(void**)this) = CombatBlackboardKey_AITimer_vftable;
-    BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
-    AutoMemContext tag(MC_AI_COMBAT);
-    if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
-        crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
-        if (CombatBlackboardKey_ctor_f3270_guard == -1) {
-            CombatBlackboardKey_ctor_f3270_static_qword = 0;
-            CombatBlackboardKey_ctor_f3270_static_int = 0;
-            CombatBlackboardKey_ctor_f3270_static_ptr = CombatBlackboardKey_ctor_f3270_static_data_2;
-            CombatBlackboardKey_ctor_f3270_static_ptr_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_qword_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_int_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_ptr_3 = CombatBlackboardKey_ctor_f3270_static_data;
-            CombatBlackboardKey_ctor_f3270_static_ptr_4 = 0;
-            crt_atexit(dtor_1417a12e0);
-            crt_Init_thread_footer((int*)&CombatBlackboardKey_ctor_f3270_guard);
-        }
-    }
-    CombatBlackboardKey_ctor_108f0(g_CombatBlackboardKey, this);  // src: GUESS (low)
-    return this;  // src: GUESS (low)
+    ((BlackboardKey*)this)->BlackboardKey::BlackboardKey((const char*)name, CombatBlackboardKey_AITimer_vftable);
+    return this;
 }
 
 // sub_140855860  name: CombatBlackboardKey<AITimeStamp>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBlackboardKeyBase; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
@@ -125,32 +89,12 @@ CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_AITimeStamp(unsigned int 
 }
 
 // sub_140857c60  name: CombatBlackboardKey::CombatBlackboardKey  // src: GUESS (confidence: high) (stores vtable at self, inits name at +8, registers key in static table; folder is the class)
-// sub_140857c60: cloned from sub_14084c6c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140857c60: ctor for CombatBlackboardKey<AITimer>: store vtable, init the name string at +8, then (under
 // alloc tag 0x74) run the thread-safe static init of the shared registry table and register this key in it.
 CombatBlackboardKey* CombatBlackboardKey::Construct_140857c60(Opaque_140857c60_name* name /* src: GUESS (medium) */) {
     SKD_FN(140857c60);
-    *((void**)this) = CombatBlackboardKey_AITimeStamp_vftable;
-    BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
-    AutoMemContext tag(MC_AI_COMBAT);
-    // one-time init of the shared registry table, guarded by DAT_1432543a0
-    if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
-        crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
-        if (CombatBlackboardKey_ctor_f3270_guard == -1) {
-            CombatBlackboardKey_ctor_f3270_static_qword = 0;
-            CombatBlackboardKey_ctor_f3270_static_int = 0;
-            CombatBlackboardKey_ctor_f3270_static_ptr = CombatBlackboardKey_ctor_f3270_static_data_2;
-            CombatBlackboardKey_ctor_f3270_static_ptr_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_qword_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_int_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_ptr_3 = CombatBlackboardKey_ctor_f3270_static_data;
-            CombatBlackboardKey_ctor_f3270_static_ptr_4 = 0;
-            crt_atexit(dtor_1417a12e0);
-            crt_Init_thread_footer((int*)&CombatBlackboardKey_ctor_f3270_guard);
-        }
-    }
-    CombatBlackboardKey_ctor_108f0(g_CombatBlackboardKey, this);  // src: GUESS (low)
-    return this;  // src: GUESS (low)
+    ((BlackboardKey*)this)->BlackboardKey::BlackboardKey((const char*)name, CombatBlackboardKey_AITimeStamp_vftable);
+    return this;
 }
 
 // sub_14089ec30  name: CombatBlackboardKey<BSTTuple<TESObjectREFR *,AITimeStamp> >::SaveObject  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x5 of CombatBlackboardKeyBase; 1 of 1 other sourced functions in this slot have the name)
@@ -174,7 +118,7 @@ void* CombatBlackboardKey::LoadObject(BGSLoadGameBuffer* keyStr /* src: GUESS (m
 }
 
 // sub_14089ece0  name: CombatBlackboardKey<BSTTuple<TESObjectREFR *,AITimeStamp> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of CombatBlackboardKeyBase; 1 of 1 other sourced functions in this slot have the name)
-// sub_14089ece0: calls sub_140eb1100(a1+8), sub_140810230(a1); if (a2&1) sub_1415a743c(a1,0x10); returns a1
+// sub_14089ece0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_BSTTuple(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14089ece0);
     // first call works on the embedded subobject at offset 8
@@ -186,31 +130,12 @@ CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_BSTTuple(unsigned int fla
 }
 
 // sub_1408a6360  name: CombatBlackboardKey<AITimer>::CombatBlackboardKey  // src: GUESS (confidence: medium) (vtable store, name init, registry insert)
-// sub_1408a6360: cloned from sub_14084c6c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1408a6360: ctor for CombatBlackboardKey<AITimer>: store vtable, init the name string at +8, then (under
 // alloc tag 0x74) run the thread-safe static init of the shared registry table and register this key in it.
 CombatBlackboardKey* CombatBlackboardKey::Construct_AITimer(Opaque_1408a6360_name_src* name_src /* src: GUESS (low) */) {
     SKD_FN(1408a6360);
-    *((void**)this) = CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp_vftable;
-    BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name_src);  // src: GUESS (low)
-    AutoMemContext tag(MC_AI_COMBAT);  // src: GUESS (low)
-    if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
-        crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
-        if (CombatBlackboardKey_ctor_f3270_guard == -1) {
-            CombatBlackboardKey_ctor_f3270_static_qword = 0;
-            CombatBlackboardKey_ctor_f3270_static_int = 0;
-            CombatBlackboardKey_ctor_f3270_static_ptr = CombatBlackboardKey_ctor_f3270_static_data_2;
-            CombatBlackboardKey_ctor_f3270_static_ptr_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_qword_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_int_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_ptr_3 = CombatBlackboardKey_ctor_f3270_static_data;
-            CombatBlackboardKey_ctor_f3270_static_ptr_4 = 0;
-            crt_atexit(dtor_1417a12e0);
-            crt_Init_thread_footer((int*)&CombatBlackboardKey_ctor_f3270_guard);
-        }
-    }
-    CombatBlackboardKey_ctor_108f0(g_CombatBlackboardKey, this);  // src: GUESS (low)
-    return this;  // src: GUESS (low)
+    ((BlackboardKey*)this)->BlackboardKey::BlackboardKey((const char*)name_src, CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp_vftable);
+    return this;
 }
 
 // sub_1408f2cf0  name: CombatBlackboardKey<float>::SaveObject  // src: LE_MAP (?SaveObject@?$CombatBlackboardKey@M@@UBEXPAVBGSSaveGameBuffer@@PAX@Z, matched by vtable slot 0x5 of ?$CombatBlackboardKey@M)
@@ -236,31 +161,12 @@ CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_float(unsigned int flags 
 }
 
 // sub_1408f3270  name: CombatBlackboardKey::CombatBlackboardKey  // src: GUESS (confidence: high) (stores vtable at self, builds BSFixedString at +8, then registers key in a static table)
-// sub_1408f3270: cloned from sub_14084c6c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1408f3270: ctor for CombatBlackboardKey<AITimer>: store vtable, init the name string at +8, then (under
 // alloc tag 0x74) run the thread-safe static init of the shared registry table and register this key in it.
 CombatBlackboardKey* CombatBlackboardKey::Construct_1408f3270(Opaque_1408f3270_name* name /* src: GUESS (medium) */) {
     SKD_FN(1408f3270);
-    (*(void**)this) = CombatBlackboardKey_float_vftable;
-    BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
-    AutoMemContext tag(MC_AI_COMBAT);  // src: GUESS (low)
-    if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
-        crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
-        if (CombatBlackboardKey_ctor_f3270_guard == -1) {
-            CombatBlackboardKey_ctor_f3270_static_qword = 0;
-            CombatBlackboardKey_ctor_f3270_static_int = 0;
-            CombatBlackboardKey_ctor_f3270_static_ptr = CombatBlackboardKey_ctor_f3270_static_data_2;
-            CombatBlackboardKey_ctor_f3270_static_ptr_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_qword_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_int_2 = 0;
-            CombatBlackboardKey_ctor_f3270_static_ptr_3 = CombatBlackboardKey_ctor_f3270_static_data;
-            CombatBlackboardKey_ctor_f3270_static_ptr_4 = 0;
-            crt_atexit(dtor_1417a12e0);
-            crt_Init_thread_footer((int*)&CombatBlackboardKey_ctor_f3270_guard);
-        }
-    }
-    CombatBlackboardKey_ctor_108f0(g_CombatBlackboardKey, this);  // src: GUESS (low)
-    return this;  // src: GUESS (low)
+    ((BlackboardKey*)this)->BlackboardKey::BlackboardKey((const char*)name, CombatBlackboardKey_float_vftable);
+    return this;
 }
 
 // sub_1408108f0  name: CombatBlackboardKey::CombatBlackboardKey  // src: GUESS (confidence: medium) (the dynamic initialisers of the blackboard keys (AcquireWeaponTimerKey and others) call it on their static object; keeps the default value of the key)

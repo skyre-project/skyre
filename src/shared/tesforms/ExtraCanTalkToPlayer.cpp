@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c3d0  name: ExtraCanTalkToPlayer::~ExtraCanTalkToPlayer  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraCanTalkToPlayer() = default)
-// BSExtraData scalar deleting destructor: set vptr; if (flags & 1) free(this, 0x18); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraCanTalkToPlayer* ExtraCanTalkToPlayer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c3d0);
     *((void**)this) = BSExtraData_vftable;

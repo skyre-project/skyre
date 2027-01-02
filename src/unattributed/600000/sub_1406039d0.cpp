@@ -13,15 +13,6 @@ static_assert(sizeof(Struct_1406039d0_block_2) == 0x28, "Struct_1406039d0_block_
 }
 
 namespace {
-// Struct_1406039d0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406039d0_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_1406039d0_ref) == 0x10, "Struct_1406039d0_ref layout");
-}
-
-namespace {
 // Struct_1406039d0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406039d0_unk00_el {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
@@ -86,12 +77,12 @@ extern "C" void sub_1406039d0(Struct_1406039d0_entries* entries /* src: GUESS (m
         BSTArrayBase_dtor_e0ca0((char*)block - 0x18);
         BSTArrayHeapAllocator_dtor((char*)block - 0x28);
 
-        Struct_1406039d0_ref* ref = (Struct_1406039d0_ref*)*(char**)entry;  // src: GUESS (medium)
+        NiRefObject* ref = (NiRefObject*)*(char**)entry;  // src: GUESS (medium)
         if (ref) {
             // Refcount at +0x8; the last reference releases through the object's vtable slot 1.
             long refCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium)
             if (refCount == 1)
-                ((NiRefObject*)ref)->DeleteThis();
+                ref->DeleteThis();
         }
         entry += 0x70;
         ++block;

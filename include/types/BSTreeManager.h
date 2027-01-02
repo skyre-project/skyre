@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct NiCullingProcess;  // classhdr: method type
@@ -26,15 +27,23 @@ struct BSTreeManager {
     SKD_METHOD void SetTreesEnabled(unsigned char b);   // sub_14043f9d0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x10];
+    unsigned char _pad_0[0x1];
+    bool treesEnabled;                        // 01  src: FO4_PDB (confidence: medium) BSTreeManager::bTreesEnabled
+    bool treeAnimationsEnabled;               // 02  src: FO4_PDB (confidence: medium) BSTreeManager::bTreeAnimationsEnabled
+    unsigned char _pad_3[0xD];
     unsigned long treeNodeLock;               // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char objectLock[0x8];            // 18  src: GUESS (medium)
-    unsigned char treeNodes[0x30];            // 20  src: GUESS (medium)
+    clib::BSSpinLock objectLock;              // 18  src: GUESS (medium)
+    clib::BSTArray<void> treeNodes;           // 20  src: GUESS (medium)
+    clib::BSTArray<void> sortedVisibleTrees;  // 38  src: FO4_PDB (confidence: medium) BSTreeManager::kSortedVisibleTreeA
     unsigned char trees[0x8];                 // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_58[0x8];
     unsigned int count;                       // 60  src: GUESS (low)
     unsigned char _pad_64[0x14];
     float windMagnitude;                      // 78  src: GUESS (low)
+    float lastUpdateTime;                     // 7C  src: FO4_PDB (confidence: medium) BSTreeManager::fLastUpdateTime
+    float lodDistSqr;                         // 80  src: FO4_PDB (confidence: medium) BSTreeManager::fLodDistSqr
+    unsigned char _pad_84[0x4];
 };
+static_assert(sizeof(BSTreeManager) == 0x88, "BSTreeManager layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(BSTreeManager, windMagnitude) == 0x78, "BSTreeManager layout");

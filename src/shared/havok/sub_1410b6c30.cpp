@@ -1,18 +1,10 @@
 // name: bhkBallSocketChainConstraint::GetCinfo  // src: GUESS (confidence: low) (fills cinfo from the wrapped constraint's pivot pair array at +0x30/+0x38; the name is a guess from )
 // sub_1410b6c30: initializes hkBallSocketChainCinfo and copies pivot pairs into a2+0x38
 #include "types/bhkRefObject.h"
+#include "types/hkBallSocketChainCinfo.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410b6c30_cinfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b6c30_cinfo {
-    unsigned char _pad_0[0x38];
-    unsigned char pairs[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410b6c30_cinfo) == 0x40, "Struct_1410b6c30_cinfo layout");
-}
 
 namespace {
 // Struct_1410b6c30_hkObj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -47,10 +39,10 @@ extern "C" void sub_1410ed6c0(bhkRefObject* self /* src: GUESS (low) */, void* d
 extern "C" void hkArrayUtil_reserve(void* alloc /* src: GUESS (low) */, void* d /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140aa36f0
 
 }  // namespace
-extern "C" void sub_1410b6c30(bhkRefObject* self, Struct_1410b6c30_cinfo* cinfo /* src: GUESS (medium) */) {
+extern "C" void sub_1410b6c30(bhkRefObject* self, hkBallSocketChainCinfo* cinfo /* src: GUESS (medium) */) {
     sub_1410ed6c0(self, cinfo);
     Struct_1410b6c30_hkObj* hkObj = (Struct_1410b6c30_hkObj*)self->referencedObject;  // src: GUESS (low)
-    ArrData* arr = (ArrData*)&cinfo->pairs;  // src: GUESS (medium)
+    ArrData* arr = (ArrData*)&cinfo->pivots;  // src: GUESS (medium)
     arr->size = 0;
     int capacity = arr->capAndFlags & 0x3FFFFFFF;  // src: GUESS (medium)
     Struct_1410b6c30_pairs* pairs = (Struct_1410b6c30_pairs*)hkObj->pairs;  // src: GUESS (low)

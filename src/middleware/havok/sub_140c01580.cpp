@@ -14,15 +14,6 @@ static_assert(sizeof(Struct_140c01580_hasVtblMem) == 0x20, "Struct_140c01580_has
 }
 
 namespace {
-// Struct_140c01580_iface: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c01580_iface {
-    unsigned char _pad_0[0x8];
-    unsigned long long class_;  // 08  src: GUESS (low) (field of hkClassMember)
-};
-static_assert(sizeof(Struct_140c01580_iface) == 0x10, "Struct_140c01580_iface layout");
-}
-
-namespace {
 // Struct_140c01580_numImplMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c01580_numImplMem {
     unsigned char _pad_0[0x1E];
@@ -65,7 +56,7 @@ extern "C" void sub_140c01580(char* classInOut /* name src: FO4_PDB */, Map* upd
             }
             *(unsigned long long*)(cur + offset) = 0;
             for (int i = 0; i < (int)hkClass_getNumDeclaredMembers(classInOut); ++i) {
-                Struct_140c01580_iface* iface = (Struct_140c01580_iface*)hkClass_getDeclaredMember(classInOut, (char*)(uintptr_t)(unsigned int)i);
+                hkClassMember* iface = (hkClassMember*)hkClass_getDeclaredMember(classInOut, (char*)(uintptr_t)(unsigned int)i);
                 if (iface->class_ != 0) {
                     char* ifaceCls = (char*)hkClassMember_getStructClass((char*)iface);
                     sub_140c01580(ifaceCls, updateFlagFromClass);

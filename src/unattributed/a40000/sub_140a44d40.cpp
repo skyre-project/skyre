@@ -30,12 +30,10 @@ extern "C" void sub_140a44d40(BSScript__Internal__VirtualMachine* self /* src: G
         char markerText[272];  // src: GUESS (medium)
         crt_sprintf_s_18990(markerText, 0x104, fmt, markerName);
         SendHUDMessage_ShowHUDMessage(markerText, 0, true);
-        TESFile* markerObj = (TESFile*)TESObjectREFR_GetMapMarkerData(markerRef);  // src: GUESS (medium)
-        MapMarkerData_SetVisible(markerObj, true);
+        MapMarkerData_SetVisible((TESFile*)TESObjectREFR_GetMapMarkerData(markerRef), true);
         markerRef->AddChange(0x80000000u);
         if (setSecondary) {
-            TESFile* markerObj2 = (TESFile*)TESObjectREFR_GetMapMarkerData(markerRef);  // src: GUESS (medium)
-            MapMarkerData_SetTravelLoc(markerObj2, true);
+            MapMarkerData_SetTravelLoc((TESFile*)TESObjectREFR_GetMapMarkerData(markerRef), true);
         }
     } else {
         SkyrimScript_LogFormError(markerRef, "is not a map marker", self, msgArg, 2);

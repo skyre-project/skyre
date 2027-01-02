@@ -4,6 +4,7 @@
 // TESEffectShader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESEffectShader.h
 #include "types/MemoryManager.h"
+#include "types/BSGeometry.h"
 #include "array_element.h"
 #include "types/NiAVObject.h"
 #include "ref_release.h"
@@ -47,15 +48,6 @@ struct Struct_14026b820_vftable_2 {
     unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14026b820_vftable_2) == 0x140, "Struct_14026b820_vftable_2 layout");
-}
-
-namespace {
-// Struct_14026c600_root: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14026c600_root {
-    unsigned char _pad_0[0x128];
-    char* shaderProperty;  // 128  src: GUESS (low) (field of BSGeometry)
-};
-static_assert(sizeof(Struct_14026c600_root) == 0x130, "Struct_14026c600_root layout");
 }
 
 namespace {
@@ -370,18 +362,6 @@ static_assert(sizeof(Struct_14026c750_container) == 0x128, "Struct_14026c750_con
 extern "C" void TESEffectShader_StopEffectShader(TESEffectShader* self, Struct_14026c750_node* node, Struct_14026c750_filter* filter);
 struct NiAVObject;
 struct NiUpdateData;
-namespace {
-// Struct_14026d020_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14026d020_manager {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x110];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14026d020_manager) == 0x128, "Struct_14026d020_manager layout");
-}
 struct RefObj_14026d020 {
     void** vptr;
     volatile long refCount;
@@ -414,7 +394,6 @@ struct EndArg {
 }
 
 // sub_14026b240  name: TESEffectShader::TESEffectShader  // src: LE_MAP (??0TESEffectShader@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// TESEffectShader ctor: base init, vtable store, sub-object inits at +0x20/+0x1C0..+0x200, field zeroing.
 TESEffectShader* TESEffectShader::Construct() {
     SKD_FN(14026b240);
     // base TESForm init first
@@ -723,7 +702,7 @@ unsigned int TESEffectShader::StartEffectShader(void* root /* src: GUESS (medium
     unsigned int count = 0;  // src: GUESS (medium)
     if (root) {
         if (((NiObject*)root)->AsGeometry()) {
-            BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_14026c600_root*)root)->shaderProperty;  // src: GUESS (medium)
+            BSShaderProperty* shaderProp = (BSShaderProperty*)((BSGeometry*)root)->shaderProperty;  // src: GUESS (medium)
             if (shaderProp) {
                 if (shaderProp->AcceptsEffectData()) {
                     unsigned long long flagBits;  // src: GUESS (low)
@@ -916,7 +895,7 @@ float TESEffectShader::AnimateEdgeEffectAlpha(float x /* src: GUESS (low) */, fl
 }
 
 // sub_14026d350  name: TESEffectShader::~TESEffectShader  // src: COMMONLIB (vtable slot 0x0: ~TESEffectShader() override)
-// sub_14026d350: TESEffectShader-style scalar dtor (vptr, 2 refcount releases, 5 member dtors, base dtor, optional free of 0x220 bytes).
+// sub_14026d350: Destroys the object; the caller's flag says whether its memory is freed too.
 TESEffectShader* TESEffectShader::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14026d350);
     *((void**)this) = vtbl_141810b78;
@@ -1152,12 +1131,12 @@ float TESEffectShader::AnimateValue(float curVal, float dt, float elapsed, bool 
 void TESEffectShader::UpdateSharedParticleSystems() {
     SKD_FN(14026d020);
     AutoMemContext tagScope(MC_GAME_EFFECTS);  // src: GUESS (medium) TLS tag held for the whole purge
-    Struct_14026d020_manager* manager = (Struct_14026d020_manager*)(*(void**)&g_pNiNode);  // src: GUESS (medium) singleton manager
+    NiNode* manager = (NiNode*)(*(void**)&g_pNiNode);  // src: GUESS (medium) singleton manager
     if (manager) {
         uint32_t entryIndex = 0;  // src: GUESS (medium) entry index
-        if (manager->childCount != 0) {
+        if (manager->children.freeIdx != 0) {
             do {
-                RefObj_14026d020** arr = (RefObj_14026d020**)manager->children;  // src: GUESS (medium) entry table
+                RefObj_14026d020** arr = (RefObj_14026d020**)manager->children.data;  // src: GUESS (medium) entry table
                 RefObj_14026d020* item = arr[entryIndex];  // src: GUESS (medium) current entry
                 if (item) {
                     Struct_141533780* subRec = (Struct_141533780*)item->subObj;  // src: GUESS (medium) entry sub-object
@@ -1169,10 +1148,10 @@ void TESEffectShader::UpdateSharedParticleSystems() {
                         ((void (*)(void*, unsigned int))(*(const NiNode_vtbl**)mgrRef)->DetachChildAt2)(mgrRef, entryIndex);
                         QueueNiRefObjectForDeferredRelease(&guard.p);
                     }
-                    manager = (Struct_14026d020_manager*)(*(void**)&g_pNiNode);
+                    manager = (NiNode*)(*(void**)&g_pNiNode);
                 }
                 ++entryIndex;
-            } while (entryIndex < manager->childCount);
+            } while (entryIndex < manager->children.freeIdx);
         }
         EndArg endArg;  // src: GUESS (medium) end-of-purge argument
         endArg.a = 0.0f;

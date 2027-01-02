@@ -5,7 +5,7 @@ extern "C" char DAT_141a11570[];
 extern "C" char DAT_141a11448[];
 extern "C" char DAT_1420c7570[];
 
-extern "C" __int64 hkClass_ctor(void*, const char*, void*, int, __int64, __int64, __int64, int, void*, int, void*, __int64, int, int);  // 140ab1660
+extern "C" __int64 hkClass_ctor(void*, const char*, void*, int, __int64, int, __int64, int, void*, int, void*, __int64, int, int);  // 140ab1660
 
 extern "C" __int64 sub_1400e1030() {
     return hkClass_ctor((void*)DAT_1432716a0,

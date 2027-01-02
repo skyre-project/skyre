@@ -6,6 +6,7 @@
 // Reconstructed from retail asm (1.7.104.0). Frame objects modelled at retail offsets:
 //   rsp+0x30 Value (0x20), rbp+0x10 text-format record (case 0x29), rbp-0x80 refcounted filter list (case 0x19/0x56).
 #include "types/GFxEditTextCharacter.h"
+#include "types/GASObject.h"
 #include "types/GASValue.h"
 #include "types/GASString.h"
 #include "types/GASPropFlags.h"
@@ -59,17 +60,6 @@ struct Struct_setFilters_obj {
     char* unk70;                        // 70
     int unk78;                          // 78
 };
-}
-
-namespace {
-// Struct_140d99c20_o_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d99c20_o_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-    unsigned char _pad_18[0x8];
-    unsigned char objectInterface[0x8];  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d99c20_o_2) == 0x28, "Struct_140d99c20_o_2 layout");
 }
 
 namespace {
@@ -334,7 +324,7 @@ extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASS
     }
     case 0x2D: {
         char* o = GASValue_ToObject(val, (char*)a2);
-        if (o && ((int (*)(char*))vfn((char*)&((Struct_140d99c20_o_2*)o)->objectInterface[0], 0x10))((char*)&((Struct_140d99c20_o_2*)o)->objectInterface[0]) == 0x1F) {
+        if (o && ((int (*)(char*))vfn((char*)&((unsigned char*)&((GASObject*)o)->objectInterfaceVtable)[0], 0x10))((char*)&((unsigned char*)&((GASObject*)o)->objectInterfaceVtable)[0]) == 0x1F) {
             char** holder = F<char**>(a1, 0xD8);
             if (!holder) {
                 char* n = (char*)heapAlloc(0x40);
@@ -599,7 +589,7 @@ extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASS
             Struct_140d99c20_o* o = (Struct_140d99c20_o*)F<char*>(a1, 0x100);
             char buf[0x18];
         restart:
-            GArrayBase_GArrayData_GPoint_GAllocatorLH_GArrayDefaultPolicy_Clear((char*)((Struct_140d99c20_o_2*)o)->unk10);
+            GArrayBase_GArrayData_GPoint_GAllocatorLH_GArrayDefaultPolicy_Clear((char*)&((GASObject*)o)->RefCount);
             GArrayBase_GArrayData_GPoint_GAllocatorLH_GArrayDefaultPolicy_Clear(F<char*>(a1, 0x100) + 0x28);
             {
                 const char* p = str;

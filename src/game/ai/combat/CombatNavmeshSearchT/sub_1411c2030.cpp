@@ -8,45 +8,11 @@
 #include <stdint.h>
 
 namespace {
-// Struct_1411c2030_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c2030_tris_h {
-    unsigned char _pad_0[0x6];
-    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1411c2030_unk28_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411c2030_unk28_el {
-    unsigned char vertexIndices[0x10];  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_BSNavmesh_triangles_data_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_BSNavmesh_triangles_data_el_2 {
     unsigned char _pad_0[0xC];
     int unk0C;  // 0C
 };
-}
-
-namespace {
-// Struct_1411c2030_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1411c2030_p {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of BSNavmesh)
-};
-}
-
-namespace {
-// Struct_1411c2030_mesh: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411c2030_mesh {
-    unsigned char _pad_0[0x10];
-    void* vertices;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    long long triangles;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411c2030_mesh) == 0x30, "Struct_1411c2030_mesh layout");
 }
 
 namespace {
@@ -163,8 +129,8 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
         curPos.edge = edge;
 
         if (retryFlag) {
-            unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)curPos.mesh)->triangles))[curPos.tri];
-            float* verts = (float*)((Struct_1411c2030_mesh*)curPos.mesh)->vertices;
+            unsigned short* triPtr = (unsigned short*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)curPos.mesh)->triangles.data))[curPos.tri];
+            float* verts = (float*)((BSNavmesh*)curPos.mesh)->vertices.data;
             long long firstVertex = 3LL * triPtr[0];
             long long secondVertex = 3LL * triPtr[1];
             long long thirdVertex = 3LL * triPtr[2];
@@ -192,7 +158,7 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
             long long tris = (long long)((BSNavmesh*)curPos.mesh)->triangles.data;
             int flags = ((Struct_BSNavmesh_triangles_data_el_2*)tris)[curPos.tri].unk0C;
             if (_bittest((const long*)&flags, edge)) {
-                unsigned int idx = ((unsigned short*)((Struct_1411c2030_tris_h*)tris)->edgeLinks)[((int)edge + 8LL * curPos.tri)];
+                unsigned int idx = ((unsigned short*)((clib::BSNavmeshTriangle*)tris)->triangles)[((int)edge + 8LL * curPos.tri)];
                 if (idx < ((BSNavmesh*)curPos.mesh)->extraEdgeInfo.size) {
                     portalInfo = (int*)&((clib::BSNavmeshEdgeExtraInfo*)(((BSNavmesh*)curPos.mesh)->extraEdgeInfo.data))[(unsigned short)idx];
                 }
@@ -219,7 +185,7 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
                     if (idx != 0xFFFFFFFF) {
                         ((long long*)arr->navmeshes)[idx] = nextMesh.p;
                         if (nextMesh.p) {
-                            _InterlockedIncrement((volatile long*)&((Struct_1411c2030_p*)nextMesh.p)->_refCount[0]);
+                            _InterlockedIncrement((volatile long*)&((unsigned char*)&((BSNavmesh*)nextMesh.p)->_refCount)[0]);
                         }
                     }
                 }
@@ -303,8 +269,8 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
         }
 
         if (nudgeEndFlag) {
-            unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)nextPos.mesh)->triangles))[nextPos.tri];
-            float* verts = (float*)((Struct_1411c2030_mesh*)nextPos.mesh)->vertices;
+            unsigned short* triPtr = (unsigned short*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)nextPos.mesh)->triangles.data))[nextPos.tri];
+            float* verts = (float*)((BSNavmesh*)nextPos.mesh)->vertices.data;
             long long firstVertex = 3LL * triPtr[0];
             long long secondVertex = 3LL * triPtr[1];
             long long thirdVertex = 3LL * triPtr[2];

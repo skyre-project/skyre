@@ -27,17 +27,6 @@ struct TaggedRef {
 }
 
 namespace {
-// Struct_1409a5d20_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409a5d20_this {
-    unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-};
-static_assert(sizeof(Struct_1409a5d20_this) == 0x38, "Struct_1409a5d20_this layout");
-}
-
-namespace {
 // Struct_1409a5d20_DAT_143204b30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a5d20_DAT_143204b30 {
     unsigned char _pad_0[0x98];
@@ -147,14 +136,6 @@ struct Pin {
 };
 }
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-namespace {
-// Struct_1409a77c0_DAT_143258da0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409a77c0_DAT_143258da0 {
-    unsigned char _pad_0[0x10];
-    void* view;  // 10  src: GUESS (low) (field of Journal_SystemTab)
-};
-static_assert(sizeof(Struct_1409a77c0_DAT_143258da0) == 0x18, "Struct_1409a77c0_DAT_143258da0 layout");
-}
 // Opaque_1409a77c0_v3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409a77c0_v3;
 struct Provider;
@@ -227,9 +208,9 @@ Journal_SystemTab* Journal_SystemTab::Construct() {
     this->view = 0;
     *(void**)this = Journal_SystemTab_vftable;
     *(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this) = Journal_SystemTab_vftable + 0x28;
-    ((Struct_1409a5d20_this*)this)->unk20 = Journal_SystemTab_vftable + 0x40;
-    ((Struct_1409a5d20_this*)this)->unk28 = Journal_SystemTab_vftable + 0x58;
-    ((Struct_1409a5d20_this*)this)->unk30 = Journal_SystemTab_vftable + 0x70;
+    *(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this) = Journal_SystemTab_vftable + 0x40;
+    *(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this) = Journal_SystemTab_vftable + 0x58;
+    *(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this) = Journal_SystemTab_vftable + 0x70;
     g_Journal_SystemTab_ptr = this;
     BSWin32SaveDataSystemUtility* saveUtility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (high) from GetSingleton name
     BSTEventSource_BSSaveDataEvent_RegisterSink(&saveUtility->sinks, &static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this));
@@ -378,7 +359,7 @@ void Journal_SystemTab::BackOutFromLoadGame() {
     EHVectorConstructorIterator(a.d, 0x18, 1, GFxValue_ctor_75550, GFxValue_Release);
     a.n = 1;
     Opaque_1409a77c0_v3* unusedVal;  // src: GUESS (low)
-    FxValue_AssignAndInvokeCall(((Struct_1409a77c0_DAT_143258da0*)(*(char**)&g_Journal_SystemTab_ptr))->view, str_BackOutFromLoadGame, (Provider*)&a, unusedVal);
+    FxValue_AssignAndInvokeCall(((Journal_SystemTab*)(*(char**)&g_Journal_SystemTab_ptr))->view, str_BackOutFromLoadGame, (Provider*)&a, unusedVal);
     CRT_EHVectorDestructorIterator(a.d, 0x18, 1, GFxValue_Release);
 }
 

@@ -1,6 +1,7 @@
 // name: BSPlatform::BSUserContent::ProcessResponseBatch  // src: GUESS (confidence: medium) (paginated response records copied into array, page counter advanced, completion callback invoked on )
 // sub_14132fdb0: process paginated user-content response batch, advance page or invoke completion callback
 #include <intrin.h>
+#include "types/BSPlatform__BSUserContent.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
@@ -53,9 +54,6 @@ struct Struct_14132fdb0_arr {
 };
 static_assert(sizeof(Struct_14132fdb0_arr) == 0xC, "Struct_14132fdb0_arr layout");
 }
-
-// Opaque_14132fdb0_elem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14132fdb0_elem;
 
 namespace {
 // Struct_14132fdb0_opt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -164,7 +162,7 @@ extern "C" void sub_14132fdb0(Capture* capture /* src: GUESS (low) */, ResponseA
                         IAllocatorFunctor func(((char*)arr));
                         idx = BSTArrayBase_AddUninitialized(&((Struct_14132fdb0_arr_2*)arr)->count, &func, arr->capacity, 0x2A8u);
                     }
-                    Opaque_14132fdb0_elem* elem = (Opaque_14132fdb0_elem*)(*(char**)arr + (uintptr_t)idx * 0x2A8);
+                    BSPlatform__BSUserContent* elem = (BSPlatform__BSUserContent*)(*(char**)arr + (uintptr_t)idx * 0x2A8);
                     if (elem)
                         BSPlatform_BSUserContent_ctor_84ba0(elem, &tmp.uc);
                     ++cur;

@@ -3,6 +3,10 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/ImageSpaceModifierInstance.h"
+#include "tls_block.h"
+#include "types/BSAudioManager.h"
+#include "types/_nested.h"
+#include "types/BSImagespaceShader.h"
 #include "types/MovementControllerNPC.h"
 #include "placeholder_slots.h"
 #include "types/IOManager.h"
@@ -72,14 +76,6 @@
 #include "singletons.h"
 
 namespace {
-// Struct_1406514e0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406514e0_BSAudioManager_GetSingleton_ca610 {
-    unsigned char _pad_0[0x174];
-    unsigned int asyncReadPriorityThreshold;  // 174  src: GUESS (low) (field of BSAudioManager)
-};
-}
-
-namespace {
 // Struct_140655580_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140655580_i {
     unsigned char _pad_0[0x8];
@@ -111,33 +107,6 @@ struct Struct_1406514e0_DAT_143230ae0 {
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1406514e0_DAT_143230ae0) == 0x18, "Struct_1406514e0_DAT_143230ae0 layout");
-}
-
-namespace {
-// Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSAOBlurH: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSAOBlurH {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58
-};
-static_assert(sizeof(Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSAOBlurH) == 0x60, "Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSAOBlurH layout");
-}
-
-namespace {
-// Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSnowSSS: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSnowSSS {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
-};
-static_assert(sizeof(Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSnowSSS) == 0x14, "Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSnowSSS layout");
-}
-
-namespace {
-// Struct_140658870_camera: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140658870_camera {
-    unsigned char _pad_0[0x174];
-    unsigned char port[0x8];  // 174  src: GUESS (low) (field of NiCamera)
-};
-static_assert(sizeof(Struct_140658870_camera) == 0x17C, "Struct_140658870_camera layout");
 }
 
 namespace {
@@ -301,26 +270,6 @@ struct Struct_1406514e0_proc {
 static_assert(sizeof(Struct_1406514e0_proc) == 0x30200, "Struct_1406514e0_proc layout");
 }
 
-namespace {
-// Struct_140655580_arg3Ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140655580_arg3Ptr {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140655580_arg3Ptr) == 0x128, "Struct_140655580_arg3Ptr layout");
-}
-
-namespace {
-// Struct_14065c910_gameData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14065c910_gameData {
-    unsigned char _pad_0[0x30190];
-    long long portalGraphEntry;  // 30190  src: GUESS (low) (field of BSCullingProcess)
-};
-static_assert(sizeof(Struct_14065c910_gameData) == 0x30198, "Struct_14065c910_gameData layout");
-}
 struct BGSMoviePlayer;
 struct BGSSaveLoadManager;
 
@@ -335,16 +284,6 @@ struct Opaque_140ebac00_arg9;
 struct Opaque_1406514e0_sub140;
 
 namespace {
-// Struct_140656d10_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140656d10_tls {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_140656d10_tls) == 0x770, "Struct_140656d10_tls layout");
-}
-
-namespace {
 // Struct_14065c910_roomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065c910_roomData {
     unsigned char _pad_0[0x118];
@@ -354,22 +293,6 @@ struct Struct_14065c910_roomData {
 static_assert(sizeof(Struct_14065c910_roomData) == 0x128, "Struct_14065c910_roomData layout");
 }
 
-namespace {
-// Struct_1406514e0_secondaryTaskQueue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406514e0_secondaryTaskQueue {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    void* heap;                        // 10  src: GUESS (medium)
-    long long head;                    // 18  src: GUESS (medium)
-    void* tail;                        // 20  src: GUESS (medium)
-    unsigned long long semaphore;           // 28  src: GUESS (medium)
-    int signalCount;                          // 30  src: GUESS (low)
-    int maxCount;                          // 34  src: GUESS (medium)
-    void* unpackFunc;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406514e0_secondaryTaskQueue) == 0x40, "Struct_1406514e0_secondaryTaskQueue layout");
-}
 extern "C" char vtbl_141914158[];
 extern "C" char vtbl_141914170[];
 extern "C" char vtbl_141914118[];
@@ -1007,27 +930,27 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     SKD_FN(1406514e0);
     *(void**)this = vtbl_141914158;
     (*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)) = vtbl_141914170;
-    Struct_1406514e0_secondaryTaskQueue* taskQueue = (Struct_1406514e0_secondaryTaskQueue*)&this->taskQueue;  // src: GUESS (medium)
+    clib::BSPackedTaskQueue* taskQueue = &this->taskQueue;  // src: GUESS (medium)
     ScrapHeap_ctor(&this->packedTaskHeap, Return0x4000000_3bce0(), 0x10000, "ScrapHeap PackedTask");
-    taskQueue->unk08 = 0;
-    taskQueue->vtbl = vtbl_141914118;
-    taskQueue->heap = &this->packedTaskHeap;
-    taskQueue->head = 0;
-    taskQueue->tail = &taskQueue->head;
+    taskQueue->queue.lock = 0;
+    taskQueue->queue.__vftable = vtbl_141914118;
+    taskQueue->queue.scrapHeap = &this->packedTaskHeap;
+    taskQueue->queue.head = 0;
+    taskQueue->queue.tail = (uint64_t)&taskQueue->queue.head;
     *(HANDLE*)&taskQueue->semaphore = CreateSemaphoreA(0, 0, 0x64, 0);
-    taskQueue->signalCount = 0;
-    taskQueue->maxCount = 0x64;
+    taskQueue->semaphore.size = 0;
+    taskQueue->semaphore.capacity = 0x64;
     taskQueue->unpackFunc = (void*)TaskQueueInterface_TaskUnpackFunc;
-    Struct_1406514e0_secondaryTaskQueue* secondaryTaskQueue = (Struct_1406514e0_secondaryTaskQueue*)&this->secondaryTaskQueue;  // src: GUESS (medium)
+    clib::BSPackedTaskQueue* secondaryTaskQueue = &this->secondaryTaskQueue;  // src: GUESS (medium)
     ScrapHeap_ctor(&this->secondaryPackedTaskHeap, Return0x4000000_3bce0(), 0x10000, "ScrapHeap SecondaryPackedTask");
-    secondaryTaskQueue->unk08 = 0;
-    secondaryTaskQueue->vtbl = vtbl_141914118;
-    secondaryTaskQueue->heap = &this->secondaryPackedTaskHeap;
-    secondaryTaskQueue->head = 0;
-    secondaryTaskQueue->tail = &secondaryTaskQueue->head;
+    secondaryTaskQueue->queue.lock = 0;
+    secondaryTaskQueue->queue.__vftable = vtbl_141914118;
+    secondaryTaskQueue->queue.scrapHeap = &this->secondaryPackedTaskHeap;
+    secondaryTaskQueue->queue.head = 0;
+    secondaryTaskQueue->queue.tail = (uint64_t)&secondaryTaskQueue->queue.head;
     *(HANDLE*)&secondaryTaskQueue->semaphore = CreateSemaphoreA(0, 0, 0x64, 0);
-    secondaryTaskQueue->signalCount = 0;
-    secondaryTaskQueue->maxCount = 0x64;
+    secondaryTaskQueue->semaphore.size = 0;
+    secondaryTaskQueue->semaphore.capacity = 0x64;
     secondaryTaskQueue->unpackFunc = (void*)TaskQueueInterface_TaskUnpackFunc;
     *(long long*)&this->saveDataBackgroundImages[0].size = 0;
     this->saveDataBackgroundImages[0].height = 0;
@@ -1248,7 +1171,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
             unsigned lim = uAsyncReadPriorityThreshold_Audio;
             unsigned v = 0xFF;
             if (lim < v) v = lim;
-            ((Struct_1406514e0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->asyncReadPriorityThreshold = v;
+            ((BSAudioManager*)(BSAudioManager_GetSingleton_ca610()))->asyncReadPriorityThreshold = v;
             BSFixedString_Release((clib::BSFixedString*)&cfg.str103);
             BSFixedString_Release((clib::BSFixedString*)&cfg);
         }
@@ -1277,12 +1200,12 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
         AutoMemContext scope1(MC_GAME_SYSTEM);
         Main_pSky = (char*)Sky::GetInstance();
         NiNode* arg2Ptr = (NiNode*)Main_pObjectLOD;  // src: GUESS (low)
-        Struct_140655580_arg3Ptr* arg3Ptr = (Struct_140655580_arg3Ptr*)Main_pLandLOD;  // src: GUESS (low)
+        NiNode* arg3Ptr = (NiNode*)Main_pLandLOD;  // src: GUESS (low)
         if (arg3Ptr) {
-            if (arg3Ptr->childCount != 0) {
-                NiObject* lodNode = (NiObject*)*(void**)arg3Ptr->children;
+            if (arg3Ptr->children.freeIdx != 0) {
+                NiObject* lodNode = (NiObject*)*(void**)arg3Ptr->children.data;
                 if (lodNode) {
-                    arg3Ptr = (Struct_140655580_arg3Ptr*)lodNode->AsNode();
+                    arg3Ptr = lodNode->AsNode();
                 } else {
                     arg3Ptr = nullptr;
                 }
@@ -1408,7 +1331,7 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
 long long Main::DrawWorld(unsigned flags /* src: GUESS (low) */, unsigned unused, int extra /* src: GUESS (low) */) {
     SKD_FN(140656d10);
     unsigned idx /* src: GUESS (medium) */ = g_tls_index;
-    Struct_140656d10_tls* tls /* src: GUESS (medium) */ = (Struct_140656d10_tls*)((char**)__readgsqword(0x58))[idx];
+    ModuleTlsBlock* tls /* src: GUESS (medium) */ = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
     unsigned old /* src: GUESS (medium) */ = tls->memContext;
     TagScope_140656d10 g{(char*)tls, old};
     tls->memContext = 0x1A;
@@ -1562,7 +1485,7 @@ __forceinline void PrepareCameras(NiCamera* camera, bool drawsFirstPerson) {
 
 __forceinline void BlurVolumetricLight(NiCamera* camera) {
     UseCamera(camera);
-    auto* worldCamera = (NiCamera*)Main_spWorldRoot->camera;
+    auto* worldCamera = Main_spWorldRoot->camera;
     const bool hasNoise = ((Struct_BlurVolumetricLight_GetGlobal_37410*)(GetGlobal_37410()))->unk51;
     BSGraphics_VolumetricLightingNoiseBlur(BSGraphics_GetVolumetricLightingDefaults(), worldCamera, hasNoise);
 }
@@ -1619,8 +1542,8 @@ __forceinline void SetSkyColors() {
     const clib::NiPoint3 light = ((const NiDirectionalLight*)sky->sun->cloudLight)->radius;
     *(__m128*)&((BSLightingShader*)BSLightingShader_pInstance)->skyColor0.red = _mm_set_ps(1.0f, colors.upper.blue, colors.upper.green, colors.upper.red);
     *(__m128*)&((BSLightingShader*)BSLightingShader_pInstance)->cloudLightRadius.x = _mm_set_ps(1.0f, light.z, light.y, light.x);
-    *(SkyColors*)((Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSnowSSS*)ImageSpaceManager_pInstance->BSImagespaceShaderISSnowSSS)->unk0C = colors;
-    *(SkyColors*)((Struct_1406514e0_SetSkyColors_BSImagespaceShaderISSAOBlurH*)ImageSpaceManager_pInstance->BSImagespaceShaderISSAOBlurH)->unk58 = colors;
+    *(SkyColors*)&ImageSpaceManager_pInstance->BSImagespaceShaderISSnowSSS->unk0C = colors;
+    *(SkyColors*)&ImageSpaceManager_pInstance->BSImagespaceShaderISSAOBlurH->pixelShaders = colors;
 }
 
 __forceinline void ClearTargets() {
@@ -1688,7 +1611,7 @@ __int64 Main::DrawWorldStandard(unsigned int target, unsigned char isMainMenuOpe
     SKD_FN(140656e60);
     using namespace worldframe;
     const bool drawsFirstPerson = SeesFirstPerson(isMainMenuOpen != 0);
-    auto* camera = (NiCamera*)Main_spWorldRoot->camera;
+    auto* camera = Main_spWorldRoot->camera;
     CullWorld(this, camera, drawsFirstPerson);
     PrepareCameras(camera, drawsFirstPerson);
     if (g_FunctionToggleVolumetricLighting_Execute_7bf90_flag)
@@ -1982,7 +1905,7 @@ main_body:
     sub_1401ff5e0(BGSDecalManager_pInstance);
     BSThreadStagesManager_SetThreadStage(4);
 
-    _mm_storeu_ps((float*)((Struct_140658870_camera*)Main_spWorldRoot->camera)->port, _mm_loadu_ps((const float*)g_Main_vector));
+    _mm_storeu_ps((float*)Main_spWorldRoot->camera->port, _mm_loadu_ps((const float*)g_Main_vector));
     ((Struct_140658870_ret*)(GetGlobal_37410()))->unk28 = (char*)Main_spWorldRoot;
     Main_UpdateFOV(PlayerCamera_pInstance->worldFOV);
 
@@ -2224,7 +2147,7 @@ char Main::IsRoomVisible(char* apRoom /* name src: FO4_PDB */) {
         targetKind = (char*)((NiObject*)apRoom)->GetRTTI();
         if (targetKind != BSPortalSharedNode_ms_RTTI) return 1;
     }
-    Struct_14065c910_gameData* gameData = (Struct_14065c910_gameData*)*(char**)(*(void**)&g_pBSCullingProcess);  // src: GUESS (low)
+    BSCullingProcess* gameData = (BSCullingProcess*)*(char**)(*(void**)&g_pBSCullingProcess);  // src: GUESS (low)
     BSPortalGraphEntry* visibilityMgr = (BSPortalGraphEntry*)gameData->portalGraphEntry;  // src: GUESS (low)
     if (!visibilityMgr) return 1;
     Struct_14065c910* lookupHit = (Struct_14065c910*)visibilityMgr->GetVisibilityFromMap((NiNode*)apRoom);  // src: GUESS (low)
@@ -2243,7 +2166,7 @@ char Main::IsRoomVisible(char* apRoom /* name src: FO4_PDB */) {
 }
 
 // sub_140661e20  name: Main::~Main  // src: COMMONLIB (vtable slot 0x0: ~Main() override)
-// sub_140661e20: call sub_140652600(obj); if (flags & 1) release obj with size 0x270; return obj.
+// sub_140661e20: Destroys the object; the caller's flag says whether its memory is freed too.
 Main* Main::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140661e20);
     Main_dtor_52600(this);

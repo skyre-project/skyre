@@ -2,6 +2,7 @@
 // Layout: types/UI_topBar.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with UI_topBar.cpp.
 #include "types/UI_topBar.h"
+#include "types/UI_image3.h"
 #include "types/UIImageTextureSlot.h"
 #include "types/UIMenuItemNode.h"
 #include "types/UIMenuListNode.h"
@@ -26,15 +27,6 @@ static_assert(sizeof(Struct_14161f520_unk00) == 0x48, "Struct_14161f520_unk00 la
 }
 
 namespace {
-// Struct_14161f520_container: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14161f520_container {
-    unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
-};
-static_assert(sizeof(Struct_14161f520_container) == 0x60, "Struct_14161f520_container layout");
-}
-
-namespace {
 // Struct_14161f520_img_main_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14161f520_img_main_2 {
     unsigned char _pad_0[0xC];
@@ -47,18 +39,6 @@ namespace {
 struct Struct_14161f520_sub_img;
 }
 namespace {
-// Struct_14161f520_c_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14161f520_c_ptr {
-    unsigned char _pad_0[0x70];
-    Struct_14161f520_sub_img* image;  // 70  src: GUESS (medium)
-    unsigned char _pad_78[0x28];
-    unsigned int color;  // A0  src: GUESS (medium)
-    unsigned char _pad_A4[0x4];
-};
-static_assert(sizeof(Struct_14161f520_c_ptr) == 0xA8, "Struct_14161f520_c_ptr layout");
-}
-
-namespace {
 // Struct_14161f520_sub_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161f520_sub_img {
     Struct_14161f520_unk00* vtbl;  // 00  src: GUESS (medium)
@@ -70,20 +50,6 @@ struct Struct_14161f520_sub_img {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14161f520_sub_img) == 0x20, "Struct_14161f520_sub_img layout");
-}
-namespace {
-// Struct_14161f520_img2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14161f520_img2 {
-    Struct_14161f520_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    float left;                        // 0C  src: GUESS (medium)
-    unsigned int top;                 // 10  src: GUESS (medium)
-    float right;                        // 14  src: GUESS (medium)
-    unsigned int bottom;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x94];
-    void* texture;  // B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14161f520_img2) == 0xB8, "Struct_14161f520_img2 layout");
 }
 namespace {
 // Struct_14161f520_img_main: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -278,7 +244,7 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
     }
     *(float*)&this->numberLabelWidth = width_val;
 
-    Struct_14161f520_img2* img2 = (Struct_14161f520_img2*)(new ImageObj(nullptr));
+    UI_image3* img2 = (UI_image3*)(new ImageObj(nullptr));
 
     UIMenuItemNode* node1 = (UIMenuItemNode*)g_pPictureRecord;
     UIImageTextureSlot* tex1 = nullptr;
@@ -291,7 +257,7 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
         tex1 = node1->data;
     }
 tex1_done:
-    img2->texture = tex1;
+    img2->picture = tex1;
     float def_sz = kFloat_50;
     float imageWidth = def_sz;
     float imageHeight = def_sz;
@@ -303,7 +269,7 @@ tex1_done:
     *(u64*)&r_img2.x = 0;
     r_img2.w = imageWidth;
     r_img2.h = imageHeight;
-    (*(void (**)(void*, Rect*))(img2->vtbl)->unk40)(img2, &r_img2);
+    (*(void (**)(void*, Rect*))((*(Struct_14161f520_unk00 **)img2))->unk40)(img2, &r_img2);
 
     float x_pos = kFloat_95 - (*(float*)&this->numberLabelWidth);
     float w_pos = x_pos + kFloat_70;
@@ -311,13 +277,13 @@ tex1_done:
     *(unsigned int*)&r_img2.y = 0x40a00000;
     r_img2.w = w_pos;
     *(unsigned int*)&r_img2.h = 0x42960000;
-    if ((void**)img2->vtbl == vtbl_141b59880) {
+    if ((void**)(*(Struct_14161f520_unk00 **)img2) == vtbl_141b59880) {
         img2->left = x_pos;
-        img2->top = 0x40a00000;
+        img2->top = 5.0f;
         img2->right = w_pos;
-        img2->bottom = 0x42960000;
+        img2->bottom = 75.0f;
     } else {
-        (*(void (**)(void*, Rect*))(img2->vtbl)->unk40)(img2, &r_img2);
+        (*(void (**)(void*, Rect*))((*(Struct_14161f520_unk00 **)img2))->unk40)(img2, &r_img2);
     }
 
     UI_Button3* container;
@@ -344,24 +310,24 @@ tex1_done:
         container->SetState(container->state);
     }
 
-    ((Struct_14161f520_container*)container)->unk5C = 0x42960000;
+    container->textPadding = 75.0f;
     Rect r_c1;
     _mm_storeu_ps(&r_c1.x, kVec4_3620_13_3810_103);
     container->vf8(&r_c1);
     UIContainer_SetContent((long long*)container, (long long)img2);
     *(char**)&this->iconContainer = (char*)container;
-    ((Struct_14161f520_container*)container)->unk5C = 0;
+    container->textPadding = 0.0f;
 
     _mm_storeu_ps(&r_c1.x, kVec4_3620_13_3810_103);
-    Struct_14161f520_c_ptr* c_ptr = (Struct_14161f520_c_ptr*)this->iconContainer;
+    UI_Button3* c_ptr = (UI_Button3*)this->iconContainer;
     (*(void (**)(void*, Rect*))(*(char**)c_ptr + 0x40))(c_ptr, &r_c1);
 
-    c_ptr = (Struct_14161f520_c_ptr*)this->iconContainer;
+    c_ptr = (UI_Button3*)this->iconContainer;
     r_c1.x = x_pos;
     *(unsigned int*)&r_c1.y = 0x40a00000;
     r_c1.w = w_pos;
     *(unsigned int*)&r_c1.h = 0x42960000;
-    Struct_14161f520_sub_img* sub_img = c_ptr->image;
+    Struct_14161f520_sub_img* sub_img = (Struct_14161f520_sub_img *)c_ptr->image3;
     if ((void**)sub_img->vtbl == vtbl_141b59880) {
         sub_img->left = x_pos;
         sub_img->top = 0x40a00000;
@@ -374,10 +340,10 @@ tex1_done:
     set_btn_callback((char*)this->iconContainer, (void*)sub_14161f0f0, this);
     set_btn_color((char*)this->iconContainer, 0xffbbbbbb);
 
-    c_ptr = (Struct_14161f520_c_ptr*)this->iconContainer;
-    if (c_ptr->color != 0xffbbbbbb) {
-        c_ptr->color = 0xffbbbbbb;
-        if (c_ptr->image != nullptr) {
+    c_ptr = (UI_Button3*)this->iconContainer;
+    if (c_ptr->normalImageColor != 0xffbbbbbb) {
+        c_ptr->normalImageColor = 0xffbbbbbb;
+        if (c_ptr->image3 != nullptr) {
             UI_Button3_SetFromRgba(c_ptr, 0xffbbbbbb);
         }
     }

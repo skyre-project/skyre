@@ -6,22 +6,23 @@
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/TESObjectREFR.h"
 #include "types/SCRIPT_PARAMETER.h"
-#include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-extern "C" unsigned char Script_IsProtectedConditionFunction(char* a, char* b, char* c, char* d);  // 14033f8b0
+#include <windows.h>
+struct TESObjectREFR;
+extern "C" unsigned char Script_IsProtectedConditionFunction(TESObjectREFR* a, void* b, void* c, void* d);  // 14033f8b0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
+extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
-extern "C" char DAT_1431dfb70[];
 
-extern "C" char sub_14036a3a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unused2 /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* unused4 /* src: GUESS (low) */, Script* unused5 /* src: GUESS (low) */, ScriptLocals* unused6 /* src: GUESS (low) */, double* value /* src: GUESS (medium) */) {
-    Script_IsProtectedConditionFunction((char*)reference, 0, 0, (char*)value);
-    // per-thread block indexed by a global TLS slot
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    // flag at +0x600 in the TLS block gates the log line
-    if (tlsBase->systemOutput) {
-        ConsoleLog_PrintLine((*(char**)g_pConsoleLog), "IsProtected >> %0.2f", *value);
-    }
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
+
+// body: MUDCRAB (unmapped/support/FreeFunction_35fc80.cpp)
+extern "C" char sub_14036a3a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* node /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* out /* src: GUESS (high) */) {
+    // helper computes the radius into *out
+    Script_IsProtectedConditionFunction(node, 0, 0, out);
+    // per-thread data block; byte at +0x600 is a debug flag
+    if (tls_systemOutput)
+        ConsoleLog_PrintLine(g_pConsoleLog, "IsProtected >> %0.2f", *out);
     return 1;
 }

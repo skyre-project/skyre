@@ -2,6 +2,8 @@
 // Layout: types/MenuOpenHandler.h
 #include "mem_context.h"
 #include "types/InputEvent.h"
+#include "types/ControlMap.h"
+#include "types/TESObjectREFR.h"
 #include "ref_release.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407b5140.h"
@@ -23,35 +25,8 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140961a90_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140961a90_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_140961a90_DAT_14219e5c0) == 0x164, "Struct_140961a90_DAT_14219e5c0 layout");
-}
-
-namespace {
-// Struct_140961a90_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140961a90_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140961a90_DAT_1431a5690) == 0x124, "Struct_140961a90_DAT_1431a5690 layout");
-}
-
-namespace {
 struct Struct_140961a90_ext;
 }
-namespace {
-// Struct_140961a90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140961a90_p {
-    unsigned char _pad_0[0x40];
-    Struct_140961a90_ext* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140961a90_p) == 0x48, "Struct_140961a90_p layout");
-}
-
 namespace {
 // Struct_140961a90_ext: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140961a90_ext {
@@ -290,12 +265,12 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
     SKD_FN(140961a90);
     unsigned char handled = 0;  // src: GUESS (high) ; written back to the event at +0x28
     if (!UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->faderMenu) || UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->statsMenu)) {
-        int menuCount = ((Struct_140961a90_DAT_14219e5c0*)UI_pInstance)->numPausesGame;  // src: GUESS (medium)
+        int menuCount = ((UI*)UI_pInstance)->numPausesGame;  // src: GUESS (medium)
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         bool sitting = (((player->actorState1.lifeState & 0x1E00000) - 0x200000) & 0xFFDFFFFF) == 0;  // src: GUESS (low) ; furniture state bits
         bool allowed;  // src: GUESS (medium) ; player controls flags check
         if (*(char*)&this->canOpenMenus && !*(char*)&g_pMenuControls->beastForm &&
-            (((Struct_140961a90_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x908) == 0x908)
+            (ControlMap_pInstance->enabledControls & 0x908) == 0x908)
             allowed = true;
         else
             allowed = false;
@@ -305,7 +280,7 @@ unsigned long long MenuOpenHandler::ProcessKinect(Opaque_140961a90_event* event 
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &ref.p);
         bool blocked;  // src: GUESS (medium) ; ref veto flag at ext + 0xe0
         Struct_140961a90_ext* ext;  // src: GUESS (low)
-        if (ref.p && (ext = ((Struct_140961a90_p*)ref.p)->baseObject) != 0 && ext->blocksMenus)
+        if (ref.p && (ext = (Struct_140961a90_ext *)((TESObjectREFR*)ref.p)->data.objectReference) != 0 && ext->blocksMenus)
             blocked = true;
         else
             blocked = false;

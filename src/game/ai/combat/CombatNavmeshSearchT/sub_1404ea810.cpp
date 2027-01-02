@@ -26,15 +26,6 @@ struct BlockList_1404ea810 {
 }
 
 namespace {
-// Struct_1404ea810_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ea810_unk10 {
-    unsigned char _pad_0[0xC000];
-    unsigned char nextPage[0x8];  // C000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ea810_unk10) == 0xC008, "Struct_1404ea810_unk10 layout");
-}
-
-namespace {
 // Struct_1404ea810_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ea810_self {
     unsigned char _pad_0[0x8];
@@ -52,7 +43,7 @@ extern "C" void* DefaultAllocator_Allocate(void*, unsigned long long);  // 140ce
 
 // body: MUDCRAB (unmapped/support/FreeFunction_4ea810.cpp)
 extern "C" NavSearchNodePage* sub_1404ea810(BSTObjectArena* self) {
-    if (!self->current || self->currentAddPos == (char*)((Struct_1404ea810_unk10*)self->current)->nextPage) {
+    if (!self->current || self->currentAddPos == (char*)&((NavSearchNodePage*)self->current)->nextPage) {
         // the current page is full or missing: reuse a recycled page or allocate one, then append it to the page list
         Struct_1404ea810_page* block = (Struct_1404ea810_page*)self->available;
         if (block) {

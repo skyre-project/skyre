@@ -48,12 +48,6 @@ struct CombatPathingRequestGeneric : public CombatPathingRequest {
 
     // flat union member was: const CombatPathingRequestGeneric_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk118;                          // 118  std::uint32_t  // src: SHAPE (gap member: 9 accesses in 2 functions, width from our code; no class evidence)
-    uint32_t unk11C;                          // 11C  std::uint32_t
-    uint32_t unk120;                          // 120  std::uint32_t
-    uint32_t unk124;                          // 124  std::uint32_t
-    uint32_t unk128;                          // 128  std::uint32_t  // src: SHAPE (gap member: 9 accesses in 3 functions, width from our code; no class evidence)
-    uint32_t unk12C;                          // 12C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int SetupSearch_CombatPathingGoalPolicyFindTargetLocation(void** obj /* src: GUESS (medium) */); // sub_14085edb0
@@ -118,7 +112,7 @@ struct CombatPathingRequestGeneric : public CombatPathingRequest {
     SKD_METHOD void SaveGame_CombatPathingGoalPolicyFlank(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_140895270
 };
 
-static_assert(sizeof(CombatPathingRequestGeneric) == 0x130, "CombatPathingRequestGeneric layout");
+static_assert(sizeof(CombatPathingRequestGeneric) == 0x118, "CombatPathingRequestGeneric layout");
 static_assert(offsetof(CombatPathingRequestGeneric, _refCount) == 0x08, "CombatPathingRequestGeneric layout");
 static_assert(offsetof(CombatPathingRequestGeneric, start) == 0x10, "CombatPathingRequestGeneric layout");
 static_assert(offsetof(CombatPathingRequestGeneric, goal) == 0x48, "CombatPathingRequestGeneric layout");
@@ -131,9 +125,3 @@ static_assert(offsetof(CombatPathingRequestGeneric, actorHandle) == 0x100, "Comb
 static_assert(offsetof(CombatPathingRequestGeneric, flags) == 0x104, "CombatPathingRequestGeneric layout");
 static_assert(offsetof(CombatPathingRequestGeneric, searchRadius) == 0x108, "CombatPathingRequestGeneric layout");
 static_assert(offsetof(CombatPathingRequestGeneric, updatingPath) == 0x110, "CombatPathingRequestGeneric layout");
-static_assert(offsetof(CombatPathingRequestGeneric, unk118) == 0x118, "CombatPathingRequestGeneric layout");
-static_assert(offsetof(CombatPathingRequestGeneric, unk11C) == 0x11C, "CombatPathingRequestGeneric layout");
-static_assert(offsetof(CombatPathingRequestGeneric, unk120) == 0x120, "CombatPathingRequestGeneric layout");
-static_assert(offsetof(CombatPathingRequestGeneric, unk124) == 0x124, "CombatPathingRequestGeneric layout");
-static_assert(offsetof(CombatPathingRequestGeneric, unk128) == 0x128, "CombatPathingRequestGeneric layout");
-static_assert(offsetof(CombatPathingRequestGeneric, unk12C) == 0x12C, "CombatPathingRequestGeneric layout");

@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureLockUnlockExecState.cpp.
 #include "polymorphic_object.h"
 #include "types/NiPoint3.h"
+#include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BGSProcedureLockUnlockExecState.h"
@@ -27,16 +28,6 @@ struct Struct_140476fd0_cur_el {
 // Opaque_140476fd0_fn: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140476fd0_fn;
 
-namespace {
-// Struct_140476fd0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140476fd0_arr {
-    void* elements;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140476fd0_arr) == 0x18, "Struct_140476fd0_arr layout");
-}
 extern "C" void TESObjectCELL_SetWarnToLeave(TESObjectCELL* self, bool on);  // 1402bf630
 extern "C" long long LockUtils_FindActorToWarn_call(char* self, long long unusedArg, char** a3);  // 140477590
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
@@ -166,10 +157,10 @@ void BGSProcedureLockUnlockExecState::Process(void*** pkgData /* src: GUESS (low
                         unsigned char flagVal = 0;
                         {
                             LockGuard guard((unsigned*)sub_140704c30((char*)procList));
-                            Struct_140476fd0_arr* arr = (Struct_140476fd0_arr*)AIProcess_QKnowledgeArray((char*)procList);
-                            uint32_t count = arr->count;
+                            clib::BSTArray<void>* arr = (clib::BSTArray<void>*)AIProcess_QKnowledgeArray((char*)procList);
+                            uint32_t count = arr->size;
                             if (count != 0) {
-                                char* cur = (char*)arr->elements;
+                                char* cur = (char*)arr->data;
                                 char* end = (char*)&((Struct_140476fd0_cur_el*)cur)[(uint64_t)count];
                                 if (cur != end) {
                                     do {

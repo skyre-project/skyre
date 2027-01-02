@@ -1,6 +1,7 @@
 // name: GSwitchFormatter::`scalar deleting destructor'  // src: GUESS (confidence: medium) (drops the texts of its table, frees the table and, with bit 0 of the flags, the object)
 // Teardown of object with vtable at +0 and 0x28-byte element array at +0x20; optionally frees self (size 0x48).
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GVClass_141a2d290.h"
 #include "global_names.h"  // global names
 
@@ -12,22 +13,14 @@ struct Struct_140d70a40_p {
 };
 }
 
-namespace {
-// Struct_140d70a40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d70a40_arr {
-    unsigned char _pad_0[0x8];
-    long long hashMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d70a40_arr) == 0x10, "Struct_140d70a40_arr layout");
-}
 extern "C" char DAT_141a2cf50[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" GVClass_141a2d290* sub_140d70a40(GVClass_141a2d290* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    Struct_140d70a40_arr* arr = (Struct_140d70a40_arr*)self->textsByNumber;
+    GHashSetBase__TableType* arr = (GHashSetBase__TableType*)self->textsByNumber;
     if (arr) {
-        long long n = arr->hashMask + 1;
+        long long n = (long long)arr->SizeMask + 1;
         long long off = 0;
         do {
             char* p = (char*)self->textsByNumber;

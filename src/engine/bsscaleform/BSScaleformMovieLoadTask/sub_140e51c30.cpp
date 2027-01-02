@@ -11,14 +11,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GFxTextAllocator* sub_140e51c30(GFxTextDocView* view) {
     GFxTextDocView__DocumentText* const document = view->pDocument;
-    if (document->pTextAllocator)
-        return document->pTextAllocator;
-
-    GMemoryHeap* const heap = (GMemoryHeap*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, document);
-    void* const memory = gfx::AllocateIn(heap, sizeof(GFxTextAllocator));
-    GFxTextAllocator* const allocator = memory ? gfx::ConstructTextAllocator((GFxTextAllocator*)memory, heap, 0) : nullptr;
-    if (document->pTextAllocator)
-        GRefCountNTSImpl_Release((gfx::ImageDesc*)document->pTextAllocator);
-    document->pTextAllocator = allocator;
-    return allocator;
+    if (!document->pTextAllocator) {
+        GMemoryHeap* const heap = (GMemoryHeap*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, document);
+        void* const memory = gfx::AllocateIn(heap, sizeof(GFxTextAllocator));
+        GFxTextAllocator* const allocator = memory ? gfx::ConstructTextAllocator((GFxTextAllocator*)memory, heap, 0) : nullptr;
+        if (document->pTextAllocator)
+            GRefCountNTSImpl_Release((gfx::ImageDesc*)document->pTextAllocator);
+        document->pTextAllocator = allocator;
+        return allocator;
+    }
+    return document->pTextAllocator;
 }

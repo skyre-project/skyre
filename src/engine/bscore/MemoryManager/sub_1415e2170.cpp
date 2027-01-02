@@ -14,19 +14,19 @@ extern "C" char DAT_141b58020[];
 extern "C" unsigned long long sub_1415e2170(Opaque_1415e2170_resultBuf* resultBuf /* src: GUESS (low) */, unsigned long long*** objRef /* src: GUESS (medium) */) {
     unsigned long long* obj = **objRef;  // object whose slot 0x80 holds the name  // src: GUESS (medium)
     unsigned long long name = FindMarketplaceItem(obj + 0x10);  // src: GUESS (medium)
-    if (!name) {
-        struct S {
-            unsigned long long d;
-            int n;
-        };
-        S str;  // scratch BSStr-sized buffer for the fallback name (src: GUESS (low))
-        const char* src = str_Empty_19;  // default name when slot is empty  // src: GUESS (medium)
-        str.d = 0;
-        str.n = 0;
-        if (obj[0x10])
-            src = (const char*)obj[0x10];
-        BSString_Set_0d710(&str, src, 0);  // src: GUESS (low)
-        name = MarketplaceItems_GetOrCreate(&str);  // src: GUESS (low)
-    }
+    if (name)
+        return MarketplaceContent_assign(name, obj);
+    struct S {
+        unsigned long long d;
+        int n;
+    };
+    S str;  // scratch BSStr-sized buffer for the fallback name (src: GUESS (low))
+    const char* src = str_Empty_19;  // default name when slot is empty  // src: GUESS (medium)
+    str.d = 0;
+    str.n = 0;
+    if (obj[0x10])
+        src = (const char*)obj[0x10];
+    BSString_Set_0d710(&str, src, 0);  // src: GUESS (low)
+    name = MarketplaceItems_GetOrCreate(&str);  // src: GUESS (low)
     return MarketplaceContent_assign(name, obj);
 }

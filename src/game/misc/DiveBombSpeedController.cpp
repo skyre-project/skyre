@@ -1,6 +1,7 @@
 // DiveBombSpeedController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DiveBombSpeedController.h
 #include "types/CombatPath.h"
+#include "types/BSHandleRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/DiveBombSpeedController.h"
 #include <intrin.h>
@@ -22,15 +23,6 @@ struct Struct_1408ae830_unk20 {
 static_assert(sizeof(Struct_1408ae830_unk20) == 0x10, "Struct_1408ae830_unk20 layout");
 }
 
-namespace {
-// Struct_1408ae830_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ae830_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1408ae830_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ae830_refObj) == 0x30, "Struct_1408ae830_refObj layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void CombatObject_SaveGame();  // 140854f80
 namespace {
@@ -63,7 +55,6 @@ extern "C" void NiRefObject_dtor_54f30(NiRefObject* p);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1408ae830  name: DiveBombSpeedController::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 47 of 47 other sourced functions in this slot have the name)
-// sub_1408ae830: cloned from sub_1408bcc40 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1408ae830: fetch handle via sub_14018ff80, call sub_140639b00, then release the refcounted object (if any).
 __int64 DiveBombSpeedController::GetTargetRefName(BGSSaveGameBuffer* dest /* src: GUESS (low) */) {
     SKD_FN(1408ae830);
@@ -72,13 +63,13 @@ __int64 DiveBombSpeedController::GetTargetRefName(BGSSaveGameBuffer* dest /* src
     CombatObject_SaveGame();
     slots.handle = this->refHandle;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&slots.handle, &slots.referent);
-    Struct_1408ae830_refObj* refObj = (Struct_1408ae830_refObj*)slots.referent;  // src: GUESS (medium)
+    TESObjectREFR* refObj = (TESObjectREFR*)slots.referent;  // src: GUESS (medium)
     dest->WriteTag3((unsigned long long)refObj);
     if (refObj) {
         // refcount is decremented atomically; release only when the low bits reach zero
-        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (medium)
+        unsigned remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((remaining & 0x3FF) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis)((Struct_1408ae830_unk20 **)&static_cast<BSHandleRefObject&>(*refObj));
         return remaining;  // src: GUESS (low)
     }
     return 0;
@@ -133,7 +124,7 @@ void DiveBombSpeedController::Update(CombatPath* handleOwner__p /* src: GUESS (m
 }
 
 // sub_1408aea60  name: DiveBombSpeedController::~DiveBombSpeedController  // src: GUESS (confidence: medium) (scalar deleting dtor: vtbl slot 0, frees 0x18 bytes when bit 0 set)
-// sub_1408aea60: call sub_140854f30((NiRefObject*)this); if (flag & 1) sub_1415a743c(this, 0x18); return this.
+// sub_1408aea60: Destroys the object; the caller's flag says whether its memory is freed too.
 DiveBombSpeedController* DiveBombSpeedController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408aea60);
     NiRefObject_dtor_54f30(this);

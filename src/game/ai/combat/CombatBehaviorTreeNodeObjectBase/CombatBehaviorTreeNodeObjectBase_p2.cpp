@@ -2,23 +2,15 @@
 // Layout: types/CombatBehaviorTreeNodeObjectBase.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorTreeNodeObjectBase.cpp.
 #include "types/CombatBehaviorThread.h"
+#include "types/CombatPath.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1408d0970_entry_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408d0970_entry::unk00; class not known)
-struct Struct_1408d0970_entry_unk00 {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408d0970_entry_unk00) == 0x18, "Struct_1408d0970_entry_unk00 layout");
-}
-
-namespace {
 // Struct_1408d0970_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d0970_entry {
-    Struct_1408d0970_entry_unk00* path;  // 00  src: GUESS (medium)
+    CombatPath* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d0970_entry) == 0x8, "Struct_1408d0970_entry layout");
 }
@@ -37,7 +29,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorSearchWander(CombatB
     SKD_FN(1408d0970);
     Struct_1408d0970_entry* entry = (Struct_1408d0970_entry*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium)
     CombatPath_Update(entry->path);
-    unsigned int typeId = entry->path->unk14;  // src: GUESS (high)
+    unsigned int typeId = entry->path->state;  // src: GUESS (high)
     if (typeId == 5) {
         Opaque_1408d0970_threadSlot* threadSlot = tls_currentThread;
         CombatBehaviorThread_SetStatus(threadSlot, true);

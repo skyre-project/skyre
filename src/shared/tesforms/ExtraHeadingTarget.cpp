@@ -7,7 +7,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017cca0  name: ExtraHeadingTarget::~ExtraHeadingTarget  // src: COMMONLIB (vtable slot 0x0: ~ExtraHeadingTarget() override)
-// BSExtraData scalar deleting dtor: set vptr, free self (size 0x18) if flag bit 0 set, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraHeadingTarget* ExtraHeadingTarget::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cca0);
     *((void**)this) = BSExtraData_vftable;

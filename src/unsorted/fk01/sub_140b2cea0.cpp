@@ -1,6 +1,7 @@
 // name: hkbBehaviorLinkingUtils::linkSubBehavior  // src: LE_MAP (?linkSubBehavior@hkbBehaviorLinkingUtils@@CAXAAVhkbBehaviorGraph@@0PAVhkbSymbolLinker@@111@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140b2cea0 — merges hkbBehaviorGraph event/variable/attribute/characterProperty symbol maps from a child graph
 #include "types/hkbVariableValueSet.h"
+#include "types/hkbBehaviorGraphStringData.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkbBehaviorGraphData.h"
 #include <windows.h>
@@ -21,24 +22,6 @@ struct Struct_140b2cea0_otherVarInfos {
 }
 
 namespace {
-// Struct_140b2cea0_selfData2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2cea0_selfData2 {
-    unsigned char _pad_0[0x50];
-    unsigned char minValues[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2cea0_selfData2) == 0x58, "Struct_140b2cea0_selfData2 layout");
-}
-
-namespace {
-// Struct_140b2cea0_selfData3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b2cea0_selfData3 {
-    unsigned char _pad_0[0x60];
-    unsigned char maxValues[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2cea0_selfData3) == 0x68, "Struct_140b2cea0_selfData3 layout");
-}
-
-namespace {
 // Struct_140b2cea0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2cea0_data_el {
     unsigned char info[0x6];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -53,28 +36,6 @@ struct Struct_140b2cea0_data_el_2 {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140b2cea0_data_el_2) == 0x10, "Struct_140b2cea0_data_el_2 layout");
-}
-
-namespace {
-// Struct_140b2cea0_otherData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b2cea0_otherData {
-    unsigned char _pad_0[0x10];
-    char* otherEventInfos;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x8];
-    char* otherVarInfos;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b2cea0_otherData) == 0x28, "Struct_140b2cea0_otherData layout");
-}
-
-namespace {
-// Struct_140b2cea0_otherStringData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b2cea0_otherStringData {
-    unsigned char _pad_0[0x20];
-    char* attributeNames;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    char* variableNames;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b2cea0_otherStringData) == 0x38, "Struct_140b2cea0_otherStringData layout");
 }
 
 struct RefObj;
@@ -167,16 +128,16 @@ extern "C" void sub_140b2cea0(
                 if (!selfEventMap || LookupSymbolId(selfEventMap, extId) == -1) {
                     hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData(self);
 
-                    Struct_140b2cea0_otherData* otherData = (Struct_140b2cea0_otherData*)(*(char**)&other->data);
+                    hkbBehaviorGraphData* otherData = other->data;
                     char* selfData = ((char*)self->data);
-                    char* otherEventInfos = otherData->otherEventInfos;
+                    char* otherEventInfos = (char *)otherData->attributeDefaults.data;
                     ArrDataImpl* selfEventInfos = (ArrDataImpl*)&((hkbBehaviorGraphData*)selfData)->attributeDefaults.data;
                     if (selfEventInfos->size == (selfEventInfos->capAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfEventInfos, 4);
                     *((int*)selfEventInfos->data + selfEventInfos->size++) = *(int*)(otherEventInfos + byteOff);
 
-                    Struct_140b2cea0_otherStringData* otherStringData = (Struct_140b2cea0_otherStringData*)*(char**)&other->data->stringData;
-                    unsigned long long* srcName = &((unsigned long long*)otherStringData->attributeNames)[i];
+                    hkbBehaviorGraphStringData* otherStringData = other->data->stringData;
+                    unsigned long long* srcName = &((unsigned long long*)otherStringData->attributeNames.data)[i];
                     char* selfStringData = *(char**)&self->data->stringData;
                     ArrDataImpl* selfEventNames = (ArrDataImpl*)(selfStringData + 0x20);
                     if (selfEventNames->size == (selfEventNames->capAndFlags & 0x3FFFFFFF))
@@ -228,9 +189,9 @@ extern "C" void sub_140b2cea0(
                 if (!selfVarMap || LookupSymbolId(selfVarMap, extId) == -1) {
                     hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData(self);
 
-                    Struct_140b2cea0_otherData* otherData = (Struct_140b2cea0_otherData*)(*(char**)&other->data);
+                    hkbBehaviorGraphData* otherData = other->data;
                     char* selfData = ((char*)self->data);
-                    char* otherVarInfos = otherData->otherVarInfos;
+                    char* otherVarInfos = (char *)otherData->variableInfos.data;
                     ArrDataImpl* selfVarInfos = (ArrDataImpl*)&((hkbBehaviorGraphData*)selfData)->variableInfos.data;
                     if (selfVarInfos->size == (selfVarInfos->capAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfVarInfos, 6);
@@ -242,8 +203,8 @@ extern "C" void sub_140b2cea0(
                     }
                     ++selfVarInfos->size;
 
-                    Struct_140b2cea0_otherStringData* otherStringData = (Struct_140b2cea0_otherStringData*)*(char**)&other->data->stringData;
-                    unsigned long long* srcName = &((unsigned long long*)otherStringData->variableNames)[i];
+                    hkbBehaviorGraphStringData* otherStringData = other->data->stringData;
+                    unsigned long long* srcName = &((unsigned long long*)otherStringData->variableNames.data)[i];
                     char* selfStringData = *(char**)&self->data->stringData;
                     ArrDataImpl* selfVarNames = (ArrDataImpl*)(selfStringData + 0x30);
                     if (selfVarNames->size == (selfVarNames->capAndFlags & 0x3FFFFFFF))
@@ -290,21 +251,21 @@ extern "C" void sub_140b2cea0(
                         *(__m128*)((Struct_140b2cea0_data_el_2*)selfQuadVals->data)[curQuadSize].quad = qv;
                     }
 
-                    hkbBehaviorGraphData* otherData2 = (hkbBehaviorGraphData*)(*(char**)&other->data);
+                    hkbBehaviorGraphData* otherData2 = other->data;
                     if (otherData2->wordMinVariableValues.size > 0) {
-                        Struct_140b2cea0_selfData2* selfData2 = (Struct_140b2cea0_selfData2*)(*(char**)&self->data);
+                        hkbBehaviorGraphData* selfData2 = self->data;
                         char* otherMin = (char*)otherData2->wordMinVariableValues.data;
-                        ArrDataImpl* selfMin = (ArrDataImpl*)&selfData2->minValues;
+                        ArrDataImpl* selfMin = (ArrDataImpl*)&selfData2->wordMinVariableValues;
                         if (selfMin->size == (selfMin->capAndFlags & 0x3FFFFFFF))
                             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfMin, 4);
                         *((int*)selfMin->data + selfMin->size++) = *(int*)(otherMin + byteOff4);
                     }
 
-                    hkbBehaviorGraphData* otherData3 = (hkbBehaviorGraphData*)(*(char**)&other->data);
+                    hkbBehaviorGraphData* otherData3 = other->data;
                     if ((int)otherData3->wordMaxVariableValues.size > 0) {
-                        Struct_140b2cea0_selfData3* selfData3 = (Struct_140b2cea0_selfData3*)(*(char**)&self->data);
+                        hkbBehaviorGraphData* selfData3 = self->data;
                         char* otherMax = (char*)otherData3->wordMaxVariableValues.data;
-                        ArrDataImpl* selfMax = (ArrDataImpl*)&selfData3->maxValues;
+                        ArrDataImpl* selfMax = (ArrDataImpl*)&selfData3->wordMaxVariableValues;
                         if (selfMax->size == (selfMax->capAndFlags & 0x3FFFFFFF))
                             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)selfMax, 4);
                         *((int*)selfMax->data + selfMax->size++) = *(int*)(otherMax + byteOff4);

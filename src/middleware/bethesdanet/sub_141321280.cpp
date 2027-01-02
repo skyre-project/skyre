@@ -6,6 +6,7 @@
 // manager. Returns a1.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 namespace {
 // Struct_141321280_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -14,15 +15,6 @@ struct Struct_141321280_v20 {
     unsigned long long userKey;  // 19E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141321280_v20) == 0x19F0, "Struct_141321280_v20 layout");
-}
-
-namespace {
-// Struct_141321280_hi: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141321280_hi {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141321280_hi) == 0x10, "Struct_141321280_hi layout");
 }
 
 namespace {
@@ -115,7 +107,7 @@ extern "C" void** sub_141321280(void** object /* src: GUESS (low) */, unsigned l
             sessionCopy.lo = 0;
             sessionCopy.hi = 0;
             if (s.v22.hi)
-                _InterlockedIncrement((volatile long*)((Struct_141321280_hi*)s.v22.hi)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)s.v22.hi)->refCount);
             sessionCopy = s.v22;
             Struct_141321280_v25* sessionLoginTask = (Struct_141321280_v25*)bnet_SessionLoginTask_ctor(alloc, &sessionCopy, tokenRef, r9, &taskList, &s.v20);
             Struct_141321280_v16* networkObject = (Struct_141321280_v16*)*(long long*)((char*)bnet_GetGlobalContext() + 0x1a70);

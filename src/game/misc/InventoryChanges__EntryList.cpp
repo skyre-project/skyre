@@ -1,16 +1,10 @@
 // InventoryChanges__EntryList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryChanges__EntryList.h
+#include "types/_nested.h"
 #include "types/InventoryChanges__EntryList.h"
+#include "types/TESObjectREFR.h"
 #include "types/InventoryChanges.h"
 #include "field_vcall_fixed_strings_ref.h"
-namespace {
-// Struct_140240480_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140240480_node {
-    unsigned char _pad_0[0x8];
-    long long next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140240480_node) == 0x10, "Struct_140240480_node layout");
-}
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* InventoryChanges_EntryList_dtor(char* self, unsigned flags);  // 140240480
 
@@ -21,10 +15,10 @@ void* InventoryChanges__EntryList::Destruct_140240480(unsigned flags) {
     SKD_FN(140240480);
     char* self = (char*)this;
     InventoryChanges* const self_ = (InventoryChanges*)self;  // src: GUESS (high) (same object as self, typed view)
-    Struct_140240480_node* node = (Struct_140240480_node*)(*(char**)&self_->owner);  // src: GUESS (medium) (current head of the chain)
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)self_->owner;  // src: GUESS (medium) (current head of the chain)
     while (node) {
-        long long* nextLink = &node->next;  // src: GUESS (medium) (next pointer slot at +8)
-        node = (Struct_140240480_node*)*nextLink;
+        long long* nextLink = (long long*)&node->next;  // src: GUESS (medium) (next pointer slot at +8)
+        node = (clib::BSSimpleList<InventoryEntryData*>*)*nextLink;
         *nextLink = 0;
         if (self_->owner) {
             InventoryChanges_EntryList_dtor(((char*)self_->owner), 1);

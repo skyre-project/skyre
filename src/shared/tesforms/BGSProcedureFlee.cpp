@@ -19,6 +19,7 @@
 #include "types/Struct_140462800.h"
 #include <stdint.h>
 #include "types/TESObjectREFR.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -58,19 +59,7 @@ extern "C" char DAT_1418cb608[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1431ec798[];
 extern "C" char DAT_1418cb808[];
-extern "C" char DAT_14184e274[];
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-namespace {
-// Struct_140469c20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140469c20_unk00 {
-    unsigned char _pad_0[0x10];
-    void* package;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140469c20_unk00) == 0x18, "Struct_140469c20_unk00 layout");
-}
 // Opaque_140469c20_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140469c20_mgr;
 namespace {
@@ -84,15 +73,6 @@ static_assert(sizeof(Struct_140469c20_rec) == 0x10, "Struct_140469c20_rec layout
 }
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" void* BGSProcedureFleeExecState_ProcessHigh(void* self, void** a2, bool flag);  // 14046a120
-namespace {
-// Struct_140469970_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140469970_unk00 {
-    unsigned char _pad_0[0x8];
-    long long package;                    // 08  src: GUESS (medium)
-    long long packageData;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140469970_unk00) == 0x18, "Struct_140469970_unk00 layout");
-}
 namespace {
 // Struct_140469970_inst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140469970_inst {
@@ -250,7 +230,7 @@ void BGSProcedureFlee::Process(char** arContext /* name src: FO4_PDB */) {
 }
 
 // sub_14046d150  name: BGSProcedureFlee::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFlee@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFlee)
-// sub_14046d150: BGSProcedureFlee ctor (vptr store, base init, optional delete when flags&1)
+// sub_14046d150: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureFlee* BGSProcedureFlee::DeletingDtor(unsigned int flags) {
     SKD_FN(14046d150);
     *((void**)this) = BGSProcedureFlee_vftable;
@@ -265,13 +245,7 @@ BGSProcedureFlee* BGSProcedureFlee::DeletingDtor(unsigned int flags) {
 // static
 void BGSProcedureFlee::InitSDM() {
     SKD_FN(140469890);
-    // retail keeps the temporary BSFixedString and the creator pointer in its own home slots ([rsp+0x40]/[rsp+0x48]);
-    // they were mis-modelled as two incoming pointer arguments (garbage from the caller -> boot host crash).
-    char* fixedStr = 0;  // src: GUESS (medium) BSFixedString temporary
-    char** fixedStrOut = &fixedStr;  // src: GUESS (medium) out-param address of fixedStr
-    char* fixedStrPtr = (char*)BSFixedString_ctor_b0f90(fixedStrOut, str_Flee);  // src: GUESS (low) returned string handle
-    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_ProcedureTypeName, fixedStrPtr);
-    BSFixedString_Release((clib::BSFixedString*)fixedStrOut);
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_ProcedureTypeName, "Flee");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureFleeParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_9);
 }
 
@@ -304,14 +278,14 @@ void* BGSProcedureFlee::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (medium
                 ret = holder->travelExecState;
                 if (!ret) return ret;
             }
-            Struct_140469c20_rec* rec = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->package);  // src: GUESS (low)
+            Struct_140469c20_rec* rec = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ctx->params->packageData);  // src: GUESS (low)
             if (rec) {
                 bool flag = (rec->flags >> 1) & 1;  // src: GUESS (low)
                 return ((void* (*)(char* self, BGSProcessContext* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->travelExecState, ctx, flag);
             }
             return ((void* (*)(char* self, BGSProcessContext* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->travelExecState, ctx, false);
         } else if ((flags & 0x3C000) == 0) {
-            Struct_140469c20_rec* rec2 = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->package);  // src: GUESS (low)
+            Struct_140469c20_rec* rec2 = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ctx->params->packageData);  // src: GUESS (low)
             bool flag = false;  // src: GUESS (low)
             if (rec2) {
                 flag = (rec2->flags >> 1) & 1;
@@ -326,7 +300,7 @@ void* BGSProcedureFlee::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (medium
 // Reconstruct sub_140469970: initializes and updates instance state and properties from node parameters
 void BGSProcedureFlee::UpdateExecState(BGSProcessContext* params /* src: GUESS (medium) */) {
     SKD_FN(140469970);
-    BGSProcessParams* node_params = (BGSProcessParams*)params->params;  // src: GUESS (medium) first element of params
+    BGSProcessParams* node_params = params->params;  // src: GUESS (medium) first element of params
     BGSProcedureFleeExecState* inst = (BGSProcedureFleeExecState*)params->execState;  // src: GUESS (medium) instance state block
     long long key_a = (long long)node_params->processingActor;  // src: GUESS (low) lookup key
     long long key_b = (long long)node_params->packageData;  // src: GUESS (low) lookup key
@@ -341,7 +315,7 @@ void BGSProcedureFlee::UpdateExecState(BGSProcessContext* params /* src: GUESS (
         if (found) {
             char* obj = found - 8;  // src: GUESS (medium) object behind node
             if (obj) {
-                query.b = ((Struct_140469970_unk00*)params->params)->package;
+                query.b = (long long)params->params->quest;
                 query.a = key_a;
                 ObjectListIterInterface* container = (ObjectListIterInterface*)((void*(__fastcall*)(void*))(*(const PackageObjectList_vtbl**)obj)->GetContainer)(obj);  // src: GUESS (low) container; class: GUESS (confidence: low) (placeholder: class not known)
                 if (container) {
@@ -376,11 +350,11 @@ void BGSProcedureFlee::UpdateExecState(BGSProcessContext* params /* src: GUESS (
     ((Struct_140469970_inst*)inst)->fleeDistance = node_d->fleeDistance;
     ((Struct_140469970_inst*)inst)->unk6A = 0x100;
 
-    Struct_140469970_node_7* node_7 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 7, ((Struct_140469970_unk00*)params->params)->packageData);  // src: GUESS (low) flag node
+    Struct_140469970_node_7* node_7 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 7, (long long)params->params->packageData);  // src: GUESS (low) flag node
     unsigned char flag_6c = node_7 ? ((node_7->flags >> 1) & 1) : 0;  // src: GUESS (low) flag bit
     ((Struct_140469970_inst*)inst)->skipDeadThreats = flag_6c;
 
-    Struct_140469970_node_7* node_8 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 8, ((Struct_140469970_unk00*)params->params)->packageData);  // src: GUESS (low) flag node
+    Struct_140469970_node_7* node_8 = (Struct_140469970_node_7*)((char* (*)(char* a1, unsigned int a2, long long a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 8, (long long)params->params->packageData);  // src: GUESS (low) flag node
     unsigned char flag_6d = node_8 ? ((node_8->flags >> 1) & 1) : 0;  // src: GUESS (low) flag bit
     bool is_zero = ((((Struct_140469970_inst*)inst)->unk69) == 0);  // src: GUESS (medium) flag 0x69 clear
     IAIWorldLocation* ref_obj = (IAIWorldLocation*)inst->location;  // src: GUESS (medium) held reference

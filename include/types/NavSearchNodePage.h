@@ -11,7 +11,8 @@
 
 
 struct NavSearchNodePage {
-    int64_t costs;                            // 00  std::int64_t  // src: GUESS (confidence: medium) (two floats, total cost in the first half and a second cost in the next)
+    float totalCost;                          // 00  // src: GUESS (confidence: medium) (total cost of the path up to this node)
+    float heuristicCost;                      // 04  // src: GUESS (confidence: medium) (second cost, stored next to the total)
     uint64_t navMesh;                         // 08  std::uint64_t  // src: GUESS (confidence: high) (BuildNodePath stores the query location's navMesh here)
     uint16_t triangle;                        // 10  std::uint16_t  // src: GUESS (confidence: high) (BuildNodePath stores the query location's triangle index here)
     unsigned char _pad_12[0x6];
@@ -26,7 +27,8 @@ struct NavSearchNodePage {
 };
 
 static_assert(sizeof(NavSearchNodePage) == 0xC008, "NavSearchNodePage layout");
-static_assert(offsetof(NavSearchNodePage, costs) == 0x00, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, totalCost) == 0x00, "NavSearchNodePage layout");
+static_assert(offsetof(NavSearchNodePage, heuristicCost) == 0x04, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, navMesh) == 0x08, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, triangle) == 0x10, "NavSearchNodePage layout");
 static_assert(offsetof(NavSearchNodePage, pos) == 0x18, "NavSearchNodePage layout");

@@ -25,6 +25,6 @@ struct BGSWorldLocation {
     float x;                                  // 00  src: GUESS (medium)
     float y;                                  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long cellOrWorld;           // 10  src: GUESS (medium)
+    TESForm* cellOrWorld;                     // 10  src: GUESS (medium)  // type src: FO4_PDB
 };
 static_assert(offsetof(BGSWorldLocation, cellOrWorld) == 0x10, "BGSWorldLocation layout");

@@ -15,6 +15,10 @@
 // Written from the retail asm (2716 bytes). Was a trap stub returning 0: the solver setup sub_140c9f1b0 took 0 as its
 // next schema pointer and stored through it (crash sub_140c9f1b0+0x42b, MarkarthWizardsQuarters01).
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpProcessCollisionOutput__PotentialInfo.h"
+#include "types/hkpProcessCollisionInput.h"
+#include "types/hkpConvexShape.h"
+#include "types/hkpCollisionQualityInfo.h"
 #include "types/Struct_140c9a890.h"
 #include "types/Struct_140c99eb0.h"
 #include "types/Struct_140c2fc10.h"
@@ -78,15 +82,6 @@ static_assert(sizeof(Struct_140c2fc10_rb) == 0x6C, "Struct_140c2fc10_rb layout")
 }
 
 namespace {
-// Struct_140c2fc10_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c2fc10_unk18 {
-    unsigned char _pad_0[0x10];
-    float tolerance;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2fc10_unk18) == 0x14, "Struct_140c2fc10_unk18 layout");
-}
-
-namespace {
 // Struct_140c2fc10_cache_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2fc10_cache_2 {
     unsigned char _pad_0[0x4];
@@ -116,33 +111,6 @@ static_assert(sizeof(Struct_140c2fc10_b) == 0x10, "Struct_140c2fc10_b layout");
 }
 
 namespace {
-// Struct_140c2fc10_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c2fc10_m {
-    unsigned char _pad_0[0x8];
-    void* nextPointSlot;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c2fc10_m) == 0x10, "Struct_140c2fc10_m layout");
-}
-
-namespace {
-// Struct_140c2fc10_shA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c2fc10_shA {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2fc10_shA) == 0x24, "Struct_140c2fc10_shA layout");
-}
-
-namespace {
-// Struct_140c2fc10_shB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c2fc10_shB {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2fc10_shB) == 0x24, "Struct_140c2fc10_shB layout");
-}
-
-namespace {
 // Struct_140c2fc10_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2fc10_cache {
     unsigned char vertexCountA;                // 00  src: GUESS (medium)
@@ -151,22 +119,6 @@ struct Struct_140c2fc10_cache {
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140c2fc10_cache) == 0x8, "Struct_140c2fc10_cache layout");
-}
-
-namespace {
-// Struct_140c2fc10_cfg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c2fc10_cfg {
-    unsigned char _pad_0[0xC];
-    float processDistance;                        // 0C  src: GUESS (low)
-    int isContinuousEnabled;                          // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    float minSeparationFactor;                        // 18  src: GUESS (low)
-    float minExtraFactor;                        // 1C  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    float toiSeparationFactor;                        // 28  src: GUESS (low)
-    float toiExtraFactor;                        // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c2fc10_cfg) == 0x30, "Struct_140c2fc10_cfg layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;  // hkMonitorStream TLS index
@@ -319,11 +271,11 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
     }
 
     Struct_140c9a890* cin = (Struct_140c9a890*)fatPair->collisionInput;
-    Struct_140c2fc10_cfg* cfg = (Struct_140c2fc10_cfg*)cin->unk70;
+    hkpCollisionQualityInfo* cfg = (hkpCollisionQualityInfo*)cin->unk70;
     bool done = false;
     int gsk = 0;
     float sepW;
-    if (cfg->isContinuousEnabled != 0) {
+    if (cfg->useContinuousPhysics != 0) {
         CdBody* ra = (CdBody*)fatPair->bodyA;
         while (ra->parent)
             ra = ra->parent;
@@ -334,12 +286,12 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
         float fa = ((Struct_140c2fc10_rb*)ra)->allowedPenetration;
         float x = fb < fa ? fb : fa;
         float w = ((float*)contactOut)[3];
-        float t2 = x * cfg->minExtraFactor + w;
-        float t0 = x * cfg->minSeparationFactor;
+        float t2 = x * cfg->minExtraSeparation + w;
+        float t0 = x * cfg->minSeparation;
         t2 = t2 < t0 ? t2 : t0;
         if (!(distAtT1 >= t2)) {
-            float t3 = x * cfg->toiExtraFactor + w;
-            float t1 = x * cfg->toiSeparationFactor;
+            float t3 = x * cfg->toiExtraSeparation + w;
+            float t1 = x * cfg->toiSeparation;
             t3 = t3 < t1 ? t3 : t1;
             havok_processToi((void***)fatPair, x, t2, t3, (unsigned char*)agentState, contactOut, (char*)output);
             sepW = ((float*)&sep)[3];
@@ -347,7 +299,7 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
         }
     }
     sepW = ((float*)&sep)[3];
-    if (!(distAtT1 > cfg->processDistance) || (((unsigned char*)agentState)[0xb] & 0x10))
+    if (!(distAtT1 > cfg->manifoldTimDistance) || (((unsigned char*)agentState)[0xb] & 0x10))
         goto L47;
     if (sepW >= cin->unk10)
         goto L47;
@@ -358,10 +310,10 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
     {
         CdBody* A = (CdBody*)fatPair->bodyA;
         CdBody* B = (CdBody*)fatPair->bodyB;
-        float tol = ((Struct_140c2fc10_unk18*)fatPair->collisionInput)->tolerance;
+        float tol = ((hkpProcessCollisionInput*)fatPair->collisionInput)->tolerance;
         gv.tol = tol;
-        Struct_140c2fc10_shA* shA = (Struct_140c2fc10_shA*)A->shape;
-        Struct_140c2fc10_shB* shB = (Struct_140c2fc10_shB*)B->shape;
+        hkpConvexShape* shA = (hkpConvexShape*)A->shape;
+        hkpConvexShape* shB = (hkpConvexShape*)B->shape;
         done = true;
         gv.rA = shA->radius;
         gv.rB = shB->radius;
@@ -386,17 +338,17 @@ extern "C" char* sub_140c2fc10(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
         }
         unsigned char nc = cache->contactPointCount;
         if (nc) {
-            Struct_140c2fc10_m* m = (Struct_140c2fc10_m*)output->unk3090;
+            hkpProcessCollisionOutput__PotentialInfo* m = (hkpProcessCollisionOutput__PotentialInfo*)output->unk3090;
             if (m) {
-                *(char**)m->nextPointSlot = (char*)output->unk00 - (long long)nc * 0x30;
-                *(char**)&m->nextPointSlot += 8;
+                *(char**)m->firstFreeRepresentativeContact = (char*)output->unk00 - (long long)nc * 0x30;
+                *(char**)&m->firstFreeRepresentativeContact += 8;
             }
         }
         goto L72;
     }
 
 L47:
-    if (sepW >= ((Struct_140c2fc10_unk18*)fatPair->collisionInput)->tolerance) {
+    if (sepW >= ((hkpProcessCollisionInput*)fatPair->collisionInput)->tolerance) {
         if (cache->contactPointCount)
             hkGskManifold_cleanup((unsigned char*)cache, (void**)fatPair->contactManager, output->unk08);
     } else {

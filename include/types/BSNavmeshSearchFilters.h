@@ -32,7 +32,8 @@ struct BSNavmeshSearchFilters : public INavmeshSearchFilterSet {
     // flat union member was: const BSNavmeshSearchFilters_vtbl* vtbl;      // classhdr: vtable access
 
     void* allowedNavmeshInfos;                // 08  // src: GUESS (confidence: medium) (an edge into another navmesh is rejected unless its info is in this list)
-    uint8_t highLevelSolutionFilterLockMeshes[264]; // 10  std::uint8_t [0x108]  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::HighLevelSolutionFilter.LockMeshes (navmesh array lock built first from the navmesh list, same size)
+    unsigned char highLevelSolutionFilterLockMeshes[0x8];// 10  std::uint8_t [0x108]  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::HighLevelSolutionFilter.LockMeshes (navmesh array lock built first from the navmesh list, same size)
+    unsigned char lockMeshArray[0x100];       // 18  src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t unk118[16];                       // 118  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     void* distFromCenterFilterCenter;         // 128  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::DistFromCenterFilter.rCenter (center that the edge distance is measured from, set from the request restrictions)
     float distFromCenterFilterSqrRadius;      // 130  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::DistFromCenterFilter.fSqrRadius (radius squared, zero for the float maximum, checked in CanCrossEdge)

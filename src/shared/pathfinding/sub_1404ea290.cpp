@@ -1,24 +1,9 @@
 // name: PathSearchContext::ValidateEdgeAndApplyCost  // src: GUESS (confidence: medium) (checks edge mesh and flag masks, rejects blocked edges, multiplies costOut by per-flag multipliers)
 // Validates navmesh edge traversal and applies cost multipliers.
 #include "types/BSNavmesh.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1404ea290_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404ea290_tris_h {
-    unsigned char _pad_0[0xC];
-    unsigned char triangleFlags[0x8];  // 0C  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404ea290_tris_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404ea290_tris_hh {
-    unsigned char _pad_0[0x6];
-    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1404ea290_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -33,15 +18,6 @@ struct Struct_1404ea290_tris_el {
     int flags;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
-}
-
-namespace {
-// Struct_1404ea290_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ea290_data_el {
-    unsigned char extraInfo[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_1404ea290_data_el) == 0xC, "Struct_1404ea290_data_el layout");
 }
 
 namespace {
@@ -188,12 +164,12 @@ extern "C" char sub_1404ea290(Struct_1404ea290_self* self /* src: GUESS (medium)
         BSNavmesh* mesh = (BSNavmesh*)edge->mesh;  // src: GUESS (medium)
         unsigned short triIdx = edge->triIndex;  // src: GUESS (medium)
         char* tris = (char*)mesh->triangles.data;  // src: GUESS (medium)
-        int triFlags = ((Struct_1404ea290_tris_el*)((Struct_1404ea290_tris_h*)tris)->triangleFlags)[((unsigned long long)triIdx * 2)].flags;  // src: GUESS (low)
+        int triFlags = ((Struct_1404ea290_tris_el*)&((clib::BSNavmeshTriangle*)tris)->triangleFlags)[((unsigned long long)triIdx * 2)].flags;  // src: GUESS (low)
         if (_bittest((const long*)&triFlags, edgeSlot)) {
             // Blocked portal: reject unless its flag word is 0 or 2.
-            unsigned short portalIdx = ((unsigned short*)((Struct_1404ea290_tris_hh*)tris)->edgeLinks)[(edgeSlot + (unsigned long long)triIdx * 8)];  // src: GUESS (low)
+            unsigned short portalIdx = ((unsigned short*)((clib::BSNavmeshTriangle*)tris)->triangles)[(edgeSlot + (unsigned long long)triIdx * 8)];  // src: GUESS (low)
             if ((unsigned int)portalIdx < mesh->extraEdgeInfo.size) {
-                unsigned int* portal = (unsigned int*)((Struct_1404ea290_data_el*)mesh->extraEdgeInfo.data)[(unsigned long long)portalIdx].extraInfo;  // src: GUESS (low)
+                unsigned int* portal = (unsigned int*)&((clib::BSNavmeshEdgeExtraInfo*)mesh->extraEdgeInfo.data)[(unsigned long long)portalIdx].type;  // src: GUESS (low)
                 if (portal && (*portal & 0xFFFFFFFD) != 0)
                     return 0;
             }

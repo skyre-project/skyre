@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141990d88[];
 
 // sub_1409f0870  name: BSScript::IObjectHandlePolicy::`scalar deleting destructor'  // src: LE_MAP (??_GIObjectHandlePolicy@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::IObjectHandlePolicy)
-// sub_1409f0870: BSScript::IObjectHandlePolicy scalar deleting dtor (sets vtable, optional sized free)
+// sub_1409f0870: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IObjectHandlePolicy* BSScript__IObjectHandlePolicy::Destruct_1409f0870(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409f0870);
     // Reset the vtable pointer first, as in the scalar deleting destructor.

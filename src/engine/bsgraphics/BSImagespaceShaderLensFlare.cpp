@@ -1,6 +1,7 @@
 // BSImagespaceShaderLensFlare: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSImagespaceShaderLensFlare.h
 #include "types/_nested.h"
+#include "tls_block.h"
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderLensFlare.h"
 #include "module_tls.h"
@@ -21,8 +22,6 @@ struct Struct_14152f670_iter {
 }
 struct ImageSpaceShaderParam;
 
-namespace {
-}
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_141b415c0[];
 extern "C" char vtbl_141b41640[];
@@ -69,15 +68,6 @@ extern "C" void* ImageSpaceShaderParam_dtor_2aeb0(ImageSpaceShaderParam* o);  //
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct BSTriShape;
 struct NiPoint3;
-namespace {
-// Struct_14152f520_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14152f520_tls {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_14152f520_tls) == 0x770, "Struct_14152f520_tls layout");
-}
 extern "C" BSTriShape* BSTriShape_Create(int, const void*, unsigned int, const NiPoint3*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*, const void*);  // 141017bb0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_143435c68;
@@ -183,7 +173,7 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::DeletingDtor(unsigned 
 // static
 void* BSImagespaceShaderLensFlare::InitLensFlare() {
     SKD_FN(14152f520);
-    Struct_14152f520_tls* tls = (Struct_14152f520_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (TLS block pointer from gs:[0x58])
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (TLS block pointer from gs:[0x58])
     TagScope tagGuard;  // src: GUESS (medium) (restores old tag on scope exit)
     tagGuard.tls = (char*)tls;
     tagGuard.old = tls->memContext;

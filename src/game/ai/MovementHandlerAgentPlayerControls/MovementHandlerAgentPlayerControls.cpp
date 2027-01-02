@@ -1,5 +1,6 @@
 // MovementHandlerAgentPlayerControls: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementHandlerAgentPlayerControls.h
+#include "rw_lock_guard.h"
 #include "static_fixed_name.h"
 #include "types/ControllerInputTimedBuffer.h"
 #include "types/IMovementMessageInterface.h"
@@ -70,15 +71,6 @@ static_assert(sizeof(Struct_1407a3fd0_sub70) == 0x1C, "Struct_1407a3fd0_sub70 la
 }
 
 namespace {
-// Struct_1407a3fd0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407a3fd0_DAT_143230778 {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
-};
-static_assert(sizeof(Struct_1407a3fd0_DAT_143230778) == 0x78, "Struct_1407a3fd0_DAT_143230778 layout");
-}
-
-namespace {
 // Struct_1407a3fd0_DAT_1420b8168: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3fd0_DAT_1420b8168 {
     unsigned char _pad_0[0x8];
@@ -116,20 +108,6 @@ struct Struct_1407a3fd0_DAT_1420b80f0 {
     unsigned char isEnabled;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a3fd0_DAT_1420b80f0) == 0x9, "Struct_1407a3fd0_DAT_1420b80f0 layout");
-}
-
-namespace {
-// Struct_1407a3fd0_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a3fd0_path {
-    unsigned char _pad_0[0x204];
-    unsigned int unk204;                // 204
-    unsigned int firstIndex;                // 208  src: GUESS (low)
-    unsigned int secondIndex;                // 20C  src: GUESS (low)
-    float bufferedTime;                       // 210  src: GUESS (low)
-    unsigned char unk214;               // 214
-    unsigned char _pad_215[0x3];
-};
-static_assert(sizeof(Struct_1407a3fd0_path) == 0x218, "Struct_1407a3fd0_path layout");
 }
 
 namespace {
@@ -210,7 +188,6 @@ extern "C" int DAT_14324fda0;
 extern "C" char DAT_14324fd98[];
 
 // sub_1407a3b70  name: MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls  // src: LE_MAP (??0MovementHandlerAgentPlayerControls@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// MovementHandlerAgentPlayerControls ctor: base ctor, 3 vptrs, sub-object at +0x30, default fields.
 MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Construct_1407a3b70() {
     SKD_FN(1407a3b70);
     this->Construct();
@@ -228,7 +205,6 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Construc
 }
 
 // sub_1407a3c00  name: MovementHandlerAgentPlayerControls::~MovementHandlerAgentPlayerControls  // src: LE_MAP (??1MovementHandlerAgentPlayerControls@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407a3c00: MovementHandlerAgentPlayerControls dtor (vtable reset, member release, tail-call base dtor)
 long long MovementHandlerAgentPlayerControls::Destruct_1407a3c00() {
     SKD_FN(1407a3c00);
     // reset vtable and the two secondary interface vtables to the base layout
@@ -326,7 +302,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         inX = 0.0f;
 
     if (!((g_pPlayer->boolFlags >> 1) & 1)) {
-        Struct_1407a3fd0_sub70* sub70 = (Struct_1407a3fd0_sub70*)((Struct_1407a3fd0_DAT_143230778*)g_pPlayer)->extraList;  // src: GUESS (low)
+        Struct_1407a3fd0_sub70* sub70 = (Struct_1407a3fd0_sub70*)&g_pPlayer->extraList;  // src: GUESS (low)
         bool hasInput;  // src: GUESS (low)
         {
             RdGuard g2((unsigned*)&sub70->lock);
@@ -379,7 +355,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         }
     }
 
-    Struct_1407a3fd0_path* steerObj = (Struct_1407a3fd0_path*)self->inputHistory;  // src: GUESS (medium)
+    ControllerInputTimedBuffer* steerObj = self->inputHistory;  // src: GUESS (medium)
     if (steerObj && ((unsigned char (*)(char*))(*(const PlayerCharacter_vtbl**)(g_pPlayer))->Is3rdPersonVisible)((char*)g_pPlayer)) {
         float steerLimit[3];  // src: GUESS (low)
         steerLimit[0] = steerLimit[1] = steerLimit[2] = 3.4028234663852886e+38f;
@@ -397,7 +373,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
             steerP1 = steerLimit[1];
         }
         if (!(speed >= 5.0f)) {
-            const ControllerInputTimedBuffer* history = (ControllerInputTimedBuffer*)self->inputHistory;  // src: GUESS (high)
+            const ControllerInputTimedBuffer* history = self->inputHistory;  // src: GUESS (high)
             heading = history->samples[history->LastSample()].input.direction;
         }
         ControllerInputTimedBuffer::InputFrameData steerIn;  // src: GUESS (medium)
@@ -409,7 +385,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
         steerOut.speed = 0.0f;
         steerOut.events.capacity = (int)0x80000000;
         BSTArrayBase_ctor((char*)&steerOut.events.size);
-        sub_1407a4e50((ControllerInputTimedBuffer*)self->inputHistory, &steerIn, steerP0, steerP1, &steerOut);
+        sub_1407a4e50(self->inputHistory, &steerIn, steerP0, steerP1, &steerOut);
 
         unsigned char reqA = 0, reqB = 0, reqC = 0;  // src: GUESS (low)
         IMovementControllerRegisterInterface* ownerA = (IMovementControllerRegisterInterface*)self->registerInterface;  // src: GUESS (medium)
@@ -566,15 +542,8 @@ void MovementHandlerAgentPlayerControls::LoadGame(PathingStreamLoadGame* agent /
 void MovementHandlerAgentPlayerControls::SetFreezeDirectionOnLargeDelta(char flag /* src: GUESS (medium) */) {
     SKD_FN(1407a49b0);
     const WholeObject<MovementHandlerAgentPlayerControls, 0x20> self(this);  // called through the IMovementSetPlayerControls part at 20
-    char* lock = (char*)self->lock;  // src: GUESS (medium) BSReadWriteLock at +0x10
-    try {
-        BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
-        self->freezeDirectionOnLargeDelta = flag;
-        if (lock)
-            BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
-    }
+    rw_lock::WriteGuard guard(self->lock);
+    self->freezeDirectionOnLargeDelta = flag;
 }
 
 // sub_1407a4a10  name: MovementHandlerAgentPlayerControls::SetInputType  // src: LE_MAP (?SetInputType@MovementHandlerAgentPlayerControls@@EAEXW4PLAYER_CONTROLLED_INPUT@IMovementSetPlayerControls@@@Z, matched by vtable slot 0x3 of MovementHandlerAgentPlayerControls (+0x20))
@@ -582,19 +551,12 @@ void MovementHandlerAgentPlayerControls::SetFreezeDirectionOnLargeDelta(char fla
 void MovementHandlerAgentPlayerControls::SetInputType(int aeInputType /* name src: FO4_PDB */) {
     SKD_FN(1407a4a10);
     const WholeObject<MovementHandlerAgentPlayerControls, 0x20> self(this);  // called through the IMovementSetPlayerControls part at 20
-    try {
-        clib::BSReadWriteLock* rwLock = (clib::BSReadWriteLock*)self->lock;  // src: GUESS (confidence: medium)
-        BSReadWriteLock_LockForWrite((volatile unsigned long*)rwLock);
-        self->inputType = aeInputType;
-        if (rwLock)
-            BSReadWriteLock_UnlockForWrite((char*)rwLock);
-    } catch (...) {
-        throw;
-    }
+    rw_lock::WriteGuard guard(self->lock);
+    self->inputType = aeInputType;
 }
 
 // sub_1407a4d90  name: MovementHandlerAgentPlayerControls::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentPlayerControls@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentPlayerControls)
-// MovementHandlerAgentPlayerControls scalar deleting destructor (sub_1407a4d90).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1407a4d90);
     (*(void**)this) = MovementHandlerAgentPlayerControls_vftable;

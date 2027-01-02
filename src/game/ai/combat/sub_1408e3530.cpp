@@ -25,17 +25,6 @@ static_assert(sizeof(Struct_1408e3530_unk00) == 0x28, "Struct_1408e3530_unk00 la
 struct Opaque_1408e3530_userData;
 
 namespace {
-// Struct_1408e3530_edgeBMesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e3530_edgeBMesh {
-    unsigned char _pad_0[0x10];
-    void* verts;  // 10  src: GUESS (low)
-    unsigned char _pad_18[0x10];
-    void* triangles;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408e3530_edgeBMesh) == 0x30, "Struct_1408e3530_edgeBMesh layout");
-}
-
-namespace {
 // Struct_1408e3530_ctx_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408e3530_ctx::unk10; class not known)
 struct Struct_1408e3530_ctx_unk10 {
     unsigned char _pad_0[0x10];
@@ -82,7 +71,7 @@ struct V3_1411df7f0 {
 };
 
 struct TriData {
-    Struct_1408e3530_edgeBMesh* mesh;
+    BSNavmesh* mesh;
     uint16_t tri;
     uint16_t pad0A;
     uint32_t pad0C;
@@ -130,7 +119,7 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
     float defX = NiPoint3_ZERO;  // src: GUESS (low)
     TriData* startTri = (TriData*)ctx->startTri;  // src: GUESS (medium)
     float defY = g_HighProcessData_ctor_float;  // src: GUESS (low)
-    Struct_1408e3530_edgeBMesh* edgeBMesh = edgeB->mesh;  // src: GUESS (medium)
+    BSNavmesh* edgeBMesh = edgeB->mesh;  // src: GUESS (medium)
     uint16_t edgeBTri = edgeB->tri;  // src: GUESS (medium)
 
     crossPoint.x = defX;
@@ -146,8 +135,8 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
         z = startTri->z;
     } else {
         float oneThird = kFloat_0p333333;  // src: GUESS (medium)
-        uint16_t* triPtr = (uint16_t*)&((Struct_1408e3530_unk28_el*)edgeBMesh->triangles)[(size_t)edgeBTri];  // src: GUESS (medium)
-        float* verts = (float*)edgeBMesh->verts;  // src: GUESS (medium)
+        uint16_t* triPtr = (uint16_t*)&((Struct_1408e3530_unk28_el*)edgeBMesh->triangles.data)[(size_t)edgeBTri];  // src: GUESS (medium)
+        float* verts = (float*)edgeBMesh->vertices.data;  // src: GUESS (medium)
         size_t firstVertex = 3 * (size_t)triPtr[0];  // src: GUESS (medium)
         size_t secondVertex = 3 * (size_t)triPtr[1];  // src: GUESS (medium)
         size_t thirdVertex = 3 * (size_t)triPtr[2];  // src: GUESS (medium)

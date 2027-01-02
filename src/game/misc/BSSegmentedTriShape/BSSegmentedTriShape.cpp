@@ -182,7 +182,6 @@ void BSSegmentedTriShape::SaveBinary(NiStream* streamCtx /* src: GUESS (medium) 
 }
 
 // sub_140f1e010  name: BSSegmentedTriShape::~BSSegmentedTriShape  // src: GUESS (confidence: high) (sets vtable, frees unk138 via MemoryManager, then tail-calls base dtor)
-// BSSegmentedTriShape dtor: set vptr, MM-free field at +0x138, tail-call base dtor.
 void BSSegmentedTriShape::Destruct() {
     SKD_FN(140f1e010);
     (*(void**)this) = BSSegmentedTriShape_vftable;
@@ -202,7 +201,6 @@ void BSSegmentedTriShape::OnVisible(NiCullingProcess* process, int32_t alphaGrou
 }
 
 // sub_140f1e380  name: BSSegmentedTriShape::BSSegmentedTriShape  // src: FO4_PDB (order: between 140f1e320 and 140f1e490; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 45, here 56)
-// sub_140f1e380: BSSegmentedTriShape-style ctor; base init, set vptr, zero fields at +0x138/+0x140/+0x148, return this.
 BSSegmentedTriShape* BSSegmentedTriShape::Construct() {
     SKD_FN(140f1e380);
     this->Construct_140f183f0();
@@ -216,7 +214,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::Construct() {
 }
 
 // sub_140f1e490  name: BSSegmentedTriShape::`scalar deleting destructor'  // src: LE_MAP (??_GBSSegmentedTriShape@@UAEPAXI@Z, matched by vtable slot 0x0 of BSSegmentedTriShape; was: BSSegmentedTriShape::~BSSegmentedTriShape (src: FNV_XBOX_PDB))
-// BSSegmentedTriShape scalar deleting dtor: reset vtable, free +0x138 buffer, base dtor, optional sized delete(0x150).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSSegmentedTriShape* BSSegmentedTriShape::DeletingDtor(unsigned int freeStorage /* src: GUESS (medium) */) {
     SKD_FN(140f1e490);
     (*(void**)this) = BSSegmentedTriShape_vftable;

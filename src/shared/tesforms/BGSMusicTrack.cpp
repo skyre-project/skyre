@@ -32,7 +32,6 @@ unsigned char BGSMusicTrack::TestCanPlay_140326d00() {
 }
 
 // sub_140326d30  name: BGSMusicTrack::BGSMusicTrack  // src: FO4_PDB (order: between 140326d00 and 140326df0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 23, here 26)
-// sub_140326d30: BGSMusicTrack default constructor
 BGSMusicTrack* BGSMusicTrack::Construct() {
     SKD_FN(140326d30);
     BGSMusicTrack* base = this;  // src: GUESS (medium) raw byte view of the object

@@ -1,6 +1,7 @@
 // name: GASArraySortFunctor::Compare  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.467, 7 matched callees agree; declared int GASArraySortFunctor::Compare(GASValue const *,GASValue const *)const)
 // sub_140d6b410: Scaleform GASArraySortFunctor::Compare
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASArraySortFunctor.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -14,15 +15,6 @@ struct Struct_140d6b410_env {
     unsigned long long pageEnd;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6b410_env) == 0x28, "Struct_140d6b410_env layout");
-}
-
-namespace {
-// Struct_140d6b410_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d6b410_p1 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d6b410_p1) == 0x14, "Struct_140d6b410_p1 layout");
 }
 
 namespace {
@@ -153,11 +145,11 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
 
             unsigned char f = fn.flags;
             if ((f & 2) == 0) {
-                Struct_140d6b410_p1* primaryRef = (Struct_140d6b410_p1*)fn.fn1;
+                GRefCountBaseGC_323* primaryRef = (GRefCountBaseGC_323*)fn.fn1;
                 if (primaryRef) {
-                    int rc = primaryRef->refCount;
+                    int rc = primaryRef->RefCount;
                     if (rc & 0x3FFFFFF) {
-                        primaryRef->refCount = rc - 1;
+                        primaryRef->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)primaryRef);
                         f = fn.flags;
                     }
@@ -165,11 +157,11 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             }
             fn.fn1 = 0;
             if ((f & 1) == 0) {
-                Struct_140d6b410_p1* secondaryRef = (Struct_140d6b410_p1*)fn.fn2;
+                GRefCountBaseGC_323* secondaryRef = (GRefCountBaseGC_323*)fn.fn2;
                 if (secondaryRef) {
-                    int rc = secondaryRef->refCount;
+                    int rc = secondaryRef->RefCount;
                     if (rc & 0x3FFFFFF) {
-                        secondaryRef->refCount = rc - 1;
+                        secondaryRef->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)secondaryRef);
                     }
                 }
@@ -182,11 +174,11 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             unsigned char f = fn.flags;
             fn.vftable = vtbl_141a23588;
             if ((f & 2) == 0) {
-                Struct_140d6b410_p1* primaryRef = (Struct_140d6b410_p1*)fn.fn1;
+                GRefCountBaseGC_323* primaryRef = (GRefCountBaseGC_323*)fn.fn1;
                 if (primaryRef) {
-                    int rc = primaryRef->refCount;
+                    int rc = primaryRef->RefCount;
                     if (rc & 0x3FFFFFF) {
-                        primaryRef->refCount = rc - 1;
+                        primaryRef->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)primaryRef);
                         f = fn.flags;
                     }
@@ -194,11 +186,11 @@ extern "C" int sub_140d6b410(GASArraySortFunctor* sortFunctor /* src: GUESS (med
             }
             fn.fn1 = 0;
             if ((f & 1) == 0) {
-                Struct_140d6b410_p1* secondaryRef = (Struct_140d6b410_p1*)fn.fn2;
+                GRefCountBaseGC_323* secondaryRef = (GRefCountBaseGC_323*)fn.fn2;
                 if (secondaryRef) {
-                    int rc = secondaryRef->refCount;
+                    int rc = secondaryRef->RefCount;
                     if (rc & 0x3FFFFFF) {
-                        secondaryRef->refCount = rc - 1;
+                        secondaryRef->RefCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)secondaryRef);
                     }
                 }

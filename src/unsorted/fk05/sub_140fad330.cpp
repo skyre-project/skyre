@@ -1,13 +1,11 @@
 // name: NiPSysEmitterCtlrData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // sub_140fad330: Deserializes two typed data arrays from a stream via dispatch tables
 #include "types/NiStream.h"
+#include "types/NiBoolKey.h"
 #include "types/NiPSysEmitterCtlrData.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "ni_stream_binary.h"
-
-// Opaque_140fad330_buf2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fad330_buf2;
 
 namespace {
 // Struct_140fad330_pFlag2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -72,11 +70,11 @@ extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* stream /* s
 
         Struct_140fad330_pFlag2* pFlag2 = (Struct_140fad330_pFlag2*)&g_NiBoolData_data[idx2];
         unsigned char flag2 = pFlag2->emitterActiveSize;
-        Opaque_140fad330_buf2* buf2 = (Opaque_140fad330_buf2*)g_NiUVData_LoadBinary_data[idx2 + 30](stream, count2);
+        NiBoolKey* buf2 = (NiBoolKey*)g_NiUVData_LoadBinary_data[idx2 + 30](stream, count2);
         NiAnimationKey_ms_fillderived[idx2 + 30](buf2, count2, flag2);
 
         unsigned int emitterActiveCount = count2;
-        Opaque_140fad330_buf2* oldBuf2 = (Opaque_140fad330_buf2*)self->pkEmitterActiveKeys;
+        NiBoolKey* oldBuf2 = self->pkEmitterActiveKeys;
         if (oldBuf2) {
             NiAnimationKey_ms_deletes[self->emitterActiveKeyType](oldBuf2);
         }

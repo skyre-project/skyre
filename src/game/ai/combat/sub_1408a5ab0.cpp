@@ -1,22 +1,12 @@
 // name: CombatPathBuilderStandard::Create  // src: GUESS (confidence: medium) (allocates 0x1A0 bytes from MemoryManager, constructs CombatPathBuilderStandard, returns the new obje)
 // sub_1408a5ab0: cloned from sub_1408e6f70 (same instruction shape; address references re-pointed by shapeclone.py)
 #include "types/CombatPathBuilderStandard.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/CombatPathBuilderT.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 
-namespace {
-// Struct_1408a5ab0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a5ab0_holder {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a5ab0_holder) == 0xC, "Struct_1408a5ab0_holder layout");
-}
-
-// Opaque_1408a5ab0_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408a5ab0_obj;
 // sub_1408a5ab0: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195b1b0[];
@@ -46,10 +36,10 @@ struct CleanupGuard {
 }
 
 // Allocates and constructs the builder; returns null if allocation fails.
-extern "C" CombatPathBuilderT* sub_1408a5ab0(Struct_1408a5ab0_holder* holder /* src: GUESS (medium) */, volatile int** outerRef /* src: GUESS (low) */) {
+extern "C" CombatPathBuilderT* sub_1408a5ab0(CountedObject* holder /* src: GUESS (medium) */, volatile int** outerRef /* src: GUESS (low) */) {
     CleanupGuard g;
     void** result;  // src: GUESS (medium)
-    Opaque_1408a5ab0_obj* obj = (Opaque_1408a5ab0_obj*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
+    CombatPathBuilderStandard* obj = (CombatPathBuilderStandard*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
     result = (void**)obj;
     if (obj) {
         g.ref0 = (char*)holder;
@@ -59,7 +49,7 @@ extern "C" CombatPathBuilderT* sub_1408a5ab0(Struct_1408a5ab0_holder* holder /* 
         if (holder)
             _InterlockedIncrement((volatile long*)&holder->refCount);
         g.flags = 3;
-        ((CombatPathBuilderStandard*)obj)->Construct(&g.ref1, (volatile long**)outerRef);
+        obj->Construct(&g.ref1, (volatile long**)outerRef);
         *result = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;
     } else {
         result = nullptr;

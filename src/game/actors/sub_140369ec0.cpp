@@ -18,8 +18,8 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 extern "C" char str_14183f0d8[];
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_140369ec0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* self /* src: GUESS (high) */, TESObjectREFR* paramCount /* src: GUESS (low) */, Script* paramSize /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     Actor* pcriminal /* name src: FO4_PDB */ = 0;  // name was: victim (GUESS medium) -- set by the parse call, passed to StealAlarm
     bool found = Script_ParseParameters(params, (char*)data, off, self, paramCount, paramSize, ctx, &pcriminal) != 0;  // src: GUESS (high)

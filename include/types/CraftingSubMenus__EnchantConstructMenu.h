@@ -52,7 +52,10 @@ struct CraftingSubMenus__EnchantConstructMenu : public CraftingSubMenus__Craftin
     clib::GFxValue inventoryLists;            // 158  GFxValue
     clib::CraftingSubMenus__EnchantConstructMenu__Selections selected; // 170  Selections
     InventoryEntryData* craftItemPreview;     // 1A0
-    unsigned char createEffectFunctor[0x58];           // 1A8  CreateEffectFunctor
+    unsigned char createEffectFunctor[0x10];  // 1A8
+    unsigned char effects[0x28];              // 1B8  src: GUESS (confidence: low) (the name its methods used for it)
+    void* previewForm;                        // 1E0  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_1E8[0x18];
     int32_t sliderEnchantmentIndex;           // 200  std::int32_t
     float sliderMaxMagnitude;                 // 204
     uint32_t highlightIndex;                  // 208  std::uint32_t

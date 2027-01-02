@@ -1,17 +1,9 @@
 // name: BSTArray_InsertSortedSmartPtr  // src: GUESS (confidence: medium) (binary-searches a comparator-sorted pointer array, inserts at the slot, then increments the refcount)
 // sub_14082b070: sorted insert of NiPointer/BSTSmartPointer into BSTArray
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_14082b070_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082b070_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082b070_obj) == 0xC, "Struct_14082b070_obj layout");
-}
 
 namespace {
 // Struct_14082b070_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,7 +60,7 @@ extern "C" void sub_14082b070(clib::BSTArray<void>* arr /* src: GUESS (medium) *
     if (BSTArrayBase_InsertUninitialized(&arr->size, &allocator, arr->data, arr->capacity, insIdx, 8)) {
         Struct_14082b070_elemPtr* slot = &((Struct_14082b070_elemPtr*)arr->data)[insIdx];  // src: GUESS (medium)
         slot->item = elemPtr->item;
-        Struct_14082b070_obj* obj = (Struct_14082b070_obj*)elemPtr->item;  // src: GUESS (medium)
+        CountedObject* obj = (CountedObject*)elemPtr->item;  // src: GUESS (medium)
         // take a reference on the inserted object (refcount at +8)
         if (obj)
             _InterlockedIncrement((volatile long*)&obj->refCount);

@@ -2,6 +2,7 @@
 // Layout: types/CombatAreaReference.h
 #include "static_name_hash.h"
 #include "types/CombatController.h"
+#include "types/BSHandleRefObject.h"
 struct TESObjectREFR;
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -33,36 +34,9 @@ struct Struct_14080ed10_self {
 static_assert(sizeof(Struct_14080ed10_self) == 0x28, "Struct_14080ed10_self layout");
 }
 
-namespace {
-// Struct_14080ef80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14080ef80_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14080ef80_unk20) == 0x10, "Struct_14080ef80_unk20 layout");
-}
-
-namespace {
-// Struct_14080f0b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14080f0b0_obj {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14080f0b0_obj) == 0x2C, "Struct_14080f0b0_obj layout");
-}
-
 // Opaque_14080ed10_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14080ed10_owner;
 
-namespace {
-// Struct_14080ef80_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14080ef80_outPtr {
-    unsigned char _pad_0[0x20];
-    Struct_14080ef80_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14080ef80_outPtr) == 0x30, "Struct_14080ef80_outPtr layout");
-}
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_1419447f8[];
 extern "C" char DAT_141944860[];
@@ -201,15 +175,15 @@ void CombatAreaReference::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     BGSWorldLocation_SaveGame(&this->location.x, stream);
     stream->SaveDataEndian(&this->combatAreaStandardRadius, 4u);
     unsigned handleId = this->refHandle;  // src: GUESS (low)
-    Struct_14080ef80_outPtr* outPtr = 0;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer(&handleId, (TESObjectREFR**)&outPtr);
-    Struct_14080ef80_outPtr* subObj = outPtr;  // src: GUESS (medium)
+    TESObjectREFR* outPtr = 0;  // src: GUESS (low)
+    BSPointerHandleManagerInterface_GetSmartPointer(&handleId, &outPtr);
+    TESObjectREFR* subObj = outPtr;  // src: GUESS (medium)
     stream->WriteTag3((unsigned long long)outPtr);
     if (subObj) {
         // drop the reference taken by sub_14017ebe0; release when count hits zero
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&subObj->refCount, -1);  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&subObj->_refCount, -1);  // src: GUESS (medium)
         if (((unsigned)(prevCount - 1) & 0x3ffu) == 0)
-            ((NiRefObject*)&subObj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*subObj))->DeleteThis();
     }
     AITimer_SaveGame(&this->updateRefTimer.startTime, stream);
 }
@@ -239,7 +213,7 @@ void CombatAreaReference::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) 
     // Fall back to the default form when the lookup misses or the flags say it is unusable.
     obj = (TESForm*)RTDynamicCast_a97da(obj, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);
     // 0x3FF: low-bit flag mask at +0x28 marks the form as unusable.
-    if (!obj || (((Struct_14080f0b0_obj*)obj)->refCount & 0x3FF) != 0) {
+    if (!obj || (((TESObjectREFR*)obj)->_refCount & 0x3FF) != 0) {
         CreateRefHandle((unsigned*)&refHandle, (long long)obj);
         value = refHandle;
     } else {

@@ -2,18 +2,10 @@
 // sub_1404058f0: recursive float accumulator over node tree (child array at +0x118, count at +0x122)
 #include "array_element.h"
 #include "types/NiNode.h"
+#include "types/hkpEntity.h"
 #include "types/NiObject.h"
 #include "types/bhkNiCollisionObject.h"
 #include "types/bhkRefObject.h"
-
-namespace {
-// Struct_1404058f0_rigidBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404058f0_rigidBody {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404058f0_rigidBody) == 0x158, "Struct_1404058f0_rigidBody layout");
-}
 
 namespace {
 // Struct_1404058f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -40,7 +32,7 @@ extern "C" float sub_1404058f0(NiObject* self /* src: GUESS (high) */) {
     if (collisionObj) {
         bhkRefObject* refObj = (bhkRefObject*)bhkCollisionObject_func(collisionObj);  // src: GUESS (medium)
         if (refObj) {
-            Struct_1404058f0_rigidBody* rigidBody = (Struct_1404058f0_rigidBody*)refObj->referencedObject;  // src: GUESS (medium)
+            hkpEntity* rigidBody = (hkpEntity*)refObj->referencedObject;  // src: GUESS (medium)
             if (rigidBody)
                 mass = bhkRigidBody_GetInverseMass(&rigidBody->motion);  // src: GUESS (low)
         }

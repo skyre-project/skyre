@@ -1,6 +1,7 @@
 // name: BuildGlyphTexturePages  // src: GUESS (confidence: medium) (loops glyph nodes by page index, sizes a power-of-two image, rasterizes glyph shapes into it, then c)
 // sub_140e2d540: builds packed glyph texture pages and registers texture glyphs
 #include "types/GFxFontGlyphPacker.h"
+#include "engine_views.h"
 #include "types/GFxFontResource.h"
 #include "types/GImage.h"
 #include <stdint.h>
@@ -8,15 +9,6 @@
 #include <string.h>
 #include <math.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e2d540_pTexInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e2d540_pTexInfo {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e2d540_pTexInfo) == 0xC, "Struct_140e2d540_pTexInfo layout");
-}
 
 namespace {
 // Struct_140e2d540_pTexGlyph_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,15 +20,6 @@ struct Struct_140e2d540_pTexGlyph_2 {
     float uvBottom;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2d540_pTexGlyph_2) == 0x30, "Struct_140e2d540_pTexGlyph_2 layout");
-}
-
-namespace {
-// Struct_140e2d540_pFont: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e2d540_pFont {
-    unsigned char _pad_0[0x20];
-    char* pPackData;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e2d540_pFont) == 0x28, "Struct_140e2d540_pFont layout");
 }
 
 namespace {
@@ -223,11 +206,11 @@ extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) *
                     void* shape = (*(void* (**)(void*, unsigned int, uint64_t))(*(char**)fontProvider + 0x30))(
                         fontProvider, node->glyphIndex, 0);
                     if (shape) {
-                        float scale1 = (1024.0f / (float)pSelf->config.NominalSize) * 0.0625f;
+                        float scale1 = (1536.0f / (float)pSelf->config.NominalSize) * 0.5f;
                         (*(void (**)(void*, char*, float))(*(char**)shape + 0x30))(shape, (char*)&pSelf->shape, scale1);
                         char* rast = (char*)&pSelf->rasterizer;
                         sub_140e857b0(rast);
-                        float scale2 = (float)pSelf->config.NominalSize / 1024.0f;
+                        float scale2 = (float)pSelf->config.NominalSize / 1536.0f;
                         GRasterizer_AddShape(rast, &pSelf->shape, scale2, 0xFFFFFFFF);
                         if (GRasterizer_SortCells(rast)) {
                             int dy = pSelf->rasterizer.MaxY - cache->rasterizer.MinY;
@@ -289,7 +272,7 @@ extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) *
             pImgRes->texture = 0;
             GFxResourceKey_ctor_06980((char*)&pImgRes->key);
             if (pTexInfo)
-                ++((Struct_140e2d540_pTexInfo*)pTexInfo)->refCount;
+                ++((CountedObject*)pTexInfo)->refCount;
             RefCountObj* oldTex = (RefCountObj*)pImgRes->texture;
             if (oldTex)
                 GRefCountNTSImpl_Release(oldTex);
@@ -305,7 +288,7 @@ extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) *
             do {
                 GlyphNode* base = arr->items;
                 GlyphNode* n = &base[idx3];
-                Struct_140e2d540_pFont* pFont = (Struct_140e2d540_pFont*)n->font;
+                GFxFontResource* pFont = n->font;
                 float left = n->bounds.Left;
                 float top = n->bounds.Top;
                 float right = n->bounds.Right;
@@ -378,7 +361,7 @@ extern "C" void sub_140e2d540(GFxFontGlyphPacker* cache /* src: GUESS (medium) *
                     pTexGlyph->originU = ox * invW;
                     pTexGlyph->originV = oy * invH;
 
-                    Opaque_140e2d540_pPackData* pPackData = (Opaque_140e2d540_pPackData*)pFont->pPackData;
+                    Opaque_140e2d540_pPackData* pPackData = (Opaque_140e2d540_pPackData*)pFont->pTGData;
                     if (pImgRes)
                         GFxResource_AddRef_077d0((char*)pImgRes);
                     if (pTexGlyph->unk10 == 0) {

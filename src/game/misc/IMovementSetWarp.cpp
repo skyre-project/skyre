@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141931da0[];
 
 // sub_1407aa830  name: IMovementSetWarp::`scalar deleting destructor'  // src: LE_MAP (??_GIMovementSetWarp@@UAEPAXI@Z, matched by vtable slot 0x0 of IMovementSetWarp)
-// IMovementSetWarp deleting-dtor-style thunk: set vptr, base dtor, optional free(this, 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementSetWarp* IMovementSetWarp::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407aa830);
     *((void**)this) = IMovementSetWarp_vftable;  // vptr for IMovementSetWarp

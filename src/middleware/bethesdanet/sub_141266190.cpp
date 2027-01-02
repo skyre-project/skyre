@@ -2,20 +2,15 @@
 // sub_141266190: orders *first, *middle, *last with the predicate so that the middle one is the median; elements are
 // ref-counted handle pairs which the predicate receives by value (copied, count raised; the predicate releases them).
 #include <intrin.h>
+#include "engine_views.h"
 #include <cstddef>
 
 namespace {
-// Struct_141266190_control: the counted block a handle points to; src: SHAPE (only the count is used)
-struct Struct_141266190_control {
-    void* vtbl;                         // 00
-    volatile long refCount;             // 08  // src: GUESS (confidence: high) (lock inc when the handle is copied)
-};
-static_assert(offsetof(Struct_141266190_control, refCount) == 0x8, "Struct_141266190_control layout");
 
 // Struct_141266190_handle: one sorted element, an object pointer plus its control block; src: SHAPE (shared_ptr-like pair)
 struct Struct_141266190_handle {
     void* object;                       // 00  // src: GUESS (confidence: medium) (pointer half of the pair)
-    Struct_141266190_control* control;  // 08  // src: GUESS (confidence: high) (ref-counted half)
+    CountedObject* control;  // 08  // src: GUESS (confidence: high) (ref-counted half)
 };
 static_assert(sizeof(Struct_141266190_handle) == 0x10, "Struct_141266190_handle layout");
 
@@ -31,7 +26,7 @@ static __forceinline void SwapHandles(Struct_141266190_handle* a, Struct_1412661
     void* object = a->object;
     a->object = b->object;
     b->object = object;
-    Struct_141266190_control* control = a->control;
+    CountedObject* control = a->control;
     a->control = b->control;
     b->control = control;
 }

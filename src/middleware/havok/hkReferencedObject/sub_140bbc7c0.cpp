@@ -1,5 +1,6 @@
 // name: ReleaseAnimationOfClip  // src: GUESS (confidence: medium) (takes the animation out of the binding that the clip generator uses)
 // Lets go of the animation that the clip generator plays; its binding in the character's set of animations stays.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/BSSynchronizedClipGenerator.h"
 #include "types/hkbAnimationBindingSet.h"
 #include "types/hkbCharacter.h"

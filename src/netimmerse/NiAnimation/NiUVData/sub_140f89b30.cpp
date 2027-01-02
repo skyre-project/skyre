@@ -10,10 +10,10 @@ extern "C" long long sub_140f89b30(NiUVData* self, long long ptr /* src: GUESS (
     s64 cachedByte;  // src: GUESS (medium) byte-table value cached in the record
     // release the previous payload through its table callback before replacing it
     if (self->uOffsetKeys)
-        ((void (**)(void*))NiAnimationKey_ms_deletes)[self->uOffsetType](self->uOffsetKeys);
+        ((void (**)(void*))NiAnimationKey_ms_deletes)[self->uOffsetType]((void *)self->uOffsetKeys);
     if (ptr && kind) {
         self->numUOffsetKeys = kind;
-        self->uOffsetKeys = (void*)ptr;
+        self->uOffsetKeys = (NiFloatKey*)(void*)ptr;
         self->uOffsetType = index;
         cachedByte = (unsigned char)NiAnimationKey_ms_keysizes[index];
     } else {

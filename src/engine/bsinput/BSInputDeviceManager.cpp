@@ -130,14 +130,6 @@ static_assert(sizeof(Struct_140cf9740_device) == 0x8, "Struct_140cf9740_device l
 }
 // Opaque_140cf9740_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cf9740_arg;
-namespace {
-// Struct_140cf99a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cf99a0_self {
-    unsigned char _pad_0[0x60];
-    void* devices;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf99a0_self) == 0x68, "Struct_140cf99a0_self layout");
-}
 // Releases six object slots at this+0x60: vcall[3], then deleting dtor vcall[0](1), then null the slot.
 
 // sub_140cf95f0  name: BSInputDeviceManager::PollInputDevices  // src: COMMONLIB (CommonLibSSE-po3)
@@ -290,7 +282,7 @@ unsigned int BSInputDeviceManager::GetKeyFromName(int idx /* src: GUESS (medium)
 long long BSInputDeviceManager::DestroyInputDevices() {
     SKD_FN(140cf99a0);
     BSInputDeviceManager* self /* src: GUESS (medium) */ = this;
-    void** slot = &((Struct_140cf99a0_self*)self)->devices;  // src: GUESS (medium)
+    void** slot = (void **)&self->devices;  // src: GUESS (medium)
     s64 remaining = 6;  // src: GUESS (high)
     long long lastResult;  // src: GUESS (low)
     do {

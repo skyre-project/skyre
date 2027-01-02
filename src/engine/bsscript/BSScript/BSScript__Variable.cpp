@@ -46,7 +46,7 @@ extern "C" void* BSScript_Variable_FromArray(void* self, void* out);  // 141490a
 extern "C" long long BSScript_Variable_FromString(void* self, void* p);  // 1414906d0
 struct Variant;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -165,14 +165,6 @@ struct ObjectPtr {
 };
 
 }
-namespace {
-// Struct_1414915c0_fmtVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414915c0_fmtVtbl {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414915c0_fmtVtbl) == 0x60, "Struct_1414915c0_fmtVtbl layout");
-}
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dst, unsigned long long size, const char* src,
                                                        unsigned long long count);
@@ -209,19 +201,13 @@ __forceinline bool var_is_array(const unsigned* v) {
 extern "C" void __cdecl _Init_thread_header(int* guard);
 extern "C" void __cdecl _Init_thread_footer(int* guard);
 extern "C" void __cdecl _Init_thread_abort(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
+extern "C" int atexit(void(__cdecl*)(void)) throw(...);
 extern "C" void dtor_1417c0450(void);
 extern "C" extern int DAT_1433d37a0;  // thread-safe static guard
 extern "C" extern char DAT_1433d3798[];  // fallback object
 namespace {
 // Struct_141490c60_var: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::Variable at the same offsets
-struct Struct_141490c60_var {
-    unsigned int typeTag;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned int value;  // 08
-};
-static_assert(sizeof(Struct_141490c60_var) == 0xC, "Struct_141490c60_var layout");
 }
 extern "C" int BSStorage_PrepareStreamBuffer(void* stream, unsigned n);  // 1402fec00
 extern "C" long long* BSScript_Variable_AsArrayReference(void* var);  // 1414909a0
@@ -269,7 +255,7 @@ void BSScript__Variable::SetToNone() {
 // sub_1414906d0: state-dispatch on *a1; state 2 runs TLS-tagged copy via sub_141491a00/sub_140eb1040.
 long long BSScript__Variable::FromString(void* const* src /* src: GUESS (medium) */) {
     SKD_FN(1414906d0);
-    BSScript__Variable* state /* src: GUESS (medium) */ = (BSScript__Variable*)this;
+    BSScript__Variable* state /* src: GUESS (medium) */ = this;
     long long ret = *(unsigned int*)state;  // src: GUESS (medium)
     if ((unsigned int)ret >= 0x10) {
         bool needsReset = (*(unsigned int*)state - 0xbu <= 4u) || ((*(unsigned char*)state & 1) != 0);  // src: GUESS (low)
@@ -659,9 +645,9 @@ void BSScript__Variable::CastToString(char* buf /* src: GUESS (high) */, unsigne
                 goto copy;
             }
             char* objName = 0;  // src: GUESS (medium)
-            Struct_1414915c0_fmtVtbl* fmtVtbl = (Struct_1414915c0_fmtVtbl*)*(void***)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
+            SkyrimScript__HandlePolicy_vtbl* fmtVtbl = (SkyrimScript__HandlePolicy_vtbl*)*(void***)BSScript_Object_pHandlePolicy;  // src: GUESS (low)
             void* objHandle = BSScript_Object_GetHandle((BSScript__Object*)(*objVar));  // src: GUESS (medium)
-            ((void (*)(void*, void*, char**))((const SkyrimScript__HandlePolicy_vtbl*)fmtVtbl)->ConvertHandleToString)(BSScript_Object_pHandlePolicy, objHandle, &objName);
+            ((void (*)(void*, void*, char**))fmtVtbl->ConvertHandleToString)(BSScript_Object_pHandlePolicy, objHandle, &objName);
             if (nameOnly) {
                 strncpy_s(buf, (unsigned long long)maxIdx + 1, objName, maxIdx);
             } else {
@@ -743,12 +729,10 @@ copy:
 
 // sub_140340550  name: BSScript::Variable::~Variable  // src: GUESS (confidence: high) (calls BSScript::Variable::Cleanup)
 // sub_140340550 -- tiny EH-framed wrapper (atexit-dtor style): calls sub_141491a00 (args pass-through, none in Ghidra view)
-void BSScript__Variable::Destruct_140340550() {
+void BSScript__Variable::Destruct_140340550() noexcept {
     SKD_FN(140340550);
     BSScript__Variable* arg /* src: GUESS (low) */ = this;
-    try {
-        BSScript_Variable_Cleanup(arg);
-    } catch (...) { throw; }
+    BSScript_Variable_Cleanup(arg);
 }
 
 // sub_141490780  name: BSScript::Variable::AsObjectReference  // src: LE_MAP (matched by hand, confidence: medium: body, callers; BSScript::Variable::AsObjectReference: the functions of BSScriptVariable.obj have the same order in the exe; gives the value of an object variable, else a static null reference)
@@ -799,7 +783,7 @@ unsigned* BSScript__Variable::AsObjectReference() {
 //   others  : 32-bit value at +8, byte-swapped when the stream is big-endian.
 bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high) */, BSScript__IVMSaveLoadInterface* ctx /* src: GUESS (medium) */) {
     SKD_FN(141490c60);
-    Struct_141490c60_var* var /* src: GUESS (high) */ = (Struct_141490c60_var*)this;
+    BSScript__Variable* var /* src: GUESS (high) */ = this;
     char typeByte;
     unsigned value;
     unsigned tag = var->typeTag;
@@ -886,7 +870,7 @@ bool BSScript__Variable::WriteVariable(BSMemStorage* stream /* src: GUESS (high)
         }
         if (status)
             return false;
-        value = var->value;
+        value = (*(unsigned int*)&var->value);
         if (stream->swapBytes)
             value = _byteswap_ulong(value);
         if (((char*)stream)[0x18] && stream->streamBuffer) {

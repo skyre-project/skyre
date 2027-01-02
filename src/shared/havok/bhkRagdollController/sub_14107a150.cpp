@@ -1,6 +1,7 @@
 // name: bhkRagdollController::VisitNodesMatchingQuery  // src: GUESS (confidence: low) (recursive walk over child array at nodeData+0x118, tests a vtable hook, clears query flag on match)
 // Recursive visitor: match query ids against node's child, optional vtable hook, then recurse over children.
 #include "types/bhkCollisionObject.h"
+#include "types/NiNode.h"
 #include "types/bhkRefObject.h"
 
 namespace {
@@ -20,18 +21,6 @@ struct Struct_14107a150_query {
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14107a150_query) == 0x10, "Struct_14107a150_query layout");
-}
-
-namespace {
-// Struct_14107a150_nodeData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14107a150_nodeData {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14107a150_nodeData) == 0x128, "Struct_14107a150_nodeData layout");
 }
 
 namespace {
@@ -100,14 +89,14 @@ extern "C" unsigned int sub_14107a150(Struct_14107a150_node* node /* src: GUESS 
         }
     }
 tail: {
-    Struct_14107a150_nodeData* nodeData = (Struct_14107a150_nodeData*)(*(void* (**)(char*))(*(char**)node + 0x18))((char*)node);  // src: GUESS (low)
+    NiNode* nodeData = (NiNode*)(*(void* (**)(char*))(*(char**)node + 0x18))((char*)node);  // src: GUESS (low)
     if (!nodeData) return found;
-    unsigned int childCount = nodeData->childCount;  // src: GUESS (medium)
+    unsigned int childCount = nodeData->children.freeIdx;  // src: GUESS (medium)
     if (!childCount) return found;
     size_t childOffset = 0;  // src: GUESS (medium)
     unsigned int result = 0;
     while (found != 1) {
-        result = sub_14107a150((Struct_14107a150_node*)(*(char**)((char*)nodeData->children + childOffset)), query);
+        result = sub_14107a150((Struct_14107a150_node*)(*(char**)((char*)nodeData->children.data + childOffset)), query);
         ++childIndex;
         childOffset += 8;
         found = result;

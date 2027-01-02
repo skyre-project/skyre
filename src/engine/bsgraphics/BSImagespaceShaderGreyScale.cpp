@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1415083d0  name: BSImagespaceShaderGreyScale::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderGreyScale::`scalar deleting destructor', vtinherit sim 0.74)
-// Scalar-deleting-dtor style wrapper: base teardown, optional free (size 0x1a8) when bit0 of flags set; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderGreyScale* BSImagespaceShaderGreyScale::DeletingDtor(unsigned int flags) {
     SKD_FN(1415083d0);
     this->Destruct_1415647f0();

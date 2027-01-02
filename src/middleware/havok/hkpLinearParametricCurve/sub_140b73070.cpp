@@ -7,15 +7,10 @@
 #include <cstdint>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpLinearParametricCurve.h"
 
 namespace {
 
-// Struct_140b73070_curve: the part of the curve this function reads; src: SHAPE (class not known)
-struct Struct_140b73070_curve {
-    unsigned char _pad_0[0x20];
-    __m128 upVector;  // 20  // src: GUESS (low) (vector crossed with the tangent when the tangent is not near the fixed axis); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b73070_curve) == 0x30, "Struct_140b73070_curve layout");
 
 // Struct_140b73070_vec4: a four-float vector (hkVector4f shape); src: SHAPE (class not known)
 struct alignas(16) Struct_140b73070_vec4 {
@@ -63,7 +58,7 @@ extern "C" float DAT_141b5be60;
 // Newton step constant 0.5; src: GUESS (low) (address DAT_141b5be14)
 extern "C" float DAT_141b5be14;
 
-extern "C" long long sub_140b73070(Struct_140b73070_curve* self /* src: GUESS (high) */,
+extern "C" long long sub_140b73070(hkpLinearParametricCurve* self /* src: GUESS (high) */,
                                    std::uintptr_t forwardedRdx /* src: GUESS (medium) (the caller's RDX, passed on unchanged; the float parameter is in XMM1 and is not read here) */,
                                    Struct_140b73070_vec4* out /* src: GUESS (high) */) {
     Struct_140b73070_vec4 tangentOut;
@@ -80,7 +75,7 @@ extern "C" long long sub_140b73070(Struct_140b73070_curve* self /* src: GUESS (h
         __m128 pickB = _mm_cmplt_ps(aLen, bLen);
         _mm_store_ps(&out->x, _mm_or_ps(_mm_and_ps(pickB, b), _mm_andnot_ps(pickB, a)));
     } else {
-        _mm_store_ps(&out->x, Cross(tangent, self->upVector));
+        _mm_store_ps(&out->x, Cross(tangent, (*(__m128*)&self->dirNotParallelToTangentAlongWholePath)));
     }
 
     // Normalise the stored result; a zero vector stays zero.

@@ -34,15 +34,6 @@ struct Struct_14044d5e0_casted {
 static_assert(sizeof(Struct_14044d5e0_casted) == 0x10, "Struct_14044d5e0_casted layout");
 }
 
-namespace {
-// Struct_14044ec90_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14044ec90_castResult {
-    unsigned char _pad_0[0x10];
-    unsigned long long nameAndFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14044ec90_castResult) == 0x18, "Struct_14044ec90_castResult layout");
-}
-
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420ee670[];
 extern "C" char DAT_1420ed808[];
@@ -105,7 +96,7 @@ void BGSNamedPackageData::LoadPackage_IPackageData(TESFile* reader /* src: GUESS
 }
 
 // sub_14044d730  name: BGSNamedPackageData<IPackageData>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BGSNamedPackageData@VIPackageData@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BGSNamedPackageData@VIPackageData@@)
-// sub_14044d730: BGSNamedPackageData<IPackageData> dtor-deleting-style body; returns this.
+// sub_14044d730: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044d730);
     *(unsigned long long*)(((char*)this) + 8) &= ~3ULL;
@@ -124,7 +115,7 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageData(unsigned int
 bool BGSNamedPackageData::Compare(BGSNamedPackageData* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044ec90);
     const WholeObject<BGSNamedPackageData_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
-    Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium) RTDynamicCast result
+    BGSNamedPackageData_TwoBases* castResult = (BGSNamedPackageData_TwoBases*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium) RTDynamicCast result
     if (castResult != nullptr && ((castResult->nameAndFlags ^ self->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
         return false;
     return true;
@@ -160,7 +151,7 @@ void BGSNamedPackageData::LoadPackage_IAITarget(TESFile* file /* src: GUESS (hig
 }
 
 // sub_14044ede0  name: BGSNamedPackageData<IAITarget>::`scalar deleting destructor'  // src: FO4_PDB (BGSNamedPackageData<IAITarget>::`scalar deleting destructor', vtable sim 0.69)
-// sub_14044ede0: IAIWorldLocationHandle-style scalar dtor (vptr set, base cleanup at +0x10, optional sized free)
+// sub_14044ede0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IAITarget(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14044ede0);
     BGSNamedPackageData_TwoBases* self = (BGSNamedPackageData_TwoBases*)this;  // the object with two base parts
@@ -183,7 +174,7 @@ BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IAITarget(unsigned int fl
 bool BGSNamedPackageData::Compare(void* apCompare /* name src: FO4_PDB */) {
     SKD_FN(14044f150);
     const WholeObject<BGSNamedPackageData_TwoBases, 0x8> self(this);  // called through the IPackageData part at 08
-    Struct_14044ec90_castResult* castResult = (Struct_14044ec90_castResult*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);  // src: GUESS (medium)
+    BGSNamedPackageData_TwoBases* castResult = (BGSNamedPackageData_TwoBases*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageDataAIWorldLocationHandle, 0);  // src: GUESS (medium)
     // equal only when the cast succeeds and the fields agree above the two low bits
     if (castResult != nullptr && ((castResult->nameAndFlags ^ self->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0)
         return false;
@@ -227,7 +218,7 @@ unsigned long long BGSNamedPackageData::LoadPackage_IPackageDataAIWorldLocationH
 }
 
 // sub_14044f2a0  name: BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::`scalar deleting destructor'  // src: FO4_PDB (BGSNamedPackageData<IPackageDataAIWorldLocationHandle>::`scalar deleting destructor', vtable sim 0.69)
-// sub_14044f2a0: BGSNamedPackageData<IPackageDataAIWorldLocationHandle> ctor; optional delete (size 0x18) when flag bit0 set.
+// sub_14044f2a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSNamedPackageData* BGSNamedPackageData::DeletingDtor_IPackageDataAIWorldLocationHandle(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044f2a0);
     // clear low tag bits of the BSFixedString at +0x10

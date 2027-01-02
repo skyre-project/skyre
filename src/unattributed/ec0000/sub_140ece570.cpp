@@ -38,16 +38,6 @@ static_assert(sizeof(Struct_140ece570_unk00) == 0x18, "Struct_140ece570_unk00 la
 // Opaque_140ece570_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ece570_target;
 
-namespace {
-// Struct_140ece570_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ece570_item {
-    Struct_140ece570_unk00* unk00;      // 00
-    char mounted;                         // 08  src: GUESS (low) (field of BSResource__Location)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_140ece570_item) == 0x10, "Struct_140ece570_item layout");
-}
-
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" char* DAT_14331b558;
 
@@ -89,7 +79,7 @@ extern "C" int sub_140ece570(Opaque_140ece570_target* target /* src: GUESS (medi
             result = manager->freeList;
             *(long long*)&node->next = result;
             *(void**)&manager->freeList = node;
-            Struct_140ece570_item* item = (Struct_140ece570_item*)node->item;  // src: GUESS (low)
+            BSResource__Location* item = (BSResource__Location*)node->item;  // src: GUESS (low)
             // Optional virtual release when the item's flag byte is set.
             if (item->mounted)
                 result = (unsigned int)((int (*)(char*))(*(const BSResource__Location_vtbl**)item)->DoUnmount)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)

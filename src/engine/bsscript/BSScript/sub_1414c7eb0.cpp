@@ -1,18 +1,10 @@
 // name: BSScript::Internal::FunctionMessage::operator=  // src: FO4_PDB (BSScript::Internal::FunctionMessage::operator=, confidence: high; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.73; callees same 0, other 1)
 // Copy-assign: copies int at +0 and two refcounted pointers (+8, +0x10) from src to dst; returns dst.
 #include "types/BSScript__Internal__RawFuncCallQuery.h"
+#include "engine_views.h"
 #include "types/Struct_1414c7950.h"
 #include <intrin.h>
 struct BSScript__Stack;
-
-namespace {
-// Struct_1414c7eb0_srcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c7eb0_srcObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c7eb0_srcObj) == 0xC, "Struct_1414c7eb0_srcObj layout");
-}
 
 namespace {
 // Struct_1414c7eb0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -41,7 +33,7 @@ extern "C" char* sub_1414c7eb0(Struct_1414c7eb0_dst* dst /* src: GUESS (high) */
             operator_delete_sized((char*)dstRefCount, 0xa0);
         }
     }
-    Struct_1414c7eb0_srcObj* srcObj = (Struct_1414c7eb0_srcObj*)*(char**)&src->unk10;  // src: GUESS (medium) refcounted object at +0x10
+    CountedObject* srcObj = (CountedObject*)*(char**)&src->unk10;  // src: GUESS (medium) refcounted object at +0x10
     BSScript__Internal__RawFuncCallQuery* dstObj = (BSScript__Internal__RawFuncCallQuery*)dst->query;  // src: GUESS (medium) refcounted object at +0x10 [retyped dstObj -> BSScript__Internal__RawFuncCallQuery: GUESS (confidence: medium), read off the code]
     if ((char*)srcObj != (char*)dstObj) {
         if (srcObj)

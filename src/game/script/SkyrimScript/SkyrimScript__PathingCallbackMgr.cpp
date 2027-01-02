@@ -28,14 +28,6 @@ extern "C" void sub_1409c2720(void*, void (*)(), bool);
 extern "C" void BSTEventSource_BSPathEvent_UnregisterSink(void*, BSTEventSink*);  // 1409c3070
 extern "C" void EmptyFunction_c2bf0();  // 1409c2bf0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_1409c1d40_argObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c1d40_argObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c1d40_argObj) == 0x10, "Struct_1409c1d40_argObj layout");
-}
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" unsigned char BSTScatterTable_SetAt_c2810(void* self, int* a, int* b, void* c);  // 1409c2810
 extern "C" unsigned long DAT_14369a278;
@@ -298,7 +290,7 @@ unsigned char SkyrimScript__PathingCallbackMgr::AddLatent(int recordId /* src: G
         _InterlockedIncrement((volatile long*)&owner->_refCount);
         char resultFlag;  // src: GUESS (low)
         result = BSTScatterTable_SetAt_c2810(&this->callbacks[0], &recordIdCopy, &argValue, &resultFlag);
-        if (argObj && _InterlockedExchangeAdd((volatile long*)((Struct_1409c1d40_argObj*)argObj)->refCount, -1) == 1)
+        if (argObj && _InterlockedExchangeAdd((volatile long*)&((BSScript__Internal__VirtualMachine*)argObj)->_refCount, -1) == 1)
             ((PolymorphicObject*)argObj)->DeletingDtor(1);
     }
     return result;

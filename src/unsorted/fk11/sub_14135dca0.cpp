@@ -3,15 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "bnet_request.h"
-
-namespace {
-// Struct_14135dca0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14135dca0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14135dca0_a1) == 0x23030, "Struct_14135dca0_a1 layout");
-}
+#include "types/bnet__Request.h"
 
 // HttpResponse in sub_14135dca0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -99,7 +91,7 @@ struct TokenData {
 
 }  // namespace
 
-extern "C" __int64 sub_14135dca0(Struct_14135dca0_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14135dca0(bnet__Request* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[2];
     Struct_14135dca0_s* s = (Struct_14135dca0_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 

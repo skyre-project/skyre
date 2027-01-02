@@ -3,6 +3,8 @@
 // edge or triangle hull; more are split in two, each half is built and filtered until stable, and the halves are merged.
 #include <cstddef>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
+#include "msvc_std.h"
 
 // Opaque_14111a9c0_tolerances: only passed on; src: SHAPE (opaque placeholder, class not known)
 struct Opaque_14111a9c0_tolerances;
@@ -18,25 +20,13 @@ struct Struct_14111a9c0_vertex {
 static_assert(sizeof(Struct_14111a9c0_vertex) == 0x10, "Struct_14111a9c0_vertex layout");
 
 // the vertex array; src: SHAPE (data at +0, the caller passes size - 1 as last)
-struct Struct_14111a9c0_vertices {
-    Struct_14111a9c0_vertex* data;      // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_14111a9c0_vertices) == 0x10, "Struct_14111a9c0_vertices layout");
 
 // hkArray of 8-byte hull edges; src: SHAPE (hkArray layout: data, size, capacity | flags)
-struct Struct_14111a9c0_edges {
-    unsigned long long* data;           // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_14111a9c0_edges) == 0x10, "Struct_14111a9c0_edges layout");
 
 // the hull object; src: SHAPE (two of them live on the stack 0x420 bytes apart, constructed by sub_141117bc0)
 struct Struct_14111a9c0_hull {
     Struct_14111a9c0_vertex* vertexBase;  // 00  // src: GUESS (confidence: medium) (set to the vertex data)
-    Struct_14111a9c0_edges edges;         // 08  // src: GUESS (confidence: medium)
+    clib::hkArray edges;         // 08  // src: GUESS (confidence: medium)
     unsigned char _pad_18[0x408];
 };
 static_assert(sizeof(Struct_14111a9c0_hull) == 0x420, "Struct_14111a9c0_hull layout");
@@ -79,22 +69,22 @@ static __forceinline void BufFree(void* data, int bytes) {
     ((BufFreeFn)hkContainerHeapAllocator_s_alloc[4])(&hkContainerHeapAllocator_s_alloc, data, bytes);
 }
 
-static __forceinline void PushEdge(Struct_14111a9c0_edges* arr, const unsigned long long* value) {
+static __forceinline void PushEdge(clib::hkArray* arr, const unsigned long long* value) {
     if (arr->size == (arr->capacityAndFlags & kCapacityMask))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
-    unsigned long long* slot = arr->data + arr->size;
+    unsigned long long* slot = (unsigned long long *)arr->data + arr->size;
     if (slot)
         *slot = *value;
     ++arr->size;
 }
 
-static __forceinline void AppendEdges(Struct_14111a9c0_edges* dst, const Struct_14111a9c0_edges* src) {
+static __forceinline void AppendEdges(clib::hkArray* dst, const clib::hkArray* src) {
     for (int i = 0; i < src->size; ++i)
-        PushEdge(dst, &src->data[i]);
+        PushEdge(dst, &((unsigned long long *const)src->data)[i]);
 }
 
 // hkArray operator=
-static __forceinline void CopyEdges(Struct_14111a9c0_edges* dst, const Struct_14111a9c0_edges* src) {
+static __forceinline void CopyEdges(clib::hkArray* dst, const clib::hkArray* src) {
     const int count = src->size;
     const int overlap = count > dst->size ? dst->size : count;
     const int capacity = dst->capacityAndFlags & kCapacityMask;
@@ -102,27 +92,27 @@ static __forceinline void CopyEdges(Struct_14111a9c0_edges* dst, const Struct_14
         const int grown = 2 * capacity;
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, dst, count < grown ? grown : count, 8);
     }
-    unsigned long long* data = dst->data;
+    unsigned long long* data = (unsigned long long *)dst->data;
     for (int i = 0; i < overlap; ++i)
-        data[i] = src->data[i];
+        data[i] = ((unsigned long long *const)src->data)[i];
     for (int i = overlap; i < count; ++i) {
-        unsigned long long* slot = dst->data + i;
+        unsigned long long* slot = (unsigned long long *)dst->data + i;
         if (slot)
-            *slot = src->data[i];
+            *slot = ((unsigned long long *const)src->data)[i];
     }
     dst->size = count;
 }
 
 // Three or fewer marked vertices: the hull is the point, edge or triangle they make.
-static __forceinline void BuildSmallHull(Struct_14111a9c0_vertices* vertices, int first, int last, int markedCount,
+static __forceinline void BuildSmallHull(msvc::String* vertices, int first, int last, int markedCount,
                                          Struct_14111a9c0_hull* hull) {
     Struct_14111a9c0_indices indices;
     indices.data = indices.storage;
-    hull->vertexBase = vertices->data;
+    hull->vertexBase = (Struct_14111a9c0_vertex *)vertices->heapChars;
     indices.size = 0;
     indices.capacityAndFlags = (int)0x80000003;
     for (int i = first; i < last + 1; ++i) {
-        if (!IsMarked(vertices->data[i].w))
+        if (!IsMarked(((Struct_14111a9c0_vertex *)vertices->heapChars)[i].w))
             continue;
         if (indices.size == (indices.capacityAndFlags & kCapacityMask))
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &indices, 4);
@@ -143,12 +133,12 @@ static __forceinline void BuildSmallHull(Struct_14111a9c0_vertices* vertices, in
 }  // namespace
 
 extern "C" void sub_14111a9c0(const Opaque_14111a9c0_tolerances* tolerances /* src: GUESS (high) */,
-                              Struct_14111a9c0_vertices* vertices /* src: GUESS (high) */,
+                              msvc::String* vertices /* src: GUESS (high) */,
                               int first /* src: GUESS (high) */, int last /* src: GUESS (high) */,
                               Struct_14111a9c0_hull* hull /* src: GUESS (high) */) {
     int markedCount = 0;  // src: GUESS (confidence: high) (vertices with w == 0 in the range)
     for (int i = first; i < last + 1; ++i)
-        if (IsMarked(vertices->data[i].w))
+        if (IsMarked(((Struct_14111a9c0_vertex *)vertices->heapChars)[i].w))
             ++markedCount;
 
     if (markedCount <= 3) {
@@ -159,10 +149,10 @@ extern "C" void sub_14111a9c0(const Opaque_14111a9c0_tolerances* tolerances /* s
     const int mid = (first + last) / 2;
     alignas(16) Struct_14111a9c0_hull lower;  // src: GUESS (confidence: high) (hull of [first, mid])
     hkInplaceArray_8_byte_item_128_ctor(&lower);
-    lower.vertexBase = vertices->data;
+    lower.vertexBase = (Struct_14111a9c0_vertex *)vertices->heapChars;
     alignas(16) Struct_14111a9c0_hull upper;  // src: GUESS (confidence: high) (hull of [mid + 1, last])
     hkInplaceArray_8_byte_item_128_ctor(&upper);
-    upper.vertexBase = vertices->data;
+    upper.vertexBase = (Struct_14111a9c0_vertex *)vertices->heapChars;
 
     // Build both halves until filtering stops removing vertices, then filter each against the whole range.
     for (;;) {

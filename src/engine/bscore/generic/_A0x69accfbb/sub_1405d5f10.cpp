@@ -6,8 +6,8 @@ struct ActiveEffect;
 struct EffectSetting;
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// this is a virtual method, so a caller may test all of it.
 extern "C" unsigned int sub_1405d5f10(_A0x69accfbb__CountActorValueEffects* self /* src: GUESS (medium) */, ValueModifierEffect* obj /* src: GUESS (medium) */) {
     if (obj) {
         if (ActiveEffect_QEffectSetting(obj)) {

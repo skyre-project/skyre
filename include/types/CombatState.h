@@ -51,7 +51,8 @@ struct CombatState {
     unsigned char _pad_7C[0x4];
     clib::BSTArray<void> unreachableLocations;// 80  // src: FO4_PDB (confidence: high) CombatState::UnreachableLocations (location and time stamp records read by IsLocationUnreachable)
     CombatController* combatController;       // 98  // src: FO4_PDB (confidence: high) CombatState::pCombatController (constructor argument used by the methods as the combat controller)
-    uint32_t unkA0;                           // A0  src: SHAPE (gap member)
+    uint8_t unkA0;                            // A0  src: SHAPE (gap member)
+    unsigned char _pad_A1[0x3];
     float lastStrengthUpdateTime;             // A4  src: SHAPE (gap member)  // src: GUESS (confidence: low) (the name its methods used for it)
     float combatStrengthUpdateTime;           // A8  src: EXE (the setting it is loaded from)
     float lastThreatRatioUpdateTime;          // AC  src: SHAPE (gap member)  // src: GUESS (confidence: low) (the name its methods used for it)

@@ -1,17 +1,8 @@
 // name: InsertNodeIntoRefCountedList  // src: GUESS (confidence: low) (releases node+8 refcount, links node at list+0x20, bumps list count, may call resize at 0x14019e980)
 #include "polymorphic_object.h"
 #include "types/Struct_14019c840.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_14019c840_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14019c840_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14019c840_prev) == 0x10, "Struct_14019c840_prev layout");
-}
 
 namespace {
 // Struct_14019c840_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -51,7 +42,7 @@ extern "C" void* sub_14019c840(Struct_14019c840_list* listp /* src: GUESS (mediu
     Struct_14019c840_list* list = listp;  // src: GUESS (medium)
     Struct_14019c840_node* node = (Struct_14019c840_node*)nodep;  // src: GUESS (medium)
     // Release the reference held by node+8 before replacing it.
-    Struct_14019c840_prev* prev = (Struct_14019c840_prev*)node->prev;  // src: GUESS (medium)
+    CountedObject* prev = (CountedObject*)node->prev;  // src: GUESS (medium)
     if (prev) {
         node->prev = 0;
         if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)

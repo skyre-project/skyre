@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSGraphics.cpp.
 #include "mem_context.h"
 #include "types/BSGraphics.h"
+#include "types/UI.h"
 #include "placeholder_slots.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_140375760.h"
@@ -200,14 +201,6 @@ struct Struct_140665d30_slot {
     void* cached;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140665d30_slot) == 0x8, "Struct_140665d30_slot layout");
-}
-namespace {
-// Struct_140665d30_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140665d30_target {
-    unsigned char _pad_0[0x48];
-    void* rendererTexture;  // 48  src: GUESS (low) (field of NiSourceTexture)
-};
-static_assert(sizeof(Struct_140665d30_target) == 0x50, "Struct_140665d30_target layout");
 }
 // Opaque_140665d30_renderer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140665d30_renderer;
@@ -778,14 +771,6 @@ struct Struct_1415416a0_ppTarget {
 static_assert(sizeof(Struct_1415416a0_ppTarget) == 0x8, "Struct_1415416a0_ppTarget layout");
 }
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
-namespace {
-// Struct_1415455c0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415455c0_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1415455c0_DAT_14219e5c0) == 0x164, "Struct_1415455c0_DAT_14219e5c0 layout");
-}
 extern "C" float DAT_1420d8c0c;
 extern "C" float DAT_1420d8c10;
 extern "C" float DAT_1420d8c14;
@@ -1018,9 +1003,9 @@ void BSGraphics::SetupBufferedScreenshot(void* slot__p, unsigned int mode /* src
             old->DeleteThis();
     }
     BSFixedString_Release(&s.p);
-    Struct_140665d30_target* target = (Struct_140665d30_target*)slot->cached;  // src: GUESS (medium) (object whose 0x48 field is written)
+    NiSourceTexture* target = (NiSourceTexture*)slot->cached;  // src: GUESS (medium) (object whose 0x48 field is written)
     void* result = sub_14100ef50(renderer, mode, 3);  // src: GUESS (low) (value stored at +0x48)
-    target->rendererTexture = result;
+    target->rendererTexture = (BSGraphics__Texture*)result;
     BSGraphics_Renderer_Unlock(renderer);
 }
 
@@ -1798,7 +1783,7 @@ RenderViewState* BSGraphics::ComputeJitterConstants(TemporalAAPass* self /* src:
     out[4] = _mm_set_ps(g_ConfigureTAA_Execute_float_5, g_ConfigureTAA_Execute_float_4, g_ConfigureTAA_Execute_float_3, g_ConfigureTAA_Execute_float_2);
 
     float flag = 1.0f;  // src: GUESS (low)
-    if (!((Struct_1415455c0_DAT_14219e5c0*)UI_pInstance)->numPausesGame)
+    if (!((UI*)UI_pInstance)->numPausesGame)
         flag = 0.0f;
     NiCamera* result = g_pNiCamera;  // src: GUESS (medium)
     out[5] = _mm_set_ps(fTAAEffectThreshold_Display, flag, result->viewFrustum.fFar, result->viewFrustum.fNear);

@@ -2,37 +2,18 @@
 // Layout: types/BSResource__CacheDrive__Impl.h
 #include "polymorphic_object.h"
 #include "types/BSResource__CacheDrive__Impl.h"
+#include "types/BSResource__CacheDrive.h"
+#include "types/BSResource__CacheDrive__Task.h"
 #include <windows.h>
 #include <intrin.h>
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140eda920_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eda920_refCounted {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140eda920_refCounted) == 0x10, "Struct_140eda920_refCounted layout");
-}
-
-namespace {
-// Struct_140edab20_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140edab20_refHolder {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140edab20_refHolder) == 0x10, "Struct_140edab20_refHolder layout");
-}
 extern "C" char DAT_141a45948[];
 extern "C" int DAT_14331c3b4;
 extern "C" int DAT_14331c3b0;
 extern "C" void BSThread_dtor_e3fe0(char* self) noexcept;  // 140ce3fe0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-}
 namespace {
 // Struct_140edb2d0_fileInfo: src: SHAPE
 struct Struct_140edb2d0_fileInfo {
@@ -63,14 +44,6 @@ struct Drive {
     unsigned char unk00[0x20];
 };
 
-// Struct_140edb2d0_location: the place the files go to; src: SHAPE
-struct Struct_140edb2d0_location {
-    unsigned char _pad_0[0x20];
-    Drive* drives;                      // 20  // src: GUESS (medium)
-    unsigned int driveCount;            // 28  // src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140edb2d0_location) == 0x30, "Struct_140edb2d0_location layout");
 
 // Struct_140edb2d0_task: BSResource::CacheDrive::Task; src: SHAPE
 struct Struct_140edb2d0_task {
@@ -94,18 +67,6 @@ struct Struct_140edb2d0_task {
 };
 static_assert(sizeof(Struct_140edb2d0_task) == 0x40, "Struct_140edb2d0_task layout");
 
-// Struct_140edb2d0_impl: BSResource::CacheDrive::Impl; src: SHAPE
-struct Struct_140edb2d0_impl {
-    unsigned char _pad_0[0x58];
-    Struct_140edb2d0_location* location;  // 58  // src: GUESS (medium)
-    HANDLE exitSema;                      // 60  // src: FO4_PDB (confidence: medium) (BSResource::CacheDrive::Impl::ExitSema)
-    Struct_140edb2d0_task* task;          // 68  // src: GUESS (high)
-    unsigned int state;                   // 70  // src: GUESS (medium)
-    unsigned int unk74;                   // 74
-    unsigned char unk78[0x18];            // 78
-    unsigned char unk90[0x8];             // 90
-};
-static_assert(sizeof(Struct_140edb2d0_impl) == 0x98, "Struct_140edb2d0_impl layout");
 
 constexpr unsigned int kMaxDrives = 2;  // src: GUESS (high)
 constexpr unsigned int kMinBufferSize = 0x40000;  // src: GUESS (high)
@@ -115,7 +76,7 @@ constexpr unsigned int kStateFinished = 4;  // src: GUESS (medium)
 struct SpaceCheck {
     unsigned long long freeBytes[kMaxDrives];  // 00  // src: GUESS (high)
     Drive* drives[kMaxDrives];                 // 10  // src: GUESS (high)
-    Struct_140edb2d0_location* location;       // 20  // src: GUESS (high)
+    BSResource__CacheDrive* location;       // 20  // src: GUESS (high)
     unsigned long long totalSize;              // 28  // src: GUESS (high)
     unsigned long long unk30;                  // 30
     bool hasChangedFiles;                      // 38  // src: GUESS (low)
@@ -125,18 +86,18 @@ static_assert(sizeof(SpaceCheck) == 0x40, "SpaceCheck layout");
 }
 extern "C" void EmptyFunction_dfee0(unsigned int stackSize);  // 140cdfee0
 extern "C" void BSResource_CacheDrive_Task_SortOps(clib::BSTArray<Struct_140edb2d0_file*>* files, void* compare, unsigned int first, unsigned int last);  // 140ed9ff0
-extern "C" bool ReturnFalse_dbcd0(Struct_140edb2d0_location* location, unsigned long long size);  // 140edbcd0
-extern "C" void BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(char* paths, Struct_140edb2d0_location** location);  // 140eda5c0
+extern "C" bool ReturnFalse_dbcd0(BSResource__CacheDrive* location, unsigned long long size);  // 140edbcd0
+extern "C" void BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(char* paths, BSResource__CacheDrive** location);  // 140eda5c0
 extern "C" bool BSResource_CacheDrive_Task_ValidateFiles(Struct_140edb2d0_task* task, SpaceCheck* check);  // 140ed8640
 extern "C" bool BSResource_CacheDrive_Task_ValidateSpace(Struct_140edb2d0_task* task, SpaceCheck* check);  // 140ed8940
-extern "C" void EmptyFunction_dbc10(Struct_140edb2d0_location* location);  // 140edbc10
-extern "C" void EmptyFunction_dbce0(Struct_140edb2d0_location* location, unsigned long long size);  // 140edbce0
+extern "C" void EmptyFunction_dbc10(BSResource__CacheDrive* location);  // 140edbc10
+extern "C" void EmptyFunction_dbce0(BSResource__CacheDrive* location, unsigned long long size);  // 140edbce0
 extern "C" bool BSResource_GetFreeDiskSpace(const Drive* drive, unsigned long long* freeBytes);  // 140edbb40
-extern "C" void BSResource_RegisterLocation_ce470(Struct_140edb2d0_location* location, unsigned int priority);  // 140ece470
+extern "C" void BSResource_RegisterLocation_ce470(BSResource__CacheDrive* location, unsigned int priority);  // 140ece470
 // 140ece470: BSResource::RegisterLocation
 namespace {
 struct CacheContext {
-    Struct_140edb2d0_location* location;  // 00  // src: GUESS (high)
+    BSResource__CacheDrive* location;  // 00  // src: GUESS (high)
     void* unk08;                          // 08
     void* buffer;                         // 10  // src: GUESS (high)
     unsigned int bufferSize;              // 18  // src: GUESS (high)
@@ -147,18 +108,18 @@ struct CacheContext {
     HANDLE blockMutex;                    // 40  // src: GUESS (high)
     void* unk48;                          // 48
 
-    __forceinline explicit CacheContext(Struct_140edb2d0_impl* owner) {
-        location = owner->location;
-        task = owner->task;
+    __forceinline explicit CacheContext(BSResource__CacheDrive__Impl* owner) {
+        location = (BSResource__CacheDrive *)owner->owner;
+        task = (Struct_140edb2d0_task *)owner->task;
         bufferSize = task->bufferSize > kMinBufferSize ? task->bufferSize : kMinBufferSize;
         if (task) _InterlockedIncrement(&task->references);
-        unk28 = owner->unk74;
-        unk30 = owner->unk78;
+        unk28 = owner->initialTargetPriority;
+        unk30 = &owner->currentPriority;
         pauseEvent = g_BSResource_CacheDrive_Impl_count ? OpenEventA(0, FALSE, "CachePause") : CreateEventA(nullptr, FALSE, FALSE, "CachePause");
         ++g_BSResource_CacheDrive_Impl_count;
         blockMutex = g_BSResource_CacheDrive_Impl_count_2 ? OpenMutexA(0, FALSE, "CacheBlock") : CreateMutexA(nullptr, FALSE, "CacheBlock");
         ++g_BSResource_CacheDrive_Impl_count_2;
-        unk48 = owner->unk90;
+        unk48 = &owner->pauseFlags;
         WaitForSingleObject(blockMutex, INFINITE);
         buffer = VirtualAlloc(nullptr, bufferSize, MEM_RESERVE, PAGE_READWRITE);
     }
@@ -194,9 +155,9 @@ __forceinline unsigned long long UpdateSizes(clib::BSTArray<Struct_140edb2d0_fil
 
 __forceinline void FindFreeSpace(SpaceCheck& check) {
     EmptyFunction_dbc10(check.location);
-    unsigned int count = check.location->driveCount;  // src: GUESS (high)
+    unsigned int count = check.location->numPartitions;  // src: GUESS (high)
     if (count > kMaxDrives) count = kMaxDrives;
-    for (unsigned int i = 0; i < count; ++i) check.drives[i] = &check.location->drives[i];
+    for (unsigned int i = 0; i < count; ++i) check.drives[i] = &((Drive *)check.location->partitions)[i];
     check.driveCount = count;
     for (unsigned int i = 0; i < count; ++i) {
         unsigned long long freeBytes = 0;  // src: GUESS (high)
@@ -205,11 +166,11 @@ __forceinline void FindFreeSpace(SpaceCheck& check) {
     }
 }
 
-__forceinline void CacheFiles(Struct_140edb2d0_impl* self) {
-    Struct_140edb2d0_task* task = self->task;  // src: GUESS (high)
+__forceinline void CacheFiles(BSResource__CacheDrive__Impl* self) {
+    Struct_140edb2d0_task* task = (Struct_140edb2d0_task *)self->task;  // src: GUESS (high)
     alignas(16) SpaceCheck check;  // src: GUESS (high)
-    check.location = self->location;
-    check.unk30 = self->unk74;
+    check.location = (BSResource__CacheDrive *)self->owner;
+    check.unk30 = self->initialTargetPriority;
     check.hasChangedFiles = false;
     check.driveCount = 0;
     char compare;  // src: GUESS (medium) (an empty functor)
@@ -218,14 +179,14 @@ __forceinline void CacheFiles(Struct_140edb2d0_impl* self) {
     task->OnSizesKnown();
     if (!ReturnFalse_dbcd0(check.location, check.totalSize)) return;
 
-    if (self->task->cleanFilesList) {
-        Struct_140edb2d0_location* location = check.location;  // src: GUESS (high)
-        BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(self->task->cleanFilesList, &location);
+    if (((Struct_140edb2d0_task *)self->task)->cleanFilesList) {
+        BSResource__CacheDrive* location = check.location;  // src: GUESS (high)
+        BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(((Struct_140edb2d0_task *)self->task)->cleanFilesList, &location);
     }
-    bool isValid = BSResource_CacheDrive_Task_ValidateFiles(self->task, &check);  // src: GUESS (high)
+    bool isValid = BSResource_CacheDrive_Task_ValidateFiles((Struct_140edb2d0_task *)self->task, &check);  // src: GUESS (high)
     if (isValid) {
         FindFreeSpace(check);
-        isValid = BSResource_CacheDrive_Task_ValidateSpace(self->task, &check);
+        isValid = BSResource_CacheDrive_Task_ValidateSpace((Struct_140edb2d0_task *)self->task, &check);
     }
     EmptyFunction_dbce0(check.location, check.totalSize);
     if (isValid) {
@@ -234,7 +195,7 @@ __forceinline void CacheFiles(Struct_140edb2d0_impl* self) {
     } else if (!check.hasChangedFiles) {
         return;
     }
-    BSResource_RegisterLocation_ce470(self->location, 0);
+    BSResource_RegisterLocation_ce470((BSResource__CacheDrive *)self->owner, 0);
 }
 }
 
@@ -246,16 +207,16 @@ void BSResource__CacheDrive__Impl::Destruct_140eda920() {
     CloseHandle(this->blockingMutex);
     --g_BSResource_CacheDrive_Impl_count;
     CloseHandle(this->pauseEvent);
-    Struct_140eda920_refCounted* refCounted = (Struct_140eda920_refCounted*)this->task;  // src: GUESS (medium)
+    BSResource__CacheDrive__Task* refCounted = this->task;  // src: GUESS (medium)
     // Drop the reference; the last owner destroys the object through its vtable slot 0.
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     CloseHandle(this->exitSema);
     BSThread_dtor_e3fe0((char*)this);
 }
 
 // sub_140edab20  name: BSResource::CacheDrive::Impl::~Impl  // src: EXE (RTTI BSResource::CacheDrive::Impl; stores vtbl_141a45948 as its own vptr)
-// BSResource::CacheDrive::Impl deleting-style teardown (sub_140edab20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__CacheDrive__Impl* BSResource__CacheDrive__Impl::Destruct_140edab20(char flags /* src: GUESS (medium) */) {
     SKD_FN(140edab20);
     (*(void**)this) = BSResource_CacheDrive_Impl_vftable;
@@ -264,8 +225,8 @@ BSResource__CacheDrive__Impl* BSResource__CacheDrive__Impl::Destruct_140edab20(c
     --g_BSResource_CacheDrive_Impl_count;
     CloseHandle(this->pauseEvent);
     // Refcounted object at +0x68; release it and destroy it when the count drops to zero.
-    Struct_140edab20_refHolder* refHolder = (Struct_140edab20_refHolder*)this->task;  // src: GUESS (low)
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
+    BSResource__CacheDrive__Task* refHolder = this->task;  // src: GUESS (low)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     CloseHandle(this->exitSema);
     BSThread_dtor_e3fe0((char*)this);
@@ -281,7 +242,7 @@ unsigned long BSResource__CacheDrive__Impl::Resume() {
     BSResource__CacheDrive__Impl* self /* src: GUESS (medium) */ = this;
     DWORD status = GetCurrentThreadId();  // src: GUESS (low) holds thread id, then the last API result
     // 0x40: owning thread id; skip the locked path when the caller is the owner
-    if (status != (DWORD)self->threadID) {
+    if (status != self->threadID) {
         _m_prefetchw(&self->pauseFlags);
         long state;  // src: GUESS (medium) current value of the 0x90 state word
         do {
@@ -304,17 +265,16 @@ unsigned long BSResource__CacheDrive__Impl::Resume() {
 // them. On the PC sub_140edbcd0 always says no, so it only tells the task that it is done.
 unsigned int BSResource__CacheDrive__Impl::ThreadProc() {
     SKD_FN(140edb2d0);
-    Struct_140edb2d0_impl* self /* src: GUESS (high) */ = (Struct_140edb2d0_impl*)this;
     EmptyFunction_dfee0(0x200000);
-    if (self->task) {
-        CacheFiles(self);
-        Struct_140edb2d0_task* task = self->task;  // src: GUESS (high)
+    if (this->task) {
+        CacheFiles(this);
+        Struct_140edb2d0_task* task = (Struct_140edb2d0_task*)this->task;  // src: GUESS (high)
         if (!task->initialCachingCompleted) {
             task->OnDone();
             task->initialCachingCompleted = true;
         }
     }
-    self->state = kStateFinished;
-    ReleaseSemaphore(self->exitSema, 1, nullptr);
+    this->state = kStateFinished;
+    ReleaseSemaphore(this->exitSema, 1, nullptr);
     return 0;
 }

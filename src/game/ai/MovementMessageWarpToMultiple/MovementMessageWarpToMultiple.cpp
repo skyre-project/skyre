@@ -15,17 +15,6 @@ struct Struct_1412181d0_unk00_el {
 static_assert(sizeof(Struct_1412181d0_unk00_el) == 0x50, "Struct_1412181d0_unk00_el layout");
 }
 
-namespace {
-// Struct_1412181d0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1412181d0_arr {
-    Struct_1412181d0_unk00_el* entries;   // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned int size;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1412181d0_arr) == 0x18, "Struct_1412181d0_arr layout");
-}
 extern "C" char vtbl_141ac48c0[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -67,7 +56,6 @@ extern "C" long long BSTArray_ConstructDefaultItems_18440(long long* recordTable
 extern "C" long long DestructEntryRange(char** a1, unsigned int a2, unsigned int a3);  // 141218480
 
 // sub_141217fc0  name: MovementMessageWarpToMultiple::MovementMessageWarpToMultiple  // src: FO4_PDB (??0MovementMessageWarpToMultiple@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 5.3 above the next one)
-// MovementMessageWarpToMultiple constructor (sub_141217fc0)
 void* MovementMessageWarpToMultiple::Construct() {
     SKD_FN(141217fc0);
     __assume(this != nullptr);
@@ -116,14 +104,14 @@ long long MovementMessageWarpToMultiple::Write(void* visitor /* src: GUESS (low)
 // MovementMessageWarpToMultiple deserialization (sub_1412181d0)
 char MovementMessageWarpToMultiple::Read(void* reader /* src: GUESS (medium) */) {
     SKD_FN(1412181d0);
-    Struct_1412181d0_arr* arr = (Struct_1412181d0_arr*)&this->locationsA;
+    clib::BSTArray<void>* arr = &this->locationsA;
     unsigned int count = 0;
     char res = (*(char (**)(void*, unsigned int*))(*(char**)reader + 0x20))(reader, &count);
     unsigned int newSize = count;
     unsigned int i = 0;
 
     if (!count) {
-        char* p = (char*)arr->entries;
+        char* p = (char*)arr->data;
         if (p) {
             unsigned int curSize = arr->size;
             if (curSize) {
@@ -166,7 +154,7 @@ loop_start:
     // each element is 0x50 bytes; call its vtable slot 3 with the reader
     if (count > 0) {
         do {
-            char* elem = (char*)(arr->entries)[(uintptr_t)i].unk00;
+            char* elem = (char*)(((Struct_1412181d0_unk00_el *)arr->data))[(uintptr_t)i].unk00;
             res = (*(char (**)(void*, void*))(*(char**)elem + 0x18))(elem, reader);
             ++i;
         } while (i < count);
@@ -175,7 +163,7 @@ loop_start:
 }
 
 // sub_1412183b0  name: MovementMessageWarpToMultiple::~MovementMessageWarpToMultiple  // src: GUESS (confidence: high) (resets vtable, runs base dtors, conditionally frees 0x28-byte object scalar deleting dtor)
-// sub_1412183b0: MovementMessageWarpToMultiple scalar deleting dtor (vtbl set, base dtors, optional delete size 0x28)
+// sub_1412183b0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementMessageWarpToMultiple* MovementMessageWarpToMultiple::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(1412183b0);
     void** vtblSlot = (void**)this;  // src: GUESS (high) first word is the vtable pointer

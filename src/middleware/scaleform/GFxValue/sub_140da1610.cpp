@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/GASPointObject.h"
+#include "types/GASGlobalContext.h"
 
 namespace {
 // Struct_140da1610_env: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -17,14 +18,6 @@ namespace {
 struct Struct_GASPointPtr_p {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
-};
-}
-
-namespace {
-// Struct_140da1610_xF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140da1610_xF0 {
-    unsigned char _pad_0[0x520];
-    void* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -143,7 +136,7 @@ extern "C" void sub_140da1610(GASFnCall* fnCall /* src: GUESS (low) */) {
     GASValue pt[2];
     GASPointObject_GetProperties_af380((char*)pt_obj, reinterpret_cast<__int64*>(fnCall->env + 0xF0), reinterpret_cast<__int64>(pt));
 
-    void* heap_ctx = ((Struct_140da1610_xF0*)(((Struct_140da1610_env*)fnCall->env)->globalContext))->heap;
+    void* heap_ctx = ((GASGlobalContext*)(((Struct_140da1610_env*)fnCall->env)->globalContext))->pHeap;
     void** raw_mem = (*reinterpret_cast<void** (**)(void*, uintptr_t, uintptr_t)>(*reinterpret_cast<uintptr_t*>(heap_ctx) + 0x50))(heap_ctx, 0x68, 0);
     GASPointPtr new_pt(raw_mem ? reinterpret_cast<char*>(GASPointObject_ctor_ae910(raw_mem, fnCall->env)) : nullptr);
 

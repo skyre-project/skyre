@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/HUDObject.h"
+#include "types/UI.h"
+#include "types/PlayerCharacter.h"
 #include "types/MemoryManager.h"
 #include "types/UIMessageQueue.h"
 #include "types/GMemoryHeap.h"
@@ -39,33 +41,6 @@ struct Struct_140932540_HandleGuard_o {
     unsigned char unk08[0x8];  // 08
 };
 static_assert(sizeof(Struct_140932540_HandleGuard_o) == 0x10, "Struct_140932540_HandleGuard_o layout");
-}
-
-namespace {
-// Struct_140932540_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140932540_this {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-};
-static_assert(sizeof(Struct_140932540_this) == 0x40, "Struct_140932540_this layout");
-}
-
-namespace {
-// Struct_140932540_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140932540_DAT_143230778 {
-    unsigned char _pad_0[0x9C0];
-    void* skills;  // 9C0  src: GUESS (low) (field of PlayerCharacter)
-};
-static_assert(sizeof(Struct_140932540_DAT_143230778) == 0x9C8, "Struct_140932540_DAT_143230778 layout");
-}
-
-namespace {
-// Struct_140934a50_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140934a50_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_140934a50_DAT_14219e5c0) == 0x164, "Struct_140934a50_DAT_14219e5c0 layout");
 }
 
 namespace {
@@ -229,13 +204,12 @@ static_assert(sizeof(Struct_140934e20_container) == 0x80, "Struct_140934e20_cont
 extern "C" long long* GFxValue_assign(void* a, void* b);  // 1405759c0
 
 // sub_140932540  name: HUDMenu::HUDMenu  // src: LE_MAP (??0HUDMenu@@QAE@XZ, matched by unique string "HUDMovieBaseInstance.RegisterComponents")
-// sub_140932540: HUDMenu constructor
 HUDMenu* HUDMenu::Construct() {
     SKD_FN(140932540);
     this->IMenu::Construct();
     *(void**)this = vtbl_141976708;
     *(void**)&static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this) = vtbl_141976758;
-    ((Struct_140932540_this*)this)->unk38 = vtbl_141976770;
+    *(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this) = vtbl_141976770;
 
     char* objects = (char*)&this->objects;  // src: GUESS (high) (HUDMenu::objects at 0x40)
     BSTArrayHeapAllocator_ctor(objects);
@@ -366,7 +340,7 @@ HUDMenu* HUDMenu::Construct() {
 
         unsigned int out1 = 0;  // src: GUESS (low)
         float out2 = 0.0f;  // src: GUESS (low)
-        CharacterProgression_GetLevelInfo((unsigned int**)((Struct_140932540_DAT_143230778*)g_pPlayer)->skills, &out1, &out2);
+        CharacterProgression_GetLevelInfo((unsigned int**)((PlayerCharacter*)g_pPlayer)->skills, &out1, &out2);
         *(unsigned int*)&item7->levelPoints = out1;
 
         StealthMeter* item8 = (StealthMeter*)AllocMem(0x98);  // src: GUESS (low)
@@ -488,7 +462,7 @@ long long HUDMenu::AdvanceMovie_140934a50(float interval /* src: COMMONLIB (vtab
         if ((valueType & 0x40) != 0)
             GFxValue_ObjectInterface_ObjectRelease((void*)gfxObject, (char*)&gfxObject, (int*)(*(long long*)&currentTimeD));
     }
-    if (!((Struct_140934a50_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
+    if (!((UI*)UI_pInstance)->numPausesGame) {
         Struct_140934a50_p* p;  // src: GUESS (low)
         int valA, valB, valC, valD;  // src: GUESS (low)
         p = (Struct_140934a50_p*)BGSDefaultObjectManager_GetDefaultObject(0x148);

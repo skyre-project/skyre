@@ -6,26 +6,6 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141b526d0[];
 extern "C" void* BSCacheDriveSystemUtility_delete(BSCacheDriveSystemUtility*, char flags /* src: GUESS (medium) */);  // 14159ef50
-namespace {
-// Struct_14159eea0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14159eea0_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14159eea0_unk00) == 0x18, "Struct_14159eea0_unk00 layout");
-}
-namespace {
-// Struct_14159eea0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14159eea0_self {
-    Struct_14159eea0_unk00* unk00;  // 00
-    unsigned char _pad_8[0xC];
-    int state;                          // 14  src: GUESS (medium)
-    char isInitialized;                         // 18  src: GUESS (medium)
-    char clearOnInit;                   // 19  // src: FO4_PDB (confidence: medium) (BSCacheDriveSystemUtility::bClearOnInit)
-    unsigned char _pad_1A[0x6];
-};
-static_assert(sizeof(Struct_14159eea0_self) == 0x20, "Struct_14159eea0_self layout");
-}
 // BSCacheDriveSystemUtility_14159ef30::`vftable'
 namespace {
 struct BSCacheDriveSystemUtility_14159ef30 {
@@ -58,20 +38,19 @@ void BSCacheDriveSystemUtility::Destruct_14159ee80() {
 // sub_14159eea0: guarded state transition; calls vfn+0x10, sets flags at +0x19/+0x14/+0x18, then calls vfn+0x8
 void BSCacheDriveSystemUtility::Initialize(unsigned char abClearCacheDrive /* name src: FO4_PDB */) {
     SKD_FN(14159eea0);
-    Struct_14159eea0_self* obj /* src: GUESS (medium) */ = (Struct_14159eea0_self*)this;
-    Struct_14159eea0_self* self = obj;  // src: GUESS (high)
+    BSCacheDriveSystemUtility* self = this;  // src: GUESS (high)
     // bail out if the done flag at +0x18 is already set
-    if (self->isInitialized)
+    if ((*(char*)&self->isActive))
         return;
     // transition when state is 0, or state 2 with flag == 1 and +0x19 clear
-    if (self->state == 0 ||
-        (self->state == 2 && abClearCacheDrive == 1 && !self->clearOnInit)) {
-        ((BSCacheDriveSystemUtility*)self)->vf2();
-        char* vt = (char*)self->unk00;  // src: GUESS (medium) (vtable read after the first virtual call)
-        self->clearOnInit = abClearCacheDrive;
-        self->state = 1;
-        self->isInitialized = 1;
-        ((BSCacheDriveSystemUtility*)self)->vf1();
+    if ((*(int*)&self->cacheDriveStatus_) == 0 ||
+        ((*(int*)&self->cacheDriveStatus_) == 2 && abClearCacheDrive == 1 && !(*(char*)&self->clearOnInit))) {
+        self->vf2();
+        char* vt = (char*)(*(BSCacheDriveSystemUtility **)self);  // src: GUESS (medium) (vtable read after the first virtual call)
+        (*(char*)&self->clearOnInit) = abClearCacheDrive;
+        (*(int*)&self->cacheDriveStatus_) = 1;
+        (*(char*)&self->isActive) = 1;
+        self->vf1();
     }
 }
 

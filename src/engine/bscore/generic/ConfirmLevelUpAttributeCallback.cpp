@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ActorValueOwner.h"
+#include "types/LevelUpMenu.h"
 #include "types/UIMessageQueue.h"
 #include "types/PlayerCharacter.h"
 #include "types/ConfirmLevelUpAttributeCallback.h"
@@ -12,14 +13,6 @@
 #include "global_names.h"  // global names
 struct PlayerCharacter__PlayerSkills;
 
-namespace {
-// Struct_14094ad60_flagResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094ad60_flagResult {
-    unsigned char _pad_0[0x30];
-    char unk30;  // 30
-};
-static_assert(sizeof(Struct_14094ad60_flagResult) == 0x31, "Struct_14094ad60_flagResult layout");
-}
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" void* DAT_14219e5c0;
 extern "C" UIMessageQueue* DAT_1421a05c0;
@@ -50,7 +43,7 @@ struct TagScope {
 // sub_14094ad60: conditional TLS-tagged refresh of object state, then clears flag at +0x30 of a1->+0x10.
 long long ConfirmLevelUpAttributeCallback::Run(bool silent /* src: GUESS (medium) */) {
     SKD_FN(14094ad60);
-    Struct_14094ad60_flagResult* flagResult = (Struct_14094ad60_flagResult*)UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->statsMenu);  // src: GUESS (medium)
+    LevelUpMenu* flagResult = (LevelUpMenu*)UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->statsMenu);  // src: GUESS (medium)
     if ((bool)(long long)flagResult) {
         if (!silent) {
             TagScope tag;  // src: GUESS (medium)
@@ -64,8 +57,8 @@ long long ConfirmLevelUpAttributeCallback::Run(bool silent /* src: GUESS (medium
             PlayerCharacter_PlayerSkills_AdvanceLevel((PlayerCharacter__PlayerSkills*)g_pPlayer->skills, 0);
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->levelUpMenu, 3, nullptr);
         }
-        flagResult = (Struct_14094ad60_flagResult*)*(long long*)&this->levelUpMenu;
-        flagResult->unk30 = 0;
+        flagResult = this->levelUpMenu;
+        flagResult->playerLeveled = 0;
     }
     return (long long)flagResult;  // src: GUESS (low)
 }

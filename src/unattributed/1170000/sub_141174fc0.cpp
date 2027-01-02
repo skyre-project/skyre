@@ -1,6 +1,8 @@
 // name: BSTPairTable::Clear  // src: GUESS (confidence: low) (releases refcounted entries, frees 0x30-byte slots, then frees the table at self+0x28 and resets cou)
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include <intrin.h>
 
 namespace {
@@ -10,15 +12,6 @@ struct Struct_141174fc0_self {
     long long unk10;  // 10
 };
 static_assert(sizeof(Struct_141174fc0_self) == 0x18, "Struct_141174fc0_self layout");
-}
-
-namespace {
-// Struct_141174fc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141174fc0_entry {
-    unsigned char _pad_0[0x20];
-    void* refObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141174fc0_entry) == 0x28, "Struct_141174fc0_entry layout");
 }
 
 namespace {
@@ -45,9 +38,9 @@ extern "C" void sub_141174fc0(clib::BSTScatterTable* self /* src: GUESS (medium)
             do {
                 --count;
                 if (table[1]) {
-                    Struct_141174fc0_entry* entry = (Struct_141174fc0_entry*)table[0];  // src: GUESS (medium)
+                    TESObjectREFR* entry = (TESObjectREFR*)table[0];  // src: GUESS (medium)
                     if (entry) {
-                        Struct_141174fc0_refObj* refObj = (Struct_141174fc0_refObj*)entry->refObject;  // src: GUESS (medium)
+                        Struct_141174fc0_refObj* refObj = (Struct_141174fc0_refObj*)(*(void **)&static_cast<BSHandleRefObject&>(*entry));  // src: GUESS (medium)
                         if (refObj) {
                             long refCount = refObj->refCount;  // src: GUESS (medium)
                             long expected, desired;  // src: GUESS (low)

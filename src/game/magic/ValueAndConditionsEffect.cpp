@@ -60,7 +60,7 @@ void ValueAndConditionsEffect::ModifyActorValue(Actor* actor /* src: GUESS (high
 }
 
 // sub_1405e6d90  name: ValueAndConditionsEffect::~ValueAndConditionsEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ValueAndConditionsEffect())
-// sub_1405e6d90: call sub_1405bccd0(self); if (flags & 1) sub_1415a743c(self, 0xa0); return self
+// sub_1405e6d90: Destroys the object; the caller's flag says whether its memory is freed too.
 ValueAndConditionsEffect* ValueAndConditionsEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e6d90);
     this->Destruct_1405bccd0();

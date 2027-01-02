@@ -2,6 +2,7 @@
 // sub_1409c02d0: BSScript property binding & value conversion visitor
 #include "mem_context.h"
 #include "types/PropertyBindContext.h"
+#include "types/BSScript__Variable.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/MemoryManager.h"
@@ -21,9 +22,6 @@ struct Struct_1409c02d0_p_el {
     unsigned char unk00[0x10];  // 00
 };
 }
-
-// Opaque_1409c02d0_dstSlot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409c02d0_dstSlot;
 
 namespace {
 struct Struct_1409c02d0_elem;
@@ -297,7 +295,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                             u64 subType = isArr ? (info.type & ~1ULL) : 0;
                             Struct_1409c02d0_elem* elemSrc = elemArr.arr.data + i;  // src: GUESS (medium)
                             if (SkyrimScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(binding, elemSrc, subType, propName, true, &elemVar.v)) {
-                                Opaque_1409c02d0_dstSlot* dstSlot = (Opaque_1409c02d0_dstSlot*)&((Struct_1409c02d0_p_el*)arrObj.p)[(uint64_t)(i + 2)];
+                                BSScript__Variable* dstSlot = (BSScript__Variable*)&((Struct_1409c02d0_p_el*)arrObj.p)[(uint64_t)(i + 2)];
                                 BSScript_Variable_Assign((unsigned long long*)dstSlot, (unsigned long long*)&elemVar.v);
                             }
                         }

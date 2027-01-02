@@ -2,6 +2,8 @@
 // Layout: types/TagField.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TagField.cpp.
 #include "types/UI_Text3.h"
+#include "msvc_std.h"
+#include "types/DebugText.h"
 #include "types/MemoryManager.h"
 #include "types/UI_element.h"
 #include "types/UI_tag.h"
@@ -14,17 +16,6 @@ struct MemoryManager;
 struct UI_element;
 struct UI_tag;
 
-namespace {
-// Struct_14160b470_str: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14160b470_str {
-    unsigned char _pad_0[0x18];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14160b470_str) == 0x20, "Struct_14160b470_str layout");
-}
-
-// Opaque_14160b470_prev: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14160b470_prev;
 struct Vec4 {
     float x, y, z, w;
 };
@@ -64,7 +55,7 @@ long long TagField::AddTaggedNode(char* str) {
     SKD_FN(14160b470);
     StrReset guard{str};  // src: GUESS (medium) (RAII guard that resets str on return)
     char* text = str;  // src: GUESS (medium) (C-string view of str, SSO when short)
-    if (((Struct_14160b470_str*)str)->capacity >= 0x10)
+    if (((msvc::String*)str)->capacity >= 0x10)
         text = *(char**)str;
     UI_tag* mem = (UI_tag*)MemoryManager::Instance().Allocate(0x68, 0, 0);  // src: GUESS (medium) (raw allocation for the node)
     unsigned long long nodeKey = (unsigned long long)mem;  // src: GUESS (low) (saved node address, later used as list value)
@@ -78,7 +69,7 @@ long long TagField::AddTaggedNode(char* str) {
     UI_tag_SetRect(node, &initVec);
     UI_Text3* subsystem = node->label;  // src: GUESS (low) (sub-object at node+0x58)
     if (subsystem->fontSize != *(float*)kFloat_60) {
-        Opaque_14160b470_prev* prev = (Opaque_14160b470_prev*)subsystem->debugText;  // src: GUESS (low) (previously held pointer, freed before reset)
+        DebugText* prev = subsystem->debugText;  // src: GUESS (low) (previously held pointer, freed before reset)
         if (prev)
             GRefCountNTSImpl_Release(prev);
         subsystem->debugText = 0;

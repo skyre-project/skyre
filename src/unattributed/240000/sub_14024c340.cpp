@@ -3,6 +3,7 @@
 // call sub_14106b580 on it; then walk p1's children (vtbl[3] node, arr +0x118, count u16 +0x122) recursively,
 // returning the first non-trivial result.
 #include "types/BSFadeNode.h"
+#include "types/NiNode.h"
 #include "skd_ints.h"
 #include "types/bhkNiCollisionObject.h"
 #include "global_names.h"  // global names
@@ -20,17 +21,6 @@ struct Struct_14024c340_entry {
 static_assert(sizeof(Struct_14024c340_entry) == 0x10, "Struct_14024c340_entry layout");
 }
 
-namespace {
-// Struct_14024c340_childHost: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14024c340_childHost {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14024c340_childHost) == 0x128, "Struct_14024c340_childHost layout");
-}
 extern "C" char DAT_143337690[];
 extern "C" void bhkNiCollisionObject_ForceNoSync(bhkNiCollisionObject* p);  // 14106b580
 
@@ -54,9 +44,9 @@ extern "C" void* sub_14024c340(BSFadeNode* self /* src: GUESS (low) */, BSFadeNo
             bhkNiCollisionObject_ForceNoSync(match);
         }
     }
-    Struct_14024c340_childHost* childHost = (Struct_14024c340_childHost*)((void* (*)(void*))(*(const BSFadeNode_vtbl**)self)->AsNode)(self);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+    NiNode* childHost = (NiNode*)((void* (*)(void*))(*(const BSFadeNode_vtbl**)self)->AsNode)(self);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (childHost != nullptr) {
-        unsigned short childCount = childHost->childCount;  // src: GUESS (medium)
+        unsigned short childCount = childHost->children.freeIdx;  // src: GUESS (medium)
         unsigned long long resultAcc = 0;  // src: GUESS (low)
         u64 byteOff = 0;  // src: GUESS (low)
         unsigned int idx = 0;  // src: GUESS (medium)
@@ -65,7 +55,7 @@ extern "C" void* sub_14024c340(BSFadeNode* self /* src: GUESS (low) */, BSFadeNo
                 if ((unsigned int)resultAcc == 1) {
                     return (void*)resultAcc;
                 }
-                lastResult = sub_14024c340((BSFadeNode*)(*(void***)((char*)childHost->children + byteOff)), ctx);  // src: GUESS (low)
+                lastResult = sub_14024c340((BSFadeNode*)(*(void***)((char*)childHost->children.data + byteOff)), ctx);  // src: GUESS (low)
                 resultAcc = (unsigned long long)(unsigned int)(unsigned long long)lastResult;
                 idx = idx + 1;
                 byteOff += 8;

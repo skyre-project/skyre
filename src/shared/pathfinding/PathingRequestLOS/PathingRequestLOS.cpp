@@ -198,7 +198,7 @@ __int64 PathingRequestLOS::Load(BSPathingStreamRead* ser /* src: FO4_PDB */ /* s
 }
 
 // sub_1404f8790  name: PathingRequestLOS::`scalar deleting destructor'  // src: LE_MAP (??_GPathingRequestLOS@@UAEPAXI@Z, matched by vtable slot 0x0 of PathingRequestLOS)
-// sub_1404f8790: teardown of sub-object at +0x108/+0x118 with refcount release at +0x100; optional free when flag bit0 set.
+// sub_1404f8790: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestLOS* PathingRequestLOS::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f8790);
     if (*(void**)&this->ignoreLocations) {

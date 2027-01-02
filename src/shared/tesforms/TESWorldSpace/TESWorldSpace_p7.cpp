@@ -2,6 +2,7 @@
 // Layout: types/TESWorldSpace.h
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with TESWorldSpace.cpp.
 #include "types/TESWorldSpace.h"
+#include "types/_nested.h"
 #include "types/TESDataHandler.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/TESObjectCELL.h"
@@ -77,13 +78,6 @@ struct Struct_140312f10_entry {
     unsigned char _pad_14[0x14];
     void* subEntry;                        // 28  src: GUESS (low)
     void* worldSpace;                        // 30  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140312f10_subEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140312f10_subEntry {
-    long long pointList;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
 };
 }
 extern "C" void TESRegionPoint_ctor(void*, float, float);  // 140259200
@@ -183,11 +177,11 @@ unsigned char TESWorldSpace::IsPointInBorderRegion(float* point /* src: GUESS (m
             unsigned flags = entry->flags;  // src: GUESS (medium) entry flag word
             // bit6 set, bit5 clear, and owned by self
             if (((flags >> 6) & 1) && !((flags >> 5) & 1) && entry->worldSpace == self) {
-                Struct_140312f10_subEntry* subEntry = (Struct_140312f10_subEntry*)entry->subEntry;  // src: GUESS (medium) sub-entry list
-                while (subEntry && subEntry->pointList) {
+                clib::BSSimpleList<void *>* subEntry = (clib::BSSimpleList<void *>*)entry->subEntry;  // src: GUESS (medium) sub-entry list
+                while (subEntry && subEntry->item) {
                     // sub_14025ad80 is BSPolygon2D::ContainsPoint
-                    char hit = TESRegionPointList_IsInsideRegion(subEntry->pointList, localPt);  // src: GUESS (low) per-sub-entry test
-                    subEntry = (Struct_140312f10_subEntry*)subEntry->next;
+                    char hit = TESRegionPointList_IsInsideRegion((long long)subEntry->item, localPt);  // src: GUESS (low) per-sub-entry test
+                    subEntry = subEntry->next;
                     if (hit) result = 1;
                 }
             }

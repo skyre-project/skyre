@@ -28,7 +28,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureActivateExecS
 }
 
 // sub_140457a20  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivateExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDialogueActivateExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// IBSTCreator<IProcedureTreeExecState> scalar deleting destructor: set vptr, optional sized delete.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureDialogueActivateExecState(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140457a20);
     *(char**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -48,7 +48,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureDialogueExecS
 }
 
 // sub_140457a80  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDoneExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureDoneExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>: set vtable, free if flag bit0.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureDoneExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457a80);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -59,7 +59,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureDoneExecState
 }
 
 // sub_140457ab0  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureEatExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureEatExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457ab0: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_140457ab0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureEatExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457ab0);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -79,7 +79,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureEscortExecSta
 }
 
 // sub_140457b10  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFindExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFindExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457b10: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vtable store, conditional free of 8 bytes)
+// sub_140457b10: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureFindExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140457b10);
     // Store the class vtable pointer first; the free below only happens when bit 0 of flags is set.
@@ -100,7 +100,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureFleeExecState
 }
 
 // sub_140457b70  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFlightGrabExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureFlightGrabExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457b70: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (sets vptr, optional sized free, returns this).
+// sub_140457b70: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureFlightGrabExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140457b70);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -119,7 +119,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureFollowExecSta
 }
 
 // sub_140457bd0  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureGuardExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureGuardExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457bd0: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (set vtbl; if (flags&1) free(this, 8)); returns this.
+// sub_140457bd0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureGuardExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140457bd0);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -130,7 +130,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureGuardExecStat
 }
 
 // sub_140457c00  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457c00: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vtable set, optional free of 8 bytes)
+// sub_140457c00: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureHoldPositionExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457c00);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;  // install the creator vtable
@@ -149,7 +149,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureHoverExecStat
 }
 
 // sub_140457c60  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>: set vtable, optionally free(this, 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureKeepAnEyeOnExecState(unsigned int flags) {
     SKD_FN(140457c60);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -159,7 +159,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureKeepAnEyeOnEx
 }
 
 // sub_140457c90  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureLockUnlockExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureLockUnlockExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457c90: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vptr set, optional sized free)
+// sub_140457c90: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureLockUnlockExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457c90);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -169,7 +169,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureLockUnlockExe
 }
 
 // sub_140457cc0  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureOrbitExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureOrbitExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457cc0: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, frees if flags&1.
+// sub_140457cc0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureOrbitExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457cc0);
     // Reset the vtable pointer before the optional free, as in the dtor.
@@ -191,7 +191,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedurePatrolExecSta
 }
 
 // sub_140457d20  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSandboxExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSandboxExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457d20: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, frees (size 8) if flags&1, returns this.
+// sub_140457d20: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureSandboxExecState(unsigned int flags) {
     SKD_FN(140457d20);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -201,7 +201,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureSandboxExecSt
 }
 
 // sub_140457d50  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSayExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSayExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>: set vtable, free if flag bit0 set.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureSayExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457d50);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -232,7 +232,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureSitSleepExecS
 }
 
 // sub_140457de0  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTravelExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTravelExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>: set vptr, optionally free with size 8, return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureTravelExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140457de0);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -242,7 +242,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureTravelExecSta
 }
 
 // sub_140457e70  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeRandomExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeRandomExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457e70: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, frees if flag bit0 set, returns this.
+// sub_140457e70: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureTreeRandomExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457e70);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -252,7 +252,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureTreeRandomExe
 }
 
 // sub_140457ed0  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeSequenceExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeSequenceExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457ed0: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vftable store, conditional free of 8 bytes)
+// sub_140457ed0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureTreeSequenceExecState(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140457ed0);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -263,7 +263,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureTreeSequenceE
 }
 
 // sub_140457f30  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457f30: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vtable store, optional sized free)
+// sub_140457f30: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureTreeSimultaneousExecState(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140457f30);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -295,7 +295,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureUseIdleMarker
 }
 
 // sub_140457ff0  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseMagicExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseMagicExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140457ff0: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, conditionally frees (size 8).
+// sub_140457ff0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureUseMagicExecState(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140457ff0);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -305,7 +305,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureUseMagicExecS
 }
 
 // sub_140458020  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140458020: scalar deleting dtor for IBSTCreator<IProcedureTreeExecState>; sets vptr, frees (size 8) if flag bit 0 set.
+// sub_140458020: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureUseWeaponExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458020);
     // Store the vtable pointer for this creator type.
@@ -317,7 +317,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureUseWeaponExec
 }
 
 // sub_140458050  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureWaitExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureWaitExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor thunk: set vtable, optionally free(this, 8) when flags&1.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureWaitExecState(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140458050);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
@@ -327,7 +327,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureWaitExecState
 }
 
 // sub_140458080  name: AutoRegisterFactory<BSTDerivedCreator<BGSProcedureWanderExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor'  // src: FO4_PDB (AutoRegisterFactory<BSTDerivedCreator<BGSProcedureWanderExecState,IProcedureTreeExecState>,BGSProcedureTreeExecStateFactory>::`scalar deleting destructor', vtable sim 0.73)
-// sub_140458080: IBSTCreator<IProcedureTreeExecState> scalar deleting dtor (vptr store, optional free of 8 bytes)
+// sub_140458080: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureWanderExecState(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140458080);
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;

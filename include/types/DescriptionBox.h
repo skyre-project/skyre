@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/UI_element.h"
 
+struct TagField;
 struct DescriptionBox;
 
 struct Struct_1415e8cb0;  // classhdr: method type
@@ -58,7 +59,7 @@ struct DescriptionBox : public UI_element {
     void* upButton;                           // 90  // src: GUESS (confidence: medium) (button at the top, shown when the text is scrolled down)
     uint8_t isUpHovered;                      // 98  std::uint8_t  // src: GUESS (confidence: medium) (set when the pointer hits the top button)
     unsigned char _pad_99[0x7];
-    void* tagField;                           // A0  // src: GUESS (confidence: medium) (row of tags laid out above the text)
+    TagField* tagField;                       // A0  // src: GUESS (confidence: medium) (row of tags laid out above the text)  // type src: EXE (the code stores or reads this class here)
     float scrollOffset;                       // A8  // src: GUESS (confidence: medium) (current animated scroll position, subtracted from the text top)
     float scrollFrom;                         // AC  // src: GUESS (confidence: medium) (position the scroll animation starts from)
     uint32_t scrollTo;                        // B0  std::uint32_t  // src: GUESS (confidence: medium) (target position of the scroll animation, step times size)

@@ -1,17 +1,8 @@
 // name: GFxFontData::GetGlyphBounds  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.765; declared GRect<float> & GFxFontData::GetGlyphBounds(unsigned int,GRect<float> *)const)
 // Computes a float rect (min/max x/y) for index a2 from a1's tables; a2==-1 uses virtual getters.
 #include "types/GFxFontData.h"
+#include "types/GRect_float.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e1a2d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e1a2d0_unk00 {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140e1a2d0_unk00) == 0x60, "Struct_140e1a2d0_unk00 layout");
-}
 
 namespace {
 // Struct_140e1a2d0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,17 +14,6 @@ struct Struct_140e1a2d0_base {
     unsigned short height;               // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1a2d0_base) == 0xC, "Struct_140e1a2d0_base layout");
-}
-
-namespace {
-// Struct_140e1a2d0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e1a2d0_out {
-    float left;                        // 00  src: GUESS (medium)
-    float top;                        // 04  src: GUESS (medium)
-    float right;                        // 08  src: GUESS (medium)
-    float bottom;                        // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e1a2d0_out) == 0x10, "Struct_140e1a2d0_out layout");
 }
 
 namespace {
@@ -51,19 +31,19 @@ static_assert(sizeof(Struct_140e1a2d0_self) == 0x60, "Struct_140e1a2d0_self layo
 }
 extern "C" void* sub_140e1a2d0(GFxFontData* fontData /* src: GUESS (medium) */, unsigned int glyphIndex /* src: GUESS (medium) */, void* outBounds /* src: GUESS (medium) */) {
     GFxFontData* self = fontData;
-    Struct_140e1a2d0_out* out = (Struct_140e1a2d0_out*)outBounds;
+    GRect_float* out = (GRect_float*)outBounds;
     if (glyphIndex == 0xFFFFFFFFu) {
         *(unsigned long long*)out = 0;
-        float r0 = (*(float (**)(void*))((Struct_140e1a2d0_unk00*)(*(void**)self))->unk50)(self);
-        out->right = r0 + out->left;
-        float r1 = (*(float (**)(void*, int))((Struct_140e1a2d0_unk00*)(*(void**)self))->unk58)(self, -1);
-        out->bottom = r1 + out->top;
+        float r0 = (*(float (**)(void*))&((GFxFontData_vtbl*)(*(void**)self))->vfA)(self);
+        out->Right = r0 + out->Left;
+        float r1 = (*(float (**)(void*, int))&((GFxFontData_vtbl*)(*(void**)self))->vfB)(self, -1);
+        out->Bottom = r1 + out->Top;
         return outBounds;
     }
     unsigned long long idx = glyphIndex;
     if (idx >= (unsigned long long)self->AdvanceTable_Size) {
         *(unsigned long long*)out = 0;
-        *(unsigned long long*)&out->right = 0;
+        *(unsigned long long*)&out->Right = 0;
         if (idx >= (unsigned long long)self->Glyphs_Size)
             return outBounds;
         char* obj = ((char**)self->Glyphs)[idx];
@@ -79,10 +59,10 @@ extern "C" void* sub_140e1a2d0(GFxFontData* fontData /* src: GUESS (medium) */, 
             return outBounds;
         if (v[3] < v[1])
             return outBounds;
-        out->left = v[0];
-        out->top = v[1];
-        out->right = (v[2] - v[0]) + v[0];
-        out->bottom = (v[3] - v[1]) + v[1];
+        out->Left = v[0];
+        out->Top = v[1];
+        out->Right = (v[2] - v[0]) + v[0];
+        out->Bottom = (v[3] - v[1]) + v[1];
         return outBounds;
     }
     Struct_140e1a2d0_base* base = (Struct_140e1a2d0_base*)(&((unsigned int*)self->AdvanceTable)[3 * idx]);
@@ -92,10 +72,10 @@ extern "C" void* sub_140e1a2d0(GFxFontData* fontData /* src: GUESS (medium) */, 
         x3 = base->advance;
     float x2 = (float)base->height / c;
     float x1 = (float)base->left / c;
-    out->left = x1;
-    out->right = x1 + x3;
+    out->Left = x1;
+    out->Right = x1 + x3;
     float x0 = (float)base->top / c;
-    out->top = x0;
-    out->bottom = x0 + x2;
+    out->Top = x0;
+    out->Bottom = x0 + x2;
     return outBounds;
 }

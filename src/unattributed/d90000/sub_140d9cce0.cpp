@@ -5,15 +5,6 @@
 #include "types/GFxEditTextCharacter.h"
 
 namespace {
-// Struct_140d9cce0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d9cce0_unk118 {
-    unsigned char _pad_0[0x180];
-    void* editorKit;  // 180  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d9cce0_unk118) == 0x188, "Struct_140d9cce0_unk118 layout");
-}
-
-namespace {
 // Struct_140d9cce0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9cce0_result {
     unsigned char _pad_0[0x25E0];
@@ -36,7 +27,7 @@ extern "C" long long sub_140d9cce0(GFxEditTextCharacter* self /* src: GUESS (hig
         long long size = StyledText_GetTextLength(owner);  // src: GUESS (medium)
         if (size < rangeEnd) rangeEnd = size;
         if (size < rangeStart) rangeStart = size;
-        GFxTextEditorKit_SetSelection(((Struct_140d9cce0_unk118*)self->textDocView)->editorKit, rangeStart, rangeEnd);
+        GFxTextEditorKit_SetSelection(((GFxTextDocView*)self->textDocView)->pEditorKit, rangeStart, rangeEnd);
         result = (Struct_140d9cce0_result*)((long long (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
         if (result)
             result->flags |= 0x400u;

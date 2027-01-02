@@ -102,7 +102,6 @@ extern "C" void TESLeveledList_Revert(char* a, char* b);  // 1401ea6f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140271210  name: TESLevCharacter::TESLevCharacter  // src: LE_MAP (??0TESLevCharacter@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// TESLevCharacter ctor: base ctors at +0/+0x30/+0x58, vptr stores, byte +0x1a=0x2c, then sub_1401e60b0(this,1).
 TESLevCharacter* TESLevCharacter::Construct_140271210() {
     SKD_FN(140271210);
     this->TESBoundAnimObject::Construct();

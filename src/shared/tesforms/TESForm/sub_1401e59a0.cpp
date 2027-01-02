@@ -1,22 +1,33 @@
 // name: TESForm::LookupByEditorID  // src: GUESS (confidence: medium) (null-checks a string key, then does a locked table lookup and returns the found value)
 // sub_1401e59a0: null-checked keyed lookup under lock 0x1421a3ca0; returns out value or 0
-#include <windows.h>
+#include "types/TESForm.h"
+#include "skd_ints.h"
 #include "global_names.h"  // global names
+#include <windows.h>
 
-extern "C" char DAT_1421a3ca0[];
-extern "C" char* DAT_1421a3c60;
-extern "C" bool FindByFixedStringKey(void* self, void* key, void* out);  // 1401e7bf0
+extern "C" bool FindByFixedStringKey(void* self, void* key, void* out) throw(...);  // 1401e7bf0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
+extern "C" long long DAT_1421a3c60;
+extern "C" char DAT_1421a3ca0[];
 
-extern "C" long long sub_1401e59a0(const char** keyPtr /* src: GUESS (medium) */) throw(...) {
-    long long outValue = 0;  // src: GUESS (medium)
-    // bail out if the key is null, points at null, or the lookup table is missing
-    if (!(*keyPtr) || !*(char*)(*keyPtr) || !TESForm_pAllFormsByEditorID)
-        return 0;
-    BSReadWriteLock_LockForRead(TESForm_AllFormsEditorIDMapLock);
-    // FindByFixedStringKey(table, key, &out)
-    FindByFixedStringKey(TESForm_pAllFormsByEditorID, (void*)*keyPtr, &outValue);  // src: GUESS (low)
-    BSReadWriteLock_UnlockForRead(TESForm_AllFormsEditorIDMapLock);
-    return outValue;  // src: GUESS (low)
+namespace {
+// Scoped read lock on the form table (BSReadWriteLock::LockForRead / UnlockForRead).
+struct LockGuard {
+    void* p;
+    explicit LockGuard(void* l) : p(l) { BSReadWriteLock_LockForRead(p); }
+    ~LockGuard() { BSReadWriteLock_UnlockForRead(p); }
+};
+}
+
+extern "C" TESForm* sub_1401e59a0(s64* nameRef /* src: GUESS (low) */) throw(...) {
+    TESForm* found = 0;  // src: GUESS (medium) out-param of the lookup
+    // Bail out if the name is missing/empty or the lookup table is not initialised.
+    if (!*nameRef || !*(char*)(*nameRef) || !TESForm_pAllFormsByEditorID)
+        return nullptr;
+    {
+        LockGuard g(TESForm_AllFormsEditorIDMapLock);
+        FindByFixedStringKey((char*)TESForm_pAllFormsByEditorID, (void*)*nameRef, &found);
+    }
+    return found;
 }

@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include "types/NiRefObject.h"
 #include <windows.h>
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/MagicItem.h"
 #include "types/InventoryEntryData.h"
@@ -67,18 +69,6 @@ extern "C" char DAT_141953718[];
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_140835d50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140835d50_this {
-    unsigned char _pad_0[0x2C];
-    unsigned int targetHandle;  // 2C  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    char* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
-    char* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
-};
-}
-namespace {
 // Struct_140835d50_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140835d50_item {
     unsigned char _pad_0[0x1B0];
@@ -88,28 +78,14 @@ struct Struct_140835d50_item {
 // Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086afe0_params;
 namespace {
-// Struct_140835d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140835d50_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int storageOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-}
-namespace {
 // Struct_140835d50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140835d50_table {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTable map;          // 00
     void* storage;                        // 30  src: GUESS (medium)
 };
 }
 extern "C" bool CombatController_IsFleeing(char* a);  // 140561300
-extern "C" double CombatUtilities_CalculateItemMaxRange(Actor* self, TESBoundObject* a, Opaque_14086afe0_params* b);
+extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* self, TESBoundObject* a, Opaque_14086afe0_params* b);
 extern "C" bool CombatMagicCaster_CheckCost(char* a1, char** a2);  // 140833660
 namespace {
 struct HRef {
@@ -150,11 +126,11 @@ unsigned int CombatMagicCasterDisarm::CheckStartCast_140835fb0(CombatController*
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)MagicDisarmRestrictionTimerKey);
 
     float* timerValues;  // src: GUESS (medium) (pair of floats read from the table)
-    char* buckets = (char*)scatterTable->mapEntries;
+    char* buckets = (char*)scatterTable->map.entries;
     if (buckets) {
-        Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->mapCapacity - 1)));
+        Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->map.capacity - 1)));
         if (entry->next != nullptr) {
-            char* sentinel = (char*)scatterTable->mapSentinel;
+            char* sentinel = (char*)scatterTable->map.sentinel;
             do {
                 if ((char*)entry->key == MagicDisarmRestrictionTimerKey) {
                     timerValues = (float*)((char*)scatterTable->stackBuffer + entry->valueOffset);
@@ -259,21 +235,12 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
     if (!CombatController_IsFleeing((char*)self)) {
         Struct_140835d50_table* table = (Struct_140835d50_table*)*(char**)&self->itemScore;  // src: GUESS (medium)
         s64 defaultVal = 0;  // src: GUESS (medium)
-        unsigned hashKey;  // src: GUESS (medium)
-        ((void (*)(unsigned* out, void* key))BSCRC32_CRC_8Bytes)(&hashKey, MagicDisarmRestrictionTimerKey);
         float* entry = 0;  // src: GUESS (medium)
-        char* buckets = (char*)table->buckets;  // src: GUESS (medium)
-        if (buckets) {
-            Struct_140835d50_node* node = (Struct_140835d50_node*)(buckets + 0x18ull * (hashKey & (table->mapCapacity - 1)));  // src: GUESS (medium)
-            bool atEnd = node->next == nullptr;  // src: GUESS (medium)
-            while (!atEnd) {
-                if (node->key == MagicDisarmRestrictionTimerKey) {
-                    entry = (float*)((char*)table->storage + node->storageOffset);
-                    break;
-                }
-                node = (Struct_140835d50_node*)node->next;
-                atEnd = (char*)node == (char*)table->sentinel;
-            }
+        unsigned int found;
+        // the address of the key object is the key, not the text in it
+        const uint64_t timerKey = (uint64_t)MagicDisarmRestrictionTimerKey;
+        if (hash_map::TableOf<uint64_t, uint32_t>(table->map).Find(timerKey, found)) {
+            entry = (float*)((char*)table->storage + found);
         }
         if (!entry) {
             defaultVal = 0;
@@ -283,16 +250,16 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
             MagicItem* /* src: FO4_PDB */ target = owner->GetMagic();  // src: GUESS (low)
             HSrc src1;  // src: GUESS (medium)
             if (target->GetDelivery()) {
-                if (((Struct_140835d50_this*)self)->cacheCount) {
-                    src1.p = ((Struct_140835d50_this*)self)->cachedTarget;
+                if (((CombatController*)self)->cacheCount) {
+                    src1.p = (char *)((CombatController*)self)->cachedTarget;
                     src1.h = 0;
                 } else {
-                    src1.h = ((Struct_140835d50_this*)self)->targetHandle;
+                    src1.h = ((CombatController*)self)->targetHandle;
                     src1.p = 0;
                 }
             } else {
-                if (((Struct_140835d50_this*)self)->cacheCount) {
-                    src1.p = ((Struct_140835d50_this*)self)->cachedAttacker;
+                if (((CombatController*)self)->cacheCount) {
+                    src1.p = (char *)((CombatController*)self)->cachedAttacker;
                     src1.h = 0;
                 } else {
                     src1.h = self->itemSlot.unk08;
@@ -310,8 +277,8 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
             }
             if (handle && handle->GetDisarmableWeapon()) {
                 HSrc src2;  // src: GUESS (medium)
-                if (((Struct_140835d50_this*)self)->cacheCount) {
-                    src2.p = ((Struct_140835d50_this*)self)->cachedAttacker;
+                if (((CombatController*)self)->cacheCount) {
+                    src2.p = (char *)((CombatController*)self)->cachedAttacker;
                     src2.h = 0;
                 } else {
                     src2.h = self->itemSlot.unk08;
@@ -323,8 +290,8 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&src2.h, &ref2.p);
                 if (CombatMagicCaster_CheckCost((char*)self, (char**)owner) && ((bool (*)(char* a1, char* a2, char** a3))CombatMagicCaster_CheckTargetValid_33780)((char*)self, (char*)handle, (char**)owner)) {
                     TESBoundObject* magicVal = handle->GetCurrentWeapon(0);  // src: GUESS (low)
-                    double value = CombatUtilities_CalculateItemMaxRange(handle, magicVal, 0);  // src: GUESS (low)
-                    result = (fCombatMagicDisarmDistance + (float)value) > ((Struct_140835d50_item*)self->item)->targetDistance;
+                    float weaponRange = CombatUtilities_CalculateItemMaxRange(handle, magicVal, 0);  // src: GUESS (low)
+                    result = (fCombatMagicDisarmDistance + weaponRange) > ((Struct_140835d50_item*)self->item)->targetDistance;
                 }
             }
         }

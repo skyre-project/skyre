@@ -26,7 +26,7 @@ ExtraPromotedRef* ExtraPromotedRef::Construct() {
 }
 
 // sub_14017d670  name: ExtraPromotedRef::~ExtraPromotedRef  // src: COMMONLIB (vtable slot 0x0: ~ExtraPromotedRef() override)
-// BSExtraData-style deleting dtor: release holder at +0x10, clear +0x20, reset vtable, free if flags&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraPromotedRef* ExtraPromotedRef::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d670);
     char* tailField;  // src: GUESS (low)

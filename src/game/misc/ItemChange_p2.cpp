@@ -127,14 +127,6 @@ extern "C" long long* ExtraDataList_dtor_c6f30(void* o, unsigned int x);  // 140
 extern "C" void ExtraDataList_dtor_57470(void* o);  // 140157470
 extern "C" void operator_delete_sized(void* o, unsigned long long sz);  // 1415a743c
 namespace {
-// Struct_140228b40_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140228b40_obj_2 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140228b40_obj_2) == 0x20, "Struct_140228b40_obj_2 layout");
-}
-namespace {
 // Struct_140228b40_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140228b40_obj {
     unsigned char _pad_0[0x108];
@@ -188,14 +180,6 @@ struct Struct_14022a010_ret {
     char fixedSoul;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14022a010_ret) == 0x109, "Struct_14022a010_ret layout");
-}
-namespace {
-// Struct_14022a010_newHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14022a010_newHead {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14022a010_newHead) == 0x10, "Struct_14022a010_newHead layout");
 }
 extern "C" BaseExtraList* ExtraDataList_ctor(void* self /* src: GUESS (medium) */);  // 140157420
 extern "C" int ExtraDataList_GetSoul(void* self /* src: GUESS (medium) */);  // 140164980
@@ -487,7 +471,7 @@ unsigned int ItemChange::GetSoulLevel() {
     }
     Struct_140228b40_obj* obj = (Struct_140228b40_obj*)pair->unk00;  // src: GUESS (medium) first slot of the pair
     if (obj) {
-        if (*(((Struct_140228b40_obj_2*)obj)->formType) == 0x34)
+        if (*(((unsigned char*)&((TESForm*)obj)->formType)) == 0x34)
             return obj->soulLevel;
     }
     return result;
@@ -520,37 +504,37 @@ bool ItemChange::HasUniqueID() {
 // Walks a singly-linked list of handles at entry[1], calling sub_140164980 on each; allocates/inserts nodes as needed and forwards to sub_140160a60.
 long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(14022a010);
-    Struct_14022a010_newHead* entry /* src: GUESS (medium) */ = (Struct_14022a010_newHead*)this;
+    ItemChange* entry /* src: GUESS (medium) */ = this;
     Struct_14022a010_ret* ret;  // src: GUESS (high)
-    Struct_14022a010_newHead* node;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* node;  // src: GUESS (medium)
     long long item;  // src: GUESS (medium)
     BaseExtraList* block;  // src: GUESS (medium)
     long long handle;  // src: GUESS (medium)
-    Struct_14022a010_newHead* head;  // src: GUESS (medium)
+    clib::BSSimpleList<ExtraDataList*>* head;  // src: GUESS (medium)
     long long* newNode;  // src: GUESS (medium)
-    Struct_14022a010_newHead* newHead;  // src: GUESS (medium)
-    ret = (Struct_14022a010_ret*)entry->item;
-    if (!entry->item || ret->formType != 0x34 || !ret->fixedSoul) {
-        node = (Struct_14022a010_newHead*)entry->next;
+    clib::BSSimpleList<ExtraDataList*>* newHead;  // src: GUESS (medium)
+    ret = (Struct_14022a010_ret*)entry->unk00;
+    if (!entry->unk00 || ret->formType != 0x34 || !ret->fixedSoul) {
+        node = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;
         if (node)
             goto LABEL_31;
-        node = (Struct_14022a010_newHead*)MemoryManager::Instance().Allocate(0x10, 0, 0);
+        node = (clib::BSSimpleList<ExtraDataList*>*)MemoryManager::Instance().Allocate(0x10, 0, 0);
         if (node) {
             node->item = 0;
             node->next = 0;
         } else {
             node = 0;
         }
-        entry->next = (long long)node;
+        entry->extraLists = (void *)(long long)node;
         if (node) {
         LABEL_31:
             do {
-                item = node->item;
+                item = (long long)node->item;
                 if (!item)
                     break;
                 if (!ExtraDataList_GetSoul((void*)item))
                     return ExtraDataList_SetSoul((void*)item, flags);
-                node = (Struct_14022a010_newHead*)node->next;
+                node = node->next;
             } while (node);
         }
         block = (BaseExtraList*)MemoryManager::Instance().Allocate(0x20, 0, 0);
@@ -559,22 +543,22 @@ long long ItemChange::SetSoul(unsigned int flags /* src: GUESS (low) */) {
         else
             handle = 0;
         ret = (Struct_14022a010_ret*)ExtraDataList_SetSoul((void*)handle, flags);  // src: GUESS (low)
-        head = (Struct_14022a010_newHead*)entry->next;
+        head = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;
         if (handle) {
             if (head->item) {
                 newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);
-                newHead = (Struct_14022a010_newHead*)newNode;
+                newHead = (clib::BSSimpleList<ExtraDataList*>*)newNode;
                 if (newNode) {
-                    *newNode = head->item;
+                    *newNode = (long long)head->item;
                     newNode[1] = 0;
                 } else {
                     newHead = 0;
                 }
                 ret = (Struct_14022a010_ret*)head->next;
-                newHead->next = (long long)ret;
-                head->next = (long long)newHead;
+                newHead->next = (clib::BSSimpleList<ExtraDataList*>*)ret;
+                head->next = newHead;
             }
-            head->item = handle;
+            head->item = (ExtraDataList*)handle;
         }
     }
     return (long long)ret;  // src: GUESS (low)

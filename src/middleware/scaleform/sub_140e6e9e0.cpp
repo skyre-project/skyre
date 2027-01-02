@@ -1,6 +1,7 @@
 // name: GFxFontCacheManagerImpl::Clear  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.656, 1 matched callees agree; declared void GFxFontCacheManagerImpl::Clear(void))
 // sub_140e6e9e0: Scaleform render-state reset under its critical section; releases pooled blocks, per-key hash tables and the node list.
 #include "types/GFxFontCacheManagerImpl.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -30,26 +31,10 @@ struct Struct_ClearAndFree_t {
 }
 
 namespace {
-// Struct_140e6e9e0_tabSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e6e9e0_tabSlot {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140e6e9e0_t_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6e9e0_t_el {
     void* fontResource;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
-};
-}
-
-namespace {
-// Struct_140e6e9e0_it: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e6e9e0_it {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -59,16 +44,6 @@ struct Struct_140e6e9e0_it_el {
     unsigned char _pad_0[0x10];
     unsigned char nextIndex[0x8];  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140e6e9e0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6e9e0_t {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;                    // 08  src: GUESS (medium)
-    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6e9e0_t) == 0x18, "Struct_140e6e9e0_t layout");
 }
 
 extern "C" void GFxFontCacheManagerImpl_InvalidateAll(char* self);  // 140e6ff00
@@ -118,7 +93,7 @@ extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* cache /* src: GUESS (low)
     cache->freeBatchPackages = 0;
     void** it = 0;
     if ((*tabSlot)) {
-        unsigned long long cnt = ((Struct_140e6e9e0_tabSlot*)(*tabSlot))->sizeMask;
+        unsigned long long cnt = ((GHashSetBase__TableType*)(*tabSlot))->SizeMask;
         unsigned long long* m = (unsigned long long*)((char*)*tabSlot + 0x10);
         do {
             if (*m != 0xFFFFFFFFFFFFFFFEULL) break;
@@ -128,10 +103,10 @@ extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* cache /* src: GUESS (low)
         it = tabSlot;
     }
     while (it) {
-        Struct_140e6e9e0_t* t = (Struct_140e6e9e0_t*)*it;
-        if (!t || (long long)idx > t->sizeMask) break;
+        GHashSetBase__TableType* t = (GHashSetBase__TableType*)*it;
+        if (!t || (long long)idx > ((long long)t->SizeMask)) break;
         GFxFontResource_RemoveDisposeHandler(((Struct_140e6e9e0_t_el*)((Struct_140e6e9e0_t_h*)t)->entries)[idx].fontResource, &cache->FontDisposer);
-        unsigned long long cnt = ((Struct_140e6e9e0_it*)(*it))->sizeMask;
+        unsigned long long cnt = ((GHashSetBase__TableType*)(*it))->SizeMask;
         if ((long long)idx <= (long long)cnt && ++idx <= cnt) {
             unsigned long long* m = (unsigned long long*)&((Struct_140e6e9e0_it_el*)(*it))[idx].nextIndex[0];
             do {

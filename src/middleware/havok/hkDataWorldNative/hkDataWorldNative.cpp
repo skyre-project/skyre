@@ -1,6 +1,7 @@
 // hkDataWorldNative: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkDataWorldNative.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkReferencedObject.h"
 #include <windows.h>
 #include "types/hkDataWorldNative.h"
 #include "types/hkMemoryAllocator.h"
@@ -15,15 +16,6 @@ struct Struct_140c64120_v5 {
     char* world;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c64120_v5) == 0x28, "Struct_140c64120_v5 layout");
-}
-
-namespace {
-// Struct_140c644a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c644a0_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c644a0_v7) == 0xA, "Struct_140c644a0_v7 layout");
 }
 
 namespace {
@@ -180,8 +172,8 @@ void* hkDataWorldNative::findClass(void* name /* name src: FO4_PDB */) {
 char* hkDataWorldNative::findObject(char* refOut /* src: GUESS (high) */, char* handle) {
     SKD_FN(140c644a0);
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Struct_140c644a0_v7* memory = (Struct_140c644a0_v7*)((hkMemoryAllocator*)(char*)Value->heap)->blockAlloc(0x28);
-    memory->memSize = 0x28;
+    hkReferencedObject* memory = (hkReferencedObject*)((hkMemoryAllocator*)(char*)Value->heap)->blockAlloc(0x28);
+    memory->memSizeAndFlags = 0x28;
     void* dataObjectNative = hkDataObjectNative_ctor((void**)memory, (void**)handle, (char*)this);
     hkRefPtr_ctor(refOut, (char*)dataObjectNative);
     return refOut;

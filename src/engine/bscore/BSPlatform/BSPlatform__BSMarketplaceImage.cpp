@@ -1,6 +1,7 @@
 // BSPlatform__BSMarketplaceImage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPlatform__BSMarketplaceImage.h
 #include "types/MemoryManager.h"
+#include "types/BSPlatform__BSAsyncRequestBase.h"
 #include "types/BSPlatform__BSMarketplaceImage.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -8,15 +9,6 @@
 #include <new>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412ea910_asyncReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ea910_asyncReq {
-    unsigned char _pad_0[0x48];
-    unsigned char callback[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ea910_asyncReq) == 0x50, "Struct_1412ea910_asyncReq layout");
-}
 
 namespace {
 // Struct_1412ea910_chunk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -193,11 +185,11 @@ __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* s
 
             result = dlResult.handle;
             if (result != -1) {
-                Struct_1412ea910_asyncReq* asyncReq = (Struct_1412ea910_asyncReq*)MemoryManager_Allocate_0b9f0(0x88);  // src: GUESS (medium) async request object
+                BSPlatform__BSAsyncRequestBase* asyncReq = (BSPlatform__BSAsyncRequestBase*)MemoryManager_Allocate_0b9f0(0x88);  // src: GUESS (medium) async request object
                 if (asyncReq) {
                     BSAsyncRequestBase_ctor((void**)asyncReq, &dlResult);
                     *(void**)asyncReq = vtbl_141ad47d8;
-                    StdFunc* dstFn = (StdFunc*)&asyncReq->callback;  // src: GUESS (medium) callback slot inside request
+                    StdFunc* dstFn = (StdFunc*)&asyncReq->unk48;  // src: GUESS (medium) callback slot inside request
                     dstFn->impl = nullptr;
                     void* srcImpl = doneCallback->impl;  // src: GUESS (medium) callback implementation
                     if (srcImpl) {

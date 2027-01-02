@@ -125,21 +125,7 @@ extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);
 extern "C" char DAT_141b59bf0[];
 extern "C" char DAT_1417fca00[];
 extern "C" char DAT_1417f5da0[];
-namespace {
-// Struct_14156d9e0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14156d9e0_out {
-    void* handle;  // 00  src: GUESS (low) (field of NiString)
-};
-static_assert(sizeof(Struct_14156d9e0_out) == 0x8, "Struct_14156d9e0_out layout");
-}
 extern "C" char DAT_141b58508[];
-namespace {
-// Struct_14156da90_outStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14156da90_outStr {
-    void* handle;  // 00  src: GUESS (low) (field of NiString)
-};
-static_assert(sizeof(Struct_14156da90_outStr) == 0x8, "Struct_14156da90_outStr layout");
-}
 extern "C" char DAT_141b4b3d0[];
 extern "C" char DAT_141b4b3e0[];
 namespace {
@@ -850,7 +836,7 @@ void** NiString::FromFloat(void* outStr__p, float value /* src: GUESS (medium) *
 // static
 void** NiString::FromInt(void* out__p, int value /* src: GUESS (medium) */) {
     SKD_FN(14156d9e0);
-    Struct_14156d9e0_out* out /* src: GUESS (high) */ = (Struct_14156d9e0_out*)out__p;
+    NiString* out /* src: GUESS (high) */ = (NiString*)out__p;
     char fmtBuf[0x20];  // src: GUESS (medium) stack buffer for the formatted int
     SafeSprintf(fmtBuf, 0x20, str_D_2, value);
     u64 len = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium) strlen of fmtBuf
@@ -878,7 +864,7 @@ void** NiString::FromInt(void* out__p, int value /* src: GUESS (medium) */) {
 // static
 void** NiString::FromPoint3(void* outStr__p, const float* vec /* src: GUESS (medium) */) {
     SKD_FN(14156da90);
-    Struct_14156da90_outStr* outStr /* src: GUESS (medium) */ = (Struct_14156da90_outStr*)outStr__p;
+    NiString* outStr /* src: GUESS (medium) */ = (NiString*)outStr__p;
     char acString[128] /* name src: FO4_PDB */;  // name was: text (GUESS medium) formatted "(x, y, z)" buffer
     double x = vec[0];  // src: GUESS (medium) x component widened for varargs
     double y = vec[1];  // src: GUESS (medium) y component widened for varargs
@@ -1377,7 +1363,7 @@ unsigned long long* NiString::sub_14156e0a0(char appendChar /* src: GUESS (mediu
 // sub_14156e950  name: NiString::CopyOnWrite  // src: FO4_PDB (order: between 14156e630 and 14156f970; same size, bytes alike, no other candidate close; FO4 size 80, here 80)
 void NiString::CopyOnWrite(char force /* src: GUESS (medium) */) {
     SKD_FN(14156e950);
-    NiString* slot /* src: GUESS (medium) */ = (NiString*)this;
+    NiString* slot /* src: GUESS (medium) */ = this;
     char* obj = (char*)slot->handle;  // src: GUESS (medium)
     if ((obj && *(unsigned long long*)(obj - 0x10) > 1) || force) {
         slot->handle = ((void* (*)(void* a))NiString_AllocateAndCopyHandle)(obj);

@@ -38,7 +38,9 @@ struct BGSRefAlias : public BGSBaseAlias {
 
     // flat union member was: const BGSRefAlias_vtbl* vtbl;                 // classhdr: vtable access
 
-    unsigned char fillData[0x18];                      // 28  GenericFillData
+    unsigned char fillData[0x8];              // 28
+    void* forcedRefType;                      // 30  src: GUESS (confidence: low) (the name its methods used for it)
+    void* unk38;                              // 38  src: SHAPE (as its methods read it)
     TESCondition* conditions;                 // 40
 
     // ---- class methods (classhdr.py) ----

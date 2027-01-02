@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140fdb980_volume_el) == 0x10, "Struct_140fdb980_volu
 extern "C" char BSOcclusionShape_TestLineSegmentAllPlanes(float* p, float* q, float* plane, Struct_140fdb980* a1);
 // 140fdb830
 namespace {
-inline float sqrt_ss(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+inline float sqrt_ss(float x) { return sqrtf(x); }
 
 // true when the segment from corner `from` to corner `to` is outside the volume
 bool edgeOutside(char* volume /* src: GUESS (high) */, float* quad /* src: GUESS (high) */, unsigned from, unsigned to,

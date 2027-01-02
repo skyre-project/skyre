@@ -97,7 +97,7 @@ struct Mem {
 }
 
 // sub_1401e7780  name: BSVMLoadTask::`scalar deleting destructor'  // src: LE_MAP (??_GBSVMLoadTask@@UAEPAXI@Z, matched by vtable slot 0x0 of BSVMLoadTask)
-// sub_1401e7780: call sub_140fc26b0((BSTask*)a1); if (a2 & 1) sub_1415a743c(a1, 0x38); return a1
+// sub_1401e7780: Destroys the object; the caller's flag says whether its memory is freed too.
 BSVMLoadTask* BSVMLoadTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401e7780);
     BSTask_dtor_c26b0(this);

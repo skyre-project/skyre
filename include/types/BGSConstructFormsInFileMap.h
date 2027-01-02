@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct BGSConstructCellBlocksMap;
 struct TESForm;  // classhdr: method type
 struct TESObjectCELL;  // classhdr: method type
 struct Actor;  // classhdr: method type
@@ -22,7 +23,8 @@ struct BGSConstructFormsInFileMap {
     void* formTypeMapSentinel;               // 18  // src: GUESS (confidence: medium) (bucket chain walk stops when it reaches this pointer)
     unsigned char _pad_20[0x8];
     void* formTypeMapEntries;                // 28  // src: GUESS (confidence: medium) (base of the 24-byte bucket entries searched by hashed form type)
-    unsigned char _pad_30[0x10];
+    BGSConstructCellBlocksMap* interiorCells; // 30  src: FO4_PDB (confidence: medium) BGSConstructFormsInFileMap::pInteriorCells
+    void* worldSpaces;                        // 38  src: FO4_PDB (confidence: medium) BGSConstructFormsInFileMap::pWorldSpaces
     uint32_t count;                          // 40  // src: FO4_PDB (confidence: high) BGSConstructFormsInFileMap::iCount (incremented once for each form added in AddForm in both games)
 };
 static_assert(offsetof(BGSConstructFormsInFileMap, count) == 0x40, "BGSConstructFormsInFileMap layout");

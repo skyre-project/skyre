@@ -37,32 +37,6 @@
 #include "types/Struct_140464650.h"
 #include "ni_point_copy.h"
 
-namespace {
-// Struct_1407bd8d0_ob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bd8d0_ob {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407bd8d0_ob) == 0x78, "Struct_1407bd8d0_ob layout");
-}
-
-namespace {
-// Struct_1407bdce0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bdce0_obj {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1407bdce0_obj) == 0x78, "Struct_1407bdce0_obj layout");
-}
-
-namespace {
-// Struct_1407bda30_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bda30_v17 {
-    unsigned char _pad_0[0xC8];
-    unsigned int stateFlags;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bda30_v17) == 0xCC, "Struct_1407bda30_v17 layout");
-}
 struct TESDataHandler;
 extern "C" char* DAT_1421a05d0;
 extern "C" float DAT_14185c194;
@@ -704,7 +678,7 @@ void SandBoxActorPackageData::InitLocation(Actor* actor /* src: GUESS (medium) *
     }
     {
         Ref obj(dst);  // src: GUESS (medium)
-        Struct_1407bd8d0_ob* ob = (Struct_1407bd8d0_ob*)obj.p;  // src: GUESS (medium)
+        TESObjectREFR* ob = (TESObjectREFR*)obj.p;  // src: GUESS (medium)
         if (ob) {
             if (((ExtraDataList*)((BaseExtraList*)&ob->extraList))->GetLinkedRef(0)) {
                 this->nextLocationTime = 0;
@@ -758,9 +732,9 @@ bool SandBoxActorPackageData::UpdateIsActorAtLocation(TESObjectREFR* reference, 
             value = kFloat_20;
             flag = true;
         } else {
-            Struct_1407bda30_v17* targetActor = (Struct_1407bda30_v17*)((object->formType == 0x3E) ? ((char*)object) : nullptr);
+            Actor* targetActor = (Actor*)((object->formType == 0x3E) ? ((char*)object) : nullptr);
             if (targetActor) {
-                if ((targetActor->stateFlags & 0x3C000) == 0x1C000) {
+                if ((targetActor->actorState1.lifeState & 0x3C000) == 0x1C000) {
                     value = kFloat_90;
                     flag = false;
                 } else {
@@ -824,7 +798,7 @@ bool SandBoxActorPackageData::MoveToNextLocation() {
     RefG20 fetchedRef;  // src: GUESS (medium)
     fetchedRef.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&this->locationHandle, (TESObjectREFR**)&fetchedRef.p);
-    Struct_1407bdce0_obj* obj = (Struct_1407bdce0_obj*)fetchedRef.p;  // src: GUESS (medium)
+    TESObjectREFR* obj = (TESObjectREFR*)fetchedRef.p;  // src: GUESS (medium)
     if (obj != 0 && this->nextLocationTime != 0xffffffffu && this->nextLocationTime < appTimer) {
         TESObjectREFR* replacement = ((ExtraDataList*)((BaseExtraList*)&obj->extraList))->GetLinkedRef(0);  // src: GUESS (medium)
         if (replacement != 0 && ((char*)replacement) != (char*)obj) {
@@ -1315,7 +1289,7 @@ void SandBoxActorPackageData::SaveGame_1407bf320(BGSSaveGameBuffer* buf) {
     SaveData(buf, &this->unk48[0], 4, 4, 0);
     SaveData(buf, &this->targetMarkerIndex, 1, 1, 0);
 
-    unsigned int diff = (*(unsigned int*)&appTimer) - this->unk58;
+    unsigned int diff = (*(unsigned int*)&appTimer) - this->previousUntil;
     SaveData(buf, &diff, 4, 4, 0);
 
     SaveData(buf, &this->scheduledActivityDay, 4, 4, 0);

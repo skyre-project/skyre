@@ -1,6 +1,7 @@
 // ArrowProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ArrowProjectile.h
 #include "types/FixedStrings.h"
+#include "types/Projectile__LaunchData.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "ref_handle.h"
@@ -36,16 +37,6 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-namespace {
-// Struct_1407ddd60_src: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1407ddd60_src {
-    unsigned char _pad_0[0x80];
-    void* enchantItem;                        // 80  src: GUESS (medium)
-    void* poison;                        // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ddd60_src) == 0x90, "Struct_1407ddd60_src layout");
-}
-
 
 namespace {
 // Struct_1407ddec0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -57,20 +48,8 @@ static_assert(sizeof(Struct_1407ddec0_DAT_143254a78) == 0x30, "Struct_1407ddec0_
 }
 
 namespace {
-// Struct_1407de270_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407de270_found {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407de270_found) == 0xF8, "Struct_1407de270_found layout");
-}
-
-namespace {
 struct Struct_1407de340_v16;
 }
-
-// Opaque_1407ddd60_shooter: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407ddd60_shooter;
 
 // Opaque_1407de190_alchemy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407de190_alchemy;
@@ -219,7 +198,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" float sub_14041fba0(float x);
 
 // sub_1407ddd00  name: ArrowProjectile::ArrowProjectile  // src: LE_MAP (??0ArrowProjectile@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407ddd00: ArrowProjectile ctor (calls base ctor sub_1407f1fc0, sets vtables, zeroes +0x1E8/+0x1F0, returns this)
 void* ArrowProjectile::Construct_1407ddd00() {
     SKD_FN(1407ddd00);
     ArrowProjectile* obj = this;  // src: GUESS (high) (same pointer as self, byte-offset view) [retyped obj -> MissileProjectile: GUESS (confidence: medium), read off the code]
@@ -248,8 +226,8 @@ ArrowProjectile* ArrowProjectile::Construct_1407ddd60(char* src /* src: GUESS (m
     self->__vftable_BSTEventSink_ = vtbl_14193c888;
     self->__vftable_IAnimationGraphManagerHolder_ = vtbl_14193c8a0;
     self->formType = 0x40;
-    *(void**)&self->enchantItem = ((Struct_1407ddd60_src*)src)->enchantItem;
-    Opaque_1407ddd60_shooter* shooter = (Opaque_1407ddd60_shooter*)(((Struct_1407ddd60_src*)src)->poison);  // src: GUESS (medium) shooter handle copied from create-info
+    *(void**)&self->enchantItem = ((Projectile__LaunchData*)src)->enchantItem;
+    AlchemyItem* shooter = ((Projectile__LaunchData*)src)->poison;  // src: GUESS (medium) shooter handle copied from create-info
     *(void**)&self->poison = shooter;
     if (shooter != 0) {
         if (TESForm_IsCreated((char*)shooter) != 0) {
@@ -401,11 +379,11 @@ unsigned long long ArrowProjectile::Handle3DLoaded_1407de270() {
     ArrowProjectile* self = (ArrowProjectile*)obj;  // src: GUESS (high) [retyped self -> ArrowProjectile: GUESS (confidence: medium), read off the code]
     MissileProjectile_Handle3DLoaded(obj);  // MissileProjectile::Handle3DLoaded (base call)
     NiAVObject* loaded = this->Get3D2();  // src: GUESS (low) [retyped vcall ArrowProjectile: GUESS (confidence: medium), read off the code]
-    Struct_1407de270_found* found = 0;  // src: GUESS (medium)
+    NiNode* found = 0;  // src: GUESS (medium)
     if (loaded) {
         const FixedStrings* const strings = QInstance<FixedStrings>();
         // lookup on the loaded node; flag 1 set on a non-null result
-        found = (Struct_1407de270_found*)BSUtilities_GetObjectByName((Obj*)loaded, (void*)&strings->arrowQuiver, true);  // src: GUESS (low)
+        found = (NiNode*)BSUtilities_GetObjectByName((Obj*)loaded, (void*)&strings->arrowQuiver, true);  // src: GUESS (low)
         if (found)
             found->flags |= 1u;
     }

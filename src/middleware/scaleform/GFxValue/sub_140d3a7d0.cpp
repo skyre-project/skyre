@@ -4,6 +4,7 @@
 // Skips hidden/invalid children, pops mask entries that no longer apply, and either pushes a masking child
 // (sub_140df0e00) or draws it between renderer vtable +0x88 / +0x90 calls.
 #include "types/GFxRenderConfig.h"
+#include "types/GFxCharacter.h"
 #include "types/GFxDisplayContext.h"
 #include "types/GFxDisplayList.h"
 #include "global_names.h"  // global names
@@ -33,17 +34,6 @@ struct Struct_140d3a7d0_xf8 {
 };
 }
 
-namespace {
-// Struct_140d3a7d0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3a7d0_child {
-    unsigned char _pad_0[0x24];
-    int depth;  // 24  src: GUESS (medium)
-    unsigned char _pad_28[0x6C];
-    unsigned short maskDepth;               // 94  src: GUESS (low)
-    unsigned short flags;               // 96  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3a7d0_child) == 0x98, "Struct_140d3a7d0_child layout");
-}
 extern "C" long long GFxDisplayContext_PopMask(GFxDisplayContext* ctx);  // 140df09b0
 extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
 extern "C" unsigned char GFxASCharacter_IsUsedAsMask(char* node, int arg);  // 140d35f00
@@ -69,12 +59,12 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium)
     if (!count)
         return;
     do {
-        Struct_140d3a7d0_child* child = (Struct_140d3a7d0_child*)((char**)displayList->DisplayObjectArray)[i];
-        if ((child->flags & 0x100) == 0 && child->depth >= -1) {
+        GFxCharacter* child = (GFxCharacter*)((char**)displayList->DisplayObjectArray)[i];
+        if ((child->Flags & 0x100) == 0 && child->Depth >= -1) {
             if (((unsigned char (*)(void*, int))VFN(child, 0x20))(child, 0x100) &&
                 !((unsigned char (*)(void*))VFN(child, 0x168))(child) &&
-                !((*(unsigned char*)&child->flags >> 1) & 1)) {
-                if (depth && child->depth > prevMaskDepth) {
+                !((*(unsigned char*)&child->Flags >> 1) & 1)) {
+                if (depth && child->Depth > prevMaskDepth) {
                     --depth;
                     GFxDisplayContext_PopMask(displayCtx);
                 }
@@ -110,7 +100,7 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium)
                     *(void**)&displayCtx->pParentMatrix = save8;
                     *(void**)&displayCtx->pParentCxform = save0;
                 }
-                if (child->maskDepth == 0 || displayCtx->MaskRenderCount) {
+                if (child->ClipDepth == 0 || displayCtx->MaskRenderCount) {
                     void** rvt = *(void***)renderer;
                     unsigned int e = ((unsigned int (*)(void*))VFN(child, 0x28))(child);
                     ((void (*)(void*, unsigned int))rvt[0x88 / 8])(renderer, e);
@@ -118,7 +108,7 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium)
                     ((void (*)(void*))VFN(renderer, 0x90))(renderer);
                 } else {
                     GFxDisplayContext_PushAndDrawMask((char*)displayCtx, (char*)child);
-                    prevMaskDepth = child->maskDepth;
+                    prevMaskDepth = child->ClipDepth;
                     ++depth;
                 }
             }

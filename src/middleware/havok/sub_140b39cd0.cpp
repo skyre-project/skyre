@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Array insert/shift helper: maybe grow buffer, memmove tail, copy 12-byte elements in, set count.
 #include <windows.h>
+#include "types/_nested.h"
 
 namespace {
 // Struct_140b39cd0_self_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -27,16 +28,6 @@ struct Struct_140b39cd0_result {
 static_assert(sizeof(Struct_140b39cd0_result) == 0xC, "Struct_140b39cd0_result layout");
 }
 
-namespace {
-// Struct_140b39cd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b39cd0_self {
-    unsigned char _pad_0[0x8];
-    int count;                          // 08  src: GUESS (medium)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b39cd0_self) == 0x10, "Struct_140b39cd0_self layout");
-}
-
 struct ArrData;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
@@ -44,11 +35,11 @@ extern "C" void hkMemUtil_MemMove(char* dst, char* src, int bytes);  // 140aaaa1
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b39cd0(ArrData* arr /* src: GUESS (medium) */, void*** alloc /* src: GUESS (medium) */, int pos /* src: GUESS (medium) */, int ndel /* src: GUESS (medium) */, __int64 newElements /* src: GUESS (medium) */, int numElems /* src: GUESS (medium) */) {
-    Struct_140b39cd0_self* self = (Struct_140b39cd0_self*)arr;
+    clib::hkArray* self = (clib::hkArray*)arr;
     int remaining = numElems;
     int capacity = self->capacityAndFlags & 0x3FFFFFFF;
-    int unk08 = numElems + self->count - ndel;
-    int tailCount = self->count - pos - ndel;
+    int unk08 = numElems + self->size - ndel;
+    int tailCount = self->size - pos - ndel;
     if (unk08 > capacity) {
         int doubledCapacity = 2 * capacity;
         int newCap = unk08;
@@ -72,6 +63,6 @@ extern "C" __int64 sub_140b39cd0(ArrData* arr /* src: GUESS (medium) */, void***
             --remaining;
         } while (remaining);
     }
-    self->count = unk08;
+    self->size = unk08;
     return (__int64)result;
 }

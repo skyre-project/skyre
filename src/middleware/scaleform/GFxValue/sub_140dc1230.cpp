@@ -4,16 +4,10 @@
 // a1[4], 0x20-byte entries; sub_140cf6b80 grows it). a3 = event kind 0x67..0x6a, a2 = mouse index,
 // a6/a7/a8 = extra args. Returns the number of values pushed, or -1 when the target value's vfunc 0x80 test fails.
 #include "types/GASEnvironment.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASGlobalContext.h"
 #include "types/GRefCountBaseGC_323.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140dc1230_movieRoot_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dc1230_movieRoot_h {
-    unsigned char _pad_0[0x9C8];
-    unsigned char mouseStates[0x8];  // 9C8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dc1230_movieRoot_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -38,15 +32,6 @@ struct Struct_140dc1230_v36 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1230_v36) == 0x14, "Struct_140dc1230_v36 layout");
-}
-
-namespace {
-// Struct_140dc1230_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc1230_root {
-    unsigned char _pad_0[0x558];
-    unsigned char gfxExtensions;  // 558  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc1230_root) == 0x559, "Struct_140dc1230_root layout");
 }
 
 namespace {
@@ -111,8 +96,8 @@ inline char* push(long long* a1) {
 extern "C" unsigned sub_140dc1230(GASEnvironment* environment /* src: GUESS (medium) */, unsigned mouseIndex /* src: GUESS (medium) */, int eventName /* src: GUESS (medium) */, char* eventMethod /* src: GUESS (medium) */, long long* ptargetName /* src: GUESS (medium) */, unsigned button /* src: GUESS (medium) */,
                                   int delta /* src: GUESS (medium) */, char dblClick /* src: GUESS (medium) */) {
     long long savedMouseIndex = mouseIndex;
-    Struct_140dc1230_root* root = (Struct_140dc1230_root*)(int64_t)environment->StringContext_pContext;
-    unsigned char unk558 = root->gfxExtensions;
+    GASGlobalContext* root = environment->StringContext_pContext;
+    unsigned char unk558 = root->GFxExtensions[0];
     bool singleMouse = unk558 != 1;
     unsigned result = 0;
     if (unk558 == 1 && button && (eventName == 0x67 || eventName == 0x68)) {
@@ -132,9 +117,9 @@ extern "C" unsigned sub_140dc1230(GASEnvironment* environment /* src: GUESS (med
             releaseRef3(r);
             return 0xffffffffu;
         }
-        root = (Struct_140dc1230_root*)(int64_t)environment->StringContext_pContext;
+        root = environment->StringContext_pContext;
     }
-    if (root->gfxExtensions == 1 && !singleMouse) {
+    if (root->GFxExtensions[0] == 1 && !singleMouse) {
         if (eventName == 0x67 && dblClick) {
             char* t = push((long long*)environment);
             *t = 2;
@@ -144,7 +129,7 @@ extern "C" unsigned sub_140dc1230(GASEnvironment* environment /* src: GUESS (med
         char* movieRoot = (char*)GASEnvironment_GetMovieRoot((char*)environment);
         Struct_140dc1230_v23* mouseState;
         if ((unsigned)savedMouseIndex < 4)
-            mouseState = (Struct_140dc1230_v23*)&((Struct_140dc1230_movieRoot_el*)((Struct_140dc1230_movieRoot_h*)movieRoot)->mouseStates)[savedMouseIndex];
+            mouseState = (Struct_140dc1230_v23*)&((Struct_140dc1230_movieRoot_el*)((GFxMovieRoot*)movieRoot)->mouseStates[0].LastPosition)[savedMouseIndex];
         else
             mouseState = (Struct_140dc1230_v23*)0x20;
         float unk00 = mouseState->x;

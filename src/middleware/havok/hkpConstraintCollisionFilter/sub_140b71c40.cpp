@@ -1,5 +1,6 @@
 // name: hkpConstraintCollisionFilter::constraintBreakingCallback  // src: HAVOK_SDK (similar code, object vote 0.900, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpConstraintCollisionFilter::constraintBreakingCallback(hkpConstraintBrokenEvent const &))
 // sub_140b71c40: if obj->+0xF8 != 0, post msg{0x24,a1-0x60,a2[1],1} to sub_140b5c280; else tail-call sub_140b71d00(a1-0x60,a2[1],true)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpWorld.h"
 #include "types/hkpConstraintBrokenEvent.h"
 #include <windows.h>

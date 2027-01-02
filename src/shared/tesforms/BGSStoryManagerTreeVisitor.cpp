@@ -18,7 +18,6 @@ extern "C" char DAT_1418e7528[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1405351a0  name: BGSStoryManagerTreeVisitor::~BGSStoryManagerTreeVisitor  // src: EXE (RTTI BGSStoryManagerTreeVisitor; destructor stores vtbl_1418e7528)
-// BGSStoryManagerTreeVisitor::~BGSStoryManagerTreeVisitor (sub_1405351a0)
 void BGSStoryManagerTreeVisitor::Destruct() {
     SKD_FN(1405351a0);
     *((void**)this) = BGSStoryManagerTreeVisitor_vftable;

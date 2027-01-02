@@ -3,6 +3,12 @@
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
 #include "mem_context.h"
 #include "types/NiCamera.h"
+#include "types/BSTScatterTableEntry_64_64.h"
+#include "types/ArrowProjectile.h"
+#include "types/ActorValueOwner.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/ControlMap.h"
+#include "types/BSAnimationGraphManager.h"
 #include "types/DoorTeleportData.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESFurniture.h"
@@ -91,18 +97,12 @@
 #include "types/UI.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "bs_spin_lock.h"
+#include "hash_map.h"
+#include "crime_gold.h"
 #include "global_names.h"  // global names
 #include "types/ViewCaster.h"
 #include "types/_nested.h"
 #include "singletons.h"
-
-namespace {
-// Struct_140756e50_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140756e50_this_h {
-    unsigned char _pad_0[0x7F4];
-    unsigned char actionLinks[0x8];  // 7F4  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_SPa_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -168,47 +168,12 @@ struct Struct_140756e50_this_el {
 }
 
 namespace {
-// Struct_14075e770_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_14075e770_a0 {
-    unsigned char _pad_0[0x38];
-    unsigned char graphHolder[0x8];  // 38  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140751460_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140751460_cursor_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140751460_cursor_2) == 0x18, "Struct_140751460_cursor_2 layout");
-}
-
-namespace {
 // Struct_1407514f0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407514f0_entries {
     Struct_1407514f0_entries* next;    // 00  src: GUESS (medium)
     unsigned char timestamp[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407514f0_entries) == 0x10, "Struct_1407514f0_entries layout");
-}
-
-namespace {
-// Struct_140752630_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140752630_b {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140752630_b) == 0x28, "Struct_140752630_b layout");
-}
-
-namespace {
-// Struct_140752630_hitRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140752630_hitRef {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140752630_hitRef) == 0x2C, "Struct_140752630_hitRef layout");
 }
 
 namespace {
@@ -248,39 +213,12 @@ static_assert(sizeof(Struct_140749560_DAT_1432303b8) == 0x108, "Struct_140749560
 }
 
 namespace {
-// Struct_140751460_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140751460_cursor {
-    unsigned char _pad_0[0x8];
-    long long unk08;  // 08
-    unsigned char _pad_10[0x18D];
-    unsigned char weaponType;  // 19D  src: GUESS (medium)
-    unsigned char _pad_19E[0x2];
-};
-static_assert(sizeof(Struct_140751460_cursor) == 0x1A0, "Struct_140751460_cursor layout");
-}
-
-namespace {
 // Struct_140751a50_DAT_1420a9af8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140751a50_DAT_1420a9af8 {
     unsigned char _pad_0[0x8];
     float dropDistance;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140751a50_DAT_1420a9af8) == 0xC, "Struct_140751a50_DAT_1420a9af8 layout");
-}
-
-namespace {
-// Struct_140752630_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140752630_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0xD];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x34];
-    void* parentCell;  // 60  src: GUESS (medium)
-    unsigned char _pad_68[0x16C];
-    unsigned int projectileFlags;  // 1D4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140752630_ref) == 0x1D8, "Struct_140752630_ref layout");
 }
 
 namespace {
@@ -339,26 +277,6 @@ static_assert(sizeof(Struct_140752630_fi) == 0x4, "Struct_140752630_fi layout");
 }
 
 namespace {
-// Struct_140752630_col: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140752630_col {
-    unsigned char _pad_0[0x10];
-    char* sceneNode;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x14];
-    unsigned int collisionFilter;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140752630_col) == 0x30, "Struct_140752630_col layout");
-}
-
-namespace {
-// Struct_140752630_bw: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140752630_bw {
-    unsigned char _pad_0[0x430];
-    char* worldWrapper;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140752630_bw) == 0x438, "Struct_140752630_bw layout");
-}
-
-namespace {
 // Struct_140756e50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140756e50_this {
     unsigned char _pad_0[0x4];
@@ -377,15 +295,6 @@ static_assert(sizeof(Struct_140758200_shout) == 0x70, "Struct_140758200_shout la
 }
 
 namespace {
-// Struct_140759b90_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140759b90_target {
-    unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
-};
-static_assert(sizeof(Struct_140759b90_target) == 0xC0, "Struct_140759b90_target layout");
-}
-
-namespace {
 // Struct_140759b90_DAT_1420ad650: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140759b90_DAT_1420ad650 {
     unsigned char _pad_0[0x8];
@@ -395,59 +304,12 @@ static_assert(sizeof(Struct_140759b90_DAT_1420ad650) == 0x10, "Struct_140759b90_
 }
 
 namespace {
-// Struct_14075aa50_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075aa50_baseForm {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_14075aa50_baseForm) == 0x41, "Struct_14075aa50_baseForm layout");
-}
-
-namespace {
-// Struct_14075aa50_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075aa50_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14075aa50_unk20) == 0x10, "Struct_14075aa50_unk20 layout");
-}
-
-namespace {
 // Struct_14075c770_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075c770_form {
     unsigned char _pad_0[0x3E];
     unsigned short hoursUntilReset;  // 3E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075c770_form) == 0x40, "Struct_14075c770_form layout");
-}
-
-namespace {
-// Struct_14075e770_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075e770_p {
-    unsigned char _pad_0[0x50];
-    int graphCount;  // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x5C];
-    unsigned int activeGraph;  // B0  src: GUESS (low) (field of BSAnimationGraphManager)
-};
-static_assert(sizeof(Struct_14075e770_p) == 0xB4, "Struct_14075e770_p layout");
-}
-
-namespace {
-// Struct_14075e770_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075e770_p_2 {
-    unsigned char _pad_0[0xB0];
-    unsigned int activeGraph;  // B0  src: GUESS (low) (field of BSAnimationGraphManager)
-};
-static_assert(sizeof(Struct_14075e770_p_2) == 0xB4, "Struct_14075e770_p_2 layout");
-}
-
-namespace {
-// Struct_140760600_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140760600_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_140760600_DAT_1431a5690) == 0x124, "Struct_140760600_DAT_1431a5690 layout");
 }
 
 namespace {
@@ -587,16 +449,6 @@ struct Struct_140758200_childObj {
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_140758200_childObj) == 0x18, "Struct_140758200_childObj layout");
-}
-
-namespace {
-// Struct_14075aa50_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14075aa50_smartPtr {
-    unsigned char _pad_0[0x20];
-    Struct_14075aa50_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14075aa50_smartPtr) == 0x30, "Struct_14075aa50_smartPtr layout");
 }
 
 namespace {
@@ -1001,7 +853,7 @@ namespace {
 // Struct_140752630_rb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140752630_rb {
     unsigned char _pad_0[0x10];
-    Struct_140752630_bw* world;  // 10  src: GUESS (medium)
+    ahkpWorld* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* shape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0xD8];
@@ -1315,51 +1167,6 @@ struct RefHolder {
 };
 
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-namespace {
-struct Val {
-    int a;
-    int b;
-    int c;
-    int d;
-};
-
-struct Node {
-    unsigned long long key;
-    Val val;
-    Node* next;
-};
-}
-namespace {
-// Struct_140759540_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140759540_node {
-    unsigned long long faction;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int crimeGold;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    Struct_140759540_node* next;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140759540_node) == 0x20, "Struct_140759540_node layout");
-}
-namespace {
-// Struct_1407597d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407597d0_entry {
-    unsigned long long key;           // 00  src: GUESS (low)
-    unsigned long long stolenValue;           // 08  src: GUESS (medium)
-    Struct_1407597d0_entry* next;      // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407597d0_entry) == 0x18, "Struct_1407597d0_entry layout");
-}
-extern "C" void BSTScatterTable_Insert_66860(void* self, void* keyp, void* valp, void* outp);  // 140766860
-namespace {
-
-struct Entry {
-    uint64_t key;
-    uint64_t val;
-    Entry* next;
-};
-
-}
 extern "C" float TESWeightForm_GetFormWeight(char* entry);  // 1401f37b0
 extern "C" int AiFormulas_ComputePickpocketSuccess(float thiefSkill, float targetSkill, unsigned int value, float weight, void* thief, void* target, bool detected, void* item);  // 14041d860
 extern "C" float sub_140421ca0(float value);
@@ -1381,15 +1188,6 @@ extern "C" TESForm* DoorTeleportData_GetTeleportCell(int* self);  // 1401918a0
 extern "C" TESWorldSpace* DoorTeleportData_GetTeleportWorldSpace(unsigned* idp);  // 140191a00
 extern "C" void TESFaction_SetPCAnEnemy(TESFaction* s, char on);  // 1403b4b40
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
-namespace {
-// Struct_14075b060_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14075b060_entry {
-    void* faction;                        // 00  src: GUESS (medium)
-    unsigned long long slotValue;           // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14075b060_entry) == 0x18, "Struct_14075b060_entry layout");
-}
 extern "C" unsigned BGSRelationship_GetFavorPointsValue(unsigned);  // 1403a4f10
 extern "C" void PlayerCharacter_ClearMapMarkerArray(PlayerCharacter* self);  // 14075b3f0
 extern "C" void TESWorldSpace_BuildMapMarkerList_10d90(void* a, void* b, int c);  // 140310d90
@@ -2250,7 +2048,7 @@ unsigned long long PlayerCharacter::PlaceTemporaryRef(unsigned* pos /* src: GUES
     Actor* rec;  // src: GUESS (medium)
     u64 placeRet;  // src: GUESS (medium)
     // Try the stored handle first; only allocate a new ref if it is empty.
-    BSPointerHandleManagerInterface_GetSmartPointer(&this->playerMapMarker, (TESObjectREFR**)&handleOut);
+    BSPointerHandleManagerInterface_GetSmartPointer(&this->playerMapMarker, &handleOut);
     rec = (Actor*)handleOut;
     if (!rec) {
         Opaque_14074cc30_allocated* allocated = (Opaque_14074cc30_allocated*)MemoryManager::Instance().Allocate(0xA0, 0, 0);  // src: GUESS (medium)
@@ -2346,21 +2144,21 @@ long long PlayerCharacter::AllocateStateSlot() {
 // sub_140751460: if callee result has type byte 7, fill zero-tagged float slots in the self+0xbb8 array with a2
 void* PlayerCharacter::SetZeroTaggedSlotValues(float fillValue /* src: GUESS (medium) */) {
     SKD_FN(140751460);
-    Struct_140751460_cursor* cursor = (Struct_140751460_cursor*)this->GetCurrentWeapon(0);  // src: GUESS (low)
+    TESObjectWEAP* cursor = this->GetCurrentWeapon(0);  // src: GUESS (low)
     if (cursor) {
-        if (cursor->weaponType == 7) {
+        if (cursor->weaponData.animationType == 7) {
             unsigned long long slotCount = this->bowDrawTimers.size;  // src: GUESS (medium)
             if ((unsigned int)slotCount) {
                 Struct_140751460_slots* slots = (Struct_140751460_slots*)&this->bowDrawTimers.data;  // src: GUESS (medium)
-                cursor = (Struct_140751460_cursor*)&this->bowDrawTimers.data;
+                cursor = (TESObjectWEAP*)&this->bowDrawTimers.data;
                 // array may be stored indirectly; flag at this+0xbb0 selects the pointer form
                 if ((*(int*)&this->bowDrawTimers.capacity) >= 0) {
-                    cursor = (Struct_140751460_cursor*)slots->next;
+                    cursor = (TESObjectWEAP*)slots->next;
                     slots = slots->next;
                 }
-                for (char* slotsEnd = (char*)&((Struct_140751460_slots_el*)slots)[slotCount]; (char*)cursor != slotsEnd; cursor = (Struct_140751460_cursor*)((Struct_140751460_cursor_2*)cursor)->next) {  // src: GUESS (medium)
+                for (char* slotsEnd = (char*)&((Struct_140751460_slots_el*)slots)[slotCount]; (char*)cursor != slotsEnd; cursor = (TESObjectWEAP*)((char*)cursor + 0x10)) {  // src: GUESS (medium)
                     // only slots whose second qword is zero get the fill value
-                    if (!cursor->unk08)
+                    if (!((void**)cursor)[1])
                         *(float*)cursor = fillValue;
                 }
             }
@@ -2470,7 +2268,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
 
         if (iter != 0) {
             float lenSq = (dirY * dirY) + (dirX * dirX);
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+            float len = sqrtf(lenSq);
             float normX, normY;
             if (len <= 0.000001f) {
                 normX = 0.0f;
@@ -2543,7 +2341,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
         ray.padB0 = 0;
         ray.padA8 = 0;
 
-        bhkWorld* cellWorld = ((TESObjectCELL*)*(char**)&g_pPlayer->parentCell)->GetbhkWorld();
+        bhkWorld* cellWorld = g_pPlayer->parentCell->GetbhkWorld();
         bool hit = cellWorld->PickObject(&ray);
         RayHitEntry* hits = hitCollector.data;
 
@@ -2558,7 +2356,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
             dropPoint[0] = origin.x + offX;
             dropPoint[1] = origin.y + offY;
             dropPoint[2] = offZ;
-            float horizDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((offY * offY) + (offX * offX))));
+            float horizDist = sqrtf((offY * offY) + (offX * offX));
             canTestPhantom = ((horizDist - sphereRad) - charRadius) > 0.0f;
         } else {
             float fullDist = halfRadius + distBase;
@@ -2746,10 +2544,10 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
     MouseSpringCinfo ci;  // src: GUESS (high)
     unsigned wflag;  // src: GUESS (low)
 
-    if (!ref || !((Struct_140752630_ref*)ref)->parentCell)
+    if (!ref || !((ArrowProjectile*)ref)->parentCell)
         goto set_flag;
 
-    actor = (Actor*)((((Struct_140752630_ref*)ref)->formType == 0x3e) ? ref : nullptr);
+    actor = (Actor*)((((ArrowProjectile*)ref)->formType == 0x3e) ? ref : nullptr);
     if (actor) {
         if (!((Struct_140752630_DAT_1420b71f8*)Setting_bAllowHavokGrabTheLiving_GamePlay)->settingValue && !((TESObjectREFR*)ref)->IsDead(true)) {
             if (!forceGrab)
@@ -2757,7 +2555,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         }
     } else {
         if (((TESObjectREFR*)ref)->AsProjectile() && (*(bool (**)(char*))(*(char**)ref + 0x518))(ref) && (*(bool (**)(char*))(*(char**)ref + 0x570))(ref)) {
-            if (!((((Struct_140752630_ref*)ref)->projectileFlags >> 9) & 1))
+            if (!((((ArrowProjectile*)ref)->flags >> 9) & 1))
                 goto done;
         }
     }
@@ -2792,7 +2590,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
 
     if ((unsigned int)this->grabSpringsSize == 0) {
         unsigned handle;
-        if (((Struct_140752630_ref*)ref)->refCount & 0x3ff) {
+        if (((ArrowProjectile*)ref)->_refCount & 0x3ff) {
             unsigned tmp;
             CreateRefHandle(&tmp, (TESObjectREFR*)ref);
             handle = tmp;
@@ -2846,7 +2644,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         (char*)this, &origin, &dir, (int)this->grabType == 1);
 
     rayHit = false;
-    world = ((TESObjectCELL*)((Struct_140752630_ref*)ref)->parentCell)->GetbhkWorld();
+    world = ((TESObjectCELL*)((ArrowProjectile*)ref)->parentCell)->GetbhkWorld();
     lenScale = kFloat_1_copy10;  // xmm10
     elScale = kFloat_1_copy10;
 
@@ -2902,10 +2700,10 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         }
         if (world->PickObject(pd)) {
             hkpWorldObject* hitBody = (hkpWorldObject*)sub_1410488e0((char*)pd);
-            Struct_140752630_col* col = (Struct_140752630_col*)bhkNiCollisionObject_Getbhk((char*)hitBody);
-            Struct_140752630_hitRef* hitRef = (Struct_140752630_hitRef*)TESObjectREFR_FindReferenceFor3D(col ? col->sceneNode : nullptr);
+            hkpLinkedCollidable* col = (hkpLinkedCollidable*)bhkNiCollisionObject_Getbhk((char*)hitBody);
+            TESObjectREFR* hitRef = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(col ? ((char *)col->motion) : nullptr);
             if (hitRef)
-                _InterlockedIncrement((volatile long*)&hitRef->refCount);
+                _InterlockedIncrement((volatile long*)&hitRef->_refCount);
             if (hitBody && (char*)hitRef == ref) {
                 if (!flagged) {
                     char* o = (char*)hitBody->userData;
@@ -2997,9 +2795,9 @@ have_body:
                 lenScale = (c - lo) / (hi - lo) * (outA - outB) + outB;
 
                 bool allKeyframed = true;
-                Struct_140752630_bw* bw = (Struct_140752630_bw*)body->GetWorld2();
-                if (bw && bw->worldWrapper)
-                    bhkWorld_LockForRead(bw->worldWrapper);
+                ahkpWorld* bw = body->GetWorld2();
+                if (bw && bw->userData)
+                    bhkWorld_LockForRead((char *)bw->userData);
                 {
                     int i = 0;
                     if (rb->entryCount > 0) {
@@ -3017,19 +2815,19 @@ have_body:
                         } while (i < (int)rb->entryCount);
                     }
                 }
-                if (bw && bw->worldWrapper)
-                    bhkWorld_UnlockForRead(bw->worldWrapper);
+                if (bw && bw->userData)
+                    bhkWorld_UnlockForRead((char *)bw->userData);
                 if (allKeyframed) {
                     elScale = kFloat_0p1;
                     lenScale = lenScale * kFloat_0p2_copy3;
                 }
                 type = this->grabType;
             } else {
-                Struct_140752630_b* b = (Struct_140752630_b*)body->referencedObject;
-                Struct_140752630_col* col = (Struct_140752630_col*)(b ? (char*)&b->collidable : nullptr);
+                hkpWorldObject* b = (hkpWorldObject*)body->referencedObject;
+                hkpLinkedCollidable* col = (hkpLinkedCollidable*)(b ? (char*)&b->collidable : nullptr);
                 unsigned fi = 0;
                 if (b && col)
-                    fi = col->collisionFilter;
+                    fi = col->broadPhaseHandle.collisionFilterInfo;
                 if ((unsigned char)(fi & 0x7f) == 0xe) {
                     elScale = kFloat_0p1;
                     lenScale = kFloat_0p5_copy3;
@@ -3043,9 +2841,9 @@ have_body:
 
         if (type == 2) {
             // anchor = centre of the body's shape AABB
-            Struct_140752630_bw* bw = rb->world;
-            if (bw && bw->worldWrapper)
-                bhkWorld_LockForWrite(bw->worldWrapper);
+            ahkpWorld* bw = rb->world;
+            if (bw && bw->userData)
+                bhkWorld_LockForWrite((char *)bw->userData);
             __m128 aabb[2];
             char* shape = (char*)rb->shape;
             (*(void (**)(char*, char*, float, __m128*))(*(char**)shape + 0x38))(
@@ -3055,8 +2853,8 @@ have_body:
             ci.anchor[1] = centre.m128_f32[1];
             ci.anchor[2] = centre.m128_f32[2];
             ci.anchor[3] = centre.m128_f32[3];
-            if (bw && bw->worldWrapper)
-                bhkWorld_UnlockForWrite(bw->worldWrapper);
+            if (bw && bw->userData)
+                bhkWorld_UnlockForWrite((char *)bw->userData);
         } else {
             memcpy(ci.anchor, kVec4_Zero_copy2, 16);
         }
@@ -3214,14 +3012,6 @@ label24:
     goto loop;
 }
 
-namespace {
-// Struct_140756e50_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_140756e50_this_a {
-    unsigned char _pad_0[0x8];
-    int nextIndices[1];  // 08  src: GUESS (low)
-};
-}
-
 // sub_140756e50  name: PlayerCharacter::RemovePlayerAction  // src: FO4_PDB (PlayerCharacter::RemovePlayerAction, Diaphora partial match (Local affinity, ratio 0.693) below 0.7, agrees with candidate rank 1+Haiku, and the LE name triangle closes (SE -> LE -> FO4 by Bethesda name))
 // sub_140756e50: walk the free/active record chain of a1 (12-byte records at +0x7EC: {float, handle, next}) starting at
 // head a1+0x8A0; unlink and reset every record whose index == a2 (and, if a3 != 0, whose handle resolves to a3).
@@ -3240,15 +3030,15 @@ void PlayerCharacter::RemovePlayerAction(int aeAction /* name src: FO4_PDB */, l
         if (matched) {
             // unlink: head update if first record, otherwise prev->next update
             if (cur == this->mostRecentAction)
-                this->mostRecentAction = ((Struct_140756e50_this_a*)this)->nextIndices[recOff];
+                this->mostRecentAction = ((int*)((char*)this + 8))[recOff];
             else
-                ((Struct_140756e50_this_el*)((Struct_140756e50_this_h*)this)->actionLinks)[prev].next = ((Struct_140756e50_this_a*)this)->nextIndices[recOff];
-            cur = ((Struct_140756e50_this_a*)this)->nextIndices[recOff];
+                ((Struct_140756e50_this_el*)&this->playerActionObjects[0].next)[prev].next = ((int*)((char*)this + 8))[recOff];
+            cur = ((int*)((char*)this + 8))[recOff];
             ((unsigned*)this)[recOff] = 0xBF800000u;  // float -1.0f: record reset
-            ((Struct_140756e50_this_a*)this)->nextIndices[recOff] = 0x10;  // reset next link
+            ((int*)((char*)this + 8))[recOff] = 0x10;  // reset next link
         } else {
             prev = cur;
-            cur = ((Struct_140756e50_this_a*)this)->nextIndices[recOff];
+            cur = ((int*)((char*)this + 8))[recOff];
         }
     }
 }
@@ -3837,56 +3627,25 @@ unsigned int* PlayerCharacter::UpdatePlacementTarget(unsigned int* outRef /* src
 // Looks up key in the scatter table at +0x3F8 and returns val.c + val.d.
 unsigned int PlayerCharacter::GetTotalAccumulatedCrimeGold(unsigned long long key /* src: GUESS (high) */) {
     SKD_FN(1407593c0);
-    if (!key)
-        return 0;
-
-    Val val;  // src: GUESS (medium)
-    val.c = 0;
-    val.d = 0;
-
-    unsigned int hash;  // src: GUESS (high) -- CRC32 of key, via sub_140ce25f0 (CRC32Calculator::SizeOf64)
-    BSCRC32_CRC_8Bytes(&hash, key);
-
-    Node* entries = (Node*)this->crimeGoldMap.entries;  // src: GUESS (medium)
-    if (entries) {
-        Node* node = &entries[hash & (this->crimeGoldMap.capacity - 1)];  // src: GUESS (high)
-        if (node->next) {
-            Node* sentinel = (Node*)this->crimeGoldMap.sentinel;  // src: GUESS (medium)
-            while (node->key != key) {
-                node = node->next;
-                // sentinel marks the end of the bucket chain; key not found, return current totals
-                if (node == sentinel)
-                    return val.c + val.d;
-            }
-            val = node->val;
-        }
+    int result = 0;
+    if (key) {
+        CrimeGold gold;
+        hash_map::TableOf<uint64_t, CrimeGold>(this->crimeGoldMap).Find(key, gold);
+        result = gold.nonViolentAccumulated + gold.violentAccumulated;
     }
-    return val.c + val.d;
+    return result;
 }
 
 // sub_140759540  name: PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue  // src: FO4_PDB (PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue, obj order: same position between paired neighbours, sim 0.76)
 unsigned int PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue(unsigned long long apFaction /* name src: FO4_PDB */) {
     SKD_FN(140759540);
-    unsigned int goldValue = 0;  // src: GUESS (medium) default when key is missing
+    int result = 0;
     if (apFaction) {
-        unsigned int hash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, apFaction);
-        char* table = (char*)this->crimeGoldMap.entries;  // src: GUESS (low)
-        if (table) {
-            unsigned long long idx = hash & (unsigned long long)(this->crimeGoldMap.capacity - 1);  // src: GUESS (low)
-            Struct_140759540_node* node = (Struct_140759540_node*)(table + (idx << 5));  // src: GUESS (low)
-            if (node->next) {
-                while (node->faction != apFaction) {
-                    node = node->next;
-                    // reached the map sentinel: key is not stored
-                    if ((unsigned long long*)node == (unsigned long long*)this->crimeGoldMap.sentinel)
-                        return 0;
-                }
-                return node->crimeGold;
-            }
-        }
+        CrimeGold gold;
+        hash_map::TableOf<uint64_t, CrimeGold>(this->crimeGoldMap).Find(apFaction, gold);
+        result = gold.nonViolentAccumulated;
     }
-    return goldValue;  // src: GUESS (low)
+    return result;
 }
 
 // sub_1407597d0  name: PlayerCharacter::AddStolenItemValue  // src: GUESS (confidence: medium) (keyed u64 map at self+0x410/0x448 named stolenItemValueMap; called from Actor::StealAlarm)
@@ -3894,55 +3653,15 @@ unsigned int PlayerCharacter::GetNonViolentAccumulatedCrimeGoldValue(unsigned lo
 void PlayerCharacter::AddStolenItemValue(unsigned long long key /* src: GUESS (high) */, int addend /* src: GUESS (low) */) {
     SKD_FN(1407597d0);
     if (key) {
-        int existing;  // src: GUESS (medium)
-        int total;  // src: GUESS (medium)
-        unsigned long long bucketBase;  // src: GUESS (medium)
-        Struct_1407597d0_entry* entry;  // src: GUESS (medium)
-        u64 hashWord;  // src: GUESS (low)
-        Struct_1407597d0_entry* entry2;  // src: GUESS (medium)
-        unsigned long long bucketBase2;  // src: GUESS (medium)
-        unsigned long long keyBuf[1];  // src: GUESS (medium)
-        u64 valBuf;  // src: GUESS (medium)
-        unsigned long long hashBuf;  // src: GUESS (low)
-        unsigned long long outBuf;  // src: GUESS (low)
-
-        existing = 0;
-        // first lookup: hash the key, walk its bucket chain for an existing value
-        BSCRC32_CRC_8Bytes((unsigned*)&hashBuf, key);
-        bucketBase = ((uint64_t)this->stolenItemValueMap.entries);
-        if (bucketBase) {
-            entry = (Struct_1407597d0_entry*)(bucketBase + 0x18ULL * ((unsigned)hashBuf & (this->stolenItemValueMap.capacity - 1)));
-            if (entry->next) {
-                while (entry->key != key) {
-                    entry = entry->next;
-                    if ((unsigned long long*)entry == (unsigned long long*)this->stolenItemValueMap.sentinel)
-                        goto LABEL_8;
-                }
-                hashBuf = entry->stolenValue;
-                existing = hashBuf;
-            }
-        }
-    LABEL_8:
-        keyBuf[0] = key;
-        *((unsigned*)&outBuf + 1) = 0;
-        total = addend + existing;
-        // second lookup: same chain walk, result used as the stored output slot
-        BSCRC32_CRC_8Bytes((unsigned*)&hashBuf, key);
-        bucketBase2 = ((uint64_t)this->stolenItemValueMap.entries);
-        if (bucketBase2) {
-            entry2 = (Struct_1407597d0_entry*)(bucketBase2 + 0x18ULL * ((unsigned)hashBuf & (this->stolenItemValueMap.capacity - 1)));
-            if (entry2->next) {
-                while (entry2->key != key) {
-                    entry2 = entry2->next;
-                    if ((unsigned long long*)entry2 == (unsigned long long*)this->stolenItemValueMap.sentinel)
-                        goto LABEL_14;
-                }
-                outBuf = entry2->stolenValue;
-            }
-        }
-    LABEL_14:
-        *(int*)&outBuf = total;
-        BSTScatterTable_Insert_66860((char*)SCATTER_BODY(&this->stolenItemValueMap), keyBuf, &outBuf, &hashBuf);
+        StolenItemValue old;
+        old.noCrime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(key, old);
+        const uint64_t faction = key;
+        StolenItemValue value;
+        value.crime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(key, value);
+        value.noCrime = old.noCrime + addend;
+        SetStolenItemValue(this->stolenItemValueMap, faction, value);
     }
 }
 
@@ -3950,55 +3669,17 @@ void PlayerCharacter::AddStolenItemValue(unsigned long long key /* src: GUESS (h
 // Updates a 64-bit value's high dword in a scatter table at self+0x428 by adding delta.
 void PlayerCharacter::AdjustStolenItemValue(unsigned long long key /* src: GUESS (medium) */, int delta /* src: GUESS (medium) */) {
     SKD_FN(140759990);
-    if (!key)
-        return;
-
-    unsigned int keyHash;  // src: GUESS (medium) hash of key, filled by sub_140ce25f0
-    uint64_t packed = 0;  // src: GUESS (medium) value being written back to the table
-    BSCRC32_CRC_8Bytes(&keyHash, key);
-
-    Entry* bucketTable = (Entry*)this->stolenItemValueMap.entries;  // src: GUESS (medium) hash bucket array
-    uint64_t firstVal;  // src: GUESS (medium) existing 64-bit value for key
-    if (bucketTable) {
-        unsigned int bucketMask = this->stolenItemValueMap.capacity - 1;  // src: GUESS (medium) bucket count minus one
-        Entry* node = &bucketTable[keyHash & bucketMask];  // src: GUESS (medium) bucket head
-        if (node->next) {
-            Entry* end = (Entry*)this->stolenItemValueMap.sentinel;  // src: GUESS (medium) chain sentinel
-            while (node->key != key) {
-                node = node->next;
-                if (node == end)
-                    goto not_found_1;
-            }
-            firstVal = node->val;
-            goto have_1;
-        }
+    if (key) {
+        StolenItemValue old;
+        old.crime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(key, old);
+        const uint64_t faction = key;
+        StolenItemValue value;
+        value.noCrime = 0;
+        hash_map::TableOf<uint64_t, StolenItemValue>(this->stolenItemValueMap).Find(key, value);
+        value.crime = old.crime + delta;
+        SetStolenItemValue(this->stolenItemValueMap, faction, value);
     }
-not_found_1:
-    firstVal = packed;
-have_1:
-    TESFaction* keyCopy = (TESFaction*)key;  // src: GUESS (medium) copy of key passed by pointer
-    int newHigh = (int)(firstVal >> 32) + delta;  // src: GUESS (medium) new high dword
-    packed = (uint64_t)(uint32_t)(firstVal & 0xFFFFFFFF00000000ULL);
-    *(uint32_t*)&packed = 0;
-
-    BSCRC32_CRC_8Bytes(&keyHash, key);
-    Entry* bucketTable2 = (Entry*)this->stolenItemValueMap.entries;  // src: GUESS (medium) hash bucket array
-    if (bucketTable2) {
-        unsigned int bucketMask = this->stolenItemValueMap.capacity - 1;  // src: GUESS (medium) bucket count minus one
-        Entry* node = &bucketTable2[keyHash & bucketMask];  // src: GUESS (medium) bucket head
-        if (node->next) {
-            Entry* end = (Entry*)this->stolenItemValueMap.sentinel;  // src: GUESS (medium) chain sentinel
-            while (node->key != key) {
-                node = node->next;
-                if (node == end)
-                    goto done_2;
-            }
-            packed = node->val;
-        }
-    }
-done_2:
-    *((int*)&packed + 1) = newHigh;
-    ((char (*)(char* a1, unsigned long long* a2, unsigned int* a3))BSTScatterTable_Insert_66860)((char*)SCATTER_BODY(&this->stolenItemValueMap), (unsigned long long*)&keyCopy, (unsigned int*)&packed);
 }
 
 // sub_140759b90  name: PlayerCharacter::AttemptPickpocket  // src: LE_MAP (?AttemptPickpocket@PlayerCharacter@@QAE_NPAVTESObjectREFR@@PBVItemChange@@H_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -4008,11 +3689,11 @@ done_2:
 // From the retail asm (2026-11-25); it was a trap stub (stealing from a person's pockets crashed).
 bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (high) */, ContainerItemEntry* entry /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(140759b90);
-    Struct_140759b90_target* target = nullptr;  // src: GUESS (high) targetRef when it is an actor
+    Actor* target = nullptr;  // src: GUESS (high) targetRef when it is an actor
     if (targetRef) {
         TESObjectREFR* actor = (TESObjectREFR*)(((char*)targetRef)[0x1a] == 0x3e ? ((char*)targetRef) : nullptr);
         if (actor)
-            target = (Struct_140759b90_target*)targetRef;
+            target = (Actor*)targetRef;
     }
 
     unsigned int value = 1;  // src: GUESS (medium) value of the stolen items, at least 1
@@ -4036,7 +3717,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (
 
     PlayerCharacter* player = (PlayerCharacter*)(*(char**)&g_pPlayer);
     bool detected = Actor_RequestDetectionLevel(target, player, 3) > 0;  // src: GUESS (medium)
-    float targetSkill = (*(float (**)(void*, int))(target->unkB8 + 8))(&target->unkB8, 0xd);  // src: GUESS (medium)
+    float targetSkill = (*(float (**)(void*, int))((*(char **)&static_cast<ActorValueOwner&>(*target)) + 8))((char **)&static_cast<ActorValueOwner&>(*target), 0xd);  // src: GUESS (medium)
     float thiefSkill = ActorValueOwner_GetClampedActorValue(&static_cast<ActorValueOwner&>(*this), 0xd);  // src: GUESS (medium)
     int chance = AiFormulas_ComputePickpocketSuccess(thiefSkill, targetSkill, value, weight, player, target, detected, item);  // src: GUESS (high)
 
@@ -4078,9 +3759,9 @@ void PlayerCharacter::GoToOutsidePrisonMarker(char flag /* src: GUESS (low) */) 
             if (flag)
                 ProcessLists_MoveActorsToJailMarker(ProcessLists_pInstance, heldObj, heldObj, 0);
             unsigned handleKey = *(unsigned*)TESObjectREFR_GetTeleport((char*)heldObj);  // src: GUESS (low)
-            Struct_14075aa50_smartPtr* smartPtr = 0;  // src: GUESS (low)
+            TESObjectREFR* smartPtr = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleKey, &smartPtr);
-            Struct_14075aa50_smartPtr* smartRef = smartPtr;  // src: GUESS (low)
+            TESObjectREFR* smartRef = smartPtr;  // src: GUESS (low)
             DoorTeleportData* refData = (DoorTeleportData*)TESObjectREFR_GetTeleport((char*)smartPtr);  // src: GUESS (low)
             if (refData) {
                 sub_140772a10((char*)&this->queuedTargetLoc);
@@ -4092,16 +3773,16 @@ void PlayerCharacter::GoToOutsidePrisonMarker(char flag /* src: GUESS (low) */) 
                 *(int*)&this->queuedTargetLoc.angle.x = *(int*)DoorTeleportData_GetTeleportRotation((char*)refData);
                 this->queuedTargetLoc.resetWeather = 1;
                 this->queuedTargetLoc.world = DoorTeleportData_GetTeleportWorldSpace((unsigned*)refData);
-                Struct_14075aa50_baseForm* baseForm = (Struct_14075aa50_baseForm*)DoorTeleportData_GetTeleportCell((int*)refData);  // src: GUESS (low)
-                if (baseForm && (baseForm->cellFlags & 1) != 0)
+                TESObjectCELL* baseForm = (TESObjectCELL*)DoorTeleportData_GetTeleportCell((int*)refData);  // src: GUESS (low)
+                if (baseForm && ((*(unsigned char*)&baseForm->cellFlags) & 1) != 0)
                     *(char**)&this->queuedTargetLoc.interior = (char*)baseForm;
                 this->queuedTargetLoc.isValid = 1;
             }
             if (smartRef) {
-                volatile long* rc = (volatile long*)&smartRef->refCount;  // src: GUESS (medium)
+                volatile long* rc = (volatile long*)&smartRef->_refCount;  // src: GUESS (medium)
                 long old = _InterlockedExchangeAdd(rc, -1);  // src: GUESS (low)
                 if (((old - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&smartRef->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*smartRef))->DeleteThis();
             }
             heldState = this->currentPrisonFaction;
         }
@@ -4124,23 +3805,8 @@ unsigned PlayerCharacter::GetOwnerFactionFriendshipValue(TESFaction* key) {
     SKD_FN(14075b060);
     unsigned result = 0;  // src: GUESS (medium)
     if (key && ((key->data.flags >> 0xf) & 1)) {
-        unsigned hashValue[2];  // src: GUESS (medium)  hash output of ((void (*)(void*, void*))sub_140ce25f0)(CRC32 of key)
         unsigned long long slotValue = 0;  // src: GUESS (medium)  packed four 16-bit slots
-        BSCRC32_CRC_8Bytes(hashValue, (unsigned long long)key);
-        char* buckets = (char*)this->factionOwnerFriendsMap.entries;  // src: GUESS (medium)
-        if (buckets) {
-            unsigned long long bucketIndex = (this->factionOwnerFriendsMap.capacity - 1u) & hashValue[0];  // src: GUESS (medium)
-            Struct_14075b060_entry* entry = &((Struct_14075b060_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
-            if (entry->next != nullptr) {
-                do {
-                    if ((char*)entry->faction == (char*)key) {
-                        slotValue = entry->slotValue;
-                        break;
-                    }
-                    entry = (Struct_14075b060_entry*)entry->next;
-                } while ((char*)entry != (char*)this->factionOwnerFriendsMap.sentinel);
-            }
-        }
+        hash_map::TableOf<uint64_t, uint64_t>(this->factionOwnerFriendsMap).GetAt((unsigned long long)key, slotValue);
         unsigned short* slot = (unsigned short*)&slotValue;  // src: GUESS (medium)
         unsigned slotIndex = 0;  // src: GUESS (medium)
         do {
@@ -4273,7 +3939,7 @@ char PlayerCharacter::ClearAssumedIdentity(char* expectedRef /* src: GUESS (low)
         NiRefObject* releaseObj = (NiRefObject*)(handleTarget + 0x20);  // src: GUESS (medium)
         long prevRefCount = _InterlockedExchangeAdd((volatile long*)(handleTarget + 0x28), -1);  // src: GUESS (medium)
         if (((prevRefCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)releaseObj)->DeleteThis();
+            releaseObj->DeleteThis();
         target = handleTarget;
     }
     if (!target || (expectedRef && expectedRef != target))
@@ -4859,17 +4525,17 @@ void PlayerCharacter::UpdatePositionHistory() {
 void PlayerCharacter::SwitchBehaviorGraph() {
     SKD_FN(14075e770);
     SPb obj;  // src: GUESS (medium) resolved state object held via handle
-    if (!((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&obj.p))  // class: GUESS (confidence: medium) (read, not recorded)
+    if (!(&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&obj.p))  // class: GUESS (confidence: medium) (read, not recorded)
         return;
-    if (((Struct_14075e770_p*)obj.p)->graphCount != 2)
+    if (((BSAnimationGraphManager*)obj.p)->graphs.size != 2)
         return;
 
     long long lookupA = 0;  // src: GUESS (low) out-param of sub_140765b90
     char found;  // src: GUESS (medium) lookup success flag
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((BSAnimationGraphManager*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_UnregisterSink_c3a50(lookupA, this ? (long long)this + 0xD0 : 0);
@@ -4877,31 +4543,31 @@ void PlayerCharacter::SwitchBehaviorGraph() {
     long long lookupB = 0;  // src: GUESS (low) out-param of sub_140765930
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((BSAnimationGraphManager*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_BSAnimationGraphEvent_UnregisterSink(lookupB, ActorMediator_pInstance);
 
     SPb resultRef;  // src: GUESS (low) temp ref released on scope exit
     sub_140766cf0(obj.p, &resultRef.p);
-    BSAnimationGraphManager_SetActiveGraph(obj.p, ((unsigned char)((Struct_14075e770_p*)obj.p)->activeGraph - 1) & 1);
-    bool modeFlag = ((Struct_14075e770_p*)obj.p)->activeGraph == 1;  // src: GUESS (medium) mode == 1 after toggle
+    BSAnimationGraphManager_SetActiveGraph(obj.p, ((unsigned char)((BSAnimationGraphManager*)obj.p)->activeGraph - 1) & 1);
+    bool modeFlag = ((BSAnimationGraphManager*)obj.p)->activeGraph == 1;  // src: GUESS (medium) mode == 1 after toggle
     Opaque_14075e770_modeArg* modeArg = (Opaque_14075e770_modeArg*)&modeFlag;  // src: GUESS (low)
     sub_140765350(obj.p, &modeArg);  // src: GUESS (low)
 
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((BSAnimationGraphManager*)ref.p)->activeGraph : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_RegisterSink_c1c70(lookupA, this ? (long long)this + 0xD0 : 0);
 
     {
         SPa ref;  // src: GUESS (low)
-        ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->graphHolder[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
+        (&static_cast<IAnimationGraphManagerHolder&>(*this))->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
+        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((BSAnimationGraphManager*)ref.p)->activeGraph : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(lookupB, ActorMediator_pInstance);
@@ -4984,7 +4650,7 @@ __forceinline bool LooksIntoSun(Sky* sky) {
     const float kAlmostZero = kFloat_1em6_copy2;
     clib::NiPoint3 toSun = {0.0f, 0.0f, 0.0f};
     Sun_GetSunPositionData(sun, &toSun);
-    const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((toSun.y * toSun.y + toSun.x * toSun.x) + toSun.z * toSun.z)));
+    const float length = sqrtf((toSun.y * toSun.y + toSun.x * toSun.x) + toSun.z * toSun.z);
     const float scale = length > kAlmostZero ? 1.0f / length : 0.0f;
     toSun.x *= scale;
     toSun.y *= scale;
@@ -5084,7 +4750,7 @@ char PlayerCharacter::AIControlledActivate(char* unusedArg /* src: GUESS (low) *
     PlayerCharacter* const player = this;  // src: GUESS (medium) same object, typed view
     bool failed = false;  // src: GUESS (medium) result of the activate check
     if ((int)((UI*)UI_pInstance)->numPausesGame == 0 && *(int*)&player->boolBits >= 0) {
-        bool notFlag2 = ((((Struct_140760600_DAT_1431a5690*)ControlMap_pInstance)->enabledControls >> 2) & 1) == 0;  // src: GUESS (low)
+        bool notFlag2 = ((ControlMap_pInstance->enabledControls >> 2) & 1) == 0;  // src: GUESS (low)
         unsigned checkResult = Actor_GetAttackState((char*)this);  // src: GUESS (low)
         bool allowFlag = notFlag2;  // src: GUESS (low)
         if (checkResult != 0xFFFFFFFFu)

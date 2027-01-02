@@ -17,7 +17,6 @@ int BSTaskThread::Signal() {
 }
 
 // sub_140fc2770  name: BSTaskThread::~BSTaskThread  // src: GUESS (confidence: medium) (resets vtable, closes two HANDLE fields at +0x50/+0x58, then tail-calls base dtor)
-// sub_140fc2770: BSTaskThread-style dtor thunk; set vtable, CloseHandle x2 (+0x50,+0x58), tail-call base dtor.
 void BSTaskThread::Destruct() {
     SKD_FN(140fc2770);
     // Reset the vtable to this class's before releasing owned handles.

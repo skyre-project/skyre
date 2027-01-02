@@ -92,29 +92,6 @@ struct Struct_140813f00_p {
 };
 static_assert(sizeof(Struct_140813f00_p) == 0xC, "Struct_140813f00_p layout");
 }
-namespace {
-// Struct_140813f00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatCoverSearchData at the same offsets
-struct Struct_140813f00_self {
-    unsigned char _pad_0[0x4];
-    unsigned char flags[0x4];           // 04
-    unsigned char actorRadius[0x4];           // 08
-    unsigned char actorHeight[0x4];           // 0C
-    unsigned char actorStandCoverHeight[0x1];           // 10
-    unsigned char actorCrouchCoverHeight[0x3];           // 11
-    unsigned char minDistance[0x4];           // 14
-    unsigned char maxDistance[0x4];           // 18
-    unsigned char actorLocation[0xC];           // 1C
-    unsigned char threatLocation[0x10];          // 28
-    Struct_140813f00_unk38_el* secondaryThreatArray;   // 38
-    unsigned int capacity;                 // 40  src: GUESS (low)
-    unsigned char _pad_44[0x4];
-    unsigned int secondaryThreatCount;  // 48  src: GUESS (medium)
-    unsigned char _pad_4C[0x4];
-    void* aimController;  // 50
-};
-static_assert(sizeof(Struct_140813f00_self) == 0x58, "Struct_140813f00_self layout");
-}
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void ZeroInitArrayRange_f8890(void* arr, unsigned int start, unsigned int count);  // 1404f8890
@@ -180,7 +157,7 @@ char* CombatCoverSearchData::Construct_140813880(CombatController* combat /* src
         data->actorLocation = actor.p->data.location;
         data->threatLocation = threat.p->data.location;
         CombatGroup_BuildTargetLastSeenLocationArray(combat->combatGroup, data->secondaryThreats, fCombatCoverSecondaryThreatLastSeenTime);
-        if (data->coverType == 0 && combat->previousAimController) data->CopyAim(combat->previousAimController);
+        if (data->coverType == 0 && combat->currentAimController) data->CopyAim(combat->currentAimController);
         data->unk14 = unk14;
         data->unk18 = unk18;
     }
@@ -225,38 +202,37 @@ void CombatCoverSearchData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (mediu
 // Stream loader for object fields, 12-byte element BSTArray (+0x38), and smart pointer (+0x50).
 void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140813f00);
-    Struct_140813f00_self* self /* src: GUESS (high) */ = (Struct_140813f00_self*)this;
-    stream->LoadFormID_140442b40((unsigned int*)self);
-    stream->LoadDataEndian(&self->flags, 4);
-    stream->LoadDataEndian(&self->actorRadius, 4);
-    stream->LoadDataEndian(&self->actorHeight, 4);
-    stream->LoadDataEndian(&self->actorStandCoverHeight, 1);
-    stream->LoadDataEndian(&self->actorCrouchCoverHeight, 1);
-    stream->LoadDataEndian(&self->minDistance, 4);
-    stream->LoadDataEndian(&self->maxDistance, 4);
-    stream->LoadDataEndian(&self->actorLocation, 0xc);
-    stream->LoadDataEndian(&self->threatLocation, 0xc);
+    stream->LoadFormID_140442b40((unsigned int*)this);
+    stream->LoadDataEndian(&this->flags, 4);
+    stream->LoadDataEndian(&this->actorRadius, 4);
+    stream->LoadDataEndian(&this->actorHeight, 4);
+    stream->LoadDataEndian(&this->actorStandCoverHeight, 1);
+    stream->LoadDataEndian(&this->actorCrouchCoverHeight, 1);
+    stream->LoadDataEndian(&this->minDistance, 4);
+    stream->LoadDataEndian(&this->maxDistance, 4);
+    stream->LoadDataEndian(&this->actorLocation, 0xc);
+    stream->LoadDataEndian(&this->threatLocation, 0xc);
 
     unsigned int want = stream->ReadVarCount();  // src: GUESS (medium) (element count read from stream)
     size_t off = 0;  // src: GUESS (medium) (byte offset into element array)
     size_t count = want;  // src: GUESS (medium) (elements left to read)
     if (want) {
-        unsigned int curSize = self->secondaryThreatCount;  // src: GUESS (medium) (current element count)
+        unsigned int curSize = this->secondaryThreatArray.size;  // src: GUESS (medium) (current element count)
         if (want != curSize) {
-            unsigned int cap = self->capacity;  // src: GUESS (medium) (array capacity)
+            unsigned int cap = this->secondaryThreatArray.capacity;  // src: GUESS (medium) (array capacity)
             if (want > cap) {
                 bool ok;  // src: GUESS (low)
                 if (cap == 0)
-                    ok = BSTArrayHeapAllocator_Allocate(&self->secondaryThreatArray, want, 0xc);
+                    ok = BSTArrayHeapAllocator_Allocate(&this->secondaryThreatArray, want, 0xc);
                 else
-                    ok = BSTArrayHeapAllocator_Reallocate(&self->secondaryThreatArray, want, curSize, 0, 0, 0xc);
+                    ok = BSTArrayHeapAllocator_Reallocate(&this->secondaryThreatArray, want, curSize, 0, 0, 0xc);
                 if (!ok)
                     goto read_loop;
-                unsigned int oldSize = self->secondaryThreatCount;  // src: GUESS (medium) (size before growth)
-                ZeroInitArrayRange_f8890(&self->secondaryThreatArray, oldSize, want - oldSize);
+                unsigned int oldSize = this->secondaryThreatArray.size;  // src: GUESS (medium) (size before growth)
+                ZeroInitArrayRange_f8890(&this->secondaryThreatArray, oldSize, want - oldSize);
             } else if (want >= curSize) {
                 unsigned int diff = want - curSize;  // src: GUESS (medium) (number of new elements)
-                Struct_140813f00_p* p = (Struct_140813f00_p*)(self->secondaryThreatArray)[(uint64_t)curSize].unk00;  // src: GUESS (medium) (first new element)
+                Struct_140813f00_p* p = (Struct_140813f00_p*)((Struct_140813f00_unk38_el*)this->secondaryThreatArray.data)[(uint64_t)curSize].unk00;  // src: GUESS (medium) (first new element)
                 if (diff != 0) {
                     uint64_t rem = diff;  // src: GUESS (medium) (elements to zero)
                     do {
@@ -267,27 +243,27 @@ void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
                     } while (rem);
                 }
             }
-            self->secondaryThreatCount = want;
+            this->secondaryThreatArray.size = want;
         }
     } else {
-        self->secondaryThreatCount = 0;
+        this->secondaryThreatArray.size = 0;
     }
 
 read_loop:
     if (want) {
         do {
-            stream->LoadDataEndian((char*)self->secondaryThreatArray + off, 0xc);
+            stream->LoadDataEndian((char*)this->secondaryThreatArray.data + off, 0xc);
             off += 0xc;
             --count;
         } while (count);
     }
 
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (ref-counted object read from stream)
-    NiRefObject* oldObj = (NiRefObject*)self->aimController;  // src: GUESS (medium) (previously held smart pointer)
+    NiRefObject* oldObj = (NiRefObject*)this->aimController;  // src: GUESS (medium) (previously held smart pointer)
     if (oldObj != (void*)newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)(&newObj->_refCount));
-        self->aimController = newObj;
+        this->aimController = newObj;
         if (oldObj) {
             if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1) {
                 oldObj->DeleteThis();

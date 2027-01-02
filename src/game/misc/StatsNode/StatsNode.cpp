@@ -1,6 +1,7 @@
 // StatsNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/StatsNode.h
 #include "types/BSAnimationGraphEvent.h"
+#include "types/BGSPerk.h"
 #include "types/NiNode.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -23,17 +24,6 @@ struct Struct_1409809f0_animGraph {
     long long unk68;  // 68
 };
 static_assert(sizeof(Struct_1409809f0_animGraph) == 0x70, "Struct_1409809f0_animGraph layout");
-}
-
-namespace {
-// Struct_140983ba0_perk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140983ba0_perk {
-    unsigned char _pad_0[0x51];
-    signed char reqLevel;  // 51  src: GUESS (low)
-    unsigned char _pad_52[0x6];
-    unsigned char perkConditions[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPerk)
-};
-static_assert(sizeof(Struct_140983ba0_perk) == 0x60, "Struct_140983ba0_perk layout");
 }
 
 namespace {
@@ -246,13 +236,13 @@ unsigned int StatsNode::GetPerkNodeStatus_83ba0(unsigned int childIndex /* src: 
         BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(perkTree, &visitor);  // SetNode::LookupOrInsert
         Struct_140983ba0_node* node = (Struct_140983ba0_node*)visitor.foundNode;  // src: GUESS (medium)
         if (node) {
-            Struct_140983ba0_perk* perk = (Struct_140983ba0_perk*)node->perk;  // src: GUESS (low)
+            BGSPerk* perk = (BGSPerk*)node->perk;  // src: GUESS (low)
             bool hasPerk = Actor_HasPerk(g_pPlayer, (char*)perk);  // Actor::HasPerk  // src: GUESS (medium)
             if (childIndex == 0xFFFFFFFFu) {
                 if (hasPerk) {
                     status = 2;
                 } else {
-                    int reqLevel = perk->reqLevel;  // src: GUESS (medium)
+                    int reqLevel = (*(signed char*)&perk->data.level);  // src: GUESS (medium)
                     if (reqLevel < (int)Actor_GetLevel(g_pPlayer) &&  // Actor::GetLevel
                         TESCondition_IsTrue_a6e20(&perk->perkConditions, g_pPlayer, nullptr)) {  // TESCondition::IsTrue
                         status = 1;

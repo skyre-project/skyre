@@ -14,7 +14,7 @@ struct Opaque_1409d54a0_resolved;
 struct Variant;
 extern "C" char* BGSStoryEvent_QRef(void* a, void* b, void* c);  // 1405329f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" unsigned long long* sub_1409d2430(void* out, void* a, void* b);
+extern "C" unsigned long long* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_d2430(void* out, void* a, void* b);  // 1409d2430
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
@@ -48,6 +48,6 @@ extern "C" void sub_1409d54a0(unsigned* handle /* src: GUESS (medium) */,
     Opaque_1409d54a0_resolved* resolved = (Opaque_1409d54a0_resolved*)BGSStoryEvent_QRef(owner, &dummy, (char*)(uintptr_t)*handle);  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(resolved, &smartPtr);
     rel.p = smartPtr;
-    sub_1409d2430(tmp.v, smartPtr, source);
+    BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_d2430(tmp.v, smartPtr, source);
     BSScript_Variable_Assign(dst, tmp.v);
 }

@@ -8,9 +8,6 @@
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/BGSLocAlias.h"
 
-// Opaque_140a16d00_resultBuf: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a16d00_resultBuf;
-
 namespace {
 // Struct_140a16d00_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a16d00_inner {
@@ -63,7 +60,7 @@ namespace {
 
 extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
     AutoMemContext scope(MC_VM_GAME);
-    Opaque_140a16d00_resultBuf* resultBuf;  // src: GUESS (medium) out-param for sub_140a16b70
+    BSScript__IVirtualMachine* resultBuf;  // src: GUESS (medium) out-param for sub_140a16b70
 
     // Lazily one-time-initialise the allocator; state 2 means already done.
     Struct_140a16d00_clearAlias* clearAlias = (Struct_140a16d00_clearAlias*)MemoryManager::Instance().Allocate(0x58, 0, 0);  // src: GUESS (medium)

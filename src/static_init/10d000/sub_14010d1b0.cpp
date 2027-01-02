@@ -2,15 +2,7 @@
 // sub_14010d1b0 -- std::string::assign(const char* s, size_t n) (MSVC14 STL layout:
 //   +0 ptr/SSO[16], +0x10 size, +0x18 capacity), custom allocator = sub_14010ec50.
 //   Returns this.
-
-namespace {
-// Struct_14010d1b0_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
-struct Struct_14010d1b0_a1 {
-    unsigned char _pad_0[0x10];
-    long long length;                    // 10  src: GUESS (medium)
-    long long capacity;                    // 18  src: GUESS (medium)
-};
-}
+#include "msvc_std.h"
 
 namespace {
 // Struct_14010d1b0_buf: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -27,11 +19,11 @@ extern "C" void* MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 140
 extern "C" __declspec(noreturn) void ThrowStringLengthError(void);                // _Xlength_error
 
 extern "C" long long* sub_14010d1b0(long long* self, const void* src, size_t n) {
-    unsigned long long cap = (unsigned long long)((Struct_14010d1b0_a1*)self)->capacity;
+    unsigned long long cap = (unsigned long long)((msvc::String*)self)->capacity;
     if (n <= cap) {
         long long* dst = self;
         if (0x10 <= cap) dst = (long long*)self[0];
-        ((Struct_14010d1b0_a1*)self)->length = n;
+        ((msvc::String*)self)->size = n;
         memmove(dst, src, n);
         ((char*)dst)[n] = 0;
     } else {
@@ -44,8 +36,8 @@ extern "C" long long* sub_14010d1b0(long long* self, const void* src, size_t n) 
             if (want < grown) newcap = grown;
         }
         char* p = (char*)MemoryManager_AllocAligned_0ec50(newcap + 1);
-        ((Struct_14010d1b0_a1*)self)->length = n;
-        ((Struct_14010d1b0_a1*)self)->capacity = newcap;
+        ((msvc::String*)self)->size = n;
+        ((msvc::String*)self)->capacity = newcap;
         memcpy(p, src, n);
         p[n] = 0;
         if (0x10 <= cap) {

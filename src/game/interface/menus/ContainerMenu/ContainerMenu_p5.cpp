@@ -98,14 +98,6 @@ struct Struct_140911cb0_a1_unk28 {
 };
 static_assert(sizeof(Struct_140911cb0_a1_unk28) == 0x18, "Struct_140911cb0_a1_unk28 layout");
 }
-namespace {
-// Struct_140911cb0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of FxDelegateArgs, field names from there)
-struct Struct_140911cb0_a1 {
-    unsigned char _pad_0[0x28];
-    Struct_140911cb0_a1_unk28* _args;  // 28
-};
-static_assert(sizeof(Struct_140911cb0_a1) == 0x30, "Struct_140911cb0_a1 layout");
-}
 extern "C" void ControlMap_MapEvents(void* self, InputEvent* events);
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, void* tag, void* obj);
 extern "C" char** ButtonEvent_Init(char* self, int deviceType, int buttonCode, float a4, float a5);
@@ -206,16 +198,6 @@ struct FxResponseArgs2 {
 };
 
 }
-namespace {
-// Struct_140913ac0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140913ac0_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140913ac0_arr) == 0x18, "Struct_140913ac0_arr layout");
-}
 struct PlayerCharacter;
 namespace {
 // Struct_140913ac0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -250,7 +232,7 @@ struct RefRelease {
 // sub_140911ac0: Scaleform callback handler for ToggleMenuFade
 void ContainerMenu::ZoomItemModel() {
     SKD_FN(140911ac0);
-    ContainerMenu* args /* src: GUESS (low) */ = (ContainerMenu*)this;
+    ContainerMenu* args /* src: GUESS (low) */ = this;
     Struct_140911ac0_argList* argList = (Struct_140911ac0_argList*)(*(unsigned long long*)&args->depthPriority);  // src: GUESS (low)
     double direction = *reinterpret_cast<double*>((uintptr_t)(*(unsigned long long*)&args->fxDelegate) + 0x10);  // src: GUESS (medium)
     GFxValue val(direction);  // src: GUESS (medium)
@@ -277,8 +259,8 @@ void ContainerMenu::ZoomItemModel() {
 // sub_140911cb0: checks if a keycode maps to Jump or Sprint and responds via FxResponseArgs<2>
 void ContainerMenu::CheckForMouseEquip() {
     SKD_FN(140911cb0);
-    Struct_140911cb0_a1* delegateArgs = (Struct_140911cb0_a1*)this;
-    int keyMask = delegateArgs->_args->unk10;
+    ContainerMenu* delegateArgs = this;
+    int keyMask = ((Struct_140911cb0_a1_unk28 *)delegateArgs->fxDelegate)->unk10;
     ButtonEvent ev(keyMask);
     ControlMap_MapEvents(ControlMap_pInstance, (InputEvent*)&ev);
 
@@ -335,11 +317,11 @@ void ContainerMenu::CheckPlayerPlacedItem(void* entryPtr__p) {
         RefRelease guard = {refObj};  // src: GUESS (low)
         BGSEntryPoint_HandleEntryPoint(0x54, (Obj*)g_pPlayer, (Obj*)refObj, (Obj*)entry, &distance);
         if (distance > 0.0f) {
-            Struct_140913ac0_arr* arr = (Struct_140913ac0_arr*)&this->plantedPoisons;  // src: GUESS (medium)
+            clib::BSTArray<void *>* arr = &this->plantedPoisons;  // src: GUESS (medium)
             void* allocCtx[3];  // src: GUESS (medium)
             allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocCtx[1] = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, allocCtx, arr->capacity, 8);  // src: GUESS (medium)
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, allocCtx, arr->capacity, 8);  // src: GUESS (medium)
             if (idx != 0xFFFFFFFF)
                 *(long long*)(*(long long*)arr + 8ULL * idx) = entry;
         }

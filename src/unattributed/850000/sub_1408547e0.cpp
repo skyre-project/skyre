@@ -1,17 +1,9 @@
 // name: BSTArray<NiPointer<Actor>,BSTSmallArrayHeapAllocator<1024> >::~BSTArray<NiPointer<Actor>,BSTSmallArrayHeapAllocator<1024> >  // src: FO4_PDB (??1?$BSTArray@V?$NiPointer@VActor@@@@V?$BSTSmallArrayHeapAllocator@$0EAA@@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 10.9, 3.5 above the next one)
 // Teardown of a refcounted pointer array at a1 (inline/heap selector at +8, count at +0x408); tail-calls sub_140ce0ca0.
 #include "types/NiRefObject.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1408547e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408547e0_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408547e0_obj) == 0x2C, "Struct_1408547e0_obj layout");
-}
 
 namespace {
 // Struct_1408547e0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,10 +38,10 @@ extern "C" __int64 sub_1408547e0(int* rec /* src: GUESS (medium) */) {
             unsigned remaining = *countPtr;  // src: GUESS (medium)
             do {
                 if (entry[0]) {
-                    Struct_1408547e0_obj* obj = (Struct_1408547e0_obj*)entry[0];  // src: GUESS (medium)
-                    char* refSlot = (char*)&obj->handleRefObject;  // src: GUESS (medium)
+                    TESObjectREFR* obj = (TESObjectREFR*)entry[0];  // src: GUESS (medium)
+                    char* refSlot = (char*)&static_cast<BSHandleRefObject&>(*obj);  // src: GUESS (medium)
                     // Release the held object when its refcount drops to zero.
-                    if (((_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1) & 0x3ff) == 0)
+                    if (((_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1) & 0x3ff) == 0)
                         ((NiRefObject*)refSlot)->DeleteThis();
                 }
                 entry += 1;

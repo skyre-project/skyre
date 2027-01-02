@@ -31,7 +31,7 @@ extern "C" void sub_140b832e0(hkpConstraintInstance* self, hkpSimpleContactConst
     if (!cur)
         goto update_owner;
     if ((char*)cur == (char*)oldNode) {
-        self->constraintModifiers = newNode;
+        self->constraintModifiers = (hkpModifierConstraintAtom*)newNode;
     update_owner:
         if (owner) {
             owner->atoms = newNode;

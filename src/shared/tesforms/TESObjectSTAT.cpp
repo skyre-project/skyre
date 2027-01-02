@@ -37,7 +37,6 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140287460  name: TESObjectSTAT::TESObjectSTAT  // src: LE_MAP (??0TESObjectSTAT@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140287460: TESObjectSTAT object constructor (base ctor, member ctor at +0x30, vtables, field init); returns this.
 TESObjectSTAT* TESObjectSTAT::Construct() {
     SKD_FN(140287460);
     this->TESBoundObject::Construct();

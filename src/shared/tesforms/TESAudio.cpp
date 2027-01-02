@@ -312,23 +312,7 @@ struct Struct_1405e8e30_form_2 {
 };
 static_assert(sizeof(Struct_1405e8e30_form_2) == 0x28, "Struct_1405e8e30_form_2 layout");
 }
-namespace {
-// Struct_1405e8e30_obj30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e8e30_obj30 {
-    unsigned char _pad_0[0x20];
-    unsigned char descriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e8e30_obj30) == 0x28, "Struct_1405e8e30_obj30 layout");
-}
 // BGSReverbParameters in sub_1405e8e30: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1405e8e30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e8e30_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1405e8e30_DAT_14219e5c0) == 0x164, "Struct_1405e8e30_DAT_14219e5c0 layout");
-}
 namespace {
 // Struct_1405e8e30_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8e30_res {
@@ -337,37 +321,10 @@ struct Struct_1405e8e30_res {
 };
 static_assert(sizeof(Struct_1405e8e30_res) == 0x20, "Struct_1405e8e30_res layout");
 }
-namespace {
-// Struct_1405e8e30_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e8e30_form {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e8e30_form) == 0x18, "Struct_1405e8e30_form layout");
-}
 // Opaque_1405e8e30_dummyOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e8e30_dummyOut;
 // Opaque_1405e8e30_table: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e8e30_table;
-namespace {
-// Struct_1405e8e30_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e8e30_mgr {
-    unsigned char _pad_0[0x16C];
-    unsigned char flags;  // 16C  src: GUESS (low) (field of BSAudioManager)
-    unsigned char _pad_16D[0x3];
-};
-static_assert(sizeof(Struct_1405e8e30_mgr) == 0x170, "Struct_1405e8e30_mgr layout");
-}
-namespace {
-// Struct_1405e8e30_listPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e8e30_listPtr {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405e8e30_listPtr) == 0x18, "Struct_1405e8e30_listPtr layout");
-}
 namespace {
 // Struct_1405e8e30_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e8e30_item {
@@ -467,25 +424,9 @@ struct ScrapGuard {
 };
 }
 // BGSReverbParameters in sub_1405e9780: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1405e9780_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e9780_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1405e9780_DAT_14219e5c0) == 0x164, "Struct_1405e9780_DAT_14219e5c0 layout");
-}
 // Opaque_1405e9780_audioMgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e9780_audioMgr;
 struct TESForm;
-namespace {
-// Struct_1405e9880_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e9880_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_1405e9880_DAT_14219e5c0) == 0x164, "Struct_1405e9880_DAT_14219e5c0 layout");
-}
 namespace {
 // Struct_1405e9880_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e9880_slot {
@@ -580,7 +521,7 @@ unsigned long TESAudio::CategorizeVoice(Actor* self, Struct_1405e8840* handle /*
 
     unsigned lookup[4];  // src: GUESS (low) out buffer for sub_140687400
     Rec rec;  // src: GUESS (medium) record staged before array write
-    rec.id = *(int*)((Actor*)self)->GetActorHandle(lookup);
+    rec.id = *(int*)self->GetActorHandle(lookup);
     rec.a = recA;
     rec.b = recB;
     rec.c = recC;
@@ -697,23 +638,23 @@ void TESAudio::UpdateRegionSounds() {
     SKD_FN(1405e8e30);
     AutoMemContext tagGuard(MC_AUDIO_SOUND);
 
-    Struct_1405e8e30_mgr* mgr = (Struct_1405e8e30_mgr*)BSAudioManager_GetSingleton_ca610();
-    if ((mgr->flags & 1) == 0)
+    BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
+    if (((*(unsigned char*)&mgr->flags) & 1) == 0)
         return;
     if (g_MenuModeChangeListener_ProcessEvent_int > 0)
         return;
     if (GetGlobal_cd650() != 0)
         return;
 
-    Struct_1405e8e30_listPtr* listPtr = (Struct_1405e8e30_listPtr*)&((PlayerRegionState*)PlayerRegionState_pInstance)->regionSounds.data;
+    clib::BSTArray<void>* listPtr = (clib::BSTArray<void>*)&((PlayerRegionState*)PlayerRegionState_pInstance)->regionSounds.data;
     SoundHandle* foundVal = nullptr;
 
     BGSAcousticSpace* weather = (BGSAcousticSpace*)pCurrentSpace;
     if (!weather) {
         weather = (BGSAcousticSpace*)pCurrentCellSpace;
         if (weather) {
-            Struct_1405e8e30_obj30* obj30 = (Struct_1405e8e30_obj30*)weather->loopingSound;
-            if (((Struct_1405e8e30_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0) {
+            BGSSoundDescriptorForm* obj30 = weather->loopingSound;
+            if (((UI*)UI_pInstance)->numPausesGame > 0) {
                 BSSoundHandle_Stop(AmbientLoop);
                 BSSoundHandle_NonForwardingRelease(AmbientLoop);
             } else {
@@ -728,7 +669,7 @@ void TESAudio::UpdateRegionSounds() {
             }
             if (obj30) {
                 unsigned long long m = BSAudioManager_GetSingleton_ca610();
-                ((BSAudioManager*)m)->GetSoundHandle(AmbientLoop, &obj30->descriptor, 0x82);
+                ((BSAudioManager*)m)->GetSoundHandle(AmbientLoop, (unsigned char(*)[8])&static_cast<BSISoundDescriptor&>(*obj30), 0x82);
                 unsigned short v = BSAudioUtil_ClampFadeTimeSeconds(fASFadeInTime_Audio);
                 BSSoundHandle_FadeInPlay((unsigned int*)AmbientLoop, v);
             }
@@ -740,15 +681,15 @@ void TESAudio::UpdateRegionSounds() {
         if (obj38) {
             TESRegionData* res = TESRegionDataList_Find(obj38->dataList, 7);
             if (res) {
-                listPtr = (Struct_1405e8e30_listPtr*)((Struct_1405e8e30_res*)res)->soundList;
+                listPtr = (clib::BSTArray<void>*)((Struct_1405e8e30_res*)res)->soundList;
             }
         }
     }
 
     int diff = GetTickCount() - (DWORD)iLastRegionUpdate;
     unsigned int absDiff = (diff ^ (diff >> 31)) - (diff >> 31);
-    if (absDiff <= 0x1F4 || listPtr->count == 0) {
-        if (!listPtr || listPtr->count == 0) {
+    if (absDiff <= 0x1F4 || listPtr->size == 0) {
+        if (!listPtr || listPtr->size == 0) {
             unsigned int cap = (*(unsigned int*)&g_TESAudio_int);
             if (cap != (*(unsigned int*)&g_TESAudio_count)) {
                 Opaque_1405e8e30_table* table = (Opaque_1405e8e30_table*)(*(char**)&g_TESAudio_qword);
@@ -788,7 +729,7 @@ void TESAudio::UpdateRegionSounds() {
     unsigned int countLeft = uRegionSoundsAllowedPerUpdate_Audio;
     // Sky pointer as stored at TES::sky (+0x100); read as a raw byte pointer for the offset accesses below.
     Sky* sky = g_tes->sky;
-    char** it = (char**)listPtr->entries;
+    char** it = (char**)listPtr->data;
 
     float signMask = *(float*)kMask_AllS_copy3;
     float one = kFloat_1_copy10;
@@ -796,13 +737,13 @@ void TESAudio::UpdateRegionSounds() {
     float invMax = kFloat_2p328306em10;
 
     while (true) {
-        unsigned int count = listPtr->count;
-        char** end = count ? ((char**)listPtr->entries + count) : nullptr;
+        unsigned int count = listPtr->size;
+        char** end = count ? ((char**)listPtr->data + count) : nullptr;
         if (it == end)
             break;
 
         Struct_1405e8e30_item* item = (Struct_1405e8e30_item*)*it;
-        Struct_1405e8e30_form* form = (Struct_1405e8e30_form*)(item ? (char*)item->sound : nullptr);
+        TESForm* form = (TESForm*)(item ? (char*)item->sound : nullptr);
         if (form) {
             BSISoundDescriptor* vobj = (BSISoundDescriptor*)((Struct_1405e8e30_form_2*)form)->descriptor;
             bool active = vobj->DoAudibilityTest(fRegionRandomSoundPlacementBase_Audio);
@@ -1018,7 +959,7 @@ void TESAudio::SetAcousticSpace(BGSAcousticSpace* self /* src: GUESS (high) */) 
     if (pCurrentSpace != (char*)self) {
         BGSSoundDescriptorForm* loopingSound = self->loopingSound;
         // Stop the old handle outright if the state flag is set, otherwise fade it out.
-        if (((Struct_1405e9780_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
+        if (((UI*)UI_pInstance)->numPausesGame) {
             ((bool (*)(void* self))BSSoundHandle_Stop)(((char*)AmbientLoop));
             ((bool (*)(void* self))BSSoundHandle_NonForwardingRelease)(((char*)AmbientLoop));
         } else {
@@ -1051,7 +992,7 @@ void TESAudio::ClearAcousticSpace(BGSAcousticSpace* self /* src: GUESS (medium) 
     // Cancel only the pending request, unless suppressed or a different request was passed in.
     if (bLockAcousticSpace == 0 && (*(void**)&pCurrentSpace) != 0 && (self == 0 || ((void*)self) == (*(void**)&pCurrentSpace))) {
         // Field at +0x160 nonzero: the sound is live, so stop it outright; otherwise fade it out.
-        if (UI_pInstance != 0 && ((Struct_1405e9880_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0) {
+        if (UI_pInstance != 0 && ((UI*)UI_pInstance)->numPausesGame != 0) {
             ((bool (*)(void*))BSSoundHandle_Stop)(((char*)AmbientLoop));  // BSSoundHandle::Stop
             ((bool (*)(void*))BSSoundHandle_NonForwardingRelease)(((char*)AmbientLoop));  // BSSoundHandle::Stop
         } else {

@@ -8,6 +8,7 @@
 #include "types/NiBinaryStream.h"
 #include <new>
 #include <intrin.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -90,10 +91,10 @@ void NiPSysModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa0f40);
     char activeByte;  // src: GUESS (medium)
     NiObject_LoadBinary();
-    if (stream->nifMaxVersion >= 0x14010001u)
-        stream->LoadFixedString((long long*)&this->name);
-    else
+    if (stream->nifMaxVersion < 0x14010001u)
         stream->LoadCStringAsFixedString(&this->name);
+    else
+        stream->LoadFixedString((long long*)&this->name);
     NiStreamLoadBinary(*stream, this->order);
     NiStream_ReadLinkID(stream);
     NiStreamLoadBinary(*stream, activeByte);
@@ -149,31 +150,14 @@ void NiPSysModifier::ProcessClone(long long cloning__p /* src: GUESS (medium) */
     clib::BSTScatterTable* cloning = (clib::BSTScatterTable*)cloning__p;
     SKD_FN(140fa11d0);
     long long resolved = 0;  // src: GUESS (medium) result of the this-key lookup, reused as call arg
-    unsigned selfHash;  // src: GUESS (medium) CRC32 of this
     unsigned targetHash;  // src: GUESS (medium) CRC32 of this->target
-    Struct_140fa11d0_node* node;  // src: GUESS (medium) bucket chain cursor for this key
     Struct_140fa11d0_node* targetNode;  // src: GUESS (medium) bucket chain cursor for target key
     unsigned long long targetKey;  // src: GUESS (medium) this->target as 64-bit key
     long long savedResolved;  // src: GUESS (medium) copy of resolved before second lookup
-    char* bucketsSelf;  // src: GUESS (medium) hash table bucket array for this lookup
     char* bucketsTarget;  // src: GUESS (medium) hash table bucket array for target lookup
 
     this->NiObject::ProcessClone((long long)cloning);
-    BSCRC32_CRC_8Bytes(&selfHash, (unsigned long long)this);
-    // bucket index = hash & (count - 1); each bucket is 0x18 bytes, chain link at +0x10
-    bucketsSelf = (char*)cloning->entries;
-    if (bucketsSelf) {
-        node = &((Struct_140fa11d0_node*)bucketsSelf)[((unsigned long long)(cloning->capacity - 1) & (unsigned long long)selfHash)];
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140fa11d0_node*)node->next;
-                if ((char*)node == (char*)cloning->sentinel)
-                    goto L7;
-            }
-            resolved = node->resolved;
-        }
-    }
-L7:
+    hash_map::TableOf<uint64_t, long long>(*cloning).GetAt((unsigned long long)this, resolved);
     targetKey = (unsigned long long)this->target;
     savedResolved = resolved;
     BSCRC32_CRC_8Bytes(&targetHash, targetKey);

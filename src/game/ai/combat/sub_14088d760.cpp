@@ -1,6 +1,9 @@
 // name: CombatShoutController::ProcessShoutEntry  // src: GUESS (confidence: low) (resolves actor handle, compares equipped shout to entry value, calls EquipShout on mismatch, marks e)
 // Reconstructs sub_14088d760: resolves TLS actor handle, updates target entry via sub_1406dc5d0 and sub_140824610, and marks entry complete.
 #include "types/AIProcess.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/Actor.h"
 #include "types/TESBoundObject.h"
 #include "types/CombatInventoryItem.h"
@@ -14,34 +17,6 @@ struct CombatInventoryItem;
 struct TESShout;
 
 namespace {
-// Struct_14088d760_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088d760_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14088d760_unk158) == 0x28, "Struct_14088d760_unk158 layout");
-}
-
-namespace {
-// Struct_14088d760_thread_ctx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088d760_thread_ctx_2 {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* behaviorController;                       // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14088d760_thread_ctx_2) == 0x160, "Struct_14088d760_thread_ctx_2 layout");
-}
-
-namespace {
-// Struct_14088d760_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088d760_unk00 {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14088d760_unk00) == 0x160, "Struct_14088d760_unk00 layout");
-}
-
-namespace {
 struct Struct_14088d760_thread_ctx;
 }
 
@@ -51,21 +26,6 @@ struct Struct_14088d760_tls_slot {
     Struct_14088d760_thread_ctx* combatThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088d760_tls_slot) == 0x8, "Struct_14088d760_tls_slot layout");
-}
-
-namespace {
-// Struct_14088d760_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14088d760_ctx2 {
-    unsigned char _pad_0[0x10];
-    void* inventory;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actor;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14088d760_ctx2) == 0xD8, "Struct_14088d760_ctx2 layout");
 }
 
 namespace {
@@ -117,14 +77,14 @@ struct Pair128 {
 
 extern "C" void sub_14088d760() {
     Struct_14088d760_tls_slot* tls_slot = (Struct_14088d760_tls_slot*)(((char**)__readgsqword(0x58))[_tls_index] + 0x6A0);  // src: GUESS (low)
-    Struct_14088d760_thread_ctx_2* thread_ctx = (Struct_14088d760_thread_ctx_2*)tls_slot->combatThread;  // src: GUESS (low)
-    Struct_14088d760_ctx2* ctx = (Struct_14088d760_ctx2*)((Struct_14088d760_unk158*)thread_ctx->behaviorController)->combatController;  // src: GUESS (low)
+    CombatBehaviorThread* thread_ctx = (CombatBehaviorThread*)tls_slot->combatThread;  // src: GUESS (low)
+    CombatController* ctx = thread_ctx->controller->combatController;  // src: GUESS (low)
 
     Struct_14088d760_target_entry* target_entry = nullptr;  // src: GUESS (medium)
     Actor* actor;  // src: GUESS (medium) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int handle;  // src: GUESS (medium)
     if (ctx->cacheCount != 0) {
-        actor = (Actor*)ctx->actor;
+        actor = (Actor*)ctx->cachedAttacker;
         handle = 0;
     } else {
         handle = ctx->attackerHandle;
@@ -141,12 +101,12 @@ extern "C" void sub_14088d760() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&in.h, &guard.ref);
         actor = (Actor*)guard.ref;
         guard.ptr = guard.ref;
-        thread_ctx = (Struct_14088d760_thread_ctx_2*)tls_slot->combatThread;
+        thread_ctx = (CombatBehaviorThread*)tls_slot->combatThread;
     } else {
         guard.ptr = (char*)actor;
     }
 
-    Pair128 p = *(Pair128*)thread_ctx->currentContext;  // src: GUESS (medium)
+    Pair128 p = *(Pair128*)&thread_ctx->currentContextPtr;  // src: GUESS (medium)
     if (p.base) {
         target_entry = (Struct_14088d760_target_entry*)(*p.base + p.offset);
     }
@@ -161,7 +121,7 @@ extern "C" void sub_14088d760() {
         sub_entry = (CombatInventoryItem*)target_entry->item;
     }
 
-    Struct_14088d760_ctx2* ctx2 = (Struct_14088d760_ctx2*)*(char**)(((Struct_14088d760_unk00*)tls_slot->combatThread)->behaviorController + 0x20);  // src: GUESS (low)
+    CombatController* ctx2 = (CombatController*)*(char**)((char *)((CombatBehaviorThread*)tls_slot->combatThread)->controller + 0x20);  // src: GUESS (low)
     CombatInventory_Equip(ctx2->inventory, target_entry->equipSlot, sub_entry);
     target_entry->isEquipped = 1;  // mark entry complete
 }

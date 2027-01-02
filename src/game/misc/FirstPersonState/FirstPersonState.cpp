@@ -2,6 +2,8 @@
 // Layout: types/FirstPersonState.h
 #include "default_objects.h"
 #include "types/ButtonEvent.h"
+#include "types/ControlMap.h"
+#include "types/VATS.h"
 #include "types/Struct_1407b5140.h"
 #include "types/ExtraDataList.h"
 #include "types/InputEvent.h"
@@ -38,35 +40,6 @@ struct Struct_1408f46d0_handleValid_obj {
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_1408f46d0_handleValid_obj) == 0xC, "Struct_1408f46d0_handleValid_obj layout");
-}
-
-namespace {
-// Struct_1408f47a0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408f47a0_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_1408f47a0_DAT_1431a5690) == 0x124, "Struct_1408f47a0_DAT_1431a5690 layout");
-}
-
-namespace {
-// Struct_1408f47a0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408f47a0_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1408f47a0_DAT_1431a5720) == 0x24, "Struct_1408f47a0_DAT_1431a5720 layout");
-}
-
-namespace {
-// Struct_1408f47a0_spcameraRoot: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408f47a0_spcameraRoot {
-    unsigned char _pad_0[0x6C];
-    float translateX;                        // 6C  src: GUESS (medium)
-    float translateY;                        // 70  src: GUESS (medium)
-    float translateZ;                        // 74  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f47a0_spcameraRoot) == 0x78, "Struct_1408f47a0_spcameraRoot layout");
 }
 
 namespace {
@@ -222,15 +195,6 @@ static_assert(sizeof(Struct_1408f5740_self) == 0x90, "Struct_1408f5740_self layo
 }
 struct BGSDefaultObjectManager;
 struct PlayerCharacter;
-namespace {
-// Struct_1408f57c0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408f57c0_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_1408f57c0_DAT_1431a5690) == 0x124, "Struct_1408f57c0_DAT_1431a5690 layout");
-}
-
 // sub_1408f46d0  name: FirstPersonState::Begin  // src: COMMONLIB (vtable slot 0x1: void Begin() override)
 // sub_1408f46d0: init routine; calls two helpers, copies 3 dwords from global, stores float defaults.
 unsigned int FirstPersonState::Begin(unsigned char unused /* src: GUESS (low) */) {
@@ -280,7 +244,7 @@ void FirstPersonState::Update() {
     PlayerCamera_UpdateTargetLooking(((char*)this->camera));
 
     if ((((Actor*)g_pPlayer)->actorState1.lifeState & 0x3C000) == 0xC000 || sub_1407517d0(((char*)g_pPlayer))) {
-        if ((((Struct_1408f47a0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls >> 1) & 1) {
+        if ((ControlMap_pInstance->enabledControls >> 1) & 1) {
             this->sittingRotation = fFirstPersonSittingRotationSpeed_Camera * (PlayerControls_pInstance)->data.lookInputVec.x + this->sittingRotation;
         } else {
             float currentSitting = this->sittingRotation;
@@ -313,7 +277,7 @@ void FirstPersonState::Update() {
     }
 
     float one = kFloat_1_copy10;
-    if (!((Struct_1408f47a0_DAT_1431a5720*)VATS_pInstance)->mode) {
+    if (!((VATS*)VATS_pInstance)->mode) {
         bool rescale;
         if ((*(unsigned char*)&this->cameraPitchOverride) || ((((Actor*)g_pPlayer)->actorState1.lifeState >> 0x1C) - 1) <= 0xD ||
             ((Actor*)*(char**)&g_pPlayer)->IsBlocking() || Actor_IsCasting(((char*)g_pPlayer), 0)) {
@@ -452,7 +416,7 @@ void FirstPersonState::Update() {
         quat[3] = q[3];
     }
 
-    NiNode* fovNode = (NiNode*)(*(char**)&this->firstPersonFOVControl);
+    NiNode* fovNode = this->firstPersonFOVControl;
     if (fovNode) {
         float fovScaleX = fovNode->local.translate.x;
         float fovScaleY = fovNode->local.translate.y;
@@ -488,9 +452,9 @@ void FirstPersonState::Update() {
         m[6] = e;
         m[7] = g;
         m[8] = i;
-        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->translateX = camPos[0];
-        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->translateY = camPos[1];
-        ((Struct_1408f47a0_spcameraRoot*)spcameraRoot)->translateZ = camPos[2];
+        spcameraRoot->local.translate.x = camPos[0];
+        spcameraRoot->local.translate.y = camPos[1];
+        spcameraRoot->local.translate.z = camPos[2];
         s64 zero = 0;
         NiAVObject_Update(spcameraRoot, &zero);
     }
@@ -758,7 +722,7 @@ void FirstPersonState::InterpolateSmoothedValue() {
 }
 
 // sub_1408fc570  name: FirstPersonState::~FirstPersonState  // src: COMMONLIB (vtable slot 0x0: ~FirstPersonState() override)
-// sub_1408fc570: scalar deleting dtor thunk - base dtor, then sized free (0x90) if flag bit0 set; returns this
+// sub_1408fc570: Destroys the object; the caller's flag says whether its memory is freed too.
 FirstPersonState* FirstPersonState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1408fc570);
     PlayerInputHandler_dtor_f46b0((char*)this);
@@ -803,7 +767,7 @@ void FirstPersonState::UpdateSittingRotation() {
     SKD_FN(1408f57c0);
     FirstPersonState* obj /* src: GUESS (low) */ = this;
     if (((*(PlayerCharacter**)&g_pPlayer)->actorState1.lifeState & 0x3c000) == 0xc000 || ((bool (*)(PlayerCharacter* inputState /* src: GUESS (low) */))sub_1407517d0)((*(PlayerCharacter**)&g_pPlayer))) {
-        if (((Struct_1408f57c0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 2) {
+        if (ControlMap_pInstance->enabledControls & 2) {
             obj->sittingRotation = fFirstPersonSittingRotationSpeed_Camera * PlayerControls_pInstance->data.lookInputVec.x + obj->sittingRotation;
         } else {
             float value = obj->sittingRotation;  // src: GUESS (medium) current float at +0x68

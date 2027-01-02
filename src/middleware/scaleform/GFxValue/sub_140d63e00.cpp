@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Vtable-driven flag update: sets 0x10000 on *a3 and emits two 0x400/0x800 virtual calls on a1.
 #include <windows.h>
+#include "types/GFxMovieRoot.h"
 
 namespace {
 // Struct_140d63e00_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -9,16 +10,6 @@ struct Struct_140d63e00_self {
     unsigned char _pad_0[0x100];
     unsigned char unk100[0x8];  // 100
 };
-}
-
-namespace {
-// Struct_140d63e00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d63e00_v10 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-    unsigned char _pad_25E4[0x4];
-};
-static_assert(sizeof(Struct_140d63e00_v10) == 0x25E8, "Struct_140d63e00_v10 layout");
 }
 
 namespace {
@@ -60,7 +51,7 @@ extern "C" unsigned char sub_140d63e00(void** self, Struct_140d63e00_a2* id, uns
     int textCode;
     int focusRectMode;
     unsigned short c;
-    Struct_140d63e00_v10* movieRoot;
+    GFxMovieRoot* movieRoot;
     Tmp t;
     // the base handler (vfunc +0x100) takes (this, event): retail keeps a2 in rdx for both calls through r8 (the call
     // at +0x38 and, for events other than 0x40, at +0x155); ours passed this only (vcallarg_audit (fwd) row, 2026-11-22)
@@ -80,13 +71,13 @@ extern "C" unsigned char sub_140d63e00(void** self, Struct_140d63e00_a2* id, uns
                 *pkeyMask |= 0x10000u;
         }
     }
-    movieRoot = (Struct_140d63e00_v10*)(*(void* (**)(void*))((char*)*self + 0xA8))(self);
+    movieRoot = (GFxMovieRoot*)(*(void* (**)(void*))((char*)*self + 0xA8))(self);
     if (GFxMovieRoot_IsKeyboardFocused(movieRoot, self, (signed char)(char)id->controllerIndex)) {
         c = id->keyCode;
         if (c == 0xD || c == 0x20) {
             if ((*(unsigned char (**)(void*))((char*)*self + 0x1B0))(self))
                 goto L13;
-            focusRectMode = (movieRoot->flags >> 0x1A) & 3;
+            focusRectMode = (movieRoot->Flags >> 0x1A) & 3;
             if (focusRectMode == 3)
                 focusRectMode = -1;
             if (focusRectMode != 1)

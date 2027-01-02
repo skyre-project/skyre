@@ -6,6 +6,7 @@
 // Written from the asm.
 #include "public_slots.h"
 #include "types/GFxTextKeyMap.h"
+#include "types/GFxTextDocView__DocumentText.h"
 #include "types/GFxTextDocView.h"
 #include "types/GFxTextEditorKit.h"
 #include <stdint.h>
@@ -13,16 +14,6 @@
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 // GFxTextDocView in sub_140e52460: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_140e52460_text: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e52460_text {
-    unsigned char _pad_0[0x40];
-    unsigned char flags;  // 40  src: GUESS (low)
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_140e52460_text) == 0x48, "Struct_140e52460_text layout");
-}
 
 namespace {
 struct EditBuf {  // rbp-0x28 (rect for sub_140e511a0, or the command payload for sub_140e49170)
@@ -251,9 +242,9 @@ extern "C" unsigned int sub_140e52460(GFxTextEditorKit* self, unsigned int key /
             if (!(d->Flags & 4))
                 goto move;
             fl &= 0xffbf;
-            Struct_140e52460_text* text = (Struct_140e52460_text*)d->pDocument;  // src: GUESS (medium)
+            GFxTextDocView__DocumentText* text = d->pDocument;  // src: GUESS (medium)
             if (selA == selB) {
-                *(uint16_t*)&buf.b = (text->flags & 2) ? 0xd : 0xa;  // {pos, ch}
+                *(uint16_t*)&buf.b = (text->RTFlags & 2) ? 0xd : 0xa;  // {pos, ch}
                 buf.a = self->CursorPos;
                 Scaleform_Render_Text_DocView_EditCommand(d, 0, &buf);
                 ++pos;
@@ -262,7 +253,7 @@ extern "C" unsigned int sub_140e52460(GFxTextEditorKit* self, unsigned int key /
             }
             buf.a = selA;
             buf.b = selB;
-            buf.ch = (text->flags & 2) ? 0xd : 0xa;
+            buf.ch = (text->RTFlags & 2) ? 0xd : 0xa;
             Scaleform_Render_Text_DocView_EditCommand(d, 5, &buf);
             pos = selA < selB ? selA : selB;
             ++pos;

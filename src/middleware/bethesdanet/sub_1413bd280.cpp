@@ -2,18 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructs a request object from a payload pair, sets the JSON Accept header and "email_address" field, returns self.
 #include "bnet_request_object.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1413bd280_r6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413bd280_r6 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413bd280_r6) == 0xC, "Struct_1413bd280_r6 layout");
-}
 
 namespace {
 struct SP {
@@ -56,10 +48,10 @@ extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** sessi
     bnet_Request_AddStandardHeaders(object);
     ((void (*)(void*))sub_1413d4070)(object);
     SP sessionCopy = {0, 0};
-    Struct_1413bd280_r6* r6 = (Struct_1413bd280_r6*)sessionPair[1];
+    CountedObject* r6 = (CountedObject*)sessionPair[1];
     if (r6) {
         _InterlockedIncrement((volatile long*)&r6->refCount);
-        r6 = (Struct_1413bd280_r6*)sessionPair[1];
+        r6 = (CountedObject*)sessionPair[1];
     }
     sessionCopy.p = sessionPair[0];
     sessionCopy.c = (volatile long*)r6;

@@ -2,24 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14127cbd0: bnet TitleStorage DownloadData::DownloadByChunk dispatch with deferred release of [obj+0x38].
 #include <intrin.h>
-
-namespace {
-// Struct_14127cbd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14127cbd0_obj {
-    unsigned char _pad_0[0x38];
-    void* callable;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14127cbd0_obj) == 0x40, "Struct_14127cbd0_obj layout");
-}
-
-namespace {
-// Struct_14127cbd0_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14127cbd0_obj2 {
-    unsigned char _pad_0[0x38];
-    void* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14127cbd0_obj2) == 0x40, "Struct_14127cbd0_obj2 layout");
-}
+#include "types/std__function.h"
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -44,8 +27,8 @@ extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void*
         v17_ff_t& copy = *reinterpret_cast<v17_ff_t*>(v16_ff + 0x38);
         functionRef[0] = buffer;
         copy = 0;
-        Struct_14127cbd0_obj* obj = (Struct_14127cbd0_obj*)object;
-        void** unk38 = (void**)obj->callable;
+        std__function* obj = (std__function*)object;
+        void** unk38 = (void**)obj->impl;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
         long long proxyStorage[2];
@@ -60,11 +43,11 @@ extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void*
         std_shared_ptr_dtor_84e80((void**)asyncProxy);
         (void)copy;
     }
-    Struct_14127cbd0_obj2* obj2 = (Struct_14127cbd0_obj2*)object;
-    void* function = obj2->function;
+    std__function* obj2 = (std__function*)object;
+    void* function = obj2->impl;
     if (function) {
         result = (*(long long (**)(void*, bool))(*(char**)function + 0x20))(function, function != (void*)object);
-        obj2->function = 0;
+        obj2->impl = 0;
     }
     return result;
 }

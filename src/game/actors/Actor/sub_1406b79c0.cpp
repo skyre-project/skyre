@@ -7,16 +7,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1406b79c0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406b79c0_ref {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406b79c0_ref) == 0x30, "Struct_1406b79c0_ref layout");
-}
-
-namespace {
 // Struct_1406b79c0_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b79c0_query {
     unsigned int formID;  // 00  src: GUESS (low)
@@ -54,7 +44,7 @@ extern "C" long long sub_1406b79c0(clib::BSTArray<void>* handleArray /* src: GUE
             do {
                 Character* rawRef = 0;  // src: GUESS (medium) [retyped rawRef -> Character: GUESS (confidence: medium), read off the code]
                 BSPointerHandleManagerInterface_GetSmartPointer_d03f0(begin, &rawRef);
-                Struct_1406b79c0_ref* ref = (Struct_1406b79c0_ref*)rawRef;  // src: GUESS (medium)
+                Character* ref = rawRef;  // src: GUESS (medium)
                 // filter on base form id (0 = any), then on squared distance to query origin
                 if (rawRef && (query->formID == 0 || *(unsigned*)&rawRef->editorLocCoord.x == query->formID)) {
                     unsigned pos[6];  // src: GUESS (low)
@@ -70,17 +60,17 @@ extern "C" long long sub_1406b79c0(clib::BSTArray<void>* handleArray /* src: GUE
                             char** outArr = (char**)query->outArr;  // src: GUESS (medium)
                             outArr[idx] = (char*)ref;
                             // take a reference on the appended ref (refcount at +0x28)
-                            _InterlockedIncrement((volatile long*)&ref->refCount);
-                            ref = (Struct_1406b79c0_ref*)rawRef;
+                            _InterlockedIncrement((volatile long*)&ref->_refCount);
+                            ref = rawRef;
                             outArr[idx] = (char*)rawRef;
                         }
                     }
                 }
                 if (ref) {
                     // drop the temporary reference; destroy when the count reaches zero
-                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);  // src: GUESS (medium)
+                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1);  // src: GUESS (medium)
                     if (((prevRefCount - 1) & 0x3FF) == 0)
-                        ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
+                        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
                 }
                 begin += 1;
             } while (begin != end);

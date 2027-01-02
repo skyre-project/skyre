@@ -1,17 +1,8 @@
 // name: Unattributed_ReleaseRefAndRecord  // src: GUESS (confidence: low) (drops refcount at +0x178, tears down +0x118 record, resets +0x160, tail-calls base cleanup at this+8)
 // sub_1404e95a0: release refcounted member at +0x178, tear down +0x118 record, reset +0x160, tail-call sub_1404e94a0(this+8).
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1404e95a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e95a0_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404e95a0_refObj) == 0x10, "Struct_1404e95a0_refObj layout");
-}
 
 namespace {
 // Struct_1404e95a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -35,7 +26,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 
 extern "C" void sub_1404e95a0(Struct_1404e95a0_self* self /* src: GUESS (high) */) throw(...) {
-    Struct_1404e95a0_refObj* refObj = (Struct_1404e95a0_refObj*)self->heldRef;  // src: GUESS (medium) refcounted member held at +0x178
+    CountedObject* refObj = (CountedObject*)self->heldRef;  // src: GUESS (medium) refcounted member held at +0x178
     // Drop the reference; on last release call the object's first vtable slot.
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);

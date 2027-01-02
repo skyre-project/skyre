@@ -2,6 +2,7 @@
 // Layout: types/PeakValueModifierEffect.h
 #include "mem_context.h"
 #include "types/EffectSetting.h"
+#include "types/_nested.h"
 #include "types/MagicItem.h"
 #include "types/Actor.h"
 #include "types/ValueModifierEffect.h"
@@ -15,15 +16,6 @@
 #include "types/Effect.h"
 #include "types/MemoryManager.h"
 #include "new_object.h"
-
-namespace {
-// Struct_1405d9ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405d9ec0_node {
-    void* activeEffect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d9ec0_node) == 0x10, "Struct_1405d9ec0_node layout");
-}
 
 namespace {
 // Struct_1405da260_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -69,7 +61,6 @@ __forceinline bool test_bit18(unsigned int v) {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // sub_1405d9e40  name: PeakValueModifierEffect::PeakValueModifierEffect  // src: FO4_PDB (PeakValueModifierEffect::PeakValueModifierEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.820), agrees with candidate rank 1)
-// PeakValueModifierEffect ctor: base ctor, zero +0x98, set vptr, return this
 PeakValueModifierEffect* PeakValueModifierEffect::Construct_1405d9e40(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d9e40);
     this->Construct(apCaster, apSpell, (long long)apEffect);
@@ -94,19 +85,19 @@ long long PeakValueModifierEffect::ClearTargetImpl_1405d9ec0() {
     MagicTarget* target = this->target;
     if (target) {
         // walk the target's effect list and unlink this from any RTTI-matched entry
-        Struct_1405d9ec0_node* node = (Struct_1405d9ec0_node*)target->GetActiveEffectList();  // src: GUESS (low)
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)target->GetActiveEffectList();  // src: GUESS (low)
         PeakValueModifierEffect* matched;  // src: GUESS (low)
         do {
-            if (!node || !node->activeEffect)
+            if (!node || !node->item)
                 break;
-            matched = (PeakValueModifierEffect*)RTDynamicCast_a97da(node->activeEffect, 0, ActiveEffect_TypeDescriptor, PeakValueModifierEffect_TypeDescriptor, 0);  // src: GUESS (low)
+            matched = (PeakValueModifierEffect*)RTDynamicCast_a97da(node->item, 0, ActiveEffect_TypeDescriptor, PeakValueModifierEffect_TypeDescriptor, 0);  // src: GUESS (low)
             if (matched) {
                 if ((char*)matched->next == (char*)this)
                     matched->next = this->next;
                 else
                     matched = 0;
             }
-            node = (Struct_1405d9ec0_node*)node->next;
+            node = node->next;
         } while (!matched);
     }
     return ValueModifierEffect_ClearTargetImpl(this);
@@ -239,7 +230,7 @@ void PeakValueModifierEffect::EvaluateConditions_1405da260(float afTimeDelta /* 
 }
 
 // sub_1405da550  name: PeakValueModifierEffect::~PeakValueModifierEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~PeakValueModifierEffect())
-// PeakValueModifierEffect scalar deleting dtor: vtable set, base/member dtors, optional sized free (0xa0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 PeakValueModifierEffect* PeakValueModifierEffect::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(1405da550);
     // install the PeakValueModifierEffect vtable before running base/member dtors

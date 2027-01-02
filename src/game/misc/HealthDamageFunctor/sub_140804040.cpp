@@ -2,22 +2,9 @@
 // sub_140804040: removes invalid/deleted actor handles from a BSTArray<uint32_t>
 // Draft fk05 checked line by line against the retail asm (2026-11-25); it was a trap stub.
 #include "types/NiRefObject.h"
+#include "types/Projectile.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140804040_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140804040_obj {
-    unsigned char _pad_0[0x60];
-    unsigned long long parentCell;  // 60  src: GUESS (low) (field of Projectile)
-    unsigned char _pad_68[0x38];
-    unsigned long long impacts;           // A0  src: GUESS (low) (field of Projectile)
-    unsigned long long unkA8;           // A8
-    unsigned char _pad_B0[0x124];
-    unsigned int flags;  // 1D4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140804040_obj) == 0x1D8, "Struct_140804040_obj layout");
-}
 
 extern "C" bool Projectile_Manager_Find(void* handle, void* slot);  // 1405d0510
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -71,11 +58,11 @@ extern "C" void sub_140804040(HandleArr* handleArray /* src: GUESS (medium) */, 
         {
             RefGuard ref;
             Projectile_Manager_Find(it, &ref.p);
-            Struct_140804040_obj* obj = (Struct_140804040_obj*)ref.p;
+            Projectile* obj = (Projectile*)ref.p;
             if (obj && obj->parentCell != 0) {
                 uint32_t flags = obj->flags;
                 if (!TestBit(flags, 25) ||
-                    ((obj->unkA8 != 0 || obj->impacts != 0) && !TestBit(flags, 22))) {
+                    ((obj->impacts.next != 0 || obj->impacts.item != 0) && !TestBit(flags, 22))) {
                     remove = false;
                 } else {
                     remove = true;

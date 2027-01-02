@@ -1,5 +1,6 @@
 // name: BSTreeNode_TraverseVisit  // src: GUESS (confidence: low) (recurses over child array at +0x118 and dispatches a visitor vfunc per node)
 // sub_141517630: recursively traverses a node tree and dispatches a visitor callback
+#include "types/NiNode.h"
 
 namespace {
 // Struct_141517630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,17 +29,6 @@ struct Struct_141517630_ctx {
 static_assert(sizeof(Struct_141517630_ctx) == 0x20, "Struct_141517630_ctx layout");
 }
 
-namespace {
-// Struct_141517630_treeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141517630_treeNode {
-    unsigned char _pad_0[0x118];
-    void* childArray;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141517630_treeNode) == 0x128, "Struct_141517630_treeNode layout");
-}
 extern "C" unsigned sub_141517630(Struct_141517630_self* self /* src: GUESS (medium) */, Struct_141517630_ctx* ctx /* src: GUESS (low) */) {
     unsigned visitResult = 0;  // src: GUESS (medium)
     if (!self) {
@@ -55,13 +45,13 @@ extern "C" unsigned sub_141517630(Struct_141517630_self* self /* src: GUESS (med
         }
     }
 
-    Struct_141517630_treeNode* treeNode = (Struct_141517630_treeNode*)(*(char* (**)(void*))(*(char**)self + 0x18))(self);  // src: GUESS (low)
+    NiNode* treeNode = (NiNode*)(*(char* (**)(void*))(*(char**)self + 0x18))(self);  // src: GUESS (low)
     if (!treeNode) {
         return 0;
     }
 
     unsigned index = 0;  // src: GUESS (medium)
-    unsigned childCount = treeNode->childCount;  // src: GUESS (medium)
+    unsigned childCount = treeNode->children.freeIdx;  // src: GUESS (medium)
     if (!childCount) {
         return 0;
     }
@@ -71,7 +61,7 @@ extern "C" unsigned sub_141517630(Struct_141517630_self* self /* src: GUESS (med
         if (visitResult == 1) {
             break;
         }
-        char* childArray = (char*)treeNode->childArray;  // src: GUESS (medium)
+        char* childArray = (char*)treeNode->children.data;  // src: GUESS (medium)
         visitResult = sub_141517630((Struct_141517630_self*)(*(void**)(childArray + byteOffset)), ctx);  // src: GUESS (low)
         ++index;
         byteOffset += 8;

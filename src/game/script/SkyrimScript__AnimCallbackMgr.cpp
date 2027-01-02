@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/SkyrimScript__AnimCallbackMgr.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimScript__Internal__AnimationCallbacks.h"
 #include "types/SkyrimScript__Internal__CallbackList.h"
@@ -25,30 +26,11 @@ extern "C" unsigned int SkyrimScript_Internal_CallbackList_RemoveEvent(SkyrimScr
 extern "C" long long BSTHashMap_erase(void* self, BSAnimationGraphEvent* keyPtr);  // 1409b2150
 extern "C" unsigned long long BSTHashMap_Erase_b1ff0(void* table, void* key);  // 1409b1ff0
 namespace {
-// Struct_1409afce0_obj_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1409afce0_obj::unk00; class not known)
-struct Struct_1409afce0_obj_unk00 {
-    unsigned char _pad_0[0x18];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x10];
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-};
-static_assert(sizeof(Struct_1409afce0_obj_unk00) == 0x34, "Struct_1409afce0_obj_unk00 layout");
-}
-namespace {
 // Struct_1409afce0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409afce0_obj {
-    Struct_1409afce0_obj_unk00* callbacks;  // 00  src: GUESS (medium)
+    SkyrimScript__Internal__AnimationCallbacks* callbacks;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409afce0_obj) == 0x8, "Struct_1409afce0_obj layout");
-}
-namespace {
-// Struct_1409afce0_guardPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409afce0_guardPtr {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409afce0_guardPtr) == 0x8, "Struct_1409afce0_guardPtr layout");
 }
 extern "C" void SkyrimScript_Internal_AnimationCallbacks_ReceivedEvent(void* a, BSAnimationGraphEvent* b);  // 1409aeb20
 extern "C" unsigned int DAT_14369a278;
@@ -108,23 +90,23 @@ unsigned SkyrimScript__AnimCallbackMgr::ProcessAnimationEvent(void* obj__p, BSAn
     SKD_FN(1409afce0);
     SkyrimScript__AnimCallbackMgr* self = this;
     Struct_1409afce0_obj* obj = (Struct_1409afce0_obj*)obj__p;
-    Struct_1409afce0_guardPtr* guard = nullptr;
+    clib::BSSpinLock* guard = nullptr;
     BSAutoLock_BSSpinLock_ctor(&guard, &self->callbacksLock);
     SkyrimScript_Internal_AnimationCallbacks_ReceivedEvent(obj->callbacks, arg);
-    unsigned result = obj->callbacks->unk2C;  // src: GUESS (low)
-    if (result == obj->callbacks->unk30) {
+    unsigned result = obj->callbacks->eventCallbacks.capacity;  // src: GUESS (low)
+    if (result == obj->callbacks->eventCallbacks.free) {
         // TLS slot tagged with 0x14 for the duration of the call
         AutoMemContext ts(MC_VM_SYSTEM);
-        int ownerKey = obj->callbacks->unk18;  // src: GUESS (low)
+        int ownerKey = obj->callbacks->targetFormID;  // src: GUESS (low)
         result = ((unsigned (*)(void* a, int* b))BSTHashMap_Erase_b1ff0)(&self->callbackMap, &ownerKey);
     }
-    Struct_1409afce0_guardPtr* guardPtr = guard;  // src: GUESS (medium)
+    clib::BSSpinLock* guardPtr = guard;  // src: GUESS (medium)
     if (guardPtr) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (guardPtr->ownerThread == result) {
+        if (guardPtr->owningThread == result) {
             if (guardPtr->lockCount == 1) {
-                guardPtr->ownerThread = 0;
+                guardPtr->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&guardPtr->lockCount, 0, 1);
             } else {

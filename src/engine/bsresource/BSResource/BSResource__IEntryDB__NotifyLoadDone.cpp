@@ -16,7 +16,7 @@ BSResource__IEntryDB__NotifyLoadDone* BSResource__IEntryDB__NotifyLoadDone::Dtor
 }
 
 // sub_140fc74c0  name: `private: virtual void __cdecl IOManager::DoOnPreRunTask(BSTaskThread *) __ptr64'::`2'::Pauser::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSResource::IEntryDB::NotifyLoadDone; 1 of 1 other sourced functions in this slot have the name)
-// NotifyLoadDone scalar deleting dtor: set vptr, optional free(this, 0x10), return this
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__IEntryDB__NotifyLoadDone* BSResource__IEntryDB__NotifyLoadDone::Destruct_140fc74c0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140fc74c0);
     *(void**)this = BSResource_IEntryDB_NotifyLoadDone_vftable;

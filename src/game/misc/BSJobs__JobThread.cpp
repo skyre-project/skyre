@@ -31,15 +31,6 @@ struct Struct_140ebd020_entry {
 static_assert(sizeof(Struct_140ebd020_entry) == 0x400, "Struct_140ebd020_entry layout");
 }
 
-namespace {
-// Struct_140ebd020_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ebd020_self {
-    unsigned char _pad_0[0xA44];
-    unsigned char unkA44[0x4];  // A44  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ebd020_self) == 0xA48, "Struct_140ebd020_self layout");
-}
-
 extern "C" char DAT_141a42638[];
 extern "C" void* DAT_143301898;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -103,7 +94,7 @@ uint32_t BSJobs__JobThread::ThreadProc() {
 }
 
 // sub_140ebabb0  name: BSJobs::JobThread::~JobThread  // src: GUESS (confidence: high) (calls base teardown, then frees 0xa78-byte object when flags&1 is set; scalar deleting destructor)
-// sub_140ebabb0: conditional-free wrapper; cleanup this, if (flags&1) free-sized(this, 0xa78); return this.
+// sub_140ebabb0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSJobs__JobThread* BSJobs__JobThread::Destruct_140ebabb0(unsigned int flags) {
     SKD_FN(140ebabb0);
     this->Destruct_140ce3fe0();
@@ -735,7 +726,7 @@ BSJobs__JobThread* BSJobs__JobThread::JobThread() {
     *(unsigned int*)(self + 0xA38) = (unsigned int)0x3E;
     *(unsigned int*)(self + 0xA3C) = 0xFFFFFFFFu;
     *(unsigned int*)(self + 0xA40) = (unsigned int)0x3F;
-    *(unsigned long long*)((Struct_140ebd020_self*)self)->unkA44 = 0xFFFFFFFFFFFFFFFFull;
+    *(unsigned long long*)&((BSJobs__JobThread*)self)->stateArray[2548] = 0xFFFFFFFFFFFFFFFFull;
     *(unsigned int*)(self + 0xA4C) = 0xFFFFFFFFu;
     return (BSJobs__JobThread*)self;
 }

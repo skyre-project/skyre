@@ -33,17 +33,6 @@ struct Struct_140e8db10_curIndex_el {
 }
 
 namespace {
-// Struct_140e8db10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e8db10_a1 {
-    unsigned char _pad_0[0x140];
-    unsigned char unk140[0xC8];         // 140  src: SHAPE (embedded object: address only)
-    unsigned char unk208[0x18];         // 208  src: SHAPE (embedded object: address only)
-    unsigned char unk220[0x8];          // 220  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140e8db10_a1) == 0x228, "Struct_140e8db10_a1 layout");
-}
-
-namespace {
 // Struct_140e8db10_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8db10_v5 {
     unsigned long long storage;           // 00  src: GUESS (medium)
@@ -96,12 +85,12 @@ extern "C" void sub_140e8db10(GTessellator* self) {
     unsigned index = 0, innerIndex = 0, edgeIndex = 0;
     GArrayUnsafeBase_Reserve_8e020(&self->ActiveChains, self->MonoChains, 0x20);
     GArrayUnsafeBase_Reserve_8e020(&self->InteriorChains, self->MonoChains, 0x20);
-    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)((Struct_140e8db10_a1*)self)->unk140, self->MonoChains, 0x20);
+    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&self->ValidChains, self->MonoChains, 0x20);
     unsigned long long unkB8 = self->MonoChains;
     GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&self->InteriorOrder, unkB8, 0x20);
     self->InteriorOrder_Size = unkB8;
-    GPodBVector_ReserveAndClear((long long*)((Struct_140e8db10_a1*)self)->unk208, self->MonoChains, 0x20);
-    GPodBVector_ReserveAndClear((long long*)((Struct_140e8db10_a1*)self)->unk220, self->MonoChains, 0x20);
+    GPodBVector_ReserveAndClear((long long*)&self->ChainsBelow, self->MonoChains, 0x20);
+    GPodBVector_ReserveAndClear((long long*)&self->ChainsAbove, self->MonoChains, 0x20);
     self->BaseLines = 0;
     self->PendingEnds = 0;
 

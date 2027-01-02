@@ -1,6 +1,7 @@
 // name: hkpExtendedMeshShape::hkpExtendedMeshShape  // src: LE_MAP (??0hkpExtendedMeshShape@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140c58660: hkpExtendedMeshShape-style ctor (vtable chain, child-array rebuild, allocator path)
 #include "types/hkpExtendedMeshShape.h"
+#include "types/hkpShapeContainer.h"
 #include <intrin.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
@@ -14,14 +15,6 @@ struct Struct_140c58660_data_el {
 static_assert(sizeof(Struct_140c58660_data_el) == 0x60, "Struct_140c58660_data_el layout");
 }
 
-namespace {
-// Struct_140c58660_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c58660_a1 {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140c58660_a1) == 0x28, "Struct_140c58660_a1 layout");
-}
 extern "C" char DAT_141826e68[];
 extern "C" char DAT_1419eade8[];
 extern "C" char DAT_1419eae58[];
@@ -38,14 +31,14 @@ extern "C" hkpExtendedMeshShape* sub_140c58660(hkpExtendedMeshShape* self /* src
         self->type = 0;
     _ReadWriteBarrier();
     *(void**)self = hkpShapeCollection_vftable;
-    ((Struct_140c58660_a1*)self)->unk20 = hkpShapeCollection_vftable_20;
+    (*(void **)&static_cast<hkpShapeContainer&>(*(self))) = hkpShapeCollection_vftable_20;
     if (finishLoading) {
         self->type = 7;
         self->collectionType = 3;
     }
     _ReadWriteBarrier();
     *(void**)self = hkpExtendedMeshShape_vftable;
-    ((Struct_140c58660_a1*)self)->unk20 = hkpExtendedMeshShape_vftable_20;
+    (*(void **)&static_cast<hkpShapeContainer&>(*(self))) = hkpExtendedMeshShape_vftable_20;
     if (!finishLoading) {
         self->type = 0xE;
         return self;

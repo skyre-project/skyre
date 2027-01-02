@@ -1,6 +1,7 @@
 // NiPathController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPathController.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NiPathController.cpp.
+#include <math.h>
 #include "types/NiPosData.h"
 #include "types/NiPathController.h"
 #include <intrin.h>
@@ -45,7 +46,7 @@ float NiPathController::PathLength(int iI0 /* name src: FO4_PDB */, int iI1 /* n
         float dy = *((float*)&deriv.xy + 1);  // src: GUESS (high)
         float dz = deriv.z;  // src: GUESS (high)
         float lenSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (high)
-        float segLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+        float segLen = sqrtf(lenSq);  // src: GUESS (medium)
         arcLen += segLen * g_NiPathController_PathLength_data_2[k];
     }
     return arcLen * fTime;

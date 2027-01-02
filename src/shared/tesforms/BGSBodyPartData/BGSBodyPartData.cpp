@@ -105,7 +105,6 @@ extern "C" char DAT_1417df548[];
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 
 // sub_14038b110  name: BGSBodyPartData::BGSBodyPartData  // src: LE_MAP (??0BGSBodyPartData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14038b110: BGSBodyPartData ctor - base init, member init at +0x20, vtable stores, zero fields +0x50..+0x80.
 BGSBodyPartData* BGSBodyPartData::Construct() {
     SKD_FN(14038b110);
     BaseInitGuard g((char*)this);
@@ -302,7 +301,7 @@ __int64 BGSBodyPartData::QueueModelsImpl(__int64 ctx /* src: GUESS (low) */, uns
 }
 
 // sub_14038c590  name: BGSBodyPartData::~BGSBodyPartData  // src: COMMONLIB (vtable slot 0x0: ~BGSBodyPartData() override)
-// Destructor for BGSBodyPartData-derived object: resets vtables, frees 6 slot pointers, optional delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSBodyPartData* BGSBodyPartData::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */) {
     SKD_FN(14038c590);
     (*(void**)this) = BGSBodyPartData_vftable;

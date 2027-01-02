@@ -1,6 +1,8 @@
 // name: KillAllActors_Execute  // src: EXE (script command table entry 142084e40 "KillAllActors": its execute function)
 // KillAllActors: query actor list, release each handle, log count if TLS debug flag set.
 #include "types/ProcessLists.h"
+#include "types/BSHandleRefObject.h"
+#include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
@@ -13,16 +15,6 @@
 #include "global_names.h"  // global names
 struct Actor;
 struct TESObjectREFR;
-
-namespace {
-// Struct_14034f780_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14034f780_actor {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;                        // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14034f780_actor) == 0x30, "Struct_14034f780_actor layout");
-}
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
@@ -58,17 +50,17 @@ extern "C" char sub_14034f780(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
             u64 remaining = count;  // src: GUESS (medium) loop counter
             do {
                 char* handles = (char*)actorList->highActorHandles.data;  // src: GUESS (medium) handle array
-                Struct_14034f780_actor* actor = 0;  // src: GUESS (medium) actor resolved from handle
+                Actor* actor = 0;  // src: GUESS (medium) actor resolved from handle
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(handles + offset, &actor);
-                Struct_14034f780_actor* actorHeld = actor;  // src: GUESS (medium) actor kept for release
+                Actor* actorHeld = actor;  // src: GUESS (medium) actor kept for release
                 if (actor) {
-                    Actor_Kill((Actor*)actor, (Actor*)g.p, 0.0f, 1, 0);
+                    Actor_Kill(actor, (Actor*)g.p, 0.0f, 1, 0);
                     ++hitCount;
                 }
                 // release the reference; free the object when refcount drops to zero (low 10 bits)
-                if (actorHeld && (_InterlockedDecrement((volatile long*)&actorHeld->refCount) & 0x3FF) == 0) {
-                    void** vt = (void**)actorHeld->handleRefObject;  // src: GUESS (low) vtable of the released object
-                    ((void (*)(void*))(*(const NiRefObject_vtbl**)&actorHeld->handleRefObject)->DeleteThis)(&actorHeld->handleRefObject);
+                if (actorHeld && (_InterlockedDecrement((volatile long*)&actorHeld->_refCount) & 0x3FF) == 0) {
+                    void** vt = (void**)(*(void **)&static_cast<BSHandleRefObject&>(*actorHeld));  // src: GUESS (low) vtable of the released object
+                    ((void (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*actorHeld))->DeleteThis)((void **)&static_cast<BSHandleRefObject&>(*actorHeld));
                 }
                 offset += 4;
                 --remaining;

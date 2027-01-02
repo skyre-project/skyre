@@ -77,7 +77,6 @@ struct ScrapBuffer {
 }
 
 // sub_140639590  name: BGSSaveFormBuffer::BGSSaveFormBuffer  // src: GUESS (confidence: high) (ctor: base init, vtable store, field zeroing)
-// sub_140639590 -- BGSSaveFormBuffer ctor
 // body: MUDCRAB (skyrim_shared/saveload/BGSSaveFormBuffer_639590.cpp)
 BGSSaveFormBuffer* BGSSaveFormBuffer::Construct() {
     SKD_FN(140639590);

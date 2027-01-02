@@ -1,17 +1,10 @@
 // name: BSStringArray::AppendString  // src: GUESS (confidence: low) (reserves a 16-byte BSTArray slot, zeroes it, assigns a string via BSString-style setter, returns ind)
 // Allocate a 16-byte BSTArray slot, zero it, and assign *a2 (or Default) into it; returns the index or -1.
 #include "types/_nested.h"
+#include "msvc_std.h"
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14062e3f0_srcOpt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14062e3f0_srcOpt {
-    void* text;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14062e3f0_srcOpt) == 0x8, "Struct_14062e3f0_srcOpt layout");
-}
 
 namespace {
 // Struct_14062e3f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -40,7 +33,7 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14062e3f0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, Struct_14062e3f0_srcOpt* srcOpt /* src: GUESS (medium) */) throw(...) {
+extern "C" unsigned sub_14062e3f0(clib::BSTArray<void>* arr /* src: GUESS (medium) */, msvc::String* srcOpt /* src: GUESS (medium) */) throw(...) {
     AllocFunctor allocator;  // src: GUESS (medium) allocator functor on stack
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.self = arr;
@@ -51,8 +44,8 @@ extern "C" unsigned sub_14062e3f0(clib::BSTArray<void>* arr /* src: GUESS (mediu
         entry->text = 0;
         entry->length = 0;
         const char* src = str_Empty_19;  // src: GUESS (medium) default string when no caller value
-        if (srcOpt->text)
-            src = (char*)srcOpt->text;
+        if (srcOpt->heapChars)
+            src = (char*)srcOpt->heapChars;
         BSString_Set_0d710(entry, src, 0);
     }
     return index;  // src: GUESS (low)

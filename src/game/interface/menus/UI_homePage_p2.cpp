@@ -188,7 +188,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
     this->pageHost = owner;
 
     Obj90* footerBar = new Obj90(((char*)this));
-    this->bottomBar = footerBar;
+    this->bottomBar = (UI_bottomBar*)footerBar;
     UI_bottomBar_Initialize(footerBar, owner);
 
     if (*(void***)this == vtbl_141b5a5a8) {
@@ -279,7 +279,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
 
     {
         UI_Button3* btn = new UI_Button3(((char*)this));
-        this->scrollDownButton = btn;
+        this->scrollDownButton = (UI_element*)btn;
         UI_Button3_SetText((char*)btn, str_Empty_19);
         UI_image3* img = new UI_image3(nullptr);
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0x1c);
@@ -308,7 +308,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
 
     {
         UI_Button3* btn = new UI_Button3(((char*)this));
-        this->scrollUpButton = btn;
+        this->scrollUpButton = (UI_element*)btn;
         UI_Button3_SetText((char*)btn, str_Empty_19);
         UI_image3* img = new UI_image3(nullptr);
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0x1c);

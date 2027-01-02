@@ -20,8 +20,7 @@ struct BSAsyncRequest {
     unsigned char _pad_18[0x20];
     void* unk38;                              // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    void* unk48;                              // 48  // src: SHAPE (gap member: 27 accesses in 1 functions, width from our code; no class evidence)
-    unsigned char _pad_50[0x30];
+    unsigned char callback[0x38];             // 48  src: GUESS (confidence: high) (the storage of the std function; its implementation pointer is the one at 80)
     void* callbackImpl;                       // 80  // src: GUESS (confidence: high) (std function implementation, deleted through its DeleteThis slot)
 
     // ---- class methods (classhdr.py) ----
@@ -59,5 +58,5 @@ struct BSAsyncRequest {
 
 static_assert(sizeof(BSAsyncRequest) == 0x88, "BSAsyncRequest layout");
 static_assert(offsetof(BSAsyncRequest, operationProxy) == 0x08, "BSAsyncRequest layout");
-static_assert(offsetof(BSAsyncRequest, unk48) == 0x48, "BSAsyncRequest layout");
+static_assert(offsetof(BSAsyncRequest, callback) == 0x48, "BSAsyncRequest layout");
 static_assert(offsetof(BSAsyncRequest, callbackImpl) == 0x80, "BSAsyncRequest layout");

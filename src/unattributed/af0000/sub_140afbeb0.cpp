@@ -1,15 +1,13 @@
 // name: bhkWorld::CastSphere  // src: GUESS (confidence: medium) (builds a sphere collidable and runs a Havok linear cast with a collector, cast context copied from s)
 // sub_140afbeb0: constructs a temporary sphere collidable and executes a shape cast via sub_140b5a190
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpCdPointCollector.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpWorld.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-// Opaque_140afbeb0_collector: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140afbeb0_collector;
 
 namespace {
 // Struct_140afbeb0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -88,7 +86,7 @@ extern "C" void sub_140afbeb0(hkpWorld* self /* src: GUESS (medium) */,
                               const __m128* translation /* src: GUESS (high) */,
                               float radius /* src: GUESS (medium) */,
                               float f10Value /* src: GUESS (low) */,
-                              Opaque_140afbeb0_collector* collector /* src: GUESS (medium) */) {
+                              hkpCdPointCollector* collector /* src: GUESS (medium) */) {
     // identity rotation basis (1.0f on the diagonal), translation copied from input
     HkTransform transform;  // src: GUESS (medium)
     transform.m_rotation[0] = _mm_setzero_ps();

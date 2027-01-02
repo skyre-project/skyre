@@ -40,15 +40,6 @@ static_assert(sizeof(Struct_1405e05e0_table_el) == 0x10, "Struct_1405e05e0_table
 }
 
 namespace {
-// Struct_1405e0350_arrayHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e0350_arrayHolder {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e0350_arrayHolder) == 0x14, "Struct_1405e0350_arrayHolder layout");
-}
-
-namespace {
 // Struct_1405e0350_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e0350_entry {
     void* texture;  // 00  src: GUESS (low)
@@ -103,14 +94,6 @@ struct Pack {
 extern "C" void TESEffectShader_StopParticleEmitter(TESEffectShader* effectData /* src: GUESS (medium) */, BSParticleShaderCollisionEmitter* entryObj /* src: GUESS (medium) */);  // 14026c030
 extern "C" void BSTextureDB_GetTextureFromHandle(void* handle /* src: GUESS (low) */, void* entry /* src: GUESS (low) */);  // 140fd66f0
 namespace {
-// Struct_1405e21c0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e21c0_self_2 {
-    unsigned char _pad_0[0xA0];
-    unsigned char nodeSizes[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405e21c0_self_2) == 0xA8, "Struct_1405e21c0_self_2 layout");
-}
-namespace {
 // Struct_1405e21c0_nodeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e21c0_nodeSlot {
     void* node;  // 00  src: GUESS (medium)
@@ -144,7 +127,7 @@ void ShaderReferenceEffect::ClearTextureRequests() {
         }
     }
     void** data = (void**)this->textureRequests.data;  // src: GUESS (medium) (array base pointer)
-    Struct_1405e0350_arrayHolder* arrayHolder = (Struct_1405e0350_arrayHolder*)&this->textureRequests;  // src: GUESS (medium) (array holder passed to sub_140ce0ed0)
+    clib::BSTArray<void>* arrayHolder = &this->textureRequests;  // src: GUESS (medium) (array holder passed to sub_140ce0ed0)
     if (data) {
         unsigned count = this->textureRequests.size;  // src: GUESS (medium) (element count)
         if (count) {
@@ -156,7 +139,7 @@ void ShaderReferenceEffect::ClearTextureRequests() {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arrayHolder);
-        arrayHolder->count = 0;
+        arrayHolder->size = 0;
     }
 }
 
@@ -265,7 +248,7 @@ char ShaderReferenceEffect::AddTrackedNode(void* nodeSlot__p, int handle /* src:
     unsigned int count = self->nodeCount;  // src: GUESS (medium)
     if (count < 0x14) {
         self->totalSize += handle;
-        *(int*)((char*)((Struct_1405e21c0_self_2*)self)->nodeSizes + count * 4) = handle;
+        *(int*)((char*)&((ShaderReferenceEffect*)self)->particleShaders.size + count * 4) = handle;
         unsigned int slotIndex = self->nodeCount;  // src: GUESS (medium)
         Opaque_1405e21c0_displacedNode* incomingNode = (Opaque_1405e21c0_displacedNode*)nodeSlot->node;  // src: GUESS (medium)
         Struct_1405e21c0_nodeSlot* slot = &((Struct_1405e21c0_nodeSlot*)self)[(size_t)slotIndex];  // src: GUESS (medium)

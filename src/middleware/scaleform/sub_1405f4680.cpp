@@ -2,15 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405f4680: dispatch via callback object at a3; on success forward result to sub_1405f7140, else report error via sub_1405f6f50
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405f4680_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f4680_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f4680_a1) == 0x10, "Struct_1405f4680_a1 layout");
-}
+#include "types/BNETRequester.h"
 
 namespace {
 // Struct_1405f4680_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,7 +20,7 @@ extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned reques
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
-extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405f4680_a3* object /* src: GUESS (low) */, unsigned char* srcName /* src: GUESS (medium) */) {
+extern "C" long long sub_1405f4680(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405f4680_a3* object /* src: GUESS (low) */, unsigned char* srcName /* src: GUESS (medium) */) {
     char* r = (char*)((void* (*)(char*))BSWin32SystemUtility_func)((char*)self);
     if (r[0x11f]) {
         void* callbackStorage[9];
@@ -40,7 +32,7 @@ extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medi
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)result);
+            BNETRequestList_Add((char*)&self->pendingRequests, requestCode, srcName, (void*)result);
         }
         return result;
     } else {

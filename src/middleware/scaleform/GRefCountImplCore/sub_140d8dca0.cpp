@@ -9,7 +9,7 @@ extern "C" GFxTextClipboard* sub_140d8dca0(GFxTextClipboard* clipboardText /* sr
     *(void**)clipboardText = vtbl_1418ef390;
     *(void**)clipboardText = vtbl_141a2f1f8;
     clipboardText->RefCount = 1;
-    *(uint64_t*)clipboardText->PlainText = 0;
+    clipboardText->PlainText = nullptr;
     clipboardText->PlainText_Length = 0;
     clipboardText->PlainText_Reserved_pBuffer = 0;
     clipboardText->PlainText_Reserved_Size = 0;

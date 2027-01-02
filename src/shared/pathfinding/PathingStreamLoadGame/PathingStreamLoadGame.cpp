@@ -2,24 +2,18 @@
 // Layout: types/PathingStreamLoadGame.h
 #include "polymorphic_object.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "tls_block.h"
 #include <windows.h>
 #include "types/PathingStreamLoadGame.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "hash_map.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include <stddef.h>
 #include "types/NiRefObject.h"
 #include "creator_managers.h"
-
-namespace {
-// Struct_1407abe20_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407abe20_tlsBase {
-    unsigned char _pad_0[0x690];
-    void* pathingStreamScrapMaps;  // 690  // src: LE_MAP (PathingStreamScrapMaps::pInstance)
-};
-static_assert(sizeof(Struct_1407abe20_tlsBase) == 0x698, "Struct_1407abe20_tlsBase layout");
-}
 
 namespace {
 // Struct_1407ac130_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -108,29 +102,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void PathingCache_GetOrAddEntry(char* self, long long* key, long long* out);  // 1407ad240
 extern "C" char DAT_1418d9768[];
 extern "C" char DAT_141932798[];
-namespace {
-// Struct_1407acbf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407acbf0_entry {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* factory;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407acbf0_entry) == 0x18, "Struct_1407acbf0_entry layout");
-}
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
-namespace {
-// src: SHAPE (vtable of the entry object: slot 1 creates the resource)
-struct Struct_1407acbf0_factoryVtbl {
-    void* unk00;
-    void* (*unk08)(void*, void*);
-};
-// src: SHAPE (vtable of the resource object: slot 4 attaches it to its owner)
-struct Struct_1407acbf0_resVtbl {
-    unsigned char _pad_0[0x20];
-    void (*unk20)(void*, void*);
-};
-}
 
 // sub_1407abb20  name: PathingStreamLoadGame::GetType  // src: FO4_PDB (PathingStreamLoadGame::GetType, vtable sim 0.87)
 unsigned PathingStreamLoadGame::GetStreamId() {
@@ -261,7 +232,7 @@ bool PathingStreamLoadGame::ReadPathString(void* outStr /* src: GUESS (medium) *
 // Looks up or loads a refcounted object from stream a1 via TLS cache at +0x690.
 unsigned int PathingStreamLoadGame::DoReadPathingRequest(void** outObj /* src: GUESS (medium) */) {
     SKD_FN(1407abe20);
-    Struct_1407abe20_tlsBase* tlsBase = (Struct_1407abe20_tlsBase*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
     CacheArray* cache = (CacheArray*)tlsBase->pathingStreamScrapMaps;  // src: GUESS (medium) per-thread lookup cache
     uint8_t loadOk = 1;  // src: GUESS (low) success flag returned in al
 
@@ -334,7 +305,7 @@ not_found:
 // Looks up or loads a 0xB0-byte refcounted object from stream a1 via TLS cache at +0x690 (+0x20).
 unsigned int PathingStreamLoadGame::DoReadPathingSolution(void** outRef /* src: GUESS (medium) */) {
     SKD_FN(1407abfa0);
-    Struct_1407abe20_tlsBase* tlsBase = (Struct_1407abe20_tlsBase*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
     CacheHolder* cache = (CacheHolder*)tlsBase->pathingStreamScrapMaps;  // src: GUESS (medium)
     uint8_t res = 1;  // src: GUESS (low)
 
@@ -494,7 +465,7 @@ LABEL_19:
 }
 
 // sub_1407acac0  name: PathingStreamLoadGame::`scalar deleting destructor'  // src: FO4_PDB (PathingStreamLoadGame::`scalar deleting destructor', vtable sim 0.73)
-// sub_1407acac0: scalar deleting dtor for BSPathingStreamRead (vptr set, optional free of 16 bytes)
+// sub_1407acac0: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingStreamLoadGame* PathingStreamLoadGame::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407acac0);
     *(void**)this = BSPathingStreamRead_vftable;
@@ -518,50 +489,5 @@ unsigned PathingStreamLoadGame::GetClassType() {
 // sub_1407acbf0: vfunc-keyed lookup in a lazily initialised TLS-guarded table; swaps *a2 with the result (refcounted) and returns 1.
 char PathingStreamLoadGame::LookupPathingRef(NiRefObject** outPtr /* src: GUESS (medium) */) {
     SKD_FN(1407acbf0);
-    unsigned int key;  // src: GUESS (medium)
-    int bucketHash;  // src: GUESS (low)
-    this->DoRead_4(&key);
-    if (key) {
-        NiRefObject* result = 0;  // src: GUESS (medium)
-        // lazy one-time table init, guarded per thread
-        creator_managers::PathingRequests* pathingRequests = creator_managers::PathingRequests::GetSingleton();
-        BSCRC32_CRC_4Bytes(&bucketHash, key);
-        if (((void*)pathingRequests->creators.entries)) {
-            Struct_1407acbf0_entry* entry = (Struct_1407acbf0_entry*)((char*)((void*)pathingRequests->creators.entries) + 0x18 * (bucketHash & (unsigned)((int)(*(long long*)&pathingRequests->creators.capacity) - 1)));  // src: GUESS (medium)
-            if (entry->next) {
-                while (entry->key != key) {
-                    entry = (Struct_1407acbf0_entry*)entry->next;
-                    if ((char*)entry == (char*)((void*)pathingRequests->creators.sentinel))
-                        goto LABEL_10;
-                }
-                void* obj = entry->factory;  // src: GUESS (medium)
-                if (obj)
-                    result = (NiRefObject*)(*(const Struct_1407acbf0_factoryVtbl**)obj)->unk08(obj, ((void*)pathingRequests->creators.sentinel));
-            }
-        }
-    LABEL_10: {
-        // swap the output reference, keeping refcounts balanced
-        NiRefObject* old = *outPtr;  // src: GUESS (medium)
-        if (result != old) {
-            if (result)
-                _InterlockedIncrement((volatile long*)&result->_refCount);
-            *outPtr = result;
-            if (old) {
-                if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
-                    (*(const NiRefObject_vtbl**)old)->__vecDelDtor(old, 1);
-            }
-        }
-    }
-        (*(const Struct_1407acbf0_resVtbl**)*outPtr)->unk20(*outPtr, this);
-        return 1;
-    } else {
-        // no key: release whatever the output currently holds
-        NiRefObject* prev = *outPtr;  // src: GUESS (medium)
-        if (prev) {
-            *outPtr = 0;
-            if (!_InterlockedDecrement((volatile long*)&prev->_refCount))
-                (*(const NiRefObject_vtbl**)prev)->__vecDelDtor(prev, 1);
-        }
-        return 1;
-    }
+    return creator_managers::Load<creator_managers::PathingRequests>(this, *(hash_map::Ref<creator_managers::Readable<4>>*)outPtr);
 }

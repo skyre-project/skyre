@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b97f30: append a 24-byte element to a local array, fill it, call sub_140b98100, release all elements, free buffer, return a1.
 #include "types/hkStreamWriter.h"
+#include "types/hkRootLevelContainer__NamedVariant.h"
 #include "types/hkClass.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
@@ -19,16 +20,6 @@ struct Struct_140b97f30_data_el {
     unsigned char _pad_0[0x10];
     unsigned char variant[0x8];  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b97f30_el: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b97f30_el {
-    unsigned char _pad_0[0x8];
-    unsigned char className[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char variant[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b97f30_el) == 0x18, "Struct_140b97f30_el layout");
 }
 
 namespace {
@@ -82,7 +73,7 @@ extern "C" bool* sub_140b97f30(bool* object /* src: GUESS (low) */, hkClass* kla
         base = arr.data;
     }
     arr.n = i + 1;
-    Struct_140b97f30_el* el = (Struct_140b97f30_el*)&((Struct_140b97f30_base_el*)base)[i];
+    hkRootLevelContainer__NamedVariant* el = (hkRootLevelContainer__NamedVariant*)&((Struct_140b97f30_base_el*)base)[i];
     unsigned long long nameBits = hkClass_getName((char*)streamWriter);
     hkStringPtr_ctor_a77f0(el, (void*)nameBits);
     hkRefVariant_set(&el->variant, klass, streamWriter);

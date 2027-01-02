@@ -3,6 +3,7 @@
 #include "ni_target_modifier.h"
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
+#include "types/NiPSysAirFieldModifier.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysAirFieldAirFrictionCtlr.h"
@@ -58,15 +59,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" unsigned long DAT_14369a278;
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
-namespace {
-// Struct_140fa4470_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa4470_p {
-    unsigned char _pad_0[0x78];
-    float airFriction;  // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa4470_p) == 0x7C, "Struct_140fa4470_p layout");
-}
-
 // sub_140fa4180  name: NiPSysAirFieldAirFrictionCtlr::CreateClone  // src: FO4_PDB (NiPSysAirFieldAirFrictionCtlr::CreateClone, vttail_end sim 0.67)
 // sub_140fa4180: cloned from sub_140fb1be0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fa4180: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
@@ -125,7 +117,7 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::CreateObject() {
 // sub_140fa4470: clamps float arg to [0.0f, 1.0f] and stores at *(a1 + 0x58) + 0x78
 void NiPSysAirFieldAirFrictionCtlr::SetTargetFloatValue_140fa4470(float friction /* src: GUESS (medium) */) {
     SKD_FN(140fa4470);
-    Struct_140fa4470_p* p = (Struct_140fa4470_p*)this->modifier;
+    NiPSysAirFieldModifier* p = (NiPSysAirFieldModifier*)this->modifier;
     float v = friction > 0.0f ? friction : 0.0f;
     if (v > 1.0f)
         v = 1.0f;

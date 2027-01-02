@@ -80,7 +80,6 @@ long long TESLoadScreen::Construct() {
 }
 
 // sub_140340e30  name: TESLoadScreen::~TESLoadScreen  // src: LE_MAP (??1TESLoadScreen@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// TESLoadScreen dtor (vptr reset, member release, sub-object dtors, tail to sub_1401e3350)
 void TESLoadScreen::Destruct() {
     SKD_FN(140340e30);
     (*(void**)this) = TESLoadScreen_vftable;
@@ -204,7 +203,7 @@ struct DtorBody1403417e0 : DtorBase1403417e0 {
 }
 
 // sub_1403417e0  name: TESLoadScreen::~TESLoadScreen  // src: COMMONLIB (vtable slot 0x0: ~TESLoadScreen() override)
-// TESLoadScreen scalar deleting teardown (vtable set, member cleanup, optional sized delete 0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/Obj3417e0.cpp)
 TESLoadScreen* TESLoadScreen::DeletingDtor(unsigned int destroyFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403417e0);

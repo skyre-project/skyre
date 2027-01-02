@@ -7,6 +7,9 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 #include "types/hkbDefaultRaycastInterface.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpConvexShape.h"
+#include "types/hkpWorldRayCastInput.h"
 #include "second_base.h"
 
 namespace {
@@ -27,32 +30,13 @@ struct Struct_140b2a690_world {
 };
 static_assert(sizeof(Struct_140b2a690_world) == 0x30, "Struct_140b2a690_world layout");
 
-// Struct_140b2a690_shape: the hit shape; src: SHAPE (unk<offset>)
-struct Struct_140b2a690_shape {
-    unsigned char _pad_0[0x18];
-    int type;  // 18  // src: GUESS (confidence: medium) (shape type, 0xB gets the radius correction)
-    unsigned char _pad_1C[0x4];
-    float radius;  // 20  // src: GUESS (confidence: medium) (convex radius)
-};
-static_assert(sizeof(Struct_140b2a690_shape) == 0x24, "Struct_140b2a690_shape layout");
 
 // Struct_140b2a690_collidable: the hit collidable; src: SHAPE (unk<offset>)
 struct Struct_140b2a690_collidable {
-    Struct_140b2a690_shape* shape;  // 00
+    hkpConvexShape* shape;  // 00
 };
 static_assert(sizeof(Struct_140b2a690_collidable) == 0x8, "Struct_140b2a690_collidable layout");
 
-// Struct_140b2a690_input: hkpWorldRayCastInput; src: SHAPE (unk<offset>)
-struct Struct_140b2a690_input {
-    __m128 from;                                // 00
-    __m128 to;                                  // 10
-    unsigned char enableShapeCollectionFilter;  // 20
-    unsigned char _pad_21[0x3];
-    unsigned int filterInfo;  // 24
-    unsigned char _pad_28[0x8];
-};
-static_assert(sizeof(Struct_140b2a690_input) == 0x30, "Struct_140b2a690_input layout");
-static_assert(offsetof(Struct_140b2a690_input, filterInfo) == 0x24, "filterInfo");
 
 // Struct_140b2a690_collector: hkpClosestRayHitCollector on the stack; src: SHAPE (unk<offset>)
 struct Struct_140b2a690_collector {
@@ -77,14 +61,6 @@ static_assert(offsetof(Struct_140b2a690_collector, shapeKey0) == 0x30, "shapeKey
 static_assert(offsetof(Struct_140b2a690_collector, shapeKeyIndex) == 0x50, "shapeKeyIndex");
 static_assert(offsetof(Struct_140b2a690_collector, rootCollidable) == 0x60, "rootCollidable");
 
-// Struct_140b2a690_monitorStream: the per-thread hkMonitorStream; src: SHAPE (unk<offset>)
-struct Struct_140b2a690_monitorStream {
-    void* unk00;                        // 00
-    char* current;                      // 08
-    void* unk10;                        // 10
-    char* end;                          // 18
-};
-static_assert(sizeof(Struct_140b2a690_monitorStream) == 0x20, "Struct_140b2a690_monitorStream layout");
 }
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
@@ -100,12 +76,12 @@ extern "C" __m128 DAT_141829450;  // up-axis sign mask
 
 namespace {
 static __forceinline void MonitorMark(const char* tag) {
-    Struct_140b2a690_monitorStream* stream = (Struct_140b2a690_monitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    char* entry = stream->current;
-    if (entry < stream->end) {
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    char* entry = stream->end;
+    if (entry < stream->capacityMinusPadding) {
         *(const char**)entry = tag;
         ((Struct_MonitorMark_current*)entry)->unk08 = (unsigned int)__rdtsc();
-        stream->current = (char*)&((Struct_MonitorMark_current*)entry)->unk10[0];
+        stream->end = (char*)&((Struct_MonitorMark_current*)entry)->unk10[0];
     }
 }
 
@@ -131,15 +107,15 @@ extern "C" char* sub_140b2a690(void* basePart /* src: GUESS (high) */, char* res
     }
     MonitorMark(str_TtcastRay);
 
-    Struct_140b2a690_input input;
+    hkpWorldRayCastInput input;
     input.filterInfo = filterInfo;
     Struct_140b2a690_collector collector;
     collector.vtbl = vtbl_141867638;
     collector.rootCollidable = nullptr;
     collector.shapeKeyIndex = 0;
     input.enableShapeCollectionFilter = 0;
-    input.from = *from;
-    input.to = *to;
+    (*(__m128*)&input.from) = *from;
+    (*(__m128*)&input.to) = *to;
     collector.hitFraction = 1.0f;
     const long long minusOne = -1;
     memcpy(collector.extraInfoAndPad, &minusOne, sizeof(minusOne));
@@ -173,9 +149,9 @@ extern "C" char* sub_140b2a690(void* basePart /* src: GUESS (high) */, char* res
             }
         }
 
-        Struct_140b2a690_shape* shape = hit->shape;
+        hkpConvexShape* shape = hit->shape;
         if (shape->type == 0xB) {
-            __m128 delta = _mm_sub_ps(input.to, input.from);
+            __m128 delta = _mm_sub_ps((*(__m128*)&input.to), (*(__m128*)&input.from));
             __m128 len2 = Dot3Single(_mm_mul_ps(delta, delta));
             len2 = _mm_shuffle_ps(len2, len2, 0);
             const float length = _mm_cvtss_f32(_mm_sqrt_ss(len2));

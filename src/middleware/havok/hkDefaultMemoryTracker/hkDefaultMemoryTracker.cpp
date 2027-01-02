@@ -1,5 +1,6 @@
 // hkDefaultMemoryTracker: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkDefaultMemoryTracker.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkDefaultMemoryTracker.h"
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkDefaultMemoryTracker_dtor_bef20(void*);  // 140abef20

@@ -1,20 +1,13 @@
 // name: ShutdownGlobalObjectRegistry  // src: GUESS (confidence: medium) (loops over DAT_14369b000 entries, deallocates each block, unregisters entry+0x10, then zeroes the co)
 // sub_1415e3970: flush loop over the global pointer table at DAT_14369b000, then reset its count to 0.
 #include "types/MemoryManager.h"
+#include "msvc_std.h"
 #include <windows.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
 struct Struct_1415e3970_registryEntry;
-}
-
-namespace {
-// Struct_1415e3970_tableSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415e3970_tableSlot {
-    Struct_1415e3970_registryEntry* registryEntry;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415e3970_tableSlot) == 0x8, "Struct_1415e3970_tableSlot layout");
 }
 
 // Opaque_1415e3970_entryBlock: an object the code only passes on; src: SHAPE (class not known)
@@ -35,8 +28,8 @@ extern "C" void sub_1415e3970() {
     unsigned int entryIndex = 0;  // src: GUESS (medium)
     unsigned int entryCount = g_MemoryManager_Shutdown_bb9b0_count;  // src: GUESS (low)
     while (entryIndex < entryCount) {
-        Struct_1415e3970_tableSlot* tableSlot = (Struct_1415e3970_tableSlot*)&g_MemoryManager_Shutdown_bb9b0_pSlot18[entryIndex];  // src: GUESS (medium)
-        char* registryEntry = (char*)tableSlot->registryEntry;  // src: GUESS (medium)
+        msvc::String* tableSlot = (msvc::String*)&g_MemoryManager_Shutdown_bb9b0_pSlot18[entryIndex];  // src: GUESS (medium)
+        char* registryEntry = (char*)tableSlot->heapChars;  // src: GUESS (medium)
         if (registryEntry) {
             // Free the owned block, unregister the entry's embedded slot, then release the entry itself.
             Opaque_1415e3970_entryBlock* entryBlock = (Opaque_1415e3970_entryBlock*)*(void**)registryEntry;  // src: GUESS (low)
@@ -45,7 +38,7 @@ extern "C" void sub_1415e3970() {
             operator_delete_sized(registryEntry, 0x18);
             entryCount = g_MemoryManager_Shutdown_bb9b0_count;
         }
-        tableSlot->registryEntry = 0;
+        tableSlot->heapChars = 0;
         ++entryIndex;
     }
     g_MemoryManager_Shutdown_bb9b0_count = 0;

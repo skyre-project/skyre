@@ -5,19 +5,19 @@
 // Build: -EHsc -Ot.
 #include "pkgdata_common.h"
 
-PKG_TC(1431ec748, 1418ca708, 14178b5a0)
-PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
+extern "C" char DAT_1418ca708[];
+extern "C" char DAT_1418c9da8[];
 extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" const void* GetStaticLocalInstance();  // 140468030
 extern "C" PkgRec DAT_1420b13f8[10];
 
 extern "C" void sub_140082eb0(void)
 {
-    const void* p_1431ec748 = &GetTC_1431ec748();
+    const void* p_1431ec748 = PackageDataTypeCheck<DAT_1418ca708>();
     DAT_1420b13f8[0].flag = 0;
     DAT_1420b13f8[0].tc = p_1431ec748;
     DAT_1420b13f8[0].name = "FleeTo";
-    const void* p_1431ec6d8 = &GetTC_1431ec6d8();
+    const void* p_1431ec6d8 = PackageDataTypeCheck<BGSPackageDataTypeCheck_IPackageDataAIWorldLocationHandle_BGSPackageDataLocation_vftable>();
     DAT_1420b13f8[1].flag = 0;
     DAT_1420b13f8[1].tc = p_1431ec6d8;
     DAT_1420b13f8[1].name = "UseDynamicGoalInstead";

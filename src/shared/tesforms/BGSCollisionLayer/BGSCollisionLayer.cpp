@@ -12,29 +12,9 @@
 #include "types/_enums.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14031aa10_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14031aa10_h {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-};
-static_assert(sizeof(Struct_14031aa10_h) == 0x14, "Struct_14031aa10_h layout");
-}
-
 // Opaque_14031a420_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14031a420_p;
 
-namespace {
-// Struct_14031a830_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14031a830_arr {
-    void* layers;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14031a830_arr) == 0x18, "Struct_14031a830_arr layout");
-}
 extern "C" void TESDescription_ctor(char* a);  // 1401e1200
 extern "C" char DAT_14182d918[];
 extern "C" char DAT_14182daf8[];
@@ -281,17 +261,17 @@ void BGSCollisionLayer::InitItemImpl() {
     if (((flags >> 3) & 1) != 0)
         return;
 
-    Struct_14031a830_arr* arr = (Struct_14031a830_arr*)&this->collidesWith;
+    clib::BSTArray<BGSCollisionLayer *>* arr = &this->collidesWith;
     ScrapArrayGuard scrap;
 
     {
         FunctorGuard fg(&vtbl_1417efb40, &scrap.arr);
-        BSTArrayBase_InitialReserve(&scrap.arr.size, (void***)&fg.f, arr->count, 8);
+        BSTArrayBase_InitialReserve(&scrap.arr.size, (void***)&fg.f, arr->size, 8);
     }
 
-    unsigned int count = arr->count;
+    unsigned int count = arr->size;
     if (count) {
-        uint64_t* cur = (uint64_t*)arr->layers;
+        uint64_t* cur = (uint64_t*)arr->data;
         uint64_t* end = cur + count;
         while (cur != end) {
             unsigned int idx;
@@ -306,9 +286,9 @@ void BGSCollisionLayer::InitItemImpl() {
         }
     }
 
-    if (arr->layers) {
+    if (arr->data) {
         BSTArrayHeapAllocator_Deallocate((void**)arr);
-        arr->count = 0;
+        arr->size = 0;
     }
 
     for (unsigned int i = 0; i < scrap.arr.size; ++i) {
@@ -320,9 +300,9 @@ void BGSCollisionLayer::InitItemImpl() {
             unsigned int idx;
             {
                 FunctorGuard fg(&vtbl_1417e16e8, (char*)arr);
-                idx = BSTArrayBase_AddUninitialized(&arr->count, &fg.f, arr->capacity, 8);
+                idx = BSTArrayBase_AddUninitialized(&arr->size, &fg.f, arr->capacity, 8);
             }
-            ((char**)arr->layers)[idx] = (char*)form;
+            ((char**)arr->data)[idx] = (char*)form;
         }
     }
 
@@ -336,10 +316,10 @@ void BGSCollisionLayer::InitItemImpl() {
 // sub_14031aa10: if (*(self+0x48)) { sub_140ce0ed0(self+0x48); *(int*)(self+0x58) = 0; }
 void BGSCollisionLayer::ClearData() {
     SKD_FN(14031aa10);
-    Struct_14031aa10_h* h = (Struct_14031aa10_h*)&this->collidesWith;
+    clib::BSTArray<BGSCollisionLayer *>* h = &this->collidesWith;
     if (*(void**)h) {
         BSTArrayHeapAllocator_Deallocate((void**)h);
-        h->unk10 = 0;
+        h->size = 0;
     }
 }
 

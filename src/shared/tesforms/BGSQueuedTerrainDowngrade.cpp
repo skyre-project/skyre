@@ -39,7 +39,6 @@ extern "C" char* DAT_1431fd0e8;
 extern "C" char DAT_1418e3018[];
 
 // sub_14051abc0  name: BGSQueuedTerrainDowngrade::BGSQueuedTerrainDowngrade  // src: GUESS (confidence: high) (writes vtable and zeroes fields on self, then initializes member +0x18 from source data)
-// BGSQueuedTerrainDowngrade ctor: init fields, then call sub_1405108c0 on member at +0x18 with fields from a2.
 BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::Construct(BGSTerrainNode* source /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14051abc0);
     this->cancelled = 0;

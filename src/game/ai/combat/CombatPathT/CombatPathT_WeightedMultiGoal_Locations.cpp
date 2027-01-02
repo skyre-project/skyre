@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
 #include "types/CombatPathT.h"
@@ -18,15 +19,6 @@
 #include "types/CombatPathingRequestAdapter.h"
 #include "types/CombatPathT_WeightedMultiGoal_Locations.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408eb1f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408eb1f0_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408eb1f0_p) == 0x10, "Struct_1408eb1f0_p layout");
-}
 
 namespace {
 // Struct_1408eb280_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -95,12 +87,12 @@ unsigned int CombatPathT_WeightedMultiGoal_Locations::TryResolveTarget() {
     RefHolder holder;  // src: GUESS (medium) holds the refcounted ref
     holder.p = this->request;
     if (holder.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408eb1f0_p*)holder.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)holder.p)->refCount);
     bool ok = ((bool (*)(void* g, void* self, void** out))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &holder.p);  // src: GUESS (low)
     return (unsigned int)(bool)(ok);
 }
 // sub_1408eb280  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationLocations@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationLocations@@)
-// sub_1408eb280: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations> dtor (deleting when bit0 set)
+// sub_1408eb280: Destroys the object; the caller's flag says whether its memory is freed too.
 long long CombatPathT_WeightedMultiGoal_Locations::Destruct_1408eb280(char flags /* src: GUESS (medium) */) {
     SKD_FN(1408eb280);
     CombatPathT_WeightedMultiGoal_Locations* self = this;  // src: GUESS (high)

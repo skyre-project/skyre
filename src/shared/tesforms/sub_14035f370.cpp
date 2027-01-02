@@ -13,12 +13,12 @@ extern "C" void sub_1401e62f0(TESForm* self, bool b);
 extern "C" char sub_14035f370(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     uint32_t outValue = 0xFFFFFFFF;  // src: GUESS (medium) -- sentinel: callee sets it only when it wants a change
     char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &outValue);
-    if (result) {
-        if (outValue != 0xFFFFFFFF) {
-            sub_1401e62f0(apRefObject, outValue != 0);
-            apRefObject->AddChange(1);
-        }
-        return 1;
+    if (!result) {
+        return result;
     }
-    return result;
+    if (outValue != 0xFFFFFFFF) {
+        sub_1401e62f0(apRefObject, outValue != 0);
+        apRefObject->AddChange(1);
+    }
+    return 1;
 }

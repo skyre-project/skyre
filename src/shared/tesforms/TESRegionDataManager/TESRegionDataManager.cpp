@@ -215,7 +215,7 @@ bool TESRegionDataManager::LoadRegionData(TESFile* file /* src: COMMONLIB (vtabl
 }
 
 // sub_140251c70  name: TESRegionDataManager::~TESRegionDataManager  // src: COMMONLIB (vtable slot 0x0: virtual ~TESRegionDataManager())
-// TESRegionDataManager scalar deleting dtor: set vtable, conditionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESRegionDataManager* TESRegionDataManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140251c70);
     *(void**)this = TESRegionDataManager_vftable;

@@ -2,6 +2,9 @@
 // Layout: types/ConeProjectile.h
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "types/ahkpWorld.h"
+#include "types/hkpCollidable.h"
+#include "types/hkpWorldObject.h"
 #include "types/bhkRigidBody.h"
 #include "module_tls.h"
 #include "types/bhkWorld.h"
@@ -38,15 +41,6 @@ struct Struct_1407e20a0_off {
     unsigned char _pad_0[0x30];
     char* collidable;  // 30  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1407e20a0_hk2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e20a0_hk2 {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e20a0_hk2) == 0x28, "Struct_1407e20a0_hk2 layout");
 }
 
 namespace {
@@ -112,15 +106,6 @@ static_assert(sizeof(Struct_1407e27e0_base) == 0xF0, "Struct_1407e27e0_base layo
 }
 
 namespace {
-// Struct_1407e3380_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407e3380_this {
-    unsigned char _pad_0[0x30];
-    void* coneProjectileVtbl;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e3380_this) == 0x38, "Struct_1407e3380_this layout");
-}
-
-namespace {
 // Struct_1407e20a0_cd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_cd {
     unsigned char _pad_0[0x2C];
@@ -131,16 +116,6 @@ static_assert(sizeof(Struct_1407e20a0_cd) == 0x30, "Struct_1407e20a0_cd layout")
 
 namespace {
 struct Struct_1407e20a0_hk;
-struct Struct_1407e20a0_rigidBody;
-}
-
-namespace {
-// Struct_1407e20a0_coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e20a0_coll {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e20a0_coll) == 0x30, "Struct_1407e20a0_coll layout");
 }
 
 namespace {
@@ -167,39 +142,9 @@ namespace {
 // Struct_1407e20a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e20a0_owner {
     unsigned char _pad_0[0x18];
-    Struct_1407e20a0_rigidBody* rigidBody;  // 18  src: GUESS (low)
+    bhkRigidBody* rigidBody;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e20a0_owner) == 0x20, "Struct_1407e20a0_owner layout");
-}
-
-namespace {
-// Struct_1407e20a0_rigidBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e20a0_rigidBody {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    Struct_1407e20a0_hk* bodyInfo;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407e20a0_rigidBody) == 0x18, "Struct_1407e20a0_rigidBody layout");
-}
-
-namespace {
-// Struct_1407e20a0_w: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e20a0_w {
-    unsigned char _pad_0[0x430];
-    void* cellWorld;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407e20a0_w) == 0x438, "Struct_1407e20a0_w layout");
-}
-
-namespace {
-// Struct_1407e1890_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407e1890_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char _pad_10[0xE4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e1890_node) == 0xF8, "Struct_1407e1890_node layout");
 }
 
 namespace {
@@ -416,7 +361,7 @@ __int64 ConeProjectile::Destruct() {
 void* ConeProjectile::Process3D_1407e1890() {
     SKD_FN(1407e1890);
     NiObject* node = this->Get3D2();  // src: GUESS (low) walking pointer over the scene chain
-    Struct_1407e1890_node* root3D = (Struct_1407e1890_node*)node;  // src: GUESS (medium) first node returned by Get3D2
+    NiAVObject* root3D = (NiAVObject*)node;  // src: GUESS (medium) first node returned by Get3D2
     if (node) {
         node = (NiObject*)node->GetRTTI();
         if (node) {
@@ -469,7 +414,7 @@ void ConeProjectile::UpdateImpl(float dt /* src: COMMONLIB (high) */) {
                 float dx = pos[0] - this->data.location.x;  // src: GUESS (medium)
                 float dy = pos[1] - this->data.location.y;  // src: GUESS (medium)
                 float dz = pos[2] - this->data.location.z;  // src: GUESS (medium)
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium)
+                float dist = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium)
                 if (dist > fProjectileReorientTracerMin)
                     distanceExceeded = true;
             }
@@ -644,8 +589,8 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
     int i = 0;
     do {
         bhkWorld* cellWorld = 0;  // src: GUESS (medium)
-        Struct_1407e20a0_coll* coll = (Struct_1407e20a0_coll*)((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->hits) + off))->collidable;
-        int layer = coll->collisionFilterInfo & 0x7f;
+        hkpCollidable* coll = (hkpCollidable*)((Struct_1407e20a0_off*)((char*)(((Struct_1407e20a0_hitList*)hitList)->hits) + off))->collidable;
+        int layer = coll->broadPhaseHandle.collisionFilterInfo & 0x7f;
         TESForm* ref = (TESForm*)TESHavokUtilities_FindCollidableRef((char*)coll);
         Actor* actor;
         if (ref && ref->formType == 0x3e) {
@@ -657,7 +602,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
         }
         Struct_1407e20a0_hitEntry* hitEntry = (Struct_1407e20a0_hitEntry*)(((Struct_1407e20a0_hitList*)hitList)->hits + off);  // src: GUESS (high)
         Struct_1407e20a0_hitCollidable* hitCollidable = hitEntry->hitCollidable;  // src: GUESS (medium)
-        Struct_1407e20a0_rigidBody* rigidBody = 0;  // src: GUESS (medium)
+        bhkRigidBody* rigidBody = 0;  // src: GUESS (medium)
         if (hitCollidable->ownerType == 1) {
             Struct_1407e20a0_owner* owner = (Struct_1407e20a0_owner*)((char*)hitCollidable + (long long)hitCollidable->ownerOffset);
             if (owner)
@@ -697,9 +642,9 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             cellWorld = actor->parentCell->GetbhkWorld();
             actorPath = true;
         } else {
-            Struct_1407e20a0_w* w = (Struct_1407e20a0_w*)((char* (*)(char*))(*(const bhkRigidBody_vtbl**)((char*)rigidBody))->GetWorld1)((char*)rigidBody);  // class: GUESS (confidence: medium) (read, not recorded)
+            ahkpWorld* w = (ahkpWorld*)((char* (*)(char*))(*(const bhkRigidBody_vtbl**)((char*)rigidBody))->GetWorld1)((char*)rigidBody);  // class: GUESS (confidence: medium) (read, not recorded)
             if (w)
-                cellWorld = (bhkWorld*)w->cellWorld;
+                cellWorld = (bhkWorld*)w->userData;
             actorPath = actor != 0;
         }
 
@@ -734,14 +679,14 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
         }
         bool impulseApplied = false;  // src: GUESS (medium)
         int motionType;  // src: GUESS (medium)
-        Struct_1407e20a0_hk* hk = rigidBody->bodyInfo;  // src: GUESS (medium)
+        Struct_1407e20a0_hk* hk = (Struct_1407e20a0_hk *)rigidBody->referencedObject;  // src: GUESS (medium)
         if (hk)
             motionType = hk->motionType;
         else
             motionType = 5;
         bool movable = IsDynamicMotionType(&motionType);
         if (!movable) {
-            Struct_1407e20a0_hk2* bodyInfo = (Struct_1407e20a0_hk2*)rigidBody->bodyInfo;
+            hkpWorldObject* bodyInfo = (hkpWorldObject*)rigidBody->referencedObject;
             Struct_1407e20a0_cd* cd = (Struct_1407e20a0_cd*)(bodyInfo ? (char*)&bodyInfo->collidable : (char*)0);
             unsigned l = (bodyInfo && cd) ? (cd->collisionFilterInfo & 0x7f) : 0;
             movable = (unsigned char)l == 0x14;
@@ -752,7 +697,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
             float dx = px - this->origin.x;
             float dy = py - this->origin.y;
             float dz = pz - this->origin.z;
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));
+            float len = sqrtf((dy * dy + dx * dx) + dz * dz);
             float nx, ny, nz;
             if (len > eps) {
                 float inv = one / len;
@@ -764,7 +709,7 @@ char ConeProjectile::HandleHits(char* hitList /* src: GUESS (medium) */) {
                 ny = 0.0f;
                 nz = 0.0f;
             }
-            float len2 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((py * py + px * px) + pz * pz)));
+            float len2 = sqrtf((py * py + px * px) + pz * pz);
             if (len2 > eps) {
                 float inv = one / len2;
                 px *= inv;
@@ -859,7 +804,7 @@ ConeProjectile* ConeProjectile::DeletingDtor(unsigned int freeMemory /* src: GUE
     SKD_FN(1407e3380);
     (*(void**)this) = ConeProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = ConeProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407e3380_this*)this)->coneProjectileVtbl = ConeProjectile_vftable_BSTEventSink;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = ConeProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = ConeProjectile_vftable_IAnimationGraphManagerHolder;
     this->TESObjectREFR::Predestroy();
     // release the collision list before the base teardown

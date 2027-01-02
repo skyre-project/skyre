@@ -6,7 +6,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017cd60  name: ExtraHotkey::~ExtraHotkey  // src: COMMONLIB (vtable slot 0x0: ~ExtraHotkey() override = default)
-// BSExtraData scalar deleting dtor: set vtable; if (flags&1) free(this, 0x18); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraHotkey* ExtraHotkey::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cd60);
     // Install the ExtraHotkey vtable before any optional free.

@@ -6,6 +6,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <stdint.h>
+#include "creator_create.h"
 #include "global_names.h"  // global names
 
 // Opaque_1404690f0_key: an object the code only passes on; src: SHAPE (class not known)
@@ -45,7 +46,6 @@ extern "C" void* BSTSingletonImplicit_QInstance(void) throw(...);  // 140449860
 extern "C" unsigned long long BSTFactoryManager_GetFactory(void* self, unsigned long long key) throw(...);  // 140461a70
 extern "C" char DAT_1418c7510[];
 extern "C" char DAT_1418c6910[];
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
 struct HNode {
@@ -61,7 +61,7 @@ inline void Release_1404690f0(BSTDerivedCreator* creator, BGSAIWorldLocationRefR
 }
 
 // sub_140458d70  name: BGSProcedureFindExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureFindExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureFindExecState)
-// sub_140458d70: calls sub_1404690f0(this); if (flag & 1) sub_1415a743c(this, 0x18); returns this.
+// sub_140458d70: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureFindExecState* BGSProcedureFindExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140458d70);
     this->Destruct();
@@ -143,23 +143,7 @@ void BGSProcedureFindExecState::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: G
         found = 0;
         keyArr[0] = 0;
         loadBuffer->LoadStringA_140637c30(keyArr);
-        owner = (Struct_1404692a0_owner*)BSTSingletonImplicit_QInstance();
-        BSCRC32_CRC_8Bytes(&hashIdx, keyArr[0]);
-        bucketsPtr = owner->bucketsPtr;
-        if (bucketsPtr) {
-            node = (HNode*)(bucketsPtr + 0x18ull * ((unsigned long long)(owner->capacity - 1) & (unsigned long long)hashIdx));
-            if (node->next) {
-                while (node->key != keyArr[0]) {
-                    node = node->next;
-                    if (node == (HNode*)owner->sentinel)
-                        goto LABEL_9;
-                }
-                entry = (BSTDerivedCreator*)node->val;
-                if (entry)
-                    found = (BGSAIWorldLocationRefRadius*)entry->CreateImpl();
-            }
-        }
-    LABEL_9:
+        found = creator_managers::MakeFrom<BGSAIWorldLocationRefRadius, 16>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyArr[0]);
         ((void (*)(void*, char*))(*(BGSAIWorldLocationRefRadius_vtbl**)found)->vf15)(found, (char*)loadBuffer);
         this->location = found;  // run-time type is BGSAIWorldLocationRefRadius
         BSFixedString_Release((clib::BSFixedString*)keyArr);

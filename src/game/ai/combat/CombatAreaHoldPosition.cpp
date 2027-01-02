@@ -2,6 +2,7 @@
 // Layout: types/CombatAreaHoldPosition.h
 #include "static_name_hash.h"
 #include "types/CombatController.h"
+#include "types/CombatInventory.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <intrin.h>
@@ -37,23 +38,6 @@ struct Struct_14080f590_self {
 static_assert(sizeof(Struct_14080f590_self) == 0x28, "Struct_14080f590_self layout");
 }
 
-namespace {
-// Struct_14080f730_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14080f730_unk10 {
-    unsigned char _pad_0[0x1B8];
-    float unk1B8;  // 1B8
-};
-static_assert(sizeof(Struct_14080f730_unk10) == 0x1BC, "Struct_14080f730_unk10 layout");
-}
-
-namespace {
-// Struct_14080f730_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14080f730_result {
-    unsigned char _pad_0[0x10];
-    Struct_14080f730_unk10* inventory;  // 10  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_14080f730_result) == 0x18, "Struct_14080f730_result layout");
-}
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_1419447f8[];
 extern "C" char DAT_141944860[];
@@ -149,10 +133,10 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
         this->updateRefTimer.startTime = now;
         *(uint32_t*)&this->updateRefTimer.targetTime = 0x3e800000u;
     }
-    Struct_14080f730_result* result = (Struct_14080f730_result*)CombatController_IsFleeing((char*)this->combatController);  // src: GUESS (low) -- flag test on the cached ref
+    CombatController* result = (CombatController*)CombatController_IsFleeing((char*)this->combatController);  // src: GUESS (low) -- flag test on the cached ref
     if ((char)(__int64)result ||
-        (result = (Struct_14080f730_result*)this->combatController,
-         fCombatRangedDistance > result->inventory->unk1B8)) {
+        (result = this->combatController,
+         fCombatRangedDistance > result->inventory->maximumOffensiveRange)) {
         this->isEnabled = 0;
     }
     *(float*)&this->updateTimer = (*(float*)&AITimer_fTimer);
@@ -161,7 +145,7 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
 }
 
 // sub_14080f970  name: CombatAreaHoldPosition::`scalar deleting destructor'  // src: LE_MAP (??_GCombatAreaHoldPosition@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatAreaHoldPosition)
-// CombatArea scalar deleting destructor: vftable store, base dtor, conditional sized free (0x60).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatAreaHoldPosition* CombatAreaHoldPosition::DeletingDtor(unsigned int freeMemory /* src: GUESS (high) */) {
     SKD_FN(14080f970);
     *((void**)this) = CombatArea_vftable;

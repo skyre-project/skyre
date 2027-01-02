@@ -2,6 +2,7 @@
 // Layout: types/CombatInventoryItemMagic.h
 #include "static_name_hash.h"
 #include "types/MagicCaster.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/CombatController.h"
 #include "types/CombatInventoryItemMagic.h"
@@ -31,48 +32,6 @@ struct Struct_release_ref_a0_7 {
     unsigned char unk20[0x8];  // +20
     unsigned char unk28[0x8];  // 28
 };
-}
-
-namespace {
-// Struct_14082e890_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082e890_base_2 {
-    unsigned char _pad_0[0x40];
-    float currentAV;  // 40  src: GUESS (low) (field of CombatInventoryItemMagic)
-};
-static_assert(sizeof(Struct_14082e890_base_2) == 0x44, "Struct_14082e890_base_2 layout");
-}
-
-namespace {
-// Struct_14082ec80_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082ec80_state {
-    unsigned char _pad_0[0x28];
-    unsigned long long currentSpell;  // 28  src: GUESS (low) (field of MagicCaster)
-};
-static_assert(sizeof(Struct_14082ec80_state) == 0x30, "Struct_14082ec80_state layout");
-}
-
-namespace {
-// Struct_14082ee90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082ee90_entry {
-    unsigned char _pad_0[0x58];
-    long long effects;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    unsigned int effectCount;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_14082ee90_entry) == 0x70, "Struct_14082ee90_entry layout");
-}
-
-namespace {
-// Struct_14082e840_equipData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14082e840_equipData {
-    unsigned char _pad_0[0x20];
-    void* parentSlots;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x10];
-    unsigned char flags;  // 38  src: GUESS (low) (field of BGSEquipSlot)
-    unsigned char _pad_39[0x7];
-};
-static_assert(sizeof(Struct_14082e840_equipData) == 0x40, "Struct_14082e840_equipData layout");
 }
 
 namespace {
@@ -130,23 +89,6 @@ struct MagicItem;
 struct TESAmmo;
 struct TESForm;
 struct TESObjectREFR;
-namespace {
-// Struct_14082e9f0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082e9f0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14082e9f0_unk20) == 0x10, "Struct_14082e9f0_unk20 layout");
-}
-namespace {
-// Struct_14082e9f0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082e9f0_refCounted {
-    unsigned char _pad_0[0x20];
-    Struct_14082e9f0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082e9f0_refCounted) == 0x30, "Struct_14082e9f0_refCounted layout");
-}
 extern "C" void CombatUtilities_CalculateItemRanges(TESObjectREFR* p, TESForm* form, void* pa, void* pb, TESAmmo* pc);  // 14086aca0
 struct CombatMagicItemData;
 extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* out, const MagicItem* apMagic, CombatController* apCombatController);  // 140832a90
@@ -170,7 +112,6 @@ extern "C" unsigned DAT_14325463c;
 extern "C" unsigned long DAT_14369a278;
 
 // sub_14082e7f0  name: CombatInventoryItemMagic::CombatInventoryItemMagic  // src: LE_MAP (??0CombatInventoryItemMagic@@QAE@PAVTESForm@@M@Z, matched by the vtables it references: CombatInventoryItemMagic)
-// CombatInventoryItemMagic ctor: base ctor, set vftable, zero +0x30/+0x38/+0x48, return this.
 CombatInventoryItemMagic* CombatInventoryItemMagic::Construct(TESForm* ctx /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(14082e7f0);
     CombatInventoryItemMagic* self /* src: GUESS (high) */ = this;
@@ -190,9 +131,9 @@ long long CombatInventoryItemMagic::GetEquipType(BGSEquipSlot* auiSlotIndex /* n
     CombatInventoryItem* inst = self;  // src: GUESS (low)
     // Raw slot 0x48 (vtbl slot 009, GetType) is called here, not the 0xa slot named above; kept as-is.
     s64 equipType = inst->GetType();  // src: GUESS (medium)
-    Struct_14082e840_equipData* equipData = (Struct_14082e840_equipData*)inst->itemSlot.unk00;  // src: GUESS (low)
+    BGSEquipSlot* equipData = (BGSEquipSlot*)inst->itemSlot.unk00;  // src: GUESS (low)
     // Flag bit 0 at +0x38 gates the slot check; mismatch means this item cannot use the slot.
-    if ((equipData->flags & 1) != 0 && ((long long)auiSlotIndex) != *(long long*)equipData->parentSlots)
+    if (((*(unsigned char*)&equipData->flags) & 1) != 0 && ((long long)auiSlotIndex) != *(long long*)equipData->parentSlots.data)
         return 0;
     return equipType;  // src: GUESS (low)
 }
@@ -207,10 +148,10 @@ char CombatInventoryItemMagic::GetResource(CombatInventoryItemResource* outPair 
         float hi;
     };
     CombatInventoryItem* base = self;  // src: GUESS (low) raw view of the object
-    if (!(0.0f < (((Struct_14082e890_base_2*)base)->currentAV)))
+    if (!(0.0f < (((CombatInventoryItemMagic*)base)->currentAV)))
         return 0;
     unsigned int resourceId = MagicSystem_GetMagicCastingSource(base->itemSlot.unk00);  // src: GUESS (medium) id from field 0x20
-    float amount = (((Struct_14082e890_base_2*)base)->currentAV);  // src: GUESS (medium) positive count, checked above
+    float amount = (((CombatInventoryItemMagic*)base)->currentAV);  // src: GUESS (medium) positive count, checked above
     MagicItem* resource = self->GetMagic();  // src: GUESS (medium) vtable call result
     int pairLo = MagicUtilities_GetAssociatedResource(resource, resourceId);  // src: GUESS (medium) MagicUtilities::GetAssociatedResource result
     Pair pair;  // src: GUESS (medium) packed output pair
@@ -226,7 +167,7 @@ float CombatInventoryItemMagic::CalculateScore(CombatController* apCombatControl
     CombatInventoryItem* self /* src: GUESS (high) */ = this;
     float baseValue = self->GetMaxRange();  // src: GUESS (low)
     unsigned int flags = ((unsigned int (*)(void*))(*(CombatInventoryItem_vtbl**)(self))->GetType)(self);  // src: GUESS (low)
-    MagicItem* extra = (MagicItem*)(((CombatInventoryItemMagic*)self)->GetMagic());  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
+    MagicItem* extra = ((CombatInventoryItemMagic*)self)->GetMagic();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
     return CombatInventoryItemMagic_CalculateScore_2eaf0(apCombatController, extra, flags, baseValue);
 }
 
@@ -262,7 +203,7 @@ unsigned int CombatInventoryItemMagic::CheckBusy(CombatController* apCombatContr
 
     char* (*virtFn)(char*, unsigned int) = ((char* (*)(char*, unsigned int))(*(const TESObjectREFR_vtbl**)object)->GetMagicCaster);  // src: GUESS (medium) (virtual slot +0x2E0); class: GUESS (confidence: medium) (read, not recorded)
     unsigned int slot = ((long long (*)(long long a1))MagicSystem_GetMagicCastingSource)((long long)this->itemSlot.unk00);  // src: GUESS (low) (slot index)
-    Struct_14082ec80_state* state = (Struct_14082ec80_state*)virtFn(object, slot);  // src: GUESS (low) (state object)
+    MagicCaster* state = (MagicCaster*)virtFn(object, slot);  // src: GUESS (low) (state object)
 
     bool busy;  // src: GUESS (medium) (busy result)
     if (state->currentSpell != 0) {
@@ -309,9 +250,9 @@ long long CombatInventoryItemMagic::LoadGame_14082ee90(BGSLoadGameBuffer* buf /*
     buf->LoadDataEndian((char*)this + 0x40, 4u);
     uieffectIndex = 0;
     buf->LoadDataEndian(&uieffectIndex, 4u);
-    Struct_14082ee90_entry* entry = (Struct_14082ee90_entry*)this->GetMagic();  // src: GUESS (medium) -- virtual lookup returning owner list
-    if (entry && entry->effectCount > uieffectIndex) {
-        entry = (Struct_14082ee90_entry*)entry->effects;
+    MagicItem* entry = this->GetMagic();  // src: GUESS (medium) -- virtual lookup returning owner list
+    if (entry && entry->effects.size > uieffectIndex) {
+        entry = (MagicItem*)entry->effects.data;
         ((long long*)this)[9] = ((long long*)entry)[uieffectIndex];
     } else {
         ((long long*)this)[9] = 0;
@@ -320,7 +261,7 @@ long long CombatInventoryItemMagic::LoadGame_14082ee90(BGSLoadGameBuffer* buf /*
 }
 
 // sub_14082fa90  name: CombatInventoryItemMagic::~CombatInventoryItemMagic  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemMagic() override)
-// sub_14082fa90: scalar-deleting dtor thunk for CII (base dtor, then optional sized free of 0x50 bytes)
+// sub_14082fa90: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemMagic* CombatInventoryItemMagic::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14082fa90);
     CII* self /* src: GUESS (high) */ = (CII*)this;
@@ -361,7 +302,7 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     }
     int handleCopy = handleId;  // src: GUESS (medium)
     volatile __int64 ownerSnapshot = (__int64)ownerPtr;  // src: GUESS (low)
-    Struct_14082e9f0_refCounted* refCounted = 0;  // src: GUESS (medium)
+    TESObjectREFR* refCounted = 0;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x38..0x48 {v10 +0x0, v11 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x8 + 0x10];
     using slf_v10_t0 = __int64;
@@ -373,7 +314,7 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     handlePtr = 0;
     if (handleId) {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleCopy, &handlePtr);
-        refCounted = (Struct_14082e9f0_refCounted*)handlePtr;
+        refCounted = (TESObjectREFR*)handlePtr;
         ownerPtr = (TESObjectREFR*)handlePtr;
         ownerSave = handlePtr;
     } else {
@@ -383,8 +324,8 @@ float CombatInventoryItemMagic::CalculateScore_14082e9f0(Struct_14082d3c0* self 
     float result = ((float (*)(CombatController* a1, MagicItem* a2, int a3, float a4))CombatInventoryItemMagic_CalculateScore_2eaf0)((CombatController*)self, ctx, flags, *(float*)&resultBits);  // retail xmm3 = the float sub_14086aca0 wrote to v14
     if (refCounted) {
         // Release the handle; free the object when the refcount reaches zero.
-        if ((_InterlockedDecrement((volatile long*)&refCounted->refCount) & 0x3FF) == 0)
-            ((NiRefObject*)&refCounted->handleRefObject)->DeleteThis();
+        if ((_InterlockedDecrement((volatile long*)&refCounted->_refCount) & 0x3FF) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refCounted))->DeleteThis();
     }
     return result;
 }

@@ -5,10 +5,9 @@
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
 // Loads this->ptr, calls sub_140d0cd70 on it, clears its first byte, returns the call's al.
-extern "C" char sub_140dc2d50(GASFnCall* fnCall) {
+extern "C" void sub_140dc2d50(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     char result;
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->T = 0;
-    return result;
 }

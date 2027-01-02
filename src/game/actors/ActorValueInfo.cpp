@@ -601,7 +601,7 @@ struct ActorValueInfoDtor_140446cb0 {
 }
 
 // sub_140446cb0  name: ActorValueInfo::~ActorValueInfo  // src: COMMONLIB (vtable slot 0x0: ~ActorValueInfo() override)
-// sub_140446cb0: deleting destructor for an ActorValueInfo-derived object (frees member arrays, optionally frees self size 0x128)
+// sub_140446cb0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/ActorValueInfo_446cb0.cpp)
 ActorValueInfo* ActorValueInfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140446cb0);

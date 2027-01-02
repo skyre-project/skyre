@@ -4,23 +4,15 @@
 // capacity via sub_140aa36f0), adds the per-index deltas, and copies the result back. Ghidra
 // names the helpers; their bodies are external (sub_140aa3b00/36f0/3b30).
 #include "types/Struct_140c126f0.h"
+#include "types/_nested.h"
 
-namespace {
-// Struct_140c12900_p4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c12900_p4 {
-    unsigned char _pad_0[0x8];
-    int count;                          // 08  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c12900_p4) == 0x10, "Struct_140c12900_p4 layout");
-}
 extern "C" void hkArrayUtil_reserve(void* vt, void* vec, int cap, int elemSize);  // 140aa36f0
 extern "C" void* hkContainerTempAllocator_Allocator_bufAlloc(void* vt, void* sz);  // 140aa3b00
 extern "C" void hkContainerTempAllocator_Allocator_bufFree(void* vt, void* p, unsigned int bytes);  // 140aa3b30
 extern "C" char PTR_vftable_1420bce00[];
 extern "C" char PTR_vftable_1420bce08[];
 
-extern "C" void sub_140c12900(Struct_140c126f0* indexList /* src: GUESS (medium) */, long long* permMap /* src: GUESS (medium) */, int n, Struct_140c12900_p4* outArr /* src: GUESS (medium) */) {
+extern "C" void sub_140c12900(Struct_140c126f0* indexList /* src: GUESS (medium) */, long long* permMap /* src: GUESS (medium) */, int n, clib::hkArray* outArr /* src: GUESS (medium) */) {
     int* src = (int*)indexList->parents;
     int cnt1 = indexList->nodeCount;
     for (int i = 0; i < cnt1; ++i) {
@@ -52,7 +44,7 @@ extern "C" void sub_140c12900(Struct_140c126f0* indexList /* src: GUESS (medium)
         if (n < iVar1) iVar2 = iVar1;
         hkArrayUtil_reserve(PTR_vftable_1420bce08, outArr, iVar2, 4);
     }
-    outArr->count = n;
+    outArr->size = n;
     for (int k = 0; k < n; ++k) {
         ((int*)*(long long*)outArr)[k] = w[k];
     }

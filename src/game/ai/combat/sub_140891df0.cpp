@@ -1,17 +1,8 @@
 // name: CombatData::ReleaseReferences  // src: GUESS (confidence: low) (tears down member at +0x28, then drops two refcounted objects at +8 and +0 with last-ref destroy)
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140891df0_otherRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140891df0_otherRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140891df0_otherRef) == 0x10, "Struct_140891df0_otherRef layout");
-}
 
 namespace {
 // Struct_140891df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -34,7 +25,7 @@ extern "C" void sub_140891df0(Struct_140891df0_self* self /* src: GUESS (high) *
         if (prevCount == 1)
             refObj->DeleteThis();  // last reference: destroy via slot 1
     }
-    Struct_140891df0_otherRef* otherRef = (Struct_140891df0_otherRef*)self->otherRef;  // src: GUESS (medium)
+    CountedObject* otherRef = (CountedObject*)self->otherRef;  // src: GUESS (medium)
     if (otherRef) {
         long prevCount = _InterlockedExchangeAdd((volatile long*)&otherRef->refCount, -1);  // src: GUESS (high)
         if (prevCount == 1)

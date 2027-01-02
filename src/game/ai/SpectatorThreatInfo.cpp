@@ -1,6 +1,7 @@
 // SpectatorThreatInfo: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SpectatorThreatInfo.h
 #include "types/SpectatorThreatInfo.h"
+#include "types/TESObjectREFR.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407c0320.h"
@@ -12,24 +13,6 @@
 #include <windows.h>
 struct TESForm;
 struct TESObjectREFR;
-namespace {
-// Struct_1407c0320_heldA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c0320_heldA {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407c0320_heldA) == 0x30, "Struct_1407c0320_heldA layout");
-}
-namespace {
-// Struct_1407c0320_heldD: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c0320_heldD {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407c0320_heldD) == 0x30, "Struct_1407c0320_heldD layout");
-}
 namespace {
 // Struct_1407c0320_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c0320_src {
@@ -94,20 +77,16 @@ struct HandleRef {
     }
 };
 }
-namespace {
-}
-
 // sub_1407c0320  name: SpectatorThreatInfo::SetupThreatFromActorToCombatTarget  // src: LE_MAP (?SetupThreatFromActorToCombatTarget@SpectatorThreatInfo@@QAEXAAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(void* src__p) {
     SKD_FN(1407c0320);
-    Struct_1407c0320* dst /* src: GUESS (medium) */ = (Struct_1407c0320*)this;
     Struct_1407c0320_src* src /* src: GUESS (medium) */ = (Struct_1407c0320_src*)src__p;
     unsigned handleId;  // src: GUESS (low)
     unsigned tmpId;  // src: GUESS (low)
     long long dstHandleRef;  // src: GUESS (medium)
     long long dstAuxRef;  // src: GUESS (medium)
-    Struct_1407c0320_heldA* heldA;  // src: GUESS (medium)
-    Struct_1407c0320_heldD* heldD;  // src: GUESS (medium)
+    TESObjectREFR* heldA;  // src: GUESS (medium)
+    TESObjectREFR* heldD;  // src: GUESS (medium)
     long long result;  // src: GUESS (medium)
     // Fall back to the default handle when src is null or its flags have the low bits set.
     if (!src || (src->refCount & 0x3ff) != 0) {
@@ -116,35 +95,35 @@ long long SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(void* src__p) 
     } else {
         handleId = BSUntypedPointerHandle_16_10_hNull;
     }
-    dst->actorHandle = handleId;
-    dst->targetHandle = src->currentCombatTargetHandle;
+    this->source = handleId;
+    this->targetHandle = src->currentCombatTargetHandle;
     dstHandleRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(dst, &dstHandleRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(this, &dstHandleRef);
     dstAuxRef = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&dst->targetHandle, &dstAuxRef);
-    heldA = (Struct_1407c0320_heldA*)dstHandleRef;
-    dst->unk34 = dstHandleRef != 0;
-    heldD = (Struct_1407c0320_heldD*)dstAuxRef;
-    dst->unk35 = dstAuxRef != 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->targetHandle, &dstAuxRef);
+    heldA = (TESObjectREFR*)dstHandleRef;
+    this->hasSource = dstHandleRef != 0;
+    heldD = (TESObjectREFR*)dstAuxRef;
+    this->hasTarget = dstAuxRef != 0;
     if (heldA)
         TESObjectREFR_SetTargeted((TESForm*)heldA, true);
     if (heldD)
         TESObjectREFR_SetTargeted((TESForm*)heldD, true);
-    SpectatorThreatInfo_Update(dst);
+    SpectatorThreatInfo_Update(this);
     result = 0;
     // Drop the temporary reference on heldD; the callee frees it when the count reaches zero.
     if (heldD) {
-        long newCountD /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&heldD->refCount, -1) - 1;
+        long newCountD /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&heldD->_refCount, -1) - 1;
         result = (unsigned)newCountD;
         if ((newCountD & 0x3ff) == 0)
-            result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&heldD->handleRefObject))->DeleteThis)((char*)&heldD->handleRefObject);
-        heldA = (Struct_1407c0320_heldA*)dstHandleRef;
+            result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&static_cast<BSHandleRefObject&>(*heldD)))->DeleteThis)((char*)&static_cast<BSHandleRefObject&>(*heldD));
+        heldA = (TESObjectREFR*)dstHandleRef;
     }
     // Drop the temporary reference on heldA, returning the release result when it hits zero.
     if (heldA) {
-        long newCountA /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&heldA->refCount, -1) - 1;
+        long newCountA /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&heldA->_refCount, -1) - 1;
         if ((newCountA & 0x3ff) == 0)
-            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&heldA->handleRefObject))->DeleteThis)((char*)&heldA->handleRefObject);
+            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&static_cast<BSHandleRefObject&>(*heldA)))->DeleteThis)((char*)&static_cast<BSHandleRefObject&>(*heldA));
     }
     return result;
 }

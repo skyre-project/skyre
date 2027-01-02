@@ -7,14 +7,12 @@
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 struct TESObjectREFR;
-
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char HasShout_Condition(TESObjectREFR* a, long long b, int c, double* d);  // 14033f3a0
+extern "C" char HasShout_Condition(TESObjectREFR* a1, long long actor, int a3, double* out);  // 14033f3a0
 
-extern "C" char sub_14036c690(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* extra /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* outValue /* src: GUESS (medium) */, int* offset /* src: GUESS (high) */) {
-    __int64 parsed[3];  // src: GUESS (low) receives the parsed value
-    parsed[0] = 0;
-    if (Script_ParseParameters(self, (char*)data, offset, owner, extra, script, ctx, parsed))
-        return HasShout_Condition(owner, parsed[0], 0, outValue);
+extern "C" char sub_14036c690(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */ /* src: GUESS (low) */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
+    long long parsedRef = 0;  // src: GUESS (medium)  // out-param filled by ParseParameters
+    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &parsedRef))
+        return HasShout_Condition(apRefObject, parsedRef, 0, afReturnValue);
     return 0;
 }

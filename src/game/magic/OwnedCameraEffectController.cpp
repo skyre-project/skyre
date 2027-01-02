@@ -1,6 +1,8 @@
 // OwnedCameraEffectController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/OwnedCameraEffectController.h
 #include "types/TESObjectREFR.h"
+#include "engine_views.h"
+#include "types/NiAVObject.h"
 #include "types/OwnedCameraEffectController.h"
 #include <intrin.h>
 #include "types/BGSArtObject.h"
@@ -11,24 +13,6 @@
 #include "types/TESForm.h"
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1402f8fc0_body_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402f8fc0_body_target {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
-};
-static_assert(sizeof(Struct_1402f8fc0_body_target) == 0x10, "Struct_1402f8fc0_body_target layout");
-}
-
-namespace {
-// Struct_1405dc530_retValue: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405dc530_retValue {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405dc530_retValue) == 0x10, "Struct_1405dc530_retValue layout");
-}
 
 namespace {
 // Struct_1405dc530_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,7 +33,7 @@ extern "C" char vtbl_141828c28[];
 static void* body(char* selfArg, void* owner /* src: GUESS (medium) stored at self+0x18 */, unsigned char flag /* src: GUESS (medium) stored at self+0x30 */) {
     OwnedCameraEffectController* self = (OwnedCameraEffectController*)selfArg;
     unsigned handle, formHandle;  // src: GUESS (medium) CreateRefHandle out-params
-    Struct_1402f8fc0_body_target* target = (Struct_1402f8fc0_body_target*)Main_spWeatherRoot;  // src: GUESS (medium) ref-counted target from global
+    NiAVObject* target = (NiAVObject*)Main_spWeatherRoot;  // src: GUESS (medium) ref-counted target from global
     char* form = g_pPlayer;  // src: GUESS (low) form global, only its +0x28 flags are read
     *(void**)self = vtbl_141828b08;
     self->targetHandle = 0;
@@ -58,7 +42,7 @@ static void* body(char* selfArg, void* owner /* src: GUESS (medium) stored at se
     self->facingTargetHandle = BSUntypedPointerHandle_16_10_hNull;
     self->attachRootOverride = target;
     // take a reference on the target (refcount lives at +8)
-    if (target) _InterlockedIncrement((long*)target->unk08);
+    if (target) _InterlockedIncrement((long*)&target->_refCount);
     CreateRefHandle(&handle, 0);
     self->facingTargetHandle = handle;
     unsigned formId;  // src: GUESS (medium) form id stored at self+8
@@ -133,7 +117,7 @@ long long OwnedCameraEffectController::Load(BGSLoadGameBuffer* apLoadGameBuffer 
     volatile Struct_1405dc530_oldRef* oldRef = (Struct_1405dc530_oldRef*)this->attachRootOverride;  // src: GUESS (medium) -- previous refcounted pointer
     if (&oldRef->unk00 != (volatile long*)retValue) {
         if (retValue)
-            _InterlockedIncrement((volatile long*)((Struct_1405dc530_retValue*)retValue)->refCount);
+            _InterlockedIncrement((volatile long*)&((CountedObject*)retValue)->refCount);
         *(long long*)&this->attachRootOverride = retValue;
         if (oldRef) {
             retValue = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);

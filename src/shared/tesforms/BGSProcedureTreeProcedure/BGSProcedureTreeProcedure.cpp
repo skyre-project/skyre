@@ -1,6 +1,7 @@
 // BGSProcedureTreeProcedure: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTreeProcedure.h
 #include "types/IVisitProcedures.h"
+#include "types/BGSProcessParams.h"
 #include "polymorphic_object.h"
 #include "types/BGSSoundOutput.h"
 #include "types/BGSProcedureTreeProcedure.h"
@@ -15,14 +16,6 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14048a690_ctx: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14048a690_ctx {
-    unsigned char _pad_0[0x28];
-    char* visitor;  // 28  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14048a500_slf_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -184,7 +177,7 @@ void* BGSProcedureTreeProcedure::InitItem(TESPackage* apForm /* name src: FO4_PD
 long long BGSProcedureTreeProcedure::Process(void** ctx /* src: GUESS (low) */) {
     SKD_FN(14048a690);
     // Second-level object reached through ctx's first pointer; its slot 1 is the callee.
-    Struct_14048a690_obj* obj = (Struct_14048a690_obj*)((Struct_14048a690_ctx*)(*ctx))->visitor;  // src: GUESS (low)
+    Struct_14048a690_obj* obj = (Struct_14048a690_obj*)((BGSProcessParams*)(*ctx))->visitor;  // src: GUESS (low)
     typedef long long (*fn_t)(void*, void*, void*);
     return ((long long (*)(void*, void*, void*))(*(const IVisitProcedures_vtbl**)obj)->Visit)(obj, this->procedure, ctx);
 }

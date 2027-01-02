@@ -3,6 +3,7 @@
 // thread's LIFO allocator (capacity = world+0x418), updates the entity AABB (sub_140b67210), calls
 // broadphase->addObject (vfunc +0x30) and hands the new pairs to the pair dispatcher (sub_140c04200).
 #include "types/hkpProcessCollisionInput.h"
+#include "types/hkpCollidableCollidableFilter.h"
 #include "types/hkpWorldObject.h"
 #include "types/hkpCollisionFilter.h"
 #include "types/hkpBroadPhase.h"
@@ -20,15 +21,6 @@ struct Struct_140b5dd20_ent {
     unsigned char aabbMax[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5dd20_ent) == 0x68, "Struct_140b5dd20_ent layout");
-}
-
-namespace {
-// Struct_140b5dd20_filt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b5dd20_filt {
-    unsigned char _pad_0[0x10];
-    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5dd20_filt) == 0x18, "Struct_140b5dd20_filt layout");
 }
 
 extern "C" unsigned long DAT_14325a844;
@@ -95,7 +87,7 @@ extern "C" void sub_140b5dd20(hkpWorld* self, hkpWorldObject* entity) {
     int n = arr.size;
     if (n > 0) {
         hkpCollisionFilter* filt = self->collisionFilter;
-        hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, arr.data, n, filt ? (char*)((Struct_140b5dd20_filt*)filt)->collidableFilter : 0);
+        hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, arr.data, n, filt ? (char*)&static_cast<hkpCollidableCollidableFilter&>(*(filt)) : 0);
         n = arr.size;
     }
     void* local = arr.localMemory;

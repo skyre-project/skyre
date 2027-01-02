@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::DebugTextPrinterFunctor::operator()  // src: FO4_PDB (??RDebugTextPrinterFunctor@?A0x49d52de2@@QEAA?AW4ForEachResult@BSContainer@@IV?$NiPointer@VBSNavmeshReferenceObstacleArray@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.2, 3.2 above the next one)
 // sub_1404d1910: walk ref entries at a1+0x20, log each reference and its navmesh ids via a2's logger vtable +0x30, release refs.
 #include "types/TESForm.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -54,17 +55,6 @@ struct Struct_1404d1910_vtbl {
 static_assert(sizeof(Struct_1404d1910_vtbl) == 0x38, "Struct_1404d1910_vtbl layout");
 }
 
-namespace {
-// Struct_1404d1910_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404d1910_ref {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404d1910_ref) == 0x28, "Struct_1404d1910_ref layout");
-}
-
 extern "C" void Pathing_GetFormByNumericID(void* a, void* b);  // 1404db7d0
 extern "C" char* DAT_1431df208;
 extern "C" char DAT_1418dbcc8[];
@@ -85,7 +75,7 @@ __forceinline char* ElemAt(char* ref, unsigned int i) {
 }
 }
 
-extern "C" int sub_1404d1910(Struct_1404d1910_ref* ref /* src: GUESS (medium) */, Struct_1404d1910_logger* logger /* src: GUESS (medium) */) {
+extern "C" int sub_1404d1910(clib::BSTScatterTableBody* ref /* src: GUESS (medium) */, Struct_1404d1910_logger* logger /* src: GUESS (medium) */) {
     char* entries = (char*)ref->entries;  // src: GUESS (medium)
     Struct_1404d1910_entry* entry = nullptr;  // src: GUESS (medium)
     Opaque_1404d1910_end* end = nullptr;  // src: GUESS (medium)

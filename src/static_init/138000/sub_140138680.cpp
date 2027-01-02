@@ -3,7 +3,7 @@
 #include "types/UI_Dialog.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140138680(UI_Dialog* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+extern "C" void* sub_140138680(UI_Dialog* self /* src: GUESS (medium) */, int freeFlag /* src: GUESS (medium) */) {
     self->Destruct();
     if ((freeFlag & 1) != 0)
         operator_delete_sized((void*)self, 0xa8);

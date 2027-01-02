@@ -7,6 +7,7 @@
 // value is stored into the display-object's lazily created 0x70-byte extension (+0x340): 0x4c8 -> string/name (flag 1),
 // 0x4d0 -> float (flag 2), 0x4d8 -> array of up to 16 floats (flags 3).
 #include "types/GASMovieClipObject.h"
+#include "engine_views.h"
 #include "types/GASStringNode.h"
 #include "types/GASValue.h"
 #include "types/GASString.h"
@@ -110,42 +111,6 @@ static_assert(sizeof(Struct_140d66250_v15) == 0x18, "Struct_140d66250_v15 layout
 }
 
 namespace {
-// Struct_140d66250_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66250_v20 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d66250_v20) == 0x14, "Struct_140d66250_v20 layout");
-}
-
-namespace {
-// Struct_140d66250_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66250_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d66250_obj) == 0xC, "Struct_140d66250_obj layout");
-}
-
-namespace {
-// Struct_140d66250_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66250_v21 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d66250_v21) == 0x14, "Struct_140d66250_v21 layout");
-}
-
-namespace {
-// Struct_140d66250_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66250_v22 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d66250_v22) == 0x14, "Struct_140d66250_v22 layout");
-}
-
-namespace {
 // Struct_140d66250_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66250_v25 {
     unsigned char _pad_0[0x8];
@@ -177,7 +142,7 @@ namespace {
 struct Struct_140d66250_proxy {
     int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_140d66250_obj* character;  // 08  src: GUESS (medium)
+    CountedObject* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d66250_proxy) == 0x10, "Struct_140d66250_proxy layout");
 }
@@ -310,7 +275,7 @@ extern "C" long long sub_140d66250(GASMovieClipObject* self, void** stringContex
     float Src[16];
     Struct_140d66250_proxy* proxy = (Struct_140d66250_proxy*)self->pSprite;
     if (proxy) {
-        Struct_140d66250_obj* obj = proxy->character;
+        CountedObject* obj = proxy->character;
         if (obj) {
             targetCharacter = (Struct_140d66250_v9*)obj;
             targetCharacter->refCount = obj->refCount + 1;
@@ -353,16 +318,16 @@ L15:
                 char* textContext = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
                 GASValue_ToStringImpl(value, &valueText, textContext, 0xffffffffu, 0);
                 char* textStorage = getExt((char*)targetCharacter);
-                Struct_140d66250_v20* savedValueText = (Struct_140d66250_v20*)valueText;
-                ++savedValueText->refCount;
-                Struct_140d66250_v21* oldText = (Struct_140d66250_v21*)*(long long*)textStorage;
-                if (--oldText->refCount == 0)
+                GASStringNode* savedValueText = (GASStringNode*)valueText;
+                ++savedValueText->RefCount;
+                GASStringNode* oldText = (GASStringNode*)*(long long*)textStorage;
+                if (--oldText->RefCount == 0)
                     GASStringNode_ReleaseNode(oldText);
                 *(long long*)textStorage = (long long)savedValueText;
                 targetCharacter->textOverrides->unk6C |= 1;
                 targetCharacter->textOverrides->unk50 = **(long long**)targetCharacter->textOverrides;
-                Struct_140d66250_v22* textNode = (Struct_140d66250_v22*)valueText;
-                if (--textNode->refCount == 0)
+                GASStringNode* textNode = (GASStringNode*)valueText;
+                if (--textNode->RefCount == 0)
                     GASStringNode_ReleaseNode(textNode);
             } else if ((char*)node == (char*)globalContext->numberMemberName) {
                 char* env = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);

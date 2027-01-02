@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a Mods content-preference callback, dispatches the request, registers the result, and releases a3's held object.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -25,15 +26,6 @@ struct Struct_1412c4a90_a1 {
 static_assert(sizeof(Struct_1412c4a90_a1) == 0x10, "Struct_1412c4a90_a1 layout");
 }
 
-namespace {
-// Struct_1412c4a90_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c4a90_a3 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c4a90_a3) == 0x40, "Struct_1412c4a90_a3 layout");
-}
-
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
@@ -51,7 +43,7 @@ extern "C" char DAT_141ae0160[];
 extern "C" char DAT_141ad4928[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c4a90_a3* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     long long result = -1;
     void* preferenceInfo[5];
     long long request[2];
@@ -98,10 +90,10 @@ extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    void* unk38 = src->callback;
+    void* unk38 = src->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (void*)src);
-        src->callback = 0;
+        src->impl = 0;
     }
     return result;
 }

@@ -1,6 +1,7 @@
 // name: IDetailsPage::HandleCreationsRequest  // src: GUESS (confidence: medium) (Folder is IDetailsPage; handles a creations request by matching a name, refreshing UI lists/buttons,)
 // sub_1415c9b00: CreationsRequest fail/lookup handler; returns a result pointer (rax).
 #include "types/Struct_1415c5d40.h"
+#include "types/LoadOrder.h"
 #include "types/UI_DialogMessage.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -14,14 +15,12 @@ struct Struct_1415c9b00_slotObj;
 
 // Opaque_1415c9b00_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c9b00_unusedArg;
-// Opaque_1415c9b00_list: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415c9b00_list;
 
 namespace {
 // Struct_1415c9b00_ui: a record only this function uses (the object at self->unk60); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1415c9b00_ui {
     unsigned char _pad_0[0x40];
-    Opaque_1415c9b00_list* loadOrder;  // 40  src: GUESS (medium)
+    LoadOrder* loadOrder;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c9b00_ui) == 0x48, "Struct_1415c9b00_ui layout");
 }
@@ -107,12 +106,12 @@ extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
     if (MarketplaceItem_HasID(self->item, &nameStr)) {
         // First match on a new item: refresh the list and dialog state.
         if (!self->unk20B) {
-            LoadOrder_RefreshList((LoadOrder*)((Struct_1415c9b00_ui*)self->uiManager)->loadOrder);
+            LoadOrder_RefreshList(((Struct_1415c9b00_ui*)self->uiManager)->loadOrder);
             sub_1415c5d40(self);
-            LoadOrder_ApplyIfChanged((LoadOrder*)((Struct_1415c9b00_ui*)self->uiManager)->loadOrder);
+            LoadOrder_ApplyIfChanged(((Struct_1415c9b00_ui*)self->uiManager)->loadOrder);
         }
         UI_detailsPage_SetItem(self, self->item);
-        sub_1415f8750((LoadOrder*)((Struct_1415c9b00_ui*)self->uiManager)->loadOrder, self->item, true);
+        sub_1415f8750(((Struct_1415c9b00_ui*)self->uiManager)->loadOrder, self->item, true);
         if (((char*)self->item)[0xdf]) {
             ((char*)self->unk188)[0x70] = 0;
             IDetailsPage_UpdateActionButtons((DetailsPageState*)self);

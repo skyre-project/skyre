@@ -1,6 +1,7 @@
 // name: BSGraphics::ShutdownPerThreadState  // src: GUESS (confidence: low) (recursive global spin lock, then iterates and frees a slot table, then clears the count; shape only,)
 // Recursive spin-lock guarded teardown of the per-thread table (sub_14043c9d0).
 #include "types/ImageSpaceManager.h"
+#include "msvc_std.h"
 #include "types/Struct_1414ea2d0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -19,15 +20,6 @@ struct Struct_14043c9d0_tableBase {
     signed char isEnabled;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043c9d0_tableBase) == 0x119, "Struct_14043c9d0_tableBase layout");
-}
-
-namespace {
-// Struct_14043c9d0_slot_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14043c9d0_slot_el {
-    unsigned char texture[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-};
-static_assert(sizeof(Struct_14043c9d0_slot_el) == 0x20, "Struct_14043c9d0_slot_el layout");
 }
 
 namespace {
@@ -154,7 +146,7 @@ extern "C" void sub_14043c9d0() {
             unsigned next;  // src: GUESS (low)
             do {
                 next = k + 1;
-                ImageSpaceEffect_SetEffectTexture(&tableBase->effect, next, ((Struct_14043c9d0_slot_el*)slot)[k].texture, 0);
+                ImageSpaceEffect_SetEffectTexture(&tableBase->effect, next, ((msvc::String*)slot)[k].inlineChars, 0);
                 k = next;
             } while (next < 0x10);
             char savedFlag = tableBase->isEnabled;  // src: GUESS (low)

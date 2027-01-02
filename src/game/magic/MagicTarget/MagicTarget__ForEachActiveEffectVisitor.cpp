@@ -2,6 +2,7 @@
 // Layout: types/MagicTarget__ForEachActiveEffectVisitor.h
 #include "polymorphic_object.h"
 #include "types/MagicTarget__ForEachActiveEffectVisitor.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -9,16 +10,6 @@
 #include "types/MagicMenuAddActiveEffectVisitor.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140383d50_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140383d50_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140383d50_refObj) == 0x10, "Struct_140383d50_refObj layout");
-}
 
 namespace {
 // Struct_1405be3a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -82,7 +73,7 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_140383d50() {
     SKD_FN(140383d50);
     void** self /* src: GUESS (medium) */ = (void**)this;
-    Struct_140383d50_refObj* refObj = (Struct_140383d50_refObj*)self[1];  // src: GUESS (medium) held object at this+8
+    CountedObject* refObj = (CountedObject*)self[1];  // src: GUESS (medium) held object at this+8
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);  // last ref: destroy via vtbl[0]
     void* vtable = MagicTarget_ForEachActiveEffectVisitor_vftable;  // src: GUESS (medium) ForEachActiveEffectVisitor vftable
@@ -114,7 +105,6 @@ char* MagicTarget__ForEachActiveEffectVisitor::Destruct_1405be3a0() {
 }
 
 // sub_1405d4030  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: EXE (RTTI MagicTarget::ForEachActiveEffectVisitor; destructor stores vtbl_141840138)
-// MagicTarget::ForEachActiveEffectVisitor dtor-like teardown (sub_1405d4030)
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4030() {
     SKD_FN(1405d4030);
     if (((Struct_1405d4030_this*)this)->entries) {
@@ -130,7 +120,6 @@ void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4030() {
 }
 
 // sub_1405d4120  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: GUESS (confidence: medium) (resets vptr to class vtbl, releases holder at +0x8, runs cleanup calls; existing comment says visito)
-// sub_1405d4120: MagicTarget::ForEachActiveEffectVisitor dtor (vptr store, holder release, cleanup calls)
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4120() {
     SKD_FN(1405d4120);
     char* slot = (char*)&((Struct_1405d4030_this*)this)->count;  // src: GUESS (low) (field at +0x18 used as cleanup target)
@@ -167,7 +156,7 @@ void** MagicTarget__ForEachActiveEffectVisitor::ForEachActiveEffectVisitor() {
 }
 
 // sub_1405d46c0  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: EXE (RTTI MagicTarget::ForEachActiveEffectVisitor; scalar deleting destructor stores vtbl_141840138)
-// MagicTarget::ForEachActiveEffectVisitor scalar deleting dtor (vtbl store, delete if flags&1, size 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 _A0x9a252de4__DispelBoundItemEffects* MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d46c0(char flags /* src: GUESS (high) bit 0 selects delete */) {
     SKD_FN(1405d46c0);
     _A0x9a252de4__DispelBoundItemEffects* self = (_A0x9a252de4__DispelBoundItemEffects*)this;

@@ -102,7 +102,7 @@ bool BSBound::IsEqual(NiObject* object) {
 }
 
 // sub_140ff1b50  name: BSBound::~BSBound  // src: COMMONLIB (vtable slot 0x0: ~BSBound() override)
-// sub_140ff1b50 -- BSBound scalar deleting destructor (size 0x30).
+// sub_140ff1b50: Destroys the object; the caller's flag says whether its memory is freed too.
 BSBound* BSBound::DeletingDtor(unsigned int flags) {
     SKD_FN(140ff1b50);
     this->Destruct_140ef9b00();
@@ -111,7 +111,6 @@ BSBound* BSBound::DeletingDtor(unsigned int flags) {
 }
 
 // sub_141068bf0  name: BSBound::BSBound  // src: GUESS (confidence: medium) (base ctor call, vptr install, zero + float init)
-// BSBound-style ctor: base ctor call, vptr install, zero + float field init; returns this.
 BSBound* BSBound::Construct() {
     SKD_FN(141068bf0);
     this->Construct_140ef9aa0(BSBound_TagS);

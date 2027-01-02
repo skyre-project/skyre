@@ -1,6 +1,7 @@
 // name: GFxEditTextCharacter::KeyProcessing  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.670, 1 matched callees agree; declared void GFxEditTextCharacter::KeyProcessing(GASFnCall const &))
 // sub_140d95000: resolves a 16-bit action code for the object at a1 via callee lookups and a vtable slot +0x310 fallback.
 #include "types/GASFnCall.h"
+#include "types/GFxTextEditorKit.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
 
@@ -14,19 +15,10 @@ static_assert(sizeof(Struct_140d95000_unk00) == 0x318, "Struct_140d95000_unk00 l
 }
 
 namespace {
-// Struct_140d95000_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d95000_target {
-    unsigned char _pad_0[0x88];
-    unsigned short editorFlags;  // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d95000_target) == 0x8A, "Struct_140d95000_target layout");
-}
-
-namespace {
 // Struct_140d95000_root_unk118: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140d95000_root::unk118; class not known)
 struct Struct_140d95000_root_unk118 {
     unsigned char _pad_0[0x180];
-    Struct_140d95000_target* unk180;  // 180
+    GFxTextEditorKit* unk180;  // 180
 };
 static_assert(sizeof(Struct_140d95000_root_unk118) == 0x188, "Struct_140d95000_root_unk118 layout");
 }
@@ -50,10 +42,10 @@ extern "C" short sub_140d95000(GASFnCall* owner /* src: GUESS (low) */) {
     GASFnCall* self = owner;
     char* parent = (char*)(void*)self->ThisPtr;  // src: GUESS (medium)
     Struct_140d95000_root* root = (Struct_140d95000_root*)(parent ? parent - 0x98 : 0);  // src: GUESS (medium)
-    Struct_140d95000_target* target = root->documentView->unk180;  // src: GUESS (medium)
+    GFxTextEditorKit* target = root->documentView->unk180;  // src: GUESS (medium)
     short actionCode = 0;  // src: GUESS (medium)
     if (target) {
-        if (!(*(char*)&target->editorFlags & 1) || (target->editorFlags & 2)) {
+        if (!(*(char*)&target->Flags & 1) || (target->Flags & 2)) {
             int lookup = GASValue_ToInt32(GASFnCall_Arg(owner, 0), (unsigned long long)self->Env);  // src: GUESS (medium)
             if (lookup) {
                 int caseIdx = lookup - 1;  // src: GUESS (low)

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bd8810: clear array of 16-byte refcounted entries (release each, zero count, free buffer if owned)
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -16,22 +17,16 @@ static_assert(sizeof(Struct_140bd8810_unk00_el) == 0x10, "Struct_140bd8810_unk00
 namespace {
 // Struct_140bd8810_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkArray at the same offsets
-struct Struct_140bd8810_a1 {
-    Struct_140bd8810_unk00_el* data;   // 00
-    int size;                          // 08
-    int capacityAndFlags;                          // 0C
-};
-static_assert(sizeof(Struct_140bd8810_a1) == 0x10, "Struct_140bd8810_a1 layout");
 }
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140bd8810(Struct_140bd8810_a1* self) throw(...) {
+extern "C" void sub_140bd8810(clib::hkArray* self) throw(...) {
     int lastIndex = self->size - 1;
     long long remaining = lastIndex;
     if (lastIndex >= 0) {
-        long long* unk00 = (long long*)(self->data)[lastIndex].unk00;
+        long long* unk00 = (long long*)(((Struct_140bd8810_unk00_el *)self->data))[lastIndex].unk00;
         do {
             if (*unk00)
                 hkReferencedObject_RemoveReference((RefObj*)*unk00);

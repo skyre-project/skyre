@@ -3,6 +3,8 @@
 // +0x28 = get collidable for key) and the process output (a3; +0x3090 = point list, +0x0 = write cursor of 0x30-byte
 // records, +0x8 = constraint owner).
 #include "types/Struct_140c9d1d0.h"
+#include "types/hkpProcessCdPoint.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -54,15 +56,6 @@ struct Struct_140c9d1d0_unk00 {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140c9d1d0_unk00) == 0x18, "Struct_140c9d1d0_unk00 layout");
-}
-
-namespace {
-// Struct_140c9d1d0_point: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c9d1d0_point {
-    unsigned char _pad_0[0x20];
-    unsigned int contactPointId;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c9d1d0_point) == 0x24, "Struct_140c9d1d0_point layout");
 }
 
 namespace {
@@ -132,17 +125,6 @@ struct Struct_140c9d1d0_dst {
     unsigned int contactPointId;                 // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9d1d0_dst) == 0x24, "Struct_140c9d1d0_dst layout");
-}
-
-namespace {
-// Struct_140c9d1d0_tp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c9d1d0_tp {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c9d1d0_tp) == 0x18, "Struct_140c9d1d0_tp layout");
 }
 
 namespace {
@@ -317,10 +299,10 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) *
     if (n >= 2) {
         do {
             unsigned long long* t = (unsigned long long*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140c9d1d0_tp* tp = (Struct_140c9d1d0_tp*)t[1];
+            hkMonitorStream__TimerCommand* tp = (hkMonitorStream__TimerCommand*)t[1];
             if ((unsigned long long)tp < t[3]) {
                 tp->name = "TtConflicts";
-                tp->timestamp = __rdtsc();
+                tp->timeStamp = __rdtsc();
                 t[1] = (unsigned long long)&tp->next;
             }
             long long bi = 0, bj = 1;
@@ -361,10 +343,10 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) *
             conflicts[bj] = last;
             conflicts[bi] = conflicts[n];
             t = (unsigned long long*)TlsGetValue(hkMonitorStream_m_instance);
-            tp = (Struct_140c9d1d0_tp*)t[1];
+            tp = (hkMonitorStream__TimerCommand*)t[1];
             if ((unsigned long long)tp < t[3]) {
                 tp->name = str_Et;
-                tp->timestamp = __rdtsc();
+                tp->timeStamp = __rdtsc();
                 t[1] = (unsigned long long)&tp->next;
             }
         } while (n >= 2);
@@ -388,7 +370,7 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) *
         --it;
         if (id != 0xffff) {
             TypeFunc(table, it->cdBody, 0x1ce0)(it->cdBody, it->info, id);
-            ((Struct_140c9d1d0_point*)it->point)->contactPointId = id;
+            ((hkpProcessCdPoint*)it->point)->contactPointId = id;
         } else {
             ((void (*)(void*, int))VT(pairCtx->mgr)[0x20 / 8])(pairCtx->mgr, -1);
             TypeFunc(table, it->cdBody, 0x1cd8)(it->cdBody, it->info, 0xffff);

@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/NiExtraData.h"
 
+struct NiPoint3;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -87,7 +88,7 @@ struct BSFaceGenBaseMorphExtraData : public NiExtraData {
 
     // flat union member was: const BSFaceGenBaseMorphExtraData_vtbl* vtbl; // classhdr: vtable access
 
-    void* baseVerts;                          // 18  // src: FO4_PDB +0x18 (old: unk18)
+    NiPoint3* baseVerts;                      // 18  // src: FO4_PDB +0x18 (old: unk18)  // type src: FO4_PDB
     uint32_t vertsCount;                      // 20  std::uint32_t  // src: FO4_PDB +0x20 (old: unk20)
     uint32_t vertsModelCount;                 // 24  std::uint32_t  // src: FO4_PDB +0x24 (old: unk24)
 

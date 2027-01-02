@@ -1,6 +1,7 @@
 // BSDistTriggerModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDistTriggerModifier.h
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140bb6ca0.h"
 #include <intrin.h>
@@ -59,17 +60,6 @@ static_assert(sizeof(Struct_140bb6ca0_actor) == 0x90, "Struct_140bb6ca0_actor la
 }
 
 namespace {
-// Struct_140bb6ca0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb6ca0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long writeEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb6ca0_tls) == 0x20, "Struct_140bb6ca0_tls layout");
-}
-
-namespace {
 // Struct_140bb6ca0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6ca0_list {
     void* entries;                        // 00  src: GUESS (medium)
@@ -101,24 +91,6 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" void hkStringPtr_dtor(void* self, unsigned int a2, void* a3, void* a4);  // 140aa77d0
-namespace {
-// Struct_140bb6e50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb6e50_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x28];
-    unsigned long long userData;  // 30  src: GUESS (low) (field of BSDistTriggerModifier)
-    unsigned char _pad_38[0x10];
-    unsigned char enable;  // 48  src: GUESS (medium)
-    unsigned char _pad_49[0x7];
-    unsigned char targetPosition[0x10];          // 50  src: GUESS (low) (field of BSDistTriggerModifier)
-    unsigned int distance;                 // 60  src: GUESS (low) (field of BSDistTriggerModifier)
-    unsigned int distanceTrigger;                 // 64  src: GUESS (low) (field of BSDistTriggerModifier)
-    unsigned int triggerEventId;                 // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-    void* ref;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb6e50_self) == 0x78, "Struct_140bb6e50_self layout");
-}
 struct RefObj_140bb6e50;
 extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);
 extern "C" char DAT_1419de6c8[];
@@ -147,11 +119,10 @@ BSDistTriggerModifier* BSDistTriggerModifier::Construct_140bb6b50() {
     this->triggerEventPayload = nullptr;
     // sets bit 0 of the flags word at +0x30 after the sub-object init
     this->userData |= 1ULL;
-    return (BSDistTriggerModifier*)self;  // src: GUESS (low)
+    return self;  // src: GUESS (low)
 }
 
 // sub_140bb6be0  name: BSDistTriggerModifier::BSDistTriggerModifier  // src: LE_MAP (??0BSDistTriggerModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bb6be0: hkbNode-derived BSDistTriggerModifier constructor; sets fields, calls member ctor at +0x38, returns this.
 BSDistTriggerModifier* BSDistTriggerModifier::Construct_140bb6be0() {
     SKD_FN(140bb6be0);
     BSDistTriggerModifier* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSDistTriggerModifier)
@@ -183,12 +154,12 @@ void* BSDistTriggerModifier::Clone() {
 void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */) {
     SKD_FN(140bb6ca0);
     // timing tag buffer lives in TLS; each stamp appends a 16-byte record
-    Struct_140bb6ca0_tls* tls = (Struct_140bb6ca0_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140bb6ca0_cursor* cursor = (Struct_140bb6ca0_cursor*)tls->writeCursor;  // src: GUESS (medium)
-    if ((unsigned long long)cursor < tls->writeEnd) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
+    Struct_140bb6ca0_cursor* cursor = (Struct_140bb6ca0_cursor*)tls->end;  // src: GUESS (medium)
+    if ((unsigned long long)cursor < ((unsigned long long)tls->capacityMinusPadding)) {
         cursor->tagName = str_TtBSDistTriggerModifier;
         cursor->timestamp = __rdtsc();
-        tls->writeCursor = (unsigned long long)&cursor->nextRecord;
+        tls->end = (char *)(unsigned long long)&cursor->nextRecord;
     }
     bool noIndex = this->triggerEventId == -1;  // src: GUESS (medium)
     Struct_140bb6ca0_actor* actor = (Struct_140bb6ca0_actor*)ctx->unk00;  // src: GUESS (low)
@@ -238,12 +209,12 @@ void BSDistTriggerModifier::modify(Struct_140bb6ca0* ctx /* src: GUESS (low) */)
         ++list->writeIndex;
         ++list->count;
     }
-    tls = (Struct_140bb6ca0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    cursor = (Struct_140bb6ca0_cursor*)tls->writeCursor;
-    if ((unsigned long long)cursor < tls->writeEnd) {
+    tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    cursor = (Struct_140bb6ca0_cursor*)tls->end;
+    if ((unsigned long long)cursor < ((unsigned long long)tls->capacityMinusPadding)) {
         cursor->tagName = str_Et;
         cursor->timestamp = __rdtsc();
-        tls->writeCursor = (unsigned long long)&cursor->nextRecord;
+        tls->end = (char *)(unsigned long long)&cursor->nextRecord;
     }
 }
 
@@ -275,23 +246,23 @@ BSDistTriggerModifier* BSDistTriggerModifier::DeletingDtor(unsigned int deleteFl
 // BSDistTriggerModifier copy-constructor (sub_140bb6e50): base ctor, vtable set, field copy, ref swap, flag |= 1.
 char* BSDistTriggerModifier::Construct_140bb6e50(BSDistTriggerModifier* mod /* name src: FO4_PDB */) {
     SKD_FN(140bb6e50);
-    Struct_140bb6e50_self* self = (Struct_140bb6e50_self*)this;
+    BSDistTriggerModifier* self = this;
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
-    self->vtbl = hkbModifier_vftable;
+    (*(void **)self) = hkbModifier_vftable;
     self->enable = mod->enable;
-    self->vtbl = BSDistTriggerModifier_vftable;
+    (*(void **)self) = BSDistTriggerModifier_vftable;
     (*(__m128*)&self->targetPosition) = *(__m128*)&mod->targetPosition;
-    self->distance = *(unsigned int*)&mod->distance;
-    self->distanceTrigger = *(unsigned int*)&mod->distanceTrigger;
+    (*(unsigned int*)&self->distance) = *(unsigned int*)&mod->distance;
+    (*(unsigned int*)&self->distanceTrigger) = *(unsigned int*)&mod->distanceTrigger;
     self->triggerEventId = mod->triggerEventId;
-    self->ref = 0;
+    self->triggerEventPayload = 0;
     hkReferencedObject* newRef = (hkReferencedObject*)mod->triggerEventPayload;  // src: GUESS (medium) (ref copied from source at +0x70) [retyped newRef -> hkReferencedObject: GUESS (confidence: medium), read off the code]
     if (newRef)
         newRef->AddReference();  // AddReference on the new ref
-    RefObj_140bb6e50* oldRef = (RefObj_140bb6e50*)self->ref;  // src: GUESS (medium) (ref being replaced in self) [retyped oldRef -> RefObj_140bb6e50: GUESS (confidence: medium), read off the code]
+    RefObj_140bb6e50* oldRef = (RefObj_140bb6e50*)self->triggerEventPayload;  // src: GUESS (medium) (ref being replaced in self) [retyped oldRef -> RefObj_140bb6e50: GUESS (confidence: medium), read off the code]
     if (oldRef)
         ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)((hkReferencedObject*)oldRef);  // RemoveReference on the old ref
-    self->ref = newRef;
+    self->triggerEventPayload = newRef;
     self->userData |= 1ULL;
     return (char*)self;
 }

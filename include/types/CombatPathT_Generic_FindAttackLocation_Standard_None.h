@@ -45,6 +45,7 @@ struct CombatPathT_Generic_FindAttackLocation_Standard_None : public CombatPathT
     uint32_t searchCenterZ;                   // 50  std::uint32_t  // src: GUESS (confidence: medium) (third float of the center that CalculateKey and IsGoalNode measure from)
     uint32_t unk54;                           // 54  std::uint32_t
     clib::BSTScatterTable visitedCells;       // 58  BSTScatterTable  // src: GUESS (confidence: medium) (table copied into the request; IsGoalNode skips cell keys already in it)
+    unsigned char searchPolicy[0x18];         // 88  src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long SaveGame_140890610(BGSSaveGameBuffer* saveBuf /* src: GUESS (high) */); // sub_140890610
@@ -56,7 +57,7 @@ struct CombatPathT_Generic_FindAttackLocation_Standard_None : public CombatPathT
     __declspec(noinline) unsigned long long* Destruct_140890c50(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140890c50
 };
 
-static_assert(sizeof(CombatPathT_Generic_FindAttackLocation_Standard_None) == 0x88, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
+static_assert(sizeof(CombatPathT_Generic_FindAttackLocation_Standard_None) == 0xA0, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");  // size: what the code frees
 static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, _refCount) == 0x08, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, unk0C) == 0x0C, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, actor) == 0x10, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");

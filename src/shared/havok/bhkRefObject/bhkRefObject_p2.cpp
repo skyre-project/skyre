@@ -8,8 +8,6 @@ extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char vtbl_141a83508[];
 
 // sub_141082510  name: bhkRefObject::bhkRefObject  // src: GUESS (confidence: high) (ctor: base ctor call, vtable store, returns this)
-// sub_141082510 -- bhkRefObject constructor: base ctor sub_140edcbc0(this); this[2]=0;
-// vtable = bhkRefObject::vftable (0x141a83508); returns this.
 bhkRefObject* bhkRefObject::Construct() {
     SKD_FN(141082510);
     NiObject_ctor(this);

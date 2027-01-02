@@ -1,5 +1,6 @@
 // name: BSFaceGenUtils::MergeFaceGenCoord  // src: FO4_PDB (?MergeFaceGenCoord@BSFaceGenUtils@@YAXAEAY111$$CBV?$FR2MatrixVTC@M@@0AEAY111V2@_NM@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 7.8)
 // sub_14043b760: adds or copies 2x2 matrix blocks from a1 and a2 into a3, clamping row RMS to a5.
+#include <math.h>
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
@@ -49,7 +50,7 @@ extern "C" void sub_14043b760(Mat (*srcA)[2] /* src: GUESS (medium) */, Mat (*sr
                     }
                     if (maxRms > 0.0f) {
                         float sumSq = FR2MatrixVTC_float_lengthSqr(dst);  // src: GUESS (medium)
-                        float rms = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq / (float)(unsigned int)rowCount)));  // src: GUESS (medium)
+                        float rms = sqrtf(sumSq / (float)(unsigned int)rowCount);  // src: GUESS (medium)
                         if (rms > maxRms) {
                             float scale = maxRms / rms;  // src: GUESS (medium)
                             for (float* p = dst1->begin; p != dst1->end; ++p)  // src: GUESS (low)
@@ -76,7 +77,7 @@ extern "C" void sub_14043b760(Mat (*srcA)[2] /* src: GUESS (medium) */, Mat (*sr
                     }
                     if (maxRms > 0.0f) {
                         float sumSq = FR2MatrixVTC_float_lengthSqr(dst);  // src: GUESS (medium)
-                        float rms = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq / (float)(unsigned int)rowCount)));  // src: GUESS (medium)
+                        float rms = sqrtf(sumSq / (float)(unsigned int)rowCount);  // src: GUESS (medium)
                         if (rms > maxRms) {
                             float scale = maxRms / rms;  // src: GUESS (medium)
                             for (float* p = dst->begin; p != dst->end; ++p)  // src: GUESS (low)

@@ -2,36 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dc2b50: pool "available" lookup with refcount, compare, and fallback dispatch; fills result record at a4.
 #include "types/GASExternalInterfaceCtorFunction.h"
+#include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include <stdint.h>
 #include <stddef.h>
-
-namespace {
-// Struct_140dc2b50_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc2b50_unkF0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc2b50_unkF0) == 0x500, "Struct_140dc2b50_unkF0 layout");
-}
-
-namespace {
-// Struct_140dc2b50_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc2b50_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc2b50_v9) == 0x14, "Struct_140dc2b50_v9 layout");
-}
-
-namespace {
-// Struct_140dc2b50_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc2b50_v10 {
-    unsigned char _pad_0[0x10];
-    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc2b50_v10) == 0x18, "Struct_140dc2b50_v10 layout");
-}
 
 namespace {
 // Struct_140dc2b50_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,9 +28,9 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc2b50(GASExternalInterfaceCtorFunction* self, GASEnvironment* environment, u64** name, unsigned char* value) {
     unsigned char unkF8 = environment->StringContext_SWFVersion;
-    u64* constStringNode = GASStringManager_CreateConstStringNode(((Struct_140dc2b50_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->stringManager, "available", 9, 0);
+    u64* constStringNode = GASStringManager_CreateConstStringNode((char *)environment->StringContext_pContext->StringManager, "available", 9, 0);
     u64* constNode = constStringNode;
-    ++((Struct_140dc2b50_v9*)constStringNode)->refCount;
+    ++((GASStringNode*)constStringNode)->RefCount;
     bool zf;
     if (unkF8 <= 6) {
         if (!constStringNode[1])
@@ -68,7 +43,7 @@ extern "C" char sub_140dc2b50(GASExternalInterfaceCtorFunction* self, GASEnviron
         zf = constStringNode == *name;
     }
     bool savedZf = zf;
-    int* rc = (int*)((Struct_140dc2b50_v10*)constNode)->refCount;
+    int* rc = (int*)&((GASStringNode*)constNode)->RefCount;
     if (--*rc == 0)
         GASStringNode_ReleaseNode((Obj*)constNode);
     if (!savedZf)

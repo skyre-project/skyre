@@ -1,6 +1,7 @@
 // name: GMsgFormat::FormatD1<int>  // src: SCALEFORM_SDK (called from a matched function 1.000; declared void GMsgFormat::FormatD1<int>(int const &))
 // Scaleform ABC/ActionScript parser node allocation loop
 #include "types/GMemoryHeap.h"
+#include "types/GMsgFormat.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -10,17 +11,6 @@ struct Struct_140dbc910_heap {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x8];  // 48
 };
-}
-
-namespace {
-// Struct_140dbc910_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GMsgFormat, field names from there)
-struct Struct_140dbc910_a1 {
-    unsigned char _pad_0[0x9];
-    unsigned char FirstArgNum;  // 09
-    unsigned char _pad_A[0x1D6];
-    unsigned char MemPool[0x8];  // 1E0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140dbc910_a1) == 0x1E8, "Struct_140dbc910_a1 layout");
 }
 
 namespace {
@@ -40,7 +30,7 @@ extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char fla
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" int sub_140dbc910(Struct_140dbc910_a1* self /* src: GUESS (medium) */, int* val /* src: GUESS (low) */) {
+extern "C" int sub_140dbc910(GMsgFormat* self /* src: GUESS (medium) */, int* val /* src: GUESS (low) */) {
     char res = GMsgFormat_NextFormatter((char*)self);
     if (res) {
         Struct_140dbc910_allocBase* allocBase = (Struct_140dbc910_allocBase*)&self->MemPool;

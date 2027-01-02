@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/BSFastNavmeshTriLocation.h"
 #include "skd.h"
 
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -15,8 +16,9 @@ struct CombatPathingGoalPolicyFlank {
     static __declspec(noinline) int GetClassType();               // sub_14089d8a0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_140899d90
 
-    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x30];
-    void* flankingData;                      // 30  // src: GUESS (confidence: low) (counted combat object, copied with the policy and saved)
+    BSFastNavmeshTriLocation goal;            // 00  src: FO4_PDB (confidence: medium) CombatPathingGoalPolicyFlank::Goal
+    void* targetLocationSearch;               // 20  src: FO4_PDB (confidence: medium) CombatPathingGoalPolicyFlank::spTargetLocationSearch
+    uint64_t unk28;                           // 28  src: SHAPE (as its methods read it)
+    void* flankingData;                       // 30  // src: GUESS (confidence: low) (counted combat object, copied with the policy and saved)
 };
-static_assert(offsetof(CombatPathingGoalPolicyFlank, flankingData) == 0x30, "CombatPathingGoalPolicyFlank layout");
+static_assert(sizeof(CombatPathingGoalPolicyFlank) == 0x38, "CombatPathingGoalPolicyFlank layout");

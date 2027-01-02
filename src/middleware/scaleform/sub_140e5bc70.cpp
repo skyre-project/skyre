@@ -15,15 +15,6 @@ struct Struct_140e5bc70_i {
 }
 
 namespace {
-// Struct_140e5bc70_p1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e5bc70_p1_2 {
-    unsigned char _pad_0[0x38];
-    unsigned long long childCount;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5bc70_p1_2) == 0x40, "Struct_140e5bc70_p1_2 layout");
-}
-
-namespace {
 // Struct_140e5bc70_p1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5bc70_p1 {
     unsigned char _pad_0[0x10];
@@ -85,7 +76,7 @@ extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other) {
     GFxAmpMemItem* dest = self;
     GFxAmpMemItem* source = other;
     char hasValue = dest->HasValue;
-    if (hasValue || (*(unsigned long long*)((*(unsigned long long*)&dest->Name) & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) != 0 || (((Struct_140e5bc70_p1_2*)dest)->childCount)) {
+    if (hasValue || (*(unsigned long long*)((*(unsigned long long*)&dest->Name) & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) != 0 || (dest->childCount)) {
         unsigned long long r8 = ((*(unsigned long long*)&dest->Name) & ~3ULL) + 0xC;
         unsigned char* rax = (unsigned char*)((GString__DataDesc*)((*(unsigned long long*)&source->Name) & ~3ULL))->Data;
         r8 -= (unsigned long long)rax;
@@ -102,11 +93,11 @@ extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other) {
         *(int*)&dest->Value += (int)source->Value;
         bool eitherHasValue = hasValue || source->HasValue;
         dest->HasValue = eitherHasValue;
-        for (unsigned long long i = 0; i < (((Struct_140e5bc70_p1_2*)source)->childCount); ++i) {
+        for (unsigned long long i = 0; i < (source->childCount); ++i) {
             unsigned long long j = 0;
-            if ((((Struct_140e5bc70_p1_2*)dest)->childCount)) {
+            if ((dest->childCount)) {
                 while (!sub_140e5bc70((GFxAmpMemItem*)(*(void**)((void**)(*(void**)&dest->Children) + j)), (GFxAmpMemItem*)(*(void**)((void**)(*(void**)&source->Children) + i)))) {
-                    if (++j >= (((Struct_140e5bc70_p1_2*)dest)->childCount)) goto L18;
+                    if (++j >= (dest->childCount)) goto L18;
                 }
                 goto NEXT;
             }
@@ -131,8 +122,8 @@ extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other) {
                 object = 0;
             }
             GFxAmpMemItem_assign(object, ((void**)(*(void**)&source->Children))[i]);
-            BSTArrayBase_Resize_5fbb0(&(*(void**)&dest->Children), &(*(void**)&dest->Children), (((Struct_140e5bc70_p1_2*)dest)->childCount) + 1);
-            void** childrenEnd = (void**)(*(void**)&dest->Children) + (((Struct_140e5bc70_p1_2*)dest)->childCount);
+            BSTArrayBase_Resize_5fbb0(&(*(void**)&dest->Children), &(*(void**)&dest->Children), (dest->childCount) + 1);
+            void** childrenEnd = (void**)(*(void**)&dest->Children) + (dest->childCount);
             if (object) RefCountImpl_AddRef(object);
             childrenEnd[-1] = object;
             if (object) RefCountImpl_Release(object);

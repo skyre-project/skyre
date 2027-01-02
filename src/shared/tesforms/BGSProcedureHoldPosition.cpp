@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureHoldPosition.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BSFixedString.h"
 #include "types/BGSProcessContext.h"
 #include "types/IAIWorldLocation.h"
 #include "types/Actor.h"
@@ -12,6 +13,7 @@
 #include "types/BGSProcedureHoldPosition.h"
 #include <intrin.h>
 #include "types/_nested.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -41,14 +43,10 @@ extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" __int64 CombatController_StartHoldPosition(char* obj, void* arg, void* ctx);  // 140562e80
 extern "C" char DAT_1418ccf38[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-struct Opaque_140474160_keyHandle;
 // Opaque_140474160_creatorInst: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474160_creatorInst;
 // Opaque_140474160_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474160_creatorSlot;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431ec840[];
 extern "C" char DAT_1418cd098[];
 
@@ -76,7 +74,7 @@ __int64 BGSProcedureHoldPosition::Process(void** arContext /* name src: FO4_PDB 
 }
 
 // sub_140474690  name: BGSProcedureHoldPosition::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureHoldPosition@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureHoldPosition)
-// BGSProcedureHoldPosition scalar deleting dtor: set vtable, base dtor, delete if flags&1 (size 0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureHoldPosition* BGSProcedureHoldPosition::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140474690);
     *((void**)this) = BGSProcedureHoldPosition_vftable;
@@ -92,10 +90,6 @@ BGSProcedureHoldPosition* BGSProcedureHoldPosition::DeletingDtor(unsigned int fl
 // static
 void BGSProcedureHoldPosition::InitSDM() {
     SKD_FN(140474160);
-    char keyStorage[8];  // src: GUESS (high) BSFixedString buffer filled by the ctor call
-    Opaque_140474160_keyHandle* keyHandle = (Opaque_140474160_keyHandle*)(BSFixedString_ctor_b0f90((char**)keyStorage, "HoldPosition"));  // src: GUESS (medium) ctor return value
-    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, (char*)keyHandle);
-    BSFixedString_Release((clib::BSFixedString*)keyStorage);
-    // Run registration only once: guard is -1 until the first init completes.
+    SetProcedureName(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, "HoldPosition");
     static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureHoldPositionParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_15);
 }

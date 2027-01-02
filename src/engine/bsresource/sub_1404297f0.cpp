@@ -2,6 +2,7 @@
 // Clears/frees per-entry sub-tables of a container at a1 (optionally releasing the main table when a3 is set).
 #include "record_of.h"
 #include "types/Struct_1404297f0.h"
+#include "types/_nested.h"
 #include <windows.h>
 
 namespace {
@@ -33,26 +34,13 @@ struct Struct_1404297f0_subTable {
 static_assert(sizeof(Struct_1404297f0_subTable) == 0x30, "Struct_1404297f0_subTable layout");
 }
 
-namespace {
-// Struct_1404297f0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404297f0_container {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (low)
-    int freeIndex;                          // 0C  src: GUESS (low)
-    unsigned char _pad_10[0x10];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404297f0_container) == 0x28, "Struct_1404297f0_container layout");
-}
-
 extern "C" char* BSResource_ResourceEntry_dtor(void* t, unsigned int flags);  // 14042b430
 extern "C" void EmptyFunction_2edd0(unsigned long long, void*);  // 14042edd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSResource_FreeBlock(void* p);  // 14042c720
 extern "C" long long BSResource_DeallocateTagged_2c600(void* p);  // 14042c600
 
-extern "C" long long sub_1404297f0(Struct_1404297f0_container* container /* src: GUESS (medium) */, long long a2 /* src: GUESS (low) (unused) */, char releaseTable /* src: GUESS (medium) */) {
+extern "C" long long sub_1404297f0(clib::BSTScatterTableBody* container /* src: GUESS (medium) */, long long a2 /* src: GUESS (low) (unused) */, char releaseTable /* src: GUESS (medium) */) {
     Struct_1404297f0_ret* ret = (Struct_1404297f0_ret*)container->entries;  // src: GUESS (medium)
     if (ret) {
         int entryCount = container->capacity;  // src: GUESS (medium)
@@ -121,11 +109,11 @@ extern "C" long long sub_1404297f0(Struct_1404297f0_container* container /* src:
             container->entries = 0;
             entryCount = 0;
         }
-        container->freeCount = entryCount;
-        container->freeIndex = entryCount;
+        container->free = entryCount;
+        container->good = entryCount;
     } else {
         *(unsigned long long*)&container->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_1404297f0_container)
-        container->freeIndex = 0;
+        container->good = 0;
     }
     return (long long)ret;  // src: GUESS (low)
 }

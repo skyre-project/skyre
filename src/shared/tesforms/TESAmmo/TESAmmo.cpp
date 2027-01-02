@@ -157,7 +157,6 @@ extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140268780  name: TESAmmo::TESAmmo  // src: LE_MAP (??0TESAmmo@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140268780: TESAmmo object constructor (base ctor, member ctors, vtable installs, field init); returns this.
 TESAmmo* TESAmmo::Construct() {
     SKD_FN(140268780);
     // Base ctor and member ctors run first; vtable pointers are written afterwards.

@@ -1,6 +1,8 @@
 // PathBuilderHide: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathBuilderHide.h
 #include "types/PathBuilderHide.h"
+#include "types/_nested.h"
+#include "types/BSNavmesh.h"
 #include "types/Struct_141204a20.h"
 #include "types/Pathing.h"
 #include "types/PathSmootherRayCastUseTrianglePath.h"
@@ -17,14 +19,6 @@ struct Struct_140502ce0_data_el {
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140502ce0_data_el) == 0x20, "Struct_140502ce0_data_el layout");
-}
-namespace {
-// Struct_140502ce0_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140502ce0_unk28_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_140502ce0_unk28_el) == 0x10, "Struct_140502ce0_unk28_el layout");
 }
 // Opaque_140502ce0_r1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140502ce0_r1;
@@ -44,16 +38,6 @@ struct Struct_140502ce0_a1 {
     Struct_140502ce0_a1_unk00* pPos;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140502ce0_a1) == 0x8, "Struct_140502ce0_a1 layout");
-}
-namespace {
-// Struct_140502ce0_mesh: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
-struct Struct_140502ce0_mesh {
-    unsigned char _pad_0[0x10];
-    void* vertices;  // 10
-    unsigned char _pad_18[0x10];
-    Struct_140502ce0_unk28_el* triangles;  // 28
-};
-static_assert(sizeof(Struct_140502ce0_mesh) == 0x30, "Struct_140502ce0_mesh layout");
 }
 extern "C" void* DAT_1431ec8d8;
 extern "C" float DAT_141824804;
@@ -187,7 +171,7 @@ struct PathNode {
 };
 
 struct Elem32 {
-    Struct_140502ce0_mesh* mesh;
+    BSNavmesh* mesh;
     uint16_t tri;
     uint16_t pad[11];
 };
@@ -237,24 +221,24 @@ bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
 
             if (NavMeshSearchHide_BuildNodePath(&ctxObj, &startNode, &pathElems, &pathAux)) {
                 Elem32* elem = (Elem32*)(pathElems.data)[(uint32_t)(pathElems.size - 1)].unk00;
-                Struct_140502ce0_mesh* mesh = elem->mesh;
-                uint16_t* triPtr = (uint16_t*)(mesh->triangles)[elem->tri].unk00;
+                BSNavmesh* mesh = elem->mesh;
+                uint16_t* triPtr = (uint16_t*)(((clib::BSNavmeshTriangle *)mesh->triangles.data))[elem->tri].vertices;
 
                 // Triangle center: average of the three vertices
-                float* verts0 = (float*)mesh->vertices;
+                float* verts0 = (float*)mesh->vertices.data;
                 size_t idx0 = 3ULL * triPtr[0];
                 float endPos[4];  // src: GUESS (medium) triangle center accumulator
                 endPos[0] = verts0[idx0];
                 endPos[1] = verts0[idx0 + 1];
                 endPos[2] = verts0[idx0 + 2];
 
-                float* verts1 = (float*)mesh->vertices;
+                float* verts1 = (float*)mesh->vertices.data;
                 size_t idx1 = 3ULL * triPtr[1];
                 endPos[0] += verts1[idx1];
                 endPos[1] += verts1[idx1 + 1];
                 endPos[2] += verts1[idx1 + 2];
 
-                float* verts2 = (float*)mesh->vertices;
+                float* verts2 = (float*)mesh->vertices.data;
                 size_t idx2 = 3ULL * triPtr[2];
                 endPos[0] += verts2[idx2];
                 endPos[1] += verts2[idx2 + 1];

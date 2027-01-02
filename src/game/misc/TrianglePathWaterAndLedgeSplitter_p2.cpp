@@ -29,15 +29,6 @@ struct Struct_1411c0a10_unk40_el {
 static_assert(sizeof(Struct_1411c0a10_unk40_el) == 0xC, "Struct_1411c0a10_unk40_el layout");
 }
 
-namespace {
-// Struct_1411c0a10_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411c0a10_unk28_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_1411c0a10_unk28_el) == 0x10, "Struct_1411c0a10_unk28_el layout");
-}
-
 // Opaque_1411c0a10_link__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411c0a10_link__p;
 
@@ -46,17 +37,6 @@ struct Opaque_1411c0a10_tri1__p;
 
 // Opaque_1411c0a10_tri2__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411c0a10_tri2__p;
-
-namespace {
-// Struct_1411c0a10_m1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411c0a10_m1 {
-    unsigned char _pad_0[0x10];
-    void* vertices;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    Struct_1411c0a10_unk28_el* triangles;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411c0a10_m1) == 0x30, "Struct_1411c0a10_m1 layout");
-}
 
 namespace {
 // Struct_1411c0a10_t1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -201,22 +181,22 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
 
     bool res = BSNavmesh_GetEdgeVertices_df7f0((char*)edgeDesc->unk00, edgeDesc->unk08, edgeIdx, &edgeStartA, &edgeStartB);
     if (res) {
-        Struct_1411c0a10_m1* firstMesh = (Struct_1411c0a10_m1*)tri1->mesh;
-        uint16_t* firstIndices = (uint16_t*)(firstMesh->triangles)[tri1->tri].unk00;
-        float* verts1 = (float*)firstMesh->vertices;
+        BSNavmesh* firstMesh = (BSNavmesh*)tri1->mesh;
+        uint16_t* firstIndices = (uint16_t*)(((clib::BSNavmeshTriangle *)firstMesh->triangles.data))[tri1->tri].vertices;
+        float* verts1 = (float*)firstMesh->vertices.data;
         uint64_t i1_0 = 3ULL * firstIndices[0];
         V3_1411df7f0 firstCentroid;
         firstCentroid.x = verts1[i1_0];
         firstCentroid.y = verts1[i1_0 + 1];
         firstCentroid.z = verts1[i1_0 + 2];
 
-        verts1 = (float*)firstMesh->vertices;
+        verts1 = (float*)firstMesh->vertices.data;
         uint64_t i1_1 = 3ULL * firstIndices[1];
         firstCentroid.x += verts1[i1_1];
         firstCentroid.y += verts1[i1_1 + 1];
         firstCentroid.z += verts1[i1_1 + 2];
 
-        verts1 = (float*)firstMesh->vertices;
+        verts1 = (float*)firstMesh->vertices.data;
         uint64_t i1_2 = 3ULL * firstIndices[2];
         firstCentroid.x += verts1[i1_2];
         firstCentroid.y += verts1[i1_2 + 1];
@@ -227,22 +207,22 @@ unsigned int TrianglePathWaterAndLedgeSplitter::ShouldSplit(Opaque_1411c0a10_tri
         firstCentroid.y *= third;
         firstCentroid.z = (z1_2 + firstCentroid.z) * third;
 
-        Struct_1411c0a10_m1* secondMesh = (Struct_1411c0a10_m1*)tri2->mesh;
-        uint16_t* secondIndices = (uint16_t*)(secondMesh->triangles)[tri2->tri].unk00;
-        float* verts2 = (float*)secondMesh->vertices;
+        BSNavmesh* secondMesh = (BSNavmesh*)tri2->mesh;
+        uint16_t* secondIndices = (uint16_t*)(((clib::BSNavmeshTriangle *)secondMesh->triangles.data))[tri2->tri].vertices;
+        float* verts2 = (float*)secondMesh->vertices.data;
         uint64_t i2_0 = 3ULL * secondIndices[0];
         V3_1411df7f0 secondCentroid;
         secondCentroid.x = verts2[i2_0];
         secondCentroid.y = verts2[i2_0 + 1];
         secondCentroid.z = verts2[i2_0 + 2];
 
-        verts2 = (float*)secondMesh->vertices;
+        verts2 = (float*)secondMesh->vertices.data;
         uint64_t i2_1 = 3ULL * secondIndices[1];
         secondCentroid.x += verts2[i2_1];
         secondCentroid.y += verts2[i2_1 + 1];
         secondCentroid.z += verts2[i2_1 + 2];
 
-        verts2 = (float*)secondMesh->vertices;
+        verts2 = (float*)secondMesh->vertices.data;
         uint64_t i2_2 = 3ULL * secondIndices[2];
         secondCentroid.x += verts2[i2_2];
         secondCentroid.y += verts2[i2_2 + 1];

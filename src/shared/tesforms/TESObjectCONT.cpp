@@ -64,19 +64,10 @@ struct PlayerCharacter;
 struct Opaque_140281550_edid;
 
 namespace {
-// Struct_140281c10_lock_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140281c10_lock::unk08; class not known)
-struct Struct_140281c10_lock_unk08 {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140281c10_lock_unk08) == 0x38, "Struct_140281c10_lock_unk08 layout");
-}
-
-namespace {
 // Struct_140281c10_lock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140281c10_lock {
     unsigned char _pad_0[0x8];
-    Struct_140281c10_lock_unk08* keyForm;  // 08  src: GUESS (low)
+    TESKey* keyForm;  // 08  src: GUESS (low)
     char lockFlags;                          // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
@@ -366,7 +357,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* targetRef /* src: COMMONLIB (high) *
 
     Struct_140281c10_lock* lock = (Struct_140281c10_lock*)targetRef->GetLock();  // src: GUESS (high) -- GetLock
     if (lock && (lock->lockFlags & 1) != 0 && !isOwner) {
-        TESKey* keyForm = (TESKey*)lock->keyForm;  // src: GUESS (low) -- lock key form
+        TESKey* keyForm = lock->keyForm;  // src: GUESS (low) -- lock key form
         if (keyForm && Actor_HasObjects(actor, keyForm, 0, 1, 0, &outCount)) {
             if (!g_TESObjectCONT_Activate_ptr && actor == TESObjectREFR_pPlayerRefr) {
                 g_TESObjectCONT_Activate_ptr = (char*)targetRef;
@@ -376,7 +367,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* targetRef /* src: COMMONLIB (high) *
                     targetRef->AddLockChange();
                 }
                 const char* fmt = sOpenWithKey;  // src: GUESS (medium) -- HUD message format
-                TESFullName* obj = (TESFullName*)&lock->keyForm->unk30;  // src: GUESS (low)
+                TESFullName* obj = &static_cast<TESFullName&>(*lock->keyForm);  // src: GUESS (low)
                 const char* name = obj->GetFullName();  // src: GUESS (medium) -- display name
                 char buffer[260];  // src: GUESS (medium) -- HUD message text
                 crt_sprintf_s_18990(buffer, 0xFF, fmt, name);

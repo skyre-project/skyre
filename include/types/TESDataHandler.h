@@ -41,7 +41,10 @@ struct TESDataHandler {
     TESRegionList* regionList;                // D00
     clib::NiTArray<TESObjectCELL*> interiorCells; // D08  NiTPrimitiveArray<TESObjectCELL*>
     clib::NiTArray<BGSAddonNode*> addonNodes; // D20  NiTPrimitiveArray<BGSAddonNode*>
-    unsigned char badForms[0x18];                      // D38  NiTList<TESForm*>
+    void* badForms;                           // D38  NiTList<TESForm*>
+    void* pendingNodesTail;                   // D40  src: GUESS (confidence: low) (the name its methods used for it)
+    uint32_t pendingNodeCount;                // D48  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_D4C[0x4];
     uint32_t nextID;                          // D50  FormID
     uint32_t padD54;                          // D54  std::uint32_t
     TESFile* activeFile;                      // D58
@@ -84,8 +87,6 @@ struct TESDataHandler {
     SKD_METHOD char UpdateReferenceTile(TESObjectCELL* form /* src: GUESS (medium) (vtbl object, flags at 0x40/0x10) */, TESObjectREFR* ref /* src: GUESS (medium) (position at 0x54/0x58, form at 0x40) */); // sub_1401bcdd0
     SKD_METHOD void* SetMasterFileLargeBuffer(unsigned int updateFlags /* src: GUESS (low) */); // sub_1401c21e0
     static SKD_METHOD void DispatchSortedMatchingForms(); // sub_1403d9f50
-    static SKD_METHOD void FindAddRefedByHashedKey(); // sub_14045e9d0
-    static SKD_METHOD void GetCachedFormByKey();   // sub_140490db0
     SKD_METHOD long long* NewCell(Opaque_1401bab60_form* form /* src: GUESS (medium) */, unsigned x /* src: GUESS (low) */, unsigned y /* src: GUESS (low) */, TESWorldSpace* owner /* src: GUESS (medium) */);    // sub_1401bab60
     SKD_METHOD long long* NewCell(Opaque_1401baca0_form* form /* src: GUESS (medium) */);              // sub_1401baca0
     SKD_METHOD void* GetInteriorCellByIndex(unsigned int idx); // sub_1401badf0

@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/IOTask.h"
 
+struct TESObjectREFR;
 struct BSFadeNode;
 struct AttachDistant3DTask;
 
@@ -39,7 +40,7 @@ struct AttachDistant3DTask : public IOTask {
 
     // flat union member was: const AttachDistant3DTask_vtbl* vtbl;         // classhdr: vtable access
 
-    void* ref;                                // 18  // src: FNV_XBOX_PDB +0x18 (old: unk18)
+    TESObjectREFR* ref;                       // 18  // src: FNV_XBOX_PDB +0x18 (old: unk18)  // type src: FO4_PDB
     BSFadeNode* node;                         // 20  (retail code: BSFadeNode)  // src: FNV_XBOX_PDB +0x20 (old: unk20)
 
     // ---- class methods (classhdr.py) ----

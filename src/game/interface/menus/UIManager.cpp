@@ -254,7 +254,7 @@ long long UIManager::Construct_141169070() {
     return (long long)new (this) UserInterface;
 }
 
-// sub_1415f02b0  name: UIManager::Refresh  // src: GUESS (confidence: medium) (refresh of sub-objects keyed off mode word +0x88)
+// sub_1415f02b0  name: UIManager::InitPages  // src: GUESS (confidence: medium) (lays out the top bar, side bar and every page once the manager knows whether it is online)
 // Sets up the pages of the creations menu. The offline mode (2) has only the offline load order and the options;
 // otherwise all pages follow, and the details page gets its place, its size and a bottom bar of its own.
 // static

@@ -2,6 +2,8 @@
 // Layout: types/CombatPath.h
 #include "combat_type_hashes.h"
 #include "types/IMovementSetGoal.h"
+#include "engine_views.h"
+#include "types/BSHandleRefObject.h"
 #include "ref_release.h"
 #include "types/IMovementQueryPathingState.h"
 #include "types/IMovementParameters.h"
@@ -57,14 +59,6 @@ struct Struct_Held_p {
 }
 
 namespace {
-// Struct_1408d9000_nodeRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408d9000_nodeRef {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1407a9f20_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407a9f20_unk00_el {
     unsigned char unk00[0x4];  // 00
@@ -102,15 +96,6 @@ static_assert(sizeof(Struct_1402a10c0_CombatPath_1408d8ba0_body) == 0x20, "Struc
 }
 
 namespace {
-// Struct_1408d9950_movementObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d9950_movementObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d9950_movementObj) == 0xC, "Struct_1408d9950_movementObj layout");
-}
-
-namespace {
 struct Struct_140882fb0_p158;
 }
 namespace {
@@ -144,16 +129,6 @@ struct Struct_1408d9320_ownerRef {
     char* pathRecords;                        // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d9320_ownerRef) == 0xA0, "Struct_1408d9320_ownerRef layout");
-}
-
-namespace {
-// Struct_1408d9950_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d9950_handleObj {
-    unsigned char _pad_0[0x20];
-    char* refObject;                        // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d9950_handleObj) == 0x30, "Struct_1408d9950_handleObj layout");
 }
 
 namespace {
@@ -551,18 +526,6 @@ struct RefRel {
 }
 extern "C" float IMovementState_NormalizeSpeed(void* p, float f);  // 1411d6a50
 namespace {
-// Struct_1408d96b0_mp: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d96b0_mp {
-    unsigned char _pad_0[0x10];
-    float maxSpeed;                        // 10  src: GUESS (low) (field of MovementParameters)
-    float acceleration;                        // 14  src: GUESS (low) (field of MovementParameters)
-    float deceleration;                        // 18  src: GUESS (low) (field of MovementParameters)
-    float maxVal;                        // 1C  src: GUESS (low)
-    float angleAcceleration;                        // 20  src: GUESS (low) (field of MovementParameters)
-};
-static_assert(sizeof(Struct_1408d96b0_mp) == 0x24, "Struct_1408d96b0_mp layout");
-}
-namespace {
 // Struct_1408d96b0_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d96b0_state {
     unsigned char _pad_0[0xF8];
@@ -631,16 +594,6 @@ struct SmartPtr {
     }
 };
 
-}
-namespace {
-// Struct_1408d9ca0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d9ca0_target {
-    char* unk00;                        // 00
-    unsigned char refCount[0x100];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float searchRadius;                       // 108  src: GUESS (medium)
-    unsigned char _pad_10C[0x4];
-};
-static_assert(sizeof(Struct_1408d9ca0_target) == 0x110, "Struct_1408d9ca0_target layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool CombatPathDestinationRef_UpdateRef(char* self, char* a2);  // 1408dc040
@@ -736,7 +689,7 @@ struct Struct_1408d95e0_a2 {
 extern "C" void CombatPath_SetNormalizedSpeed(void* self, float a2);  // 1408d96b0
 
 // sub_14085e100  name: CombatPath::~CombatPath  // src: COMMONLIB (vtable slot 0x0: ~CombatPath() override)
-// sub_14085e100: calls sub_1408d8c20(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x38); returns a1.
+// sub_14085e100: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPath* CombatPath::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14085e100);
     ((void (*)(void*))CombatPath_dtor_d8c20)(this);
@@ -862,7 +815,7 @@ void CombatPath::Start() {
                     }
                 }
                 if (node != 0) {
-                    int old = _InterlockedExchangeAdd((long*)&((Struct_1408d9000_nodeRef*)node)->refCount[0], -1);  // src: GUESS (medium)
+                    int old = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)node)->_refCount)[0], -1);  // src: GUESS (medium)
                     if (((unsigned)(old - 1) & 0x3ff) == 0)
                         ((NiRefObject*)&node->refObject)->DeleteThis();
                 }
@@ -888,7 +841,7 @@ void CombatPath::Start() {
             long long* n = Actor_QMovementControllerNPC(nodeRef);  // src: GUESS (low)
             ((void (*)(void*, bool))(*(const MovementControllerNPC_vtbl**)(*n))->SetSprinting)((void*)*n, (int)this->speed == 4);  // class: RECORDED (receiver seen in the original game)
             if (node != 0) {
-                int old = _InterlockedExchangeAdd((long*)&((Struct_1408d9000_nodeRef*)node)->refCount[0], -1);  // src: GUESS (medium)
+                int old = _InterlockedExchangeAdd((long*)&((unsigned char*)&((TESObjectREFR*)node)->_refCount)[0], -1);  // src: GUESS (medium)
                 if (((unsigned)(old - 1) & 0x3ff) == 0)
                     ((NiRefObject*)&node->refObject)->DeleteThis();
             }
@@ -974,9 +927,9 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
 // Updates MovementParameters on the actor's movement object from scaled float inputs (accelScale, decelScale).
 void CombatPath::SetAccelerationDecelerationMult(float accelScale /* src: GUESS (medium) first scale input */, float decelScale /* src: GUESS (medium) second scale input */) {
     SKD_FN(1408d9950);
-    Struct_1408d9950_movementObj* movementObj = (Struct_1408d9950_movementObj*)this->GetRequest();  // src: GUESS (low) vfunc slot 5 result
+    CountedObject* movementObj = (CountedObject*)this->GetRequest();  // src: GUESS (low) vfunc slot 5 result
     Struct_1408d9950_movement* movement = (Struct_1408d9950_movement*)movementObj;  // src: GUESS (low) actor movement object
-    Struct_1408d9950_handleObj* handleObj;  // src: GUESS (medium) resolved smart pointer target
+    Actor* handleObj;  // src: GUESS (medium) resolved smart pointer target
     Struct_1408d9950_params* params = 0;  // src: GUESS (medium) MovementParameters at movement+0xf8
     Struct_1408d9950_params* paramsHeld = 0;  // src: GUESS (medium) extra ref on params
     char* smartPtr;  // src: GUESS (medium) out of GetSmartPointer
@@ -991,13 +944,13 @@ void CombatPath::SetAccelerationDecelerationMult(float accelScale /* src: GUESS 
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, &smartPtr);
     if (!movement)
         goto L21;
-    handleObj = (Struct_1408d9950_handleObj*)smartPtr;
+    handleObj = (Actor*)smartPtr;
     if (handleObj) {
         params = movement->movementParameters;
         paramsHeld = params;
         if (params) {
             _InterlockedIncrement(&params->refCount);
-            handleObj = (Struct_1408d9950_handleObj*)smartPtr;
+            handleObj = (Actor*)smartPtr;
             params = paramsHeld;
         }
         if (params) {
@@ -1031,12 +984,12 @@ void CombatPath::SetAccelerationDecelerationMult(float accelScale /* src: GUESS 
             if (_InterlockedExchangeAdd(&params->refCount, -1) == 1)
                 ((PolymorphicObject*)paramsHeld)->DeletingDtor(1);
         L21:
-            handleObj = (Struct_1408d9950_handleObj*)smartPtr;
+            handleObj = (Actor*)smartPtr;
         }
     }
     // Release the smart pointer reference taken by GetSmartPointer.
-    if (handleObj && ((_InterlockedExchangeAdd((long*)&handleObj->refCount, -1) - 1) & 0x3ff) == 0)
-        ((NiRefObject*)&handleObj->refObject)->DeleteThis();
+    if (handleObj && ((_InterlockedExchangeAdd((long*)&handleObj->_refCount, -1) - 1) & 0x3ff) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*handleObj))->DeleteThis();
 }
 
 // sub_1408d9cf0  name: CombatPath::SaveGame  // src: COMMONLIB (vtable slot 0x3: void SaveGame(BGSSaveGameBuffer* a_buf) override)
@@ -1298,14 +1251,14 @@ void CombatPath::SetNormalizedSpeed(float newF10 /* src: GUESS (low) */) {
         unsigned curId = ((IMovementParameters*)cur)->GetType();  // src: GUESS (medium)
         if (curId == nameId) {
             // reuse the existing MovementParameters in place
-            Struct_1408d96b0_mp* mp = (Struct_1408d96b0_mp*)state->movementParameters;  // src: GUESS (medium)
+            MovementParameters* mp = (MovementParameters*)state->movementParameters;  // src: GUESS (medium)
             float savedF20 = ((IMovementParameters*)mp)->GetAngleAcceleration();  // src: GUESS (medium)
             float savedF18 = ((IMovementParameters*)mp)->GetDeceleration();  // src: GUESS (medium)
             float savedF10 = ((IMovementParameters*)mp)->GetAcceleration();  // src: GUESS (medium)
             mp->maxSpeed = newF10;
             mp->acceleration = savedF10;
             mp->deceleration = savedF18;
-            mp->maxVal = maxVal;
+            mp->maxRotationSpeed = maxVal;
             mp->angleAcceleration = savedF20;
             return;
         }
@@ -1350,12 +1303,12 @@ void CombatPath::SetNormalizedSpeed(float newF10 /* src: GUESS (low) */) {
 // sub_1408d9ca0: get object via vslot 0x28, AddRef, store float at +0x108, Release (delete on zero).
 void* CombatPath::SetSearchRadius(float value /* src: GUESS (medium) */) {
     SKD_FN(1408d9ca0);
-    Struct_1408d9ca0_target* target = (Struct_1408d9ca0_target*)((void* (*)(void*))(*(CombatPath_vtbl**)(this))->GetRequest)(this);  // src: GUESS (medium) (vslot 0x28 returns the held object)
+    CombatPathingRequest* target = (CombatPathingRequest*)((void* (*)(void*))(*(CombatPath_vtbl**)(this))->GetRequest)(this);  // src: GUESS (medium) (vslot 0x28 returns the held object)
     if (target) {
-        _InterlockedIncrement((volatile long*)&target->refCount);
-        target->searchRadius = value;
+        _InterlockedIncrement((volatile long*)&target->_refCount);
+        (*(float*)&target->searchRadius) = value;
         // Drop the reference taken above; delete via vslot 0 when it was the last one.
-        if (_InterlockedExchangeAdd((volatile long*)&target->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&target->_refCount, -1) == 1)
             return ((PolymorphicObject*)target)->DeletingDtor(1);
     }
     return target;  // src: GUESS (low)

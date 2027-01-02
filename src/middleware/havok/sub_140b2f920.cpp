@@ -5,34 +5,25 @@
 // classes done.
 #include "havok_object.h"
 #include "types/hkClass.h"
+#include "types/_hk.h"
+#include "types/_nested.h"
 #include "types/hkClassMember.h"
 #include "types/hkStructureLayout__LayoutRules.h"
 #include "global_names.h"  // global names
 
 namespace {
-struct Struct_140b2f920_classArray {  // hkArray<hkClass*>
-    hkClass** data;
-    int size;
-    int capacityAndFlags;
-};
-static_assert(sizeof(Struct_140b2f920_classArray) == 0x10, "Struct_140b2f920_classArray layout");
 
-struct Struct_140b2f920_doneSet {  // hkPointerMap<const hkClass*, int>
-    unsigned char _pad_0[0xC];
-    int hashMod;  // 0C an index past it means "not there"
-};
-static_assert(sizeof(Struct_140b2f920_doneSet) == 0x10, "Struct_140b2f920_doneSet layout");
 
 const int kReservedClasses = 16;  // src: GUESS (high)
 }
 
 extern "C" char DAT_1420bce00[];  // the allocator of temporary containers
-extern "C" unsigned long long hkMapBase_insert_a6a60(Struct_140b2f920_doneSet* map, void* allocator, unsigned long long key, unsigned long long value);  // 140aa6a60: hkMapBase::insert
-extern "C" int hkMapBase_findKey(const Struct_140b2f920_doneSet* map, unsigned long long key);  // 140aa6700: hkMapBase::findKey
+extern "C" unsigned long long hkMapBase_insert_a6a60(clib::hkMapOf* map, void* allocator, unsigned long long key, unsigned long long value);  // 140aa6a60: hkMapBase::insert
+extern "C" int hkMapBase_findKey(const clib::hkMapOf* map, unsigned long long key);  // 140aa6700: hkMapBase::findKey
 extern "C" int hkClass_getNumMembers(const hkClass* klass);  // 140ab1b50: hkClass::getNumMembers
 extern "C" const hkClassMember* hkClass_getMember_b1a40(const hkClass* klass, int index);  // 140ab1a40: hkClass::getMember  src: GUESS (high)
 extern "C" hkClass* hkClassMember_getStructClass(const hkClassMember* member);  // 140ab1030: hkClassMember::getClass  src: GUESS (high)
-extern "C" void hkArrayBase_hkClass_insertAt_2f4c0(Struct_140b2f920_classArray* array, void* allocator, int index, hkClass* const* value);  // 140b2f4c0: hkArrayBase<hkClass*>::_insertAt
+extern "C" void hkArrayBase_hkClass_insertAt_2f4c0(clib::hkArray* array, void* allocator, int index, hkClass* const* value);  // 140b2f4c0: hkArrayBase<hkClass*>::_insertAt
 extern "C" hkClass* hkClass_getParent_b16d0(const hkClass* klass);  // 140ab16d0: hkClass::getParent  src: GUESS (high)
 extern "C" int hkClass_GetNumImplementedInterfaces(const hkClass* klass);  // 140ab17f0: hkClass::getNumDeclaredInterfaces  src: GUESS (medium)
 extern "C" int hkClass_getNumDeclaredMembers(const hkClass* klass);  // 140ab1ca0: hkClass::getNumDeclaredMembers  src: GUESS (high)
@@ -44,7 +35,7 @@ extern "C" int hkClass_getObjectSize(const hkClass* klass);  // 140ab1cb0: hkCla
 extern "C" void hkClass_setObjectSize(hkClass* klass, int size);  // 140ab1cc0: hkClass::setObjectSize  src: GUESS (high)
 
 extern "C" void sub_140b2f920(hkClass* klass /* src: GUESS (high) */, const hkStructureLayout__LayoutRules* rules /* src: GUESS (high) */,
-                              Struct_140b2f920_doneSet* done /* src: GUESS (high) */, unsigned int recurse /* src: GUESS (high) */) {
+                              clib::hkMapOf* done /* src: GUESS (high) */, unsigned int recurse /* src: GUESS (high) */) {
     hkMapBase_insert_a6a60(done, hkContainerHeapAllocator_s_alloc, (unsigned long long)klass, 0);
     if (recurse) {
         const int numMembers = hkClass_getNumMembers(klass);
@@ -56,7 +47,7 @@ extern "C" void sub_140b2f920(hkClass* klass /* src: GUESS (high) */, const hkSt
     }
 
     // the hierarchy, root first
-    Struct_140b2f920_classArray hierarchy;
+    clib::hkArray hierarchy;
     hierarchy.data = nullptr;
     hierarchy.size = 0;
     hierarchy.capacityAndFlags = havok::kArrayDontFree;
@@ -68,7 +59,7 @@ extern "C" void sub_140b2f920(hkClass* klass /* src: GUESS (high) */, const hkSt
     int alignment = 1;
     const int pointerBytes = rules->bytesInPointer;
     for (int i = 0; i < hierarchy.size; ++i) {
-        hkClass* c = hierarchy.data[i];
+        hkClass* c = ((hkClass **)hierarchy.data)[i];
         for (int j = 0; j < hkClass_GetNumImplementedInterfaces(c); ++j) {  // a vtable pointer per interface
             if (offset % pointerBytes)
                 offset += pointerBytes - offset % pointerBytes;

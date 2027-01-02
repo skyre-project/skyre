@@ -7,8 +7,6 @@ extern "C" void Rec_dtor_c9de0(void*);  // 140ec9de0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140eca130  name: BSResource::ArchiveManager::~ArchiveManager  // src: GUESS (confidence: medium) (sets vtable, destroys member at +0x60, chains to Rec::~Rec at +8)
-// sub_140eca130 -- BSResource::ArchiveManager destructor body: set the vtable, destroy the
-// member at +0x60, then chain to the sub-object destructor at +8.
 void BSResource__ArchiveManager::Destruct_140eca130() {
     SKD_FN(140eca130);
     *((void**)this) = vtbl_141a43d68;
@@ -17,7 +15,7 @@ void BSResource__ArchiveManager::Destruct_140eca130() {
 }
 
 // sub_140eca4d0  name: BSResource::ArchiveManager::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::ArchiveManager; the LE vtable of the class has the same number of slots and this function there)
-// sub_140eca4d0 -- BSResource::ArchiveManager scalar deleting destructor (frees 0x78 bytes on bit0)
+// sub_140eca4d0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__ArchiveManager* BSResource__ArchiveManager::Destruct_140eca4d0(unsigned flags) {
     SKD_FN(140eca4d0);
     *((void**)this) = vtbl_141a43d68;

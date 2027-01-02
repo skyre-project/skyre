@@ -1,5 +1,6 @@
 // BSTempEffectDebris: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTempEffectDebris.h
+#include <math.h>
 #include "types/BSFadeNode.h"
 #include "types/BSTempEffectDebrisNode.h"
 #include "types/BSTempEffect.h"
@@ -51,30 +52,6 @@ struct Struct_1404aa630_children {
 };
 static_assert(sizeof(Struct_1404aa630_children) == 0x10, "Struct_1404aa630_children layout");
 }
-namespace {
-// Struct_1404aa630_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404aa630_container {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (low)
-    unsigned char _pad_120[0x2];
-    short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1404aa630_container) == 0x128, "Struct_1404aa630_container layout");
-}
-namespace {
-// Struct_1404aa630_matched: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404aa630_matched {
-    unsigned char _pad_0[0x40];
-    void* collisionObject;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0xD0];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1404aa630_matched) == 0x128, "Struct_1404aa630_matched layout");
-}
 extern "C" char DAT_1433d3c88[];
 extern "C" bhkWorld* TESObjectCELL_GetbhkWorld(TESObjectCELL*);
 extern "C" bool bhkWorld_SetCollisionGroup(NiAVObject*, int, unsigned char, char);
@@ -97,7 +74,6 @@ struct Node {
 }
 
 // sub_1404aa240  name: BSTempEffectDebris::BSTempEffectDebris  // src: FO4_PDB (??0BSTempEffectDebris@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 11.6)
-// BSTempEffectDebris ctor: base init, set vtable, zero +0x30/+0x38/+0x40.
 BSTempEffectDebris* BSTempEffectDebris::Construct_1404aa240() {
     SKD_FN(1404aa240);
     try {
@@ -127,7 +103,7 @@ long long BSTempEffectDebris::Construct_1404aa290(TESObjectCELL* parent /* src: 
     this->forceDelete = 0;
     float x = direction[0];  // src: GUESS (medium)
     float y = direction[1];  // src: GUESS (medium)
-    float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x)));  // src: GUESS (low) horizontal length
+    float s = sqrtf(y * y + x * x);  // src: GUESS (low) horizontal length
     float t = atan2f_a996c(direction[2], s);  // src: GUESS (low) pitch angle
     float h = atan2f_a996c(x, y);  // src: GUESS (low) yaw angle
     NiMatrix3_FromEulerAnglesZYX(orientation, h, 0.0f, -t);
@@ -136,7 +112,6 @@ long long BSTempEffectDebris::Construct_1404aa290(TESObjectCELL* parent /* src: 
 }
 
 // sub_1404aa3d0  name: BSTempEffectDebris::BSTempEffectDebris  // src: GUESS (confidence: high) (calls base BSTempEffect init, sets vtable, nulls debris3D, then runs the debris init helper)
-// sub_1404aa3d0: BSTempEffectDebris ctor (base init, vtable, fields, then sub_1404aaa60 init)
 BSTempEffectDebris* BSTempEffectDebris::Construct_1404aa3d0(TESObjectCELL* owner /* src: GUESS (low) */, float lifetime /* src: GUESS (medium) */, char* debrisFileName /* src: GUESS (medium) */, long long debrisData /* src: GUESS (low) */, int* debrisCounter /* src: GUESS (low) */, char* modelPath /* src: GUESS (low) */, float* initPos /* src: GUESS (low) */, float* initRot /* src: GUESS (low) */, float scale /* src: GUESS (low) */, char flags /* src: GUESS (low) */, char unk40Init /* src: GUESS (medium) */) {
     SKD_FN(1404aa3d0);
     // xmm2 untouched: the incoming float lifetime passes through
@@ -248,7 +223,7 @@ bool BSTempEffectDebris::Update(float deltaTime /* src: GUESS (medium) */) {
 }
 
 // sub_1404aae00  name: BSTempEffectDebris::~BSTempEffectDebris  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectDebris() override)
-// Scalar deleting destructor: base dtor sub_1404aa490(this); if (flags & 1) free this with size 0x48; return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTempEffectDebris* BSTempEffectDebris::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404aae00);
     this->Cleanup();
@@ -261,7 +236,7 @@ BSTempEffectDebris* BSTempEffectDebris::DeletingDtor(unsigned int deleteFlags /*
 // sub_1404aa630 -- resolve a target via virtual getter (+0x148), walking RTTI-style chain for a known class tag; pick a child ref (walk through owner objects), then notify a manager (+0x1b0) with it.
 void BSTempEffectDebris::InitHavok(Actor* tagStr /* src: GUESS (low) */) {
     SKD_FN(1404aa630);
-    Struct_1404aa630_matched* target = (Struct_1404aa630_matched*)vcall1(this, 0x148);  // src: GUESS (medium)
+    BSFadeNode* target = (BSFadeNode*)vcall1(this, 0x148);  // src: GUESS (medium)
     if (!target) return;
     BSFadeNode* childRef;  // src: GUESS (low)
     void** node = (void**)vcall1(target, 0x10);  // src: GUESS (low)
@@ -272,18 +247,18 @@ void BSTempEffectDebris::InitHavok(Actor* tagStr /* src: GUESS (low) */) {
             break;
         }
     }
-    Struct_1404aa630_matched* matched = 0;  // src: GUESS (low)
+    BSFadeNode* matched = 0;  // src: GUESS (low)
     if (found) matched = target;
     if (matched == 0) {
-        Struct_1404aa630_container* container = (Struct_1404aa630_container*)vcall1(target, 0x18);  // src: GUESS (low)
-        childRef = (BSFadeNode*)target;
-        if (((target->collisionObject == 0 || vcall1(target->collisionObject, 0x90) == 0) && container) && container->childCount != 0) {
-            Struct_1404aa630_children* children = (Struct_1404aa630_children*)container->children;  // src: GUESS (low)
+        NiNode* container = (NiNode*)vcall1(target, 0x18);  // src: GUESS (low)
+        childRef = target;
+        if (((target->collisionObject == 0 || vcall1(target->collisionObject, 0x90) == 0) && container) && container->children.freeIdx != 0) {
+            Struct_1404aa630_children* children = (Struct_1404aa630_children*)container->children.data;  // src: GUESS (low)
             BSFadeNode* first = (BSFadeNode*)children->firstChild;  // src: GUESS (low)
             if (first) {
                 childRef = first;
                 if (first->collisionObject == nullptr || vcall1(first->collisionObject, 0x90) == 0) {
-                    if ((unsigned short)container->childCount > 1) {
+                    if ((unsigned short)container->children.freeIdx > 1) {
                         BSFadeNode* second = (BSFadeNode*)children->secondChild;  // src: GUESS (low)
                         if (second) childRef = second;
                     }
@@ -291,8 +266,8 @@ void BSTempEffectDebris::InitHavok(Actor* tagStr /* src: GUESS (low) */) {
             }
         }
     } else {
-        if (matched->childCount == 0) return;
-        childRef = (BSFadeNode*)(((void**)matched->children))[0];
+        if (matched->children.freeIdx == 0) return;
+        childRef = (BSFadeNode*)(((void**)matched->children.data))[0];
     }
     if (childRef && ((void**)this)[3]) {
         bhkWorld* manager = TESObjectCELL_GetbhkWorld((TESObjectCELL*)((void**)this)[3]);  // src: GUESS (medium)

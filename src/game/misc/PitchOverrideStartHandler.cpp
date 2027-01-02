@@ -22,7 +22,7 @@ char PitchOverrideStartHandler::RefreshFirstPersonState() {
 }
 
 // sub_1407d44b0  name: PitchOverrideStartHandler::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IHandlerFunctor<Actor,BSFixedStringCI>; the LE vtable of the class has the same number of slots and this function there; 21 of 21 other sourced functions in this slot have the name)
-// sub_1407d44b0: IHandlerFunctor<Actor,BSFixedStringCI> scalar deleting dtor (sets vptr, conditional free, returns this)
+// sub_1407d44b0: Destroys the handler; the caller's flag says whether its memory is freed too.
 PitchOverrideStartHandler* PitchOverrideStartHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d44b0);
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

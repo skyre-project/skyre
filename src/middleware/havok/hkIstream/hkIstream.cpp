@@ -1,6 +1,7 @@
 // hkIstream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkIstream.h
 #include "types/hkStreamReader.h"
+#include "types/hkReferencedObject.h"
 #include "types/hkIstream.h"
 #include <windows.h>
 #include "types/hkMemoryStreamReader.h"
@@ -10,14 +11,6 @@
 
 // hkMemoryStreamReader in sub_140c59da0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140c59e30_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c59e30_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c59e30_mem) == 0xA, "Struct_140c59e30_mem layout");
-}
 extern "C" char DAT_141a171a8[];
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" unsigned int DAT_14325a844;
@@ -63,8 +56,8 @@ char* hkIstream::ctor_59e30(char* source /* src: GUESS (medium) */) {
     *(char**)this = hkIstream_vftable;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140c59e30_mem* mem = (Struct_140c59e30_mem*)(char*)obj->blockAlloc(0x28);
-    mem->memSize = 0x28;
+    hkReferencedObject* mem = (hkReferencedObject*)(char*)obj->blockAlloc(0x28);
+    mem->memSizeAndFlags = 0x28;
     *(char**)&this->streamReader = hkMemoryTrackStreamReader_ctor((char*)mem, source, (char*)2, nullptr);
     return (char*)this;
 }

@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__LinkerProcessor.cpp.
 #include "mem_context.h"
 #include "types/BSScript__UnlinkedTypes__Object.h"
+#include "types/BSScript__ObjectTypeInfo.h"
+#include "engine_views.h"
 #include "types/BSScript__LinkerProcessor.h"
 #include <stddef.h>
 #include <string.h>
@@ -17,6 +19,8 @@
 #include <stdint.h>
 #include "types/_nested.h"
 #include <windows.h>
+#include "empty_fixed_string.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
 #include "static_fixed_name.h"
@@ -42,21 +46,6 @@ struct Struct_Holder_cap_el {
 }
 
 namespace {
-// Struct_1414de9a0_a0: the fields this code uses; src: SHAPE (9 accesses, class not known)
-struct Struct_1414de9a0_a0 {
-    unsigned char _pad_0[0x30];
-    long long loadedParentsData;                    // 30  src: GUESS (medium)
-    unsigned int loadedParentsCapacity;                 // 38  src: GUESS (medium)
-    unsigned char _pad_3C[0x14];
-    long long typecheckData;                    // 50  src: GUESS (medium)
-    unsigned int typecheckCapacity;                 // 58  src: GUESS (medium)
-    unsigned char _pad_5C[0x14];
-    long long processQueueData;                    // 70  src: GUESS (medium)
-    unsigned int processQueueCapacity;                 // 78  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1414de9a0_unk70_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1414de9a0_unk70_el {
     unsigned char className[0x8];  // 00  src: GUESS (medium)
@@ -73,25 +62,9 @@ struct Struct_1414e07c0_it {
 }
 
 namespace {
-// Struct_1414e07c0_linkedFunc: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414e07c0_linkedFunc {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1414dff80_unk188_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414dff80_unk188_el {
     unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_1414e0a70_linkedFn: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414e0a70_linkedFn {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -142,22 +115,7 @@ struct Struct_1414df610_v22 {
 static_assert(sizeof(Struct_1414df610_v22) == 0x20, "Struct_1414df610_v22 layout");
 }
 
-namespace {
-struct Struct_1414df610_node;
-}
 
-// Opaque_1414df610_v39: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414df610_v39;
-
-namespace {
-// Struct_1414df610_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414df610_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned char initialValue[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1414df610_node* next;       // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414df610_node) == 0x20, "Struct_1414df610_node layout");
-}
 namespace {
 // Struct_1414df610_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414df610_a3 {
@@ -257,14 +215,6 @@ inline bool VariantHasPtr(unsigned t) {
     return (t - 0xB) <= 4 || t >= 0x10 || t == 1;
 }
 
-}
-namespace {
-// Struct_1414de9a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414de9a0_a1 {
-    unsigned char _pad_0[0x70];
-    long long processQueueData;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414de9a0_a1) == 0x78, "Struct_1414de9a0_a1 layout");
 }
 struct IAllocatorFunctor;
 extern "C" void BSTArrayBase_SetAllocSize(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned n, unsigned elem);
@@ -422,8 +372,6 @@ struct ConvertFunctor {
 extern "C" char DAT_141b2e050[];
 extern "C" char DAT_1420d6594[];
 extern "C" char DAT_1420d661c[];
-extern "C" void* DAT_1421a3cb0;
-extern "C" int DAT_1421a3cb8;
 extern "C" void BSTArray_Clear_ba870(char* self);
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
@@ -454,20 +402,6 @@ struct Struct_1414e1310_entry {
     unsigned char matchedData[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e1310_entry) == 0x28, "Struct_1414e1310_entry layout");
-}
-namespace {
-// Struct_1414e1310_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414e1310_table {
-    unsigned char _pad_0[0x20];
-    char hasEntries;  // 20  src: GUESS (low)
-    unsigned char _pad_21[0x17];
-    void* entries;  // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    unsigned int count;  // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x34];
-    void* name;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414e1310_table) == 0x88, "Struct_1414e1310_table layout");
 }
 // 1414d9810
 namespace {
@@ -676,22 +610,11 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
             BSFixedString_assign_b11e0((char**)&typeName, &((Struct_1414df610_v22_2*)cursor)->typeName);
             valueType = cursor->valueType;
         }
-        unsigned hash;
         u64 linkedType = 0;
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)variableName);
-        char* t = (char*)scriptUnlinkedTypesObject->initialVariableValues.entries;
-        if (t) {
-            Struct_1414df610_node* node = &((Struct_1414df610_node*)t)[(unsigned long long)(hash & (scriptUnlinkedTypesObject->initialVariableValues.capacity - 1))];
-            if (node->next) {
-                while ((const char*)node->key != variableName) {
-                    node = node->next;
-                    if ((char*)node == (char*)scriptUnlinkedTypesObject->initialVariableValues.sentinel)
-                        goto notFound;
-                }
-                UnlinkedTypes_Value_assign(&typedValue, &node->initialValue);
-            }
+        hash_map::Bytes<16> found;
+        if (hash_map::TableOf<uint64_t, hash_map::Bytes<16>>(scriptUnlinkedTypesObject->initialVariableValues).Find((unsigned long long)variableName, found)) {
+            UnlinkedTypes_Value_assign(&typedValue, &found);
         }
-    notFound:
         if (!this->ResolveTypeName(&typeName, (long long*)&linkedType)) {
             crt_sprintf_s_18990(Buffer, 0x400, "Error: Unable to link type of variable \"%s\" on object \"%s\"", variableName,
                                 (const char*)scriptUnlinkedTypesObject->className.data);
@@ -794,7 +717,7 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
         while ((char*)cursor < variablesEnd && !cursor->next);
     }
 
-    Opaque_1414df610_v39* unk10 = (Opaque_1414df610_v39*)savedA3__p->parentType;
+    BSScript__ObjectTypeInfo* unk10 = (BSScript__ObjectTypeInfo*)savedA3__p->parentType;
     unsigned baseIndex = 0;
     if (unk10)
         baseIndex = BSScript_ObjectTypeInfo_GetVariableCount((char*)unk10);
@@ -851,12 +774,12 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
             Functor f_;
             f_.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             f_.arr = (char*)&this->loadedParents;
-            BSTArrayBase_SetAllocSize((unsigned*)&this->loadedParentsSize, (IAllocatorFunctor*)&f_, ((Struct_1414de9a0_a0*)this)->loadedParentsCapacity, 0x10, 8);
+            BSTArrayBase_SetAllocSize((unsigned*)&this->loadedParents.size, (IAllocatorFunctor*)&f_, this->loadedParents.capacity, 0x10, 8);
         } while (0);
         do {
-            long long p_ = ((Struct_1414de9a0_a0*)this)->typecheckData;
+            long long p_ = (long long)this->objectsToTypecheck.data;
             if (p_) {
-                unsigned n_ = this->objectsToTypechecksSize;
+                unsigned n_ = this->objectsToTypecheck.size;
                 if (n_) {
                     long long c_ = n_;
                     do {
@@ -866,19 +789,19 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                     } while (c_);
                 }
                 BSScrapArrayAllocator_Deallocate((char*)&this->objectsToTypecheck);
-                this->objectsToTypechecksSize = 0;
+                this->objectsToTypecheck.size = 0;
             }
         } while (0);  // +0x50 data, +0x60 count
         do {
             Functor f_;
             f_.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             f_.arr = (char*)&this->objectsToTypecheck;
-            BSTArrayBase_SetAllocSize((unsigned*)&this->objectsToTypechecksSize, (IAllocatorFunctor*)&f_, ((Struct_1414de9a0_a0*)this)->typecheckCapacity, 0x80, 8);
+            BSTArrayBase_SetAllocSize((unsigned*)&this->objectsToTypecheck.size, (IAllocatorFunctor*)&f_, this->objectsToTypecheck.capacity, 0x80, 8);
         } while (0);
         do {
-            long long p_ = ((Struct_1414de9a0_a0*)this)->processQueueData;
+            long long p_ = (long long)this->processQueue.data;
             if (p_) {
-                unsigned n_ = this->processQueuesSize;
+                unsigned n_ = this->processQueue.size;
                 if (n_) {
                     long long c_ = n_;
                     do {
@@ -888,27 +811,27 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                     } while (c_);
                 }
                 BSScrapArrayAllocator_Deallocate((char*)&this->processQueue);
-                this->processQueuesSize = 0;
+                this->processQueue.size = 0;
             }
         } while (0);  // +0x70, +0x80
         do {
             Functor f_;
             f_.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             f_.arr = (char*)&this->processQueue;
-            BSTArrayBase_SetAllocSize((unsigned*)&this->processQueuesSize, (IAllocatorFunctor*)&f_, ((Struct_1414de9a0_a0*)this)->processQueueCapacity, 0x40, 8);
+            BSTArrayBase_SetAllocSize((unsigned*)&this->processQueue.size, (IAllocatorFunctor*)&f_, this->processQueue.capacity, 0x40, 8);
         } while (0);
         BSScript_LinkerProcessor_AllocateScrapEntry((char*)&this->processQueue, className);
         char isRoot = 1;  // src: GUESS (medium)
-        int queueCount = self->processQueuesSize;  // src: GUESS (medium)
+        int queueCount = self->processQueue.size;  // src: GUESS (medium)
         do {
             long long queuedName;  // src: GUESS (medium)
-            ((void (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&queuedName, (void*)&((Struct_1414de9a0_unk70_el*)(((Struct_1414de9a0_a1*)((char*)this))->processQueueData))[(unsigned)(queueCount - 1)]);
-            BSFixedString_Release((void*)&((Struct_1414de9a0_unk70_el*)(((Struct_1414de9a0_a1*)((char*)this))->processQueueData))[(unsigned)(self->processQueuesSize - 1)]);
-            --self->processQueuesSize;
+            ((void (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&queuedName, (void*)&((Struct_1414de9a0_unk70_el*)this->processQueue.data)[(unsigned)(queueCount - 1)]);
+            BSFixedString_Release((void*)&((Struct_1414de9a0_unk70_el*)this->processQueue.data)[(unsigned)(self->processQueue.size - 1)]);
+            --self->processQueue.size;
             do {
-                long long p_ = ((Struct_1414de9a0_a0*)this)->loadedParentsData;
+                long long p_ = (long long)this->loadedParents.data;
                 if (p_) {
-                    unsigned n_ = this->loadedParentsSize;
+                    unsigned n_ = this->loadedParents.size;
                     if (n_) {
                         long long c_ = n_;
                         do {
@@ -918,7 +841,7 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                         } while (c_);
                     }
                     BSScrapArrayAllocator_Deallocate((char*)&this->loadedParents);
-                    this->loadedParentsSize = 0;
+                    this->loadedParents.size = 0;
                 }
             } while (0);
             s64 rootFlag;  // src: GUESS (medium)
@@ -929,15 +852,15 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
             BSScript_LinkerProcessor_LoadAndLinkClass(((char*)this), &queuedName, rootFlag);
             isRoot = 0;
             BSFixedString_Release(&queuedName);
-            queueCount = self->processQueuesSize;
+            queueCount = self->processQueue.size;
         } while (queueCount);
         BSScript_LinkerProcessor_TypeCheckObjects(((char*)this));
         result = 1;
     }
     do {
-        long long p_ = ((Struct_1414de9a0_a0*)this)->loadedParentsData;
+        long long p_ = (long long)this->loadedParents.data;
         if (p_) {
-            unsigned n_ = this->loadedParentsSize;
+            unsigned n_ = this->loadedParents.size;
             if (n_) {
                 long long c_ = n_;
                 do {
@@ -947,13 +870,13 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                 } while (c_);
             }
             BSScrapArrayAllocator_Deallocate((char*)&this->loadedParents);
-            this->loadedParentsSize = 0;
+            this->loadedParents.size = 0;
         }
     } while (0);
     do {
-        long long p_ = ((Struct_1414de9a0_a0*)this)->typecheckData;
+        long long p_ = (long long)this->objectsToTypecheck.data;
         if (p_) {
-            unsigned n_ = this->objectsToTypechecksSize;
+            unsigned n_ = this->objectsToTypecheck.size;
             if (n_) {
                 long long c_ = n_;
                 do {
@@ -963,13 +886,13 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                 } while (c_);
             }
             BSScrapArrayAllocator_Deallocate((char*)&this->objectsToTypecheck);
-            this->objectsToTypechecksSize = 0;
+            this->objectsToTypecheck.size = 0;
         }
     } while (0);
     do {
-        long long p_ = ((Struct_1414de9a0_a0*)this)->processQueueData;
+        long long p_ = (long long)this->processQueue.data;
         if (p_) {
-            unsigned n_ = this->processQueuesSize;
+            unsigned n_ = this->processQueue.size;
             if (n_) {
                 long long c_ = n_;
                 do {
@@ -979,7 +902,7 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
                 } while (c_);
             }
             BSScrapArrayAllocator_Deallocate((char*)&this->processQueue);
-            this->processQueuesSize = 0;
+            this->processQueue.size = 0;
         }
     } while (0);
     return (unsigned int)(unsigned char)(result);
@@ -1054,7 +977,7 @@ unsigned char BSScript__LinkerProcessor::ConvertStaticFunctions(Struct_1414dff80
             allLinked = 0;
         }
         long long** refHolder = (long long**)linkedFunc;  // src: GUESS (low)
-        if (linkedFunc && _InterlockedExchangeAdd((volatile long*)&((Struct_1414e07c0_linkedFunc*)linkedFunc)->refCount[0], -1) == 1)
+        if (linkedFunc && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)linkedFunc)->refCount)[0], -1) == 1)
             ((PolymorphicObject*)refHolder)->DeletingDtor(1);
         do
             it += 3;
@@ -1242,17 +1165,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
 
             const char* curFnName = fnName;
             if (fnName == getState.data || fnName == gotoState.data) {
-                if (BSFixedString_QEmptyString_guard > *tlsEpoch) {
-                    crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-                    if (BSFixedString_QEmptyString_guard == -1) {
-                        void* emptyStr2 = InputEvent_QUserEvent_7eed0();
-                        BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, (void* const*)emptyStr2);
-                        ((int (*)(void (*func)(void)))crt_atexit)(dtor_141741290);
-                        crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-                    }
-                    curFnName = fnName;
-                }
-                if ((void*)classInfo->unk88 != BSFixedString_QEmptyString_empty && *stateNamePtr == (*(const char**)&sEmptyStateNameC_3))
+                if ((void*)classInfo->unk88 != *SharedEmptyString() && *stateNamePtr == (*(const char**)&sEmptyStateNameC_3))
                     goto skip_link;
             }
 
@@ -1297,7 +1210,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
                 }
 
                 if (linkedFn) {
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_1414e0a70_linkedFn*)linkedFn)->refCount[0], -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)linkedFn)->refCount)[0], -1) == 1)
                         ((PolymorphicObject*)linkedFn)->DeletingDtor(1);
                     savedEntries = localTable.entries;
                     savedCap = localTable.cap;
@@ -1371,29 +1284,29 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
 unsigned char BSScript__LinkerProcessor::ConvertFunction(void* aUnlinkedClass__p, Struct_1414a1170* aFunction /* name src: FO4_PDB */, clib::BSFixedString* asName /* name src: FO4_PDB */, clib::BSFixedString* asStateName /* name src: FO4_PDB */, void* apMemberVariableLookup__p, void* apFuncOut__p) {
     SKD_FN(1414e1310);
     BSScript__LinkerProcessor* owner /* src: GUESS (low) */ = this;
-    Struct_1414e1310_table* aUnlinkedClass /* name src: FO4_PDB */ = (Struct_1414e1310_table*)aUnlinkedClass__p;
+    BSScript__UnlinkedTypes__Object* aUnlinkedClass /* name src: FO4_PDB */ = (BSScript__UnlinkedTypes__Object*)aUnlinkedClass__p;
     Opaque_1414e1310_arg6* apMemberVariableLookup /* name src: FO4_PDB */ = (Opaque_1414e1310_arg6*)apMemberVariableLookup__p;
     Opaque_1414e1310_arg7* apFuncOut /* name src: FO4_PDB */ = (Opaque_1414e1310_arg7*)apFuncOut__p;
     Functor_1414e1310 functor;  // src: GUESS (medium) RAII wrapper released by sub_1414d9810
     functor.vt = BSScript_LinkerConvertTypeFunctor_vftable;
     functor.p = owner;
     char* matchedData = 0;  // src: GUESS (medium) set to entry+0x20 on match
-    if (aUnlinkedClass->hasEntries) {
+    if (aUnlinkedClass->loadDebugInformation) {
         char found = 0;  // src: GUESS (medium) loop exit flag
         unsigned int index = 0;  // src: GUESS (medium) loop index
-        unsigned int count = aUnlinkedClass->count;  // src: GUESS (medium) entry count
+        unsigned int count = aUnlinkedClass->functionDebugInfoCount;  // src: GUESS (medium) entry count
         do {
             if (index >= count)
                 break;
-            Struct_1414e1310_entry* entry = (Struct_1414e1310_entry*)((char**)aUnlinkedClass->entries)[(size_t)index];  // src: GUESS (medium) current table entry
-            if (entry->objectName == aUnlinkedClass->name && entry->stateName == (void*)asStateName->data && entry->functionName == (void*)asName->data && entry->functionType == aFunction->functionType) {
+            Struct_1414e1310_entry* entry = (Struct_1414e1310_entry*)((char**)aUnlinkedClass->functionDebugInfo)[(size_t)index];  // src: GUESS (medium) current table entry
+            if (entry->objectName == (void *)aUnlinkedClass->className.data && entry->stateName == (void*)asStateName->data && entry->functionName == (void*)asName->data && entry->functionType == aFunction->functionType) {
                 found = 1;
                 matchedData = (char*)&entry->matchedData;
             }
             ++index;
         } while (!found);
     }
-    unsigned char result = BSScript_UnlinkedTypes_Function_ConvertFunction(aFunction, (BSScript__UnlinkedTypes__Object*)aUnlinkedClass, &aUnlinkedClass->name, asStateName, asName, apMemberVariableLookup, &functor, matchedData, (BSScript__ErrorLogger*)owner->errorHandler, apFuncOut);  // src: GUESS (medium) dispatch result
+    unsigned char result = BSScript_UnlinkedTypes_Function_ConvertFunction(aFunction, aUnlinkedClass, &aUnlinkedClass->className.data, asStateName, asName, apMemberVariableLookup, &functor, matchedData, (BSScript__ErrorLogger*)owner->errorHandler, apFuncOut);  // src: GUESS (medium) dispatch result
     return result;
 }
 

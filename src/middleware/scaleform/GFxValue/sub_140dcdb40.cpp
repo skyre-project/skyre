@@ -2,6 +2,7 @@
 // sub_140dcdb40: creates a new GAS object, attaches it to the object on top of the stack (appends it when the stack's flag is set,
 // otherwise sets it as the member named by the string the caller passes), then pushes it onto the stack.
 #include "types/GString__DataDesc.h"
+#include "types/GASEnvironment.h"
 
 #include <cstddef>
 
@@ -27,17 +28,11 @@ static_assert(sizeof(Struct_140dcdb40_env) == 0x558, "Struct_140dcdb40_env layou
 static_assert(offsetof(Struct_140dcdb40_env, stringManager) == 0x4F8, "Struct_140dcdb40_env::unk4F8");
 static_assert(offsetof(Struct_140dcdb40_env, package) == 0x550, "Struct_140dcdb40_env::unk550");
 
-// Struct_140dcdb40_context: the context pointer kept at offset 10 of the stack; src: SHAPE (unk<offset>)
-struct Struct_140dcdb40_context {
-    unsigned char _pad_0[0xF0];
-    Struct_140dcdb40_env* env;  // F0
-};
-static_assert(sizeof(Struct_140dcdb40_context) == 0xF8, "Struct_140dcdb40_context layout");
 
 // Struct_140dcdb40_stack: the object this function is a method of; its array of objects at 20 (data, size, capacity); src: SHAPE (class not known)
 struct Struct_140dcdb40_stack {
     unsigned char _pad_0[0x10];
-    Struct_140dcdb40_context* context;  // 10
+    GASEnvironment* context;  // 10
     unsigned char _pad_18[0x8];
     void** items;                       // 20  array data (GArray layout: data, size, capacity)
     unsigned long long count;           // 28
@@ -69,7 +64,7 @@ __forceinline void ReserveItems(Struct_140dcdb40_stack* self, unsigned long long
 extern "C" unsigned char sub_140dcdb40(Struct_140dcdb40_stack* self /* src: GUESS (high) */,
                                        unsigned long long* nameValue /* src: GUESS (high) */) {
     void* top = self->items[self->count - 1];
-    Struct_140dcdb40_env* env = self->context->env;
+    Struct_140dcdb40_env* env = (Struct_140dcdb40_env *)self->context->StringContext_pContext;
     void* obj = GASEnvironment_OperatorNew_2c5e0(self->context, env->package, env->className, 0, -1);
 
     unsigned char valueBuf[0x38];  // the GAS value built from obj; src: SHAPE (56 bytes)
@@ -79,7 +74,7 @@ extern "C" unsigned char sub_140dcdb40(Struct_140dcdb40_stack* self /* src: GUES
     } else {
         unsigned char created = 0;
         GString__DataDesc* name = (GString__DataDesc*)(*nameValue & ~3ULL);
-        void* key = GASStringManager_CreateStringNode_0a130(self->context->env->stringManager, &name->Data[0], name->Size & 0x7FFFFFFFFFFFFFFFULL);
+        void* key = GASStringManager_CreateStringNode_0a130(((Struct_140dcdb40_env *)self->context->StringContext_pContext)->stringManager, &name->Data[0], name->Size & 0x7FFFFFFFFFFFFFFFULL);
         ++((Struct_140dcdb40_refObject*)key)->refCount;
         unsigned char* subobject = (unsigned char*)top + 0x20;
         void** vtable = *(void***)subobject;

@@ -1,23 +1,16 @@
 // SoundMessageStack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SoundMessageStack.h
 #include "types/SoundMessageStack.h"
+#include "types/BSGameSound.h"
 #include <windows.h>
 #include "mem_tag_scope_alloc_free.h"
 #include "types/Struct_140cd0040.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 namespace {
-// Struct_140cd50a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd50a0_unk00 {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_140cd50a0_unk00) == 0x38, "Struct_140cd50a0_unk00 layout");
-}
-namespace {
 // Struct_140cd50a0_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd50a0_pending {
-    Struct_140cd50a0_unk00* message;  // 00  src: GUESS (medium)
+    BSGameSound* message;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd50a0_pending) == 0x8, "Struct_140cd50a0_pending layout");
 }
@@ -45,14 +38,6 @@ struct PoolNode {
     }
     static void* operator new(unsigned long long n) { return MMAlloc19(n); }
 };
-}
-namespace {
-// Struct_140cd5210_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd5210_ref {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_140cd5210_ref) == 0xC, "Struct_140cd5210_ref layout");
 }
 namespace {
 // Struct_140cd5210_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -83,7 +68,7 @@ void SoundMessageStack::Push(void* pending__p) {
                 return;
             }
         } else {
-            pending->message->unk30 = self->top;
+            pending->message->soundMessageList.head = (BSSoundMessage *)self->top;
             void* entry = pending->message;  // src: GUESS (medium)
             ++*(unsigned*)self;
             self->top = entry;
@@ -122,13 +107,13 @@ long long SoundMessageStack::DrainPendingNodes() {
     Struct_140cd0040* head = (Struct_140cd0040*)SoundMessageStack_Pop(self);  // src: GUESS (medium) first node from the pool walk
     for (Struct_140cd0040* node = head; head; node = head) {  // src: GUESS (medium) current node
         if (node) {
-            Struct_140cd5210_ref* ref = (Struct_140cd5210_ref*)node->unk18;  // src: GUESS (medium) ref stored at node+0x18
+            NiRefObject* ref = (NiRefObject*)node->unk18;  // src: GUESS (medium) ref stored at node+0x18
             if (ref) {
                 long long refCopy = (long long)ref;  // src: GUESS (medium) local copy passed by address
                 _InterlockedIncrement((volatile long*)&ref->_refCount);
                 QueueNiRefObjectForDeferredRelease(&refCopy);
                 long long refOwned = refCopy;  // src: GUESS (low) copy taken after the call
-                if (refCopy && _InterlockedExchangeAdd((volatile long*)&((Struct_140cd5210_ref*)refCopy)->_refCount, -1) == 1)
+                if (refCopy && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refCopy)->_refCount, -1) == 1)
                     ((NiRefObject*)refOwned)->DeleteThis();
                 NiRefObject* ref2 = (NiRefObject*)node->unk18;  // src: GUESS (low) re-read of node+0x18
                 if (ref2) {

@@ -14,16 +14,6 @@
 #include "mem_tag_handle_ref_spin_guard.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1404aeaf0_t: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1404aeaf0_t {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x4];           // 08  src: GUESS (low) (field of BGSParticleObjectCloneTask)
-    unsigned int taskState;                 // 0C  src: GUESS (low) (field of BGSParticleObjectCloneTask)
-};
-static_assert(sizeof(Struct_1404aeaf0_t) == 0x10, "Struct_1404aeaf0_t layout");
-}
-
 struct BSTempEffect;
 struct TESObjectCELL;
 struct ProcessLists;
@@ -171,17 +161,17 @@ char* BSTempEffectParticle::Spawn(TESObjectCELL* self, float life /* src: GUESS 
     e->scale = scale;
     e->flags = flags;
     e->unkE8 = 1;
-    if (Struct_1404aeaf0_t* t = (Struct_1404aeaf0_t*)e->cloneTask) {  // src: GUESS (medium)
+    if (BGSParticleObjectCloneTask* t = (BGSParticleObjectCloneTask*)e->cloneTask) {  // src: GUESS (medium)
         ((void (*)(char*, u32, int))(*(const ParticleNumberOwner_vtbl**)((char*)t))->GiveBack)((char*)t, t->taskState, 0);  // class: GUESS (confidence: low) (placeholder: class not known)
-        if ((t = (Struct_1404aeaf0_t*)(char*)e->cloneTask) != 0) {
+        if ((t = (BGSParticleObjectCloneTask*)(char*)e->cloneTask) != 0) {
             e->cloneTask = 0;
-            long r = _InterlockedExchangeAdd((volatile long*)t->refCount, -1);  // src: GUESS (medium)
+            long r = _InterlockedExchangeAdd((volatile long*)&t->refCount, -1);  // src: GUESS (medium)
             if (r == 1) ((void (*)(char*, int))(*(const PolymorphicObject_vtbl**)((char*)t))->DeletingDtor)((char*)t, r);
         }
     }
     CloneTask* task = new CloneTask(e->modelName);  // src: GUESS (medium)
     NiPointer_BGSParticleObjectCloneTask_assign(&e->cloneTask, task);
-    *(u32*)&((BGSParticleObjectCloneTask*)(((BSTempEffectParticle*)e)->cloneTask))->cloneFlags = flags;
+    *(u32*)&((BSTempEffectParticle*)e)->cloneTask->cloneFlags = flags;
     e->unkE8 = 0;
     BSTempEffectParticle_CheckAttachParticleObject(e);
     ProcessLists_AddTempEffect(ProcessLists_pInstance, (BSTempEffect*)e);

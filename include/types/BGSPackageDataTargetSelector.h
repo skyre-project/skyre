@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSPackageDataPointerTemplate.h"
 
+struct PackageTarget;
 struct BGSPackageDataTargetSelector;
 
 struct TESFile;  // classhdr: method type
@@ -46,7 +47,7 @@ struct BGSPackageDataTargetSelector : public BGSPackageDataPointerTemplate {
     // flat union member was: const BGSPackageDataTargetSelector_vtbl* vtbl; // classhdr: vtable access
 
     void* unk08;                              // 08  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    void* target;                             // 10  // src: GUESS (confidence: high) (PackageTarget loaded by InternalLoad and compared by PackageTarget_Compare)
+    PackageTarget* target;                    // 10  // src: GUESS (confidence: high) (PackageTarget loaded by InternalLoad and compared by PackageTarget_Compare)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void InternalLoad(TESFile* apFile /* name src: FO4_PDB */); // sub_14044e470

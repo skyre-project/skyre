@@ -1,7 +1,5 @@
 // name: MovementAgent::GetTypeFromSaveType  // src: LE_MAP (matched by reading the code, confidence: high: looks the saved type byte up in the table of registered agent types)
-
-// Opaque_1412201b0_outValue: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412201b0_outValue;
+#include "types/BSFixedString.h"
 
 namespace {
 struct Struct_1412201b0_bucket;
@@ -34,7 +32,7 @@ extern "C" char* QRegisteredAgentTypesMap(void);  // 141220500
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* key, unsigned int n);  // 140ce2510
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
-extern "C" unsigned char sub_1412201b0(char key /* src: GUESS (medium) */, Opaque_1412201b0_outValue* outValue /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1412201b0(char key /* src: GUESS (medium) */, BSFixedString* outValue /* src: GUESS (medium) */) {
     char keyCopy = key;  // src: GUESS (medium)
     int keyHash;  // src: GUESS (medium)
     Struct_1412201b0_aiManager* aiManager = (Struct_1412201b0_aiManager*)QRegisteredAgentTypesMap();  // src: GUESS (low)

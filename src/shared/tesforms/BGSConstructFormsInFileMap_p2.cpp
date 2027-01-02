@@ -2,33 +2,21 @@
 // Layout: types/BGSConstructFormsInFileMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSConstructFormsInFileMap.cpp.
 #include "types/BGSConstructFormsInFileMap.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1401fa3f0.h"
 #include "types/TESForm.h"
 #include <stdint.h>
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_1401fa670_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fa670_node {
     unsigned char _pad_0[0x8];
-    unsigned char tableBody[0x4];           // 08  src: GUESS (low)
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    long long sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    long long buckets;  // 28  src: GUESS (low)
+    clib::BSTScatterTableBody tableBody;// 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fa670_node) == 0x30, "Struct_1401fa670_node layout");
-}
-namespace {
-// Struct_1401fa670_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401fa670_entry {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    long long cellsMap;                    // 08  src: GUESS (medium)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401fa670_entry) == 0x18, "Struct_1401fa670_entry layout");
 }
 namespace {
 // Struct_1401fa670_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -47,19 +35,6 @@ static_assert(sizeof(Struct_1401fa670_newEntry) == 0x40, "Struct_1401fa670_newEn
 }
 struct MemoryManager;
 struct TESWorldSpace;
-namespace {
-// Struct_1401fa670_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401fa670_newNode {
-    unsigned char _pad_0[0xC];
-    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
-    int lastFreeIndex;                          // 14  src: GUESS (medium)
-    void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    long long entries;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401fa670_newNode) == 0x30, "Struct_1401fa670_newNode layout");
-}
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
 extern "C" long long sub_1401f9880(void* self, TESWorldSpace* a2, unsigned int keyLo, unsigned int keyHi, void* form, int a6, int a7);
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* slot, void* out);
 extern "C" char DAT_1420791f0[];
@@ -78,12 +53,12 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
     long long target;  // src: GUESS (low) resolved entry payload
 
     if (!node) {
-        Struct_1401fa670_newNode* newNode = (Struct_1401fa670_newNode*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
+        clib::BSTScatterTable* newNode = (clib::BSTScatterTable*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (medium)
         slot = (long long)newNode;
         node = (Struct_1401fa670_node*)newNode;
         if (newNode) {
             (*(long long*)&newNode->capacity) = 0;
-            newNode->lastFreeIndex = 0;
+            newNode->good = 0;
             newNode->sentinel = g_BGSConstructFormsInFileMap_AddCellForm_data;
             newNode->entries = 0;
         } else {
@@ -94,19 +69,7 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
     key = form->formID;
     unsigned hashKey = key;  // src: GUESS (low)
     char* bucketBase = (char*)&node->tableBody;  // src: GUESS (low)
-    BSCRC32_CRC_4Bytes(&slot, key);
-    long long buckets = node->buckets;  // src: GUESS (medium) bucket array
-    Struct_1401fa670_entry* entry;  // src: GUESS (medium) chain walk cursor
-    if (buckets && (entry = (Struct_1401fa670_entry*)(buckets + 0x18LL * ((unsigned)slot & (node->capacity - 1))),
-                    entry->next)) {
-        while (entry->key != hashKey) {
-            entry = (Struct_1401fa670_entry*)entry->next;
-            if ((long long)entry == node->sentinel)
-                goto miss;
-        }
-        target = entry->cellsMap;
-    } else {
-    miss:
+    if (!hash_map::TableOf<uint32_t, long long>(node->tableBody).Find(key, target)) {
         Struct_1401fa670_newEntry* newEntry = (Struct_1401fa670_newEntry*)MemoryManager::Instance().Allocate(0x40, 0, 0);  // src: GUESS (medium)
         slot = (long long)newEntry;
         target = (long long)newEntry;

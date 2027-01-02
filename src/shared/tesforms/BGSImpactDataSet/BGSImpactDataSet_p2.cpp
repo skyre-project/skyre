@@ -6,22 +6,13 @@
 #include "types/BGSMaterialType.h"
 #include "types/BGSImpactData.h"
 #include "field_vcall_fixed_strings_ref.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141831938[];
 extern "C" char DAT_141831b18[];
 extern "C" char DAT_1417df548[];
 extern "C" void BGSImpactDataSet_ClearEntries(void*);  // 14031f380
 extern "C" void TESForm_dtor_e3350(TESForm* self);  // 1401e3350
-namespace {
-// Struct_14031e680_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14031e680_node {
-    long long materialType;                    // 00  src: GUESS (medium)
-    long long impactData;                    // 08  src: GUESS (medium)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14031e680_node) == 0x18, "Struct_14031e680_node layout");
-}
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
 
 // sub_14031e190  name: BGSImpactDataSet::~BGSImpactDataSet  // src: LE_MAP (??1BGSImpactDataSet@@UAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 8.1 above the next one)
 void BGSImpactDataSet::Destruct_14031e190() {
@@ -43,19 +34,6 @@ void BGSImpactDataSet::Destruct_14031e190() {
 BGSImpactData* BGSImpactDataSet::GetImpactData(BGSMaterialType* key /* src: GUESS (medium) */) {
     SKD_FN(14031e680);
     BGSImpactData* value = 0;  // src: GUESS (medium)
-    unsigned hash[2];  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(hash, (long long)key);
-    char* buckets = ((char*)this->impactMap.entries);  // src: GUESS (medium)
-    if (buckets) {
-        unsigned long long bucketIdx = (this->impactMap.capacity - 1U) & hash[0];  // src: GUESS (high)
-        Struct_14031e680_node* node = &((Struct_14031e680_node*)buckets)[bucketIdx];  // src: GUESS (medium)
-        if (node->next != 0) {
-            while (node->materialType != (long long)key) {
-                node = (Struct_14031e680_node*)node->next;
-                if ((long long*)node == ((long long*)this->impactMap.sentinel)) return nullptr;
-            }
-            value = (BGSImpactData*)node->impactData;
-        }
-    }
+    hash_map::TableOf<uint64_t, BGSImpactData*>(this->impactMap).GetAt((long long)key, value);
     return value;
 }

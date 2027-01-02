@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db3780: conditional refcounted-handle assign/dispatch on a1 (x-ref slot at +0x10, handle at +8).
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GASObjectInterface.h"
 #include "types/Struct_140d67a50.h"
@@ -36,15 +37,6 @@ struct Struct_140db3780_v22 {
     int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db3780_v22) == 0x14, "Struct_140db3780_v22 layout");
-}
-
-namespace {
-// Struct_140db3780_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db3780_v16 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db3780_v16) == 0x14, "Struct_140db3780_v16 layout");
 }
 
 namespace {
@@ -118,8 +110,8 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
             resultValue->payload = stringNode;
             result = (Struct_140db3780_result*)stringNode;
             ++stringNode->refCount;
-            Struct_140db3780_v16* nodeHandle = (Struct_140db3780_v16*)stringNode;
-            if (--nodeHandle->refCount == 0)
+            GASStringNode* nodeHandle = (GASStringNode*)stringNode;
+            if (--nodeHandle->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)nodeHandle);
         } else {
             GASValue* emptyResult = fnCall->Result;

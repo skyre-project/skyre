@@ -23,24 +23,6 @@ struct Struct_140788c60_DAT_1431e0b70 {
 static_assert(sizeof(Struct_140788c60_DAT_1431e0b70) == 0x8, "Struct_140788c60_DAT_1431e0b70 layout");
 }
 
-namespace {
-// Struct_140788c60_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140788c60_actor {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140788c60_actor) == 0x100, "Struct_140788c60_actor layout");
-}
-
-namespace {
-// Struct_140788c60_focusRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140788c60_focusRef {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140788c60_focusRef) == 0x1B, "Struct_140788c60_focusRef layout");
-}
-
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 struct BGSStoryTeller;
@@ -111,7 +93,7 @@ extern "C" void sub_140788c60(unsigned int actionType /* src: GUESS (low) */, TE
     RefGuard focusGuard;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&focusHandle, &focusGuard.p);  // src: GUESS (low)
 
-    Struct_140788c60_focusRef* focusRef = (Struct_140788c60_focusRef*)focusGuard.p;  // src: GUESS (medium) reference from focus handle
+    TESObjectREFR* focusRef = (TESObjectREFR*)focusGuard.p;  // src: GUESS (medium) reference from focus handle
     if (actionType == 8) {
         dialogueSubType = 0x63;
         if (focusRef) {
@@ -217,7 +199,7 @@ extern "C" void sub_140788c60(unsigned int actionType /* src: GUESS (low) */, TE
                                 Actor_RequestLOS(actor, g_pPlayer, 3)) {
                                 bool c = ((unsigned char (*)(char*))Actor_IsRunningRunOnce)(actor) != 0;
                                 if (!c && (!Actor_IsMoving(actor) || Actor_InitiateAvoidPackage(actor, g_pPlayer, fThreshold))) {
-                                    AIProcess* proc = (AIProcess*)((Struct_140788c60_actor*)actor)->currentProcess;  // src: GUESS (medium) actor process
+                                    AIProcess* proc = (AIProcess*)((Actor*)actor)->currentProcess;  // src: GUESS (medium) actor process
                                     AIProcess_SetHigh_PlayerActionReaction((char*)proc, (char*)(uintptr_t)actionType);
                                     AIProcess_SetPickNewIdle(proc, true);
                                     proc->SetupSpecialIdle((Actor*)actor, 0x40, 0, 1, 0, 0);

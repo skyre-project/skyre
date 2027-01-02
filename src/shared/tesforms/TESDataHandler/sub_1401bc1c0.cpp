@@ -19,6 +19,7 @@
 #include "types/TESWorldSpace.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 
 namespace {
 // Struct_1401bc1c0_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -173,9 +174,7 @@ struct Place {
 
     static __forceinline int CellCoordinate(float position) {
         constexpr int kCellShift = 12;  // a cell is 4096 units wide
-        float whole = (float)(int)position;
-        if (position - whole < 0.0f)
-            whole -= 1.0f;
+        float whole = RoundDown(position);
         return (int)whole >> kCellShift;
     }
     __forceinline TESObjectCELL* FindCell() const {

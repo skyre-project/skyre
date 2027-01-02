@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412c5c70: bnet::Mods::DeleteCollection callback setup and dispatch.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -16,15 +17,6 @@ struct Struct_1412c5c70_a1 {
     char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c5c70_a1) == 0x10, "Struct_1412c5c70_a1 layout");
-}
-
-namespace {
-// Struct_1412c5c70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c5c70_a3 {
-    unsigned char _pad_0[0x38];
-    char* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c5c70_a3) == 0x40, "Struct_1412c5c70_a3 layout");
 }
 
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
@@ -43,7 +35,7 @@ extern "C" char DAT_141ad4928[];
 extern "C" char DAT_141adfe50[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c5c70_a3* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     long long result = -1;
     long long out[2];
     void* callbackHolder[3];
@@ -82,10 +74,10 @@ extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = src->callbackImpl;
+    char* unk38 = (char *)src->impl;
     if (unk38) {
         (*(void (**)(char*, char))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)src);
-        src->callbackImpl = nullptr;
+        src->impl = nullptr;
     }
     return result;
 }

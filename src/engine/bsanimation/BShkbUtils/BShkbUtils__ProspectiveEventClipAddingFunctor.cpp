@@ -267,7 +267,7 @@ char BShkbUtils__ProspectiveEventClipAddingFunctor::AppendClipRecord(void* unuse
 }
 
 // sub_140be4090  name: BShkbUtils::ProspectiveEventClipAddingFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BShkbUtils::GraphInspectionFunctor; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// GraphInspectionFunctor scalar deleting dtor: set vtable, optionally free (size 0x20), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BShkbUtils__ProspectiveEventClipAddingFunctor* BShkbUtils__ProspectiveEventClipAddingFunctor::Destruct_140be4090(char flags /* src: GUESS (medium) */) {
     SKD_FN(140be4090);
     *(void**)this = BShkbUtils_GraphInspectionFunctor_vftable;

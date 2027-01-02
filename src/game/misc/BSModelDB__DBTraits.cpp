@@ -1,6 +1,7 @@
 // BSModelDB__DBTraits: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSModelDB__DBTraits.h
 #include "types/BSModelDB__DBTraits.h"
+#include "engine_views.h"
 #include "types/BSModelDB__BSModelProcessor.h"
 #include "types/NiNode.h"
 #include "types/IRendererResourceManager.h"
@@ -21,22 +22,6 @@ struct Struct_140fc86e0_vtbl {
     unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fc86e0_vtbl) == 0x8, "Struct_140fc86e0_vtbl layout");
-}
-namespace {
-// Struct_140fc86e0_oldOut: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fc86e0_oldOut {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140fc86e0_oldOut) == 0x10, "Struct_140fc86e0_oldOut layout");
-}
-namespace {
-// Struct_140fc86e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc86e0_node {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140fc86e0_node) == 0xC, "Struct_140fc86e0_node layout");
 }
 namespace {
 // Struct_140fc86e0_outNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -175,21 +160,9 @@ struct Struct_140fc8ac0_tlsBlock {
 static_assert(sizeof(Struct_140fc8ac0_tlsBlock) == 0x9E5, "Struct_140fc8ac0_tlsBlock layout");
 }
 namespace {
-struct Struct_140fc8ac0_refObj;
-}
-namespace {
-// Struct_140fc8ac0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc8ac0_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140fc8ac0_refObj) == 0x10, "Struct_140fc8ac0_refObj layout");
-}
-namespace {
 // Struct_140fc8ac0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc8ac0_slot {
-    Struct_140fc8ac0_refObj* model;  // 00  src: GUESS (medium)
+    CountedObject* model;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc8ac0_slot) == 0x8, "Struct_140fc8ac0_slot layout");
 }
@@ -237,10 +210,10 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
     }
 
     if (loaded) {
-        Struct_140fc86e0_node* node = nullptr;  // src: GUESS (medium)
+        NiNode* node = nullptr;  // src: GUESS (medium)
         if (stream.count != 0 && stream.objects[0] != nullptr) {
             NiObject* first = (NiObject*)stream.objects[0];  // src: GUESS (medium)
-            node = (Struct_140fc86e0_node*)first->AsNode();
+            node = first->AsNode();
         }
 
         if (!node) {
@@ -254,7 +227,7 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
                          item->AsGeometry() ||
                          item->AsNiGeometry())) {
                         if (!node) {
-                            node = (Struct_140fc86e0_node*)(new Node());
+                            node = (NiNode*)(new Node());
                         }
                         ((void (*)(void*, unsigned int, void*))(*(const NiNode_vtbl**)node)->SetAt2)(node, idx++, item);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
@@ -269,7 +242,7 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
                 _InterlockedIncrement((volatile long*)&node->_refCount);
                 outNode->node = node;
                 if (oldOut) {
-                    if (_InterlockedExchangeAdd((volatile long*)((Struct_140fc86e0_oldOut*)oldOut)->_refCount, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((NiNode*)oldOut)->_refCount, -1) == 1) {
                         ((NiRefObject*)oldOut)->DeleteThis();
                     }
                 }
@@ -313,7 +286,7 @@ bool BSModelDB__DBTraits::IsReleasable(long long, void* slot__p) {
     Struct_140fc8ac0_tlsBlock* tlsBlock = (Struct_140fc8ac0_tlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium) (per-thread TLS block)
     if (tlsBlock->isReleaseForced)  // per-thread flag byte
         return true;
-    Struct_140fc8ac0_refObj* refObj = slot->model;  // src: GUESS (medium) (object held by slot)
+    CountedObject* refObj = slot->model;  // src: GUESS (medium) (object held by slot)
     if (!refObj)
         return true;
     return refObj->refCount == 1;  // refcount == 1

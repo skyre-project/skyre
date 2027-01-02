@@ -105,7 +105,7 @@ struct LockpickingMenu : public IMenu, public MenuEventHandler, public BSTEventS
     SKD_METHOD LockpickingMenu* Construct();            // sub_14094ce20
     SKD_METHOD unsigned int ProcessMessage_14094d350(UIMessage* message /* src: GUESS (medium) */); // sub_14094d350
     SKD_METHOD void* PostDisplay_14094d580();           // sub_14094d580
-    virtual SKD_METHOD BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) override; // base BSTEventSink<MenuOpenCloseEvent> at 40, slot 001  sub_14094d5d0
+    virtual __declspec(noinline) BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) override; // base BSTEventSink<MenuOpenCloseEvent> at 40, slot 001  sub_14094d5d0
     SKD_METHOD bool CanProcess(char* event /* src: GUESS (medium) */);           // sub_14094d640
     SKD_METHOD char HandleEvent(ButtonEvent* event /* src: GUESS (high) */);             // sub_14094d700
     SKD_METHOD char HandleEvent(char* ref /* src: GUESS (low) */);       // sub_14094d7d0

@@ -183,14 +183,6 @@ struct InnerTagScope {
 };
 }
 namespace {
-// Struct_140cdbd80_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cdbd80_stream {
-    unsigned char _pad_0[0x8];
-    unsigned int totalSize;  // 08  src: GUESS (low) (field of BSResource__AsyncStream)
-};
-static_assert(sizeof(Struct_140cdbd80_stream) == 0xC, "Struct_140cdbd80_stream layout");
-}
-namespace {
 // Struct_140cdbd80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdbd80_self {
     unsigned char _pad_0[0xF];
@@ -201,14 +193,6 @@ struct Struct_140cdbd80_self {
     unsigned int bufferSize;  // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdbd80_self) == 0xA0, "Struct_140cdbd80_self layout");
-}
-namespace {
-// Struct_140cdbd80_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cdbd80_s {
-    unsigned char _pad_0[0x10];
-    unsigned char flags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSResource__AsyncStream)
-};
-static_assert(sizeof(Struct_140cdbd80_s) == 0x18, "Struct_140cdbd80_s layout");
 }
 extern "C" unsigned int _tls_index;
 // 140cdca30
@@ -441,7 +425,7 @@ LABEL_9: {
 }
 
 // sub_140cdc8e0  name: BSXAudio2DataSrc::~BSXAudio2DataSrc  // src: COMMONLIB (vtable slot 0x0: ~BSXAudio2DataSrc() override)
-// sub_140cdc8e0: deleting-dtor style - base cleanup, optional sized free (size 0xC0) when flag bit0 set; returns this
+// sub_140cdc8e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSXAudio2DataSrc* BSXAudio2DataSrc::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140cdc8e0);
     this->Destruct();
@@ -507,7 +491,7 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
     AutoMemContext tagScope(MC_AUDIO_VOICE);  // src: GUESS (medium)
     bool result = true;  // src: GUESS (medium)
 
-    Struct_140cdbd80_stream* stream = (Struct_140cdbd80_stream*)self->requests.unk08;  // src: GUESS (medium)
+    BSResource__AsyncStream* stream = (BSResource__AsyncStream*)self->requests.unk08;  // src: GUESS (medium)
     unsigned int dataSize = *(unsigned int*)&self->destroyCallbackContext;  // src: GUESS (high)
     if (dataSize < stream->totalSize) {
         self->requests.unk04 &= ~0x01000000u;
@@ -563,11 +547,11 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
 
 done:
     if ((((Struct_140cdbd80_self*)self)->shouldCloseStream & 1) != 0) {
-        Struct_140cdbd80_s* s = (Struct_140cdbd80_s*)self->requests.unk08;  // src: GUESS (medium)
+        BSResource__AsyncStream* s = (BSResource__AsyncStream*)self->requests.unk08;  // src: GUESS (medium)
         _m_prefetchw(&s->flags);
         long oldVal;  // src: GUESS (medium)
         do {
-            oldVal = *(volatile long*)s->flags;
+            oldVal = *(volatile long*)&s->flags;
         } while (_InterlockedCompareExchange((volatile long*)&s->flags, oldVal & ~0xE, oldVal) != oldVal);
 
         ((BSResource__StreamBase*)s)->DoClose();
@@ -607,8 +591,7 @@ uint32_t BSXAudio2DataSrc::SamplesToMilliseconds(uint32_t value /* src: GUESS (l
 uint32_t BSXAudio2DataSrc::MillisecondsToSamples(uint32_t sampleRate /* src: GUESS (medium) */) {
     SKD_FN(140cdc280);
     const Struct_140cdc280_a1* source = (const Struct_140cdc280_a1*)this;
-    uint32_t v = (const uint32_t)source->sampleRate;
-    return (uint32_t)(uint64_t)((float)(uint64_t)v * 0.001f * (float)(uint64_t)sampleRate);
+    return (uint32_t)((float)source->sampleRate * 0.001f * (float)sampleRate);
 }
 
 // sub_140cdc3d0  name: BSXAudio2DataSrc::TestReadFromStream  // src: LE_MAP (?TestReadFromStream@BSXAudio2DataSrc@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

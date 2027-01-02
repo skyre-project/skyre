@@ -5,6 +5,7 @@
 // if flagged, else a 3x3 grid of cells), filtered by flag bit 0x20, then the owners looked up by id and added when
 // their bounds overlap. Returns true when something was found.
 #include "types/BSNavmesh.h"
+#include "types/NavMeshArray.h"
 #include "types/BSNavmeshInfo.h"
 #include "polymorphic_object.h"
 #include "placeholder_slots.h"
@@ -32,22 +33,6 @@ struct Struct_relRef8_a0 {
 }
 
 namespace {
-// Struct_TESObjectCELL_navMeshes: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_TESObjectCELL_navMeshes {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-}
-
-namespace {
-// Struct_1404dbef0_ent: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404dbef0_ent {
-    unsigned char _pad_0[0x22];
-    unsigned short adjacentMeshCount;  // 22  src: GUESS (low) (field of BSNavmeshInfo)
-};
-}
-
-namespace {
 // Struct_1404dbef0_cp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dbef0_cp {
     char* unk00;  // 00
@@ -69,16 +54,6 @@ static_assert(sizeof(Struct_1404dbef0_v71) == 0x34, "Struct_1404dbef0_v71 layout
 }
 
 namespace {
-// Struct_1404dbef0_v72: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSNavmesh, field names from there)
-struct Struct_1404dbef0_v72 {
-    char* unk00;                        // 00
-    int _refCount;                          // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404dbef0_v72) == 0x10, "Struct_1404dbef0_v72 layout");
-}
-
-namespace {
 // Struct_1404dbef0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404dbef0_n {
     unsigned char _pad_0[0x8];
@@ -86,15 +61,6 @@ struct Struct_1404dbef0_n {
     char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404dbef0_n) == 0x18, "Struct_1404dbef0_n layout");
-}
-
-namespace {
-// Struct_1404dbef0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404dbef0_val {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1404dbef0_val) == 0x14, "Struct_1404dbef0_val layout");
 }
 
 // Opaque_1404dbef0_tmp1: an object the code only passes on; src: SHAPE (class not known)
@@ -119,18 +85,6 @@ struct Struct_1404dbef0_slot {
     void* slotObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dbef0_slot) == 0x8, "Struct_1404dbef0_slot layout");
-}
-
-namespace {
-// Struct_1404dbef0_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404dbef0_d {
-    unsigned char _pad_0[0x18];
-    void* adjacentMeshes;  // 18  src: GUESS (low) (field of BSNavmeshInfo)
-    unsigned char _pad_20[0x2];
-    unsigned short adjacentMeshCount;  // 22  src: GUESS (low) (field of BSNavmeshInfo)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1404dbef0_d) == 0x28, "Struct_1404dbef0_d layout");
 }
 
 namespace {
@@ -223,7 +177,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
 
     bool found;
     if (findOne) {
-        Struct_1404dbef0_v72* navMesh = 0;
+        BSNavmesh* navMesh = 0;
         found = BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)pos) && BSPathingLocation_GetNavMesh((char*)pos, (void**)&navMesh) && BSNavmesh_QNavmeshInfo((char*)navMesh) &&
                 BSScrapArray_Insert_df180((char*)scrap, (void**)&navMesh) != 0xFFFFFFFFu;
         if (navMesh && _InterlockedDecrement((volatile long*)&navMesh->_refCount) == 0)
@@ -264,7 +218,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                     if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, bmin, bmax, qmin, qmax)) {
                         TESWorldSpace* cells = TESObjectCELL_GetWorldSpace(world);
                         unsigned key = ((unsigned)((int)(short)gx) << 16) | (unsigned short)gy;
-                        Struct_1404dbef0_val* val = 0;
+                        TESObjectCELL* val = 0;
                         {
                             ReadLockGuard g(CellMapLock);
                             unsigned h;
@@ -275,7 +229,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                 bool end = n->next == 0;
                                 while (!end) {
                                     if (*(unsigned*)n == key) {
-                                        val = (Struct_1404dbef0_val*)n->cell;
+                                        val = (TESObjectCELL*)n->cell;
                                         break;
                                     }
                                     n = (Struct_1404dbef0_n*)n->next;
@@ -305,7 +259,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                 if (!TESObjectCELL_GetNavMeshArray(ent))
                     continue;
                 unsigned j = 0;
-                if (!(((Struct_TESObjectCELL_navMeshes*)(TESObjectCELL_GetNavMeshArray(ent)))->unk10))
+                if (!(((NavMeshArray*)(TESObjectCELL_GetNavMeshArray(ent)))->navMeshes.size))
                     continue;
                 do {
                     Opaque_1404dbef0_tmp1* tmp1;
@@ -340,7 +294,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                         relRef30((char*)tmp2);
                     }
                     ++j;
-                } while (j < ((Struct_TESObjectCELL_navMeshes*)(TESObjectCELL_GetNavMeshArray(ent)))->unk10);
+                } while (j < ((NavMeshArray*)(TESObjectCELL_GetNavMeshArray(ent)))->navMeshes.size);
             }
         }
         if (arr.buf) {
@@ -358,10 +312,10 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
         char* ent = ((char**)scrap->entries)[idx];
         if (ent)
             _InterlockedIncrement((volatile long*)&((TESForm*)ent)->sourceFiles.array);
-        unsigned short n = ((Struct_1404dbef0_ent*)(BSNavmesh_QNavmeshInfo(ent)))->adjacentMeshCount;
+        unsigned short n = ((BSNavmeshInfo*)(BSNavmesh_QNavmeshInfo(ent)))->adjacentMeshCount;
         for (unsigned short k = 0; k < n; ++k) {
             char* mgr = BSNavmeshInfoMap_pInstance;
-            Struct_1404dbef0_d* d = (Struct_1404dbef0_d*)BSNavmesh_QNavmeshInfo(ent);
+            BSNavmeshInfo* d = (BSNavmeshInfo*)BSNavmesh_QNavmeshInfo(ent);
             unsigned id = 0;
             if (d->adjacentMeshes && k < d->adjacentMeshCount)
                 id = ((unsigned int*)d->adjacentMeshes)[k];

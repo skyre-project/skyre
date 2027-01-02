@@ -2,6 +2,7 @@
 // Layout: types/BSShadowLight.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSShadowLight.cpp.
 #include "types/NiAVObject.h"
+#include "types/_nested.h"
 #include "types/BSCullingProcess.h"
 #include "ref_release.h"
 #include "ni_math.h"
@@ -20,14 +21,6 @@
 #include "global_names.h"  // global names
 #include "types/Struct_g_pElem_el.h"
 #include "types/NiAlphaAccumulator.h"
-
-namespace {
-// Struct_14155c750_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14155c750_base {
-    unsigned char _pad_0[0xE0];
-    void* cullingProcess;  // E0  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14155ca00_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -104,18 +97,6 @@ static_assert(sizeof(Struct_14155ca00_unk1A0) == 0x178, "Struct_14155ca00_unk1A0
 }
 
 namespace {
-// Struct_14155d110_unk1A8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14155d110_unk1A8 {
-    unsigned char _pad_0[0x12C];
-    char drawDecals;                        // 12C  src: GUESS (low) (field of BSShaderAccumulator)
-    char drawBlendedDecals;                        // 12D  src: GUESS (low) (field of BSShaderAccumulator)
-    unsigned char _pad_12E[0x22];
-    int renderMode;  // 150  src: GUESS (low) (field of BSShaderAccumulator)
-};
-static_assert(sizeof(Struct_14155d110_unk1A8) == 0x154, "Struct_14155d110_unk1A8 layout");
-}
-
-namespace {
 // Struct_14155cea0_cullState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155cea0_cullState {
     unsigned char _pad_0[0xAC];
@@ -174,14 +155,6 @@ struct Struct_14155cea0_sceneNode {
 static_assert(sizeof(Struct_14155cea0_sceneNode) == 0x20, "Struct_14155cea0_sceneNode layout");
 }
 
-namespace {
-// Struct_14155d110_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14155d110_obj {
-    unsigned char _pad_0[0x148];
-    long long activeShadowSceneNode;  // 148  src: GUESS (low) (field of BSShaderAccumulator)
-};
-static_assert(sizeof(Struct_14155d110_obj) == 0x150, "Struct_14155d110_obj layout");
-}
 typedef void (*VFv)(void*);
 typedef void (*VFi)(void*, int);
 extern "C" unsigned DAT_1420d8ff8;
@@ -379,14 +352,14 @@ void BSShadowLight::ClearShadowMapData(unsigned idx /* src: GUESS (medium) */) {
             if (_InterlockedExchangeAdd((long*)(refObj + 1), -1) == 1) ((NiRefObject*)refObj)->DeleteThis();
         }
         char* base = (char*)this->shadowMapDataList.data;  // src: GUESS (medium) (array base, reloaded after release call)
-        refObj = *(long long**)&((Struct_14155c750_base*)((char*)base + entryOffset))->cullingProcess;
+        refObj = *(long long**)&((clib::BSShadowLight__ShadowMapData*)((char*)base + entryOffset))->cullingProcess;
         if (refObj != (long long*)this->cullingProcess) {
             if (refObj != 0) {
                 // vtable slot 0x15 (offset 0xA8): deactivate the held object
                 ((BSCullingProcess*)refObj)->vecDelDtor_15(1);  // class: GUESS (confidence: medium) (read, not recorded)
                 base = (char*)this->shadowMapDataList.data;
             }
-            *(long long*)&((Struct_14155c750_base*)((char*)base + entryOffset))->cullingProcess = 0;
+            *(long long*)&((clib::BSShadowLight__ShadowMapData*)((char*)base + entryOffset))->cullingProcess = 0;
         }
     }
 }
@@ -559,7 +532,7 @@ void BSShadowLight::UpdateShadowSlots() {
     {
         Struct_14155d110_slot* slot = (Struct_14155d110_slot*)&((Struct_14155d110_this_el*)this)[(size_t)i];  // src: GUESS (medium)
         slot->isEnabled = 1;
-        Struct_14155d110_obj* obj = (Struct_14155d110_obj*)slot->accumulator;  // src: GUESS (low)
+        BSShaderAccumulator* obj = (BSShaderAccumulator*)slot->accumulator;  // src: GUESS (low)
         if (!obj) {
             volatile int* created = (volatile int*)MemoryManager::Instance().Allocate(0x180, 0, 0);  // src: GUESS (medium)
             if (created)
@@ -572,12 +545,12 @@ void BSShadowLight::UpdateShadowSlots() {
                 if (prev && _InterlockedExchangeAdd((volatile long*)&prev->_refCount, -1) == 1)
                     prev->DeleteThis();
             }
-            ((Struct_14155d110_unk1A8*)slot->accumulator)->renderMode = 0xE;
-            ((Struct_14155d110_unk1A8*)slot->accumulator)->drawDecals = 0;
-            ((Struct_14155d110_unk1A8*)slot->accumulator)->drawBlendedDecals = 1;
-            obj = (Struct_14155d110_obj*)slot->accumulator;
+            ((BSShaderAccumulator*)slot->accumulator)->renderMode = 0xE;
+            ((BSShaderAccumulator*)slot->accumulator)->drawDecals = 0;
+            ((BSShaderAccumulator*)slot->accumulator)->drawBlendedDecals = 1;
+            obj = (BSShaderAccumulator*)slot->accumulator;
         }
-        obj->activeShadowSceneNode = (*(long long*)&g_pMainShadowSceneNode);
+        obj->activeShadowSceneNode = (ShadowSceneNode *)(*(long long*)&g_pMainShadowSceneNode);
         BSShaderAccumulator* current = (BSShaderAccumulator*)slot->accumulator;  // src: GUESS (medium)
         if (current)
             BSShaderAccumulator_AccumulateSceneGraph(current, *(void**)&((Struct_g_pElem_el*)g_pElem)[(size_t)i].unk08, 0);

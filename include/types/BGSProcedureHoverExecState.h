@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BGSTypedItem.h"
 
+struct PathingRequest;
 struct BGSProcedureHoverExecState;
 
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -41,7 +42,7 @@ struct BGSProcedureHoverExecState : public BGSTypedItem {
     // flat union member was: const BGSProcedureHoverExecState_vtbl* vtbl;  // classhdr: vtable access
 
     void* targetLocation;                     // 08  // src: FO4_PDB +0x8 (old: unk08)
-    void* pathRequest;                        // 10  // src: FO4_PDB +0x10 (old: unk10)
+    PathingRequest* pathRequest;              // 10  // src: FO4_PDB +0x10 (old: unk10)  // type src: FO4_PDB
     uint8_t hasPathingRequest;                // 18  std::uint8_t  // src: FO4_PDB +0x18 (old: unk18)
     unsigned char _pad_19[0x7];
 

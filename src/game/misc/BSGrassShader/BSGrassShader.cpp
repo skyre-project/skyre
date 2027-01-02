@@ -55,15 +55,6 @@ struct Opaque_141522870_res1;
 struct Opaque_141522870_res2;
 
 namespace {
-// Struct_141522520_texHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141522520_texHolder {
-    unsigned char _pad_0[0x10];
-    void* resourceView;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141522520_texHolder) == 0x18, "Struct_141522520_texHolder layout");
-}
-
-namespace {
 // Struct_141522870_srcA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141522870_srcA {
     unsigned long long unk00;           // 00
@@ -154,14 +145,6 @@ struct D3D11MappedSubresource {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_141522810_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141522810_p {
-    unsigned char _pad_0[0x10];
-    void* resourceView;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141522810_p) == 0x18, "Struct_141522810_p layout");
-}
 extern "C" uint32_t DAT_1420cfcbc;
 extern "C" void* DAT_1420cfd40;
 
@@ -268,7 +251,7 @@ unsigned int BSGrassShader::SetupTechnique_141522520(unsigned int techniqueId /*
             g_BSGraphics_Renderer_Init_07b70_int = dirtyFlags;
         }
     } else {
-        Struct_141522520_texHolder* texHolder = (Struct_141522520_texHolder*)(*(char**)&g_pNiSourceTexture_6->rendererTexture);  // src: GUESS (low) (holder of the fallback texture)
+        BSGraphics__Texture* texHolder = g_pNiSourceTexture_6->rendererTexture;  // src: GUESS (low) (holder of the fallback texture)
         void* texture = texHolder ? texHolder->resourceView : nullptr;  // src: GUESS (medium) (texture bound to the sampler slot)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != texture) {
             g_BSGraphics_Renderer_Init_07b70_ptr_2 = texture;
@@ -536,7 +519,7 @@ BSGrassShader* BSGrassShader::DeletingDtor(unsigned int deleteFlag /* src: GUESS
 void BSGrassShader::SetupMaterial_141522810(BSLightingShaderMaterialBase* material /* src: GUESS (high) */) {
     SKD_FN(141522810);
     (void)((void*)this);
-    Struct_141522810_p* p = (Struct_141522810_p*)((NiSourceTexture*)(*(void**)&material->diffuseTexture))->rendererTexture;
+    BSGraphics__Texture* p = ((NiSourceTexture*)(*(void**)&material->diffuseTexture))->rendererTexture;
     void* val = p ? p->resourceView : nullptr;
     if (g_BSGraphics_Renderer_Init_07b70_ptr != val) {
         (*(uint32_t*)&g_BSGraphics_Renderer_Init_07b70_index) |= 1u;

@@ -5,14 +5,6 @@
 #include <stdint.h>
 #include "mem_alloc_free_tag_sized_delete.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_140fcc280_rec_2: the part of an object this function uses; src: SHAPE (a view, used as BSCurrent::ActionArray by the code it comes from or goes to, field names from there)
-struct Struct_140fcc280_rec_2 {
-    unsigned char _pad_0[0xC];
-    unsigned char effectiveSize[0x4];  // 0C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fcc280_rec_2) == 0x10, "Struct_140fcc280_rec_2 layout");
-}
 struct MemoryManager;
 extern "C" int DAT_1420cf6a8;
 // Opaque_140fcc500_block: an object the code only passes on; src: SHAPE (class not known)
@@ -24,7 +16,7 @@ void* BSCurrent__ActionArray::ActionArray(int index /* src: GUESS (medium) */) {
     BSCurrent__ActionArray* rec /* src: GUESS (medium) */ = this;
     rec->buffer = 0;
     int id = index + BSCurrent_Action_Size;  // src: GUESS (medium) (base offset plus index)
-    *(unsigned long long*)((Struct_140fcc280_rec_2*)rec)->effectiveSize = 0;
+    *(unsigned long long*)&rec->effectiveSize = 0;
     rec->bufferSize = id;
     unsigned int allocSize = 0x10 * (unsigned int)id;  // src: GUESS (medium) (16 bytes per entry)
     rec->buffer = MemoryManager::Instance().Allocate(allocSize, 0x10u, true);  // src: GUESS (low)

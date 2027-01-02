@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESTopicInfo.cpp.
 #include "mem_context.h"
 #include "types/TESObjectREFR.h"
+#include "engine_views.h"
 #include "types/TESCondition.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -26,6 +27,7 @@
 #include <stdlib.h>
 #include <errno.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/MenuTopicManager.h"
 #include "free_global_block.h"
@@ -85,30 +87,12 @@ static_assert(sizeof(Struct_1403f28a0_lookupForm) == 0x38, "Struct_1403f28a0_loo
 }
 
 namespace {
-// Struct_1403f28a0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f28a0_DAT_143230778 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f28a0_DAT_143230778) == 0xC0, "Struct_1403f28a0_DAT_143230778 layout");
-}
-
-namespace {
 // Struct_1403f2a70_condParams: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f2a70_condParams {
     unsigned char _pad_0[0x10];
     char* ownerQuest;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f2a70_condParams) == 0x18, "Struct_1403f2a70_condParams layout");
-}
-
-namespace {
-// Struct_1403f2bb0_taskCb: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f2bb0_taskCb {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f2bb0_taskCb) == 0xC, "Struct_1403f2bb0_taskCb layout");
 }
 
 namespace {
@@ -142,23 +126,6 @@ struct Struct_1403f42b0_entries {
 static_assert(sizeof(Struct_1403f42b0_entries) == 0x18, "Struct_1403f42b0_entries layout");
 }
 
-namespace {
-// Struct_1403f5740_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f5740_this {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f5740_this) == 0x10, "Struct_1403f5740_this layout");
-}
-
-namespace {
-// Struct_1403f2bb0_callbackRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f2bb0_callbackRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f2bb0_callbackRef) == 0xC, "Struct_1403f2bb0_callbackRef layout");
-}
 
 namespace {
 // Struct_1403f4130_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -214,14 +181,6 @@ struct Struct_1403f2930_node {
 static_assert(sizeof(Struct_1403f2930_node) == 0x18, "Struct_1403f2930_node layout");
 }
 
-namespace {
-// Struct_1403f5740_nextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f5740_nextNode {
-    unsigned char _pad_0[0x10];
-    double next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f5740_nextNode) == 0x18, "Struct_1403f5740_nextNode layout");
-}
 namespace {
 struct BSStr {
     char* data;
@@ -475,31 +434,6 @@ struct Struct_1403f44a0_sub {
 static_assert(sizeof(Struct_1403f44a0_sub) == 0x10, "Struct_1403f44a0_sub layout");
 }
 namespace {
-// Struct_1403f5850_bytes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f5850_bytes {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f5850_bytes) == 0x10, "Struct_1403f5850_bytes layout");
-}
-namespace {
-struct HNode {
-    unsigned long long key;
-    unsigned long long val;
-    HNode* next;
-};
-
-}
-namespace {
-// Struct_1405ed570_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ed570_entry {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long mappedEntry;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ed570_entry) == 0x18, "Struct_1405ed570_entry layout");
-}
-namespace {
 struct LockGuard_1405ed570 {
     DWORD* p;
     ~LockGuard_1405ed570() {
@@ -630,7 +564,7 @@ long long TESTopicInfo::GetFavorSkillBonus() {
                 bonus = ((Struct_1403f28a0_lookupForm*)lookupForm)->skillBonus;
         }
     label9: {
-        ActorValueOwner* subObj = (ActorValueOwner*)((Struct_1403f28a0_DAT_143230778*)g_pPlayer)->actorValueOwner;  // src: GUESS (low)
+        ActorValueOwner* subObj = &static_cast<ActorValueOwner&>(*((Actor*)g_pPlayer));  // src: GUESS (low)
         float scale = subObj->GetActorValue(0x11);  // src: GUESS (low)
         float bonusF = (float)(unsigned int)bonus;  // src: GUESS (low)
         return AiFormulas_ApplySpeechCraftFavorModifier(bonusF, scale);
@@ -732,7 +666,7 @@ bool TESTopicInfo::EvaluateConditions(char* pout /* src: GUESS (low) */, Actor* 
 // it with sub_14075c2c0. All intrusive refs are released (topic +0x28/+0x20; callback NiRef +8).
 void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaque_1403f2bb0_topicKey* topicKey /* src: GUESS (low) */, char background /* src: GUESS (medium) */) {
     SKD_FN(1403f2bb0);
-    Struct_1403f2bb0_callbackRef* callbackRef = 0;  // src: GUESS (medium)
+    CountedObject* callbackRef = 0;  // src: GUESS (medium)
     long long topic = 0;  // src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer(topicKey, &topic);
     if (topic != 0) {
@@ -748,9 +682,9 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             AutoMemContext tag(MC_GAME_MISC);
             void** taskCb = (void**)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (low)
             if (taskCb != 0) {
-                ((Struct_1403f2bb0_taskCb*)taskCb)->refCount = 0;
+                ((CountedObject*)taskCb)->refCount = 0;
                 *taskCb = vtbl_141863be8;
-                callbackRef = (Struct_1403f2bb0_callbackRef*)taskCb;
+                callbackRef = (CountedObject*)taskCb;
             }
             if (callbackRef) _InterlockedExchangeAdd((long*)&callbackRef->refCount, 1);
             unsigned formId = this->formID;  // src: GUESS (low)
@@ -885,7 +819,6 @@ struct ScatterTable403f4130 {
 }
 
 // sub_1403f4130  name: TESTopicInfo::ClearResponseData  // src: GUESS (confidence: medium) (clears counted 0x18-byte array at +0x20, destroys live payloads, frees via MemoryManager::Deallocate)
-// sub_1403f4130: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403f4130 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1403f47b0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
@@ -979,7 +912,6 @@ struct ScatterTable403f4370 {
 }
 
 // sub_1403f4370  name: TESTopicInfo::ClearEntryArray  // src: GUESS (confidence: medium) (destroys each element's payload, frees storage via MemoryManager::Deallocate, zeroes count and heade)
-// sub_1403f4370: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403f4370 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1403f47e0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
@@ -994,72 +926,15 @@ void TESTopicInfo::ClearEntryArray_1403f4370() noexcept {
 TESTopicKeyEntry* TESTopicInfo::sub_1403f4a40() {
     SKD_FN(1403f4a40);
     TESTopicKeyEntry* result = 0;  // src: GUESS (medium) (returned when key is absent)
-    unsigned hash;  // src: GUESS (medium) (hash of key, from sub_140ce25f0)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
-    if (g_TESTopicInfo_KillSDM_ptr) {
-        Struct_1403f4a40_node* node = &((Struct_1403f4a40_node*)g_TESTopicInfo_KillSDM_ptr)[(hash & (g_TESTopicInfo_KillSDM_qword - 1))];  // bucket node, 0x18 bytes each (src: GUESS (low))
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_1403f4a40_node*)node->next;  // follow chain link
-                if (node == g_TESTopic_RebuildRandomizedChainList_pBucketEntry)
-                    return nullptr;
-            }
-            return (TESTopicKeyEntry*)node->linkedTopics;
-        }
-    }
+    hash_map::TableOf<uint64_t, TESTopicKeyEntry*>(*(const clib::BSTScatterTableBody*)&g_TESTopicInfo_Load_data).GetAt((unsigned long long)this, result);
     return result;
 }
 
 // sub_1403f5740  name: TESTopicInfo::RemoveDataInfo  // src: GUESS (confidence: medium) (hashes 64-bit key, unlinks matching node from bucket chain in self->dataInfo, decrements count, retu)
 // Hash-table find-and-remove: unlink node matching *key from bucket chain; returns 1 if removed.
-unsigned int TESTopicInfo::RemoveDataInfo(unsigned long long* key /* src: GUESS (medium) */) {
+bool TESTopicInfo::RemoveDataInfo(unsigned long long* key /* src: GUESS (medium) */) {
     SKD_FN(1403f5740);
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, *key);
-    unsigned char removed = 0;  // src: GUESS (medium)
-    char* bucketArray = (char*)this->dataInfo;  // src: GUESS (medium)
-    if (bucketArray) {
-        // bucket count is stored at 0x0C; mask the hash into range
-        unsigned long long bucketIndex = (unsigned long long)(((Struct_1403f5740_this*)this)->capacity - 1) & hash;  // src: GUESS (medium)
-        Struct_1403f4a40_node* node = &((Struct_1403f4a40_node*)bucketArray)[bucketIndex];  // src: GUESS (medium)
-        if (node->next) {
-            unsigned long long keyValue = *key;  // src: GUESS (medium)
-            Struct_1403f4a40_node* prevNode = 0;  // src: GUESS (medium)
-            for (;;) {
-                char** nextSlot = (char**)&node->next;  // src: GUESS (medium)
-                if (node->key == keyValue)
-                    break;
-                prevNode = node;
-                node = (Struct_1403f4a40_node*)*nextSlot;
-                // 0x18 holds the chain sentinel; reaching it means no match
-                if ((char*)node == *(char**)&this->inGameFormFlags)
-                    return 0;
-            }
-            char** nextSlot = (char**)&node->next;  // src: GUESS (medium)
-            Struct_1403f5740_nextNode* nextNode = (Struct_1403f5740_nextNode*)*nextSlot;  // src: GUESS (medium)
-            removed = 1;
-            if ((char*)nextNode == *(char**)&this->inGameFormFlags) {
-                if (prevNode)
-                    prevNode->next = *(char**)&this->inGameFormFlags;
-                *nextSlot = 0;
-            } else {
-                *nextSlot = 0;
-                if (nextNode) {
-                    _mm_storeu_ps((float*)node, _mm_loadu_ps((float*)nextNode));
-                    *(double*)&node->next = nextNode->next;
-                } else {
-                    node->key = 0;
-                    node->linkedTopics = 0;
-                    node->next = 0;
-                    *_errno() = 0x16;
-                    _invalid_parameter_noinfo();
-                }
-                *(unsigned long long*)&nextNode->next = 0;
-            }
-            ++*(int*)&this->formFlags;
-        }
-    }
-    return (unsigned char)(removed);
+    return hash_map::TableOf<uint64_t, uint64_t>(*(clib::BSTScatterTable*)this).RemoveAt(*key);
 }
 
 // sub_1403f5a10  name: TESTopicInfo::SetSpeaker  // src: GUESS (confidence: high) (stores or removes this info's actor base in the speaker map, called for ANAM; LE and FO4 name)
@@ -1369,55 +1244,10 @@ void TESTopicInfo::ReleaseOwnedRefs() {
 }
 
 // sub_1403f5850  name: TESTopicInfo::Erase  // src: GUESS (confidence: medium) (hashes key to bucket, unlinks node from chain, decrements count, returns removed flag)
-// sub_1403f5850: cloned from sub_1409bbb20 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403f5850: hash-table erase by key (unlinks node, decrements count); returns 1 if removed.
-unsigned int TESTopicInfo::Erase(u64* key /* src: GUESS (medium) */) {
+bool TESTopicInfo::Erase(u64* key /* src: GUESS (medium) */) {
     SKD_FN(1403f5850);
-    unsigned int hash;  // src: GUESS (low) hash of the key from sub_140ce25f0
-    BSCRC32_CRC_8Bytes(&hash, *key);
-    TESTopicInfo* bytes = this;  // raw view for the bucket-count and sentinel fields (src: GUESS (low))
-    unsigned char removed = 0;  // src: GUESS (low)
-    HNode* buckets = (HNode*)this->dataInfo;  // src: GUESS (low) bucket array
-    if (buckets) {
-        unsigned long long bucketIndex = hash & (unsigned int)(((Struct_1403f5850_bytes*)bytes)->capacity - 1);  // src: GUESS (medium) hash masked to bucket count
-        HNode* node = buckets + bucketIndex;  // src: GUESS (medium) head node of the bucket
-        if (node->next) {
-            HNode* prev = nullptr;  // src: GUESS (medium) node before the match
-            HNode** link;  // src: GUESS (medium) pointer that references the match
-            while (1) {
-                link = &node->next;
-                if (node->key == *key)
-                    break;
-                prev = node;
-                node = *link;
-                if (*link == *(HNode**)&bytes->inGameFormFlags)
-                    return 0;
-            }
-            HNode* found = *link;  // src: GUESS (medium) matched node
-            removed = 1;
-            HNode* sentinel = *(HNode**)&bytes->inGameFormFlags;  // src: GUESS (medium) end-of-chain marker
-            if (*link == sentinel) {
-                if (prev)
-                    prev->next = sentinel;
-                *link = nullptr;
-            } else {
-                *link = nullptr;
-                if (found) {
-                    _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)found));
-                    node->next = found->next;
-                } else {
-                    node->key = 0;
-                    node->val = 0;
-                    node->next = 0;
-                    *_errno() = 0x16;
-                    _invalid_parameter_noinfo();
-                }
-                found->next = 0;
-            }
-            ++this->formFlags;
-        }
-    }
-    return (unsigned char)(removed);
+    return hash_map::TableOf<uint64_t, uint64_t>(*(clib::BSTScatterTable*)this).RemoveAt(*key);
 }
 
 // sub_1405ed570  name: TESTopicInfo::LookupLockedMapping  // src: GUESS (confidence: low) (recursive spinlock at self+0x44, hash lookup keyed by self, returns mapped value)
@@ -1452,19 +1282,7 @@ unsigned long long TESTopicInfo::LookupLockedMapping() {
     }
     LockGuard_1405ed570 g{lock};
     unsigned long long result = 0;  // src: GUESS (medium) mapped value returned to caller
-    unsigned bucket = 0;  // src: GUESS (medium) hash bucket index for key
-    BSCRC32_CRC_8Bytes(&bucket, (unsigned long long)this);
-    if (g_pEntry_2) {
-        Struct_1405ed570_entry* entry = &((Struct_1405ed570_entry*)g_pEntry_2)[(bucket & (unsigned)((g_TESTopicInfo_KillSDM_int)-1))];  // src: GUESS (medium) hash-table node
-        if (entry->next) {
-            while (entry->key != (unsigned long long)this) {
-                entry = (Struct_1405ed570_entry*)entry->next;
-                if ((unsigned long long)entry == ((unsigned long long)g_pEntry))
-                    return result;
-            }
-            result = entry->mappedEntry;
-        }
-    }
+    hash_map::TableOf<uint64_t, uint64_t>(*(const clib::BSTScatterTableBody*)&g_TESTopicInfo_UpdateFormKeyMapping_data).GetAt((unsigned long long)this, result);
     return result;
 }
 

@@ -9,7 +9,7 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140582370  name: MarketplaceMenu::InputHandler::~InputHandler  // src: EXE (RTTI MarketplaceMenu::InputHandler; scalar deleting destructor slot 0 of vtbl_1418f0328)
-// MarketplaceMenu::InputHandler scalar deleting dtor: reset vptrs, free buffer, optionally free this (size 0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MarketplaceMenu__InputHandler* MarketplaceMenu__InputHandler::Destruct_140582370(char deleteFlags /* src: GUESS (high) bit 0 selects free-this */) {
     SKD_FN(140582370);
     MarketplaceMenu__InputHandler* handler = this;  // src: GUESS (medium) InputHandler object

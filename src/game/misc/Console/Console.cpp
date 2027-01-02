@@ -3,6 +3,10 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/ConsoleLog.h"
+#include "tls_block.h"
+#include "types/Actor.h"
+#include "types/TESKey.h"
+#include "types/TESBoundObject.h"
 #include "types/NiRefObject.h"
 #include "types/GMemoryHeap.h"
 #include "types/Struct_140992640.h"
@@ -27,6 +31,7 @@
 #include "types/BSUIScaleformData.h"
 #include "types/Main.h"
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "types/GridCellArray.h"
 #include "types/TESWorldSpace.h"
@@ -87,21 +92,6 @@ struct Struct_140909e00_dataBlock {
 static_assert(sizeof(Struct_140909e00_dataBlock) == 0xC, "Struct_140909e00_dataBlock layout");
 }
 
-namespace {
-struct Struct_14090b9d0_baseForm;
-}
-namespace {
-// Struct_14090b9d0_selected: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14090b9d0_selected {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
-    int formID;                          // 14  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_18[0x28];
-    Struct_14090b9d0_baseForm* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090b9d0_selected) == 0x48, "Struct_14090b9d0_selected layout");
-}
-
 struct ControlMap;
 
 // Opaque_1409092d0_pLock: an object the code only passes on; src: SHAPE (class not known)
@@ -118,15 +108,6 @@ struct Opaque_140909da0_cachedObj;
 
 // Opaque_140909e00_wrapper: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140909e00_wrapper;
-
-namespace {
-// Struct_14090b9d0_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14090b9d0_baseForm {
-    unsigned char _pad_0[0x14];
-    int baseId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14090b9d0_baseForm) == 0x18, "Struct_14090b9d0_baseForm layout");
-}
 
 namespace {
 // Struct_14090b9d0_selectedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -411,14 +392,6 @@ struct NodeGuard {
 };
 
 }
-namespace {
-// Struct_14090a610_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14090a610_base {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_14090a610_base) == 0x76C, "Struct_14090a610_base layout");
-}
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -439,32 +412,6 @@ struct Struct_14090a680_v6 {
     unsigned int actionCode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090a680_v6) == 0x2C, "Struct_14090a680_v6 layout");
-}
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-namespace {
-
-struct Entry {
-    unsigned long long key;
-    void* val;
-    Entry* next;
-};
-
-}
-namespace {
-// Struct_14090aeb0_keyForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14090aeb0_keyForm {
-    unsigned char _pad_0[0x30];
-    unsigned char fullName[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090aeb0_keyForm) == 0x38, "Struct_14090aeb0_keyForm layout");
-}
-namespace {
-// Struct_14090aeb0_actorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14090aeb0_actorRef {
-    unsigned char _pad_0[0xF8];
-    void* process;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090aeb0_actorRef) == 0x100, "Struct_14090aeb0_actorRef layout");
 }
 namespace {
 // Struct_14090aeb0_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -495,21 +442,9 @@ static_assert(sizeof(Struct_14090aeb0_cell) == 0x28, "Struct_14090aeb0_cell layo
 // Opaque_14090aeb0_act: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14090aeb0_act;
 namespace {
-// Struct_14090aeb0_refSlot_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14090aeb0_refSlot::unk00; class not known)
-struct Struct_14090aeb0_refSlot_unk00 {
-    unsigned char _pad_0[0x40];
-    void* unk40;  // 40
-    unsigned char _pad_48[0x8];
-    float unk50;  // 50
-    unsigned char _pad_54[0x1C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14090aeb0_refSlot_unk00) == 0x78, "Struct_14090aeb0_refSlot_unk00 layout");
-}
-namespace {
 // Struct_14090aeb0_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090aeb0_refSlot {
-    Struct_14090aeb0_refSlot_unk00* reference;  // 00  src: GUESS (medium)
+    TESObjectREFR* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090aeb0_refSlot) == 0x8, "Struct_14090aeb0_refSlot layout");
 }
@@ -977,14 +912,14 @@ long long Console::SetSelectedRef_Impl(int* selectedHandleIn /* src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)selectedHandleIn, &selected);
     selectedObj = (Struct_14090b9d0_selectedObj*)selected;
     if (selected) {
-        Struct_14090b9d0_baseForm* baseForm = ((Struct_14090b9d0_selected*)selected)->baseForm;  // src: GUESS (low)
+        TESBoundObject* baseForm = ((TESObjectREFR*)selected)->data.objectReference;  // src: GUESS (low)
         if (baseForm)
-            baseId = baseForm->baseId;
+            baseId = baseForm->formID;
         else
             baseId = 0;
-        refId = ((Struct_14090b9d0_selected*)selected)->formID;
+        refId = ((TESObjectREFR*)selected)->formID;
         flagSuffix = str_Empty_19;
-        if ((((Struct_14090b9d0_selected*)selected)->formFlags & 0x20) != 0)
+        if ((((TESObjectREFR*)selected)->formFlags & 0x20) != 0)
             flagSuffix = "[D]";
         editorName = (*(char* (**)(char*))(*(char**)selected + 0x190))(selected);
         crt_sprintf_s_18990(info, 0x104, "'%s' RefID: (%08x)%s | BaseID: (%08x) ", editorName, refId, flagSuffix, baseId);
@@ -1180,7 +1115,7 @@ void Console::ExecuteQueuedCommand() {
                     cmdCtx[2] = cmdText;
 
                     TES* tes = g_tes;
-                    TESObjectCELL* interior = (TESObjectCELL*)(*(long long*)&tes->interiorCell);  // src: GUESS (medium)
+                    TESObjectCELL* interior = tes->interiorCell;  // src: GUESS (medium)
                     if (interior) {
                         Console_ExecuteCommandOnCellReferences(interior, cmdCtx);
                     } else {
@@ -1240,8 +1175,8 @@ void Console::ExecuteQueuedCommand() {
 // static
 void Console::HideComplete() {
     SKD_FN(14090a610);
-    unsigned int idx = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium) thread slot index
-    Struct_14090a610_base* base = (Struct_14090a610_base*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium) per-thread data block
+    unsigned int idx = (*&g_tls_index);  // src: GUESS (medium) thread slot index
+    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium) per-thread data block
     TagScope_14090a610 tag((int*)&base->memContext, 0x46);  // tag held only for the duration of the call
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 3, 0);
 }
@@ -1257,30 +1192,7 @@ void Console::SetTargetREFR(unsigned int* refHandle /* src: GUESS (medium) */) {
     InterfaceStrings* interfaceStrings = g_pInterfaceStrings;  // src: GUESS (confidence: high)
     Struct_14090a680_v6* consoleMessage = nullptr;
 
-    creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
-
-    unsigned int hash;
-    BSCRC32_CRC_8Bytes(&hash, (uint64_t)interfaceStrings->consoleData.data);
-
-    Entry* table = (Entry*)((char*)messageData->creators.entries);
-    if (table) {
-        Entry* e = &table[hash & (messageData->creators.capacity - 1)];
-        if (e->next != nullptr) {
-            unsigned long long target = (uint64_t)interfaceStrings->consoleData.data;
-            Entry* sentinel = (Entry*)((void*)messageData->creators.sentinel);
-            while (e->key != target) {
-                e = e->next;
-                if (e == sentinel)
-                    goto done_lookup;
-            }
-            void* factory = e->val;
-            if (factory) {
-                consoleMessage = (Struct_14090a680_v6*)(*(char* (**)(void*))(*(char**)factory + 8))(factory);
-            }
-        }
-    }
-
-done_lookup:
+    consoleMessage = creator_managers::Make<creator_managers::UIMessageData, Struct_14090a680_v6>(*(const hash_map::StringKey*)&interfaceStrings->consoleData.data);
     consoleMessage->actionCode = 1;
     consoleMessage->refHandle = *refHandle;
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 0, (IUIMessageData*)consoleMessage);
@@ -1319,10 +1231,10 @@ void Console::DisplayRef(void* refSlot__p) {
 
         if (DebugText_bFullHelp) {
             char* refObj = (char*)refSlot->reference;  // src: GUESS (medium)
-            Struct_14090aeb0_actorRef* actorRef = (Struct_14090aeb0_actorRef*)((refObj[0x1A] == 0x3E) ? refObj : nullptr);  // src: GUESS (medium)
-            if (actorRef && actorRef->process) {
+            Actor* actorRef = (Actor*)((refObj[0x1A] == 0x3E) ? refObj : nullptr);  // src: GUESS (medium)
+            if (actorRef && actorRef->currentProcess) {
                 unsigned furnHandle = 0;  // src: GUESS (low)
-                unsigned* furnHandlePtr = AIProcess_GetOccupiedFurniture(actorRef->process, &furnHandle);  // src: GUESS (low)
+                unsigned* furnHandlePtr = AIProcess_GetOccupiedFurniture(actorRef->currentProcess, &furnHandle);  // src: GUESS (low)
                 RefPtr_14090aeb0 furnRef;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(furnHandlePtr, &furnRef.p);
                 TESObjectREFR* furnForm = (TESObjectREFR*)furnRef.p;  // src: GUESS (medium)
@@ -1346,7 +1258,7 @@ void Console::DisplayRef(void* refSlot__p) {
 
                 if ((char)owner->formType == 0x0B) {
                     PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
-                    int minCount = TESValueForm_GetFormValue(refSlot->reference->unk40);  // src: GUESS (low)
+                    int minCount = TESValueForm_GetFormValue(refSlot->reference->data.objectReference);  // src: GUESS (low)
                     if (player->IsFriendAnOwner((TESFaction*)owner, minCount)) {
                         int fId = owner->formID;  // src: GUESS (medium)
                         const char* fName = GetFormName(owner);  // src: GUESS (medium)
@@ -1357,8 +1269,8 @@ void Console::DisplayRef(void* refSlot__p) {
                 }
             }
 
-            if ((uint16_t)ExtraDataList_GetCount_648f0(&refSlot->reference->unk70) != 1) {
-                int16_t count = ExtraDataList_GetCount_648f0(&refSlot->reference->unk70);  // src: GUESS (medium)
+            if ((uint16_t)ExtraDataList_GetCount_648f0(&refSlot->reference->extraList) != 1) {
+                int16_t count = ExtraDataList_GetCount_648f0(&refSlot->reference->extraList);  // src: GUESS (medium)
                 FormatString_27190(&line, "Count %d", (int)count);
                 DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
                 lineY += lineStep;
@@ -1408,7 +1320,7 @@ void Console::DisplayRef(void* refSlot__p) {
             }
 
             if (TESObjectREFR_IsFurniture_ffa40((char*)refSlot->reference)) {
-                int deg = refSlot->reference->unk50 * kFloat_57p29578;  // src: GUESS (medium)
+                int deg = refSlot->reference->data.angle.z * kFloat_57p29578;  // src: GUESS (medium)
                 FormatString_27190(&line, "Orentation %d deg", deg);
                 DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
                 lineY += lineStep;
@@ -1417,16 +1329,16 @@ void Console::DisplayRef(void* refSlot__p) {
             if (TESObjectREFR_GetLock((char*)refSlot->reference)) {
                 REFR_LOCK* lockData = (REFR_LOCK*)TESObjectREFR_GetLock((char*)refSlot->reference);  // src: GUESS (high)
                 unsigned char flags = lockData->flags;  // src: GUESS (medium)
-                int lockLevel = lockData->GetLockLevel((TESObjectREFR*)refSlot->reference);  // src: GUESS (medium)
+                int lockLevel = lockData->GetLockLevel(refSlot->reference);  // src: GUESS (medium)
                 const char* levelName = Setting_pLockLevelNames[lockLevel][1];  // src: GUESS (medium)
                 const char* stateStr = (flags & 1) ? "Locked" : "Unlocked";  // src: GUESS (medium)
                 FormatString_27190(&line, "Lock '%s' %s.", levelName, stateStr);
                 DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);
                 lineY += lineStep;
 
-                Struct_14090aeb0_keyForm* keyForm = (Struct_14090aeb0_keyForm*)lockData->key;  // src: GUESS (medium)
+                TESKey* keyForm = lockData->key;  // src: GUESS (medium)
                 if (keyForm) {
-                    TESFullName* fullNameComp = (TESFullName*)&keyForm->fullName;  // src: GUESS (medium)
+                    TESFullName* fullNameComp = (TESFullName*)&static_cast<TESFullName&>(*keyForm);  // src: GUESS (medium)
                     const char* keyName = fullNameComp->GetFullName();  // src: GUESS (medium)
                     FormatString_27190(&line, "Key '%s'.", keyName);
                     DebugText_Print(DebugText_Instance(1), line.c_str(), textX, lineY, 2, 0xFFFFFFFFu, kFloat_Neg1, 0, nullptr);

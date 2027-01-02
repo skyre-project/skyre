@@ -1,6 +1,9 @@
 // name: hkpWorldOperationUtil::splitSimulationIsland  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.286))
 // sub_140b5f3d0: splits a simulation island into connected components and migrates entities, actions, and agent entries
 #include "types/hkpAction.h"
+#include "types/hkpEntity.h"
+#include "types/hkpCollidable.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpSimulationIsland.h"
 #include <windows.h>
 #include <intrin.h>
@@ -16,30 +19,6 @@ namespace {
 struct Struct_140b5f3d0_cPtr {
     unsigned char _pad_0[0x10];
     char* island;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140b5f3d0_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b5f3d0_j {
-    unsigned char _pad_0[0x130];
-    char* island;  // 130  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140b5f3d0_bodyA_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b5f3d0_bodyA_b {
-    unsigned char _pad_0[0x130];
-    char* island;  // 130  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140b5f3d0_bodyB: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b5f3d0_bodyB {
-    unsigned char _pad_0[0x130];
-    char* island;  // 130  src: GUESS (medium)
 };
 }
 
@@ -105,15 +84,6 @@ static_assert(sizeof(Struct_140b5f3d0_targetIsl) == 0x70, "Struct_140b5f3d0_targ
 }
 
 namespace {
-// Struct_140b5f3d0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b5f3d0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b5f3d0_DAT_1420bce08) == 0x28, "Struct_140b5f3d0_DAT_1420bce08 layout");
-}
-
-namespace {
 // Struct_140b5f3d0_trk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5f3d0_trk {
     unsigned char _pad_0[0x2];
@@ -136,15 +106,6 @@ struct Struct_140b5f3d0_curEntry {
     char* bodyB;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5f3d0_curEntry) == 0x28, "Struct_140b5f3d0_curEntry layout");
-}
-
-namespace {
-// Struct_140b5f3d0_bodyA: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b5f3d0_bodyA {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b5f3d0_bodyA) == 0x21, "Struct_140b5f3d0_bodyA layout");
 }
 
 namespace {
@@ -684,14 +645,14 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     char* targetIsl = nullptr;
                     ((hkpAction*)act)->getEntities(&actEnts);
                     for (int j = 0; j < actEnts.size; ++j) {
-                        targetIsl = ((Struct_140b5f3d0_j*)actEnts.data[j])->island;
+                        targetIsl = (char *)((hkpEntity*)actEnts.data[j])->simulationIsland;
                         if (targetIsl != fixedIsl)
                             break;
                     }
                     int capFlags = actEnts.capAndFlags;
                     actEnts.size = 0;
                     if (capFlags >= 0) {
-                        (*(void (**)(void***, void**, unsigned int))((Struct_140b5f3d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                        (*(void (**)(void***, void**, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                             &hkContainerHeapAllocator_s_alloc, actEnts.data, (capFlags & 0x3FFFFFFF) * 8);
                     }
                     actEnts.data = nullptr;
@@ -718,11 +679,11 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                         uintptr_t secStart = ((uintptr_t*)trk->sectors)[(size_t)s];
                         Struct_140b5f3d0_curEntry* curEntry = (Struct_140b5f3d0_curEntry*)secStart;
                         while ((uintptr_t)curEntry < secStart + (int)sub_140b621e0(trk, s)) {
-                            Struct_140b5f3d0_bodyA* bodyA = (Struct_140b5f3d0_bodyA*)curEntry->bodyA;
-                            char* isl = ((Struct_140b5f3d0_bodyA_b*)((char*)bodyA + bodyA->ownerOffset))->island;
+                            hkpCollidable* bodyA = (hkpCollidable*)curEntry->bodyA;
+                            char* isl = (char *)((hkpEntity*)((char*)bodyA + bodyA->ownerOffset))->simulationIsland;
                             if (((Struct_140b5f3d0_isl*)isl)->storageIndex == 0xFFFF) {
-                                Struct_140b5f3d0_bodyA* bodyB = (Struct_140b5f3d0_bodyA*)curEntry->bodyB;
-                                isl = ((Struct_140b5f3d0_bodyB*)((char*)bodyB + bodyB->ownerOffset))->island;
+                                hkpCollidable* bodyB = (hkpCollidable*)curEntry->bodyB;
+                                isl = (char *)((hkpEntity*)((char*)bodyB + bodyB->ownerOffset))->simulationIsland;
                             }
                             if (isl == (char*)a1) {
                                 curEntry = (Struct_140b5f3d0_curEntry*)((uintptr_t)curEntry + (curEntry->entrySize));
@@ -769,11 +730,11 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                         int bytesInSec = (s == totalSectors) ? (int)tempTrk.val0 : 0x3C0;
                         uintptr_t secEnd = secStart + bytesInSec;
                         for (Struct_140b5f3d0_curEntry* curEntry = (Struct_140b5f3d0_curEntry*)secStart; (uintptr_t)curEntry < secEnd;) {
-                            Struct_140b5f3d0_bodyA* bodyA = (Struct_140b5f3d0_bodyA*)curEntry->bodyA;
-                            Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)((Struct_140b5f3d0_bodyA_b*)((char*)bodyA + bodyA->ownerOffset))->island;
+                            hkpCollidable* bodyA = (hkpCollidable*)curEntry->bodyA;
+                            Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)((hkpEntity*)((char*)bodyA + bodyA->ownerOffset))->simulationIsland;
                             if (isl->storageIndex == 0xFFFF) {
-                                Struct_140b5f3d0_bodyA* bodyB = (Struct_140b5f3d0_bodyA*)curEntry->bodyB;
-                                isl = (Struct_140b5f3d0_isl*)((Struct_140b5f3d0_bodyB*)((char*)bodyB + bodyB->ownerOffset))->island;
+                                hkpCollidable* bodyB = (hkpCollidable*)curEntry->bodyB;
+                                isl = (Struct_140b5f3d0_isl*)((hkpEntity*)((char*)bodyB + bodyB->ownerOffset))->simulationIsland;
                             }
                             char* dstTrk = (t == 0) ? ((char*)((Struct_140b5f3d0_isl_2*)isl)->narrowphaseTrack) : ((char*)((Struct_140b5f3d0_isl_2*)isl)->midphaseTrack);
                             hkAgentNnMachine_CopyAndRelinkAgentEntry(dstTrk, (char*)curEntry);
@@ -787,7 +748,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     int capFlags = tempTrk.capAndFlags;
                     tempTrk.size = 0;
                     if (capFlags >= 0) {
-                        (*(void (**)(void***, uint64_t*, unsigned int))((Struct_140b5f3d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                        (*(void (**)(void***, uint64_t*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                             &hkContainerHeapAllocator_s_alloc, tempTrk.data, (capFlags & 0x3FFFFFFF) * 8);
                     }
                 }
@@ -847,7 +808,7 @@ cleanup_flags:
     int csCap = compSizes.capAndFlags;
     compSizes.size = 0;
     if (csCap >= 0) {
-        (*(void (**)(void***, unsigned int*, unsigned int))((Struct_140b5f3d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void***, unsigned int*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, compSizes.data, (csCap & 0x3FFFFFFF) * 4);
     }
     compSizes.data = nullptr;

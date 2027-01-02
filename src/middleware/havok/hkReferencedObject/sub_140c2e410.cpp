@@ -1,5 +1,6 @@
 // name: hkpBinaryAction::setEntityA  // src: LE_MAP (order: between 140c2e3f0 and 140c2e4f0, callees or strings agree)
 // Lets the action work on another body. If the action is in a world, the world has to know which body it belongs to.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stddef.h>
 
 struct hkpWorld;

@@ -1,6 +1,7 @@
 // name: Collection::QueueRequest  // src: GUESS (confidence: low) (allocates 0x1E0 refcounted response object, fills it from request, pushes ref pair into self+0x48)
 // Builds a refcounted CollectionRequestResponse (0x1E0 bytes), fills it from a3/a4, and pushes a pair into a1+0x48.
 #include "types/Struct_1405acdb0.h"
+#include "types/BNETRequester.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -43,13 +44,7 @@ struct Struct_1405f9920_request {
 static_assert(sizeof(Struct_1405f9920_request) == 0x28, "Struct_1405f9920_request layout");
 }
 
-// Struct_1405f9920_self: a record only this function uses (the collection; its queue at +0x48); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 namespace {
-struct Struct_1405f9920_self {
-    unsigned char _pad_0[0x48];
-    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only; the request queue); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f9920_self) == 0x50, "Struct_1405f9920_self layout");
 // Opaque_1405f9920_src: an object the code only passes on, never accesses (copied into the response at +0x48); src: SHAPE (opaque placeholder, class not known)
 struct Opaque_1405f9920_src;
 }
@@ -81,7 +76,7 @@ struct Holder {
 };
 }
 
-extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium) */,
+extern "C" void sub_1405f9920(BNETRequester* self /* src: GUESS (medium) */,
                               int requestKind /* src: GUESS (low) */,
                               Struct_1405f9920_request* request /* src: GUESS (medium) */,
                               Opaque_1405f9920_src* src /* src: GUESS (low) */) {
@@ -124,5 +119,5 @@ extern "C" void sub_1405f9920(Struct_1405f9920_self* self /* src: GUESS (medium)
     }
     pair.a = ref;
     pair.b = obj;
-    BNETRequester_QueueResponse(self->responseQueue, &pair);
+    BNETRequester_QueueResponse(&self->responseQueue, &pair);
 }

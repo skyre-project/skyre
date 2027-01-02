@@ -13,13 +13,6 @@
 #include "global_names.h"  // global names
 #include "types/BSPathingRequest.h"
 #include "types/TESRace.h"
-namespace {
-// Struct_140792650_mountRef_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140792650_mountRef_p {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of Actor)
-};
-}
 struct Pathing;
 struct PlayerCharacter;
 // Opaque_140792650_trav__p: an object the code only passes on; src: SHAPE (class not known)
@@ -195,7 +188,7 @@ void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */,
     if ((unsigned char)(self->boolFlags >> 1) & 1) {
         LocalRef mountRef;  // src: GUESS (medium)
         if (self->GetMountedBy(&mountRef.p))
-            BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(*req, ((Struct_140792650_mountRef_p*)mountRef.p)->formID);
+            BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(*req, ((Actor*)mountRef.p)->formID);
         else
             BSPathingRequest_SetActorAvoidanceParametersAllActors(*req);
     } else {
@@ -211,7 +204,7 @@ void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */,
     reqRad->actorAttributes.radius = radius;
     reqRad->actorAttributes.height = Actor_GetHeight(self);
     unsigned formId;  // src: GUESS (medium)
-    ((Actor*)self)->GetActorHandle(&formId);
+    self->GetActorHandle(&formId);
     bool isPlayer = g_pPlayer->IsActorFollowingPlayer(self);  // src: GUESS (high)
     if (isPlayer) formId = hPlayer;
     PathingLockData* recMem = (PathingLockData*)MMAlloc(0x48);  // src: GUESS (medium)

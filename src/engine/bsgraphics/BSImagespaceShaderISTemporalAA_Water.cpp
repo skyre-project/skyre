@@ -48,7 +48,7 @@ BSImagespaceShaderISTemporalAA_Water* BSImagespaceShaderISTemporalAA_Water::Cons
 }
 
 // sub_141509190  name: BSImagespaceShaderISTemporalAA_Water::~BSImagespaceShaderISTemporalAA_Water  // src: GUESS (confidence: high) (calls base teardown, then frees the 0x1a8-byte object when flags bit 0 is set scalar deleting destru)
-// sub_141509190: calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_141509190: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISTemporalAA_Water* BSImagespaceShaderISTemporalAA_Water::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509190);
     this->Destruct_1415647f0();

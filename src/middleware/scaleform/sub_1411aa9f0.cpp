@@ -5,14 +5,6 @@
 #include "types/png_struct.h"
 #include "global_names.h"
 
-namespace {
-// Struct_1411aa9f0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411aa9f0_a1 {
-    unsigned char _pad_0[0x2E8];
-    unsigned char transparentColor[0x8];  // 2E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411aa9f0_a1) == 0x2F0, "Struct_1411aa9f0_a1 layout");
-}
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -100,7 +92,7 @@ extern "C" void sub_1411aa9f0(png_struct* png /* src: GUESS (medium) */, png_inf
     }
 LABEL_23:
     if (!png_crc_finish(png, 0)) {
-        png_set_tRNS(png, info, alphaBuf, (u16)png->num_trans, ((Struct_1411aa9f0_a1*)png)->transparentColor);
+        png_set_tRNS(png, info, alphaBuf, (u16)png->num_trans, &png->trans_values);
         return;
     }
     png->num_trans = 0;

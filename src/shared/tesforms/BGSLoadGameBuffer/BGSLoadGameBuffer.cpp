@@ -535,7 +535,6 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
 }
 
 // sub_140637850  name: BGSLoadGameBuffer::~BGSLoadGameBuffer  // src: FO4_PDB (BGSLoadGameBuffer::~BGSLoadGameBuffer, Diaphora partial match (Local affinity, ratio 0.703), agrees with candidate rank 1)
-// sub_140637850 -- BGSLoadGameBuffer dtor body: set vtable, release the owned buffer.
 void BGSLoadGameBuffer::Destruct() {
     SKD_FN(140637850);
     ((void**)this)[0] = vtbl_14190bf98;
@@ -584,7 +583,7 @@ void BGSLoadGameBuffer::LoadDataEndian(void* dst, unsigned size, unsigned elemen
 }
 
 // sub_140638010  name: BGSLoadGameBuffer::`scalar deleting destructor'  // src: FO4_PDB (BGSLoadGameBuffer::`scalar deleting destructor', vtable sim 0.71)
-// BGSLoadGameBuffer deleting-dtor style: reset vtable, free owned buffer, optional delete (size 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSLoadGameBuffer* BGSLoadGameBuffer::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140638010);
     (*(void**)this) = BGSLoadGameBuffer_vftable;

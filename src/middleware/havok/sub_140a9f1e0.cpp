@@ -4,26 +4,9 @@
 // transform (parent index from the skeleton's table; scale inverted by rcp + one Newton step) into the output
 // array, then clear the dirty bit.
 #include "types/Struct_140a9f1e0.h"
+#include "types/hkaSkeleton.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140a9f1e0_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140a9f1e0_unk00_b {
-    unsigned char _pad_0[0x18];
-    char* parentIndices;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140a9f1e0_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140a9f1e0_unk00 {
-    unsigned char _pad_0[0x18];
-    char* parentIndices;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x10];
-    int boneCount;  // 30  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140a9f1e0_unk28_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -78,14 +61,14 @@ extern "C" __m128 DAT_1418ea7a0;
 extern "C" void sub_140a9f1e0(Struct_140a9f1e0* pose /* src: GUESS (low) */) {
     if (pose->unk39) return;
     long long i = 0;
-    long long n = ((Struct_140a9f1e0_unk00*)pose->skeleton)->boneCount;
+    long long n = ((hkaSkeleton*)pose->skeleton)->bones.size;
     if (n > 0) {
         long long off = 0;
         do {
             char* flags = (char*)pose->boneFlags;
             if (*(char*)&((Struct_140a9f1e0_unk28_el*)flags)[i].boneFlags & 1) {
                 char* src = (char*)pose->unk18;
-                short parent = ((short*)(((Struct_140a9f1e0_unk00_b*)pose->skeleton)->parentIndices))[i];
+                short parent = ((short*)(((hkaSkeleton*)pose->skeleton)->parentIndices.data))[i];
                 if (parent == (short)0xFFFF) {
                     char* dst = (char*)pose->localPose;
                     *(__m128*)(off + dst) = *(__m128*)(off + src);

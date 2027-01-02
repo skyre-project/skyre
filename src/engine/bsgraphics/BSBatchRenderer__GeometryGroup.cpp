@@ -2,6 +2,7 @@
 // Layout: types/BSBatchRenderer__GeometryGroup.h
 #include "mem_context.h"
 #include "types/BSBatchRenderer__GeometryGroup.h"
+#include "types/NiAlphaProperty.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14155dec0.h"
 #include "types/MemoryManager.h"
@@ -72,15 +73,6 @@ struct Struct_14155df50_node {
     void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155df50_node) == 0x10, "Struct_14155df50_node layout");
-}
-namespace {
-// Struct_14155df50_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14155df50_target {
-    unsigned char _pad_0[0x30];
-    unsigned short alphaFlags;  // 30  src: GUESS (medium)
-    unsigned char _pad_32[0x6];
-};
-static_assert(sizeof(Struct_14155df50_target) == 0x38, "Struct_14155df50_target layout");
 }
 extern "C" void BSBatchRenderer_RenderPassImmediately(void* node, unsigned id, unsigned flag, unsigned renderFlags);  // 141560340
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
@@ -200,7 +192,7 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
                                 }
                             }
                         }
-                        Struct_14155df50_target* target = (Struct_14155df50_target*)(*(char**)&node->geometry->alphaProperty);  // src: GUESS (medium) (target info)
+                        NiAlphaProperty* target = node->geometry->alphaProperty;  // src: GUESS (medium) (target info)
                         unsigned needsFlag = 0;  // src: GUESS (low) (flag from target bit 9)
                         if (target && ((target->alphaFlags >> 9) & 1))
                             needsFlag = 1;

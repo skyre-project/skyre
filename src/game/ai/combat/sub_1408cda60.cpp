@@ -6,15 +6,6 @@
 #include "types/MemoryManager.h"
 #include <intrin.h>
 
-namespace {
-// Struct_1408cda60_ref_c: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408cda60_ref_c {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408cda60_ref_c) == 0x10, "Struct_1408cda60_ref_c layout");
-}
-
 // Opaque_1408cda60_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct CombatPathBuilderStandard;
 struct Opaque_1408cda60_ctx;
@@ -88,11 +79,11 @@ extern "C" CombatPathBuilderT* sub_1408cda60(CombatPathingRequestGeneric* self /
         if ((flags & 8) != 0) {
             flags &= ~8u;
             if (ref_c) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408cda60_ref_c*)ref_c)->refCount, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((CombatPathingRequestGeneric*)ref_c)->_refCount, -1) == 1)
                     ((PolymorphicObject*)ref_c)->DeletingDtor(1);
             }
         }
-        if ((flags & 4) != 0 && ref_d && _InterlockedExchangeAdd((volatile long*)((Struct_1408cda60_ref_c*)ref_d)->refCount, -1) == 1)
+        if ((flags & 4) != 0 && ref_d && _InterlockedExchangeAdd((volatile long*)&((CombatPathingRequestGeneric*)ref_d)->_refCount, -1) == 1)
             ((PolymorphicObject*)ref_d)->DeletingDtor(1);
     }
     return (CombatPathBuilderT*)result;

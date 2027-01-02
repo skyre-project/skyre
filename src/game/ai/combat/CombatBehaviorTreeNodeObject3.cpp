@@ -1,17 +1,10 @@
 // CombatBehaviorTreeNodeObject3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeNodeObject3.h
 #include "types/_nested.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorTreeNodeObject3.h"
 
-namespace {
-// Struct_140879220_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140879220_src {
-    unsigned char _pad_0[0x120];
-    unsigned int stackPos;  // 120  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140879220_src) == 0x124, "Struct_140879220_src layout");
-}
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n);  // 14055f110
@@ -41,5 +34,5 @@ char CombatBehaviorTreeNodeObject3::Enter(char* src /* src: GUESS (medium) */) {
     unsigned subOffset = ((clib::CombatBehaviorStack__ObjectPtr*)buffer)->pos;  // src: GUESS (medium) offset read from buffer [retyped member clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
     CombatBehaviorAcquireResource_ctor_71f40(*(char**)src + subOffset, &this->data1,
                                              this->data2, this->data3);
-    return CombatBehaviorAcquireResource_Enter(*(char**)src + ((Struct_140879220_src*)src)->stackPos);
+    return CombatBehaviorAcquireResource_Enter(*(char**)src + ((CombatBehaviorThread*)src)->stackPos);
 }

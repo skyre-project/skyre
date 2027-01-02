@@ -1,6 +1,10 @@
 // hkpContinuousSimulation: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpContinuousSimulation.h
 #include "types/hkpAgentNnEntry.h"
+#include "types/hkpProcessCollisionInput.h"
+#include "types/hkpCollidable.h"
+#include "types/hkpEntity.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpContactMgr.h"
 #include "types/hkpContinuousSimulation.h"
@@ -12,14 +16,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410d63d0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410d63d0_a2 {
-    unsigned char _pad_0[0x130];
-    char* island;  // 130  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_1410d63d0_disp: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410d63d0_disp {
     unsigned char _pad_0[0x2760];
@@ -29,41 +25,12 @@ struct Struct_1410d63d0_disp {
 }
 
 namespace {
-// Struct_1410d63d0_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d63d0_a4 {
-    unsigned char _pad_0[0x28];
-    unsigned int createPredictiveAgents;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x44];
-    long long collisionQualityInfo;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d63d0_a4) == 0x78, "Struct_1410d63d0_a4 layout");
-}
-
-namespace {
-// Struct_1410d63d0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d63d0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d63d0_DAT_1420bce08) == 0x28, "Struct_1410d63d0_DAT_1420bce08 layout");
-}
-
-namespace {
 // Struct_1410d63d0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_base {
     unsigned char _pad_0[0x10];
     unsigned int createPredictiveAgents;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d63d0_base) == 0x14, "Struct_1410d63d0_base layout");
-}
-
-namespace {
-// Struct_1410d63d0_col: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d63d0_col {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d63d0_col) == 0x21, "Struct_1410d63d0_col layout");
 }
 
 namespace {
@@ -95,29 +62,6 @@ struct Struct_1410d63d0_curTimerEnd {
     unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d63d0_curTimerEnd) == 0x18, "Struct_1410d63d0_curTimerEnd layout");
-}
-
-namespace {
-// Struct_1410d63d0_entity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d63d0_entity {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0xDC];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned short storageIndex;               // FC  src: GUESS (medium)
-    unsigned char _pad_FE[0x3E];
-    unsigned int uid;  // 13C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d63d0_entity) == 0x140, "Struct_1410d63d0_entity layout");
-}
-
-namespace {
-// Struct_1410d63d0_otherEntity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d63d0_otherEntity {
-    unsigned char _pad_0[0xFC];
-    unsigned short storageIndex;  // FC  src: GUESS (medium)
-    unsigned char _pad_FE[0x32];
-    char* island;  // 130  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d63d0_otherEntity) == 0x138, "Struct_1410d63d0_otherEntity layout");
 }
 
 namespace {
@@ -240,7 +184,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
     SKD_FN(1410d63d0);
     Map* table = (Map*)a5__p;
     int64_t count = entityCount;
-    Struct_1410d63d0_world* world = (Struct_1410d63d0_world*)((Struct_1410d63d0_a2*)(*entities))->island;
+    Struct_1410d63d0_world* world = (Struct_1410d63d0_world*)((hkpEntity*)(*entities))->simulationIsland;
     uint32_t numBytes = world->numBytes;
     char* bitfield;
     if (numBytes) {
@@ -278,7 +222,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
     float threshold = kFloat_3p40282e38;
 
     for (int64_t i = 0; i < count; ++i) {
-        Struct_1410d63d0_entity* entity = (Struct_1410d63d0_entity*)entities[i];
+        hkpEntity* entity = (hkpEntity*)entities[i];
         bitfield[entity->storageIndex] = 1;
 
         Arr16 arr;
@@ -289,9 +233,9 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
 
         for (int32_t j = 0; j < arr.size; ++j) {
             AgentEntry* entry = &arr.data[j];
-            Struct_1410d63d0_col* col = (Struct_1410d63d0_col*)entry->collidable;
-            Struct_1410d63d0_otherEntity* otherEntity = (Struct_1410d63d0_otherEntity*)((char*)col + (int8_t)col->ownerOffset);
-            if (otherEntity->island == (char*)world &&
+            hkpCollidable* col = (hkpCollidable*)entry->collidable;
+            hkpEntity* otherEntity = (hkpEntity*)((char*)col + (int8_t)col->ownerOffset);
+            if ((char *)otherEntity->simulationIsland == (char*)world &&
                 bitfield[otherEntity->storageIndex] != 0) {
                 continue;
             }
@@ -312,15 +256,15 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
             ctx.ptr0 = ctx.buf;
             ctx.unk30F0 = 0;
             Struct_1410d63d0_base* base = (Struct_1410d63d0_base*)(*(int64_t*)input + 0x2750 + ((int64_t)(int8_t)agent->collisionQualityIndex << 6));
-            *(int64_t*)&((Struct_1410d63d0_a4*)input)->collisionQualityInfo = (int64_t)base;
-            *(uint32_t*)&((Struct_1410d63d0_a4*)input)->createPredictiveAgents = base->createPredictiveAgents;
+            *(int64_t*)&((hkpProcessCollisionInput*)input)->collisionQualityInfo = (int64_t)base;
+            *(uint32_t*)&((hkpProcessCollisionInput*)input)->createPredictiveAgents = base->createPredictiveAgents;
 
             hkAgentNnMachine_ProcessAgent((__m128*)agent, input, (__int64)&ctx);
 
             if (hkOutOfMemoryState == 1) {
                 arr.size = 0;
                 if ((int32_t)arr.capacityAndFlags >= 0) {
-                    (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree))(
+                    (*(void (**)(void*, void*, uint32_t))((char*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree))(
                         &hkContainerHeapAllocator_s_alloc, arr.data, (arr.capacityAndFlags & 0x3FFFFFFFu) << 4);
                 }
                 goto done;
@@ -338,7 +282,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
 
         arr.size = 0;
         if ((int32_t)arr.capacityAndFlags >= 0) {
-            (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree))(
+            (*(void (**)(void*, void*, uint32_t))((char*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree))(
                 &hkContainerHeapAllocator_s_alloc, arr.data, (arr.capacityAndFlags & 0x3FFFFFFFu) << 4);
         }
         arr.data = nullptr;
@@ -367,7 +311,7 @@ done:
     }
 
     if (capFlags >= 0) {
-        (*(void (**)(void*, void*, uint32_t))((char*)((Struct_1410d63d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree))(
+        (*(void (**)(void*, void*, uint32_t))((char*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree))(
             &hkContainerHeapAllocator_s_alloc, bitfield, (uint32_t)(capFlags & 0x3FFFFFFF));
     }
 }

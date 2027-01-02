@@ -132,7 +132,7 @@ BSImagespaceShaderISLightingCompositeMenu* BSImagespaceShaderISLightingComposite
 }
 
 // sub_141508b10  name: BSImagespaceShaderISLightingCompositeMenu::~BSImagespaceShaderISLightingCompositeMenu  // src: GUESS (confidence: high) (base dtor call + sized delete 0x1a8)
-// sub_141508b10: call base cleanup on this; if (flags & 1) sized-free this (0x1a8); return this.
+// sub_141508b10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISLightingCompositeMenu* BSImagespaceShaderISLightingCompositeMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508b10);
     this->Destruct_1415647f0();

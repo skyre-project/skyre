@@ -1,20 +1,13 @@
 // TextureManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TextureManager.h
 #include "types/TextureManager.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/ImageCreationThread.h"
 #include "types/NiRefObject.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_14059b870_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14059b870_ctrl {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14059b870_ctrl) == 0xC, "Struct_14059b870_ctrl layout");
-}
 namespace {
 // Struct_14059b870_taskObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059b870_taskObj {
@@ -76,7 +69,7 @@ void TextureManager::ProcessNextCreateTask() {
         (*(char (**)(void*, char**))(*(char**)func.impl + 0x10))(func.impl, &arg);
 
         // release refcounted object at task+0x40 (count at +8)
-        Struct_14059b870_ctrl* ctrl = (Struct_14059b870_ctrl*)taskObj->ctrl;  // src: GUESS (low) refcounted member
+        CountedObject* ctrl = (CountedObject*)taskObj->ctrl;  // src: GUESS (low) refcounted member
         if (ctrl) {
             if (_InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1) {
                 if (ctrl) {

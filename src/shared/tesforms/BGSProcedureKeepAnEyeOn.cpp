@@ -18,6 +18,7 @@
 #include <intrin.h>
 #include "types/IAITarget.h"
 #include "types/NiRefObject.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -38,25 +39,8 @@ extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned i
 extern "C" void Actor_InitiateKeepAnEyeOnPackage(void* self, Actor* a, void* b, void* c);  // 140681560
 extern "C" char DAT_1418cd758[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" char DAT_1431ec870[];
 extern "C" char DAT_1418cd8b8[];
-namespace {
-struct KeepTemp {
-    char* p;
-    ~KeepTemp() { BSFixedString_Release((clib::BSFixedString*)this); }
-};
-}
-namespace {
-// Struct_140475f10_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140475f10_ref {
-    unsigned char _pad_0[0x34];
-    int unk34;  // 34
-};
-static_assert(sizeof(Struct_140475f10_ref) == 0x38, "Struct_140475f10_ref layout");
-}
 namespace {
 // Struct_140475f10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140475f10_obj {
@@ -64,14 +48,6 @@ struct Struct_140475f10_obj {
     unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140475f10_obj) == 0x1B, "Struct_140475f10_obj layout");
-}
-namespace {
-// Struct_140475f10_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140475f10_refBase {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140475f10_refBase) == 0x14, "Struct_140475f10_refBase layout");
 }
 // Opaque_140475f10_iter_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140475f10_iter_tmp;
@@ -125,7 +101,7 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src:
     Struct_140462800* holder = (Struct_140462800*)cache->execState;  // src: GUESS (low)
     if (apTarget) {
         BGSProcessParams* cachedRef = cache->params;  // src: GUESS (medium)
-        Actor* candidate = (Actor*)(cachedRef->processingActor);  // src: GUESS (medium)
+        Actor* candidate = cachedRef->processingActor;  // src: GUESS (medium)
         // reject if the candidate is the target itself or the target is disabled/invalid
         if (((char*)candidate) != ((char*)apTarget) && !apTarget->IsDead(false) && (apTarget->actorState1.lifeState & 0x1E00000) != 0x200000 && !Actor_IsKnockedDown((char*)apTarget) && (int)apTarget->boolBits >= 0 && (apTarget->actorState1.lifeState & 0x1E00000) != 0x600000) {
             if (holder->location->IsRefAt(apTarget)) {
@@ -156,7 +132,7 @@ bool BGSProcedureKeepAnEyeOn::ConsiderPursuingActor(Actor* apTarget /* name src:
 }
 
 // sub_140476870  name: BGSProcedureKeepAnEyeOn::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureKeepAnEyeOn@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureKeepAnEyeOn)
-// sub_140476870: BGSProcedureKeepAnEyeOn deleting dtor (vptr set, base dtor, optional free of 0x38 bytes)
+// sub_140476870: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureKeepAnEyeOn* BGSProcedureKeepAnEyeOn::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140476870);
     *((void**)this) = BGSProcedureKeepAnEyeOn_vftable;
@@ -172,13 +148,7 @@ BGSProcedureKeepAnEyeOn* BGSProcedureKeepAnEyeOn::DeletingDtor(unsigned int flag
 // static
 void BGSProcedureKeepAnEyeOn::InitSDM() {
     SKD_FN(140475e30);
-    long long keepAnEyeOnName;  // src: GUESS (medium) string built from "KeepAnEyeOn"
-    {
-        KeepTemp keepTemp;  // src: GUESS (medium) temporary string holder, destroyed at scope end
-        keepAnEyeOnName = (long long)BSFixedString_ctor_b0f90((char**)&keepTemp, "KeepAnEyeOn");
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, (char*)keepAnEyeOnName);
-    }
-    // Per-thread value read via the TEB thread-local array (gs:[0x58]); compared against the guard below.
+    SetProcedureName(BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, "KeepAnEyeOn");
     static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_17);
 }
 
@@ -187,11 +157,11 @@ void BGSProcedureKeepAnEyeOn::InitSDM() {
 void BGSProcedureKeepAnEyeOn::ProcessHigh(BGSProcessContext* ctx /* src: GUESS (medium) */) {
     SKD_FN(140475f10);
     BGSProcessParams* ref = ctx->params;  // src: GUESS (medium) (ctx holds the reference being visited)
-    Struct_140475f10_refBase* refBase = (Struct_140475f10_refBase*)ref->processingActor;  // src: GUESS (medium) (base object of ref)
+    Actor* refBase = ref->processingActor;  // src: GUESS (medium) (base object of ref)
     if (((refBase->formFlags >> 11) & 1) != 0) {
         return;
     }
-    if ((uint32_t)(((Struct_140475f10_ref*)ref)->unk34) != 0) {
+    if ((uint32_t)(ref->processLevel) != 0) {
         return;
     }
     char* found = ((char* (*)(char* a1, uint32_t a2, char* a3))BGSProcedureBase_ParameterArray_GetParam)((char*)&this->parameters, 0, (char*)ref->packageData);  // src: GUESS (low) (lookup by ref field)

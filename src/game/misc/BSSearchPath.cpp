@@ -32,7 +32,7 @@ char BSSearchPath::GetNextSearchPath(char* dstBuf /* src: GUESS (medium) */) {
 }
 
 // sub_140ec3f30  name: BSSearchPath::`scalar deleting destructor'  // src: FO4_PDB (BSSearchPath::`scalar deleting destructor', vtable sim 0.74)
-// sub_140ec3f30: scalar deleting-dtor shape; runs sub_140eaefb0(this), frees this (size 0x218) if flags&1, returns this.
+// sub_140ec3f30: Destroys the object; the caller's flag says whether its memory is freed too.
 BSSearchPath* BSSearchPath::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ec3f30);
     NiSearchPath_dtor(this);

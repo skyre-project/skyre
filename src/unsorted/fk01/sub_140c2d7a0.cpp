@@ -1,5 +1,6 @@
 // name: ConstrainPointToAsymmetricCone  // src: GUESS (confidence: medium) (projects diff onto axis-perpendicular plane, clamps to asymmetric tanPos/tanNeg cone, blends result)
 // sub_140c2d7a0: projects a 3D vector onto an asymmetric cone/wedge constraint around an axis
+#include <math.h>
 #include <intrin.h>
 #include <stdint.h>
 
@@ -96,7 +97,7 @@ extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* frames /* src: GUESS (low) */
         Vec4 ortho = basis[3].cross(axis);
         float orthoLenSq = ortho.dot3_spilled(ortho);
         if (orthoLenSq > 1.1920929e-7f) {
-            float invLen = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(orthoLenSq)));
+            float invLen = 1.0f / sqrtf(orthoLenSq);
             ortho = ortho.scale(invLen);
             orthoDist = ortho.dot3_spilled(proj);
             if ((tanA * tanA) * dSq >= (orthoDist * orthoDist)) {
@@ -125,7 +126,7 @@ extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* frames /* src: GUESS (low) */
         float projLenSq = proj.dot3_spilled(proj);
         if (projLenSq >= 1.1920929e-7f && projLenSq > (curLenSq * 0.001f)) {
             float ratio = curLenSq / projLenSq;
-            float scale = (_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(ratio))) * (1.0f - blend)) + blend;
+            float scale = (sqrtf(ratio) * (1.0f - blend)) + blend;
             Vec4 scaled = proj.scale(scale);
             __m128 aDot = axis.dot3_splat(scaled);
             proj = _mm_sub_ps(scaled.v, _mm_mul_ps(aDot, axis.v));

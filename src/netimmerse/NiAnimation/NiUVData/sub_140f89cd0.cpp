@@ -10,10 +10,10 @@ extern "C" __int64 sub_140f89cd0(NiUVData* self, __int64 slotPtr /* src: GUESS (
     s64 flag;  // src: GUESS (medium)
     // release the old callback through the dispatch table before replacing it
     if (self->uTilingKeys)
-        ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[self->uTilingType])(self->uTilingKeys);
+        ((void (*)(void*))((void**)NiAnimationKey_ms_deletes)[self->uTilingType])((void *)self->uTilingKeys);
     if (slotPtr && slotId) {
         self->numUTilingKeys = slotId;
-        self->uTilingKeys = (void*)slotPtr;
+        self->uTilingKeys = (NiFloatKey*)(void*)slotPtr;
         self->uTilingType = slotIndex;
         flag = (unsigned char)NiAnimationKey_ms_keysizes[slotIndex];
     } else {

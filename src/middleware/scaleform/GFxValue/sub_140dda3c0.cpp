@@ -3,6 +3,7 @@
 // button record a1: flags byte (HitTest/Down/Over/Up, filters, blend mode), char id, depth, matrix, optional
 // cxform (tag type 0x22), filter list and blend mode; logs each step through sub_140d634c0 as retail does.
 #include "types/GFxLoadProcess.h"
+#include "types/GFxFilterDesc.h"
 #include "types/GFxButtonRecord.h"
 #include "types/Struct_140d7c720.h"
 #include "types/GFxStream.h"
@@ -30,22 +31,6 @@ struct Struct_140dda3c0_rec_2 {
     unsigned char colorTransform[0x4];  // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda3c0_rec_2) == 0x30, "Struct_140dda3c0_rec_2 layout");
-}
-
-namespace {
-// Struct_140dda3c0_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140dda3c0_rec {
-    unsigned char _pad_0[0x8];
-    unsigned int mode;                 // 08  src: GUESS (medium)
-    unsigned int blurX;                 // 0C  src: GUESS (low)
-    unsigned int blurY;                 // 10  src: GUESS (low)
-    unsigned char passes[0x8];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int unk1C;                 // 1C
-    unsigned char _pad_20[0x8];
-    unsigned int strength;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x70];
-};
-static_assert(sizeof(Struct_140dda3c0_rec) == 0x9C, "Struct_140dda3c0_rec layout");
 }
 
 namespace {
@@ -145,14 +130,14 @@ extern "C" char sub_140dda3c0(GFxButtonRecord* buttonRecord /* src: GUESS (mediu
     if (flags & 0x10) {
         GFxLogBase_LogParse_634c0(s, "   HasFilters\n");
         char arr[4 * 0x9c];
-        Struct_140dda3c0_rec* rec = (Struct_140dda3c0_rec*)arr;
+        GFxFilterDesc* rec = (GFxFilterDesc*)arr;
         for (int i = 0; i < 4; i++) {
-            rec->mode = 0;
-            rec->blurX = 0x40a00000;
-            rec->blurY = 0x40a00000;
-            *(unsigned long long*)rec->passes = 1;
-            rec->unk1C = 0;
-            rec->strength = 0x3f800000;
+            rec->Blur.Mode = 0;
+            rec->Blur.BlurX = 5.0f;
+            rec->Blur.BlurY = 5.0f;
+            *(unsigned long long*)&rec->Blur.Passes = 1;
+            rec->Blur.Offset.y = 0.0f;
+            rec->Blur.Strength = 1.0f;
             GRenderer_Cxform_ctor((char*)((Struct_140dda3c0_rec_2*)rec)->colorTransform);
             ++rec;
         }

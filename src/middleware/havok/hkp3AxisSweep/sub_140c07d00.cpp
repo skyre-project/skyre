@@ -1,6 +1,7 @@
 // name: hkp3AxisSweep::~hkp3AxisSweep  // src: GUESS (confidence: high) (stores vtbl_141a0ff38 (RTTI hkp3AxisSweep); ctor/dtor shape)
 // hkp3AxisSweep::~hkp3AxisSweep-style teardown: free owned arrays, tail-call base dtor
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "types/hkp3AxisSweep__hkpBpMarker.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
@@ -8,16 +9,6 @@
 #include <windows.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c07d00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c07d00_p {
-    unsigned char _pad_0[0x8];
-    int count;                          // 08  src: GUESS (medium)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c07d00_p) == 0x10, "Struct_140c07d00_p layout");
-}
 
 namespace {
 // Struct_140c07d00_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -64,13 +55,13 @@ extern "C" void* sub_140c07d00(hkReferencedObject* sweep /* src: GUESS (high) */
     hkp3AxisSweep__hkpBpMarker* base = self_->markers;
     hkMemoryRouter* tlsv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator_SizedHeaderFree(tlsv->heap, base);
-    Struct_140c07d00_p* p = (Struct_140c07d00_p*)&self->numMarkers;
+    clib::hkArray* p = (clib::hkArray*)&self->numMarkers;
     int k = 3;
     do {
         int cap = *(int*)((char*)p - 4);
         --p;
         --k;
-        p->count = 0;
+        p->size = 0;
         if (cap >= 0)
             heap_free(*(void**)p, 4 * (unsigned int)cap);
         *(void**)p = 0;

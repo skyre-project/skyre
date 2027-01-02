@@ -3,6 +3,8 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NavMeshInfoMap.cpp.
 #include "mem_context.h"
 #include "types/BSNavmeshInfoMap.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/NavMesh.h"
 #include "types/Struct_1407b5a30.h"
 #include "types/BSNavmeshInfo.h"
@@ -14,14 +16,6 @@
 #include "types/_nested.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1404c5d80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404c5d80_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404c5d80_ref) == 0x28, "Struct_1404c5d80_ref layout");
-}
 namespace {
 // Struct_1404c5d80_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5d80_it {
@@ -38,22 +32,6 @@ struct Struct_1404c5d80_unk38 {
     unsigned int cellCoords;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5d80_unk38) == 0x18, "Struct_1404c5d80_unk38 layout");
-}
-namespace {
-// Struct_1404c5d80_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404c5d80_nav {
-    unsigned char _pad_0[0x28];
-    unsigned char bsNavmesh[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404c5d80_nav) == 0x30, "Struct_1404c5d80_nav layout");
-}
-namespace {
-// Struct_1404c5d80_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404c5d80_data {
-    unsigned char _pad_0[0x4];
-    unsigned char portals[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404c5d80_data) == 0x8, "Struct_1404c5d80_data layout");
 }
 namespace {
 // Struct_1404c5d80_nav1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -208,7 +186,7 @@ void NavMeshInfoMap::CheckMap() {
             Push(&dead, info);
             continue;
         }
-        char* nm = info->navMesh;
+        char* nm = (char *)info->navMesh;
         if (!nm) {
             NavMesh_FixPortalsFromNavMeshDeletion_bb920(info);
             Push(&dead, info);
@@ -218,7 +196,7 @@ void NavMeshInfoMap::CheckMap() {
         if (nm - 0x28) {
             _InterlockedIncrement((volatile long*)(nm - 0x28 + 0x30));
             nav1 = (Struct_1404c5d80_nav1*)(nm - 0x28);
-            nm = info->navMesh;
+            nm = (char *)info->navMesh;
         }
         if (!nm) {
             Push(&dead, info);
@@ -266,12 +244,12 @@ void NavMeshInfoMap::CheckMap() {
         }
         NavMesh* nav = 0;  // retail rbp+0x2d8
         {
-            char* navPtr = info->navMesh;
+            char* navPtr = (char *)info->navMesh;
             NavMesh* o = (NavMesh*)(navPtr ? navPtr - 0x28 : 0);
             if (o) {
                 _InterlockedIncrement((volatile long*)&o->_refCount);
                 nav = o;
-                navPtr = info->navMesh;
+                navPtr = (char *)info->navMesh;
             }
             if (!navPtr)
                 goto release_nav;
@@ -284,7 +262,7 @@ void NavMeshInfoMap::CheckMap() {
                     if (miss)
                         break;
                     Opaque_1404c5d80_form* form = (Opaque_1404c5d80_form*)LookupForm(LinkedId((char*)info, b));
-                    if (!form || !BSNavmesh_HasPortalTriangles((char*)((Struct_1404c5d80_nav*)nav)->bsNavmesh, form))
+                    if (!form || !BSNavmesh_HasPortalTriangles((char*)&nav->__vftable_BSNavmesh_, form))
                         miss = true;
                 }
                 dirty = miss;
@@ -293,11 +271,11 @@ void NavMeshInfoMap::CheckMap() {
             for (unsigned k = 0; k < nd; ++k) {
                 unsigned short ki = k;
                 long long ro = (long long)ki * 12;
-                if (!sub_1411ebc10((char*)((Struct_1404c5d80_data*)nav->extraEdgeInfo.data)->portals + ro))
+                if (!sub_1411ebc10((char*)&((clib::BSNavmeshEdgeExtraInfo*)nav->extraEdgeInfo.data)->portal + ro))
                     continue;
                 unsigned* tgt = (unsigned*)LookupForm(*(unsigned*)((char*)nav->extraEdgeInfo.data + ro + 4));
                 if (!tgt) {
-                    BSNavmesh_DeleteExtraEdgeInfo((char*)((Struct_1404c5d80_nav*)nav)->bsNavmesh, ki);
+                    BSNavmesh_DeleteExtraEdgeInfo((char*)&nav->__vftable_BSNavmesh_, ki);
                     nd = nav->extraEdgeInfo.size;
                     k = 0;
                     continue;
@@ -343,7 +321,7 @@ void NavMeshInfoMap::CheckMap() {
                     _InterlockedIncrement((volatile long*)&door->_refCount);
                 unsigned htmp;
                 unsigned* h = door->QDoor(&htmp);
-                Struct_1404c5d80_ref* ref = 0;
+                TESObjectREFR* ref = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (char**)&ref);
                 if (!ref) {
                     dirty = true;
@@ -356,7 +334,7 @@ void NavMeshInfoMap::CheckMap() {
                         for (unsigned short t = 0; t < nav->doorPortals.size; ++t) {
                             if (ok)
                                 break;
-                            char** slot = (char**)sub_1411e01e0((char*)((Struct_1404c5d80_nav*)nav)->bsNavmesh, t);
+                            char** slot = (char**)sub_1411e01e0((char*)&nav->__vftable_BSNavmesh_, t);
                             if (!slot || !*slot) {
                                 ok = false;
                             } else {
@@ -380,7 +358,7 @@ void NavMeshInfoMap::CheckMap() {
                     }
                 }
                 if (ref) {
-                    NiRefObject* s = (NiRefObject*)&ref->refObject;
+                    NiRefObject* s = (NiRefObject*)&static_cast<BSHandleRefObject&>(*ref);
                     if (((_InterlockedExchangeAdd((volatile long*)&s->_refCount, -1) - 1) & 0x3FF) == 0)
                         s->DeleteThis();
                 }
@@ -388,7 +366,7 @@ void NavMeshInfoMap::CheckMap() {
                     NiRelease((char*)door, 8);
             }
             for (unsigned short t = 0; t < nav->doorPortals.size; ++t) {
-                char** slot = (char**)sub_1411e01e0((char*)((Struct_1404c5d80_nav*)nav)->bsNavmesh, t);
+                char** slot = (char**)sub_1411e01e0((char*)&nav->__vftable_BSNavmesh_, t);
                 if (!slot || !*slot)
                     continue;
                 bool ok = false;

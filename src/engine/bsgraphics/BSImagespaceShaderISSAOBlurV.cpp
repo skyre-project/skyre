@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_141508d90  name: BSImagespaceShaderISSAOBlurV::~BSImagespaceShaderISSAOBlurV  // src: GUESS (confidence: high) (calls base dtor, frees 0x1a8 bytes when flags&1, returns this; scalar deleting dtor pattern)
-// sub_141508d90: scalar deleting destructor wrapper; base dtor, then optional sized free (0x1a8) when flags&1; returns this.
+// sub_141508d90: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISSAOBlurV* BSImagespaceShaderISSAOBlurV::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508d90);
     typedef void (*SizedFree)(char*, unsigned int);

@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1412ec1e0_data: the operation's read buffer and progress; src: SHAPE (class not known)
@@ -37,21 +38,12 @@ static_assert(sizeof(Struct_1412ec1e0_fileChunk) == 0x48, "Struct_1412ec1e0_file
 static_assert(offsetof(Struct_1412ec1e0_fileChunk, chunkSize) == 0x38, "Struct_1412ec1e0_fileChunk unk38");
 static_assert(offsetof(Struct_1412ec1e0_fileChunk, next) == 0x40, "Struct_1412ec1e0_fileChunk unk40");
 
-// Struct_1412ec1e0_control: the reference-count block the callback parameters hold; src: SHAPE (use count and weak count, the vtable's slot 0 disposes, slot 1 frees)
-struct Struct_1412ec1e0_control {
-    void** vtbl;                        // 00
-    long useCount;                      // 08  // src: SHAPE (strong count)
-    long weakCount;                     // 0C  // src: SHAPE (weak count)
-};
-static_assert(sizeof(Struct_1412ec1e0_control) == 0x10, "Struct_1412ec1e0_control layout");
-static_assert(offsetof(Struct_1412ec1e0_control, useCount) == 0x8, "Struct_1412ec1e0_control useCount");
-static_assert(offsetof(Struct_1412ec1e0_control, weakCount) == 0xC, "Struct_1412ec1e0_control weakCount");
 
 // Struct_1412ec1e0_callbackParams: the object sub_141281140 moves the callback parameters into; the frame reserves 0x458 bytes for it; src: SHAPE (the callee names bnet::CallbackParams<OwnedPointer>; only the prefix is used)
 struct Struct_1412ec1e0_callbackParams {
     unsigned long long operation;       // 00  // src: GUESS (confidence: medium) (the operation the result belongs to)
     Struct_1412ec1e0_fileChunk* chunk;  // 08  // src: GUESS (confidence: medium) (the chunk just read)
-    Struct_1412ec1e0_control* control;  // 10  // src: GUESS (confidence: medium) (the owned reference-count block)
+    std__Ref_count_base* control;  // 10  // src: GUESS (confidence: medium) (the owned reference-count block)
     unsigned long long error;           // 18  // src: GUESS (confidence: medium) (status code looked up in sub_1412b4840)
     unsigned char _pad_20[0x458 - 0x20];
 };
@@ -102,13 +94,13 @@ extern "C" long long sub_1412ec1e0(Struct_1412ec1e0_context* context /* src: GUE
         }
     }
 
-    Struct_1412ec1e0_control* control = moved->control;
+    std__Ref_count_base* control = moved->control;
     if (control) {
-        result = (unsigned int)_InterlockedExchangeAdd(&control->useCount, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((long*)&control->useCount, -1);
         if (result == 1) {
-            result = ((long long (*)(Struct_1412ec1e0_control*))control->vtbl[0])(control);
-            if (_InterlockedExchangeAdd(&control->weakCount, -1) == 1)
-                return ((long long (*)(Struct_1412ec1e0_control*))control->vtbl[1])(control);
+            result = ((long long (*)(std__Ref_count_base*))((void **)control->vtbl)[0])(control);
+            if (_InterlockedExchangeAdd((long*)&control->weakCount, -1) == 1)
+                return ((long long (*)(std__Ref_count_base*))((void **)control->vtbl)[1])(control);
         }
     }
     return result;

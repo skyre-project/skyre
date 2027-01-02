@@ -1,6 +1,7 @@
 // MagicItemDataCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicItemDataCollector.h
 #include "types/TESNPC.h"
+#include "types/TESRace.h"
 #include "types/Effect.h"
 #include "types/TESForm.h"
 #include "types/EffectSetting.h"
@@ -8,15 +9,6 @@
 #include "global_names.h"  // global names
 struct Effect;
 struct MagicItemDataCollector;
-
-namespace {
-// Struct_1405d5c80_effectData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405d5c80_effectData {
-    unsigned char _pad_0[0x128];
-    unsigned int bodySize;  // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d5c80_effectData) == 0x12C, "Struct_1405d5c80_effectData layout");
-}
 
 namespace {
 // Struct_1405d5c80_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -46,7 +38,7 @@ extern "C" char DAT_1418f6308[];
 extern "C" char DAT_1417e32a0[];
 
 // sub_1405c2a80  name: MagicItemDataCollector::~MagicItemDataCollector  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicItemTraversalFunctor() = default)
-// sub_1405c2a80: deleting-dtor style wrapper; runs sub_1405c2790, then sized free (0x50) if flag bit0 set; returns this.
+// sub_1405c2a80: Destroys the object; the caller's flag says whether its memory is freed too.
 MagicItemDataCollector* MagicItemDataCollector::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405c2a80);
     MagicItemDataCollector_dtor_c2790(this);
@@ -82,9 +74,9 @@ unsigned int MagicItemDataCollector::operator()(char* apItem /* name src: FO4_PD
             TESForm* effect = (form->data).associatedForm;  // src: GUESS (medium)
             if (effect) {
                 if (effect->formType == 0x2b) {
-                    Struct_1405d5c80_effectData* effectData = (Struct_1405d5c80_effectData*)(*(char**)&((TESNPC*)effect)->race);  // src: GUESS (low)
+                    TESRace* effectData = ((TESNPC*)effect)->race;  // src: GUESS (low)
                     if (effectData) {
-                        if (effectData->bodySize == 3)
+                        if (effectData->data.raceSize == 3)
                             this->summonsExtraLargeCreature = 1;
                     }
                 }
@@ -103,7 +95,6 @@ unsigned int MagicItemDataCollector::operator()(char* apItem /* name src: FO4_PD
 }
 
 // sub_1405c2790  name: MagicItemDataCollector::~MagicItemDataCollector  // src: LE_MAP (??1MagicItemDataCollector@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1405c2790: MagicItemDataCollector dtor body (derived vtbl, holder +0x10, dword +0x20, base vtbl)
 void** MagicItemDataCollector::Destruct_1405c2790() {
     SKD_FN(1405c2790);
     char* subobj;  // src: GUESS (medium) pointer to the +0x20 member

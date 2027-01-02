@@ -166,9 +166,7 @@ void TESObjectREFR::SetScale(float scale /* src: GUESS (medium) */) {
 }
 
 // sub_1402eee20  name: TESObjectREFR::GetTransform  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1402eee20 -- fill an effect/light record `out` from a ref: position from sub_140ede280(out, x, y, z)
-// (x,y zeroed when the ref is type 0x3e), copy the +0x54..+0x5c vector, and radius = (ushort at +0x98)*0.01,
-// scaled by sub_1403c65c0(owner) when the owner (+0x40) is type 0x2b.
+// Writes the reference's rotation (only heading for actors), position and scale, with the NPC's height.
 void TESObjectREFR::GetTransform(void* out__p) {
     SKD_FN(1402eee20);
     Struct_1402eee20_out* out = (Struct_1402eee20_out*)out__p;
@@ -193,9 +191,7 @@ void TESObjectREFR::GetTransform(void* out__p) {
 }
 
 // sub_1402f0e20  name: TESObjectREFR::SetAngleOnReferenceZ  // src: FO4_PDB (order: between 1402f0da0 and 1402f10d0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 187, here 193)
-// sub_1402f0e20 -- set the ref rotation (+0x50): on change, run sub_1402e7310, store it (wrapped into
-// [0, 2pi] for type-0x3e refs) and ask the ref to update (vfunc[0xa](2)); marks the 3D data (+0x68) dirty (bit 4
-// of +0x28) when the update succeeded.
+// Sets the Z rotation, within a full turn for actors; on a change marks the reference moved.
 void TESObjectREFR::SetAngleOnReferenceZ(float angleZ /* src: GUESS (high) */) {
     SKD_FN(1402f0e20);
     if (angleZ != this->data.angle.z) {
@@ -222,8 +218,7 @@ void TESObjectREFR::SetAngleOnReferenceZ(float angleZ /* src: GUESS (high) */) {
 }
 
 // sub_1402ff030  name: TESObjectREFR::GetMarkerUsed  // src: LE_MAP (?GetMarkerUsed@TESObjectREFR@@QAE_NI_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1402ff030 -- under the (re-entrantly taken) lock at this+0x88: fetch recs 0x12 and 0x7e from this+0x70;
-// ok = sub_140181f20(rec12, a) if the owner type is 0x28, else/or sub_1401821a0(rec7e, a) when !flag.
+// Says whether the furniture marker is in use or, unless the flag is set, reserved.
 unsigned char TESObjectREFR::GetMarkerUsed(unsigned context /* src: GUESS (low) */, unsigned char flag) {
     SKD_FN(1402ff030);
     Lk outer((uint64_t*)&this->extraList._lock._writerThread);  // lock at this+0x88; src: GUESS (confidence: medium) (read off the code: member TESObjectREFR)
@@ -270,7 +265,7 @@ unsigned* TESObjectREFR::GetMarkerUser(unsigned* out /* src: GUESS (high) */, un
 }
 
 // sub_1402e6ab0  name: TESObjectREFR::SetCurrentSceneActionComplete  // src: FO4_PDB (TESObjectREFR::SetCurrentSceneActionComplete, loose hash (mnemonics + operand kinds), unique on both sides)
-// sub_1402e6ab0 -- r = this->vfunc[0x4a](); if r, forward sub_1403a8980(r, (Actor*)this, arg).
+// Marks an action as complete in the reference's current scene, if it is in one.
 void TESObjectREFR::SetCurrentSceneActionComplete(int aeType /* name src: FO4_PDB */) {
     SKD_FN(1402e6ab0);
     Actor* self = (Actor*)this;

@@ -1,5 +1,6 @@
 // name: GFxResourceWeakLib::~GFxResourceWeakLib  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.682; declared GFxResourceWeakLib::~GFxResourceWeakLib(void))
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GFxResourceWeakLib.h"
 #include <intrin.h>
 // Recursive-CS-guarded table teardown: sets vptr, clears slot states, frees table via MM vfunc, deletes CS, then tail-calls base dtor sub_140cf3100.
@@ -32,14 +33,6 @@ struct Struct_140d06cf0_x28 {
 }
 
 namespace {
-// Struct_140d06cf0_m128i_i64: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d06cf0_m128i_i64 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d06cf0_m128i_i64_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d06cf0_m128i_i64_el {
     unsigned char _pad_0[0x10];
@@ -64,35 +57,6 @@ struct Struct_140d06cf0_tbl_2 {
 static_assert(sizeof(Struct_140d06cf0_tbl_2) == 0x18, "Struct_140d06cf0_tbl_2 layout");
 }
 
-namespace {
-// Struct_140d06cf0_tbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d06cf0_tbl {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d06cf0_tbl) == 0x10, "Struct_140d06cf0_tbl layout");
-}
-
-
-namespace {
-// Struct_140d06cf0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d06cf0_t {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d06cf0_t) == 0x10, "Struct_140d06cf0_t layout");
-}
-
-namespace {
-// Struct_140d06cf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d06cf0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char lock[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char resourceSet[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* imageHeap;                        // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d06cf0_self) == 0x50, "Struct_140d06cf0_self layout");
-}
 
 extern "C" char DAT_141a27a18[];
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -101,18 +65,18 @@ extern "C" void GLock_dtor(LPCRITICAL_SECTION cs);  // 140d6eb90: DeleteCritical
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d06cf0(GFxResourceWeakLib* weakLib /* src: GUESS (medium) */) {
-    Struct_140d06cf0_self* self = (Struct_140d06cf0_self*)weakLib;
+    GFxResourceWeakLib* self = weakLib;
     *(void**)weakLib = GFxResourceWeakLib_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->lock);
 
     __m128i currentPos;
     __m128i initialPos;
-    void** slot = (void**)&self->resourceSet;
+    void** slot = (void**)&self->unk40;
     if (!(*slot)) {
         initialPos = _mm_setzero_si128();
     } else {
-        Struct_140d06cf0_tbl* tbl = (Struct_140d06cf0_tbl*)*slot;
-        unsigned long long n = tbl->sizeMask;
+        GHashSetBase__TableType* tbl = (GHashSetBase__TableType*)*slot;
+        unsigned long long n = tbl->SizeMask;
         unsigned long long k = 0;
         unsigned long long* p = &((Struct_140d06cf0_tbl_2*)tbl)->nextInChain;
         do {
@@ -128,11 +92,11 @@ extern "C" void sub_140d06cf0(GFxResourceWeakLib* weakLib /* src: GUESS (medium)
     currentPos = initialPos;
     unsigned long long idx = initialPos.m128i_i64[1];
     while (initialPos.m128i_i64[0]) {
-        Struct_140d06cf0_t* t = (Struct_140d06cf0_t*)*(char**)initialPos.m128i_i64[0];
-        if (!t || (long long)idx > (long long)t->sizeMask)
+        GHashSetBase__TableType* t = (GHashSetBase__TableType*)*(char**)initialPos.m128i_i64[0];
+        if (!t || (long long)idx > (long long)t->SizeMask)
             break;
         ((Struct_140d06cf0_x28*)(((Struct_140d06cf0_t_el*)((Struct_140d06cf0_t_h*)t)->entryResources)[idx].resource))->ownerLib = 0;
-        unsigned long long tableCount = ((Struct_140d06cf0_m128i_i64*)(*(char**)initialPos.m128i_i64[0]))->sizeMask;
+        unsigned long long tableCount = ((GHashSetBase__TableType*)(*(char**)initialPos.m128i_i64[0]))->SizeMask;
         if ((long long)idx <= (long long)tableCount && ++idx <= tableCount) {
             unsigned long long* entryCursor = (unsigned long long*)&((Struct_140d06cf0_m128i_i64_el*)(*(char**)initialPos.m128i_i64[0]))[idx].nextInChain[0];
             do {
@@ -146,13 +110,13 @@ extern "C" void sub_140d06cf0(GFxResourceWeakLib* weakLib /* src: GUESS (medium)
 
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->lock);
 
-    void* o = self->imageHeap;
+    void* o = self->pImageHeap;
     if (o)
         (*(void (**)(void*))(*(char**)o + 0x40))(o);
 
     if ((*slot)) {
-        Struct_140d06cf0_tbl* tbl = (Struct_140d06cf0_tbl*)*slot;
-        unsigned long long cnt = tbl->sizeMask + 1;
+        GHashSetBase__TableType* tbl = (GHashSetBase__TableType*)*slot;
+        unsigned long long cnt = tbl->SizeMask + 1;
         unsigned long long off = 0;
         do {
             if (((Struct_140d06cf0_tbl_b*)((char*)tbl + off))->nextInChain != 0xFFFFFFFFFFFFFFFEull)

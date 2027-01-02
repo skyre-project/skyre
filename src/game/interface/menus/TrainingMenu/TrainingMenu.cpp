@@ -2,6 +2,8 @@
 // Layout: types/TrainingMenu.h
 #include "mem_context.h"
 #include "types/TESClass.h"
+#include "engine_views.h"
+#include "types/BSUIMessageData.h"
 #include "types/ActorValueOwner.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "types/UIMessage.h"
@@ -34,35 +36,6 @@ struct Struct_140985740_payload {
 static_assert(sizeof(Struct_140985740_payload) == 0x18, "Struct_140985740_payload layout");
 }
 
-namespace {
-// Struct_140985740_dataPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140985740_dataPtr {
-    unsigned char _pad_0[0x18];
-    char* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140985740_dataPtr) == 0x20, "Struct_140985740_dataPtr layout");
-}
-
-namespace {
-// Struct_140985670_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140985670_v {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140985670_v) == 0xC, "Struct_140985670_v layout");
-}
-
-// Opaque_140985a90_npc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140985a90_npc;
-
-namespace {
-// Struct_140985670_ovt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140985670_ovt {
-    unsigned char _pad_0[0x60];
-    void* unk60;  // 60
-};
-static_assert(sizeof(Struct_140985670_ovt) == 0x68, "Struct_140985670_ovt layout");
-}
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void SendHUDMessage_PushHUDMode(char* a);  // 140935090
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(char* self, void* arg);  // 1403ccde0
@@ -232,7 +205,7 @@ TrainingMenu* TrainingMenu::Construct() {
 }
 
 // sub_140985670  name: TrainingMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_cbReg) override)
-// Acquires two handles via sub_140cfc860, calls obj vtbl[1] with each, releases them (last ref calls DAT_143275ae0 vtbl[0x60]).
+// Registers the menu's Scaleform callbacks.
 long long TrainingMenu::Accept_140985670(FxDelegateHandler__CallbackProcessor* cbReg /* src: GUESS (high) */) {
     SKD_FN(140985670);
     {
@@ -245,17 +218,17 @@ long long TrainingMenu::Accept_140985670(FxDelegateHandler__CallbackProcessor* c
     GString_ctor_fc860(&handle, str_Exit);
     void** vt = *(void***)cbReg;
     long long ret = ((long long (*)(void*, void*, void*))vt[1])(cbReg, &handle, (void*)UIMessageQueue_AddMessage_On_858b0);  // src: GUESS (medium)
-    Struct_140985670_v* v = (Struct_140985670_v*)((unsigned long long)handle & ~3ULL);  // src: GUESS (medium)
+    CountedObject* v = (CountedObject*)((unsigned long long)handle & ~3ULL);  // src: GUESS (medium)
     if (_InterlockedExchangeAdd((volatile long*)&v->refCount, -1) == 1) {
         GMemoryHeap* singleton = GMemory_pGlobalHeap;  // src: GUESS (low)
-        Struct_140985670_ovt* ovt = (Struct_140985670_ovt*)*(void***)singleton;
+        GMemoryHeap_vtbl* ovt = (GMemoryHeap_vtbl*)*(void***)singleton;
         return ((long long (*)(void*, void*))(*(const GMemoryHeap_vtbl**)singleton)->Free)(singleton, v);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     return ret;  // src: GUESS (low)
 }
 
 // sub_140985740  name: TrainingMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
-// Dispatches on a2->type under a TLS tag scope (0x46); returns a 0/1 flag.
+// Handles the interface messages of the menu.
 __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     SKD_FN(140985740);
     unsigned result = 0;  // src: GUESS (medium) (0/1 return flag)
@@ -272,9 +245,9 @@ __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             this->IMenu::ProcessMessage(msg);
             return result;
         }
-        Struct_140985740_dataPtr* dataPtr = (Struct_140985740_dataPtr*)*(char**)&msg->data;  // src: GUESS (medium) (message payload)
+        BSUIMessageData* dataPtr = (BSUIMessageData*)*(char**)&msg->data;  // src: GUESS (medium) (message payload)
         if (dataPtr) {
-            char* target = dataPtr->userEvent;  // src: GUESS (low) (compared against menu objects)
+            char* target = dataPtr->fixedStr.data;  // src: GUESS (low) (compared against menu objects)
             if (target == g_pUserEvents->cancel.data) {
                 g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->trainingMenu, 3, 0);
             } else if (target == g_pUserEvents->accept.data) {
@@ -286,7 +259,7 @@ __int64 TrainingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
 }
 
 // sub_140985840  name: TrainingMenu::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSource<MenuOpenCloseEvent>* a_eventSource) override)
-// sub_140985840: if *(a2) matches g->+0x98 and *(a2+8) is zero, call sub_1401b47f0(DAT_1421a05c0, g+0x170, 3, 0); return 0.
+// sub_140985840: Closes the training menu when the dialogue menu closes.
 BSEventNotifyControl TrainingMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /* src: GUESS (high) */, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) {
     SKD_FN(140985840);
     MenuOpenCloseEvent* a_event = (MenuOpenCloseEvent*)a_event_;  // EVID1 w10: the typed parameter, read as before
@@ -299,7 +272,7 @@ BSEventNotifyControl TrainingMenu::ProcessEvent(const MenuOpenCloseEvent* a_even
 }
 
 // sub_140985a90  name: TrainingMenu::TrainSkill  // src: GUESS (confidence: medium) (checks skill cap and gold cost, deducts gold, increments training count, updates the menu UI, and sh)
-// sub_140985a90: processes skill training purchase, updates player skill/gold, and refreshes training UI
+// sub_140985a90: Trains one skill level for gold, and refreshes the menu.
 void TrainingMenu::TrainSkill() {
     SKD_FN(140985a90);
     Actor* trainer = this->trainer;  // src: GUESS (low)
@@ -307,7 +280,7 @@ void TrainingMenu::TrainSkill() {
         return;
     }
 
-    Opaque_140985a90_npc* npc = (Opaque_140985a90_npc*)Actor_GetClass((char*)trainer);  // src: GUESS (medium)
+    TESClass* npc = (TESClass*)Actor_GetClass((char*)trainer);  // src: GUESS (medium)
     float cost = 0.0f;  // src: GUESS (high)
     PlayerCharacter* player = g_pPlayer;  // src: GUESS (high)
 
@@ -363,7 +336,7 @@ show_err:
 }
 
 // sub_140985c70  name: TrainingMenu::UpdateDisplay  // src: LE_MAP (?UpdateDisplay@TrainingMenu@@AAEXXZ, matched by unique string "%s %.0f")
-// sub_140985c70: updates five HUD/menu GFxValue text fields from player/actor state
+// sub_140985c70: Updates the text fields of the menu.
 void TrainingMenu::UpdateDisplay() {
     SKD_FN(140985c70);
     char* target = Actor_GetClass((char*)this->trainer);  // src: GUESS (high) (target actor/ref for the level lookup)
@@ -447,7 +420,7 @@ TrainingMenu* TrainingMenu::DeletingDtor(unsigned int flags /* src: GUESS (mediu
 }
 
 // sub_1409858e0  name: TrainingMenu::UpdateTrainer  // src: GUESS (confidence: medium) (swaps trainer ref with refcounting, then rebinds GFx SkillName/TrainCost/CurrentGold fields via "Tra)
-// Refreshes the training menu object: swaps the ref at +0x38, rebinds skill fields via the TrainingMenuObj lookup.
+// Changes the trainer and updates the menu for their skill.
 __int64 TrainingMenu::UpdateTrainer(s64* newRef /* src: GUESS (medium) */) {
     SKD_FN(1409858e0);
     __int64 ret = *newRef;  // src: GUESS (low)
@@ -466,7 +439,7 @@ __int64 TrainingMenu::UpdateTrainer(s64* newRef /* src: GUESS (medium) */) {
     }
     Actor* currentTrainer = this->trainer;  // src: GUESS (medium)
     if (currentTrainer) {
-        TESClass* skillInfo = (TESClass*)((TESClass * (*)(void* a)) Actor_GetClass)(currentTrainer);  // src: GUESS (medium)
+        TESClass* skillInfo = ((TESClass * (*)(void* a)) Actor_GetClass)(currentTrainer);  // src: GUESS (medium)
         if (skillInfo)
             this->skill = sub_1403b2ae0((char*)skillInfo);
         ret = ((long long (*)(void*, char*, const char*))(*(const GFxMovieView_vtbl**)this->uiMovie)->GetVariable)(this->uiMovie, (char*)&this->trainingMenuObj, "TrainingMenuObj");

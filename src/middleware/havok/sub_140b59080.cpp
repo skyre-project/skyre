@@ -1,5 +1,6 @@
 // name: hkpWorld::addWorldPostCollideListener  // src: HAVOK_SDK (declared in hkpWorld.h; adds to the array at +0x228)
 // sub_140b59080: append pointer to array at self+0x228, growing if full; returns data pointer.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpWorld.h"
 #include "global_names.h"  // global names
 

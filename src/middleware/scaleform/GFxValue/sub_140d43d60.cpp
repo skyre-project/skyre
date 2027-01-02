@@ -4,6 +4,7 @@
 // the movie, steps the timeline(s) the needed number of frames, runs the per-frame callbacks (vfunc +0xf8 with the
 // frame fraction) and returns the time until the next advance is due (0.05 if the movie is paused/locked).
 #include "types/GFxStateBagImpl.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot__MemoryContextImpl.h"
 #include "types/GFxSprite.h"
 #include "types/Struct_140d5f1e0.h"
@@ -107,15 +108,6 @@ static_assert(sizeof(Struct_140d43d60_a1) == 0x38, "Struct_140d43d60_a1 layout")
 }
 
 namespace {
-// Struct_140d43d60_v69: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d43d60_v69 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d43d60_v69) == 0x14, "Struct_140d43d60_v69 layout");
-}
-
-namespace {
 // Struct_140d43d60_v100: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d43d60_v100 {
     void* unk00;  // 00
@@ -139,7 +131,7 @@ struct Struct_140d43d60_v67 {
     unsigned char _pad_11[0x7];
     void* targetObject;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
-    Struct_140d43d60_v69* methodName;        // 28  src: GUESS (medium)
+    GASStringNode* methodName;        // 28  src: GUESS (medium)
     unsigned char arguments[0x30];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* characterHandle;                        // 60  src: GUESS (medium)
     unsigned char isActive;                // 68  src: GUESS (medium)
@@ -387,8 +379,8 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
                                 }
                             }
                             GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&expiredTimer->arguments);
-                            Struct_140d43d60_v69* unk28 = expiredTimer->methodName;
-                            if (--unk28->refCount == 0) GASStringNode_ReleaseNode(unk28);
+                            GASStringNode* unk28 = expiredTimer->methodName;
+                            if (--unk28->RefCount == 0) GASStringNode_ReleaseNode(unk28);
                             int* unk20 = (int*)expiredTimer->unk20;
                             if (unk20) {
                                 if (--*unk20 == 0) freeBlock(unk20);

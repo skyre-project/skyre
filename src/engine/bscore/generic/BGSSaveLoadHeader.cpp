@@ -1,6 +1,7 @@
 // BGSSaveLoadHeader: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadHeader.h
 #include "types/BGSSaveLoadHeader.h"
+#include "types/TESNPC.h"
 #include "types/NiRefObject.h"
 #include "types/BGSSaveLoadManager.h"
 #include "types/BSSaveDataSystemUtilityFile.h"
@@ -14,14 +15,6 @@
 #include "global_names.h"  // global names
 #include "skd_ints.h"
 #include "types/BGSSaveLoadFileEntry.h"
-namespace {
-// Struct_14061e9e0_racePtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14061e9e0_racePtr {
-    unsigned char _pad_0[0x158];
-    void* raceForm;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14061e9e0_racePtr) == 0x160, "Struct_14061e9e0_racePtr layout");
-}
 namespace {
 // Struct_14061e9e0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061e9e0_a1_2 {
@@ -201,8 +194,8 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* saveFile
     pSaveLoadManager->GetPlayTimeString(gameDate, true);
     BGSSaveGameBuffer_SaveString(&saveBuf.buf, gameDate, 0);
 
-    Struct_14061e9e0_racePtr* racePtr = (Struct_14061e9e0_racePtr*)*(char**)&g_pPlayer->data.objectReference;
-    void* raceForm = racePtr->raceForm;
+    TESNPC* racePtr = (TESNPC*)*(char**)&g_pPlayer->data.objectReference;
+    void* raceForm = racePtr->race;
     const char* raceEdid = (*(const char*(__fastcall**)(void*))(*(char**)raceForm + 0x190))(raceForm);
     BGSSaveGameBuffer_SaveString(&saveBuf.buf, raceEdid, 0);
 

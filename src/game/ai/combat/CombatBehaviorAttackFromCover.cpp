@@ -1,6 +1,11 @@
 // CombatBehaviorAttackFromCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAttackFromCover.h
 #include "types/CombatBehaviorAttackFromCover.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorController.h"
+#include "types/BSHandleRefObject.h"
+#include "types/CombatState.h"
+#include "types/CombatController.h"
 #include "types/CombatPathT.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -30,15 +35,6 @@ struct Struct_1408d3d20_target_3 {
     unsigned char coverLocation[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_target_3) == 0x80, "Struct_1408d3d20_target_3 layout");
-}
-namespace {
-// Struct_1408d3d20_resolvedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3d20_resolvedObj {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3d20_resolvedObj) == 0x2C, "Struct_1408d3d20_resolvedObj layout");
 }
 namespace {
 // Struct_1408d3d20_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -78,14 +74,6 @@ struct Struct_1408d3d20_combatCtrl {
 static_assert(sizeof(Struct_1408d3d20_combatCtrl) == 0x28, "Struct_1408d3d20_combatCtrl layout");
 }
 namespace {
-// Struct_1408d3d20_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3d20_tlsData {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408d3d20_aiState* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408d3d20_tlsData) == 0x6A8, "Struct_1408d3d20_tlsData layout");
-}
-namespace {
 // Struct_1408d3d20_combatCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d3d20_combatCtx {
     unsigned char _pad_0[0x28];
@@ -96,8 +84,6 @@ struct Struct_1408d3d20_combatCtx {
     void* targetObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_combatCtx) == 0xD8, "Struct_1408d3d20_combatCtx layout");
-}
-namespace {
 }
 extern "C" unsigned DAT_14369a278;
 extern "C" float DAT_1419675c0;
@@ -120,75 +106,6 @@ union Buf {
         unsigned off;
     } b;
 };
-}
-namespace {
-// Struct_1408d3e80_s2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_s2_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3e80_s2_2) == 0x10, "Struct_1408d3e80_s2_2 layout");
-}
-namespace {
-// Struct_1408d3e80_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3e80_unk158) == 0x28, "Struct_1408d3e80_unk158 layout");
-}
-namespace {
-// Struct_1408d3e80_s2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_s2 {
-    unsigned char _pad_0[0x14];
-    int state;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408d3e80_s2) == 0x18, "Struct_1408d3e80_s2 layout");
-}
-namespace {
-// Struct_1408d3e80_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_mgr {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3e80_mgr) == 0x160, "Struct_1408d3e80_mgr layout");
-}
-namespace {
-// Struct_1408d3e80_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_ctx {
-    unsigned char _pad_0[0x8];
-    char* combatState;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x18];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    char* cached;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3e80_ctx) == 0xD8, "Struct_1408d3e80_ctx layout");
-}
-namespace {
-// Struct_1408d3e80_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d3e80_sub {
-    unsigned char _pad_0[0x24];
-    float coverStartTime;                        // 24  src: GUESS (low)
-    float lastHitTime;                        // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408d3e80_sub) == 0x2C, "Struct_1408d3e80_sub layout");
-}
-namespace {
-// Struct_1408d3e80_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d3e80_ctx2 {
-    unsigned char _pad_0[0x2C];
-    unsigned int targetHandle;  // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0xC];
-    void* cached;  // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d3e80_ctx2) == 0xE0, "Struct_1408d3e80_ctx2 layout");
-}
-namespace {
 }
 extern "C" bool CombatUtilities_IsInAttackRange(Actor* a1, char* a2, float a3);  // 14086b3d0
 extern "C" void CombatBehaviorAccessors_Fail(char* unusedArg, char* a2);  // 1408728f0
@@ -223,14 +140,10 @@ struct RefGuard {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, void* obj /* src: GUESS (medium) */);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -239,7 +152,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 void CombatBehaviorAttackFromCover::Enter() {
     SKD_FN(1408d3d20);
     CombatBehaviorAttackFromCover* out /* src: GUESS (low) */ = this;
-    Struct_1408d3d20_tlsData* tlsData = (Struct_1408d3d20_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot lookup)
+    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot lookup)
     Struct_1408d3d20_aiState_2* aiState = (Struct_1408d3d20_aiState_2*)tlsData->currentThread;  // src: GUESS (low) (TLS sub-object)
     Buf buf;
     buf.x = _mm_loadu_si128((const __m128i*)((Struct_1408d3d20_aiState_3*)aiState)->contextStack);
@@ -262,7 +175,7 @@ void CombatBehaviorAttackFromCover::Enter() {
         }
         buf.h.id = targetId;
         buf.h.ptr = targetObj;
-        Struct_1408d3d20_resolvedObj* resolvedObj = 0;  // src: GUESS (low) (handle-resolved object)
+        TESObjectREFR* resolvedObj = 0;  // src: GUESS (low) (handle-resolved object)
         if (targetId) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&buf.h.id, (char**)&resolvedObj);
             targetObj = (char*)resolvedObj;
@@ -279,8 +192,8 @@ void CombatBehaviorAttackFromCover::Enter() {
         }
         CombatPath_Start((long long*)out->path);
         if (resolvedObj) {
-            char* refBase = (char*)&resolvedObj->handleRefObject;  // src: GUESS (low) (embedded ref base)
-            long prevCount = _InterlockedExchangeAdd((long*)&resolvedObj->refCount, -1);  // src: GUESS (low) (ref count before release)
+            char* refBase = (char*)&static_cast<BSHandleRefObject&>(*resolvedObj);  // src: GUESS (low) (embedded ref base)
+            long prevCount = _InterlockedExchangeAdd((long*)&resolvedObj->_refCount, -1);  // src: GUESS (low) (ref count before release)
             if (((prevCount - 1) & 0x3FF) == 0)
                 ((NiRefObject*)refBase)->DeleteThis();
         }
@@ -300,7 +213,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
     CombatPath* s = (CombatPath*)coverNode->path;
     if (s) {
         s->Update();
-        Struct_1408d3e80_s2* pathRef = (Struct_1408d3e80_s2*)coverNode->path;
+        CombatPath* pathRef = (CombatPath*)coverNode->path;
         int state = pathRef->state;
         if (state == 5) {
             char* mgr = tls_currentThread;
@@ -311,7 +224,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         if ((unsigned)(state - 1) > 2 && pathRef) {
             coverNode->path = nullptr;
             if (pathRef) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d3e80_s2_2*)pathRef)->refCount, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&pathRef->_refCount, -1) == 1) {
                     ((NiRefObject*)pathRef)->DeleteThis();
                 }
             }
@@ -328,19 +241,19 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         coverNode->attackTimer.startTime = now;
         *(uint32_t*)&coverNode->attackTimer.targetTime = 0x3E800000u;
 
-        Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_currentThread;
-        Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
-        Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->combatState;
+        CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls_currentThread;
+        CombatController* ctx = (CombatController*)mgr->controller->combatController;
+        CombatState* sub = ctx->state;
         float now2 = AITimer_fTimer;
-        if (now2 - sub->coverStartTime >= fCombatCoverAttackMaxWaitTime ||
-            now2 - sub->lastHitTime < kFloat_0p5_copy3) {
+        if (now2 - sub->lastAttackTimeStamp >= fCombatCoverAttackMaxWaitTime ||
+            now2 - sub->lastDamagedTimeStamp < kFloat_0p5_copy3) {
             CombatBehaviorThread_Ascend((char*)mgr);
             return;
         }
 
         HandlePair speakerPair;
         if (ctx->cacheCount != 0) {
-            speakerPair.cached = ctx->cached;
+            speakerPair.cached = (char *)ctx->cachedAttacker;
             speakerPair.handle = 0;
         } else {
             speakerPair.handle = ctx->attackerHandle;
@@ -353,15 +266,15 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&speakerPair.handle, &speakerGuard.ref);
             speakerRef = (TESObjectREFR*)speakerGuard.ref;
             speakerGuard.ptr = (char*)speakerRef;
-            mgr = (Struct_1408d3e80_mgr*)tls_currentThread;
+            mgr = (CombatBehaviorThread*)tls_currentThread;
         } else {
             speakerGuard.ptr = (char*)speakerRef;
         }
 
-        Struct_1408d3e80_ctx2* ctx2 = (Struct_1408d3e80_ctx2*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
+        CombatController* ctx2 = (CombatController*)mgr->controller->combatController;
         HandlePair targetPair;
         if (ctx2->cacheCount != 0) {
-            targetPair.cached = (char*)ctx2->cached;
+            targetPair.cached = (char*)ctx2->cachedTarget;
             targetPair.handle = 0;
         } else {
             targetPair.handle = ctx2->targetHandle;
@@ -388,16 +301,16 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
             CombatBehaviorAccessors_Fail((char*)coverNode, (char*)behaviorThread);
             return;
         }
-        Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_currentThread;
-        Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
-        Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->combatState;
-        if (now - sub->coverStartTime > elapsed) {
+        CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls_currentThread;
+        CombatController* ctx = (CombatController*)mgr->controller->combatController;
+        CombatState* sub = ctx->state;
+        if (now - sub->lastAttackTimeStamp > elapsed) {
             return;
         }
 
         HandlePair waitPair;
         if (ctx->cacheCount != 0) {
-            waitPair.cached = ctx->cached;
+            waitPair.cached = (char *)ctx->cachedAttacker;
             waitPair.handle = 0;
         } else {
             waitPair.handle = ctx->attackerHandle;

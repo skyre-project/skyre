@@ -4,15 +4,6 @@
 #include "types/MemoryManager.h"
 
 namespace {
-// Struct_1416107d0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1416107d0_sub {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1416107d0_sub) == 0x18, "Struct_1416107d0_sub layout");
-}
-
-namespace {
 // Struct_1416107d0_DAT_14369acb8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416107d0_DAT_14369acb8 {
     unsigned char _pad_0[0x98];
@@ -57,9 +48,9 @@ extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) 
         (*(long long*)&dialog->textWidget) = 0;
         (*(long long*)&dialog->imageWidget) = 0;
         ((char*)dialog)[0xb8] = 0;
-        Struct_1416107d0_sub* sub = (Struct_1416107d0_sub*)&dialog->downloads;  // src: GUESS (low)
+        clib::BSTArray<void>* sub = &dialog->downloads;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(sub);
-        BSTArrayBase_ctor(&sub->count);
+        BSTArrayBase_ctor(&sub->size);
         (*(int*)&dialog->unk50) = 7;
         ((char*)dialog)[0xa0] = 0;
     } else {

@@ -21,7 +21,7 @@ extern "C" void BSAnimationGraphManager_Save(void* rcx, AnimationStreamSaveGame*
 extern "C" char vtbl_1418298a8[];
 
 // sub_1402fe2b0  name: AnimationStreamSaveGame::`scalar deleting destructor'  // src: LE_MAP (??_GAnimationStreamSaveGame@@UAEPAXI@Z, matched by vtable slot 0x0 of AnimationStreamSaveGame)
-// sub_1402fe2b0: scalar deleting destructor wrapper (dtor, then optional delete of 0x10-byte object when flags&1).
+// sub_1402fe2b0: Destroys the object; the caller's flag says whether its memory is freed too.
 AnimationStreamSaveGame* AnimationStreamSaveGame::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1402fe2b0);
     AnimationStreamSaveGame_dtor((void**)this);

@@ -1,6 +1,7 @@
 // name: hkbTimerModifier::hkbTimerModifier  // src: LE_MAP (??0hkbTimerModifier@@QAE@ABV0@@Z, matched by the vtables it references: hkbModifier,hkbTimerModifier)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Copy-constructs hkbTimerModifier from src (base copy ctor, vtable stores, field copies, refcounted ptr swap).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbTimerModifier.h"
 #include <windows.h>
 #include <stdint.h>

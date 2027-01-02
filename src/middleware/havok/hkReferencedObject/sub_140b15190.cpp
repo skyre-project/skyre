@@ -5,6 +5,7 @@
 // or the world's), the proxy's downward momentum when asked for, and gravity times the time step.
 #include "havok_simd.h"
 #include "types/hkbProxyModifier.h"
+#include "types/hkbCharacter.h"
 
 using namespace hksimd;
 
@@ -15,14 +16,9 @@ struct Struct_140b15190_qsTransform {  // hkQsTransform, its first two members
 };
 static_assert(sizeof(Struct_140b15190_qsTransform) == 0x20, "Struct_140b15190_qsTransform layout");
 
-struct Struct_140b15190_character {  // hkbCharacter
-    unsigned char _pad_0[0x88];
-    const Struct_140b15190_qsTransform* worldFromModel;  // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b15190_character) == 0x90, "Struct_140b15190_character layout");
 
 struct Struct_140b15190_context {  // hkbContext
-    const Struct_140b15190_character* character;  // 00
+    const hkbCharacter* character;  // 00
 };
 
 struct Struct_140b15190_world {  // hkpWorld
@@ -41,7 +37,7 @@ extern "C" void sub_140b15190(hkbProxyModifier* self /* src: GUESS (high) */, St
     if (self->ignoreIncomingTranslation) {
         *velocity = *hkpCharacterProxy_GetVelocityAddress(self->characterProxy);
     } else {
-        const Struct_140b15190_qsTransform& before = *context->character->worldFromModel;
+        const Struct_140b15190_qsTransform& before = *((Struct_140b15190_qsTransform *const)context->character->worldFromModel);
         const __m128 inverse = Conjugate(before.rotation);
         const __m128 moved = _mm_add_ps(RotateBy(inverse, worldFromModel->translation), Negate(RotateByInverse(before.rotation, before.translation)));
         *velocity = Scale(RotateBy(worldFromModel->rotation, moved), 1.0f / self->timestep);

@@ -66,8 +66,8 @@ struct CollisionShapeRecord {
 };
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 // body: MUDCRAB (unmapped/support/Shape56ef20.cpp)
 extern "C" bool sub_14056efa0(Struct_14056efa0_record* record /* src: GUESS (medium) */, float* offsets /* src: GUESS (low) */) {
     CollisionShapeRecord relative;

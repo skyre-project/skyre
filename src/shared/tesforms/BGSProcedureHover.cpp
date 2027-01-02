@@ -30,6 +30,8 @@
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_140474830_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -38,16 +40,6 @@ struct Struct_140474830_a2 {
     char* execState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140474830_a2) == 0x10, "Struct_140474830_a2 layout");
-}
-
-namespace {
-// Struct_140474aa0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140474aa0_obj {
-    unsigned char _pad_0[0xC8];
-    unsigned int actorState;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-};
-static_assert(sizeof(Struct_140474aa0_obj) == 0xD0, "Struct_140474aa0_obj layout");
 }
 
 namespace {
@@ -370,12 +362,12 @@ void BGSProcedureHover::InitActorLocation(Struct_1404748b0* arContext /* name sr
 // sub_140474aa0: check object via sub_140673b40, update its flags via sub_1406a4530, then release a refcounted held pointer (vtbl dtor on last ref).
 long long BGSProcedureHover::InitActorAnimPose(Struct_140474aa0* arContext /* name src: FO4_PDB */) {
     SKD_FN(140474aa0);
-    Struct_140474aa0_obj* obj = (Struct_140474aa0_obj*)*(long long*)arContext->params;  // src: GUESS (medium)
+    Actor* obj = (Actor*)*(long long*)arContext->params;  // src: GUESS (medium)
     long long checkOk = Actor_DoesFly((char*)obj);  // src: GUESS (medium)
     if ((unsigned char)checkOk) {
         Struct_140474aa0_holder* holder = (Struct_140474aa0_holder*)arContext->execState;  // src: GUESS (low)
         // flag bits 0x1C0000 == 0xC0000 select mode 3, otherwise 2
-        Actor_StartFlight((long long)obj, (obj->actorState & 0x1C0000) == 0xC0000 ? 3 : 2);
+        Actor_StartFlight((long long)obj, (obj->actorState1.lifeState & 0x1C0000) == 0xC0000 ? 3 : 2);
         long long heldRef = (long long)holder->ref;  // src: GUESS (medium)
         if (heldRef) {
             holder->ref = 0;
@@ -421,7 +413,7 @@ long long BGSProcedureHover::Process(char** arContext /* name src: FO4_PDB */) {
 }
 
 // sub_140475b20  name: BGSProcedureHover::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureHover@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureHover)
-// BGSProcedureHover scalar deleting dtor: set vtable, base dtor, optional delete(this, 0x38)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureHover* BGSProcedureHover::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140475b20);
     *((void**)this) = BGSProcedureHover_vftable;
@@ -488,7 +480,7 @@ void BGSProcedureHover::ProcessHigh(Struct_140474b30* hoverContext /* src: GUESS
         float dx = hoverActor->data.location.x - pos.x;
         float dy = hoverActor->data.location.y - pos.y;
         float dz = hoverActor->data.location.z - pos.z;
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);
         float maxDist = ((float (*)(char*))(*(const IAIWorldLocation_vtbl**)hoverTarget)->GetRadius)(hoverTarget);  // class: GUESS (confidence: medium) (read, not recorded)
         if (dist <= maxDist)
             inRange = true;
@@ -617,7 +609,7 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
         float dy = actor->data.location.y - vPos.y;
         float dx = actor->data.location.x - vPos.x;
         float distSq = (dx * dx + dy * dy) + dz * dz;
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+        float dist = sqrtf(distSq);
         float maxDist = (*(float (**)(char*))(*(void***)target + 10))(target);
         if (dist <= maxDist) {
             inRange = true;

@@ -1,20 +1,14 @@
 // havok_gp_mesh_links.h -- making two edges of a hkgpMesh neighbours.
 // src: GUESS (confidence: medium) for the names (what the code does)
 #pragma once
-#include "crt_static_once.h"
+#include "havok_null_edge.h"
 #include "havok_gp_mesh.h"
 
-extern "C" havok::GpEdge DAT_14333ae30;  // an edge of no triangle
-extern "C" int DAT_14333ae40;            // its guard
 
 namespace havok {
 
 __forceinline const GpEdge& NoEdge() {
-    InitStaticOnce(&DAT_14333ae40, [] {
-        DAT_14333ae30.triangle = nullptr;
-        DAT_14333ae30.index = 0;
-    });
-    return DAT_14333ae30;
+    return NoMeshEdgeAs<GpEdge>();
 }
 
 __forceinline void Bind(GpTriangle* triangle, int index, uintptr_t link) {

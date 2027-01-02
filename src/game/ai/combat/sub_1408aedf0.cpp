@@ -1,17 +1,10 @@
 // name: CombatGroup::GatherResolvedMembers  // src: GUESS (confidence: low) (resolves each non-null handle entry, filters, and appends with AddRef into an array)
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
+#include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-
-namespace {
-// Struct_1408aedf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aedf0_obj {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aedf0_obj) == 0x2C, "Struct_1408aedf0_obj layout");
-}
 
 namespace {
 // Struct_1408aedf0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,17 +22,6 @@ struct Struct_1408aedf0_container {
     void* scrap;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408aedf0_container) == 0x8, "Struct_1408aedf0_container layout");
-}
-
-namespace {
-// Struct_1408aedf0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aedf0_entries {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aedf0_entries) == 0x28, "Struct_1408aedf0_entries layout");
 }
 
 namespace {
@@ -72,7 +54,7 @@ struct RefRel {
 };
 }
 
-extern "C" int sub_1408aedf0(Struct_1408aedf0_entries* entries /* src: GUESS (medium) */, Struct_1408aedf0_container* container /* src: GUESS (medium) */) {
+extern "C" int sub_1408aedf0(clib::BSTScatterTableBody* entries /* src: GUESS (medium) */, Struct_1408aedf0_container* container /* src: GUESS (medium) */) {
     Struct_1408aedf0_cur* cur = 0;  // src: GUESS (medium) current entry
     char* end = 0;  // src: GUESS (medium) one past last entry in scan window
     char* last = 0;  // src: GUESS (medium) table end bound
@@ -97,13 +79,13 @@ extern "C" int sub_1408aedf0(Struct_1408aedf0_entries* entries /* src: GUESS (me
     do {
         unsigned handle = cur->refHandle;  // src: GUESS (medium) entry handle key
         Struct_1408aedf0_scrap* scrap = (Struct_1408aedf0_scrap*)container->scrap;  // src: GUESS (medium) scrap array owner
-        Struct_1408aedf0_obj* obj = 0;  // src: GUESS (medium) resolved refcounted object
+        TESObjectREFR* obj = 0;  // src: GUESS (medium) resolved refcounted object
         // BSPointerHandle::GetAndInvalidate: resolve the entry handle to a refcounted object
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &obj);
         {
             RefRel ref(((char*)obj));  // src: GUESS (low)
             if (obj) {
-                if (TESObjectREFR_IsFurniture_ffa60((TESObjectREFR*)obj)) {
+                if (TESObjectREFR_IsFurniture_ffa60(obj)) {
                     void* allocState[2];  // src: GUESS (low) allocator functor pair
                     allocState[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     allocState[1] = scrap;
@@ -113,7 +95,7 @@ extern "C" int sub_1408aedf0(Struct_1408aedf0_entries* entries /* src: GUESS (me
                     if (idx != 0xFFFFFFFFu) {
                         void** arr = (void**)scrap->references;  // src: GUESS (medium) scrap array storage
                         arr[idx] = obj;
-                        _InterlockedIncrement((long*)&obj->refCount);
+                        _InterlockedIncrement((long*)&obj->_refCount);
                         arr[idx] = obj;
                     }
                 }

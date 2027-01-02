@@ -6,7 +6,7 @@ extern "C" char DAT_1418c6910[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1404593c0  name: IProcedureTreeExecState::`scalar deleting destructor'  // src: LE_MAP (??_GIProcedureTreeExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of IProcedureTreeExecState)
-// Scalar deleting dtor for IProcedureTreeExecState: set vptr, conditionally free (size 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IProcedureTreeExecState* IProcedureTreeExecState::DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(1404593c0);
     // Store the class vtable pointer into the object's first slot.

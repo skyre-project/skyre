@@ -1,5 +1,6 @@
 // name: hkbGeneratorSyncInfo::mirrorSyncInfo  // src: GUESS (confidence: high) (the method of that name in HAVOK_SDK; replaces each point's event by its mirrored one)
 // Turns the sync points into those of the mirrored animation: left and right events change places.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbCharacter.h"
 #include "types/hkbContext.h"
 #include "types/hkbGeneratorSyncInfo.h"

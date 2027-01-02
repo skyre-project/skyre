@@ -24,7 +24,6 @@ extern "C" void sub_140ec1970(Struct_140ec1970_slot* slot /* src: GUESS (medium)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             block = (Opaque_140ec1970_block*)slot->buffer;
         }
-        ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) -- heap from MemoryManager
-        heap->Deallocate((unsigned long long)block);
+        ((ScrapHeap*)MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0))->Deallocate((unsigned long long)block);
     }
 }

@@ -21,7 +21,9 @@ struct GFxTextHighlighter {
     uint64_t Highlighters_Size;               // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     unsigned char _pad_10[0x8];
     int32_t LastId;                           // 18  // src: SCALEFORM_SDK +0x18 (old: unk18)
-    unsigned char _pad_1C[0x4];
+    unsigned char _pad_1C[0x1];
+    int8_t shortCount;                        // 1D  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_1E[0x2];
     uint64_t CorrectionPos;                   // 20  // src: GUESS (confidence: medium) (where the text that is being entered stands)
     uint64_t CorrectionLen;                   // 28  // src: GUESS (confidence: medium) (and its length)
     bool Valid;                               // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)

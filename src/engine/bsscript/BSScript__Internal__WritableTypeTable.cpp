@@ -1,6 +1,7 @@
 // BSScript__Internal__WritableTypeTable: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__WritableTypeTable.h
 #include "types/BSScript__Internal__WritableTypeTable.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 #include "types/BSScript__Internal__WritableStringTable.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
@@ -41,16 +42,6 @@ extern "C" unsigned long long BSScriptHashTable_FindOrInsert(void* a, void* b);
 extern "C" bool HashMap_Insert_add10(void* a, void* b, void* c, void* d);
 extern "C" bool BSScript_TypeAsString(void* a, void* b);
 extern "C" char DAT_1420d65e8[];
-namespace {
-// Struct_1414aca90_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414aca90_owner {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned int freeCount;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414aca90_owner) == 0x18, "Struct_1414aca90_owner layout");
-}
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int value);
 extern "C" void sub_1414ad650(char* self, void* rec);
 namespace {
@@ -186,9 +177,9 @@ void BSScript__Internal__WritableTypeTable::Clear() {
 __int64 BSScript__Internal__WritableTypeTable::Write(SaveStorageWrapper* ref /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* target /* src: GUESS (medium) */) {
     SKD_FN(1414aca90);
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
-    Struct_1414aca90_owner* owner = (Struct_1414aca90_owner*)(*slot);  // src: GUESS (medium)
+    clib::BSTScatterTable* owner = (clib::BSTScatterTable*)(*slot);  // src: GUESS (medium)
     if (owner) {
-        unsigned range = owner->capacity - owner->freeCount;  // src: GUESS (low)
+        unsigned range = owner->capacity - owner->free;  // src: GUESS (low)
         unsigned rangeFailed = BSStream_WriteUInt32(ref, range);  // src: GUESS (low)
         if (rangeFailed)
             return 0;

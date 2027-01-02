@@ -1,27 +1,10 @@
 // name: hkLs_doSimpleCollisionResponse  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.333, 1 matched callees agree; declared void hkLs_doSimpleCollisionResponse(hkpWorld *,hkpToiEvent const &,float,hkArray<hkpEntity *,hkContainerHeapAllocator> &))
 // sub_140b6f2f0: evaluate collision agent pair and collect entities or dispatch event
 #include "types/ahkpWorld.h"
+#include "types/hkpEntity.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b6f2f0_entA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b6f2f0_entA {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b6f2f0_entA) == 0x161, "Struct_140b6f2f0_entA layout");
-}
-
-namespace {
-// Struct_140b6f2f0_entB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b6f2f0_entB {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b6f2f0_entB) == 0x161, "Struct_140b6f2f0_entB layout");
-}
 
 namespace {
 // Struct_140b6f2f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -85,8 +68,8 @@ struct OutArray {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* src: GUESS (medium) */, float timeStep /* src: GUESS (medium) */, OutArray* outList /* src: GUESS (medium) */) {
     uint8_t idx0 = contact->unk38;
-    Struct_140b6f2f0_entA* entA = (Struct_140b6f2f0_entA*)contact->entA;
-    Struct_140b6f2f0_entB* entB = (Struct_140b6f2f0_entB*)contact->entB;
+    hkpEntity* entA = (hkpEntity*)contact->entA;
+    hkpEntity* entB = (hkpEntity*)contact->entB;
 
     QueryParams params;
     PairUnion pair;
@@ -125,12 +108,12 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* s
     float distA = pair.vals[1];
     float distB = pair.vals[2];
     if (distA < 0.0f) {
-        uint8_t tA = entA->motionType - 4;
+        uint8_t tA = entA->motion.type - 4;
         if (distB < 0.0f) {
             if (tA > 1u) {
                 outList->data[outList->size++] = (char*)entA;
             }
-            uint8_t tB = entB->motionType - 4;
+            uint8_t tB = entB->motion.type - 4;
             if (tB > 1u) {
                 outList->data[outList->size++] = (char*)entB;
             }
@@ -148,7 +131,7 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* s
     }
 
     if (distB < 0.0f) {
-        uint8_t tB = entB->motionType - 4;
+        uint8_t tB = entB->motion.type - 4;
         int idx = outList->size;
         char** data = outList->data;
         if (tB > 1u) {
@@ -160,8 +143,8 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* s
         return (char)(uintptr_t)data;
     }
 
-    if ((uint8_t)(entA->motionType - 4) > 1u &&
-        ((uint8_t)(entB->motionType - 4) <= 1u || distA <= distB)) {
+    if ((uint8_t)(entA->motion.type - 4) > 1u &&
+        ((uint8_t)(entB->motion.type - 4) <= 1u || distA <= distB)) {
         char** data = outList->data;
         data[outList->size++] = (char*)entA;
         return (char)(uintptr_t)data;

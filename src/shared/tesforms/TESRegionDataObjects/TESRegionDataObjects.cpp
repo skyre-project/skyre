@@ -37,15 +37,6 @@ static_assert(sizeof(Struct_140252550_entries) == 0x8, "Struct_140252550_entries
 }
 
 namespace {
-// Struct_140252300_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140252300_entryObj {
-    unsigned char _pad_0[0x40];
-    void* children;  // 40  src: GUESS (low) (field of TESRegionObject)
-};
-static_assert(sizeof(Struct_140252300_entryObj) == 0x48, "Struct_140252300_entryObj layout");
-}
-
-namespace {
 // Struct_140252300_objTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140252300_objTable {
     void* unk00;  // 00
@@ -167,9 +158,9 @@ char TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile /* name src:
     short* rec = &records->parentIndex;  // src: GUESS (high) current record cursor
     do {
         short recordIndex = *rec;  // src: GUESS (medium) index into objTable
-        Struct_140252300_entryObj* entryObj = 0;  // src: GUESS (medium) referenced object, may be null
+        TESRegionObject* entryObj = 0;  // src: GUESS (medium) referenced object, may be null
         if (recordIndex >= 0)
-            entryObj = (Struct_140252300_entryObj*)((void**)objTable)[recordIndex];
+            entryObj = (TESRegionObject*)((void**)objTable)[recordIndex];
         if (recordIndex < 0 || entryObj) {
             TESRegionObject* mem = (TESRegionObject*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium) allocation for new object
             TESRegionObject* newObj = 0;  // src: GUESS (medium) constructed object
@@ -229,19 +220,19 @@ char TESRegionDataObjects::LoadRegionDataObjects(TESFile* file /* src: GUESS (me
     do {
         if (*(unsigned char*)&file->isBigEndian)
             sub_140257220((char*)entries + 0x34 * i);
-        Struct_140252300_entryObj* parent;  // src: GUESS (medium)
+        TESRegionObject* parent;  // src: GUESS (medium)
         short entryIndex = *(short*)idPtr;  // src: GUESS (medium)
         if (entryIndex < 0) {
             parent = 0;
         } else {
-            parent = (Struct_140252300_entryObj*)((void**)indexTable)[entryIndex];
+            parent = (TESRegionObject*)((void**)indexTable)[entryIndex];
             if (!parent)
                 goto LABEL_NEXT;
         }
         TESRegionObject* recMem = (TESRegionObject*)MemoryManager::Instance().Allocate(0x50, 0, 0);  // src: GUESS (medium)
         TESRegionObject* rec = recMem ? recMem->Construct_140257960((char*)parent, (char*)entries + 0x34 * i) : 0;  // src: GUESS (medium)
         *slot = rec;
-        if (rec && ((char (*)(void*))(*(TESRegionObject_vtbl**)rec)->GetObjectA)(rec)) {
+        if (rec && ((void* (*)(void*))(*(TESRegionObject_vtbl**)rec)->GetObjectA)(rec)) {
             if (parent) {
                 TESRegionObjectList_Add((TESRegionObjectList*)(parent->children), *slot);
             } else {

@@ -3,6 +3,10 @@
 // (param_10). Scans the global list and the state's own list (sub_140af56f0 / sub_140af5610), picks the winner by
 // priority (+0x40) and appends it (rec16 = {id, id, sub, ..., state id at +0xc}).
 #include "types/hkMemoryRouter.h"
+#include "types/hkbStateMachine__StateInfo.h"
+#include "types/hkbStateMachineTransitionInfo.h"
+#include "types/hkbCharacter.h"
+#include "types/hkbBehaviorGraph.h"
 #include "types/hkbStateMachine.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -104,34 +108,9 @@ struct Struct_copyList_dofs {
 }
 
 namespace {
-// Struct_140af5a90_p9: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af5a90_p9 {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140af5a90_data_el_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140af5a90_data_el_b {
     unsigned char transitionRecord[0x10];  // 00  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140af5a90_w0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af5a90_w0 {
-    unsigned char _pad_0[0x50];
-    char* transitions;  // 50  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140af5a90_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af5a90_unk10_el {
-    unsigned char _pad_0[0x34];
-    int toStateId;                          // 34  src: GUESS (medium)
-    unsigned char _pad_38[0x10];        // 38
 };
 }
 
@@ -330,13 +309,12 @@ __forceinline void copyList(Out16* out, Arr6& a, char* self, char* graph) {
 }
 }  // namespace
 
-struct Opaque_140af5a90_p2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behaviorGraph /* src: GUESS (medium) */, int eventId /* src: GUESS (medium) */, int fromStateId /* src: GUESS (medium) */, unsigned int toStateId /* src: GUESS (medium) */, char ignoreEvents /* src: GUESS (medium) */, char ignoreToState /* src: GUESS (medium) */, void* p8,
+extern "C" void sub_140af5a90(hkbStateMachine* self, hkbBehaviorGraph* behaviorGraph /* src: GUESS (medium) */, int eventId /* src: GUESS (medium) */, int fromStateId /* src: GUESS (medium) */, unsigned int toStateId /* src: GUESS (medium) */, char ignoreEvents /* src: GUESS (medium) */, char ignoreToState /* src: GUESS (medium) */, void* p8,
                               long long* ctxRef /* src: GUESS (medium) */, Out16* outRecords /* src: GUESS (medium) */) {
     char* node = 0;
     char* r = (char*)hkbStateMachine_getNestedStateMachineTemplate(self, behaviorGraph, self->sCurrentStateIndexAndEntered >> 1);
     if (r != 0) node = (char*)hkbBehaviorGraph_getNodeClone_ce3b0(behaviorGraph, r);
-    Struct_140af5a90_graph* graph = (Struct_140af5a90_graph*)((Struct_140af5a90_p9*)(*ctxRef))->behaviorGraph;
+    Struct_140af5a90_graph* graph = (Struct_140af5a90_graph*)((hkbCharacter*)(*ctxRef))->behaviorGraph;
 
     if (eventId != -1 && eventId == self->randomTransitionEventID) {
         Arr6 A;
@@ -438,9 +416,9 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
                 if (w2 != -1) o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph->nodeMaps + 0x50, w2, 0);
                 lst = (Struct_140af5a90_lst*)o->wildcardTransitions;
             } else {
-                lst = (Struct_140af5a90_lst*)((Struct_140af5a90_w0*)(((char**)((*(clib::hkArray*)&self->states).data))[(long long)w0]))->transitions;
+                lst = (Struct_140af5a90_lst*)((hkbStateMachine__StateInfo*)(((char**)((*(clib::hkArray*)&self->states).data))[(long long)w0]))->transitions;
             }
-            int state = ((Struct_140af5a90_unk10_el*)lst->transitions)[(long long)w1].toStateId;
+            int state = ((hkbStateMachineTransitionInfo*)lst->transitions)[(long long)w1].toStateId;
             if ((unsigned)outRecords->size == (outRecords->cap & 0x3fffffff)) hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, outRecords, 0x10);
             Struct_140af5a90_slot* slot = (Struct_140af5a90_slot*)&((Struct_140af5a90_data_el_b*)outRecords->data)[(long long)outRecords->size];
             if (slot != 0) {

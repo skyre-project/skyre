@@ -232,7 +232,7 @@ BSNiNode* BSNiNode::Construct_141005070(char* src /* src: GUESS (high) */, bool 
 }
 
 // sub_141005450  name: BSNiNode::~BSNiNode  // src: COMMONLIB (vtable slot 0x0: ~BSNiNode() override)
-// Node vtable store, base dtor call, conditional sized delete (size 0x128) when flag bit 0 is set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSNiNode* BSNiNode::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141005450);
     // Install the Node vtable before the base dtor runs.

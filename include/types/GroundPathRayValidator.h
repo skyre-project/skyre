@@ -23,6 +23,8 @@ struct GroundPathRayValidator_vtbl {
 static_assert(sizeof(GroundPathRayValidator_vtbl) == 0x18, "GroundPathRayValidator vtable");
 
 struct GroundPathRayValidator : public ISmoothingRayValidator {
+    float goalZDelta;                         // 08  src: FO4_PDB (confidence: medium) GroundPathRayValidator::fGoalZDelta
+    unsigned char _pad_C[0x4];
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~GroundPathRayValidator();           // slot 000
     virtual void ValidateZDelta() override;             // slot 001  retail: sub_141241420
@@ -36,4 +38,4 @@ struct GroundPathRayValidator : public ISmoothingRayValidator {
     SKD_METHOD bool ValidateCastResult_141241490(void* a2__p, void* a3__p); // sub_141241490
 };
 
-static_assert(sizeof(GroundPathRayValidator) == 0x8, "GroundPathRayValidator layout");
+static_assert(sizeof(GroundPathRayValidator) == 0x10, "GroundPathRayValidator layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read

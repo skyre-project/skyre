@@ -1,9 +1,9 @@
 // name: GRenderer::MakeViewAndPersp3D  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.353; declared void GRenderer::MakeViewAndPersp3D(GRect<float> const &,GMatrix3D &,GMatrix3D &,float,bool))
 // Sets up the camera for a movie that is shown in 3D: it looks at the middle of the visible part of the stage, from so far away that this
 // part just fills the view. With an angle of 0 there is no perspective.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include <math.h>
 #include "gfx_text.h"
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Vector3 {

@@ -20,7 +20,7 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFuncto
 }
 
 // sub_1414dc860  name: BSScript::UnlinkedTypes::`anonymous namespace'::BuildInstructionOffsetMapFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::ByteCode::PackedInstructionStream::InstructionFunctor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_1414dc860: deleting-dtor style: dtor sub-object at +0x18, base dtor, optional free(this,0x40); returns this
+// sub_1414dc860: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor* BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor::Destruct_1414dc860(char flags /* src: GUESS (medium) */) {
     SKD_FN(1414dc860);
     BSScrapArray_Free((char*)this + 0x18);  // src: GUESS (low)

@@ -4,17 +4,9 @@
 // matches the context's id, +0xc0 matches the context's key and whose flag bit 3 (+0xdc) is clear are counted
 // (ctx+0x10) and the one with the greatest float at +0xac is remembered in ctx+8.
 #include "types/Struct_1407ed000.h"
+#include "types/_nested.h"
 #include "types/BSHandleRefObject.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1407eefd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407eefd0_self {
-    unsigned char _pad_0[0x4];
-    unsigned char lock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407eefd0_self) == 0x8, "Struct_1407eefd0_self layout");
-}
 
 namespace {
 // Struct_1407eefd0_searchCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -91,7 +83,7 @@ struct HandleRef {
 
 extern "C" void sub_1407eefd0(Struct_1407ed000* self, Struct_1407eefd0_ctx* ctx /* src: GUESS (medium) (search context: id, key, best ref) */) {
     LockRef lock;
-    BSAutoLock_BSSpinLock_ctor(&lock.p, ((Struct_1407eefd0_self*)self)->lock);
+    BSAutoLock_BSSpinLock_ctor(&lock.p, &((clib::BSSpinLock*)self)->lockCount);
     unsigned count = self->handleCount;  // src: GUESS (medium) (element count)
     if (count) {
         int* idIt = (int*)self->handles;  // src: GUESS (medium) (cursor over id array)

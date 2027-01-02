@@ -1,6 +1,9 @@
 // name: GFxButtonCharacter::RecreateCharacters  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.635, 10 matched callees agree; declared void GFxButtonCharacter::RecreateCharacters(void))
 // sub_140dda760: Scaleform GFx display list / timeline frame object instantiation and update
 #include "types/Struct_140dda760.h"
+#include "types/GASGlobalContext.h"
+#include "types/NiAVObject.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GASObjectInterface.h"
 #include "types/GFxCharacter.h"
@@ -68,34 +71,12 @@ static_assert(sizeof(Struct_140dda760_v53_p1) == 0x14, "Struct_140dda760_v53_p1 
 }
 
 namespace {
-// Struct_140dda760_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dda760_p {
-    unsigned char _pad_0[0x30];
-    unsigned char parent[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dda760_p) == 0x38, "Struct_140dda760_p layout");
-}
-
-// Opaque_140dda760_mgr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140dda760_mgr;
-
-namespace {
 // Struct_140dda760_e0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dda760_e0 {
     unsigned char _pad_0[0xF0];
     unsigned long long globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda760_e0) == 0xF8, "Struct_140dda760_e0 layout");
-}
-
-namespace {
-// Struct_140dda760_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dda760_str {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dda760_str) == 0x18, "Struct_140dda760_str layout");
 }
 
 namespace {
@@ -248,7 +229,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                     ((void (*)(char*, uint32_t))((const GFxCharacter_vtbl*)obj->unk00)->Unk_09)(  // class: GUESS (confidence: low) (read, not recorded)
                         (char*)obj, entry->d58);
 
-                    Struct_140dda760_p* p = (Struct_140dda760_p*)obj->parent;
+                    NiAVObject* p = (NiAVObject*)obj->parent;
                     obj->boolFlags &= 0xFFFEu;
                     while (p) {
                         if (((__int64 (*)(char*))(*(const GFxCharacter_vtbl**)p)->Unk_13)((char*)p)) {  // class: GUESS (confidence: low) (read, not recorded)
@@ -256,7 +237,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                             ((void (*)(char*))((const GFxCharacter_vtbl*)obj->unk00)->Unk_14)((char*)obj);  // class: GUESS (confidence: low) (read, not recorded)
                             break;
                         }
-                        p = (Struct_140dda760_p*)*(char**)&p->parent;
+                        p = (NiAVObject*)*(char**)&p->parent;
                     }
 
                     GFxSprite* target = (GFxSprite*)(((*(uint8_t*)&obj->boolFlags >> 7) & 1) ? (char*)obj : nullptr);
@@ -264,7 +245,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                         GFxMovieRoot* ctx = (GFxMovieRoot*)((char* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetMovieRoot)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                         char* sub = (char*)&target->unk98;
                         if (((unsigned int (*)(char*))(*(const GASObjectInterface_vtbl**)sub)->GASObjectInterface_02)(sub) == 2) {  // class: GUESS (confidence: medium) (read, not recorded)
-                            Opaque_140dda760_mgr* mgr = (Opaque_140dda760_mgr*)((void* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetGC)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
+                            GASGlobalContext* mgr = (GASGlobalContext*)((void* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetGC)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                             int charIdThird = entry->id50;
                             Pair53 fnRef;
                             _mm_storeu_si128(reinterpret_cast<__m128i*>(&fnRef.p0), _mm_setzero_si128());
@@ -275,11 +256,11 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                             if (found) {
                                 Struct_140dda760_e0* scriptEnv = (Struct_140dda760_e0*)((long long (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetASEnvironment_1C)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                                 uint64_t raw = *found & ~3ULL;
-                                Struct_140dda760_str* str = (Struct_140dda760_str*)GASStringManager_CreateStringNode_0a130(
+                                GASStringNode* str = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
                                     ((Struct_140dda760_unkF0*)scriptEnv->globalContext)->stringManager,
                                     (char*)(raw + 0xC),
                                     *reinterpret_cast<uint64_t*>(raw) & 0x7FFFFFFFFFFFFFFFULL);
-                                ++str->refCount;
+                                ++str->RefCount;
 
                                 __int64 e0_2 = ((long long (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetASEnvironment_1C)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                                 if (GASGlobalContext_FindRegisteredClass(mgr, (char*)(e0_2 + 0xF0), reinterpret_cast<long long>(&str), reinterpret_cast<long long*>(&fnRef))) {
@@ -327,7 +308,7 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src
                                     strValue.str = (void**)str;
                                     Arr55 argList;
                                     argList.data = 0;
-                                    ++str->refCount;
+                                    ++str->RefCount;
                                     argList.size = 0;
                                     argList.cap = 0;
                                     GArrayDataBase_GASValue_ResizeNoConstruct(reinterpret_cast<long long*>(&argList), reinterpret_cast<long long>(&argList), 1);

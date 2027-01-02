@@ -1,5 +1,6 @@
 // name: hkpConvexListShape::setUseCachedAabb  // src: GUESS (confidence: medium) (sets the flag at +0x60 and, when on, works out the common box of the children)
 // Updates the enable byte at +0x60 and recomputes center/half-extents from child AABBs.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConvexListShape.h"
 #include <intrin.h>
 #include <stdint.h>

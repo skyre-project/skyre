@@ -302,7 +302,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_14085e140() {
 }
 
 // sub_14085e210  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14085e210: IBSTCreator<BSPathingRequest> scalar deleting dtor (vtbl store, optional free of 8-byte object)
+// sub_14085e210: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_14085e210(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14085e210);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
@@ -344,7 +344,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_14088f400() {
 }
 
 // sub_14088f4e0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-// sub_14088f4e0: IBSTCreator<BSPathingRequest> scalar deleting dtor (vtable store, optional free of 8 bytes)
+// sub_14088f4e0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_14088f4e0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14088f4e0);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
@@ -455,7 +455,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408a21e0() {
 }
 
 // sub_1408a22a0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<BSPathingRequest>; the LE vtable of the class has the same number of slots and this function there; 120 of 120 other sourced functions in this slot have the name)
-// sub_1408a22a0: scalar deleting dtor (IBSTCreator<BSPathingRequest>): set vptr, conditionally free, return this
+// sub_1408a22a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a22a0(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(1408a22a0);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
@@ -494,7 +494,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlee_Comb
 }
 
 // sub_1408a3ec0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408a3ec0: IBSTCreator<BSPathingRequest> scalar deleting dtor (sets vptr, frees if flag bit0 set)
+// sub_1408a3ec0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408a3ec0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408a3ec0);
     // install the class vtable pointer before any freeing
@@ -534,7 +534,7 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyReturnToComba
 }
 
 // sub_1408bd730  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408bd730: scalar deleting dtor for IBSTCreator<BSPathingRequest> (vtable store, optional free(this, 8))
+// sub_1408bd730: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408bd730(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408bd730);
     // Reset the vtable pointer to the IBSTCreator<BSPathingRequest> vtable.
@@ -631,7 +631,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408cc0d0() {
 }
 
 // sub_1408cc1a0  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408cc1a0: IBSTCreator<BSPathingRequest> scalar deleting dtor (vtable store, optional sized free, return this)
+// sub_1408cc1a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408cc1a0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408cc1a0);
     *(char**)this = IBSTCreator_BSPathingRequest_vftable;
@@ -658,7 +658,7 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyFindCover() {
 }
 
 // sub_1408d5030  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-// sub_1408d5030: IBSTCreator<BSPathingRequest> scalar deleting dtor (vptr store, optional free of size 8)
+// sub_1408d5030: Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408d5030(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408d5030);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
@@ -689,7 +689,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408ec590() {
 }
 
 // sub_1408ec680  name: BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,BSPathingRequest>::`scalar deleting destructor', vtable sim 0.73)
-// Scalar deleting dtor for IBSTCreator<BSPathingRequest>: set vtable, conditional sized delete (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408ec680(unsigned int flags) {
     SKD_FN(1408ec680);
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;

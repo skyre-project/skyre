@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e1dd0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -18,15 +19,6 @@ struct Opaque_1412e1dd0_a1;
 
 // Opaque_1412e1dd0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412e1dd0_mem;
-
-namespace {
-// Struct_1412e1dd0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e1dd0_ctx {
-    unsigned char _pad_0[0x1A70];
-    void* network;  // 1A70  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412e1dd0_ctx) == 0x1A78, "Struct_1412e1dd0_ctx layout");
-}
 
 namespace {
 
@@ -133,7 +125,7 @@ extern "C" void* sub_1412e1dd0(Opaque_1412e1dd0_a1* operation /* src: GUESS (low
                 SP requestShared(userShared);
                 void* obj = bnet_Mods_GetContentRequest_ctor_57780(mem, &requestShared, contentPath, (const wchar_t*)&heldObject);
                 UniqueDel requestHolder(obj, (void (*)(void*))bnet_DeleteObject_d7200);
-                Struct_1412e1dd0_ctx* ctx = (Struct_1412e1dd0_ctx*)bnet_GetGlobalContext();
+                bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
                 bnet_Network_StartRequest((char*)ctx->network, operation, &requestHolder);
                 if (requestHolder.del) {
                     requestHolder.del(requestHolder.ptr);

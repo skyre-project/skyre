@@ -1,6 +1,9 @@
 // name: hkbSenseHandleModifier::senseHandle  // src: GUESS (confidence: medium) (collects nearby bodies or characters by the sensing mode and keeps the closest local frame; modify calls it)
 // sub_140b17fc0: selects candidate objects by mode, performs raycast or distance check, and caches target data.
 #include "types/hkpRigidBody.h"
+#include "types/hkpEntity.h"
+#include "types/hkbHandle.h"
+#include "types/hkbCharacter.h"
 #include "types/hkbSenseHandleModifier.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -8,28 +11,11 @@
 #include "types/hkpWorld.h"
 
 namespace {
-// Struct_140b17fc0_a5: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b17fc0_a5 {
-    unsigned char _pad_0[0xD0];
-    char* collisionFilter;  // D0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140b17fc0_xD0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b17fc0_xD0 {
     unsigned char _pad_0[0x38];
     int filterType;  // 38  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b17fc0_item_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b17fc0_item_2 {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b17fc0_item_2) == 0x178, "Struct_140b17fc0_item_2 layout");
 }
 
 namespace {
@@ -44,15 +30,6 @@ static_assert(sizeof(Struct_140b17fc0_vtbl) == 0x38, "Struct_140b17fc0_vtbl layo
 }
 
 namespace {
-// Struct_140b17fc0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b17fc0_ctx {
-    unsigned char _pad_0[0xD0];
-    void* collisionFilter;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b17fc0_ctx) == 0xD8, "Struct_140b17fc0_ctx layout");
-}
-
-namespace {
 // Struct_140b17fc0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b17fc0_res {
     unsigned char _pad_0[0x10];
@@ -64,16 +41,6 @@ static_assert(sizeof(Struct_140b17fc0_res) == 0x20, "Struct_140b17fc0_res layout
 }
 
 namespace {
-// Struct_140b17fc0_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b17fc0_p1 {
-    unsigned char _pad_0[0x18];
-    void* rigidBody;                        // 18  src: GUESS (medium)
-    char* handleSub;                        // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b17fc0_p1) == 0x28, "Struct_140b17fc0_p1 layout");
-}
-
-namespace {
 // Struct_140b17fc0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b17fc0_item {
     unsigned char _pad_0[0x1A0];
@@ -81,15 +48,6 @@ struct Struct_140b17fc0_item {
     void* localFrame;                       // 2B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b17fc0_item) == 0x2B8, "Struct_140b17fc0_item layout");
-}
-
-namespace {
-// Struct_140b17fc0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b17fc0_p2 {
-    unsigned char _pad_0[0x30];
-    char* ragdollRef;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b17fc0_p2) == 0x38, "Struct_140b17fc0_p2 layout");
 }
 
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
@@ -182,8 +140,8 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* modifier /* src: GUESS (me
         if (!res)
             break;
         if (*(void**)&((hkpWorld*)(hkbContext_getWorld(context)))->collisionFilter != nullptr &&
-            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(hkbContext_getWorld(context)))->collisionFilter))->filterType == 2) {
-            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)hkbContext_getWorld(context);
+            ((Struct_140b17fc0_xD0*)(((hkpWorld*)(hkbContext_getWorld(context)))->collisionFilter))->filterType == 2) {
+            hkpWorld* ctx = (hkpWorld*)hkbContext_getWorld(context);
             hkbSenseHandleModifier_filterCandidates(ctx->collisionFilter, res, modifier->collisionFilterInfo, &arr);
             list = arr.data;
             count = arr.size;
@@ -194,21 +152,21 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* modifier /* src: GUESS (me
         break;
     }
     case 4: {
-        Struct_140b17fc0_p1* handleRec = (Struct_140b17fc0_p1*)modifier->handleIn;
+        hkbHandle* handleRec = modifier->handleIn;
         if (!handleRec)
             break;
-        Struct_140b17fc0_p2* handleSub = (Struct_140b17fc0_p2*)handleRec->handleSub;
+        hkbCharacter* handleSub = handleRec->character;
         if (!handleSub)
             break;
-        char* ragdollRef = handleSub->ragdollRef;
+        char* ragdollRef = (char *)handleSub->ragdollDriver;
         if (!ragdollRef)
             break;
         Struct_140b17fc0_res* res = (Struct_140b17fc0_res*)hkbRagdollDriver_getRagdoll(ragdollRef);
         if (!res)
             break;
         if (*(void**)&((hkpWorld*)(hkbContext_getWorld(context)))->collisionFilter != nullptr &&
-            ((Struct_140b17fc0_xD0*)(((Struct_140b17fc0_a5*)(hkbContext_getWorld(context)))->collisionFilter))->filterType == 2) {
-            Struct_140b17fc0_ctx* ctx = (Struct_140b17fc0_ctx*)hkbContext_getWorld(context);
+            ((Struct_140b17fc0_xD0*)(((hkpWorld*)(hkbContext_getWorld(context)))->collisionFilter))->filterType == 2) {
+            hkpWorld* ctx = (hkpWorld*)hkbContext_getWorld(context);
             hkbSenseHandleModifier_filterCandidates(ctx->collisionFilter, res, modifier->collisionFilterInfo, &arr);
             list = arr.data;
             count = arr.size;
@@ -219,9 +177,9 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* modifier /* src: GUESS (me
         break;
     }
     case 5: {
-        Struct_140b17fc0_p1* handleRec = (Struct_140b17fc0_p1*)modifier->handleIn;
+        hkbHandle* handleRec = modifier->handleIn;
         if (handleRec && handleRec->rigidBody != nullptr) {
-            list = &handleRec->rigidBody;
+            list = (void **)&handleRec->rigidBody;
             count = 1;
         }
         break;
@@ -239,7 +197,7 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* modifier /* src: GUESS (me
         for (intptr_t i = 0; i < n; ++i) {
             Struct_140b17fc0_item* item = (Struct_140b17fc0_item*)list[i];
             __m128 localVec;
-            hkVector4_setTransformedInversePos(&localVec, (const __m128*)((Struct_140b17fc0_item_2*)item)->transform, sensorPos);
+            hkVector4_setTransformedInversePos(&localVec, (const __m128*)&((hkpEntity*)item)->motion.motionState, sensorPos);
             void* subObj = item->localFrame;
             if (subObj) {
                 hkbClosestLocalFrameCollector_setRigidBody(&q, item);

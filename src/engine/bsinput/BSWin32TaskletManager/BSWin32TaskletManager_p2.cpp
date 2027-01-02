@@ -2,6 +2,7 @@
 // Layout: types/BSWin32TaskletManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSWin32TaskletManager.cpp.
 #include "types/BSWin32TaskletManager.h"
+#include "types/BSWin32TaskletGroupData.h"
 #include "types/BSWin32TaskletData.h"
 #include <windows.h>
 #include "types/BSTaskletGroupTask.h"
@@ -16,14 +17,6 @@ struct Struct_140ec5700_unkA8_el {
 }
 struct BSTaskletManager;
 
-namespace {
-// Struct_140ec5700_groupData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ec5700_groupData {
-    unsigned char _pad_0[0x44];
-    unsigned int priority;  // 44  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ec5700_groupData) == 0x48, "Struct_140ec5700_groupData layout");
-}
 namespace {
 // Struct_140ec57d0_task: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec57d0_task {
@@ -50,7 +43,7 @@ char BSWin32TaskletManager::QueueTaskData(BSWin32TaskletData* slot /* src: GUESS
     if (!slot->groupData)
         return 0;
     EnterCriticalSection((LPCRITICAL_SECTION) & this->queueLock[0]);
-    unsigned long long priority = ((Struct_140ec5700_groupData*)slot->groupData)->priority;  // src: GUESS (medium)
+    unsigned long long priority = ((BSWin32TaskletGroupData*)slot->groupData)->priority;  // src: GUESS (medium)
     // clamp priority to the 64 per-priority list heads
     if ((unsigned int)priority >= 0x40)
         priority = 0x3f;

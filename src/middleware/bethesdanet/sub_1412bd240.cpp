@@ -1,14 +1,7 @@
 // name: bnet_std::Functional::CopyableCallable::Move_1412bd240  // src: EXE (RTTI: vtable slot 3 of bnet_std::detail::FunctionImpl<>::CopyableCallable<>)
 #include <stddef.h>
+#include "types/bnet__CallbackBase.h"
 
-namespace {
-// Struct_1412bd240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412bd240_self {
-    unsigned char _pad_0[0x8];
-    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412bd240_self) == 0x10, "Struct_1412bd240_self layout");
-}
 extern "C" void* bnet_std_Functional_ctor_bafe0(void*, void*, void*, unsigned long long);  // 1412bafe0
 namespace {
 struct MoveGuard {
@@ -19,7 +12,7 @@ struct MoveGuard {
     }
 };
 }
-extern "C" void** sub_1412bd240(Struct_1412bd240_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" void** sub_1412bd240(bnet__CallbackBase* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     MoveGuard g;
     void** v = (void**)bnet_std_Functional_ctor_bafe0(&g, &self->callable, buffer, room);
     out[0] = v[0];

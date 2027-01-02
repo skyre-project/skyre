@@ -1,6 +1,7 @@
 // DialogueItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/DialogueItem.h
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/DialogueResponse.h"
 #include "types/TESTopicInfo.h"
 #include "types/TESTopic.h"
@@ -48,14 +49,6 @@ struct Struct_1405ec490_entry {
 static_assert(sizeof(Struct_1405ec490_entry) == 0x48, "Struct_1405ec490_entry layout");
 }
 
-namespace {
-// Struct_1405ec490_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405ec490_node {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ec490_node) == 0x10, "Struct_1405ec490_node layout");
-}
 extern "C" void TESTopicInfo_ClearResponseList(void* head);  // 1403f1010
 extern "C" void* TESTopicInfo_GetResponseList_Thunk(TESTopicInfo* a, void* out);  // 1403f2a60
 extern "C" char* DialogueResponse_ctor(void* self, TESTopic* a2, TESTopicInfo* topicInfo, TESObjectREFR* refr, void* srcDesc);  // 1405ed020
@@ -135,14 +128,6 @@ struct TargetObj {
 }
 #pragma optimize("t", on)
 namespace {
-// Struct_1405ec8e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405ec8e0_node {
-    long long response;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ec8e0_node) == 0x10, "Struct_1405ec8e0_node layout");
-}
-namespace {
 // Struct_1405ec8e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ec8e0_rec {
     long long text;  // 00  src: GUESS (medium)
@@ -187,20 +172,20 @@ DialogueItem* DialogueItem::Ctor(TESQuest* ownerForm /* src: GUESS (low) */, TES
             else
                 item = 0;
             if (item) {
-                Struct_1405ec490_node* tail = (Struct_1405ec490_node*)&this->responses;  // src: GUESS (medium) list tail cursor
+                clib::BSSimpleList<DialogueResponse *>* tail = &this->responses;  // src: GUESS (medium) list tail cursor
                 for (Struct_1405ec490_cursor* cursor = (Struct_1405ec490_cursor*)this->responses.next; cursor; cursor = cursor->next)  // src: GUESS (medium) list walk
-                    tail = (Struct_1405ec490_node*)cursor;
-                if (tail->item) {
-                    Struct_1405ec490_node* node = (Struct_1405ec490_node*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) 0x10-byte link node
+                    tail = (clib::BSSimpleList<DialogueResponse *>*)cursor;
+                if ((*(void **)&tail->item)) {
+                    clib::BSSimpleList<DialogueResponse *>* node = (clib::BSSimpleList<DialogueResponse *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) 0x10-byte link node
                     if (node) {
-                        node->item = item;
-                        node->next = 0;
-                        tail->next = node;
+                        (*(void **)&node->item) = item;
+                        (*(void **)&node->next) = 0;
+                        (*(void **)&tail->next) = node;
                     } else {
-                        tail->next = 0;
+                        (*(void **)&tail->next) = 0;
                     }
                 } else {
-                    tail->item = item;
+                    (*(void **)&tail->item) = item;
                 }
             }
         }
@@ -340,15 +325,15 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
     SKD_FN(1405ec8e0);
     __int64* list /* src: GUESS (medium) */ = (__int64*)this;
     __int64* cursor = list + 1;  // src: GUESS (medium)
-    Struct_1405ec8e0_node* node = (Struct_1405ec8e0_node*)(list + 1);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)(list + 1);  // src: GUESS (medium)
     __int64** nextLink;  // src: GUESS (medium)
     int index = 1;  // src: GUESS (medium)
     if (list != (__int64*)0xFFFFFFFFFFFFFFF8ULL) {
         do {
             nextLink = (__int64**)&node->next;
-            if (!node->next && !node->response)
+            if (!node->next && !node->item)
                 break;
-            Struct_1405ec8e0_rec* rec = (Struct_1405ec8e0_rec*)node->response;  // src: GUESS (medium)
+            Struct_1405ec8e0_rec* rec = (Struct_1405ec8e0_rec*)node->item;  // src: GUESS (medium)
             void* object = (void*)rec->unk18;  // src: GUESS (medium)
             if (!object) {
                 // Fall back to the vtable call when the record has no inline object.
@@ -363,7 +348,7 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
             char* name = rec->text ? (char*)rec->text : str_Empty_19;  // src: GUESS (medium)
             const char* ownerName = (const char*)TESObjectREFR_GetBaseFullName((char*)list[7]);  // src: GUESS (medium)
             DebugLogPrintf(str_ISSIIS, index, ownerName, name, value10, flags, object);
-            node = (Struct_1405ec8e0_node*)*nextLink;
+            node = (clib::BSSimpleList<void *>*)*nextLink;
             ++index;
         } while (*nextLink);
         cursor = list + 1;

@@ -132,7 +132,7 @@ struct RefPtr {
 };
 
 __forceinline float fast_sqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 __forceinline bool CallCheck(QueryObj& a, QueryObj& b) {
@@ -192,7 +192,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     float ey = vtx[1] - centre[1];  // src: GUESS (low)
     float ex = vtx[0] - centre[0];  // src: GUESS (low)
     float ez = vtx[2] - centre[2];  // src: GUESS (low)
-    float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(ey * ey + ex * ex + ez * ez)));  // src: GUESS (high) radius
+    float r = sqrtf(ey * ey + ex * ex + ez * ez);  // src: GUESS (high) radius
     float outer = r + this->maxValidRadius;  // src: GUESS (medium)
     if (dist2 > outer * outer)
         return false;
@@ -228,7 +228,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
         float dx = nx * mx - nx * mn;  // src: GUESS (low) segment vector
         float dy = ny * mx - ny * mn;  // src: GUESS (low) segment vector
         float dz = nz * mx - nz * mn;  // src: GUESS (low) segment vector
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (high) segment length
+        float len = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (high) segment length
         float uy, uz;  // src: GUESS (medium) unit direction y, z
         if (len > 0.000001f) {
             float inv = 1.0f / len;  // src: GUESS (medium)
@@ -267,7 +267,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
 }
 
 // sub_1404f2060  name: NavMeshSearchSLPoint::`scalar deleting destructor'  // src: LE_MAP (??_GNavMeshSearchSLPoint@@UAEPAXI@Z, matched by vtable slot 0x0 of NavMeshSearchSLPoint)
-// sub_1404f2060: NavMeshSearchSLPoint scalar deleting dtor (vtable store, base dtor, optional free of 0x1f8 bytes)
+// sub_1404f2060: Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchSLPoint* NavMeshSearchSLPoint::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404f2060);
     // Reset the vtable pointer to this class before running the base destructor.

@@ -27,15 +27,6 @@ struct Struct_TESFurniture_entryPointDataArray_data_el {
 // NiNode in sub_14026f900: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
-// Struct_14026f900_loadedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14026f900_loadedRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14026f900_loadedRef) == 0x10, "Struct_14026f900_loadedRef layout");
-}
-
-namespace {
 // Struct_14026f900_markerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026f900_markerRef {
     unsigned char _pad_0[0x8];
@@ -70,19 +61,6 @@ struct Struct_14026f900_unk00 {
     unsigned char unk1A8[0x8];  // 1A8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14026f900_unk00) == 0x1B0, "Struct_14026f900_unk00 layout");
-}
-
-namespace {
-// Struct_14026f900_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14026f900_holder {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotation[0x24];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float translateX;                        // 6C  src: GUESS (medium)
-    float translateY;                        // 70  src: GUESS (medium)
-    float translateZ;                        // 74  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14026f900_holder) == 0x78, "Struct_14026f900_holder layout");
 }
 
 namespace {
@@ -411,7 +389,7 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                 int bitIndex = 0;  // src: GUESS (medium)
                 for (; flagBits > 1; flagBits >>= 1)
                     ++bitIndex;
-                Struct_14026f900_holder* holder = 0;  // node holder (also the retail "held" slot) (src: GUESS (low))
+                NiNode* holder = 0;  // node holder (also the retail "held" slot) (src: GUESS (low))
                 TESForm* markerForm = TESForm_GetFormByNumericID(bitIndex + 0x64);  // src: GUESS (medium)
                 if (markerForm) {
                     if (BSFixedString_length(((Struct_14026f900_markerForm*)markerForm)->modelPath)) {
@@ -426,28 +404,28 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                                 loadParams[3] = 0;
                                 void* modelPath = vcall0(markerRef, 0x20);  // src: GUESS (medium)
                                 int loadRc = BSModelDB_Demand_c92c0(modelPath, (void**)&loadedObj, loadParams);  // src: GUESS (medium)
-                                Struct_14026f900_loadedRef* loadedRef = (Struct_14026f900_loadedRef*)loadedObj;  // src: GUESS (medium)
+                                NiObject* loadedRef = loadedObj;  // src: GUESS (medium)
                                 if (!loadRc && loadedObj) {
                                     NiObject* holderSrc = loadedObj->Clone();  // src: GUESS (medium)
                                     NiNode* existing = (NiNode*)vcall0(holderSrc, 0x18);  // src: GUESS (medium)
                                     if (existing) {
                                         _InterlockedIncrement((volatile long*)&existing->_refCount);
-                                        holder = (Struct_14026f900_holder*)existing;
+                                        holder = existing;
                                     } else {
                                         NiNode* newNode = (NiNode*)MemoryManager_Allocate_0b9f0(0x128);  // src: GUESS (medium)
                                         if (newNode)
                                             newNode = (NiNode*)NiNode_Ctor(newNode, 0);
                                         if (newNode) {
                                             _InterlockedIncrement((volatile long*)&newNode->_refCount);
-                                            holder = (Struct_14026f900_holder*)newNode;
+                                            holder = newNode;
                                         }
                                         (*(VFn2*)(*(char**)holder + 0x1A8))(holder, holderSrc, true);
                                     }
                                     NiObjectNET_SetName(holder, g_strFurnitureMarkerVis);  // src: GUESS (low)
-                                    loadedRef = (Struct_14026f900_loadedRef*)loadedObj;
+                                    loadedRef = loadedObj;
                                 }
                                 if (loadedRef) {
-                                    if (_InterlockedExchangeAdd((volatile long*)&loadedRef->refCount, -1) == 1)
+                                    if (_InterlockedExchangeAdd((volatile long*)&loadedRef->_refCount, -1) == 1)
                                         ((NiRefObject*)loadedRef)->DeleteThis();
                                 }
                             }
@@ -458,7 +436,7 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                     __m128 sincos = sincosf_a8050(entry->angle);  // src: GUESS (medium)
                     float sinA = sincos.m128_f32[0];  // sin   // src: GUESS (medium)
                     float cosA = sincos.m128_f32[1];  // cos   // src: GUESS (medium)
-                    float* rot = (float*)&holder->rotation;  // src: GUESS (medium)
+                    float* rot = (float*)&holder->local;  // src: GUESS (medium)
                     rot[0] = cosA;
                     rot[1] = sinA;
                     rot[2] = 0.0f;
@@ -468,14 +446,14 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
                     rot[6] = 0.0f;
                     rot[7] = 0.0f;
                     rot[8] = 1.0f;
-                    float tz = holder->translateZ + entry->offsetZ;  // src: GUESS (medium)
-                    float ty = holder->translateY + entry->offsetY;  // src: GUESS (medium)
-                    float tx = entry->offsetX + holder->translateX;  // src: GUESS (medium)
-                    holder->translateX = tx;
-                    holder->translateY = ty;
-                    holder->translateZ = tz;
+                    float tz = holder->local.translate.z + entry->offsetZ;  // src: GUESS (medium)
+                    float ty = holder->local.translate.y + entry->offsetY;  // src: GUESS (medium)
+                    float tx = entry->offsetX + holder->local.translate.x;  // src: GUESS (medium)
+                    holder->local.translate.x = tx;
+                    holder->local.translate.y = ty;
+                    holder->local.translate.z = tz;
                     (*(VFn2*)(parentNode->unk00)->unk1A8)(parentNode, holder, true);
-                    if (_InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1) == 1)
                         ((NiRefObject*)holder)->DeleteThis();
                 }
             }

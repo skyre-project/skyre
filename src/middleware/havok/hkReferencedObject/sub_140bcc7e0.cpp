@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140bcc7e0: Havok/hkb pose blending and bone buffer update
 #include "types/bhkSerializable.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/BShkbAnimationGraph.h"
 #include <windows.h>
 #include <intrin.h>
@@ -72,19 +73,6 @@ struct Struct_140bcc7e0_v6 {
     short transformOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcc7e0_v6) == 0x16, "Struct_140bcc7e0_v6 layout");
-}
-
-namespace {
-// Struct_140bcc7e0_p51: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bcc7e0_p51 {
-    unsigned char _pad_0[0x4];
-    int trackCount;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x2A];
-    unsigned short boneCount;               // 32  src: GUESS (medium)
-    short poseOffset;                        // 34  src: GUESS (medium)
-    unsigned char _pad_36[0x2];
-};
-static_assert(sizeof(Struct_140bcc7e0_p51) == 0x38, "Struct_140bcc7e0_p51 layout");
 }
 
 namespace {
@@ -369,9 +357,9 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                         Obj51 output(poseOutput.p0, 0);
                         reinterpret_cast<void (*)(void*, void*)>(&CopyRecordDataPlanes_Thunk)(self->generatorOutputs[0], &output);
                         hkbFootIkDriver_doFootIk((char*)(void*)self->characterInstance.unk40, context, &output);
-                        Struct_140bcc7e0_p51* outPose = (Struct_140bcc7e0_p51*)output.ptr;
-                        unsigned short poseCount = (outPose->trackCount > 2) ? outPose->boneCount : 0;
-                        char* srcPoseData = (char*)outPose + outPose->poseOffset;
+                        hkbGeneratorOutput__Tracks* outPose = (hkbGeneratorOutput__Tracks*)output.ptr;
+                        unsigned short poseCount = (outPose->trackCount > 2) ? (*(unsigned short*)&outPose->boneCount) : 0;
+                        char* srcPoseData = (char*)outPose + (*(short*)&outPose->poseOffset);
                         unsigned int srcBytes = 0x30 * poseCount;
                         char* dstLocalPose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
                         hkString_memCpy(dstLocalPose, srcPoseData, (char*)(uintptr_t)srcBytes);

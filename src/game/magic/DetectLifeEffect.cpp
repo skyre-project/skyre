@@ -111,7 +111,7 @@ bool DetectLifeEffect::CheckCustomSkillUseConditions() {
 }
 
 // sub_1405c58c0  name: DetectLifeEffect::~DetectLifeEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~DetectLifeEffect())
-// sub_1405c58c0: scalar deleting destructor (dtor; if (flags & 1) delete(this, 0x90); return this)
+// sub_1405c58c0: Destroys the object; the caller's flag says whether its memory is freed too.
 DetectLifeEffect* DetectLifeEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c58c0);
     this->Destruct_1405bccd0();

@@ -8,6 +8,7 @@
 #include "types/MemoryManager.h"
 #include "types/LocalizedStringTable.h"
 #include <stdint.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -68,18 +69,8 @@ struct Struct_1402102a0_map {
 };
 static_assert(sizeof(Struct_1402102a0_map) == 0x10, "Struct_1402102a0_map layout");
 }
-namespace {
-// Struct_1402102a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402102a0_entry {
-    void* key;                        // 00  src: GUESS (medium)
-    void* stringTable;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402102a0_entry) == 0x18, "Struct_1402102a0_entry layout");
-}
 struct LocalizedStringTable;
 struct MemoryManager;
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 extern "C" void* LocalizedStringTable_ctor(LocalizedStringTable* self, const char* name, const char* ext, unsigned char cache, int index);
 extern "C" char NiTPointerMap_SetAt(void* table, void* key, void* value);
 extern "C" int DAT_1421a3e84;
@@ -161,18 +152,9 @@ void BGSLocalizedStrings::KillSDM() {
 // static
 LocalizedStringTable* BGSLocalizedStrings::GetOrCreateStringTable(clib::BSTScatterTable* map /* src: GUESS (medium) */, clib::BSFixedString* name /* src: GUESS (medium) */, const char* ext /* src: GUESS (medium) */, unsigned char cache /* src: GUESS (medium) */) {
     SKD_FN(1402102a0);  // src: GUESS (confidence: low) (read off the code: name -> clib::BSFixedString)
-    unsigned nameHash;  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(&nameHash, (unsigned long long)*(char**)name);
-    char* buckets = (char*)map->entries;
-    if (buckets) {
-        // walk the bucket chain for an existing entry keyed by the name
-        Struct_1402102a0_entry* entry = &((Struct_1402102a0_entry*)buckets)[(nameHash & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
-        if (entry->next) {
-            do {
-                if ((char*)entry->key == *(char**)name) return (LocalizedStringTable*)entry->stringTable;
-                entry = (Struct_1402102a0_entry*)entry->next;
-            } while (entry != map->sentinel);
-        }
+    void* value;
+    if (hash_map::TableOf<uint64_t, void*>(*map).Find((unsigned long long)*(char**)name, value)) {
+        return (LocalizedStringTable*)value;
     }
     // miss: take the next table index and build a new table object
     int tableIndex = g_BGSLocalizedStrings_GetOrCreateStringTable_int++;  // src: GUESS (medium)

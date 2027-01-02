@@ -17,15 +17,6 @@ struct Struct_140fd7110_pool {
 static_assert(sizeof(Struct_140fd7110_pool) == 0x18, "Struct_140fd7110_pool layout");
 }
 
-namespace {
-// Struct_140fd7110_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fd7110_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fd7110_refObj) == 0xC, "Struct_140fd7110_refObj layout");
-}
-
 // Opaque_140fd7110_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fd7110_self;
 
@@ -69,8 +60,8 @@ extern "C" void sub_140fd7110(Opaque_140fd7110_self* self) {
             if (entries[1]) {
                 Struct_140fd7110_entryBlock* entryBlock = (Struct_140fd7110_entryBlock*)*entries;  // src: GUESS (medium) 0x30-byte block owned by the entry
                 if (entryBlock) {
-                    volatile Struct_140fd7110_refObj* refObj = (Struct_140fd7110_refObj*)entryBlock->heldRef;  // src: GUESS (medium) refcounted object
-                    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+                    volatile NiRefObject* refObj = (NiRefObject*)entryBlock->heldRef;  // src: GUESS (medium) refcounted object
+                    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                         ((NiRefObject*)refObj)->DeleteThis();
                     Struct_140fd7110_pool* pool = (Struct_140fd7110_pool*)entryBlock->pool;  // src: GUESS (low) pool with a counter at +0x10
                     if (pool) {

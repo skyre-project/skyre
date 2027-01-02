@@ -1,20 +1,10 @@
 // name: VerletSimulation::~VerletSimulation  // src: GUESS (confidence: medium) (drops the instance and frees the two arrays)
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include <intrin.h>
 // sub_140600cb0: release cached global ref, tear down a1+0x8 / a1+0x20 subobjects, clear DAT_143211b68.
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140600cb0_member8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140600cb0_member8 {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int size;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140600cb0_member8) == 0x18, "Struct_140600cb0_member8 layout");
-}
 
 namespace {
 // Struct_140600cb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,8 +42,8 @@ extern "C" void sub_140600cb0(Struct_140600cb0_self* self /* src: GUESS (medium)
             cachedRef->DeleteThis();
     }
     sub_140603420(&self->pendingItems);
-    Struct_140600cb0_member8* member8 = (Struct_140600cb0_member8*)&self->items;  // src: GUESS (low) subobject at +0x8
-    if (member8->entries) {
+    clib::BSTArray<void>* member8 = (clib::BSTArray<void>*)&self->items;  // src: GUESS (low) subobject at +0x8
+    if (member8->data) {
         BSTArray_DestroyItems(member8, 0, member8->size);
         BSTArrayHeapAllocator_Deallocate(member8);
         self->itemCount = 0;

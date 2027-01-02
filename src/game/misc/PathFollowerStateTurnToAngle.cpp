@@ -1,6 +1,8 @@
 // PathFollowerStateTurnToAngle: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathFollowerStateTurnToAngle.h
 #include "types/IMovementQueryState.h"
+#include "types/BSPathingRequest.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/Struct_141246930.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -8,26 +10,6 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141246930_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141246930_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141246930_oldRef) == 0x10, "Struct_141246930_oldRef layout");
-}
-
-namespace {
-// Struct_141246930_sharedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141246930_sharedRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141246930_sharedRef) == 0x10, "Struct_141246930_sharedRef layout");
-}
 
 namespace {
 // Struct_141246930_output: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,14 +31,6 @@ struct Struct_141246930_output {
 static_assert(sizeof(Struct_141246930_output) == 0x38, "Struct_141246930_output layout");
 }
 
-namespace {
-// Struct_141246930_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141246930_unk18 {
-    unsigned char _pad_0[0xF8];
-    Struct_141246930_sharedRef* defaultParameters;  // F8  // src: FO4_PDB (confidence: medium) (BSPathingRequest::spDefaultParameters)
-};
-static_assert(sizeof(Struct_141246930_unk18) == 0x100, "Struct_141246930_unk18 layout");
-}
 extern "C" void** IPathFollowerState_ctor(void** base /* src: GUESS (low) */);  // 141245570
 extern "C" char DAT_141acb3d8[];
 extern "C" float DAT_1420ced88;
@@ -71,7 +45,6 @@ extern "C" void IPathFollowerState_dtor(void** a);  // 141245590
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141246880  name: PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle  // src: FO4_PDB (PathFollowerStateTurnToAngle::PathFollowerStateTurnToAngle, name bridge: our GUESS name, sim 0.93, call graph consistent)
-// PathFollowerStateTurnToAngle ctor: base ctor, vptr, field init, returns this.
 PathFollowerStateTurnToAngle* PathFollowerStateTurnToAngle::Construct() {
     SKD_FN(141246880);
     IPathFollowerState_ctor((void**)this);  // src: GUESS (low)
@@ -114,11 +87,11 @@ int PathFollowerStateTurnToAngle::Update(Struct_141246930* input /* src: GUESS (
     ((Struct_141246930_output*)output)->angleY = pos[1];
     ((Struct_141246930_output*)output)->angleZ = pos[2];
     ((Struct_141246930_output*)output)->unk10 = 0;
-    Struct_141246930_sharedRef* sharedRef = ((Struct_141246930_unk18*)input->request)->defaultParameters;  // src: GUESS (low) refcounted object
+    CountedObject* sharedRef = (CountedObject *)((BSPathingRequest*)input->request)->defaultParameters;  // src: GUESS (low) refcounted object
     if (sharedRef)
         _InterlockedIncrement((volatile long*)&sharedRef->refCount);  // take a reference before storing it
     ((Struct_141246930_output*)output)->unk28 = 0x3f800000u;
-    Struct_141246930_oldRef* oldRef = (Struct_141246930_oldRef*)((Struct_141246930_output*)output)->parameters;  // src: GUESS (low) previous refcounted value
+    CountedObject* oldRef = (CountedObject*)((Struct_141246930_output*)output)->parameters;  // src: GUESS (low) previous refcounted value
     if ((char*)sharedRef != (char*)oldRef) {
         if (sharedRef)
             _InterlockedIncrement((volatile long*)&sharedRef->refCount);
@@ -138,7 +111,7 @@ int PathFollowerStateTurnToAngle::Update(Struct_141246930* input /* src: GUESS (
 }
 
 // sub_141246ab0  name: PathFollowerStateTurnToAngle::`scalar deleting destructor'  // src: FO4_PDB (PathFollowerStateTurnToAngle::`scalar deleting destructor', vtable sim 0.71)
-// sub_141246ab0: scalar deleting dtor for PathFollowerStateTurnToAngle (vtable store, base dtor, optional delete of 0x20 bytes)
+// sub_141246ab0: Destroys the object; the caller's flag says whether its memory is freed too.
 PathFollowerStateTurnToAngle* PathFollowerStateTurnToAngle::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141246ab0);
     *((void**)this) = PathFollowerStateTurnToAngle_vftable;

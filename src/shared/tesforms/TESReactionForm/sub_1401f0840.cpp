@@ -15,38 +15,30 @@ struct Struct_1401f0840_child {
 static_assert(sizeof(Struct_1401f0840_child) == 0x10, "Struct_1401f0840_child layout");
 }
 
-namespace {
-// Struct_1401f0840_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f0840_self {
-    void* unk00;                        // 00
-    void* nextChild;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401f0840_self) == 0x10, "Struct_1401f0840_self layout");
-}
-
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 #include "call_noexcept.h"
+#include "types/_nested.h"
 
 extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */) throw(...);
 
 extern "C" void sub_1401f0840(Struct_1401f0840_child* node /* src: GUESS (medium) */) throw(...) {
-    Struct_1401f0840_self* self = (Struct_1401f0840_self*)node;  // src: GUESS (medium)
-    Struct_1401f0840_child* child = (Struct_1401f0840_child*)self->nextChild;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* self = (clib::BSSimpleList<void *>*)node;  // src: GUESS (medium)
+    Struct_1401f0840_child* child = (Struct_1401f0840_child*)self->next;  // src: GUESS (medium)
     if (child) {
         do {
             Struct_1401f0840_child* nextChild = child->nextChild;  // src: GUESS (medium)
             child->nextChild = 0;
-            Struct_1401f0840_child* head = (Struct_1401f0840_child*)self->nextChild;  // src: GUESS (medium)
+            Struct_1401f0840_child* head = (Struct_1401f0840_child*)self->next;  // src: GUESS (medium)
             if (head) {
                 CallNoexcept(sub_1401f0840, head);
                 // Frees the detached node; size 16 passed to the deallocator.
                 CallNoexcept(operator_delete_sized, (void*)(head), 0x10);
             }
-            self->nextChild = nextChild;
+            self->next = (clib::BSSimpleList<void *> *)nextChild;
             child = nextChild;
         } while (child);
-        self->unk00 = 0;
+        self->item = 0;
     } else {
-        self->unk00 = 0;
+        self->item = 0;
     }
 }

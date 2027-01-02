@@ -31,32 +31,20 @@ struct Struct_140d34010_v3 {
 static_assert(sizeof(Struct_140d34010_v3) == 0x90, "Struct_140d34010_v3 layout");
 }
 
-namespace {
-// Struct_140d34010_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d34010_v2 {
-    Struct_140d34010_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x28];
-    Struct_140d34010_v3* parent;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x50];
-    float perspectiveFov;  // 88  src: GUESS (medium)
-    unsigned char _pad_8C[0x4];
-};
-static_assert(sizeof(Struct_140d34010_v2) == 0x90, "Struct_140d34010_v2 layout");
-}
 extern "C" float sub_140d34010(GFxCharacter* self, bool checkAncestors) {
-    Struct_140d34010_v2* curSelf = (Struct_140d34010_v2*)self;
+    GFxCharacter* curSelf = self;
     if (self->PerspFOV == 0.0f) {
         while (checkAncestors) {
-            Struct_140d34010_v3* unk30 = curSelf->parent;
+            Struct_140d34010_v3* unk30 = (Struct_140d34010_v3 *)curSelf->pParent;
             if (!unk30) {
-                if (!(*(void* (**)(void*))(curSelf->vtbl)->unkA8)(curSelf))
-                    return curSelf->perspectiveFov;
-                return ((Struct_140d34010_curSelf*)((*(void* (**)(void*))(curSelf->vtbl)->unkA8)(curSelf)))->perspectiveFov;
+                if (!(*(void* (**)(void*))(((Struct_140d34010_unk00 *)curSelf->vtbl))->unkA8)(curSelf))
+                    return curSelf->PerspFOV;
+                return ((Struct_140d34010_curSelf*)((*(void* (**)(void*))(((Struct_140d34010_unk00 *)curSelf->vtbl))->unkA8)(curSelf)))->perspectiveFov;
             }
-            curSelf = (Struct_140d34010_v2*)unk30;
+            curSelf = (GFxCharacter*)unk30;
             if (unk30->perspectiveFov != 0.0f)
-                return curSelf->perspectiveFov;
+                return curSelf->PerspFOV;
         }
     }
-    return curSelf->perspectiveFov;
+    return curSelf->PerspFOV;
 }

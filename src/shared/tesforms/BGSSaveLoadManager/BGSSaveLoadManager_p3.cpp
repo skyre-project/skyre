@@ -44,6 +44,7 @@
 #include "types/VATS.h"
 #include "crt_static_once.h"
 #include "free_global_block.h"
+#include "static_path_manager.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -68,15 +69,6 @@ struct Struct_1406236e0_params {
     unsigned char flags;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406236e0_params) == 0x5, "Struct_1406236e0_params layout");
-}
-
-namespace {
-// Struct_140625b90_sky: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140625b90_sky {
-    unsigned char _pad_0[0x1DC];
-    unsigned int flags;  // 1DC  src: GUESS (low) (field of Sky)
-};
-static_assert(sizeof(Struct_140625b90_sky) == 0x1E0, "Struct_140625b90_sky layout");
 }
 
 namespace {
@@ -110,28 +102,6 @@ static_assert(sizeof(Struct_140623a00_data_el) == 0x48, "Struct_140623a00_data_e
 }
 
 namespace {
-// Struct_140624ff0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140624ff0_this {
-    unsigned char _pad_0[0x284];
-    unsigned int unk284;  // 284
-    unsigned char _pad_288[0x14];
-    unsigned int unk29C;  // 29C
-};
-static_assert(sizeof(Struct_140624ff0_this) == 0x2A0, "Struct_140624ff0_this layout");
-}
-
-namespace {
-// Struct_140625850_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140625850_state {
-    unsigned char _pad_0[0x38];
-    int characterLevel;                          // 38  src: GUESS (low) (field of BGSSaveLoadFileEntry)
-    float currentExperience;                        // 3C  src: GUESS (low) (field of BGSSaveLoadFileEntry)
-    float requiredExperience;                        // 40  src: GUESS (low) (field of BGSSaveLoadFileEntry)
-};
-static_assert(sizeof(Struct_140625850_state) == 0x44, "Struct_140625850_state layout");
-}
-
-namespace {
 // Struct_140625850_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140625850_ref {
     unsigned char _pad_0[0x8];
@@ -140,7 +110,6 @@ struct Struct_140625850_ref {
 };
 static_assert(sizeof(Struct_140625850_ref) == 0x10, "Struct_140625850_ref layout");
 }
-
 
 namespace {
 struct Struct_140625b90_reqData;
@@ -181,24 +150,6 @@ static_assert(sizeof(Struct_140627de0_cb) == 0x20, "Struct_140627de0_cb layout")
 }
 
 namespace {
-// Struct_140627de0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140627de0_mgr {
-    unsigned char _pad_0[0x64];
-    unsigned char characterId[0x4];  // 64  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140627de0_mgr) == 0x68, "Struct_140627de0_mgr layout");
-}
-
-namespace {
-// Struct_140629600_request: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140629600_request {
-    unsigned char _pad_0[0x18];
-    unsigned char currentLocation[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadFileEntry)
-};
-static_assert(sizeof(Struct_140629600_request) == 0x20, "Struct_140629600_request layout");
-}
-
-namespace {
 // Struct_140629e70_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140629e70_buffer {
     unsigned char _pad_0[0x10];
@@ -219,16 +170,6 @@ struct Struct_140625a10_request {
 static_assert(sizeof(Struct_140625a10_request) == 0x20, "Struct_140625a10_request layout");
 }
 
-namespace {
-// Struct_140629e70_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140629e70_entries {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140629e70_entries) == 0x18, "Struct_140629e70_entries layout");
-}
 struct IOManager;
 struct TESWaterSystem;
 struct UIBlurManager;
@@ -615,18 +556,11 @@ extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" long long DAT_1431a5720;
 extern "C" char DAT_1432755f0[];
 extern "C" float DAT_141b5be28;
-extern "C" int DAT_1431ecca8;
-extern "C" char DAT_1431ecc98[];
 extern "C" long long DAT_1421a05a8;
 extern "C" long long DAT_143230010;
-extern "C" void BSTMessageQueue_AtExit(void);  // 14178dcb0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
-extern "C" char* sub_1411f2d90(char* a);
-extern "C" bool sub_1411f3c40(char* a);
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" bool sub_1411f3c40(void* manager);
 extern "C" void TES_CancelMasterFileLoads(long long);  // 1401a4670
 extern "C" unsigned long long TES_ShowLoadingMenu(char freeze, BGSLocation* arg, unsigned char arg3, char flag4);  // 1401a6540
 extern "C" void TESWaterSystem_ResetWaterDisplacementSimulation(char* a);  // 14052af40
@@ -636,7 +570,7 @@ extern "C" void ModelLoader_CancelAllFiles(long long self);  // 140197440
 extern "C" void VATS_QuitVATSPlayback(char* self, bool forceUpdate, bool compact, bool a4);  // 140806b40
 extern "C" void VATS_SetMode(long long a, int b);  // 140805d50
 extern "C" void UI_CloseAllMenus(long long a);  // 14116b3b0
-extern "C" void BSPathManager_Update(char* a, int b);  // 1411f3950
+extern "C" void BSPathManager_Update(void* manager, int b);  // 1411f3950
 extern "C" void NavMeshObstacleManager_Update(long long a);  // 1404c9e50
 extern "C" void BSPathManager_CancelCurrentPathsAndPause(void* a);  // 1411f3c60
 extern "C" void MovementAvoidBoxManager_RemoveAllPendingOperations(long long a, int b);  // 141210df0
@@ -1564,10 +1498,10 @@ __int64 BGSSaveLoadManager::QueueSaveLoadTask(unsigned int cacheKey /* src: GUES
         BGSSaveLoadHeader_LoadHeaderData((BSSaveDataSystemUtilityFile*)self_->saveLoadFile, (BGSSaveLoadFileEntry*)state);
         stateFlag = 2;
         ((BGSSaveLoadFileEntry*)state)->PopulateFileEntryData();
-        float valX = ((Struct_140625850_state*)state)->currentExperience;  // src: GUESS (low) (float read from state)
-        float valY = ((Struct_140625850_state*)state)->requiredExperience;  // src: GUESS (low) (float read from state)
+        float valX = ((BGSSaveLoadFileEntry*)state)->currentExperience;  // src: GUESS (low) (float read from state)
+        float valY = ((BGSSaveLoadFileEntry*)state)->requiredExperience;  // src: GUESS (low) (float read from state)
         ((BGSSaveLoadFileEntry*)state)->PopulateFileEntryData();
-        g_noCreationsDownloadedCallback_Run_int = ((Struct_140625850_state*)state)->characterLevel;
+        g_noCreationsDownloadedCallback_Run_int = ((BGSSaveLoadFileEntry*)state)->characterLevel;
         g_noCreationsDownloadedCallback_Run_float = valX;
         g_noCreationsDownloadedCallback_Run_float_2 = valY;
         BGSSaveLoadManager_DestroyMembers(state);
@@ -1724,7 +1658,7 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
             }
             if (!bDisableAutoSave_SaveGame) {
                 ((Sky*)*(char**)&g_tes->sky)->Update(Main_fFrameAnimTime);
-                ((Struct_140625b90_sky*)g_tes->sky)->flags |= 0x100;
+                g_tes->sky->flags |= 0x100;
                 this->Save_Impl(3, 0, 0);
             }
         } else {
@@ -1911,14 +1845,6 @@ void BGSSaveLoadManager::StartSaveGame() {
 // sub_140627680  name: BGSSaveLoadManager::StartLoadGame  // src: FO4_PDB (order: between 1406269b0 and 1406278b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 700, here 554)
 // Brings the running game to rest before a save is loaded or a new game starts. `request` is the kind of request that is
 // about to run; those that load a save show the loading menu.
-static __forceinline char* PathingTasks() {
-    InitStaticOnce(&CombatPathManager_QueueRequest_guard, [] {
-        sub_1411f2d90(CombatPathManager_QueueRequest_static_data);
-        crt_atexit(BSTMessageQueue_AtExit);
-    });
-    return CombatPathManager_QueueRequest_static_data;
-}
-
 static __forceinline bool IsLoadRequest(unsigned int request) {
     switch (request) {
     case 0xD0000010:
@@ -1964,8 +1890,8 @@ void BGSSaveLoadManager::ResetAfterLoad(unsigned int request) {
     }
 
     // Until the list of pathing tasks is empty, keep the game's side of it running.
-    while (!sub_1411f3c40(PathingTasks())) {
-        BSPathManager_Update(PathingTasks(), 0);
+    while (!sub_1411f3c40(GetPathManager())) {
+        BSPathManager_Update(GetPathManager(), 0);
         NavMeshObstacleManager_Update(NavMeshObstacleManager_pInstance);
     }
 
@@ -2098,8 +2024,8 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
             if (SaveCharacterID_NotEqual((char*)pair, (char*)&this->displayCharacterID))
                 SaveCharacterID_Assign((char*)&this->displayCharacterID, (char*)pair);
             uint64_t val = (uint64_t)(this->displayCharacterID) | ((uint64_t)(*(uint8_t*)&this->displayCharacterModded & 1) << 32);
-            Struct_140627de0_mgr* mgr = (Struct_140627de0_mgr*)BSWin32SaveDataSystemUtility::GetSingleton();
-            *(uint64_t*)mgr->characterId = val;
+            BSWin32SaveDataSystemUtility* mgr = BSWin32SaveDataSystemUtility::GetSingleton();
+            *(uint64_t*)&mgr->currentCharacterID = val;
             this->thread = 0;
             this->mustResetBeforeContentChange = 0;
         } else {
@@ -2288,8 +2214,8 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                     if (SaveCharacterID_NotEqual((char*)pair, (char*)&this->displayCharacterID))
                         SaveCharacterID_Assign((char*)&this->displayCharacterID, (char*)pair);
                     uint64_t val = (uint64_t)(this->displayCharacterID) | ((uint64_t)(*(uint8_t*)&this->displayCharacterModded & 1) << 32);
-                    Struct_140627de0_mgr* mgr = (Struct_140627de0_mgr*)BSWin32SaveDataSystemUtility::GetSingleton();
-                    *(uint64_t*)mgr->characterId = val;
+                    BSWin32SaveDataSystemUtility* mgr = BSWin32SaveDataSystemUtility::GetSingleton();
+                    *(uint64_t*)&mgr->currentCharacterID = val;
                     this->thread = 0;
                     ok = 1;
                 }
@@ -2395,7 +2321,7 @@ long long BGSSaveLoadManager::ResolveFileEntryName(BSSaveDataSystemUtility__Entr
     if (fullName) {
         // form has a full name: copy it into the request's name slot
         fullNameStr = (char*)BSFixedString_ctor_b0f90((char**)&scratchQ, fullName);
-        BSFixedString_MoveAssign((char*)((Struct_140629600_request*)request)->currentLocation, fullNameStr);
+        BSFixedString_MoveAssign((char*)&((BGSSaveLoadFileEntry*)request)->currentLocation, fullNameStr);
         toDestroy = &scratchQ;
     } else {
         // no form name: probe the hash cache for fileName
@@ -2426,12 +2352,12 @@ long long BGSSaveLoadManager::ResolveFileEntryName(BSSaveDataSystemUtility__Entr
             }
         LABEL_23:
             cachedStr = (char*)BSFixedString_ctor_b0f90((char**)&scratchQ, (const char*)strBuf[0]);
-            BSFixedString_MoveAssign((char*)((Struct_140629600_request*)request)->currentLocation, cachedStr);
+            BSFixedString_MoveAssign((char*)&((BGSSaveLoadFileEntry*)request)->currentLocation, cachedStr);
             BSFixedString_Release((clib::BSFixedString*)&scratchQ);
         } else {
         LABEL_10:
             // not cached yet: load the entry if needed, then insert into the map
-            if (BSFixedString_IsEmpty((char*)((Struct_140629600_request*)request)->currentLocation))
+            if (BSFixedString_IsEmpty((char*)&((BGSSaveLoadFileEntry*)request)->currentLocation))
                 ((BGSSaveLoadFileEntry*)request)->PopulateFileEntryData();
             BSFixedString_ctor_b0f90((char**)strBuf, (const char*)*(void**)&((BGSSaveLoadFileEntry*)request)->currentLocation.data);
             found = BSFixedString_length((char* const*)strBuf);
@@ -2450,14 +2376,14 @@ long long BGSSaveLoadManager::ResolveFileEntryName(BSSaveDataSystemUtility__Entr
 // sub_140629e70: find-or-allocate 0x48-byte entry in the array at self+0xE8, init it, return its pointer.
 BGSSaveLoadManagerEntry* BGSSaveLoadManager::FindOrAllocateEntry(char* key /* src: GUESS (medium) */) {
     SKD_FN(140629e70);
-    Struct_140629e70_entries* entries = (Struct_140629e70_entries*)&this->loadedEntries;  // loadedEntries sits at +0xE8 (src: GUESS (low))
+    clib::BSTArray<void>* entries = &this->loadedEntries;  // loadedEntries sits at +0xE8 (src: GUESS (low))
     unsigned index = sub_14062a8b0((char*)entries, key);  // src: GUESS (medium)
     if (index == 0xFFFFFFFF) {  // not found: allocate a new slot
         IAllocatorFunctor allocator;  // src: GUESS (medium)
         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocator.arr = (char*)entries;
         allocator.pad = 0;
-        index = BSTArrayBase_AddUninitialized((unsigned*)&entries->count, &allocator, entries->capacity, 0x48);  // src: GUESS (low)
+        index = BSTArrayBase_AddUninitialized((unsigned*)&entries->size, &allocator, entries->capacity, 0x48);  // src: GUESS (low)
         allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFF) {
             Struct_140629e70_entry* entry = (Struct_140629e70_entry*)&((Struct_140629e70_entries_el*)(*(char**)entries))[(unsigned long long)index];  // src: GUESS (medium)

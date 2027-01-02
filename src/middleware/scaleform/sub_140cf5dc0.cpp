@@ -24,8 +24,7 @@ extern "C" bool sub_140cf5dc0(const GFxValue__ObjectInterface* self, void* chara
     if (!character)
         return false;
     char* objectInterface = (char*)&character->objectInterface;
-    auto getObjectType = *(int (**)(void*))(*(char**)objectInterface + 0x10);
-    if (getObjectType(objectInterface) != kObjectSprite)
+    if ((*(int (**)(void*))(*(char**)objectInterface + 0x10))(objectInterface) != kObjectSprite)
         return false;
     (*(void (**)(void*, unsigned))(*(char**)character + 0x288))(character, frame - 1);  // GotoFrame
     (*(void (**)(void*, int))(*(char**)character + 0x290))(character, stop);  // SetPlayState

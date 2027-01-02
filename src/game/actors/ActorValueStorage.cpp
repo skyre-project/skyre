@@ -68,19 +68,18 @@ void ActorValueStorage::ClearBaseValues() {
 // for key+1 and returns &entries[index] (12-byte entries at +0x18) or null.
 char* ActorValueStorage::GetModifiers(char key /* src: GUESS (medium) */) {
     SKD_FN(1406e3500);
-    Struct_1406e3500* self /* src: GUESS (medium) */ = (Struct_1406e3500*)this;
     unsigned char target_key = key + 1;  // src: GUESS (high) key+1 is the stored form
     char* entry;  // src: GUESS (high) return value, null when not found
     LockG19 lock(AVLock);  // src: GUESS (low)
-    unsigned char* key_list = (unsigned char*)self->unk10;  // src: GUESS (high) 0-terminated key bytes
+    unsigned char* key_list = (unsigned char*)this->unk10;  // src: GUESS (high) 0-terminated key bytes
     unsigned char* cursor = key_list;  // src: GUESS (high) scan position
     unsigned char cur_key = *cursor;  // src: GUESS (high) byte at cursor
     while (cur_key < target_key && cur_key != 0) {
         cursor = cursor + 1;
         cur_key = *cursor;
     }
-    if (cur_key == target_key && (char*)self->unk18 != 0)
-        entry = (char*)&((Struct_1406e3500_result_el*)self->unk18)[(long long)(cursor - key_list)];  // 12-byte entries
+    if (cur_key == target_key && (char*)this->modifiers != 0)
+        entry = (char*)&((Struct_1406e3500_result_el*)this->modifiers)[(long long)(cursor - key_list)];  // 12-byte entries
     else
         entry = 0;
     return entry;  // src: GUESS (low)

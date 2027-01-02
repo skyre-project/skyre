@@ -2,6 +2,7 @@
 // Layout: types/BSScript__CompiledScriptLoader.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__CompiledScriptLoader.cpp.
 #include "types/_nested.h"
+#include "types/BSScript__UnlinkedTypes__Object.h"
 #include "types/BSStorage.h"
 #include "types/SkyrimScript__Store.h"
 #include "types/BSScript__CompiledScriptLoader.h"
@@ -9,8 +10,8 @@
 #include "types/CompiledScriptStringTable.h"
 #include "pex4_common.h"
 #include <stdint.h>
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 
 namespace {
@@ -38,16 +39,6 @@ struct Struct_1414a6600_pnewFunction {
 static_assert(sizeof(Struct_1414a6600_pnewFunction) == 0x12, "Struct_1414a6600_pnewFunction layout");
 }
 
-namespace {
-// Struct_1414a4620_out: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414a4620_out {
-    unsigned char _pad_0[0x8];
-    unsigned long long compilationTime;           // 08  src: GUESS (low) (field of BSScript__UnlinkedTypes__Object)
-    unsigned char userName[0x8];  // 10  src: GUESS (low) (field of BSScript__UnlinkedTypes__Object)
-    unsigned char computerName[0x8];  // 18  src: GUESS (low) (field of BSScript__UnlinkedTypes__Object)
-};
-static_assert(sizeof(Struct_1414a4620_out) == 0x20, "Struct_1414a4620_out layout");
-}
 extern "C" int crt_sprintf_s_18990(char* dst, size_t cap, const char* fmt, ...);  // 140118990
 extern "C" void BSScript_ErrorLogger_PostError_99f20(void*, const char*, const char*, unsigned);  // 141499f20
 extern "C" int BSScript_ReadLengthPrefixedString(void*, void*, bool);  // 1402fec90
@@ -90,13 +81,7 @@ struct CompiledScriptStringTable;
 // Opaque_1414a44e0_initVal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414a44e0_initVal;
 extern "C" bool CompiledScriptLoader_SkipDocString(CompiledScriptStringTable* strtab, void* store);
-extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void AtExit_BSFixedString_41290();
-extern "C" int DAT_1421a3cb8;
-extern "C" char DAT_1421a3cb0[];
-extern "C" unsigned int DAT_14369a278;
 namespace {
 struct InitFooter {
     int* g;
@@ -194,15 +179,15 @@ L17:
       }
       store2 = (char*)this->scriptStore;
       if (((int (*)(char *, unsigned int, void *))(*(const BSStorage_vtbl**)store2)->Read)(store2, 8, &compileTimeRaw)) goto L31;
-      ((Struct_1414a4620_out*)out)->compilationTime = compileTimeRaw;
-      if (((SkyrimScript__Store*)store2)->swapBytes) ((Struct_1414a4620_out*)out)->compilationTime = _byteswap_uint64(((Struct_1414a4620_out*)out)->compilationTime);
+      ((BSScript__UnlinkedTypes__Object*)out)->compilationTime = compileTimeRaw;
+      if (((SkyrimScript__Store*)store2)->swapBytes) ((BSScript__UnlinkedTypes__Object*)out)->compilationTime = _byteswap_uint64(((BSScript__UnlinkedTypes__Object*)out)->compilationTime);
       rc = BSScript_ReadLengthPrefixedString(this->scriptStore, out, true);
       store3 = (char*)this->scriptStore;
       if (rc) goto L32;
-      rc = BSScript_ReadLengthPrefixedString(store3, (char*)&((Struct_1414a4620_out*)out)->userName[0], true);
+      rc = BSScript_ReadLengthPrefixedString(store3, (char*)&((unsigned char*)&((BSScript__UnlinkedTypes__Object*)out)->userName)[0], true);
       store3 = (char*)this->scriptStore;
       if (rc) goto L32;
-      if (BSScript_ReadLengthPrefixedString(store3, (char*)&((Struct_1414a4620_out*)out)->computerName[0], true)) {
+      if (BSScript_ReadLengthPrefixedString(store3, (char*)&((unsigned char*)&((BSScript__UnlinkedTypes__Object*)out)->computerName)[0], true)) {
       L31:
         store3 = (char*)this->scriptStore;
       L32:
@@ -336,18 +321,6 @@ bool BSScript__CompiledScriptLoader::LookupName(char** out /* src: GUESS (medium
     if (flags == 3)
         return ((bool (*)(CompiledScriptStringTable* strtab, void* store, void* out))BSScript_Internal_ReadableStringTable_ReadString)((CompiledScriptStringTable*)&self->readableStringTable, (*(void**)&self->scriptStore), out);
     bool found = CompiledScriptLoader_SkipDocString((CompiledScriptStringTable*)&self->readableStringTable, (*(void**)&self->scriptStore));  // src: GUESS (medium)
-    ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
-    int cur = tls[g_tls_index]->initThreadEpoch;  // src: GUESS (low)
-    if (BSFixedString_QEmptyString_guard > cur) {
-        crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-        if (BSFixedString_QEmptyString_guard == -1) {
-            // Guard released by the footer's destructor after init completes.
-            InitFooter footer = { &BSFixedString_QEmptyString_guard };  // src: GUESS (medium)
-            Opaque_1414a44e0_initVal* initVal = (Opaque_1414a44e0_initVal*)((void* (*)())InputEvent_QUserEvent_7eed0)();  // src: GUESS (low)
-            ((void* (*)(void* dst, void* src))BSFixedString_ctor_b1040)(BSFixedString_QEmptyString_empty, initVal);
-            crt_atexit(AtExit_BSFixedString_41290);
-        }
-    }
-    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(out, BSFixedString_QEmptyString_empty);
+    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(out, SharedEmptyString());
     return found;  // src: GUESS (low)
 }

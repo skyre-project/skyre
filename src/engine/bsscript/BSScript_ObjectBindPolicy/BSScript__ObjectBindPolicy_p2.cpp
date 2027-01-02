@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
+#include "types/_nested.h"
+#include "tls_block.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/Struct_141488250.h"
@@ -53,15 +55,6 @@ static_assert(sizeof(Struct_141488250_secondEntries) == 0x20, "Struct_141488250_
 struct Opaque_141489930_lockGuard;
 
 namespace {
-// Struct_141488250_guardState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141488250_guardState {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141488250_guardState) == 0x8, "Struct_141488250_guardState layout");
-}
-
-namespace {
 // Struct_141489930_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141489930_q {
     unsigned long long unk00;           // 00
@@ -92,15 +85,6 @@ struct Node {
 }
 struct BSMemStorage;
 struct MemoryManager;
-namespace {
-// Struct_14148b450_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14148b450_tls {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_14148b450_tls) == 0x770, "Struct_14148b450_tls layout");
-}
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -117,7 +101,7 @@ extern "C" long long BSScript_BoundScript_SimpleValue_FromString(MemoryManager* 
 void BSScript__ObjectBindPolicy::Teardown() {
     SKD_FN(141488250);
     *(void**)this = BSScript_ObjectBindPolicy_vftable;
-    Struct_141488250_guardState* guard = 0;  // src: GUESS (medium) (guard lock output slot)
+    clib::BSSpinLock* guard = 0;  // src: GUESS (medium) (guard lock output slot)
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->attachedScriptsLock);
     Struct_141488250* entries = (Struct_141488250*)this->attachedScripts.entries;  // src: GUESS (medium) (bound-entry array base)
     if (entries) {
@@ -151,12 +135,12 @@ void BSScript__ObjectBindPolicy::Teardown() {
     this->attachedScripts.capacity = 0;
     *(long long*)&this->attachedScripts.free = 0;
 
-    Struct_141488250_guardState* guardState = guard;  // src: GUESS (medium) (guard lock object)
+    clib::BSSpinLock* guardState = guard;  // src: GUESS (medium) (guard lock object)
     if (guardState) {
         _mm_lfence();
-        if (guardState->ownerThread == (int)GetCurrentThreadId()) {
+        if (guardState->owningThread == (int)GetCurrentThreadId()) {
             if (guardState->lockCount == 1) {
-                guardState->ownerThread = 0;
+                guardState->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&guardState->lockCount, 0, 1);
             } else {
@@ -294,7 +278,7 @@ __int64 BSScript__ObjectBindPolicy::ReadSingleValue(SkyrimScript__ObjectBindPoli
         returnValue = BSScript_BoundScript_SimpleValue_FromNone(sink);  // src: GUESS (low)
         break;
     case 1: {
-        Struct_14148b450_tls* tls = (Struct_14148b450_tls*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
         unsigned int savedTlsValue = tls->memContext;  // src: GUESS (low)
         unsigned int savedValue = savedTlsValue;  // src: GUESS (low)
         tls->memContext = 0x18;  // Mark TLS state while the value is read

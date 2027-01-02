@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include "types/BGSVisitProceduresInitActorLocation.h"
 #include "skd_ints.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 #include "types/BGSProcessContext.h"
 
@@ -24,14 +25,6 @@ namespace {
 struct Struct_VATS_target {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x8];  // 28
-};
-}
-
-namespace {
-// Struct_140485e60_smartPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140485e60_smartPtr {
-    unsigned char _pad_0[0x28];
-    unsigned char handleRefCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -120,19 +113,9 @@ extern "C" char DAT_1418d0668[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_140486090_factoryNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140486090_factoryNode;
-extern "C" char DAT_1418a80e8[];
 extern "C" char DAT_1418d0aa8[];
 extern "C" char DAT_1431ec950[];
 extern "C" void* DAT_1420b1cf0;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-namespace {
-struct StrTmp {
-    char* s;
-    ~StrTmp() { BSFixedString_Release((clib::BSFixedString*)&s); }
-};
-}
 extern "C" char vtbl_1418c8e50[];
 
 // sub_1404859e0  name: BGSProcedureSit::CreateExecState  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IProcedure; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
@@ -335,7 +318,7 @@ char BGSProcedureSit::InitActorLocation(void** ownerPair /* src: GUESS (low) */,
                     }
                     if (heldRef) {
                         // Release the held smart pointer the same way.
-                        int old2 = _InterlockedExchangeAdd((volatile long*)&((Struct_140485e60_smartPtr*)heldRef)->handleRefCount[0], -1);  // src: GUESS (high)
+                        int old2 = _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((TESObjectREFR*)heldRef)->_refCount)[0], -1);  // src: GUESS (high)
                         if (((old2 - 1) & 0x3FF) == 0)
                             status = ((long long (*)(long long))(*(const NiRefObject_vtbl**)((long long)&heldRef->handleRefObject))->DeleteThis)((long long)&heldRef->handleRefObject);
                     }
@@ -375,7 +358,7 @@ __int64 BGSProcedureSit::Process(__int64* arContext /* name src: FO4_PDB */) {
 }
 
 // sub_140487bd0  name: BGSProcedureSit::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSit@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSit)
-// sub_140487bd0: BGSProcedureSit scalar deleting dtor (vptr set, base dtor, optional sized free 0x38)
+// sub_140487bd0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureSit* BGSProcedureSit::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140487bd0);
     *((void**)this) = BGSProcedureSit_vftable;
@@ -391,13 +374,7 @@ BGSProcedureSit* BGSProcedureSit::DeletingDtor(unsigned int flags /* src: GUESS 
 // static
 void BGSProcedureSit::InitSDM() {
     SKD_FN(140486090);
-    char** strOut;  // src: GUESS (low)
-    {
-        StrTmp g;
-        strOut = BSFixedString_ctor_b0f90(&g.s, str_Sit);
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, (char*)strOut);
-    }
-    // per-thread TLS slot value, compared against the guard
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, "Sit");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureSitParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_25);
 }
 

@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140bca840: updates ragdoll/pose constraints and blends pose buffers
 #include "types/bhkWorld.h"
+#include "types/hkaSkeleton.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/Struct_140bccd60.h"
 #include "types/Struct_140bcab40.h"
 #include "types/Struct_140bca840.h"
@@ -11,41 +13,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bca840_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bca840_unk40 {
-    unsigned char _pad_0[0x30];
-    unsigned int boneCount;  // 30  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140bca840_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bca840_v8 {
-    unsigned char _pad_0[0x40];
-    unsigned long long skeleton;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bca840_v8) == 0x48, "Struct_140bca840_v8 layout");
-}
-
-namespace {
-// Struct_140bca840_r1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bca840_r1 {
-    unsigned char _pad_0[0x18];
-    int bodyCount;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bca840_r1) == 0x1C, "Struct_140bca840_r1 layout");
-}
-
-namespace {
-// Struct_140bca840_r2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bca840_r2 {
-    unsigned char _pad_0[0x10];
-    unsigned long long bodies;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bca840_r2) == 0x18, "Struct_140bca840_r2 layout");
-}
 
 typedef unsigned long long u64;
 
@@ -120,7 +87,7 @@ extern "C" void sub_140bca840(BShkbAnimationGraph* self, float interpolation /* 
         physicsWorld = self->physicsWorld;
     }
 
-    unsigned int count = ((Struct_140bca840_unk40*)(((Struct_140bca840_v8*)ragdollSetup)->skeleton))->boneCount;
+    unsigned int count = ((hkaRagdollInstance*)ragdollSetup)->skeleton->bones.size;
     char* physicsRoot = (char*)physicsWorld->GetWorld2();
 
     char context[0x70];
@@ -132,11 +99,11 @@ extern "C" void sub_140bca840(BShkbAnimationGraph* self, float interpolation /* 
     for (;; i += 8) {
         char* c1 = (char*)self->characterInstance.unk30;
         u64 r1 = c1 ? hkbRagdollDriver_getRagdoll(c1) : 0;
-        if (index >= ((Struct_140bca840_r1*)r1)->bodyCount) break;
+        if (index >= ((hkaRagdollInstance*)r1)->rigidBodies.size) break;
 
         char* c2 = (char*)self->characterInstance.unk30;
         u64 r2 = c2 ? hkbRagdollDriver_getRagdoll(c2) : 0;
-        long long* entity = *(long long**)(i + ((Struct_140bca840_r2*)r2)->bodies);
+        long long* entity = *(long long**)(i + (unsigned long long)((hkaRagdollInstance*)r2)->rigidBodies.data);
         if (entity) {
             long long currentWorld = entity[2];
             if (currentWorld != hkbContext_getWorld(context)) {

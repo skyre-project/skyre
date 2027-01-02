@@ -22,7 +22,7 @@ int LongestDurationFunctor::operator()(Opaque_140152310_other* apItem /* name sr
 }
 
 // sub_140152630  name: LongestDurationFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GLongestDurationFunctor@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// MagicItemTraversalFunctor scalar deleting dtor: set vptr, optionally free (size 0x10).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 LongestDurationFunctor* LongestDurationFunctor::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140152630);
     // Store the functor's vtable pointer before any free.

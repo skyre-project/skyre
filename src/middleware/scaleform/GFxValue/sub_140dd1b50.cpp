@@ -2,6 +2,7 @@
 // sub_140dd1b50: ctor-style init of object with 3 vtables, then optional dispatch/free by flags.
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "types/GVClass_141a386c8.h"
 #include "global_names.h"  // global names
 
@@ -14,13 +15,6 @@ struct Struct_140dd1b50_self {
 static_assert(sizeof(Struct_140dd1b50_self) == 0x70, "Struct_140dd1b50_self layout");
 }
 
-namespace {
-// Struct_140dd1b50_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd1b50_v4 {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd1b50_v4) == 0x8, "Struct_140dd1b50_v4 layout");
-}
 struct Rec;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
@@ -32,8 +26,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a386c8* sub_140dd1b50(GVClass_141a386c8* self, unsigned flags) {
     *(void**)self = GASPrototype_GASIme_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASIme_GASEnvironment_vftable_20;
-    Struct_140dd1b50_v4* unk68 = (Struct_140dd1b50_v4*)((Struct_140dd1b50_self*)self)->prototypeBase;
-    unk68->vtbl = GASPrototype_GASIme_GASEnvironment_vftable_68;
+    PolymorphicObject* unk68 = (PolymorphicObject*)((Struct_140dd1b50_self*)self)->prototypeBase;
+    (*(void **)unk68) = GASPrototype_GASIme_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)unk68);
     GASObject_dtor((char*)self);
     gfx::FinishDelete(self, flags, 0xA8);

@@ -44,15 +44,6 @@ static_assert(sizeof(Struct_140bdd870_q) == 0x1F8, "Struct_140bdd870_q layout");
 }
 
 namespace {
-// Struct_140bdde60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bdde60_base {
-    unsigned char _pad_0[0x18];
-    unsigned char samplerMap[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bdde60_base) == 0x20, "Struct_140bdde60_base layout");
-}
-
-namespace {
 struct Struct_140bdd870_v;
 }
 
@@ -234,14 +225,6 @@ extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long 
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);
 extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* self, char* dst, int maxLen, int terminator);
 struct BSResourceNiBinaryStream;
-namespace {
-// Struct_140bdd660_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bdd660_lockOwner {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bdd660_lockOwner) == 0x8, "Struct_140bdd660_lockOwner layout");
-}
 struct Map_140bdd660;
 struct Holder_140bdd660;
 struct Rec_140bdd660;
@@ -305,14 +288,13 @@ float BSSpeedSamplerDBManager::QuerySpeedImpl(void** objRef /* src: GUESS (mediu
 // BSISpeedSamplerDB ctor (optional scalar delete when flag&1); returns this.
 void* BSSpeedSamplerDBManager::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(140bdde60);
-    Struct_140bdde60_base* base = (Struct_140bdde60_base*)this;  // src: GUESS (high) byte view for the sub-object at +0x18
     (*(void**)this) = BSSpeedSamplerDBManager_vftable;
-    BSTHashMap_Clear_ddd30(&base->samplerMap);  // src: GUESS (low)
+    BSTHashMap_Clear_ddd30(&this->speedSampleMap.pad08);  // src: GUESS (low)
     g_pBSSpeedSamplerDBManager = 0;
     (*(void**)this) = BSISpeedSamplerDB_vftable;
     if (flag & 1)
-        operator_delete_sized(base, 0x48);
-    return base;  // src: GUESS (low)
+        operator_delete_sized(this, 0x48);
+    return this;  // src: GUESS (low)
 }
 
 // sub_140bdd260  name: BSSpeedSamplerDBManager::BSSpeedSamplerDBManager  // src: EXE (stores the vtables BSISpeedSamplerDB -> BSSpeedSamplerDBManager into its object in this order (RTTI))
@@ -511,12 +493,12 @@ unsigned char BSSpeedSamplerDBManager::LoadSampleData(clib::BSFixedString* key /
                     ((PolymorphicObject*)remainingObj)->DeletingDtor(1);
             }
         }
-        Struct_140bdd660_lockOwner* lockOwner = (Struct_140bdd660_lockOwner*)guard[0];  // src: GUESS (medium) lock owner record
+        clib::BSSpinLock* lockOwner = (clib::BSSpinLock*)guard[0];  // src: GUESS (medium) lock owner record
         if (lockOwner) {
             _mm_lfence();
-            if ((long)lockOwner->ownerThread == (long)GetCurrentThreadId()) {
+            if ((long)lockOwner->owningThread == (long)GetCurrentThreadId()) {
                 if ((long)lockOwner->lockCount == 1) {
-                    lockOwner->ownerThread = 0;
+                    lockOwner->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 } else {

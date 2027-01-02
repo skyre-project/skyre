@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/InventoryChanges.h"
+#include "types/ExtraDistantData.h"
+#include "types/Crime.h"
 #include "types/TESForm.h"
 #include "types/BSExtraData.h"
 #include "types/ExtraContainerChanges.h"
@@ -48,8 +50,6 @@
 #include "global_names.h"  // global names
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void*, int);  // 14017e840
 extern "C" void* ExtraContainerChanges_ctor(void*, void*);  // 140181320
-// Opaque_140162440_mem: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140162440_mem;
 extern "C" char* ExtraDistantData_ctor(void*);  // 140182920
 extern "C" void ExtraDataList_Add(void*, void*);  // 14017e0e0
 extern "C" char vtbl_1417e9d38[];
@@ -118,25 +118,6 @@ struct TagScope_140172a00 {
     ~TagScope_140172a00() { *p = old; }
 };
 }
-namespace {
-// Struct_140172e00_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140172e00_target {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140172e00_target) == 0x78, "Struct_140172e00_target layout");
-}
-namespace {
-// Struct_140172e00_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140172e00_smartPtr {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140172e00_smartPtr) == 0x18, "Struct_140172e00_smartPtr layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 namespace {
 struct RelGuard {
@@ -151,18 +132,6 @@ struct RelGuard {
 };
 }
 extern "C" long long ExtraAliasInstanceArray_GetAliasID(long long* self, long long key);  // 1401889d0
-namespace {
-// Struct_140178f70_curObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140178f70_curObj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x5C];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140178f70_curObj) == 0x78, "Struct_140178f70_curObj layout");
-}
-// Opaque_140178f70_listener: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140178f70_listener;
 extern "C" unsigned DAT_142076e90;
 extern "C" unsigned DAT_142076f60;
 extern "C" unsigned DAT_142076e18;
@@ -224,7 +193,7 @@ void ExtraDataList::SetDistantData_140162440(unsigned* v) {
     LockN lk(&this->_lock);
     BSExtraData* extra = (BSExtraData*)((char* (*)(void*, int))BaseExtraList_GetExtraByType)(this, 0x13);  // src: GUESS (medium)
     if (extra == 0) {
-        Opaque_140162440_mem* mem = (Opaque_140162440_mem*)MMAlloc(0x20);  // src: GUESS (medium)
+        ExtraDistantData* mem = (ExtraDistantData*)MMAlloc(0x20);  // src: GUESS (medium)
         if (mem)
             extra = (BSExtraData*)ExtraDistantData_ctor(mem);  // src: GUESS (low)
         else
@@ -499,9 +468,9 @@ bool ExtraDataList::HasAlias() {
         flagSource = record0x1C->containerRef;
     else
         flagSource = (BSUntypedPointerHandle_16_10_hNull);
-    Struct_140172e00_smartPtr* smartPtr = 0;  // src: GUESS (medium) out-param from GetSmartPointer
+    TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) out-param from GetSmartPointer
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&flagSource, (char**)&smartPtr);
-    Struct_140172e00_target* target = (Struct_140172e00_target*)smartPtr;  // src: GUESS (medium) resolved object
+    TESObjectREFR* target = smartPtr;  // src: GUESS (medium) resolved object
     guard.p = (char*)target;
     BaseExtraList* lookupBase;  // src: GUESS (medium) object to search for the 0x88 record [retyped lookupBase -> BaseExtraList: GUESS (confidence: medium), read off the code]
     if (target && (target->formFlags & 0x20))
@@ -558,7 +527,7 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
             if (listNode) {
                 RefrPtr curRef;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer(&listNode->dropper, &curRef.rcPtr);  // src: GUESS (low)
-                Struct_140178f70_curObj* curObj = (Struct_140178f70_curObj*)curRef.rcPtr;  // src: GUESS (medium)
+                TESObjectREFR* curObj = (TESObjectREFR*)curRef.rcPtr;  // src: GUESS (medium)
                 if (!curObj || ((curObj->formFlags >> 5) & 1) != 0) {
                     self->RemoveExtraByType(0x38);
                     if (!TESObjectREFR_HasAlias(changedRef))
@@ -612,7 +581,7 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
                 ExtraPlayerCrimeList* listenerList = (ExtraPlayerCrimeList*)self->GetExtraByType(0x34);  // src: GUESS (medium)
                 if (listenerList) {
                     for (Struct_140181c40* it = (Struct_140181c40*)listenerList->crimes; it; it = it->next) {  // src: GUESS (medium)
-                        Opaque_140178f70_listener* listener = (Opaque_140178f70_listener*)it->unk00;  // src: GUESS (medium)
+                        Crime* listener = (Crime*)it->unk00;  // src: GUESS (medium)
                         if (listener) {
                             unsigned handle2;  // src: GUESS (low)
                             if (!srcRef || (srcRef->_refCount & 0x3ff) != 0)

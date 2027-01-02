@@ -19,6 +19,7 @@
 #include "types/TESFile.h"
 #include "types/Struct_1404524f0.h"
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "second_base.h"
 
@@ -63,15 +64,6 @@ struct Struct_140453f60_dst {
     double unk10;  // 10
 };
 static_assert(sizeof(Struct_140453f60_dst) == 0x18, "Struct_140453f60_dst layout");
-}
-
-namespace {
-// Struct_1404539e0_ref0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404539e0_ref0 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404539e0_ref0) == 0x28, "Struct_1404539e0_ref0 layout");
 }
 
 namespace {
@@ -178,21 +170,11 @@ struct B16 {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140454090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140454090_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long handler;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140454090_node) == 0x18, "Struct_140454090_node layout");
-}
 extern "C" char* BGSPackageDataList_ctor(char* a);  // 14044b560
 extern "C" __int64 BGSPackageDataList_dtor(char* a);  // 14044b580
 extern "C" void BGSPackageDataList_DeleteData(char* self);  // 14044c300
 extern "C" void BGSPackageDataList_Add(char* self, char* p, unsigned char b);  // 14044bf20
 extern "C" Struct_1404524f0* BSTSingletonImplicit_QInstance_50ac0();  // 140450ac0
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned long long DAT_1431e91d8;
 namespace {
 struct Scope {
@@ -209,11 +191,11 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     TlsTagGuard guard((char*)tls);
 
-    Struct_1404539e0_ref0* ref0 = (Struct_1404539e0_ref0*)refs->unk00;  // src: GUESS (medium)
+    TESObjectREFR* ref0 = (TESObjectREFR*)refs->unk00;  // src: GUESS (medium)
     Opaque_1404539e0_inRef* inRef = (Opaque_1404539e0_inRef*)ref0;  // src: GUESS (low)
     if (ref0) {
         // Hold a reference on refs[0] across the lookup.
-        _InterlockedIncrement((volatile long*)&((TESObjectREFR*)ref0)->_refCount);
+        _InterlockedIncrement((volatile long*)&ref0->_refCount);
         inRef = (Opaque_1404539e0_inRef*)refs->unk00;
     }
     Opaque_1404539e0_refCtx* refCtx = (Opaque_1404539e0_refCtx*)refs->unk10;  // src: GUESS (low)
@@ -246,8 +228,8 @@ __int64 BGSPackageDataRef::AllocateLocation(Struct_1404539e0* refs /* src: GUESS
             ((BSHandleRefObject*)o)->DeleteThis();
     }
     if (ref0) {
-        char* o = (char*)&ref0->handleRefObject;
-        if ((_InterlockedDecrement((volatile long*)&((TESObjectREFR*)ref0)->_refCount) & 0x3ff) == 0)
+        char* o = (char*)&static_cast<BSHandleRefObject&>(*ref0);
+        if ((_InterlockedDecrement((volatile long*)&ref0->_refCount) & 0x3ff) == 0)
             ((BSHandleRefObject*)o)->DeleteThis();
     }
     return result;
@@ -407,7 +389,7 @@ long long BGSPackageDataRef::InternalLoad(TESFile* tesFile /* src: GUESS (medium
 }
 
 // sub_140454170  name: BGSPackageDataRef::`scalar deleting destructor'  // src: FO4_PDB (BGSPackageDataRef::`scalar deleting destructor', vtable sim 0.74)
-// Conditionally runs sub_1415a743c(this, 0x20) on bit 0 of the flag byte; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSPackageDataRef* BGSPackageDataRef::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140454170);
     this->Destruct_140454360();
@@ -426,28 +408,7 @@ void BGSPackageDataRef::AddTagEntry() {
     unsigned long long payload = 0;  // src: GUESS (medium) pointer handed to sub_14044bf20
     unsigned long long getterResult = 0;  // src: GUESS (medium) value returned by the virtual getter
     u64 adjusted = 0;  // src: GUESS (low) getter result minus header size
-    Struct_140454090_node* node = 0;  // src: GUESS (medium) current hash-table node
-    Struct_1404524f0* manager = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (low) global manager singleton
-    unsigned hash;  // src: GUESS (medium) low 32 bits of the CRC of the key
-    BSCRC32_CRC_8Bytes(&hash, kPackageDataRef2TypeName);
-    char* buckets = (char*)manager->buckets;  // src: GUESS (medium) bucket array
-    if (buckets) {
-        // 0x18-byte buckets; index is hash masked by (bucket count - 1)
-        node = (Struct_140454090_node*)(buckets + 0x18ULL * (unsigned long long)(hash & (manager->bucketCount - 1)));
-        if (node->next) {
-            while (node->key != kPackageDataRef2TypeName) {
-                node = (Struct_140454090_node*)node->next;
-                if (node == manager->endMarker)
-                    goto done;
-            }
-            {
-                char* entry = (char*)node->handler;  // src: GUESS (medium) object whose virtual getter is called
-                if (entry)
-                    getterResult = (*(unsigned long long (**)(char*))(*(char**)entry + 8))(entry);
-            }
-        }
-    }
-done:
+    getterResult = (unsigned long long)creator_managers::MakeFrom<void, 256>(BSTSingletonImplicit_QInstance_50ac0(), *(const hash_map::StringKey*)&kPackageDataRef2TypeName);
     adjusted = getterResult - 8;
     if (!getterResult)
         adjusted = 0;

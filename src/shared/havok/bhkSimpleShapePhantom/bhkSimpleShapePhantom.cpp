@@ -10,7 +10,6 @@
 #include "types/MemoryManager.h"
 #include "types/bhkSimpleShapePhantom.h"
 #include "types/bhkSerializable.h"
-#include "try_catch_rethrow_wrapper.h"
 #include "types/bhkWorldObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -189,10 +188,10 @@ bhkSimpleShapePhantom* bhkSimpleShapePhantom::DeletingDtor(unsigned int flag) {
 
 // sub_141087820  name: bhkSimpleShapePhantom::~bhkSimpleShapePhantom  // src: LE_MAP (??1bhkSimpleShapePhantom@@UAE@XZ, matched by the vtables it references: bhkSimpleShapePhantom)
 // sub_141087820 -- bhkSimpleShapePhantom dtor: set vtbl, release shape, instance count--, tail-call base dtor
-void bhkSimpleShapePhantom::Destruct() {
+void bhkSimpleShapePhantom::Destruct() noexcept {
     SKD_FN(141087820);
     (*(void**)this) = vtbl_141828848;
-    TRYC(this->bhkSerializable::Kill());
+    this->bhkSerializable::Kill();
     bhkSimpleShapePhantom_iCount -= 1;
     bhkShapePhantom_dtor_873b0(this);
 }

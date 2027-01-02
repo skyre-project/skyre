@@ -1,6 +1,8 @@
 // CombatBehaviorFleeToCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFleeToCover.h
 #include "types/CombatBehaviorFleeToCover.h"
+#include "types/CombatController.h"
+#include "types/CombatPath.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiRefObject.h"
@@ -21,13 +23,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 
-namespace {
-// Struct_1408a05f0_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408a05f0_g_tls_index {
-    unsigned char _pad_0[0x6A0];
-    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-}
 namespace {
 // Struct_1408a01f0_mem60_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a01f0_mem60_2 {
@@ -61,18 +56,6 @@ struct Struct_1408a01f0_subObj {
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_1408a01f0_subObj) == 0xD8, "Struct_1408a01f0_subObj layout");
-}
-namespace {
-// Struct_1408a01f0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408a01f0_ctx {
-    unsigned char _pad_0[0x28];
-    unsigned int handleVal;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* ptrVal;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408a01f0_ctx) == 0xD8, "Struct_1408a01f0_ctx layout");
 }
 extern "C" unsigned _tls_index;
 extern "C" float DAT_1417ed6a8;
@@ -205,25 +188,6 @@ static_assert(sizeof(Struct_1408a05f0_tlsSlot) == 0x8, "Struct_1408a05f0_tlsSlot
 }
 // Opaque_1408a05f0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a05f0_obj;
-namespace {
-// Struct_1408a05f0_ctx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408a05f0_ctx::unk00; class not known)
-struct Struct_1408a05f0_ctx_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;                          // 14
-    int unk18;                          // 18
-};
-static_assert(sizeof(Struct_1408a05f0_ctx_unk00) == 0x1C, "Struct_1408a05f0_ctx_unk00 layout");
-}
-namespace {
-// Struct_1408a05f0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorFleeToCover at the same offsets
-struct Struct_1408a05f0_ctx {
-    Struct_1408a05f0_ctx_unk00* path;  // 00
-    void* coverSearch;                        // 08
-    void* coverSearchResult;            // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorFleeToCover::spCoverSearchResult)
-};
-static_assert(sizeof(Struct_1408a05f0_ctx) == 0x18, "Struct_1408a05f0_ctx layout");
-}
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" void CombatPath_Update(void* s);  // 1408d8da0
@@ -273,15 +237,15 @@ void CombatBehaviorFleeToCover::Enter() {
     SKD_FN(1408a01f0);
     RefObj** coverNode = (RefObj**)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408a01f0_ctx* ctx = (Struct_1408a01f0_ctx*)*(char**)(*(char**)((char*)tls->currentThread + 0x158) + 0x20);
+    CombatController* ctx = (CombatController*)*(char**)(*(char**)((char*)tls->currentThread + 0x158) + 0x20);
 
     unsigned handleVal;
     char* ptrVal;
-    if (ctx->useActorPointers != 0) {
-        ptrVal = (char*)ctx->ptrVal;
+    if (ctx->cacheCount != 0) {
+        ptrVal = (char*)ctx->cachedAttacker;
         handleVal = 0;
     } else {
-        handleVal = ctx->handleVal;
+        handleVal = ctx->attackerHandle;
         ptrVal = nullptr;
     }
 
@@ -374,15 +338,14 @@ void CombatBehaviorFleeToCover::Enter() {
 // sub_1408a05f0: refresh cached refcounted pointer pair, TLS-slot cleanup, release out-ref.
 void CombatBehaviorFleeToCover::Update() {
     SKD_FN(1408a05f0);
-    Struct_1408a05f0_ctx* ctx /* src: GUESS (low) */ = (Struct_1408a05f0_ctx*)this;
     // sub_1408d8da0 is CombatBehaviorTreeNodeObjectBase::Update.
-    CombatPath_Update(ctx->path);
+    CombatPath_Update((CombatPath*)this->path);
     volatile long* cachedRef = nullptr;  // src: GUESS (medium)
-    if (ctx->coverSearch && ctx->path->unk18 == 1 && ((ctx->path->unk14 - 1) & 0xFFFFFFFD) != 0 && CombatCoverSearchResult_GetResult((CombatCoverSearchResult*)ctx->coverSearchResult, &cachedRef)) {
+    if (this->coverSearch && ((CombatPath*)this->path)->lastState == 1 && (((int)((CombatPath*)this->path)->state - 1) & 0xFFFFFFFD) != 0 && CombatCoverSearchResult_GetResult((CombatCoverSearchResult*)this->coverSearchResult, &cachedRef)) {
         // sub_140814710 is CombatCoverSearchResult::GetResult.
         volatile long* newRef = cachedRef;  // src: GUESS (medium)
         // sub_1408a7e60 is GetThreadContextBaseOffset; the slot holds the cached ref.
-        volatile long** slot = (volatile long**)CombatBehaviorAccessors_GetCombatInventory(ctx);  // src: GUESS (medium)
+        volatile long** slot = (volatile long**)CombatBehaviorAccessors_GetCombatInventory(this);  // src: GUESS (medium)
         volatile long* oldRef = *slot;  // src: GUESS (medium)
         if (oldRef != newRef) {
             if (newRef)
@@ -391,18 +354,18 @@ void CombatBehaviorFleeToCover::Update() {
             if (oldRef)
                 relref(oldRef);
         }
-        volatile long* outRef = (volatile long*)ctx->coverSearch;  // src: GUESS (medium)
+        volatile long* outRef = (volatile long*)this->coverSearch;  // src: GUESS (medium)
         if (outRef) {
-            ctx->coverSearch = 0;
+            this->coverSearch = 0;
             relref(outRef);
         }
-        volatile long* ref2 = (volatile long*)ctx->coverSearchResult;  // src: GUESS (low)
+        volatile long* ref2 = (volatile long*)this->coverSearchResult;  // src: GUESS (low)
         if (ref2) {
-            ctx->coverSearchResult = 0;
+            this->coverSearchResult = 0;
             relref(ref2);
         }
     }
-    int stateType = ctx->path->unk14;  // src: GUESS (medium)
+    int stateType = ((CombatPath*)this->path)->state;  // src: GUESS (medium)
     if (stateType == 5) {
         char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408a05f0_tlsSlot* tlsSlot = (Struct_1408a05f0_tlsSlot*)(tlsBlock[g_tls_index] + 0x6a0);  // src: GUESS (medium)
@@ -425,7 +388,7 @@ void CombatBehaviorFleeToCover::Update() {
         // States 1..3 are not handled here; only the TLS target is ascended.
         if ((unsigned int)(stateType - 1) > 2) {
             char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-            Opaque_1408a05f0_obj* obj = (Opaque_1408a05f0_obj*)((Struct_1408a05f0_g_tls_index*)tlsBlock[g_tls_index])->currentThread;  // src: GUESS (medium)
+            Opaque_1408a05f0_obj* obj = (Opaque_1408a05f0_obj*)((ModuleTlsBlock*)tlsBlock[g_tls_index])->currentThread;  // src: GUESS (medium)
             CombatBehaviorThread_Ascend(obj);
         }
     }

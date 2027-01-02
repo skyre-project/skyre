@@ -11,6 +11,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct CombatPathingRequest;
 struct CombatNavmeshSearchT;
 
 struct Struct_14085d510;  // classhdr: method type
@@ -68,13 +69,7 @@ struct CombatNavmeshSearchT {
     uint32_t unk38;                           // 38  std::uint32_t
     unsigned char _pad_3C[0x4];
     void* unk40;                              // 40
-    unsigned char _pad_48[0x4];
-    uint32_t nodeMapCapacity;                 // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: unk4C)
-    int32_t nodeMapFree;                      // 50  std::int32_t  // src: FO4_PDB +0x50 (old: unk50)
-    uint32_t unk54;                           // 54  std::uint32_t
-    uint64_t nodeMapSentinel;                 // 58  std::uint64_t  // src: FO4_PDB +0x58 (old: unk58)
-    unsigned char _pad_60[0x8];
-    uint64_t nodeMapEntries;                  // 68  std::uint64_t  // src: FO4_PDB +0x68 (old: unk68)
+    clib::BSTScatterTableBody nodeMap;        // 48  src: GUESS (confidence: medium) (embedded hash table of search nodes, cleared in the destructor)
     uint32_t searchQueueMaxFitness;           // 70  std::uint32_t  // src: FO4_PDB +0x70 (old: unk70)
     unsigned char _pad_74[0x4];
     uint8_t searchQueueBuckets[152];          // 78  std::uint8_t [0x98]  // src: SHAPE (embedded object: its address taken at 14 sites in 13 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (20 list heads cleared by reset and scanned to pop the lowest bucket node)
@@ -94,7 +89,7 @@ struct CombatNavmeshSearchT {
     uint8_t isRunningInTasklet_158;           // 158  std::uint8_t  // src: FO4_PDB +0x158 (old: unk158)
     unsigned char _pad_159[0x7];
     uint64_t builder;                         // 160  std::uint64_t  // src: FO4_PDB +0x160 (old: unk160)
-    uint64_t request;                         // 168  std::uint64_t  // src: FO4_PDB +0x168 (old: unk168)
+    CombatPathingRequest* request;            // 168  // src: FO4_PDB +0x168 (old: unk168)  // type src: EXE (the code stores or reads this class here)
     unsigned char nodeArray[0x8];                     // 170  BSScrapArray<void>  // src: FO4_PDB +0x170 (old: unk170)
     void* nodeArrayData;                      // 178  // src: FO4_PDB +0x178 (old: unk178)
     unsigned char _pad_180[0x8];
@@ -110,14 +105,6 @@ struct CombatNavmeshSearchT {
     uint64_t blockedEdges;                    // 1D8  std::uint64_t  // src: GUESS (confidence: medium) (list of navmesh+triangle+edge; GetNodeConnections skips edges found in it)
     uint32_t state;                           // 1E0  std::uint32_t  // src: FO4_PDB +0x1E0 (old: unk1E0)
     unsigned char _pad_1E4[0x4];
-    uint32_t goalPolicy;                      // 1E8  std::uint32_t  // src: SHAPE (gap member: 9 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (address returned as goal policy and passed to its heuristic)
-    float targetY;                            // 1EC  // src: GUESS (confidence: medium) (taken from the target y of the path request)
-    uint32_t unk1F0;                          // 1F0  std::uint32_t  // src: SHAPE (gap member: 8 accesses in 1 functions, width from our code; no class evidence)
-    float unk1F4;                             // 1F4
-    uint16_t unk1F8;                          // 1F8  std::uint16_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
-    unsigned char _pad_1FA[0x1];
-    uint8_t unk1FB;                           // 1FB  std::uint8_t
-    float unk1FC;                             // 1FC
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD float* AddStartNode_CombatPathingGoalPolicyFindTargetLocation(float* arStartNode /* name src: FO4_PDB */, float afCost /* name src: FO4_PDB */); // sub_14085d460
@@ -246,7 +233,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD char* CopyFrom(void* src__p);            // sub_1408e1f70
 };
 
-static_assert(sizeof(CombatNavmeshSearchT) == 0x200, "CombatNavmeshSearchT layout");
+static_assert(sizeof(CombatNavmeshSearchT) == 0x1E8, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, nodeHeap) == 0x08, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk10) == 0x10, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk18) == 0x18, "CombatNavmeshSearchT layout");
@@ -255,11 +242,10 @@ static_assert(offsetof(CombatNavmeshSearchT, triangles) == 0x28, "CombatNavmeshS
 static_assert(offsetof(CombatNavmeshSearchT, unk30) == 0x30, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk38) == 0x38, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk40) == 0x40, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, nodeMapCapacity) == 0x4C, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, nodeMapFree) == 0x50, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk54) == 0x54, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, nodeMapSentinel) == 0x58, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, nodeMapEntries) == 0x68, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, nodeMap.capacity) == 0x4C, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, nodeMap.free) == 0x50, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, nodeMap.sentinel) == 0x58, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, nodeMap.entries) == 0x68, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, searchQueueMaxFitness) == 0x70, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, searchQueueBuckets) == 0x78, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk110) == 0x110, "CombatNavmeshSearchT layout");
@@ -285,10 +271,3 @@ static_assert(offsetof(CombatNavmeshSearchT, unk1C8) == 0x1C8, "CombatNavmeshSea
 static_assert(offsetof(CombatNavmeshSearchT, alternateGoalNode) == 0x1D0, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, blockedEdges) == 0x1D8, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, state) == 0x1E0, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, goalPolicy) == 0x1E8, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, targetY) == 0x1EC, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1F0) == 0x1F0, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1F4) == 0x1F4, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1F8) == 0x1F8, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1FB) == 0x1FB, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1FC) == 0x1FC, "CombatNavmeshSearchT layout");

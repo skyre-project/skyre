@@ -39,18 +39,10 @@ struct Node {
 };
 }
 struct MemoryManager;
-namespace {
-// Struct_140184030_insertedNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140184030_insertedNode {
-    long long reference;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140184030_insertedNode) == 0x10, "Struct_140184030_insertedNode layout");
-}
 extern "C" unsigned int DAT_14369a278;
 
 // sub_14017de70  name: ExtraWaterLightRefs::~ExtraWaterLightRefs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWaterLightRefs())
-// sub_14017de70: calls sub_140183bd0(this); if (flag & 1) sub_1415a743c(this, 0x20); returns this.
+// sub_14017de70: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraWaterLightRefs* ExtraWaterLightRefs::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017de70);
     this->Destruct();  // src: GUESS (low)
@@ -118,33 +110,33 @@ long long* ExtraWaterLightRefs::AddReference(s64 key /* src: GUESS (medium) */) 
     unsigned* tlsFlag = &tls_memContext;  // src: GUESS (medium)
     int savedFlag = *tlsFlag;  // src: GUESS (medium)
     *tlsFlag = MC_GAME_EXTRADATA;
-    Struct_140184030_insertedNode* sentinel = (Struct_140184030_insertedNode*)&list->refs;  // src: GUESS (medium)
-    Struct_140184030_insertedNode* node = (Struct_140184030_insertedNode*)&list->refs;  // src: GUESS (medium)
+    clib::BSSimpleList<TESObjectREFR *>* sentinel = &list->refs;  // src: GUESS (medium)
+    clib::BSSimpleList<TESObjectREFR *>* node = &list->refs;  // src: GUESS (medium)
     long long* newNode;  // src: GUESS (medium)
-    Struct_140184030_insertedNode* insertedNode;  // src: GUESS (medium)
+    clib::BSSimpleList<TESObjectREFR *>* insertedNode;  // src: GUESS (medium)
     if ((char*)list == (char*)-16) goto LABEL_4;
-    while (node->reference != key) {
-        node = (Struct_140184030_insertedNode*)node->next;
+    while ((*(long long*)&node->item) != key) {
+        node = (clib::BSSimpleList<TESObjectREFR *>*)(*(long long*)&node->next);
         if (!node) goto LABEL_4;
     }
     goto DONE;
 LABEL_4:
     if (key) {
-        if (sentinel->reference) {
+        if ((*(long long*)&sentinel->item)) {
             // Lazily initialise the allocator's once-flag before first use.
             newNode = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);
-            insertedNode = (Struct_140184030_insertedNode*)newNode;
+            insertedNode = (clib::BSSimpleList<TESObjectREFR *>*)newNode;
             if (newNode) {
-                *newNode = sentinel->reference;
+                *newNode = (*(long long*)&sentinel->item);
                 newNode[1] = 0;
             } else {
                 insertedNode = nullptr;
             }
-            node = (Struct_140184030_insertedNode*)sentinel->next;
-            insertedNode->next = (long long)node;
-            sentinel->next = (long long)insertedNode;
+            node = (clib::BSSimpleList<TESObjectREFR *>*)(*(long long*)&sentinel->next);
+            (*(long long*)&insertedNode->next) = (long long)node;
+            (*(long long*)&sentinel->next) = (long long)insertedNode;
         }
-        sentinel->reference = key;
+        (*(long long*)&sentinel->item) = key;
     }
 DONE:
     *tlsFlag = savedFlag;

@@ -9,19 +9,10 @@
 struct TESObjectREFR;
 
 namespace {
-// Struct_1403969d0_entryBytes_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1403969d0_entryBytes::unk08; class not known)
-struct Struct_1403969d0_entryBytes_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-};
-static_assert(sizeof(Struct_1403969d0_entryBytes_unk08) == 0xC, "Struct_1403969d0_entryBytes_unk08 layout");
-}
-
-namespace {
 // Struct_1403969d0_entryBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403969d0_entryBytes {
     unsigned char _pad_0[0x8];
-    Struct_1403969d0_entryBytes_unk08* refObject;  // 08  src: GUESS (medium)
+    NiRefObject* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403969d0_entryBytes) == 0x10, "Struct_1403969d0_entryBytes layout");
 }
@@ -59,8 +50,8 @@ extern "C" void sub_1403969d0() {
             if ((entryWord & 0x4000000) && (entryWord & 0x3F00000) == slotKey) {
                 // Entry is in use and matches the key: clear its in-use bit, then drop its handle.
                 *entry = entryWord & 0xFBFFFFFF;
-                entryBytes->refObject->unk08 &= 0x3ffu;
-                NiRefObject* handle = (NiRefObject*)entryBytes->refObject;  // src: GUESS (medium)
+                entryBytes->refObject->_refCount &= 0x3ffu;
+                NiRefObject* handle = entryBytes->refObject;  // src: GUESS (medium)
                 if (handle) {
                     entryBytes->refObject = 0;
                     if (((_InterlockedExchangeAdd((volatile long*)&handle->_refCount, -1) - 1) & 0x3ff) == 0)

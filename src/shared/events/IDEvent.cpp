@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1419350d0[];
 
 // sub_1407b1b10  name: IDEvent::~IDEvent  // src: COMMONLIB (vtable slot 0x0: ~IDEvent() override)
-// sub_1407b1b10: InputEvent-style scalar deleting dtor (member dtor at +0x18, vptr store, optional delete(this,0x28)).
+// sub_1407b1b10: Destroys the object; the caller's flag says whether its memory is freed too.
 IDEvent* IDEvent::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1b10);
     // destroy the member at +0x18 before resetting the vptr

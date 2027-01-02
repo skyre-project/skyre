@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiParticlesData.h"
+#include "types/_nested.h"
 #include "types/BSMasterParticleSystem.h"
 #include "types/NiNode.h"
 #include "ni_stream_binary.h"
@@ -42,26 +43,6 @@ struct Struct_140ffb260_unk00 {
 };
 }
 
-namespace {
-// Struct_140ffb520_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ffb520_b {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140ffb520_b) == 0x18, "Struct_140ffb520_b layout");
-}
-
-namespace {
-// Struct_140ffb260_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ffb260_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140ffb260_arr) == 0x18, "Struct_140ffb260_arr layout");
-}
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
 struct NiStream;
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -88,14 +69,6 @@ extern "C" void NiNode_dtor_e19d0(Node* self);  // 140ee19d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSMasterParticleSystem;
 struct MemoryManager;
-namespace {
-// Struct_140ffb0e0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ffb0e0_dst {
-    unsigned char _pad_0[0x162];
-    unsigned short maxEmitterObj;  // 162  src: GUESS (low) (field of BSMasterParticleSystem)
-};
-static_assert(sizeof(Struct_140ffb0e0_dst) == 0x164, "Struct_140ffb0e0_dst layout");
-}
 extern "C" BSMasterParticleSystem* BSMasterParticleSystem_ctor(BSMasterParticleSystem* self);  // 140ffb520
 // 140ffb520
 namespace {
@@ -167,16 +140,6 @@ struct Struct_140ffc290_ctx {
 };
 static_assert(sizeof(Struct_140ffc290_ctx) == 0x8, "Struct_140ffc290_ctx layout");
 }
-namespace {
-// Struct_140ffc290_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ffc290_holder {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ffc290_holder) == 0x18, "Struct_140ffc290_holder layout");
-}
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 namespace {
@@ -216,22 +179,22 @@ void BSMasterParticleSystem::LinkObject_140ffb260(NiStream* kStream /* name src:
     tmp = NiStream_GetNumberOfLinkIDs(kStream);
     unsigned count = tmp;  // src: GUESS (medium) element count read from stream
     if ((unsigned)tmp) {
-        Struct_140ffb260_arr* arr = (Struct_140ffb260_arr*)&this->particles;  // src: GUESS (medium) BSTArray at 0x140
+        clib::BSTArray<NiParticles *>* arr = &this->particles;  // src: GUESS (medium) BSTArray at 0x140
         unsigned long long offset = 0;  // src: GUESS (medium) byte offset into array storage
-        unsigned oldCount = arr->count;  // src: GUESS (medium) current element count
+        unsigned oldCount = arr->size;  // src: GUESS (medium) current element count
         // grow storage only when the requested count is larger than capacity
         if ((unsigned)tmp == oldCount ||
             (tmp = arr->capacity, (unsigned)count <= (unsigned)tmp) ||
             ((unsigned)tmp ? (tmp = BSTArrayHeapAllocator_Reallocate((void**)arr, count, oldCount, 0, 0, 8))
                            : (tmp = BSTArrayHeapAllocator_Allocate((void**)arr, count, 8)),
              (char)tmp)) {
-            arr->count = count;
+            arr->size = count;
         }
         if (count) {
             do {
                 tmp = (unsigned long long)NiStream_GetObjectFromLinkID(kStream);
                 offset += 8;
-                ((Struct_140ffb260_unk00*)((char*)arr->entries + offset))[-1].particle = tmp;
+                ((Struct_140ffb260_unk00*)((char*)arr->data + offset))[-1].particle = tmp;
                 --count;
             } while (count);
         }
@@ -274,9 +237,9 @@ BSMasterParticleSystem* BSMasterParticleSystem::Construct() {
     ParticleCtorGuard g((char*)this);  // src: GUESS (medium)
     NiNode_Ctor((Node*)this, 0);
     (*(void**)this) = BSMasterParticleSystem_vftable;
-    Struct_140ffb520_b* b = (Struct_140ffb520_b*)&this->emitterObjs;  // src: GUESS (medium) (emitterObjs at 0x128)
+    clib::BSTArray<NiAVObject *>* b = &this->emitterObjs;  // src: GUESS (medium) (emitterObjs at 0x128)
     BSTArrayHeapAllocator_ctor((char*)b);
-    BSTArrayBase_ctor((char*)&b->arraySize);
+    BSTArrayBase_ctor((char*)&b->size);
     BSTArrayHeapAllocator_ctor((char*)&this->particles);  // particles at 0x140
     BSTArrayBase_ctor((char*)&this->particles.size);
     this->index = -1;
@@ -288,7 +251,6 @@ BSMasterParticleSystem* BSMasterParticleSystem::Construct() {
 }
 
 // sub_140ffb5d0  name: BSMasterParticleSystem::~BSMasterParticleSystem  // src: GUESS (confidence: high) (resets vtable to the class's, releases members at +0x140/+0x150/+0x128, tail-calls NiNode::~NiNode)
-// BSMasterParticleSystem dtor: reset vtable, release members at +0x140/+0x150/+0x128, tail-call base dtor.
 void BSMasterParticleSystem::Destruct() {
     SKD_FN(140ffb5d0);
     *(void**)this = BSMasterParticleSystem_vftable;
@@ -303,7 +265,7 @@ void BSMasterParticleSystem::Destruct() {
 }
 
 // sub_140ffc390  name: BSMasterParticleSystem::~BSMasterParticleSystem  // src: COMMONLIB (vtable slot 0x0: ~BSMasterParticleSystem() override)
-// BSMasterParticleSystem deleting-dtor body: sets vtable, tears down members, optionally frees (size 0x168).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSMasterParticleSystem* BSMasterParticleSystem::DeletingDtor(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(140ffc390);
     *(void**)this = BSMasterParticleSystem_vftable;
@@ -328,7 +290,7 @@ void* BSMasterParticleSystem::CreateClone_140ffb0e0(NiCloningProcess* ctx) {
     AutoMemContext scope(MC_GB_SYSTEM);
     ClonedObj* dst = new ClonedObj();
     this->NiNode::CopyMembers((NiNode*)dst, ctx);
-    ((Struct_140ffb0e0_dst*)dst)->maxEmitterObj = this->maxEmitterObj;
+    ((BSMasterParticleSystem*)dst)->maxEmitterObj = this->maxEmitterObj;
     return dst;
 }
 
@@ -557,13 +519,13 @@ unsigned BSMasterParticleSystem::RegisterParticleNodesRecursive(void* ctx__p) {
     if (this) {
         // virtual 0x80 predicate: decides whether this node is registered
         if (this->AsParticlesGeom()) {
-            Struct_140ffc290_holder* holder = (Struct_140ffc290_holder*)ctx->particleNodes;  // src: GUESS (medium) -- owner of the registration array
+            clib::BSTArray<void>* holder = (clib::BSTArray<void>*)ctx->particleNodes;  // src: GUESS (medium) -- owner of the registration array
             Functor allocFunctor;  // src: GUESS (medium) -- allocator functor passed to ReserveSlot
             allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocFunctor.owner = holder;
             // BSTArrayBase::ReserveSlot (sub_140ce0a20) returns the index of the new slot
-            unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&holder->count, &allocFunctor, holder->capacity, result + 8u);  // src: GUESS (medium)
-            (((void**)holder->entries))[slot] = this;
+            unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&holder->size, &allocFunctor, holder->capacity, result + 8u);  // src: GUESS (medium)
+            (((void**)holder->data))[slot] = this;
         }
         NiNode* asNode = this->AsNode();  // src: GUESS (medium) -- vtbl slot 3 (AsNode)
         if (asNode) {

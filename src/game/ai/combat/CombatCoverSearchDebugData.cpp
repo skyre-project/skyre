@@ -166,7 +166,7 @@ void CombatCoverSearchDebugData::Load(BGSLoadGameBuffer* reader /* src: GUESS (m
 }
 
 // sub_1408162b0  name: CombatCoverSearchDebugData::`scalar deleting destructor'  // src: LE_MAP (??_GCombatCoverSearchDebugData@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatCoverSearchDebugData)
-// sub_1408162b0: conditional holder reset, member teardown, refcount release, optional free (flag bit 0).
+// sub_1408162b0: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatCoverSearchDebugData* CombatCoverSearchDebugData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408162b0);
     if (*(void**)&this->resultArray) {

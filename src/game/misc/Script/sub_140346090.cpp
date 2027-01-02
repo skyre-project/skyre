@@ -13,22 +13,12 @@
 //   * queue @+0x48: pop every entry and pass it to sub_14064dab0(g_mgr, e, true)
 // then LeaveCriticalSection (tail call).
 #include "types/NiAVObject.h"
+#include "types/BSFadeNode.h"
 #include "types/TESObjectREFR.h"
 #include "slot_call.h"
 #include "types/GarbageCollector.h"
 #include "simple_list_string_heap_helpers.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140346090_r: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140346090_r {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of BSFadeNode)
-    unsigned char _pad_F8[0x38];
-    float currentFade;  // 130  src: GUESS (low) (field of BSFadeNode)
-};
-static_assert(sizeof(Struct_140346090_r) == 0x134, "Struct_140346090_r layout");
-}
 
 struct TESObjectREFR;
 
@@ -78,7 +68,7 @@ extern "C" void sub_140346090() {
         Opaque_140346090_inner* inner = (Opaque_140346090_inner*)vcall<void*>(e, SlotOf(TESObjectREFR, Get3D2));  // src: GUESS (low) intermediate object from vfn 0x380
         Opaque_140346090_r* r;  // src: GUESS (low) record from vfn 0x28
         if (!inner || !(r = (Opaque_140346090_r*)vcall<void*>(inner, SlotOf(NiAVObject, AsFadeNode))) ||
-            (!(static_cast<u8>(((Struct_140346090_r*)r)->flags >> 15) & 1) && BSFadeNode_bFadeEnabled && ((Struct_140346090_r*)r)->currentFade <= 0.0f)) {
+            (!(static_cast<u8>(((BSFadeNode*)r)->flags >> 15) & 1) && BSFadeNode_bFadeEnabled && ((BSFadeNode*)r)->currentFade <= 0.0f)) {
             vcall<void>(e, SlotOf(TESObjectREFR, Disable));
             q.watched.RemoveItem(e);
             next = (it == &q.watched.head) ? &q.watched.head : next;

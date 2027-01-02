@@ -21,15 +21,6 @@ struct Struct_140d13130_e {
 static_assert(sizeof(Struct_140d13130_e) == 0x10, "Struct_140d13130_e layout");
 }
 
-namespace {
-// Struct_140d13130_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d13130_v15 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d13130_v15) == 0x28, "Struct_140d13130_v15 layout");
-}
-
 extern "C" __int64 GHashSetBase_GHashNode_GASString_GASMember_findIndex(void* a, void* b);  // 140d10dc0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
@@ -51,9 +42,9 @@ extern "C" unsigned int sub_140d13130(GASObject* self, __int64 stringContext, vo
         ((unsigned char*)copiedValue)[1] = unk08[1];
         result = 1;
     } else if (inclPrototypes) {
-        Struct_140d13130_v15* unk10 = (Struct_140d13130_v15*)*(char**)&self->RefCount;
+        GASObject* unk10 = (GASObject*)*(char**)&self->RefCount;
         if (unk10 != 0) {
-            char* obj = (char*)&unk10->objectInterface;
+            char* obj = (char*)&unk10->objectInterfaceVtable;
             result = (*(unsigned char (**)(void*, __int64, void*, bool))(*(char**)obj + 0x48))(obj, stringContext, name, true);
         } else {
             result = 0;

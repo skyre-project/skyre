@@ -1,5 +1,6 @@
 // name: ScatterTable::SerializeRecords  // src: GUESS (confidence: medium) (iterates 16-byte records at owner+0x20, writes dword key and bool flag to writer; caller is ScatterT)
 #include "types/BSStorageDefs__StreamBuffer.h"
+#include "types/_nested.h"
 #include "types/SaveStorageWrapper.h"
 #include <intrin.h>
 // Iterate non-null entries of a 16-byte-record table at owner+0x20 and serialize each (dword key, bool flag) to writer.
@@ -24,17 +25,6 @@ struct Struct_1409c9ff0_buf {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_1409c9ff0_buf) == 0x18, "Struct_1409c9ff0_buf layout");
-}
-
-namespace {
-// Struct_1409c9ff0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c9ff0_owner {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    unsigned long long entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c9ff0_owner) == 0x28, "Struct_1409c9ff0_owner layout");
 }
 
 namespace {
@@ -64,7 +54,7 @@ static_assert(sizeof(Struct_1409c9ff0_stream) == 0x20, "Struct_1409c9ff0_stream 
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 
-extern "C" long long sub_1409c9ff0(Struct_1409c9ff0_owner* owner /* src: GUESS (medium) */, Struct_1409c9ff0_writer* writer /* src: GUESS (medium) */) {
+extern "C" long long sub_1409c9ff0(clib::BSTScatterTableBody* owner /* src: GUESS (medium) */, Struct_1409c9ff0_writer* writer /* src: GUESS (medium) */) {
     unsigned long long head;  // src: GUESS (medium) table base at owner+0x20
     unsigned long long tableEnd;  // src: GUESS (medium) one past the last record
     Struct_1409c9ff0_cur* cur;  // src: GUESS (high) iterator over records
@@ -79,7 +69,7 @@ extern "C" long long sub_1409c9ff0(Struct_1409c9ff0_owner* owner /* src: GUESS (
     bool boolVal;  // src: GUESS (medium) value written as a bool
     unsigned int key;  // src: GUESS (medium) dword key from record
 
-    head = owner->entries;
+    head = (unsigned long long)owner->entries;
     tableEnd = 0;
     cur = 0;
     scanEnd = 0;

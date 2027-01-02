@@ -6,6 +6,7 @@
 // allocate a 0x20-byte item {fixed strings x3, int, ...} and append it to the array at (*a1)+0x18.
 // Then store the status code into (*a1)+0x10, mark (*a1)+8 = -1 and invoke the completion callback.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -38,16 +39,6 @@ struct Struct_14129cc20_v14 {
 static_assert(sizeof(Struct_14129cc20_v14) == 0x1C, "Struct_14129cc20_v14 layout");
 }
 
-namespace {
-// Struct_14129cc20_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14129cc20_v19 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14129cc20_v19) == 0x18, "Struct_14129cc20_v19 layout");
-}
 extern "C" void BSPlatform_LogOperationResult_Stripped(void* a, void* b, void* c);  // 1412b1ec0
 extern "C" bool BSFixedString_EqualsNoCase(const char** a, const char* b);  // 140eb1280
 extern "C" int BSPlatform_GetPlatformKind();  // 1412b4b50
@@ -131,11 +122,11 @@ extern "C" void* sub_14129cc20(char** catalog /* src: GUESS (low) */, char** res
                         } else {
                             entryBlock = 0;
                         }
-                        Struct_14129cc20_v19* array = (Struct_14129cc20_v19*)(*catalog + 0x18);
+                        clib::BSTArray<void>* array = (clib::BSTArray<void>*)(*catalog + 0x18);
                         Functor f;
                         f.vt = vtbl_1417e16e8;
                         f.arr = (char*)array;
-                        unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&array->count, &f, array->capacity, 8u);
+                        unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&array->size, &f, array->capacity, 8u);
                         f.vt = vtbl_1417e1408;
                         if (slotIndex != 0xFFFFFFFFu)
                             *(char**)(*(char**)array + 8ull * slotIndex) = (char*)entryBlock;

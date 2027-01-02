@@ -7,6 +7,7 @@
 // resulting form sub_1401e5860(key[0])->vfunc 0x160() into *holder (refcount at +0x28, release via the +0x20
 // sub-object's vfunc 1); then, for a form (type 0x3e) with flag bit 11, notifies sub_14077a940 and frees +0xf8.
 #include "types/Actor.h"
+#include "types/TESFileArray.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESForm.h"
 #include "types/TESFile.h"
@@ -27,15 +28,6 @@ static_assert(sizeof(Struct_140205ff0_nv) == 0x2C, "Struct_140205ff0_nv layout")
 }
 
 namespace {
-// Struct_140205ff0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140205ff0_arr {
-    unsigned char _pad_0[0x8];
-    int fileCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140205ff0_arr) == 0xC, "Struct_140205ff0_arr layout");
-}
-
-namespace {
 // Struct_140205ff0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140205ff0_unk00 {
     unsigned char _pad_0[0x98];
@@ -45,21 +37,9 @@ static_assert(sizeof(Struct_140205ff0_unk00) == 0xA0, "Struct_140205ff0_unk00 la
 }
 
 namespace {
-struct Struct_140205ff0_cur;
-}
-
-namespace {
-// Struct_140205ff0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140205ff0_cur {
-    Struct_140205ff0_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_140205ff0_cur) == 0x8, "Struct_140205ff0_cur layout");
-}
-
-namespace {
 // Struct_140205ff0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205ff0_holder {
-    Struct_140205ff0_cur* reference;  // 00  src: GUESS (medium)
+    TESObjectREFR* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140205ff0_holder) == 0x8, "Struct_140205ff0_holder layout");
 }
@@ -96,18 +76,18 @@ inline void releaseSub(TESObjectREFR* obj) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205ff0_holder* holder /* src: GUESS (medium) */) {
-    Struct_140205ff0_cur* old = holder->reference;
+    TESObjectREFR* old = holder->reference;
     if (old) {
         holder->reference = 0;
-        releaseSub((TESObjectREFR*)old);
+        releaseSub(old);
     }
     pLastLoadedCell = 0;
     TESFile* file = 0;
     pLastLoadedWorld = 0;
     TESForm* form = TESForm_GetFormByNumericID(key[1]);
     if (form) {
-        Struct_140205ff0_arr* arr = (Struct_140205ff0_arr*)*(char**)&form->sourceFiles.array;
-        int n = arr ? arr->fileCount : 0;
+        TESFileArray* arr = form->sourceFiles.array;
+        int n = arr ? ((int)arr->numElements) : 0;
         for (int i = n - 1; i >= 0; --i) {
             if (file)
                 break;
@@ -144,7 +124,7 @@ extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205f
             }
         }
     }
-    Struct_140205ff0_cur* held = holder->reference;
+    TESObjectREFR* held = holder->reference;
     if (held) {
         ((TESForm*)held)->InitItemImpl();
         TESForm* rf = (TESForm*)holder->reference;

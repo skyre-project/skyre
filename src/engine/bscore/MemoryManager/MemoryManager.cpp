@@ -2,6 +2,7 @@
 // Layout: types/MemoryManager.h
 #include "mem_context.h"
 #include "types/BSSmallBlockAllocator.h"
+#include "tls_block.h"
 #include "try_catch_rethrow_wrapper.h"
 #include "types/ScrapHeap.h"
 #include "types/MemoryManager.h"
@@ -15,6 +16,7 @@
 #include "types/CompactingStore__Store.h"
 #include "types/Struct_1415e3f40.h"
 #include "types/Struct_1415e3d60.h"
+#include "new_object.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -52,20 +54,7 @@ struct Opaque_14063b3d0_block16;
 // Opaque_14063b3d0_block8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14063b3d0_block8;
 
-namespace {
-// Struct_140cdd7e0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cdd7e0_tls {
-    unsigned char _pad_0[0x6C0];
-    void* threadScrapHeap;  // 6C0  // src: FO4_PDB (pthreadScrapHeap)
-    unsigned char _pad_6C8[0xA0];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x4];
-};
-static_assert(sizeof(Struct_140cdd7e0_tls) == 0x770, "Struct_140cdd7e0_tls layout");
-}
 extern "C" void* DAT_143281448;
-extern "C" void* BSNiAllocator_ctor(void*);  // 140eae590
-extern "C" void* sub_140eaea00(void*, void*);
 extern "C" void NiMemManager_SDMInit();  // 140eae4f0
 extern "C" {
 unsigned Return0x4000000_3bce0(void);
@@ -154,32 +143,11 @@ struct Struct_140cdd2f0_tlsSlots {
 };
 static_assert(sizeof(Struct_140cdd2f0_tlsSlots) == 0x8, "Struct_140cdd2f0_tlsSlots layout");
 }
-namespace {
-// Struct_140cdd2f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cdd2f0_self {
-    unsigned char _pad_0[0x28];
-    void* heap;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x400];
-    void* smallBlockAllocator;          // 430  // src: FO4_PDB (confidence: high) (MemoryManager::pSmallBlockAllocator)
-    void* compactingStore;              // 438  // src: FO4_PDB (confidence: high) (MemoryManager::pCompactingStore)
-};
-static_assert(sizeof(Struct_140cdd2f0_self) == 0x440, "Struct_140cdd2f0_self layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned char CompactingStore_Store_Allocate(char* self, int z1, int z2, long long result, __int64 bytes, int alignment, __int64 kept, char canGrow, char canCommit);  // 140ce4c40
 extern "C" unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* a, IMemoryHeap* b, unsigned int c, void* d);  // 140cdde40
 extern "C" void CompactingStore_Store_FlushBatchDeallocates(void* self);  // 140ce5450
 extern "C" void CompactingStore_Store_RequestCompactForSize(CompactingStore__Store* self, unsigned long long p);  // 140ce5840
-namespace {
-// Struct_140cdd4f0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cdd4f0_tlsBlock {
-    unsigned char _pad_0[0x6B4];
-    int inPMPCount;                         // 6B4  // src: FO4_PDB (uiinPMPCount)
-    unsigned int passNumber;                // 6B8  // src: FO4_PDB (uipassNumber)
-    unsigned char _pad_6BC[0x4];
-};
-static_assert(sizeof(Struct_140cdd4f0_tlsBlock) == 0x6C0, "Struct_140cdd4f0_tlsBlock layout");
-}
 // Opaque_140ce5570_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce5570_a3;
 // Opaque_140ce5570_a2: an object the code only passes on; src: SHAPE (class not known)
@@ -239,23 +207,15 @@ extern "C" int DAT_14369aff4;
 extern "C" long long DAT_14369ae68;
 extern "C" long long DAT_14369ae70;
 
+MADE_BY_GLOBAL_NEW(BSNiAllocator, 8, true, 140eae590, (), "XZ");
+MADE_BY_GLOBAL_NEW(NiInitOptions, 0x10, true, 140eaea00, (void* allocator), "PEAX@Z");
+
 // sub_14063b3d0  name: MemoryManager::RegisterMemoryManager  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14063b3d0 -- static init: DAT_143281448 = new X(new Y()) via allocator singleton; then tail-call registrar
 // static
 void MemoryManager::RegisterMemoryManager() {
     SKD_FN(14063b3d0);
-    // sub_140cde810 = OneTimeInit, guarded by the once-flag DAT_14369ac98 (2 = done)
-    // sub_140cde250 = MemoryManager::GetThreadScrapHeap (allocation request)
-    Opaque_14063b3d0_block16* block16 = (Opaque_14063b3d0_block16*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium) 16-byte alloc
-    Opaque_14063b3d0_result* result = 0;  // src: GUESS (medium)
-    if (block16) {
-        Opaque_14063b3d0_block8* block8 = (Opaque_14063b3d0_block8*)MemoryManager::Instance().Allocate(8, 0, 0);  // src: GUESS (medium) 8-byte alloc
-        Opaque_14063b3d0_inner* inner = 0;  // src: GUESS (low)
-        if (block8) { TRYC(inner = (Opaque_14063b3d0_inner*)(BSNiAllocator_ctor(block8))); }
-        TRYC(result = (Opaque_14063b3d0_result*)(sub_140eaea00(block16, inner)));
-    }
-    NiStaticDataManager_ms_pkInitOptions = result;
-    // sub_140eae4f0 = InitAllocatorProvider, tail call
+    *(void**)&NiStaticDataManager_ms_pkInitOptions = new made::NiInitOptions(new made::BSNiAllocator);
     NiMemManager_SDMInit();
 }
 
@@ -268,7 +228,7 @@ void MemoryManager::RegisterMemoryManager() {
 // restore the tag and return the heap.
 ScrapHeap* MemoryManager::GetThreadScrapHeap(const char* name) {
     SKD_FN(140cdd7e0);
-    Struct_140cdd7e0_tls* tls = (Struct_140cdd7e0_tls*)*(char**)(__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
     ScrapHeap* heap = (ScrapHeap*)tls->threadScrapHeap;  // src: GUESS (medium)
     if (!heap) {
         unsigned savedTag = tls->memContext;  // src: GUESS (medium)
@@ -488,8 +448,7 @@ void MemoryManager::Destruct_140cdd180() {
 // sub_140cdd2f0: TLS-guarded retry loop over sub_140ce4c40 (size 437)
 unsigned char MemoryManager::AllocateCompactable(long long arg2 /* src: GUESS (low) */, ptrdiff_t offsetBase /* src: GUESS (low) */, ptrdiff_t offsetDelta /* src: GUESS (low) */, __int64 kept /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */) {
     SKD_FN(140cdd2f0);
-    Struct_140cdd2f0_self* self /* src: GUESS (high) */ = (Struct_140cdd2f0_self*)this;
-    char* handle = (char*)self->compactingStore;  // src: GUESS (medium)
+    char* handle = (char*)this->compactingStore;  // src: GUESS (medium)
     if (!handle)
         return 0;
     char isRetry = 0;  // src: GUESS (low)
@@ -509,19 +468,19 @@ unsigned char MemoryManager::AllocateCompactable(long long arg2 /* src: GUESS (l
             // busy flag is held while the retry-side teardown runs
             char* busyFlag = (char*)(tlsSlots->tlsBlock)->unk6A8;  // src: GUESS (medium)
             *busyFlag = 0;
-            CompactingStore_Store_FlushBatchDeallocates(self->compactingStore);
-            acc = MemoryManager_ProcessMemoryProblem((MemoryManager*)self, (IMemoryHeap*)self->heap, acc, &outFlag);
+            CompactingStore_Store_FlushBatchDeallocates(this->compactingStore);
+            acc = MemoryManager_ProcessMemoryProblem(this, (IMemoryHeap*)this->heapsByContext[2], acc, &outFlag);
             *busyFlag = 1;
         } else {
-            BSSmallBlockAllocator* auxObj = (BSSmallBlockAllocator*)self->smallBlockAllocator;  // src: GUESS (medium)
+            BSSmallBlockAllocator* auxObj = (BSSmallBlockAllocator*)this->smallBlockAllocator;  // src: GUESS (medium)
             if (auxObj)
                 auxObj->RequestDecommit();
-            CompactingStore_Store_FlushBatchDeallocates(self->compactingStore);
-            CompactingStore_Store_RequestCompactForSize((CompactingStore__Store*)self->compactingStore, offsetBase + offsetDelta);
+            CompactingStore_Store_FlushBatchDeallocates(this->compactingStore);
+            CompactingStore_Store_RequestCompactForSize((CompactingStore__Store*)this->compactingStore, offsetBase + offsetDelta);
             isRetry = nextRetryFlag;
             nextRetryFlag = 1;
         }
-        result = CompactingStore_Store_Allocate((char*)self->compactingStore, 0, 0, arg2, offsetBase, offsetDelta, kept, retryAllowed, nextRetryFlag);
+        result = CompactingStore_Store_Allocate((char*)this->compactingStore, 0, 0, arg2, offsetBase, offsetDelta, kept, retryAllowed, nextRetryFlag);
     } while (result == 0);
     return result;
 }
@@ -530,31 +489,30 @@ unsigned char MemoryManager::AllocateCompactable(long long arg2 /* src: GUESS (l
 // sub_140cdd4f0: fetch this->0x438 handler, call sub_140ce5570; if no result, loop TLS-guarded sub_14063b4b0 calls until nonzero.
 __int64 MemoryManager::AllocateCompactablePinned(__int64 a2 /* src: GUESS (low) */, unsigned int a3 /* src: GUESS (low) */) {
     SKD_FN(140cdd4f0);
-    Struct_14063b4b0* self = (Struct_14063b4b0*)this;
     char guard = 0;  // src: GUESS (low)
     unsigned int lastValue = 0;  // src: GUESS (low)
     __int64 result;  // src: GUESS (high)
-    CompactingStore__Store* handler = (CompactingStore__Store*)self->unk438;  // src: GUESS (medium)
+    CompactingStore__Store* handler = (CompactingStore__Store*)this->compactingStore;  // src: GUESS (medium)
     if (!handler)
         return 0;
     result = CompactingStore_Compact(handler, 0, 0, a2, a3);
     if (result)
         return result;
     unsigned int tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium)
-    Struct_140cdd4f0_tlsBlock* tlsBlock = (Struct_140cdd4f0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
     do {
-        IMemoryStoreBase* owner = (IMemoryStoreBase*)self->unk28;  // src: GUESS (low)
+        IMemoryStoreBase* owner = (IMemoryStoreBase*)this->heapsByContext[2];  // src: GUESS (low)
         int token = 0;  // src: GUESS (low)
         BSTEventSource_MemoryManagement_PMPEvent_Notify(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(), &token);
         if (++tlsBlock->inPMPCount != 1)
             lastValue = tlsBlock->passNumber;
-        int newValue = MemoryManager_ProcessMemoryProblemImpl(self, owner, lastValue, &guard);  // src: GUESS (low)
+        int newValue = MemoryManager_ProcessMemoryProblemImpl((Struct_14063b4b0*)this, owner, lastValue, &guard);  // src: GUESS (low)
         --tlsBlock->inPMPCount;
         tlsBlock->passNumber = newValue;
         token = 1;
         BSTEventSource_MemoryManagement_PMPEvent_Notify(BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance(), &token);
         lastValue = tlsBlock->passNumber;
-        result = CompactingStore_Compact((CompactingStore__Store*)(self->unk438), 0, 0, a2, a3);
+        result = CompactingStore_Compact((CompactingStore__Store*)this->compactingStore, 0, 0, a2, a3);
     } while (!result);
     return result;
 }

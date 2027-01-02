@@ -6,6 +6,8 @@
 // to the expected form type, nested objects, counted arrays/lists). Entries that were present in the list but not
 // in the save are removed afterwards. Runs under the list write lock and TLS alloc-tag 0x61.
 #include "types/NiRefObject.h"
+#include "types/TESNPC.h"
+#include "types/TESActorBaseData.h"
 #include "polymorphic_object.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/TESObjectREFR.h"
@@ -39,15 +41,6 @@ struct Struct_140175910_ent {
 static_assert(sizeof(Struct_140175910_ent) == 0x18, "Struct_140175910_ent layout");
 }
 
-namespace {
-// Struct_140175910_made: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140175910_made {
-    Struct_140175910_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x28];
-    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140175910_made) == 0x38, "Struct_140175910_made layout");
-}
 struct BGSSaveLoadGame;
 struct ProcessLists;
 struct TESDataHandler;
@@ -755,7 +748,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                      FLD<long long>(pb, 0) != oldB) ||
                     ((FLD<unsigned>(pSaveLoadGame, 0x340) >> 1 & 1) == 0))
                     TESObjectREFR_TrySet3D(owner, 0, 0);
-                Struct_140175910_made* made = 0;
+                TESNPC* made = 0;
                 char selfAlloc = 0;
                 bool cleared = false;
                 if (oldB != FLD<long long>(pb, 0) && (FLD<unsigned>(buf, 0x40) & 0x8000020) == 0) {
@@ -773,7 +766,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                         TESActorBaseData_IsLeveledBase(FLD<char*>(pa, 0) + 0x30) == 0) {
                         direct = true;
                     } else {
-                        made = (Struct_140175910_made*)TESActorBaseData_CreateTemplateActorBase(FLD<void*>(pa, 0), FLD<void*>(pb, 0));
+                        made = (TESNPC*)TESActorBaseData_CreateTemplateActorBase(FLD<void*>(pa, 0), FLD<void*>(pb, 0));
                         Struct_140175910_cur* cur = (Struct_140175910_cur*)FLD<char*>(ow, 0x40);
                         if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, FLD<unsigned>(cur, 0x14)) != 0)
                             ((PolymorphicObject*)cur)->DeletingDtor(1);
@@ -793,7 +786,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                 if (made == 0) {
                     char* m = (char*)MemoryManager_Allocate_0b9f0(0x268);
                     made = 0;
-                    if (m != 0) made = (Struct_140175910_made*)TESNPC_ctor(m);
+                    if (m != 0) made = (TESNPC*)TESNPC_ctor(m);
                     selfAlloc = 1;
                 }
                 long long savedLo = FLD<long long>(buf, 0x40);
@@ -802,8 +795,8 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                 FLD<unsigned>(buf, 0x40) = flags;
                 FLD<unsigned>(buf, 0x44) = 0;
                 FLD<unsigned short>(buf, 0x48) = savedBits & 0xfff7;
-                (*(void (**)(void*, void*))(made->vtbl)->unk78)(made, buf);
-                TESActorBaseData_AddChangeFlags(&made->actorData, flags);
+                (*(void (**)(void*, void*))((*(Struct_140175910_unk00 **)made))->unk78)(made, buf);
+                TESActorBaseData_AddChangeFlags(&static_cast<TESActorBaseData&>(*made), flags);
                 FLD<int>(buf, 0x40) = savedLo;
                 FLD<unsigned>(buf, 0x44) = savedHi;
                 if (((unsigned char)savedBits >> 3 & 1) == 0)

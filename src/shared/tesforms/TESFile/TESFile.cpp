@@ -2,6 +2,7 @@
 // Layout: types/TESFile.h
 #include "mem_context.h"
 #include "types/Struct_1401d00f0.h"
+#include "types/_nested.h"
 #include "types/Struct_1401cba10.h"
 #include "types/Struct_1401cbaf0.h"
 #include "types/BGSTypedItem.h"
@@ -21,6 +22,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "types/BGSLightingTemplate.h"
+#include "hash_map.h"
 
 namespace {
 // Struct_1401d0240_buckets_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -37,24 +39,6 @@ struct Struct_1401d0240_cur {
     char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d0240_cur) == 0x18, "Struct_1401d0240_cur layout");
-}
-
-namespace {
-// Struct_1401cc550_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401cc550_link {
-    unsigned char _pad_0[0x8];
-    Struct_1401cc550_link* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401cc550_link) == 0x10, "Struct_1401cc550_link layout");
-}
-
-namespace {
-// Struct_1401cc840_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401cc840_cur {
-    char* unk00;                        // 00
-    Struct_1401cc840_cur* unk08;        // 08
-};
-static_assert(sizeof(Struct_1401cc840_cur) == 0x10, "Struct_1401cc840_cur layout");
 }
 
 namespace {
@@ -86,24 +70,6 @@ struct Struct_1401d0240_walk {
 static_assert(sizeof(Struct_1401d0240_walk) == 0x18, "Struct_1401d0240_walk layout");
 }
 
-namespace {
-// Struct_1401cba10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401cba10_entry {
-    unsigned char _pad_0[0x438];
-    unsigned char recordFlags;  // 438  src: GUESS (low) (field of TESFile)
-    unsigned char _pad_439[0x7];
-};
-static_assert(sizeof(Struct_1401cba10_entry) == 0x440, "Struct_1401cba10_entry layout");
-}
-
-namespace {
-// Struct_1401cc730_list_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401cc730_list_head {
-    long long file;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401cc730_list_head) == 0x10, "Struct_1401cc730_list_head layout");
-}
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" char DAT_1417f7594[];
 extern "C" char DAT_1417f7598[];
@@ -406,14 +372,6 @@ struct Node {
 };
 }
 // sub_1401cc390 (SkyrimSE.exe 1.7.104.0): scan list at self+0x440 for a node whose string matches (_stricmp); return 1 if found, else 0 (masked tail pointer)
-namespace {
-// Struct_1401cc390_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401cc390_node {
-    void* masterName;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401cc390_node) == 0x10, "Struct_1401cc390_node layout");
-}
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 extern "C" unsigned DAT_142078250;
 #pragma optimize("t", on)
@@ -460,27 +418,6 @@ struct List {
 
 }
 // 140ce2570: CRC32Calculator::Hash32 (hashes the formID key)
-namespace {
-struct Entry {
-    unsigned key;
-    unsigned pad;
-    char* val;
-    Entry* next;
-};
-}
-namespace {
-struct Struct_1401d01c0_node;
-}
-namespace {
-// Struct_1401d01c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d01c0_node {
-    unsigned int tempID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    unsigned long long file;           // 08  src: GUESS (medium)
-    Struct_1401d01c0_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401d01c0_node) == 0x18, "Struct_1401d01c0_node layout");
-}
 // sub_14017a260  name: TESFile::ReadUInt16  // src: GUESS (confidence: medium) (reads 2 bytes via TESFile::ReadData, byte-swaps if big-endian flag at +0x2E9)
 // sub_14017a260: call sub_1401cdd10(s,dst,2); if s[0x2E9] then byte-swap the word at dst; return the call result
 bool TESFile::ReadUInt16(unsigned short* value /* src: GUESS (medium) */) {
@@ -561,9 +498,9 @@ char TESFile::MastersChecked(Struct_1401cbaf0* loaded /* src: GUESS (medium) */)
         long long** cursor = (long long**)entries;  // src: GUESS (low)
         unsigned left = count;  // src: GUESS (low)
         do {
-            Struct_1401cba10_entry* entry = (Struct_1401cba10_entry*)*cursor;  // src: GUESS (low)
+            TESFile* entry = (TESFile*)*cursor;  // src: GUESS (low)
             // flag 0x4 at +0x438 must be set on every entry
-            if (!entry || !(entry->recordFlags & 4))
+            if (!entry || !((*(unsigned char*)&entry->recordFlags) & 4))
                 allFlagged = 0;
             cursor++;
         } while (--left);
@@ -585,7 +522,7 @@ bool TESFile::ResolveChildGraph() {
     TESFile* child;  // src: GUESS (high)
     char* list;  // src: GUESS (high)
     unsigned flags;  // src: GUESS (high)
-    Struct_1401cc550_link* link;  // src: GUESS (high)
+    clib::BSSimpleList<char *>* link;  // src: GUESS (high)
     unsigned step;  // src: GUESS (high)
 
     TESFile_LoadTESInfo((char*)this, 0);
@@ -631,7 +568,7 @@ bool TESFile::ResolveChildGraph() {
         continue;
     skipChild:
         // walk the chain at +0x440 up to the current index
-        link = (Struct_1401cc550_link*)&this->masters;
+        link = &this->masters;
         if (this->masters.item) {
             for (step = 1; step < index; ++step) {
                 link = link->next;
@@ -650,31 +587,31 @@ bool TESFile::ResolveChildGraph() {
 void TESFile::AddToDataHandler() {
     SKD_FN(1401cc730);
     AutoMemContext tg(MC_GAME_SYSTEM);  // src: GUESS (medium)
-    Struct_1401cc730_list_head* list_head = (Struct_1401cc730_list_head*)((char*)(*(void**)&g_pTESDataHandler) + 0xd60);  // src: GUESS (medium)
-    Struct_1401cc730_list_head* node = list_head;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* list_head = (clib::BSSimpleList<void *>*)((char*)(*(void**)&g_pTESDataHandler) + 0xd60);  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = list_head;  // src: GUESS (medium)
     if (list_head == 0) goto L4;
-    while (node->file != (long long)this) {
-        node = (Struct_1401cc730_list_head*)node->next;
+    while ((long long)node->item != (long long)this) {
+        node = node->next;
         if (!node) goto L4;
     }
     goto tail;
 L4:
     if (this) {
-        Struct_1401cc730_list_head* cursor;  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* cursor;  // src: GUESS (medium)
         // walk to the last node in the list
-        for (cursor = (Struct_1401cc730_list_head*)list_head->next; cursor; cursor = (Struct_1401cc730_list_head*)cursor->next)
+        for (cursor = list_head->next; cursor; cursor = cursor->next)
             list_head = cursor;
-        if (list_head->file) {
+        if (list_head->item) {
             long long* new_node = (long long*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             if (new_node) {
                 *new_node = (long long)this;
                 new_node[1] = 0;
-                list_head->next = (long long)new_node;
+                list_head->next = (clib::BSSimpleList<void *> *)(long long)new_node;
             } else {
                 list_head->next = 0;
             }
         } else {
-            list_head->file = (long long)this;
+            list_head->item = (void *)(long long)this;
         }
     }
 tail:
@@ -685,8 +622,8 @@ tail:
 
 namespace {
 __forceinline bool FileListContains1401cc840(TESDataHandler* handler, const TESFile* file) {
-    for (const Struct_1401cc840_cur* node = (const Struct_1401cc840_cur*)&handler->files; node; node = node->unk08) {
-        if (node->unk00 == (const char*)file)
+    for (const clib::BSSimpleList<TESFile *>* node = &handler->files; node; node = node->next) {
+        if ((char *const)node->item == (const char*)file)
             return true;
     }
     return false;
@@ -903,9 +840,9 @@ void TESFile::RemoveFromOwnedIDMap() {
     Struct_1401d00f0* reg = (Struct_1401d00f0*)g_TESFile_ptr;  // src: GUESS (medium) (global registry)
     Struct_1401d0240_cur* cur = 0;  // src: GUESS (medium) (current hash entry cursor)
     char* limit = 0;  // src: GUESS (medium) (end of bucket array)
-    char* buckets = (char*)reg->entries;  // src: GUESS (medium) (bucket array)
+    char* buckets = (char*)reg->map.entries;  // src: GUESS (medium) (bucket array)
     if (buckets) {
-        limit = (char*)&((Struct_1401d0240_buckets_el*)buckets)[reg->tableCapacity];
+        limit = (char*)&((Struct_1401d0240_buckets_el*)buckets)[reg->map.capacity];
         char found = 0;  // src: GUESS (medium) (chain node with link set)
         cur = (Struct_1401d0240_cur*)buckets;
         do {
@@ -919,8 +856,8 @@ void TESFile::RemoveFromOwnedIDMap() {
     for (;;) {
         do {
             for (;;) {
-                char* bkts = (char*)reg->entries;  // src: GUESS (medium) (bucket array)
-                char* bucketEnd = bkts ? (char*)&((Struct_1401d0240_buckets_el*)bkts)[reg->tableCapacity] : 0;  // src: GUESS (medium) (bucket array end)
+                char* bkts = (char*)reg->map.entries;  // src: GUESS (medium) (bucket array)
+                char* bucketEnd = bkts ? (char*)&((Struct_1401d0240_buckets_el*)bkts)[reg->map.capacity] : 0;  // src: GUESS (medium) (bucket array end)
                 if ((char*)cur == bucketEnd) return;
                 char* owner = 0;  // src: GUESS (medium) (entry owner at +8)
                 if (cur) owner = cur->owner;
@@ -931,17 +868,17 @@ void TESFile::RemoveFromOwnedIDMap() {
         } while (!cur);
         Struct_1401d0240_next* next = (Struct_1401d0240_next*)cur->next;  // src: GUESS (medium) (chain link)
         if (next) {
-            if (next == reg->chainEnd) {
+            if (next == reg->map.sentinel) {
                 unsigned hash;  // src: GUESS (medium) (hash of entry key)
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)cur);
-                Struct_1401d0240_head* head = &((Struct_1401d0240_head*)reg->entries)[(hash & (reg->tableCapacity - 1))];  // src: GUESS (medium) (bucket head)
+                Struct_1401d0240_head* head = &((Struct_1401d0240_head*)reg->map.entries)[(hash & (reg->map.capacity - 1))];  // src: GUESS (medium) (bucket head)
                 if ((char*)head != (char*)cur) {
                     Struct_1401d0240_walk* walk = (Struct_1401d0240_walk*)head->next;  // src: GUESS (medium) (chain walker)
                     while ((char*)walk != (char*)cur) {
                         head = (Struct_1401d0240_head*)walk;
                         walk = walk->next;
                     }
-                    head->next = (char*)reg->chainEnd;
+                    head->next = (char*)reg->map.sentinel;
                 }
                 next = (Struct_1401d0240_next*)cur;
             } else {
@@ -953,7 +890,7 @@ void TESFile::RemoveFromOwnedIDMap() {
             ++cur;
         L31:
             next->next = 0;
-            ++reg->unk10;
+            ++reg->map.free;
             reg = (Struct_1401d00f0*)g_TESFile_ptr;
         }
         {
@@ -1187,14 +1124,14 @@ bool TESFile::AddMasters(void* list__p) {
 // sub_1401cc390 (SkyrimSE.exe 1.7.104.0): scan list at self+0x440 for a node whose string matches (_stricmp); return 1 if found, else 0 (masked tail pointer)
 unsigned long long TESFile::DependsOnMaster(const char* target /* src: GUESS (medium) */) {
     SKD_FN(1401cc390);
-    TESFile* self = (TESFile*)this;
-    Struct_1401cc390_node* node = (Struct_1401cc390_node*)&self->masters;  // src: GUESS (medium) list cursor
+    TESFile* self = this;
+    clib::BSSimpleList<char *>* node = &self->masters;  // src: GUESS (medium) list cursor
     if (node == 0) return 0;
     do {
-        if (node->next == 0 && node->masterName == 0) break;
-        int cmp = _stricmp((const char*)node->masterName, target);  // src: GUESS (medium) comparison result
+        if (node->next == 0 && node->item == 0) break;
+        int cmp = _stricmp((const char*)node->item, target);  // src: GUESS (medium) comparison result
         if (cmp == 0) return 1;
-        node = (Struct_1401cc390_node*)node->next;
+        node = node->next;
     } while (node != 0);
     // tail pointer is returned with its low byte masked off
     return (unsigned long long)node & ~0xffull;
@@ -1300,20 +1237,9 @@ bool TESFile::GetTempIDCanLoadFromFile(uint32_t id /* src: GUESS (medium) */, TE
         return true;
     if (!id)
         return true;
-    uint32_t h;  // src: GUESS (low) hash of id
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&h, id);
-    Entry* tab = (Entry*)reg->entries;  // src: GUESS (low) bucket table
-    if (!tab)
+    char* owner;
+    if (!hash_map::TableOf<uint32_t, char*>(reg->map).Find(id, owner))
         return true;
-    Entry* e = &tab[h & (reg->tableCapacity - 1)];  // src: GUESS (low) current bucket entry
-    if (!e->next)
-        return true;
-    while (e->key != id) {
-        e = e->next;
-        if (e == reg->chainEnd)
-            return true;
-    }
-    char* owner = e->val;  // src: GUESS (medium) registered owner file
     if (!owner)
         return true;
     TESFile* last = file->threadSafeParent;  // src: GUESS (medium) walk of the override chain
@@ -1333,28 +1259,17 @@ unsigned long long TESFile::GetFileForTempID(unsigned int key /* src: GUESS (med
     Struct_1401d00f0* table = (Struct_1401d00f0*)g_TESFile_ptr;  // src: GUESS (medium) global hash table, null means not initialised
     if (!table)
         return 0;
-    unsigned hash;  // src: GUESS (medium) hash of key, selects the bucket
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-    char* buckets = (char*)table->entries;  // src: GUESS (medium) bucket array base
-    if (!buckets)
+    unsigned long long value;
+    if (!hash_map::TableOf<uint32_t, uint64_t>(table->map).Find(key, value))
         return 0;
-    unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(table->tableCapacity - 1);  // src: GUESS (medium) masked by bucket count - 1
-    Struct_1401d01c0_node* node = (Struct_1401d01c0_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) first entry in the bucket chain
-    if (!node->next)
-        return 0;
-    while (node->tempID != key) {
-        node = node->next;
-        if (node == table->chainEnd)  // end-of-chain sentinel
-            return 0;
-    }
-    return node->file;
+    return value;
 }
 
 // sub_1401ceb70  name: TESFile::InitRangeIterator  // src: GUESS (confidence: low) (writes begin twice, end at +0x10, zero flag at +0x18, returns state; iterator-like init)
 // sub_1401ceb70: initializes a 0x1A-byte iterator/range state structure
 void* TESFile::InitRangeIterator(u64 begin /* src: GUESS (low) */, u64 end /* src: GUESS (low) */) {
     SKD_FN(1401ceb70);
-    TESFile* state /* src: GUESS (medium) */ = (TESFile*)this;
+    TESFile* state /* src: GUESS (medium) */ = this;
     (*(unsigned long long*)&state->lastError) = begin;
     (*(unsigned long long*)&state->threadSafeParent) = begin;
     (*(unsigned long long*)&state->threadSafeFileMap) = end;

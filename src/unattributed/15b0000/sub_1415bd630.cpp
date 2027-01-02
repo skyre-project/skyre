@@ -1,19 +1,11 @@
 // name: AddUniqueStringToVector  // src: GUESS (confidence: medium) (Scans a 0x20-stride string vector with _stricmp, appends a copy if absent, returns 1; caller is Mark)
 // Inserts a copy of string a2 into the string vector at self+0x128 unless already present (case-insensitive); returns 1 if inserted.
 #include "types/MarketplaceContentEntry.h"
+#include "msvc_std.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1415bd630_it: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415bd630_it {
-    unsigned char _pad_0[0x18];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415bd630_it) == 0x20, "Struct_1415bd630_it layout");
-}
 
 namespace {
 // Struct_1415bd630_end: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -67,7 +59,7 @@ extern "C" char sub_1415bd630(MarketplaceContentEntry* self, const char* name /*
     if (!nameLen)
         return 0;
     Struct_1415bd630_vec* vec = (Struct_1415bd630_vec*)&self->tags;  // src: GUESS (medium)
-    for (Struct_1415bd630_it* it = (Struct_1415bd630_it*)vec->begin; (char*)it != (char*)self->tags.last; ++it) {  // src: GUESS (medium)
+    for (msvc::String* it = (msvc::String*)vec->begin; (char*)it != (char*)self->tags.last; ++it) {  // src: GUESS (medium)
         const char* cur = (char*)it;  // src: GUESS (medium)
         if (it->capacity >= 0x10u)
             cur = *(const char**)it;

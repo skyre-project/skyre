@@ -3,6 +3,7 @@
 #include "singletons.h"
 #include "mem_context.h"
 #include "types/IMenu.h"
+#include "types/BGSDefaultObjectManager.h"
 #include "types/TutorialMenu.h"
 #include <windows.h>
 #include "types/FxDelegateHandler__CallbackProcessor.h"
@@ -26,13 +27,6 @@ struct TaggedRef {
 };  // 08; src: SHAPE
 }
 
-namespace {
-// Struct_140987240_base_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140987240_base_h {
-    unsigned char _pad_0[0x20];
-    unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
-};
-}
 extern "C" char DAT_141981508[];
 extern "C" char DAT_143230018[];
 extern "C" void UIBlurManager_DecrementBlurCount(void* a);  // 14098caa0
@@ -173,7 +167,7 @@ done_search:
     if (res == -1 && bShowTutorials_Interface != 0) {
         TESForm* base = (TESForm*)QInstance<BGSDefaultObjectManager>();  // src: GUESS (medium)
         if (((char*)base)[idx + 0xbc0] != 0) {
-            BGSMessage* handler = (BGSMessage*)((char**)((Struct_140987240_base_h*)base)->objects)[idx];  // src: GUESS (low)
+            BGSMessage* handler = (BGSMessage*)((char**)((BGSDefaultObjectManager*)base)->objects)[idx];  // src: GUESS (low)
             if (handler && (char)handler->formType == 0x69) {
                 g_TutorialMenu_OpenTutorialMenu_int = idx;
                 // hand the handler to the UI message queue (UIMessageQueue::PostMessage)

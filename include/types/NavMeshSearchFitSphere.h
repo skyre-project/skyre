@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/AStarSearch.h"
 
+struct BSPathingAvoidNodeArray;
 struct NavMeshSearchFitSphere;
 
 struct NavMeshSearchFitSphere_vtbl {
@@ -39,7 +40,7 @@ struct NavMeshSearchFitSphere : public AStarSearch {
     float sphereRadius;                       // 170  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::fSphereRadius (radius of the sphere tested by IsGoalNode in both games)
     unsigned char _pad_174[0x4];
     clib::BSTArray<void> keepMeshesAround;    // 178  BSTArray<void>  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::keepMeshesAround (old: unk178)
-    void* avoidNodeArray;                     // 190  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::pAvoidNodeArray (IsGoalNode rejects a goal inside these avoid shapes in both games)
+    BSPathingAvoidNodeArray* avoidNodeArray;  // 190  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::pAvoidNodeArray (IsGoalNode rejects a goal inside these avoid shapes in both games)  // type src: FO4_PDB
     uint8_t allowWaterTriangles;              // 198  std::uint8_t  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::bAllowWaterTriangles (when clear, IsGoalNode also rejects water triangles; follows the avoid array)
     uint8_t isDragonRiderLanding;             // 199  std::uint8_t  // src: GUESS (confidence: medium) (with it the landing clear radius is used and an extra check against the player runs)
     unsigned char _pad_19A[0x6];
@@ -66,11 +67,11 @@ static_assert(offsetof(NavMeshSearchFitSphere, nextNodeSlot) == 0x28, "NavMeshSe
 static_assert(offsetof(NavMeshSearchFitSphere, oldestNodeSlot) == 0x30, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, allocatedNodeCount) == 0x38, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk40) == 0x40, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, nodeMapCapacity) == 0x4C, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, nodeMapFree) == 0x50, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, nodeMapGood) == 0x54, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, nodeMapSentinel) == 0x58, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, nodeMapEntries) == 0x68, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, nodeMap.capacity) == 0x4C, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, nodeMap.free) == 0x50, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, nodeMap.good) == 0x54, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, nodeMap.sentinel) == 0x58, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, nodeMap.entries) == 0x68, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, searchQueueMaxFitness) == 0x70, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, openNodeBuckets) == 0x78, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk110) == 0x110, "NavMeshSearchFitSphere layout");

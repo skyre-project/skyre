@@ -1,5 +1,6 @@
 // ImageSpaceManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceManager.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/ImageSpaceBaseData.h"
 #include "types/BSImagespaceShader.h"
@@ -877,42 +878,12 @@ struct Block50 {
 };
 }
 extern "C" __int64 ImageSpaceEffectRadialBlur_GetBoundParams(__int64, __int64, char*);  // 141566070
-namespace {
-// Struct_1414f4220_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414f4220_self {
-    unsigned char _pad_0[0x28];
-    char* effects;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x2];
-    unsigned short count;               // 32  src: GUESS (low)
-    unsigned short effectCount;               // 34  src: GUESS (medium)
-    unsigned char _pad_36[0x2];
-};
-static_assert(sizeof(Struct_1414f4220_self) == 0x38, "Struct_1414f4220_self layout");
-}
 struct ImageSpaceShaderParam;
 extern "C" void ImageSpaceShaderParam_ClearConstantGroup(ImageSpaceShaderParam* a);  // 14152afd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" ImageSpaceShaderParam DAT_143698ab0;
 extern "C" char DAT_141b32938[];
-namespace {
-// Struct_1414ed950_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ed950_base {
-    unsigned char _pad_0[0x28];
-    void* table;  // 28  src: GUESS (low)
-    unsigned char _pad_30[0x2];
-    unsigned short freeIndex;               // 32  src: GUESS (medium)
-    unsigned short count;               // 34  src: GUESS (medium)
-    unsigned char _pad_36[0x2];
-    char initEffects;  // 38  src: GUESS (low) (field of ImageSpaceManager)
-    unsigned char _pad_39[0xF];
-    void* refA;                        // 48  src: GUESS (low)
-    void* refB;                        // 50  src: GUESS (low)
-    unsigned char _pad_58[0x68];
-    void* consoleBaseData;  // C0  src: GUESS (low) (field of ImageSpaceManager)
-};
-static_assert(sizeof(Struct_1414ed950_base) == 0xC8, "Struct_1414ed950_base layout");
-}
 // sub_1414edb20: for each 8-byte slot in the table at [a1+0x28] (0x110 bytes), call vfunc+0x10 with (slot, a1, 0) if non-null.
 namespace {
 // Struct_1414edfd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1001,21 +972,6 @@ struct Entry_1414ee590 {
         ((long long (*)(void* slot /* src: GUESS (medium) */))ReleaseRefCountedSlot_54ed0)(&p);
     }
 };
-}
-// Opaque_1414ee6d0_src1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ee6d0_src1;
-// Opaque_1414ee6d0_src2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414ee6d0_src2;
-namespace {
-// Struct_1414ee6d0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ImageSpaceManager by the code it comes from or goes to, field names from there)
-struct Struct_1414ee6d0_self {
-    unsigned char _pad_0[0x28];
-    void* effects;  // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x28];
-    char useAlternateShape;  // 58
-    unsigned char _pad_59[0x7];
-};
-static_assert(sizeof(Struct_1414ee6d0_self) == 0x60, "Struct_1414ee6d0_self layout");
 }
 // 141554fe0: BSTSmartPointer_Assign
 namespace {
@@ -1498,31 +1454,31 @@ __int64 ImageSpaceManager::GetRadialBlurCenterFromWorldBound(__int64 ctx /* src:
 // sub_1414f4220: release/clear 0x9F pointer slots at this+0x28, then reset count at +0x32
 void ImageSpaceManager::ShutdownEffects() {
     SKD_FN(1414f4220);
-    Struct_1414f4220_self* self /* src: GUESS (medium) */ = (Struct_1414f4220_self*)this;
+    ImageSpaceManager* self /* src: GUESS (medium) */ = this;
     for (int i = 0; i < 0x9f; ++i) {  // src: GUESS (medium)
         unsigned off = (unsigned)i * 8;  // src: GUESS (medium)
-        void* obj = *(void**)(self->effects + off);  // src: GUESS (medium)
+        void* obj = *(void**)((char *)self->effects.data + off);  // src: GUESS (medium)
         if (obj) {
             (*(void (**)(void*))(*(char**)obj + 0x18))(obj);
             ((PolymorphicObject*)obj)->DeletingDtor(1);
-            unsigned short cnt = self->count;  // src: GUESS (low)
-            char* arr = self->effects;  // src: GUESS (medium)
+            unsigned short cnt = self->effects.freeIdx;  // src: GUESS (low)
+            char* arr = (char *)self->effects.data;  // src: GUESS (medium)
             if ((unsigned)i < cnt) {
                 if (*(void**)(arr + off))
-                    --self->effectCount;
+                    --self->effects.size;
             } else {
-                self->count = i + 1;
+                self->effects.freeIdx = i + 1;
             }
             *(void**)(arr + off) = 0;
         }
     }
-    for (unsigned short j = 0; j < self->count;) {  // src: GUESS (medium)
-        char* arr = self->effects;  // src: GUESS (medium)
+    for (unsigned short j = 0; j < self->effects.freeIdx;) {  // src: GUESS (medium)
+        char* arr = (char *)self->effects.data;  // src: GUESS (medium)
         unsigned idx = j;  // src: GUESS (medium)
         j++;
         *(void**)(arr + idx * 8) = 0;
     }
-    *(unsigned*)&self->count = 0;
+    *(unsigned*)&self->effects.freeIdx = 0;
 }
 
 // sub_1414eeaf0  name: ImageSpaceManager::SetBaseData  // src: FO4_PDB (ImageSpaceManager::SetBaseData, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
@@ -1604,44 +1560,44 @@ void ImageSpaceManager::Shutdown() {
 // Clears the 0x9F-slot object table and two refcounted members when the dirty flag at +0x38 is set, then calls sub_1415a743c.
 __int64 ImageSpaceManager::InitGeometry() {
     SKD_FN(1414ed950);
-    Struct_1414ed950_base* self /* src: GUESS (high) (object the function operates on) */ = (Struct_1414ed950_base*)this;
-    Struct_1414ed950_base* base = self;  // src: GUESS (high) (alias of self, byte-offset access)
+    ImageSpaceManager* self /* src: GUESS (high) (object the function operates on) */ = this;
+    ImageSpaceManager* base = self;  // src: GUESS (high) (alias of self, byte-offset access)
     __int64 callResult;  // src: GUESS (low) (return value of sub_1415a743c, only set on the dirty path)
     if (base->initEffects) {
         int slot;  // src: GUESS (medium) (loop index over 0x9F table slots)
         for (slot = 0; slot < 0x9F; ++slot) {
             size_t byteOffset = (size_t)(unsigned)slot * 8;  // src: GUESS (medium) (8-byte pointer stride)
-            void* entry = *(void**)((char*)base->table + byteOffset);  // src: GUESS (medium) (table entry)
+            void* entry = *(void**)((char*)base->effects.data + byteOffset);  // src: GUESS (medium) (table entry)
             if (entry) {
                 (*(void (**)(void*))(*(char**)entry + 0x18))(entry);
                 ((PolymorphicObject*)entry)->DeletingDtor(1);
-                char* table = (char*)base->table;  // src: GUESS (medium) (object table base pointer)
-                if ((unsigned)slot < base->freeIndex) {
+                char* table = (char*)base->effects.data;  // src: GUESS (medium) (object table base pointer)
+                if ((unsigned)slot < base->effects.freeIdx) {
                     if (*(void**)(table + byteOffset))
-                        --base->count;
+                        --base->effects.size;
                 } else {
-                    base->freeIndex = slot + 1;
+                    base->effects.freeIdx = slot + 1;
                 }
                 *(void**)(table + byteOffset) = 0;
             }
         }
         unsigned short cursor = 0;  // src: GUESS (low) (sweep index for clearing used slots)
-        while (cursor < base->freeIndex) {
+        while (cursor < base->effects.freeIdx) {
             unsigned idx = cursor;  // src: GUESS (low) (current sweep slot)
             cursor = cursor + 1;
-            ((void**)base->table)[(size_t)idx] = 0;
+            ((void**)base->effects.data)[(size_t)idx] = 0;
         }
-        *(unsigned int*)&base->freeIndex = 0;
-        NiRefObject* refA = (NiRefObject*)base->refA;  // src: GUESS (medium) (refcounted member at +0x48)
+        *(unsigned int*)&base->effects.freeIdx = 0;
+        NiRefObject* refA = (NiRefObject*)base->screenTriShape;  // src: GUESS (medium) (refcounted member at +0x48)
         if (refA) {
-            base->refA = 0;
+            base->screenTriShape = 0;
             // Release: drop the refcount, and destroy when it was the last reference.
             if (_InterlockedExchangeAdd(&refA->_refCount, -1) == 1)
                 refA->DeleteThis();
         }
-        NiRefObject* refB = (NiRefObject*)base->refB;  // src: GUESS (medium) (refcounted member at +0x50)
+        NiRefObject* refB = (NiRefObject*)base->unk50;  // src: GUESS (medium) (refcounted member at +0x50)
         if (refB) {
-            base->refB = 0;
+            base->unk50 = 0;
             // Release: drop the refcount, and destroy when it was the last reference.
             if (_InterlockedExchangeAdd(&refB->_refCount, -1) == 1)
                 refB->DeleteThis();
@@ -1659,7 +1615,7 @@ __int64 ImageSpaceManager::InitGeometry() {
 // sub_1414edb20: for each 8-byte slot in the table at [a1+0x28] (0x110 bytes), call vfunc+0x10 with (slot, a1, 0) if non-null.
 void ImageSpaceManager::SetupEffects() {
     SKD_FN(1414edb20);
-    ImageSpaceManager* self /* src: GUESS (medium) */ = (ImageSpaceManager*)this;
+    ImageSpaceManager* self /* src: GUESS (medium) */ = this;
     for (long long offset = 0; offset < 0x110; offset += 8) {  // 0x110 bytes = 34 slots
         char* table = (char*)self->effects.data;  // table pointer stored at +0x28 (src: GUESS (low))
         void* slot = *(void**)(table + offset);  // src: GUESS (medium)
@@ -1686,7 +1642,7 @@ void ImageSpaceManager::ValidateResourceId(s64 key /* src: GUESS (low) */, int e
 // Binds two resource entries at slots 0 and 1 and invokes the shader stage virtual call.
 void ImageSpaceManager::RenderShapeWithBoundResources(ImageSpaceEffect* imageSpaceEffect /* src: GUESS (high) */, unsigned int argA /* src: GUESS (low) */, unsigned int argB /* src: GUESS (low) */, void* paramBlock__p) {
     SKD_FN(1414ee2b0);
-    ImageSpaceManager* ctx /* src: GUESS (low) */ = (ImageSpaceManager*)this;
+    ImageSpaceManager* ctx /* src: GUESS (low) */ = this;
     Struct_1414ee2b0_paramBlock* paramBlock /* src: GUESS (medium) */ = (Struct_1414ee2b0_paramBlock*)paramBlock__p;
     AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low) (allocation tag scoped to this call)
     EntryRaw firstEntry;  // src: GUESS (low)
@@ -1768,16 +1724,16 @@ void ImageSpaceManager::BSGraphics_BindTargetAndRender(unsigned int index /* src
 // Looks up a target object by index, binds three temporary entries (two pointers and one int), and invokes virtual method +0x8.
 void ImageSpaceManager::BindAndDispatchTarget(unsigned int index /* src: GUESS (medium) */, void* src1__p, void* src2__p, int value /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(1414ee6d0);
-    Struct_1414ee6d0_self* self /* src: GUESS (medium) */ = (Struct_1414ee6d0_self*)this;
-    Opaque_1414ee6d0_src1* src1 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src1*)src1__p;
-    Opaque_1414ee6d0_src2* src2 /* src: GUESS (low) */ = (Opaque_1414ee6d0_src2*)src2__p;
+    ImageSpaceManager* self /* src: GUESS (medium) */ = this;
+    NiSourceTexture* src1 /* src: GUESS (low) */ = (NiSourceTexture*)src1__p;
+    NiSourceTexture* src2 /* src: GUESS (low) */ = (NiSourceTexture*)src2__p;
     AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low)
-    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>(&((unsigned long long*)self->effects)[index]);  // src: GUESS (medium)
+    ImageSpaceEffect* target = (ImageSpaceEffect*)*reinterpret_cast<char**>(&((unsigned long long*)self->effects.data)[index]);  // src: GUESS (medium)
     Entry_1414ee6d0 firstEntry;  // src: GUESS (low)
     Entry_1414ee6d0 secondEntry;  // src: GUESS (low)
     Entry_1414ee6d0 targetEntry;  // src: GUESS (low)
-    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&firstEntry, (NiSourceTexture*)src1);
-    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&secondEntry, (NiSourceTexture*)src2);
+    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&firstEntry, src1);
+    ((void (*)(void* self, NiSourceTexture* p))BSTSmartPointer_Assign_54fe0)(&secondEntry, src2);
     ImageSpaceTexture_SetTextureRenderTarget(&targetEntry, value);
     if (target) {
         // Bind the three entries to the target's slots 0..2 before dispatch.
@@ -1804,7 +1760,7 @@ void ImageSpaceManager::GetDepthOfFieldParamsFromPoint(const float* pos /* src: 
     float dy = pos[1] - base->world.translate.y;  // src: GUESS (medium)
     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
     // Scalar sqrt via SSE intrinsics; both outputs get the same value.
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     outDist[0] = dist;
     outDist[1] = dist;
 }

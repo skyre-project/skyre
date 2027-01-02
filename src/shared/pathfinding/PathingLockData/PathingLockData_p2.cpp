@@ -13,7 +13,6 @@ extern "C" char vtbl_1418dd7e0[];
 extern "C" void ActorLockData_dtor(PathingLockData*);  // 140268280
 
 // sub_1404e2550  name: PathingLockData::~PathingLockData  // src: LE_MAP (??1PathingLockData@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1404e2550 -- BSPathingLockData-style dtor: set base vtable, destroy the member at +0x18, set derived vtable.
 void PathingLockData::Destruct() {
     SKD_FN(1404e2550);
     // Base vtable is installed first; the member at +0x18 is torn down before the derived vtable is restored.

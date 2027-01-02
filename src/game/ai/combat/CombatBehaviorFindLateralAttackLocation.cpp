@@ -82,8 +82,6 @@ __forceinline void FindPlace(NodeData* data, Actor* attacker, const Point3& targ
     }
 }
 
-struct Struct_14088d9d0_slot;
-
 }
 
 // sub_14088d9d0  name: CombatBehaviorFindLateralAttackLocation::Enter  // src: FO4_PDB (?Enter@CombatBehaviorFindLateralAttackLocation@@QEAAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -92,8 +90,7 @@ struct Struct_14088d9d0_slot;
 // locals: src: GUESS (confidence: high) (named from their use)
 char CombatBehaviorFindLateralAttackLocation::Enter() {
     SKD_FN(14088d9d0);
-    Struct_14088d9d0_slot* nodeData /* src: GUESS (medium) */ = (Struct_14088d9d0_slot*)this;
-    NodeData* const data = (NodeData*)nodeData;
+    NodeData* const data = (NodeData*)this;
     const combat::Attacker attacker;
     const combat::Target target;
     FindPlace(data, (Actor*)attacker.actor, target.actor->data.location);

@@ -1,6 +1,7 @@
 // name: TESForm::ProcessQueuedLoad  // src: GUESS (confidence: medium) (switches on queue type 0/1/2 for havok, char controller, and animation loads; takes a TESForm and re)
 // sub_140638fe0: processes or queues deferred form/reference havok and character controller load buffers
 #include "types/NiNode.h"
+#include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include <stdint.h>
@@ -10,15 +11,6 @@ struct TESForm;
 
 // Opaque_140638fe0_deferredBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140638fe0_deferredBuf;
-
-namespace {
-// Struct_140638fe0_mob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140638fe0_mob {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140638fe0_mob) == 0x100, "Struct_140638fe0_mob layout");
-}
 
 extern "C" void ExtraDataList_SetSavedAnimation(void* list, void* pval);  // 14016fd60
 extern "C" void ExtraDataList_SetSavedHavokData(void* list, void* pval);  // 14016ff90
@@ -104,7 +96,7 @@ extern "C" void sub_140638fe0(int* queueType /* src: GUESS (medium) */, TESForm*
         BGSLoadGameSubBuffer_CreateLoadFormData(&deferredBuf, &buf, form);
         TESObjectREFR* r = form->AsReference2();  // src: GUESS (medium)
         if (r) {
-            Struct_140638fe0_mob* mob = (Struct_140638fe0_mob*)((r->formType == 0x3E) ? r : nullptr);  // src: GUESS (medium)
+            Actor* mob = (Actor*)((r->formType == 0x3E) ? r : nullptr);  // src: GUESS (medium)
             if (mob) {
                 if (Actor_GetCharController((char*)mob)) {
                     AIProcess_LoadCharController(mob->currentProcess, (BGSLoadGameBuffer*)&buf);

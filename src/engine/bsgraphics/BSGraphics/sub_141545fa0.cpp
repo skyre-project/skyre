@@ -5,18 +5,10 @@
 // [5] = {DAT_1433d3d28+0x160, +0x164, DAT_14219e5c0+0x160 ? 1 : 0, DAT_1420d8cb8}. Caches 1/w, 1/h and the two scaled
 // ratios at a1+0x1c..0x28.
 #include "types/TemporalAAPass.h"
+#include "types/UI.h"
 #include <emmintrin.h>
 #include "types/NiCamera.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141545fa0_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141545fa0_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_141545fa0_DAT_14219e5c0) == 0x164, "Struct_141545fa0_DAT_14219e5c0 layout");
-}
 
 // Opaque_141545fa0_outBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141545fa0_outBuf;
@@ -107,7 +99,7 @@ extern "C" void sub_141545fa0(TemporalAAPass* owner /* src: GUESS (low) */, floa
     out[18] = g_ConfigureTAA_Execute_float_4;
     out[19] = g_ConfigureTAA_Execute_float_5;
     float flag = 1.0f;  // src: GUESS (medium) validity flag
-    if (!((Struct_141545fa0_DAT_14219e5c0*)UI_pInstance)->numPausesGame)
+    if (!((UI*)UI_pInstance)->numPausesGame)
         flag = 0.0f;
     out[20] = g_pNiCamera->viewFrustum.fNear;
     out[21] = g_pNiCamera->viewFrustum.fFar;

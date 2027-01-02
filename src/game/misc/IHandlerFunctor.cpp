@@ -12,7 +12,7 @@ struct HandlerFunctorActor {
 }
 
 // sub_1407d3700  name: IHandlerFunctor<Actor,BSFixedStringCI>::`scalar deleting destructor'  // src: LE_MAP (??_G?$IHandlerFunctor@VActor@@VBSFixedStringCI@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$IHandlerFunctor@VActor@@VBSFixedStringCI@@)
-// scalar deleting dtor of IHandlerFunctor<Actor,BSFixedStringCI> (vptr store, optional sized free)
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 IHandlerFunctor* IHandlerFunctor::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1407d3700);
     HandlerFunctorActor* self = (HandlerFunctorActor*)this;  // src: GUESS (low)

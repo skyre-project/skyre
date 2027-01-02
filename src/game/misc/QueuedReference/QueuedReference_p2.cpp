@@ -2,6 +2,8 @@
 // Layout: types/QueuedReference.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with QueuedReference.cpp.
 #include "types/NiRefObject.h"
+#include "types/NiAVObject.h"
+#include "types/BSXFlags.h"
 #include "types/TESObjectREFR.h"
 #include "polymorphic_object.h"
 #include "types/AttachDistant3DTask.h"
@@ -91,22 +93,6 @@ extern "C" void BSString_Assign_9ebc0(long long, void*, int);  // 14019ebc0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char DAT_141b58020[];
-namespace {
-// Struct_140193d60_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140193d60_r {
-    unsigned char _pad_0[0x18];
-    unsigned int value;  // 18  src: GUESS (low) (field of BSXFlags)
-};
-static_assert(sizeof(Struct_140193d60_r) == 0x1C, "Struct_140193d60_r layout");
-}
-namespace {
-// Struct_140193d60_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140193d60_m {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140193d60_m) == 0xF8, "Struct_140193d60_m layout");
-}
 namespace {
 // Struct_140193d60_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140193d60_s {
@@ -293,18 +279,18 @@ void QueuedReference::DoAttach_140193d60() {
                     if (s != 0 &&
                         ((s->loadStateFlags & 0x70000000) + 0xd0000000 & 0xefffffff) == 0 &&
                         (s = (Struct_140193d60_s*)((Struct_140193d60_a1*)(*slot))->modelNode) != 0) {
-                        Struct_140193d60_r* r = (Struct_140193d60_r*)NiObjectNET_GetExtraData((long long)s, BSXFlags_TagS);  // src: GUESS (low)
+                        BSXFlags* r = (BSXFlags*)NiObjectNET_GetExtraData((long long)s, BSXFlags_TagS);  // src: GUESS (low)
                         attachedRef = ref;
-                        if (r != 0 && ((r->value >> 4) & 1) != 0 &&
+                        if (r != 0 && ((((unsigned int)r->value) >> 4) & 1) != 0 &&
                             ((ref->formFlags >> 7) & 1) == 0) {
                             ModelLoader_LoadAddons(ModelLoader_pInstance, (long long)s);
                             attachedRef = ref;
                         }
                     }
                 }
-                Struct_140193d60_m* m = (Struct_140193d60_m*)((long long (*)(long long*))(*(TESObjectREFR_vtbl**)attachedRef)->Get3D2)((long long*)attachedRef);  // src: GUESS (low)
+                NiAVObject* m = (NiAVObject*)((long long (*)(long long*))(*(TESObjectREFR_vtbl**)attachedRef)->Get3D2)((long long*)attachedRef);  // src: GUESS (low)
                 if (m != 0 && BGSLargeRefData::IsLargeRef(attachedRef) != 0 && BGSLargeRefData_ShouldAttachLargeRef((long long*)attachedRef) != 0) {
-                    m = (Struct_140193d60_m*)((long long (*)(long long*))(*(TESObjectREFR_vtbl**)attachedRef)->Get3D2)((long long*)attachedRef);
+                    m = (NiAVObject*)((long long (*)(long long*))(*(TESObjectREFR_vtbl**)attachedRef)->Get3D2)((long long*)attachedRef);
                     m->flags &= 0xfffffffe;
                 }
                 TES_AttachModel(g_tes, (long long*)attachedRef, (long long)ref->parentCell, self_, 0, 0);

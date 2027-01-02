@@ -370,8 +370,8 @@ struct Projectile : public TESObjectREFR {
     char unk1DA[6];                           // 1DA
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD Projectile* Construct_1407f8850();       // sub_1407f8850
-    SKD_METHOD void* Construct_1407f8a50(char* d);      // sub_1407f8a50
+    __declspec(noinline) Projectile* Construct_1407f8850();       // sub_1407f8850
+    __declspec(noinline) void* Construct_1407f8a50(char* d);      // sub_1407f8a50
     SKD_METHOD void Destruct_1407f8e30();               // sub_1407f8e30
     SKD_METHOD void* InitHavok_1407f9fc0();             // sub_1407f9fc0
     SKD_METHOD void Update(float dt);                   // sub_1407fa5d0

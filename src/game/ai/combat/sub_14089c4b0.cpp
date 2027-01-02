@@ -1,26 +1,9 @@
 // name: CombatPathingSearchPolicyFlank::CombatPathingSearchPolicyFlank  // src: GUESS (confidence: high) (copies fields, two counted references and the hash map from another flank policy)
 // sub_14089c4b0: copy-construct record from a2 (2 refcounted ptrs, sized zeroed table, +0x50 field)
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_14089c4b0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089c4b0_refA {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089c4b0_refA) == 0xC, "Struct_14089c4b0_refA layout");
-}
-
-namespace {
-// Struct_14089c4b0_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089c4b0_refB {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089c4b0_refB) == 0xC, "Struct_14089c4b0_refB layout");
-}
 
 namespace {
 // Struct_14089c4b0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -75,12 +58,12 @@ extern "C" long long BSTHashMapBase_ForEach(void* self, void* arg);  // 14089c09
 extern "C" char* sub_14089c4b0(Struct_14089c4b0_dst* dst /* src: GUESS (medium) */, Struct_14089c4b0_other* other /* src: GUESS (medium) */) {
     _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)other));
     dst->refA = other->refA;
-    Struct_14089c4b0_refA* refA = (Struct_14089c4b0_refA*)other->refA;  // src: GUESS (medium) (first refcounted ptr)
+    CountedObject* refA = (CountedObject*)other->refA;  // src: GUESS (medium) (first refcounted ptr)
     if (refA)
         _InterlockedIncrement((volatile long*)&refA->refCount);
     dst->refA = refA;
     dst->refB = other->refB;
-    Struct_14089c4b0_refB* refB = (Struct_14089c4b0_refB*)other->refB;  // src: GUESS (medium) (second refcounted ptr)
+    CountedObject* refB = (CountedObject*)other->refB;  // src: GUESS (medium) (second refcounted ptr)
     if (refB)
         _InterlockedIncrement((volatile long*)&refB->refCount);
     dst->refB = refB;

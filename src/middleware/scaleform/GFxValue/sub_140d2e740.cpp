@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scaleform GFx ActionScript environment: SetVariable-style path resolution.
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #include "types/GFxASCharacter.h"
-
-namespace {
-// Struct_140d2e740_path: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140d2e740_path {
-    unsigned char _pad_0[0x14];
-    unsigned int hashFlags;  // 14  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_GASEnvironment_StringContext_pContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -47,15 +40,6 @@ struct Struct_140d2e740_ref {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d2e740_ref) == 0x18, "Struct_140d2e740_ref layout");
-}
-
-namespace {
-// Struct_140d2e740_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d2e740_v32 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2e740_v32) == 0x14, "Struct_140d2e740_v32 layout");
 }
 
 namespace {
@@ -123,18 +107,18 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
         if (--ref->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)ref);
     }
-    unsigned f = *(unsigned*)&((Struct_140d2e740_path*)(*path))->hashFlags;
+    unsigned f = *(unsigned*)&((GASStringNode*)(*path))->HashFlags;
     if (((unsigned char)(f >> 25) & 1) == 0) {
         if ((f & 0x4000000) == 0) {
             const char* name = (const char*)**path;
             if (!crt_strchr_a97e0(name, 0x3A) && !crt_strchr_a97e0(name, 0x2F) && !crt_strchr_a97e0(name, 0x2E)) {
-                *(unsigned*)&((Struct_140d2e740_path*)(*path))->hashFlags |= 0x6000000u;
+                *(unsigned*)&((GASStringNode*)(*path))->HashFlags |= 0x6000000u;
                 goto LABEL_10;
             }
-            *(unsigned*)&((Struct_140d2e740_path*)(*path))->hashFlags |= 0x4000000u;
+            *(unsigned*)&((GASStringNode*)(*path))->HashFlags |= 0x4000000u;
         }
         {
-            Struct_140d2e740_v32* varName = (Struct_140d2e740_v32*)((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&self->StringContext_pContext))->unk10;
+            GASStringNode* varName = (GASStringNode*)((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&self->StringContext_pContext))->unk10;
             Ctx ctx;
             res[0] = 0;
             ctx.name = path;
@@ -143,7 +127,7 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
             ctx.zero = 0;
             ctx.res = res;
             ctx.z = 0;
-            ++varName->refCount;
+            ++varName->RefCount;
             buffer[0] = 0;
             GASEnvironment_FindVariable(self, &ctx, 0, (long long*)&varName);
             unsigned char r = res[0];
@@ -153,7 +137,7 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
                     char flag = 0;
                     ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)targetObject + 0x18)))(targetObject, self, &varName, valueAddr, &flag);
                     GASValue_dtor(buffer);
-                    if (--varName->refCount == 0)
+                    if (--varName->RefCount == 0)
                         GASStringNode_ReleaseNode((Obj*)varName);
                     GASValue_dtor(res);
                     return true;
@@ -162,7 +146,7 @@ extern "C" bool sub_140d2e740(GASEnvironment* self, long long*** path, GASValue*
                 GASEnvironment_LogScriptError((char*)self, "Error: SetVariable failed: can't resolve the path \"%s\"\n", (const char*)**path);
             }
             GASValue_dtor(buffer);
-            if (--varName->refCount == 0)
+            if (--varName->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)varName);
             GASValue_dtor(res);
             return false;

@@ -139,7 +139,7 @@ struct Object10b8040 : Base10b8040 {
 }
 
 // sub_1410b8040  name: bhkHingeLimitsConstraint::~bhkHingeLimitsConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkHingeLimitsConstraint, by order between named slots)
-// sub_1410b8040: scalar deleting dtor for bhkHingeLimitsConstraint (vptr store, base dtors, dec global, conditional free 0x20 bytes)
+// sub_1410b8040: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkHingeLimitsConstraint_10b8040.cpp)
 bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b8040);

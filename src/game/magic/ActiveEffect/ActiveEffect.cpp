@@ -81,16 +81,6 @@ static_assert(sizeof(Struct_1405bd6b0_nextNode) == 0x10, "Struct_1405bd6b0_nextN
 }
 struct ProcessLists;
 
-namespace {
-// Struct_1405bd510_targetRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405bd510_targetRef {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-    float posZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405bd510_targetRef) == 0x60, "Struct_1405bd510_targetRef layout");
-}
 extern "C" void* vtbl_1418f5b98[];
 extern "C" void* vtbl_1418f5a60[];
 extern "C" float DAT_14331c458;
@@ -242,31 +232,6 @@ struct Struct_1405bc2d0_item_unk48 {
     Struct_1405bc2d0_unk10* baseEffect;  // 10
 };
 static_assert(sizeof(Struct_1405bc2d0_item_unk48) == 0x18, "Struct_1405bc2d0_item_unk48 layout");
-}
-namespace {
-// Struct_1405bc2d0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405bc2d0_item {
-    unsigned char _pad_0[0x40];
-    unsigned long long spell;            // 40  src: GUESS (low) (field of ActiveEffect)
-    Struct_1405bc2d0_item_unk48* effect;  // 48  src: GUESS (low) (field of ActiveEffect)
-};
-static_assert(sizeof(Struct_1405bc2d0_item) == 0x50, "Struct_1405bc2d0_item layout");
-}
-namespace {
-// Struct_1405bc2d0_itemList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405bc2d0_itemList {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405bc2d0_itemList) == 0x10, "Struct_1405bc2d0_itemList layout");
-}
-namespace {
-// Struct_1405bc750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405bc750_node {
-    ScriptEffect* activeEffect;                // 00; src: GUESS (confidence: medium) (read off the code: vcall ScriptEffect); name src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405bc750_node) == 0x10, "Struct_1405bc750_node layout");
 }
 struct ActiveEffect;
 extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* disp, ActiveEffect* obj);  // 140668f70
@@ -478,7 +443,6 @@ __forceinline void announceVisual(ActiveEffectView* self, char* targetRef, bool 
 
 // sub_1405baa30  name: ActiveEffect::ActiveEffect  // src: FO4_PDB (ActiveEffect::ActiveEffect, vtref sim 0.81)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1405baa30 -- ActiveEffect constructor
 ActiveEffect* ActiveEffect::Construct(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* source /* src: GUESS (medium) */) {
     SKD_FN(1405baa30);
     EHGuard eh;  // src: GUESS (low) (unwind guard object)
@@ -809,14 +773,14 @@ void ActiveEffect::StartSound() {
         } handle;  // src: GUESS (medium)
         if (audioHandle == nullptr) {
             // no audio handle yet: place a fresh sound at the target's position
-            Struct_1405bd510_targetRef* targetRef = (Struct_1405bd510_targetRef*)(long long)this->target->GetTargetStatsObject();  // src: GUESS (medium)
+            TESObjectREFR* targetRef = this->target->GetTargetStatsObject();  // src: GUESS (medium)
             if (targetRef) {
                 handle.a = 0xffffffffu;
                 handle.b = 0;
                 handle.c = 0;
                 BSAudio* audioMgr = (BSAudio*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high)
                 BSAudioManager_GetSoundHandleByNumericID(audioMgr, &handle, levelTmp, (unsigned)flagBit12 << 0xb | 0x11);  // src: GUESS (low)
-                BSSoundHandle_SetPosition_c99c0(&handle, targetRef->posX, targetRef->posY, targetRef->posZ);
+                BSSoundHandle_SetPosition_c99c0(&handle, targetRef->data.location.x, targetRef->data.location.y, targetRef->data.location.z);
                 BSSoundHandle_Play(&handle);
             }
         } else {
@@ -893,7 +857,7 @@ __int64 ActiveEffect::InRange() {
 }
 
 // sub_1405beac0  name: ActiveEffect::~ActiveEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ActiveEffect())
-// ActiveEffect scalar deleting dtor (sub_1405beac0): resets vtable, releases members, frees 0x90 block if flag&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ActiveEffect* ActiveEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405beac0);
     *(void**)this = ActiveEffect_vftable;
@@ -1022,23 +986,23 @@ void ActiveEffect::SaveActiveEffect(BGSSaveGameBuffer* saveBuffer /* src: GUESS 
 // static
 void ActiveEffect::SaveActiveEffectList(BGSSaveGameBuffer* self /* src: GUESS (medium) */, void* itemList__p) {
     SKD_FN(1405bc2d0);
-    Struct_1405bc2d0_itemList* itemList /* src: GUESS (medium) */ = (Struct_1405bc2d0_itemList*)itemList__p;
+    clib::BSSimpleList<void *>* itemList /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)itemList__p;
     BGSSaveGameBuffer* const saveBuf = self;  // src: GUESS (medium)
     unsigned recordCount = 0;  // src: GUESS (high)
     unsigned startPos = saveBuf->StartVariableSizedValue();  // src: GUESS (low) bracket open marker
-    for (; itemList; itemList = (Struct_1405bc2d0_itemList*)itemList->next) {
-        Struct_1405bc2d0_item* item = (Struct_1405bc2d0_item*)itemList->item;  // src: GUESS (medium)
+    for (; itemList; itemList = itemList->next) {
+        ActiveEffect* item = (ActiveEffect*)itemList->item;  // src: GUESS (medium)
         if (item) {
             ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)(
-                (char*)self, item->spell, 0);
+                (char*)self, (unsigned long long)item->spell, 0);
             char flag = MagicItem_GetEffectItemIndex((MagicItem*)item->spell,  // src: GUESS (low)
                                                      item->effect);  // src: GUESS (low)
             ((void (*)(BGSSaveGameBuffer*, const void*, unsigned int, int, int))BGSSaveGameBuffer_SaveDataEndian)(
                 self, &flag, 1, 1, 0);
-            BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, item->effect->baseEffect->unkC0);
+            BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, ((Struct_1405bc2d0_item_unk48 *)item->effect)->baseEffect->unkC0);
             unsigned itemStart = saveBuf->StartVariableSizedValue();  // src: GUESS (low) per-item open marker
             int posBefore = saveBuf->bufferPosition;  // src: GUESS (medium) buffer pos before record
-            ActiveEffect* activeItem = (ActiveEffect*)item;  // src: GUESS (medium) vtbl slot 8 = SaveGame
+            ActiveEffect* activeItem = item;  // src: GUESS (medium) vtbl slot 8 = SaveGame
             (*(const ActiveEffect_vtbl**)(activeItem))->SaveGame(activeItem, self);
             saveBuf->WriteVariableSizedInt((int)saveBuf->bufferPosition - posBefore, itemStart);
             ++recordCount;
@@ -1052,14 +1016,14 @@ void ActiveEffect::SaveActiveEffectList(BGSSaveGameBuffer* self /* src: GUESS (m
 // static
 long long ActiveEffect::FinishLoadActiveEffectList(BGSLoadGameBuffer* self /* src: GUESS (low) */, void* list__p) {
     SKD_FN(1405bc750);
-    Struct_1405bc750_node* list /* src: GUESS (medium) */ = (Struct_1405bc750_node*)list__p;
+    clib::BSSimpleList<void *>* list /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)list__p;
     long long ret;  // src: GUESS (medium)
     if (list) {
-        Struct_1405bc750_node* node = list;  // src: GUESS (high)
+        clib::BSSimpleList<void *>* node = list;  // src: GUESS (high)
         do {
-            if (node->activeEffect)
-                ret = node->activeEffect->FinishLoadGame(self);
-            node = (Struct_1405bc750_node*)node->next;
+            if (node->item)
+                ret = ((ScriptEffect *)node->item)->FinishLoadGame(self);
+            node = node->next;
         } while (node);
     }
     return ret;  // src: GUESS (low)

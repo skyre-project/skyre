@@ -1,4 +1,5 @@
 // name: hkpConstraintConstructionKit::constrainAllAngularDof  // src: HAVOK_SDK (declared in hkpConstraintConstructionKit.h; command 13)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_array_push_int_vec.h"
 
 namespace {

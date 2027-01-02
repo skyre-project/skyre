@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 // a callable as {context, destroy/invoke function}; src: SHAPE (swapped and destroyed by fn(ctx))
@@ -65,9 +66,6 @@ static_assert(offsetof(Struct_141467dc0_owner, queue) == 0x18, "queue");
 static_assert(offsetof(Struct_141467dc0_owner, service) == 0x178, "service");
 
 // the argument whose slot 3 produces a callable; src: SHAPE
-struct Struct_141467dc0_factory {
-    void** vtbl;  // 00
-};
 
 // the handler object stored inside the callback; src: SHAPE (unk<offset>)
 struct Struct_141467dc0_handler {
@@ -147,7 +145,7 @@ extern "C" Opaque_141467dc0_proxy* sub_141467dc0(Struct_141467dc0_service* self 
                                                  void* urlText /* src: GUESS (low) */,
                                                  Struct_141467dc0_pair* key /* src: GUESS (low) */,
                                                  uint64_t* id /* src: GUESS (low) */,
-                                                 Struct_141467dc0_factory* factory /* src: GUESS (medium) */) {
+                                                 PolymorphicObject* factory /* src: GUESS (medium) */) {
     Struct_141467dc0_owner* owner =
         (Struct_141467dc0_owner*)((char*)self - offsetof(Struct_141467dc0_owner, service));
 
@@ -155,7 +153,7 @@ extern "C" Opaque_141467dc0_proxy* sub_141467dc0(Struct_141467dc0_service* self 
 
     Struct_141467dc0_callable produced;
     Struct_141467dc0_callable* fresh =
-        ((Struct_141467dc0_callable * (*)(Struct_141467dc0_factory*, Struct_141467dc0_callable*)) factory->vtbl[3])(
+        ((Struct_141467dc0_callable * (*)(PolymorphicObject*, Struct_141467dc0_callable*)) (*(void ***)factory)[3])(
             factory, &produced);
     TakeCallable(&self->completionCallback, fresh);
     if (produced.fn)

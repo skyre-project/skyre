@@ -1,6 +1,7 @@
 // CombatBehaviorCircle: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorCircle.h
 #include "types/CombatBehaviorCircle.h"
+#include "types/CombatBehaviorController.h"
 #include <intrin.h>
 #include "combat_fighters.h"
 #include "ni_math.h"
@@ -21,14 +22,6 @@
 #include "new_object.h"
 
 namespace {
-// Struct_1408850a0_unk158_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408850a0_unk158_c {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1408850a0_x20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408850a0_x20 {
     unsigned char _pad_0[0x10];
@@ -36,13 +29,6 @@ struct Struct_1408850a0_x20 {
 };
 }
 
-namespace {
-// Struct_1408850a0_unk158_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408850a0_unk158_b {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_140884a10_GoTo_DAT_143254a78: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140884a10_GoTo_DAT_143254a78 {
@@ -165,16 +151,6 @@ __forceinline void FindPlace(NodeData* data, Actor* attacker, Actor* target) {
     }
 }
 
-struct Struct_140884a10_dodgeOut;
-
-}
-namespace {
-// Struct_1408850a0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408850a0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408850a0_unk158) == 0x28, "Struct_1408850a0_unk158 layout");
 }
 namespace {
 // Struct_1408850a0_tlsObj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -183,16 +159,6 @@ struct Struct_1408850a0_tlsObj {
     char* behaviorContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408850a0_tlsObj) == 0x160, "Struct_1408850a0_tlsObj layout");
-}
-namespace {
-// Struct_1408850a0_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408850a0_p3 {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408850a0_p3) == 0x60, "Struct_1408850a0_p3 layout");
 }
 namespace {
 // Struct_1408850a0_cfg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -229,22 +195,8 @@ struct Struct_1408850a0_sub2 {
 static_assert(sizeof(Struct_1408850a0_sub2) == 0xE0, "Struct_1408850a0_sub2 layout");
 }
 namespace {
-// Struct_1408850a0_ctx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408850a0_ctx::unk00; class not known)
-struct Struct_1408850a0_ctx_unk00 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408850a0_ctx_unk00) == 0x18, "Struct_1408850a0_ctx_unk00 layout");
-}
-namespace {
 // Struct_1408850a0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatBehaviorCircle at the same offsets
-struct Struct_1408850a0_ctx {
-    Struct_1408850a0_ctx_unk00* path;  // 00
-    float lastCheckTime;                        // 08  src: GUESS (medium)
-    float checkInterval;                        // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408850a0_ctx) == 0x10, "Struct_1408850a0_ctx layout");
 }
 extern "C" float CombatNavmeshSearchT_Distance(char* first, char* second, float t);  // 14086a460
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
@@ -319,8 +271,7 @@ extern "C" char DAT_14195b0a8[];
 // locals: src: GUESS (confidence: high) (named from their use)
 void CombatBehaviorCircle::Enter() {
     SKD_FN(140884a10);
-    Struct_140884a10_dodgeOut* nodeData /* src: GUESS (medium) */ = (Struct_140884a10_dodgeOut*)this;
-    NodeData* const data = (NodeData*)nodeData;
+    NodeData* const data = (NodeData*)this;
     const combat::Attacker attacker;
     const combat::Target target;
     FindPlace(data, (Actor*)attacker.actor, (Actor*)target.actor);
@@ -332,10 +283,10 @@ void CombatBehaviorCircle::Enter() {
 // Reconstructs sub_1408850a0 (0x1408850a0): updates pathing/movement state and checks target/goal distances.
 void CombatBehaviorCircle::Update() {
     SKD_FN(1408850a0);
-    CombatPath* refr = (CombatPath*)((Struct_1408850a0_ctx*)this)->path;  // src: GUESS (low)
+    CombatPath* refr = (CombatPath*)this->path;  // src: GUESS (low)
     refr->Update();
 
-    int moveState = ((Struct_1408850a0_ctx*)this)->path->unk14;  // src: GUESS (medium)
+    int moveState = ((CombatPath*)this->path)->state;  // src: GUESS (medium)
     if (moveState == 5) {
         char* tlsObj = tls_currentThread;  // src: GUESS (medium)
         ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)(tlsObj, (char*)1);
@@ -349,10 +300,10 @@ void CombatBehaviorCircle::Update() {
         return;
     }
 
-    float elapsed = AITimer_fTimer - ((Struct_1408850a0_ctx*)this)->lastCheckTime;  // src: GUESS (medium)
-    if (elapsed > ((Struct_1408850a0_ctx*)this)->checkInterval) {
+    float elapsed = AITimer_fTimer - this->checkPathTimer.startTime;  // src: GUESS (medium)
+    if (elapsed > this->checkPathTimer.targetTime) {
         Struct_1408850a0_tlsObj* tlsObj = (Struct_1408850a0_tlsObj*)tls_currentThread;  // src: GUESS (medium)
-        Struct_1408850a0_sub* sub = (Struct_1408850a0_sub*)((Struct_1408850a0_unk158*)tlsObj->behaviorContext)->combatController;  // src: GUESS (low)
+        Struct_1408850a0_sub* sub = (Struct_1408850a0_sub*)((CombatBehaviorController*)tlsObj->behaviorContext)->combatController;  // src: GUESS (low)
 
         RefPair pair1;
         TESObjectREFR* primaryRef;  // src: GUESS (confidence: medium) (read off the code: primaryRef -> TESObjectREFR)
@@ -375,7 +326,7 @@ void CombatBehaviorCircle::Update() {
         }
         primaryGuard.ptr = (char*)primaryRef;
 
-        Struct_1408850a0_sub2* sub2 = (Struct_1408850a0_sub2*)((Struct_1408850a0_unk158*)tlsObj->behaviorContext)->combatController;  // src: GUESS (low)
+        Struct_1408850a0_sub2* sub2 = (Struct_1408850a0_sub2*)((CombatBehaviorController*)tlsObj->behaviorContext)->combatController;  // src: GUESS (low)
         RefPair pair2;
         char* secondaryRef;
         unsigned secondaryId;
@@ -398,20 +349,20 @@ void CombatBehaviorCircle::Update() {
 
         // Distance between the two resolved refs, compared against a per-config reach.
         float goalDist = CombatNavmeshSearchT_Distance((char*)primaryRef, secondaryRef, fCombatAnticipateTime);  // src: GUESS (medium)
-        Struct_1408850a0_cfg* cfg = (Struct_1408850a0_cfg*)((Struct_1408850a0_x20*)(((Struct_1408850a0_unk158_c*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController))->unk10;  // src: GUESS (low)
+        Struct_1408850a0_cfg* cfg = (Struct_1408850a0_cfg*)((Struct_1408850a0_x20*)(((CombatBehaviorController*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController))->unk10;  // src: GUESS (low)
         float reachScale = cfg->reachScale;  // src: GUESS (low)
         if (goalDist > fCombatCircleDistanceMax + cfg->distanceMargin) {
-            CombatPath_Stop((long long*)((Struct_1408850a0_ctx*)this)->path);
+            CombatPath_Stop((long long*)this->path);
             ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
         } else {
             TempPoint pt;
-            if ((uint8_t)CombatPath_GetPathDestination(((Struct_1408850a0_ctx*)this)->path, &pt)) {
-                Struct_1408c85a0* sub3 = (Struct_1408c85a0*)((Struct_1408850a0_unk158_b*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController;  // src: GUESS (low)
+            if ((uint8_t)CombatPath_GetPathDestination((CombatPath*)this->path, &pt)) {
+                Struct_1408c85a0* sub3 = (Struct_1408c85a0*)((CombatBehaviorController*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController;  // src: GUESS (low)
                 RefPair pair3;
-                Struct_1408850a0_p3* pointRef;
+                TESObjectREFR* pointRef;
                 unsigned pointId;
                 if (sub3->unkC8 != 0) {
-                    pointRef = (Struct_1408850a0_p3*)sub3->unkD8;
+                    pointRef = (TESObjectREFR*)sub3->unkD8;
                     pointId = 0;
                 } else {
                     pointId = sub3->unk2C;
@@ -423,7 +374,7 @@ void CombatBehaviorCircle::Update() {
                 HandleGuard pointGuard;
                 if (pointId != 0) {
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair3.h, &pointGuard.ref);
-                    pointRef = (Struct_1408850a0_p3*)pointGuard.ref;
+                    pointRef = (TESObjectREFR*)pointGuard.ref;
                     pointGuard.ptr = (char*)pointRef;
                 } else {
                     pointGuard.ptr = (char*)pointRef;
@@ -431,19 +382,19 @@ void CombatBehaviorCircle::Update() {
 
                 // Squared-distance test against the target point, with threshold scaled by reach.
                 float threshold = fCombatCircleMinDistanceMult * reachScale;  // src: GUESS (medium)
-                float dz = pointRef->positionZ - pt.z;  // src: GUESS (medium)
-                float dy = pointRef->positionY - pt.y;  // src: GUESS (medium)
-                float dx = pointRef->positionX - pt.x;  // src: GUESS (medium)
+                float dz = pointRef->data.location.z - pt.z;  // src: GUESS (medium)
+                float dy = pointRef->data.location.y - pt.y;  // src: GUESS (medium)
+                float dx = pointRef->data.location.x - pt.x;  // src: GUESS (medium)
                 if (dx * dx + dy * dy + dz * dz < threshold * threshold) {
-                    CombatPath_Stop((long long*)((Struct_1408850a0_ctx*)this)->path);
+                    CombatPath_Stop((long long*)this->path);
                     ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
                 }
             }
         }
 
         // Reset the tick timestamp and the interval (0.1f).
-        ((Struct_1408850a0_ctx*)this)->lastCheckTime = AITimer_fTimer;
-        *(uint32_t*)&((Struct_1408850a0_ctx*)this)->checkInterval = 0x3DCCCCCDu;
+        this->checkPathTimer.startTime = AITimer_fTimer;
+        *(uint32_t*)&this->checkPathTimer.targetTime = 0x3DCCCCCDu;
     }
 }
 

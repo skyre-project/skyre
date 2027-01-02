@@ -4,19 +4,10 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BShkbAnimationGraph.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140555290_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140555290_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140555290_refObj) == 0x10, "Struct_140555290_refObj layout");
-}
 
 namespace {
 // Struct_140555290_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -89,7 +80,7 @@ extern "C" bool sub_140555290(void* self /* src: GUESS (high) */, Opaque_1405552
             }
         }
     }
-    Struct_140555290_refObj* refObj = (Struct_140555290_refObj*)handle;  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)handle;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     return result;

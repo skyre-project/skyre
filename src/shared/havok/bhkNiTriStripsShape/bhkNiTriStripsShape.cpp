@@ -34,24 +34,6 @@ static_assert(sizeof(Struct_14108a770_unk10_el) == 0x10, "Struct_14108a770_unk10
 }
 
 namespace {
-// Struct_14108a6d0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108a6d0_refObj {
-    unsigned char _pad_0[0xBC];
-    int subShapeCount;  // BC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14108a6d0_refObj) == 0xC0, "Struct_14108a6d0_refObj layout");
-}
-
-namespace {
-// Struct_14108a6d0_refObjNow: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108a6d0_refObjNow {
-    unsigned char _pad_0[0xB0];
-    char* subShapes;  // B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14108a6d0_refObjNow) == 0xB8, "Struct_14108a6d0_refObjNow layout");
-}
-
-namespace {
 // Struct_14108ad20_context: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108ad20_context {
     unsigned char _pad_0[0x68];
@@ -62,9 +44,6 @@ static_assert(sizeof(Struct_14108ad20_context) == 0x6C, "Struct_14108ad20_contex
 
 // Opaque_14108a470_selfByteSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14108a470_selfByteSlot;
-
-// Opaque_14108a620_nw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14108a620_nw;
 
 namespace {
 // Struct_14108a620_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -228,14 +207,6 @@ struct TagScope_14108aed0 {
 extern "C" int bhkNiTriStripsShape_LoadCInfo(bhkNiTriStripsShape* self, NiStream* stream);  // 14108afc0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
-// Struct_14108b2e0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108b2e0_table {
-    unsigned char _pad_0[0xB0];
-    void* buckets;  // B0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14108b2e0_table) == 0xB8, "Struct_14108b2e0_table layout");
-}
-namespace {
 // Struct_14108b2e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108b2e0_entry {
     unsigned char _pad_0[0x50];
@@ -306,12 +277,12 @@ void bhkNiTriStripsShape::LinkObject(BSStream* stream /* src: GUESS (low) */) {
         s64 off = 0;  // src: GUESS (medium) -- byte offset into the slot array
         unsigned cnt = count;  // src: GUESS (medium)
         do {
-            Opaque_14108a620_nw* nw = (Opaque_14108a620_nw*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
+            NiRefObject* nw = (NiRefObject*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
             char* data = (char*)slots->referencedObject;  // src: GUESS (medium)
             NiRefObject* old = (NiRefObject*)*(volatile long**)(data + off);  // src: GUESS (medium)
             if ((void*)old != nw) {
                 if (nw)
-                    _InterlockedIncrement((volatile long*)&((NiRefObject*)nw)->_refCount);
+                    _InterlockedIncrement((volatile long*)&nw->_refCount);
                 *(void**)(data + off) = nw;
                 if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
                     old->DeleteThis();
@@ -331,7 +302,7 @@ long long bhkNiTriStripsShape::VisitSubShapes(NiStream* visitor /* src: GUESS (l
     int i = 0;  // src: GUESS (high)
     int count;  // src: GUESS (medium)
     if (refObj)
-        count = ((Struct_14108a6d0_refObj*)refObj)->subShapeCount;
+        count = ((hkNiTriStripsShape*)refObj)->stripsDataCount;
     else
         count = 0;
     if (count > 0) {
@@ -339,7 +310,7 @@ long long bhkNiTriStripsShape::VisitSubShapes(NiStream* visitor /* src: GUESS (l
             hkReferencedObject* refObjNow = this->referencedObject;  // src: GUESS (medium)
             void** entry;  // src: GUESS (medium)
             if (refObjNow)
-                entry = (void**)(((Struct_14108a6d0_refObjNow*)refObjNow)->subShapes + 0x10 * (unsigned)i);
+                entry = (void**)((char *)((hkNiTriStripsShape*)refObjNow)->stripsData + 0x10 * (unsigned)i);
             else
                 entry = (void**)g_bhkNiTriStripsShape_pNiRefObject;
             if (*entry)
@@ -351,7 +322,6 @@ long long bhkNiTriStripsShape::VisitSubShapes(NiStream* visitor /* src: GUESS (l
 }
 
 // sub_14108a770  name: bhkNiTriStripsShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
-// sub_14108a770: bhkNiTriStripsShape::SaveBinary
 void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14108a770);
     AutoMemContext tagGuard(MC_HAVOK_SHAPE);
@@ -433,8 +403,8 @@ bool bhkNiTriStripsShape::IsEqual(NiObject* other /* src: GUESS (medium) */) {
     bool equal = this->bhkShape::IsEqual(other);  // src: GUESS (high)
     if (equal) {
         const bhkNiTriStripsShape* otherShape = (const bhkNiTriStripsShape*)other;
-        int selfField = this->referencedObject ? ((Struct_14108a6d0_refObj*)this->referencedObject)->subShapeCount : 0;  // src: GUESS (medium)
-        int otherField = otherShape->referencedObject ? ((Struct_14108a6d0_refObj*)otherShape->referencedObject)->subShapeCount : 0;  // src: GUESS (low)
+        int selfField = this->referencedObject ? ((hkNiTriStripsShape*)this->referencedObject)->stripsDataCount : 0;  // src: GUESS (medium)
+        int otherField = otherShape->referencedObject ? ((hkNiTriStripsShape*)otherShape->referencedObject)->stripsDataCount : 0;  // src: GUESS (low)
         equal = selfField == otherField;  // src: GUESS (low)
     }
     return equal;
@@ -564,10 +534,10 @@ unsigned int bhkNiTriStripsShape::QSubMaterial_14108b2e0(unsigned int index) {
         return this->materialID;
     }
 
-    Struct_14108b2e0_table* table = (Struct_14108b2e0_table*)this->referencedObject;
+    hkNiTriStripsShape* table = (hkNiTriStripsShape*)this->referencedObject;
     void** slot;
     if (table) {
-        BucketSlot* buckets = (BucketSlot*)table->buckets;
+        BucketSlot* buckets = (BucketSlot*)table->stripsData;
         slot = &buckets[(uint64_t)index >> 20].ptr;
     } else {
         slot = &(*(void**)&g_bhkNiTriStripsShape_pNiRefObject);

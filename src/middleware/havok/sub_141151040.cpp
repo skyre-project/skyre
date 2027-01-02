@@ -4,6 +4,7 @@
 // retail: mov rax,[0x1420bce08]; lea rcx,[0x1420bce08]; call [rax+0x20] (twice).
 // Teardown of a growable entry array (16-byte entries); optional TLS-dispatched release when a2&1.
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "types/hkMemoryRouter.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -16,24 +17,14 @@ struct Struct_141151040_data_el {
 };
 }
 
-namespace {
-// Struct_141151040_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141151040_a1 {
-    void* entries;                        // 00  src: GUESS (medium)
-    int size;                          // 08  src: GUESS (medium)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141151040_a1) == 0x10, "Struct_141151040_a1 layout");
-}
-
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141151040(Struct_141151040_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    Struct_141151040_a1* bufSet = self;
-    char* data = (char*)bufSet->entries;
+extern "C" void* sub_141151040(clib::hkArray* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    clib::hkArray* bufSet = self;
+    char* data = (char*)bufSet->data;
     int lastIdx = bufSet->size - 1;
     long long i = lastIdx;
     if (lastIdx >= 0) {
@@ -52,8 +43,8 @@ extern "C" void* sub_141151040(Struct_141151040_a1* self /* src: GUESS (medium) 
     int cap2 = bufSet->capacityAndFlags;
     bufSet->size = 0;
     if (cap2 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(bufSet->entries, 0x10 * cap2);
-    bufSet->entries = 0;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(bufSet->data, 0x10 * cap2);
+    bufSet->data = 0;
     bufSet->capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         if (!(flags & 4)) {

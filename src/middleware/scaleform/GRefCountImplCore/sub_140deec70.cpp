@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140deec70: blends per-element 9-float records with a transform from a3, stores the result, then dispatches via a2's vtable.
 #include "types/GFxDisplayContext.h"
+#include "types/GFxRenderConfig.h"
 #include "types/GImageInfoBase.h"
 #include "types/Struct_140deec70.h"
 #include "array_element.h"
@@ -14,15 +15,6 @@ struct Struct_140deec70_140deec70_el {
     float startU;                        // 14  src: GUESS (low)
     unsigned char _pad_18[0xC];         // 18
 };
-}
-
-namespace {
-// Struct_140deec70_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140deec70_unk68 {
-    unsigned char _pad_0[0x18];
-    char* renderer;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140deec70_unk68) == 0x20, "Struct_140deec70_unk68 layout");
 }
 
 namespace {
@@ -40,7 +32,7 @@ extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /*
     if (s->sliceCount) {
         GImageInfoBase* imageInfo = GFxFillStyle_GetImageInfo(style, context);
         if (imageInfo) {
-            void* textureHandle = imageInfo->vtbl->GetTexture(imageInfo, *(void**)(((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->renderer));
+            void* textureHandle = imageInfo->vtbl->GetTexture(imageInfo, *(void**)(context->pRenderConfig->pRenderer));
             int r[4];
             ((void (*)(GImageInfoBase*, int*))imageInfo->vtbl->GetRect)(imageInfo, r);
             if ((r[2] - r[0]) * (r[3] - r[1]) && s->unk150 != textureHandle) {
@@ -71,7 +63,7 @@ extern "C" void sub_140deec70(Struct_140deec70* s, GFxDisplayContext* context /*
                 }
                 s->unk150 = textureHandle;
             }
-            char* X = ((Struct_140deec70_unk68*)(void*)context->pRenderConfig)->renderer;
+            char* X = (char *)context->pRenderConfig->pRenderer;
             (*(void (**)(void*, void*, unsigned, unsigned, unsigned, void*, void*, long long))(*(char**)X + 0x130))(
                 X, ((Struct_140deec70_s*)s)->slices, s->sliceCount, 0u, s->sliceCount, textureHandle, mtx, 0LL);
         }

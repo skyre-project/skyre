@@ -2,6 +2,7 @@
 // Layout: types/BSScaleformManager.h
 #include "mem_context.h"
 #include "types/Struct_141174150.h"
+#include "engine_views.h"
 #include "slot_call.h"
 #include "types/GFxMovieDef.h"
 #include "types/GFxMovieView.h"
@@ -177,15 +178,6 @@ struct LockGuard {
 };
 }
 namespace {
-// Struct_141170350_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141170350_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141170350_refObj) == 0x10, "Struct_141170350_refObj layout");
-}
-namespace {
 // Struct_1411706d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411706d0_self {
     unsigned char _pad_0[0x108];
@@ -203,14 +195,6 @@ struct Struct_141170760_slot {
     void* resolved;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141170760_slot) == 0x8, "Struct_141170760_slot layout");
-}
-namespace {
-// Struct_141170800_provider: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141170800_provider {
-    unsigned char _pad_0[0x10];
-    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141170800_provider) == 0x18, "Struct_141170800_provider layout");
 }
 // Opaque_141170800_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141170800_tmp;
@@ -789,7 +773,7 @@ __int64 BSScaleformManager::GetTextManager(s64* aspTextManager /* name src: FO4_
     SKD_FN(141170350);
     DebugText* self /* src: GUESS (high) */ = (DebugText*)this;
     // 0x18 is not in the inferred DebugText layout, so it is accessed by offset
-    Struct_141170350_refObj* refObj = (Struct_141170350_refObj*)*(__int64*)&self->floatingTextCount;  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)*(__int64*)&self->floatingTextCount;  // src: GUESS (medium)
     if (refObj) {
         // bump the refcount stored at +8 of the held object
         int refCount = refObj->refCount;  // src: GUESS (medium)
@@ -936,11 +920,11 @@ void BSScaleformManager::ParseFontConfig() {
                     if (!this->textManager) {
                         void* heap = *(void**)GMemory_pGlobalHeap;  // src: GUESS (medium)
                         GFxDrawTextManager* mem = (GFxDrawTextManager*)((char* (*)(void*, unsigned long long, unsigned long long))(*(const GMemoryHeap_vtbl**)heap)->Alloc_A)(heap, 0x30, 0);  // src: GUESS (low)
-                        Struct_141170800_provider* provider = (Struct_141170800_provider*)(mem ? GFxDrawTextManager_ctor_7ff60((char*)mem, (char*)def.p, nullptr) : nullptr);  // src: GUESS (medium)
+                        GFxDrawTextManager* provider = (GFxDrawTextManager*)(mem ? GFxDrawTextManager_ctor_7ff60((char*)mem, (char*)def.p, nullptr) : nullptr);  // src: GUESS (medium)
                         if (this->textManager)
                             ((void (*)(void* p))GRefCountNTSImpl_Release)(this->textManager);
                         this->textManager = provider;
-                        GFxStateBag* sub = (GFxStateBag*)&provider->stateBag;  // src: GUESS (low)
+                        GFxStateBag* sub = (GFxStateBag*)&provider->__vftable_10;  // src: GUESS (low)
                         ((void (*)(void*, unsigned int, void*))(*(const GFxStateBag_vtbl**)sub)->SetState)(sub, 1, *(void**)this->renderer);
 
                         FontInfoGuard g;  // src: GUESS (medium)

@@ -11,8 +11,8 @@
 #include "types/PlayerControls.h"
 #include <intrin.h>
 #include "skd_ints.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/CombatUtilities.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 
 typedef long long (*VF)(...);
@@ -38,16 +38,12 @@ extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(long long,
 extern "C" void BGSDefaultObjectManager_ctor(void*);  // 14031b830
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
 extern "C" void dtor_14173c080();
-extern "C" void dtor_141741290();
-extern "C" int atexit(void (*)());
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1418058c0[];
 extern "C" char DAT_14219d180[];
 extern "C" int DAT_14219deb8;
 extern "C" long long DAT_143230778;
-extern "C" int DAT_1421a3cb8;
-extern "C" char DAT_1421a3cb0[];
 extern "C" int DAT_143230774;
 
 namespace {
@@ -121,11 +117,7 @@ __forceinline bool ProcessWithoutTarget(ActionData* action) {
     SetToUserEvent(&action->targetAnimEvent);
     action->flags &= ~3u;
     ActionInput_Set(action, 0);
-    InitStaticOnce(&BSFixedString_QEmptyString_guard, [] {
-        BSFixedString_ctor_b1040(BSFixedString_QEmptyString_empty, InputEvent_QUserEvent_7eed0());
-        atexit(dtor_141741290);
-    });
-    BSFixedString_assign_b11e0(&action->targetAnimEvent, BSFixedString_QEmptyString_empty);
+    BSFixedString_assign_b11e0(&action->targetAnimEvent, SharedEmptyString());
     return action->Process();
 }
 

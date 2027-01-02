@@ -7,41 +7,12 @@
 namespace {
 // Struct_140b76f00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpHingeLimitsData at the same offsets
-struct Struct_140b76f00_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned short unk20;  // 20
-    unsigned char _pad_22[0xE];
-    unsigned int unk30;  // 30
-    unsigned char _pad_34[0x10];
-    unsigned int unk44;  // 44
-    unsigned char _pad_48[0x10];
-    unsigned int unk58;  // 58
-    unsigned char _pad_5C[0x4];
-    unsigned int unk60;  // 60
-    unsigned char _pad_64[0x10];
-    unsigned int unk74;  // 74
-    unsigned char _pad_78[0x10];
-    unsigned int unk88;  // 88
-    unsigned char _pad_8C[0x4];
-    unsigned int unk90;                 // 90
-    unsigned int atoms_angLimit_minAngle;                 // 94
-    unsigned int atoms_angLimit_maxAngle;                 // 98
-    unsigned int atoms_angLimit_angularLimitsTauFactor;                 // 9C
-    unsigned short unkA0;               // A0
-    unsigned char atoms_2dAng_freeRotationAxis;                // A2
-    unsigned char _pad_A3[0x5];
-};
-static_assert(sizeof(Struct_140b76f00_p) == 0xA8, "Struct_140b76f00_p layout");
 }
 
 extern "C" char vtbl_1419f3930[];
 
-extern "C" void* sub_140b76f00(Struct_140b76f00_p* limitsData /* src: GUESS (low) */) {
-    hkpHingeLimitsData* p = (hkpHingeLimitsData*)limitsData;
+extern "C" void* sub_140b76f00(hkpHingeLimitsData* limitsData /* src: GUESS (low) */) {
+    hkpHingeLimitsData* p = limitsData;
     (*(unsigned int*)&p->memSizeAndFlags) = 0x1FFFF;  // src: GUESS (confidence: low) (read off the code: member hkpHingeLimitsData)
     ((*(void**)p)) = vtbl_1419f3930;
     p->userData = 0;

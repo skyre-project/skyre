@@ -42,14 +42,6 @@ struct Struct_140262b20_vt {
 static_assert(sizeof(Struct_140262b20_vt) == 0x10, "Struct_140262b20_vt layout");
 }
 
-namespace {
-// Struct_140262ea0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140262ea0_v1 {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_140262ea0_v1) == 0x14, "Struct_140262ea0_v1 layout");
-}
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -112,7 +104,6 @@ struct Struct_1402629c0_fn {
     void* owner;                        // 08
 };
 // sub_1402629c0  name: BGSLensFlare::BGSLensFlare  // src: FO4_PDB (??0BGSLensFlare@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 7.8)
-// sub_1402629c0: BGSLensFlare ctor (base ctor, member ctors, BSTArray init, vtable + field stores)
 BGSLensFlare* BGSLensFlare::Construct() {
     SKD_FN(1402629c0);
     this->TESForm::Construct();
@@ -135,7 +126,6 @@ BGSLensFlare* BGSLensFlare::Construct() {
 
 // sub_140262a70  name: BGSLensFlare::~BGSLensFlare  // src: GUESS (confidence: high) (puts the vtable back, releases the sprites and frees their array, then destroys the base)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140262a70: BGSLensFlare-style dtor body; releases array elements at +0x28 (count +0x38), then base dtor tail-call
 void BGSLensFlare::Destruct() {
     SKD_FN(140262a70);
     ((void**)this)[0] = BGSLensFlare_vftable;
@@ -259,7 +249,7 @@ void BGSLensFlare::InitItemImpl() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void BGSLensFlare::ClearData() {
     SKD_FN(140262ea0);
-    Struct_140262ea0_v1* sprites = (Struct_140262ea0_v1*)&this->sprites;
+    clib::BSTArray<BSLensFlareSpriteRenderData *>* sprites = &this->sprites;
     volatile long** data = (volatile long**)this->sprites.data;
     if (data) {
         unsigned int size = this->sprites.size;
@@ -276,7 +266,7 @@ void BGSLensFlare::ClearData() {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)sprites);
-        sprites->unk10 = 0;
+        sprites->size = 0;
     }
 }
 

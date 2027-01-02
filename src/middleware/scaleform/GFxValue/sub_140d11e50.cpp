@@ -3,6 +3,7 @@
 // when it already exists / a4 is supplied, resolve a4's entry via its vtable (+0x58) and store the
 // (ref-counted) result into slot a3 of the array.
 #include "types/Struct_140d11e50.h"
+#include "types/GASObject.h"
 #include <string.h>
 
 namespace {
@@ -26,15 +27,6 @@ namespace {
 struct Struct_140d11e50_unk00_el {
     unsigned char unk00[0x8];  // 00
 };
-}
-
-namespace {
-// Struct_140d11e50_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d11e50_a4 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d11e50_a4) == 0x28, "Struct_140d11e50_a4 layout");
 }
 
 namespace {
@@ -73,7 +65,7 @@ __forceinline void Release(char* p) {
 }
 }
 
-extern "C" void sub_140d11e50(Struct_140d11e50_a1* owner /* src: GUESS (medium) */, char* environment /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, Struct_140d11e50_a4* sourceNode /* src: GUESS (medium) */) {
+extern "C" void sub_140d11e50(Struct_140d11e50_a1* owner /* src: GUESS (medium) */, char* environment /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, GASObject* sourceNode /* src: GUESS (medium) */) {
     unsigned long long n = (unsigned long long)(long long)index;
     if (owner->elements == nullptr && sourceNode == 0) {
         char* mgr = ((Struct_140d11e50_a2*)(*(char**)environment))->memoryHeap;
@@ -117,7 +109,7 @@ extern "C" void sub_140d11e50(Struct_140d11e50_a1* owner /* src: GUESS (medium) 
     }
 
     char tmp[56];
-    char* holder = (char*)&sourceNode->objectInterface;
+    char* holder = (char*)&sourceNode->objectInterfaceVtable;
     tmp[0] = 0;
     if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)holder + 0x58))(holder, environment, *(char**)environment + 0x278, tmp)) {
         Struct_140d11e50_obj* obj = (Struct_140d11e50_obj*)GASValue_ToObject(tmp, 0);

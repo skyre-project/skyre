@@ -1,19 +1,11 @@
 // name: ScriptDebugState::Load  // src: GUESS (confidence: low) (reads bool and two ints from stream, byte-swaps if flag set, swaps refcounted debug interface at +0x)
 #include "polymorphic_object.h"
 #include "types/BSScript__IVirtualMachine.h"
+#include "engine_views.h"
 #include "types/SkyrimVM.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1409cb800_oldInterface: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409cb800_oldInterface {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409cb800_oldInterface) == 0x10, "Struct_1409cb800_oldInterface layout");
-}
 
 namespace {
 // Struct_1409cb800_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -60,7 +52,7 @@ extern "C" char sub_1409cb800(Struct_1409cb800_self* selfRaw /* src: GUESS (medi
         if (debugInterface)
             _InterlockedIncrement((volatile long*)&debugInterface->_refCount);
         self->debugInterface = debugInterface;
-        if (oldInterface && _InterlockedExchangeAdd((volatile long*)((Struct_1409cb800_oldInterface*)oldInterface)->refCount, -1) == 1)
+        if (oldInterface && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldInterface)->refCount, -1) == 1)
             ((PolymorphicObject*)oldInterface)->DeletingDtor(1);
     }
     char flag = 0;  // src: GUESS (medium)

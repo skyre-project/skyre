@@ -2,17 +2,9 @@
 // sub_140184510 -- when dst and src are the same extra-data type, free dst's entry
 // list and copy src's entries into it (dedup, push-front). AutoMemContext(0x61) + nested per-step.
 #include "mem_context.h"
+#include "types/_nested.h"
 #include "mem_tag_ref_rwlock_spin_assign.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_140184510_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140184510_cur {
-    long long storedItem;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140184510_cur) == 0x10, "Struct_140184510_cur layout");
-}
 
 namespace {
 // Struct_140184510_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -33,7 +25,7 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
     int dstType = (*(long long (**)(long long*))(dst->vtbl + 8))((long long*)dst);  // src: GUESS (low)
     int srcType = (*(long long (**)(long long*))(*src + 8))(src);  // src: GUESS (low)
     if (dstType == srcType) {
-        Struct_140184510_cur* head = (Struct_140184510_cur*)((long long*)dst + 2);  // src: GUESS (medium)
+        clib::BSSimpleList<void *>* head = (clib::BSSimpleList<void *>*)((long long*)dst + 2);  // src: GUESS (medium)
         {
             AutoMemContext contextScope(MC_GAME_EXTRADATA);
             long long nxt = dst->nxt;  // src: GUESS (medium)
@@ -41,38 +33,38 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
                 long long* np = (long long*)(nxt + 8);  // src: GUESS (medium)
                 nxt = *np;
                 *np = 0;
-                Struct_140184510_cur* cur = (Struct_140184510_cur*)dst->nxt;  // src: GUESS (medium)
+                clib::BSSimpleList<void *>* cur = (clib::BSSimpleList<void *>*)dst->nxt;  // src: GUESS (medium)
                 if (cur != 0) {
                     BSSimpleList_Clear_7f6b0(cur, 0, 0);
                     operator_delete_sized(cur, 0x10);
                 }
                 dst->nxt = nxt;
             }
-            head->storedItem = 0;
+            head->item = 0;
         }
-        for (Struct_140184510_cur* p = (Struct_140184510_cur*)(src + 2);  // src: GUESS (medium)
-             p != 0 && (p->next != 0 || p->storedItem != 0);
-             p = (Struct_140184510_cur*)p->next) {
-            s64 v = p->storedItem;  // src: GUESS (medium)
+        for (clib::BSSimpleList<void *>* p = (clib::BSSimpleList<void *>*)(src + 2);  // src: GUESS (medium)
+             p != 0 && (p->next != 0 || p->item != 0);
+             p = p->next) {
+            s64 v = (long long)p->item;  // src: GUESS (medium)
             AutoMemContext contextScope(MC_GAME_EXTRADATA);
             bool dup = false;  // src: GUESS (medium)
-            for (Struct_140184510_cur* q = head; q != 0; q = (Struct_140184510_cur*)q->next) {  // src: GUESS (medium)
-                if (q->storedItem == v) {
+            for (clib::BSSimpleList<void *>* q = head; q != 0; q = q->next) {  // src: GUESS (medium)
+                if ((long long)q->item == v) {
                     dup = true;
                     break;
                 }
             }
             if (!dup && v != 0) {
-                if (head->storedItem != 0) {
+                if (head->item != 0) {
                     long long* n = (long long*)MMAlloc(0x10);  // src: GUESS (medium)
                     if (n != 0) {
-                        *n = head->storedItem;
+                        *n = (long long)head->item;
                         n[1] = 0;
                     }
                     n[1] = dst->nxt;
                     dst->nxt = (long long)n;
                 }
-                head->storedItem = v;
+                head->item = (void *)v;
             }
         }
     }

@@ -2,16 +2,8 @@
 // sub_1415d27e0: look up entry by command-mapped type ID and dispatch name to sub_1415fc3e0 / sub_1415fc930
 #include <stdint.h>
 #include "types/SideBar.h"
+#include "types/UI_Manager.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1415d27e0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415d27e0_manager {
-    unsigned char _pad_0[0x38];
-    char* sideBar;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1415d27e0_manager) == 0x40, "Struct_1415d27e0_manager layout");
-}
 
 // Opaque_1415d27e0_nullRcx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415d27e0_nullRcx;
@@ -99,7 +91,7 @@ extern "C" long long sub_1415d27e0(int commandType /* src: GUESS (medium) */, ui
     Opaque_1415d27e0_nullRcx* nullRcx = nullptr;  // src: GUESS (low)
     if (found) {
         int64_t numElements = (int64_t)(found->end - found->begin) >> 3;  // src: GUESS (high)
-        Struct_1415d27e0_manager* manager = (Struct_1415d27e0_manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium)
+        UI_Manager* manager = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium)
         // empty entry list selects the 1415fc3e0 path, otherwise 1415fc930
         if (numElements == 0) {
             if (manager) {

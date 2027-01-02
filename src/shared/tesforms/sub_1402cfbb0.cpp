@@ -1,5 +1,6 @@
 // name: TESObjectCELL::QueueRefModelsForLoad  // src: GUESS (confidence: low) (walks a 16-byte live-entry table, refs each, queues models via FindOrCreateQueuedModel)
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/Actor.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -34,18 +35,6 @@ struct TESForm;
 struct TESObjectREFR;
 
 namespace {
-// Struct_1402cfbb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402cfbb0_p {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x6];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_1402cfbb0_p) == 0x1C, "Struct_1402cfbb0_p layout");
-}
-
-namespace {
 // Struct_1402cfbb0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cfbb0_entry {
     unsigned char _pad_0[0x28];
@@ -53,17 +42,6 @@ struct Struct_1402cfbb0_entry {
     long long baseObject;                    // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cfbb0_entry) == 0x48, "Struct_1402cfbb0_entry layout");
-}
-
-namespace {
-// Struct_1402cfbb0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402cfbb0_container {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    long long table;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402cfbb0_container) == 0x28, "Struct_1402cfbb0_container layout");
 }
 
 namespace {
@@ -100,11 +78,11 @@ struct Hold {
 };
 }
 
-extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src: GUESS (low) */, s64* ctx /* src: GUESS (low) */) {
+extern "C" long long sub_1402cfbb0(clib::BSTScatterTableBody* container /* src: GUESS (low) */, s64* ctx /* src: GUESS (low) */) {
     s64* ctxPtr = ctx;  // src: GUESS (low)
     long long* cursor = 0;  // src: GUESS (medium)
     unsigned long long end = 0;  // src: GUESS (medium)
-    long long table = container->table;  // src: GUESS (medium)
+    long long table = (long long)container->entries;  // src: GUESS (medium)
     long long* tableEnd;  // src: GUESS (medium)
     if (table) {
         end = table + 0x10ull * container->capacity;
@@ -141,11 +119,11 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
                     goto LABEL_34;
                 }
                 entry = (Struct_1402cfbb0_entry*)hold.p;
-                if (!hold.p || (((Struct_1402cfbb0_p*)hold.p)->formFlags & 0x820) != 0)
+                if (!hold.p || (((TESObjectREFR*)hold.p)->formFlags & 0x820) != 0)
                     goto LABEL_35;
                 if (*(char*)ctxData->unk00) {
                     Actor* target = 0;  // src: GUESS (low) [retyped target -> Actor: GUESS (confidence: low), read off the code]
-                    if (((Struct_1402cfbb0_p*)hold.p)->formType == 0x3E)
+                    if (((TESObjectREFR*)hold.p)->formType == 0x3E)
                         target = (Actor*)hold.p;
                     if (target) {
                         if (Actor_OutsideSkyCellRange(target))

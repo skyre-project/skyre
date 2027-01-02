@@ -38,7 +38,6 @@ void UI_Dialog::Destruct() {
 }
 
 // sub_141607fb0  name: UI_Dialog::UI_Dialog  // src: GUESS (confidence: medium) (Constructor calling base init, setting vtable and defaults; comment and 12 callers suggest shared di)
-// UI_Dialog-style constructor: base init via sub_1415e7a50, sets vtable, default fields; returns self.
 UI_Dialog* UI_Dialog::Construct() {
     SKD_FN(141607fb0);
     UI_Dialog* self /* src: GUESS (high) */ = this;

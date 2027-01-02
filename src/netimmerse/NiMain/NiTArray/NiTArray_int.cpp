@@ -11,11 +11,7 @@ extern "C" void crt_NiFree(const char* a) throw(...);
 void NiTArray_int::Destruct_141554950() noexcept {
     SKD_FN(141554950);
     clib::NiTArray<void>* self /* src: GUESS (high) */ = (clib::NiTArray<void>*)this;
-    try {
-        // vptr is the first qword; the member at +8 is the second slot
-        self->__vftable = NiTArray_int_NiTMallocInterface_int_vftable_2;
-        crt_NiFree((char*)self->data);
-    } catch (...) {
-        throw;
-    }
+    // vptr is the first qword; the member at +8 is the second slot
+    self->__vftable = NiTArray_int_NiTMallocInterface_int_vftable_2;
+    crt_NiFree((char*)self->data);
 }

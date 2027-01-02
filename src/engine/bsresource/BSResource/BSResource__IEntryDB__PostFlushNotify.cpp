@@ -6,7 +6,7 @@ extern "C" void* vtbl_141a440b0[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140ecde10  name: BSResource::IEntryDB::PostFlushNotify::`scalar deleting destructor'  // src: FO4_PDB (BSResource::IEntryDB::PostFlushNotify::`scalar deleting destructor', vtable sim 0.73)
-// sub_140ecde10: scalar deleting destructor of BSResource::IEntryDB::PostFlushNotify (0x18 bytes).
+// sub_140ecde10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource__IEntryDB__PostFlushNotify* BSResource__IEntryDB__PostFlushNotify::Destruct_140ecde10(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(140ecde10);
     ((void**)this)[0] = vtbl_141a440b0;

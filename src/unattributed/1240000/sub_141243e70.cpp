@@ -43,7 +43,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" float DistancePointToLine(void* p, void* a, void* b);  // 1411f8630
 extern "C" char* BSPathingLocation_ctor_b6760(void* self, void* arLoc);  // 1411b6760
 extern "C" void* BSPathingLocation_ctor_b6600(void* out, const void* p);  // 1411b6600
-extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, const NiPoint3* arTangent);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* self, void* arLocation, const NiPoint3* arTangent);  // 141203cd0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
@@ -99,7 +99,7 @@ extern "C" bool sub_141243e70(clib::BSScrapArray<void>* recordSet /* src: GUESS 
             if (slot != 0xFFFFFFFFu) {
                 BSPathingLocation* built = (BSPathingLocation*)BSPathingLocation_ctor_b6600(f.pathBuf2, pathTmp);  // src: GUESS (medium) (second path built from first)
                 f.pathObj = (unsigned long long)built;
-                BSPathBuilder_ctor_03cd0((scrapArray->entries)[slotIndex].unk00, built, (const NiPoint3*)f.vec);
+                BSPathingNode_ctor_03cd0((scrapArray->entries)[slotIndex].unk00, built, (const NiPoint3*)f.vec);
                 BSPathingLocation_dtor_b6ab0(built);
             }
             BSPathingLocation_dtor_b6ab0(pathTmp);

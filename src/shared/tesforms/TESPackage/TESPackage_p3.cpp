@@ -1,6 +1,7 @@
 // TESPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESPackage.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESPackage.cpp.
+#include "new_object.h"
 #include "types/Struct_1407ba090.h"
 #include "types/PackageTarget.h"
 #include "types/BSHandleRefObject.h"
@@ -51,43 +52,6 @@ struct Struct_VATS_target {
 }
 
 namespace {
-// Struct_14049d1f0_packTargetRec: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14049d1f0_packTargetRec {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
-};
-}
-
-namespace {
-// Struct_14049a190_target_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14049a190_target_v {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049a190_target_v) == 0x100, "Struct_14049a190_target_v layout");
-}
-
-namespace {
-// Struct_140499f50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140499f50_p {
-    unsigned char _pad_0[0x60];
-    long long parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140499f50_p) == 0x68, "Struct_140499f50_p layout");
-}
-
-namespace {
-// Struct_14049a190_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14049a190_target {
-    unsigned char _pad_0[0x54];
-    unsigned int posX;  // 54  src: GUESS (low)
-    unsigned char _pad_58[0x4];
-    unsigned int posZ;  // 5C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14049a190_target) == 0x60, "Struct_14049a190_target layout");
-}
-
-namespace {
 // Struct_140499cf0_locRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140499cf0_locRef {
     unsigned char _pad_0[0x28];
@@ -97,27 +61,6 @@ struct Struct_140499cf0_locRef {
     long long worldSpace;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140499cf0_locRef) == 0x130, "Struct_140499cf0_locRef layout");
-}
-
-namespace {
-// Struct_140499f50_locPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140499f50_locPtr {
-    unsigned char _pad_0[0x28];
-    unsigned char handleRefCount[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long parentCell;                    // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140499f50_locPtr) == 0x68, "Struct_140499f50_locPtr layout");
-}
-
-namespace {
-// Struct_14049a190_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14049a190_cur {
-    unsigned char _pad_0[0x54];
-    unsigned int posX;  // 54  src: GUESS (low)
-    unsigned char _pad_58[0x4];
-    unsigned int posZ;  // 5C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14049a190_cur) == 0x60, "Struct_14049a190_cur layout");
 }
 
 namespace {
@@ -132,15 +75,6 @@ static_assert(sizeof(Struct_14049a190_locPtr) == 0x60, "Struct_14049a190_locPtr 
 }
 
 namespace {
-// Struct_14049a190_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14049a190_obj {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14049a190_obj) == 0x2C, "Struct_14049a190_obj layout");
-}
-
-namespace {
 // Struct_14049a590_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049a590_slot {
     unsigned char _pad_0[0x10];
@@ -149,24 +83,9 @@ struct Struct_14049a590_slot {
 static_assert(sizeof(Struct_14049a590_slot) == 0x14, "Struct_14049a590_slot layout");
 }
 
-namespace {
-// Struct_14049cc70_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14049cc70_resolved {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0x6];
-    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_14049cc70_resolved) == 0x1C, "Struct_14049cc70_resolved layout");
-}
 struct Opaque_140499c30_resource;
 
-// Opaque_140497dd0_m: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140497dd0_m;
 
-// Opaque_1404982d0_raw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404982d0_raw;
 
 // Opaque_14049b050_smartPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14049b050_smartPtr;
@@ -186,6 +105,8 @@ struct Struct_14049a190_local_res10 {
 };
 static_assert(sizeof(Struct_14049a190_local_res10) == 0x60, "Struct_14049a190_local_res10 layout");
 }
+MADE_BY(PackageLocation, 0x18, 1404a3370);
+MADE_BY(PackageTarget, 0x18, 1404a5820);
 extern "C" void* PackageLocation_ctor_a3370(void*);  // 1404a3370
 extern "C" void* PackageTarget_ctor(void*);  // 1404a5820
 extern "C" void PackageTarget_Copy(void*, PackageTarget*);  // 1404a5d10
@@ -220,7 +141,6 @@ extern "C" int PackageLocation_GetLocType(long long);  // 1404a3480
 extern "C" long long PackageLocation_GetCell(long long);  // 1404a35f0
 #include <stdint.h>
 #include "global_names.h"  // global names
-#include "new_object.h"
 namespace {
 // Struct_14049a190_cur_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14049a190_cur_b {
@@ -369,39 +289,7 @@ struct Ref_14049d1f0 {
 }
 extern "C" char Calendar_GetDayOfTheWeek(void* p);  // 1406460b0
 extern "C" void* DAT_1421a05d0;
-namespace {
-// Struct_140498510_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140498510_slot {
-    unsigned char _pad_0[0x10];
-    char* ptopic;  // 10  src: GUESS (low) (field of TESDialoguePackageData)
-};
-static_assert(sizeof(Struct_140498510_slot) == 0x18, "Struct_140498510_slot layout");
-}
 extern "C" char* TESDialoguePackageData_ctor_9fff0(char* a);  // 14049fff0
-namespace {
-// Struct_140498630_dataObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140498630_dataObj {
-    unsigned char _pad_0[0x8];
-    float fov;  // 08  src: GUESS (low) (field of TESDialoguePackageData)
-};
-static_assert(sizeof(Struct_140498630_dataObj) == 0xC, "Struct_140498630_dataObj layout");
-}
-namespace {
-// Struct_1404986c0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404986c0_subObj {
-    unsigned char _pad_0[0x21];
-    unsigned char doNotControlTarget[0x7];  // 21  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESDialoguePackageData)
-};
-static_assert(sizeof(Struct_1404986c0_subObj) == 0x28, "Struct_1404986c0_subObj layout");
-}
-namespace {
-// Struct_140498750_block: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140498750_block {
-    unsigned char _pad_0[0x28];
-    unsigned char sayTo[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESDialoguePackageData)
-};
-static_assert(sizeof(Struct_140498750_block) == 0x30, "Struct_140498750_block layout");
-}
 extern "C" int PackageTarget_GetTargValue(void*);  // 1404a5ba0
 namespace {
 // Struct_14049cfb0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -425,13 +313,7 @@ void TESPackage::SetPackageLocation(PackageLocation* p /* src: GUESS (medium) */
     if (p) {
         PackageLocation* helper = this->packLoc;  // src: GUESS (medium) -- helper slot at +0x38
         if (!helper) {
-            Opaque_140497dd0_m* m = (Opaque_140497dd0_m*)MMAlloc(0x18);  // src: GUESS (medium) -- raw 0x18-byte block for the helper
-            helper = 0;
-            if (m) {
-                try {
-                    helper = (PackageLocation*)PackageLocation_ctor_a3370(m);
-                } catch (...) { throw; }
-            }
+            helper = (PackageLocation*)new made::PackageLocation;
             this->packLoc = helper;
         }
         helper->Copy(p, 0);
@@ -450,13 +332,7 @@ void TESPackage::SetPackageTarget(PackageTarget* target /* src: GUESS (low) */) 
     if (target) {
         PackageTarget* helper = this->packTarg;  // src: GUESS (medium)
         if (!helper) {
-            Opaque_1404982d0_raw* raw = (Opaque_1404982d0_raw*)MMAlloc(0x18);  // src: GUESS (medium)
-            helper = 0;
-            if (raw) {
-                try {
-                    helper = (PackageTarget*)PackageTarget_ctor(raw);
-                } catch (...) { throw; }
-            }
+            helper = (PackageTarget*)new made::PackageTarget;
             this->packTarg = helper;
         }
         PackageTarget_Copy(helper, target);  // src: GUESS (low)
@@ -648,10 +524,10 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* target /* src: GUESS (medium)
 // (param_1+0x38 selector). Dispatches on the selector kind sub_1404a3480 and
 // returns the resolved object pointer (*+0x60). Kinds 4/5 resolve a handle to a
 // scoped NiPointer (sub_1406ea950/sub_14017ed00); kind 8/9 holds a scoped ref
-// around the field read. The scoped NiPointer dtor produces the -2 EH frame.
+// around the field read.
 TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(140499f50);
-    Struct_140499f50_locPtr* locPtr = (Struct_140499f50_locPtr*)*(long long*)&this->packLoc;  // src: GUESS (medium)
+    PackageLocation* locPtr = this->packLoc;  // src: GUESS (medium)
     TESObjectCELL* result = 0;  // src: GUESS (medium) [retyped result -> TESObjectCELL: GUESS (confidence: low), read off the code]
     int locKind;  // src: GUESS (medium)
 
@@ -663,11 +539,11 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) 
 
     switch (PackageLocation_GetLocType((long long)locPtr)) {
     case 0: {
-        Actor* hasLoc = (Actor*)((PackageLocation*)locPtr)->GetLocReference();  // src: GUESS (low)
+        Actor* hasLoc = (Actor*)locPtr->GetLocReference();  // src: GUESS (low)
         result = 0;
         if (hasLoc != 0) {
-            locPtr = (Struct_140499f50_locPtr*)((PackageLocation*)locPtr)->GetLocReference();
-            return (TESObjectCELL*)(*(long long*)&((TESObjectREFR*)locPtr)->parentCell);
+            TESObjectREFR* locRef = (TESObjectREFR*)locPtr->GetLocReference();
+            return locRef->parentCell;
         }
         break;
     }
@@ -682,7 +558,7 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) 
     case 5:
         result = 0;
         if (target != nullptr && target->currentProcess != nullptr &&
-            (locPtr = (Struct_140499f50_locPtr*)((AIProcess*)*(long long*)&target->currentProcess)->GetPackageThatIsRunning(), (long long)locPtr == (long long)this)) {  // retail: rcx = actor+0xf8
+            ((AIProcess*)*(long long*)&target->currentProcess)->GetPackageThatIsRunning() == this) {  // retail: rcx = actor+0xf8
             char resolveBuf[8];  // src: GUESS (low) - scratch buffer passed to sub_1406ea950
             Ref_140499f50 scopedRef;  // src: GUESS (medium)
             scopedRef.p = 0;
@@ -690,28 +566,29 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) 
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)resolvedNode, &scopedRef.p);
             if (scopedRef.p == 0)
                 return (TESObjectCELL*)(*(long long*)&target->parentCell);
-            return (TESObjectCELL*)(((Struct_140499f50_p*)scopedRef.p)->parentCell);
+            return (TESObjectCELL*)(((TESObjectREFR*)scopedRef.p)->parentCell);
         }
         break;
     case 6:
         result = 0;
-        if (target != nullptr && (locPtr = (Struct_140499f50_locPtr*)TESObjectREFR_GetLinkedRef((long long)target, 0), locPtr != 0)) {
-            locPtr = (Struct_140499f50_locPtr*)TESObjectREFR_GetLinkedRef((long long)target, 0);
-            return (TESObjectCELL*)(locPtr->parentCell);
+        if (target != nullptr && TESObjectREFR_GetLinkedRef((long long)target, 0) != 0) {
+            TESObjectREFR* linkedRef = (TESObjectREFR*)TESObjectREFR_GetLinkedRef((long long)target, 0);
+            return linkedRef->parentCell;
         }
         break;
     case 8:
-    case 9:
-        locPtr = (Struct_140499f50_locPtr*)TESPackage_GetLocationReference(this, target, arg3, arg4);
-        if (locPtr == 0)
+    case 9: {
+        TESObjectREFR* locRef = (TESObjectREFR*)TESPackage_GetLocationReference(this, target, arg3, arg4);
+        if (locRef == 0)
             return (TESObjectCELL*)(*(long long*)&target->parentCell);
         {
             Ref_140499f50 scopedRef;  // src: GUESS (medium)
-            scopedRef.p = (long long)locPtr;
-            _InterlockedExchangeAdd((long*)&locPtr->handleRefCount, 1);
-            result = (TESObjectCELL*)locPtr->parentCell;
+            scopedRef.p = (long long)locRef;
+            _InterlockedExchangeAdd((long*)&locRef->_refCount, 1);
+            result = locRef->parentCell;
         }
         return result;
+    }
     }
     return result;
 }
@@ -724,7 +601,7 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* target /* src: GUESS (medium) 
 //   Switch on the location type (sub_1404a3480): 0 near-editor ref, 1 linked ref
 //   (fallback sub_1402bc6d0), 3 object vf[0x298], 4/5 current package target
 //   (handle resolve + interlocked release), 6 sub_140302050, 8/9 sub_14049a590
-//   (interlocked addref/release). Extracts pos @+0x54/+0x58/+0x5c. -2 EH frame.
+//   (interlocked addref/release). Extracts pos @+0x54/+0x58/+0x5c.
 unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */, long long* target /* src: GUESS (medium) */, Struct_1407ba090* extra /* src: GUESS (low) */) {
     SKD_FN(14049a190);
     Struct_14049a190_locPtr* locPtr = (Struct_14049a190_locPtr*)*(long long*)&this->packLoc;  // src: GUESS (medium) packLoc value as integer
@@ -780,15 +657,15 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
     }
     case 4:
     case 5:
-        if (target != 0 && ((Struct_14049a190_target_v*)target)->currentProcess != 0 && (long long)((AIProcess*)((Struct_VATS_target*)target)->unkF8)->GetPackageThatIsRunning() == (long long)this) {  // retail: rcx = actor+0xf8
+        if (target != 0 && ((Actor*)target)->currentProcess != 0 && (long long)((AIProcess*)((Struct_VATS_target*)target)->unkF8)->GetPackageThatIsRunning() == (long long)this) {  // retail: rcx = actor+0xf8
             char local_res8[8];
-            long long handleRaw = AIProcess_GetGenericLocation(((Struct_14049a190_target_v*)target)->currentProcess, local_res8);
+            long long handleRaw = AIProcess_GetGenericLocation((long long)((Actor*)target)->currentProcess, local_res8);
             Struct_14049a190_local_res10* local_res10 = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handleRaw, (long long*)&local_res10);
             if (local_res10 == 0) {
-                outPos[0] = ((Struct_14049a190_target*)target)->posX;
+                outPos[0] = (*(unsigned int*)&((TESObjectREFR*)target)->data.location.x);
                 outPos[1] = (unsigned)(int)((Struct_VATS_target*)target)->unk58;
-                outPos[2] = ((Struct_14049a190_target*)target)->posZ;
+                outPos[2] = (*(unsigned int*)&((TESObjectREFR*)target)->data.location.z);
             } else {
                 outPos[0] = local_res10->posX;
                 outPos[1] = local_res10->posY;
@@ -814,19 +691,19 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
     }
     case 8:
     case 9: {
-        Struct_14049a190_obj* obj = (Struct_14049a190_obj*)this->GetLocationReference((Actor*)target);
-        Struct_14049a190_cur* cur = (Struct_14049a190_cur*)target;
+        Character* obj = this->GetLocationReference((Actor*)target);
+        Character* cur = (Character*)target;
         if (obj != 0) {
-            _InterlockedIncrement((long*)&obj->refCount);
-            cur = (Struct_14049a190_cur*)obj;
+            _InterlockedIncrement((long*)&obj->_refCount);
+            cur = obj;
         }
-        outPos[0] = cur->posX;
+        outPos[0] = (*(unsigned int*)&cur->data.location.x);
         outPos[1] = (unsigned)(int)((Struct_14049a190_cur_b*)cur)->posY;
-        outPos[2] = cur->posZ;
+        outPos[2] = (*(unsigned int*)&cur->data.location.z);
         if (obj != 0) {
-            int old = _InterlockedExchangeAdd((long*)&obj->refCount, -1);
+            int old = _InterlockedExchangeAdd((long*)&obj->_refCount, -1);
             if (((unsigned)(old - 1) & 0x3ff) == 0)
-                ((Vf)(*(const BSHandleRefObject_vtbl**)(&static_cast<BSHandleRefObject&>(*(Character*)obj)))->DeleteThis)(&static_cast<BSHandleRefObject&>(*(Character*)obj));  // the part that counts the references; class: GUESS (confidence: medium) (read, not recorded)
+                ((Vf)(*(const BSHandleRefObject_vtbl**)(&static_cast<BSHandleRefObject&>(*obj)))->DeleteThis)(&static_cast<BSHandleRefObject&>(*obj));  // the part that counts the references; class: GUESS (confidence: medium) (read, not recorded)
         }
         break;
     }
@@ -1071,7 +948,7 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* targetHandle /* src: GUESS (low
                 float* pos = this->GetSecondLocationCoord((float*)posBuf, targetHandle);  // src: GUESS (medium)
                 float dy = pos[1] - ownerRef->data.location.y;  // src: GUESS (low)
                 float dx = pos[0] - ownerRef->data.location.x;  // src: GUESS (low)
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));  // src: GUESS (low)
+                float dist = sqrtf(dx * dx + dy * dy);  // src: GUESS (low)
                 result = range >= (float)(int)dist;
             }
         }
@@ -1088,7 +965,7 @@ bool TESPackage::IsTargetAtSecondLocation(Actor* targetHandle /* src: GUESS (low
 TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* actor /* src: GUESS (high) */, char flag /* src: GUESS (low) */) {
     SKD_FN(14049cc70);
     TESPackage* const self_ = this;
-    Struct_14049cc70_resolved* resolved = 0;  // src: GUESS (medium) result ref
+    TESObjectREFR* resolved = 0;  // src: GUESS (medium) result ref
     TESObjectREFR* linkTarget = 0;  // src: GUESS (medium) type-0x3E object to link [retyped linkTarget -> TESObjectREFR: GUESS (confidence: low), read off the code]
     long long retRef = 0;  // src: GUESS (medium) returned ref
     long long targetForm = 0;  // src: GUESS (low) resolved target form
@@ -1107,12 +984,12 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* actor /* src: GUESS 
                     TESForm* formFromTarget = (TESForm*)TESObjectREFR_GetLinkedRef((long long)actor, 0);  // src: GUESS (medium)
                     if (formFromTarget) {
                         _InterlockedIncrement((volatile long*)((long long)formFromTarget + 0x28));
-                        resolved = (Struct_14049cc70_resolved*)formFromTarget;
+                        resolved = (TESObjectREFR*)formFromTarget;
                         retRef = (long long)formFromTarget;
                         if ((formFromTarget->formFlags & 0x20) != 0) {
                             void* r = ExtraDataList_GetContainerReferenceHandle((void*)((long long)formFromTarget + 0x70), scratch);  // src: GUESS (low)
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)r, &retRef);
-                            resolved = (Struct_14049cc70_resolved*)retRef;
+                            resolved = (TESObjectREFR*)retRef;
                         }
                     }
                 }
@@ -1134,7 +1011,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* actor /* src: GUESS 
             }
             TESObjectREFR* cachedGlobal = (TESObjectREFR*)g_pPlayer;  // src: GUESS (low) cached global ref
             if (cachedGlobal && targetForm == (long long)cachedGlobal->data.objectReference) {
-                resolved = (Struct_14049cc70_resolved*)cachedGlobal;
+                resolved = cachedGlobal;
                 _InterlockedIncrement((volatile long*)((long long)cachedGlobal + 0x28));
                 retRef = (long long)cachedGlobal;
                 goto L31;
@@ -1145,7 +1022,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* actor /* src: GUESS 
         long long cachedRef = pTempTarget;  // src: GUESS (low) registry result
         if (cachedRef) {
             _InterlockedIncrement((volatile long*)(cachedRef + 0x28));
-            resolved = (Struct_14049cc70_resolved*)cachedRef;
+            resolved = (TESObjectREFR*)cachedRef;
             retRef = cachedRef;
         }
         pTempTarget = 0;
@@ -1158,20 +1035,20 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* actor /* src: GUESS 
             long long handleTarget = handleHolder.p;
             if (handleTarget) {
                 _InterlockedIncrement((volatile long*)(handleTarget + 0x28));
-                resolved = (Struct_14049cc70_resolved*)handleTarget;
+                resolved = (TESObjectREFR*)handleTarget;
                 retRef = handleTarget;
                 handleRef = handleTarget;
             }
         }
-        resolved = (Struct_14049cc70_resolved*)retRef;
+        resolved = (TESObjectREFR*)retRef;
         if (handleRef && (resolved->formFlags & 0x20) != 0) {
             void* r = ExtraDataList_GetContainerReferenceHandle((void*)(handleRef + 0x70), scratch);  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)r, &retRef);
-            resolved = (Struct_14049cc70_resolved*)retRef;
+            resolved = (TESObjectREFR*)retRef;
         }
     }
 L31:
-    if (resolved->formType == 0x3E) linkTarget = (TESObjectREFR*)resolved;
+    if (resolved->formType == 0x3E) linkTarget = resolved;
     if (linkTarget && (self_->packData.packFlags & 0x800) == 0) {
         if (actor->IsFollowing()) {
             if ((long long)resolved == g_pPlayer && *AIProcess_GetCommandingActor((long long)actor->currentProcess, scratch) != hPlayer &&  // src: GUESS (low)
@@ -1256,7 +1133,7 @@ bool TESPackage::IsTargetAnActor(Actor* target /* src: GUESS (medium) */) {
         break;
     }
     case 1:
-        result = ((Struct_14049d1f0_packTargetRec*)(PackageTarget_GetTargObject(packTargetRec)))->formType == 0x2b;
+        result = PackageTarget_GetTargObject(packTargetRec)->formType == 0x2b;
         break;
     case 2:
         PackageTarget_GetTargObjectType(packTargetRec);
@@ -1337,19 +1214,19 @@ bool TESPackage::IsitDayofTheWeek(bool bTestPreviousDay /* name src: FO4_PDB */)
 TESDialoguePackageData* TESPackage::SetDialogueTopic(char* value /* src: GUESS (low) */) {
     SKD_FN(140498510);
     unsigned char packType = this->packData.packType;  // src: GUESS (medium)
-    Struct_140498510_slot* slot = (Struct_140498510_slot*)(unsigned long long)packType;  // src: GUESS (low) (holds packType, then the returned object)
+    TESDialoguePackageData* slot = (TESDialoguePackageData*)(unsigned long long)packType;  // src: GUESS (low) (holds packType, then the returned object)
     if (packType == 0xF || packType == 0x1C) {
-        slot = (Struct_140498510_slot*)this->data;
+        slot = (TESDialoguePackageData*)this->data;
         if (!slot) {
-            slot = (Struct_140498510_slot*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
+            slot = (TESDialoguePackageData*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
             if (slot)
-                slot = (Struct_140498510_slot*)TESDialoguePackageData_ctor_9fff0((char*)slot);  // src: GUESS (low)
+                slot = (TESDialoguePackageData*)TESDialoguePackageData_ctor_9fff0((char*)slot);  // src: GUESS (low)
             *(char**)&this->data = (char*)slot;
         }
         // Store the value into the lazily created object's +0x10 slot.
-        slot->ptopic = value;
+        slot->ptopic = (TESTopic *)value;
     }
-    return (TESDialoguePackageData*)slot;  // src: GUESS (low)
+    return slot;  // src: GUESS (low)
 }
 
 // sub_1404985a0  name: TESPackage::SetDialogueNoHeadTrack  // src: FO4_PDB (order: between 140498510 and 140498630; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 138, here 135)
@@ -1375,40 +1252,40 @@ TESDialoguePackageData* TESPackage::SetDialogueNoHeadTrack(char value /* src: GU
 // Lazily allocates a 0x30-byte object at a1+0x30 (if tag at +0x24 is 0xF or 0x1C) and stores float a2 at +0x8.
 TESDialoguePackageData* TESPackage::SetDialogueFOV(float value /* src: GUESS (medium) */) {
     SKD_FN(140498630);
-    Struct_140498630_dataObj* dataObj = 0;  // src: GUESS (medium)
+    TESDialoguePackageData* dataObj = 0;  // src: GUESS (medium)
     unsigned char packType = this->packData.packType;
     if (packType == 0xF || packType == 0x1C) {
-        dataObj = (Struct_140498630_dataObj*)this->data;
+        dataObj = (TESDialoguePackageData*)this->data;
         if (!dataObj) {
             // one-time init of the allocator guard before first use
-            dataObj = (Struct_140498630_dataObj*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
+            dataObj = (TESDialoguePackageData*)MemoryManager::Instance().Allocate(0x30, 0, 0);  // src: GUESS (low)
             if (dataObj)
-                dataObj = (Struct_140498630_dataObj*)TESDialoguePackageData_ctor_9fff0((char*)dataObj);  // src: GUESS (low)
+                dataObj = (TESDialoguePackageData*)TESDialoguePackageData_ctor_9fff0((char*)dataObj);  // src: GUESS (low)
             this->data = (TESPackageData*)dataObj;
         }
         dataObj->fov = value;
     }
-    return (TESDialoguePackageData*)dataObj;  // src: GUESS (low)
+    return dataObj;  // src: GUESS (low)
 }
 
 // sub_1404986c0  name: TESPackage::SetOrAllocSubDataFlag  // src: GUESS (confidence: low) (gates on packType 0x0F/0x1C, lazily allocates 0x30-byte sub-object at +0x30, writes byte at +0x21)
 // sub_1404986c0: if this->type(+0x24) is 0x0F/0x1C, lazily allocate the 0x30-byte sub-object at +0x30 and store a2 at its +0x21
 TESDialoguePackageData* TESPackage::SetOrAllocSubDataFlag(char value /* src: GUESS (low) */) {
     SKD_FN(1404986c0);
-    Struct_1404986c0_subObj* subObj = 0;  // src: GUESS (medium) lazily allocated sub-object, returned to caller
+    TESDialoguePackageData* subObj = 0;  // src: GUESS (medium) lazily allocated sub-object, returned to caller
     unsigned char packType = this->packData.packType;  // src: GUESS (medium) package type gate for 0x0F/0x1C
     if (packType == 0xF || packType == 0x1C) {
-        subObj = (Struct_1404986c0_subObj*)this->data;
+        subObj = (TESDialoguePackageData*)this->data;
         if (!subObj) {
             // one-time init of the allocator singleton before first use
-            subObj = (Struct_1404986c0_subObj*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (low)
+            subObj = (TESDialoguePackageData*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (low)
             if (subObj)
-                subObj = (Struct_1404986c0_subObj*)TESDialoguePackageData_ctor_9fff0((char*)subObj);  // src: GUESS (low)
+                subObj = (TESDialoguePackageData*)TESDialoguePackageData_ctor_9fff0((char*)subObj);  // src: GUESS (low)
             this->data = (TESPackageData*)subObj;
         }
         *(char*)&subObj->doNotControlTarget = value;
     }
-    return (TESDialoguePackageData*)subObj;  // src: GUESS (low)
+    return subObj;  // src: GUESS (low)
 }
 
 // sub_140498750  name: TESPackage::GetOrCreatePackDataBlock  // src: GUESS (confidence: low) (lazily allocates a 0x30-byte sub-object for certain pack types, stores flag at +0x28)
@@ -1425,7 +1302,7 @@ TESDialoguePackageData* TESPackage::GetOrCreatePackDataBlock(char flag /* src: G
                 block = (__int64)TESDialoguePackageData_ctor_9fff0((char*)block);  // src: GUESS (low)
             *(__int64*)&this->data = block;
         }
-        *(((Struct_140498750_block*)block)->sayTo) = flag;
+        *(((unsigned char*)&((TESDialoguePackageData*)block)->sayTo)) = flag;
     }
     return (TESDialoguePackageData*)block;  // src: GUESS (low)
 }

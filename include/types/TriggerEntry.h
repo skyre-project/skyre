@@ -29,7 +29,7 @@ struct TriggerEntry : public bhkTTNode {
     // flat union member was: const TriggerEntry_vtbl* vtbl;                // classhdr: vtable access
 
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int32_t capacity;                         // 0C  src: GUESS (confidence: low) (the name its methods used for it)
     void* unk10;                        // 10
     void* collidable;                         // 18  // src: GUESS (confidence: high) (treated as an hkpCollidable to get the trigger's phantom)
     uint32_t triggerHandle;                   // 20  std::uint32_t  // src: GUESS (confidence: high) (resolved to the trigger reference at the start of Update)

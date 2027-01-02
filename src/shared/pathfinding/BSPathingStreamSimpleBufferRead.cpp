@@ -148,7 +148,7 @@ unsigned int BSPathingStreamSimpleBufferRead::DoRead(char* out /* src: GUESS (me
 }
 
 // sub_141216be0  name: BSPathingStreamSimpleBufferRead::`scalar deleting destructor'  // src: FO4_PDB (BSPathingStreamSimpleBufferRead::`scalar deleting destructor', vtable sim 0.73)
-// BSPathingStreamRead scalar deleting dtor: set vptr; if (flags & 1) free(this, 0x20); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPathingStreamSimpleBufferRead* BSPathingStreamSimpleBufferRead::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141216be0);
     *(void**)this = BSPathingStreamRead_vftable;

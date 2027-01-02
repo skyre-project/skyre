@@ -8,7 +8,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c680  name: ExtraCount::~ExtraCount  // src: COMMONLIB (vtable slot 0x0: ~ExtraCount() override = default)
-// BSExtraData scalar deleting dtor: set vtable; if (flags & 1) free(this, 0x18); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraCount::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c680);
     ExtraCount* self /* src: GUESS (high) */ = this;

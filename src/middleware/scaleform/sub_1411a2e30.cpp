@@ -4,14 +4,6 @@
 #include "types/png_info.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1411a2e30_p2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411a2e30_p2 {
-    unsigned char _pad_0[0x2C];
-    float gamma;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411a2e30_p2) == 0x30, "Struct_1411a2e30_p2 layout");
-}
 extern "C" char DAT_141ab8fb0[];  // clamp-high message
 extern "C" char DAT_141ab8fe0[];  // negative-clamp message
 extern "C" char DAT_141ab8fd0[];  // zero message
@@ -29,6 +21,6 @@ extern "C" void sub_1411a2e30(void* readContext /* src: GUESS (medium) */, png_i
     }
     info->valid |= 1;
     info->int_gamma = g;
-    ((Struct_1411a2e30_p2*)info)->gamma = (double)g / kDouble_100000;
+    info->gamma = (double)g / kDouble_100000;
     if (g == 0) png_warning_a16f0(readContext, str_SettingGamma0);
 }

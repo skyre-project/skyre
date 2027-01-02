@@ -47,8 +47,12 @@ struct MapCameraStates__World : public TESCameraState {
     clib::NiPoint3 unk44;                     // 44  NiPoint3
     float cameraYaw;                          // 50  // src: GUESS (confidence: medium) (Begin stores asin of the camera root's forward X here)
     float cameraPitch;                        // 54  // src: GUESS (confidence: medium) (Begin stores minus asin of the camera root's forward Z here)
-    unsigned char multiplierOfUnk44[0x10];             // 58  std::float_t
+    unsigned char multiplierOfUnk44[0x8];     // 58
+    uint32_t landHeight;                      // 60  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_64[0x4];
     void* mapData;                            // 68  MapData*
+    char shouldNotify;                        // 70  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_71[0x7];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD MapCameraStates__World* World(Opaque_140997600_owner* owner /* src: GUESS (low) */); // sub_140997600
@@ -65,7 +69,7 @@ struct MapCameraStates__World : public TESCameraState {
     SKD_METHOD void ResetDefaultVectorsAndScalars();    // sub_1409984b0
 };
 
-static_assert(sizeof(MapCameraStates__World) == 0x70, "MapCameraStates__World layout");
+static_assert(sizeof(MapCameraStates__World) == 0x78, "MapCameraStates__World layout");  // size: what the code frees
 static_assert(offsetof(MapCameraStates__World, _refCount) == 0x08, "MapCameraStates__World layout");
 static_assert(offsetof(MapCameraStates__World, pad0C) == 0x0C, "MapCameraStates__World layout");
 static_assert(offsetof(MapCameraStates__World, camera) == 0x10, "MapCameraStates__World layout");

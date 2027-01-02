@@ -1,15 +1,9 @@
 // name: hkpListShape::calcSizeForSpu  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x6 of hkpShape; Havok's name for it; CommonLib: CalcSizeForSpu)
 // Validates element count and invokes virtual function +0x30 across all entries in the +0x30 array.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpListShape.h"
+#include "types/hkpListShape__ChildInfo.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140b40960_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b40960_base {
-    unsigned char _pad_0[0xC];
-    int shapeSize;  // 0C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140b40960_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -35,7 +29,7 @@ extern "C" int sub_140b40960(hkpListShape* self /* src: GUESS (medium) */, unsig
             char* base = (char*)self->childInfo.data;
             void* obj = *(void**)(base + offset);
             int res = (*(int(__fastcall**)(void*, unsigned char*, int))(*(char**)obj + 0x30))(obj, flags, 0x100);
-            ((Struct_140b40960_base*)((char*)base + offset))->shapeSize = res;
+            ((hkpListShape__ChildInfo*)((char*)base + offset))->shapeSize = res;
             ((Struct_140b40960_data*)((char*)self->childInfo.data + offset))->childCount = self->childInfo.size;
             if (((Struct_140b40960_data*)((char*)self->childInfo.data + offset))->shapeSize == -1) {
                 return -1;

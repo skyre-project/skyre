@@ -1,7 +1,7 @@
 // name: CombatPathingRequestGeneric<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@)
 // sub_1408ccdd0: deserializes object state from BGSLoadGameBuffer
 #include "types/BGSLoadGameBuffer.h"
-#include "types/CombatPathingRequestGeneric.h"
+#include "types/CombatPathingRequestInstances.h"
 #include <stdint.h>
 
 namespace {
@@ -23,7 +23,7 @@ extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGa
 
 extern "C" void sub_1408ccdd0(CombatPathingRequestGeneric* request /* src: GUESS (medium) */, BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     request->CombatPathingRequest::LoadGame(buffer);
-    buffer->LoadFormID_140442b40(&request->unk118);
+    buffer->LoadFormID_140442b40(&((CombatPathingRequestForSearchWander*)request)->goalPolicy.actorHandle);
     BGSLoadGameBuffer_LoadDataEndian(buffer, ((Struct_1408ccdd0_a1*)request)->location, 0xCu, 4u);
     CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408ccdd0_a1*)request)->searchPolicy, buffer);
 }

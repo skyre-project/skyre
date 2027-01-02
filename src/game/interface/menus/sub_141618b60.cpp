@@ -25,15 +25,6 @@ static_assert(sizeof(Struct_141618b60_unkA0) == 0x5A, "Struct_141618b60_unkA0 la
 }
 
 namespace {
-// Struct_141618b60_b1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141618b60_b1_2 {
-    unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
-};
-static_assert(sizeof(Struct_141618b60_b1_2) == 0x60, "Struct_141618b60_b1_2 layout");
-}
-
-namespace {
 // Struct_141618b60_imageB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141618b60_imageB {
     unsigned char _pad_0[0xB0];
@@ -347,7 +338,7 @@ label_12:
         saveButton->SetState(saveButton->state);
         saveButton = (UI_Button3*)*btnSlot1;
     }
-    (((Struct_141618b60_b1_2*)saveButton)->unk5C) = 0x41A00000;
+    ((*(unsigned int*)&saveButton->textPadding)) = 0x41A00000;
     *(uint32_t*)((char*)*btnSlot1 + 0x58) = 0x41200000;
     tmp.r16.v = kVec4_740_1020_3090_1130;
     (*(void (**)(char*, void*))(*(uint64_t*)*btnSlot1 + 0x40))((char*)*btnSlot1, &tmp);
@@ -412,7 +403,7 @@ label_12:
         restoreButton->SetState(restoreButton->state);
         restoreButton = (UI_Button3*)*btnSlot2;
     }
-    (((Struct_141618b60_b1_2*)restoreButton)->unk5C) = 0x41A00000;
+    ((*(unsigned int*)&restoreButton->textPadding)) = 0x41A00000;
     *(uint32_t*)((char*)*btnSlot2 + 0x58) = 0x41200000;
     tmp.r16.v = kVec4_730_1180_3080_1290;
     (*(void (**)(char*, void*))(*(uint64_t*)*btnSlot2 + 0x40))((char*)*btnSlot2, &tmp);

@@ -3,17 +3,10 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with GarbageCollector.cpp.
 #include "mem_context.h"
 #include "types/GarbageCollection.h"
+#include "engine_views.h"
 #include "types/GarbageCollector.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-
-namespace {
-// Struct_14064e070_p2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14064e070_p2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" char vtbl_1417e16e8[];
@@ -38,7 +31,7 @@ void GarbageCollector::QueueRelease(void** refPointer /* src: GUESS (medium) */)
         unsigned idx = BSTArrayBase_AddUninitialized(&gc->queuedObjects.size, &fn, gc->queuedObjects.capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu) {
             ((char**)*arr)[idx] = (char*)*refPointer;
-            if ((*refPointer)) _InterlockedIncrement((long*)&((Struct_14064e070_p2*)(*refPointer))->refCount[0]);
+            if ((*refPointer)) _InterlockedIncrement((long*)&((unsigned char*)&((CountedObject*)(*refPointer))->refCount)[0]);
         }
     }
     unsigned* lock = (unsigned*)this->garbageCollection;  // src: GUESS (medium)

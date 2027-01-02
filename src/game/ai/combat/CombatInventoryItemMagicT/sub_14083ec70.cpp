@@ -2,7 +2,7 @@
 struct CII;
 extern "C" void CombatInventoryItem_dtor_2cd30(CII* self);  // 14082cd30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-// deleting dtor: base dtor, then sized free (0x50) when flag bit 0 set; returns self
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" CII* sub_14083ec70(CII* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (high) */) {
     CombatInventoryItem_dtor_2cd30(self);
     if ((flags & 1) != 0)

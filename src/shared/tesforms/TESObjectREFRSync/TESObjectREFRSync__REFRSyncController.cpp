@@ -2,6 +2,7 @@
 // Layout: types/TESObjectREFRSync__REFRSyncController.h
 #include "mem_context.h"
 #include "types/bhkRigidBody.h"
+#include "types/BGSDynamicPersistenceManager.h"
 #include "types/Struct_140305860.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiNode.h"
@@ -62,9 +63,6 @@ struct Struct_140305860_src {
 };
 static_assert(sizeof(Struct_140305860_src) == 0x18, "Struct_140305860_src layout");
 }
-
-// Opaque_140305230_ref2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140305230_ref2;
 
 namespace {
 // Struct_140305230_n50: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -157,7 +155,7 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
     SKD_FN(140305230);
     TESObjectREFR* ref = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle, (char**)&ref);
-    Opaque_140305230_ref2* ref2 = 0;  // src: GUESS (medium)
+    BGSDynamicPersistenceManager* ref2 = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->sourceHandle, (char**)&ref2);
     if (ref && ((char (*)(void*))(*(TESObjectREFR_vtbl**)ref)->QCanUpdateSync)(ref)) {
         Struct_140305230_dst* dst = (Struct_140305230_dst*)this->target;  // src: GUESS (medium)
@@ -246,7 +244,7 @@ TESObjectREFRSync__REFRSyncController* TESObjectREFRSync__REFRSyncController::RE
     *(void**)this = TESObjectREFRSync_REFRSyncController_vftable;
     this->targetHandle = *keyA;
     this->sourceHandle = *flagsB;
-    this->sourceObject = ownerA;
+    this->sourceObject = (NiAVObject*)ownerA;
     if (ownerA)
         _InterlockedIncrement((volatile long*)&ownerA->_refCount);
     this->source = ownerB;
@@ -277,7 +275,7 @@ void TESObjectREFRSync__REFRSyncController::Destruct_140305930() {
 }
 
 // sub_140305cc0  name: TESObjectREFRSync::REFRSyncController::`scalar deleting destructor'  // src: LE_MAP (??_GREFRSyncController@TESObjectREFRSync@@UAEPAXI@Z, matched by vtable slot 0x0 of TESObjectREFRSync::REFRSyncController)
-// REFRSyncController scalar deleting dtor: vtbl store, release +0x58/+0x50, base dtor, optional delete(0x98)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESObjectREFRSync__REFRSyncController* TESObjectREFRSync__REFRSyncController::ScalarDeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140305cc0);
     (*(void**)this) = TESObjectREFRSync_REFRSyncController_vftable;

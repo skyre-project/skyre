@@ -1,6 +1,7 @@
 // BSPrecomputedNavmeshInfoPathMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSPrecomputedNavmeshInfoPathMap.h
 #include "types/BSPrecomputedNavmeshInfoPathMap.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
 #include "types/BSScrapNavmeshInfoPath.h"
@@ -49,27 +50,6 @@ struct Struct_1411f06c0_entries {
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f06c0_entries) == 0x18, "Struct_1411f06c0_entries layout");
-}
-namespace {
-// Struct_1411f06c0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411f06c0_cell {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f06c0_cell) == 0x14, "Struct_1411f06c0_cell layout");
-}
-namespace {
-// Struct_1411f06c0_sectors: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f06c0_sectors {
-    unsigned char _pad_0[0x8];
-    void* navmeshInfos;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned int navmeshInfoCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1411f06c0_sectors) == 0x20, "Struct_1411f06c0_sectors layout");
 }
 namespace {
 struct IAllocatorFunctor;
@@ -207,7 +187,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);
 void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     SKD_FN(1411f06c0);
     BSPrecomputedNavmeshInfoPathMap* matrix /* src: GUESS (low) */ = this;
-    Struct_1411f06c0_sectors* sectors /* src: GUESS (low) */ = (Struct_1411f06c0_sectors*)sectors__p;
+    BSScrapNavmeshInfoPath* sectors /* src: GUESS (low) */ = (BSScrapNavmeshInfoPath*)sectors__p;
     unsigned* sizePtr = &matrix->allPaths.size;  // src: GUESS (medium)
     unsigned curSize;  // src: GUESS (medium)
     if (matrix->allPaths.data) {
@@ -284,9 +264,9 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                                 functor2.vtbl = vtbl_1417e16e8;
                                 functor2.alloc = cell;
                                 unsigned elemIdx = BSTArrayBase_AddUninitialized(  // src: GUESS (medium)
-                                    &((Struct_1411f06c0_cell*)cell)->count,
+                                    &((clib::BSTArray<void>*)cell)->size,
                                     &functor2,
-                                    ((Struct_1411f06c0_cell*)cell)->capacity,
+                                    ((clib::BSTArray<void>*)cell)->capacity,
                                     8);
                                 functor2.vtbl = vtbl_1417e1408;
                                 if (elemIdx != 0xFFFFFFFFu) {

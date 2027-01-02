@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404fd010: flight path builder step: for each start point and landing offset, snap to the ground height, check the path (sub_140501a40) and append the path nodes; debug lines when the actor is selected (asm-checked block by block).
 #include "types/BSPathingLocation.h"
+#include "types/CombatFlankingSearchData.h"
+#include "types/TESForm.h"
+#include "engine_views.h"
 #include "types/BSPathingLocation.h"
 #include "types/BSPathingSolution.h"
 #include "types/NiRefObject.h"
@@ -22,104 +25,12 @@ static_assert(sizeof(Struct_1404fd010_v101) == 0xC, "Struct_1404fd010_v101 layou
 }
 
 namespace {
-// Struct_1404fd010_v134: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v134 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v134) == 0xC, "Struct_1404fd010_v134 layout");
-}
-
-namespace {
-// Struct_1404fd010_v135: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v135 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v135) == 0xC, "Struct_1404fd010_v135 layout");
-}
-
-namespace {
-// Struct_1404fd010_v136: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v136 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v136) == 0xC, "Struct_1404fd010_v136 layout");
-}
-
-namespace {
-// Struct_1404fd010_v137: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v137 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v137) == 0xC, "Struct_1404fd010_v137 layout");
-}
-
-namespace {
-// Struct_1404fd010_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v15 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v15) == 0xC, "Struct_1404fd010_v15 layout");
-}
-
-namespace {
-// Struct_1404fd010_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v32 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char startLocation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v32) == 0x18, "Struct_1404fd010_v32 layout");
-}
-
-namespace {
-// Struct_1404fd010_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v33 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v33) == 0xC, "Struct_1404fd010_v33 layout");
-}
-
-namespace {
-// Struct_1404fd010_v43: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v43 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v43) == 0xC, "Struct_1404fd010_v43 layout");
-}
-
-namespace {
-// Struct_1404fd010_v87: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v87 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v87) == 0xC, "Struct_1404fd010_v87 layout");
-}
-
-namespace {
 // Struct_1404fd010_v92: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404fd010_v92 {
     unsigned char _pad_0[0x8];
     unsigned int virtualNodes;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404fd010_v92) == 0xC, "Struct_1404fd010_v92 layout");
-}
-
-namespace {
-// Struct_1404fd010_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404fd010_refObj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_refObj) == 0x1B, "Struct_1404fd010_refObj layout");
 }
 
 namespace {
@@ -172,17 +83,6 @@ struct Struct_1404fd010_v12 {
 static_assert(sizeof(Struct_1404fd010_v12) == 0x140, "Struct_1404fd010_v12 layout");
 }
 
-namespace {
-// Struct_1404fd010_v121: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v121 {
-    unsigned char _pad_0[0x18];
-    float baseZ;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x28];
-    float heightTolerance;  // 44  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v121) == 0x48, "Struct_1404fd010_v121 layout");
-}
-
 // BSPathingGoal in sub_1404fd010: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
@@ -193,50 +93,6 @@ struct Struct_1404fd010_v40 {
     unsigned char flags;                // 83  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404fd010_v40) == 0x84, "Struct_1404fd010_v40 layout");
-}
-
-namespace {
-// Struct_1404fd010_v44: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v44 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v44) == 0x18, "Struct_1404fd010_v44 layout");
-}
-
-namespace {
-// Struct_1404fd010_v50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v50 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v50) == 0x18, "Struct_1404fd010_v50 layout");
-}
-
-namespace {
-// Struct_1404fd010_v63: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v63 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v63) == 0x18, "Struct_1404fd010_v63 layout");
-}
-
-namespace {
-// Struct_1404fd010_v72: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404fd010_v72 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404fd010_v72) == 0x18, "Struct_1404fd010_v72 layout");
 }
 
 namespace {
@@ -369,15 +225,15 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);  // 1411b6810
-extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);
+extern "C" void BSPathingLocation_dtor_b6ab0(BSPathingLocation* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
 extern "C" void IMovementState_GetDirectionAngles(void** self, float* outAngles);  // 1411d6040
 extern "C" BSPathingLocation* BSVirtualPathingNode_ctor_03710(void* self, BSPathingLocation* a2);  // 141203710
-extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, BSPathingLocation* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 
@@ -406,7 +262,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
     unsigned int processLevel = 3;
     Struct_1404fd010_v5* savedRefObj = (Struct_1404fd010_v5*)refObj;
     if (refObj) {
-        Actor* actor = (Actor*)((((Struct_1404fd010_refObj*)refObj)->formType == 0x3E) ? refObj : nullptr);
+        Actor* actor = (Actor*)((((TESForm*)refObj)->formType == 0x3E) ? refObj : nullptr);
         if (actor && actor->currentProcess) {
             processLevel = actor->GetProcessLevel();
         }
@@ -452,7 +308,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
         unsigned int savedStartIndex = startIndex;
         Struct_1404fd010_v12* unk00 = (Struct_1404fd010_v12*)curObject->request;
         clib::BSPathingGoal* pathRecord = (clib::BSPathingGoal*)(unk148 ? (unk00->goals + 0x50ULL * startIndex) : (char*)&unk00->goal);
-        Struct_1404fd010_v121* copy = (Struct_1404fd010_v121*)pathRecord;
+        clib::BSPathingGoal* copy = pathRecord;
         float* unk10 = (float*)&pathRecord->location;
         float ptBase[3];
         ptBase[0] = unk10[0];
@@ -463,19 +319,19 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
             if (unk00)
                 _InterlockedIncrement((volatile long*)&unk00->refCount);
             float zOut = neg_flt_max();
-            Struct_1404fd010_v15* pathRequest = (Struct_1404fd010_v15*)*(char**)BSPathingLocation_GetCell((char*)&unk00->startLocation);
+            CountedObject* pathRequest = (CountedObject*)*(char**)BSPathingLocation_GetCell((char*)&unk00->startLocation);
             char* heldRequest = (char*)pathRequest;
             if (pathRequest) {
                 _InterlockedIncrement((volatile long*)&pathRequest->refCount);
-                pathRequest = (Struct_1404fd010_v15*)heldRequest;
+                pathRequest = (CountedObject*)heldRequest;
             }
-            Struct_1404fd010_v134* startNode = nullptr;
+            CountedObject* startNode = nullptr;
             (*(void(__fastcall**)(char*, char**))(*(char**)pathRequest + 0x28))((char*)pathRequest, (char**)&startNode);
             (*(void(__fastcall**)(char*, float*, float, float*))(*(char**)startNode + 0x10))((char*)startNode, ptBase, unkC0, &zOut);
             if (startNode) {
                 if (_InterlockedExchangeAdd((volatile long*)&startNode->refCount, -1) == 1)
                     (*(void(__fastcall**)(char*, int))(*(char**)startNode + 0x18))((char*)startNode, 1);
-                pathRequest = (Struct_1404fd010_v15*)heldRequest;
+                pathRequest = (CountedObject*)heldRequest;
             }
             if (_InterlockedExchangeAdd((volatile long*)&pathRequest->refCount, -1) == 1)
                 (*(void(__fastcall**)(char*, int))(*(char**)heldRequest + 0x0))(heldRequest, 1);
@@ -492,9 +348,9 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     (*(void(__fastcall**)(char*, int))(*(char**)unk00 + 0x0))((char*)unk00, 1);
                 resolvedZ = ptBase[2];
             }
-            pathRecord = (clib::BSPathingGoal*)copy;
-            float unk44 = copy->heightTolerance;
-            float baseZ = copy->baseZ;
+            pathRecord = copy;
+            float unk44 = copy->goalRadius;
+            float baseZ = copy->location.location.z;
             if (resolvedZ < (baseZ - unk44) || resolvedZ > (baseZ + unk44)) {
                 startIndex = savedStartIndex + 1;
                 startCount = startLimit;
@@ -532,27 +388,27 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
             float candidateZ = heightDelta;
 
             if (!isLastAction) {
-                Struct_1404fd010_v32* pathData = (Struct_1404fd010_v32*)curObject->request;
-                Struct_1404fd010_v136* pathDataRef = (Struct_1404fd010_v136*)pathData;
+                CombatFlankingSearchData* pathData = (CombatFlankingSearchData*)curObject->request;
+                CountedObject* pathDataRef = (CountedObject*)pathData;
                 if (pathData) {
-                    _InterlockedIncrement((volatile long*)&pathData->refCount);
-                    pathData = (Struct_1404fd010_v32*)pathDataRef;
+                    _InterlockedIncrement((volatile long*)&pathData->_refCount);
+                    pathData = (CombatFlankingSearchData*)pathDataRef;
                 }
                 float v8_2 = unkC0 + unkC0;
                 float zOut2 = neg_flt_max();
-                Struct_1404fd010_v33* pathCell = (Struct_1404fd010_v33*)*(char**)BSPathingLocation_GetCell((char*)&pathData->startLocation);
+                CountedObject* pathCell = (CountedObject*)*(char**)BSPathingLocation_GetCell((char*)&pathData->startLocation);
                 char* heldCell = (char*)pathCell;
                 if (pathCell) {
                     _InterlockedIncrement((volatile long*)&pathCell->refCount);
-                    pathCell = (Struct_1404fd010_v33*)heldCell;
+                    pathCell = (CountedObject*)heldCell;
                 }
-                Struct_1404fd010_v135* resultNode = nullptr;
+                CountedObject* resultNode = nullptr;
                 (*(void(__fastcall**)(char*, char**))(*(char**)pathCell + 0x28))((char*)pathCell, (char**)&resultNode);
                 (*(void(__fastcall**)(char*, float*, float, float*))(*(char**)resultNode + 0x10))((char*)resultNode, candidatePos, v8_2, &zOut2);
                 if (resultNode) {
                     if (_InterlockedExchangeAdd((volatile long*)&resultNode->refCount, -1) == 1)
                         (*(void(__fastcall**)(char*, int))(*(char**)resultNode + 0x18))((char*)resultNode, 1);
-                    pathCell = (Struct_1404fd010_v33*)heldCell;
+                    pathCell = (CountedObject*)heldCell;
                 }
                 if (_InterlockedExchangeAdd((volatile long*)&pathCell->refCount, -1) == 1)
                     (*(void(__fastcall**)(char*, int))(*(char**)heldCell + 0x0))(heldCell, 1);
@@ -603,7 +459,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     flightAllocator.vtbl = vtbl_1417e1408;
                 }
                 {
-                    Struct_1404fd010_v43* pathRef = (Struct_1404fd010_v43*)curObject->request;
+                    CountedObject* pathRef = (CountedObject*)curObject->request;
                     char* flightPathRef = (char*)pathRef;
                     if (pathRef)
                         _InterlockedIncrement((volatile long*)&pathRef->refCount);
@@ -612,11 +468,11 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         (*(void(__fastcall**)(char*, int))(*(char**)pathRef + 0x0))((char*)pathRef, 1);
                 }
                 {
-                    Struct_1404fd010_v44* alloc = (Struct_1404fd010_v44*)((char*)*pathSlot + 0x90);
+                    clib::BSTArray<void>* alloc = (clib::BSTArray<void>*)((char*)*pathSlot + 0x90);
                     IAllocatorFunctor actionAllocator;
                     actionAllocator.vtbl = vtbl_1417e16e8;
                     actionAllocator.alloc = alloc;
-                    BSTArrayBase_SetAllocSize((unsigned*)&alloc->count, (void***)&actionAllocator, alloc->capacity, arr2.size + 3, 0x48);
+                    BSTArrayBase_SetAllocSize((unsigned*)&alloc->size, (void***)&actionAllocator, alloc->capacity, arr2.size + 3, 0x48);
                     actionAllocator.vtbl = vtbl_1417e1408;
                 }
                 {
@@ -626,11 +482,11 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v50* unk90 = (Struct_1404fd010_v50*)&outputPath->currentPathingNodes.data;
+                    clib::BSTArray<void>* unk90 = (clib::BSTArray<void>*)&outputPath->currentPathingNodes.data;
                     IAllocatorFunctor builderAllocator;
                     builderAllocator.vtbl = vtbl_1417e16e8;
                     builderAllocator.alloc = unk90;
-                    unsigned int newIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->count, &builderAllocator, unk90->capacity, 0x48);
+                    unsigned int newIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->size, &builderAllocator, unk90->capacity, 0x48);
                     builderAllocator.vtbl = vtbl_1417e1408;
                     if (newIndex != 0xFFFFFFFFu) {
                         Rec tmp163;
@@ -639,7 +495,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         col[0] = originX;
                         col[1] = originY;
                         col[2] = originZ;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * newIndex, locationCopy, (unsigned int*)col);
+                        BSPathingNode_ctor_03cd0(*(char**)unk90 + 0x48ULL * newIndex, locationCopy, (unsigned int*)col);
                         BSPathingLocation_dtor_b6ab0(locationCopy);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
@@ -655,11 +511,11 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v63* unk90 = (Struct_1404fd010_v63*)&targetPath->currentPathingNodes.data;
+                    clib::BSTArray<void>* unk90 = (clib::BSTArray<void>*)&targetPath->currentPathingNodes.data;
                     IAllocatorFunctor pointAllocator;
                     pointAllocator.vtbl = vtbl_1417e16e8;
                     pointAllocator.alloc = unk90;
-                    unsigned int targetIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->count, &pointAllocator, unk90->capacity, 0x48);
+                    unsigned int targetIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->size, &pointAllocator, unk90->capacity, 0x48);
                     pointAllocator.vtbl = vtbl_1417e1408;
                     if (targetIndex != 0xFFFFFFFFu) {
                         Rec tmp165;
@@ -668,7 +524,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         col[0] = originX;
                         col[1] = originY;
                         col[2] = originZ;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * targetIndex, pointLocation, (unsigned int*)col);
+                        BSPathingNode_ctor_03cd0(*(char**)unk90 + 0x48ULL * targetIndex, pointLocation, (unsigned int*)col);
                         BSPathingLocation_dtor_b6ab0(pointLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
@@ -682,11 +538,11 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     float originX = NiPoint3_ZERO;
                     float originY = g_HighProcessData_ctor_float;
                     float originZ = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v72* unk90 = (Struct_1404fd010_v72*)&finalPath->currentPathingNodes.data;
+                    clib::BSTArray<void>* unk90 = (clib::BSTArray<void>*)&finalPath->currentPathingNodes.data;
                     IAllocatorFunctor trailAllocator;
                     trailAllocator.vtbl = vtbl_1417e16e8;
                     trailAllocator.alloc = unk90;
-                    unsigned int finalIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->count, &trailAllocator, unk90->capacity, 0x48);
+                    unsigned int finalIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->size, &trailAllocator, unk90->capacity, 0x48);
                     trailAllocator.vtbl = vtbl_1417e1408;
                     if (finalIndex != 0xFFFFFFFFu) {
                         Rec tmp168;
@@ -695,7 +551,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         col[0] = originX;
                         col[1] = originY;
                         col[2] = originZ;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * finalIndex, finalLocation, (unsigned int*)col);
+                        BSPathingNode_ctor_03cd0(*(char**)unk90 + 0x48ULL * finalIndex, finalLocation, (unsigned int*)col);
                         BSPathingLocation_dtor_b6ab0(finalLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
@@ -708,11 +564,11 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                 pathSlot = pathOut;
             }
 
-            pathRecord = (clib::BSPathingGoal*)copy;
+            pathRecord = copy;
             bool ok = true;
             if (!isLastAction) {
                 Struct_1404fd010_v76* pathCurrent = (Struct_1404fd010_v76*)curObject->request;
-                float unk44 = copy->heightTolerance;
+                float unk44 = copy->goalRadius;
                 float unk60 = pathCurrent->goalZ;
                 if (unk60 < (heightDelta - unk44) || unk60 > (unk44 + heightDelta)) {
                     Struct_1404fd010_v80* candidatePath = (Struct_1404fd010_v80*)*pathSlot;
@@ -723,7 +579,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                             BSPathingNode_dtor(unk90);
                             unk90 += 0x48;
                         }
-                        pathRecord = (clib::BSPathingGoal*)copy;
+                        pathRecord = copy;
                         BSTArrayHeapAllocator_Deallocate((void**)&candidatePath->pathNodes);
                         candidatePath->pathNodeCount = 0;
                     }
@@ -734,7 +590,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     continue;
                 }
                 ptCur[2] = ptCur[2] + (unk60 - candidatePos[2]);
-                Struct_1404fd010_v137* validateRef = (Struct_1404fd010_v137*)pathCurrent;
+                CountedObject* validateRef = (CountedObject*)pathCurrent;
                 if (pathCurrent) {
                     _InterlockedIncrement((volatile long*)&pathCurrent->refCount);
                     pathCurrent = (Struct_1404fd010_v76*)curObject->request;
@@ -748,7 +604,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
 
             if (ok) {
                 if (processLevel <= 1) {
-                    Struct_1404fd010_v87* padRef = (Struct_1404fd010_v87*)curObject->request;
+                    CountedObject* padRef = (CountedObject*)curObject->request;
                     char* padSolution = (char*)padRef;
                     if (padRef)
                         _InterlockedIncrement((volatile long*)&padRef->refCount);
@@ -830,7 +686,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     BSTArrayHeapAllocator_Deallocate((void**)&candidatePath->pathNodes);
                     candidatePath->pathNodeCount = 0;
                 }
-                pathRecord = (clib::BSPathingGoal*)copy;
+                pathRecord = copy;
                 candidatePath->unk88 = 0xFFFFFFFFFFFFFFFFULL;
                 pathSlot = pathOut;
                 actionIndex = savedAction + 1;

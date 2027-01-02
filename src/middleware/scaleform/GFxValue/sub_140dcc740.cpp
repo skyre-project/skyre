@@ -2,17 +2,10 @@
 // sub_140dcc740: adds a key/value pair to a Scaleform hash table, growing it first when it is too full; if the natural
 // slot is taken, the occupant is moved to a free slot and the chain links are fixed so the new entry sits in its natural slot.
 #include <cstdint>
+#include "types/GASStringNode.h"
 #include <cstddef>
 
 namespace {
-// Struct_140dcc740_stringNode: the GASString node a key points to; src: SHAPE (unk<offset>)
-struct Struct_140dcc740_stringNode {
-    unsigned char _pad_0[0x10];
-    uint32_t refCount;                  // 10  // src: GUESS (confidence: high) (incremented when the key is copied)
-    uint32_t hashFlags;                 // 14  // src: GUESS (confidence: high) (masked with the size mask to get the natural slot)
-};
-static_assert(sizeof(Struct_140dcc740_stringNode) == 0x18, "Struct_140dcc740_stringNode layout");
-static_assert(offsetof(Struct_140dcc740_stringNode, hashFlags) == 0x14, "hashFlags offset");
 
 // Struct_140dcc740_object: the ref-counted object the value holds; src: SHAPE (unk<offset>)
 struct Struct_140dcc740_object {
@@ -31,7 +24,7 @@ static_assert(sizeof(Struct_140dcc740_valuePtr) == 0x10, "Struct_140dcc740_value
 // Struct_140dcc740_entry: one 0x20-byte slot of the table; src: SHAPE
 struct Struct_140dcc740_entry {
     int64_t nextInChain;                // 00  // src: GUESS (confidence: high) (-2 empty, -1 end of chain)
-    Struct_140dcc740_stringNode* key;   // 08
+    GASStringNode* key;   // 08
     Struct_140dcc740_valuePtr value;    // 10
 };
 static_assert(sizeof(Struct_140dcc740_entry) == 0x20, "Struct_140dcc740_entry layout");
@@ -46,7 +39,7 @@ static_assert(offsetof(Struct_140dcc740_table, entries) == 0x10, "entries offset
 
 // Struct_140dcc740_keyAndValue: what the caller passes in; src: SHAPE
 struct Struct_140dcc740_keyAndValue {
-    Struct_140dcc740_stringNode** key;  // 00  // src: GUESS (confidence: high) (a GASString, i.e. a pointer to its node)
+    GASStringNode** key;  // 00  // src: GUESS (confidence: high) (a GASString, i.e. a pointer to its node)
     Struct_140dcc740_valuePtr* value;   // 08  // src: GUESS (confidence: high)
 };
 static_assert(sizeof(Struct_140dcc740_keyAndValue) == 0x10, "Struct_140dcc740_keyAndValue layout");
@@ -66,7 +59,7 @@ extern "C" void* vtbl_141a37a48[];
 namespace {
 static __forceinline void CopyInto(Struct_140dcc740_entry* dst, Struct_140dcc740_entry* src) {
     dst->key = src->key;
-    dst->key->refCount++;
+    dst->key->RefCount++;
     if (src->value.object)
         src->value.object->refCount = (src->value.object->refCount + 1) & 0x8FFFFFFF;
     dst->value.object = src->value.object;
@@ -91,7 +84,7 @@ extern "C" void sub_140dcc740(Struct_140dcc740_table** table /* src: GUESS (high
     if (naturalNext == kEmpty) {
         natural->nextInChain = kEndOfChain;
         natural->key = *entry->key;
-        natural->key->refCount++;
+        natural->key->RefCount++;
         Struct_140dcc740_valuePtr* value = entry->value;
         if (value->object)
             value->object->refCount = (value->object->refCount + 1) & 0x8FFFFFFF;
@@ -108,7 +101,7 @@ extern "C" void sub_140dcc740(Struct_140dcc740_table** table /* src: GUESS (high
     } while (t->entries[blankIndex].nextInChain != kEmpty);
     Struct_140dcc740_entry* blank = &t->entries[blankIndex];
 
-    size_t occupantIndex = (uint64_t)natural->key->hashFlags & mask;
+    size_t occupantIndex = (uint64_t)natural->key->HashFlags & mask;
     if (occupantIndex == index) {
         // Same chain: move the occupant to the blank slot and link it after the new entry.
         blank->nextInChain = naturalNext;

@@ -1,6 +1,7 @@
 // ItemCard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ItemCard.h
 #include "types/EffectSetting.h"
+#include "types/_nested.h"
 #include "types/GFxMovieView.h"
 #include <string.h>
 #include "game_movie_value.h"
@@ -29,14 +30,6 @@ struct Struct_140948740_word {
 };
 static_assert(offsetof(Struct_140948740_word, fullName) == 0x20, "Struct_140948740_word layout");
 
-// Struct_140948740_variation: TESShout::Variation; src: SHAPE
-struct Struct_140948740_variation {
-    Struct_140948740_word* word;        // 00  // src: GUESS (high)
-    void* spell;                        // 08  // src: GUESS (high)
-    float recoveryTime;                 // 10  // src: GUESS (high)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140948740_variation) == 0x18, "Struct_140948740_variation layout");
 
 // Struct_140948740_form: the spell or shout; src: SHAPE
 struct Struct_140948740_form {
@@ -44,7 +37,7 @@ struct Struct_140948740_form {
     unsigned char formType;  // 1A  // src: GUESS (high)
     unsigned char _pad_1B[0x35];
     unsigned char shoutDescription[0x10];      // 50  // src: GUESS (high) (TESDescription of a shout)
-    Struct_140948740_variation variations[3];  // 60  // src: GUESS (high)
+    clib::TESShout__Variation variations[3];  // 60  // src: GUESS (high)
     unsigned char _pad_A8[0x8];
     unsigned char spellDescription[0x10];  // B0  // src: GUESS (high) (TESDescription of a spell)
 
@@ -162,14 +155,14 @@ __forceinline void SetEffectsText(ItemCard* card, void* description, void* magic
 
 __forceinline void SetShout(ItemCard* card, Struct_140948740_form* shout, CardValue& value) {
     const long long highest = TESShout_GetHighestKnownVariation(shout);  // src: GUESS (high)
-    void* spell = (unsigned long long)highest <= kLastVariation ? shout->variations[highest].spell : nullptr;  // src: GUESS (high)
+    void* spell = (unsigned long long)highest <= kLastVariation ? ((void *)shout->variations[highest].spell) : nullptr;  // src: GUESS (high)
     bool hasWords = false;  // src: GUESS (high)
     BSString_Set_0d710(&card->shoutRecoveryText, str_Empty_19, 0);
     unsigned int index = 0;  // src: GUESS (high)
     for (long long i = 0; i <= highest; ++i, ++index) {
         if (hasWords) BSString_Append_497e0(&card->shoutRecoveryText, " ");
         const char* text = TESShout_GetWordText(shout, index, nullptr);  // src: GUESS (high)
-        Struct_140948740_word* word = shout->variations[i].word;  // src: GUESS (high)
+        Struct_140948740_word* word = (Struct_140948740_word *)shout->variations[i].word;  // src: GUESS (high)
         if (!text || !*text || !word->IsKnown()) continue;
 
         char wordKey[8];  // src: GUESS (high)

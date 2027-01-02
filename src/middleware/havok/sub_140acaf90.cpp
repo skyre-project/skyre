@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/hkbCharacter.h"
 
 namespace {
 // Struct_140acaf90_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -37,15 +38,6 @@ struct Struct_140acaf90_a1 {
     long long deferredQueue;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140acaf90_a1) == 0x28, "Struct_140acaf90_a1 layout");
-}
-
-namespace {
-// Struct_140acaf90_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140acaf90_a3 {
-    unsigned char _pad_0[0x80];
-    char* eventQueue;  // 80  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140acaf90_a3) == 0x88, "Struct_140acaf90_a3 layout");
 }
 
 namespace {
@@ -132,7 +124,7 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(vo
 extern "C" char DAT_1420bce08[];
 
 // Locked/unlocked ring-buffer append of a 24-byte record (idx remap, two qwords).
-extern "C" void sub_140acaf90(Struct_140acaf90_a1* object /* src: GUESS (low) */, Struct_140acaf90_a2* event /* src: GUESS (high) */, Struct_140acaf90_a3* sender /* src: GUESS (medium) */, Struct_140acaf90_a4* eventIdMap /* src: GUESS (medium) */) {
+extern "C" void sub_140acaf90(Struct_140acaf90_a1* object /* src: GUESS (low) */, Struct_140acaf90_a2* event /* src: GUESS (high) */, hkbCharacter* sender /* src: GUESS (medium) */, Struct_140acaf90_a4* eventIdMap /* src: GUESS (medium) */) {
     if (object->deferredQueue) {
         int unk00 = ((int*)event)[0];
         if (unk00 >= 0)

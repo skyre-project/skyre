@@ -6,6 +6,7 @@
 //   or ends the package (sub_1406e9b70) / falls back to a travel procedure (sub_1406f5b00).
 // Reached by a tail jump from sub_1406e9d20 (self = AI process, actor = the actor).
 #include "types/TESRace.h"
+#include "types/DoorTeleportData.h"
 #include "types/PackageLocation.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "slot_call.h"
@@ -91,15 +92,6 @@ struct Opaque_140709310_Q;
 
 // Opaque_140709310_T: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140709310_T;
-
-// Opaque_140709310_f2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140709310_f2;
-
-// Opaque_140709310_tgt: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140709310_tgt;
-
-// Opaque_140709310_th: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140709310_th;
 
 extern "C" PlayerCharacter* DAT_143230778;  // PlayerCharacter* singleton (holds a pointer)
 extern "C" char DAT_143275608[];  // float frame delta
@@ -320,7 +312,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
     }
 
     unsigned hTgt = (((Struct_140709310_pk*)pk)->teleportDoorHandle);  // rbp-0x48  src: GUESS (medium) -- target handle
-    Opaque_140709310_tgt* tgt = 0;  // rbp-0x80  src: GUESS (medium) -- target ref
+    Actor* tgt = 0;  // rbp-0x80  src: GUESS (medium) -- target ref
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hTgt, (char**)&tgt);
     TESObjectCELL* cell = actor->parentCell;  // src: GUESS (high) -- actor's parent cell
     actor->GetWorldSpace();
@@ -470,7 +462,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                 refRelease(f);
             }
             unsigned followSlotHandle = (((Struct_140709310_pk*)pk)->refFleeToHandle);  // rbp-0x3c  src: GUESS (low)
-            Opaque_140709310_f2* followRefHolder = 0;  // rbp-0x20  src: GUESS (low)
+            Actor* followRefHolder = 0;  // rbp-0x20  src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&followSlotHandle, (char**)&followRefHolder);
             float val = 0.0f;  // rbp-0x74  src: GUESS (medium) -- swim depth
             bool swim = Actor_IsPathValid(actor);  // src: GUESS (medium) -- actor is swimming
@@ -564,7 +556,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                 recRelease(old);
             }
             recRelease((char*)g);
-            Opaque_140709310_th* th = (Opaque_140709310_th*)TESObjectREFR_GetTeleport((char*)tgt);  // src: GUESS (medium) -- target handle data
+            DoorTeleportData* th = (DoorTeleportData*)TESObjectREFR_GetTeleport((char*)tgt);  // src: GUESS (medium) -- target handle data
             PosRec pr;  // rbp+0x20  src: GUESS (medium) -- target position
             pr.x = *(float*)NiPoint3_ZERO;
             pr.y = *(float*)g_HighProcessData_ctor_float;

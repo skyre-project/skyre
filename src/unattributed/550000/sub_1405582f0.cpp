@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::ShakeData::ShakeData  // src: LE_MAP (??0ShakeData@?A0xe13a46db@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Lazy one-time init of the cached "Meshes" path object (static guard at DAT_143204868); refcounted swap and per-call cleanup.
 #include "types/BSFadeNode.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -12,15 +13,6 @@ struct Struct_1405582f0_DAT_143204878 {
     void* fadeNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405582f0_DAT_143204878) == 0x30, "Struct_1405582f0_DAT_143204878 layout");
-}
-
-namespace {
-// Struct_1405582f0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405582f0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405582f0_newObj) == 0x10, "Struct_1405582f0_newObj layout");
 }
 
 // Opaque_1405582f0_newObj: an object the code only passes on; src: SHAPE (class not known)
@@ -61,7 +53,7 @@ extern "C" void sub_1405582f0() {
             Opaque_1405582f0_newObj* newObj = (Opaque_1405582f0_newObj*)((Struct_1405582f0_DAT_143204878*)g_ShakeData_ctor_data_2)->fadeNode;  // src: GUESS (medium) object returned by the lookup
             if (g_ShakeData_ctor_pBSFadeNode != newObj) {
                 if (newObj)
-                    _InterlockedIncrement((volatile long*)((Struct_1405582f0_newObj*)newObj)->refCount);  // take a reference on the new object
+                    _InterlockedIncrement((volatile long*)&((CountedObject*)newObj)->refCount);  // take a reference on the new object
                 g_ShakeData_ctor_pBSFadeNode = newObj;
                 if (oldObj && _InterlockedExchangeAdd((volatile long*)(&oldObj->_refCount), -1) == 1)
                     oldObj->DeleteThis();  // last reference dropped

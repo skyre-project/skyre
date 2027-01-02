@@ -1,5 +1,6 @@
 // name: ClearEntryArray  // src: GUESS (confidence: low) (loops over 0x18-byte entries at this+0x28, frees each non-null ptr with size 0x38, zeroes count fiel)
 // Clears the (ptr, flag) entry array at this+0x28 (count at +0xC), resets count/size fields, then tail-calls sub_140bc6150(this+8).
+#include "types/_nested.h"
 
 namespace {
 // Struct_140bc6440_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -20,18 +21,6 @@ static_assert(sizeof(Struct_140bc6440_entries) == 0x18, "Struct_140bc6440_entrie
 // Opaque_140bc6440_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc6440_ptr;
 
-namespace {
-// Struct_140bc6440_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bc6440_base {
-    unsigned char _pad_0[0xC];
-    int capacity;                          // 0C  src: GUESS (medium)
-    int freeCount;                          // 10  src: GUESS (medium)
-    int freeCursor;                          // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x10];
-    void* entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bc6440_base) == 0x30, "Struct_140bc6440_base layout");
-}
 extern "C" void sub_140bc6150(void* p);
 extern "C" void sub_140bc64f0(void* p);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -44,9 +33,9 @@ struct TailCall {
 };
 }
 
-extern "C" void sub_140bc6440(Struct_140bc6440_base* self /* src: GUESS (medium) */) {
+extern "C" void sub_140bc6440(clib::BSTScatterTable* self /* src: GUESS (medium) */) {
     TailCall g{(char*)self};
-    Struct_140bc6440_base* base = self;  // src: GUESS (medium)
+    clib::BSTScatterTable* base = self;  // src: GUESS (medium)
     Struct_140bc6440_entries* entries = (Struct_140bc6440_entries*)base->entries;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     if (entries) {
@@ -71,6 +60,6 @@ extern "C" void sub_140bc6440(Struct_140bc6440_base* self /* src: GUESS (medium)
         base->capacity = 0;
         count = 0;
     }
-    base->freeCount = count;
-    base->freeCursor = count;
+    base->free = count;
+    base->good = count;
 }

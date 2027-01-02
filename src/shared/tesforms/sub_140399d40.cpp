@@ -1,6 +1,7 @@
 // name: ReplaceTagsWithText<InstanceDataParserFunc>  // src: LE_MAP (??$ReplaceTagsWithText@UInstanceDataParserFunc@@@@YAXAAV?$BSStringT@D$0PPPPPPPP@VDynamicMemoryManagementPol@@@@AAUInstanceDataParserFunc@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140399d40: expands <type.mod=key> tags in a BSString using context a2
 #include "types/MemoryManager.h"
+#include "types/TESGlobal.h"
 #include "types/Struct_14039a790.h"
 #include "types/Struct_140399d40.h"
 #include "types/ScrapHeap.h"
@@ -16,15 +17,6 @@ namespace {
 struct Struct_14039a790_unk20_el {
     unsigned char unk00[0x10];  // 00
 };
-}
-
-namespace {
-// Struct_140399d40_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140399d40_form {
-    unsigned char _pad_0[0x30];
-    signed char type;  // 30  src: GUESS (low) (field of TESGlobal)
-};
-static_assert(sizeof(Struct_140399d40_form) == 0x31, "Struct_140399d40_form layout");
 }
 
 namespace {
@@ -207,7 +199,7 @@ extern "C" void sub_140399d40(BSStr* bstr /* src: GUESS (medium) */, Struct_1403
                                                 Calendar_GetTimeDateStringForValue(&dotStr, val, fmtStr);
                                             } else {
                                                 fmtStr = (BSStr*)&ctx->resultText;
-                                                const char* fmt = (((Struct_140399d40_form*)form)->type == 'f') ? "%.02f" : "%.0f";
+                                                const char* fmt = (((TESGlobal*)form)->type == 'f') ? "%.02f" : "%.0f";
                                                 FormatString_27190(fmtStr, fmt, (double)val);
                                             }
                                             repl = fmtStr->data ? fmtStr->data : str_Empty_19;

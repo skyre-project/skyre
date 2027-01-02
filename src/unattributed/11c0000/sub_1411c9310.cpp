@@ -2,24 +2,15 @@
 // sub_1411c9310: bump-allocator pool teardown (release slots, free blocks via sub_140ce3eb0)
 #include "polymorphic_object.h"
 #include "types/Struct_140218000.h"
+#include "engine_views.h"
 #include "types/BSTObjectArena.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1411c9310_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411c9310_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411c9310_refObj) == 0x10, "Struct_1411c9310_refObj layout");
-}
 
 namespace {
 // Struct_1411c9310_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c9310_unk28 {
     unsigned char _pad_0[0x10];
-    Struct_1411c9310_refObj* heldRef;  // 10  src: GUESS (low)
+    CountedObject* heldRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c9310_unk28) == 0x18, "Struct_1411c9310_unk28 layout");
 }
@@ -48,7 +39,7 @@ extern "C" void sub_1411c9310(BSTObjectArena* pool /* src: GUESS (medium) */) {
     Struct_140218000* nextInChain2;  // src: GUESS (low) next block in chain
     if ((*(uint32_t*)&base->size)) {
         do {
-            Struct_1411c9310_refObj* refObj = ((Struct_1411c9310_unk28*)(*(Struct_140218000**)&base->currentHeadPos))->heldRef;  // src: GUESS (medium) refcounted owner
+            CountedObject* refObj = ((Struct_1411c9310_unk28*)(*(Struct_140218000**)&base->currentHeadPos))->heldRef;  // src: GUESS (medium) refcounted owner
             if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                 ((PolymorphicObject*)refObj)->DeletingDtor(1);
             *(char**)&(*(Struct_140218000**)&base->currentHeadPos) += 0x38;

@@ -7,7 +7,7 @@ extern "C" char DAT_141833cc8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140326f10  name: BSIMusicTrack::~BSIMusicTrack  // src: COMMONLIB (vtable slot 0x0: virtual ~BSIMusicTrack())
-// sub_140326f10: BSIMusicTrack scalar deleting dtor (set vtable; if (flags & 1) delete this, size 0x10)
+// sub_140326f10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSIMusicTrack* BSIMusicTrack::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140326f10);
     // Reset vtable pointer to BSIMusicTrack's vtable before any freeing.

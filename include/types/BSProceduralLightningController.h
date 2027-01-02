@@ -143,7 +143,11 @@ struct BSProceduralLightningController : public NiInterpController {
     uint8_t pad51;                            // 99  std::uint8_t
     uint16_t pad52;                           // 9A  std::uint16_t
     uint32_t pad54;                           // 9C  std::uint32_t
-    uint64_t unkA0[30];                       // A0  std::uint64_t [0x1E]
+    uint64_t unkA0[22];                       // A0
+    unsigned char _pad_150[0x2];
+    uint16_t unk152;                          // 152  src: SHAPE (as its methods read it)
+    uint16_t unk154;                          // 154  src: SHAPE (as its methods read it)
+    unsigned char _pad_156[0x3A];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LinkObject_140ffc880(NiStream* stream /* src: GUESS (high) */); // sub_140ffc880

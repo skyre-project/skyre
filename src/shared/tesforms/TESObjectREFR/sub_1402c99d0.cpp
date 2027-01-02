@@ -3,16 +3,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1402c99d0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c99d0_bucket {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    char* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c99d0_bucket) == 0x10, "Struct_1402c99d0_bucket layout");
-}
+#include "types/BSTScatterTableEntry_32.h"
 
 namespace {
 // Struct_1402c99d0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,7 +37,7 @@ extern "C" void* DAT_14207bb30;
 extern "C" void* DAT_14207bb20;
 
 extern "C" unsigned long sub_1402c99d0(unsigned* key /* src: GUESS (medium) */) {
-    Struct_1402c99d0_bucket* bucket;  // src: GUESS (medium)
+    BSTScatterTableEntry_32* bucket;  // src: GUESS (medium)
     Struct_1402c99d0_prev* prev;  // src: GUESS (medium)
     Struct_1402c99d0_next* next;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
@@ -55,12 +46,12 @@ extern "C" unsigned long sub_1402c99d0(unsigned* key /* src: GUESS (medium) */) 
     BSRecursiveLock_Lock(&g_BSTHashMap_Remove_c99d0_lock, 0);
     BSCRC32_CRC_4Bytes(&hash, *key);
     if (g_BSTHashMap_Remove_c99d0_ptr_2) {
-        bucket = &((Struct_1402c99d0_bucket*)g_BSTHashMap_Remove_c99d0_ptr_2)[(size_t)(hash & (unsigned)(g_ClearFormCaches_int - 1))];
+        bucket = &((BSTScatterTableEntry_32*)g_BSTHashMap_Remove_c99d0_ptr_2)[(size_t)(hash & (unsigned)(g_ClearFormCaches_int - 1))];
         if (bucket->next) {
             prev = 0;
             while (bucket->key != *key) {
                 prev = (Struct_1402c99d0_prev*)bucket;
-                bucket = (Struct_1402c99d0_bucket*)bucket->next;
+                bucket = (BSTScatterTableEntry_32*)bucket->next;
                 if ((char*)bucket == (char*)g_BSTHashMap_Remove_c99d0_ptr)
                     goto LABEL_16;
             }

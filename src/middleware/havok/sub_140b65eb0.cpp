@@ -1,5 +1,6 @@
 // name: hkpShapePhantom::SetPosition  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140b65eb0 -- store a 16-byte orientation/position at +0x120 and, when attached (+0x10), query the shape at +0x20 (slot +0x38)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpShape.h"
 #include "types/hkpWorldObject.h"
 #include "types/hkpShapePhantom.h"

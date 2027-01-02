@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "bst_array_push.h"
 #include "types/TESCondition.h"
+#include "types/BSFixedString.h"
 #include "types/Struct_1403ef8f0.h"
 #include "types/Struct_1403ef3c0.h"
 #include "types/TESTopic.h"
@@ -68,9 +69,6 @@ static_assert(sizeof(Struct_1403ef8f0_item) == 0x40, "Struct_1403ef8f0_item layo
 
 // Opaque_1403ef8f0_seen__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403ef8f0_seen__p;
-
-// Opaque_1403ef8f0_conds: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403ef8f0_conds;
 
 namespace {
 // Struct_1403ef8f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -162,26 +160,8 @@ struct ListNode {
     ListNode* next;
 };
 }
-namespace {
-// Struct_1403efda0_lhs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403efda0_lhs {
-    unsigned char _pad_0[0x40];
-    char* ownerQuest;  // 40  src: GUESS (low) (field of TESTopic)
-};
-static_assert(sizeof(Struct_1403efda0_lhs) == 0x48, "Struct_1403efda0_lhs layout");
-}
-namespace {
-// Struct_1403efda0_lhsRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403efda0_lhsRef {
-    unsigned char _pad_0[0x14];
-    int lhsVal;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403efda0_lhsRef) == 0x18, "Struct_1403efda0_lhsRef layout");
-}
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-// Opaque_1403efe80_fixedVal: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403efe80_fixedVal;
 // Opaque_1403efe80_nodeMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403efe80_nodeMem;
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
@@ -561,8 +541,8 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
         TESQuest* ownerQuest = this->ownerQuest;
         char buf[88];
         ConditionCheckParams_ctor_a6660((ConditionCheckParams*)buf, viewerActor, speakerActor, (TESPackage*)ownerQuest);
-        Opaque_1403ef8f0_conds* conds /* src: GUESS (medium) */ = (Opaque_1403ef8f0_conds*)ownerQuest->QConditions();
-        if (((TESCondition*)conds)->IsTrue((ConditionEvalContext*)buf)) {
+        TESCondition* conds /* src: GUESS (medium) */ = (TESCondition*)ownerQuest->QConditions();
+        if (conds->IsTrue((ConditionEvalContext*)buf)) {
             unsigned i = 0;
             if (this->numTopicInfos > 0) {
                 while (true) {
@@ -706,13 +686,13 @@ bool TESTopic::GetHasSameOwnerQuest(TESTopic* rhs /* src: FO4_PDB */ /* src: GUE
     int rhsVal;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (medium)
     if ((lhs->formFlags & 8) != 0) {
-        Struct_1403efda0_lhsRef* lhsRef = (Struct_1403efda0_lhsRef*)((Struct_1403efda0_lhs*)lhs)->ownerQuest;  // src: GUESS (medium)
+        TESQuest* lhsRef = ((TESTopic*)lhs)->ownerQuest;  // src: GUESS (medium)
         if (lhsRef)
-            lhsVal = lhsRef->lhsVal;
+            lhsVal = lhsRef->formID;
         else
             lhsVal = 0;
     } else {
-        lhsVal = *(int*)&((Struct_1403efda0_lhs*)lhs)->ownerQuest;
+        lhsVal = *(int*)&((TESTopic*)lhs)->ownerQuest;
         TESFile* lhsCtx = TESForm_GetFile((char*)lhs, -1);  // src: GUESS (medium)
         TESForm_AddCompileIndex((unsigned*)&lhsVal, lhsCtx);  // src: GUESS (low)
     }
@@ -749,12 +729,12 @@ void* TESTopic::InitSDM() {
                            (void*)entry->name);
         void* fixedStr = MemoryManager::Instance().Allocate(8, 0, false);  // src: GUESS (medium)
         char* formatted = out.s;  // src: GUESS (medium)
-        Opaque_1403efe80_fixedVal* fixedVal = 0;  // src: GUESS (medium)
+        BSFixedString* fixedVal = 0;  // src: GUESS (medium)
         if (fixedStr) {
             const char* fallback = str_Empty_19;  // src: GUESS (low)
             if (formatted)
                 fallback = formatted;
-            fixedVal = (Opaque_1403efe80_fixedVal*)BSFixedString_ctor_b0f90((char**)fixedStr, fallback);
+            fixedVal = (BSFixedString*)BSFixedString_ctor_b0f90((char**)fixedStr, fallback);
         }
         entry->val = fixedVal;
         Opaque_1403efe80_nodeMem* nodeMem = (Opaque_1403efe80_nodeMem*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (medium)

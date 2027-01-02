@@ -42,7 +42,6 @@ CombatMagicCasterReanimate* CombatMagicCasterReanimate::Construct(volatile long*
 }
 
 // sub_1408376f0  name: CombatMagicCasterReanimate::~CombatMagicCasterReanimate  // src: GUESS (confidence: high) (rewrites vtable slots, releases refs at +0x20 and +0x10, then tail-calls base dtor sub_140854f30)
-// sub_1408376f0: CombatMagicCasterReanimate dtor body; releases +0x20 and +0x10 refs, tail-calls base dtor sub_140854f30.
 void* CombatMagicCasterReanimate::Destruct() {
     SKD_FN(1408376f0);
     *((void**)this) = CombatMagicCasterReanimate_vftable;

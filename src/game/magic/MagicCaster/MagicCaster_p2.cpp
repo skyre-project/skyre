@@ -6,6 +6,8 @@
 #include "placeholder_slots.h"
 #include "ref_release.h"
 #include "types/MagicTarget.h"
+#include "engine_views.h"
+#include "types/BGSExplosion.h"
 #include "types/_nested.h"
 #include "types/TESObjectREFR.h"
 #include "types/EffectSetting.h"
@@ -21,14 +23,6 @@
 #include "types/MagicCaster.h"
 #include "types/ActorMagicCaster.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1405caca0_xd0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405caca0_xd0 {
-    unsigned char _pad_0[0xD8];
-    float verticalOffsetScale;  // D8  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_MagicCaster_sounds_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -116,15 +110,6 @@ static_assert(sizeof(Struct_1405caca0_spec_v) == 0xA8, "Struct_1405caca0_spec_v 
 }
 
 namespace {
-// Struct_1405caca0_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405caca0_h {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405caca0_h) == 0xC, "Struct_1405caca0_h layout");
-}
-
-namespace {
 // Struct_1405caca0_spec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405caca0_spec {
     unsigned char _pad_0[0x44];
@@ -134,14 +119,6 @@ struct Struct_1405caca0_spec {
 static_assert(sizeof(Struct_1405caca0_spec) == 0x88, "Struct_1405caca0_spec layout");
 }
 
-namespace {
-// Struct_1405caca0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405caca0_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1405caca0_ref) == 0x1B, "Struct_1405caca0_ref layout");
-}
 struct Pathing;
 extern "C" {
 void MagicCaster_GetDefaultProjectileOrigin(char* self, float* pos, char* ref);
@@ -375,7 +352,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     pt[2] = pos[2];
                     char out360[0x30];  // rbp+0x360
                     Pathing_MakePathingLocation_d7300(Pathing_pInstance, out360, pos, (char*)cell);
-                    Struct_1405caca0_h* h = (Struct_1405caca0_h*)*BSPathingLocation_GetCell(out360);  // rbp-0x70
+                    CountedObject* h = (CountedObject*)*BSPathingLocation_GetCell(out360);  // rbp-0x70
                     if (h)
                         _InterlockedIncrement((volatile long*)&h->refCount);
                     struct {
@@ -509,7 +486,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
             }
         } else if (delivery == 0) {
             unsigned hid = self->desiredTarget;  // rbp-0x40
-            Struct_1405caca0_ref* ref = 0;  // rbp-0x30
+            TESObjectREFR* ref = 0;  // rbp-0x30
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hid, (char**)&ref);
             if (ctxActor || ref) {
                 char* refActor = (ref && ref->formType == 0x3e) ? (char*)ref : 0;
@@ -525,7 +502,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     if (!who)
                         who = (ref->formType == 0x3e) ? (char*)ref : 0;
                     if (who) {
-                        float k = *(float*)&((Struct_1405caca0_xd0*)(*(char**)&((EffectSetting*)(((Struct_1405caca0_e*)it)->baseEffect))->data.explosion))->verticalOffsetScale;
+                        float k = *(float*)&((EffectSetting*)(((Struct_1405caca0_e*)it)->baseEffect))->data.explosion->data.verticalOffsetMult;
                         float s = Actor_GetHeight(who);
                         pos[2] = pos[2] + s * k;
                     }
@@ -636,7 +613,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     }
                     *outCount = cnt;
                 } else if (target) {
-                    char* tActor = (((Struct_1405caca0_ref*)target)->formType == 0x3e) ? target : 0;  // rbp+0x258
+                    char* tActor = (((TESObjectREFR*)target)->formType == 0x3e) ? target : 0;  // rbp+0x258
                     if (tActor)
                         _InterlockedIncrement((volatile long*)&((TESObjectREFR*)tActor)->_refCount);
                     if (mt) {

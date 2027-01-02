@@ -1,6 +1,7 @@
 // GFxTextFormat: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxTextFormat.h
 #include "types/GFxTextFormat.h"
+#include "types/GFxTextHTMLImageTagDesc.h"
 #include "types/GFxTextFormatRecord.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -13,14 +14,6 @@
 #include "types/GFxTextFormat.h"
 #include "global_names.h"  // global names
 #include "types/GFxTextFormat.h"
-namespace {
-// Struct_140d8e400_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d8e400_r {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8e400_r) == 0x10, "Struct_140d8e400_r layout");
-}
 namespace {
 // GFxTextFormat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxTextFormat at the same offsets
@@ -215,9 +208,9 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
     self->urlHeap = s->urlHeap;
     // take a reference on the source's +0x28 object before releasing the destination's
     if (char* r = (char*)s->imageDesc) {  // src: GUESS (medium)
-        int rc = *(volatile int*)((Struct_140d8e400_r*)r)->refCount;  // src: GUESS (medium)
+        int rc = *(volatile int*)&((GFxTextHTMLImageTagDesc*)r)->RefCount;  // src: GUESS (medium)
         rc++;
-        *(volatile int*)((Struct_140d8e400_r*)r)->refCount = rc;
+        *(volatile int*)&((GFxTextHTMLImageTagDesc*)r)->RefCount = rc;
     }
     if ((self->pImageDesc))
         ((void (*)(void* p))GRefCountNTSImpl_Release)((self->pImageDesc));
@@ -246,38 +239,37 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
 // flag bits updated (0xc0 set, 0x402 cleared), url cleared and flag 0x100 dropped.
 void GFxTextFormat::InitByDefaultValues() {
     SKD_FN(140dff030);
-    Struct_140dff030* self = (Struct_140dff030*)this;
-    self->presentFlags |= 1;
-    self->color &= 0xff000000;
-    if (Bit16(self->presentFlags, 0xb)) {
-        u64 len = GString_GetLength(&self->fontName);  // src: GUESS (medium) (length of the current font name)
-        if (len != 0xf || StrNICmp(StrData((Struct_140dff030_StrData_s*)&self->fontName), "Times New Roman", len) != 0) {
-            if (self->fontHandle) ((void (*)(void*))GFxFontHandle_Release)(self->fontHandle);
-            self->fontHandle = 0;
-            self->presentFlags &= 0xf7ff;
+    this->PresentMask |= 1;
+    this->Color &= 0xff000000;
+    if (Bit16(this->PresentMask, 0xb)) {
+        u64 len = GString_GetLength(&this->FontList_pData);  // src: GUESS (medium) (length of the current font name)
+        if (len != 0xf || StrNICmp(StrData((Struct_140dff030_StrData_s*)&this->FontList_pData), "Times New Roman", len) != 0) {
+            if (this->pFontHandle) ((void (*)(void*))GFxFontHandle_Release)(this->pFontHandle);
+            this->pFontHandle = 0;
+            this->PresentMask &= 0xf7ff;
         }
     }
-    GString_Clear(&self->fontName);
-    GString_AppendString_fdd30(&self->fontName, "Times New Roman", 0xf);
-    self->presentFlags |= 4;
-    char* comma = crt_strchr_a97e0(StrData((Struct_140dff030_StrData_s*)&self->fontName), ',');  // src: GUESS (high) (strchr result for ',')
-    u16 f = self->presentFlags;  // src: GUESS (medium) (working copy of the flags word)
+    GString_Clear(&this->FontList_pData);
+    GString_AppendString_fdd30(&this->FontList_pData, "Times New Roman", 0xf);
+    this->PresentMask |= 4;
+    char* comma = crt_strchr_a97e0(StrData((Struct_140dff030_StrData_s*)&this->FontList_pData), ',');  // src: GUESS (high) (strchr result for ',')
+    u16 f = this->PresentMask;  // src: GUESS (medium) (working copy of the flags word)
     u16 withList = f | 0x1000;  // src: GUESS (medium) (flags with the font-list bit set)
     f &= 0xefff;
-    self->unk3E = 0xf0;
+    this->FontSize = 0xf0;
     if (!comma) f = withList;
-    self->presentFlags = f | 8;
-    GFxTextFormat_SetEnabled(self, 0);
-    GFxTextFormat_SetItalic(self, 0);
-    u16 g = self->presentFlags;  // src: GUESS (medium) (working copy of the flags word)
-    self->styleFlags &= 0xf3;
+    this->PresentMask = f | 8;
+    GFxTextFormat_SetEnabled(this, 0);
+    GFxTextFormat_SetItalic(this, 0);
+    u16 g = this->PresentMask;  // src: GUESS (medium) (working copy of the flags word)
+    this->FormatFlags &= 0xf3;
     g &= 0xfbfd;
-    self->color |= 0xff000000;
+    this->Color |= 0xff000000;
     g |= 0xc0;
-    self->unk3C = 0;
-    self->presentFlags = g;
-    GString_Clear(&self->unk18[0]);
-    self->presentFlags &= 0xfeff;
+    this->LetterSpacing = 0;
+    this->PresentMask = g;
+    GString_Clear(&this->Url_pData);
+    this->PresentMask &= 0xfeff;
 }
 
 // sub_140dffb60  name: GFxTextFormat::Merge  // src: LE_MAP (?Merge@GFxTextFormat@@QBE?AV1@ABV1@@Z, matched within its source file (tools: small pool), confidence: medium: score 14.3, gap 7.5)

@@ -50,7 +50,7 @@ extern "C" void* vtbl_1417eeea8[];
 extern "C" volatile long DAT_14331f568;
 
 // sub_14019be50  name: BSTask::~BSTask  // src: COMMONLIB (vtable slot 0x0: virtual ~BSTask())
-// sub_14019be50: call sub_140fc26b0((BSTask*)p); if (flag & 1) sub_1415a743c(p, 0x18); return p.
+// sub_14019be50: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTask* BSTask::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14019be50);
     BSTask_dtor_c26b0(this);

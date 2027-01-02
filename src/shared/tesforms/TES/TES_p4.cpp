@@ -3,6 +3,8 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TES.cpp.
 #include "mem_context.h"
 #include "types/ProcessLists.h"
+#include "types/BSCullingProcess.h"
+#include "types/QueuedFile.h"
 #include "types/TESWorldSpace.h"
 #include "types/Struct_1401bbc80.h"
 #include "types/GridCellArray.h"
@@ -34,66 +36,8 @@
 #include "types/BSShaderProperty.h"
 #include "types/BSGeometry.h"
 #include "types/TESForm.h"
+#include "round_down.h"
 
-namespace {
-// Struct_1401a9080_slotPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1401a9080_slotPtr {
-    unsigned char _pad_0[0x30];
-    long long parent;  // 30  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1401a3f40_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a3f40_item {
-    unsigned char _pad_0[0x160];
-    unsigned long long lightingTemplate;  // 160  src: GUESS (low) (field of TESWorldSpace)
-};
-static_assert(sizeof(Struct_1401a3f40_item) == 0x168, "Struct_1401a3f40_item layout");
-}
-
-namespace {
-// Struct_1401a4cc0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a4cc0_node {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a4cc0_node) == 0xF8, "Struct_1401a4cc0_node layout");
-}
-
-namespace {
-// Struct_1401a4cc0_node6: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a4cc0_node6 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-    unsigned char _pad_F8[0x20];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401a4cc0_node6) == 0x128, "Struct_1401a4cc0_node6 layout");
-}
-
-namespace {
-// Struct_1401a4cc0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a4cc0_child {
-    unsigned char _pad_0[0x10];
-    char* name;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0xDC];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a4cc0_child) == 0xF8, "Struct_1401a4cc0_child layout");
-}
-
-namespace {
-// Struct_1401a49f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a49f0_node {
-    unsigned char _pad_0[0x8];
-    Struct_1401a49f0_node* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a49f0_node) == 0x10, "Struct_1401a49f0_node layout");
-}
 struct ProcessLists;
 
 namespace {
@@ -109,16 +53,6 @@ extern "C" void TESDataHandler_UnloadCell_bbc80(undefined8 param_1, longlong par
 extern "C" unsigned int DAT_142077768;
 extern "C" undefined8 DAT_14219ded8;
 extern "C" int DAT_142079eb0;
-namespace {
-// Struct_1401a2100_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401a2100_ref {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0xE7];
-    long long refCell;  // 128  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401a2100_ref) == 0x130, "Struct_1401a2100_ref layout");
-}
 extern "C" void TESObjectCELL_GetDataXandY(void* a, int* x, int* y);  // 1402bc660
 extern "C" unsigned int DAT_142077750;
 typedef unsigned int u32;
@@ -202,15 +136,6 @@ extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* obj);  // 1
 extern "C" void* TESObjectCELL_UpdateManagedNodeTransforms(TESObjectCELL* self);  // 1402ba5d0
 extern "C" void* GridCellArray_UpdateManagedNodeTransforms(GridCellArray* self);  // 140227810
 extern "C" float TESObjectLAND_GetFadeAmount(TESObjectLAND* self);  // 1402ad340
-namespace {
-// Struct_1401a45c0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a45c0_target {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_1401a45c0_target) == 0x48, "Struct_1401a45c0_target layout");
-}
 extern "C" void** DAT_1421a0598;
 extern "C" void bhkWorld_SaveSnapshot(void* obj, const char* path);  // 14104dea0
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
@@ -221,23 +146,6 @@ struct RefObj {
     void (**vtbl)(RefObj*, unsigned int);
     volatile long refCount;
 };
-}
-namespace {
-// Struct_1401a8a30_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a8a30_refA {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1401a8a30_refA) == 0x10, "Struct_1401a8a30_refA layout");
-}
-namespace {
-// Struct_1401a8ca0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a8ca0_p {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a8ca0_p) == 0xC, "Struct_1401a8ca0_p layout");
 }
 namespace {
 struct RefObj_1401a8ce0 {
@@ -294,14 +202,6 @@ typedef void (*VFv)(void*);
 // Opaque_1401a9350_newValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a9350_newValue;
 struct BSPortalGraphEntry;
-namespace {
-// Struct_1401a9f10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401a9f10_ctx {
-    unsigned char _pad_0[0x30190];
-    char* portalGraphEntry;  // 30190  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401a9f10_ctx) == 0x30198, "Struct_1401a9f10_ctx layout");
-}
 namespace {
 struct Struct_1401a9f10_it;
 struct Struct_1401a9f10_roomData;
@@ -372,7 +272,7 @@ void TES::RemoveBufferedExteriorCellsByOwner(void* target /* src: GUESS (high) *
         if (entry) {
             TESWorldSpace* owner = nullptr;  // src: GUESS (medium) owner pointer of entry
             if (((char)*(uint8_t*)&entry->cellFlags & 1) == 0)
-                owner = (TESWorldSpace*)entry->worldSpace;
+                owner = entry->worldSpace;
             if (owner == target) {
                 unsigned int slot = 0;  // src: GUESS (medium) index of matched entry
                 if (count) {
@@ -409,16 +309,8 @@ bool TES::IsCoordInLoadedArea(float* pos /* src: GUESS (medium) */) {
     SKD_FN(1401a2050);
     if (this->interiorCell)
         return true;
-    float fx = pos[0];
-    float tx = (float)(int)fx;
-    if (!((fx - tx) >= 0.0f))
-        tx = tx - 1.0f;
-    int cx = (int)tx >> 12;  // src: GUESS (medium) cell x index
-    float fy = pos[1];
-    float ty = (float)(int)fy;
-    if (!((fy - ty) >= 0.0f))
-        ty = ty - 1.0f;
-    int cy = (int)ty >> 12;  // src: GUESS (medium) cell y index
+    int cx, cy;  // src: GUESS (medium) the cell of the position
+    WorldToCell(pos, cx, cy);
     int span = uGridsToLoad_General;  // src: GUESS (medium) cells per side of the square
     int half = (unsigned)span >> 1;  // src: GUESS (medium) half-extent in cells
     int firstCellX = this->currentGridX - half;  // src: GUESS (medium) left edge of the square
@@ -430,13 +322,13 @@ bool TES::IsCoordInLoadedArea(float* pos /* src: GUESS (medium) */) {
 // sub_1401a2100 -- is ref inside the cell-grid window (center +0xb0/+0xb4, optional outer +0xb8/+0xbc)
 bool TES::IsCellInLoadedArea(void* ref__p, char outer /* src: GUESS (medium) */) {
     SKD_FN(1401a2100);
-    Struct_1401a2100_ref* ref /* src: GUESS (medium) */ = (Struct_1401a2100_ref*)ref__p;
+    TESObjectCELL* ref /* src: GUESS (medium) */ = (TESObjectCELL*)ref__p;
     if (ref != 0) {
         // An interior cell is current: only that exact ref matches.
         if (this->interiorCell != 0) return (char*)ref == (char*)this->interiorCell;
         long long refCell;  // src: GUESS (low) (ref+0x128 pointer, zeroed when flag bit 0x40 set)
-        if ((ref->cellFlags & 1) == 0)
-            refCell = ref->refCell;
+        if (((*(unsigned char*)&ref->cellFlags) & 1) == 0)
+            refCell = (long long)ref->worldSpace;
         else
             refCell = 0;  // src: GUESS (low)
         if ((long long)this->worldSpace == refCell) {
@@ -550,7 +442,7 @@ void TES::SetWorldSpace(TESWorldSpace* cell /* src: GUESS (medium) */, char rese
             if (newSkyCell) {
                 newSkyCell->LoadAllTempData();
                 newSkyCell->ChangeWorldSpace(cell);
-                newSkyCell->AttachToWorld((NiNode*)*(long long*)&this->objRoot);
+                newSkyCell->AttachToWorld(this->objRoot);
             }
         }
         this->worldSpace = cell;
@@ -743,7 +635,7 @@ void TES::SetAtmosphere(TESObjectCELL* cell /* src: GUESS (medium) */) {
         worldValue = 0;
         if (loadMode == 3 && this->worldSpace != nullptr) {
             flagSet = TESWorldSpace_GetNoSky(this->worldSpace);
-            worldValue = ((Struct_1401a3f40_item*)this->worldSpace)->lightingTemplate;
+            worldValue = (unsigned long long)this->worldSpace->lightingTemplate;
             if (worldValue != 0) {
                 loadMode = 2 - (flagSet != 0 ? 1 : 0);
             }
@@ -888,7 +780,7 @@ long long TES::RemoveAllGrass() {
 // sub_1401a49f0: walk the {item*, next*} list at self+0x150; return the u16 at item+8 of the node whose item[0] == key, else 0.
 unsigned int TES::GetDeadCount(TESNPC* key /* src: GUESS (medium) */) {
     SKD_FN(1401a49f0);
-    Struct_1401a49f0_node* node = (Struct_1401a49f0_node*)&this->deadCount;  // src: GUESS (medium) (list head inside deadCount, raw offset)
+    clib::BSSimpleList<void *>* node = &this->deadCount;  // src: GUESS (medium) (list head inside deadCount, raw offset)
     if (node) {
         do {
             Struct_1401a49f0_item* item = (Struct_1401a49f0_item*)*(char**)node;  // src: GUESS (medium) (list entry payload)
@@ -937,7 +829,7 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
             if (nodeContainer) {
                 if (category < nodeContainer->children.size) {
                     char** arr = ((char**)nodeContainer->children.data);
-                    Struct_1401a4cc0_node* node = (Struct_1401a4cc0_node*)arr[category];
+                    NiAVObject* node = (NiAVObject*)arr[category];
                     if (node) {
                         unsigned int flags = node->flags;
                         if (enable) {
@@ -977,7 +869,7 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                     NiNode* nodeContainer = TESObjectCELL_Get3D(cell);
                     if (nodeContainer && category < nodeContainer->children.size) {
                         char** arr = ((char**)nodeContainer->children.data);
-                        Struct_1401a4cc0_node* node = (Struct_1401a4cc0_node*)arr[category];
+                        NiAVObject* node = (NiAVObject*)arr[category];
                         if (node) {
                             unsigned int flags = node->flags;
                             if (enable) {
@@ -1002,14 +894,14 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                     NiNode* nodeContainer = TESObjectCELL_Get3D(cell);
                     if (nodeContainer && nodeContainer->children.size > 6u) {
                         char** arr = ((char**)nodeContainer->children.data);
-                        Struct_1401a4cc0_node6* node6 = (Struct_1401a4cc0_node6*)arr[6];
+                        NiNode* node6 = (NiNode*)arr[6];
                         if (node6) {
                             node6->flags &= ~1u;
-                            for (unsigned int j = 0; j < node6->childCount; ++j) {
-                                Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->children)[j];
+                            for (unsigned int j = 0; j < node6->children.freeIdx; ++j) {
+                                NiAVObject* child = (NiAVObject*)((char**)node6->children.data)[j];
                                 if (child) {
                                     char** strPtr = BSFixedString_ctor_b0f90(tempStr, "Shared Portal Geometry");
-                                    char* name1 = child->name;
+                                    char* name1 = child->name.data;
                                     char* name2 = *strPtr;
                                     ReleaseFixedString(tempStr);
                                     if (name1 != name2) {
@@ -1050,7 +942,7 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                     NiNode* nodeContainer = TESObjectCELL_Get3D(cell);
                     if (nodeContainer && category < nodeContainer->children.size) {
                         char** nodeArr = ((char**)nodeContainer->children.data);
-                        Struct_1401a4cc0_node* node = (Struct_1401a4cc0_node*)nodeArr[category];
+                        NiAVObject* node = (NiAVObject*)nodeArr[category];
                         if (node) {
                             unsigned int flags = node->flags;
                             if (enable) {
@@ -1073,14 +965,14 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                     NiNode* nodeContainer = TESObjectCELL_Get3D(cell);
                     if (nodeContainer && nodeContainer->children.size > 6u) {
                         char** nodeArr = ((char**)nodeContainer->children.data);
-                        Struct_1401a4cc0_node6* node6 = (Struct_1401a4cc0_node6*)nodeArr[6];
+                        NiNode* node6 = (NiNode*)nodeArr[6];
                         if (node6) {
                             node6->flags &= ~1u;
-                            for (unsigned int j = 0; j < node6->childCount; ++j) {
-                                Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->children)[j];
+                            for (unsigned int j = 0; j < node6->children.freeIdx; ++j) {
+                                NiAVObject* child = (NiAVObject*)((char**)node6->children.data)[j];
                                 if (child) {
                                     char** strPtr = BSFixedString_ctor_b0f90(tempStr, "Shared Portal Geometry");
-                                    char* name1 = child->name;
+                                    char* name1 = child->name.data;
                                     char* name2 = *strPtr;
                                     ReleaseFixedString(tempStr);
                                     if (name1 != name2) {
@@ -1121,7 +1013,7 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                         NiNode* nodeContainer = TESObjectCELL_Get3D(cell);
                         if (nodeContainer && category < nodeContainer->children.size) {
                             char** nodeArr = ((char**)nodeContainer->children.data);
-                            Struct_1401a4cc0_node* node = (Struct_1401a4cc0_node*)nodeArr[category];
+                            NiAVObject* node = (NiAVObject*)nodeArr[category];
                             if (node) {
                                 unsigned int flags = node->flags;
                                 if (enable) {
@@ -1144,14 +1036,14 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                         NiNode* nodeContainer = TESObjectCELL_Get3D(cell);
                         if (nodeContainer && nodeContainer->children.size > 6u) {
                             char** nodeArr = ((char**)nodeContainer->children.data);
-                            Struct_1401a4cc0_node6* node6 = (Struct_1401a4cc0_node6*)nodeArr[6];
+                            NiNode* node6 = (NiNode*)nodeArr[6];
                             if (node6) {
                                 node6->flags &= ~1u;
-                                for (unsigned int j = 0; j < node6->childCount; ++j) {
-                                    Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->children)[j];
+                                for (unsigned int j = 0; j < node6->children.freeIdx; ++j) {
+                                    NiAVObject* child = (NiAVObject*)((char**)node6->children.data)[j];
                                     if (child) {
                                         char** strPtr = BSFixedString_ctor_b0f90(tempStr, "Shared Portal Geometry");
-                                        char* name1 = child->name;
+                                        char* name1 = child->name.data;
                                         char* name2 = *strPtr;
                                         ReleaseFixedString(tempStr);
                                         if (name1 != name2) {
@@ -1259,9 +1151,9 @@ bool TES::IsCellLandPartiallyLoaded(int hi /* src: GUESS (low) */, unsigned shor
 // coords again and forward to sub_1401aabb0.
 void TES::LoadGridCellIfInBounds(void* target__p) {
     SKD_FN(1401a45c0);
-    Struct_1401a45c0_target* target /* src: GUESS (low) */ = (Struct_1401a45c0_target*)target__p;
+    TESObjectCELL* target /* src: GUESS (low) */ = (TESObjectCELL*)target__p;
     // Skip targets whose flag bit 0 is set.
-    if ((target->cellFlags & 1) != 0) {
+    if (((*(unsigned char*)&target->cellFlags) & 1) != 0) {
         return;
     }
     int gridX = 0;  // src: GUESS (medium)
@@ -1309,12 +1201,10 @@ void TES::SaveWorld(const char* apFileName /* name src: FO4_PDB */) {
 NiAVObject* TES::GetLandGeometry(float* acoord /* name src: FO4_PDB */) {
     SKD_FN(1401a5760);
     float posX = acoord[0];  // src: GUESS (medium)
-    float floored = (float)(int)posX;  // src: GUESS (medium)
-    if (posX - floored < 0.0f) floored = floored - 1.0f;
+    float floored = RoundDown(posX);  // src: GUESS (medium)
     unsigned unitsX = (unsigned)(int)floored;  // src: GUESS (medium)
     float posY = acoord[1];  // src: GUESS (medium)
-    floored = (float)(int)posY;
-    if (posY - floored < 0.0f) floored = floored - 1.0f;
+    floored = RoundDown(posY);
     unsigned unitsY = (unsigned)(int)floored;  // src: GUESS (medium)
     // A position exactly on a 4096-unit boundary belongs to the previous cell.
     if (((int)unitsX % 0x1000) == 0 && posX < (float)(int)unitsX) unitsX = unitsX - 1;
@@ -1452,7 +1342,7 @@ void TES::UnloadAddonNodes() {
 // sub_1401a8a30  name: TES::UnloadDefaultModels  // src: FO4_PDB (order: between 1401a8650 and 1401aabb0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 98, here 111)
 void TES::UnloadDefaultModels() {
     SKD_FN(1401a8a30);
-    Struct_1401a8a30_refA* refA = (Struct_1401a8a30_refA*)this->preloadedDefaultModels;  // src: GUESS (medium) refcounted object at +0x178
+    QueuedFile* refA = this->preloadedDefaultModels;  // src: GUESS (medium) refcounted object at +0x178
     if (refA) {
         this->preloadedDefaultModels = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)
@@ -1470,7 +1360,7 @@ void TES::UnloadDefaultModels() {
 // Clears and releases the refcounted object pointer at +0x170.
 void TES::UnPreloadForms() {
     SKD_FN(1401a8ca0);
-    Struct_1401a8ca0_p* p = (Struct_1401a8ca0_p*)this->preloadedForms;
+    QueuedFile* p = this->preloadedForms;
     if (p) {
         this->preloadedForms = 0;
         if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
@@ -1529,7 +1419,7 @@ int TES::GetUnusedCachedParticleObject(BSFadeNode* key /* src: GUESS (medium) */
     long long* slotPtr = slots;  // src: GUESS (low) iterator over slots
     if (slotPtr != 0) {
         do {
-            if (*slotPtr != 0 && ((Struct_1401a9080_slotPtr*)(*slotPtr))->parent == 0) {
+            if (*slotPtr != 0 && ((NiAVObject*)(*slotPtr))->parent == 0) {
                 long long* prev = (long long*)slot->fadeNode;  // src: GUESS (medium) value being replaced
                 long long* next = (long long*)slots[i];  // src: GUESS (medium) candidate reference
                 if (prev != next) {
@@ -1573,7 +1463,7 @@ void TES::SetNavMeshInfoMap(void* newValue__p) {
 int TES::AddMultiBoundsToDebugLines(void* ctx__p) {
     SKD_FN(1401a9f10);
     long long unusedArg /* src: GUESS (low) */ = (long long)this;
-    Struct_1401a9f10_ctx* ctx /* src: GUESS (low) */ = (Struct_1401a9f10_ctx*)ctx__p;
+    BSCullingProcess* ctx /* src: GUESS (low) */ = (BSCullingProcess*)ctx__p;
     char Buffer[272];  // src: GUESS (medium) (scratch buffer passed to sprintf_s, cap 0xFF)
     unsigned int roomIndex;  // src: GUESS (medium) (loop index over room array)
     int result = 0;  // src: GUESS (medium) (sprintf_s return value, returned at end)

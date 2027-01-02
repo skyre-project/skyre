@@ -1,18 +1,10 @@
 // name: BSScript::Stack::CopyAssign  // src: GUESS (confidence: medium) (copies two refcounted pointer pairs, releases old values)
 // Copy-assign two refcounted pointer pairs (a1 <- a2), returns a1.
 #include "types/BSScript__Internal__RawFuncCallQuery.h"
+#include "engine_views.h"
 #include "types/BSScript__Stack.h"
 #include <intrin.h>
 struct BSScript__Stack;
-
-namespace {
-// Struct_1414c7f60_srcSecondary: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c7f60_srcSecondary {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414c7f60_srcSecondary) == 0xC, "Struct_1414c7f60_srcSecondary layout");
-}
 
 namespace {
 // Struct_1414c7f60_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -38,7 +30,7 @@ extern "C" char* sub_1414c7f60(Struct_1414c7f60_dst* dst /* src: GUESS (high) */
             operator_delete_sized(dstPrimary, 0xa0);
         }
     }
-    Struct_1414c7f60_srcSecondary* srcSecondary = (Struct_1414c7f60_srcSecondary*)src->secondary;  // src: GUESS (medium)
+    CountedObject* srcSecondary = (CountedObject*)src->secondary;  // src: GUESS (medium)
     BSScript__Internal__RawFuncCallQuery* dstSecondary = (BSScript__Internal__RawFuncCallQuery*)dst->secondary;  // src: GUESS (medium) [retyped dstSecondary -> BSScript__Internal__RawFuncCallQuery: GUESS (confidence: medium), read off the code]
     if ((char*)srcSecondary != (char*)dstSecondary) {
         if (srcSecondary)

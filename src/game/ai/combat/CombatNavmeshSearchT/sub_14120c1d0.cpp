@@ -1,5 +1,6 @@
 // name: CombatNavmeshSearchT::RaycastNavmesh  // src: GUESS (confidence: medium) (walks triangles via edge portals, filters entries, accumulates distance, ends at hit or target)
 // sub_14120c1d0: navmesh raycast / step traversal across triangle edges and portals
+#include <math.h>
 #include "types/CombatNavmeshSearchT.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -8,28 +9,11 @@
 #include "types/_nested.h"
 
 namespace {
-// Struct_14120c1d0_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14120c1d0_tris_h {
-    unsigned char _pad_0[0x6];
-    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_BSNavmesh_triangles_data_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_BSNavmesh_triangles_data_el_2 {
     unsigned char _pad_0[0xC];
     int unk0C;  // 0C
 };
-}
-
-namespace {
-// Struct_14120c1d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14120c1d0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_14120c1d0_data_el) == 0xC, "Struct_14120c1d0_data_el layout");
 }
 
 namespace {
@@ -196,9 +180,9 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
             char* tris = (char*)m->triangles.data;
             long flags = *(long*)&((Struct_BSNavmesh_triangles_data_el_2*)tris)[(size_t)t].unk0C;
             if (_bittest(&flags, (unsigned int)edge)) {
-                unsigned int pIdx = ((unsigned short*)((Struct_14120c1d0_tris_h*)tris)->edgeLinks)[((ptrdiff_t)edge + 8 * (ptrdiff_t)t)];
+                unsigned int pIdx = ((unsigned short*)((clib::BSNavmeshTriangle*)tris)->triangles)[((ptrdiff_t)edge + 8 * (ptrdiff_t)t)];
                 if (pIdx < m->extraEdgeInfo.size) {
-                    portal = (int*)((Struct_14120c1d0_data_el*)m->extraEdgeInfo.data)[(size_t)pIdx].unk00;
+                    portal = (int*)&((clib::BSNavmeshEdgeExtraInfo*)m->extraEdgeInfo.data)[(size_t)pIdx].type;
                 }
             }
         }
@@ -232,7 +216,7 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
                 float dx = hitPos.x - filter->refPos.x;
                 float dy = hitPos.y - filter->refPos.y;
                 float dz = hitPos.z - filter->refPos.z;
-                float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));
+                float dist = sqrtf(dy * dy + dx * dx + dz * dz);
                 float weight = oldState ? filter->mult : 1.0f;
                 filter->state = newState;
                 filter->accumDist = weight * dist + filter->accumDist;

@@ -1,29 +1,10 @@
 // CombatBehaviorTreeManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTreeManager.h
 #include "types/CombatBehaviorTreeManager.h"
+#include "combat_behavior_trees.h"
 #include "global_names.h"  // global names
 // sub_140564db0 -- function-local static getter for the global at DAT_143204950: under the thread-safe-static guard
 // DAT_143204980 zero a few fields, point +0x18 at DAT_1420b3f78 and register the atexit destructor.
-namespace {
-// Struct_140564db0_DAT_143204950: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140564db0_DAT_143204950 {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
-    void* emptyEntry;                        // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    long long entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140564db0_DAT_143204950) == 0x30, "Struct_140564db0_DAT_143204950 layout");
-}
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
-extern "C" void __cdecl _Init_thread_header(int* guard);
-extern "C" void __cdecl _Init_thread_footer(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
-extern "C" void dtor_141790dc0(void);
-extern "C" extern char DAT_143204950[];
-extern "C" extern int DAT_143204980;
-extern "C" extern char DAT_1420b3f78[];
 namespace {
 // Struct_1408748a0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408748a0_cur {
@@ -32,8 +13,6 @@ struct Struct_1408748a0_cur {
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408748a0_cur) == 0x18, "Struct_1408748a0_cur layout");
-}
-namespace {
 }
 // Walks a 0x18-stride entry table at a1+0x28 (count at a1+0xC), calling sub_140874030 on each entry whose +0x10 is non-null; returns the table end pointer.
 namespace {
@@ -45,8 +24,6 @@ struct Struct_140874950_cursor {
 };
 static_assert(sizeof(Struct_140874950_cursor) == 0x18, "Struct_140874950_cursor layout");
 }
-namespace {
-}
 extern "C" bool CombatBehaviorTree_ValidateTree(void*);
 
 // sub_140564db0  name: CombatBehaviorTreeManager::func  // src: COMMONLIB (CommonLibSSE-po3)
@@ -55,19 +32,7 @@ extern "C" bool CombatBehaviorTree_ValidateTree(void*);
 // static
 void* CombatBehaviorTreeManager::func() {
     SKD_FN(140564db0);
-    if (CombatBehaviorTree_ctor_guard > _Init_thread_epoch) {
-        _Init_thread_header(&CombatBehaviorTree_ctor_guard);
-        if (CombatBehaviorTree_ctor_guard == -1) {
-            *(long long*)((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk0C = 0;
-            ((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk14 = 0;
-            ((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->emptyEntry = CombatBehaviorTree_ctor_static_data;
-            ((Struct_140564db0_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->entries = 0;
-            atexit(dtor_141790dc0);
-            _Init_thread_footer(&CombatBehaviorTree_ctor_guard);
-            return g_CombatBehaviorTreeManager_func_data;
-        }
-    }
-    return g_CombatBehaviorTreeManager_func_data;
+    return GetCombatBehaviorTrees();
 }
 
 // sub_1408748a0  name: CombatBehaviorTreeManager::InitializeTrees  // src: FO4_PDB (CombatBehaviorTreeManager::InitializeTrees, Diaphora partial match (Local affinity, ratio 0.763), agrees with candidate rank 1)

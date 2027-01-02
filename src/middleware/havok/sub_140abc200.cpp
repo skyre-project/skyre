@@ -1,5 +1,6 @@
 // name: hkFreeList::_freeBlocks  // src: HAVOK_SDK (called from a matched function 0.835; the same declaration in the 2010.2.0-r1 x86 libraries; declared int hkFreeList::_freeBlocks(hkFreeList::Block *))
 // sub_140abc200: walk node list, subtract node size from list+0x60/+0x68, dispatch vcalls, return count.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkFreeList.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkFreeList__Block.h"

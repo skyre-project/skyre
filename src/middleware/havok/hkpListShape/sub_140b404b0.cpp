@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Visits callback slots (bitmask over 0x100 entries), dispatching each to a handler; writes bool result to a2 and returns a2.
 #include "types/hkpListShape.h"
+#include "types/hkpShapeRayCastOutput.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -24,72 +27,19 @@ struct Struct_140b404b0_a3 {
 static_assert(sizeof(Struct_140b404b0_a3) == 0x30, "Struct_140b404b0_a3 layout");
 }
 
-namespace {
-// Struct_140b404b0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b404b0_a4 {
-    unsigned char _pad_0[0x40];
-    int shapeKeyIndex;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b404b0_a4) == 0x44, "Struct_140b404b0_a4 layout");
-}
-
-namespace {
-// Struct_140b404b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b404b0_cur {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b404b0_cur) == 0x18, "Struct_140b404b0_cur layout");
-}
-
-namespace {
-// Struct_140b404b0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b404b0_cur2 {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b404b0_cur2) == 0x18, "Struct_140b404b0_cur2 layout");
-}
-
-namespace {
-// Struct_140b404b0_tl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b404b0_tl {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b404b0_tl) == 0x20, "Struct_140b404b0_tl layout");
-}
-
-namespace {
-// Struct_140b404b0_tl2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b404b0_tl2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b404b0_tl2) == 0x20, "Struct_140b404b0_tl2 layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419eb120[];
 extern "C" char DAT_1419c09c0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medium) */, Struct_140b404b0_a3* object /* src: GUESS (low) */, Struct_140b404b0_a4* castCtx /* src: GUESS (medium) */) {
-    Struct_140b404b0_tl* tl = (Struct_140b404b0_tl*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b404b0_cur* cur = (Struct_140b404b0_cur*)tl->timerCursor;
-    if ((unsigned long long)cur < tl->timerEnd) {
-        cur->label = str_TtrcList;
+extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medium) */, Struct_140b404b0_a3* object /* src: GUESS (low) */, hkpShapeRayCastOutput* castCtx /* src: GUESS (medium) */) {
+    hkMonitorStream* tl = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tl->end;
+    if ((unsigned long long)cur < ((unsigned long long)tl->capacityMinusPadding)) {
+        cur->name = str_TtrcList;
         unsigned long long t = __rdtsc();
         cur->timeStamp = (unsigned int)t;
-        tl->timerCursor = (unsigned long long)&cur->unk10;
+        tl->end = (char *)(unsigned long long)&cur->next;
     }
     ++castCtx->shapeKeyIndex;
     unsigned hitKey = 0xFFFFFFFFu;
@@ -134,13 +84,13 @@ extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medi
     --castCtx->shapeKeyIndex;
     if (hitKey != 0xFFFFFFFFu)
         *&((unsigned*)(((Struct_140b404b0_self*)castCtx)->shapeContainer))[(long long)castCtx->shapeKeyIndex] = hitKey;
-    Struct_140b404b0_tl2* tl2 = (Struct_140b404b0_tl2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b404b0_cur2* cur2 = (Struct_140b404b0_cur2*)tl2->timerCursor;
-    if ((unsigned long long)cur2 < tl2->timerEnd) {
-        cur2->label = str_Et;
+    hkMonitorStream* tl2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tl2->end;
+    if ((unsigned long long)cur2 < ((unsigned long long)tl2->capacityMinusPadding)) {
+        cur2->name = str_Et;
         unsigned long long t2 = __rdtsc();
         cur2->timeStamp = (unsigned int)t2;
-        tl2->timerCursor = (unsigned long long)&cur2->unk10;
+        tl2->end = (char *)(unsigned long long)&cur2->next;
     }
     *out = (hitKey != 0xFFFFFFFFu);
     return out;

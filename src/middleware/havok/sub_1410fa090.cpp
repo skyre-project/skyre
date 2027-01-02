@@ -1,6 +1,7 @@
 // name: hkgpConvexHullImpl::build  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.250, 4 matched callees agree; declared int hkgpConvexHullImpl::build(hkVector4 const *,int,bool,hkgpConvexHullImpl const *))
 // sub_1410fa090: hkgpConvexHull::build
 #include "types/hkError.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/Struct_1410f67e0.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -13,16 +14,6 @@ struct Struct_1410fa090_pos {
     unsigned char _pad_0[0xC];
     unsigned int taggedIndex;  // 0C  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_1410fa090_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410fa090_DAT_1420bce08 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410fa090_DAT_1420bce08) == 0x28, "Struct_1410fa090_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -150,7 +141,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
         int ret = sub_1410fa090(hull, (__m128*)tempArr.data, cmpLess, isFlat, source);
         tempArr.size = 0;
         if (tempArr.capacityAndFlags >= 0) {
-            (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc,
                 tempArr.data,
                 (tempArr.capacityAndFlags & 0x3FFFFFFF) << 4);
@@ -407,7 +398,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
         if (curDim == 0) {
             PoolBlock* blk = (PoolBlock*)hull->vertexPages;
             if (!blk || !blk->freeList) {
-                blk = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
+                blk = (PoolBlock*)(*(void*(__fastcall**)(void***, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->blockAlloc)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
                 for (int i = 31; i >= 0; --i) {
                     blk->nodes[i].next = fl;
@@ -492,7 +483,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
 
             PoolBlock* blk1 = (PoolBlock*)hull->vertexPages;
             if (!blk1 || !blk1->freeList) {
-                blk1 = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
+                blk1 = (PoolBlock*)(*(void*(__fastcall**)(void***, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->blockAlloc)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
                 for (int i = 31; i >= 0; --i) {
                     blk1->nodes[i].next = fl;
@@ -526,7 +517,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
 
             PoolBlock* blk2 = (PoolBlock*)hull->vertexPages;
             if (!blk2 || !blk2->freeList) {
-                blk2 = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
+                blk2 = (PoolBlock*)(*(void*(__fastcall**)(void***, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->blockAlloc)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
                 for (int i = 31; i >= 0; --i) {
                     blk2->nodes[i].next = fl;
@@ -759,7 +750,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
                 for (int i = 0; i < vtxArr->size; ++i) {
                     PoolBlock* blk = (PoolBlock*)hull->vertexPages;
                     if (!blk || !blk->freeList) {
-                        blk = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
+                        blk = (PoolBlock*)(*(void*(__fastcall**)(void***, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->blockAlloc)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                         PoolNode* fl = nullptr;
                         for (int j = 31; j >= 0; --j) {
                             blk->nodes[j].next = fl;
@@ -806,7 +797,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m1
 
             hullArr.size = 0;
             if (hullArr.capacityAndFlags >= 0) {
-                (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc,
                     hullArr.data,
                     (hullArr.capacityAndFlags & 0x3FFFFFFF) << 6);

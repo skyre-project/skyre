@@ -149,7 +149,6 @@ unsigned int MagicItemData::GetFavorite() {
 }
 
 // sub_1409551d0  name: MagicItemData::MagicItemData  // src: GUESS (confidence: high) (sets vftable and zeroes fields, returns self, then pushes text/count/equipState/favorite members to )
-// sub_1409551d0: MagicItemData constructor
 MagicItemData* MagicItemData::Construct(void** movieSlot /* src: GUESS (medium) */, SpellItem* owner /* src: GUESS (low) */) {
     SKD_FN(1409551d0);
     MagicItemData_1409551d0* self = (MagicItemData_1409551d0*)this;
@@ -196,7 +195,6 @@ MagicItemData* MagicItemData::Construct(void** movieSlot /* src: GUESS (medium) 
 }
 
 // sub_140955a50  name: MagicItemData::~MagicItemData  // src: GUESS (confidence: low) (releases GFxValue at +0x20 via ObjectRelease when flagged, sets vptr, tail-calls base dtor at +8)
-// MagicItemData-like dtor: conditional release of member at +0x20, set vptr, tail-call base dtor at +8.
 void MagicItemData::Destruct() {
     SKD_FN(140955a50);
     // flag 0x40 marks the member at +0x20 as owned, so it is released first
@@ -209,7 +207,7 @@ void MagicItemData::Destruct() {
 }
 
 // sub_1409565b0  name: MagicItemData::~MagicItemData  // src: COMMONLIB (vtable slot 0x0: virtual ~MagicItemData())
-// sub_1409565b0: MagicItemData scalar deleting-style ctor/dtor; optional free(size 0x20) when flags&1.
+// sub_1409565b0: Destroys the object; the caller's flag says whether its memory is freed too.
 MagicItemData* MagicItemData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409565b0);
     MagicItemData* self /* src: GUESS (high) */ = this;

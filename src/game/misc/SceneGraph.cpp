@@ -1,6 +1,7 @@
 // SceneGraph: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SceneGraph.h
 #include "types/Sky.h"
+#include "types/BGSTerrainManager.h"
 #include "types/TES.h"
 #include "types/SceneGraph.h"
 #include "types/BSSceneGraph.h"
@@ -10,13 +11,6 @@
 #include "types/TESWorldSpace.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140665740_child: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140665740_child {
-    unsigned char _pad_0[0x10];
-    unsigned long long rootNode;  // 10  src: GUESS (low) (field of BGSTerrainManager)
-};
-}
 struct BGSTerrainManager;
 struct BSSceneGraph;
 struct NiCamera;
@@ -84,7 +78,7 @@ float SceneGraph::GetFarDistance() {
     bool isEmpty = false;  // src: GUESS (low) child list is empty
     if (sceneRoot && TES_GetWorldSpace(sceneRoot)) {
         TESWorldSpace* child = TES_GetWorldSpace(g_tes);  // src: GUESS (low)
-        if (!((Struct_140665740_child*)(TESWorldSpace_GetTerrainManager(child)))->rootNode)
+        if (!TESWorldSpace_GetTerrainManager(child)->rootNode)
             isEmpty = true;
     }
     if (isEmpty) {
@@ -111,7 +105,7 @@ float SceneGraph::GetFarDistance() {
 }
 
 // sub_140665840  name: SceneGraph::~SceneGraph  // src: COMMONLIB (vtable slot 0x0: ~SceneGraph() override)
-// sub_140665840: SceneGraph scalar deleting destructor (vtable store, base dtor, conditional delete of 0x150 bytes).
+// sub_140665840: Destroys the object; the caller's flag says whether its memory is freed too.
 SceneGraph* SceneGraph::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140665840);
     *((void**)this) = SceneGraph_vftable;

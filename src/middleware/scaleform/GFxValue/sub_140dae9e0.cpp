@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dae9e0: constructs the object at a1 from ctx a2 and ref a3, then runs two vfunc dispatches and a two-element cleanup loop.
 #include "types/GASPointObject.h"
+#include "types/GASObject.h"
 #include "types/GASEnvironment.h"
 #include "global_names.h"
 
-namespace {
-// Struct_140dae9e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dae9e0_a3 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dae9e0_a3) == 0x28, "Struct_140dae9e0_a3 layout");
-}
 extern "C" char DAT_141a327d8[];
 extern "C" char DAT_141a32820[];
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -20,7 +13,7 @@ extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
-extern "C" void** sub_140dae9e0(GASPointObject* self, GASEnvironment* environment /* src: GUESS (medium) */, Struct_140dae9e0_a3* sourceObject /* src: GUESS (medium) */) {
+extern "C" void** sub_140dae9e0(GASPointObject* self, GASEnvironment* environment /* src: GUESS (medium) */, GASObject* sourceObject /* src: GUESS (medium) */) {
     struct Pair {
         char a[32];
         char b[32];
@@ -33,7 +26,7 @@ extern "C" void** sub_140dae9e0(GASPointObject* self, GASEnvironment* environmen
     self->objectInterface = GASPointObject_vftable_GASObjectInterface;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*stringContext, 0xe);
     GASObject_Set_proto(&self->objectInterface, stringContext, (char*)protoObj);
-    char* obj = (char*)&sourceObject->objectInterface;
+    char* obj = (char*)&sourceObject->objectInterfaceVtable;
     p.a[0] = 0;
     p.b[0] = 0;
     (*(void (**)(char*, long long*, long long, char*))(*(char**)obj + 0x58))(obj, stringContext, *stringContext + 0x418, p.a);

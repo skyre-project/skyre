@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e199b0: creates and initializes Scaleform resource key and resource node records
 #include "types/GString__DataDesc.h"
+#include "engine_views.h"
 #include "types/GFxResourceWeakLib.h"
 #include "types/GFxFontProvider.h"
 #include "types/GFxFontResource.h"
@@ -9,15 +10,6 @@
 #include <intrin.h>
 #include "types/GFxResourceKey.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140e199b0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e199b0_v24 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e199b0_v24) == 0xC, "Struct_140e199b0_v24 layout");
-}
 
 namespace {
 // Struct_140e199b0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -163,7 +155,7 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
             if (refObj)
                 RefCountImpl_Release(refObj);
             pres->sourceFont = unk18;
-            Struct_140e199b0_v24* exportFont = (Struct_140e199b0_v24*)(*(char* (**)(char*))(*(char**)unk18 + 8))(unk18);
+            CountedObject* exportFont = (CountedObject*)(*(char* (**)(char*))(*(char**)unk18 + 8))(unk18);
             if (exportFont)
                 ++exportFont->refCount;
             void* unk20 = pres->exportFont;

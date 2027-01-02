@@ -2,6 +2,8 @@
 // Layout: types/BGSSaveLoadStatsMap.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadStatsMap.cpp.
 #include "types/TESDataHandler.h"
+#include "engine_views.h"
+#include "types/BSFile.h"
 #include "crt_bounded_copy.h"
 #include "scatter_table_erase.h"
 #include "types/BGSSaveLoadGame.h"
@@ -23,6 +25,7 @@
 #include "types/Struct_1406397e0.h"
 #include "types/FormSaveRecord.h"
 #include "types/ScrapHeap.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct ScrapHeap;
 struct TESDataHandler;
@@ -211,24 +214,6 @@ __forceinline void MeasureGlobalData(BGSSaveLoadStatsMap* self, SaveBuffer& buff
     }
 }
 }
-namespace {
-// Struct_1406339a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406339a0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406339a0_obj) == 0x10, "Struct_1406339a0_obj layout");
-}
-namespace {
-// Struct_1406339a0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406339a0_ptr {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406339a0_ptr) == 0xC, "Struct_1406339a0_ptr layout");
-}
-// Opaque_1406339a0_a1: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406339a0_a1;
 struct BGSSaveLoadManager;
 struct Container;
 struct BGSSaveGameBuffer;
@@ -345,9 +330,6 @@ struct Struct_140634210_curEntry {
 };
 static_assert(sizeof(Struct_140634210_curEntry) == 0x28, "Struct_140634210_curEntry layout");
 }
-namespace {
-struct Struct_140634210_slotPtr;
-}
 // Opaque_140634210_subObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140634210_subObj;
 namespace {
@@ -364,15 +346,6 @@ struct Struct_140634210_inner {
     Struct_140634210_inner_unk00* unk00;  // 00
 };
 static_assert(sizeof(Struct_140634210_inner) == 0x8, "Struct_140634210_inner layout");
-}
-namespace {
-// Struct_140634210_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140634210_slotPtr {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned char stats[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_140634210_slotPtr* next;    // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140634210_slotPtr) == 0x28, "Struct_140634210_slotPtr layout");
 }
 namespace {
 // Struct_140634210_curGroup: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -447,7 +420,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned n);  // 140ce0f40
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417efb40;
@@ -547,19 +519,6 @@ struct ZStr {
     char rest[0x10];                    // +0x48
 };
 }
-namespace {
-struct Struct_140635b60_target;
-}
-namespace {
-// Struct_140635b60_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140635b60_target {
-    unsigned char _pad_0[0x8];
-    int absoluteCurrentPos;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0xC];
-    void* writeFn;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140635b60_target) == 0x20, "Struct_140635b60_target layout");
-}
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -587,7 +546,7 @@ struct ListNode {
 // Forms from the master file are loaded again from it first, so that the measure starts from the form as the file has it.
 void BGSSaveLoadStatsMap::BuildStatsMap() {
     SKD_FN(140633c40);
-    BGSSaveLoadStatsMap* self /* src: GUESS (high) */ = (BGSSaveLoadStatsMap*)this;
+    BGSSaveLoadStatsMap* self /* src: GUESS (high) */ = this;
     SaveBuffer buffer;  // src: GUESS (high)
     if (self->outputStats & 1) {
         struct {
@@ -632,7 +591,7 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* saveFlags
     buf.form28 = form;
     BGSSaveLoadInitialData_SaveInitialData(&buf, form, saveKind);
     (*(const TESForm_vtbl**)(form))->SaveGame(form, &buf);
-    unsigned int compressedSize = BGSSaveLoadStatsMap_GetCompressedSize(((Opaque_1406339a0_a1*)this), (char*)&buf);
+    unsigned int compressedSize = BGSSaveLoadStatsMap_GetCompressedSize(this, (char*)&buf);
     unsigned char unk20 = buf.unk20;
     unsigned int unk14 = buf.unk14;
     unsigned int reloadedFormType = form->formType;
@@ -655,8 +614,8 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* saveFlags
             if (_bittest((const long*)&ecx, 26) && (ecx & 0x3F00000u) == tag) {
                 _bittestandreset((long*)&ecx, 26);
                 entry->bits = ecx;
-                ((Struct_1406339a0_ptr*)entry->ptr)->refCount &= 0x3FFu;
-                Struct_1406339a0_obj* obj = (Struct_1406339a0_obj*)entry->ptr;
+                (*(unsigned int*)&((CountedObject*)entry->ptr)->refCount) &= 0x3FFu;
+                CountedObject* obj = (CountedObject*)entry->ptr;
                 if (obj) {
                     entry->ptr = nullptr;
                     if (((_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1) & 0x3FF) == 0) {
@@ -857,20 +816,10 @@ void BGSSaveLoadStatsMap::OutputStats() {
                             entry.flags = 0;
                             entry.pad14 = 0;
 
-                            unsigned int hashOut = 0;
-                            BSCRC32_CRC_8Bytes(&hashOut, (unsigned long long)baseForm);
-                            if (baseTable.entries) {
-                                Struct_140634210_slotPtr* slotPtr = (Struct_140634210_slotPtr*)(baseTable.entries + 0x28ULL * (hashOut & (baseTable.cap - 1)));
-                                if (slotPtr->next) {
-                                    while (slotPtr->key != baseForm) {
-                                        slotPtr = slotPtr->next;
-                                        if (slotPtr == baseTable.sentinel)
-                                            goto insert_base;
-                                    }
-                                    memcpy(&entry, &slotPtr->stats, 0x18);
-                                }
+                            hash_map::Bytes<24> value;
+                            if (hash_map::TableOf<uint64_t, hash_map::Bytes<24>>(baseTable).Find((unsigned long long)baseForm, value)) {
+                                memcpy(&entry, &value, 0x18);
                             }
-                        insert_base:
                             entry.count += 1;
                             entry.size += (unsigned int)item->size;
                             entry.flags |= item->changeFlags;
@@ -1380,14 +1329,14 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
 void BGSSaveLoadStatsMap::WriteFile_140635b60(const char* s) {
     SKD_FN(140635b60);
     BGSSaveLoadStatsMap* self = this;
-    Struct_140635b60_target* target = (Struct_140635b60_target*)self->file;  // src: GUESS (low) (object at self+0x30, no header shown)
+    BSFile* target = (BSFile*)self->file;  // src: GUESS (low) (object at self+0x30, no header shown)
     if (target) {
         u64 len = -1;  // src: GUESS (medium) (strlen loop, unsigned counter) [retyped len -> u64: GUESS (confidence: low), read off the code]
         do
             ++len;
         while (s[len]);
         int flag = 1;  // src: GUESS (low) (passed by pointer to callee, value 1)
-        target->absoluteCurrentPos += (((int (*)(char*, const char*, unsigned int, int*, int))target->writeFn))((char*)target, s, len, &flag, 1);
+        (*(int*)&target->_absoluteCurrentPos) += (((int (*)(char*, const char*, unsigned int, int*, int))target->_writeFn))((char*)target, s, len, &flag, 1);
     }
 }
 

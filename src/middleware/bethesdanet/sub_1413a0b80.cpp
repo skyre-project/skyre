@@ -1,17 +1,10 @@
 // name: bnet::Wallet::PurchaseRequest::PurchaseRequest_1413a0b80  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141b018b0 and stores the arguments; class from the error texts of its answer handler)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "bnet_request_object.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"
 
-namespace {
-// Struct_1413a0b80_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413a0b80_rc {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413a0b80_rc) == 0xC, "Struct_1413a0b80_rc layout");
-}
 // sub_1413a0b80: builds the /mtx/purchase request object (init, Accept header, body copy, release of input refs).
 extern "C" char DAT_141afa730[];
 extern "C" char DAT_141b017b0[];
@@ -60,10 +53,10 @@ extern "C" void* sub_1413a0b80(bnet::JsonRequest* self, SP* object /* src: GUESS
     SP sessionToken;
     sessionToken.p = 0;
     sessionToken.rc = 0;
-    Struct_1413a0b80_rc* rc = (Struct_1413a0b80_rc*)object->rc;
+    CountedObject* rc = (CountedObject*)object->rc;
     if (rc) {
         _InterlockedIncrement((volatile long*)&rc->refCount);
-        rc = (Struct_1413a0b80_rc*)object->rc;
+        rc = (CountedObject*)object->rc;
     }
     sessionToken.p = object->p;
     sessionToken.rc = rc;
@@ -74,10 +67,10 @@ extern "C" void* sub_1413a0b80(bnet::JsonRequest* self, SP* object /* src: GUESS
     SP copy;
     copy.p = 0;
     copy.rc = 0;
-    rc = (Struct_1413a0b80_rc*)object->rc;
+    rc = (CountedObject*)object->rc;
     if (rc) {
         _InterlockedIncrement((volatile long*)&rc->refCount);
-        rc = (Struct_1413a0b80_rc*)object->rc;
+        rc = (CountedObject*)object->rc;
     }
     copy.p = object->p;
     copy.rc = rc;

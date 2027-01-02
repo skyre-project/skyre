@@ -1,5 +1,6 @@
 // name: QuickSortEntries  // src: GUESS (confidence: medium) (recursive partition sort on 32-byte records keyed by float at +0x18, flag at +0x1C)
 #include "types/SubtitleManager.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_140984aa0_base: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -8,17 +9,6 @@ struct Struct_140984aa0_base {
     float sortKey;                        // 18  src: GUESS (medium)
     unsigned char isPriority;                // 1C  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140984aa0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140984aa0_list {
-    long long entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140984aa0_list) == 0x18, "Struct_140984aa0_list layout");
 }
 
 namespace {
@@ -32,10 +22,10 @@ struct Struct_140984aa0_cur {
 static_assert(sizeof(Struct_140984aa0_cur) == 0x20, "Struct_140984aa0_cur layout");
 }
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 140ce0f40
-extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (medium) */, SubtitleManager* unusedCtx /* src: GUESS (low) */, unsigned first /* src: GUESS (medium) */, unsigned last /* src: GUESS (medium) */);
+extern "C" long long sub_140984aa0(clib::BSTArray<void>* list /* src: GUESS (medium) */, SubtitleManager* unusedCtx /* src: GUESS (low) */, unsigned first /* src: GUESS (medium) */, unsigned last /* src: GUESS (medium) */);
 
 // Recursive quicksort over 32-byte records: float key at +0x18, flag byte at +0x1C.
-extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (low) */, SubtitleManager* unusedCtx /* src: GUESS (low) */, unsigned first /* src: GUESS (low) */, unsigned last /* src: GUESS (low) */) {
+extern "C" long long sub_140984aa0(clib::BSTArray<void>* list /* src: GUESS (low) */, SubtitleManager* unusedCtx /* src: GUESS (low) */, unsigned first /* src: GUESS (low) */, unsigned last /* src: GUESS (low) */) {
     long long result = 0;
     char pivotSave[32];  // src: GUESS (medium)  // holds the pivot record during the partition swap
     char swapTmp[32];  // src: GUESS (medium)  // scratch record for MemSwapViaTemp
@@ -51,14 +41,14 @@ extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (lo
         return result;
     lo = first;
     do {
-        base = (char*)list->entries;
+        base = (char*)list->data;
         i = lo;
         j = last;
         loOffset = 0x20LL * lo;
         if (lo >= last)
             goto LABEL_14;
     LABEL_4:
-        data = (char*)list->entries;
+        data = (char*)list->data;
         do {
             pivotFlag = ((Struct_140984aa0_base*)((char*)base + loOffset))->isPriority;
             pivot = &((Struct_140984aa0_cur*)data)[j];
@@ -93,12 +83,12 @@ extern "C" long long sub_140984aa0(Struct_140984aa0_list* list /* src: GUESS (lo
             --j;
         } while (i < j);
     LABEL_13:
-        base = (char*)list->entries;
+        base = (char*)list->data;
     LABEL_14:
         MemSwapViaTemp(loOffset + base, base + 0x20LL * j, pivotSave, 0x20u);
         if (j)
             sub_140984aa0(list, unusedCtx, lo, j - 1);  // src: GUESS (low)
-        result = (unsigned)(list->entryCount - 1);  // count at list+0x10, minus one
+        result = (unsigned)((int)list->size - 1);  // count at list+0x10, minus one
         if (j >= (unsigned)result)
             break;
         lo = j + 1;

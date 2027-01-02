@@ -2,6 +2,7 @@
 // Walks a 0x18-stride entry array at self+0x20, releases each entry's refcounted children, then optionally resets the container.
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -58,24 +59,11 @@ struct Struct_1404d1ce0_item {
 static_assert(sizeof(Struct_1404d1ce0_item) == 0x30, "Struct_1404d1ce0_item layout");
 }
 
-namespace {
-// Struct_1404d1ce0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404d1ce0_self {
-    unsigned char _pad_0[0x4];
-    int capacity;                          // 04  src: GUESS (medium)
-    int freeCount;                          // 08  src: GUESS (low)
-    int freeIndex;                          // 0C  src: GUESS (low)
-    unsigned char _pad_10[0x10];
-    long long entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404d1ce0_self) == 0x28, "Struct_1404d1ce0_self layout");
-}
-
 extern "C" void sub_1411e6410(BSNavmesh* p);
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
 
-extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) throw(...) {
-    long long entries = self->entries;  // src: GUESS (medium)
+extern "C" long long sub_1404d1ce0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) throw(...) {
+    long long entries = (long long)self->entries;  // src: GUESS (medium)
     if (entries) {
         int count = self->capacity;  // src: GUESS (medium)
         if (count) {
@@ -116,17 +104,17 @@ extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (me
             count = self->capacity;
         }
         if (freeArray) {
-            long long oldEntries = self->entries;  // src: GUESS (medium)
+            long long oldEntries = (long long)self->entries;  // src: GUESS (medium)
             FreeGameBlock((void*)oldEntries);
             self->capacity = 0;
             self->entries = 0;
             count = 0;
         }
-        self->freeCount = count;
-        self->freeIndex = count;
+        self->free = count;
+        self->good = count;
     } else {
         *(long long*)&self->capacity = 0;
-        self->freeIndex = 0;
+        self->good = 0;
     }
     return entries;  // src: GUESS (low)
 }

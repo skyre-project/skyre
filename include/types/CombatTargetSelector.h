@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/CombatObject.h"
 
+struct CombatController;
 struct BGSLoadGameBuffer;
 struct BGSSaveGameBuffer;
 struct CombatTargetSelector;
@@ -39,7 +40,7 @@ struct CombatTargetSelector : public CombatObject {
 
     // flat union member was: const CombatTargetSelector_vtbl* vtbl;        // classhdr: vtable access
 
-    void* combatController;                   // 10  // src: FO4_PDB +0x10 (old: unk10)
+    CombatController* combatController;       // 10  // src: FO4_PDB +0x10 (old: unk10)  // type src: FO4_PDB
     uint32_t target;                          // 18  std::uint32_t  // src: FO4_PDB +0x18 (old: refHandle)
     uint32_t priority;                        // 1C  std::uint32_t  // src: FO4_PDB +0x1C (old: unk1C)
     uint32_t flags;                           // 20  std::uint32_t  // src: FO4_PDB +0x20 (old: unk20)
@@ -47,7 +48,7 @@ struct CombatTargetSelector : public CombatObject {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) CombatTargetSelector* Construct(long long target /* src: GUESS (medium) */, int aePriority /* name src: FO4_PDB */);           // sub_140861ce0
-    SKD_METHOD void** Destruct();                       // sub_140861d50
+    __declspec(noinline) void** Destruct() noexcept;                       // sub_140861d50
     __declspec(noinline) unsigned GetTypeId();                    // sub_140861f40
     __declspec(noinline) CombatTargetSelector* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140862b70
 };

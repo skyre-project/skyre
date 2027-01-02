@@ -5,6 +5,7 @@
 // converted operand.  Types: 0/1/0xa undefined-like, 2 bool, 3 number, 4 int, 5 string node, 6/8/0xb object-like
 // (mask 0x940), 7 character/weak ref.
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -18,15 +19,6 @@ struct Struct_140d0d0d0_v17 {
 static_assert(sizeof(Struct_140d0d0d0_v17) == 0x18, "Struct_140d0d0d0_v17 layout");
 }
 
-namespace {
-// Struct_140d0d0d0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0d0d0_v18 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d0d0d0_v18) == 0x18, "Struct_140d0d0d0_v18 layout");
-}
 extern "C" double GASValue_ToNumber(void* v, char* env);  // 140d0e090
 extern "C" unsigned int GASValue_ToInt32(void* a1, char* env);  // 140d0dfc0
 extern "C" long long* GASValue_ToStringImpl(void* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
@@ -121,13 +113,13 @@ extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environme
             long long otherText;
             GASValue_ToStringImpl(object, &otherText, (long long)environment, -1, 0);
             Struct_140d0d0d0_v17* unk08 = (Struct_140d0d0d0_v17*)(long long)self->payload;
-            Struct_140d0d0d0_v18* otherNode = (Struct_140d0d0d0_v18*)otherText;
+            GASStringNode* otherNode = (GASStringNode*)otherText;
             int unk10 = unk08->refCount;
             bool result = (char*)unk08 == (char*)otherNode;
             unk08->refCount = unk10;
             if (!unk10)
                 GASStringNode_ReleaseNode(unk08);
-            if (--otherNode->refCount == 0)
+            if (--otherNode->RefCount == 0)
                 GASStringNode_ReleaseNode(otherNode);
             return result;
         }

@@ -29,7 +29,7 @@ __forceinline bool test_bit(uint32_t v, unsigned shift) {
 }
 
 // sub_1405e5250  name: CheckLineOfSightFilterMisc::`scalar deleting destructor'  // src: LE_MAP (??_GCheckLineOfSightFilterMisc@@UAEPAXI@Z, matched by vtable slot 0x0 of CheckLineOfSightFilterMisc)
-// Scalar deleting dtor for BSPathing::CheckLineOfSightFilter: set vtable, free if flag bit0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CheckLineOfSightFilterMisc* CheckLineOfSightFilterMisc::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e5250);
     *(void**)this = BSPathing_CheckLineOfSightFilter_vftable;

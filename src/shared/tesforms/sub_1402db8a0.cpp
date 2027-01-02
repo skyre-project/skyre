@@ -1,6 +1,7 @@
 // name: TESObjectCELL::ClearReferenceParentCellsIterate  // src: COMMUNITY (CrashLogger; the code agrees: visits cell references with callback that sets parent cell null)
 // Walks the 16-byte-entry table at a1+0x20, refcounts each live entry, forwards it through sub_1402dc620 and a scrap-array insert.
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -51,17 +52,6 @@ static_assert(sizeof(Struct_1402db8a0_scrapOwner) == 0x20, "Struct_1402db8a0_scr
 }
 
 namespace {
-// Struct_1402db8a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402db8a0_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    long long tableBase;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402db8a0_self) == 0x28, "Struct_1402db8a0_self layout");
-}
-
-namespace {
 // Struct_1402db8a0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402db8a0_ctx {
     void* shouldCollect;                        // 00  src: GUESS (low)
@@ -96,11 +86,11 @@ struct Held {
 };
 }
 
-extern "C" __int64 sub_1402db8a0(Struct_1402db8a0_self* self /* src: GUESS (medium) */, s64* ctxPtr /* src: GUESS (low) */) {
+extern "C" __int64 sub_1402db8a0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, s64* ctxPtr /* src: GUESS (low) */) {
     unsigned __int64 endAddr = 0;  // src: GUESS (medium) table end, base + count * 16
     __int64* cur = 0;  // src: GUESS (medium) current entry cursor
     __int64* end = 0;  // src: GUESS (medium) one past last entry
-    __int64 tableBase = self->tableBase;  // src: GUESS (high) table pointer at +0x20
+    __int64 tableBase = (long long)self->entries;  // src: GUESS (high) table pointer at +0x20
     if (tableBase) {
         endAddr = tableBase + 0x10 * self->capacity;
         char found = 0;  // src: GUESS (medium) set once a live entry is seen

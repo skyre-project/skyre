@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkgpConvexHull.h"
 
 namespace {
 // BuildConfig of the hull data, copied as a whole and handed to build; src: SHAPE (16 bytes copied with movups)
@@ -38,11 +39,6 @@ static_assert(offsetof(Struct_1410f1bd0_hullData, hasIndices) == 0x1C6, "hasIndi
 static_assert(sizeof(Struct_1410f1bd0_hullData) == 0x1C8, "Struct_1410f1bd0_hullData layout");
 
 // hkgpConvexHull, the part used here; src: SHAPE
-struct Struct_1410f1bd0_hull {
-    unsigned char _pad_0[0x10];
-    Struct_1410f1bd0_hullData* data;  // 10
-};
-static_assert(sizeof(Struct_1410f1bd0_hull) == 0x18, "Struct_1410f1bd0_hull layout");
 
 // hkArray<hkVector4>; src: SHAPE (data, size, capacity with flags; 0x80000000 = do not free)
 struct Struct_1410f1bd0_points {
@@ -78,22 +74,22 @@ extern "C" void* hkErrStream_ctor(Struct_1410f1bd0_errStream* self, char* buffer
 extern "C" bool* hkVector4_isNormalized3(const __m128* vector, bool* result, float tolerance);  // 140aa7540
 extern "C" void hkOstream_dtor_aeed0(Struct_1410f1bd0_errStream* self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(Struct_1410f1bd0_errStream* self, const char* text);  // 140aaf000
-extern "C" int hkgpConvexHull_build_f1130(Struct_1410f1bd0_hull* self, const Struct_1410f1bd0_strided* points, const Struct_1410f1bd0_config* config);  // 1410f1130
-extern "C" long long hkgpConvexHull_buildIndices(Struct_1410f1bd0_hull* self, float tolerance, bool flag);  // 1410f2f40
-extern "C" int sub_1410f2fa0(Struct_1410f1bd0_hull* self);
-extern "C" int hkgpConvexHull_getDimensions(Struct_1410f1bd0_hull* self);  // 1410f3230
-extern "C" const __m128* hkgpConvexHull_getProjectionPlane(Struct_1410f1bd0_hull* self);  // 1410f34d0
-extern "C" int hkgpConvexHull_getNumVertices(Struct_1410f1bd0_hull* self);  // 1410f36b0
-extern "C" Opaque_1410f1bd0_hullVertex* hkgpConvexHull_getFirstVertex(Struct_1410f1bd0_hull* self);  // 1410f36c0
-extern "C" Opaque_1410f1bd0_hullVertex* hkgpConvexHull_getNext_f37b0(Struct_1410f1bd0_hull* self, Opaque_1410f1bd0_hullVertex* vertex);  // 1410f37b0
-extern "C" const __m128* hkgpConvexHull_getSourcePosition(Struct_1410f1bd0_hull* self, Opaque_1410f1bd0_hullVertex* vertex);  // 1410f3810
-extern "C" int hkgpConvexHull_getNumTriangles(Struct_1410f1bd0_hull* self);  // 1410f3820
-extern "C" Opaque_1410f1bd0_triangle* hkgpConvexHull_getFirstTriangle(Struct_1410f1bd0_hull* self);  // 1410f3830
-extern "C" Opaque_1410f1bd0_triangle* hkgpConvexHull_getNext_f3920(Struct_1410f1bd0_hull* self, Opaque_1410f1bd0_triangle* triangle);  // 1410f3920
-extern "C" __m128* hkgpConvexHull_getPlaneEquation(Struct_1410f1bd0_hull* self, __m128* plane, Opaque_1410f1bd0_triangle* triangle);  // 1410f3a10
-extern "C" Opaque_1410f1bd0_hullVertex* hkgpConvexHull_getVertex(Struct_1410f1bd0_hull* self, Opaque_1410f1bd0_triangle* triangle, int index);  // 1410f3b80
-extern "C" const __m128* sub_1410f4120(Struct_1410f1bd0_hull* self);
-extern "C" void hkgpConvexHull_fetchPositions(Struct_1410f1bd0_hull* self, int flags, Struct_1410f1bd0_points* out);  // 1410f5070
+extern "C" int hkgpConvexHull_build_f1130(hkgpConvexHull* self, const Struct_1410f1bd0_strided* points, const Struct_1410f1bd0_config* config);  // 1410f1130
+extern "C" long long hkgpConvexHull_buildIndices(hkgpConvexHull* self, float tolerance, bool flag);  // 1410f2f40
+extern "C" int sub_1410f2fa0(hkgpConvexHull* self);
+extern "C" int hkgpConvexHull_getDimensions(hkgpConvexHull* self);  // 1410f3230
+extern "C" const __m128* hkgpConvexHull_getProjectionPlane(hkgpConvexHull* self);  // 1410f34d0
+extern "C" int hkgpConvexHull_getNumVertices(hkgpConvexHull* self);  // 1410f36b0
+extern "C" Opaque_1410f1bd0_hullVertex* hkgpConvexHull_getFirstVertex(hkgpConvexHull* self);  // 1410f36c0
+extern "C" Opaque_1410f1bd0_hullVertex* hkgpConvexHull_getNext_f37b0(hkgpConvexHull* self, Opaque_1410f1bd0_hullVertex* vertex);  // 1410f37b0
+extern "C" const __m128* hkgpConvexHull_getSourcePosition(hkgpConvexHull* self, Opaque_1410f1bd0_hullVertex* vertex);  // 1410f3810
+extern "C" int hkgpConvexHull_getNumTriangles(hkgpConvexHull* self);  // 1410f3820
+extern "C" Opaque_1410f1bd0_triangle* hkgpConvexHull_getFirstTriangle(hkgpConvexHull* self);  // 1410f3830
+extern "C" Opaque_1410f1bd0_triangle* hkgpConvexHull_getNext_f3920(hkgpConvexHull* self, Opaque_1410f1bd0_triangle* triangle);  // 1410f3920
+extern "C" __m128* hkgpConvexHull_getPlaneEquation(hkgpConvexHull* self, __m128* plane, Opaque_1410f1bd0_triangle* triangle);  // 1410f3a10
+extern "C" Opaque_1410f1bd0_hullVertex* hkgpConvexHull_getVertex(hkgpConvexHull* self, Opaque_1410f1bd0_triangle* triangle, int index);  // 1410f3b80
+extern "C" const __m128* sub_1410f4120(hkgpConvexHull* self);
+extern "C" void hkgpConvexHull_fetchPositions(hkgpConvexHull* self, int flags, Struct_1410f1bd0_points* out);  // 1410f5070
 
 extern "C" void* DAT_1420bce08;  // the heap allocator object; its first word is its vtable
 extern "C" void* DAT_14325a898;  // the hkError handler
@@ -139,7 +135,7 @@ static __forceinline void Release(Struct_1410f1bd0_points* points) {
 }
 
 // rebuilds the hull from the points
-static __forceinline int BuildFrom(Struct_1410f1bd0_hull* self, Struct_1410f1bd0_points* points,
+static __forceinline int BuildFrom(hkgpConvexHull* self, Struct_1410f1bd0_points* points,
                                    const Struct_1410f1bd0_config* config) {
     Struct_1410f1bd0_strided view;
     view.data = points->data;
@@ -175,9 +171,9 @@ static __forceinline __m128 Normalized3(__m128 v) {
 
 }  // namespace
 
-extern "C" bool* sub_1410f1bd0(Struct_1410f1bd0_hull* self /* src: GUESS (high) */, bool* result /* src: GUESS (high) */,
+extern "C" bool* sub_1410f1bd0(hkgpConvexHull* self /* src: GUESS (high) */, bool* result /* src: GUESS (high) */,
                                float margin /* src: GUESS (high) */) {
-    Struct_1410f1bd0_hullData* data = self->data;
+    Struct_1410f1bd0_hullData* data = (Struct_1410f1bd0_hullData *)self->data;
     const float halfMargin = margin * kFloat_0p5_copy3;
     const bool hadIndices = data->hasIndices;
     const bool hadMassProperties = data->hasMassProperties;

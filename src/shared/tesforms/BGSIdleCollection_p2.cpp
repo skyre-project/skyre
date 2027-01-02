@@ -38,14 +38,6 @@ struct BGSIdleCollection_1401d7620 : BaseFormComponent {
 };
 }
 struct MemoryManager;
-namespace {
-// Struct_1401d7e60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401d7e60_self {
-    unsigned char _pad_0[0x9];
-    unsigned char idleCount;  // 09  src: GUESS (low) (field of BGSIdleCollection)
-};
-static_assert(sizeof(Struct_1401d7e60_self) == 0xA, "Struct_1401d7e60_self layout");
-}
 // Opaque_1401d7e60_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d7e60_elem;
 namespace {
@@ -82,17 +74,17 @@ void BGSIdleCollection::InsertIdleAtIndex(void* elem__p, unsigned int index /* s
     Opaque_1401d7e60_elem* elem /* src: GUESS (high) */ = (Opaque_1401d7e60_elem*)elem__p;
     AutoMemContext scope(MC_GAME_FORMS);  // src: GUESS (medium)
     if (elem) {
-        unsigned char count = ((Struct_1401d7e60_self*)self)->idleCount;  // src: GUESS (medium)
+        unsigned char count = (*(unsigned char*)&((BGSIdleCollection*)self)->idleCount);  // src: GUESS (medium)
         if (!count) {
             // first element: allocate a one-entry array
-            ((Struct_1401d7e60_self*)self)->idleCount = 1;
+            (*(unsigned char*)&((BGSIdleCollection*)self)->idleCount) = 1;
             void** firstArray = (void**)MMAlloc(8);  // src: GUESS (medium)
             self->allowOtherContextAllocs = firstArray;
             *firstArray = elem;
         } else {
             unsigned char newCount = count + 1;  // src: GUESS (medium)
             size_t elemCount = newCount;  // src: GUESS (medium)
-            ((Struct_1401d7e60_self*)self)->idleCount = newCount;
+            (*(unsigned char*)&((BGSIdleCollection*)self)->idleCount) = newCount;
             unsigned int maxIndex = (unsigned int)elemCount - 1;  // src: GUESS (medium)
             if (index > maxIndex) {
                 index = maxIndex;
@@ -103,7 +95,7 @@ void BGSIdleCollection::InsertIdleAtIndex(void* elem__p, unsigned int index /* s
                 memcpy(newArray, self->allowOtherContextAllocs, (size_t)insertAt * 8);
             }
             newArray[insertAt] = elem;
-            int tailCount = (int)((Struct_1401d7e60_self*)self)->idleCount - insertAt - 1;  // src: GUESS (low)
+            int tailCount = (int)(*(unsigned char*)&((BGSIdleCollection*)self)->idleCount) - insertAt - 1;  // src: GUESS (low)
             if (tailCount > 0) {
                 memcpy(&newArray[(unsigned int)(insertAt + 1)], (const char*)(self->allowOtherContextAllocs) + (size_t)insertAt * 8, (size_t)tailCount * 8);
             }

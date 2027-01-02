@@ -1,4 +1,4 @@
-// name: BSScaleformValue::AssignFromSource  // src: GUESS (confidence: low) (reads a 16-bit value from src via a helper, stores it at self+0x8, returns it)
+// name: GFxRemoveObject2::Read  // src: LE_MAP (?Read@GFxRemoveObject2@@QAEXPAVGFxLoadProcess@@@Z, matched by reading the code, confidence: high: reads the depth; the loader of the RemoveObject2 tag calls it on a new object)
 #include "types/GFxLoadProcess.h"
 #include "types/GVClass_141a3cd58.h"
 extern "C" unsigned short GFxLoadProcess_ReadU16(void* self);  // 140d4faa0

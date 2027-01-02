@@ -1,16 +1,7 @@
 // name: bnet::FileReadOperation::OnChunk_Callback  // src: GUESS (confidence: medium) (copies the callback's parameters and calls FileReadOperation::OnChunk)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <intrin.h>
-
-namespace {
-// Struct_1412f00b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f00b0_v4 {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f00b0_v4) == 0x10, "Struct_1412f00b0_v4 layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1412f00b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,9 +35,9 @@ extern "C" long long sub_1412f00b0(Struct_1412f00b0_a1* self /* src: GUESS (medi
     Tmp1120 t;
     Struct_1412f00b0_v6* callbackParams = (Struct_1412f00b0_v6*)bnet_CallbackParams_ctor_81140(&t, other);
     long long result = sub_1412f0200(self->target, callbackParams);
-    Struct_1412f00b0_v4* unk10 = (Struct_1412f00b0_v4*)callbackParams->sharedControl;
+    std__Ref_count_base* unk10 = (std__Ref_count_base*)callbackParams->sharedControl;
     if (unk10) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk10->refCount, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk10->useCount, -1);
         if ((int)result == 1) {
             result = (*(long long (**)(void*))(unk10->vtbl))(unk10);
             if (_InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)

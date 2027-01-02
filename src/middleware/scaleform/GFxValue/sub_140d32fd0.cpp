@@ -2,29 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d32fd0: conditional vector-slot shuffle driven by functor a2; returns true on success.
 #include "types/GFxASCharacter.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASPagedStack_GASValue_32.h"
 #include "types/GASFunctionRef.h"
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"
-
-namespace {
-// Struct_140d32fd0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d32fd0_v21 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d32fd0_v21) == 0x14, "Struct_140d32fd0_v21 layout");
-}
-
-namespace {
-// Struct_140d32fd0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d32fd0_v23 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d32fd0_v23) == 0x14, "Struct_140d32fd0_v23 layout");
-}
 
 namespace {
 // Struct_140d32fd0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -114,11 +97,11 @@ extern "C" char sub_140d32fd0(GFxASCharacter* self, GASFunctionRef* function, St
     char functionFlags = c.v68;
     c.vt = GASFnCall_vftable;
     if ((functionFlags & 2) == 0) {
-        Struct_140d32fd0_v21* releasedFunction = (Struct_140d32fd0_v21*)c.v58;
+        GRefCountBaseGC_323* releasedFunction = (GRefCountBaseGC_323*)c.v58;
         if (releasedFunction) {
-            int unk10 = releasedFunction->refCount;
+            int unk10 = releasedFunction->RefCount;
             if (unk10 & 0x3FFFFFF) {
-                releasedFunction->refCount = unk10 - 1;
+                releasedFunction->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFunction);
                 functionFlags = c.v68;
             }
@@ -126,11 +109,11 @@ extern "C" char sub_140d32fd0(GFxASCharacter* self, GASFunctionRef* function, St
     }
     c.v58 = 0;
     if ((functionFlags & 1) == 0) {
-        Struct_140d32fd0_v23* releasedFrame = (Struct_140d32fd0_v23*)c.v60;
+        GRefCountBaseGC_323* releasedFrame = (GRefCountBaseGC_323*)c.v60;
         if (releasedFrame) {
-            int unk10 = releasedFrame->refCount;
+            int unk10 = releasedFrame->RefCount;
             if (unk10 & 0x3FFFFFF) {
-                releasedFrame->refCount = unk10 - 1;
+                releasedFrame->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedFrame);
             }
         }

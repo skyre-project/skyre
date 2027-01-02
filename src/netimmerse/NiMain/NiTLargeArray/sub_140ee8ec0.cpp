@@ -18,14 +18,14 @@ static_assert(sizeof(Struct_140ee8ec0_self) == 0x10, "Struct_140ee8ec0_self layo
 extern "C" char vtbl_141a470a8[];
 extern "C" void NiPointer_Release_9aef0(void** smartPtr);  // 14019aef0
 
-extern "C" void* sub_140ee8ec0(Struct_140ee8ec0_self* self, int flags) {
+extern "C" void* sub_140ee8ec0(Struct_140ee8ec0_self* self, int flags) noexcept {
     self->vtbl = vtbl_141a470a8;
     Opaque_140ee8ec0_arr* arr = (Opaque_140ee8ec0_arr*)self->elements;  // src: GUESS (medium) (element array pointer stored at +8)
     if (arr) {
         unsigned long long* blk = (unsigned long long*)arr - 1;  // src: GUESS (medium) (counted block header precedes elements)
-        TC(CRT_EHVectorDestructorIterator(arr, 8, *blk, (void*)NiPointer_Release_9aef0));
-        TC(operator_delete_array_sized(blk, 8 * *blk + 8));
+        CRT_EHVectorDestructorIterator(arr, 8, *blk, (void*)NiPointer_Release_9aef0);
+        operator_delete_array_sized(blk, 8 * *blk + 8);
     }
-    if (flags & 1) TC(operator_delete_sized(self, 0x20));
+    if (flags & 1) operator_delete_sized(self, 0x20);
     return self;
 }

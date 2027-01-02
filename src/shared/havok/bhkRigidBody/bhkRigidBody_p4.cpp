@@ -14,17 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141059220_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141059220_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // +08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141059220_arr) == 0x18, "Struct_141059220_arr layout");
-}
-
-namespace {
 // Struct_141059050_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141059050_refObj {
     unsigned char _pad_0[0x150];
@@ -33,11 +22,6 @@ struct Struct_141059050_refObj {
 static_assert(sizeof(Struct_141059050_refObj) == 0x158, "Struct_141059050_refObj layout");
 }
 
-// Opaque_141059330_chainA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141059330_chainA;
-
-// Opaque_141059330_chainB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_141059330_chainB;
 extern "C" void hkpEntity_Activate(char* self /* src: GUESS (medium) */);  // 140b4aff0
 extern "C" void bhkWorld_LockForWrite(char* userData /* src: GUESS (low) */);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* userData /* src: GUESS (low) */);  // 14104fd00
@@ -110,14 +94,14 @@ void bhkRigidBody::AddLinkedObject(bhkConstraint* obj) {
             }
         }
         if (hit) {
-            Struct_141059220_arr* arr = (Struct_141059220_arr*)&this->constraints;  // src: GUESS (medium) (BSTArray at +0x28: data at 0, size at 8)
+            clib::BSTArray<void *>* arr = &this->constraints;  // src: GUESS (medium) (BSTArray at +0x28: data at 0, size at 8)
             struct {
                 void* vt;
                 void* a;
             } fn;  // src: GUESS (medium) (allocator functor: vtable plus array ptr)
             fn.vt = vtbl_1417e16e8;
             fn.a = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &fn, arr->capacity, 8);  // src: GUESS (medium) (grown index, 0xffffffff = failure)
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);  // src: GUESS (medium) (grown index, 0xffffffff = failure)
             if (idx != 0xffffffff) {
                 F_(void*, *(char**)arr, (unsigned long long)idx * 8) = obj;
                 _InterlockedIncrement((volatile long*)&obj->_refCount);
@@ -138,12 +122,12 @@ void bhkRigidBody::AddActConToWorld(bhkWorld* world /* src: GUESS (low) */) {
         if (filterEnabled) {
             bhkBallSocketConstraintChain* entry = (bhkBallSocketConstraintChain*)((void**)this->constraints.data)[(unsigned long long)index];  // src: GUESS (medium) array element [retyped entry -> bhkBallSocketConstraintChain: GUESS (confidence: medium), read off the code]
             if (entry) {
-                Opaque_141059330_chainA* chainA = (Opaque_141059330_chainA*)entry->GetRTTI();  // src: GUESS (medium) result of vt+0x10
-                if (chainA && chain_has((RttiLink*)chainA, g_strbhkConstraint)) {
+                RttiLink* chainA = (RttiLink*)entry->GetRTTI();  // src: GUESS (medium) result of vt+0x10
+                if (chainA && chain_has(chainA, g_strbhkConstraint)) {
                     bhkBallSocketConstraintChain* entryB = ((bhkBallSocketConstraintChain**)this->constraints.data)[(unsigned long long)index];  // src: GUESS (medium) same element re-read [retyped entryB -> bhkBallSocketConstraintChain: GUESS (confidence: medium), read off the code]
                     if (entryB) {
-                        Opaque_141059330_chainB* chainB = (Opaque_141059330_chainB*)entryB->GetRTTI();  // src: GUESS (medium) result of vt+0x10
-                        if (chainB && chain_has((RttiLink*)chainB, bhkFixedConstraint_ms_RTTI))
+                        RttiLink* chainB = (RttiLink*)entryB->GetRTTI();  // src: GUESS (medium) result of vt+0x10
+                        if (chainB && chain_has(chainB, bhkFixedConstraint_ms_RTTI))
                             matches = true;
                     }
                 }

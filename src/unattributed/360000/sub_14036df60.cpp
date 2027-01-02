@@ -12,10 +12,10 @@ extern "C" void Rumble_AddDiscreteRumble(int which, float x, float y);  // 140ce
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14036df60(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reserved3 /* src: GUESS (low) */, TESObjectREFR* reserved4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedDouble /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
-    float rightY = 0.0f;
     float rightX = 0.0f;
-    float leftY = 0.0f;
+    float rightY = 0.0f;
     float leftX = 0.0f;
+    float leftY = 0.0f;
     // Parse both pairs first; bail out if the parameter parse fails.
     if (!Script_ParseParameters((char*)self, (char*)data, off, reserved3, (long long)reserved4, script, (char*)ctx, &rightX, &rightY, &leftX, &leftY))
         return false;

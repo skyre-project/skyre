@@ -27,40 +27,29 @@ struct Struct_1404ecd40_list {
 };
 static_assert(sizeof(Struct_1404ecd40_list) == 0x10, "Struct_1404ecd40_list layout");
 
-// Struct_1404ecd40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404ecd40_self {
-    Struct_1404ecd40_list pages;        // 00
-    Struct_1404ecd40_element* lastPage;    // 10, last page  src: GUESS (medium)
-    Struct_1404ecd40_element* freePages;    // 18, emptied pages kept for reuse  src: GUESS (medium)
-    unsigned char* writePosition;               // 20, write position  src: GUESS (medium)
-    unsigned char* readPosition;               // 28, read position  src: GUESS (medium)
-    int elementCount;                          // 30  src: GUESS (medium)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1404ecd40_self) == 0x38, "Struct_1404ecd40_self layout");
 }
 extern "C" long long DefaultAllocator_Allocate(BSTObjectArena*, unsigned);  // 140ce3e60
 // body: MUDCRAB (unmapped/support/FreeFunction_4ecd40.cpp)
 extern "C" long long sub_1404ecd40(BSTObjectArena* self /* src: GUESS (high) */) {
-    Struct_1404ecd40_self* queue = (Struct_1404ecd40_self*)self;
+    BSTObjectArena* queue = self;
     // Start a new page when none is current or the cursor hit the page end.
-    if (queue->lastPage == nullptr || queue->writePosition == (unsigned char*)queue->lastPage + 0xa000) {
+    if (queue->current == nullptr || (unsigned char *)queue->currentAddPos == (unsigned char*)queue->current + 0xa000) {
         // reuse an emptied page, or allocate one
-        Struct_1404ecd40_element* page = queue->freePages;
+        Struct_1404ecd40_element* page = (Struct_1404ecd40_element *)queue->available;
         if (page) {
-            queue->freePages = page->next;
+            queue->available = (void *)page->next;
         } else {
             page = (Struct_1404ecd40_element*)DefaultAllocator_Allocate(self, 0xa008);  // src: GUESS (low)
         }
         // link the page at the back of the chain
-        queue->pages.AppendPage(page);
-        queue->lastPage = page;
-        queue->writePosition = (unsigned char*)page;
-        if (queue->readPosition == nullptr) queue->readPosition = (unsigned char*)page;
+        (*(Struct_1404ecd40_list*)&queue->head).AppendPage(page);
+        queue->current = (void *)page;
+        queue->currentAddPos = (void *)(unsigned char*)page;
+        if (queue->currentHeadPos == nullptr) queue->currentHeadPos = (void *)(unsigned char*)page;
     }
     // Count handed-out elements, then advance the cursor past this one.
-    unsigned char* element = queue->writePosition;  // src: GUESS (medium) (cursor returned to caller)
-    ++queue->elementCount;
-    queue->writePosition = element + 0x50;
+    unsigned char* element = (unsigned char *)queue->currentAddPos;  // src: GUESS (medium) (cursor returned to caller)
+    ++queue->size;
+    queue->currentAddPos = (void *)(element + 0x50);
     return (long long)element;  // src: GUESS (low)
 }

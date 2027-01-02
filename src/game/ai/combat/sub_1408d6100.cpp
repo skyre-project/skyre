@@ -1,31 +1,13 @@
 // name: CombatPathBuilder::Create  // src: GUESS (confidence: medium) (0x1A0 allocation, ctor call, vtable store)
 // Allocates a 0x1A0-byte CombatPathBuilder via the MM singleton, constructs it from (a1 refcounted, a2), returns it or null.
 #include "types/CombatPathBuilderStandard.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/CombatPathBuilder.h"
 #include "types/CombatPathBuilderT.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1408d6100_refHeld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d6100_refHeld {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408d6100_refHeld) == 0x10, "Struct_1408d6100_refHeld layout");
-}
-
-namespace {
-// Struct_1408d6100_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d6100_refObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d6100_refObj) == 0xC, "Struct_1408d6100_refObj layout");
-}
 
 // Opaque_1408d6100_ctorData: an object the code only passes on; src: SHAPE (class not known)
 struct CombatPathBuilderStandard;
@@ -48,10 +30,10 @@ struct RefRelease {
 };
 }
 
-extern "C" CombatPathBuilderT* sub_1408d6100(Struct_1408d6100_refObj* refObj /* src: GUESS (medium) */, Opaque_1408d6100_ctorData* ctorData /* src: GUESS (low) */) {
+extern "C" CombatPathBuilderT* sub_1408d6100(CountedObject* refObj /* src: GUESS (medium) */, Opaque_1408d6100_ctorData* ctorData /* src: GUESS (low) */) {
     volatile unsigned flags = 0;  // bit 1: extra ref taken for ctor (src: GUESS (low))
     CombatPathBuilder* result;  // src: GUESS (high)
-    Struct_1408d6100_refHeld* refHeld = 0;  // src: GUESS (medium)
+    CountedObject* refHeld = 0;  // src: GUESS (medium)
     RefRelease refGuard(((void*)refObj));  // drops the ref on scope exit if taken (src: GUESS (low))
     CombatPathBuilder* builder = (CombatPathBuilder*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (high)
     result = builder;
@@ -59,7 +41,7 @@ extern "C" CombatPathBuilderT* sub_1408d6100(Struct_1408d6100_refObj* refObj /* 
         if (refObj)
             _InterlockedIncrement((volatile long*)&refObj->refCount);
         refGuard.on = true;
-        refHeld = (Struct_1408d6100_refHeld*)refObj;
+        refHeld = refObj;
         if (refObj)
             _InterlockedIncrement((volatile long*)&refObj->refCount);
         flags = 3;

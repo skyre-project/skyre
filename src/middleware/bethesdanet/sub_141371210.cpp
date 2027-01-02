@@ -2,28 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141371210: builds the verified-creator partner request (JSON Accept header, product_group validation); returns this.
 #include "bnet_request_object.h"
+#include "types/std__Ref_count_base.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_141371210_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141371210_v11 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141371210_v11) == 0x10, "Struct_141371210_v11 layout");
-}
-
-namespace {
-// Struct_141371210_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141371210_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141371210_c) == 0xC, "Struct_141371210_c layout");
-}
 
 namespace {
 // Struct_141371210_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -83,10 +66,10 @@ extern "C" void* sub_141371210(bnet::JsonRequest* result, SP* object /* src: GUE
     bnet::SetVtbl(result, DAT_141afa158);
     bnet_Request_AddStandardHeaders(result);
     SP tmp = {0, 0};
-    Struct_141371210_c* c = (Struct_141371210_c*)object->c;
+    CountedObject* c = (CountedObject*)object->c;
     if (c)
         _InterlockedIncrement((volatile long*)&c->refCount);
-    c = (Struct_141371210_c*)object->c;
+    c = (CountedObject*)object->c;
     tmp.p = object->p;
     tmp.c = c;
     bnet_Request_AddSessionToken((Client*)result, tmp, 0);
@@ -107,9 +90,9 @@ extern "C" void* sub_141371210(bnet::JsonRequest* result, SP* object /* src: GUE
         JsonWriter_EndObject((Q*)bnet::WriterOf(result));
         JsonWriter_EndObject((Q*)bnet::WriterOf(result));
     }
-    Struct_141371210_v11* controlBlock = (Struct_141371210_v11*)object->c;
+    std__Ref_count_base* controlBlock = (std__Ref_count_base*)object->c;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (**(void (***)(void*))controlBlock)(controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))(*(char**)controlBlock + 8))(controlBlock);

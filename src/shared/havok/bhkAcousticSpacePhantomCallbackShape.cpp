@@ -1,6 +1,7 @@
 // bhkAcousticSpacePhantomCallbackShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkAcousticSpacePhantomCallbackShape.h
 #include "types/bhkEntityListener.h"
+#include "types/hkpCollidable.h"
 #include "types/bhkAcousticSpacePhantomCallbackShape.h"
 #include "global_names.h"  // global names
 #include "havok_b_delete.h"
@@ -19,15 +20,6 @@ struct Struct_141083b50_recordArg3 {
     unsigned char _pad_0[0x10];
     long long unk10;  // 10
 };
-}
-
-namespace {
-// Struct_141083b00_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141083b00_a3 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141083b00_a3) == 0x21, "Struct_141083b00_a3 layout");
 }
 
 namespace {
@@ -84,7 +76,7 @@ long long bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent(long long ente
     // retail stack record rsp+0x20..0x58 passed to vfunc +0x38: {buf +0x0 .. +0x20, enterInput +0x20, enterSource +0x30} as ONE object
     alignas(16) unsigned char rec[0x38];  // src: GUESS (medium)
     char* buf = (char*)rec;  // src: GUESS (medium)
-    long long delta = ((Struct_141083b00_a3*)enterSource)->ownerOffset;  // src: GUESS (medium)
+    long long delta = ((hkpCollidable*)enterSource)->ownerOffset;  // src: GUESS (medium)
     ((Struct_141083b00_rec*)rec)->enterInput = enterInput;
     ((Struct_141083b00_rec*)rec)->enterSource = enterSource;
     Struct_141083b00_child* child = (Struct_141083b00_child*)((Struct_141083b00_a3_b*)((char*)enterSource + delta))->unk10;  // src: GUESS (low)
@@ -104,7 +96,7 @@ __int64 bhkAcousticSpacePhantomCallbackShape::phantomLeaveEvent(__int64 recordAr
     alignas(16) unsigned char record[0x38];  // src: GUESS (medium)
     ((Struct_141083b00_rec*)record)->enterInput = recordArg2;
     ((Struct_141083b00_rec*)record)->enterSource = recordArg3;
-    __int64 byteOffset = ((Struct_141083b00_a3*)recordArg3)->ownerOffset;  // src: GUESS (low)
+    __int64 byteOffset = ((hkpCollidable*)recordArg3)->ownerOffset;  // src: GUESS (low)
     Struct_141083b50_listener* listener = (Struct_141083b50_listener*)((Struct_141083b50_recordArg3*)((char*)recordArg3 + byteOffset))->unk10;  // src: GUESS (low)
     if (listener)
         listener = (Struct_141083b50_listener*)listener->unk430;

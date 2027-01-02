@@ -11,17 +11,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14031c770_rec1: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14031c770_rec1 {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (low) (field of BGSFootstep)
-    unsigned char _pad_1B[0x5];
-    unsigned char tag[0x8];  // 20  src: GUESS (low) (field of BGSFootstep)
-};
-static_assert(sizeof(Struct_14031c770_rec1) == 0x28, "Struct_14031c770_rec1 layout");
-}
-
-namespace {
 // Struct_14031c7c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14031c7c0_unk00 {
     unsigned char _pad_0[0x768];
@@ -66,7 +55,6 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_14031c730  name: BGSFootstep::BGSFootstep  // src: LE_MAP (??0BGSFootstep@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// BGSFootstep-style ctor: base ctor, vptr store, zero +0x20/+0x28, byte +0x1a = 0x6E, return self.
 long long* BGSFootstep::Construct() {
     SKD_FN(14031c730);
     this->TESForm::Construct();
@@ -86,8 +74,8 @@ void BGSFootstep::InitializeData() {
     // store was dead and sub_1401e3350 saw the base constructor's type
     alignas(16) unsigned char rec1[0x30];
     long long(&footstep)[4] = *reinterpret_cast<long long(*)[4]>(rec1);
-    char& formType = *(char*)&((Struct_14031c770_rec1*)rec1)->formType;
-    __m128i& tagBlock = *(__m128i*)&((Struct_14031c770_rec1*)rec1)->tag[0];
+    char& formType = *(char*)&((BGSFootstep*)rec1)->formType;
+    __m128i& tagBlock = *(__m128i*)&((unsigned char*)&((BGSFootstep*)rec1)->tag)[0];
     ((TESForm*)footstep)->Construct();
     formType = 0x6e;
     footstep[0] = (long long)BGSFootstep_vftable;
@@ -183,7 +171,7 @@ long long BGSFootstep::InitItemImpl_14031ca20() {
 }
 
 // sub_14031cac0  name: BGSFootstep::~BGSFootstep  // src: COMMONLIB (vtable slot 0x0: ~BGSFootstep() override)
-// sub_14031cac0: calls sub_140eb1100(self+0x20), sub_1401e3350(self), and optionally sub_1415a743c(self, 0x30) when flag bit 0 is set; returns self.
+// sub_14031cac0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSFootstep* BGSFootstep::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14031cac0);
     BSFixedString_Release(&this->tag);

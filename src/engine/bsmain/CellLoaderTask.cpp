@@ -18,14 +18,6 @@
 #include "types/ExteriorCellLoader.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1402a12e0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402a12e0_result {
-    unsigned char _pad_0[0x45];
-    char autoWaterLoaded;  // 45  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402a12e0_result) == 0x46, "Struct_1402a12e0_result layout");
-}
 struct TESDataHandler;
 extern "C" long long TESObjectLAND_DrawLandBorder(TESObjectLAND* obj, unsigned edx, unsigned r8);  // 1402ac260
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
@@ -91,7 +83,7 @@ long long CellLoaderTask::Run_1402a12e0() {
                             BGSAutoWater_GeneratePlaceableWaterForCell(BGSAutoWater_pInstance, cell4, 1);
                     }
                     result = (long long)this->cell;
-                    ((Struct_1402a12e0_result*)result)->autoWaterLoaded = 1;
+                    ((TESObjectCELL*)result)->autoWaterLoaded = 1;
                 }
             }
         }
@@ -169,7 +161,7 @@ char CellLoaderTask::GetDescription(char* dest /* src: GUESS (high) */, unsigned
 }
 
 // sub_1402a2d20  name: CellLoaderTask::~CellLoaderTask  // src: COMMONLIB (vtable slot 0x0: ~CellLoaderTask() override)
-// CellLoaderTask scalar deleting destructor: set vtable, base dtor, optional free(this, 0x40).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CellLoaderTask* CellLoaderTask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1402a2d20);
     // Vtable pointer is written first, as in the original constructor/destructor sequence.

@@ -20,7 +20,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* arrayPtr);  // 140ce0ed0
 
 extern "C" void sub_140ecf6d0(void) {
     unsigned int index = 0;  // src: GUESS (high) loop counter over the count
-    if (g_BSResource_KillSDM_BSTArrayBase != 0) {
+    if (g_BSResource_KillSDM_BSTArrayBase > 0) {
         do {
             u64 byteOffset = (unsigned long long)index * 8;  // src: GUESS (low) unused byte offset of slot
             void** slots = (void**)g_BSResource_KillSDM_BSTArrayHeapAllocator;  // src: GUESS (medium) pointer array base

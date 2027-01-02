@@ -6,6 +6,7 @@
 #include "types/bhkConstraint.h"
 #include "types/bhkSerializable.h"
 #include <stdint.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct NiCloningProcess;
 namespace {
@@ -37,15 +38,6 @@ struct Struct_1410ed080_elem {
 static_assert(sizeof(Struct_1410ed080_elem) == 0x20, "Struct_1410ed080_elem layout");
 }
 namespace {
-// Struct_1410ed080_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410ed080_node {
-    void* key;                        // 00  src: GUESS (medium)
-    void* clone;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ed080_node) == 0x18, "Struct_1410ed080_node layout");
-}
-namespace {
 struct ArrData {
     void** data;
     int size;
@@ -55,7 +47,6 @@ struct ArrData {
 using ::ArrData;
 extern "C" void* DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, bhkConstraint* a2, NiCloningProcess* a3);  // 141091ca0
 namespace {
 
@@ -118,25 +109,8 @@ void bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUES
     for (int i = 0; i < keys.size; ++i)  // src: GUESS (high) loop index
     {
         Opaque_1410ed080_key* key = (Opaque_1410ed080_key*)keys.data[i];  // src: GUESS (medium) referenced object to remap
-        unsigned hash;  // src: GUESS (low) hash of key
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-        char* table = (char*)cloneMap->entries;  // src: GUESS (low) hash bucket array
         Struct_1410ed080_found* found = nullptr;  // src: GUESS (medium) mapped replacement object
-        if (table) {
-            unsigned mask = cloneMap->capacity - 1;  // src: GUESS (low) bucket mask
-            Struct_1410ed080_node* node = (Struct_1410ed080_node*)(table + 0x18ULL * (hash & mask));  // src: GUESS (low) bucket node
-            if (node->next != nullptr) {
-                for (;;) {
-                    if (node->key == key) {
-                        found = (Struct_1410ed080_found*)node->clone;
-                        break;
-                    }
-                    node = (Struct_1410ed080_node*)node->next;
-                    if ((char*)node == (char*)cloneMap->sentinel)
-                        break;
-                }
-            }
-        }
+        hash_map::TableOf<uint64_t, Struct_1410ed080_found*>(*cloneMap).GetAt((unsigned long long)key, found);
         if (!found) {
             void* k = keys.data[i];  // src: GUESS (low) object to clone
             found = (Struct_1410ed080_found*)(*(char*(__fastcall**)(void*, char*))(*(char**)k + 0xB8))(k, (char*)cloneMap);

@@ -20,24 +20,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1408a42b0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a42b0_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a42b0_ref) == 0x10, "Struct_1408a42b0_ref layout");
-}
-
-namespace {
-// Struct_1408a42b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a42b0_this {
-    unsigned char _pad_0[0x58];
-    unsigned char searchPolicy[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a42b0_this) == 0x60, "Struct_1408a42b0_this layout");
-}
-
-namespace {
 // Struct_1408a4600_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a4600_request {
     void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
@@ -129,16 +111,16 @@ long long CombatPathT_Generic_Flee_Standard_None::SaveGame_1408a42b0(BGSSaveGame
     ((CombatPath*)this)->CombatPath::SaveGame(buf);
     {
         ScopedTemp temp(buf);  // src: GUESS (medium)
-        Struct_1408a42b0_ref* ref = (Struct_1408a42b0_ref*)this->request;  // src: GUESS (medium) (refcounted member at +0x38)
+        CombatPathingRequest* ref = this->request;  // src: GUESS (medium) (refcounted member at +0x38)
         if (ref)
-            _InterlockedIncrement((volatile long*)ref->refCount);
+            _InterlockedIncrement((volatile long*)&ref->_refCount);
         (*(void (**)(void*, void**))(*(char**)temp.d + 0x60))(temp.d, (void**)&ref);
         // release the refcount taken above; destroy object when last reference drops
-        if (ref && _InterlockedExchangeAdd((volatile long*)ref->refCount, -1) == 1)
+        if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     }
     CombatPathingGoalPolicyRetreat_SaveGame((char*)&this->unk40, buf);
-    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_1408a42b0_this*)this)->searchPolicy, buf);
+    return CombatPathingSearchPolicyStandard_SaveGame((char*)this->searchPolicy, buf);
 }
 // sub_1408a4360  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 long long CombatPathT_Generic_Flee_Standard_None::LoadGame_1408a4360(BGSLoadGameBuffer* r /* src: GUESS (medium) */) {
@@ -161,7 +143,7 @@ long long CombatPathT_Generic_Flee_Standard_None::LoadGame_1408a4360(BGSLoadGame
     if (newObj != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)(newObj + 8));
-        this->request = newObj;
+        this->request = (CombatPathingRequest*)newObj;
         if (oldObj && RelRef(oldObj) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
@@ -171,13 +153,12 @@ long long CombatPathT_Generic_Flee_Standard_None::LoadGame_1408a4360(BGSLoadGame
         ((PolymorphicObject*)fetched)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(holder);
     CombatPathingGoalPolicyRetreat_LoadGame((char*)&this->unk40, r);
-    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_1408a42b0_this*)this)->searchPolicy, r);
+    CombatPathingSearchPolicyStandard_LoadGame((char*)this->searchPolicy, r);
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return result;
 }
 // sub_1408a44b0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_1408a44b0: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_Flee_Standard_None::RefreshTargetRef() {
     SKD_FN(1408a44b0);
     ObjRel_1408a44b0 g;  // src: GUESS (low) guard that releases the looked-up object on return
@@ -223,10 +204,10 @@ unsigned int CombatPathT_Generic_Flee_Standard_None::RefreshTargetRef() {
 unsigned int CombatPathT_Generic_Flee_Standard_None::IsDestinationValid_1408a4590() {
     SKD_FN(1408a4590);
     Ref_1408a4590 guard;  // src: GUESS (medium) holds the addref'd object for the call
-    Struct_1408a42b0_ref* obj = (Struct_1408a42b0_ref*)this->request;  // src: GUESS (medium) object stored at +0x38
+    CombatPathingRequest* obj = this->request;  // src: GUESS (medium) object stored at +0x38
     guard.p = obj;
     if (obj)
-        _InterlockedIncrement((volatile long*)obj->refCount);
+        _InterlockedIncrement((volatile long*)&obj->_refCount);
     bool result = ((bool (*)(void* g, void* self, void** out))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard.p);  // src: GUESS (medium)
     return (unsigned int)(bool)(result);
 }
@@ -244,7 +225,7 @@ void* CombatPathT_Generic_Flee_Standard_None::CreatePathingRequest_1408a4600() {
         request->retreatCenterZ = this->retreatCenterZ;
         request->retreatRadius = this->retreatRadius;
         request->unk128 = this->unk50;
-        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)((Struct_1408a42b0_this*)this)->searchPolicy));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)this->searchPolicy));
     } else {
         request = 0;
     }
@@ -254,7 +235,7 @@ void* CombatPathT_Generic_Flee_Standard_None::CreatePathingRequest_1408a4600() {
     // addref the new object before publishing it
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!oldRequest)
         return request;  // src: GUESS (low)
     // release the old object; destroy it when the last reference goes away
@@ -284,7 +265,7 @@ void* CombatPathT_Generic_Flee_Standard_None::DetachRequest() {
         return this->request;
     if (newCopy)
         _InterlockedIncrement((volatile long*)&newCopy->refCount);
-    this->request = newCopy;
+    this->request = (CombatPathingRequest*)newCopy;
     if (!prev)
         return newCopy;  // src: GUESS (low)
     // Last reference dropped: release the old object.
@@ -305,7 +286,6 @@ struct RequestRelease_1408a4850 {
 }
 
 // sub_1408a4850  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
-// sub_1408a4850: vptr set, base dtors, refcount release at +0x38, optional sized free (0x70) on bit0 of a2
 // body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
 CombatPathT_Generic_Flee_Standard_None* CombatPathT_Generic_Flee_Standard_None::Destruct_1408a4850(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408a4850);

@@ -2,6 +2,7 @@
 // Layout: types/SubtitleManager.h
 #include "mem_context.h"
 #include "types/SubtitleManager.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/InterfaceStrings.h"
 #include "types/UIMessageQueue.h"
@@ -28,14 +29,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140984080_resolvedRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140984080_resolvedRef {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1409843b0_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409843b0_unk08_el {
     unsigned char unk00[0x20];  // 00
@@ -44,14 +37,6 @@ struct Struct_1409843b0_unk08_el {
 struct HUDData;
 struct TESObjectREFR;
 struct InterfaceStrings;
-namespace {
-// Struct_140984080_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140984080_lockOwner {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140984080_lockOwner) == 0x8, "Struct_140984080_lockOwner layout");
-}
 namespace {
 // Struct_140984080_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140984080_refObj {
@@ -80,14 +65,6 @@ struct Struct_140984290_list {
 };
 static_assert(sizeof(Struct_140984290_list) == 0x10, "Struct_140984290_list layout");
 }
-namespace {
-// Struct_140984290_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140984290_owner {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140984290_owner) == 0x8, "Struct_140984290_owner layout");
-}
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 namespace {
@@ -98,33 +75,9 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-namespace {
-// Struct_1409843b0_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409843b0_guard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409843b0_guard) == 0x8, "Struct_1409843b0_guard layout");
-}
 extern "C" void SubtitleManager_ApplyDistanceCheck(SubtitleManager* self);  // 1409847c0
 extern "C" void QuickSortEntries_84aa0(char* self, char* base, int zero, unsigned n);  // 140984aa0
 extern "C" unsigned char SubtitleManager_DisplayNextSubtitle(SubtitleManager* self);  // 140984530
-namespace {
-// Struct_140984530_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140984530_ref {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140984530_ref) == 0x78, "Struct_140984530_ref layout");
-}
-namespace {
-// Struct_140984530_asChar2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140984530_asChar2 {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140984530_asChar2) == 0x48, "Struct_140984530_asChar2 layout");
-}
 namespace {
 // Struct_140984530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140984530_entry {
@@ -284,7 +237,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
     __int64 count;  // src: GUESS (low)
     __int64 endCursor;  // src: GUESS (low)
     Struct_140984080_refObj* refObj;  // src: GUESS (low)
-    Struct_140984080_lockOwner* lockOwner;  // src: GUESS (low)
+    clib::BSSpinLock* lockOwner;  // src: GUESS (low)
     int stamp;  // src: GUESS (low)
     UIMessageQueue* uiQueue;  // src: GUESS (medium)
     InterfaceStrings* msgSource;  // src: GUESS (low)
@@ -325,16 +278,16 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
             cursor += 8;
         }
         if (refObj) {
-            if ((_InterlockedDecrement((volatile long*)&((Struct_140984080_resolvedRef*)refObj)->refCount[0]) & 0x3FF) == 0)
+            if ((_InterlockedDecrement((volatile long*)&((unsigned char*)&((TESObjectREFR*)refObj)->_refCount)[0]) & 0x3FF) == 0)
                 ((NiRefObject*)&refObj->unk20)->DeleteThis();
         }
     }
-    lockOwner = (Struct_140984080_lockOwner*)lockGuard[0];
+    lockOwner = (clib::BSSpinLock*)lockGuard[0];
     if (lockOwner) {
         _mm_lfence();
-        if (lockOwner->ownerThread == GetCurrentThreadId()) {
+        if (lockOwner->owningThread == GetCurrentThreadId()) {
             if (lockOwner->lockCount == 1) {
-                lockOwner->ownerThread = 0;
+                lockOwner->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
             } else {
@@ -378,7 +331,7 @@ unsigned int SubtitleManager::KillSubtitles() {
         IUIMessageData* msgData = HUDData_CreateHUDData_8dab0(6, 0);  // src: GUESS (medium)
         g_pUIMessageQueue->AddMessage(&*(uint64_t*)&srcBase->hudMenu.data, 0, msgData);
     }
-    Struct_140984290_owner* lockHolder;  // src: GUESS (low)
+    clib::BSSpinLock* lockHolder;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor(&lockHolder, &self->lock);
     Struct_140984290_list* list = (Struct_140984290_list*)self->subtitlePriorityArray.data;  // src: GUESS (medium)
     if (list) {
@@ -395,12 +348,12 @@ unsigned int SubtitleManager::KillSubtitles() {
         BSTArrayHeapAllocator_Deallocate(&self->subtitlePriorityArray);
         self->subtitlePriorityArray.size = 0;
     }
-    Struct_140984290_owner* owner = lockHolder;  // src: GUESS (medium)
+    clib::BSSpinLock* owner = lockHolder;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
-        if (owner->ownerThread == GetCurrentThreadId()) {
+        if (owner->owningThread == GetCurrentThreadId()) {
             if (owner->lockCount == 1) {
-                owner->ownerThread = 0;
+                owner->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange(&owner->lockCount, 0, 1);
             } else {
@@ -419,7 +372,7 @@ unsigned int SubtitleManager::UpdateSubtitles() {
     SubtitleManager* self /* src: GUESS (high) */ = (SubtitleManager*)this;
     unsigned int ret;  // src: GUESS (medium) (return value carried through the function)
     unsigned int prevValue;  // src: GUESS (medium) (snapshot of field +0x28 before the update)
-    Struct_1409843b0_guard* guard = 0;  // src: GUESS (medium) (lock guard object filled by BSAutoLock)
+    clib::BSSpinLock* guard = 0;  // src: GUESS (medium) (lock guard object filled by BSAutoLock)
     ret = (unsigned int)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&self->lock);  // src: GUESS (low)
     if (self->subtitlePriorityArray.size) {
         prevValue = self->currentSpeakerHandle;
@@ -440,14 +393,14 @@ unsigned int SubtitleManager::UpdateSubtitles() {
             }
         }
     }
-    Struct_1409843b0_guard* owner = guard;  // src: GUESS (medium) (spin-lock owner record)
+    clib::BSSpinLock* owner = guard;  // src: GUESS (medium) (spin-lock owner record)
     if (owner) {
         // inline release of the BSAutoLock spin-lock (owner tid + recursion count)
         _mm_lfence();
         ret = GetCurrentThreadId();
-        if (owner->ownerThread == ret) {
+        if (owner->owningThread == ret) {
             if (owner->lockCount == 1) {
-                owner->ownerThread = 0;
+                owner->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
@@ -486,11 +439,11 @@ bool SubtitleManager::DisplayNextSubtitle() {
                 if (bShowSubtitleSpeakerName_Interface != 0) {
                     const char* speakerName = nullptr;  // src: GUESS (medium)
                     TESForm* asChar = ((ref->formType == FormType::kActorCharacter) ? (ref) : nullptr);  // src: GUESS (low)
-                    if (!asChar || ExtraDataList_GetTextData(((Struct_140984530_ref*)ref)->extraList) != nullptr) {
+                    if (!asChar || ExtraDataList_GetTextData(&((TESObjectREFR*)ref)->extraList) != nullptr) {
                         speakerName = (const char*)TESObjectREFR_GetDisplayFullName((long long)ref);
                     } else {
-                        Struct_140984530_asChar2* asChar2 = (Struct_140984530_asChar2*)((ref->formType == FormType::kActorCharacter) ? ((char*)ref) : nullptr);  // src: GUESS (low)
-                        TESNPC* baseForm = (TESNPC*)asChar2->baseForm;  // src: GUESS (low)
+                        TESObjectREFR* asChar2 = (TESObjectREFR*)((ref->formType == FormType::kActorCharacter) ? ((char*)ref) : nullptr);  // src: GUESS (low)
+                        TESNPC* baseForm = (TESNPC*)asChar2->data.objectReference;  // src: GUESS (low)
                         if (baseForm) {
                             speakerName = baseForm->GetShortName();
                         }

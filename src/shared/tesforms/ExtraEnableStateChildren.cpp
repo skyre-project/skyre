@@ -24,7 +24,7 @@ extern "C" char DAT_1417e9db8[];
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c7f0  name: ExtraEnableStateChildren::~ExtraEnableStateChildren  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraEnableStateChildren())
-// sub_14017c7f0: call sub_140182a30; if (a2 & 1) call sub_1415a743c(a1, 0x20); return a1.
+// sub_14017c7f0: Destroys the object; the caller's flag says whether its memory is freed too.
 long long ExtraEnableStateChildren::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017c7f0);
     ExtraEnableStateChildren* self /* src: GUESS (medium) */ = this;
@@ -35,7 +35,6 @@ long long ExtraEnableStateChildren::DeletingDtor(unsigned int flags /* src: GUES
 }
 
 // sub_140182a30  name: ExtraEnableStateChildren::~ExtraEnableStateChildren  // src: EXE (stores the vtables ExtraEnableStateChildren -> BSExtraData into its object in this order (RTTI))
-// sub_140182a30: cloned from sub_140184ec0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Destructor for ExtraDroppedItemList: drains the node list, then resets to BSExtraData vtable.
 void** ExtraEnableStateChildren::Destruct() {
     SKD_FN(140182a30);

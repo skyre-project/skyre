@@ -27,14 +27,6 @@ struct Struct_14032d680_textureName_el {
 }
 
 namespace {
-// Struct_14032d700_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14032d700_unk20 {
-    unsigned char _pad_0[0x30];
-    void* shaderTextureSet;  // 30  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14032dad0_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14032dad0_this_el {
     unsigned char unk00[0xC];  // 00
@@ -116,14 +108,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char* DAT_1431dfaf0;
 extern "C" char* DAT_14219ded8;
 extern "C" char str_141836790[];
-namespace {
-// Struct_14032dc60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14032dc60_base {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_14032dc60_base) == 0x76C, "Struct_14032dc60_base layout");
-}
 extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* self, char* form);  // 1401b6a70
 namespace {
 struct TagScope_14032dc60 {
@@ -159,7 +143,7 @@ void BGSTextureSet::SetBGSTextureFilename(int slotIndex /* src: GUESS (high) */,
 // sub_14032d700: address of the member at self+0x30, or null when self is null.
 BSTextureSet* BGSTextureSet::GetAsShaderTextureSet() {
     SKD_FN(14032d700);
-    return (BSTextureSet*)(this ? (char*)&(((Struct_14032d700_unk20*)this)->shaderTextureSet) : 0);  // member at 0x30 is the BSTextureSet vftable slot
+    return (BSTextureSet*)(this ? (char*)&static_cast<BSTextureSet&>(*this) : 0);  // member at 0x30 is the BSTextureSet vftable slot
 }
 
 // sub_14032d720  name: BGSTextureSet::CreateShaderTextureSet  // src: FO4_PDB (order: between 14032d700 and 14032d880; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 327, here 335)
@@ -216,7 +200,7 @@ void BGSTextureSet::QueueTextureSet(unsigned id /* src: GUESS (medium) */, Queue
 char BGSTextureSet::CreateNullTextureSet() {
     SKD_FN(14032dc60);
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:[0x58])
-    Struct_14032dc60_base* base = (Struct_14032dc60_base*)tlsArr[g_tls_index];  // src: GUESS (medium) (per-thread block base)
+    ModuleTlsBlock* base = tlsArr[g_tls_index];  // src: GUESS (medium) (per-thread block base)
     unsigned long long r = (unsigned long long)base;  // src: GUESS (medium) (result holder, returned low byte)
     TagScope_14032dc60 tag((unsigned*)&base->memContext);  // src: GUESS (medium) (RAII guard on TLS slot 0x768)
     if (!BGSTextureSet_pNullTextureSet) {

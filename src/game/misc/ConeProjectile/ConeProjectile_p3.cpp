@@ -1,7 +1,9 @@
 // ConeProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ConeProjectile.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with ConeProjectile.cpp.
+#include <math.h>
 #include "types/hkpShapeContainer.h"
+#include "types/TESForm.h"
 #include "types/ProjectileImpactRecord.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/NiRefObject.h"
@@ -45,15 +47,6 @@ struct Struct_1407e2e50_DAT_1420a9df8 {
     float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e2e50_DAT_1420a9df8) == 0xC, "Struct_1407e2e50_DAT_1420a9df8 layout");
-}
-
-namespace {
-// Struct_1407e2e50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407e2e50_p {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407e2e50_p) == 0x1B, "Struct_1407e2e50_p layout");
 }
 
 namespace {
@@ -206,7 +199,7 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
     unsigned handle = this->shooter;  // src: GUESS (high) shooter
     ActorRef shooter;  // src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &shooter.p);
-    Actor* actor = (Actor*)(shooter.p && ((Struct_1407e2e50_p*)shooter.p)->formType == 0x3e ? shooter.p : nullptr);  // src: GUESS (high)
+    Actor* actor = (Actor*)(shooter.p && ((TESForm*)shooter.p)->formType == 0x3e ? shooter.p : nullptr);  // src: GUESS (high)
     unsigned group;  // src: GUESS (high) collision system group
     if (actor) {
         unsigned info[2];  // src: GUESS (low)
@@ -241,7 +234,7 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
         const float dx = pos[0] - hitPos[0];  // src: GUESS (high)
         const float dy = pos[1] - hitPos[1];  // src: GUESS (high)
         const float dz = pos[2] - hitPos[2];  // src: GUESS (high)
-        const float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dx * dx + dy * dy) + dz * dz)));  // src: GUESS (high)
+        const float dist = sqrtf((dx * dx + dy * dy) + dz * dz);  // src: GUESS (high)
         if (!nearWater || !(dist > waterDist)) {
             float normal[3];  // src: GUESS (high)
             normal[0] = _mm_cvtss_f32(n);

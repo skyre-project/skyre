@@ -2,6 +2,7 @@
 // Layout: types/Actor.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "types/PlayerCharacter.h"
+#include "types/BGSDefaultObjectManager.h"
 #include "ref_release.h"
 #include "types/BSPathingLocation.h"
 #include "types/PathingLockData.h"
@@ -12,14 +13,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
-
-namespace {
-// Struct_1407db1c0_g_BGSDefaultObjectManager_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407db1c0_g_BGSDefaultObjectManager_h {
-    unsigned char _pad_0[0x20];
-    unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
-};
-}
 
 struct Pathing;
 struct PlayerCharacter;
@@ -194,7 +187,7 @@ bool Actor::PerformDefaultAction(int* id /* src: GUESS (medium) */, Opaque_1407d
     s64 index = *id;  // src: GUESS (medium) -- default-object table index [retyped index -> s64: GUESS (confidence: low), read off the code]
     BGSDefaultObjectManager* defaultObjects = QInstance<BGSDefaultObjectManager>();
     // table slot is only valid when its flag byte (+0xbc0) is set; otherwise use null
-    Opaque_1407db1c0_action* action = (Opaque_1407db1c0_action*)(((char*)defaultObjects)[index + 0xbc0] ? ((void**)((Struct_1407db1c0_g_BGSDefaultObjectManager_h*)defaultObjects)->objects)[index] : 0);  // src: GUESS (medium)
+    Opaque_1407db1c0_action* action = (Opaque_1407db1c0_action*)(((char*)defaultObjects)[index + 0xbc0] ? ((void**)defaultObjects->objects)[index] : 0);  // src: GUESS (medium)
     ActionData ad((void*)this, (void*)action);
     bool result = BGSActionData_ValidateAnimEvent(g_Main_Init_ptr_4, &ad);  // src: GUESS (medium)
     BSFixedString_assign_b11e0(outEvent, &ad.animEvent);

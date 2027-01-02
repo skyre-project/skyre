@@ -16,15 +16,6 @@
 #include "types/NiRefObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14080b240_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14080b240_target {
-    unsigned char _pad_0[0x54];
-    unsigned char position[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14080b240_target) == 0x58, "Struct_14080b240_target layout");
-}
-
 // Opaque_14080b240_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14080b240_arg2;
 extern "C" char DAT_141943ee8[];
@@ -114,7 +105,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" char DAT_141944600[];
 
 // sub_14080b000  name: CombatMeleeAimController::CombatMeleeAimController  // src: GUESS (confidence: high) (calls base CombatAimController ctor, sets vtable, initializes float fields and flags, returns self)
-// sub_14080b000: CombatMeleeAimController ctor (base init, flags |= 0x804, vtable, float fields, clear byte at +0x4c)
 CombatMeleeAimController* CombatMeleeAimController::Construct(CombatController* baseArg /* src: GUESS (low) */, int baseFlags /* src: GUESS (low) */, float initValue50 /* src: GUESS (low) */, float initValue48 /* src: GUESS (low) */) {
     SKD_FN(14080b000);
     // base ctor runs first, then this class's flags and vtable are set
@@ -219,12 +209,12 @@ unsigned int CombatMeleeAimController::CheckAim(Opaque_14080b240_arg2* arLocatio
     RefRel g;  // src: GUESS (medium) (scope guard releasing the held ref)
     bool ok = true;  // src: GUESS (medium) (result of the vfunc call)
     unsigned handleId = this->targetHandle;  // src: GUESS (medium) (handle id, from unk30 or entry+0x2c)
-    Struct_14080b240_target* target = 0;  // src: GUESS (medium) (object reached via entry+0xd8)
+    Actor* target = 0;  // src: GUESS (medium) (object reached via entry+0xd8)
     if (!handleId) {
         CombatController* entry = this->combatController;  // src: GUESS (medium) (entry pointed to by unk28)
         if (entry) {
             if (entry->cacheCount) {
-                target = (Struct_14080b240_target*)entry->cachedTarget;
+                target = entry->cachedTarget;
                 handleId = 0;
             } else {
                 handleId = entry->targetHandle;
@@ -234,16 +224,16 @@ unsigned int CombatMeleeAimController::CheckAim(Opaque_14080b240_arg2* arLocatio
         }
     }
     unsigned handleRef = handleId;  // src: GUESS (medium) (copy passed to BSPointerHandle::get)
-    Actor* prevTarget = (Actor*)target;  // src: GUESS (low) (never read after this point)
+    Actor* prevTarget = target;  // src: GUESS (low) (never read after this point)
     char* resolved = 0;  // src: GUESS (medium) (out param of BSPointerHandle::get)
     char* held = 0;  // src: GUESS (medium) (ref to release in RefRel)
     if (handleId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleRef, &resolved);
         held = resolved;
-        target = (Struct_14080b240_target*)resolved;
+        target = (Actor*)resolved;
     }
     if (target)
-        ok = ((bool (*)(void*, void*, void*))(*(const CombatMeleeAimController_vtbl**)this)->CheckAim)(this, arLocation, &target->position);
+        ok = ((bool (*)(void*, void*, void*))(*(const CombatMeleeAimController_vtbl**)this)->CheckAim)(this, arLocation, (unsigned char(*)[4])&target->data.location);
     g.obj = held;
     return (unsigned int)(bool)(ok);
 }

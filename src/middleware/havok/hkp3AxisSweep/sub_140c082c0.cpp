@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
+#include "types/hkp3AxisSweep__hkpBpEndPoint.h"
 
 namespace {
 // Struct_140c082c0_nodes_el_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -21,22 +23,6 @@ namespace {
 struct Struct_140c082c0_src {
     unsigned char _pad_0[0x10];
     unsigned char aabbMax[0x8];  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c082c0_p0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c082c0_p0 {
-    unsigned char _pad_0[0x2];
-    unsigned short nodeIndex;  // 02  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c082c0_p0_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c082c0_p0_b {
-    unsigned char _pad_0[0x2];
-    unsigned short nodeIndex;  // 02  src: GUESS (medium)
 };
 }
 
@@ -199,16 +185,6 @@ static_assert(sizeof(Struct_140c082c0_dst) == 0x18, "Struct_140c082c0_dst layout
 }
 
 namespace {
-// Struct_140c082c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c082c0_a2 {
-    void* handles;                        // 00  src: GUESS (medium)
-    int count;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140c082c0_a2) == 0x10, "Struct_140c082c0_a2 layout");
-}
-
-namespace {
 // Struct_140c082c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c082c0_elem {
     unsigned char _pad_0[0x4];
@@ -272,11 +248,11 @@ __forceinline void hkFree(void*** alloc, void* p, unsigned int bytes) {
 }
 
 struct Opaque_140c082c0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaque_140c082c0_a4* pairs /* src: GUESS (medium) */) {
+extern "C" void sub_140c082c0(__m128* a1, clib::hkArray* a2, int* a3, Opaque_140c082c0_a4* pairs /* src: GUESS (medium) */) {
     if (a3[2] < 1)
         return;
 
-    int count = a2->count;
+    int count = a2->size;
     int oldSize = ((Struct_140c082c0_a1*)a1)->nodeCount;
     int count2 = count * 2;
     int hitCount = 0;
@@ -376,7 +352,7 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
             uint32_t qMaxY = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(iMax, 4)) >> 7) | 1;
             uint32_t qMaxZ = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(iMax, 8)) >> 7) | 1;
 
-            int* objPtr = ((int**)a2->handles)[idx - oldSize];  // handles[i]
+            int* objPtr = ((int**)a2->data)[idx - oldSize];  // handles[i]
             *(int**)&((Struct_140c082c0_data_el*)mainArr->data)[(int64_t)idx].handleRef = objPtr;
             *objPtr = idx;
 
@@ -388,11 +364,11 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
             *(uint16_t*)((char*)p0 + d1 - 4) = (uint16_t)qMinY;
             *(uint16_t*)((char*)p0 + d1) = (uint16_t)qMaxY;
             *(uint16_t*)((char*)p0 + d1 - 2) = (uint16_t)idx;
-            *(uint16_t*)&((Struct_140c082c0_p0*)((char*)p0 + d1))->nodeIndex = (uint16_t)idx;
+            *(uint16_t*)&((hkp3AxisSweep__hkpBpEndPoint*)((char*)p0 + d1))->nodeIndex = (uint16_t)idx;
 
             *(uint16_t*)((char*)p0 + d2 - 4) = (uint16_t)qMinZ;
             *(uint16_t*)((char*)p0 + d2 - 2) = (uint16_t)idx;
-            *(uint16_t*)&((Struct_140c082c0_p0_b*)((char*)p0 + d2))->nodeIndex = (uint16_t)idx;
+            *(uint16_t*)&((hkp3AxisSweep__hkpBpEndPoint*)((char*)p0 + d2))->nodeIndex = (uint16_t)idx;
             idx++;
             *(uint16_t*)((char*)p0 + d2) = (uint16_t)qMaxZ;
 

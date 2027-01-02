@@ -23,7 +23,7 @@ extern "C" char DAT_1417ea0d8[];
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c780  name: ExtraDroppedItemList::~ExtraDroppedItemList  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraDroppedItemList())
-// sub_14017c780: calls sub_140184ec0(); if (flag & 1) calls sub_1415a743c(this, 0x20); returns this.
+// sub_14017c780: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraDroppedItemList* ExtraDroppedItemList::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017c780);
     this->Destruct();  // base-class teardown (same as sub_140184ec0 in the known-names list)  // src: GUESS (low)

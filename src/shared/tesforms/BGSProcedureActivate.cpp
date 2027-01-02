@@ -123,7 +123,6 @@ __int64 BGSProcedureActivate::InitExecState(void* arContext /* name src: FO4_PDB
 }
 
 // sub_14045f000  name: BGSProcedureActivate::InitActorLocation  // src: LE_MAP (?InitActorLocation@BGSProcedureActivate@@UBEXAAVBGSProcessContext@@AAVBGSVisitProceduresInitActorLocation@@@Z, matched by vtable slot 0xa of BGSProcedureActivate)
-// sub_14045f000: cloned from sub_1404838c0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14045f000: dispatch on a2->+8->+0x18 virtual check, then vtbl+0x48 or sub_1404964b0.
 // body: MUDCRAB (unmapped/support/Function_45f000.cpp)
 void BGSProcedureActivate::InitActorLocation(Struct_14045f000* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
@@ -162,7 +161,7 @@ long long BGSProcedureActivate::Process(char* arContext /* name src: FO4_PDB */)
 }
 
 // sub_1404618b0  name: BGSProcedureActivate::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureActivate@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureActivate)
-// BGSProcedureActivate scalar deleting dtor: set vtable, base dtor, optional free(0x38) when flags&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureActivate* BGSProcedureActivate::DeletingDtor(unsigned int flags) {
     SKD_FN(1404618b0);
     *((void**)this) = BGSProcedureActivate_vftable;

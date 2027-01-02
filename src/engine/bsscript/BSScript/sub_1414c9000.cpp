@@ -7,15 +7,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1414c9000_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414c9000_self {
-    unsigned char _pad_0[0x18];
-    unsigned char nameTree[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414c9000_self) == 0x20, "Struct_1414c9000_self layout");
-}
-
-namespace {
 // Struct_1414c9000_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c9000_head {
     unsigned char _pad_0[0x8];
@@ -114,7 +105,7 @@ extern "C" void sub_1414c9000(ScriptObjectTreeNode* self /* src: GUESS (medium) 
     void** nodeSlot = (void**)&node->typeName;  // src: GUESS (medium)
     Struct_1414c9000_cur* cur = (Struct_1414c9000_cur*)node;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
-    if (!sub_1414ca640(((Struct_1414c9000_self*)self)->nameTree, nodeSlot)) {
+    if (!sub_1414ca640(&self->unk18, nodeSlot)) {
         Struct_1414c9000_head* head = (Struct_1414c9000_head*)self->typeNames;  // src: GUESS (medium)
         // pair1415 is ONE 0x10 pair: the functor {vtbl, arr} here, then {BSFixedString, value @+8} which
         // sub_1414991b0 fills through r9
@@ -130,7 +121,7 @@ extern "C" void sub_1414c9000(ScriptObjectTreeNode* self /* src: GUESS (medium) 
             if (slot) {
                 self->freeNodes = slot->freeNodes;
             } else {
-                slot = (Struct_1414c9000_newNode*)AllocateFromScrapHeap((char*)((Struct_1414c9000_self*)self)->nameTree, (char*)0x80);
+                slot = (Struct_1414c9000_newNode*)AllocateFromScrapHeap((char*)&self->unk18, (char*)0x80);
                 self->nodeCapacity += 6;
             }
             slot->keyCount = 0;
@@ -153,13 +144,13 @@ extern "C" void sub_1414c9000(ScriptObjectTreeNode* self /* src: GUESS (medium) 
         static_assert(sizeof(slf_v16_t1) <= 0x4, "splitlocal_fix: addend overruns its retail slot");
         flagPtr = &flag;
         addend = 1;
-        BTreeInsertRecursive(((Struct_1414c9000_self*)self)->nameTree, tail, &found, &pair1415, nodeSlot, nodeSlot, &flagPtr, 0);  // src: GUESS (low)
+        BTreeInsertRecursive(&self->unk18, tail, &found, &pair1415, nodeSlot, nodeSlot, &flagPtr, 0);  // src: GUESS (low)
         if (found) {
             Struct_1414c9000_newNode* newNode = (Struct_1414c9000_newNode*)self->freeNodes;  // src: GUESS (medium)
             if (newNode) {
                 self->freeNodes = newNode->freeNodes;
             } else {
-                newNode = (Struct_1414c9000_newNode*)AllocateFromScrapHeap((char*)((Struct_1414c9000_self*)self)->nameTree, (char*)0x80);
+                newNode = (Struct_1414c9000_newNode*)AllocateFromScrapHeap((char*)&self->unk18, (char*)0x80);
                 self->nodeCapacity += 6;
             }
             newNode->keyCount = 1;

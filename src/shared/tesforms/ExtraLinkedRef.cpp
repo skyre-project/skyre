@@ -5,16 +5,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140182bc0_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140182bc0_rhs {
-    unsigned char _pad_0[0x10];
-    unsigned char linkedRefs[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraLinkedRef)
-    unsigned int linkedRefCount;                 // 28  src: GUESS (low) (field of ExtraLinkedRef)
-};
-static_assert(sizeof(Struct_140182bc0_rhs) == 0x2C, "Struct_140182bc0_rhs layout");
-}
-
-namespace {
 // Struct_140182bc0_ea: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140182bc0_ea {
     unsigned long long unk00;           // 00
@@ -37,7 +27,7 @@ inline char* e27b_elems(char* hdr /* src: GUESS (medium) */) {
 
 // sub_14017cf80  name: ExtraLinkedRef::~ExtraLinkedRef  // src: COMMONLIB (vtable slot 0x0: ~ExtraLinkedRef() override = default)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// BSExtraData-style init: optional release of +0x10 handle, zero +0x28, set vftable, conditional free if (flags & 1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017cf80);
     void* handle;  // src: GUESS (medium) - +0x18 pointer or inline buffer address
@@ -67,22 +57,22 @@ ExtraLinkedRef* ExtraLinkedRef::DeletingDtor(unsigned int flags /* src: GUESS (m
 // Returns true when the arrays differ. Element = two qwords compared pairwise.
 bool ExtraLinkedRef::IsNotEqual(BSExtraData* rhs /* src: GUESS (high) */) {
     SKD_FN(140182bc0);
-    if (this->linkedRefCount != ((Struct_140182bc0_rhs*)rhs)->linkedRefCount) {
+    if (this->linkedRefCount != ((ExtraLinkedRef*)rhs)->linkedRefCount) {
         return true;
     }
     // 0x10 is the start of the BSTSmallArray header (this->linkedRefs) on both objects.
     QuickSortArray_8e190(&this->linkedRefs);
-    QuickSortArray_8e190(((Struct_140182bc0_rhs*)rhs)->linkedRefs);
+    QuickSortArray_8e190(&((ExtraLinkedRef*)rhs)->linkedRefs);
     unsigned int n = this->linkedRefCount;  // src: GUESS (medium)
     bool same = false;  // src: GUESS (medium)
-    if (((Struct_140182bc0_rhs*)rhs)->linkedRefCount == n) {
+    if (((ExtraLinkedRef*)rhs)->linkedRefCount == n) {
         same = true;
         for (unsigned int i = 0; i < n; ++i) {  // src: GUESS (medium)
             if (!same) {
                 break;
             }
             Struct_140182bc0_ea* ea = (Struct_140182bc0_ea*)(e27b_elems((char*)&this->linkedRefs) + (unsigned long long)i * 0x10);  // src: GUESS (medium)
-            Struct_140182bc0_ea* eb = (Struct_140182bc0_ea*)(e27b_elems((char*)((Struct_140182bc0_rhs*)rhs)->linkedRefs) + (unsigned long long)i * 0x10);  // src: GUESS (medium)
+            Struct_140182bc0_ea* eb = (Struct_140182bc0_ea*)(e27b_elems((char*)&((ExtraLinkedRef*)rhs)->linkedRefs) + (unsigned long long)i * 0x10);  // src: GUESS (medium)
             same = (ea->unk00 == eb->unk00) && (ea->unk08 == eb->unk08);
         }
     }

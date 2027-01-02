@@ -3,6 +3,7 @@
 // reports the rounded size back), takes it from the current slab when it fits, else goes the slow way.
 // Virtual (slot 3 of hkLifoAllocator, vtable 1419ba310; hkMemoryAllocator::bufAlloc); every Havok step uses the
 // thread's LIFO allocator for temporary buffers, so physics and animation reach it all the time.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "types/hkLifoAllocator.h"
 

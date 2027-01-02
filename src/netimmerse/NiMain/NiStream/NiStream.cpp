@@ -1,6 +1,7 @@
 // NiStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiStream.h
 #include "types/NiRefObject.h"
+#include "types/Script.h"
 #include "ref_release.h"
 #include "engine_slots.h"
 #include "polymorphic_object.h"
@@ -24,15 +25,6 @@ namespace {
 struct Struct_Holder_cap_el {
     long long unk00;  // 00
 };
-}
-
-namespace {
-// Struct_140ee3980_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ee3980_self_2 {
-    unsigned char _pad_0[0x304];
-    unsigned char unk304[0x4];  // 304  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ee3980_self_2) == 0x308, "Struct_140ee3980_self_2 layout");
 }
 
 namespace {
@@ -98,28 +90,12 @@ static_assert(sizeof(Struct_140ee3980_self) == 0x418, "Struct_140ee3980_self lay
 }
 
 namespace {
-// Struct_140ee4da0_set: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee4da0_set {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    char* buckets;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ee4da0_set) == 0x18, "Struct_140ee4da0_set layout");
-}
-
-namespace {
 // Struct_140ee3de0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee3de0_slot {
     void* topObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee3de0_slot) == 0x8, "Struct_140ee3de0_slot layout");
 }
-
-// Opaque_140ee3980_table: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ee3980_table;
-
-// Opaque_140ee3be0_arrA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ee3be0_arrA;
 
 // Opaque_140ee3be0_arrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee3be0_arrB;
@@ -370,14 +346,14 @@ NiStream* NiStream::Construct() {
     ((NiStream*)self)->registerMap.unk00 = NiTMapBase_NiTPointerAllocator_int64_NiObject_Ptr_int_vftable;
     self->registerHashSize = 0x25;
     self->registerCount = 0;
-    Opaque_140ee3980_table* table = (Opaque_140ee3980_table*)crt_NiMalloc(0x128);  // src: GUESS (medium) -- hash bucket array, sized by count at 0x2b8
+    Script* table = (Script*)crt_NiMalloc(0x128);  // src: GUESS (medium) -- hash bucket array, sized by count at 0x2b8
     ((NiStream*)self)->registerMap.unk10 = table;
     memset(table, 0, (unsigned long long)self->registerHashSize << 3);
     ((NiStream*)self)->registerMap.unk00 = NiTPointerMap_NiObject_Ptr_int_vftable;
     ((NiStream*)self)->loadThread = nullptr;
     ((NiStream*)self)->backgroundLoadProcedure = nullptr;
     self->unk300 = 2;
-    *(unsigned long long*)((Struct_140ee3980_self_2*)self)->unk304 = 0xffffffffffffffffull;
+    *(unsigned long long*)&((NiStream*)self)->unk304 = 0xffffffffffffffffull;
     self->lastError = 0;
     self->lastErrorMessage = 0;
     ((NiStream*)self)->iStr = nullptr;
@@ -431,7 +407,7 @@ void NiStream::Destruct() {
 
     ((NiStream*)self)->fixedStrings.__vftable = vtbl_141a470e8;
     // array at slot 0x50: header holds element count, freed via dtor
-    Opaque_140ee3be0_arrA* arrA = (Opaque_140ee3be0_arrA*)((NiStream*)self)->fixedStrings.data;  // src: GUESS (medium)
+    clib::BSFixedString* arrA = ((NiStream*)self)->fixedStrings.data;  // src: GUESS (medium)
     if (arrA) {
         unsigned long long* hdr = (unsigned long long*)((char*)arrA - 8);  // src: GUESS (medium)
         CRT_EHVectorDestructorIterator(arrA, 8, *hdr, (void (*)(void*))&BSFixedString_Release);
@@ -697,8 +673,8 @@ char NiStream::RegisterFixedString(long long* fixedString__p /* src: GUESS (high
 // live count +0x230, grow +0x234; grow via sub_140edd670). Returns 1.
 char NiStream::RegisterSaveObject(NiObject* key /* src: GUESS (medium) */) {
     SKD_FN(140ee4da0);
-    Struct_140ee4da0_set* set = (Struct_140ee4da0_set*)&this->registerMap;  // src: GUESS (medium) registerMap hash set
-    Struct_140ee4da0_node* node = (Struct_140ee4da0_node*)((void***)set->buckets)[((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)set)->KeyToHashIndex)(set, key)];  // src: GUESS (medium) bucket head
+    clib::BV_NiStream_registerMap* set = &this->registerMap;  // src: GUESS (medium) registerMap hash set
+    Struct_140ee4da0_node* node = (Struct_140ee4da0_node*)((void***)set->unk10)[((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)set)->KeyToHashIndex)(set, key)];  // src: GUESS (medium) bucket head
     if (node) {
         while (!((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)set)->IsKeysEqual)(set, key, node->key)) {  // class: GUESS (confidence: medium) (read, not recorded)
             node = node->next;

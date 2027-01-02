@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Hash-table lookup on an entry (refcount bump, chain walk, conditional release via sub_140d0a7e0).
 #include "types/GFxSprite.h"
+#include "types/GASEnvironment.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot__InvokeAliasInfo.h"
 #include "types/GFxMovieRoot.h"
 
@@ -29,15 +31,6 @@ static_assert(sizeof(Struct_140d50f80_unkF0) == 0x500, "Struct_140d50f80_unkF0 l
 }
 
 namespace {
-// Struct_140d50f80_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d50f80_v13 {
-    unsigned char _pad_0[0x14];
-    unsigned int hashFlags;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d50f80_v13) == 0x18, "Struct_140d50f80_v13 layout");
-}
-
-namespace {
 // Struct_140d50f80_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d50f80_v8 {
     unsigned char _pad_0[0x8];
@@ -46,15 +39,6 @@ struct Struct_140d50f80_v8 {
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d50f80_v8) == 0x20, "Struct_140d50f80_v8 layout");
-}
-
-namespace {
-// Struct_140d50f80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d50f80_v5 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d50f80_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d50f80_v5) == 0xF8, "Struct_140d50f80_v5 layout");
 }
 
 namespace {
@@ -75,26 +59,17 @@ struct Struct_140d50f80_v12 {
 static_assert(sizeof(Struct_140d50f80_v12) == 0x10, "Struct_140d50f80_v12 layout");
 }
 
-namespace {
-// Struct_140d50f80_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d50f80_v6 {
-    unsigned char _pad_0[0x10];
-    int refCount;                          // 10  src: GUESS (medium)
-    unsigned int hashFlags;                 // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d50f80_v6) == 0x18, "Struct_140d50f80_v6 layout");
-}
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, void* b);  // 140d09c80
 
 extern "C" GFxMovieRoot__InvokeAliasInfo* sub_140d50f80(GFxMovieRoot* self, void* pstr) {
     GFxSprite* level0Movie;
-    Struct_140d50f80_v5* environmentOwner;
-    Struct_140d50f80_v6* stringNode;
+    GASEnvironment* environmentOwner;
+    GASStringNode* stringNode;
     Struct_140d50f80_v8* aliasTable;
     Struct_140d50f80_v12* entry;
-    Struct_140d50f80_v13* unk08;
+    GASStringNode* unk08;
     int unk10;
     unsigned long long sizeMask;
     unsigned long long slotIndex;
@@ -107,23 +82,23 @@ extern "C" GFxMovieRoot__InvokeAliasInfo* sub_140d50f80(GFxMovieRoot* self, void
     level0Movie = self->pLevel0Movie;
     if (!level0Movie)
         return nullptr;
-    environmentOwner = (Struct_140d50f80_v5*)((void* (*)(GFxSprite*))level0Movie->vtbl->vf1C)(level0Movie);
-    stringNode = (Struct_140d50f80_v6*)GASStringManager_CreateStringNode_09c80(environmentOwner->globalContext->unk4F8, pstr);
-    unk10 = stringNode->refCount;
-    stringNode->refCount = unk10 + 1;
+    environmentOwner = (GASEnvironment*)((void* (*)(GFxSprite*))level0Movie->vtbl->vf1C)(level0Movie);
+    stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(((Struct_140d50f80_unkF0 *)environmentOwner->StringContext_pContext)->unk4F8, pstr);
+    unk10 = stringNode->RefCount;
+    stringNode->RefCount = unk10 + 1;
     aliasTable = (Struct_140d50f80_v8*)*(char**)self->pInvokeAliases;
     if (!aliasTable)
         goto L12;
     sizeMask = aliasTable->sizeMask;
-    slotIndex = (unsigned long long)stringNode->hashFlags & sizeMask;
+    slotIndex = (unsigned long long)stringNode->HashFlags & sizeMask;
     unk00 = slotIndex;
     entry = (Struct_140d50f80_v12*)&((Struct_140d50f80_unk10_el*)(&aliasTable->entries))[slotIndex];
     if (entry->nextInChain == -2 ||
         ((unsigned long long)entry->keyNode->unk14 & sizeMask) != slotIndex)
         goto L12;
     for (;;) {
-        unk08 = (Struct_140d50f80_v13*)entry->keyNode;
-        if (((unsigned long long)unk08->hashFlags & sizeMask) == slotIndex && (char*)unk08 == (char*)stringNode)
+        unk08 = (GASStringNode*)entry->keyNode;
+        if (((unsigned long long)unk08->HashFlags & sizeMask) == slotIndex && (char*)unk08 == (char*)stringNode)
             break;
         unk00 = entry->nextInChain;
         if (unk00 == -1)
@@ -137,7 +112,7 @@ extern "C" GFxMovieRoot__InvokeAliasInfo* sub_140d50f80(GFxMovieRoot* self, void
 L12:
     foundEntry = 0;
 done:
-    stringNode->refCount = unk10;
+    stringNode->RefCount = unk10;
     result = foundEntry + 8;
     if (!foundEntry)
         result = 0;

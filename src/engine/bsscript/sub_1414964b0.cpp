@@ -1,46 +1,9 @@
 // name: BSScript::PropertyLink::operator=  // src: GUESS (confidence: medium) (assigns two BSFixedStrings, two numbers and counted pointers; the script linker swaps entries with it)
 #include "polymorphic_object.h"
 #include "types/Struct_140383dd0.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <stdint.h>
-
-namespace {
-// Struct_1414964b0_dstPtr20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414964b0_dstPtr20 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414964b0_dstPtr20) == 0x10, "Struct_1414964b0_dstPtr20 layout");
-}
-
-namespace {
-// Struct_1414964b0_dstPtr28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414964b0_dstPtr28 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414964b0_dstPtr28) == 0x10, "Struct_1414964b0_dstPtr28 layout");
-}
-
-namespace {
-// Struct_1414964b0_srcPtr20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414964b0_srcPtr20 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414964b0_srcPtr20) == 0xC, "Struct_1414964b0_srcPtr20 layout");
-}
-
-namespace {
-// Struct_1414964b0_srcPtr28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414964b0_srcPtr28 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414964b0_srcPtr28) == 0xC, "Struct_1414964b0_srcPtr28 layout");
-}
 
 namespace {
 // Struct_1414964b0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -61,8 +24,8 @@ extern "C" char* sub_1414964b0(char* dst /* src: GUESS (medium) */, Struct_14038
     self_->propType = src->propType;
     self_->accessFlags = src->accessFlags;
     // refcounted pointer at 0x20: take a reference on the new value, release the old one
-    Struct_1414964b0_srcPtr20* srcPtr20 = (Struct_1414964b0_srcPtr20*)*(char**)&src->getFunction;  // src: GUESS (medium)
-    Struct_1414964b0_dstPtr20* dstPtr20 = (Struct_1414964b0_dstPtr20*)*(char**)&self_->getFunction;  // src: GUESS (medium)
+    CountedObject* srcPtr20 = (CountedObject*)*(char**)&src->getFunction;  // src: GUESS (medium)
+    CountedObject* dstPtr20 = (CountedObject*)*(char**)&self_->getFunction;  // src: GUESS (medium)
     if ((char*)srcPtr20 != (char*)dstPtr20) {
         if (srcPtr20)
             _InterlockedIncrement((volatile long*)&srcPtr20->refCount);
@@ -71,8 +34,8 @@ extern "C" char* sub_1414964b0(char* dst /* src: GUESS (medium) */, Struct_14038
             ((PolymorphicObject*)dstPtr20)->DeletingDtor(1);
     }
     // refcounted pointer at 0x28: same retain/release pattern
-    Struct_1414964b0_srcPtr28* srcPtr28 = (Struct_1414964b0_srcPtr28*)*(char**)&src->setFunction;  // src: GUESS (medium)
-    Struct_1414964b0_dstPtr28* dstPtr28 = (Struct_1414964b0_dstPtr28*)*(char**)&self_->setFunction;  // src: GUESS (medium)
+    CountedObject* srcPtr28 = (CountedObject*)*(char**)&src->setFunction;  // src: GUESS (medium)
+    CountedObject* dstPtr28 = (CountedObject*)*(char**)&self_->setFunction;  // src: GUESS (medium)
     if ((char*)srcPtr28 != (char*)dstPtr28) {
         if (srcPtr28)
             _InterlockedIncrement((volatile long*)&srcPtr28->refCount);

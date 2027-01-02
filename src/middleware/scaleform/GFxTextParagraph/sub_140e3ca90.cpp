@@ -3,17 +3,10 @@
 // trailing NUL), bump the revision counter at +0x44, write a terminator and register the interned key object
 // for the new entry.
 #include "types/GFxTextFormat.h"
+#include "types/GFxTextParagraph.h"
 #include "types/BSScaleformResourceTable.h"
 #include "mem_tag_ref20_rwlock_guards.h"
 
-namespace {
-// Struct_140e3ca90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e3ca90_self {
-    unsigned char _pad_0[0x44];
-    short modCounter;  // 44  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e3ca90_self) == 0x46, "Struct_140e3ca90_self layout");
-}
 typedef unsigned long long u64;
 extern "C" void GFxTextFormat_dtor(void*);  // 140d403b0
 extern "C" short* GFxTextParagraph_TextBuffer_CreatePosition(void*, BSScaleformResourceTable*, unsigned long long, long long);  // 140e3df90
@@ -43,7 +36,7 @@ extern "C" void sub_140e3ca90(u64* self, BSScaleformResourceTable* pallocator /*
     }
     short* termSlot = GFxTextParagraph_TextBuffer_CreatePosition(self, pallocator, count, 1);  // src: GUESS (medium)
     GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange(self + 4, count, 1);
-    ((Struct_140e3ca90_self*)self)->modCounter = ((Struct_140e3ca90_self*)self)->modCounter + 1;
+    ((GFxTextParagraph*)self)->ModCounter = ((GFxTextParagraph*)self)->ModCounter + 1;
     if (termSlot != 0) {
         *termSlot = 0;
         if (self[5] == 0 && pdefTextFmt != 0) {

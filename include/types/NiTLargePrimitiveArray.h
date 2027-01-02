@@ -24,7 +24,7 @@ struct NiTLargePrimitiveArray {
 
     // ---- class methods (classhdr.py) ----
     __declspec(noinline) NiTLargePrimitiveArray* DeletingDtor_TESForm(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140317c90
-    SKD_METHOD NiTLargePrimitiveArray* DeletingDtor_UInt(int flags);  // sub_140ee9100
+    __declspec(noinline) NiTLargePrimitiveArray* DeletingDtor_UInt(int flags) noexcept;  // sub_140ee9100
 };
 
 static_assert(sizeof(NiTLargePrimitiveArray) == 0x20, "NiTLargePrimitiveArray layout");

@@ -1,6 +1,7 @@
 // ExtraDismemberedLimbs: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraDismemberedLimbs.h
 #include "types/ExtraDismemberedLimbs.h"
+#include "types/_nested.h"
 #include <new>
 #include <windows.h>
 #include <stdint.h>
@@ -8,16 +9,6 @@
 #include "global_names.h"  // global names
 #include <intrin.h>
 
-namespace {
-// Struct_1401805a0_limb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401805a0_limb {
-    void* entries;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401805a0_limb) == 0x18, "Struct_1401805a0_limb layout");
-}
 extern "C" char vtbl_1417ed250[];
 extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
@@ -161,15 +152,15 @@ void** ExtraDismemberedLimbs::Destruct_1401805a0() {
     // Free each limb entry (count at +0x30, array pointer at +0x20).
     for (index = 0; index < this->dismemberedLimbs.size; ++index) {
         char* limbArray = (char*)this->dismemberedLimbs.data;  // src: GUESS (medium)
-        Struct_1401805a0_limb* limb = (Struct_1401805a0_limb*)*(char**)(limbArray + 8 * index);  // src: GUESS (medium)
+        clib::BSTArray<void>* limb = (clib::BSTArray<void>*)*(char**)(limbArray + 8 * index);  // src: GUESS (medium)
         if (limb) {
             char* limbData;  // src: GUESS (medium)
-            if (limb->entries) {
+            if (limb->data) {
                 BSTArrayHeapAllocator_Deallocate((void**)limb);
-                limbData = (char*)&limb->entryCount;
-                limb->entryCount = 0;
+                limbData = (char*)&limb->size;
+                limb->size = 0;
             } else {
-                limbData = (char*)&limb->entryCount;
+                limbData = (char*)&limb->size;
             }
             ((FnP1)BSTArrayBase_dtor_e0ca0)(limbData);
             BSTArrayHeapAllocator_dtor(limb);
@@ -191,7 +182,7 @@ void** ExtraDismemberedLimbs::Destruct_1401805a0() {
 }
 
 // sub_14018efd0  name: ExtraDismemberedLimbs::~ExtraDismemberedLimbs  // src: COMMONLIB (vtable slot 0x0: ~ExtraDismemberedLimbs() override)
-// sub_14018efd0: ExtraDismemberedLimbs scalar deleting destructor
+// sub_14018efd0: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraDismemberedLimbs* ExtraDismemberedLimbs::DeletingDtor(unsigned int flags) {
     SKD_FN(14018efd0);
     ExtraDismemberedLimbs_14018efd0* self = (ExtraDismemberedLimbs_14018efd0*)this;

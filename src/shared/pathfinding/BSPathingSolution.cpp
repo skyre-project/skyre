@@ -2,6 +2,7 @@
 // Layout: types/BSPathingSolution.h
 #include "mem_context.h"
 #include "types/BSPathingSolution.h"
+#include "types/BSPathingNode.h"
 #include "polymorphic_object.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include <windows.h>
@@ -55,29 +56,11 @@ struct Struct_1411d9970_dispatcher {
 }
 
 namespace {
-// Struct_1411d8d80_segments_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1411d8d80_segments_el {
-    unsigned char position[0x38];          // 00  src: GUESS (medium)
-    unsigned char tangent[0x10];          // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d8d80_segments_el) == 0x48, "Struct_1411d8d80_segments_el layout");
-}
-
-namespace {
 // Struct_1411dcbd0_unk90_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411dcbd0_unk90_el {
     unsigned char unk00[0x48];          // 00
 };
 static_assert(sizeof(Struct_1411dcbd0_unk90_el) == 0x48, "Struct_1411dcbd0_unk90_el layout");
-}
-
-namespace {
-// Struct_1411d8460_unk90: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1411d8460_unk90 {
-    unsigned char _pad_0[0x38];
-    unsigned char tangent[0x8];           // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d8460_unk90) == 0x40, "Struct_1411d8460_unk90 layout");
 }
 
 extern "C" float PathCurve_GetSegmentLength(void* self, float t0, float t1, int n);
@@ -138,9 +121,8 @@ static_assert(sizeof(Struct_140502b10_self) == 0xA8, "Struct_140502b10_self layo
 }
 extern "C" void BSPathingNode_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" char* BSTArrayBase_ctor(void* p);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* p);
-#define EHC(x) try { x; } catch (...) { throw; }
+extern "C" char* BSTArrayBase_ctor(void* p) throw(...);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* p) throw(...);
 extern "C" void BSVirtualPathingNode_dtor(void*);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
 extern "C" void BSTArray_dtor_dc6f0(void*);
@@ -158,14 +140,6 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
 extern "C" int DAT_1433509d0;
 // 141203e30
-namespace {
-// Struct_1411d7c10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d7c10_cur {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d7c10_cur) == 0x8, "Struct_1411d7c10_cur layout");
-}
 extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* self);
 // 141203bc0
 namespace {
@@ -175,7 +149,7 @@ inline float seg_len(const char* base /* src: GUESS (medium) */, unsigned int k 
   float dx = b[0] - a[0];  // src: GUESS (medium)
   float dy = b[1] - a[1];  // src: GUESS (medium)
   float s = dx * dx + dy * dy;  // src: GUESS (medium)
-  return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+  return sqrtf(s);
 }
 }
 struct PathPolylineData;
@@ -291,9 +265,9 @@ float BSPathingSolution::ComputeDistanceBetweenParameters(float lo /* src: GUESS
             do {
                 BSPathingSpline_SetKeys(segment,
                     (float*)(nextOff + (char*)self->pathNodes),
-                    (float*)(nextOff + ((Struct_1411d8460_unk90*)self->pathNodes)->tangent),
+                    (float*)(nextOff + (unsigned char*)&((BSPathingNode*)self->pathNodes)->tangent),
                     (float*)(afterOff + (char*)self->pathNodes),
-                    (float*)(afterOff + ((Struct_1411d8460_unk90*)self->pathNodes)->tangent));
+                    (float*)(afterOff + (unsigned char*)&((BSPathingNode*)self->pathNodes)->tangent));
                 nextOff += 0x48;
                 total = total + PathCurve_GetSegmentLength(segment, 0.0f, 1.0f, 2);  // src: GUESS (low)
                 afterOff += 0x48;
@@ -397,10 +371,10 @@ bool BSPathingSolution::FindTangentOnPath(float param /* src: GUESS (medium) */,
         buf[15] = (*(float*)&kFloat_Max);
         // BuildHermiteSegment over the two bounding segments
         BSPathingSpline_SetKeys(buf,
-                      (float*)&((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)segIndex],
-                      (float*)((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)segIndex].tangent,
-                      (float*)&((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)(segIndex + 1)],
-                      (float*)((Struct_1411d8d80_segments_el*)segments)[(uintptr_t)(unsigned)(segIndex + 1)].tangent);
+                      (float*)&((BSPathingNode*)segments)[(uintptr_t)(unsigned)segIndex],
+                      (float*)&((BSPathingNode*)segments)[(uintptr_t)(unsigned)segIndex].tangent,
+                      (float*)&((BSPathingNode*)segments)[(uintptr_t)(unsigned)(segIndex + 1)],
+                      (float*)&((BSPathingNode*)segments)[(uintptr_t)(unsigned)(segIndex + 1)].tangent);
         CubicSegment_EvaluateDerivative(buf, param - (float)segIndex, outTriple);  // src: GUESS (low)
         return true;
     }
@@ -506,20 +480,51 @@ void BSPathingSolution::ClearCurrentDetailedPath() {
   }
 }
 
+extern "C" void sub_1411dc820(void* array);  // the destructor of the small array
+extern "C" void BSTArrayHeapAllocator_dtor(void* allocator);  // 140ce0f30
+namespace {
+struct SmallArray {  // BSTSmallArray: the first items are inside the object
+    unsigned capacityAndFlag;  // the highest bit: the items are inside
+    unsigned pad04;
+    unsigned char items[0x70];
+    unsigned size;
+    __forceinline SmallArray() {
+        capacityAndFlag = 0x80000000;
+        BSTArrayBase_ctor(&size);
+    }
+    ~SmallArray() { sub_1411dc820(this); }
+};
+struct HeapAllocator {
+    void* data;
+    unsigned capacity;
+    __forceinline HeapAllocator() { BSTArrayHeapAllocator_ctor(this); }
+    ~HeapAllocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct HeapArray : HeapAllocator {
+    unsigned size;
+    unsigned pad14;
+    __forceinline HeapArray() { BSTArrayBase_ctor(&size); }
+};
+struct SolutionConstructor {
+    unsigned unk00;
+    unsigned pad04;
+    SmallArray unk08;
+    long long unk88;
+    HeapArray unk90;
+    bool unkA8;
+    bool unkA9;
+    __forceinline SolutionConstructor() : unk00(0), unk88(-1), unkA8(false), unkA9(false) {}
+};
+static_assert(offsetof(SolutionConstructor, unk90) == 0x90 && offsetof(SolutionConstructor, unk88) == 0x88, "BSPathingSolution layout");
+}
+
 // sub_1411d7270  name: BSPathingSolution::BSPathingSolution  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSPathingSolution::BSPathingSolution: makes the empty node and point arrays that ~BSPathingSolution destroys; called on blocks of 0xb0 bytes, stands beside the registration of the class)
 // sub_1411d7270 -- constructor: count=0, capacity word +8 = 0x80000000 (inline), array member at +0x80, id = -1,
 // array pair at +0x90/+0xa0, word +0xa8 = 0.
 Struct_1404f9830* BSPathingSolution::Construct_1411d7270() {
     SKD_FN(1411d7270);
-    Struct_1404f9830* self = (Struct_1404f9830*)this;
-  self->unk00 = 0;
-  self->unk08 = 0x80000000;
-  EHC(BSTArrayBase_ctor((char*)&self->unk80));
-  self->unk88 = -1;
-  EHC(BSTArrayHeapAllocator_ctor((char*)&self->unk90));
-  EHC(BSTArrayBase_ctor((char*)&self->unkA0));
-  self->unkA8 = 0;
-  return self;
+    ((SolutionConstructor*)this)->SolutionConstructor::SolutionConstructor();
+    return (Struct_1404f9830*)this;
 }
 
 // sub_1411d7300  name: BSPathingSolution::~BSPathingSolution  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSPathingSolution::~BSPathingSolution: in the exe between the registration of BSPathingSolution and its GetType; destroys the node and point arrays; callers delete 0xb0 bytes after the last reference, one is ~BSPathfindingTemporary<BSPathingSolution>)
@@ -720,14 +725,14 @@ float BSPathingSolution::ComputeVirtualPathLength(int startIndex /* src: GUESS (
         do {
             // Records live inline at self+0x10 or behind a heap pointer, depending on the flag at self+8.
             char* base = (self->pointCapacity >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (medium)
-            Struct_1411d7c10_cur* prev = (Struct_1411d7c10_cur*)&((Struct_1408e0290_a1_el*)base)[(size_t)(index - 1)];  // src: GUESS (medium)
+            BSVirtualPathingNode* prev = (BSVirtualPathingNode*)&((Struct_1408e0290_a1_el*)base)[(size_t)(index - 1)];  // src: GUESS (medium)
             if (!BSVirtualPathingNode_IsVirtualTeleportDoorNode(prev)) {
                 char* base2 = (self->pointCapacity >= 0) ? (char*)self->pointData : (char*)&self->pointData;  // src: GUESS (low)
-                Struct_1411d7c10_cur* cur = (Struct_1411d7c10_cur*)&((Struct_1411d7c10_base2_el*)base2)[(size_t)index];  // src: GUESS (medium)
-                float dy = cur->y - prev->y;  // src: GUESS (medium)
-                float dx = cur->x - prev->x;  // src: GUESS (medium)
+                BSVirtualPathingNode* cur = (BSVirtualPathingNode*)&((Struct_1411d7c10_base2_el*)base2)[(size_t)index];  // src: GUESS (medium)
+                float dy = cur->location.y - prev->location.y;  // src: GUESS (medium)
+                float dx = cur->location.x - prev->location.x;  // src: GUESS (medium)
                 float distSq = dy * dy + dx * dx;  // src: GUESS (medium)
-                sum = sum + _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                sum = sum + sqrtf(distSq);
             }
             ++index;
         } while (index <= endIndex);
@@ -892,8 +897,8 @@ char BSPathingSolution::ComputeDistanceFromPathAndGoal(float* start /* src: GUES
     self->FindClosestPointOnPath((Opaque_1411da7e0_query_ctx*)FindClosestPointFunctor, start, 0.0f, &bestT, out);   // retail: xorps xmm3, xmm3
     float dz = out[2] - start[2];  // src: GUESS (medium)
     float distSqXY = (out[1] - start[1]) * (out[1] - start[1]) + (out[0] - start[0]) * (out[0] - start[0]);  // src: GUESS (medium)
-    out[3] = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dz * dz) + distSqXY)));
-    out[4] = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSqXY)));
+    out[3] = sqrtf((dz * dz) + distSqXY);
+    out[4] = sqrtf(distSqXY);
     float sampleA = ((BSPathingSolution*)self)->ComputeDistanceBetweenParameters(0.0f, bestT);  // src: GUESS (low)
     float tLimit = bestT;  // src: GUESS (low)
     out[5] = sampleA;

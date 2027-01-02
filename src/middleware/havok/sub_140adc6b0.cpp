@@ -2,22 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140adc6b0: TLS-arena scratch-block build of filtered indices + sub_140adc520 dispatch (a4==0: write -1 / scaled float).
 #include "types/hkMemoryRouter.h"
+#include "types/hkbGeneratorSyncInfo.h"
 #include <windows.h>
 #include <stdint.h>
-
-namespace {
-// Struct_140adc6b0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be hkbGeneratorSyncInfo (confidence: medium), field names from there)
-struct Struct_140adc6b0_a1 {
-    unsigned char _pad_0[0x40];
-    float baseFrequency;  // 40
-    unsigned char _pad_44[0x4];
-    float playbackSpeed;                        // 48
-    signed char numSyncPoints;                  // 4C
-    char isCyclic;                         // 4D
-    unsigned char _pad_4E[0x2];
-};
-static_assert(sizeof(Struct_140adc6b0_a1) == 0x50, "Struct_140adc6b0_a1 layout");
-}
 
 namespace {
 // Struct_140adc6b0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -102,7 +89,7 @@ static_assert(offsetof(Frame, v29) == 0x20 && offsetof(Frame, v30) == 0x60 && of
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140adc6b0(Struct_140adc6b0_a1* self /* src: GUESS (medium) */, float value /* src: GUESS (low) */, int* ids /* src: GUESS (low) */, int numOfKeys /* src: GUESS (medium) */, Struct_140adc6b0_a5* out /* src: GUESS (medium) */) {
+extern "C" void sub_140adc6b0(hkbGeneratorSyncInfo* self /* src: GUESS (medium) */, float value /* src: GUESS (low) */, int* ids /* src: GUESS (low) */, int numOfKeys /* src: GUESS (medium) */, Struct_140adc6b0_a5* out /* src: GUESS (medium) */) {
     if (numOfKeys == 0) {
         out->keys = -1;
         out->time = value * self->baseFrequency;

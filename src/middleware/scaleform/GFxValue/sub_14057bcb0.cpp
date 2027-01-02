@@ -4,21 +4,13 @@
 // otherwise hides the spinner and pops up a MessageBoxData ("$CreateAcct_BNET_CANNOT_CONNECT" with a
 // "$CONTINUE" button and an errorCallback).
 #include "types/MessageBoxData.h"
+#include "engine_views.h"
 #include "types/LoginMenu__errorCallback.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "types/_nested.h"
-
-namespace {
-// Struct_14057bcb0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14057bcb0_old {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14057bcb0_old) == 0xC, "Struct_14057bcb0_old layout");
-}
 
 namespace {
 // Struct_14057bcb0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -204,7 +196,7 @@ extern "C" void sub_14057bcb0(unsigned error /* src: GUESS (medium) */) {
             *(void**)cb = LoginMenu_errorCallback_vftable;
             cb->unk10 = code;
         }
-        Struct_14057bcb0_old* old = (Struct_14057bcb0_old*)*(char**)&box->callback;
+        CountedObject* old = (CountedObject*)*(char**)&box->callback;
         if ((char*)cb != (char*)old) {
             if (cb)
                 _InterlockedIncrement((volatile long*)&cb->_refCount);

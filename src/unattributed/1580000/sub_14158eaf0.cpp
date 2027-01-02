@@ -1,5 +1,6 @@
 // name: BSTHashMapBase::BSTHashMapBase  // src: GUESS (confidence: low) (zeroes five slots, refs owner at +8, allocates three zeroed hash-style blocks via MemoryManager)
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -19,15 +20,6 @@ struct Struct_14158eaf0_block2 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14158eaf0_block2) == 0x10, "Struct_14158eaf0_block2 layout");
-}
-
-namespace {
-// Struct_14158eaf0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14158eaf0_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14158eaf0_refObj) == 0x10, "Struct_14158eaf0_refObj layout");
 }
 
 // Opaque_14158eaf0_refObj: an object the code only passes on; src: SHAPE (class not known)
@@ -56,7 +48,7 @@ extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medi
     table->indices = 0;
     table->refObject = (unsigned long long)refObj;
     if (refObj)
-        _InterlockedIncrement((volatile long*)((Struct_14158eaf0_refObj*)refObj)->refCount);  // refcount at +8
+        _InterlockedIncrement((volatile long*)&((CountedObject*)refObj)->refCount);  // refcount at +8
     Struct_14158eaf0_block1* block1 = (Struct_14158eaf0_block1*)MemoryManager::Instance().Allocate(0xBFFF4ull, 0, false);  // src: GUESS (medium)
     u64 count1 = 0xFFFF;  // src: GUESS (low)
     if (block1) {

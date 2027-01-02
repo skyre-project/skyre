@@ -5,6 +5,7 @@
 // the byte at ctx[0][1], and, when sub_1402e49c0 says so, its extra-data record (vfunc 0x380 -> vfunc 0x28) is
 // cleared. Returns 1.
 #include "types/TESBoundObject.h"
+#include "types/_nested.h"
 #include "types/BSFadeNode.h"
 #include "types/BSHandleRefObject.h"
 #include "types/NiObject.h"
@@ -40,17 +41,6 @@ struct Struct_1402ce680_ctx {
 static_assert(sizeof(Struct_1402ce680_ctx) == 0x10, "Struct_1402ce680_ctx layout");
 }
 
-namespace {
-// Struct_1402ce680_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402ce680_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* tableBase;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402ce680_self) == 0x28, "Struct_1402ce680_self layout");
-}
-
 extern "C" long long DAT_1431df250;
 extern "C" long long DAT_1431df240;
 extern "C" long long DAT_1431df258;
@@ -58,8 +48,8 @@ extern "C" void BSTArray_NiPointer_T_push_back(void* self, void* src /* src: GUE
 extern "C" unsigned char TESObjectREFR_GetVisibleDistant(TESObjectREFR* obj /* src: GUESS (low) */);  // 1402e49c0
 extern "C" void TESObjectREFR_UpdateReference3D(void* obj /* src: GUESS (low) */);  // 1402ee6d0
 
-extern "C" long long sub_1402ce680(Struct_1402ce680_self* self, char*** ctxp /* src: GUESS (medium) pointer to the processing context */) {
-    char* tableBase = (char*)self->tableBase;  // src: GUESS (medium) first 16-byte table entry
+extern "C" long long sub_1402ce680(clib::BSTScatterTableBody* self, char*** ctxp /* src: GUESS (medium) pointer to the processing context */) {
+    char* tableBase = (char*)self->entries;  // src: GUESS (medium) first 16-byte table entry
     Struct_1402ce680_entry* entry = 0;  // src: GUESS (medium) current occupied entry
     char* entryEnd = 0;  // src: GUESS (medium) one past the last table entry
     if (tableBase) {

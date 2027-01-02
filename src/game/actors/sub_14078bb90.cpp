@@ -7,9 +7,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-// Opaque_14078bb90_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14078bb90_obj;
-
 namespace {
 // Struct_14078bb90_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078bb90_newRef {
@@ -39,9 +36,9 @@ extern "C" unsigned sub_14078bb90(clib::BSScrapArray<void>* self /* src: GUESS (
     if (slotIndex != 0xFFFFFFFFu) {
         Struct_14078bb90_newRef* slot = &((Struct_14078bb90_newRef*)self->data)[(size_t)slotIndex];  // src: GUESS (medium)
         slot->reference = newRef->reference;
-        Opaque_14078bb90_obj* obj = (Opaque_14078bb90_obj*)newRef->reference;  // src: GUESS (medium)
+        TESObjectREFR* obj = (TESObjectREFR*)newRef->reference;  // src: GUESS (medium)
         if (obj)
-            _InterlockedIncrement((volatile long*)&((TESObjectREFR*)obj)->_refCount);  // AddRef on the stored object
+            _InterlockedIncrement((volatile long*)&obj->_refCount);  // AddRef on the stored object
         slot->reference = obj;
     }
     return slotIndex;  // src: GUESS (low)

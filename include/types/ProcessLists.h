@@ -53,7 +53,7 @@ struct ProcessLists {
     float crimeUpdateTimer;                   // 14  // src: FO4_PDB +0x14 (old: unk014)
     uint32_t nextCrimeNumber;                 // 18  std::uint32_t  // src: GUESS (confidence: high) (each new Crime takes this value as its number and increments it)
     float removeExcessDeadTimer;              // 1C
-    unsigned char movementSyncSema[0x8];              // 20  BSSemaphore
+    uint64_t movementSyncSema;                // 20  BSSemaphore
     uint32_t unk028;                          // 28  std::uint32_t
     uint32_t pad02C;                          // 2C  std::uint32_t
     clib::BSTArray<uint32_t> highActorHandles; // 30  BSTArray<ActorHandle>
@@ -114,7 +114,7 @@ struct ProcessLists {
     SKD_METHOD void DisableExcessDeadActors(float deltaTime /* src: GUESS (medium) */); // sub_14077d350
     SKD_METHOD unsigned* GetOwnerIfStealingIsCrime(unsigned* out /* src: GUESS (high) */, TESFaction* faction /* src: GUESS (high) */, char* owner /* src: GUESS (high) */, ActorCrimeRecord* crime /* src: GUESS (high) */, bool byPlayer /* src: GUESS (medium) */); // sub_14077fe30
     SKD_METHOD void RemoveCrime(char* crime /* src: GUESS (high) */); // sub_1407822b0
-    SKD_METHOD void AddReference(int* val /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */);            // sub_14077a890
+    __declspec(noinline) void AddReference(int* val /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */);            // sub_14077a890
     SKD_METHOD void ChangeProcessLevelTempList();       // sub_14077abd0
     SKD_METHOD void UpdateFollowerTempList();           // sub_14077b2a0
     SKD_METHOD void UpdateProcessLists();               // sub_14077b470
@@ -124,7 +124,7 @@ struct ProcessLists {
     SKD_METHOD int UpdateActorsMovementPlayerSleepWait(float value /* src: GUESS (low) */); // sub_14077ccc0
     SKD_METHOD void Update3DAfterResting();             // sub_14077cd80
     static SKD_METHOD unsigned char UpdateLowProcessStaticGameTimeValues(); // sub_14077d080
-    SKD_METHOD unsigned long ProcessInitPackageLocationsQueue(); // sub_14077e050
+    __declspec(noinline) void ProcessInitPackageLocationsQueue(); // sub_14077e050
     SKD_METHOD void InsertAliveActor(int* entryId /* src: GUESS (medium) */);     // sub_14077e410
     SKD_METHOD void RemoveMoveToEntry(unsigned int* keyPtr /* src: GUESS (medium) throw(...) */); // sub_14077e4e0
     SKD_METHOD unsigned* GetActorRefInHigh(unsigned* out /* src: GUESS (medium) receives the found id */, long long target /* src: GUESS (medium) form id or owner id to match */);          // sub_14077fb90
@@ -151,7 +151,7 @@ struct ProcessLists {
     SKD_METHOD void NullOutActorInCrimeList(TESForm* who /* src: GUESS (medium) */); // sub_14077f8d0
     SKD_METHOD unsigned* GetActorRefInHigh(unsigned* out /* src: GUESS (high) */, TESFaction* subject /* src: GUESS (medium) */, bool needDetect /* src: GUESS (high) */, bool nearest /* src: GUESS (high) */); // sub_14077fc80
     SKD_METHOD void UpdateMiddleHighList(Struct_14077c280* budget /* src: GUESS (medium) */, char* abortFlag /* src: GUESS (high) */, float deltaTime /* src: GUESS (medium) */, bool forceReset /* src: GUESS (medium) */); // sub_14077c5f0
-    SKD_METHOD char* Construct_14077a130();             // sub_14077a130
+    __declspec(noinline) char* Construct_14077a130();             // sub_14077a130
     SKD_METHOD void Destruct_14077a3d0();               // sub_14077a3d0
     SKD_METHOD void ChangeProcessLevel(TESObjectCELL* obj /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */); // sub_14077a9e0
     SKD_METHOD unsigned long ProcessActorsAnimationPose(void* obj__p); // sub_14077aab0
@@ -159,7 +159,7 @@ struct ProcessLists {
     SKD_METHOD int SkipHighListFadeIn();                // sub_14077cfd0
     SKD_METHOD void InitPackageLocations();             // sub_14077d0e0
     SKD_METHOD unsigned long ProcessInitPackageLocationsQueue_14077d7b0(); // sub_14077d7b0
-    SKD_METHOD long long RebuildActorsCloseToPlayer();  // sub_14077e220
+    __declspec(noinline) void RebuildActorsCloseToPlayer();  // sub_14077e220
     SKD_METHOD void CalculateAliveActorList();          // sub_14077e5d0
     SKD_METHOD long long* GetActorTargetinganObject(unsigned formId /* src: GUESS (medium) */, char* excludeObj /* src: GUESS (medium) */, clib::BSScrapArray<void>* outList /* src: GUESS (low) */); // sub_14077e770
     SKD_METHOD bool IsActorTargetingREFinPackage(TESObjectREFR* targetRef /* src: GUESS (medium) */, int packageType /* src: GUESS (medium) */, bool singleArray /* src: GUESS (medium) */); // sub_14077e960
@@ -192,7 +192,7 @@ struct ProcessLists {
     SKD_METHOD void LoadTempEffects(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_140786f80
     SKD_METHOD void FinishLoadTempEffects(BGSLoadGameBuffer* arg /* src: GUESS (medium) */); // sub_1407874d0
     SKD_METHOD __int64 GetActorsWithinRangeOfPointFilter(void* owner__p, float scale /* src: GUESS (low) */, void* entries__p, long long extra /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140787c50
-    SKD_METHOD void GetActorsWithinRangeOfPointFilter_140787d30(void* b__p, float c, void* arr__p, void* e__p, unsigned char f); // sub_140787d30
+    __declspec(noinline) void GetActorsWithinRangeOfPointFilter_140787d30(void* b__p, float c, void* arr__p, void* e__p, unsigned char f); // sub_140787d30
     SKD_METHOD long long GetClosestActorWithinRangeOfPoint(float* origin /* src: GUESS (low) */, float radius /* src: GUESS (low) */, void* out__p, char flags /* src: GUESS (low) */); // sub_140787e10
     SKD_METHOD void* GetMovementState(unsigned int formID /* src: GUESS (high) (passed straight to the ID lookup) */); // sub_140787f60
     SKD_METHOD void ForEachMovementController(void* visitor /* src: GUESS (high) */); // sub_1407881b0

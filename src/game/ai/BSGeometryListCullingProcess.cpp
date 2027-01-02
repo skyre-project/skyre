@@ -1,6 +1,7 @@
 // BSGeometryListCullingProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGeometryListCullingProcess.h
 #include "types/BSShaderProperty.h"
+#include "types/BSGeometry.h"
 #include "types/BSGeometryListCullingProcess.h"
 #include <stdint.h>
 #include "types/NiAVObject.h"
@@ -9,15 +10,6 @@
 #include "bst_array_push.h"
 #include "global_names.h"  // global names
 struct BSCullingProcess;
-
-namespace {
-// Struct_140ff5bf0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ff5bf0_object {
-    unsigned char _pad_0[0x128];
-    void* shaderProperty;  // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ff5bf0_object) == 0x130, "Struct_140ff5bf0_object layout");
-}
 
 namespace {
 // Struct_140ff5ad0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -66,7 +58,7 @@ enum { kPointsPerPiece = 4 };
 }
 
 // sub_140410290  name: BSGeometryListCullingProcess::~BSGeometryListCullingProcess  // src: COMMONLIB (vtable slot 0x15: ~BSGeometryListCullingProcess() override)
-// sub_140410290: calls sub_140ff5ad0(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x30200); returns a1
+// sub_140410290: Destroys the object; the caller's flag says whether its memory is freed too.
 long long BSGeometryListCullingProcess::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140410290);
     this->ReleasePools();
@@ -151,7 +143,7 @@ long long BSGeometryListCullingProcess::AppendNonAccum(NiAVObject* object) {
             _InterlockedIncrement((volatile long*)&object->_refCount);  // addref the stored object
     }
     if (this->appendLightState) {
-        void* slotObj = ((Struct_140ff5bf0_object*)object)->shaderProperty;  // src: GUESS (low)
+        void* slotObj = ((BSGeometry*)object)->shaderProperty;  // src: GUESS (low)
         return ((long long (*)(void*, int))(*(const BSShaderProperty_vtbl**)slotObj)->SetLightState)(slotObj, *(int*)&this->appendLightState);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     return result;

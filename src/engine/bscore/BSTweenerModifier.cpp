@@ -1,6 +1,8 @@
 // BSTweenerModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTweenerModifier.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkbGeneratorSyncInfo.h"
 #include "types/hkbContext.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
@@ -57,16 +59,6 @@ struct Struct_140bbc0c0_tlsValue {
 static_assert(sizeof(Struct_140bbc0c0_tlsValue) == 0x60, "Struct_140bbc0c0_tlsValue layout");
 }
 
-namespace {
-// Struct_140bbc1b0_tlsBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bbc1b0_tlsBlock {
-    unsigned char _pad_0[0x8];
-    unsigned long long tlsCur;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bbc1b0_tlsBlock) == 0x20, "Struct_140bbc1b0_tlsBlock layout");
-}
 extern "C" char* hkStringPtr_ctor_a76c0(char* subobj /* src: GUESS (low) */);  // 140aa76c0
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a04ec8[];
@@ -95,16 +87,6 @@ struct StartPose {
 };
 static_assert(offsetof(BSTweenerModifier, time) == sizeof(StartPose), "the start transform ends where the time begins");
 }
-namespace {
-// Struct_140bbc170_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbc170_a3 {
-    unsigned char _pad_0[0x40];
-    float baseFrequency;  // 40  src: GUESS (low) (field of hkbGeneratorSyncInfo)
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140bbc170_a3) == 0x48, "Struct_140bbc170_a3 layout");
-}
-
 // sub_140bbbfa0  name: BSTweenerModifier::BSTweenerModifier  // src: LE_MAP (??0BSTweenerModifier@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140bbbfa0: BSTweenerModifier::BSTweenerModifier(this) — hkbNode base init, returns this
 BSTweenerModifier* BSTweenerModifier::Construct_140bbbfa0() {
@@ -165,12 +147,12 @@ void* BSTweenerModifier::Clone() {
 // sub_140bbc1b0: TtBSTweenerModifier scope enter/exit with TLS timestamp records; blends tweener output into the target buffer.
 void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src: GUESS (low) */, void* inOut /* name src: FO4_PDB */) {
     SKD_FN(140bbc1b0);
-    Struct_140bbc1b0_tlsBlock* tlsBlock = (Struct_140bbc1b0_tlsBlock*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) (TLS block pointer)
-    Struct_140bbc1b0_cur* cur = (Struct_140bbc1b0_cur*)tlsBlock->tlsCur;  // src: GUESS (medium) (TLS record cursor)
-    if ((unsigned long long)cur < tlsBlock->bufferEnd) {
+    hkMonitorStream* tlsBlock = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) (TLS block pointer)
+    Struct_140bbc1b0_cur* cur = (Struct_140bbc1b0_cur*)tlsBlock->end;  // src: GUESS (medium) (TLS record cursor)
+    if ((unsigned long long)cur < ((unsigned long long)tlsBlock->capacityMinusPadding)) {
         cur->label = str_TtBSTweenerModifier;
         cur->timeStamp = __rdtsc();
-        tlsBlock->tlsCur = (unsigned long long)&cur->nextEntry;
+        tlsBlock->end = (char *)(unsigned long long)&cur->nextEntry;
     }
     float denom = this->duration;  // src: GUESS (medium) (divisor for the progress ratio)
     __m128 blend = _mm_setzero_ps();  // src: GUESS (medium) (clamped blend factor)
@@ -194,13 +176,13 @@ void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src:
         *(__m128*)&((Struct_140bbc1b0_buf_b*)((char*)buf + buf->transformOffset))->rotation[0] = blendOut;
     }
     void* tlsRet = TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) (TLS block, reused for exit record)
-    Struct_140bbc1b0_tlsBlock* tlsRecord = (Struct_140bbc1b0_tlsBlock*)tlsRet;  // src: GUESS (medium) (TLS record block)
-    Struct_140bbc1b0_tlsCur* tlsCur = (Struct_140bbc1b0_tlsCur*)tlsRecord->tlsCur;  // src: GUESS (medium) (TLS record cursor)
-    if ((unsigned long long)tlsCur < tlsRecord->bufferEnd) {
+    hkMonitorStream* tlsRecord = (hkMonitorStream*)tlsRet;  // src: GUESS (medium) (TLS record block)
+    Struct_140bbc1b0_tlsCur* tlsCur = (Struct_140bbc1b0_tlsCur*)tlsRecord->end;  // src: GUESS (medium) (TLS record cursor)
+    if ((unsigned long long)tlsCur < ((unsigned long long)tlsRecord->capacityMinusPadding)) {
         *(void**)tlsCur = str_Et;
         tlsRet = (void*)__rdtsc();
         tlsCur->tlsRet = (unsigned)(unsigned long long)tlsRet;
-        tlsRecord->tlsCur = (unsigned long long)tlsCur + 0x10;
+        tlsRecord->end = (char *)((unsigned long long)tlsCur + 0x10);
     }
     return tlsRet;  // src: GUESS (low)
 }
@@ -241,7 +223,7 @@ int BSTweenerModifier::Activate_140bbc110(const hkbContext* context) {
 // Updates float field at +0x80 from either a fixed value at +0x54 or the reciprocal of a3+0x40.
 void BSTweenerModifier::modifySyncInfo_140bbc170(void* unusedArg /* src: GUESS (low) */, void* syncInfo__p) {
     SKD_FN(140bbc170);
-    const Struct_140bbc170_a3* syncInfo /* src: GUESS (medium) */ = (const Struct_140bbc170_a3*)syncInfo__p;
+    const hkbGeneratorSyncInfo* syncInfo /* src: GUESS (medium) */ = (const hkbGeneratorSyncInfo*)syncInfo__p;
     (void)unusedArg;
     if (this->useTweenDuration != 0) {
         *(unsigned int*)&this->duration = this->tweenDuration;

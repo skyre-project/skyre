@@ -1,6 +1,7 @@
 // name: BSTArray<BSTSmartPointer<NavmeshBoundsBuildObstacleOperation,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Clear  // src: LE_MAP (?Clear@?$BSTArray@V?$BSTSmartPointer@VNavmeshBoundsBuildObstacleOperation@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Release loop over a refcounted pointer array (drop refs, tear down at zero, clear count at +0x10).
 #include <intrin.h>
+#include "types/_nested.h"
 
 namespace {
 // Struct_141212d30_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,26 +16,15 @@ static_assert(sizeof(Struct_141212d30_refObj) == 0x2C8, "Struct_141212d30_refObj
 // Opaque_141212d30_refObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141212d30_refObj;
 
-namespace {
-// Struct_141212d30_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141212d30_array {
-    void* elements;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141212d30_array) == 0x18, "Struct_141212d30_array layout");
-}
-
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 
-extern "C" void sub_141212d30(Struct_141212d30_array* array /* src: GUESS (medium) */, char freeHolder /* src: GUESS (low) */) {
-    void** elements = (void**)array->elements;  // src: GUESS (medium) first element of the array
-    if (array->elements) {
-        unsigned int count = array->count;  // src: GUESS (medium) count stored at +0x10
+extern "C" void sub_141212d30(clib::BSTArray<void>* array /* src: GUESS (medium) */, char freeHolder /* src: GUESS (low) */) {
+    void** elements = (void**)array->data;  // src: GUESS (medium) first element of the array
+    if (array->data) {
+        unsigned int count = array->size;  // src: GUESS (medium) count stored at +0x10
         if (count) {
             size_t remaining = count;  // src: GUESS (high) loop counter
             do {
@@ -51,6 +41,6 @@ extern "C" void sub_141212d30(Struct_141212d30_array* array /* src: GUESS (mediu
         }
         if (freeHolder)
             BSTArrayHeapAllocator_Deallocate(array);  // BSTArrayBase::FreeBuffer
-        array->count = 0;
+        array->size = 0;
     }
 }

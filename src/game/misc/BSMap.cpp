@@ -57,7 +57,7 @@ void BSMap::Destruct() {
 }
 
 // sub_141521ce0  name: ScalarDeletingDestructor  // src: GUESS (confidence: medium) (calls a cleanup routine on self, then conditionally frees with size 0x20 when flags bit 0 is set, re)
-// sub_141521ce0: call sub_141521980(this); if (flags & 1) sub_1415a743c(this, 0x20); return this.
+// sub_141521ce0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSMap* BSMap::ScalarDeletingDestructor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141521ce0);
     this->Destruct();  // src: GUESS (low)

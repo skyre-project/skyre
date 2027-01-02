@@ -3,6 +3,7 @@
 #include "static_fixed_name.h"
 #include "array_element.h"
 #include "types/MovementAgent.h"
+#include "types/MovementManager.h"
 #include "types/IMovementPlannerSetArbitration.h"
 #include "types/IMovementPlannerAgent.h"
 #include "polymorphic_object.h"
@@ -24,6 +25,7 @@
 #include <windows.h>
 #include "types/IMovementState.h"
 #include "skd_ints.h"
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 
@@ -54,17 +56,6 @@ struct Struct_1412250c0_unk08_el {
     unsigned char unk00[0x1C];  // 00
 };
 static_assert(sizeof(Struct_1412250c0_unk08_el) == 0x1C, "Struct_1412250c0_unk08_el layout");
-}
-
-namespace {
-// Struct_141224ac0_DAT_143350a00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141224ac0_DAT_143350a00 {
-    void* vectorAdd;  // 00  src: GUESS (low) (field of MovementManager)
-    unsigned char _pad_8[0x8];
-    void* vectorMaxWeight;                        // 10  src: GUESS (low) (field of MovementManager)
-    void* parametersMaxWeight;                        // 18  src: GUESS (low) (field of MovementManager)
-};
-static_assert(sizeof(Struct_141224ac0_DAT_143350a00) == 0x20, "Struct_141224ac0_DAT_143350a00 layout");
 }
 
 namespace {
@@ -120,16 +111,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" MovementArbiter* MovementArbiter_ctor_207f0(void* self);  // 1412207f0
 extern "C" void MovementArbiter_dtor(void** a);  // 141220890
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_1417b7480();
 extern "C" char vtbl_141ac71f8[];
 extern "C" char vtbl_141ac7290[];
-extern "C" char vtbl_141ac7380[];
-extern "C" void* DAT_143351028;
-extern "C" int DAT_143351030;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct BasePart {
     char pad[0x30];
@@ -168,15 +151,7 @@ struct ArbiterObj : BasePart {
 
     __forceinline ArbiterObj() : BasePart(), sub30() {
         // one-time init of the shared null-tracker object (guarded by a thread-local-compared flag)
-        if (MovementPlannerArbiter_ctor_247c0_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&MovementPlannerArbiter_ctor_247c0_guard);
-            if (MovementPlannerArbiter_ctor_247c0_guard == -1) {
-                g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementPlannerAgent_MovementPlannerAgen = vtbl_141ac7380;
-                crt_atexit(sub_1417b7480);
-                crt_Init_thread_footer(&MovementPlannerArbiter_ctor_247c0_guard);
-            }
-        }
-        tracker = &g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementPlannerAgent_MovementPlannerAgen;
+        tracker = GetNullPlannerTracker();
     }
 };
 }
@@ -312,9 +287,9 @@ void MovementPlannerArbiter::InitArbitration() {
 
     // Subobject at +0x18 (IMovementPlannerSetArbitration), used as the vtable receiver.
     IMovementPlannerSetArbitration* setArbitration = &static_cast<IMovementPlannerSetArbitration&>(*this);  // src: GUESS (low) [retyped setArbitration -> IMovementPlannerSetArbitration: GUESS (confidence: medium), read off the code]
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetTranslationArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->vectorAdd));
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetAngleArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->vectorMaxWeight));
-    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetMovementParametersArbitration)(setArbitration, Ptr(*(RcObj**)&((Struct_141224ac0_DAT_143350a00*)MovementManager_pInstance)->parametersMaxWeight));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetTranslationArbitration)(setArbitration, Ptr(*(RcObj**)&((MovementManager*)MovementManager_pInstance)->vectorAdd));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetAngleArbitration)(setArbitration, Ptr(*(RcObj**)&((MovementManager*)MovementManager_pInstance)->vectorMaxWeight));
+    ((void (*)(void*, const Ptr&))(*(const IMovementPlannerSetArbitration_vtbl**)setArbitration)->SetMovementParametersArbitration)(setArbitration, Ptr(*(RcObj**)&((MovementManager*)MovementManager_pInstance)->parametersMaxWeight));
 }
 
 // sub_141224bf0  name: MovementPlannerArbiter::RegisterWithController  // src: FO4_PDB (MovementPlannerArbiter::RegisterWithController, Diaphora partial match (Local affinity, ratio 0.858), agrees with candidate rank 1)
@@ -660,7 +635,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* avoidState /* s
 }
 
 // sub_141226d10  name: MovementPlannerArbiter::~MovementPlannerArbiter  // src: GUESS (confidence: high) (resets vtables, releases held refcounted members, and conditionally frees the 0x70-byte object scala)
-// MovementPlannerArbiter deleting/non-deleting teardown (sub_141226d10).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementPlannerArbiter* MovementPlannerArbiter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141226d10);
     MovementPlannerArbiter* const self_ = this;  // src: GUESS (high)

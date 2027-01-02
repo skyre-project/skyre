@@ -1,6 +1,8 @@
 // FilterSideBar: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FilterSideBar.h
 #include "types/Struct_14161c710.h"
+#include "types/UI_bottomBar.h"
+#include "types/ArrowScroller.h"
 #include "types/Struct_14161c5f0.h"
 #include "types/Struct_14161c500.h"
 #include "types/Struct_14161d870.h"
@@ -42,16 +44,6 @@ struct Struct_14161ce30_unk00 {
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14161ce30_unk00) == 0x48, "Struct_14161ce30_unk00 layout");
-}
-
-namespace {
-// Struct_14161d870_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14161d870_unk58 {
-    unsigned char _pad_0[0x70];
-    char* bottomBar;                        // 70  src: GUESS (medium)
-    char* sizers;                        // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14161d870_unk58) == 0x80, "Struct_14161d870_unk58 layout");
 }
 
 namespace {
@@ -189,15 +181,6 @@ extern "C" char DAT_1420daa87;
 extern "C" void ui_GoBack();  // 1415e59a0
 extern "C" char DAT_141b5b6d0[];
 extern "C" char DAT_141b5c180[];
-namespace {
-// Struct_14161d510_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14161d510_subObj {
-    char* unk00;                        // 00
-    bool visible;                         // 08  src: GUESS (low) (field of ArrowScroller)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_14161d510_subObj) == 0x10, "Struct_14161d510_subObj layout");
-}
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
 extern "C" float DAT_141b5be00;
@@ -643,7 +626,6 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
 }
 
 // sub_14161d870  name: FilterSideBar::InitSideBar  // src: GUESS (confidence: medium) (sizer setup, "Select"/"Back" button rows, tail-call to bottom-bar vfunc 0x98)
-// sub_14161d870: cloned from sub_1415fc130 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14161d870: init side-bar menu sizers and register "Select"/"Back" entries, then tail-call bottom-bar vfunc 0x2c.
 long long FilterSideBar::InitSideBar() {
     SKD_FN(14161d870);
@@ -670,7 +652,7 @@ long long FilterSideBar::InitSideBar() {
     } f;  // src: GUESS (medium) callback record passed to sub_1415e5de0
 
     Sizing_mpSizer_DeleteAllChildren((char*)this->bottomBar);
-    subList = (Struct_1415fc130*)*(long long***)&((Struct_14161d870_unk58*)this->bottomBar)->sizers;
+    subList = (Struct_1415fc130*)*(long long***)&((UI_bottomBar*)this->bottomBar)->sizers.data;
     firstObj = subList->firstSizer;
     firstVtbl = (Struct_141611f30*)*(long long*)subList->firstSizer;
     firstVfn98 = (void (*)(void*, long long))firstVtbl->unk98;
@@ -679,14 +661,14 @@ long long FilterSideBar::InitSideBar() {
     else
         firstVfn98(firstObj, 1);
 
-    secondObj = *(long long*)(((Struct_14161d870_unk58*)this->bottomBar)->sizers + 8);
+    secondObj = *(long long*)((char *)((UI_bottomBar*)this->bottomBar)->sizers.data + 8);
     secondVfn98 = *(void (**)(long long, long long))(*(long long*)secondObj + 0x98);
     if (*(char**)secondObj == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)secondObj + 0x70))(secondObj, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
     else
         secondVfn98(secondObj, 1);
 
-    thirdObj = *(long long*)(((Struct_14161d870_unk58*)this->bottomBar)->sizers + 0x10);
+    thirdObj = *(long long*)((char *)((UI_bottomBar*)this->bottomBar)->sizers.data + 0x10);
     thirdVfn98 = *(void (**)(long long, long long))(*(long long*)thirdObj + 0x98);
     if (*(char**)thirdObj == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)thirdObj + 0x70))(thirdObj, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
@@ -714,13 +696,12 @@ long long FilterSideBar::InitSideBar() {
     UIMenu_AddButtonRow((char*)this->bottomBar, backText, backId, &f, nullptr, nullptr, 0);
 
     {
-        char* ob = ((Struct_14161d870_unk58*)this->bottomBar)->bottomBar;  // src: GUESS (medium) bottom-bar object
+        char* ob = (char *)((UI_bottomBar*)this->bottomBar)->rootElement;  // src: GUESS (medium) bottom-bar object
         return (*(long long (**)(char*))(*(char**)ob + 0xB0))(ob);
     }
 }
 
 // sub_14161f090  name: FilterSideBar::FilterSideBar  // src: GUESS (confidence: high) (base ctor call, vtable store, zeroed tail)
-// FilterSideBar-style constructor: base ctor call, vtable store, zero tail fields; returns this.
 FilterSideBar* FilterSideBar::Construct_14161f090() {
     SKD_FN(14161f090);
     __m128 rect = *(const __m128*)kVec4_0_0_1_1;  // src: GUESS (medium) (16-byte rect passed to base ctor)
@@ -744,10 +725,10 @@ long long FilterSideBar::UpdateScrollIndex() {
     SKD_FN(14161d510);
     int newIndex = this->selectedIndex + 1;  // src: GUESS (medium)
     long long span = (long long)this->itemsEnd - (long long)this->itemsBegin;  // src: GUESS (medium)
-    Struct_14161d510_subObj* subObj = (Struct_14161d510_subObj*)this->downArrow;  // src: GUESS (low)
+    ArrowScroller* subObj = (ArrowScroller*)this->downArrow;  // src: GUESS (low)
     unsigned long long idx = (unsigned long long)(long long)newIndex;  // src: GUESS (medium)
     unsigned long long maxIdx = (unsigned long long)(span >> 3) - 1;  // src: GUESS (medium)
-    char* vt = subObj->unk00;  // src: GUESS (medium)
+    char* vt = (*(char **)subObj);  // src: GUESS (medium)
     if (idx <= maxIdx) {
         bool f = idx != maxIdx;  // src: GUESS (medium)
         if (vt == ArrowScroller_vftable)

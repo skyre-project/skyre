@@ -28,15 +28,6 @@ struct Struct_Ref_p {
 }
 
 namespace {
-// Struct_14082e360_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14082e360_target {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14082e360_target) == 0xC0, "Struct_14082e360_target layout");
-}
-
-namespace {
 // Struct_14082e4e0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082e4e0_src {
     unsigned char _pad_0[0x30];
@@ -166,10 +157,10 @@ float CombatInventoryItemTorch::GetFuelPercent(CombatController* self__p) {
     slf_v7_t1& resolvedCopy = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x8 + 0x8);  // src: GUESS (low) (copy of resolved pointer)
     static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: resolvedCopy overruns its retail slot");
     resolvedPtr = 0;
-    Struct_14082e360_target* target;  // src: GUESS (medium) (sub-object selected from self, used as base for +0xB8)
+    Actor* target;  // src: GUESS (medium) (sub-object selected from self, used as base for +0xB8)
     int handleId;  // src: GUESS (low) (nonzero selects the ref-counted handle path)
     if (self->cacheCount) {
-        target = (Struct_14082e360_target*)self->cachedAttacker;
+        target = self->cachedAttacker;
         handleId = 0;
     } else {
         handleId = self->attackerHandle;
@@ -181,12 +172,12 @@ float CombatInventoryItemTorch::GetFuelPercent(CombatController* self__p) {
     if (handleId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&handleValue, &resolvedPtr);
         g.p = resolvedPtr;
-        target = (Struct_14082e360_target*)resolvedPtr;
+        target = (Actor*)resolvedPtr;
         resolvedCopy = resolvedPtr;
     } else {
         resolvedCopy = (char*)target;
     }
-    ActorValueOwner* subObj = (ActorValueOwner*)&target->actorValueOwner;  // src: GUESS (medium) (sub-object whose vtbl slot 1 is called)
+    ActorValueOwner* subObj = (ActorValueOwner*)&static_cast<ActorValueOwner&>(*target);  // src: GUESS (medium) (sub-object whose vtbl slot 1 is called)
     float raw = subObj->GetActorValue(9);  // src: GUESS (low) (raw value from vtbl call)
     float scaled = raw * kFloat_0p01_copy3;  // src: GUESS (medium) (value scaled by 0.01f per header comment)
     return scaled;  // src: GUESS (low)
@@ -338,7 +329,7 @@ void* CombatInventoryItemTorch::LoadGame_14082e780(BGSLoadGameBuffer* buf /* src
 }
 
 // sub_14082f320  name: CombatInventoryItemTorch::~CombatInventoryItemTorch  // src: GUESS (confidence: high) (scalar deleting wrapper; calls base dtor sub_14082cd30, frees 0x38 bytes when flags&1)
-// sub_14082f320: scalar deleting wrapper; runs sub_14082cd30(self), frees self (size 0x38) if flags&1, returns self
+// sub_14082f320: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemTorch* CombatInventoryItemTorch::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14082f320);
     this->Destruct();

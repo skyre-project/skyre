@@ -1,6 +1,9 @@
 // CombatBehaviorFleeThroughDoor: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFleeThroughDoor.h
 #include "types/CombatBehaviorFleeThroughDoor.h"
+#include "engine_views.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatPath.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESRace.h"
@@ -15,32 +18,11 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-namespace {
-// Struct_14089fa20_unk158: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_14089fa20_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_14089fa20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089fa20_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089fa20_obj) == 0xC, "Struct_14089fa20_obj layout");
-}
-namespace {
-// Struct_14089fa20_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089fa20_currentThread {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089fa20_currentThread) == 0x160, "Struct_14089fa20_currentThread layout");
-}
 // TESObjectREFR in sub_14089fa20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14089fa20_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -61,24 +43,9 @@ struct Struct_14089fa20_rec {
 static_assert(sizeof(Struct_14089fa20_rec) == 0x10, "Struct_14089fa20_rec layout");
 }
 namespace {
-// Struct_14089fa20_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14089fa20_e {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int storageOffset;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089fa20_e) == 0x18, "Struct_14089fa20_e layout");
-}
-namespace {
 // Struct_14089fa20_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089fa20_map {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* table;                        // 28  src: GUESS (low)
+    clib::BSTScatterTable map;          // 00
     void* storage;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089fa20_map) == 0x38, "Struct_14089fa20_map layout");
@@ -97,7 +64,6 @@ extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(BSRandom* rng, unsigned n);  // 140ce44e0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
 extern "C" unsigned long long sub_1404da410(Pathing* self, char* a2, void* a3, float a4, char* a5);
@@ -163,7 +129,7 @@ __forceinline void DefaultPos(Pos& p) {
 void CombatBehaviorFleeThroughDoor::Enter() {
     SKD_FN(14089fa20);
     s64* nodeData = (s64*)this;
-    CombatThreadContext* ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;  // src: GUESS (medium) combat controller
+    CombatThreadContext* ctl = (CombatThreadContext*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;  // src: GUESS (medium) combat controller
     Actor* attacker;  // src: GUESS (high) attacker reference
     unsigned h;
     if (ctl->useActorPointers) {
@@ -178,7 +144,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, (char**)&attackerRef);
         attacker = attackerRef;
     }
-    ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;
+    ctl = (CombatThreadContext*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;
     TESObjectREFR* target;  // src: GUESS (high) target reference
     unsigned targetId;
     if (ctl->useActorPointers) {
@@ -202,29 +168,17 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         if (!((float)(unsigned long long)r * *(float*)&kb > chance)) {
             TESWorldSpace* cellT = target->GetSpace();  // src: GUESS (confidence: medium) (read off the code: cellT -> TESWorldSpace)
             if ((char*)cellT == (char*)attacker->GetSpace()) {
-                CombatThreadContext* ctl2 = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;  // src: GUESS (medium) combat controller
+                CombatThreadContext* ctl2 = (CombatThreadContext*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;  // src: GUESS (medium) combat controller
                 Struct_14089fa20_map* map = (Struct_14089fa20_map*)ctl2->blackboard;  // src: GUESS (medium) last-used reference map
                 struct {
                     uint64_t ref;
                     float time;
                     float pad;
                 } none = {0, 0.0f, 0.0f};  // retail rbp-0x38: {ref, time +0x8}
-                unsigned hash;
-                BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp);
                 Struct_14089fa20_rec* rec = 0;  // src: GUESS (medium) map record {ref, time}
-                char* tbl = (char*)map->table;
-                if (tbl) {
-                    Struct_14089fa20_e* e = &((Struct_14089fa20_e*)tbl)[(hash & (unsigned)(map->mapCapacity - 1))];
-                    if (e->next) {
-                        for (;;) {
-                            if ((char*)e->key == g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp) {
-                                rec = (Struct_14089fa20_rec*)((char*)map->storage + e->storageOffset);
-                                break;
-                            }
-                            e = (Struct_14089fa20_e*)e->next;
-                            if ((char*)e == (char*)map->sentinel) break;
-                        }
-                    }
+                unsigned int value;
+                if (hash_map::TableOf<uint64_t, uint32_t>(map->map).Find((unsigned long long)g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp, value)) {
+                    rec = (Struct_14089fa20_rec*)((char*)map->storage + value);
                 }
                 if (!rec) {
                     unsigned nm = 0xff7fffffu;  // -FLT_MAX: never used
@@ -287,7 +241,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                 }
                 if (best) {
                     unsigned minusOne = 0xbf800000u;  // -1.0f
-                    Struct_14089fa20_obj* obj = (Struct_14089fa20_obj*)CombatPathUtilities_CreatePath_ecad0((char*)attacker, (int*)&bestPos, *(float*)&minusOne, 3);  // src: GUESS (medium) new node data
+                    CountedObject* obj = (CountedObject*)CombatPathUtilities_CreatePath_ecad0((char*)attacker, (int*)&bestPos, *(float*)&minusOne, 3);  // src: GUESS (medium) new node data
                     NiRefObject* old = (NiRefObject*)(*nodeData);  // src: GUESS (medium) previous node data
                     if (((char*)old) != (char*)obj) {
                         if (obj) _InterlockedIncrement((volatile long*)&obj->refCount);

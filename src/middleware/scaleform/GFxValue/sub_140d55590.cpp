@@ -33,17 +33,6 @@ static_assert(sizeof(Struct_140d55590_v1) == 0x94, "Struct_140d55590_v1 layout")
 }
 
 namespace {
-// Struct_140d55590_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d55590_v4 {
-    char* nextEntry;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x60];
-    int sessionId;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140d55590_v4) == 0x70, "Struct_140d55590_v4 layout");
-}
-
-namespace {
 // Struct_140d55590_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55590_v7 {
     unsigned char _pad_0[0x8];
@@ -72,7 +61,7 @@ extern "C" void GFxMovieRoot_ActionQueueType_AddToFreeList(void* tbl, void* node
 extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
     GFxMovieRoot__ActionQueueType* actionQueue;
     int currentPrio;
-    Struct_140d55590_v4* unk00;
+    GFxMovieRoot__ActionEntry* unk00;
     char* unk10;
     char* nextEntry;
     Struct_140d55590_v7* queue;
@@ -91,15 +80,15 @@ extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
     if (currentPrio < 6) {
     again:
         unk10 = 0;
-        unk00 = (Struct_140d55590_v4*)((Struct_140d55590_v1_el*)actionQueue)[(long long)currentPrio].head;
+        unk00 = (GFxMovieRoot__ActionEntry*)((Struct_140d55590_v1_el*)actionQueue)[(long long)currentPrio].head;
         if (!unk00)
             goto next;
     scan:
-        nextEntry = unk00->nextEntry;
-        if (unk00->sessionId == (int)self->SessionId)
+        nextEntry = (char *)unk00->pNextEntry;
+        if (unk00->SessionId == (int)self->SessionId)
             goto found;
         unk10 = (char*)unk00;
-        unk00 = (Struct_140d55590_v4*)nextEntry;
+        unk00 = (GFxMovieRoot__ActionEntry*)nextEntry;
         if (nextEntry)
             goto scan;
     next:
@@ -113,16 +102,16 @@ extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
             *(char**)unk10 = nextEntry;
         else
             ((Struct_140d55590_v1_el*)actionQueue)[(long long)currentPrio].head = nextEntry;
-        if (!unk00->nextEntry)
+        if (!unk00->pNextEntry)
             ((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].tail = unk10;
         queue = (Struct_140d55590_v7*)((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].head;
         if ((char*)unk00 == queue->insertEntry) {
-            newTail = unk00->nextEntry;
+            newTail = (char *)unk00->pNextEntry;
             if (!newTail)
                 newTail = unk10;
             queue->insertEntry = newTail;
         }
-        unk00->nextEntry = 0;
+        unk00->pNextEntry = 0;
     }
 done:
     lastEntry = self->pLastEntry;

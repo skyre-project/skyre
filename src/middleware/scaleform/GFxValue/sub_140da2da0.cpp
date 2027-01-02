@@ -1,24 +1,9 @@
 // name: GASMatrixObject::GetMatrixAsValuesArray  // src: GUESS (confidence: low) (reads a, b, c, d, tx and ty of an object as six ActionScript values; ToString uses it)
 // sub_140da2da0: populates 6 matrix members ("a", "b", "c", "d", "tx", "ty") from a Scaleform object, defaulting to identity.
 #include <stddef.h>
+#include "types/GASGlobalContext.h"
+#include "types/GASObject.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140da2da0_a2: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_140da2da0_a2 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140da2da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da2da0_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140da2da0_a1) == 0x28, "Struct_140da2da0_a1 layout");
-}
 
 namespace {
 // Struct_140da2da0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -54,14 +39,14 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* objectBase /* src: GUESS (medium) */, char** contextRef /* src: GUESS (medium) */, Struct_140da2da0_a3* dst /* src: GUESS (medium) */) {
-    char* interfacePtr = (char*)&objectBase->objectInterface;
+extern "C" unsigned char* sub_140da2da0(GASObject* objectBase /* src: GUESS (medium) */, char** contextRef /* src: GUESS (medium) */, Struct_140da2da0_a3* dst /* src: GUESS (medium) */) {
+    char* interfacePtr = (char*)&objectBase->objectInterfaceVtable;
     GFxVal val;
     Obj* strObj;
 
     typedef bool(__fastcall * GetMemberFn)(char*, char**, Obj**, unsigned char*);
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->stringManager, "a", 1, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)(*contextRef))->StringManager, "a", 1, 0);
     ++strObj->refCount;
     bool r1 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)dst);
     if (--strObj->refCount == 0)
@@ -73,7 +58,7 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* objectBase /* src: 
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->stringManager, "b", 1, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)(*contextRef))->StringManager, "b", 1, 0);
     ++strObj->refCount;
     bool r2 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->matrixB);
     if (--strObj->refCount == 0)
@@ -85,7 +70,7 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* objectBase /* src: 
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->stringManager, "c", 1, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)(*contextRef))->StringManager, "c", 1, 0);
     ++strObj->refCount;
     bool r3 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->matrixC);
     if (--strObj->refCount == 0)
@@ -97,7 +82,7 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* objectBase /* src: 
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->stringManager, "d", 1, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)(*contextRef))->StringManager, "d", 1, 0);
     ++strObj->refCount;
     bool r4 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->matrixD);
     if (--strObj->refCount == 0)
@@ -109,7 +94,7 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* objectBase /* src: 
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->stringManager, "tx", 2, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)(*contextRef))->StringManager, "tx", 2, 0);
     ++strObj->refCount;
     bool r5 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->translateX);
     if (--strObj->refCount == 0)
@@ -121,7 +106,7 @@ extern "C" unsigned char* sub_140da2da0(Struct_140da2da0_a1* objectBase /* src: 
         GASValue_dtor((char*)&val);
     }
 
-    strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da2da0_a2*)(*contextRef))->stringManager, "ty", 2, 0);
+    strObj = (Obj*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)(*contextRef))->StringManager, "ty", 2, 0);
     ++strObj->refCount;
     bool r6 = (*(GetMemberFn*)(*(char**)interfacePtr + 0x58))(interfacePtr, contextRef, &strObj, (unsigned char*)&dst->translateY);
     if (--strObj->refCount == 0)

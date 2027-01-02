@@ -18,6 +18,7 @@
 #include <windows.h>
 #include "types/CustomUtils__HasForceGreetVisitor.h"
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
 #include "creator_managers.h"
@@ -29,20 +30,6 @@ namespace {
 struct Struct_BGSProcedureTreeBranch_conditions_10_data_el {
     unsigned char unk00[0x8];           // 00
 };
-}
-
-namespace {
-// Struct_14048a990_apCopy: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048a990_apCopy {
-    unsigned char _pad_0[0x10];
-    char* childArray;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    unsigned int childCount;                 // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    unsigned int flags;                 // 28  src: GUESS (low) (field of BGSProcedureTreeBranch)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14048a990_apCopy) == 0x30, "Struct_14048a990_apCopy layout");
 }
 
 // Opaque_14048a990_created: an object the code only passes on; src: SHAPE (class not known)
@@ -69,10 +56,9 @@ static_assert(sizeof(Struct_14048aff0_expectedOwner) == 0x8, "Struct_14048aff0_e
 }
 extern "C" char DAT_1418c6a90[];
 extern "C" char DAT_1418c6b20[];
-extern "C" void TESCondition_ctor(char* a);  // 1404a67f0
+extern "C" void TESCondition_ctor(char* a) throw(...);  // 1404a67f0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
-extern "C" void BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-#define C(x) try { x; } catch (...) { throw; }
+extern "C" void BSTArrayHeapAllocator_ctor(char* a) throw(...);  // 140ce0cb0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_1417e16e8[];
 namespace {
@@ -102,7 +88,6 @@ extern "C" void* vtbl_1417e1408[];
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void TESCondition_Copy(char** self, char** srcList, char* a3);  // 1404a6ab0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 struct IAllocatorFunctor_14048a990 {
     void** vftable;
     void* allocator;
@@ -137,11 +122,6 @@ struct ExtraData10 {
     __forceinline ExtraData10() : a(0), b(0), c(0) {}
 };
 
-struct ScatterEntry {
-    unsigned long long key;
-    void* val;
-    ScatterEntry* next;
-};
 
 }
 struct IAllocatorFunctor_14048aca0 { void** vt; };
@@ -166,20 +146,51 @@ struct Str17 {
 }
 extern "C" void TESCondition_InitItem(void* self, TESForm* apOwner);  // 1404a6940
 
+extern "C" char* SKD_MAY_THROW(140ce0970)(void* base) throw(...);  // BSTArrayBase::BSTArrayBase
+extern "C" void SKD_MAY_THROW(140ce0f30)(void* allocator);          // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
+extern "C" void BGSProcedureTreeConditionalItem_dtor(void* item);  // 140456f60: the destructor of BGSProcedureTreeConditionalItem
+extern "C" void sub_140457150(void* item);                          // the destructor of BGSProcedureTreeItem
+namespace {
+struct ItemConstructor {  // BGSProcedureTreeItem
+    const void* vtbl;
+    __forceinline ItemConstructor() {}
+    ~ItemConstructor() { sub_140457150(this); }
+};
+struct ConditionalItemConstructor : ItemConstructor {  // BGSProcedureTreeConditionalItem
+    void* conditions;  // TESCondition
+    __forceinline ConditionalItemConstructor() {
+        vtbl = BGSProcedureTreeConditionalItem_vftable;
+        TESCondition_ctor((char*)&conditions);
+    }
+    ~ConditionalItemConstructor() { BGSProcedureTreeConditionalItem_dtor(this); }
+};
+struct ChildAllocator {
+    void* data;
+    unsigned capacity;
+    __forceinline ChildAllocator() { BSTArrayHeapAllocator_ctor((char*)this); }
+    ~ChildAllocator() { SKD_MAY_THROW(140ce0f30)(this); }
+};
+struct ChildArray : ChildAllocator {
+    unsigned size;
+    unsigned pad14;
+    __forceinline ChildArray() { SKD_MAY_THROW(140ce0970)(&size); }
+};
+struct BranchVtable : ConditionalItemConstructor {
+    __forceinline BranchVtable() { vtbl = BGSProcedureTreeBranch_vftable; }
+};
+struct BranchConstructor : BranchVtable {
+    ChildArray children;
+    unsigned flags;
+    __forceinline BranchConstructor() : flags(0) {}
+};
+static_assert(offsetof(BranchConstructor, children) == 0x10 && offsetof(BranchConstructor, flags) == 0x28, "BGSProcedureTreeBranch layout");
+}
+
 // sub_140456a90  name: BGSProcedureTreeBranch::BGSProcedureTreeBranch  // src: GUESS (confidence: medium) (sets vtables and runs member ctors; called by the Random/Simultaneous/Stacked Create functions)
-// sub_140456a90: constructor for a BGSProcedureTreeBranch-derived object; sets vtables, runs member ctors, zeroes +0x28.
 BGSProcedureTreeBranch* BGSProcedureTreeBranch::Construct() {
     SKD_FN(140456a90);
-    // base vtable first, then base-class ctor on the +0x8 subobject
-    *(char**)this = BGSProcedureTreeConditionalItem_vftable;
-    C(TESCondition_ctor((char*)&this->conditions));  // src: GUESS (low)
-    // derived vtable replaces the base one before the remaining members are built
-    *(char**)this = BGSProcedureTreeBranch_vftable;
-    char* subobj = (char*)&this->conditions_10;  // src: GUESS (medium)
-    C(BSTArrayHeapAllocator_ctor(subobj));
-    C(BSTArrayBase_ctor(subobj + 0x10));
-    this->flags = 0;
-    return this;  // src: GUESS (low)
+    ((BranchConstructor*)this)->BranchConstructor::BranchConstructor();
+    return this;
 }
 
 // sub_140458eb0  name: BGSProcedureTreeBranch::`scalar deleting destructor'  // src: FO4_PDB (order: between 140458e70 and 140458f40; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
@@ -248,9 +259,9 @@ void** BGSProcedureTreeBranch::Destruct() {
 unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */, char* apOwner /* name src: FO4_PDB */) {
     SKD_FN(14048a990);
     TESCondition_Copy((char**)&this->conditions, (char**)(apCopy + 8), apOwner);
-    this->flags = ((Struct_14048a990_apCopy*)apCopy)->flags;
+    this->flags = ((BGSProcedureTreeBranch*)apCopy)->flags;
 
-    unsigned int count = ((Struct_14048a990_apCopy*)apCopy)->childCount;
+    unsigned int count = ((BGSProcedureTreeBranch*)apCopy)->conditions_10.size;
     clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->conditions_10;
     unsigned int req = arr->size + count;
     unsigned int cur = arr->capacity;
@@ -264,32 +275,11 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
         size_t offset = 0;
         u64 rem = count;
         do {
-            void* srcElem = *(void**)(((Struct_14048a990_apCopy*)apCopy)->childArray + offset);
+            void* srcElem = *(void**)((char *)((BGSProcedureTreeBranch*)apCopy)->conditions_10.data + offset);
             u64* keyObj = (*(unsigned long long* (**)(void*))(*(char**)srcElem + 0x30))(srcElem);
             Opaque_14048a990_created* created = nullptr;
 
-            creator_managers::ProcedureTreeItems* procedureTreeItems = creator_managers::ProcedureTreeItems::GetSingleton();
-
-            unsigned int hash = 0;
-            BSCRC32_CRC_8Bytes(&hash, *keyObj);
-            char* table = ((char*)procedureTreeItems->creators.entries);
-            if (table) {
-                unsigned int mask = procedureTreeItems->creators.capacity - 1;
-                ScatterEntry* entry = (ScatterEntry*)(table + 0x18ULL * (hash & mask));
-                if (entry->next != nullptr) {
-                    unsigned long long targetKey = *keyObj;
-                    ScatterEntry* sentinel = (ScatterEntry*)((void*)procedureTreeItems->creators.sentinel);
-                    while (entry->key != targetKey) {
-                        entry = entry->next;
-                        if (entry == sentinel)
-                            goto not_found;
-                    }
-                    void* fac = entry->val;
-                    if (fac)
-                        created = (Opaque_14048a990_created*)(*(void* (**)(void*))(*(char**)fac + 0x8))(fac);
-                }
-            }
-        not_found:
+            created = creator_managers::Make<creator_managers::ProcedureTreeItems, Opaque_14048a990_created>(*(const hash_map::StringKey*)keyObj);
             unsigned int idx;
             {
                 PushFunctor fn(((char*)arr));
@@ -298,7 +288,7 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
             ((void**)((*(char**)&arr->data)))[idx] = created;
 
             void* dstElem = *(void**)((*(char**)&arr->data) + offset);
-            Opaque_14048a990_srcElem2* srcElem2 = (Opaque_14048a990_srcElem2*)*(void**)(((Struct_14048a990_apCopy*)apCopy)->childArray + offset);
+            Opaque_14048a990_srcElem2* srcElem2 = (Opaque_14048a990_srcElem2*)*(void**)((char *)((BGSProcedureTreeBranch*)apCopy)->conditions_10.data + offset);
             (*(void (**)(void*, void*, char*))(*(char**)dstElem + 0x8))(dstElem, srcElem2, apOwner);
 
             offset += 8;

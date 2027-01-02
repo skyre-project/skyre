@@ -3,15 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412efa10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412efa10_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412efa10_ctx) == 0x1A78, "Struct_1412efa10_ctx layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void* bnet_DeleteObject_ede90(void* p);  // 1412ede90
@@ -36,7 +28,7 @@ extern "C" void* sub_1412efa10(void* self /* src: GUESS (medium) */, void* downl
     ScopedHolder h;
     h.ptr = bnet_DownloadToFileRequest_ctor_78090(mem, download, a3, callback);
     h.deleter = bnet_DeleteObject_ede90;
-    Struct_1412efa10_ctx* ctx = (Struct_1412efa10_ctx*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(ctx->network, self, &h);
+    bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)ctx->network, self, &h);
     return self;
 }

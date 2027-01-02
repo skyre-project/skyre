@@ -5,19 +5,11 @@
 // negative), else 0.0. Otherwise: 1.0 unless vfunc +0x388 of DAT_143230778 returns true. Always returns true.
 // From the retail asm (2026-11-18); the result is stored as a double (movsd [r9]).
 #include "types/TESObjectREFR.h"
+#include "types/VATS.h"
 #include "types/PlayerCharacter.h"
 #include "types/PlayerCamera.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1403389c0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403389c0_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1403389c0_DAT_1431a5720) == 0x24, "Struct_1403389c0_DAT_1431a5720 layout");
-}
 
 // Opaque_1403389c0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403389c0_a2;
@@ -31,7 +23,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" bool sub_1403389c0(TESObjectREFR* self /* src: GUESS (low) */, Opaque_1403389c0_a2* a2 /* src: GUESS (low) */, Opaque_1403389c0_a3* a3 /* src: GUESS (low) */, double* result /* src: GUESS (medium) */) {
     *result = 0.0;
-    if (((Struct_1403389c0_DAT_1431a5720*)VATS_pInstance)->mode != 0) {
+    if (((VATS*)VATS_pInstance)->mode != 0) {
         PlayerCamera* cameraState = PlayerCamera_pInstance;  // src: GUESS (medium)
         double value = 0.0;  // src: GUESS (medium)
         if (cameraState->currentState == cameraState->cameraStates[2]) {

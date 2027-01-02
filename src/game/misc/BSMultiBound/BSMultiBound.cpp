@@ -14,14 +14,6 @@
 #include "types/NiObjectNET.h"
 #include <stddef.h>
 
-namespace {
-// Struct_140fcd6e0_newShape: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140fcd6e0_newShape {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];           // 08  src: GUESS (low) (field of BSMultiBoundShape)
-};
-}
-
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
@@ -43,14 +35,6 @@ extern "C" char DAT_141a698d0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" int DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140fcd630_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fcd630_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fcd630_newRef) == 0x10, "Struct_140fcd630_newRef layout");
-}
 struct MemoryManager;
 // Opaque_140fcd990_pos: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fcd990_pos;
@@ -97,7 +81,7 @@ void BSMultiBound::LinkObject_140fcd6e0(NiStream* stream) {
     BSMultiBoundShape* oldData = this->data;  // src: GUESS (medium)
     if ((__int64)oldData != newShape) {
         if (newShape)
-            _InterlockedIncrement((volatile long*)&((Struct_140fcd6e0_newShape*)newShape)->_refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((BSMultiBoundShape*)newShape)->_refCount)[0]);
         *(__int64*)&this->data = newShape;
         if (oldData) {
             // Drop the reference held on the old shape; free it on last release.
@@ -138,7 +122,6 @@ unsigned int BSMultiBound::IsEqual_140fcd7d0(NiObject* object) {
 }
 
 // sub_140fcd890  name: BSMultiBound::BSMultiBound  // src: FO4_PDB (order: between 140fcd7d0 and 140fcd990; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 67, here 91)
-// sub_140fcd890 -- BSMultiBound constructor: base ctor, vtable, zero +0x10/+0x18, then NiPointer member reset.
 BSMultiBound* BSMultiBound::Construct() {
     SKD_FN(140fcd890);
   EHC(NiObject_ctor((NiObject*)this));
@@ -189,7 +172,7 @@ long long BSMultiBound::CopyMembers(NiObjectNET* pDest /* name src: FO4_PDB */, 
     volatile long* oldRef = *(volatile long**)&pDest->controllers;  // src: GUESS (medium)
     if ((long long)oldRef != newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)((Struct_140fcd630_newRef*)newRef)->refCount);
+            _InterlockedIncrement((volatile long*)&((NiObject*)newRef)->_refCount);
         *(long long*)&pDest->controllers = newRef;
         if (oldRef) {
             newRef = (unsigned)_InterlockedExchangeAdd(oldRef + 2, -1);

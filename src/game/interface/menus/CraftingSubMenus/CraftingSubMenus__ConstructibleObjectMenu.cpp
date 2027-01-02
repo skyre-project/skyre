@@ -43,16 +43,6 @@ static_assert(sizeof(Struct_1409194a0_p) == 0x18, "Struct_1409194a0_p layout");
 }
 
 namespace {
-// Struct_140923fa0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140923fa0_ret {
-    unsigned char _pad_0[0x1A];
-    char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x25];
-    long long createdItem;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140923fa0_ret) == 0x48, "Struct_140923fa0_ret layout");
-}
-namespace {
 struct VObj;
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -483,7 +473,6 @@ long long CraftingSubMenus__ConstructibleObjectMenu::Destruct_14091d220(char fla
 }
 
 // sub_14091de10  name: CraftingSubMenus::ConstructibleObjectMenu::Accept  // src: LE_MAP (?Accept@ConstructibleObjectMenu@CraftingSubMenus@@UAEXPAVCallbackProcessor@FxDelegateHandler@@@Z, matched by vtable slot 0x1 of CraftingSubMenus::ConstructibleObjectMenu)
-// sub_14091de10: cloned from sub_14091e420 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14091de10: seven string-keyed virtual lookups, each handle released via refcount; returns last lookup result
 __int64 CraftingSubMenus__ConstructibleObjectMenu::RegisterCallbacks(void* registry /* src: GUESS (medium) */) {
     SKD_FN(14091de10);
@@ -529,7 +518,7 @@ __int64 CraftingSubMenus__ConstructibleObjectMenu::RegisterCallbacks(void* regis
 // sub_140923fa0  name: CraftingSubMenu::SetItemTypeProperty  // src: GUESS (confidence: low) (resolves a slot object, then writes a "type" member via GFxValue SetMember and releases the key buff)
 __int64 CraftingSubMenus__ConstructibleObjectMenu::SetItemTypeProperty(Struct_140923fa0* query /* src: GUESS (low) */) {
     SKD_FN(140923fa0);
-    Struct_140923fa0_ret* ret;  // src: GUESS (low)
+    BGSConstructibleObject* ret;  // src: GUESS (low)
     void* target;  // src: GUESS (low) (object at slot entry +0x40 with type tag 0x1A)
     // splitlocal_fix: retail stack record rsp+0x38..0x44 {v5 +0x0, v6 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v5[0x8 + 0x18];
@@ -543,13 +532,13 @@ __int64 CraftingSubMenus__ConstructibleObjectMenu::SetItemTypeProperty(Struct_14
     double& typeDefault = *reinterpret_cast<double*>(slf_v5 + 0x8 + 0x10);  // src: GUESS (low) (constant DAT_141974198 reinterpreted as int*)
     __int64* slotTable = *(__int64**)(&this->recipes);  // src: GUESS (low)
     unsigned long long slotIndex = this->currentIndex;
-    ret = (Struct_140923fa0_ret*)slotTable[slotIndex * 2];
+    ret = (BGSConstructibleObject*)slotTable[slotIndex * 2];
     if (ret) {
-        ret = (Struct_140923fa0_ret*)ret->createdItem;
+        ret = (BGSConstructibleObject*)ret->createdItem;
         if (ret) {
             target = (ret->formType == 0x1A) ? (void*)ret : (void*)0;
             if (target) {
-                ret = (Struct_140923fa0_ret*)(*(__int64 (**)(void*))(*(char**)target + 0xC8))(target);
+                ret = (BGSConstructibleObject*)(*(__int64 (**)(void*))(*(char**)target + 0xC8))(target);
                 if (!(char)(__int64)ret) {
                     slotValue = 0;
                     flags = 3;
@@ -557,7 +546,7 @@ __int64 CraftingSubMenus__ConstructibleObjectMenu::SetItemTypeProperty(Struct_14
                     // Write the "type" member; resolve flag comes from query's flag bits.
                     GFxValue_ObjectInterface_SetMember((void**)query->unk00, (char*)query->unk10, "type", &slotValue,
                                                        (query->unk08 & 0x8F) == 8);
-                    ret = (Struct_140923fa0_ret*)(flags >> 6);
+                    ret = (BGSConstructibleObject*)(flags >> 6);
                     if (flags & 0x40)
                         GFxValue_ObjectInterface_ObjectRelease((void*)slotValue, (char*)&slotValue, *(int**)&typeDefault);
                 }

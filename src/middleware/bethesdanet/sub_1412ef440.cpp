@@ -1,14 +1,7 @@
 // name: bnet::StartDownload_1412ef440  // src: GUESS (confidence: low) (dispatch on bnet::Library::IsRunning; runs either the vtable+da290 path or the eee00/ee6b0 path, returns a2)
 // sub_1412ef440: dispatch on sub_1412fce70; runs either the vtable+da290 path or the eee00/ee6b0 path, returns a2.
+#include "types/bnet__GlobalContext.h"
 
-namespace {
-// Struct_1412ef440_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ef440_t {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ef440_t) == 0x1A78, "Struct_1412ef440_t layout");
-}
 struct Holder;
 extern "C" char* bnet_MakeErrorResult_AndQueueCallback_da290(char* self, void* arg, Holder* h);  // 1412da290
 extern "C" void** bnet_Client_QueueTask_ee6b0(char* self, void** out, void** src);  // 1412ee6b0
@@ -35,8 +28,8 @@ extern "C" void* sub_1412ef440(void* object /* src: GUESS (low) */, void* out /*
     } else {
         Guard g;
         bnet_FileDownload_Start(object, &g, callback);
-        Struct_1412ef440_t* t = (Struct_1412ef440_t*)bnet_GetGlobalContext();
-        bnet_Client_QueueTask_ee6b0(t->network, (void**)out, (void**)&g);
+        bnet__GlobalContext* t = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Client_QueueTask_ee6b0((char *)t->network, (void**)out, (void**)&g);
         return out;
     }
 }

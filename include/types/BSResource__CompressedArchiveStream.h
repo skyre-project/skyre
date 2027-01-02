@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSResource__ArchiveStream.h"
 
+struct Lz4DecompressState;
 struct BSResource__CompressedArchiveStream;
 
 struct BSResource__CompressedArchiveStream_vtbl {
@@ -45,7 +46,7 @@ struct BSResource__CompressedArchiveStream : public BSResource__ArchiveStream {
 
     // flat union member was: const BSResource__CompressedArchiveStream_vtbl* vtbl; // classhdr: vtable access
 
-    void* data;                               // 30  Data*
+    Lz4DecompressState* data;                 // 30  Data*  // type src: EXE (the code stores or reads this class here)
     uint32_t totalRead;                       // 38  std::uint32_t
     uint32_t unk3C;                           // 3C  std::uint32_t
 

@@ -1,6 +1,8 @@
 // name: hkpHeightFieldAgent::processCollision  // src: HAVOK_SDK (vtable slot 0x6 of hkpHeightFieldAgent, declared by hkpCollisionAgent: void processCollision(hkpCdBody* a, hkpCdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* result))
 // sub_1410d3b80: hkpSphereHeightFieldAgent heightfield collision processing
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpProcessCollisionOutput.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpCdBody.h"
@@ -17,50 +19,6 @@ struct Struct_1410d3b80_outPtr {
     unsigned char _pad_0[0xC];
     unsigned char radius[0x8];  // 0C  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_1410d3b80_curTimer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d3b80_curTimer {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d3b80_curTimer) == 0x18, "Struct_1410d3b80_curTimer layout");
-}
-
-namespace {
-// Struct_1410d3b80_curTimerEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d3b80_curTimerEnd {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d3b80_curTimerEnd) == 0x18, "Struct_1410d3b80_curTimerEnd layout");
-}
-
-namespace {
-// Struct_1410d3b80_tlsTimer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d3b80_tlsTimer {
-    unsigned char _pad_0[0x8];
-    unsigned long long timer;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d3b80_tlsTimer) == 0x20, "Struct_1410d3b80_tlsTimer layout");
-}
-
-namespace {
-// Struct_1410d3b80_tlsTimerEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d3b80_tlsTimerEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerEnd;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d3b80_tlsTimerEnd) == 0x20, "Struct_1410d3b80_tlsTimerEnd layout");
 }
 
 namespace {
@@ -92,12 +50,12 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 1
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 
 extern "C" void sub_1410d3b80(hkpHeightFieldAgent* agent /* src: GUESS (medium) */, hkpCdBody* cdBodyOne /* src: GUESS (medium) */, hkpCdBody* cdBodyTwo /* src: GUESS (medium) */, hkpProcessCollisionInput* collInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collOutput /* src: GUESS (medium) */) {
-    Struct_1410d3b80_tlsTimer* tlsTimer = (Struct_1410d3b80_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d3b80_curTimer* curTimer = (Struct_1410d3b80_curTimer*)tlsTimer->timer;
-    if ((uint64_t)curTimer < tlsTimer->bufferEnd) {
-        curTimer->timerName = str_TtHeightField;
-        curTimer->timestamp = __rdtsc();
-        tlsTimer->timer = (uint64_t)&curTimer->nextRecord;
+    hkMonitorStream* tlsTimer = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curTimer = (hkMonitorStream__TimerCommand*)tlsTimer->end;
+    if ((uint64_t)curTimer < ((unsigned long long)tlsTimer->capacityMinusPadding)) {
+        curTimer->name = (const char *)str_TtHeightField;
+        curTimer->timeStamp = __rdtsc();
+        tlsTimer->end = (char *)(uint64_t)&curTimer->next;
     }
 
     uintptr_t bodyA = (uintptr_t)cdBodyOne->shape;
@@ -230,11 +188,11 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* agent /* src: GUESS (medium) 
         lifo4->stack.cur = buf1;
     }
 
-    Struct_1410d3b80_tlsTimerEnd* tlsTimerEnd = (Struct_1410d3b80_tlsTimerEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d3b80_curTimerEnd* curTimerEnd = (Struct_1410d3b80_curTimerEnd*)tlsTimerEnd->timerEnd;
-    if ((uint64_t)curTimerEnd < tlsTimerEnd->bufferEnd) {
-        curTimerEnd->timerName = str_Et;
-        curTimerEnd->timestamp = __rdtsc();
-        tlsTimerEnd->timerEnd = (uint64_t)&curTimerEnd->nextRecord;
+    hkMonitorStream* tlsTimerEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curTimerEnd = (hkMonitorStream__TimerCommand*)tlsTimerEnd->end;
+    if ((uint64_t)curTimerEnd < ((unsigned long long)tlsTimerEnd->capacityMinusPadding)) {
+        curTimerEnd->name = (const char *)str_Et;
+        curTimerEnd->timeStamp = __rdtsc();
+        tlsTimerEnd->end = (char *)(uint64_t)&curTimerEnd->next;
     }
 }

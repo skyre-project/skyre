@@ -138,7 +138,7 @@ struct TESTopicInfo : public TESForm {
     SKD_METHOD void ClearEntryArray();                  // sub_1403f42b0
     SKD_METHOD void ClearEntryArray_1403f4370() noexcept; // sub_1403f4370
     SKD_METHOD TESTopicKeyEntry* sub_1403f4a40();       // sub_1403f4a40
-    SKD_METHOD unsigned int RemoveDataInfo(unsigned long long* key /* src: GUESS (medium) */); // sub_1403f5740
+    SKD_METHOD bool RemoveDataInfo(unsigned long long* key /* src: GUESS (medium) */); // sub_1403f5740
     SKD_METHOD void SetSpeaker(unsigned long long value /* src: GUESS (low) */); // sub_1403f5a10
     SKD_METHOD void SetWalkAwayTopic(unsigned long long value /* src: GUESS (medium) */); // sub_1403f5b80
     static SKD_METHOD void KillSDM();                   // sub_1403f1380
@@ -146,7 +146,7 @@ struct TESTopicInfo : public TESForm {
     SKD_METHOD long long RemoveKeyEntry();              // sub_1403f31b0
     static SKD_METHOD void ClearResponseNodes();        // sub_1403f3710
     SKD_METHOD void ReleaseOwnedRefs();                 // sub_1403f44a0
-    SKD_METHOD unsigned int Erase(unsigned long long* key /* src: GUESS (medium) */); // sub_1403f5850
+    SKD_METHOD bool Erase(unsigned long long* key /* src: GUESS (medium) */); // sub_1403f5850
     SKD_METHOD unsigned long long LookupLockedMapping(); // sub_1405ed570
     __declspec(noinline) void ClearResponseData_1403f41f0() noexcept;  // sub_1403f41f0
     SKD_METHOD void SetInfoIndex(unsigned short b);     // sub_1403f2620

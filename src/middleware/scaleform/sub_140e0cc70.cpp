@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Scale9Grid loader: reads a 4-float rect + id, validates it, and stores the rect into a cached 0x10-byte record.
 #include "types/GMemoryHeap.h"
+#include "types/GFxLoadProcess.h"
 #include "types/GFxStream.h"
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -14,19 +15,6 @@ struct Struct_140e0cc70_unk00 {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e0cc70_unk00) == 0x18, "Struct_140e0cc70_unk00 layout");
-}
-
-namespace {
-// Struct_140e0cc70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e0cc70_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char logBase[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* loadData;                        // 38  src: GUESS (medium)
-    unsigned char _pad_40[0x8];
-    unsigned char stream[0x3A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* altStream;                       // 3E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e0cc70_a1) == 0x3F0, "Struct_140e0cc70_a1 layout");
 }
 
 namespace {
@@ -50,15 +38,15 @@ extern "C" __int64 GFxLogBase_GFxLoadProcess_LogWarning(void*, const char*, ...)
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140e0cc70(GFxLoadProcess* loadProcess /* src: GUESS (medium) */) {
     struct Out {
         int f;
         int pad;
         Struct_140e0cc70_v11* obj;
     };
-    GFxStream* unk3E8 = (GFxStream*)loadProcess->altStream;
+    GFxStream* unk3E8 = (GFxStream*)loadProcess->pAltStream;
     if (!unk3E8)
-        unk3E8 = (GFxStream*)&loadProcess->stream;
+        unk3E8 = (GFxStream*)&loadProcess->ProcessInfo;
     float gridRect[4] = {0.0f, 0.0f, 0.0f, 0.0f};
     unsigned unk4C = unk3E8->Pos;
     int bytesLeft = unk3E8->DataSize - (int)unk4C;
@@ -74,16 +62,16 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
     int characterId = lowByte | highByte;
     GFxStream_ReadRect(unk3E8, gridRect);
     if (GFxStream_IsVerboseParse((char*)unk3E8)) {
-        GFxLogBase_LogParse_2b8b0((char*)&loadProcess->logBase, "Scale9GridLoader, id=%d, x=%d, y=%d, w=%d, h=%d\n",
+        GFxLogBase_LogParse_2b8b0((char*)&loadProcess->unk20, "Scale9GridLoader, id=%d, x=%d, y=%d, w=%d, h=%d\n",
                                   characterId, (int)gridRect[0], (int)gridRect[1], (int)gridRect[2], (int)gridRect[3]);
     }
     if (gridRect[0] >= gridRect[2])
-        return GFxLogBase_GFxLoadProcess_LogWarning(&loadProcess->logBase, "Scale9Grid has negative width %f\n",
+        return GFxLogBase_GFxLoadProcess_LogWarning((unsigned char(*)[24])&loadProcess->unk20, "Scale9Grid has negative width %f\n",
                                                     (double)((gridRect[2] - gridRect[0]) / 20.0f));
     if (gridRect[1] >= gridRect[3])
-        return GFxLogBase_GFxLoadProcess_LogWarning(&loadProcess->logBase, "Scale9Grid has negative height %f\n",
+        return GFxLogBase_GFxLoadProcess_LogWarning((unsigned char(*)[24])&loadProcess->unk20, "Scale9Grid has negative height %f\n",
                                                     (double)((gridRect[3] - gridRect[1]) / 20.0f));
-    char* unk38 = (char*)loadProcess->loadData;
+    char* unk38 = (char*)loadProcess->pLoadData;
     int key = characterId;
     Out out;
     out.f = 0;

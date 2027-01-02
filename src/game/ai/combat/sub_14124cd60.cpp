@@ -13,15 +13,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_14124cd60_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14124cd60_data_el {
-    unsigned char triangle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-};
-static_assert(sizeof(Struct_14124cd60_data_el) == 0x10, "Struct_14124cd60_data_el layout");
-}
-
-namespace {
 // Struct_14124cd60_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124cd60_unk00_el {
     unsigned short triangleIndex;               // 00  src: GUESS (medium)
@@ -74,7 +65,7 @@ extern "C" void sub_14124cd60(BSNavmeshObstacleCutter* self /* src: GUESS (mediu
             if ((unsigned)nb >= mesh->triangles.size)
                 continue;
             BSNavmeshObstacleUndoData* list2 = (BSNavmeshObstacleUndoData*)self->undoData;  // src: GUESS (low) same triangle list as above
-            clib::BSNavmeshTriangle* nbTri = (clib::BSNavmeshTriangle*)((Struct_14124cd60_data_el*)mesh->triangles.data)[nb].triangle;  // src: GUESS (medium) neighbour triangle record
+            clib::BSNavmeshTriangle* nbTri = (clib::BSNavmeshTriangle*)((clib::BSNavmeshTriangle*)mesh->triangles.data)[nb].vertices;  // src: GUESS (medium) neighbour triangle record
             bool found = false;  // src: GUESS (high) membership result
             unsigned cnt = list2->touchedTriangles.size;  // src: GUESS (medium) list length
             for (unsigned j = 0; j < cnt; ++j) {  // src: GUESS (high) search loop index

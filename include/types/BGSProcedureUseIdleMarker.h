@@ -71,7 +71,7 @@ struct BGSProcedureUseIdleMarker : public BGSProcedureTyped {
     SKD_METHOD char* InitActorLocation(void** arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_14048d5d0
     SKD_METHOD void Process(void** arContext /* name src: FO4_PDB */);              // sub_14048d620
     SKD_METHOD BGSProcedureUseIdleMarker* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_14048ebf0
-    static SKD_METHOD void InitSDM();                   // sub_14048d760
+    static __declspec(noinline) void InitSDM();                   // sub_14048d760
 };
 
 static_assert(sizeof(BGSProcedureUseIdleMarker) == 0x38, "BGSProcedureUseIdleMarker layout");

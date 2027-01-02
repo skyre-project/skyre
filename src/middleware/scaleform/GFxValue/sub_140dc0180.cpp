@@ -2,6 +2,7 @@
 // sub_140dc0180: ctor for object with two vtables (+0x0, +0x20, +0x68); conditional virtual release / free(0xA8) on flags.
 #include "gfx_delete.h"
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include "types/GVClass_141a35da8.h"
 #include "global_names.h"  // global names
 
@@ -14,13 +15,6 @@ struct Struct_140dc0180_self {
 static_assert(sizeof(Struct_140dc0180_self) == 0x70, "Struct_140dc0180_self layout");
 }
 
-namespace {
-// Struct_140dc0180_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc0180_v {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc0180_v) == 0x8, "Struct_140dc0180_v layout");
-}
 struct Rec;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
@@ -32,8 +26,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a35da8* sub_140dc0180(GVClass_141a35da8* self, unsigned flags) {
     *(void**)self = GASPrototype_GASMouse_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASMouse_GASEnvironment_vftable_20;
-    Struct_140dc0180_v* v = (Struct_140dc0180_v*)((Struct_140dc0180_self*)self)->prototypeBase;
-    v->vtbl = GASPrototype_GASMouse_GASEnvironment_vftable_68;
+    PolymorphicObject* v = (PolymorphicObject*)((Struct_140dc0180_self*)self)->prototypeBase;
+    (*(void **)v) = GASPrototype_GASMouse_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)v);
     GASObject_dtor((char*)self);
     gfx::FinishDelete(self, flags, 0xA8);

@@ -47,7 +47,6 @@ struct BSStripParticleSystem_140f9fa70 {
 extern "C" unsigned DAT_14369a278;
 
 // sub_140f9fc80  name: BSStripParticleSystem::BSStripParticleSystem  // src: FO4_PDB (BSStripParticleSystem::BSStripParticleSystem, Diaphora partial match (Same low complexity and names, ratio 0.911), agrees with candidate rank 1)
-// Constructor: runs base ctor sub_140f99cb0, sets vtable (DAT_141a60160) and byte +0x150 = 2, returns this.
 BSStripParticleSystem* BSStripParticleSystem::Construct() {
     SKD_FN(140f9fc80);
     NiParticleSystem_ctor((NiParticleSystem*)this);
@@ -57,7 +56,7 @@ BSStripParticleSystem* BSStripParticleSystem::Construct() {
 }
 
 // sub_140f9fd70  name: BSStripParticleSystem::~BSStripParticleSystem  // src: COMMONLIB (vtable slot 0x0: ~BSStripParticleSystem() override)
-// sub_140f9fd70: calls sub_140f9ea90(p); if (flag & 1) thunk(p, 0x198); returns p
+// sub_140f9fd70: Destroys the object; the caller's flag says whether its memory is freed too.
 BSStripParticleSystem* BSStripParticleSystem::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(140f9fd70);
     NiMeshParticleSystem_ClearParticleList(this);  // src: GUESS (low)

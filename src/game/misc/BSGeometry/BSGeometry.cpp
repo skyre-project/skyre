@@ -66,24 +66,6 @@ struct Struct_140fea5d0_dst {
 }
 
 namespace {
-// Struct_140efc290_newShaderProperty: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140efc290_newShaderProperty {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140efc290_newShaderProperty) == 0xC, "Struct_140efc290_newShaderProperty layout");
-}
-
-namespace {
-// Struct_140efc290_newSkinInstance: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140efc290_newSkinInstance {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiSkinInstance)
-};
-static_assert(sizeof(Struct_140efc290_newSkinInstance) == 0xC, "Struct_140efc290_newSkinInstance layout");
-}
-
-namespace {
 // Struct_1403cc770_partitions: the part of an object this function uses; src: SHAPE (a view, used as DismemberPartitionEntry by the code it comes from or goes to, field names from there)
 struct Struct_1403cc770_partitions {
     unsigned char _pad_0[0x2];
@@ -120,30 +102,6 @@ static_assert(sizeof(Struct_140efc810_subDecal) == 0x168, "Struct_140efc810_subD
 // Opaque_140efc6e0_baseResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140efc6e0_baseResult;
 
-namespace {
-// Struct_1403cc770_matched: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403cc770_matched {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x80];
-    unsigned int unk88;  // 88
-    unsigned char _pad_8C[0x4];
-    void* unk90;  // 90
-};
-static_assert(sizeof(Struct_1403cc770_matched) == 0x98, "Struct_1403cc770_matched layout");
-}
-
-namespace {
-// Struct_140efc810_decalSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140efc810_decalSrc {
-    unsigned char _pad_0[0xE4];
-    unsigned int centerX;                 // E4  src: GUESS (low)
-    unsigned int centerY;                 // E8  src: GUESS (low)
-    unsigned int centerZ;                 // EC  src: GUESS (low)
-    float radius;                        // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_140efc810_decalSrc) == 0xF8, "Struct_140efc810_decalSrc layout");
-}
 extern "C" char DAT_14331d760[];
 extern "C" void BSDismemberSkinInstance_UpdateDismemberPartion(void*, unsigned, unsigned char);  // 14021fe10
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
@@ -183,14 +141,6 @@ struct RefObj {
 }
 struct NiCloningProcess;
 struct NiObject;
-namespace {
-// Struct_140efc040_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140efc040_vt {
-    unsigned char _pad_0[0x138];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140efc040_vt) == 0x140, "Struct_140efc040_vt layout");
-}
 extern "C" NiObject* NiObject_CreateSharedClone(NiObject* p, NiCloningProcess* ctx);  // 140edc970
 extern "C" char vtbl_141a4a138[];
 extern "C" void NiAVObject_dtor_e0890(void* self);  // 140ee0890
@@ -336,7 +286,7 @@ void BSGeometry::HideHeadPartGeometry(TESRace* other /* src: GUESS (medium) form
     SKD_FN(1403cc770);
     BSGeometry* self /* src: GUESS (high) object whose flags are toggled */ = this;
     if (self && ((NiAVObject*)self)->AsGeometry() != 0) {  // vslot 007 (AsGeometry) gates the update
-        Struct_1403cc770_matched* attachedObj = (Struct_1403cc770_matched*)self->skinInstance;  // src: GUESS (medium) object at this+0x130
+        NiSkinInstance* attachedObj = self->skinInstance;  // src: GUESS (medium) object at this+0x130
         if (attachedObj) {
             bool derives = false;  // src: GUESS (medium) RTTI match result
             for (Struct_1403cc770_rtti* rtti = (Struct_1403cc770_rtti*)(char*)((NiObject*)attachedObj)->GetRTTI(); rtti;  // src: GUESS (medium) RTTI chain cursor
@@ -414,7 +364,7 @@ done:
 void BSGeometry::LinkObject(NiStream* stream) {
     SKD_FN(140efc290);
     this->NiAVObject::LinkObject(stream);
-    Struct_140efc290_newSkinInstance* newSkinInstance = (Struct_140efc290_newSkinInstance*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium) resolved skin instance from stream
+    NiSkinInstance* newSkinInstance = (NiSkinInstance*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium) resolved skin instance from stream
     NiSkinInstance* oldSkinInstance = this->skinInstance;  // src: GUESS (medium) previously held skin instance
     if (((volatile long*)oldSkinInstance) != (volatile long*)newSkinInstance) {
         if (newSkinInstance)
@@ -423,13 +373,13 @@ void BSGeometry::LinkObject(NiStream* stream) {
         if (oldSkinInstance && _InterlockedExchangeAdd((volatile long*)oldSkinInstance + 2, -1) == 1)
             oldSkinInstance->DeleteThis();
     }
-    Struct_140efc290_newShaderProperty* newShaderProperty = (Struct_140efc290_newShaderProperty*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium) resolved shader property from stream
+    NiShadeProperty* newShaderProperty = (NiShadeProperty*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium) resolved shader property from stream
     if (newShaderProperty)
-        ((NiShadeProperty*)newShaderProperty)->SetupGeometry(this);
+        newShaderProperty->SetupGeometry(this);
     BSShaderProperty* oldShaderProperty = this->shaderProperty;  // src: GUESS (medium) previously held shader property
     if (((volatile long*)oldShaderProperty) != (volatile long*)newShaderProperty) {
         if (newShaderProperty)
-            _InterlockedIncrement((volatile long*)&newShaderProperty->refCount);
+            _InterlockedIncrement((volatile long*)&newShaderProperty->_refCount);
         *(char**)&this->shaderProperty = (char*)newShaderProperty;
         if (oldShaderProperty && _InterlockedExchangeAdd((volatile long*)oldShaderProperty + 2, -1) == 1)
             oldShaderProperty->DeleteThis();
@@ -596,11 +546,11 @@ long long BSGeometry::UpdateWorldBound_140efc810() {
     if (this->skinInstance) {
         BSSkinnedDecalTriShape* subDecal = this->AsSkinnedDecalTriShape();  // src: GUESS (medium) skinned decal shape
         if (subDecal) {
-            Struct_140efc810_decalSrc* decalSrc = (Struct_140efc810_decalSrc*)subDecal->eometry;  // src: GUESS (low) source block for bound copy
-            *(unsigned*)&this->worldBound.center.x = decalSrc->centerX;
-            *(unsigned*)&this->worldBound.center.y = decalSrc->centerY;
-            *(unsigned*)&this->worldBound.center.z = decalSrc->centerZ;
-            this->worldBound.radius = decalSrc->radius;
+            BSGeometry* decalSrc = subDecal->eometry;  // src: GUESS (low) source block for bound copy
+            *(unsigned*)&this->worldBound.center.x = (*(unsigned int*)&decalSrc->worldBound.center.x);
+            *(unsigned*)&this->worldBound.center.y = (*(unsigned int*)&decalSrc->worldBound.center.y);
+            *(unsigned*)&this->worldBound.center.z = (*(unsigned int*)&decalSrc->worldBound.center.z);
+            this->worldBound.radius = decalSrc->worldBound.radius;
         } else {
             Loc loc;
             loc.a = NiPoint3_ZERO;
@@ -830,10 +780,10 @@ void* BSGeometry::CopyMembers_140efc040(BSGeometry* dst /* src: GUESS (medium) *
         }
     }
     if (this->alphaProperty) {
-        Struct_140efc040_vt* vt = (Struct_140efc040_vt*)((*(void**)dst));  // this: GUESS (low)
+        BSGeometry_vtbl* vt = (BSGeometry_vtbl*)((*(void**)dst));  // this: GUESS (low)
         NiObject* resolved = NiObject_CreateSharedClone((NiObject*)this->alphaProperty, ctx);  // this: GUESS (low)
         // Virtual setter on the clone, slot at +0x138.
-        ((void (*)(char*, char*))((const BSGeometry_vtbl*)vt)->AttachProperty)((char*)dst, (char*)resolved);
+        ((void (*)(char*, char*))vt->AttachProperty)((char*)dst, (char*)resolved);
     }
     float scaleValue = this->modelBound.radius;  // this: GUESS (low)
     dst->modelBound.center.x = this->modelBound.center.x;
@@ -851,7 +801,7 @@ void* BSGeometry::CopyMembers_140efc040(BSGeometry* dst /* src: GUESS (medium) *
 }
 
 // sub_140efce40  name: BSGeometry::~BSGeometry  // src: COMMONLIB (vtable slot 0x0: ~BSGeometry() override)
-// sub_140efce40: BSGeometry scalar deleting destructor
+// sub_140efce40: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSGeometry::Destruct_140efce40(unsigned int flags) {
     SKD_FN(140efce40);
     BSGeometry_140efce40* self = (BSGeometry_140efce40*)this;

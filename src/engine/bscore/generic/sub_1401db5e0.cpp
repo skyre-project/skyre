@@ -21,9 +21,13 @@ extern "C" int sub_1401db5e0(TESForm* self /* src: GUESS (medium) */, unsigned* 
             if (sourceData) {
                 TESFile* fileRef = TESForm_GetFile(sourceData, -1);  // src: GUESS (low)
                 TESForm_AddCompileIndex((TESForm*)&formId, fileRef);
-                TESForm* resolvedForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
                 // sub_1415a97da is RTDynamicCast to BGSPerk; result is stored through formIdRef
-                *(void**)formIdRef = RTDynamicCast_a97da(resolvedForm, 0, TESForm_TypeDescriptor, BGSPerk_TypeDescriptor, 0);
+                *(void**)formIdRef = RTDynamicCast_a97da(
+                    (TESForm*)TESForm_GetFormByNumericID(formId),
+                    0,
+                    TESForm_TypeDescriptor,
+                    BGSPerk_TypeDescriptor,
+                    0);
             }
         }
     }

@@ -7,19 +7,11 @@
 //   returns a new 0x68-byte object (sub_140d10f50) with four number properties set through the interface
 //   vfunc +0x50 at ctx+0xf0 offsets 0x428 (xMin), 0x430 (xMax), 0x438 (yMin), 0x440 (yMax), each = twips / 20.0.
 #include "types/GASEnvironment.h"
+#include "types/GFxASCharacter.h"
 #include "types/GASFnCall.h"
 #include "types/GASObject.h"
 #include "types/GASGlobalContext.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140d56e50_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d56e50_v2 {
-    unsigned char _pad_0[0x98];
-    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d56e50_v2) == 0xA0, "Struct_140d56e50_v2 layout");
-}
 
 extern "C" long long GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
 extern "C" void* GASFnCall_Arg(char* self, int i);  // 140d0c7f0
@@ -58,12 +50,12 @@ inline void setNum(char* v5, long long* holder, long long nameOff, float twips) 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d56e50(GASFnCall* fnCall) {
-    Struct_140d56e50_v2* result = (Struct_140d56e50_v2*)GFx_SpriteGetTarget(fnCall);
+    GFxASCharacter* result = (GFxASCharacter*)GFx_SpriteGetTarget(fnCall);
     char* ownSprite = (char*)result;
     if (result) {
         if (fnCall->NArgs > 0) {
             void* targetArgument = GASFnCall_Arg((char*)fnCall, 0);
-            result = (Struct_140d56e50_v2*)(GASValue_ToASCharacter(targetArgument, fnCall->Env));
+            result = (GFxASCharacter*)(GASValue_ToASCharacter(targetArgument, fnCall->Env));
         }
         GASObject* object = 0;
         char* targetSprite;

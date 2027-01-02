@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IProfilePolicy;
 struct BSScript__SimpleAllocMemoryPagePolicy;  // classhdr: method type
 struct Struct_14149ca70;  // classhdr: method type
 struct BSScript__IVMSaveLoadInterface;  // classhdr: method type
@@ -24,7 +25,7 @@ struct BSScript__Stack {
     uint32_t _refCount;                       // 00  mutable volatile std::uint32_t
     uint32_t pad04;                           // 04  std::uint32_t
     void* policy;                             // 08  IMemoryPagePolicy*
-    void* profilePolicy;                      // 10  IProfilePolicy*
+    BSScript__IProfilePolicy* profilePolicy;  // 10  IProfilePolicy*  // type src: FO4_PDB
     int32_t pageCapacity;                     // 18  the pages, BSTSmallArray<MemoryPageData, 3>: capacity, negative while they stand in the array itself  // src: COMMONLIB
     unsigned char _pad_1C[0x4];
     void* pageData;                           // 20  the pages, or the first of them  // src: COMMONLIB
@@ -41,7 +42,7 @@ struct BSScript__Stack {
     uint32_t stackType;                       // 84  REX::TEnumSet<StackType, std::uint32_t>
     void* owningTasklet;                      // 88  BSTSmartPointer<Internal::CodeTasklet>
     void* callback;                           // 90  BSTSmartPointer<IStackCallbackFunctor>
-    void* nextStack;                          // 98  BSTSmartPointer<Stack>
+    BSScript__Stack* nextStack;               // 98  BSTSmartPointer<Stack>  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Dtor();                             // sub_14149e350

@@ -52,7 +52,7 @@ struct P16 {
 }
 
 // sub_1408ba320  name: CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextMelee,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> >,CombatBehaviorContextMelee::ATTACK_TYPE>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408ba320: call sub_140875320(self); if (flag & 1) free self with size 0x38; return self.
+// sub_1408ba320: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNode2* CombatBehaviorTreeCreateContextNode2::DeletingDtor_CombatBehaviorContextMelee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408ba320);
     this->Destruct();

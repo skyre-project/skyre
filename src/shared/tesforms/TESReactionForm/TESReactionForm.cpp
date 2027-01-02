@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
+#include "types/BGSLoadFormBuffer.h"
 #include "types/TESReactionForm.h"
 #include <windows.h>
 #include "types/BaseFormComponent.h"
@@ -16,15 +18,6 @@
 #include <new>
 
 namespace {
-// Struct_1401ef9e0_castNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ef9e0_castNode {
-    unsigned char _pad_0[0x8];
-    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESReactionForm)
-};
-static_assert(sizeof(Struct_1401ef9e0_castNode) == 0x10, "Struct_1401ef9e0_castNode layout");
-}
-
-namespace {
 // Struct_1401f05e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f05e0_node {
     void* form;                        // 00  src: GUESS (medium)
@@ -34,32 +27,6 @@ struct Struct_1401f05e0_node {
 static_assert(sizeof(Struct_1401f05e0_node) == 0x10, "Struct_1401f05e0_node layout");
 }
 
-namespace {
-// Struct_1401f05e0_reader: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401f05e0_reader {
-    unsigned char _pad_0[0x40];
-    unsigned int changeFlags;  // 40  src: GUESS (low) (field of BGSLoadFormBuffer)
-};
-static_assert(sizeof(Struct_1401f05e0_reader) == 0x44, "Struct_1401f05e0_reader layout");
-}
-
-namespace {
-// Struct_1401ef9e0_srcLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ef9e0_srcLink {
-    char* reaction;                        // 00  src: GUESS (medium)
-    char* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ef9e0_srcLink) == 0x10, "Struct_1401ef9e0_srcLink layout");
-}
-
-namespace {
-// Struct_1401ef9e0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ef9e0_tail {
-    unsigned char _pad_0[0x8];
-    char* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ef9e0_tail) == 0x10, "Struct_1401ef9e0_tail layout");
-}
 // Opaque_1401f0920_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f0920_ctx;
 
@@ -92,24 +59,6 @@ struct Struct_1401efca0_node {
     void* unk00;  // 00
 };
 static_assert(sizeof(Struct_1401efca0_node) == 0x8, "Struct_1401efca0_node layout");
-}
-
-namespace {
-// Struct_1401ef9e0_last: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ef9e0_last {
-    void* reaction;                        // 00  src: GUESS (medium)
-    void* linkNode;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401ef9e0_last) == 0x10, "Struct_1401ef9e0_last layout");
-}
-
-namespace {
-// Struct_1401ef9e0_linkNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401ef9e0_linkNode {
-    void* reaction;                        // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401ef9e0_linkNode) == 0x10, "Struct_1401ef9e0_linkNode layout");
 }
 
 extern "C" char DAT_1417fbb78[];
@@ -251,24 +200,8 @@ struct Node_1401f00f0 {
     Node_1401f00f0* next;
 };
 }
-namespace {
-// Struct_1401f0780_listNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401f0780_listNode {
-    unsigned char _pad_0[0x8];
-    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESReactionForm)
-};
-static_assert(sizeof(Struct_1401f0780_listNode) == 0x10, "Struct_1401f0780_listNode layout");
-}
 // Opaque_1401f0780_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f0780_key;
-namespace {
-// Struct_1401f0780_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f0780_cursor {
-    void* reaction;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f0780_cursor) == 0x10, "Struct_1401f0780_cursor layout");
-}
 // 1415a743c
 // sub_1401ef970  name: TESReactionForm::~TESReactionForm  // src: EXE (stores the vtables TESReactionForm -> BaseFormComponent into its object in this order (RTTI))
 // sub_1401ef970: TESReactionForm ctor (vptr set, base ctor, member ctor at +8, vptr to BaseFormComponent)
@@ -288,14 +221,14 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
     SKD_FN(1401ef9e0);
     AutoMemContext tag(MC_GAME_FORMS);
     char* ret = (char*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESReactionForm_TypeDescriptor, 0);  // src: GUESS (medium)
-    Struct_1401ef9e0_castNode* castNode = (Struct_1401ef9e0_castNode*)ret;  // src: GUESS (medium)
-    Struct_1401ef9e0_tail* tail = (Struct_1401ef9e0_tail*)&this->reactions;  // src: GUESS (medium)
+    TESReactionForm* castNode = (TESReactionForm*)ret;  // src: GUESS (medium)
+    clib::BSSimpleList<GROUP_REACTION *>* tail = &this->reactions;  // src: GUESS (medium)
     if (ret) {
         ret = (char*)this->ClearReactionList();
-        tail = (Struct_1401ef9e0_tail*)&this->reactions;
-        Struct_1401ef9e0_srcLink* srcLink = (Struct_1401ef9e0_srcLink*)&castNode->reactions;  // src: GUESS (medium)
+        tail = &this->reactions;
+        clib::BSSimpleList<void *>* srcLink = (clib::BSSimpleList<void *>*)&castNode->reactions;  // src: GUESS (medium)
         while (srcLink) {
-            Struct_1401ef9e0_newNodeSaved* srcData = (Struct_1401ef9e0_newNodeSaved*)srcLink->reaction;  // src: GUESS (medium)
+            Struct_1401ef9e0_newNodeSaved* srcData = (Struct_1401ef9e0_newNodeSaved*)srcLink->item;  // src: GUESS (medium)
             if (!srcData)
                 break;
             Struct_1401ef9e0_newNodeSaved* newNode = (Struct_1401ef9e0_newNodeSaved*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
@@ -303,26 +236,26 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
             newNode->faction = srcData->faction;
             newNode->unk08 = srcData->unk08;
             newNode->fightReaction = srcData->fightReaction;
-            Struct_1401ef9e0_last* last = (Struct_1401ef9e0_last*)tail;  // src: GUESS (medium)
-            for (Struct_1401ef9e0_walk* walk = (Struct_1401ef9e0_walk*)tail->next; walk; walk = walk->next)
-                last = (Struct_1401ef9e0_last*)walk;
-            if (last->reaction) {
-                Struct_1401ef9e0_linkNode* linkNode = (Struct_1401ef9e0_linkNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+            clib::BSSimpleList<GROUP_REACTION *>* last = tail;  // src: GUESS (medium)
+            for (Struct_1401ef9e0_walk* walk = (Struct_1401ef9e0_walk*)(*(char **)&tail->next); walk; walk = walk->next)
+                last = (clib::BSSimpleList<GROUP_REACTION *>*)walk;
+            if ((*(void **)&last->item)) {
+                clib::BSSimpleList<void *>* linkNode = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
                 if (linkNode) {
-                    linkNode->reaction = newNodeSaved;
+                    linkNode->item = newNodeSaved;
                     linkNode->next = 0;
-                    last->linkNode = linkNode;
+                    (*(void **)&last->next) = linkNode;
                 } else {
-                    last->linkNode = 0;
+                    (*(void **)&last->next) = 0;
                 }
             } else {
-                last->reaction = newNode;
+                (*(void **)&last->item) = newNode;
             }
-            ret = tail->next;
-            srcLink = (Struct_1401ef9e0_srcLink*)srcLink->next;
+            ret = (*(char **)&tail->next);
+            srcLink = srcLink->next;
             if (!ret)
                 ret = (char*)tail;
-            tail = (Struct_1401ef9e0_tail*)ret;
+            tail = (clib::BSSimpleList<GROUP_REACTION *>*)ret;
         }
     }
     return (TESReactionForm*)ret;
@@ -374,7 +307,7 @@ uint32_t TESReactionForm::GetFactionCombatRelation(TESFaction* key /* src: GUESS
 void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
     SKD_FN(1401f05e0);
     AutoMemContext tag(MC_GAME_FORMS);
-    if ((unsigned char)(((Struct_1401f05e0_reader*)reader)->changeFlags >> 2) & 1) {
+    if ((unsigned char)(((BGSLoadFormBuffer*)reader)->changeFlags >> 2) & 1) {
         this->ClearReactionList();  // clears the existing reaction list before reloading
         unsigned count = BGSLoadGameBuffer_ReadVarCount(reader);  // src: GUESS (high)
         if (count) {
@@ -388,14 +321,14 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
                 BGSLoadGameBuffer_LoadDataEndian(reader, &node->unk0C, 4);
                 if (node->form) {
                     if (this->reactions.item) {
-                        Struct_1401ef9e0_last* newNode = (Struct_1401ef9e0_last*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
+                        clib::BSSimpleList<GROUP_REACTION *>* newNode = (clib::BSSimpleList<GROUP_REACTION *>*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
                         if (newNode) {
-                            newNode->reaction = this->reactions.item;
-                            newNode->linkNode = 0;
+                            (*(void **)&newNode->item) = this->reactions.item;
+                            (*(void **)&newNode->next) = 0;
                         } else {
                             newNode = nullptr;
                         }
-                        newNode->linkNode = this->reactions.next;
+                        (*(void **)&newNode->next) = this->reactions.next;
                         *(void**)&this->reactions.next = newNode;
                     }
                     *(char**)&this->reactions.item = (char*)node;
@@ -410,7 +343,7 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
 }
 
 // sub_1401f08c0  name: TESReactionForm::~TESReactionForm  // src: COMMONLIB (vtable slot 0x0: ~TESReactionForm() override)
-// sub_1401f08c0: TESReactionForm scalar deleting dtor (vptr sets, base/member teardown, optional free of 0x20 bytes)
+// sub_1401f08c0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESReactionForm* TESReactionForm::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1401f08c0);
     *(void**)this = TESReactionForm_vftable;
@@ -438,7 +371,7 @@ TESReactionForm* TESReactionForm::Construct() {
 // Scan linked list at this+8 for max-priority node passing optional predicate; returns priority or 0.
 int TESReactionForm::GetHighestReaction(void* outData__p, unsigned char (*pred)(void*, void*), void* ctx__p) {
     SKD_FN(1401efe00);
-    TESReactionForm* self = (TESReactionForm*)this;
+    TESReactionForm* self = this;
     Struct_1401efe00_outData* outData /* src: GUESS (medium) */ = (Struct_1401efe00_outData*)outData__p;
     Opaque_1401efe00_ctx* ctx = (Opaque_1401efe00_ctx*)ctx__p;
     Link* link = (Link*)&self->reactions;  // src: GUESS (medium)
@@ -562,7 +495,7 @@ void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, i
 // sub_1401f00f0: find entry in embedded BSSimpleList at +0x8 by key and return its 32-bit value at +0x8
 uint32_t TESReactionForm::GetReaction(void* key__p) {
     SKD_FN(1401f00f0);
-    TESReactionForm* self = (TESReactionForm*)this;
+    TESReactionForm* self = this;
     Opaque_1401f00f0_key* key = (Opaque_1401f00f0_key*)key__p;
     if (key) {
         Node_1401f00f0* node = reinterpret_cast<Node_1401f00f0*>(&self->reactions);
@@ -587,24 +520,24 @@ void* TESReactionForm::RemoveReactionItem(void* key__p) {
     TESReactionForm* listNode /* src: GUESS (medium) */ = this;
     Opaque_1401f0780_key* key /* src: GUESS (medium) */ = (Opaque_1401f0780_key*)key__p;
     AutoMemContext guard(MC_GAME_FORMS);
-    Struct_1401f0780_cursor* cursor = (Struct_1401f0780_cursor*)((Struct_1401f0780_listNode*)listNode)->reactions;  // src: GUESS (medium)
+    clib::BSSimpleList<GROUP_REACTION *>* cursor = &listNode->reactions;  // src: GUESS (medium)
     if (listNode != (void*)-8) {
         // walk the intrusive list until the link whose key matches
-        while (cursor->reaction != key) {
-            cursor = (Struct_1401f0780_cursor*)cursor->next;
+        while ((void *)cursor->item != key) {
+            cursor = cursor->next;
             if (!cursor)
                 goto done;
         }
-        Struct_1401f0780_cursor* node = (Struct_1401f0780_cursor*)cursor->next;  // src: GUESS (medium)
+        clib::BSSimpleList<GROUP_REACTION *>* node = cursor->next;  // src: GUESS (medium)
         if (node) {
             // unlink node, then release it
             cursor->next = node->next;
-            cursor->reaction = node->reaction;
+            cursor->item = (GROUP_REACTION *)node->item;
             node->next = 0;
             ((void* (*)(void** list, void* (*release)(void*, long long), Opaque_1401f0920_ctx* flags))BSSimpleList_GROUP_REACTION_ptr64_RemoveAll)((void**)node, 0, 0);
-            cursor = (Struct_1401f0780_cursor*)((void* (*)(void*, int))operator_delete_sized)(node, 0x10);
+            cursor = (clib::BSSimpleList<GROUP_REACTION *>*)((void* (*)(void*, int))operator_delete_sized)(node, 0x10);
         } else {
-            cursor->reaction = 0;
+            cursor->item = 0;
         }
     }
 done:

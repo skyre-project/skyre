@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__SingleRefAliasFunctionArguments;
 
 struct _A0x025735f6__SingleRefAliasFunctionArguments_vtbl {
@@ -30,10 +31,10 @@ struct _A0x025735f6__SingleRefAliasFunctionArguments : public BSScript__IFunctio
 
     uint32_t questFormID;                     // 08  std::uint32_t  // src: GUESS (confidence: high) (looked up as a form that must be a quest)
     uint32_t aliasID;                         // 0C  std::uint32_t  // src: GUESS (confidence: high) (passed to TESQuest_GetAlias)
-    void* propertyName;                       // 10  // src: GUESS (confidence: high) (passed to GetPropertyValue on the matched alias)
+    BSScript__IVirtualMachine* virtualMachine;// 10  // src: GUESS (confidence: high) (passed on as the virtual machine when the variable of the alias is made)
 };
 
 static_assert(sizeof(_A0x025735f6__SingleRefAliasFunctionArguments) == 0x18, "_A0x025735f6__SingleRefAliasFunctionArguments layout");
 static_assert(offsetof(_A0x025735f6__SingleRefAliasFunctionArguments, questFormID) == 0x08, "_A0x025735f6__SingleRefAliasFunctionArguments layout");
 static_assert(offsetof(_A0x025735f6__SingleRefAliasFunctionArguments, aliasID) == 0x0C, "_A0x025735f6__SingleRefAliasFunctionArguments layout");
-static_assert(offsetof(_A0x025735f6__SingleRefAliasFunctionArguments, propertyName) == 0x10, "_A0x025735f6__SingleRefAliasFunctionArguments layout");
+static_assert(offsetof(_A0x025735f6__SingleRefAliasFunctionArguments, virtualMachine) == 0x10, "_A0x025735f6__SingleRefAliasFunctionArguments layout");

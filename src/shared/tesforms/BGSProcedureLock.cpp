@@ -1,6 +1,7 @@
 // BGSProcedureLock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureLock.h
 #include "types/ProcedureFactory.h"
+#include "types/BGSVisitProceduresInitActorLocation.h"
 #include "types/BGSProcedureFleeExecState.h"
 #include "types/IBSTCreator.h"
 #include "types/BGSProcessContext.h"
@@ -12,7 +13,8 @@
 #include <stdint.h>
 #include <windows.h>
 #include <intrin.h>
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "procedure_name.h"
+#include "procedure_creator.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -30,15 +32,6 @@ struct Struct_140476a90_state {
     unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140476a90_state) == 0x10, "Struct_140476a90_state layout");
-}
-
-namespace {
-// Struct_140476a00_arVisitor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140476a00_arVisitor {
-    unsigned char _pad_0[0x1C];
-    unsigned char randomizeLocationInInterior;  // 1C  // src: FO4_PDB (confidence: medium) (BGSVisitProceduresInitActorLocation::bRandomizeLocationInInterior)
-};
-static_assert(sizeof(Struct_140476a00_arVisitor) == 0x1D, "Struct_140476a00_arVisitor layout");
 }
 
 // Opaque_140476b90_mgr: an object the code only passes on; src: SHAPE (class not known)
@@ -62,29 +55,9 @@ extern "C" char DAT_1431ec898[];
 extern "C" void** BGSProcedureLock_delete(BGSProcedureLock*, char flags /* src: GUESS (medium) */);  // 140477900
 extern "C" char DAT_1418cdb78[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void AtExit_AutoRegisterFactory_8b810(void);  // 14178b810
 extern "C" char str_1418cdfd0[];
 extern "C" char vtbl_1418cdfb8[];
 extern "C" char DAT_1431ec888[];
-extern "C" int DAT_1431ec8a0;
-extern "C" long long DAT_1420b1818;
-extern "C" unsigned int DAT_14369a278;
-namespace {
-struct LockName {
-    char* v3;
-    char* ret;
-    __forceinline LockName(const char* s) { ret = (char*)BSFixedString_ctor_b0f90(&v3, s); }  // BSFixedString ctor
-    __forceinline ~LockName() { BSFixedString_Release((clib::BSFixedString*)this); }  // BSFixedString::Release
-};
-}
 
 // sub_140476a00  name: BGSProcedureLock::InitActorLocation  // src: LE_MAP (?InitActorLocation@BGSProcedureLock@@UBEXAAVBGSProcessContext@@AAVBGSVisitProceduresInitActorLocation@@@Z, matched by vtable slot 0xa of BGSProcedureLock)
 // Reconstruct sub_140476a00: ensures sub-object is ready via vfunc +0x90/+0x48, then calls sub_1404964b0 and sets flag at +0x1C.
@@ -99,7 +72,7 @@ void BGSProcedureLock::InitActorLocation(Struct_140476a00* arContext /* name src
     char* childReady = (char*)parent->childReady;  // src: GUESS (low)
     if (childReady && (*(bool (**)(char*))(*(char**)childReady + 0x90))(childReady)) {
         BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, (char*)parent->childReady);
-        ((Struct_140476a00_arVisitor*)arVisitor)->randomizeLocationInInterior = 1;
+        ((BGSVisitProceduresInitActorLocation*)arVisitor)->randomizeLocationInInterior = 1;
     }
 }
 
@@ -161,29 +134,8 @@ BGSProcedureLock* BGSProcedureLock::DeletingDtor(unsigned int flags /* src: GUES
 // sub_140476bd0  name: BGSProcedureLock::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureLock@@SAXXZ, matched by unique string "LockDoors")
 // sub_140476bd0: one-time registration of BGSProcedureLock factory entry (LockDoors), TLS-guarded atexit.
 // static
-int BGSProcedureLock::InitSDM() {
+void BGSProcedureLock::InitSDM() {
     SKD_FN(140476bd0);
-    char* lockName;  // src: GUESS (medium) (value of LockName::ret, the BSFixedString of LockDoors)
-    {
-        LockName n(str_LockDoors);
-        lockName = n.ret;
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName, lockName);
-    }
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) (TLS slot block)
-    int guardState = tlsBlock->initThreadEpoch;  // src: GUESS (low) (per-thread counter read from TLS block)
-    if (BGSProcedureLock_InitSDM_guard > guardState) {
-        guardState = reinterpret_cast<int (*)(int*)>(crt_Init_thread_header)(&BGSProcedureLock_InitSDM_guard);
-        if (BGSProcedureLock_InitSDM_guard == -1) {
-            // Retail passes the ADDRESS of the factory object at 0x1420b1818 (lea rax,[0x1420b1818]; Hex-Rays prints the
-            // array name): the factory map stores *a3 as the factory object pointer. Passing its VALUE registered the
-            // object's vtable pointer as the factory. sub_14045c9f0 reads 3 arguments.
-            long long factoryRef = (long long)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_18;  // src: GUESS (medium) (address passed as out-param)
-            ProcedureFactory::CreatorMap* factoryObj = &((ProcedureFactory*)ProcedureFactory_GetSingleton())->creators;  // src: GUESS (medium) (factory object, +8 subobject); ProcedureFactory::GetSingleton
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)factoryObj, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName, &factoryRef);  // BSTScatterTable::InsertOrAssign
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_18 = (long long)vtbl_1418cdfb8;
-            crt_atexit(AtExit_AutoRegisterFactory_8b810);  // atexit
-            return reinterpret_cast<int (*)(int*)>(crt_Init_thread_footer)(&BGSProcedureLock_InitSDM_guard);
-        }
-    }
-    return guardState;  // src: GUESS (low)
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName, "LockDoors");
+    static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName, vtbl_1418cdfb8);
 }

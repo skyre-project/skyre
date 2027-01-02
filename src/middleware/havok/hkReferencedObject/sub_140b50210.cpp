@@ -1,5 +1,6 @@
 // name: hkpUnaryAction::setEntity  // src: HAVOK_SDK (identical code 1.000, 4 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpUnaryAction::setEntity(hkpEntity *))
 // sub_140b50210: replace self->+0x30 with a2 (releasing old value via sub_140aa2770), notify via sub_140aa26b0 and sub_140b5c060.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpEntity.h"
 #include "types/hkpUnaryAction.h"
 

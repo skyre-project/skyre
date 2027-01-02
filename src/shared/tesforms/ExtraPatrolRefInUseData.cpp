@@ -37,7 +37,7 @@ struct RefRelease {
 }
 
 // sub_14018f640  name: ExtraPatrolRefInUseData::~ExtraPatrolRefInUseData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraPatrolRefInUseData())
-// BSExtraData scalar deleting destructor: set vtable, conditionally free(this, 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void** ExtraPatrolRefInUseData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14018f640);
     ExtraPatrolRefInUseData* self /* src: GUESS (high) */ = this;

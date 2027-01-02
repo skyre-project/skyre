@@ -3,6 +3,8 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Pathing.cpp.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
+#include "types/PathingCell.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingLocation.h"
@@ -50,15 +52,6 @@ struct Struct_1404db240_plVar1_el {
     unsigned char _pad_4[0x4];
     void** cell;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1404d7ec0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d7ec0_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d7ec0_ref) == 0xC, "Struct_1404d7ec0_ref layout");
 }
 
 namespace {
@@ -148,45 +141,6 @@ static_assert(sizeof(Struct_1411b94c0_scrap) == 0x20, "Struct_1411b94c0_scrap la
 }
 
 namespace {
-// Struct_1404d8200_mesh1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d8200_mesh1 {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d8200_mesh1) == 0x10, "Struct_1404d8200_mesh1 layout");
-}
-
-namespace {
-// Struct_1404d8200_mesh2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d8200_mesh2 {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d8200_mesh2) == 0x10, "Struct_1404d8200_mesh2 layout");
-}
-
-namespace {
-// Struct_1404da580_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404da580_heldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404da580_heldRef) == 0x10, "Struct_1404da580_heldRef layout");
-}
-
-namespace {
-// Struct_1404db240_local_78: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404db240_local_78 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404db240_local_78) == 0xC, "Struct_1404db240_local_78 layout");
-}
-
-namespace {
 // Struct_1404d7d70_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d7d70_slot {
     void* cell;  // 00  src: GUESS (medium)
@@ -204,18 +158,9 @@ struct Struct_1404db240_puVar15 {
 static_assert(sizeof(Struct_1404db240_puVar15) == 0x10, "Struct_1404db240_puVar15 layout");
 }
 
-namespace {
-// Struct_1404d9fd0_stepNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d9fd0_stepNode {
-    unsigned char _pad_0[0x54];
-    float positionX;                        // 54  src: GUESS (medium)
-    float positionY;                        // 58  src: GUESS (medium)
-    float positionZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d9fd0_stepNode) == 0x60, "Struct_1404d9fd0_stepNode layout");
-}
 extern "C" unsigned char Pathing_GetPathingCell(Pathing* self, TESObjectREFR* obj, void* callbackData);  // 1404dae30
 extern "C" unsigned* BSPathingLocation_ctor_b6810(BSPathingLocation* self, unsigned* key, char** ref);  // 1411b6810
+extern "C" unsigned* SKD_MAY_THROW(1411b6810)(BSPathingLocation* self, unsigned* key, char** ref) throw(...);
 namespace {
 struct H {
     void* p;
@@ -561,7 +506,7 @@ __forceinline char* CallGetNodeData(char* p) {
 }
 
 __forceinline float FastSqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 struct RefObj_1404d9fd0 {
@@ -712,15 +657,6 @@ extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* self, float
 struct BSPathing;
 struct MemoryManager;
 namespace {
-// Struct_1404d6b80_self: the part of an object this function uses; src: SHAPE (a view, used as Pathing by the code it comes from or goes to, field names from there)
-struct Struct_1404d6b80_self {
-    unsigned char _pad_0[0x18];
-    unsigned char __vftable_BSPathingCellManager_[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* __vftable_BSTEventSink_;                        // 20
-    unsigned char __vftable_BSTSingletonSDM_[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-}
-namespace {
 // Struct_1404d6b80_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d6b80_table {
     unsigned char _pad_0[0x10];
@@ -803,9 +739,7 @@ void* Pathing::MakePathingLocation(BSPathingLocation* result /* src: GUESS (medi
     SKD_FN(1404d7280);
     H h;
     ::Pathing_GetPathingCell(this, owner, &h.p);
-    try {
-        BSPathingLocation_ctor_b6810(result, (unsigned*)&owner->data.location, (char**)&h.p);
-    } catch (...) { throw; }
+    SKD_MAY_THROW(1411b6810)(result, (unsigned*)&owner->data.location, (char**)&h.p);
     return result;
 }
 
@@ -874,7 +808,7 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
     unsigned char result;  // src: GUESS (medium) (return value)
     PathingQueryObject* mgr = *managerHandle;  // src: GUESS (medium) (manager object, offsets not in header)
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&mgr->pos)) {
-        Struct_1404d7ec0_ref* ref = 0;  // src: GUESS (medium) (ref-counted object of located nav ref)
+        CountedObject* ref = 0;  // src: GUESS (medium) (ref-counted object of located nav ref)
         unsigned short triIdx = 0xFFFF;  // src: GUESS (medium) (triangle index from location query)
         if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&mgr->pos, &ref, &triIdx)) {
             NavRef start;  // src: GUESS (medium) (search start for sub_1404e7920)
@@ -938,7 +872,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUES
     if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)*request + 0x10))
         return 0;
 
-    Struct_1404d8200_mesh1* mesh1 = nullptr;
+    CountedObject* mesh1 = nullptr;
     uint16_t tri1 = 0xFFFF;
     unsigned char result = 0;
 
@@ -950,7 +884,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(void** request /* src: GUES
         nav1.tri = tri1;
 
         if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)*request + 0x58)) {
-            Struct_1404d8200_mesh2* mesh2 = nullptr;
+            CountedObject* mesh2 = nullptr;
             uint16_t tri2 = 0xFFFF;
             if (!BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)*request + 0x58, &mesh2, &tri2)) {
                 result = 0;
@@ -1274,10 +1208,10 @@ unsigned char Pathing::FindFirstDoorToGoal(unsigned* startPos /* src: GUESS (low
                     }
 
                     for (unsigned i = startIdx; i < hlRes.size; ++i) {
-                        Struct_1404d9fd0_stepNode* stepNode = (Struct_1404d9fd0_stepNode*)hlRes.data[i * 3];
-                        float dx = stepNode->positionX - curX;
-                        float dy = stepNode->positionY - curY;
-                        float dz = stepNode->positionZ - curZ;
+                        TESObjectREFR* stepNode = (TESObjectREFR*)hlRes.data[i * 3];
+                        float dx = stepNode->data.location.x - curX;
+                        float dy = stepNode->data.location.y - curY;
+                        float dz = stepNode->data.location.z - curZ;
                         totalDist += FastSqrt(dx * dx + dy * dy + dz * dz);
 
                         float* nextPos = (float*)DoorTeleportData_GetTeleportPosition(CallGetNodeData((char*)stepNode));
@@ -1347,7 +1281,7 @@ bool Pathing::GetNavMeshZForLocation(void* key /* src: GUESS (medium) */, TESObj
     tempRef[0] = 0;
     this->GetPathingCell(key, lookupA, lookupB, tempRef);
     BSPathingLocation_ctor_b6810((BSPathingLocation*)&keyGuard.o, (unsigned*)key, (char**)tempRef);
-    Struct_1404da580_heldRef* heldRef = (Struct_1404da580_heldRef*)tempRef[0];  // src: GUESS (medium) -- refcount lives at +8
+    CountedObject* heldRef = (CountedObject*)tempRef[0];  // src: GUESS (medium) -- refcount lives at +8
     if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
         ((PolymorphicObject*)heldRef)->DeletingDtor(1);
     bool result = BSPathing_GetNavMeshZForLocation(this, &keyGuard.o, out);  // src: GUESS (medium)
@@ -1463,7 +1397,7 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
         void** replacedRef;
         if (this->recentCells.size < 0x20) {
             IncR(cellEntry);
-            Struct_1404db240_local_78* newRecentRef = (Struct_1404db240_local_78*)cellEntry;
+            PathingCell* newRecentRef = (PathingCell*)cellEntry;
             struct {
                 void* vt;
                 long long* arr;
@@ -1477,8 +1411,8 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
                 recentSlot->recentRef = newRecentRef;
                 if (newRecentRef != 0) {
                     IncR((void**)newRecentRef);
-                    int old = newRecentRef->refCount;
-                    _InterlockedExchangeAdd((long*)&newRecentRef->refCount, -1);
+                    int old = newRecentRef->_refCount;
+                    _InterlockedExchangeAdd((long*)&newRecentRef->_refCount, -1);
                     if (old == 1) {
                         ((PolymorphicObject*)newRecentRef)->DeletingDtor(1);
                         replacedRef = (void**)newRecentRef;
@@ -1573,15 +1507,15 @@ BSPathing* Pathing::Construct() {
     void** slot;  // src: GUESS (medium) (walks the table, 0x18-byte stride)
     char* subobj;  // src: GUESS (medium) (self + 0x18 base)
 
-    qword_1431DF208 = (((Struct_1404d6b80_self*)self)->__vftable_BSTSingletonSDM_) ? self : 0;
+    qword_1431DF208 = (((unsigned char*)&self->__vftable_BSTSingletonSDM_)) ? self : 0;
     BSPathing_ctor(self);
-    subobj = (char*)((Struct_1404d6b80_self*)self)->__vftable_BSPathingCellManager_;
-    qword_1431ECCB8 = (&((Struct_1404d6b80_self*)self)->__vftable_BSTEventSink_) ? subobj : 0;
+    subobj = (char*)&self->__vftable_BSPathingCellManager_;
+    qword_1431ECCB8 = (&self->__vftable_BSTEventSink_) ? subobj : 0;
     *(void**)subobj = BSPathingCellManager_vftable;
     MovementManager_ctor_fd4f0(&self->vectorAdd);
     *(void**)self = Pathing_vftable;
     *(void**)subobj = Pathing_vftable_BSPathingCellManager;
-    ((Struct_1404d6b80_self*)self)->__vftable_BSTEventSink_ = Pathing_vftable_BSTSingletonExplicit;
+    self->__vftable_BSTEventSink_ = Pathing_vftable_BSTSingletonExplicit;
     *(void**)&self->cellCacheLock.owningThread = 0;
 
     // Round the table size up to a power of two, capped at 0x20.

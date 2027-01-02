@@ -14,17 +14,6 @@ static_assert(sizeof(Struct_1414c3620_ptr) == 0x10, "Struct_1414c3620_ptr layout
 }
 
 namespace {
-// Struct_1414c3620_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414c3620_table {
-    void* elements;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414c3620_table) == 0x18, "Struct_1414c3620_table layout");
-}
-
-namespace {
 // Struct_1414c3620_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c3620_ctx {
     void* stream;                        // 00  src: GUESS (medium)
@@ -79,12 +68,12 @@ struct TypeInfoPtr {
 
 }
 
-extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium) */, Struct_1414c3620_ctx* ctx /* src: GUESS (medium) */) {
-    uint32_t count = table->count;  // src: GUESS (medium)
+extern "C" int sub_1414c3620(clib::BSTArray<void>* table /* src: GUESS (medium) */, Struct_1414c3620_ctx* ctx /* src: GUESS (medium) */) {
+    uint32_t count = table->size;  // src: GUESS (medium)
     if (!count)
         return true;
 
-    char** begin = (char**)table->elements;  // src: GUESS (medium)
+    char** begin = (char**)table->data;  // src: GUESS (medium)
     char** end = begin + count;  // src: GUESS (medium)
     if (begin == end)
         return true;

@@ -2,6 +2,8 @@
 // Recursive-lock guarded hash lookup on table (key = keyHi:keyLo); releases lock via RAII guard.
 #include <windows.h>
 #include <intrin.h>
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -9,29 +11,14 @@ namespace {
 struct Struct_140291c00_table {
     unsigned char _pad_0[0x90];
     unsigned long lock;  // 90  src: GUESS (medium)
-    unsigned char _pad_94[0x40];
-    unsigned int capacity;  // D4  src: GUESS (medium)
-    unsigned char _pad_D8[0x8];
-    void* sentinel;  // E0  src: GUESS (medium)
-    unsigned char _pad_E8[0x8];
-    void* entries;  // F0  src: GUESS (low)
+    unsigned char _pad_94[0x3C];
+    clib::BSTScatterTableBody scatterTable;  // D0  src: GUESS (high)
 };
 static_assert(sizeof(Struct_140291c00_table) == 0xF8, "Struct_140291c00_table layout");
 }
 
-namespace {
-// Struct_140291c00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140291c00_entry {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned int expireTime;                 // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140291c00_entry) == 0x18, "Struct_140291c00_entry layout");
-}
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned int DAT_143275610;
 
 namespace {
@@ -56,29 +43,19 @@ struct LockGuard {
 };
 }
 
+namespace {
+struct Expiry {
+    unsigned time;      // 00  src: GUESS (medium)
+    unsigned unk04[2];  // 04
+};
+}
+
 extern "C" bool sub_140291c00(Struct_140291c00_table* table /* src: GUESS (medium) */,
                               int keyHi /* src: GUESS (medium) */,
-                              unsigned short keyLo /* src: GUESS (medium) */) {
-    unsigned key = (unsigned)keyLo | ((unsigned)keyHi << 16);  // src: GUESS (medium)
+                              unsigned short keyLo /* src: GUESS (medium) */) throw(...) {
     LockGuard guard;  // src: GUESS (high)
     BSAutoLock_BSSpinLock_ctor(&guard, &table->lock);
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_4Bytes(&hash, key);
-    unsigned char found;  // src: GUESS (high)
-    char* entries = (char*)table->entries;  // src: GUESS (medium)
-    if (entries) {
-        Struct_140291c00_entry* entry = (Struct_140291c00_entry*)(entries + 0x18ull * ((unsigned long long)(table->capacity - 1) & hash));  // src: GUESS (medium)
-        for (bool noNext = entry->next == 0; !noNext; noNext = (char*)entry == (char*)table->sentinel) {
-            if (entry->key == key) {
-                if (appTimer <= entry->expireTime)
-                    break;
-                found = 1;
-                goto LABEL_9;
-            }
-            entry = (Struct_140291c00_entry*)entry->next;
-        }
-    }
-    found = 0;
-LABEL_9:
-    return found != 0;
+    const unsigned key = (unsigned)keyLo | ((unsigned)keyHi << 16);  // src: GUESS (high)
+    Expiry expiry;
+    return hash_map::TableOf<uint32_t, Expiry>(*(const clib::BSTScatterTableBody*)&table->scatterTable).Find(key, expiry) && appTimer > expiry.time;
 }

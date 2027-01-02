@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ObstacleTaskData.cpp.
 #include "polymorphic_object.h"
 #include "types/TESFile.h"
+#include "engine_views.h"
+#include "types/BSNavmesh.h"
 #include "types/TESObjectCELL.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -49,44 +51,6 @@ struct Struct_1404d6370_unk10 {
     int formID;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d6370_unk10) == 0x14, "Struct_1404d6370_unk10 layout");
-}
-
-namespace {
-// Struct_1404d62d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d62d0_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d62d0_prev) == 0x10, "Struct_1404d62d0_prev layout");
-}
-
-namespace {
-// Struct_1404d62d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d62d0_src {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d62d0_src) == 0xC, "Struct_1404d62d0_src layout");
-}
-
-namespace {
-// Struct_1404d6320_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d6320_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404d6320_obj) == 0xC, "Struct_1404d6320_obj layout");
-}
-
-namespace {
-// Struct_1404d6320_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d6320_old {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404d6320_old) == 0x10, "Struct_1404d6320_old layout");
 }
 
 namespace {
@@ -174,11 +138,11 @@ char ObstacleTaskData::ReplaceNavMesh() {
 // sub_1404d62d0  name: ObstacleTaskData::CopyRefFromUnk30  // src: GUESS (confidence: low) (refcount assign from unk30)
 char ObstacleTaskData::CopyRefFromUnk30(void** dstRef /* src: GUESS (medium) */) {
     SKD_FN(1404d62d0);
-    Struct_1404d62d0_src* src = (Struct_1404d62d0_src*)this->srcMesh;  // src: GUESS (medium)
+    BSNavmesh* src = (BSNavmesh*)this->srcMesh;  // src: GUESS (medium)
     if (src) {
-        Struct_1404d62d0_prev* prev = (Struct_1404d62d0_prev*)*dstRef;  // src: GUESS (medium)
+        CountedObject* prev = (CountedObject*)*dstRef;  // src: GUESS (medium)
         if ((char*)src != (char*)prev) {
-            _InterlockedIncrement((volatile long*)&src->refCount);
+            _InterlockedIncrement((volatile long*)&src->_refCount);
             *dstRef = src;
             if (prev) {
                 // Last reference dropped: call the object's vtable slot 0 (destructor-style).
@@ -194,12 +158,12 @@ char ObstacleTaskData::CopyRefFromUnk30(void** dstRef /* src: GUESS (medium) */)
 // sub_1404d6320  name: ObstacleTaskData::AssignRefCountedPtr  // src: GUESS (confidence: medium) (increments refcount at +8 of self->unk38, swaps into *dst, releases old pointer, returns non-null fl)
 char ObstacleTaskData::AssignRefCountedPtr(void** dst /* src: GUESS (medium) */) {
     SKD_FN(1404d6320);
-    Struct_1404d6320_obj* obj = (Struct_1404d6320_obj*)this->newNavMesh;  // src: GUESS (medium)
+    BSNavmesh* obj = (BSNavmesh*)this->newNavMesh;  // src: GUESS (medium)
     if (obj) {
-        Struct_1404d6320_old* old = (Struct_1404d6320_old*)*dst;  // src: GUESS (medium)
+        CountedObject* old = (CountedObject*)*dst;  // src: GUESS (medium)
         if ((char*)obj != (char*)old) {
             // refcount lives at +8 of the pointee
-            _InterlockedIncrement((volatile long*)&obj->refCount);
+            _InterlockedIncrement((volatile long*)&obj->_refCount);
             *dst = obj;
             if (old) {
                 // last reference dropped: destroy through vtable slot 0 (deleting dtor)

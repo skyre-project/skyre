@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Resolves a per-slot refcounted handler from a1's two indices, then dispatches it (refcount-managed).
 #include "types/GASValue.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GFxASCharacter.h"
 #include "types/GASFnCall.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140dc4360_v6: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140dc4360_v6 {
-    unsigned char _pad_0[0x2B4C];
-    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140dc4360_v6_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -86,7 +79,7 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
         controllerIdx = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)fnCall->Env);
     }
     asCharacter = 0;
-    groupIndex = ((Struct_140dc4360_v6*)((char*)movieBase + (unsigned long long)controllerIdx))->focusGroupIndexes + 0x7b;
+    groupIndex = ((GFxMovieRoot*)((char*)movieBase + (unsigned long long)controllerIdx))->FocusGroupIndexes[0] + 0x7b;
     groupOffset = 0xA * groupIndex;
     capturedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].focusedProxy;
     if (capturedProxy) {
@@ -107,7 +100,7 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
     }
     if (asCharacter) goto LABEL_20;
     GFxMovieRoot_ActivateFocusCapture(movieBase, controllerIdx);
-    groupIndex = ((Struct_140dc4360_v6*)((char*)movieBase + (unsigned long long)controllerIdx))->focusGroupIndexes + 0x7b;
+    groupIndex = ((GFxMovieRoot*)((char*)movieBase + (unsigned long long)controllerIdx))->FocusGroupIndexes[0] + 0x7b;
     groupOffset = 0xA * groupIndex;
     focusedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].focusedProxy;
     if (focusedProxy) {

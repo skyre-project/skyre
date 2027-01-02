@@ -94,7 +94,7 @@ struct Data7 : DataBase {
 }
 
 // sub_14038ebb0  name: BGSEntryPointFunctionData::~BGSEntryPointFunctionData  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSEntryPointFunctionData())
-// BGSEntryPointFunctionData scalar deleting dtor: set vptr, if (flags&1) free(this, 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSEntryPointFunctionData* BGSEntryPointFunctionData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14038ebb0);
     *(void**)this = BGSEntryPointFunctionData_vftable;

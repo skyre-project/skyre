@@ -7,6 +7,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "types/InterfaceStrings.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -31,18 +32,8 @@ struct Struct_140606ec0_queueObj {
 static_assert(sizeof(Struct_140606ec0_queueObj) == 0x380, "Struct_140606ec0_queueObj layout");
 }
 
-namespace {
-// Struct_140606ec0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140606ec0_slot {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long factory;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140606ec0_slot) == 0x18, "Struct_140606ec0_slot layout");
-}
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void MarketplaceMenu_StartForMissingContent(void* a1);  // 14057ebe0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -103,32 +94,7 @@ void noCreationsDownloadedCallback::Run(char mode /* src: GUESS (low) */) {
     InterfaceStrings* lookupCtx = g_pInterfaceStrings;  // src: GUESS (medium) (source context, key read at +0x48)
     Struct_140606ec0_cloned* cloned = nullptr;
 
-    creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
-
-    unsigned int hash = 0;
-    BSCRC32_CRC_8Bytes(&hash, (uint64_t)lookupCtx->bsUIMessageData.data);
-
-    char* table = ((char*)messageData->creators.entries);
-    if (table) {
-        unsigned int mask = messageData->creators.capacity - 1;
-        Struct_140606ec0_slot* slot = (Struct_140606ec0_slot*)(table + 0x18ULL * static_cast<unsigned long long>(hash & mask));
-        if (slot->next != 0) {
-            unsigned long long key = (uint64_t)lookupCtx->bsUIMessageData.data;
-            void* sentinel = ((void*)messageData->creators.sentinel);
-            while (slot->key != key) {
-                slot = (Struct_140606ec0_slot*)slot->next;
-                if (slot == sentinel) {
-                    goto after_lookup;
-                }
-            }
-            void* val = reinterpret_cast<void*>(slot->factory);
-            if (val) {
-                cloned = (Struct_140606ec0_cloned*)(*reinterpret_cast<char* (**)(void*, void*)>(*reinterpret_cast<char**>(val) + 0x8))(val, sentinel);
-            }
-        }
-    }
-
-after_lookup:
+    cloned = creator_managers::Make<creator_managers::UIMessageData, Struct_140606ec0_cloned>(*(const hash_map::StringKey*)&lookupCtx->bsUIMessageData.data);
     *(unsigned char*)&cloned->unk20 = 1;
     BSFixedString_assign_b11e0(reinterpret_cast<char**>((char*)&cloned->text), reinterpret_cast<char**>((char*)&g_pInterfaceStrings->cancelLoading));
 
@@ -164,7 +130,7 @@ after_lookup:
 }
 
 // sub_140607290  name: noCreationsDownloadedCallback::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IMessageBoxCallback; 17 of 17 other sourced functions in this slot have the name)
-// IMessageBoxCallback scalar deleting destructor: set vptr, optionally sized-free, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 noCreationsDownloadedCallback* noCreationsDownloadedCallback::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140607290);
     *(char**)this = IMessageBoxCallback_vftable;

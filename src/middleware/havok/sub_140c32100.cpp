@@ -1,6 +1,9 @@
 // name: hkpCollectionCollectionAgent3::process_gatherShapeKeys  // src: LE_MAP (?process_gatherShapeKeys@hkpCollectionCollectionAgent3@@YAHABUhkpAgent3ProcessInput@@PBVhkpShapeContainer@@1PAVhkpShapeKeyPair@@@Z, matched by unique string "StConvertHitlist")
 // sub_140c32100: Havok collection-collection broadphase collision query (LtCollColl3)
 #include "types/hkMemoryRouter.h"
+#include "types/hkpAgent3ProcessInput.h"
+#include "types/hkMotionState.h"
+#include "types/hkpShape.h"
 #include "types/hkpListShape.h"
 #include "types/Struct_140c32100.h"
 #include <windows.h>
@@ -53,22 +56,6 @@ struct Struct_timerMetric_cur {
 }
 
 namespace {
-// Struct_140c32100_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140c32100_unk00 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c32100_a1_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c32100_a1_b {
-    unsigned char _pad_0[0x80];
-    unsigned char linearTimInfo[0x8];  // 80  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140c32100_x70: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c32100_x70 {
     unsigned char _pad_0[0x10];
@@ -111,24 +98,6 @@ struct Struct_140c32100_p {
     void* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c32100_p) == 0x20, "Struct_140c32100_p layout");
-}
-
-namespace {
-// Struct_140c32100_pA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c32100_pA {
-    unsigned char _pad_0[0xA0];
-    float objectRadius;  // A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c32100_pA) == 0xA4, "Struct_140c32100_pA layout");
-}
-
-namespace {
-// Struct_140c32100_pB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c32100_pB {
-    unsigned char _pad_0[0xA0];
-    float objectRadius;  // A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c32100_pB) == 0xA4, "Struct_140c32100_pB layout");
 }
 
 namespace {
@@ -283,10 +252,10 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
     Struct_140c32100* collB = (Struct_140c32100*)collPair->bodyB;
     uint8_t* filter = *(uint8_t**)world;
 
-    int idxA = *(int32_t*)&((Struct_140c32100_unk00*)collA->shape)->shapeType;
+    int idxA = *(int32_t*)&((hkpShape*)collA->shape)->type;
     bool flagA = ((((uint32_t*)((Struct_140c32100_filter_h*)filter)->shapeTypeFlags)[(int64_t)idxA] >> 8) & 1) == 0;
 
-    int idxB = *(int32_t*)&((Struct_140c32100_unk00*)collB->shape)->shapeType;
+    int idxB = *(int32_t*)&((hkpShape*)collB->shape)->type;
     bool flagB = ((((uint32_t*)((Struct_140c32100_filter_h*)filter)->shapeTypeFlags)[(int64_t)idxB] >> 8) & 1) == 0;
 
     bool dirFlag;
@@ -307,8 +276,8 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
                 int diffB = sB->childInfo.size - (int)sB->numDisabledChildren;
                 dirFlag = (diffA <= diffB);
             } else if (!isBvA && !isBvB) {
-                Struct_140c32100_pA* pA = (Struct_140c32100_pA*)*(uint8_t**)&collPair->bodyA->transform;
-                Struct_140c32100_pB* pB = (Struct_140c32100_pB*)*(uint8_t**)&collPair->bodyB->transform;
+                hkMotionState* pA = (hkMotionState*)*(uint8_t**)&collPair->bodyA->transform;
+                hkMotionState* pB = (hkMotionState*)*(uint8_t**)&collPair->bodyB->transform;
                 dirFlag = !(pA->objectRadius > pB->objectRadius);
             }
             savedA3 = shapeFirst;
@@ -358,7 +327,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
             queryShape = savedA3;
             secondShape = savedA2;
         } else {
-            vec141 = _mm_xor_ps(*(__m128*)&((Struct_140c32100_a1_b*)collPair)->linearTimInfo[0], kMask_SSS0);
+            vec141 = _mm_xor_ps(*(__m128*)&((unsigned char*)&((hkpAgent3ProcessInput*)collPair)->linearTimInfo)[0], kMask_SSS0);
             qCount = hkBvTreeAgent3_calcAabbAndQueryTree(collPair->bodyB, collPair->bodyA, (uint8_t*)collPair + 0x30, &vec141, collPair->world, nullptr, hits, 0x800);
             secondColl = (Struct_140c32100*)collPair->bodyB;
             firstColl = collPair->bodyA;

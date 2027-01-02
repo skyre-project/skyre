@@ -2,7 +2,7 @@
 // sub_140102b90 -- .CRT$XCU static initialiser, written from the original\'s instructions
 // (instruction-level translation; registers are locals, X16 = an xmm register)
 #include "global_names.h"  // global names
-extern "C" unsigned long long crt_memset(unsigned long long, unsigned long long, unsigned long long, unsigned long long);  // 1415a97f8
+extern "C" unsigned long long crt_memset(unsigned long long, unsigned long long, unsigned long long);  // 1415a97f8
 extern "C" char DAT_1434362c0[];
 
 extern "C" unsigned long long sub_140102b90() {
@@ -10,5 +10,5 @@ extern "C" unsigned long long sub_140102b90() {
     rdx = (unsigned int)(0);
     rcx = (unsigned long long)g_BSShaderManager_RenderShadowAndFirstPersonPass_float;
     r8 = (unsigned int)((rdx + 0x58ULL));
-    return crt_memset(rcx, rdx, r8, r9);
+    return crt_memset(rcx, rdx, r8);
 }

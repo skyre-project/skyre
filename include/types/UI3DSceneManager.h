@@ -40,9 +40,8 @@ struct UI3DSceneManager {
     uint32_t pad94;                           // 94  std::uint32_t
     clib::BSTArray<void> lightSchemes;        // 98  BSTArray<INTERFACE_LIGHT_SCHEME>
     clib::BSTArray<TESImageSpaceModifier*> imageSpaceMods; // B0  BSTArray<NiPointer<TESImageSpaceModifier>>
-    unsigned char cachedCameraPos[0x8];               // C8  NiPoint3
-    clib::NiMatrix3 cachedCameraRot;          // D0  NiMatrix3
-    uint32_t unkF4;                           // F4
+    clib::NiPoint3 cachedCameraPos;           // C8  NiPoint3
+    clib::NiMatrix3 cachedCameraRot;          // D4  NiMatrix3 (its last entry is the one at F4 that the code copies apart)
     clib::NiFrustum viewFrustum;              // F8  NiFrustum
     unsigned char _pad_114[0x4];
 
@@ -86,5 +85,5 @@ static_assert(offsetof(UI3DSceneManager, pad94) == 0x94, "UI3DSceneManager layou
 static_assert(offsetof(UI3DSceneManager, lightSchemes) == 0x98, "UI3DSceneManager layout");
 static_assert(offsetof(UI3DSceneManager, imageSpaceMods) == 0xB0, "UI3DSceneManager layout");
 static_assert(offsetof(UI3DSceneManager, cachedCameraPos) == 0xC8, "UI3DSceneManager layout");
-static_assert(offsetof(UI3DSceneManager, cachedCameraRot) == 0xD0, "UI3DSceneManager layout");
+static_assert(offsetof(UI3DSceneManager, cachedCameraRot) == 0xD4, "UI3DSceneManager layout");
 static_assert(offsetof(UI3DSceneManager, viewFrustum) == 0xF8, "UI3DSceneManager layout");

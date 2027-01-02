@@ -41,30 +41,12 @@ static_assert(sizeof(Struct_14094dde0_DAT_1420bb020) == 0xC, "Struct_14094dde0_D
 }
 
 namespace {
-// Struct_14094f0c0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14094f0c0_vtbl {
-    unsigned char _pad_0[0x7B8];
-    unsigned char unk7B8[0x8];  // 7B8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14094f0c0_vtbl) == 0x7C0, "Struct_14094f0c0_vtbl layout");
-}
-
-namespace {
 // Struct_14094fad0_DAT_1432580c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094fad0_DAT_1432580c8 {
     unsigned char _pad_0[0x4];
     float previousDelta;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094fad0_DAT_1432580c8) == 0x8, "Struct_14094fad0_DAT_1432580c8 layout");
-}
-
-namespace {
-// Struct_140950280_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140950280_entry {
-    unsigned char _pad_0[0x28];
-    void* modelNode;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140950280_entry) == 0x30, "Struct_140950280_entry layout");
 }
 
 namespace {
@@ -95,10 +77,6 @@ struct UIBlurManager;
 // Opaque_14094f380_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14094f380_arg;
 
-namespace {
-struct Struct_14094fd40_child;
-}
-
 // Opaque_14094dde0_model: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14094dde0_model;
 
@@ -127,35 +105,6 @@ struct Struct_14094dde0_lock {
 static_assert(sizeof(Struct_14094dde0_lock) == 0x78, "Struct_14094dde0_lock layout");
 }
 
-namespace {
-// Struct_14094e2d0_node48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094e2d0_node48 {
-    unsigned char _pad_0[0x28];
-    void* data;  // 28  // src: FO4_PDB (confidence: medium) (BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>::Data)
-};
-static_assert(sizeof(Struct_14094e2d0_node48) == 0x30, "Struct_14094e2d0_node48 layout");
-}
-
-namespace {
-// Struct_14094e2d0_node50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094e2d0_node50 {
-    unsigned char _pad_0[0x28];
-    Struct_14094fd40_child* modelNode;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14094e2d0_node50) == 0x30, "Struct_14094e2d0_node50 layout");
-}
-
-namespace {
-// Struct_14094fd40_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094fd40_child {
-    unsigned char _pad_0[0x68];
-    float rotationLast;                        // 68  src: GUESS (medium)
-    float translateX;                        // 6C  src: GUESS (medium)
-    float translateY;                        // 70  src: GUESS (medium)
-    float translateZ;                        // 74  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14094fd40_child) == 0x78, "Struct_14094fd40_child layout");
-}
 extern "C" char DAT_141979a10[];
 extern "C" char DAT_141979a60[];
 extern "C" char DAT_141979aa8[];
@@ -532,10 +481,7 @@ char LockpickingMenu::ProcessSixaxis(Struct_14094d980* a_event /* src: GUESS (lo
 }
 
 // sub_14094dde0  name: LockpickingMenu::Init3DElements  // src: FO4_PDB (order: between 14094d350 and 14094e2d0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1507, here 1256)
-// sub_14094dde0: once per menu (+0x11c): the pick model (skeleton key model when the player has one) and the lock model are loaded into
-// +0x50 / +0x48, placed for the screen's aspect ratio, their sequences (Intro / Rotate / PickDamage / PickBreak) cached at +0x90..+0xb8,
-// and both nodes handed to the 3D interface manager.
-// Reconstructed from the retail asm (11-25; was a trap stub: every lockpicking menu crashed on the missing models).
+// sub_14094dde0: Loads the lock and pick models, once, and hands them to the 3D interface manager.
 void LockpickingMenu::Init3DElements() {
     SKD_FN(14094dde0);
     if (this->modelsInit)
@@ -649,7 +595,7 @@ void LockpickingMenu::Init3DElements() {
 }
 
 // sub_14094e2d0  name: LockpickingMenu::CleanupMenu  // src: FO4_PDB (LockpickingMenu::CleanupMenu, tufill sim 0.62)
-// sub_14094e2d0: guarded InventoryMode teardown; releases nodes at +0x50/+0x48 and sets done flag +0x11f.
+// sub_14094e2d0: Stops the rumble and releases the lock and pick models, once.
 void LockpickingMenu::CleanupMenu() {
     SKD_FN(14094e2d0);
     if (this->menuCleanedUp) {
@@ -659,12 +605,12 @@ void LockpickingMenu::CleanupMenu() {
         Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
         SendHUDMessage_PopHUDMode(str_InventoryMode);
         BSSoundHandle_NonForwardingRelease((int*)&this->pickTensionSoundHandle);
-        Struct_14094e2d0_node50* node50 = (Struct_14094e2d0_node50*)*(char**)&this->pickModel.entry;  // src: GUESS (medium) (child node at +0x50)
+        BSResourceEntry* node50 = (BSResourceEntry*)*(char**)&this->pickModel.entry;  // src: GUESS (medium) (child node at +0x50)
         if (node50)
-            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node50->modelNode);
-        Struct_14094e2d0_node48* node48 = (Struct_14094e2d0_node48*)*(char**)&this->lockModel.entry;  // src: GUESS (medium) (child node at +0x48)
+            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node50->loadedObject);
+        BSResourceEntry* node48 = (BSResourceEntry*)*(char**)&this->lockModel.entry;  // src: GUESS (medium) (child node at +0x48)
         if (node48)
-            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node48->data);
+            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node48->loadedObject);
         g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*this));
         UI3DSceneManager_pInstance->PopLightScheme(7);
         UIBlurManager_DecrementBlurCount((char*)g_pUIBlurManager);
@@ -684,7 +630,7 @@ void LockpickingMenu::CleanupMenu() {
 }
 
 // sub_14094e440  name: LockpickingMenu::SendLockInfoToMenu  // src: LE_MAP (?SendLockInfoToMenu@LockpickingMenu@@IAEXXZ, matched by unique string "SetLockInfo")
-// sub_14094e440: builds FxResponseArgs<6> for "SetLockInfo" and invokes Scaleform response
+// sub_14094e440: Sends the lock's level and the player's skill information to the movie.
 void LockpickingMenu::SendLockInfoToMenu() {
     SKD_FN(14094e440);
     Provider_14094e440 resp;  // src: GUESS (medium) (response args passed to ctx)
@@ -723,7 +669,7 @@ void LockpickingMenu::SendLockInfoToMenu() {
 }
 
 // sub_14094ef90  name: LockpickingMenu::ResetLock  // src: LE_MAP (?ResetLock@LockpickingMenu@@IAEXXZ, rv1 closed triangle: LE 0x9cce90 = FO4 F pair LockpickingMenu::ResetLock (Diaphora run 1+2, rank 1, Haiku); hand check)
-// sub_14094ef90: init float global, clear flag at +0x11e, run helper chain, tail-call sub_14094e440.
+// sub_14094ef90: Starts over with a new pick: full health, intro animation and the pick at its current angle.
 long long LockpickingMenu::ResetLock() {
     SKD_FN(14094ef90);
     LockpickingMenu_fPickHealth_S = kFloat_100;
@@ -735,7 +681,8 @@ long long LockpickingMenu::ResetLock() {
 }
 
 // sub_14094f000  name: LockpickingMenu::PlayPickIntroAnimation  // src: LE_MAP (?PlayPickIntroAnimation@LockpickingMenu@@IAEXXZ, matched by unique string "UILockpickingEnter")
-// sub_14094f000: if a menu/state check passes, call sub_14094f2e0 and show "UILockpickingEnter"; otherwise notify and tail-call sub_1401b47f0.
+// sub_14094f000: Plays the pick intro animation when the player has a lockpick or the skeleton key, else says so and closes the
+// menu.
 void LockpickingMenu::PlayPickIntroAnimation() {
     SKD_FN(14094f000);
     // Lookup of form 5; a non-null form with a positive count also passes the check
@@ -759,9 +706,9 @@ void LockpickingMenu::OnLockOpen() {
         // First-time setup: bump the counter once and notify the global handler.
         if (*(int*)((char*)(LockpickingMenu_pLockTarget_S)->GetLock() + 0x18) == 0) {
             PlayerCharacter* playerObj = g_pPlayer;  // src: GUESS (low)
-            Struct_14094f0c0_vtbl* vtbl = (Struct_14094f0c0_vtbl*)*(void**)playerObj;  // src: GUESS (low)
+            PlayerCharacter_vtbl* vtbl = (PlayerCharacter_vtbl*)*(void**)playerObj;  // src: GUESS (low)
             float lockLevelChance = LockpickingMenu_GetSkillUsage(LockpickingMenu_eLockLevel_S);  // src: GUESS (low)
-            (*(void (**)(void*, unsigned, float, void*, int))vtbl->unk7B8)(playerObj, 0xE, lockLevelChance, LockpickingMenu_pLockTarget_S, 3);
+            (*(void (**)(void*, unsigned, float, void*, int))&vtbl->UseSkill)(playerObj, 0xE, lockLevelChance, LockpickingMenu_pLockTarget_S, 3);
             int* counter = (int*)((char*)(LockpickingMenu_pLockTarget_S)->GetLock() + 0x18);  // src: GUESS (low)
             ++*counter;
             (LockpickingMenu_pLockTarget_S)->AddLockChange();
@@ -800,7 +747,7 @@ void LockpickingMenu::OnLockOpen() {
 }
 
 // sub_14094f2e0  name: LockpickingMenu::PlayAnimation  // src: FO4_PDB (LockpickingMenu::PlayAnimation, Diaphora partial match (Local affinity, ratio 0.798), agrees with candidate rank 1)
-// sub_14094f2e0: if a2 && a3, call sub_140f57d50(a3,0,1,c,0.0f,0,0), then store a3 into a1+0xD0 or a1+0xC0 (by a2 == a1+0x88), zero the paired dword, and set a1+0x11D.
+// sub_14094f2e0: Activates the sequence and remembers it as the one running on the lock or the pick.
 char LockpickingMenu::PlayAnimation(char* slot /* src: GUESS (low) */, NiControllerSequence* sequence /* src: GUESS (high) */) {
     SKD_FN(14094f2e0);
     char activateResult;  // src: GUESS (high)
@@ -856,7 +803,7 @@ void LockpickingMenu::UpdateAnimations(Opaque_14094f380_arg* arg /* src: GUESS (
         }
     }
     if (this->currentLockSequence) {
-        Struct_14094e2d0_node48* owner = (Struct_14094e2d0_node48*)*(char**)&this->lockModel.entry;  // src: GUESS (medium)
+        BSResourceEntry* owner = (BSResourceEntry*)*(char**)&this->lockModel.entry;  // src: GUESS (medium)
         // (fix 2026-10-27 split-local: retail v15 @rsp+0x30 0x8 as ONE object {float v15; int v16})
         struct TimedArg {
             float time;
@@ -864,7 +811,7 @@ void LockpickingMenu::UpdateAnimations(Opaque_14094f380_arg* arg /* src: GUESS (
         } timedArg;  // src: GUESS (low)
         timedArg.time = this->lockKeyTime;
         timedArg.flag = 1;
-        NiAVObject_Update(owner->data, &timedArg);
+        NiAVObject_Update(owner->loadedObject, &timedArg);
         NiControllerSequence* slot2 = this->currentLockSequence;  // src: GUESS (medium)
         float curTime = this->lockKeyTime;  // src: GUESS (medium)
         if (curTime < slot2->endKeyTime) {
@@ -888,7 +835,7 @@ void LockpickingMenu::UpdateAnimations(Opaque_14094f380_arg* arg /* src: GUESS (
 }
 
 // sub_14094f530  name: LockpickingMenu::OnAnimationFinished  // src: LE_MAP (?OnAnimationFinished@LockpickingMenu@@IAEXPAVNiControllerSequence@@@Z, rv1 closed triangle: LE 0x9cbf40 = FO4 LockpickingMenu::OnAnimationFinished (rank 1, Haiku); hand check)
-// sub_14094f530: key-dispatch over three cached slots (+0x90/+0xA8/+0xB8) on this object.
+// sub_14094f530: Goes on with the next animation when one has finished.
 void LockpickingMenu::OnAnimationFinished(char* key /* src: GUESS (medium) */) {
     SKD_FN(14094f530);
     // Slot at +0x90: play its sequence, then open the tutorial with an offset id.
@@ -1009,9 +956,7 @@ void LockpickingMenu::RotateLockpick(float delta /* src: GUESS (high) */) {
 
 // sub_14094fd40  name: LockpickingMenu::RotateLockpickModel  // src: LE_MAP (?RotateLockpickModel@LockpickingMenu@@IAEXM@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14094fd40: recompute the translation (+0x6c..+0x74) and a 3x3 rotation block (+0x48..+0x68) of the child
-// transform at (*(a1+0x50))+0x28 by rotating around a pivot, with two sincos terms (a2 and a stored angle at +0xe0),
-// then notifies the child via sub_140ee0930(child, &zero2).
+// sub_14094fd40: Turns the lock model around its rotation center.
 long long LockpickingMenu::RotateLockpickModel(float angle /* src: GUESS (medium) */) {
     SKD_FN(14094fd40);
     struct {
@@ -1028,10 +973,10 @@ long long LockpickingMenu::RotateLockpickModel(float angle /* src: GUESS (medium
     __m128 sincosTilt = sincosf_a8050((fLockMaxAngle_Interface - this->lockAngle) * kFloat_0p01745329);  // src: GUESS (medium)
     float tiltCos = _mm_cvtss_f32(sincosTilt) * fLockCenterOffset_Interface;  // src: GUESS (medium)
     float tiltSin = _mm_cvtss_f32(_mm_shuffle_ps(sincosTilt, sincosTilt, 1)) * fLockCenterOffset_Interface;  // src: GUESS (medium)
-    Struct_14094fd40_child* child = (Struct_14094fd40_child*)((BSResourceEntry*)this->pickModel.entry)->loadedObject;  // src: GUESS (medium)
-    child->translateY = this->lockRotCenter.y;
-    child->translateX = ((offsetX + deltaX) - ((deltaX * sinA) + (negCosA * deltaY))) - tiltSin;
-    child->translateZ = tiltCos + ((offsetY + deltaY) - ((deltaX * cosA) + (deltaY * sinA)));
+    NiAVObject* child = (NiAVObject*)((BSResourceEntry*)this->pickModel.entry)->loadedObject;  // src: GUESS (medium)
+    child->local.translate.y = this->lockRotCenter.y;
+    child->local.translate.x = ((offsetX + deltaX) - ((deltaX * sinA) + (negCosA * deltaY))) - tiltSin;
+    child->local.translate.z = tiltCos + ((offsetY + deltaY) - ((deltaX * cosA) + (deltaY * sinA)));
 
     float rotXx = this->pickRotation.entry[0][0];  // src: GUESS (low)
     float rotXy = this->pickRotation.entry[0][1];  // src: GUESS (low)
@@ -1127,7 +1072,7 @@ double LockpickingMenu::RotateLockModel(float scale /* src: GUESS (medium) */) {
         float hi = seq->endKeyTime;  // src: GUESS (low) upper bound of phase range
         float lerp = (hi - lo) * d + lo;  // src: GUESS (medium) phase lerped from scale
         NiControllerSequence_SetPhase(seq, lerp, false);
-        NiAVObject* obj = (NiAVObject*)*(void***)&((Struct_140950280_entry*)this->lockModel.entry)->modelNode;  // src: GUESS (low) scene object target
+        NiAVObject* obj = (NiAVObject*)*(void***)&((BSResourceEntry*)this->lockModel.entry)->loadedObject;  // src: GUESS (low) scene object target
         NiAVObject_Update(obj, &updateTime);
         return ret;  // src: GUESS (low)
     }
@@ -1135,7 +1080,7 @@ double LockpickingMenu::RotateLockModel(float scale /* src: GUESS (medium) */) {
 }
 
 // sub_1409502f0  name: LockpickingMenu::RotateLockInputHelper  // src: LE_MAP (?RotateLockInputHelper@LockpickingMenu@@IAEXM@Z, matched by unique string "UILockpickingCylinderTurn")
-// sub_1409502f0: lockpicking cylinder turn update (non-zero turn input / zero-input reset)
+// sub_1409502f0: Starts or stops turning the lock according to the turn input.
 void LockpickingMenu::RotateLockInputHelper(float turnInput /* src: GUESS (medium) */) {
     SKD_FN(1409502f0);
     LockpickingMenu* base = this;  // src: GUESS (medium) byte view of the same object
@@ -1187,7 +1132,7 @@ void* LockpickingMenu::GetLockCenterOffset(void* out__p) {
 }
 
 // sub_140950420  name: LockpickingMenu::CheckForLockpickingCrime  // src: LE_MAP (?CheckForLockpickingCrime@LockpickingMenu@@IAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140950420: alert/crime-check gate; sets byte +0x121 when threshold passes, returns it.
+// sub_140950420: Marks the lockpicking as detected when the lock is owned and the crime check passes.
 unsigned char LockpickingMenu::CheckForLockpickingCrime() {
     SKD_FN(140950420);
     if (!LockpickingMenu_pLockTarget_S->GetOwner())
@@ -1214,7 +1159,7 @@ unsigned char LockpickingMenu::CheckForLockpickingCrime() {
 }
 
 // sub_14094db30  name: LockpickingMenu::QueueLockpickMeshes  // src: GUESS (confidence: medium) (three QueueMeshByName calls with identical descriptors, in the LockpickingMenu folder)
-// sub_14094db30: calls sub_140fc8e80 three times with globals 0x143258038/40/48 and string-table entries 0x143258050/58/60.
+// sub_14094db30: Requests the models of the lock and the picks.
 // static
 int LockpickingMenu::QueueLockpickMeshes() {
     SKD_FN(14094db30);

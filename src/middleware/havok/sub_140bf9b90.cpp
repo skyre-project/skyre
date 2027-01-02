@@ -2,6 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // TtGetNextJob-style loop: tag TLS scratch, fetch via 9f60, retire/schedule via 9f00/4b0/3f0, poll 570 until done, untag.
 #include "types/hkJobQueue__DynamicData.h"
+#include "types/hkJob.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkJobQueue.h"
 #include <windows.h>
 #include <intrin.h>
@@ -14,28 +17,6 @@ struct Struct_140bf9b90_queueData_el {
 };
 }
 
-namespace {
-// Struct_140bf9b90_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bf9b90_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9b90_Value) == 0x20, "Struct_140bf9b90_Value layout");
-}
-
-namespace {
-// Struct_140bf9b90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bf9b90_p {
-    void* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bf9b90_p) == 0x18, "Struct_140bf9b90_p layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a0a058[];
 extern "C" char DAT_1419c09c0[];
@@ -46,17 +27,16 @@ extern "C" void hkQueue_hkJobQueue_JobQueueEntry_enqueue(void*, void*);  // 140b
 extern "C" void hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(void*, void*);  // 140bfa4b0
 extern "C" int hkJobQueue_findJobInternal(void*, int, void*, int, void*);  // 140bfa570
 
-struct Opaque_140bf9b90_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140bf9b90(hkJobQueue* lpCriticalSection, int oldJobType /* name src: FO4_PDB */, unsigned int priority /* name src: FO4_PDB */, Opaque_140bf9b90_a4* jobInOut /* name src: FO4_PDB */, int waitStatus /* name src: FO4_PDB */) {
+extern "C" int sub_140bf9b90(hkJobQueue* lpCriticalSection, int oldJobType /* name src: FO4_PDB */, unsigned int priority /* name src: FO4_PDB */, hkJob* jobInOut /* name src: FO4_PDB */, int waitStatus /* name src: FO4_PDB */) {
     long long savedOldJobType = oldJobType;
-    Struct_140bf9b90_Value* Value = (Struct_140bf9b90_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9b90_p* p = (Struct_140bf9b90_p*)Value->writeCursor;
-    if ((unsigned long long)p < Value->bufferEnd) {
-        p->timerName = str_TtGetNextJob;
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* p = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((unsigned long long)p < ((unsigned long long)Value->capacityMinusPadding)) {
+        p->name = (const char *)str_TtGetNextJob;
         unsigned long long t = __rdtsc();
-        p->timestamp = t;
-        Value->writeCursor = (unsigned long long)&p->nextRecord;
+        p->timeStamp = t;
+        Value->end = (char *)(unsigned long long)&p->next;
     }
     unsigned char buffer[0x2b0];
     bool hasOldJob = true;

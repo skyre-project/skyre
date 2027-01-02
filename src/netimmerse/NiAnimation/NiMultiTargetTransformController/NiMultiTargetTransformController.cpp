@@ -2,6 +2,7 @@
 // Layout: types/NiMultiTargetTransformController.h
 #include "mem_context.h"
 #include "types/NiInterpolator.h"
+#include "engine_views.h"
 #include "types/NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -21,17 +22,10 @@
 #include "types/NiTimeController.h"
 #include "skd_ints.h"
 #include "types/NiInterpController.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "new_object.h"
-
-namespace {
-// Struct_140f5e550_blendInterps: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140f5e550_blendInterps {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140f5db00_blendInterps_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -40,15 +34,6 @@ struct Struct_140f5db00_blendInterps_el {
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_140f5db00_blendInterps_el) == 0x48, "Struct_140f5db00_blendInterps_el layout");
-}
-
-namespace {
-// Struct_140f5d900_object: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f5d900_object {
-    unsigned char _pad_0[0x50];
-    char* targets;  // 50  src: GUESS (low) (field of NiMultiTargetTransformController)
-};
-static_assert(sizeof(Struct_140f5d900_object) == 0x58, "Struct_140f5d900_object layout");
 }
 
 namespace {
@@ -248,7 +233,7 @@ bool NiMultiTargetTransformController::IsEqual(NiObject* object) {
     if (count) {
         do {
             unsigned long long byteOff = 8ULL * index;  // src: GUESS (medium)
-            char* otherTarget = *(char**)(byteOff + ((Struct_140f5d900_object*)object)->targets);  // src: GUESS (medium)
+            char* otherTarget = *(char**)(byteOff + (char *)((NiMultiTargetTransformController*)object)->targets);  // src: GUESS (medium)
             char* myTarget = *(char**)(byteOff + (char*)this->targets);  // src: GUESS (medium)
             // both slots must be empty or both filled; a filled slot's target must pass the 0xE0 check
             if (myTarget) {
@@ -491,25 +476,11 @@ long long NiMultiTargetTransformController::ProcessClone(NiCloningProcess* kClon
     NiMultiTargetTransformController* const self_ = this;
     NiMultiTargetTransformController* self = this;
     NiCloningProcess* cloneMap = kCloning;  // src: GUESS (medium) (clone map passed as the cloning process)
-    unsigned hash1;
     unsigned hash2;
     unsigned long long found = 0;  // src: GUESS (low) (clone-map hit for the controller itself)
     long long result;
     this->NiTimeController::ProcessClone((unsigned long long)kCloning);
-    BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)this);
-    unsigned long long buckets = (unsigned long long)cloneMap->cloneMap.entries;  // src: GUESS (medium) (clone map bucket array)
-    if (buckets) {
-        Struct_140f5e350_node* node = &((Struct_140f5e350_node*)buckets)[(hash1 & (unsigned)(cloneMap->cloneMap.capacity - 1))];
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = node->next;
-                if ((unsigned long long*)node == (unsigned long long*)cloneMap->cloneMap.sentinel)
-                    goto LABEL_7;
-            }
-            found = node->clone;
-        }
-    }
-LABEL_7:
+    hash_map::TableOf<uint64_t, uint64_t>(cloneMap->cloneMap).GetAt((unsigned long long)this, found);
     NiMultiTargetTransformController* outerFound = (NiMultiTargetTransformController*)found;  // src: GUESS (low)
     for (unsigned short i = 0; i < self_->numInterps; ++i) {
         NiObject* blendInterp = (NiObject*)((Struct_140f5db00_blendInterps_el*)self_->blendInterps)[i].unk00;  // src: GUESS (medium) (per-target blend interpolator, 0x48 stride)
@@ -557,7 +528,7 @@ void NiMultiTargetTransformController::AllocateStorage(unsigned short numInterps
         this->blendInterps = entries;
         u64 remaining = count;  // src: GUESS (medium)
         do {
-            _InterlockedIncrement((volatile long*)&((Struct_140f5e550_blendInterps*)((char*)this->blendInterps + byteOffset))->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)((char*)this->blendInterps + byteOffset))->refCount)[0]);
             byteOffset += 0x48;
             --remaining;
         } while (remaining);

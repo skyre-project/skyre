@@ -7,7 +7,7 @@ extern "C" char DAT_1419844b8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14098cc90  name: AutoRegisterFactory<BSTDerivedCreator<HUDData,IUIMessageData>,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// Scalar deleting dtor for IBSTCreator<IUIMessageData>: set vptr, optionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_HUDData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098cc90);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
@@ -26,7 +26,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_ConsoleData(unsigned int 
 }
 
 // sub_14098cf40  name: AutoRegisterFactory<BSTDerivedCreator<MessageBoxData,IUIMessageData>,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// IBSTCreator<IUIMessageData> scalar deleting dtor: set vptr, optionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MessageBoxData(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(14098cf40);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
@@ -66,7 +66,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_RefHandleUIData(unsigned 
 }
 
 // sub_14098d3c0  name: AutoRegisterFactory<BSTDerivedCreator<TESFormUIData,IUIMessageData>,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_14098d3c0: IBSTCreator<IUIMessageData> scalar deleting dtor (set vptr; if (flags&1) delete(this, 8); return this)
+// sub_14098d3c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_TESFormUIData(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14098d3c0);
     *(char**)this = IBSTCreator_IUIMessageData_vftable;
@@ -85,7 +85,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_LoadingMenuData(unsigned 
 }
 
 // sub_14098d6c0  name: AutoRegisterFactory<BSTDerivedCreator<KinectStateChangeData,IUIMessageData>,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of IBSTCreator<IUIMessageData>; 1 of 1 other sourced functions in this slot have the name)
-// IBSTCreator<IUIMessageData> scalar deleting dtor: set vptr, optional free, return this
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_KinectStateChangeData(unsigned int flags) {
     SKD_FN(14098d6c0);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
@@ -95,7 +95,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_KinectStateChangeData(uns
 }
 
 // sub_14098d7e0  name: AutoRegisterFactory<BSTDerivedCreator<KinectUserEventData,IUIMessageData>,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of IBSTCreator<IUIMessageData>; 1 of 1 other sourced functions in this slot have the name)
-// sub_14098d7e0: IBSTCreator<IUIMessageData> scalar deleting dtor (vptr store, free if flags&1)
+// sub_14098d7e0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_KinectUserEventData(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14098d7e0);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
@@ -105,7 +105,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_KinectUserEventData(unsig
 }
 
 // sub_141168ec0  name: AutoRegisterFactory<BSTDerivedCreator<BSUIScaleformData,IUIMessageData>,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// IBSTCreator<IUIMessageData> scalar deleting dtor: set vtable, conditionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BSUIScaleformData(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(141168ec0);
     // Install this class's vtable before the optional free.
@@ -116,7 +116,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BSUIScaleformData(unsigne
 }
 
 // sub_141168fe0  name: AutoRegisterFactory<BSTDerivedCreator<BSUIMessageData,IUIMessageData>,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// IBSTCreator<IUIMessageData> scalar deleting destructor (vtbl 0x1419844b8, sized delete 8)
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BSUIMessageData(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(141168fe0);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;

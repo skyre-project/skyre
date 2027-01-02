@@ -1,5 +1,6 @@
 // CombatPathingSearchPolicyStandard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathingSearchPolicyStandard.h
+#include <math.h>
 #include "types/CombatPathingSearchPolicyStandard.h"
 #include "types/BSNavmesh.h"
 #include <intrin.h>
@@ -166,7 +167,7 @@ static inline float flt_max() {
     unsigned b = 0x7F7FFFFF;
     return *(float*)&b;
 }
-static inline float sqrt_ss(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float sqrt_ss(float x) { return sqrtf(x); }
 }
 namespace {
 // Struct_1408e4420_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -200,7 +201,7 @@ char CombatPathingSearchPolicyStandard::CanCrossEdge(void* nodeRef__p, void* sea
             if (entryIndex < owner->extraEdgeCount) {
                 Struct_1408e3ed0_entry* entry = (Struct_1408e3ed0_entry*)(owner->extraEdgeInfos)[(__int64)entryIndex].unk00;  // src: GUESS (low)
                 if (entry) {
-                    if (entry->edgeType == ((queryFlags->unk08 != 0) + 1))
+                    if (entry->edgeType == (queryFlags->backwardSearch + 1))
                         return 0;
                 }
             }
@@ -208,12 +209,12 @@ char CombatPathingSearchPolicyStandard::CanCrossEdge(void* nodeRef__p, void* sea
     }
     unsigned int ctxIndex = searchCtx->triangle;  // src: GUESS (low)
     Struct_1408e3ed0_ctxEntry* ctxEntry = &((Struct_1408e3ed0_ctxEntry*)(*(char**)&((BSNavmesh*)searchCtx->navMesh)->triangles.data))[(__int64)ctxIndex];  // src: GUESS (low)
-    if (queryFlags->unk09) {
+    if (queryFlags->isLargeActor) {
         if ((ctxEntry->triangleFlags & 0x10) != 0)
             return 0;
     }
-    if ((!queryFlags->unk0B && (ctxEntry->triangleFlags & 0x200) != 0) ||
-        (!queryFlags->unk0A && (ctxEntry->triangleFlags & 0x200) == 0)) {
+    if ((!queryFlags->canSwim && (ctxEntry->triangleFlags & 0x200) != 0) ||
+        (!queryFlags->canWalk && (ctxEntry->triangleFlags & 0x200) == 0)) {
         return 0;
     }
     if ((ctxEntry->triangleFlags & 0x1000) == 0)
@@ -308,10 +309,9 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
 // sub_1408e4420: caches pointer from a2+0x168 and extracts float comparison and bit flags
 void CombatPathingSearchPolicyStandard::InitFromActor(const CombatNavmeshSearchT* combatNavmeshSearchT) {
     SKD_FN(1408e4420);
-    CombatNavmeshSearchState* combatNavmeshSearchState = (CombatNavmeshSearchState*)this;
-    BSPathingRequest* unk168 = (BSPathingRequest*)combatNavmeshSearchT->request;
-    combatNavmeshSearchState->pathingRequest = unk168;
-    combatNavmeshSearchState->isLargeActor = unk168->actorAttributes.radius > fPathingLargeActorRadius_Pathfinding;
-    combatNavmeshSearchState->canWalk = ((volatile uint32_t)unk168->actorAttributes.data >> 4) & 1;
-    combatNavmeshSearchState->canSwim = ((volatile uint32_t)unk168->actorAttributes.data >> 5) & 1;
+    BSPathingRequest* request = (BSPathingRequest*)combatNavmeshSearchT->request;
+    this->request = request;
+    this->isLargeActor = request->actorAttributes.radius > fPathingLargeActorRadius_Pathfinding;
+    this->canWalk = ((volatile uint32_t)request->actorAttributes.data >> 4) & 1;
+    this->canSwim = ((volatile uint32_t)request->actorAttributes.data >> 5) & 1;
 }

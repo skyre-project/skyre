@@ -2,17 +2,10 @@
 // sub_140dcc410: inserts a (string key, shared object) pair into a Scaleform open-addressing hash table under the given hash,
 // moving an entry that sits in the natural slot but belongs to another chain to a free slot first.
 #include <cstddef>
+#include "types/GASStringNode.h"
 
 namespace {
 // key string node; src: SHAPE (unk<offset>)
-struct Struct_140dcc410_stringNode {
-    unsigned char _pad_0[0x10];
-    int refCount;                       // 10  // src: GUESS (confidence: high) (incremented on copy)
-    unsigned int hashFlags;             // 14  // src: GUESS (confidence: high) (masked with the table size mask to find the natural slot)
-};
-static_assert(offsetof(Struct_140dcc410_stringNode, refCount) == 0x10, "refCount");
-static_assert(offsetof(Struct_140dcc410_stringNode, hashFlags) == 0x14, "hashFlags");
-static_assert(sizeof(Struct_140dcc410_stringNode) == 0x18, "Struct_140dcc410_stringNode layout");
 
 // shared object referenced by the value; src: SHAPE (unk<offset>)
 struct Struct_140dcc410_object {
@@ -23,7 +16,7 @@ static_assert(sizeof(Struct_140dcc410_object) == 0x14, "Struct_140dcc410_object 
 
 // the stored value: key plus shared object pointer; src: SHAPE (unk<offset>)
 struct Struct_140dcc410_value {
-    Struct_140dcc410_stringNode* key;   // 00  // src: GUESS (confidence: medium)
+    GASStringNode* key;   // 00  // src: GUESS (confidence: medium)
     void* vtbl;                         // 08  // src: GUESS (confidence: medium) (shared object pointer vtable)
     Struct_140dcc410_object* object;    // 10  // src: GUESS (confidence: medium)
 };
@@ -62,9 +55,9 @@ const long long kEndOfChain = -1;  // src: GUESS (confidence: high)
 // copy-constructs the value into an empty slot, adding references to the key and the object
 static __forceinline void ConstructEntry(Struct_140dcc410_entry* dst, long long next, Struct_140dcc410_value* src) {
     dst->nextInChain = next;
-    Struct_140dcc410_stringNode* key = src->key;
+    GASStringNode* key = src->key;
     dst->value.key = key;
-    ++key->refCount;
+    ++key->RefCount;
     if (src->object)
         src->object->refCount = (src->object->refCount + 1) & 0x8FFFFFFF;
     dst->value.object = src->object;
@@ -96,7 +89,7 @@ extern "C" void sub_140dcc410(Struct_140dcc410_set* set /* src: GUESS (high) */,
     } while (table->entries[blankIndex].nextInChain != kEmptySlot);
     Struct_140dcc410_entry* blank = &table->entries[blankIndex];
 
-    const unsigned long long occupantHome = natural->value.key->hashFlags & mask;
+    const unsigned long long occupantHome = natural->value.key->HashFlags & mask;
     if (occupantHome == index) {
         // same chain: move the occupant to the free slot and put the new value at the chain head
         ConstructEntry(blank, naturalNext, &natural->value);

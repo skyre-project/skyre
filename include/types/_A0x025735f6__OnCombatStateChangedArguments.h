@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct Actor;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__OnCombatStateChangedArguments;
 
 struct _A0x025735f6__OnCombatStateChangedArguments_vtbl {
@@ -28,13 +30,13 @@ struct _A0x025735f6__OnCombatStateChangedArguments : public BSScript__IFunctionA
 
     // flat union member was: const _A0x025735f6__OnCombatStateChangedArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    uint32_t unk10;                           // 10  std::uint32_t
+    Actor* target;                            // 08  // src: GUESS (confidence: high) (packed as the first argument: the actor)
+    uint32_t combatState;                     // 10  // src: GUESS (confidence: high) (packed as the second argument: the number)
     unsigned char _pad_14[0x4];
-    void* unk18;                              // 18
+    BSScript__IVirtualMachine* virtualMachine;// 18  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__OnCombatStateChangedArguments) == 0x20, "_A0x025735f6__OnCombatStateChangedArguments layout");
-static_assert(offsetof(_A0x025735f6__OnCombatStateChangedArguments, unk08) == 0x08, "_A0x025735f6__OnCombatStateChangedArguments layout");
-static_assert(offsetof(_A0x025735f6__OnCombatStateChangedArguments, unk10) == 0x10, "_A0x025735f6__OnCombatStateChangedArguments layout");
-static_assert(offsetof(_A0x025735f6__OnCombatStateChangedArguments, unk18) == 0x18, "_A0x025735f6__OnCombatStateChangedArguments layout");
+static_assert(offsetof(_A0x025735f6__OnCombatStateChangedArguments, target) == 0x08, "_A0x025735f6__OnCombatStateChangedArguments layout");
+static_assert(offsetof(_A0x025735f6__OnCombatStateChangedArguments, combatState) == 0x10, "_A0x025735f6__OnCombatStateChangedArguments layout");
+static_assert(offsetof(_A0x025735f6__OnCombatStateChangedArguments, virtualMachine) == 0x18, "_A0x025735f6__OnCombatStateChangedArguments layout");

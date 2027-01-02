@@ -2,21 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b21150: hkbCompiledExpressionSet tokenizer step: skip spaces, then classify the token at the cursor (paren, comma, operator, number/variable lookup, else "Invalid token" error).
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbCompiledExpressionSetToken.h"
 #include "types/hkError.h"
 #include "types/hkbCompiledExpressionSet.h"
 #include "types/Struct_140b21150.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b21150_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b21150_a3 {
-    float unk00;                        // 00
-    char tokenType;                         // 04  src: GUESS (medium)
-    unsigned char _pad_5[0x3];
-};
-static_assert(sizeof(Struct_140b21150_a3) == 0x8, "Struct_140b21150_a3 layout");
-}
 
 extern "C" char* hkString_strStr(const char* haystack, const char* needle);  // 140aa5af0
 extern "C" bool hkbCompiledExpressionSet_getNextOperatorToken(void* self, const char** expression, char* token, int* currIndex, const char* previousToken);  // 140b21490
@@ -51,7 +42,7 @@ inline void freeMem(char* ptr, unsigned n) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* expression, Struct_140b21150_a3* token, int* currIndex, char* varNameToIdMap, char* characterPropertyNameToIdMap, const char* previousToken) {
+extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* expression, hkbCompiledExpressionSetToken* token, int* currIndex, char* varNameToIdMap, char* characterPropertyNameToIdMap, const char* previousToken) {
     int nextIndex;
     if (*currIndex < expression->textSize - 1) {
         do {
@@ -69,19 +60,19 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
     SubStr[0] = *(char*)(tokenStart + (long long)expression->expressionText);
     SubStr[1] = 0;
     if (SubStr[0] == 0x28) {
-        token->tokenType = 4;
+        token->type = 4;
         ++*currIndex;
         return 1;
     }
     if (SubStr[0] == 0x29) {
-        token->tokenType = 5;
+        token->type = 5;
         ++*currIndex;
         return 1;
     }
     if (hkString_strStr(hkbCompiledExpressionSet_OPERATORS, SubStr))
         return hkbCompiledExpressionSet_getNextOperatorToken(self, (const char**)expression, (char*)token, currIndex, previousToken);
     if (SubStr[0] == 0x2C) {
-        token->tokenType = 6;
+        token->type = 6;
         ++*currIndex;
         return 1;
     }
@@ -125,13 +116,13 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
                     freeMem((char*)tok.p, tok.cap & 0x3FFFFFFF);
                 return 0;
             }
-            token->tokenType = 7;
-            token->unk00 = propertyId;
+            token->type = 7;
+            token->data = propertyId;
             goto done;
         }
-        token->unk00 = variableId;
+        token->data = variableId;
     }
-    token->tokenType = 3;
+    token->type = 3;
 done:
     *currIndex += i;
     tok.len = 0;

@@ -9,23 +9,6 @@
 
 // SayTopicOnceADayNode in sub_140186d10: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_14018fac0_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14018fac0_iter {
-    unsigned char _pad_0[0x8];
-    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14018fac0_iter) == 0x10, "Struct_14018fac0_iter layout");
-}
-
-namespace {
-// Struct_140186c10_first: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140186c10_first {
-    long long topicInfos;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140186c10_first) == 0x10, "Struct_140186c10_first layout");
-}
 extern "C" char DAT_1417ed550[];
 extern "C" char vtbl_1417ed550[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -61,8 +44,8 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::Construct_140186c10(long l
     SayTopicOnceADayNode* newNode = 0;  // src: GUESS (medium) -- second node, only set when the head is non-empty
     this->next = 0;
     (*(const ExtraSayTopicInfoOnceADay_vtbl**)this) = (const ExtraSayTopicInfoOnceADay_vtbl*)vtbl_1417ed550;
-    Struct_140186c10_first* head = (Struct_140186c10_first*)MMAlloc(0x10);
-    Struct_140186c10_first* first = (Struct_140186c10_first*)newNode;  // src: GUESS (medium) -- list head pointer
+    SayTopicOnceADayNode* head = (SayTopicOnceADayNode*)MMAlloc(0x10);
+    SayTopicOnceADayNode* first = newNode;  // src: GUESS (medium) -- list head pointer
     if (head != 0) {
         head->topicInfos = 0;
         head->next = 0;
@@ -73,14 +56,14 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::Construct_140186c10(long l
         if (first->topicInfos != 0) {
             SayTopicOnceADayNode* nn = (SayTopicOnceADayNode*)MMAlloc(0x10);  // src: GUESS (low) -- new list node
             if (nn != 0) {
-                *(long long*)&nn->topicInfos = first->topicInfos;
+                *(long long*)&nn->topicInfos = (long long)first->topicInfos;
                 nn->next = 0;
                 newNode = nn;
             }
-            *(long long*)&newNode->next = first->next;
-            first->next = (long long)newNode;
+            *(long long*)&newNode->next = (long long)first->next;
+            first->next = newNode;
         }
-        first->topicInfos = entry;
+        first->topicInfos = (void *)entry;
     }
     return this;  // src: GUESS (low)
 }
@@ -111,7 +94,7 @@ void** ExtraSayTopicInfoOnceADay::Destruct() {
         }
         SayTopicOnceADayListNode* pairHead = (SayTopicOnceADayListNode*)extra[2];  // src: GUESS (medium) (list head reloaded for second pass)
         if (pairHead) {
-            for (SayTopicOnceADayNode* node = (SayTopicOnceADayNode*)pairHead->next; node; *(void**)& pairHead->next = node) {  // src: GUESS (low) (chain walk)
+            for (SayTopicOnceADayNode* node = pairHead->next; node; *(void**)& pairHead->next = node) {  // src: GUESS (low) (chain walk)
                 void** nextSlot = (void**)&node->next;  // src: GUESS (low) (link field)
                 node = (SayTopicOnceADayNode*)*nextSlot;
                 *nextSlot = 0;
@@ -135,7 +118,7 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::DeletingDtor(unsigned int 
     void** entry;  // src: GUESS (medium) (first node's payload)
     SayTopicOnceADayNode* child;  // src: GUESS (medium) (entry's next link)
     SayTopicOnceADayListNode* list;  // src: GUESS (medium) (list head reloaded after first pass)
-    Struct_14018fac0_iter* iter;  // src: GUESS (low) (walks list chain)
+    SayTopicOnceADayNode* iter;  // src: GUESS (low) (walks list chain)
     void** nextPtr;  // src: GUESS (low) (saved next link)
     SayTopicOnceADayNode* node;  // src: GUESS (low) (current chain node)
 
@@ -161,9 +144,9 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::DeletingDtor(unsigned int 
         }
         list = (SayTopicOnceADayListNode*)((void**)this)[2];
         if (list) {
-            for (iter = (Struct_14018fac0_iter*)list->next; iter; *(void**)& list->next = iter) {
+            for (iter = list->next; iter; *(void**)& list->next = iter) {
                 nextPtr = (void**)&iter->next;
-                iter = (Struct_14018fac0_iter*)*nextPtr;
+                iter = (SayTopicOnceADayNode*)*nextPtr;
                 *nextPtr = 0;
                 node = list->next;
                 if (node)

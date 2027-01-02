@@ -1,21 +1,12 @@
 // name: CombatPath::Create  // src: GUESS (confidence: medium) (allocates 0x70-byte object, calls CombatPath ctor, sets vtable, returns it; alternate direct-path br)
 #include "polymorphic_object.h"
 #include "types/Struct_1408ed100.h"
+#include "engine_views.h"
 #include "types/CombatPathRequestDescriptor.h"
 #include "types/CombatPathT.h"
 #include "types/Actor.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1408ed100_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ed100_refCounted {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408ed100_refCounted) == 0x10, "Struct_1408ed100_refCounted layout");
-}
 
 namespace {
 // Struct_1408ed100_path: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -101,7 +92,7 @@ extern "C" CombatPathT* sub_1408ed100(Actor* initSrc /* src: GUESS (low) */, Com
             BSTArrayBase_dtor_e0ca0();
         }
         BSTArrayHeapAllocator_dtor();
-        Struct_1408ed100_refCounted* refCounted = (Struct_1408ed100_refCounted*)pathRef;  // src: GUESS (medium)
+        CountedObject* refCounted = (CountedObject*)pathRef;  // src: GUESS (medium)
         if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
             ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     }

@@ -1,6 +1,7 @@
 // NiCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiCamera.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiCamera.cpp.
+#include <math.h>
 #include <stdint.h>
 #include "types/NiCamera.h"
 #include "ni_math.h"
@@ -102,7 +103,7 @@ struct Upd {
 extern "C" float* NiMatrix3_TransposeTimes(const void* parentXform, void* scratch, const void* rot);
 // 140edebf0
 namespace {
-__forceinline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float Sqrt(float x) { return sqrtf(x); }
 }
 
 // sub_140ef0970  name: NiCamera::ScreenSpaceBoundBoundNoClip  // src: FO4_PDB (NiCamera::ScreenSpaceBoundBoundNoClip, Diaphora partial match (Same rare KOKA hash, ratio 0.732), agrees with candidate rank 1)

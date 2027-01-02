@@ -3,6 +3,7 @@
 // comparing the five 16-bit fields and the extended compare (sub_140e00ab0); on hit add-ref and return the
 // cached object; on miss allocate via the allocator at +0x30 (vfn 0x50), construct (sub_140dfd600) and insert.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GFxTextParagraphFormat.h"
 #include "types/GFxTextAllocator.h"
 #include "global_names.h"  // global names
@@ -27,31 +28,6 @@ struct Struct_140dfe0d0_a1 {
 }
 struct GFxTextParagraphFormat;
 
-namespace {
-// Struct_140dfe0d0_key: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dfe0d0_key {
-    unsigned char _pad_0[0x8];
-    long long pTabStops;  // 08  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned char _pad_10[0x2];
-    short Indent;  // 12  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned char _pad_14[0x2];
-    short LeftMargin;  // 16  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned char _pad_18[0x2];
-    short PresentMask;  // 1A  src: GUESS (low) (field of GFxTextParagraphFormat)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140dfe0d0_key) == 0x20, "Struct_140dfe0d0_key layout");
-}
-
-namespace {
-// Struct_140dfe0d0_tbl0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dfe0d0_tbl0 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dfe0d0_tbl0) == 0x10, "Struct_140dfe0d0_tbl0 layout");
-}
-
 typedef unsigned long long u64;
 extern "C" char*** DAT_143275ae0;
 extern "C" unsigned long long GFxTextFormatPtrWrapper_HashFunctor_operator(void*, void*);  // 140dfda60
@@ -59,23 +35,23 @@ extern "C" bool GFxTextParagraphFormat_TabStopsEqual(GFxTextParagraphFormat*, vo
 extern "C" bool GFxTextAllocator_PurgeUnreferenced(void*, bool);  // 140dfe5b0
 extern "C" u64 GFxTextParagraphFormat_ctor(long long, int*);  // 140dfd600
 extern "C" char sub_140dfcb30(void*, void*, void*);
-extern "C" u64 sub_140dfe0d0(GFxTextAllocator* self /* src: GUESS (medium) */, Struct_140dfe0d0_key* key /* src: GUESS (medium) */) {
+extern "C" u64 sub_140dfe0d0(GFxTextAllocator* self /* src: GUESS (medium) */, GFxTextParagraphFormat* key /* src: GUESS (medium) */) {
     u64* buckets = (u64*)self->ParagraphFormatStorage;  // src: GUESS (medium) (hash table pointer at +0x18)
     u64 result;  // src: GUESS (medium)
     if (buckets != 0) {
-        Struct_140dfe0d0_tbl0* tbl0 = (Struct_140dfe0d0_tbl0*)buckets;  // src: GUESS (low)
+        GHashSetBase__TableType* tbl0 = (GHashSetBase__TableType*)buckets;  // src: GUESS (low)
         if (key != 0) {
             *(int*)key = *(int*)key + 1;
-            tbl0 = (Struct_140dfe0d0_tbl0*)self->ParagraphFormatStorage;
+            tbl0 = (GHashSetBase__TableType*)self->ParagraphFormatStorage;
         }
         int* keyPtr = (int*)key;  // src: GUESS (low)
         u64 tmpOut;  // src: GUESS (low)
         u64 hash = GFxTextFormatPtrWrapper_HashFunctor_operator(&tmpOut, &keyPtr);  // src: GUESS (medium) (hashes the key object)
-        hash = hash & (u64)tbl0->sizeMask;
+        hash = hash & (u64)tbl0->SizeMask;
         if (key != 0) {
             *(int*)key = *(int*)key - 1;
             if (*(int*)key == 0) {
-                ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, (void*)key->pTabStops);
+                ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, (void*)(*(long long*)&key->pTabStops));
                 *(int*)&key->pTabStops = 0;
                 ((int*)&key->pTabStops)[1] = 0;
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, key);
@@ -89,10 +65,10 @@ extern "C" u64 sub_140dfe0d0(GFxTextAllocator* self /* src: GUESS (medium) */, S
             for (;;) {
                 if (((Struct_140dfe0d0_node*)node)->homeIndex == hash) {
                     GFxTextParagraphFormat* cand = (GFxTextParagraphFormat*)((Struct_140dfe0d0_node*)node)->paragraphFormat;  // src: GUESS (medium) (cached object) [retyped cand -> GFxTextParagraphFormat: GUESS (confidence: medium), read off the code]
-                    if ((short)cand->PresentMask == key->PresentMask && ((short)cand->BlockIndent) == (short)((Struct_140dfe0d0_a1*)key)->BlockIndent &&
-                        ((short)cand->Indent) == key->Indent && ((short)cand->Leading) == (short)((Struct_140dfe0d0_a1*)key)->Leading &&
-                        ((short)cand->LeftMargin) == key->LeftMargin && (short)cand->RightMargin == (short)((Struct_140dfe0d0_a1*)key)->RightMargin) {
-                        if (GFxTextParagraphFormat_TabStopsEqual(cand, (void*)key->pTabStops) != 0) goto found;
+                    if ((short)cand->PresentMask == (*(short*)&key->PresentMask) && ((short)cand->BlockIndent) == (short)((Struct_140dfe0d0_a1*)key)->BlockIndent &&
+                        ((short)cand->Indent) == (*(short*)&key->Indent) && ((short)cand->Leading) == (short)((Struct_140dfe0d0_a1*)key)->Leading &&
+                        ((short)cand->LeftMargin) == (*(short*)&key->LeftMargin) && (short)cand->RightMargin == (short)((Struct_140dfe0d0_a1*)key)->RightMargin) {
+                        if (GFxTextParagraphFormat_TabStopsEqual(cand, (void*)(*(long long*)&key->pTabStops)) != 0) goto found;
                     }
                 }
                 nodeIdx = *node;

@@ -17,8 +17,7 @@ struct FlipArg {
 }
 
 struct Opaque_140c89680_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140c89680_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c89680(Opaque_140c89680_a1* self, hkpCdBody* bodyA, Opaque_140c89680_a3* bodyB, hkpCollisionInput* input, void* collector) {
+extern "C" void* sub_140c89680(Opaque_140c89680_a1* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, void* collector) {
     FlipArg obj;
     obj.vt = (void**)hkpSymmetricAgentFlipCollector_vftable;
     obj.p = collector;

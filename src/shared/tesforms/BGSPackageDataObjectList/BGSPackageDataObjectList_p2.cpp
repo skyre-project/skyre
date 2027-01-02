@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSPackageDataObjectList.cpp.
 #include "polymorphic_object.h"
 #include "types/Struct_140451ff0.h"
+#include "types/_nested.h"
 #include "types/BGSPackageDataObjectList.h"
 #include "global_names.h"  // global names
 #include "singletons.h"
@@ -16,16 +17,6 @@ struct Struct_140451ff0_e {
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140451ff0_e) == 0x30, "Struct_140451ff0_e layout");
-}
-namespace {
-// Struct_140451ff0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140451ff0_arr {
-    Struct_140451ff0_e* entries;          // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140451ff0_arr) == 0x18, "Struct_140451ff0_arr layout");
 }
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1420a0280[];
@@ -80,7 +71,7 @@ void BGSPackageDataObjectList::InsertSorted(Struct_140451ff0* entry /* src: GUES
         f = *(float*)fAIDistanceRadiusMinLocation;
     entry->unk2C = f;
 
-    Struct_140451ff0_arr* arr = (Struct_140451ff0_arr*)&this->array;  // src: GUESS (high) (element array header)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->array;  // src: GUESS (high) (element array header)
     unsigned int idx = 0xFFFFFFFFu;  // src: GUESS (medium) (insertion index, sentinel = not found)
     int n = this->unk30;
     if (n) {
@@ -89,7 +80,7 @@ void BGSPackageDataObjectList::InsertSorted(Struct_140451ff0* entry /* src: GUES
         if (hi >= 0) {
             while (idx == 0xFFFFFFFFu) {
                 unsigned int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium) (midpoint)
-                Struct_140451ff0_e* e = &arr->entries[mid];  // src: GUESS (medium) (element at mid)
+                Struct_140451ff0_e* e = &((Struct_140451ff0_e *)arr->data)[mid];  // src: GUESS (medium) (element at mid)
                 unsigned int ka = entry->unk24;  // src: GUESS (medium) (key of new entry)
                 unsigned int ke = e->priority;  // src: GUESS (medium) (key of element)
                 bool less;  // src: GUESS (medium) (new entry sorts before element)
@@ -130,7 +121,7 @@ void BGSPackageDataObjectList::InsertSorted(Struct_140451ff0* entry /* src: GUES
     AllocFunctor fn;  // src: GUESS (medium) (allocator functor passed to growth helper)
     fn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     fn.owner = arr;
-    if (BSTArrayBase_InsertUninitialized(&arr->count, &fn, (char*)arr->entries, arr->capacity, idx, 0x30))
+    if (BSTArrayBase_InsertUninitialized(&arr->size, &fn, (char*)arr->data, arr->capacity, idx, 0x30))
         BSTArray_ConstructItems((char*)arr, idx, 1, (char*)entry);
 }
 

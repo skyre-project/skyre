@@ -42,7 +42,7 @@ struct MovementAvoidanceManager : public IMovementAvoidanceManager {
     SKD_METHOD void* GetAvoidancePriority(unsigned key, float f3, float f4, unsigned int* out); // sub_140793dd0
     SKD_METHOD bool CanActorDetectActorForAvoidance(unsigned aiThisActor /* name src: FO4_PDB */, int aiOtherActor /* name src: FO4_PDB */); // sub_140793e60
     SKD_METHOD MovementAvoidanceManager* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_140794a90
-    SKD_METHOD IMovementAvoidanceManager* Construct();                     // sub_1407934c0
+    __declspec(noinline) IMovementAvoidanceManager* Construct();                     // sub_1407934c0
     __declspec(noinline) void** Destruct();                       // sub_140793560
     SKD_METHOD void Update();                           // sub_1407935f0
     SKD_METHOD int GetAvoidancePriorityHelper(TESObjectREFR* ref /* src: GUESS (high) */, int valueB /* src: GUESS (low) */, float valueF /* src: GUESS (low) */, float threshold /* src: GUESS (low) */, int* outPair /* src: GUESS (high) */); // sub_140793eb0

@@ -1,6 +1,7 @@
 // MiddleHighUtil: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MiddleHighUtil.h
 #include "types/MiddleHighUtil.h"
+#include "engine_views.h"
 #include "types/Actor.h"
 #include "task_msg_ref28_spin_guard.h"
 #include <math.h>
@@ -87,15 +88,6 @@ static_assert(sizeof(Struct_1407340e0_allocated) == 0x48, "Struct_1407340e0_allo
 }
 extern "C" void QueuedItem_LoadGame(void* node, BGSLoadGameBuffer* loadBuffer);  // 140734790
 struct Actor;
-namespace {
-// Struct_1407341d0_refCountedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407341d0_refCountedObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407341d0_refCountedObj) == 0x10, "Struct_1407341d0_refCountedObj layout");
-}
 namespace {
 // Struct_1407341d0_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407341d0_listNode {
@@ -230,7 +222,7 @@ void MiddleHighUtil::InitLoadGame_QueuedItems(void* listHead__p, BGSLoadGameBuff
         } else {
             // unlink node from the list
             *linkSlot = listNode->linkSlot;
-            Struct_1407341d0_refCountedObj* refCountedObj = (Struct_1407341d0_refCountedObj*)listNode->refCountedObj;  // src: GUESS (medium)
+            CountedObject* refCountedObj = (CountedObject*)listNode->refCountedObj;  // src: GUESS (medium)
             if (refCountedObj) {
                 // drop a reference; destroy the object when the count hits zero
                 if (_InterlockedExchangeAdd((volatile long*)&refCountedObj->refCount, -1) == 1)

@@ -1,6 +1,8 @@
 // name: CombatThreatMap::CheckLocationForThreats  // src: FO4_PDB (?CheckLocationForThreats@CombatThreatMap@@QEBA_NV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEBVNiPoint3@@MM@Z, best candidate within its source file (tools: small pool), confidence: medium: score 12.5, 2.5 above the next one)
 // sub_140864b70: clears smart-pointer array a5, filters active table entries against a2/a3/a4 into a5, and returns the summed weight divided by actor value 0x18.
 #include "types/NiRefObject.h"
+#include "types/CombatThreat.h"
+#include "types/ActorValueOwner.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -8,35 +10,12 @@
 #include "skd_ints.h"
 #include "types/Actor.h"
 
-namespace {
-// Struct_140864b70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140864b70_a2 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140864b70_a2) == 0xC0, "Struct_140864b70_a2 layout");
-}
-
 // Opaque_140864b70_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140864b70_a3;
 
 namespace {
 // Struct_140864b70_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatThreat at the same offsets
-struct Struct_140864b70_item {
-    unsigned char _pad_0[0x18];
-    float locationX;                        // 18  src: GUESS (medium)
-    float locationY;                        // 1C  src: GUESS (medium)
-    float locationZ;                        // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x20];
-    unsigned int ownerHandle;  // 44
-    unsigned char _pad_48[0x10];
-    float directionX;                        // 58  src: GUESS (medium)
-    float directionY;                        // 5C  src: GUESS (medium)
-    float directionZ;                        // 60  src: GUESS (medium)
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_140864b70_item) == 0x68, "Struct_140864b70_item layout");
 }
 
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
@@ -132,12 +111,12 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
     }
 
     while (cur != sentinel) {
-        Struct_140864b70_item* item = (Struct_140864b70_item*)cur->value;  // src: GUESS (medium) table entry payload
+        CombatThreat* item = (CombatThreat*)cur->value;  // src: GUESS (medium) table entry payload
         if (item->ownerHandle != handle) {
-            float dz = actor->data.location.z - item->locationZ;  // src: GUESS (low) position delta
-            float dy = actor->data.location.y - item->locationY;  // src: GUESS (low) position delta
-            float dx = actor->data.location.x - item->locationX;  // src: GUESS (low) position delta
-            float dot = dx * item->directionX + dy * item->directionY + dz * item->directionZ;  // src: GUESS (low) facing dot
+            float dz = actor->data.location.z - item->threatLocation.z;  // src: GUESS (low) position delta
+            float dy = actor->data.location.y - item->threatLocation.y;  // src: GUESS (low) position delta
+            float dx = actor->data.location.x - item->threatLocation.x;  // src: GUESS (low) position delta
+            float dot = dx * item->cachedLinearVelocity.x + dy * item->cachedLinearVelocity.y + dz * item->cachedLinearVelocity.z;  // src: GUESS (low) facing dot
             if (dot > 0.0f) {
                 Opaque_140864b70_a3* tgt = filterArg;  // src: GUESS (low) comparison target
                 unsigned char buf[0x50];  // src: GUESS (medium) scratch buffer
@@ -165,7 +144,7 @@ extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TE
         } while (rem);
     }
 
-    char* avOwner = (char*)((Struct_140864b70_a2*)queryActor)->actorValueOwner;  // src: GUESS (medium) actor value owner
+    char* avOwner = (char*)&static_cast<ActorValueOwner&>(*((Actor*)queryActor));  // src: GUESS (medium) actor value owner
     float div = (*(float (**)(char*, uint32_t))(*(char**)avOwner + 8))(avOwner, 0x18);  // src: GUESS (medium) actor value 0x18
     total /= div;
     return total;

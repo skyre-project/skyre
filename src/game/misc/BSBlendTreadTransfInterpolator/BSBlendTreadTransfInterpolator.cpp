@@ -63,14 +63,6 @@ struct StackTransform {
 }
 struct MemoryManager;
 struct NiBlendInterpolator;
-namespace {
-// Struct_140f6cf00_a1: a record only this function uses, as far as it is known; src: SHAPE (used as BSBlendTreadTransfInterpolator by the code it comes from or goes to, field names from there)
-struct Struct_140f6cf00_a1 {
-    unsigned char _pad_0[0x48];
-    unsigned int currLerp;  // 48
-};
-static_assert(sizeof(Struct_140f6cf00_a1) == 0x4C, "Struct_140f6cf00_a1 layout");
-}
 extern "C" void* vtbl_141a55b70[];
 extern "C" long long NiBlendInterpolator_CopyMembers(NiBlendInterpolator* self, NiBlendInterpolator* a2, void* a3);
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator* self);
@@ -118,7 +110,6 @@ long long BSBlendTreadTransfInterpolator::DeletingDtor_140f5f650(int deleteFlags
 }
 
 // sub_140f6d010  name: BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator  // src: FO4_PDB (BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.911), agrees with candidate rank 1)
-// sub_140f6d010: BSBlendTreadTransfInterpolator ctor (base ctor, zero +0x48, set vptr, return this)
 BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::Construct() {
     SKD_FN(140f6d010);
     this->Construct_140f5ccf0();
@@ -244,7 +235,7 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
 }
 
 // sub_140f6d700  name: BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator  // src: GUESS (confidence: high) (scalar deleting destructor; resets vtable, calls base NiBlendInterpolator dtor, frees 0x50 bytes whe)
-// sub_140f6d700: BSBlendTreadTransfInterpolator scalar deleting destructor (size 0x50)
+// sub_140f6d700: Destroys the object; the caller's flag says whether its memory is freed too.
 BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::DeletingDtor_140f6d700(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140f6d700);
     // reset the vftable to this class before running the base destructor
@@ -260,11 +251,11 @@ BSBlendTreadTransfInterpolator* BSBlendTreadTransfInterpolator::DeletingDtor_140
 // BSBlendTreadTransfInterpolator::CreateClone (0x140f6cf00)
 void* BSBlendTreadTransfInterpolator::CreateClone_140f6cf00(NiCloningProcess* cloningProcess) {
     SKD_FN(140f6cf00);
-    Struct_140f6cf00_a1* object /* src: GUESS (low) */ = (Struct_140f6cf00_a1*)this;
+    BSBlendTreadTransfInterpolator* object /* src: GUESS (low) */ = this;
     AutoMemContext tag(MC_GB_ANIMATION);
     BSBlendTreadTransfInterpolator_140f6cf00* clone = new BSBlendTreadTransfInterpolator_140f6cf00();
     NiBlendInterpolator_CopyMembers((NiBlendInterpolator*)object, (NiBlendInterpolator*)clone, cloningProcess);
-    clone->field48 = object->currLerp;
+    clone->field48 = (*(unsigned int*)&object->currLerp);
     return clone;
 }
 

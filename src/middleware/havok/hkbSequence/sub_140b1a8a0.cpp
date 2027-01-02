@@ -1,5 +1,6 @@
 // name: hkbSequence::setInternalState  // src: LE_MAP (?setInternalState@hkbSequence@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbSequence)
 // sub_140b1a8a0: copies four hkArray<uint32_t> fields (+0xB0..+0xE0) and trailing scalars (+0xF0, +0xF4)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <stdint.h>
 #include "global_names.h"  // global names
 

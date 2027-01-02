@@ -1,6 +1,7 @@
 // name: LoadedAreaBound::ComputeWorldBounds  // src: GUESS (confidence: medium) (joins the boxes of the cell's physics worlds into one box; SetCurrentCell calls it)
 // sub_140402820: computes world AABB bounds across cell/physics objects
 #include "types/hkpBroadPhase.h"
+#include "types/ahkpWorld.h"
 #include "types/hkpSimulationIsland.h"
 #include "types/CellMopp.h"
 #include "types/hkpWorld.h"
@@ -67,15 +68,6 @@ struct Struct_140402820_d2 {
     unsigned char shape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140402820_d2) == 0x28, "Struct_140402820_d2 layout");
-}
-
-namespace {
-// Struct_140402820_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140402820_v8 {
-    unsigned char _pad_0[0x430];
-    char* userData;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140402820_v8) == 0x438, "Struct_140402820_v8 layout");
 }
 
 namespace {
@@ -201,7 +193,7 @@ extern "C" bool sub_140402820(void* a1, TESObjectCELL* targetCell /* src: GUESS 
     char* subObj = nullptr;
     if ((*(unsigned char*)&targetCell->cellFlags & 1) != 0 ||
         ((subObj = (char*)targetCell->worldSpace) != nullptr && TESWorldSpace_TestFlagsBit4(subObj))) {
-        WorldLockGuard guard(((Struct_140402820_v8*)world)->userData);
+        WorldLockGuard guard((char *)((ahkpWorld*)world)->userData);
         hkpSimulationIsland* listObj = world->fixedIsland;
         int count = listObj->entities.unk08;
         if (count > 0) {

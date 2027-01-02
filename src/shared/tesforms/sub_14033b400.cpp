@@ -27,8 +27,8 @@ extern "C" void TESParameters_SplitParameter(void* a, void* b, void* c);  // 140
 extern "C" int BGSStoryEventScriptFunctions_GetEventData(void* obj, int b, unsigned int c, TESForm* d);  // 140533db0
 extern "C" unsigned int DAT_14369a278;
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14033b400(TESObjectREFR* self /* src: GUESS (low) */, Opaque_14033b400_queryObj* queryObj /* src: GUESS (medium) */, TESForm* callbackData /* src: GUESS (low) */, double* outValue /* src: GUESS (high) */) {
     unsigned short queryA;  // src: GUESS (medium)
     unsigned short queryB;  // src: GUESS (medium)

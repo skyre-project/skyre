@@ -6,30 +6,26 @@
 #include <intrin.h>
 struct BSFadeNode;
 
-namespace {
-// Struct_140222700_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140222700_self {
-    unsigned char _pad_0[0xC];
-    unsigned char refCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140222700_self) == 0x10, "Struct_140222700_self layout");
-}
-extern "C" void* ClonedObjectCache_GetInstance(char f);  // 140222b20: GetOrCreateGlobalList
-extern "C" void sub_140222340(void* a /* src: GUESS (low) */, BSFadeNode* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */);  // ReleaseKeyedRefs
+extern "C" void* ClonedObjectCache_GetInstance(char f) throw(...);  // 140222b20: GetOrCreateGlobalList
+extern "C" void sub_140222340(void* a /* src: GUESS (low) */, BSFadeNode* p /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */) throw(...);  // ReleaseKeyedRefs
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long sz /* src: GUESS (low) */);  // 1415a743c
 
-#define EHCALL(x) try { x; } catch (...) { throw; }
-
-extern "C" void sub_140222700(clib::BSTArray<void>* self /* src: GUESS (medium) (record base, rc at +0xC) */) {
-  long prevRc = _InterlockedExchangeAdd((volatile long*)((Struct_140222700_self*)self)->refCount, -1);  // src: GUESS (high) (value before decrement)
-  if (prevRc == 1 && self != nullptr) {
-    BSFadeNode* buffer = (BSFadeNode*)(self->data);  // src: GUESS (medium) (ptr field @0)
-    if (buffer != nullptr) {
-      unsigned count = self->capacity;  // src: GUESS (medium) (count field @8)
-      if (count != 0) {
-        EHCALL(sub_140222340(ClonedObjectCache_GetInstance((unsigned char)prevRc), buffer, count));
-      }
+namespace {
+struct CloneReservation {  // clones of an object that are kept for somebody; they are given back with the last owner
+    BSFadeNode* object;
+    unsigned count;
+    volatile long refCount;
+    __forceinline ~CloneReservation() {
+        if (object && count)
+            sub_140222340(ClonedObjectCache_GetInstance(1), object, count);
     }
-    operator_delete_sized(self, 0x10);  // sized delete of the 0x10-byte record
-  }
+};
+static_assert(sizeof(CloneReservation) == 0x10, "CloneReservation layout");
+}
+
+extern "C" void sub_140222700(CloneReservation* self /* src: GUESS (medium) */) throw(...) {
+    if (_InterlockedExchangeAdd(&self->refCount, -1) == 1 && self) {
+        self->~CloneReservation();
+        operator_delete_sized(self, sizeof(CloneReservation));
+    }
 }

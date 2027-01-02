@@ -121,7 +121,7 @@ char* BSPlatform__BSUserContentCollection::BSUserContentCollection(char* a2) {
 }
 
 // sub_1405ad950  name: BSPlatform_ScalarDeletingDtor  // src: GUESS (confidence: medium) (calls a destructor on self, then conditionally frees 0x198-byte object when flags bit 0 is set)
-// sub_1405ad950: calls sub_141275170(this); if (flags & 1) sized-frees this (size 0x198); returns this.
+// sub_1405ad950: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::BSPlatform_ScalarDeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405ad950);
     BSPlatform__BSUserContentCollection* self /* src: GUESS (medium) */ = this;
@@ -196,7 +196,6 @@ BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::BSUser
 }
 
 // sub_1412750d0  name: BSUserContentCollection_DerivedCtor  // src: GUESS (confidence: low) (placement-new wrapper; calls base ctor sub_141274f70, sets derived vtable DAT_1418f3728, then calls )
-// sub_1412750d0: cloned from sub_141275120 (same instruction shape; address references re-pointed by shapeclone.py)
 // CMFCRibbonTabsGroup-family ctor: BSUserContentCollection::BSUserContentCollection(arg) -> this
 BSPlatform__BSUserContentCollection* BSPlatform__BSUserContentCollection::sub_1412750d0(long long arg /* src: GUESS (low) */) {
     SKD_FN(1412750d0);

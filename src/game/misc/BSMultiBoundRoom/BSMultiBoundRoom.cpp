@@ -2,7 +2,6 @@
 // Layout: types/BSMultiBoundRoom.h
 #include "types/MultiBoundRoomListNode.h"
 #include "types/BSMultiBoundNode.h"
-#include "try_catch_rethrow_wrapper.h"
 #include "types/BSMultiBoundRoom.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -63,8 +62,8 @@ struct Struct_140fce250_node {
 static_assert(sizeof(Struct_140fce250_node) == 0x18, "Struct_140fce250_node layout");
 }
 extern "C" char vtbl_141a69ac8[];
-extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
-extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" void BSTArrayHeapAllocator_ctor(void*) throw(...);  // 140ce0cb0
+extern "C" void BSTArrayBase_ctor(void*) throw(...);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -284,26 +283,59 @@ struct BSMultiBoundRoom_140fce500 : BaseNode_140fce500 {
 
 }
 
+extern "C" long long sub_140fce480(void* list);  // destroys a list of portals
+extern "C" long long sub_140fce420(void* list);  // destroys a list of occluders
+extern "C" void BSMultiBoundRoom_NodeList_dtor(void* list);  // 140fce4e0: destroys a list of multi bounds
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedNode {
+    __forceinline ConstructedNode() { ((BSMultiBoundNode*)this)->Construct_140ff2c90(); }
+    ~ConstructedNode() { BSMultiBoundNode_dtor_f2d10((void**)this); }
+};
+// An empty NiTPointerList.
+struct EmptyList {
+    void* head;
+    void* tail;
+    unsigned int count;
+    __forceinline EmptyList() {
+        count = 0;
+        head = nullptr;
+        tail = nullptr;
+    }
+};
+struct PortalList : EmptyList { ~PortalList() { sub_140fce480(this); } };
+struct OccluderList : EmptyList { ~OccluderList() { sub_140fce420(this); } };
+struct MultiBoundList : EmptyList { ~MultiBoundList() { BSMultiBoundRoom_NodeList_dtor(this); } };
+struct LightArrayAllocator {
+    void* data;
+    unsigned int capacity;
+    __forceinline LightArrayAllocator() { BSTArrayHeapAllocator_ctor(this); }
+    ~LightArrayAllocator() { ((void (*)(void*))BSTArrayHeapAllocator_dtor)(this); }
+};
+struct LightArray : LightArrayAllocator {
+    unsigned int size;
+    __forceinline LightArray() { BSTArrayBase_ctor(&size); }
+};
+struct RoomVtable {
+    char node[offsetof(BSMultiBoundRoom, portalList)];
+    __forceinline RoomVtable() { *(void**)node = vtbl_141a69ac8; }
+};
+struct RoomConstructor : ConstructedNode {
+    RoomVtable vtable;
+    PortalList portals;
+    OccluderList occluders;
+    MultiBoundList joinedMultiBounds;
+    LightArray lights;
+    __forceinline RoomConstructor() { ((BSMultiBoundRoom*)this)->flags |= 0x800; }
+};
+static_assert(offsetof(RoomConstructor, lights) == offsetof(BSMultiBoundRoom, lights), "RoomConstructor layout");
+}
+
 // sub_140fcdb70  name: BSMultiBoundRoom::BSMultiBoundRoom  // src: FO4_PDB (order: between 140fcd990 and 140fcddd0; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 139, here 160)
-// sub_140fcdb70 -- BSMultiBoundRoom ctor
 BSMultiBoundRoom* BSMultiBoundRoom::Construct() {
     SKD_FN(140fcdb70);
-    TRYC(this->Construct_140ff2c90());  // src: GUESS (low)
-    (*(void**)this) = vtbl_141a69ac8;
-    // zero the three intrusive list heads and their tail words
-    *(unsigned*)(((unsigned char*)&this->portalList) + 0x10) = 0;
-    *(unsigned long long*)&this->portalList = 0;
-    *(unsigned long long*)(((unsigned char*)&this->portalList) + 0x8) = 0;
-    *(unsigned*)(((unsigned char*)&this->occluderList) + 0x10) = 0;
-    *(unsigned long long*)&this->occluderList = 0;
-    *(unsigned long long*)(((unsigned char*)&this->occluderList) + 0x8) = 0;
-    *(unsigned*)(((unsigned char*)&this->joinedMultiBoundList) + 0x10) = 0;
-    *(unsigned long long*)&this->joinedMultiBoundList = 0;
-    *(unsigned long long*)(((unsigned char*)&this->joinedMultiBoundList) + 0x8) = 0;
-    TRYC(BSTArrayHeapAllocator_ctor(&this->lights));  // src: GUESS (low)
-    TRYC(BSTArrayBase_ctor((char*)&this->lights.size));  // src: GUESS (low)
-    this->flags |= 0x800;
-    return this;  // src: GUESS (low)
+    ((RoomConstructor*)this)->RoomConstructor::RoomConstructor();
+    return this;
 }
 
 // sub_140fcdc20  name: BSMultiBoundRoom::~BSMultiBoundRoom  // src: FO4_PDB (order: between 140fcdb70 and 140fcddd0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 416, here 426)

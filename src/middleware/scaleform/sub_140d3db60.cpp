@@ -1,6 +1,7 @@
 // name: GFxLoadQueueEntryMT_LoadCSS::GFxLoadQueueEntryMT_LoadCSS  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.643, 3 matched callees agree; declared GFxLoadQueueEntryMT_LoadCSS::GFxLoadQueueEntryMT_LoadCSS(GFxLoadQueueEntry *,GFxMovieRoot *))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxMovieDefImpl.h"
+#include "engine_views.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxLoadQueueEntry.h"
@@ -8,14 +9,6 @@
 #include <intrin.h>
 #include "types/GFxLoadStates.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d3db60_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d3db60_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d3db60_rcx60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -142,7 +135,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
     (*(void (**)(void*, void*))(*(char**)taskInterface + 8))(taskInterface, self->pTask);
     RefCountImpl_Release(taskInterface);
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3db60_xFFFFFFFFFFFFFFFCull*)(fileName & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(fileName & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(fileName & 0xFFFFFFFFFFFFFFFCull));
 
     return (unsigned long long*)self;

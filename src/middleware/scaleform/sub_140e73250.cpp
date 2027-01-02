@@ -1,17 +1,10 @@
 // name: GHashSetBase<GFxFontResource *, GFxFontHashOp, GFxFontHashOp, GAllocatorLH<GFxFontResource *, 196>, GHashsetCachedEntry<GFxFontResource *, GFxFontHashOp> >::setRawCapacity  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.757, 1 matched callees agree; declared void GHashSetBase<GFxFontResource *,GFxFontHashOp,GFxFontHashOp,GAllocatorLH<GFxFontResource *,196>,GHashsetCachedEntry<GFxFontResource *,GFxFontHashOp> >::setRawCapacity(void *,unsigned __int64))
 // Grow/rehash open-addressed table at *a1 to capacity derived from a3; frees old table, returns new one.
 #include "types/Struct_140e6e8c0.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e73250_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140e73250_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140e73250_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -57,7 +50,7 @@ extern "C" void* sub_140e73250(void** table /* src: GUESS (medium) */, void* hea
         } while (capacity);
     }
     if (*table) {
-        unsigned long long cnt = ((Struct_140e73250_a1*)(*table))->sizeMask + 1;
+        unsigned long long cnt = ((GHashSetBase__TableType*)(*table))->SizeMask + 1;
         unsigned long long off = 0;
         do {
             char* base = (char*)*table;

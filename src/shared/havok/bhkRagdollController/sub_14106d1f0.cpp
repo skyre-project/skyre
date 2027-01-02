@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" char bhkRagdollController_ResetConstraintMotors(hkaRagdollInstance* ragdoll);  // 1410778d0
+extern "C" char bhkRagdollController_DisableMotors(hkaRagdollInstance* ragdoll);  // 1410778d0
 extern "C" float DAT_1420ccad4;
 
 extern "C" char sub_14106d1f0(bhkRagdollController* self, char enable /* src: GUESS (medium) */) {
@@ -24,7 +24,7 @@ extern "C" char sub_14106d1f0(bhkRagdollController* self, char enable /* src: GU
     } else {
         char result = 0;  // src: GUESS (medium)
         if (wasActive) {
-            result = bhkRagdollController_ResetConstraintMotors(self->ragdollInstance);
+            result = bhkRagdollController_DisableMotors(self->ragdollInstance);
             self->poseMatchInterval = 0;
         }
         self->currentPoseIndex = -1;

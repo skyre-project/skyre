@@ -3,6 +3,7 @@
 #include "ni_object_array.h"
 #include "mem_context.h"
 #include "types/Struct_140fa2320.h"
+#include "types/NiParticleSystem.h"
 #include "ni_stream_binary.h"
 #include "types/NiStream.h"
 #include "types/NiPSysModifier.h"
@@ -20,15 +21,6 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/NiTObjectArray.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140fa1710_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa1710_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_140fa1710_oldObj) == 0x10, "Struct_140fa1710_oldObj layout");
-}
 
 namespace {
 // Struct_140fa1eb0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -53,15 +45,6 @@ struct Struct_140fa1eb0_vtbl {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fa1eb0_vtbl) == 0x10, "Struct_140fa1eb0_vtbl layout");
-}
-
-namespace {
-// Struct_140fa20e0_returnValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa20e0_returnValue {
-    unsigned char _pad_0[0x158];
-    char* dataTable;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fa20e0_returnValue) == 0x160, "Struct_140fa20e0_returnValue layout");
 }
 
 // Opaque_140fa1eb0_entry: an object the code only passes on; src: SHAPE (class not known)
@@ -274,7 +257,7 @@ void NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src: GUE
                 slotArray = (long long)this->meshes.data;
             }
             retval = byteOffset + slotArray;
-            Struct_140fa1710_oldObj* oldObj = (Struct_140fa1710_oldObj*)*(char**)(byteOffset + slotArray);  // src: GUESS (medium)
+            NiRefObject* oldObj = (NiRefObject*)*(char**)(byteOffset + slotArray);  // src: GUESS (medium)
             if ((char*)oldObj != (char*)obj) {
                 if (obj)
                     _InterlockedIncrement(&obj->_refCount);
@@ -439,10 +422,10 @@ void NiPSysMeshUpdateModifier::ProcessClone(long long kCloning /* name src: FO4_
 // sub_140fa20e0  name: NiPSysMeshUpdateModifier::PostLinkObject  // src: FO4_PDB (NiPSysMeshUpdateModifier::PostLinkObject, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.827), agrees with candidate rank 1)
 __int64 NiPSysMeshUpdateModifier::PostLinkObject() {
     SKD_FN(140fa20e0);
-    Struct_140fa20e0_returnValue* returnValue;  // src: GUESS (low) holds target bits, then the table count; returned at the end
+    NiParticleSystem* returnValue;  // src: GUESS (low) holds target bits, then the table count; returned at the end
     NiObject_PostLinkObject();
-    returnValue = (Struct_140fa20e0_returnValue*)*(__int64*)&this->target;
-    Struct_140fa2320* dataTable = (Struct_140fa2320*)returnValue->dataTable;  // src: GUESS (low) sub-object reached through target+0x158
+    returnValue = this->target;
+    Struct_140fa2320* dataTable = (Struct_140fa2320*)returnValue->particleData;  // src: GUESS (low) sub-object reached through target+0x158
     if (dataTable->unkB0) {
         unsigned int index = 0;  // src: GUESS (high) loop index
         if (dataTable->meshCount) {
@@ -451,7 +434,7 @@ __int64 NiPSysMeshUpdateModifier::PostLinkObject() {
                     if (*(__int64*)((char*)(this->meshes.data) + 8 * index))
                         NiMeshPSysData_FillPool(dataTable, index, *(void**)((char*)(this->meshes.data) + 8 * index));
                 }
-                returnValue = (Struct_140fa20e0_returnValue*)dataTable->meshCount;
+                returnValue = (NiParticleSystem*)dataTable->meshCount;
                 index = index + 1;
             } while (index < (unsigned int)(__int64)returnValue);
         }

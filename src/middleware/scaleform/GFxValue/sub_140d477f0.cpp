@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d477f0: builds a call context, dispatches on ctx.v29 (0/1/2), releases temp refs, then calls DAT_143275ae0 vtbl+0x60.
 #include "types/GFxPlaceObject2.h"
+#include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
@@ -12,14 +13,6 @@ namespace {
 struct Struct_rel_a0 {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
-};
-}
-
-namespace {
-// Struct_140d477f0_sprite: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d477f0_sprite {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
 };
 }
 
@@ -138,7 +131,7 @@ extern "C" long long sub_140d477f0(GFxPlaceObject2* self, GFxSprite* sprite, uns
     GFxPlaceObject2_UnpackBase((char*)self, &c, version);
 
     if (c.v29 == 0) {
-        Struct_140d477f0_v12* globalContext = (Struct_140d477f0_v12*)((Struct_140d477f0_sprite*)(((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite)))->globalContext;
+        Struct_140d477f0_v12* globalContext = (Struct_140d477f0_v12*)((GASEnvironment*)(((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite)))->StringContext_pContext;
         Struct_140d477f0_v13* unk10;
         Struct_140d477f0_v15* curUnk10;
         Struct_140d477f0_v16* stringNode;
@@ -170,7 +163,7 @@ extern "C" long long sub_140d477f0(GFxPlaceObject2* self, GFxSprite* sprite, uns
     } else if (c.v29 == 1) {
         GFxSprite_MoveDisplayObject((char*)sprite, (unsigned long long)&c);
     } else if (c.v29 == 2) {
-        Struct_140d477f0_v12* secondContext = (Struct_140d477f0_v12*)((Struct_140d477f0_sprite*)(((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite)))->globalContext;
+        Struct_140d477f0_v12* secondContext = (Struct_140d477f0_v12*)((GASEnvironment*)(((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite)))->StringContext_pContext;
         Struct_140d477f0_v7* unk10;
         Struct_140d477f0_v9* curUnk10;
         Struct_140d477f0_v10* stringNode;

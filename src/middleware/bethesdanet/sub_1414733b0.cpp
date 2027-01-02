@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1414733b0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,15 +12,6 @@ struct Struct_1414733b0_ptr {
     unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414733b0_ptr) == 0x4C0, "Struct_1414733b0_ptr layout");
-}
-
-namespace {
-// Struct_1414733b0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414733b0_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414733b0_ctx) == 0x1A78, "Struct_1414733b0_ctx layout");
 }
 
 namespace {
@@ -101,8 +93,8 @@ extern "C" char* sub_1414733b0(char* result /* src: GUESS (medium) */, unsigned 
             taskArg.deleter = bnet_DeleteObject_729e0;
             taskArg.f30 = 0;
             taskArg.f38 = 0;
-            Struct_1414733b0_ctx* ctx = (Struct_1414733b0_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->network, result, &taskArg);
+            bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+            bnet_Network_StartRequest((char *)ctx->network, result, &taskArg);
         }
     }
     return result;

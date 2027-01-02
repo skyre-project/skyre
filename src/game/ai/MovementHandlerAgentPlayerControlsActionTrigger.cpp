@@ -73,7 +73,7 @@ unsigned long long MovementHandlerAgentPlayerControlsActionTrigger::RefreshStamp
 }
 
 // sub_1407a58a0  name: MovementHandlerAgentPlayerControlsActionTrigger::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentPlayerControlsActionTrigger@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentPlayerControlsActionTrigger)
-// MovementHandlerAgentPlayerControlsActionTrigger ctor / scalar-deleting dtor (sub_1407a58a0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentPlayerControlsActionTrigger* MovementHandlerAgentPlayerControlsActionTrigger::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a58a0);
     (*(void**)this) = MovementHandlerAgentPlayerControlsActionTrigger_vftable;

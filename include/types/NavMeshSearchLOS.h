@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/AStarSearch.h"
 
+struct PathingRequestLOS;
+struct BSPathingLOSMap;
 struct NavMeshSearchLOS;
 
 struct NavMeshSearchLOS_vtbl {
@@ -33,14 +35,14 @@ struct NavMeshSearchLOS : public AStarSearch {
 
     uint8_t unk158;                           // 158  std::uint8_t
     unsigned char _pad_159[0x7];
-    void* currentRequest;                     // 160  // src: FO4_PDB (confidence: high) NavMeshSearchLOS::spCurrentRequest (old: unk160)
+    PathingRequestLOS* currentRequest;        // 160  // src: FO4_PDB (confidence: high) NavMeshSearchLOS::spCurrentRequest (old: unk160)  // type src: FO4_PDB
     void* startNodeNavMesh;                   // 168  // src: FO4_PDB (confidence: high) NavMeshSearchLOS::StartNode.pNavMesh (IsGoalNode compares a candidate's navmesh with it, as in Fallout 4)
     uint16_t startNodeTriangle;               // 170  std::uint16_t  // src: FO4_PDB (confidence: high) NavMeshSearchLOS::StartNode.usTriangle (IsGoalNode compares a candidate's triangle index with it, as in Fallout 4)
     unsigned char _pad_172[0x6];
     uint64_t startNodeLocation;               // 178  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::StartNode.Location (follows the start node triangle, where Fallout 4 has its location)
     uint32_t startNodeLocationZ;              // 180  std::uint32_t  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::StartNode.Location.z (third float of the start node location in the same run)
     unsigned char _pad_184[0x4];
-    void* LOSMap;                             // 188  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::spLOSMap (old: unk188)
+    BSPathingLOSMap* LOSMap;                  // 188  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::spLOSMap (old: unk188)  // type src: FO4_PDB
     uint8_t hasGoalNode;                      // 190  std::uint8_t  // src: FO4_PDB (confidence: medium) NavMeshSearchLOS::bHasGoalNode (old: unk190)
     unsigned char _pad_191[0x7];
     void* goalNavmesh;                        // 198  src: GUESS (medium)
@@ -76,11 +78,11 @@ static_assert(offsetof(NavMeshSearchLOS, nextNodeSlot) == 0x28, "NavMeshSearchLO
 static_assert(offsetof(NavMeshSearchLOS, oldestNodeSlot) == 0x30, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, allocatedNodeCount) == 0x38, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, unk40) == 0x40, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapCapacity) == 0x4C, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapFree) == 0x50, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapGood) == 0x54, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapSentinel) == 0x58, "NavMeshSearchLOS layout");
-static_assert(offsetof(NavMeshSearchLOS, nodeMapEntries) == 0x68, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.capacity) == 0x4C, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.free) == 0x50, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.good) == 0x54, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.sentinel) == 0x58, "NavMeshSearchLOS layout");
+static_assert(offsetof(NavMeshSearchLOS, nodeMap.entries) == 0x68, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, searchQueueMaxFitness) == 0x70, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, openNodeBuckets) == 0x78, "NavMeshSearchLOS layout");
 static_assert(offsetof(NavMeshSearchLOS, unk110) == 0x110, "NavMeshSearchLOS layout");

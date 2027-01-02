@@ -8,6 +8,8 @@
 
 struct TESBoundObject;  // classhdr: method type
 struct TESForm;  // classhdr: method type
+struct ContainerItemExtra;
+
 struct ContainerObject {
     SKD_METHOD TESBoundObject* InitItem(TESForm* targetForm /* src: GUESS (medium) */); // sub_1401dfdb0
     SKD_METHOD bool Compare(void* rhs__p);              // sub_1401dfe60
@@ -16,7 +18,7 @@ struct ContainerObject {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t count;                           // 00  // src: FO4_PDB (confidence: high) (ContainerObject::i_count; negative for some leveled items)
     unsigned char _pad_4[0x4];
-    void* object;                            // 08  // src: FO4_PDB (confidence: high) (ContainerObject::pObj; InitItem replaces the form ID with the form)
-    void* itemExtra;                         // 10  // src: FO4_PDB (confidence: high) (ContainerObject::pItemExtra)
+    TESBoundObject* object;                  // 08  // src: FO4_PDB (confidence: high) (ContainerObject::pObj; InitItem replaces the form ID with the form)  // type src: FO4_PDB
+    ContainerItemExtra* itemExtra;            // 10  // src: FO4_PDB (confidence: high) (ContainerObject::pItemExtra)  // type src: FO4_PDB and COMMONLIB
 };
 static_assert(offsetof(ContainerObject, itemExtra) == 0x10, "ContainerObject layout");

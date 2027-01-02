@@ -88,7 +88,6 @@ BSScript__UnlinkedTypes__Property* BSScript__UnlinkedTypes__Property::Property()
 }
 
 // sub_1414a8510  name: BSScript::UnlinkedTypes::Property::~Property  // src: FO4_PDB (??1Property@UnlinkedTypes@BSScript@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 7.5)
-// Destructor thunk: base teardown, then member teardown calls on +0x28, +0x20, +0x8.
 void BSScript__UnlinkedTypes__Property::Destruct_1414a8510() {
     SKD_FN(1414a8510);
     BSScript__UnlinkedTypes__Property* self = this;

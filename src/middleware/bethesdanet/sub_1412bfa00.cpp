@@ -8,6 +8,8 @@
 // callable wrapper a3.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
+#include "types/std__function.h"
 
 namespace {
 // Struct_1412bfa00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -51,26 +53,6 @@ struct Struct_1412bfa00_a2 {
 static_assert(sizeof(Struct_1412bfa00_a2) == 0x20, "Struct_1412bfa00_a2 layout");
 }
 
-namespace {
-// Struct_1412bfa00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412bfa00_a3 {
-    unsigned char _pad_0[0x38];
-    char* impl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412bfa00_a3) == 0x40, "Struct_1412bfa00_a3 layout");
-}
-
-namespace {
-// Struct_1412bfa00_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412bfa00_v12 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412bfa00_v12) == 0x18, "Struct_1412bfa00_v12 layout");
-}
-
 extern "C" void sub_1412c2230(long long* out, void* in);
 extern "C" void BSString_Set_0d710(void* str, const char* s, int n);  // 14010d710
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -102,7 +84,7 @@ struct Request {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GUESS (medium) */, Struct_1412bfa00_a2* object /* src: GUESS (low) */, Struct_1412bfa00_a3* onResult /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GUESS (medium) */, Struct_1412bfa00_a2* object /* src: GUESS (low) */, std__function* onResult /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     unsigned long long unk48 = 0xFFFFFFFFFFFFFFFFull;
     if (self->service && self->service->unk0A) {
         alignas(8) unsigned char v32_ff[0x40];  // frame_fix: retail frame object onDone (onDone,v33), class 25
@@ -111,7 +93,7 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
         typedef long long v33_ff_t;
         v33_ff_t& copy = *reinterpret_cast<v33_ff_t*>(v32_ff + 0x38);
         copy = 0;
-        char* fn = onResult->impl;
+        char* fn = (char *)onResult->impl;
         if (fn)
             copy = (**(long long (***)(char*, char*))fn)(fn, onDone);
         long long ctx[2];
@@ -120,7 +102,7 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
         Struct_1412bfa00_v10* contextState = (Struct_1412bfa00_v10*)ctx[0];
         long long block = ctx[1];
         if (self->providerCount) {
-            Struct_1412bfa00_v12* results = (Struct_1412bfa00_v12*)(ctx[0] + 0x50);
+            clib::BSTArray<void>* results = (clib::BSTArray<void>*)(ctx[0] + 0x50);
             long long* contextLock = (long long*)(ctx[0] + 0x48);
             do {
                 char* provider = *(char**)(self->providers + 8ull * index);
@@ -157,7 +139,7 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
                 BSString_Set_0d710(&valueText, p2, 0);
                 long long requestId = (*(long long (**)(char*, void*, void*, unsigned int))(*(char**)provider + 0x48))(provider, contentPair, &l, flag);
                 AllocFunctor f(((char*)results));
-                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&results->count, &f, results->capacity, 8u);
+                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&results->size, &f, results->capacity, 8u);
                 if (slotIndex != 0xFFFFFFFFu)
                     *(long long*)(*(char**)results + 8ull * slotIndex) = requestId;
                 *contextLock = requestId;
@@ -175,7 +157,7 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
         }
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = onResult->impl;
+    char* unk38 = (char *)onResult->impl;
     if (unk38) {
         (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)onResult);
         onResult->impl = 0;

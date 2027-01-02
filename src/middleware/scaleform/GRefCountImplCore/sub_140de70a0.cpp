@@ -1,16 +1,9 @@
 // name: GFxAmpViewStats::GFxAmpViewStats  // src: GUESS (confidence: high) (constructor: sets the vtable 141a3b368, whose slot 0 is GFxAmpViewStats' destructor)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140de70a0_foundSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140de70a0_foundSlot {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140de70a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -122,7 +115,7 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* viewStatsTable /* src: GUE
         char* str = (char*)nativeFunctionName;
         sub_140de9ca0(&self->functionStats, foundSlot, &nextKeyValue);
         if (!foundSlot[0] || !*(unsigned long long*)foundSlot[0] ||
-            (long long)foundSlot[1] > ((Struct_140de70a0_foundSlot*)(*(unsigned long long*)foundSlot[0]))->sizeMask) {
+            (long long)foundSlot[1] > ((long long)((GHashSetBase__TableType*)(*(unsigned long long*)foundSlot[0]))->SizeMask)) {
             slotNumber = 2;
             unsigned long long* allocCopy =
                 (unsigned long long*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x30, &slotNumber);

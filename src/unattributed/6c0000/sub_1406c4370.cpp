@@ -2,6 +2,7 @@
 // Recursive hash-bucket lookup: finds key in chain, invokes vfunc+8 on the value (refcounted), else recurses into parent table at +0x40.
 #include "engine_slots.h"
 #include "types/IHandlerFunctor.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/Character.h"
 #include "types/BSResponse.h"
@@ -14,15 +15,6 @@ struct Struct_RefRel_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_1406c4370_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406c4370_value {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406c4370_value) == 0xC, "Struct_1406c4370_value layout");
 }
 
 // Opaque_1406c4370_arg2: an object the code only passes on; src: SHAPE (class not known)
@@ -97,7 +89,7 @@ extern "C" unsigned char sub_1406c4370(Struct_1406c4370_table* table /* src: GUE
             goto notFound;
     }
     {
-        Struct_1406c4370_value* value = (Struct_1406c4370_value*)node->handler;  // src: GUESS (medium)
+        CountedObject* value = (CountedObject*)node->handler;  // src: GUESS (medium)
         if (value) {
             target = (char*)value;
             refHold.p = (char*)value;

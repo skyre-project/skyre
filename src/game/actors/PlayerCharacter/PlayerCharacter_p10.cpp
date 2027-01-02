@@ -1,6 +1,7 @@
 // PlayerCharacter: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCharacter.h
 // Part 10: methods whose helper headers / declarations cannot share a translation unit with PlayerCharacter.cpp.
+#include <math.h>
 #include "types/AnimationFileManagerSingleton.h"
 #include "types/TESWaterSystem.h"
 #include <float.h>
@@ -196,7 +197,7 @@ static __forceinline bool IsNear(PlayerCharacter* self, const clib::PLAYER_TARGE
         return false;
     const float x = self->data.location.x - target.location.x;
     const float y = self->data.location.y - target.location.y;
-    const float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));
+    const float distance = sqrtf(x * x + y * y);
     return !(distance > kNearDistance);
 }
 static __forceinline BGSLocation* PreparePosition(PlayerCharacter* self, bool isInSameWorld, bool* isLoaded, bool* isNear) {

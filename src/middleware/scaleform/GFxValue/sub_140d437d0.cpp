@@ -4,6 +4,7 @@
 // otherwise gives a target entry (type 4) holding its character handle. With state 0x17 present the entry is
 // processed at once (sub_140d42390), else it is appended to the load queue (+0x2bc8, counter +0x2bd0).
 #include "types/GString__DataDesc.h"
+#include "types/GASStringNode.h"
 #include "types/GASGlobalContext.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxSprite.h"
@@ -12,27 +13,6 @@
 #include "types/GFxLoadQueueEntry.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d437d0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d437d0_data {
-    unsigned char _pad_0[0x308];
-    unsigned int level;  // 308  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d437d0_data) == 0x30C, "Struct_140d437d0_data layout");
-}
-
-namespace {
-// Struct_140d437d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d437d0_node {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    int length;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140d437d0_node) == 0x20, "Struct_140d437d0_node layout");
-}
 
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0: GFxString ctor
 extern "C" char* GASObjectInterface_ToSprite_14810(void* self);  // 140d14810
@@ -82,24 +62,24 @@ inline void SetHandle(char* e, int* handle) {
 }
 
 extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url, int method) {
-    Struct_140d437d0_node* node = (Struct_140d437d0_node*)GASStringManager_CreateStringNode_09c80((char*)((GASGlobalContext*)((void*)root->pGlobalContext))->StringManager, target);
-    ++node->refCount;
-    GFxSprite* level0 = (GFxSprite*)((void*)root->pLevel0Movie);
+    GASStringNode* node = (GASStringNode*)GASStringManager_CreateStringNode_09c80((char*)((GASGlobalContext*)((void*)root->pGlobalContext))->StringManager, target);
+    ++node->RefCount;
+    GFxSprite* level0 = root->pLevel0Movie;
     GFxASCharacter* ch;
-    if (level0 && node->length != 0) {
+    if (level0 && node->Size != 0) {
         void* env = ((void* (*)(GFxSprite*))level0->vtbl->vf1C)(level0);
         ch = (GFxASCharacter*)GASEnvironment_FindTarget(env, (long long*)&node, 0);
     } else {
         ch = nullptr;
     }
-    if (--node->refCount == 0) GASStringNode_ReleaseNode(node);
+    if (--node->RefCount == 0) GASStringNode_ReleaseNode(node);
 
     GFxLoadQueueEntry* entry;
     unsigned level;
     bool levelEntry = false;
     if (ch) {
-        Struct_140d437d0_data* data = (Struct_140d437d0_data*)GASObjectInterface_ToSprite_14810(&ch->objectInterface);
-        if (data && (level = data->level) != 0xffffffffu) {
+        GFxSprite* data = (GFxSprite*)GASObjectInterface_ToSprite_14810(&ch->objectInterface);
+        if (data && (level = data->Level) != 0xffffffffu) {
             levelEntry = true;
         } else {
             char* heap = (char*)(void*)root->pHeap;

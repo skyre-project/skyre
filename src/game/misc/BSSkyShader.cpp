@@ -211,8 +211,8 @@ unsigned int BSSkyShader::SetupTechnique_141552280(unsigned int techniqueID /* s
             break;
         }
 
-        Struct_14153df60* texHolder = (Struct_14153df60*)(*(char**)&g_pNiSourceTexture_13->rendererTexture);  // src: GUESS (low) (object at global +0x48)
-        void* texture = texHolder ? texHolder->unk10 : nullptr;  // src: GUESS (medium) (texture slot +0x10)
+        BSGraphics__Texture* texHolder = g_pNiSourceTexture_13->rendererTexture;  // src: GUESS (low) (object at global +0x48)
+        void* texture = texHolder ? texHolder->resourceView : nullptr;  // src: GUESS (medium) (texture slot +0x10)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != texture) {
             g_BSGraphics_Renderer_Init_07b70_ptr_3 = texture;
             g_BSGraphics_Renderer_Init_07b70_index |= 4u;
@@ -231,7 +231,7 @@ unsigned int BSSkyShader::SetupTechnique_141552280(unsigned int techniqueID /* s
 }
 
 // sub_141552ef0  name: BSSkyShader::`scalar deleting destructor'  // src: FO4_PDB (BSSkyShader::`scalar deleting destructor', vtinherit sim 0.76)
-// BSSkyShader deleting destructor: reset vtables, clear global, call base dtor, optionally free
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSSkyShader* BSSkyShader::DeletingDtor(unsigned flags) {
     SKD_FN(141552ef0);
     // Reset each vtable slot to this class's vtable pointers before the base dtor runs

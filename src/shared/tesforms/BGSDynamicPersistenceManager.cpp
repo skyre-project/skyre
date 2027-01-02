@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "array_element.h"
 #include "types/InventoryChanges.h"
+#include "engine_views.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSScript__ObjectBindPolicy.h"
 #include "types/BSHandleRefObject.h"
@@ -57,15 +58,6 @@ struct Struct_140204dd0_g_BGSDynamicPersistenceManager_BSTArrayHeapAllocator {
     unsigned char _pad_0[0x8];
     unsigned long long owner;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1402049c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402049c0_self {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402049c0_self) == 0x78, "Struct_1402049c0_self layout");
 }
 
 namespace {
@@ -135,8 +127,6 @@ struct Struct_14062eb90_cur {
 };
 static_assert(sizeof(Struct_14062eb90_cur) == 0x18, "Struct_14062eb90_cur layout");
 }
-// Opaque_14062eb90_linked: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14062eb90_linked;
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
@@ -309,14 +299,6 @@ struct BGSDynamicPersistenceManager_1402043b0;
 struct BGSDynamicPersistenceManager_140204490;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* DAT_1421a3e48;
-namespace {
-// Struct_140204f00_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140204f00_item {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140204f00_item) == 0xC, "Struct_140204f00_item layout");
-}
 struct IAllocatorFunctor_140204f00;
 namespace {
 struct AllocFunctor {
@@ -422,7 +404,7 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESForm* self, TESForm* key 
         if (!TESObjectREFR_GetPersistFlagValue((char*)self)) {
             TESObjectREFR_SetRefPersists((TESObjectREFR*)self, 1);
         }
-        ExtraDataList_AddPromotedRefOwner(((Struct_1402049c0_self*)self)->extraList, key);
+        ExtraDataList_AddPromotedRefOwner(&((TESObjectREFR*)self)->extraList, key);
         if (!TESObjectREFR_GetPermanentlyPersistent((char*)self) && !BGSSaveLoadGame_LoadForm_160b0(pSaveLoadGame, (char*)self)) {
             self->formFlags &= 0xffdfffffu;
         }
@@ -635,10 +617,10 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
         Struct_14036efb0* tbl = (Struct_14036efb0*)TESForm_pAllForms;
         Struct_14062eb90_cur* cur = nullptr;
         char* end = nullptr;
-        char* entries = (char*)tbl->buckets;
+        char* entries = (char*)tbl->map.entries;
         char* stop;
         if (entries) {
-            end = entries + 0x18ULL * tbl->bucketCount;
+            end = entries + 0x18ULL * tbl->map.capacity;
             bool found = false;
             cur = (Struct_14062eb90_cur*)entries;
             do {
@@ -649,7 +631,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
                 else
                     ++cur;
             } while (!found);
-            stop = entries + 0x18ULL * tbl->bucketCount;
+            stop = entries + 0x18ULL * tbl->map.capacity;
         } else {
             stop = nullptr;
         }
@@ -703,7 +685,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
 
             unsigned htmp;
             unsigned* ph = ExtraDataList_GetContainerReferenceHandle(&ref->extraList, &htmp);
-            Opaque_14062eb90_linked* linked = nullptr;
+            Actor* linked = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ph, (char**)&linked);
             if (!linked) {
                 goto check_scripts;
@@ -774,7 +756,7 @@ void BGSDynamicPersistenceManager::Destroy() {
 __int64 BGSDynamicPersistenceManager::QueueTask(void* item__p) {
     SKD_FN(140204f00);
     BGSDynamicPersistenceManager* self /* src: GUESS (medium) */ = this;
-    Struct_140204f00_item* item /* src: GUESS (medium) */ = (Struct_140204f00_item*)item__p;
+    CountedObject* item /* src: GUESS (medium) */ = (CountedObject*)item__p;
     // BSRecursiveLock::Lock on the lock word at +0x18
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->taskArrayLock.owningThread, 0);
     AllocFunctor allocator;  // src: GUESS (medium) functor passed to ReserveSlot

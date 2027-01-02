@@ -1,6 +1,7 @@
 // BGSSaveLoadGame: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSSaveLoadGame.h
 #include "types/BGSSaveLoadGame.h"
+#include "tls_block.h"
 #include "types/TESObjectREFR.h"
 #include "types/TESNPC.h"
 #include "types/NiBinaryStream.h"
@@ -14,15 +15,6 @@
 #include "types/BGSSaveLoadChangesMap.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140616ce0_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140616ce0_tls {
-    unsigned char _pad_0[0x670];
-    signed char threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
-};
-static_assert(sizeof(Struct_140616ce0_tls) == 0x671, "Struct_140616ce0_tls layout");
-}
 
 namespace {
 // Struct_140616990_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -193,9 +185,9 @@ void BGSSaveLoadGame::LoadGameFormData(BSSaveDataSystemUtilityFile* stream /* sr
 // sub_140616ce0  name: BGSSaveLoadGame::AddChange  // src: LE_MAP (?AddChange@BGSSaveLoadGame@@QAE_NPAVTESForm@@VBGSChangeFlags@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 6.4)
 char BGSSaveLoadGame::AddChange(int* form /* src: GUESS (low) */, unsigned flags /* src: GUESS (medium) */, char force /* src: GUESS (medium) */) {
     SKD_FN(140616ce0);
-    Struct_140616ce0_tls* tls = (Struct_140616ce0_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) per-thread state block
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) per-thread state block
     // Bail out while the thread or the object is in a restricted state, unless forced.
-    if (((tls->threadSpecificFlags & 1) || (this->globalFlags & 1)) && !force)
+    if ((((*(signed char*)&tls->threadSpecificFlags) & 1) || (this->globalFlags & 1)) && !force)
         return 0;
     int formFlags = form[4];  // src: GUESS (medium)
     if (formFlags & 0x4000)

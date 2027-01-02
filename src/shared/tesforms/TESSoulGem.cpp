@@ -91,7 +91,6 @@ void** TESSoulGem::Destruct() noexcept {
 }
 
 // sub_14028ee70  name: TESSoulGem::GetDefaultKeyword  // src: COMMONLIB (vtable slot 0x5: [[nodiscard]] BGSKeyword* GetDefaultKeyword() const override)
-// sub_14028ee70: cloned from sub_140145c60 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14028ee70: TLS-epoch-gated static-local init; returns cached qword when flag byte set
 long long TESSoulGem::GetDefaultKeyword_14028ee70() {
     SKD_FN(14028ee70);

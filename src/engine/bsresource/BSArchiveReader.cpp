@@ -5,14 +5,6 @@
 #include <intrin.h>
 struct ScrapHeap;
 namespace {
-// Struct_140ec6230_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ec6230_self {
-    unsigned char _pad_0[0x8];
-    unsigned char fileName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ec6230_self) == 0x10, "Struct_140ec6230_self layout");
-}
-namespace {
 // Struct_140ec6230_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec6230_refBlock {
     long refCount;  // 00  src: GUESS (medium)
@@ -86,5 +78,5 @@ void BSArchiveReader::Destruct_140ec6230() noexcept {
     if (refBlock) {
         if (_InterlockedExchangeAdd(&refBlock->refCount, -1) == 1) BSResource_ArchiveStream_dtor_ca520(refBlock, 1);
     }
-    BSFixedString_Release(((Struct_140ec6230_self*)self)->fileName);
+    BSFixedString_Release(&self->name);
 }

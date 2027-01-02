@@ -46,16 +46,6 @@ static_assert(sizeof(Struct_140c3d490_a2) == 0x24, "Struct_140c3d490_a2 layout")
 }
 
 namespace {
-// Struct_140c3d490_sec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c3d490_sec {
-    unsigned char _pad_0[0x14];
-    int dataStart;                          // 14  src: GUESS (medium)
-    int localFixupsOffset;                          // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c3d490_sec) == 0x1C, "Struct_140c3d490_sec layout");
-}
-
-namespace {
 struct ArrData {
     char* data;
     int size;
@@ -83,10 +73,10 @@ extern "C" long long sub_140c3d490(int* fixupHdr /* src: GUESS (low) */, Struct_
             intptr_t objectOffset = unk08[-2];
             if ((int)objectOffset != -1) {
                 intptr_t idx = unk08[-1];
-                Struct_140c3d490_sec* sec = (Struct_140c3d490_sec*)&((hkPackfileSectionHeader*)sectionHdrs)[idx];
+                hkPackfileSectionHeader* sec = &((hkPackfileSectionHeader*)sectionHdrs)[idx];
                 char* typeSection;
                 if (sec->localFixupsOffset != 0)
-                    typeSection = (char*)rootSection + (sec->dataStart + unk08[0]);
+                    typeSection = (char*)rootSection + (sec->absoluteDataStart + unk08[0]);
                 else
                     typeSection = nullptr;
 

@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 
 // sub_140458e70  name: BGSProcedureSayExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureSayExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureSayExecState)
-// Calls sub_140483460(a1); if (a2 & 1) calls sub_1415a743c(a1, 0x10); returns a1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureSayExecState* BGSProcedureSayExecState::DeletingDtor(unsigned int flag /* src: GUESS (low) */) {
     SKD_FN(140458e70);
     IProcedureTreeExecState_dtor_83460(this);

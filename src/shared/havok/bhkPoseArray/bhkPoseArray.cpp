@@ -340,7 +340,7 @@ bhkPoseArray* bhkPoseArray::Create_1410c3310() {
 }
 
 // sub_1410c33d0  name: bhkPoseArray::~bhkPoseArray  // src: GUESS (confidence: high) (calls the inlined bhkPoseArray destructor, then frees the object when flags&1 is set)
-// sub_1410c33d0: bhkPoseArray scalar deleting destructor
+// sub_1410c33d0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* bhkPoseArray::Destruct_1410c33d0(unsigned int flags) {
     SKD_FN(1410c33d0);
     bhkPoseArray_1410c33d0* self = (bhkPoseArray_1410c33d0*)this;

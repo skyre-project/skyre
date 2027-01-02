@@ -3,15 +3,7 @@
 // sub_1412e57f0: dispatch on sub_1412fce70; build callback records via vtable+0x18, run helpers, invoke cleanups; returns a1.
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412e57f0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e57f0_s {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e57f0_s) == 0x1A78, "Struct_1412e57f0_s layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 struct Fn {
     long long a;
@@ -43,8 +35,8 @@ extern "C" void* sub_1412e57f0(void* object /* src: GUESS (low) */, void* query 
         fn1.f = (void (*)(long long))bnet_DeleteObject_d7780;
         long long copy = 0;
         long long callableEnd = 0;
-        Struct_1412e57f0_s* s = (Struct_1412e57f0_s*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(s->network, object, &fn1);
+        bnet__GlobalContext* s = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)s->network, object, &fn1);
         if (fn1.f)
             fn1.f(fn1.a);
         fn1.a = 0;

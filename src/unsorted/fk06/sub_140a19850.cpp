@@ -2,7 +2,6 @@
 // sub_140a19850: Papyrus Message::Show implementation (formats text, displays messagebox or notification)
 #include "types/MemoryManager.h"
 #include "polymorphic_object.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BGSScene.h"
 #include "types/TESQuest.h"
@@ -98,12 +97,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
-extern "C" void dtor_1417ae940();
-extern "C" void dtor_1417ae9a0();
 
 extern "C" __declspec(dllimport) int* __cdecl _errno();
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
@@ -115,13 +109,64 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b584c4[];
 extern "C" const char* DAT_1420abc78;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" BSStr DAT_143259c98;
-extern "C" int DAT_143259ca8;
-extern "C" BSStr DAT_143259cb0;
-extern "C" int DAT_143259cc0;
-extern "C" unsigned int _tls_index;
 
-extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, BGSScene* sceneForm /* src: GUESS (low) */, float fmtFirst /* src: GUESS (low) */, float fmtSecond /* src: GUESS (low) */, float fmtThird /* src: GUESS (low) */, float fmtFourth /* src: GUESS (low) */, float fmtFifth /* src: GUESS (low) */, float fmtSixth /* src: GUESS (low) */, float fmtSeventh /* src: GUESS (low) */, float fmtEighth /* src: GUESS (low) */, float fmtNinth /* src: GUESS (low) */) {
+namespace {
+// A BSString that lives until the game ends.
+struct StaticText : BSStr {
+    __forceinline ~StaticText() {
+        if (data) {
+            FreeGameBlock(data);
+            data = nullptr;
+        }
+    }
+};
+
+struct SpaceText : StaticText {  // " "
+    __forceinline SpaceText() {
+        unsigned int two = 2;
+        char* mem = (char*)MemoryManager::Instance().Allocate(two, 0, false);
+        data = mem;
+        uint16_t cap = mem ? 2 : 0;
+        this->cap = cap;
+        if (cap < 2u) {
+            two = cap;
+        }
+        uint32_t copyLen = two - 1;
+        if (two > 1) {
+            copyLen = 1;
+        }
+        if (mem) {
+            if (cap < 1u) {
+                len = 0;
+            } else {
+                const char* spaceStr = str_Space_4;
+                if (mem > spaceStr && mem <= spaceStr + copyLen) {
+                    if (copyLen != 0) {
+                        if (cap >= (uint64_t)copyLen) {
+                            crt_memmove(mem, spaceStr, copyLen);
+                        } else {
+                            *_errno() = 0x22;
+                            _invalid_parameter_noinfo();
+                        }
+                        mem = data;
+                    }
+                } else if (mem != spaceStr) {
+                    crt_memcpy_s_0c240(mem, cap, spaceStr, copyLen);
+                    mem = data;
+                }
+                mem[copyLen] = 0;
+                len = (copyLen > 0xFFFFu) ? 0xFFFFu : (uint16_t)copyLen;
+            }
+        }
+    }
+};
+
+struct OkText : StaticText {  // the text of the game setting sOk
+    __forceinline OkText() { BSString_Set_0d710(this, sOk, 0); }
+};
+}
+
+extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, BGSScene* sceneForm /* src: GUESS (low) */, float fmtFirst /* src: GUESS (low) */, float fmtSecond /* src: GUESS (low) */, float fmtThird /* src: GUESS (low) */, float fmtFourth /* src: GUESS (low) */, float fmtFifth /* src: GUESS (low) */, float fmtSixth /* src: GUESS (low) */, float fmtSeventh /* src: GUESS (low) */, float fmtEighth /* src: GUESS (low) */, float fmtNinth /* src: GUESS (low) */) throw(...) {
     Guard ehGuard;
     BSStr msgStr;
     msgStr.data = nullptr;
@@ -171,60 +216,9 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
         Struct_140a19850_node* node = (Struct_140a19850_node*)&sceneForm->actorFlags;
         bool noButtons = true;
 
-        ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-        int epoch = tlsBlock->initThreadEpoch;
+        static SpaceText space;
 
-        if (Papyrus_Message_Show_guard > epoch) {
-            crt_Init_thread_header(&Papyrus_Message_Show_guard);
-            if (Papyrus_Message_Show_guard == -1) {
-                char* mem = (char*)MemoryManager::Instance().Allocate(two, 0, false);
-                Papyrus_Message_Show_static_ptr.data = mem;
-                uint16_t cap = mem ? 2 : 0;
-                Papyrus_Message_Show_static_ptr.cap = cap;
-                if (cap < 2u) {
-                    two = cap;
-                }
-                uint32_t copyLen = two - 1;
-                if (two > 1) {
-                    copyLen = 1;
-                }
-                if (mem) {
-                    if (cap < 1u) {
-                        Papyrus_Message_Show_static_ptr.len = 0;
-                    } else {
-                        const char* spaceStr = str_Space_4;
-                        if (mem > spaceStr && mem <= spaceStr + copyLen) {
-                            if (copyLen != 0) {
-                                if (cap >= (uint64_t)copyLen) {
-                                    crt_memmove(mem, spaceStr, copyLen);
-                                } else {
-                                    *_errno() = 0x22;
-                                    _invalid_parameter_noinfo();
-                                }
-                                mem = Papyrus_Message_Show_static_ptr.data;
-                            }
-                        } else if (mem != spaceStr) {
-                            crt_memcpy_s_0c240(mem, cap, spaceStr, copyLen);
-                            mem = Papyrus_Message_Show_static_ptr.data;
-                        }
-                        mem[copyLen] = 0;
-                        Papyrus_Message_Show_static_ptr.len = (copyLen > 0xFFFFu) ? 0xFFFFu : (uint16_t)copyLen;
-                    }
-                }
-                crt_atexit(dtor_1417ae940);
-                crt_Init_thread_footer(&Papyrus_Message_Show_guard);
-            }
-        }
-
-        epoch = tlsBlock->initThreadEpoch;
-        if (Papyrus_Message_Show_guard_2 > epoch) {
-            crt_Init_thread_header(&Papyrus_Message_Show_guard_2);
-            if (Papyrus_Message_Show_guard_2 == -1) {
-                BSString_Set_0d710(&Papyrus_Message_Show_static_data, sOk, 0);
-                crt_atexit(dtor_1417ae9a0);
-                crt_Init_thread_footer(&Papyrus_Message_Show_guard_2);
-            }
-        }
+        static OkText ok;
 
         if (node) {
             do {
@@ -267,7 +261,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
                         BSStr* elem = &btnArr.alloc.data[idx];
                         elem->data = nullptr;
                         *(uint32_t*)&elem->len = 0;
-                        const char* s = Papyrus_Message_Show_static_ptr.data ? Papyrus_Message_Show_static_ptr.data : defStr;
+                        const char* s = space.data ? space.data : defStr;
                         BSString_Set_0d710(elem, s, 0);
                     }
                 }
@@ -286,7 +280,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
                 BSStr* elem = &btnArr.alloc.data[idx];
                 elem->data = nullptr;
                 *(uint32_t*)&elem->len = 0;
-                const char* s = Papyrus_Message_Show_static_data.data ? Papyrus_Message_Show_static_data.data : defStr;
+                const char* s = ok.data ? ok.data : defStr;
                 BSString_Set_0d710(elem, s, 0);
             }
         }

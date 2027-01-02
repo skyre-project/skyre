@@ -2,25 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b7b660: type-3 dispatch on a2[0]/a2[1]; virtual call at vtbl+0x50, tail-jumped on the second path.
 #include "types/hkpBroadPhaseBorderListener.h"
+#include "types/hkpCollidable.h"
 #include <windows.h>
-
-namespace {
-// Struct_140b7b660_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7b660_v5 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7b660_v5) == 0x21, "Struct_140b7b660_v5 layout");
-}
-
-namespace {
-// Struct_140b7b660_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7b660_v7 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7b660_v7) == 0x21, "Struct_140b7b660_v7 layout");
-}
 
 namespace {
 // Struct_140b7b660_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -85,14 +68,14 @@ extern "C" __int64 sub_140b7b660(hkpBroadPhaseBorderListener* self /* src: LE_MA
         Struct_140b7b660_r* r = (Struct_140b7b660_r*)pair->handleB;
         if (r->objectType == 3)
             return (__int64)r;
-        Struct_140b7b660_v5* collidableA = (Struct_140b7b660_v5*)((char*)unk00 + unk00->collidableOffset);
+        hkpCollidable* collidableA = (hkpCollidable*)((char*)unk00 + unk00->collidableOffset);
         char* obj = (char*)collidableA + collidableA->ownerOffset;
         char* arg = (char*)pair->handleB + pair->handleB->unk05;
         result = (*(__int64 (**)(void*, void*))(*(char**)obj + 0x50))(obj, arg);
     }
     Struct_140b7b660_v6* unk08 = (Struct_140b7b660_v6*)pair->handleB;
     if (unk08->objectType == 3) {
-        Struct_140b7b660_v7* collidableB = (Struct_140b7b660_v7*)((char*)unk08 + unk08->collidableOffset);
+        hkpCollidable* collidableB = (hkpCollidable*)((char*)unk08 + unk08->collidableOffset);
         char* obj = (char*)collidableB + collidableB->ownerOffset;
         char* arg = (char*)pair->handleA + pair->handleA->unk05;
         return (*(__int64 (**)(void*, void*))(*(char**)obj + 0x50))(obj, arg);

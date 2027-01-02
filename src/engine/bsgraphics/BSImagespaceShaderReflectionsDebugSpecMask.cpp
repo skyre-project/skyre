@@ -79,7 +79,7 @@ BSImagespaceShaderReflectionsDebugSpecMask* BSImagespaceShaderReflectionsDebugSp
 }
 
 // sub_141509710  name: BSImagespaceShaderReflectionsDebugSpecMask::~BSImagespaceShaderReflectionsDebugSpecMask  // src: GUESS (confidence: medium) (calls base teardown, then conditionally frees 0x1a8-byte object scalar deleting dtor)
-// sub_141509710: call sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); return this.
+// sub_141509710: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderReflectionsDebugSpecMask* BSImagespaceShaderReflectionsDebugSpecMask::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141509710);
     this->Destruct_1415647f0();

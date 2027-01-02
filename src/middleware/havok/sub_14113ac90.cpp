@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 // the tree header fields used here; src: SHAPE (unk<offset>)
@@ -43,12 +44,8 @@ static_assert(sizeof(Struct_14113ac90_rays) == 0x70, "Struct_14113ac90_rays layo
 static_assert(offsetof(Struct_14113ac90_rays, activeMask) == 0x60, "activeMask");
 
 // a per-ray leaf collector; src: SHAPE (only the vtable is used)
-struct Struct_14113ac90_collector {
-    void** vtbl;  // 00
-};
-static_assert(sizeof(Struct_14113ac90_collector) == 0x8, "Struct_14113ac90_collector layout");
 
-typedef float (*LeafFn)(Struct_14113ac90_collector* self, const Struct_14113ac90_node* leaf);
+typedef float (*LeafFn)(PolymorphicObject* self, const Struct_14113ac90_node* leaf);
 }
 
 extern "C" const Struct_14113ac90_node* hkAabbTreeNodeManager_getNode_Aabb16_35e30(const void* nodes, unsigned int index);  // 141135e30
@@ -72,7 +69,7 @@ extern "C" void sub_14113ac90(const Struct_14113ac90_tree* tree /* src: GUESS (h
                               const Struct_14113ac90_node* node /* src: GUESS (high) */,
                               const Struct_14113ac90_node* endNode /* src: GUESS (medium) */,
                               const Struct_14113ac90_rays* rays /* src: GUESS (high) */,
-                              Struct_14113ac90_collector** collectors /* src: GUESS (medium) */,
+                              PolymorphicObject** collectors /* src: GUESS (medium) */,
                               const float* hitFractions /* src: GUESS (medium) */) {
     alignas(16) float fractions[4] = {hitFractions[0], hitFractions[1], hitFractions[2], hitFractions[3]};
     __m128 maxFraction = _mm_load_ps(fractions);
@@ -111,8 +108,8 @@ extern "C" void sub_14113ac90(const Struct_14113ac90_tree* tree /* src: GUESS (h
             }
             for (int ray = 0; ray < 4; ++ray) {
                 if (hits & hkVector4Comparison_s_components[ray]) {
-                    Struct_14113ac90_collector* collector = collectors[ray];
-                    fractions[ray] = ((LeafFn)collector->vtbl[1])(collector, node);
+                    PolymorphicObject* collector = collectors[ray];
+                    fractions[ray] = ((LeafFn)(*(void ***)collector)[1])(collector, node);
                 }
             }
             maxFraction = _mm_load_ps(fractions);

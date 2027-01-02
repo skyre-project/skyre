@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c500  name: ExtraCellMusicType::~ExtraCellMusicType  // src: COMMONLIB (vtable slot 0x0: ~ExtraCellMusicType() override)
-// BSExtraData scalar deleting dtor: set vtable, conditionally free (sub_14017c500)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraCellMusicType::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14017c500);
     ExtraCellMusicType* self /* src: GUESS (medium) */ = this;

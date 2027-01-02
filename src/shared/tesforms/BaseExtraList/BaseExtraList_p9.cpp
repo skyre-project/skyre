@@ -3,6 +3,9 @@
 // Part 9: methods whose helper headers / declarations cannot share a translation unit with BaseExtraList.cpp.
 #include "mem_context.h"
 #include "types/BSExtraData.h"
+#include "types/BSFixedString.h"
+#include "types/ExtraHealthPerc.h"
+#include "types/ExtraRoomRefDataBlock.h"
 #include "types/BSHandleRefObject.h"
 #include "types/ExtraPortalRefData.h"
 #include "types/BaseExtraList.h"
@@ -131,14 +134,6 @@ struct Struct_14016b520_alloc {
 static_assert(sizeof(Struct_14016b520_alloc) == 0x21, "Struct_14016b520_alloc layout");
 }
 namespace {
-// Struct_14016b520_comp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14016b520_comp {
-    unsigned char _pad_0[0x10];
-    long long roomRefData;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14016b520_comp) == 0x18, "Struct_14016b520_comp layout");
-}
-namespace {
 // Struct_14016b520_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b520_holder {
     unsigned char _pad_0[0x18];
@@ -252,20 +247,6 @@ struct Struct_14016bb70_data {
 };
 static_assert(sizeof(Struct_14016bb70_data) == 0x30, "Struct_14016bb70_data layout");
 }
-namespace {
-// Struct_14016bbf0_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016bbf0_payload {
-    unsigned char _pad_0[0x8];
-    unsigned long long next;  // 08  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char isMasterRoom;                // 20  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    unsigned char _pad_21[0x7];
-    unsigned long long lightingTemplate;           // 28  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-    unsigned long long imageSpace;           // 30  src: GUESS (low) (field of ExtraRoomRefDataBlock)
-};
-static_assert(sizeof(Struct_14016bbf0_payload) == 0x38, "Struct_14016bbf0_payload layout");
-}
 extern "C" void ExtraDataList_Add(void* self, void* node);  // 14017e0e0
 namespace {
 struct AutoLock {
@@ -323,8 +304,6 @@ extern "C" void Crime_RemoveActorKnowList(long long, unsigned*);  // 1407b72f0
 extern "C" void BSSimpleList_RemoveAll_7f600(long long, long long, long long, long long);  // 14017f600
 extern "C" void BSSimpleList_delete_7bfd0(long long, int);  // 14017bfd0
 extern "C" char DAT_14219e538[];
-// Opaque_140170390_h: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140170390_h;
 extern "C" void* BSFixedString_ctor_b0f90(void*, long long);  // 140eb0f90
 extern "C" void BSFixedString_MoveAssign(long long, void*);  // 140eb1250
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
@@ -352,22 +331,7 @@ struct LockGuard_140170660 {
     }
 };
 }
-namespace {
-// Struct_140170c50_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140170c50_entry {
-    unsigned char _pad_0[0x10];
-    float unk10;  // 10
-};
-static_assert(sizeof(Struct_140170c50_entry) == 0x14, "Struct_140170c50_entry layout");
-}
 extern "C" float DAT_141b5be28;
-namespace {
-// Struct_140171bb0_newExtra: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140171bb0_newExtra {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140171bb0_newExtra) == 0x8, "Struct_140171bb0_newExtra layout");
-}
 extern "C" char DAT_1417ea5b8[];
 extern "C" char DAT_1417ea5d8[];
 namespace {
@@ -421,11 +385,6 @@ struct LockGuard_1401738f0 {
 namespace {
 // Struct_140173bb0_waterHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of ExtraWaterData at the same offsets
-struct Struct_140173bb0_waterHolder {
-    unsigned char _pad_0[0x18];
-    long long water;  // 18
-};
-static_assert(sizeof(Struct_140173bb0_waterHolder) == 0x20, "Struct_140173bb0_waterHolder layout");
 }
 extern "C" char DAT_1417ea798[];
 extern "C" void hkReferencedObject_AddReference(long long);  // 140aa26b0
@@ -490,8 +449,8 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
     SKD_FN(14016b520);
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (medium)
 
-    Struct_14016b520_comp* comp = (Struct_14016b520_comp*)this->GetExtraByType(0x77);  // src: GUESS (medium)
-    if ((comp == 0 || comp->roomRefData == 0) && *value != 0) {
+    ExtraRoomRefData* comp = (ExtraRoomRefData*)this->GetExtraByType(0x77);  // src: GUESS (medium)
+    if ((comp == 0 || comp->data == 0) && *value != 0) {
         int* alloc = (int*)MMAlloc(0x38);  // src: GUESS (medium)
         int* created = 0;  // src: GUESS (medium)
         if (alloc != 0) {
@@ -511,8 +470,8 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
         this->SetExtraRoomRefData((ExtraRoomRefDataBlock*)created);
     }
 
-    comp = (Struct_14016b520_comp*)BaseExtraList_GetExtraByType(this, 0x77);
-    Struct_14016b520_holder* holder = (Struct_14016b520_holder*)(comp ? (int*)comp->roomRefData : 0);  // src: GUESS (medium)
+    comp = (ExtraRoomRefData*)BaseExtraList_GetExtraByType(this, 0x77);
+    Struct_14016b520_holder* holder = (Struct_14016b520_holder*)(comp ? (int*)comp->data : 0);  // src: GUESS (medium)
     int* firstNode = (int*)holder + 4;  // inline first slot of the value set (src: GUESS (low))
     if (firstNode != 0) {
         // Duplicate check: walk the list, return if the value is already present.
@@ -554,7 +513,7 @@ void BaseExtraList::SetExtraDataValue(BGSLightingTemplate* value /* src: GUESS (
         ExtraRoomRefData* node = (ExtraRoomRefData*)this->GetExtraByType(0x77);  // src: GUESS (medium) type-0x77 extra node
         if (node == 0 || node->data == nullptr) {
             void* volatile spillSlot;  // src: GUESS (low) keeps the allocation live across the calls
-            Struct_14016bbf0_payload* payload = (Struct_14016bbf0_payload*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
+            ExtraRoomRefDataBlock* payload = (ExtraRoomRefDataBlock*)MemoryManager::Instance().Allocate(0x38, 0, 0);  // src: GUESS (low)
             spillSlot = payload;
             unsigned int* attached = 0;  // src: GUESS (low)
             if (payload != 0) {
@@ -721,7 +680,7 @@ void BaseExtraList::SetEditorIDExtra(long long handle /* src: GUESS (low) */) {
         ExtraDataList_Add(this, arg);
     } else {
         s64 tmp;  // src: GUESS (medium)
-        Opaque_140170390_h* h = (Opaque_140170390_h*)BSFixedString_ctor_b0f90(&tmp, handle);  // src: GUESS (medium)
+        BSFixedString* h = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, handle);  // src: GUESS (medium)
         BSFixedString_MoveAssign((unsigned long long)&extraHolder->persistentCell, h);
         BSFixedString_Release(&tmp);
     }
@@ -750,9 +709,9 @@ unsigned int* BaseExtraList::SetStartingPositionInternal(TESObjectREFR* newEntry
 // sub_140170c50: returns float field +0x10 of sub_14017e840(self,0x76), or DAT_141b5be28 if null.
 float BaseExtraList::GetExtraFloatOrDefault() {
     SKD_FN(140170c50);
-    Struct_140170c50_entry* entry = (Struct_140170c50_entry*)this->GetExtraByType(0x76);  // src: GUESS (low) (extra entry found for key 0x76)
+    ExtraHealthPerc* entry = (ExtraHealthPerc*)this->GetExtraByType(0x76);  // src: GUESS (low) (extra entry found for key 0x76)
     if (entry)
-        return entry->unk10;
+        return (*(float*)&entry->healthPerc);
     return kFloat_1_copy10;
 }
 
@@ -770,11 +729,11 @@ void BaseExtraList::SetHeadTrackingWeight(float weight /* src: GUESS (medium) */
         if (weightExtra != 0) ((void (*)(BaseExtraList*, long long, int))ExtraDataList_RemoveExtra)(this, (long long)weightExtra, 1);
     } else {
         if (weightExtra == 0) {
-            Struct_140171bb0_newExtra* newExtra = (Struct_140171bb0_newExtra*)MMAlloc(0x18);  // src: GUESS (medium)
+            ExtraHeadTrackingWeight* newExtra = (ExtraHeadTrackingWeight*)MMAlloc(0x18);  // src: GUESS (medium)
             if (newExtra != 0) {
                 ((BSExtraData*)newExtra)->next = 0;  // src: GUESS (confidence: medium) (read off the code: member BSExtraData)
-                newExtra->vtbl = &ExtraHeadTrackingWeight_vftable;
-                *(unsigned*)&((ExtraHeadTrackingWeight*)newExtra)->weight = 0x3f800000;
+                (*(void **)newExtra) = &ExtraHeadTrackingWeight_vftable;
+                *(unsigned*)&newExtra->weight = 0x3f800000;
             }
             ExtraDataList_Add(this, newExtra);
             weightExtra = (char*)newExtra;
@@ -888,10 +847,10 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
     AutoMemContext tag(MC_GAME_EXTRADATA);
     LockGuard lock(&((ExtraDataList*)this)->_lock);
 
-    Struct_140173bb0_waterHolder* waterHolder = (Struct_140173bb0_waterHolder*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
+    ExtraWaterData* waterHolder = (ExtraWaterData*)this->GetExtraByType(0xaa);  // src: GUESS (medium)
     if (newRef == nullptr) {
         if (waterHolder != 0) {
-            if (waterHolder->water != 0) hkReferencedObject_RemoveReference(waterHolder->water);
+            if (waterHolder->water != 0) hkReferencedObject_RemoveReference((long long)waterHolder->water);
             waterHolder->water = 0;
         }
     } else {
@@ -906,11 +865,11 @@ void BaseExtraList::SetRef(BGSWaterCollisionManager__bhkPlaceableWater* newRef /
                 created->currentArray = 0;
             }
             ExtraDataList_Add(this, created);
-            waterHolder = (Struct_140173bb0_waterHolder*)created;
+            waterHolder = created;
         }
         hkReferencedObject_AddReference((long long)newRef);
-        if (waterHolder->water != 0) hkReferencedObject_RemoveReference(waterHolder->water);
-        waterHolder->water = (long long)newRef;
+        if (waterHolder->water != 0) hkReferencedObject_RemoveReference((long long)waterHolder->water);
+        waterHolder->water = (void *)(long long)newRef;
     }
 }
 

@@ -19,8 +19,8 @@ extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_14183e790[];
 // thread-local byte at +0x600 of the module TLS block: enables the debug log for this thread
 extern "C" __declspec(thread) unsigned char tls_systemOutput;
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 // body: MUDCRAB (unmapped/support/Function_35eb90.cpp)
 extern "C" unsigned int sub_14035eb90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* arg2 /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* logArg /* src: GUESS (medium) */) {
     unsigned char flag = GetNoRumors_Condition(reference, 0, 0, logArg);  // src: GUESS (medium)

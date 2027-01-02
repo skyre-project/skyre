@@ -25,17 +25,6 @@
 #include "global_names.h"  // global names
 #include "types/MoviePlayer.h"
 
-namespace {
-// Struct_1401a28a0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401a28a0_cell {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_14[0x30];
-    unsigned char cellState;  // 44  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_45[0x3];
-};
-static_assert(sizeof(Struct_1401a28a0_cell) == 0x48, "Struct_1401a28a0_cell layout");
-}
 struct BGSDynamicPersistenceManager;
 struct TESDataHandler;
 extern "C" __declspec(thread) int _Init_thread_epoch;
@@ -144,7 +133,7 @@ void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, floa
         if (!prevCell) {
             unsigned int count = g_TES_index;
             for (unsigned int i = 0; i < count; ++i) {
-                Struct_1401a28a0_cell* cell = (Struct_1401a28a0_cell*)((char**)this->exteriorBuffer)[i];
+                TESObjectCELL* cell = (TESObjectCELL*)((char**)this->exteriorBuffer)[i];
                 if (cell) {
                     u8 st = cell->cellState;
                     if ((st < 6 || st > 7) && ((cell->formFlags >> 21) & 1) == 0) {
@@ -171,7 +160,7 @@ void TES::LoadInterior(TESObjectCELL* newCell__p /* src: GUESS (medium) */, floa
             }
             unsigned int count = g_TES_index;
             for (unsigned int i = 0; i < count; ++i) {
-                Struct_1401a28a0_cell* cell = (Struct_1401a28a0_cell*)((char**)this->exteriorBuffer)[i];
+                TESObjectCELL* cell = (TESObjectCELL*)((char**)this->exteriorBuffer)[i];
                 if (cell) {
                     u8 st = cell->cellState;
                     if ((st < 6 || st > 7) && ((cell->formFlags >> 21) & 1) == 0) {

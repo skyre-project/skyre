@@ -1,6 +1,7 @@
 // name: PackageTarget::GetDescription  // src: LE_MAP (?GetDescription@PackageTarget@@QBEXAAV?$BSStringT@D$0PPPPPPPP@VDynamicMemoryManagementPol@@@@PAVTESForm@@@Z, matched by unique string "<error! non-quest pkg>")
 // PackageLocation::GetDescription (sub_1404a6070)
 #include "types/NiRefObject.h"
+#include "types/TESForm.h"
 #include "types/MemoryManager.h"
 #include "types/TESQuest.h"
 #include "types/BGSBaseAlias.h"
@@ -21,16 +22,6 @@ struct Struct_1404a6070_a3 {
 static_assert(sizeof(Struct_1404a6070_a3) == 0x78, "Struct_1404a6070_a3 layout");
 }
 
-
-namespace {
-// Struct_1404a6070_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404a6070_obj {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0xC];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404a6070_obj) == 0x18, "Struct_1404a6070_obj layout");
-}
 
 namespace {
 // Struct_1404a6070_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -123,11 +114,11 @@ extern "C" void sub_1404a6070(PackageTarget* descriptor /* src: GUESS (low) */, 
         if (count > 0) {
             FormatString_27190(&str, "%d x ", count);
         }
-        Struct_1404a6070_obj* obj = (Struct_1404a6070_obj*)((*(uint8_t*)descriptor == 1) ? *(void**)((uint8_t*)descriptor + 8) : nullptr);
+        TESForm* obj = (TESForm*)((*(uint8_t*)descriptor == 1) ? *(void**)((uint8_t*)descriptor + 8) : nullptr);
         if (obj) {
-            unsigned int formId = obj->formId;
+            unsigned int formId = obj->formID;
             const char* prefix = str.c_str();
-            const char* objName = (*(const char* (**)(void*))((uintptr_t)obj->unk00 + 0x190))(obj);
+            const char* objName = (*(const char* (**)(void*))((uintptr_t)(*(unsigned long long*)obj) + 0x190))(obj);
             FormatString_27190(outText, "%s%s (%08X)", prefix, objName, formId);
         } else {
             FormatString_27190(outText, "(no object)");

@@ -15,17 +15,6 @@ struct Struct_14050d9c0_unk130_el {
 }
 
 namespace {
-// Struct_14050d9c0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14050d9c0_base_2 {
-    unsigned char _pad_0[0x130];
-    unsigned char locks[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char heads[0x8];          // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char tails[0x8];          // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14050d9c0_base_2) == 0x148, "Struct_14050d9c0_base_2 layout");
-}
-
-namespace {
 // Struct_14050d9c0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050d9c0_base {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -59,15 +48,6 @@ struct Struct_140fcaaf0_base {
     unsigned char requestPool[0x8];          // 238  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcaaf0_base) == 0x240, "Struct_140fcaaf0_base layout");
-}
-
-namespace {
-// Struct_140514d10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140514d10_this {
-    unsigned char _pad_0[0x110];
-    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140514d10_this) == 0x118, "Struct_140514d10_this layout");
 }
 
 namespace {
@@ -158,7 +138,6 @@ extern "C" void sub_140fcb2f0(void* self, char flag);
 extern "C" void BSTaskPool_dtor(void* self);  // 140fca770
 
 // sub_14050d9c0  name: BSResource::EntryDB<BGSBttDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSResource::IEntryDB; 1 of 1 other functions with a known name in this slot have it)
-// sub_14050d9c0: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_14050e210, then runs teardown (sub_14050e550/sub_14050d5f0/sub_140ecd4c0) and optional sub_1415a743c.
 void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(14050d9c0);
@@ -177,9 +156,9 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
                                                                    expected));
         u64 stride = 3ull * slot;  // src: GUESS (medium) 24-byte bucket record
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium)
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[stride];  // src: GUESS (medium) per-bucket spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[stride];  // src: GUESS (medium)
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[stride];  // src: GUESS (medium)
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(&((EntryDB*)base)->loadQueues))[stride];  // src: GUESS (medium) per-bucket spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((EntryDB*)base)->unk138))[stride];  // src: GUESS (medium)
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(&((EntryDB*)base)->unk140))[stride];  // src: GUESS (medium)
         for (;;) {
             // spin-acquire the bucket lock, then pop one node under it
             while (_InterlockedCompareExchange(lock, 1, 0))
@@ -257,7 +236,7 @@ long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* 
     SKD_FN(140514d10);
     Guard_140514d10 guard;  // src: GUESS (low)
     BSResource_Table_FindOrCreateRecord(guard.buf, recordKey, recordData);  // src: GUESS (low)
-    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)((Struct_140514d10_this*)this)->entryTable;  // src: GUESS (low)
+    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)this->entryTable;  // src: GUESS (low)
     // the lock word lives at slot + 0x1C
     EntryLock_140514d10 lock{(volatile long*)&slot->lock};
     lock.Acquire();
@@ -276,7 +255,6 @@ long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* 
 }
 
 // sub_140bc6b40  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
-// sub_140bc6b40: cloned from sub_140fcaaf0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains the 8 per-bucket intrusive lists at +0x130..+0x1f0 into sub_140bc7860, then runs teardown (sub_140bc7f40/sub_140bc6660/sub_140ecd4c0) and optional sub_1415a743c.
 void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS (low) */) {
     SKD_FN(140bc6b40);
@@ -295,9 +273,9 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
                                                                       expectedIdx));
         u64 bucketOffset = 3ull * bucketIdx;  // src: GUESS (medium) bucket index scaled by 3 (24-byte bucket stride)
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium) entry popped from the bucket list
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[bucketOffset];  // src: GUESS (medium) per-bucket spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[bucketOffset];  // src: GUESS (medium) list head
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[bucketOffset];  // src: GUESS (medium) list tail
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(&((EntryDB*)base)->loadQueues))[bucketOffset];  // src: GUESS (medium) per-bucket spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((EntryDB*)base)->unk138))[bucketOffset];  // src: GUESS (medium) list head
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(&((EntryDB*)base)->unk140))[bucketOffset];  // src: GUESS (medium) list tail
         for (;;) {
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);
@@ -359,9 +337,9 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
                                                                    expected));
         u64 bucketOffset = 3ull * idx;  // src: GUESS (medium) 24-byte bucket stride
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium) node popped from the bucket list
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[bucketOffset];  // src: GUESS (medium) spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[bucketOffset];  // src: GUESS (medium) list head
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[bucketOffset];  // src: GUESS (medium) list tail
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(&((EntryDB*)base)->loadQueues))[bucketOffset];  // src: GUESS (medium) spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((EntryDB*)base)->unk138))[bucketOffset];  // src: GUESS (medium) list head
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(&((EntryDB*)base)->unk140))[bucketOffset];  // src: GUESS (medium) list tail
         for (;;) {
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);

@@ -3,6 +3,7 @@
 // Conditionally allocates and initializes a 0x80-byte hkOrientHingedBodyAction under a TLS tag scope.
 #include "mem_context.h"
 #include "types/hkOrientHingedBodyAction.h"
+#include "types/_nested.h"
 #include "types/hkMemoryAllocator.h"
 #include <windows.h>
 #include <intrin.h>
@@ -15,16 +16,6 @@ struct Struct_1410ee460_a3 {
     int unk08;  // 08
 };
 static_assert(sizeof(Struct_1410ee460_a3) == 0xC, "Struct_1410ee460_a3 layout");
-}
-
-namespace {
-// Struct_1410ee460_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410ee460_a2 {
-    void* entities;                        // 00  src: GUESS (medium)
-    int entityCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1410ee460_a2) == 0x10, "Struct_1410ee460_a2 layout");
 }
 
 namespace {
@@ -61,10 +52,10 @@ struct TagScope {
 };
 }
 
-extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (medium) */, Struct_1410ee460_a2* object /* src: GUESS (low) */, Struct_1410ee460_a3* flagRec /* src: GUESS (medium) */) {
+extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (medium) */, clib::hkArray* object /* src: GUESS (low) */, Struct_1410ee460_a3* flagRec /* src: GUESS (medium) */) {
     TagScope g(&tls_memContext);
     Struct_1410ee460_v8* result = 0;
-    if (object->entityCount != 2 || flagRec->unk08) {
+    if (object->size != 2 || flagRec->unk08) {
         result = 0;
     } else {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)(*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));
@@ -72,7 +63,7 @@ extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (med
         result->memSize = 0x80;
         float f7 = *(float*)&self->unk74;
         float f6 = *(float*)&self->unk70;
-        hkpUnaryAction_ctor(result, *(void**)(object->entities), *(void**)&self->userData);
+        hkpUnaryAction_ctor(result, *(void**)(object->data), *(void**)&self->userData);
         result->vtbl = hkOrientHingedBodyAction_vftable;
         result->unk70 = f6;
         result->unk74 = f7;

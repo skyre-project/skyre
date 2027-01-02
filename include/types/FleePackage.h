@@ -109,7 +109,7 @@ struct FleePackage : public TESPackage {
 
     clib::BSTArray<void> avoidRefs;           // E0  BSTArray<void>  // src: FO4_PDB (confidence: high) FleePackage::AvoidRefsA (handle array of avoided references used in ShouldShutDown and SaveGame in both games)
     uint64_t fleePointX;                      // F8  std::uint64_t  // src: FO4_PDB (confidence: high) FleePackage::pFleePoint.x (12-byte point saved after the two flags in both games)
-    uint32_t unk100;                          // 100  std::uint32_t
+    uint32_t fleePointZ;                      // 100  src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t fleeTimer[4];                     // 104  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) FleePackage::fFleeTimer (4-byte value saved right after the flee point in both games)
     uint32_t teleportDoorHandle;              // 108  std::uint32_t  // src: FO4_PDB (confidence: medium) FleePackage::hTeleportDoor (old: unk108)
     uint32_t refFleeToHandle;                 // 10C  std::uint32_t  // src: FO4_PDB (confidence: medium) FleePackage::hRefFleeTo (old: unk10C)
@@ -163,7 +163,7 @@ static_assert(offsetof(FleePackage, procedureType) == 0xD8, "FleePackage layout"
 static_assert(offsetof(FleePackage, refCount) == 0xDC, "FleePackage layout");
 static_assert(offsetof(FleePackage, avoidRefs) == 0xE0, "FleePackage layout");
 static_assert(offsetof(FleePackage, fleePointX) == 0xF8, "FleePackage layout");
-static_assert(offsetof(FleePackage, unk100) == 0x100, "FleePackage layout");
+static_assert(offsetof(FleePackage, fleePointZ) == 0x100, "FleePackage layout");
 static_assert(offsetof(FleePackage, fleeTimer) == 0x104, "FleePackage layout");
 static_assert(offsetof(FleePackage, teleportDoorHandle) == 0x108, "FleePackage layout");
 static_assert(offsetof(FleePackage, refFleeToHandle) == 0x10C, "FleePackage layout");

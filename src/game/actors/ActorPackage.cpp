@@ -1,6 +1,7 @@
 // ActorPackage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorPackage.h
 #include "types/ActorPackage.h"
+#include "types/TESPackage.h"
 #include "polymorphic_object.h"
 #include "types/PlayerCharacter.h"
 #include "types/GuardActorPackageData.h"
@@ -8,14 +9,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct TESPackage;
-namespace {
-// Struct_1406e0300_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406e0300_held {
-    unsigned char _pad_0[0xDC];
-    int refCount;  // DC  src: GUESS (low) (field of TESPackage)
-};
-static_assert(sizeof(Struct_1406e0300_held) == 0xE0, "Struct_1406e0300_held layout");
-}
 namespace {
 // Struct_1406e0300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e0300_self {
@@ -62,12 +55,12 @@ void ActorPackage::NullOut() {
     SKD_FN(1406e0300);
     ActorPackage* self = (ActorPackage*)this;
     SpinGuard g((volatile unsigned long*)self);
-    Struct_1406e0300_held* held = (Struct_1406e0300_held*)self->package;  // src: GUESS (medium) refcounted object at +8
+    TESPackage* held = (TESPackage*)self->package;  // src: GUESS (medium) refcounted object at +8
     if (held != 0) {
         // drop the player's conversation reference if it points at this object
         if ((g_pPlayer) != 0 && (char*)held == (char*)g_pPlayer->closestConversation) {
             g_pPlayer->closestConversation = nullptr;
-            held = (Struct_1406e0300_held*)self->package;
+            held = (TESPackage*)self->package;
         }
         if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1 &&
             TESPackage_GetIsCreated((TESPackage*)self->package)) {

@@ -2,6 +2,7 @@
 // Layout: types/BGSAIWorldLocationInteriorCell.h
 #include "mem_context.h"
 #include "types/TESObjectCELL.h"
+#include "types/NiPoint3.h"
 #include "types/BSTDerivedCreator.h"
 #include "types/BGSAIWorldLocationInteriorCell.h"
 #include "types/BGSSaveGameBuffer.h"
@@ -21,14 +22,6 @@ struct Struct_1404492b0_allocated {
 static_assert(sizeof(Struct_1404492b0_allocated) == 0x14, "Struct_1404492b0_allocated layout");
 }
 
-namespace {
-// Struct_1404493e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404493e0_this {
-    unsigned char _pad_0[0x10];
-    unsigned char point[0x8];  // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSAIWorldLocationInteriorCell::Point)
-};
-static_assert(sizeof(Struct_1404493e0_this) == 0x18, "Struct_1404493e0_this layout");
-}
 extern "C" void* DAT_1431e7780;
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
@@ -38,21 +31,6 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de160[];
 extern "C" char DAT_1418c3ac8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_140449260_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140449260_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_140449260_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140449260_this {
-    unsigned char _pad_0[0x14];
-    float pointY;  // 14  src: GUESS (medium)
-};
-}
 extern "C" void* vtbl_1418c4008[];
 extern "C" char DAT_14331c458[];
 
@@ -75,7 +53,7 @@ char* BGSAIWorldLocationInteriorCell::Clone() {
 long long BGSAIWorldLocationInteriorCell::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1404493e0);
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)apSaveGameBuffer, (unsigned long long)this->cell, 0);
-    return ((long long (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, ((Struct_1404493e0_this*)this)->point, 12, 4, 0);
+    return ((long long (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)apSaveGameBuffer, &this->point, 12, 4, 0);
 }
 
 // sub_140449430  name: BGSAIWorldLocationInteriorCell::LoadGame  // src: LE_MAP (?LoadGame@BGSAIWorldLocationInteriorCell@@UAEXPAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x15 of BGSAIWorldLocationInteriorCell)
@@ -86,7 +64,7 @@ void BGSAIWorldLocationInteriorCell::LoadGame(BGSLoadGameBuffer* apLoadGameBuffe
     apLoadGameBuffer->ReadTag3((int*)&formId);
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (low)
     this->cell = (TESObjectCELL*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObjectCELL_TypeDescriptor, 0);  // src: GUESS (low)
-    apLoadGameBuffer->LoadDataEndian(((Struct_1404493e0_this*)this)->point, 0xC);
+    apLoadGameBuffer->LoadDataEndian(&this->point, 0xC);
 }
 
 // sub_1404496f0  name: BGSAIWorldLocationInteriorCell::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IAIWorldLocation; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
@@ -104,9 +82,9 @@ BGSAIWorldLocationPointRadius* BGSAIWorldLocationInteriorCell::Construct() {
     BGSAIWorldLocationPointRadius* self = (BGSAIWorldLocationPointRadius*)this;
     *(unsigned long long*)&self->point.x = 0;
     (*(const BGSAIWorldLocationPointRadius_vtbl**)(self)) = (const BGSAIWorldLocationPointRadius_vtbl*)vtbl_1418c4008;
-    self->point.z = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->x;
+    self->point.z = ((NiPoint3*)NiPoint3_ZERO)->x;
     // +0x14 is padding and +0x18 holds a pointer slot in the header, so these stay as raw offsets
-    ((Struct_140449260_this*)self)->pointY = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->y;
-    *(float*)&self->parentCell = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->z;
+    (*(float*)&self->unk14) = ((NiPoint3*)NiPoint3_ZERO)->y;
+    *(float*)&self->parentCell = ((NiPoint3*)NiPoint3_ZERO)->z;
     return self;
 }

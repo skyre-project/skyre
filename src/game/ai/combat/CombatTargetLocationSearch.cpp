@@ -1,7 +1,12 @@
 // CombatTargetLocationSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatTargetLocationSearch.h
+#include <math.h>
 #include "static_name_hash.h"
 #include "types/TESObjectREFR.h"
+#include "types/CombatTargetReservation.h"
+#include "types/BSNavmeshEdgeLocation.h"
+#include "types/_nested.h"
+#include "types/CombatPathingRequest.h"
 #include "types/BSPathingLocation.h"
 #include "types/Actor.h"
 #include "types/TESForm.h"
@@ -52,15 +57,6 @@ struct Struct_140859e80_base {
 };
 }
 namespace {
-// Struct_140859230_request: the fields this code uses; src: SHAPE (class not known)
-struct Struct_140859230_request {
-    unsigned char _pad_0[0x100];
-    unsigned int actorHandle;                // 100  src: GUESS (low)
-    unsigned int flags;                // 104  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140859230_arr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140859230_arr_el {
     unsigned char angleRange[0x10];          // 00  src: GUESS (medium)
@@ -75,15 +71,6 @@ struct Struct_140859230_scrap_arr_data_el {
     unsigned char angleRange[0x10];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859230_scrap_arr_data_el) == 0x10, "Struct_140859230_scrap_arr_data_el layout");
-}
-
-namespace {
-// Struct_140858db0_subA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140858db0_subA {
-    unsigned char _pad_0[0x10];
-    unsigned char keyCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140858db0_subA) == 0x18, "Struct_140858db0_subA layout");
 }
 
 namespace {
@@ -182,28 +169,12 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
 namespace {
-// Struct_140858f30_posBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140858f30_posBase {
-    unsigned char _pad_0[0x18];
-    float location;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140858f30_posBase) == 0x1C, "Struct_140858f30_posBase layout");
-}
-namespace {
 // Struct_140858f30_unk120: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140858f30_unk120 {
     unsigned char _pad_0[0x48];
-    Struct_140858f30_posBase* unk48;  // 48
+    BSNavmeshEdgeLocation* unk48;  // 48
 };
 static_assert(sizeof(Struct_140858f30_unk120) == 0x50, "Struct_140858f30_unk120 layout");
-}
-namespace {
-// Struct_140858f30_unk168: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140858f30_unk168 {
-    unsigned char _pad_0[0x10];
-    float location;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140858f30_unk168) == 0x14, "Struct_140858f30_unk168 layout");
 }
 namespace {
 // Struct_140858f30_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -291,18 +262,6 @@ struct Struct_140859230_entry {
 };
 static_assert(sizeof(Struct_140859230_entry) == 0x18, "Struct_140859230_entry layout");
 }
-namespace {
-// Struct_140859230_cand_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140859230_cand_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140859230_cand_arr) == 0x18, "Struct_140859230_cand_arr layout");
-}
-// Opaque_140859230_v33: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140859230_v33;
 namespace {
 // Struct_140859230_found1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859230_found1 {
@@ -638,14 +597,6 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b44;
 extern "C" unsigned DAT_143254b40;
 extern "C" char DAT_1419558c0[];
-namespace {
-// Struct_140859fe0_guardRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140859fe0_guardRecord {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140859fe0_guardRecord) == 0x8, "Struct_140859fe0_guardRecord layout");
-}
 extern "C" float DAT_1420a23c8;
 extern "C" float DAT_1420a23b0;
 
@@ -661,9 +612,9 @@ CombatTargetLocationSearch* CombatTargetLocationSearch::Construct(Actor* targetO
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(void**)self = CombatTargetLocationSearch_vftable;
     this->targetLocationSearchResult = 0;
-    Struct_140858db0_subA* subA = (Struct_140858db0_subA*)&self->goalTriangleKeyArray;  // src: GUESS (low)
+    clib::BSTArray<void>* subA = &self->goalTriangleKeyArray;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)subA);
-    BSTArrayBase_ctor((char*)&subA->keyCount);
+    BSTArrayBase_ctor((char*)&subA->size);
     BSTArrayHeapAllocator_ctor((char*)&self->goalLocationArray);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&self->goalLocationArray.size);  // src: GUESS (low)
     *(void**)&self->actorHandle = 0;
@@ -899,12 +850,12 @@ bool CombatTargetLocationSearch::FindGoal(unsigned short* handle /* src: GUESS (
 
         unsigned int resIdx = found ? foundIdx : 0xFFFFFFFF;  // src: GUESS (medium)
         if (resIdx != 0xFFFFFFFF) {
-            Struct_140858f30_posBase* posBase = ((Struct_140858f30_unk120*)actor->lastSearchedNode)->unk48;  // src: GUESS (medium)
+            BSNavmeshEdgeLocation* posBase = ((Struct_140858f30_unk120*)actor->lastSearchedNode)->unk48;  // src: GUESS (medium)
             float* pos;  // src: GUESS (medium)
             if (posBase) {
-                pos = &posBase->location;
+                pos = &posBase->location.x;
             } else {
-                pos = &((Struct_140858f30_unk168*)actor->request)->location;
+                pos = &((CombatPathingRequest*)actor->request)->start.location.location.x;
             }
             float px = pos[0];  // src: GUESS (medium)
             float py = pos[1];  // src: GUESS (medium)
@@ -1053,7 +1004,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             AngleRange_Init(arcOut, init_angle, 0.0f);
             AngleRange_Init(spanPair, init_angle, 0.0f);  // src: GUESS (low)
 
-            unsigned int targetId = ((Struct_140859230_request*)actor->request)->actorHandle;  // src: GUESS (low)
+            unsigned int targetId = ((CombatPathingRequest*)actor->request)->actorHandle;  // src: GUESS (low)
             Struct_140859230* poolRef = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->targetReservations;
             unsigned int lookupKey = this->targetID;
             bool foundAngle = false;
@@ -1106,7 +1057,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             float spanLo;  // src: GUESS (low)
 
             if (foundAngle) {
-                unsigned int reqId = ((Struct_140859230_request*)actor->request)->actorHandle;
+                unsigned int reqId = ((CombatPathingRequest*)actor->request)->actorHandle;
                 Struct_140859230* poolCopy = (Struct_140859230*)((Struct_140859230_DAT_143254a78*)pCombatManager)->targetReservations;
                 unsigned int lookupKeyAgain = this->targetID;
                 LockGuard lg3((unsigned*)&poolCopy->lock[0]);
@@ -1127,7 +1078,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         } while ((char*)entry != sentinel);
                     }
                 }
-                Opaque_140859230_v33* unreservedSource = (Opaque_140859230_v33*)(found3 ? (char*)found3->reservedList : nullptr);
+                CombatTargetReservation* unreservedSource = (CombatTargetReservation*)(found3 ? (char*)found3->reservedList : nullptr);
                 if (unreservedSource) {
                     unsigned int tmp26 = reqId;
                     CombatTargetReservation_GetUnreservedAngle((__int64)unreservedSource, &tmp26, curAngle, spanPair);  // src: GUESS (low)
@@ -1193,7 +1144,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         float dz = rg.col.z - pos[2];
                         float distSq = dx * dx + dy * dy + dz * dz;
                         if (distSq > minRadius * minRadius) {
-                            dist_step = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) - this->actorSize;
+                            dist_step = sqrtf(distSq) - this->actorSize;
                             cur_v42 = CombatTargetLocationSearch_CalculateActorWidth(this->actorSize, dist_step);
                             if (candEntry[1] < cur_v42) {
                                 dist_step = 0.0f;
@@ -1269,10 +1220,10 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             float hy = hit.y;
                             float hz = hit.z;
                             float angle_val = candEntry[0];
-                            Struct_140859230_cand_arr* cand_arr = (Struct_140859230_cand_arr*)&this->goalLocationArray;
+                            clib::BSTArray<void>* cand_arr = &this->goalLocationArray;
                             {
                                 AllocFunctorGuard afg2(cand_arr);
-                                unsigned int new_idx = BSTArrayBase_AddUninitialized((unsigned*)&cand_arr->count, &afg2.func, cand_arr->capacity, 0x20);
+                                unsigned int new_idx = BSTArrayBase_AddUninitialized((unsigned*)&cand_arr->size, &afg2.func, cand_arr->capacity, 0x20);
                                 if (new_idx != 0xFFFFFFFF) {
                                     Struct_140859230_elem* elem = &((Struct_140859230_elem*)(*(char**)cand_arr))[new_idx];
                                     elem->triangleKey = combined_id;
@@ -1326,7 +1277,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                     widthAngle = baseWidth;
                 }
 
-                if (best_idx != 0xFFFFFFFF && ((((Struct_140859230_request*)actor->request)->flags >> 1) & 1) == 0) {
+                if (best_idx != 0xFFFFFFFF && ((((CombatPathingRequest*)actor->request)->flags >> 1) & 1) == 0) {
                     BigRayGuard brg(&best_hit);
                     CombatPathBuilder* unk160 = (CombatPathBuilder*)*(char**)&actor->builder;
                     if (CombatNavmeshSearch_HasReachableNavmeshPath(unk160, (long long)(&unk160->startLocation[0]), brg.col.data) && ((bool (*)(CombatTargetLocationSearch* a1, unsigned int a2))CombatTargetLocationSearch_ReserveGoalLocation)(this, best_idx)) {
@@ -1351,7 +1302,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         float abs_ang_diff = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(ang_diff), kMask_AllA));
                         if (abs_ang_diff < scale * ((Struct_140859230_elem_base*)((char*)elem_base + off))->angleSpan * half) {
                             float len_sq = delta[1] * delta[1] + delta[0] * delta[0] + delta[2] * delta[2];
-                            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(len_sq)));
+                            float len = sqrtf(len_sq);
                             float nx, ny, nz;
                             if (len > kFloat_1em6_copy2) {
                                 float inv = kFloat_1_copy10 / len;
@@ -1445,17 +1396,17 @@ unsigned CombatTargetLocationSearch::GetObjectType_140861240() {
 unsigned long CombatTargetLocationSearch::ClearSearchResult() {
     SKD_FN(140859fe0);
     CombatTargetLocationSearch* self /* src: GUESS (high) object at lock base; lock is at +0x70 */ = (CombatTargetLocationSearch*)this;
-    Struct_140859fe0_guardRecord* guardRecord;  // src: GUESS (medium) lock-owner record filled by the BSAutoLock guard
+    clib::BSSpinLock* guardRecord;  // src: GUESS (medium) lock-owner record filled by the BSAutoLock guard
     unsigned long lockResult = (unsigned long)(unsigned long long)BSAutoLock_BSSpinLock_ctor(&guardRecord, &self->resultLock);  // src: GUESS (low)
     self->targetLocationSearchResult = 0;
-    Struct_140859fe0_guardRecord* record = guardRecord;  // src: GUESS (medium) owner record, [0] = thread id, [4] = recursion count
+    clib::BSSpinLock* record = guardRecord;  // src: GUESS (medium) owner record, [0] = thread id, [4] = recursion count
     if (record) {
         _mm_lfence();
         lockResult = GetCurrentThreadId();
-        if (*(volatile long*)&record->ownerThread == (long)lockResult) {
+        if (*(volatile long*)&record->owningThread == (long)lockResult) {
             if (*(volatile long*)&record->lockCount == 1) {
                 // last recursion level: clear owner, then release the lock word
-                record->ownerThread = 0;
+                record->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&record->lockCount, 0, 1);
             } else {

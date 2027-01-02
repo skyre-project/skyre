@@ -2,23 +2,15 @@
 // Layout: types/BGSProcedureHoverExecState.h
 #include "polymorphic_object.h"
 #include "types/Struct_140495d10.h"
+#include "types/PathingRequest.h"
 #include "types/BGSProcedureHoverExecState.h"
 #include <intrin.h>
 #include <windows.h>
 #include "types/BGSLoadGameBuffer.h"
 #include "types/Actor.h"
 #include <stdint.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140475820_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140475820_held {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140475820_held) == 0x10, "Struct_140475820_held layout");
-}
 
 namespace {
 // Struct_140475950_src: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -27,16 +19,6 @@ struct Struct_140475950_src {
     unsigned char flags;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140475950_src) == 0x49, "Struct_140475950_src layout");
-}
-
-namespace {
-// Struct_140475b60_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140475b60_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140475b60_refObj) == 0x10, "Struct_140475b60_refObj layout");
 }
 
 // Opaque_140475630_key: an object the code only passes on; src: SHAPE (class not known)
@@ -72,8 +54,9 @@ struct Struct_140475820_mgr {
     unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* table;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_140475820_mgr) == 0x1A8, "Struct_140475820_mgr layout");
 }
@@ -197,7 +180,7 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (
         void* component = 0;  // src: GUESS (medium) (result cached into this->unk08)
         Struct_140475820_mgr* mgr = (Struct_140475820_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) (global manager, offsets unknown)
         BSCRC32_CRC_8Bytes(&hash, keyStr[0]);
-        char* table = (char*)mgr->table;  // src: GUESS (low) (hash table base)
+        char* table = (char*)mgr->entries;  // src: GUESS (low) (hash table base)
         if (table) {
             Struct_140475820_entry* entry = (Struct_140475820_entry*)(table + 0x18 * ((unsigned long long)hash & (unsigned)(mgr->capacity - 1)));  // src: GUESS (low) (bucket entry)
             if (entry->next) {
@@ -217,10 +200,10 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (
         BSFixedString_Release((clib::BSFixedString*)keyStr);  // retail 0x1404758ee: rcx = &keyStr[0] (rsp+0x20), the key string
     }
     src->LoadDataEndian(&this->hasPathingRequest, 1);
-    Struct_140475820_held* held = (Struct_140475820_held*)this->pathRequest;  // src: GUESS (low) (refcounted slot released below)
+    PathingRequest* held = (PathingRequest*)this->pathRequest;  // src: GUESS (low) (refcounted slot released below)
     if (held) {
         this->pathRequest = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
     }
 }
@@ -254,9 +237,9 @@ BGSProcedureHoverExecState* BGSProcedureHoverExecState::DeletingDtor(unsigned in
             (*(void (**)(void*, void*))(*(char**)handle + 0x10))((void*)handle, owner);
     }
     this->targetLocation = 0;
-    Struct_140475b60_refObj* refObj = (Struct_140475b60_refObj*)this->pathRequest;  // src: GUESS (medium) refcounted object at +0x10
+    PathingRequest* refObj = (PathingRequest*)this->pathRequest;  // src: GUESS (medium) refcounted object at +0x10
     // Drop the reference; the last holder destroys the object.
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)

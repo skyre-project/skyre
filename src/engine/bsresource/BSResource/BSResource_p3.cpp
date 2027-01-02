@@ -2,6 +2,7 @@
 // Layout: types/BSResource.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSResource.cpp.
 #include "types/BSResource.h"
+#include "types/BGSPackageDataBasicTemplate.h"
 #include "types/Struct_140427d10.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -150,8 +151,6 @@ static_assert(sizeof(Struct_14051f400_h) == 0x20, "Struct_14051f400_h layout");
 }
 extern "C" void BSTScatterTable_RemoveConcurrent(void* self, void* node, int idx);  // 14051ffe0
 struct BSResource__CacheDrive__Op;
-// Opaque_140ec63e0_slot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ec63e0_slot;
 extern "C" char vtbl_141a43e38[];
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" BSResource__CacheDrive__Op* BSResource_CacheDrive_Op_ctor(BSResource__CacheDrive__Op*, void*, void*);  // 140ed83e0
@@ -593,7 +592,7 @@ void BSResource::ProcessStripedQueue(char* self /* src: GUESS (medium) queue obj
 // static
 void BSResource::CacheArchiveOp_Create(char* handle /* src: GUESS (high) */, void* slot__p, const char* name /* src: GUESS (medium) */) {
     SKD_FN(140ec63e0);
-    Opaque_140ec63e0_slot* slot /* src: GUESS (high) */ = (Opaque_140ec63e0_slot*)slot__p;
+    BGSPackageDataBasicTemplate* slot /* src: GUESS (high) */ = (BGSPackageDataBasicTemplate*)slot__p;
     Assign((char**)slot, (char*)new Op(HandleRef(handle), name));
 }
 

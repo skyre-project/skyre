@@ -1,18 +1,9 @@
 // name: Json::BuiltStyledStreamWriter::write  // src: FO4_PDB (Json::BuiltStyledStreamWriter::write, vtable sim 0.63)
 // sub_140a91490: flag-driven string reset/assign on object (+0x28, +0xb8, +0xd8); returns 0.
 #include "types/Json__BuiltStyledStreamWriter.h"
+#include "msvc_std.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140a91490_rdi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140a91490_rdi {
-    void* chars;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned long long length;           // 10  src: GUESS (medium)
-    unsigned long long capacity;           // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a91490_rdi) == 0x20, "Struct_140a91490_rdi layout");
-}
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" char DAT_141b58020[];
 extern "C" void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(void* self, long long valueParam);  // 140a92fa0
@@ -24,7 +15,7 @@ extern "C" void Json_BuiltStyledStreamWriter_writeValue_92680(Json__BuiltStyledS
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long long root /* name src: FO4_PDB */, long long sout /* name src: FO4_PDB */) {
     *(char*)&self->stateFlags &= 0xfe;
-    Struct_140a91490_rdi* rdi = (Struct_140a91490_rdi*)&self->indentString;
+    msvc::String* rdi = (msvc::String*)&self->indentString;
     *(char*)&self->stateFlags |= 2;
     *(long long*)&self->sout = sout;
     std_string_assign_0d1b0((long long*)rdi, str_Empty_19, 0);
@@ -32,10 +23,10 @@ extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long lon
     unsigned char stateFlags = (unsigned char)(char)self->stateFlags;
     if ((stateFlags & 2) == 0 && self->indentationSize) {
         void* soutRef = std_write_78a60(self->sout, 0xa);
-        unsigned long long r8 = rdi->length;
+        unsigned long long r8 = rdi->size;
         char* p = (char*)rdi;
         if (rdi->capacity >= 0x10)
-            p = (char*)rdi->chars;
+            p = (char*)rdi->heapChars;
         std_Insert_string(soutRef, p, r8);
         stateFlags = (unsigned char)(char)self->stateFlags;
     }

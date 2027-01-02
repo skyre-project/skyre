@@ -1,5 +1,6 @@
 // name: BSTCachedHashMap::FindCached  // src: GUESS (confidence: low) (probes cached index+1 slot, falls back to hashed bucket-chain search, caches result at cache+0x10)
 // Cached-index lookup: probe next table slot, else hashed bucket-chain search; caches found index at cache+0x10.
+#include "types/_nested.h"
 
 namespace {
 // Struct_14120de60_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -33,18 +34,6 @@ struct Struct_14120de60_candidate {
 static_assert(sizeof(Struct_14120de60_candidate) == 0x10, "Struct_14120de60_candidate layout");
 }
 
-namespace {
-// Struct_14120de60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14120de60_self {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* bucketArray;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14120de60_self) == 0x30, "Struct_14120de60_self layout");
-}
 
 namespace {
 // Struct_14120de60_slotTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -90,11 +79,11 @@ extern "C" bool sub_14120de60(Struct_14120de60_cache* cache /* src: GUESS (mediu
         cache->index = 0xFFFFFFFFu;
         return result;
     }
-    Struct_14120de60_self* self = (Struct_14120de60_self*)cache->lookupMap;  // src: GUESS (medium) owning hash map
+    clib::BSTScatterTable* self = (clib::BSTScatterTable*)cache->lookupMap;  // src: GUESS (medium) owning hash map
     unsigned keyHash;  // src: GUESS (medium) hash output of the key
     BSCRC32_CRC_8Bytes(&keyHash, key);
     unsigned char found = 0;  // src: GUESS (medium) search result flag
-    char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium) bucket array
+    char* bucketArray = (char*)self->entries;  // src: GUESS (medium) bucket array
     if (bucketArray) {
         // Bucket index is hash masked by (bucket count - 1); each bucket is 0x18 bytes.
         Struct_14120de60_bucketHead* bucketHead = &((Struct_14120de60_bucketHead*)bucketArray)[((unsigned long long)(self->capacity - 1) & (unsigned long long)keyHash)];  // src: GUESS (medium) bucket head

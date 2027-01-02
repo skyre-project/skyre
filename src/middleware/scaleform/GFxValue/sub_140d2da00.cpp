@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d2da00: container teardown/reset (block-list release, free-list rebuild, byte flags clear).
 #include "types/GMemoryHeap.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -56,16 +57,6 @@ struct Struct_140d2da00_a1 {
     unsigned char localFrames[0x8];  // 188  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2da00_a1) == 0x190, "Struct_140d2da00_a1 layout");
-}
-
-namespace {
-// Struct_140d2da00_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d2da00_v14 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d2da00_v14) == 0x18, "Struct_140d2da00_v14 layout");
 }
 
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
@@ -133,11 +124,11 @@ extern "C" char sub_140d2da00(Struct_140d2da00_a1* environment /* src: GUESS (me
     int j = (((long long)unk100 - (long long)environment->callPageStart) >> 3) + 0x20 * *(int*)&environment->callPageCount - 0x20;
     for (; j; j = j - 1) {
         long long* frameSlot = (long long*)*callStackPtr;
-        Struct_140d2da00_v14* popFrame = (Struct_140d2da00_v14*)*(long long*)*callStackPtr;
+        GRefCountBaseGC_323* popFrame = (GRefCountBaseGC_323*)*(long long*)*callStackPtr;
         if (popFrame) {
-            int refCount = popFrame->refCount;
+            int refCount = popFrame->RefCount;
             if ((refCount & 0x3FFFFFF) != 0) {
-                popFrame->refCount = refCount - 1;
+                popFrame->RefCount = refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)popFrame);
                 frameSlot = (long long*)*callStackPtr;
             }
@@ -149,11 +140,11 @@ extern "C" char sub_140d2da00(Struct_140d2da00_a1* environment /* src: GUESS (me
             unk100 = (long long*)*callStackPtr;
         }
     }
-    Struct_140d2da00_v14* frameObject = (Struct_140d2da00_v14*)*(long long*)unk100;
+    GRefCountBaseGC_323* frameObject = (GRefCountBaseGC_323*)*(long long*)unk100;
     if (frameObject) {
-        int frameRefCount = frameObject->refCount;
+        int frameRefCount = frameObject->RefCount;
         if ((frameRefCount & 0x3FFFFFF) != 0) {
-            frameObject->refCount = frameRefCount - 1;
+            frameObject->RefCount = frameRefCount - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)frameObject);
         }
     }

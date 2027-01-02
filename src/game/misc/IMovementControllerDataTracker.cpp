@@ -6,7 +6,7 @@ extern "C" char DAT_141ac43c8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_141216c10  name: IMovementControllerDataTracker::`scalar deleting destructor'  // src: FO4_PDB (IMovementControllerDataTracker::`scalar deleting destructor', vtable sim 0.73)
-// IMovementControllerDataTracker scalar deleting dtor: set vptr, optionally sized-delete (flags&1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IMovementControllerDataTracker* IMovementControllerDataTracker::DeletingDtor(unsigned int flags) {
     SKD_FN(141216c10);
     *((void**)this) = IMovementControllerDataTracker_vftable;

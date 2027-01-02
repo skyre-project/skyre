@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "types/NiAVObject.h"
 #include "types/MemoryManager.h"
 #include "types/InventoryEntryData.h"
 #include "types/NiNode.h"
@@ -17,15 +18,6 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407fb3b0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407fb3b0_newObj {
-    unsigned char _pad_0[0x14];
-    int refCount;  // 14  src: GUESS (low) (field of ActorCause)
-};
-static_assert(sizeof(Struct_1407fb3b0_newObj) == 0x18, "Struct_1407fb3b0_newObj layout");
-}
 
 namespace {
 // Struct_1407fb3b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -55,13 +47,6 @@ static_assert(sizeof(Struct_1407fb3b0_impPtr) == 0x50, "Struct_1407fb3b0_impPtr 
 }
 struct TESDataHandler;
 
-namespace {
-// Struct_1407f9d70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f9d70_obj {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1407f9d70_obj) == 0x8, "Struct_1407f9d70_obj layout");
-}
 struct Bits {
     unsigned pad : 25;
     unsigned f : 1;
@@ -177,7 +162,7 @@ void Projectile::Kill() {
     if ((unsigned char)(oneShotFlags >> 25) & 1) return;
     BSSoundHandle_ClearFollowedObject(&this->sndHandle);
     // vtable slot 0x380 is beyond the typed Projectile_vtbl, so it stays a raw call.
-    Struct_1407f9d70_obj* obj = (Struct_1407f9d70_obj*)this->Get3D2();  // src: GUESS (low)
+    NiAVObject* obj = this->Get3D2();  // src: GUESS (low)
     if (obj) {
         NiNode* p = (NiNode*)((NiObject*)obj)->AsNode();  // src: GUESS (low)
         if (p && TESObjectREFR_HasAddonFlags(p)) TESObjectREFR_RemoveMasterParticleAddonNodes(p);
@@ -232,7 +217,7 @@ void Projectile::LoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (high) */) {
 
     int refVal = -1;  // src: GUESS (low) (object ref id, -1 when absent)
     BGSLoadGameBuffer_LoadDataEndian(buf, &refVal, 4, 4);
-    Struct_1407fb3b0_newObj* newObj = (Struct_1407fb3b0_newObj*)ActorCause_GetActorCauseByID(refVal);  // src: GUESS (medium) (new actor cause object)
+    ActorCause* newObj = (ActorCause*)ActorCause_GetActorCauseByID(refVal);  // src: GUESS (medium) (new actor cause object)
     ActorCause* oldObj = this->actorCause;  // src: GUESS (medium) (previous actor cause)
     if (((char*)oldObj) != (char*)newObj) {
         if (newObj) {

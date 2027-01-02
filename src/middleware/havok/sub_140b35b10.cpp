@@ -1,6 +1,7 @@
 // name: hkpShapeCollisionQuery_GetClosestPoints  // src: GUESS (confidence: medium) (builds two bodies and an input without filter and calls the dispatcher's closest points function for the two shapes)
 // Dispatches a collision query between two hkpCollidable wrappers using temporary filters and cdBodies.
 #include <stdint.h>
+#include "types/hkpShape.h"
 
 namespace {
 // Struct_140b35b10_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -15,24 +16,6 @@ namespace {
 struct Struct_140b35b10_a1_el {
     unsigned char getPenetrations[0x28];  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140b35b10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b35b10_a2 {
-    unsigned char _pad_0[0x18];
-    unsigned char shapeType[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b35b10_a2) == 0x20, "Struct_140b35b10_a2 layout");
-}
-
-namespace {
-// Struct_140b35b10_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b35b10_a4 {
-    unsigned char _pad_0[0x18];
-    unsigned char shapeType[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b35b10_a4) == 0x20, "Struct_140b35b10_a4 layout");
 }
 
 extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
@@ -102,7 +85,7 @@ struct ProcessCollisionInput {
 };
 }
 
-extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* shapeA /* src: GUESS (medium) */, void* motionA /* src: GUESS (medium) */, Struct_140b35b10_a4* shapeB /* src: GUESS (medium) */, void* motionB /* src: GUESS (medium) */, float a6, void* penOut /* src: GUESS (medium) */) {
+extern "C" char* sub_140b35b10(char* a1, hkpShape* shapeA /* src: GUESS (medium) */, void* motionA /* src: GUESS (medium) */, hkpShape* shapeB /* src: GUESS (medium) */, void* motionB /* src: GUESS (medium) */, float a6, void* penOut /* src: GUESS (medium) */) {
     ConvexListFilter clf;
     CollidableTemp bodyB;
     CollidableTemp bodyA;
@@ -154,8 +137,8 @@ extern "C" char* sub_140b35b10(char* a1, Struct_140b35b10_a2* shapeA /* src: GUE
     bodyB.ForceCollideOntoPpu = reinterpret_cast<char*>(&bodyB) - reinterpret_cast<char*>(&bodyB.handleId);
     bodyB.handleFlags = 0;
 
-    int64_t typeB = *(int32_t*)&shapeB->shapeType;
-    int64_t typeA = *(int32_t*)&shapeA->shapeType;
+    int64_t typeB = *(int32_t*)&shapeB->type;
+    int64_t typeA = *(int32_t*)&shapeA->type;
     uint8_t agentIdx = *reinterpret_cast<uint8_t*>(a1 + (typeA << 5) + typeB + 0x2B0);
     typedef void(__fastcall * GetPenetrationsFn)(CollidableTemp*, CollidableTemp*, ProcessCollisionInput*, void*);
     GetPenetrationsFn fn = *(GetPenetrationsFn*)&((Struct_140b35b10_a1_el*)((Struct_140b35b10_a1_h*)a1)->agentFuncTable)[agentIdx].getPenetrations[0];

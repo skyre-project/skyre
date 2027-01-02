@@ -2,6 +2,7 @@
 // Layout: types/BSCullingProcess.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSCullingProcess.cpp.
 #include "types/Struct_140fee650.h"
+#include "types/NiAVObject.h"
 #include <stddef.h>
 #include "types/BSCullingProcess.h"
 #include <windows.h>
@@ -56,18 +57,9 @@ static_assert(sizeof(Struct_140fee8a0_entry) == 0x18, "Struct_140fee8a0_entry la
 }
 
 namespace {
-// Struct_140fee650_elements_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140fee650_elements::unk00; class not known)
-struct Struct_140fee650_elements_unk00 {
-    unsigned char _pad_0[0xF4];
-    unsigned char unkF4;  // F4
-};
-static_assert(sizeof(Struct_140fee650_elements_unk00) == 0xF5, "Struct_140fee650_elements_unk00 layout");
-}
-
-namespace {
 // Struct_140fee650_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fee650_elements {
-    Struct_140fee650_elements_unk00* sceneObject;  // 00  src: GUESS (low)
+    NiAVObject* sceneObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fee650_elements) == 0x8, "Struct_140fee650_elements layout");
 }
@@ -302,9 +294,9 @@ void BSCullingProcess::ProcessObjectArray(Struct_140fee650* objectArray__p, NiCa
     unsigned int count = objectArray->unk10;  // src: GUESS (low)
     if (!count) return;
     Struct_140fee650_elements* elements = (Struct_140fee650_elements*)objectArray->elements;  // src: GUESS (low)
-    if (!skipHidden || (elements->sceneObject->unkF4 & 1) == 0) {
+    if (!skipHidden || ((*(unsigned char*)&elements->sceneObject->flags) & 1) == 0) {
         // vtbl slot 0x17 = Process2(this, camera, scene, visibleSet)
-        this->Process2(camera, (NiAVObject*)elements->sceneObject, 0);
+        this->Process2(camera, elements->sceneObject, 0);
     }
     if (queueMode) {
         sub_140ebb430(&queueMode, g_BSCullingProcess_data);
@@ -366,7 +358,7 @@ long long BSCullingProcess::ClearSharedMap() {
 }
 
 // sub_140feee10  name: BSCullingProcess::~BSCullingProcess  // src: COMMONLIB (vtable slot 0x15: ~BSCullingProcess() override)
-// sub_140feee10: calls sub_140fed8e0(self); if (flags & 1) calls sub_1415a743c(self, 0x301f8); returns self.
+// sub_140feee10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSCullingProcess* BSCullingProcess::DeletingDtor(unsigned int flags) {
     SKD_FN(140feee10);
     Proc* self = (Proc*)this;

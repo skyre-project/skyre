@@ -4,27 +4,10 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/hkOstream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141159c20_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141159c20_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141159c20_DAT_1420bce08) == 0x28, "Struct_141159c20_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_141159c20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141159c20_cur {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159c20_cur) == 0x18, "Struct_141159c20_cur layout");
-}
 
 namespace {
 // Struct_141159c20_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,28 +18,6 @@ struct Struct_141159c20_cur2 {
     unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141159c20_cur2) == 0x18, "Struct_141159c20_cur2 layout");
-}
-
-namespace {
-// Struct_141159c20_cur3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141159c20_cur3 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159c20_cur3) == 0x18, "Struct_141159c20_cur3 layout");
-}
-
-namespace {
-// Struct_141159c20_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141159c20_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141159c20_tls) == 0x20, "Struct_141159c20_tls layout");
 }
 
 extern "C" hkOstream* hkOstream_ctor_aedb0(void* self, void* array);  // 140aaedb0
@@ -111,13 +72,13 @@ struct TagfileWriteOpts {
 }  // namespace
 
 extern "C" void sub_141159c20(char* archive /* src: GUESS (medium) */, void* sourceObj /* src: GUESS (medium) */, bool writeLength /* src: GUESS (medium) */, bool usePackfile /* src: GUESS (medium) */, int packOptions /* src: GUESS (medium) */) {
-    Struct_141159c20_tls* tls = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159c20_cur* cur = (Struct_141159c20_cur*)tls->streamCursor;
-    if ((uint64_t)cur < tls->streamEnd) {
-        cur->timerName = str_TtwriteObj;
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = str_TtwriteObj;
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->streamCursor = (uint64_t)&cur->nextCommand;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     HkArray buf;
@@ -162,31 +123,31 @@ extern "C" void sub_141159c20(char* archive /* src: GUESS (medium) */, void* sou
         hkOArchive_write32u(archive, totalBytes);
     }
 
-    Struct_141159c20_tls* tls2 = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159c20_cur2* cur2 = (Struct_141159c20_cur2*)tls2->streamCursor;
-    if ((uint64_t)cur2 < tls2->streamEnd) {
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_141159c20_cur2* cur2 = (Struct_141159c20_cur2*)tls2->end;
+    if ((uint64_t)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
         cur2->timerName = str_Mibytes;
         cur2->totalBytes = totalBytes;
-        tls2->streamCursor = (uint64_t)&cur2->nextCommand;
+        tls2->end = (char *)(uint64_t)&cur2->nextCommand;
     }
 
     hkOArchive_write8u(archive, 0x40);
     hkOArchive_write32((long long)archive, buf.size);
     hkOArchive_writeRaw(archive, buf.data, buf.size);
 
-    Struct_141159c20_tls* tls3 = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159c20_cur3* cur3 = (Struct_141159c20_cur3*)tls3->streamCursor;
-    if ((uint64_t)cur3 < tls3->streamEnd) {
-        cur3->timerName = str_Et;
+    hkMonitorStream* tls3 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur3 = (hkMonitorStream__TimerCommand*)tls3->end;
+    if ((uint64_t)cur3 < ((unsigned long long)tls3->capacityMinusPadding)) {
+        cur3->name = str_Et;
         uint64_t tsc3 = __rdtsc();
         cur3->timeStamp = tsc3;
-        tls3->streamCursor = (uint64_t)&cur3->nextCommand;
+        tls3->end = (char *)(uint64_t)&cur3->next;
     }
 
     hkOstream_dtor_aeed0(&writer.vftable);
     buf.size = 0;
     if (buf.capacityAndFlags >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_141159c20_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, buf.data, buf.capacityAndFlags & 0x3fffffff);
     }
 }

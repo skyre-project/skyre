@@ -1,5 +1,6 @@
 // name: hkpBvTreeStreamAgent::hkpBvTreeStreamAgent  // src: LE_MAP (??0hkpBvTreeStreamAgent@@IAE@ABVhkpCdBody@@0ABUhkpCollisionInput@@PAVhkpContactMgr@@@Z, matched by the vtables it references: hkpBvTreeStreamAgent)
 // sub_140c7f5e0: hkpBvTreeStreamAgent-style ctor; inits header, sub-object at +0x40, calls sub_140c9caf0, returns this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpAgent1nTrack.h"
 #include "types/hkpBvTreeStreamAgent.h"
 #include <intrin.h>

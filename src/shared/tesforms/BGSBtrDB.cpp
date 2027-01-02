@@ -68,7 +68,6 @@ struct Frame {
 }
 
 // sub_140510660  name: BGSBtrDB::OutputCache  // src: LE_MAP (?OutputCache@BGSBtrDB@@YAXPAVNiBinaryStream@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140510660: cloned from sub_140504d50 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140510660: spills (a1, a2) into a large stack frame and calls sub_140511e10(g_ctx+0x110, &v5) with v5=&v3.
 // static
 // body: MUDCRAB (unmapped/support/Owner510660_510660.cpp)

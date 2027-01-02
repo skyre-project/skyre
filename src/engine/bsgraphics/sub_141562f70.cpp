@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -10,15 +11,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-
-namespace {
-// Struct_141562f70_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141562f70_list {
-    unsigned char _pad_0[0x4];
-    int lock;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141562f70_list) == 0x8, "Struct_141562f70_list layout");
-}
 
 namespace {
 // Struct_141562f70_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,7 +41,7 @@ struct TlsRestore {
 };
 }
 
-extern "C" unsigned int sub_141562f70(Struct_141562f70_list* list /* src: GUESS (low) */, Struct_141562f70_listHead* listHead /* src: GUESS (medium) */, int nodeTag /* src: GUESS (low) */, u64 payload /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_141562f70(clib::BSSpinLock* list /* src: GUESS (low) */, Struct_141562f70_listHead* listHead /* src: GUESS (medium) */, int nodeTag /* src: GUESS (low) */, u64 payload /* src: GUESS (medium) */) {
     unsigned int* tlsState = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedState = *tlsState;  // src: GUESS (medium)
     TlsRestore restore = {tlsState, savedState};  // src: GUESS (low)
@@ -62,7 +54,7 @@ extern "C" unsigned int sub_141562f70(Struct_141562f70_list* list /* src: GUESS 
     } else {
         node = 0;
     }
-    volatile long* spinFlag = (volatile long*)&list->lock;  // src: GUESS (medium)
+    volatile long* spinFlag = (volatile long*)&list->lockCount;  // src: GUESS (medium)
     while (_InterlockedCompareExchange(spinFlag, 1, 0))
         Sleep(0);
     _mm_mfence();

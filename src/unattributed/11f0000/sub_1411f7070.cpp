@@ -10,15 +10,6 @@
 #include "global_names.h"  // global names
 struct MovementControllerAI;
 
-namespace {
-// Struct_1411f7070_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411f7070_self {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411f7070_self) == 0x8, "Struct_1411f7070_self layout");
-}
-
 // Opaque_1411f7070_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f7070_mem;
 
@@ -123,7 +114,7 @@ extern "C" void sub_1411f7070(clib::BSTScatterTableBody* self /* src: GUESS (hig
         self->free = count;
         self->good = count;
     } else {
-        *(uint64_t*)((Struct_1411f7070_self*)self)->unk04 = 0;
+        *(uint64_t*)&self->capacity = 0;
         self->good = 0;
     }
 }

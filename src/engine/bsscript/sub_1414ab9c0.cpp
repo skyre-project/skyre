@@ -1,23 +1,15 @@
 // name: BSScript::Internal::ReadableTypeTable::Init  // src: LE_MAP (?Init@ReadableTypeTable@Internal@BSScript@@QAE_NABVBSStorage@@AAVIVMSaveLoadInterface@3@AAVIVirtualMachine@3@@Z, matched by unique string "Type of variable %s on script %s, which is %s, d...")
 // Loads script object type variable mappings from a save game stream.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/BSMemStorage.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
 #include "types/CompiledScriptStringTable.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1414ab9c0_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414ab9c0_inner {
-    unsigned char _pad_0[0x4];
-    unsigned char capacity[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int goodIndex;                 // 0C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414ab9c0_inner) == 0x10, "Struct_1414ab9c0_inner layout");
-}
 
 namespace {
 // Struct_1414ab9c0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,16 +24,6 @@ static_assert(sizeof(Struct_1414ab9c0_entries) == 0x18, "Struct_1414ab9c0_entrie
 // Opaque_1414ab9c0_tmpAlloc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ab9c0_tmpAlloc;
 
-namespace {
-// Struct_1414ab9c0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ab9c0_bucket {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int foundIndex;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414ab9c0_bucket) == 0x18, "Struct_1414ab9c0_bucket layout");
-}
 
 namespace {
 typedef unsigned long long u64;
@@ -62,7 +44,6 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -222,8 +203,8 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
         table = (u64*)AllocWithHeader(0x30, 8);
         if (table) {
             u64* inner = table + 1;
-            *(u64*)((Struct_1414ab9c0_inner*)inner)->capacity = 0;
-            ((Struct_1414ab9c0_inner*)inner)->goodIndex = 0;
+            *(u64*)&((clib::BSTScatterTableBody*)inner)->capacity = 0;
+            ((clib::BSTScatterTableBody*)inner)->good = 0;
             inner[2] = (u64)g_BSScript_Internal_ReadableTypeTable_data;
             inner[3] = (u64)GetScrapHeap();
             inner[4] = 0;
@@ -354,61 +335,50 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
                     }
 
                     if (hasValidType) {
-                        unsigned int hash;
-                        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)varName.data);
-                        Struct_1414ab9c0_bucket* bucket = nullptr;
-                        if (varMap.entries) {
-                            bucket = (Struct_1414ab9c0_bucket*)(varMap.entries + 0x18ULL * (hash & (varMap.cap - 1)));
-                            if (bucket->next) {
-                                while ((char*)bucket->key != varName.data) {
-                                    bucket = (Struct_1414ab9c0_bucket*)bucket->next;
-                                    if ((char**)bucket == (char**)varMap.sentinel)
-                                        goto not_found;
-                                }
-                                unsigned int foundIdx = bucket->foundIndex;
-                                s64 parsedType = 0;
-                                if (BSScript_StringAsType((long long*)&varTypeName.data, arVM, &parsedType)) {
-                                    u64 dummySlot;
-                                    uint64_t* actualType = (uint64_t*)sub_141491fc0(
-                                        (void*)typeInfo.ptr,
-                                        &dummySlot,
-                                        (unsigned long long*)&varName.data,
-                                        true);
-                                    bool typeMatches = (parsedType == (long long)*actualType);
-                                    if (!typeMatches) {
-                                        char buf[1024];
-                                        crt_sprintf_s_18990(
-                                            buf,
-                                            0x400,
-                                            "Type of variable %s on script %s, which is %s, doesn't match the type loaded in the actual object. This variable will be skipped.",
-                                            varName.data,
-                                            typeName.data,
-                                            varTypeName.data);
-                                        (*(void(__fastcall**)(void*, char*, u64))(*(u64*)arVM + 0x18))(arVM, buf, 1);
-                                    }
-                                    if (typeMatches) {
-                                        Functor fn(&varIndices.alloc);
-                                        unsigned int slot = BSTArrayBase_AddUninitialized(&varIndices.size, (IAllocatorFunctor*)&fn, varIndices.alloc.cap, 4);
-                                        if (slot != 0xFFFFFFFF)
-                                            varIndices.alloc.data[slot] = foundIdx;
-                                        goto next_var;
-                                    }
-                                    goto push_invalid;
-                                } else {
+                        unsigned int foundIdx;
+                        if (hash_map::TableOf<hash_map::StringKey, uint32_t>(varMap).Find(*(const hash_map::StringKey*)&varName.data, foundIdx)) {
+                            s64 parsedType = 0;
+                            if (BSScript_StringAsType((long long*)&varTypeName.data, arVM, &parsedType)) {
+                                u64 dummySlot;
+                                uint64_t* actualType = (uint64_t*)sub_141491fc0(
+                                    (void*)typeInfo.ptr,
+                                    &dummySlot,
+                                    (unsigned long long*)&varName.data,
+                                    true);
+                                bool typeMatches = (parsedType == (long long)*actualType);
+                                if (!typeMatches) {
                                     char buf[1024];
                                     crt_sprintf_s_18990(
                                         buf,
                                         0x400,
-                                        "Variable %s on script %s has an invalid type %s loaded from save. This variable will be skipped.",
+                                        "Type of variable %s on script %s, which is %s, doesn't match the type loaded in the actual object. This variable will be skipped.",
                                         varName.data,
                                         typeName.data,
                                         varTypeName.data);
                                     (*(void(__fastcall**)(void*, char*, u64))(*(u64*)arVM + 0x18))(arVM, buf, 1);
-                                    goto push_invalid;
                                 }
+                                if (typeMatches) {
+                                    Functor fn(&varIndices.alloc);
+                                    unsigned int slot = BSTArrayBase_AddUninitialized(&varIndices.size, (IAllocatorFunctor*)&fn, varIndices.alloc.cap, 4);
+                                    if (slot != 0xFFFFFFFF)
+                                        varIndices.alloc.data[slot] = foundIdx;
+                                    goto next_var;
+                                }
+                                goto push_invalid;
+                            } else {
+                                char buf[1024];
+                                crt_sprintf_s_18990(
+                                    buf,
+                                    0x400,
+                                    "Variable %s on script %s has an invalid type %s loaded from save. This variable will be skipped.",
+                                    varName.data,
+                                    typeName.data,
+                                    varTypeName.data);
+                                (*(void(__fastcall**)(void*, char*, u64))(*(u64*)arVM + 0x18))(arVM, buf, 1);
+                                goto push_invalid;
                             }
                         }
-                    not_found: {
+                    {
                         char buf[1024];
                         crt_sprintf_s_18990(
                             buf,

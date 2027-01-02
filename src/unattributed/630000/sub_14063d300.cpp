@@ -1,6 +1,7 @@
 // name: AppResourceCaching::`anonymous namespace'::Manager::FlushTask  // src: FO4_PDB (AppResourceCaching::`anonymous namespace'::Manager::FlushTask, exact hash of the masked bytes, unique on both sides)
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include <intrin.h>
 // sub_14063d300: conditional teardown of two pointer-array members (+0x48, +0x78) and a refcounted slot (+0x110) on the object at a1.
 #include <windows.h>
@@ -23,16 +24,6 @@ struct Struct_14063d300_items_2 {
     unsigned char mappedValue[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063d300_items_2) == 0x10, "Struct_14063d300_items_2 layout");
-}
-
-namespace {
-// Struct_14063d300_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14063d300_slot {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14063d300_slot) == 0x10, "Struct_14063d300_slot layout");
 }
 
 namespace {
@@ -89,7 +80,7 @@ extern "C" void sub_14063d300(Struct_14063d300_self* self /* src: GUESS (high) *
     char* handle = 0;  // src: GUESS (low) out-param filled by sub_140ed79d0
     BSResource_GetCacheDrive(&handle);
     BSResource_CacheDrive_RegisterTask(handle, (char*)&self->task, flags);
-    Struct_14063d300_slot* slot = (Struct_14063d300_slot*)self->task;  // src: GUESS (medium) refcounted object
+    CountedObject* slot = (CountedObject*)self->task;  // src: GUESS (medium) refcounted object
     if (slot) {
         self->task = 0;
         // Release the slot; the last reference triggers its destructor vcall.

@@ -13,6 +13,9 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESForm;
+struct TESObjectREFR;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__ActorEquipArguments;
 
 struct _A0x025735f6__ActorEquipArguments_vtbl {
@@ -28,12 +31,12 @@ struct _A0x025735f6__ActorEquipArguments : public BSScript__IFunctionArguments {
 
     // flat union member was: const _A0x025735f6__ActorEquipArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* baseObject;                         // 08  // src: GUESS (confidence: high) (the sender passes the form of the equipped base object)
-    void* objectRef;                          // 10  // src: GUESS (confidence: high) (the sender passes the equipped object's reference)
-    void* unk18;                              // 18
+    TESForm* baseObject;                      // 08  // src: GUESS (confidence: high) (the sender passes the form of the equipped base object)
+    TESObjectREFR* objectRef;                 // 10  // src: GUESS (confidence: high) (the sender passes the equipped object's reference)
+    BSScript__IVirtualMachine* virtualMachine;// 18  // src: GUESS (confidence: high) (passed on as the virtual machine when the variables of objects are made)
 };
 
 static_assert(sizeof(_A0x025735f6__ActorEquipArguments) == 0x20, "_A0x025735f6__ActorEquipArguments layout");
 static_assert(offsetof(_A0x025735f6__ActorEquipArguments, baseObject) == 0x08, "_A0x025735f6__ActorEquipArguments layout");
 static_assert(offsetof(_A0x025735f6__ActorEquipArguments, objectRef) == 0x10, "_A0x025735f6__ActorEquipArguments layout");
-static_assert(offsetof(_A0x025735f6__ActorEquipArguments, unk18) == 0x18, "_A0x025735f6__ActorEquipArguments layout");
+static_assert(offsetof(_A0x025735f6__ActorEquipArguments, virtualMachine) == 0x18, "_A0x025735f6__ActorEquipArguments layout");

@@ -1,6 +1,7 @@
 // LipSynchAnimDB: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LipSynchAnimDB.h
 #include "types/LipSynchAnimDB.h"
+#include "types/BSResourceEntry.h"
 #include "types/EntryDB.h"
 #include "global_names.h"  // global names
 extern "C" EntryDB* DAT_1431a4300;
@@ -24,10 +25,6 @@ struct Struct_140242910_managerB {
 };
 static_assert(sizeof(Struct_140242910_managerB) == 0xD8, "Struct_140242910_managerB layout");
 }
-// Opaque_140242910_outA: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140242910_outA;
-// Opaque_140242910_outB: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140242910_outB;
 extern "C" void BSResource_FileID_ctor_d3d40(void*, unsigned, int);
 extern "C" bool BSResource_GlobalTree_GetOrLoadEntry(void*, void*, void*, char);
 extern "C" unsigned int sub_1402474c0(void*, const char*, void*, void*, int, void*);
@@ -66,7 +63,7 @@ int LipSynchAnimDB::Request(unsigned* keyIds /* src: GUESS (low) */, void* ctx /
     if (bEnableLipLookup) {
         Key12 keyA;  // src: GUESS (medium)
         char resultBufA[8];  // src: GUESS (medium)
-        Opaque_140242910_outA* outA;  // src: GUESS (medium)
+        BSResourceEntry* outA;  // src: GUESS (medium)
         unsigned valueA = keyIds[2];  // src: GUESS (medium)
         BSResource_FileID_ctor_d3d40(&keyA, keyIds[0], (*(int*)&g_LipSynchAnimDB_int));
         Struct_140242910_manager* manager = (Struct_140242910_manager*)(*(char**)&BSResource_EntryDB_LipSynchAnim_pInstance);  // src: GUESS (medium)
@@ -81,7 +78,7 @@ int LipSynchAnimDB::Request(unsigned* keyIds /* src: GUESS (low) */, void* ctx /
     }
     Key12 keyB;  // src: GUESS (medium)
     char resultBufB[8];  // src: GUESS (medium)
-    Opaque_140242910_outB* outB;  // src: GUESS (medium)
+    BSResourceEntry* outB;  // src: GUESS (medium)
     unsigned valueB = keyIds[2];  // src: GUESS (medium)
     BSResource_FileID_ctor_d3d40(&keyB, keyIds[0], (*(int*)&g_LipSynchAnimDB_int_2));
     Struct_140242910_managerB* managerB = (Struct_140242910_managerB*)(*(char**)&BSResource_EntryDB_LipSynchAnim_pInstance);  // src: GUESS (medium)

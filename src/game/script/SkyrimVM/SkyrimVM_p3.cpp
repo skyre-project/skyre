@@ -5,6 +5,9 @@
 #include "module_tls.h"
 #include "polymorphic_object.h"
 #include "types/SkyrimVM.h"
+#include "types/TaskQueueInterface.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
+#include "types/BSStorage.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -18,6 +21,7 @@
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "types/BSScript__IVMSaveLoadInterface.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
@@ -68,24 +72,6 @@ static_assert(sizeof(Struct_1409d9120_vtbl) == 0x160, "Struct_1409d9120_vtbl lay
 }
 
 namespace {
-// Struct_1409d8440_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d8440_lockWord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d8440_lockWord) == 0x8, "Struct_1409d8440_lockWord layout");
-}
-
-namespace {
-// Struct_1409d8e40_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d8e40_lockPtr {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d8e40_lockPtr) == 0x8, "Struct_1409d8e40_lockPtr layout");
-}
-
-namespace {
 // Struct_1409d92a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d92a0_entry {
     unsigned char _pad_0[0x8];
@@ -93,33 +79,6 @@ struct Struct_1409d92a0_entry {
     unsigned int timeoutMs;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409d92a0_entry) == 0x10, "Struct_1409d92a0_entry layout");
-}
-
-namespace {
-// Struct_1409d92a0_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d92a0_lockWord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d92a0_lockWord) == 0x8, "Struct_1409d92a0_lockWord layout");
-}
-
-namespace {
-// Struct_1409da960_recLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409da960_recLock {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409da960_recLock) == 0x8, "Struct_1409da960_recLock layout");
-}
-
-namespace {
-// Struct_1409daf60_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409daf60_lockWord {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409daf60_lockWord) == 0x8, "Struct_1409daf60_lockWord layout");
 }
 
 namespace {
@@ -149,9 +108,6 @@ struct Opaque_1409d8e40_noneVariable;
 
 // Opaque_1409d9120_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d9120_ctx;
-
-// Opaque_1409d92a0_found: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409d92a0_found;
 
 // Opaque_1409d92a0_sinkField: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d92a0_sinkField;
@@ -502,19 +458,7 @@ struct LockGuard_1409da150 {
     }
 };
 
-struct HashEntry {
-    uint64_t key;
-    HashEntry* next;
-};
 
-}
-namespace {
-// Struct_1409da3a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409da3a0_node {
-    long long handle;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409da3a0_node) == 0x10, "Struct_1409da3a0_node layout");
 }
 namespace {
 struct SpinLockGuard_1409da3a0 {
@@ -780,14 +724,6 @@ struct SingleActorArg : BaseArg {
     __forceinline SingleActorArg(const ActorPtr& a, void* m) : BaseArg(vtbl_141991b58), actor(a), vm(m) {}
 };
 }
-namespace {
-// Struct_1409e1720_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409e1720_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409e1720_form) == 0x1B, "Struct_1409e1720_form layout");
-}
 extern "C" char vtbl_1419922b8[];
 extern "C" void BSFixedString_Release_On_adce0();  // 1417adce0
 // 1417adce0
@@ -1030,45 +966,8 @@ struct Struct_1409e4ff0_unk00 {
 static_assert(sizeof(Struct_1409e4ff0_unk00) == 0x30, "Struct_1409e4ff0_unk00 layout");
 }
 namespace {
-// Struct_1409e4ff0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e4ff0_lock {
-    int ownerThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e4ff0_lock) == 0x8, "Struct_1409e4ff0_lock layout");
-}
-namespace {
-// Struct_1409e4ff0_serializer: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
-struct Struct_1409e4ff0_serializer {
-    unsigned char _pad_0[0x8908];
-    unsigned char userLogMapLock[0x10];        // 8908  src: SHAPE (embedded object: address only)
-    unsigned char stringTable[0x4];         // 8918  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned int capacity;               // 891C  src: GUESS (medium)
-    unsigned int freeCount;               // 8920  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e4ff0_serializer) == 0x8924, "Struct_1409e4ff0_serializer layout");
-}
-namespace {
-// Struct_1409e4ff0_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e4ff0_buffer {
-    unsigned char _pad_0[0x10];
-    void* writePos;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e4ff0_buffer) == 0x18, "Struct_1409e4ff0_buffer layout");
-}
-namespace {
 // Struct_1409e4ff0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSStorage at the same offsets
-struct Struct_1409e4ff0_stream {
-    Struct_1409e4ff0_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    char swapBytes;  // 0C
-    unsigned char _pad_D[0x3];
-    Struct_1409e4ff0_buffer* streamBuffer;     // 10
-    char useStreamBuffer;                         // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_1409e4ff0_stream) == 0x20, "Struct_1409e4ff0_stream layout");
 }
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" unsigned int sub_1409eb170(void* self, void* p);
@@ -1108,15 +1007,6 @@ struct Struct_1409e6b70_vm {
     unsigned char allocator[0x7];  // 8979  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e6b70_vm) == 0x8980, "Struct_1409e6b70_vm layout");
-}
-namespace {
-// Struct_1409e6b70_set1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409e6b70_set1 {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e6b70_set1) == 0xC, "Struct_1409e6b70_set1 layout");
 }
 extern "C" bool SkyrimScript_ReadFormIDFromSave(BSMemStorage* a1, int* a2);  // 1409cfa00
 extern "C" void* sub_1409f1130(void* a1, unsigned int count);
@@ -1205,7 +1095,7 @@ __forceinline bool ReadU32(char* stream, volatile unsigned* outVal) {
 // sub_1409d8440: lock-guarded slot swap + release, then conditional sub_1409e7df0 call with fallback float
 long long SkyrimVM::DispatchRenderSafeCalls(float seconds /* src: GUESS (low) */) {
     SKD_FN(1409d8440);
-    Struct_1409d8440_lockWord* lockWord = (Struct_1409d8440_lockWord*)&this->renderSafeQueueLock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockWord = &this->renderSafeQueueLock;  // src: GUESS (medium)
     float t = seconds;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lockWord, 0u);
     // swap the post-render queue slot pair under the lock
@@ -1390,7 +1280,7 @@ __int64 SkyrimVM::WaitRealTime(float timeoutSeconds /* src: GUESS (medium) */, u
     int totalTimeoutMs = clampedMs + (int)SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (low)
     // Per-thread TLS block; the tag slot at +0x768 is saved and restored around the call.
     TagScope_1409d8e40 tag(&tls_memContext, 0x14);
-    Struct_1409d8e40_lockPtr* lockPtr = (Struct_1409d8e40_lockPtr*)&this->queuedWaitEventLock;  // src: GUESS (medium) (recursive lock, owner at +0 and count at +4)
+    clib::BSSpinLock* lockPtr = &this->queuedWaitEventLock;  // src: GUESS (medium) (recursive lock, owner at +0 and count at +4)
     BSRecursiveLock_Lock((unsigned*)lockPtr, 0);
     Args args;
     args.timeoutMs = totalTimeoutMs;
@@ -1464,7 +1354,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
     TagScope_1409d92a0 scope(tagBlock);
     unsigned int oldTag = scope.old;  // src: GUESS (medium) -- restored on exit
 
-    Struct_1409d92a0_lockWord* lockWord = (Struct_1409d92a0_lockWord*)&this->queuedOnUpdateEventLock;  // src: GUESS (high) -- per-VM spin lock
+    clib::BSSpinLock* lockWord = &this->queuedOnUpdateEventLock;  // src: GUESS (high) -- per-VM spin lock
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
 
     Arr* arr = (Arr*)&this->queuedOnUpdateEvents;  // src: GUESS (high) -- entry array
@@ -1483,7 +1373,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
                 break;
             }
         }
-        Opaque_1409d92a0_found* found = (Opaque_1409d92a0_found*)arr->data[matchIdx];  // src: GUESS (medium)
+        TaskQueueInterface* found = (TaskQueueInterface*)arr->data[matchIdx];  // src: GUESS (medium)
         if (found) {
             entry = (Struct_1409d92a0_entry*)found;
             _InterlockedIncrement((volatile long*)found);
@@ -1673,33 +1563,12 @@ void SkyrimVM::RemoveEntriesByKey(uint64_t key /* src: GUESS (medium) */) {
 void SkyrimVM::RegisterEventKey(long long key /* src: GUESS (medium) */) {
     SKD_FN(1409da150);
     LockGuard_1409da150 lock((SpinLock_1409da150*)&this->registeredSleepEventsLock);  // src: GUESS (medium)
-
-    unsigned hash = 0;  // src: GUESS (medium)
-    // CRC32Calculator::SizeOf64 per known-name list: hashes the key into hash
-    BSCRC32_CRC_8Bytes(&hash, key);
-
-    HashEntry* table = (HashEntry*)this->registeredSleepEvents.entries;  // src: GUESS (medium)
-    if (table) {
-        uint32_t mask = this->registeredSleepEvents.capacity - 1;  // src: GUESS (medium)
-        HashEntry* entry = &table[hash & mask];  // src: GUESS (medium)
-        if (entry->next != nullptr) {
-            HashEntry* sentinel = (HashEntry*)(*(clib::BSTScatterTable*)&this->hasUpdated).entries;  // src: GUESS (medium)
-            while (entry->key != (uint64_t)key) {
-                entry = entry->next;
-                if (entry == sentinel)
-                    goto not_found;
-            }
-            return;
-        }
+    if (!hash_map::TableOf<uint64_t, hash_map::Nothing>(this->registeredSleepEvents).Contains((uint64_t)key)) {
+        AutoMemContext tag(MC_VM_SYSTEM);
+        BSTScatterTable_Insert_4f8c0((long long)(SCATTER_BODY(&this->registeredSleepEvents)), &key);
+        BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;
+        subObj->PersistHandle(key);
     }
-
-not_found: {
-    // Scoped TLS tag so the insert below is attributed to this path
-    AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (medium)
-    BSTScatterTable_Insert_4f8c0((long long)(SCATTER_BODY(&this->registeredSleepEvents)), &key);
-    BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (medium)
-    subObj->PersistHandle(key);
-}
 }
 
 // sub_1409da3a0  name: SkyrimVM::RegisterStatsEvent  // src: GUESS (confidence: medium) (hash-set lookup on registeredStatsEvents, inserts the handle if absent, then notifies a virtual call)
@@ -1708,22 +1577,10 @@ void SkyrimVM::RegisterStatsEvent(long long handle /* src: GUESS (medium) */) {
     SKD_FN(1409da3a0);
     // Guard the table under the lock at +0x7A0 for the whole lookup and insert
     SpinLockGuard_1409da3a0 guard((unsigned*)&this->registeredStatsEventsLock);  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, handle);
-    long long* entries = (long long*)this->registeredStatsEvents.entries;  // src: GUESS (medium)
-    if (entries) {
-        unsigned mask = this->registeredStatsEvents.capacity - 1;  // src: GUESS (medium)
-        Struct_1409da3a0_node* node = (Struct_1409da3a0_node*)(entries + 2ULL * (hash & mask));  // src: GUESS (medium)
-        if (node->next) {
-            while (node->handle != handle) {
-                node = (Struct_1409da3a0_node*)node->next;
-                if (node == this->registeredStatsEvents.sentinel)
-                    goto insert_item;
-            }
-            return;
-        }
+    if (hash_map::TableOf<hash_map::StringKey, hash_map::Nothing>(this->registeredStatsEvents).Contains(*(const hash_map::StringKey*)&handle)) {
+        return;
     }
-insert_item: {
+{
     AutoMemContext tagScope(MC_VM_SYSTEM);  // src: GUESS (low)
     BSTScatterTable_Insert_4f8c0((long long)(SCATTER_BODY(&this->registeredStatsEvents)), &handle);
     BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (low)
@@ -1797,15 +1654,15 @@ void SkyrimVM::IndexFormByKey(unsigned long long key /* src: GUESS (low) */, TES
 // Forgets the inventory event filter of an object: takes its key out of the map at this+0x8958, under the recursive lock at this+0x8950.
 unsigned long SkyrimVM::ReleaseRecursiveLock_1409da960(unsigned long long key /* src: GUESS (high) (what is erased) */) {
     SKD_FN(1409da960);
-    Struct_1409da960_recLock* recLock = (Struct_1409da960_recLock*)&this->InventoryEventFilterMapLock;  // src: GUESS (high) recursive lock at +0x8950, not a header member
+    clib::BSSpinLock* recLock = &this->InventoryEventFilterMapLock;  // src: GUESS (high) recursive lock at +0x8950, not a header member
     BSRecursiveLock_Lock((unsigned*)recLock, 0);
     BSTCRC32Map_Erase(&this->InventoryEventFilterMap, &key);
     DWORD result = 0;
     if (recLock) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if ((DWORD)recLock->owningThread == result) {
-            if ((DWORD)recLock->lockCount == 1) {
+        if (recLock->owningThread == result) {
+            if (recLock->lockCount == 1) {
                 recLock->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange(&recLock->lockCount, 0, 1);
@@ -1881,7 +1738,7 @@ unsigned long SkyrimVM::Freeze(unsigned char flag /* src: GUESS (medium) */) {
 __int64 SkyrimVM::IsFrozen() {
     SKD_FN(1409daf60);
     // Lock word sits at +0x688, inside currentVMTimeLock (0x684).
-    Struct_1409daf60_lockWord* lockWord = (Struct_1409daf60_lockWord*)&this->frozenLock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockWord = &this->frozenLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     // Byte read at +0x690 (currentVMMenuModeTime) is captured before the lock is released.
     unsigned char savedByte = *(&this->isFrozen);  // src: GUESS (low)
@@ -2086,7 +1943,7 @@ void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, ch
 // sub_1409e1720: dispatches OnVampirismStateChanged Papyrus event with SingleSimpleArgument<bool>
 void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* src: GUESS (low) */) {
     SKD_FN(1409e1720);
-    Struct_1409e1720_form* form /* src: GUESS (medium) */ = (Struct_1409e1720_form*)form__p;
+    TESForm* form /* src: GUESS (medium) */ = (TESForm*)form__p;
     static StaticFixedName onVampirismStateChanged("OnVampirismStateChanged");
 
     AutoMemContext tag(MC_VM_SYSTEM);  // src: GUESS (low) scoped TLS alloc tag for the event dispatch
@@ -2407,13 +2264,12 @@ unsigned char SkyrimVM::FindMatchingRef(long long key /* src: GUESS (low) */, in
 // Locked 4-byte stream write (optional byteswap, direct-buffer or vcall fallback), then lock release.
 bool SkyrimVM::WriteBlockSize(void* stream__p) {
     SKD_FN(1409e4ff0);
-    Struct_1409e4ff0_serializer* serializer /* src: GUESS (low) */ = (Struct_1409e4ff0_serializer*)this;
-    Struct_1409e4ff0_stream* stream /* src: GUESS (low) */ = (Struct_1409e4ff0_stream*)stream__p;
-    Struct_1409e4ff0_lock* lock = (Struct_1409e4ff0_lock*)&serializer->userLogMapLock;  // src: GUESS (medium)
-    char* lockAcquire = (char*)&serializer->userLogMapLock;  // src: GUESS (medium)
+    BSStorage* stream /* src: GUESS (low) */ = (BSStorage*)stream__p;
+    clib::BSSpinLock* lock = &this->userLogMapLock;  // src: GUESS (medium)
+    char* lockAcquire = (char*)&this->userLogMapLock;  // src: GUESS (medium)
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(lockAcquire, 0);
-    char* stringRecords = (char*)&serializer->stringTable;  // src: GUESS (low)
-    unsigned int blockSize = serializer->capacity - serializer->freeCount;  // src: GUESS (medium)
+    char* stringRecords = (char*)&this->userLogMap.pad08;  // src: GUESS (low)
+    unsigned int blockSize = this->userLogMap.capacity - this->userLogMap.free;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x28..0x38 {flagRecord +0x0, streamRef +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v11[0x8 + 0x10];
     using slf_v11_t0 = unsigned char[8];
@@ -2428,7 +2284,7 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
     if (stream->swapBytes) {
         // stream requests big-endian block sizes
         blockSize = _byteswap_ulong(blockSize);
-        lock = (Struct_1409e4ff0_lock*)lockAcquire;
+        lock = (clib::BSSpinLock*)lockAcquire;
     }
     if (stream->useStreamBuffer && stream->streamBuffer) {
         // direct buffer path: write the size without a virtual call
@@ -2436,12 +2292,12 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
         ok = writeResult == 0;
         if (writeResult)
             goto LABEL_9;
-        Struct_1409e4ff0_buffer* buffer = stream->streamBuffer;  // src: GUESS (medium)
-        *(unsigned int*)buffer->writePos = blockSize;
-        *(unsigned long long*)&buffer->writePos += 4;
+        BSStorageDefs__StreamBuffer* buffer = stream->streamBuffer;  // src: GUESS (medium)
+        *(unsigned int*)buffer->head = blockSize;
+        *(unsigned long long*)&buffer->head += 4;
     } else {
         // fallback: stream's own write vcall
-        writeResult = (*(int (**)(void*, unsigned long long, unsigned int*))(stream->vtbl)->unk28)(stream, 4, &blockSize);
+        writeResult = (*(int (**)(void*, unsigned long long, unsigned int*))((*(Struct_1409e4ff0_unk00 **)stream))->unk28)(stream, 4, &blockSize);
     }
     ok = writeResult == 0;
 LABEL_9:
@@ -2454,9 +2310,9 @@ LABEL_9:
     }
     if (lock) {
         _mm_lfence();
-        if (lock->ownerThread == (int)GetCurrentThreadId()) {
+        if (lock->owningThread == (int)GetCurrentThreadId()) {
             if (lock->lockCount == 1) {
-                lock->ownerThread = 0;
+                lock->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
                 return result;
@@ -2607,8 +2463,8 @@ bool SkyrimVM::LoadEntryMap(BSScript__IHandleReaderWriter* loader /* src: GUESS 
                             if (!ok)
                                 break;
                         }
-                        if (ok && (((Struct_1409e6b70_set1*)raw->set1)->capacity != ((Struct_1409e6b70_set1*)raw->set1)->freeCount ||
-                                   ((Struct_1409e6b70_set1*)raw->set2)->capacity != ((Struct_1409e6b70_set1*)raw->set2)->freeCount)) {
+                        if (ok && (((clib::BSTScatterTableBody*)raw->set1)->capacity != ((clib::BSTScatterTableBody*)raw->set1)->free ||
+                                   ((clib::BSTScatterTableBody*)raw->set2)->capacity != ((clib::BSTScatterTableBody*)raw->set2)->free)) {
                             BSScatterTable_Insert_ebc00((char*)SCATTER_BODY(&this->InventoryEventFilterMap), &key, (volatile long**)&node.ptr);
                         }
                     }

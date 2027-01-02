@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Hash-table lookup/insert on 4-byte key (a2) with value record (a3); falls back to sub_140e17a90 on miss.
 #include "types/Struct_140e18470.h"
+#include "types/GHashSetBase__TableType.h"
 #include <windows.h>
 
 namespace {
@@ -16,15 +17,6 @@ namespace {
 struct Struct_140e1f0f0_tableData_el {
     unsigned char unk00[0x28];  // 00
 };
-}
-
-namespace {
-// Struct_140e1f0f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e1f0f0_v8 {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e1f0f0_v8) == 0x10, "Struct_140e1f0f0_v8 layout");
 }
 
 namespace {
@@ -73,11 +65,11 @@ extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigne
     __int64 secondByte = keyBytes[1];
     __int64 firstByte = *keyBytes;
     keyValuePair[0] = (__int64)keyBytes;
-    Struct_140e1f0f0_v8* tableData = (Struct_140e1f0f0_v8*)*object;
+    GHashSetBase__TableType* tableData = (GHashSetBase__TableType*)*object;
     __int64 hashValue = firstByte + 0x1003FLL * (secondByte + 0x1003FLL * highHash) - 0x476F700348970FFBLL;
     if (!tableData)
         return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, hashValue);
-    __int64 naturalIndex = hashValue & tableData->sizeMask;
+    __int64 naturalIndex = hashValue & tableData->SizeMask;
     __int64 unk00 = naturalIndex;
     __int64 wordIndex = naturalIndex + 4 * naturalIndex + 2;
     bool isEmptySlot = *(__int64*)&((Struct_140e1f0f0_tableData_el_2*)tableData)[wordIndex].nextInChain == (__int64)0xFFFFFFFFFFFFFFFELL;

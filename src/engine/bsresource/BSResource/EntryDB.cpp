@@ -99,15 +99,6 @@ static_assert(sizeof(Struct_140507350_self_v) == 0x240, "Struct_140507350_self_v
 }
 
 namespace {
-// Struct_14051e710_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14051e710_self_2 {
-    unsigned char _pad_0[0xD0];
-    unsigned char asyncRequestManager[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14051e710_self_2) == 0xD8, "Struct_14051e710_self_2 layout");
-}
-
-namespace {
 // Struct_1402460f0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402460f0_base {
     unsigned char _pad_0[0x60];
@@ -144,15 +135,6 @@ static_assert(sizeof(Struct_140fd8740_self) == 0x118, "Struct_140fd8740_self lay
 }
 
 namespace {
-// Struct_1402454a0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402454a0_base_2 {
-    unsigned char _pad_0[0x130];
-    unsigned char loadQueues[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402454a0_base_2) == 0x138, "Struct_1402454a0_base_2 layout");
-}
-
-namespace {
 // Struct_140245b00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140245b00_this {
     unsigned char _pad_0[0x138];
@@ -160,15 +142,6 @@ struct Struct_140245b00_this {
     unsigned char unk238[0x8];          // 238  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140245b00_this) == 0x240, "Struct_140245b00_this layout");
-}
-
-namespace {
-// Struct_1402460f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402460f0_this {
-    unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402460f0_this) == 0xD8, "Struct_1402460f0_this layout");
 }
 
 namespace {
@@ -190,15 +163,6 @@ struct Struct_14042b4e0_base_2 {
     unsigned char slotTails[0x8];          // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042b4e0_base_2) == 0x148, "Struct_14042b4e0_base_2 layout");
-}
-
-namespace {
-// Struct_140509890_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140509890_this {
-    unsigned char _pad_0[0x110];
-    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140509890_this) == 0x118, "Struct_140509890_this layout");
 }
 
 namespace {
@@ -256,16 +220,6 @@ struct Struct_14042b4e0_base {
     unsigned char requestPool[0x8];          // 238  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042b4e0_base) == 0x240, "Struct_14042b4e0_base layout");
-}
-
-namespace {
-// Struct_14042b680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14042b680_self {
-    unsigned char _pad_0[0xD0];
-    unsigned char taskQueue[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char loadQueueCursor[0x8];          // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14042b680_self) == 0x1F8, "Struct_14042b680_self layout");
 }
 
 namespace {
@@ -587,7 +541,6 @@ struct Guard_140fd8740 {
 }
 
 // sub_1402454a0  name: BSResource::EntryDB<LipSynchAnimDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
-// sub_1402454a0: cloned from sub_141175520 (same instruction shape; address references re-pointed by shapeclone.py)
 // Lock-free bucketed drain of 8 slots, then final cleanup; returns self.
 EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1402454a0);
@@ -604,7 +557,7 @@ EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) 
         } while (headSigned != _InterlockedCompareExchange((long*)&base->bucketIndex, (bucketIndex + 1) & 7, headSigned));
         unsigned long long bucketOffset = (unsigned long long)bucketIndex * 3;  // src: GUESS (low) 24-byte bucket stride
         Struct_1402454a0_item* item = 0;  // src: GUESS (medium) dequeued node
-        Struct_1402454a0_bucket* bucket = (Struct_1402454a0_bucket*)&((Struct_1402454a0_unk130_el*)(((Struct_1402454a0_base_2*)base)->loadQueues))[bucketOffset];  // src: GUESS (medium) bucket spinlock and queue head
+        Struct_1402454a0_bucket* bucket = (Struct_1402454a0_bucket*)&((Struct_1402454a0_unk130_el*)(&((EntryDB*)base)->loadQueues))[bucketOffset];  // src: GUESS (medium) bucket spinlock and queue head
         unsigned long long* queueHead = (unsigned long long*)&bucket->head;  // src: GUESS (medium) queue head link
         for (;;) {
             while (_InterlockedCompareExchange((long*)bucket, 1, 0))
@@ -908,7 +861,7 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) 
 // Destructor / deleting destructor for queued task manager (drains 8 queues)
 EntryDB* EntryDB::DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14042b680);
-    Struct_14042b680_self* self /* src: GUESS (high) */ = (Struct_14042b680_self*)this;
+    EntryDB* self /* src: GUESS (high) */ = this;
     *(uint64_t*)self = (uint64_t)BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_vftable;
     {
         BaseGuard bg{(void**)self};
@@ -962,7 +915,7 @@ EntryDB* EntryDB::DeletingDtor_14042b680(unsigned int deleteFlags /* src: GUESS 
     }
     if (deleteFlags & 1)
         operator_delete_sized(self, 0x3250);
-    return (EntryDB*)self;
+    return self;
 }
 
 // sub_14042c220  name: BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::CancelLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
@@ -1037,7 +990,6 @@ struct DrainArgs {
 }
 
 // sub_14042d040  name: BSResource::EntryDB<BSFaceGenDB::FG::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-// sub_14042d040: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14042d040: a1 += 0xd0; pair={a1,a2}; sub_140429e50(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_42d040.cpp)
 unsigned int EntryDB::DoFlushLoads_14042d040(void* arg /* src: GUESS (low) */) {
@@ -1072,13 +1024,12 @@ unsigned int EntryDB::CountMatchingEntries(void* arg /* src: GUESS (low) */) {
 // sub_14042d470: stores a1+0xd0 in a local and calls sub_140429970(a1+0x1f8, &local).
 void EntryDB::FlushReleases_DBTraits() {
     SKD_FN(14042d470);
-    Struct_14042d470_base* base = (Struct_14042d470_base*)((Struct_1402460f0_this*)this)->unkD0;  // src: GUESS (medium)
+    Struct_14042d470_base* base = (Struct_14042d470_base*)this->taskQueue;  // src: GUESS (medium)
     Table* tab = (Table*)base;  // src: GUESS (medium)
     BSResource_RetireQueue_Drain(&base->releaseQueue, (void**)&tab);  // RetireQueue::Drain; queue sits at self+0x1f8
 }
 
 // sub_140507350  name: BSResource::EntryDB<BGSBtoDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
-// sub_140507350: cloned from sub_140512df0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains 8 lock-protected free-list buckets, runs teardown callees, optionally calls sub_1415a743c (flag bit 0).
 long long* EntryDB::DeletingDtor_140507350(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140507350);
@@ -1202,7 +1153,6 @@ void EntryDB::CancelLoads_1405079f0() {
 }
 
 // sub_140508150  name: BSResource::EntryDB<BGSBtoDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x3 of BSResource::IEntryDB; the LE vtable of the class has 13 slots, here 6; between two slots with known names the same number is open, and this is the function there)
-// sub_140508150: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140508150: a1 += 0xd0; pair={a1,a2}; sub_140506a30(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_508150.cpp)
 unsigned int EntryDB::DispatchToSubobject(void* payload /* src: GUESS (low) */) {
@@ -1273,7 +1223,7 @@ __int64 EntryDB::InsertEntry(void* key /* src: GUESS (medium) */, void* value /*
     SKD_FN(140509890);
     EntryRecordPath_140509890 path;
     BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (BSResource__ID*)key, (void**)value);
-    ((EntryTableView_140509890*)((Struct_140509890_this*)this)->entryTable)->Remove(key);
+    ((EntryTableView_140509890*)this->entryTable)->Remove(key);
     return 0;
 }
 
@@ -1329,7 +1279,6 @@ void EntryDB::DrainBucketQueue() {
 }
 
 // sub_14050e2b0  name: BSResource::EntryDB<BGSBttDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-// sub_14050e2b0: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_14050e2b0: a1 += 0xd0; pair={a1,a2}; sub_14050cec0(a1+0x60, pair, retaddr+8); return 0-init dword
 // sub_14050cec0 is BSResourceEntryPool::DrainReleaseSlot (comment only)
 // body: MUDCRAB (unmapped/support/Function_50e2b0.cpp)
@@ -1402,7 +1351,7 @@ long long EntryDB::Remove(void* key /* src: GUESS (medium) */, void* streamOut /
     SKD_FN(14050f180);
     EntryRecordPath_14050f180 path;
     BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (BSResource__ID*)key, (void**)streamOut);
-    ((EntryTableView_14050f180*)((Struct_140509890_this*)this)->entryTable)->Remove(key);
+    ((EntryTableView_14050f180*)this->entryTable)->Remove(key);
     return 0;
 }
 
@@ -1606,7 +1555,7 @@ unsigned long long* EntryDB::DeletingDtor_14051e710(unsigned int flags /* src: G
     } while (slotsLeft);
     BSResource_FlushDeferredBuckets((char*)self, 1);  // BSResource::FlushDeferredBuckets
     g_pBSResource_EntryDB = slotsLeft;
-    BSResource_AsyncRequestManager_dtor(&(*(unsigned char(*)[288])((Struct_14051e710_self_2*)self)->asyncRequestManager));  // ~AsyncRequestManager
+    BSResource_AsyncRequestManager_dtor(&(*(unsigned char(*)[288])self->taskQueue));  // ~AsyncRequestManager
     BSResource_IEntryDB_dtor_cd4c0((void**)self);  // ~IEntryDB
     if (flags & 1)
         operator_delete_sized(self, 0x9a0);  // scalar delete of 0x9a0-byte object
@@ -1835,7 +1784,6 @@ void EntryDB::ProcessBucketedReleaseQueue() {
 }
 
 // sub_140bc7ca0  name: BSResource::EntryDB<BShkbHkxDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-// sub_140bc7ca0: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140bc7ca0: a1 += 0xd0; pair={a1,a2}; sub_140bc5c60(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_bc7ca0.cpp)
 unsigned int EntryDB::DoFlushLoads_140bc7ca0(void* ctx /* src: GUESS (low) */) {
@@ -1924,7 +1872,6 @@ void EntryDB::DrainSlottedFreeLists() {
 }
 
 // sub_140fcaf60  name: BSResource::EntryDB<BSModelDB::DBTraits>::DoFlushLoads  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::IEntryDB; 5 of 5 other sourced functions in this slot have the name)
-// sub_140fcaf60: cloned from sub_14051f270 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140fcaf60: a1 += 0xd0; pair={a1,a2}; sub_140fca1f0(a1+0x60, pair, retaddr+8); return 0-init dword
 // body: MUDCRAB (unmapped/support/Function_fcaf60.cpp)
 unsigned int EntryDB::DoFlushLoads_140fcaf60(void* arg /* src: GUESS (low) */) {

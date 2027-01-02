@@ -5,6 +5,8 @@
 // FLT_MAX disables a test, the second is skipped when it equals the first). The first object passing both tests
 // for which the callback returns true clears *flag and ends the walk with 0; otherwise returns 1.
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
+#include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <float.h>
 #include "skd_ints.h"
@@ -25,34 +27,12 @@ struct Struct_1402ce880_a0 {
 }
 
 namespace {
-// Struct_1402ce880_dist2_o: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1402ce880_dist2_o {
-    unsigned char _pad_0[0x54];
-    float posX;                        // 54  src: GUESS (medium)
-    float posY;                        // 58  src: GUESS (medium)
-    float posZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ce880_dist2_o) == 0x60, "Struct_1402ce880_dist2_o layout");
-}
-
-namespace {
 // Struct_1402ce880_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ce880_cur {
     unsigned char _pad_0[0x8];
     long long next;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ce880_cur) == 0x10, "Struct_1402ce880_cur layout");
-}
-
-namespace {
-// Struct_1402ce880_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402ce880_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402ce880_self) == 0x28, "Struct_1402ce880_self layout");
 }
 
 namespace {
@@ -77,16 +57,16 @@ __forceinline void dropRef(char* o /* src: GUESS (medium) */) {
             ((NiRefObject*)sub)->DeleteThis();
     }
 }
-__forceinline float dist2(Struct_1402ce880_dist2_o* o /* src: GUESS (medium) */, const float* c /* src: GUESS (medium) */) {
-    float dx = o->posX - c[0];  // src: GUESS (high) squared-distance terms
-    float dy = o->posY - c[1];  // src: GUESS (high) squared-distance terms
-    float dz = o->posZ - c[2];  // src: GUESS (high) squared-distance terms
+__forceinline float dist2(TESObjectREFR* o /* src: GUESS (medium) */, const float* c /* src: GUESS (medium) */) {
+    float dx = o->data.location.x - c[0];  // src: GUESS (high) squared-distance terms
+    float dy = o->data.location.y - c[1];  // src: GUESS (high) squared-distance terms
+    float dz = o->data.location.z - c[2];  // src: GUESS (high) squared-distance terms
     return dx * dx + dy * dy + dz * dz;
 }
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1402ce880(Struct_1402ce880_self* self /* src: GUESS (medium) */, char*** ctxp /* src: GUESS (medium) */) {
+extern "C" long long sub_1402ce880(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, char*** ctxp /* src: GUESS (medium) */) {
     const float kMax = FLT_MAX;  // src: GUESS (high) "no test" radius sentinel
     char* base = (char*)self->entries;  // src: GUESS (medium) entry table
     Struct_1402ce880_cur* cur = 0;  // src: GUESS (medium) current entry
@@ -117,7 +97,7 @@ extern "C" long long sub_1402ce880(Struct_1402ce880_self* self /* src: GUESS (me
             if (obj) {
                 float firstRadius = *(float*)ctx->firstRadius;  // src: GUESS (medium) first radius
                 pass = true;
-                if (firstRadius != kMax && dist2((Struct_1402ce880_dist2_o*)obj, (float*)ctx->firstCentre) >= firstRadius * firstRadius)
+                if (firstRadius != kMax && dist2((TESObjectREFR*)obj, (float*)ctx->firstCentre) >= firstRadius * firstRadius)
                     pass = false;
                 if (pass) {
                     float secondRadius = *(float*)ctx->secondRadius;  // src: GUESS (medium) second radius
@@ -125,7 +105,7 @@ extern "C" long long sub_1402ce880(Struct_1402ce880_self* self /* src: GUESS (me
                         const float* firstCentre = (const float*)ctx->firstCentre;  // src: GUESS (medium) first centre
                         const float* secondCentre = (const float*)ctx->secondCentre;  // src: GUESS (medium) second centre
                         if (firstRadius != secondRadius || secondCentre[0] != firstCentre[0] || secondCentre[1] != firstCentre[1] || secondCentre[2] != firstCentre[2]) {
-                            if (dist2((Struct_1402ce880_dist2_o*)obj, secondCentre) >= secondRadius * secondRadius)
+                            if (dist2((TESObjectREFR*)obj, secondCentre) >= secondRadius * secondRadius)
                                 pass = false;
                         }
                     }

@@ -55,7 +55,7 @@ extern "C" bool sub_1412445e0(Struct_1412445e0_query* query /* src: GUESS (mediu
         diff.z = dz;
 
         float distSq = dy * dy + dx * dx + dz * dz;  // src: GUESS (low)
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+        float dist = sqrtf(distSq);  // src: GUESS (medium)
         // Skip the angle math when the target is practically on top of the actor
         if (dist >= 0.1f) {
             targetAngles.z = NiPoint3_GetZAngleFromVector(&diff.x);

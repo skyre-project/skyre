@@ -1,6 +1,7 @@
 // NavMeshSearchMultipleGoals: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshSearchMultipleGoals.h
 #include "types/NavMeshSearchMultipleGoals.h"
+#include "types/NavmeshPathPoint.h"
 #include <windows.h>
 #include "polymorphic_object.h"
 #include "types/NavMeshSearchClosePoint.h"
@@ -76,15 +77,6 @@ struct Struct_1404f0bd0_gm {
     long long triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f0bd0_gm) == 0x30, "Struct_1404f0bd0_gm layout");
-}
-namespace {
-// Struct_1404f0bd0_startLoc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404f0bd0_startLoc {
-    void* navmesh;                        // 00  src: GUESS (medium)
-    unsigned short triangleIndex;               // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1404f0bd0_startLoc) == 0x10, "Struct_1404f0bd0_startLoc layout");
 }
 namespace {
 // Struct_1404f0bd0_startRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -167,7 +159,6 @@ NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::Construct_1404f0b00() {
 }
 
 // sub_1404f0b60  name: NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals  // src: EXE (RTTI NavMeshSearchMultipleGoals; destructor stores vtbl_1418de9f0)
-// NavMeshSearchMultipleGoals::~NavMeshSearchMultipleGoals (sub_1404f0b60)
 void NavMeshSearchMultipleGoals::Destruct() {
     SKD_FN(1404f0b60);
     // reset the vtable to the base class before tearing down members
@@ -182,7 +173,7 @@ void NavMeshSearchMultipleGoals::Destruct() {
 }
 
 // sub_1404f10e0  name: NavMeshSearchMultipleGoals::`scalar deleting destructor'  // src: FO4_PDB (NavMeshSearchMultipleGoals::`scalar deleting destructor', vtable sim 0.64)
-// NavMeshSearchMultipleGoals deleting dtor (vtable reset, member teardown, optional free)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1404f10e0);
     (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;
@@ -206,9 +197,9 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
     NavMeshSearchClosePoint* pathCtx /* src: GUESS (low) */ = (NavMeshSearchClosePoint*)this;
     Struct_1404f0bd0_startRef* startRef /* src: GUESS (medium) */ = (Struct_1404f0bd0_startRef*)startRef__p;
     NavMeshSearchContext* self = (NavMeshSearchContext*)pathCtx;
-    Struct_1404f0bd0_startLoc* startLoc = (Struct_1404f0bd0_startLoc*)&self->startNavMesh;
+    NavmeshPathPoint* startLoc = (NavmeshPathPoint*)&self->startNavMesh;
     Struct_1404f0bd0_mesh* mesh = startRef->mesh;
-    startLoc->navmesh = mesh;
+    startLoc->navmesh = (BSNavmesh *)mesh;
     unsigned short triIdx = startRef->triIndex;
     self->startTriangle = triIdx;
 

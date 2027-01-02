@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"
+#include "types/hkpSimpleConstraintContactMgr.h"
 
 namespace {
 // Struct_140c8c8f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -49,8 +50,7 @@ extern "C" void* hkpGskfAgent_ctor(void*, void*, void*, void*);  // 140cc3720
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 extern "C" void hkpGskCache_init(void*, long long, long long, void*);  // 140c95760
 
-struct Opaque_140c8c8f0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c8c8f0(Struct_140c8c8f0_a1* self, Struct_140c8c8f0_a2* bodyA, Struct_140c8c8f0_a3* bodyB, long long* input, Opaque_140c8c8f0_a5* mgr) {
+extern "C" void* sub_140c8c8f0(Struct_140c8c8f0_a1* self, Struct_140c8c8f0_a2* bodyA, Struct_140c8c8f0_a3* bodyB, long long* input, hkpSimpleConstraintContactMgr* mgr) {
     hkpGskfAgent_ctor(self, bodyA, bodyB, mgr);
     self->vtbl = hkpConvexListAgent_vftable;
     self->dispatcher = *input;

@@ -1,6 +1,7 @@
 // JumpHandler: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/JumpHandler.h
 #include "types/UserEvents.h"
+#include "types/bhkCharacterController.h"
 #include "types/JumpHandler.h"
 #include "types/ButtonEvent.h"
 #include <stdint.h>
@@ -8,13 +9,6 @@
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1407b3150_g_pPlayer: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407b3150_g_pPlayer {
-    unsigned char _pad_0[0x218];
-    unsigned int flags;  // 218  src: GUESS (low) (field of bhkCharacterController)
-};
-}
 struct Actor;
 struct ActorState;
 
@@ -38,7 +32,7 @@ extern "C" long long Actor_Jump(Actor* self);  // 140675110
 extern "C" UserEvents* DAT_1432048d0;
 
 // sub_1407b1b90  name: JumpHandler::~JumpHandler  // src: COMMONLIB (vtable slot 0x0: ~JumpHandler() override)
-// PlayerInputHandler scalar deleting destructor (sub_1407b1b90)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 JumpHandler* JumpHandler::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1407b1b90);
     *(void**)this = PlayerInputHandler_vftable;
@@ -67,7 +61,7 @@ char JumpHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) */) {
             }
         }
     } else if (value != 0.0f && event->heldDownSecs == 0.0f &&
-               ((((Struct_1407b3150_g_pPlayer*)(Actor_GetCharController(g_pPlayer)))->flags & 0x400) != 0 ||
+               ((Actor_GetCharController(g_pPlayer)->flags & 0x400) != 0 ||
                 (state = Actor_IsOnHorse(g_pPlayer)) != 0)) {
         state = Actor_GetWantSprinting(g_pPlayer);  // src: GUESS (low)
         if (!state) {

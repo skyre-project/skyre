@@ -3,15 +3,7 @@
 // sub_1412d8c20: allocate 0x23040-byte object, snapshot {a1[0], a1[1]} (AddRef'd), call sub_14135b3f0.
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412d8c20_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412d8c20_v7 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412d8c20_v7) == 0xC, "Struct_1412d8c20_v7 layout");
-}
+#include "engine_views.h"
 
 namespace {
 struct Pair {
@@ -26,11 +18,11 @@ extern "C" void* bnet_Mods_GetReleaseNotesRequest_ctor_5b3f0(void* self, long lo
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412d8c20(void** sharedRef /* src: GUESS (medium) */, void* requestInfo /* src: GUESS (medium) */, void* contentType /* src: GUESS (medium) */) {
     void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d8c20_v7* controlBlock = (Struct_1412d8c20_v7*)sharedRef[1];
+    CountedObject* controlBlock = (CountedObject*)sharedRef[1];
     Pair pair = {0, 0};
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->refCount);
-        controlBlock = (Struct_1412d8c20_v7*)sharedRef[1];
+        controlBlock = (CountedObject*)sharedRef[1];
     }
     void* sessionObject = sharedRef[0];
     pair.p1 = controlBlock;

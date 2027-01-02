@@ -2,6 +2,7 @@
 // Layout: types/BSEffectShaderProperty.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSEffectShaderProperty.cpp.
 #include "types/BSEffectShaderProperty.h"
+#include "types/NiNode.h"
 #include "types/BSShaderMaterial.h"
 #include "types/BSShaderProperty.h"
 #include <intrin.h>
@@ -50,17 +51,6 @@ struct Struct_14152aa80_node {
     void* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152aa80_node) == 0x130, "Struct_14152aa80_node layout");
-}
-namespace {
-// Struct_14152aa80_branch: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14152aa80_branch {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14152aa80_branch) == 0x128, "Struct_14152aa80_branch layout");
 }
 extern "C" char DAT_1433d4dc0[];
 extern "C" unsigned int sub_14152aa80(Struct_14152aa80_node* node, Struct_14152aa80_src* src);
@@ -144,15 +134,15 @@ unsigned int BSEffectShaderProperty::UpdateMaterialDataRecursive(void* src__p) {
             }
         }
     }
-    Struct_14152aa80_branch* branch = (Struct_14152aa80_branch*)(*(char* (**)(void*))(node->vtbl)->unk18)(node);  // src: GUESS (low)
+    NiNode* branch = (NiNode*)(*(char* (**)(void*))(node->vtbl)->unk18)(node);  // src: GUESS (low)
     if (!branch)
         return 0;
     unsigned int childIndex = 0;  // src: GUESS (low)
-    unsigned int childCount = branch->childCount;  // src: GUESS (medium)
+    unsigned int childCount = branch->children.freeIdx;  // src: GUESS (medium)
     if (childCount) {
         unsigned long long childOffset = 0;
         while (status != 1) {
-            unsigned int childStatus = sub_14152aa80((Struct_14152aa80_node*)(*(char**)((char*)branch->children + childOffset)), src);  // src: GUESS (low)
+            unsigned int childStatus = sub_14152aa80((Struct_14152aa80_node*)(*(char**)((char*)branch->children.data + childOffset)), src);  // src: GUESS (low)
             ++childIndex;
             childOffset += 8;
             status = childStatus;

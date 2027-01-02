@@ -1,6 +1,7 @@
 // name: CombatController_ResolveTargetAndNotify  // src: GUESS (confidence: low) (resolves a handle via TLS context, virtual +0x878 test on owner's object, then virtual +0x58 notify )
 // sub_1408d7cb0: resolves scene object from TLS context, invokes virtual +0x878 and +0x58, releases ref
 #include "types/NiRefObject.h"
+#include "types/CombatController.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -28,19 +29,6 @@ struct Struct_1408d7cb0_threadCtxSlot {
     Struct_1408d7cb0_unk00* behaviorThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d7cb0_threadCtxSlot) == 0x8, "Struct_1408d7cb0_threadCtxSlot layout");
-}
-
-namespace {
-// Struct_1408d7cb0_notifyCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d7cb0_notifyCtx {
-    unsigned char _pad_0[0x28];
-    unsigned int sceneHandle;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* sceneObj;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408d7cb0_notifyCtx) == 0xD8, "Struct_1408d7cb0_notifyCtx layout");
 }
 
 namespace {
@@ -80,14 +68,14 @@ struct HandlePair {
 
 extern "C" bool sub_1408d7cb0(Struct_1408d7cb0_owner* owner /* src: GUESS (low) */) {
     Struct_1408d7cb0_threadCtxSlot* threadCtxSlot = (Struct_1408d7cb0_threadCtxSlot*)(*(char**)(__readgsqword(0x58) + 8ULL * _tls_index) + 0x6A0);  // src: GUESS (medium) TLS thread context slot
-    Struct_1408d7cb0_notifyCtx* sceneCtx = (Struct_1408d7cb0_notifyCtx*)((Struct_1408d7cb0_unk158*)threadCtxSlot->behaviorThread->unk158)->unk20;  // src: GUESS (medium) scene context from TLS
+    CombatController* sceneCtx = (CombatController*)((Struct_1408d7cb0_unk158*)threadCtxSlot->behaviorThread->unk158)->unk20;  // src: GUESS (medium) scene context from TLS
 
     char* sceneObj = nullptr;  // src: GUESS (medium) resolved scene object
     unsigned sceneHandle = 0;  // src: GUESS (medium) handle used when no direct pointer is present
     if (sceneCtx->cacheCount != 0) {
-        sceneObj = (char*)sceneCtx->sceneObj;
+        sceneObj = (char*)sceneCtx->cachedAttacker;
     } else {
-        sceneHandle = sceneCtx->sceneHandle;
+        sceneHandle = sceneCtx->attackerHandle;
     }
 
     HandlePair hp;  // src: GUESS (low) handle and pointer pair passed to resolver
@@ -108,7 +96,7 @@ extern "C" bool sub_1408d7cb0(Struct_1408d7cb0_owner* owner /* src: GUESS (low) 
         sceneObj, owner->unk20, nullptr);  // src: GUESS (low) virtual +0x878 test call
     if (testPassed) {
         char* sceneNode = (char*)owner->sceneNode;  // src: GUESS (low) child object notified on success
-        Struct_1408d7cb0_notifyCtx* notifyCtx = (Struct_1408d7cb0_notifyCtx*)((Struct_1408d7cb0_unk158*)threadCtxSlot->behaviorThread->unk158)->unk20;  // src: GUESS (low) context passed to notify
+        CombatController* notifyCtx = (CombatController*)((Struct_1408d7cb0_unk158*)threadCtxSlot->behaviorThread->unk158)->unk20;  // src: GUESS (low) context passed to notify
         (*(void (**)(char*, char*))(*(uintptr_t*)sceneNode + 0x58))(sceneNode, (char*)notifyCtx);
     }
     return testPassed;  // src: GUESS (low)

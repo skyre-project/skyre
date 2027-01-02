@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct CombatNavmeshSearchT;  // classhdr: method type
@@ -17,14 +18,12 @@ struct CombatPathingGoalPolicySearchWander {
     static __declspec(noinline) int GetClassType();               // sub_1408cfb00
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int32_t unk00;                           // 00
+    uint32_t actorHandle;                     // 00  src: FO4_PDB (confidence: medium) CombatPathingGoalPolicySearchWander::hActor (loaded with the form id converter)
     unsigned char _pad_4[0x4];
     void* searchVolume;                      // 08  // src: GUESS (confidence: medium) (Setup assigns it through the CombatSearchVolume smart pointer setter)
-    int32_t unk10;                           // 10
-    int32_t unk14;                           // 14
-    int32_t unk18;                           // 18
+    clib::NiPoint3 wanderLocation;            // 10  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_1C[0x4];
     void* losMap;                            // 20  // src: GUESS (confidence: high) (holds the reference-counted BSPathingLOSMap built in Setup and freed by its destructor)
     void* search;                            // 28  // src: GUESS (confidence: low) (the name its methods used for it)
 };
-static_assert(offsetof(CombatPathingGoalPolicySearchWander, search) == 0x28, "CombatPathingGoalPolicySearchWander layout");
+static_assert(sizeof(CombatPathingGoalPolicySearchWander) == 0x30, "CombatPathingGoalPolicySearchWander layout");

@@ -34,22 +34,6 @@ struct ActionInput;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
-// Struct_1401f3980_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401f3980_newPtr {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f3980_newPtr) == 0x2C, "Struct_1401f3980_newPtr layout");
-}
-namespace {
-// Struct_1401f3980_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401f3980_oldPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f3980_oldPtr) == 0x28, "Struct_1401f3980_oldPtr layout");
-}
-namespace {
 struct RefSubObj {
     void** vtbl;
     volatile long refCount;
@@ -97,7 +81,7 @@ ActionInput* ActionInput::Construct(int value /* src: GUESS (low) */, Actor* ref
 }
 
 // sub_1401f3a60  name: ActionInput::~ActionInput  // src: COMMONLIB (vtable slot 0x0: virtual ~ActionInput())
-// sub_1401f3a60: calls sub_1401f3900(self); if (flag & 1) releases self via sub_1415a743c(self, 0x28); returns self.
+// sub_1401f3a60: Destroys the object; the caller's flag says whether its memory is freed too.
 ActionInput* ActionInput::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401f3a60);
     ActionInput_dtor_f3900(this);
@@ -111,15 +95,15 @@ ActionInput* ActionInput::DeletingDtor(unsigned int deleteFlags /* src: GUESS (h
 void ActionInput::SetRef(void* newPtr__p) {
     SKD_FN(1401f3980);
     BGSActionData* self = (BGSActionData*)this;
-    Struct_1401f3980_newPtr* newPtr = (Struct_1401f3980_newPtr*)newPtr__p;
-    Struct_1401f3980_oldPtr* oldPtr = (Struct_1401f3980_oldPtr*)self->source;
+    TESObjectREFR* newPtr = (TESObjectREFR*)newPtr__p;
+    TESObjectREFR* oldPtr = self->source;
     if ((char*)oldPtr != (char*)newPtr) {
         if (newPtr) {
-            _InterlockedIncrement((volatile long*)&newPtr->refCount);
+            _InterlockedIncrement((volatile long*)&newPtr->_refCount);
         }
         *(char**)&self->source = (char*)newPtr;
         if (oldPtr) {
-            RefSubObj* sub = (RefSubObj*)&oldPtr->handleRefObject;
+            RefSubObj* sub = (RefSubObj*)&static_cast<BSHandleRefObject&>(*oldPtr);
             if ((_InterlockedDecrement(&sub->refCount) & 0x3FF) == 0) {
                 ((void (*)(void*))(*(const NiRefObject_vtbl**)sub)->DeleteThis)(sub);
             }

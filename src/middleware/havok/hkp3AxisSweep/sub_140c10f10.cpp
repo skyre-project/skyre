@@ -1,5 +1,6 @@
 // name: hkp3AxisSweep::addPair_140c10f10  // src: GUESS (confidence: medium) (adds the handles (+0x10) of two nodes as a pair to an array)
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include "global_names.h"  // global names
 

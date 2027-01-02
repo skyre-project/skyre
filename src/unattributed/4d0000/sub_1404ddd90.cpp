@@ -1,18 +1,10 @@
 // name: Pathing::AppendNavmeshHandles  // src: GUESS (confidence: medium) (locked walk over source list, skips flagged entries, refcounts and appends handles into target array)
 #include "polymorphic_object.h"
+#include "types/NavMeshArray.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404ddd90_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ddd90_handle {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404ddd90_handle) == 0x10, "Struct_1404ddd90_handle layout");
-}
 
 namespace {
 // Struct_1404ddd90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,17 +42,6 @@ struct Struct_1404ddd90_target {
 static_assert(sizeof(Struct_1404ddd90_target) == 0x8, "Struct_1404ddd90_target layout");
 }
 
-namespace {
-// Struct_1404ddd90_srcList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404ddd90_srcList {
-    void* navMeshes;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404ddd90_srcList) == 0x18, "Struct_1404ddd90_srcList layout");
-}
-
 // Locked walk over a ref-counted array, appending each live entry into the target's scrap array.
 extern "C" char DAT_1431ecc68[];
 extern "C" char DAT_1417efb40[];
@@ -78,17 +59,17 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_1404ddd90(Struct_1404ddd90_srcList* srcList /* src: GUESS (low) */, Struct_1404ddd90_target* target /* src: GUESS (medium) */) {
+extern "C" void sub_1404ddd90(NavMeshArray* srcList /* src: GUESS (low) */, Struct_1404ddd90_target* target /* src: GUESS (medium) */) {
     LockGuard g;
-    unsigned entryCount = srcList->entryCount;  // src: GUESS (medium)
+    unsigned entryCount = srcList->navMeshes.size;  // src: GUESS (medium)
     if (entryCount) {
-        char** iter = (char**)srcList->navMeshes;  // src: GUESS (medium)
+        char** iter = (char**)srcList->navMeshes.data;  // src: GUESS (medium)
         char** last = iter + entryCount;  // src: GUESS (medium)
         for (; iter != last; ++iter) {
             Struct_1404ddd90_entry* entry = (Struct_1404ddd90_entry*)*iter;  // src: GUESS (medium)
             // Skip entries carrying flag bit 5.
             if (!(((entry->formFlags) >> 5) & 1)) {
-                Struct_1404ddd90_handle* handle = (Struct_1404ddd90_handle*)(entry ? (char*)&entry->refObjectBase : 0);  // src: GUESS (low)
+                CountedObject* handle = (CountedObject*)(entry ? (char*)&entry->refObjectBase : 0);  // src: GUESS (low)
                 if (entry)
                     _InterlockedIncrement((volatile long*)&entry->refCount);
                 Struct_1404ddd90_scrap* scrap = target->scrap;  // src: GUESS (medium)

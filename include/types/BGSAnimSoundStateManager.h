@@ -32,11 +32,12 @@ struct BGSAnimSoundStateManager : public BSTEventSinkT<BGSAnimSoundEvent> {
 
     unsigned char _pad_8[0x8];
     clib::BSTScatterTable soundMapsByFormID;  // 10  BSTScatterTable  // src: GUESS (confidence: high) (keyed by form ID; each value maps a name to a playing sound handle)
+    unsigned char lock[0x8];                  // 40  src: GUESS (confidence: low) (the name its methods used for it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSAnimSoundStateManager* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1401f5770
     SKD_METHOD BSEventNotifyControl ProcessEvent_1401f4700(void* a2__p); // sub_1401f4700
 };
 
-static_assert(sizeof(BGSAnimSoundStateManager) == 0x40, "BGSAnimSoundStateManager layout");
+static_assert(sizeof(BGSAnimSoundStateManager) == 0x48, "BGSAnimSoundStateManager layout");  // size: what the code frees
 static_assert(offsetof(BGSAnimSoundStateManager, soundMapsByFormID) == 0x10, "BGSAnimSoundStateManager layout");

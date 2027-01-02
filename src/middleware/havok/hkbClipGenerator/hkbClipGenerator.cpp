@@ -1,6 +1,7 @@
 // hkbClipGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbClipGenerator.h
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbClipTrigger.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkaAnimationControl.h"
 #include "types/Struct_140ae9d30.h"
@@ -27,54 +28,11 @@ struct Struct_140ae9d30_a5 {
 }
 
 namespace {
-// Struct_140ae9d30_base: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140ae9d30_base {
-    unsigned char _pad_0[0x8];
-    int eventId;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* payload;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x1];
-    unsigned char isAcyclic;  // 19  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140ae9d30_a5_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ae9d30_a5_b {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140ae9f10_a6: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ae9f10_a6 {
     unsigned char _pad_0[0x88];
     char* triggerFilter;  // 88  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_140ae9f10_a6_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ae9f10_a6_b {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140aea1b0_sub: the part of an object this function uses; src: SHAPE (a view, used as hkaDefaultAnimationControl by the code it comes from or goes to, field names from there)
-struct Struct_140aea1b0_sub {
-    unsigned char _pad_0[0x10];
-    float endTimeOut;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x24];
-    char* binding;  // 38  src: GUESS (low)
-    unsigned char _pad_40[0x1C];
-    float playbackSpeed;  // 5C
-    unsigned char _pad_60[0x3C];
-    float cropStartAmountLocalTime;  // 9C
-};
-static_assert(sizeof(Struct_140aea1b0_sub) == 0xA0, "Struct_140aea1b0_sub layout");
 }
 
 namespace {
@@ -87,15 +45,6 @@ static_assert(sizeof(Struct_140ae9b60_result) == 0x1C, "Struct_140ae9b60_result 
 }
 
 // hkaDefaultAnimationControl in sub_140ae7820: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_140ae7820_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ae7820_v8 {
-    unsigned char _pad_0[0x10];
-    unsigned int time;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ae7820_v8) == 0x14, "Struct_140ae7820_v8 layout");
-}
 
 namespace {
 // Struct_140ae9d30_mapper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -117,15 +66,6 @@ struct Struct_140ae9f10_map {
     unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae9f10_map) == 0x28, "Struct_140ae9f10_map layout");
-}
-
-namespace {
-// Struct_140aea1b0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140aea1b0_v15 {
-    unsigned char _pad_0[0x18];
-    void* animation;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140aea1b0_v15) == 0x20, "Struct_140aea1b0_v15 layout");
 }
 
 namespace {
@@ -252,13 +192,13 @@ char* hkbClipGenerator::ctor(hkbClipGenerator* clipGenerator) {
         memory->memSizeAndFlags = 0xC0;
         if (!clipGenerator->userData)
             binding = *(long long*)&clipGenerator->animationControl->binding;
-        Struct_140ae7820_v8* defaultAnimationControl = (Struct_140ae7820_v8*)hkaDefaultAnimationControl_ctor_f5ca0((long long*)memory, binding, 1, 2);
+        hkaDefaultAnimationControl* defaultAnimationControl = (hkaDefaultAnimationControl*)hkaDefaultAnimationControl_ctor_f5ca0((long long*)memory, binding, 1, 2);
         long long animationControl = (long long)this->animationControl;
         if (animationControl && animationControl != (long long)defaultAnimationControl)
             hkReferencedObject_RemoveReference((RefObj*)animationControl);
         *(long long*)&this->animationControl = (long long)defaultAnimationControl;
         *(long long*)&this->binding = *(long long*)&clipGenerator->animationControl->binding;
-        *(unsigned int*)&this->localTime = defaultAnimationControl->time;
+        *(unsigned int*)&this->localTime = (*(unsigned int*)&defaultAnimationControl->localTime);
     }
     long long triggerArray = (long long)clipGenerator->triggers;
     if (triggerArray)
@@ -325,8 +265,8 @@ void hkbClipGenerator::processAcyclicTriggers(float startTime /* src: GUESS (med
     int64_t offset = 0;
     do {
         char* base = (char*)this->triggers->triggers.data;
-        int64_t idx = *(int32_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->eventId;
-        if (*(uint8_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->isAcyclic && hasMask) {
+        int64_t idx = *(int32_t*)&((hkbClipTrigger*)((char*)base + offset))->event.id;
+        if (*(uint8_t*)&((hkbClipTrigger*)((char*)base + offset))->acyclic && hasMask) {
             uint8_t flag;
             if ((int32_t)idx < maskObj->unk48)
                 flag = ((uint32_t*)maskObj->unk40)[idx];
@@ -336,10 +276,10 @@ void hkbClipGenerator::processAcyclicTriggers(float startTime /* src: GUESS (med
             if ((flag & 1) == 0) {
                 float t = *(float*)(base + offset);
                 if (startTime <= t && endTime > t) {
-                    char* ctx = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140ae9d30_a5_b*)contextPair[0])->behaviorGraph, (char*)this);
+                    char* ctx = hkbBehaviorGraph_getNodeClone_ce660((char *)((hkbCharacter*)contextPair[0])->behaviorGraph, (char*)this);
                     Struct_140ae9d30_mapper* mapper = (Struct_140ae9d30_mapper*)queue->mapper;
-                    void* payload = ((Struct_140ae9d30_base*)((char*)base + offset))->payload;
-                    int64_t mappedId = *(int32_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->eventId;
+                    void* payload = ((hkbClipTrigger*)((char*)base + offset))->event.payload;
+                    int64_t mappedId = *(int32_t*)&((hkbClipTrigger*)((char*)base + offset))->event.id;
 
                     EventRec rec;
                     rec.payload = payload;
@@ -446,7 +386,7 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float startTime /* src: GUESS
             float adj = (base + t) - base;
             if (!isOff && adj >= t0) {
                 if (endInclusive ? (t1 >= adj) : (t1 > adj)) {
-                    char* ctx = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140ae9f10_a6_b*)contextPair[0])->behaviorGraph, (char*)this);
+                    char* ctx = hkbBehaviorGraph_getNodeClone_ce660((char *)((hkbCharacter*)contextPair[0])->behaviorGraph, (char*)this);
                     Struct_140ae9f10_map* map = (Struct_140ae9f10_map*)queue->map;
                     void* payload = entry->payload;
                     int64_t id = entry->index;
@@ -506,13 +446,13 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float value /* src: GUESS (lo
     animationControl->playbackSpeed = playbackSpeed;
 
     if (*(uint8_t*)&this->atEnd == 0) {
-        Struct_140aea1b0_sub* sub = (Struct_140aea1b0_sub*)this->animationControl;
+        hkaDefaultAnimationControl* sub = this->animationControl;
         float scaledTime = value * sub->playbackSpeed;
-        Struct_140aea1b0_v15* unk38 = (Struct_140aea1b0_v15*)sub->binding;
+        hkaAnimationBinding* unk38 = sub->binding;
         if (unk38 && unk38->animation) {
             ((hkaAnimationControl*)sub)->getFutureTime(value, endTimeOut, flagsOut);
         } else {
-            *endTimeOut = sub->endTimeOut;
+            *endTimeOut = sub->localTime;
             *flagsOut = 0;
         }
 
@@ -539,7 +479,7 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float value /* src: GUESS (lo
     } else {
         if ((this->flags & 1) != 0) {
             float timeRemaining = hkbClipGenerator_getDurationLocalTime((char*)this);
-            Struct_140aea1b0_sub* sub = (Struct_140aea1b0_sub*)this->animationControl;
+            hkaDefaultAnimationControl* sub = this->animationControl;
             float fullDuration = timeRemaining + sub->cropStartAmountLocalTime;
             if (playbackSpeed > 0.0f) {
                 *endTimeOut = fullDuration;

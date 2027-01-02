@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141305380: SRW-locked tree scan over a node list keyed by a1; returns node value at +0x20 or 0.
 #include <windows.h>
+#include "types/std__Ref_count_base.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -23,16 +24,6 @@ struct Struct_141305380_v10 {
     unsigned char isNil[0x7];  // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305380_v10) == 0x20, "Struct_141305380_v10 layout");
-}
-
-namespace {
-// Struct_141305380_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141305380_v8 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141305380_v8) == 0x10, "Struct_141305380_v8 layout");
 }
 
 namespace {
@@ -86,17 +77,17 @@ extern "C" __int64 sub_141305380(__int64 session /* src: GUESS (medium) */) {
     __int64 unk20;
     if ((char*)unk10 != *headPtr) {
         do {
-            Struct_141305380_v8* unk30 = (Struct_141305380_v8*)unk10->control;
+            std__Ref_count_base* unk30 = (std__Ref_count_base*)unk10->control;
             if (unk30) {
-                _InterlockedIncrement((volatile long*)&unk30->refCount);
-                unk30 = (Struct_141305380_v8*)unk10->control;
+                _InterlockedIncrement((volatile long*)&unk30->useCount);
+                unk30 = (std__Ref_count_base*)unk10->control;
             }
             char* unk28 = unk10->session;
             if (unk30) {
-                if (_InterlockedExchangeAdd((volatile long*)&unk30->refCount, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&unk30->useCount, -1) == 1) {
                     (*(void (**)(char*))(unk30->vtbl))((char*)unk30);
                     if (_InterlockedExchangeAdd((volatile long*)&unk30->weakCount, -1) == 1)
-                        (*(void (**)(char*))(unk30->vtbl + 8))((char*)unk30);
+                        (*(void (**)(char*))((char *)unk30->vtbl + 8))((char*)unk30);
                 }
             }
             if (unk28 == (char*)session)

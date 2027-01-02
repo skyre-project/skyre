@@ -5,6 +5,7 @@
 #include "havok_object.h"
 #include "havok_simd.h"
 #include "types/hkbContext.h"
+#include "types/hkbHandle.h"
 #include "types/hkbSenseHandleModifier.h"
 
 using namespace hksimd;
@@ -38,11 +39,6 @@ struct Struct_140b18450_collector {  // hkbClosestLocalFrameCollector (sub_140b2
 };
 static_assert(sizeof(Struct_140b18450_collector) == 0x90, "Struct_140b18450_collector layout");
 
-struct Struct_140b18450_givenHandle {  // hkbHandle
-    unsigned char _pad_0[0x20];
-    Struct_140b18450_character* character;  // 20
-};
-
 typedef Struct_140b18450_character Character;
 
 const float kRealMax = 3.40282e38f;  // src: EXE (0x7F7FFFEE)
@@ -74,9 +70,9 @@ extern "C" void sub_140b18450(hkbSenseHandleModifier* self /* src: GUESS (high) 
         havok::PushBack(characters, own);
         break;
     case kSenseInGivenCharacterSkeleton: {
-        const Struct_140b18450_givenHandle* given = (const Struct_140b18450_givenHandle*)self->handleIn;
+        const hkbHandle* given = self->handleIn;
         if (given && given->character)
-            havok::PushBack(characters, given->character);
+            havok::PushBack(characters, (Struct_140b18450_character *const)given->character);
         break;
     }
     }

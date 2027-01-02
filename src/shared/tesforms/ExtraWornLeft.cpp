@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017df40  name: ExtraWornLeft::~ExtraWornLeft  // src: COMMONLIB (vtable slot 0x0: ~ExtraWornLeft() override)
-// BSExtraData scalar deleting dtor: set vtable, optionally free(this, 16), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraWornLeft::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017df40);
     ExtraWornLeft* self /* src: GUESS (high) */ = this;

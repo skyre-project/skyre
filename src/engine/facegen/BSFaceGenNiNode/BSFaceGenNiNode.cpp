@@ -1,5 +1,6 @@
 // BSFaceGenNiNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSFaceGenNiNode.h
+#include <math.h>
 #include "array_element.h"
 #include "types/NiSkinInstance.h"
 #include "types/NiSkinData.h"
@@ -32,15 +33,6 @@ namespace {
 struct Struct_Holder_cap_el {
     unsigned char unk00[0x8];  // 00
 };
-}
-
-namespace {
-// Struct_140439270_oldAnimData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140439270_oldAnimData {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of BSFaceGenAnimationData)
-};
-static_assert(sizeof(Struct_140439270_oldAnimData) == 0xC, "Struct_140439270_oldAnimData layout");
 }
 
 namespace {
@@ -303,7 +295,7 @@ BSFaceGenNiNode* BSFaceGenNiNode::CreateClone(void* cloning /* src: GUESS (high)
     }
     if (clone) {
         this->CopyMembers((NiNode*)clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
-        Struct_140439270_oldAnimData* oldAnimData = (Struct_140439270_oldAnimData*)clone->animData;  // src: GUESS (low)
+        BSFaceGenAnimationData* oldAnimData = (BSFaceGenAnimationData*)clone->animData;  // src: GUESS (low)
         BSFaceGenAnimationData* newAnimData = this->animationData;  // src: GUESS (low)
         if ((char*)oldAnimData != (char*)newAnimData) {
             if (newAnimData)
@@ -451,7 +443,7 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool forceRefresh /* src: GUESS
                             bool bit6 = (((unsigned char)flags >> 6) & 1) != 0;
 
                             float distSq = dy * dy + dx * dx + dz * dz;
-                            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                            float dist = sqrtf(distSq);
 
                             if (dist <= (fTalkingDistance_LOD + 10.0f) || bit6 || mgr->numPausesGame > 0) {
                                 inRange1 = true;

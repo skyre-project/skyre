@@ -9,13 +9,15 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct NiNode;
+struct BGSEncounterZone;
 struct Struct_1402bd4b0;
 
 struct LOADED_CELL_DATA {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     Struct_1402bd4b0* portalGraph;            // 00  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::spPortalGraph (portal graph released by ClearPortalGraph on the cell loaded data)
-    void* cell3D;                             // 08  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::spCell3D (node detached from its parent and released when the loaded data is freed)
+    NiNode* cell3D;                           // 08  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::spCell3D (node detached from its parent and released when the loaded data is freed)  // type src: FO4_PDB
     unsigned long long unk10;                 // 10
     unsigned long long unk18;                 // 18
     unsigned long long unk20;                 // 20
@@ -52,7 +54,7 @@ struct LOADED_CELL_DATA {
     clib::BSTArray<void> movingRefs;          // 118  BSTArray  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MovingRefs (handle array of AddMovingRef and RunReferenceMovement in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MovingRefs.iSize (element count used in RemoveMovingRef in both games)
     clib::BSTArray<void> decalRefs;           // 130  BSTArray  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::DecalRefsA (handle array changed by RemoveDecalRef in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::DecalRefsA.iSize (element count used in RemoveDecalRef in both games)
     clib::BSTArray<void> skyActors;           // 148  BSTArray  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::SkyActorsA (array of AddSkyActorRef and CheckSkyCellActorsProcessLevel in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::SkyActorsA.iSize (loop bound in CheckSkyCellActorsProcessLevel in both games)
-    void* encounterZone;                      // 160  // src: FO4_PDB (confidence: medium) LOADED_CELL_DATA::pEncounterZone (read as the encounter zone of the cell, placed just before the queued counts)
+    BGSEncounterZone* encounterZone;          // 160  // src: FO4_PDB (confidence: medium) LOADED_CELL_DATA::pEncounterZone (read as the encounter zone of the cell, placed just before the queued counts)  // type src: FO4_PDB
     unsigned char _pad_168[0x4];
     int32_t criticalQueuedRefCount;           // 16C  std::int32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::iCriticalQueuedRefCount (lowered and kept at zero in DecCriticalQueuedRefCount in both games)
     int32_t queuedRefCount;                   // 170  std::int32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::iQueuedRefCount (lowered and kept at zero in DecQueuedRefCount in both games)

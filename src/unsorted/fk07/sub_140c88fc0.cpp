@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkMonitorStream.h"
 
 namespace {
 // Struct_140c88fc0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,17 +38,6 @@ struct Struct_140c88fc0_shapeA {
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140c88fc0_shapeA) == 0x38, "Struct_140c88fc0_shapeA layout");
-}
-
-namespace {
-// Struct_140c88fc0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c88fc0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long currentEntry;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long endEntry;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c88fc0_tls) == 0x20, "Struct_140c88fc0_tls layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -93,12 +83,12 @@ struct CdPoint {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140c88fc0_input* input, void* collector) {
-    Struct_140c88fc0_tls* tls = (Struct_140c88fc0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c88fc0_cur* cur = (Struct_140c88fc0_cur*)tls->currentEntry;
-    if ((uint64_t)cur < tls->endEntry) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c88fc0_cur* cur = (Struct_140c88fc0_cur*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
         *(const char**)cur = str_TtmultiRayCvx;
         cur->time = __rdtsc();
-        tls->currentEntry = (uint64_t)cur + 0x10;
+        tls->end = (char *)((uint64_t)cur + 0x10);
     }
 
     const Struct_140c88fc0_shapeA* shapeA = (Struct_140c88fc0_shapeA*)bodyA[0];
@@ -191,11 +181,11 @@ extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140
         } while (count);
     }
 
-    Struct_140c88fc0_tls* tlsEnd = (Struct_140c88fc0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c88fc0_curEnd* curEnd = (Struct_140c88fc0_curEnd*)tlsEnd->currentEntry;
-    if ((uint64_t)curEnd < tlsEnd->endEntry) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c88fc0_curEnd* curEnd = (Struct_140c88fc0_curEnd*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         *(const char**)curEnd = str_Et;
         curEnd->time = __rdtsc();
-        tlsEnd->currentEntry = (uint64_t)curEnd + 0x10;
+        tlsEnd->end = (char *)((uint64_t)curEnd + 0x10);
     }
 }

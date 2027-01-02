@@ -1,6 +1,7 @@
 // CachedRaycastData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CachedRaycastData.h
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpLinkedCollidable.h"
 #include "types/bhkSerializable.h"
 #include "types/ahkpWorld.h"
 #include "types/hkpPhantom.h"
@@ -20,45 +21,6 @@
 #include "types/bhkNiCollisionObject.h"
 #include "types/bhkWorldM.h"
 
-namespace {
-// Struct_14054b280_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054b280_data {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054b280_data) == 0x28, "Struct_14054b280_data layout");
-}
-
-namespace {
-// Struct_14054b280_cacheEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054b280_cacheEntry {
-    unsigned char _pad_0[0x18];
-    char* link;                        // 18  src: GUESS (low)
-    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054b280_cacheEntry) == 0x28, "Struct_14054b280_cacheEntry layout");
-}
-
-namespace {
-// Struct_14054b280_dataHdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054b280_dataHdr {
-    unsigned char _pad_0[0x2C];
-    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054b280_dataHdr) == 0x30, "Struct_14054b280_dataHdr layout");
-}
-
-namespace {
-// Struct_14054b280_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054b280_entry {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-    unsigned char _pad_21[0x7];
-    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054b280_entry) == 0x29, "Struct_14054b280_entry layout");
-}
-
 // Opaque_14054af00_end__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14054af00_end__p;
 
@@ -72,15 +34,6 @@ struct Struct_14054b280_link {
     void* nextObj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054b280_link) == 0x18, "Struct_14054b280_link layout");
-}
-
-namespace {
-// Struct_14054b280_lockObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054b280_lockObj {
-    unsigned char _pad_0[0x430];
-    void* havokWorld;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14054b280_lockObj) == 0x438, "Struct_14054b280_lockObj layout");
 }
 
 namespace {
@@ -335,14 +288,14 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
             graph->GetCollisionFilterInfo(&packed);
             this->group = packed >> 16;
             *(char**)&this->world = (char*)graph->GetWorldImpl();
-            Struct_14054b280_cacheEntry* cacheEntry = (Struct_14054b280_cacheEntry*)graph->GetBodyImpl();  // src: GUESS (low) cache entry
+            hkpWorldObject* cacheEntry = graph->GetBodyImpl();  // src: GUESS (low) cache entry
             if (cacheEntry) {
                 LockGuard lock1((char*)this->world);
-                Struct_14054b280_entry* entry = (Struct_14054b280_entry*)&cacheEntry->collidable;  // src: GUESS (low) entry header
-                unsigned char kind = entry->broadPhaseType;  // src: GUESS (low) entry kind
+                hkpLinkedCollidable* entry = &cacheEntry->collidable;  // src: GUESS (low) entry header
+                unsigned char kind = entry->broadPhaseHandle.type;  // src: GUESS (low) entry kind
                 if (kind == 2) {
                     if ((char*)entry + entry->ownerOffset != nullptr) {
-                        Struct_14054b280_link* link = (Struct_14054b280_link*)cacheEntry->link;  // src: GUESS (low) linked node
+                        Struct_14054b280_link* link = (Struct_14054b280_link*)cacheEntry->userData;  // src: GUESS (low) linked node
                         if (link) {
                             char* nextObj = (char*)link->nextObj;  // src: GUESS (low) next object
                             if (nextObj) {
@@ -368,13 +321,13 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
                 if (collObj) {
                     bhkWorldObject* world = collObj->body;  // src: GUESS (medium) body / world object
                     if (world) {
-                        Struct_14054b280_lockObj* lockObj = (Struct_14054b280_lockObj*)((char* (*)(char*))(*(bhkWorldObject_vtbl**)world)->GetWorld1)((char*)world);  // src: GUESS (low) lock owner
-                        *(char**)&this->world = lockObj ? (char*)lockObj->havokWorld : nullptr;
-                        Struct_14054b280_data* data = (Struct_14054b280_data*)world->referencedObject;  // src: GUESS (low) body data
-                        Struct_14054b280_dataHdr* dataHdr = (Struct_14054b280_dataHdr*)(data ? (char*)&data->collidable : nullptr);  // src: GUESS (low) data header
+                        ahkpWorld* lockObj = (ahkpWorld*)((char* (*)(char*))(*(bhkWorldObject_vtbl**)world)->GetWorld1)((char*)world);  // src: GUESS (low) lock owner
+                        *(char**)&this->world = lockObj ? (char*)lockObj->userData : nullptr;
+                        hkpWorldObject* data = (hkpWorldObject*)world->referencedObject;  // src: GUESS (low) body data
+                        hkpLinkedCollidable* dataHdr = (hkpLinkedCollidable*)(data ? (char*)&data->collidable : nullptr);  // src: GUESS (low) data header
                         unsigned int result = 0;  // src: GUESS (low) high half of header flags
                         if (data && dataHdr) {
-                            result = dataHdr->collisionFilterInfo >> 16;
+                            result = dataHdr->broadPhaseHandle.collisionFilterInfo >> 16;
                         }
                         this->group = result;
                     }
@@ -388,7 +341,7 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
 }
 
 // sub_14054c2e0  name: CachedRaycastData::`scalar deleting destructor'  // src: LE_MAP (??_GCachedRaycastData@@UAEPAXI@Z, matched by vtable slot 0x0 of CachedRaycastData)
-// sub_14054c2e0: hkaRaycastInterface ctor-dtor thunk; sets vptr, conditionally frees 0x38 bytes, returns this.
+// sub_14054c2e0: Destroys the object; the caller's flag says whether its memory is freed too.
 CachedRaycastData* CachedRaycastData::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 gates the free, bit 2 picks the allocator) */) {
     SKD_FN(14054c2e0);
     (*(void**)(this)) = hkaRaycastInterface_vftable;

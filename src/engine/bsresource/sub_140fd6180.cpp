@@ -1,21 +1,13 @@
 // name: BSResource_Shutdown  // src: GUESS (confidence: medium) (releases globals, flushes cached entries with refcounting, clears the TLS tag on exit; looks like te)
 // Saves TLS tag word (+0x768), sets 0xE, walks cached objects with refcounting, releases globals, restores tag.
 #include "types/BSResource__IEntryDB.h"
+#include "tls_block.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140fd6180_tlsBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fd6180_tlsBase_2 {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_140fd6180_tlsBase_2) == 0x76C, "Struct_140fd6180_tlsBase_2 layout");
-}
 
 namespace {
 // Struct_140fd6180_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -82,7 +74,7 @@ struct TagScope {
 
 extern "C" void sub_140fd6180() {
     Struct_140fd6180_tlsBase* tlsBase = (Struct_140fd6180_tlsBase*)*(void**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagGuard((unsigned*)&((Struct_140fd6180_tlsBase_2*)tlsBase)->memContext, 0xE);  // src: GUESS (medium)
+    TagScope tagGuard((unsigned*)&((ModuleTlsBlock*)tlsBase)->memContext, 0xE);  // src: GUESS (medium)
     s64 outVal;  // src: GUESS (low)
 
     Struct_140fd6180_mgr* mgr = (Struct_140fd6180_mgr*)BSTextureDB_GetExtensionIDs();  // src: GUESS (low)

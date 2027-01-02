@@ -1,6 +1,7 @@
 // name: UI_Dialog::AddButton  // src: GUESS (confidence: high) (creates a UI_button2 with text and action, adds it to children and button list, returns its index)
 // sub_141607770: allocates and constructs a UI_button2, registers it in parent vectors, and returns its index.
 #include "types/UI_Dialog.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -9,15 +10,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct UI_element;
-
-namespace {
-// Struct_141607770_buttonListEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141607770_buttonListEnd {
-    char* button;                        // 00  src: GUESS (low)
-    unsigned char nextSlot[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141607770_buttonListEnd) == 0x10, "Struct_141607770_buttonListEnd layout");
-}
 
 namespace {
 // Struct_141607770_childList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -132,13 +124,13 @@ extern "C" int sub_141607770(UI_Dialog* menu /* src: GUESS (medium) */,
     }
 
     Vec3* buttonList = (Vec3*)&menu->buttonsBegin;  // src: GUESS (medium) second button list
-    Struct_141607770_buttonListEnd* buttonListEnd = (Struct_141607770_buttonListEnd*)buttonList->last;  // src: GUESS (medium) end pointer of buttonList
+    clib::BSSimpleList<void *>* buttonListEnd = (clib::BSSimpleList<void *>*)buttonList->last;  // src: GUESS (medium) end pointer of buttonList
     if ((char*)buttonList->end == (char*)buttonListEnd) {
         std_vector_T_Emplace_reallocate_38a20(buttonList, buttonListEnd, &buttonSlot);
         button = (char*)buttonSlot;
     } else {
-        buttonListEnd->button = button;
-        buttonList->last = (void**)&buttonListEnd->nextSlot;
+        buttonListEnd->item = (void *)button;
+        buttonList->last = (void**)&buttonListEnd->next;
     }
 
     UIButton_ResizeToFitText(button);

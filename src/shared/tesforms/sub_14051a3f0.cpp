@@ -6,6 +6,7 @@
 // Retail keeps four temporaries with a destructor flag byte (3 / 0xc); only the one holding the new reference can
 // be non-null, so the three dead releases are not written.
 #include "types/Struct_1405152e0.h"
+#include "types/_nested.h"
 #include "types/Struct_1405108c0.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -21,20 +22,12 @@ struct Struct_14051a3f0_mgr {
 static_assert(sizeof(Struct_14051a3f0_mgr) == 0x22C, "Struct_14051a3f0_mgr layout");
 }
 
-namespace {
-// Struct_14051a3f0_srcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14051a3f0_srcSlot {
-    void* entry;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14051a3f0_srcSlot) == 0x8, "Struct_14051a3f0_srcSlot layout");
-}
-
 extern "C" void BSResource_ReleaseEntryRef_14e00(QueuedTerrainDowngradeLink* p);  // 140514e00
 extern "C" void BSResource_EntryQueue_Push_14ca0(void* base, void* val, unsigned int param3);  // 140514ca0
 extern "C" char* DAT_1431fd0e8;
 
-extern "C" void sub_14051a3f0(char** dst /* src: GUESS (medium) destination smart-pointer slot */, Struct_14051a3f0_srcSlot* srcSlot /* src: GUESS (high) */) {
-    Struct_1405152e0* p = (Struct_1405152e0*)srcSlot->entry;  // src: GUESS (medium) object being copied
+extern "C" void sub_14051a3f0(char** dst /* src: GUESS (medium) destination smart-pointer slot */, clib::BV_BGSTerrainNode_chunkHandle* srcSlot /* src: GUESS (high) */) {
+    Struct_1405152e0* p = (Struct_1405152e0*)srcSlot->unk00;  // src: GUESS (medium) object being copied
     if (p)
         _InterlockedIncrement((volatile long*)&p->refCountAndState);
     Struct_1405152e0* old = (Struct_1405152e0*)*dst;  // src: GUESS (medium) previous value, released below

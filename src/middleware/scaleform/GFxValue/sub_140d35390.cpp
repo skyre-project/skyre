@@ -17,16 +17,6 @@ static_assert(sizeof(Struct_140d35390_o) == 0x568, "Struct_140d35390_o layout");
 }
 
 namespace {
-// Struct_140d35390_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d35390_v14 {
-    unsigned char _pad_0[0x10];
-    int refCount;                          // 10  src: GUESS (medium)
-    unsigned int hashFlags;                 // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d35390_v14) == 0x18, "Struct_140d35390_v14 layout");
-}
-
-namespace {
 // Struct_140d35390_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d35390_v6 {
     unsigned char _pad_0[0x10];
@@ -48,11 +38,11 @@ extern "C" void GASStringHash_GetCaseCheck_33780(void* self, long long* a, unsig
 extern "C" int sub_140d35390(GFxASCharacter* self, GASString* newname) {
     unsigned char result;
     unsigned char caseFlag;
-    Struct_140d35390_v14* object;
+    GASStringNode* object;
     Struct_140d35390_v6* unk10;
     Struct_140d35390_v6* lowercaseNode;
     Struct_140d35390_o* o;
-    Struct_140d35390_v14* nameNode;
+    GASStringNode* nameNode;
 
     result = 0xFF;
     caseFlag = 0xFF;
@@ -67,18 +57,18 @@ extern "C" int sub_140d35390(GFxASCharacter* self, GASString* newname) {
     if (GASString_GetCharAt((long long*)newname, 0) != 0x5f)
         goto L10;
     GASString_ToLower((long long*)newname, (long long*)&object);
-    if (!((unsigned char)(object->hashFlags >> 28) & 1))
+    if (!((unsigned char)(object->HashFlags >> 28) & 1))
         goto R14;
-    ++object->refCount;
+    ++object->RefCount;
     unk10 = (Struct_140d35390_v6*)object;
     if (--lowercaseNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)lowercaseNode);
     nameNode = object;
-    if (--nameNode->refCount == 0)
+    if (--nameNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     goto L9;
 R14:
-    if (--object->refCount == 0)
+    if (--object->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)object);
     goto L10;
 L9:

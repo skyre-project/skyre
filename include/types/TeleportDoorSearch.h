@@ -69,11 +69,11 @@ static_assert(offsetof(TeleportDoorSearch, nextNodeSlot) == 0x28, "TeleportDoorS
 static_assert(offsetof(TeleportDoorSearch, oldestNodeSlot) == 0x30, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, allocatedNodeCount) == 0x38, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk40) == 0x40, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, nodeMapCapacity) == 0x4C, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, nodeMapFree) == 0x50, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, nodeMapGood) == 0x54, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, nodeMapSentinel) == 0x58, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, nodeMapEntries) == 0x68, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, nodeMap.capacity) == 0x4C, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, nodeMap.free) == 0x50, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, nodeMap.good) == 0x54, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, nodeMap.sentinel) == 0x58, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, nodeMap.entries) == 0x68, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, searchQueueMaxFitness) == 0x70, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, openNodeBuckets) == 0x78, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk110) == 0x110, "TeleportDoorSearch layout");

@@ -4,15 +4,6 @@
 #include "types/BSNavmeshInfo.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1404dd150_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404dd150_entry {
-    unsigned char _pad_0[0x28];
-    void* unk28;  // 28
-};
-static_assert(sizeof(Struct_1404dd150_entry) == 0x30, "Struct_1404dd150_entry layout");
-}
-
 // Opaque_1404dd150_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404dd150_entries;
 extern "C" int ScrapPtrArray_AddUnique(void** a, BSNavmeshInfo* b);  // 1404ded60
@@ -32,7 +23,7 @@ extern "C" bool sub_1404dd150(BSNavmeshInfo* node /* src: GUESS (medium) */, voi
                 unsigned entryId = entries ? ((unsigned*)entries)[index] : 0u;  // src: GUESS (low)
                 void* registry = BSNavmeshInfoMap_pInstance;  // src: GUESS (medium)
                 entry = (BSNavmeshInfo*)((BSNavmeshInfoMap*)registry)->GetNavmeshInfo(entryId);
-                if (entry && ((Struct_1404dd150_entry*)entry)->unk28)
+                if (entry && entry->navMesh)
                     break;
                 ++index;
                 if (!ok)

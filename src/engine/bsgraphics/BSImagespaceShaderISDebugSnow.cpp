@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141508850  name: BSImagespaceShaderISDebugSnow::~BSImagespaceShaderISDebugSnow  // src: GUESS (confidence: high) (calls base dtor then conditionally sized-frees 0x1a8 bytes when flags&1, the scalar deleting destruc)
-// sub_141508850: call base dtor-like sub_1415647f0; if (flag&1) sized-free (0x1a8); return this.
+// sub_141508850: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISDebugSnow* BSImagespaceShaderISDebugSnow::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508850);
     this->Destruct_1415647f0();

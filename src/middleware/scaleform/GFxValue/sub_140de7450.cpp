@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Releases refcounted entries of the array at *a1, then frees the array via the manager vfunc +0x60 and nulls *a1.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -16,35 +18,17 @@ struct Struct_140de7450_entries {
 };
 }
 
-namespace {
-// Struct_140de7450_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de7450_p {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de7450_p) == 0xC, "Struct_140de7450_p layout");
-}
-
-namespace {
-// Struct_140de7450_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de7450_result {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140de7450_result) == 0x10, "Struct_140de7450_result layout");
-}
-
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" __int64 sub_140de7450(long long* tbl /* src: GUESS (low) */) {
-    Struct_140de7450_result* result = (Struct_140de7450_result*)(*tbl);
+    GHashSetBase__TableType* result = (GHashSetBase__TableType*)(*tbl);
     if (result) {
         __int64 offset = 0;
-        __int64 remaining = result->sizeMask + 1;
+        __int64 remaining = (long long)result->SizeMask + 1;
         do {
             char* entries = (char*)(*tbl);
             if (*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->nextIndex != (__int64)0xFFFFFFFFFFFFFFFEull) {
-                Struct_140de7450_p* p = (Struct_140de7450_p*)(*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->name & (__int64)0xFFFFFFFFFFFFFFFCull);
+                CountedObject* p = (CountedObject*)(*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->name & (__int64)0xFFFFFFFFFFFFFFFCull);
                 if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
                 *(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
@@ -52,7 +36,7 @@ extern "C" __int64 sub_140de7450(long long* tbl /* src: GUESS (low) */) {
             offset += 0x20;
             --remaining;
         } while (remaining);
-        result = (Struct_140de7450_result*)(((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)*tbl));
+        result = (GHashSetBase__TableType*)(((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)*tbl));
         *tbl = 0;
     }
     return (__int64)result;

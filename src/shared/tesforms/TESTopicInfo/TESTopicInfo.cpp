@@ -23,7 +23,9 @@
 #include "types/_nested.h"
 #include "skd_ints.h"
 #include "free_global_block.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
+extern "C" clib::BSTScatterTableBody g_TESTopicInfo_SetFlag0x2000Bit_data;  // the whole hash map
 
 namespace {
 // Struct_1403f22c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -393,7 +395,6 @@ bool TESTopicInfo::Load(TESFile* mod) {
 }
 
 // sub_1403f1b90  name: TESTopicInfo::InitItemImpl  // src: COMMONLIB (vtable slot 0x13: void InitItemImpl() override)
-// sub_1403f1b90: TESTopicInfo::InitItemImpl
 void TESTopicInfo::InitItemImpl() {
     SKD_FN(1403f1b90);
     // Bail out if the info is already flagged (bit 3 of formFlags).
@@ -406,20 +407,7 @@ void TESTopicInfo::InitItemImpl() {
 
     if (((this->data.flags >> 13) & 1) != 0) {
         uint64_t found = 0;  // src: GUESS (low)
-        uint32_t hashKey;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&hashKey, (uint64_t)this);
-        if (g_TESTopicInfo_InitItemImpl_ptr_3) {
-            Struct_1403f1b90_bucket* bucket = &((Struct_1403f1b90_bucket*)g_TESTopicInfo_InitItemImpl_ptr_3)[(hashKey & (g_TESTopicInfo_InitItemImpl_int - 1))];  // src: GUESS (low)
-            if (bucket->next) {
-                while ((char*)bucket->key != (char*)this) {
-                    bucket = (Struct_1403f1b90_bucket*)bucket->next;
-                    if ((char*)bucket == (char*)g_TESTopicInfo_InitItemImpl_ptr_2)
-                        goto LABEL_9;
-                }
-                found = bucket->ref;
-            }
-        }
-    LABEL_9:
+        hash_map::TableOf<uint64_t, uint64_t>(g_TESTopicInfo_SetFlag0x2000Bit_data).GetAt((uint64_t)this, found);
         uint64_t resultRef;  // src: GUESS (low)
         if (found) {
             formIdA = found;
@@ -744,7 +732,7 @@ void TESTopicInfo::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_P
 }
 
 // sub_1403f45f0  name: TESTopicInfo::~TESTopicInfo  // src: COMMONLIB (vtable slot 0x0: ~TESTopicInfo() override)
-// TESTopicInfo deleting destructor: set vtable, run member/base dtors, free(this, 0x50) if flag bit0.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESTopicInfo* TESTopicInfo::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403f45f0);
     (*(void**)this) = TESTopicInfo_vftable;

@@ -12,7 +12,7 @@ struct SeekStream {
 }
 
 // sub_1409f0550  name: BSCounterStorage::`scalar deleting destructor'  // src: FO4_PDB (BSCounterStorage::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor: runs base dtor sub_140ec1680, then sized delete (0x28) if flags&1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSCounterStorage* BSCounterStorage::DeletingDtor(unsigned int flags) {
     SKD_FN(1409f0550);
     this->Destruct();

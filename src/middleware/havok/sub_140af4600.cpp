@@ -1,6 +1,8 @@
 // name: hkbStateMachine::setState  // src: LE_MAP (?setState@hkbStateMachine@@QAEXHABVhkbContext@@_N11@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)
 // sub_140af4600: transitions state or evaluates transition array and invokes state update callbacks
 #include "types/hkbContext.h"
+#include "types/hkbCharacter.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/Struct_140af4600.h"
 #include "types/hkbStateMachine.h"
 #include <stdint.h>
@@ -12,24 +14,6 @@ struct Struct_140c40020_unk08 {
     unsigned char _pad_0[0xB8];
     void* unkB8;  // B8
 };
-}
-
-namespace {
-// Struct_140af4600_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af4600_unk00 {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af4600_unk00) == 0x60, "Struct_140af4600_unk00 layout");
-}
-
-namespace {
-// Struct_140af4600_off_1420BCE08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af4600_off_1420BCE08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140af4600_off_1420BCE08) == 0x28, "Struct_140af4600_off_1420BCE08 layout");
 }
 
 namespace {
@@ -60,7 +44,7 @@ extern "C" void* DAT_1420bce08;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, unsigned int stateId /* name src: FO4_PDB */, hkbContext* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
-    Struct_140af4600* stateData = (Struct_140af4600*)((Struct_140af4600_unk00*)context->character)->behaviorGraph;
+    Struct_140af4600* stateData = (Struct_140af4600*)context->character->behaviorGraph;
     if (self->isActive && !ignoreTransitions) {
         if (self->canTransition((char*)stateData)) {
             void* eventData = ((Struct_140c40020_unk08*)(*(uint64_t*)&context->behavior))->unkB8;
@@ -75,7 +59,7 @@ extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, u
                 int32_t cap = arr.cap;
                 arr.size = 0;
                 if (cap >= 0) {
-                    (*(void (**)(void*, void*, unsigned int))((Struct_140af4600_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                    (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         &hkContainerHeapAllocator_s_alloc, arr.data, (cap & 0x3FFFFFFF) << 4);
                 }
                 return;
@@ -83,7 +67,7 @@ extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, u
             int32_t cap = arr.cap;
             arr.size = 0;
             if (cap >= 0) {
-                (*(void (**)(void*, void*, unsigned int))((Struct_140af4600_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+                (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     &hkContainerHeapAllocator_s_alloc, arr.data, (cap & 0x3FFFFFFF) << 4);
             }
         }

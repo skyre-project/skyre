@@ -1,16 +1,8 @@
 // name: GArray<GFxStyledText::HTMLImageTagInfo>::~GArray  // src: GUESS (confidence: medium) (destroys 0x40-byte records of image description and two strings, filled by ParseHtml, then frees the buffer)
 #include <intrin.h>
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d8de50_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8de50_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d8de50_obj) == 0xC, "Struct_140d8de50_obj layout");
-}
 
 namespace {
 // Struct_140d8de50_cursor: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -40,10 +32,10 @@ extern "C" __int64 sub_140d8de50(Struct_140d8de50_recordArray* recordArray /* sr
     long long remaining = recordArray->count;  // src: GUESS (high) record count
     Struct_140d8de50_cursor* cursor = (Struct_140d8de50_cursor*)&((unsigned char(*)[0x40])recordArray->entries)[remaining - 1];  // src: GUESS (medium) last record
     for (; remaining; --remaining) {
-        Struct_140d8de50_obj* obj = (Struct_140d8de50_obj*)(cursor->unk18 & ~3LL);  // src: GUESS (low) tagged refcounted object
+        CountedObject* obj = (CountedObject*)(cursor->unk18 & ~3LL);  // src: GUESS (low) tagged refcounted object
         if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, obj);  // retail rdx = p (and rdx,-4)
-        obj = (Struct_140d8de50_obj*)(cursor->unk08 & ~3LL);
+        obj = (CountedObject*)(cursor->unk08 & ~3LL);
         if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, obj);  // retail rdx = p (and rdx,-4)
         if (*(void**)cursor)

@@ -1,17 +1,11 @@
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
+#include "engine_views.h"
 #include "placeholder_slots.h"
 #include "types/Struct_140df9f10.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140df9f10_buckets: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
-struct Struct_140df9f10_buckets {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140df9f10_slot: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
@@ -26,14 +20,6 @@ namespace {
 // Struct_140df9f10_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df9f10_table_el {
     unsigned char unk00[0x18];  // 00
-};
-}
-
-namespace {
-// Struct_140df9f10_nameNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140df9f10_nameNode {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -97,7 +83,7 @@ extern "C" void sub_140df9f10(Struct_140df9f10* entry /* src: GUESS (medium) */)
         const char* name;  // src: GUESS (medium)
         Struct_140df9f10_target* target = ((Struct_140df9f10_unk30*)entry->font)->fontFace;  // src: GUESS (medium)
         if ((*nameNode & 0x7fffffffffffffffULL) != 0) {
-            name = (char*)&((Struct_140df9f10_nameNode*)nameNode)->refCount[4];
+            name = (char*)&((unsigned char*)&((CountedObject*)nameNode)->refCount)[4];
         } else {
             // no inline name: ask the target for its name
             name = ((const char* (*)(void*))(*(const FontFace_vtbl**)target)->GetName)(target);  // class: GUESS (confidence: low) (placeholder: class not known)
@@ -108,7 +94,7 @@ extern "C" void sub_140df9f10(Struct_140df9f10* entry /* src: GUESS (medium) */)
         do { ++len; } while (name[len]);
         unsigned long long nameHash = GString_BernsteinHashFunctionCIS(name, len, 0x1505);  // src: GUESS (medium)
         unsigned long long* buckets = (unsigned long long*)owner->handleSet;  // src: GUESS (medium)
-        unsigned long long homeIdx = ((Struct_140df9f10_buckets*)buckets)->sizeMask & (nameHash ^ ((flagsA | flagsB) & 3));  // src: GUESS (medium)
+        unsigned long long homeIdx = ((GHashSetBase__TableType*)buckets)->SizeMask & (nameHash ^ ((flagsA | flagsB) & 3));  // src: GUESS (medium)
         unsigned long long curIdx = homeIdx;  // src: GUESS (medium)
         unsigned long long* slot = buckets + 3 * curIdx + 2;  // src: GUESS (medium)
         if (slot[0] != 0xFFFFFFFFFFFFFFFEULL && ((Struct_140df9f10_slot*)slot)->homeBucket == homeIdx) {
@@ -154,6 +140,6 @@ extern "C" void sub_140df9f10(Struct_140df9f10* entry /* src: GUESS (medium) */)
     if (entry->font) GFxResource_Release_07fb0(entry->font);
     // strip tag bits from the shared name node, then drop its refcount
     char* nameNode = (char*)(entry->fontName & ~3ULL);  // src: GUESS (medium)
-    if (_InterlockedDecrement((volatile long*)&((Struct_140df9f10_nameNode*)nameNode)->refCount[0]) == 0)
+    if (_InterlockedDecrement((volatile long*)&((unsigned char*)&((CountedObject*)nameNode)->refCount)[0]) == 0)
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, (void*)nameNode);
 }

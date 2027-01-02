@@ -2,18 +2,11 @@
 // Layout: types/BGSImpactManager__ImpactDebugDataManager.h
 #include "mem_context.h"
 #include "types/BGSImpactManager__ImpactDebugDataManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include <stdint.h>
-namespace {
-// Struct_1406439b0_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406439b0_lockWord {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406439b0_lockWord) == 0x8, "Struct_1406439b0_lockWord layout");
-}
 namespace {
 // Struct_1406439b0_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406439b0_objB {
@@ -55,7 +48,7 @@ unsigned long BGSImpactManager__ImpactDebugDataManager::TrackImpact(char* objA /
     SKD_FN(1406439b0);
     BGSImpactManager__ImpactDebugDataManager* self /* src: GUESS (medium) */ = this;
     Struct_1406439b0_objB* objB /* src: GUESS (low) */ = (Struct_1406439b0_objB*)objB__p;
-    Struct_1406439b0_lockWord* lockWord = (Struct_1406439b0_lockWord*)&self->debugDataLock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockWord = (clib::BSSpinLock*)&self->debugDataLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockWord, 0);
     unsigned long threadId;  // src: GUESS (medium)
     if (self->debugEnabled && self->currentLogLevel >= minCount) {

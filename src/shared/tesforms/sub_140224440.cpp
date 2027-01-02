@@ -1,6 +1,7 @@
 // name: EnsureEffectShaderPropertyRecursive  // src: GUESS (confidence: medium) (allocates 0xa0 BSEffectShaderProperty when geometry lacks one, then recurses over child array)
 // sub_140224440 -- ensure node has a 0xa0-byte component allocated, then recurse into children
 #include "types/MemoryManager.h"
+#include "types/NiNode.h"
 #include "types/BSEffectShaderProperty.h"
 #include "types/BSGeometry.h"
 
@@ -18,17 +19,6 @@ static_assert(sizeof(Struct_140224440_self) == 0x8, "Struct_140224440_self layou
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-namespace {
-// Struct_140224440_niNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140224440_niNode {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140224440_niNode) == 0x128, "Struct_140224440_niNode layout");
-}
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(void*);  // 141529a00
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
@@ -49,12 +39,12 @@ extern "C" void sub_140224440(Struct_140224440_self* self) {
         Comp* obj = new Comp();  // src: GUESS (medium) new effect-shader component
         node->SetShaderProperty((BSLightingShaderProperty*)obj);
     }
-    Struct_140224440_niNode* niNode = (Struct_140224440_niNode*)((void* (*)(void*))(((void**)self->unk00))[0x18 / 8])(self);  // src: GUESS (medium) result of AsNode
-    if (niNode && (unsigned short)childIndex < niNode->childCount) {
+    NiNode* niNode = (NiNode*)((void* (*)(void*))(((void**)self->unk00))[0x18 / 8])(self);  // src: GUESS (medium) result of AsNode
+    if (niNode && (unsigned short)childIndex < niNode->children.freeIdx) {
         do {
-            Opaque_140224440_child* child = (Opaque_140224440_child*)((void***)niNode->children)[childIndex];  // src: GUESS (medium) child pointer array
+            Opaque_140224440_child* child = (Opaque_140224440_child*)((void***)niNode->children.data)[childIndex];  // src: GUESS (medium) child pointer array
             if (child) sub_140224440((Struct_140224440_self*)child);
             ++childIndex;
-        } while (childIndex < niNode->childCount);
+        } while (childIndex < niNode->children.freeIdx);
     }
 }

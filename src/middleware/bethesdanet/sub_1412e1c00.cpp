@@ -2,15 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412e1c00: resolves info.contentId via vcall/factory; on empty contentId logs and dispatches a default entry.
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
-namespace {
-// Struct_1412e1c00_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e1c00_v12 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e1c00_v12) == 0x1A78, "Struct_1412e1c00_v12 layout");
-}
 struct Slot {
     void* obj;
     void (*fn)(void*);
@@ -56,8 +49,8 @@ extern "C" void* sub_1412e1c00(void* object /* src: GUESS (low) */, void** conte
         s.fn = bnet_DeleteObject_d7200;
         s.a = 0;
         s.b = 0;
-        Struct_1412e1c00_v12* globalContext = (Struct_1412e1c00_v12*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(globalContext->network, object, &s);
+        bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)globalContext->network, object, &s);
         if (s.fn) s.fn(s.obj);
         s.obj = 0;
         if (p.fn) p.fn(p.obj);

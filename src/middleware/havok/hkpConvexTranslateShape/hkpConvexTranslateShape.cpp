@@ -1,6 +1,10 @@
 // hkpConvexTranslateShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpConvexTranslateShape.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConvexTranslateShape.h"
+#include "types/hkpShapeRayCastOutput.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -35,16 +39,6 @@ static_assert(sizeof(Struct_140b42370_a3) == 0x28, "Struct_140b42370_a3 layout")
 }
 
 namespace {
-// Struct_140b42370_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b42370_a4 {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeKeys[0x20];  // +20  src: GUESS (medium)
-    int shapeKeyIndex;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b42370_a4) == 0x44, "Struct_140b42370_a4 layout");
-}
-
-namespace {
 // Struct_140b42470_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b42470_a3 {
     unsigned char _pad_0[0x10];
@@ -62,49 +56,6 @@ struct Struct_140b42640_this {
 static_assert(sizeof(Struct_140b42640_this) == 0x58, "Struct_140b42640_this layout");
 }
 
-namespace {
-// Struct_140b42370_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b42370_p {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b42370_p) == 0x18, "Struct_140b42370_p layout");
-}
-
-namespace {
-// Struct_140b42370_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b42370_q {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b42370_q) == 0x18, "Struct_140b42370_q layout");
-}
-
-namespace {
-// Struct_140b42370_tv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b42370_tv {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b42370_tv) == 0x20, "Struct_140b42370_tv layout");
-}
-
-namespace {
-// Struct_140b42370_tv2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b42370_tv2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b42370_tv2) == 0x20, "Struct_140b42370_tv2 layout");
-}
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419eb1e0[];
 extern "C" char DAT_1419c09c0[];
@@ -157,31 +108,31 @@ void* hkpConvexTranslateShape::getCollisionSpheresImpl_140b42280(char* outSphere
 char* hkpConvexTranslateShape::castRayImpl_140b42370(char* hitFlag /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, char* castState /* src: GUESS (medium) */) {
     SKD_FN(140b42370);
     hkpConvexTranslateShape* convexTranslateShape = this;
-    Struct_140b42370_tv* tv = (Struct_140b42370_tv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b42370_p* p = (Struct_140b42370_p*)tv->timerCursor;
-    if ((unsigned long long)p < tv->timerEnd) {
-        p->label = str_TtrcConvTransl;
+    hkMonitorStream* tv = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* p = (hkMonitorStream__TimerCommand*)tv->end;
+    if ((unsigned long long)p < ((unsigned long long)tv->capacityMinusPadding)) {
+        p->name = (const char *)str_TtrcConvTransl;
         p->timeStamp = __rdtsc();
-        tv->timerCursor = (unsigned long long)&p->unk10;
+        tv->end = (char *)(unsigned long long)&p->next;
     }
     __m128 localFrom = _mm_sub_ps(*(__m128*)object, *(__m128*)&convexTranslateShape->translation);
     __m128 localInput[3];
     localInput[2] = *(__m128*)((Struct_140b42370_a3*)object)->unk20;
     __m128 localTo = _mm_sub_ps(*(__m128*)((Struct_140b42370_a3*)object)->rayTo, *(__m128*)&convexTranslateShape->translation);
-    ++((Struct_140b42370_a4*)castState)->shapeKeyIndex;
+    ++((hkpShapeRayCastOutput*)castState)->shapeKeyIndex;
     hkpShape* obj = (hkpShape*)convexTranslateShape->childShape.childShape;
     localInput[0] = localFrom;
     localInput[1] = localTo;
     (*(void (**)(void*, char*, void*, void*))(*(char**)obj + 0x40))(obj, hitFlag, localInput, castState);
-    --((Struct_140b42370_a4*)castState)->shapeKeyIndex;
+    --((hkpShapeRayCastOutput*)castState)->shapeKeyIndex;
     if (*hitFlag)
-        ((int*)&((Struct_140b42370_a4*)castState)->shapeKeys[0])[((Struct_140b42370_a4*)castState)->shapeKeyIndex] = 0;
-    Struct_140b42370_tv2* tv2 = (Struct_140b42370_tv2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b42370_q* q = (Struct_140b42370_q*)tv2->timerCursor;
-    if ((unsigned long long)q < tv2->timerEnd) {
-        q->label = str_Et;
+        ((int*)&((unsigned char*)((hkpShapeRayCastOutput*)castState)->shapeKeys)[0])[((hkpShapeRayCastOutput*)castState)->shapeKeyIndex] = 0;
+    hkMonitorStream* tv2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* q = (hkMonitorStream__TimerCommand*)tv2->end;
+    if ((unsigned long long)q < ((unsigned long long)tv2->capacityMinusPadding)) {
+        q->name = (const char *)str_Et;
         q->timeStamp = __rdtsc();
-        tv2->timerCursor = (unsigned long long)&q->unk10;
+        tv2->end = (char *)(unsigned long long)&q->next;
     }
     return hitFlag;
 }

@@ -1,6 +1,7 @@
 // IAnimationGraphManagerLoadingTask: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IAnimationGraphManagerLoadingTask.h
 #include "types/_nested.h"
+#include "types/ModelLoader.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/BShkbHkxDB__QueuedHandles.h"
 #include "types/IAnimationGraphManagerLoadingTask.h"
@@ -52,15 +53,6 @@ struct Struct_140554990_tmp {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140554990_tmp) == 0x18, "Struct_140554990_tmp layout");
-}
-
-namespace {
-// Struct_140554fe0_DAT_14219e5e8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140554fe0_DAT_14219e5e8 {
-    unsigned char _pad_0[0xB0];
-    char* backgroundProcessThread;  // B0  src: GUESS (low) (field of ModelLoader)
-};
-static_assert(sizeof(Struct_140554fe0_DAT_14219e5e8) == 0xB8, "Struct_140554fe0_DAT_14219e5e8 layout");
 }
 
 // Opaque_140554f00_ctx: an object the code only passes on; src: SHAPE (class not known)
@@ -361,7 +353,7 @@ void IAnimationGraphManagerLoadingTask::TryQueue() {
     // Cheap read first, then CAS so only one caller claims the queue slot.
     if (*flag == 0 && _InterlockedCompareExchange(flag, 1, 0) == 0) {
         // Dispatch to BackgroundProcessThread::QueueObjectToBucket.
-        BackgroundProcessThread_QueueObjectToBucket(((Struct_140554fe0_DAT_14219e5e8*)ModelLoader_pInstance)->backgroundProcessThread, (void**)this);
+        BackgroundProcessThread_QueueObjectToBucket((char *)((ModelLoader*)ModelLoader_pInstance)->backgroundProcessThread, (void**)this);
     }
 }
 
@@ -381,7 +373,7 @@ struct DtorBody_140555dc0 : DtorBase_140555dc0 {
 }
 
 // sub_140555dc0  name: IAnimationGraphManagerLoadingTask::`scalar deleting destructor'  // src: LE_MAP (??_GIAnimationGraphManagerLoadingTask@@UAEPAXI@Z, matched by vtable slot 0x0 of IAnimationGraphManagerLoadingTask)
-// sub_140555dc0: IAnimationGraphManagerLoadingTask scalar deleting dtor (array at +0x98, base dtor, optional free 0x2d0)
+// sub_140555dc0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (gamebryo/nianimation/IAnimationGraphManagerLoadingTask_555dc0.cpp)
 IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(140555dc0);

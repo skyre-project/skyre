@@ -3,24 +3,16 @@
 // else open batch, (ent->vfn[6]()==1 && ent->+0x80->+0x10==self) -> sub_140b55e60(self); release/detach via sub_140aa26b0, sub_140b5ea10(self,ent,1),
 // sub_140b643b0(ent,self), sub_140aa2770; close batch; *out=1.
 #include "types/hkpWorld.h"
+#include "types/hkpConstraintChainInstanceAction.h"
 #include "types/ahkpWorld.h"
 #include "havok_world_batch_commands.h"
-
-namespace {
-// Struct_140b55a60_ent_unk80: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140b55a60_ent::unk80; class not known)
-struct Struct_140b55a60_ent_unk80 {
-    unsigned char _pad_0[0x10];
-    char* unk10;  // 10
-};
-static_assert(sizeof(Struct_140b55a60_ent_unk80) == 0x18, "Struct_140b55a60_ent_unk80 layout");
-}
 
 namespace {
 // Struct_140b55a60_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b55a60_ent {
     void* unk00;  // 00
     unsigned char _pad_8[0x78];
-    Struct_140b55a60_ent_unk80* action;  // 80  src: GUESS (medium)
+    hkpConstraintChainInstanceAction* action;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b55a60_ent) == 0x88, "Struct_140b55a60_ent layout");
 }
@@ -39,7 +31,7 @@ extern "C" bool* sub_140b55a60(ahkpWorld* self, bool* out, Struct_140b55a60_ent*
     }
     self->criticalOperationsLockCount = 1;
     int k = ((int (*)(void*))((void**)ent->unk00)[0x30 / 8])(ent);
-    if (k == 1 && ent->action->unk10 == (char*)self) hkpWorld_removeActionImmediately(self, ent->action);
+    if (k == 1 && (char *)ent->action->world == (char*)self) hkpWorld_removeActionImmediately(self, ent->action);
     hkReferencedObject_AddReference(ent);
     hkpWorldOperationUtil_removeConstraintImmediately(self, ent, 1);
     hkpConstraintInstance_setFixedRigidBodyPointersToZero(ent, self);

@@ -13,6 +13,7 @@
 #include "types/TESBoundObject.h"
 #include "types/TESAmmo.h"
 #include "global_names.h"  // global names
+#include "round_down.h"
 struct Actor;
 struct EnchantmentItem;
 struct InventoryEntryData;
@@ -45,10 +46,7 @@ char ArrowReleaseHandler::executeHandler(Actor* actor /* src: GUESS (medium) */)
         TESForm* resolved = (TESForm*)TESEnchantableForm_GetFormEnchanting(weaponForm, ammoForm);  // src: GUESS (low)
         if (resolved) {
             float value = MagicItem_CalculateTotalGoldValue((MagicItem*)resolved, actor);  // src: GUESS (low)
-            int truncated = value;  // src: GUESS (low)
-            float floored = truncated;  // src: GUESS (low)
-            if (value - floored < 0.0f)
-                floored = floored - 1.0f;
+            float floored = RoundDown(value);  // src: GUESS (low)
             ActorValueOwner* avBlock = &static_cast<ActorValueOwner&>(*actor);  // src: GUESS (low)
             if (avBlock->GetActorValue(0x40) >= floored)
                 avBlock->ModActorValue(2, 0x40, -value);
@@ -66,7 +64,7 @@ char ArrowReleaseHandler::executeHandler(Actor* actor /* src: GUESS (medium) */)
 }
 
 // sub_1407d3970  name: ArrowReleaseHandler::~ArrowReleaseHandler  // src: GUESS (confidence: medium) (slot 0 of ArrowReleaseHandler vtable; flag bit0 frees 0x10-byte object; resets vptr to IHandlerFunctor)
-// Scalar deleting destructor: sets vptr to IHandlerFunctor<Actor,BSFixedStringCI> vftable, frees (sized 0x10) if flag bit0 set, returns this.
+// Destroys the handler; the caller's flag says whether its memory is freed too.
 ArrowReleaseHandler* ArrowReleaseHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407d3970);
     (*(void**)(this)) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;

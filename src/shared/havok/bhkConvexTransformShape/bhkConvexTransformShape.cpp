@@ -2,6 +2,7 @@
 // Layout: types/bhkConvexTransformShape.h
 #include "mem_context.h"
 #include "types/hkpShape.h"
+#include "types/hkpConvexTransformShape.h"
 #include "types/hkpConvexTransformShapeBase.h"
 #include "types/bhkBoxShape.h"
 #include "types/Struct_141090af0.h"
@@ -28,15 +29,6 @@
 MADE_BY(bhkConvexTransformShape, 0x28, 1410ad500);
 
 namespace {
-// Struct_1410ace60_refBase2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ace60_refBase2 {
-    unsigned char _pad_0[0x40];
-    unsigned char transform[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ace60_refBase2) == 0x48, "Struct_1410ace60_refBase2 layout");
-}
-
-namespace {
 // Struct_1410ac950_transform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ac950_transform {
     unsigned char _pad_0[0x8];
@@ -54,48 +46,12 @@ static_assert(sizeof(Struct_1410ac950_transform) == 0x50, "Struct_1410ac950_tran
 }
 
 namespace {
-// Struct_1410acad0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410acad0_refObj {
-    unsigned char _pad_0[0x30];
-    char* childShape;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410acad0_refObj) == 0x38, "Struct_1410acad0_refObj layout");
-}
-
-namespace {
-// Struct_1410acb20_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410acb20_referenced {
-    unsigned char _pad_0[0x30];
-    void* childShape;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410acb20_referenced) == 0x38, "Struct_1410acb20_referenced layout");
-}
-
-namespace {
-// Struct_1410ace60_refBase: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ace60_refBase {
-    unsigned char _pad_0[0x30];
-    unsigned long long childShape;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ace60_refBase) == 0x38, "Struct_1410ace60_refBase layout");
-}
-
-namespace {
 // Struct_1410ad170_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ad170_ctx {
     unsigned char _pad_0[0x68];
     float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ad170_ctx) == 0x6C, "Struct_1410ad170_ctx layout");
-}
-
-namespace {
-// Struct_1410ad3a0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410ad3a0_holder {
-    unsigned char _pad_0[0x10];
-    char* userData;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410ad3a0_holder) == 0x18, "Struct_1410ad3a0_holder layout");
 }
 
 namespace {
@@ -264,7 +220,7 @@ long long bhkConvexTransformShape::UpdateChildShape(NiStream* param2 /* src: GUE
     // Offsets past the header-known fields are not typed, so the walk stays on char*.
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
     if (refObj) {
-        Struct_141090af0* child = (Struct_141090af0*)((Struct_1410acad0_refObj*)refObj)->childShape;  // src: GUESS (low)
+        Struct_141090af0* child = (Struct_141090af0*)((hkpConvexTransformShape*)refObj)->childShape.childShape;  // src: GUESS (low)
         if (child) {
             char* target = (char*)child->wrapper;  // src: GUESS (low)
             if (target)
@@ -282,7 +238,7 @@ void bhkConvexTransformShape::SaveBinary_1410acb20(NiStream* stream /* src: GUES
     NiObject* refObj = 0;  // src: GUESS (low) (object passed to stream vfunc+0x60)
     hkReferencedObject* referenced = this->referencedObject;  // src: GUESS (medium) (ref pointer of this)
     if (referenced) {
-        Struct_141090af0* inner = (Struct_141090af0*)((Struct_1410acb20_referenced*)referenced)->childShape;  // src: GUESS (low)
+        Struct_141090af0* inner = (Struct_141090af0*)((hkpConvexTransformShape*)referenced)->childShape.childShape;  // src: GUESS (low)
         if (inner)
             refObj = (NiObject*)inner->wrapper;
     }
@@ -341,7 +297,6 @@ void** bhkConvexTransformShape::Destruct(__int64 a2 /* src: GUESS (low) (unused 
 }
 
 // sub_1410acd90  name: bhkConvexTransformShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// sub_1410acd90: cloned from sub_141088490 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410acd90: TLS-tagged allocate-and-dispatch helper; returns the allocated object (or null).
 void* bhkConvexTransformShape::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(1410acd90);
@@ -368,9 +323,9 @@ bhkSerializable* bhkConvexTransformShape::GetOrCreateState(bool* outIsNull /* sr
         if (this->referencedObject != nullptr) {
             bhkConvexShape_GetCinfo(this, (float*)obj);
             hkReferencedObject* refBase = this->referencedObject;  // src: GUESS (low) ref object base
-            uint64_t refField30 = refBase ? ((Struct_1410ace60_refBase*)refBase)->childShape : 0;  // src: GUESS (low) value at ref+0x30
+            uint64_t refField30 = refBase ? ((unsigned long long)((hkpConvexTransformShape*)refBase)->childShape.childShape) : 0;  // src: GUESS (low) value at ref+0x30
             obj->f8 = refField30;
-            Struct_1410ace60_refBase2* refBase2 = (Struct_1410ace60_refBase2*)this->referencedObject;  // src: GUESS (low)
+            hkpConvexTransformShape* refBase2 = (hkpConvexTransformShape*)this->referencedObject;  // src: GUESS (low)
             const __m128* srcMatrix = refBase2 ? (const __m128*)&refBase2->transform : hkTransformIdentity;  // src: GUESS (low) matrix source, falls back to default
             _mm_storeu_ps((float*)&obj->m0, _mm_loadu_ps((const float*)&srcMatrix[0]));
             _mm_storeu_ps((float*)&obj->m1, _mm_loadu_ps((const float*)&srcMatrix[1]));
@@ -462,9 +417,9 @@ void bhkConvexTransformShape::AdjustRefCount(char increment /* src: GUESS (high)
         AutoMemContext tag(MC_HAVOK_SHAPE);  // src: GUESS (medium) TLS tag held for the release path only
         hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
-            Struct_1410ad3a0_holder* holder = (Struct_1410ad3a0_holder*)((Struct_1410acad0_refObj*)refObj)->childShape;  // src: GUESS (low)
+            hkpShape* holder = ((hkpConvexTransformShape*)refObj)->childShape.childShape;  // src: GUESS (low)
             if (holder) {
-                char* refCounted = holder->userData;  // src: GUESS (low)
+                char* refCounted = (char *)holder->userData;  // src: GUESS (low)
                 if (refCounted) {
                     if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refCounted)->_refCount, -1) == 1)
                         ((NiRefObject*)refCounted)->DeleteThis();

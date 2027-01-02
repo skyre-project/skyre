@@ -73,30 +73,11 @@ struct Struct_1407bb190_d {
 };
 }
 
-namespace {
-// Struct_1407bb4b0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bb4b0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407bb4b0_unk20) == 0x10, "Struct_1407bb4b0_unk20 layout");
-}
-
 // Opaque_1407b9ad0_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407b9ad0_arg3;
 
 // Opaque_1407b9ad0_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407b9ad0_arg4;
-
-namespace {
-// Struct_1407bb4b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407bb4b0_entry {
-    unsigned char _pad_0[0x20];
-    Struct_1407bb4b0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407bb4b0_entry) == 0x30, "Struct_1407bb4b0_entry layout");
-}
 
 namespace {
 // Struct_1407bb190_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -173,7 +154,7 @@ struct Flee : Mid {
     __forceinline Flee(void* target /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
         FleePackage* self = (FleePackage*)this;  // src: GUESS (high) (package base pointer used by all field writes)
         self->fleePointX = 0;
-        self->unk100 = 0;
+        self->fleePointZ = 0;
         *(void**)&self->teleportDoorHandle = 0;
         ((TESPackage*)self)->SetPackType(0x16);
         self->packData.packFlags |= 6;
@@ -209,7 +190,7 @@ struct Flee : Mid {
         ((TESPackage*)self)->SetIsCreated(true);
         *(float*)&self->fleePointX = NiPoint3_ZERO;
         ((float*)&self->fleePointX)[1] = g_HighProcessData_ctor_float;
-        *(float*)&self->unk100 = g_HighProcessData_ctor_float_2;
+        *(float*)&self->fleePointZ = g_HighProcessData_ctor_float_2;
         *(unsigned*)&self->fleeTimer[0] = 0xBF800000u;
         *(unsigned short*)&self->fleeSucceeded[0] = 0;
         *(void**)&self->teleportDoorHandle = 0;
@@ -544,15 +525,15 @@ long long FleePackage::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */
         u64 remaining = count;  // src: GUESS (medium)
         do {
             unsigned entryId = *(unsigned*)(*entryPtrs + byteOffset);  // src: GUESS (medium)
-            Struct_1407bb4b0_entry* entry = 0;  // src: GUESS (medium) -- ref-counted object
+            TESObjectREFR* entry = 0;  // src: GUESS (medium) -- ref-counted object
             BSPointerHandleManagerInterface_GetSmartPointer(&entryId, (char**)&entry);
             buf->WriteTag3((unsigned long long)entry);
             if (entry) {
                 // release one reference; destroy via vtable slot 1 when the count hits a boundary
-                unsigned newCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1;  // src: GUESS (medium)
+                unsigned newCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) - 1;  // src: GUESS (medium)
                 lastRefCount = newCount;
                 if ((newCount & 0x3FF) == 0)
-                    ((NiRefObject*)&entry->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*entry))->DeleteThis();
             }
             byteOffset += 4;
             --remaining;
@@ -646,7 +627,7 @@ LABEL_16:
 }
 
 // sub_1407bb850  name: FleePackage::`scalar deleting destructor'  // src: LE_MAP (??_GFleePackage@@UAEPAXI@Z, matched by vtable slot 0x0 of FleePackage)
-// sub_1407bb850: FleePackage scalar deleting destructor.
+// sub_1407bb850: Destroys the object; the caller's flag says whether its memory is freed too.
 FleePackage* FleePackage::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407bb850);
     FleePackage_1407bb850* self = (FleePackage_1407bb850*)this;

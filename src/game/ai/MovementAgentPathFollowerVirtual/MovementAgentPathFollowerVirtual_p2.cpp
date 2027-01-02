@@ -23,7 +23,6 @@ extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141229c80  name: MovementAgentPathFollowerVirtual::~MovementAgentPathFollowerVirtual  // src: FO4_PDB (??1MovementAgentPathFollowerVirtual@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.7, gap 3.7)
-// sub_141229c80: MovementAgentPathFollowerVirtual teardown (vtable reset, release members, base dtor tail-call)
 void MovementAgentPathFollowerVirtual::Destruct() {
     SKD_FN(141229c80);
     (*(void**)this) = MovementAgentPathFollowerVirtual_vftable;

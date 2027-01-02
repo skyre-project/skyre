@@ -1,6 +1,9 @@
 // CombatBehaviorWaitBehindCover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorWaitBehindCover.h
 #include "types/CombatBehaviorWaitBehindCover.h"
+#include "types/CombatCoverReservation.h"
+#include "engine_views.h"
+#include "types/CombatBehaviorController.h"
 #include "types/IMovementState.h"
 #include "types/Actor.h"
 #include "types/Struct_14087fad0.h"
@@ -16,29 +19,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 
-namespace {
-// Struct_1408d42a0_unk158_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408d42a0_unk158_b {
-    unsigned char _pad_0[0x20];
-    void* combatController;  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1408d42a0_newObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408d42a0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1408d42a0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d42a0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d42a0_unk158) == 0x28, "Struct_1408d42a0_unk158 layout");
-}
 namespace {
 // Struct_1408d42a0_tlsBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d42a0_tlsBlock {
@@ -65,13 +45,6 @@ struct Struct_1408d42a0_slotPtr_unk00 {
     unsigned char unk94[0x4];  // 94  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408d42a0_slotPtr_unk00) == 0x98, "Struct_1408d42a0_slotPtr_unk00 layout");
-}
-namespace {
-// Struct_1408d42a0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408d42a0_slotPtr {
-    Struct_1408d42a0_slotPtr_unk00* coverLocation;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408d42a0_slotPtr) == 0x8, "Struct_1408d42a0_slotPtr layout");
 }
 namespace {
 // Struct_1408d42a0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -137,14 +110,6 @@ struct AllocObj {
 };
 
 }
-namespace {
-// Struct_1408d4560_held: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d4560_held {
-    unsigned char _pad_0[0x14];
-    int state;  // 14  src: GUESS (low) (field of CombatPath)
-};
-static_assert(sizeof(Struct_1408d4560_held) == 0x18, "Struct_1408d4560_held layout");
-}
 // Opaque_1408d4560_blk: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408d4560_blk;
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
@@ -171,7 +136,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
     SKD_FN(1408d42a0);
     CombatBehaviorWaitBehindCover* outRef /* src: GUESS (low) */ = this;
     Struct_1408d42a0_tlsBlock* tlsBlock = (Struct_1408d42a0_tlsBlock*)tls_currentThread;  // src: GUESS (medium)
-    Struct_14087fad0* aiState = (Struct_14087fad0*)((Struct_1408d42a0_unk158*)tlsBlock->behaviorContext)->combatController;  // src: GUESS (low)
+    Struct_14087fad0* aiState = (Struct_14087fad0*)((CombatBehaviorController*)tlsBlock->behaviorContext)->combatController;  // src: GUESS (low)
     HandlePair hp;  // src: GUESS (medium)
     if (aiState->cacheCount) {
         hp.ptr = (char*)aiState->unkD0;
@@ -190,11 +155,11 @@ void CombatBehaviorWaitBehindCover::Enter() {
         tlsBlock = (Struct_1408d42a0_tlsBlock*)tls_currentThread;
     }
 
-    Struct_1408d42a0_slotPtr* slotPtr;  // src: GUESS (medium)
+    CombatCoverSegment* slotPtr;  // src: GUESS (medium)
     {
         ArraySlice slice = *(ArraySlice*)tlsBlock->contextSlot;  // src: GUESS (medium)
         if (slice.data)
-            slotPtr = (Struct_1408d42a0_slotPtr*)(*slice.data + slice.offset);
+            slotPtr = (CombatCoverSegment*)(*slice.data + slice.offset);
         else
             slotPtr = nullptr;
     }
@@ -217,11 +182,11 @@ void CombatBehaviorWaitBehindCover::Enter() {
         pos[1] -= dy;
         pos[2] -= dz;
 
-        char* newObj = (char*)new AllocObj(((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_currentThread*)tls_currentThread)->behaviorContext))->combatController, 3);  // src: GUESS (medium)
+        char* newObj = (char*)new AllocObj((void *)((CombatBehaviorController*)(((Struct_1408d42a0_currentThread*)tls_currentThread)->behaviorContext))->combatController, 3);  // src: GUESS (medium)
         NiRefObject* oldObj = (NiRefObject*)outRef->aimController;  // src: GUESS (medium)
         if (((char*)oldObj) != newObj) {
             if (newObj)
-                _InterlockedIncrement((volatile long*)&((Struct_1408d42a0_newObj*)newObj)->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newObj)->refCount)[0]);
             outRef->aimController = newObj;
             if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
                 oldObj->DeleteThis();
@@ -229,7 +194,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
 
         CombatAimController_SetAim(outRef->aimController, pos);
 
-        CombatPathT* newRef = CombatPathUtilities_CreatePath_eca50((char*)ptr, &slotPtr->coverLocation->unk6C, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)
+        CombatPathT* newRef = CombatPathUtilities_CreatePath_eca50((char*)ptr, &((Struct_1408d42a0_slotPtr_unk00 *)slotPtr->coverLocation)->unk6C, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)
         NiRefObject* oldRef = (NiRefObject*)outRef->path;  // src: GUESS (medium)
         if (((char*)oldRef) != (char*)newRef) {
             if (newRef)
@@ -245,8 +210,8 @@ void CombatBehaviorWaitBehindCover::Enter() {
     float f = sub_1408f2220(ptr);  // src: GUESS (low)
     outRef->waitTimer.startTime = AITimer_fTimer;
     outRef->waitTimer.targetTime = f;
-    if (*(char*)&slotPtr->coverLocation->unk94 & 1) {
-        CombatController_ForceStance(*(char**)&((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_currentThread*)tls_currentThread)->behaviorContext))->combatController, 1);
+    if (*(char*)&((Struct_1408d42a0_slotPtr_unk00 *)slotPtr->coverLocation)->unk94 & 1) {
+        CombatController_ForceStance(*(char**)&((CombatBehaviorController*)(((Struct_1408d42a0_currentThread*)tls_currentThread)->behaviorContext))->combatController, 1);
     }
 }
 
@@ -259,7 +224,7 @@ void CombatBehaviorWaitBehindCover::Update() {
     if (ref) {
         ref->Update();
         NiRefObject* held = (NiRefObject*)self->path;  // src: GUESS (medium) same slot, re-read after call
-        int state = ((Struct_1408d4560_held*)held)->state;  // src: GUESS (medium) state field
+        int state = ((CombatPath*)held)->state;  // src: GUESS (medium) state field
         if (state == 5) {
             Opaque_1408d4560_blk* blk = (Opaque_1408d4560_blk*)tls_blk();  // src: GUESS (medium) TLS block
             CombatBehaviorThread_SetStatus(blk, (char*)1);

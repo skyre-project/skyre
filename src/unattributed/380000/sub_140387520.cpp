@@ -23,7 +23,7 @@ extern "C" char sub_140387520(Struct_140387520_rhs* lhs /* src: GUESS (low) */, 
     const char* lhsName;  // src: GUESS (medium) lhs name, or the default when empty
     const char* rhsName;  // src: GUESS (medium) rhs name, or the default when empty
     const char* lhsRaw;  // src: GUESS (medium) name pointer read from lhs+0x18
-    if (!rhs || lhs->unk10 != rhs->unk10 || lhs->paramType != rhs->paramType || rhs->number != lhs->number) {
+    if (!rhs || lhs->unk10 != rhs->unk10 || lhs->paramType != rhs->paramType || lhs->number != rhs->number) {
         return 1;
     }
     rhsRaw = (const char*)rhs->name;

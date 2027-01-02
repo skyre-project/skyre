@@ -3,6 +3,6 @@
 #include "types/BGSProcedureUseMagicExecState.h"
 #include "skd_derived.h"
 
-extern "C" char* sub_140490ed0(BSTEventSinkT<TESSpellCastEvent>* self, unsigned char deleteFlags /* src: GUESS (high) */) {
+extern "C" char* sub_140490ed0(BSTEventSinkT<TESSpellCastEvent>* self, unsigned int deleteFlags /* src: GUESS (high) */) {
     return SKD_DERIVED(BGSProcedureUseMagicExecState, self)->DeletingDtor(deleteFlags);
 }

@@ -3,6 +3,6 @@
 #include "types/SpellItem.h"
 #include "skd_derived.h"
 
-extern "C" SpellItem* sub_140155c0c(TESDescription* self, unsigned char flag) {
+extern "C" SpellItem* sub_140155c0c(TESDescription* self, unsigned int flag) {
     return (SpellItem*)SKD_DERIVED(SpellItem, self)->DeletingDtor(flag);
 }

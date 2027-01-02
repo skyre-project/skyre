@@ -7,6 +7,7 @@
 #include "types/BShkbAnimationGraph.h"
 #include "types/BSSynchronizedClipGenerator.h"
 #include <intrin.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include <xmmintrin.h>
 #include "types/BShkbGraphVariableValueTable.h"
@@ -96,18 +97,6 @@ extern "C" char BShkbUtils_AddActiveClips(char* self_, float clipArgument, void*
 // Opaque_140bd5770_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bd5770_ctx;
 namespace {
-// Struct_140bd5770_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bd5770_owner {
-    unsigned char _pad_0[0x7C];
-    unsigned int variableIndexMapCapacity;  // 7C  src: GUESS (low) (field of BShkbHkxDB__ProjectDBData)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* buckets;  // 98  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bd5770_owner) == 0xA0, "Struct_140bd5770_owner layout");
-}
-namespace {
 // Struct_140bd5770_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5770_node {
     unsigned long long key;           // 00  src: GUESS (medium)
@@ -119,18 +108,6 @@ static_assert(sizeof(Struct_140bd5770_node) == 0x18, "Struct_140bd5770_node layo
 }
 extern "C" BShkbGraphVariableValueTable* BShkbUtils_GetCurrentVariableSetFromGraph(hkbBehaviorGraph* p);  // 140bdf360
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-namespace {
-// Struct_140bd5830_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bd5830_owner {
-    unsigned char _pad_0[0x7C];
-    unsigned int variableIndexMapCapacity;  // 7C  src: GUESS (low) (field of BShkbHkxDB__ProjectDBData)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    void* buckets;  // 98  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140bd5830_owner) == 0xA0, "Struct_140bd5830_owner layout");
-}
 namespace {
 // Struct_140bd5830_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5830_node {
@@ -309,19 +286,19 @@ char BShkbAnimationGraph::GetVariableValue_140bd5770(u64* key_ptr /* src: GUESS 
     BShkbGraphVariableValueTable* valueSet = (BShkbGraphVariableValueTable*)((void* (*)(char*, unsigned long long*, unsigned*, void*))BShkbUtils_GetCurrentVariableSetFromGraph)((char*)self->behaviorGraph, key_ptr, out_value, ctx);  // src: GUESS (medium)
     if (!valueSet)
         return 0;
-    Struct_140bd5770_owner* owner = (Struct_140bd5770_owner*)self->projectDBData;  // src: GUESS (medium)
+    BShkbHkxDB__ProjectDBData* owner = self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key_ptr);
-    char* buckets = (char*)owner->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)owner->variableIndexMap.entries;  // src: GUESS (medium)
     if (!buckets)
         return 0;
     // Bucket entries are 0x18 bytes; walk the collision chain from the masked hash slot.
-    Struct_140bd5770_node* node = (Struct_140bd5770_node*)(buckets + 0x18ULL * (hash & (unsigned)(owner->variableIndexMapCapacity - 1)));  // src: GUESS (medium)
+    Struct_140bd5770_node* node = (Struct_140bd5770_node*)(buckets + 0x18ULL * (hash & (unsigned)(owner->variableIndexMap.capacity - 1)));  // src: GUESS (medium)
     if (!node->next)
         return 0;
     while (node->key != *key_ptr) {
         node = (Struct_140bd5770_node*)node->next;
-        if ((char*)node == (char*)owner->sentinel)
+        if ((char*)node == (char*)owner->variableIndexMap.sentinel)
             return 0;
     }
     int index = node->index;  // src: GUESS (medium)
@@ -339,19 +316,19 @@ char BShkbAnimationGraph::GetBoolVariable(u64* key /* src: GUESS (medium) */, bo
     BShkbGraphVariableValueTable* table = ((BShkbGraphVariableValueTable * (*)(char* p /* src: GUESS (low) */)) BShkbUtils_GetCurrentVariableSetFromGraph)((char*)self->behaviorGraph);  // src: GUESS (medium)
     if (!table)
         return 0;
-    Struct_140bd5830_owner* owner = (Struct_140bd5830_owner*)self->projectDBData;  // src: GUESS (medium)
+    BShkbHkxDB__ProjectDBData* owner = self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     ((unsigned long long (*)(void* out /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */))BSCRC32_CRC_8Bytes)(&hash, *key);
-    char* buckets = (char*)owner->buckets;  // src: GUESS (medium)
+    char* buckets = (char*)owner->variableIndexMap.entries;  // src: GUESS (medium)
     if (!buckets)
         return 0;
-    unsigned long long idx = (unsigned long long)(owner->variableIndexMapCapacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+    unsigned long long idx = (unsigned long long)(owner->variableIndexMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_140bd5830_node* node = (Struct_140bd5830_node*)(buckets + idx * 0x18);  // src: GUESS (medium)
     if (!node->next)
         return 0;
     while (node->key != *key) {
         node = (Struct_140bd5830_node*)node->next;
-        if ((char*)node == (char*)owner->sentinel)
+        if ((char*)node == (char*)owner->variableIndexMap.sentinel)
             return 0;
     }
     int index = node->index;  // src: GUESS (medium)

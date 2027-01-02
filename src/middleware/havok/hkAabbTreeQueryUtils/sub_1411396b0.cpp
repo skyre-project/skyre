@@ -1,5 +1,6 @@
 // name: hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned int>::AllHitsCollector::addLeaf  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x1 of hkAabbTreeQueryUtils<hkAabbTreeData::hkAabbTreeAabb16,unsigned int>::Collector; Havok's name for it)
 // Remembers the object of a leaf that was hit. The ray goes on to its end.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_aabb_tree.h"
 
 namespace {

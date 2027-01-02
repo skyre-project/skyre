@@ -198,7 +198,7 @@ void SandBoxActorPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
 
     unsigned tmp = 0;  // src: GUESS (medium)
     Read((char*)stream, &tmp, 4, 4);
-    this->unk58 = appTimer - tmp;
+    this->previousUntil = appTimer - tmp;
 
     Read((char*)stream, &this->scheduledActivityDay, 4, 4);
     Read((char*)stream, &this->scheduledActivityStartHour[0], 4, 4);

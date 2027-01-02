@@ -1,6 +1,7 @@
 // name: NavmeshStraightLineRayCast  // src: GUESS (confidence: medium) (walks triangle edges from a navmesh location towards an end point, writes the hit, true when reached)
 // sub_14086c310: navmesh raycast / path step traversal across triangle edges
 #include "types/BSNavmesh.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <intrin.h>
 
@@ -9,14 +10,6 @@ namespace {
 struct Struct_14086c310_unk40_el {
     unsigned char edgeType[0xC];  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_14086c310_triangles_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14086c310_triangles_data_el {
-    unsigned char vertexIndices[0x10];  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14086c310_triangles_data_el) == 0x10, "Struct_14086c310_triangles_data_el layout");
 }
 
 namespace {
@@ -158,7 +151,7 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
             BSNavmesh* m = (BSNavmesh*)(curLoc.mesh);
             uint16_t t = curLoc.tri;
             float* verts = (float*)m->vertices.data;
-            uint16_t* triPtr = (uint16_t*)&((Struct_14086c310_triangles_data_el*)m->triangles.data)[t];
+            uint16_t* triPtr = (uint16_t*)&((clib::BSNavmeshTriangle*)m->triangles.data)[t];
             uint16_t firstVertex = triPtr[0];
             uint16_t secondVertex = triPtr[1];
             uint16_t thirdVertex = triPtr[2];

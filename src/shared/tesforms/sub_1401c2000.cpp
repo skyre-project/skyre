@@ -5,7 +5,10 @@
 #include "types/TESFile.h"
 #include <stdint.h>
 #include "skd_ints.h"
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
+extern "C" clib::BSTScatterTableBody g_LoadInStartsEnabledQuestsForFile_data;  // the whole hash map
 struct TESFile;
 struct TESForm;
 
@@ -20,20 +23,12 @@ static_assert(sizeof(Struct_1401c2000_condItem) == 0x10, "Struct_1401c2000_condI
 
 extern "C" bool TESFile_GetMaster(TESFile* a);  // 1401ce3e0
 extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
 extern "C" unsigned int DAT_142077e7c;
 extern "C" void* DAT_142077e88;
 extern "C" char* DAT_142077e98;
 extern "C" char* DAT_1431e0a00;
 
-namespace {
-struct ScatterEntry {
-    unsigned int key;
-    unsigned int pad;
-    ScatterEntry* next;
-};
-}
 
 extern "C" bool sub_1401c2000(s64 ctx /* src: GUESS (low) */, TESFile* form /* src: GUESS (medium) */, Struct_1401c2000_condItem* condItem /* src: GUESS (medium) */) {
     (void)ctx;
@@ -53,23 +48,7 @@ extern "C" bool sub_1401c2000(s64 ctx /* src: GUESS (low) */, TESFile* form /* s
             unsigned int id = g->unk40;  // src: GUESS (low)
             TESForm_AddCompileIndex((TESForm*)&id, form);
             unsigned int key = id;  // src: GUESS (medium)
-            unsigned int hash;  // src: GUESS (medium)
-            BSCRC32_CRC_4Bytes(&hash, key);
-
-            bool found = false;  // src: GUESS (high)
-            char* table = g_InitGlobalHashTable_ptr;  // src: GUESS (medium)
-            if (table) {
-                ScatterEntry* entry = (ScatterEntry*)(table + 16ULL * (hash & (g_InitGlobalHashTable_int - 1)));  // src: GUESS (medium)
-                if (entry->next) {
-                    ScatterEntry* sentinel = (ScatterEntry*)g_LoadHandler_TESDataHandler_ConstructObjectList_pScatterEntry;  // src: GUESS (medium)
-                    while (entry->key != key) {
-                        entry = entry->next;
-                        if (entry == sentinel)
-                            return false;
-                    }
-                    found = true;
-                }
-            }
+            const bool found = hash_map::TableOf<uint32_t, hash_map::Nothing>(g_LoadInStartsEnabledQuestsForFile_data).Contains(key);  // src: GUESS (high)
             return found;
         }
         if (condType != 9)

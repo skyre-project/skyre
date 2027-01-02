@@ -1,17 +1,10 @@
 // name: hkpRigidBody::getCinfo  // src: HAVOK_SDK (declared in hkpRigidBody.h; copies the body's state into a construction record)
 // sub_140b4cbd0: copies/converts a1 state block into a2 (fields, calls sub_140b4d3d0/sub_140b4f4b0, vtable slot 0x28)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <xmmintrin.h>
 #include "types/hkpRigidBodyCinfo.h"
+#include "types/hkpMotion.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b4cbd0_unk150: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b4cbd0_unk150 {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b4cbd0_unk150) == 0x30, "Struct_140b4cbd0_unk150 layout");
-}
 
 namespace {
 // Struct_140b4cbd0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -38,7 +31,7 @@ struct Struct_140b4cbd0_a1 {
     unsigned char autoRemoveLevel;               // 138  src: GUESS (medium)
     unsigned char numShapeKeys;               // 139  src: GUESS (medium)
     unsigned char _pad_13A[0x16];
-    Struct_140b4cbd0_unk150* motion;  // 150  src: GUESS (medium)
+    hkpMotion* motion;  // 150  src: GUESS (medium)
     unsigned char _pad_158[0x8];
     unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0x3F];
@@ -88,7 +81,7 @@ extern "C" void sub_140b4cbd0(Struct_140b4cbd0_a1* body /* src: GUESS (medium) *
     *(__m128*)&snapshot->linearVelocity = *(const __m128*)&body->linearVelocity;
     *(__m128*)&snapshot->angularVelocity = *(const __m128*)&body->angularVelocity;
     snapshot->mass = bhkRigidBody_GetInverseMass(&body->motion);
-    (*(void (**)(void*, void*))(body->motion)->unk28)(&body->motion, &snapshot->inertiaTensor);
+    (*(void (**)(void*, void*))&(body->motion)->motionState.transform.rotation.col0.z)(&body->motion, &snapshot->inertiaTensor);
     snapshot->motionType = body->motionType;
     snapshot->solverDeactivation = body->solverDeactivation;
     *(unsigned*)&snapshot->maxLinearVelocity = ((unsigned*)str_Empty_11)[(size_t)body->maxLinearVelocity];

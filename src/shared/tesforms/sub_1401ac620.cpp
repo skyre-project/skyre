@@ -1,6 +1,7 @@
 // name: TESWorldSpace::VisitCellsInRadius  // src: GUESS (confidence: low) (scans grid table at +0x78 within a radius window, dispatches each cell to a visitor, falls back to G)
 // sub_1401ac620: scan entry table at a1+0x78 for float-window hits, dispatch via sub_1401abe70, fallback to a1+0x148 owner.
 #include "types/TESWorldSpace.h"
+#include "types/GridCellArray.h"
 #include "types/TESObjectCELL.h"
 #include "types/TES.h"
 #include <windows.h>
@@ -15,16 +16,6 @@ struct Struct_1401ac620_entry {
     void* cell;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ac620_entry) == 0x8, "Struct_1401ac620_entry layout");
-}
-
-namespace {
-// Struct_1401ac620_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401ac620_table {
-    unsigned char _pad_0[0x10];
-    unsigned int length;  // 10  src: GUESS (low) (field of GridCellArray)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401ac620_table) == 0x18, "Struct_1401ac620_table layout");
 }
 
 namespace {
@@ -66,7 +57,7 @@ extern "C" unsigned int sub_1401ac620(Struct_1401ac620_owner* owner /* src: GUES
     if (interior)
         return TESObjectCELL_ForEachReference_abe70(&ctxPtr, interior);
 
-    Struct_1401ac620_table* table = (Struct_1401ac620_table*)owner->table;  // src: GUESS (medium)
+    GridCellArray* table = (GridCellArray*)owner->table;  // src: GUESS (medium)
     TESObjectCELL* ownerCell = 0;  // src: GUESS (low)
     unsigned int row = 0;  // src: GUESS (low)
     unsigned int count = table->length;  // src: GUESS (medium)
@@ -85,7 +76,7 @@ extern "C" unsigned int sub_1401ac620(Struct_1401ac620_owner* owner /* src: GUES
                 entryCount = count;
                 if (status != 1)
                     break;
-                Struct_1401ac620_entry* entry = (Struct_1401ac620_entry*)GridCellArray_Get((GridCellArray*)table, (char*)(unsigned long long)row, (char*)(unsigned long long)col);  // src: GUESS (medium)
+                Struct_1401ac620_entry* entry = (Struct_1401ac620_entry*)GridCellArray_Get(table, (char*)(unsigned long long)row, (char*)(unsigned long long)col);  // src: GUESS (medium)
                 TESObjectCELL* cell = (TESObjectCELL*)(entry->cell);  // src: GUESS (medium)
                 if (cell) {
                     if (cell->cellState == 7) {

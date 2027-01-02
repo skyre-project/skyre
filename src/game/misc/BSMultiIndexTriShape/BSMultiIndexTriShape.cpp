@@ -62,7 +62,6 @@ BSMultiIndexTriShape* BSMultiIndexTriShape::CreateClone(void* cloning /* src: GU
 }
 
 // sub_141575190  name: BSMultiIndexTriShape::BSMultiIndexTriShape  // src: EXE (RTTI BSMultiIndexTriShape; constructor stores vtbl_141b4c5a0)
-// BSMultiIndexTriShape::BSMultiIndexTriShape(this) -- base ctor + vtable + field init
 char* BSMultiIndexTriShape::Construct() {
     SKD_FN(141575190);
     BaseCtorGuard g(this);  // src: GUESS (low)

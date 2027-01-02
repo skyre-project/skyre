@@ -1,6 +1,7 @@
 // TargetValueModifierEffect: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TargetValueModifierEffect.h
 #include "types/ActorValueOwner.h"
+#include "types/ActorValueInfo.h"
 #include "types/MagicTarget.h"
 #include "types/Actor.h"
 #include "types/TargetValueModifierEffect.h"
@@ -9,15 +10,6 @@
 struct Actor;
 struct MagicTarget;
 
-namespace {
-// Struct_1405e5660_avInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e5660_avInfo {
-    unsigned char _pad_0[0x60];
-    unsigned int flags;  // 60  src: GUESS (low) (field of ActorValueInfo)
-    unsigned char _pad_64[0x4];
-};
-static_assert(sizeof(Struct_1405e5660_avInfo) == 0x68, "Struct_1405e5660_avInfo layout");
-}
 struct Obj;
 extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
 extern "C" char* DAT_14219dec8;
@@ -40,7 +32,7 @@ int TargetValueModifierEffect::Start_1405e5660() {
         this->magnitude = scaledValue;
         return ((int (*)(void*))(*(const TargetValueModifierEffect_vtbl**)this)->ModifyOnStart)(this);
     }
-    Struct_1405e5660_avInfo* avInfo = (Struct_1405e5660_avInfo*)*(char**)(g_ActorValueList_ctor_pTable + 8 * (long long)(int)this->actorValue + 8);  // src: GUESS (low) (global table entry indexed by actorValue)
+    ActorValueInfo* avInfo = (ActorValueInfo*)*(char**)(g_ActorValueList_ctor_pTable + 8 * (long long)(int)this->actorValue + 8);  // src: GUESS (low) (global table entry indexed by actorValue)
     int shiftedFlags = avInfo->flags >> 8;  // src: GUESS (low) (high bits of table flags)
     if ((avInfo->flags & 0x100) == 0)
         this->magnitude = scaledValue / this->duration;
@@ -48,7 +40,7 @@ int TargetValueModifierEffect::Start_1405e5660() {
 }
 
 // sub_1405e5b70  name: TargetValueModifierEffect::~TargetValueModifierEffect  // src: COMMONLIB (vtable slot 0x13: ~TargetValueModifierEffect() override)
-// sub_1405e5b70: scalar deleting dtor - base dtor, then optional sized free (0x98) when flags&1
+// sub_1405e5b70: Destroys the object; the caller's flag says whether its memory is freed too.
 TargetValueModifierEffect* TargetValueModifierEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405e5b70);
     this->Destruct_1405bccd0();

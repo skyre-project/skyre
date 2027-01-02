@@ -1,6 +1,7 @@
 // MarketplaceContent: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MarketplaceContent.h
 #include "types/MemoryManager.h"
+#include "msvc_std.h"
 #include "types/MarketplaceContent.h"
 #include <windows.h>
 #include <intrin.h>
@@ -21,15 +22,6 @@ struct Struct_14058d370_unkE0_el {
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_14058d370_unkE0_el) == 0x28, "Struct_14058d370_unkE0_el layout");
-}
-
-namespace {
-// Struct_140589260_d: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140589260_d {
-    unsigned char _pad_0[0x18];
-    unsigned long long capacity;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140589260_d) == 0x20, "Struct_140589260_d layout");
 }
 
 // Opaque_140589260_arg3: an object the code only passes on; src: SHAPE (class not known)
@@ -689,7 +681,6 @@ struct Rec_1415bdf90 {
 }
 
 // sub_140586790  name: MarketplaceContent::~MarketplaceContent  // src: GUESS (confidence: medium) (vtable reset, member teardown, base dtor tail)
-// MarketplaceContent teardown: reset vtable, release refcounted members, run member dtors, tail-call base dtor
 void MarketplaceContent::Destruct() {
     SKD_FN(140586790);
     // reset vtable to the base class before tearing down members
@@ -756,7 +747,7 @@ void MarketplaceContent::AssignStringField(clib::BSString* dest /* src: GUESS (m
     MarketplaceContent_ctor_bde20(g.d, &bstr, arg3, arg4);
     if (MarketplaceContent_RefreshFromLookup(g.d)) {
         data = g.d;
-        if (((Struct_140589260_d*)g.d)->capacity >= 0x10u)
+        if (((msvc::String*)g.d)->capacity >= 0x10u)
             data = *(char**)g.d;
         BSString_Set_0d710(dest, data, 0);
         return;
@@ -1145,7 +1136,7 @@ void MarketplaceContent::UpdateBundles() {
 }
 
 // sub_14058f0a0  name: MarketplaceContent::~MarketplaceContent  // src: GUESS (confidence: high) (calls base dtor, then frees 0xF8 bytes when flag bit 0 is set)
-// sub_14058f0a0: calls sub_140586790(this); if (flag & 1) sub_1415a743c(this, 0xF8); returns this.
+// sub_14058f0a0: Destroys the object; the caller's flag says whether its memory is freed too.
 MarketplaceContent* MarketplaceContent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14058f0a0);
     // Destructor body first; bit 0 of flags requests freeing the object.
@@ -1157,7 +1148,6 @@ MarketplaceContent* MarketplaceContent::DeletingDtor(unsigned int flags /* src: 
 
 // sub_140586410  name: MarketplaceContent::MarketplaceContent  // src: GUESS (confidence: high) (placement-new constructor of MarketplaceContent, initializes members, calls sub_1405898c0; the calle)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_140586410: MarketplaceContent constructor
 void* MarketplaceContent::Construct_140586410(void* a2__p) {
     SKD_FN(140586410);
     MarketplaceContent_140586410* self = (MarketplaceContent_140586410*)this;
@@ -1168,7 +1158,6 @@ void* MarketplaceContent::Construct_140586410(void* a2__p) {
 
 // sub_1405865d0  name: MarketplaceContent::MarketplaceContent  // src: GUESS (confidence: high) (placement-new constructs MarketplaceContent in self, returns it, calls CopyFrom)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1405865d0: MarketplaceContent constructor
 void* MarketplaceContent::Construct_1405865d0(char* source /* src: GUESS (low) */) {
     SKD_FN(1405865d0);
     void* self = (void*)this;

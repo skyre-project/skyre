@@ -24,7 +24,6 @@ extern "C" bool sub_14035ce90(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
 
     bool noLog = (tls_systemOutput == 0);  // src: GUESS (medium) (thread-local flag gates logging)
     bool hasFlag = (flag != 0);  // src: GUESS (medium) (nonzero parsed flag)
-    Sky* sky = Sky::GetInstance();  // src: GUESS (high) (singleton returns Sky*)
-    Sky_SetWeather(sky, (TESWeather*)form, hasFlag, noLog);
+    Sky_SetWeather((Sky*)Sky::GetInstance(), (TESWeather*)form, hasFlag, noLog);
     return true;
 }

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/BSMasterParticleSystem.h"
 #include "types/NiPSysEmitterCtlr.h"
 #include <stdint.h>
 #include <new>
@@ -19,15 +20,6 @@
 #include "types/NiObject.h"
 #include <math.h>
 #include "new_object.h"
-
-namespace {
-// Struct_140ff52b0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff52b0_found {
-    unsigned char _pad_0[0x90];
-    unsigned long long masterParticleSystem;  // 90  src: GUESS (low) (field of BSPSysMultiTargetEmitterCtlr)
-};
-static_assert(sizeof(Struct_140ff52b0_found) == 0x98, "Struct_140ff52b0_found layout");
-}
 
 namespace {
 // Struct_140ff52b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -101,14 +93,6 @@ struct Struct_140ff53a0_vtbl {
 };
 static_assert(sizeof(Struct_140ff53a0_vtbl) == 0x150, "Struct_140ff53a0_vtbl layout");
 }
-namespace {
-// Struct_140ff53a0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff53a0_mgr {
-    unsigned char _pad_0[0x160];
-    unsigned short activeEmitterObjCount;  // 160  src: GUESS (low) (field of BSMasterParticleSystem)
-};
-static_assert(sizeof(Struct_140ff53a0_mgr) == 0x162, "Struct_140ff53a0_mgr layout");
-}
 extern "C" uint8_t NiBlendInterpolator_GetHighestWeightedIndex(void* obj);
 extern "C" void BSPSysMultiTargetEmitterCtlr_EmitParticles(void* self, float a2, float a3, float a4, float a5, float a6, float sampleRate);
 extern "C" float crt_fmodf(float x, float y);
@@ -160,7 +144,6 @@ __forceinline InterpolatorObject* DynamicCast(InterpolatorObject* obj) {
 }
 
 // sub_140ff4e50  name: BSPSysMultiTargetEmitterCtlr::CreateClone  // src: FO4_PDB (BSPSysMultiTargetEmitterCtlr::CreateClone, vttail_end sim 0.71)
-// sub_140ff4e50: BSPSysMultiTargetEmitterCtlr::Clone
 void* BSPSysMultiTargetEmitterCtlr::Clone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(140ff4e50);
     AutoMemContext tag(MC_GB_SYSTEM);  // src: GUESS (low) scoped allocation tag held for the clone
@@ -246,7 +229,7 @@ void BSPSysMultiTargetEmitterCtlr::Destruct() {
 long long BSPSysMultiTargetEmitterCtlr::ProcessClone(NiCloningProcess* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140ff52b0);
     unsigned hash;  // src: GUESS (medium) hash bucket index of this
-    Struct_140ff52b0_found* found = 0;  // src: GUESS (medium) value found for this, 0 if absent
+    BSPSysMultiTargetEmitterCtlr* found = 0;  // src: GUESS (medium) value found for this, 0 if absent
     Struct_140ff52b0_node* node;  // src: GUESS (medium) current bucket entry
     long long slotOffset;  // src: GUESS (low) return value, byte offset of bucket slot
     ((NiPSysEmitterCtlr*)this)->NiPSysEmitterCtlr::ProcessClone(kCloning);
@@ -260,7 +243,7 @@ long long BSPSysMultiTargetEmitterCtlr::ProcessClone(NiCloningProcess* kCloning 
                 if ((unsigned long long*)node == *(unsigned long long**)((unsigned long long)kCloning + 0x18))
                     goto LABEL_7;
             }
-            found = (Struct_140ff52b0_found*)node->clone;
+            found = (BSPSysMultiTargetEmitterCtlr*)node->clone;
         }
     }
 LABEL_7: {
@@ -273,13 +256,13 @@ LABEL_7: {
         while (node->key != unk90Key) {
             node = (Struct_140ff52b0_node*)node->next;
             if ((unsigned long long*)node == *(unsigned long long**)((unsigned long long)kCloning + 0x18)) {
-                found->masterParticleSystem = (unsigned long long)found;
+                found->masterParticleSystem = (BSMasterParticleSystem *)(unsigned long long)found;
                 return slotOffset;  // src: GUESS (low)
             }
         }
-        found->masterParticleSystem = node->clone;
+        found->masterParticleSystem = (BSMasterParticleSystem *)node->clone;
     } else {
-        found->masterParticleSystem = (unsigned long long)found;
+        found->masterParticleSystem = (BSMasterParticleSystem *)(unsigned long long)found;
     }
     return slotOffset;  // src: GUESS (low)
 }
@@ -339,8 +322,8 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::CreateObject() {
 // sub_140ff53a0: updates controller scaled time and steps the target evaluator
 void BSPSysMultiTargetEmitterCtlr::Update_140ff53a0(float* timePtr /* src: GUESS (medium) */) {
     SKD_FN(140ff53a0);
-    BSPSysMultiTargetEmitterCtlr* self /* src: GUESS (high) */ = (BSPSysMultiTargetEmitterCtlr*)this;
-    Struct_140ff53a0_mgr* mgr = (*(Struct_140ff53a0_mgr**)&self->masterParticleSystem);  // src: GUESS (medium) master particle system at 0x90
+    BSPSysMultiTargetEmitterCtlr* self /* src: GUESS (high) */ = this;
+    BSMasterParticleSystem* mgr = (self->masterParticleSystem);  // src: GUESS (medium) master particle system at 0x90
     if (mgr->activeEmitterObjCount == 0) {
         self->lastTime = *timePtr;
         return;

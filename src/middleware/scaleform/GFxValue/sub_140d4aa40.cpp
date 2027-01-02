@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d4aa40: conditionally refresh a cached state record from a1's table (+0x2648), addref/link child list, and update slot index.
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
+#include "types/GFxMovieRoot.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -9,14 +11,6 @@ namespace {
 struct Struct_140d4aa40_self {
     unsigned char _pad_0[0x2B4C];
     unsigned char focusGroupIndex;  // 2B4C  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d4aa40_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d4aa40_self_h {
-    unsigned char _pad_0[0x2648];
-    unsigned char focusGroups[0x8];  // 2648  src: GUESS (medium)
 };
 }
 
@@ -29,52 +23,12 @@ struct Struct_140d4aa40_off {
 }
 
 namespace {
-// Struct_140d4aa40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d4aa40_a1 {
-    unsigned char _pad_0[0x40];
-    long long movieLevels;                    // 40  src: GUESS (medium)
-    int levelCount;                          // 48  src: GUESS (medium)
-    unsigned char _pad_4C[0x25FC];
-    unsigned char focusGroups[0x504];       // 2648  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char focusGroupIndexes[0x4];         // 2B4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4aa40_a1) == 0x2B50, "Struct_140d4aa40_a1 layout");
-}
-
-namespace {
-// Struct_140d4aa40_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d4aa40_v25 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4aa40_v25) == 0xC, "Struct_140d4aa40_v25 layout");
-}
-
-namespace {
 // Struct_140d4aa40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4aa40_a3 {
     unsigned char _pad_0[0x8];
     unsigned char keyboardIndex;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4aa40_a3) == 0x9, "Struct_140d4aa40_a3 layout");
-}
-
-namespace {
-// Struct_140d4aa40_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d4aa40_v15 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4aa40_v15) == 0xC, "Struct_140d4aa40_v15 layout");
-}
-
-namespace {
-// Struct_140d4aa40_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d4aa40_v23 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d4aa40_v23) == 0xC, "Struct_140d4aa40_v23 layout");
 }
 
 namespace {
@@ -150,12 +104,12 @@ struct Tmp {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfocusInfo /* src: GUESS (medium) */, Struct_140d4aa40_a3* keyEntry /* src: GUESS (medium) */, char inclFocusEnabled /* src: GUESS (medium) */, __int64 pfocusGroup /* src: GUESS (medium) */) {
+extern "C" void sub_140d4aa40(GFxMovieRoot* self, Struct_140d4aa40_p* pfocusInfo /* src: GUESS (medium) */, Struct_140d4aa40_a3* keyEntry /* src: GUESS (medium) */, char inclFocusEnabled /* src: GUESS (medium) */, __int64 pfocusGroup /* src: GUESS (medium) */) {
     Struct_140d4aa40_p* p = pfocusInfo;
     if (!p->isInitialized) {
         Struct_140d4aa40_v7* focusGroup = (Struct_140d4aa40_v7*)pfocusGroup;
         if (!pfocusGroup)
-            focusGroup = &((Struct_140d4aa40_v7*)((Struct_140d4aa40_self_h*)self)->focusGroups)[((Struct_140d4aa40_self*)((char*)self + keyEntry->keyboardIndex))->focusGroupIndex];
+            focusGroup = &((Struct_140d4aa40_v7*)self->FocusGroups)[((Struct_140d4aa40_self*)((char*)self + keyEntry->keyboardIndex))->focusGroupIndex];
         pfocusInfo->focusGroup = (__int64)focusGroup;
         p->unk24 = focusGroup->unk38;
         p->unk14 = focusGroup->unk3C;
@@ -175,17 +129,17 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
             t.v32 = 0;
             t.v34 = 0;
             t.v33 = p->inclFocusEnabled;
-            Struct_140d4aa40_v15* character;
-            if (unk30 && (character = (Struct_140d4aa40_v15*)GFxCharacterHandle_ResolveCharacter(unk30, (__int64)self)) != 0) {
+            CountedObject* character;
+            if (unk30 && (character = (CountedObject*)GFxCharacterHandle_ResolveCharacter(unk30, (__int64)self)) != 0) {
                 ++character->refCount;
                 GRefCountNTSImpl_Release(character);
                 (*(void (**)(void*, Tmp*))(*(char**)character + 0x1C8))(character, &t);
             } else {
-                __int64 n = self->levelCount;
+                __int64 n = (*(int*)&self->MovieLevels_Size);
                 if (n > 0) {
                     __int64 off = 0x10 * n - 0x10;
                     do {
-                        __int64 levelMovie = *(__int64*)&((Struct_140d4aa40_off*)((char*)off + self->movieLevels))->sprite;
+                        __int64 levelMovie = *(__int64*)&((Struct_140d4aa40_off*)((char*)off + (long long)self->MovieLevels))->sprite;
                         (*(void (**)(void*, Tmp*))(*(char**)levelMovie + 0x1C8))((void*)levelMovie, &t);
                         --n;
                         off -= 0x10;
@@ -206,12 +160,12 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
         }
         unsigned long long index = 0;
         p->index = -1;
-        Struct_140d4aa40_v23* focusedCharacter = 0;
+        CountedObject* focusedCharacter = 0;
         Struct_140d4aa40_v24* unk28 = (Struct_140d4aa40_v24*)focusGroup->focusedHandle;
         if (unk28) {
-            Struct_140d4aa40_v25* unk08 = (Struct_140d4aa40_v25*)unk28->character;
+            CountedObject* unk08 = (CountedObject*)unk28->character;
             if (unk08) {
-                focusedCharacter = (Struct_140d4aa40_v23*)unk08;
+                focusedCharacter = unk08;
                 focusedCharacter->refCount = unk08->refCount + 1;
             } else {
                 if (--unk28->refCount == 0)

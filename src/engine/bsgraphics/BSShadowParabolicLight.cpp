@@ -2,6 +2,9 @@
 // Layout: types/BSShadowParabolicLight.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/NiNode.h"
+#include "types/NiCullingProcess.h"
+#include "types/BSShaderAccumulator.h"
 #include "types/BSMultiBoundSphere.h"
 #include "types/NiLight.h"
 #include "types/MemoryManager.h"
@@ -31,14 +34,6 @@ namespace {
 struct Struct_ParabolicLight_data {
     unsigned char _pad_0[0x48];
     char* unk48;  // 48
-};
-}
-
-namespace {
-// Struct_1415888d0_sceneGraphIndex: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1415888d0_sceneGraphIndex {
-    unsigned char _pad_0[0x118];
-    char* children;  // 118  src: GUESS (medium)
 };
 }
 
@@ -96,14 +91,6 @@ struct Struct_ParabolicLight_unkE0 {
     unsigned char unk11E;  // 11E
     unsigned char _pad_11F[0x30071];
     void* unk30190;  // 30190
-};
-}
-
-namespace {
-// Struct_141588590_unk48: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141588590_unk48 {
-    unsigned char _pad_0[0x148];
-    void* activeShadowSceneNode;  // 148  src: GUESS (low) (field of BSShaderAccumulator)
 };
 }
 
@@ -198,17 +185,6 @@ static_assert(sizeof(Struct_141588590_data) == 0x140, "Struct_141588590_data lay
 }
 
 namespace {
-// Struct_141588590_cull: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141588590_cull {
-    unsigned char _pad_0[0x18];
-    char* camera;  // 18  src: GUESS (low) (field of NiCullingProcess)
-    unsigned char _pad_20[0x1C];
-    unsigned char planes[0x8];  // 3C  src: GUESS (low) (field of NiCullingProcess)
-};
-static_assert(sizeof(Struct_141588590_cull) == 0x48, "Struct_141588590_cull layout");
-}
-
-namespace {
 // Struct_1415888d0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415888d0_data {
     unsigned char _pad_0[0x40];
@@ -254,15 +230,6 @@ struct Struct_141588590_shadowCam1 {
 static_assert(sizeof(Struct_141588590_shadowCam1) == 0x78, "Struct_141588590_shadowCam1 layout");
 }
 
-namespace {
-// Struct_1415888d0_shadowMapEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415888d0_shadowMapEntry {
-    unsigned char _pad_0[0x160];
-    unsigned int shadowLightNumber;                // 160  src: GUESS (low) (field of BSShaderAccumulator)
-    unsigned int shadowLightMaskBit;                // 164  src: GUESS (low) (field of BSShaderAccumulator)
-};
-static_assert(sizeof(Struct_1415888d0_shadowMapEntry) == 0x168, "Struct_1415888d0_shadowMapEntry layout");
-}
 extern "C" NiCamera* NiCamera_ctor(char* self);  // 140eef9a0
 extern "C" void NiCamera_SetViewFrustum(void* self, void* frustum);  // 140eefae0
 extern "C" char* NiFrustum_ctor_f89d0(char* a, char* b);  // 140ef89d0
@@ -544,7 +511,6 @@ extern "C" char DAT_141b4f0f0[];
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 // sub_141587f90  name: BSShadowParabolicLight::BSShadowParabolicLight  // src: LE_MAP (??0BSShadowParabolicLight@@QAE@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_141587f90: BSShadowParabolicLight constructor
 void* BSShadowParabolicLight::Construct(unsigned char extraMaps /* src: GUESS (medium) */) {
     SKD_FN(141587f90);
     __assume(this != nullptr);
@@ -601,7 +567,7 @@ unsigned int BSShadowParabolicLight::UpdateCamerasI(NiCamera* viewCamera) {
                 NiAVObject_Update((void**)shadowCam1, &ownerNull2);
             }
         }
-        ((Struct_141588590_unk48*)(((Struct_141588590_data*)this->shadowMapDataList.data)->accumulator))->activeShadowSceneNode = g_pMainShadowSceneNode[*(int*)&this->sceneGraphIndex];
+        ((BSShaderAccumulator*)(((Struct_141588590_data*)this->shadowMapDataList.data)->accumulator))->activeShadowSceneNode = (ShadowSceneNode *)g_pMainShadowSceneNode[*(int*)&this->sceneGraphIndex];
         if ((int)this->shadowMapCount == 2)
             *(void**)(((Struct_141588590_data*)this->shadowMapDataList.data)->mirrorAccumulator + 0x148) = g_pMainShadowSceneNode[*(int*)&this->sceneGraphIndex];
 
@@ -618,9 +584,9 @@ unsigned int BSShadowParabolicLight::UpdateCamerasI(NiCamera* viewCamera) {
         // NiCullingProcess object (its first plane array lives at +0x3c)
         char cull[0x130];
         NiCullingProcess_ctor_04740((long long*)cull, 0);
-        ((Struct_141588590_cull*)cull)->camera = (char*)viewCamera;
+        ((NiCullingProcess*)cull)->camera = (NiCamera *)(char*)viewCamera;
         NiCullingProcess_SetFrustum(cull, &viewCamera->viewFrustum);
-        char visible = BSMultiBoundSphere_WithinFrustum((float*)frustumTest, (char*)&((Struct_141588590_cull*)cull)->planes[0]);  // src: GUESS (medium)
+        char visible = BSMultiBoundSphere_WithinFrustum((float*)frustumTest, (char*)&((unsigned char*)&((NiCullingProcess*)cull)->planes)[0]);  // src: GUESS (medium)
         this->frustrumCull = visible ? 0 : 0xFF;
         float lodValue = this->lodDimmer;  // src: GUESS (medium)
         if (visible) {
@@ -657,7 +623,7 @@ void BSShadowParabolicLight::Accumulate(unsigned int* globalShadowLightCount /* 
         EmptyFunction_20980(((Struct_1415888d0_data*)this->shadowMapDataList.data)->mirrorAccumulator);
     }
 
-    Struct_1415888d0_shadowMapEntry* shadowMapEntry = (Struct_1415888d0_shadowMapEntry*)*(char**)&((Struct_1415888d0_data*)this->shadowMapDataList.data)->accumulator;  // src: GUESS (low)
+    BSShaderAccumulator* shadowMapEntry = (BSShaderAccumulator*)*(char**)&((Struct_1415888d0_data*)this->shadowMapDataList.data)->accumulator;  // src: GUESS (low)
     unsigned int passIndex = *globalShadowLightCount;  // src: GUESS (medium)
     shadowMapEntry->shadowLightNumber = passIndex + 1;
     if (passIndex > 0x1Eu) {
@@ -666,7 +632,7 @@ void BSShadowParabolicLight::Accumulate(unsigned int* globalShadowLightCount /* 
         shadowMapEntry->shadowLightMaskBit = 1u << passIndex;
     }
 
-    RefObj_1415888d0* passRoot = *(RefObj_1415888d0**)&((Struct_1415888d0_x118*)(((Struct_1415888d0_sceneGraphIndex*)(((char**)g_pMainShadowSceneNode)[*(int*)&this->sceneGraphIndex]))->children))->rootNode;  // src: GUESS (low)
+    RefObj_1415888d0* passRoot = *(RefObj_1415888d0**)&((Struct_1415888d0_x118*)(((NiNode*)(((char**)g_pMainShadowSceneNode)[*(int*)&this->sceneGraphIndex]))->children.data))->rootNode;  // src: GUESS (low)
     int sceneAccumCount = this->sceneAccumArray.size;  // src: GUESS (high)
 
     if (this->shadowMapCount == 2u) {

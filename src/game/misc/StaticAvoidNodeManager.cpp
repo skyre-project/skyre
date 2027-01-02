@@ -15,16 +15,9 @@
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "free_global_block.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1407b5b90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b5b90_this {
-    unsigned char _pad_0[0x48];
-    unsigned char lock[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b5b90_this) == 0x50, "Struct_1407b5b90_this layout");
-}
 struct TES;
 
 // Opaque_1407b5e70_arg: an object the code only passes on; src: SHAPE (class not known)
@@ -53,15 +46,6 @@ struct Struct_1407b5a30_node {
 static_assert(sizeof(Struct_1407b5a30_node) == 0x18, "Struct_1407b5a30_node layout");
 }
 
-namespace {
-// Struct_1407b5e70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b5e70_node {
-    unsigned long long navmeshInfo;           // 00  src: GUESS (medium)
-    void* avoidNodes;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b5e70_node) == 0x18, "Struct_1407b5e70_node layout");
-}
 
 extern "C" TES* DAT_1432303b8;
 extern "C" NavMeshInfoMap* TES_GetNavMeshInfoMap(char* self);  // 1401a9290
@@ -149,11 +133,6 @@ struct NodeView {
     unsigned long long key;
 };
 
-struct MapEntry {
-    unsigned long long key;
-    NodeView* val;
-    MapEntry* next;
-};
 
 }
 extern "C" int BSScrapArray_CopyFromBSTArray(void* v, void* dstArr);  // 1407b62b0
@@ -202,14 +181,6 @@ extern "C" char vtbl_1418dbc10[];
 extern "C" char vtbl_141935768[];
 extern "C" char vtbl_141935788[];
 extern "C" char DAT_1420b8a10[];
-namespace {
-// Struct_1407b5f50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407b5f50_self {
-    unsigned char _pad_0[0x48];
-    unsigned char lock[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b5f50_self) == 0x50, "Struct_1407b5f50_self layout");
-}
 // 140199fa0
 namespace {
 struct Sphere {
@@ -258,14 +229,6 @@ struct Struct_1407b60f0_base {
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b60f0_base) == 0x18, "Struct_1407b60f0_base layout");
-}
-namespace {
-// Struct_1407b60f0_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407b60f0_guardObj {
-    int owningThread;                          // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407b60f0_guardObj) == 0x8, "Struct_1407b60f0_guardObj layout");
 }
 namespace {
 // Struct_1407b60f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -354,27 +317,16 @@ void StaticAvoidNodeManager::AddAvoidNode(float* pos, float radius) {
     if (!BSPathingLocation_ResolveNavMeshInfoOnly(pos))
         return;
 
-    SpinLockGuard guard((volatile unsigned long*)((Struct_1407b5b90_this*)this)->lock);
+    SpinLockGuard guard((volatile unsigned long*)&this->lock);
 
     NodeView* node = nullptr;
     unsigned long long key = BSPathingLocation_GetBestNavMeshInfo((char*)pos);
     if (key) {
-        unsigned hash;
-        BSCRC32_CRC_8Bytes(&hash, key);
-        MapEntry* table = (MapEntry*)(this->avoidNodeMap.entries);
-        if (table) {
-            unsigned mask = this->avoidNodeMap.capacity - 1;
-            MapEntry* entry = &table[hash & mask];
-            if (entry->next != nullptr) {
-                MapEntry* sentinel = (MapEntry*)(this->avoidNodeMap.sentinel);
-                do {
-                    if (entry->key == key) {
-                        node = entry->val;
-                        goto found;
-                    }
-                    entry = entry->next;
-                } while (entry != sentinel);
-            }
+        const uint64_t mapKey = key;
+        NodeView* value;
+        if (hash_map::TableOf<uint64_t, NodeView*>(this->avoidNodeMap).Find(mapKey, value)) {
+            node = value;
+            goto found;
         }
 
         {
@@ -420,7 +372,7 @@ found:
             float dy = e->y - py;
             float dz = e->z - pz;
             float distSquared = (dy * dy + dx * dx) + dz * dz;
-            float newR = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSquared))) + radius;
+            float newR = sqrtf(distSquared) + radius;
             if (newR > e->r)
                 e->r = newR;
             return;
@@ -447,21 +399,10 @@ int StaticAvoidNodeManager::GetAvoidNodesForNavmesh(unsigned long long arNavmesh
     int result;  // src: GUESS (medium) -- returned value, set to lock tid in dtor path
     {
         LockRel rel = {0, &result};
-        BSAutoLock_BSSpinLock_ctor(&rel.g, (volatile unsigned long*)((Struct_1407b5b90_this*)this)->lock);
-        unsigned hash;  // src: GUESS (medium) -- CRC32 of key
-        BSCRC32_CRC_8Bytes(&hash, arNavmeshInfo);  // CRC32Calculator::SizeOf64
-        char* buckets = (char*)(this->avoidNodeMap.entries);  // src: GUESS (medium) -- bucket array base
-        if (buckets) {
-            unsigned long long bucketIndex = (unsigned long long)(this->avoidNodeMap.capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium) -- mask by bucket count
-            Struct_1407b5e70_node* node = &((Struct_1407b5e70_node*)buckets)[bucketIndex];  // src: GUESS (medium) -- 0x18-byte entries
-            for (bool atEnd = node->next == 0; !atEnd;  // src: GUESS (low) -- chain-end flag
-                 atEnd = (char*)node == (char*)(this->avoidNodeMap.sentinel)) {
-                if (node->navmeshInfo == arNavmeshInfo) {
-                    result = BSScrapArray_CopyFromBSTArray(node->avoidNodes, arOutStaticNodes);
-                    break;
-                }
-                node = (Struct_1407b5e70_node*)node->next;
-            }
+        BSAutoLock_BSSpinLock_ctor(&rel.g, (volatile unsigned long*)&this->lock);
+        void* value;
+        if (hash_map::TableOf<uint64_t, void*>(this->avoidNodeMap).Find(arNavmeshInfo, value)) {
+            result = BSScrapArray_CopyFromBSTArray(value, arOutStaticNodes);
         }
     }
     return result;
@@ -513,7 +454,7 @@ bool StaticAvoidNodeManager::IsLocationInAvoidNode(const float* point /* src: GU
 
     if (this->avoidNodeMap.capacity != this->avoidNodeMap.free) {
         // BSAutoLock<BSSpinLock> guard over the sphere table
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockPtr, ((Struct_1407b5f50_self*)this)->lock);
+        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockPtr, &this->lock);
 
         Slot* table = (Slot*)this->avoidNodeMap.entries;  // src: GUESS (medium)
         Slot* cur = nullptr;  // src: GUESS (medium)
@@ -580,7 +521,7 @@ bool StaticAvoidNodeManager::IsLocationInAvoidNode(const float* point /* src: GU
 int StaticAvoidNodeManager::Clear() {
     SKD_FN(1407b60f0);
     Struct_1407b60f0_self* self /* src: GUESS (high) */ = (Struct_1407b60f0_self*)this;
-    Struct_1407b60f0_guardObj* lockObj = 0;  // src: GUESS (medium) (BSAutoLock target, owner-thread lock)
+    clib::BSSpinLock* lockObj = 0;  // src: GUESS (medium) (BSAutoLock target, owner-thread lock)
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockObj, &self->lock);
     unsigned long long cursor = 0, slotsEnd = 0;  // src: GUESS (medium) (scan range over slots)
     unsigned long long slotBase = self->entries;  // src: GUESS (medium)
@@ -650,7 +591,7 @@ int StaticAvoidNodeManager::Clear() {
     }
     self->count = 0;
     self->unk28 = 0;
-    Struct_1407b60f0_guardObj* guardObj = lockObj;  // src: GUESS (medium) (guard lock to release)
+    clib::BSSpinLock* guardObj = lockObj;  // src: GUESS (medium) (guard lock to release)
     if (guardObj) {
         _mm_lfence();
         endTag = GetCurrentThreadId();  // owner check: current thread id vs lock owner

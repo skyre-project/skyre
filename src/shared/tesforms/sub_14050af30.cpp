@@ -1,6 +1,7 @@
 // name: AddRecordToGlobalArray  // src: GUESS (confidence: low) (appends 0x28-byte record to global BSTArray via ReserveSlot, addrefs payload at +8, then cleans up l)
 // sub_14050af30: TLS-tagged append of a 0x28-byte refcounted record to global array, then cleanup of last element.
 #include "mem_context.h"
+#include "engine_views.h"
 #include "mem_context.h"
 #include <windows.h>
 #include <intrin.h>
@@ -14,15 +15,6 @@ struct Struct_14050af30_DAT_1431f4e10_el {
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_14050af30_DAT_1431f4e10_el) == 0x28, "Struct_14050af30_DAT_1431f4e10_el layout");
-}
-
-namespace {
-// Struct_14050af30_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14050af30_payload {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14050af30_payload) == 0x10, "Struct_14050af30_payload layout");
 }
 
 // Opaque_14050af30_payload: an object the code only passes on; src: SHAPE (class not known)
@@ -71,7 +63,7 @@ extern "C" long long sub_14050af30(Rec* src /* src: GUESS (high) */) {
         dst->p = src->p;
         Opaque_14050af30_payload* payload = (Opaque_14050af30_payload*)src->p;  // src: GUESS (medium) refcounted object pointer
         if (payload)
-            _InterlockedIncrement((volatile long*)((Struct_14050af30_payload*)payload)->refCount);  // addref at +8
+            _InterlockedIncrement((volatile long*)&((CountedObject*)payload)->refCount);  // addref at +8
         dst->p = payload;
     }
     unsigned last = g_BGSDistantTreeBlock_BSTArrayBase - 1;  // src: GUESS (medium) index of last element

@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "types/NavmeshPathPoint.h"
 #include <math.h>
 #include "mem_tag_scope_field64.h"
 #include "types/CombatNavmeshEdge.h"
@@ -86,15 +87,6 @@ struct Scratch {
     char out[8];  // sub_1411e38d0 out buffer
     unsigned short* tri;
 };
-}
-namespace {
-// Struct_1411e0100_arRetOtherEdge: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411e0100_arRetOtherEdge {
-    unsigned char _pad_0[0x8];
-    unsigned char triangleIndex[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char edgeIndex[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411e0100_arRetOtherEdge) == 0x18, "Struct_1411e0100_arRetOtherEdge layout");
 }
 extern "C" unsigned char BSNavmesh_GetMatchingEdge_dfdd0(void*, unsigned short, unsigned, void*, void*, void*);  // 1411dfdd0
 namespace {
@@ -401,7 +393,7 @@ void BSNavmesh::QueryTrianglesForObject(float** objectRef /* src: GUESS (medium)
 unsigned char BSNavmesh::GetMatchingEdge(void* arRetOtherEdge__p) {
     SKD_FN(1411e0100);
     BSNavmesh* arThisEdge /* name src: FO4_PDB */ = (BSNavmesh*)this;
-    Struct_1411e0100_arRetOtherEdge* arRetOtherEdge /* name src: FO4_PDB */ = (Struct_1411e0100_arRetOtherEdge*)arRetOtherEdge__p;
+    NavmeshPathPoint* arRetOtherEdge /* name src: FO4_PDB */ = (NavmeshPathPoint*)arRetOtherEdge__p;
     // descriptor: +0 ptr, +8 u16, +0x10 u32; outSlots: three consecutive 8-byte slots
     return BSNavmesh_GetMatchingEdge_dfdd0((*(void**)arThisEdge), (*(unsigned short*)&arThisEdge->_refCount), (*(unsigned int*)&arThisEdge->vertices.data), arRetOtherEdge, &arRetOtherEdge->triangleIndex, &arRetOtherEdge->edgeIndex);
 }
@@ -528,7 +520,7 @@ bool BSNavmesh::FindRandomPointAroundRadius(float* origin /* src: GUESS (medium)
     while (!found) {
         unsigned rnd = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);  // src: GUESS (medium) (random draw)
         float offsetX = (float)rnd * (radius * kFloat_4p656613em10) - radius;  // src: GUESS (medium) (x on circle)
-        float offsetY = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(radius * radius - offsetX * offsetX)));  // src: GUESS (medium) (y on circle)
+        float offsetY = sqrtf(radius * radius - offsetX * offsetX);  // src: GUESS (medium) (y on circle)
         unsigned rnd2 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);  // src: GUESS (medium) (random sign draw)
         if (!((float)rnd2 * kFloat_2p328306em10 > kFloat_0p5_copy3))
             offsetY = negs(offsetY, kMask_AllS_copy3);
@@ -571,7 +563,7 @@ bool BSNavmesh::FindRandomPointWithinRadius(float* center /* src: GUESS (medium)
         unsigned rand1 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xffffffffu);  // src: GUESS (medium) (random roll for X)
         float offsetX = (float)(long long)rand1 * (radius * kFloat_4p656613em10) - radius;  // src: GUESS (medium)
         float remainSq = radiusSq - offsetX * offsetX;  // src: GUESS (medium)
-        float ringY = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(remainSq)));  // src: GUESS (medium) (Y extent on the ring)
+        float ringY = sqrtf(remainSq);  // src: GUESS (medium) (Y extent on the ring)
         unsigned rand2 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xffffffffu);  // src: GUESS (medium) (random roll for Y sign)
         pos[0] = offsetX;
         candidate[0] = offsetX + center[0];

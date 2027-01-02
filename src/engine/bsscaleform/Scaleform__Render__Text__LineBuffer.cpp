@@ -241,7 +241,6 @@ void* Scaleform__Render__Text__LineBuffer::FindLineAtYOffset(void* result__p, fl
 // sub_140e32e40: binary-search range lookup over a sorted record array; fills result record at a2.
 __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecord__p, unsigned __int64 key /* src: GUESS (medium) */) {
     SKD_FN(140e32e40);
-    Struct_140e32e40* recordArray /* src: GUESS (medium) */ = (Struct_140e32e40*)this;
     Struct_140e32e40_resultRecord* resultRecord /* src: GUESS (medium) */ = (Struct_140e32e40_resultRecord*)resultRecord__p;
     __int64 remaining;  // src: GUESS (medium) binary-search span
     __int64 lo;  // src: GUESS (medium) lower bound index
@@ -256,12 +255,12 @@ __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecor
     unsigned int foundSpan;  // src: GUESS (low) found record range length
     bool flag;  // src: GUESS (low) bit 2 of byte at +0x88
 
-    if (!recordArray->lineCount)
+    if (!this->linesSize)
         goto LABEL_29;
-    remaining = recordArray->lineCount;
+    remaining = this->linesSize;
     lo = 0;
     if (remaining > 0) {
-        records = (long long)recordArray->lines;
+        records = (long long)this->linesData;
         do {
             mid = (remaining >> 1) + lo;
             rec = ((int**)records)[mid];
@@ -290,9 +289,9 @@ __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecor
         } while (remaining > 0);
     }
     index = lo - 1;
-    if (lo != (long long)recordArray->lineCount)
+    if (lo != (long long)this->linesSize)
         index = lo;
-    foundRec = ((int**)recordArray->lines)[(__int64)index];
+    foundRec = ((int**)this->linesData)[(__int64)index];
     foundStart = foundRec[2];
     foundSpan = foundStart >> 24;
     if (*foundRec >= 0) {
@@ -307,8 +306,8 @@ __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecor
     if (*foundRec >= 0)
         foundSpan = foundRec[8];
     if (key <= (unsigned int)(foundSpan + foundStart)) {
-        flag = ((recordArray->unk88) >> 2) & 1;
-        resultRecord->recordArray = (__int64)recordArray;
+        flag = (this->geomFlags >> 2) & 1;
+        resultRecord->recordArray = (long long)this;
         resultRecord->unk18 = flag;
         resultRecord->index = index;
         resultRecord->unk14 = 0;
@@ -328,19 +327,18 @@ __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecor
 // sub_140e33470: checks if a list entry is within the visible vertical bounds
 bool Scaleform__Render__Text__LineBuffer::IsLineVisible(unsigned int index /* src: GUESS (high) */, float threshold /* src: GUESS (medium) */) {
     SKD_FN(140e33470);
-    Struct_140e32e40* self /* src: GUESS (high) */ = (Struct_140e32e40*)this;
-    Struct_140e33470_item* item = (Struct_140e33470_item*)((char**)self->lines)[index];  // entry looked up through the table at offset 0 (src: GUESS (low))
-    unsigned int currentIndex = self->unk28;  // src: GUESS (medium)
+    Struct_140e33470_item* item = (Struct_140e33470_item*)((char**)this->linesData)[index];  // entry looked up through the table at offset 0 (src: GUESS (low))
+    unsigned int currentIndex = this->unk28;  // src: GUESS (medium)
 
     if (index == currentIndex) {
-        return (self->unk38 - (self->unk30) + 20.0f) >= ((float)item->itemBase + threshold);
+        return (this->unk38 - this->unk30 + 20.0f) >= ((float)item->itemBase + threshold);
     }
 
     if (index > currentIndex) {
         int itemBase = item->itemBase;  // src: GUESS (medium)
         unsigned char useShortExtra = item->packedSize >> 31;  // src: GUESS (low)
         int extraValue = useShortExtra ? (int)item->shortHeight : item->height;  // src: GUESS (low)
-        if ((self->unk38 - (self->unk30) + 20.0f) >= ((float)(itemBase + extraValue) + threshold)) {
+        if ((this->unk38 - this->unk30 + 20.0f) >= ((float)(itemBase + extraValue) + threshold)) {
             return true;
         }
     }

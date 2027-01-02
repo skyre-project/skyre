@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 #include <intrin.h>
 #include "types/BGSProcedureFleeExecState.h"
+#include "types/PathingRequest.h"
 #include "types/CustomActorPackageData.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/NiRefObject.h"
@@ -13,16 +14,6 @@
 #include "types/Pathing.h"
 #include "types/TESWorldSpace.h"
 #include "types/TESObjectREFR.h"
-
-namespace {
-// Struct_140469fe0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140469fe0_refCounted {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140469fe0_refCounted) == 0x10, "Struct_140469fe0_refCounted layout");
-}
 
 namespace {
 // Struct_14046a980_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -111,20 +102,6 @@ struct TESDataHandler;
 namespace {
 // Struct_14046b030_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSProcedureFleeExecState at the same offsets
-struct Struct_14046b030_ctx {
-    unsigned char _pad_0[0x8];
-    void* location;  // 08
-    unsigned char _pad_10[0x10];
-    unsigned int fleePoint;                 // 20
-    unsigned int fleePointY;                 // 24
-    unsigned int fleePointZ;                 // 28
-    unsigned char _pad_2C[0x34];
-    unsigned int teleportDoorHandle;  // 60  // src: FO4_PDB (confidence: medium) (BGSProcedureFleeExecState::hTeleportDoor)
-    unsigned char _pad_64[0x5];
-    char unk69;  // 69
-    unsigned char _pad_6A[0x6];
-};
-static_assert(sizeof(Struct_14046b030_ctx) == 0x70, "Struct_14046b030_ctx layout");
 }
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
@@ -199,8 +176,8 @@ void** BGSProcedureFleeExecState::Teardown() {
     }
     BSTArrayBase_dtor_e0ca0(stateCounter);
     BSTArrayHeapAllocator_dtor(&this->avoidRefsA);
-    Struct_140469fe0_refCounted* refCounted = (Struct_140469fe0_refCounted*)*(char**)&this->request;  // src: GUESS (medium)
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
+    PathingRequest* refCounted = (PathingRequest*)*(char**)&this->request;  // src: GUESS (medium)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;
@@ -267,7 +244,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPack
         buf->WriteTag3((unsigned long long)ref2.p);
     }
 
-    WriteBytes(buf, &this->unk68, 1);
+    WriteBytes(buf, &this->fleeSucceeded, 1);
     WriteBytes(buf, ((Struct_14046a980_this*)this)->unk69, 1);
     WriteBytes(buf, ((Struct_14046a980_this*)this)->unk6A, 1);
     WriteBytes(buf, ((Struct_14046a980_this*)this)->unk6B, 1);
@@ -283,7 +260,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPack
 // sub_14046b030: computes or retrieves a target 3D position for an actor/reference
 float* BGSProcedureFleeExecState::CalculateFleePointInterior(float* outPos /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, float* pivot /* src: GUESS (low) */, bool forceUpdate /* src: GUESS (low) */) {
     SKD_FN(14046b030);
-    Struct_14046b030_ctx* ctx /* src: GUESS (low) */ = (Struct_14046b030_ctx*)this;
+    BGSProcedureFleeExecState* ctx /* src: GUESS (low) */ = this;
     *(unsigned long long*)outPos = 0;
     ((Struct_14046b030_outPos*)outPos)->unk08 = 0;
 
@@ -363,8 +340,8 @@ float* BGSProcedureFleeExecState::CalculateFleePointInterior(float* outPos /* sr
         *(unsigned int*)&outPos[2] = posFromObj[2];
     }
 
-    ctx->fleePoint = *(unsigned int*)&outPos[0];
-    ctx->fleePointY = *(unsigned int*)&outPos[1];
-    ctx->fleePointZ = *(unsigned int*)&outPos[2];
+    (*(unsigned int*)&ctx->fleePoint) = *(unsigned int*)&outPos[0];
+    (*(unsigned int*)&ctx->fleePointY) = *(unsigned int*)&outPos[1];
+    (*(unsigned int*)&ctx->fleePointZ) = *(unsigned int*)&outPos[2];
     return outPos;  // src: GUESS (low)
 }

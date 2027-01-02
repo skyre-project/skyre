@@ -1,6 +1,7 @@
 // name: hkQuaternionPack32  // src: GUESS (confidence: medium) (slot 3 of vtable 0x1420c8590; packs a unit quaternion into 32 bits: 4 sign bits, polar/azimuth of the axis, w)
 // sub_140c52e20: compresses a quaternion into one 32-bit word: the sign bits of x, y, z and w go to bits 28..31, sqrt(1-|w|)
 // goes to bits 18 and up, and the direction of the normalized |xyz| is stored as acos(z) and atan2(y, x) on a triangular grid.
+#include <math.h>
 #include <cstdint>
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -65,7 +66,7 @@ extern "C" void sub_140c52e20(const __m128* quat /* src: GUESS (high) */, unsign
     const int row = (int)(polar * 2.0f * 0.318309873f * 511.0f + 0.5f);
     const float azimuth = hkMath_Atan2Approximation(Lane(axis, 1), Lane(axis, 0));
     const int column = (int)(azimuth * 2.0f * 0.318309873f * (float)(row * 2) + 0.5f);
-    const float wRoot = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(1.0f - absW)));
+    const float wRoot = sqrtf(1.0f - absW);
     const int wBits = (int)(wRoot * 1023.0f + 0.5f);
 
     *packed |= ((unsigned int)wBits << 18) | (unsigned int)(column + row * row);

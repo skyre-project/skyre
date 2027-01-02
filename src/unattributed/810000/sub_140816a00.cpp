@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/_nested.h"
+#include "engine_views.h"
 
 namespace {
 // Struct_140816a00_data: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -13,15 +14,6 @@ struct Struct_140816a00_data {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
 };
-}
-
-namespace {
-// Struct_140816a00_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140816a00_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140816a00_refObj) == 0x10, "Struct_140816a00_refObj layout");
 }
 
 // Opaque_140816a00_refObj: an object the code only passes on; src: SHAPE (class not known)
@@ -145,7 +137,7 @@ extern "C" char* sub_140816a00(Struct_140816a00_dst* dst /* src: GUESS (medium) 
     dst->unk50 = src->unk50;
     Opaque_140816a00_refObj* refObj = (Opaque_140816a00_refObj*)src->unk50;  // src: GUESS (medium) refcounted pointer at +0x50
     if (refObj)
-        _InterlockedIncrement((volatile long*)((Struct_140816a00_refObj*)refObj)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)refObj)->refCount);
     dst->unk50 = refObj;
     return (char*)dst;  // src: GUESS (low)
 }

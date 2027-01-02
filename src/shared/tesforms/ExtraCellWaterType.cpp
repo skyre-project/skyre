@@ -8,7 +8,7 @@ extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14017c5b0  name: ExtraCellWaterType::~ExtraCellWaterType  // src: COMMONLIB (vtable slot 0x0: ~ExtraCellWaterType() override)
-// BSExtraData scalar deleting dtor: set vtable, conditionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void** ExtraCellWaterType::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c5b0);
     ExtraCellWaterType* self /* src: GUESS (high) */ = this;

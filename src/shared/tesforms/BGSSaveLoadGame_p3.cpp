@@ -2,6 +2,8 @@
 // Layout: types/BGSSaveLoadGame.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BGSSaveLoadGame.cpp.
 #include "types/BGSSaveLoadGame.h"
+#include "types/BSHandleRefObject.h"
+#include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -9,38 +11,12 @@
 struct Actor;
 struct TESForm;
 namespace {
-// Struct_14061a590_ref_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14061a590_ref_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061a590_ref_2) == 0x30, "Struct_14061a590_ref_2 layout");
-}
-namespace {
 // Struct_14061a590_slotTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a590_slotTable {
     unsigned char _pad_0[0x8];
     unsigned char firstObject[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061a590_slotTable) == 0x10, "Struct_14061a590_slotTable layout");
-}
-namespace {
-// Struct_14061a590_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14061a590_form {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0xE0];
-    char* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061a590_form) == 0x100, "Struct_14061a590_form layout");
-}
-namespace {
-// Struct_14061a590_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14061a590_ref {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14061a590_ref) == 0x28, "Struct_14061a590_ref layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" unsigned int BGSSaveLoadInitialData_GetInitialDataType_204c0(TESForm* self, unsigned int flags);  // 1406204c0
@@ -62,23 +38,23 @@ void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
                 --remaining;
                 if (*(char**)entry) {
                     unsigned handle = *(unsigned*)(entry - 4);  // src: GUESS (medium) (handle from entry)
-                    Struct_14061a590_form* form = 0;  // src: GUESS (medium) (resolved object from handle)
+                    Actor* form = 0;  // src: GUESS (medium) (resolved object from handle)
                     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &form);
-                    Struct_14061a590_ref* ref = (Struct_14061a590_ref*)form;  // src: GUESS (low) (copy of resolved object)
+                    Actor* ref = form;  // src: GUESS (low) (copy of resolved object)
                     if (form) {
                         if (form->currentProcess) {
                             unsigned flags;  // src: GUESS (low) (out param of sub_140613330)
-                            BGSSaveLoadChangesMap_GetChangeFlags(*(char**)(*(char**)pSaveLoadGame + 0x330), &flags, form->formId);
+                            BGSSaveLoadChangesMap_GetChangeFlags(*(char**)(*(char**)pSaveLoadGame + 0x330), &flags, form->formID);
                             if (!BGSSaveLoadInitialData_GetInitialDataType_204c0((TESForm*)ref, flags)) {
-                                Actor_InitPackageLocations_867d0((Actor*)ref, (char*)(unsigned char)1);
+                                Actor_InitPackageLocations_867d0(ref, (char*)(unsigned char)1);
                             }
                         }
                     }
                     if (ref) {
                         // Refcount decrement on the object's counter at +0x28; release when the low bits hit zero.
-                        unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_14061a590_ref_2*)ref)->refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
+                        unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1;  // src: GUESS (medium) (refcount after decrement)
                         if ((refCount & 0x3ff) == 0)
-                            ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
+                            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
                     }
                     *(char**)entry = 0;
                 }

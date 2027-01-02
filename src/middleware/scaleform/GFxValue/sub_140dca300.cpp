@@ -5,6 +5,7 @@
 // "justify"/"center"), bullet, blockIndent, indent, leading, leftMargin, rightMargin and tabStops (an AS Array built
 // from the record's tab-stop list) through SetMember (vfunc +0x50 of a1+0x20); absent fields are published as null.
 #include "types/GMemoryHeap.h"
+#include "types/GASStringNode.h"
 #include "types/GASGlobalContext.h"
 #include "types/GASStringContext.h"
 #include "types/GFxTextParagraphFormat.h"
@@ -28,24 +29,6 @@ struct Struct_setMember_node {
 };
 }
 
-namespace {
-// Struct_140dca300_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dca300_node {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dca300_node) == 0x14, "Struct_140dca300_node layout");
-}
-
-namespace {
-// Struct_140dca300_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dca300_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dca300_v9) == 0x18, "Struct_140dca300_v9 layout");
-}
 extern "C" GFxTextParagraphFormat* GFxTextParagraphFormat_assign(char* dst, char* src);  // 140dfd750
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
@@ -119,16 +102,16 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
             alignName = "center";
             break;
         }
-        Struct_140dca300_v9* stringNode = (Struct_140dca300_v9*)GASStringManager_CreateStringNode_09c80(((char*)stringContext->pContext->StringManager), alignName);
+        GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(((char*)stringContext->pContext->StringManager), alignName);
         *(unsigned char*)&flagsDw = 0;
         Val stagedValue;
-        ++stringNode->refCount;
+        ++stringNode->RefCount;
         *(char**)&stagedValue.d = (char*)stringNode;
         stagedValue.type = 5;
-        ++stringNode->refCount;
+        ++stringNode->RefCount;
         setMember((char*)self, (long long*)stringContext, "align", 5, &stagedValue, &flagsDw);
         GASValue_dtor(&stagedValue);
-        if (--stringNode->refCount == 0)
+        if (--stringNode->RefCount == 0)
             GASStringNode_ReleaseNode(stringNode);
     }
     {
@@ -184,11 +167,11 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
         Val arrayValue;
         GFxTaggedValueSlot* value = GASValue_ctor_0bb00(&arrayValue, (char*)arrayObject);
         *(unsigned char*)&flagsDw = 0;
-        Struct_140dca300_node* node = (Struct_140dca300_node*)GASStringManager_CreateConstStringNode(((char*)stringContext->pContext->StringManager), "tabStops", 8, 0);
-        ++node->refCount;
+        GASStringNode* node = (GASStringNode*)GASStringManager_CreateConstStringNode(((char*)stringContext->pContext->StringManager), "tabStops", 8, 0);
+        ++node->RefCount;
         ((void (*)(char*, long long*, void*, void*, void*))((void**)self->unk20)[0xa])((char*)&self->unk20, (long long*)stringContext, &node, value,
                                                                                        &flagsDw);
-        if (--node->refCount == 0)
+        if (--node->RefCount == 0)
             GASStringNode_ReleaseNode(node);
         GASValue_dtor(&arrayValue);
         if (arrayObject) {

@@ -2,6 +2,8 @@
 // Layout: types/BShkbAnimationGraph.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BShkbAnimationGraph.cpp.
 #include "types/MemoryManager.h"
+#include "types/hkbGeneratorOutput__Tracks.h"
+#include "types/hkMemoryRouter.h"
 #include "types/ahkpWorld.h"
 #include "types/ScrapHeap.h"
 #include "types/bhkWorld.h"
@@ -29,30 +31,9 @@ struct Struct_140bd3b70_record {
 static_assert(sizeof(Struct_140bd3b70_record) == 0x16, "Struct_140bd3b70_record layout");
 }
 
-namespace {
-// Struct_140bd3b70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140bd3b70_p {
-    unsigned char _pad_0[0x4];
-    int trackCount;  // 04  src: GUESS (low)
-    unsigned char _pad_8[0x2A];
-    short boneCount;                        // 32  src: GUESS (medium)
-    short poseOffset;                        // 34  src: GUESS (medium)
-    unsigned char _pad_36[0x2];
-};
-static_assert(sizeof(Struct_140bd3b70_p) == 0x38, "Struct_140bd3b70_p layout");
-}
-
 // Opaque_140bd3b70_base: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bd3b70_base;
 
-namespace {
-// Struct_140bd3b70_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bd3b70_tlsData {
-    unsigned char _pad_0[0x58];
-    void* heapAllocator;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bd3b70_tlsData) == 0x60, "Struct_140bd3b70_tlsData layout");
-}
 extern "C" char DAT_14325a844[];
 extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 extern "C" char* hkbContext_ctor(void* a, void* b, void* c, void* d, unsigned long long e);  // 140acae30
@@ -122,11 +103,11 @@ void* BShkbAnimationGraph::InitRagdollImpl() {
         _mm_storeu_si128((__m128i*)(record + offset + 0x10), _mm_loadu_si128((const __m128i*)(src + 0x10)));
         _mm_storeu_si128((__m128i*)(record + offset + 0x20), _mm_loadu_si128((const __m128i*)(src + 0x20)));
         int count;  // src: GUESS (medium) entry count, zero when header count <= 2
-        if (((Struct_140bd3b70_p*)poseBuf.p)->trackCount <= 2)
+        if (((hkbGeneratorOutput__Tracks*)poseBuf.p)->trackCount <= 2)
             count = 0;
         else
-            count = ((Struct_140bd3b70_p*)poseBuf.p)->boneCount;
-        char* dst = poseBuf.p + ((Struct_140bd3b70_p*)poseBuf.p)->poseOffset;  // src: GUESS (medium) destination inside block
+            count = ((hkbGeneratorOutput__Tracks*)poseBuf.p)->boneCount;
+        char* dst = poseBuf.p + (*(short*)&((hkbGeneratorOutput__Tracks*)poseBuf.p)->poseOffset);  // src: GUESS (medium) destination inside block
         unsigned int byteCount = 0x30 * count;  // src: GUESS (medium) 0x30-byte entries
         Opaque_140bd3b70_base* base = (Opaque_140bd3b70_base*)hkbCharacter_accessPoseLocal((char*)&this->characterInstance);  // src: GUESS (low) base pointer from helper
         hkString_memCpy(dst, (char*)base, (char*)(unsigned long long)byteCount);
@@ -141,8 +122,8 @@ void* BShkbAnimationGraph::InitRagdollImpl() {
         result = hkbRagdollDriver_driveToPose((char*)this->characterInstance.unk30, 0.0f, buffer, &poseBuf);
         if (poseBuf.f) {
             char* tagged = poseBuf.p;  // src: GUESS (medium) block to release on TLS path
-            Struct_140bd3b70_tlsData* tlsData = (Struct_140bd3b70_tlsData*)TlsGetValue(*(unsigned int*)hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread data
-            hkMemoryAllocator_SizedHeaderFree(tlsData->heapAllocator, tagged);
+            hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(*(unsigned int*)hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread data
+            hkMemoryAllocator_SizedHeaderFree(tlsData->heap, tagged);
         }
         if (!outputGuard.f) {
             ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap(0);  // src: GUESS (medium) memory manager heap, ScrapHeap::Deallocate target

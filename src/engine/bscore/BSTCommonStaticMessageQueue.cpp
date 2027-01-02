@@ -157,7 +157,7 @@ static_assert(offsetof(AnimationGraphQueue, tail) == 0x414, "AnimationGraphQueue
 }
 
 // sub_14116cb30  name: BSTMessageQueue<UIMessage*>::~BSTMessageQueue  // src: GUESS (confidence: high) (sets vftable, conditionally frees 0x340 bytes on flag bit0, returns self scalar deleting dtor)
-// BSTMessageQueue<UIMessage*> scalar deleting dtor: set vftable, free 0x340 bytes if flag bit0 set
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::Destruct_14116cb30(char flags /* src: GUESS (medium) */) {
     SKD_FN(14116cb30);
     *(void**)this = BSTMessageQueue_UIMessage_Ptr_vftable;
@@ -238,7 +238,7 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_NiPointer(void** outRef /*
 }
 
 // sub_1414c8830  name: BSTMessageQueue<BSScript::Internal::SuspendedStack>::~BSTMessageQueue  // src: EXE (RTTI ?$BSTMessageQueue@USuspendedStack@Internal@BSScript; scalar deleting destructor stores vtbl_141b29938)
-// BSTMessageQueue<BSScript::Internal::SuspendedStack> scalar deleting dtor (sub_1414c8830)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::Destruct_1414c8830(char flags /* src: GUESS (medium) */) {
     SKD_FN(1414c8830);
     *(void**)this = BSTMessageQueue_BSScript_Internal_SuspendedStack_vftable;

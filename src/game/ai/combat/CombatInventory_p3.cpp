@@ -3,6 +3,8 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with CombatInventory.cpp.
 #include "default_objects.h"
 #include "types/CombatInventory.h"
+#include "types/CombatInventoryItemMagicT.h"
+#include "types/Actor.h"
 #include "types/CombatInventoryItem.h"
 #include "types/TESBoundObject.h"
 #include "types/CombatController.h"
@@ -27,14 +29,6 @@ struct Struct_140824260_unk00 {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140824260_unk00) == 0x18, "Struct_140824260_unk00 layout");
-}
-namespace {
-// Struct_140824260_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140824260_resolved {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140824260_resolved) == 0x100, "Struct_140824260_resolved layout");
 }
 namespace {
 // Struct_140824260_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -95,8 +89,6 @@ struct BGSEquipSlot;
 struct CombatInventoryItemMagicT;
 struct MagicItem;
 struct TESForm;
-// Opaque_140827cd0_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140827cd0_r;
 extern "C" int DAT_14369a278_dummy;
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" bool CombatInventory_CheckSlot(void* a, const BGSEquipSlot* b);  // 140825220
@@ -141,10 +133,10 @@ void CombatInventory::PeriodicUpdate() {
 
         {
             CombatController* owner = self->combatController;  // src: GUESS (medium)
-            Struct_140824260_resolved* resolved;  // src: GUESS (medium)
+            Actor* resolved;  // src: GUESS (medium)
             unsigned int handle;  // src: GUESS (medium)
             if (owner->cacheCount != 0) {
-                resolved = (Struct_140824260_resolved*)owner->cachedAttacker;
+                resolved = owner->cachedAttacker;
                 handle = 0;
             } else {
                 handle = owner->attackerHandle;
@@ -162,7 +154,7 @@ void CombatInventory::PeriodicUpdate() {
             if (handle != 0) {
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.handle, &outRef);
                 guard.ref = outRef;
-                resolved = (Struct_140824260_resolved*)outRef;
+                resolved = (Actor*)outRef;
                 guard.held = outRef;
             } else {
                 guard.held = (char*)resolved;
@@ -178,7 +170,7 @@ void CombatInventory::PeriodicUpdate() {
                     if (keyObj != pUnarmed) {
                         expected = keyObj;
                     }
-                    if (AIProcess_GetEquippedItem(resolved->currentProcess, item->equipSlot) != expected) {
+                    if (AIProcess_GetEquippedItem((char *)resolved->currentProcess, item->equipSlot) != expected) {
                         char* dead = (char*)slot->inventoryItem;  // src: GUESS (medium)
                         ((CombatInventoryItem*)dead)->Unequip(self->combatController);  // class: GUESS (confidence: medium) (read, not recorded)
                         // Erase the stale entry; j-- rechecks the slot that shifts into place
@@ -208,6 +200,6 @@ char CombatInventory::CombatUtil_CanTargetWithClearLOS(MagicItem* other /* src: 
     if (!CombatInventory_CheckSlot(self, (const BGSEquipSlot*)flag))
         return 0;
     // Build an attack record for the pair, then test it (CombatMagicItemData_BuildAttackRecord / CombatInventory::InsertRecursive per known names).
-    Opaque_140827cd0_r* node /* src: GUESS (low) */ = (Opaque_140827cd0_r*)CombatInventory_CreateMagicInventoryItem(self, 7, other, other);
+    CombatInventoryItemMagicT* node /* src: GUESS (low) */ = CombatInventory_CreateMagicInventoryItem(self, 7, other, other);
     return CombatInventory_AddItem_269a0(self, node, (BGSEquipSlot*)flag);
 }

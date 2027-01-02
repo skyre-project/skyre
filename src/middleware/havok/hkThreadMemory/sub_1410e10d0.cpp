@@ -1,5 +1,6 @@
 // name: hkThreadMemory::hkThreadMemory_1410e10d0  // src: EXE (constructor, RTTI: sets the vtable of hkThreadMemory)
 // hkThreadMemory-style ctor: set vtable, zero 17 16-byte slots at +0x18, call init helpers, return this.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkThreadMemory.h"
 #include "global_names.h"  // global names
 

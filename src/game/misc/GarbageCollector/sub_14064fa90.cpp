@@ -2,6 +2,7 @@
 // sub_14064fa90: refcounted-holder release/update with flag-driven dispatch (size 369)
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "types/_nested.h"
 #include "types/BSPathManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -12,17 +13,6 @@ struct Struct_14064fa90_held {
     void* navmesh;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064fa90_held) == 0x8, "Struct_14064fa90_held layout");
-}
-
-namespace {
-// Struct_14064fa90_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14064fa90_holder {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14064fa90_holder) == 0x18, "Struct_14064fa90_holder layout");
 }
 
 namespace {
@@ -52,24 +42,24 @@ extern "C" void* DAT_1431ec8d8;
 extern "C" long long sub_14064fa90(Struct_14064fa90_self* self /* src: GUESS (medium) */) {
     if (self->navmeshCount == 0)
         return 0;
-    Struct_14064fa90_holder* holder = (Struct_14064fa90_holder*)&self->navmeshes;  // src: GUESS (medium)
-    Struct_14064fa90_held* held = (Struct_14064fa90_held*)holder->entries;  // src: GUESS (medium)
+    clib::BSTArray<void>* holder = (clib::BSTArray<void>*)&self->navmeshes;  // src: GUESS (medium)
+    Struct_14064fa90_held* held = (Struct_14064fa90_held*)holder->data;  // src: GUESS (medium)
     BSNavmesh* owner = (BSNavmesh*)held->navmesh;  // src: GUESS (medium)
     BSNavmesh* subobj = (BSNavmesh*)&owner->triangles;  // src: GUESS (medium)
     unsigned released = subobj->QNavmeshID();  // src: GUESS (medium)
     if (released == 0) {
-        int count = holder->count;  // src: GUESS (medium)
+        int count = holder->size;  // src: GUESS (medium)
         unsigned e = count - 1;  // src: GUESS (low)
         int n = e < 1u ? (int)e : 1;  // src: GUESS (low)
-        BSNavmesh* heldRef = (BSNavmesh*)*(char**)(holder->entries);  // src: GUESS (medium)
+        BSNavmesh* heldRef = (BSNavmesh*)*(char**)(holder->data);  // src: GUESS (medium)
         if (heldRef) {
             // Last reference drops: run the object's release slot.
             if (_InterlockedExchangeAdd((volatile long*)&heldRef->triangles.capacity, -1) == 1)
                 ((PolymorphicObject*)heldRef)->DeletingDtor(1);
         }
-        int cnt = holder->count;  // src: GUESS (medium)
-        BSTArrayBase_MoveItems(&holder->count, holder->entries, 0, cnt - n, n, 8);
-        --holder->count;
+        int cnt = holder->size;  // src: GUESS (medium)
+        BSTArrayBase_MoveItems(&holder->size, holder->data, 0, cnt - n, n, 8);
+        --holder->size;
         return 1;
     }
     if (self->isPauseRequested != 0) {

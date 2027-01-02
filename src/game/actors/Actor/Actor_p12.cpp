@@ -3,6 +3,12 @@
 // Part 12: methods whose helper headers / declarations cannot share a translation unit with Actor.cpp.
 #include "mem_context.h"
 #include "types/ActorState.h"
+#include "types/_nested.h"
+#include "types/TESIdleForm.h"
+#include "engine_views.h"
+#include "types/CombatNavmeshSearchState.h"
+#include "types/BSHandleRefObject.h"
+#include "types/PathingRequestFlyLand.h"
 #include "mem_context.h"
 #include "types/CachedValues.h"
 #include "types/IMovementQueryPathingState.h"
@@ -131,15 +137,6 @@ extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1418058c0[];
 extern "C" long long DAT_143230a38;
 namespace {
-// Struct_1406a4840_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a4840_heldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406a4840_heldRef) == 0x10, "Struct_1406a4840_heldRef layout");
-}
-namespace {
 // Struct_1406a4840_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4840_src {
     unsigned char _pad_0[0x50];
@@ -154,23 +151,6 @@ struct Struct_1406a4840_unk148 {
     unsigned char conditions[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a4840_unk148) == 0x28, "Struct_1406a4840_unk148 layout");
-}
-namespace {
-// Struct_1406a4840_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406a4840_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1406a4840_unk20) == 0x10, "Struct_1406a4840_unk20 layout");
-}
-namespace {
-// Struct_1406a4840_ptr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a4840_ptr1 {
-    unsigned char _pad_0[0x20];
-    Struct_1406a4840_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a4840_ptr1) == 0x30, "Struct_1406a4840_ptr1 layout");
 }
 namespace {
 // Struct_1406a4840_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -195,14 +175,6 @@ extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1
 extern "C" char DAT_1418058f8[];
 extern "C" char DAT_1418058c0[];
 namespace {
-// Struct_1406a4c70_subList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a4c70_subList {
-    unsigned char _pad_0[0x50];
-    unsigned char animEventName[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406a4c70_subList) == 0x58, "Struct_1406a4c70_subList layout");
-}
-namespace {
 // Struct_1406a4c70_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4c70_v7 {
     unsigned char _pad_0[0x48];
@@ -221,19 +193,10 @@ struct Struct_1406a4c70_unk00 {
 static_assert(sizeof(Struct_1406a4c70_unk00) == 0x10, "Struct_1406a4c70_unk00 layout");
 }
 namespace {
-// Struct_1406a4c70_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a4c70_v18 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406a4c70_v18) == 0x10, "Struct_1406a4c70_v18 layout");
-}
-namespace {
 // Struct_1406a4c70_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a4c70_v8 {
     unsigned char _pad_0[0x108];
-    Struct_1406a4c70_subList* subList;  // 108  src: GUESS (low)
+    TESIdleForm* subList;  // 108  src: GUESS (low)
     unsigned char _pad_110[0x18];
     unsigned char tweenPosition[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -250,38 +213,10 @@ struct Struct_1406a4c70_defaultObjMgr {
 };
 static_assert(sizeof(Struct_1406a4c70_defaultObjMgr) == 0xC20, "Struct_1406a4c70_defaultObjMgr layout");
 }
-namespace {
-// Struct_1406a4c70_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406a4c70_o {
-    Struct_1406a4c70_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x100];
-    void* unk108;  // 108
-};
-static_assert(sizeof(Struct_1406a4c70_o) == 0x110, "Struct_1406a4c70_o layout");
-}
 extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
 extern "C" unsigned PathingRequestFlyHover_GetClassType(void);  // 1404f63c0
 extern "C" char DAT_14324f0b0[];
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* p);  // 140722110
-namespace {
-// Struct_1406a5040_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406a5040_refObj {
-    unsigned char _pad_0[0x138];
-    int landingType;  // 138  src: GUESS (low) (field of PathingRequestFlyLand)
-};
-static_assert(sizeof(Struct_1406a5040_refObj) == 0x13C, "Struct_1406a5040_refObj layout");
-}
-namespace {
-// Struct_1406a5040_held: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406a5040_held {
-    void* unk00;                        // 00
-    long refCount;                         // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x12C];
-    int landingType;  // 138  src: GUESS (medium)
-    unsigned char _pad_13C[0x4];
-};
-static_assert(sizeof(Struct_1406a5040_held) == 0x140, "Struct_1406a5040_held layout");
-}
 extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0
 extern "C" void sub_1406fe770(char* process /* src: GUESS (low) */);
 extern "C" void sub_140723580(char* process /* src: GUESS (low) */);
@@ -293,7 +228,7 @@ struct RefGuard {  // src: GUESS (medium) (scope guard that releases the held li
         if (p) {
             // Subobject at +0x20 owns the refcount at +0x28; drop it and dispose on zero.
             char* c = p + 0x20;  // src: GUESS (medium) (ref-counted subobject)
-            if ((((unsigned)_InterlockedExchangeAdd(&((NiRefObject*)c)->_refCount, -1) - 1u) & 0x3ffu) == 0)
+            if (((_InterlockedExchangeAdd(&((NiRefObject*)c)->_refCount, -1) - 1u) & 0x3ffu) == 0)
                 ((NiRefObject*)c)->DeleteThis();
         }
     }
@@ -309,13 +244,6 @@ static_assert(sizeof(Struct_1406a56b0_unk00) == 0xA0, "Struct_1406a56b0_unk00 la
 }
 namespace {
 struct Struct_1406a56b0_owner;
-}
-namespace {
-// Struct_1406a56b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a56b0_holder {
-    Struct_1406a56b0_owner* pathingRequest;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406a56b0_holder) == 0x8, "Struct_1406a56b0_holder layout");
 }
 namespace {
 // Struct_1406a56b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -391,14 +319,6 @@ extern "C" bool ActorMover_IsPathingComplete(ActorMover*);  // 140791800
 extern "C" unsigned char ActorMover_IsWaitingOnPath(ActorMover*);  // 140791b50
 extern "C" bool ActorMover_IsStopping(ActorMover* p);  // 140791cb0
 struct Pathing;
-namespace {
-// Struct_1406a6a40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a6a40_entry {
-    unsigned char _pad_0[0x28];
-    void* entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406a6a40_entry) == 0x30, "Struct_1406a6a40_entry layout");
-}
 struct Self;
 struct T;
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
@@ -513,7 +433,7 @@ struct Holder {
 }
 
 // sub_1406a2400  name: Actor::RequestLOS  // src: FO4_PDB (Actor::RequestLOS, grow rv6 G3)
-// sub_1406a2400 -- bool: f = self->+0xf8; if f && !f[0x137]: r = sub_1406ff550(f, self, a); if r: q = sub_1407c3eb0(r,b); if q return q[0x14]; return 0.
+// sub_1406a2400: Says whether this actor has line of sight to the other one, from its detection state.
 unsigned char Actor::RequestLOS(Actor* other /* src: GUESS (low) */, unsigned subKey /* src: GUESS (low) */) {
     SKD_FN(1406a2400);
     AIProcess* process = this->currentProcess;  // src: GUESS (high)
@@ -528,7 +448,8 @@ unsigned char Actor::RequestLOS(Actor* other /* src: GUESS (low) */, unsigned su
 }
 
 // sub_1406a2460  name: Actor::Request360LOS  // src: FO4_PDB (order: between 1406a2400 and 1406a24c0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 88, here 79)
-// sub_1406a2460 -- like sub_1406a2300 but returns byte +0x15 of the resolved entry
+// sub_1406a2460: Says whether this actor has line of sight to the target counting all directions, from its
+// detection state.
 unsigned char Actor::Request360LOS(Actor* target /* src: GUESS (low) (passed to knowledge lookup) */, unsigned index /* src: GUESS (low) (entry selector for second lookup) */) {
     SKD_FN(1406a2460);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium) (AI process of the actor)
@@ -559,8 +480,7 @@ unsigned Actor::RequestLOSLocation(TESObjectREFR* ctx /* src: GUESS (low) */, un
 }
 
 // sub_1406a2580  name: Actor::ForceDetectEvent  // src: FO4_PDB (order: between 1406a2520 and 1406a30c0; position, no other candidate close, 1 direct neighbour paired; FO4 size 301, here 226)
-// sub_1406a2580 -- r = sub_1406ff550((AIProcess*)(self->+0xf8), self, p); t = r->+0x20 or (new 0x48 via MM + sub_1407c6510 ctor);
-// sub_1407c6600(t,100,t[0x14],t[0x15],2,p+0x54,p+0x54); sub_1407c4030(r, t).
+// sub_1406a2580: Sets the detection of the target to 100 at once.
 void Actor::ForceDetectEvent(Actor* targetRef /* src: GUESS (low) */) {
     SKD_FN(1406a2580);
     if (this->currentProcess == nullptr) return;
@@ -606,8 +526,7 @@ bool Actor::CanDetectActor(Actor* key /* src: GUESS (medium) */) {
 }
 
 // sub_1406a32c0  name: Actor::CalculateViewDelta  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::CalculateViewDelta: the difference between the actor's heading and the direction to a point, from -pi to pi; the line of sight compares it with the view cone)
-// sub_1406a32c0 -- |wrapped angle difference|: a = sub_140edbdc0(p - self->+0x54..); t = 0; self->+0x38 subobj->vfn[16](.., sub_1401544f0()+0x548, &t); h = self->vfn[0xa4](0);
-// d = a - (h - t); wrap into (-pi, pi]; return fabs(d).
+// sub_1406a32c0: Returns the absolute angle between the actor's aim direction and the point.
 float Actor::CalculateViewDelta(float* pos /* src: GUESS (high) */) {
     SKD_FN(1406a32c0);
     TESObjectREFR* self = this;
@@ -683,7 +602,8 @@ float Actor::CalculateNormalizedLightLevel() {
 }
 
 // sub_1406a4150  name: Actor::GetHeadTrackConeAngle  // src: LE_MAP (?GetHeadTrackConeAngle@Actor@@QAEMXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406a4150: if bit 15 of this->+0x1f8->+0x108 is set, query vslot 0x80 of this->+0x38 for a float and return 2*that; else 0.
+// sub_1406a4150: Returns twice the head tracking limit from the animation graph, for races that track with the
+// head.
 float Actor::GetHeadTrackConeAngle() {
     SKD_FN(1406a4150);
     TESRace* raceBytes = this->race;  // src: GUESS (medium)
@@ -699,9 +619,7 @@ float Actor::GetHeadTrackConeAngle() {
 }
 
 // sub_1406a4470  name: Actor::HasRequestedFlight  // src: FO4_PDB (order: between 1406a4030 and 1406a4530; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 168, here 182)
-// sub_1406a4470 -- true when the fetched owner record (sub_1406a5540 -> sub_140792040 into a counted ref) has a type id
-// (virtual +8) equal to sub_1404f7960() and the sub-object at +0x150 resolves (virtual +0x18 with descriptor
-// DAT_143350988) to something whose virtual +0x20(&ref) returns 0.
+// sub_1406a4470: Says whether the current path request is a flight take-off that has not failed.
 unsigned char Actor::HasRequestedFlight() {
     SKD_FN(1406a4470);
     char* driver = 0;  // src: GUESS (low)
@@ -723,11 +641,7 @@ unsigned char Actor::HasRequestedFlight() {
 }
 
 // sub_1406a4530  name: Actor::StartFlight  // src: LE_MAP (?StartFlight@Actor@@QAEXW4FLY_STATE@@@Z, matched by call graph: the one unmatched callee of a matched caller)
-// sub_1406a4530 - fire the "get up / stand" action for a reference. Refreshes
-// state (sub_1406ae9c0 unless param_2==1), builds a stack BGSActionData
-// (vtbl_1418058f8/08c0) seeded with the current debug-target (sub_1401c8530
-// +0xc16/+0x2d0) and the furniture the ref sits on (sub_1406a5540 ->
-// sub_140792040), captures the position, and dispatches via sub_1406dfbc0.
+// sub_1406a4530: Starts the take-off action, setting the fly state first unless the mode is 1.
 void Actor::StartFlight(int mode /* src: GUESS (low) */) {
     SKD_FN(1406a4530);  // src: GUESS (confidence: medium) (read off the code: this -> Actor)
     if (mode != 1)
@@ -790,14 +704,14 @@ long long Actor::StartFlightAction() {
     char* target = 0;  // src: GUESS (medium)
     ActorMover* actorData = this->GetCurrentActorMover();  // src: GUESS (low)
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(actorData, (void**)&target);
-    Struct_1406a4840_heldRef* heldRef = (Struct_1406a4840_heldRef*)target;  // src: GUESS (medium)
+    CountedObject* heldRef = (CountedObject*)target;  // src: GUESS (medium)
     if (target) {
         int typeId = (*(int (**)(char*))(*(char**)target + 8))(target);  // src: GUESS (low)
         if (typeId == PathingRequestFlyAction_GetClassType()) {
             Struct_1406a4840_data* data = (Struct_1406a4840_data*)target;  // src: GUESS (medium)
-            Struct_1406a4840_ptr1* smart1 = 0;  // src: GUESS (low)
+            TESObjectREFR* smart1 = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->subjectHandle, (char**)&smart1);
-            Struct_1406a4840_ptr1* smart2 = 0;  // src: GUESS (low)
+            TESObjectREFR* smart2 = 0;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&data->targetHandle, (char**)&smart2);
             long long idx = data->index;  // src: GUESS (low)
             TESForm* defaultObjs = BGSDefaultObjectManager_func();  // src: GUESS (low)
@@ -806,7 +720,7 @@ long long Actor::StartFlightAction() {
                 extra = (BGSKeyword*)((void**)defaultObjs)[idx + 4];
             else
                 extra = 0;
-            Struct_1406a4840_ptr1* ptr2 = smart2;  // src: GUESS (low)
+            TESObjectREFR* ptr2 = smart2;  // src: GUESS (low)
             // ONE 0x60 request object (retail: base reqBase with ctor sub_1401f3a20, reqName = +0x28 (sub_14023fea0 inits to
             // +0x54), reqDesc = +0x30, reqFlags = +0x58; sub_14078db80 / sub_1406dfbc0 use it to +0x5c)
             struct {
@@ -825,7 +739,7 @@ long long Actor::StartFlightAction() {
             ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)reqName);
             reqFlags = 0;
             reqBase[0] = (unsigned long long)TESActionData_vftable;
-            Struct_1406a4840_ptr1* ptr1 = smart1;  // src: GUESS (low)
+            TESObjectREFR* ptr1 = smart1;  // src: GUESS (low)
             Struct_1406a4840_src* src;  // src: GUESS (medium)
             if (TESCondition_IsTrue_a6e20(((Struct_1406a4840_unk148*)data->conditionalAction)->conditions, smart1, smart2))
                 src = (Struct_1406a4840_src*)data->conditionalAction;
@@ -838,18 +752,18 @@ long long Actor::StartFlightAction() {
             BSFixedString_Release(reqName);
             ActionInput_dtor_f3900(&req);
             if (ptr2) {
-                long refs = _InterlockedExchangeAdd((volatile long*)&ptr2->refCount, -1) - 1;  // src: GUESS (low)
+                long refs = _InterlockedExchangeAdd((volatile long*)&ptr2->_refCount, -1) - 1;  // src: GUESS (low)
                 if ((refs & 0x3ff) == 0)
-                    ((NiRefObject*)&ptr2->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ptr2))->DeleteThis();
                 ptr1 = smart1;
             }
             if (ptr1) {
-                long refs = _InterlockedExchangeAdd((volatile long*)&ptr1->refCount, -1) - 1;  // src: GUESS (low)
+                long refs = _InterlockedExchangeAdd((volatile long*)&ptr1->_refCount, -1) - 1;  // src: GUESS (low)
                 if ((refs & 0x3ff) == 0)
-                    ((NiRefObject*)&ptr1->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ptr1))->DeleteThis();
             }
         }
-        heldRef = (Struct_1406a4840_heldRef*)target;
+        heldRef = (CountedObject*)target;
     }
     if (heldRef) {
         if (_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
@@ -860,7 +774,7 @@ long long Actor::StartFlightAction() {
 
 // sub_1406a4c70  name: Actor::StartHover  // src: FO4_PDB (order: between 1406a4a10 and 1406a4e10; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 375, here 397)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1406a4c70: builds an action-data record for actor a1, dispatches on its type, then releases its locals.
+// sub_1406a4c70: Starts the hover action.
 void Actor::StartHover() {
     SKD_FN(1406a4c70);
     Struct_1406a4c70_defaultObjMgr* defaultObjMgr = (Struct_1406a4c70_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) BGSDefaultObjectManager (callee name)
@@ -892,19 +806,19 @@ void Actor::StartHover() {
     slf_v12_t1& tweenAngle = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x8);
     static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: tweenAngle overruns its retail slot");
     requestFlags = 0;
-    Struct_1406a4c70_v18* currentRequest = 0;
+    CountedObject* currentRequest = 0;
     ((void (*)(void* buf, int zero, Actor* self, long long defaultRecord, long long pad))ActionInput_ctor)(&req, 0, this, defaultRecord, 0);
     ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)outputName);
     requestBase[0] = TESActionData_vftable;
     ActorMover* r = this->GetCurrentActorMover();
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(r, (void**)&currentRequest);
     if (currentRequest) {
-        Struct_1406a4c70_o* o = (Struct_1406a4c70_o*)currentRequest;
-        int formTypeId = (*(int (**)(void*))(o->vtbl)->unk08)(o);  // src: GUESS (low) type id compared against sub_1404f63c0
+        PolymorphicObject* o = (PolymorphicObject*)currentRequest;
+        int formTypeId = (*(int (**)(void*))((*(Struct_1406a4c70_unk00 **)o))->unk08)(o);  // src: GUESS (low) type id compared against sub_1404f63c0
         if ((unsigned)formTypeId == PathingRequestFlyHover_GetClassType()) {
             Struct_1406a4c70_v8* flyRequest = (Struct_1406a4c70_v8*)currentRequest;  // src: GUESS (low) object whose +0x108 holds a list pointer
             Struct_1406a4c70_v7* flyGoal = (Struct_1406a4c70_v7*)currentRequest;
-            Struct_1406a4c70_subList* subList = flyRequest->subList;  // src: GUESS (low) sub-list pointer
+            TESIdleForm* subList = flyRequest->subList;  // src: GUESS (low) sub-list pointer
             float f = 0.0f;
             if (subList) {
                 ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)outputName, (char**)&subList->animEventName);
@@ -927,7 +841,7 @@ void Actor::StartHover() {
 }
 
 // sub_1406a4f80  name: Actor::IsHovering  // src: LE_MAP (?IsHovering@Actor@@QBE_NXZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 3.7)
-// sub_1406a4f80: flag check on a1+0xC8, then vtbl probes on a1+0x150 (slot 0x18 with DAT_14324f0b0, slot 0x30); returns true if the second returns false.
+// sub_1406a4f80: Says whether the actor is flying and its movement is not driven by animation.
 bool Actor::IsHovering() {
     SKD_FN(1406a4f80);
     if ((this->actorState1.lifeState & 0x1C0000) == 0xC0000) {
@@ -944,7 +858,7 @@ bool Actor::IsHovering() {
 }
 
 // sub_1406a4fe0  name: Actor::SetFlying  // src: FO4_PDB (?SetFlying@Actor@@QEAAX_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 3.4 above the next one)
-// sub_1406a4fe0: store (a2<<2) into two fields of this->f0xF8 result, then tail-call vfunc+0x88 of this->f0x150
+// sub_1406a4fe0: Sets the flying state of the character controller and the movement controller.
 long long Actor::SetFlying(bool flag /* src: GUESS (low) */) {
     SKD_FN(1406a4fe0);
     AIProcess* process = this->currentProcess;  // src: GUESS (low)
@@ -964,15 +878,15 @@ long long Actor::SetFlying(bool flag /* src: GUESS (low) */) {
 int Actor::GetFlightLandingRequestType() {
     SKD_FN(1406a5040);
     int result = 0;  // src: GUESS (medium)
-    Struct_1406a5040_refObj* refObj = nullptr;  // src: GUESS (medium)
+    PathingRequestFlyLand* refObj = nullptr;  // src: GUESS (medium)
     // resolve the object and its ref through the callees
     ActorMover* resolved = this->GetCurrentActorMover();  // src: GUESS (medium)
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(resolved, (void**)&refObj);
-    Struct_1406a5040_held* held = (Struct_1406a5040_held*)refObj;  // src: GUESS (medium)
+    PathingRequestFlyLand* held = refObj;  // src: GUESS (medium)
     if (held) {
         int vfuncResult = ((BSPathingRequest*)held)->GetType();  // src: GUESS (medium)
         int expected = PathingRequestFlyLand_GetClassType();  // src: GUESS (medium)
-        held = (Struct_1406a5040_held*)refObj;
+        held = refObj;
         // only read the field when the vfunc result matches the expected value
         if (vfuncResult == expected) {
             if (refObj)
@@ -980,7 +894,7 @@ int Actor::GetFlightLandingRequestType() {
         }
     }
     // release the held reference if we were the last owner
-    if (held && _InterlockedExchangeAdd(&held->refCount, -1) == 1)
+    if (held && _InterlockedExchangeAdd((long*)&held->_refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     return result;
 }
@@ -1001,8 +915,7 @@ void Actor::TurnOffHeadtracking() {
 }
 
 // sub_1406a5540  name: Actor::GetCurrentActorMover  // src: FO4_PDB (Actor::GetCurrentActorMover, grow rv6 G1)
-// sub_1406a5540 -- resolve through a ref-counted link: if sub_1406d32c0(self_, &ref) succeeds recurse on the
-// target, else return self->[0x148]; ref released (lock-free count at +0x28, dispose via vfn[1] of +0x20 subobject).
+// sub_1406a5540: Returns the mover that moves this actor: the mount's when riding, else its own.
 ActorMover* Actor::GetCurrentActorMover() {
     SKD_FN(1406a5540);
     RefGuard r;  // src: GUESS (medium) (holds the link acquired by GetMount)
@@ -1015,21 +928,17 @@ ActorMover* Actor::GetCurrentActorMover() {
 }
 
 // sub_1406a56b0  name: Actor::SetPathfindingGoal  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::SetPathfindingGoal: the overload with a BSTSmartPointer<BSPathingRequest>, behind GetCurrentActorMover in the exe as in the .obj; adds the avoid nodes and hands the request to the actor mover)
-// sub_1406a56b0 -- (module-TLS alloc tag = 0x4e for the duration) refresh the ref-counted object cached at
-// (*param_2)->[0x98]: if both *param_2 and self->[0xf8] exist, ask sub_1406f41d0(self->[0xf8], self, &tmp)
-// for a replacement (tmp preloaded with the current object), hold a ref on it, swap it into [0x98]
-// (add-ref new / release old), and release our hold; each last-release runs sub_14046cf60 + sized delete(0x20).
-// Then sub_14078fca0(sub_1406a5540(self), param_2).
+// sub_1406a56b0: Adds the nodes to avoid to the path request and gives the request to the mover.
 bool Actor::SetPathfindingGoal(void* holder__p) {
     SKD_FN(1406a56b0);
-    Struct_1406a56b0_holder* holder /* src: GUESS (low) */ = (Struct_1406a56b0_holder*)holder__p;
+    CombatNavmeshSearchState* holder /* src: GUESS (low) */ = (CombatNavmeshSearchState*)holder__p;
     AutoMemContext scope(MC_NM_PATH);
     if (holder->pathingRequest != nullptr && this->currentProcess != 0) {
         RC* replacement = (RC*)((Struct_1406a56b0_unk00*)holder->pathingRequest)->avoidNodes;  // src: GUESS (medium) (preloaded current object)
         AIProcess_AddAvoidNodesForActor(this->currentProcess, this, &replacement);
         RC* newRef = replacement;  // src: GUESS (medium) (replacement after lookup)
         if (newRef) _InterlockedIncrement(&newRef->rc);
-        Struct_1406a56b0_owner* owner = holder->pathingRequest;  // src: GUESS (medium) (object whose [0x98] slot is refreshed)
+        Struct_1406a56b0_owner* owner = (Struct_1406a56b0_owner *)holder->pathingRequest;  // src: GUESS (medium) (object whose [0x98] slot is refreshed)
         RC* oldRef = (RC*)owner->ref;  // src: GUESS (medium) (previously cached object)
         if (oldRef != newRef) {
             if (newRef) _InterlockedIncrement(&newRef->rc);
@@ -1043,7 +952,7 @@ bool Actor::SetPathfindingGoal(void* holder__p) {
 }
 
 // sub_1406a5b00  name: Actor::SetPathfindingFlee  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::SetPathfindingFlee: hands a request to flee to the actor mover; ProcessObserveCombat and ProcessFlee make the request for it)
-// sub_1406a5b00 -- sub_140792450(sub_1406a5540(rcx), rdx) tail call; rdx kept live across the first call.
+// sub_1406a5b00: Asks the actor's mover to flee.
 unsigned char Actor::SetPathfindingFlee(void* rhs__p) {
     SKD_FN(1406a5b00);
     Struct_1406a5b00_rhs* rhs /* src: GUESS (low) (second arg passed through unchanged) */ = (Struct_1406a5b00_rhs*)rhs__p;
@@ -1052,7 +961,7 @@ unsigned char Actor::SetPathfindingFlee(void* rhs__p) {
 }
 
 // sub_1406a5b30  name: Actor::CheckMountRootRefs  // src: GUESS (confidence: low) (resolves mount root via GetMountRoot, then forwards a RefObj list to a helper on it)
-// sub_1406a5b30: returns sub_140792510(sub_1406a5540(a1), a2)
+// sub_1406a5b30: Passes the reference list on to the actor's mover.
 unsigned char Actor::CheckMountRootRefs(void* refList__p) {
     SKD_FN(1406a5b30);
     RefObj** refList /* src: GUESS (low) */ = (RefObj**)refList__p;
@@ -1068,7 +977,6 @@ void Actor::PropagateToMount(void** data /* src: GUESS (low) */) {
 }
 
 // sub_1406a5b90  name: Actor::UpdateMountRoot  // src: GUESS (confidence: low) (fetches mount root via GetMountRoot, then passes it and a2 to one callee)
-// Forwarder: sub_1406a5540(self) then tail-jumps sub_140792570(result, a2).
 void Actor::UpdateMountRoot(void** extra /* src: GUESS (low) */) {
     SKD_FN(1406a5b90);
     ActorMover* inner = this->GetCurrentActorMover();  // src: GUESS (low)
@@ -1076,7 +984,7 @@ void Actor::UpdateMountRoot(void** extra /* src: GUESS (low) */) {
 }
 
 // sub_1406a5bc0  name: Actor::GetCurrentPathingRequest  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::GetCurrentPathingRequest: calls ActorMover::GetCurrentRequest on the current actor mover; callers store the result as their pathing request)
-// sub_1406a5bc0: resolve a handle via sub_1406a5540, then forward (r, b) to sub_140792040 (tail call).
+// sub_1406a5bc0: Returns the mover's current path request.
 void Actor::GetCurrentPathingRequest(void* b__p) {
     SKD_FN(1406a5bc0);
     Struct_1406a5bc0_b* b /* src: GUESS (low) */ = (Struct_1406a5bc0_b*)b__p;
@@ -1085,8 +993,7 @@ void Actor::GetCurrentPathingRequest(void* b__p) {
 }
 
 // sub_1406a5cc0  name: Actor::RequestRotate  // src: FO4_PDB (order: between 1406a58b0 and 1406a6050; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 146, here 147)
-// sub_1406a5cc0 -- bool: !sub_1406878c0(self) || (flags(+0xc8)&0x1c0000 not in {0,0xc0000}) || (self->+0xf8 live && *sub_1406ff4b0(f, &tmp)) -> true;
-// else tail-call sub_140790c30(sub_1406a5540(self), a, b).
+// sub_1406a5cc0: Asks the mover to rotate; returns 1 when rotating is not possible now.
 char Actor::RequestRotate(float rangeMin /* src: GUESS (low) */, float rangeMax /* src: GUESS (low) */) {
     SKD_FN(1406a5cc0);
     if (Actor_CanMove(this) == 0) return 1;
@@ -1102,7 +1009,7 @@ char Actor::RequestRotate(float rangeMin /* src: GUESS (low) */, float rangeMax 
 }
 
 // sub_1406a5e20  name: Actor::RequestRotate  // src: FO4_PDB (order: between 1406a5d60 and 1406a6050; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 148, here 149)
-// sub_1406a5e20: gated dispatch on self flags/+0xF8 state, then tail-calls sub_140791210 with the float args and ctx.
+// sub_1406a5e20: Asks the mover to rotate towards the point; returns 1 when rotating is not possible now.
 char Actor::RequestRotate(float fx /* src: GUESS (medium) */, float fy /* src: GUESS (medium) */, void* ctx__p) {
     SKD_FN(1406a5e20);
     Opaque_1406a5e20_ctx* ctx /* src: GUESS (medium) */ = (Opaque_1406a5e20_ctx*)ctx__p;
@@ -1124,7 +1031,7 @@ char Actor::RequestRotate(float fx /* src: GUESS (medium) */, float fy /* src: G
 }
 
 // sub_1406a5ec0  name: Actor::RotateActor  // src: FO4_PDB (order: between 1406a5e20 and 1406a6050; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 184, here 176)
-// sub_1406a5ec0: TLS-tagged predicate-then-dispatch (tag 0x4E at module TLS +0x768), returns char.
+// sub_1406a5ec0: Asks the mover to turn to a heading; returns 1 when rotating is not possible now.
 char Actor::RotateActor(float heading /* src: GUESS (low) */, float turnSpeed /* src: GUESS (low) */) {
     SKD_FN(1406a5ec0);
     TagScope_1406a5ec0 tagScope;  // src: GUESS (medium) RAII guard restoring the TLS tag
@@ -1143,9 +1050,8 @@ char Actor::RotateActor(float heading /* src: GUESS (low) */, float turnSpeed /*
 }
 
 // sub_1406a5f80  name: Actor::CalcRestrictions  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::CalcRestrictions: for an actor in the high process whose controller moves too fast: gives the flags of what it may not do; HitMe and ObjectHit pass them on)
-// sub_1406a5f80 -- computes a small flag mask (8 / 4 / 3 bits) from a float threshold test and a
-// player-ish object's float field at +0x29c versus a scaled constant; gated on this+0xf8 being a live
-// (non-dead: byte +0x137 == 0) object and arg >= minimum.
+// sub_1406a5f80: Returns flags that restrict the effects of a hit of this strength, from the actor's distance and
+// whether it is dead.
 unsigned Actor::CalcRestrictions(float v /* src: GUESS (low) */) {
     SKD_FN(1406a5f80);
     // currentProcess at +0xF8 is the gate object; dead flag lives at +0x137 of it
@@ -1168,7 +1074,7 @@ unsigned Actor::CalcRestrictions(float v /* src: GUESS (low) */) {
 }
 
 // sub_1406a61f0  name: Actor::ClearPath  // src: FO4_PDB (order: between 1406a6050 and 1406a6980; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 72, here 87)
-// sub_1406a61f0 -- run a helper under alloc-tag scope 0x4e.
+// sub_1406a61f0: Clears the mover's path.
 void Actor::ClearPath() {
     SKD_FN(1406a61f0);
     AutoMemContext t(MC_NM_PATH);  // RAII: previous alloc tag restored on return
@@ -1176,7 +1082,7 @@ void Actor::ClearPath() {
 }
 
 // sub_1406a6920  name: Actor::IsPathValid  // src: FO4_PDB (Actor::IsPathValid, confidence: high; stands at the same place in 2 paired functions; 6 neighbours of the same source file paired; size 1.0; callees same 2, other 0)
-// sub_1406a6920 -- forwards its (unmodified) rcx through sub_1406a5540 then tail-calls sub_140791db0 with the result.
+// sub_1406a6920: Says whether the mover has a valid path.
 bool Actor::IsMounted() {
     SKD_FN(1406a6920);
     return ActorMover_IsPathValid(this->GetCurrentActorMover());
@@ -1189,21 +1095,21 @@ bool Actor::IsPathingComplete() {
 }
 
 // sub_1406a6960  name: Actor::IsWaitingOnPath  // src: FO4_PDB (Actor::IsWaitingOnPath, confidence: high; stands at the same place in 2 paired functions; 6 neighbours of the same source file paired; size 1.0; callees same 2, other 0)
-// sub_1406a6960: tail-calls sub_140791b50 with the result of sub_1406a5540.
+// sub_1406a6960: Says whether the mover is waiting on its path.
 unsigned char Actor::IsMountRootPackageActive() {
     SKD_FN(1406a6960);
     return ActorMover_IsWaitingOnPath(this->GetCurrentActorMover());  // tail call: retail returns the callee's al
 }
 
 // sub_1406a69a0  name: Actor::IsStopping  // src: FO4_PDB (Actor::IsStopping, obj order: same position between paired neighbours, sim 1.00)
-// sub_1406a69a0: forwards self through sub_1406a5540 and tail-calls sub_140791cb0 on the result
+// sub_1406a69a0: Says whether the mover is stopping.
 bool Actor::IsStopping() {
     SKD_FN(1406a69a0);
     return ActorMover_IsStopping(this->GetCurrentActorMover());
 }
 
 // sub_1406a6a00  name: Actor::HasActivePath  // src: FO4_PDB (Actor::HasActivePath, exact hash of the masked bytes, unique on both sides)
-// sub_1406a6a00: returns sub_140791db0(obj) && !sub_140791cb0(obj), where obj = sub_1406a5540(a1)
+// sub_1406a6a00: Says whether the mover has a valid path and is not stopping.
 bool Actor::HasActivePath() {
     SKD_FN(1406a6a00);
     ActorMover* obj = this->GetCurrentActorMover();  // src: GUESS (high) (name given in the first-line comment)
@@ -1215,7 +1121,7 @@ bool Actor::HasActivePath() {
 }
 
 // sub_1406a6a40  name: Actor::IsOnWaterTriangle  // src: LE_MAP (?IsOnWaterTriangle@Actor@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406a6a40: if getter() > self->f5c, query a located-filter and return bit 9 of the matched entry's flags.
+// sub_1406a6a40: Says whether the actor is under water on a navmesh triangle marked as water.
 unsigned int Actor::IsOnWaterTriangle() {
     SKD_FN(1406a6a40);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
@@ -1230,9 +1136,9 @@ unsigned int Actor::IsOnWaterTriangle() {
         Filter filter;  // src: GUESS (low) located-filter object
         FindTriangleForLocationWaterFilter_ctor((char*)&filter, queryValue);
         if (BSPathingLocation_ResolveNavMeshInfo_b70d0(&locResult, &filter) && BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&locResult, &query.v6)) {  // BSPathingLocation::ResolveTarget, TryAcquireNavmeshRef
-            Struct_1406a6a40_entry* entry = (Struct_1406a6a40_entry*)query.v6;  // src: GUESS (medium) matched entry
+            clib::BSTScatterTable* entry = (clib::BSTScatterTable*)query.v6;  // src: GUESS (medium) matched entry
             char* entries = (char*)entry->entries;  // src: GUESS (low) flags table of the entry
-            matched = ((*(unsigned*)&((Struct_1406a6a40_entries_el*)entries)[(size_t)query.v7].flags) >> 9) & 1;
+            matched = ((*&((Struct_1406a6a40_entries_el*)entries)[(size_t)query.v7].flags) >> 9) & 1;
         }
         filter.vt = FindTriangleForLocationFilter_vftable;
     }
@@ -1240,7 +1146,7 @@ unsigned int Actor::IsOnWaterTriangle() {
 }
 
 // sub_1406a6b20  name: Actor::SetLookAtTarget  // src: LE_MAP (?SetLookAtTarget@Actor@@QAEXABVNiPoint3@@MMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1406a6b20 -- tail-forward: sub_140790830(sub_1406a5540(self), p, a, b, e) (e is a pass-through float stack arg).
+// sub_1406a6b20: Gives the mover a look-at target.
 void Actor::SetLookAtTarget(void* p__p, float a, float b, float e) {
     SKD_FN(1406a6b20);
     Opaque_1406a6b20_p* p = (Opaque_1406a6b20_p*)p__p;
@@ -1248,7 +1154,7 @@ void Actor::SetLookAtTarget(void* p__p, float a, float b, float e) {
 }
 
 // sub_1406a6c90  name: Actor::ClearLookAtTarget  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::ClearLookAtTarget: the only call of the native function ClearLookAt; hands it to the actor mover; the clean-up of the aiming procedures calls it too)
-// sub_1406a6c90: tail-calls sub_140790b40 with the result of sub_1406a5540.
+// sub_1406a6c90: Clears the mover's look-at target.
 void Actor::ClearLookAtTarget() {
     SKD_FN(1406a6c90);
     ActorMover_ClearLookAtTarget(this->GetCurrentActorMover());
@@ -1273,7 +1179,7 @@ int Actor::GetCurrentMovementType() {
 }
 
 // sub_1406a6ea0  name: Actor::ComputeDistanceFromPathAndGoal  // src: FO4_PDB (order: between 1406a6a00 and 1406a92a0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 104, here 119)
-// sub_1406a6ea0: call sub_1406a5540 and sub_140792160 under TLS alloc tag 0x4E
+// sub_1406a6ea0: Returns the distance from the path and the goal, as the mover computes it.
 __int64 Actor::ComputeDistanceFromPathAndGoal(BSPathingLocation* data /* src: GUESS (low) */, void* context__p) {
     SKD_FN(1406a6ea0);
     Opaque_1406a6ea0_context* context /* src: GUESS (low) */ = (Opaque_1406a6ea0_context*)context__p;
@@ -1285,7 +1191,7 @@ __int64 Actor::ComputeDistanceFromPathAndGoal(BSPathingLocation* data /* src: GU
 
 // sub_1406a6f20  name: Actor::ComputeDistanceFromPathAndGoal  // src: FO4_PDB (order: between 1406a6ea0 and 1406a7050; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 177, here 191)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_1406a6f20: build temp via sub_1404d75a0 and pass to sub_140792160 under TLS tag 0x4E
+// sub_1406a6f20: Returns the distance from the path and the goal for a location built from the arguments.
 uint8_t Actor::ComputeDistanceFromPathAndGoal(void* arg2 /* src: GUESS (low) */, void* arg3__p, void* arg4__p, void* arg5__p) {
     SKD_FN(1406a6f20);
     Opaque_1406a6f20_arg3* arg3 /* src: GUESS (low) */ = (Opaque_1406a6f20_arg3*)arg3__p;
@@ -1304,8 +1210,7 @@ uint8_t Actor::ComputeDistanceFromPathAndGoal(void* arg2 /* src: GUESS (low) */,
 }
 
 // sub_1406a6ff0  name: Actor::GetCurrentPathfindingGoal  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; Actor::GetCurrentPathfindingGoal: asks the actor mover for the goal of the present path, false without one; callers take the distance to it)
-// sub_1406a6ff0: resolve the owner of param_1 via sub_1406a5540, then forward
-// (owner, param_2) to sub_140791e60 (tail call).
+// sub_1406a6ff0: Returns the mover's current goal.
 unsigned char Actor::GetCurrentPathfindingGoal(void* arg__p) {
     SKD_FN(1406a6ff0);
     Opaque_1406a6ff0_arg* arg /* src: GUESS (low) */ = (Opaque_1406a6ff0_arg*)arg__p;
@@ -1314,7 +1219,7 @@ unsigned char Actor::GetCurrentPathfindingGoal(void* arg__p) {
 }
 
 // sub_1406a7020  name: Actor::GetCurrentPathfindingGoal  // src: FO4_PDB (?GetCurrentPathfindingGoal@Actor@@QEAA_NAEAVBSPathingLocation@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 5.0)
-// sub_1406a7020: forwards a1 through sub_1406a5540, then tail-calls sub_140791f50(result, a2).
+// sub_1406a7020: Returns the mover's current goal.
 bool Actor::GetCurrentPathfindingGoal(long long data /* src: GUESS (low) */) {
     SKD_FN(1406a7020);
     // sub_1406a5540 is Actor::GetMountRoot; its result is passed on as the first argument.
@@ -1360,7 +1265,7 @@ long long Actor::ResetMountState() {
 }
 
 // sub_1406a7530  name: Actor::IsRagdollDriven  // src: GUESS (confidence: low) (checks currentProcess, calls IsInRagdollState, then tests state flag bit 4 and a type mask)
-// sub_1406a7530: returns true if object has +0xF8 set and (callee true || flags bit4 || type mask == 0xC000000)
+// sub_1406a7530: Says whether the actor's body is driven by the ragdoll.
 bool Actor::IsRagdollDriven() {
     SKD_FN(1406a7530);
     if (this->currentProcess == 0)
@@ -1376,7 +1281,8 @@ bool Actor::IsRagdollDriven() {
 }
 
 // sub_1406a7660  name: Actor::ApplyScaleToNamedNodes  // src: GUESS (confidence: low) (fetches 3D node and extra-data key list, walks entries, finds child by name, applies GetScale value)
-// sub_1406a7660: vtable-driven lookup over a key list; invokes sub_14109cec0 per matching entry, returns 1 on full walk.
+// sub_1406a7660: Scales the ragdoll parts of the actor to match the bone scales of its 3D; returns whether the
+// data was there.
 char Actor::ApplyScaleToNamedNodes(NiObjectNET* container /* src: GUESS (low) */) {
     SKD_FN(1406a7660);
     TESObjectREFR* self /* src: GUESS (high) */ = this;
@@ -1400,8 +1306,7 @@ char Actor::ApplyScaleToNamedNodes(NiObjectNET* container /* src: GUESS (low) */
 }
 
 // sub_1406a7910  name: Actor::CalculateCachedRadius  // src: FO4_PDB (?CalculateCachedRadius@Actor@@QEBAMXZ, matched within its source file (tools: small pool), confidence: medium: score 17.8, gap 5.9)
-// sub_1406a7910 -- compute a radius from the object's two corner vectors (virtuals +0x3a0 / +0x398): the larger extent
-// times sub_1402e6f30((TESObjectREFR*)self) * 0.5, floored at 16.0; written into the handle's (+0xf8) record (+0x50) and flagged dirty.
+// sub_1406a7910: Computes the actor's radius from its bounds, at least 16, and caches it in the process.
 float Actor::CalculateCachedRadius() {
     SKD_FN(1406a7910);
     float boundsMax[4];  // src: GUESS (high) (filled by the GetBoundMax virtual)

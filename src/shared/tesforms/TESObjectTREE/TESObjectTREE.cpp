@@ -94,7 +94,6 @@ void TESObjectTREE::Destruct() {
 }
 
 // sub_140287f60  name: TESObjectTREE::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
-// sub_140287f60: TESObjectTREE::Load
 bool TESObjectTREE::Load(TESFile* mod) {
     SKD_FN(140287f60);
     if ((uint8_t)mod->GetTESForm() != 0x26)

@@ -1,6 +1,7 @@
 // BSScript__ByteCode__Argument: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ByteCode__Argument.h
 #include "types/BSScript__ByteCode__Argument.h"
+#include "types/BSFixedString.h"
 #include <intrin.h>
 #include "types/BSScriptBitStreamCursor.h"
 #include "skd_ints.h"
@@ -22,14 +23,10 @@ struct Struct_1414a23a0_a0 {
 }
 // sub_1414a2140 -- Value::GetIdentifier(out): assign *out (BSFixedString) from the Value's string payload when the tag is 1
 // (identifier), else from the shared "none" fixed string (sub_140545380).
-// Opaque_1414a2140_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414a2140_out;
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 // sub_1414a2180 -- Value::GetString(out): assign *out (BSFixedString) from the Value's string payload when the tag is 2
 // (string), else from the shared "none" fixed string (sub_140545380).
-// Opaque_1414a2180_out: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414a2180_out;
 // Opaque_1414a2260_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414a2260_other;
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
@@ -159,7 +156,7 @@ static_assert(sizeof(Struct_1414a2300_self) == 0x8, "Struct_1414a2300_self layou
 void* BSScript__ByteCode__Argument::GetVarName(void* out__p) {
     SKD_FN(1414a2140);
     unsigned* value /* src: GUESS (medium) */ = (unsigned*)this;
-    Opaque_1414a2140_out* out /* src: GUESS (medium) */ = (Opaque_1414a2140_out*)out__p;
+    BSFixedString* out /* src: GUESS (medium) */ = (BSFixedString*)out__p;
     if (*value != 1) return BSFixedString_assign_b11e0(out, GetEmptyUserEvent());
     return BSFixedString_assign_b11e0(out, value + 1);
 }
@@ -170,7 +167,7 @@ void* BSScript__ByteCode__Argument::GetVarName(void* out__p) {
 void* BSScript__ByteCode__Argument::GetStringLiteral(void* out__p) {
     SKD_FN(1414a2180);
     unsigned* value /* src: GUESS (medium) */ = (unsigned*)this;
-    Opaque_1414a2180_out* out /* src: GUESS (high) */ = (Opaque_1414a2180_out*)out__p;
+    BSFixedString* out /* src: GUESS (high) */ = (BSFixedString*)out__p;
     // tag 2 means the payload is a string; the string data starts right after the tag word
     if (*value != 2) return BSFixedString_assign_b11e0(out, GetEmptyUserEvent());
     return BSFixedString_assign_b11e0(out, value + 1);

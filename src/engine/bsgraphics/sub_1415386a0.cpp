@@ -1,54 +1,15 @@
 // name: FirstListAccumulationJob  // src: COMMUNITY (CrashLogger; the code agrees: job queued for index 0; does extra culling passes)
 // sub_1415386a0: swaps a refcounted handle from a1+0x10 into a local, emits two state-update calls, then releases temporaries.
 #include "types/Struct_14152bad0.h"
+#include "engine_views.h"
+#include "types/BSPortalGraph.h"
+#include "types/BSPortalGraphEntry.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/BSCullingProcess.h"
-
-namespace {
-// Struct_1415386a0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415386a0_newRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415386a0_newRef) == 0xC, "Struct_1415386a0_newRef layout");
-}
-
-namespace {
-struct Struct_1415386a0_state;
-}
-namespace {
-// Struct_1415386a0_p12: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415386a0_p12 {
-    unsigned char _pad_0[0x30190];
-    Struct_1415386a0_state* portalGraphEntry;  // 30190  src: GUESS (low) (field of BSCullingProcess)
-};
-static_assert(sizeof(Struct_1415386a0_p12) == 0x30198, "Struct_1415386a0_p12 layout");
-}
-
-namespace {
-// Struct_1415386a0_state_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1415386a0_state::unk10; class not known)
-struct Struct_1415386a0_state_unk10 {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415386a0_state_unk10) == 0x60, "Struct_1415386a0_state_unk10 layout");
-}
-
-namespace {
-// Struct_1415386a0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415386a0_state {
-    unsigned char _pad_0[0x10];
-    Struct_1415386a0_state_unk10* unk10;  // 10
-    unsigned char _pad_18[0x119];
-    char unk131;  // 131
-    unsigned char _pad_132[0x6];
-};
-static_assert(sizeof(Struct_1415386a0_state) == 0x138, "Struct_1415386a0_state layout");
-}
 
 extern "C" void* sub_14152bad0(void* self);
 extern "C" long long FlushAlphaGroupQueueJob(void* self /* src: GUESS (low) */);  // 14152bb40
@@ -94,7 +55,7 @@ extern "C" void sub_1415386a0(Struct_14152bad0* self /* src: GUESS (medium) */) 
     FlushAlphaGroupQueueJob(self);
     *(long long*)&((BSCullingProcess*)(*(char**)g_pBSCullingProcess))->compoundFrustum = 0;
     BSCullingProcess_CullingContext_ctor(&loc);
-    Struct_1415386a0_newRef* newRef = (Struct_1415386a0_newRef*)self->unk10;  // src: GUESS (medium)
+    CountedObject* newRef = (CountedObject*)self->unk10;  // src: GUESS (medium)
     char* oldRef = loc.p2;  // src: GUESS (medium)
     if (oldRef != (char*)newRef) {
         if (newRef)
@@ -103,10 +64,10 @@ extern "C" void sub_1415386a0(Struct_14152bad0* self /* src: GUESS (medium) */) 
         release_ref(oldRef);
     }
     loc.p12 = *(long long*)g_pBSCullingProcess;
-    Struct_1415386a0_state* state = ((Struct_1415386a0_p12*)loc.p12)->portalGraphEntry;  // src: GUESS (medium)
-    if (state->unk131) {
+    BSPortalGraphEntry* state = ((BSCullingProcess*)loc.p12)->portalGraphEntry;  // src: GUESS (medium)
+    if (state->enableAccumulation) {
         loc.p16 = 1;
-        loc.p14 = &state->unk10->unk58;
+        loc.p14 = &state->portalGraph->alwaysRenderChildren;
         loc.p15 = g_ReinitStaticHolder_BSTArrayBase_2;
         BSCullingProcess_Process_2b740(&loc, 1, 1u);
     }

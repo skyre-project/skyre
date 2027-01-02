@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct BSPathingLOSGridMap;
 struct TESObjectREFR;  // classhdr: method type
 struct Actor;  // classhdr: method type
 struct Character;  // classhdr: method type
@@ -117,7 +118,7 @@ struct CombatGroup {
     float averageTargetCombatStrength;       // D4  // src: GUESS (confidence: high) (targetCombatStrength divided by the number of targets counted) (old: targetCombatStrength)
     uint32_t searchCount;                     // D8  // src: FO4_PDB (confidence: medium) (CombatGroup::uiSearchCount)
     unsigned char _pad_DC[0x4];
-    void* pathingLOSGridMap;                 // E0  // src: FO4_PDB (confidence: high) CombatGroup::spPathingLOSGridMap (released first in ClearSearch as in FO4)
+    BSPathingLOSGridMap* pathingLOSGridMap;  // E0  // src: FO4_PDB (confidence: high) CombatGroup::spPathingLOSGridMap (released first in ClearSearch as in FO4)  // type src: FO4_PDB
     clib::AITimer searchUpdateTimer;         // E8  // src: FO4_PDB (confidence: high) CombatGroup::SearchUpdateTimer (first search timer saved after the searching member, reset in ClearSearch)
     clib::AITimer searchAreaUpdateTimer;     // F0  // src: FO4_PDB (confidence: high) CombatGroup::SearchAreaUpdateTimer (second search timer, saved before the search start stamp, reset in ClearSearch)
     float searchStartedTimeStamp;            // F8  // src: FO4_PDB (confidence: medium) (CombatGroup::fSearchStartedTimeStamp)

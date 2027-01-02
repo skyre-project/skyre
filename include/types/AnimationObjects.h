@@ -26,6 +26,6 @@ struct AnimationObjects {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     clib::BSTArray<void> animObject;          // 08  BSTArray  // src: FO4_PDB (confidence: high) AnimationObjects::AnimObject (array of animation object entries walked in SaveGame) // size: src: FO4_PDB (confidence: high) AnimationObjects::AnimObject.iSize (entry count saved after it and used as loop bound in SaveGame)
-    unsigned char unk20[0x8];                // 20
+    unsigned char lock[0x8];                  // 20  src: GUESS (confidence: low) (the name its methods used for it)
 };
-static_assert(offsetof(AnimationObjects, unk20) == 0x20, "AnimationObjects layout");
+static_assert(offsetof(AnimationObjects, lock) == 0x20, "AnimationObjects layout");

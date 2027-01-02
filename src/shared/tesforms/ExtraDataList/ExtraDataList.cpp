@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "types/ExtraFlags.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/ExtraEnchantment.h"
 #include "types/ExtraAnimGraphManager.h"
@@ -60,15 +62,6 @@ struct Struct_140168b30_unk10 {
 }
 
 namespace {
-// Struct_140168b30_param_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140168b30_param_2 {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140168b30_param_2) == 0x78, "Struct_140168b30_param_2 layout");
-}
-
-namespace {
 // Struct_140168b30_thr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140168b30_thr {
     unsigned char _pad_0[0x10];
@@ -93,15 +86,6 @@ struct Struct_140168780_record {
     float unk04;                        // 04
 };
 static_assert(sizeof(Struct_140168780_record) == 0x8, "Struct_140168780_record layout");
-}
-
-namespace {
-// Struct_1401726c0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401726c0_holder {
-    unsigned char _pad_0[0x10];
-    unsigned int flags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401726c0_holder) == 0x14, "Struct_1401726c0_holder layout");
 }
 
 // Opaque_14015f380_threadState: an object the code only passes on; src: SHAPE (class not known)
@@ -135,15 +119,6 @@ struct Struct_140168b30_holder {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140168b30_holder) == 0x28, "Struct_140168b30_holder layout");
-}
-
-namespace {
-// Struct_140168b30_kept: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140168b30_kept {
-    long long child;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140168b30_kept) == 0x10, "Struct_140168b30_kept layout");
 }
 
 namespace {
@@ -300,14 +275,6 @@ static_assert(sizeof(Struct_140168590_first) == 0x10, "Struct_140168590_first la
 }
 extern "C" void SinglyLinkedList_Clear(void*, long long, long long, long long);  // 14017f3f0
 namespace {
-// Struct_14016d000_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016d000_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
-};
-static_assert(sizeof(Struct_14016d000_self) == 0x20, "Struct_14016d000_self layout");
-}
-namespace {
 // Struct_14016d000_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016d000_holder {
     unsigned char _pad_0[0x18];
@@ -340,22 +307,6 @@ struct ExtraWaterLightRefs : MMObj {
     }
     static void* operator new(size_t) { return MMAlloc(0x20); }
 };
-namespace {
-// Struct_14016dbb0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016dbb0_holder {
-    unsigned char _pad_0[0x10];
-    void* saidOnceTopicInfos;  // 10  src: GUESS (low) (field of ExtraSayTopicInfoOnceADay)
-};
-static_assert(sizeof(Struct_14016dbb0_holder) == 0x18, "Struct_14016dbb0_holder layout");
-}
-namespace {
-// Struct_14016dbb0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14016dbb0_head {
-    long long topicInfo;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14016dbb0_head) == 0x10, "Struct_14016dbb0_head layout");
-}
 extern "C" void ExtraDataList_RemoveExtra(void*, long long, int);  // 14017fa30
 extern "C" ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay_ctor_86c10(ExtraSayTopicInfoOnceADay*, long long);  // 140186c10
 // ctor
@@ -381,14 +332,6 @@ struct ExtraRegionList : MMObj {
 };
 struct BSExtraData;
 namespace {
-// Struct_1401682c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401682c0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
-};
-static_assert(sizeof(Struct_1401682c0_self) == 0x20, "Struct_1401682c0_self layout");
-}
-namespace {
 // Struct_1401682c0_activateRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401682c0_activateRef {
     unsigned char _pad_0[0x10];
@@ -407,34 +350,7 @@ struct Rec_1401682c0 : MMObj {
     }
     static void* operator new(size_t) { return MMAlloc(8); }
 };
-namespace {
-// Struct_14016c9f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14016c9f0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
-};
-static_assert(sizeof(Struct_14016c9f0_self) == 0x20, "Struct_14016c9f0_self layout");
-}
-namespace {
-// Struct_14016c9f0_lightData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14016c9f0_lightData {
-    unsigned char _pad_0[0x10];
-    float fov;                        // 10  src: GUESS (medium)
-    float unk14;                        // 14
-    unsigned char _pad_18[0x4];
-    float shadowDepthBias;  // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14016c9f0_lightData) == 0x20, "Struct_14016c9f0_lightData layout");
-}
 extern "C" char DAT_1417ea558[];
-namespace {
-// Struct_140174800_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140174800_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
-};
-static_assert(sizeof(Struct_140174800_self) == 0x20, "Struct_140174800_self layout");
-}
 namespace {
 // Struct_140174800_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140174800_record {
@@ -622,16 +538,16 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
     int key[2];  // src: GUESS (medium) key pair built from reference
     ((TESObjectREFR*)reference)->GetHandle((unsigned*)key);
 
-    Struct_140168b30_kept* cur = (Struct_140168b30_kept*)((long long*)holder + 2);  // src: GUESS (medium) current list node
-    Struct_140168b30_kept* next;  // src: GUESS (medium) next list node to visit
+    BSExtraData* cur = (BSExtraData*)((long long*)holder + 2);  // src: GUESS (medium) current list node
+    BSExtraData* next;  // src: GUESS (medium) next list node to visit
     long long* rec;  // piVar3   // src: GUESS (medium) record under inspection
     long long* ref;  // plVar5 / local_68   // src: GUESS (medium) ref-counted object of rec
     BSExtraData* inner;  // plVar12   // src: GUESS (medium) inner scan cursor
     if (cur != 0) {
         do {
-            if (cur->next == 0 && cur->child == 0) break;
+            if (cur->next == 0 && (*(long long*)cur) == 0) break;
             if (matched) return;
-            rec = (long long*)cur->child;
+            rec = (long long*)(*(long long*)cur);
             next = cur;
             if (*(int*)rec == key[0]) {
                 matched = true;
@@ -642,11 +558,11 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
                     if (kept == 0) {
                         long long* n = (long long*)cur->next;  // src: GUESS (medium) following node
                         if (n == 0) {
-                            cur->child = 0;
+                            (*(long long*)cur) = 0;
                             operator_delete_sized(rec, 8);
                         } else {
-                            cur->next = *(long long*)&((BSExtraData*)n)->next;
-                            cur->child = *n;
+                            cur->next = ((BSExtraData*)n)->next;
+                            (*(long long*)cur) = *n;
                             *(long long*)&((BSExtraData*)n)->next = 0;
                             ExtraActivateRefChildren_ClearChildList(n);
                             operator_delete_sized(n, 0x10);
@@ -654,26 +570,26 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
                         }
                     } else {
                         long long* n = (long long*)kept->next;  // src: GUESS (medium) node after kept
-                        next = (Struct_140168b30_kept*)kept;
+                        next = kept;
                         inner = kept;
                         if (n == 0 && (*(long long*)kept) == 0) {
-                            next = (Struct_140168b30_kept*)kept->next;
+                            next = kept->next;
                             operator_delete_sized(rec, 8);
                         } else {
                             while (true) {
                                 if ((long long*)(*(long long*)inner) == rec) {
                                     if (inner != kept) {
-                                        next->next = (long long)inner->next;
+                                        next->next = inner->next;
                                         inner->next = 0;
                                         ExtraActivateRefChildren_ClearChildList(inner);
                                         operator_delete_sized(inner, 0x10);
-                                        next = (Struct_140168b30_kept*)kept->next;
+                                        next = kept->next;
                                         operator_delete_sized(rec, 8);
                                         goto after_remove;
                                     }
                                     if (n == 0) {
                                         (*(long long*)kept) = 0;
-                                        next = (Struct_140168b30_kept*)kept->next;
+                                        next = kept->next;
                                         operator_delete_sized(rec, 8);
                                     } else {
                                         *(long long*)&kept->next = *(long long*)&((BSExtraData*)n)->next;
@@ -681,22 +597,22 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
                                         *(long long*)&((BSExtraData*)n)->next = 0;
                                         ExtraActivateRefChildren_ClearChildList(n);
                                         operator_delete_sized(n, 0x10);
-                                        next = (Struct_140168b30_kept*)kept->next;
+                                        next = kept->next;
                                         operator_delete_sized(rec, 8);
                                     }
                                     goto after_remove;
                                 }
-                                next = (Struct_140168b30_kept*)inner;
+                                next = inner;
                                 inner = inner->next;
                                 if (inner == 0) break;
                             }
-                            next = (Struct_140168b30_kept*)kept->next;
+                            next = kept->next;
                             operator_delete_sized(rec, 8);
                         }
                     }
                 } else {
-                    next = (Struct_140168b30_kept*)cur->next;
-                    kept = (BSExtraData*)cur;
+                    next = cur->next;
+                    kept = cur;
                 }
             after_remove:
                 if (ref != 0) {
@@ -718,7 +634,7 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
     Rec* r = new Rec();  // src: GUESS (medium) new child record
     Struct_140168b30_out* out = (Struct_140168b30_out*)r;  // src: GUESS (medium) record as raw pointer
     out->handle = key[0];
-    BSExtraData* thr = ((BaseExtraList*)((Struct_140168b30_param_2*)reference)->extraList)->GetExtraByType(0x52);  // src: GUESS (medium) threshold holder
+    BSExtraData* thr = ((BaseExtraList*)&((TESObjectREFR*)reference)->extraList)->GetExtraByType(0x52);  // src: GUESS (medium) threshold holder
     if (thr != 0 && ((Struct_140168b30_thr*)thr)->parentData != 0) {
         float fv = ((Struct_140168b30_unk10*)(((Struct_140168b30_thr*)thr)->parentData))->delay;  // src: GUESS (medium) threshold value
         if (holder->activateChildrenTimer <= fv && fv != holder->activateChildrenTimer)
@@ -740,7 +656,7 @@ void ExtraDataList::SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char 
     AutoMemContext tag(MC_GAME_EXTRADATA);  // src: GUESS (low)
     LockGuard lock(&this->_lock);  // src: GUESS (low)
 
-    Struct_1401726c0_holder* holder = (Struct_1401726c0_holder*)((BaseExtraList*)this)->GetExtraByType(0xa0);  // src: GUESS (medium)
+    ExtraFlags* holder = (ExtraFlags*)((BaseExtraList*)this)->GetExtraByType(0xa0);  // src: GUESS (medium)
     if (holder == 0) {
         if (set == 0) return;
         BSExtraData* newHolder = (BSExtraData*)MMAlloc(0x18);  // src: GUESS (medium) [retyped newHolder -> BSExtraData: GUESS (confidence: medium), read off the code]
@@ -750,7 +666,7 @@ void ExtraDataList::SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char 
             ((Struct_1401726c0_newHolder*)newHolder)->flags = 0;
         }
         this->Add(newHolder);
-        holder = (Struct_1401726c0_holder*)newHolder;
+        holder = (ExtraFlags*)newHolder;
         if (holder == 0) return;
     }
 
@@ -858,7 +774,7 @@ void ExtraDataList::SetWaterLightRef(long long item /* src: GUESS (low) */, char
     SKD_FN(14016d000);
     ExtraDataList* self /* src: GUESS (high) */ = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock(((Struct_14016d000_self*)self)->_lock);
+    LockGuard lock((unsigned char*)&self->_lock);
 
     Struct_14016d000_holder* holder = (Struct_14016d000_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x80);  // src: GUESS (medium)
     if (holder == 0) {
@@ -942,23 +858,23 @@ void ExtraDataList::SetExtraSayTopicInfoOnceADayExtra(long long value /* src: GU
         if (holder != 0) ExtraDataList_RemoveExtra(this, holder, 1);
         if (lock) BSReadWriteLock_UnlockForWrite(lock);
     } else {
-        Struct_14016dbb0_holder* holder = (Struct_14016dbb0_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(this, 0x6f);  // src: GUESS (medium)
+        ExtraSayTopicInfoOnceADay* holder = (ExtraSayTopicInfoOnceADay*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(this, 0x6f);  // src: GUESS (medium)
         if (holder == 0) {
             ExtraSayTopicInfoOnceADay* mem = (ExtraSayTopicInfoOnceADay*)MMAlloc(0x18);  // src: GUESS (low)
             ExtraSayTopicInfoOnceADay* newEntry = 0;  // src: GUESS (low)
             if (mem != 0) newEntry = ExtraSayTopicInfoOnceADay_ctor_86c10(mem, value);
             this->Add(newEntry);
         } else {
-            Struct_14016dbb0_head* head = (Struct_14016dbb0_head*)*(long long**)&holder->saidOnceTopicInfos;  // src: GUESS (medium) -- list head
-            for (Struct_14016dbb0_head* cur = head; cur != 0; cur = (Struct_14016dbb0_head*)cur->next) {  // src: GUESS (low)
-                if (cur->topicInfo == value) return;
+            clib::BSSimpleList<SayOnceTopicInfos *>* head = holder->saidOnceTopicInfos;  // src: GUESS (medium) -- list head
+            for (clib::BSSimpleList<SayOnceTopicInfos *>* cur = head; cur != 0; cur = cur->next) {  // src: GUESS (low)
+                if ((long long)cur->item == value) return;
             }
-            if (head->topicInfo != 0) {
-                WNode_14016dbb0* node = new WNode_14016dbb0(head->topicInfo);  // src: GUESS (low)
-                node->next = head->next;
-                head->next = (long long)node;
+            if (head->item != 0) {
+                WNode_14016dbb0* node = new WNode_14016dbb0((long long)head->item);  // src: GUESS (low)
+                node->next = (long long)head->next;
+                head->next = (clib::BSSimpleList<SayOnceTopicInfos *> *)(long long)node;
             }
-            head->topicInfo = value;
+            head->item = (SayOnceTopicInfos *)value;
         }
     }
 }
@@ -1105,7 +1021,7 @@ void ExtraDataList::AddActivateParent(TESObjectREFR* parentHandle /* src: GUESS 
     SKD_FN(1401682c0);
     ExtraDataList* self = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock(((Struct_1401682c0_self*)self)->_lock);
+    LockGuard lock((unsigned char*)&self->_lock);
 
     if (parentHandle != nullptr) {
         // holder 0x52 is the existing ExtraActivateRef, if any
@@ -1150,14 +1066,14 @@ void ExtraDataList::SetLightShadowDepthBias(char flag /* src: GUESS (high) */) {
     SKD_FN(14016c9f0);
     ExtraDataList* self = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock(((Struct_14016c9f0_self*)self)->_lock);
+    LockGuard lock((unsigned char*)&self->_lock);
 
     // Remove the holder when the flag is default and all light values are default.
-    Struct_14016c9f0_lightData* lightData;  // src: GUESS (medium)
+    ExtraLightData* lightData;  // src: GUESS (medium)
     if (flag == 0 &&
-        ((lightData = (Struct_14016c9f0_lightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->fov == 0.0f) &&
-        ((lightData = (Struct_14016c9f0_lightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->unk14 == 0.0f) &&
-        ((lightData = (Struct_14016c9f0_lightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->shadowDepthBias == 1.0f)) {
+        ((lightData = (ExtraLightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->data.fov == 0.0f) &&
+        ((lightData = (ExtraLightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->data.fade == 0.0f) &&
+        ((lightData = (ExtraLightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->data.shadowDepthBias == 1.0f)) {
         ((void (*)(void*, int))BaseExtraList_RemoveExtraByType)(self, 0x91);
     }
 
@@ -1191,7 +1107,7 @@ void ExtraDataList::AddGroupConstraint(unsigned id /* src: GUESS (low) */, unsig
     SKD_FN(140174800);
     ExtraDataList* self = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
-    LockGuard lock(((Struct_140174800_self*)self)->_lock);
+    LockGuard lock((unsigned char*)&self->_lock);
 
     Struct_140174800_record* record = (Struct_140174800_record*)((BSExtraData * (*)(void*, unsigned long long)) BaseExtraList_GetExtraByType)(self, 0xae);  // src: GUESS (medium)
     if (record == 0) {

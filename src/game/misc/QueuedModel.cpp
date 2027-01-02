@@ -59,14 +59,6 @@ extern "C" char DAT_1417e2e68[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct TESModel;
 struct TESModelDB__TESQueuedHandles;
-namespace {
-// Struct_140192ff0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140192ff0_self {
-    unsigned char _pad_0[0x88];
-    unsigned int baseModelIndex;  // 88  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140192ff0_self) == 0x8C, "Struct_140192ff0_self layout");
-}
 // Opaque_140192ff0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140192ff0_obj;
 // Opaque_140192ff0_x: an object the code only passes on; src: SHAPE (class not known)
@@ -103,7 +95,6 @@ void* QueuedModel::Construct(void* p2) {
 }
 
 // sub_14019c220  name: QueuedModel::~QueuedModel  // src: FNV_XBOX_PDB (vtable slot 0x0 of QueuedModel, by order between named slots)
-// sub_14019c220: TESQueuedHandles ctor/dtor-style: set vtables, base cleanup, optional free(this, 0x90).
 QueuedModel* QueuedModel::Destruct_14019c220(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14019c220);
     *(char**)this = TESModelDB_TESQueuedHandles_vftable;
@@ -138,7 +129,7 @@ long long QueuedModel::RequestBaseModel(void* apTESModel__p, void* arArgs__p) {
     unsigned int snapshotBefore = self->entryCount;  // src: GUESS (medium)
     long long result = ((long long (*)(void*, void*, void*))TESModelDB_TESQueuedHandles_AddRequest)(self, apTESModel, arArgs);  // src: GUESS (high)
     if (snapshotBefore < self->entryCount)
-        ((Struct_140192ff0_self*)self)->baseModelIndex = snapshotBefore;
+        ((QueuedModel*)self)->baseModelIndex = snapshotBefore;
     return result;
 }
 
@@ -147,6 +138,6 @@ long long QueuedModel::RequestBaseModel(void* apTESModel__p, void* arArgs__p) {
 long long QueuedModel::Destruct_14019a8a0() {
     SKD_FN(14019a8a0);
     BSTArray_dtor_9aa30(&this->entryCapacity);
-    BSResource_IEntryDB_PostFlushNotify_dtor(&((QueuedModel*)this)->__vftable_BSResource__IEntryDB__PostFlushNotify_);
+    BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
     return ((long long (*)(QueuedFile* p))QueuedFile_dtor_c79a0)((QueuedFile*)this);
 }

@@ -28,15 +28,6 @@ struct Struct_140e8e650_o_el {
 }
 
 namespace {
-// Struct_140e8e650_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e8e650_a3 {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_140e8e650_a3) == 0x14, "Struct_140e8e650_a3 layout");
-}
-
-namespace {
 // Struct_140e8e650_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e8e650_unk18 {
     unsigned char _pad_0[0x14];
@@ -124,7 +115,7 @@ extern "C" void sub_140e8e650(GTessellator* tessellator, Struct_140e8e650_a2* ob
         __m128i x;
         unsigned int d[4];
     } w;
-    w.d[0] = ((Struct_140e8e650_a3*)below)->unk10;
+    w.d[0] = below->vertex;
     *(unsigned long long*)&w.d[2] = (unsigned long long)(void*)below->monotone;
     unsigned long long edgePageIndex = V2->count >> 4;
     if (edgePageIndex >= V2->cap)

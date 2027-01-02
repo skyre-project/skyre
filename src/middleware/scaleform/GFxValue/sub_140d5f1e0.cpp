@@ -2,19 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d5f1e0: walk a1->children[0x128..0x130), query/update each child via vtable and link into a2 list.
 #include "types/GFxASCharacter__FillTabableParams.h"
+#include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GVClass_141a2c118.h"
 #include "types/Struct_140d5f1e0.h"
 #include "types/GFxSprite.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140d5f1e0_unk258: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d5f1e0_unk258 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5f1e0_unk258) == 0x500, "Struct_140d5f1e0_unk258 layout");
-}
 
 namespace {
 // Struct_140d5f1e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,15 +42,6 @@ static_assert(sizeof(Struct_140d5f1e0_v13) == 0xF0, "Struct_140d5f1e0_v13 layout
 }
 
 namespace {
-// Struct_140d5f1e0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5f1e0_v17 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5f1e0_v17) == 0x14, "Struct_140d5f1e0_v17 layout");
-}
-
-namespace {
 // Struct_140d5f1e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5f1e0_a2 {
     void* unk00;                        // 00
@@ -88,7 +72,7 @@ extern "C" void sub_140d5f1e0(GFxSprite* self, GFxASCharacter__FillTabableParams
     Struct_140d5f1e0_v13* child;
     Struct_140d5f1e0* array;
     char* childHolder;
-    Struct_140d5f1e0_v17* constStringNode;
+    GASStringNode* constStringNode;
     char buffer[56];
 
     unk130 = self->DisplayList_DisplayObjectArray_Size;
@@ -102,11 +86,11 @@ extern "C" void sub_140d5f1e0(GFxSprite* self, GFxASCharacter__FillTabableParams
         if (proto) {
             unk258 = (char*)&self->ASEnvironment_StringContext_pContext;
             buffer[0] = 0;
-            constStringNode = (Struct_140d5f1e0_v17*)GASStringManager_CreateConstStringNode(((Struct_140d5f1e0_unk258*)self->ASEnvironment_StringContext_pContext)->stringManager, str_tabChildren, 0xb, 0);
-            ++constStringNode->refCount;
+            constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode((char *)((GASGlobalContext*)self->ASEnvironment_StringContext_pContext)->StringManager, str_tabChildren, 0xb, 0);
+            ++constStringNode->RefCount;
             memberFound = (*(bool (**)(char*, char*, unsigned long long**, char*))((Struct_140d5f1e0_unk20*)proto->objectInterface)->unk58)(
                 (char*)&proto->objectInterface, unk258, (unsigned long long**)&constStringNode, buffer);
-            if (--constStringNode->refCount == 0)
+            if (--constStringNode->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
             if (memberFound && buffer[0] && buffer[0] != 0xA)
                 ((*(char*)&params->TabChildrenInProto)) = (GASValue_ToBool(buffer, (long long)&self->ASEnvironment) == 0) + 1;

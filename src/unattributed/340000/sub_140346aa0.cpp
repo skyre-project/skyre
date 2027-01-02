@@ -1,6 +1,7 @@
 // name: AppendToNodeChain  // src: GUESS (confidence: medium) (walks offset-8 next chain to tail, fills empty value or allocates a 16-byte node)
 // sub_140346aa0: append *a2 to the tail node chain of a1, via callback a3 or MM allocation of a 16-byte node.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 
 namespace {
@@ -16,34 +17,17 @@ struct Struct_140346aa0_head {
 static_assert(sizeof(Struct_140346aa0_head) == 0x10, "Struct_140346aa0_head layout");
 }
 
-namespace {
-// Struct_140346aa0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140346aa0_newNode {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140346aa0_newNode) == 0x10, "Struct_140346aa0_newNode layout");
-}
-
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-namespace {
-// Struct_140346aa0_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140346aa0_tail {
-    long long item;                    // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140346aa0_tail) == 0x10, "Struct_140346aa0_tail layout");
-}
 // Walks the next-pointer chain (offset 8) and appends to its last node.
 extern "C" void sub_140346aa0(Struct_140346aa0_head* head /* src: GUESS (medium) */, s64* src /* src: GUESS (high) */, long long (*callback /* src: GUESS (medium) */)(long long, long long), s64 arg /* src: GUESS (medium) */) {
     long long value = *src;  // src: GUESS (high)
     if (!value) return;
-    Struct_140346aa0_tail* tail = (Struct_140346aa0_tail*)head;  // src: GUESS (high)
+    clib::BSSimpleList<void *>* tail = (clib::BSSimpleList<void *>*)head;  // src: GUESS (high)
     Struct_140346aa0_head* node = head->next;  // src: GUESS (high)
     while (node) {
-        tail = (Struct_140346aa0_tail*)node;
+        tail = (clib::BSSimpleList<void *>*)node;
         node = node->next;
     }
     if (tail->item) {
@@ -51,9 +35,9 @@ extern "C" void sub_140346aa0(Struct_140346aa0_head* head /* src: GUESS (medium)
             *(long long*)&tail->next = callback(value, arg);
         } else {
             // one-time init of the MM allocator guard
-            Struct_140346aa0_newNode* newNode = (Struct_140346aa0_newNode*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
+            clib::BSSimpleList<void *>* newNode = (clib::BSSimpleList<void *>*)MemoryManager::Instance().Allocate(0x10, 0, 0);  // src: GUESS (medium)
             if (newNode) {
-                newNode->item = *src;
+                newNode->item = (void *)*src;
                 newNode->next = 0;
                 tail->next = newNode;
             } else {
@@ -61,6 +45,6 @@ extern "C" void sub_140346aa0(Struct_140346aa0_head* head /* src: GUESS (medium)
             }
         }
     } else {
-        tail->item = value;
+        tail->item = (void *)value;
     }
 }

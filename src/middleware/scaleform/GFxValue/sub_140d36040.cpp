@@ -21,15 +21,6 @@ struct Struct_140d36040_memberName {
 };
 }
 
-namespace {
-// Struct_140d36040_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d36040_v8 {
-    unsigned char _pad_0[0x10];
-    int refCount;                          // 10  src: GUESS (medium)
-    unsigned int hashFlags;                 // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d36040_v8) == 0x18, "Struct_140d36040_v8 layout");
-}
 struct Obj;
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -44,16 +35,16 @@ __forceinline void rel_ref(void* p) {
 }
 
 extern "C" char sub_140d36040(GFxASCharacter* memberName, GASString* pcaseInsensitiveName) {
-    Struct_140d36040_v8* lowercaseNode;
-    Struct_140d36040_v8* curLowercaseNode;
+    GASStringNode* lowercaseNode;
+    GASStringNode* curLowercaseNode;
     if ((*(unsigned*)&((Struct_140d36040_memberName*)(*(long long*)memberName))->hashFlags & 0x20000000u) != 0)
         return 1;
     if (GASString_GetLength((long long*)memberName) && GASString_GetCharAt(memberName, 0) == 0x5f) {
         GASString_ToLower(memberName, (void**)&lowercaseNode);
         curLowercaseNode = lowercaseNode;
-        if ((lowercaseNode->hashFlags & 0x10000000u) != 0) {
+        if ((lowercaseNode->HashFlags & 0x10000000u) != 0) {
             if (pcaseInsensitiveName) {
-                ++lowercaseNode->refCount;
+                ++lowercaseNode->RefCount;
                 GASStringNode* node = pcaseInsensitiveName->pNode;
                 if (--node->RefCount == 0)
                     GASStringNode_ReleaseNode((Obj*)node);

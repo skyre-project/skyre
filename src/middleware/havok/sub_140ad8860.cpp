@@ -1,6 +1,7 @@
 // name: hkbGeneratorOutputUtils::setPoseLocalSpaceMapped  // src: GUESS (confidence: medium) (gets the complete pose, directly or through a stack buffer, and gives it to the skeleton mapper)
 // sub_140ad8860: dispatches pose data directly or via LIFO-allocated retargeted buffer
 #include "types/hkMemoryRouter.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkaSkeletonMapper.h"
 #include "types/hkbGeneratorOutput__Tracks.h"
 #include "types/hkaSkeleton.h"
@@ -13,15 +14,6 @@ namespace {
 struct Struct_hkbBehaviorGraph_rootGenerator_el_2 {
     unsigned char unk00[0x30];  // 00
 };
-}
-
-namespace {
-// Struct_140ad8860_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ad8860_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140ad8860_DAT_1420bce08) == 0x28, "Struct_140ad8860_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -110,7 +102,7 @@ extern "C" void sub_140ad8860(Opaque_140ad8860_a1* poseA /* src: GUESS (medium) 
 
     bf.numWords = 0;
     if (bf.capAndFlags >= 0) {
-        (*(void (**)(void*, void*, uint32_t))((Struct_140ad8860_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, void*, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, bf.words, (bf.capAndFlags & 0x3FFFFFFF) << 2);
     }
 }

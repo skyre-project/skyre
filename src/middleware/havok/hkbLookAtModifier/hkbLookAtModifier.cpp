@@ -1,20 +1,10 @@
 // hkbLookAtModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbLookAtModifier.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbLookAtModifier.h"
+#include "types/hkbLookAtModifierInternalState.h"
 #include <intrin.h>
 #include <stdint.h>
-namespace {
-// Struct_140b144d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b144d0_a2 {
-    unsigned char _pad_0[0x10];
-    float lookAtLastTarget;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    unsigned int lookAtWeight;                 // 20  src: GUESS (medium)
-    unsigned char isTargetInsideLimitCone;                // 24  src: GUESS (medium)
-    unsigned char _pad_25[0x3];
-};
-static_assert(sizeof(Struct_140b144d0_a2) == 0x28, "Struct_140b144d0_a2 layout");
-}
 namespace {
 // Struct_140b14500_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b14500_src {
@@ -40,9 +30,9 @@ void hkbLookAtModifier::Activate_140b13af0() {
 // sub_140b144d0: copies 16-byte aligned vector at +0xD0, dword at +0xE0, and byte at +0xC6 to target struct
 void hkbLookAtModifier::getInternalState_140b144d0(void* object__p) {
     SKD_FN(140b144d0);
-    Struct_140b144d0_a2* object /* src: GUESS (low) */ = (Struct_140b144d0_a2*)object__p;
-    _mm_store_ps(&object->lookAtLastTarget, _mm_load_ps((const float*)&this->lookAtLastTargetWS));
-    object->lookAtWeight = *(const uint32_t*)&this->lookAtWeight;
+    hkbLookAtModifierInternalState* object /* src: GUESS (low) */ = (hkbLookAtModifierInternalState*)object__p;
+    _mm_store_ps(&object->lookAtLastTargetWS.x, _mm_load_ps((const float*)&this->lookAtLastTargetWS));
+    (*(unsigned int*)&object->lookAtWeight) = *(const uint32_t*)&this->lookAtWeight;
     object->isTargetInsideLimitCone = this->isTargetInsideLimitCone;
 }
 

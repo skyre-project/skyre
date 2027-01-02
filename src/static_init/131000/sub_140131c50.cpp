@@ -1,15 +1,8 @@
 // name: VectorStorage_ReplaceBuffer  // src: GUESS (confidence: low) (destroys 0x40-byte elements via virtual delete at +0x38, frees old block, installs new first/last/en)
 // sub_140131c50 (SkyrimSE.exe 1.7.104.0): vector<0x40> assign: destroy, free block, install new [first,last,end)
 #include <stddef.h>
+#include "types/std__function.h"
 
-namespace {
-// Struct_140131c50_b: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140131c50_b {
-    unsigned char _pad_0[0x38];
-    char* target;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140131c50_b) == 0x40, "Struct_140131c50_b layout");
-}
 extern "C" {
 void* memcpy(void* d, const void* s, size_t n);
 void* memmove(void* d, const void* s, size_t n);
@@ -36,16 +29,16 @@ static inline void msvc_free_block(char* p, size_t n) {
 }
 
 extern "C" void sub_140131c50(char** v, char* nf, long long nlast, long long nend) {
-    Struct_140131c50_b* b = (Struct_140131c50_b*)v[0];
+    std__function* b = (std__function*)v[0];
     if (b) {
         if ((char*)b != v[1]) {
             char* e = v[1];
             do {
-                char* o = b->target;
-                if (o) { vdel(o, o != (char*)b); *(void**)&b->target = 0; }
+                char* o = (char *)b->impl;
+                if (o) { vdel(o, o != (char*)b); *(void**)&b->impl = 0; }
                 ++b;
             } while ((char*)b != e);
-            b = (Struct_140131c50_b*)v[0];
+            b = (std__function*)v[0];
         }
         size_t cap = (size_t)((char*)v[2] - (char*)b) & ~(size_t)0x3f;
         msvc_free_block((char*)b, cap);

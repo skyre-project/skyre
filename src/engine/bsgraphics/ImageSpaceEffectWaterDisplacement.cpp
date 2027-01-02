@@ -1,5 +1,6 @@
 // ImageSpaceEffectWaterDisplacement: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ImageSpaceEffectWaterDisplacement.h
+#include <math.h>
 #include "types/BSImagespaceShader.h"
 #include "ref_release.h"
 #include "polymorphic_object.h"
@@ -451,7 +452,7 @@ __forceinline void AddRipple(const Step& step, BSTriShape* strip, int index) {
     g_ImageSpaceEffectWaterDisplacement_Render_float = dx;
     g_ImageSpaceEffectWaterDisplacement_Render_float_5 = to[1] - from[1];
     g_ImageSpaceEffectWaterDisplacement_Render_float_3 = from[0];
-    const float length = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));
+    const float length = sqrtf(dy * dy + dx * dx);
     const float kShortest = 1e-6f;
     const bool isLine = length > kShortest;
     const float part = 1.0f / length;

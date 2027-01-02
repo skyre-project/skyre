@@ -84,7 +84,6 @@ BShkNonTransformController* BShkNonTransformController::DeletingDtor(unsigned in
 }
 
 // sub_140422c20  name: BShkNonTransformController::~BShkNonTransformController  // src: GUESS (confidence: medium) (dtor comment in file header)
-// BShkNonTransformController dtor: reset vptr, release refcounted member at +0x10.
 void BShkNonTransformController::Destruct() noexcept {
     SKD_FN(140422c20);
     (*(void**)this) = BShkNonTransformController_vftable;

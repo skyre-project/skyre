@@ -10,14 +10,6 @@
 struct GMemoryHeap;
 
 namespace {
-// Struct_140e3ccc0_factory: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e3ccc0_factory {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140e3ccc0_factory) == 0x8, "Struct_140e3ccc0_factory layout");
-}
-
-namespace {
 // Struct_140e3ccc0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3ccc0_slot {
     void* text;                        // 00  src: GUESS (medium)
@@ -70,7 +62,7 @@ extern "C" void sub_140e3ccc0(GFxStyledText* self /* src: GUESS (high) */) {
     if (count != 0) {
         do {
             if (self->pTextAllocator == 0) {
-                Struct_140e3ccc0_factory* factory = (Struct_140e3ccc0_factory*)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (void*)self);  // src: GUESS (medium)
+                GMemoryHeap* factory = ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, (void*)self);  // src: GUESS (medium)
                 Struct_140e3ccc0_helper* helper = (Struct_140e3ccc0_helper*)((void* (*)(void*, unsigned long long, unsigned int))(*(const GMemoryHeap_vtbl**)factory)->Alloc_A)(factory, 0x88, 0);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 Struct_140e3ccc0_helper* newHelper = 0;  // src: GUESS (medium)
                 if (helper != 0) {
@@ -84,8 +76,8 @@ extern "C" void sub_140e3ccc0(GFxStyledText* self /* src: GUESS (high) */) {
                     helper->unk28 = 1;
                     helper->factory = factory;
                     helper->formatRefCount = 1;
-                    GFxValue_ctor_fcc30(&helper->fontList, (GMemoryHeap*)factory);
-                    GFxValue_ctor_fcc30(&helper->url, (GMemoryHeap*)factory);
+                    GFxValue_ctor_fcc30(&helper->fontList, factory);
+                    GFxValue_ctor_fcc30(&helper->url, factory);
                     helper->imageDesc = 0;
                     helper->fontHandle = 0;
                     helper->color = 0xff000000u;

@@ -2,6 +2,8 @@
 // Layout: types/BSMultiStreamInstanceTriShape.h
 #include "mem_context.h"
 #include "types/IRendererResourceManager.h"
+#include "types/NiPlane.h"
+#include "types/_nested.h"
 #include "types/NiCamera.h"
 #include "types/BSMultiBoundShape.h"
 #include "types/MemoryManager.h"
@@ -40,24 +42,6 @@ static_assert(sizeof(Struct_140fe3940_instance) == 0x51, "Struct_140fe3940_insta
 }
 
 namespace {
-// Struct_140fe2380_groupArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe2380_groupArray {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fe2380_groupArray) == 0x18, "Struct_140fe2380_groupArray layout");
-}
-
-namespace {
-// Struct_140fe2570_instanceGroupsArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe2570_instanceGroupsArray {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fe2570_instanceGroupsArray) == 0x18, "Struct_140fe2570_instanceGroupsArray layout");
-}
-
-namespace {
 // Struct_140fe3940_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe3940_blk {
     unsigned char _pad_0[0x10];
@@ -72,9 +56,6 @@ struct Struct_140fe3940_blk {
 };
 static_assert(sizeof(Struct_140fe3940_blk) == 0x70, "Struct_140fe3940_blk layout");
 }
-
-// Opaque_140fe3940_planeResult: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fe3940_planeResult;
 
 namespace {
 // Struct_140fe37a0_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -317,26 +298,6 @@ struct PtrArray {
 
 }
 namespace {
-// Struct_140fe3b80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe3b80_obj {
-    unsigned char _pad_0[0x160];
-    unsigned char instanceGroups[0x38];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSMultiStreamInstanceTriShape)
-    unsigned int activeGroupCount;                // 198  src: GUESS (low) (field of BSMultiStreamInstanceTriShape)
-};
-static_assert(sizeof(Struct_140fe3b80_obj) == 0x19C, "Struct_140fe3b80_obj layout");
-}
-namespace {
-// Struct_140fe3b80_ptrArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe3b80_ptrArray {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int size;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fe3b80_ptrArray) == 0x18, "Struct_140fe3b80_ptrArray layout");
-}
-namespace {
 // Struct_140fe3b80_indexArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe3b80_indexArray {
     void* indices;                        // 00  src: GUESS (medium)
@@ -465,15 +426,14 @@ NiObject* BSMultiStreamInstanceTriShape::CreateClone(void* cloningProcess /* src
 }
 
 // sub_140fe2380  name: BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape  // src: FO4_PDB (order: between 140fe2330 and 140fe2410; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 108, here 124)
-// sub_140fe2380: BSMultiStreamInstanceTriShape ctor; runs base ctor, sets vptr, inits members, returns this.
 char* BSMultiStreamInstanceTriShape::Construct_140fe2380() {
     SKD_FN(140fe2380);
     this->Construct_140ef2250();
     (*(void**)this) = BSMultiStreamInstanceTriShape_vftable;
     // instanceGroups sub-object (BSTArray); sub-calls take the raw address
-    Struct_140fe2380_groupArray* groupArray = (Struct_140fe2380_groupArray*)(&this->instanceGroups);  // src: GUESS (medium)
+    clib::BSTArray<void *>* groupArray = &this->instanceGroups;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)groupArray);
-    BSTArrayBase_ctor((char*)&groupArray->arraySize);
+    BSTArrayBase_ctor((char*)&groupArray->size);
     // 0x178 and 0x190 are cleared as 8-byte pointers; their header types are 4-byte, so keep raw writes
     *(void**)(reinterpret_cast<char*>(this) + 0x178) = 0;
     this->groupAlloc = 0;
@@ -484,7 +444,6 @@ char* BSMultiStreamInstanceTriShape::Construct_140fe2380() {
 }
 
 // sub_140fe2410  name: BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape  // src: FO4_PDB (order: between 140fe21f0 and 140fe2710; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 370, here 331)
-// BSMultiStreamInstanceTriShape ctor: base init, member init, vtable call at +0x108, returns this.
 BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape::Construct_140fe2410(BSTriShape* source /* src: GUESS (low) */, unsigned int instanceFlags /* src: GUESS (low) */) {
     SKD_FN(140fe2410);
     Out o;
@@ -523,9 +482,9 @@ BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape::Construct_140fe257
     this->Construct_140ef2200(arg2, arg3, arg4, arg5);
     (*(void**)this) = BSMultiStreamInstanceTriShape_vftable;
     // instanceGroups array sub-object at +0x160; sub-calls take raw char*
-    Struct_140fe2570_instanceGroupsArray* instanceGroupsArray = (Struct_140fe2570_instanceGroupsArray*)&this->instanceGroups;  // src: GUESS (medium)
+    clib::BSTArray<void *>* instanceGroupsArray = &this->instanceGroups;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)instanceGroupsArray);
-    BSTArrayBase_ctor((char*)&instanceGroupsArray->arraySize);
+    BSTArrayBase_ctor((char*)&instanceGroupsArray->size);
     // renderDistance (float at +0x180) is zeroed with an integer store
     *(unsigned int*)&this->renderDistance = 0;
     this->groupAlloc = nullptr;
@@ -688,7 +647,7 @@ void* BSMultiStreamInstanceTriShape::OnVisible(NiCullingProcess* proc, unsigned 
     float pos[3];  // src: GUESS (medium)
     float dir[3];  // src: GUESS (medium)
     __declspec(align(16)) char planeOut[0x10];  // src: GUESS (medium)
-    Opaque_140fe3940_planeResult* planeResult = 0;  // src: GUESS (medium)
+    NiPlane* planeResult = 0;  // src: GUESS (medium)
 
     // Saved dword is re-stored at block+0x60 after each callee, which may clobber it.
     int savedDword = proc->planes.activePlanes;  // src: GUESS (low)
@@ -724,7 +683,7 @@ void* BSMultiStreamInstanceTriShape::OnVisible(NiCullingProcess* proc, unsigned 
         ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[1] = plane[1];
         ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[2] = plane[2];
         ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[3] = plane[3];
-        planeResult = (Opaque_140fe3940_planeResult*)plane;
+        planeResult = (NiPlane*)plane;
     }
 
     int hits = 0;  // src: GUESS (medium)
@@ -887,8 +846,8 @@ unsigned BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
     unsigned result = g_BSMultiStreamInstanceTriShape_BSTArrayBase;  // src: GUESS (low) running record count
     while (i < g_BSMultiStreamInstanceTriShape_BSTArrayBase) {
         Struct_140fe3b80_rec* rec = (Struct_140fe3b80_rec*)&((Struct_BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue_el*)BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue)[i];  // src: GUESS (medium) current 24-byte record
-        Struct_140fe3b80_obj* obj = (Struct_140fe3b80_obj*)rec->shape;  // src: GUESS (medium) registration target object
-        Struct_140fe3b80_ptrArray* ptrArray = (Struct_140fe3b80_ptrArray*)&obj->instanceGroups;  // src: GUESS (medium) pointer array header inside obj
+        BSMultiStreamInstanceTriShape* obj = (BSMultiStreamInstanceTriShape*)rec->shape;  // src: GUESS (medium) registration target object
+        clib::BSTArray<void *>* ptrArray = &obj->instanceGroups;  // src: GUESS (medium) pointer array header inside obj
         unsigned slot = 0xFFFFFFFFu;  // src: GUESS (medium) free slot index, -1 if none
         unsigned size = ptrArray->size;  // src: GUESS (medium) element count of the array
         unsigned j = 0;  // src: GUESS (low) scan index
@@ -932,7 +891,7 @@ unsigned BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
 }
 
 // sub_140fe4280  name: BSMultiStreamInstanceTriShape::~BSMultiStreamInstanceTriShape  // src: COMMONLIB (vtable slot 0x0: ~BSMultiStreamInstanceTriShape() override)
-// sub_140fe4280: BSMultiStreamInstanceTriShape scalar deleting destructor
+// sub_140fe4280: Destroys the object; the caller's flag says whether its memory is freed too.
 void* BSMultiStreamInstanceTriShape::Destruct_140fe4280(unsigned int flags) {
     SKD_FN(140fe4280);
     BSMultiStreamInstanceTriShape_140fe4280* self = (BSMultiStreamInstanceTriShape_140fe4280*)this;

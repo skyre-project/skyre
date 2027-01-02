@@ -202,7 +202,6 @@ BGSSceneActionTimer* BGSSceneActionTimer::DeletingDtor(unsigned int flags /* src
 }
 
 // sub_1403ace30  name: BGSSceneActionTimer::BGSSceneActionTimer  // src: FO4_PDB (??0BGSSceneActionTimer@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 8.6)
-// sub_1403ace30: BGSSceneActionTimer constructor
 BGSSceneActionTimer* BGSSceneActionTimer::Construct_1403ace30() {
     SKD_FN(1403ace30);
     BGSSceneActionTimer* bytes = this;  // src: GUESS (medium)

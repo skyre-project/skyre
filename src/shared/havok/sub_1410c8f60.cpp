@@ -7,22 +7,13 @@
 // Returns the wrapper (or null).
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpConvexVerticesShape.h"
 #include "types/_nested.h"
 #include "types/bhkCharControllerShape.h"
 #include "types/MemoryManager.h"
 #include "types/bhkRefObject.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1410c8f60_charShape: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
-struct Struct_1410c8f60_charShape {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    unsigned short memSizeAndFlags;               // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410c8f60_charShape) == 0x10, "Struct_1410c8f60_charShape layout");
-}
 
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
@@ -108,10 +99,10 @@ extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /*
                 sv.stride = 0x10;
                 sv.ptr = L.arr1.data;
                 void** memRouter = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) allocator router from TLS
-                Struct_1410c8f60_charShape* charShape = (Struct_1410c8f60_charShape*)(char*)((hkMemoryAllocator*)memRouter)->blockAlloc(0x90);  // src: GUESS (medium) hkCharControllerShape; class: RECORDED (receiver seen in the original game)
+                hkpConvexVerticesShape* charShape = (hkpConvexVerticesShape*)(char*)((hkMemoryAllocator*)memRouter)->blockAlloc(0x90);  // src: GUESS (medium) hkCharControllerShape; class: RECORDED (receiver seen in the original game)
                 charShape->memSizeAndFlags = 0x90;
                 hkpConvexVerticesShape_ctor_3a870(charShape, &sv, &L.arr2, L.radius);
-                charShape->vtbl = hkCharControllerShape_vftable;
+                (*(void **)charShape) = hkCharControllerShape_vftable;
                 wrapper->SetReferencedObject((hkReferencedObject*)charShape);
                 hkReferencedObject_RemoveReference((hkReferencedObject*)charShape);
                 wrapper->PostInit((char*)&L);

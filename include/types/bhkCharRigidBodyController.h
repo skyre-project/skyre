@@ -123,7 +123,7 @@ static_assert(offsetof(bhkCharRigidBodyController, supportNorm) == 0x110, "bhkCh
 static_assert(offsetof(bhkCharRigidBodyController, collisionBound) == 0x120, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, bumperCollisionBound) == 0x150, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, cachedLinearVelocityX) == 0x180, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk188) == 0x188, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, normVelZ) == 0x188, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, orientationCtrl) == 0x190, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, pad198) == 0x198, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, surfaceInfo) == 0x1A0, "bhkCharRigidBodyController layout");

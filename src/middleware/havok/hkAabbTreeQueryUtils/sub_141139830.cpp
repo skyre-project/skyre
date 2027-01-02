@@ -24,11 +24,12 @@ static_assert(sizeof(Struct_141139830_v2) == 0x10, "Struct_141139830_v2 layout")
 struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" long long sub_141139830(Struct_141139830_a1* self /* src: GUESS (medium) */, long long hit /* src: GUESS (medium) */) {
+extern "C" float sub_141139830(Struct_141139830_a1* self /* src: GUESS (medium) */, long long hit /* src: GUESS (medium) */) {
     Struct_141139830_v2* unk08 = (Struct_141139830_v2*)self->hitArray;
     if (unk08->count == (int)(unk08->capacityAndFlags & 0x3FFFFFFFu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)unk08, 8);
-    long long result = (long long)unk08->hits;
-    ((long long*)unk08->hits)[(unk08->count)++] = hit;
-    return result;
+    int* count = &unk08->count;
+    ((long long*)unk08->hits)[*count] = hit;
+    ++*count;
+    return 1.0f;  // the query goes on with its full range
 }

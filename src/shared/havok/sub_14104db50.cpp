@@ -1,26 +1,10 @@
 // name: bhkNiCollisionObject::ReplaceCollisionLayerIfMatching  // src: COMMUNITY (CrashLogger; the code agrees: replaces collision layer only when it matches the given one)
 // Looks up a 0x2c-offset flag word via a2's keys, updates it through sub_141047b20, then calls sub_141047ba0.
 #include "types/HavokCollidableRecord.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/hkpWorldObject.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkNiCollisionObject.h"
-
-namespace {
-// Struct_14104db50_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104db50_rec {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104db50_rec) == 0x28, "Struct_14104db50_rec layout");
-}
-
-namespace {
-// Struct_14104db50_flagsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104db50_flagsBase {
-    unsigned char _pad_0[0x2C];
-    unsigned int flags;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14104db50_flagsBase) == 0x30, "Struct_14104db50_flagsBase layout");
-}
 
 
 namespace {
@@ -42,10 +26,10 @@ extern "C" int sub_14104db50(bhkNiCollisionObject* owner /* src: GUESS (low) */,
     unsigned flags = 0;  // src: GUESS (medium)
     unsigned filter = query->filter;  // src: GUESS (low)
     unsigned want = query->want;  // src: GUESS (low)
-    Struct_14104db50_rec* rec = (Struct_14104db50_rec*)*(char**)&refObj->referencedObject;  // src: GUESS (medium)
-    Struct_14104db50_flagsBase* flagsBase = (Struct_14104db50_flagsBase*)(rec ? (char*)&rec->collidable : (char*)0);  // src: GUESS (medium)
+    hkpWorldObject* rec = (hkpWorldObject*)*(char**)&refObj->referencedObject;  // src: GUESS (medium)
+    hkpLinkedCollidable* flagsBase = (hkpLinkedCollidable*)(rec ? (char*)&rec->collidable : (char*)0);  // src: GUESS (medium)
     if (flagsBase)
-        flags = flagsBase->flags;
+        flags = flagsBase->broadPhaseHandle.collisionFilterInfo;
     unsigned masked = flags & 0x7f;  // src: GUESS (medium)
     if (want != masked && (filter == 0 || filter == masked)) {
         HavokCollidableRecord* obj = bhkWorldObject_GetCollidable(refObj);  // src: GUESS (medium)

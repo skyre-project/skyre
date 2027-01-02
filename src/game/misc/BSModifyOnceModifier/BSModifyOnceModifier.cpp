@@ -20,26 +20,6 @@ struct Struct_140bb40f0_unk00_el {
 }
 
 namespace {
-// Struct_140bbad60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbad60_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bbad60_self) == 0x40, "Struct_140bbad60_self layout");
-}
-
-namespace {
-// Struct_140bbade0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbade0_self {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x30];
-    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bbade0_self) == 0x40, "Struct_140bbade0_self layout");
-}
-
-namespace {
 // Struct_140bbafb0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbafb0_unk00 {
     unsigned char _pad_0[0x8];
@@ -55,22 +35,10 @@ struct Opaque_140bbb010_errorSink;
 struct Opaque_140bbb080_out__p;
 
 namespace {
-struct Struct_140bbafb0_obj;
-}
-
-namespace {
-// Struct_140bbafb0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbafb0_obj {
-    Struct_140bbafb0_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_140bbafb0_obj) == 0x8, "Struct_140bbafb0_obj layout");
-}
-
-namespace {
 // Struct_140bbafb0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbafb0_tls {
     unsigned char _pad_0[0x58];
-    Struct_140bbafb0_obj* unk58;  // 58
+    hkMemoryAllocator* unk58;  // 58
 };
 static_assert(sizeof(Struct_140bbafb0_tls) == 0x60, "Struct_140bbafb0_tls layout");
 }
@@ -97,43 +65,42 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 // sub_140bbad60  name: BSModifyOnceModifier::BSModifyOnceModifier  // src: LE_MAP (??0BSModifyOnceModifier@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.0, 2.1 above the next one)
 BSModifyOnceModifier* BSModifyOnceModifier::Construct_140bbad60() {
     SKD_FN(140bbad60);
-    Struct_140bbad60_self* self /* src: GUESS (medium) */ = (Struct_140bbad60_self*)this;
+    BSModifyOnceModifier* self /* src: GUESS (medium) */ = this;
     this->memSizeAndFlags = 0x1FFFF;
     this->variableBindingSet = 0;
     this->cachedBindablesData = 0;
     this->cachedBindablesSize = 0;
     this->cachedBindablesCapacityAndFlags = 0x80000000u;
     this->areBindablesCached = 0;
-    self->vtbl = hkbNode_vftable;
+    (*(void **)self) = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
     this->userData |= 3;
-    self->vtbl = BSModifyOnceModifier_vftable;
+    (*(void **)self) = BSModifyOnceModifier_vftable;
     this->onActivateModifier = nullptr;
     this->onDeactivateModifier = nullptr;
-    return (BSModifyOnceModifier*)self;  // src: GUESS (low)
+    return self;  // src: GUESS (low)
 }
 
 // sub_140bbade0  name: BSModifyOnceModifier::BSModifyOnceModifier  // src: LE_MAP (??0BSModifyOnceModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ctor: hkbNode-derived BSModifyOnceModifier node init (sets fields, vtables, calls sub_140aa77c0 on +0x38)
 BSModifyOnceModifier* BSModifyOnceModifier::Construct_140bbade0() {
     SKD_FN(140bbade0);
-    Struct_140bbade0_self* self /* src: GUESS (high) */ = (Struct_140bbade0_self*)this;
+    BSModifyOnceModifier* self /* src: GUESS (high) */ = this;
     this->cachedBindablesCapacityAndFlags = 0x80000000u;
     this->cachedBindablesData = 0;
     this->cachedBindablesSize = 0;
     this->areBindablesCached = 0;
     // first vtable: base node class
-    self->vtbl = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
+    (*(void **)self) = hkbNode_vftable;
+    hkStringPtr_ctor_a77c0((char*)&self->unk38);  // src: GUESS (low)
     this->userData |= 3ULL;
     this->id = 0xFFFF;
     // final vtable: BSModifyOnceModifier
-    self->vtbl = BSModifyOnceModifier_vftable;
-    return (BSModifyOnceModifier*)self;  // src: GUESS (low)
+    (*(void **)self) = BSModifyOnceModifier_vftable;
+    return self;  // src: GUESS (low)
 }
 
 // sub_140bbae40  name: BSModifyOnceModifier::~BSModifyOnceModifier  // src: GUESS (confidence: high) (resets vtable to the class's, releases children at +0x50/+0x60, then tail-calls base teardown)
@@ -195,8 +162,8 @@ __int64 BSModifyOnceModifier::precompute(__int64 arContext /* name src: FO4_PDB 
 __int64 BSModifyOnceModifier::cloneNode(__int64 arRootBehavior /* name src: FO4_PDB */) {
     SKD_FN(140bbafb0);
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (per-thread storage block)
-    Struct_140bbafb0_obj* obj = (Struct_140bbafb0_obj*)tls->heap;  // src: GUESS (medium) (allocator object held in the TLS block)
-    BSModifyOnceModifier* modifier = (BSModifyOnceModifier*)((hkMemoryAllocator*)obj)->blockAlloc(0x70);  // src: GUESS (medium)
+    hkMemoryAllocator* obj = tls->heap;  // src: GUESS (medium) (allocator object held in the TLS block)
+    BSModifyOnceModifier* modifier = (BSModifyOnceModifier*)obj->blockAlloc(0x70);  // src: GUESS (medium)
     // header word of the new object (unk08)
     *(uint16_t*)&modifier->memSizeAndFlags = 0x70;
     return (__int64)modifier->Construct_140bbb160(this, (hkbBehaviorGraph*)arRootBehavior);

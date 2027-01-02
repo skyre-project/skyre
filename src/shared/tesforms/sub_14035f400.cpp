@@ -22,8 +22,8 @@ extern "C" unsigned DAT_14369a278;
 
 extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14035f400(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* arg2 /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* lastRiddenHorse /* src: GUESS (low) */) {
     unsigned char firstResult = IsPlayersLastRiddenMount_Condition(ref, 0, 0, lastRiddenHorse);  // src: GUESS (medium)
     // per-thread storage block; the flag at +0x600 gates the debug log

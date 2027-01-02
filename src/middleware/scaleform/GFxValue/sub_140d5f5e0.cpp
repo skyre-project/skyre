@@ -5,28 +5,11 @@
 // vslot 0xa8 -> sub_140d46df0): a kind-2 event, then a kind-3 event carrying the resolved handle pair; when not found only
 // a kind-2 event is raised. Each event is a 0x70-byte stack record that is submitted and then destroyed (sub_140d5aad0).
 #include "types/GASEnvironment.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASGlobalContext.h"
 #include "types/Struct_140d57e90.h"
 #include "types/GASFnCall.h"
 #include "types/GFxASCharacter.h"
-
-namespace {
-// Struct_140d5f5e0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5f5e0_v16 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5f5e0_v16) == 0x14, "Struct_140d5f5e0_v16 layout");
-}
-
-namespace {
-// Struct_140d5f5e0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5f5e0_v18 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5f5e0_v18) == 0x14, "Struct_140d5f5e0_v18 layout");
-}
 
 namespace {
 // Struct_140d5f5e0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -74,7 +57,7 @@ struct Ev {
 
 struct SPair {
     long long a;
-    Struct_140d5f5e0_v18* b;
+    GRefCountBaseGC_323* b;
     unsigned char flags;
 };
 
@@ -168,11 +151,11 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
         GASStringNode_ReleaseNode(object);
     unsigned char flags = pctorFunction.flags;
     if (!(flags & 2)) {
-        Struct_140d5f5e0_v16* constructorRef = (Struct_140d5f5e0_v16*)pctorFunction.a;
+        GRefCountBaseGC_323* constructorRef = (GRefCountBaseGC_323*)pctorFunction.a;
         if (constructorRef) {
-            unsigned unk10 = constructorRef->refCount;
+            unsigned unk10 = constructorRef->RefCount;
             if (unk10 & 0x3ffffff) {
-                constructorRef->refCount = unk10 - 1;
+                constructorRef->RefCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(constructorRef);
                 flags = pctorFunction.flags;
             }
@@ -180,11 +163,11 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
     }
     pctorFunction.a = 0;
     if (!(flags & 1)) {
-        Struct_140d5f5e0_v18* v18 = pctorFunction.b;
+        GRefCountBaseGC_323* v18 = pctorFunction.b;
         if (v18) {
-            unsigned c = v18->refCount;
+            unsigned c = v18->RefCount;
             if (c & 0x3ffffff) {
-                v18->refCount = c - 1;
+                v18->RefCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(v18);
             }
         }

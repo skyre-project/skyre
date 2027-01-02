@@ -1,5 +1,6 @@
 // name: GFxActionLogger::GFxActionLogger  // src: GUESS (confidence: medium) (takes the log and the verbose flags from the character and the file name without its folder when asked)
 // constructs object: caches flags from a2->vfunc_a8(), compares string a3 with name, strips directory prefix
+#include "types/GFxActionLogger.h"
 
 namespace {
 // Struct_140d1c500_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -13,16 +14,6 @@ static_assert(sizeof(Struct_140d1c500_unk00) == 0x10, "Struct_140d1c500_unk00 la
 namespace {
 // Struct_140d1c500_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxActionLogger at the same offsets
-struct Struct_140d1c500_o {
-    void* __vftable;                        // 00
-    void* pLog;                        // 08
-    char VerboseAction;                         // 10
-    char VerboseActionErrors;                         // 11
-    char UseSuffix;                         // 12
-    unsigned char _pad_13[0x5];
-    void* LogSuffix;  // 18
-};
-static_assert(sizeof(Struct_140d1c500_o) == 0x20, "Struct_140d1c500_o layout");
 }
 
 namespace {
@@ -43,8 +34,8 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" char DAT_141a28cf8[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src: GUESS (low) */, const char* suffix /* src: GUESS (low) */) {
-    Struct_140d1c500_o* o = self;
+extern "C" void* sub_140d1c500(GFxActionLogger* self, void* character /* src: GUESS (low) */, const char* suffix /* src: GUESS (low) */) {
+    GFxActionLogger* o = self;
     o->__vftable = DAT_141a28cf8;
     Struct_140d1c500_v6* settings = (Struct_140d1c500_v6*)(*(void* (**)(void*))(*(char**)character + 0xa8))(character);
     o->VerboseAction = (settings->flags >> 2) & 1;
@@ -81,7 +72,7 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src:
         if (nw) RefCountImpl_Release(nw);
     }
     bool z = o->UseSuffix == 0;
-    o->pLog = settings->pLog;
+    o->pLog = (GFxLog *)settings->pLog;
     if (!z && !((settings->flags >> 5) & 1)) {
         long long n = -1;
         do { ++n; } while (suffix[n]);

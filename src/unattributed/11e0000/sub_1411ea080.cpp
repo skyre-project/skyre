@@ -1,23 +1,14 @@
 // name: ReleaseOwnedAndRefCountedMembers  // src: GUESS (confidence: low) (destroys owned object at +0x30 with sized delete, then drops refcount at +0x38 via vtable slot 0)
 // sub_1411ea080: release a1->+0x30 (dtor + sized delete 0x30), then refcount-release a1->+0x38 via vtable[0].
 #include "types/PathingCell.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/BSCompressedNavmeshBounds.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1411ea080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ea080_self {
-    unsigned char _pad_0[0x30];
-    void* bounds;                        // 30  src: GUESS (medium)
-    void* cell;                        // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411ea080_self) == 0x40, "Struct_1411ea080_self layout");
-}
 
 extern "C" void BSCompressedNavmeshBounds_dtor(void* self);  // 1411ecb70: ReleaseHeapContexts
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
-extern "C" void sub_1411ea080(Struct_1411ea080_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_1411ea080(BSNavmeshInfo* self /* src: GUESS (medium) */) {
     BSCompressedNavmeshBounds* owned = (BSCompressedNavmeshBounds*)self->bounds;  // src: GUESS (medium)
     if (owned) {
         BSCompressedNavmeshBounds_dtor(owned);

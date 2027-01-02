@@ -1,6 +1,7 @@
 // name: CombatBehaviorThread::UpdateCombatState  // src: GUESS (confidence: medium) (switches on combat state nibble, uses timers array, calls CombatAnimation::ConstructAndExecute and A)
 // sub_14055e200: updates actor combat/package timer state and resolves target/actor handles from TLS +0x6A0
 #include "types/Actor.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatAimController.h"
 #include "types/Struct_14055e200.h"
 #include "types/Struct_14055d960.h"
@@ -19,30 +20,12 @@ static_assert(sizeof(Struct_14055e200_get_ctx_base) == 0x160, "Struct_14055e200_
 }
 
 namespace {
-// Struct_14055e200_get_ctx_p1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14055e200_get_ctx_p1 {
-    unsigned char _pad_0[0x20];
-    char* unk20;  // 20
-};
-static_assert(sizeof(Struct_14055e200_get_ctx_p1) == 0x28, "Struct_14055e200_get_ctx_p1 layout");
-}
-
-namespace {
 // Struct_14055e200_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055e200_unk00 {
     unsigned char _pad_0[0x38];
     unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14055e200_unk00) == 0x40, "Struct_14055e200_unk00 layout");
-}
-
-namespace {
-// Struct_14055e200_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14055e200_target {
-    unsigned char _pad_0[0xC8];
-    unsigned int packedState;  // C8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14055e200_target) == 0xCC, "Struct_14055e200_target layout");
 }
 
 namespace {
@@ -75,7 +58,7 @@ struct Struct_14055e200_ctx {
     unsigned char _pad_2C[0x9C];
     unsigned int hasDirectTarget;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    Struct_14055e200_target* actionTarget;  // D0  src: GUESS (low)
+    Actor* actionTarget;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055e200_ctx) == 0xD8, "Struct_14055e200_ctx layout");
 }
@@ -136,8 +119,8 @@ struct RefGuard {
 
 __forceinline char* get_ctx() {
     Struct_14055e200_get_ctx_base* base = (Struct_14055e200_get_ctx_base*)tls_currentThread;
-    Struct_14055e200_get_ctx_p1* p1 = (Struct_14055e200_get_ctx_p1*)base->unk158;
-    return p1->unk20;
+    CombatBehaviorController* p1 = (CombatBehaviorController*)base->unk158;
+    return (char *)p1->combatController;
 }
 
 }  // namespace
@@ -145,7 +128,7 @@ __forceinline char* get_ctx() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
     Struct_14055e200_ctx* ctx = (Struct_14055e200_ctx*)get_ctx();  // src: GUESS (medium)
-    Struct_14055e200_target* target;  // src: GUESS (medium)
+    Actor* target;  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     if (ctx->hasDirectTarget) {
         target = ctx->actionTarget;
@@ -162,11 +145,11 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
     RefGuard targetGuard;  // src: GUESS (medium)
     if (targetHandle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetPair.h, &targetGuard.ref);
-        target = (Struct_14055e200_target*)targetGuard.ref;
+        target = (Actor*)targetGuard.ref;
     }
     targetGuard.ptr = (char*)target;
 
-    uint32_t combatState = target->packedState >> 28;  // src: GUESS (medium)
+    uint32_t combatState = target->actorState1.lifeState >> 28;  // src: GUESS (medium)
     if (combatState == 0 || combatState == 0xD) {
         CombatBehaviorThread_Ascend(tls_currentThread);
         return;

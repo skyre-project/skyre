@@ -2,20 +2,7 @@
 // sub_141599ca0: append unique BSFixedString to array at +0x698 and invoke +0x6B0 callback
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141599ca0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSGameDataSystemUtility (confidence: medium), field names from there)
-struct Struct_141599ca0_self {
-    unsigned char _pad_0[0x698];
-    unsigned char addedSearchPaths[0x8];          // 698  src: SHAPE (embedded object: address only)
-    unsigned int capacity;                // 6A0  src: GUESS (medium)
-    unsigned char _pad_6A4[0x4];
-    unsigned int size;  // 6A8  src: GUESS (low)
-    unsigned char _pad_6AC[0x4];
-    void* searchPathAddedCallback;  // 6B0
-};
-static_assert(sizeof(Struct_141599ca0_self) == 0x6B8, "Struct_141599ca0_self layout");
-}
+#include "types/BSGameDataSystemUtility.h"
 
 namespace {
 struct IAllocatorFunctor {
@@ -48,10 +35,10 @@ struct FixedStrGuard {
 };
 }  // namespace
 
-extern "C" void sub_141599ca0(Struct_141599ca0_self* self /* src: GUESS (high) */, const char* name /* src: GUESS (medium) */) {
+extern "C" void sub_141599ca0(BSGameDataSystemUtility* self /* src: GUESS (high) */, const char* name /* src: GUESS (medium) */) {
     FixedStrGuard str(name);  // src: GUESS (medium) (temp fixed string wrapper)
     char*** arr = (char***)&self->addedSearchPaths;  // src: GUESS (high) (array base at +0x698)
-    unsigned int size = self->size;  // src: GUESS (high) (count at +0x6A8)
+    unsigned int size = self->addedSearchPaths.size;  // src: GUESS (high) (count at +0x6A8)
     char** it = size ? *arr : nullptr;  // src: GUESS (medium) (scan cursor)
     for (;;) {
         char** end = size ? (*arr + size) : nullptr;  // src: GUESS (medium) (one past last element)
@@ -65,7 +52,7 @@ extern "C" void sub_141599ca0(Struct_141599ca0_self* self /* src: GUESS (high) *
     unsigned int idx;  // src: GUESS (medium) (insert index returned by grow helper)
     {
         IAllocatorFunctor fn(vtbl_1417e16e8, arr);  // src: GUESS (medium) (allocator functor over array)
-        idx = BSTArrayBase_AddUninitialized(&self->size, &fn, self->capacity, 8u);
+        idx = BSTArrayBase_AddUninitialized(&self->addedSearchPaths.size, &fn, self->addedSearchPaths.capacity, 8u);
     }
     if (idx != 0xFFFFFFFFu)
         BSFixedString_ctor_b1040(&(*arr)[idx], &str.data);

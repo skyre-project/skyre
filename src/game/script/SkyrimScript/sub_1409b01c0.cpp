@@ -2,6 +2,7 @@
 // sub_1409b01c0: walk hash-table buckets, drop/relink entries whose control blocks are released (refcounted node migration).
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
@@ -15,33 +16,6 @@ static_assert(sizeof(Struct_1409b01c0_entries_el) == 0x18, "Struct_1409b01c0_ent
 }
 
 struct SkyrimScript__Internal__CallbackList;
-
-namespace {
-// Struct_1409b01c0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b01c0_ctrl {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b01c0_ctrl) == 0xC, "Struct_1409b01c0_ctrl layout");
-}
-
-namespace {
-// Struct_1409b01c0_newData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b01c0_newData {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b01c0_newData) == 0xC, "Struct_1409b01c0_newData layout");
-}
-
-namespace {
-// Struct_1409b01c0_oldData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b01c0_oldData {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b01c0_oldData) == 0xC, "Struct_1409b01c0_oldData layout");
-}
 
 namespace {
 // Struct_1409b01c0_next: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -115,8 +89,8 @@ extern "C" void sub_1409b01c0(clib::BSTScatterTableBody* table /* src: GUESS (me
             next = (Struct_1409b01c0_next*)entry;
         } else {
             BSFixedString_assign_b11e0(entry, entry[2]);
-            Struct_1409b01c0_newData* newData = (Struct_1409b01c0_newData*)next->ctrl;  // src: GUESS (medium)
-            Struct_1409b01c0_oldData* oldData = (Struct_1409b01c0_oldData*)entry[1];  // src: GUESS (medium)
+            CountedObject* newData = (CountedObject*)next->ctrl;  // src: GUESS (medium)
+            CountedObject* oldData = (CountedObject*)entry[1];  // src: GUESS (medium)
             if ((char*)newData != (char*)oldData) {
                 if (newData)
                     _InterlockedIncrement((volatile long*)&newData->refCount);
@@ -130,7 +104,7 @@ extern "C" void sub_1409b01c0(clib::BSTScatterTableBody* table /* src: GUESS (me
         }
         entry += 3;
     relink_done: {
-        Struct_1409b01c0_ctrl* ctrl = (Struct_1409b01c0_ctrl*)next->ctrl;  // src: GUESS (medium)
+        CountedObject* ctrl = (CountedObject*)next->ctrl;  // src: GUESS (medium)
         next->next = 0;
         if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1)
             ((PolymorphicObject*)ctrl)->DeletingDtor(1);

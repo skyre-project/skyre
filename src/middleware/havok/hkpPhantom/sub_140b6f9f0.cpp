@@ -6,6 +6,7 @@
 // sub_140b6fdb0, notify the listener (+0x90 vslot 5) and leave, flushing pending work
 // (sub_140b5c3e0 / sub_140b5c400) when the nesting count returns to zero.
 #include "types/hkAabb.h"
+#include "types/hkpCollidableCollidableFilter.h"
 #include "types/hkpWorld.h"
 #include "types/hkpTreeWorldManager.h"
 #include "types/hkpCollisionFilter.h"
@@ -13,14 +14,6 @@
 #include "types/hkpWorldObject.h"
 #include "havok_scrap_local_array.h"
 
-namespace {
-// Struct_140b6f9f0_x: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b6f9f0_x {
-    unsigned char _pad_0[0x10];
-    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b6f9f0_x) == 0x18, "Struct_140b6f9f0_x layout");
-}
 extern "C" void hkpWorld_queueOperation(void*, void*);  // 140b5c280
 extern "C" void sub_140c1efb0(void* bp);  // lock [bp+0x28] (critical section)
 extern "C" void sub_140c1efd0(void* bp);  // unlock [bp+0x28]
@@ -57,8 +50,8 @@ extern "C" void sub_140b6f9f0(hkpWorldObject* self, hkAabb* arg) {
     if (A.size != 0 || B.size != 0) {
         hkpTypedBroadPhaseDispatcher_removeDuplicates(&A, &B);
         hkpTypedBroadPhaseDispatcher_removePairs(self->world->broadPhaseDispatcher, B.data, B.size);
-        hkpCollisionFilter* x = (hkpCollisionFilter*)*(char**)&self->world->collisionFilter;
-        hkpTypedBroadPhaseDispatcher_addPairs(self->world->broadPhaseDispatcher, A.data, A.size, x ? (char*)((Struct_140b6f9f0_x*)x)->collidableFilter : 0);
+        hkpCollisionFilter* x = self->world->collisionFilter;
+        hkpTypedBroadPhaseDispatcher_addPairs(self->world->broadPhaseDispatcher, A.data, A.size, x ? (char*)&static_cast<hkpCollidableCollidableFilter&>(*(x)) : 0);
         sub_140b6fe70(self);
     }
     bp = (hkpBroadPhase*)*(char**)&self->world->broadPhase;

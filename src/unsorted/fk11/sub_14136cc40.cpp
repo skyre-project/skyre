@@ -5,27 +5,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14136cc40_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14136cc40_a1_3 {
-    unsigned char _pad_0[0x23028];
-    void* callback;                     // 23028  src: GUESS (medium)
-    void* callbackDeleter;                     // 23030  src: GUESS (medium)
-    void* error;                     // 23038  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14136cc40_a1_3) == 0x23040, "Struct_14136cc40_a1_3 layout");
-}
-
-namespace {
-// Struct_14136cc40_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14136cc40_v11 {
-    unsigned char _pad_0[0x8];
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14136cc40_v11) == 0x10, "Struct_14136cc40_v11 layout");
-}
+#include "types/BookmarkRequest.h"
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_14136cc40_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -146,11 +127,11 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
         *(void**)self = vtbl_141af2bd8;
         JsonWriter_ctor_ffec0((char*)self->jsonWriter);
 
-        (((Struct_14136cc40_a1_3*)self)->callback) = body->target;
-        (((Struct_14136cc40_a1_3*)self)->callbackDeleter) = body->control;
+        (((BookmarkRequest*)self)->callback) = body->target;
+        (((BookmarkRequest*)self)->callbackDeleter) = body->control;
         body->target = nullptr;
         body->control = nullptr;
-        (((Struct_14136cc40_a1_3*)self)->error) = nullptr;
+        (((BookmarkRequest*)self)->unk23038) = nullptr;
 
         bnet_Request_AddAgentHeader_4e500((char*)self);
 
@@ -174,7 +155,7 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
     bnet_Request_AddHeader_d4050(self, "application/json");
     bnet_Mods_UpdateCollectionParameters_WriteJson(self, metadata);
 
-    Struct_14136cc40_v11* control = (Struct_14136cc40_v11*)object->control;
+    std__Ref_count_base* control = (std__Ref_count_base*)object->control;
     if (control) {
         if (_InterlockedExchangeAdd((volatile long*)&control->useCount, -1) == 1) {
             (**(void (***)(void*))control)(control);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer

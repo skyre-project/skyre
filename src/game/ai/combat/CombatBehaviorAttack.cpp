@@ -1,6 +1,8 @@
 // CombatBehaviorAttack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAttack.h
 #include "types/CombatBehaviorAttack.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1408b7d60.h"
 #include "types/Actor.h"
@@ -9,14 +11,6 @@
 #include "types/CombatController.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_1408b9550_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b9550_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408b9550_tlsBase) == 0x6A8, "Struct_1408b9550_tlsBase layout");
-}
-namespace {
 // Struct_1408b9550_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9550_unk158 {
     unsigned char _pad_0[0x20];
@@ -24,25 +18,13 @@ struct Struct_1408b9550_unk158 {
 };
 static_assert(sizeof(Struct_1408b9550_unk158) == 0x28, "Struct_1408b9550_unk158 layout");
 }
-namespace {
-// Struct_1408b9550_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408b9550_cur {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_1408b9550_unk158* behaviorController;    // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408b9550_cur) == 0x160, "Struct_1408b9550_cur layout");
-}
 // Opaque_1408b9550_tlsBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b9550_tlsBase;
-namespace {
-struct Struct_1408b9550_frame;
-}
 namespace {
 // Struct_1408b9550_c_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408b9550_c::unk158; class not known)
 struct Struct_1408b9550_c_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_1408b9550_frame* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408b9550_c_unk158) == 0x28, "Struct_1408b9550_c_unk158 layout");
 }
@@ -70,22 +52,6 @@ struct Struct_1408b9550_sub {
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1408b9550_sub) == 0x30, "Struct_1408b9550_sub layout");
-}
-namespace {
-// Struct_1408b9550_frame: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408b9550_frame {
-    unsigned char _pad_0[0x8];
-    void* state;  // 08  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_10[0x18];
-    unsigned int attackerId;                 // 28  src: GUESS (low)
-    unsigned int victimId;                 // 2C  src: GUESS (low)
-    unsigned char _pad_30[0x98];
-    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
-    unsigned char _pad_CC[0x4];
-    void* attacker;                        // D0  src: GUESS (low)
-    void* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
-};
-static_assert(sizeof(Struct_1408b9550_frame) == 0xE0, "Struct_1408b9550_frame layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" void* DAT_1432543f0;
@@ -135,18 +101,18 @@ struct ArraySlice {
 void CombatBehaviorAttack::Enter() {
     SKD_FN(1408b9550);
     Opaque_1408b9550_tlsBase* tlsBase = (Opaque_1408b9550_tlsBase*)*(char***)((char*)__readgsqword(0x58) + (unsigned long long)_tls_index * 8);
-    void** slot = &((Struct_1408b9550_tlsBase*)tlsBase)->currentThread;
+    void** slot = &((ModuleTlsBlock*)tlsBase)->currentThread;
 
     Struct_1408b9550_c* ctx = (Struct_1408b9550_c*)*slot;
-    Struct_1408b9550_frame* frame = ctx->behaviorController->unk20;
+    CombatController* frame = ctx->behaviorController->unk20;
 
     Actor* attacker;  // src: GUESS (confidence: low) (read off the code: attacker -> Actor)
     unsigned int attackerId;
     if (frame->cacheCount != 0) {
-        attacker = (Actor*)frame->attacker;
+        attacker = (Actor*)frame->cachedAttacker;
         attackerId = 0;
     } else {
-        attackerId = frame->attackerId;
+        attackerId = frame->attackerHandle;
         attacker = nullptr;
     }
 
@@ -164,14 +130,14 @@ void CombatBehaviorAttack::Enter() {
         attackerGuard.ptr = (char*)attacker;
     }
 
-    Struct_1408b9550_frame* frame2 = ctx->behaviorController->unk20;
+    CombatController* frame2 = ctx->behaviorController->unk20;
     char* victim;
     unsigned int victimId;
     if (frame2->cacheCount != 0) {
         victim = (char*)frame2->cachedTarget;
         victimId = 0;
     } else {
-        victimId = frame2->victimId;
+        victimId = frame2->targetHandle;
         victim = nullptr;
     }
 
@@ -188,11 +154,11 @@ void CombatBehaviorAttack::Enter() {
     }
 
     if (Actor_IsAttackReady(attacker)) {
-        Struct_1408b9550_cur* cur = (Struct_1408b9550_cur*)*slot;
-        Actor* f = (Actor*)(cur->behaviorController)->unk20;
+        CombatBehaviorThread* cur = (CombatBehaviorThread*)*slot;
+        Actor* f = (Actor*)(((Struct_1408b9550_unk158 *)cur->controller))->unk20;
         Struct_1408b9550_info* info = (Struct_1408b9550_info*)f->sourceFiles.array;
         if (info->unk07 != 0) {
-            ArraySlice slice = *(ArraySlice*)&cur->currentContext;
+            ArraySlice slice = *(ArraySlice*)&cur->currentContextPtr;
             Struct_1408b7d60* target = nullptr;  // src: GUESS (confidence: low) (read off the code: target -> Struct_1408b7d60)
             if (slice.data != nullptr) {
                 target = (Struct_1408b7d60*)(*slice.data + slice.offset);
@@ -205,7 +171,7 @@ void CombatBehaviorAttack::Enter() {
                     code = ((flags >> 2) & 1) ? 0x1B : 0x1A;
                 }
                 Struct_1408b9550_c* cur2 = (Struct_1408b9550_c*)*slot;
-                CombatController* dialogueController = (CombatController*)cur2->behaviorController->unk20;
+                CombatController* dialogueController = cur2->behaviorController->unk20;
                 CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, dialogueController, 3, code, 0);
                 return;
             }

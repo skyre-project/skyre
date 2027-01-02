@@ -100,7 +100,6 @@ extern "C" char DAT_14331c458[];
 // sub_1412351c0: visitor dispatch over a vtable object; returns success flag (v5).
 unsigned char MovementHandlerAgentStandard::LoadGame(void** visitor /* src: GUESS (medium) */) {
     SKD_FN(1412351c0);
-    Struct_141236100* self /* src: GUESS (medium) */ = (Struct_141236100*)this;
     long long base = MovementManager_pInstance;  // src: GUESS (low) global block, read at +0x28
     // ONE retail object at rsp0-0x108: the 0x58 path object (ctor sub_1411d25d0 writes the BSFixedString at +0x58) followed by that 0x18 string block (v22, rsp0-0xb0)
     struct {
@@ -123,11 +122,11 @@ unsigned char MovementHandlerAgentStandard::LoadGame(void** visitor /* src: GUES
     _mm_store_ps((float*)(query + 0x30), _mm_setzero_ps());
     ((Struct_1412351c0_query*)query)->unk40 = 0;
     ((Struct_1412351c0_query*)query)->unk48 = 0;
-    if (MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(self, query)) {
+    if (MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(this, query)) {
         Struct_1412351c0_vtbl_2* vtbl = (Struct_1412351c0_vtbl_2*)*visitor;  // src: GUESS (medium) vtable of visitor
         Opaque_141234f40_cdata* ctx = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low)
         if ((*(unsigned char (**)(void*, void*, void*, void*))vtbl->unk08)(visitor, query, ctx, path)) {
-            success = MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(self, path, ctx23);  // src: GUESS (low)
+            success = MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(this, path, ctx23);  // src: GUESS (low)
             if (success)
                 (*(void (**)(void*, void*, void*, long long))((char*)*visitor + 0x18))(visitor, strBlock, ctx23, base + 0x28);
             else

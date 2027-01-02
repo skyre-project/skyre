@@ -1,9 +1,11 @@
 // NiPSysTurbulenceFieldModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPSysTurbulenceFieldModifier.h
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiCloningProcess.h"
+#include "types/NiParticleSystem.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysTurbulenceFieldModifier.h"
 #include <intrin.h>
@@ -15,15 +17,6 @@
 #include <windows.h>
 #include "types/NiPSysModifier.h"
 #include <stddef.h>
-
-namespace {
-// Struct_140fbb330_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fbb330_this {
-    unsigned char _pad_0[0x58];
-    unsigned int lastUpdateTime;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fbb330_this) == 0x5C, "Struct_140fbb330_this layout");
-}
 
 extern "C" int DAT_14369a278;
 #include <stdint.h>
@@ -44,22 +37,6 @@ struct Struct_140fbb270_obj {
 static_assert(sizeof(Struct_140fbb270_obj) == 0x5C, "Struct_140fbb270_obj layout");
 }
 // 140cde250
-namespace {
-// Struct_140fbb3c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fbb3c0_self {
-    unsigned char _pad_0[0x58];
-    float lastUpdateTime;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fbb3c0_self) == 0x5C, "Struct_140fbb3c0_self layout");
-}
-namespace {
-// Struct_140fbb3c0_fieldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fbb3c0_fieldObj {
-    unsigned char _pad_0[0x7C];
-    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fbb3c0_fieldObj) == 0x80, "Struct_140fbb3c0_fieldObj layout");
-}
 namespace {
 // Struct_140fbb3c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fbb3c0_a3 {
@@ -151,7 +128,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Construct_140fbb33
     NiPSysFieldModifier_ctor_c1110(this, name, param3, param4, param5, param6, param7);
     (*(void**)this) = NiPSysTurbulenceFieldModifier_vftable;
     // 0x58 has no named member in the header; kept as raw store
-    ((Struct_140fbb330_this*)this)->lastUpdateTime = 0xFF7FFFFFu;
+    this->lastUpdateTime = -340282346638528859811704183484516925440.0f;
     this->frequency = frequency;
     if (frequency >= 0.000099999997f)
         this->frequencyUpdateTime = 1.0f / frequency;
@@ -181,7 +158,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Construct_140fbba0
     // frequency and frequencyUpdateTime are written as raw bit patterns (0.0f and 10000.0f)
     *(uint32_t*)&this->frequency = 0;
     (*(void**)this) = NiPSysTurbulenceFieldModifier_vftable;
-    ((Struct_140fbb330_this*)this)->lastUpdateTime = 0xFF7FFFFF;
+    this->lastUpdateTime = -340282346638528859811704183484516925440.0f;
     this->frequencyUpdateTime = 10000.0f;
     return this;
 }
@@ -225,11 +202,11 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::CreateObject() {
 bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: GUESS (medium) */, void* a3__p, const float* positions /* src: GUESS (medium) */) {
     SKD_FN(140fbb3c0);
     Struct_140fbb3c0_a3* particleData = (Struct_140fbb3c0_a3*)a3__p;
-    float lastTime = ((Struct_140fbb3c0_self*)this)->lastUpdateTime;
+    float lastTime = this->lastUpdateTime;
     if (currentTime < lastTime || currentTime >= lastTime + this->frequencyUpdateTime) {
-        ((Struct_140fbb3c0_self*)this)->lastUpdateTime = currentTime;
+        this->lastUpdateTime = currentTime;
         if (this->magnitude != 0.0f && particleData->particleCount != 0) {
-            Struct_140fbb3c0_fieldObj* fieldObj = (Struct_140fbb3c0_fieldObj*)this->fieldObj;
+            NiParticleSystem* fieldObj = (NiParticleSystem*)this->fieldObj;
             if (fieldObj) {
                 NiTransform firstTransform;
                 NiTransform secondTransform;
@@ -237,12 +214,12 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
 
                 if (this->attenuation == 0.0f) {
                     if (this->useMaxDistance != 0) {
-                        secondTransform = *(NiTransform*)fieldObj->worldTransform;
+                        secondTransform = *(NiTransform*)&fieldObj->world;
                         inv.trans[0] = 0.0f;
                         inv.trans[1] = 0.0f;
                         inv.trans[2] = 0.0f;
-                        Struct_140fbb3c0_fieldObj* modObj = (Struct_140fbb3c0_fieldObj*)this->target;
-                        firstTransform = *(NiTransform*)modObj->worldTransform;
+                        NiParticleSystem* modObj = this->target;
+                        firstTransform = *(NiTransform*)&modObj->world;
                         NiTransform_Invert_f5510((float*)&firstTransform, (__m128*)&inv);
                         NiTransform_times((float*)&inv, (float*)&firstTransform, (float*)&secondTransform);
 
@@ -287,12 +264,12 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                         }
                     }
                 } else {
-                    firstTransform = *(NiTransform*)fieldObj->worldTransform;
+                    firstTransform = *(NiTransform*)&fieldObj->world;
                     inv.trans[0] = 0.0f;
                     inv.trans[1] = 0.0f;
                     inv.trans[2] = 0.0f;
-                    Struct_140fbb3c0_fieldObj* modObj = (Struct_140fbb3c0_fieldObj*)this->target;
-                    secondTransform = *(NiTransform*)modObj->worldTransform;
+                    NiParticleSystem* modObj = this->target;
+                    secondTransform = *(NiTransform*)&modObj->world;
                     NiTransform_Invert_f5510((float*)&secondTransform, (__m128*)&inv);
                     NiTransform_times((float*)&inv, (float*)&secondTransform, (float*)&firstTransform);
 
@@ -308,7 +285,7 @@ bool NiPSysTurbulenceFieldModifier::Update_140fbb3c0(float currentTime /* src: G
                             float dy = pos[1] - py;
                             float dz = pos[2] - pz;
                             float distSq = dy * dy + dx * dx + dz * dz;
-                            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+                            float dist = sqrtf(distSq);
                             if (this->useMaxDistance == 0 || dist <= this->maxDistance) {
                                 float rx = RandUnit();
                                 float ry = RandUnit();

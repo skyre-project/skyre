@@ -22,7 +22,7 @@ struct Rel {
 }
 
 // sub_1402d3990  name: TESObjectCELL::IDecalRefFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GIDecalRefFunctor@TESObjectCELL@@UAEPAXI@Z, matched by vtable slot 0x0 of TESObjectCELL::IDecalRefFunctor)
-// sub_1402d3990: IDecalRefFunctor scalar deleting dtor (set vptr; if (flags&1) free(this, 8); return this)
+// sub_1402d3990: Destroys the object; the caller's flag says whether its memory is freed too.
 TESObjectCELL__IDecalRefFunctor* TESObjectCELL__IDecalRefFunctor::Destruct_1402d3990(char flags /* src: GUESS (high) */) {
     SKD_FN(1402d3990);
     *(void**)this = TESObjectCELL_IDecalRefFunctor_vftable;

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Ragdoll utils: align constraint spaces of stiff springs over a list of objects; returns 0.
 #include "types/hkError.h"
+#include "types/hkpEntity.h"
 #include "types/Struct_1410c74b0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -9,24 +10,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410c7730_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410c7730_v5 {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c7730_v5) == 0x178, "Struct_1410c7730_v5 layout");
-}
-
-namespace {
-// Struct_1410c7730_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c7730_unk28 {
-    unsigned char _pad_0[0x1A0];
-    unsigned char position[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c7730_unk28) == 0x1A8, "Struct_1410c7730_unk28 layout");
-}
 
 namespace {
 // Struct_1410c7730_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -54,11 +37,11 @@ extern "C" __int64 sub_1410c7730(Struct_1410c7730_a1* constraints /* src: GUESS 
     for (int i = 0; i < n; ++i) {
         Struct_1410c74b0* object = (Struct_1410c74b0*)((char**)(*(char**)constraints))[i];
         if (CheckConstraintType(object, 1)) {
-            Struct_1410c7730_v5* unk30 = (Struct_1410c7730_v5*)object->unk30;
-            __m128 inputPos = *(__m128*)((Struct_1410c7730_unk28*)object->unk28)->position;
+            hkpEntity* unk30 = (hkpEntity*)object->unk30;
+            __m128 inputPos = *(__m128*)&((hkpEntity*)object->unk28)->motion.motionState.transform.translation;
             *(__m128*)crt_accessConstraintPivotA(object) = _mm_setzero_ps();
             char* pivotB = (char*)crt_accessConstraintPivotB(object);
-            hkVector4_setTransformedInversePos((__m128*)pivotB, (const __m128*)&unk30->transform, &inputPos);
+            hkVector4_setTransformedInversePos((__m128*)pivotB, (const __m128*)&unk30->motion.motionState, &inputPos);
         }
         void* obj = object->unk18;
         if ((*(unsigned (**)(void*))(*(char**)obj + 0x58))(obj) == 8) {

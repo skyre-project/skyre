@@ -6,6 +6,7 @@
 // are kept (relinked in reverse order, count stored at +0x40); every other node is detached, reported to
 // the owner (vfunc 0x48(item)), its link pointer released and the node freed (0x18).
 #include "types/Struct_140fc49c0.h"
+#include "types/SynchronizedMap.h"
 #include "placeholder_slots.h"
 #include "polymorphic_object.h"
 #include "mem_tag_handle_ref_spin_guard.h"
@@ -15,14 +16,6 @@ namespace {
 struct Struct_140fc5de0_unk00 {
     unsigned char _pad_0[0x28];
     void* threadCount;  // 28  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140fc5de0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140fc5de0_self {
-    unsigned char _pad_0[0x8];
-    void* hazardPointers;  // 08  src: GUESS (medium)
 };
 }
 
@@ -54,7 +47,7 @@ extern "C" void sub_140fc5de0(Struct_140fc49c0* self) {
     AutoMemContext tag(MC_CORE_TASK);  // src: GUESS (medium)
     u32 n = **(u32**)&((Struct_140fc5de0_unk00*)(*(char**)self))->threadCount * 3;  // src: GUESS (medium)
     Scrap buf((u64)n * 8);  // src: GUESS (medium)
-    crt_memcpy(buf.p, ((Struct_140fc5de0_self*)(*((char**)self)))->hazardPointers, (u64)n * 8);
+    crt_memcpy(buf.p, ((SynchronizedMap*)(*((char**)self)))->hazardPointers, (u64)n * 8);
     Node* kept = 0;  // src: GUESS (medium)
     u32 count = 0;  // src: GUESS (medium)
     while (Node* nd = ((Node*)self->head)) {  // src: GUESS (medium)

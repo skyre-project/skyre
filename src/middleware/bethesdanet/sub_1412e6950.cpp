@@ -4,6 +4,7 @@
 // a4 is a provider object whose vfunc +0x18 fills a {handle, release-fn} pair.
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412e6950_h: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -12,15 +13,6 @@ struct Struct_1412e6950_h {
     long long userID;  // 4C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e6950_h) == 0x4C8, "Struct_1412e6950_h layout");
-}
-
-namespace {
-// Struct_1412e6950_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412e6950_v14 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412e6950_v14) == 0x1A78, "Struct_1412e6950_v14 layout");
 }
 
 namespace {
@@ -84,8 +76,8 @@ extern "C" long long sub_1412e6950(long long self /* src: GUESS (medium) */, lon
                 Holder requestHolder;
                 requestHolder.h = bnet_Mods_ContentSearchRequest_ctor(requestMem, &requestRef, filter, &holder);
                 requestHolder.rel = bnet_DeleteObject_d7800;
-                Struct_1412e6950_v14* globalContext = (Struct_1412e6950_v14*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(globalContext->network, self, &requestHolder);
+                bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
+                bnet_Network_StartRequest((char *)globalContext->network, self, &requestHolder);
             }
             SpRelease(registryOut.c);
         } else {

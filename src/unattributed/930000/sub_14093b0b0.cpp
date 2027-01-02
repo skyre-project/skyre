@@ -1,6 +1,7 @@
 // name: HUDMenu::UpdateQuestTargetMarkers  // src: GUESS (confidence: medium) (called from HUDMenu::ProcessMessage; iterates quest target handles, checks teleport path refs, feeds)
 // sub_14093b0b0: walks entry table (stride 0x18), validates handles and calls sub_14093c540 per match (the 64-bit result of sub_1403e2cf0 is kept as a pointer).
 #include "types/CompassMarkers.h"
+#include "types/_nested.h"
 #include "types/TESQuestTarget.h"
 
 #include <intrin.h>
@@ -50,17 +51,6 @@ struct Struct_14093b0b0_entryObj {
 static_assert(sizeof(Struct_14093b0b0_entryObj) == 0x18, "Struct_14093b0b0_entryObj layout");
 }
 
-namespace {
-// Struct_14093b0b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14093b0b0_self {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14093b0b0_self) == 0x28, "Struct_14093b0b0_self layout");
-}
-
 extern "C" unsigned char TESQuest_GetActive(TESQuest* a);  // 1403d0720
 extern "C" unsigned int* TESQuestTarget_GetTargetRef(TESQuestTarget* self, void* out, char flag, TESQuest* src);  // 1403e2be0
 extern "C" unsigned char IsHandleValid_99c00(void* a);  // 140999c00
@@ -72,7 +62,7 @@ extern "C" char DAT_143258d90[];
 extern "C" unsigned DAT_1432566ac;
 extern "C" unsigned DAT_1432566a8;
 
-extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) */, CompassMarkers* ctx /* src: GUESS (medium) */) {
+extern "C" int sub_14093b0b0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, CompassMarkers* ctx /* src: GUESS (medium) */) {
     unsigned bits = 0;  // src: GUESS (low) -- bit 0 is a pending-visit flag
     Struct_14093b0b0_entry* entry = 0;  // src: GUESS (medium) -- current table entry
     unsigned outRef = 0;  // src: GUESS (low) -- out slot for sub_1403e2be0

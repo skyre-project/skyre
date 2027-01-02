@@ -6,12 +6,10 @@
 #include "types/SkyrimScript__Store.h"
 #include "pex1_common.h"
 #include "types/BSResource__ArchiveStream.h"
+#include "empty_fixed_string.h"
 #include "global_names.h"  // global names
 extern "C" char vtbl_14198cf18[];
 extern "C" char vtbl_14198ceb0[];
-extern "C" int DAT_1421a3cb8;
-extern "C" char DAT_1421a3cb0[];
-extern "C" void AtExit_BSFixedString_41290(void);  // 141741290
 extern "C" int crt_sprintf_s_18990(char* buf, unsigned size, const char* fmt, ...);  // 140118990
 extern "C" int BSResource_GetOrCreateBaseStream(const char* path, void* out, unsigned char flag, void* a4);  // 140ecec80
 
@@ -40,15 +38,7 @@ void SkyrimScript__Store::Destruct_1409ce8f0() {
             this->stream = nullptr;
             ReleaseRC(streamAfterClose);
         }
-        if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-            if (BSFixedString_QEmptyString_guard == -1) {
-                BSFixedString_ctor_b1040(BSFixedString_QEmptyString_empty, InputEvent_QUserEvent_7eed0());  // GetGlobalBSFixedString
-                crt_atexit((void*)AtExit_BSFixedString_41290);  // atexit
-                crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-            }
-        }
-        BSFixedString_assign_b11e0(name, BSFixedString_QEmptyString_empty);  // BSFixedString::operator= (set to Empty)
+        BSFixedString_assign_b11e0(name, SharedEmptyString());  // BSFixedString::operator= (set to Empty)
         this->hasOpenFile = false;
     }
     BSFixedString_Release(name);  // BSFixedString::Release
@@ -129,15 +119,7 @@ void SkyrimScript__Store::Close() {
             this->stream = nullptr;
             ReleaseRC(heldStream);
         }
-        if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-            if (BSFixedString_QEmptyString_guard == -1) {
-                BSFixedString_ctor_b1040(BSFixedString_QEmptyString_empty, InputEvent_QUserEvent_7eed0());
-                crt_atexit((void*)AtExit_BSFixedString_41290);
-                crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-            }
-        }
-        BSFixedString_assign_b11e0(&this->relPath, BSFixedString_QEmptyString_empty);
+        BSFixedString_assign_b11e0(&this->relPath, SharedEmptyString());
         this->hasOpenFile = false;
     }
 }

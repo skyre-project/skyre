@@ -2,6 +2,7 @@
 // sub_140edac90: under the source's spin lock, adds the pending sinks, hands the event to each sink until one asks to stop,
 // then removes the sinks that were unregistered meanwhile (only the outermost call does the add/remove work).
 #include <cstddef>
+#include "types/_nested.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include <xmmintrin.h>
@@ -16,21 +17,12 @@ extern "C" void* const vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHe
 extern "C" void* const vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 
 namespace {
-// Struct_140edac90_array: a BSTArray of pointers as this function uses it; src: SHAPE (class not known)
-struct Struct_140edac90_array {
-    void** data;                        // 00  // src: GUESS (confidence: high) (indexed by 8-byte elements)
-    unsigned capacity;                  // 08  // src: GUESS (confidence: high) (passed to AddUninitialized)
-    unsigned _pad_0C;
-    unsigned size;  // 10  // src: GUESS (confidence: high) (loop bound, cleared, decremented)
-    unsigned _pad_14;
-};
-static_assert(sizeof(Struct_140edac90_array) == 0x18, "Struct_140edac90_array layout");
 
 // Struct_140edac90_eventSource: the event source; src: SHAPE (class not known)
 struct Struct_140edac90_eventSource {
-    Struct_140edac90_array sinks;               // 00  // src: GUESS (confidence: high) (each gets the event)
-    Struct_140edac90_array pendingRegisters;    // 18  // src: GUESS (confidence: high) (added to sinks when not notifying)
-    Struct_140edac90_array pendingUnregisters;  // 30  // src: GUESS (confidence: high) (skipped, then removed from sinks)
+    clib::BSTArray<void> sinks;               // 00  // src: GUESS (confidence: high) (each gets the event)
+    clib::BSTArray<void> pendingRegisters;    // 18  // src: GUESS (confidence: high) (added to sinks when not notifying)
+    clib::BSTArray<void> pendingUnregisters;  // 30  // src: GUESS (confidence: high) (skipped, then removed from sinks)
     unsigned long lockOwner;                    // 48  // src: GUESS (confidence: high) (thread id of the spin lock owner)
     volatile long lockCount;                    // 4C  // src: GUESS (confidence: high) (spin lock recursion count)
     bool notifying;                             // 50  // src: GUESS (confidence: high) (set while sinks are called)
@@ -53,10 +45,10 @@ typedef int (*SinkProcessEventFn)(void* sink, void* event, void* source);
 
 const unsigned kNotFound = 0xFFFFFFFF;
 
-static __forceinline unsigned FindIndex(const Struct_140edac90_array& array, void* item) {
+static __forceinline unsigned FindIndex(const clib::BSTArray<void>& array, void* item) {
     unsigned found = kNotFound;
     for (unsigned i = 0; i < array.size && found == kNotFound; ++i)
-        found = array.data[i] == item ? i : kNotFound;
+        found = ((void **const)array.data)[i] == item ? i : kNotFound;
     return found;
 }
 
@@ -110,7 +102,7 @@ extern "C" unsigned long sub_140edac90(Struct_140edac90_eventSource* source /* s
     if (!wasNotifying && source->pendingRegisters.size) {
         unsigned count = source->pendingRegisters.size;
         if (count) {
-            void** it = source->pendingRegisters.data;
+            void** it = (void **)source->pendingRegisters.data;
             void** end = it + count;
             for (; it != end; ++it) {
                 if (FindIndex(source->sinks, *it) != kNotFound)
@@ -121,7 +113,7 @@ extern "C" unsigned long sub_140edac90(Struct_140edac90_eventSource* source /* s
                 unsigned index = BSTArrayBase_AddUninitialized(&source->sinks.size, &functor, source->sinks.capacity, 8);
                 *(void* const* volatile*)&functor.vtbl = vtbl_1417e1408;
                 if (index != kNotFound)
-                    source->sinks.data[index] = *it;
+                    ((void **)source->sinks.data)[index] = *it;
             }
         }
         if (source->pendingRegisters.data)
@@ -130,7 +122,7 @@ extern "C" unsigned long sub_140edac90(Struct_140edac90_eventSource* source /* s
 
     unsigned sinkCount = source->sinks.size;
     if (sinkCount) {
-        void** it = source->sinks.data;
+        void** it = (void **)source->sinks.data;
         void** end = it + sinkCount;
         int control = 0;  // 0 = continue
         for (; it != end && control == 0; ++it) {
@@ -146,7 +138,7 @@ extern "C" unsigned long sub_140edac90(Struct_140edac90_eventSource* source /* s
     if (!wasNotifying && source->pendingUnregisters.size) {
         unsigned count = source->pendingUnregisters.size;
         if (count) {
-            void** it = source->pendingUnregisters.data;
+            void** it = (void **)source->pendingUnregisters.data;
             void** end = it + count;
             for (; it != end; ++it) {
                 unsigned size = source->sinks.size;

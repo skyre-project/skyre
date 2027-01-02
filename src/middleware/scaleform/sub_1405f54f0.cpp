@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405f54f0: resolve name (default "Default"), dispatch via sub_141254890 with a std::function-like callback, else report error.
 #include "types/BSPlatform__ContentId.h"
+#include "types/BNETRequester.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -12,14 +13,6 @@ struct Struct_140573d00_ret {
 };
 }
 
-namespace {
-// Struct_1405f54f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f54f0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405f54f0_a1) == 0x10, "Struct_1405f54f0_a1 layout");
-}
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -30,7 +23,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, BSPlatform__ContentId* key /* src: GUESS (low) */, long long purchaseArgs /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1405f54f0(BNETRequester* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, BSPlatform__ContentId* key /* src: GUESS (low) */, long long purchaseArgs /* src: GUESS (low) */) {
     unsigned char* t = (unsigned char*)key->contentPath;
     unsigned char* srcName = t ? t : (unsigned char*)str_Empty_19;
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
@@ -42,7 +35,7 @@ extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GU
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)result);
+            BNETRequestList_Add((char*)&self->pendingRequests, requestCode, srcName, (void*)result);
         }
         return result;
     } else {

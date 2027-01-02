@@ -6,23 +6,6 @@
 #include "ni_collision_contact.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140f45fe0_shapeA: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f45fe0_shapeA {
-    unsigned char _pad_0[0x3C];
-    float capsuleRadius;  // 3C  src: GUESS (low) (field of NiCapsuleBV)
-};
-static_assert(sizeof(Struct_140f45fe0_shapeA) == 0x40, "Struct_140f45fe0_shapeA layout");
-}
-
-namespace {
-// Struct_140f45fe0_shapeB: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f45fe0_shapeB {
-    unsigned char _pad_0[0x14];
-    float sphereRadius;  // 14  src: GUESS (low) (field of NiSphereBV)
-};
-static_assert(sizeof(Struct_140f45fe0_shapeB) == 0x18, "Struct_140f45fe0_shapeB layout");
-}
 struct NiIntersector;
 extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int iterationLimit);  // 140f43660
 extern "C" char DAT_141a51550[];
@@ -40,7 +23,7 @@ NiCapsuleSphereIntersector* NiCapsuleSphereIntersector::Construct(char* shapeA /
     *(void**)this = NiCapsuleSphereIntersector_vftable;
     *(char**)&this->capsule = shapeA;
     *(char**)&this->sphere = shapeB;
-    float dist = ((Struct_140f45fe0_shapeA*)shapeA)->capsuleRadius + ((Struct_140f45fe0_shapeB*)shapeB)->sphereRadius;  // src: GUESS (medium)
+    float dist = ((NiCapsuleBV*)shapeA)->capsuleRadius + (*(float*)&((NiSphereBV*)shapeB)->sphereRadius);  // src: GUESS (medium)
     *(int*)&this->parameter = 0x7F7FFFFF;  // FLT_MAX bits
     this->invRadiusSumSqr = kFloat_1_copy10 / (dist * dist);
     return this;

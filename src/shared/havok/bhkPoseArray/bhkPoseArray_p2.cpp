@@ -61,7 +61,6 @@ struct Base {
 }
 
 // sub_1410c2fa0  name: bhkPoseArray::~bhkPoseArray  // src: GUESS (confidence: high) (resets vtable first, frees bone name block and pose entries, then runs base-class dtor decrementing )
-// sub_1410c2fa0: bhkPoseArray destructor
 void bhkPoseArray::Destruct() {
     SKD_FN(1410c2fa0);
     (*(void**)this) = vtbl_141a91df8;

@@ -2,6 +2,7 @@
 // Lazy-init getter: caches sub_140fd6790(sub_140cde250(0x88)) object into self+8 with refcount handling; returns &self+8.
 #include "polymorphic_object.h"
 #include "types/BSTextureDB__QueuedHandles.h"
+#include "engine_views.h"
 #include "types/BSAutoQueuedResourceCollection.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1401eb7e0.h"
@@ -22,15 +23,6 @@ struct Struct_140434850_self {
 static_assert(sizeof(Struct_140434850_self) == 0x20, "Struct_140434850_self layout");
 }
 
-namespace {
-// Struct_140434850_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140434850_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140434850_oldObj) == 0x10, "Struct_140434850_oldObj layout");
-}
-
 extern "C" void* BSTextureDB_QueuedHandles_ctor(void* self /* src: GUESS (low) */, unsigned v /* src: GUESS (low) */, void* p /* src: GUESS (low) */);  // 140fd6790
 
 extern "C" char* sub_140434850(BSAutoQueuedResourceCollection* self /* src: GUESS (high) */) {
@@ -48,7 +40,7 @@ extern "C" char* sub_140434850(BSAutoQueuedResourceCollection* self /* src: GUES
         (self->queuedHandles) = newObj;
         // release the previous object; free it when the count drops to zero
         if (oldObj) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_140434850_oldObj*)oldObj)->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldObj)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
     }

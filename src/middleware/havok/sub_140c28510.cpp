@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Copy-initialises an hkpStorageMeshShape from a source mesh: vtables, header copy, per-entry init loop, and 16-bit array realloc/copy.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpShapeContainer.h"
 #include "types/hkpStorageMeshShape.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -13,15 +14,6 @@ struct Struct_140c28510_unk48_el {
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_140c28510_unk48_el) == 0x50, "Struct_140c28510_unk48_el layout");
-}
-
-namespace {
-// Struct_140c28510_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c28510_a1 {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140c28510_a1) == 0x28, "Struct_140c28510_a1 layout");
 }
 
 namespace {
@@ -67,7 +59,7 @@ extern "C" hkpStorageMeshShape* sub_140c28510(hkpStorageMeshShape* storageMeshSh
     hkpMeshShape_ctor_55f10(storageMeshShape, savedSrc->unk6C, savedSrc->unk40);  // retail: movss xmm1,[rdx+0x6c]
     int index = 0;
     *(void**)storageMeshShape = vtbl_141a10378;
-    ((Struct_140c28510_a1*)storageMeshShape)->unk20 = vtbl_141a103f0;
+    (*(void **)&static_cast<hkpShapeContainer&>(*(storageMeshShape))) = vtbl_141a103f0;
     storageMeshShape->storage.data = 0;
     storageMeshShape->storage.size = 0;
     storageMeshShape->storage.capacityAndFlags = 0x80000000u;

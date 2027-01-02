@@ -6,20 +6,13 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // hkArray<hkVector4> as this function uses it; src: SHAPE (hkArray layout: data, size, capacityAndFlags)
-struct Struct_14111ee30_vectorArray {
-    __m128* data;                       // 00  // src: GUESS (high) (hkArray m_data)
-    int size;                           // 08  // src: GUESS (high) (hkArray m_size)
-    int capacityAndFlags;               // 0C  // src: GUESS (high) (hkArray m_capacityAndFlags, low 30 bits = capacity)
-};
-static_assert(sizeof(Struct_14111ee30_vectorArray) == 0x10, "Struct_14111ee30_vectorArray layout");
-static_assert(offsetof(Struct_14111ee30_vectorArray, size) == 0x8, "size offset");
-static_assert(offsetof(Struct_14111ee30_vectorArray, capacityAndFlags) == 0xC, "capacityAndFlags offset");
 }
 
-extern "C" void hkArrayUtil_reserveMore(void*** alloc, Struct_14111ee30_vectorArray* d, int elemSize);  // 140aa3780: hkArrayUtil::_reserveMore
+extern "C" void hkArrayUtil_reserveMore(void*** alloc, clib::hkArray* d, int elemSize);  // 140aa3780: hkArrayUtil::_reserveMore
 extern "C" float sub_14111edf0(float a1, float a2);
 
 extern "C" void** DAT_1420bce08;  // the Havok heap allocator object (its vtable pointer)
@@ -78,14 +71,14 @@ __forceinline __m128 InvLength3(__m128 v) {
     return _mm_shuffle_ps(scale, scale, 0);
 }
 
-__forceinline void ReserveOne(Struct_14111ee30_vectorArray* array) {
+__forceinline void ReserveOne(clib::hkArray* array) {
     if (array->size == (array->capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x10);
 }
 
-__forceinline void PushBack(Struct_14111ee30_vectorArray* array, const __m128* value) {
+__forceinline void PushBack(clib::hkArray* array, const __m128* value) {
     ReserveOne(array);
-    array->data[array->size] = *value;
+    ((__m128 *)array->data)[array->size] = *value;
     array->size++;
 }
 
@@ -102,8 +95,8 @@ __forceinline void FinishPlane(__m128* plane, __m128 direction, __m128 inside, c
 
 extern "C" void sub_14111ee30(const __m128* normal /* src: GUESS (high) */, const __m128* points /* src: GUESS (high) */,
                               int count /* src: GUESS (high) */,
-                              Struct_14111ee30_vectorArray* hullVertices /* src: GUESS (high) */,
-                              Struct_14111ee30_vectorArray* hullPlanes /* src: GUESS (high) */) {
+                              clib::hkArray* hullVertices /* src: GUESS (high) */,
+                              clib::hkArray* hullPlanes /* src: GUESS (high) */) {
     // The first two planes: the normal itself and its opposite.
     hullPlanes->size = 0;
     const __m128 flipped = _mm_xor_ps(*normal, kMask_AllS);
@@ -177,7 +170,7 @@ extern "C" void sub_14111ee30(const __m128* normal /* src: GUESS (high) */, cons
             const __m128 toPrev = _mm_sub_ps(points[current], points[previous]);
             const __m128 toNext = _mm_sub_ps(points[current], points[next]);
             ReserveOne(hullPlanes);
-            __m128* plane = &hullPlanes->data[hullPlanes->size];
+            __m128* plane = &((__m128 *)hullPlanes->data)[hullPlanes->size];
             hullPlanes->size++;
             const __m128 axis = previous != next ? CrossBA(toNext, toPrev) : *normal;
             const __m128 planeN = CrossBA(axis, toPrev);
@@ -202,9 +195,9 @@ extern "C" void sub_14111ee30(const __m128* normal /* src: GUESS (high) */, cons
     const __m128 toLast = _mm_sub_ps(points[next], points[current]);
     const __m128 toFirst = _mm_sub_ps(points[next], points[firstEdgeEnd]);
     ReserveOne(hullPlanes);
-    __m128* plane = &hullPlanes->data[hullPlanes->size];
+    __m128* plane = &((__m128 *)hullPlanes->data)[hullPlanes->size];
     hullPlanes->size++;
-    const __m128 planeN = Cross(toLast, hullPlanes->data[0]);
+    const __m128 planeN = Cross(toLast, ((__m128 *)hullPlanes->data)[0]);
     *plane = planeN;
     FinishPlane(plane, planeN, toFirst, &points[next]);
 

@@ -40,7 +40,7 @@ struct HashTable {
 }
 
 // sub_140216360  name: BGSSceneInfo::TextureUse::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSShaderProperty::ForEachVisitor; 2 of 2 other sourced functions in this slot have the name)
-// sub_140216360: BSShaderProperty::ForEachVisitor scalar deleting dtor (vptr store, optional free)
+// sub_140216360: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSceneInfo__TextureUse* BGSSceneInfo__TextureUse::Destruct_140216360(char flags /* src: GUESS (medium) */) {
     SKD_FN(140216360);
     *((void**)this) = BSShaderProperty_ForEachVisitor_vftable;  // reset vptr to the visitor's vtable

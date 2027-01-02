@@ -78,7 +78,6 @@ struct Opaque_140eb9f30_sizes_140eb9f30;
 extern "C" unsigned CompressedArchiveFile_StandardReadF(void*, void*, unsigned long long, void*);
 
 // sub_140eb9da0  name: CompressedArchiveFile::~CompressedArchiveFile  // src: FO4_PDB (order: between 140eb99d0 and 140eba3b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 165, here 180)
-// CompressedArchiveFile dtor: reset vtable, release members at +0x190/+0x198, tail-call base dtor.
 void CompressedArchiveFile::Destruct() {
     SKD_FN(140eb9da0);
     *(void**)this = CompressedArchiveFile_vftable;

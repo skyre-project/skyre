@@ -2,6 +2,7 @@
 // Layout: types/SkyrimScript___A0xc56ccd02__CastFunctor.h
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "types/Actor.h"
 #include "types/MagicCaster.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MagicItem.h"
@@ -35,31 +36,12 @@ static_assert(sizeof(Struct_140a32d70_newPtr) == 0xC, "Struct_140a32d70_newPtr l
 }
 
 namespace {
-// Struct_140a32d70_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a32d70_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a32d70_oldPtr) == 0x10, "Struct_140a32d70_oldPtr layout");
-}
-
-namespace {
 // Struct_140a329d0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a329d0_vtbl {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140a329d0_vtbl) == 0x18, "Struct_140a329d0_vtbl layout");
-}
-
-namespace {
-// Struct_140a32c80_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a32c80_refPtr {
-    unsigned char _pad_0[0x14];
-    unsigned int refValue;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140a32c80_refPtr) == 0x18, "Struct_140a32c80_refPtr layout");
 }
 
 // Opaque_140a329d0_blame: an object the code only passes on; src: SHAPE (class not known)
@@ -204,12 +186,12 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::IsValidFor(SaveStorageWrap
     if (child)
         level = child->formID;
     bool passedChecks = firstOk && GameScript_WriteFormIDToSave(target, level) && SkyrimScript_SaveObjectReferenceHandle(target, (int*)&this->casterHandle[0]) && SkyrimScript_SaveObjectReferenceHandle(target, (int*)&this->targetHandle[0]);  // src: GUESS (medium)
-    Struct_140a32c80_refPtr* refPtr = 0;  // src: GUESS (medium)
+    Actor* refPtr = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->blameActorHandle, (char**)&refPtr);
     hold.p = (char*)refPtr;
     unsigned refValue = 0;  // src: GUESS (low)
     if (refPtr)
-        refValue = refPtr->refValue;
+        refValue = refPtr->formID;
     bool finalOk = passedChecks && GameScript_WriteFormIDToSave(target, refValue);  // src: GUESS (medium)
     return (unsigned int)(bool)(finalOk);
 }
@@ -222,7 +204,7 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::Load(void** stream /* src:
     unsigned char result;  // src: GUESS (medium)
     TESForm* linkedForm;  // src: GUESS (medium)
     TESForm* targetForm;  // src: GUESS (medium)
-    Struct_140a32d70_oldPtr* oldPtr;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldPtr;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newPtr;  // src: GUESS (medium)
     char ok;  // src: GUESS (medium)
 
@@ -259,20 +241,19 @@ L14:
     goto L15;
 L16:
     // swap in the new refcounted debug interface, releasing the old one
-    oldPtr = (Struct_140a32d70_oldPtr*)this->vm;
+    oldPtr = (BSScript__IVirtualMachine*)this->vm;
     newPtr = GameVM_pInstance->impl;
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
         this->vm = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, 0xFFFFFFFF) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return (unsigned int)(unsigned char)(result);
 }
 
 // sub_140a33630  name: SkyrimScript::`anonymous namespace'::CastFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
-// sub_140a33630: release refcounted member at +0x28, base dtor, conditional delete (size 0x30); returns this.
 SkyrimScript___A0xc56ccd02__CastFunctor* SkyrimScript___A0xc56ccd02__CastFunctor::Destruct_140a33630(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a33630);
     // member at slot 5 (+0x28) is a refcounted object; drop one reference

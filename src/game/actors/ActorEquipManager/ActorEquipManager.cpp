@@ -1,6 +1,9 @@
 // ActorEquipManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActorEquipManager.h
 #include "types/ActorEquipManager.h"
+#include "msvc_std.h"
+#include "types/_nested.h"
+#include "types/TESObjectWEAP.h"
 #include "types/ActorEquipManager.h"
 #include "types/Struct_1406c93b0.h"
 #include "types/Actor.h"
@@ -57,14 +60,6 @@ struct Tmp {
     bool f;
 };
 extern "C" void ActorEquipManager_EquipMagicItem(ActorEquipManager*, Actor*, TESForm*, Tmp*);  // 1406dec80
-namespace {
-// Struct_1406dc610_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406dc610_form {
-    unsigned char _pad_0[0x198];
-    unsigned short weaponFlags;  // 198  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406dc610_form) == 0x19A, "Struct_1406dc610_form layout");
-}
 namespace {
 // Struct_1406dc610_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406dc610_e {
@@ -162,23 +157,6 @@ struct Struct_1406dcfc0_unk00 {
     long long unk680;  // 680
 };
 static_assert(sizeof(Struct_1406dcfc0_unk00) == 0x688, "Struct_1406dcfc0_unk00 layout");
-}
-namespace {
-// Struct_1406dcfc0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406dcfc0_tlsSlot {
-    Struct_1406dcfc0_unk00* threadData;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406dcfc0_tlsSlot) == 0x8, "Struct_1406dcfc0_tlsSlot layout");
-}
-namespace {
-// Struct_1406dcfc0_recordArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406dcfc0_recordArray {
-    Struct_1406dcfc0_unk00_el* records;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406dcfc0_recordArray) == 0x18, "Struct_1406dcfc0_recordArray layout");
 }
 extern "C" long long BGSEquipType_GetFormAsEquipType(long long param_1);  // 1401d7310
 extern "C" unsigned DAT_14369a278;
@@ -342,7 +320,7 @@ void ActorEquipManager::EquipSummonedWeapon(Actor* actor /* src: GUESS (high) */
                         e->extraList = (long long)extra;
                     }
                 }
-            } else if (form && (form->formType != 0x29 || !((((Struct_1406dc610_form*)form)->weaponFlags >> 0xd) & 1))) {
+            } else if (form && (form->formType != 0x29 || !((((TESObjectWEAP*)form)->weaponData.flags2 >> 0xd) & 1))) {
                 InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)actor);  // src: GUESS (medium) (actor inventory)
                 InventoryEntryData* entry = (InventoryEntryData*)inv->GetObjectInList(form, 1, 0);  // src: GUESS (medium) (inventory entry for form)
                 if (entry) {
@@ -520,20 +498,20 @@ void ActorEquipManager::UnequipSlot(Actor* actor /* src: GUESS (medium) */, BGSE
 void ActorEquipManager::UnequipSummonedWeapon(Actor* actorHandle /* src: GUESS (low) */, void* recordArray__p) {
     SKD_FN(1406dcfc0);
     ActorEquipManager* equipManager /* src: GUESS (low) */ = (ActorEquipManager*)this;
-    Struct_1406dcfc0_recordArray* recordArray /* src: GUESS (medium) */ = (Struct_1406dcfc0_recordArray*)recordArray__p;
+    clib::BSTArray<void>* recordArray /* src: GUESS (medium) */ = (clib::BSTArray<void>*)recordArray__p;
     if (actorHandle) {
         long long* cursor = 0;  // src: GUESS (medium)
-        if (recordArray->count)
-            cursor = (long long*)recordArray->records;
-        Struct_1406dcfc0_tlsSlot* tlsSlot = (Struct_1406dcfc0_tlsSlot*)((char*)__readgsqword(0x58) + 8 * (unsigned long long)g_tls_index);  // src: GUESS (medium)
+        if (recordArray->size)
+            cursor = (long long*)recordArray->data;
+        msvc::String* tlsSlot = (msvc::String*)((char*)__readgsqword(0x58) + 8 * (unsigned long long)g_tls_index);  // src: GUESS (medium)
         for (;;) {
-            unsigned long long count = recordArray->count;  // src: GUESS (medium)
-            long long* end = count ? (long long*)(recordArray->records)[count].unk00 : 0;  // src: GUESS (medium)
+            unsigned long long count = recordArray->size;  // src: GUESS (medium)
+            long long* end = count ? (long long*)(((Struct_1406dcfc0_unk00_el *)recordArray->data))[count].unk00 : 0;  // src: GUESS (medium)
             if (cursor == end)
                 return;
             BGSEquipType* resolved = (BGSEquipType*)BGSEquipType_GetFormAsEquipType(*cursor);  // src: GUESS (low)
             BGSEquipSlot* keyValue = (BGSEquipSlot*)(resolved ? (long long)resolved->GetEquipSlot() : 0);  // src: GUESS (low)
-            BGSEquipSlot* cachedObj = (BGSEquipSlot*)(tlsSlot->threadData)->unk680;  // src: GUESS (low)
+            BGSEquipSlot* cachedObj = (BGSEquipSlot*)(((Struct_1406dcfc0_unk00 *)tlsSlot->heapChars))->unk680;  // src: GUESS (low)
             if (cachedObj && cachedObj->CheckForSlotConflict(keyValue)) {
                 cursor += 3;  // one 0x18-byte record = 3 qwords
                 continue;

@@ -10,6 +10,8 @@
 //   anything else -> shared default object.
 // *out is always overwritten with a counted reference (old one released).
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
 #include "types/GASEnvironment.h"
 
 namespace {
@@ -41,15 +43,6 @@ static_assert(sizeof(Struct_140d0ead0_unk08) == 0x28, "Struct_140d0ead0_unk08 la
 }
 
 namespace {
-// Struct_140d0ead0_o: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d0ead0_o {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0ead0_o) == 0x14, "Struct_140d0ead0_o layout");
-}
-
-namespace {
 // Struct_140d0ead0_meta: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0ead0_meta {
     unsigned char _pad_0[0x8];
@@ -57,15 +50,6 @@ struct Struct_140d0ead0_meta {
     long long localFrame;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0ead0_meta) == 0x18, "Struct_140d0ead0_meta layout");
-}
-
-namespace {
-// Struct_140d0ead0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d0ead0_b {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0ead0_b) == 0x14, "Struct_140d0ead0_b layout");
 }
 
 namespace {
@@ -189,14 +173,14 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, GASEnviron
                 *rc -= 1;
                 if (*rc == 0) GASStringNode_ReleaseNode(s);
             } else {
-                Struct_140d0ead0_o* o;
+                GASStringNode* o;
                 if ((char)v->T == 7 && (long long)v->payload != 0) {
                     long long* pp = GASValue_GetCharacterNamePath((char*)v, (long long)ctx);
-                    o = (Struct_140d0ead0_o*)*pp;
+                    o = (GASStringNode*)*pp;
                 } else {
-                    o = (Struct_140d0ead0_o*)((Struct_140d0ead0_pool*)(*pool))->objectString;
+                    o = (GASStringNode*)((Struct_140d0ead0_pool*)(*pool))->objectString;
                 }
-                o->refCount += 1;
+                o->RefCount += 1;
                 unsigned* rc = (unsigned*)((long long)out->__vftable + 0x10);
                 *rc -= 1;
                 if (*rc == 0) GASStringNode_ReleaseNode(out->__vftable);
@@ -268,8 +252,8 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, GASEnviron
                     GRefCountBaseGC_323_ReleaseInternal(tmp.a);
                 }
                 tmp.a = 0;
-                if ((tmp.fl & 1) == 0 && tmp.b != 0 && (((Struct_140d0ead0_b*)tmp.b)->refCount & 0x3ffffffu) != 0) {
-                    ((Struct_140d0ead0_b*)tmp.b)->refCount -= 1;
+                if ((tmp.fl & 1) == 0 && tmp.b != 0 && (((GRefCountBaseGC_323*)tmp.b)->RefCount & 0x3ffffffu) != 0) {
+                    ((GRefCountBaseGC_323*)tmp.b)->RefCount -= 1;
                     GRefCountBaseGC_323_ReleaseInternal((void*)tmp.b);
                 }
                 if (sub[0] >= 5) {
@@ -278,8 +262,8 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, GASEnviron
                     goto done;
                 }
             } else {
-                Struct_140d0ead0_o* o = (Struct_140d0ead0_o*)((Struct_140d0ead0_pool*)(*pool))->recursionString;
-                o->refCount += 1;
+                GASStringNode* o = (GASStringNode*)((Struct_140d0ead0_pool*)(*pool))->recursionString;
+                o->RefCount += 1;
                 unsigned* rc = (unsigned*)((long long)out->__vftable + 0x10);
                 *rc -= 1;
                 if (*rc == 0) GASStringNode_ReleaseNode(out->__vftable);

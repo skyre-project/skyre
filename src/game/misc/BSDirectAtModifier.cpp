@@ -1,6 +1,9 @@
 // BSDirectAtModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDirectAtModifier.h
 #include "types/BSIDirectAtModifierSingleton.h"
+#include "types/hkaSkeleton.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkbCharacterSetup.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/BSDirectAtModifier.h"
@@ -9,14 +12,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/hkbCharacter.h"
-
-namespace {
-// Struct_140bb6830_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140bb6830_x50 {
-    unsigned char _pad_0[0x20];
-    long long animationSkeleton;  // 20  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_140bb6830_traceCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,9 +34,6 @@ struct Struct_140bb6830_traceCursor2 {
 };
 static_assert(sizeof(Struct_140bb6830_traceCursor2) == 0x18, "Struct_140bb6830_traceCursor2 layout");
 }
-
-// Opaque_140bb6790_graph: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140bb6790_graph;
 
 namespace {
 // Struct_140bb6740_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -70,16 +62,6 @@ struct Struct_140bb6790_obj {
 static_assert(sizeof(Struct_140bb6790_obj) == 0x58, "Struct_140bb6790_obj layout");
 }
 
-namespace {
-// Struct_140bb6830_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140bb6830_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long traceCursor;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long cursorEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140bb6830_result) == 0x20, "Struct_140bb6830_result layout");
-}
 extern "C" char* hkStringPtr_ctor_a77c0(char* subobject /* src: GUESS (low) */);  // 140aa77c0
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a03eb8[];
@@ -105,7 +87,6 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" char* hkStringPtr_ctor_a76c0(void* a);  // 140aa76c0
 
 // sub_140bb6680  name: BSDirectAtModifier::BSDirectAtModifier  // src: LE_MAP (??0BSDirectAtModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 7.5)
-// sub_140bb6680: BSDirectAtModifier ctor (hkbNode base), returns this
 BSDirectAtModifier* BSDirectAtModifier::Construct() {
     SKD_FN(140bb6680);
     BSDirectAtModifier* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> BSDirectAtModifier)
@@ -143,7 +124,7 @@ void BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, float ti
     if (BSIDirectAtModifierSingleton_pInstanceS)
         ((BSIDirectAtModifierSingleton*)BSIDirectAtModifierSingleton_pInstanceS)->GetTargetInfoImpl((hkbContext*)context, &this->hasTarget, (uint8_t*)&this->directAtTargetLocation, this->userInfo);
     Struct_140bb6790_obj* character = (Struct_140bb6790_obj*)*context;  // src: GUESS (low)
-    Opaque_140bb6790_graph* graph = (Opaque_140bb6790_graph*)character->setup->unk20;  // src: GUESS (medium)
+    hkaSkeleton* graph = (hkaSkeleton*)character->setup->unk20;  // src: GUESS (medium)
     if (graph) {
         short to = this->startBoneIndex;  // src: GUESS (medium)
         short from = this->endBoneIndex;  // src: GUESS (medium)
@@ -156,25 +137,25 @@ void BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, float ti
 // locals: src: GUESS (confidence: low) (named from their use)
 void* BSDirectAtModifier::modify(__int64* ctx /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */) {
     SKD_FN(140bb6830);
-    Struct_140bb6830_result* tlsData = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
-    Struct_140bb6830_traceCursor* traceCursor = (Struct_140bb6830_traceCursor*)tlsData->traceCursor;  // src: GUESS (medium)
-    if ((unsigned __int64)traceCursor < tlsData->cursorEnd) {
+    hkMonitorStream* tlsData = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
+    Struct_140bb6830_traceCursor* traceCursor = (Struct_140bb6830_traceCursor*)tlsData->end;  // src: GUESS (medium)
+    if ((unsigned __int64)traceCursor < ((unsigned long long)tlsData->capacityMinusPadding)) {
         traceCursor->timerName = str_TtBSDirectAtModifier;
         unsigned __int64 tsc = __rdtsc();  // src: GUESS (medium)
         traceCursor->tsc = tsc;
-        tlsData->traceCursor = (unsigned long long)&traceCursor->unk10;
+        tlsData->end = (char *)(unsigned long long)&traceCursor->unk10;
     }
     __int64 worldTransform = *(__int64*)&((hkbCharacter*)(*ctx))->worldFromModel;  // src: GUESS (low)
-    __int64 field50Ptr = ((Struct_140bb6830_x50*)(*(__int64*)&((hkbCharacter*)(*ctx))->setup))->animationSkeleton;  // src: GUESS (low)
+    __int64 field50Ptr = (long long)((hkbCharacter*)(*ctx))->setup->animationSkeleton;  // src: GUESS (low)
     __int64 ctxResult = hkbContext_getWorldUpWS(ctx);  // src: GUESS (low)
     BSDirectAtModifierUtils_modifyInternal((long long)this, field50Ptr, worldTransform, ctxResult, extra);
-    Struct_140bb6830_result* result = (Struct_140bb6830_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bb6830_traceCursor2* traceCursor2 = (Struct_140bb6830_traceCursor2*)result->traceCursor;  // src: GUESS (medium)
-    if ((unsigned __int64)traceCursor2 < result->cursorEnd) {
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140bb6830_traceCursor2* traceCursor2 = (Struct_140bb6830_traceCursor2*)result->end;  // src: GUESS (medium)
+    if ((unsigned __int64)traceCursor2 < ((unsigned long long)result->capacityMinusPadding)) {
         traceCursor2->timerName = str_Et;
         unsigned __int64 tscEnd = __rdtsc();  // src: GUESS (medium)
         traceCursor2->tscEnd = tscEnd;
-        result->traceCursor = (unsigned long long)&traceCursor2->unk10;
+        result->end = (char *)(unsigned long long)&traceCursor2->unk10;
     }
     return result;
 }

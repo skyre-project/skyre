@@ -42,14 +42,6 @@ struct Struct_1401f4700_unk10_el {
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
-// Struct_1401f4700_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401f4700_a1 {
-    unsigned char _pad_0[0x40];
-    unsigned char lock[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f4700_a1) == 0x48, "Struct_1401f4700_a1 layout");
-}
-namespace {
 // Struct_1401f4700_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f4700_e {
     unsigned char _pad_0[0x8];
@@ -66,19 +58,6 @@ struct Struct_1401f4700_nw {
     int unk08;                          // 08
 };
 static_assert(sizeof(Struct_1401f4700_nw) == 0xC, "Struct_1401f4700_nw layout");
-}
-namespace {
-// Struct_1401f4700_subMap: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401f4700_subMap {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned int freeCount;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* sentinel;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    char* entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401f4700_subMap) == 0x30, "Struct_1401f4700_subMap layout");
 }
 namespace {
 // Struct_1401f4700_subEntries: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -99,30 +78,6 @@ struct Struct_1401f4700_a2 {
     unsigned long long soundName;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4700_a2) == 0x20, "Struct_1401f4700_a2 layout");
-}
-namespace {
-// Struct_1401f4700_m: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f4700_m {
-    unsigned char _pad_0[0xC];
-    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
-    unsigned int unk14;                 // 14
-    void* sentinel;                        // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401f4700_m) == 0x30, "Struct_1401f4700_m layout");
-}
-namespace {
-// Struct_1401f4700_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f4700_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (medium)
-    unsigned int freeIndex;                 // 0C  src: GUESS (low)
-    unsigned char _pad_10[0x10];
-    void* subEntries;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401f4700_table) == 0x28, "Struct_1401f4700_table layout");
 }
 namespace {
 struct Obj140ccb320;
@@ -344,7 +299,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             }
 
             if (descriptor && BGSAudio_SoundDistanceTest(descriptor, (float*)(ref.p + 0x54))) {
-                LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->lock);
+                LockGuard lg((volatile unsigned long*)this->lock);
                 unsigned int hash;
                 BSCRC32_CRC_4Bytes(&hash, formId);
                 char* entries = ((char*)this->soundMapsByFormID.entries);
@@ -365,12 +320,12 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                     }
                 }
                 {
-                    Struct_1401f4700_m* m = (Struct_1401f4700_m*)MemoryManager_Allocate_0b9f0(0x30);
+                    clib::BSTScatterTable* m = (clib::BSTScatterTable*)MemoryManager_Allocate_0b9f0(0x30);
                     subMap = (char*)m;
                     sceneRoot = m;
                     if (m) {
                         (*(unsigned long long*)&m->capacity) = 0;
-                        m->unk14 = 0;
+                        m->good = 0;
                         m->sentinel = g_BGSAnimSoundStateManager_ProcessEvent_data;
                         m->entries = 0;
                     } else {
@@ -413,7 +368,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
     if (cmd == g_strSoundStop) {
         bool found = false;
         {
-            LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->lock);
+            LockGuard lg((volatile unsigned long*)this->lock);
             unsigned int hash;
             BSCRC32_CRC_4Bytes(&hash, formId);
             char* entries = ((char*)this->soundMapsByFormID.entries);
@@ -439,9 +394,9 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
         }
     } else if (cmd == g_strSoundRelease) {
         bool found = false;
-        Struct_1401f4700_subMap* subMap = nullptr;
+        clib::BSTScatterTable* subMap = nullptr;
         {
-            LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->lock);
+            LockGuard lg((volatile unsigned long*)this->lock);
             unsigned int hash;
             BSCRC32_CRC_4Bytes(&hash, formId);
             char* entries = ((char*)this->soundMapsByFormID.entries);
@@ -450,7 +405,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                 if (e->next != 0) {
                     do {
                         if (*(unsigned int*)e == formId) {
-                            subMap = (Struct_1401f4700_subMap*)e->subMap;
+                            subMap = (clib::BSTScatterTable*)e->subMap;
                             formSoundMap = (unsigned long long)subMap;
                             if (HashMap_Find((char*)subMap, &event->soundName, &handle)) {
                                 found = true;
@@ -466,7 +421,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             BSSoundHandle_NonForwardingRelease((int*)handle);
             unsigned int hash;
             BSCRC32_CRC_8Bytes(&hash, event->soundName);
-            char* entries = subMap->entries;
+            char* entries = (char *)subMap->entries;
             if (entries) {
                 Struct_1401f4700_e* e = &((Struct_1401f4700_e*)entries)[(hash & (subMap->capacity - 1))];
                 if (e->next != 0) {
@@ -499,7 +454,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                         }
                         ((Struct_1401f4700_next*)next)->next = 0;
                     }
-                    ++subMap->freeCount;
+                    ++subMap->free;
                 }
             }
         done_remove_single:
@@ -508,7 +463,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             }
         }
     } else if (cmd == g_strSoundAnimationEnd) {
-        LockGuard lg((volatile unsigned long*)((Struct_1401f4700_a1*)this)->lock);
+        LockGuard lg((volatile unsigned long*)this->lock);
         unsigned int hash;
         BSCRC32_CRC_4Bytes(&hash, formId);
         char* entries = ((char*)this->soundMapsByFormID.entries);
@@ -519,8 +474,8 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                     if (*(unsigned int*)e == formId) {
                         char* subMap = e->subMap;
                         formSoundMap = (unsigned long long)subMap;
-                        Struct_1401f4700_table* table = (Struct_1401f4700_table*)(subMap + 8);
-                        Struct_1401f4700_subEntries* subEntries = (Struct_1401f4700_subEntries*)table->subEntries;
+                        clib::BSTScatterTableBody* table = (clib::BSTScatterTableBody*)(subMap + 8);
+                        Struct_1401f4700_subEntries* subEntries = (Struct_1401f4700_subEntries*)table->entries;
                         unsigned int cap;
                         if (subEntries) {
                             cap = table->capacity;
@@ -544,8 +499,8 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                             table->capacity = 0;
                             cap = 0;
                         }
-                        table->freeCount = cap;
-                        table->freeIndex = cap;
+                        table->free = cap;
+                        table->good = cap;
 
                         unsigned int hash2;
                         BSCRC32_CRC_4Bytes(&hash2, formId);

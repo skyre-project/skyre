@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/BSPlatform__BSUserContent.h"
 
 namespace {
 // Struct_1412c1440_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -12,26 +13,6 @@ struct Struct_1412c1440_a1_3 {
     unsigned char count[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c1440_a1_3) == 0x90, "Struct_1412c1440_a1_3 layout");
-}
-
-namespace {
-// Struct_1412c1440_a2_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412c1440_a2_3 {
-    unsigned char _pad_0[0x180];
-    unsigned char unk180[0x8];          // 180  src: SHAPE (embedded object: address only)
-    unsigned char unk188[0x8];          // 188  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1412c1440_a2_3) == 0x190, "Struct_1412c1440_a2_3 layout");
-}
-
-namespace {
-// Struct_1412c1440_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412c1440_a2_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char name[0xC8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char contentId[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412c1440_a2_2) == 0xD8, "Struct_1412c1440_a2_2 layout");
 }
 
 namespace {
@@ -109,13 +90,13 @@ struct SubItem {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* list /* src: GUESS (medium) */, Struct_1412c1440_a2_2* item /* src: GUESS (medium) */) {
+extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* list /* src: GUESS (medium) */, BSPlatform__BSUserContent* item /* src: GUESS (medium) */) {
     unsigned int index = 0;
     unsigned int i = 0;
     unsigned int count = *(unsigned int*)&(*(unsigned char(*)[8])((Struct_1412c1440_a1_3*)list)->count);
     if (count) {
         for (;;) {
-            SubItem candidate(*reinterpret_cast<const SubItem*>((char*)item->contentId));
+            SubItem candidate(*reinterpret_cast<const SubItem*>((char*)&item->contentId));
             const SubItem* elem = reinterpret_cast<const SubItem*>(
                 *reinterpret_cast<char**>((char*)list->items) + 0x2A8ULL * i + 0xD0);
             SubItem existing(*elem);
@@ -137,8 +118,8 @@ extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* list /* src: GUESS (medium)
 
     switch (*(int*)&(*(unsigned char(*)[56])((Struct_1412c1440_a1_3*)list)->sortMode)) {
     case 1: {
-        const char* target = *reinterpret_cast<const char**>((char*)item->name)
-                                 ? *reinterpret_cast<const char**>((char*)item->name)
+        const char* target = *reinterpret_cast<const char**>((char*)&item->title)
+                                 ? *reinterpret_cast<const char**>((char*)&item->title)
                                  : str_Empty_19;
         if (count) {
             char* base = *reinterpret_cast<char**>((char*)list->items);
@@ -160,7 +141,7 @@ extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* list /* src: GUESS (medium)
     case 2:
         if (count) {
             char* base = *reinterpret_cast<char**>((char*)list->items);
-            const char* raw_target = *reinterpret_cast<const char**>((char*)item->name);
+            const char* raw_target = *reinterpret_cast<const char**>((char*)&item->title);
             for (;;) {
                 const char* target = raw_target ? raw_target : str_Empty_19;
                 const char* cur = *reinterpret_cast<const char**>(base + 0x2A8ULL * index + 8)
@@ -179,7 +160,7 @@ extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* list /* src: GUESS (medium)
     case 3:
         if (count) {
             char* base = *reinterpret_cast<char**>((char*)list->items);
-            int64_t target = *(int64_t*)&(*(unsigned char(*)[8])((Struct_1412c1440_a2_3*)item)->unk188);
+            int64_t target = *(int64_t*)&(*(unsigned char(*)[8])&item->publishTime);
             for (;;) {
                 if (*reinterpret_cast<int64_t*>(base + 0x2A8ULL * index + 0x188) < target) {
                     BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&list->items)), index, item);
@@ -194,7 +175,7 @@ extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* list /* src: GUESS (medium)
     case 4:
         if (count) {
             char* base = *reinterpret_cast<char**>((char*)list->items);
-            int64_t target = *(int64_t*)&(*(unsigned char(*)[8])((Struct_1412c1440_a2_3*)item)->unk180);
+            int64_t target = *(int64_t*)&(*(unsigned char(*)[8])&item->updateTime);
             for (;;) {
                 if (*reinterpret_cast<int64_t*>(base + 0x2A8ULL * index + 0x180) < target) {
                     BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&list->items)), index, item);

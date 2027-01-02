@@ -275,14 +275,6 @@ struct ExtraTextDisplayDataT : BSExtraData {
     ExtraTextDisplayDataT(void* pa, void* pb, int pc)
         : BSExtraData(ExtraTextDisplayData_vftable), name(0), a(pa), b(pb), c(pc), scale(1.0f), flags(0) {}
 };
-namespace {
-// Struct_1401665f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401665f0_p {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401665f0_p) == 0x48, "Struct_1401665f0_p layout");
-}
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;
 struct HNode {
@@ -293,15 +285,6 @@ struct ExtraDroppedItemListT : BSExtraData {
     HNode list;
 };
 extern "C" void BSSimpleList_Clear_7f760(HNode* n, void* a, Opaque_14017f760_arg* b);
-namespace {
-// Struct_1401667d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401667d0_p {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401667d0_p) == 0x48, "Struct_1401667d0_p layout");
-}
-
 // sub_140156a90  name: BaseExtraList::RemoveAll  // src: FO4_PDB (order: between 140156960 and 140157020; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 202, here 289)
 // sub_140156a90 -- BaseExtraList teardown: under alloc-tag 0x61 bump the global + per-thread extra-data epochs, flush this
 // thread's lookup cache if it caches `list`, then either drop (destroy==0) or delete (destroy!=0) the singly linked
@@ -444,7 +427,7 @@ unsigned long long BaseExtraList::sub_140173ee0() {
 }
 
 // sub_14017c090  name: BaseExtraList::__vecDelDtor  // src: GUESS (confidence: high) (scalar deleting dtor, vtbl slot 0)
-// Scalar deleting dtor: base dtor, then sized delete (0x18) when flag bit 0 is set; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BaseExtraList* BaseExtraList::Destruct_14017c090(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14017c090);
     this->Destruct();
@@ -492,7 +475,7 @@ void BaseExtraList::GetDroppedItemRef(void* out__p) {
             RefrPtr ref;  // src: GUESS (medium) -- handle resolved from n
             ((bool (*)(const HNode* handle, RefrPtr* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(n, &ref);
             if (ref.p) {
-                Struct_1401665f0_base* base = (Struct_1401665f0_base*)((Struct_1401665f0_p*)ref.p)->baseObject;  // src: GUESS (medium) -- base object of the ref
+                Struct_1401665f0_base* base = (Struct_1401665f0_base*)((TESObjectREFR*)ref.p)->data.objectReference;  // src: GUESS (medium) -- base object of the ref
                 if (base && base->formType == 0x29 && base->weaponType != 8 && !((base->weaponFlags >> 7) & 1))
                     result = ref;
                 n = n->next;
@@ -531,7 +514,7 @@ void BaseExtraList::GetFirstValidDroppedItem(void* out__p) {
             ((bool (*)(const HNode* handle, RefrPtr* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(node, &ref);
             if (ref.p) {
                 // ref+0x40 is the base object pointer (TESObjectREFR::data), type byte at +0x1a
-                Struct_1401667d0_baseObj* baseObj = (Struct_1401667d0_baseObj*)((Struct_1401667d0_p*)ref.p)->baseObject;  // src: GUESS (medium)
+                Struct_1401667d0_baseObj* baseObj = (Struct_1401667d0_baseObj*)((TESObjectREFR*)ref.p)->data.objectReference;  // src: GUESS (medium)
                 unsigned char baseType = baseObj->baseType;  // src: GUESS (medium)
                 if (baseType == 0x1a || baseType == 0x1f || (baseType == 0x29 && baseObj->weaponType == 8))
                     found = ref;

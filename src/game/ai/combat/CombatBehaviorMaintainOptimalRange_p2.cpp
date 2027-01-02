@@ -2,6 +2,9 @@
 // Layout: types/CombatBehaviorMaintainOptimalRange.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatBehaviorMaintainOptimalRange.cpp.
 #include "types/CombatBehaviorMaintainOptimalRange.h"
+#include "types/TESObjectREFR.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatPath.h"
 #include "types/NiRefObject.h"
 #include <windows.h>
 #include <intrin.h>
@@ -17,46 +20,12 @@ struct Struct_RelRef_p {
 };
 }
 namespace {
-// Struct_1408c48e0_otherRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c48e0_otherRoot {
-    unsigned char _pad_0[0x54];
-    float position;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c48e0_otherRoot) == 0x58, "Struct_1408c48e0_otherRoot layout");
-}
-namespace {
-// Struct_1408c48e0_targetRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c48e0_targetRoot {
-    unsigned char _pad_0[0x54];
-    float position;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c48e0_targetRoot) == 0x58, "Struct_1408c48e0_targetRoot layout");
-}
-namespace {
-// Struct_1408c48e0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c48e0_actor {
-    unsigned char _pad_0[0x14];
-    unsigned int state;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c48e0_actor) == 0x18, "Struct_1408c48e0_actor layout");
-}
-namespace {
 // Struct_1408c48e0_combat_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408c48e0_combat::unk158; class not known)
 struct Struct_1408c48e0_combat_unk158 {
     unsigned char _pad_0[0x20];
     char* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408c48e0_combat_unk158) == 0x28, "Struct_1408c48e0_combat_unk158 layout");
-}
-namespace {
-// Struct_1408c48e0_combat: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c48e0_combat {
-    unsigned char _pad_0[0x158];
-    Struct_1408c48e0_combat_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c48e0_combat) == 0x160, "Struct_1408c48e0_combat layout");
-}
-namespace {
 }
 namespace {
 // Struct_1408c48e0_combatData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -104,7 +73,7 @@ char CombatBehaviorMaintainOptimalRange::Update() {
     // Throttle state: +0x8 = last update time, +0xc = interval (0.1s)
     CombatBehaviorMaintainOptimalRange* throttle = refHandle;  // src: GUESS (medium)
     CombatPath_Update((char*)refHandle->path);
-    Struct_1408c48e0_actor* actor = (Struct_1408c48e0_actor*)refHandle->path;  // src: GUESS (low)
+    CombatPath* actor = (CombatPath*)refHandle->path;  // src: GUESS (low)
     if ((unsigned)(actor->state - 1) > 2 || (targetChanged = CombatBehavior_CheckTargetChanged()) != 0) {
         CombatBehaviorThread_Ascend(*(char**)(((char**)__readgsqword(0x58))[*(unsigned*)g_tls_index] + 0x6a0));
     } else if ((*(float*)AITimer_fTimer - throttle->checkPathTimer.startTime) > throttle->checkPathTimer.targetTime) {
@@ -112,13 +81,13 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         RelRef targetGuard;  // src: GUESS (low)
         targetGuard.p = 0;
         ModuleTlsBlock* threadState = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[*(unsigned*)g_tls_index];  // src: GUESS (medium)
-        Struct_1408c48e0_combat* combat = (Struct_1408c48e0_combat*)threadState->currentThread;  // src: GUESS (low)
-        Struct_1408c48e0_combatData* combatData = (Struct_1408c48e0_combatData*)combat->controller->unk20;  // src: GUESS (low)
+        CombatBehaviorThread* combat = (CombatBehaviorThread*)threadState->currentThread;  // src: GUESS (low)
+        Struct_1408c48e0_combatData* combatData = (Struct_1408c48e0_combatData*)((Struct_1408c48e0_combat_unk158 *)combat->controller)->unk20;  // src: GUESS (low)
         char* targetObj = 0;  // src: GUESS (medium)
         unsigned targetHandle;  // src: GUESS (low)
-        Struct_1408c48e0_targetRoot* targetRoot;  // src: GUESS (low)
+        TESObjectREFR* targetRoot;  // src: GUESS (low)
         if (combatData->useActorPointers) {
-            targetRoot = (Struct_1408c48e0_targetRoot*)combatData->targetRoot;
+            targetRoot = (TESObjectREFR*)combatData->targetRoot;
             targetHandle = 0;
         } else {
             targetHandle = combatData->targetHandle;
@@ -129,16 +98,16 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         if (targetHandle) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleKeyCopyA, &targetObj);
             targetGuard.p = targetObj;
-            targetRoot = (Struct_1408c48e0_targetRoot*)targetObj;
-            combat = (Struct_1408c48e0_combat*)threadState->currentThread;
+            targetRoot = (TESObjectREFR*)targetObj;
+            combat = (CombatBehaviorThread*)threadState->currentThread;
         }
-        combatData = (Struct_1408c48e0_combatData*)combat->controller->unk20;
+        combatData = (Struct_1408c48e0_combatData*)((Struct_1408c48e0_combat_unk158 *)combat->controller)->unk20;
         RelRef otherGuard;  // src: GUESS (low)
         otherGuard.p = 0;
-        Struct_1408c48e0_otherRoot* otherRoot;  // src: GUESS (low)
+        TESObjectREFR* otherRoot;  // src: GUESS (low)
         unsigned otherHandle;  // src: GUESS (low)
         if (combatData->useActorPointers) {
-            otherRoot = (Struct_1408c48e0_otherRoot*)combatData->otherRoot;
+            otherRoot = (TESObjectREFR*)combatData->otherRoot;
             otherHandle = 0;
         } else {
             otherHandle = combatData->otherHandle;
@@ -150,12 +119,12 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         if (otherHandle) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherKey, &otherObj);
             otherGuard.p = otherObj;
-            otherRoot = (Struct_1408c48e0_otherRoot*)otherObj;
+            otherRoot = (TESObjectREFR*)otherObj;
         }
         float posBuf[14];  // src: GUESS (medium) position/velocity scratch
         BSPathingLocation_ctor_b65c0(posBuf);
         // Reposition only if the target check passes and the placement test fails
-        if (CombatPath_GetPathDestination((char*)refHandle->path, posBuf) && !CombatUtilities_CheckMovementAngle(&targetRoot->position, posBuf, &otherRoot->position, *(float*)fCombatMaintainOptimalDistanceMaxAngle * *(float*)kFloat_0p01745329)) {
+        if (CombatPath_GetPathDestination((char*)refHandle->path, posBuf) && !CombatUtilities_CheckMovementAngle(&targetRoot->data.location.x, posBuf, &otherRoot->data.location.x, *(float*)fCombatMaintainOptimalDistanceMaxAngle * *(float*)kFloat_0p01745329)) {
             CombatPath_Stop((long long*)refHandle->path);
             CombatBehaviorThread_Ascend((char*)threadState->currentThread);
         }

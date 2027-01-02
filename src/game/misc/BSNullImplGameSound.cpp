@@ -14,7 +14,6 @@ extern "C" float DAT_14331c460;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140cd6a20  name: BSNullImplGameSound::BSNullImplGameSound  // src: FO4_PDB (BSNullImplGameSound::BSNullImplGameSound, vtref sim 1.00)
-// sub_140cd6a20: BSNullImplGameSound-style ctor: base ctor, set vptr, init three float fields, return this.
 BSNullImplGameSound* BSNullImplGameSound::Construct_140cd6a20(Opaque_140cd6180_initArg* initArg /* src: GUESS (low) */) {
     SKD_FN(140cd6a20);
     this->Construct((unsigned int*)initArg);
@@ -39,7 +38,7 @@ char BSNullImplGameSound::Update() {
 }
 
 // sub_140cd6c10  name: BSNullImplGameSound::~BSNullImplGameSound  // src: GUESS (confidence: medium) (runs base cleanup, then frees 0xd8-byte self when flag bit 0 set, returns this)
-// sub_140cd6c10: scalar-deleting-style teardown; runs base cleanup, frees object (size 0xd8) if a2&1, returns this.
+// sub_140cd6c10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSNullImplGameSound* BSNullImplGameSound::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140cd6c10);
     this->Destruct();

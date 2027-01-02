@@ -10,16 +10,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" volatile long DAT_14331c620;
 extern "C" char DAT_1417fffb8[];
 namespace {
-// Struct_1404387f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404387f0_self {
-    unsigned char _pad_0[0x10];
-    void* morphData;                        // 10  src: GUESS (medium)
-    unsigned int unk18;                 // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1404387f0_self) == 0x20, "Struct_1404387f0_self layout");
-}
-namespace {
 // Struct_1404387f0_morphData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404387f0_morphData {
     unsigned char _pad_0[0x10];
@@ -37,7 +27,7 @@ extern "C" char* FffTriFileDataS_GetStatMorph(void* p, void* slot, unsigned int 
 extern "C" void BSFaceGenMorph_Apply(void* p, BSDynamicTriShape* dynamicTriShape, float a3);  // 140436ff0
 
 // sub_140438f80  name: BSFaceGenMorphDataHair::`scalar deleting destructor'  // src: LE_MAP (??_GBSFaceGenMorphDataHair@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenMorphDataHair; was: BSFaceGenMorphDataHair::~BSFaceGenMorphDataHair (src: FNV_XBOX_PDB))
-// NiRefObject scalar deleting dtor: set vptr, _InterlockedDecrement global, conditional free(this, 0x20), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140438f80);
     // Reset vptr to the base class vtable before releasing the shared refcount.
@@ -50,19 +40,18 @@ BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::DeletingDtor(unsigned int delete
 }
 
 // sub_1404387f0  name: BSFaceGenMorphDataHair::BSFaceGenMorphDataHair  // src: FO4_PDB (order: between 140436b90 and 140438e70; same size, bytes alike, no other candidate close; FO4 size 58, here 58)
-// sub_1404387f0: BSFaceGenMorphDataHair constructor
 BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::Construct_1404387f0(void* morphData__p) {
     SKD_FN(1404387f0);
     Struct_1404387f0_morphData* morphData = (Struct_1404387f0_morphData*)morphData__p;
     *(void**)this = vtbl_1417fffb8;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    ((Struct_1404387f0_self*)this)->morphData = morphData;
+    this->tri = (FffTriFileDataS*)morphData;
     *(void**)this = vtbl_1418c01e0;
     unsigned int val = 0xFF;
     if (morphData->morphCount > 0)
         val = 0;
-    ((Struct_1404387f0_self*)this)->unk18 = val;
+    this->hairMorphIndex = val;
     return this;
 }
 

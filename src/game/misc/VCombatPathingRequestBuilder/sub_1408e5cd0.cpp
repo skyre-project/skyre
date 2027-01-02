@@ -1,6 +1,7 @@
 // name: CombatPathingRequestBuilder::BuildPath  // src: FO4_PDB (order: between 1408e5be0 and 1408e5ef0; position, no other candidate close, 1 direct neighbour paired; FO4 size 307, here 332)
 // sub_1408e5cd0: refcounted cache lookup/insert keyed on *a2 with vtable dispatch; returns bool.
 #include "types/IPathBuilder.h"
+#include "engine_views.h"
 #include "types/BSPathingSolution.h"
 #include "types/CombatPathBuilderT.h"
 #include "types/CombatPathingRequest.h"
@@ -9,23 +10,6 @@
 #include "types/BSWin32TaskletManager.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1408e5cd0_heldRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408e5cd0_heldRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1408e5cd0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e5cd0_ref {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408e5cd0_ref) == 0xC, "Struct_1408e5cd0_ref layout");
-}
 
 namespace {
 // Struct_1408e5cd0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,14 +28,14 @@ extern "C" long long BSPathingSolution_CopyTo(void*, void*);  // 1411d9f40
 extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, Struct_1408e5cd0_key* key /* src: GUESS (medium) */, Struct_1408e5cd0_key* outValue /* src: GUESS (medium) */) {
     (void)unusedCtx;
     void* heldRef[3];  // src: GUESS (low) refcounted holder for the key object
-    Struct_1408e5cd0_ref* ref;  // src: GUESS (medium) key object with an extra reference
+    CountedObject* ref;  // src: GUESS (medium) key object with an extra reference
     heldRef[1] = (void*)(intptr_t)-2;
     BSWin32TaskletManager* threadState = BSTaskletManager_QInstance();  // src: GUESS (low) per-thread state object
     unsigned threadId = GetCurrentThreadId();  // src: GUESS (low)
     // Branch on the thread-state check: cached lookup path vs. uncached temporary path.
     if (threadState->IsTaskletThread(threadId)) {
         // Take a reference to the key so it stays alive across the cache lookup.
-        ref = (Struct_1408e5cd0_ref*)key->ref;
+        ref = (CountedObject*)key->ref;
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->refCount);
         BSPathManager* cacheMgr = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
@@ -65,11 +49,11 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
             entry = (CombatPathBuilderT*)((void* (*)(void*, void*))(*(const CombatPathingRequest_vtbl**)key->ref)->CreateBuilder)(key->ref, outValue);
             heldRef[0] = key->ref;
             if (heldRef[0])
-                _InterlockedIncrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->refCount[0]);
+                _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)heldRef[0])->refCount)[0]);
             BSPathManager* cacheMgr2 = (BSPathManager*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
             sub_1411f3dd0(cacheMgr2, heldRef, entry);
             void** refToRelease2 = (void**)heldRef[0];  // src: GUESS (medium) same object, released below
-            if (heldRef[0] && !_InterlockedDecrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->refCount[0]))
+            if (heldRef[0] && !_InterlockedDecrement((volatile long*)&((unsigned char*)&((CountedObject*)heldRef[0])->refCount)[0]))
                 ((PolymorphicObject*)refToRelease2)->DeletingDtor(1);
         }
         unsigned char found = ((unsigned char (*)(void*))(*(const IPathBuilder_vtbl**)entry)->BuildPath)(entry);  // src: GUESS (medium) bool result from entry

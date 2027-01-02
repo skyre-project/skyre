@@ -1,6 +1,10 @@
 // CombatBehaviorDodgeThreat: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorDodgeThreat.h
 #include "types/CombatBehaviorDodgeThreat.h"
+#include "types/CombatThreat.h"
+#include "types/CombatThreadContext.h"
+#include "types/CombatManager.h"
+#include "types/CombatController.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPathT.h"
 #include "types/Actor.h"
@@ -14,35 +18,12 @@
 #include "global_names.h"  // global names
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 namespace {
-struct Struct_14087e6b0_ctx;
-}
-namespace {
 // Struct_14087e6b0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087e6b0_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_14087e6b0_ctx* unk20;  // 20
+    CombatController* unk20;  // 20
 };
 static_assert(sizeof(Struct_14087e6b0_unk158) == 0x28, "Struct_14087e6b0_unk158 layout");
-}
-namespace {
-// Struct_14087e6b0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087e6b0_mgr {
-    unsigned char _pad_0[0x158];
-    Struct_14087e6b0_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14087e6b0_mgr) == 0x160, "Struct_14087e6b0_mgr layout");
-}
-namespace {
-// Struct_14087e6b0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14087e6b0_ctx {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14087e6b0_ctx) == 0xD8, "Struct_14087e6b0_ctx layout");
 }
 namespace {
 // Struct_14087e6b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -106,15 +87,6 @@ struct RefGuard {
 }
 struct BGSSaveGameBuffer;
 struct PathingStreamSaveGame;
-namespace {
-// Struct_14087ea10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087ea10_owner {
-    unsigned char _pad_0[0x10];
-    unsigned int threatId;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14087ea10_owner) == 0x18, "Struct_14087ea10_owner layout");
-}
 struct VObj;
 namespace {
 // Struct_14087ea10_scope_vtbl: the vtable of the scope helper's object as this function uses it (slot 0xC = save); src: SHAPE (class not known)
@@ -138,14 +110,6 @@ struct Scope {
 }
 struct BGSLoadGameBuffer;
 struct PathingStreamLoadGame;
-namespace {
-// Struct_14087eab0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087eab0_DAT_143254a78 {
-    unsigned char _pad_0[0x28];
-    void* threatMap;  // 28  src: GUESS (low) (field of CombatManager)
-};
-static_assert(sizeof(Struct_14087eab0_DAT_143254a78) == 0x30, "Struct_14087eab0_DAT_143254a78 layout");
-}
 // Opaque_14087eab0_cached: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14087eab0_cached;
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
@@ -174,37 +138,12 @@ struct Frame {
 
 }
 namespace {
-struct Struct_14087e8b0_node;
-}
-namespace {
 // Struct_14087e8b0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087e8b0_unk158 {
     unsigned char _pad_0[0x20];
-    Struct_14087e8b0_node* unk20;  // 20
+    CombatThreadContext* unk20;  // 20
 };
 static_assert(sizeof(Struct_14087e8b0_unk158) == 0x28, "Struct_14087e8b0_unk158 layout");
-}
-namespace {
-// Struct_14087e8b0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14087e8b0_ctx {
-    unsigned char _pad_0[0x148];
-    unsigned int status;  // 148  src: GUESS (medium)
-    unsigned char _pad_14C[0xC];
-    Struct_14087e8b0_unk158* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14087e8b0_ctx) == 0x160, "Struct_14087e8b0_ctx layout");
-}
-namespace {
-// Struct_14087e8b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14087e8b0_node {
-    unsigned char _pad_0[0x28];
-    unsigned int handleId;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (low) (field of CombatThreadContext)
-    unsigned char _pad_CC[0x4];
-    void* handlePtr;  // D0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14087e8b0_node) == 0xD8, "Struct_14087e8b0_node layout");
 }
 namespace {
 struct Self;
@@ -246,8 +185,8 @@ struct RefGuard_14087e8b0 {
 void CombatBehaviorDodgeThreat::Update() {
     SKD_FN(14087e6b0);
     CombatBehaviorDodgeThreat* detectState /* src: GUESS (low) */ = this;
-    Struct_14087e6b0_mgr* tls = (Struct_14087e6b0_mgr*)tls_currentThread;  // src: GUESS (medium)
-    Struct_14087e6b0_ctx* ctx = (tls->behaviorController)->unk20;  // src: GUESS (medium)
+    CombatBehaviorThread* tls = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
+    CombatController* ctx = (((Struct_14087e6b0_unk158 *)tls->controller))->unk20;  // src: GUESS (medium)
 
     Actor* target;  // src: GUESS (medium)
     unsigned h;  // src: GUESS (medium)
@@ -264,7 +203,7 @@ void CombatBehaviorDodgeThreat::Update() {
     target = (Actor*)hp.ptr;
 
     if (CombatUtilities_IsStaggeredOrRecoiling(target)) {
-        Struct_14087e6b0_mgr* mgr = (Struct_14087e6b0_mgr*)tls_currentThread;  // src: GUESS (medium)
+        CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)mgr, (char*)1);
         CombatBehaviorThread_Ascend((char*)mgr);
         return;
@@ -318,8 +257,8 @@ void CombatBehaviorDodgeThreat::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS
     CombatObject_Save(stream, (*(VObj**)&self->aimController));
     AITimer_SaveGame(((float*)&self->waitTimer), stream);
     AITimer_SaveGame(((float*)&self->checkThreatTimer), stream);
-    Struct_14087ea10_owner* owner = (*(Struct_14087ea10_owner**)&self->threat);  // src: GUESS (medium) optional handle whose count is written
-    unsigned count = owner ? owner->threatId : 0u;  // src: GUESS (medium) optional count, 0 when absent
+    CombatThreat* owner = (*(CombatThreat**)&self->threat);  // src: GUESS (medium) optional handle whose count is written
+    unsigned count = owner ? owner->threatID : 0u;  // src: GUESS (medium) optional count, 0 when absent
     BGSSaveGameBuffer_SaveFormID_39a80(stream, count, 0u);
     Scope scope((void*)stream);  // src: GUESS (medium) scoped helper, released on exit
     ((Struct_14087ea10_scope_vtbl*)scope.d[0])->unk60(scope.d, ((unsigned char*)&self->pathingRequest));
@@ -337,7 +276,7 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
     AITimer_LoadGame(&self->checkThreatTimer.startTime, src);
     int count = 0;  // src: GUESS (medium) out-param of sub_140637ab0
     src->ReadTag3(&count);
-    Opaque_14087eab0_cached* cached = (Opaque_14087eab0_cached*)CombatThreatMap_GetThreat(((Struct_14087eab0_DAT_143254a78*)pCombatManager)->threatMap, count);  // src: GUESS (low)
+    Opaque_14087eab0_cached* cached = (Opaque_14087eab0_cached*)CombatThreatMap_GetThreat(((CombatManager*)pCombatManager)->threatMap, count);  // src: GUESS (low)
     setRc((char*)&self->threat, cached);
     PathingStreamLoadGame_ctor((PathingStreamLoadGame*)&frame, src);
     (*(void (**)(void*, char*))((char*)frame.vt[0] + 0x68))(&frame, (char*)&self->pathingRequest);
@@ -359,16 +298,16 @@ void CombatBehaviorDodgeThreat::Exit() {
     char** slot = (char**)&holder->pathingRequest;  // src: GUESS (medium)
     if (*slot) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        Struct_14087e8b0_ctx* ctx = (Struct_14087e8b0_ctx*)tlsBase->currentThread;  // src: GUESS (low)
+        CombatBehaviorThread* ctx = (CombatBehaviorThread*)tlsBase->currentThread;  // src: GUESS (low)
         if (ctx->status != 2) {
-            Struct_14087e8b0_node* node = (ctx->controller)->unk20;  // src: GUESS (low)
+            CombatThreadContext* node = (((Struct_14087e8b0_unk158 *)ctx->controller))->unk20;  // src: GUESS (low)
             uint32_t handleId;  // src: GUESS (low)
             Actor* handlePtr;  // src: GUESS (low) [retyped handlePtr -> Actor: GUESS (confidence: medium), read off the code]
             if (node->useActorPointers != 0) {
-                handlePtr = (Actor*)node->handlePtr;
+                handlePtr = (Actor*)node->actor;
                 handleId = 0;
             } else {
-                handleId = node->handleId;
+                handleId = node->actorHandle;
                 handlePtr = nullptr;
             }
             struct {

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiPSysModifier.h"
+#include "types/PSysModifierListNode.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
 #include "types/NiPSysModifierBoolCtlr.h"
@@ -22,18 +23,7 @@ static_assert(sizeof(Struct_140fb5740_owner) == 0x170, "Struct_140fb5740_owner l
 }
 
 namespace {
-struct Struct_140fb5740_node;
 struct Struct_140fb5740_value;
-}
-
-namespace {
-// Struct_140fb5740_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fb5740_node {
-    Struct_140fb5740_node* next;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    Struct_140fb5740_value* modifier;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fb5740_node) == 0x18, "Struct_140fb5740_node layout");
 }
 
 #include <stdint.h>
@@ -100,11 +90,11 @@ char NiPSysModifierActiveCtlr::InterpTargetIsCorrectType(char* owner /* src: GUE
     SKD_FN(140fb5740);
     if (!this->NiPSysModifierCtlr::InterpTargetIsCorrectType(owner))
         return 0;
-    Struct_140fb5740_node* node = (Struct_140fb5740_node*)((Struct_140fb5740_owner*)owner)->modifierListHead;  // src: GUESS (medium)
+    PSysModifierListNode* node = (PSysModifierListNode*)((Struct_140fb5740_owner*)owner)->modifierListHead;  // src: GUESS (medium)
     if (!node)
         return 0;
     for (;;) {
-        Struct_140fb5740_value* value = node->modifier;  // src: GUESS (medium)
+        Struct_140fb5740_value* value = (Struct_140fb5740_value *)node->modifier;  // src: GUESS (medium)
         node = node->next;
         if (value) {
             if ((char*)value->name == (char*)(*(void**)&this->modifierName))

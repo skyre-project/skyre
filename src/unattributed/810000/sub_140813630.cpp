@@ -53,7 +53,7 @@ extern "C" bool sub_140813630(CombatCoverEdge* out /* src: GUESS (high) */, unsi
     float deltaX = out->vertices[1].y - out->vertices[0].y;  // src: GUESS (low) delta component
     float deltaY = out->vertices[1].x - out->vertices[0].x;  // src: GUESS (low) delta component
     float deltaZ = out->vertices[1].z - out->vertices[0].z;  // src: GUESS (low) delta component
-    float dirLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ)));  // src: GUESS (medium) vector length
+    float dirLen = sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);  // src: GUESS (medium) vector length
     float unitY, n2, n3;  // src: GUESS (low) normalized direction
     if (dirLen > kFloat_1em6_copy2) {
         float inv = kFloat_1_copy10 / dirLen;  // src: GUESS (medium) reciprocal length

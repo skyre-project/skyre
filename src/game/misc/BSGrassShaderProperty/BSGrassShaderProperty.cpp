@@ -22,15 +22,6 @@
 
 MADE_BY(BSGrassShaderProperty, 0x1D0, 14151d790);
 
-namespace {
-// Struct_14151d790_fadeAlphas: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14151d790_fadeAlphas {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14151d790_fadeAlphas) == 0x18, "Struct_14151d790_fadeAlphas layout");
-}
-
 extern "C" unsigned int BSLightingShaderProperty_CopyMembers(BSLightingShaderProperty* self, BSLightingShaderProperty* dst, NiCloningProcess* cloningProcess);  // 141518700
 extern "C" BSGrassShaderProperty* BSGrassShaderProperty_ctor(char* self);  // 14151d790
 namespace {
@@ -96,9 +87,9 @@ BSGrassShaderProperty* BSGrassShaderProperty::Construct() {
     SKD_FN(14151d790);
     this->BSLightingShaderProperty::Construct();
     *(void**)this = BSGrassShaderProperty_vftable;
-    Struct_14151d790_fadeAlphas* fadeAlphas = (Struct_14151d790_fadeAlphas*)&this->fadeAlphas;  // src: GUESS (medium) (field at 0x160)
+    clib::BSTArray<float>* fadeAlphas = &this->fadeAlphas;  // src: GUESS (medium) (field at 0x160)
     BSTArrayHeapAllocator_ctor((char*)fadeAlphas);
-    BSTArrayBase_ctor((char*)&fadeAlphas->arraySize);
+    BSTArrayBase_ctor((char*)&fadeAlphas->size);
     void** args[2];  // src: GUESS (low) (array argument pair for sub_140ce09f0)
     args[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     args[1] = (void**)fadeAlphas;
@@ -203,7 +194,7 @@ void* BSGrassShaderProperty::GetRenderDepthPass(BSGeometry* geometry) {
 }
 
 // sub_14151dd60  name: BSGrassShaderProperty::~BSGrassShaderProperty  // src: COMMONLIB (vtable slot 0x0: virtual ~BSGrassShaderProperty())
-// BSGrassShaderProperty teardown (scalar-deleting style): vtable reset, member release, optional free(0x1d0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSGrassShaderProperty* BSGrassShaderProperty::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14151dd60);
     // reset vtable to the base-class state before releasing members

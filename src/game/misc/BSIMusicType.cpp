@@ -49,7 +49,7 @@ void BSIMusicType::Destruct() {
 }
 
 // sub_140328770  name: BSIMusicType::~BSIMusicType  // src: COMMONLIB (vtable slot 0x7: virtual ~BSIMusicType())
-// sub_140328770: calls sub_1403285e0(this); if (flag & 1) sub_1415a743c(this, 0x50); returns this.
+// sub_140328770: Destroys the object; the caller's flag says whether its memory is freed too.
 BSIMusicType* BSIMusicType::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140328770);
     this->Destruct();  // src: GUESS (low)

@@ -1,5 +1,6 @@
 // name: GJKIntersectShapeSphere  // src: GUESS (confidence: medium) (GJK simplex loop over support points of shape and sphere, returns a boolean hit result)
 // sub_14056ddf0: GJK intersection test between a shape and a sphere using a scrap-array simplex
+#include <math.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -108,7 +109,7 @@ extern "C" bool sub_14056ddf0(float* shape /* src: GUESS (medium) */, float* sph
         float ny = -dy;  // src: GUESS (medium)
         float nx = -dx;  // src: GUESS (medium)
         float lenSq = (nx * nx + ny * ny) + nz * nz;  // src: GUESS (medium)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+        float len = sqrtf(lenSq);  // src: GUESS (medium)
 
         float sx, sy, sz;  // src: GUESS (medium)
         if (len > 0.000001f) {

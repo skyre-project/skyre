@@ -1,5 +1,6 @@
 // name: FixedStringHolder::ResetAndAppend  // src: GUESS (confidence: medium) (sub_141328a50 is FixedString::Append; this clears a text member of a state object when it is empty, then appends)
 // sub_14139db30: when the text member at state+0x2B0 is empty, clears it (length and first character) and appends the given text to it.
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_14139db30_text: the text member at +0x2B0 of the state; src: SHAPE (fields as this function uses them, class not known)
@@ -17,12 +18,6 @@ struct Struct_14139db30_state {
 };
 static_assert(sizeof(Struct_14139db30_state) == 0x2C8, "Struct_14139db30_state layout");
 
-// Struct_14139db30_owner: the object this function is called on; src: SHAPE (only the field it reads, unk<offset>)
-struct Struct_14139db30_owner {
-    unsigned char _pad_0[0x23028];
-    Struct_14139db30_state* callback;  // 23028  // src: GUESS (confidence: low)
-};
-static_assert(sizeof(Struct_14139db30_owner) == 0x23030, "Struct_14139db30_owner layout");
 
 // Clear: empties the text (length zero, terminator at the start); src: GUESS (confidence: medium)
 static __forceinline void Clear(Struct_14139db30_text* text) {
@@ -33,8 +28,8 @@ static __forceinline void Clear(Struct_14139db30_text* text) {
 
 extern "C" void FixedString_Append_28a50(void* self, const char* text);  // 141328a50
 
-extern "C" void sub_14139db30(Struct_14139db30_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
-    Struct_14139db30_state* state = self->callback;
+extern "C" void sub_14139db30(bnet__Request* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
+    Struct_14139db30_state* state = (Struct_14139db30_state *)self->callback;
     if (state->text.length != 0)
         return;
     Struct_14139db30_text* member = &state->text;

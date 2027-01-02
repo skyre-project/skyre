@@ -3,16 +3,9 @@
 // wait on the pending slot (sub_140d769d0), and if it produced a resource addref it, switch the record to state 1 and
 // return it (releasing the slot), else mark the record failed (4).
 #include "types/GFxResourceLib__BindHandle.h"
+#include "engine_views.h"
 #include "types/GFxResource.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140d084d0_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140d084d0_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d084d0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -26,19 +19,19 @@ extern "C" void GEvent_Wait(void*, unsigned);  // 140d769d0
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" GFxResource* sub_140d084d0(GFxResourceLib__BindHandle* rec) {
     if (*(int*)rec == 1) {
-        _InterlockedExchangeAdd((long*)&((Struct_140d084d0_unk00*)rec->pResource)->refCount[0], 1);
+        _InterlockedExchangeAdd((long*)&((unsigned char*)&((CountedObject*)rec->pResource)->refCount)[0], 1);
         return (GFxResource*)(rec->pResource);
     }
     if (*(int*)rec == 4) return nullptr;
     Struct_140d084d0_slot* slot = (Struct_140d084d0_slot*)rec->pResource;
     GEvent_Wait((void*)((long long)slot + 0x40), 0xffffffffu);
     if (slot->resource != 0)
-        _InterlockedExchangeAdd((long*)&((Struct_140d084d0_unk00*)slot->resource)->refCount[0], 1);
+        _InterlockedExchangeAdd((long*)&((unsigned char*)&((CountedObject*)slot->resource)->refCount)[0], 1);
     long long r = slot->resource;
     if (r != 0) {
         *(int*)rec = 1;
         rec->pResource = r;
-        _InterlockedExchangeAdd((long*)&((Struct_140d084d0_unk00*)r)->refCount[0], 1);
+        _InterlockedExchangeAdd((long*)&((unsigned char*)&((CountedObject*)r)->refCount)[0], 1);
         RefCountImpl_Release(slot);
         return (GFxResource*)r;
     }

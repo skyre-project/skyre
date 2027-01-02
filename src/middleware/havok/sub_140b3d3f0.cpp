@@ -3,6 +3,7 @@
 // when finishing) -> final vptr 0x1419e6e00 with type (+0x18) = 4. Retail (raw, not in functions.csv): test rcx;
 // je ret; lea/mov vptr; test edx; je; mov [rcx+18],0; lea rax,0x1419e6e00; mov dword [rcx+18],4; mov [rcx],rax; ret.
 // Reached from the packfile finish pass (sub_140c01350) when loading the real-world save pawelos4.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpBoxShape.h"
 #include "global_names.h"
 extern "C" char DAT_141826e68[], DAT_1419e6e00[];

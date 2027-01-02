@@ -41,7 +41,7 @@ uint32_t LoadStorageWrapper::Read(unsigned auiNumBytes /* name src: FO4_PDB */, 
 }
 
 // sub_14063a6c0  name: LoadStorageWrapper::~LoadStorageWrapper  // src: COMMONLIB (vtable slot 0x0: ~LoadStorageWrapper() override)
-// sub_14063a6c0: deleting-dtor wrapper; base cleanup, optional sized free (0x30) when flags&1, returns this.
+// sub_14063a6c0: Destroys the object; the caller's flag says whether its memory is freed too.
 LoadStorageWrapper* LoadStorageWrapper::DeletingDtor(unsigned int flags) {
     SKD_FN(14063a6c0);
     this->Destruct();
@@ -51,7 +51,6 @@ LoadStorageWrapper* LoadStorageWrapper::DeletingDtor(unsigned int flags) {
 }
 
 // sub_14063a5f0  name: LoadStorageWrapper::LoadStorageWrapper  // src: FO4_PDB (LoadStorageWrapper::LoadStorageWrapper, confidence: high; stands at the same place in 1 paired function; 4 neighbours of the same source file paired; size 0.94; callees same 0, other 0)
-// sub_14063a5f0: LoadStorageWrapper constructor
 LoadStorageWrapper* LoadStorageWrapper::Construct_14063a5f0(void* s__p) {
     SKD_FN(14063a5f0);
     Struct_14063a5f0_s* s = (Struct_14063a5f0_s*)s__p;

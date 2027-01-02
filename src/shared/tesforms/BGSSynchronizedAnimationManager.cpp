@@ -20,6 +20,9 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "global_names.h"  // global names
 
+extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
+
 namespace {
 // Struct_1405504b0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405504b0_data_el {
@@ -97,16 +100,6 @@ struct Lk {
         if (p) BSReadWriteLock_UnlockForRead(p);
     }
 };
-}
-namespace {
-// Struct_1405504b0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405504b0_list {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405504b0_list) == 0x18, "Struct_1405504b0_list layout");
 }
 // Opaque_1405504b0_end: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405504b0_end;
@@ -497,17 +490,17 @@ char BGSSynchronizedAnimationManager::IsReferenceInSynchronizedScene(int* ahRef 
 void* BGSSynchronizedAnimationManager::RemoveScenesContainingReference(int* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1405504b0);
     BGSSynchronizedAnimationManager* self /* src: GUESS (high) */ = (BGSSynchronizedAnimationManager*)this;
-    Struct_1405504b0_list* list = (Struct_1405504b0_list*)&self->currentSynchAnimA;  // src: GUESS (medium) the pointer array lives at this+8
+    clib::BSTArray<void>* list = &self->currentSynchAnimA;  // src: GUESS (medium) the pointer array lives at this+8
     char* lock = (char*)&self->synchAnimALock;  // src: GUESS (medium) lock object at this+0x20
     LockGuard_1405504b0 guard{lock};  // src: GUESS (high) RAII unlock on every return path
     BSReadWriteLock_LockForWrite(lock);
     void** it = nullptr;  // src: GUESS (medium) iterator over the array
-    if (list->count)
-        it = (void**)list->entries;
+    if (list->size)
+        it = (void**)list->data;
     Opaque_1405504b0_end* end;  // src: GUESS (medium) one past the last element
     for (;;) {
-        unsigned count = list->count;  // src: GUESS (medium) element count
-        char* data = (char*)list->entries;  // src: GUESS (medium) array base
+        unsigned count = list->size;  // src: GUESS (medium) element count
+        char* data = (char*)list->data;  // src: GUESS (medium) array base
         end = (Opaque_1405504b0_end*)(count ? (void*)&((Struct_1405504b0_data_el*)data)[count] : nullptr);
         if (it == (void**)end)
             break;
@@ -532,10 +525,9 @@ void* BGSSynchronizedAnimationManager::RemoveScenesContainingReference(int* keyP
 // sub_140550580: gives the lead actor of the paired animation that a reference takes part in, or the null handle.
 unsigned int* BGSSynchronizedAnimationManager::GetLeadForSceneContaining(unsigned int* leadCharacter /* src: GUESS (high) */, const unsigned int* reference /* src: GUESS (high) */) {
     SKD_FN(140550580);
-    Struct_140550580_manager* self /* src: GUESS (high) */ = (Struct_140550580_manager*)this;
     *leadCharacter = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
-    rwlock::ScopedRead lock(&self->lock);
-    for (Struct_140550580_scene** item = self->begin(); item != self->end() && *leadCharacter == (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull); ++item) {
+    rwlock::ScopedRead lock((clib::BSReadWriteLock*)&this->synchAnimALock);
+    for (Struct_140550580_scene** item = ((Struct_140550580_manager*)this)->begin(); item != ((Struct_140550580_manager*)this)->end() && *leadCharacter == (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull); ++item) {
         ScenePointer pointer(item);
         if (pointer.scene && IsIn(pointer.scene, *reference))
             *leadCharacter = LeadCharacter(pointer.scene);
@@ -594,7 +586,7 @@ unsigned char BGSSynchronizedAnimationManager::GetScenesForReference(int* key /*
 void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (medium) */) {
     SKD_FN(1405508b0);
     BGSSynchronizedAnimationManager* owner /* src: GUESS (medium) */ = (BGSSynchronizedAnimationManager*)this;
-    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&owner->currentSynchAnimA;  // src: GUESS (medium) record table inside owner
+    clib::BSTArray<void>* arr = &owner->currentSynchAnimA;  // src: GUESS (medium) record table inside owner
     LockGuard_1405508b0 lock((char*)&owner->synchAnimALock);  // guards the table while it is rebuilt
 
     RefObj** items = (RefObj**)arr->data;  // src: GUESS (medium) existing ref array

@@ -5,6 +5,7 @@
 // triangles around a2 (sub_1411e0920 into a scrap array of {u16 tri, u16}) and keeps the last one whose centroid is
 // closer than DAT_141ac380c to the owner's (a1+8) position (+0x10), skipping flag-0x10 triangles when the owner's
 // +0xc0 exceeds 150. The chosen point/triangle becomes a pathing location (sub_1411b6900) copied into a4.
+#include <math.h>
 #include "types/PathingRequest.h"
 #include "types/CombatNavmeshSearchT.h"
 #include "types/BSPathingLocation.h"
@@ -23,9 +24,6 @@ struct Struct_1412086d0_unk28_el {
 };
 static_assert(sizeof(Struct_1412086d0_unk28_el) == 0x10, "Struct_1412086d0_unk28_el layout");
 }
-
-// Opaque_1412086d0_outLoc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412086d0_outLoc;
 
 extern "C" float DAT_141ac3808;
 extern "C" float DAT_141b5be10;
@@ -72,7 +70,7 @@ __forceinline const float* Vtx(char* nav, unsigned int v) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_1412086d0(BSPathBuilder* self, BSPathingLocation* queryPos /* src: GUESS (medium) */, BSPathingLocation* srcLoc /* src: GUESS (medium) */, Opaque_1412086d0_outLoc* outLoc /* src: GUESS (medium) */) {
+extern "C" char sub_1412086d0(BSPathBuilder* self, BSPathingLocation* queryPos /* src: GUESS (medium) */, BSPathingLocation* srcLoc /* src: GUESS (medium) */, BSPathingLocation* outLoc /* src: GUESS (medium) */) {
     BSPathingLocation* loc = srcLoc;  // src: GUESS (medium)
     BSPathingLocation* pos = queryPos;  // src: GUESS (medium)
     BSPathingLocation_ResolveNavMeshInfoOnly((char*)loc);
@@ -84,7 +82,7 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, BSPathingLocation* queryPos /
         float dz = pos->location.z - lp[3];  // src: GUESS (medium)
         float dy = pos->location.y - lp[2];  // src: GUESS (medium)
         float dx = pos->location.x - lp[1];  // src: GUESS (medium)
-        float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium)
+        float r = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium)
         unsigned short tri = 0xffff;  // src: GUESS (medium)
         unsigned int edge = 0xffffffffu;  // src: GUESS (medium)
         if (!BSNavmesh_FindClosestOpenEdgeForLocation((char*)nav, (float*)pos, r + r, &tri, &edge, 1))

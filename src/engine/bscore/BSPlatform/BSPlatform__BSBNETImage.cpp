@@ -23,7 +23,6 @@ BSPlatform__BSBNETImage* BSPlatform__BSBNETImage::Ctor() {
 }
 
 // sub_1412ea830  name: BSPlatform::BSBNETImage::~BSBNETImage  // src: EXE (RTTI BSPlatform::BSBNETImage; destructor stores vtbl_141ae3ee8)
-// BSPlatform::BSBNETImage dtor: set vtable, run base dtor, release refcounted member at +0x28.
 __int64 BSPlatform__BSBNETImage::Destruct_1412ea830() {
     SKD_FN(1412ea830);
     *(void**)this = BSPlatform_BSBNETImage_vftable;

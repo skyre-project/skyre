@@ -5,7 +5,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1401c72c0  name: BGSStoryManagerTreeForm::~BGSStoryManagerTreeForm  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryManagerTreeForm() override)
-// sub_1401c72c0: calls sub_1401e3350(self); if (flag & 1) sub_1415a743c(self, 0x28); returns self.
+// sub_1401c72c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSStoryManagerTreeForm* BGSStoryManagerTreeForm::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(1401c72c0);
     this->Destruct();

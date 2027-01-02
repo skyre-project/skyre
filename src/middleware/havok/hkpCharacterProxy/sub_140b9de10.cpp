@@ -1,79 +1,13 @@
 // name: hkpCharacterProxy::checkSupportDeprecated  // src: HAVOK_SDK (declared in hkpCharacterProxy.h; the older support check with its own timer)
 // Reconstructs sub_140b9de10 (Havok support check routine)
 #include "types/hkMemoryRouter.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMemoryAllocator.h"
+#include "types/ahkpCharacterProxy.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b9de10_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b9de10_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b9de10_DAT_1420bce08) == 0x28, "Struct_140b9de10_DAT_1420bce08 layout");
-}
-
-namespace {
-// Struct_140b9de10_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpCharacterProxy, field names from there)
-struct Struct_140b9de10_a1 {
-    unsigned char _pad_0[0x20];
-    char* manifold;                        // 20
-    int numItems;                          // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x34];
-    unsigned char velocity[0x30];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char up[0x24];          // 90  src: SHAPE (embedded object: address only)
-    int userPlanes;                          // B4
-    unsigned char maxSpeed[0x20];          // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float maxSlopeCosine;                        // D8
-    unsigned char _pad_DC[0x4];
-};
-static_assert(sizeof(Struct_140b9de10_a1) == 0xE0, "Struct_140b9de10_a1 layout");
-}
-
-namespace {
-// Struct_140b9de10_profCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b9de10_profCur {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b9de10_profCur) == 0x18, "Struct_140b9de10_profCur layout");
-}
-
-namespace {
-// Struct_140b9de10_profCurEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b9de10_profCurEnd {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b9de10_profCurEnd) == 0x18, "Struct_140b9de10_profCurEnd layout");
-}
-
-namespace {
-// Struct_140b9de10_tlsProf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b9de10_tlsProf {
-    unsigned char _pad_0[0x8];
-    unsigned long long profCur;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b9de10_tlsProf) == 0x20, "Struct_140b9de10_tlsProf layout");
-}
-
-namespace {
-// Struct_140b9de10_tlsProfEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b9de10_tlsProfEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long profCurEnd;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b9de10_tlsProfEnd) == 0x20, "Struct_140b9de10_tlsProfEnd layout");
-}
 
 namespace {
 
@@ -137,16 +71,16 @@ extern "C" void** DAT_1420bce08;
 extern "C" unsigned long DAT_14325a844;
 extern "C" unsigned long DAT_14325a8e0;
 
-extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) */, __m128* startPos /* src: GUESS (medium) */, __m128* contactOut /* src: GUESS (medium) */) {
-    Struct_140b9de10_tlsProf* tlsProf = (Struct_140b9de10_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b9de10_profCur* profCur = (Struct_140b9de10_profCur*)tlsProf->profCur;
-    if ((uint64_t)profCur < tlsProf->timerEnd) {
-        profCur->label = str_TtcheckSupport;
+extern "C" void sub_140b9de10(ahkpCharacterProxy* proxy /* src: GUESS (medium) */, __m128* startPos /* src: GUESS (medium) */, __m128* contactOut /* src: GUESS (medium) */) {
+    hkMonitorStream* tlsProf = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* profCur = (hkMonitorStream__TimerCommand*)tlsProf->end;
+    if ((uint64_t)profCur < ((unsigned long long)tlsProf->capacityMinusPadding)) {
+        profCur->name = (const char *)str_TtcheckSupport;
         profCur->timeStamp = __rdtsc();
-        tlsProf->profCur = (uint64_t)&profCur->unk10;
+        tlsProf->end = (char *)(uint64_t)&profCur->next;
     }
 
-    int initCap1 = proxy->numItems + 10 + proxy->userPlanes;
+    int initCap1 = proxy->manifold.size + 10 + proxy->userPlanes;
     ArrData arr1;
     arr1.data = nullptr;
     arr1.size = 0;
@@ -168,7 +102,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
         arr1.data = nullptr;
     }
 
-    int count0 = proxy->numItems;
+    int count0 = proxy->manifold.size;
     unsigned int capFlags1 = (unsigned int)initCap1 | 0x80000000u;
     arr1.capAndFlags = capFlags1;
     arr1.localMem = arr1.data;
@@ -180,12 +114,12 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
             int offset = i << 6;
             (*(void(__fastcall**)(char*, char*, char*, float))(*(uint64_t*)proxy + 0x20))(
                 (char*)proxy,
-                proxy->manifold + offset,
+                (char *)proxy->manifold.data + offset,
                 arr1.data + offset,
                 0.0f);
             addMaxSlopePlane(proxy->maxSlopeCosine, (__m128*)&proxy->up, i, (__int64*)&arr1);
             ++i;
-        } while (i < proxy->numItems);
+        } while (i < proxy->manifold.size);
         capFlags1 = arr1.capAndFlags;
         count0 = arr1.size;
     }
@@ -247,10 +181,10 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
     __m128 sumPos = _mm_add_ps(*startPos, *(__m128*)&proxy->velocity);
     __m128 row90 = *(__m128*)&proxy->up;
     simIn.data1 = arr1.data;
-    unsigned int numItems = proxy->numItems;
+    unsigned int numItems = proxy->manifold.size;
     simOut.data2 = data2;
     simIn.v1 = sumPos;
-    __m128 b8 = _mm_load_ss((float*)&proxy->maxSpeed);
+    __m128 b8 = _mm_load_ss((float*)&proxy->maxCharacterSpeedForSolver);
     simIn.v2 = _mm_shuffle_ps(b8, b8, 0);
     arr2.size = total2;
     simIn.v0 = zero;
@@ -259,7 +193,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
     simIn.f44 = 0x3C888889;
     simIn.v3 = row90;
 
-    hkpCharacterProxy_fireConstraintsProcessed((char*)proxy, (__int64)&proxy->manifold, (__int64)&simIn);
+    hkpCharacterProxy_fireConstraintsProcessed((char*)proxy, (__int64)&proxy->manifold.data, (__int64)&simIn);
     hkSimplexSolverSolve(&simIn.v0, &simOut.v0);
 
     int hitCount = 0;
@@ -339,12 +273,12 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
         ((uint8_t*)contactOut)[0] = 0;
     }
 
-    Struct_140b9de10_tlsProfEnd* tlsProfEnd = (Struct_140b9de10_tlsProfEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b9de10_profCurEnd* profCurEnd = (Struct_140b9de10_profCurEnd*)tlsProfEnd->profCurEnd;
-    if ((uint64_t)profCurEnd < tlsProfEnd->timerEnd) {
-        profCurEnd->label = str_Et;
+    hkMonitorStream* tlsProfEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* profCurEnd = (hkMonitorStream__TimerCommand*)tlsProfEnd->end;
+    if ((uint64_t)profCurEnd < ((unsigned long long)tlsProfEnd->capacityMinusPadding)) {
+        profCurEnd->name = (const char *)str_Et;
         profCurEnd->timeStamp = __rdtsc();
-        tlsProfEnd->profCurEnd = (uint64_t)&profCurEnd->unk10;
+        tlsProfEnd->end = (char *)(uint64_t)&profCurEnd->next;
     }
 
     int sz2 = arr2.size;
@@ -362,7 +296,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
     }
     arr2.size = 0;
     if (arr2.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, char*, unsigned int))((Struct_140b9de10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, char*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             arr2.data,
             (arr2.capAndFlags & 0x3FFFFFFF) << 4);
@@ -385,7 +319,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
     }
     arr1.size = 0;
     if (arr1.capAndFlags >= 0) {
-        (*(void(__fastcall**)(void***, char*, unsigned int))((Struct_140b9de10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, char*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             arr1.data,
             (arr1.capAndFlags & 0x3FFFFFFF) << 6);

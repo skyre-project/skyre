@@ -1,5 +1,6 @@
 // name: hkClass::getDeclaredMemberIndexByName  // src: HAVOK_SDK (similar code, object vote 1.000; the same declaration in the 2010.2.0-r1 x86 libraries; declared int hkClass::getDeclaredMemberIndexByName(char const *)const)
 // The index of the member of this name among the class's own members, without those of its parents; -1 if there is none.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkClass.h"
 #include "types/hkClassMember.h"
 

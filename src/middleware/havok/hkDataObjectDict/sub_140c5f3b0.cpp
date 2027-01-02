@@ -1,6 +1,7 @@
 // name: hkDataObjectDict::accessByName  // src: HAVOK_SDK (vtable slot 0x3 of hkDataObjectDict, declared by hkDataObjectImpl)
 // Lookup-or-insert in a table reached via a1->+0x10->+0x10->+0x10 (+0x78); writes (a1, result) to out pair a2.
 #include "types/hkDataObjectDict.h"
+#include "types/hkDataWorldDict.h"
 #include <windows.h>
 
 namespace {
@@ -10,15 +11,6 @@ struct Struct_140c5f3b0_r14 {
     unsigned char internedStrings[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5f3b0_r14) == 0x80, "Struct_140c5f3b0_r14 layout");
-}
-
-namespace {
-// Struct_140c5f3b0_r9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c5f3b0_r9 {
-    unsigned char _pad_0[0x10];
-    char* tracker;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c5f3b0_r9) == 0x18, "Struct_140c5f3b0_r9 layout");
 }
 
 namespace {
@@ -50,7 +42,7 @@ extern "C" void** sub_140c5f3b0(hkDataObjectDict* self /* src: GUESS (medium) */
     void* internedName;
     if (object) {
         Struct_140c5f3b0_rax* rax = (Struct_140c5f3b0_rax*)self->dataClass;
-        Struct_140c5f3b0_r9* r9 = (Struct_140c5f3b0_r9*)rax->unk10;
+        hkDataWorldDict* r9 = (hkDataWorldDict*)rax->unk10;
         Struct_140c5f3b0_r14* r14 = (Struct_140c5f3b0_r14*)r9->tracker;
         internedName = hkCachedHashMap_getWithDefault(&r14->internedStrings, object, 0);
         if (!internedName) {

@@ -1,6 +1,7 @@
 // name: ActorKillToMiscStatHandler::ProcessEvent  // src: COMMONLIB (BSTEventSink<ActorKill::Event>::ProcessEvent, slot 1 of vtable 1419156a0 by the exe's RTTI)
 // sub_14066cfa0: validates a2 (type check vs DAT_1431df300), scans obj+0x1f8 table, dispatches via vtable, sets a1+8 flag.
 #include "types/BGSKeywordForm.h"
+#include "types/TESRace.h"
 #include "types/MenuControls.h"
 #include "types/Actor.h"
 #include "types/TESFullName.h"
@@ -31,17 +32,6 @@ struct Struct_14066cfa0_pair {
 static_assert(sizeof(Struct_14066cfa0_pair) == 0x10, "Struct_14066cfa0_pair layout");
 }
 
-namespace {
-// Struct_14066cfa0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14066cfa0_table {
-    unsigned char _pad_0[0x70];
-    Struct_14066cfa0_unk70* keywordForm;      // 70  src: GUESS (medium)
-    void* items;                        // 78  src: GUESS (low)
-    unsigned int keywordCount;                 // 80  src: GUESS (medium)
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_14066cfa0_table) == 0x88, "Struct_14066cfa0_table layout");
-}
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" int sub_14066f520(_A0x76ca921f__ActorKillToMiscStatHandler* self, TESForm* p);
@@ -61,13 +51,13 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
         return BSEventNotifyControl::kContinue;
     TESForm* entryForm = BGSDefaultObjectManager_GetDefaultObject(0xE3);  // src: GUESS (medium) form looked up by id 0xE3
     TESForm* savedForm = entryForm;  // src: GUESS (medium) copy kept for the later check
-    Struct_14066cfa0_table* table = (Struct_14066cfa0_table*)(*(void**)&pair->victim->race);  // src: GUESS (medium) table at obj+0x1F8
+    TESRace* table = pair->victim->race;  // src: GUESS (medium) table at obj+0x1F8
     if (table) {
         s64 idx = 0;  // src: GUESS (high) loop index over table entries
         self->hasCountedKill = 0;
-        if (table->keywordCount != 0) {
+        if (table->numKeywords != 0) {
             do {
-                TESForm** items = (TESForm**)table->items;  // src: GUESS (medium) entry array
+                TESForm** items = (TESForm**)table->keywords;  // src: GUESS (medium) entry array
                 TESForm* item = items[idx];  // src: GUESS (medium) current entry
                 TESForm* formA = BGSDefaultObjectManager_GetDefaultObject(0x9D);  // src: GUESS (low) reference form A
                 TESForm* formB = BGSDefaultObjectManager_GetDefaultObject(0xDA);  // src: GUESS (low) reference form B
@@ -92,10 +82,10 @@ extern "C" BSEventNotifyControl sub_14066cfa0(_A0x76ca921f__ActorKillToMiscStatH
                 self->hasCountedKill = 1;
             next:
                 idx = (unsigned int)(idx + 1);
-            } while ((unsigned int)idx < table->keywordCount);
+            } while ((unsigned int)idx < table->numKeywords);
             entryForm = savedForm;
         }
-        TESForm* result = (TESForm*)((void*)((BGSKeywordForm*)&table->keywordForm)->GetDefaultKeyword());  // src: GUESS (low) virtual call result; class: GUESS (confidence: medium) (read, not recorded)
+        TESForm* result = (TESForm*)((void*)((BGSKeywordForm*)&static_cast<BGSKeywordForm&>(*table))->GetDefaultKeyword());  // src: GUESS (low) virtual call result; class: GUESS (confidence: medium) (read, not recorded)
         if (result)
             sub_14066f520(self, result);
         if (!self->hasCountedKill)

@@ -10,7 +10,6 @@ extern "C" char DAT_14193f990[];
 extern "C" char DAT_14193f9a8[];
 
 // sub_1407ea1a0  name: FlameProjectile::FlameProjectile  // src: LE_MAP (??0FlameProjectile@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// FlameProjectile constructor: base ctor call, vtable stores, zero +0x1E0, return this.
 FlameProjectile* FlameProjectile::Construct_1407ea1a0() {
     SKD_FN(1407ea1a0);
     this->Construct_1407f8850();  // src: GUESS (low)

@@ -35,9 +35,9 @@ struct Struct_1407338f0_mgr_b {
 };
 }
 
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* p) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void* p) throw(...);  // 140ce0f30
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* disp, ActiveEffect* obj);  // 140668f70
 extern "C" void* sub_1405be9a0(void* self, unsigned flags);
@@ -330,7 +330,6 @@ __forceinline void ConstructSubGraphs(clib::BSTArray<void*>& array) {
 }
 
 }
-#define EHCALL(x) try { x; } catch (...) { throw; }
 
 // sub_140733340  name: MiddleHighProcessData::~MiddleHighProcessData  // src: LE_MAP (??1MiddleHighProcessData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // The part of an actor's process that only actors nearby have. First everything that has to be told that the actor is gone, then the members.
@@ -591,7 +590,7 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
     ConstructSubGraphs(this->subGraphHandles);
     Construct(this->subGraphIdleManagerRootA);
 
-    Clear(this->lock, this->weaponAnimationCallback);
+    Clear(this->lock, (*(void **)&this->weaponAnimationCallback));
     this->requestedLeftHandEquipType = this->requestedRightHandEquipType = 0xFFFF;
     Clear(this->weaponChangeClearTime, this->idleChangeClearTime);
     this->headHeightOffset = -FLT_MAX;
@@ -624,29 +623,28 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
 }
 
 // sub_140735010  name: MiddleHighProcessData::ClearThreeDynamicArrays  // src: GUESS (confidence: low) (frees three array data buffers at self+0x30/+0x18/+0 and zeroes their size dwords; no class context)
-// sub_140735010: cloned from sub_140ceb4a0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140735010 -- destructor of three consecutive dynamic arrays at self+0x30, +0x18 and +0
 // (each: data ptr, capacity, size dword at +0x10): for each, if data is allocated free it
 // (sub_140ce0ed0) and zero the size, then run the array tail routines sub_140ce0ca0(&size) and
 // sub_140ce0f30(array).
-void MiddleHighProcessData::ClearThreeDynamicArrays() {
+void MiddleHighProcessData::ClearThreeDynamicArrays() noexcept {
     SKD_FN(140735010);  // src: GUESS (confidence: medium) (read off the code: this -> MiddleHighProcessData)
   if ((long long)this->inventoryEventSource.pendingUnregisters.data != 0) {
-    EHCALL(BSTArrayHeapAllocator_Deallocate(&this->inventoryEventSource.pendingUnregisters));
+    BSTArrayHeapAllocator_Deallocate(&this->inventoryEventSource.pendingUnregisters);
     this->inventoryEventSource.pendingUnregisters.size = 0;
   }
-  EHCALL(BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.pendingUnregisters.size));
-  EHCALL(BSTArrayHeapAllocator_dtor(&this->inventoryEventSource.pendingUnregisters));
+  BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.pendingUnregisters.size);
+  BSTArrayHeapAllocator_dtor(&this->inventoryEventSource.pendingUnregisters);
   if ((long long)this->inventoryEventSource.pendingRegisters.data != 0) {
-    EHCALL(BSTArrayHeapAllocator_Deallocate(&this->inventoryEventSource.pendingRegisters));
+    BSTArrayHeapAllocator_Deallocate(&this->inventoryEventSource.pendingRegisters);
     this->inventoryEventSource.pendingRegisters.size = 0;
   }
-  EHCALL(BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.pendingRegisters.size));
-  EHCALL(BSTArrayHeapAllocator_dtor(&this->inventoryEventSource.pendingRegisters));
+  BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.pendingRegisters.size);
+  BSTArrayHeapAllocator_dtor(&this->inventoryEventSource.pendingRegisters);
   if ((long long)this->inventoryEventSource.sinks.data != 0) {
-    EHCALL(BSTArrayHeapAllocator_Deallocate(this));
+    BSTArrayHeapAllocator_Deallocate(this);
     this->inventoryEventSource.sinks.size = 0;
   }
-  EHCALL(BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.sinks.size));
-  EHCALL(BSTArrayHeapAllocator_dtor(this));
+  BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.sinks.size);
+  BSTArrayHeapAllocator_dtor(this);
 }

@@ -1,6 +1,7 @@
 // name: Actor::ProcessShoutRequest  // src: GUESS (confidence: medium) (parses a hex form key from the request, finds a formType 0x77 record, checks player globals, then ca)
 // sub_140a670e0: parse hex key from string, scan 0x100 lookup keys for a 0x77-tagged record, validate globals, fill out-slots, tail-call sub_14098e7b0.
 #include "types/Struct_140a67280.h"
+#include "types/ControlMap.h"
 #include "types/TESShout.h"
 #include "types/Struct_140a670e0.h"
 #include "types/TESForm.h"
@@ -19,14 +20,6 @@ struct Struct_140a670e0_keyStr {
 static_assert(sizeof(Struct_140a670e0_keyStr) == 0x8, "Struct_140a670e0_keyStr layout");
 }
 
-namespace {
-// Struct_140a670e0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a670e0_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_140a670e0_DAT_1431a5690) == 0x124, "Struct_140a670e0_DAT_1431a5690 layout");
-}
 struct ControlMap;
 
 namespace {
@@ -69,7 +62,7 @@ extern "C" __int64 sub_140a670e0(Struct_140a670e0_outState* outState /* src: GUE
         ++scanIndex;
     } while (!found);
     unsigned char success = 0;  // src: GUESS (medium) result flag passed to sub_14098e7b0
-    if (found && (((Struct_140a670e0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x840) == 0x840 && !g_pMenuControls[0x81] && ((char*)found->variations[0].word)[0x12] & 1 && !Actor_GetCurrentVoiceState(g_pPlayer)) {
+    if (found && (ControlMap_pInstance->enabledControls & 0x840) == 0x840 && !g_pMenuControls[0x81] && ((char*)found->variations[0].word)[0x12] & 1 && !Actor_GetCurrentVoiceState(g_pPlayer)) {
         outState->shout = found;
         int mode = -1;  // src: GUESS (low) selected from digit
         int step1 = digit - 1;  // src: GUESS (low)

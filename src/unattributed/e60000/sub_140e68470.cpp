@@ -3,17 +3,8 @@
 // scale 1.0 when the largest |component| is below 0.01
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/GFxMeshSet.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e68470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140e68470_self {
-    unsigned char _pad_0[0x10];
-    float scale;                        // 10  src: GUESS (low)
-    float inv;                        // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140e68470_self) == 0x18, "Struct_140e68470_self layout");
-}
 
 extern "C" char DAT_1417ed6c0[];  // abs mask
 extern "C" char DAT_141b5be28[];  // 1.0f
@@ -24,7 +15,7 @@ extern "C" char DAT_141b5beb4[];  // 50.0f
 extern "C" char DAT_141b5be8c[];  // 20.0f
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e68470(Struct_140e68470_self* self /* src: GUESS (medium) */, float* components /* src: GUESS (medium) */, float extent /* src: GUESS (low) */) {
+extern "C" void sub_140e68470(GFxMeshSet* self /* src: GUESS (medium) */, float* components /* src: GUESS (medium) */, float extent /* src: GUESS (low) */) {
     __m128 mask = _mm_set_ss(*(const float*)kMask_AllA);  // src: GUESS (high) abs mask
     __m128 absFirst = _mm_and_ps(_mm_set_ss(components[0]), mask);  // src: GUESS (high) |c0|
     __m128 absThird = _mm_and_ps(_mm_set_ss(components[2]), mask);  // src: GUESS (high) |c2|
@@ -42,6 +33,6 @@ extern "C" void sub_140e68470(Struct_140e68470_self* self /* src: GUESS (medium)
         scale = *(const float*)kFloat_32766 / (m + _mm_cvtss_f32(maxAbs));
         inv = one / scale;
     }
-    self->scale = scale;
-    self->inv = inv;
+    self->ScaleMultiplier = scale;
+    self->ScaleMultiplierInv = inv;
 }

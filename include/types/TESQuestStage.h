@@ -14,8 +14,9 @@ struct TESQuestStage {
     SKD_METHOD unsigned char SetDone(TESForm* form /* src: GUESS (medium) */, unsigned char handlerArg /* src: GUESS (low) */); // sub_1403e19b0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x2];
-    unsigned char stageFlags[0x6];            // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    uint16_t dataWord;                        // 00  src: GUESS (confidence: low) (the name its methods used for it)
+    char stageFlags;                          // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char _pad_3[0x5];
     unsigned char logEntries[0x8];            // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(offsetof(TESQuestStage, logEntries) == 0x08, "TESQuestStage layout");

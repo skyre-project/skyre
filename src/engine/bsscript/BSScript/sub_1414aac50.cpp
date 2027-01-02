@@ -1,10 +1,8 @@
 // name: BSScript::LazyInitCachedName  // src: GUESS (confidence: low) (returns slot at +8; fills it lazily from the string at +0 when its length is zero)
 // sub_1414aac50: if a1->str is non-empty and sub_140eb1380(a1+8) is zero, build a temp via sub_140eb0f90 and store it via sub_140eb1250; always returns a1+8.
 
-// Opaque_1414aac50_tmp: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1414aac50_tmp;
-
 #include "types/_nested.h"
+#include "types/BSFixedString.h"
 
 namespace {
 // Struct_1414aac50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,7 +30,7 @@ extern "C" char* sub_1414aac50(Struct_1414aac50_self* self /* src: GUESS (medium
         return (char*)&self->cachedString;
     if ((int)BSFixedString_length(&self->cachedString) == 0) {
         Scrap scrap;  // src: GUESS (low)
-        Opaque_1414aac50_tmp* tmp = (Opaque_1414aac50_tmp*)BSFixedString_ctor_b0f90(&scrap.v, (char*)self->sourceString);  // src: GUESS (low)
+        BSFixedString* tmp = (BSFixedString*)BSFixedString_ctor_b0f90(&scrap.v, (char*)self->sourceString);  // src: GUESS (low)
         BSFixedString_MoveAssign(&self->cachedString, tmp);
     }
     return (char*)&self->cachedString;

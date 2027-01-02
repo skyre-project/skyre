@@ -5,25 +5,8 @@
 #include "types/PathingStreamMasterFileRead.h"
 #include "types/_nested.h"
 struct BSPathingStreamRead;
-namespace {
-// Struct_1411ebcb0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ebcb0_owner {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411ebcb0_owner) == 0x10, "Struct_1411ebcb0_owner layout");
-}
 extern "C" char sub_1411eb040(BSPathingStreamRead* self, void* outPtr);
 // sub_1411ebc10 -- navmesh triangle/edge reference is valid: u32 @+0 nonzero and u16 @+4 != 0xFFFF.
-namespace {
-// Struct_1411ebc10_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411ebc10_ref {
-    unsigned int navMeshId;                 // 00  src: GUESS (low)
-    unsigned short triangle;               // 04  src: GUESS (low)
-    unsigned char _pad_6[0x2];
-};
-static_assert(sizeof(Struct_1411ebc10_ref) == 0x8, "Struct_1411ebc10_ref layout");
-}
 
 // sub_1411ebc40  name: BSNavmeshTriangleDoorPortal::Write  // src: FO4_PDB (BSNavmeshTriangleDoorPortal::Write, exact hash of the masked bytes, unique on both sides)
 // sub_1411ebc40: serializes a 16-bit field at +0x8 and an optional polymorphic object at +0x0 to a stream
@@ -46,10 +29,9 @@ void BSNavmeshTriangleDoorPortal::Write(void* stream) {
 // sub_1411ebcb0: vtable slot 0x30 call on a2 with a1+8, then tail-call sub_1411eb040(a2, a1)
 char BSNavmeshTriangleDoorPortal::Read(PathingStreamMasterFileRead* arStream /* name src: FO4_PDB */) {
     SKD_FN(1411ebcb0);
-    Struct_1411ebcb0_owner* owner /* src: GUESS (low) */ = (Struct_1411ebcb0_owner*)this;
     // Virtual slot 0x30 (vf6) on host, passed the embedded subobject at owner+8.
-    ((void (*)(PathingStreamMasterFileRead*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_6)(arStream, (char*)&owner->unk08);
-    return sub_1411eb040(arStream, owner);
+    ((void (*)(PathingStreamMasterFileRead*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_6)(arStream, (char*)&this->owningTriangleIndex);
+    return sub_1411eb040(arStream, this);
 }
 
 // sub_1411ebc10  name: BSNavmeshTriangleDoorPortal::IsValid  // src: FO4_PDB (?IsValid@BSNavmeshTriangleDoorPortal@@QEBA_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 2.5 above the next one)
@@ -57,12 +39,11 @@ char BSNavmeshTriangleDoorPortal::Read(PathingStreamMasterFileRead* arStream /* 
 // body: MUDCRAB (skyrim_shared/pathfinding/NavmeshPortal11ebc10.cpp)
 bool BSNavmeshTriangleDoorPortal::IsValid() {
     SKD_FN(1411ebc10);
-    const Struct_1411ebc10_ref* ref /* src: GUESS (medium) */ = (const Struct_1411ebc10_ref*)this;
     // @+0 holds a nonzero id, @+4 a u16 index where 0xFFFF means unset
     bool valid = true;
-    if (ref->navMeshId == 0) {
+    if (this->navMeshId == 0) {
         valid = false;
-    } else if ((unsigned short)ref->triangle == 0xffff) {
+    } else if ((unsigned short)this->triangle == 0xffff) {
         valid = false;
     }
     return valid;

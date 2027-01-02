@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/BSShaderProperty.h"
 
+struct BSRenderPass;
 struct BSDynamicTriShape;
 struct BSEffectShaderData;
 struct BSFadeNode;
@@ -131,7 +132,7 @@ struct BSDistantTreeShaderProperty : public BSShaderProperty {
     uint32_t instanceCount;                   // 88  std::uint32_t
     uint32_t unk8C;                           // 8C  std::uint32_t
     uint64_t instancesA;                      // 90  std::uint64_t  // src: FNV_XBOX_PDB
-    uint64_t depthRenderPass;                 // 98  std::uint64_t  // src: FO4_PDB (confidence: high) BSDistantTreeShaderProperty::pDepthRenderPass (depth pass made once and cached by GetRenderDepthPass in both games)
+    BSRenderPass* depthRenderPass;            // 98  // src: FO4_PDB (confidence: high) BSDistantTreeShaderProperty::pDepthRenderPass (depth pass made once and cached by GetRenderDepthPass in both games)  // type src: FO4_PDB
     uint64_t depthRenderPassList;             // A0  std::uint64_t  // src: GUESS (confidence: medium) (pass list for modes 0xC to 0xF, using the depth pass technique)
     uint64_t unkA8;                           // A8  std::uint64_t
 

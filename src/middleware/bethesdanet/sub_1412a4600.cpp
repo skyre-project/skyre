@@ -2,19 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412a4600: bnet::Account::RetrieveExternalAccount async request wrapper
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412a4600_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a4600_a2 {
-    unsigned char _pad_0[0x38];
-    unsigned long long function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412a4600_a2) == 0x40, "Struct_1412a4600_a2 layout");
-}
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** authOut);  // 1412a6b80
@@ -97,7 +89,7 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412a4600(char* accountKey /* src: GUESS (medium) */, Struct_1412a4600_a2* callback /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_1412a4600(char* accountKey /* src: GUESS (medium) */, std__function* callback /* src: GUESS (medium) */) {
     StdFuncArgGuard arg_guard{(uint64_t)callback};
     uint64_t handle = 0xFFFFFFFFFFFFFFFFULL;
     SharedPtrPair sp(accountKey);
@@ -141,18 +133,18 @@ extern "C" uint64_t sub_1412a4600(char* accountKey /* src: GUESS (medium) */, St
                 v7[0] = (uint64_t)vtbl_141ad7e58;
                 uint64_t* r15 = v7 + 9;
                 r15[7] = 0;
-                uint64_t unk38 = callback->function;
+                uint64_t unk38 = (unsigned long long)callback->impl;
                 if (unk38) {
                     if (unk38 != (uint64_t)callback) {
                         r15[7] = unk38;
-                        callback->function = 0;
+                        callback->impl = 0;
                     } else {
                         r15[7] = (*(uint64_t(__fastcall**)(uint64_t, uint64_t*))(*(uint64_t*)unk38 + 8))(unk38, r15);
-                        uint64_t function = callback->function;
+                        uint64_t function = (unsigned long long)callback->impl;
                         if (function) {
                             bool dl = (function != (uint64_t)callback);
                             (*(void(__fastcall**)(uint64_t, bool))(*(uint64_t*)function + 0x20))(function, dl);
-                            callback->function = 0;
+                            callback->impl = 0;
                         }
                     }
                 }

@@ -1,6 +1,8 @@
 // name: hkpContinuousSimulation::collideEntitiesBroadPhaseContinuousFindPairs  // src: HAVOK_SDK (between matched neighbours of the same object 0.613, 2 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpContinuousSimulation::collideEntitiesBroadPhaseContinuousFindPairs(hkpEntity * *,int,hkpWorld *,hkArray<hkpBroadPhaseHandlePair,hkContainerHeapAllocator> &,hkArray<hkpBroadPhaseHandlePair,hkContainerHeapAllocator> &))
 // sub_1410d4ee0: gather entity AABBs, run broadphase updateAabbs, and remove duplicate pairs
 #include "types/hkMemoryRouter.h"
+#include "types/hkpWorldObject.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/Struct_1410d4ee0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -25,15 +27,6 @@ static_assert(sizeof(Struct_1410d4ee0_aabbs) == 0xC, "Struct_1410d4ee0_aabbs lay
 }
 
 namespace {
-// Struct_1410d4ee0_prefEnt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4ee0_prefEnt {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d4ee0_prefEnt) == 0x28, "Struct_1410d4ee0_prefEnt layout");
-}
-
-namespace {
 // Struct_1410d4ee0_bp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d4ee0_bp {
     unsigned char _pad_0[0x28];
@@ -52,39 +45,6 @@ struct Struct_1410d4ee0_c0 {
     unsigned char nextRecord[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d4ee0_c0) == 0x20, "Struct_1410d4ee0_c0 layout");
-}
-
-namespace {
-// Struct_1410d4ee0_c1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4ee0_c1 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d4ee0_c1) == 0x18, "Struct_1410d4ee0_c1 layout");
-}
-
-namespace {
-// Struct_1410d4ee0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4ee0_c2 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d4ee0_c2) == 0x18, "Struct_1410d4ee0_c2 layout");
-}
-
-namespace {
-// Struct_1410d4ee0_c3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4ee0_c3 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d4ee0_c3) == 0x18, "Struct_1410d4ee0_c3 layout");
 }
 
 namespace {
@@ -186,7 +146,7 @@ extern "C" void sub_1410d4ee0(void* a1, void** entities, unsigned int numEntitie
             Struct_1410d4ee0_ent* ent = (Struct_1410d4ee0_ent*)*(char**)((char*)outHandle + entDelta);
             void* entLocal = ent;
             if (i >= 4) {
-                Struct_1410d4ee0_prefEnt* prefEnt = (Struct_1410d4ee0_prefEnt*)((Struct_1410d4ee0_outHandle*)((char*)outHandle + entDelta))->prefetchEntity;
+                hkpWorldObject* prefEnt = (hkpWorldObject*)((Struct_1410d4ee0_outHandle*)((char*)outHandle + entDelta))->prefetchEntity;
                 _mm_prefetch((char*)&prefEnt->collidable, _MM_HINT_T0);
             }
             *outHandle = &ent->broadPhaseHandle;
@@ -213,11 +173,11 @@ extern "C" void sub_1410d4ee0(void* a1, void** entities, unsigned int numEntitie
     }
 
     TimerStream* ts1 = (TimerStream*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d4ee0_c1* c1 = (Struct_1410d4ee0_c1*)ts1->cur;
+    hkMonitorStream__TimerCommand* c1 = (hkMonitorStream__TimerCommand*)ts1->cur;
     if ((char*)c1 < ts1->end) {
-        c1->timerName = "St3AxisSweep";
-        c1->timestamp = __rdtsc();
-        ts1->cur = (char*)&c1->nextRecord;
+        c1->name = "St3AxisSweep";
+        c1->timeStamp = __rdtsc();
+        ts1->cur = (char*)&c1->next;
     }
 
     Struct_1410d4ee0_bp* bp = (Struct_1410d4ee0_bp*)sim->broadPhase;
@@ -248,20 +208,20 @@ extern "C" void sub_1410d4ee0(void* a1, void** entities, unsigned int numEntitie
 
     if (added->size + removed->size > 0) {
         TimerStream* ts2 = (TimerStream*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_1410d4ee0_c2* c2 = (Struct_1410d4ee0_c2*)ts2->cur;
+        hkMonitorStream__TimerCommand* c2 = (hkMonitorStream__TimerCommand*)ts2->cur;
         if ((char*)c2 < ts2->end) {
-            c2->timerName = "StRemoveDup";
-            c2->timestamp = __rdtsc();
-            ts2->cur = (char*)&c2->nextRecord;
+            c2->name = "StRemoveDup";
+            c2->timeStamp = __rdtsc();
+            ts2->cur = (char*)&c2->next;
         }
         hkpTypedBroadPhaseDispatcher_removeDuplicates(added, removed);
     }
 
     TimerStream* ts3 = (TimerStream*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d4ee0_c3* c3 = (Struct_1410d4ee0_c3*)ts3->cur;
+    hkMonitorStream__TimerCommand* c3 = (hkMonitorStream__TimerCommand*)ts3->cur;
     if ((char*)c3 < ts3->end) {
-        c3->timerName = "lt";
-        c3->timestamp = __rdtsc();
-        ts3->cur = (char*)&c3->nextRecord;
+        c3->name = "lt";
+        c3->timeStamp = __rdtsc();
+        ts3->cur = (char*)&c3->next;
     }
 }

@@ -35,7 +35,7 @@ void* BGSProcedureTreeConditionalItem::Destruct() {
 }
 
 // sub_140458ef0  name: BGSProcedureTreeConditionalItem::`scalar deleting destructor'  // src: FO4_PDB (order: between 140458e70 and 140458f40; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 110, here 76)
-// sub_140458ef0: scalar deleting destructor for BGSProcedureTreeConditionalItem (size 0x10)
+// sub_140458ef0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureTreeConditionalItem* BGSProcedureTreeConditionalItem::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 = free memory after destruction) */) {
     SKD_FN(140458ef0);
     *(void**)this = BGSProcedureTreeConditionalItem_vftable;
@@ -58,8 +58,7 @@ void BGSProcedureTreeConditionalItem::Load(TESFile* mod /* src: COMMONLIB (vtabl
 unsigned long long BGSProcedureTreeConditionalItem::CreateExecState() {
     SKD_FN(14048a370);
     u64* keyPtr = (u64*)((void* (*)(char*))(*(const BGSProcedureTreeConditionalItem_vtbl**)(this))->QType)((char*)this);  // src: GUESS (medium)
-    Opaque_14048a370_manager* manager = (Opaque_14048a370_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
-    u64 lookupResult = BSTScatterTable_Lookup_5d070(manager, keyPtr);  // src: GUESS (medium)
+    u64 lookupResult = BSTScatterTable_Lookup_5d070((Opaque_14048a370_manager*)BGSProcedureTreeExecStateFactory_QInstance(), keyPtr);  // src: GUESS (medium)
     // A nonzero lookup hit is dispatched through vtable slot 1 of the result.
     if (lookupResult)
         return (unsigned long long)((IBSTCreator*)lookupResult)->CreateImpl();

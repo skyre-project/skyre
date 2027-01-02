@@ -76,7 +76,7 @@ void NiBlendInterpolator::LoadBinary(BSStream* stream /* src: GUESS (medium) */)
         entries = (char*)(block + 1);
         EHVectorConstructorIterator(entries, 0x20, count, NiBlendInterpolator_InterpArrayItem_ctor, NiPointer_DecRefAndRelease);
     }
-    this->interpArray = entries;
+    this->interpArray = (NiBlendInterpolator__InterpArrayItem*)entries;
     NiStreamLoadBinary(*stream, this->weightThreshold);
     NiObject* result = 0;  // src: GUESS (medium)
     if (!(this->flags & 1)) {

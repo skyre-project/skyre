@@ -1,15 +1,7 @@
 // name: Actor::AreAllSlotsInactive  // src: GUESS (confidence: low) (scans four slots at +0x1a8, ORs per-slot bits via vfunc, returns whether mask is zero; early-out on )
 // sub_1406d6890: early-out on global/flag, else scan 4 slots at +0x1a8 building a bitmask via vfunc+0xA8; returns mask==0.
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1406d6890_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d6890_self {
-    unsigned char _pad_0[0x1A8];
-    unsigned char magicCasters[0x8];  // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1406d6890_self) == 0x1B0, "Struct_1406d6890_self layout");
-}
+#include "types/Actor.h"
 
 namespace {
 // Struct_1406d6890_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -32,7 +24,7 @@ static_assert(sizeof(Struct_1406d6890_slotObj) == 0x30, "Struct_1406d6890_slotOb
 extern "C" long long DAT_1431df300;
 extern "C" unsigned char DAT_1420a9710;
 
-extern "C" bool sub_1406d6890(Struct_1406d6890_self* self /* src: GUESS (medium) */) {
+extern "C" bool sub_1406d6890(Actor* self /* src: GUESS (medium) */) {
     // early-out: skip the slot scan when this object matches the global and the flag is set
     if ((long long)self != TESObjectREFR_pPlayerRefr && bRegenNPCMagickaDuringCast)
         return true;

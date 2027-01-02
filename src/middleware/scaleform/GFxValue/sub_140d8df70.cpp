@@ -1,6 +1,7 @@
 // name: GAutoPtr<GFxEditTextCharacter::CSSHolder>::~GAutoPtr  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.986, 1 matched callees agree; declared GAutoPtr<GFxEditTextCharacter::CSSHolder>::~GAutoPtr<GFxEditTextCharacter::CSSHolder>(void))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GMemoryHeap.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -10,16 +11,6 @@ struct Struct_140d8df70_v1 {
     unsigned char elements[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8df70_v1) == 0x10, "Struct_140d8df70_v1 layout");
-}
-
-namespace {
-// Struct_140d8df70_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8df70_v3 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d8df70_v3) == 0x18, "Struct_140d8df70_v3 layout");
 }
 
 namespace {
@@ -42,11 +33,11 @@ extern "C" void sub_140d8df70(Struct_140d8df70_a1* self) {
         if (self->isOwner) {
             self->isOwner = 0;
             GArrayDataBase_dtor_8df00((char*)&unk00->elements);
-            Struct_140d8df70_v3* object = (Struct_140d8df70_v3*)unk00->heldObject;
+            GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)unk00->heldObject;
             if (object) {
-                unsigned unk10 = object->refCount;
+                unsigned unk10 = object->RefCount;
                 if (unk10 & 0x3ffffff) {
-                    object->refCount = unk10 - 1;
+                    object->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 }
             }

@@ -1,6 +1,7 @@
 // name: BSTScatterTable::RemoveByKey  // src: GUESS (confidence: low) (walks 0x18-byte bucket entries with chained nodes, compares keys via comparer, unlinks and releases )
 #include "polymorphic_object.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -19,33 +20,6 @@ struct Struct_1409affe0_unk08 {
     unsigned int freeCount;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409affe0_unk08) == 0x34, "Struct_1409affe0_unk08 layout");
-}
-
-namespace {
-// Struct_1409affe0_newHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409affe0_newHandle {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409affe0_newHandle) == 0xC, "Struct_1409affe0_newHandle layout");
-}
-
-namespace {
-// Struct_1409affe0_nodeHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409affe0_nodeHandle {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409affe0_nodeHandle) == 0xC, "Struct_1409affe0_nodeHandle layout");
-}
-
-namespace {
-// Struct_1409affe0_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409affe0_oldHandle {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409affe0_oldHandle) == 0xC, "Struct_1409affe0_oldHandle layout");
 }
 
 namespace {
@@ -139,8 +113,8 @@ extern "C" void sub_1409affe0(clib::BSTScatterTableBody* self /* src: GUESS (med
         } else {
             *(unsigned*)entry = node->key;
             long long* nodeHandleSlot = (long long*)&node->nodeHandle;  // src: GUESS (medium) handle slot of replacement node
-            Struct_1409affe0_newHandle* newHandle = (Struct_1409affe0_newHandle*)*(char**)nodeHandleSlot;  // src: GUESS (medium) refcounted handle
-            Struct_1409affe0_oldHandle* oldHandle = (Struct_1409affe0_oldHandle*)entry->item;  // src: GUESS (medium) previous handle being replaced
+            CountedObject* newHandle = (CountedObject*)*(char**)nodeHandleSlot;  // src: GUESS (medium) refcounted handle
+            CountedObject* oldHandle = (CountedObject*)entry->item;  // src: GUESS (medium) previous handle being replaced
             if ((char*)newHandle != (char*)oldHandle) {
                 if (newHandle) _InterlockedIncrement((volatile long*)&newHandle->refCount);
                 entry->item = (char*)newHandle;
@@ -152,7 +126,7 @@ extern "C" void sub_1409affe0(clib::BSTScatterTableBody* self /* src: GUESS (med
         }
         ++entry;
     LABEL_27: {
-        Struct_1409affe0_nodeHandle* nodeHandle = (Struct_1409affe0_nodeHandle*)node->nodeHandle;  // src: GUESS (medium) handle owned by the released node
+        CountedObject* nodeHandle = (CountedObject*)node->nodeHandle;  // src: GUESS (medium) handle owned by the released node
         node->next = 0;
         if (nodeHandle && _InterlockedExchangeAdd((volatile long*)&nodeHandle->refCount, -1) == 1)
             ((PolymorphicObject*)nodeHandle)->DeletingDtor(1);

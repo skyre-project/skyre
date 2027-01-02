@@ -15,42 +15,6 @@
 #include "second_base.h"
 
 namespace {
-// Struct_140329870_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140329870_owner {
-    unsigned char _pad_0[0x30];
-    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140329870_owner) == 0x38, "Struct_140329870_owner layout");
-}
-
-namespace {
-// Struct_140329920_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140329920_child {
-    unsigned char _pad_0[0x30];
-    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140329920_child) == 0x38, "Struct_140329920_child layout");
-}
-
-namespace {
-// Struct_140329980_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140329980_parent {
-    unsigned char _pad_0[0x30];
-    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140329980_parent) == 0x38, "Struct_140329980_parent layout");
-}
-
-namespace {
-// Struct_1403299f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403299f0_p {
-    unsigned char _pad_0[0x30];
-    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403299f0_p) == 0x38, "Struct_1403299f0_p layout");
-}
-
-namespace {
 // Struct_140329a30_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140329a30_unk30 {
     unsigned char _pad_0[0x50];
@@ -62,9 +26,6 @@ static_assert(sizeof(Struct_140329a30_unk30) == 0x58, "Struct_140329a30_unk30 la
 // Opaque_140329640_newCategory: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140329640_newCategory;
 
-// Opaque_1403299f0_p: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403299f0_p;
-
 namespace {
 // Struct_140329640_outData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329640_outData {
@@ -73,15 +34,6 @@ struct Struct_140329640_outData {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140329640_outData) == 0x28, "Struct_140329640_outData layout");
-}
-
-namespace {
-// Struct_140329820_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140329820_child {
-    unsigned char _pad_0[0x30];
-    Struct_140329a30_unk30* soundCategory;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140329820_child) == 0x38, "Struct_140329820_child layout");
 }
 
 namespace {
@@ -214,7 +166,6 @@ static_assert(offsetof(BGSSoundCategory, flags) == kPartOffset + offsetof(SoundC
 static_assert(offsetof(BGSSoundCategory, volumeMult) == kPartOffset + offsetof(SoundCategoryPart, volume), "volume");
 
 // sub_140329260  name: BGSSoundCategory::BGSSoundCategory  // src: LE_MAP (??0BGSSoundCategory@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140329260: BGSSoundCategory constructor
 void* BGSSoundCategory::Construct() {
     SKD_FN(140329260);
     __assume(this != nullptr);
@@ -369,10 +320,10 @@ bool BGSSoundCategory::Matches(char* category /* src: GUESS (medium) */) {
     char* selfOrNull = self ? ((char*)this) : (char*)0;  // src: GUESS (low)
     if (selfOrNull == category)
         return true;
-    Struct_140329820_child* child = (Struct_140329820_child*)self->parentCategory;  // src: GUESS (low)
+    BGSSoundCategory* child = self->parentCategory;  // src: GUESS (low)
     if (!child)
         return false;
-    bool matched = ((BSISoundCategory*)&child->soundCategory)->Matches(category);  // src: GUESS (high) [retyped vcall BSISoundCategory: GUESS (confidence: medium), read off the code]
+    bool matched = (&static_cast<BSISoundCategory&>(*child))->Matches(category);  // src: GUESS (high) [retyped vcall BSISoundCategory: GUESS (confidence: medium), read off the code]
     if (matched)
         return true;
     return false;
@@ -384,9 +335,9 @@ float BGSSoundCategory::GetCategoryVolume_140329870() {
     const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
     float categoryVolume;  // src: GUESS (medium)
     // Owner, when present, supplies the volume through its embedded interface at +0x30.
-    Struct_140329870_owner* owner = (Struct_140329870_owner*)self->parentCategory;  // src: GUESS (low)
+    BGSSoundCategory* owner = self->parentCategory;  // src: GUESS (low)
     if (owner) {
-        float ownerVolume = ((BSISoundCategory*)&owner->soundCategory)->GetCategoryVolume();  // src: GUESS (low)
+        float ownerVolume = (&static_cast<BSISoundCategory&>(*owner))->GetCategoryVolume();  // src: GUESS (low)
         categoryVolume = ownerVolume;
     } else {
         categoryVolume = kFloat_1_copy10;
@@ -400,10 +351,10 @@ float BGSSoundCategory::GetCategoryVolume_140329870() {
 float BGSSoundCategory::GetCategoryFrequency_140329920() {
     SKD_FN(140329920);
     const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
-    Struct_140329920_child* child = (Struct_140329920_child*)self->parentCategory;  // src: GUESS (medium) pointer at +0x10, null-checked before use
+    BGSSoundCategory* child = self->parentCategory;  // src: GUESS (medium) pointer at +0x10, null-checked before use
     if (!child)
         return kFloat_1_copy10 * self->frequencyMult;
-    return ((BSISoundCategory*)&child->soundCategory)->GetCategoryFrequency() * self->frequencyMult;
+    return (&static_cast<BSISoundCategory&>(*child))->GetCategoryFrequency() * self->frequencyMult;
 }
 
 // sub_140329980  name: BGSSoundCategory::GetCategoryAttenuation  // src: COMMONLIB (vtable slot 0x6: [[nodiscard]] virtual std::uint16_t GetCategoryAttenuation() const = 0)
@@ -413,11 +364,11 @@ int BGSSoundCategory::GetCategoryAttenuation_140329980() {
     // flag bits 0-1 set: return the fixed default of 4000
     if ((*(unsigned char*)&self->stateFlags & 3) != 0)
         return 0xFA0;
-    Struct_140329980_parent* parent = (Struct_140329980_parent*)self->parentCategory;  // src: GUESS (medium)
+    BGSSoundCategory* parent = self->parentCategory;  // src: GUESS (medium)
     short parentAttenuation;  // src: GUESS (low)
     if (parent) {
         // slot 6 of the sub-object at parent+0x30 (GetCategoryAttenuation)
-        parentAttenuation = ((BSISoundCategory*)&parent->soundCategory)->GetCategoryAttenuation();
+        parentAttenuation = (&static_cast<BSISoundCategory&>(*parent))->GetCategoryAttenuation();
     } else {
         parentAttenuation = 0;
     }
@@ -435,10 +386,10 @@ bool BGSSoundCategory::CategoryPaused_1403299f0() {
     SKD_FN(1403299f0);
     const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
     if (!((*(unsigned char*)&self->stateFlags >> 1) & 1)) {
-        Opaque_1403299f0_p* p = (Opaque_1403299f0_p*)self->parentCategory;
+        BGSSoundCategory* p = self->parentCategory;
         if (!p)
             return false;
-        BSISoundCategory* obj = (BSISoundCategory*)((Struct_1403299f0_p*)p)->soundCategory;  // src: GUESS (confidence: medium) (read off the code: obj -> BSISoundCategory)
+        BSISoundCategory* obj = &static_cast<BSISoundCategory&>(*(p));  // src: GUESS (confidence: medium) (read off the code: obj -> BSISoundCategory)
         if (!obj->CategoryPaused())
             return false;
     }
@@ -451,17 +402,17 @@ bool BGSSoundCategory::CategoryMute_140329a30() {
     SKD_FN(140329a30);
     const WholeObject<BGSSoundCategory, 0x30> self(this);  // called through the BSISoundCategory part at 30
     if (!(*(char*)&self->stateFlags & 1)) {
-        Struct_140329820_child* linked = (Struct_140329820_child*)self->parentCategory;  // src: GUESS (low) pointer stored at +0x10
+        BGSSoundCategory* linked = self->parentCategory;  // src: GUESS (low) pointer stored at +0x10
         if (!linked)
             return false;
-        if (!(*(unsigned char (**)(void*))(linked->soundCategory)->unk50)(&linked->soundCategory))  // src: GUESS (low) vslot 0x50 = slot 0x0A
+        if (!(*(unsigned char (**)(void*))((*(Struct_140329a30_unk30 **)&static_cast<BSISoundCategory&>(*linked)))->unk50)((Struct_140329a30_unk30 **)&static_cast<BSISoundCategory&>(*linked)))  // src: GUESS (low) vslot 0x50 = slot 0x0A
             return false;
     }
     return true;
 }
 
 // sub_140329d50  name: BGSSoundCategory::~BGSSoundCategory  // src: COMMONLIB (vtable slot 0x0: ~BGSSoundCategory() override)
-// sub_140329d50: BGSSoundCategory-style scalar deleting dtor (vptr writes, base teardown, sized delete when a2&1).
+// sub_140329d50: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSSoundCategory* BGSSoundCategory::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140329d50);
     (*(void**)this) = BGSSoundCategory_vftable;

@@ -5,6 +5,7 @@
 // flags to clear (default: none, or all for SWF version 5). For every named property the member's flag byte is updated
 // via the object's vslot 0x28 / 0x38; with no list the whole object is processed through vslot 0x40 with a stack functor.
 #include "types/GASEnvironment.h"
+#include "types/GASArrayObject.h"
 #include "types/GRefCountBaseGC_323.h"
 #include "types/Struct_140d18dc0.h"
 #include "types/GASFnCall.h"
@@ -56,18 +57,6 @@ struct Struct_140d18dc0_v18 {
 static_assert(sizeof(Struct_140d18dc0_v18) == 0x28, "Struct_140d18dc0_v18 layout");
 }
 
-namespace {
-// Struct_140d18dc0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d18dc0_v9 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x5C];
-    long long elements;                    // 70  src: GUESS (medium)
-    int elementCount;                          // 78  src: GUESS (medium)
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_140d18dc0_v9) == 0x80, "Struct_140d18dc0_v9 layout");
-}
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" char* GASValue_ToObjectInterface(char* v, char* ctx);  // 140d0e5f0
 extern "C" void GASValue_ToStringImpl(char* v, long long* out, char* ctx, unsigned n, unsigned char flag);  // 140d0ead0
@@ -117,17 +106,17 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
         return;
     char* namesArgument = GASFnCall_Arg((char*)fnCall, 1);
     long long index = 0;
-    Struct_140d18dc0_v9* unk00 = 0;
+    GASArrayObject* unk00 = 0;
     unsigned char ch = namesArgument[0];
     if (ch == 5) {
         Struct_140d18dc0_v42* namesText;
         long long splitHold;
         GASValue_ToStringImpl(namesArgument, (long long*)&namesText, (char*)fnCall->Env, 0xffffffffu, 0);
         Struct_140d18dc0* splitNames = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&splitHold, (char*)fnCall->Env, (long long*)&namesText, ",", 0x3fffffff);
-        unk00 = (Struct_140d18dc0_v9*)splitNames->arrayObject;
+        unk00 = (GASArrayObject*)splitNames->arrayObject;
         if (unk00) {
-            unk00->refCount = (unk00->refCount + 1) & 0x8fffffffu;
-            unk00 = (Struct_140d18dc0_v9*)splitNames->arrayObject;
+            unk00->refCount = ((unsigned int)unk00->refCount + 1) & 0x8fffffffu;
+            unk00 = (GASArrayObject*)splitNames->arrayObject;
         }
         relRef(splitHold);
         if (--namesText->refCount == 0)
@@ -137,7 +126,7 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
         Struct_140d18dc0_v18* namesArray = (Struct_140d18dc0_v18*)GASValue_ToObject(namesSlot, (char*)fnCall->Env);
         if (namesArray) {
             if ((*(TypeFn*)(namesArray->interfaceVtable)->unk10)(&namesArray->interfaceVtable) == 7) {
-                unk00 = (Struct_140d18dc0_v9*)namesArray;
+                unk00 = (GASArrayObject*)namesArray;
                 namesArray->refCount = (namesArray->refCount + 1) & 0x8fffffffu;
             } else {
                 int t = (*(TypeFn*)(namesArray->interfaceVtable)->unk10)(&namesArray->interfaceVtable);
@@ -147,10 +136,10 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
                 long long reloadHold;
                 GASValue_ToStringImpl(namesArgument, (long long*)&reloadText, (char*)fnCall->Env, 0xffffffffu, 0);
                 Struct_140d18dc0* reloadedSplit = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&reloadHold, (char*)fnCall->Env, (long long*)&reloadText, ",", 0x3fffffff);
-                unk00 = (Struct_140d18dc0_v9*)reloadedSplit->arrayObject;
+                unk00 = (GASArrayObject*)reloadedSplit->arrayObject;
                 if (unk00) {
-                    unk00->refCount = (unk00->refCount + 1) & 0x8fffffffu;
-                    unk00 = (Struct_140d18dc0_v9*)reloadedSplit->arrayObject;
+                    unk00->refCount = ((unsigned int)unk00->refCount + 1) & 0x8fffffffu;
+                    unk00 = (GASArrayObject*)reloadedSplit->arrayObject;
                 }
                 relRef(reloadHold);
                 if (--reloadText->refCount == 0)
@@ -174,7 +163,7 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
     unsigned char clearFlags = clearMask & 7;
     char* unkF0 = (char*)&fnCall->Env->StringContext_pContext;
     if (unk00) {
-        long long unk78 = unk00->elementCount;
+        long long unk78 = (*(int*)&unk00->elementCount);
         if (unk78 > 0) {
             do {
                 char* nameEntry = ((char**)unk00->elements)[index];

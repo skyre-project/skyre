@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct TemporalAAPass;
 struct BSImagespaceShader;
 struct BSTriShape;
 struct ImageSpaceBaseData;
@@ -64,7 +65,7 @@ struct ImageSpaceManager {
     BSImagespaceShader* BSImagespaceShaderISSILComposite; // 1D8  NiPointer<BSImagespaceShader>
     BSImagespaceShader* BSImagespaceShaderISSimpleColor; // 1E0  NiPointer<BSImagespaceShader>
     BSImagespaceShader* BSImagespaceShaderISSnowSSS; // 1E8  NiPointer<BSImagespaceShader>
-    void* BSImagespaceShaderISTemporalAA;     // 1F0  UNK_BSImagespaceShaderISTemporalAA*
+    TemporalAAPass* BSImagespaceShaderISTemporalAA;  // 1F0  UNK_BSImagespaceShaderISTemporalAA*  // type src: EXE (the code stores or reads this class here)
     BSImagespaceShader* BSImagespaceShaderISUpsampleDynamicResolution; // 1F8  NiPointer<BSImagespaceShader>
     BSImagespaceShader* BSImagespaceShaderISWaterBlend; // 200  NiPointer<BSImagespaceShader>
     BSImagespaceShader* BSImagespaceShaderISUnderwaterMask; // 208  NiPointer<BSImagespaceShader>

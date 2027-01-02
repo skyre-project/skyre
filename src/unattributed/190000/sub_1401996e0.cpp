@@ -30,15 +30,6 @@ static_assert(sizeof(Struct_1401996e0_entry) == 0x10, "Struct_1401996e0_entry la
 }
 
 namespace {
-// Struct_1401996e0_refToRelease: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401996e0_refToRelease {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401996e0_refToRelease) == 0x2C, "Struct_1401996e0_refToRelease layout");
-}
-
-namespace {
 // Struct_1401996e0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401996e0_request {
     unsigned char _pad_0[0x1C];
@@ -91,7 +82,7 @@ extern "C" char sub_1401996e0(clib::BSTScatterTableBody* queue /* src: GUESS (me
             (int)((long long*)request)[1] != (int)handle[0]) {
             TESObjectREFR* resolvedRef = 0;  // src: GUESS (medium) [retyped resolvedRef -> TESObjectREFR: GUESS (confidence: low), read off the code]
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &resolvedRef);
-            Struct_1401996e0_refToRelease* refToRelease = (Struct_1401996e0_refToRelease*)resolvedRef;  // src: GUESS (medium)
+            TESObjectREFR* refToRelease = resolvedRef;  // src: GUESS (medium)
             if (resolvedRef != 0 && (char)resolvedRef->IsDead(0) == 0) {
                 bool nameCompare = true;  // src: GUESS (low)
                 if (request->actorsOnly != 0) {
@@ -119,7 +110,7 @@ extern "C" char sub_1401996e0(clib::BSTScatterTableBody* queue /* src: GUESS (me
                 }
             }
             if (refToRelease != 0) {
-                long prevRefCount = _InterlockedExchangeAdd((long*)&refToRelease->refCount, -1);  // src: GUESS (medium)
+                long prevRefCount = _InterlockedExchangeAdd((long*)&refToRelease->_refCount, -1);  // src: GUESS (medium)
                 if (((prevRefCount - 1) & 0x3ff) == 0) {
                     long long releaseBase = (long long)refToRelease + 0x20;  // src: GUESS (low)
                     ((NiRefObject*)releaseBase)->DeleteThis();

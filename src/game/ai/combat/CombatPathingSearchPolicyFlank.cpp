@@ -2,6 +2,9 @@
 // Layout: types/CombatPathingSearchPolicyFlank.h
 #include "static_name_hash.h"
 #include "types/CombatPathingSearchPolicyFlank.h"
+#include "engine_views.h"
+#include "types/CombatTargetLocationSearch.h"
+#include "types/CombatPathingRequest.h"
 #include "types/CombatNavmeshSearch.h"
 #include "types/Struct_14085efd0.h"
 #include "types/Struct_1408963e0.h"
@@ -11,6 +14,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/CombatNavmeshSearchParams.h"
 #include "types/Struct_1404e9880.h"
@@ -120,17 +124,6 @@ struct Struct_140899e80_v36 {
 static_assert(sizeof(Struct_140899e80_v36) == 0x10, "Struct_140899e80_v36 layout");
 }
 namespace {
-// Struct_140899e80_a1_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140899e80_a1::unk10; class not known)
-struct Struct_140899e80_a1_unk10 {
-    unsigned char _pad_0[0x30];
-    char* unk30;  // 30
-    unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
-    unsigned char _pad_44[0x4];
-};
-static_assert(sizeof(Struct_140899e80_a1_unk10) == 0x48, "Struct_140899e80_a1_unk10 layout");
-}
-namespace {
 // Struct_140899e80_a1_unk50: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140899e80_a1::unk50; class not known)
 struct Struct_140899e80_a1_unk50 {
     unsigned char _pad_0[0x78];
@@ -144,7 +137,7 @@ namespace {
 // Struct_140899e80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140899e80_a1 {
     unsigned char _pad_0[0x10];
-    Struct_140899e80_a1_unk10* list;   // 10  src: GUESS (low)
+    CombatTargetLocationSearch* list;   // 10  src: GUESS (low)
     void* flankParams;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned char visitedCells[0x4];           // 28  src: GUESS (medium)
@@ -281,7 +274,7 @@ __forceinline float fsel_min(float a, float b) {
 }
 
 __forceinline float fsqrt_inline(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 __forceinline float fabs_inline(float x, __m128 mask) {
@@ -303,16 +296,6 @@ static_assert(sizeof(Struct_14089af30_unk50) == 0x128, "Struct_14089af30_unk50 l
 }
 // Opaque_14089af30_query: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14089af30_query;
-namespace {
-// Struct_14089af30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14089af30_node {
-    unsigned int key;                 // 00  src: GUESS (medium)
-    unsigned char count;                // 04  src: GUESS (low)
-    unsigned char _pad_5[0x3];
-    void* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089af30_node) == 0x10, "Struct_14089af30_node layout");
-}
 extern "C" float CombatPathingSearchPolicyStandard_CalculateCost(CombatNavmeshSearchParams* self, void* a, void* b);  // 1408e3fc0
 extern "C" float DAT_1420a20c8;
 extern "C" float DAT_1420a20e0;
@@ -325,36 +308,12 @@ struct Struct_14089b040_unk160 {
 static_assert(sizeof(Struct_14089b040_unk160) == 0x1C, "Struct_14089b040_unk160 layout");
 }
 namespace {
-// Struct_14089b040_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089b040_v9_2 {
-    unsigned char _pad_0[0x28];
-    float startDirectionX;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089b040_v9_2) == 0x2C, "Struct_14089b040_v9_2 layout");
-}
-namespace {
-// Struct_14089b040_unk168: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089b040_unk168 {
-    unsigned char _pad_0[0x3B];
-    unsigned char unk3B;  // 3B
-};
-static_assert(sizeof(Struct_14089b040_unk168) == 0x3C, "Struct_14089b040_unk168 layout");
-}
-namespace {
 // Struct_14089b040_navmeshPath: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089b040_navmeshPath {
     unsigned char _pad_0[0x58];
     int directionIndex;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b040_navmeshPath) == 0x5C, "Struct_14089b040_navmeshPath layout");
-}
-namespace {
-// Struct_14089b040_sub168: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089b040_sub168 {
-    unsigned char _pad_0[0x104];
-    unsigned char requestFlags;  // 104  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14089b040_sub168) == 0x105, "Struct_14089b040_sub168 layout");
 }
 namespace {
 // Struct_14089b040_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -436,15 +395,6 @@ static_assert(sizeof(Struct_14089b4b0_src) == 0x58, "Struct_14089b4b0_src layout
 extern "C" void EmptyFunction_9e360(void*, void*);  // 14089e360
 extern "C" long long BSTHashMapBase_ForEach(void* a, void* b);  // 14089c090
 struct PathingStreamSaveGame;
-namespace {
-// Struct_1408e44b0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e44b0_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408e44b0_refObj) == 0x10, "Struct_1408e44b0_refObj layout");
-}
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" PathingStreamSaveGame* PathingStreamSaveGame_ctor(void* a, void* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void* a);  // 1407ac2b0
@@ -458,15 +408,6 @@ struct Guard {
 typedef void (*F5)(char*, const void*, unsigned, unsigned, unsigned);
 }
 struct PathingStreamLoadGame;
-namespace {
-// Struct_1408e45b0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e45b0_refPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408e45b0_refPtr) == 0x10, "Struct_1408e45b0_refPtr layout");
-}
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a /* src: GUESS (low) */);  // 1407abb00
 // 1407abb00
@@ -643,7 +584,7 @@ not_found_1:
                 BSPathingLocation_ctor((char*)fromLocation, (char*)&fromNode->location);
                 GuardAb0 fromLocationGuard{fromLocation};
 
-                uint32_t candidateCount = policy->list->unk40;
+                uint32_t candidateCount = policy->list->goalLocationArray.size;
                 // ONE stack object in retail (rbp-0x60): {allocator +0, data +8, capacity +0x10, size +0x18}
                 struct ScrapArrayFull {
                     ScrapArray a;
@@ -708,7 +649,7 @@ not_found_1:
                             ins_func[0] = vtbl_1417e1408;
                             if (ok) {
                                 ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)insertIndex)->distanceSquared = candidateDistSq;
-                                *(uint32_t*)&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)insertIndex)->locationIndex = candidateIndex;
+                                *&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)insertIndex)->locationIndex = candidateIndex;
                             }
                         }
                     skip_insert:
@@ -725,8 +666,8 @@ not_found_1:
                 if (sortedCount > 0) {
                     float thresh_angle = kFloat_0p7853982;
                     while (true) {
-                        uint32_t candidateSlot = *(uint32_t*)&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)sortedIndex)->locationIndex;
-                        char* arr_base = policy->list->unk30;
+                        uint32_t candidateSlot = *&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)sortedIndex)->locationIndex;
+                        char* arr_base = (char *)policy->list->goalLocationArray.data;
                         float* candidatePos = (float*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, arr_base, (size_t)candidateSlot);
 
                         Vec3 goalToCandidate;
@@ -773,7 +714,7 @@ not_found_1:
                                 diff_v.y = fromLocation[1] - goalYCopy;
                                 diff_v.x = fromLocation[0] - goalX;
 
-                                char* candidateBase = policy->list->unk30;
+                                char* candidateBase = (char *)policy->list->goalLocationArray.data;
                                 float diffAngle = NiPoint3_GetUnclampedZAngleFromVector(&diff_v.x);
                                 Struct_140899e80_elem_ptr* elem_ptr = (Struct_140899e80_elem_ptr*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, candidateBase, (size_t)candidateSlot);
                                 float headingError = diffAngle - elem_ptr->centerAngle;
@@ -1099,7 +1040,7 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
     Opaque_14089af30_query* query /* src: GUESS (low) */ = (Opaque_14089af30_query*)query__p;
     float baseScore = CombatPathingSearchPolicyStandard_CalculateCost(self, query, point);  // src: GUESS (medium)
     float score = baseScore;  // src: GUESS (medium)
-    unsigned flags = *(unsigned*)&((Struct_14089af30_unk120*)(((Struct_14089af30_unk50*)self->search)->searchNode))->flags & 0xF;  // src: GUESS (medium)
+    unsigned flags = *&((Struct_14089af30_unk120*)(((Struct_14089af30_unk50*)self->search)->searchNode))->flags & 0xF;  // src: GUESS (medium)
     if (flags >> 1) {
         float halfCount = (float)(long long)(((flags >> 1) + 1) >> 1);  // src: GUESS (low)
         score = baseScore * (halfCount * fCombatFlankingDirectionOffsetCostMult);
@@ -1107,24 +1048,11 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
     float scale = kFloat_1_copy10 / fCombatFlankingLocationGridSize;  // src: GUESS (low)
     unsigned key = flags | (0x10u * (((unsigned)((int)(scale * point->locationX) << 0xE))  // src: GUESS (low)
                                      | ((unsigned)(int)(scale * point->locationY) & 0x3fffu)));
-    unsigned hash;  // src: GUESS (low)
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);  // src: GUESS (low)
-    char* buckets = (char*)self->locationCountEntries;  // src: GUESS (medium)
-    if (buckets) {
-        // hashed key selects a bucket; walk its chain for the matching key
-        unsigned bucketIndex = (self->flags - 1) & hash;  // src: GUESS (medium)
-        Struct_14089af30_node* node = &((Struct_14089af30_node*)buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
-        if (node->next) {
-            while (node->key != key) {
-                node = (Struct_14089af30_node*)node->next;
-                if ((char*)node == (char*)self->locationCountSentinel)
-                    return score;  // src: GUESS (low)
-            }
-            unsigned char count = node->count;  // src: GUESS (medium)
-            if (count) {
-                float multiplier = (float)(int)(((unsigned)count + 1) >> 1) * fCombatFlankingAngleOffsetCostMult;  // src: GUESS (low)
-                score = score * multiplier;
-            }
+    unsigned char count;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint32_t, unsigned char>(self->locationCounts).Find(key, count)) {
+        if (count) {
+            float multiplier = (float)(int)(((unsigned)count + 1) >> 1) * fCombatFlankingAngleOffsetCostMult;  // src: GUESS (low)
+            score = score * multiplier;  // src: GUESS (low)
         }
     }
     return score;  // src: GUESS (low)
@@ -1152,8 +1080,8 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
     float* goalData = goalPolicy;
     Struct_14089b040_v9* pathData = (Struct_14089b040_v9*)flankState->navmeshPath;
 
-    Struct_14089b040_sub168* sub168 = (Struct_14089b040_sub168*)navSearch->request;
-    if ((sub168->requestFlags & 1) == 0) {
+    CombatPathingRequest* sub168 = navSearch->request;
+    if (((*(unsigned char*)&sub168->flags) & 1) == 0) {
         pathData->startX = buf.x;
         pathData->startY = buf.y;
         pathData->startZ = buf.z;
@@ -1170,7 +1098,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
         float dz = pathData->startZ - goalZ;
 
         float lenSq = (dy * dy + dx * dx) + dz * dz;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+        float len = sqrtf(lenSq);
 
         if (len > kFloat_1em6_copy2) {
             float inv = kFloat_1_copy10 / len;
@@ -1184,7 +1112,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
             dx = 0.0f;
         }
 
-        float* dir = &((Struct_14089b040_v9_2*)pathData)->startDirectionX;
+        float* dir = &((CombatFlankingSearchData*)pathData)->startDirection.x;
         dir[0] = dx;
         pathData->startDirectionY = dy;
         pathData->startDirectionZ = dz;
@@ -1203,7 +1131,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
             pathData->fCombatFlankingGoalAngleNear = MapRangeClamped(curLen, fCombatFlankingGoalAngleFarMinDistance, fCombatFlankingGoalAngleFarMaxDistance, fCombatFlankingGoalAngleFarMin, fCombatFlankingGoalAngleFarMax);
         }
 
-        ((Struct_14089b040_unk168*)navSearch->request)->unk3B = 0;
+        navSearch->request->start.location.clientData = 0;
 
         if (iCombatFlankingDirectionOffsetCount + 1 != 0) {
             int odd = 1;
@@ -1260,7 +1188,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
         }
 
         CombatFlankingSearchData* state = (CombatFlankingSearchData*)flankState->navmeshPath;  // src: GUESS (confidence: low) (read off the code: state -> CombatFlankingSearchData)
-        *(float*)&state->currentAngle = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(delta), _mm_set_ss(*(float*)&state->currentAngle)));
+        *&state->currentAngle = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(delta), _mm_set_ss(state->currentAngle)));
     }
 
     CombatFlankingSearchData* res = (CombatFlankingSearchData*)flankState->navmeshPath;  // src: GUESS (confidence: low) (read off the code: res -> CombatFlankingSearchData)
@@ -1275,39 +1203,37 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
 // Known callees: sub_1408e44b0 = VCombatPathDestination::SaveGame, sub_140854fa0 = SaveObjectReference.
 void CombatPathingSearchPolicyFlank::SaveGame(void* stream__p) {
     SKD_FN(14089b3c0);
-    Struct_14089b3c0* self /* src: GUESS (low) */ = (Struct_14089b3c0*)this;
     VObj* stream /* src: GUESS (medium) */ = (VObj*)stream__p;
-    CombatPathingSearchPolicyStandard_SaveGame(self, (BGSSaveGameBuffer*)stream);
+    CombatPathingSearchPolicyStandard_SaveGame(this, (BGSSaveGameBuffer*)stream);
     // self holds two VObj* members at +0x10 and +0x18; both are written to the same stream
-    CombatObject_Save((BGSSaveGameBuffer*)stream, self->unk10);
-    CombatObject_Save((BGSSaveGameBuffer*)stream, self->unk18);
+    CombatObject_Save((BGSSaveGameBuffer*)stream, this->list);
+    CombatObject_Save((BGSSaveGameBuffer*)stream, this->flankParams);
 }
 
 // sub_14089b400  name: CombatPathingSearchPolicyFlank::LoadGame  // src: FO4_PDB (?LoadGame@CombatPathingSearchPolicyFlank@@QEAAXPEAVBGSLoadGameBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 6.6 above the next one)
 void* CombatPathingSearchPolicyFlank::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14089b400);
-    Struct_14089b400* self /* src: GUESS (medium) */ = (Struct_14089b400*)this;
-    CombatPathingSearchPolicyStandard_LoadGame(self, stream);
+    CombatPathingSearchPolicyStandard_LoadGame(this, stream);
     CombatProjectileAimController* newObj10 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile long* oldObj10 = (volatile long*)self->unk10;  // src: GUESS (medium)
+    volatile long* oldObj10 = (volatile long*)this->list;  // src: GUESS (medium)
     if (oldObj10 != (volatile long*)newObj10) {
         if (newObj10)
             _InterlockedIncrement((volatile long*)(&newObj10->_refCount));
-        self->unk10 = newObj10;
+        this->list = newObj10;
         // Release the previous refcounted object; the last reference frees it via vtable slot 1.
         if (oldObj10 && _InterlockedExchangeAdd(oldObj10 + 2, -1) == 1)
             ((void (*)(volatile long*))(*(const NiRefObject_vtbl**)oldObj10)->DeleteThis)(oldObj10);
     }
     CombatProjectileAimController* lastObj18 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    volatile long* oldObj18 = (volatile long*)self->unk18;  // src: GUESS (medium)
+    volatile long* oldObj18 = (volatile long*)this->flankParams;  // src: GUESS (medium)
     if (oldObj18 != (volatile long*)lastObj18) {
         if (lastObj18)
             _InterlockedIncrement((volatile long*)&lastObj18->_refCount);
-        self->unk18 = lastObj18;
+        this->flankParams = lastObj18;
         if (oldObj18 && _InterlockedExchangeAdd(oldObj18 + 2, -1) == 1)
             lastObj18 = (CombatProjectileAimController*)((void* (*)(volatile long*))(*(const NiRefObject_vtbl**)oldObj18)->DeleteThis)(oldObj18);
     }
-    self->unk50 = 0;
+    this->navmeshSearch = 0;
     return lastObj18;  // src: GUESS (low)
 }
 
@@ -1389,7 +1315,7 @@ void CombatPathingSearchPolicyFlank::SaveGame_1408e44b0(BGSSaveGameBuffer* buf /
     SKD_FN(1408e44b0);
     Struct_14089b3c0* src /* src: GUESS (medium) */ = (Struct_14089b3c0*)this;
     Guard guard((char*)buf);  // src: GUESS (low)
-    Struct_1408e44b0_refObj* refObj = (Struct_1408e44b0_refObj*)src->unk00;  // src: GUESS (medium)
+    CountedObject* refObj = (CountedObject*)src->unk00;  // src: GUESS (medium)
     if (refObj)
         _InterlockedIncrement((volatile long*)&refObj->refCount);
     // Guard vtable slot 0x60 (slot 12) takes the object pointer by address.
@@ -1409,7 +1335,7 @@ void CombatPathingSearchPolicyFlank::SaveGame_1408e44b0(BGSSaveGameBuffer* buf /
 void CombatPathingSearchPolicyFlank::LoadGame_1408e45b0(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(1408e45b0);
     char* out /* src: GUESS (medium) */ = (char*)this;
-    Struct_1408e45b0_refPtr* refPtr = 0;  // src: GUESS (medium)
+    CountedObject* refPtr = 0;  // src: GUESS (medium)
     {
         Guard_1408e45b0 g((char*)buffer);  // src: GUESS (medium)
         (*(void (**)(void*, long long*))(*(char**)g.buf + 0x68))(g.buf, (long long*)&refPtr);

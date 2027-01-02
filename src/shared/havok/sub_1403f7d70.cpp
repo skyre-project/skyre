@@ -1,26 +1,9 @@
 // name: BSTHashMapLookupAndAssignRef  // src: GUESS (confidence: low) (hashes srcRef's pointer key, walks bucket chain in table, swaps refcounted ptr into dstRef)
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1403f7d70_oldPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f7d70_oldPtr {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f7d70_oldPtr) == 0x10, "Struct_1403f7d70_oldPtr layout");
-}
-
-namespace {
-// Struct_1403f7d70_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f7d70_candidate {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f7d70_candidate) == 0xC, "Struct_1403f7d70_candidate layout");
-}
 
 namespace {
 struct Struct_1403f7d70_node;
@@ -56,7 +39,7 @@ extern "C" long long sub_1403f7d70(Struct_1403f7d70_dstRef* srcRef /* src: GUESS
     char* bucketBase;  // src: GUESS (medium) (bucket array at table+0x28)
     Struct_1403f7d70_node* node;  // src: GUESS (medium) (current bucket entry)
     char* srcPtrReload;  // src: GUESS (low) (srcRef+0x28 reloaded after calls)
-    Struct_1403f7d70_candidate* candidate;  // src: GUESS (medium) (node+8 object, compared by key)
+    CountedObject* candidate;  // src: GUESS (medium) (node+8 object, compared by key)
     long long candidateValue;  // src: GUESS (low) (vcall result of candidate)
     void* oldPtr;  // src: GUESS (medium) (previous dstRef+0x28 value)
 
@@ -78,7 +61,7 @@ extern "C" long long sub_1403f7d70(Struct_1403f7d70_dstRef* srcRef /* src: GUESS
                         return result;
                 }
                 srcPtrReload = (char*)srcRef->ptrReload;
-                candidate = (Struct_1403f7d70_candidate*)node->clone;
+                candidate = (CountedObject*)node->clone;
                 candidateValue = (*(long long (**)(void*))(*(char**)candidate + 0x10))(candidate);
                 result = (*(long long (**)(void*))(*(char**)srcPtrReload + 0x10))(srcPtrReload);
                 if (result == candidateValue) {
@@ -89,7 +72,7 @@ extern "C" long long sub_1403f7d70(Struct_1403f7d70_dstRef* srcRef /* src: GUESS
                         dstRef->ptrReload = candidate;
                         if (oldPtr) {
                             // Release the old ref; destroy it when the count hits zero.
-                            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)((Struct_1403f7d70_oldPtr*)oldPtr)->refCount, 0xFFFFFFFF);
+                            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldPtr)->refCount, 0xFFFFFFFF);
                             if ((int)result == 1)
                                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldPtr)->DeleteThis)(oldPtr);
                         }

@@ -8,14 +8,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_1409257a0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409257a0_unk10 {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409257a0_unk10) == 0x18, "Struct_1409257a0_unk10 layout");
-}
-namespace {
 // Struct_1409257a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409257a0_obj {
     unsigned char _pad_0[0x58];
@@ -202,7 +194,7 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
                 int mask = obj->mask;
                 if (_bittest((const long*)&mask, idx)) {
                     Struct_1409257a0_elem* elem = (Struct_1409257a0_elem*)((idx < n) ? *(char**)(obj->effects + idx * 8ULL) : nullptr);
-                    uint32_t key = ((Struct_1409257a0_unk10*)elem->baseEffect)->formId;
+                    uint32_t key = ((TESForm*)elem->baseEffect)->formID;
                     uint32_t found = 0xFFFFFFFF;
                     uint32_t i = 0;
                     CatEntry* arr = cats.data;
@@ -262,7 +254,7 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
                 int mask = obj->mask;
                 if (_bittest((const long*)&mask, idx)) {
                     Struct_1409257a0_elem* elem = (Struct_1409257a0_elem*)((idx < n) ? *(char**)(obj->effects + idx * 8ULL) : nullptr);
-                    uint32_t key = ((Struct_1409257a0_unk10*)elem->baseEffect)->formId;
+                    uint32_t key = ((TESForm*)elem->baseEffect)->formID;
                     uint32_t found = 0xFFFFFFFF;
                     uint32_t i = 0;
                     if (numCats) {

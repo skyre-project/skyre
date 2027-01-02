@@ -2,6 +2,7 @@
 // Layout: types/TESObjectREFR.h
 // Part 21: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "types/bhkCollisionFilter.h"
+#include "types/TESObjectLIGH.h"
 #include "types/NiRefObject.h"
 #include "types/bhkBlendCollisionObject.h"
 #include "types/hkpWorldObject.h"
@@ -20,13 +21,6 @@
 #include "types/CollisionUpdateRequest.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_1402e9000_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e9000_baseForm {
-    unsigned char _pad_0[0xEC];
-    unsigned int lightFlags;  // EC  src: GUESS (medium)
-};
-}
 extern "C" char DAT_14207bc80;
 extern "C" char DAT_14207bc68;
 extern "C" bool TESContainer_ContainerCanHoldType(char type);
@@ -69,7 +63,7 @@ int TESObjectREFR::FilteredAddObject(NiCollisionObject* self, CollisionUpdateReq
                 if (TESContainer_ContainerCanHoldType(baseForm->formType)) {
                     needFallback = 0;
                     baseForm = refr->data.objectReference;
-                    if ((char)baseForm->formType == 0x1f && baseForm && !((((Struct_1402e9000_baseForm*)baseForm)->lightFlags >> 1) & 1)) {
+                    if ((char)baseForm->formType == 0x1f && baseForm && !((((TESObjectLIGH*)baseForm)->data_E0.flags >> 1) & 1)) {
                         needFallback = 1;
                     } else {
                         sceneNode->flags = (sceneNode->flags & 0xfffffff9) | 0x10;

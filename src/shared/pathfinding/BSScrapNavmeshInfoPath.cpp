@@ -1,45 +1,60 @@
 // BSScrapNavmeshInfoPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScrapNavmeshInfoPath.h
 #include "types/BSScrapNavmeshInfoPath.h"
-namespace {
-// Struct_1411b8d60_block1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b8d60_block1 {
-    long long allocator;                    // 00  src: GUESS (medium)
-    long long entries;                    // 08  src: GUESS (medium)
-    unsigned int capacity;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned char count[0x8];  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b8d60_block1) == 0x20, "Struct_1411b8d60_block1 layout");
-}
-extern "C" char* BSTArrayBase_ctor(void* p);
-extern "C" unsigned char BSTArrayBase_SetAllocSize(void* arr, void* functor, unsigned int n, unsigned int a, int b);
+extern "C" char* BSTArrayBase_ctor(void* p) throw(...);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* arr, void* functor, unsigned int n, unsigned int a, int b) throw(...);
 extern "C" char vtbl_1417efb40[];
-#define EH(x) try { x; } catch (...) { throw; }
-namespace { struct Functor { void* vt; void* owner; }; }
+
+extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
+extern "C" void BSScrapArray_dtor(void* array);  // 1404c3790
+extern "C" void sub_1411c49c0(void* array);  // the destructor of the first array
+extern "C" void sub_1411c4810(void* path);  // the destructor of the two arrays
+namespace {
+struct ScrapArray {
+    void* heap;
+    void* data;
+    unsigned capacity;
+    unsigned pad14;
+    unsigned size;
+    unsigned pad1C;
+    ScrapArray() : heap(nullptr), data(nullptr), capacity(0) { BSTArrayBase_ctor(&size); }
+    ~ScrapArray() { BSScrapArray_dtor(this); }
+};
+struct ScrapFunctor {  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
+    void* vtbl;
+    void* array;
+    __forceinline ScrapFunctor(void* owner) : vtbl(vtbl_1417efb40), array(owner) {}
+    ~ScrapFunctor() { vtbl = vtbl_1417e1408; }
+};
+// Room for 32 items of 8 bytes.
+__forceinline void Reserve(ScrapArray& array) {
+    ScrapFunctor functor(&array);
+    BSTArrayBase_SetAllocSize(&array.size, &functor, array.capacity, 32, 8);
+}
+struct InfoArray : ScrapArray {
+    __forceinline InfoArray() {}
+    ~InfoArray() { sub_1411c49c0(this); }
+};
+struct PathArrays {
+    InfoArray navmeshInfos;
+    ScrapArray portals;
+    __forceinline PathArrays() {}
+    ~PathArrays() { sub_1411c4810(this); }
+};
+struct PathConstructor : PathArrays {
+    __forceinline PathConstructor() {
+        Reserve(navmeshInfos);
+        Reserve(portals);
+    }
+};
+static_assert(sizeof(PathConstructor) == 0x40, "BSScrapNavmeshInfoPath layout");
+}
 
 // sub_1411b8d60  name: BSScrapNavmeshInfoPath::BSScrapNavmeshInfoPath  // src: LE_MAP (??0BSScrapNavmeshInfoPath@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411b8d60 -- ctor: two (ptr,ptr,int,BSTArray) blocks at +0 and +0x20, each given a scrap-array allocator with 8-byte-aligned 0x20-elem grow
 BSScrapNavmeshInfoPath* BSScrapNavmeshInfoPath::Construct_1411b8d60() {
     SKD_FN(1411b8d60);
-    BSScrapNavmeshInfoPath* self = (BSScrapNavmeshInfoPath*)this;
-  self->unk00 = 0;
-  self->navmeshInfos = 0;
-  self->navmeshInfoCapacity = 0;
-  EH(BSTArrayBase_ctor((char*)&self->navmeshInfoCount));
-  char* block1 = (char*)&self->portalArray;  // src: GUESS (medium) second block at +0x20
-  ((Struct_1411b8d60_block1*)block1)->allocator = 0;
-  ((Struct_1411b8d60_block1*)block1)->entries = 0;
-  ((Struct_1411b8d60_block1*)block1)->capacity = 0;
-  EH(BSTArrayBase_ctor((char*)&((Struct_1411b8d60_block1*)block1)->count[0]));
-  Functor firstAlloc;  // src: GUESS (low) functor for first scrap array, owner = self
-  firstAlloc.vt = vtbl_1417efb40;
-  firstAlloc.owner = self;
-  EH(BSTArrayBase_SetAllocSize((char*)&self->navmeshInfoCount, &firstAlloc, self->navmeshInfoCapacity, 0x20, 8));
-  Functor secondAlloc;  // src: GUESS (low) functor for second scrap array, owner = block1
-  secondAlloc.vt = vtbl_1417efb40;
-  secondAlloc.owner = block1;
-  EH(BSTArrayBase_SetAllocSize((char*)&((Struct_1411b8d60_block1*)block1)->count[0], &secondAlloc, *(unsigned*)&((Struct_1411b8d60_block1*)block1)->capacity, 0x20, 8));
-  return self;
+    ((PathConstructor*)this)->PathConstructor::PathConstructor();
+    return this;
 }

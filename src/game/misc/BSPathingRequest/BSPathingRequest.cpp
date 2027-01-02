@@ -2,6 +2,7 @@
 // Layout: types/BSPathingRequest.h
 #include "polymorphic_object.h"
 #include "types/Struct_1411cbfd0.h"
+#include "engine_views.h"
 #include "types/Struct_1411cbe20.h"
 #include "types/BSPathingLockData.h"
 #include <intrin.h>
@@ -11,6 +12,7 @@
 #include "types/BSPathingStreamRead.h"
 #include "types/IDebugText.h"
 #include <windows.h>
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -63,31 +65,6 @@ struct Struct_BSPathingRequest_restrictions_avoidNodeArray {
 }
 
 namespace {
-// Struct_1411cbe20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411cbe20_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411cbe20_obj) == 0xC, "Struct_1411cbe20_obj layout");
-}
-
-namespace {
-// Struct_1411cbe20_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411cbe20_old {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_1411cbe20_old) == 0xC, "Struct_1411cbe20_old layout");
-}
-
-namespace {
-// Struct_1411cbb10_dstPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411cbb10_dstPtr {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1411cbb10_dstPtr) == 0x10, "Struct_1411cbb10_dstPtr layout");
 }
 
 namespace {
@@ -212,27 +189,10 @@ extern "C" void BSPathingLocation_PrintDebugText(void* dst, char* src, unsigned 
 extern "C" float DAT_1420d40c0;
 extern "C" void operator_delete_sized();  // 1415a743c
 // sub_14071f990: save byte at +0x83, forward to sub_1411b6ae0(this+0x58, src), restore byte, return result.
-namespace {
-// Struct_14071f990_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14071f990_self {
-    unsigned char _pad_0[0x58];
-    unsigned char destination[0x2B];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char locationFlags[0x5];           // 83  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14071f990_self) == 0x88, "Struct_14071f990_self layout");
-}
 struct Rec;
 extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void*, int);
 extern "C" void MovementActorAvoidanceParameters_AddActor(void*, int);
 extern "C" char* BSPathingLocation_GetCell(void* obj /* src: GUESS (low) */);
-extern "C" unsigned int DAT_14369a278;
-extern "C" int DAT_143350940;
-extern "C" long long DAT_143350938;
-extern "C" char DAT_141abd2d8[];
-extern "C" void sub_1417b5d40(void);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
 
 // sub_1411cb830  name: BSPathingRequest::BSPathingRequest  // src: FO4_PDB (BSPathingRequest::BSPathingRequest, grow rv6 G1)
 // sub_1411cb830 -- BSPathingRequest::BSPathingRequest(): refcount 0 + vtable, start location
@@ -357,7 +317,7 @@ void BSPathingRequest::CopyTo(BSPathingRequest* dst) {
     *(unsigned int*)&dst->actorAttributes.radius = *(unsigned int*)&src->actorAttributes.radius;
     *(unsigned int*)&dst->actorAttributes.height = *(unsigned int*)&src->actorAttributes.height;
     Struct_1411cbb10_srcPtr* srcPtr = (Struct_1411cbb10_srcPtr*)self->actorAttributes.lockData;  // src: GUESS (low) (smart-pointer object of source)
-    Struct_1411cbb10_dstPtr* dstPtr = (Struct_1411cbb10_dstPtr*)*(long long**)&dst->actorAttributes.lockData;  // src: GUESS (low) (smart-pointer object of destination)
+    CountedObject* dstPtr = (CountedObject*)*(long long**)&dst->actorAttributes.lockData;  // src: GUESS (low) (smart-pointer object of destination)
     if ((long long*)srcPtr != (long long*)dstPtr) {
         if (srcPtr != 0)
             _InterlockedIncrement((volatile long*)&srcPtr->refCount);
@@ -373,7 +333,7 @@ void BSPathingRequest::CopyTo(BSPathingRequest* dst) {
     dst->actorAttributes.data = src->actorAttributes.data;
     MovementActorAvoidanceParameters_CopyTo((char*)&src->movementActorAvoidanceParameters, (char*)&dst->movementActorAvoidanceParameters);
     srcPtr = (Struct_1411cbb10_srcPtr*)self->defaultParameters;
-    dstPtr = (Struct_1411cbb10_dstPtr*)*(long long**)&dst->defaultParameters;
+    dstPtr = (CountedObject*)*(long long**)&dst->defaultParameters;
     if ((long long*)srcPtr != (long long*)dstPtr) {
         if (srcPtr != 0)
             _InterlockedIncrement((volatile long*)&srcPtr->refCount);
@@ -435,7 +395,7 @@ void BSPathingRequest::SetActorLockData(Struct_1411cbe20* src /* src: GUESS (hig
     unsigned flags = this->actorAttributes.data;  // src: GUESS (medium)
     if (src->unk00) {
         this->actorAttributes.data = flags | 0xc;
-        Struct_1411cbe20_obj* obj = (Struct_1411cbe20_obj*)src->unk00;  // src: GUESS (medium)
+        CountedObject* obj = (CountedObject*)src->unk00;  // src: GUESS (medium)
         BSPathingLockData* old = this->actorAttributes.lockData;  // src: GUESS (medium)
         if ((char*)obj != (char*)old) {
             // AddRef the new object before swapping it in, then release the old one.
@@ -544,9 +504,9 @@ void* BSPathingRequest::SetDestination(void* aDestination__p) {
     Rec* self = (Rec*)this;
     const Rec* aDestination /* name src: FO4_PDB */ = (const Rec*)aDestination__p;
     // Byte at +0x83 is preserved across the forwarded call.
-    unsigned char savedByte = *((unsigned char*)((Struct_14071f990_self*)self)->locationFlags);  // src: GUESS (medium)
-    Rec* result = (Rec*)((void* (*)(void* self, const void* src))BSPathingLocation_assign)(((Struct_14071f990_self*)self)->destination, aDestination);  // src: GUESS (medium)
-    *((unsigned char*)((Struct_14071f990_self*)self)->locationFlags) = savedByte;
+    unsigned char savedByte = *((unsigned char*)&((BSPathingRequest*)self)->goal.location.clientData);  // src: GUESS (medium)
+    Rec* result = (Rec*)((void* (*)(void* self, const void* src))BSPathingLocation_assign)((unsigned char*)&((BSPathingRequest*)self)->goal.location, aDestination);  // src: GUESS (medium)
+    *((unsigned char*)&((BSPathingRequest*)self)->goal.location.clientData) = savedByte;
     return result;
 }
 
@@ -574,7 +534,7 @@ void BSPathingRequest::SetActorAvoidanceParametersIgnoreOneActor(int aiActorID /
 bool BSPathingRequest::IsValid() {
     SKD_FN(1411cc0a0);
     BSPathingLocation_GetCell(&this->start);
-    if ((this->goal.location.flags & 2) != 0 ||
+    if ((this->goal.location.flags & 2) > 0 ||
         *(long long*)BSPathingLocation_GetCell(&this->goal.location) != 0) {
         return (*(unsigned char*)&this->actorAttributes.data & 0x70) != 0;
     }
@@ -586,13 +546,5 @@ bool BSPathingRequest::IsValid() {
 // static
 long long* BSPathingRequest::GetSingleton() {
     SKD_FN(1411cc020);
-    if (BSPathBuilder_GetNullPathTracker_guard <= *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08))
-        return &g_NullPathBuilderTracker;
-    crt_Init_thread_header(&BSPathBuilder_GetNullPathTracker_guard);
-    if (BSPathBuilder_GetNullPathTracker_guard != -1)
-        return &g_NullPathBuilderTracker;
-    g_NullPathBuilderTracker = (long long)NullPathBuilderTracker_vftable;
-    crt_atexit(sub_1417b5d40);
-    crt_Init_thread_footer(&BSPathBuilder_GetNullPathTracker_guard);
-    return &g_NullPathBuilderTracker;
+    return (long long*)GetNullPathBuilderTracker();
 }

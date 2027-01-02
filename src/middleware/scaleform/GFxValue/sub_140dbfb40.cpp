@@ -1,5 +1,6 @@
 // name: GASMouseCtorFunction::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.744; declared void GASMouseCtorFunction::ForEachChild_GC<GRefCountBaseGC<323>::ScanInUseFunctor>(GRefCountCollector<323> *)const)
 #include "types/Struct_140dbf7f0.h"
+#include "types/GRefCountCollector_323.h"
 
 namespace {
 // Struct_140dbfb40_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -39,21 +40,13 @@ struct Struct_140dbfb40_b_unk58 {
 static_assert(sizeof(Struct_140dbfb40_b_unk58) == 0x10, "Struct_140dbfb40_b_unk58 layout");
 }
 
-namespace {
-// Struct_140dbfb40_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140dbfb40_b {
-    unsigned char _pad_0[0x58];
-    Struct_140dbfb40_b_unk58* collector;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dbfb40_b) == 0x60, "Struct_140dbfb40_b layout");
-}
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 
 // Ref-count bump on objectBase->[0x78] node; if flag bit 27 set, relink it into collectorRef->[0x58]->[8] list; tail-call sub_140d10210.
-extern "C" void sub_140dbfb40(void* objectBase /* src: GUESS (medium) */, Struct_140dbfb40_b* collectorRef /* src: GUESS (medium) */) {
+extern "C" void sub_140dbfb40(void* objectBase /* src: GUESS (medium) */, GRefCountCollector_323* collectorRef /* src: GUESS (medium) */) {
     Struct_140dbfb40_self* self = (Struct_140dbfb40_self*)objectBase;
-    Struct_140dbfb40_b* b = collectorRef;
+    GRefCountCollector_323* b = collectorRef;
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)&self->unk90, (long long)b);
     Struct_140dbf7f0* r8 = (Struct_140dbf7f0*)self->ownedChild;
     if (r8) {
@@ -64,10 +57,10 @@ extern "C" void sub_140dbfb40(void* objectBase /* src: GUESS (medium) */, Struct
             if (eax & 0x8000000) {
                 ((Struct_140dbfb40_unk18*)r8->prev)->next = (char*)r8->next;
                 ((Struct_140dbfb40_unk08*)r8->next)->prev = (char*)r8->prev;
-                r8->prev = ((Struct_140dbfb40_unk08*)b->collector->unk08)->prev;
-                r8->next = b->collector->unk08;
-                ((Struct_140dbfb40_unk08*)b->collector->unk08)->prev = (char*)r8;
-                b->collector->unk08 = (char*)r8;
+                r8->prev = ((Struct_140dbfb40_unk08*)((Struct_140dbfb40_b_unk58 *)b->pLastPtr)->unk08)->prev;
+                r8->next = ((Struct_140dbfb40_b_unk58 *)b->pLastPtr)->unk08;
+                ((Struct_140dbfb40_unk08*)((Struct_140dbfb40_b_unk58 *)b->pLastPtr)->unk08)->prev = (char*)r8;
+                ((Struct_140dbfb40_b_unk58 *)b->pLastPtr)->unk08 = (char*)r8;
             }
         }
     }

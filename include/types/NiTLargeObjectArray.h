@@ -25,8 +25,8 @@ struct NiTLargeObjectArray {
     SKD_METHOD void SetCapacity(unsigned newCap /* src: GUESS (medium) */); // sub_140edd670
     SKD_METHOD void ClearObjectArray();                 // sub_140ee9c10
     SKD_METHOD void Resize(unsigned newCap /* src: GUESS (high) */); // sub_140eea120
-    SKD_METHOD NiTLargeObjectArray* DeletingDtor_NiPointer(int flags /* src: GUESS (medium) (bit 0 gates the delete) */); // sub_140ee8fe0
-    SKD_METHOD NiTLargeObjectArray* DeletingDtor_BSFixedString(int flags); // sub_140ee9070
+    __declspec(noinline) NiTLargeObjectArray* DeletingDtor_NiPointer(int flags /* src: GUESS (medium) (bit 0 gates the delete) */) noexcept; // sub_140ee8fe0
+    __declspec(noinline) NiTLargeObjectArray* DeletingDtor_BSFixedString(int flags) noexcept; // sub_140ee9070
     SKD_METHOD NiTLargeObjectArray* Destruct_141084bd0(char flags /* src: GUESS (medium) (bit 0 requests delete of self) */); // sub_141084bd0
     SKD_METHOD unsigned int SetAt(unsigned int index /* src: GUESS (medium) */, clib::BSTArray<void>* src /* src: GUESS (medium) */); // sub_141084eb0
     SKD_METHOD char SetSize(unsigned int newCount /* src: GUESS (high) */); // sub_141084fb0

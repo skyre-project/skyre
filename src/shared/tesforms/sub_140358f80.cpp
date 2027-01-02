@@ -9,9 +9,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-// Opaque_140358f80_castObj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140358f80_castObj;
-
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" ProcessLists* DAT_14219e570;
@@ -26,8 +23,8 @@ extern "C" char sub_140358f80(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     char parsed = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offsetOut, object, (long long)secondRef, scriptObj, (long long)locals, &paramOffset, &otherRef, &t1);  // src: GUESS (medium)
     if (parsed) {
         ProcessLists* manager = ProcessLists_pInstance;  // src: GUESS (low)
-        Opaque_140358f80_castObj* castObj = (Opaque_140358f80_castObj*)RTDynamicCast_a97da(object, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (medium)
-        if (manager->IsCrimeinGlobalCrimeList((TESObjectREFR*)t1, (TESObjectREFR*)otherRef, (TESObjectREFR*)castObj, paramOffset, 0, 0))
+        TESObjectREFR* castObj = (TESObjectREFR*)RTDynamicCast_a97da(object, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (medium)
+        if (manager->IsCrimeinGlobalCrimeList((TESObjectREFR*)t1, (TESObjectREFR*)otherRef, castObj, paramOffset, 0, 0))
             *outFloat = 0x3FF0000000000000LL;  // src: GUESS (medium) 1.0 as double bits
         return 1;
     }

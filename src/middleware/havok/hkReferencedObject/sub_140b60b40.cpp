@@ -6,13 +6,6 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b60b40_140b60b40: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b60b40_140b60b40 {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-}
 struct ArrData {
     void** data;
     int size;
@@ -50,7 +43,7 @@ extern "C" unsigned int sub_140b60b40(ahkpWorld* self, hkpEntity* entity /* src:
                 goto L8;
             {
                 char** p = (char**)t.a.data;
-                while (((Struct_140b60b40_140b60b40*)(*p))->motionType == 5 || *p == (char*)entity) {
+                while (((hkpEntity*)(*p))->motion.type == 5 || *p == (char*)entity) {
                     ++innerIdx;
                     ++p;
                     if (innerIdx >= t.a.size)

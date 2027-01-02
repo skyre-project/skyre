@@ -41,7 +41,6 @@ int32_t StartSpellHelpers__DoneEffectGatherFunctor::Accept(ActiveEffect* obj__p)
 }
 
 // sub_1405d4750  name: StartSpellHelpers::DoneEffectGatherFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
-// ForEachActiveEffectVisitor teardown: release holder, reset vptr, optional sized delete (flag bit 0).
 StartSpellHelpers__DoneEffectGatherFunctor* StartSpellHelpers__DoneEffectGatherFunctor::Destruct_1405d4750(char flags /* src: GUESS (medium) */) {
     SKD_FN(1405d4750);
     StartSpellHelpers__DoneEffectGatherFunctor* self = (StartSpellHelpers__DoneEffectGatherFunctor*)this;  // src: GUESS (high) -- byte view of this for the raw slot addresses

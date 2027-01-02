@@ -3,11 +3,8 @@
 #include "types/hkOArchive.h"
 #include <windows.h>
 #include <stdint.h>
+extern "C" long long hkOArchive_writeArrayGeneric(long long, void*, int, int);  // 140ab7c30
 
-extern "C" long long hkOArchive_writeArrayGeneric(void* a, void* p, int n, int flag);  // 140ab7c30
-
-// locals: src: GUESS (confidence: high) (named from their use)
-extern "C" long long sub_140ab79a0(hkOArchive* self, short number /* src: GUESS (medium) */) {
-    short copy = number;
-    return hkOArchive_writeArrayGeneric(self, &copy, 2, 1);
+extern "C" long long sub_140ab79a0(hkOArchive* buf /* src: GUESS (low) */, short number /* src: GUESS (high) */) {
+    return hkOArchive_writeArrayGeneric((long long)buf, &number, 2, 1);
 }

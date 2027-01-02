@@ -1,18 +1,9 @@
 // name: BSTArray::Resize  // src: GUESS (confidence: medium) (resizes pointer array, releases refcounted elements on zero, grows via GrowWithGap, zero-fills new s)
 // Resize pointer array to new count: on 0 release elements; grow/shrink buffer, zero-fill new slots; returns success.
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
 struct MovementControllerRefArray;
-
-namespace {
-// Struct_14079b700_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14079b700_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14079b700_refObj) == 0x10, "Struct_14079b700_refObj layout");
-}
 
 struct ArrHdr {
     void** data;
@@ -34,7 +25,7 @@ extern "C" bool sub_14079b700(ArrHdr* arr /* src: GUESS (medium) */, unsigned wa
             unsigned left = arr->count;  // src: GUESS (medium)
             if (left) {
                 do {
-                    Struct_14079b700_refObj* refObj = (Struct_14079b700_refObj*)*elem;  // src: GUESS (medium)
+                    CountedObject* refObj = (CountedObject*)*elem;  // src: GUESS (medium)
                     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                         ((PolymorphicObject*)refObj)->DeletingDtor(1);
                     ++elem;

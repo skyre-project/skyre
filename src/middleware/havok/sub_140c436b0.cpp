@@ -9,9 +9,12 @@
 // bytes. weight (a5): {float w, float w2; u16 flags, u16 extra}. Returns whether any visitor call
 // accepted (bool).
 #include "types/hkLifoAllocator.h"
+#include "types/hkbBlenderGeneratorChild.h"
 #include "types/hkbContext.h"
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -19,14 +22,6 @@ namespace {
 struct Struct_Lookup_ctx {
     unsigned char _pad_0[0x58];
     char* unk58;  // 58
-};
-}
-
-namespace {
-// Struct_140c436b0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c436b0_i {
-    unsigned char _pad_0[0x44];
-    float worldFromModelWeight;  // 44  src: GUESS (medium)
 };
 }
 
@@ -47,15 +42,6 @@ struct Struct_140c436b0_desc {
 static_assert(sizeof(Struct_140c436b0_desc) == 0x38, "Struct_140c436b0_desc layout");
 }
 
-namespace {
-// Struct_140c436b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c436b0_e {
-    char* node;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    char* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c436b0_e) == 0x18, "Struct_140c436b0_e layout");
-}
 
 namespace {
 // Struct_140c436b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -90,12 +76,7 @@ namespace {
 // Struct_140c436b0_visited: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c436b0_visited {
     unsigned char _pad_0[0x8];
-    unsigned char visitedNodes[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int hashCapacity;                          // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    char* endEntry;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    char* entries;  // 28  src: GUESS (low)
+    clib::BSTScatterTableBody visitedNodes;// 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c436b0_visited) == 0x30, "Struct_140c436b0_visited layout");
 }
@@ -126,7 +107,6 @@ extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int size);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, void* ptr, int size);  // 140aa3430
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char BSTHashMap_InsertOrAssign_43430(char* table, unsigned long long* key, unsigned char* value, void* out);  // 140c43430
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(char* self, char* o);  // 140ace3b0
 extern "C" void* GetActiveChild(void* ctx, char* node, void* cls, unsigned char hasVariables);  // 140c44750
@@ -279,23 +259,8 @@ extern "C" bool sub_140c436b0(hkbContext* ctx, Struct_140c436b0_flags* flags, vo
     char* savedBehavior = 0;
     char* table = (char*)&visited->visitedNodes;
 
-    unsigned hash;
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)node);
-    bool seen = false;
-    char* entries = visited->entries;
-    if (entries) {
-        Struct_140c436b0_e* e = &((Struct_140c436b0_e*)entries)[(hash & (unsigned)(visited->hashCapacity - 1))];
-        if (e->next) {
-            for (;;) {
-                if (e->node == (char*)node) {
-                    seen = true;
-                    break;
-                }
-                e = (Struct_140c436b0_e*)e->next;
-                if ((char*)e == visited->endEntry) break;
-            }
-        }
-    }
+    uint64_t value;
+    const bool seen = hash_map::TableOf<uint64_t, uint64_t>(visited->visitedNodes).Find((unsigned long long)node, value);
 
     if (seen) {
         cls = 0;
@@ -360,7 +325,7 @@ dispatch:
                     add = 0;
                 ws.flags |= add;
                 ws.w = ws.w * w;
-                ws.w2 = ws.w2 * (((Struct_140c436b0_i*)(((char**)node->children)[i]))->worldFromModelWeight * w);
+                ws.w2 = ws.w2 * (((hkbBlenderGeneratorChild*)(((char**)node->children)[i]))->worldFromModelWeight * w);
                 if (sub_140c436b0(ctx, flags, visitor, (Struct_140c436b0_node*)child, &ws, visited) || result) result = true;
             }
         }

@@ -23,7 +23,7 @@ unsigned char NiBillboardNode::RotateToCenter(NiCamera* camera /* src: GUESS (me
     float distSquared = (dy * dy + dx * dx) + dz * dz;
     if (!(distSquared >= 0.001f))
         return 0;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSquared)));
+    float len = sqrtf(distSquared);
     float nx, ny, nz;
     if (len > 1e-6f) {
         float inv = 1.0f / len;
@@ -56,7 +56,7 @@ unsigned char NiBillboardNode::RotateToCenter(NiCamera* camera /* src: GUESS (me
         float cx = az * ny - ay * nz;
         float cy = ax * nz - az * nx;
         float cz = ay * nx - ax * ny;
-        float cl = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cy * cy + cx * cx) + cz * cz)));
+        float cl = sqrtf((cy * cy + cx * cx) + cz * cz);
         float kx, ky, kz;
         if (cl > 1e-6f) {
             float ci = 1.0f / cl;

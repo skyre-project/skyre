@@ -260,7 +260,7 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* pathRequest /* src: GUESS 
         float dz = targetZ - pos1[2];
         float dy = targetY - pos1[1];
         float dx = targetX - pos1[0];
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);
         float nx = 0.0f;
         float ny, nz;
         if (dist <= kFloat_1em6_copy2) {

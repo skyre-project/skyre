@@ -1,6 +1,7 @@
 // MiscStatManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MiscStatManager.h
 #include "types/MiscStatManager.h"
+#include "types/_nested.h"
 #include "types/BGSSaveGameBuffer.h"
 #include <windows.h>
 #include <intrin.h>
@@ -60,8 +61,6 @@ struct Entry {
 // sub_14024a4b0 -- forwarder: sub_14024a7a0(a,b,c,d, e, false) with e as 5th (stack) arg.
 // Opaque_14024a4b0_a: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024a4b0_a;
-// Opaque_14024a4b0_b: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14024a4b0_b;
 // Opaque_14024a4b0_c: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024a4b0_c;
 // Opaque_14024a4b0_d: an object the code only passes on; src: SHAPE (class not known)
@@ -72,8 +71,6 @@ extern "C" void AddStatPriv(void* a, void* b, void* c, void* d, bool e, bool f);
 struct Opaque_14024a4b0_c_14024a4e0;
 // Opaque_14024a4e0_a: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024a4e0_a;
-// Opaque_14024a4e0_b: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14024a4e0_b;
 // Opaque_14024a4e0_d: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024a4e0_d;
 namespace {
@@ -228,7 +225,7 @@ bool MiscStatManager::QueryStat(const void** statKey /* src: GUESS (medium) */, 
 void MiscStatManager::AddStat(void* a__p, void* b__p, void* c__p, void* d__p, bool e) {
     SKD_FN(14024a4b0);
     Opaque_14024a4b0_a* a = (Opaque_14024a4b0_a*)a__p;
-    Opaque_14024a4b0_b* b = (Opaque_14024a4b0_b*)b__p;
+    clib::BSFixedString* b = (clib::BSFixedString*)b__p;
     Opaque_14024a4b0_c* c = (Opaque_14024a4b0_c*)c__p;
     Opaque_14024a4b0_d* d = (Opaque_14024a4b0_d*)d__p;
     AddStatPriv(a, b, c, d, e, false);
@@ -240,7 +237,7 @@ void MiscStatManager::AddStat(void* a__p, void* b__p, void* c__p, void* d__p, bo
 void MiscStatManager::SetStat(void* a__p, void* b__p, void* c__p, void* d__p, bool e) {
     SKD_FN(14024a4e0);
     Opaque_14024a4e0_a* a = (Opaque_14024a4e0_a*)a__p;
-    Opaque_14024a4e0_b* b = (Opaque_14024a4e0_b*)b__p;
+    clib::BSFixedString* b = (clib::BSFixedString*)b__p;
     Opaque_14024a4b0_c_14024a4e0* c = (Opaque_14024a4b0_c_14024a4e0*)c__p;
     Opaque_14024a4e0_d* d = (Opaque_14024a4e0_d*)d__p;
     AddStatPriv(a, b, c, d, e, true);

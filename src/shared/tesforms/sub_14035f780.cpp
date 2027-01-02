@@ -4,6 +4,7 @@
 // +0x1f7, +0x20e, +0x2aa). Promoted from draft fk05 (2026-11-16, quest agent).
 // sub_14035f780: ShowQuestObjectives (SQO) console command execution handler
 #include "types/TESFullName.h"
+#include "types/_nested.h"
 #include "types/TESQuest.h"
 #include "types/PlayerCharacter.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
@@ -40,15 +41,6 @@ static_assert(sizeof(Struct_14035f780_obj_2) == 0x20, "Struct_14035f780_obj_2 la
 namespace {
 struct Struct_14035f780_obj;
 }
-namespace {
-// Struct_14035f780_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14035f780_node {
-    Struct_14035f780_obj* objective;        // 00  src: GUESS (medium)
-    Struct_14035f780_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14035f780_node) == 0x10, "Struct_14035f780_node layout");
-}
-
 namespace {
 // Struct_14035f780_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14035f780_obj {
@@ -105,9 +97,9 @@ extern "C" bool sub_14035f780(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     }
 
     if (quest) {
-        Struct_14035f780_node* node = (Struct_14035f780_node*)&quest->objectives;
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&quest->objectives;
         while (node) {
-            Struct_14035f780_obj* obj = node->objective;
+            Struct_14035f780_obj* obj = (Struct_14035f780_obj *)node->item;
             if (!obj) {
                 break;
             }

@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/BSShaderProperty.h"
+#include "types/NiAVObject.h"
 #include "types/BSGeometry.h"
 #include "ref_release.h"
 #include "types/Struct_1402aa440.h"
@@ -245,14 +246,6 @@ extern "C" TESWorldSpace* TESWorldSpace_GetParentWorld(void*, int);  // 14030e05
 extern "C" __declspec(thread) char tls_hotLoading;
 extern "C" __declspec(thread) char tls_landscapeHotLoaded;
 extern "C" LandTextureLayerData* TESObjectLAND_GetPooledLoadedData() throw(...);  // 1402b4820
-namespace {
-// Struct_1402aee30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402aee30_entry {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402aee30_entry) == 0xF8, "Struct_1402aee30_entry layout");
-}
 extern "C" char DAT_1431def28[];
 extern "C" bool TESObjectCELL_GetHideLand(TESObjectCELL* obj, unsigned int idx);  // 1402bf880
 extern "C" const clib::NiColorA DAT_1420ceed0;
@@ -312,15 +305,6 @@ __forceinline clib::NiColorA operator+(const clib::NiColorA& left, const clib::N
 // sub_1402b24d0 -- rectangle containment test: a point (pt[0],pt[1]) offset by cell coords (+0x49bc/+0x49b8 from the
 // +0x40 object, else sub_1402bc640/sub_1402bc620 of the +0x30 object), scaled <<12 and padded by 2048, must lie
 // inside the int rect box[0..3] (xmin, ymin, ... as in the decomp). Null box -> true.
-namespace {
-// Struct_1402b24d0_cellObj: a record only this function uses, as far as it is known; src: SHAPE (used as LandTextureLayerData by the code it comes from or goes to, field names from there)
-struct Struct_1402b24d0_cellObj {
-    unsigned char _pad_0[0x49B8];
-    int cellX;                        // 49B8
-    int cellY;                        // 49BC
-};
-static_assert(sizeof(Struct_1402b24d0_cellObj) == 0x49C0, "Struct_1402b24d0_cellObj layout");
-}
 extern "C" char* sub_1402b5ed0(char* self /* src: GUESS (medium) */);
 extern "C" long long NiPointerRelease_b5fc0(void** self /* src: GUESS (medium) */);  // 1402b5fc0
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
@@ -440,16 +424,6 @@ struct TESObjectCELL;
 // Opaque_1402aedd0_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402aedd0_other;
 // LandTextureLayerData in sub_1402b06c0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_1402b06c0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402b06c0_owner {
-    unsigned char _pad_0[0x40];
-    char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0xE7];
-    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1402b06c0_owner) == 0x130, "Struct_1402b06c0_owner layout");
-}
 extern "C" char DAT_1431dee78[];
 extern "C" void TESObjectLAND_LoadedLandData_InitSDM(void);
 extern "C" void TESObjectLAND_LoadedLandData_KillSDM(void);
@@ -486,7 +460,7 @@ extern "C" BSTriShape* TESObjectLAND_CreateGeometry(void* data, unsigned int qua
 void TESObjectLAND::Destruct() {
     SKD_FN(1402a9070);
     (*(void**)this) = TESObjectLAND_vftable;
-    (*(void**)((char*)(this) + 0x20)) = TESObjectLAND_vftable;
+    (*(void**)((char*)(this) + 0x20)) = TESObjectLAND_vftable_TESChildCell;
     {
         AutoMemContext tagScope(MC_GAME_TERRAIN);  // scoped TLS tag while base teardown runs (src: GUESS (low))
         this->UnLoadVertices();
@@ -496,7 +470,6 @@ void TESObjectLAND::Destruct() {
     QueuedFile* queued = this->queuedTextures;  // src: GUESS (medium)
     if (queued && _InterlockedExchangeAdd((volatile long*)&queued->refCount, -1) == 1)
         queued->__vecDelDtor(1);
-    (*(void**)((char*)(this) + 0x20)) = TESObjectLAND_vftable_TESChildCell;
     (*(void**)((char*)(this) + 0x20)) = TESChildCell_vftable;
     TESForm_dtor_e3350(this);
 }
@@ -1016,7 +989,7 @@ unsigned TESObjectLAND::DrawLandBorder(int mode, unsigned color) {
     const unsigned kLandTag = 0x6C;
     const unsigned old = tls_memContext;
     tls_memContext = kLandTag;
-    NiNode* const cellNode = this->loadedData ? (NiNode*)TESObjectCELL_Get3D(this->parentCell) : nullptr;
+    NiNode* const cellNode = this->loadedData ? TESObjectCELL_Get3D(this->parentCell) : nullptr;
     if (cellNode) {
         if (Ground(this)->rim) {
             cellNode->DetachChild2(Ground(this)->rim);
@@ -1200,7 +1173,7 @@ void TESObjectLAND::UpdateCullState() {
                 visible = true;
             }
         }
-        Struct_1402aee30_entry* entry = (Struct_1402aee30_entry*)((char**)this->loadedData)[(size_t)entryIndex];  // src: GUESS (medium)
+        NiAVObject* entry = (NiAVObject*)((char**)this->loadedData)[(size_t)entryIndex];  // src: GUESS (medium)
         unsigned int flags = entry->flags;  // src: GUESS (medium)
         entry->flags = visible ? (flags | 1u) : (flags & 0xfffffffeu);
     }
@@ -1241,12 +1214,12 @@ bool TESObjectLAND::VertexInRect(int* rect /* src: GUESS (medium) */, float* poi
 
     int cellY = 0;  // src: GUESS (medium) -- offset loaded from +0x49bc, used as the y term
     int cellX = 0;  // src: GUESS (medium) -- offset loaded from +0x49b8, used as the x term
-    Struct_1402b24d0_cellObj* cellObj = (Struct_1402b24d0_cellObj*)self->loadedData;  // src: GUESS (medium) -- cell object at +0x40
+    LandTextureLayerData* cellObj = self->loadedData;  // src: GUESS (medium) -- cell object at +0x40
     if (cellObj) {
         cellY = cellObj->cellY;
     } else if (self->parentCell) {
         cellY = TESObjectCELL_GetDataY(self->parentCell);
-        cellObj = (Struct_1402b24d0_cellObj*)self->loadedData;
+        cellObj = self->loadedData;
     }
     if (cellObj) {
         cellX = cellObj->cellX;
@@ -1422,7 +1395,7 @@ bool TESObjectLAND::ShouldQuadBeCulled(void* other__p) {
     SKD_FN(1402aedd0);
     TESObjectLAND* self /* src: GUESS (medium) */ = (TESObjectLAND*)this;
     Opaque_1402aedd0_other* other /* src: GUESS (low) */ = (Opaque_1402aedd0_other*)other__p;
-    TESObjectCELL* target = (TESObjectCELL*)self->parentCell;  // src: GUESS (medium) (object at +0x30 is the checked subject)
+    TESObjectCELL* target = self->parentCell;  // src: GUESS (medium) (object at +0x30 is the checked subject)
     bool flagSet = (((*(unsigned int*)&TESObjectCELL_iNodeCullFlags) >> 2) & 1) != 0;  // src: GUESS (medium) (global bit 2 gate)
     if (target) {
         if (flagSet)
@@ -1452,14 +1425,14 @@ float TESObjectLAND::GetMinBlockHeight(int index /* src: GUESS (high) */) {
     unsigned flt_max_bits = 0x7F7FFFFF;  // src: GUESS (high)
     float minValue = *(float*)&flt_max_bits;  // src: GUESS (medium)
     do {
-        LandTextureLayerData* entryTable = (LandTextureLayerData*)self->loadedData;  // src: GUESS (medium)
+        LandTextureLayerData* entryTable = self->loadedData;  // src: GUESS (medium)
         float value;  // src: GUESS (medium)
         if (entryTable) {
             value = *(float*)((char*)entryTable + 4 * (i + 0x121 * idx) + 0x20) + entryTable->baseHeight;
         } else {
-            Struct_1402b06c0_owner* owner = (Struct_1402b06c0_owner*)self->parentCell;  // src: GUESS (low)
+            TESObjectCELL* owner = self->parentCell;  // src: GUESS (low)
             value = -2048.0f;
-            if (owner && !(owner->cellFlags & 1)) {
+            if (owner && !((*(char*)&owner->cellFlags) & 1)) {
                 TESWorldSpace* ptr = (TESWorldSpace*)owner->worldSpace;  // src: GUESS (low)
                 if (ptr) value = ((float (*)(TESWorldSpace* obj /* src: GUESS (low) */))TESWorldSpace_GetDefaultLandHeight)(ptr);
             }

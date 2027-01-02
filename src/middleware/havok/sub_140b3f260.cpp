@@ -1,6 +1,7 @@
 // name: hkpStorageSampledHeightFieldShape_finishLoadedObject  // src: HAVOK_SDK (the class name; hkTypeInfo record, its finish function)
 // sub_140b3f260: finishes a hkpStorageSampledHeightFieldShape read from a file: vtable, the shape type of a sampled height field, and which kind
 // of height field it is.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_finish_object.h"
 #include "types/hkpSampledHeightFieldShape.h"
 #include "global_names.h"

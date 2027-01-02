@@ -1,6 +1,8 @@
 // name: hkArray_append_0x30  // src: GUESS (confidence: high) (hkArrayBase<T>::_append(alloc, src, n) for a 0x30-byte, 16-aligned element: reserve to max(size+n, 2*cap) through hkArrayUtil::_reserve sub_140aa36f0, copy n elements to the end, size += n)
 // rcx = hkArray {data, int size, int capAndFlags}, rdx = allocator, r8 = source elements, r9d = count.
 #include <xmmintrin.h>
+#include "types/_nested.h"
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_140b1c3d0_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -27,20 +29,9 @@ struct Struct_140b1c3d0_dst_el {
 };
 }
 
-namespace {
-// Struct_140b1c3d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b1c3d0_arr {
-    unsigned char _pad_0[0x8];
-    int size;                          // 08  src: GUESS (low)
-    int capacityAndFlags;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1c3d0_arr) == 0x10, "Struct_140b1c3d0_arr layout");
-}
-
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 
-struct Opaque_140b1c3d0_alloc;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b1c3d0(Struct_140b1c3d0_arr* arr, Opaque_140b1c3d0_alloc* alloc, char* src, int n) {
+extern "C" void sub_140b1c3d0(clib::hkArray* arr, hkMemoryAllocator_vtbl* alloc, char* src, int n) {
     int cap = arr->capacityAndFlags & 0x3fffffff;
     int newSize = arr->size + n;
     if (newSize > cap) {

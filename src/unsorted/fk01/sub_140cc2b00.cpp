@@ -1,6 +1,8 @@
 // name: hkpGskBaseAgent::staticGetClosestPoints  // src: LE_MAP (?staticGetClosestPoints@hkpGskBaseAgent@@SAXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdPointCollector@@@Z, matched within its source file (tools: small pool), confidence: medium: score 17.2, gap 3.0)
 // sub_140cc2b00: Havok hkpGskBaseAgent narrowphase collision processing with timer telemetry
 #include "types/_nested.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpCdBody.h"
 #include "types/hkpConvexShape.h"
 #include "types/hkpCdPointCollector.h"
 #include <windows.h>
@@ -28,40 +30,6 @@ static_assert(sizeof(Struct_140cc2b00_curEnd) == 0xC, "Struct_140cc2b00_curEnd l
 
 // Opaque_140cc2b00_shapeA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cc2b00_shapeA;
-
-namespace {
-// Struct_140cc2b00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc2b00_a1 {
-    void* shapeA;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    void* xfA;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140cc2b00_a1) == 0x18, "Struct_140cc2b00_a1 layout");
-}
-
-namespace {
-// Struct_140cc2b00_sB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc2b00_sB {
-    long long unk00;  // 00
-    unsigned char _pad_8[0x10];
-    int shapeType;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-    float radiusB;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140cc2b00_sB) == 0x28, "Struct_140cc2b00_sB layout");
-}
-
-namespace {
-// Struct_140cc2b00_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cc2b00_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cc2b00_tls) == 0x20, "Struct_140cc2b00_tls layout");
-}
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" const __m128 DAT_141b5c730;
@@ -115,13 +83,13 @@ struct alignas(16) GskWork {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (low) */, __m128** bodies /* src: GUESS (low) */, clib::BSTArray<void>* hitsOut /* src: GUESS (low) */, hkpCdPointCollector* pointSink /* src: GUESS (low) */) {
-    Struct_140cc2b00_tls* tls = (Struct_140cc2b00_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140cc2b00_cur* cur = (Struct_140cc2b00_cur*)tls->current;
-    if ((uint64_t)cur < tls->end) {
+extern "C" uint64_t* sub_140cc2b00(hkpCdBody* pairCtx /* src: GUESS (low) */, __m128** bodies /* src: GUESS (low) */, clib::BSTArray<void>* hitsOut /* src: GUESS (low) */, hkpCdPointCollector* pointSink /* src: GUESS (low) */) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140cc2b00_cur* cur = (Struct_140cc2b00_cur*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
         *(const char**)cur = "TtGsk";
         cur->timestamp = __rdtsc();
-        tls->current = (uint64_t)cur + 0x10;
+        tls->end = (char *)((uint64_t)cur + 0x10);
     }
 
     GskCache cache;
@@ -133,9 +101,9 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
     ContactEvent evt;
     GskWork work;
 
-    Opaque_140cc2b00_shapeA* shapeA = (Opaque_140cc2b00_shapeA*)pairCtx->shapeA;
+    Opaque_140cc2b00_shapeA* shapeA = (Opaque_140cc2b00_shapeA*)pairCtx->shape;
     __m128* shapeB = bodies[0];
-    hkTransform_setMulInverseMul_a4460(bToA, (const __m128*)pairCtx->xfA, bodies[2]);
+    hkTransform_setMulInverseMul_a4460(bToA, (const __m128*)pairCtx->motion, bodies[2]);
 
     if (shapeB[1].m128_i32[2] == 3) {
         hkpGskCache_initTriangle((char*)&cache, (long long*)shapeA, shapeB, bToA);
@@ -143,8 +111,8 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
         hkpGskCache_init((char*)&cache, (__int64*)shapeA, (__int64*)shapeB, bToA);
     }
 
-    hkpConvexShape* sA = (hkpConvexShape*)pairCtx->shapeA;
-    Struct_140cc2b00_sB* sB = (Struct_140cc2b00_sB*)bodies[0];
+    hkpConvexShape* sA = (hkpConvexShape*)pairCtx->shape;
+    hkpConvexShape* sB = (hkpConvexShape*)bodies[0];
     uint8_t dA = cache.dimA;
     uint8_t dB = cache.dimB;
     uint8_t mD = cache.maxDim;
@@ -157,19 +125,19 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
 
     ((void(__fastcall*)(__int64*, uint16_t*, uint64_t, char*))(*(const hkpConvexShape_vtbl**)sA)->convertVertexIdsToVerticesImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
         (__int64*)sA, cache.vertices, dA, work.vertsA);
-    ((void(__fastcall*)(__int64*, uint16_t*, uint64_t, char*))((const hkpConvexShape_vtbl*)sB->unk00)->convertVertexIdsToVerticesImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void(__fastcall*)(__int64*, uint16_t*, uint64_t, char*))((const hkpConvexShape_vtbl*)(*(long long*)sB))->convertVertexIdsToVerticesImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
         (__int64*)sB, cache.vertices + work.dimA, (uint32_t)work.dimB, work.vertsB);
 
     if (!hkpGsk_getClosestFeature(&work.dimA, sA, sB, bToA, &sepAxis)) {
         GetClosestPoint(&work.dimA, &sepAxis, &gskOut);
-        hkVector4_setRotatedDir(worldNorm, (const __m128*)pairCtx->xfA, &gskOut);
+        hkVector4_setRotatedDir(worldNorm, (const __m128*)pairCtx->motion, &gskOut);
 
         __m128 distVec = _mm_set_ss(gskOut.distance);
         __m128 norm0 = worldNorm[0];
         worldNorm[1] = norm0;
 
         float radiusA = sA->radius;
-        float radiusB = sB->radiusB;
+        float radiusB = sB->radius;
         distVec = _mm_sub_ss(distVec, _mm_set_ss(radiusA));
         distVec = _mm_sub_ss(distVec, _mm_set_ss(radiusB));
         float pen = _mm_cvtss_f32(distVec);
@@ -202,14 +170,14 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
             localPos = pB;
 
             bool emitContact = true;
-            if (sB->shapeType == 3 && (int)hitsOut->capacity != 0) {
+            if (sB->type == 3 && (int)hitsOut->capacity != 0) {
                 if (work.featureChanged != 0) {
                     hkpGsk_exitAndExportCacheImpl(&work.dimA, (char*)&cache);
                     norm0 = worldNorm[0];
                     pB = localPos;
                 }
                 __m128* xfB = bodies[2];
-                const __m128* xfA = (const __m128*)pairCtx->xfA;
+                const __m128* xfA = (const __m128*)pairCtx->motion;
                 __m128 normTmp = norm0;
                 __m128 wPos = _mm_add_ps(
                     _mm_add_ps(
@@ -218,7 +186,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
                     _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(pB, pB, 0xAA), xfB[2]), xfB[3]));
 
                 int res = ((int(__fastcall*)(
-                    __int64*, uint16_t*, uint8_t*, __m128*, __m128*, __int64*, const __m128*, __m128*))((const hkpConvexShape_vtbl*)sB->unk00)
+                    __int64*, uint16_t*, uint8_t*, __m128*, __m128*, __int64*, const __m128*, __m128*))((const hkpConvexShape_vtbl*)(*(long long*)sB))
                                ->weldContactPointImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
                     (__int64*)sB, cache.vertices + cache.dimA, &cache.dimB, &wPos, xfB, (__int64*)sA, xfA, &normTmp);
 
@@ -257,14 +225,14 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
         }
     }
 
-    Struct_140cc2b00_tls* tlsEnd = (Struct_140cc2b00_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140cc2b00_tls* tlsPtr = tlsEnd;
-    Struct_140cc2b00_curEnd* curEnd = (Struct_140cc2b00_curEnd*)tlsEnd->current;
-    if ((uint64_t)curEnd < tlsEnd->end) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream* tlsPtr = tlsEnd;
+    Struct_140cc2b00_curEnd* curEnd = (Struct_140cc2b00_curEnd*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         *(void**)curEnd = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsPtr->current = (uint64_t)curEnd + 0x10;
+        tlsPtr->end = (char *)((uint64_t)curEnd + 0x10);
         return (uint64_t*)tsc;
     }
     return (uint64_t*)tlsEnd;

@@ -2,17 +2,13 @@
 // sub_140b26f80: writes the modifier's attribute assignments into the attributes track of a generator output. Each
 // attribute index is taken from the behaviour's numbering to the character's through two symbol id maps first.
 #include "havok_generator_output.h"
+#include "types/hkbAttributeModifierAssignment.h"
 
 namespace {
-struct Struct_140b26f80_assignment {  // hkbAttributeModifier::Assignment  // src: HAVOK_SDK (names only)
-    int attributeIndex;                 // 00
-    float attributeValue;               // 04
-};
-static_assert(sizeof(Struct_140b26f80_assignment) == 0x8, "Struct_140b26f80_assignment layout");
 
 struct Struct_140b26f80_modifier {
     unsigned char _pad_0[0x50];
-    Struct_140b26f80_assignment* assignments;  // 50
+    hkbAttributeModifierAssignment* assignments;  // 50
     int numAssignments;                        // 58
 };
 static_assert(sizeof(Struct_140b26f80_modifier) == 0x60, "Struct_140b26f80_modifier layout");
@@ -38,7 +34,7 @@ extern "C" void sub_140b26f80(Struct_140b26f80_modifier* self /* src: GUESS (hig
         return;
     float* attributes = tracks->Data<float>(kAttributesTrack);
     for (int i = 0; i < self->numAssignments; ++i) {
-        const Struct_140b26f80_assignment& assignment = self->assignments[i];
+        const hkbAttributeModifierAssignment& assignment = self->assignments[i];
         int index = assignment.attributeIndex;
         if (index == kNoAttribute)
             continue;

@@ -2,6 +2,7 @@
 // Layout: types/bhkThreadMemorySource.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkThreadMemorySource.cpp.
 #include "types/bhkThreadMemorySource.h"
+#include "types/bhkThreadMemorySource__Row.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -168,19 +169,6 @@ struct Struct_1410e2ea0_payload {
     unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410e2ea0_payload) == 0x88, "Struct_1410e2ea0_payload layout");
-}
-
-namespace {
-// Struct_1410e2300_row: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410e2300_row {
-    unsigned char _pad_0[0x8];
-    void* currentPage;                        // 08  src: GUESS (low)
-    int totalElemCount;                          // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    int pageBytes;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1410e2300_row) == 0x20, "Struct_1410e2300_row layout");
 }
 
 namespace {
@@ -566,7 +554,7 @@ void bhkThreadMemorySource::AttemptMergeAndDecommit() {
     CsGuard csGuard = {cs};  // src: GUESS (medium) (RAII leave on every exit path)
     EnterCriticalSection((LPCRITICAL_SECTION)(&this->lock));
     int remainingRows = this->usedRows;  // src: GUESS (medium)
-    for (Struct_1410e2300_row* row = (Struct_1410e2300_row*)this->rows; remainingRows; ++row) {  // src: GUESS (medium) (row record is 0x20 bytes)
+    for (bhkThreadMemorySource__Row* row = (bhkThreadMemorySource__Row*)this->rows; remainingRows; ++row) {  // src: GUESS (medium) (row record is 0x20 bytes)
         --remainingRows;
         unsigned long long* head = *(unsigned long long**)row;  // src: GUESS (medium)
         if (*(unsigned long long*)row) {
@@ -589,10 +577,10 @@ void bhkThreadMemorySource::AttemptMergeAndDecommit() {
                     }
                     if (next == (unsigned long long*)victim) {
                         *(unsigned long long**)row = nullptr;
-                        row->currentPage = nullptr;
+                        row->currAlloc = nullptr;
                     } else {
-                        if ((unsigned long long*)victim == (unsigned long long*)row->currentPage)
-                            row->currentPage = nullptr;
+                        if ((unsigned long long*)victim == (unsigned long long*)row->currAlloc)
+                            row->currAlloc = nullptr;
                         if ((unsigned long long*)victim == *(unsigned long long**)row)
                             *(unsigned long long**)row = next;
                         *next = victim->prev;
@@ -600,8 +588,8 @@ void bhkThreadMemorySource::AttemptMergeAndDecommit() {
                     }
                     victim->next = 0;
                     victim->prev = 0;
-                    row->totalElemCount -= victim->totalElem;
-                    row->pageBytes -= 0x2000;
+                    row->totalFreeBlocks -= victim->totalElem;
+                    row->totalBytes -= 0x2000;
                     // return the victim block to its mega page, base = 2 MiB-aligned block start
                     this->FreeBlockPage((char*)victim, (char*)((unsigned long long)this->allocBase +
                                                                (((unsigned long long)cur - (unsigned long long)this->allocBase) & 0xFFFFFFFFFFE00000ULL)));

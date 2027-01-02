@@ -5,18 +5,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1411ab3f0_png: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411ab3f0_png {
-    unsigned char _pad_0[0x178];
-    void* errorMessage;  // 178  src: GUESS (medium)
-    unsigned char _pad_180[0x58];
-    int height;                         // 1D8  src: GUESS (medium)
-    unsigned int rowCount;                // 1DC  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411ab3f0_png) == 0x1E0, "Struct_1411ab3f0_png layout");
-}
-
 // Opaque_1411ab3f0_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411ab3f0_buf;
 
@@ -40,7 +28,7 @@ extern "C" void sub_1411ab3f0(png_struct* png /* src: GUESS (high) (libpng png_s
     u64 k;  // src: GUESS (medium) (pass index widened for table lookup)
     unsigned w;  // src: GUESS (medium) (row/column count for the current pass)
     png->row_number = (int)png->row_number + 1;
-    if ((unsigned int)(int)png->row_number >= (((Struct_1411ab3f0_png*)png)->rowCount)) {
+    if ((unsigned int)(int)png->row_number >= (png->num_rows)) {
         if (png->interlaced != 0) {
             png->row_number = 0;
             png_memset(png, png->prev_row, 0, png->rowbytes + 1);
@@ -60,8 +48,8 @@ extern "C" void sub_1411ab3f0(png_struct* png /* src: GUESS (high) (libpng png_s
                 }
                 png->irowbytes = w + 1;
             } while (((*(unsigned char*)&png->transformations & 2) == 0) &&
-                     ((((Struct_1411ab3f0_png*)png)->rowCount) =
-                          (unsigned)((((Struct_1411ab3f0_png*)png)->height) + -1 + ((int)kInt32_8_copy2[k] - *(int*)(kInt32_0_copy3 + k * 4))) /
+                     ((png->num_rows) =
+                          (unsigned)(((int)png->height) + -1 + ((int)kInt32_8_copy2[k] - *(int*)(kInt32_0_copy3 + k * 4))) /
                           kInt32_8_copy2[k],
                       (int)(unsigned int)png->iwidth == 0));
             if (pass < 7) return;
@@ -78,12 +66,12 @@ extern "C" void sub_1411ab3f0(png_struct* png /* src: GUESS (high) (libpng png_s
                         png_crc_finish(png, 0);
                         png_read_data_a18c0(png, b, 4);
                         unsigned len = (((unsigned)b[0] * 0x100 + (unsigned)b[1]) * 0x100 + (unsigned)b[2]) * 0x100 + (unsigned)b[3];  // src: GUESS (high) (chunk length)
-                        if (0x7fffffff < len) png_error((png_struct*)png, "PNG unsigned integer out of range.");
+                        if (0x7fffffff < len) png_error(png, "PNG unsigned integer out of range.");
                         png->idat_size = len;
                         png_reset_crc(png);
                         png_read_data_a18c0(png, &(*(int32_t*)&png->chunk_name), 4);
                         png_calculate_crc(png, &(*(int32_t*)&png->chunk_name), 4);
-                        if ((*(int32_t*)&png->chunk_name) != 0x54414449) png_error((png_struct*)png, "Not enough image data");  // retail string 0x141ab8730
+                        if ((*(int32_t*)&png->chunk_name) != 0x54414449) png_error(png, "Not enough image data");  // retail string 0x141ab8730
                         rem = png->idat_size;
                     }
                     Opaque_1411ab3f0_buf* buf = (Opaque_1411ab3f0_buf*)png->zbuf;  // src: GUESS (medium) (row buffer)
@@ -103,18 +91,18 @@ extern "C" void sub_1411ab3f0(png_struct* png /* src: GUESS (high) (libpng png_s
                     msg = "Extra compressed data";
                     goto LAB_6dc;
                 }
-                if (r != 0) png_error((png_struct*)png, ((Struct_1411ab3f0_png*)png)->errorMessage ? (char*)(((Struct_1411ab3f0_png*)png)->errorMessage) : "Decompression Error");  // retail: zstream msg or 0x141aba868
+                if (r != 0) png_error(png, png->zstream.msg ? (char*)(png->zstream.msg) : "Decompression Error");  // retail: zstream msg or 0x141aba868
             } while (png->zstream.avail_out != 0);
             msg = "Extra compressed data.";
         LAB_6dc:
-            png_warning_a16f0((png_struct*)png, msg);
+            png_warning_a16f0(png, msg);
         LAB_6e4:
             png->mode = png->mode | 8;
             png->flags = png->flags | 0x20;
             png->zstream.avail_out = 0;
         }
         if ((png->idat_size != 0) || (png->zstream.avail_in != 0))
-            png_warning_a16f0((png_struct*)png, "Extra compression data");
+            png_warning_a16f0(png, "Extra compression data");
         inflateReset(&png->zstream.next_in);
         png->mode = png->mode | 8;
     }

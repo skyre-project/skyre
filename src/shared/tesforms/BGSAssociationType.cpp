@@ -158,7 +158,7 @@ bool BGSAssociationType::Load(TESFile* mod) {
 }
 
 // sub_140389800  name: BGSAssociationType::~BGSAssociationType  // src: COMMONLIB (vtable slot 0x0: ~BGSAssociationType() override)
-// BGSAssociationType scalar deleting dtor: vptr reset, base dtor, array teardown at +0x20, optional free(0x48).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSAssociationType* BGSAssociationType::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) (bit 0 gates free) */) {
     SKD_FN(140389800);
     void** vptr = (void**)this;  // src: GUESS (high) (address of vptr slot at +0)

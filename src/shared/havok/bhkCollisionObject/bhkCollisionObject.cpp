@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkRigidBody.h"
+#include "types/NiPoint3.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkpEntity.h"
 #include "types/bhkWorld.h"
@@ -31,16 +32,6 @@ struct bhkCollisionObject : bhkNiCollisionObject {
 };
 }
 }  // namespace made
-
-namespace {
-// Struct_14105d420_refdBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105d420_refdBase {
-    unsigned char _pad_0[0x230];
-    unsigned char linearVelocity[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105d420_refdBase) == 0x248, "Struct_14105d420_refdBase layout");
-}
 
 namespace {
 // Struct_1403f9650_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -80,43 +71,6 @@ struct Struct_1403f9650_vftable_2 {
     unsigned char unk148[0x8];  // 148  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403f9650_vftable_2) == 0x150, "Struct_1403f9650_vftable_2 layout");
-}
-
-namespace {
-// Struct_14105d0e0_vtblRaw: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105d0e0_vtblRaw {
-    unsigned char _pad_0[0x1B8];
-    unsigned char unk1B8[0x8];  // 1B8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14105d0e0_vtblRaw) == 0x1C0, "Struct_14105d0e0_vtblRaw layout");
-}
-
-namespace {
-// Struct_14105d530_body2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105d530_body2 {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105d530_body2) == 0x161, "Struct_14105d530_body2 layout");
-}
-
-namespace {
-// Struct_14105d680_out: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105d680_out {
-    unsigned char _pad_0[0x4];
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105d680_out) == 0xC, "Struct_14105d680_out layout");
-}
-
-namespace {
-// Struct_14105d680_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105d680_src {
-    unsigned char _pad_0[0x230];
-    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105d680_src) == 0x238, "Struct_14105d680_src layout");
 }
 
 namespace {
@@ -344,14 +298,6 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {
-// Struct_1402e2150_base: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e2150_base {
-    unsigned char _pad_0[0x160];
-    unsigned char motionType;  // 160  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e2150_base) == 0x161, "Struct_1402e2150_base layout");
-}
-namespace {
 // Struct_1402e2150_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e2150_iter {
     unsigned char _pad_0[0x8];
@@ -388,7 +334,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141828388[];
 // 140cde250
 // sub_1402f9300  name: bhkCollisionObject::~bhkCollisionObject  // src: COMMONLIB (vtable slot 0x0: ~bhkCollisionObject() override)
-// sub_1402f9300: call sub_14106ae50((bhkNiCollisionObject*)this); if (flags & 1) sub_1415a743c(this, 0x28); return this
+// sub_1402f9300: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkCollisionObject* bhkCollisionObject::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f9300);
     this->Destruct();
@@ -584,7 +530,7 @@ void bhkCollisionObject::NitohkTransform() {
                     } else {
                         NiAVObject* sceneFloats = sceneNode;  // src: GUESS (low)
                         float scaledCenter[4];  // src: GUESS (low)
-                        Struct_14105d0e0_vtblRaw* vtblRaw = (Struct_14105d0e0_vtblRaw*)*(long long*)target;  // src: GUESS (medium)
+                        bhkRigidBody_vtbl* vtblRaw = (bhkRigidBody_vtbl*)*(long long*)target;  // src: GUESS (medium)
                         scaledCenter[0] = sceneFloats->world.translate.x * kFloat_0p0142875;
                         scaledCenter[1] = sceneFloats->world.translate.y * kFloat_0p0142875;
                         scaledCenter[2] = sceneFloats->world.translate.z * kFloat_0p0142875;
@@ -703,13 +649,13 @@ void bhkCollisionObject::ClearVelocities() {
         }
         bhkWorldObject* refObj = (bhkWorldObject*)(found ? ((char*)body) : 0);  // src: GUESS (medium) body viewed as ref object
         if (refObj) {
-            Struct_14105d420_refdBase* refdBase = (Struct_14105d420_refdBase*)refObj->referencedObject;  // src: GUESS (low) referenced object base
-            __m128* slotA = (__m128*)(refdBase ? (char*)&refdBase->linearVelocity : kVec4_Zero_copy2);  // src: GUESS (low) first slot at +0x230
+            hkpEntity* refdBase = (hkpEntity*)refObj->referencedObject;  // src: GUESS (low) referenced object base
+            __m128* slotA = (__m128*)(refdBase ? (char*)&refdBase->motion.linearVelocity : kVec4_Zero_copy2);  // src: GUESS (low) first slot at +0x230
             if (rangeMask(*slotA) != 7) {
                 bhkRigidBody_SetLinearVelocity((char*)refObj, kVec4_Zero_copy2);
-                refdBase = (Struct_14105d420_refdBase*)refObj->referencedObject;
+                refdBase = (hkpEntity*)refObj->referencedObject;
             }
-            char* slotB = refdBase ? (char*)&refdBase->angularVelocity : kVec4_Zero_copy2;  // src: GUESS (low) second slot at +0x240
+            char* slotB = refdBase ? (char*)&refdBase->motion.angularVelocity : kVec4_Zero_copy2;  // src: GUESS (low) second slot at +0x240
             if (rangeMask(*(__m128*)slotB) != 7)
                 bhkRigidBody_SetAngularVelocity((char*)refObj, kVec4_Zero_copy2);
         }
@@ -763,7 +709,7 @@ L10: {
                 hkReferencedObject* body2 = target->referencedObject;  // src: GUESS (medium)
                 int level;  // src: GUESS (low)
                 if (body2)
-                    level = ((Struct_14105d530_body2*)body2)->motionType;
+                    level = ((hkpEntity*)body2)->motion.type;
                 else
                     level = 5;
                 levelArr[0] = level;
@@ -778,7 +724,7 @@ L10: {
                 if (update) {
                     hkReferencedObject* body3 = target->referencedObject;  // src: GUESS (medium)
                     if (body3)
-                        flag = ((Struct_14105d530_body2*)body3)->motionType;
+                        flag = ((hkpEntity*)body3)->motion.type;
                     levelArr[0] = flag;
                     result = IsDynamicMotionType(levelArr);
                     if (result)
@@ -798,7 +744,7 @@ void* bhkCollisionObject::GetVelocity(char* out /* src: GUESS (medium) */) {
     bhkWorldObject* body = this->body;  // src: GUESS (medium)
     bhkWorldObject* obj = 0;  // src: GUESS (medium)
     *(void**)out = 0;
-    *(unsigned*)&((Struct_14105d680_out*)out)->z = 0;
+    *(unsigned*)&((NiPoint3*)out)->z = 0;
     if (body) {
         Struct_14105d680_rtti* rtti = (Struct_14105d680_rtti*)body->GetRTTI();  // src: GUESS (medium)
         bool found = false;  // src: GUESS (medium)
@@ -814,18 +760,18 @@ void* bhkCollisionObject::GetVelocity(char* out /* src: GUESS (medium) */) {
     }
     if (obj) {
         hkReferencedObject* src = obj->referencedObject;  // src: GUESS (medium)
-        char* data = src ? ((char*)((Struct_14105d680_src*)src)->linearVelocity) : kVec4_Zero_copy2;  // src: GUESS (low)
+        char* data = src ? ((char*)&((hkpEntity*)src)->motion.linearVelocity) : kVec4_Zero_copy2;  // src: GUESS (low)
         __m128 vec = _mm_loadu_ps((float*)data);  // src: GUESS (low)
         float k = (*(float*)&kFloat_69p99125);  // src: GUESS (low)
-        ((Struct_14105d680_out*)out)->z = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0xAA)) * k;
+        ((NiPoint3*)out)->z = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0xAA)) * k;
         *(float*)out = _mm_cvtss_f32(vec) * k;
-        ((Struct_14105d680_out*)out)->y = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0x55)) * k;
+        ((NiPoint3*)out)->y = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0x55)) * k;
         return out;  // src: GUESS (low)
     } else {
         // no usable body: write the default constants
         *(float*)out = NiPoint3_ZERO;
-        ((Struct_14105d680_out*)out)->y = g_HighProcessData_ctor_float;
-        ((Struct_14105d680_out*)out)->z = g_HighProcessData_ctor_float_2;
+        ((NiPoint3*)out)->y = g_HighProcessData_ctor_float;
+        ((NiPoint3*)out)->z = g_HighProcessData_ctor_float_2;
         return out;  // src: GUESS (low)
     }
 }
@@ -863,8 +809,8 @@ void bhkCollisionObject::UpdateReferenceStatistics(void* counters__p) {
                 ++statsRec->activeCount;
             else
                 ++statsRec->inactiveCount;
-            Struct_1402e2150_base* base = (Struct_1402e2150_base*)match->referencedObject;  // src: GUESS (low)
-            if (base && base->motionType == 4 && (*(unsigned short*)&match->world & 0x200) == 0)
+            hkpEntity* base = (hkpEntity*)match->referencedObject;  // src: GUESS (low)
+            if (base && base->motion.type == 4 && (*(unsigned short*)&match->world & 0x200) == 0)
                 ++statsRec->movingBodyCount;
             if (((*(uint16_t*)&this->flags) & 0x400) != 0)
                 ++counters->flaggedCount;

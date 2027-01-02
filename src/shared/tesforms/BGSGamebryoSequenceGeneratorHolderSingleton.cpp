@@ -12,17 +12,15 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
 // Struct_14054c830_syncTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054c830_syncTable {
-    unsigned char _pad_0[0x7C];
-    unsigned int capacity;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (low)
-    unsigned char _pad_90[0x8];
-    void* table;  // 98  src: GUESS (low)
+    unsigned char _pad_0[0x70];         // 00
+    clib::BSTScatterTable map;          // 70
 };
 static_assert(sizeof(Struct_14054c830_syncTable) == 0xA0, "Struct_14054c830_syncTable layout");
 }
@@ -43,7 +41,6 @@ extern "C" unsigned long long BShkbAnimationGraph_GetRootNode(char* a);  // 140b
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence(BGSGamebryoSequenceGeneratorHolderSingleton* a1, BShkbAnimationGraph* animGraph, char* sequence, void* outEvents);  // 14054cad0
 extern "C" char DAT_14331dd58[];
 extern "C" float DAT_141b5be28;
@@ -62,11 +59,6 @@ struct FixedStr {
     }
 };
 
-struct ScatterEntry {
-    char* key;
-    char* val;
-    ScatterEntry* next;
-};
 }
 typedef void(__fastcall* VFn128)(void*, float, unsigned int);
 extern "C" float BGSGamebryoSequenceGenerator_GetBlendPercentage(BGSGamebryoSequenceGenerator*);  // 140bafa60
@@ -108,23 +100,7 @@ unsigned int BGSGamebryoSequenceGeneratorHolderSingleton::ActivateSequenceImpl(h
                 u64* keyStr = (u64*)BSFixedString_ctor_b0f90((char**)keyBuf, (const char*)generator->sequence);  // src: GUESS (low)
                 flags = 1;
                 FixedStr key((*(const FixedStr*)keyStr));  // src: GUESS (medium) (BSFixedString lookup key)
-                unsigned hash = 0;  // src: GUESS (medium) (hash of the key)
-                BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key.data);
-                ScatterEntry* table = (ScatterEntry*)syncTable->table;  // src: GUESS (medium) (bucket array)
-                if (table) {
-                    unsigned mask = syncTable->capacity - 1;  // src: GUESS (medium) (bucket count - 1)
-                    ScatterEntry* entry = &table[hash & mask];  // src: GUESS (medium) (bucket for the hash)
-                    if (entry->next) {
-                        ScatterEntry* sentinel = (ScatterEntry*)syncTable->sentinel;  // src: GUESS (low) (end-of-chain marker)
-                        while (entry->key != key.data) {
-                            entry = entry->next;
-                            if (entry == sentinel)
-                                goto done_lookup;
-                        }
-                        matched = (NiControllerSequence*)entry->val;
-                    }
-                }
-            done_lookup:;
+                hash_map::TableOf<uint64_t, NiControllerSequence*>(syncTable->map).GetAt((unsigned long long)key.data, matched);
             }
         }
     }
@@ -172,7 +148,7 @@ char BGSGamebryoSequenceGeneratorHolderSingleton::UpdateSequenceImpl(BGSGamebryo
 }
 
 // sub_14054ce70  name: BGSGamebryoSequenceGeneratorHolderSingleton::`scalar deleting destructor'  // src: LE_MAP (??_GBGSGamebryoSequenceGeneratorHolderSingleton@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSGamebryoSequenceGeneratorHolderSingleton)
-// sub_14054ce70: IGamebryoSequenceGeneratorHolderSingleton ctor + conditional delete (scalar deleting dtor shape)
+// sub_14054ce70: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderSingleton::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14054ce70);
     *(void**)this = IGamebryoSequenceGeneratorHolderSingleton_vftable;

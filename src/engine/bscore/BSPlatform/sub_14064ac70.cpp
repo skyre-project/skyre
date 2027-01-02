@@ -16,17 +16,6 @@ static_assert(sizeof(Struct_14064ac70_data_el) == 0x2A8, "Struct_14064ac70_data_
 }
 
 namespace {
-// Struct_14064ac70_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064ac70_slot {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14064ac70_slot) == 0x18, "Struct_14064ac70_slot layout");
-}
-
-namespace {
 struct UserContent {
     char data[0x2A8];  // src: GUESS (low)
     ~UserContent();
@@ -72,7 +61,7 @@ extern "C" void sub_14064ac70(void* ctx /* src: GUESS (low) */, int mode /* src:
     if (!mode) {
         unsigned int index = 0;  // src: GUESS (medium)
         if (contentList->size > 0) {
-            Struct_14064ac70_slot* slot = (Struct_14064ac70_slot*)&manager->entries;  // src: GUESS (medium)
+            clib::BSTArray<void>* slot = (clib::BSTArray<void>*)&manager->entries;  // src: GUESS (medium)
             do {
                 char tmp1[0x2A8];  // src: GUESS (low) (scratch buffer for first copy)
                 UserContent* copy = (UserContent*)BSPlatform_BSUserContent_ctor_84ba0(tmp1, ((Struct_14064ac70_data_el*)contentList->data)[index].content);  // src: GUESS (medium)
@@ -84,7 +73,7 @@ extern "C" void sub_14064ac70(void* ctx /* src: GUESS (low) */, int mode /* src:
                 unsigned int slotIndex;  // src: GUESS (medium)
                 {
                     AllocFunctor allocFn(((char*)slot));  // src: GUESS (low)
-                    slotIndex = BSTArrayBase_AddUninitialized(&slot->count, &allocFn, slot->capacity, 0x80);
+                    slotIndex = BSTArrayBase_AddUninitialized(&slot->size, &allocFn, slot->capacity, 0x80);
                 }
                 if (slotIndex != 0xFFFFFFFFu) {
                     char tmp2[0x2A8];  // src: GUESS (low) (scratch buffer for second copy)

@@ -2,6 +2,7 @@
 // Recursively unlinks a2 from a1's pointer table and walks a2's child-object array (+0x118/+0x122), recursing on each child.
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/NiNode.h"
 
 namespace {
 // Struct_140221a90_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -12,18 +13,6 @@ struct Struct_140221a90_owner {
     unsigned char _pad_5A[0x6];
 };
 static_assert(sizeof(Struct_140221a90_owner) == 0x60, "Struct_140221a90_owner layout");
-}
-
-namespace {
-// Struct_140221a90_childHost: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140221a90_childHost {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140221a90_childHost) == 0x128, "Struct_140221a90_childHost layout");
 }
 
 extern "C" unsigned short DAT_141a5318c;
@@ -49,11 +38,11 @@ extern "C" long long sub_140221a90(Struct_140221a90_owner* owner /* src: GUESS (
 L9:
     ret = (*(long long (**)(void*))(*(char**)target + 0x18))(target);
     {
-        Struct_140221a90_childHost* childHost = (Struct_140221a90_childHost*)ret;  // src: GUESS (medium)
-        if (ret && (unsigned short)childIdx < childHost->childCount) {
+        NiNode* childHost = (NiNode*)ret;  // src: GUESS (medium)
+        if (ret && (unsigned short)childIdx < childHost->children.freeIdx) {
             do {
-                sub_140221a90(owner, ((char**)childHost->children)[(long long)childIdx]);
-                ret = childHost->childCount;
+                sub_140221a90(owner, ((char**)childHost->children.data)[(long long)childIdx]);
+                ret = childHost->children.freeIdx;
                 ++childIdx;
             } while (childIdx < (unsigned int)ret);
         }

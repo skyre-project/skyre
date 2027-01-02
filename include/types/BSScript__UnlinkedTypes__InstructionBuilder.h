@@ -6,13 +6,14 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct BSScript__UnlinkedTypes__InstructionStream;
 struct BSScript__UnlinkedTypes__InstructionBuilder {
     SKD_METHOD void Destruct_1414d8fc0();               // sub_1414d8fc0
     SKD_METHOD void RevertAllArguments();               // sub_1414d92b0
     SKD_METHOD char* InstructionBuilder(void* owner__p, unsigned id /* src: GUESS (medium) */, bool allowMatch /* src: GUESS (low) */); // sub_1414d8f30
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* pool;                               // 00  src: GUESS (low)
+    BSScript__UnlinkedTypes__InstructionStream* pool;  // 00  src: GUESS (low)  // type src: FO4_PDB
     unsigned int opcode;                      // 08  src: GUESS (medium)
     bool isVarargCall;                        // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];

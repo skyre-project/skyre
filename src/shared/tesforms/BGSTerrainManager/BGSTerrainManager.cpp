@@ -32,24 +32,6 @@
 #include <math.h>
 #include "types/SceneGraph.h"
 
-namespace {
-// Struct_1405160c0_DAT_143203520: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405160c0_DAT_143203520 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_1405160c0_DAT_143203520) == 0xF8, "Struct_1405160c0_DAT_143203520 layout");
-}
-
-namespace {
-// Struct_140517420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140517420_self {
-    unsigned char _pad_0[0x40];
-    unsigned int nodeState;  // 40  src: GUESS (low) (field of BGSTerrainNode)
-};
-static_assert(sizeof(Struct_140517420_self) == 0x44, "Struct_140517420_self layout");
-}
-
 // Opaque_140517420_terrainBlock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140517420_terrainBlock;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
@@ -115,14 +97,6 @@ extern "C" long long BGSTerrainNode_SetMapMode(void*);  // 140519350
 namespace {
 // Struct_140517380_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSTerrainManager at the same offsets
-struct Struct_140517380_self {
-    unsigned char _pad_0[0xAC];
-    unsigned int unkAC;                 // AC
-    void* childNodeBufferStart;         // B0  // src: FO4_PDB (confidence: high) (BGSTerrainManager::pChildNodeBufferStart)
-    unsigned long long childNodeBufferCurr;           // B8
-    unsigned long long childNodeBufferEnd;           // C0
-};
-static_assert(sizeof(Struct_140517380_self) == 0xC8, "Struct_140517380_self layout");
 }
 extern "C" void BGSTerrainNode_dtor(char* p);  // 140517800
 extern "C" float DAT_1420b33f0;
@@ -606,17 +580,6 @@ struct Opaque_1405172e0_buffer;
 namespace {
 // Struct_1405172e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BGSTerrainManager at the same offsets
-struct Struct_1405172e0_self {
-    unsigned char _pad_0[0x20];
-    unsigned int minLevel;                 // 20
-    unsigned int rootLevel;                 // 24
-    unsigned char _pad_28[0x84];
-    int level;                          // AC  src: GUESS (low)
-    void* childNodeBufferStart;                        // B0
-    void* childNodeBufferCurr;                        // B8
-    unsigned long long childNodeBufferEnd;           // C0
-};
-static_assert(sizeof(Struct_1405172e0_self) == 0xC8, "Struct_1405172e0_self layout");
 }
 struct TES;
 // Opaque_140517490_data: an object the code only passes on; src: SHAPE (class not known)
@@ -645,7 +608,7 @@ void BGSTerrainManager::Update(float* pos /* src: GUESS (low) */, unsigned int* 
     if (((char)mgr->hasLOD == 0 || ((self_->worldSpace->flags) & 0x40) != 0) && BGSTerrainManager_pActiveManager == (char*)mgr) {
         BGSTerrainManager_spLODObjectRoot->flags |= 1u;
         g_pNiNode_2->flags |= 1u;
-        ((Struct_1405160c0_DAT_143203520*)NiPointer_NiNode_BGSTerrainManager_spTreeNode)->flags |= 1u;
+        ((NiNode*)NiPointer_NiNode_BGSTerrainManager_spTreeNode)->flags |= 1u;
         BGSTerrainChunk_AttachWater(0, (long long)pos);
         return;
     }
@@ -782,7 +745,7 @@ long long BGSTerrainManager::RunUpdate(void* self /* src: GUESS (medium) */, Opa
     ((BSResource__IEntryDB*)BSResource_EntryDB_BGSBttDB_DB_pInstance)->FlushReleases();
     ret = ((long long (*)(void*))(*(const BSResource__IEntryDB_vtbl**)BSResource_EntryDB_BGSBtoDB_DB_pInstance)->FlushReleases)(BSResource_EntryDB_BGSBtoDB_DB_pInstance);
     // clear flag 0x1000 on the object after the hooks run
-    ((Struct_140517420_self*)self)->nodeState &= 0xffffefffu;
+    ((BGSTerrainNode*)self)->nodeState &= 0xffffefffu;
     return ret;  // src: GUESS (low)
 }
 
@@ -839,7 +802,7 @@ void BGSTerrainManager::LoadMap() {
 // sub_140517380  name: BGSTerrainManager::KillChildNodeBuffer  // src: FO4_PDB (BGSTerrainManager::KillChildNodeBuffer, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.795), agrees with candidate rank 1)
 void BGSTerrainManager::KillChildNodeBuffer() {
     SKD_FN(140517380);
-    Struct_140517380_self* self /* src: GUESS (medium) */ = (Struct_140517380_self*)this;
+    BGSTerrainManager* self /* src: GUESS (medium) */ = this;
     unsigned long long entry = (unsigned long long)self->childNodeBufferStart;  // src: GUESS (medium)
     if (entry) {
         unsigned long long end = self->childNodeBufferEnd;  // src: GUESS (medium)
@@ -848,12 +811,12 @@ void BGSTerrainManager::KillChildNodeBuffer() {
             BGSTerrainNode_dtor((char*)entry);
             entry += 0x50;
         } while (entry < end);
-        void* buffer = self->childNodeBufferStart;  // src: GUESS (medium)
+        void* buffer = (void *)self->childNodeBufferStart;  // src: GUESS (medium)
         MemoryManager::Instance().Deallocate(buffer, false);
         self->childNodeBufferCurr = 0;
         self->childNodeBufferEnd = 0;
         self->childNodeBufferStart = 0;
-        self->unkAC = 0;
+        self->totalChildNodes = 0;
     }
 }
 
@@ -1020,7 +983,7 @@ SpatialQuadNode* BGSTerrainManager::AllotChildNodes() {
 // sub_1405172e0  name: BGSTerrainManager::InitChildNodeBuffer  // src: FO4_PDB (order: between 1405170f0 and 140517380; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 150, here 150)
 void* BGSTerrainManager::InitChildNodeBuffer() {
     SKD_FN(1405172e0);
-    Struct_1405172e0_self* self = (Struct_1405172e0_self*)this;
+    BGSTerrainManager* self = this;
     unsigned sizeRemaining = self->rootLevel;  // src: GUESS (low)
     unsigned shiftFactor = 4;  // src: GUESS (low)
     unsigned capacity = self->minLevel;  // src: GUESS (low)
@@ -1031,11 +994,11 @@ void* BGSTerrainManager::InitChildNodeBuffer() {
         sizeRemaining >>= 1;
         shiftFactor *= 4;
     }
-    self->level = level;
+    self->totalChildNodes = level;
     unsigned long long bufferSize = (unsigned)(0x50 * level);  // src: GUESS (medium)
     Opaque_1405172e0_buffer* buffer = (Opaque_1405172e0_buffer*)MemoryManager::Instance().Allocate(bufferSize, 0, false);  // src: GUESS (medium)
-    self->childNodeBufferStart = buffer;
-    self->childNodeBufferCurr = ((Struct_1405172e0_buffer*)buffer)->nextNode;
+    self->childNodeBufferStart = (uint64_t)buffer;
+    self->childNodeBufferCurr = (uint64_t)((Struct_1405172e0_buffer*)buffer)->nextNode;
     self->childNodeBufferEnd = bufferSize + (unsigned long long)buffer;
     return buffer;  // src: GUESS (low)
 }

@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpEntity.h"
 
 namespace {
 // Struct_1410cf7a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,22 +24,13 @@ static_assert(sizeof(Struct_1410cf7a0_unk18) == 0x178, "Struct_1410cf7a0_unk18 l
 }
 
 namespace {
-// Struct_1410cf7a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410cf7a0_v4 {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410cf7a0_v4) == 0x178, "Struct_1410cf7a0_v4 layout");
-}
-
-namespace {
 // Struct_1410cf7a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410cf7a0_a1 {
     Struct_1410cf7a0_unk00* vtbl;      // 00  src: GUESS (medium)
     long long constraintData;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     Struct_1410cf7a0_unk18* bodyA;      // 18  src: GUESS (medium)
-    Struct_1410cf7a0_v4* bodyB;         // 20  src: GUESS (medium)
+    hkpEntity* bodyB;         // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410cf7a0_a1) == 0x28, "Struct_1410cf7a0_a1 layout");
 }
@@ -71,9 +63,9 @@ extern "C" void sub_1410cf7a0(Struct_1410cf7a0_a1* self /* src: GUESS (medium) *
     Vec4* pivotInB = (Vec4*)&dofBasisInB[3];
     (*(void (**)(void*))(self->vtbl)->unk20)(self);
     hkpConstraintConstructionKit_begin((long long*)constructionKit, (void*)self->constraintData);
-    Struct_1410cf7a0_v4* unk20 = self->bodyB;
+    hkpEntity* unk20 = self->bodyB;
     hkTransform_setMulInverseMul_a4460(dofBasisInA, (const __m128*)(self->bodyA)->unk170, bodyXform);
-    hkTransform_setMulInverseMul_a4460(dofBasisInB, (const __m128*)&unk20->transform, bodyXform);
+    hkTransform_setMulInverseMul_a4460(dofBasisInB, (const __m128*)&unk20->motion.motionState, bodyXform);
     hkpConstraintConstructionKit_setPivotA((char*)constructionKit, pivotInA);
     hkpConstraintConstructionKit_setAngularBasisA((char*)constructionKit, dofBasisInA);
     hkpConstraintConstructionKit_setPivotB((char*)constructionKit, pivotInB);

@@ -26,15 +26,6 @@ struct Struct_140fc3950_unkB0 {
 }
 
 namespace {
-// Struct_140fc6710_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc6710_m {
-    unsigned char _pad_0[0x10];
-    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140fc6710_m) == 0x18, "Struct_140fc6710_m layout");
-}
-
-namespace {
 // Struct_140fc6b30_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc6b30_request {
     unsigned char _pad_0[0xC];
@@ -82,14 +73,6 @@ extern "C" char DAT_141a690c0[];
 extern "C" char DAT_14331b50c;
 extern "C" bool BSResource_IEntryDB_QIsPrimaryLoadingThread(void);  // 140ecdb80
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_140fc2f60_apTask: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fc2f60_apTask {
-    unsigned char _pad_0[0xC];
-    int taskState;  // 0C  src: GUESS (low) (field of BSTask)
-};
-static_assert(sizeof(Struct_140fc2f60_apTask) == 0x10, "Struct_140fc2f60_apTask layout");
-}
 // Opaque_140fc2f60_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fc2f60_ctx;
 namespace {
@@ -199,9 +182,9 @@ IOManager* IOManager::Construct() {
     unsigned int handle;  // src: GUESS (low)
     this->BSTaskManager::Construct(0x10, 1, 0x18);
     (*(void**)this) = IOManager_vftable;
-    Struct_140fc6710_m* m = (Struct_140fc6710_m*)&this->resourceDBA;  // src: GUESS (medium)
+    clib::BSTArray<void>* m = &this->resourceDBA;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)m);
-    BSTArrayBase_ctor((char*)&m->arraySize);
+    BSTArrayBase_ctor((char*)&m->size);
     this->loadingQueuedPriority = 6;
     handler = 0;
     this->getExternalCountCallback = nullptr;
@@ -222,7 +205,6 @@ IOManager* IOManager::Construct() {
 }
 
 // sub_140fc6830  name: IOManager::~IOManager  // src: LE_MAP (??1IOManager@@UAE@XZ, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_140fc6830: IOManager-style dtor body; clears vtable, releases optional holder at +0xC0, then tail-calls base cleanup.
 long long IOManager::Destruct() {
     SKD_FN(140fc6830);
     // Vtable is reset first so the rest of the teardown runs as the base type.
@@ -378,7 +360,7 @@ long long IOManager::InitFlagWrapper() {
 }
 
 // sub_140fc73e0  name: IOManager::`scalar deleting destructor'  // src: LE_MAP (??_GIOManager@@UAEPAXI@Z, matched by vtable slot 0x0 of IOManager)
-// IOManager deleting destructor: resets vptr, tears down members at +0xE0/+0xC0/+0xD0, base dtor, optional delete(0x128).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 IOManager* IOManager::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) (bit 0 gates the delete call) */) {
     SKD_FN(140fc73e0);
     (*(void**)this) = IOManager_vftable;
@@ -409,9 +391,9 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
     Struct_140fc2f60_job* apTask /* name src: FO4_PDB */ = (Struct_140fc2f60_job*)apTask__p;
     Opaque_140fc2f60_ctx* apTaskOwner /* name src: FO4_PDB */ = (Opaque_140fc2f60_ctx*)apTaskOwner__p;
     for (;;) {
-        switch (*(unsigned*)&((Struct_140fc2f60_apTask*)apTask)->taskState) {
+        switch (*(unsigned*)&((BSTask*)apTask)->taskState) {
         case 0: {
-            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->taskState, 6, 0) == 0);  // src: GUESS (high)
+            bool claimed = (_InterlockedCompareExchange((long*)&((BSTask*)apTask)->taskState, 6, 0) == 0);  // src: GUESS (high)
             if (claimed) {
                 long long jobVtbl = (long long)apTask->unk00;  // src: GUESS (high)
                 ((void (*)(long long*, unsigned long long, void*))(*(const BSTask_vtbl**)apTask)->Cancel)((long long*)apTask, 0, apTaskOwner);
@@ -420,7 +402,7 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
             break;
         }
         case 1: {
-            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->taskState, 6, 1) == 1);  // src: GUESS (high)
+            bool claimed = (_InterlockedCompareExchange((long*)&((BSTask*)apTask)->taskState, 6, 1) == 1);  // src: GUESS (high)
             if (claimed) {
                 _InterlockedExchangeAdd((long*)&apTask->refs, 1);
                 unsigned bucket = ((unsigned int (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf8)((long long*)this, apTask->taskKey);  // src: GUESS (medium)
@@ -447,7 +429,7 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
         case 4:
             return 0;
         case 5: {
-            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->taskState, 6, 5) == 5);  // src: GUESS (high)
+            bool claimed = (_InterlockedCompareExchange((long*)&((BSTask*)apTask)->taskState, 6, 5) == 5);  // src: GUESS (high)
             if (claimed) {
                 long long jobVtbl = (long long)apTask->unk00;  // src: GUESS (high)
                 ((void (*)(long long*, unsigned long long, void*))(*(const BSTask_vtbl**)apTask)->Cancel)((long long*)apTask, 5, apTaskOwner);

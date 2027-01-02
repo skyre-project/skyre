@@ -27,15 +27,6 @@ struct Struct_140d28a60_a1 {
 };
 }
 
-namespace {
-// Struct_140d28a60_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d28a60_c {
-    unsigned char _pad_0[0xF0];
-    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d28a60_c) == 0xF8, "Struct_140d28a60_c layout");
-}
-
 struct Val;
 
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
@@ -124,10 +115,10 @@ extern "C" void sub_140d28a60(void** ctxRef /* src: GUESS (medium) */) {
     if (topType == 8 || topType == 0xB) {
         GASValue_ToFunction(topVal, (long long*)&targetRef, (char*)*ctxRef);
         if (targetRef.p0 != nullptr) {
-            Struct_140d28a60_c* c = (Struct_140d28a60_c*)*ctxRef;
+            GASEnvironment* c = (GASEnvironment*)*ctxRef;
             tmpVal[0] = 0;
             char* obj = targetRef.p0 + 0x20;
-            char* env = (char*)&c->stringContext;
+            char* env = (char*)&c->StringContext_pContext;
             char* strArg = *(char**)env + 0x278;
             typedef unsigned char(__fastcall * VCall58)(char*, char*, char*, char*);
             if ((*(VCall58*)(*(char**)obj + 0x58))(obj, env, strArg, tmpVal)) {

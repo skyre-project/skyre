@@ -62,7 +62,7 @@ void InventoryChanges__IItemChangeVisitor::Destruct_140240230() {
 }
 
 // sub_140240680  name: InventoryChanges::IItemChangeVisitor::`scalar deleting destructor'  // src: LE_MAP (??_GIItemChangeVisitor@InventoryChanges@@UAEPAXI@Z, matched by vtable slot 0x0 of InventoryChanges::IItemChangeVisitor)
-// IItemChangeVisitor scalar deleting dtor: set vptr, conditionally free (size 8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 InventoryChanges__IItemChangeVisitor* InventoryChanges__IItemChangeVisitor::Destruct_140240680(char flags /* src: GUESS (high) */) {
     SKD_FN(140240680);
     InventoryChanges__IItemChangeVisitor* self /* src: GUESS (high) */ = this;

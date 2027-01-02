@@ -1,6 +1,8 @@
 // name: TESForm::ReleaseReferencedObjects  // src: GUESS (confidence: low) (locks self+0x120, walks the 16-byte entry table at self+0xB0 and releases each object's reference da)
 // sub_1402c3470: lock-guarded walk over a1+0xB0 entry table; releases per-object refs via sub_1401a73c0.
 #include "types/TESObjectCELL.h"
+#include "types/DoorTeleportData.h"
+#include "types/TESObjectREFR.h"
 #include "types/TESForm.h"
 #include <windows.h>
 #include <intrin.h>
@@ -10,9 +12,6 @@ struct TESObjectCELL;
 struct TESObjectREFR;
 struct TES;
 
-// Opaque_1402c3470_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402c3470_owner;
-
 namespace {
 // Struct_1402c3470_obj_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1402c3470_obj::unk40; class not known)
 struct Struct_1402c3470_obj_unk40 {
@@ -20,15 +19,6 @@ struct Struct_1402c3470_obj_unk40 {
     unsigned char unk1A;  // 1A
 };
 static_assert(sizeof(Struct_1402c3470_obj_unk40) == 0x1B, "Struct_1402c3470_obj_unk40 layout");
-}
-
-namespace {
-// Struct_1402c3470_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402c3470_obj {
-    unsigned char _pad_0[0x40];
-    Struct_1402c3470_obj_unk40* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402c3470_obj) == 0x48, "Struct_1402c3470_obj layout");
 }
 
 namespace {
@@ -92,10 +82,10 @@ extern "C" void sub_1402c3470(Struct_1402c3470_self* self /* src: GUESS (medium)
             tableEnd = (char**)(table + 0x10 * self->capacity);
         }
         while (entry != tableEnd) {
-            Struct_1402c3470_obj* obj = (Struct_1402c3470_obj*)*entry;  // src: GUESS (medium) -- object in the slot
+            TESObjectREFR* obj = (TESObjectREFR*)*entry;  // src: GUESS (medium) -- object in the slot
             if (obj) {
-                if (obj->baseObject->unk1A == 0x1D) {
-                    Opaque_1402c3470_owner* owner = (Opaque_1402c3470_owner*)((void* (*)(char*))TESObjectREFR_GetTeleport)((char*)obj);  // src: GUESS (low) -- result of sub_140301090
+                if (((Struct_1402c3470_obj_unk40 *)obj->data.objectReference)->unk1A == 0x1D) {
+                    DoorTeleportData* owner = (DoorTeleportData*)((void* (*)(char*))TESObjectREFR_GetTeleport)((char*)obj);  // src: GUESS (low) -- result of sub_140301090
                     if (owner) {
                         TESForm* refData = DoorTeleportData_GetTeleportCell(owner);  // src: GUESS (low) -- resolved reference data (ObjectHandle::GetBaseObject)
                         if (refData) {

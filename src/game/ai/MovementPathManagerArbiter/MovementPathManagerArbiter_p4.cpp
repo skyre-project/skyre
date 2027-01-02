@@ -2,6 +2,7 @@
 // Layout: types/MovementPathManagerArbiter.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with MovementPathManagerArbiter.cpp.
 #include "types/IMovementQueryPathFollowing.h"
+#include "engine_views.h"
 #include "types/IMovementPathManagerAgent.h"
 #include "types/IMovementMessageInterface.h"
 #include "polymorphic_object.h"
@@ -20,15 +21,6 @@ struct Struct_1411d4650_ptr {
     unsigned char _pad_0[0xA8];
     signed char unkA8;  // A8
 };
-}
-
-namespace {
-// Struct_1411d4a80_v15: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d4a80_v15 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411d4a80_v15) == 0x10, "Struct_1411d4a80_v15 layout");
 }
 
 namespace {
@@ -186,7 +178,7 @@ long long MovementPathManagerArbiter::SetCurrentPath(volatile long** pathRef /* 
             ret = ((long long (*)(void*, volatile long**))(*(const IMovementMessageInterface_vtbl**)driver)->PostMessage)(driver, &postRef);
             volatile long* sent = postRef;  // src: GUESS (low)
             if (postRef) {
-                ret = _InterlockedExchangeAdd((volatile long*)((Struct_1411d4a80_v15*)postRef)->refCount, -1);
+                ret = _InterlockedExchangeAdd((volatile long*)&((CountedObject*)postRef)->refCount, -1);
                 if ((int)ret == 1)
                     ((PolymorphicObject*)sent)->DeletingDtor(1);
             }

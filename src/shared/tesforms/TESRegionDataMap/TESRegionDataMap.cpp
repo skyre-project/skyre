@@ -8,14 +8,6 @@
 #include <stddef.h>
 #include <intrin.h>
 
-namespace {
-// Struct_140251f50_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140251f50_src {
-    unsigned char _pad_0[0x10];
-    char* mapName;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140251f50_src) == 0x18, "Struct_140251f50_src layout");
-}
 extern "C" void* BGSLocalizedString_ctor_0d060(long long* out, const char* name);  // 14020d060
 extern "C" char DAT_141809a28[];
 extern "C" char* DAT_1431a5388;
@@ -54,7 +46,6 @@ extern "C" void TESRegionData_SetPriority(unsigned char* self, int v);  // 14024
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140251cb0  name: TESRegionDataMap::TESRegionDataMap  // src: LE_MAP (??0TESRegionDataMap@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140251cb0: TESRegionDataMap ctor (base ctor, set vftable, init member at +0x10 from global).
 TESRegionDataMap* TESRegionDataMap::Construct_140251cb0() {
     SKD_FN(140251cb0);
     this->Construct();
@@ -86,7 +77,6 @@ TESRegionDataMap* TESRegionDataMap::Construct_140251d60(TESRegionDataMap* other 
 }
 
 // sub_140251de0  name: TESRegionDataMap::~TESRegionDataMap  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
-// Sets TESRegionDataMap vptr, runs member ctor at +0x10, then tail-calls sub_14024fec0(this).
 void** TESRegionDataMap::Construct_140251de0() {
     SKD_FN(140251de0);
     (*(void**)this) = TESRegionDataMap_vftable;
@@ -140,7 +130,7 @@ void TESRegionDataMap::BlendInto(TESRegionData* src, int aiTotalBlending /* name
             srcWeight = ((unsigned char*)&src->dataHeader)[2];
             selfWeight = ((unsigned char*)&this->dataHeader)[2];
             if (srcWeight > selfWeight) {
-                BSFixedString_assign_b11e0((char**)&this->mapName, &((Struct_140251f50_src*)src)->mapName);
+                BSFixedString_assign_b11e0((char**)&this->mapName, &((TESRegionDataMap*)src)->mapName.data);
                 selfWeight = ((unsigned char*)&this->dataHeader)[2];
                 srcWeight = ((unsigned char*)&src->dataHeader)[2];
             }
@@ -160,7 +150,7 @@ L10:
     ((unsigned char*)&this->dataHeader)[0] = srcFlag;
 L11:
     TESRegionData_SetPriority((unsigned char*)this, ((unsigned char*)&src->dataHeader)[2]);
-    BSFixedString_assign_b11e0((char**)&this->mapName, &((Struct_140251f50_src*)src)->mapName);
+    BSFixedString_assign_b11e0((char**)&this->mapName, &((TESRegionDataMap*)src)->mapName.data);
 }
 
 // sub_1402520c0  name: TESRegionDataMap::~TESRegionDataMap  // src: COMMONLIB (vtable slot 0x0: ~TESRegionDataMap() override)

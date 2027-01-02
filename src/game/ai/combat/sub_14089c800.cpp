@@ -1,17 +1,8 @@
 // name: CombatController::~CombatController  // src: GUESS (confidence: low) (releases refcounted members at +0x38, +0x28, +0x0 and calls a sub-object cleanup; destructor shape, )
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_14089c800_ownedPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089c800_ownedPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14089c800_ownedPtr) == 0x10, "Struct_14089c800_ownedPtr layout");
-}
 
 namespace {
 // Struct_14089c800_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -39,7 +30,7 @@ extern "C" void sub_14089c800(Struct_14089c800_self* self /* src: GUESS (low) */
         if (_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
             refB->DeleteThis();
     }
-    Struct_14089c800_ownedPtr* ownedPtr = (Struct_14089c800_ownedPtr*)self->ownedPtr;  // src: GUESS (medium) member at +0x0, deleting-dtor released
+    CountedObject* ownedPtr = (CountedObject*)self->ownedPtr;  // src: GUESS (medium) member at +0x0, deleting-dtor released
     if (ownedPtr) {
         if (_InterlockedExchangeAdd((volatile long*)&ownedPtr->refCount, -1) == 1)
             ((PolymorphicObject*)ownedPtr)->DeletingDtor(1);

@@ -1,6 +1,7 @@
 // CombatThreatMap: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatThreatMap.h
 #include "types/CombatThreatMap.h"
+#include "types/BSHandleRefObject.h"
 #include "types/CombatThreat.h"
 #include "skd_ints.h"
 #include "types/NiRefObject.h"
@@ -20,6 +21,7 @@
 #include "types/CombatProjectileAimController.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/MemoryManager.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -65,14 +67,6 @@ struct Struct_140864270_cur {
 static_assert(sizeof(Struct_140864270_cur) == 0x18, "Struct_140864270_cur layout");
 }
 namespace {
-// Struct_140864270_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140864270_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140864270_unk20) == 0x10, "Struct_140864270_unk20 layout");
-}
-namespace {
 // Struct_140864270_handleTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140864270_handleTarget {
     unsigned char _pad_0[0x20];
@@ -87,22 +81,6 @@ struct Struct_140864270_handleTarget {
     float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864270_handleTarget) == 0x60, "Struct_140864270_handleTarget layout");
-}
-namespace {
-// Struct_140864270_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140864270_target {
-    unsigned char _pad_0[0x20];
-    Struct_140864270_unk20* handleRefObject;      // 20  src: GUESS (low)
-    long refCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x1C];
-    float angleX;                        // 48  src: GUESS (medium)
-    float angleY;                        // 4C  src: GUESS (medium)
-    float angleZ;                        // 50  src: GUESS (medium)
-    float locationX;                        // 54  src: GUESS (medium)
-    float locationY;                        // 58  src: GUESS (medium)
-    float locationZ;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140864270_target) == 0x60, "Struct_140864270_target layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void CombatThreat_UpdateThreatDirection(char* self, char* projectile);  // 140863f50
@@ -306,7 +284,7 @@ struct Struct_140864a40_refHolder {
 static_assert(sizeof(Struct_140864a40_refHolder) == 0x20, "Struct_140864a40_refHolder layout");
 }
 extern "C" unsigned int CombatMathUtilities_CreateCapsule(Actor* a, void* b, void* c);  // 140566b20
-extern "C" double CombatThreatMap_CheckLocationForThreats(CombatThreatMap* a, TESObjectREFR* b, void* c, float d, void* e);  // 140864b70
+extern "C" float CombatThreatMap_CheckLocationForThreats(CombatThreatMap* a, TESObjectREFR* b, void* c, float d, void* e);  // 140864b70
 struct BGSLoadGameBuffer;
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream /* src: GUESS (low) */);  // 140855090
 extern "C" char BSTHashMap_Insert_65990(void*, void*, void*, void*);  // 140865990
@@ -322,16 +300,6 @@ struct RefRel {
 };
 }
 // CombatThreat in sub_140864fc0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_140864fc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140864fc0_node {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* threat;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140864fc0_node) == 0x18, "Struct_140864fc0_node layout");
-}
 extern "C" void CombatThreat_InitFromReference(CombatThreat* threat, void* key, float a, float b, float c);  // 140863620
 struct CombatThreat;
 struct MemoryManager;
@@ -442,21 +410,21 @@ void CombatThreatMap::UpdateThreats() {
             if (!skip) {
                 Struct_140864270_handleTarget* handleTarget = 0;  // src: GUESS (low)
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&actor->threatRefHandle, (char**)&handleTarget);
-                Struct_140864270_target* target = (Struct_140864270_target*)handleTarget;  // src: GUESS (medium)
+                Projectile* target = (Projectile*)handleTarget;  // src: GUESS (medium)
                 if (target) {
-                    actor->threatLocation.x = target->locationX;
-                    actor->threatLocation.y = target->locationY;
-                    actor->threatLocation.z = target->locationZ;
-                    actor->threatAngle.x = target->angleX;
-                    actor->threatAngle.y = target->angleY;
-                    actor->threatAngle.z = target->angleZ;
+                    actor->threatLocation.x = target->data.location.x;
+                    actor->threatLocation.y = target->data.location.y;
+                    actor->threatLocation.z = target->data.location.z;
+                    actor->threatAngle.x = target->data.angle.x;
+                    actor->threatAngle.y = target->data.angle.y;
+                    actor->threatAngle.z = target->data.angle.z;
                     CombatThreat_UpdateThreatDirection((char*)actor, (char*)target);
                 } else {
                     dropNode = true;
                 }
                 if (target) {
-                    if ((_InterlockedExchangeAdd(&target->refCount, -1) - 1 & 0x3FF) == 0)
-                        ((NiRefObject*)&target->handleRefObject)->DeleteThis();
+                    if ((_InterlockedExchangeAdd((long*)&target->_refCount, -1) - 1 & 0x3FF) == 0)
+                        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*target))->DeleteThis();
                     actor = actorHeld;
                 }
             }
@@ -542,26 +510,11 @@ void* CombatThreatMap::GetThreat(unsigned int key) {
     SKD_FN(140864770);
     Table* self = (Table*)this;
     SmartPtr ptr;
-    unsigned int hash;
-    ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-
-    Entry* entries = self->entries;
-    if (entries) {
-        Entry* e = entries + (hash & (self->capacity - 1));
-        if (e->next != nullptr) {
-            while (true) {
-                if (e->key == key) {
-                    RefObj* v = e->val;
-                    if (v) {
-                        _InterlockedIncrement(&v->refCount);
-                        ptr.p = v;
-                    }
-                    break;
-                }
-                e = e->next;
-                if (e == self->sentinel)
-                    break;
-            }
+    RefObj* v;
+    if (hash_map::TableOf<uint32_t, RefObj*>(*self).Find(key, v)) {
+        if (v) {
+            _InterlockedIncrement(&v->refCount);
+            ptr.p = v;
         }
     }
     return ptr.p;
@@ -643,7 +596,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
 }
 
 // sub_140864a40  name: CombatThreatMap::FindThreats  // src: LE_MAP (?FindThreats@CombatThreatMap@@QBEMPAVActor@@AAVShape@CombatMathUtilities@@MAAV?$BSScrapArray@V?$NiPointer@VCombatThreat@@@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 3.4 above the next one)
-double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed to sub_140566b20 */, float* outVec /* src: GUESS (low) output vector pointer */, float range /* src: GUESS (low) forwarded to sub_140864b70 */, void* refHolder__p) {
+float CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed to sub_140566b20 */, float* outVec /* src: GUESS (low) output vector pointer */, float range /* src: GUESS (low) forwarded to sub_140864b70 */, void* refHolder__p) {
     SKD_FN(140864a40);
     CombatThreatMap* self = this;
     Struct_140864a40_refHolder* refHolder /* src: GUESS (medium) holder of a refcounted array */ = (Struct_140864a40_refHolder*)refHolder__p;
@@ -665,7 +618,7 @@ double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed 
         refHolder->refCount = 0;
     }
     if (self->threatMap.capacity == self->threatMap.free)
-        return 0.0;
+        return 0.0f;
     char params[0x24];  // src: GUESS (medium) parameter block passed to both callees
     ((Struct_140864a40_params*)params)->shapeType = (*(unsigned int*)&g_InitCollisionPairDispatchTable_index_2);
     ((Struct_140864a40_params*)params)->startX = NiPoint3_ZERO;
@@ -721,24 +674,15 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
         CombatThreat* found_threat = 0;  // src: GUESS (medium)
         char* held_ref = 0;  // src: GUESS (medium)
         unsigned key_hash = key[5];  // src: GUESS (medium)
-        int bucket_hash;  // src: GUESS (medium)
-        ((void (*)(int* out, unsigned key))BSCRC32_CRC_4Bytes)(&bucket_hash, key_hash);
-        char* buckets = (char*)this->threatMap.entries;  // src: GUESS (medium)
-        if (buckets) {
-            Struct_140864fc0_node* node = &((Struct_140864fc0_node*)buckets)[((unsigned)bucket_hash & (this->threatMap.capacity - 1))];  // src: GUESS (medium)
-            for (bool at_sentinel = node->next == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->threatMap.sentinel) {  // src: GUESS (low)
-                if (node->key == key_hash) {
-                    CombatThreat* rec = (CombatThreat*)node->threat;  // src: GUESS (medium)
-                    if (rec) {
-                        found_threat = (CombatThreat*)rec;
-                        _InterlockedIncrement((volatile long*)&rec->_refCount);
-                        held_ref = (char*)rec;
-                    }
-                    found_threat->InitFromReference((Struct_140863620*)key, adj_time, weight, extra);
-                    goto found;
-                }
-                node = (Struct_140864fc0_node*)node->next;
+        CombatThreat* rec;  // src: GUESS (medium)
+        if (hash_map::TableOf<uint32_t, CombatThreat*>(this->threatMap).Find(key_hash, rec)) {
+            if (rec) {
+                found_threat = (CombatThreat*)rec;
+                _InterlockedIncrement((volatile long*)&rec->_refCount);
+                held_ref = (char*)rec;
             }
+            found_threat->InitFromReference((Struct_140863620*)key, adj_time, weight, extra);
+            goto found;
         }
         {
             Threat* fresh = new Threat(key, adj_time, weight, extra);  // src: GUESS (medium)

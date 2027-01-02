@@ -10,11 +10,11 @@ struct Struct_1412957a0_a1 {
 };
 static_assert(sizeof(Struct_1412957a0_a1) == 0x10, "Struct_1412957a0_a1 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_81140(void* buf, __int64 other);  // 141281140
-extern "C" __int64 BSPlatform_BSBNETFile_OnChunk(void* self, void* p);  // 1412932f0
+extern "C" void* bnet_CallbackParams_ctor_81140(void* p, long long other);  // 141281140
+extern "C" long long BSPlatform_BSBNETFile_OnChunk(void* p, void* q);  // 1412932f0
 
-extern "C" __int64 sub_1412957a0(Struct_1412957a0_a1* self /* src: GUESS (medium) */, __int64 other /* src: GUESS (medium) */) {
-    char paramsStorage[1112];
-    void* callbackParams = bnet_CallbackParams_ctor_81140(paramsStorage, other);
+extern "C" long long sub_1412957a0(Struct_1412957a0_a1* self /* src: GUESS (medium) */, long long other /* src: GUESS (medium) */) {
+    char buf[0x450];
+    void* callbackParams = bnet_CallbackParams_ctor_81140(buf, other);
     return BSPlatform_BSBNETFile_OnChunk(&self->capturedState, callbackParams);
 }

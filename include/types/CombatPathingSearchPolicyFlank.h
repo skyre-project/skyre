@@ -24,10 +24,12 @@ struct CombatPathingSearchPolicyFlank {
     SKD_METHOD void LoadGame_1408e45b0(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */); // sub_1408e45b0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x10];
+    int64_t unk00;                            // 00  src: SHAPE (as its methods read it)
+    unsigned char _pad_8[0x8];
     void* list;                               // 10  src: GUESS (low)
     void* flankParams;                        // 18  src: GUESS (medium)
-    unsigned char visitedCells[0xC];          // 20  src: GUESS (medium)
+    unsigned char visitedCells[0x8];          // 20  src: GUESS (medium)
+    unsigned char _pad_28[0x4];
     unsigned int capacity;                    // 2C  src: GUESS (medium)
     int freeCount;                            // 30  src: GUESS (medium)
     int freeIndex;                            // 34  src: GUESS (medium)

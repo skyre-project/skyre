@@ -180,7 +180,6 @@ char PathingStreamSaveGame::WriteByte(char value /* src: GUESS (medium) */) {
 }
 
 // sub_1407ac390  name: PathingStreamSaveGame::DoWrite  // src: FO4_PDB (PathingStreamSaveGame::DoWrite, grow rv6 G2)
-// sub_1407ac390: cloned from sub_1407ac350 (same instruction shape; address references re-pointed by shapeclone.py)
 char PathingStreamSaveGame::WriteBool(char value /* src: GUESS (medium) */) {
     SKD_FN(1407ac390);
     typedef void (*Fn5)(char*, const void*, unsigned, unsigned, unsigned);
@@ -190,7 +189,6 @@ char PathingStreamSaveGame::WriteBool(char value /* src: GUESS (medium) */) {
 }
 
 // sub_1407ac3d0  name: PathingStreamSaveGame::DoWrite  // src: FO4_PDB (PathingStreamSaveGame::DoWrite, grow rv6 G2)
-// sub_1407ac3d0: cloned from sub_1407ac350 (same instruction shape; address references re-pointed by shapeclone.py)
 char PathingStreamSaveGame::DoWrite_1407ac3d0(char value /* src: GUESS (medium) */) {
     SKD_FN(1407ac3d0);
     typedef void (*Fn5)(char*, const void*, unsigned, unsigned, unsigned);
@@ -199,7 +197,6 @@ char PathingStreamSaveGame::DoWrite_1407ac3d0(char value /* src: GUESS (medium) 
 }
 
 // sub_1407ac410  name: PathingStreamSaveGame::DoWrite  // src: FO4_PDB (PathingStreamSaveGame::DoWrite, grow rv6 G2)
-// sub_1407ac410: cloned from sub_1407ac450 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1407ac410: forwards a 16-bit value (by address, len 2) to sub_140639f00 via this->+8; returns 1.
 char PathingStreamSaveGame::WriteInt16(short value /* src: GUESS (medium) */) {
     SKD_FN(1407ac410);
@@ -229,7 +226,6 @@ bool PathingStreamSaveGame::WriteInt(int value /* src: GUESS (medium) */) {
 }
 
 // sub_1407ac510  name: PathingStreamSaveGame::DoWrite  // src: FO4_PDB (PathingStreamSaveGame::DoWrite, grow rv6 G2)
-// sub_1407ac510: cloned from sub_1407ac550 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1407ac510: forwards a1->+8 and &a2 (8 bytes) to sub_140639f00 with 5 args, returns 1
 char PathingStreamSaveGame::DoWrite(int64_t value /* src: GUESS (medium) */) {
     SKD_FN(1407ac510);
@@ -424,7 +420,7 @@ char PathingStreamSaveGame::DoWritePlayIdleResult(long long* keyPtr /* src: GUES
 }
 
 // sub_1407acaf0  name: PathingStreamSaveGame::`scalar deleting destructor'  // src: FO4_PDB (PathingStreamSaveGame::`scalar deleting destructor', vtable sim 0.73)
-// BSPathingStreamWrite scalar deleting dtor: set vtable, free if flag bit 0 set, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 PathingStreamSaveGame* PathingStreamSaveGame::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407acaf0);
     (*(void**)this) = BSPathingStreamWrite_vftable;

@@ -13,14 +13,14 @@ static_assert(sizeof(Struct_14161f100_self) == 0x60, "Struct_14161f100_self layo
 extern "C" void SendMarketplaceEvent(unsigned int code /* src: GUESS (medium) (GetCodedResultList selector 0x17) */);  // 1415c1c10
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* p /* src: GUESS (medium) (object whose [1] is reset) */, int a /* src: GUESS (low) */, long long /* unnamed in source */, char c /* src: GUESS (low) */);  // 1415ee420
 
-extern "C" unsigned long long sub_14161f100(Struct_14161f100_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_14161f100(Struct_14161f100_self* self /* src: GUESS (medium) */) {
     u64 retval;  // src: GUESS (low) (uninitialised fallthrough return)
     if (self->targetPage) {
         SendMarketplaceEvent(0x17u);
         // reload after the call: the callee may have changed self+0x58
         void** obj = (void**)self->targetPage;  // src: GUESS (medium) (object at self+0x58)
         obj[1] = *obj;
-        return UIPageManager_NavigateToPage_ee420(self->targetPage, 0, 0, 0);
+        UIPageManager_NavigateToPage_ee420(self->targetPage, 0, 0, 0);
+        return;
     }
-    return retval;  // src: GUESS (low)
 }

@@ -2,20 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b0a110: per-entry threshold scan; appends qualifying entries to a ring buffer and returns the entry array pointer.
 #include "types/hkbContext.h"
+#include "types/hkbEventRangeData.h"
 #include "types/hkbEventsFromRangeModifier.h"
 #include "types/hkbEventRangeDataArray.h"
 #include "types/hkbCharacter.h"
-
-namespace {
-// Struct_140b0a110_eventRanges: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_140b0a110_eventRanges {
-    unsigned char _pad_0[0x8];
-    int eventId;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* payload;                        // 10  src: GUESS (medium)
-    signed char eventMode;                  // 18  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140b0a110_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -78,16 +68,16 @@ extern "C" hkbEventRangeDataArray* sub_140b0a110(hkbEventsFromRangeModifier* sel
             if (!(*(float*)(eventRanges + eventOffset) >= self->inputValue) || !aboveLowerBound || eventRaised) {
                 *(unsigned char*)((char*)self->wasActiveInPreviousFrame.data + innerIndex) = 0;
             } else {
-                char ch = *(char*)&((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->eventMode;
+                char ch = *(char*)&((hkbEventRangeData*)((char*)eventRanges + eventOffset))->eventMode;
                 if ((ch == 1 || (!*(char*)((char*)self->wasActiveInPreviousFrame.data + innerIndex) && !ch)) &&
-                    ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->eventId != -1) {
+                    ((hkbEventRangeData*)((char*)eventRanges + eventOffset))->event.id != -1) {
                     Struct_140b0a110_v12* eventQueue = (Struct_140b0a110_v12*)context->eventQueue;
                     if (!eventQueue)
                         eventQueue = (Struct_140b0a110_v12*)*(char**)&context->character->eventQueue;
                     char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660((char*)context->character->behaviorGraph, (char*)self);
                     Struct_140b0a110_v14* unk18 = (Struct_140b0a110_v14*)eventQueue->eventIdMap;
-                    int idx = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->eventId;
-                    void* payload = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->payload;
+                    int idx = ((hkbEventRangeData*)((char*)eventRanges + eventOffset))->event.id;
+                    void* payload = ((hkbEventRangeData*)((char*)eventRanges + eventOffset))->event.payload;
                     if (unk18) {
                         if (eventQueue->isArrayMap) {
                             if (idx >= 0)

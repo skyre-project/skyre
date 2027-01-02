@@ -83,7 +83,6 @@ __forceinline void copy_mem(void* dst, const void* src, size_t n) {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1402a61c0  name: TESImageSpace::TESImageSpace  // src: FO4_PDB (TESImageSpace::TESImageSpace, Diaphora partial match (Same constants, ratio 0.730), agrees with candidate rank 1)
-// TESImageSpace-like ctor: base ctor, vtable store, member ctor at +0x20, default field init; returns this.
 TESImageSpace* TESImageSpace::Construct() {
     SKD_FN(1402a61c0);
     BaseCtorGuard guard((char*)this);  // src: GUESS (medium) base ctor runs first
@@ -224,7 +223,7 @@ void TESImageSpace::InitializeData() {
 }
 
 // sub_1402a67e0  name: TESImageSpace::~TESImageSpace  // src: COMMONLIB (vtable slot 0x0: ~TESImageSpace() override)
-// TESImageSpace scalar deleting destructor (sets vptr, base/member dtors, optional sized delete 0x70).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESImageSpace* TESImageSpace::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402a67e0);
     *((void**)this) = TESImageSpace_vftable;

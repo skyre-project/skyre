@@ -38,31 +38,12 @@ struct Actor;
 struct MagicTarget;
 
 namespace {
-// Struct_1405e2a10_helper_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e2a10_helper_2 {
-    unsigned char _pad_0[0x20];
-    void* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e2a10_helper_2) == 0x28, "Struct_1405e2a10_helper_2 layout");
-}
-
-namespace {
 // Struct_1405e2a10_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e2a10_unk20 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405e2a10_unk20) == 0x10, "Struct_1405e2a10_unk20 layout");
-}
-
-namespace {
-// Struct_1405e2ae0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e2ae0_refObj {
-    unsigned char _pad_0[0x20];
-    Struct_1405e2a10_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e2ae0_refObj) == 0x30, "Struct_1405e2ae0_refObj layout");
 }
 
 namespace {
@@ -134,7 +115,7 @@ long long SoulTrapEffect::Update() {
         unsigned old = _InterlockedExchangeAdd(&*(long*)&helper->_refCount, -1);
         result = (unsigned)(old - 1);
         if ((result & 0x3FF) == 0)
-            ((BSHandleRefObject*)&(((Struct_1405e2a10_helper_2*)helper)->handleRefObject))->DeleteThis();
+            (&(static_cast<BSHandleRefObject&>(*(helper))))->DeleteThis();
     }
     return result;
 }
@@ -148,18 +129,18 @@ void SoulTrapEffect::Finish() {
     if (targetRef)
         targetActor = MagicTarget_GetTargetAsActor(targetRef);
     unsigned casterHandle = this->caster;  // src: GUESS (medium)
-    Struct_1405e2ae0_refObj* resolvedRef = 0;  // src: GUESS (medium)
+    Actor* resolvedRef = 0;  // src: GUESS (medium)
     char result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, &resolvedRef);  // src: GUESS (medium)
-    Struct_1405e2ae0_refObj* refObj = resolvedRef;  // src: GUESS (medium)
+    Actor* refObj = resolvedRef;  // src: GUESS (medium)
     if (resolvedRef && targetActor)
         result = Actor_TrapSoul(resolvedRef, targetActor);
     if (refObj) {
         // drop the reference taken by the handle lookup; release when the low count bits wrap to zero
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);  // src: GUESS (medium)
         long newCount = prevCount - 1;  // src: GUESS (medium)
         result = newCount;
         if ((newCount & 0x3ff) == 0)
-            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
+            result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis)((Struct_1405e2a10_unk20 **)&static_cast<BSHandleRefObject&>(*refObj));
     }
     return;
 }

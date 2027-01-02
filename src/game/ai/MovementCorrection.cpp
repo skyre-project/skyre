@@ -10,8 +10,6 @@
 #include <math.h>
 #include "global_names.h"  // global names
 #include <intrin.h>
-namespace {
-}
 extern "C" void sub_141218db0_dummy_unused(void);
 extern "C" extern float DAT_1420d4398;
 extern "C" float crt_fmodf(float a, float b);
@@ -121,32 +119,6 @@ struct Struct_1412188a0_src {
     double unk70;  // 70
 };
 static_assert(sizeof(Struct_1412188a0_src) == 0x78, "Struct_1412188a0_src layout");
-}
-namespace {
-// Struct_1412188a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1412188a0_dst {
-    unsigned int correctionType;  // 00  src: GUESS (low) (field of MovementCorrection)
-    unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    unsigned char _pad_78[0x4];
-    unsigned int correctionStartTime;                 // 7C  src: GUESS (low) (field of MovementCorrection)
-    unsigned int correctionEndTime;                 // 80  src: GUESS (low) (field of MovementCorrection)
-    unsigned int correctionStartRotateTime;                 // 84  src: GUESS (low) (field of MovementCorrection)
-};
-static_assert(sizeof(Struct_1412188a0_dst) == 0x88, "Struct_1412188a0_dst layout");
 }
 extern "C" void* crt_memset(void*, int, unsigned __int64);
 extern "C" int* _errno(void);
@@ -420,8 +392,7 @@ bool MovementCorrection::ComputeCorrectionFixedDelta(MovementTweenerArbiter* nod
 // Copy-construct a 0x84-byte record from a2 into a1 (zero-fill fallback with errno/invalid_parameter on null).
 void* MovementCorrection::Construct_1412188a0(unsigned int* in /* src: GUESS (medium) */) {
     SKD_FN(1412188a0);
-    Struct_1412188a0_dst* out /* src: GUESS (medium) */ = (Struct_1412188a0_dst*)this;
-    Struct_1412188a0_dst* self = out;  // src: GUESS (medium)
+    MovementCorrection* self = this;  // src: GUESS (medium)
     self->correctionType = in[0];
     Struct_1412188a0_dst_2* dst = (Struct_1412188a0_dst_2*)self;  // src: GUESS (medium)
     *(unsigned long long*)dst->unk04 = 0;
@@ -440,11 +411,11 @@ void* MovementCorrection::Construct_1412188a0(unsigned int* in /* src: GUESS (me
     dst->unk60 = 0;
     dst->unk68 = 0;
     dst->unk70 = 0;
-    self->correctionStartTime = in[0x1F];
-    self->correctionEndTime = in[0x20];
+    (*(unsigned int*)&self->correctionStartTime) = in[0x1F];
+    (*(unsigned int*)&self->correctionEndTime) = in[0x20];
     unsigned int tail = in[0x21];  // src: GUESS (low) trailing field
     Struct_1412188a0_src* src = (Struct_1412188a0_src*)(in + 1);  // src: GUESS (medium) source block after first field
-    self->correctionStartRotateTime = tail;
+    (*(unsigned int*)&self->correctionStartRotateTime) = tail;
     if (dst) {
         if (src) {
             // Copy 0x78 bytes as 16-byte chunks, then the last 8 bytes.
@@ -458,13 +429,13 @@ void* MovementCorrection::Construct_1412188a0(unsigned int* in /* src: GUESS (me
             d[5] = _mm_loadu_si128(s + 5);
             d[6] = _mm_loadu_si128(s + 6);
             *(double*)&dst->unk70 = src->unk70;
-            return out;  // src: GUESS (low)
+            return this;  // src: GUESS (low)
         }
         crt_memset(dst, 0, 0x78u);
     }
     *_errno() = 0x16;
     _invalid_parameter_noinfo();
-    return out;  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_141218e70  name: MovementCorrection::SetTargetLocation  // src: FO4_PDB (?SetTargetLocation@MovementCorrection@@QEAA_NAEBVNiPoint3@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 7.6 above the next one)

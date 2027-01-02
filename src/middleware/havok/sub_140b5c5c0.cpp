@@ -3,28 +3,13 @@
 // per-thread pool (key 0x3e9); on create, init vtables and register with owner; bump refcount-ish
 // u16 at +0x1c.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpWorldExtension.h"
+#include "types/hkpConstraintListener.h"
 #include "types/hkMemoryRouter.h"
 #include "types/ahkpWorld.h"
 #include "types/hkpCollisionCallbackUtil.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b5c5c0_o: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b5c5c0_o {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140b5c5c0_o) == 0x28, "Struct_140b5c5c0_o layout");
-}
-
-namespace {
-// Struct_140b5c5c0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b5c5c0_found {
-    unsigned char _pad_0[0x1C];
-    unsigned short attachmentCount;  // 1C  src: GUESS (low) (field of hkpCollisionCallbackUtil)
-};
-static_assert(sizeof(Struct_140b5c5c0_found) == 0x1E, "Struct_140b5c5c0_found layout");
-}
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern "C" unsigned int DAT_14325a844;
 extern "C" char vtbl_1419f4ff8[];
@@ -36,7 +21,7 @@ extern "C" void hkpWorld_addWorldPostIntegrateListener_59680(void* owner, hkpCol
 extern "C" void hkReferencedObject_RemoveReference(void* p);  // 140aa2770
 
 extern "C" void sub_140b5c5c0(ahkpWorld* owner) {
-    Struct_140b5c5c0_found* found = (Struct_140b5c5c0_found*)hkpWorld_findWorldExtension(owner, 0x3E9);
+    hkpWorldExtension* found = (hkpWorldExtension*)hkpWorld_findWorldExtension(owner, 0x3E9);
     if (found == nullptr) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void** alloc = (void**)tls->heap;
@@ -44,7 +29,7 @@ extern "C" void sub_140b5c5c0(ahkpWorld* owner) {
         o->memSizeAndFlags = 0x78;
         hkpWorldExtension_ctor(o, 0x3E9);
         *(void**)o = vtbl_1419f4ff8;
-        ((Struct_140b5c5c0_o*)o)->unk20 = vtbl_1419f5028;
+        (*(void **)&static_cast<hkpConstraintListener&>(*(o))) = vtbl_1419f5028;
         hkpEndOfStepCallbackUtil_ctor(&o->endOfStepCallbackUtil);
         hkpWorld_addWorldPostIntegrateListener_59680(owner, o);
         hkReferencedObject_RemoveReference(o);

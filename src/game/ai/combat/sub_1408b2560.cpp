@@ -8,15 +8,6 @@ struct CombatBehaviorThread;
 struct CombatBehaviorTreeNode;
 
 namespace {
-// Struct_1408b2560_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b2560_currentThread {
-    unsigned char _pad_0[0x150];
-    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_1408b2560_currentThread) == 0x154, "Struct_1408b2560_currentThread layout");
-}
-
-namespace {
 // Struct_1408b2560_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b2560_node {
     unsigned char _pad_0[0x1];
@@ -79,6 +70,6 @@ extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium)
         CombatBehaviorThread* ownerRef = (CombatBehaviorThread*)node->childThread;  // src: GUESS (medium) (owner re-read before deactivate)
         node->currentChild = found;
         CombatBehaviorThread_Abort(ownerRef);
-        ((Struct_1408b2560_currentThread*)tls_currentThread)->flags |= 1u;
+        (*(unsigned int*)&((CombatBehaviorThread*)tls_currentThread)->flags) |= 1u;
     }
 }

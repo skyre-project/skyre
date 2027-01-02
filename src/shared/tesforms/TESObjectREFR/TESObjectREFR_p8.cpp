@@ -16,7 +16,7 @@ extern char vtbl_1417e9a78[];  // ExtraTeleportName::vftable
 }
 
 // sub_140164fd0  name: ExtraDataList::SetTeleportNameMessage  // src: FO4_PDB (ExtraDataList::SetTeleportNameMessage, vtref sim 0.88)
-// sub_140164fd0 (SkyrimSE.exe 1.7.104.0): if param_2 is null tail-call sub_14017f8b0(self, 0xa8); else get the id-0xa8 record, creating an ExtraTeleportName (0x18 bytes, vtable vtbl_1417e9a78) on miss, then store param_2 at +0x10
+// Sets the teleport name extra data, or removes it when the name is zero.
 void TESObjectREFR::SetTeleportName(long long apName /* name src: FO4_PDB */) {
     SKD_FN(140164fd0);
     if (apName == 0) {

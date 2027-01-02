@@ -44,7 +44,7 @@ struct UI_element {
     virtual void vf8(void* a2);                         // slot 008  signature: slot_sigs.csv (VCR2 GUESS: 29 raw call site(s) agree (arity, argument kinds); 9 retail implementation(s) read no more)
     virtual void vf9(void* a2);                         // slot 009  signature: slot_sigs.csv (VCR2 GUESS: 7 raw call site(s) agree (arity, argument kinds); 2 retail implementation(s) read no more)
     virtual void vfA();                                 // slot 00A  signature unknown
-    virtual void vfB();                                 // slot 00B  signature unknown
+    virtual float vfB();                                // slot 00B  signature: src: SHAPE (the width, as a float)
     virtual void vfC();                                 // slot 00C  signature unknown
     virtual void vfD();                                 // slot 00D  signature unknown
 

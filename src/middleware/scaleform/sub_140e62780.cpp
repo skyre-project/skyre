@@ -1,8 +1,8 @@
 // name: GCompoundShape::AddCurve  // src: GUESS (confidence: medium) (adds a curve to the current path, given its control point and its end)
 // Adds a curve to the path. If its control point lies on the line from start to end, one more vertex is enough.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include <math.h>
 #include "gfx_paged_array.h"
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Point {

@@ -15,15 +15,6 @@ struct Struct_140b87dc0_a1 {
 static_assert(sizeof(Struct_140b87dc0_a1) == 0x28, "Struct_140b87dc0_a1 layout");
 }
 
-namespace {
-// Struct_140b87dc0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b87dc0_r {
-    unsigned char _pad_0[0x20];
-    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpPulleyConstraintData)
-};
-static_assert(sizeof(Struct_140b87dc0_r) == 0x28, "Struct_140b87dc0_r layout");
-}
-
 // hkpPulleyConstraintData in sub_140b87dc0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned int DAT_14325a844;
@@ -35,7 +26,7 @@ extern "C" char* sub_140b87dc0(Struct_140b87dc0_a1* src /* src: GUESS (high) */)
     hkMemoryAllocator* obj = tls->heap;
     hkpPulleyConstraintData* p = (hkpPulleyConstraintData*)(char*)obj->blockAlloc(0x90u);
     p->memSizeAndFlags = 0x90;
-    Struct_140b87dc0_r* r = (Struct_140b87dc0_r*)hkpPulleyConstraintData_ctor((char*)p);
+    hkpPulleyConstraintData* r = (hkpPulleyConstraintData*)hkpPulleyConstraintData_ctor((char*)p);
     hkString_memCpy((char*)&r->atoms, (char*)&src->atoms, (char*)0x70);
     return (char*)r;
 }

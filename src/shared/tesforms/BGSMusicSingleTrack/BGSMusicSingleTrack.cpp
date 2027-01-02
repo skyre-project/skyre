@@ -34,15 +34,6 @@ static_assert(sizeof(Struct_140326690_musicForm) == 0x38, "Struct_140326690_musi
 }
 
 namespace {
-// Struct_140325f50_cuePoints: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140325f50_cuePoints {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140325f50_cuePoints) == 0x14, "Struct_140325f50_cuePoints layout");
-}
-
-namespace {
 // Struct_140326690_loopDataBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140326690_loopDataBytes {
     float loopStart;                        // 00  src: GUESS (medium)
@@ -148,7 +139,6 @@ extern "C" unsigned int DAT_1431df730;
 extern "C" char str_141833c78[];
 
 // sub_140325f50  name: BGSMusicSingleTrack::BGSMusicSingleTrack  // src: FO4_PDB (order: between 140325f10 and 140326010; position, no other candidate close, 2 direct neighbours paired; FO4 size 171, here 184)
-// sub_140325f50: BGSMusicSingleTrack constructor
 BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
     SKD_FN(140325f50);
     __assume(this != nullptr);
@@ -159,13 +149,13 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
     *(uint64_t*)&this->finaleID.ext = 0;
 
     // cuePoints BSTArray at +0x38; its inner buffer/alloc sits at +0x10 from there
-    Struct_140325f50_cuePoints* cuePoints = (Struct_140325f50_cuePoints*)&this->cuePoints;  // src: GUESS (medium)
+    clib::BSTArray<float>* cuePoints = &this->cuePoints;  // src: GUESS (medium)
     AllocPart* cuePointsAlloc = new ((char*)cuePoints) AllocPart();  // src: GUESS (medium)
-    BSTArrayBase_ctor((char*)&cuePoints->count);
-    cuePoints->count = 0;
+    BSTArrayBase_ctor((char*)&cuePoints->size);
+    cuePoints->size = 0;
     {
         Functor arrayGuard(((char*)cuePoints));  // src: GUESS (medium)
-        BSTArrayBase_InitialReserve(&cuePoints->count, &arrayGuard.vptr, 0, 4);
+        BSTArrayBase_InitialReserve(&cuePoints->size, &arrayGuard.vptr, 0, 4);
     }
 
     *(uint64_t*)&this->nextCuePoint = 0;  // nextCuePoint / loopsRemaining
@@ -184,7 +174,6 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
 }
 
 // sub_140326010  name: BGSMusicSingleTrack::~BGSMusicSingleTrack  // src: FO4_PDB (BGSMusicSingleTrack::~BGSMusicSingleTrack, grow rv6 G3)
-// BGSMusicSingleTrack dtor: reset vtable, release members at +0x60/+0x38/+0x48, tail-call base dtor.
 long long BGSMusicSingleTrack::Destruct_140326010() {
     SKD_FN(140326010);
     (*(void**)this) = BGSMusicSingleTrack_vftable;  // reset to this class's vtable before releasing members
@@ -520,7 +509,7 @@ float BGSMusicSingleTrack::GetDurationImpl() {
 }
 
 // sub_140326bb0  name: BGSMusicSingleTrack::~BGSMusicSingleTrack  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicSingleTrack() override)
-// BGSMusicSingleTrack scalar deleting destructor: reset vtable, release members, optionally free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMusicSingleTrack* BGSMusicSingleTrack::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140326bb0);
     *(void**)this = BGSMusicSingleTrack_vftable;

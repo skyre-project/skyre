@@ -116,7 +116,7 @@ bool Script::Load(TESFile* mod /* src: GUESS (high) */) {
             case 0x41444353: {  // 'SCDA'
                 long long size = FLD<int>(mod, 0x2a0);  // src: GUESS (medium) chunk size
                 void* buf = MMAlloc(size);  // src: GUESS (medium) compiled script bytes
-                this->data = buf;
+                this->data = (SCRIPT_FUNCTION__ScriptData*)buf;
                 memset(buf, 0, size);
                 TESFile_GetChunkData(mod, this->data);
                 break;

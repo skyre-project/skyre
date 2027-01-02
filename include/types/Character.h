@@ -401,7 +401,7 @@ struct Character : public Actor {
     // flat union member was: const Character_vtbl* vtbl;                   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD Character* Construct();                  // sub_140739180
+    __declspec(noinline) Character* Construct();                  // sub_140739180
     SKD_METHOD long Predestroy_140739380();             // sub_140739380
     SKD_METHOD unsigned int CalcUnarmedDamage_1407397a0(); // sub_1407397a0
     SKD_METHOD void* InitiateVampireFeedPackage_14073a320(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* sourceRef /* src: GUESS (low) */); // sub_14073a320

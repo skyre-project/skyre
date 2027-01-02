@@ -3,15 +3,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1410eedf0_off_1420BCE08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410eedf0_off_1420BCE08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410eedf0_off_1420BCE08) == 0x28, "Struct_1410eedf0_off_1420BCE08 layout");
-}
+#include "types/hkMemoryAllocator.h"
+#include "types/hkpConvexVerticesShape.h"
 
 struct ArrData {
     __m128* data;
@@ -36,9 +29,8 @@ extern "C" void hkGeomConvexHullBuilder_generateConvexHull(__m128* vertices, int
 extern "C" __int64 sub_1410f0290(ArrData* hullVertices, char* planes, ArrData* inputVertices, void* halfEdges);
 extern "C" void* DAT_1420bce08;
 
-struct Opaque_1410eedf0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* shape /* src: GUESS (low) */) {
+extern "C" __int64 sub_1410eedf0(hkpConvexVerticesShape* shape /* src: GUESS (low) */) {
     ArrData arr1;
     ArrData arr2;
     CompoundBox box;
@@ -61,7 +53,7 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* shape /* src: GUESS (low) 
     int cap3 = box.capAndFlags;
     box.size = 0;
     if (cap3 >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, box.data, (cap3 & 0x3FFFFFFF) << 3);
     }
     box.data = nullptr;
@@ -70,7 +62,7 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* shape /* src: GUESS (low) 
     int cap1 = arr1.capAndFlags;
     arr1.size = 0;
     if (cap1 >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr1.data, (cap1 & 0x3FFFFFFF) << 4);
     }
     arr1.data = nullptr;
@@ -79,7 +71,7 @@ extern "C" __int64 sub_1410eedf0(Opaque_1410eedf0_a1* shape /* src: GUESS (low) 
     int cap2 = arr2.capAndFlags;
     arr2.size = 0;
     if (cap2 >= 0) {
-        (*(void (**)(void*, void*, unsigned int))((Struct_1410eedf0_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+        (*(void (**)(void*, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, arr2.data, (cap2 & 0x3FFFFFFF) << 4);
     }
 

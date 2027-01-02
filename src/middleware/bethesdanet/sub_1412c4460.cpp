@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // bnet::Mods::UpdateContentPreference dispatch (sub_1412c4460)
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,14 +14,6 @@ struct Struct_1412c4460_a1 {
 static_assert(sizeof(Struct_1412c4460_a1) == 0x10, "Struct_1412c4460_a1 layout");
 }
 
-namespace {
-// Struct_1412c4460_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c4460_a3 {
-    unsigned char _pad_0[0x38];
-    char* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c4460_a3) == 0x40, "Struct_1412c4460_a3 layout");
-}
 extern "C" char DAT_141adfc10[];
 extern "C" char DAT_141ae0250[];
 extern "C" char DAT_141ad4928[];
@@ -51,7 +44,7 @@ struct Big {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c4460_a3* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     long long result = -1;
     // splitlocal_fix: retail stack record rsp+0x20..0x48 {v12 +0x0, v13 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x0 + 0x30];
@@ -105,10 +98,10 @@ extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = src->callbackImpl;
+    char* unk38 = (char *)src->impl;
     if (unk38) {
         (*(void (**)(void*, bool))((*(char**)unk38) + 0x20))(unk38, unk38 != (char*)src);
-        src->callbackImpl = nullptr;
+        src->impl = nullptr;
     }
     return result;
 }

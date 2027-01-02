@@ -3,17 +3,9 @@
 struct Struct_140593320;
 #include "msvc_shared_ptr.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14059a480_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14059a480_rc {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14059a480_rc) == 0xC, "Struct_14059a480_rc layout");
-}
 
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
@@ -46,10 +38,10 @@ extern "C" char sub_14059a480(msvc::SharedPointer* pair /* src: GUESS (high) */)
     {
         Tmp guard;  // src: GUESS (medium) (RAII guard around the lookup)
         Pair key = {0, 0};  // src: GUESS (medium) (argument block for the lookup)
-        Struct_14059a480_rc* rc = (Struct_14059a480_rc*)(*(void**)&pair->count);  // src: GUESS (medium) (refcount object)
+        CountedObject* rc = (CountedObject*)(*(void**)&pair->count);  // src: GUESS (medium) (refcount object)
         if (rc) {
             _InterlockedIncrement((volatile long*)&rc->refCount);
-            rc = (Struct_14059a480_rc*)(*(void**)&pair->count);
+            rc = (CountedObject*)(*(void**)&pair->count);
         }
         key.p = (*(Struct_140593320**)&pair->object);
         key.q = (char*)rc;

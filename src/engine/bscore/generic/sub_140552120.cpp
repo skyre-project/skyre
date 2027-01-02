@@ -5,6 +5,9 @@
 // 0x90 bytes, node at +0x50); otherwise it iterates a hash-set iterator (sub_140be07d0 / sub_140be0960),
 // then tears the iterator's page lists down inline (0x300-byte pages, chain link at page+0x300).
 #include "types/_A0x6a635d9d__SynchronizedClipGenVisitor.h"
+#include "types/_nested.h"
+#include "types/hkbBehaviorGraph.h"
+#include "types/hkbCharacter.h"
 #include "skd_ints.h"
 
 namespace {
@@ -35,43 +38,9 @@ struct Struct_140552120_scrap {
 static_assert(sizeof(Struct_140552120_scrap) == 0x308, "Struct_140552120_scrap layout");
 }
 
-namespace {
-struct Struct_140552120_owner;
-}
-
 // Opaque_140552120_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140552120_entry;
 
-namespace {
-struct Struct_140552120_entries;
-}
-namespace {
-// Struct_140552120_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140552120_owner {
-    unsigned char _pad_0[0x98];
-    Struct_140552120_entries* entries;  // 98  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140552120_owner) == 0xA0, "Struct_140552120_owner layout");
-}
-
-namespace {
-// Struct_140552120_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140552120_root {
-    unsigned char _pad_0[0x58];
-    Struct_140552120_owner* behaviorGraph;  // 58  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140552120_root) == 0x60, "Struct_140552120_root layout");
-}
-
-namespace {
-// Struct_140552120_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140552120_entries {
-    Struct_140552120_unk00_el* elements;   // 00  src: GUESS (medium)
-    unsigned int count;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140552120_entries) == 0x10, "Struct_140552120_entries layout");
-}
 extern "C" void* GetGlobal_afd50();  // 140bafd50
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(char* p1, char* key);  // 140ace3f0
@@ -95,17 +64,17 @@ inline void Probe(char* ctx /* src: GUESS (medium) */, char* owner /* src: GUESS
 }  // namespace
 
 extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* src: GUESS (medium) */, long long key /* src: GUESS (low) */) {
-    Struct_140552120_root* root = (Struct_140552120_root*)*(char**)&ctx->character;  // src: GUESS (medium)
+    hkbCharacter* root = ctx->character;  // src: GUESS (medium)
     if (!root) return 1;
-    Struct_140552120_owner* owner = root->behaviorGraph;  // src: GUESS (medium)
+    hkbBehaviorGraph* owner = root->behaviorGraph;  // src: GUESS (medium)
     if (!owner) return 1;
     unsigned flags = ctx->traversalFlags;  // src: GUESS (medium)
     if (flags & 1) {
-        Struct_140552120_entries* entries = owner->entries;  // src: GUESS (medium)
-        unsigned count = entries->count;  // src: GUESS (medium)
+        clib::hkArray* entries = owner->activeNodes;  // src: GUESS (medium)
+        unsigned count = entries->size;  // src: GUESS (medium)
         for (unsigned i = 0; i < count; ++i) {  // src: GUESS (medium)
             if (ctx->clonedClip) break;
-            Opaque_140552120_entry* entry = (Opaque_140552120_entry*)(entries->elements)[(int)i].unk50;  // src: GUESS (medium)
+            Opaque_140552120_entry* entry = (Opaque_140552120_entry*)(((Struct_140552120_unk00_el *)entries->data))[(int)i].unk50;  // src: GUESS (medium)
             if (entry) Probe((char*)ctx, (char*)owner, (char*)entry);
         }
         return 1;

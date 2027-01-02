@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "engine_views.h"
 
 namespace {
 // Struct_141364350_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -16,15 +17,6 @@ struct Struct_141364350_a1 {
     unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141364350_a1) == 0x21FC0, "Struct_141364350_a1 layout");
-}
-
-namespace {
-// Struct_141364350_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141364350_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141364350_c) == 0xC, "Struct_141364350_c layout");
 }
 
 namespace {
@@ -91,10 +83,10 @@ extern "C" void* sub_141364350(Struct_141364350_a1* self, void** pair /* src: GU
     copy[0] = 0;
     copy[1] = 0;
     {
-        Struct_141364350_c* c = (Struct_141364350_c*)pair[1];
+        CountedObject* c = (CountedObject*)pair[1];
         if (c) {
             _InterlockedIncrement((volatile long*)&c->refCount);
-            c = (Struct_141364350_c*)pair[1];
+            c = (CountedObject*)pair[1];
         }
         copy[0] = pair[0];
         copy[1] = c;

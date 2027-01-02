@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141835c30[];
 
 // sub_14032c990  name: BSISoundDescriptor::BSIPlaybackCharacteristics::`scalar deleting destructor'  // src: LE_MAP (??_GBSIPlaybackCharacteristics@BSISoundDescriptor@@UAEPAXI@Z, matched by vtable slot 0x0 of BSISoundDescriptor::BSIPlaybackCharacteristics)
-// BSIPlaybackCharacteristics scalar deleting dtor: set vptr, optionally free (size 8), return this
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSISoundDescriptor__BSIPlaybackCharacteristics* BSISoundDescriptor__BSIPlaybackCharacteristics::Destruct_14032c990(char flag) {
     SKD_FN(14032c990);
     *(void**)this = BSISoundDescriptor_BSIPlaybackCharacteristics_vftable;

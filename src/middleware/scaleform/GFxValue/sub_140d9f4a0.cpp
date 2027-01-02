@@ -1,6 +1,7 @@
 // name: GASColorProto::GetTransform  // src: GUESS (confidence: medium) (ActionScript Color.getTransform: an object with ra, rb, ga, gb, ba, bb, aa and ab)
 // sub_140d9f4a0: Scaleform GASColorProto::GetTransform
 #include "types/GASGlobalContext.h"
+#include "types/GFxCharacter.h"
 #include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "types/GASObject.h"
@@ -39,17 +40,6 @@ struct Struct_140d9f4a0_v4 {
     char* transformSlot;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9f4a0_v4) == 0x70, "Struct_140d9f4a0_v4 layout");
-}
-
-namespace {
-// Struct_140d9f4a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d9f4a0_v6 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x2C];
-    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d9f4a0_v6) == 0x40, "Struct_140d9f4a0_v6 layout");
 }
 
 namespace {
@@ -129,7 +119,7 @@ extern "C" void sub_140d9f4a0(void** fnCall /* src: GUESS (medium) */) {
     if (!transformSlot)
         return;
 
-    Struct_140d9f4a0_v6* colorTarget = (Struct_140d9f4a0_v6*)transformSlot->colorTarget;
+    GFxCharacter* colorTarget = (GFxCharacter*)transformSlot->colorTarget;
     if (!colorTarget) {
         if (--transformSlot->refCount == 0) {
             GMemoryHeap* alloc = GMemory_pGlobalHeap;
@@ -139,11 +129,11 @@ extern "C" void sub_140d9f4a0(void** fnCall /* src: GUESS (medium) */) {
         return;
     }
 
-    ++colorTarget->refCount;
-    ++colorTarget->refCount;
+    ++colorTarget->RefCount;
+    ++colorTarget->RefCount;
     GRefCountNTSImpl_Release(colorTarget);
 
-    Cxform cx = *(Cxform*)&colorTarget->colorTransform;
+    Cxform cx = *(Cxform*)&colorTarget->ColorTransform;
 
     GASEnvironment* env = (GASEnvironment*)fnCall[6];
     GASGlobalContext* sc = (GASGlobalContext*)(*(int64_t*)&env->StringContext_pContext);

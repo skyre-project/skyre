@@ -2,6 +2,7 @@
 // Layout: types/BGSMusicType.h
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/BGSMusicTrackFormWrapper.h"
 #include "placeholder_slots.h"
 #include "types/BSIMusicTrack.h"
 #include <stdint.h>
@@ -14,17 +15,6 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 #include "second_base.h"
-
-namespace {
-// Struct_140328410_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140328410_p {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (low) (field of BGSMusicTrackFormWrapper)
-    unsigned char _pad_1B[0x5];
-    unsigned char musicTrack[0x8];  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140328410_p) == 0x28, "Struct_140328410_p layout");
-}
 
 // Opaque_1403280e0_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403280e0_p;
@@ -484,17 +474,17 @@ void BGSMusicType::InitItemImpl() {
             break;
         s64 formId = *cursor;
         tmpID = formId;
-        Struct_140328410_p* p = (Struct_140328410_p*)0;
+        BGSMusicTrackFormWrapper* p = (BGSMusicTrackFormWrapper*)0;
         if ((unsigned int)formId != 0) {
             TESFile* r9 = TESForm_GetFile(this, -1);
             TESForm_AddCompileIndex(&tmpID, (long long)r9);
             TESForm* formRecord = TESForm_GetFormByNumericID(tmpID);
-            p = (Struct_140328410_p*)(char*)RTDynamicCast_a97da(formRecord, 0, TESForm_TypeDescriptor, BGSMusicTrackFormWrapper_TypeDescriptor, 0);
+            p = (BGSMusicTrackFormWrapper*)(char*)RTDynamicCast_a97da(formRecord, 0, TESForm_TypeDescriptor, BGSMusicTrackFormWrapper_TypeDescriptor, 0);
         }
         if (p && p->formType == 0x74) {
             unsigned int writeIndex = keptCount++;
             ++cursor;
-            ((long long*)this->tracks.data)[(long long)writeIndex] = (long long)(p->musicTrack);
+            ((long long*)this->tracks.data)[(long long)writeIndex] = (long long)(&static_cast<BSIMusicTrack&>(*p));
         } else {
             ++removedCount;
             ++cursor;
@@ -523,7 +513,7 @@ bool BGSMusicType::SetFormEditorID(const char* name__p) {
 }
 
 // sub_1403286a0  name: BGSMusicType::~BGSMusicType  // src: COMMONLIB (vtable slot 0x0: ~BGSMusicType() override)
-// sub_1403286a0: BGSMusicType scalar deleting destructor
+// sub_1403286a0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMusicType* BGSMusicType::DeletingDtor(unsigned int flags) {
     SKD_FN(1403286a0);
     BGSMusicTypeDtor* self = (BGSMusicTypeDtor*)this;

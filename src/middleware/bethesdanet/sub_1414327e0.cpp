@@ -1,5 +1,6 @@
 // name: bnet::SessionSteps::SetCancelled_Locked  // src: GUESS (confidence: medium) (lock this+0x70 (SRWLOCK), set byte this+0x90 = 1, unlock this+0x70)
 // sub_1414327e0: lock this+0x70 (SRWLOCK), set byte this+0x90 = 1, unlock this+0x70.
+#include "bnet_lock_guard.h"
 
 namespace {
 // Struct_1414327e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -10,18 +11,8 @@ struct Struct_1414327e0_self {
 };
 static_assert(sizeof(Struct_1414327e0_self) == 0x98, "Struct_1414327e0_self layout");
 }
-extern "C" void bnet_SharedMutex_lock();  // 1413821f0
-extern "C" void bnet_SharedMutex_unlock();  // 141382250
 
 extern "C" void sub_1414327e0(Struct_1414327e0_self* self) throw(...) {
-    try {
-        char* p = (char*)&self->lock;
-        if (p)
-            ((void (*)(void*))bnet_SharedMutex_lock)(p);
-        *(char*)&self->isStopped = 1;
-        if (p)
-            ((void (*)(void*))bnet_SharedMutex_unlock)(p);
-    } catch (...) {
-        throw;
-    }
+    bnet::ExclusiveGuard guard(&self->lock);
+    *(char*)&self->isStopped = 1;
 }

@@ -1,6 +1,10 @@
 // name: GFxButtonCharacter::SetStandardMember  // src: SCALEFORM_SDK (slot of a matched vtable 0.500, 3 matched callees agree; declared bool GFxButtonCharacter::SetStandardMember(GFxASCharacter::StandardMember,GASValue const &,bool))
 // sub_140ddb3b0: GFx display object member setter (watch trigger, tabEnabled, scale9Grid)
 #include "types/GASValue.h"
+#include "types/GASGlobalContext.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASStringNode.h"
+#include "types/GASRectangleObject.h"
 #include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxButtonCharacter.h"
@@ -11,64 +15,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ddb3b0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ddb3b0_a1 {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140ddb3b0_xf0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ddb3b0_xf0 {
-    unsigned char _pad_0[0x558];
-    unsigned char gfxExtensions;  // 558  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140ddb3b0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ddb3b0_r {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ddb3b0_r) == 0x25E4, "Struct_140ddb3b0_r layout");
-}
-
-namespace {
-// Struct_140ddb3b0_strNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ddb3b0_strNode {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ddb3b0_strNode) == 0x14, "Struct_140ddb3b0_strNode layout");
-}
-
-namespace {
 // Struct_140ddb3b0_movieRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddb3b0_movieRoot {
     unsigned char _pad_0[0x4F8];
     char* pool;  // 4F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ddb3b0_movieRoot) == 0x500, "Struct_140ddb3b0_movieRoot layout");
-}
-
-namespace {
-// Struct_140ddb3b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ddb3b0_node {
-    unsigned char _pad_0[0x10];
-    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ddb3b0_node) == 0x18, "Struct_140ddb3b0_node layout");
-}
-
-namespace {
-// Struct_140ddb3b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ddb3b0_obj {
-    unsigned char _pad_0[0x20];
-    long long objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ddb3b0_obj) == 0x28, "Struct_140ddb3b0_obj layout");
 }
 
 struct Obj;
@@ -128,11 +80,11 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
             size_t len = strlen(name);
             Struct_140ddb3b0_movieRoot* movieRoot = (Struct_140ddb3b0_movieRoot*)env->StringContext_pContext;
             char* pool = movieRoot->pool;
-            Struct_140ddb3b0_strNode* strNode = (Struct_140ddb3b0_strNode*)GASStringManager_CreateConstStringNode(pool, name, len, 0);
-            ++strNode->refCount;
+            GASStringNode* strNode = (GASStringNode*)GASStringManager_CreateConstStringNode(pool, name, len, 0);
+            ++strNode->RefCount;
             unsigned char changed = GASObject_InvokeWatchpoint(stateObject, (char*)env, (long long*)&strNode, val.data, newVal.data);
-            Struct_140ddb3b0_node* node = (Struct_140ddb3b0_node*)strNode;
-            if (--*(int32_t*)&node->refCount == 0) {
+            GASStringNode* node = strNode;
+            if (--*(int32_t*)&node->RefCount == 0) {
                 GASStringNode_ReleaseNode((Obj*)node);
             }
             if (changed) {
@@ -151,8 +103,8 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
             result = false;
         } else {
             long long* env3 = ((long long* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
-            Struct_140ddb3b0_obj* obj = (Struct_140ddb3b0_obj*)GASValue_ToObject(val.data, env3);
-            if (obj && (*(unsigned int (**)(long long))(obj->objectInterface + 0x10))((long long)&obj->objectInterface) == 0x11) {
+            GASRectangleObject* obj = (GASRectangleObject*)GASValue_ToObject(val.data, env3);
+            if (obj && (*(unsigned int (**)(long long))((long long)obj->objectInterface + 0x10))((long long)&obj->objectInterface) == 0x11) {
                 DoubleRect drect = {0.0, 0.0, 0.0, 0.0};
                 GASRectangleObject_GetProperties_a8cf0((char*)obj, (char*)env3, &drect.x1);
                 FloatRect* grid = (FloatRect*)buttonCharacter->scaleGrid;
@@ -169,8 +121,8 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
                 }
                 *dst = frect;
                 buttonCharacter->Flags |= 1u;
-                Struct_140ddb3b0_r* r = (Struct_140ddb3b0_r*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)((char*)buttonCharacter);
-                r->flags |= 0x400u;
+                GFxMovieRoot* r = (GFxMovieRoot*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)((char*)buttonCharacter);
+                r->Flags |= 0x400u;
                 if (!grid) {
                     ((void (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->PropagateScale9GridExists)((char*)buttonCharacter);
                 }
@@ -180,15 +132,15 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, grid);
                 buttonCharacter->scaleGrid = nullptr;
                 buttonCharacter->Flags &= (uint16_t)~1u;
-                Struct_140ddb3b0_r* r = (Struct_140ddb3b0_r*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)((char*)buttonCharacter);
-                r->flags |= 0x400u;
+                GFxMovieRoot* r = (GFxMovieRoot*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)((char*)buttonCharacter);
+                r->Flags |= 0x400u;
                 if (grid) {
                     ((void (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->PropagateScale9GridExists)((char*)buttonCharacter);
                 }
                 result = true;
             }
         }
-    } else if ((int)idx == 0x45 && *(uint8_t*)&((Struct_140ddb3b0_xf0*)(((Struct_140ddb3b0_a1*)(((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter)))->globalContext))->gfxExtensions == 1) {
+    } else if ((int)idx == 0x45 && *(uint8_t*)&((GASEnvironment*)(((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter)))->StringContext_pContext->GFxExtensions == 1) {
         long long env2 = ((long long (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
         bool b = GASValue_ToBool(val.data, env2);
         uint32_t flags = *(uint32_t*)&buttonCharacter->stateFlags;

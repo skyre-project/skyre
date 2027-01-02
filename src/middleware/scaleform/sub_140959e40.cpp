@@ -9,7 +9,7 @@ struct Struct_140573d00_ret {
 };
 }
 extern "C" void sub_1406004d0(void);
-extern "C" long long GetBethesdaPlatformState();  // 1406003c0
+extern "C" int GetBethesdaPlatformState();  // 1406003c0
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" __int64 MainMenu_OpenCreationClubMenu(void);  // 140959b90
 extern "C" __int64 MainMenu_ShowLoadingNetworkMessage(void);  // 14095da80

@@ -14,7 +14,6 @@ extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
 // Record layout (from the accesses): +0 p.xyz, +0x0c segment end xyz, +0x18 scalar, +0x1c weight, +0x20 type.
 float BSPathingAvoidNodeArray::ComputeCenter(float* query /* src: GUESS (medium) */, float* centroid /* src: GUESS (medium) */) {
     SKD_FN(1411feb10);
-    Struct_1404faa30* recs /* src: GUESS (medium) */ = (Struct_1404faa30*)this;
     float accY;  // src: GUESS (medium)
     float accZ;  // src: GUESS (medium)
     float scalarSum;  // src: GUESS (medium)
@@ -26,13 +25,13 @@ float BSPathingAvoidNodeArray::ComputeCenter(float* query /* src: GUESS (medium)
     centroid[2] = g_HighProcessData_ctor_float_2;
     scalarSum = 0.0f;
     weightSum = 0.0f;
-    unsigned count = recs->unk10;  // src: GUESS (medium)
+    unsigned count = this->size;  // src: GUESS (medium)
     if (count != 0) {
         long long recOff = 0;  // src: GUESS (medium)
         unsigned long long remaining = count;  // src: GUESS (medium)
         accZ = g_HighProcessData_ctor_float_2;
         do {
-            char* recBase = (char*)recs->unk00;  // src: GUESS (medium)
+            char* recBase = (char*)this->buffer;  // src: GUESS (medium)
             float weight = ((BSPathingAvoidNode*)((char*)recBase + recOff))->cost;  // src: GUESS (medium)
             float px = *(float*)(recOff + recBase);  // src: GUESS (medium)
             float py = ((BSPathingAvoidNode*)((char*)recBase + recOff))->point1.y;  // src: GUESS (medium)

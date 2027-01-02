@@ -1,6 +1,9 @@
 // name: HandleQuestTargetHandoff  // src: GUESS (confidence: medium) (loops a handle array at +0x30, compares and resets pending target at process+0x10+0x2B4, logs "got a)
 // sub_14071afe0: processes quest-target handoff across handle array at +0x30
 #include "types/TESForm.h"
+#include "types/HighProcessData.h"
+#include "types/AIProcess.h"
+#include "types/Actor.h"
 #include "types/NiRefObject.h"
 #include "types/ProcessLists.h"
 #include <intrin.h>
@@ -10,14 +13,6 @@
 namespace {
 // Struct_14071afe0_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14071afe0_a0 {
-    unsigned char _pad_0[0x10];
-    char* highProcess;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14071afe0_unkF8: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14071afe0_unkF8 {
     unsigned char _pad_0[0x10];
     char* highProcess;  // 10  src: GUESS (medium)
 };
@@ -36,15 +31,6 @@ namespace {
 struct Struct_14071afe0_proc0;
 }
 namespace {
-// Struct_14071afe0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14071afe0_p {
-    unsigned char _pad_0[0xF8];
-    Struct_14071afe0_proc0* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14071afe0_p) == 0x100, "Struct_14071afe0_p layout");
-}
-
-namespace {
 // Struct_14071afe0_high1b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071afe0_high1b {
     unsigned char _pad_0[0x2B0];
@@ -57,28 +43,7 @@ static_assert(sizeof(Struct_14071afe0_high1b) == 0x474, "Struct_14071afe0_high1b
 }
 
 namespace {
-// Struct_14071afe0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14071afe0_p_2 {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (medium)
-    unsigned char _pad_100[0x104];
-    unsigned int boolFlags;  // 204  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14071afe0_p_2) == 0x208, "Struct_14071afe0_p_2 layout");
-}
-
-namespace {
 struct Struct_14071afe0_high1End;
-}
-
-namespace {
-// Struct_14071afe0_actor1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14071afe0_actor1 {
-    unsigned char _pad_0[0xF8];
-    unsigned char currentProcess[0x10C];         // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int boolFlags;                // 204  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14071afe0_actor1) == 0x208, "Struct_14071afe0_actor1 layout");
 }
 
 namespace {
@@ -98,16 +63,6 @@ struct Struct_14071afe0_high1End {
     unsigned int pendingTarget;  // 2B4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071afe0_high1End) == 0x2B8, "Struct_14071afe0_high1End layout");
-}
-
-namespace {
-// Struct_14071afe0_high3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14071afe0_high3 {
-    unsigned char _pad_0[0x471];
-    unsigned char unk471;  // 471
-    unsigned char _pad_472[0x6];
-};
-static_assert(sizeof(Struct_14071afe0_high3) == 0x478, "Struct_14071afe0_high3 layout");
 }
 
 namespace {
@@ -187,7 +142,7 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
 
         if (!actorGuard.p)
             continue;
-        Struct_14071afe0_proc0* proc0 = ((Struct_14071afe0_p*)actorGuard.p)->currentProcess;
+        Struct_14071afe0_proc0* proc0 = (Struct_14071afe0_proc0 *)((Actor*)actorGuard.p)->currentProcess;
         if (!proc0)
             continue;
 
@@ -199,7 +154,7 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
         unsigned int partnerHandle = *GetHandlePtr((Struct_14071afe0_GetHandlePtr_proc*)proc0, &BSUntypedPointerHandle_16_10_hNull);
         RefGuard partnerGuard;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&partnerHandle, &partnerGuard.p);
-        Struct_14071afe0_actor1* actor1 = (Struct_14071afe0_actor1*)partnerGuard.p;
+        Actor* actor1 = (Actor*)partnerGuard.p;
         if (actor1) {
             void** proc1Slot = (void**)&actor1->currentProcess;
             if ((*proc1Slot)) {
@@ -233,10 +188,10 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
                         RefGuard otherGuard;
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherHandle, &otherGuard.p);
                         if (otherGuard.p) {
-                            ((Struct_14071afe0_p_2*)otherGuard.p)->boolFlags &= ~0x10u;
-                            Struct_14071afe0_high3* high3 = (Struct_14071afe0_high3*)((Struct_14071afe0_unkF8*)(((Struct_14071afe0_p_2*)otherGuard.p)->currentProcess))->highProcess;
+                            ((Actor*)otherGuard.p)->boolFlags &= ~0x10u;
+                            HighProcessData* high3 = ((Actor*)otherGuard.p)->currentProcess->high;
                             if (high3)
-                                high3->unk471 = 0;
+                                high3->startedDialogue = 0;
                         }
                         DebugLog_Printf(" %s failed to get a quest ", GetName((char*)actor1));
                     } else {

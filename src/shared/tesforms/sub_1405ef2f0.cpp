@@ -1,5 +1,8 @@
 // name: TESTopic::ProcessInfoQueue  // src: GUESS (confidence: low) (walks a linked list of entries, allocates 0x58-byte records, links them, and releases a refcounted h)
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
+#include "types/TESObjectREFR.h"
+#include "types/BSHandleRefObject.h"
 #include "types/DialogueResponseEntry.h"
 #include "types/MemoryManager.h"
 #include "types/TESTopicInfo.h"
@@ -7,16 +10,6 @@
 #include <intrin.h>
 // sub_1405ef2f0: walk a2 list, allocate/link 0x58-byte records via sub_1405ed830, then release handle v4.
 #include <windows.h>
-
-namespace {
-// Struct_1405ef2f0_handle_3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405ef2f0_handle_3 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ef2f0_handle_3) == 0x78, "Struct_1405ef2f0_handle_3 layout");
-}
 
 namespace {
 // Struct_1405ef2f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,14 +20,6 @@ struct Struct_1405ef2f0_owner {
 static_assert(sizeof(Struct_1405ef2f0_owner) == 0x6C, "Struct_1405ef2f0_owner layout");
 }
 
-namespace {
-// Struct_1405ef2f0_handle_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405ef2f0_handle_2 {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405ef2f0_handle_2) == 0x28, "Struct_1405ef2f0_handle_2 layout");
-}
 struct PlayerCharacter;
 
 namespace {
@@ -67,15 +52,6 @@ struct Struct_1405ef2f0_handle {
 static_assert(sizeof(Struct_1405ef2f0_handle) == 0x28, "Struct_1405ef2f0_handle layout");
 }
 
-namespace {
-// Struct_1405ef2f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405ef2f0_node {
-    void* menuTopic;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ef2f0_node) == 0x10, "Struct_1405ef2f0_node layout");
-}
-
 extern "C" long long sub_140163c40(void* self, void* param_2);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void TESTopic_GetMatchingInfo_ef390(void* self, void* allowMask, void* viewer, void* speaker);  // 1403ef390
@@ -91,14 +67,14 @@ typedef void* (*fn_1403ef390_t)(void*, void*, void*, void*);
 extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) */, Struct_1405ef2f0_list* list /* src: GUESS (medium) */) {
     Struct_1405ef2f0_handle* handleRaw = 0;  // src: GUESS (low)
     char returnFlag = BSPointerHandleManagerInterface_GetSmartPointer(&owner->speakerHandle, (char**)&handleRaw);  // src: GUESS (low)
-    Struct_1405ef2f0_handle_2* handle = (Struct_1405ef2f0_handle_2*)handleRaw;  // src: GUESS (low)
+    TESObjectREFR* handle = (TESObjectREFR*)handleRaw;  // src: GUESS (low)
     if (list) {
         if (handleRaw) {
-            Struct_1405ef2f0_node* node = (Struct_1405ef2f0_node*)list->head;  // src: GUESS (medium)
+            clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)list->head;  // src: GUESS (medium)
             while (node) {
-                if (!node->next && !node->menuTopic)
+                if (!node->next && !node->item)
                     break;
-                Struct_1405ef2f0_entry* entry = (Struct_1405ef2f0_entry*)node->menuTopic;  // src: GUESS (medium)
+                Struct_1405ef2f0_entry* entry = (Struct_1405ef2f0_entry*)node->item;  // src: GUESS (medium)
                 if (entry->needsRefresh) {
                     TESTopic* topic = (TESTopic*)entry->topic;  // src: GUESS (low)
                     char flag = 0;  // src: GUESS (low)
@@ -112,25 +88,25 @@ extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) *
                             else
                                 rec = 0;
                             rec->currentResponse = &rec->responses;
-                            node->menuTopic = rec;
-                            if (sub_140163c40(((Struct_1405ef2f0_handle_3*)handle)->extraList, handle) == (long long)entry) {
-                                sub_140163b50(((Struct_1405ef2f0_handle_3*)handle)->extraList, rec);
+                            node->item = rec;
+                            if (sub_140163c40(&handle->extraList, handle) == (long long)entry) {
+                                sub_140163b50(&handle->extraList, rec);
                                 (*(void (**)(void*, unsigned))(*(char**)handle + 0x50))(handle, 0x80000000u);
                             }
                             returnFlag = (char)(long long)MenuTopic_DeletingDtor((char*)entry, 1);  // src: GUESS (low)
                         }
                     }
                 }
-                node = (Struct_1405ef2f0_node*)node->next;
+                node = node->next;
             }
         }
     }
     if (handle) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)((Struct_1405ef2f0_handle_3*)handle)->refCount, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&handle->_refCount, -1);  // src: GUESS (medium)
         long newRefCount = oldRefCount - 1;  // src: GUESS (low)
         returnFlag = newRefCount;
         if ((newRefCount & 0x3ff) == 0)
-            returnFlag = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&handle->handleRefObject)->DeleteThis)(&handle->handleRefObject);
+            returnFlag = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&static_cast<BSHandleRefObject&>(*handle))->DeleteThis)((char **)&static_cast<BSHandleRefObject&>(*handle));
     }
     return returnFlag;  // src: GUESS (low)
 }

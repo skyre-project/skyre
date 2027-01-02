@@ -2,6 +2,7 @@
 // sub_140e78560: computes the axis-aligned bounds of every path of a Scaleform shape: start points, edge anchors and
 // the extreme points of each quadratic (control point) edge, storing the running box into the output rectangle.
 #include "types/GFxMorphCharacterDef.h"
+#include "types/GRect_float.h"
 #include <cstddef>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -31,23 +32,16 @@ static_assert(offsetof(Struct_140e78560_path, edges) == 0x18, "edges");
 static_assert(offsetof(Struct_140e78560_path, edgeCount) == 0x20, "edgeCount");
 
 // output rectangle; src: SHAPE
-struct Struct_140e78560_rect {
-    float left;                         // 00  // src: GUESS (confidence: high)
-    float top;                          // 04  // src: GUESS (confidence: high)
-    float right;                        // 08  // src: GUESS (confidence: high)
-    float bottom;                       // 0C  // src: GUESS (confidence: high)
-};
-static_assert(sizeof(Struct_140e78560_rect) == 0x10, "Struct_140e78560_rect layout");
 
 static __forceinline float Min(float a, float b) { return a < b ? a : b; }
 static __forceinline float Max(float a, float b) { return a > b ? a : b; }
 }  // namespace
 
-extern "C" void sub_140e78560(GFxMorphCharacterDef* shape /* src: GUESS (high) */, Struct_140e78560_rect* rect /* src: GUESS (high) */) {
-    rect->left = 1e10f;
-    rect->top = 1e10f;
-    rect->right = -1e10f;
-    rect->bottom = -1e10f;
+extern "C" void sub_140e78560(GFxMorphCharacterDef* shape /* src: GUESS (high) */, GRect_float* rect /* src: GUESS (high) */) {
+    rect->Left = 1e10f;
+    rect->Top = 1e10f;
+    rect->Right = -1e10f;
+    rect->Bottom = -1e10f;
 
     const unsigned long long pathCount = (unsigned long long)shape->Paths_Size;
     if (!pathCount)
@@ -66,10 +60,10 @@ extern "C" void sub_140e78560(GFxMorphCharacterDef* shape /* src: GUESS (high) *
         maxX = Max(maxX, prevX);
         minY = Min(minY, prevY);
         maxY = Max(maxY, prevY);
-        rect->left = minX;
-        rect->right = maxX;
-        rect->top = minY;
-        rect->bottom = maxY;
+        rect->Left = minX;
+        rect->Right = maxX;
+        rect->Top = minY;
+        rect->Bottom = maxY;
 
         const unsigned long long edgeCount = path->edgeCount;
         for (unsigned long long i = 0; i < edgeCount; ++i) {
@@ -89,12 +83,12 @@ extern "C" void sub_140e78560(GFxMorphCharacterDef* shape /* src: GUESS (high) *
                 maxX = Max(maxX, x);
                 const float y1 = (edge->anchorY - edge->controlY) * t + edge->controlY;
                 const float y = (y1 - y0) * t + y0;
-                rect->left = minX;
-                rect->right = maxX;
+                rect->Left = minX;
+                rect->Right = maxX;
                 minY = Min(minY, y);
                 maxY = Max(maxY, y);
-                rect->top = minY;
-                rect->bottom = maxY;
+                rect->Top = minY;
+                rect->Bottom = maxY;
             }
 
             // extremum of the curve in y
@@ -115,10 +109,10 @@ extern "C" void sub_140e78560(GFxMorphCharacterDef* shape /* src: GUESS (high) *
                 maxY = Max(maxY, y);
                 minX = Min(minX, x);
                 maxX = Max(maxX, x);
-                rect->top = minY;
-                rect->bottom = maxY;
-                rect->left = minX;
-                rect->right = maxX;
+                rect->Top = minY;
+                rect->Bottom = maxY;
+                rect->Left = minX;
+                rect->Right = maxX;
             }
 
             // the end point
@@ -128,10 +122,10 @@ extern "C" void sub_140e78560(GFxMorphCharacterDef* shape /* src: GUESS (high) *
             minY = Min(minY, endY);
             maxY = Max(maxY, endY);
             maxX = Max(maxX, endX);
-            rect->left = minX;
-            rect->top = minY;
-            rect->bottom = maxY;
-            rect->right = maxX;
+            rect->Left = minX;
+            rect->Top = minY;
+            rect->Bottom = maxY;
+            rect->Right = maxX;
 
             prevX = edge->anchorX;
             prevY = edge->anchorY;

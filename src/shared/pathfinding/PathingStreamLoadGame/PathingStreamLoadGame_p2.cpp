@@ -3,11 +3,13 @@
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/IBSTCreator.h"
+#include "engine_views.h"
 #include "types/PathingStreamLoadGame.h"
 #include <windows.h>
-#include <intrin.h>
 #include <stddef.h>
 #include "types/Struct_14121fc10.h"
+#include "hash_map.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 
@@ -33,55 +35,6 @@ struct Struct_14121fcb0_elem {
 static_assert(sizeof(Struct_14121fcb0_elem) == 0x40, "Struct_14121fcb0_elem layout");
 }
 
-namespace {
-// Struct_14079adb0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14079adb0_result {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14079adb0_result) == 0x10, "Struct_14079adb0_result layout");
-}
-
-namespace {
-// Struct_14079adb0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14079adb0_held {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14079adb0_held) == 0x10, "Struct_14079adb0_held layout");
-}
-
-namespace {
-// Struct_14079adb0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14079adb0_prev {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14079adb0_prev) == 0x10, "Struct_14079adb0_prev layout");
-}
-
-namespace {
-// Struct_14079adb0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14079adb0_blk {
-    unsigned char _pad_0[0x2A08];
-    int initEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_14079adb0_blk) == 0x2A10, "Struct_14079adb0_blk layout");
-}
-namespace {
-// Struct_14079adb0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14079adb0_entry {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* creator;                        // 08  src: GUESS (medium)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14079adb0_entry) == 0x18, "Struct_14079adb0_entry layout");
-}
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned DAT_14369a278;
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
@@ -92,60 +45,7 @@ extern "C" long long MovementAvoidancePriority_Read(char* self, PathingStreamLoa
 // Lazy-init TLS-guarded hash lookup with refcounted result swap (sub_14079adb0).
 char PathingStreamLoadGame::sub_14079adb0(void** cachedRef /* src: GUESS (medium) */) {
     SKD_FN(14079adb0);
-    unsigned key;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    void* result;  // src: GUESS (medium)
-    Struct_14079adb0_prev* prev;  // src: GUESS (medium)
-    Struct_14079adb0_entry* entry;  // src: GUESS (medium)
-    IBSTCreator* obj;  // src: GUESS (medium)
-    this->DoRead_4(&key);
-    if (key) {
-        result = 0;
-        ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low) TLS slot table
-        Struct_14079adb0_blk* blk = (Struct_14079adb0_blk*)tls[g_tls_index];  // src: GUESS (low) per-thread block
-        int tv = blk->initEpoch;  // src: GUESS (low) thread-local version
-        // Rebuild the shared table once per version bump, under the guard lock.
-        creator_managers::MovementMessages* movementMessages = creator_managers::MovementMessages::GetSingleton();
-        BSCRC32_CRC_4Bytes(&hash, key);
-        if (((void*)movementMessages->creators.entries)) {
-            unsigned idx = ((*(unsigned*)&movementMessages->creators.capacity) - 1) & hash;  // src: GUESS (medium) bucket index
-            entry = &((Struct_14079adb0_entry*)((void*)movementMessages->creators.entries))[(size_t)idx];
-            if (entry->next) {
-                // Walk the bucket chain until the key matches or the chain sentinel is hit.
-                while (entry->key != key) {
-                    entry = (Struct_14079adb0_entry*)entry->next;
-                    if ((void*)entry == ((void*)movementMessages->creators.sentinel))
-                        goto LABEL_10;
-                }
-                obj = (IBSTCreator*)entry->creator;
-                if (obj)
-                    result = obj->CreateImpl();
-            }
-        }
-    LABEL_10:
-        prev = (Struct_14079adb0_prev*)*cachedRef;
-        if (result != prev) {
-            // Take a reference on the new result before dropping the old one.
-            if (result)
-                _InterlockedIncrement((volatile long*)((Struct_14079adb0_result*)result)->refCount);
-            *cachedRef = result;
-            if (prev) {
-                if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
-                    ((PolymorphicObject*)prev)->DeletingDtor(1);
-            }
-        }
-        (*(void (**)(void*, void*))(*(char**)*cachedRef + 0x18))(*cachedRef, this);
-        return 1;
-    } else {
-        Struct_14079adb0_held* held = (Struct_14079adb0_held*)*cachedRef;  // src: GUESS (medium) previously cached ref
-        // No key: release the currently cached reference, if any.
-        if (held) {
-            *cachedRef = 0;
-            if (_InterlockedDecrement((volatile long*)&held->refCount) == 0)
-                ((PolymorphicObject*)held)->DeletingDtor(1);
-        }
-        return 1;
-    }
+    return creator_managers::Load<creator_managers::MovementMessages>(this, *(hash_map::Ref<creator_managers::Readable<3>>*)cachedRef);
 }
 
 // sub_14121fcb0  name: BSTArray<AvoidActorInfo,BSTArrayHeapAllocator>::SetSize  // src: LE_MAP (?SetSize@?$BSTArray@UAvoidActorInfo@@VBSTArrayHeapAllocator@@@@QAE_NI@Z, best candidate within its source file (tools: small pool), confidence: low: score 13.5, 3.5 above the next one)

@@ -1,6 +1,7 @@
 // name: hkpWorldAgentUtil::removeAgent  // src: HAVOK_SDK (called from a matched function 0.915, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpWorldAgentUtil::removeAgent(hkpAgentNnEntry *))
 // sub_140b7ef10: select island, update flags, remove agent entry and call virtual cleanup
 #include "types/hkpContactMgr.h"
+#include "types/hkpEntity.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/hkpSimulationIsland.h"
 #include "types/hkpAgentNnEntry.h"
@@ -27,27 +28,15 @@ struct Struct_140b7ef10_unk20 {
 static_assert(sizeof(Struct_140b7ef10_unk20) == 0xE0, "Struct_140b7ef10_unk20 layout");
 }
 
-namespace {
-// Struct_140b7ef10_e1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b7ef10_e1 {
-    unsigned char _pad_0[0x130];
-    void* simulationIsland;  // 130  src: GUESS (medium)
-    unsigned char _pad_138[0x28];
-    char motionType;  // 160  src: GUESS (medium)
-    unsigned char _pad_161[0x7];
-};
-static_assert(sizeof(Struct_140b7ef10_e1) == 0x168, "Struct_140b7ef10_e1 layout");
-}
-
 extern "C" char* hkpWorldAgentUtil_getIslandFromAgentEntry(char* entry, hkpSimulationIsland* islandA, char* islandB);  // 140b7f030
 extern "C" long long hkAgentNnMachine_DestroyAgent(long long a1, long long a2, long long a3);  // 140c058e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140b7ef10(hkpAgentNnEntry* entry /* src: GUESS (medium) */) {
     hkpLinkedCollidable* collA = entry->collidable[0];
-    Struct_140b7ef10_e1* e1 = (Struct_140b7ef10_e1*)(((char*)collA) + (int64_t)collA->ownerOffset);
+    hkpEntity* e1 = (hkpEntity*)(((char*)collA) + (int64_t)collA->ownerOffset);
     hkpLinkedCollidable* collB = entry->collidable[1];
-    Struct_140b7ef10_e1* e2 = (Struct_140b7ef10_e1*)(((char*)collB) + (int64_t)collB->ownerOffset);
+    hkpEntity* e2 = (hkpEntity*)(((char*)collB) + (int64_t)collB->ownerOffset);
 
     hkpSimulationIsland* isl1 = (hkpSimulationIsland*)e1->simulationIsland;
     char* isl2 = (char*)e2->simulationIsland;
@@ -56,8 +45,8 @@ extern "C" uint64_t sub_140b7ef10(hkpAgentNnEntry* entry /* src: GUESS (medium) 
     if ((char*)isl1 == isl2) {
         *(char*)&isl1->actionListCleanupNeeded = (*(char*)&isl1->actionListCleanupNeeded & ~2) | 1;
         chosen = (Struct_140b7ef10_chosen*)isl1;
-    } else if (e1->motionType != 5) {
-        if (e2->motionType == 5) {
+    } else if (e1->motion.type != 5) {
+        if (e2->motion.type == 5) {
             chosen = (Struct_140b7ef10_chosen*)isl1;
         } else {
             chosen = (Struct_140b7ef10_chosen*)hkpWorldAgentUtil_getIslandFromAgentEntry((char*)entry, isl1, isl2);

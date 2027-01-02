@@ -2,27 +2,10 @@
 // sub_1404deb40: find ptr in BSTArray at *a1+8 (or append via allocator); refcount-managed release of temp.
 #include "polymorphic_object.h"
 #include "types/BSNavmeshInfo.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1404deb40_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404deb40_target {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1404deb40_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404deb40_tempRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404deb40_tempRef) == 0x10, "Struct_1404deb40_tempRef layout");
-}
 
 namespace {
 // Struct_1404deb40_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -50,11 +33,11 @@ extern "C" unsigned sub_1404deb40(void** owner /* src: GUESS (medium) */, BSNavm
     unsigned i;  // src: GUESS (high)
     unsigned slot;  // src: GUESS (medium)
     Struct_1404deb40_list* list;  // src: GUESS (medium)
-    Struct_1404deb40_tempRef* tempRef;  // src: GUESS (medium)
+    CountedObject* tempRef;  // src: GUESS (medium)
     void* allocCtx[4];  // src: GUESS (medium)
     char* target = 0;  // src: GUESS (medium)
     if (!BSNavmeshInfo_GetNavMesh(form, &target)) {
-        tempRef = (Struct_1404deb40_tempRef*)target;
+        tempRef = (CountedObject*)target;
         goto LABEL_15;
     }
     list = (Struct_1404deb40_list*)*owner;
@@ -62,7 +45,7 @@ extern "C" unsigned sub_1404deb40(void** owner /* src: GUESS (medium) */, BSNavm
     count = list->count;
     i = 0;
     if (!count) goto LABEL_9;
-    tempRef = (Struct_1404deb40_tempRef*)target;
+    tempRef = (CountedObject*)target;
     while (foundIndex == 0xFFFFFFFF) {
         if (((char**)list->entries)[i] == target)
             foundIndex = i;
@@ -80,11 +63,11 @@ LABEL_9:
     slot = BSTArrayBase_AddUninitialized(&list->count, allocCtx, list->capacity, 8);
     if (slot != 0xFFFFFFFF) {
         ((char**)list->entries)[slot] = target;
-        tempRef = (Struct_1404deb40_tempRef*)target;
+        tempRef = (CountedObject*)target;
         if (target)
-            _InterlockedIncrement((volatile long*)&((Struct_1404deb40_target*)target)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)target)->refCount)[0]);
     }
-    tempRef = (Struct_1404deb40_tempRef*)target;
+    tempRef = (CountedObject*)target;
     added = 1;
 LABEL_15:
     // drop the temporary reference; destroy when it was the last one

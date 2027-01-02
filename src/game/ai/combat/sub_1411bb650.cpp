@@ -2,6 +2,7 @@
 // Reconstruct sub_1411bb650
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/BSPathingLOSGridMap.h"
 #include "types/Pathing.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -34,19 +35,9 @@ static_assert(sizeof(Struct_1411bb650_unk08_el) == 0x30, "Struct_1411bb650_unk08
 }
 
 namespace {
-// Struct_1411bb650_srcRef_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1411bb650_srcRef::unk00; class not known)
-struct Struct_1411bb650_srcRef_unk00 {
-    unsigned char _pad_0[0x70];
-    float unk70;                        // 70
-    float unk74;                        // 74
-};
-static_assert(sizeof(Struct_1411bb650_srcRef_unk00) == 0x78, "Struct_1411bb650_srcRef_unk00 layout");
-}
-
-namespace {
 // Struct_1411bb650_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411bb650_srcRef {
-    Struct_1411bb650_srcRef_unk00* ptr;  // 00  // src: FO4_PDB (confidence: high) (BSTSmartPointer<BSPathingLOSGridMap,BSTSmartPointerIntrusiveRefCount>::pPtr)
+    BSPathingLOSGridMap* ptr;  // 00  // src: FO4_PDB (confidence: high) (BSTSmartPointer<BSPathingLOSGridMap,BSTSmartPointerIntrusiveRefCount>::pPtr)
 };
 static_assert(sizeof(Struct_1411bb650_srcRef) == 0x8, "Struct_1411bb650_srcRef layout");
 }
@@ -145,7 +136,7 @@ struct VolumePtr {
 extern "C" bool sub_1411bb650(Pathing* self /* src: GUESS (low) */, Struct_1411bb650_srcRef* srcRef /* src: GUESS (medium) */, Struct_1411bb650_items* items /* src: GUESS (medium) */, Struct_1411bb650_weights* weights /* src: GUESS (low) */) {
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium)
     bool result;  // src: GUESS (high)
-    if (srcRef->ptr->unk70 > 0.0f) {
+    if (srcRef->ptr->radius > 0.0f) {
         VolumePtr vol(new VolumeObj((char*)srcRef->ptr));  // src: GUESS (medium)
         BSPathingLOSGridMap_SetLOSMapFromSeenTriangles((char*)srcRef->ptr, (void**)&vol.p);
 
@@ -156,14 +147,14 @@ extern "C" bool sub_1411bb650(Pathing* self /* src: GUESS (low) */, Struct_1411b
                 intptr_t off = 0;  // src: GUESS (medium)
                 do {
                     float lineWeight = *(float*)((char*)weights->weights + off);  // src: GUESS (medium)
-                    float lineScale = srcRef->ptr->unk74;  // src: GUESS (medium)
+                    float lineScale = srcRef->ptr->sightRadius;  // src: GUESS (medium)
                     ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->locations)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, lineScale, lineWeight);
                     ++i;
                     off += 4;
                 } while (i < count);
             } else {
                 for (i = 0; i < count; ++i) {
-                    float lineScale = srcRef->ptr->unk74;  // src: GUESS (medium)
+                    float lineScale = srcRef->ptr->sightRadius;  // src: GUESS (medium)
                     ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->locations)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, lineScale, -1.0f);
                 }
             }

@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/NiAVObject.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
@@ -46,15 +47,6 @@ struct Struct_140221f00_req {
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140221f00_req) == 0x78, "Struct_140221f00_req layout");
-}
-
-namespace {
-// Struct_140221f00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140221f00_node {
-    void* owner;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140221f00_node) == 0x10, "Struct_140221f00_node layout");
 }
 
 namespace {
@@ -111,15 +103,15 @@ extern "C" unsigned sub_140221f00(Struct_140221f00_head* head /* src: GUESS (med
     while (_InterlockedCompareExchange(lock, 1, 0))
         Sleep(0);
     _mm_mfence();
-    Struct_140221f00_node* node = (Struct_140221f00_node*)head;  // src: GUESS (medium) current list node
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)head;  // src: GUESS (medium) current list node
     char** nextSlot = 0;  // src: GUESS (medium) slot holding next pointer
     if (node) {
         do {
             nextSlot = (char**)&node->next;
             char** nextSlotKeep = nextSlot;  // src: GUESS (low) preserved slot pointer
-            if (!node->next && !node->owner)
+            if (!node->next && !node->item)
                 break;
-            Struct_140221f00_owner* owner = (Struct_140221f00_owner*)node->owner;  // src: GUESS (medium) owning container
+            Struct_140221f00_owner* owner = (Struct_140221f00_owner*)node->item;  // src: GUESS (medium) owning container
             unsigned index = owner->unk28 + owner->count;  // src: GUESS (low) running index
             if (index < owner->targetCount) {
                 do {
@@ -158,7 +150,7 @@ extern "C" unsigned sub_140221f00(Struct_140221f00_head* head /* src: GUESS (med
                 } while (index < owner->targetCount);
                 nextSlot = nextSlotKeep;
             }
-            node = (Struct_140221f00_node*)*nextSlot;
+            node = (clib::BSSimpleList<void *>*)*nextSlot;
         } while (*nextSlot);
     }
     if (lock) {

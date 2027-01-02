@@ -18,13 +18,6 @@ static_assert(sizeof(Struct_140ec17a0_this) == 0x28, "Struct_140ec17a0_this layo
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 namespace {
-// Struct_140ec16c0_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ec16c0_helper {
-    unsigned char _pad_0[0x8];
-    unsigned char buffer[0x8];  // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSStorageDefs::StreamBuffer::Buffer)
-};
-}
-namespace {
 // Struct_140ec16c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec16c0_this {
     unsigned char _pad_0[0x20];
@@ -87,7 +80,7 @@ void BSMemStorage::Destruct() {
     ((Struct_140ec16c0_this*)self)->unk20 = 0;
     ((Struct_140ec16c0_this*)self)->unk28 = 0;
     *(void**)self = vtbl_1417fa160;
-    Struct_140ec16c0_helper* helper = (Struct_140ec16c0_helper*)self->streamBuffer;  // src: GUESS (medium) (owned 0x18-byte block at +0x10)
+    BSStorageDefs__StreamBuffer* helper = self->streamBuffer;  // src: GUESS (medium) (owned 0x18-byte block at +0x10)
     if (helper) {
         MemoryManager_AutoScrapBuffer_dtor(&helper->buffer);
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)(helper, 0x18);

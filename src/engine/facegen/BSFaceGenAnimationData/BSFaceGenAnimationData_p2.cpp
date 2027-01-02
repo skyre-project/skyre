@@ -2,6 +2,7 @@
 // Layout: types/BSFaceGenAnimationData.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenAnimationData.cpp.
 #include "types/FixedStrings.h"
+#include "types/_nested.h"
 #include "types/BSFaceGenKeyframe.h"
 #include "polymorphic_object.h"
 #include "types/BSFaceGenAnimationData.h"
@@ -56,15 +57,6 @@ struct Struct_1404251b0_slots {
     float pitchPosNorm;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404251b0_slots) == 0x30, "Struct_1404251b0_slots layout");
-}
-
-namespace {
-// Struct_1404256e0_lk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404256e0_lk {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404256e0_lk) == 0x8, "Struct_1404256e0_lk layout");
 }
 
 namespace {
@@ -723,7 +715,7 @@ void BSFaceGenAnimationData::UpdateEyesOffset(int mode /* src: GUESS (medium) */
 // sub_1404256e0: per-frame lock-guarded smoothing step on the object's 0x220 recursive lock; returns bool
 bool BSFaceGenAnimationData::UpdateEyeMovement(float dt /* src: GUESS (medium) */) {
     SKD_FN(1404256e0);
-    Struct_1404256e0_lk* lk = (Struct_1404256e0_lk*)&this->lock;  // recursive lock at 0x220
+    clib::BSSpinLock* lk = &this->lock;  // recursive lock at 0x220
     BSRecursiveLock_Lock((unsigned*)lk, 0);
     unsigned char state = this->dead;  // src: GUESS (low)
     bool result = (state == 0);  // src: GUESS (medium)

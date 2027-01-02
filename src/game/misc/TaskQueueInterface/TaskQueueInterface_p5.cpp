@@ -2,6 +2,7 @@
 // Layout: types/TaskQueueInterface.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TaskQueueInterface.cpp.
 #include "types/TaskQueueInterface.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include <windows.h>
 #include "types/Actor.h"
@@ -22,14 +23,6 @@
 #include "skd_ints.h"
 #include "types/BSGeometry.h"
 #include "types/BGSTextureSet.h"
-namespace {
-// Struct_140667a50_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140667a50_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140667a50_obj) == 0xC, "Struct_140667a50_obj layout");
-}
 // 14066bfc0
 namespace {
 struct Rec {
@@ -80,14 +73,6 @@ struct Arg140668440 {
     void* p;
 };
 }
-namespace {
-// Struct_140668540_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140668540_refCounted {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140668540_refCounted) == 0xC, "Struct_140668540_refCounted layout");
-}
 // 14066bfc0
 namespace {
 struct Msg {
@@ -106,22 +91,6 @@ struct Req {
     int pad1;
     int b;
 };
-}
-namespace {
-// Struct_140668640_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140668640_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140668640_obj) == 0xC, "Struct_140668640_obj layout");
-}
-namespace {
-// Struct_140668730_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140668730_refObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140668730_refObj) == 0x10, "Struct_140668730_refObj layout");
 }
 // Opaque_140668730_refObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140668730_refObj;
@@ -145,14 +114,6 @@ struct Rec_1406688b0 {
     Actor* owner;
     char flag;
 };
-}
-namespace {
-// Struct_1406688f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406688f0_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406688f0_obj) == 0xC, "Struct_1406688f0_obj layout");
 }
 namespace {
 // Struct_140668a90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -236,14 +197,6 @@ struct Struct_140669280_refA {
 };
 static_assert(sizeof(Struct_140669280_refA) == 0x2C, "Struct_140669280_refA layout");
 }
-namespace {
-// Struct_140669280_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140669280_refB {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140669280_refB) == 0xC, "Struct_140669280_refB layout");
-}
 // 14066bfc0
 namespace {
 struct Frame {
@@ -270,14 +223,6 @@ struct Frame88 {
 };
 
 }
-namespace {
-// Struct_1406693a0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406693a0_refCounted {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406693a0_refCounted) == 0xC, "Struct_1406693a0_refCounted layout");
-}
 // sub_140669450 -- queue task 0x57: record {+0 tag 0x57, +8 b} (retail [rsp+0x20] tag, [rsp+0x28] b, 0x88-byte frame);
 // sub_14066bfc0(a, rec).
 // sub_14066bfc0 is TaskQueueInterface::TryQueueTask (known name, comment only).
@@ -299,7 +244,7 @@ struct Rec_140669770 {
 void TaskQueueInterface::QueueReferenceUpdate(void* obj__p) {
     SKD_FN(140667a50);
     char* self /* src: GUESS (high) */ = (char*)this;
-    Struct_140667a50_obj* obj /* src: GUESS (medium) */ = (Struct_140667a50_obj*)obj__p;
+    CountedObject* obj /* src: GUESS (medium) */ = (CountedObject*)obj__p;
     Rec record;  // src: GUESS (medium)
     record.tag = 3;
     record.obj = (char*)obj;
@@ -435,7 +380,7 @@ void TaskQueueInterface::QueueTask_140668440(BSFadeNode* obj /* src: GUESS (medi
 void TaskQueueInterface::QueueRefCountedTask(void* refCounted__p, int value /* src: GUESS (low) */) {
     SKD_FN(140668540);
     char* self /* src: GUESS (high) */ = (char*)this;
-    Struct_140668540_refCounted* refCounted /* src: GUESS (medium) */ = (Struct_140668540_refCounted*)refCounted__p;
+    CountedObject* refCounted /* src: GUESS (medium) */ = (CountedObject*)refCounted__p;
     if (refCounted) {
         // take a reference on the object before the record is handed off
         _InterlockedIncrement((volatile long*)&refCounted->refCount);
@@ -468,7 +413,7 @@ void TaskQueueInterface::QueueRefCountedTask_140668600(char* arg /* src: GUESS (
 void TaskQueueInterface::QueueObjectFloatTask(void* obj__p, float value /* src: GUESS (medium) */) {
     SKD_FN(140668640);
     TaskQueueInterface* self /* src: GUESS (medium) */ = this;
-    Struct_140668640_obj* obj /* src: GUESS (medium) */ = (Struct_140668640_obj*)obj__p;
+    CountedObject* obj /* src: GUESS (medium) */ = (CountedObject*)obj__p;
     struct Msg {
         int type;
         char* p;
@@ -509,7 +454,7 @@ void TaskQueueInterface::QueueReferenceTask(void* refObj__p, char flagB /* src: 
     r.b = flagB;
     r.c = flagC;
     // Take a reference on refObj (refcount at +8) before handing the record to the callee.
-    _InterlockedIncrement((volatile long*)((Struct_140668730_refObj*)refObj)->refCount);
+    _InterlockedIncrement((volatile long*)&((CountedObject*)refObj)->refCount);
     TaskQueueInterface_TryQueueTask(self, &r);
 }
 
@@ -551,7 +496,7 @@ void TaskQueueInterface::QueueTask_1406688b0(Actor* owner /* src: GUESS (medium)
 void TaskQueueInterface::QueueTask_1406688f0(void* obj__p) {
     SKD_FN(1406688f0);
     char* self /* src: GUESS (high) */ = (char*)this;
-    Struct_1406688f0_obj* obj /* src: GUESS (medium) */ = (Struct_1406688f0_obj*)obj__p;
+    CountedObject* obj /* src: GUESS (medium) */ = (CountedObject*)obj__p;
     struct Arg {
         int tag;  // src: GUESS (medium)
         char* p;  // src: GUESS (medium)
@@ -752,7 +697,7 @@ void TaskQueueInterface::QueueRefCountedRequest(void* refA__p, void* refB__p) {
     SKD_FN(140669280);
     char* self /* src: GUESS (medium) */ = (char*)this;
     Struct_140669280_refA* refA /* src: GUESS (low) */ = (Struct_140669280_refA*)refA__p;
-    Struct_140669280_refB* refB /* src: GUESS (low) */ = (Struct_140669280_refB*)refB__p;
+    CountedObject* refB /* src: GUESS (low) */ = (CountedObject*)refB__p;
     struct Blk {
         int sz;
         int pad;
@@ -812,7 +757,7 @@ void TaskQueueInterface::QueueRefCountedEvent(BSTempEffectWeaponBlood* object /*
 void TaskQueueInterface::PostRefCountedMessage(void* refCounted__p) {
     SKD_FN(1406693a0);
     char* self /* src: GUESS (high) */ = (char*)this;
-    Struct_1406693a0_refCounted* refCounted /* src: GUESS (medium) */ = (Struct_1406693a0_refCounted*)refCounted__p;
+    CountedObject* refCounted /* src: GUESS (medium) */ = (CountedObject*)refCounted__p;
     struct Arg {
         int kind;  // src: GUESS (low)
         char* target;  // src: GUESS (medium)

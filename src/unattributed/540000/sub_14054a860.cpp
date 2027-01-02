@@ -1,6 +1,7 @@
 // name: LockedVisitDispatch  // src: GUESS (confidence: low) (recursive TID-owned spin lock wraps a vtable-fetched ref passed to sub_14054b580; purpose unclear)
 // Recursive TID-owned spin lock around vtable dispatch to sub_14054b580 (sub_14054a860).
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -13,16 +14,6 @@ struct Struct_14054a860_ctx {
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14054a860_ctx) == 0x48, "Struct_14054a860_ctx layout");
-}
-
-namespace {
-// Struct_14054a860_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054a860_ref {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14054a860_ref) == 0x10, "Struct_14054a860_ref layout");
 }
 
 namespace {
@@ -64,7 +55,7 @@ extern "C" unsigned long sub_14054a860(Struct_14054a860_ctx* ctx /* src: GUESS (
         g_TESObjectREFR_ForwardToAnimationManagerLocked_data = tid;
         _mm_sfence();
     }
-    Struct_14054a860_ref* ref = 0;  // src: GUESS (low) refcounted object filled by the vtable call
+    CountedObject* ref = 0;  // src: GUESS (low) refcounted object filled by the vtable call
     void* argItems[3];  // src: GUESS (medium) argument block passed to sub_14054b580
     void** argList;  // src: GUESS (medium) pointer to argItems
     if (((unsigned char (*)(void*, void*))((void**)request->animGraphHolder)[2])(&request->animGraphHolder, &ref)) {

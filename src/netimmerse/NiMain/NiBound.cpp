@@ -1,5 +1,6 @@
 // NiBound: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBound.h
+#include <math.h>
 #include "types/NiBound.h"
 #include <windows.h>
 #include <intrin.h>
@@ -64,7 +65,7 @@ __int64 NiBound::Merge(float* srcSphere /* src: GUESS (medium) */) {
         return result;
     }
     float scale = kFloat_0p5_copy3;  // src: GUESS (low)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float dist = sqrtf(distSq);  // src: GUESS (medium)
     if (dist > NiBound_ms_fTolerance) {
         float t = (dist - radiusDiff) * (scale / dist);  // src: GUESS (low)
         ((float*)this)[0] = t * dx + srcX;
@@ -182,7 +183,7 @@ bool NiBound::FindIntersect(float dt, const float* sphereA, void* velA__p, const
                     return true;
                 }
 
-                float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(disc)));
+                float s = sqrtf(disc);
                 float t = -((s + dot) / dvLenSq);
                 *outTime = t;
                 float hitT = 0.0f;
@@ -260,9 +261,8 @@ bool NiBound::FindIntersect(float dt, const float* sphereA, void* velA__p, const
 // sub_140eff4a0  name: NiBound::LoadBinary  // src: FO4_PDB (NiBound::LoadBinary, grow rv6 G1)
 void NiBound::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140eff4a0);
-    Struct_140ff4150* dst /* src: GUESS (medium) */ = (Struct_140ff4150*)this;
-    ReadNiPoint3(dst, kStream);
-    NiStreamLoadBinary(*kStream, (unsigned int*)(&dst->unk0C), 1);
+    ReadNiPoint3(this, kStream);
+    NiStreamLoadBinary(*kStream, (unsigned int*)&this->radius, 1);
 }
 
 // sub_140eff500  name: NiBound::SaveBinary  // src: FO4_PDB (NiBound::SaveBinary, grow rv6 G1)
@@ -320,7 +320,7 @@ void NiBound::ComputeFromData(int n /* src: GUESS (high) */, float* p /* src: GU
         if (distSquared <= m) distSquared = m;
         m = distSquared;
     }
-    out[3] = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(m)));
+    out[3] = sqrtf(m);
 }
 
 // sub_140efede0  name: NiBound::ComputeMinimalBound  // src: FO4_PDB (order: between 140efeca0 and 140eff4a0; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 109, here 109)

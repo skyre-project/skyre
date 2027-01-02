@@ -2,6 +2,8 @@
 // sub_140d82eb0: walks the loaded resources of a movie definition and hands every resource the mask asks for (with its export
 // name, if any) to the visitor; with bit 0x8000 it also takes a referenced copy of the imported movies and visits each of them.
 #include "types/GString__DataDesc.h"
+#include "polymorphic_object.h"
+#include "types/GFxResourceBindData.h"
 #include <cstddef>
 #include "global_names.h"  // global names
 
@@ -20,30 +22,17 @@ struct Struct_140d82eb0_resource {
 static_assert(sizeof(Struct_140d82eb0_resource) == 0x8, "Struct_140d82eb0_resource layout");
 
 // a resource visitor; slot 1 = Visit; src: SHAPE
-struct Struct_140d82eb0_visitor {
-    void** vtbl;  // 00
-};
-static_assert(sizeof(Struct_140d82eb0_visitor) == 0x8, "Struct_140d82eb0_visitor layout");
 
 // the memory heap object behind DAT_143275ae0; slot 12 = Free; src: SHAPE
-struct Struct_140d82eb0_heap {
-    void** vtbl;  // 00
-};
-static_assert(sizeof(Struct_140d82eb0_heap) == 0x8, "Struct_140d82eb0_heap layout");
 
 // one resource binding entry (resource pointer + binding); src: SHAPE
-struct Struct_140d82eb0_bindEntry {
-    Struct_140d82eb0_resource* resource;  // 00  // src: GUESS (confidence: high) (AddRef/Release on it)
-    void* binding;                        // 08  // src: GUESS (confidence: medium)
-};
-static_assert(sizeof(Struct_140d82eb0_bindEntry) == 0x10, "Struct_140d82eb0_bindEntry layout");
 
 // the resource binding embedded in the bind data at +0x30; src: SHAPE
 struct Struct_140d82eb0_binding {
     unsigned char _pad_0[0x8];
     unsigned int count;  // 08  // src: GUESS (confidence: high) (bound against the index)
     unsigned char _pad_c[0x4];
-    Struct_140d82eb0_bindEntry* entries;  // 10  // src: GUESS (confidence: high)
+    GFxResourceBindData* entries;  // 10  // src: GUESS (confidence: high)
     unsigned char _pad_18[0x28];
     unsigned char frozen;  // 40  // src: GUESS (confidence: medium) (entries read directly only when set)
     unsigned char _pad_41[0x7];
@@ -149,16 +138,16 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void* section);
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void* p);  // 140d07fb0
 extern "C" void GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(Struct_140d82eb0_movieArray* arr, void* owner, unsigned long long n);  // 140d81f90
-extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(Struct_140d82eb0_binding* self, Struct_140d82eb0_bindEntry* result, unsigned int index);  // 140e153d0
+extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(Struct_140d82eb0_binding* self, GFxResourceBindData* result, unsigned int index);  // 140e153d0
 
-extern "C" Struct_140d82eb0_heap* DAT_143275ae0;
+extern "C" PolymorphicObject* DAT_143275ae0;
 
 namespace {
 
 typedef unsigned int (*TypeCodeFn)(Struct_140d82eb0_resource*);
-typedef void (*VisitFn)(Struct_140d82eb0_visitor*, Struct_140d82eb0_movieDef*, Struct_140d82eb0_resource*, unsigned int*, const char*);
-typedef void (*VisitResourcesFn)(Struct_140d82eb0_movieDef*, Struct_140d82eb0_visitor*, unsigned int);
-typedef void (*FreeFn)(Struct_140d82eb0_heap*, void*);
+typedef void (*VisitFn)(PolymorphicObject*, Struct_140d82eb0_movieDef*, Struct_140d82eb0_resource*, unsigned int*, const char*);
+typedef void (*VisitResourcesFn)(Struct_140d82eb0_movieDef*, PolymorphicObject*, unsigned int);
+typedef void (*FreeFn)(PolymorphicObject*, void*);
 
 template <class Table>
 static __forceinline void SkipEmpty(Table* table, unsigned long long& index) {
@@ -187,7 +176,7 @@ static __forceinline unsigned int TypeCode(Struct_140d82eb0_resource* resource) 
 }  // namespace
 
 extern "C" void sub_140d82eb0(Struct_140d82eb0_movieDef* self /* src: GUESS (high) */,
-                              Struct_140d82eb0_visitor* visitor /* src: GUESS (high) */,
+                              PolymorphicObject* visitor /* src: GUESS (high) */,
                               unsigned int visitMask /* src: GUESS (high) */) {
     if (visitMask & 0x803F) {
         Struct_140d82eb0_loadData* lockedData = nullptr;
@@ -211,20 +200,20 @@ extern "C" void sub_140d82eb0(Struct_140d82eb0_movieDef* self /* src: GUESS (hig
                 resource = (*hash)->entries[index].resource;
             } else {
                 unsigned int bindIndex = (*hash)->entries[index].bindIndex;
-                Struct_140d82eb0_bindEntry bound = {};
+                GFxResourceBindData bound = {};
                 if (binding->frozen && bindIndex < binding->count) {
-                    Struct_140d82eb0_bindEntry* source = &binding->entries[bindIndex];
-                    if (source->resource) {
-                        GFxResource_AddRef_077d0(source->resource);
-                        if (bound.resource)
-                            GFxResource_Release_07fb0(bound.resource);
+                    GFxResourceBindData* source = &binding->entries[bindIndex];
+                    if (source->pResource) {
+                        GFxResource_AddRef_077d0(source->pResource);
+                        if (bound.pResource)
+                            GFxResource_Release_07fb0(bound.pResource);
                     }
-                    bound.resource = source->resource;
-                    bound.binding = source->binding;
+                    bound.pResource = (GFxResource *)(Struct_140d82eb0_resource *)source->pResource;
+                    bound.pBinding = (GFxResourceBinding *)source->pBinding;
                 } else {
                     GFxResourceBinding_GetResourceData_Locked_153d0(binding, &bound, bindIndex);
                 }
-                resource = bound.resource;
+                resource = (Struct_140d82eb0_resource *)bound.pResource;
                 if (!resource)
                     continue;
                 GFxResource_Release_07fb0(resource);
@@ -279,7 +268,7 @@ extern "C" void sub_140d82eb0(Struct_140d82eb0_movieDef* self /* src: GUESS (hig
             }
 
             unsigned int id = (*hash)->entries[index].id;
-            ((VisitFn)visitor->vtbl[1])(visitor, self, resource, &id, exportName);
+            ((VisitFn)(*(void ***)visitor)[1])(visitor, self, resource, &id, exportName);
         }
 
         if (lockedData)
@@ -329,5 +318,5 @@ extern "C" void sub_140d82eb0(Struct_140d82eb0_movieDef* self /* src: GUESS (hig
         if (*p)
             GFxResource_Release_07fb0(*p);
     }
-    ((FreeFn)GMemory_pGlobalHeap->vtbl[12])(GMemory_pGlobalHeap, movies);
+    ((FreeFn)(*(void ***)GMemory_pGlobalHeap)[12])(GMemory_pGlobalHeap, movies);
 }

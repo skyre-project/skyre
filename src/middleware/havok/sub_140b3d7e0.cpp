@@ -1,5 +1,6 @@
 // name: hkpMultiRayShape_finishLoadedObject  // src: HAVOK_SDK (the class name; hkTypeInfo record, its finish function)
 // sub_140b3d7e0: finishes a hkpMultiRayShape read from a file: vtable and shape type.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_finish_object.h"
 #include "global_names.h"
 

@@ -1,18 +1,8 @@
 // name: sub_1402165f0 (lazy-initialised static table accessor)  // src: GUESS (confidence: medium) (one-time guard, 0x25 entries, returns static block)
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "tls_block.h"
 
-namespace {
-// Struct_1402165f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402165f0_threadData {
-    unsigned char _pad_0[0x768];
-    int memContext;  // 768  // src: LE_MAP (etMemContextS)
-    unsigned char _pad_76C[0x229C];
-    int initThreadEpoch;  // 2A08  src: GUESS (medium)
-    unsigned char _pad_2A0C[0x4];
-};
-static_assert(sizeof(Struct_1402165f0_threadData) == 0x2A10, "Struct_1402165f0_threadData layout");
-}
 extern "C" char DAT_1418022a0[];
 extern "C" char DAT_1418022e0[];
 extern "C" unsigned int DAT_14369a278;
@@ -30,8 +20,8 @@ extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97
 extern "C" void sub_1417424b0(void);
 
 extern "C" long long* sub_1402165f0() throw(...) {
-    Struct_1402165f0_threadData* threadData = (Struct_1402165f0_threadData*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (TLS block for current thread)
-    int* savedSlot = &threadData->memContext;  // src: GUESS (medium) (per-thread field, restored on exit)
+    ModuleTlsBlock* threadData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (TLS block for current thread)
+    int* savedSlot = (int*)&threadData->memContext;  // src: GUESS (medium) (per-thread field, restored on exit)
     int savedValue = threadData->memContext;  // src: GUESS (medium) (old value of the per-thread field)
     threadData->memContext = 0x59;
     if (tesforms_guard > threadData->initThreadEpoch) {

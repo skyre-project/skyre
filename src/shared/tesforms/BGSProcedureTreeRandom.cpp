@@ -1,6 +1,7 @@
 // BGSProcedureTreeRandom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureTreeRandom.h
 #include "types/IBSTCreator.h"
+#include "types/Actor.h"
 #include "types/IProcedureTreeItem.h"
 #include "types/PackageProcedureNodeState.h"
 #include "types/BGSProcedureTreeProcedure.h"
@@ -36,23 +37,6 @@ struct Struct_14048c4d0_ownerRef2 {
     unsigned char _pad_0[0x10];
     unsigned long long parameterContext;  // 10  src: GUESS (low)
 };
-}
-
-namespace {
-// Struct_14048c4d0_arContext_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14048c4d0_arContext_b {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14048c4d0_ownerBits: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14048c4d0_ownerBits {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14048c4d0_ownerBits) == 0x100, "Struct_14048c4d0_ownerBits layout");
 }
 
 // Opaque_14048c740_mgr: an object the code only passes on; src: SHAPE (class not known)
@@ -95,7 +79,7 @@ extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d
 extern "C" void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(char* p, unsigned int v);  // 14048d360
 
 // sub_140458fa0  name: BGSProcedureTreeRandom::`scalar deleting destructor'  // src: FO4_PDB (order: between 140458f40 and 140458fe0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
-// Scalar deleting destructor thunk: runs dtor body, then sized delete (0x38) if flag bit0 set; returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureTreeRandom* BGSProcedureTreeRandom::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140458fa0);
     BGSProcedureTreeBranch_dtor(this);
@@ -112,7 +96,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
     bool advanced = false;  // src: GUESS (medium) set once the index has moved past a candidate
     u64 ownerBits = **arContext;  // src: GUESS (low)
     u64 stepKey = (u64)stepList->childState;  // src: GUESS (low) cached key from the sequence
-    PackageProcedureNodeState* curNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048c4d0_ownerBits*)ownerBits)->currentProcess);  // src: GUESS (medium) node for the owner
+    PackageProcedureNodeState* curNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage((char *)((Actor*)ownerBits)->currentProcess);  // src: GUESS (medium) node for the owner
     u64 resNodeKey = 0;  // src: GUESS (medium) key of the node after execution
     PackageProcedureNodeState* startNode = curNode;  // src: GUESS (medium) node captured before execution
     PackageProcedureNodeState* prevNode = curNode;  // src: GUESS (medium) node to compare against after execution
@@ -175,7 +159,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
         callArg.unk10 = 0;
         ((void (*)(char*, StepCallArg*))(*(const IProcedureTreeItem_vtbl**)chosen)->Process)((char*)chosen, &callArg);
 
-        PackageProcedureNodeState* resNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048c4d0_arContext_b*)(**arContext))->currentProcess);  // src: GUESS (medium) node after execution
+        PackageProcedureNodeState* resNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage((char *)((Actor*)(**arContext))->currentProcess);  // src: GUESS (medium) node after execution
         if (resNode)
             resNodeKey = (u64)resNode->package;
         if (resNode != prevNode || resNodeKey != startKey)
@@ -183,7 +167,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
 
         if ((uint8_t)callArg.unk10 != 0) {
             if ((this->isRepeating & 1) != 0) {
-                AIProcess_SetSandboxLocation(((Struct_14048c4d0_arContext_b*)(**arContext))->currentProcess, nullptr);
+                AIProcess_SetSandboxLocation((char *)((Actor*)(**arContext))->currentProcess, nullptr);
                 BGSProcedureTreeOneChildExecState_SetChildState((char*)stepList, 0, arContext);
                 if (this->tryEachBeforeRepeating != 0)
                     ++stepList->permutationArrayIndex;

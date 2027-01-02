@@ -9,7 +9,6 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 // sub_140184e80  name: ExtraOcclusionShape::ExtraOcclusionShape  // src: FO4_PDB (ExtraOcclusionShape::ExtraOcclusionShape, confidence: high; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.78; callees same 0, other 0)
-// sub_140184e80: ExtraOcclusionShape ctor -- vptr, zero +8 and +0x10; returns this.
 ExtraOcclusionShape* ExtraOcclusionShape::Construct() {
     SKD_FN(140184e80);
     *(void**)this = vtbl_1417ed4b0;

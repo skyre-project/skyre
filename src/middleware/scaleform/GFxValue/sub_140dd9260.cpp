@@ -2,40 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd9260: Scaleform GFx interactive object key event handler
 #include "types/GFxMovieRoot__ActionEntry.h"
+#include "types/GASEnvironment.h"
+#include "types/GFxMovieRoot.h"
+#include "types/GASStringNode.h"
 #include "types/GFxButtonCharacter.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140dd9260_v39: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd9260_v39 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned int length;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd9260_v39) == 0x1C, "Struct_140dd9260_v39 layout");
-}
-
-namespace {
-// Struct_140dd9260_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd9260_v6 {
-    unsigned char _pad_0[0xF0];
-    unsigned char StringContext_pContext[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GASEnvironment)
-    unsigned char StringContext_SWFVersion;                // F8  src: GUESS (low) (field of GASEnvironment)
-};
-static_assert(sizeof(Struct_140dd9260_v6) == 0xF9, "Struct_140dd9260_v6 layout");
-}
-
-namespace {
-// Struct_140dd9260_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd9260_v7 {
-    unsigned char _pad_0[0x2510];
-    unsigned char ActionQueue[0xD0];        // 2510  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxMovieRoot)
-    unsigned int Flags;               // 25E0  src: GUESS (low) (field of GFxMovieRoot)
-};
-static_assert(sizeof(Struct_140dd9260_v7) == 0x25E4, "Struct_140dd9260_v7 layout");
-}
 
 namespace {
 // Struct_140dd9260_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -72,12 +44,12 @@ extern "C" bool GFxMovieRoot_IsKeyboardFocused(char* movieRoot, void* buttonChar
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* object /* src: GUESS (low) */, uint32_t* modifierFlags /* src: GUESS (low) */) {
-    Struct_140dd9260_v6* environment = (Struct_140dd9260_v6*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
-    Struct_140dd9260_v39* keyString;
+    GASEnvironment* environment = (GASEnvironment*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
+    GASStringNode* keyString;
     GASValueProperty_delete_27890(object, (unsigned long long*)&keyString, (char**)&environment->StringContext_pContext);
-    Struct_140dd9260_v7* movieRoot = (Struct_140dd9260_v7*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
+    GFxMovieRoot* movieRoot = (GFxMovieRoot*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
 
-    if (keyString->length > 0) {
+    if (keyString->Size > 0) {
         uint32_t keyType = object->eventId - 0x40;
         char buffer[32];
         buffer[0] = 0;
@@ -157,7 +129,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
     }
 
     Obj* stringRef = (Obj*)keyString;
-    if (--keyString->refCount == 0)
+    if (--keyString->RefCount == 0)
         GASStringNode_ReleaseNode(stringRef);
 
     return true;

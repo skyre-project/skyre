@@ -63,7 +63,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 // 140cde250
 // sub_14157dd20  name: BSPSysLODModifier::CreateClone  // src: FO4_PDB (BSPSysLODModifier::CreateClone, vttail_end sim 0.76)
-// sub_14157dd20: BSPSysLODModifier::CreateClone
 NiObject* BSPSysLODModifier::CreateClone(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(14157dd20);
     NiCloningProcess* cloning = (NiCloningProcess*)kCloning;
@@ -176,7 +175,6 @@ unsigned int BSPSysLODModifier::Update() {
 }
 
 // sub_14157e330  name: BSPSysLODModifier::BSPSysLODModifier  // src: FO4_PDB (BSPSysLODModifier::BSPSysLODModifier, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.937), agrees with candidate rank 1)
-// BSPSysLODModifier-style ctor: base init, vptr store, four 1.0f fields, returns this
 BSPSysLODModifier* BSPSysLODModifier::Construct_14157e330() {
     SKD_FN(14157e330);
     this->Construct_140fa12b0();
@@ -189,7 +187,7 @@ BSPSysLODModifier* BSPSysLODModifier::Construct_14157e330() {
 }
 
 // sub_14157e440  name: BSPSysLODModifier::`scalar deleting destructor'  // src: FO4_PDB (BSPSysLODModifier::`scalar deleting destructor', vtinherit sim 0.74)
-// Scalar deleting dtor: base dtor sub_140fa1360(this); if (flags&1) sized-free(this, 0x40); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPSysLODModifier* BSPSysLODModifier::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14157e440);
     this->Destruct();

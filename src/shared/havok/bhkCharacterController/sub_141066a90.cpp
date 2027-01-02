@@ -50,16 +50,6 @@ struct Struct_141066a90_entry {
 static_assert(sizeof(Struct_141066a90_entry) == 0x18, "Struct_141066a90_entry layout");
 }
 
-namespace {
-// Struct_141066a90_detachedOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141066a90_detachedOwner {
-    Struct_141066a90_unk00* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    void* sceneObject;  // 10  src: GUESS (low) (field of NiCollisionObject)
-};
-static_assert(sizeof(Struct_141066a90_detachedOwner) == 0x18, "Struct_141066a90_detachedOwner layout");
-}
-
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* out, hkpWorldObject* self, int key);  // 141047d80
@@ -115,9 +105,9 @@ extern "C" void sub_141066a90(BSFadeNode* self /* src: GUESS (medium) */, Opaque
                         if (_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) == 1)
                             rc->DeleteThis();
                     }
-                    Struct_141066a90_detachedOwner* detachedOwner = (Struct_141066a90_detachedOwner*)refTarget->hitObject;  // src: GUESS (medium)
+                    NiCollisionObject* detachedOwner = (NiCollisionObject*)refTarget->hitObject;  // src: GUESS (medium)
                     if (detachedOwner && (char*)detachedOwner->sceneObject != (char*)refTarget)
-                        ((NiCollisionObject*)detachedOwner)->SetSceneGraphObject((NiAVObject*)(hkReferencedObject*)refTarget);  // class: GUESS (confidence: medium) (read, not recorded)
+                        detachedOwner->SetSceneGraphObject((NiAVObject*)(hkReferencedObject*)refTarget);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
         }
@@ -137,9 +127,9 @@ extern "C" void sub_141066a90(BSFadeNode* self /* src: GUESS (medium) */, Opaque
                             if (_InterlockedExchangeAdd((volatile long*)&entryRefObj->_refCount, -1) == 1)
                                 entryRefObj->DeleteThis();
                         }
-                        Struct_141066a90_detachedOwner* detachedOwner2 = (Struct_141066a90_detachedOwner*)entryTarget->hitObject;  // src: GUESS (medium)
+                        NiCollisionObject* detachedOwner2 = (NiCollisionObject*)entryTarget->hitObject;  // src: GUESS (medium)
                         if (detachedOwner2 && (char*)detachedOwner2->sceneObject != (char*)entryTarget)
-                            ((NiCollisionObject*)detachedOwner2)->SetSceneGraphObject((NiAVObject*)(hkReferencedObject*)entryTarget);  // class: GUESS (confidence: medium) (read, not recorded)
+                            detachedOwner2->SetSceneGraphObject((NiAVObject*)(hkReferencedObject*)entryTarget);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                 }
             }

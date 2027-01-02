@@ -1,6 +1,7 @@
 // name: bnet::Mods::GetReleaseNotesRequest::OnResponse  // src: GUESS (confidence: medium) (slot 3 of its vtable, the answer handler: keeps the answer, checks the status and reads the JSON or fails; class from the error texts of its answer handler)
 // sub_14135b8c0: GetReleaseNotesRequest JSON response handler
 #include "bnet_http_response.h"
+#include "types/bnet__Request.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -22,15 +23,6 @@ struct Struct_14135b8c0_unk23028 {
     unsigned long long error;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135b8c0_unk23028) == 0x98, "Struct_14135b8c0_unk23028 layout");
-}
-
-namespace {
-// Struct_14135b8c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14135b8c0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14135b8c0_a1) == 0x23030, "Struct_14135b8c0_a1 layout");
 }
 
 namespace {
@@ -87,7 +79,7 @@ struct ErrorMsgBuffer {
 
 }  // namespace
 
-extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" void** sub_14135b8c0(bnet__Request* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     void* jsonNode = out;
     sub_14135bc70(client, reply);
 

@@ -8,7 +8,7 @@ extern "C" char DAT_1419350d0[];
 extern "C" char vtbl_14197ee58[];
 
 // sub_140973150  name: ThumbstickEvent::~ThumbstickEvent  // src: COMMONLIB (vtable slot 0x0: ~IDEvent() override)
-// sub_140973150: InputEvent scalar deleting dtor (member dtor at +0x18, vtable reset, sized free if flag&1), returns this.
+// sub_140973150: Destroys the object; the caller's flag says whether its memory is freed too.
 ThumbstickEvent* ThumbstickEvent::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140973150);
     // release the BSFixedString embedded at +0x18

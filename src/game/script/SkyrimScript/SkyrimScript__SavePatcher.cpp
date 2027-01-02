@@ -274,7 +274,6 @@ void SkyrimScript__SavePatcher::PlayerBookShelfContainerScript_RemoveBooks_FixBo
 }
 
 // sub_1409cd280  name: SkyrimScript::SavePatcher::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of BSScript::ISavePatcherInterface; 1 of 1 other sourced functions in this slot have the name)
-// sub_1409cd280: SavePatcher ctor/dtor-style: set vptr, base call, conditional free (size 8), return this
 SkyrimScript__SavePatcher* SkyrimScript__SavePatcher::Destruct_1409cd280(char freeFlags /* src: GUESS (low) */) {
     SKD_FN(1409cd280);
     *(void**)this = SkyrimScript_SavePatcher_vftable;

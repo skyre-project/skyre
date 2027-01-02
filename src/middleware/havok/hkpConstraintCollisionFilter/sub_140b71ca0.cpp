@@ -1,5 +1,6 @@
 // name: hkpConstraintCollisionFilter::constraintRepairedCallback  // src: HAVOK_SDK (similar code, object vote 0.900, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpConstraintCollisionFilter::constraintRepairedCallback(hkpConstraintRepairedEvent const &))
 // sub_140b71ca0: if obj->+0xf8 != 0 send msg{0x24,a1-0x60,a2[1],0} to sub_140b5c280, else tail-call sub_140b71d00(a1-0x60,a2[1],0).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpWorld.h"
 #include "types/hkpConstraintRepairedEvent.h"
 

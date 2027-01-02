@@ -2,6 +2,7 @@
 // Layout: types/ContainerMenu.h
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/ExtraDataList.h"
 #include "types/ContainerMenu.h"
 #include "types/ContainerMenuItemEntry.h"
 #include "types/Struct_1406dd100.h"
@@ -26,9 +27,6 @@
 
 // Opaque_140228c60_found: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140228c60_found;
-
-// Opaque_140231280_cand: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140231280_cand;
 
 // Opaque_1409129b0_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409129b0_slot;
@@ -254,7 +252,7 @@ void ContainerMenu::AddTempDroppedItems() {
         } else {
             // not yet a favorite: add it
             clib::BSSimpleList<ExtraDataList*>* extraList = (clib::BSSimpleList<ExtraDataList*>*)entry->extraLists;  // src: GUESS (low)
-            Opaque_140231280_cand* extraHead = (Opaque_140231280_cand*)(extraList ? (void*)extraList->item : (void*)0);  // src: GUESS (low)
+            ExtraDataList* extraHead = (ExtraDataList*)(extraList ? (void*)extraList->item : (void*)0);  // src: GUESS (low)
             InventoryChanges_SetFavorite(owner, (SrcRecord*)entry, extraHead);
         }
         if (entry->object->formType == 0x29)

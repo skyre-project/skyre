@@ -2,6 +2,8 @@
 // sub_140654030: leave-targeting/placement mode: drop the held placed reference (if any) at the cursor trace
 // position, pop the top of a stack and restore its saved camera angles, then refresh the HUD/UI state.
 #include "types/NiNode.h"
+#include "types/_nested.h"
+#include "types/TESObjectCELL.h"
 #include "types/PlayerCamera.h"
 #include "types/UI.h"
 #include "types/IOManager.h"
@@ -23,28 +25,6 @@ struct Struct_140654030_ret {
     unsigned char _pad_0[0x8];
     unsigned char unk08;  // 08
 };
-}
-
-namespace {
-// Struct_140654030_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140654030_target {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-    unsigned char _pad_41[0xE7];
-    unsigned long long refOwner;  // 128  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140654030_target) == 0x130, "Struct_140654030_target layout");
-}
-
-namespace {
-// Struct_140654030_stack: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140654030_stack {
-    long long entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int stackCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140654030_stack) == 0x18, "Struct_140654030_stack layout");
 }
 
 struct PlaceRequest {
@@ -119,7 +99,7 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
 
     if (!modeActive) {
         SendUIMessage_6eb60((char*)&g_pInterfaceStrings->loadWaitSpinner, 3, 1);
-        Struct_140654030_target* target = (Struct_140654030_target*)heldRefRaw;  // src: GUESS (medium) held ref, else trace hit
+        TESObjectCELL* target = (TESObjectCELL*)heldRefRaw;  // src: GUESS (medium) held ref, else trace hit
         float cursorPos[3];  // src: GUESS (medium) trace position
         float cursorRot[3];  // src: GUESS (medium) trace normal/rotation
         cursorPos[0] = NiPoint3_ZERO[0];
@@ -130,10 +110,10 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
         cursorRot[2] = NiPoint3_ZERO[2];
         if (target == 0) {
             // no held ref: fall back to interior cell, then to the exterior grid centre
-            target = (Struct_140654030_target*)*(char**)&g_tes->interiorCell;
+            target = g_tes->interiorCell;
             if (target == 0) {
                 unsigned halfGrid = (unsigned)uGridsToLoad_General >> 1;  // src: GUESS (medium) grid centre index
-                target = (Struct_140654030_target*)*GridCellArray_Get((char*)g_tes->gridCells, halfGrid, halfGrid);
+                target = (TESObjectCELL*)*GridCellArray_Get((char*)g_tes->gridCells, halfGrid, halfGrid);
             }
         }
         bool traceHit = false;  // src: GUESS (medium) set when a target was found
@@ -144,7 +124,7 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
         if (traceHit) {
             if ((char*)target != (char*)BGSDefaultObjectManager_GetDefaultObject(0xAC)) {
                 PlaceRequest req;
-                char ownedByPlayer = target->cellFlags & 1;  // src: GUESS (low) ownership flag bit
+                char ownedByPlayer = (*(unsigned char*)&target->cellFlags) & 1;  // src: GUESS (low) ownership flag bit
                 req.pos[0] = cursorPos[0];
                 req.pos[1] = cursorPos[1];
                 req.pos[2] = cursorPos[2];
@@ -160,19 +140,19 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
                 if (ownedByPlayer)
                     req.refOwner = 0;
                 else
-                    req.refOwner = target->refOwner;
+                    req.refOwner = (unsigned long long)target->worldSpace;
                 req.refTarget = ownedByPlayer ? (unsigned long long)target : 0;
                 PlayerCharacter_RequestPositionPlayer(g_pPlayer, &req);
                 PlayerCharacter_HandlePositionPlayerRequest(g_pPlayer);
                 goto LABEL_19;
             }
         } else {
-            target = (Struct_140654030_target*)BGSDefaultObjectManager_GetDefaultObject(0xAC);
+            target = (TESObjectCELL*)BGSDefaultObjectManager_GetDefaultObject(0xAC);
             if (!target)
                 goto LABEL_19;
         }
-        if (target->cellFlags & 1) {
-            g_tes->LoadInterior((TESObjectCELL*)target, cursorPos);
+        if ((*(unsigned char*)&target->cellFlags) & 1) {
+            g_tes->LoadInterior(target, cursorPos);
             TESObjectCELL_AddReference_d6f80((char*)target, g_pPlayer, 0);
             pIOManager->LoadQueuedPriority(5);
         }
@@ -185,10 +165,10 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
             heldRefRaw = 0xFFFFFFFFLL;
             BGSSaveLoadManager_WriteSaveFile(pSaveLoadManager, (int*)&heldRefRaw);
         }
-        Struct_140654030_stack* stack = (Struct_140654030_stack*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium) stack object
-        int stackCount = stack->stackCount;  // src: GUESS (medium) entry count
+        clib::BSTArray<void>* stack = (clib::BSTArray<void>*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);  // src: GUESS (medium) stack object
+        int stackCount = stack->size;  // src: GUESS (medium) entry count
         if (stackCount) {
-            BGSSaveLoadFileEntry* savedRef = (BGSSaveLoadFileEntry*)((char**)stack->entries)[(unsigned)(stackCount - 1)];  // src: GUESS (medium) top entry
+            BGSSaveLoadFileEntry* savedRef = (BGSSaveLoadFileEntry*)((char**)stack->data)[(unsigned)(stackCount - 1)];  // src: GUESS (medium) top entry
             if (savedRef) {
                 if (!BGSSaveLoadFileEntry_IsCorrupt((char*)savedRef)) {
                     AppResourceCaching_Pause();

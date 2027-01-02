@@ -3,6 +3,9 @@
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
 #include "mem_context.h"
 #include "types/hkpWorld.h"
+#include "engine_views.h"
+#include "types/CombatManager.h"
+#include "types/BGSProjectile.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/TESObjectLIGH.h"
 #include "types/BSHandleRefObject.h"
@@ -74,33 +77,6 @@ struct Struct_1407fe350_buf {
     unsigned int z;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fe350_buf) == 0x30, "Struct_1407fe350_buf layout");
-}
-
-namespace {
-// Struct_1407fe600_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407fe600_objectReference {
-    unsigned char _pad_0[0x88];
-    float speed;  // 88  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407fe600_objectReference) == 0x8C, "Struct_1407fe600_objectReference layout");
-}
-
-namespace {
-// Struct_1407ffec0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ffec0_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_1407ffec0_DAT_1431a5720) == 0x24, "Struct_1407ffec0_DAT_1431a5720 layout");
-}
-
-namespace {
-// Struct_1407ffec0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ffec0_node_2 {
-    unsigned char _pad_0[0x48];
-    unsigned char local[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1407ffec0_node_2) == 0x50, "Struct_1407ffec0_node_2 layout");
 }
 
 namespace {
@@ -202,14 +178,6 @@ struct Vec3 {
 };
 }
 namespace {
-// Struct_1407ffa80_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407ffa80_lockRec {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ffa80_lockRec) == 0x8, "Struct_1407ffa80_lockRec layout");
-}
-namespace {
 struct Out {
     char pad[0x24];
     float v[3];
@@ -276,16 +244,6 @@ struct ProxyInfo {
     unsigned char tail[0x10];
 };
 }
-namespace {
-// Struct_1407ffec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407ffec0_node {
-    unsigned char _pad_0[0x6C];
-    int x;                          // 6C  src: GUESS (medium)
-    int y;                          // 70  src: GUESS (medium)
-    int z;                          // 74  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ffec0_node) == 0x78, "Struct_1407ffec0_node layout");
-}
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long n);  // 14010b9f0
 extern "C" Struct_14032f6c0* VATS_GetFirstQueuedCommand(void* st);  // 140806d70
 extern "C" float Actor_GetAngleX(void* o);  // 140692ea0
@@ -314,14 +272,6 @@ struct Struct_140802bc0_objectReference {
     float proximityRadius;  // A4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140802bc0_objectReference) == 0xA8, "Struct_140802bc0_objectReference layout");
-}
-namespace {
-// Struct_140802bc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140802bc0_p {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140802bc0_p) == 0x1B, "Struct_140802bc0_p layout");
 }
 namespace {
 struct Obj {};
@@ -429,14 +379,6 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
 extern "C" long long Projectile_Manager_Update_f7de0(void* state, void* seconds);  // 1407f7de0
-namespace {
-// Struct_1407f85d0_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f85d0_lockState {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f85d0_lockState) == 0x8, "Struct_1407f85d0_lockState layout");
-}
 extern "C" void Projectile_RemoveDeadHandles(void* p, void* q, bool b);  // 140804040
 extern "C" unsigned int CleanupProjectileHandles(void* p, void* q, bool b);  // 140804210
 namespace {
@@ -445,42 +387,6 @@ struct Hold {
     Hold(void* l /* src: GUESS (low) */) { ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&p, (volatile unsigned long*)l); }
     ~Hold() {}
 };
-}
-namespace {
-// Struct_1407f9e80_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f9e80_v11 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407f9e80_v11) == 0x10, "Struct_1407f9e80_v11 layout");
-}
-namespace {
-// Struct_1407f9e80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f9e80_a1 {
-    unsigned char _pad_0[0x1D0];
-    float scale;  // 1D0  src: GUESS (low) (field of Projectile)
-};
-static_assert(sizeof(Struct_1407f9e80_a1) == 0x1D4, "Struct_1407f9e80_a1 layout");
-}
-namespace {
-// Struct_1407f9e80_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f9e80_unk00 {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407f9e80_unk00) == 0x20, "Struct_1407f9e80_unk00 layout");
-}
-namespace {
-// Struct_1407f9e80_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407f9e80_v3 {
-    Struct_1407f9e80_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x70];
-    float scale;  // 78  src: GUESS (medium)
-    unsigned char _pad_7C[0x78];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1407f9e80_v3) == 0xF8, "Struct_1407f9e80_v3 layout");
 }
 namespace {
 // Struct_1407f9e80_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -501,14 +407,6 @@ struct M3 {
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
 extern "C" bool TESObjectREFR_HasAddonFlags(NiObjectNET* a);  // 1402e63b0
 extern "C" void NiTimeController_StartAnimations(char* self);  // 140ef84e0
-namespace {
-// Struct_1407fadf0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407fadf0_DAT_143254a78 {
-    unsigned char _pad_0[0x28];
-    char* threatMap;  // 28  src: GUESS (low) (field of CombatManager)
-};
-static_assert(sizeof(Struct_1407fadf0_DAT_143254a78) == 0x30, "Struct_1407fadf0_DAT_143254a78 layout");
-}
 // Opaque_1406f45c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f45c0_ctx;
 extern "C" float DAT_1420a6560;
@@ -828,7 +726,7 @@ __int64 Projectile::AttachLight() {
                         _InterlockedIncrement((volatile long*)((Struct_1407fc140_ret*)ret)->refCount);
                     *(__int64*)&this->light = ret;
                     if (oldLight) {
-                        ret = (unsigned int)_InterlockedExchangeAdd(&oldLight->_refCount, 0xFFFFFFFF);
+                        ret = _InterlockedExchangeAdd(&oldLight->_refCount, 0xFFFFFFFF);
                         if ((int)ret == 1)
                             return ((__int64 (*)(char*))(*(BSLight_vtbl**)(oldLight))->DeleteThis)((char*)oldLight);
                     }
@@ -851,7 +749,7 @@ long long Projectile::DetachLight() {
         if (holder) {
             // drop the owning ref; the refcount lives at +8 of the holder
             this->light = nullptr;
-            prevRefCount = (unsigned int)_InterlockedExchangeAdd(&holder->_refCount, -1);
+            prevRefCount = _InterlockedExchangeAdd(&holder->_refCount, -1);
             if ((int)prevRefCount == 1)
                 return ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)holder)->DeleteThis)((volatile signed int*)holder);
         }
@@ -1011,7 +909,7 @@ void Projectile::GetCollisionPosition(float* out /* src: GUESS (high) */) {
 // adds the world-offset vector from DAT_143230778's vfunc 0x430 to the x/y components.
 void Projectile::ComputeLinearVelocity() {
     SKD_FN(1407fe600);
-    float base = ((Struct_1407fe600_objectReference*)this->data.objectReference)->speed;  // src: GUESS (medium) base speed from object
+    float base = ((BGSProjectile*)this->data.objectReference)->data_80.speed;  // src: GUESS (medium) base speed from object
     float powerMult = this->GetPowerSpeedMult();  // src: GUESS (medium) vfunc 0x578 = GetPowerSpeedMult
     float t = powerMult * base;  // src: GUESS (low) scaled base speed
     float weaponMult = this->GetWeaponSpeedMult();  // src: GUESS (medium) vfunc 0x580 = GetWeaponSpeedMult
@@ -1042,7 +940,7 @@ void Projectile::ComputeLinearVelocity() {
 // Lock-guarded update: samples this->e8 via sub_140805070, offsets by a2, calls sub_1407ffb90, releases recursive lock.
 unsigned Projectile::Move(float* offset /* src: GUESS (medium) */) {
     SKD_FN(1407ffa80);
-    Struct_1407ffa80_lockRec* guard = 0;  // src: GUESS (medium) BSAutoLock out-param
+    clib::BSSpinLock* guard = 0;  // src: GUESS (medium) BSAutoLock out-param
     unsigned result = 0;  // src: GUESS (low) lock status, then thread id
     // BSSpinLock at +0xF0 guards the phantom update
     result = (unsigned)(uintptr_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&this->phantomLock);
@@ -1062,7 +960,7 @@ unsigned Projectile::Move(float* offset /* src: GUESS (medium) */) {
         to[2] = pos.v[2] + offset[2];
         this->Move(from, to);
     }
-    Struct_1407ffa80_lockRec* lockRec = guard;  // src: GUESS (medium) recursive lock record: owner at +0, count at +4
+    clib::BSSpinLock* lockRec = guard;  // src: GUESS (medium) recursive lock record: owner at +0, count at +4
     if (lockRec) {
         _mm_lfence();
         result = GetCurrentThreadId();
@@ -1113,7 +1011,7 @@ void Projectile::Move(const float* from /* src: GUESS (high) */, const float* to
     float dz = to[2] - from[2];  // src: GUESS (medium) -- segment delta
     float dy = to[1] - from[1];  // src: GUESS (medium) -- segment delta
     float dx = to[0] - from[0];  // src: GUESS (medium) -- segment delta
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) -- travel distance
+    float len = sqrtf(dx * dx + dy * dy + dz * dz);  // src: GUESS (medium) -- travel distance
     if (len > 1e-06f) {
         float invLen = 1.0f / len;  // src: GUESS (medium) -- normalizes the travel direction
         this->velocity.x = dx * invLen;
@@ -1163,13 +1061,13 @@ void Projectile::AimProjectile() {
     SKD_FN(1407ffec0);
     AutoMemContext tag(MC_GAME_PROJECTILE);  // src: GUESS (high) RAII alloc-tag guard for the scope
     unsigned fl = this->flags;  // src: GUESS (high) flags word at +0x1d4
-    if ((fl & 4) == 0 || (fl & 8) != 0 || ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4 || (fl & 0x20000) != 0) {
+    if ((fl & 4) == 0 || (fl & 8) != 0 || ((VATS*)VATS_pInstance)->mode == 4 || (fl & 0x20000) != 0) {
         typedef char*(__fastcall * Fn)(void*);
         typedef char(__fastcall * FnB)(void*);
         NiNode* baseForm = (this->GetFireNode());  // src: GUESS (medium) base-form pointer from vfunc 0x458
         if (baseForm) {
             if ((this->TargetsWholeBody() || (this->flags & 4) == 0) &&
-                ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
+                ((VATS*)VATS_pInstance)->mode == 4) {
                 Struct_14032f6c0* st = VATS_GetFirstQueuedCommand(VATS_pInstance);  // src: GUESS (medium) global state object
                 if (st) {
                     if (st->targetHandle) {
@@ -1180,7 +1078,7 @@ void Projectile::AimProjectile() {
             }
             if (!this->pickCache && (this->flags & 0x200000) && this->shooter == hPlayer) {
                 float facing = Actor_GetAngleX(g_pPlayer);  // src: GUESS (medium) current yaw
-                if (PlayerCamera_pInstance->currentState == PlayerCamera_pInstance->cameraStates[0] || ((Struct_1407ffec0_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
+                if (PlayerCamera_pInstance->currentState == PlayerCamera_pInstance->cameraStates[0] || ((VATS*)VATS_pInstance)->mode == 4) {
                     TESAmmo* n = this->ammoSource;  // src: GUESS (low) ammo-related object
                     float angleRate;  // src: GUESS (low) per-mode turn rate
                     if (!n || (n->data_110.flags & 4) != 0)
@@ -1201,14 +1099,14 @@ void Projectile::AimProjectile() {
                 ((PlayerCharacter*)(*(char**)&g_pPlayer))->ApplyAutoAimActor(this, baseForm, &this->data.angle.z, (float*)&this->data.angle, (float*)&this->data.location, yawRate, facing);
             }
             if (!((this->flags >> 0x11) & 1)) {
-                Struct_1407ffec0_node* node = (Struct_1407ffec0_node*)(char*)this->Get3D2();  // src: GUESS (medium) scene node
+                NiAVObject* node = this->Get3D2();  // src: GUESS (medium) scene node
                 if (node) {
-                    node->x = *(int*)&this->data.location.x;
-                    node->y = *(int*)&this->data.location.y;
-                    node->z = *(int*)&this->data.location.z;
+                    (*(int*)&node->local.translate.x) = *(int*)&this->data.location.x;
+                    (*(int*)&node->local.translate.y) = *(int*)&this->data.location.y;
+                    (*(int*)&node->local.translate.z) = *(int*)&this->data.location.z;
                     Xform x;  // src: GUESS (medium) transform scratch
                     NiMatrix3_FromEulerAnglesZXY(&x, this->data.angle.z, this->data.angle.x, this->data.angle.y);
-                    *(Xform*)((Struct_1407ffec0_node_2*)node)->local = x;
+                    *(Xform*)&node->local = x;
                 }
             }
         }
@@ -1235,7 +1133,7 @@ unsigned char Projectile::CheckExplosionProximity() {
     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&handle, &ownerRef.p);
 
     TESObjectREFR* actorRef = nullptr;  // src: GUESS (medium) owner ref when its type is actor (0x3E)
-    if (ownerRef.p && ((Struct_140802bc0_p*)ownerRef.p)->formType == 0x3E) {
+    if (ownerRef.p && ((TESObjectREFR*)ownerRef.p)->formType == 0x3E) {
         actorRef = (TESObjectREFR*)ownerRef.p;
     }
     if (!actorRef) {
@@ -1316,7 +1214,7 @@ unsigned int Projectile::RemoveFromManagers() {
     Projectile* selfHandle = this;  // src: GUESS (low)
     CleanupProjectileHandles(&static_cast<BSHandleRefObject&>(*this), &selfHandle, false);
     unsigned int status = CleanupProjectileHandles(&this->sourceFiles, &selfHandle, true);  // src: GUESS (low)
-    Struct_1407f85d0_lockState* lockState = (Struct_1407f85d0_lockState*)g.p;  // src: GUESS (medium)
+    clib::BSSpinLock* lockState = (clib::BSSpinLock*)g.p;  // src: GUESS (medium)
     if (lockState) {
         _mm_lfence();
         status = GetCurrentThreadId();
@@ -1340,21 +1238,21 @@ long long Projectile::Init3D() {
     SKD_FN(1407f9e80);
     TESObjectREFR* self = this;
     long long result;
-    Struct_1407f9e80_v3* root;
+    NiAVObject* root;
     NiAVObject* modelObject;
     BSFadeNode* fadeHost;
     NiNode* branchNode;
-    Struct_1407f9e80_v11* graphManager = 0;
+    CountedObject* graphManager = 0;
     M3 out;
 
     result = (long long)self->Get3D2();
-    root = (Struct_1407f9e80_v3*)result;
+    root = (NiAVObject*)result;
     if (!root)
         return 0;
     {
-        __m128 m = _mm_load_ss(&((Struct_1407f9e80_a1*)self)->scale);
+        __m128 m = _mm_load_ss(&((Projectile*)self)->scale);
         __m128 r = _mm_and_ps(m, _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)));
-        root->scale = _mm_cvtss_f32(r);
+        root->local.scale = _mm_cvtss_f32(r);
     }
     modelObject = self->Get3D2();
     if (modelObject) {
@@ -1367,10 +1265,10 @@ long long Projectile::Init3D() {
         *(int*)&modelObject->local.rotate.entry[2][2] = *(int*)((char*)&out + 0x20);
     }
     root->flags &= ~2u;
-    if ((*(long long (**)(char*))(root->vtbl)->unk18)((char*)root)) {
-        fadeHost = (BSFadeNode*)(*(long long (**)(char*))(root->vtbl)->unk18)((char*)root);
+    if ((*(long long (**)(char*))&((*(NiAVObject **)root))->controllers)((char*)root)) {
+        fadeHost = (BSFadeNode*)(*(long long (**)(char*))&((*(NiAVObject **)root))->controllers)((char*)root);
         if (TESObjectREFR_HasAddonFlags(fadeHost)) {
-            branchNode = (NiNode*)(*(long long (**)(char*))(root->vtbl)->unk18)((char*)root);
+            branchNode = (NiNode*)(*(long long (**)(char*))&((*(NiAVObject **)root))->controllers)((char*)root);
             TESObjectREFR_AddMasterParticleAddonNodes((char*)branchNode);
         }
     }
@@ -1405,7 +1303,7 @@ void Projectile::UpdateInInventory() {
     if (((flags >> 10) & 1) != 0 && this->livingTime > fProjectileInventoryGrenadeFreakoutTime) {
         if (((flags >> 11) & 1) == 0) {
             this->flags = flags | 0x800u;
-            CombatThreatMap_AddThreat_64600(((Struct_1407fadf0_DAT_143254a78*)pCombatManager)->threatMap, this);
+            CombatThreatMap_AddThreat_64600(((CombatManager*)pCombatManager)->threatMap, this);
 
             unsigned int handle = this->desiredTarget;  // src: GUESS (medium)
             RefGuard_1407fadf0 ref;  // src: GUESS (medium)
@@ -1470,7 +1368,7 @@ void Projectile::AimAtPoint(float* tgt /* src: GUESS (medium) target position xy
     float dx = tgt[0] - self->data.location.x;  // src: GUESS (medium) offset to target
     float dy = tgt[1] - self->data.location.y;  // src: GUESS (medium) offset to target
     float dz = tgt[2] - self->data.location.z;  // src: GUESS (medium) offset to target
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium) offset length
+    float len = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium) offset length
     float n[3];  // src: GUESS (high) normalised direction
     if (len > 0.000001f) {
         float inv = 1.0f / len;  // src: GUESS (high) reciprocal of length
@@ -1552,7 +1450,7 @@ GrenadeProjectile* Projectile::SpawnProjectileInInventory(void* projectileBase__
                 CreateRefHandle(&tmp, sourceRef);
                 handleVal = tmp;
             } else {
-                handleVal = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
+                handleVal = (*&BSUntypedPointerHandle_16_10_hNull);
             }
             proj->desiredTarget = handleVal;
 
@@ -1723,7 +1621,7 @@ void Projectile::ClearHitList() {
 // sub_1407fc290: clears flag bit 0x10 at +0x1d4 and tail-calls vfunc +0x548 if it was set.
 void Projectile::TurnOffTracer() {
     SKD_FN(1407fc290);
-    Projectile* self = (Projectile*)this;
+    Projectile* self = this;
     unsigned int flags = self->flags;
     if ((unsigned char)(flags >> 4) & 1) {
         self->flags = flags & ~0x10u;
@@ -1735,7 +1633,7 @@ void Projectile::TurnOffTracer() {
 // sub_140803900: if (*(a1+0x40))->[+0x80] bit 3 is set, return (int)sub_140eb1380(obj+0x110) != 0; else false
 bool Projectile::HasMuzzleFlash() {
     SKD_FN(140803900);
-    Projectile* obj /* src: GUESS (medium) */ = (Projectile*)this;
+    Projectile* obj /* src: GUESS (medium) */ = this;
     Struct_140803900_inner_2* inner = (Struct_140803900_inner_2*)(*(Struct_140803900_inner**)&obj->data);  // src: GUESS (medium) pointer stored at obj+0x40
     if (((inner->flags) >> 3) & 1) {  // flag bit 3 gates the check
         if ((unsigned int)BSFixedString_length(((Struct_140803900_inner_3*)inner)->muzzleFlashModel))

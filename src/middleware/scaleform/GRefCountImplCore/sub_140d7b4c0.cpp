@@ -2,19 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d7b4c0: GFx movie-def holder constructor.
 #include "types/GFxLoaderImpl.h"
+#include "engine_views.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 #include "types/GMutex.h"
 #include "types/GFxResourceBinding.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d7b4c0_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d7b4c0_xFFFFFFFFFFFFFFFCull {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d7b4c0_unk40_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -207,7 +200,7 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
         d.limit = 2;
         GMemoryHeap* alloc = GMemory_pGlobalHeap;
         pheap = (char*)alloc->vtbl->CreateHeap(alloc, (const char*)(((unsigned long long)name & 0xFFFFFFFFFFFFFFFCull) + 0xC), &d);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7b4c0_xFFFFFFFFFFFFFFFCull*)(name & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(name & 0xFFFFFFFFFFFFFFFCull))->refCount)[0], -1) == 1)
             GFree((void*)((unsigned long long)name & 0xFFFFFFFFFFFFFFFCull));
     }
     Struct_140d7b4c0_v15* resourceObj = (Struct_140d7b4c0_v15*)(*(char* (**)(void*, unsigned long long, int))(*(char**)pheap + 0x50))(pheap, 0xF8, 0);

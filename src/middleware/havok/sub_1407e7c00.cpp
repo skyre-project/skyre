@@ -2,7 +2,9 @@
 // sub_1407e7c00: Explosion line-of-sight test from the blast point (pushed out along the stored normal) to the
 // target's 3D position: false when a hit lies in between and the owner is not flagged. Draft au02, fixed against the asm
 // (packed ray cast record, pointer return of sub_140675310, allocator vtable).
+#include <math.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/NiAVObject.h"
 #include "types/TESObjectCELL.h"
 #include "types/bhkCharacterController.h"
 #include "types/bhkWorld.h"
@@ -46,18 +48,6 @@ struct Struct_1407e7c00_sub40 {
     unsigned int flags;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e7c00_sub40) == 0xE0, "Struct_1407e7c00_sub40 layout");
-}
-
-namespace {
-// Struct_1407e7c00_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407e7c00_v7 {
-    unsigned char _pad_0[0xE4];
-    float centerX;                        // E4  src: GUESS (medium)
-    float centerY;                        // E8  src: GUESS (medium)
-    float centerZ;                        // EC  src: GUESS (medium)
-    unsigned int radius;                 // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407e7c00_v7) == 0xF4, "Struct_1407e7c00_v7 layout");
 }
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
@@ -164,15 +154,15 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
         return true;
     }
 
-    Struct_1407e7c00_v7* targetNode = nullptr;
+    NiAVObject* targetNode = nullptr;
     if (target) {
-        targetNode = (Struct_1407e7c00_v7*)target->Get3D2();
+        targetNode = target->Get3D2();
     }
     if ((char*)target == TESObjectREFR_pPlayerRefr) {
         char* g = g_pPlayer;
-        targetNode = (Struct_1407e7c00_v7*)(*(char*(__fastcall**)(char*, uint32_t))(*(char**)g + 0x378))(g, 0);
+        targetNode = (NiAVObject*)(*(char*(__fastcall**)(char*, uint32_t))(*(char**)g + 0x378))(g, 0);
     }
-    if (!targetNode || targetNode->radius == 0) {
+    if (!targetNode || (*(unsigned int*)&targetNode->worldBound.radius) == 0) {
         return false;
     }
 
@@ -187,9 +177,9 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
 
     bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2B, 0x26206);
 
-    float target_x = targetNode->centerX;
-    float target_y = targetNode->centerY;
-    float target_z = targetNode->centerZ;
+    float target_x = targetNode->worldBound.center.x;
+    float target_y = targetNode->worldBound.center.y;
+    float target_z = targetNode->worldBound.center.z;
 
     alignas(16) RayCastInfo rayInfo;
     rayInfo.enable_flag = 0;
@@ -280,7 +270,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* explosion /* src: GUESS (medium
 
         if ((double)explosion->negativeVelocity.z < thresh_dir) {
             float dist_sq = (diff_x * diff_x + diff_y * diff_y) + diff_z * diff_z;
-            float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist_sq)));
+            float dist = sqrtf(dist_sq);
             if (dist < fExplosionLOSBuffer) {
                 ++i;
                 offset += 0x60;

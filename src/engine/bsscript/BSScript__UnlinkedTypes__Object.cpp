@@ -13,15 +13,6 @@ struct Struct_1414db7c0_state_b {
 }
 
 namespace {
-// Struct_1414db610_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414db610_this {
-    unsigned char _pad_0[0x38];
-    void* functionDebugInfo;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414db610_this) == 0x40, "Struct_1414db610_this layout");
-}
-
-namespace {
 // Struct_1414db610_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414db610_record {
     unsigned char _pad_0[0x8];
@@ -50,14 +41,6 @@ struct Struct_1414db7c0_initEntry_2 {
     unsigned char stringValue[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414db7c0_initEntry_2) == 0x10, "Struct_1414db7c0_initEntry_2 layout");
-}
-namespace {
-// Struct_1414db7c0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414db7c0_state {
-    unsigned char _pad_0[0x8];
-    unsigned char functionTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414db7c0_state) == 0x10, "Struct_1414db7c0_state layout");
 }
 namespace {
 // Struct_1414db7c0_varSlot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -160,7 +143,7 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
     BSScrapHashMap_Clear_dc520((char*)SCATTER_BODY(&this->userFlagMap));
     unsigned count = this->functionDebugInfoCount;  // src: GUESS (medium) (element count of debug-function array)
     if (count) {
-        char** cur = (char**)((Struct_1414db610_this*)this)->functionDebugInfo;  // src: GUESS (medium) (array base pointer)
+        char** cur = (char**)this->functionDebugInfo;  // src: GUESS (medium) (array base pointer)
         char** endPtr = cur + count;  // src: GUESS (medium) (one past last element)
         for (; cur != endPtr; ++cur) {
             Struct_1414db610_record* record = (Struct_1414db610_record*)*cur;  // src: GUESS (medium) (debug-function record, 0x40 bytes)
@@ -177,12 +160,12 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
             }
         }
     }
-    if (((Struct_1414db610_this*)this)->functionDebugInfo) {
+    if (this->functionDebugInfo) {
         BSScrapArrayAllocator_Deallocate(&this->functionDebugInfoList);
         this->functionDebugInfoCount = 0;
     }
     _ReadWriteBarrier();
-    if (((Struct_1414db610_this*)this)->functionDebugInfo) {
+    if (this->functionDebugInfo) {
         BSScrapArrayAllocator_Deallocate(&this->functionDebugInfoList);
         this->functionDebugInfoCount = 0;
     }
@@ -264,10 +247,10 @@ void* BSScript__UnlinkedTypes__Object::ClearClassInfo() {
             do {
                 --stateRemaining;
                 if (stateEntry->next) {
-                    Struct_1414db7c0_state* state = (Struct_1414db7c0_state*)stateEntry->state;  // src: GUESS (medium) (state object)
+                    BSScript__UnlinkedTypes__Object* state = (BSScript__UnlinkedTypes__Object*)stateEntry->state;  // src: GUESS (medium) (state object)
                     if (state) {
                         UnlinkedTypes_Object_ClearFunctionTable(state, 1);
-                        BSTScatterTable_Clear_a8220(&state->functionTable);
+                        BSTScatterTable_Clear_a8220(&state->compilationTime);
                         ScrapHeap_Deallocate(((Struct_1414db7c0_state_b*)state)[-1].allocator, (char*)state - 8);
                     }
                     stateEntry->next = 0;

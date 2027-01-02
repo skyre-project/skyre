@@ -2,6 +2,7 @@
 // Layout: types/StructArrayImplementation.h
 #include "polymorphic_object.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkDataArrayImpl.h"
 #include "types/hkDataClassDict.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkDataClassImpl.h"
@@ -63,15 +64,6 @@ static_assert(sizeof(Struct_140c5d6c0_v11) == 0xB0, "Struct_140c5d6c0_v11 layout
 }
 
 namespace {
-// Struct_140c5d6c0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c5d6c0_owner {
-    unsigned char _pad_0[0xC];
-    int count;  // 0C  src: GUESS (low) (field of hkDataClassImpl)
-};
-static_assert(sizeof(Struct_140c5d6c0_owner) == 0x10, "Struct_140c5d6c0_owner layout");
-}
-
-namespace {
 // Struct_140c5d6c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5d6c0_node {
     unsigned char _pad_0[0x28];
@@ -103,23 +95,11 @@ struct Struct_140c5d9e0_elem {
 static_assert(sizeof(Struct_140c5d9e0_elem) == 0x10, "Struct_140c5d9e0_elem layout");
 }
 
-namespace {
-// Struct_140c5f920_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c5f920_object {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-};
-static_assert(sizeof(Struct_140c5f920_object) == 0x10, "Struct_140c5f920_object layout");
-}
-
 // Opaque_140c5d6c0_source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c5d6c0_source;
 
 // Opaque_140c5d6c0_v12: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c5d6c0_v12;
-
-// Opaque_140c634d0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c634d0_target;
 
 namespace {
 // Struct_140c5d6c0_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -170,8 +150,8 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
     this->memberDataSize = 0;
     this->memberDataCapacityAndFlags = 0x80000000u;
     if (owner)
-        ++((Struct_140c5d6c0_owner*)owner)->count;
-    this->elementClass = owner;
+        ++((hkDataClassImpl*)owner)->count;
+    this->elementClass = (hkDataClassImpl*)owner;
     this->size = flags;
     this->world = source;
     if ((int)((hkDataClassImpl*)owner)->getNumMembers() > 0) {
@@ -196,7 +176,7 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
             ++index;
         } while (index < ((hkDataClassDict*)this->elementClass)->getNumMembers());  // src: GUESS (confidence: medium) (read off the code: vcall hkDataClassDict)
     }
-    hkDataClassImpl* o = (hkDataClassImpl*)this->elementClass;  // src: GUESS (medium)
+    hkDataClassImpl* o = this->elementClass;  // src: GUESS (medium)
     StructArrayImplementation* selfRef = this;  // src: GUESS (medium)
     Struct_140c5d6c0_obj2* obj2 = (Struct_140c5d6c0_obj2*)o->getWorld();  // src: GUESS (low)
     Struct_140c5d6c0_v11* worldInfo = (Struct_140c5d6c0_v11*)obj2->worldInfo;  // src: GUESS (low)
@@ -221,7 +201,7 @@ void** StructArrayImplementation::Destruct() {
             offset += 0x10;
         } while (i < this->memberDataSize);
     }
-    hkDataClassImpl* obj = (hkDataClassImpl*)this->elementClass;  // src: GUESS (medium) owner object
+    hkDataClassImpl* obj = this->elementClass;  // src: GUESS (medium) owner object
     Struct_140c5d9e0_registry* registry = (Struct_140c5d9e0_registry*)((Struct_140c5d9e0_getWorld*)(obj->getWorld()))->arrayRegistry;  // src: GUESS (low) registry on owner
     char* key = ((char* (*)(char*))(*(const StructArrayImplementation_vtbl**)this)->vf6)((char*)this);  // src: GUESS (low) key from virtual getter
     int idx = sub_140c60ae0((char*)&registry->slots, key);  // src: GUESS (medium) index of this in registry list
@@ -243,7 +223,7 @@ LABEL_12:
         allocator->bufFree(this->memberDataData, ((unsigned)capacity & 0x3fffffff) << 4);
     this->memberDataData = 0;
     this->memberDataCapacityAndFlags = (int)0x80000000;
-    Struct_140c5d6c0_owner* holder = (Struct_140c5d6c0_owner*)this->elementClass;  // src: GUESS (low) ref-counted owner
+    hkDataClassImpl* holder = this->elementClass;  // src: GUESS (low) ref-counted owner
     if (holder) {
         if (--holder->count == 0)
             ((PolymorphicObject*)holder)->DeletingDtor(1);
@@ -268,12 +248,12 @@ void* StructArrayImplementation::asObject(int memberCount /* src: GUESS (medium)
     SKD_FN(140c5f920);
     hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (low)
-    Struct_140c5f920_object* object = (Struct_140c5f920_object*)allocator->blockAlloc(0x20);  // src: GUESS (medium)
-    *(void**)&((StructArrayImplementation*)object)->memberDataData = this;
+    StructArrayImplementation* object = (StructArrayImplementation*)allocator->blockAlloc(0x20);  // src: GUESS (medium)
+    *(void**)&object->memberDataData = this;
     // 16-bit word written as 64-bit store (covers unk08 and padding); keep width
-    object->unk08 = 0xFFFF;
+    object->allocatedSize = 0xFFFF;
     (*(void**)object) = StructArrayImplementation_Object_vftable;
-    ((StructArrayImplementation*)object)->memberDataSize = memberCount;
+    object->memberDataSize = memberCount;
     return object;  // src: GUESS (low)
 }
 
@@ -329,7 +309,7 @@ void StructArrayImplementation::setObject(unsigned int flags /* src: GUESS (low)
             char* entries = (char*)this->memberDataData;  // src: GUESS (medium) (array of 16-byte key/ptr entries)
             char buf[16];  // src: GUESS (low) (scratch buffer passed to key resolver)
             void* resolved = (*(void* (**)(void*, void*, unsigned long long))(*(char**)resolver + 0x18))(resolver, buf, *(unsigned long long*)(entries + off));  // src: GUESS (medium) (result of key resolution)
-            Opaque_140c634d0_target* target = (Opaque_140c634d0_target*)*(void**)(entries + off + 8);  // src: GUESS (medium) (ptr half of entry)
+            hkDataArrayImpl* target = (hkDataArrayImpl*)*(void**)(entries + off + 8);  // src: GUESS (medium) (ptr half of entry)
             __m128i value = *(__m128i*)resolved;  // src: GUESS (low) (copy of resolved value, passed by pointer)
             hkDataArrayImpl_set(target, flags, &value);
             ++i;

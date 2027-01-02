@@ -4,55 +4,13 @@
 // normal +0, hitFraction +0x10, extraInfo +0x14, pad +0x18, shapeKeys[0] +0x20, shapeKeyIndex +0x40.
 // a6 = collector (vtbl slot 0 = addRayHit(this, a3, &out)), a6+8 = earlyOutHitFraction.
 #include "types/hkpCdBody.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpRayHitCollector.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b47110_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b47110_cur {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b47110_cur) == 0x18, "Struct_140b47110_cur layout");
-}
-
-namespace {
-// Struct_140b47110_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b47110_curEnd {
-    char* label;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b47110_curEnd) == 0x18, "Struct_140b47110_curEnd layout");
-}
-
-namespace {
-// Struct_140b47110_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b47110_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b47110_tls) == 0x20, "Struct_140b47110_tls layout");
-}
-
-namespace {
-// Struct_140b47110_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b47110_tlsEnd {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b47110_tlsEnd) == 0x20, "Struct_140b47110_tlsEnd layout");
-}
 
 extern "C" char DAT_14325a8e0[];  // hkMonitorStream TLS index
 extern "C" char DAT_1419c09c0[];  // "Et" (timer end)
@@ -96,13 +54,13 @@ extern "C" void* sub_140b47110(
     char a4,
     float a5,
     hkpRayHitCollector* a6) {
-    Struct_140b47110_tls* tls = (Struct_140b47110_tls*)TlsGetValue(*(DWORD*)hkMonitorStream_m_instance);
-    Struct_140b47110_cur* cur = (Struct_140b47110_cur*)tls->timerCursor;
-    if ((uint64_t)cur < tls->timerEnd) {
-        cur->label = "TtrcHeightFild";
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(*(DWORD*)hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = "TtrcHeightFild";
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->timerCursor = (uint64_t)&cur->unk10;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     __m128 scale = a1[4];
@@ -662,14 +620,14 @@ extern "C" void* sub_140b47110(
     }
 
 DONE:
-    Struct_140b47110_tlsEnd* tlsEnd = (Struct_140b47110_tlsEnd*)TlsGetValue(*(DWORD*)hkMonitorStream_m_instance);
-    Struct_140b47110_curEnd* curEnd = (Struct_140b47110_curEnd*)tlsEnd->timerCursor;
-    if ((uint64_t)curEnd < tlsEnd->timerEnd) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(*(DWORD*)hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         uint64_t tsc = __rdtsc();
-        curEnd->tsc = tsc;
-        curEnd->label = str_Et;
-        tlsEnd->timerCursor = (uint64_t)&curEnd->unk10;
-        return &curEnd->unk10;
+        curEnd->timeStamp = tsc;
+        curEnd->name = str_Et;
+        tlsEnd->end = (char *)(uint64_t)&curEnd->next;
+        return &curEnd->next;
     }
     return tlsEnd;
 }

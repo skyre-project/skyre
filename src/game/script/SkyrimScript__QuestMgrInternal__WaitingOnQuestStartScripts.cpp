@@ -2,6 +2,8 @@
 // Layout: types/SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts.h
 #include "mem_context.h"
 #include "types/SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/SkyrimScript__QuestCallbackMgr.h"
@@ -36,14 +38,6 @@ struct Struct_1409c83f0_unk08_el {
 static_assert(sizeof(Struct_1409c83f0_unk08_el) == 0x18, "Struct_1409c83f0_unk08_el layout");
 }
 namespace {
-// Struct_1409c83f0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409c83f0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409c83f0_obj) == 0x10, "Struct_1409c83f0_obj layout");
-}
-namespace {
 // Struct_1409c83f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c83f0_p {
     long refCount;  // 00  src: GUESS (low)
@@ -52,16 +46,6 @@ struct Struct_1409c83f0_p {
     unsigned int freeCount;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c83f0_p) == 0x1C, "Struct_1409c83f0_p layout");
-}
-namespace {
-// Struct_1409c83f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409c83f0_arr {
-    Struct_1409c83f0_data* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1409c83f0_arr) == 0x18, "Struct_1409c83f0_arr layout");
 }
 namespace {
 struct Variant {
@@ -198,16 +182,16 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
         } while (idx < this->count);
     }
 
-    Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&this->entries;
-    Struct_1409c83f0_data* data = arr->entries;
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->entries;
+    Struct_1409c83f0_data* data = (Struct_1409c83f0_data *)arr->data;
     if (data) {
         unsigned int count = this->count;
         if (count) {
             void** pObj = (void**)&data->unk10;
             size_t rem = count;
             do {
-                Struct_1409c83f0_obj* obj = (Struct_1409c83f0_obj*)*pObj;
-                if (obj && _InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1) {
+                CountedObject* obj = (CountedObject*)*pObj;
+                if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }
                 pObj += 3;
@@ -215,6 +199,6 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr);
-        arr->count = 0;
+        arr->size = 0;
     }
 }

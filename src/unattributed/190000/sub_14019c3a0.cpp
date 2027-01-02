@@ -1,6 +1,7 @@
 // name: ProcessQueuedReferenceRelease  // src: GUESS (confidence: low) (takes a QueuedReference, locks a manager slot, refcount-decrements and destroys ref on last release,)
 // sub_14019c3a0: refcounted lock-release helper, then tail-call sub_140fc27b0(a1->[0xB0]). (src: GUESS (low))
 #include "types/SynchronizedPriorityQueue.h"
+#include "types/_nested.h"
 #include "types/BackgroundProcessThread.h"
 #include "types/SynchronizedQueue.h"
 #include "types/ModelLoader.h"
@@ -8,15 +9,6 @@
 #include <windows.h>
 #include <intrin.h>
 struct SynchronizedQueue;
-
-namespace {
-// Struct_14019c3a0_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14019c3a0_lockRec {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14019c3a0_lockRec) == 0x8, "Struct_14019c3a0_lockRec layout");
-}
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (low) */, void* lock /* src: GUESS (low) */);  // 140199fa0
 extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(SynchronizedQueue* slot /* src: GUESS (low) */);  // 14019cdb0
@@ -31,16 +23,16 @@ extern "C" void sub_14019c3a0(ModelLoader* owner /* src: GUESS (low) */, QueuedR
     SynchronizedPriorityQueue* mgr = ctx->taskQueue;  // src: GUESS (low)
     unsigned int flags = ref->taskKey;  // src: GUESS (low)
     SynchronizedQueue* slot = (SynchronizedQueue*)((char**)mgr->queues)[(unsigned char)(flags >> 16)];  // src: GUESS (low)
-    Struct_14019c3a0_lockRec* lockState;  // src: GUESS (low)
+    clib::BSSpinLock* lockState;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor(&lockState, &slot->queueLock);  // src: GUESS (low)
     void* helper = SynchronizedQueue_GetThreadInterface_9cdb0(slot);  // src: GUESS (low)
     sub_14019d530(helper, (void**)&refPtr);  // src: GUESS (low)
-    Struct_14019c3a0_lockRec* lockRec = lockState;  // src: GUESS (low)
+    clib::BSSpinLock* lockRec = lockState;  // src: GUESS (low)
     if (lockRec) {
         _mm_lfence();
-        if ((DWORD)lockRec->ownerThread == GetCurrentThreadId()) {
+        if ((DWORD)lockRec->owningThread == GetCurrentThreadId()) {
             if ((long)lockRec->lockCount == 1) {
-                lockRec->ownerThread = 0;
+                lockRec->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
             } else {

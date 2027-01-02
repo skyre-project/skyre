@@ -68,15 +68,6 @@ struct Struct_140155640_x {
 }
 
 namespace {
-// Struct_140155440_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140155440_unk10 {
-    unsigned char _pad_0[0x78];
-    unsigned int associatedSkill;  // 78  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140155440_unk10) == 0x7C, "Struct_140155440_unk10 layout");
-}
-
-namespace {
 // Struct_140155640_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140155640_obj {
     unsigned char _pad_0[0x6B];
@@ -278,7 +269,7 @@ unsigned SpellItem::GetAssociatedSkill() {
         // costliest effect, then its associated actor value
         Struct_140155440* costliestEffect = (Struct_140155440*)this->GetCostliestEffectItem(5, 0);  // src: GUESS (medium)
         if (costliestEffect)
-            return ((Struct_140155440_unk10*)costliestEffect->unk10)->associatedSkill;
+            return ((EffectSetting*)costliestEffect->unk10)->data.associatedSkill;
     }
     return 0xFFFFFFFFu;
 }

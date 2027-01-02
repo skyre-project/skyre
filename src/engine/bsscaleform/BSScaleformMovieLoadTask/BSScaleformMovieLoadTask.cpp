@@ -65,7 +65,6 @@ extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14117f4b0  name: BSScaleformMovieLoadTask::BSScaleformMovieLoadTask  // src: GUESS (confidence: high) (placement-new wrapper constructing BSScaleformMovieLoadTask with base task init and movie-name retai)
-// sub_14117f4b0: BSScaleformMovieLoadTask constructor
 void* BSScaleformMovieLoadTask::Construct(char* movieName /* src: GUESS (low) */, void* loader /* src: GUESS (low) */, void* userData /* src: GUESS (low) */, int32_t loadFlags /* src: GUESS (low) */, float priority /* src: GUESS (low) */) {
     SKD_FN(14117f4b0);
     __assume(this != nullptr);
@@ -73,7 +72,6 @@ void* BSScaleformMovieLoadTask::Construct(char* movieName /* src: GUESS (low) */
 }
 
 // sub_14117f570  name: BSScaleformMovieLoadTask::~BSScaleformMovieLoadTask  // src: GUESS (confidence: high) (resets vtable to the class's, releases the +0x18 handle, then tail-calls the base destructor)
-// BSScaleformMovieLoadTask-style dtor: set vtable, release +0x18 member if set, tail-call base dtor.
 void** BSScaleformMovieLoadTask::Destruct() noexcept {
     SKD_FN(14117f570);
     (*(void**)this) = BSScaleformMovieLoadTask_vftable;
@@ -91,7 +89,7 @@ unsigned int BSScaleformMovieLoadTask::Run_14117f5b0() {
 }
 
 // sub_14117f600  name: BSScaleformMovieLoadTask::`scalar deleting destructor'  // src: LE_MAP (??_GBSScaleformMovieLoadTask@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScaleformMovieLoadTask)
-// Scalar deleting dtor for BSScaleformMovieLoadTask: release member, base dtor, optional sized delete(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSScaleformMovieLoadTask* BSScaleformMovieLoadTask::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14117f600);
     (*(void**)this) = BSScaleformMovieLoadTask_vftable;

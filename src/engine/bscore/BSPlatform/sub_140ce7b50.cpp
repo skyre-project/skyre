@@ -21,6 +21,6 @@ static_assert(sizeof(Struct_140ce7b50_value) == 0x10, "Struct_140ce7b50_value la
 extern "C" void sub_140ce7b50(Struct_140ce7b50_value* target /* src: GUESS (high) */, long long v /* src: GUESS (high) */) {
     const int value = (int)v;
     target->value = value;
-    const int shown = (value == -1) ? 0 : value;
+    const int shown = value != -1 ? value : 0;
     FormatString_27190(target->text, &str_D_2, shown);
 }

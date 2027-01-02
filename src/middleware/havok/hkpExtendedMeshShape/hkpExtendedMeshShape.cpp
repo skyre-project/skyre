@@ -1,19 +1,12 @@
 // hkpExtendedMeshShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpExtendedMeshShape.h
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpExtendedMeshShape__TrianglesSubpart.h"
 #include "types/hkpExtendedMeshShape.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c57830_v9: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c57830_v9 {
-    unsigned char _pad_0[0x4C];
-    int triangleOffset;  // 4C  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_hkpExtendedMeshShape_trianglesSubparts_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -22,24 +15,6 @@ struct Struct_hkpExtendedMeshShape_trianglesSubparts_data_el {
     int unk4C;                          // 4C
     unsigned char _pad_50[0x50];        // 50
 };
-}
-
-namespace {
-// Struct_140c57980_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c57980_base {
-    unsigned char _pad_0[0x4C];
-    int triangleOffset;  // 4C  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c56dc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c56dc0_this {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* hkpExtendedMeshShapeVtbl;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c56dc0_this) == 0x28, "Struct_140c56dc0_this layout");
 }
 
 namespace {
@@ -84,8 +59,8 @@ extern "C" __m128 DAT_141864da0;
 char* hkpExtendedMeshShape::ctor(float value /* src: GUESS (low) */, int subpartBits /* src: GUESS (medium) */) {
     SKD_FN(140c56dc0);
     hkpShapeCollection_ctor((char*)this, (char*)0xE, (char*)1);
-    ((Struct_140c56dc0_this*)this)->vtbl = (void*)hkpExtendedMeshShape_vftable;
-    ((Struct_140c56dc0_this*)this)->hkpExtendedMeshShapeVtbl = (void*)hkpExtendedMeshShape_vftable_20;
+    *(void**)this = (void*)hkpExtendedMeshShape_vftable;
+    *(void**)&static_cast<hkpShapeContainer&>(*this) = (void*)hkpExtendedMeshShape_vftable_20;
     this->embeddedTrianglesSubpart.materialBase = 0;
     this->embeddedTrianglesSubpart.materialIndexBase = 0;
     this->embeddedTrianglesSubpart.flipAlternateTriangles = 0;
@@ -127,7 +102,7 @@ void hkpExtendedMeshShape::setWeldingInfo(int a2, short weldInfo /* src: GUESS (
             long long data = (long long)this->trianglesSubparts.data;
             long long subpartByte = 0;
             do {
-                ((Struct_140c57830_v9*)((char*)subpartByte + data))->triangleOffset = size;
+                ((hkpExtendedMeshShape__TrianglesSubpart*)((char*)subpartByte + data))->triangleOffset = size;
                 subpartByte += 0xA0;
                 data = (long long)this->trianglesSubparts.data;
                 ++index;
@@ -175,7 +150,7 @@ void hkpExtendedMeshShape::initWeldingInfo(int newType /* src: GUESS (medium) */
             int64_t off = 0;
             do {
                 char* base = (char*)this->trianglesSubparts.data;
-                ((Struct_140c57980_base*)((char*)base + off))->triangleOffset = total;
+                ((hkpExtendedMeshShape__TrianglesSubpart*)((char*)base + off))->triangleOffset = total;
                 off += 0xA0;
                 base = (char*)this->trianglesSubparts.data;
                 ++i;

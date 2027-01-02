@@ -15,7 +15,7 @@ extern "C" long long DAT_14219e588;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 
 // sub_14017d590  name: ExtraPoison::~ExtraPoison  // src: COMMONLIB (vtable slot 0x0: ~ExtraPoison() override = default)
-// sub_14017d590: calls sub_140184b00; if (a2 & 1) calls sub_1415a743c(a1, 0x20); returns a1.
+// sub_14017d590: Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraPoison* ExtraPoison::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017d590);
     this->Destruct();  // src: GUESS (low)

@@ -1,17 +1,10 @@
 // ActiveTriggers: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ActiveTriggers.h
 #include "types/ActiveTriggers.h"
+#include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "skd_ints.h"
-namespace {
-// Struct_1404065b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404065b0_p {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1404065b0_p) == 0x18, "Struct_1404065b0_p layout");
-}
 namespace {
 // Struct_1404065b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404065b0_self {
@@ -63,7 +56,7 @@ bool ActiveTriggers::ContactEvent(void* self__p, unsigned* handle /* src: GUESS 
     {
         RefGuard innerGuard;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&formId, &innerGuard.p);
-        handleFormId = ((Struct_1404065b0_p*)innerGuard.p)->formID;
+        handleFormId = ((TESObjectREFR*)innerGuard.p)->formID;
         innerGuard.ReleaseUnchecked();
         innerGuard.p = nullptr;
     }

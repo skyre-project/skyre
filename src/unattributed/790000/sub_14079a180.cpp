@@ -1,17 +1,8 @@
 // name: ReleaseRefCountedArrayEntries  // src: GUESS (confidence: medium) (loops over count at +0x18 decrementing refcounts at entry+8, releases last owner via vtable, then cl)
 // Releases the refcounted pointer array at a1+8 (count at a1+0x18), clears it, then tail-calls sub_140ce0ca0.
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_14079a180_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14079a180_entry {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14079a180_entry) == 0x10, "Struct_14079a180_entry layout");
-}
 
 namespace {
 // Struct_14079a180_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,7 +25,7 @@ extern "C" void sub_14079a180(Struct_14079a180_self* self /* src: GUESS (medium)
         if (*count) {
             unsigned int remaining = *count;  // src: GUESS (high) loop counter over the element count
             do {
-                Struct_14079a180_entry* entry = (Struct_14079a180_entry*)*entries;  // src: GUESS (medium) current refcounted element
+                CountedObject* entry = (CountedObject*)*entries;  // src: GUESS (medium) current refcounted element
                 // Drop one reference; the last owner releases through the object's vtable slot 0.
                 if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
                     ((PolymorphicObject*)entry)->DeletingDtor(1);

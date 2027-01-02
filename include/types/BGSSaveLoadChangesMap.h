@@ -14,9 +14,9 @@ struct BGSSaveLoadChangesMap {
     SKD_METHOD void AddChangeFlags(int key /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */); // sub_140613570
     SKD_METHOD void SetChangeFlags(unsigned key /* src: GUESS (medium) */, unsigned value /* src: GUESS (low) */); // sub_1406136a0
     SKD_METHOD char RemoveChanges(int key /* src: GUESS (medium) (passed by address as lookup key) */); // sub_140613850
-    SKD_METHOD unsigned* GetChangeFlags(unsigned* out /* src: GUESS (high) */, unsigned key /* src: GUESS (high) */); // sub_140613330
-    SKD_METHOD bool CheckChangeFlags(unsigned key /* src: GUESS (medium) */, int flagMask /* src: GUESS (medium) */); // sub_140613400
-    SKD_METHOD unsigned long long* GetChangeBuffer(unsigned long long* outValue /* src: GUESS (medium) */, unsigned key /* src: GUESS (high) */); // sub_1406134a0
+    __declspec(noinline) unsigned* GetChangeFlags(unsigned* out /* src: GUESS (high) */, unsigned key /* src: GUESS (high) */); // sub_140613330
+    __declspec(noinline) bool CheckChangeFlags(unsigned key /* src: GUESS (medium) */, int flagMask /* src: GUESS (medium) */); // sub_140613400
+    __declspec(noinline) unsigned long long* GetChangeBuffer(unsigned long long* outValue /* src: GUESS (medium) */, unsigned key /* src: GUESS (high) */); // sub_1406134a0
     SKD_METHOD unsigned char RemoveChangeFlags(unsigned key /* src: GUESS (high) */, int mask /* src: GUESS (medium) */); // sub_140613900
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

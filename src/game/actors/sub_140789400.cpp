@@ -1,18 +1,12 @@
 // name: Actor::CleanupAndReleaseRef  // src: GUESS (confidence: low) (resolves handle to Actor, conditional head-track/ragdoll cleanup, then decrements refcount and relea)
 // sub_140789400: resolve handle, conditional vcall cleanup, then refcount release of sub-object at +0x20.
 #include "types/NiRefObject.h"
+#include "types/NiAVObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_140789400_Get3D2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140789400_Get3D2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-}
 struct Actor;
 
 namespace {
@@ -51,7 +45,7 @@ extern "C" unsigned sub_140789400(int handle /* src: GUESS (medium) */) {
     char inRagdoll = Actor_ShouldBeRagdolled((Actor*)actor);  // src: GUESS (medium)
     // Object-side cleanup only when the bound object is not in a special state (flag 0x100000 on its sub-record).
     if (((TESObjectREFR*)actor)->Get3D2() != nullptr &&
-        ((((Struct_140789400_Get3D2*)(((TESObjectREFR*)actor)->Get3D2()))->flags) & 0x100000) == 0) {
+        ((((TESObjectREFR*)actor)->Get3D2()->flags) & 0x100000) == 0) {
         if ((actor->lifeState & 0x3c000) == 0 && !inRagdoll)
             FootIKUtils_ApplyFootIKErrorFeedback(actor);
         sub_140687590((Actor*)actor);

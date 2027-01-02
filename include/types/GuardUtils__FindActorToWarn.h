@@ -20,7 +20,7 @@ struct GuardUtils__FindActorToWarn {
     uint64_t actor;                           // 08  std::uint64_t  // src: FO4_PDB (confidence: medium) GuardUtils::FindActorToWarn::rActor (old: unk08)
     uint64_t quest;                           // 10  std::uint64_t  // src: FO4_PDB (confidence: medium) GuardUtils::FindActorToWarn::pQuest (old: unk10)
     uint64_t unk18;                           // 18  std::uint64_t
-    void* currentGuard;                       // 20  // src: GUESS (confidence: low) (reference a candidate has to be closer than to be taken)
+    Actor* currentGuard;                      // 20  // src: GUESS (confidence: low) (reference a candidate has to be closer than to be taken)  // type src: FO4_PDB
     uint64_t suspiciousOf;                    // 28  std::uint64_t  // src: FO4_PDB (confidence: high) GuardUtils::FindActorToWarn::pSuspiciousOf (old: unk28)
     uint8_t unk30;                            // 30  std::uint8_t
     unsigned char _pad_31[0x7];

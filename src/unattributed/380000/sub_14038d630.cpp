@@ -2,6 +2,7 @@
 // Assignment ActorValue perk entry handler
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/TESForm.h"
 
 namespace {
 // Struct_14038d630_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -10,15 +11,6 @@ struct Struct_14038d630_unk00 {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14038d630_unk00) == 0x10, "Struct_14038d630_unk00 layout");
-}
-
-namespace {
-// Struct_14038d630_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14038d630_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14038d630_target) == 0x1B, "Struct_14038d630_target layout");
 }
 
 namespace {
@@ -33,7 +25,7 @@ static_assert(sizeof(Struct_14038d630_entry) == 0x10, "Struct_14038d630_entry la
 
 extern "C" uint32_t DAT_14209a1f0;
 
-extern "C" void sub_14038d630(Struct_14038d630_target* target /* src: GUESS (low) */, int flag /* src: GUESS (medium) */, uint8_t count /* src: GUESS (medium) */, float** values /* src: GUESS (medium) */, Struct_14038d630_entry* entry /* src: GUESS (low) */) {
+extern "C" void sub_14038d630(TESForm* target /* src: GUESS (low) */, int flag /* src: GUESS (medium) */, uint8_t count /* src: GUESS (medium) */, float** values /* src: GUESS (medium) */, Struct_14038d630_entry* entry /* src: GUESS (low) */) {
     // bail unless the flag is clear and the expected count matches the global
     if (flag != 0 || BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount != count)
         return;

@@ -1,6 +1,7 @@
 // name: ResolveFixedStringLookups  // src: GUESS (confidence: low) (two guarded lookups via FixedStrings singleton offsets 0x3e0/0x3e8, then interlocked release of refO)
 #include "polymorphic_object.h"
 #include "types/NiObjectNET.h"
+#include "engine_views.h"
 #include "types/FixedStrings.h"
 #include <intrin.h>
 
@@ -11,16 +12,6 @@ struct Struct_1407c7130_owner {
     unsigned char responseMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c7130_owner) == 0x10, "Struct_1407c7130_owner layout");
-}
-
-namespace {
-// Struct_1407c7130_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407c7130_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1407c7130_refObj) == 0x10, "Struct_1407c7130_refObj layout");
 }
 
 // Opaque_1407c7130_owner: an object the code only passes on; src: SHAPE (class not known)
@@ -40,7 +31,7 @@ extern "C" char BSTHashMap_Insert_b8910(void*, void*, void*, void*);  // 1406b89
 extern "C" void* sub_1407c7130(void* unusedArg /* src: GUESS (high) */, Opaque_1407c7130_owner* owner /* src: GUESS (medium) */) {
     (void)unusedArg;
     void* lookupArgs[3];  // src: GUESS (medium) (args for the guarded lookup)
-    Struct_1407c7130_refObj* refObj;  // src: GUESS (medium) (refcounted out-ptr, _refCount at +8)
+    CountedObject* refObj;  // src: GUESS (medium) (refcounted out-ptr, _refCount at +8)
     Opaque_1407c7130_tmp1* tmp1;  // src: GUESS (low) (scratch out-param)
     Opaque_1407c7130_tmp2* tmp2;  // src: GUESS (low) (scratch out-param)
     FixedStrings* singleton;  // src: GUESS (medium) (FixedStrings-style singleton base)

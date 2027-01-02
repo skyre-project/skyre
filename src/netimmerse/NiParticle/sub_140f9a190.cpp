@@ -1,16 +1,8 @@
 // name: NiPointerList_Append  // src: GUESS (confidence: medium) (allocates a 0x18 node, swaps in a refcounted pointer, appends at list tail and bumps count; callers )
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140f9a190_refVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f9a190_refVal {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f9a190_refVal) == 0xC, "Struct_140f9a190_refVal layout");
-}
 
 namespace {
 // Struct_140f9a190_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,7 +41,7 @@ extern "C" void* sub_140f9a190(clib::NiTPointerList* list /* src: GUESS (medium)
         node = 0;
     }
     NiRefObject* oldRef = (NiRefObject*)node->element;  // src: GUESS (medium)
-    Struct_140f9a190_refVal* refVal = (Struct_140f9a190_refVal*)newRef->refVal;  // src: GUESS (medium)
+    CountedObject* refVal = (CountedObject*)newRef->refVal;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)refVal) {
         // take the new reference before releasing the old one
         if (refVal)

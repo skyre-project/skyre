@@ -1,6 +1,7 @@
 // name: BSShaderProperty_CollectRenderPasses  // src: GUESS (confidence: low) (shared helper called by three GetRenderPasses overrides; fills out[] with passes from table, ctx lis)
 // Collects candidate object pointers into a2 (count in a3 limit), tracks *a4 hits, returns final count.
 #include "types/BSLight.h"
+#include "types/NiLight.h"
 #include "types/BSShadowLight.h"
 #include "types/BSShaderProperty.h"
 #include "types/ShadowSceneNode.h"
@@ -14,19 +15,10 @@ struct BSShadowLight;
 struct ShadowSceneNode;
 
 namespace {
-// Struct_141569550_entry_unk48: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141569550_entry::unk48; class not known)
-struct Struct_141569550_entry_unk48 {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (low) (field of NiLight)
-};
-static_assert(sizeof(Struct_141569550_entry_unk48) == 0xF5, "Struct_141569550_entry_unk48 layout");
-}
-
-namespace {
 // Struct_141569550_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141569550_entry {
     unsigned char _pad_0[0x48];
-    Struct_141569550_entry_unk48* unk48;  // 48
+    NiLight* unk48;  // 48
     unsigned char _pad_50[0xC];
     int unk5C;  // 5C
 };
@@ -134,7 +126,7 @@ LABEL_25:
             if (count >= limit)
                 break;
             entry = (BSLight*)((char**)(ctx->lightList))[entryIndex];
-            if (!entry || ((int)entry->frustrumCull != 0xFF && (((Struct_141569550_entry_unk48*)entry->light)->flags & 1) == 0)) {
+            if (!entry || ((int)entry->frustrumCull != 0xFF && ((*(unsigned char*)&entry->light->flags) & 1) == 0)) {
                 newSlot2 = count++;
                 outPtr[newSlot2] = entry;
             }

@@ -1,6 +1,7 @@
 // CombatPathRequestFlyingAttack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathRequestFlyingAttack.h
 #include "types/CombatPathRequestFlyingAttack.h"
+#include "engine_views.h"
 #include "types/BGSLoadGameBuffer.h"
 #include <intrin.h>
 #include "polymorphic_object.h"
@@ -18,14 +19,6 @@ struct Struct_1408db740_unk00 {
     Struct_1408db740_refObj* unk118;  // 118
 };
 static_assert(sizeof(Struct_1408db740_unk00) == 0x120, "Struct_1408db740_unk00 layout");
-}
-namespace {
-// Struct_1408db740_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408db740_refObj_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408db740_refObj_2) == 0x10, "Struct_1408db740_refObj_2 layout");
 }
 namespace {
 // Struct_1408db740_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -64,13 +57,13 @@ long long CombatPathRequestFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameB
 void CombatPathRequestFlyingAttack::SetupRequest(void* src__p) {
     SKD_FN(1408db740);
     Struct_1408db740_src* src /* src: GUESS (low) */ = (Struct_1408db740_src*)src__p;
-    Struct_1408db740_refObj* refObj = ((Struct_1408db740_unk00*)this->unk00)->unk118;  // src: GUESS (medium)
+    Struct_1408db740_refObj* refObj = ((Struct_1408db740_unk00*)this->request)->unk118;  // src: GUESS (medium)
     if (refObj)
-        _InterlockedIncrement((volatile long*)((Struct_1408db740_refObj_2*)refObj)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)refObj)->refCount);
     refObj->actor = src->actor;
     refObj->unk128 = 0x46;
     refObj->unk12C = this->unk08;
     // Drop the temporary reference; the last release calls the object's slot 0 (destructor).
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408db740_refObj_2*)refObj)->refCount, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)refObj)->refCount, -1) == 1)
         ((PolymorphicObject*)((char*)refObj))->DeletingDtor(1);
 }

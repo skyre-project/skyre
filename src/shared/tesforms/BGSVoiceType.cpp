@@ -14,7 +14,6 @@ extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" bool BSString_Set_0d710(void*, const char*, unsigned int);  // 14010d710
 
 // sub_1403aeb50  name: BGSVoiceType::BGSVoiceType  // src: FO4_PDB (BGSVoiceType::BGSVoiceType, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.869), agrees with candidate rank 1)
-// sub_1403aeb50: BGSVoiceType constructor (base ctor, vptr, field init, returns this)
 long long* BGSVoiceType::Construct() {
     SKD_FN(1403aeb50);
     // run base-class constructor first
@@ -81,7 +80,7 @@ bool BGSVoiceType::Load(TESFile* mod) {
 }
 
 // sub_1403aedb0  name: BGSVoiceType::~BGSVoiceType  // src: COMMONLIB (vtable slot 0x0: ~BGSVoiceType() override)
-// sub_1403aedb0: BGSVoiceType scalar deleting destructor (vtable set, base/member dtors, optional free of 0x38 bytes)
+// sub_1403aedb0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSVoiceType* BGSVoiceType::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(1403aedb0);
     *(void**)this = BGSVoiceType_vftable;

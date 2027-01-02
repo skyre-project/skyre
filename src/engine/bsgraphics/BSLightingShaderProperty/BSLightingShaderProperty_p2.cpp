@@ -28,7 +28,8 @@
 #include "types/BSRenderPass.h"
 #include "types/NiAlphaProperty.h"
 #include "types/Struct_14151a160.h"
-#include "array_allocator_functor.h"
+#include "bst_array.h"
+#include "types/_nested.h"
 extern "C" void BSLightingShader_ReleaseTechnique(void* mgr, unsigned int flags);  // 14154acd0
 extern "C" void* DAT_143436400;
 extern "C" __int64 BSTHashMap_u32_u32_IncrementCount(__int64 self, unsigned int id);  // 1414e8390
@@ -50,14 +51,6 @@ extern "C" char DAT_1420d6c28[];
 extern "C" char DAT_1420d6c40[];
 extern "C" char DAT_1420d6c58[];
 extern "C" char DAT_1420d6ca0[];
-namespace {
-// Struct_141519430_matBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141519430_matBytes {
-    unsigned char _pad_0[0x38];
-    unsigned char specularColor[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSLightingShaderMaterialBase)
-};
-static_assert(sizeof(Struct_141519430_matBytes) == 0x40, "Struct_141519430_matBytes layout");
-}
 namespace {
 // Struct_141519430_ancestor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141519430_ancestor {
@@ -103,29 +96,10 @@ struct Struct_14151c2c0_vec {
 };
 static_assert(sizeof(Struct_14151c2c0_vec) == 0xC, "Struct_14151c2c0_vec layout");
 }
-extern "C" char DAT_1417e16e8[];
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
-namespace {
-// the allocator functor retail builds: {vtable, array} (HeapAF from array_allocator_functor.h is an invented C++ class --
-// a compiler vtable with empty Alloc/Free -- so the grow callee never allocated)
-struct RetailAF {
-    void* vt;
-    void* arr;
-};
-}
 extern "C" float* DAT_1433d49e8;
 extern "C" int DAT_1433d49f0;
 extern "C" unsigned DAT_1433d49f8;
 struct BSShaderLightData;
-namespace {
-// Struct_14151c3b0_renderPass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14151c3b0_renderPass {
-    unsigned char _pad_0[0x20];
-    unsigned char shadowLightCount;  // 20  src: GUESS (medium)
-    unsigned char _pad_21[0x7];
-};
-static_assert(sizeof(Struct_14151c3b0_renderPass) == 0x28, "Struct_14151c3b0_renderPass layout");
-}
 extern "C" unsigned int BSShaderLightData_CountShadowLights(BSShaderLightData* a, void* b);  // 141569380
 extern "C" long long BSLightingShaderProperty_AddTechniqueBase(BSLightingShaderProperty* self, int flags);  // 14151d030
 
@@ -276,9 +250,9 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry* geom /* src: GU
         shaderFlags = self->flags;
     }
     if (has(shaderFlags, 1)) {
-        Struct_141519430_matBytes* matBytes = (Struct_141519430_matBytes*)self->material;  // src: GUESS (low)
-        Pt c = *(Pt*)matBytes->specularColor;
-        if (c * ((BSLightingShaderMaterialBase*)matBytes)->specularColorScale == *(Pt*)NiColor_BLACK) self->SetFlags(0, false);
+        BSLightingShaderMaterialBase* matBytes = (BSLightingShaderMaterialBase*)self->material;  // src: GUESS (low)
+        Pt c = *(Pt*)&matBytes->specularColor;
+        if (c * matBytes->specularColorScale == *(Pt*)NiColor_BLACK) self->SetFlags(0, false);
     }
 }
 
@@ -381,13 +355,7 @@ unsigned long long BSLightingShaderProperty::AddToDebugTintTable(void* vec__p) {
         matchIndex = eq ? i : 0xffffffff;
     }
     if (matchIndex == 0xffffffff) {
-        unsigned newIndex = BSTArrayBase_AddUninitialized(&g_CleanupStaticInitGlobals_BSTArrayBase, AddrOf(RetailAF{BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)(&g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator)}), g_BSLightingShaderProperty_AddToDebugTintTable_int, 0xc);  // src: GUESS (medium)
-        char* base = (char*)g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator;  // src: GUESS (medium)
-        matchIndex = newIndex;
-        if (newIndex != 0xffffffff) {
-            *(long long*)(base + (unsigned long long)newIndex * 0xc) = *(long long*)vec;
-            *(float*)(base + 8 + (unsigned long long)newIndex * 0xc) = vec->blue;
-        }
+        matchIndex = ((bst_array::HeapArray<clib::NiColor>*)&g_BSLightingShaderProperty_AddToDebugTintTable_BSTArrayHeapAllocator)->Append(*(const clib::NiColor*)vec);
     }
     return matchIndex;  // src: GUESS (low)
 }
@@ -409,7 +377,7 @@ char BSLightingShaderProperty::NeedsLightingUpdate() {
     SKD_FN(14151c3b0);
     BSShaderProperty* self = (BSShaderProperty*)this;
     int lightResult = BSShaderLightData_CountShadowLights((BSShaderLightData*)self->lightData, self);  // src: GUESS (medium)
-    Struct_14151c3b0_renderPass* renderPass = (Struct_14151c3b0_renderPass*)*(char**)&self->renderPassList.head;  // src: GUESS (low) first qword of renderPassList
+    BSRenderPass* renderPass = (BSRenderPass*)*(char**)&self->renderPassList.head;  // src: GUESS (low) first qword of renderPassList
     bool mismatch = false;  // src: GUESS (medium)
     if (renderPass)
         mismatch = (renderPass->shadowLightCount != lightResult);

@@ -10,7 +10,7 @@ extern "C" char DAT_141a0ba18[];
 extern "C" char DAT_141a0a640[];
 
 extern "C" long long hkClass_ctor(void* a, const char* name, void* desc, int size,
-                                   void* a5, void* a6, void* a7, unsigned a8,
+                                   void* a5, int a6, void* a7, unsigned a8,
                                    void* a9, unsigned a10, void* a11, void* a12,
                                    unsigned a13, unsigned a14);
 

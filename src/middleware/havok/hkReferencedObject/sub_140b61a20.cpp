@@ -1,5 +1,6 @@
 // name: hkpWorldOperationUtil::removeAttachedConstraints  // src: HAVOK_SDK (called from a matched function 0.740, 6 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpWorldOperationUtil::removeAttachedConstraints(hkpEntity *,hkArray<hkpConstraintInstance *,hkContainerHeapAllocator> &))
 // Takes all constraints of the body out of the world. They are put into the list, each with a reference, so that they can be added again.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_object.h"
 #include "types/hkpEntity.h"
 

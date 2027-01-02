@@ -1,6 +1,9 @@
 // name: GFxSprite::GetMember  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.667, 13 matched callees agree; declared bool GFxSprite::GetMember(GASEnvironment *,GASStringContext *,GASString const &,GASValue *))
 // sub_140d61380: Scaleform GFx member/property getter for movie clip / display object
 #include "types/GASValue.h"
+#include "types/GFxASCharacter__GeomDataType.h"
+#include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GASObject.h"
 #include "types/GRefCountBaseGC_323.h"
 #include "types/GASMovieClipObject.h"
@@ -29,17 +32,6 @@ struct Struct_140d61380_p0 {
 }
 
 namespace {
-// Struct_140d61380_unkF0_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d61380_unkF0_2 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-    unsigned char _pad_500[0x20];
-    char* heap;  // 520  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d61380_unkF0_2) == 0x528, "Struct_140d61380_unkF0_2 layout");
-}
-
-namespace {
 // Struct_140d61380_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d61380_unkF0 {
     unsigned char _pad_0[0x280];
@@ -51,34 +43,12 @@ static_assert(sizeof(Struct_140d61380_unkF0) == 0x528, "Struct_140d61380_unkF0 l
 }
 
 namespace {
-// Struct_140d61380_res: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d61380_res {
-    unsigned char _pad_0[0x38];
-    double z;                       // 38  src: GUESS (medium)
-    double zScale;                       // 40  src: GUESS (medium)
-    double xRotation;                       // 48  src: GUESS (medium)
-    double yRotation;                       // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d61380_res) == 0x58, "Struct_140d61380_res layout");
-}
-
-namespace {
 // Struct_140d61380_p318_2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d61380_p318_2 {
     unsigned char _pad_0[0x30];
     void* proto;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61380_p318_2) == 0x38, "Struct_140d61380_p318_2 layout");
-}
-
-namespace {
-// Struct_140d61380_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d61380_s {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d61380_s) == 0x18, "Struct_140d61380_s layout");
 }
 
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
@@ -199,7 +169,7 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         switch (prop) {
         case 0x23: {
             GASEnvironment* r0 = (GASEnvironment*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
-            char* heap = ((Struct_140d61380_unkF0_2*)r0->StringContext_pContext)->heap;
+            char* heap = (char *)r0->StringContext_pContext->pHeap;
             void** mem = (*(void** (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x90, 0);
             char* obj;
             if (mem) {
@@ -216,15 +186,15 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
             if (pcharacter->Level < 0)
                 break;
             GASEnvironment* r0 = (GASEnvironment*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
-            char* pool = ((Struct_140d61380_unkF0_2*)r0->StringContext_pContext)->stringManager;
-            Struct_140d61380_s* s = (Struct_140d61380_s*)GASStringManager_CreateConstStringNode(pool, "WIN 8,0,0,0", 0xb, 0);
-            ++s->refCount;
+            char* pool = (char *)r0->StringContext_pContext->StringManager;
+            GASStringNode* s = (GASStringNode*)GASStringManager_CreateConstStringNode(pool, "WIN 8,0,0,0", 0xb, 0);
+            ++s->RefCount;
             if (resultSlot->T >= 5u)
                 GASValue_DropRefs(resultSlot);
             resultSlot->T = 5;
             resultSlot->payload = s;
-            int rc = s->refCount;
-            s->refCount = rc;
+            int rc = s->RefCount;
+            s->RefCount = rc;
             if (!rc)
                 GASStringNode_ReleaseNode((Obj*)s);
             return true;
@@ -262,26 +232,26 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         }
         case 0x6c: {
             InitStackBlock(blk);
-            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)resultSlot, res->z);
+            GFxASCharacter__GeomDataType* res = (GFxASCharacter__GeomDataType*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
+            GASValue_SetNumber((unsigned char*)resultSlot, (*(double*)&res->Z));
             return true;
         }
         case 0x6d: {
             InitStackBlock(blk);
-            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)resultSlot, res->zScale);
+            GFxASCharacter__GeomDataType* res = (GFxASCharacter__GeomDataType*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
+            GASValue_SetNumber((unsigned char*)resultSlot, (*(double*)&res->ZScale));
             return true;
         }
         case 0x6e: {
             InitStackBlock(blk);
-            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)resultSlot, res->xRotation);
+            GFxASCharacter__GeomDataType* res = (GFxASCharacter__GeomDataType*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
+            GASValue_SetNumber((unsigned char*)resultSlot, (*(double*)&res->XRotation));
             return true;
         }
         case 0x6f: {
             InitStackBlock(blk);
-            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)resultSlot, res->yRotation);
+            GFxASCharacter__GeomDataType* res = (GFxASCharacter__GeomDataType*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
+            GASValue_SetNumber((unsigned char*)resultSlot, (*(double*)&res->YRotation));
             return true;
         }
         default:

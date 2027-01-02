@@ -112,7 +112,7 @@ struct PfoObj {
 }
 
 // sub_140459120  name: BGSProcedureTreeSimultaneous::`scalar deleting destructor'  // src: FO4_PDB (order: between 1404590c0 and 140459160; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 85, here 52)
-// sub_140459120: calls sub_14048a880(); if (a2 & 1) sub_1415a743c(a1, 0x40); returns a1.
+// sub_140459120: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureTreeSimultaneous* BGSProcedureTreeSimultaneous::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140459120);
     BGSProcedureTreeBranch_dtor(this);

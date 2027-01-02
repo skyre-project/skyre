@@ -24,13 +24,6 @@ static_assert(sizeof(Struct_140d67b60_arrObj) == 0x95, "Struct_140d67b60_arrObj 
 // Opaque_140d67b60_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d67b60_data;
 namespace {
-// Struct_140d67b60_sepStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d67b60_sepStr {
-    void* chars;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d67b60_sepStr) == 0x8, "Struct_140d67b60_sepStr layout");
-}
-namespace {
 struct Obj {
     const char* pData;
     uint64_t pad08;
@@ -49,14 +42,6 @@ extern "C" void GASFnCall_ThisPtrError(void* a, const void* b, int aw3, int aw4)
 extern "C" long long* GASValue_ToStringImpl(void* v, void* out, GASEnvironment* ctx, int base, char noMeta);
 extern "C" void GASArrayObject_JoinToString(const void* self, void* environment, GStringBuffer* buffer, const char* separator);
 struct GASFnCall;
-namespace {
-// Struct_140d693f0_env: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d693f0_env {
-    unsigned char _pad_0[0xF0];
-    char* strContext;  // F0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d693f0_env) == 0xF8, "Struct_140d693f0_env layout");
-}
 namespace {
 // Struct_140d693f0_strCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d693f0_strCtx {
@@ -184,10 +169,10 @@ void GASArrayObject::GAS_ArrayJoin() {
     if ((unsigned int)fnCall->NArgs == 0) {
         GASArrayObject_JoinToString(arrObj, (void*)envVal, (GStringBuffer*)buf, ",");
     } else {
-        Struct_140d67b60_sepStr* sepStr = 0;
+        GASEnvironment* sepStr = 0;
         char* firstArg = GASFnCall_Arg(fnCall, 0);
         GASValue_ToStringImpl(firstArg, &sepStr, (GASEnvironment*)envVal, -1, 0);
-        GASArrayObject_JoinToString(arrObj, fnCall->Env, (GStringBuffer*)buf, (const char*)sepStr->chars);
+        GASArrayObject_JoinToString(arrObj, fnCall->Env, (GStringBuffer*)buf, (const char*)sepStr->vtbl);
         Obj* s = (Obj*)sepStr;
         if (--s->refCount == 0) {
             GASStringNode_ReleaseNode(s);
@@ -235,8 +220,8 @@ void GASArrayObject::GAS_ArrayToString() {
     if (++arr->recursionDepth >= 255) {
         GFxLogBase_GFxLog_LogScriptError(arr->logContext + 0x18, "256 levels of recursion is reached\n");
         GASValue* retVal = fnCall->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> GASValue)
-        Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
-        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->strContext;
+        GASEnvironment* env = fnCall->Env;
+        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->StringContext_pContext;
         if (retVal->T >= 5u) {
             GASValue_DropRefs(retVal);
         }
@@ -246,8 +231,8 @@ void GASArrayObject::GAS_ArrayToString() {
         ++emptyStr->refCount;
     } else {
         Buffer buf;
-        Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
-        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->strContext;
+        GASEnvironment* env = fnCall->Env;
+        Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->StringContext_pContext;
         GStringBuffer_ctor_fcaa0((GStringBuffer*)&buf, (GMemoryHeap*)strCtx->heap);
         GASArrayObject_JoinToString(arr, fnCall->Env, (GStringBuffer*)&buf, ",");
 

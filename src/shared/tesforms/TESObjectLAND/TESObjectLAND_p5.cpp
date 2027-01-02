@@ -1,8 +1,10 @@
 // TESObjectLAND: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectLAND.h
 // Part 5: methods whose helper headers / declarations cannot share a translation unit with TESObjectLAND.cpp.
+#include <math.h>
 #include "mem_context.h"
 #include "types/TESObjectLAND.h"
+#include "types/NiNode.h"
 #include "types/BSGraphicsBufferPairRecord.h"
 #include "types/MemoryManager.h"
 #include "types/BSTriShape.h"
@@ -27,14 +29,6 @@ namespace {
 struct Struct_1402b4f70_this_hh {
     unsigned char _pad_0[0x1230];
     unsigned char textureWeights[0x8];  // 1230  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1402b4f70_this_hhh: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402b4f70_this_hhh {
-    unsigned char _pad_0[0x20];
-    unsigned char vertexHeights[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -200,19 +194,11 @@ inline unsigned short floatToHalf(float f) {
 }
 
 inline float fsqrt(float x) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
+    return sqrtf(x);
 }
 
 }
 // sub_1402b3c30: if (a1->flags & 8) dispatch child a1->arr[a2] through sub_140efee60 and call a4 on success
-namespace {
-// Struct_1402b3c30_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402b3c30_child {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402b3c30_child) == 0x120, "Struct_1402b3c30_child layout");
-}
 namespace {
 // TESObjectLAND: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESObjectLAND at the same offsets
@@ -284,7 +270,7 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
         float px = (float)(long long)(unsigned long long)(r << 7) + ox;
         P[i][0] = px;
         P[i][1] = (float)(long long)(unsigned long long)(q << 7) + oy;
-        *(unsigned*)&P[i][2] = ((unsigned*)((Struct_1402b4f70_this_hhh*)this)->vertexHeights)[(unsigned)(block * 0x121 + i)];
+        *(unsigned*)&P[i][2] = ((unsigned int*)&static_cast<TESChildCell&>(*this))[(unsigned)(block * 0x121 + i)];
         unsigned* uvsrc = *(unsigned**)pDefTextureBLOCK;
         UV[i][0] = uvsrc[2 * i];
         UV[i][1] = uvsrc[2 * i + 1];
@@ -468,8 +454,8 @@ long long TESObjectLAND::RunGeometryEnumBlock(int index /* src: GUESS (medium) *
     TESObjectLAND* self /* src: GUESS (medium) */ = (TESObjectLAND*)this;
     long long result = (long long)self;
     if (((*(char*)&self->data) & 8) != 0) {
-        Struct_1402b3c30_child* child = (Struct_1402b3c30_child*)((char**)self->loadedData)[(long long)index];  // src: GUESS (medium)
-        Struct_1402b3c30_target* target = (Struct_1402b3c30_target*)*(char**)(child->children);  // src: GUESS (medium)
+        NiNode* child = (NiNode*)((char**)self->loadedData)[(long long)index];  // src: GUESS (medium)
+        Struct_1402b3c30_target* target = (Struct_1402b3c30_target*)*(char**)(child->children.data);  // src: GUESS (medium)
         float sphere[4];  // src: GUESS (low) copied from target+0xe4..0xf0
         sphere[0] = target->boundCenterX;
         sphere[1] = target->boundCenterY;

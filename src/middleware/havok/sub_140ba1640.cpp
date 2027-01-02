@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ba1640: append resolved pointers from a2 into arrays a3/a4 (if absent), then dispatch helpers.
 #include "types/hkpCollidable.h"
+#include "types/hkpPhantomListener.h"
+#include "types/hkpEntityListener.h"
+#include "types/hkpCharacterProxy.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140ba1640_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba1640_a1 {
-    unsigned char _pad_0[0x10];
-    unsigned char entityListener[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char phantomListener[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ba1640_a1) == 0x20, "Struct_140ba1640_a1 layout");
-}
 
 namespace {
 // Struct_140ba1640_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -39,7 +32,7 @@ extern "C" void hkpEntity_addEntityListener(char* self, void* p);  // 140b4abb0
 extern "C" long long hkpPhantom_addPhantomListener(void* a, void* b);  // 140b6f5c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* collidable, ArrData* bodies, ArrData* phantoms) {
+extern "C" long long sub_140ba1640(hkpCharacterProxy* self, hkpCollidable* collidable, ArrData* bodies, ArrData* phantoms) {
     long long result = (unsigned char)(char)collidable->broadPhaseHandle.type;
     char* unk18 = 0;
     char* owner;
@@ -68,7 +61,7 @@ extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* col
         if (n == (int)(bodies->flags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, bodies, 8);
         bodies->data[bodies->count++] = owner;
-        hkpEntity_addEntityListener(owner, self ? (char*)&self->entityListener : 0);
+        hkpEntity_addEntityListener(owner, self ? (char*)&static_cast<hkpEntityListener&>(*self) : 0);
     after1:;
     }
     if (phantomPtr) {
@@ -87,7 +80,7 @@ extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* col
         if (n == (int)(phantoms->flags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, phantoms, 8);
         phantoms->data[phantoms->count++] = phantomPtr;
-        if (self) unk18 = (char*)&self->phantomListener;
+        if (self) unk18 = (char*)&static_cast<hkpPhantomListener&>(*self);
         return hkpPhantom_addPhantomListener(phantomPtr, unk18);
     }
     return result;

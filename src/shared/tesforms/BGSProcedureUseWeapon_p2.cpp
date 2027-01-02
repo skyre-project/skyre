@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureUseWeapon.cpp.
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "engine_views.h"
+#include "types/BGSAttackDataMap.h"
 #include "types/BGSLoadedReferenceCollection.h"
 #include "types/PackageTarget.h"
 #include "types/TESActorBase.h"
@@ -23,6 +25,7 @@
 #include "types/Actor.h"
 #include <intrin.h>
 #include "types/ActorEquipManager.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 #include "types/CombatUtilities.h"
 #include "types/Struct_1404740b0.h"
@@ -114,24 +117,6 @@ static_assert(sizeof(Struct_140491990_it_2) == 0x18, "Struct_140491990_it_2 layo
 }
 
 namespace {
-// Struct_140491990_item_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140491990_item_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140491990_item_2) == 0x10, "Struct_140491990_item_2 layout");
-}
-
-namespace {
-// Struct_140491990_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140491990_v {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140491990_v) == 0xC, "Struct_140491990_v layout");
-}
-
-namespace {
 // Struct_140491990_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140491990_r {
     unsigned char _pad_0[0x40];
@@ -158,17 +143,6 @@ struct Struct_140491990_it {
     char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140491990_it) == 0x18, "Struct_140491990_it layout");
-}
-
-namespace {
-// Struct_140491990_w: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140491990_w {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x182];
-    unsigned char animationType;  // 19D  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140491990_w) == 0x19E, "Struct_140491990_w layout");
 }
 
 namespace {
@@ -233,19 +207,6 @@ struct Struct_140491990_slot {
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140491990_slot) == 0x10, "Struct_140491990_slot layout");
-}
-namespace {
-// Struct_140491990_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140491990_list {
-    unsigned char _pad_0[0x8];
-    long refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x10];
-    unsigned int capacity;                 // 1C  src: GUESS (medium)
-    unsigned int freeCount;                 // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x14];
-    void* entries;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140491990_list) == 0x40, "Struct_140491990_list layout");
 }
 extern "C" char DAT_1420a0620[];
 extern "C" char DAT_1420a0650[];
@@ -392,8 +353,6 @@ inline float settingF(Struct_140491990_settingF_setting* setting) { return setti
 }
 // Opaque_1404918b0_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404918b0_creatorSlot;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 extern "C" char DAT_1431eca00[];
 extern "C" char DAT_1418d2620[];
 namespace {
@@ -401,14 +360,6 @@ struct FS {
     void* p;
     ~FS() { ((void (*)(void* fs))BSFixedString_Release)(this); }
 };
-}
-namespace {
-// Struct_140493670_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140493670_state {
-    unsigned char _pad_0[0x18];
-    char* travelExecState;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140493670_state) == 0x20, "Struct_140493670_state layout");
 }
 // Opaque_140493670_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140493670_mgr;
@@ -871,7 +822,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     hit = flag340;
     if (flag340) {
         if (!keepFiring) {
-            if ((int)(short)data->burstCount >= burstLimit) {
+            if ((int)data->burstCount >= burstLimit) {
                 BGSProcessContext_SetNodeSucceeded(procedureContext);
                 goto END;
             }
@@ -994,15 +945,15 @@ L10a6:
 
     // ---- 0x1102: attack
     {
-        Struct_140491990_w* w = (Struct_140491990_w*)weap;
+        TESObjectWEAP* w = weap;
         bool bow = false;
         void** e = (void**)proc->GetCurrentWeapon(0);
         if (e) {
-            w = (Struct_140491990_w*)*e;
+            w = (TESObjectWEAP*)*e;
             if (w && w->formType == 0x29 &&
-                (((unsigned char)(w->animationType - 7)) & 0xfd) == 0)
+                (((unsigned char)(w->weaponData.animationType - 7)) & 0xfd) == 0)
                 bow = true;
-        } else if (w && (((unsigned char)(w->animationType - 7)) & 0xfd) == 0) {
+        } else if (w && (((unsigned char)(w->weaponData.animationType - 7)) & 0xfd) == 0) {
             bow = true;
         }
         if (bow) {
@@ -1064,14 +1015,14 @@ L10a6:
         }
 
         // 0x13f4: weighted list of usable spells / shouts
-        Struct_140491990_list* list = (Struct_140491990_list*)((TESActorBase*)actor->data.objectReference)->attackDataMap;  // rbp-0x80, kept referenced
+        BGSAttackDataMap* list = ((TESActorBase*)actor->data.objectReference)->attackDataMap;  // rbp-0x80, kept referenced
         if (list)
-            _InterlockedIncrement(&list->refCount);
+            _InterlockedIncrement((long*)&list->_refCount);
         float total = 0.0f;  // xmm9
         char* avOwner = (char*)&static_cast<ActorValueOwner&>(*actor);
         unsigned char silenced =
             ((ActorValueOwner*)avOwner)->GetActorValue(0x1a) > 0.0f ? 1 : 0;  // rbp+0x338
-        unsigned want = list->capacity - list->freeCount;
+        unsigned want = list->attackDataMap.capacity - list->attackDataMap.free;
         ScrapArr arr;
         arr.alloc = 0;
         arr.data = 0;
@@ -1087,21 +1038,21 @@ L10a6:
         {
             Struct_140491990_it* it = 0;
             char* itEnd = 0;
-            char* tbl = (char*)list->entries;
+            char* tbl = (char*)list->attackDataMap.entries;
             if (tbl) {
-                itEnd = (char*)&((unsigned long long(*)[3])tbl)[(unsigned long long)list->capacity];
+                itEnd = (char*)&((unsigned long long(*)[3])tbl)[(unsigned long long)list->attackDataMap.capacity];
                 it = (Struct_140491990_it*)tbl;
                 while ((char*)it < itEnd && it->next == 0)
                     ++it;
             }
             for (;;) {
-                char* attackTable = (char*)list->entries;
-                char* end = attackTable ? (char*)&((unsigned long long(*)[3])attackTable)[(unsigned long long)list->capacity] : 0;
+                char* attackTable = (char*)list->attackDataMap.entries;
+                char* end = attackTable ? (char*)&((unsigned long long(*)[3])attackTable)[(unsigned long long)list->attackDataMap.capacity] : 0;
                 if ((char*)it == end)
                     break;
                 Struct_140491990_item* item = 0;  // rbx / rsp+0x68
                 if (it) {
-                    Struct_140491990_v* v = (Struct_140491990_v*)it->element;
+                    CountedObject* v = (CountedObject*)it->element;
                     if (v) {
                         item = (Struct_140491990_item*)v;
                         _InterlockedIncrement((volatile long*)&v->refCount);
@@ -1132,7 +1083,7 @@ L10a6:
                     }
                     if (use) {
                         char* tmp = (char*)item;  // rbp-0x30
-                        _InterlockedIncrement((volatile long*)((Struct_140491990_item_2*)item)->refCount);
+                        _InterlockedIncrement((volatile long*)&((CountedObject*)item)->refCount);
                         Functor f;
                         f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                         f.arr = &arr;
@@ -1282,12 +1233,7 @@ END:
 // static
 void BGSProcedureUseWeapon::InitSDM() {
     SKD_FN(1404918b0);
-    {
-        FS keyName;  // src: GUESS (medium) (temporary BSFixedString holding the key)
-        void* keyStr = BSFixedString_ctor_b0f90(&keyName, "UseWeapon");  // src: GUESS (medium) (ctor result used as key)
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, keyStr);
-    }
-    // per-thread TLS block; the offset 0x2a08 holds the init-guard generation
+    SetProcedureName(BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, "UseWeapon");
     static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_30);
 }
 
@@ -1309,7 +1255,7 @@ void* BGSProcedureUseWeapon::ProcessLow(BGSProcessContext* ctx /* src: GUESS (lo
             result = (uint64_t)(*(void* (**)(void*, void*))(*(char**)state->location + 0x18))(state->location, form);
             if (!(unsigned char)result) {
                 // Reuse the cached helper if one exists; otherwise build and cache it.
-                BGSProcedureTravelExecState* cached = (BGSProcedureTravelExecState*)((Struct_140493670_state*)state)->travelExecState;  // src: GUESS (medium) cached slot
+                BGSProcedureTravelExecState* cached = (BGSProcedureTravelExecState*)state->request;  // src: GUESS (medium) cached slot
                 if (cached)
                     return ((void* (*)(void* obj, void* a2, int zero))BGSProcedureTravelExecState_Process)(cached, ctx, 0);
                 BGSProcedureTravelExecState* newCache = 0;  // src: GUESS (low) freshly created cache object [retyped newCache -> BGSProcedureTravelExecState: GUESS (confidence: medium), read off the code]
@@ -1318,9 +1264,9 @@ void* BGSProcedureUseWeapon::ProcessLow(BGSProcessContext* ctx /* src: GUESS (lo
                 if (found)
                     newCache = (BGSProcedureTravelExecState*)(*(void* (**)(void*))(*(char**)found + 8))((void*)found);
                 BGSAIWorldLocationRefRadius* inner = (BGSAIWorldLocationRefRadius*)state->location;  // src: GUESS (medium)
-                ((Struct_140493670_state*)state)->travelExecState = (char*)newCache;
+                state->request = (BSPathingRequest*)(void *)(char*)newCache;
                 result = newCache->Init(inner);
-                cached = (BGSProcedureTravelExecState*)((Struct_140493670_state*)state)->travelExecState;
+                cached = (BGSProcedureTravelExecState*)state->request;
                 if (cached)
                     return ((void* (*)(void* obj, void* a2, int zero))BGSProcedureTravelExecState_Process)(cached, ctx, 0);
             }

@@ -1,6 +1,7 @@
 // name: hkgpConvexHull::absoluteScale  // src: GUESS (confidence: medium) (moves the planes or vertices by a margin and builds the hull again; _shrinkConvexVerticesShape uses it)
 // sub_1410f26e0: expands convex hull by plane or vertex margin and rebuilds geometry
 #include "types/hkError.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkgpConvexHull.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -13,15 +14,6 @@ struct Struct_1410f26e0_data {
     unsigned char hasMassCenter;  // 1C4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f26e0_data) == 0x1C5, "Struct_1410f26e0_data layout");
-}
-
-namespace {
-// Struct_1410f26e0_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410f26e0_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410f26e0_DAT_1420bce08) == 0x28, "Struct_1410f26e0_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -274,14 +266,14 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) *
 
                 arr89.size = 0;
                 if (arr89.capAndFlags >= 0) {
-                    (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+                    (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                         (void***)(&hkContainerHeapAllocator_s_alloc), arr89.data, (arr89.capAndFlags & 0x3FFFFFFF) << 4);
                 }
             }
 
             arr87.size = 0;
             if (arr87.capAndFlags >= 0) {
-                (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+                (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     (void***)(&hkContainerHeapAllocator_s_alloc), arr87.data, (arr87.capAndFlags & 0x3FFFFFFF) << 4);
             }
             arr87.data = nullptr;
@@ -289,7 +281,7 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) *
 
             arr93.size = 0;
             if (arr93.capAndFlags >= 0) {
-                (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+                (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     (void***)(&hkContainerHeapAllocator_s_alloc), arr93.data, (arr93.capAndFlags & 0x3FFFFFFF) << 4);
             }
         }
@@ -385,7 +377,7 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) *
 
         arr87.size = 0;
         if (arr87.capAndFlags >= 0) {
-            (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410f26e0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
+            (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 (void***)(&hkContainerHeapAllocator_s_alloc), arr87.data, (arr87.capAndFlags & 0x3FFFFFFF) << 4);
         }
     }

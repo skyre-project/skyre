@@ -4,6 +4,8 @@
 #include "types/NiAVObject.h"
 #include <string.h>
 #include <stddef.h>
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -60,27 +62,13 @@ static_assert(sizeof(Struct_140224830_data) == 0x28, "Struct_140224830_data layo
 namespace {
 // Struct_140224830_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140224830_table {
-    unsigned char _pad_0[0x7C];
-    unsigned int capacity;  // 7C  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* sentinel;  // 88  src: GUESS (medium)
-    unsigned char _pad_90[0x8];
-    unsigned long long buckets;  // 98  src: GUESS (low)
+    unsigned char _pad_0[0x70];         // 00
+    clib::BSTScatterTable map;          // 70
 };
 static_assert(sizeof(Struct_140224830_table) == 0xA0, "Struct_140224830_table layout");
 }
 
-namespace {
-// Struct_140224830_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140224830_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long entry;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140224830_node) == 0x18, "Struct_140224830_node layout");
-}
 
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
@@ -94,7 +82,7 @@ struct Str20 {
 };
 }
 
-extern "C" float sub_140224830(NiAVObject* self /* src: GUESS (medium) */, const char* nameArg /* src: GUESS (medium) */, const char* searchName /* src: GUESS (medium) */) {
+extern "C" float sub_140224830(NiAVObject* self /* src: GUESS (medium) */, const char* nameArg /* src: GUESS (medium) */, const char* searchName /* src: GUESS (medium) */) throw(...) {
     if (!self)
         return 0.0f;
     NiTimeController* nameMap = self->controllers;  // src: GUESS (low)
@@ -121,22 +109,7 @@ extern "C" float sub_140224830(NiAVObject* self /* src: GUESS (medium) */, const
         char** nameRef = (char**)BSFixedString_ctor_b0f90(&s, nameArg);  // src: GUESS (low)
         unsigned long long key;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(&key, nameRef);
-        unsigned hash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&hash, key);
-        unsigned long long buckets = table->buckets;  // src: GUESS (medium)
-        if (buckets) {
-            unsigned long long bucketIdx = (unsigned long long)(table->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
-            Struct_140224830_node* node = &((Struct_140224830_node*)buckets)[bucketIdx];  // src: GUESS (medium)
-            if (node->next) {
-                while (node->key != key) {
-                    node = (Struct_140224830_node*)node->next;
-                    if ((unsigned long long*)node == (unsigned long long*)table->sentinel)
-                        goto done;
-                }
-                entry = (Struct_140224830_entry*)node->entry;
-            }
-        }
-    done:
+        hash_map::TableOf<uint64_t, Struct_140224830_entry*>(table->map).GetAt(key, entry);
         BSFixedString_Release(&key);
     }
     if (!entry)

@@ -1,5 +1,6 @@
 // name: GHashSetBase<GStringLH_HashNode<GASMovieClipLoader::ProgressDesc, GString::NoCaseHashFunctor>, GStringLH_HashNode<GASMovieClipLoader::ProgressDesc, GString::NoCaseHashFunctor>::NodeHashF, GStringLH_HashNode<GASMovieClipLoader::ProgressDesc, GString::NoCaseHashFunctor>::NodeAltHashF, GAllocatorLH<GASMovieClipLoader::ProgressDesc, 2>, GHashsetCachedNodeEntry<GStringLH_HashNode<GASMovieClipLoader::ProgressDesc, GString::NoCaseHashFunctor>, GStringLH_HashNode<GASMovieClipLoader::ProgressDesc, GString::NoCaseHashFunctor>::NodeHashF> >::~GHashSetBase  // src: SCALEFORM_SDK (called from a matched function 0.744; declared GHashSetBase<GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>,GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>::NodeHashF,GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>::NodeAltHashF,GAllocatorLH<GASMovieClipLoader::ProgressDesc,2>,GHashsetCachedNodeEntry<GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>,GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>::NodeHashF> >::~GHashSetBase<GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>,GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>::NodeHashF,GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>::NodeAltHashF,GAllocatorLH<GASMovieClipLoader::ProgressDesc,2>,GHashsetCachedNodeEntry<GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>,GStringLH_HashNode<GASMovieClipLoader::ProgressDesc,GString::NoCaseHashFunctor>::NodeHashF> >(void))
 #include "types/GString__DataDesc.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -10,15 +11,6 @@ struct Struct_140d854c0_ULL {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140d854c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d854c0_result {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d854c0_result) == 0x10, "Struct_140d854c0_result layout");
 }
 
 namespace {
@@ -36,10 +28,10 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d854c0(long long* hash /* src: GUESS (low) */) {
-    Struct_140d854c0_result* result = (Struct_140d854c0_result*)*hash;
+    GHashSetBase__TableType* result = (GHashSetBase__TableType*)*hash;
     if (result) {
         long long off = 0;
-        long long n = result->sizeMask + 1;
+        long long n = (long long)result->SizeMask + 1;
         do {
             long long tableBase = *hash;
             Struct_140d854c0_base* base = (Struct_140d854c0_base*)((char*)tableBase + off);
@@ -56,7 +48,7 @@ extern "C" long long sub_140d854c0(long long* hash /* src: GUESS (low) */) {
             --n;
         } while (n);
         void* g = GMemory_pGlobalHeap;
-        result = (Struct_140d854c0_result*)((long long (*)(GMemoryHeap*, long long))((GMemoryHeap*)g)->vtbl->Free)((GMemoryHeap*)g, *hash);
+        result = (GHashSetBase__TableType*)((long long (*)(GMemoryHeap*, long long))((GMemoryHeap*)g)->vtbl->Free)((GMemoryHeap*)g, *hash);
         *hash = 0;
     }
     return (long long)result;

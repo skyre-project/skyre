@@ -8,14 +8,6 @@
 #include "tag_ref28_spin_release.h"
 
 namespace {
-// Struct_140ad01b0_v5: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ad01b0_v5 {
-    unsigned char _pad_0[0xA0];
-    char* wildcardTransitions;  // A0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140ad01b0_transitionList_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad01b0_transitionList_el {
     unsigned char unk00[0x48];  // 00
@@ -27,14 +19,6 @@ namespace {
 struct Struct_140ad01b0_transitionInfo {
     unsigned char _pad_0[0x34];
     unsigned int toStateId;  // 34  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140ad01b0_nodeClone: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140ad01b0_nodeClone {
-    unsigned char _pad_0[0xFC];
-    int nextStartStateIndexOverride;  // FC  src: GUESS (low) (field of hkbStateMachine)
 };
 }
 
@@ -144,7 +128,7 @@ extern "C" long long hkbStateMachine_doGlobalTransition(hkbStateMachine*, void*,
 extern "C" long long sub_140ad01b0(hkbBehaviorGraph* self, long long* context, long long* info, int transitionIndex) {
     Struct_140ad01b0_v4* curInfo = (Struct_140ad01b0_v4*)info;
     char* key = (char*)*info;
-    Struct_140ad01b0_v8* ownerNode = (Struct_140ad01b0_v8*)(((Struct_140ad01b0_v5*)key)->wildcardTransitions);
+    Struct_140ad01b0_v8* ownerNode = (Struct_140ad01b0_v8*)(((hkbStateMachine*)key)->wildcardTransitions);
     long long** transitionList = ownerNode ? (long long**)&ownerNode->transitions : 0;
     char* unk00 = (char*)self->globalTransitionData.unk00;
     long long transitionInfo = (unsigned long long)&((Struct_140ad01b0_transitionList_el*)(*transitionList))[(long long)transitionIndex];
@@ -159,7 +143,7 @@ extern "C" long long sub_140ad01b0(hkbBehaviorGraph* self, long long* context, l
         char* nodeClone = hkbBehaviorGraph_getOrCreateNodeClone(self, (void*)stateInfo->stateTemplate);
         int unk2C = curInfo->childStateIndex;
         curInfo = (Struct_140ad01b0_v4*)stateInfo;
-        ((Struct_140ad01b0_nodeClone*)nodeClone)->nextStartStateIndexOverride = unk2C;
+        ((hkbStateMachine*)nodeClone)->nextStartStateIndexOverride = unk2C;
         stateInfo = &((Struct_140ad01b0_v12*)(F_(char*, unk00, 0x10)))[(long long)stateInfo->parentIndex];
     }
     hkbStateMachine* nestedMachine = (hkbStateMachine*)hkbBehaviorGraph_getNodeClone_ce3b0(self, (void*)stateInfo->stateTemplate);

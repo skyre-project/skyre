@@ -107,7 +107,7 @@ void TESEnchantableForm::CopyComponent(BaseFormComponent* rhs) {
 }
 
 // sub_1401e20a0  name: TESEnchantableForm::~TESEnchantableForm  // src: COMMONLIB (vtable slot 0x0: ~TESEnchantableForm() override)
-// sub_1401e20a0: BaseFormComponent ctor (sets vtable); if (flag&1) calls sub_1415a743c(this, 0x18) (scalar/sized delete); returns this.
+// sub_1401e20a0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESEnchantableForm* TESEnchantableForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401e20a0);
     *((void**)this) = BaseFormComponent_vftable;

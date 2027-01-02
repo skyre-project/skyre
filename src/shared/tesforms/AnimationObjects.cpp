@@ -2,6 +2,9 @@
 // Layout: types/AnimationObjects.h
 #include "mem_context.h"
 #include "types/AnimationObjects.h"
+#include "types/BSHandleRefObject.h"
+#include "types/NiAVObject.h"
+#include "engine_views.h"
 #include "types/Struct_1407d7ce0.h"
 #include "types/MemoryManager.h"
 #include "types/QueuedAnimationObject.h"
@@ -26,46 +29,6 @@ struct Struct_1407d7dc0_arr_el {
 };
 }
 
-namespace {
-// Struct_1407d8080_data_ptr10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1407d8080_data_ptr10 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1407d7dc0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d7dc0_actor {
-    unsigned char _pad_0[0x20];
-    unsigned char handleBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7dc0_actor) == 0x2C, "Struct_1407d7dc0_actor layout");
-}
-namespace {
-// Struct_1407d7dc0_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d7dc0_entryObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7dc0_entryObj) == 0xC, "Struct_1407d7dc0_entryObj layout");
-}
-namespace {
-// Struct_1407d7dc0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d7dc0_held {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7dc0_held) == 0xC, "Struct_1407d7dc0_held layout");
-}
-namespace {
-// Struct_1407d7dc0_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407d7dc0_old {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d7dc0_old) == 0xC, "Struct_1407d7dc0_old layout");
-}
 namespace {
 // Struct_1407d7dc0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407d7dc0_e {
@@ -293,18 +256,6 @@ struct Struct_1407d8b60_logger {
 static_assert(sizeof(Struct_1407d8b60_logger) == 0x8, "Struct_1407d8b60_logger layout");
 }
 namespace {
-// Struct_1407d8b60_animContainer: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationObjects by the code it comes from or goes to, field names from there)
-struct Struct_1407d8b60_animContainer {
-    unsigned char _pad_0[0x8];
-    Struct_1407d8b60_unk08_el* animObject;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned int objectCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d8b60_animContainer) == 0x28, "Struct_1407d8b60_animContainer layout");
-}
-namespace {
 // Struct_1407d8b60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407d8b60_entry {
     int handle;  // 00  src: GUESS (medium)
@@ -347,18 +298,6 @@ struct Struct_1407d84f0_unk08_el {
 };
 static_assert(sizeof(Struct_1407d84f0_unk08_el) == 0x28, "Struct_1407d84f0_unk08_el layout");
 }
-namespace {
-// Struct_1407d84f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationObjects by the code it comes from or goes to, field names from there)
-struct Struct_1407d84f0_self {
-    unsigned char _pad_0[0x8];
-    Struct_1407d84f0_unk08_el* animObject;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned int count;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407d84f0_self) == 0x28, "Struct_1407d84f0_self layout");
-}
 
 // sub_1407d7dc0  name: AnimationObjects::QueueAnimationObject  // src: LE_MAP (?QueueAnimationObject@AnimationObjects@@QAEXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BA@$09@@@@PAVTESObjectANIO@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407d7dc0 -- add an entry {key = *a2, a3, ...} to the 0x28-byte-element array in a1
@@ -370,9 +309,9 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
     SKD_FN(1407d7dc0);
     unsigned oldTag = tls_memContext;  // src: GUESS (medium) -- saved TLS alloc tag, restored on exit
     tls_memContext = MC_GAME_ACTOR;
-    Struct_1407d7dc0_entryObj* entryObj = 0;  // src: GUESS (medium) -- object returned by the allocator, later stored
-    Struct_1407d7dc0_held* held = 0;  // ref-counted object we created
-    Struct_1407d7dc0_actor* actor = 0;  // src: GUESS (medium) -- actor resolved from the handle
+    QueuedAnimationObject* entryObj = 0;  // src: GUESS (medium) -- object returned by the allocator, later stored
+    QueuedAnimationObject* held = 0;  // ref-counted object we created
+    TESObjectREFR* actor = 0;  // src: GUESS (medium) -- actor resolved from the handle
     BSPointerHandleManagerInterface_GetSmartPointer(handle, (char**)&actor);
     if (actor) {
         volatile long* lock = (volatile long*)&((Struct_1407d7ce0*)this)->lock;  // src: GUESS (high) -- spin flag
@@ -415,28 +354,28 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
             unsigned mode = Actor_ClampMovementModeForMount(g_pPlayer, 1);  // src: GUESS (low) -- mode value passed to the constructor
             QueuedAnimationObject* obj = (QueuedAnimationObject*)MemoryManager::Instance().Allocate(0x98, 0, 0);  // src: GUESS (medium) -- raw 0x98-byte allocation; MemoryManager::GetThreadScrapHeap
             if (obj) {
-                entryObj = (Struct_1407d7dc0_entryObj*)obj->Construct(target ? (char*)&static_cast<TESModelTextureSwap&>(*target) : 0, mode);
+                entryObj = obj->Construct(target ? (char*)&static_cast<TESModelTextureSwap&>(*target) : 0, mode);
             } else {
                 entryObj = 0;
             }
             if (entryObj) {
                 _InterlockedIncrement((volatile long*)&entryObj->refCount);
-                held = (Struct_1407d7dc0_held*)entryObj;
+                held = entryObj;
             } else {
                 entryObj = 0;
             }
             Struct_1407d7dc0_slot* slot = (Struct_1407d7dc0_slot*)&((Struct_1407d7dc0_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium) -- element receiving the object
-            Struct_1407d7dc0_old* old = (Struct_1407d7dc0_old*)slot->entryObj;  // src: GUESS (medium) -- previously stored object
+            CountedObject* old = (CountedObject*)slot->entryObj;  // src: GUESS (medium) -- previously stored object
             if ((char*)old != (char*)entryObj) {
                 if (entryObj) {
                     _InterlockedIncrement((volatile long*)&entryObj->refCount);
-                    entryObj = (Struct_1407d7dc0_entryObj*)held;
+                    entryObj = held;
                 }
                 slot->entryObj = entryObj;
                 if (old) {
                     if (_InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                         ((PolymorphicObject*)old)->DeletingDtor(1);
-                    entryObj = (Struct_1407d7dc0_entryObj*)held;
+                    entryObj = held;
                 }
             }
             if (lock) {
@@ -447,8 +386,8 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
         }
     }
     if (actor) {
-        char* rc = (char*)&actor->handleBase;  // src: GUESS (medium) -- ref-count object inside actor
-        if ((_InterlockedExchangeAdd((volatile long*)&actor->refCount, -1) - 1 & 0x3FF) == 0)
+        char* rc = (char*)&static_cast<BSHandleRefObject&>(*actor);  // src: GUESS (medium) -- ref-count object inside actor
+        if ((_InterlockedExchangeAdd((volatile long*)&actor->_refCount, -1) - 1 & 0x3FF) == 0)
             ((void (*)(void*))(*(const NiRefObject_vtbl**)rc)->DeleteThis)(rc);
     }
     if (held) {
@@ -495,7 +434,7 @@ void AnimationObjects::DrawAnimationObject(unsigned int* handleKey /* src: GUESS
                 Entry* e = &objectList->data[idx];
                 if (e->ptr10) {
                     ReleaseRefObj(&e->ref18);
-                    ((Struct_1407d8080_data_ptr10*)objectList->data[idx].ptr10)->flags &= ~1u;
+                    ((NiAVObject*)objectList->data[idx].ptr10)->flags &= ~1u;
                 } else {
                     e->flag20 = 1;
                 }
@@ -610,15 +549,14 @@ void AnimationObjects::ReleaseAnimationObjects() {
 // Spin-lock guarded scan of AnimObj entries (a1+8 array, count a1+0x18); logs matching object names via a2->vfunc[+0x30].
 volatile long* AnimationObjects::ShowDebugText(void* logger__p, int* filterType /* src: GUESS (low) */) {
     SKD_FN(1407d8b60);
-    Struct_1407d8b60_animContainer* animContainer /* src: GUESS (medium) */ = (Struct_1407d8b60_animContainer*)this;
     Struct_1407d8b60_logger* logger /* src: GUESS (medium) */ = (Struct_1407d8b60_logger*)logger__p;
-    volatile long* lock = (volatile long*)&animContainer->lock;  // src: GUESS (medium) spin lock at +0x20
+    volatile long* lock = (volatile long*)this->lock;  // src: GUESS (medium) spin lock at +0x20
     SpinGuard g{lock};  // src: GUESS (low)
     while (_InterlockedCompareExchange(lock, 1, 0))
         ((void (*)(unsigned long))Sleep)(0);
     _mm_mfence();
-    for (unsigned int i = 0; i < animContainer->objectCount; i++) {
-        Struct_1407d8b60_entry* entry = (Struct_1407d8b60_entry*)(animContainer->animObject)[(unsigned long long)i].unk00;  // src: GUESS (medium) 0x28-byte entries
+    for (unsigned int i = 0; i < this->animObject.size; i++) {
+        Struct_1407d8b60_entry* entry = (Struct_1407d8b60_entry*)((Struct_1407d8b60_unk08_el*)this->animObject.data)[(unsigned long long)i].unk00;  // src: GUESS (medium) 0x28-byte entries
         if (entry->handle == *filterType) {
             Struct_1407d8b60_vtbl* vtbl = logger->unk00;  // src: GUESS (medium) logger's vtable pointer
             void* obj = entry->animObject;
@@ -643,8 +581,12 @@ void AnimationObjects::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
         doSecondDispatch = 0;
         formIdKey = 0;
         stream->ReadTag3(&formIdKey);
-        TESForm* form = TESForm_GetFormByNumericID(formIdKey);  // src: GUESS (low)
-        TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast_a97da(form, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);  // src: GUESS (low)
+        TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast_a97da(
+            (TESForm*)TESForm_GetFormByNumericID(formIdKey),
+            0,
+            (void*)TESForm_TypeDescriptor,
+            (void*)TESObjectREFR_TypeDescriptor,
+            0);  // src: GUESS (low)
         int refKey;  // src: GUESS (low)
         if (!refr || (refr->_refCount & 0x3ff) != 0) {
             CreateRefHandle(&refHandle, refr);  // src: GUESS (low)
@@ -655,8 +597,12 @@ void AnimationObjects::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
         }
         formIdKey = 0;
         stream->ReadTag3(&formIdKey);
-        TESForm* ctxForm = TESForm_GetFormByNumericID(formIdKey);  // src: GUESS (low)
-        TESObjectANIO* anioObj = (TESObjectANIO*)RTDynamicCast_a97da(ctxForm, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectANIO_TypeDescriptor, 0);  // src: GUESS (medium)
+        TESObjectANIO* anioObj = (TESObjectANIO*)RTDynamicCast_a97da(
+            (TESForm*)TESForm_GetFormByNumericID(formIdKey),
+            0,
+            (void*)TESForm_TypeDescriptor,
+            (void*)TESObjectANIO_TypeDescriptor,
+            0);  // src: GUESS (medium)
         stream->LoadDataEndian(&doSecondDispatch, 1u);
         if (anioObj) {
             dispatchKey1 = refKey;
@@ -688,18 +634,17 @@ void AnimationObjects::Destruct_1407d7d40() {
 // Spinlock-guarded linear search of 0x28-byte records at a1+8 (count at a1+0x18) for *a2; returns found flag.
 bool AnimationObjects::GetUsingAnimationObject(unsigned int* key /* src: GUESS (medium) */) {
     SKD_FN(1407d84f0);
-    Struct_1407d84f0_self* self /* src: GUESS (medium) */ = (Struct_1407d84f0_self*)this;
     bool found = 0;  // src: GUESS (medium)
-    volatile long* lock = (volatile long*)&self->lock;  // src: GUESS (medium) spinlock word at +0x20
+    volatile long* lock = (volatile long*)this->lock;  // src: GUESS (medium) spinlock word at +0x20
     while (_InterlockedCompareExchange(lock, 1, 0))
         Sleep(0);
     _mm_mfence();
-    unsigned int count = self->count;  // src: GUESS (medium) record count at +0x18
+    unsigned int count = this->animObject.size;  // src: GUESS (medium) record count at +0x18
     for (unsigned long long recordIndex = 0; (unsigned int)recordIndex < count; recordIndex = (unsigned int)(recordIndex + 1))  // src: GUESS (high) loop index over records
     {
         if (found)
             break;
-        found = self->animObject[recordIndex].unk00 == *key;
+        found = ((Struct_1407d84f0_unk08_el*)this->animObject.data)[recordIndex].unk00 == *key;
     }
     bool result = found;  // src: GUESS (high) copy of found flag
     if (lock) {

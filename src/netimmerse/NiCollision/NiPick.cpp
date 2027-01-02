@@ -1,6 +1,8 @@
 // NiPick: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiPick.h
 #include "types/NiObject.h"
+#include "types/_nested.h"
+#include "types/NiNode.h"
 #include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
@@ -65,36 +67,10 @@ struct Struct_140f1f920_other {
 static_assert(sizeof(Struct_140f1f920_other) == 0x24, "Struct_140f1f920_other layout");
 }
 
-namespace {
-// Struct_140fcd210_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fcd210_children {
-    unsigned char _pad_0[0x118];
-    void* children;                       // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;              // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140fcd210_children) == 0x128, "Struct_140fcd210_children layout");
-}
-
-namespace {
-// Struct_140f1f810_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f1f810_array {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    void* buffer;                        // 08  src: GUESS (low)
-    unsigned short capacity;               // 10  src: GUESS (low)
-    unsigned char freeIndex[0x4];           // 12  src: GUESS (low)
-    unsigned short growBy;               // 16  src: GUESS (medium)
-    unsigned int resultsCount;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140f1f810_array) == 0x20, "Struct_140f1f810_array layout");
-}
-extern "C" void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned n);  // 14156aca0
+extern "C" void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned n) throw(...);  // 14156aca0
 extern "C" char vtbl_141a50900[];
 extern "C" char vtbl_141a50920[];
-#define EH(x) try { x; } catch (...) { throw; }
-extern "C" void NiPick_Results_dtor(void* p);  // 140f1fe70
+extern "C" void NiPick_Results_dtor(void* p) throw(...);  // 140f1fe70
 extern "C" char NiCollisionTraversals_FindIntersections(void*, void*, int*, void*);  // 140f207c0
 extern "C" void SetIntrusiveRefPtr(void*, void*);  // 140fcd510
 extern "C" unsigned char NiPick_PickObjects(NiPick*, void*, void*, int);  // 140f1f920
@@ -104,51 +80,95 @@ struct Opaque_140fcd130_ctxA;
 struct Opaque_140fcd130_ctxB;
 extern "C" char DAT_14331c458[];
 
+extern "C" void NiBSScrapAdapter_DeallocateFromScrap(void* block);  // 14156ad00
+extern "C" void NiSmartPointerRelease(void* pointer);  // 140152030: NiPointer<NiAVObject>::~NiPointer
+namespace {
+struct RootPointer {  // NiPointer<NiAVObject>
+    NiAVObject* object;
+    __forceinline RootPointer() : object(nullptr) {}
+    ~RootPointer() { NiSmartPointerRelease(this); }
+    __forceinline void Clear() {
+        NiAVObject* const old = object;
+        if (old) {
+            object = nullptr;
+            if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+                ((NiRefObject*)old)->DeleteThis();
+        }
+    }
+};
+struct RecordArray {  // NiTArray<NiPick::Record*>
+    const void* vtbl;
+    void** records;
+    unsigned short capacity;
+    unsigned short freeIndex;
+    unsigned short size;
+    unsigned short growBy;
+    RecordArray(unsigned short count, unsigned short growth) {
+        vtbl = vtbl_141a50900;
+        capacity = count;
+        growBy = growth;
+        freeIndex = 0;
+        size = 0;
+        if (count)
+            records = (void**)NiBSScrapAdapter_AllocateFromBSScrap((unsigned)(count * sizeof(void*)));
+        else
+            records = nullptr;
+    }
+    ~RecordArray() {
+        vtbl = vtbl_141a50900;
+        NiBSScrapAdapter_DeallocateFromScrap(records);
+    }
+};
+struct Results : RecordArray {  // NiPick::Results
+    unsigned resultsCount;
+    Results(unsigned short count, unsigned short growth) : RecordArray(count, growth) {
+        vtbl = vtbl_141a50920;
+        resultsCount = 0;
+    }
+    ~Results() { NiPick_Results_dtor(this); }
+};
+struct PickConstructor {
+    unsigned pickType;
+    unsigned sortType;
+    unsigned intersectType;
+    unsigned coordinateType;
+    bool frontOnly;
+    bool observeAppCullFlag;
+    RootPointer root;
+    Results results;
+    float origin[3];
+
+    __forceinline PickConstructor(unsigned short count, unsigned short growth) : results(count, growth) {
+        pickType = 0;
+        sortType = 0;
+        intersectType = 1;
+        coordinateType = 1;
+        frontOnly = true;
+        observeAppCullFlag = false;
+        root.Clear();
+        *(unsigned*)&origin[2] = 0;
+        *(unsigned long long*)&origin[0] = 0;
+    }
+};
+}
+
 // sub_140f1f810  name: NiPick::NiPick  // src: LE_MAP (??0NiPick@@QAE@II@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiPick::ctor)
 NiPick* NiPick::Construct(unsigned short cap /* src: GUESS (medium) array capacity */, unsigned short w /* src: GUESS (low) second 16-bit field */) {
     SKD_FN(140f1f810);
-    NiPick* self = this;
-  self->root = 0;
-  Struct_140f1f810_array* array = (Struct_140f1f810_array*)&self->pickResults;  // src: GUESS (medium) embedded NiTArray
-  array->vtbl = vtbl_141a50900;
-  array->capacity = cap;
-  array->growBy = w;
-  (*(unsigned*)&array->freeIndex) = 0;
-  if (cap == 0) {
-    array->buffer = 0;
-  } else {
-    void* buf;  // src: GUESS (medium) heap block for cap slots
-    EH(buf = NiBSScrapAdapter_AllocateFromBSScrap((unsigned)cap * 8));
-    array->buffer = buf;
-  }
-  array->vtbl = vtbl_141a50920;
-  array->resultsCount = 0;
-  *(long long*)self = 0;
-  self->intersectType = 1;
-  self->coordinateType = 1;
-  *(unsigned short*)&self->frontOnly = 1;
-  NiAVObject* oldObj = self->root;  // src: GUESS (medium) previous refcounted holder
-  if (oldObj != 0) {
-    self->root = 0;
-    // refcount at +8; release the object when it drops to zero
-    if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
-      EH(((NiRefObject*)oldObj)->DeleteThis());
-  }
-  *(unsigned int*)&self->origin.z = 0;
-  *(long long*)&self->origin.x = 0;
-  return self;
+    ((PickConstructor*)this)->PickConstructor::PickConstructor(cap, w);
+    return this;
 }
 
 // sub_140f1f8d0  name: NiPick::~NiPick  // src: LE_MAP (??1NiPick@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiPick::dtor)
 // sub_140f1f8d0 -- dtor body: tear down embedded array (+0x20), release ref at +0x18
-void NiPick::Destruct() {
+void NiPick::Destruct() noexcept {
     SKD_FN(140f1f8d0);
-  EH(NiPick_Results_dtor((unsigned char*)&this->pickResults));
+  NiPick_Results_dtor((unsigned char*)&this->pickResults);
   NiAVObject* rootObj = this->root;  // src: GUESS (medium) char* keeps byte offsets for refcount/vtbl access
   if (rootObj != 0) {
     // refcount at +8; last release calls the vtable's slot 1 (+8) destructor
     if (_InterlockedExchangeAdd((volatile long*)&rootObj->_refCount, -1) == 1)
-      EH(rootObj->DeleteThis());  // src: GUESS (confidence: low) (read off the code: vcall NiAVObject)
+      rootObj->DeleteThis();  // src: GUESS (confidence: low) (read off the code: vcall NiAVObject)
   }
 }
 
@@ -261,19 +281,19 @@ unsigned char NiPick::PickNodeRecursive(float* point /* src: GUESS (medium) */, 
     float dx = ((Struct_140fcd210_node*)node)->centerX - point[0];
     float dz = ((Struct_140fcd210_node*)node)->centerZ - point[2];
     float dy = ((Struct_140fcd210_node*)node)->centerY - point[1];
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz))); // src: GUESS (medium)
+    float dist = sqrtf(dy * dy + dx * dx + dz * dz); // src: GUESS (medium)
     if (!(dist >= radius + slack)) {
       // vtable slot 0x18 returns the child array; a null result means leaf
-      Struct_140fcd210_children* children = (Struct_140fcd210_children*)((NiObject*)node)->AsNode(); // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+      NiNode* children = ((NiObject*)node)->AsNode(); // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
       if (children == 0) {
         SetIntrusiveRefPtr(this, node);
         if (NiPick_PickObjects(this, point, pickOut, 1)) hit = 1;  // src: GUESS (low)
       } else {
-        unsigned short childCount = children->childCount; // src: GUESS (medium)
+        unsigned short childCount = children->children.freeIdx; // src: GUESS (medium)
         if ((unsigned long long)childCount != 0) {
           long long index = 0; // src: GUESS (high)
           do {
-            if (this->PickNodeRecursive(point, pickOut, slack, ((char**)children->children)[index])) hit = 1;  // src: GUESS (low)
+            if (this->PickNodeRecursive(point, pickOut, slack, ((char**)children->children.data)[index])) hit = 1;  // src: GUESS (low)
             index++;
           } while (index < (long long)(unsigned long long)childCount);
         }

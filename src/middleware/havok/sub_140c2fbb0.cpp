@@ -3,22 +3,8 @@
 // ORs 5 when body A's motion (**a1)+0x18 == 2, 0xa when body B's (*a1[1])+0x18 == 2. Returns the schema end.
 // Was a trap stub returning 0: the solver setup sub_140c9f1b0 took that as its next write pointer and stored through
 // null (crash sub_140c9f1b0+0x42b, MarkarthWizardsQuarters01).
-
-namespace {
-// Struct_140c2fbb0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c2fbb0_unk00 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140c2fbb0_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c2fbb0_unk08 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (low)
-};
-}
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
+#include "types/hkpShape.h"
 
 namespace {
 // Struct_140c2fbb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -44,9 +30,9 @@ struct Opaque_140c2fbb0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" long long sub_140c2fbb0(Struct_140c2fbb0_a1* object /* src: GUESS (low) */, Opaque_140c2fbb0_a2* a2, Struct_140c2fbb0_a3* entryRec /* src: GUESS (medium) */) {
     long long r = hkPredGskAgent3_create((long long**)object, a2, (char*)entryRec);
     entryRec->flags &= 0xf0;
-    if (((Struct_140c2fbb0_unk00*)(*(long long*)object->bodyA))->shapeType == 2)
+    if (((hkpShape*)(*(long long*)object->bodyA))->type == 2)
         entryRec->flags |= 5;
-    if (((Struct_140c2fbb0_unk08*)(*(long long*)object->bodyB))->shapeType == 2)
+    if (((hkpShape*)(*(long long*)object->bodyB))->type == 2)
         entryRec->flags |= 0xa;
     return r;
 }

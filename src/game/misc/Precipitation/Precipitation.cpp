@@ -2,6 +2,7 @@
 // Layout: types/Precipitation.h
 #include "array_element.h"
 #include "types/NiCamera.h"
+#include "types/BSShaderAccumulator.h"
 #include "types/NiAVObject.h"
 #include "types/Struct_140319920.h"
 #include "types/NiRefObject.h"
@@ -22,24 +23,6 @@ static_assert(sizeof(Struct_14040f530_DAT_143436270_el) == 0x18, "Struct_14040f5
 }
 
 namespace {
-// Struct_14040f530_accumulator: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14040f530_accumulator {
-    unsigned char _pad_0[0x10];
-    void* camera;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14040f530_accumulator) == 0x18, "Struct_14040f530_accumulator layout");
-}
-
-namespace {
-// Struct_14040f530_slot58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14040f530_slot58 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14040f530_slot58) == 0x10, "Struct_14040f530_slot58 layout");
-}
-
-namespace {
 // Struct_14040f530_cullingProcess: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040f530_cullingProcess {
     unsigned char _pad_0[0x50];
@@ -48,15 +31,6 @@ struct Struct_14040f530_cullingProcess {
     unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14040f530_cullingProcess) == 0x68, "Struct_14040f530_cullingProcess layout");
-}
-
-namespace {
-// Struct_14040f530_camera: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14040f530_camera {
-    unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14040f530_camera) == 0x158, "Struct_14040f530_camera layout");
 }
 
 namespace {
@@ -74,17 +48,6 @@ struct Struct_14040f6f0_transformBlock {
 static_assert(sizeof(Struct_14040f6f0_transformBlock) == 0xF04, "Struct_14040f6f0_transformBlock layout");
 }
 
-namespace {
-// Struct_14040f530_slot50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14040f530_slot50 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14040f530_slot50) == 0xC, "Struct_14040f530_slot50 layout");
-}
-
-// Opaque_14040f530_slot58: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14040f530_slot58;
 extern "C" char DAT_141868be8[];
 extern "C" void Precipitation_OcclusionMapData_ctor(void*);  // 14040ffe0
 extern "C" char DAT_14209e578;
@@ -188,27 +151,27 @@ void Precipitation::SetupMask() {
     if (ref) incref_obj((NiRefObject*)ref);
     this->UpdateProjection((Opaque_14040f890_camHolder__p*)&ref);  // Precipitation::UpdateProjection
     BSCullingProcess_Reset(self->occlusionData.cullingProcess);  // BSCullingProcess::Reset
-    ((Struct_14040f530_accumulator*)self->occlusionData.accumulator)->camera = self->occlusionData.camera;
+    ((BSShaderAccumulator*)self->occlusionData.accumulator)->camera = (NiCamera *)self->occlusionData.camera;
 
     void* cullingProcess[14];  // src: GUESS (medium) 0x70 culling-process object (retail rsp+0x30..0xa0); initialised below
     BSCullingProcess_CullingContext_ctor(cullingProcess);  // BSCullingProcess::CullingContext::CullingContext
-    Opaque_14040f530_slot58* slot58 = (Opaque_14040f530_slot58*)self->occlusionData.accumulator;  // src: GUESS (low)
+    NiCamera* slot58 = (NiCamera*)self->occlusionData.accumulator;  // src: GUESS (low)
     if (cullingProcess[0] != slot58) {
         void* old = cullingProcess[0];  // src: GUESS (low)
-        if (slot58) _InterlockedIncrement((volatile long*)((Struct_14040f530_slot58*)slot58)->refCount);
+        if (slot58) _InterlockedIncrement((volatile long*)&slot58->_refCount);
         cullingProcess[0] = slot58;
         decref_obj(old);
     }
-    Struct_14040f530_slot50* slot50 = (Struct_14040f530_slot50*)self->occlusionData.camera;  // src: GUESS (low)
+    NiCamera* slot50 = (NiCamera*)self->occlusionData.camera;  // src: GUESS (low)
     if (cullingProcess[2] != slot50) {
         void* old = cullingProcess[2];  // src: GUESS (low)
-        if (slot50) _InterlockedIncrement((volatile long*)&slot50->refCount);
+        if (slot50) _InterlockedIncrement((volatile long*)&slot50->_refCount);
         cullingProcess[2] = slot50;
         decref_obj(old);
     }
     // fields of the object itself, read by sub_14152b740 (+0x48 = the current light entry)
     ((Struct_14040f530_cullingProcess*)cullingProcess)->unk50 = 3;
-    cullingProcess[4] = ((Struct_14040f530_camera*)self->occlusionData.camera)->unk150;
+    cullingProcess[4] = &((NiCamera*)self->occlusionData.camera)->viewFrustum;
     cullingProcess[6] = self->occlusionData.cullingProcess;
     *((char*)((Struct_14040f530_cullingProcess*)cullingProcess)->unk60) = 0;
     for (unsigned i = 0; i < (unsigned)g_AtExit_CullingJobArrays_BSTArrayBase; ++i) {  // src: GUESS (medium)
@@ -230,7 +193,7 @@ __int64 Precipitation::RenderMask(void* transformBlock /* src: GUESS (medium) wr
     BSGraphics_State_SetCameraData(g_BSGraphics_State, *(void**)((__int64)this + 0x50), 0);
     NiCamera* camera = Main_spWorldRoot->camera;  // src: GUESS (medium) camera held by the global
     if (camera)
-        _InterlockedIncrement((volatile long*)((Struct_14040f530_slot58*)camera)->refCount);  // take a reference while the camera is in use
+        _InterlockedIncrement((volatile long*)&camera->_refCount);  // take a reference while the camera is in use
     RefGuard g = {(char*)camera};
     NiAVObject* origin = (NiAVObject*)*(char**)((__int64)this + 0x50);  // src: GUESS (low) reference object at this+0x50
     float diffZ = camera->world.translate.z - origin->world.translate.z;  // src: GUESS (low) camera-minus-origin delta

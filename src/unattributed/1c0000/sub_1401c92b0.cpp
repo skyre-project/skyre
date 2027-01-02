@@ -13,15 +13,6 @@ static_assert(sizeof(Struct_1401c92b0_node) == 0x10, "Struct_1401c92b0_node layo
 }
 
 namespace {
-// Struct_1401c92b0_sharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401c92b0_sharedObj {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
-};
-static_assert(sizeof(Struct_1401c92b0_sharedObj) == 0x10, "Struct_1401c92b0_sharedObj layout");
-}
-
-namespace {
 struct Struct_1401c92b0_child;
 }
 
@@ -74,7 +65,7 @@ extern "C" void* sub_1401c92b0(Struct_1401c92b0_owner* owner /* src: GUESS (medi
         }
         owner->head = node;
     }
-    Struct_1401c92b0_sharedObj* sharedObj = (Struct_1401c92b0_sharedObj*)owner->sharedObj;  // src: GUESS (medium)
+    NiRefObject* sharedObj = (NiRefObject*)owner->sharedObj;  // src: GUESS (medium)
     if (sharedObj) {
         owner->sharedObj = 0;
         if (_InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)

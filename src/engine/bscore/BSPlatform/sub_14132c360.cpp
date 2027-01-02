@@ -3,15 +3,11 @@
 // paged search object of the game's own; bigger ones are one bnet::Mods::SearchPlayerBundles request, whose answer goes to onResult.
 // Returns the number of the operation (-1 when not signed in or when the request could not start). onResult is taken by value.
 #include "bs_content_search.h"
+#include "types/BSPlatform__BSUserContentSearcherAgent.h"
 #include "bs_string_list.h"
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14132c360_agent: BSPlatform::BSUserContentSearcherAgent; src: SHAPE
-struct Struct_14132c360_agent {
-    const void* vtbl;                   // 00
-    void* platform;                     // 08  // src: GUESS (medium)
-};
 
 // Struct_14132c360_query: what the menu asks for; src: SHAPE
 struct Struct_14132c360_query {
@@ -97,11 +93,11 @@ __forceinline unsigned long long SearchAll(Struct_14132c360_params* params, cons
 }
 }  // namespace
 
-extern "C" unsigned long long sub_14132c360(Struct_14132c360_agent* self /* src: GUESS (high) */, Struct_14132c360_query* query /* src: GUESS (medium) */,
+extern "C" unsigned long long sub_14132c360(BSPlatform__BSUserContentSearcherAgent* self /* src: GUESS (high) */, Struct_14132c360_query* query /* src: GUESS (medium) */,
                                             msvc::Function* onResult /* src: GUESS (medium) */) {
     static constexpr content_search::PagedKind<Struct_14132c360_paged, Struct_14132c360_params> kPaged = {&vtbl_141aefa08, BSPlatform_pagedPlayerContentSearchBundles_ctor, BSPlatform_pagedPlayerContentSearchBundles_Start};
     unsigned long long operation = bnet::kNoOperation;  // src: GUESS (high)
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->bethesdaPlatform)) {
         Struct_14132c360_params params;  // src: GUESS (high)
         bnet_Mods_SearchBundlesParams_ctor(&params);
         BSPlatform_SearchQuery_FillRequest(query, &params);

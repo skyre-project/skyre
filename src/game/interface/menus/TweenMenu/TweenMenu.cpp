@@ -1,6 +1,8 @@
 // TweenMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TweenMenu.h
 #include "types/GFxMovieView.h"
+#include "types/BSUIMessageData.h"
+#include "types/VATS.h"
 #include "types/GMemoryHeap.h"
 #include "types/PlayerCamera.h"
 #include "types/IMenu.h"
@@ -106,44 +108,12 @@ struct TweenMenu_140987ac0 : BaseIMenu {
 };
 }
 namespace {
-// Struct_140987c00_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140987c00_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_140987c00_DAT_1431a5720) == 0x24, "Struct_140987c00_DAT_1431a5720 layout");
-}
-namespace {
-// Struct_140987c00_arrBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140987c00_arrBase_2 {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140987c00_arrBase_2) == 0x14, "Struct_140987c00_arrBase_2 layout");
-}
-namespace {
-// Struct_140987c00_data: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140987c00_data {
-    unsigned char _pad_0[0x18];
-    void* eventName;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140987c00_data) == 0x20, "Struct_140987c00_data layout");
-}
-namespace {
 // Struct_140987c00_ev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140987c00_ev {
     unsigned char _pad_0[0x10];
     void* userEvent;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140987c00_ev) == 0x18, "Struct_140987c00_ev layout");
-}
-namespace {
-// Struct_140987c00_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140987c00_arrBase {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140987c00_arrBase) == 0xC, "Struct_140987c00_arrBase layout");
 }
 // Opaque_140987c00_id: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140987c00_id;
@@ -488,7 +458,6 @@ TweenMenu* TweenMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */)
 }
 
 // sub_140987ac0  name: TweenMenu::TweenMenu  // src: LE_MAP (??0TweenMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.5, gap 7.1)
-// sub_140987ac0: TweenMenu constructor
 IMenu* TweenMenu::Construct_140987ac0() {
     SKD_FN(140987ac0);
     IMenu* self = (IMenu*)this;
@@ -524,7 +493,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
             return 2;
         }
     } else if (msgType == 1) {
-        if (((Struct_140987c00_DAT_1431a5720*)VATS_pInstance)->mode != 0) {
+        if (((VATS*)VATS_pInstance)->mode != 0) {
             return 1;
         }
         PlayerCamera_StartTweenMenuMode((*(char**)&PlayerCamera_pInstance));
@@ -532,14 +501,14 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
         HUDMenu_PrepHudForHide();
         g_pUIBlurManager->IncrementBlurCount();
         TaskQueueInterface_QueueMenuTextureDegrade(TaskQueueInterface_pInstance, 4, 0xA00000);
-        Struct_140987c00_arrBase* arrBase = (Struct_140987c00_arrBase*)&this->perkData;
+        clib::BSTArray<clib::PerkData>* arrBase = &this->perkData;
         char** names = g_pszInterfaceINTPerkSkydomeNif;
         for (s64 i = 3; i != 0; --i, ++names) {
             char* name = *names;
             unsigned int idx;
             {
                 AllocFunctor_140987c00 fn(((char*)arrBase));
-                idx = BSTArrayBase_AddUninitialized(&((Struct_140987c00_arrBase_2*)arrBase)->count, reinterpret_cast<IAllocatorFunctor*>(&fn), arrBase->capacity, 0x10);
+                idx = BSTArrayBase_AddUninitialized(&arrBase->size, reinterpret_cast<IAllocatorFunctor*>(&fn), arrBase->capacity, 0x10);
             }
             if (idx != 0xFFFFFFFF) {
                 Struct_140987c00_elem* elem = &((Struct_140987c00_elem*)(*(char**)arrBase))[(unsigned long long)idx];
@@ -555,9 +524,9 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
         PlayerCamera_StopTweenMenuMode((*(char**)&PlayerCamera_pInstance));
         sub_14095f710(g_pMenuControls, self_->storedKeyRepeatShort, self_->storedKeyRepeatLong);
     } else if (msgType == 7) {
-        Struct_140987c00_data* data = (Struct_140987c00_data*)*(char**)&uiMessage->data;
+        BSUIMessageData* data = (BSUIMessageData*)*(char**)&uiMessage->data;
         if (data) {
-            Opaque_140987c00_id* id = (Opaque_140987c00_id*)data->eventName;
+            Opaque_140987c00_id* id = (Opaque_140987c00_id*)data->fixedStr.data;
             if (id == ((void*)g_pInterfaceStrings->menuTextureDegradeEvent.data)) {
                 long long off1 = 0;
                 long long off2 = 0;

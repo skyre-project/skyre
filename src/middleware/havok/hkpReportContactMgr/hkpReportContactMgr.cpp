@@ -1,6 +1,9 @@
 // hkpReportContactMgr: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpReportContactMgr.h
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpProcessCollisionData.h"
+#include "types/hkReferencedObject.h"
+#include "types/hkpCollidable.h"
 #include "types/hkpRigidBody.h"
 #include "types/hkpEntity.h"
 #include "types/hkpReportContactMgr.h"
@@ -49,24 +52,6 @@ static_assert(sizeof(Struct_140b7e580_bodyA) == 0x29A, "Struct_140b7e580_bodyA l
 }
 
 namespace {
-// Struct_140b7e580_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b7e580_a5 {
-    unsigned char _pad_0[0x8];
-    unsigned long long constraintOwner;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7e580_a5) == 0x10, "Struct_140b7e580_a5 layout");
-}
-
-namespace {
-// Struct_140b7e7b0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b7e7b0_a3 {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7e7b0_a3) == 0x21, "Struct_140b7e7b0_a3 layout");
-}
-
-namespace {
 // Struct_140b7e8c0_a10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e8c0_a10 {
     unsigned char _pad_0[0x10];
@@ -76,39 +61,12 @@ static_assert(sizeof(Struct_140b7e8c0_a10) == 0x14, "Struct_140b7e8c0_a10 layout
 }
 
 namespace {
-// Struct_140b7e8c0_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b7e8c0_a5 {
-    unsigned char _pad_0[0x8];
-    void* constraintOwner;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7e8c0_a5) == 0x10, "Struct_140b7e8c0_a5 layout");
-}
-
-namespace {
 // Struct_140b7ea80_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7ea80_a2 {
     unsigned char _pad_0[0x4];
     unsigned char separatingVelocity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7ea80_a2) == 0x8, "Struct_140b7ea80_a2 layout");
-}
-
-namespace {
-// Struct_140b7e730_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7e730_v3 {
-    unsigned char _pad_0[0x298];
-    unsigned short listenerCount;  // 298  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7e730_v3) == 0x29A, "Struct_140b7e730_v3 layout");
-}
-
-namespace {
-// Struct_140b7e730_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7e730_v4 {
-    unsigned char _pad_0[0x298];
-    unsigned short listenerCount;  // 298  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7e730_v4) == 0x29A, "Struct_140b7e730_v4 layout");
 }
 
 namespace {
@@ -154,39 +112,12 @@ static_assert(sizeof(Struct_140b7e9f0_v3) == 0x2A0, "Struct_140b7e9f0_v3 layout"
 }
 
 namespace {
-// Struct_140b7ea80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7ea80_v7 {
-    unsigned char _pad_0[0x298];
-    short listenerCount;  // 298  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7ea80_v7) == 0x29A, "Struct_140b7ea80_v7 layout");
-}
-
-namespace {
-// Struct_140b7ea80_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7ea80_v8 {
-    unsigned char _pad_0[0x298];
-    short listenerCount;  // 298  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7ea80_v8) == 0x29A, "Struct_140b7ea80_v8 layout");
-}
-
-namespace {
 // Struct_140b7eb80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7eb80_a1 {
     unsigned char _pad_0[0x10];
     void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7eb80_a1) == 0x18, "Struct_140b7eb80_a1 layout");
-}
-
-namespace {
-// Struct_140b7eb80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7eb80_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned short memSize;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7eb80_v7) == 0xA, "Struct_140b7eb80_v7 layout");
 }
 
 namespace {
@@ -373,7 +304,7 @@ uint64_t hkpReportContactMgr::addContactPointImpl_140b7e580(uint64_t ctxA /* src
 
     if (ev.status == 1) {
         (*(void (**)(char*, uint64_t, uint64_t))(*(uint64_t*)a1 + 0x28))(
-            (char*)a1, 0, ((Struct_140b7e580_a5*)ownerRec)->constraintOwner);
+            (char*)a1, 0, (unsigned long long)((hkpProcessCollisionData*)ownerRec)->constraintOwner);
         return 0xFFFF;
     }
 
@@ -387,8 +318,8 @@ unsigned __int64 hkpReportContactMgr::removeContactPointImpl_140b7e730(short cpI
     SKD_FN(140b7e730);
     hkpReportContactMgr* reportContactMgr = this;
     CallFrame f;
-    Struct_140b7e730_v3* entity = (Struct_140b7e730_v3*)(((Struct_140b7e730_a1_2*)reportContactMgr)->bodyA);
-    Struct_140b7e730_v4* unk28 = (Struct_140b7e730_v4*)(((Struct_140b7e730_a1_2*)reportContactMgr)->bodyB);
+    hkpEntity* entity = (hkpEntity*)(((Struct_140b7e730_a1_2*)reportContactMgr)->bodyA);
+    hkpEntity* unk28 = (hkpEntity*)(((Struct_140b7e730_a1_2*)reportContactMgr)->bodyB);
     f.w = cpId;
     f.v11 = (__int64)reportContactMgr;
     __int64 world = (__int64)reportContactMgr->world;
@@ -397,9 +328,9 @@ unsigned __int64 hkpReportContactMgr::removeContactPointImpl_140b7e730(short cpI
     f.z = 0;
     f.v12 = constraintOwner;
     unsigned __int64 result = hkpWorldCallbackUtil_fireContactPointRemoved(world, &f);
-    if (entity->listenerCount)
+    if (entity->contactListeners.size)
         result = hkpEntityCallbackUtil_fireContactPointRemovedInternal((__int64)entity, &f);
-    if (unk28->listenerCount)
+    if (unk28->contactListeners.size)
         return hkpEntityCallbackUtil_fireContactPointRemovedInternal((__int64)unk28, &f);
     return result;
 }
@@ -414,10 +345,10 @@ unsigned long long hkpReportContactMgr::processContactImpl_140b7e7b0(char* colli
     unsigned long long result = (unsigned int)(unk30 - 1);
     self->contactPointCallbackDelay = unk30 - 1;
     if ((unsigned short)unk30 == 0) {
-        hkpEntity* entity = (hkpEntity*)(collidableB + ((Struct_140b7e7b0_a3*)collidableB)->ownerOffset);
+        hkpEntity* entity = (hkpEntity*)(collidableB + ((hkpCollidable*)collidableB)->ownerOffset);
         unsigned long long event[262];
         event[0] = (unsigned long long)collidableA;
-        hkpEntity* firstEntity = (hkpEntity*)(collidableA + ((Struct_140b7e7b0_a3*)collidableA)->ownerOffset);
+        hkpEntity* firstEntity = (hkpEntity*)(collidableA + ((hkpCollidable*)collidableA)->ownerOffset);
         event[1] = (unsigned long long)collidableB;
         unsigned short contactPointCallbackDelay = entity->contactPointCallbackDelay;
         if (firstEntity->contactPointCallbackDelay < contactPointCallbackDelay)
@@ -466,7 +397,7 @@ int hkpReportContactMgr::addToiImpl_140b7e8c0(void* bodyA /* src: GUESS (medium)
     if (entity->contactListeners.size != 0)
         hkpEntityCallbackUtil_fireContactPointAddedInternal(entity, &c);
     if (c.v22 == 1) {
-        this->removeToiImpl(((Struct_140b7e8c0_a5*)outputRec)->constraintOwner, out);
+        this->removeToiImpl((void *)((hkpProcessCollisionData*)outputRec)->constraintOwner, out);
     } else {
         *projVel = c.v21;
     }
@@ -520,13 +451,13 @@ unsigned long long hkpReportContactMgr::confirmToi_140b7ea80(unsigned long long*
     b.v21 = 0;
     b.v22 = 0;
     result = hkpWorldCallbackUtil_fireContactPointCallback(((Struct_140b7ea80_toiEvent*)toiEvent[2])->world, &b);
-    Struct_140b7ea80_v7* entity = (Struct_140b7ea80_v7*)toiEvent[2];
+    hkpEntity* entity = (hkpEntity*)toiEvent[2];
     b.v9 = 0;
-    if (entity->listenerCount)
+    if (entity->contactListeners.size)
         result = hkpEntityCallbackUtil_fireContactPointCallbackInternal(entity, &b);
-    Struct_140b7ea80_v8* secondEntity = (Struct_140b7ea80_v8*)toiEvent[3];
+    hkpEntity* secondEntity = (hkpEntity*)toiEvent[3];
     b.v9 = 1;
-    if (secondEntity->listenerCount)
+    if (secondEntity->contactListeners.size)
         return hkpEntityCallbackUtil_fireContactPointCallbackInternal(secondEntity, &b);
     return result;
 }
@@ -537,12 +468,12 @@ unsigned long long hkpReportContactMgr::confirmToi_140b7ea80(unsigned long long*
 __int64 hkpReportContactMgr::createContactMgr(char* collidableA /* src: GUESS (medium) */, char* collidableB /* src: GUESS (medium) */) {
     SKD_FN(140b7eb80);
     Struct_140b7eb80_a1* self = (Struct_140b7eb80_a1*)this;
-    char* bodyA = collidableA + ((Struct_140b7e7b0_a3*)collidableA)->ownerOffset;
-    char* bodyB = collidableB + ((Struct_140b7e7b0_a3*)collidableB)->ownerOffset;
+    char* bodyA = collidableA + ((hkpCollidable*)collidableA)->ownerOffset;
+    char* bodyB = collidableB + ((hkpCollidable*)collidableB)->ownerOffset;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    Struct_140b7eb80_v7* memory = (Struct_140b7eb80_v7*)obj->blockAlloc(0x38);
-    memory->memSize = 0x38;
+    hkReferencedObject* memory = (hkReferencedObject*)obj->blockAlloc(0x38);
+    memory->memSizeAndFlags = 0x38;
     return hkpReportContactMgr_ctor(memory, self->world, bodyA, bodyB);
 }
 

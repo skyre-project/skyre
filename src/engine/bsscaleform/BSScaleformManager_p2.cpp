@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScaleformManager.cpp.
 #include "polymorphic_object.h"
 #include "types/StatsMenu.h"
+#include "engine_views.h"
 #include "types/BSScaleformManager.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
@@ -11,23 +12,6 @@
 #include "global_names.h"  // global names
 #include "new_object.h"
 struct MemoryManager;
-namespace {
-// Struct_141170220_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141170220_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141170220_obj) == 0xC, "Struct_141170220_obj layout");
-}
-namespace {
-// Struct_141170220_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141170220_old {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141170220_old) == 0x10, "Struct_141170220_old layout");
-}
 namespace {
 // Struct_141170220_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141170220_slot {
@@ -43,10 +27,10 @@ MADE_BY_WITH(BSScaleformMovieLoadTask, 0x38, 14117f4b0, (void*, void*, __int64, 
 long long BSScaleformManager::UpdateRefCountedSlotAndNotify(void* slot__p, StatsMenu* initName /* src: GUESS (low) */, long long initParam /* src: GUESS (low) */, long long initParam2 /* src: GUESS (low) */, int initFlags /* src: GUESS (low) */, float initScale /* src: GUESS (low) */) {
     SKD_FN(141170220);
     Struct_141170220_slot* slot = (Struct_141170220_slot*)slot__p;  // src: GUESS (medium)
-    Struct_141170220_obj* obj;  // src: GUESS (medium) // newly built 0x38-byte object, refcount at +8
-    Struct_141170220_old* old;  // src: GUESS (medium) // previous occupant of *slot
-    obj = (Struct_141170220_obj*)new made::BSScaleformMovieLoadTask((void*)(char*)initName, (void*)initParam, initParam2, initFlags, initScale);
-    old = (Struct_141170220_old*)slot->loadTask;
+    CountedObject* obj;  // src: GUESS (medium) // newly built 0x38-byte object, refcount at +8
+    CountedObject* old;  // src: GUESS (medium) // previous occupant of *slot
+    obj = (CountedObject*)new made::BSScaleformMovieLoadTask((void*)(char*)initName, (void*)initParam, initParam2, initFlags, initScale);
+    old = (CountedObject*)slot->loadTask;
     // swap the slot; take a ref on the new object and release the old one
     if ((char*)old != (char*)obj) {
         if (obj)

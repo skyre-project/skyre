@@ -27,12 +27,11 @@ struct Struct_1412d15b0_a1 {
 static_assert(sizeof(Struct_1412d15b0_a1) == 0xC60, "Struct_1412d15b0_a1 layout");
 }
 
-extern "C" void FixedString_2047_Append(long long* dst, char* src, unsigned long long n);  // 1412716a0
-extern "C" char* FixedString_511_FixedString_Move(char* dst, char* src);  // 1412811d0
+extern "C" void FixedString_2047_Append(long long* dst, char* src, unsigned long long n) throw(...);  // 1412716a0
+extern "C" char* FixedString_511_FixedString_Move(char* dst, char* src) throw(...);  // 1412811d0
 
-#define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 
-extern "C" char* sub_1412d15b0(char* self, char* object /* src: GUESS (low) */)
+extern "C" char* sub_1412d15b0(char* self, char* object /* src: GUESS (low) */) noexcept
 {
   {
     *(long long*)self = *(long long*)object;
@@ -56,7 +55,7 @@ extern "C" char* sub_1412d15b0(char* self, char* object /* src: GUESS (low) */)
       }
       entry[3] = sourceText[3];
     } else {
-      CALL(FixedString_2047_Append(entry, (char*)(sourceText + 4), sourceText[3]));
+      FixedString_2047_Append(entry, (char*)(sourceText + 4), sourceText[3]);
     }
     sourceText[3] = 0;
     ((Struct_1412d15b0_v4*)sourceText)->inlineBuffer = 0;
@@ -64,8 +63,8 @@ extern "C" char* sub_1412d15b0(char* self, char* object /* src: GUESS (low) */)
     ((Struct_1412d15b0_a1*)self)->unk828 = ((Struct_1412d15b0_a1*)object)->unk828;
     ((Struct_1412d15b0_a1*)self)->unk830 = ((Struct_1412d15b0_a1*)object)->unk830;
     ((Struct_1412d15b0_a1*)self)->unk834 = ((Struct_1412d15b0_a1*)object)->unk834;
-    CALL(FixedString_511_FixedString_Move(self + 0x838, object + 0x838));
-    CALL(FixedString_511_FixedString_Move(self + 0xA48, object + 0xA48));
+    FixedString_511_FixedString_Move(self + 0x838, object + 0x838);
+    FixedString_511_FixedString_Move(self + 0xA48, object + 0xA48);
     ((Struct_1412d15b0_a1*)self)->unkC58 = ((Struct_1412d15b0_a1*)object)->unkC58;
   }
   return self;

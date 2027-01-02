@@ -110,7 +110,7 @@ void TESAmbushPackageData::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium
 }
 
 // sub_14049ebc0  name: TESAmbushPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GTESAmbushPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of TESAmbushPackageData)
-// TESAmbushPackageData scalar deleting dtor: reset vptrs, release member at +8, optional free(this, 0x10)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESAmbushPackageData* TESAmbushPackageData::DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = free storage after dtor */) {
     SKD_FN(14049ebc0);
     (*(void**)this) = TESAmbushPackageData_vftable;

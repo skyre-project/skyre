@@ -26,17 +26,6 @@ static_assert(sizeof(Struct_141174150_cache) == 0x118, "Struct_141174150_cache l
 }
 
 namespace {
-// Struct_141174070_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141174070_self {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    int stateType;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141174070_self) == 0x14, "Struct_141174070_self layout");
-}
-
-namespace {
 // Struct_141174150_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141174150_mgr {
     unsigned char _pad_0[0x1F8];
@@ -108,13 +97,13 @@ extern "C" int DAT_14369a278;
 // sub_141174070: BSScaleformFileOpener ctor (Scaleform state id 0xA); clears the global DAT_1432766e0.
 BSScaleformFileOpener* BSScaleformFileOpener::Construct() {
     SKD_FN(141174070);
-    Struct_141174070_self* self /* src: GUESS (high) */ = (Struct_141174070_self*)this;
-    self->stateType = 0xa;
+    BSScaleformFileOpener* self /* src: GUESS (high) */ = this;
+    self->SType = 0xa;
     *(void**)self = vtbl_1418ef390;
     self->refCount = 1;
     *(int*)g_BSScaleformFileOpener_ctor_flag = 0;
     *(void**)self = vtbl_141a9b450;
-    return (BSScaleformFileOpener*)self;  // src: GUESS (low)
+    return self;  // src: GUESS (low)
 }
 
 // sub_1411740d0  name: BSScaleformFileOpener::OpenFile  // src: LE_MAP (?OpenFile@BSScaleformFileOpener@@UAEPAVGFile@@PBDHH@Z, matched by vtable slot 0x1 of BSScaleformFileOpener)

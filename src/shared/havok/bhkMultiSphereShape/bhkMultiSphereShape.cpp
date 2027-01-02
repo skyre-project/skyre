@@ -176,22 +176,6 @@ struct Struct_1410b0e40_owner {
 static_assert(sizeof(Struct_1410b0e40_owner) == 0x10, "Struct_1410b0e40_owner layout");
 }
 namespace {
-// Struct_1410b0e40_refObj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b0e40_refObj2 {
-    unsigned char _pad_0[0x30];
-    unsigned char spheres[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b0e40_refObj2) == 0x38, "Struct_1410b0e40_refObj2 layout");
-}
-namespace {
-// Struct_1410b0e40_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b0e40_refObj {
-    unsigned char _pad_0[0x20];
-    int sphereCount;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b0e40_refObj) == 0x24, "Struct_1410b0e40_refObj layout");
-}
-namespace {
 struct ArrData {
     char* data;
     uint32_t size;
@@ -447,8 +431,8 @@ void bhkMultiSphereShape::CopySphereArray(void* owner__p) {
     Struct_1410b0e40_owner* owner /* src: GUESS (low) */ = (Struct_1410b0e40_owner*)owner__p;
     AutoMemContext scope(MC_HAVOK_SHAPE);  // src: GUESS (low) (RAII tag for core1 allocations)
     bhkShape_GetCinfo(self, owner);
-    Struct_1410b0e40_refObj* refObj = (Struct_1410b0e40_refObj*)self->referencedObject;  // src: GUESS (medium)
-    int count = refObj ? refObj->sphereCount : 0;  // src: GUESS (medium)
+    hkpMultiSphereShape* refObj = (hkpMultiSphereShape*)self->referencedObject;  // src: GUESS (medium)
+    int count = refObj ? refObj->numSpheres : 0;  // src: GUESS (medium)
     ArrData* arr = (ArrData*)&owner->sphereArray;  // src: GUESS (medium)
     arr->size = 0;
     int cap = arr->cap & 0x3FFFFFFF;  // src: GUESS (medium)
@@ -459,7 +443,7 @@ void bhkMultiSphereShape::CopySphereArray(void* owner__p) {
         hkArrayUtil_reserve(&(*(void**)&hkContainerHeapAllocator_s_alloc), arr, newCap, 0x10);
     }
     arr->size = count;
-    Struct_1410b0e40_refObj2* refObj2 = (Struct_1410b0e40_refObj2*)self->referencedObject;  // src: GUESS (medium)
+    hkpMultiSphereShape* refObj2 = (hkpMultiSphereShape*)self->referencedObject;  // src: GUESS (medium)
     char* src = refObj2 ? (char*)&refObj2->spheres : nullptr;  // src: GUESS (medium)
     ptrdiff_t n = count;  // src: GUESS (low)
     if (count > 0) {

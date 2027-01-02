@@ -2,6 +2,7 @@
 // sub_1409b48c0: TLS-tagged locked update of a refcounted pair node at a1+0xD8; returns previous TLS tag word.
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -14,18 +15,6 @@ struct Struct_1409b48c0_node {
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409b48c0_node) == 0x18, "Struct_1409b48c0_node layout");
-// Struct_1409b48c0_lock: a record only this function uses (the lock word pair at self+0xD8); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
-struct Struct_1409b48c0_lock {
-    unsigned int ownerThread;                 // 00  owner thread id  src: GUESS (medium)
-    int lockCount;                          // 04  recursion count  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b48c0_lock) == 0x8, "Struct_1409b48c0_lock layout");
-// Struct_1409b48c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b48c0_self {
-    unsigned char _pad_0[0xD8];
-    Struct_1409b48c0_lock lock;  // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409b48c0_self) == 0xE0, "Struct_1409b48c0_self layout");
 // Struct_1409b48c0_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b48c0_pair {
     unsigned char _pad_0[0x8];
@@ -56,13 +45,13 @@ struct TagScope {
 };
 }
 
-extern "C" unsigned int sub_1409b48c0(Struct_1409b48c0_self* self /* src: GUESS (high) */,
+extern "C" unsigned int sub_1409b48c0(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (high) */,
                                       unsigned flags /* src: GUESS (low) */,
                                       void* const* srcA /* src: GUESS (low) */,
                                       void* const* srcB /* src: GUESS (low) */) {
     unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tag(tlsSlot);
-    Struct_1409b48c0_lock* lockWord = &self->lock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockWord = &self->unk0D8;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockWord, 0);
     void* slots[3];  // src: GUESS (medium)
     slots[0] = 0;
@@ -94,9 +83,9 @@ extern "C" unsigned int sub_1409b48c0(Struct_1409b48c0_self* self /* src: GUESS 
     BSTSmartPointerIntrusiveRefCount_Release_b9000(slots[0]);
     if (lockWord) {
         _mm_lfence();
-        if (lockWord->ownerThread == GetCurrentThreadId()) {
+        if (lockWord->owningThread == GetCurrentThreadId()) {
             if (lockWord->lockCount == 1) {
-                lockWord->ownerThread = 0;
+                lockWord->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
             } else {

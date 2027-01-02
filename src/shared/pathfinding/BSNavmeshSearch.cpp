@@ -1,5 +1,6 @@
 // BSNavmeshSearch: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSNavmeshSearch.h
+#include <math.h>
 #include "types/BSTaskletManager.h"
 #include "types/BSTObjectArena.h"
 #include "ni_math.h"
@@ -18,15 +19,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1411ff670_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411ff670_self {
-    unsigned char _pad_0[0x78];
-    unsigned char openNodeBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSNavmeshSearch)
-};
-static_assert(sizeof(Struct_1411ff670_self) == 0x80, "Struct_1411ff670_self layout");
-}
-
 extern "C" char DAT_1418de218[];
 extern "C" char DAT_1420b32c0[];
 extern "C" char DAT_141ac1948[];
@@ -42,7 +34,7 @@ extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* list, long long 
 extern "C" long long BSTaskletManager_QInstance();  // 140ec3870
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(char* self);  // 1404ea080
 extern "C" void CombatNavmeshSearchT_FlattenHitList(char* self, long long node, long long hitArray, Struct_1404f01e0* contactArray);  // 1404e8990
-static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static inline float Sqrt(float x) { return sqrtf(x); }
 struct IAllocatorFunctor;
 extern "C" char DAT_1418de258[];
 extern "C" char DAT_1417e1408[];
@@ -63,23 +55,23 @@ BSNavmeshSearch* BSNavmeshSearch::Construct() {
     *(void**)&this->nextNodeSlot = 0;
     *(void**)&this->oldestNodeSlot = 0;
     this->allocatedNodeCount = 0;
-    *(void**)&self->nodeMapCapacity = 0;
-    this->nodeMapGood = 0;
-    *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
-    *(void**)&this->nodeMapEntries = 0;
+    *(void**)&self->nodeMap.capacity = 0;
+    this->nodeMap.good = 0;
+    *(void**)&this->nodeMap.sentinel = g_NavMeshSearchClosePoint_ctor_data;
+    *(void**)&this->nodeMap.entries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;
-    crt_memset(((Struct_1411ff670_self*)self)->openNodeBuckets, 0, 0xA0);  // zeroes the 0xA0-byte search block
+    crt_memset(self->openNodeBuckets, 0, 0xA0);  // zeroes the 0xA0-byte search block
     *(void**)&this->bestNodeSoFar = 0;
     *(void**)&this->lastSearchedNode = 0;
     *(void**)&this->startAStarNode = 0;
     this->connectedNodesCapacity = 0x80000000u;
     BSTArrayBase_ctor((char*)&self->connectedNodesCount);  // sub-object constructor
-    this->unk158 = 0;
+    this->isTaskletThread = 0;
     *(void**)self = BSNavmeshSearch_vftable;
-    *(void**)&self->unk170 = 0;
-    *(unsigned int*)&self->unk178 = 0;
-    *(void**)&self->unk190 = 0;
-    *(unsigned int*)&self->unk198 = 0;
+    *(void**)&self->fromLocation = 0;
+    *(unsigned int*)&self->fromLocation.z = 0;
+    *(void**)&self->toLocation = 0;
+    *(unsigned int*)&self->toLocation.z = 0;
     this->filters = nullptr;
     this->preferredTriangleMultiplier = fPreferredTriangleMultiplier_Pathfinding;
     return self;
@@ -280,7 +272,7 @@ bool BSNavmeshSearch::GetNodeConnections(char* expanded /* src: GUESS (high) */,
 }
 
 // sub_141200190  name: BSNavmeshSearch::`scalar deleting destructor'  // src: FO4_PDB (BSNavmeshSearch::`scalar deleting destructor', vtable sim 0.71)
-// BSNavmeshSearch scalar deleting dtor: set vptr, base dtor, optional sized delete (flags&1)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSNavmeshSearch* BSNavmeshSearch::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141200190);
     *(void**)this = BSNavmeshSearch_vftable;  // reset vptr to this class's vtable

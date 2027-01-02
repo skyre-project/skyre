@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CombatPath;
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatProjectileAimController;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -18,7 +19,7 @@ struct CombatBehaviorFleeToCover {
     static __declspec(noinline) CombatBehaviorTreeNodeObject* Create(); // sub_1408a5f60
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorFleeToCover::spPath (path updated in Update and saved first, ahead of the cover objects)
+    CombatPath* path;                        // 00  // src: FO4_PDB (confidence: high) CombatBehaviorFleeToCover::spPath (path updated in Update and saved first, ahead of the cover objects)  // type src: FO4_PDB
     void* coverSearch;                       // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFleeToCover::spCoverSearch (cover search saved second, before the search result)
     void* coverSearchResult;                 // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorFleeToCover::spCoverSearchResult)
 };

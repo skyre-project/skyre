@@ -1,4 +1,5 @@
 // name: hkDataObjectNative::getHandle  // src: HAVOK_SDK (vtable slot 0x1 of hkDataObjectNative, declared by hkDataObjectImpl)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 
 namespace {
 // Struct_140c655d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

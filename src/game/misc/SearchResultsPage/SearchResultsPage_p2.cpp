@@ -2,6 +2,7 @@
 // Layout: types/SearchResultsPage.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with SearchResultsPage.cpp.
 #include "types/MemoryManager.h"
+#include "types/UI_element.h"
 #include "types/UI_Text.h"
 #include "types/SearchResultsPage.h"
 #include <stdint.h>
@@ -77,32 +78,6 @@ struct Struct_141616410_icon1 {
     float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141616410_icon1) == 0x10, "Struct_141616410_icon1 layout");
-}
-namespace {
-// Struct_141616410_innerCtrl2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141616410_innerCtrl2 {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    unsigned int left;                 // 0C  src: GUESS (low)
-    unsigned int top;                 // 10  src: GUESS (low)
-    unsigned char right[0x4];           // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141616410_innerCtrl2) == 0x18, "Struct_141616410_innerCtrl2 layout");
-}
-namespace {
-// Struct_141616410_headerLabel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141616410_headerLabel {
-    void* vtbl;                        // 00  src: GUESS (medium)
-    char visible;                         // 08  src: GUESS (low) (field of UI_Text3)
-    char enabled;                         // 09  src: GUESS (low) (field of UI_Text3)
-    unsigned char _pad_A[0x8E];
-    unsigned int color;  // 98  src: GUESS (medium)
-    unsigned char _pad_9C[0xC];
-    float fontSize;  // A8  src: GUESS (low) (field of UI_Text3)
-    unsigned char _pad_AC[0x2C];
-    void* ref;  // D8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_141616410_headerLabel) == 0xE0, "Struct_141616410_headerLabel layout");
 }
 namespace {
 // Struct_141616410_innerCtrl1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -326,7 +301,7 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     this->pageHost = parent;
 
     Obj90A* headerPanel = new Obj90A(this);  // src: GUESS (low)
-    this->bottomBar = headerPanel;
+    this->bottomBar = (UI_bottomBar*)headerPanel;
     UI_bottomBar_Initialize(headerPanel, parent);
 
     this->vf11();
@@ -350,33 +325,33 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     this->resultList = (InfiniteList*)resultsPanel;
     this->isFillingList = 0;
 
-    Struct_141616410_headerLabel* headerLabel = (Struct_141616410_headerLabel*)new ObjF8(this, "Search results for: ");  // src: GUESS (medium)
-    this->titleText = (UI_Text3*)headerLabel;
+    UI_Text3* headerLabel = (UI_Text3*)new ObjF8(this, "Search results for: ");  // src: GUESS (medium)
+    this->titleText = headerLabel;
     if (headerLabel->fontSize != 56.0f) {
-        void* previousRef = headerLabel->ref;  // src: GUESS (low)
+        void* previousRef = headerLabel->debugText;  // src: GUESS (low)
         if (previousRef)
             GRefCountNTSImpl_Release(previousRef);
-        headerLabel->ref = nullptr;
+        headerLabel->debugText = nullptr;
         headerLabel->fontSize = 56.0f;
     }
-    headerLabel = (Struct_141616410_headerLabel*)this->titleText;
-    if (headerLabel->color != 0xFFFFFFFF) {
-        void* previousRef = headerLabel->ref;  // src: GUESS (low)
+    headerLabel = this->titleText;
+    if (headerLabel->textColor != 0xFFFFFFFF) {
+        void* previousRef = headerLabel->debugText;  // src: GUESS (low)
         if (previousRef)
             GRefCountNTSImpl_Release(previousRef);
-        headerLabel->ref = nullptr;
-        headerLabel->color = 0xFFFFFFFF;
+        headerLabel->debugText = nullptr;
+        headerLabel->textColor = 0xFFFFFFFF;
     }
-    headerLabel = (Struct_141616410_headerLabel*)this->titleText;
-    if ((void**)headerLabel->vtbl == vtbl_141b599b8)
+    headerLabel = this->titleText;
+    if ((void**)(*(void **)headerLabel) == vtbl_141b599b8)
         headerLabel->visible = 1;
     else
-        (*(void (**)(char*, bool))((void**)headerLabel->vtbl + 5))((char*)headerLabel, true);
-    headerLabel = (Struct_141616410_headerLabel*)this->titleText;
-    if ((void**)headerLabel->vtbl == vtbl_141b599b8)
+        (*(void (**)(char*, bool))((void**)(*(void **)headerLabel) + 5))((char*)headerLabel, true);
+    headerLabel = this->titleText;
+    if ((void**)(*(void **)headerLabel) == vtbl_141b599b8)
         headerLabel->enabled = 1;
     else
-        (*(void (**)(char*, bool))((void**)headerLabel->vtbl + 6))((char*)headerLabel, true);
+        (*(void (**)(char*, bool))((void**)(*(void **)headerLabel) + 6))((char*)headerLabel, true);
 
     UI_Text3* bestLabel = (UI_Text3*)new ObjF8(this, "Best Results");  // src: GUESS (medium)
     this->sortText = bestLabel;
@@ -470,13 +445,13 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
     this->upArrow->vf6(true);
 
     alignas(16) __m128 r_c0f0 = kVec4_0_70_160_0;  // src: GUESS (low)
-    Struct_141616410_innerCtrl2* innerCtrl2 = (Struct_141616410_innerCtrl2*)this->upArrow->image3;  // src: GUESS (low)
-    if ((void**)innerCtrl2->vtbl == vtbl_141b59880) {
-        innerCtrl2->left = 0;
-        innerCtrl2->top = 0x428C0000;
+    UI_element* innerCtrl2 = (UI_element*)this->upArrow->image3;  // src: GUESS (low)
+    if ((void**)(*(void **)innerCtrl2) == vtbl_141b59880) {
+        innerCtrl2->left = 0.0f;
+        innerCtrl2->top = 70.0f;
         *(uint64_t*)&innerCtrl2->right = 0x43200000;
     } else {
-        (*(void (**)(char*, __m128*))((void**)innerCtrl2->vtbl + 8))((char*)innerCtrl2, &r_c0f0);
+        (*(void (**)(char*, __m128*))((void**)(*(void **)innerCtrl2) + 8))((char*)innerCtrl2, &r_c0f0);
     }
 
     FuncStorage sortCallback;  // src: GUESS (low)

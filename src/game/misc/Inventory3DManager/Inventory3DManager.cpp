@@ -38,14 +38,6 @@
 #include "types/TESObjectBOOK.h"
 
 namespace {
-// Struct_14093d990_g_pPlayer: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14093d990_g_pPlayer {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_14093e360_models_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14093e360_models_el {
     unsigned char _pad_0[0x10];
@@ -111,15 +103,6 @@ struct UI3DSceneManager;
 // Opaque_14093d990_unusedArg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14093d990_unusedArg3;
 
-
-namespace {
-// Struct_14093e1c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14093e1c0_entry {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14093e1c0_entry) == 0xF8, "Struct_14093e1c0_entry layout");
-}
 
 extern "C" void* MenuControls_RegisterHandler(void* a, char* b);  // 14095f4b0
 #include <stdint.h>
@@ -342,7 +325,7 @@ void* Inventory3DManager::Begin3D(unsigned handle /* src: GUESS (medium) */) {
         subObject = subObject->Construct(unusedArg1, unusedArg2, (Opaque_1402dd7d0_handleArg4*)unusedArg3);
     this->tempRef = subObject;  // attached sub-object, stored at +0x38
     ((TESForm*)subObject)->SetTemporary();
-    this->tempRef->SetOwner((TESForm*)((Struct_14093d990_g_pPlayer*)(*(char**)g_pPlayer))->baseForm);
+    this->tempRef->SetOwner((TESForm*)((TESObjectREFR*)(*(char**)g_pPlayer))->data.objectReference);
     *(u64*)&this->zoomDistance = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
     *(char*)&this->enableUserInput = 1;
     return MenuControls_RegisterHandler(g_pMenuControls, (char*)this);
@@ -631,7 +614,7 @@ unsigned int Inventory3DManager::UnloadInventoryItem() {
         if (this->loadedModels.unk00 >= 0)
             entryBase = (char*)this->loadedModels.unk08;  // heap-allocated array pointer
         unsigned long long lastIdx = (unsigned long long)(unsigned int)((int)this->loadedModelCount - 1);  // src: GUESS (medium) (last entry index)
-        Struct_14093e1c0_entry* entry = (Struct_14093e1c0_entry*)*(char**)(entryBase + (lastIdx << 5) + 0x10);  // src: GUESS (medium) (entry object)
+        NiAVObject* entry = (NiAVObject*)*(char**)(entryBase + (lastIdx << 5) + 0x10);  // src: GUESS (medium) (entry object)
         entry->flags |= 1u;
     }
     BSReadWriteLock_LockForWrite((volatile unsigned long*)&this->originalExtra._lock);  // BSReadWriteLock::LockForWrite
@@ -866,8 +849,8 @@ __int64 Inventory3DManager::UnloadModel(void* req__p) {
         } else {
             if (typeCode == 0x1b)
                 goto LABEL_22;
-            ((TESObjectREFR*)(*(void**)&this->tempRef))->SetObjectReference((TESBoundObject*)resolved);
-            arg = (TESObjectREFR*)*(void**)&this->tempRef;
+            this->tempRef->SetObjectReference((TESBoundObject*)resolved);
+            arg = this->tempRef;
         }
         ((TESObject*)resolved)->UnClone3D(arg);
     }
@@ -910,7 +893,7 @@ void Inventory3DManager::SetupItemForDisplay(TESForm* item /* src: GUESS (low) *
         return;
     if (!item)
         return;
-    TESObjectREFR* dispatcher = (TESObjectREFR*)*(char**)&this->tempRef;  // src: GUESS (low)
+    TESObjectREFR* dispatcher = this->tempRef;  // src: GUESS (low)
     if (!dispatcher)
         return;
     unsigned char formType = item->formType;  // src: GUESS (low)

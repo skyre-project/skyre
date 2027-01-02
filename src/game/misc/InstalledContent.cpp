@@ -24,14 +24,6 @@ struct Struct_140607ce0_holder {
 static_assert(sizeof(Struct_140607ce0_holder) == 0x690, "Struct_140607ce0_holder layout");
 }
 
-namespace {
-// Struct_140607ce0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140607ce0_subObj {
-    unsigned char _pad_0[0x10];
-    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140607ce0_subObj) == 0x18, "Struct_140607ce0_subObj layout");
-}
 struct Opaque_140607ce0_alloc;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -216,12 +208,12 @@ InstalledContent* InstalledContent::ScriptEventSource() {
     // the -8 check is an invalid-pointer guard; it records the global only for a real object
     g_pInstalledContent = ((char*)self == (char*)-8) ? 0 : (void*)self;
     *(void**)self = InstalledContent_vftable;
-    Struct_140607ce0_subObj* subObj = (Struct_140607ce0_subObj*)&self->pluginEntries;  // src: GUESS (medium)
+    clib::BSTArray<void>* subObj = &self->pluginEntries;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(subObj);
-    BSTArrayBase_ctor(&subObj->arrayBase);
-    subObj = (Struct_140607ce0_subObj*)&self->registeredPluginEntries;
+    BSTArrayBase_ctor(&subObj->size);
+    subObj = &self->registeredPluginEntries;
     BSTArrayHeapAllocator_ctor(subObj);
-    BSTArrayBase_ctor(&subObj->arrayBase);
+    BSTArrayBase_ctor(&subObj->size);
     this->unk10 = 0;
     // one-time init guard for the allocator
     Opaque_140607ce0_alloc* alloc = (Opaque_140607ce0_alloc*)MemoryManager::Instance().Allocate(0x60, 0, false);  // src: GUESS (medium)
@@ -246,7 +238,7 @@ BSEventNotifyControl InstalledContent::ProcessEvent() {
 }
 
 // sub_14060ae60  name: InstalledContent::~InstalledContent  // src: GUESS (confidence: medium) (scalar deleting dtor: resets vtable, tears down members, unregisters from ScriptEventSourceHolder, f)
-// sub_14060ae60: scalar deleting dtor for a BSTEventSink<TESLoadGameEvent>-derived object (size 0x58)
+// sub_14060ae60: Destroys the object; the caller's flag says whether its memory is freed too.
 InstalledContent* InstalledContent::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete of the 0x58 block) */) {
     SKD_FN(14060ae60);
     // Reset vtable to the base-class table before tearing down members.

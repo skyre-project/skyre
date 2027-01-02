@@ -12,25 +12,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_14040ffe0_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14040ffe0_unk48 {
-    unsigned char _pad_0[0x12C];
-    unsigned char drawDecals[0x1];          // 12C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSShaderAccumulator)
-    unsigned char drawBlendedDecals[0x23];         // 12D  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSShaderAccumulator)
-    int renderMode;                         // 150  src: GUESS (low) (field of BSShaderAccumulator)
-};
-static_assert(sizeof(Struct_14040ffe0_unk48) == 0x154, "Struct_14040ffe0_unk48 layout");
-}
-namespace {
-// Struct_14040ffe0_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14040ffe0_unk50 {
-    unsigned char _pad_0[0x11C];
-    unsigned char cameraRelatedUpdates[0x3];          // 11C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSGeometryListCullingProcess)
-    unsigned char doCustomCullPlanes[0x1];          // 11F  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSGeometryListCullingProcess)
-};
-static_assert(sizeof(Struct_14040ffe0_unk50) == 0x120, "Struct_14040ffe0_unk50 layout");
-}
 struct BSCullingProcess;
 struct MemoryManager;
 extern "C" char DAT_141868af8[];
@@ -66,9 +47,9 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
         if (oldAccumulator && _InterlockedExchangeAdd((volatile long*)&oldAccumulator->_refCount, -1) == 1)
             oldAccumulator->DeleteThis();
     }
-    ((Struct_14040ffe0_unk48*)holder->accumulator)->renderMode = 0x1C;
-    *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->drawDecals) = 0;
-    *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->drawBlendedDecals) = 0;
+    ((BSShaderAccumulator*)holder->accumulator)->renderMode = 0x1C;
+    *((char*)&((BSShaderAccumulator*)holder->accumulator)->drawDecals) = 0;
+    *((char*)&((BSShaderAccumulator*)holder->accumulator)->drawBlendedDecals) = 0;
     // +0x50 slot: culling object, 0x30200 bytes, plain pointer (not refcounted)
     BSGeometryListCullingProcess* mem = (BSGeometryListCullingProcess*)MemoryManager::Instance().Allocate(0x30200, 0, false);  // src: GUESS (medium)
     BSGeometryListCullingProcess* cullingProcess = mem;  // src: GUESS (medium)
@@ -83,7 +64,7 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
     }
     holder->cullingProcess = cullingProcess;
     cullingProcess->recurseToGeometry = 0;
-    *((char*)((Struct_14040ffe0_unk50*)holder->cullingProcess)->doCustomCullPlanes) = 0;
-    *((char*)((Struct_14040ffe0_unk50*)holder->cullingProcess)->cameraRelatedUpdates) = 0;
+    *((char*)&((BSGeometryListCullingProcess*)holder->cullingProcess)->doCustomCullPlanes) = 0;
+    *((char*)&((BSGeometryListCullingProcess*)holder->cullingProcess)->cameraRelatedUpdates) = 0;
     return (void**)holder;  // src: GUESS (low)
 }

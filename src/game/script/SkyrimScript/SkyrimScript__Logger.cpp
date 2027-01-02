@@ -18,10 +18,9 @@ extern "C" char BSLog_WriteEntry(void* obj, const char* a, unsigned char z);  //
 extern "C" char DAT_1420bca10;
 
 // sub_1409bbc30  name: SkyrimScript::Logger::~Logger  // src: LE_MAP (??1Logger@SkyrimScript@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 8.8)
-// sub_1409bbc30: SkyrimScript::Logger dtor (vptr reset, member release, sub-object dtors, tail to base dtor)
 void SkyrimScript__Logger::Destruct_1409bbc30() {
     SKD_FN(1409bbc30);
-    BSLog* unkObj = (BSLog*)this->log;  // src: GUESS (low) (raw pointer at 0xA8, purpose unknown)
+    BSLog* unkObj = this->log;  // src: GUESS (low) (raw pointer at 0xA8, purpose unknown)
     *(void**)this = SkyrimScript_Logger_vftable;  // reset vptr to this class's vtable
     if (unkObj) {
         SkyrimScript_Log_Close(unkObj);
@@ -46,7 +45,7 @@ void SkyrimScript__Logger::LogMessage(void* arg /* src: GUESS (low) */) {
         if (helper) {
             helper = PathConcat(helper, this->logName.data, this->logPath.data, true, 4, 0x800);
         }
-        this->log = helper;
+        this->log = (BSLog*)helper;
         if (helper) {
         LABEL_8:
             BSLog_WriteEntry(helper, (const char*)arg, 0);
@@ -55,10 +54,10 @@ void SkyrimScript__Logger::LogMessage(void* arg /* src: GUESS (low) */) {
 }
 
 // sub_1409bbe20  name: SkyrimScript::Logger::`scalar deleting destructor'  // src: LE_MAP (??_GLogger@SkyrimScript@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::Logger)
-// sub_1409bbe20: SkyrimScript::Logger deleting destructor (vptr reset, member/base dtors, optional delete of this).
+// sub_1409bbe20: Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript__Logger* SkyrimScript__Logger::Destruct_1409bbe20(char flags /* src: GUESS (medium) */) {
     SKD_FN(1409bbe20);
-    BSLog* ownedPtr = (BSLog*)this->log;  // src: GUESS (low)
+    BSLog* ownedPtr = this->log;  // src: GUESS (low)
     *(void**)this = SkyrimScript_Logger_vftable;
     if (ownedPtr) {
         SkyrimScript_Log_Close(ownedPtr);
@@ -86,7 +85,7 @@ void* SkyrimScript__Logger::GetLog() {
         if (obj) {
             obj = (Struct_140ff9ac0*)((long long (*)(void* a, const char* b, const char* c, bool d, int e, unsigned int f))PathConcat)(obj, this->logName.data, this->logPath.data, true, 4, 0x800);  // src: GUESS (low)
         }
-        this->log = obj;
+        this->log = (BSLog*)obj;
     }
     return obj;  // src: GUESS (low)
 }

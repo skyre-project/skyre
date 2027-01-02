@@ -146,7 +146,7 @@ void BGSActionData::Destruct_1402402e0() {
 }
 
 // sub_140240510  name: BGSActionData::~BGSActionData  // src: COMMONLIB (vtable slot 0x0: virtual ~BGSActionData() override)
-// BGSActionData scalar deleting destructor: vtbl store, member teardown, base dtor, optional free(0x60).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSActionData* BGSActionData::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140240510);
     // Reset the vtable to the base class before tearing down members.
@@ -205,7 +205,6 @@ void BGSActionData::Destruct_14055ec90() {
 }
 
 // sub_14078db90  name: TESActionData::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// BGSActionData default-style constructor (sub_14078db90)
 void* BGSActionData::Ctor() {
     SKD_FN(14078db90);
     __assume(this != nullptr);

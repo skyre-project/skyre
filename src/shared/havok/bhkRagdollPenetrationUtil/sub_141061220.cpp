@@ -34,17 +34,6 @@ struct Struct_141061220_rec {
 static_assert(sizeof(Struct_141061220_rec) == 0x18, "Struct_141061220_rec layout");
 }
 
-namespace {
-// Struct_141061220_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141061220_node {
-    unsigned char _pad_0[0x118];
-    void* childArray;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_141061220_node) == 0x128, "Struct_141061220_node layout");
-}
 extern "C" char DAT_143337678[];
 extern "C" void sub_141061c50(void* rec, bhkRigidBody* obj, void* a, void* b);
 extern "C" unsigned long long sub_141061220(NiNode*, Struct_141061220_rec* rec /* src: GUESS (medium) */);
@@ -69,15 +58,15 @@ extern "C" unsigned long long sub_141061220(NiNode* self, Struct_141061220_rec* 
             if (sel != 0) sub_141061c50(rec, sel, (void*)rec->unk10, (void*)rec->unk08);
         }
     }
-    Struct_141061220_node* node = (Struct_141061220_node*)self->AsNode();  // src: GUESS (low) -- child container
+    NiNode* node = self->AsNode();  // src: GUESS (low) -- child container
     if (node != 0) {
-        unsigned short n = node->childCount;  // src: GUESS (medium) -- child count
+        unsigned short n = node->children.freeIdx;  // src: GUESS (medium) -- child count
         if (n != 0) {
             unsigned int i = 0;
             u64 off = 0;
             do {
                 if ((unsigned int)ret == 1) return ret;
-                NiNode* child = (NiNode*)*(void**)((char*)node->childArray + off);
+                NiNode* child = (NiNode*)*(void**)((char*)node->children.data + off);
                 ret = sub_141061220(child, rec);
                 off += 8;
                 ++i;

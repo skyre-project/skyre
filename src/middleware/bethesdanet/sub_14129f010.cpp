@@ -2,18 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14129f010: clone a CallbackImpl<...> (0x4D0 bytes) into *out, returns out.
 #include "types/Struct_14127e770.h"
+#include "types/bnet__CallbackBase.h"
 #include "types/Struct_1412847d0.h"
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14129f010_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14129f010_v4 {
-    unsigned char _pad_0[0x18];
-    unsigned char inlineStorage[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14129f010_v4) == 0x20, "Struct_14129f010_v4 layout");
-}
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ad5680[];
@@ -45,7 +37,7 @@ extern "C" void** sub_14129f010(Struct_14127e770* self, void** out) {
             void* sourceCopy;
             {
                 TmpGuard g;
-                sourceCopy = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &g, ((Struct_14129f010_v4*)newCallback)->inlineStorage, 0x60);
+                sourceCopy = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &g, (unsigned char*)((bnet__CallbackBase*)newCallback)->inlineStorage, 0x60);
                 bnet_OwnedPointer_assign_9e3b0(&newCallback->callable, sourceCopy);
             }
             void (*unk10)(void*) = (void (*)(void*))self->destroyFunction;

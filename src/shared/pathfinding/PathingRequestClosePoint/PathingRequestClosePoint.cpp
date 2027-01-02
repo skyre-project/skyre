@@ -9,7 +9,7 @@
 #include "types/PathingStreamLoadGame.h"
 #include "global_names.h"  // global names
 
-extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
+extern "C" void BSPathingLocation_ctor_b65c0(void* p) throw(...);  // 1411b65c0
 extern "C" char vtbl_1418debc8[];
 #define EH(x) try { x; } catch (...) { throw; }
 extern "C" void PathingRequest_dtor(void* self);  // 1404e3290
@@ -59,23 +59,35 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418dec00[];
 
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedRequest {
+    __forceinline ConstructedRequest() { ((PathingRequestClosePoint*)this)->Construct_1404e3260(); }
+    ~ConstructedRequest() { PathingRequest_dtor(this); }
+};
+struct ClosePointConstructor : ConstructedRequest {
+    __forceinline ClosePointConstructor() {
+        PathingRequestClosePoint* request = (PathingRequestClosePoint*)this;
+        *(void**)request = vtbl_1418debc8;
+        BSPathingLocation_ctor_b65c0((char*)&request->minDistLoc[0]);
+        *(int32_t*)&request->minDistance = 0x43000000;
+        *(int32_t*)&request->maxDistance = 0x45000000;
+        // this flag and the byte behind it
+        ((bool*)&request->preferredTrisOnly)[0] = false;
+        ((bool*)&request->preferredTrisOnly)[1] = false;
+        request->succeeded = 0;
+        // flag bits in regions not typed by the header
+        request->minDistLocFlags |= 2;
+        request->goal.location.flags |= 2;
+    }
+};
+}
+
 // sub_1404f2240  name: PathingRequestClosePoint::PathingRequestClosePoint  // src: FO4_PDB (PathingRequestClosePoint::PathingRequestClosePoint, grow rv6 G1)
 PathingRequestClosePoint* PathingRequestClosePoint::Construct_1404f2240() {
     SKD_FN(1404f2240);
-  // base ctor first, then install this class's vtable
-  EH(this->Construct_1404e3260());
-  *(void**)this = vtbl_1418debc8;
-  // defaultParameters smart pointer at +0x100 (inline member not typed in header)
-  EH(BSPathingLocation_ctor_b65c0((char*)&this->minDistLoc[0]));
-  *(int32_t*)&this->minDistance = 0x43000000;
-  *(int32_t*)&this->maxDistance = 0x45000000;
-  // 16-bit store over the 8-bit preferredTrisOnly field; kept as written
-  *(unsigned short*)&this->preferredTrisOnly = 0;
-  this->succeeded = 0;
-  // flag bits in regions not typed by the header
-  this->minDistLocFlags |= 2;
-  this->goal.location.flags |= 2;
-  return this;
+    ((ClosePointConstructor*)this)->ClosePointConstructor::ClosePointConstructor();
+    return this;
 }
 
 // sub_1404f22c0  name: PathingRequestClosePoint::PathingRequestClosePoint  // src: FO4_PDB (PathingRequestClosePoint::PathingRequestClosePoint, grow rv6 G3)
@@ -142,7 +154,7 @@ long long PathingRequestClosePoint::Read(PathingStreamLoadGame* arStream /* name
 }
 
 // sub_1404f2580  name: PathingRequestClosePoint::~PathingRequestClosePoint  // src: GUESS (confidence: high) (tears down the +0x100 subobject, runs base cleanup, and frees 0x140 bytes when flag bit0 is set scal)
-// sub_1404f2580: teardown of object at this (+0x100 sub-object, base cleanup, optional sized free when flag bit0 set); returns this
+// sub_1404f2580: Destroys the object; the caller's flag says whether its memory is freed too.
 PathingRequestClosePoint* PathingRequestClosePoint::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1404f2580);
     BSPathingLocation_dtor_b6ab0(&this->minDistLoc[0]);

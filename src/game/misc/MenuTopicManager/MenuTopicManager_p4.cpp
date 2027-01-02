@@ -1,6 +1,7 @@
 // MenuTopicManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuTopicManager.h
 #include "types/TESObjectREFR.h"
+#include "types/BGSDialogueBranch.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
 #include "types/DialogueResponseNode.h"
@@ -32,28 +33,8 @@ struct Struct_DialogueResponseNode_unk50 {
 };
 }
 
-namespace {
-// Struct_1405efb90_infoObj: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1405efb90_infoObj {
-    unsigned char _pad_0[0x1A];
-    signed char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x1];
-    unsigned char unk1C[0x8];  // 1C
-};
-static_assert(sizeof(Struct_1405efb90_infoObj) == 0x24, "Struct_1405efb90_infoObj layout");
-}
-
 struct Actor;
 
-namespace {
-// Struct_1405efb90_subData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405efb90_subData {
-    unsigned char _pad_0[0x20];
-    unsigned int flags;  // 20  src: GUESS (low) (field of BGSDialogueBranch)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1405efb90_subData) == 0x28, "Struct_1405efb90_subData layout");
-}
 struct IAllocatorFunctor;
 extern "C" char DAT_143211af9;
 extern "C" char DAT_143211afa;
@@ -88,7 +69,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
     RefRelease refGuard;  // src: GUESS (low)
     refGuard.p = nullptr;
     MenuTopicManager* self = this;
-    Struct_1405efb90_infoObj* infoObj = (Struct_1405efb90_infoObj*)nullptr;  // src: GUESS (medium) bound object of the handle
+    TESObjectREFR* infoObj = (TESObjectREFR*)nullptr;  // src: GUESS (medium) bound object of the handle
     Actor* refObj = nullptr;  // src: GUESS (medium) set only when formType == 0x3e
     DialogueResponseNode* selNodePtr;  // src: GUESS (medium) selectedResponseNode deref
     DialogueResponseNode* selNode = 0;  // src: GUESS (medium) first qword of the node
@@ -109,19 +90,19 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
         selNode = 0;
     handleOut = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer(&self->speaker, &handleOut);
-    infoObj = (Struct_1405efb90_infoObj*)handleOut;
+    infoObj = (TESObjectREFR*)handleOut;
     refGuard.p = (char*)infoObj;
     if (selNode && infoObj) {
         refObj = nullptr;
         if (infoObj->formType == 0x3e)
             refObj = (Actor*)infoObj;
         {
-            Struct_1405efb90_subData* subData = (Struct_1405efb90_subData*)((Struct_DialogueResponseNode_unk50*)selNode->topic)->unk38;
+            BGSDialogueBranch* subData = (BGSDialogueBranch*)((Struct_DialogueResponseNode_unk50*)selNode->topic)->unk38;
             if (subData && (subData->flags & 4) != 0) {
-                ((TESObjectREFR*)infoObj)->SetExclusiveBranch((BGSDialogueBranch*)subData);  // retail 0x1405efc22: rdx = v11 ([[rsi+0x50]+0x38]) still live; class: GUESS (confidence: medium) (read, not recorded)
+                infoObj->SetExclusiveBranch(subData);  // retail 0x1405efc22: rdx = v11 ([[rsi+0x50]+0x38]) still live; class: GUESS (confidence: medium) (read, not recorded)
                 self->isGreetingPlayer = 0;
-            } else if (((TESObjectREFR*)infoObj)->GetExclusiveBranch() && !self->isGreetingPlayer) {
-                ((TESObjectREFR*)infoObj)->SetExclusiveBranch(nullptr);  // class: GUESS (confidence: medium) (read, not recorded)
+            } else if (infoObj->GetExclusiveBranch() && !self->isGreetingPlayer) {
+                infoObj->SetExclusiveBranch(nullptr);  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
         {
@@ -166,7 +147,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
                         if (!Actor_IsTalking(refObj))
                             goto LABEL_33;
                     } else {
-                        handleTarget = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&((TESObjectREFR*)infoObj)->extraList);
+                        handleTarget = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&infoObj->extraList);
                         if (!handleTarget)
                             goto LABEL_33;
                         handleSlot = (char*)&handleTarget->sound.soundID;
@@ -174,7 +155,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
                             goto LABEL_33;
                     }
                     self->skipNextVoiceAdvance = 0;
-                    ((TESObjectREFR*)infoObj)->StopCurrentDialogue();  // class: GUESS (confidence: medium) (read, not recorded)
+                    infoObj->StopCurrentDialogue();  // class: GUESS (confidence: medium) (read, not recorded)
                     return;
                 }
             }

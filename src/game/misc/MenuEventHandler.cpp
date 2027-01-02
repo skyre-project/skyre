@@ -2,18 +2,9 @@
 // Layout: types/MenuEventHandler.h
 #include "polymorphic_object.h"
 #include "types/MenuEventHandler.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14093d8c0_sharedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14093d8c0_sharedRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14093d8c0_sharedRef) == 0x10, "Struct_14093d8c0_sharedRef layout");
-}
 
 namespace {
 // Struct_14093d8c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -41,7 +32,7 @@ extern "C" char DAT_1419778d8[];
 extern "C" Inventory3DManager* DAT_1432309f8;
 
 // sub_140582480  name: MenuEventHandler::~MenuEventHandler  // src: COMMONLIB (vtable slot 0x0: virtual ~MenuEventHandler() = default)
-// sub_140582480: MenuEventHandler scalar deleting destructor (set vtable; if (flags&1) free(this, 0x10)).
+// sub_140582480: Destroys the object; the caller's flag says whether its memory is freed too.
 MenuEventHandler* MenuEventHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140582480);
     MenuEventHandler* self /* src: GUESS (high) */ = this;
@@ -56,7 +47,7 @@ MenuEventHandler* MenuEventHandler::DeletingDtor(unsigned int flags /* src: GUES
 void* MenuEventHandler::Destruct_14093d8c0() {
     SKD_FN(14093d8c0);
     *(void**)this = Inventory3DManager_vftable;
-    Struct_14093d8c0_sharedRef* sharedRef = (Struct_14093d8c0_sharedRef*)((Struct_14093d8c0_this*)this)->sharedResource;  // src: GUESS (low)
+    CountedObject* sharedRef = (CountedObject*)((Struct_14093d8c0_this*)this)->sharedResource;  // src: GUESS (low)
     if (sharedRef && _InterlockedExchangeAdd((volatile long*)&sharedRef->refCount, -1) == 1)
         ((PolymorphicObject*)sharedRef)->DeletingDtor(1);
     char* buf = (char*)&((Struct_14093d8c0_this*)this)->models;  // src: GUESS (low)

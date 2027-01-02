@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c5bd50: build/lookup a record for type-info a2 under context a1 (recursive on parent), fill per-member entries.
 #include "types/hkClass.h"
+#include "types/hkClassMember.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataWorldDict.h"
@@ -39,18 +40,6 @@ struct Struct_140c5bd50_v16 {
     unsigned int capacityFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5bd50_v16) == 0x10, "Struct_140c5bd50_v16 layout");
-}
-
-namespace {
-// Struct_140c5bd50_v39: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c5bd50_v39 {
-    unsigned char _pad_0[0x18];
-    unsigned char type;                // 18  src: GUESS (low)
-    unsigned char subType;                // 19  src: GUESS (low)
-    unsigned char _pad_1A[0x2];
-    unsigned short memberFlags;  // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c5bd50_v39) == 0x1E, "Struct_140c5bd50_v39 layout");
 }
 
 // hkDataClassDict in sub_140c5bd50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -165,13 +154,13 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
         return (hkDataClassImpl*)dataClassDict;
     Struct_140c5bd50_v16* unk40 = (Struct_140c5bd50_v16*)&dataClassDict->members;
     do {
-        Struct_140c5bd50_v39* object = (Struct_140c5bd50_v39*)hkClass_getDeclaredMember((char*)klass, (char*)(unsigned long long)(unsigned int)innerIndex);
+        hkClassMember* object = (hkClassMember*)hkClass_getDeclaredMember((char*)klass, (char*)(unsigned long long)(unsigned int)innerIndex);
         int unk18 = 0;
         hkReferencedObject_AddReference(g_InternedStringRefCounted);
         char* unk08 = g_InternedStringRefCounted;
         char* curObject = (char*)object;
-        if ((object->memberFlags & 0x400) == 0) {
-            unsigned int unk19 = object->subType;
+        if ((object->flags & 0x400) == 0) {
+            unsigned int unk19 = object->subtype;
             unsigned int type = object->type;
             unsigned int tupleSize = hkClassMember_getCstyleArraySize((char*)object);
             unsigned long long itemClass = hkClassMember_getClass((char*)object);

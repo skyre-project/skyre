@@ -153,17 +153,6 @@ struct CollisionData {
 static_assert(offsetof(CollisionData, volumeKind) == 0x34, "CollisionData layout");
 static int VolumeKind(const NiCollisionTarget* target) { return ((const CollisionData*)target->listNode)->volumeKind; }
 // sub_140f24380: walks up the parent chain from the given node and returns the first ancestor whose +0x40 field is set, or null.
-namespace {
-// Struct_140f24380_node: the fields this function reads of a scene node (unk<offset>), size is the known prefix; src: SHAPE (a view, class not known)
-struct Struct_140f24380_node {
-    unsigned char _pad_0[0x30];
-    Struct_140f24380_node* parent;  // 30
-    unsigned char _pad_38[0x8];
-    void* collisionObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f24380_node) == 0x48, "Struct_140f24380_node layout");
-}
-
 // sub_140f233d0  name: NiCollisionData::LoadBinary  // src: FO4_PDB (NiCollisionData::LoadBinary, vttail_end sim 0.74)
 // sub_140f233d0: reads three values via the stream vtable (+0x10), stores two ints at a1+0x30/0x34, and if a flag byte is set, fetches an object via sub_140f25ab0 and stores it and vfunc+0x30 result.
 void NiCollisionData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
@@ -607,9 +596,9 @@ void* NiCollisionData::FindAncestorWithCollisionData(void* start /* src: GUESS (
     void* unused /* src: GUESS (high) (never read by the code) */ = (void*)this;
     if (!start)
         return nullptr;
-    Struct_140f24380_node* node = (Struct_140f24380_node*)start;
+    NiAVObject* node = (NiAVObject*)start;
     for (;;) {
-        node = node->parent;
+        node = (NiAVObject *)node->parent;
         if (!node)
             return nullptr;
         if (node->collisionObject)

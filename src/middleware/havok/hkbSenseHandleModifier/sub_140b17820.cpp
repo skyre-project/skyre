@@ -3,6 +3,7 @@
 // no time since the last modify, no range event pending, and an empty handle (no frame, body, character or bone).
 // Virtual (slot 4 of hkbSenseHandleModifier, vtable 1419e1c30); the behaviour graph calls it when a state using this
 // modifier activates (behaviour files with an hkbSenseHandleModifier).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkbHandle.h"
 #include "types/hkbSenseHandleModifier.h"
 

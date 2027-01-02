@@ -2,19 +2,11 @@
 // sub_1414b95c0: resolve two string keys under a recursive lock, release refcounted out-slots
 #include "polymorphic_object.h"
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "engine_views.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include <windows.h>
 #include <intrin.h>
 struct BSScript__Internal__VirtualMachine;
-
-namespace {
-// Struct_1414b95c0_ownedB: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414b95c0_ownedB {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414b95c0_ownedB) == 0x10, "Struct_1414b95c0_ownedB layout");
-}
 
 namespace {
 // Struct_1414b95c0_outFirst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -86,10 +78,10 @@ extern "C" bool sub_1414b95c0(BSScript__Internal__VirtualMachine* self /* src: G
                 operator_delete_sized(ownedA, minusOne + 0x39);
             }
         }
-        Struct_1414b95c0_ownedB* ownedB = (Struct_1414b95c0_ownedB*)*outSecond;  // src: GUESS (medium)
+        CountedObject* ownedB = (CountedObject*)*outSecond;  // src: GUESS (medium)
         if (ownedB) {
             *outSecond = 0;
-            if (_InterlockedExchangeAdd((volatile long*)ownedB->refCount, minusOne) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&ownedB->refCount, minusOne) == 1)
                 ((PolymorphicObject*)ownedB)->DeletingDtor(1);
         }
         result = false;

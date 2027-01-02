@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
+#include "types/hkMonitorStream.h"
 
 namespace {
 // a plane as 4 floats (normal xyz, distance w); src: SHAPE (read with movaps, 0x10 stride)
@@ -18,14 +20,6 @@ struct alignas(16) Struct_1410f17e0_plane {
 static_assert(sizeof(Struct_1410f17e0_plane) == 0x10, "Struct_1410f17e0_plane layout");
 
 // hkArray<hkVector4> header on the stack; src: SHAPE (data, size, capacity|flags, 0x80000000 = not owned)
-struct Struct_1410f17e0_array {
-    __m128* data;                       // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_1410f17e0_array) == 0x10, "Struct_1410f17e0_array layout");
-static_assert(offsetof(Struct_1410f17e0_array, size) == 0x8, "size offset");
-static_assert(offsetof(Struct_1410f17e0_array, capacityAndFlags) == 0xC, "capacity offset");
 
 // strided view handed to sub_1410f12b0; src: SHAPE (data, count, stride 0x10)
 struct Struct_1410f17e0_view {
@@ -36,14 +30,6 @@ struct Struct_1410f17e0_view {
 static_assert(sizeof(Struct_1410f17e0_view) == 0x10, "Struct_1410f17e0_view layout");
 
 // per-thread timer stream; src: SHAPE (current at +8, end at +0x18)
-struct Struct_1410f17e0_timerStream {
-    unsigned char _pad_0[0x8];
-    char* current;  // 08
-    unsigned char _pad_10[0x8];
-    char* end;  // 18
-};
-static_assert(offsetof(Struct_1410f17e0_timerStream, current) == 0x8, "current offset");
-static_assert(offsetof(Struct_1410f17e0_timerStream, end) == 0x18, "end offset");
 
 // one timer entry; src: SHAPE (name pointer, low 32 bits of the tick counter)
 struct Struct_1410f17e0_timerEntry {
@@ -74,13 +60,13 @@ extern "C" Struct_1410f17e0_allocator DAT_1420bce08;  // heap allocator
 
 namespace {
 static __forceinline void TimerMark(const char* label) {
-    Struct_1410f17e0_timerStream* stream = (Struct_1410f17e0_timerStream*)TlsGetValue(hkMonitorStream_m_instance);
-    char* cur = stream->current;
-    if (cur < stream->end) {
+    hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    char* cur = stream->end;
+    if (cur < stream->capacityMinusPadding) {
         Struct_1410f17e0_timerEntry* entry = (Struct_1410f17e0_timerEntry*)cur;
         entry->name = label;
         entry->ticks = __rdtsc();
-        stream->current = cur + 0x10;
+        stream->end = cur + 0x10;
     }
 }
 
@@ -91,7 +77,7 @@ static __forceinline float Lane2(__m128 v) { return _mm_cvtss_f32(_mm_shuffle_ps
 extern "C" int sub_1410f17e0(void* hull /* src: GUESS (medium) */, const Struct_1410f17e0_plane* planes /* src: GUESS (high) */,
                              int count /* src: GUESS (high) */, const Struct_1410f17e0_plane* projectionPlane /* src: GUESS (medium) */,
                              void* config /* src: GUESS (low) */) {
-    Struct_1410f17e0_array vertices;
+    clib::hkArray vertices;
     vertices.data = nullptr;
     vertices.size = 0;
     vertices.capacityAndFlags = 0x80000000;
@@ -140,7 +126,7 @@ extern "C" int sub_1410f17e0(void* hull /* src: GUESS (medium) */, const Struct_
 
             if (vertices.size == (vertices.capacityAndFlags & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &vertices, 0x10);
-            vertices.data[vertices.size] = point;
+            ((__m128 *)vertices.data)[vertices.size] = point;
             ++vertices.size;
         }
     }
@@ -153,7 +139,7 @@ extern "C" int sub_1410f17e0(void* hull /* src: GUESS (medium) */, const Struct_
     } else {
         Struct_1410f17e0_view view;
         view.size = vertices.size;
-        view.data = vertices.data;
+        view.data = (__m128 *)vertices.data;
         view.stride = 0x10;
         result = hkgpConvexHull_build_StridedVertices(hull, &view, projectionPlane, config);
     }
@@ -161,7 +147,7 @@ extern "C" int sub_1410f17e0(void* hull /* src: GUESS (medium) */, const Struct_
     vertices.size = 0;
     if (vertices.capacityAndFlags >= 0) {
         typedef void (*FreeFn)(void* self, void* p, int numBytes);
-        ((FreeFn)hkContainerHeapAllocator_s_alloc.vtbl[4])(&hkContainerHeapAllocator_s_alloc, vertices.data, (vertices.capacityAndFlags & 0x3FFFFFFF) << 4);
+        ((FreeFn)hkContainerHeapAllocator_s_alloc.vtbl[4])(&hkContainerHeapAllocator_s_alloc, (__m128 *)vertices.data, (vertices.capacityAndFlags & 0x3FFFFFFF) << 4);
     }
     return result;
 }

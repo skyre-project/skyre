@@ -3,15 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "bnet_request.h"
-
-namespace {
-// Struct_141358890_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141358890_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141358890_a1) == 0x23030, "Struct_141358890_a1 layout");
-}
+#include "types/bnet__Request.h"
 
 // HttpResponse in sub_141358890: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -98,7 +90,7 @@ struct Record {
 
 }  // namespace
 
-extern "C" __int64 sub_141358890(Struct_141358890_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141358890(bnet__Request* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long view[2];
     Struct_141358890_vp* vp = (Struct_141358890_vp*)bnet_HttpResponse_GetErrorMessage(reply, view);
 

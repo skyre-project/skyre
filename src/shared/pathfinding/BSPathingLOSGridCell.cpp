@@ -177,7 +177,7 @@ void BSPathingLOSGridCell::Destruct() {
 }
 
 // sub_141202720  name: BSPathingLOSGridCell::`scalar deleting destructor'  // src: FO4_PDB (BSPathingLOSGridCell::`scalar deleting destructor', vtable sim 0.61)
-// BSPathingLOSGridCell deleting dtor body (sub_141202720), size 0x38 free on flag bit 0
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSPathingLOSGridCell* BSPathingLOSGridCell::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(141202720);
     // reset vtable to the base class before tearing down members

@@ -1,6 +1,7 @@
 // ScriptCompileData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ScriptCompileData.h
 #include "types/ScriptCompileData.h"
+#include "types/_nested.h"
 #include "types/TESForm.h"
 #include "papyrus_cstate.h"
 #include <ctype.h>
@@ -14,14 +15,6 @@ extern "C" bool ScriptCompileData_GetReferencedObject_47400(CompileState* self, 
 struct PlayerCharacter;
 extern "C" TESForm* TESForm_GetFormByNumericID(u32 formID);
 extern "C" PlayerCharacter* DAT_143230778;
-namespace {
-// Struct_1403476d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403476d0_node {
-    long long refObjectEntry;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403476d0_node) == 0x10, "Struct_1403476d0_node layout");
-}
 namespace {
 // Struct_1403476d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403476d0_entry {
@@ -163,15 +156,15 @@ bool ScriptCompileData::GetReferencedObject(void* tok__p, bool assign /* src: GU
 char ScriptCompileData::VerifyReferencedObjectList() {
     SKD_FN(1403476d0);
     ScriptCompileData* self /* src: GUESS (medium) */ = this;
-    Struct_1403476d0_node* node = (Struct_1403476d0_node*)&self->listRefObjects;  // src: GUESS (medium) list head at +0x60
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)&self->listRefObjects;  // src: GUESS (medium) list head at +0x60
     Struct_1403476d0_entry* entry;  // src: GUESS (medium) current list entry
     do {
         if (!node)
             return 1;
-        entry = (Struct_1403476d0_entry*)node->refObjectEntry;
+        entry = (Struct_1403476d0_entry*)node->item;
         if (!entry)
             return 1;
-        node = (Struct_1403476d0_node*)node->next;
+        node = node->next;
     } while (entry->form || entry->variableID);
     // entry is unresolved: fall back to a default name if it has none
     const char* entryName = str_Empty_19;  // src: GUESS (low) default name string

@@ -31,7 +31,7 @@ struct TESRegionPointList {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* item;                              // 00  // src: FO4_PDB (confidence: high) TESRegionPointList::m_item (point held by each list node in Copy and GetNearestPoint)
-    void* next;                              // 08  // src: GUESS (confidence: high) (link to the next node of the point list, followed when walking it)
+    TESRegionPointList* next;                // 08  // src: GUESS (confidence: high) (link to the next node of the point list, followed when walking it)  // type src: EXE (the code stores or reads this class here)
     unsigned char _pad_10[0x8];
     char ownsPointMemory;                    // 18  // src: FO4_PDB (confidence: high) TESRegionPointList::bOwnsPointMemory (copied to the new list and decides whether points are copied)
     unsigned char _pad_19[0x3];

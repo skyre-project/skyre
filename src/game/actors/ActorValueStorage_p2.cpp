@@ -12,16 +12,7 @@
 #include "free_global_block.h"
 #include <intrin.h>
 extern "C" char desc_141b58020[];
-extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);
-#define EHCALL(x) try { x; } catch (...) { throw; }
-namespace {
-// Struct_1406e2d40_keyIndex: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e2d40_keyIndex {
-    void* keys;                        // 00  src: GUESS (low)
-    void* values;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406e2d40_keyIndex) == 0x10, "Struct_1406e2d40_keyIndex layout");
-}
+extern "C" void* BSFixedString_ctor_b0f90(void*, const char*) throw(...);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);
 extern "C" char DAT_143243f88[];
@@ -31,14 +22,6 @@ struct LockGuard {
     LockGuard() { BSReadWriteLock_LockForRead(AVLock); }
     ~LockGuard() { BSReadWriteLock_UnlockForRead(AVLock); }
 };
-}
-namespace {
-// Struct_1406e2de0_keyTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406e2de0_keyTable {
-    void* keyCursor;                        // 00  src: GUESS (low)
-    void* valueBase;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406e2de0_keyTable) == 0x10, "Struct_1406e2de0_keyTable layout");
 }
 // 140ce3510
 namespace {
@@ -80,54 +63,48 @@ struct SlotSet {
   unsigned* vals;
 };
 }
-namespace {
-// Struct_1406e3590_self: a record only this function uses, as far as it is known; src: SHAPE (used as ActorValueStorage by the code it comes from or goes to, field names from there)
-struct Struct_1406e3590_self {
-    unsigned char _pad_0[0x10];
-    unsigned char modifiers[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char records[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406e3590_self) == 0x20, "Struct_1406e3590_self layout");
-}
 // 140cde250
 namespace {
 struct Rec { unsigned a, b, c; };
-}
-namespace {
-// Struct_1406e3860_self: a record only this function uses, as far as it is known; src: SHAPE (used as ActorValueStorage by the code it comes from or goes to, field names from there)
-struct Struct_1406e3860_self {
-    unsigned char _pad_0[0x10];
-    unsigned char modifiers[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char records[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406e3860_self) == 0x20, "Struct_1406e3860_self layout");
 }
 // 14010ba30
 namespace {
 struct Rec_1406e3860 { unsigned a, b, c; };
 }
 
+namespace {
+// A list of actor values: a byte for each, kept as a string.
+struct ActorValueString {
+    char* text;
+    __forceinline ActorValueString() { BSFixedString_ctor_b0f90(&text, desc_141b58020); }
+    __forceinline ~ActorValueString() { BSFixedString_Release(&text); }
+};
+// The two lists and the values that belong to them.
+struct ValueLists {
+    ActorValueString baseActorValues;
+    void* baseValues;
+    ActorValueString modifiedActorValues;
+    void* modifiers;
+    __forceinline ValueLists() : baseValues(nullptr), modifiers(nullptr) {}
+};
+}
+
 // sub_1406e2b60  name: ActorValueStorage::ActorValueStorage  // src: FO4_PDB (??0ActorValueStorage@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 10.6)
 void* ActorValueStorage::Construct_1406e2b60() {
     SKD_FN(1406e2b60);
-    ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
-  // two BSFixedString-sized slots, each initialised via detail::BSFixedString::ctor
-  EHCALL(BSFixedString_ctor_b0f90(self, desc_141b58020));  // src: GUESS (low)
-  self->baseValues = nullptr;
-  EHCALL(BSFixedString_ctor_b0f90(self->unk10, desc_141b58020));  // src: GUESS (low)
-  self->modifiers = nullptr;
-  return self;  // src: GUESS (low)
+    ((ValueLists*)this)->ValueLists::ValueLists();
+    return this;
 }
 
 // sub_1406e2d40  name: ActorValueStorage::GetBaseActorValue  // src: FO4_PDB (?GetBaseActorValue@ActorValueStorage@@QEBAMAEBVActorValueInfo@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.5, 2.1 above the next one)
 float ActorValueStorage::GetBaseActorValue(char key /* src: GUESS (medium) */) {
     SKD_FN(1406e2d40);
-    Struct_1406e2d40_keyIndex* keyIndex /* src: GUESS (medium) */ = (Struct_1406e2d40_keyIndex*)this;
+    ActorValueStorage* keyIndex /* src: GUESS (medium) */ = this;
     unsigned char target = key + 1;  // key biased by one so 0 can act as terminator (src: GUESS (low))
     float result = 0.0f;
     {
         LockGuard guard;  // src: GUESS (low)
-        unsigned char* keys = (unsigned char*)keyIndex->keys;  // src: GUESS (medium)
+        unsigned char* keys = (unsigned char*)keyIndex->keyCursor;  // src: GUESS (medium)
         unsigned char* cursor = keys;     // src: GUESS (medium)
         unsigned char cur = *cursor;      // src: GUESS (medium)
         bool found = cur == target;       // src: GUESS (medium)
@@ -140,7 +117,7 @@ float ActorValueStorage::GetBaseActorValue(char key /* src: GUESS (medium) */) {
             found = cur == target;
         }
         if (found) {
-            char* values = (char*)keyIndex->values;  // src: GUESS (medium)
+            char* values = (char*)keyIndex->baseValues;  // src: GUESS (medium)
             if (values != nullptr)
                 result = *(float*)(values + 4 * (cursor - keys));
             else
@@ -157,11 +134,10 @@ float ActorValueStorage::GetBaseActorValue(char key /* src: GUESS (medium) */) {
 // BSReadWriteLock::LockForRead / UnlockForRead guard the global table lock (DAT_143243f88).
 bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, float* outValue /* src: GUESS (high) */) {
     SKD_FN(1406e2de0);
-    Struct_1406e2de0_keyTable* keyTable /* src: GUESS (medium) */ = (Struct_1406e2de0_keyTable*)this;
     UnlockGuard g;
     unsigned char searchKey = index + 1;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(AVLock);
-    unsigned char* keyCursor = (unsigned char*)keyTable->keyCursor;  // src: GUESS (medium)
+    unsigned char* keyCursor = (unsigned char*)this->keyCursor;  // src: GUESS (medium)
     unsigned char curKey = *keyCursor;  // src: GUESS (medium)
     if (curKey < searchKey) {
         do {
@@ -170,12 +146,12 @@ bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, flo
             curKey = *++keyCursor;
         } while (*keyCursor < searchKey);
     }
-    char* valueBase = (char*)keyTable->valueBase;  // src: GUESS (medium)
+    char* valueBase = (char*)this->baseValues;  // src: GUESS (medium)
     bool found;  // src: GUESS (medium)
     float value;  // src: GUESS (medium)
     if (valueBase && curKey == searchKey) {
         found = true;
-        value = ((float*)valueBase)[(keyCursor - (unsigned char*)keyTable->keyCursor)];
+        value = ((float*)valueBase)[(keyCursor - (unsigned char*)this->keyCursor)];
     } else {
         found = false;
         value = 0.0f;
@@ -188,9 +164,9 @@ bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, flo
 // sub_1406e2bc0: destroys sub-objects at +0x0 and +0x10 of a1 (via sub_1406e3dc0 / sub_140eb1100), then tail-calls sub_140eb1100(a1).
 long long ActorValueStorage::DestroySubobjects() {
     SKD_FN(1406e2bc0);
-    ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
+    ActorValueStorage* self /* src: GUESS (medium) */ = this;
     sub_1406e3dc0(self);
-    BSFixedString_Release(&self->unk10[0]);
+    BSFixedString_Release(&self->unk10);
     return ((long long (*)(void*))BSFixedString_Release)(self);
 }
 
@@ -198,7 +174,7 @@ long long ActorValueStorage::DestroySubobjects() {
 // Copies a 4-byte-item array from other into self, reallocating self's buffer at offset 8.
 void ActorValueStorage::CopyFourByteArray(void* other__p) {
     SKD_FN(1406e2c00);
-    ActorValueStorage* self /* src: GUESS (medium) */ = (ActorValueStorage*)this;
+    ActorValueStorage* self /* src: GUESS (medium) */ = this;
     Struct_1406e2c00_other* other /* src: GUESS (medium) */ = (Struct_1406e2c00_other*)other__p;
   ActorValueStorage_ClearBaseValues(self);
   BSFixedString_assign_b11e0(self, other);
@@ -283,8 +259,8 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
     SKD_FN(1406e3590);
   unsigned char sortKey = byteArg + 1;  // src: GUESS (medium) key byte stored is arg+1
   BSReadWriteLock_LockForWrite(AVLock);
-  char** keyStrField = (char**)&((Struct_1406e3590_self*)this)->modifiers;  // src: GUESS (medium)
-  Rec** recsField = (Rec**)&((Struct_1406e3590_self*)this)->records;  // src: GUESS (medium)
+  char** keyStrField = (char**)&this->unk10;  // src: GUESS (medium)
+  Rec** recsField = (Rec**)&this->modifiers;  // src: GUESS (medium)
   unsigned char* keyBase = (unsigned char*)*keyStrField;  // src: GUESS (medium)
   unsigned char* scan = keyBase;  // src: GUESS (medium)
   unsigned char cur = *scan;  // src: GUESS (medium)
@@ -362,8 +338,8 @@ void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (med
     SKD_FN(1406e3860);
   unsigned char key = keyByte + 1;  // src: GUESS (medium) (keyByte + 1 is the byte being erased)
   BSReadWriteLock_LockForWrite(AVLock);
-  void** keyField = (void**)&((Struct_1406e3860_self*)this)->modifiers;  // src: GUESS (medium) (key string slot at +0x10)
-  Rec_1406e3860** recField = (Rec_1406e3860**)&((Struct_1406e3860_self*)this)->records;  // src: GUESS (medium) (record array slot at +0x18)
+  void** keyField = (void**)&this->unk10;  // src: GUESS (medium) (key string slot at +0x10)
+  Rec_1406e3860** recField = (Rec_1406e3860**)&this->modifiers;  // src: GUESS (medium) (record array slot at +0x18)
   unsigned char* base = (unsigned char*)*keyField;  // src: GUESS (low)
   unsigned char* p = base;  // src: GUESS (medium) (scan pointer into key string)
   unsigned char c = *p;  // src: GUESS (medium)

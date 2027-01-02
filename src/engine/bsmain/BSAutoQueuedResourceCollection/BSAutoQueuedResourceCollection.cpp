@@ -250,7 +250,6 @@ BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_140
 }
 
 // sub_1404346e0  name: BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::~BSAutoQueuedResourceCollection  // src: EXE (RTTI ?$BSAutoQueuedResourceCollection@VQueuedHandles@TRI@BSFaceGenDB; destructor stores vtbl_1418bf818)
-// BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles> dtor-style release (sub_1404346e0)
 __int64 BSAutoQueuedResourceCollection::Destruct_1404346e0() {
     SKD_FN(1404346e0);
     __int64 ret;  // src: GUESS (low)

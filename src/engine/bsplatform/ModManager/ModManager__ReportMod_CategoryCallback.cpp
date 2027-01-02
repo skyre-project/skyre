@@ -10,8 +10,7 @@ struct GFxVal;
 extern "C" void ModManagerMenu_ReportObject(void* pargs, unsigned int kind);
 
 // sub_1405b7e70  name: ModManager::ReportMod_CategoryCallback::`scalar deleting destructor'  // src: FO4_PDB (ModManager::ReportMod_CategoryCallback::`scalar deleting destructor', vtable sim 0.70)
-// sub_1405b7e70: cloned from sub_1405b7b80 (same instruction shape; address references re-pointed by shapeclone.py)
-// IMessageBoxCallback scalar deleting-dtor body: release owned member, reset vptr, optional delete(this,0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ModManager__ReportMod_CategoryCallback* ModManager__ReportMod_CategoryCallback::Destruct_1405b7e70(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405b7e70);
     // reportModType bit 0x40: owned object at reportModObjectInterface needs release

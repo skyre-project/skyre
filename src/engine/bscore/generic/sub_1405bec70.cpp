@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141840138[];
 
-// Scalar deleting dtor of MagicTarget::ForEachActiveEffectVisitor: set vtable, optional sized free (0x20), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" _A0xfba8dc38__FindAppropriateDisplaceEffect* sub_1405bec70(_A0xfba8dc38__FindAppropriateDisplaceEffect* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (medium) */) {
     *(void**)self = MagicTarget_ForEachActiveEffectVisitor_vftable;
     // Bit 0 requests the delete path, which frees the 0x20-byte object.

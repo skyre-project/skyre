@@ -1,6 +1,7 @@
 // name: BSResource::EntryDB::AddOrUpdateEntry  // src: GUESS (confidence: low) (looks up existing entry by key, updates fields in place or inserts a new one into an array at mgr+0x)
 // sub_140a6cb50: updates or inserts a file record entry and cleans up temporaries
 #include "types/Struct_140608660.h"
+#include "types/_nested.h"
 #include "types/Struct_140a6d280.h"
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -16,17 +17,6 @@ struct Struct_140a6cb50_mgr {
     unsigned char catalogEntries[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6cb50_mgr) == 0x120, "Struct_140a6cb50_mgr layout");
-}
-
-namespace {
-// Struct_140a6cb50_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a6cb50_arrBase {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a6cb50_arrBase) == 0x18, "Struct_140a6cb50_arrBase layout");
 }
 
 namespace {
@@ -204,11 +194,11 @@ extern "C" void sub_140a6cb50(
         found->filesSize = entry.f68;
         found->unk70 = entry.f70;
     } else {
-        Struct_140a6cb50_arrBase* arrBase = (Struct_140a6cb50_arrBase*)&mgr->catalogEntries;
+        clib::BSTArray<void>* arrBase = (clib::BSTArray<void>*)&mgr->catalogEntries;
         IAllocatorFunctor func2;
         func2.vftable = vtbl_1417e16e8;
         func2.target = arrBase;
-        unsigned slot = BSTArrayBase_AddUninitialized(&arrBase->count, &func2, arrBase->capacity, 0x80);  // src: GUESS (low)
+        unsigned slot = BSTArrayBase_AddUninitialized(&arrBase->size, &func2, arrBase->capacity, 0x80);  // src: GUESS (low)
         if (slot != 0xFFFFFFFFu) {
             sub_140a70130(arrBase, slot, 1, &entry);  // src: GUESS (low)
         }

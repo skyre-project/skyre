@@ -5,6 +5,7 @@
 // p = (1 - f) * com + f * pivot, and the 9 rows are rebuilt from those pivots (same math as sub_140c22a30); finally
 // the three error terms are the ORIGINAL errors scaled by f. Called by hkpBallSocketChainData::buildJacobian
 // (sub_140b769a0). Written from the retail asm (operation order kept: SIMD bit-exact).
+#include <math.h>
 #include "types/Struct_140c22a30.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -26,7 +27,7 @@ extern "C" void sub_140c23fc0(const __m128* posA, const __m128* posB, float maxE
     __m128 sq = _mm_mul_ps(ev, ev);
     float l2 = _mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0xaa)) +
                (_mm_cvtss_f32(_mm_shuffle_ps(sq, sq, 0x55)) + _mm_cvtss_f32(sq));
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(l2)));
+    float len = sqrtf(l2);
     if (len > limit) {
         float ratio = limit / len;
         float f = _mm_cvtss_f32(_mm_sqrt_ss(_mm_sqrt_ss(_mm_set_ss(ratio))));

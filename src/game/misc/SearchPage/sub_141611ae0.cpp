@@ -1,14 +1,6 @@
 // name: SearchPage::OnMenuCancel  // src: GUESS (confidence: medium) (clears the std::string at a1+0x68 and posts the "UIMenuCancel" event)
 // Clears the UIMenuCancel string field at self+0x68 and posts the UIMenuCancel event.
-
-namespace {
-// Struct_141611ae0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141611ae0_self {
-    unsigned char _pad_0[0x68];
-    unsigned char searchText[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141611ae0_self) == 0x70, "Struct_141611ae0_self layout");
-}
+#include "types/SearchPage.h"
 
 namespace {
 // Struct_141611ae0_strBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,7 +24,7 @@ struct Opaque_141611ae0_r9Arg;
 extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 
-extern "C" char sub_141611ae0(Struct_141611ae0_self* self /* src: GUESS (high) */) {
+extern "C" char sub_141611ae0(SearchPage* self /* src: GUESS (high) */) {
     SendMarketplaceEvent(0x17);
     Struct_141611ae0_strBuf* strBuf = (Struct_141611ae0_strBuf*)&self->searchText;  // src: GUESS (medium) std::string at 0x68, kept as raw bytes (not in header)
     strBuf->unk30 = 0;

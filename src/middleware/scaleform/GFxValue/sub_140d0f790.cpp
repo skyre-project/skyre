@@ -2,26 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d0f790: dispatch on a1->count, fill out-pair via df40/ead0, call vfunc, release refs; returns flag byte.
 #include "types/GASValue.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140d0f6e0.h"
-
-namespace {
-// Struct_140d0f790_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0f790_v14 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f790_v14) == 0x14, "Struct_140d0f790_v14 layout");
-}
-
-namespace {
-// Struct_140d0f790_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0f790_v16 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f790_v16) == 0x14, "Struct_140d0f790_v16 layout");
-}
 
 namespace {
 // Struct_140d0f790_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -82,11 +65,11 @@ extern "C" char sub_140d0f790(GASFnCall* fnCall) {
         }
         secondHeld = pr.f;
         if ((pr.f & 2) == 0) {
-            Struct_140d0f790_v14* object = (Struct_140d0f790_v14*)pr.a;
+            GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)pr.a;
             if (object) {
-                int unk10 = object->refCount;
+                int unk10 = object->RefCount;
                 if (unk10 & 0x3FFFFFF) {
-                    object->refCount = unk10 - 1;
+                    object->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                     secondHeld = pr.f;
                 }
@@ -94,11 +77,11 @@ extern "C" char sub_140d0f790(GASFnCall* fnCall) {
         }
         pr.a = 0;
         if ((secondHeld & 1) == 0) {
-            Struct_140d0f790_v16* object = (Struct_140d0f790_v16*)pr.b;
+            GRefCountBaseGC_323* object = (GRefCountBaseGC_323*)pr.b;
             if (object) {
-                int t = object->refCount;
+                int t = object->RefCount;
                 if (t & 0x3FFFFFF) {
-                    object->refCount = t - 1;
+                    object->RefCount = t - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 }
             }

@@ -2,6 +2,8 @@
 // Layout: types/TESObjectWEAP.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectWEAP.cpp.
 #include "types/ScriptEventSourceHolder.h"
+#include "types/BGSReferenceEffect.h"
+#include "types/UI.h"
 #include "mem_context.h"
 #include "types/BGSProjectile.h"
 #include "types/PlayerCharacter.h"
@@ -61,24 +63,6 @@ static_assert(sizeof(Struct_14028c450_p) == 0x4C, "Struct_14028c450_p layout");
 }
 
 namespace {
-// Struct_14028c450_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14028c450_p_2 {
-    unsigned char _pad_0[0x30];
-    void* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14028c450_p_2) == 0x38, "Struct_14028c450_p_2 layout");
-}
-
-namespace {
-// Struct_14028c450_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14028c450_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_14028c450_DAT_14219e5c0) == 0x164, "Struct_14028c450_DAT_14219e5c0 layout");
-}
-
-namespace {
 // Struct_14028c450_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028c450_e {
     unsigned char _pad_0[0x8];
@@ -110,29 +94,9 @@ struct Struct_14028c450_DAT_143230778 {
 static_assert(sizeof(Struct_14028c450_DAT_143230778) == 0xBEE, "Struct_14028c450_DAT_143230778 layout");
 }
 
-namespace {
-// Struct_14028c450_fireNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14028c450_fireNode {
-    unsigned char _pad_0[0x30];
-    void* parent;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x68];
-    unsigned char worldTranslate[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14028c450_fireNode) == 0xA8, "Struct_14028c450_fireNode layout");
-}
-struct Opaque_14028c040_obj;
-
 // Opaque_14028c040_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14028c040_payload;
 
-namespace {
-// Struct_14028c040_scopeArt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14028c040_scopeArt {
-    unsigned char _pad_0[0x28];
-    void* effectShader;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14028c040_scopeArt) == 0x30, "Struct_14028c040_scopeArt layout");
-}
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_14181a620[];
@@ -579,7 +543,6 @@ __forceinline void playDryFire(char* weap, char* ref, void* ai) {
 }
 
 // sub_140289310  name: TESObjectWEAP::~TESObjectWEAP  // src: GUESS (confidence: medium) (resets vtables of all bases, frees ptr1b8 and ptr168, clears m210 string; body of the destructor, wi)
-// sub_140289310: TESObjectWEAP::~TESObjectWEAP
 void TESObjectWEAP::Destruct() {
     SKD_FN(140289310);
     TESObjectWEAP_140289310* self = (TESObjectWEAP_140289310*)this;
@@ -605,14 +568,14 @@ void TESObjectWEAP::CopyFromTemplate() {
     BGSBlockBashData_CopyComponent(&static_cast<BGSBlockBashData&>(*this), at_off((char*)o, 0x128));
     BGSKeywordForm_CopyComponent(&static_cast<BGSKeywordForm&>(*this), at_off((char*)o, 0x140));
     TESDescription_CopyComponent(&static_cast<TESDescription&>(*this), at_off((char*)o, 0x158));
-    this->CopyHelper((TESObjectWEAP*)*(void**)&this->templateWeapon);
+    this->CopyHelper(this->templateWeapon);
 }
 
 // sub_14028c040  name: TESObjectWEAP::SetScopeEffect  // src: LE_MAP (?SetScopeEffect@TESObjectWEAP@@QAEXPAVTESEffectShader@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.6, gap 4.1)
 // Lazily allocates a 0x30 object into self->scopeArt under a TLS tag guard, then stores payload at +0x28.
 void* TESObjectWEAP::GetOrCreateScopeArt(Opaque_14028c040_payload* payload /* src: GUESS (low) */) {
     SKD_FN(14028c040);
-    Struct_14028c040_scopeArt* scopeArt = (Struct_14028c040_scopeArt*)this->scopeArt;
+    BGSReferenceEffect* scopeArt = (BGSReferenceEffect*)this->scopeArt;
     if (!scopeArt) {
         if (!payload)
             return scopeArt;
@@ -620,15 +583,15 @@ void* TESObjectWEAP::GetOrCreateScopeArt(Opaque_14028c040_payload* payload /* sr
             // Per-thread tag is set for the duration of the allocation and restored on scope exit.
             int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
             TagGuard guard(tlsTag);  // src: GUESS (low)
-            Opaque_14028c040_obj* obj = (Opaque_14028c040_obj*)(MemoryManager::Instance().Allocate(0x30, 0, false));  // src: GUESS (medium)
+            TESObjectWEAP* obj = (TESObjectWEAP*)(MemoryManager::Instance().Allocate(0x30, 0, false));  // src: GUESS (medium)
             if (obj)
-                obj = (Opaque_14028c040_obj*)(TESObjectWEAP_ctor_8d970(obj));
+                obj = (TESObjectWEAP*)(TESObjectWEAP_ctor_8d970(obj));
             this->scopeArt = obj;
         }
-        scopeArt = (Struct_14028c040_scopeArt*)this->scopeArt;
+        scopeArt = (BGSReferenceEffect*)this->scopeArt;
     }
     if (scopeArt)
-        scopeArt->effectShader = payload;
+        scopeArt->data.effectShader = (TESEffectShader *)payload;
     return scopeArt;
 }
 
@@ -669,15 +632,15 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
         rotX = ref->data.angle.x;
         rotZ = ref->data.angle.z;
     }
-    Struct_14028c450_fireNode* fireNode;  // src: GUESS (medium)
+    NiNode* fireNode;  // src: GUESS (medium)
     if (ai) {
-        fireNode = (Struct_14028c450_fireNode*)(this->weaponData.animationType == 9 ? AIProcess_GetRightHandMagicNode(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetCurrentBiped, (char*)ref))  // class: GUESS (confidence: medium) (read, not recorded)
+        fireNode = (NiNode*)(this->weaponData.animationType == 9 ? AIProcess_GetRightHandMagicNode(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetCurrentBiped, (char*)ref))  // class: GUESS (confidence: medium) (read, not recorded)
                                                                                     : AIProcess_GetWeaponBone_21400(ai, CallSlot<void*>(&TESObjectREFR_vtbl::GetCurrentBiped, (char*)ref)));  // class: GUESS (confidence: medium) (read, not recorded)
     } else {
-        fireNode = (Struct_14028c450_fireNode*)this->GetFireNode((TESObjectREFR*)(isPlayer ? CallSlot<void*>(&PlayerCharacter_vtbl::GetCurrent3D, g_pPlayer) : CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, (char*)ref)));  // class: GUESS (confidence: medium) (read, not recorded)
+        fireNode = (NiNode*)this->GetFireNode((TESObjectREFR*)(isPlayer ? CallSlot<void*>(&PlayerCharacter_vtbl::GetCurrent3D, g_pPlayer) : CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, (char*)ref)));  // class: GUESS (confidence: medium) (read, not recorded)
     }
     if (fireNode) {
-        origin = *(Pt*)&fireNode->worldTranslate;
+        origin = *(Pt*)&fireNode->world.translate;
         vf<void>((char*)ref, SlotOf(Actor, GetProjectileLaunchAngles), (void*)fireNode, &rotX, &rotZ, &origin);  // class: GUESS (confidence: medium) (read, not recorded)
         if (bLaserSights_Combat) {
             NiObj* root = CallSlot<NiObj*>(&NiObject_vtbl::AsNode, (NiObj*)fireNode);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -716,7 +679,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                 NiObj* node = ((NiObj**)cell->children.data)[1];  // src: GUESS (low)
                 if (node) {
                     NiPtr line(CallSlot<NiObj*>(&NiAVObject_vtbl::GetObjectByName, node, (char*)&FixedStrings_GetSingleton()->aimSight));  // class: GUESS (confidence: medium) (read, not recorded)
-                    if (line.p) CallSlot<void>(&NiNode_vtbl::DetachChild2, (NiObj*)((Struct_14028c450_p_2*)line.p)->parent, line.p);  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (line.p) CallSlot<void>(&NiNode_vtbl::DetachChild2, (NiObj*)((NiAVObject*)line.p)->parent, line.p);  // class: GUESS (confidence: medium) (read, not recorded)
                     float color[4] = {0.0f, 1.0f, 0.0f, 1.0f};
                     line.assign((NiObj*)BSTestObjects_CreateBox_f1f60(&origin, &aim, 0.5f, 0.5f, 0.5f, 0.5f, color, nullptr));
                     NiObjectNET_SetName(line.p, &FixedStrings_GetSingleton()->aimSight);
@@ -744,7 +707,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                 aim.z = p[2];
                 Pt d = {aim.x - origin.x, aim.y - origin.y, aim.z - origin.z};  // src: GUESS (medium)
                 rotZ = NiPoint3_GetUnclampedZAngleFromVector(&d);
-                float s = d.z / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d.y * d.y + d.x * d.x + d.z * d.z)));  // src: GUESS (low)
+                float s = d.z / sqrtf(d.y * d.y + d.x * d.x + d.z * d.z);  // src: GUESS (low)
                 float a;  // src: GUESS (low)
                 if (s <= -1.0f)
                     a = -1.5707964f;
@@ -756,7 +719,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
             }
         }
     }
-    if (((char*)ref) == TESObjectREFR_pPlayerRefr && ai && AIProcess_GetBothHands(ai) && !((Struct_14028c450_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
+    if (((char*)ref) == TESObjectREFR_pPlayerRefr && ai && AIProcess_GetBothHands(ai) && !((UI*)UI_pInstance)->numPausesGame) {
         Struct_140289810* rd = (Struct_140289810*)*(char**)&this->weaponData.rangedData;  // src: GUESS (low)
         float dur = rd ? rd->rumbleDuration : g_TESObjectWEAP_Fire_float;  // src: GUESS (low)
         if (dur > 0.0f) {

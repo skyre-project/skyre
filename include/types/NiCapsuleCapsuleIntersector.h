@@ -39,6 +39,8 @@ struct NiCapsuleCapsuleIntersector : public NiIntersector {
     NiCapsuleBV* capsule1;                    // 48  // src: FNV_XBOX_PDB
     float invRadiusSumSqr;                    // 50  // src: FNV_XBOX_PDB
     float parameter0;                         // 54  // src: FO4_PDB +0x54 (old: unk54)
+    float parameter1;                         // 58  src: FO4_PDB (confidence: medium) NiCapsuleCapsuleIntersector::m_fParameter1
+    unsigned char _pad_5C[0x4];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiCapsuleCapsuleIntersector* Construct(void* first /* src: GUESS (low) */, void* second /* src: GUESS (low) */, float posX /* src: GUESS (low) */, float posY /* src: GUESS (low) */, float posZ /* src: GUESS (low) */, int flags /* src: GUESS (low) */);       // sub_140f45b20
@@ -47,7 +49,7 @@ struct NiCapsuleCapsuleIntersector : public NiIntersector {
     SKD_METHOD void ComputeContactInformation_140f45d10(void* velocity0__p, void* velocity1__p); // sub_140f45d10
 };
 
-static_assert(sizeof(NiCapsuleCapsuleIntersector) == 0x58, "NiCapsuleCapsuleIntersector layout");
+static_assert(sizeof(NiCapsuleCapsuleIntersector) == 0x60, "NiCapsuleCapsuleIntersector layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(NiCapsuleCapsuleIntersector, maxTime) == 0x08, "NiCapsuleCapsuleIntersector layout");
 static_assert(offsetof(NiCapsuleCapsuleIntersector, derivativeTimeStep) == 0x0C, "NiCapsuleCapsuleIntersector layout");
 static_assert(offsetof(NiCapsuleCapsuleIntersector, invDerivativeTimeStep) == 0x10, "NiCapsuleCapsuleIntersector layout");

@@ -44,8 +44,7 @@ BSSmallBlockAllocatorUtil__UserPoolBase* BSSmallBlockAllocatorUtil__UserPoolBase
 }
 
 // sub_140ceb160  name: BSSmallBlockAllocatorUtil::UserPoolBase::`scalar deleting destructor'  // src: FO4_PDB (BSSmallBlockAllocatorUtil::UserPoolBase::`scalar deleting destructor', vtable sim 0.73)
-// sub_140ceb160 -- BSSmallBlockAllocatorUtil::UserPoolBase deleting destructor: install the
-// UserPoolBase vtable; if (flags & 1) free the 0x38-byte object. Returns the object pointer.
+// sub_140ceb160: Destroys the object; the caller's flag says whether its memory is freed too.
 BSSmallBlockAllocatorUtil__UserPoolBase* BSSmallBlockAllocatorUtil__UserPoolBase::Destruct_140ceb160(char flags /* src: GUESS (medium) */) {
     SKD_FN(140ceb160);
     BSSmallBlockAllocatorUtil__UserPoolBase* self /* src: GUESS (high) */ = this;

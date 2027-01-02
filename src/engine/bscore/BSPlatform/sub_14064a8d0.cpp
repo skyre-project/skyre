@@ -2,6 +2,7 @@
 // Initializes count 0x80-byte entries in array a1 at index a2 from UserContent a4, then destroys a4.
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/BSPlatform__BSUserContent.h"
 
 namespace {
 // Struct_14064a8d0_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -34,24 +35,6 @@ struct Struct_14064a8d0_entries {
     void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064a8d0_entries) == 0x8, "Struct_14064a8d0_entries layout");
-}
-
-namespace {
-// Struct_14064a8d0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14064a8d0_src {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-    unsigned char _pad_10[0x78];
-    void* unk88;  // 88
-    unsigned char _pad_90[0x8];
-    unsigned char version[0x38];          // 98  src: GUESS (medium)
-    unsigned char contentId[0x18];          // D0  src: GUESS (medium)
-    void* unkE8;                        // E8
-    unsigned char _pad_F0[0x22];
-    unsigned char unk112;  // 112
-    unsigned char _pad_113[0x5];
-};
-static_assert(sizeof(Struct_14064a8d0_src) == 0x118, "Struct_14064a8d0_src layout");
 }
 
 struct BSStr {
@@ -109,15 +92,15 @@ struct TempRec {
 // sub_140ce8260  name: IsVersionNewer  // src: GUESS (confidence: medium) (true when the first version number is greater, -1 counting as 0; used to spot content newer than the installed one)
 extern "C" void sub_14064a8d0(Struct_14064a8d0_entries* entries /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, UserContent* content /* src: GUESS (high) */) {
     ArgGuard guard{content};  // src: GUESS (medium) destroys content on return
-    Struct_14064a8d0_src* src = (Struct_14064a8d0_src*)content;  // src: GUESS (medium)
+    BSPlatform__BSUserContent* src = (BSPlatform__BSUserContent*)content;  // src: GUESS (medium)
     char* entry = (char*)entries->entries + ((uint64_t)index << 7);  // src: GUESS (medium)
     if (count) {
         Struct_14064a8d0_cursor* cursor = (Struct_14064a8d0_cursor*)(entry + 0x1A);  // src: GUESS (medium)
         size_t remaining = count;  // src: GUESS (medium)
         do {
             const char* name1 = &str_Empty_19;  // src: GUESS (medium)
-            if (src->unk08)
-                name1 = (const char*)src->unk08;
+            if (src->title.data)
+                name1 = (const char*)src->title.data;
             *(uint64_t*)entry = 0;
             *(uint32_t*)((char*)cursor - 0x12) = 0;
             BSString_Set_0d710(entry, name1, 0);
@@ -133,13 +116,13 @@ extern "C" void sub_14064a8d0(Struct_14064a8d0_entries* entries /* src: GUESS (m
             Rec_ctor_e7ac0(&cursor->version, &src->version);
 
             const char* name3 = &str_Empty_19;  // src: GUESS (medium)
-            if (src->unk88)
-                name3 = (const char*)src->unk88;
+            if (src->downloadFilePath.data)
+                name3 = (const char*)src->downloadFilePath.data;
             *(uint64_t*)cursor->unk4E = 0;
             *(uint32_t*)cursor->unk56 = 0;
             BSString_Set_0d710(&cursor->unk4E, name3, 0);
 
-            cursor->unk5F = src->unk112;
+            cursor->unk5F = src->isAchievementFriendly;
             *(uint64_t*)cursor->unk46 = ~0ULL;
             cursor->unk5E = 0;
 

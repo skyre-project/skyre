@@ -1,6 +1,7 @@
 // name: BShkbHkxDB::ReleaseRefCountedNestedArray  // src: GUESS (confidence: low) (refcount decrement, last-ref teardown of nested 0x20-stride arrays, frees 0x20 holder; called from P)
 // sub_140bc6300: release one ref on the refcounted holder *a1; on the last ref tear down its nested
 // array-of-arrays (0x20-byte elements, each holding another 0x20-stride array) and free the holder (size 0x20).
+#include "bst_item_array.h"
 #include <intrin.h>
 
 namespace {
@@ -42,53 +43,40 @@ struct Struct_140bc6300_holder {
 };
 static_assert(sizeof(Struct_140bc6300_holder) == 0x8, "Struct_140bc6300_holder layout");
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* arr);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void* arr);  // 140ce0f30
-extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* p, unsigned long long size) throw(...);  // 1415a743c
 
-#define STEP(x) try { x; } catch (...) { throw; }
 
-extern "C" void sub_140bc6300(Struct_140bc6300_holder* holder /* src: GUESS (high) */) {
-    char* obj = (char*)holder->sharedData;  // src: GUESS (medium)
-    if (obj && _InterlockedExchangeAdd((volatile long*)obj, -1) == 1) {
-        Struct_140bc6300_arr* arr = (Struct_140bc6300_arr*)((Struct_140bc6300_obj_2*)obj)->entries;  // src: GUESS (medium)
-        unsigned* count = (unsigned*)&((Struct_140bc6300_obj_2*)obj)->count[0];  // src: GUESS (medium)
-        if (arr) {
-            if (*count) {
-                char* elem = (char*)&arr->firstElement;  // src: GUESS (medium)
-                unsigned long long remaining = *count;  // src: GUESS (medium)
-                do {
-                    unsigned* innerCount = (unsigned*)(elem + 0x10);  // src: GUESS (medium)
-                    if (*(void**)elem) {
-                        if (*innerCount) {
-                            char* inner = *(char**)elem + 0x8;  // src: GUESS (medium)
-                            unsigned long long innerRemaining = *innerCount;  // src: GUESS (medium)
-                            do {
-                                if (*(void**)inner) {
-                                    STEP(BSTArrayHeapAllocator_Deallocate(inner));
-                                    ((Struct_140bc6300_inner*)inner)->count = 0;
-                                }
-                                STEP(BSTArrayBase_dtor_e0ca0((char*)&((Struct_140bc6300_inner*)inner)->count));
-                                STEP(BSTArrayHeapAllocator_dtor(inner));
-                                inner += 0x20;
-                                --innerRemaining;
-                            } while (innerRemaining);
-                        }
-                        STEP(BSTArrayHeapAllocator_Deallocate(elem));
-                        *innerCount = 0;
-                    }
-                    STEP(BSTArrayBase_dtor_e0ca0(innerCount));
-                    STEP(BSTArrayHeapAllocator_dtor(elem));
-                    elem += 0x20;
-                    --remaining;
-                } while (remaining);
+namespace {
+// An array without items that need a destructor, behind a key of 8 bytes.
+struct KeyAndArray {
+    void* key;
+    struct Items : bst_item_array::HeapAllocator {
+        bst_item_array::ArrayBase base;
+        __forceinline ~Items() noexcept(false) {
+            if (data) {
+                Deallocate();
+                base.size = 0;
             }
-            STEP(BSTArrayHeapAllocator_Deallocate((char*)&((Struct_140bc6300_obj_2*)obj)->entries));
-            *count = 0;
         }
-        STEP(BSTArrayBase_dtor_e0ca0((char*)&((Struct_140bc6300_obj_2*)obj)->count[0]));
-        STEP(BSTArrayHeapAllocator_dtor((char*)&((Struct_140bc6300_obj_2*)obj)->entries));
-        STEP(operator_delete_sized(obj, 0x20));
+    } items;
+    __forceinline ~KeyAndArray() noexcept(false) {}
+};
+struct KeyAndArrays {
+    void* key;
+    bst_item_array::Array<KeyAndArray> entries;
+    __forceinline ~KeyAndArrays() noexcept(false) {}
+};
+struct SharedArrays {
+    volatile long refCount;
+    bst_item_array::Array<KeyAndArrays> entries;
+    __forceinline ~SharedArrays() noexcept(false) {}
+};
+static_assert(sizeof(SharedArrays) == 0x20, "SharedArrays layout");
+}
+extern "C" void sub_140bc6300(Struct_140bc6300_holder* holder /* src: GUESS (high) */) noexcept {
+    SharedArrays* shared = (SharedArrays*)holder->sharedData;
+    if (shared && _InterlockedExchangeAdd(&shared->refCount, -1) == 1) {
+        shared->~SharedArrays();
+        operator_delete_sized(shared, sizeof(SharedArrays));
     }
 }

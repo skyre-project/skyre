@@ -8,7 +8,7 @@
 #include "types/_nested.h"
 
 struct BSScrapNavmeshInfoPath {
-    SKD_METHOD BSScrapNavmeshInfoPath* Construct_1411b8d60(); // sub_1411b8d60
+    __declspec(noinline) BSScrapNavmeshInfoPath* Construct_1411b8d60(); // sub_1411b8d60
 
     // members: what the code uses; offsets from the original's code, the end of the class is not known
     uint64_t unk00;                           // 00  std::uint64_t

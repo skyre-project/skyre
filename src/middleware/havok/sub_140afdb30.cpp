@@ -1,5 +1,6 @@
 // name: hkbAttachmentManager::removeConstraint  // src: GUESS (confidence: medium) (takes the constraint of an attachment out of the world)
 // Takes the constraint of an attachment out of the world and lets go of it.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConstraintInstance.h"
 #include "havok_attachment.h"
 #include "havok_object.h"

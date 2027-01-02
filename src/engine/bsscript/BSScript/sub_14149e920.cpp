@@ -9,6 +9,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BSStringPool__Entry.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__IFunction.h"
 #include "types/Struct_14149fc70.h"
@@ -19,24 +20,6 @@
 #include "global_names.h"  // global names
 struct BSScript__ObjectTypeInfo;
 struct BSStringPool__Entry;
-
-namespace {
-// Struct_14149e920_frame_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14149e920_frame_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char selfVariable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14149e920_frame_2) == 0x30, "Struct_14149e920_frame_2 layout");
-}
-
-namespace {
-// Struct_14149e920_function: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14149e920_function {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14149e920_function) == 0x10, "Struct_14149e920_function layout");
-}
 
 namespace {
 // Struct_14149e920_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -128,7 +111,7 @@ extern "C" void sub_14149e920(BSScript__Stack* stack /* src: GUESS (medium) */, 
         char Destination[0x400];  // src: GUESS (medium)
         char Buffer[16];  // src: GUESS (medium)
         unsigned long long variant[2] = {0, 0};  // src: GUESS (medium)
-        BSScript_Variable_Assign(variant, ((Struct_14149e920_frame_2*)frame)->selfVariable);
+        BSScript_Variable_Assign(variant, &((BSScript__StackFrame*)frame)->self);
         unsigned typeTag = variant[0];  // src: GUESS (medium)
         unsigned kindCode = typeTag;  // src: GUESS (medium)
         if (typeTag >= 0x10)
@@ -162,20 +145,20 @@ extern "C" void sub_14149e920(BSScript__Stack* stack /* src: GUESS (medium) */, 
             tailText = "<unknown object>.";
         }
         strcat_s(Destination, 0x400, tailText);
-        Struct_14149e920_function* funcHeld = 0;  // src: GUESS (medium)
-        Struct_14149e920_function* function = (Struct_14149e920_function*)frame->unk10;  // src: GUESS (medium)
+        BSScript__IFunction* funcHeld = 0;  // src: GUESS (medium)
+        BSScript__IFunction* function = (BSScript__IFunction*)frame->unk10;  // src: GUESS (medium)
         const char* lastText;  // src: GUESS (medium)
         if (function) {
             funcHeld = function;
-            _InterlockedIncrement((volatile long*)function->refCount);
-            const char** nameStr = (const char**)((BSScript__IFunction*)function)->GetName();  // src: GUESS (medium)
+            _InterlockedIncrement((volatile long*)&function->_refCount);
+            const char** nameStr = (const char**)function->GetName();  // src: GUESS (medium)
             strcat_s(Destination, 0x400, *nameStr);
             strcat_s(Destination, 0x400, "() - \"");
-            const char** sourceStr = (const char**)((BSScript__IFunction*)function)->GetSourceFilename();  // src: GUESS (medium)
+            const char** sourceStr = (const char**)function->GetSourceFilename();  // src: GUESS (medium)
             strcat_s(Destination, 0x400, *sourceStr);
             strcat_s(Destination, 0x400, "\" Line ");
             int line = 0;  // src: GUESS (high)
-            if (((BSScript__IFunction*)function)->TranslateIPToLineNumber(frame->unk20, &line)) {
+            if (function->TranslateIPToLineNumber(frame->unk20, &line)) {
                 crt_sprintf_s_18990(Buffer, 0x10, "%u", line);
                 lastText = Buffer;
             } else {
@@ -195,7 +178,7 @@ extern "C" void sub_14149e920(BSScript__Stack* stack /* src: GUESS (medium) */, 
         BSFixedString_ctor_b1090(&((unsigned long long*)out->entries)[newIdx], made);
         BSFixedString_Release(&tmp);
         frame = frame->unk08;
-        if (funcHeld && _InterlockedExchangeAdd((volatile long*)funcHeld->refCount, -1) == 1)
+        if (funcHeld && _InterlockedExchangeAdd((volatile long*)&funcHeld->_refCount, -1) == 1)
             ((PolymorphicObject*)funcHeld)->DeletingDtor(1);
         if (nameHeld && _InterlockedExchangeAdd((volatile long*)nameHeld, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)nameHeld);

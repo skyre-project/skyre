@@ -1,6 +1,9 @@
 // name: GASSharedObject::Flush::DataWriter::Visit  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.429))
 // sub_140dce5e0: Scaleform value visitor/serializer dispatch by value type tag (0..6)
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
+#include "types/GASObject.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -11,14 +14,6 @@ namespace {
 struct Struct_ReleaseGFxString_base {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
-};
-}
-
-namespace {
-// Struct_140dce5e0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140dce5e0_a2 {
-    unsigned char _pad_0[0x18];
-    unsigned int length;  // 18  src: GUESS (medium)
 };
 }
 
@@ -37,15 +32,6 @@ struct Struct_140dce5e0_table_el {
 }
 
 namespace {
-// Struct_140dce5e0_nodeObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dce5e0_nodeObj {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dce5e0_nodeObj) == 0x14, "Struct_140dce5e0_nodeObj layout");
-}
-
-namespace {
 // Struct_140dce5e0_sinkVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dce5e0_sinkVtbl {
     unsigned char _pad_0[0x10];
@@ -53,24 +39,6 @@ struct Struct_140dce5e0_sinkVtbl {
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dce5e0_sinkVtbl) == 0x20, "Struct_140dce5e0_sinkVtbl layout");
-}
-
-namespace {
-// Struct_140dce5e0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dce5e0_table {
-    unsigned char _pad_0[0x8];
-    long long mask;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140dce5e0_table) == 0x10, "Struct_140dce5e0_table layout");
-}
-
-namespace {
-// Struct_140dce5e0_objKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dce5e0_objKey {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dce5e0_objKey) == 0x28, "Struct_140dce5e0_objKey layout");
 }
 
 namespace {
@@ -134,7 +102,7 @@ __forceinline void ReleaseGFxString(void* strPtr) {
 extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low) */, const void*** keyDesc /* src: GUESS (low) */, char* valueSource /* src: GUESS (low) */) {
     void* keyStr;
     const void** desc = *keyDesc;
-    GString_ctor_fc900(&keyStr, *desc, ((Struct_140dce5e0_a2*)desc)->length);
+    GString_ctor_fc900(&keyStr, *desc, ((GASStringNode*)desc)->Size);
 
     switch ((unsigned char)*valueSource) {
     case 0: {
@@ -184,7 +152,7 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
         void* valStr;
         GString_ctor_fc860(&valStr, *(const char**)strNode);
         Obj* nodeObj = (Obj*)strNode;
-        if (--((Struct_140dce5e0_nodeObj*)nodeObj)->refCount == 0) {
+        if (--((GASStringNode*)nodeObj)->RefCount == 0) {
             GASStringNode_ReleaseNode(nodeObj);
         }
         void* sink = sinkHolder->sink;
@@ -194,11 +162,11 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
     }
     case 6: {
         long long objPtr = GASValue_ToObject(valueSource, (long long*)sinkHolder->env);
-        Struct_140dce5e0_table* table = (Struct_140dce5e0_table*)sinkHolder->table;
-        Struct_140dce5e0_objKey* objKey = (Struct_140dce5e0_objKey*)objPtr;
+        GHashSetBase__TableType* table = (GHashSetBase__TableType*)sinkHolder->table;
+        GASObject* objKey = (GASObject*)objPtr;
         long long foundEntry = 0;
         if (table) {
-            long long mask = table->mask;
+            long long mask = table->SizeMask;
             long long idx = objPtr & mask;
             long long cur = idx;
             Struct_140dce5e0_slot* slot = (Struct_140dce5e0_slot*)&((Struct_140dce5e0_table_el_2*)table)[(idx + 2 * (idx + 1))];
@@ -225,20 +193,20 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low
             pair[0] = (long long*)&objKey;
             pair[1] = (long long*)&objKey;
             GHashSetBase_add(&sinkHolder->table, &sinkHolder->table, pair, objPtr);
-            char* innerObj = (char*)&objKey->objectInterface;
+            char* innerObj = (char*)&objKey->objectInterfaceVtable;
             int kind = (*(int (**)(void*))(*(char**)innerObj + 0x10))(innerObj);
             void* sink = sinkHolder->sink;
             Struct_140dce5e0_sinkVtbl* sinkVtbl = (Struct_140dce5e0_sinkVtbl*)*(void**)sink;
             if (kind == 7) {
                 (*(void (**)(void*, void**))sinkVtbl->unk18)(sink, &keyStr);
-                char* inner = (char*)&objKey->objectInterface;
+                char* inner = (char*)&objKey->objectInterfaceVtable;
                 (*(void (**)(void*, long long, char*, long long, long long))(*(char**)inner + 0x40))(
                     inner, (long long)sinkHolder->env + 0xF0, (char*)sinkHolder, 0, 0);
                 void* sinkAfter = sinkHolder->sink;
                 (*(void (**)(void*))(*(char**)sinkAfter + 0x30))(sinkAfter);
             } else {
                 (*(void (**)(void*, void**))sinkVtbl->unk10)(sink, &keyStr);
-                char* inner = (char*)&objKey->objectInterface;
+                char* inner = (char*)&objKey->objectInterfaceVtable;
                 (*(void (**)(void*, long long, char*, long long, long long))(*(char**)inner + 0x40))(
                     inner, (long long)sinkHolder->env + 0xF0, (char*)sinkHolder, 0, 0);
                 void* sinkAfter = sinkHolder->sink;

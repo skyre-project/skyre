@@ -25,24 +25,6 @@ struct Struct_14031ccd0_self_el {
 }
 
 namespace {
-// Struct_14031ce20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14031ce20_v3 {
-    unsigned char _pad_0[0x30];
-    unsigned int count;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14031ce20_v3) == 0x34, "Struct_14031ce20_v3 layout");
-}
-
-namespace {
-// Struct_14031cc70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14031cc70_self {
-    unsigned char _pad_0[0x20];
-    unsigned char entries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSFootstepSet)
-};
-static_assert(sizeof(Struct_14031cc70_self) == 0x28, "Struct_14031cc70_self layout");
-}
-
-namespace {
 // Struct_14031d180_tableEntry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14031d180_tableEntry {
     unsigned char _pad_0[0x10];
@@ -133,7 +115,7 @@ long long BGSFootstepSet::Construct() {
     self->TESForm::Construct();  // base ctor (TESForm)
     (*(void**)self) = BGSFootstepSet_vftable;  // BGSFootstepSet vtable
     // +0x20: array of 5 elements, 0x18 bytes each, built through the EH vector ctor/dtor pair
-    EHVectorConstructorIterator(((Struct_14031cc70_self*)self)->entries, 0x18, 5, sub_14031d250, BGSFootstepSet_dtor_1d290);
+    EHVectorConstructorIterator(((BGSFootstepSet*)self)->entries, 0x18, 5, sub_14031d250, BGSFootstepSet_dtor_1d290);
     self->formType = 0x6f;
     return ((long long)this);  // src: GUESS (low)
 }
@@ -163,7 +145,7 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
     SKD_FN(14031ce20);
     BGSFootstepSet* self /* src: GUESS (medium) */ = this;
     TESFile* file = mod;  // src: GUESS (high) (mod is the TESFile being read)
-    Struct_14031ce20_v3* setRecord = (Struct_14031ce20_v3*)self;
+    BGSFootstepSet* setRecord = self;
     if (mod && mod->GetTESForm() == 0x6F) {
         TESForm_LoadForm((char*)setRecord, (char*)file);
         unsigned chunkType = file->GetCurrentSubRecordType();  // src: GUESS (high) (4-char record/subrecord tag)
@@ -180,7 +162,7 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
                         file->ReadUInt32Array_1401d8e30(buf, dwordCount);
 
                         unsigned int* pCount = counts;
-                        unsigned int* pSize = &setRecord->count;
+                        unsigned int* pSize = &setRecord->entries[0].size;
                         u64 nArr = 5;
                         do {
                             void** pData = (void**)((char*)pSize - 0x10);
@@ -211,7 +193,7 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
                         file = mod;
                         ScrapHeap* heap2 = MemoryManager::Instance().GetThreadScrapHeap(0);
                         heap2->Deallocate((u64)buf);
-                        setRecord = (Struct_14031ce20_v3*)self;
+                        setRecord = self;
                     }
                     break;
                 }
@@ -292,7 +274,7 @@ long long BGSFootstepSet::InitItemImpl_14031d180() {
 }
 
 // sub_14031d370  name: BGSFootstepSet::~BGSFootstepSet  // src: COMMONLIB (vtable slot 0x0: ~BGSFootstepSet() override)
-// Scalar deleting dtor: destroy 5-element array at +0x20, base dtor, conditional free(0x98).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSFootstepSet* BGSFootstepSet::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14031d370);
     // Destroy the embedded array of 5 entries (0x18 bytes each) at +0x20.

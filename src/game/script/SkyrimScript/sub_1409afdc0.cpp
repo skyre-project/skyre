@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/BSTEventSource.h"
 #include "types/SkyrimScript__Internal__AnimationCallbacks.h"
@@ -32,16 +33,6 @@ struct Struct_1409afdc0_newRef {
     int unk08;  // 08
 };
 static_assert(sizeof(Struct_1409afdc0_newRef) == 0xC, "Struct_1409afdc0_newRef layout");
-}
-
-namespace {
-// Struct_1409afdc0_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409afdc0_prevRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1409afdc0_prevRef) == 0x10, "Struct_1409afdc0_prevRef layout");
 }
 
 namespace {
@@ -127,7 +118,7 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
             } else {
                 newRef = 0;
             }
-            Struct_1409afdc0_prevRef* prevRef = (Struct_1409afdc0_prevRef*)*slot;  // src: GUESS (medium)
+            CountedObject* prevRef = (CountedObject*)*slot;  // src: GUESS (medium)
             if ((char*)newRef != (char*)prevRef) {
                 if (newRef)
                     _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);

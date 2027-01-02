@@ -2,6 +2,7 @@
 // Layout: types/DecalCaster.h
 #include "mem_context.h"
 #include "types/DecalCaster.h"
+#include "types/hkpWorldObject.h"
 #include "types/ahkpWorld.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include "types/hkpAllCdPointCollector.h"
@@ -20,22 +21,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include <windows.h>
-namespace {
-// Struct_14105e0a0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105e0a0_payload {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105e0a0_payload) == 0x28, "Struct_14105e0a0_payload layout");
-}
-namespace {
-// Struct_14105e0a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14105e0a0_self {
-    unsigned char _pad_0[0x220];
-    void* phantom;  // 220  src: GUESS (low) (field of DecalCaster)
-};
-static_assert(sizeof(Struct_14105e0a0_self) == 0x228, "Struct_14105e0a0_self layout");
-}
 extern "C" float DAT_1417fde5c;
 extern "C" void bhkRefObject_SetPosition(void*, void*);
 extern "C" void bhkWorld_LockForRead(bhkWorld*);
@@ -157,14 +142,6 @@ struct Struct_14105dd10_physRoot {
 static_assert(sizeof(Struct_14105dd10_physRoot) == 0x28, "Struct_14105dd10_physRoot layout");
 }
 namespace {
-// Struct_14105dd10_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14105dd10_root {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105dd10_root) == 0x28, "Struct_14105dd10_root layout");
-}
-namespace {
 // Struct_14105dd10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105dd10_unk00 {
     unsigned char _pad_0[0x10];
@@ -203,14 +180,6 @@ static_assert(sizeof(Struct_14105dd10_self_unk220) == 0x18, "Struct_14105dd10_se
 namespace {
 // Struct_14105dd10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of DecalCaster at the same offsets
-struct Struct_14105dd10_self {
-    Struct_14105dd10_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    unsigned int hitCount;  // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x204];
-    Struct_14105dd10_self_unk220* phantom;  // 220
-};
-static_assert(sizeof(Struct_14105dd10_self) == 0x228, "Struct_14105dd10_self layout");
 }
 extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* collidable, void* castInput, void* collector, void* startCollector);
 
@@ -220,7 +189,7 @@ extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* collidable, void* cast
 void DecalCaster::GetPenetrations(bhkWorld* obj /* src: GUESS (low) */, float* vec /* src: GUESS (medium) */, hkpCdBodyPairCollector* ctx /* src: GUESS (low) */) {
     SKD_FN(14105e0a0);
     hkpAllCdPointCollector* self = (hkpAllCdPointCollector*)this;
-    if (((Struct_14105e0a0_self*)self)->phantom != nullptr && obj != 0) {
+    if (((DecalCaster*)self)->phantom != nullptr && obj != 0) {
         hkpWorld* target = obj->GetWorld1();
         float scale = kFloat_0p0142875;  // src: GUESS (medium) scalar constant
         float scaled[4];  // src: GUESS (medium) scaled copy of vec
@@ -228,10 +197,10 @@ void DecalCaster::GetPenetrations(bhkWorld* obj /* src: GUESS (low) */, float* v
         scaled[1] = vec[1] * scale;
         scaled[2] = vec[2] * scale;
         scaled[3] = 0.0f;
-        bhkRefObject_SetPosition((((Struct_14105e0a0_self*)self)->phantom), scaled);
+        bhkRefObject_SetPosition((((DecalCaster*)self)->phantom), scaled);
         ctx->reset();
         TLock g((char*)target);
-        Struct_14105e0a0_payload* payload = (Struct_14105e0a0_payload*)*(char**)&((bhkRefObject*)(((Struct_14105e0a0_self*)self)->phantom))->referencedObject;  // src: GUESS (medium) handle payload
+        hkpWorldObject* payload = (hkpWorldObject*)*(char**)&((bhkRefObject*)(((DecalCaster*)self)->phantom))->referencedObject;  // src: GUESS (medium) handle payload
         char* argPtr = (char*)&payload->collidable;  // src: GUESS (medium) payload argument slot
         if (payload == 0) argPtr = 0;
         hkpWorld_getPenetrations(target, argPtr, (long long)target->collisionInput, ctx);
@@ -357,18 +326,18 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
 // sub_14105dd10: scales a transform pair by 1/70 into a1 state and calls the update chain; returns a1->[0x18].
 unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, float* offset /* src: GUESS (low) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(14105dd10);
-    Struct_14105dd10_self* self /* src: GUESS (medium) */ = (Struct_14105dd10_self*)this;
+    DecalCaster* self /* src: GUESS (medium) */ = this;
     if (scale != 0.0f) {
         bhkRefObject* physNode = (bhkRefObject*)self->phantom;  // src: GUESS (medium)
         if (physNode) {
-            Struct_14105dd10_root* root = (Struct_14105dd10_root*)physNode->referencedObject;  // src: GUESS (low)
+            hkpWorldObject* root = (hkpWorldObject*)physNode->referencedObject;  // src: GUESS (low)
             char* rootData = root ? (char*)&root->collidable : 0;  // src: GUESS (low)
             Struct_14105dd10_rootObj* rootObj = (Struct_14105dd10_rootObj*)(rootData ? *(char**)rootData : 0);  // src: GUESS (low)
             if (rootObj)
                 rootObj->radius = scale * 0.0142875f;
         }
     }
-    (*(void (**)(void*))(self->vtbl)->unk10)(self);
+    (*(void (**)(void*))(((Struct_14105dd10_unk00 *)self->vtbl))->unk10)(self);
     if (self->phantom && other) {
         ((void (*)(void* a, unsigned int b, unsigned long long))bhkCollisionFilter_SetLayerCollisionMask)(bhkCollisionFilter_pInstance, 0x2b, 0x26636);
         float offsetHk[8];  // src: GUESS (low)
@@ -403,7 +372,7 @@ unsigned int DecalCaster::Pick(char* other /* src: GUESS (low) */, float* pos /*
             if (otherBody)
                 ((void (*)(char* a))bhkWorld_LockForRead)((char*)otherBody);
         }
-        Struct_14105dd10_physRoot* physRoot = self->phantom->unk10;  // src: GUESS (low)
+        Struct_14105dd10_physRoot* physRoot = ((Struct_14105dd10_self_unk220 *)self->phantom)->unk10;  // src: GUESS (low)
         char* physRootData = physRoot ? (char*)&physRoot->collidable : 0;  // src: GUESS (low)
         hkpWorld* otherChain = (hkpWorld*)(*(long long (**)(void*))(*(char**)other + 0x138))(other);  // src: GUESS (low) [retyped otherChain -> hkpWorld: GUESS (confidence: low), read off the code]
         hkpWorld_LinearCast(otherChain, physRootData, offsetHk, self, self);

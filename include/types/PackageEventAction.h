@@ -12,7 +12,7 @@ struct TESTopicInfo;  // classhdr: method type
 struct Actor;  // classhdr: method type
 struct PackageEventAction {
     SKD_METHOD unsigned long long* Construct_1404a2350(); // sub_1404a2350
-    SKD_METHOD unsigned int Destruct_1404a2380();       // sub_1404a2380
+    __declspec(noinline) unsigned int Destruct_1404a2380() noexcept;       // sub_1404a2380
     SKD_METHOD void Load(TESFile* file);                // sub_1404a23f0
     SKD_METHOD void InitItem(TESForm* form /* src: GUESS (high) */); // sub_1404a24d0
     SKD_METHOD TESTopicInfo* GetTopicInfo(Actor* value /* src: GUESS (low) */); // sub_1404a23c0

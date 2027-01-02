@@ -8,6 +8,7 @@
 // reported through a5), opened for writing, and the payload is copied through a 10 MB scratch buffer
 // in chunks. Returns 0 on success, 3 stream/size error, 4 path rejected, 5 open failed, 6 write failed.
 #include "types/BSStorage.h"
+#include "types/BSResource___A0xac99f91c__GlobalPaths.h"
 #include "types/MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
@@ -22,12 +23,6 @@ struct Struct_140ec2890_outRoot {
 };
 static_assert(sizeof(Struct_140ec2890_outRoot) == 0x8, "Struct_140ec2890_outRoot layout");
 }
-
-// Opaque_140ec2430_arg3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ec2430_arg3;
-
-// Opaque_140ec2430_arg4: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140ec2430_arg4;
 
 // Opaque_140ec2430_arg5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ec2430_arg5;
@@ -105,7 +100,7 @@ static __forceinline unsigned Lookup(char* arr, void* srcName) {
 }
 }
 
-extern "C" unsigned sub_140ec2890(BSStorage* stream /* src: GUESS (high) */, Struct_140ec2890_outRoot* outRoot /* src: GUESS (medium) */, Opaque_140ec2430_arg3* includeList /* src: GUESS (medium) */, Opaque_140ec2430_arg4* excludeList /* src: GUESS (medium) */, Opaque_140ec2430_arg5* reportSink /* src: GUESS (low) */) {
+extern "C" unsigned sub_140ec2890(BSStorage* stream /* src: GUESS (high) */, Struct_140ec2890_outRoot* outRoot /* src: GUESS (medium) */, BSResource___A0xac99f91c__GlobalPaths* includeList /* src: GUESS (medium) */, BSResource___A0xac99f91c__GlobalPaths* excludeList /* src: GUESS (medium) */, Opaque_140ec2430_arg5* reportSink /* src: GUESS (low) */) {
     unsigned result = 0;  // src: GUESS (medium) (return code 0..6)
     FSHandle name;
     name.p = 0;

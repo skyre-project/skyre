@@ -1,17 +1,8 @@
 // name: GHashNode<GASString,GASMember>::operator=  // src: GUESS (confidence: medium) (takes over the counted name, value and flags)
 // sub_140d11a80: refcounted handle copy-assign (dst=RCX, src=RDX), returns dst
 #include "types/Struct_140d105d0.h"
+#include "types/GASStringNode.h"
 #include "types/Struct_140d11a80.h"
-
-namespace {
-// Struct_140d11a80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d11a80_v5 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d11a80_v5) == 0x18, "Struct_140d11a80_v5 layout");
-}
 
 namespace {
 // Struct_140d11a80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -31,8 +22,8 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" char* sub_140d11a80(Struct_140d11a80_a1* self /* src: GUESS (medium) */, Struct_140d11a80* object /* src: GUESS (low) */) {
     Struct_140d105d0* unk00 = object->name;
     ++unk00->refCount;
-    Struct_140d11a80_v5* oldName = (Struct_140d11a80_v5*)self->name;
-    if (--oldName->refCount == 0)
+    GASStringNode* oldName = (GASStringNode*)self->name;
+    if (--oldName->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)oldName);
     self->name = unk00;
     GASValue_assign((unsigned char*)&self->memberValue, (unsigned char*)&object->memberValue);

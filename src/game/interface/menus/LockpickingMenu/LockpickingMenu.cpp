@@ -1,6 +1,9 @@
 // LockpickingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/LockpickingMenu.h
 #include "types/UI3DSceneManager.h"
+#include "tls_block.h"
+#include "types/BSUIMessageData.h"
+#include "types/MouseMoveEvent.h"
 #include "types/InputEvent.h"
 #include "types/GMemoryHeap.h"
 #include "module_tls.h"
@@ -38,15 +41,6 @@ static_assert(sizeof(Struct_14094dc60_lock) == 0x18, "Struct_14094dc60_lock layo
 }
 
 namespace {
-// Struct_14094dc60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14094dc60_base {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_14094dc60_base) == 0x76C, "Struct_14094dc60_base layout");
-}
-
-namespace {
 // Struct_14094ce20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094ce20_self {
     unsigned char _pad_0[0x40];
@@ -68,15 +62,6 @@ static_assert(sizeof(Struct_14094ce20_cat) == 0x28, "Struct_14094ce20_cat layout
 }
 
 namespace {
-// Struct_14094d350_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14094d350_payload {
-    unsigned char _pad_0[0x18];
-    void* userEvent;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14094d350_payload) == 0x20, "Struct_14094d350_payload layout");
-}
-
-namespace {
 // Struct_14094d640_event: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094d640_event {
     unsigned char _pad_0[0xC];
@@ -85,25 +70,6 @@ struct Struct_14094d640_event {
     unsigned int unk28;  // 28
 };
 static_assert(sizeof(Struct_14094d640_event) == 0x2C, "Struct_14094d640_event layout");
-}
-
-namespace {
-// Struct_14094d7d0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14094d7d0_ref {
-    unsigned char _pad_0[0x28];
-    int mouseInputX;  // 28  src: GUESS (low) (field of MouseMoveEvent)
-};
-static_assert(sizeof(Struct_14094d7d0_ref) == 0x2C, "Struct_14094d7d0_ref layout");
-}
-
-namespace {
-// Struct_14094d840_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14094d840_obj {
-    unsigned char _pad_0[0x28];
-    float value;                        // 28  src: GUESS (low) (field of ButtonEvent)
-    float heldDownSecs;                        // 2C  src: GUESS (low) (field of ButtonEvent)
-};
-static_assert(sizeof(Struct_14094d840_obj) == 0x30, "Struct_14094d840_obj layout");
 }
 
 namespace {
@@ -397,7 +363,6 @@ struct FxResponseArgs3 {
 }
 
 // sub_14094ce20  name: LockpickingMenu::LockpickingMenu  // src: LE_MAP (??0LockpickingMenu@@QAE@XZ, matched by unique string "UILockpickingPickTensionLPM")
-// sub_14094ce20: LockpickingMenu constructor
 LockpickingMenu* LockpickingMenu::Construct() {
     SKD_FN(14094ce20);
     LockpickingMenu* self /* src: GUESS (high) */ = this;
@@ -513,8 +478,8 @@ unsigned int LockpickingMenu::ProcessMessage_14094d350(UIMessage* message /* src
             int typeIdx = msgType - 1;  // src: GUESS (medium)
             if (typeIdx) {
                 if (typeIdx == 6) {
-                    Struct_14094d350_payload* payload = (Struct_14094d350_payload*)*(char**)&message->data;  // src: GUESS (low)
-                    if (payload && payload->userEvent == ((void*)g_pUserEvents->cancel.data))
+                    BSUIMessageData* payload = (BSUIMessageData*)*(char**)&message->data;  // src: GUESS (low)
+                    if (payload && (void *)payload->fixedStr.data == ((void*)g_pUserEvents->cancel.data))
                         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->lockpickingMenu, 3, 0);
                 } else {
                     result = this->IMenu::ProcessMessage(message);
@@ -579,25 +544,31 @@ void* LockpickingMenu::PostDisplay_14094d580() {
     return allocResult;  // src: GUESS (low)
 }
 
+extern "C" void SKD_MAY_THROW(141169b40)(void* ui, void** menu, int depth) throw(...);  // UI::GetTopMenu
+extern "C" void SKD_MAY_THROW(140cf3250)(void* menu) throw(...);                         // RefCountImpl::Release
+namespace {
+struct MenuPointer {  // GPtr<IMenu>
+    void* object;
+    __forceinline MenuPointer() : object(nullptr) {}
+    __forceinline ~MenuPointer() {
+        if (object)
+            SKD_MAY_THROW(140cf3250)(object);
+    }
+};
+}
+
 // sub_14094d5d0  name: LockpickingMenu::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSource<MenuOpenCloseEvent>* a_eventSource) override)
-// sub_14094d5d0: query global manager for object; flag if it equals this-0x40; release it; return 0.
+// sub_14094d5d0: Notes whether the lockpicking menu is the top menu.
 BSEventNotifyControl LockpickingMenu::ProcessEvent(const MenuOpenCloseEvent* a_event, BSTEventSourceT<MenuOpenCloseEvent>* a_eventSource) {
     SKD_FN(14094d5d0);
-    Opaque_14094d5d0_queried* queried = 0;  // src: GUESS (medium)
-    try {
-        UI_GetTopMenu(UI_pInstance, (void**)&queried, 6);
-        // flag is set when the queried object is the one at self-0x40
-        *(unsigned char*)&this->isTopMenu = ((char*)queried == (char*)this);
-        if (queried)
-            RefCountImpl_Release(queried);
-    } catch (...) {
-        throw;
-    }
+    MenuPointer topMenu;
+    SKD_MAY_THROW(141169b40)(UI_pInstance, &topMenu.object, 6);
+    this->isTopMenu = topMenu.object == this;
     return BSEventNotifyControl::kContinue;
 }
 
 // sub_14094d640  name: LockpickingMenu::CanProcess  // src: COMMONLIB (vtable slot 0x1: bool CanProcess(InputEvent* a_event) override)
-// sub_14094d640: flag-gated predicate over a2's vfunc+0x10 result against four globals, plus a late dword check.
+// sub_14094d640: Says whether the menu handles this input event: only when on top, loaded and idle.
 bool LockpickingMenu::CanProcess(char* event /* src: GUESS (medium) */) {
     SKD_FN(14094d640);
     const WholeObject<LockpickingMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -640,7 +611,7 @@ char LockpickingMenu::HandleEvent(ButtonEvent* event /* src: GUESS (high) */) {
 }
 
 // sub_14094d7d0  name: LockpickingMenu::HandleEvent  // src: LE_MAP (?HandleEvent@LockpickingMenu@@UAE_NPBVMouseMoveEvent@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: LockpickingMenu::ProcessMouseMove)
-// sub_14094d7d0: if a1->[0xEE] is clear and a2's vfunc[0x10] result matches DAT_143258008, forward scaled a2->[0x28] to sub_14094fad0(a1-0x30).
+// sub_14094d7d0: Turns the pick by the mouse movement, unless the lock is turning.
 char LockpickingMenu::HandleEvent(char* ref /* src: GUESS (low) */) {
     SKD_FN(14094d7d0);
     const WholeObject<LockpickingMenu, 0x30> self(this);  // called through the MenuEventHandler part at 30
@@ -651,7 +622,7 @@ char LockpickingMenu::HandleEvent(char* ref /* src: GUESS (low) */) {
     // Only proceed when the object's first qword is the expected type tag.
     if (*obj != g_strRotatePick)
         return 0;
-    float scale = (float)((Struct_14094d7d0_ref*)ref)->mouseInputX * fPickMouseRotationSpeed_Interface * g_TweenMenuCameraState_Update_float;  // src: GUESS (medium)
+    float scale = (float)((MouseMoveEvent*)ref)->mouseInputX * fPickMouseRotationSpeed_Interface * g_TweenMenuCameraState_Update_float;  // src: GUESS (medium)
     LockpickingMenu_RotateLockpick(self, scale);
     return 1;
 }
@@ -665,37 +636,37 @@ char LockpickingMenu::ProcessButton(char* obj /* src: GUESS (medium) */) {
     float scratch;  // src: GUESS (low)
     ButtonEvent* ev = (ButtonEvent*)obj;  // src: GUESS (confidence: medium) (read off the code: vcall ButtonEvent)
     if (*(void**)(ev->QUserEvent()) == ((void*)g_strRotateLock)) {
-        threshold = ((Struct_14094d840_obj*)obj)->value;
+        threshold = ((ButtonEvent*)obj)->value;
         LockpickingMenu_RotateLockInputHelper(self, threshold);
         return 1;
     }
     if (*(void**)(ev->QUserEvent()) == ((void*)g_strSixaxisEngageLockL) && bRequireSixaxisLockpickingEngageLeft_Controls) {
-        threshold = ((Struct_14094d840_obj*)obj)->value;
+        threshold = ((ButtonEvent*)obj)->value;
         if (threshold == 0.0f)
             goto L9;
-        if (((Struct_14094d840_obj*)obj)->heldDownSecs == 0.0f) {
+        if (((ButtonEvent*)obj)->heldDownSecs == 0.0f) {
             self->isSixaxisLeftEngaged = 1;
             return 0;
         }
         if (threshold == 0.0f) {
         L9:
-            if (((Struct_14094d840_obj*)obj)->heldDownSecs >= 0.0f) {
+            if (((ButtonEvent*)obj)->heldDownSecs >= 0.0f) {
                 self->isSixaxisLeftEngaged = 0;
                 *(unsigned int*)&self->sixaxisPickAnchor = 0;
                 *(unsigned int*)&self->sixaxisStartPickAngle = *(unsigned int*)&self->pickAngle;
             }
         }
     } else if (*(void**)(ev->QUserEvent()) == ((void*)g_strSixaxisEngageLockR)) {
-        threshold = ((Struct_14094d840_obj*)obj)->value;
+        threshold = ((ButtonEvent*)obj)->value;
         if (threshold == 0.0f)
             goto L16;
-        if (((Struct_14094d840_obj*)obj)->heldDownSecs == 0.0f) {
+        if (((ButtonEvent*)obj)->heldDownSecs == 0.0f) {
             self->isSixaxisRightEngaged = 1;
             return 0;
         }
         if (threshold == 0.0f) {
         L16:
-            if (((Struct_14094d840_obj*)obj)->heldDownSecs >= 0.0f) {
+            if (((ButtonEvent*)obj)->heldDownSecs >= 0.0f) {
                 self->isSixaxisRightEngaged = 0;
                 LockpickingMenu_RotateLockInputHelper(self, 0.0f);
                 *(unsigned long long*)&self->sixaxisLockAnchor = 0;
@@ -710,7 +681,7 @@ char LockpickingMenu::ProcessButton(char* obj /* src: GUESS (medium) */) {
 long long LockpickingMenu::OpenLockpickingMenu() {
     SKD_FN(14094dc60);
     s64 result;  // src: GUESS (medium) return value, 1 when lock is already handled
-    Struct_14094dc60_base* base = (Struct_14094dc60_base*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) per-thread TLS block
+    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) per-thread TLS block
     TagScope_14094dc60 tag((unsigned int*)&base->memContext, 0x46);  // src: GUESS (low) RAII restore of the TLS tag word
     if (this) {
         bool ok = UI_QPauseMenuDisabled((char*)(*(void**)&UI_pInstance));  // src: GUESS (medium) pre-check result
@@ -770,7 +741,7 @@ LockpickingMenu* LockpickingMenu::DeletingDtor(unsigned int flags /* src: GUESS 
 
 // sub_14094eb10  name: LockpickingMenu::CreateSweetSpot  // src: LE_MAP (?CreateSweetSpot@LockpickingMenu@@IAEXXZ, matched by unique string "UpdateSweetSpot")
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14094eb10: calculates lockpicking sweet-spot/unlock angles and invokes "UpdateSweetSpot"
+// sub_14094eb10: Places the sweet spot of the lock, by the lock's level, the skill and perks.
 void LockpickingMenu::CreateSweetSpot() {
     SKD_FN(14094eb10);
     float skill = ((ActorValueOwner*)(reinterpret_cast<char*>((*(Obj**)&g_pPlayer)) + 0xB8))->GetClampedActorValue(0xE);

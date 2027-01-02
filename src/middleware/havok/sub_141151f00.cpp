@@ -1,5 +1,5 @@
 // name: hkgpMeshInternals::SimpleCollector::addLeaf  // src: LE_MAP (?addLeaf@SimpleCollector@hkgpMeshInternals@@UAEMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z, matched by vtable slot 0x1 of hkgpMeshInternals::SimpleCollector)
-// Append a2->[0x20] to the array embedded at a1+8 (grow when full); returns the data pointer.
+// Append a2->[0x20] to the array embedded at a1+8 (grow when full).
 #include "types/hkgpMeshInternals__SimpleCollector.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -23,12 +23,13 @@ struct ArrData {
 };
 
 }  // namespace
-extern "C" long long sub_141151f00(hkgpMeshInternals__SimpleCollector* self /* src: GUESS (medium) */, Struct_141151f00_a2* entry /* src: GUESS (medium) */) {
+extern "C" float sub_141151f00(hkgpMeshInternals__SimpleCollector* self /* src: GUESS (medium) */, Struct_141151f00_a2* entry /* src: GUESS (medium) */) {
     ArrData* unk08 = (ArrData*)&self->trianglesSize;
     void* unk20 = entry->triangle;
     if (unk08->count == (int)(unk08->cap & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk08, 8);
-    long long result = (long long)unk08->data;
-    unk08->data[unk08->count++] = unk20;
-    return result;
+    int* count = &unk08->count;
+    unk08->data[*count] = unk20;
+    ++*count;
+    return 1.0f;  // the query goes on with its full range
 }

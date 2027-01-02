@@ -30,7 +30,7 @@ extern "C" long long sub_1409a0e60(char* globalObj /* src: GUESS (low) (global p
 extern "C" void BGSTerrainManager_SetMapMode(BGSTerrainManager* target /* src: GUESS (medium) (object whose flag is set) */, int d, char c);  // 140516e40
 extern "C" long long sub_1405171f0(BGSTerrainManager* a);
 
-extern "C" long long sub_1409a0ba0(char releaseMode /* src: GUESS (low) (only passed through as the 'c' arg below) */) {
+extern "C" void sub_1409a0ba0(char releaseMode /* src: GUESS (low) (only passed through as the 'c' arg below) */) {
     TESWorldSpace* selectedObj = (TESWorldSpace*)WorldCameraMode_DetermineMapWorld();  // src: GUESS (medium) (compared against list entries, finalized at end)
     TESWorldSpace* listEntry = g_pPlayer->cachedWorldSpace;  // src: GUESS (high) (list cursor walked by next-link call)
     while (listEntry) {
@@ -58,8 +58,8 @@ extern "C" long long sub_1409a0ba0(char releaseMode /* src: GUESS (low) (only pa
         if (callResult) {
             BGSTerrainManager* finalizeTarget = (BGSTerrainManager*)TESWorldSpace_GetTerrainManager((char*)selectedObj);  // src: GUESS (medium) (object finalized below)
             BGSTerrainManager_SetMapMode(finalizeTarget, 0, releaseMode);
-            return sub_1405171f0(finalizeTarget);
+            sub_1405171f0(finalizeTarget);
+            return;
         }
     }
-    return callResult;  // src: GUESS (low) (result of the last call)
 }

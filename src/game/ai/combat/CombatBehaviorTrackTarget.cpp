@@ -1,6 +1,8 @@
 // CombatBehaviorTrackTarget: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorTrackTarget.h
 #include "types/CombatBehaviorTrackTarget.h"
+#include "types/CombatController.h"
+#include "tls_block.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatTrackTargetAimController.h"
@@ -24,16 +26,6 @@ static_assert(sizeof(Struct_1408baf60_newObj) == 0xC, "Struct_1408baf60_newObj l
 namespace {
 struct Struct_1408baf60_tlsInner;
 struct Struct_1408baf60_tlsSub;
-}
-// Opaque_1408baf60_ctx: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408baf60_ctx;
-namespace {
-// Struct_1408baf60_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408baf60_tlsBase {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408baf60_tlsSub* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408baf60_tlsBase) == 0x6A8, "Struct_1408baf60_tlsBase layout");
 }
 namespace {
 // Struct_1408baf60_tlsInner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -62,22 +54,6 @@ struct Struct_1408a6110_node {
 static_assert(sizeof(Struct_1408a6110_node) == 0x8, "Struct_1408a6110_node layout");
 }
 extern "C" char DAT_14195f5c8[];
-namespace {
-// Struct_1408bb0c0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb0c0_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bb0c0_oldObj) == 0x10, "Struct_1408bb0c0_oldObj layout");
-}
-namespace {
-// Struct_1408bb0c0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bb0c0_ret {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bb0c0_ret) == 0x10, "Struct_1408bb0c0_ret layout");
-}
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408baf60  name: CombatBehaviorTrackTarget::CombatBehaviorTrackTarget  // src: FO4_PDB (??0CombatBehaviorTrackTarget@@QEAA@M_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 9.5)
@@ -90,11 +66,11 @@ long long* CombatBehaviorTrackTarget::Construct_1408baf60(float scale /* src: GU
     CombatTrackTargetAimController* allocated = (CombatTrackTargetAimController*)MemoryManager::Instance().Allocate(0x50, 0, false);  // src: GUESS (medium) 0x50-byte allocation
     if (allocated) {
         // per-thread slot lookup via the TLS index
-        Struct_1408baf60_tlsBase* tlsBase = (Struct_1408baf60_tlsBase*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) thread-local base
-        Struct_1408baf60_tlsSub* tlsSub = tlsBase->currentThread;  // src: GUESS (low) TLS sub-object
+        ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low) thread-local base
+        Struct_1408baf60_tlsSub* tlsSub = (Struct_1408baf60_tlsSub *)tlsBase->currentThread;  // src: GUESS (low) TLS sub-object
         Struct_1408baf60_tlsInner* tlsInner = tlsSub->tlsInner;  // src: GUESS (low) inner object
-        Opaque_1408baf60_ctx* ctx = (Opaque_1408baf60_ctx*)tlsInner->context;  // src: GUESS (low) context pointer
-        newObj = allocated->Construct((CombatController*)ctx, 2, scale, flag);
+        CombatController* ctx = (CombatController*)tlsInner->context;  // src: GUESS (low) context pointer
+        newObj = allocated->Construct(ctx, 2, scale, flag);
     }
     NiRefObject* oldObj = (NiRefObject*)(*outPtr);  // src: GUESS (high) previous value of *outPtr
     if ((char*)(*outPtr) != (char*)newObj) {
@@ -136,16 +112,16 @@ long long CombatBehaviorTrackTarget::LoadGame(BGSLoadGameBuffer* stream /* src: 
     SKD_FN(1408bb0c0);
     CombatBehaviorTrackTarget* slot /* src: GUESS (high) */ = (CombatBehaviorTrackTarget*)this;
     long long ret;  // src: GUESS (high) return value of the assign
-    Struct_1408bb0c0_oldObj* oldObj;  // src: GUESS (high) previous pointer held in *slot
+    CombatTrackTargetAimController* oldObj;  // src: GUESS (high) previous pointer held in *slot
     ret = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (low)
-    oldObj = (Struct_1408bb0c0_oldObj*)slot->aimController;
+    oldObj = slot->aimController;
     if ((char*)oldObj != (char*)ret) {
         // AddRef the new object before releasing the old one
         if (ret)
-            _InterlockedIncrement((volatile long*)((Struct_1408bb0c0_ret*)ret)->refCount);
-        slot->aimController = (void*)ret;
+            _InterlockedIncrement((volatile long*)&((CombatProjectileAimController*)ret)->_refCount);
+        slot->aimController = (CombatTrackTargetAimController*)(void*)ret;
         if (oldObj) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->refCount, 0xFFFFFFFF);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, 0xFFFFFFFF);
             // last reference dropped: call the object's vtable slot 1 (destructor-like)
             if ((int)ret == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldObj)->DeleteThis)(oldObj);

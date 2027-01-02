@@ -18,8 +18,8 @@ extern "C" char DAT_14183e7a8[];
 extern "C" char Script_IsActorRidingMountConditionFunction(TESForm* a, void* b, void* c, void* d);  // 1403383d0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 extern "C" unsigned int sub_14035ede0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* target /* src: GUESS (low) */, TESObjectREFR* actor /* src: GUESS (medium) */, TESObjectREFR* unk4 /* src: GUESS (low) */, Script* unk5 /* src: GUESS (low) */, ScriptLocals* unk6 /* src: GUESS (low) */, double* ridingValue /* src: GUESS (medium) */) {
     unsigned char isRiding = Script_IsActorRidingMountConditionFunction(actor, 0, 0, ridingValue);  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (uint64_t)_tls_index * 8);  // src: GUESS (medium) (per-thread block that holds the debug flag)

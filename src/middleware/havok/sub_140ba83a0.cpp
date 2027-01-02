@@ -1,6 +1,7 @@
 // name: hkpMountedBallGun::fireGun  // src: HAVOK_SDK (vtable slot 0x4 of hkpMountedBallGun, declared by hkpFirstPersonGun: void fireGun(hkpWorld* world, void* viewTransform))
 // sub_140ba83a0: creates a Havok sphere rigid body, adds it to the world, and pushes it to a bounded ring buffer
 #include "types/hkpRigidBodyCinfo.h"
+#include "types/hkpEntity.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140ba70a0.h"
@@ -12,15 +13,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140ba83a0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba83a0_body {
-    unsigned char _pad_0[0xE8];
-    unsigned int damageMultiplier;  // E8  src: GUESS (low) (field of hkpRigidBody)
-};
-static_assert(sizeof(Struct_140ba83a0_body) == 0xEC, "Struct_140ba83a0_body layout");
-}
 
 namespace {
 // Struct_140ba83a0_oldBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -113,11 +105,11 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* gun /* src: GUESS (medium) */, 
     hkMemoryAllocator* mem2 = tls2->heap;
     hkpRigidBody* rawBody = (hkpRigidBody*)(char*)mem2->blockAlloc(0x2D0);
     rawBody->memSizeAndFlags = 0x2D0;
-    Struct_140ba83a0_body* body = (Struct_140ba83a0_body*)rawBody->ctor((char*)&info);
+    hkpEntity* body = (hkpEntity*)rawBody->ctor((char*)&info);
 
     hkReferencedObject_RemoveReference((RefObj*)info.shape);
 
-    body->damageMultiplier = *(uint32_t*)&gun->damageMultiplier;
+    (*(unsigned int*)&body->damageMultiplier) = *(uint32_t*)&gun->damageMultiplier;
     if (gun->listeners.size > 0) {
         int i = 0;
         uintptr_t offset = 0;

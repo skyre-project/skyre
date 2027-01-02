@@ -15,7 +15,7 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14098d520  name: ConsoleData::~ConsoleData  // src: COMMONLIB (vtable slot 0x0: ~ConsoleData() override)
-// sub_14098d520: scalar deleting dtor for ConsoleData/IUIMessageData; frees 0x30-byte object when a2&1.
+// sub_14098d520: Destroys the object; the caller's flag says whether its memory is freed too.
 ConsoleData* ConsoleData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14098d520);
     BSString* child = this->str;  // src: GUESS (medium) (field at 0x10, destroyed first)

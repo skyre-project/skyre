@@ -7,19 +7,6 @@
 #include <string.h>
 #include "types/_nested.h"
 // destroy owned entries (stride 0x18) then reset counters and re-init tail
-namespace {
-// Struct_1401f3ad0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401f3ad0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char sequences[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    int capacity;                          // 14  src: GUESS (medium)
-    unsigned int freeCount;                 // 18  src: GUESS (low)
-    unsigned int freeIndex;                 // 1C  src: GUESS (low)
-    unsigned char _pad_20[0x10];
-    void* entries;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401f3ad0_self) == 0x38, "Struct_1401f3ad0_self layout");
-}
 typedef void (*VFd)(void*, int);
 extern "C" void BSFixedString_Release(void*);
 extern "C" void ClearEntriesAndFreeBuffer(void*);
@@ -57,15 +44,14 @@ struct Opaque_1401f3d70_outObj;
 // destroy owned entries (stride 0x18) then reset counters and re-init tail
 void BGSAnimationSequencer::Destruct_1401f3ad0() {
     SKD_FN(1401f3ad0);
-    Struct_1401f3ad0_self* self = (Struct_1401f3ad0_self*)this;
-    En23* entries = (En23*)self->entries;  // src: GUESS (medium) (array base at +0x30, stride 0x18)
+    En23* entries = (En23*)this->actions.entries;  // src: GUESS (medium) (array base at +0x30, stride 0x18)
     unsigned liveCount;  // src: GUESS (low) (count written to +0x18 and +0x1c)
     // a null array has nothing to destroy; only the count is reset
     if (entries == 0) {
-        self->capacity = 0;
+        this->actions.capacity = 0;
         liveCount = 0;
     } else {
-        int remaining = self->capacity;  // src: GUESS (medium) (entry count at +0x14)
+        int remaining = this->actions.capacity;  // src: GUESS (medium) (entry count at +0x14)
         liveCount = 0;
         if (remaining != 0) {
             do {
@@ -73,12 +59,12 @@ void BGSAnimationSequencer::Destruct_1401f3ad0() {
                 entries->~En23();
                 entries = entries + 1;
             } while (remaining != 0);
-            liveCount = self->capacity;
+            liveCount = (int)this->actions.capacity;
         }
     }
-    self->freeCount = liveCount;
-    self->freeIndex = liveCount;
-    ClearEntriesAndFreeBuffer(&self->sequences);
+    this->actions.free = liveCount;
+    this->actions.good = liveCount;
+    ClearEntriesAndFreeBuffer(&this->actions.pad08);
 }
 
 // sub_1401f3c40  name: BGSAnimationSequencer::TriggerNextAnim  // src: LE_MAP (?TriggerNextAnim@BGSAnimationSequencer@@SAPAVBGSActionData@@ABUBSAnimationGraphEvent@@PAV?$BSTEventSource@UBSAnimationGraphEvent@@@@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

@@ -4,6 +4,7 @@
 #include <math.h>
 #include "polymorphic_object.h"
 #include "types/PackageTarget.h"
+#include "engine_views.h"
 #include "types/AutoRegisterCreator.h"
 #include "ref_release.h"
 #include "types/BGSDefaultObjectManager.h"
@@ -51,7 +52,6 @@
 #include "types/BGSIdleCollection.h"
 #include "types/PlayerCharacter.h"
 #include "types/BGSPackageDataList.h"
-#include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/_nested.h"
 #include "types/IProcedureTreeExecState.h"
 #include "types/BGSProcedureUseIdleMarkerExecState.h"
@@ -117,30 +117,12 @@ static_assert(sizeof(Struct_1404792c0_unk00) == 0x18, "Struct_1404792c0_unk00 la
 }
 
 namespace {
-// Struct_14047ae70_oldNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047ae70_oldNode {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047ae70_oldNode) == 0xC, "Struct_14047ae70_oldNode layout");
-}
-
-namespace {
 // Struct_140479480_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140479480_unk20 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140479480_unk20) == 0x10, "Struct_140479480_unk20 layout");
-}
-
-namespace {
-// Struct_14047a550_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047a550_p {
-    unsigned char _pad_0[0x40];
-    char* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047a550_p) == 0x48, "Struct_14047a550_p layout");
 }
 
 namespace {
@@ -172,16 +154,6 @@ struct Struct_14047ae70_p_2 {
     float angleZ;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047ae70_p_2) == 0x54, "Struct_14047ae70_p_2 layout");
-}
-
-namespace {
-// Struct_14047b250_st: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047b250_st {
-    unsigned char _pad_0[0x8];
-    unsigned int patrolState;                 // 08  src: GUESS (low)
-    unsigned int waitedTime;                 // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047b250_st) == 0x10, "Struct_14047b250_st layout");
 }
 
 namespace {
@@ -217,19 +189,6 @@ struct Struct_1404792c0_hA {
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1404792c0_hA) == 0x10, "Struct_1404792c0_hA layout");
-}
-
-namespace {
-// Struct_140479480_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140479480_found {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-    unsigned char _pad_14[0xC];
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140479480_found) == 0x30, "Struct_140479480_found layout");
 }
 
 namespace {
@@ -273,18 +232,6 @@ static_assert(sizeof(Struct_1404792c0_state) == 0x18, "Struct_1404792c0_state la
 }
 
 namespace {
-// Struct_140479480_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140479480_refObj {
-    unsigned char _pad_0[0x10];
-    int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_14[0xC];
-    Struct_140479480_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    long refCount;                         // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140479480_refObj) == 0x30, "Struct_140479480_refObj layout");
-}
-
-namespace {
 // Struct_140479550_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140479550_v4 {
     unsigned char _pad_0[0x10];
@@ -304,6 +251,8 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned char PatrolActorPackageData_Init(char* self, TESObjectREFR* refr, int* a3, unsigned char a4, char runRoute, unsigned char a6);  // 1407bc200
 #include "skd_ints.h"
+#include "procedure_name.h"
+#include "procedure_creator.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 struct PackageProcedureNodeState;
@@ -476,7 +425,7 @@ extern "C" void PathingLockData_dtor(char* s);  // 1404e2550
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 extern "C" void Actor_WarpActorAndFollowers_846b0(Actor* a, char* obj, unsigned char p3, unsigned char p4, unsigned char p5);  // 1406846b0
 extern "C" char* DAT_1431df208;
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1418cebe0[];
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void BGSProcedurePatrol_AtRef(BGSProcedurePatrol* self, void* context, bool a3);  // 14047a880
@@ -485,9 +434,6 @@ extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" bool Actor_CanMove(Actor* self);  // 1406878c0
 extern "C" bool Actor_IsPathValid(Actor* self);  // 1406a6920
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* DAT_1431df300;
 namespace {
 
@@ -534,34 +480,8 @@ struct RefObj_140479f20 {
 };
 
 }
-namespace {
-// Struct_14047a480_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047a480_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14047a480_unk20) == 0x10, "Struct_14047a480_unk20 layout");
-}
-namespace {
-// Struct_14047a480_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14047a480_found {
-    unsigned char _pad_0[0x20];
-    Struct_14047a480_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long baseObject;                    // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14047a480_found) == 0x48, "Struct_14047a480_found layout");
-}
 extern "C" void Actor_ClearLookAtTarget(Actor* actor);  // 1406a6c90
 extern "C" void AIProcess_SetIdleTimer(char* a, float b);  // 1406f5500
-namespace {
-// Struct_14047ac50_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14047ac50_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14047ac50_unk20) == 0x10, "Struct_14047ac50_unk20 layout");
-}
 namespace {
 // Struct_14047ac50_auxData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047ac50_auxData {
@@ -570,56 +490,13 @@ struct Struct_14047ac50_auxData {
 };
 static_assert(sizeof(Struct_14047ac50_auxData) == 0x18, "Struct_14047ac50_auxData layout");
 }
-namespace {
-// Struct_14047ac50_refCounted: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14047ac50_refCounted {
-    unsigned char _pad_0[0x10];
-    int formFlags;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0xC];
-    Struct_14047ac50_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    long handleRefCount;                         // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_14047ac50_refCounted) == 0x30, "Struct_14047ac50_refCounted layout");
-}
 extern "C" float AIProcess_GetTimeDelta(AIProcess* a);  // 1406e8300
 extern "C" float BGSProcedurePatrol_TravelingToNextRefLow(BGSProcedurePatrol* self, char** a2, bool b, float f);  // 14047b250
 extern "C" float BGSProcedurePatrol_AtRefLow(BGSProcedurePatrol* self, char** ctx, bool b, float f);  // 14047b5c0
 // Opaque_140479880_factoryPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140479880_factoryPtr;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* self, void* key, void* value);  // 14045c9f0
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 140eb1250
-extern "C" void sub_14178b920(void);
-extern "C" char DAT_1418c88c4[];
 extern "C" char DAT_1418cede0[];
-extern "C" void* DAT_1420b1990;
 extern "C" char DAT_1431ec8c0[];
-extern "C" int DAT_1431ec8d0;
-extern "C" int DAT_14369a278;
-namespace {
-struct StrTmp {
-    char* p;
-    ~StrTmp() { BSFixedString_Release(this); }
-};
-}
-namespace {
-// Struct_14047a880_HasArrived_goal: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14047a880_HasArrived_goal {
-    unsigned char _pad_0[0x2A];
-    signed char unk2A;  // 2A
-};
-static_assert(sizeof(Struct_14047a880_HasArrived_goal) == 0x2B, "Struct_14047a880_HasArrived_goal layout");
-}
-namespace {
-// Struct_14047a880_HasArrived_pathRequest: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14047a880_HasArrived_pathRequest {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58
-};
-static_assert(sizeof(Struct_14047a880_HasArrived_pathRequest) == 0x60, "Struct_14047a880_HasArrived_pathRequest layout");
-}
 struct Pathing;
 typedef uint64_t u64;
 extern "C" __int64* BGSProcedureUseIdleMarkerExecState_Process(__int64 self, __int64** a2);  // 14048d930
@@ -714,8 +591,8 @@ __forceinline bool HasArrived(const Actor* actor, BGSProcedurePatrolExecState* s
     const unsigned int flyState = *(const unsigned int*)&actor->actorState1 & kFlyState;
     if (!state->pathRequest || (flyState != 0 && flyState != kPerching))
         return false;
-    char* const goal = (char*)((Struct_14047a880_HasArrived_pathRequest*)state->pathRequest)->unk58;  // a BSPathingLocation
-    const unsigned char goalFlags = ((Struct_14047a880_HasArrived_goal*)goal)->unk2A;
+    char* const goal = (char*)&state->pathRequest->goal.location;  // a BSPathingLocation
+    const unsigned char goalFlags = ((clib::BSPathingLocation*)goal)->flags;
     if (goalFlags & 2)
         return false;
     TempBound placeLocation((*(Pathing**)&Pathing_pInstance), (char*)place);
@@ -952,29 +829,29 @@ int BGSProcedurePatrol::InitActorLocation(Struct_140479480* ctx /* src: GUESS (l
     SKD_FN(140479480);
     BGSProcedurePatrolExecState* entry = (BGSProcedurePatrolExecState*)ctx->execState;  // src: GUESS (low)
     int result;  // src: GUESS (low)
-    Struct_140479480_refObj* refObj;  // src: GUESS (medium)
+    TESObjectREFR* refObj;  // src: GUESS (medium)
     int handle;  // src: GUESS (medium)
     int copy;  // src: GUESS (medium)
-    Struct_140479480_found* found = 0;  // src: GUESS (medium)
+    TESObjectREFR* found = 0;  // src: GUESS (medium)
     if (!PatrolActorPackageData_QHasPatrolPoints((char*)entry->patrolData))
         ((void (*)(void*, void*))(*(const BGSProcedurePatrol_vtbl**)this)->InitExecState)(this, ctx);
     entry->patrolData->GetCurrentReference((uint32_t*)&handle);
     found = 0;
     result = BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&handle, (char**)&found);
-    refObj = (Struct_140479480_refObj*)found;
+    refObj = found;
     if (refObj) {
         copy = handle;
         out->SetInitialRef((unsigned*)&copy);
-        result = refObj->formFlags >> 0xD;
+        result = ((int)refObj->formFlags) >> 0xD;
         if (refObj->formFlags & 0x2000)
             out->allowMovingToSafePos = 0;
     }
     if (refObj) {
         // Drop the reference taken by GetAndInvalidate; release the object when the count reaches zero.
-        long refCount = _InterlockedExchangeAdd(&refObj->refCount, -1) - 1;  // src: GUESS (medium)
+        long refCount = _InterlockedExchangeAdd((long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         result = (result & ~0xFFFF) | (refCount & 0xFFFF);
         if ((refCount & 0x3FF) == 0)
-            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refObj))->DeleteThis();
     }
     return (char)result;
 }
@@ -1121,7 +998,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
         pkgHandle->SetActorsAnimation(actor, code, bDistOk);
 
         if (objGuard.p) {
-            TESForm* furniture = (TESForm*)((Struct_14047a550_p*)objGuard.p)->baseForm;
+            TESForm* furniture = (TESForm*)((TESObjectREFR*)objGuard.p)->data.objectReference;
             if (furniture->formType == FormType::kFurniture && state->sitSleepExecState == nullptr) {
                 Opaque_14047a550_mgr* mgr = (Opaque_14047a550_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
                 u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &(*(u64*)&BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName));
@@ -1225,7 +1102,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             effectNode->refHandle = *actor->GetHandle(&outHandle);
 
             nodeSlot = &effectData->pathingRequest;
-            Struct_14047ae70_oldNode* oldNode = (Struct_14047ae70_oldNode*)*nodeSlot;  // src: GUESS (medium)
+            CountedObject* oldNode = (CountedObject*)*nodeSlot;  // src: GUESS (medium)
             if (effectNode)
                 _InterlockedIncrement(&effectNode->_refCount);
             *nodeSlot = effectNode;
@@ -1294,7 +1171,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
     if (!proc) return 0.0f;
 
     unsigned hnd;
-    ((PatrolActorPackageData*)*(char**)&moveData->patrolData)->GetCurrentReference(&hnd);
+    moveData->patrolData->GetCurrentReference(&hnd);
     TESObjectREFR* target = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&hnd, (char**)&target);
     float result = timeBudget;
@@ -1334,7 +1211,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
                     alignas(16) char lock[0x80];
                     alignas(16) char startPos[0x38];
                     alignas(16) char goalPos[0x30];
-                    PathingLockData_ctor_e2480(lock, ((Actor*)actor)->GetActorHandle(&idbuf), 1);
+                    PathingLockData_ctor_e2480(lock, actor->GetActorHandle(&idbuf), 1);
                     Pathing_MakePathingLocation_d71a0(Pathing_pInstance, startPos, actor);
                     Pathing_MakePathingLocation(Pathing_pInstance, goalPos, (char*)target);
                     dist = Pathing_BuildTeleportDoorPath(Pathing_pInstance, startPos, goalPos, 4096.0f, lock, 0);
@@ -1345,15 +1222,15 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
                     float dx = target->data.location.x - actor->data.location.x;
                     float dy = target->data.location.y - actor->data.location.y;
                     float dz = target->data.location.z - actor->data.location.z;
-                    dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));
+                    dist = sqrtf(dy * dy + dx * dx + dz * dz);
                 }
                 if (dist == FLT_MAX) {
                     result = 0.0f;
                 } else {
                     result = timeBudget - dist / speed;
-                    Struct_14047b250_st* st = (Struct_14047b250_st*)*(char**)&moveData->patrolData;
-                    st->waitedTime = 0;
-                    st->patrolState = 3;
+                    PatrolActorPackageData* st = moveData->patrolData;
+                    st->currentTimeAtReference = 0.0f;
+                    st->state = 3;
                     Actor_ClearPath(actor);
                     Actor_WarpActorAndFollowers_846b0(actor, (char*)target, 1, 0, 0);
                     if ((actor->formFlags >> 5) & 1) result = 0.0f;
@@ -1362,9 +1239,9 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
                 if (!Actor_IsPathingComplete(actor)) {
                     result = 0.0f;
                 } else {
-                    Struct_14047b250_st* st = (Struct_14047b250_st*)*(char**)&moveData->patrolData;
-                    st->waitedTime = 0;
-                    st->patrolState = 3;
+                    PatrolActorPackageData* st = moveData->patrolData;
+                    st->currentTimeAtReference = 0.0f;
+                    st->state = 3;
                 }
             }
         }
@@ -1377,7 +1254,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** context /* src: GUESS (lo
 }
 
 // sub_14047c970  name: BGSProcedurePatrol::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedurePatrol@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedurePatrol)
-// BGSProcedurePatrol deleting-dtor: set vptr, base dtor, conditional free(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedurePatrol* BGSProcedurePatrol::DeletingDtor(unsigned int flag /* src: GUESS (high) */) {
     SKD_FN(14047c970);
     *((void**)this) = BGSProcedurePatrol_vftable;
@@ -1701,7 +1578,7 @@ void BGSProcedurePatrol::StartTravelToRef(Struct_1404797c0* context, bool mayRid
     pathsThroughMarker = false;
     if (state->useIdleMarkerExecState) EndIdleMarker(context->params, state);
 
-    Actor* const actor = (Actor*)context->params->processingActor;
+    Actor* const actor = context->params->processingActor;
     if (BGSProcedureBase_MountOrDismountHorse((char**)context, mayRide)) return;
     const unsigned int flying = patrol_high::FlyState(actor);
     if (flying != patrol_high::kNotFlying && flying != patrol_high::kPerching && flying != patrol_high::kCruising) return;
@@ -1759,17 +1636,17 @@ __int64 BGSProcedurePatrol::StartAtRefBehavior(Struct_1404797c0* args /* src: GU
         unsigned queryHandle;  // src: GUESS (medium)
         PatrolActorPackageData_GetCurrentReference(state->patrolData, &queryHandle);
         // known: BSPointerHandle::GetAndInvalidate
-        Struct_14047a480_found* found = 0;  // src: GUESS (medium)
+        TESObjectREFR* found = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&queryHandle, (char**)&found);
-        Struct_14047a480_found* queryResult = found;  // src: GUESS (low)
+        TESObjectREFR* queryResult = found;  // src: GUESS (low)
         // reset the sub-object when the lookup fails or the result is not type 0x2f
-        if (!found || (slot = found->baseObject, ((TESForm*)slot)->formType != 0x2f))
+        if (!found || (slot = (long long)found->data.objectReference, ((TESForm*)slot)->formType != 0x2f))
             AIProcess_SetIdleTimer((char*)subObj, 0.0f);
         if (queryResult) {
             // drop the reference taken by the query; free when the count reaches zero
-            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&queryResult->refCount, -1);  // src: GUESS (medium)
+            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&queryResult->_refCount, -1);  // src: GUESS (medium)
             if (((prevRefCount - 1) & 0x3ff) == 0)
-                ((NiRefObject*)&queryResult->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*queryResult))->DeleteThis();
         }
     }
     return slot;  // src: GUESS (low)
@@ -1780,7 +1657,7 @@ __int64 BGSProcedurePatrol::StartAtRefBehavior(Struct_1404797c0* args /* src: GU
 char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */) {
     SKD_FN(14047ac50);
     Struct_14047ac50_auxData* auxData = (Struct_14047ac50_auxData*)ctx->execState;  // src: GUESS (low)
-    Actor* refData = (Actor*)(ctx->params->processingActor);  // src: GUESS (medium)
+    Actor* refData = ctx->params->processingActor;  // src: GUESS (medium)
     PatrolActorPackageData* stateNode = (PatrolActorPackageData*)auxData->stateNode;  // src: GUESS (medium)
     // no state node: release ctx and bail out
     if (!stateNode) {
@@ -1823,10 +1700,10 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
     if ((refData->formFlags & 0x20) == 0) {
         unsigned handleValue;  // sub_1407bc520 stores a dword handle through rdx (src: GUESS (low))
         char* formRef = (char*)stateNode->GetCurrentReference(&handleValue);  // src: GUESS (low)
-        Struct_14047ac50_refCounted* smartPtr = 0;  // src: GUESS (medium)
+        TESObjectREFR* smartPtr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)formRef, (char**)&smartPtr);
-        Struct_14047ac50_refCounted* refCounted = smartPtr;  // src: GUESS (medium)
-        bool hasFlagA = refCounted && ((refCounted->formFlags >> 13) & 1);  // src: GUESS (low)
+        TESObjectREFR* refCounted = smartPtr;  // src: GUESS (medium)
+        bool hasFlagA = refCounted && ((((int)refCounted->formFlags) >> 13) & 1);  // src: GUESS (low)
         TESObjectCELL* other = refData->parentCell;  // src: GUESS (low)
         bool hasFlagB = other && (((int)other->formFlags >> 13) & 1);  // src: GUESS (low)
         if (hasFlagA) {
@@ -1836,11 +1713,11 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
             refData->StopFlight(true);
         }
         if (refCounted) {
-            long prevCount = _InterlockedExchangeAdd(&refCounted->handleRefCount, -1);  // src: GUESS (medium)
+            long prevCount = _InterlockedExchangeAdd((long*)&refCounted->_refCount, -1);  // src: GUESS (medium)
             unsigned newCount = prevCount - 1;  // src: GUESS (medium)
             result = newCount;
             if ((newCount & 0x3ff) == 0)
-                ((NiRefObject*)&refCounted->handleRefObject)->DeleteThis();
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*refCounted))->DeleteThis();
         }
     }
     return result;
@@ -1851,25 +1728,8 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
 // static
 void BGSProcedurePatrol::InitSDM() {
     SKD_FN(140479880);
-    {
-        StrTmp s;  // src: GUESS (medium) temporary string holder, released by destructor
-        char** strRef = (char**)BSFixedString_ctor_b0f90(&s.p, str_Patrol);  // src: GUESS (medium)
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_ProcedureTypeName, strRef);
-    }
-    ModuleTlsBlock** tebPtr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    int* tlsSlot = &tebPtr[(unsigned)g_tls_index]->initThreadEpoch;  // src: GUESS (medium) per-thread slot
-    int currentCount = *tlsSlot;  // src: GUESS (low)
-    if (BGSProcedurePatrol_InitSDM_guard_2 > currentCount) {
-        ((void (*)(void* guard /* src: GUESS (low) */))crt_Init_thread_header)(&BGSProcedurePatrol_InitSDM_guard_2);
-        if (BGSProcedurePatrol_InitSDM_guard_2 == -1) {
-            creator_managers::Procedures* procedures = creator_managers::Procedures::GetSingleton();
-            Opaque_140479880_factoryPtr* factoryPtr = (Opaque_140479880_factoryPtr*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_21;  // src: GUESS (low) out-param for registration
-            BSTScatterTable_InsertOrAssign_5c9f0(&procedures->creators, BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_ProcedureTypeName, &factoryPtr);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_21 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_20;
-            ((int (*)(void (*func /* src: GUESS (low) */)(void)))crt_atexit)(sub_14178b920);
-            ((void (*)(void* guard /* src: GUESS (low) */))crt_Init_thread_footer)(&BGSProcedurePatrol_InitSDM_guard_2);
-        }
-    }
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_ProcedureTypeName, "Patrol");
+    static ProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedurePatrolParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_20);
 }
 
 // sub_14047a880  name: BGSProcedurePatrol::AtRef  // src: FO4_PDB (order: between 14047a550 and 14047be40; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1302, here 968)
@@ -1948,7 +1808,7 @@ void BGSProcedurePatrol::AtRef(Struct_1404797c0* context /* src: GUESS (high) */
 char BGSProcedurePatrol::ProcessStaticPath(Struct_1404797c0* context /* src: GUESS (high) */) {
     SKD_FN(14047b840);
     using namespace static_path;
-    Actor* const actor = (Actor*)context->params->processingActor;
+    Actor* const actor = context->params->processingActor;
     BGSProcedurePatrolExecState* const state = (BGSProcedurePatrolExecState*)context->execState;
     {
         RequestPointer request;

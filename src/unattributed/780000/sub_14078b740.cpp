@@ -2,17 +2,9 @@
 #include "polymorphic_object.h"
 #include <stddef.h>
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
-
-namespace {
-// Struct_14078b740_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14078b740_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14078b740_obj) == 0xC, "Struct_14078b740_obj layout");
-}
 
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
@@ -26,7 +18,7 @@ extern "C" void sub_14078b740(clib::BSTArray<void>* array /* src: GUESS (medium)
         if (*count) {
             ptrdiff_t remaining = *count;  // src: GUESS (high)
             do {
-                Struct_14078b740_obj* obj = (Struct_14078b740_obj*)*cursor;  // src: GUESS (medium)
+                CountedObject* obj = (CountedObject*)*cursor;  // src: GUESS (medium)
                 // Drop one reference; the last release runs the object's virtual destructor (slot 0).
                 if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);

@@ -33,16 +33,6 @@ struct Struct_140a429b0_newPtr {
 static_assert(sizeof(Struct_140a429b0_newPtr) == 0xC, "Struct_140a429b0_newPtr layout");
 }
 
-namespace {
-// Struct_140a429b0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a429b0_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a429b0_oldPtr) == 0x10, "Struct_140a429b0_oldPtr layout");
-}
-
 // Opaque_140a427a0_defaultValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a427a0_defaultValue;
 
@@ -178,14 +168,14 @@ clamp:
     this->flags = outByte;
     {
         // swap the refcounted pointer at dest+0x20 with the VM's debug interface
-        Struct_140a429b0_oldPtr* oldPtr = (Struct_140a429b0_oldPtr*)this->vm;  // src: GUESS (low)
+        BSScript__IVirtualMachine* oldPtr = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (low)
         BSScript__IVirtualMachine* newPtr = GameVM_pInstance->impl;  // src: GUESS (low)
         if ((char*)newPtr != (char*)oldPtr) {
             if (newPtr) {
                 _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
             }
             this->vm = newPtr;
-            if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1) {
+            if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1) {
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
             }
         }

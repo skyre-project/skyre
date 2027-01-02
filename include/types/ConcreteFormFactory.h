@@ -213,7 +213,7 @@ struct ConcreteFormFactory : public IFormFactory {
     __declspec(noinline) ConcreteFormFactory* DeletingDtor_BGSDialogueBranch(unsigned int freeOnFail /* src: GUESS (low) */) noexcept; // sub_14038c9b0
     __declspec(noinline) ConcreteFormFactory* DeletingDtor_BGSEquipSlot(unsigned int flags) noexcept; // sub_14038f260
     SKD_METHOD TESForm* CreateImpl_BGSHeadPart();       // sub_14038fcc0
-    __declspec(noinline) ConcreteFormFactory* DeletingDtor_BGSHeadPart(bool freeSelf /* src: GUESS (medium) */) noexcept; // sub_14038fe40
+    __declspec(noinline) ConcreteFormFactory* DeletingDtor_BGSHeadPart(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14038fe40
     __declspec(noinline) void** Destruct_BGSHeadPart() noexcept;           // sub_140390d70
     SKD_METHOD TESForm* CreateImpl_BGSIdleMarker();     // sub_140391350
     __declspec(noinline) ConcreteFormFactory* DeletingDtor_BGSIdleMarker(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140391430

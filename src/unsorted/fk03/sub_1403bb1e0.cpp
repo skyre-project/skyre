@@ -6,8 +6,8 @@
 extern "C" uint32_t sub_1403bb1e0(const BSStaticStringT260* string /* src: GUESS (medium) */) {
     uint16_t len = string->length;
     if (len == 0xFFFF) {
-        const char* str = (const char* const)string->text;
         size_t n = ~0ULL;
+        const char* str = (const char* const)string->text;
         do {
             ++n;
         } while (str[n] != 0);

@@ -28,14 +28,6 @@ extern "C" int crt_sprintf_s_18990(char*, size_t, const char*, ...);
 extern "C" void ArchiveManager_LoadInvalidationFile(const void*);
 extern "C" Archive* ArchiveManager_OpenArchive(const char*, int, int);
 struct BSFile;
-namespace {
-// Struct_140eb4740_arc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eb4740_arc {
-    unsigned char _pad_0[0x180];
-    char* unk180;  // 180
-};
-static_assert(sizeof(Struct_140eb4740_arc) == 0x188, "Struct_140eb4740_arc layout");
-}
 extern "C" bool BSFile_ChangeBufferSize(BSFile*, unsigned int);
 extern "C" char DAT_1420ce990[];
 extern "C" unsigned DAT_1420cea78[];
@@ -55,14 +47,6 @@ struct Tick {
     __forceinline Tick() { GetTickCount(); }
     __forceinline ~Tick() { GetTickCount(); }
 };
-}
-namespace {
-// Struct_140eb5600_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eb5600_newRef {
-    unsigned char _pad_0[0x188];
-    int _refCount;  // 188  src: GUESS (low) (field of Archive)
-};
-static_assert(sizeof(Struct_140eb5600_newRef) == 0x18C, "Struct_140eb5600_newRef layout");
 }
 // Archive in sub_140eb5600: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" {
@@ -252,7 +236,7 @@ bool ArchiveManager::OpenMasterArchives() {
                 tok = pstring;
                 strtok_s(pstring, str_Comma, &pstring);
                 if (arc && !_InterlockedDecrement((volatile long*)&arc->_refCount))
-                    ((NiRefObject*)&((Struct_140eb4740_arc*)arc)->unk180)->DeleteThis();
+                    ((NiRefObject*)&arc->__vftable_NiRefObject_)->DeleteThis();
             } while (*tok);
         }
         MemoryManager::Instance().Deallocate(list, 0);
@@ -296,7 +280,7 @@ char* ArchiveManager::GetArchiveForFile(char* path /* src: GUESS (high) */, unsi
                         if (arc && arc != cached && ((unsigned short)mask & arc->archiveType) &&
                             Archive_FindDirectory(arc, &nameKey, &fileIndex, fullPath) &&
                             Archive_FindFileInDirectory(arc, fileIndex, &nameHash, tmp, fullPath, 0)) {
-                            Struct_140eb5600_newRef* newRef = (Struct_140eb5600_newRef*)*arcIt;  // src: GUESS (medium) (new cached archive)
+                            Archive* newRef = (Archive*)*arcIt;  // src: GUESS (medium) (new cached archive)
                             char* oldRef = ArchiveManager_spLastArchive;  // src: GUESS (medium) (previous cached archive)
                             if (oldRef != (char*)newRef) {
                                 if (newRef)

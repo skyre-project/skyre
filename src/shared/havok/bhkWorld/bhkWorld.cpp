@@ -3,6 +3,9 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkWorld__bhkConstraintProjector.h"
+#include "engine_views.h"
+#include "types/hkpLinkedCollidable.h"
+#include "types/bhkPhantom.h"
 #include "types/bhkWorldObject.h"
 #include "slot_call.h"
 #include "types/MemoryManager.h"
@@ -75,16 +78,6 @@ struct Struct_141048b60_M5_d {
 static_assert(sizeof(Struct_141048b60_M5_d) == 0x10, "Struct_141048b60_M5_d layout");
 }
 
-namespace {
-// Struct_141048e80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141048e80_ref {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141048e80_ref) == 0x10, "Struct_141048e80_ref layout");
-}
-
 
 
 namespace {
@@ -97,42 +90,12 @@ static_assert(sizeof(Struct_14104c2f0_info) == 0x20, "Struct_14104c2f0_info layo
 }
 
 namespace {
-// Struct_14104eca0_flagNode: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14104eca0_flagNode {
-    unsigned char _pad_0[0x28];
-    unsigned char flags;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104eca0_flagNode) == 0x29, "Struct_14104eca0_flagNode layout");
-}
-
-namespace {
-// Struct_14104f7f0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14104f7f0_entry {
-    unsigned char _pad_0[0x18];
-    char* userData;                        // 18  src: GUESS (medium)
-    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104f7f0_entry) == 0x28, "Struct_14104f7f0_entry layout");
-}
-
-namespace {
 // Struct_14104f7f0_dataNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104f7f0_dataNode {
     unsigned char _pad_0[0x20];
     unsigned char flags;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104f7f0_dataNode) == 0x21, "Struct_14104f7f0_dataNode layout");
-}
-
-namespace {
-// Struct_14104f7f0_entryInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104f7f0_entryInfo {
-    unsigned char _pad_0[0x20];
-    signed char ownerOffset;  // 20  src: GUESS (medium)
-    unsigned char _pad_21[0x7];
-    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104f7f0_entryInfo) == 0x29, "Struct_14104f7f0_entryInfo layout");
 }
 
 namespace {
@@ -143,10 +106,6 @@ struct Struct_141048e80_entry {
 static_assert(sizeof(Struct_141048e80_entry) == 0x8, "Struct_141048e80_entry layout");
 }
 
-namespace {
-struct Struct_14104e760_live;
-}
-
 // Opaque_14104e8e0_entry2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14104e8e0_entry2;
 
@@ -154,28 +113,10 @@ struct Opaque_14104e8e0_entry2;
 struct Opaque_14104eca0_arg;
 
 namespace {
-// Struct_14104e760_live: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104e760_live {
-    unsigned char _pad_0[0x10];
-    long long world;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104e760_live) == 0x18, "Struct_14104e760_live layout");
-}
-
-namespace {
-// Struct_14104e760_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104e760_owner {
-    unsigned char _pad_0[0x430];
-    long long lockHolder;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14104e760_owner) == 0x438, "Struct_14104e760_owner layout");
-}
-
-namespace {
 // Struct_14104e760_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e760_slot {
     unsigned char _pad_0[0x20];
-    Struct_14104e760_live* pendingAction;  // 20  src: GUESS (medium)
+    hkpAction* pendingAction;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e760_slot) == 0x28, "Struct_14104e760_slot layout");
 }
@@ -187,16 +128,6 @@ struct Struct_14104e8e0_entry {
     void* owner;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e8e0_entry) == 0x18, "Struct_14104e8e0_entry layout");
-}
-
-namespace {
-// Struct_14104f7f0_dataNode2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104f7f0_dataNode2 {
-    unsigned char _pad_0[0x28];
-    unsigned char flags;  // 28  src: GUESS (medium)
-    unsigned char _pad_29[0x7];
-};
-static_assert(sizeof(Struct_14104f7f0_dataNode2) == 0x30, "Struct_14104f7f0_dataNode2 layout");
 }
 
 namespace {
@@ -568,36 +499,12 @@ struct Opaque_14104cdf0_handler;
 extern "C" void* DAT_1420d16d0;
 extern "C" void* DAT_1420d1720;
 namespace {
-// Struct_14104a040_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104a040_v11 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104a040_v11) == 0xC, "Struct_14104a040_v11 layout");
-}
-namespace {
 // Struct_14104a040_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104a040_a2 {
     unsigned char _pad_0[0x20];
     char* actionUpdater;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104a040_a2) == 0x28, "Struct_14104a040_a2 layout");
-}
-namespace {
-// Struct_14104a040_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14104a040_arr_2 {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104a040_arr_2) == 0x14, "Struct_14104a040_arr_2 layout");
-}
-namespace {
-// Struct_14104a040_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104a040_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104a040_arr) == 0xC, "Struct_14104a040_arr layout");
 }
 struct hkReferencedObject;
 struct IAllocatorFunctor;
@@ -639,24 +546,6 @@ struct AllocFunctor {
     __forceinline ~AllocFunctor() {}
 };
 
-}
-namespace {
-// Struct_14104a6e0_entityBody: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14104a6e0_entityBody {
-    unsigned char _pad_0[0x28];
-    signed char flags;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104a6e0_entityBody) == 0x29, "Struct_14104a6e0_entityBody layout");
-}
-namespace {
-// Struct_14104a6e0_phantomArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14104a6e0_phantomArray {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14104a6e0_phantomArray) == 0x18, "Struct_14104a6e0_phantomArray layout");
 }
 extern "C" char DAT_1417e16e8[];
 extern "C" void sub_1401b3060(void* ref);
@@ -763,14 +652,6 @@ struct TagScope_14104bcf0 {
 }
 extern "C" void* DAT_1420d1718;
 namespace {
-// Struct_14104d1c0_flagsOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14104d1c0_flagsOwner {
-    unsigned char _pad_0[0x18];
-    unsigned char value;  // 18  src: GUESS (low) (field of BSXFlags)
-};
-static_assert(sizeof(Struct_14104d1c0_flagsOwner) == 0x19, "Struct_14104d1c0_flagsOwner layout");
-}
-namespace {
 struct Rec {
     long long unk00;  // src: GUESS (low) (always zero)
     char mode;  // src: GUESS (medium) (copied from a3)
@@ -844,9 +725,9 @@ void bhkWorld::Destruct() {
             if (refCount) {
                 u64 remaining = refCount;  // src: GUESS (low)
                 do {
-                    Struct_141048e80_ref* ref = (Struct_141048e80_ref*)*refData;  // src: GUESS (medium)
-                    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
-                        ((NiRefObject*)ref)->DeleteThis();
+                    NiRefObject* ref = (NiRefObject*)*refData;  // src: GUESS (medium)
+                    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
+                        ref->DeleteThis();
                     ++refData;
                 } while (--remaining);
             }
@@ -1060,10 +941,10 @@ __int64 bhkWorld::Teardown() {
         ret = (long long)self->GetWorld1();
         __int64 ctx = ret;  // src: GUESS (low)
         if (ret) {
-            Struct_14104e760_owner* owner = (Struct_14104e760_owner*)self->GetWorld2();  // src: GUESS (low)
-            Struct_14104e760_owner* ownerRef = owner;  // src: GUESS (low)
+            ahkpWorld* owner = self->GetWorld2();  // src: GUESS (low)
+            ahkpWorld* ownerRef = owner;  // src: GUESS (low)
             if (owner) {
-                __int64 lockHolder = owner->lockHolder;  // src: GUESS (low)
+                __int64 lockHolder = (long long)owner->userData;  // src: GUESS (low)
                 if (lockHolder) {
                     if (bUseWorldLock_HAVOK)
                         BSReadWriteLock_LockForWrite((void*)(lockHolder + 0xC598));
@@ -1074,8 +955,8 @@ __int64 bhkWorld::Teardown() {
             if (count) {
                 do {
                     Struct_14104e760_slot* slot = (Struct_14104e760_slot*)(&((unsigned long long*)self)[(unsigned long long)i]);  // src: GUESS (medium)
-                    Struct_14104e760_live* obj = slot->pendingAction;  // src: GUESS (medium)
-                    Struct_14104e760_live* live = obj;  // src: GUESS (low)
+                    hkpAction* obj = slot->pendingAction;  // src: GUESS (medium)
+                    hkpAction* live = obj;  // src: GUESS (low)
                     if (obj && obj->world) {
                         hkpWorld_removeAction((char*)ctx, obj);
                         live = slot->pendingAction;
@@ -1089,7 +970,7 @@ __int64 bhkWorld::Teardown() {
             ret = (__int64)crt_memset(&self->pendingActions[0], 0, (unsigned long long)count * 8);  // src: GUESS (low)
             self->pendingActionCount = 0;
             if (ownerRef) {
-                __int64 lockHolderAfter = ownerRef->lockHolder;  // src: GUESS (low)
+                __int64 lockHolderAfter = (long long)ownerRef->userData;  // src: GUESS (low)
                 if (lockHolderAfter) {
                     if (bUseWorldLock_HAVOK)
                         BSReadWriteLock_UnlockForWrite((char*)(lockHolderAfter + 0xC598));
@@ -1185,9 +1066,9 @@ void bhkWorld::FlushPendingRemovals() {
             hkpWorld_addPhantomBatch(target, (char*)this->pendingAddPhantoms.data, this->pendingAddPhantoms.size);
             for (unsigned i = 0; i < this->pendingAddPhantoms.size; ++i) {  // src: GUESS (high) (loop index)
                 hkpWorldObject* elem = ((hkpWorldObject*)this->pendingAddPhantoms.items[i]);  // src: GUESS (medium) (pending array entry)
-                Struct_14104eca0_flagNode* flagNode;  // src: GUESS (medium) (node whose flags hold bit 4)
-                if (elem && (flagNode = (Struct_14104eca0_flagNode*)elem->userData) != 0)
-                    flagNode->flags &= 0xef;
+                bhkPhantom* flagNode;  // src: GUESS (medium) (node whose flags hold bit 4)
+                if (elem && (flagNode = (bhkPhantom*)elem->userData) != 0)
+                    flagNode->phantomFlags &= 0xef;
                 else
                     target->RemovePhantom(elem);
                 unsigned long long extraTmp;  // src: GUESS (low) (out-param for sub_141047d80)
@@ -1211,11 +1092,11 @@ bool bhkWorld::RemoveEntity(void* entry__p) {
     bool res = false;
     if (this->addBatchDepth > 0) {
         LockGuard guard((char*)this);
-        Struct_14104f7f0_entryInfo* entryInfo = (Struct_14104f7f0_entryInfo*)((Struct_14104f7f0_entry*)entry)->collidable;  // src: GUESS (low) embedded sub-object at +0x20
-        uint8_t kind = entryInfo->broadPhaseType;  // src: GUESS (medium) type tag, 1 or 2
+        hkpLinkedCollidable* entryInfo = &((hkpWorldObject*)entry)->collidable;  // src: GUESS (low) embedded sub-object at +0x20
+        uint8_t kind = entryInfo->broadPhaseHandle.type;  // src: GUESS (medium) type tag, 1 or 2
         if (kind == 1) {
             if (entry) {
-                Struct_14104f7f0_dataNode* dataNode = (Struct_14104f7f0_dataNode*)((Struct_14104f7f0_entry*)entry)->userData;  // src: GUESS (low)
+                Struct_14104f7f0_dataNode* dataNode = (Struct_14104f7f0_dataNode*)((hkpWorldObject*)entry)->userData;  // src: GUESS (low)
                 if (dataNode && (dataNode->flags & 0x30) != 0) {
                     uint32_t foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of entry in list
                     uint32_t scan = 0;  // src: GUESS (medium) loop counter
@@ -1248,8 +1129,8 @@ bool bhkWorld::RemoveEntity(void* entry__p) {
             if (relEntry && relEntry->userData != 0) {
                 res = false;
                 if (entry) {
-                    Struct_14104f7f0_dataNode2* dataNode2 = (Struct_14104f7f0_dataNode2*)((Struct_14104f7f0_entry*)entry)->userData;  // src: GUESS (low)
-                    if (dataNode2 && (dataNode2->flags & 0x30) != 0) {
+                    bhkPhantom* dataNode2 = (bhkPhantom*)((hkpWorldObject*)entry)->userData;  // src: GUESS (low)
+                    if (dataNode2 && (dataNode2->phantomFlags & 0x30) != 0) {
                         Arr* listA = (Arr*)&this->pendingAddPhantoms;  // src: GUESS (medium) first entry list
                         uint32_t posA = 0xFFFFFFFF;  // src: GUESS (medium) index in listA
                         uint32_t sizeA = listA->size;  // src: GUESS (medium)
@@ -1286,7 +1167,7 @@ bool bhkWorld::RemoveEntity(void* entry__p) {
                                 hkReferencedObject_RemoveReference(entry);
                             }
                         }
-                        dataNode2->flags &= 0xCFu;  // clear the 0x30 state bits
+                        dataNode2->phantomFlags &= 0xCFu;  // clear the 0x30 state bits
                         res = true;
                     }
                 }
@@ -1370,7 +1251,7 @@ hkReferencedObject* bhkWorld::GetWorld2_14104b480() {
 void bhkWorld::GarbageCollectHavokThreadMemory() {
     SKD_FN(14104be00);
     if (g_pbhkMemorySystem) {
-        hkMemoryRouter* tlsValue = (hkMemoryRouter*)TlsGetValue((*(DWORD*)&hkMemoryRouter_s_memoryRouter));  // src: GUESS (medium) per-thread value from TLS slot
+        hkMemoryRouter* tlsValue = (hkMemoryRouter*)TlsGetValue((*&hkMemoryRouter_s_memoryRouter));  // src: GUESS (medium) per-thread value from TLS slot
         if (tlsValue)
             g_pbhkMemorySystem->garbageCollectThread(tlsValue);
     }
@@ -1516,11 +1397,11 @@ void bhkWorld::AddAction(void* a2__p) {
             hkpWorld_addAction(hkWorld, (long long*)actionObj);
         }
         if (actionObj) {
-            Struct_14104a040_v11* actionUpdater = (Struct_14104a040_v11*)actionObj->actionUpdater;
+            CountedObject* actionUpdater = (CountedObject*)actionObj->actionUpdater;
             if (actionUpdater) {
-                Struct_14104a040_arr* arr = (Struct_14104a040_arr*)&self_->updatingActions;  // src: GUESS (confidence: low) (read off the code: member bhkWorld)
+                clib::BSTArray<void *>* arr = &self_->updatingActions;  // src: GUESS (confidence: low) (read off the code: member bhkWorld)
                 AllocFunctor fn(((char*)arr));
-                unsigned idx = BSTArrayBase_AddUninitialized(&((Struct_14104a040_arr_2*)arr)->count, &fn, arr->capacity, 8);
+                unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);
                 if (idx != 0xFFFFFFFFu) {
                     *(char**)(*(char**)arr + (uintptr_t)idx * 8) = (char*)actionUpdater;
                     _InterlockedIncrement((volatile long*)&actionUpdater->refCount);
@@ -1560,17 +1441,17 @@ char bhkWorld::RemovePhantom(hkpWorldObject* entity /* src: GUESS (medium) */) {
                 BSReadWriteLock_LockForWrite(&worldLock->worldLock);
         }
     }
-    Struct_14104a6e0_entityBody* entityBody = (Struct_14104a6e0_entityBody*)entity->userData;  // src: GUESS (medium)
-    if (entityBody && !(entityBody->flags & 0x30) &&
+    bhkPhantom* entityBody = (bhkPhantom*)entity->userData;  // src: GUESS (medium)
+    if (entityBody && !(entityBody->phantomFlags & 0x30) &&
         ((bhkSerializable*)entityBody)->GetWorld1()) {
         if (self_->removeBatchDepth) {
-            entityBody->flags |= 0x20;
+            (*(signed char*)&entityBody->phantomFlags) |= 0x20;
             entity->AddReference();
-            Struct_14104a6e0_phantomArray* phantomArray = (Struct_14104a6e0_phantomArray*)&static_cast<bhkWorld*>(serializable)->pendingRemovePhantoms;  // src: GUESS (medium)
+            clib::BSTArray<void *>* phantomArray = &static_cast<bhkWorld*>(serializable)->pendingRemovePhantoms;  // src: GUESS (medium)
             Struct_14104a6e0_fn functor;
             functor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functor.owner = phantomArray;
-            unsigned slot = BSTArrayBase_AddUninitialized(&phantomArray->count,  // src: GUESS (low)
+            unsigned slot = BSTArrayBase_AddUninitialized(&phantomArray->size,  // src: GUESS (low)
                                                           &functor,
                                                           phantomArray->capacity, 8u);
             if (slot != 0xFFFFFFFFu)
@@ -1827,7 +1708,7 @@ char bhkWorld::SetRestitution(NiNode* obj /* src: GUESS (medium) */, float value
     if (!skipValidate) {
         // Validation: the owner record must carry flag 0x2 at +0x18.
         NiExtraData* flagsOwner = (NiExtraData*)((BSXFlags * (*)(NiNode * p)) NiObjectNET_GetTypedExtraData)(obj);  // src: GUESS (medium) (owner record from lookup)
-        if (!flagsOwner || (((Struct_14104d1c0_flagsOwner*)flagsOwner)->value & 2) == 0)
+        if (!flagsOwner || ((*(unsigned char*)&((BSXFlags*)flagsOwner)->value) & 2) == 0)
             return 0;
     }
     Rec r;

@@ -3,18 +3,11 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/SkyrimScript__QuestCallbackMgr.h"
 #include <windows.h>
 #include <intrin.h>
 #include <new>
-
-namespace {
-// Struct_1409c7f50_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409c7f50_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1409c7f50_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -177,7 +170,7 @@ extern "C" unsigned int sub_1409c7f50(SkyrimScript__QuestCallbackMgr* self /* sr
             if (refEntry)
                 _InterlockedIncrement((volatile long*)&((BSScript__IVirtualMachine*)refEntry)->_refCount);
             ScriptEventQueue_PushEntry((char*)&slot->events, &ent);
-            if (ent.p && _InterlockedExchangeAdd((volatile long*)&((Struct_1409c7f50_p*)ent.p)->refCount[0], -1) == 1)
+            if (ent.p && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)ent.p)->refCount)[0], -1) == 1)
                 ((PolymorphicObject*)ent.p)->DeletingDtor(1);
         }
         if (slot && _InterlockedExchangeAdd(&slot->refCount, -1) == 1) {

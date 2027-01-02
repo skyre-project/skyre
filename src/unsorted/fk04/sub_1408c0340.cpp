@@ -1,21 +1,12 @@
 // name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyReturnToCombatArea@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@)
 // sub_1408c0340 — CombatNavmeshSearch::LoadGame
 #include "types/CombatPath.h"
+#include "types/CombatPathT_Generic_ReturnToCombatArea_Standard_Location.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatPathT.h"
 #include <intrin.h>
 #include <stdint.h>
 struct CombatPathT;
-
-namespace {
-// Struct_1408c0340_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c0340_self {
-    unsigned char _pad_0[0x78];
-    unsigned char searchPolicy[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char destination[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c0340_self) == 0x98, "Struct_1408c0340_self layout");
-}
 
 struct CombatPath;
 struct BGSLoadGameBuffer;
@@ -89,8 +80,8 @@ extern "C" void sub_1408c0340(CombatPathT* self, BGSLoadGameBuffer* buf) {
         }
     }
     sub_1408bd120(&self->unk40, buf);
-    CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408c0340_self*)self)->searchPolicy, buf);
-    CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408c0340_self*)self)->destination, buf);
+    CombatPathingSearchPolicyStandard_LoadGame(((CombatPathT_Generic_ReturnToCombatArea_Standard_Location*)self)->searchPolicy, buf);
+    CombatPathDestinationLocation_LoadGame((CombatPathT*)((CombatPathT_Generic_ReturnToCombatArea_Standard_Location*)self)->destinationLocation, buf);
     if (self->state == 6)
         CombatPath_Queue(self);
 }

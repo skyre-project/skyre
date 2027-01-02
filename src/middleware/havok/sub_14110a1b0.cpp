@@ -1,6 +1,7 @@
 // name: hkpSingleThreadedJobsOnIsland::cpuBroadPhaseJob  // src: LE_MAP (?cpuBroadPhaseJob@hkpSingleThreadedJobsOnIsland@@SA?AW4JobStatus@hkJobQueue@@AAUhkpMtThreadStructure@@AAV3@AAUJobQueueEntry@3@@Z, matched by unique string "TtWaitForSolverCallbacks")
 // sub_14110a1b0: Havok broadphase job execution, agent add/remove, and follow-up solver job dispatch
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpWorld.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkJobQueue.h"
 #include "types/hkMemorySystem.h"
@@ -111,18 +112,9 @@ static_assert(sizeof(Struct_14110a1b0_j) == 0x68, "Struct_14110a1b0_j layout");
 }
 
 namespace {
-// Struct_14110a1b0_a1_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14110a1b0_a1::unk00; class not known)
-struct Struct_14110a1b0_a1_unk00 {
-    unsigned char _pad_0[0x41C];
-    int unk41C;  // 41C
-};
-static_assert(sizeof(Struct_14110a1b0_a1_unk00) == 0x420, "Struct_14110a1b0_a1_unk00 layout");
-}
-
-namespace {
 // Struct_14110a1b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110a1b0_a1 {
-    Struct_14110a1b0_a1_unk00* dispatchContext;  // 00  src: GUESS (low)
+    hkpWorld* dispatchContext;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x148];
     void* simulation;  // 150  src: GUESS (medium)
 };
@@ -327,10 +319,10 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* broadCtx /* src: GUES
     volatile uint8_t* waitFlag = ((Struct_14110a1b0_unk20*)jobAlias->taskHeader)->exportFlag;
 
     LifoArray arrAdd;
-    InitLifoArray(arrAdd, broadCtx->dispatchContext->unk41C);
+    InitLifoArray(arrAdd, broadCtx->dispatchContext->broadPhaseUpdateSize);
 
     LifoArray arrRem;
-    InitLifoArray(arrRem, broadCtx->dispatchContext->unk41C);
+    InitLifoArray(arrRem, broadCtx->dispatchContext->broadPhaseUpdateSize);
 
     Struct_14110a1b0* text = (Struct_14110a1b0*)jobAlias->taskHeader;
     hkpContinuousSimulation_collideEntitiesBroadPhaseContinuousFindPairs(broadCtx->simulation, islandRec->unk60, islandRec->unk68, broadCtx->dispatchContext, &arrAdd, &arrRem);

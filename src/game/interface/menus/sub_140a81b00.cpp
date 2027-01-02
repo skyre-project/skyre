@@ -1,5 +1,4 @@
 // name: std::allocator<T>::deallocate  // src: GUESS (confidence: medium) (frees count*0x58 bytes via sub_1415a743c with large-block header check; allocator-shaped)
-// sub_140a81b00: cloned from sub_14013b4d0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140a81b00: std::allocator<T>::deallocate(this, ptr, count), sizeof(T) = 0x58
 
 // Opaque_140a81b00_ptr: an object the code only passes on; src: SHAPE (class not known)

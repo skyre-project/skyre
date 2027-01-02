@@ -15,6 +15,7 @@
 #include "types/MovementPlannerAgent.h"
 #include "types/IMovementSetWarp.h"
 
+struct BSActorPathingMessageQueue;
 struct Character;
 struct MovementControllerNPC;
 struct MovementPlannerAgentWarp;
@@ -60,8 +61,8 @@ struct MovementPlannerAgentWarp : public MovementPlannerAgent, public IMovementS
     float warpTimer;                          // 88  // src: FO4_PDB +0x88 (old: unk88)
     unsigned char _pad_8C[0x4];
     Character* actor;                         // 90  (run time: Character)  // src: FO4_PDB +0x90 (old: character)
-    void* backwardPathQueue;                  // 98  // src: FO4_PDB +0x98 (old: unk98)
-    void* forwardPathQueue;                   // A0  // src: FO4_PDB +0xA0 (old: unkA0)
+    BSActorPathingMessageQueue* backwardPathQueue;  // 98  // src: FO4_PDB +0x98 (old: unk98)  // type src: FO4_PDB
+    BSActorPathingMessageQueue* forwardPathQueue;  // A0  // src: FO4_PDB +0xA0 (old: unkA0)  // type src: FO4_PDB
     MovementControllerNPC* registerInterface; // A8  (run time: MovementControllerNPC)  // src: FO4_PDB +0xA8 (old: movementControllerNPC)
     uint32_t state;                           // B0  std::uint32_t  // src: FO4_PDB +0xB0 (old: unkB0)
     uint32_t pathFailureCount;                // B4  std::uint32_t  // src: FO4_PDB +0xB4 (old: unkB4)

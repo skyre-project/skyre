@@ -10,14 +10,6 @@
 #include "global_names.h"  // global names
 #include "types/Struct_g_MainLoop_SetupJobs_BSTArrayHeapAllocator_el.h"
 
-namespace {
-// Struct_14060f1e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14060f1e0_this {
-    unsigned char _pad_0[0x6C];
-    int command;  // 6C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14060f1e0_this) == 0x70, "Struct_14060f1e0_this layout");
-}
 // Opaque_140ebb1b0_c: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebb1b0_c;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -60,7 +52,7 @@ long long JobListManager__ServingThread::ServingThread_Run() {
     do {
         WaitForSingleObjectEx(this->newWork.event, 0xFFFFFFFF, 0);
         ResetEvent(this->workDone.event);
-        int cmd = ((Struct_14060f1e0_this*)this)->command - 1;  // src: GUESS (medium) dispatch selector
+        int cmd = this->command - 1;  // src: GUESS (medium) dispatch selector
         if (cmd == 0) {
             this->bProcessing = true;
             unsigned int itemCount = g_ReinitStaticHolders_BSTArrayBase;  // src: GUESS (medium) table length

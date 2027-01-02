@@ -10,24 +10,6 @@ struct Effect;
 struct EffectSetting;
 
 namespace {
-// Struct_140803c50_scaleSource_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140803c50_scaleSource_2 {
-    unsigned char _pad_0[0xE0];
-    int secondActorValue;  // E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140803c50_scaleSource_2) == 0xE4, "Struct_140803c50_scaleSource_2 layout");
-}
-
-namespace {
-// Struct_140803c50_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140803c50_source {
-    unsigned char _pad_0[0xE0];
-    int secondActorValue;  // E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140803c50_source) == 0xE4, "Struct_140803c50_source layout");
-}
-
-namespace {
 // Struct_140803c50_scaleSource: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140803c50_scaleSource {
     unsigned char _pad_0[0x68];
@@ -64,15 +46,15 @@ int HealthDamageFunctor::operator()(char* apItem /* name src: FO4_PDB */) {
         float damageAccum = *(float*)&this->index;  // src: GUESS (medium)
         *(float*)&this->index = EffectItem_GetMagnitude(ctx) + damageAccum;
     }
-    Struct_140803c50_source* source = (Struct_140803c50_source*)ctx->baseEffect;  // src: GUESS (low)
-    if (source->secondActorValue != 0x18 ||
+    EffectSetting* source = ctx->baseEffect;  // src: GUESS (low)
+    if (source->data.secondaryAV != 0x18 ||
         !((Fn3_14014b890)EffectSetting_IsTrue_Conditions)((char*)source, (char*)this->target, (char*)this->caster))
         return 1;
     EffectSetting* scaleSource = ctx->baseEffect;  // src: GUESS (low)
     float accum = *(float*)&this->index;  // src: GUESS (medium)
     float scale;  // src: GUESS (low)
     // -1 at +0xe0 means no scale value; contributes zero
-    if ((((Struct_140803c50_scaleSource_2*)scaleSource)->secondActorValue) == -1)
+    if ((scaleSource->data.secondaryAV) == -1)
         scale = 0.0f;
     else
         scale = (scaleSource->data).secondAVWeight;
@@ -82,7 +64,7 @@ int HealthDamageFunctor::operator()(char* apItem /* name src: FO4_PDB */) {
 }
 
 // sub_140804ca0  name: HealthDamageFunctor::~HealthDamageFunctor  // src: GUESS (confidence: medium) (scalar deleting dtor; writes vtable, frees 0x20-byte object when bit 0 set. The source comment names)
-// MagicItemTraversalFunctor scalar deleting dtor: set vtable, conditionally free (size 0x20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 HealthDamageFunctor* HealthDamageFunctor::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(140804ca0);
     // Write the vtable pointer first; the deleting dtor frees only when bit 0 is set.

@@ -1,5 +1,6 @@
 // name: hkArrayStreamWriter::~hkArrayStreamWriter  // src: HAVOK_SDK (between matched neighbours of the same object 0.819; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkArrayStreamWriter::~hkArrayStreamWriter(void))
 // hkMemoryTrackStreamReader dtor body: reset vtable, free owned buffer via TLS allocator if flag==1
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkArrayStreamWriter.h"

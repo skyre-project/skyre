@@ -6,14 +6,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1409a6510_GetSingleton: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409a6510_GetSingleton {
-    unsigned char _pad_0[0x210];
-    unsigned int userCount;  // 210  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_1409a6510_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a6510_self {
     unsigned char _pad_0[0x28];
@@ -105,7 +97,7 @@ extern "C" void sub_1409a6510(Struct_1409a6510_self* self) {
 
     {
         GFxValue tmp;
-        bool b = !flag && *(uint32_t*)&((Struct_1409a6510_GetSingleton*)(BSWin32SaveDataSystemUtility::GetSingleton()))->userCount != 0;
+        bool b = !flag && *(uint32_t*)&BSWin32SaveDataSystemUtility::GetSingleton()->unk210 != 0;
         tmp.SetBoolean(b);
         fourthControl.SetMember("disabled", &tmp);
         fifthControl.SetMember("disabled", &tmp);

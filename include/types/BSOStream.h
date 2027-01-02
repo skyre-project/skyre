@@ -9,6 +9,7 @@
 #include "types/_nested.h"
 #include "skd.h"
 
+struct BSResource__Stream;
 struct BSOStream;
 
 struct Opaque_140eceac0_p4;  // classhdr: method type
@@ -23,7 +24,7 @@ struct BSOStream {
 
     // flat union member was: const BSOStream_vtbl* vtbl;                   // classhdr: vtable access
 
-    void* stream;                             // 08  // src: GUESS (confidence: medium) (owned ref-counted stream object released on destruction)
+    BSResource__Stream* stream;               // 08  // src: GUESS (confidence: medium) (owned ref-counted stream object released on destruction)  // type src: FO4_PDB
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSOStream* OpenOStream(const char* name /* src: GUESS (medium) */, Opaque_140eceac0_p4* arg3 /* src: GUESS (low) */);         // sub_140fe4900

@@ -2,6 +2,7 @@
 // Layout: types/BGSSaveLoadGame.h
 #include "mem_context.h"
 #include "types/TES.h"
+#include "types/_nested.h"
 #include "types/BSHandleRefObject.h"
 #include "slot_call.h"
 #include "types/BGSSaveLoadManager.h"
@@ -37,6 +38,7 @@
 #include "types/_enums.h"
 #include "types/NiFile.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "free_global_block.h"
 #include "new_object.h"
@@ -156,18 +158,6 @@ struct Struct_140615690_b {
 };
 static_assert(sizeof(Struct_140615690_b) == 0x28, "Struct_140615690_b layout");
 }
-namespace {
-// Struct_140615690_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140615690_b_2 {
-    unsigned char _pad_0[0x38];
-    char* form;  // 38  src: GUESS (low) (field of BGSLoadFormBuffer)
-    unsigned char _pad_40[0x4];
-    unsigned int oldChangeFlags;                 // 44  src: GUESS (low) (field of BGSLoadFormBuffer)
-    unsigned short flags;               // 48  src: GUESS (low) (field of BGSLoadFormBuffer)
-    unsigned char _pad_4A[0x6];
-};
-static_assert(sizeof(Struct_140615690_b_2) == 0x50, "Struct_140615690_b_2 layout");
-}
 // Opaque_140615690_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140615690_ctx;
 namespace {
@@ -177,16 +167,6 @@ struct Struct_140615690_owner {
     void* unk60;  // 60
 };
 static_assert(sizeof(Struct_140615690_owner) == 0x68, "Struct_140615690_owner layout");
-}
-namespace {
-// Struct_140615690_old: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140615690_old {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x18];
-    void* entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140615690_old) == 0x30, "Struct_140615690_old layout");
 }
 extern "C" char vtbl_1417f63c0[];
 extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -400,23 +380,6 @@ struct HEnt {
     void* p;
 };
 }
-namespace {
-// Struct_1406167c0_tls_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406167c0_tls_2 {
-    unsigned char _pad_0[0x768];
-    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
-};
-static_assert(sizeof(Struct_1406167c0_tls_2) == 0x76C, "Struct_1406167c0_tls_2 layout");
-}
-namespace {
-// Struct_1406167c0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406167c0_tls {
-    unsigned char _pad_0[0x670];
-    unsigned int threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
-    unsigned char _pad_674[0x4];
-};
-static_assert(sizeof(Struct_1406167c0_tls) == 0x678, "Struct_1406167c0_tls layout");
-}
 extern "C" void* BGSReconstructFormsInAllFilesMap_ctor(void* self);  // 140612e40
 extern "C" void sub_140612e60(__int64 aw1);
 extern "C" char BGSSaveLoadGame_LoadForm(char* self, TESForm* form, char* a3);  // 140616160
@@ -443,18 +406,6 @@ struct TempCollector {
         sub_140612e60((__int64)this);
     }
 };
-}
-namespace {
-struct Struct_140616910_node;
-}
-namespace {
-// Struct_140616910_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140616910_node {
-    unsigned int formID;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    Struct_140616910_node* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140616910_node) == 0x10, "Struct_140616910_node layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, int key);  // 140ce2570
 extern "C" char DAT_141b58020[];
@@ -487,45 +438,6 @@ struct Struct_1406181c0_self {
 static_assert(sizeof(Struct_1406181c0_self) == 0x30, "Struct_1406181c0_self layout");
 }
 extern "C" unsigned TESFile_AdjustFormIDFileIndex(TESFile* file, unsigned* id);  // 1401ce440
-namespace {
-// Struct_140616160_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140616160_tls {
-    unsigned char _pad_0[0x670];
-    unsigned char threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
-};
-static_assert(sizeof(Struct_140616160_tls) == 0x671, "Struct_140616160_tls layout");
-}
-namespace {
-// Struct_140616160_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140616160_form {
-    unsigned char _pad_0[0x54];
-    unsigned char position[0xC];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    char* parentCell;                        // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140616160_form) == 0x68, "Struct_140616160_form layout");
-}
-namespace {
-// Struct_140616160_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140616160_arr {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140616160_arr) == 0x18, "Struct_140616160_arr layout");
-}
-namespace {
-// Struct_140616160_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140616160_world {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;                 // 10  src: GUESS (medium)
-    unsigned int formId;                 // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x28];
-    unsigned char cellFlags;  // 40  src: GUESS (medium)
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_140616160_world) == 0x48, "Struct_140616160_world layout");
-}
 extern "C" unsigned int _tls_index;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_142078210[];
@@ -616,14 +528,6 @@ struct Struct_1406170c0_n {
 static_assert(sizeof(Struct_1406170c0_n) == 0x70, "Struct_1406170c0_n layout");
 }
 namespace {
-// Struct_1406170c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406170c0_a1 {
-    unsigned char _pad_0[0xF8];
-    unsigned char referenceArrays[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406170c0_a1) == 0x100, "Struct_1406170c0_a1 layout");
-}
-namespace {
 // Struct_1406170c0_e2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406170c0_e2_2 {
     unsigned char _pad_0[0x10];
@@ -674,14 +578,6 @@ struct Struct_1406170c0_node {
     unsigned int nKeys;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406170c0_node) == 0x6C, "Struct_1406170c0_node layout");
-}
-namespace {
-// Struct_1406170c0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406170c0_prev {
-    unsigned char _pad_0[0x18];
-    char* sentinel;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1406170c0_prev) == 0x20, "Struct_1406170c0_prev layout");
 }
 // Opaque_1406170c0_rNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406170c0_rNode;
@@ -833,14 +729,6 @@ struct Struct_140618260_ctx {
     char* form;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618260_ctx) == 0x30, "Struct_140618260_ctx layout");
-}
-namespace {
-// Struct_140618260_mgr: the part of an object this function uses; src: SHAPE (a view, used as BGSSaveLoadGame by the code it comes from or goes to, field names from there)
-struct Struct_140618260_mgr {
-    unsigned char _pad_0[0x30];
-    unsigned char worldspaceFormIDMap[0x8];  // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140618260_mgr) == 0x38, "Struct_140618260_mgr layout");
 }
 struct BGSSaveLoadManager;
 // Opaque_140618260_entryRef: an object the code only passes on; src: SHAPE (class not known)
@@ -1123,14 +1011,14 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
         newMap = (BGSSaveLoadChangesMap*)p;
     }
     self->changesMap = newMap;
-    Struct_140615690_old* old = (Struct_140615690_old*)self->oldChangesMap;  // src: GUESS (medium) previous change map
+    BGSSaveLoadChangesMap* old = self->oldChangesMap;  // src: GUESS (medium) previous change map
     if (old) {
         Entry* it = nullptr;  // src: GUESS (medium) entry cursor
         Entry* last = nullptr;  // src: GUESS (medium) end of entry array
         Entry* end;  // src: GUESS (medium) iteration end
-        Entry* entries = (Entry*)old->entries;  // src: GUESS (medium) entry array
+        Entry* entries = (Entry*)old->changes.entries;  // src: GUESS (medium) entry array
         if (entries) {
-            last = entries + old->capacity;
+            last = entries + old->changes.capacity;
             bool found = false;  // src: GUESS (low) skip-empty flag
             it = entries;
             do {
@@ -1140,7 +1028,7 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
                 else
                     ++it;
             } while (!found);
-            end = entries + old->capacity;
+            end = entries + old->changes.capacity;
         } else {
             end = nullptr;
         }
@@ -1197,9 +1085,9 @@ void BGSSaveLoadGame::RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src:
                     continue;
                 }
             }
-            ((Struct_140615690_b_2*)buf.b)->form = (char*)form;
-            ((Struct_140615690_b_2*)buf.b)->oldChangeFlags = rec.flags;
-            ((Struct_140615690_b_2*)buf.b)->flags |= 4;
+            ((BGSLoadFormBuffer*)buf.b)->form = form;
+            ((BGSLoadFormBuffer*)buf.b)->oldChangeFlags = rec.flags;
+            ((BGSLoadFormBuffer*)buf.b)->flags |= 4;
             form->Revert((BGSLoadFormBuffer*)buf.b);
             unsigned idv[2];  // src: GUESS (low) retail rbp+0x67 (8-byte slot)
             ((unsigned* (*)(unsigned* a1, unsigned a2, unsigned short a3, int a4, bool a5))BGSChangeFlags_GetUnrevertibleChanges)(idv, rec.flags, 0, form->formType, false);
@@ -1333,8 +1221,8 @@ void BGSSaveLoadGame::InitForms(bool flag /* src: GUESS (medium) */) {
 // sub_1406167c0  name: BGSSaveLoadGame::LoadCell  // src: LE_MAP (order: between 140616740 and 140616c40, callees or strings agree)
 unsigned int BGSSaveLoadGame::LoadCell(TESObjectCELL* cell /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1406167c0);
-    Struct_1406167c0_tls* tls = (Struct_1406167c0_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) per-thread block base
-    unsigned int* tagPtr = &((Struct_1406167c0_tls_2*)tls)->memContext;  // src: GUESS (medium) thread tag slot
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) per-thread block base
+    unsigned int* tagPtr = &tls->memContext;  // src: GUESS (medium) thread tag slot
     unsigned int oldTag = *tagPtr;  // src: GUESS (medium) saved tag restored on exit
     *tagPtr = 0x6A;
 
@@ -1380,25 +1268,8 @@ unsigned int BGSSaveLoadGame::LoadCell(TESObjectCELL* cell /* src: GUESS (medium
 // A zeroed object (no table) means "not changed".
 bool BGSSaveLoadGame::HasReferenceChangedCells(unsigned id) {
     SKD_FN(140616910);
-    unsigned hash;  // src: GUESS (medium) hash of id, used to pick a bucket
-    BSCRC32_CRC_4Bytes(&hash, id);
-    char* bucketTable = (char*)(this->references).movedReferences.entries;  // src: GUESS (high) bucket array at +0xf0
-    bool changed = false;  // src: GUESS (high) return value
-    if (bucketTable) {
-        Struct_140616910_node* node = &((Struct_140616910_node*)bucketTable)[((unsigned long long)(hash & ((this->references).movedReferences.capacity - 1)))];  // src: GUESS (medium) first node of the bucket
-        if (node->next) {
-            for (;;) {
-                if (node->formID == id) {
-                    changed = true;
-                    break;
-                }
-                node = node->next;
-                _ReadWriteBarrier();
-                if ((char*)node == (char*)(this->references).movedReferences.sentinel) break;  // end-of-chain marker
-            }
-        }
-    }
-    return changed;  // src: GUESS (low)
+    const uint32_t form = id;
+    return hash_map::TableOf<uint32_t, uint32_t>(this->references.movedReferences).Contains(form);
 }
 
 // sub_140617df0  name: BGSSaveLoadGame::ClearForm  // src: LE_MAP (?ClearForm@BGSSaveLoadGame@@QAEXPAVTESForm@@@Z, matched by unique string "FORMS: Form %08X with form type %i %s was re-num...")
@@ -1532,8 +1403,8 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
             return 0;
         }
 
-        Struct_140616160_tls* tls = (Struct_140616160_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
-        char prevFlag = (~(tls->threadSpecificFlags)) & 1;  // src: GUESS (low)
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
+        char prevFlag = (~((*(unsigned char*)&tls->threadSpecificFlags))) & 1;  // src: GUESS (low)
         *(unsigned int*)&tls->threadSpecificFlags |= 1u;
 
         BGSUnloadedFormBuffer_FillLoadFormBuffer(&pair.ptr, loadCtx);
@@ -1554,20 +1425,20 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
             copy = nullptr;
 
         {
-            Struct_140616160_arr* arr = (Struct_140616160_arr*)&loadMgr->loadFormData.data;  // src: GUESS (low)
+            clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&loadMgr->loadFormData.data;  // src: GUESS (low)
             // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
             BSTArrayAllocatorFunctorImage func = {vtbl_1417e16e8, (char*)arr};  // src: GUESS (low)
-            unsigned int idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->count, &func, arr->capacity, 8);  // src: GUESS (low)
-            ((SavedFormData**)(arr->entries))[idx] = copy;
+            unsigned int idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->size, &func, arr->capacity, 8);  // src: GUESS (low)
+            ((SavedFormData**)(arr->data))[idx] = copy;
         }
 
         if ((unsigned int)(status - 5) <= 1) {
-            Struct_140616160_world* world = (Struct_140616160_world*)((Struct_140616160_form*)form)->parentCell;  // src: GUESS (medium)
+            TESObjectCELL* world = (TESObjectCELL*)((TESObjectREFR*)form)->parentCell;  // src: GUESS (medium)
             TESWorldSpace* cell = TESObjectREFR_GetWorldSpace((void**)form);  // src: GUESS (medium)
-            if (world && ((world->cellFlags & 1) != 0 || ((world->formFlags >> 13) & 1) != 0)) {
-                KeyedIntArrayMap_RemoveValue((char*)&loadMgr->references.cellReferences, world->formId, formId);
+            if (world && (((*(unsigned char*)&world->cellFlags) & 1) != 0 || ((world->formFlags >> 13) & 1) != 0)) {
+                KeyedIntArrayMap_RemoveValue((char*)&loadMgr->references.cellReferences, world->formID, formId);
             } else if (cell) {
-                BGSSaveLoadReferencesMap_RemoveReference((char*)&loadMgr->references, cell->formID, formId, ((Struct_140616160_form*)form)->position);
+                BGSSaveLoadReferencesMap_RemoveReference((char*)&loadMgr->references, cell->formID, formId, &((TESObjectREFR*)form)->data.location);
             } else {
                 const char* editorId = form->GetFormEditorID();  // src: GUESS (medium)
                 ((void (*)(void* a, ...))SaveGameWarning)(
@@ -1932,7 +1803,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                     if (targetSpace && targetSpace->formType == FormType::kWorldSpace) {
                         ((void (*)(void* saveGame, unsigned int a2, unsigned int a3, void* a4))BGSSaveLoadReferencesMap_RemoveReference)(&saveGame->references, moveInfo.id, formId, moveInfo.pos);
                     } else {
-                        ((void (*)(void* saveGame, unsigned int a2, unsigned int a3))KeyedIntArrayMap_RemoveValue)(((Struct_1406170c0_a1*)saveGame)->referenceArrays, moveInfo.id, formId);
+                        ((void (*)(void* saveGame, unsigned int a2, unsigned int a3))KeyedIntArrayMap_RemoveValue)(saveGame->references.cellReferences, moveInfo.id, formId);
                     }
                 }
 
@@ -1945,10 +1816,10 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                     if (entryTable) {
                         Struct_1406170c0_e2* bucketEntry = (Struct_1406170c0_e2*)(entryTable + 0x20ULL * (bucketHash & (changesTable->changes.capacity - 1)));
                         if (bucketEntry->next) {
-                            Struct_1406170c0_prev* prev = nullptr;
+                            clib::BSTScatterTable* prev = nullptr;
                             bool found = true;
                             while (bucketEntry->key != formId) {
-                                prev = (Struct_1406170c0_prev*)bucketEntry;
+                                prev = (clib::BSTScatterTable*)bucketEntry;
                                 bucketEntry = (Struct_1406170c0_e2*)bucketEntry->next;
                                 if ((char*)bucketEntry == (char*)changesTable->changes.sentinel) {
                                     found = false;
@@ -1960,7 +1831,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                                 char* sentinel = (char*)changesTable->changes.sentinel;
                                 if ((char*)next == sentinel) {
                                     if (prev)
-                                        prev->sentinel = sentinel;
+                                        prev->sentinel = (void *)sentinel;
                                     bucketEntry->next = 0;
                                 } else {
                                     bucketEntry->next = 0;
@@ -2262,7 +2133,7 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
     header[8] = BGSSaveLoadGlobalData_SaveGlobalDataRange((char*)out, 0x3E8, 0x3EE);
     header[0] = FormId((char*)out);
     sub_140614e70((char*)&mgr->formIDMap, (char*)out);
-    sub_140614e70((char*)((Struct_140618260_mgr*)mgr)->worldspaceFormIDMap, (char*)out);
+    sub_140614e70((char*)&mgr->worldspaceFormIDMap, (char*)out);
     header[1] = FormId((char*)out);
     ((int (*)(char* self, const char* fmt, ...))BGSSaveLoadHistory_AddNote)((char*)&mgr->history, "---Finished saving game: %s", saveNameBuf);
     BGSSaveLoadHistory_Save((char*)&mgr->history, (char*)out);

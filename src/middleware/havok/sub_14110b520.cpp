@@ -3,17 +3,9 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14110b520_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14110b520_c2 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14110b520_c2) == 0x18, "Struct_14110b520_c2 layout");
-}
+#include "types/hkMonitorStream.h"
+#include "types/hkJobQueue.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 
 namespace {
 // Struct_14110b520_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -62,42 +54,19 @@ struct Struct_14110b520_rec {
 static_assert(sizeof(Struct_14110b520_rec) == 0x30, "Struct_14110b520_rec layout");
 }
 
-namespace {
-// Struct_14110b520_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110b520_v {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110b520_v) == 0x20, "Struct_14110b520_v layout");
-}
-
-namespace {
-// Struct_14110b520_w: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14110b520_w {
-    unsigned char _pad_0[0x8];
-    unsigned long long streamCurrent;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long streamEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14110b520_w) == 0x20, "Struct_14110b520_w layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" void hkSolveConstraintsByTheSteps(void*, int, int, void*, void*, void*);  // 140c172f0
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int);  // 140bf9980
 
-struct Opaque_14110b520_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14110b520(void** solverCtx /* src: GUESS (medium) */, Opaque_14110b520_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_14110b520_a3* jobIn /* src: GUESS (medium) */) {
-    Struct_14110b520_v* v = (Struct_14110b520_v*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b520_cur* cur = (Struct_14110b520_cur*)v->streamCurrent;
-    if ((unsigned long long)cur < v->streamEnd) {
+extern "C" long long sub_14110b520(void** solverCtx /* src: GUESS (medium) */, hkJobQueue* lpCriticalSection /* src: GUESS (medium) */, Struct_14110b520_a3* jobIn /* src: GUESS (medium) */) {
+    hkMonitorStream* v = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_14110b520_cur* cur = (Struct_14110b520_cur*)v->end;
+    if ((unsigned long long)cur < ((unsigned long long)v->capacityMinusPadding)) {
         cur->name = "LtIntegrate";
         cur->firstStageName = "StSolve";
         cur->timestamp = __rdtsc();
-        v->streamCurrent = (unsigned long long)&cur->nextCommand;
+        v->end = (char *)(unsigned long long)&cur->nextCommand;
     }
     bool z = jobIn->stepIndex == 0;
     Struct_14110b520_rec* rec = (Struct_14110b520_rec*)jobIn->solveBuffers;
@@ -119,12 +88,12 @@ extern "C" long long sub_14110b520(void** solverCtx /* src: GUESS (medium) */, O
         }
     }
     hkSolveConstraintsByTheSteps((char*)*solverCtx + 0x2c0, jobIn->stepIndex, jobIn->unk38, schemas, accumulators, rhsArr);
-    Struct_14110b520_w* w = (Struct_14110b520_w*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b520_c2* c2 = (Struct_14110b520_c2*)w->streamCurrent;
-    if ((unsigned long long)c2 < w->streamEnd) {
+    hkMonitorStream* w = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* c2 = (hkMonitorStream__TimerCommand*)w->end;
+    if ((unsigned long long)c2 < ((unsigned long long)w->capacityMinusPadding)) {
         c2->name = "lt";
-        c2->timestamp = __rdtsc();
-        w->streamCurrent = (unsigned long long)&c2->nextCommand;
+        c2->timeStamp = __rdtsc();
+        w->end = (char *)(unsigned long long)&c2->next;
     }
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);
 }

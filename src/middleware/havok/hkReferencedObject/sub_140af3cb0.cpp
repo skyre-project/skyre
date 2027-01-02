@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140af3cb0: lazily create EventPropertyArray at this+0x40, then append (id, ref) entry.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbEventProperty.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbStateMachine__EventPropertyArray.h"
 #include <windows.h>
@@ -9,27 +10,6 @@
 #include "types/hkbStateMachine__StateInfo.h"
 #include "global_names.h"  // global names
 
-
-namespace {
-// Struct_140af3cb0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140af3cb0_v10 {
-    int eventId;  // 00  src: GUESS (low)
-    unsigned char _pad_4[0x4];
-    void* eventPayload;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140af3cb0_v10) == 0x10, "Struct_140af3cb0_v10 layout");
-}
-
-namespace {
-// Struct_140af3cb0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140af3cb0_v9 {
-    unsigned char _pad_0[0x10];
-    void* events;                        // 10  src: GUESS (medium)
-    int eventCount;                          // 18  src: GUESS (medium)
-    unsigned int capacityAndFlags;                 // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af3cb0_v9) == 0x20, "Struct_140af3cb0_v9 layout");
-}
 
 struct RefObj;
 
@@ -56,21 +36,21 @@ extern "C" void sub_140af3cb0(hkbStateMachine__StateInfo* self, int eventId, hkR
     }
     if (eventPayload)
         eventPayload->AddReference();
-    Struct_140af3cb0_v9* notifyEvents = (Struct_140af3cb0_v9*)self->enterNotifyEvents;
-    if (notifyEvents->eventCount == (int)(notifyEvents->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &notifyEvents->events, 0x10);
-    Struct_140af3cb0_v10* entry = &((Struct_140af3cb0_v10*)notifyEvents->events)[(long long)notifyEvents->eventCount];
+    hkbStateMachine__EventPropertyArray* notifyEvents = self->enterNotifyEvents;
+    if (notifyEvents->events.size == (int)(notifyEvents->events.capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &notifyEvents->events.data, 0x10);
+    hkbEventProperty* entry = &((hkbEventProperty*)notifyEvents->events.data)[(long long)notifyEvents->events.size];
     if (entry) {
-        entry->eventId = eventId;
-        entry->eventPayload = 0;
+        entry->id = eventId;
+        entry->payload = 0;
         if (eventPayload)
             eventPayload->AddReference();
-        char* unk08 = (char*)entry->eventPayload;
+        char* unk08 = (char*)entry->payload;
         if (unk08)
             hkReferencedObject_RemoveReference(unk08);
-        entry->eventPayload = eventPayload;
+        entry->payload = (hkbEventPayload *)eventPayload;
     }
-    ++notifyEvents->eventCount;
+    ++notifyEvents->events.size;
     if (eventPayload)
         hkReferencedObject_RemoveReference(eventPayload);
 }

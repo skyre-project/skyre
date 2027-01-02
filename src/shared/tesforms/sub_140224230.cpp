@@ -10,18 +10,6 @@ struct Struct_140224230_cur;
 }
 
 namespace {
-// Struct_140224230_children: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140224230_children {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140224230_children) == 0x128, "Struct_140224230_children layout");
-}
-
-namespace {
 // Struct_140224230_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140224230_cur {
     unsigned char _pad_0[0x8];
@@ -37,7 +25,7 @@ extern "C" NiCamera* /* src: FO4_PDB */ sub_140224230(NiAVObject* node /* src: F
     void* result;  // src: GUESS (medium)
     Struct_140224230_cur* cur;  // src: GUESS (medium)
     NiNode* children;  // src: GUESS (medium)
-    Struct_140224230_children* childHolder;  // src: GUESS (medium)
+    NiNode* childHolder;  // src: GUESS (medium)
     bool found;  // src: GUESS (medium)
     if (!node) {
         index = 0;
@@ -65,18 +53,18 @@ extern "C" NiCamera* /* src: FO4_PDB */ sub_140224230(NiAVObject* node /* src: F
     return (NiCamera*)result;
 LABEL_10:
     children = node->AsNode();
-    childHolder = (Struct_140224230_children*)children;
+    childHolder = children;
     if (children && children->children.freeIdx) {
         do {
             if (result)
                 break;
             {
-                NiAVObject* child = (NiAVObject*)((void**)childHolder->children)[index];  // src: GUESS (medium)
+                NiAVObject* child = (NiAVObject*)((void**)childHolder->children.data)[index];  // src: GUESS (medium)
                 if (child)
                     result = sub_140224230(child);
             }
             ++index;
-        } while (index < childHolder->childCount);
+        } while (index < childHolder->children.freeIdx);
     }
     return (NiCamera*)result;
 }

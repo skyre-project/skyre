@@ -4,6 +4,10 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "types/Actor.h"
+#include "types/MagicTarget.h"
+#include "types/ControlMap.h"
+#include "types/VATS.h"
+#include "types/BGSDefaultObjectManager.h"
 #include "types/TESObjectREFR.h"
 #include <windows.h>
 #include <stdint.h>
@@ -85,14 +89,6 @@ struct Opaque_140334410_ctx;
 struct Opaque_140334410_extra;
 extern "C" void Actor_GetLevel(Actor* a);  // 1406797a0
 struct PlayerControls;
-namespace {
-// Struct_140334590_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140334590_DAT_1431a5690 {
-    unsigned char _pad_0[0x120];
-    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
-};
-static_assert(sizeof(Struct_140334590_DAT_1431a5690) == 0x124, "Struct_140334590_DAT_1431a5690 layout");
-}
 struct ControlMap;
 // Opaque_140334590_reserved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140334590_reserved;
@@ -103,14 +99,6 @@ extern "C" double DAT_141b5be38;
 extern "C" char DAT_141839ec0[];
 extern "C" const char* DAT_14207e4b0[];
 extern "C" char DAT_143258ec4;
-namespace {
-// Struct_1403349c0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403349c0_actor {
-    unsigned char _pad_0[0xF8];
-    char* process;  // F8  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403349c0_actor) == 0x100, "Struct_1403349c0_actor layout");
-}
 // Opaque_1403349c0_unused3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403349c0_unused3;
 namespace {
@@ -139,25 +127,9 @@ struct Opaque_1403369e0_unusedArg;
 struct Opaque_140336b90_unused_a2;
 // Opaque_140336b90_unused_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140336b90_unused_a3;
-namespace {
-// Struct_140336dc0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140336dc0_target {
-    unsigned char _pad_0[0xA0];
-    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140336dc0_target) == 0xA8, "Struct_140336dc0_target layout");
-}
 // Opaque_140336dc0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140336dc0_ctx;
 extern "C" float MagicTarget_GetUsageMonitorEffectMagnitude(void* self, MagicItem* apSpell);  // 1405d19b0
-namespace {
-// Struct_140336e50_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140336e50_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    int mode;  // 20  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_140336e50_DAT_1431a5720) == 0x24, "Struct_140336e50_DAT_1431a5720 layout");
-}
 // Opaque_140336e50_arg1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140336e50_arg1;
 // Opaque_140336e50_arg2: an object the code only passes on; src: SHAPE (class not known)
@@ -170,14 +142,6 @@ extern "C" bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* a);  // 140
 struct Opaque_140339600_extraParam;
 // Opaque_140339600_refParam: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140339600_refParam;
-namespace {
-// Struct_140339730_pkg: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140339730_pkg {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140339730_pkg) == 0x100, "Struct_140339730_pkg layout");
-}
 // Opaque_140339730_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140339730_a2;
 // Opaque_140339730_a3: an object the code only passes on; src: SHAPE (class not known)
@@ -226,12 +190,6 @@ extern "C" __declspec(thread) uint64_t tls_lastScriptLocals;
 // slot as a double and clears the slot; otherwise it returns -1.0. Returns false only when no form record is available.
 namespace {
 // FormRecord: the two fields this function reads from a form record; src: SHAPE (class not known)
-struct Struct_14034ceb0_form {
-    unsigned char _pad_0[0x10];
-    unsigned int flags;                 // 10  bit 14 set = use the fallback record instead
-    unsigned int formId;                // 14
-};
-static_assert(sizeof(Struct_14034ceb0_form) == 0x18, "Struct_14034ceb0_form layout");
 }
 extern "C" unsigned char DAT_14207e510;
 extern "C" unsigned int DAT_1431dfb80;
@@ -363,15 +321,6 @@ static_assert(sizeof(Struct_14035b5a0_linkedRefData) == 0x18, "Struct_14035b5a0_
 }
 extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*);  // 140302050
 extern "C" unsigned int Script_PutNumericIDInFloat(const void* a, void* b);  // 140345810
-namespace {
-// Struct_140360820_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140360820_tlsData {
-    unsigned char _pad_0[0x600];
-    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x7];
-};
-static_assert(sizeof(Struct_140360820_tlsData) == 0x608, "Struct_140360820_tlsData layout");
-}
 // Opaque_140338940_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140338940_a3;
 // Opaque_140338940_a2: an object the code only passes on; src: SHAPE (class not known)
@@ -440,15 +389,6 @@ __forceinline void ForgetDetection(unsigned int handle) {
 }
 }
 extern "C" void ProcessLists_TurnOffMovementinHigh(void* p);  // 140780f20
-namespace {
-// Struct_140370e70_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140370e70_tlsBlock {
-    unsigned char _pad_0[0x600];
-    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
-    unsigned char _pad_601[0x7];
-};
-static_assert(sizeof(Struct_140370e70_tlsBlock) == 0x608, "Struct_140370e70_tlsBlock layout");
-}
 struct AIProcess;
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" int Actor_GetCurrentProcessType(Actor* actor);  // 140675520
@@ -693,20 +633,13 @@ const int kDefaultObjects = 372;
 const int kDefaultObject_FurnitureTestNPC = 0x162;  // src: EXE (the message of this command)
 
 // BGSDefaultObjectManager with its objects; src: SHAPE
-struct Struct_140374dc0_defaultObjects {
-    unsigned char unk00[0x20];
-    TESForm* objects[kDefaultObjects];  // 20
-    bool objectInit[kDefaultObjects];   // BC0
-    unsigned int padD34;                // D34
-};
-static_assert(sizeof(Struct_140374dc0_defaultObjects) == 0xD38, "Struct_140374dc0_defaultObjects layout");
 }
-extern "C" Struct_140374dc0_defaultObjects DAT_14219d180;
+extern "C" BGSDefaultObjectManager DAT_14219d180;
 // BGSDefaultObjectManager::GetSingleton()'s static variable
 namespace {
 __forceinline TESForm* DefaultObject(int index) {
-    Struct_140374dc0_defaultObjects* defaults = (Struct_140374dc0_defaultObjects*)QInstance<BGSDefaultObjectManager>();
-    return defaults->objectInit[index] ? defaults->objects[index] : nullptr;
+    BGSDefaultObjectManager* defaults = QInstance<BGSDefaultObjectManager>();
+    return ((bool*)defaults->objectInit)[index] ? defaults->objects[index] : nullptr;
 }
 
 __forceinline void PlaceUser(TESForm* npc, TESObjectREFR* furniture, double* result) {
@@ -911,7 +844,7 @@ char Script::GetPlayerControlsDisabledConditionFunction(TESObjectREFR* self /* s
     Opaque_140334590_reserved* reserved /* src: GUESS (low) */ = (Opaque_140334590_reserved*)reserved__p;
     double printedValue = 0.0;  // src: GUESS (medium)
     *((unsigned long long*)outValue) = 0;
-    if ((requiredMask & ((Struct_140334590_DAT_1431a5690*)ControlMap_pInstance)->enabledControls) == requiredMask) {
+    if ((requiredMask & ControlMap_pInstance->enabledControls) == requiredMask) {
         printedValue = kDouble_1;
         *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // bit pattern of double 1.0
     }
@@ -949,7 +882,7 @@ char Script::GetPlayerControlsDisabledConditionFunction(TESObjectREFR* self /* s
         char* flagPtr = (char*)&flagVector;  // src: GUESS (medium)
         do {
             const char* stateText = "Disabled";  // src: GUESS (medium)
-            if ((*(int*)flagPtr & ((Struct_140334590_DAT_1431a5690*)ControlMap_pInstance)->enabledControls) == *(int*)flagPtr)
+            if ((*(int*)flagPtr & ControlMap_pInstance->enabledControls) == *(int*)flagPtr)
                 stateText = "Enabled";
             ((void (*)(ConsoleLog* a, void* b, ...))ConsoleLog_PrintLine)((ConsoleLog*)(*(void**)&g_pConsoleLog), "     %s - %s", *nameIt, stateText);
             flagPtr += 4;
@@ -985,14 +918,14 @@ char Script::GetPlayerControlsDisabledConditionFunction(TESObjectREFR* self /* s
 char Script::IsWeaponInListConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, BGSListForm* weaponList /* src: GUESS (low) */, void* unused3__p, double* outResult /* src: GUESS (medium) */) {
     SKD_FN(1403349c0);
     Opaque_1403349c0_unused3* unused3 /* src: GUESS (high) */ = (Opaque_1403349c0_unused3*)unused3__p;
-    Struct_1403349c0_actor* actor = 0;  // src: GUESS (low)
+    Actor* actor = 0;  // src: GUESS (low)
     *((unsigned long long*)outResult) = 0;
     if (self) {
         if (((char*)self)[0x1a] == 0x3e)  // form type check (0x3e = actor)
-            actor = (Struct_1403349c0_actor*)self;
+            actor = (Actor*)self;
     }
     if (actor) {
-        AIProcess* process = (AIProcess*)actor->process;  // src: GUESS (low)
+        AIProcess* process = (AIProcess*)actor->currentProcess;  // src: GUESS (low)
         if (process) {
             if (weaponList) {
                 InventoryEntryData* currentWeaponInfo = process->GetCurrentWeapon(0);  // src: GUESS (medium)
@@ -1133,7 +1066,7 @@ char Script::GetSpellUsageNumberConditionFunction(TESObjectREFR* self /* src: GU
         target = self;
     double spellUsage = 0.0;  // src: GUESS (medium)
     if (target && query) {
-        spellUsage = MagicTarget_GetUsageMonitorEffectMagnitude(((Struct_140336dc0_target*)target)->magicTarget, query);
+        spellUsage = MagicTarget_GetUsageMonitorEffectMagnitude(&static_cast<MagicTarget&>(*((Actor*)target)), query);
         *outUsage = spellUsage;
     }
     // Per-thread slot index for the TLS block that holds the debug/log state.
@@ -1153,7 +1086,7 @@ char Script::GetVATSModeConditionFunction(TESObjectREFR* self /* src: GUESS (low
     Opaque_140336e50_arg2* arg2 /* src: GUESS (low) */ = (Opaque_140336e50_arg2*)arg2__p;
     unsigned int tlsIndex = g_tls_index;  // slot index into the thread-local table (src: GUESS (low))
     *outValue = 0.0;
-    double vatsMode = ((Struct_140336e50_DAT_1431a5720*)VATS_pInstance)->mode;  // src: GUESS (medium)
+    double vatsMode = (*(int*)&((VATS*)VATS_pInstance)->mode);  // src: GUESS (medium)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((void**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
     *outValue = vatsMode;
     if (tlsData->systemOutput)  // debug-log flag in the thread's data block
@@ -1211,8 +1144,8 @@ char Script::GetAggroRadiusViolatedConditionFunction(TESObjectREFR* package /* s
             pkg = (TESPackage*)package;
         if (pkg) {
             // 0xF8 is past the end of the flattened TESPackage layout, so raw offsets are kept
-            if (((Struct_140339730_pkg*)pkg)->currentProcess && AIProcess_GetRunOncePackage(((Struct_140339730_pkg*)pkg)->currentProcess) &&
-                *((char*)AIProcess_GetRunOncePackage(((Struct_140339730_pkg*)pkg)->currentProcess) + 0x24) == 0xe) {
+            if ((*(void **)&((Actor*)pkg)->currentProcess) && AIProcess_GetRunOncePackage((*(void **)&((Actor*)pkg)->currentProcess)) &&
+                *((char*)AIProcess_GetRunOncePackage((*(void **)&((Actor*)pkg)->currentProcess)) + 0x24) == 0xe) {
                 *outValue = 1.0;
             }
             // TLS-gated debug logging
@@ -1390,7 +1323,7 @@ unsigned int Script::CopyResultScript(Script* apScriptToCopy /* name src: FO4_PD
     _mm_storeu_si128((__m128i*)&this->header, _mm_loadu_si128((const __m128i*)&apScriptToCopy->header));
     *(unsigned int*)&this->header.isQuestScript = *(unsigned int*)&apScriptToCopy->header.isQuestScript;
     this->header.variableCount = 0;
-    this->SetCompileData(this->header.dataSize, apScriptToCopy->data);
+    this->SetCompileData(this->header.dataSize, (void *)apScriptToCopy->data);
     Script_ClearRefObjects(this);
     Script_CopyVariableList(&apScriptToCopy->refObjects, &this->refObjects, this);
     this->ClearVariables();
@@ -1556,15 +1489,15 @@ void Script::ClearOptimizations() {
 // static
 bool Script::GetButtonPressedFunction(void* a1 /* src: GUESS (high) (unused) */, void* a2 /* src: GUESS (high) (unused) */, void* form__p, void* a4 /* src: GUESS (high) (unused) */, void* fallback__p, void* a6 /* src: GUESS (high) (unused) */, double* out /* src: GUESS (medium) (receives the cached slot or -1.0) */) {
     SKD_FN(14034ceb0);
-    Struct_14034ceb0_form* form /* src: GUESS (medium) (form whose id is looked up first) */ = (Struct_14034ceb0_form*)form__p;
-    Struct_14034ceb0_form* fallback /* src: GUESS (medium) (form used when the first one is missing or flagged) */ = (Struct_14034ceb0_form*)fallback__p;
+    TESForm* form /* src: GUESS (medium) (form whose id is looked up first) */ = (TESForm*)form__p;
+    TESForm* fallback /* src: GUESS (medium) (form used when the first one is missing or flagged) */ = (TESForm*)fallback__p;
     unsigned int id;
-    if (form && !((form->flags >> 14) & 1)) {
-        id = form->formId;
+    if (form && !((form->formFlags >> 14) & 1)) {
+        id = form->formID;
     } else {
         if (!fallback)
             return false;
-        id = fallback->formId;
+        id = fallback->formID;
     }
 
     // The slot counts as held only when its signed value is not negative (0xFF means empty).
@@ -1995,7 +1928,7 @@ char Script::GetLinkedRefFunction(SCRIPT_PARAMETER* self /* src: GUESS (medium) 
 char Script::GetHitLocationFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unusedA2 /* src: GUESS (low) */, TESObjectREFR* hitSource /* src: GUESS (low) */, TESObjectREFR* unusedA4 /* src: GUESS (low) */, Script* unusedA5 /* src: GUESS (low) */, ScriptLocals* unusedA6 /* src: GUESS (low) */, double* hitPos /* src: GUESS (medium) */) {
     SKD_FN(140360820);
     GetHitLocation_Condition(hitSource, 0, 0, hitPos);
-    Struct_140360820_tlsData* tlsData = (Struct_140360820_tlsData*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     if (tlsData->systemOutput) {  // debug flag in TLS block
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "GetHitLocation >> %0.2f", *hitPos);
     }
@@ -2089,7 +2022,7 @@ char Script::ToggleMenusFunction() {
     SKD_FN(14036e5d0);
     UI* menuState = (UI*)UI_pInstance;  // src: GUESS (medium) global holding the menu-debug flag at +0x1c0
     menuState->menuSystemVisible = (menuState->menuSystemVisible == 0);
-    unsigned tlsSlot = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) TLS slot index for this thread's data
+    unsigned tlsSlot = (*&g_tls_index);  // src: GUESS (medium) TLS slot index for this thread's data
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) per-thread data block
     if (tlsData->systemOutput) {  // logging enabled flag
         const char* stateText = "Off";  // src: GUESS (high) log text for flag value
@@ -2146,7 +2079,7 @@ char Script::ToggleMiddleLowProcess() {
     SKD_FN(140370e70);
     ProcessLists* middleLowState = (*(ProcessLists**)&ProcessLists_pInstance);  // src: GUESS (low)
     middleLowState->processMLow = (unsigned char)((unsigned char)middleLowState->processMLow == 0);  // flip the enable flag
-    Struct_140370e70_tlsBlock* tlsBlock = (Struct_140370e70_tlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
+    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     if (tlsBlock->systemOutput) {  // TLS debug byte gates logging
         const char* stateText = "Off";  // src: GUESS (high)
         if (middleLowState->processMLow)
@@ -2330,7 +2263,7 @@ char Script::SetGlobalRadialBlur(SCRIPT_PARAMETER* apParameters /* name src: FO4
             ((Struct_140373110_blurInstance*)blurInstance)->flags |= 1u;
         return 1;
     } else {
-        ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (low)
+        ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*&g_tls_index)];  // src: GUESS (low)
         if (threadLocal->systemOutput)
             ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "SetGlobalRadialBlur strength rampup start rampdown downstart");
         return 0;
@@ -2437,7 +2370,7 @@ char Script::PlayVATSCamerasFunction(SCRIPT_PARAMETER* apParameters /* name src:
         // resolve the camera path named by the first argument
         TESForm* cameraPath = TESForm_GetFormByEditorID(nameBuf);  // src: GUESS (medium) BGSCameraPath lookup result
         Opaque_140376c10_cameraRef* cameraRef = (Opaque_140376c10_cameraRef*)RTDynamicCast_a97da(cameraPath, 0, TESForm_TypeDescriptor, BGSCameraPath_TypeDescriptor, 0);  // src: GUESS (low) RTDynamicCast result
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*&g_tls_index)];
         pForceCameraPath = cameraRef;
         // log only when the per-thread console flag is set
         if (tls->systemOutput) {

@@ -1,6 +1,7 @@
 // name: HasDescendantWithOwnerFlags  // src: GUESS (confidence: low) (recursive child walk over vt[3] node array, tests owner type-4 flags &0x7f in {2,3})
 // sub_140285430 -- recursive tree search: returns true if node's "owner" (p1[8]->vt[18]()->[+0x20]->[+0x10]) is
 // a type-4 object whose flags (+0x4c) &0x7f in {2,3}; otherwise recurse into children (vt[3]() -> +0x118 array, count +0x122).
+#include "types/NiNode.h"
 
 namespace {
 // Struct_140285430_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -42,18 +43,6 @@ static_assert(sizeof(Struct_140285430_node) == 0x48, "Struct_140285430_node layo
 }
 
 namespace {
-// Struct_140285430_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140285430_children {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140285430_children) == 0x128, "Struct_140285430_children layout");
-}
-
-namespace {
 // Struct_140285430_ownerObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140285430_ownerObj {
     unsigned char _pad_0[0x4C];
@@ -83,17 +72,17 @@ extern "C" bool sub_140285430(Struct_140285430_node* node /* src: GUESS (medium)
         }
     }
 
-    Struct_140285430_children* children = (Struct_140285430_children*)((char* (*)(void*))((void**)node->unk00)[3])(node);  // src: GUESS (medium)
+    NiNode* children = (NiNode*)((char* (*)(void*))((void**)node->unk00)[3])(node);  // src: GUESS (medium)
     if (!children)
         return false;
     unsigned int idx = 0;  // src: GUESS (high)
-    if (idx < children->childCount) {
+    if (idx < children->children.freeIdx) {
         do {
-            Opaque_140285430_child* child = (Opaque_140285430_child*)((char**)children->children)[(size_t)idx];  // src: GUESS (medium)
+            Opaque_140285430_child* child = (Opaque_140285430_child*)((char**)children->children.data)[(size_t)idx];  // src: GUESS (medium)
             if (sub_140285430((Struct_140285430_node*)child))
                 return true;
             idx++;
-        } while (idx < children->childCount);
+        } while (idx < children->children.freeIdx);
     }
     return false;
 }

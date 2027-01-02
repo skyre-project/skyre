@@ -1,6 +1,8 @@
 // name: GHashSetBase<GHashNode<GASString,GASObject::Watchpoint>>::setRawCapacity  // src: GUESS (confidence: medium) (frees the table for 0, else makes one of the next power of two and puts the entries in again)
 // sub_140d14d00: clear-and-free (a3==0) or rehash/grow (a3!=0) of a 0x48-byte-entry table at *a1.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -30,14 +32,6 @@ struct Struct_GASObject_Members {
 }
 
 namespace {
-// Struct_140d14d00_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d14d00_x18 {
-    unsigned char _pad_0[0x14];
-    unsigned int hashFlags;  // 14  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d14d00_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d14d00_o {
     unsigned char _pad_0[0x10];
@@ -46,14 +40,6 @@ struct Struct_140d14d00_o {
 static_assert(sizeof(Struct_140d14d00_o) == 0x14, "Struct_140d14d00_o layout");
 }
 
-namespace {
-// Struct_140d14d00_newt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d14d00_newt {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d14d00_newt) == 0x10, "Struct_140d14d00_newt layout");
-}
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" char GASObject_Watchpoint_dtor(char* self);  // 140d11940
@@ -97,9 +83,9 @@ extern "C" void* sub_140d14d00(void** table /* src: GUESS (low) */, void* heapOw
         }
         int tag = 0x143;
         void* mgr = GMemory_pGlobalHeap;
-        Struct_140d14d00_newt* newt = (Struct_140d14d00_newt*)((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, heapOwner, (bucketCount * 9) * 8 + 0x10, &tag);
-        newt->entryCount = 0;
-        newt->sizeMask = bucketCount - 1;
+        GHashSetBase__TableType* newt = (GHashSetBase__TableType*)((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, heapOwner, (bucketCount * 9) * 8 + 0x10, &tag);
+        newt->EntryCount = 0;
+        newt->SizeMask = bucketCount - 1;
         if (bucketCount) {
             unsigned long long k = 0;
             do {
@@ -115,7 +101,7 @@ extern "C" void* sub_140d14d00(void** table /* src: GUESS (low) */, void* heapOw
                 char* old = (char*)*table;
                 if (((Struct_140d14d00_old*)((char*)old + off))->nextInChain != 0xFFFFFFFFFFFFFFFEULL) {
                     GHashSetBase_add_10440((void**)&newt, heapOwner, (void**)(old + off + 0x18),
-                                           ((Struct_140d14d00_x18*)(((Struct_140d14d00_old_b*)((char*)old + off))->keyNode))->hashFlags);
+                                           ((GASStringNode*)(((Struct_140d14d00_old_b*)((char*)old + off))->keyNode))->HashFlags);
                     GASObject_Watchpoint_dtor(old + off + 0x20);
                     Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->keyNode;
                     if (--o->refCount == 0)

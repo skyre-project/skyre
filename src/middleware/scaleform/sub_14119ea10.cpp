@@ -3,6 +3,7 @@
 // (+alpha) using the coefficient words at png+0x40a/+0x40c/+0x40e (red/green/blue, 15-bit fixed point), with
 // optional 8-bit (gamma_to_1 +0x2a8 / gamma_from_1 +0x2b0) or 16-bit (+0x2c8 / +0x2c0, shift +0x290) tables.
 // Returns non-zero if any pixel had unequal R/G/B channels. Then updates the row_info channels/depth/rowbytes.
+#include "types/png_struct.h"
 
 namespace {
 // Struct_14119ea10_ri: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -16,35 +17,17 @@ struct Struct_14119ea10_ri {
 static_assert(sizeof(Struct_14119ea10_ri) == 0x10, "Struct_14119ea10_ri layout");
 }
 
-namespace {
-// Struct_14119ea10_png: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14119ea10_png {
-    unsigned char _pad_0[0x290];
-    unsigned short gammaShift;  // 290  src: GUESS (medium)
-    unsigned char _pad_292[0x16];
-    long long gammaFromLinear;                   // 2A8  src: GUESS (medium)
-    long long gammaToLinear;                   // 2B0  src: GUESS (medium)
-    unsigned char _pad_2B8[0x8];
-    long long wideGammaFromLinear;                   // 2C0  src: GUESS (medium)
-    long long wideGammaToLinear;                   // 2C8  src: GUESS (medium)
-    unsigned char _pad_2D0[0x13A];
-    unsigned short redCoefficient;              // 40A  src: GUESS (medium)
-    unsigned short greenCoefficient;              // 40C  src: GUESS (medium)
-    unsigned short blueCoefficient;              // 40E  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14119ea10_png) == 0x410, "Struct_14119ea10_png layout");
-}
 // locals: src: GUESS (confidence: low) (named from their use)
 #define CC(a, b) ((unsigned short)(((unsigned)(a) << 8) | (b)))
-extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri* ri, unsigned char* row) {
+extern "C" unsigned sub_14119ea10(png_struct* png, Struct_14119ea10_ri* ri, unsigned char* row) {
     unsigned width = *(unsigned*)ri;
     unsigned long long n = width;
     unsigned rc = 0;
     unsigned flag = rc;
     if (((unsigned char)((unsigned*)ri)[2] & 2) != 0) {
-        unsigned short b_c = png->blueCoefficient;
-        unsigned g_c = png->greenCoefficient;
-        unsigned r_c = png->redCoefficient;
+        unsigned short b_c = png->rgb_to_gray_blue_coeff;
+        unsigned g_c = png->rgb_to_gray_green_coeff;
+        unsigned r_c = png->rgb_to_gray_red_coeff;
         unsigned char* src;
         unsigned char* dst;
         unsigned char bv;
@@ -52,7 +35,7 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
         unsigned v;
         if ((unsigned char)((unsigned*)ri)[2] == 2) {
             if (*((char*)ri->bitDepth) == 8) {
-                if (png->gammaFromLinear == 0 || png->gammaToLinear == 0) {
+                if (png->gamma_from_1 == 0 || png->gamma_to_1 == 0) {
                     src = row;
                     dst = row;
                     if (width != 0) {
@@ -74,7 +57,7 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                     src = row;
                     dst = row;
                     do {
-                        long long t = png->gammaToLinear;
+                        long long t = (long long)png->gamma_to_1;
                         bv = *(unsigned char*)((unsigned long long)*src + t);
                         if (bv == *(unsigned char*)((unsigned long long)src[1] + t) &&
                             bv == *(unsigned char*)((unsigned long long)src[2] + t)) {
@@ -85,14 +68,14 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                                                                               *(unsigned char*)((unsigned long long)src[1] + t) * g_c +
                                                                               bv * r_c >>
                                                                           0xf) +
-                                                     png->gammaFromLinear);
+                                                     (long long)png->gamma_from_1);
                         }
                         dst = dst + 1;
                         n = n - 1;
                         src = src + 3;
                     } while (n != 0);
                 }
-            } else if (png->wideGammaToLinear == 0 || png->wideGammaFromLinear == 0) {
+            } else if (png->gamma_16_to_1 == 0 || png->gamma_16_from_1 == 0) {
                 src = row;
                 dst = row;
                 rc = 0;
@@ -118,15 +101,15 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                         w1 = CC(src[2], src[3]);
                         w2 = CC(src[4], src[5]);
                         if (w0 != w1 || w0 != w2) {
-                            long long t = png->wideGammaToLinear;
-                            unsigned char sh = png->gammaShift;
+                            long long t = (long long)png->gamma_16_to_1;
+                            unsigned char sh = (*(unsigned short*)&png->gamma_shift);
                             v = *(unsigned short*)(*(long long*)(t + (((unsigned long long)w0 & 0xff) >> (sh & 0x3f)) * 8) + (unsigned long long)*src * 2) * r_c +
                                         ((unsigned short*)(*(long long*)(t + (((unsigned long long)w1 & 0xff) >> (sh & 0x3f)) * 8)))[(unsigned long long)src[2]] * g_c +
                                         (unsigned)((unsigned short*)(((long long*)t)[(((unsigned long long)w2 & 0xff) >> (sh & 0x3f))]))[(unsigned long long)src[4]] * (unsigned)b_c >>
                                     0xf &
                                 0xffff;
                             rc = 1;
-                            w0 = *(unsigned short*)(((long long*)png->wideGammaFromLinear)[(((unsigned long long)v & 0xff) >> (sh & 0x3f))] + (unsigned long long)(v >> 8) * 2);
+                            w0 = *(unsigned short*)(((long long*)png->gamma_16_from_1)[(((unsigned long long)v & 0xff) >> (sh & 0x3f))] + (unsigned long long)(v >> 8) * 2);
                         }
                         *dst = w0 >> 8;
                         dst[1] = w0;
@@ -141,7 +124,7 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
         n = width;
         if ((char)((unsigned*)ri)[2] == 6) {
             if (*((char*)ri->bitDepth) == 8) {
-                if (png->gammaFromLinear == 0 || png->gammaToLinear == 0) {
+                if (png->gamma_from_1 == 0 || png->gamma_to_1 == 0) {
                     src = row;
                     if (width != 0) {
                         do {
@@ -158,7 +141,7 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                     src = row;
                     if (width != 0) {
                         do {
-                            long long t = png->gammaToLinear;
+                            long long t = (long long)png->gamma_to_1;
                             bv = *(unsigned char*)((unsigned long long)*src + t);
                             if (bv != *(unsigned char*)((unsigned long long)src[1] + t) ||
                                 bv != *(unsigned char*)((unsigned long long)src[2] + t))
@@ -167,7 +150,7 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                                                                               *(unsigned char*)((unsigned long long)src[1] + t) * g_c +
                                                                               bv * r_c >>
                                                                           0xf) +
-                                                     png->gammaFromLinear);
+                                                     (long long)png->gamma_from_1);
                             row[1] = src[3];
                             row = row + 2;
                             n = n - 1;
@@ -175,7 +158,7 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                         } while (n != 0);
                     }
                 }
-            } else if (png->wideGammaToLinear == 0 || png->wideGammaFromLinear == 0) {
+            } else if (png->gamma_16_to_1 == 0 || png->gamma_16_from_1 == 0) {
                 src = row;
                 if (width != 0) {
                     do {
@@ -199,15 +182,15 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                         w1 = CC(src[2], src[3]);
                         w2 = CC(src[4], src[5]);
                         if (b_c != w1 || b_c != w2) {
-                            long long t = png->wideGammaToLinear;
-                            unsigned char sh = png->gammaShift;
+                            long long t = (long long)png->gamma_16_to_1;
+                            unsigned char sh = (*(unsigned short*)&png->gamma_shift);
                             unsigned pixelSum = *(unsigned short*)(((long long*)t)[(((unsigned long long)b_c & 0xff) >> (sh & 0x3f))] + (unsigned long long)*src * 2) * r_c +
                                                   ((unsigned short*)(*(long long*)(t + (((unsigned long long)w1 & 0xff) >> (sh & 0x3f)) * 8)))[(unsigned long long)src[2]] * g_c +
                                                   ((unsigned short*)(*(long long*)(t + (((unsigned long long)w2 & 0xff) >> (sh & 0x3f)) * 8)))[(unsigned long long)src[4]] * bc >>
                                               0xf &
                                           0xffff;
                             rc = 1;
-                            b_c = *(unsigned short*)(((long long*)png->wideGammaFromLinear)[(((unsigned long long)pixelSum & 0xff) >> (sh & 0x3f))] + (unsigned long long)(pixelSum >> 8) * 2);
+                            b_c = *(unsigned short*)(((long long*)png->gamma_16_from_1)[(((unsigned long long)pixelSum & 0xff) >> (sh & 0x3f))] + (unsigned long long)(pixelSum >> 8) * 2);
                         }
                         *row = b_c >> 8;
                         row[1] = b_c;

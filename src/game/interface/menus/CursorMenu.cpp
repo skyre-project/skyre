@@ -23,14 +23,6 @@
 #include "types/MenuCursorState.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14092a070_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14092a070_self {
-    unsigned char _pad_0[0x30];
-    unsigned char eventHandler[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14092a070_self) == 0x38, "Struct_14092a070_self layout");
-}
 struct MenuControls;
 
 extern "C" bool ControlMap_PopInputContext(void* mgr, unsigned int id);  // 140cef980
@@ -124,7 +116,7 @@ __int64 CursorMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
         return 2;
     int msgType = message->type;  // src: GUESS (medium) message type at +8
     if (msgType == 1) {
-        MenuEventHandler* menuRect = (MenuEventHandler*)(self ? (char*)((Struct_14092a070_self*)self)->eventHandler : 0);  // src: GUESS (low) sub-object past IMenu header
+        MenuEventHandler* menuRect = (MenuEventHandler*)(self ? (char*)&static_cast<MenuEventHandler&>(*(self)) : 0);  // src: GUESS (low) sub-object past IMenu header
         MenuControls_RegisterHandler(g_pMenuControls, menuRect);
         void* obj = self->uiMovie;
         if (obj) {
@@ -150,7 +142,7 @@ __int64 CursorMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
         }
         return 2;
     }
-    MenuEventHandler* menuRect = (MenuEventHandler*)(self ? (char*)((Struct_14092a070_self*)self)->eventHandler : 0);  // src: GUESS (low) sub-object past IMenu header
+    MenuEventHandler* menuRect = (MenuEventHandler*)(self ? (char*)&static_cast<MenuEventHandler&>(*(self)) : 0);  // src: GUESS (low) sub-object past IMenu header
     g_pMenuControls->UnregisterHandler(menuRect);
     while ((unsigned char)ControlMap_pInstance->ControlMap::PopInputContext(9));
     return 2;

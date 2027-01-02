@@ -1,6 +1,7 @@
 // name: hkbFootIkModifier::Leg::operator=  // src: GUESS (confidence: medium) (copies the 0x99-byte leg record; the event payload at +0x68 is counted)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b0f5d0: copy-construct 0x99-byte record; refcounted ptr at +0x68 is released-and-replaced; returns dst
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <intrin.h>
 
 namespace {

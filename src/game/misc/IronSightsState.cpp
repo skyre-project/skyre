@@ -1,6 +1,7 @@
 // IronSightsState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/IronSightsState.h
 #include "types/TESCamera.h"
+#include "types/NiAVObject.h"
 #include "types/NiRefObject.h"
 #include "types/IronSightsState.h"
 #include <intrin.h>
@@ -65,14 +66,6 @@ static_assert(sizeof(Struct_1408f7970_p) == 0x80, "Struct_1408f7970_p layout");
 }
 extern "C" void NiQuaternion_FromRotation(void* q, const void* m);
 extern "C" __m128 DAT_1420cf010;
-namespace {
-// Struct_1408f79a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408f79a0_p {
-    unsigned char _pad_0[0xA0];
-    unsigned char worldTranslate[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f79a0_p) == 0xA8, "Struct_1408f79a0_p layout");
-}
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -133,7 +126,7 @@ void IronSightsState::Update() {
 }
 
 // sub_1408fc630  name: IronSightsState::`scalar deleting destructor'  // src: LE_MAP (??_GIronSightsState@@UAEPAXI@Z, matched by vtable slot 0x0 of IronSightsState)
-// sub_1408fc630: scalar deleting-dtor shape; base teardown, then sized free(this, 0x28) when flag bit 0 is set.
+// sub_1408fc630: Destroys the object; the caller's flag says whether its memory is freed too.
 IronSightsState* IronSightsState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408fc630);
     TESCameraState_dtor_f76c0((void**)this);  // src: GUESS (low)
@@ -166,9 +159,9 @@ void IronSightsState::GetRotation_1408f7970(float* object /* src: GUESS (low) */
 // Copies a 3-component vector from sub-object +0xA0 (or default global vector if null) into out.
 void IronSightsState::GetTranslation_1408f79a0(float* outTranslation /* src: GUESS (medium) */) {
     SKD_FN(1408f79a0);
-    Struct_1408f79a0_p* p = (Struct_1408f79a0_p*)(*(char**)&this->cameraObject);
+    NiAVObject* p = (NiAVObject*)(*(char**)&this->cameraObject);
     if (p) {
-        *(Vec3*)outTranslation = *(const Vec3*)p->worldTranslate;
+        *(Vec3*)outTranslation = *(const Vec3*)&p->world.translate;
     } else {
         outTranslation[0] = NiPoint3_ZERO;
         outTranslation[1] = g_HighProcessData_ctor_float;

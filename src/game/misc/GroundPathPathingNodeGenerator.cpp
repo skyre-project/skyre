@@ -1,5 +1,6 @@
 // GroundPathPathingNodeGenerator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GroundPathPathingNodeGenerator.h
+#include <math.h>
 #include "types/Struct_141243470.h"
 #include "types/Struct_141241da0.h"
 #include "types/BSPathingLocation.h"
@@ -174,7 +175,7 @@ bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(float* startLoc /* 
     float dx = endPos[0] - startLoc[6];  // src: GUESS (medium) (segment delta x)
     float dy = endPos[1] - startLoc[7];  // src: GUESS (medium) (segment delta y)
     float dz = endPos[2] - startLoc[8];  // src: GUESS (medium) (segment delta z)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)));  // src: GUESS (medium) (segment length)
+    float len = sqrtf((dy * dy + dx * dx) + dz * dz);  // src: GUESS (medium) (segment length)
 
     union {
         u64 q;
@@ -218,7 +219,7 @@ bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(float* startLoc /* 
 }
 
 // sub_141243b70  name: GroundPathPathingNodeGenerator::`scalar deleting destructor'  // src: FO4_PDB (GroundPathPathingNodeGenerator::`scalar deleting destructor', vtable sim 0.73)
-// sub_141243b70: IPathingNodeGenerator scalar deleting dtor (set vtbl; if (flags&1) delete this, size 0x20; return this)
+// sub_141243b70: Destroys the object; the caller's flag says whether its memory is freed too.
 GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141243b70);
     *(void**)this = IPathingNodeGenerator_vftable;  // set IPathingNodeGenerator vtable

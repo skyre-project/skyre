@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 struct BSPathingRequest;
 #include "types/CombatPathingRequestGeneric.h"
+#include "types/TaskQueueInterface.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/CombatPath.h"
@@ -19,24 +20,6 @@ struct BSPathingRequest;
 #include "types/CombatPathT_Generic_FindAttackLocation_Standard_None.h"
 #include "types/Actor.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140890610_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140890610_holder {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140890610_holder) == 0x10, "Struct_140890610_holder layout");
-}
-
-namespace {
-// Struct_140890610_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140890610_this {
-    unsigned char _pad_0[0x88];
-    unsigned char searchPolicy[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140890610_this) == 0x90, "Struct_140890610_this layout");
-}
 
 namespace {
 // Struct_140890ac0_subPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -92,20 +75,6 @@ struct Struct_140890ac0_copy {
 static_assert(sizeof(Struct_140890ac0_copy) == 0x168, "Struct_140890ac0_copy layout");
 }
 
-// Opaque_140890ac0_subReq: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140890ac0_subReq;
-
-namespace {
-// Struct_140890ac0_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140890ac0_lockPtr {
-    unsigned char _pad_0[0x90];
-    void* unk90;  // 90
-    unsigned char _pad_98[0x8];
-    unsigned int unkA0;  // A0
-    unsigned char _pad_A4[0x4];
-};
-static_assert(sizeof(Struct_140890ac0_lockPtr) == 0xA8, "Struct_140890ac0_lockPtr layout");
-}
 namespace {
 // Struct_140890ac0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140890ac0_src {
@@ -174,22 +143,22 @@ extern "C" void sub_140891df0(void* self);
 long long CombatPathT_Generic_FindAttackLocation_Standard_None::SaveGame_140890610(BGSSaveGameBuffer* saveBuf /* src: GUESS (high) */) {
     SKD_FN(140890610);
     void* subObj[4];  // src: GUESS (medium) (stack sub-object filled by sub_1407ac290)
-    Struct_140890610_holder* holder;  // src: GUESS (medium) (refcounted pointer taken from this+0x38)
+    CombatPathingRequest* holder;  // src: GUESS (medium) (refcounted pointer taken from this+0x38)
     ((CombatPath*)this)->CombatPath::SaveGame(saveBuf);
     PathingStreamSaveGame_ctor((char*)subObj, (char*)saveBuf);
-    holder = (Struct_140890610_holder*)this->request;
+    holder = this->request;
     if (holder)
-        _InterlockedIncrement((volatile long*)holder->refCount);
+        _InterlockedIncrement((volatile long*)&holder->_refCount);
     // Virtual slot 0x60 on the sub-object; it receives the holder pointer.
     (*(void (**)(void*, void**))((char*)subObj[0] + 0x60))(subObj, (void**)&holder);
     // Drop our reference; the last owner releases through the vtable.
-    if (holder && _InterlockedExchangeAdd((volatile long*)holder->refCount, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     PathingStreamSaveGame_dtor(subObj);
     CombatObject_Save(saveBuf, *(VObj**)&this->unk40);
     saveBuf->SaveDataEndian(&this->unk48, 12);
     saveBuf->SaveDataEndian(&this->unk54, 4);
-    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_140890610_this*)this)->searchPolicy, saveBuf);
+    return CombatPathingSearchPolicyStandard_SaveGame((char*)this->searchPolicy, saveBuf);
 }
 // sub_1408906f0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // sub_1408906f0: swap ref-counted handle at a1+0x38 from query result, then init subobjects and finalize if state==6
@@ -207,7 +176,7 @@ long long CombatPathT_Generic_FindAttackLocation_Standard_None::LoadGame_1408906
         if (newHandle != oldHandle) {
             if (newHandle)
                 _InterlockedIncrement((long*)(newHandle + 8));
-            this->request = newHandle;
+            this->request = (CombatPathingRequest*)newHandle;
             if (oldHandle && _InterlockedExchangeAdd((long*)(oldHandle + 8), -1) == 1)
                 ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
         }
@@ -217,13 +186,12 @@ long long CombatPathT_Generic_FindAttackLocation_Standard_None::LoadGame_1408906
             ((PolymorphicObject*)queryResult)->DeletingDtor(1);
     }
     sub_14088f140(&this->unk40, ref);
-    long long status = ((long long (*)(void* a, BGSLoadGameBuffer* b))CombatPathingSearchPolicyStandard_LoadGame)(((Struct_140890610_this*)this)->searchPolicy, ref);  // src: GUESS (low)
+    long long status = ((long long (*)(void* a, BGSLoadGameBuffer* b))CombatPathingSearchPolicyStandard_LoadGame)(&this->searchPolicy, ref);  // src: GUESS (low)
     if ((int)this->state == 6)
         CombatPath_Queue((CombatPath*)this);
     return status;  // src: GUESS (low)
 }
 // sub_140890840  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_140890840: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_FindAttackLocation_Standard_None::RefreshTargetActor() {
     SKD_FN(140890840);
     ObjRel g;  // src: GUESS (low) scope guard releasing the held target on exit
@@ -299,7 +267,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
         request->searchCenterZ = this->searchCenterZ;
         request->unk12C = this->unk54;
         CopyScatterTable(&request->visitedCells, &this->visitedCells);  // src: GUESS (low)
-        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_140890610_this*)this)->searchPolicy));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((const __m128i*)this->searchPolicy));
     } else {
         request = 0;
     }
@@ -309,7 +277,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
     // take a reference for the slot, then release the previous occupant
     if (request)
         _InterlockedIncrement((volatile long*)&request->refCount);
-    this->request = request;
+    this->request = (CombatPathingRequest*)request;
     if (!prevRequest)
         return request;  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)(prevRequest + 8), -1) == 1)
@@ -329,15 +297,15 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
         copy->unk104 = src->unk104;
         copy->unk108 = src->unk108;
         copy->lockPtr = src->lockPtr;
-        Struct_140890ac0_lockPtr* lockPtr = (Struct_140890ac0_lockPtr*)src->lockPtr;  // src: GUESS (low)
+        TaskQueueInterface* lockPtr = (TaskQueueInterface*)src->lockPtr;  // src: GUESS (low)
         if (lockPtr)
             _InterlockedIncrement((volatile long*)lockPtr);
         copy->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
         Struct_140890ac0_subPtr* subPtr = (Struct_140890ac0_subPtr*)&copy->unk118;  // src: GUESS (low)
         *(void**)subPtr = src->unk118;
-        Opaque_140890ac0_subReq* subReq = (Opaque_140890ac0_subReq*)src->unk118;  // src: GUESS (low)
+        CombatPathingRequest* subReq = (CombatPathingRequest*)src->unk118;  // src: GUESS (low)
         if (subReq)
-            _InterlockedIncrement((volatile long*)((Struct_140890610_holder*)subReq)->refCount);
+            _InterlockedIncrement((volatile long*)&subReq->_refCount);
         *(void**)subPtr = subReq;
         subPtr->unk08 = src->unk120;
         subPtr->unk0C = src->unk124;
@@ -354,7 +322,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
         return this->request;
     if (copy)
         _InterlockedIncrement((volatile long*)&copy->refCount);
-    this->request = copy;
+    this->request = (CombatPathingRequest*)copy;
     if (!oldRequest)
         return copy;  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)(oldRequest + 8), -1) == 1)
@@ -383,7 +351,7 @@ struct PathDtor_140890c50 : PathBase_140890c50 {
 };
 }
 
-// sub_140890c50: scalar deleting destructor (vptr, base/member dtors, optional sized delete 0xA0)
+// sub_140890c50: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/Obj890c50.cpp)
 unsigned long long* CombatPathT_Generic_FindAttackLocation_Standard_None::Destruct_140890c50(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140890c50);

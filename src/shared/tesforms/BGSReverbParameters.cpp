@@ -22,7 +22,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Reads signed byte at +0xF and returns it multiplied by 100.
 
 // sub_140328b80  name: BGSReverbParameters::BGSReverbParameters  // src: FO4_PDB (BGSReverbParameters::BGSReverbParameters, Diaphora partial match (Same constants, ratio 0.726), agrees with candidate rank 1)
-// sub_140328b80: BGSReverbParameters-style ctor; calls base ctor sub_1401e3020, sets vptrs and fields, returns this.
 long long BGSReverbParameters::Construct() {
     SKD_FN(140328b80);
     this->TESForm::Construct();
@@ -94,7 +93,7 @@ unsigned int BGSReverbParameters::Load_140328c10(TESFile* mod) {
 }
 
 // sub_140329020  name: BGSReverbParameters::~BGSReverbParameters  // src: COMMONLIB (vtable slot 0x0: ~BGSReverbParameters() override)
-// BGSReverbParameters scalar deleting dtor (vtables at +0 and +0x20; base dtor; conditional free 0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSReverbParameters* BGSReverbParameters::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140329020);
     // primary vtable at +0, secondary (BSIReverbType) vtable at +0x20

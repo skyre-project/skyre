@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14127a680_v6) == 0x10, "Struct_14127a680_v6 layout")
 }
 
 extern "C" bool sub_14127a680(void* unusedArg /* src: GUESS (low) */, void** left /* src: GUESS (medium) */, void** right /* src: GUESS (medium) */) {
-    Struct_14127a680_v4* leftBlock = (Struct_14127a680_v4*)left[1];
     bool result = *(long long*)((char*)*left + 0x18) < *(long long*)((char*)*right + 0x18);
+    Struct_14127a680_v4* leftBlock = (Struct_14127a680_v4*)left[1];
     if (leftBlock) {
         if (_InterlockedDecrement((volatile long*)&leftBlock->useCount) == 0) {
             (*(void (**)(void*))(*(char**)leftBlock + 0))(leftBlock);

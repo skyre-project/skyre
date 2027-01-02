@@ -9,9 +9,9 @@ struct Struct_14011ca00_p {
 };
 static_assert(sizeof(Struct_14011ca00_p) == 0x10, "Struct_14011ca00_p layout");
 }
-extern "C" void sub_8(void* obj);
+extern "C" void* sub_14011e180(void* self, const void* source);  // copy constructor: a record of 0xf8 bytes
 
-extern "C" void sub_14011ca00(Struct_14011ca00_p* p) {
-  sub_8(p->last);
+extern "C" void sub_14011ca00(Struct_14011ca00_p* p, const void* source /* src: GUESS (medium) */) {
+  sub_14011e180(p->last, source);
   *(unsigned long long*)&p->last += 0xf8;
 }

@@ -2,17 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db97c0: builds a 0x80-byte call frame, dispatches vslot 0x50 on *a4, releases two refcounted slots, then calls sub_140d0be30.
 #include "types/GASAsBroadcaster.h"
+#include "types/GRefCountBaseGC_323.h"
 #include <stdint.h>
 #include "global_names.h"
-
-namespace {
-// Struct_140db97c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140db97c0_p {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db97c0_p) == 0x14, "Struct_140db97c0_p layout");
-}
 
 extern "C" char DAT_141a23588[];
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -49,11 +41,11 @@ extern "C" void sub_140db97c0(GASAsBroadcaster* self, void* environment, void* p
     unsigned char resultFlags = f.v17;
     f.vt = GASFnCall_vftable;
     if ((resultFlags & 2) == 0) {
-        Struct_140db97c0_p* p = (Struct_140db97c0_p*)f.lo;
+        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)f.lo;
         if (p) {
-            int r = p->refCount;
+            int r = p->RefCount;
             if ((r & 0x3ffffff) != 0) {
-                p->refCount = r - 1;
+                p->RefCount = r - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
                 resultFlags = f.v17;
             }
@@ -61,11 +53,11 @@ extern "C" void sub_140db97c0(GASAsBroadcaster* self, void* environment, void* p
     }
     f.lo = 0;
     if ((resultFlags & 1) == 0) {
-        Struct_140db97c0_p* p = (Struct_140db97c0_p*)f.hi;
+        GRefCountBaseGC_323* p = (GRefCountBaseGC_323*)f.hi;
         if (p) {
-            int r = p->refCount;
+            int r = p->RefCount;
             if ((r & 0x3ffffff) != 0) {
-                p->refCount = r - 1;
+                p->RefCount = r - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
             }
         }

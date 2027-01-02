@@ -6,14 +6,6 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140320650_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140320650_vtbl {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140320650_vtbl) == 0x58, "Struct_140320650_vtbl layout");
-}
-namespace {
 // Struct_140320650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140320650_self {
     void* unk00;  // 00
@@ -103,7 +95,7 @@ void BGSListForm::RemoveScriptAddedForm(TESWorldSpace* item) {
     }
 
 notify:
-    Struct_140320650_vtbl* vtbl = (Struct_140320650_vtbl*)(*(void**)this);
+    BGSListForm_vtbl* vtbl = (BGSListForm_vtbl*)(*(void**)this);
     this->scriptAddedFormCount += -1;
     this->AddChange(0x80000000u);
 }

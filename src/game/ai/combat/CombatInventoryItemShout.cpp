@@ -11,13 +11,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14082ef90_itemBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14082ef90_itemBase_h {
-    unsigned char _pad_0[0x68];
-    unsigned char variations[0x8];  // 68  src: GUESS (medium)
-};
-}
 struct Actor;
 extern "C" int TESShout_GetHighestVariation(TESShout* p);  // 140387e20
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -67,7 +60,7 @@ MagicItem* CombatInventoryItemShout::GetMagic() {
     TESShout* itemBase = (TESShout*)(self->item);  // src: GUESS (medium)
     if (itemBase) {
         int index = TESShout_GetHighestVariation(itemBase);  // src: GUESS (medium)
-        return (MagicItem*)(((void**)((Struct_14082ef90_itemBase_h*)itemBase)->variations)[((long long)index * 3)]);
+        return (MagicItem*)(((void**)&itemBase->variations[0].spell)[((long long)index * 3)]);
     }
     return nullptr;
 }
@@ -135,7 +128,7 @@ unsigned int CombatInventoryItemShout::CheckBusy(CombatController* item /* src: 
 }
 
 // sub_14083bc10  name: CombatInventoryItemShout::~CombatInventoryItemShout  // src: COMMONLIB (vtable slot 0x0: ~CombatInventoryItemShout() override)
-// sub_14083bc10: scalar deleting dtor for CII (runs sub_14082cd30; if flags&1, sized free of 0x50 bytes), returns self
+// sub_14083bc10: Destroys the object; the caller's flag says whether its memory is freed too.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* CombatInventoryItemShout::DeletingDtor(unsigned int flags) {
     SKD_FN(14083bc10);

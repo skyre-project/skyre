@@ -1,6 +1,7 @@
 // BSScript__Internal__FunctionMessage: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__FunctionMessage.h
 #include "types/BSScript__Internal__FunctionMessage.h"
+#include "types/BSScript__Stack.h"
 #include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSScript__Internal__IFuncCallQuery.h"
 #include "types/BSMemStorage.h"
@@ -11,46 +12,19 @@
 #include <intrin.h>
 #include "types/BSScript__IVirtualMachine.h"
 struct BSScript__Internal__IFuncCallQuery;
-namespace {
-// Struct_1414af3b0_obj_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1414af3b0_obj::unk08; class not known)
-struct Struct_1414af3b0_obj_unk08 {
-    unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
-};
-static_assert(sizeof(Struct_1414af3b0_obj_unk08) == 0x84, "Struct_1414af3b0_obj_unk08 layout");
-}
-namespace {
-// Struct_1414af3b0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414af3b0_obj {
-    char byteVal;  // 00  src: GUESS (low)
-    unsigned char _pad_1[0x7];
-    Struct_1414af3b0_obj_unk08* stack;  // 08  src: GUESS (medium)
-    void* funcQuery;                    // 10  // src: FO4_PDB (confidence: medium) (BSScript::Internal::FunctionMessage::pFuncQuery)
-};
-static_assert(sizeof(Struct_1414af3b0_obj) == 0x18, "Struct_1414af3b0_obj layout");
-}
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int value);
 extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__IFuncCallQuery* a, void* b, void* c);
 struct BSScript__IVMSaveLoadInterface;
 struct BSScript__IVirtualMachine;
-namespace {
-// Struct_1414af4d0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414af4d0_refObj {
-    unsigned long long unk00;           // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1414af4d0_refObj) == 0x10, "Struct_1414af4d0_refObj layout");
-}
 extern "C" bool BSScript_Internal_IFuncCallQuery_ReadQuery(void* a1, BSScript__IVMSaveLoadInterface* a2, BSScript__IVirtualMachine* a3, void* a4, void* a5);
 
 // sub_1414af3b0  name: BSScript::Internal::FunctionMessage::WriteMessage  // src: LE_MAP (?WriteMessage@FunctionMessage@Internal@BSScript@@QBE_NAAVBSStorage@@ABVIVMSaveLoadInterface@3@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 3.5)
 // sub_1414af3b0: byte write to stream (buffered or vtable), then flag/ptr write-back and tail-dispatch to sub_1414dd8f0.
 char BSScript__Internal__FunctionMessage::WriteMessage(BSMemStorage* storage /* src: GUESS (medium) */, char* ctx /* src: GUESS (low) */) {
     SKD_FN(1414af3b0);
-    Struct_1414af3b0_obj* obj /* src: GUESS (low) */ = (Struct_1414af3b0_obj*)this;
+    BSScript__Internal__FunctionMessage* obj /* src: GUESS (low) */ = this;
     char byteVal;  // src: GUESS (medium)
     char failed;  // src: GUESS (medium)
     char ret;  // src: GUESS (medium)
@@ -58,7 +32,7 @@ char BSScript__Internal__FunctionMessage::WriteMessage(BSMemStorage* storage /* 
     BSStorageDefs__StreamBuffer* buf;  // src: GUESS (medium)
     BSStorageDefs__StreamBuffer* buf2;  // src: GUESS (medium)
     char* dst;  // src: GUESS (medium)
-    byteVal = obj->byteVal;
+    byteVal = (*(char*)&obj->type);
     if (storage->useStreamBuffer == 0 || storage->streamBuffer == nullptr) {
         if (storage->Write(1, &byteVal))
             goto L8;
@@ -70,14 +44,14 @@ char BSScript__Internal__FunctionMessage::WriteMessage(BSMemStorage* storage /* 
         *dst = byteVal;
         ++*(char**)&buf->head;
     }
-    if (!BSStream_WriteUInt32(storage, obj->stack->unk80)) {
+    if (!BSStream_WriteUInt32(storage, ((BSScript__Stack *)obj->stack)->stackID)) {
         failed = 1;
         goto L9;
     }
 L8:
     failed = 0;
 L9:
-    target = (BSScript__Internal__IFuncCallQuery*)obj->funcQuery;
+    target = obj->funcQuery;
     if (failed) {
         byteVal = target != 0;
         if (storage->useStreamBuffer && storage->streamBuffer) {
@@ -107,7 +81,7 @@ L17:
 // sub_1414af4d0: deserializes a record from a stream and resolves its reference
 bool BSScript__Internal__FunctionMessage::ReadMessage(BSMemStorage* stream /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* resolver /* src: GUESS (medium) */, BSScript__IVirtualMachine* ctx /* src: GUESS (low) */, bool* flag /* src: GUESS (medium) */) {
     SKD_FN(1414af4d0);
-    BSScript__Internal__FunctionMessage* record /* src: GUESS (medium) */ = (BSScript__Internal__FunctionMessage*)this;
+    BSScript__Internal__FunctionMessage* record /* src: GUESS (medium) */ = this;
     uint8_t type = 0;  // src: GUESS (medium) (value read from stream, must be < 3)
     bool readOk = false;  // src: GUESS (medium) (set when type byte is valid)
     uint8_t typeByte;  // src: GUESS (medium) (raw type byte read from stream)
@@ -153,12 +127,12 @@ bool BSScript__Internal__FunctionMessage::ReadMessage(BSMemStorage* stream /* sr
         result = false;
     }
 
-    Struct_1414af4d0_refObj* refObj = (Struct_1414af4d0_refObj*)record->funcQuery;  // src: GUESS (medium) (previously held reference)
+    BSScript__Internal__IFuncCallQuery* refObj = record->funcQuery;  // src: GUESS (medium) (previously held reference)
     if (refObj) {
         record->funcQuery = nullptr;
         // release the old reference; free it when this was the last owner
-        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
-            (*(void(__fastcall**)(void*, uint32_t))(refObj->unk00))(refObj, 1);
+        if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
+            (*(void(__fastcall**)(void*, uint32_t))((*(unsigned long long*)refObj)))(refObj, 1);
         }
     }
     return result;

@@ -6,16 +6,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140b1d4e0_s_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b1d4e0_s_2 {
-    unsigned char _pad_0[0xC0];
-    unsigned char motionRotation[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char motionScale[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1d4e0_s_2) == 0xD8, "Struct_140b1d4e0_s_2 layout");
-}
-
-namespace {
 // Struct_140b1d4e0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b1d4e0_s {
     unsigned char _pad_0[0xB0];
@@ -67,8 +57,8 @@ extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* clip /* src: GUESS (medium) *
     hkbClipGenerator* s = clip;
     Struct_140b1d4e0_d* d = internalStateOut;
     (*(__m128i*)&d->motionTranslation) = *(__m128i*)(*(unsigned char(*)[16])(&s->extractedMotion));
-    (*(__m128i*)&d->motionRotation) = *(__m128i*)(*(unsigned char(*)[16])((Struct_140b1d4e0_s_2*)s)->motionRotation);
-    (*(__m128i*)&d->motionScale) = *(__m128i*)(*(unsigned char(*)[16])((Struct_140b1d4e0_s_2*)s)->motionScale);
+    (*(__m128i*)&d->motionRotation) = *(__m128i*)(*(unsigned char(*)[16])&s->extractedMotion.rotation);
+    (*(__m128i*)&d->motionScale) = *(__m128i*)(*(unsigned char(*)[16])&s->extractedMotion.scale);
     if ((d->echoCapacity & 0x3fffffff) < s->echos.size) {
         if (d->echoCapacity >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(d->echoes, (unsigned)((d->echoCapacity & 0x3fffffff) << 4));

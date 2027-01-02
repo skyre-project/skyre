@@ -22,13 +22,6 @@ struct Struct_140fca080_rightHead {
 static_assert(sizeof(Struct_140fca080_rightHead) == 0x28, "Struct_140fca080_rightHead layout");
 }
 
-namespace {
-// Struct_140fca080_leftPayload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fca080_leftPayload {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140fca080_leftPayload) == 0x8, "Struct_140fca080_leftPayload layout");
-}
 // sub_140fca080 -- bottom-up merge of a singly linked list (next at +0x18, sort key via vt[3]() on the
 // payload at +0x20), run-length doubling from 1; the merged list head is stored back to *listHeadSlot. This is the
 // same merge shape as sub_140429ce0 (separate TU). Partial: transcribed from the decompiled control flow.
@@ -72,12 +65,12 @@ extern "C" void sub_140fca080(void* unusedPrimary /* src: GUESS (medium) */, s64
         for (;;) {
             if (leftRemaining != 0) {
                 if (rightRemaining != 0 && rightHead != 0) {
-                    Struct_140fca080_leftPayload* leftPayload = (Struct_140fca080_leftPayload*)leftHead->leftPayload;  // src: GUESS (low)
+                    BSResource__StreamBase* leftPayload = (BSResource__StreamBase*)leftHead->leftPayload;  // src: GUESS (low)
                     leftKey = 0;
-                    if (leftPayload != 0) leftKey = (unsigned long long)((BSResource__StreamBase*)leftPayload)->DoGetKey();
-                    Struct_140fca080_leftPayload* rightPayload = (Struct_140fca080_leftPayload*)rightHead->rightPayload;  // src: GUESS (low)
+                    if (leftPayload != 0) leftKey = (unsigned long long)leftPayload->DoGetKey();
+                    BSResource__StreamBase* rightPayload = (BSResource__StreamBase*)rightHead->rightPayload;  // src: GUESS (low)
                     rightKey = 0;
-                    if (rightPayload != 0) rightKey = (unsigned long long)((BSResource__StreamBase*)rightPayload)->DoGetKey();
+                    if (rightPayload != 0) rightKey = (unsigned long long)rightPayload->DoGetKey();
                     if (rightKey <= leftKey) {
                         nextField = &rightHead->next;
                         savedNext = *nextField;

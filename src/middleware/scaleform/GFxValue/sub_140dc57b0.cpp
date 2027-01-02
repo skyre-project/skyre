@@ -4,10 +4,9 @@
 #include "types/GASFnCall.h"
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
-// locals: src: GUESS (confidence: high) (named from their use)
-extern "C" char sub_140dc57b0(GASFnCall* fnCall /* src: GUESS (high) */) {
-    GASValue* resultSlot = fnCall->Result;
-    GASValue_DropRefs((unsigned char*)resultSlot);
-    resultSlot->T = 1;
-    return 0;
+extern "C" char sub_140dc57b0(GASFnCall* fnCall) {
+    GASValue* resultValue = fnCall->Result;
+    char r = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)resultValue);
+    resultValue->T = 1;
+    return r;
 }

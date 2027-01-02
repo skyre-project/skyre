@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkpConvexVerticesShape ctor: init fields, (re)alloc vertex buffer, copy verts, call sub_140c3b990.
 #include "types/hkpConvexVerticesShape.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -15,19 +16,10 @@ struct Struct_140c3a870_a2 {
 static_assert(sizeof(Struct_140c3a870_a2) == 0x10, "Struct_140c3a870_a2 layout");
 }
 
-namespace {
-// Struct_140c3a870_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3a870_a3 {
-    void* planes;                        // 00  src: GUESS (medium)
-    int planeCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140c3a870_a3) == 0x10, "Struct_140c3a870_a3 layout");
-}
 extern "C" char DAT_141a11f18[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" __int64 sub_140c3a870(hkpConvexVerticesShape* self, Struct_140c3a870_a2* vertsIn, Struct_140c3a870_a3* planeEquations, float radius) {
+extern "C" __int64 sub_140c3a870(hkpConvexVerticesShape* self, Struct_140c3a870_a2* vertsIn, clib::hkArray* planeEquations, float radius) {
     *(int*)&self->memSizeAndFlags = 0x1ffff;
     self->radius = radius;
     *(void**)&self->userData = 0;
@@ -43,22 +35,22 @@ extern "C" __int64 sub_140c3a870(hkpConvexVerticesShape* self, Struct_140c3a870_
     self->planeEquations.capacityAndFlags = 0x80000000;
     self->connectivity = nullptr;
     int storageFlags = *(volatile int*)&self->planeEquations.capacityAndFlags;
-    if ((storageFlags & 0x3fffffff) < planeEquations->planeCount) {
+    if ((storageFlags & 0x3fffffff) < planeEquations->size) {
         if (storageFlags >= 0) {
             void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
             ((void (*)(void*, int, unsigned))vt[4])(hkContainerHeapAllocator_s_alloc, 0,
                                                     (storageFlags & 0x3fffffff) << 4);
         }
-        int byteCount = planeEquations->planeCount << 4;
+        int byteCount = planeEquations->size << 4;
         void** vt = *(void***)hkContainerHeapAllocator_s_alloc;
         self->planeEquations.data = ((void* (*)(void*, int*))vt[3])(hkContainerHeapAllocator_s_alloc, &byteCount);
         self->planeEquations.capacityAndFlags = byteCount / 16;
     }
     char* p = (char*)self->planeEquations.data;
-    long long n = planeEquations->planeCount;
+    long long n = planeEquations->size;
     self->planeEquations.size = n;
     if ((int)n > 0) {
-        long long d = (char*)planeEquations->planes - p;
+        long long d = (char*)planeEquations->data - p;
         do {
             *(__m128*)p = *(__m128*)(p + d);
             p += 16;

@@ -22,15 +22,6 @@ static_assert(sizeof(Struct_14023e550_item) == 0x19F, "Struct_14023e550_item lay
 struct Opaque_14023e550_userData;
 
 namespace {
-// Struct_14023e550_filter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14023e550_filter {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
-};
-static_assert(sizeof(Struct_14023e550_filter) == 0x10, "Struct_14023e550_filter layout");
-}
-
-namespace {
 struct Owner {
     unsigned char* item;
     void* extraLists;
@@ -170,7 +161,7 @@ extern "C" unsigned int sub_14023e550(
         }
 
         {
-            Struct_14023e550_filter* filter = (Struct_14023e550_filter*)vtbl_141805880;
+            InventoryUtils__ItemFilter_vtbl* filter = (InventoryUtils__ItemFilter_vtbl*)vtbl_141805880;
             TESObjectREFR* own2 = (TESObjectREFR*)(self->owner);
             TESContainer* calcContainer;
             int total;
@@ -195,7 +186,7 @@ extern "C" unsigned int sub_14023e550(
                 if (cur) {
                     Entry* found = (Entry*)cur->data;
                     if (found) {
-                        bool ok = ((bool (*)(void*, Entry*))((const InventoryUtils__ItemFilter_vtbl*)filter)->operator__)(&filter, found);  // class: RECORDED (receiver seen in the original game)
+                        bool ok = ((bool (*)(void*, Entry*))filter->operator__)(&filter, found);  // class: RECORDED (receiver seen in the original game)
                         if (ok) {
                             if (total == 0 && found->countDelta == 0)
                                 total = 1;

@@ -1,22 +1,13 @@
 // NiBlendInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiBlendInterpolator.h
 #include "types/NiInterpolator.h"
+#include "types/NiPoint3.h"
 #include "types/NiNode.h"
 #include "types/NiBlendInterpolator.h"
 #include <math.h>
 #include <float.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140f68010_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f68010_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f68010_DAT_14331c458) == 0xC, "Struct_140f68010_DAT_14331c458 layout");
-}
 
 namespace {
 // Struct_140f68010_DAT_14331d790: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -39,17 +30,9 @@ static_assert(sizeof(Struct_140f68010_unk00) == 0x130, "Struct_140f68010_unk00 l
 }
 
 namespace {
-// Struct_140f68010_interp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f68010_interp {
-    Struct_140f68010_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_140f68010_interp) == 0x8, "Struct_140f68010_interp layout");
-}
-
-namespace {
 // Struct_140f68010_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f68010_rec {
-    Struct_140f68010_interp* interp;  // 00  src: GUESS (low)
+    NiInterpolator* interp;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
     float weight;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
@@ -83,9 +66,9 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
     float wScale = 1.0f;  // v16
     float wTrans = 1.0f;  // v17
     float scaleSum = 0.0f;
-    float tx = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->x;
-    float ty = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->y;
-    float tz = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->z;
+    float tx = ((NiPoint3*)NiPoint3_ZERO)->x;
+    float ty = ((NiPoint3*)NiPoint3_ZERO)->y;
+    float tz = ((NiPoint3*)NiPoint3_ZERO)->z;
     float accumQuatA = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->w;
     float accumQuatB = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->x;
     float accumQuatC = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->y;
@@ -97,7 +80,7 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
         do {
             char* base = (char*)this->interpArray;
             Struct_140f68010_rec* rec = &((Struct_140f68010_rec*)base)[i];
-            Struct_140f68010_interp* interp = rec->interp;
+            NiInterpolator* interp = rec->interp;
             if (interp) {
                 float w = rec->weight;
                 if (w > 0.0f) {
@@ -114,7 +97,7 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
                         o[2] = INVALID;
                         *(__m128*)&o[3] = _mm_loadu_ps((const float*)g_NiQuaternion);
                         o[7] = INVALID;
-                        bool ok = ((NiInterpolator*)interp)->Update1(t, (NiObjectNET*)target, (void*)o);  // class: RECORDED (receiver seen in the original game)
+                        bool ok = interp->Update1(t, (NiObjectNET*)target, (void*)o);  // class: RECORDED (receiver seen in the original game)
                         if (!ok) {
                             wTrans -= rec->weight;
                             wScale -= rec->weight;

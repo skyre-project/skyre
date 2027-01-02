@@ -8,14 +8,6 @@
 #include "global_names.h"  // global names
 struct UI_Text;
 
-namespace {
-// Struct_1415f2210_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f2210_this {
-    unsigned char _pad_0[0x5C];
-    float textPadding;  // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415f2210_this) == 0x60, "Struct_1415f2210_this layout");
-}
 extern "C" long long* std_string_assign_0d1b0(void* dst, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" UI_Text3* UI_Text3_ctor(void* mem, void* parent, void* str, void* r9unused, void* rect);  // 1415e8bd0
 extern "C" void UIComponent_SetLabelText(UI_Text* child, const char* text);  // 1415f54c0
@@ -67,7 +59,7 @@ void UI_Button3::SetText(const char* text /* src: GUESS (high) */) {
     UIComponent_SetLabelText((UI_Text*)childSlot, text);
     float pref = ((float (*)(void*))(*(void***)childSlot)[0x58 / 8])(childSlot);  // src: GUESS (medium) (preferred size of child)
     float leftEdge = this->left;  // src: GUESS (medium) (label rect left edge)
-    float pad = ((Struct_1415f2210_this*)this)->textPadding;  // src: GUESS (low) (horizontal padding)
+    float pad = this->textPadding;  // src: GUESS (low) (horizontal padding)
     if (!(this->right - leftEdge >= pad + pref)) {
         float r[4];  // src: GUESS (medium) (replacement label rect)
         r[0] = leftEdge;

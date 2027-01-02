@@ -1,6 +1,8 @@
 // name: NavMeshSearchClosePoint::BuildNodePath  // src: LE_MAP (?BuildNodePath@NavMeshSearchClosePoint@@QAE_NABV?$BSTSmartPointer@VPathingRequestClosePoint@@UBSTSmartPointerIntrusiveRefCount@@@@ABUBSFastNavmeshTriLocation@@AAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSTArrayHeapAllocator@@@@AAV?$BSTArray@UBSFastNavmeshEdgeHandle@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404e7920: navmesh pathfinding search execution with priority queue and RAII cleanup
 #include "types/BSTaskletManager.h"
+#include "types/BSPathingAvoidNodeArray.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/BSNavmesh.h"
 #include "polymorphic_object.h"
@@ -17,16 +19,9 @@
 #include <new>
 #include "types/Struct_1404f01e0.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-
-namespace {
-// Struct_1404e7920_unk160: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404e7920_unk160 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1404e7920_v42: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -54,9 +49,6 @@ struct Struct_1404e7920_navObj {
 };
 static_assert(sizeof(Struct_1404e7920_navObj) == 0xD1, "Struct_1404e7920_navObj layout");
 }
-
-// Opaque_1404e7920_v17: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404e7920_v17;
 
 namespace {
 // Struct_1404e7920_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -93,15 +85,6 @@ struct Struct_1404e7920_v20 {
 static_assert(sizeof(Struct_1404e7920_v20) == 0x30, "Struct_1404e7920_v20 layout");
 }
 
-namespace {
-// Struct_1404e7920_v32: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404e7920_v32 {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long openNode;           // 08  src: GUESS (low)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404e7920_v32) == 0x18, "Struct_1404e7920_v32 layout");
-}
 
 namespace {
 // Struct_1404e7920_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -122,12 +105,7 @@ namespace {
 struct Struct_1404e7920_self {
     unsigned char _pad_0[0x8];
     unsigned char nodeHeap[0x40];  // +08  src: GUESS (medium)
-    unsigned char nodeMap[0x4];  // +48  src: GUESS (medium)
-    unsigned int nodeMapCapacity;  // 4C  src: GUESS (medium)
-    unsigned char _pad_50[0x8];
-    void* nodeMapSentinel;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x8];
-    unsigned long long bucketTable;  // 68  src: GUESS (low)
+    clib::BSTScatterTableBody nodeMap;  // 48  src: GUESS (medium)
     unsigned char searchQueue[0x8];  // +70  src: GUESS (medium)
     unsigned char queueBuckets[0xA0];  // +78  src: GUESS (medium)
     unsigned long long queueNode;          // 118  src: GUESS (low)
@@ -198,7 +176,6 @@ extern "C" NavSearchNodePage* PagePool_Allocate(char* self);  // 1404ea810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
@@ -269,7 +246,7 @@ struct SearchCtx {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium) search object */, PathingQueryObject** navRef /* src: GUESS (medium) */, Struct_1404e7920_query* query /* src: GUESS (medium) */, NavmeshPathResult* outResult /* src: GUESS (medium) */, Struct_1404f01e0* extra /* src: GUESS (low) */) {
+extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium) search object */, PathingQueryObject** navRef /* src: GUESS (medium) */, Struct_1404e7920_query* query /* src: GUESS (medium) */, NavmeshPathResult* outResult /* src: GUESS (medium) */, Struct_1404f01e0* extra /* src: GUESS (low) */) throw(...) {
     PathingQueryObject* navObj = *navRef;  // src: GUESS (medium) navmesh object behind the ref
     if ((navObj->unkD0 & 0x70) != 0) {
         int64_t prevObj = self->currentRequest;  // src: GUESS (medium) previously held object
@@ -278,7 +255,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
                 _InterlockedIncrement((volatile long*)&(*(unsigned char(*)[200])((Struct_1404e7920_navObj_2*)navObj)->refCount));
             }
             self->currentRequest = (int64_t)navObj;
-            if (prevObj && _InterlockedExchangeAdd((volatile long*)&((Struct_1404e7920_unk160*)prevObj)->refCount[0], -1) == 1) {
+            if (prevObj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)prevObj)->refCount)[0], -1) == 1) {
                 ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }
@@ -308,7 +285,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         *(uint32_t*)&self->distanceUpperBound = 0;
 
         Struct_1404e7920_v16* requestState = (Struct_1404e7920_v16*)self->currentRequest;
-        Opaque_1404e7920_v17* avoidNodes = (Opaque_1404e7920_v17*)requestState->avoidNodes;
+        BSPathingAvoidNodeArray* avoidNodes = (BSPathingAvoidNodeArray*)requestState->avoidNodes;
         float upperBound = 0.0f;
         if (avoidNodes) {
             upperBound = BSPathingAvoidNodeArray_ComputeCenter((long long*)avoidNodes, pt, centerPos);
@@ -345,7 +322,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         float dx = centroidX - centerPos[0];
         float dy = centroidY - centerPos[1];
         float dz = centroidZ - centerPos[2];
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float dist = sqrtf(dx * dx + dy * dy + dz * dz);
         float rem = upperBound - dist;
         if (rem <= upperBound) {
             upperBound = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(rem), _mm_setzero_ps()));
@@ -355,40 +332,29 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         uint32_t meshId = navMesh->QNavmeshID();
         uint64_t navKey = (uint32_t)triIdx | (meshId << 16);
         s64 keySlot = navKey;
-        unsigned hashVal = 0;
-        BSCRC32_CRC_8Bytes(&hashVal, navKey);  // CRC32Calculator::SizeOf64 (hash of mesh/tri key)
-
-        int64_t bucketTable = self->bucketTable;
         Struct_1404e7920_v34* openNode = 0;
         int insertState = 0;
-        if (bucketTable) {
-            Struct_1404e7920_v32* bucketEntry = &((Struct_1404e7920_v32*)bucketTable)[(hashVal & (uint32_t)(self->nodeMapCapacity - 1))];
-            if ((int64_t)bucketEntry->next != 0) {
-                do {
-                    if ((uint64_t)bucketEntry->key == navKey) {
-                        openNode = (Struct_1404e7920_v34*)bucketEntry->openNode;
-                        nodeRef = (int64_t)openNode;
-                        if (openNode->pathCost > 0.0f) {
-                            int64_t* prevLinkPtr = (int64_t*)openNode->prevLink;
-                            if (prevLinkPtr) {
-                                *prevLinkPtr = openNode->nextLink;
-                            }
-                            NavSearchNodePage* nextNode = (NavSearchNodePage*)openNode->nextLink;
-                            if (nextNode) {
-                                nextNode->prevLink = (int64_t)openNode->prevLink;
-                            }
-                            openNode->prevLink = 0;
-                            openNode->nextLink = 0;
-                            *(uint32_t*)openNode = 0;
-                            insertState = 1;
-                        } else {
-                            insertState = 2;
-                        }
-                        goto found_node;
-                    }
-                    bucketEntry = (Struct_1404e7920_v32*)bucketEntry->next;
-                } while ((int64_t*)bucketEntry != (int64_t*)self->nodeMapSentinel);
+        unsigned long long value;
+        if (hash_map::TableOf<uint64_t, uint64_t>(self->nodeMap).Find(navKey, value)) {
+            openNode = (Struct_1404e7920_v34*)value;
+            nodeRef = (int64_t)openNode;
+            if (openNode->pathCost > 0.0f) {
+                int64_t* prevLinkPtr = (int64_t*)openNode->prevLink;
+                if (prevLinkPtr) {
+                    *prevLinkPtr = openNode->nextLink;
+                }
+                NavSearchNodePage* nextNode = (NavSearchNodePage*)openNode->nextLink;
+                if (nextNode) {
+                    nextNode->prevLink = (int64_t)openNode->prevLink;
+                }
+                openNode->prevLink = 0;
+                openNode->nextLink = 0;
+                *(uint32_t*)openNode = 0;
+                insertState = 1;
+            } else {
+                insertState = 2;
             }
+            goto found_node;
         }
 
         openNode = (Struct_1404e7920_v34*)PagePool_Allocate((char*)&self->nodeHeap[0]);
@@ -404,7 +370,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         nodeRef = (int64_t)openNode;
         openNode->navKey = navKey;
         *(uint32_t*)openNode = 0;
-        BSTScatterTable_InsertOrAssign_e8cf0((unsigned long long)&self->nodeMap[0], &keySlot, &nodeRef);
+        BSTScatterTable_InsertOrAssign_e8cf0((unsigned long long)&self->nodeMap, &keySlot, &nodeRef);
         insertState = 0;
 
     found_node:

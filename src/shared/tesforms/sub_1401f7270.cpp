@@ -2,15 +2,7 @@
 // sub_1401f7270: BSTArray<void*> find-or-append (AddRef on insert); returns index or -1.
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1401f7270_v: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401f7270_v {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401f7270_v) == 0x10, "Struct_1401f7270_v layout");
-}
+#include "engine_views.h"
 
 // Opaque_1401f7270_v: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f7270_v;
@@ -66,7 +58,7 @@ extern "C" unsigned sub_1401f7270(BArr* arr /* src: GUESS (medium) */, Struct_14
             Struct_1401f7270_slot* slot = (Struct_1401f7270_slot*)(arr->data + index);  // src: GUESS (medium)
             slot->item = value->item;
             Opaque_1401f7270_v* v = (Opaque_1401f7270_v*)value->item;  // src: GUESS (medium)
-            if (v) _InterlockedIncrement((volatile long*)((Struct_1401f7270_v*)v)->refCount);  // AddRef at refcount slot
+            if (v) _InterlockedIncrement((volatile long*)&((CountedObject*)v)->refCount);  // AddRef at refcount slot
             slot->item = v;
         }
     }

@@ -13,14 +13,6 @@
 struct Setting;
 struct SettingCollection;
 
-namespace {
-// Struct_140ffada0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ffada0_entry {
-    unsigned char _pad_0[0x10];
-    char* name;  // 10  src: GUESS (low) (field of Setting)
-};
-static_assert(sizeof(Struct_140ffada0_entry) == 0x18, "Struct_140ffada0_entry layout");
-}
 extern "C" void* SettingCollectionList_Setting_dtor(SettingCollection*);  // 14019afb0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" int Setting_DataSize(Setting* self);  // 140fc2530
@@ -39,7 +31,7 @@ static_assert(sizeof(Struct_140ffb0a0_self) == 0x18, "Struct_140ffb0a0_self layo
 }
 
 // sub_140661ea0  name: RegSettingCollection::~RegSettingCollection  // src: COMMONLIB (vtable slot 0x0: ~RegSettingCollection() override)
-// sub_140661ea0: base dtor call, then conditional sized delete (0x128) if flag bit0 set; returns this.
+// sub_140661ea0: Destroys the object; the caller's flag says whether its memory is freed too.
 RegSettingCollection* RegSettingCollection::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140661ea0);
     SettingCollectionList_Setting_dtor(this);
@@ -53,7 +45,7 @@ RegSettingCollection* RegSettingCollection::DeletingDtor(unsigned int deleteFlag
 unsigned int RegSettingCollection::WriteSetting(char* entry /* src: GUESS (medium) */) {
     SKD_FN(140ffada0);
     HKEY* self /* src: GUESS (medium) */ = (HKEY*)this;
-    Struct_140fc2530* valueName = (Struct_140fc2530*)((Struct_140ffada0_entry*)entry)->name;  // src: GUESS (medium)
+    Struct_140fc2530* valueName = (Struct_140fc2530*)((Setting*)entry)->name;  // src: GUESS (medium)
     bool result = false;  // src: GUESS (medium)
     if (valueName) {
         HKEY key = self[0x22];  // src: GUESS (medium)

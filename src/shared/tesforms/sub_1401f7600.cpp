@@ -1,5 +1,6 @@
 // name: BSVisit::TraverseScenegraphAVObjects<BGSParticleArrayAttach::AttachNodeVisitor>  // src: FO4_PDB (BSVisit::TraverseScenegraphAVObjects<BGSParticleArrayAttach::AttachNodeVisitor>, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.36; callees same 0, other 1)
 #include "skd_ints.h"
+#include "types/NiNode.h"
 #include "global_names.h"  // global names
 struct NiNode;
 // name: BSVisit::TraverseScenegraphAVObjects<BGSParticleArrayAttach::AttachNodeVisitor>  // src: FO4_PDB (??$TraverseScenegraphAVObjects@VAttachNodeVisitor@BGSParticleArrayAttach@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVAttachNodeVisitor@BGSParticleArrayAttach@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 10.2, 7.2 above the next one)
@@ -24,18 +25,6 @@ struct Struct_1401f7600_form {
     void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7600_form) == 0x18, "Struct_1401f7600_form layout");
-}
-
-namespace {
-// Struct_1401f7600_childList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f7600_childList {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (low)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401f7600_childList) == 0x128, "Struct_1401f7600_childList layout");
 }
 
 namespace {
@@ -84,9 +73,9 @@ extern "C" unsigned long long sub_1401f7600(Struct_1401f7600_form* form /* src: 
         }
     }
     // recurse over child forms (vtbl slot 3 returns the child container)
-    Struct_1401f7600_childList* childList = (Struct_1401f7600_childList*)((fn_t)(((void**)form->unk00))[3])(form);  // src: GUESS (medium)
+    NiNode* childList = (NiNode*)((fn_t)(((void**)form->unk00))[3])(form);  // src: GUESS (medium)
     if (childList != 0) {
-        unsigned short childCount = childList->childCount;  // src: GUESS (medium)
+        unsigned short childCount = childList->children.freeIdx;  // src: GUESS (medium)
         idx = 0;
         u64 childOff = 0;  // src: GUESS (medium)
         unsigned int childI = 0;  // src: GUESS (medium)
@@ -94,7 +83,7 @@ extern "C" unsigned long long sub_1401f7600(Struct_1401f7600_form* form /* src: 
         if (childCount != 0) {
             do {
                 if ((int)idx == 1) return idx;
-                Opaque_1401f7600_child* child = (Opaque_1401f7600_child*)*(void***)((char*)childList->children + childOff);  // src: GUESS (medium)
+                Opaque_1401f7600_child* child = (Opaque_1401f7600_child*)*(void***)((char*)childList->children.data + childOff);  // src: GUESS (medium)
                 result = sub_1401f7600((Struct_1401f7600_form*)child, owner);
                 unsigned int nextChildI = childI + 1;  // src: GUESS (low)
                 idx = result & 0xffffffffu;

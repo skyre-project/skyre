@@ -6,6 +6,12 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct MovementMessageBlocked;
+struct MovementArbitrationVectorAdd;
+struct MovementArbitrationMaxWeightPoint;
+struct MovementArbitrationMaxWeightParameters;
+struct MovementArbitrationAverageFloat;
+struct IMovementPlayIdleResult;
 struct Struct_14121c9e0;  // classhdr: method type
 struct MovementManager {
     SKD_METHOD Struct_14121c9e0* Construct_1411fd4f0(); // sub_1411fd4f0
@@ -13,12 +19,12 @@ struct MovementManager {
     SKD_METHOD uint32_t* Construct_1407a0090();         // sub_1407a0090
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* vectorAdd;                         // 00  // src: FO4_PDB (confidence: high) MovementManager::spVectorAdd (same order of releases in the destructor and the same offset run)
-    void* floatAverage;                      // 08  // src: FO4_PDB (confidence: high) MovementManager::spFloatAverage (same order of releases in the destructor and the same offset run)
-    void* vectorMaxWeight;                   // 10  // src: FO4_PDB (confidence: high) MovementManager::spVectorMaxWeight (same order of releases in the destructor and the same offset run)
-    void* parametersMaxWeight;               // 18  // src: FO4_PDB (confidence: high) MovementManager::spParametersMaxWeight (same order of releases in the destructor and the same offset run)
-    void* movementBlockedMessage;            // 20  // src: FO4_PDB (confidence: high) MovementManager::spMovementBlockedMessage (same order of releases in the destructor and the same offset run)
-    void* nullPlayIdleResult;                // 28  // src: FO4_PDB (confidence: high) MovementManager::spNullPlayIdleResult (released through the idle result release call in both destructors)
+    MovementArbitrationVectorAdd* vectorAdd;  // 00  // src: FO4_PDB (confidence: high) MovementManager::spVectorAdd (same order of releases in the destructor and the same offset run)  // type src: FO4_PDB
+    MovementArbitrationAverageFloat* floatAverage;  // 08  // src: FO4_PDB (confidence: high) MovementManager::spFloatAverage (same order of releases in the destructor and the same offset run)  // type src: FO4_PDB
+    MovementArbitrationMaxWeightPoint* vectorMaxWeight;  // 10  // src: FO4_PDB (confidence: high) MovementManager::spVectorMaxWeight (same order of releases in the destructor and the same offset run)  // type src: FO4_PDB
+    MovementArbitrationMaxWeightParameters* parametersMaxWeight;  // 18  // src: FO4_PDB (confidence: high) MovementManager::spParametersMaxWeight (same order of releases in the destructor and the same offset run)  // type src: FO4_PDB
+    MovementMessageBlocked* movementBlockedMessage;  // 20  // src: FO4_PDB (confidence: high) MovementManager::spMovementBlockedMessage (same order of releases in the destructor and the same offset run)  // type src: FO4_PDB
+    IMovementPlayIdleResult* nullPlayIdleResult;  // 28  // src: FO4_PDB (confidence: high) MovementManager::spNullPlayIdleResult (released through the idle result release call in both destructors)  // type src: FO4_PDB
     void* emptySolution;                     // 30  // src: FO4_PDB (confidence: high) (MovementManager::spEmptySolution)
 };
 static_assert(offsetof(MovementManager, emptySolution) == 0x30, "MovementManager layout");

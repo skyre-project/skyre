@@ -1,6 +1,7 @@
 // CombatBehaviorEquipRangedWeapon: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorEquipRangedWeapon.h
 #include "types/CombatBehaviorEquipRangedWeapon.h"
+#include "types/CombatThreadContext.h"
 #include "types/Character.h"
 #include "types/TESObjectREFR.h"
 #include "types/NiRefObject.h"
@@ -46,18 +47,6 @@ struct Struct_14088d360_entry {
     void* rangedItem;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088d360_entry) == 0x10, "Struct_14088d360_entry layout");
-}
-namespace {
-// Struct_14088d360_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14088d360_ctx {
-    unsigned char _pad_0[0x28];
-    unsigned int actorHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actorPointer;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14088d360_ctx) == 0xD8, "Struct_14088d360_ctx layout");
 }
 extern "C" unsigned int _tls_index;
 extern "C" void* DAT_1431a42f8;
@@ -105,12 +94,12 @@ void CombatBehaviorEquipRangedWeapon::Enter() {
     (void)unused;
     // TLS-indexed per-thread context slot
     Struct_14088d360_tls_slot* tls_slot = (Struct_14088d360_tls_slot*)(((char**)__readgsqword(0x58))[_tls_index] + 0x6A0);  // src: GUESS (medium)
-    Struct_14088d360_ctx* ctx = (Struct_14088d360_ctx*)((Struct_14088d360_unk158*)tls_slot->thread->unk158)->context;  // src: GUESS (medium)
+    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_14088d360_unk158*)tls_slot->thread->unk158)->context;  // src: GUESS (medium)
 
     Character* obj;  // src: GUESS (medium) (actor/ref pointer, or null when handle is used) [retyped obj -> Character: GUESS (confidence: medium), read off the code]
     unsigned int h;  // src: GUESS (medium) (form handle)
     if (ctx->useActorPointers != 0) {
-        obj = (Character*)ctx->actorPointer;
+        obj = (Character*)ctx->actor;
         h = 0;
     } else {
         h = ctx->actorHandle;

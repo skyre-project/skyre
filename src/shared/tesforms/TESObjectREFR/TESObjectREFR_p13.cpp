@@ -179,7 +179,7 @@ void TESObjectREFR::RemoveTorch(unsigned char flag /* src: GUESS (medium) */) {
 }
 
 // sub_140301db0  name: TESObjectREFR::SetMultiBoundRef  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESObjectREFR::SetMultiBoundRef: stores a room or multi-bound marker in the extra list if the reference's base is one of those markers; called when the rooms of references are found)
-// sub_140301db0 -- TESObjectREFR: notes `other` in the extra data; it must be null or a reference to one of two marker forms (DAT_1431df240, DAT_1431df250), and not this one itself.
+// Stores the multibound reference: only a bound marker, a room marker or nothing, and never itself.
 void TESObjectREFR::SetMultiBoundRef(TESObjectREFR* other) {
     SKD_FN(140301db0);
     if (other) {

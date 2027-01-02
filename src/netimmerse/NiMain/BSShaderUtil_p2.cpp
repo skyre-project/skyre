@@ -234,7 +234,7 @@ void BSShaderUtil::GenerateModelSpaceFromWorldSpaceVector(const float* inVec /* 
     float rz = (x * matrix[2] + y * matrix[5]) + z * matrix[8];  // src: GUESS (medium)
 
     float lenSq = (rx * rx + ry * ry) + rz * rz;  // src: GUESS (high)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (high)
+    float len = sqrtf(lenSq);  // src: GUESS (high)
 
     // Normalize only when the length exceeds the threshold; otherwise output zero.
     if (len > kFloat_1em6_copy2) {

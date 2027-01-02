@@ -1,6 +1,7 @@
 // name: hkBinaryPackfileReader_LoadOnHeap  // src: GUESS (confidence: medium) (copies the packfile's sections into one block, applies the fixups and returns an hkNativeResource)
 // Reconstruct sub_140c3c770: serialize object and wrap in hkNativeResource
 #include "types/hkMemoryAllocator.h"
+#include "types/hkPackfileHeader.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkTypeInfoRegistry.h"
 #include <windows.h>
@@ -48,8 +49,7 @@ extern "C" void** DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" char vtbl_141a12088[];
 
-struct Opaque_140c3c770_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int sectionFlags /* src: GUESS (medium) */, hkTypeInfoRegistry* a3) {
+extern "C" void* sub_140c3c770(hkPackfileHeader* a1, int sectionFlags /* src: GUESS (medium) */, hkTypeInfoRegistry* a3) {
     ArrData arr;
     arr.capAndFlags = 0x80000000;
     char* buf = nullptr;

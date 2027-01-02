@@ -1,5 +1,6 @@
 // name: hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Triangle, 32, hkContainerHeapAllocator>::~PoolAllocator<hkgpMeshBase::Triangle, 32, hkContainerHeapAllocator>  // src: HAVOK_SDK (between matched neighbours of the same object 0.946; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkGeometryProcessing::PoolAllocator<hkgpMeshBase::Triangle,32,hkContainerHeapAllocator>::~PoolAllocator<hkgpMeshBase::Triangle,32,hkContainerHeapAllocator>(void))
 // locals: src: GUESS (confidence: medium) (named from their use)
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 

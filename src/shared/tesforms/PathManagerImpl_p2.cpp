@@ -154,15 +154,15 @@ void PathManagerImpl::FlushPendingEntries() {
             Opaque_1411f6910_key* key = (Opaque_1411f6910_key*)it->p->key;  // src: GUESS (medium) object map key
             unsigned hash;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-            MapEntry* buckets = (MapEntry*)self->requestMapEntries;  // src: GUESS (medium) map bucket array
+            MapEntry* buckets = (MapEntry*)self->requestMap.entries;  // src: GUESS (medium) map bucket array
             if (!buckets) continue;
-            MapEntry* e = &buckets[(self->requestMapCapacity - 1) & hash];  // src: GUESS (medium) bucket head
+            MapEntry* e = &buckets[(self->requestMap.capacity - 1) & hash];  // src: GUESS (medium) bucket head
             if (!e->next) continue;
             MapEntry* prev = 0;  // src: GUESS (medium) previous chain node
             for (;;) {
                 if (e->key == key) {
                     MapEntry* next = e->next;  // src: GUESS (medium) chain successor
-                    MapEntry* sentinel = (MapEntry*)self->requestMapSentinel;  // src: GUESS (medium) chain end sentinel
+                    MapEntry* sentinel = (MapEntry*)self->requestMap.sentinel;  // src: GUESS (medium) chain end sentinel
                     if (next == sentinel) {
                         if (prev) prev->next = sentinel;
                         e->next = 0;
@@ -173,12 +173,12 @@ void PathManagerImpl::FlushPendingEntries() {
                         memcpy_s(e, sizeof(MapEntry), next, sizeof(MapEntry));
                         next->next = 0;
                     }
-                    ++self->unk10A8;
+                    ++self->requestMap.free;
                     break;
                 }
                 prev = e;
                 e = e->next;
-                if (e == (MapEntry*)self->requestMapSentinel) break;
+                if (e == (MapEntry*)self->requestMap.sentinel) break;
             }
         }
 }

@@ -51,7 +51,7 @@ void InstantInteractionCallback::DoAnimationSetLoadedCallback(unsigned int idx /
 }
 
 // sub_14071d1d0  name: InstantInteractionCallback::`scalar deleting destructor'  // src: LE_MAP (??_GInstantInteractionCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of InstantInteractionCallback)
-// sub_14071d1d0: scalar deleting dtor for IAnimationSetCallbackFunctor (member dtor at +0x18, vptr, optional sized free)
+// sub_14071d1d0: Destroys the object; the caller's flag says whether its memory is freed too.
 void* InstantInteractionCallback::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14071d1d0);
     InstantInteractionCallback* p = (InstantInteractionCallback*)this;

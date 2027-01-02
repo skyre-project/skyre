@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e6d690 -- Scaleform GHash<> insert (0x28-byte buckets: +0x10 chain link (-2 free, -1 end), +0x18 home index, +0x20 16-byte key, +0x30 value): grows via sub_140e736a0 when the load is over 5/4, then places the new key/value at its home bucket or moves the colliding entry to a free bucket and relinks the chain.
 #include "types/Struct_140e6e980.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140e6e410.h"
 #include <windows.h>
 #include <intrin.h>
@@ -14,15 +15,6 @@ struct Struct_140e6e410_unk00_el {
     long long unk10;                    // 10
     unsigned char _pad_18[0x10];        // 18
 };
-}
-
-namespace {
-// Struct_140e6d690_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e6d690_v11 {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e6d690_v11) == 0x10, "Struct_140e6d690_v11 layout");
 }
 
 namespace {
@@ -64,7 +56,7 @@ extern "C" long long sub_140e6d690(Struct_140e6e410* self, long long pmemAddr /*
 LABEL_6:;
     unsigned long long homeSlot = (unsigned long long)(*(long long*)&((Struct_140e6e980*)self->table)->sizeMask) & hashValue;
     ++*(long long*)self->table;
-    Struct_140e6d690_v11* table = (Struct_140e6d690_v11*)self->table;
+    GHashSetBase__TableType* table = (GHashSetBase__TableType*)self->table;
     long long chainNext = ((Struct_140e6e410_unk00_el*)self->table)[homeSlot].unk10;
     Struct_140e6d690_v13* homeEntry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)self->table)[homeSlot];
     long long result;
@@ -76,7 +68,7 @@ LABEL_6:;
     } else {
         result = homeSlot;
         do {
-            result = table->sizeMask & (result + 1);
+            result = table->SizeMask & (result + 1);
         } while (((Struct_140e6e410_unk00_el*)table)[result].unk10 != -2);
         Struct_140e6d690_v13* entry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)table)[result];
         long long unk18 = homeEntry->homeSlot;

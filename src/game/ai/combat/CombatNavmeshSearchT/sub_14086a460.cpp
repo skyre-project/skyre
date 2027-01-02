@@ -19,7 +19,7 @@ struct Pair {
 
 extern "C" float sub_14086a460(TESObjectREFR* first /* src: GUESS (medium) */, Actor* second /* src: GUESS (medium) */, float t) {
     if (!first || !second)
-        return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(0.0f)));
+        return sqrtf(0.0f);
     Pair pa;  // src: GUESS (medium) point A
     Pair pb;  // src: GUESS (medium) point B
     pa.xy = 0;
@@ -34,5 +34,5 @@ extern "C" float sub_14086a460(TESObjectREFR* first /* src: GUESS (medium) */, A
     float dy = p[1] - q[1];
     float dx = p[0] - q[0];
     float s = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium) squared distance
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+    return sqrtf(s);
 }

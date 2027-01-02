@@ -3,6 +3,9 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiObject.h"
+#include "types/BSFixedString.h"
+#include "engine_views.h"
+#include "types/NiParticleInfo.h"
 #include "types/NiParticleSystem.h"
 #include "types/NiCloningProcess.h"
 #include "types/MemoryManager.h"
@@ -18,23 +21,6 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "new_object.h"
-
-namespace {
-// Struct_140fa9b90_linked: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140fa9b90_linked {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of NiPSysCollider)
-};
-}
-
-namespace {
-// Struct_NiPSysData_particleInfo_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_NiPSysData_particleInfo_el {
-    unsigned char _pad_0[0x14];
-    float unk14;                        // 14
-    unsigned char _pad_18[0x8];         // 18
-};
-}
 
 namespace {
 // Struct_140fa99c0_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,15 +41,6 @@ static_assert(sizeof(Struct_140fa9e10_a4_el) == 0xC, "Struct_140fa9e10_a4_el lay
 }
 
 namespace {
-// Struct_140fa9da0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fa9da0_a3 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fa9da0_a3) == 0x10, "Struct_140fa9da0_a3 layout");
-}
-
-namespace {
 // Struct_140fa9e10_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fa9e10_unk00 {
     unsigned char _pad_0[0x130];
@@ -71,17 +48,6 @@ struct Struct_140fa9e10_unk00 {
 };
 static_assert(sizeof(Struct_140fa9e10_unk00) == 0x138, "Struct_140fa9e10_unk00 layout");
 }
-
-namespace {
-// Struct_140fa9e10_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa9e10_v16 {
-    Struct_140fa9e10_unk00* unk00;  // 00
-};
-static_assert(sizeof(Struct_140fa9e10_v16) == 0x8, "Struct_140fa9e10_v16 layout");
-}
-
-// Opaque_140fa9da0_v5: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140fa9da0_v5;
 
 // Opaque_140fa9ff0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fa9ff0_cloning;
@@ -158,7 +124,7 @@ void NiPSysColliderManager::LinkObject_140fa9b90(NiStream* stream /* src: GUESS 
     NiPSysCollider* oldCollider = this->colliders;  // src: GUESS (medium) previously held collider
     if ((__int64)oldCollider != linked) {
         if (linked)
-            _InterlockedIncrement((volatile long*)&((Struct_140fa9b90_linked*)linked)->_refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((NiPSysCollider*)linked)->_refCount)[0]);
         *(__int64*)&this->colliders = linked;
         if (oldCollider) {
             linked = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCollider->_refCount, -1);
@@ -216,13 +182,13 @@ bool NiPSysColliderManager::IsEqual(NiObject* other__p /* src: GUESS (medium) */
 NiPSysColliderManager* NiPSysColliderManager::Construct_140fa9da0(const char* fixedText /* src: GUESS (high) */, void* colliderManager /* src: GUESS (medium) */) {
     SKD_FN(140fa9da0);
     NiPSysColliderManager* pSysColliderManager = this;
-    Opaque_140fa9da0_v5* nameHandle = (Opaque_140fa9da0_v5*)BSFixedString_ctor_b0f90((char**)&pSysColliderManager, fixedText);
+    BSFixedString* nameHandle = (BSFixedString*)BSFixedString_ctor_b0f90((char**)&pSysColliderManager, fixedText);
     this->Construct_140fa12f0((char**)nameHandle, 0x1388);
     BSFixedString_Release((clib::BSFixedString*)&pSysColliderManager);
     *((void**)this) = NiPSysColliderManager_vftable;
     ((void**)this)[6] = colliderManager;
     if (colliderManager)
-        _InterlockedIncrement((volatile long*)((Struct_140fa9da0_a3*)colliderManager)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)colliderManager)->refCount);
     return this;
 }
 
@@ -244,16 +210,16 @@ char NiPSysColliderManager::UpdateParticles(float time /* src: GUESS (medium) */
             unsigned savedIndex = index;
             float lastUpdate = this->target->lastUpdate;
             float curValue = time;
-            Struct_140fa9e10_v16* hitCollider;
+            NiPSysCollider* hitCollider;
             if (reloadedColliders &&
-                (hitCollider = (Struct_140fa9e10_v16*)reloadedColliders->Resolve(lastUpdate, &curValue, pSysData, index, (void*)((Struct_140fa9e10_a4_el*)collisionTimes)[index].position)) != 0) {
+                (hitCollider = reloadedColliders->Resolve(lastUpdate, &curValue, pSysData, index, (void*)((Struct_140fa9e10_a4_el*)collisionTimes)[index].position)) != 0) {
                 ((void (*)(void*, float, void*, unsigned short, void*, void*, void*))(*(const NiPSysCollider_vtbl**)hitCollider)->Update)(hitCollider, time, pSysData, index, collisionTimes, a5, a6);  // (F130*: the function in the slot, not the slot); class: RECORDED (receiver seen in the original game)
                 lastUpdate = curValue;
             } else {
                 curValue = lastUpdate;
             }
             ++index;
-            ((Struct_NiPSysData_particleInfo_el*)(*(void**)&pSysData->particleInfo))[savedIndex].unk14 = lastUpdate;
+            pSysData->particleInfo[savedIndex].birthTime = lastUpdate;
         } while (index < pSysData->active);
     }
     return 1;

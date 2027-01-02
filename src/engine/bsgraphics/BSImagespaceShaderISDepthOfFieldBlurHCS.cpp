@@ -39,7 +39,7 @@ BSImagespaceShaderISDepthOfFieldBlurHCS* BSImagespaceShaderISDepthOfFieldBlurHCS
 }
 
 // sub_141508890  name: BSImagespaceShaderISDepthOfFieldBlurHCS::scalar_deleting_dtor  // src: GUESS (confidence: medium) (sizeof 0x1A8 matches the freed size)
-// Calls sub_1415647f0(this); if (flags & 1) sub_1415a743c(this, 0x1a8); returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISDepthOfFieldBlurHCS* BSImagespaceShaderISDepthOfFieldBlurHCS::scalar_deleting_dtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141508890);
     this->Destruct_1415647f0();

@@ -2,6 +2,7 @@
 // Layout: types/CombatMagicCasterReanimate.h
 #include "static_name_hash.h"
 #include "types/CombatInventoryItemMagic.h"
+#include "types/BSHandleRefObject.h"
 #include "types/CombatController.h"
 #include "types/MagicItem.h"
 #include "types/CombatMagicCasterReanimate.h"
@@ -19,37 +20,9 @@
 #include "types/ProcessLists.h"
 #include "creator_managers.h"
 
-namespace {
-// Struct_140837980_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140837980_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140837980_unk20) == 0x10, "Struct_140837980_unk20 layout");
-}
-
-namespace {
-// Struct_140837980_foundRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140837980_foundRef {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140837980_foundRef) == 0x30, "Struct_140837980_foundRef layout");
-}
-
 // Opaque_140837980_idPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140837980_idPtr;
 
-namespace {
-// Struct_140837980_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140837980_heldRef {
-    unsigned char _pad_0[0x20];
-    Struct_140837980_unk20* handleRefObject;      // 20  src: GUESS (low)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140837980_heldRef) == 0x30, "Struct_140837980_heldRef layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatMagicCaster_CheckStartCast_339f0(char* a, char* b);  // 1408339f0
@@ -163,8 +136,8 @@ unsigned int CombatMagicCasterReanimate::CheckStartCast_140837980(CombatControll
     unsigned char found = 0;  // src: GUESS (medium) result flag returned in al
     char* target;  // src: GUESS (low) handle target pointer
     int targetId;  // src: GUESS (medium) handle id, zero when from the pointer path
-    Struct_140837980_heldRef* heldRef;  // src: GUESS (low) ref held for release at the end
-    Struct_140837980_foundRef* foundRef;  // src: GUESS (low) ref resolved from the cached handle
+    TESObjectREFR* heldRef;  // src: GUESS (low) ref held for release at the end
+    Actor* foundRef;  // src: GUESS (low) ref resolved from the cached handle
     Opaque_140837980_idPtr* idPtr;  // src: GUESS (low) out pointer from sub_140837d80
     Actor* refTmp;  // src: GUESS (low) temp ref output of the handle lookup [retyped refTmp -> Actor: GUESS (confidence: medium), read off the code]
     int id;  // src: GUESS (medium) value copied into the handle slots
@@ -191,33 +164,33 @@ unsigned int CombatMagicCasterReanimate::CheckStartCast_140837980(CombatControll
     refOut[0] = 0;
     if (targetId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)&handleKey, refOut);
-        heldRef = (Struct_140837980_heldRef*)refOut[0];
+        heldRef = (TESObjectREFR*)refOut[0];
         target = refOut[0];
     }
     refOut[1] = target;
     if (CombatMagicCaster_CheckStartCast_339f0((char*)this, (char*)combatController) && !CombatMagicCaster_CheckAlreadyCast_338f0(target, this->magicItem)) {
         refTmp = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->reanimateTarget, (char**)&refTmp);
-        foundRef = (Struct_140837980_foundRef*)refTmp;
+        foundRef = refTmp;
         if (!refTmp || (refTmp->actorState1.lifeState & 0x1e00000) != 0x400000 || (refTmp->formFlags & 0x820) != 0 || !CombatMagicCaster_CheckTargetValid_33780((char*)combatController, (char*)refTmp, (char*)this->inventoryItem)) {
             int* idOut = (int*)CombatMagicCasterReanimate_FindTarget((unsigned int*)outBuf, combatController, this->inventoryItem);  // src: GUESS (low)
             id = *idOut;
             this->reanimateTarget = id;
             this->aimController->targetHandle = id;
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->reanimateTarget, (char**)&refTmp);
-            foundRef = (Struct_140837980_foundRef*)refTmp;
+            foundRef = refTmp;
         }
         found = 0;
         if (foundRef) {
             found = 1;
-            if ((_InterlockedExchangeAdd((volatile long*)&foundRef->refCount, -1) - 1 & 0x3ff) == 0)
-                ((NiRefObject*)&foundRef->handleRefObject)->DeleteThis();
-            heldRef = (Struct_140837980_heldRef*)refOut[0];
+            if ((_InterlockedExchangeAdd((volatile long*)&foundRef->_refCount, -1) - 1 & 0x3ff) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*foundRef))->DeleteThis();
+            heldRef = (TESObjectREFR*)refOut[0];
         }
     }
     if (heldRef) {
-        if ((_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) - 1 & 0x3ff) == 0)
-            ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
+        if ((_InterlockedExchangeAdd((volatile long*)&heldRef->_refCount, -1) - 1 & 0x3ff) == 0)
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldRef))->DeleteThis();
     }
     return (unsigned int)(unsigned char)(found);
 }

@@ -2,17 +2,11 @@
 // sub_14041e5a0: checks if the pointer at index a3 in the lazily-initialized table DAT_14219d180 equals a2
 #include "singletons.h"
 #include "types/BGSKeyword.h"
+#include "types/BGSDefaultObjectManager.h"
 #include "types/TESForm.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14041e5a0_defaultObjects_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14041e5a0_defaultObjects_h {
-    unsigned char _pad_0[0x20];
-    unsigned char objects[0x8];  // 20  src: GUESS (low) (field of BGSDefaultObjectManager)
-};
-}
 struct BGSDefaultObjectManager;
 
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
@@ -41,6 +35,6 @@ extern "C" bool sub_14041e5a0(void* unused /* src: GUESS (high) */, BGSKeyword* 
     intptr_t entryIndex = index;  // src: GUESS (medium)
     TESForm* defaultObjects = (TESForm*)QInstance<BGSDefaultObjectManager>();  // src: GUESS (medium)
     // Entry is only read when the flag byte at entryIndex + 0xbc0 is set
-    void* val = ((char*)defaultObjects)[entryIndex + 0xbc0] ? ((void**)((Struct_14041e5a0_defaultObjects_h*)defaultObjects)->objects)[entryIndex] : nullptr;  // src: GUESS (medium)
+    void* val = ((char*)defaultObjects)[entryIndex + 0xbc0] ? ((void**)((BGSDefaultObjectManager*)defaultObjects)->objects)[entryIndex] : nullptr;  // src: GUESS (medium)
     return expected == val;  // src: GUESS (low)
 }

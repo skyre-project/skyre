@@ -25,17 +25,6 @@ struct Struct_14014a050_arr_el {
 }
 
 namespace {
-// Struct_14014a050_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14014a050_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // +08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14014a050_arr) == 0x18, "Struct_14014a050_arr layout");
-}
-
-namespace {
 // Struct_14014a050_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14014a050_out {
     unsigned char _pad_0[0x8];
@@ -96,7 +85,7 @@ extern "C" bool sub_14014a050(EffectSetting* self, TESFile* mod) {
     TESForm_LoadForm((char*)self, (char*)mod);
     int type = mod->GetCurrentSubRecordType();
     if (type != 0) {
-        Struct_14014a050_arr* arr = (Struct_14014a050_arr*)&self->effectSounds;            // BSTArray<{u32 key; u64 val}>: data +0, cap +8, count +0x10
+        clib::BSTArray<void>* arr = &self->effectSounds;            // BSTArray<{u32 key; u64 val}>: data +0, cap +8, count +0x10
         do {
             switch (type) {
             case 0x44444e53: {                                     // 'SNDD'
@@ -128,12 +117,12 @@ extern "C" bool sub_14014a050(EffectSetting* self, TESFile* mod) {
                         unsigned idx = 0;
                         unsigned long long found = 0;
                         for (;;) {
-                            if (*(unsigned*)&arr->count[0] <= idx) {
+                            if (*(unsigned*)&((unsigned char*)&arr->size)[0] <= idx) {
                                 if (found == 0) {
                                     AllocFunctor fn;
                                     fn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                                     fn.arr = arr;
-                                    unsigned at = BSTArrayBase_AddUninitialized((char*)&arr->count, &fn, arr->capacity, 0x10);
+                                    unsigned at = BSTArrayBase_AddUninitialized((char*)&arr->size, &fn, arr->capacity, 0x10);
                                     fn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                                     if (at != 0xffffffff)
                                         *(Rec16*)&((Struct_14014a050_arr_el*)(FLD<char*>(arr, 0)))[(unsigned long long)at] = *(Rec16*)e;

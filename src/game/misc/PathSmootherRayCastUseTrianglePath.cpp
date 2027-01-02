@@ -1,6 +1,9 @@
 // PathSmootherRayCastUseTrianglePath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PathSmootherRayCastUseTrianglePath.h
+#include <math.h>
 #include "types/NavmeshPathPoint.h"
+#include "types/BSNavmesh.h"
+#include "types/_nested.h"
 #include "types/Struct_14120ac40.h"
 #include "types/MemoryManager.h"
 #include "types/PathSmootherRayCastUseTrianglePath.h"
@@ -34,15 +37,6 @@ struct Struct_14120ae00_query {
 static_assert(sizeof(Struct_14120ae00_query) == 0xA, "Struct_14120ae00_query layout");
 }
 
-namespace {
-// Struct_14120ae00_triangle: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14120ae00_triangle {
-    unsigned char _pad_0[0x28];
-    long long triangles;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14120ae00_triangle) == 0x30, "Struct_14120ae00_triangle layout");
-}
-
 // Opaque_14120ae00_queryAux: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14120ae00_queryAux;
 
@@ -56,16 +50,6 @@ struct Struct_14120ac40_srcEntry_unk00 {
     unsigned long long unk28;  // 28
 };
 static_assert(sizeof(Struct_14120ac40_srcEntry_unk00) == 0x30, "Struct_14120ac40_srcEntry_unk00 layout");
-}
-
-namespace {
-// Struct_14120ac40_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14120ac40_srcEntry {
-    Struct_14120ac40_srcEntry_unk00* navMesh;  // 00  src: GUESS (medium)
-    unsigned short triangleIndex;                    // 08  src: GUESS (medium)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_14120ac40_srcEntry) == 0x10, "Struct_14120ac40_srcEntry layout");
 }
 
 namespace {
@@ -89,19 +73,6 @@ struct Struct_14120ac40_sourceObj {
 static_assert(sizeof(Struct_14120ac40_sourceObj) == 0x20, "Struct_14120ac40_sourceObj layout");
 }
 
-namespace {
-// Struct_14120ac40_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14120ac40_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;                 // 04  src: GUESS (medium)
-    unsigned int freeCount;                 // 08  src: GUESS (low)
-    unsigned int freeIndex;                 // 0C  src: GUESS (low)
-    void* sentinel;                        // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* buckets;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14120ac40_table) == 0x28, "Struct_14120ac40_table layout");
-}
 extern "C" char vtbl_141ac3880[];
 extern "C" char DAT_1420d42d4[];
 #include <stdint.h>
@@ -142,7 +113,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     (*(void**)this) = vtbl_141ac3880;
     this->trianglePath = source;
     unsigned capacityNeeded = 2 * source->unk18;  // src: GUESS (medium) twice the source count
-    Struct_14120ac40_table* table = (Struct_14120ac40_table*)((char*)SCATTER_BODY(&this->triangleToPathTriangleIndexMap));  // src: GUESS (medium) hash table member
+    clib::BSTScatterTableBody* table = SCATTER_BODY(&this->triangleToPathTriangleIndexMap);  // src: GUESS (medium) hash table member
     void* tableSlot = table;  // src: GUESS (medium) table pointer passed by address
     unsigned entryIdx = 0;  // src: GUESS (medium) loop index over source entries
     unsigned bucketCount;  // src: GUESS (medium) power-of-two bucket count
@@ -155,8 +126,8 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
         bucketCount = 0;
     }
     table->capacity = bucketCount;
-    table->freeCount = bucketCount;
-    table->freeIndex = bucketCount;
+    table->free = bucketCount;
+    table->good = bucketCount;
     table->sentinel = g_PathSmootherRayCastUseTrianglePath_ctor_data;
     Struct_14120ac40_buckets* buckets;  // src: GUESS (medium) bucket array from the MemoryManager
     if (capacityNeeded) {
@@ -164,7 +135,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     } else {
         buckets = 0;
     }
-    table->buckets = buckets;
+    table->entries = buckets;
     if (capacityNeeded && buckets) {
         int remaining = table->capacity;  // src: GUESS (medium) buckets left to clear
         if (remaining) {
@@ -181,8 +152,8 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     Struct_14120ac40_sourceObj* sourceObj = (Struct_14120ac40_sourceObj*)this->trianglePath;  // src: GUESS (medium) source array holder
     if (sourceObj->count) {
         do {
-            Struct_14120ac40_srcEntry* srcEntry = (Struct_14120ac40_srcEntry*)(sourceObj->entries)[entryIdx].unk00;  // src: GUESS (medium) current source element
-            unsigned long long key = srcEntry->navMesh->unk28 + ((unsigned long long)srcEntry->triangleIndex << 4);  // src: GUESS (low) hashed key
+            NavmeshPathPoint* srcEntry = (NavmeshPathPoint*)(sourceObj->entries)[entryIdx].unk00;  // src: GUESS (medium) current source element
+            unsigned long long key = ((Struct_14120ac40_srcEntry_unk00 *)srcEntry->navmesh)->unk28 + ((unsigned long long)srcEntry->triangleIndex << 4);  // src: GUESS (low) hashed key
             if (key) {
                 BSTHashMap_Insert_0db80((char*)SCATTER_BODY(&this->triangleToPathTriangleIndexMap), &key, &idx, &tableSlot);
                 sourceObj = (Struct_14120ac40_sourceObj*)this->trianglePath;
@@ -236,12 +207,12 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
         f.v31 = 0;
     unsigned char hit = CombatNavmeshSearchT_RaycastNavmesh_0c1d0(f.p17, t.v32, f.p25, segment);  // src: GUESS (medium)
     if (hit) {
-        if (((Struct_14120ae00_triangle*)segment->triangle)->triangles + ((long long)segment->triangleIndex << 4)) {
+        if ((long long)segment->navmesh->triangles.data + ((long long)segment->triangleIndex << 4)) {
             float dx = segment->pos.x - f.v26;
             float dy = segment->pos.y - f.v27;
             float dz = segment->pos.z - f.v28;
             float s = (dy * dy + dx * dx) + dz * dz;
-            float segLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));  // src: GUESS (medium)
+            float segLen = sqrtf(s);  // src: GUESS (medium)
             float weighted = f.v31 ? f.v30 * segLen : 1.0f * segLen;  // src: GUESS (medium)
             *outDistance = f.v29 + weighted;
         } else {
@@ -254,7 +225,7 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
 }
 
 // sub_14120de10  name: PathSmootherRayCastUseTrianglePath::`scalar deleting destructor'  // src: FO4_PDB (PathSmootherRayCastUseTrianglePath::`scalar deleting destructor', vtable sim 0.61)
-// scalar deleting destructor for PathSmootherRayCastUseTrianglePath (size 0x48)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14120de10);
     *(char**)this = PathSmootherRayCastUseTrianglePath_vftable;

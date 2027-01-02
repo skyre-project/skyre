@@ -8,15 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1414dbc20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414dbc20_self {
-    unsigned char _pad_0[0x24];
-    unsigned char valid[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor)
-};
-static_assert(sizeof(Struct_1414dbc20_self) == 0x28, "Struct_1414dbc20_self layout");
-}
-
-namespace {
 // Struct_1414dbb70_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414dbb70_stream {
     void* unk00;  // 00
@@ -69,7 +60,7 @@ bool BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Step(void*
     SKD_FN(1414dbc20);
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* stateMachine /* src: GUESS (medium) */ = (BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor*)this;
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* const self_ = stateMachine;
-    Struct_1414dbc20_self* self = (Struct_1414dbc20_self*)stateMachine;
+    BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor* self = (BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor*)stateMachine;
     bool stillActive = *(char*)&self->valid && BSScript_ByteCode_Argument_WriteToStorage(context, self_->stringTable, self_->storage);  // src: GUESS (medium)
     *(char*)&self->valid = stillActive;
     if (stillActive) {
@@ -101,7 +92,7 @@ LABEL_14:
 }
 
 // sub_1414dcbc0  name: BSScript::UnlinkedTypes::`anonymous namespace'::WriteInstructionsFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// Scalar deleting destructor for BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor (vtable DAT_141b2d200, size 0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void** BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Destruct_1414dcbc0(char flags /* src: GUESS (high) */) {
     SKD_FN(1414dcbc0);
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* self /* src: GUESS (high) */ = (BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor*)this;

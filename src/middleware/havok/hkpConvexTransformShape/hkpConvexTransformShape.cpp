@@ -1,8 +1,11 @@
 // hkpConvexTransformShape: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpConvexTransformShape.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "havok_shapes.h"
 #include "havok_timer.h"
 #include "types/hkpSphereRepShape.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpShape.h"
 #include "types/hkpConvexTransformShape.h"
 #include "types/hkpConvexShape.h"
@@ -18,16 +21,6 @@
 #include "havok_simd.h"
 #include "global_names.h"  // global names
 #include "types/hkpRayHitCollector.h"
-
-namespace {
-// Struct_140b42040_a0: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_140b42040_a0 {
-    unsigned char _pad_0[0x50];
-    unsigned char secondColumn[0x10];          // 50  src: GUESS (medium)
-    unsigned char thirdColumn[0x10];          // 60  src: GUESS (medium)
-    unsigned char translation[0x8];           // 70  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140b3e490_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -68,22 +61,6 @@ extern "C" char DAT_1419eb1e0[];
 extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_143262090[];
 extern "C" char str_1419e6c5c[];
-namespace {
-// Struct_140b41e20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b41e20_cur {
-    unsigned char _pad_0[0x8];
-    unsigned int timestamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b41e20_cur) == 0xC, "Struct_140b41e20_cur layout");
-}
-namespace {
-// Struct_140b41e20_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b41e20_curEnd {
-    unsigned char _pad_0[0x8];
-    unsigned int timestamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b41e20_curEnd) == 0xC, "Struct_140b41e20_curEnd layout");
-}
 // Opaque_140b41e20_parentTransform: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140b41e20_parentTransform;
 namespace {
@@ -93,16 +70,6 @@ struct Struct_140b41e20_a3 {
     void* parentTransform;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b41e20_a3) == 0x18, "Struct_140b41e20_a3 layout");
-}
-namespace {
-// Struct_140b41e20_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b41e20_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b41e20_tls) == 0x20, "Struct_140b41e20_tls layout");
 }
 extern "C" char str_1419eb1f0[];
 // 140aa43a0
@@ -144,7 +111,7 @@ void* hkpConvexTransformShape::Construct_140b41880(hkpConvexShape* convexShape, 
     SKD_FN(140b41880);
     hkpConvexTransformShapeBase_ctor((char*)this, 0xC, convexShape->radius, (char*)convexShape, flag);
     *(void**)this = hkpConvexTransformShape_vftable;
-    hkpConvexTransformShape* self = (hkpConvexTransformShape*)this;
+    hkpConvexTransformShape* self = this;
     Struct_140b41880_src* src = (Struct_140b41880_src*)transform;
     (*(__m128*)&self->transform) = *(__m128*)(src);
     (*(__m128*)&self->transform.rotation.col1) = *(__m128*)src->secondColumn;
@@ -224,9 +191,9 @@ float hkpConvexTransformShape::getMaximumProjection(void* dir__p) {
     SKD_FN(140b42040);
     __m128* dir = (__m128*)dir__p;
     __m128 d = *dir;
-    __m128 c2 = *(__m128*)&((Struct_140b42040_a0*)this)->thirdColumn[0];
+    __m128 c2 = *(__m128*)&((unsigned char*)&this->transform.rotation.col2)[0];
     __m128 c0 = *(__m128*)&this->transform;
-    __m128 c1 = *(__m128*)&((Struct_140b42040_a0*)this)->secondColumn[0];
+    __m128 c1 = *(__m128*)&((unsigned char*)&this->transform.rotation.col1)[0];
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     void** child = *(void***)&this->childShape.childShape;
@@ -239,9 +206,9 @@ float hkpConvexTransformShape::getMaximumProjection(void* dir__p) {
     float s = ((float (*)(void**, __m128*))((void**)*child)[0x18 / 8])(child, &local);
     __m128 sv = _mm_set_ss(s);
     __m128 v = _mm_mul_ps(_mm_shuffle_ps(sv, sv, 0), local);
-    __m128 a = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), *(__m128*)&((Struct_140b42040_a0*)this)->secondColumn[0]),
+    __m128 a = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), *(__m128*)&((unsigned char*)&this->transform.rotation.col1)[0]),
                           _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), *(__m128*)&this->transform));
-    __m128 b = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), *(__m128*)&((Struct_140b42040_a0*)this)->thirdColumn[0]), *(__m128*)&((Struct_140b42040_a0*)this)->translation[0]);
+    __m128 b = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), *(__m128*)&((unsigned char*)&this->transform.rotation.col2)[0]), *(__m128*)&((unsigned char*)&this->transform.translation)[0]);
     __m128 p = _mm_mul_ps(_mm_add_ps(a, b), *dir);
     __m128 y = _mm_add_ss(_mm_shuffle_ps(p, p, 0x55), p);
     __m128 z = _mm_add_ss(_mm_shuffle_ps(p, p, 0xaa), y);
@@ -268,12 +235,12 @@ void hkpConvexTransformShape::castRayWithCollectorImpl_140b41e20(void* a2__p, vo
     __m128* shape = (__m128*)this;
     const __m128* rayIn = (const __m128*)a2__p;
     Struct_140b41e20_a3* castCtx = (Struct_140b41e20_a3*)a3__p;  // src: GUESS (confidence: low) (read off the code: collector -> hkpRayHitCollector)
-    Struct_140b41e20_tls* tls = (Struct_140b41e20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b41e20_cur* cur = (Struct_140b41e20_cur*)tls->writeCursor;
-    if ((uint64_t)cur < tls->bufferEnd) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
         *(char**)cur = str_TtrcCxTransform;
-        cur->timestamp = __rdtsc();
-        tls->writeCursor = (uint64_t)cur + 0x10;
+        cur->timeStamp = __rdtsc();
+        tls->end = (char *)((uint64_t)cur + 0x10);
     }
 
     __m128 localRay[3];
@@ -325,11 +292,11 @@ void hkpConvexTransformShape::castRayWithCollectorImpl_140b41e20(void* a2__p, vo
     ((void(__fastcall*)(void*, __m128*, CastWrapper*, hkpRayHitCollector*))(*(const hkpShape_vtbl**)child)->castRayWithCollectorImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
         child, localRay, &wrapper, collector);
 
-    Struct_140b41e20_tls* tlsEnd = (Struct_140b41e20_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b41e20_curEnd* curEnd = (Struct_140b41e20_curEnd*)tlsEnd->writeCursor;
-    if ((uint64_t)curEnd < tlsEnd->bufferEnd) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* curEnd = (hkMonitorStream__TimerCommand*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         *(char**)curEnd = str_Et;
-        curEnd->timestamp = __rdtsc();
-        tlsEnd->writeCursor = (uint64_t)curEnd + 0x10;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->end = (char *)((uint64_t)curEnd + 0x10);
     }
 }

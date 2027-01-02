@@ -1,6 +1,7 @@
 // name: hkClassMember::getArrayMemberSize  // src: HAVOK_SDK (between matched neighbours of the same object 0.732; the same declaration in the 2010.2.0-r1 x86 libraries; declared int hkClassMember::getArrayMemberSize(void)const)
 // sub_140ab0fc0 -- look up a per-type short from a 0x18-stride table for the node type returned by sub_140ab0ad0, except
 // types 0x18/0x1f (-1) and 0x19 (resolved through sub_140ab1030 -> sub_140ab1cb0).
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkClassMember.h"
 #include "global_names.h"
 

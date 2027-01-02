@@ -21,9 +21,7 @@ extern "C" void* sub_140222650(Struct_140222650_self* self, BSFadeNode* data /* 
     self->count = count;
     self->unk0C = 0;
     if (data && count) {
-        // bind only when both a buffer and a count are present
-        ClonedObjectCacheNode* binding = (ClonedObjectCacheNode*)ClonedObjectCache_GetInstance(1);  // src: GUESS (low)
-        sub_1402220e0((void**)binding, data, count);
+        sub_1402220e0((void**)((ClonedObjectCacheNode*)ClonedObjectCache_GetInstance(1)), data, count);
     }
     return self;
 }

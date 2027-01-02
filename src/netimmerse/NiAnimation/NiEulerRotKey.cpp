@@ -138,8 +138,8 @@ struct ChannelTrack {
 
 }
 extern "C" char DAT_14331e700[];
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size) throw(...);  // 1415a7f50
 extern "C" void dtor_140f608c0(void* p);
 namespace {
 // Struct_140f6e440_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -369,21 +369,23 @@ __int64 NiEulerRotKey::CleanUp() {
     return handlerResult;  // src: GUESS (low)
 }
 
+namespace {
+// noexcept: the original ends the program if this throws.
+__forceinline void DeleteKeys(char* elements) noexcept {
+    // element count is stored 8 bytes before the first element
+    unsigned long long* cookie = (unsigned long long*)(elements - 8);  // src: GUESS (medium)
+    CRT_EHVectorDestructorIterator(elements, 0x58, *cookie, dtor_140f608c0);
+    operator_delete_array_sized(cookie, 0x58ULL * *cookie + 8);
+}
+}
+
 // sub_140f6dfa0  name: NiEulerRotKey::DeleteArray  // src: FO4_PDB (order: between 140f6ddf0 and 140f6e150; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 83, here 66)
 // sub_140f6dfa0: vector deleting-destructor helper (array of 0x58-byte elements with count cookie at p-8)
 // static
 void NiEulerRotKey::DeleteArray(char* elements /* src: GUESS (medium) */) {
     SKD_FN(140f6dfa0);
-    if (elements) {
-        try {
-            // element count is stored 8 bytes before the first element
-            unsigned long long* cookie = (unsigned long long*)(elements - 8);  // src: GUESS (medium)
-            CRT_EHVectorDestructorIterator(elements, 0x58, *cookie, dtor_140f608c0);
-            operator_delete_array_sized(cookie, 0x58ULL * *cookie + 8);
-        } catch (...) {
-            throw;
-        }
-    }
+    if (elements)
+        DeleteKeys(elements);
 }
 
 // sub_140f6e440  name: NiEulerRotKey::FillDerivedVals  // src: FO4_PDB (order: between 140f6e310 and 140f6e730; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 113, here 114)

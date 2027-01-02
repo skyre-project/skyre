@@ -181,7 +181,7 @@ struct AutoRegisterCombatObject : public AutoRegisterCreator {
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestRotatePath(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408e98f0
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestFlight_CombatPathDestinationLocation(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408e9ac0
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestFlight_CombatPathDestinationRef(unsigned int flags /* src: GUESS (medium) */); // sub_1408e9ca0
-    SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestOrbit(bool flag); // sub_1408e9e70
+    SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestOrbit(unsigned int flags); // sub_1408e9e70
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestLanding(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408ea040
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestHover(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408ea1c0
     SKD_METHOD AutoRegisterCombatObject* DeletingDtor_CombatPathRequestFlyingAttack(unsigned int flags /* src: GUESS (medium) */); // sub_1408ea340

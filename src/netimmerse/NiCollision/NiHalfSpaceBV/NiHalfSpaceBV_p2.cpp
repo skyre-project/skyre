@@ -1,6 +1,7 @@
 // NiHalfSpaceBV: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiHalfSpaceBV.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiHalfSpaceBV.cpp.
+#include <math.h>
 #include <xmmintrin.h>
 #include "types/NiHalfSpaceBV.h"
 #include "types/MemoryManager.h"
@@ -21,7 +22,7 @@ void NiHalfSpaceBV::SetPlane(const float* kPlane /* name src: FO4_PDB */) {
     float y = kPlane[1];  // src: GUESS (medium) normal.y
     float z = kPlane[2];  // src: GUESS (medium) normal.z
     float w = kPlane[3];  // src: GUESS (medium) constant
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));  // src: GUESS (medium) normal length
+    float len = sqrtf(y * y + x * x + z * z);  // src: GUESS (medium) normal length
     if (len > 1e-6f) {
         float inv = 1.0f / len;  // src: GUESS (medium) reciprocal length
         x *= inv;

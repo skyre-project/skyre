@@ -20,7 +20,7 @@ struct Crc32StreamWriter {
 };
 }
 
-extern "C" unsigned int sub_140ab20c0(hkClass* self, char signatureFlags) {
+extern "C" unsigned int sub_140ab20c0(hkClass* self, int signatureFlags) {
     Crc32StreamWriter s;
     s.v6 = 0x1FFFF;
     s.v7 = 0xFFFFFFFFu;

@@ -1,6 +1,7 @@
 // name: Projectile::AddImpactEntry  // src: GUESS (confidence: medium) (appends a 0x2C-byte entry to the array at +0x58, stores a handle, copies transform data from the ref)
 // Appends a 0x2C-byte entry to the array at +0x58 and populates it from the object referenced by a2.
 #include "types/NiAVObject.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
@@ -22,17 +23,6 @@ struct Struct_1407f8670_owner {
     unsigned char records[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f8670_owner) == 0x60, "Struct_1407f8670_owner layout");
-}
-
-namespace {
-// Struct_1407f8670_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407f8670_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407f8670_arr) == 0x18, "Struct_1407f8670_arr layout");
 }
 
 namespace {
@@ -108,11 +98,11 @@ extern "C" void sub_1407f8670(Struct_1407f8670_owner* owner /* src: GUESS (low) 
         BSPointerHandleManagerInterface_CreateHandle(&handle, refr);
     }
 
-    Struct_1407f8670_arr* arr = (Struct_1407f8670_arr*)&owner->records;  // src: GUESS (medium)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&owner->records;  // src: GUESS (medium)
     unsigned int idx;  // src: GUESS (medium)
     {
         AllocFunctor func(((char*)arr));  // src: GUESS (low)
-        idx = BSTArrayBase_AddUninitialized(&arr->count, &func, arr->capacity, 0x2C);
+        idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->capacity, 0x2C);
     }
 
     if (idx != 0xFFFFFFFFu) {

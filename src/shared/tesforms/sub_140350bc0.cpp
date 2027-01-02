@@ -1,6 +1,8 @@
 // name: PlayGroup_Execute  // src: EXE (script command table entry 14207f080 "PlayGroup": its execute function)
 // sub_140350bc0: look up a script/event handler by name and dispatch it to matching sibling objects; sets flags on the result.
 #include "types/SCRIPT_PARAMETER.h"
+#include "types/NiControllerSequence.h"
+#include "types/NiControllerManager.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
@@ -17,29 +19,6 @@
 #include "global_names.h"  // global names
 struct BSDismemberSkinInstance;
 struct NiControllerSequence;
-
-namespace {
-// Struct_140350bc0_manager: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140350bc0_manager {
-    unsigned char _pad_0[0x10];
-    unsigned short flags;  // 10  src: GUESS (low) (field of NiControllerManager)
-    unsigned char _pad_12[0x3E];
-    char* sequences;  // 50  src: GUESS (medium)
-    unsigned char _pad_58[0x2];
-    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
-    unsigned char _pad_5C[0x4];
-};
-static_assert(sizeof(Struct_140350bc0_manager) == 0x60, "Struct_140350bc0_manager layout");
-}
-
-namespace {
-// Struct_140350bc0_sequence: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140350bc0_sequence {
-    unsigned char _pad_0[0x6C];
-    unsigned int offset;  // 6C  src: GUESS (low) (field of NiControllerSequence)
-};
-static_assert(sizeof(Struct_140350bc0_sequence) == 0x70, "Struct_140350bc0_sequence layout");
-}
 
 extern "C" long long NiControllerManager_GetSequenceByName(char* self, void* key);  // 1401da490
 extern "C" BSDismemberSkinInstance* NiDynamicCast(void* base, void* o);  // 1402163f0
@@ -85,8 +64,8 @@ extern "C" char sub_140350bc0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
                             sequence = NiControllerManager_GetSequenceByName((char*)manager, t.key);
                         }
                         if (sequence) {
-                            for (seqIdx = 0; seqIdx < ((Struct_140350bc0_manager*)manager)->sequenceCount; ++seqIdx) {
-                                sibling = *(const char***)(((Struct_140350bc0_manager*)manager)->sequences + 8 * seqIdx);
+                            for (seqIdx = 0; seqIdx < ((NiControllerManager*)manager)->sequenceArray.freeIdx; ++seqIdx) {
+                                sibling = *(const char***)((char *)((NiControllerManager*)manager)->sequenceArray.data + 8 * seqIdx);
                                 if (_stricmp(sibling[2], animGroupInfo)) {
                                     (*(void (**)(const char**, float, unsigned))(*(char**)sibling + 0x128))(sibling, 0.0f, 0u);
                                 }
@@ -96,8 +75,8 @@ extern "C" char sub_140350bc0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
                             } else {
                                 NiControllerSequence_Activate((NiControllerSequence*)sequence, 0, 0, kFloat_1_copy10, 0.0f, 0, 0);
                             }
-                            ((Struct_140350bc0_sequence*)sequence)->offset = 0xFF7FFFFFu;
-                            ((Struct_140350bc0_manager*)manager)->flags |= 8;
+                            ((NiControllerSequence*)sequence)->offset = -340282346638528859811704183484516925440.0f;
+                            ((NiControllerManager*)manager)->flags |= 8;
                         }
                     }
                 }

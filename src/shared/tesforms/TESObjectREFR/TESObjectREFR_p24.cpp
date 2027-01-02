@@ -1,6 +1,7 @@
 // TESObjectREFR: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESObjectREFR.h
 #include "types/NiObject.h"
+#include "types/BSFadeNode.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/NiNode.h"
 #include "types/NiRefObject.h"
@@ -65,8 +66,6 @@ static_assert(sizeof(Struct_1402f52b0_rtti) == 0x10, "Struct_1402f52b0_rtti layo
 }
 struct TESDataHandler;
 
-// Opaque_1402f52b0_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402f52b0_child;
 namespace {
 // Struct_1402f52b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f52b0_node {
@@ -173,8 +172,8 @@ next:
     NiNode* childHolder = (NiNode*)(char*)((NiObject*)node)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
     if (childHolder && childHolder->children.freeIdx) {
         do {
-            Opaque_1402f52b0_child* child = (Opaque_1402f52b0_child*)((char**)childHolder->children.data)[childIndex];  // src: GUESS (medium)
-            if (child) ::TESObjectREFR_UpdateAddonNodeSoundsRecursive(this, (BSFadeNode*)child, removeFlag);
+            BSFadeNode* child = (BSFadeNode*)((char**)childHolder->children.data)[childIndex];  // src: GUESS (medium)
+            if (child) ::TESObjectREFR_UpdateAddonNodeSoundsRecursive(this, child, removeFlag);
             ++childIndex;
         } while (childIndex < childHolder->children.freeIdx);
     }

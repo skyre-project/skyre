@@ -5,6 +5,7 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/Struct_1407f1040.h"
+#include "types/TESRace.h"
 #include "types/Actor.h"
 #include "mem_tag_vcall_ref_rwlock_guards.h"
 #include "types/Projectile.h"
@@ -49,33 +50,9 @@ static_assert(sizeof(Struct_1407fc080_val) == 0x20, "Struct_1407fc080_val layout
 }
 // Opaque_1407fc080_res: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407fc080_res;
-namespace {
-// Struct_1407fc080_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1407fc080_n {
-    void* impact;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407fc080_n) == 0x10, "Struct_1407fc080_n layout");
-}
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" bool bhkWorld_EnableCollision(BSFadeNode* target, unsigned char val, unsigned char flag, char force);  // 14104d120
-namespace {
-// Struct_1407ff170_unk1F8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ff170_unk1F8 {
-    unsigned char _pad_0[0x2E8];
-    void* materialOverride;  // 2E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ff170_unk1F8) == 0x2F0, "Struct_1407ff170_unk1F8 layout");
-}
-namespace {
-// Struct_1407ff170_suppressor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ff170_suppressor {
-    unsigned char _pad_0[0x1F8];
-    char* race;  // 1F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407ff170_suppressor) == 0x200, "Struct_1407ff170_suppressor layout");
-}
 extern "C" TES* DAT_1432303b8;
 extern "C" int bhkShape_func(bhkShape*, int);  // 141082f40
 extern "C" unsigned int DAT_14369a278;
@@ -171,15 +148,15 @@ struct AllocObj {
 Struct_1407f1040* Projectile::GetImpactData(Actor* targetActor /* src: GUESS (medium) */) {
     SKD_FN(1407fc080);
     Opaque_1407fc080_res* res = 0;  // src: GUESS (high) matched list node
-    Struct_1407fc080_n* n = (Struct_1407fc080_n*)&this->impacts;  // src: GUESS (high) list cursor
+    clib::BSSimpleList<void *>* n = &this->impacts;  // src: GUESS (high) list cursor
     while (n != 0) {
         char** next = (char**)n->next;  // src: GUESS (high) next link
-        if (next == 0 && n->impact == nullptr) break;
-        Struct_1407fc080_val* val = (Struct_1407fc080_val*)n->impact;  // src: GUESS (high) current node
+        if (next == 0 && n->item == nullptr) break;
+        Struct_1407fc080_val* val = (Struct_1407fc080_val*)n->item;  // src: GUESS (high) current node
         RefGuard g(0);
         BSPointerHandleManagerInterface_GetSmartPointer(&val->refHandle, &g.p);
         if (g.p == (char*)targetActor) res = (Opaque_1407fc080_res*)val;
-        n = (Struct_1407fc080_n*)next;
+        n = (clib::BSSimpleList<void *>*)next;
         if (res != 0) break;
     }
     return (Struct_1407f1040*)res;
@@ -206,10 +183,10 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(Projectile__ImpactData* unused 
     // low 7 bits of the record's flags word at +0x2c
     unsigned recordKind = (unsigned int)record->impactFlags & 0x7f;  // src: GUESS (medium)
     if (self) {
-        Struct_1407ff170_suppressor* suppressor = 0;  // src: GUESS (low)
-        if (self->formType == 0x3e) suppressor = (Struct_1407ff170_suppressor*)self;
+        Actor* suppressor = 0;  // src: GUESS (low)
+        if (self->formType == 0x3e) suppressor = (Actor*)self;
         if (suppressor && recordKind != 0x1d && suppressor->race) {
-            BGSMaterialType* suppressedResult = (BGSMaterialType*)((Struct_1407ff170_unk1F8*)suppressor->race)->materialOverride;  // src: GUESS (medium)
+            BGSMaterialType* suppressedResult = (BGSMaterialType*)suppressor->race->bloodImpactMaterial;  // src: GUESS (medium)
             if (suppressedResult) return suppressedResult;
         }
     }

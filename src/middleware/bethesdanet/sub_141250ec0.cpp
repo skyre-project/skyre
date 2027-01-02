@@ -4,6 +4,7 @@
 // adds dt and four distances to the running totals, then drops head samples while the time window
 // (total - head.dt) exceeds the limit at +0x18 (keeping at least one sample).
 // NOTE: reads the LAST element before the push (index size-1) -- retail assumes the array is never empty.
+#include <math.h>
 #include <intrin.h>
 
 extern "C" char vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
@@ -42,7 +43,7 @@ struct AllocFunctor {  // BSTArrayAllocatorFunctor temp: dtor re-points to the b
     __forceinline ~AllocFunctor() { vtbl = vtbl_1417e1408; }
 };
 
-__forceinline float sq(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float sq(float x) { return sqrtf(x); }
 
 }  // namespace
 

@@ -1,6 +1,7 @@
 // TESRegionDataSound: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRegionDataSound.h
 #include "types/BGSSoundDescriptorForm.h"
+#include "types/BGSMusicType.h"
 #include "skd_ints.h"
 #include "types/MemoryManager.h"
 #include <new>
@@ -14,18 +15,6 @@
 #include <windows.h>
 #include <string.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140252c30_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140252c30_src {
-    unsigned char _pad_0[0x10];
-    void* music;  // 10  src: GUESS (low) (field of TESRegionDataSound)
-};
-static_assert(sizeof(Struct_140252c30_src) == 0x18, "Struct_140252c30_src layout");
-}
-
-// Opaque_140252c30_music: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140252c30_music;
 
 namespace {
 // Struct_140253450_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -269,7 +258,7 @@ void* TESRegionDataSound::Construct_140252c30(char* src /* src: GUESS (high) */)
     __assume(this != nullptr);
     // placement-new over dst, then copy source's music pointer (+0x10)
     TESRegionDataSound_140252c30* copy = new ((void*)this) TESRegionDataSound_140252c30(src);  // src: GUESS (medium)
-    Opaque_140252c30_music* music = (Opaque_140252c30_music*)((Struct_140252c30_src*)src)->music;  // src: GUESS (medium)
+    BGSMusicType* music = ((TESRegionDataSound*)src)->music;  // src: GUESS (medium)
     if (music != copy->sounds.unk10)
         copy->sounds.unk10 = music;
     return copy;  // src: GUESS (low)

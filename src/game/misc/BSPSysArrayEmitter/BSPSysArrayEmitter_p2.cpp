@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPSysArrayEmitter.cpp.
 #include "shared_empty_slots.h"
 #include "types/Struct_140fe0b60.h"
+#include "engine_views.h"
 #include "types/NiRefObject.h"
 #include "types/BSPSysArrayEmitter.h"
 #include <stdint.h>
@@ -11,15 +12,6 @@
 #include "types/NiObjectNET.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140fe0b60_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe0b60_newObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fe0b60_newObj) == 0xC, "Struct_140fe0b60_newObj layout");
-}
 
 // Opaque_140fe0b60_oldVal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe0b60_oldVal;
@@ -39,7 +31,6 @@ struct RefHold {
 }
 
 // sub_140fe0b60  name: BSPSysArrayEmitter::CopyMembers  // src: GUESS (confidence: high) (calls base-class copy first, then copies the refcounted pointer array at +0x88 with its count at +0x)
-// sub_140fe0b60: BSPSysArrayEmitter::CopyMembers
 void BSPSysArrayEmitter::CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* src: GUESS (low) */) {
     SKD_FN(140fe0b60);
     Struct_140fe0b60* dst /* src: GUESS (medium) */ = dst__p;
@@ -71,7 +62,7 @@ void BSPSysArrayEmitter::CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* sr
                         --dst->usedEntryCount;
                 }
             }
-            Struct_140fe0b60_newObj* newObj = (Struct_140fe0b60_newObj*)*(char**)(srcBase + byteOff);  // src: GUESS (medium) (refcounted object from source)
+            CountedObject* newObj = (CountedObject*)*(char**)(srcBase + byteOff);  // src: GUESS (medium) (refcounted object from source)
             char** slot = (char**)(dstBase + byteOff);  // src: GUESS (medium) (destination slot)
             NiRefObject* oldObj = (NiRefObject*)*slot;  // src: GUESS (medium) (object previously in slot)
             if (((char*)oldObj) != (char*)newObj) {

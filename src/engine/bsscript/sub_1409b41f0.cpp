@@ -1,14 +1,9 @@
 // name: BSScript::Internal::VirtualMachine::FindLockedBucketPair  // src: GUESS (confidence: low) (spin-locks self+0xA0, hashes key into bucket array, refcounts hit entry, copies two fixed strings ou)
 // sub_1409b41f0: locked hash-bucket lookup by id; refs match, writes two out-pointers, returns found flag
 #include "types/Struct_1409b40a0.h"
+#include "types/BSFixedString.h"
 #include <windows.h>
 #include <intrin.h>
-
-// Opaque_1409b41f0_outFirst: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b41f0_outFirst;
-
-// Opaque_1409b41f0_outSecond: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1409b41f0_outSecond;
 
 namespace {
 struct Struct_1409b41f0_bucket;
@@ -50,7 +45,7 @@ extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void ReleaseRefCountedObject_b90e0(void* p);  // 1409b90e0
 
-extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, unsigned key /* src: GUESS (medium) */, Opaque_1409b41f0_outFirst* outFirst /* src: GUESS (medium) */, Opaque_1409b41f0_outSecond* outSecond /* src: GUESS (medium) */) {
+extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, unsigned key /* src: GUESS (medium) */, BSFixedString* outFirst /* src: GUESS (medium) */, BSFixedString* outSecond /* src: GUESS (medium) */) {
     unsigned char found;  // src: GUESS (medium) (set when a live entry is found)
     char** srcA;  // src: GUESS (medium) (value written to outFirst)
     char** srcB;  // src: GUESS (medium) (value written to outSecond)
@@ -62,10 +57,10 @@ extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, 
 
     BSRecursiveLock_Lock(lock, 0);
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* table = (char*)self->unk98;  // src: GUESS (medium) (bucket array)
+    char* table = (char*)self->map.entries;  // src: GUESS (medium) (bucket array)
     if (table) {
-        bucket = &((Struct_1409b41f0_bucket*)table)[(unsigned long long)(hash & (self->unk7C - 1))];
-        for (atEnd = bucket->next == nullptr; !atEnd; atEnd = (char*)bucket == (char*)self->unk88) {
+        bucket = &((Struct_1409b41f0_bucket*)table)[(unsigned long long)(hash & (self->map.capacity - 1))];
+        for (atEnd = bucket->next == nullptr; !atEnd; atEnd = (char*)bucket == (char*)self->map.sentinel) {
             if (bucket->key == key) {
                 volatile long* refCount = (volatile long*)bucket->entry;  // src: GUESS (medium) (intrusive refcount)
                 if (refCount) {

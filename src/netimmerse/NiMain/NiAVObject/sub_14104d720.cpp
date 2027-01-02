@@ -17,17 +17,6 @@ struct Struct_14104d720_ctx {
 static_assert(sizeof(Struct_14104d720_ctx) == 0x10, "Struct_14104d720_ctx layout");
 }
 
-namespace {
-// Struct_14104d720_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14104d720_child {
-    unsigned char _pad_0[0x118];
-    long long children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_14104d720_child) == 0x128, "Struct_14104d720_child layout");
-}
 typedef void (*VisitFn)(unsigned long long, long long);
 
 extern "C" void sub_14104d720(NiNode* node /* src: GUESS (medium) */, Struct_14104d720_ctx* ctx /* src: GUESS (medium) */, VisitFn visit /* src: GUESS (medium) */) {
@@ -43,13 +32,13 @@ extern "C" void sub_14104d720(NiNode* node /* src: GUESS (medium) */, Struct_141
         visit(visitArg, (long long)ctx);
     if (ctx->isRecursive != 0) {
         // vtable slot 0x18 = NiAVObject_vtbl::AsNode; yields the node's child container
-        Struct_14104d720_child* child = (Struct_14104d720_child*)(long long)node->AsNode();  // src: GUESS (medium)
-        if (child != 0 && child->childCount != 0) {
+        NiNode* child = node->AsNode();  // src: GUESS (medium)
+        if (child != 0 && child->children.freeIdx != 0) {
             unsigned int childIndex = 0;  // loop counter over child array (src: GUESS (low))
             do {
-                sub_14104d720((NiNode*)(((long long**)child->children)[(unsigned long long)childIndex]), ctx, visit);  // src: GUESS (low)
+                sub_14104d720((NiNode*)(((long long**)child->children.data)[(unsigned long long)childIndex]), ctx, visit);  // src: GUESS (low)
                 ++childIndex;
-            } while (childIndex < child->childCount);
+            } while (childIndex < child->children.freeIdx);
         }
     }
 }

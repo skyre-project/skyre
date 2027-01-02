@@ -1,17 +1,8 @@
 // name: ImageLoader_DeleteRemovedEntries  // src: GUESS (confidence: medium) (under the lock deletes the entries of the array at +0x20 and frees it)
 // sub_140576bc0: locks array, releases and deletes all elements, then frees array buffer
 #include <stdint.h>
+#include "types/std__Ref_count_base.h"
 #include <intrin.h>
-
-namespace {
-// Struct_140576bc0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140576bc0_refObj {
-    unsigned long long vtbl;           // 00  src: GUESS (medium)
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140576bc0_refObj) == 0x10, "Struct_140576bc0_refObj layout");
-}
 
 namespace {
 // Struct_140576bc0_fnBox: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -96,12 +87,12 @@ extern "C" void sub_140576bc0(Struct_140576bc0_a1* list /* src: GUESS (medium) *
                 (*(void (**)(void*, bool))(*(uint64_t*)fnTarget + 0x20))(fnTarget, notInline);
                 fnBox->fnTarget = nullptr;
             }
-            Struct_140576bc0_refObj* refObj = (Struct_140576bc0_refObj*)item->refControl;
+            std__Ref_count_base* refObj = (std__Ref_count_base*)item->refControl;
             if (refObj) {
                 if (_InterlockedExchangeAdd((volatile long*)&refObj->useCount, -1) == 1) {
                     (*(void (**)(void*))(refObj->vtbl))(refObj);
                     if (_InterlockedExchangeAdd((volatile long*)&refObj->weakCount, -1) == 1) {
-                        (*(void (**)(void*))(refObj->vtbl + 0x8))(refObj);
+                        (*(void (**)(void*))((unsigned long long)refObj->vtbl + 0x8))(refObj);
                     }
                 }
             }

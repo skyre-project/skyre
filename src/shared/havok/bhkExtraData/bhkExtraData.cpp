@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/NiObject.h"
 #include "types/MemoryManager.h"
 #include "types/NiExtraData.h"
@@ -17,38 +18,9 @@
 #include <new>
 #include "skd_ints.h"
 
-namespace {
-// Struct_1410c1920_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410c1920_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c1920_obj) == 0xC, "Struct_1410c1920_obj layout");
-}
-
-namespace {
-// Struct_1410c1c10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410c1c10_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c1c10_obj) == 0x10, "Struct_1410c1c10_obj layout");
-}
-
 // Opaque_1410c1c10_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410c1c10_obj;
 
-namespace {
-// Struct_1410c1920_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410c1920_node {
-    unsigned char _pad_0[0x18];
-    void* items;                        // 18  src: GUESS (medium)
-    unsigned int capacity;                 // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-    unsigned count;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410c1920_node) == 0x30, "Struct_1410c1920_node layout");
-}
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -223,27 +195,27 @@ char* bhkExtraData::CreateClone(char* ctx /* src: GUESS (low) */) {
     TagRestore restoreTag = {tagSlot, savedTag};  // restores the tag on scope exit // src: GUESS (low)
     *tagSlot = MC_GB_EXTRADATA;
     bhkExtraData* mem = (bhkExtraData*)MemoryManager::Instance().Allocate(0x30, 0, false);  // src: GUESS (medium)
-    Struct_1410c1920_node* node = 0;  // src: GUESS (medium)
+    bhkExtraData* node = 0;  // src: GUESS (medium)
     if (mem)
-        node = (Struct_1410c1920_node*)mem->Construct();  // src: GUESS (low)
+        node = (bhkExtraData*)mem->Construct();  // src: GUESS (low)
     *tagSlot = MC_GB_EXTRADATA;
     NiExtraData_CopyMembers(this, (char*)node, ctx);  // src: GUESS (low)
     unsigned count = this->objects.size;  // src: GUESS (medium)
-    BSTArray_NiPointer_Resize((char*)&node->items, count);  // src: GUESS (low)
+    BSTArray_NiPointer_Resize((char*)&node->objects.data, count);  // src: GUESS (low)
     u64 off = 0;
     if (count) {
         do {
             char* item = *(char**)((char*)(*(void**)&this->objects) + off);  // src: GUESS (medium)
             if (item) {
-                Struct_1410c1920_obj* obj = (Struct_1410c1920_obj*)(*(void* (**)(void*, void*))(*(char**)item + 0xB8))(item, ctx);  // src: GUESS (low)
+                CountedObject* obj = (CountedObject*)(*(void* (**)(void*, void*))(*(char**)item + 0xB8))(item, ctx);  // src: GUESS (low)
                 if (obj) {
                     AllocFunctor allocator;  // src: GUESS (low)
                     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                    allocator.base = (char*)&node->items;
-                    unsigned allocIndex = BSTArrayBase_AddUninitialized(&node->count, &allocator, node->capacity, 8);  // src: GUESS (low)
+                    allocator.base = (char*)&node->objects.data;
+                    unsigned allocIndex = BSTArrayBase_AddUninitialized(&node->objects.size, &allocator, node->objects.capacity, 8);  // src: GUESS (low)
                     allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (allocIndex != 0xFFFFFFFFu) {
-                        ((void**)node->items)[allocIndex] = obj;
+                        ((void**)node->objects.data)[allocIndex] = obj;
                         _InterlockedIncrement((volatile long*)&obj->refCount);
                     }
                 }
@@ -284,7 +256,7 @@ __int64 bhkExtraData::LoadObjectsFromStream(NiStream* stream /* src: GUESS (high
             allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xFFFFFFFFu) {
                 ((void**)(*(void**)&this->objects))[index] = obj;
-                _InterlockedIncrement((volatile long*)((Struct_1410c1c10_obj*)obj)->refCount);
+                _InterlockedIncrement((volatile long*)&((CountedObject*)obj)->refCount);
             }
         }
         --count;
@@ -331,7 +303,6 @@ void bhkExtraData::SaveBinary_1410c1db0(NiStream* stream /* src: GUESS (high) */
 }
 
 // sub_1410c1f10  name: bhkExtraData::~bhkExtraData  // src: GUESS (confidence: high) (body is a destructor that releases refcounted array entries, clears the BSTArray, and resets the vta)
-// sub_1410c1f10: bhkExtraData destructor
 void bhkExtraData::Destruct() {
     SKD_FN(1410c1f10);
     ExtraData* self /* src: GUESS (high) */ = (ExtraData*)this;

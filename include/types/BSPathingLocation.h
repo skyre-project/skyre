@@ -7,6 +7,7 @@
 #include "skd.h"
 #include "types/_nested.h"
 
+struct BSNavmeshInfo;
 struct Struct_141208400;  // classhdr: method type
 struct Struct_1411b6b80;  // classhdr: method type
 struct FindTriangleForLocationFilterCheckDeltaZ;  // classhdr: method type
@@ -18,7 +19,7 @@ struct BSPathingLocation {
     SKD_METHOD void* SetLocationAndCell(int* arLocation /* name src: FO4_PDB */, void** aspCell /* name src: FO4_PDB */); // sub_1411b6cf0
     SKD_METHOD void* Construct_1411b65c0();             // sub_1411b65c0
     SKD_METHOD BSPathingLocation* Construct_1411b6600(const BSPathingLocation* src); // sub_1411b6600
-    SKD_METHOD BSPathingLocation* ctor(clib::NiPoint3* arLocation /* name src: FO4_PDB */, BSPathingCell** aspCell /* name src: FO4_PDB */); // sub_1411b6810
+    __declspec(noinline) BSPathingLocation* ctor(clib::NiPoint3* arLocation /* name src: FO4_PDB */, BSPathingCell** aspCell /* name src: FO4_PDB */); // sub_1411b6810
     SKD_METHOD char* Construct_1411b68b0(unsigned* srcData /* src: GUESS (medium) */, void* target__p); // sub_1411b68b0
     SKD_METHOD char* Construct_1411b6900(unsigned* src /* src: GUESS (medium) */, Struct_141208400* owner /* src: GUESS (medium) */, unsigned short handleFlags /* src: GUESS (low) */); // sub_1411b6900
     SKD_METHOD unsigned * Construct_1411b6950(unsigned *point /* src: GUESS (medium) */, void* context__p, long long worldspace /* src: GUESS (low) */); // sub_1411b6950
@@ -48,7 +49,7 @@ struct BSPathingLocation {
     // members: same offsets as in Fallout 4
     clib::NiPoint3 location;                  // 0  NiPoint3  // src: FO4_PDB (confidence: high) BSPathingLocation::Location (copied first by SetLocation)
     unsigned char _pad_C[0x4];
-    void* navMesh;                            // 10  // src: FO4_PDB (confidence: high) BSPathingLocation::pNavMesh (set by the constructors and SetNavMeshInfo)
+    BSNavmeshInfo* navMesh;                   // 10  // src: FO4_PDB (confidence: high) BSPathingLocation::pNavMesh (set by the constructors and SetNavMeshInfo)  // type src: FO4_PDB
     clib::BSTArray<void>* navMeshes;           // 18  // src: FO4_PDB (confidence: high) BSPathingLocation::pNavMeshes (candidate list walked by ResolveNavMeshInfo)
     BSPathingCell* pathingCell;               // 20  // src: FO4_PDB (confidence: high) BSPathingLocation::spCell (counted reference taken in SetLocationAndCell)
     uint16_t triangle;                        // 28  // src: FO4_PDB (confidence: high) BSPathingLocation::usTriangle (returned by GetNavMeshAndTriangle)

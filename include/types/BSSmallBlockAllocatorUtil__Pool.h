@@ -13,7 +13,8 @@ struct BSSmallBlockAllocatorUtil__Pool {
     SKD_METHOD unsigned long long* AddPage(unsigned long long* page /* src: GUESS (medium) */, unsigned long long* mem /* src: GUESS (medium) */); // sub_140ce9610
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x10];
+    unsigned char _pad_0[0x8];
+    void* currAlloc;                          // 08  src: FO4_PDB (confidence: medium) BSSmallBlockAllocatorUtil::Pool::pCurrAlloc
     unsigned int freeBlockCount;              // 10  src: GUESS (medium)
     unsigned int usedBlockCount;              // 14  src: GUESS (medium)
     unsigned int pageBytes;                   // 18  src: GUESS (medium)

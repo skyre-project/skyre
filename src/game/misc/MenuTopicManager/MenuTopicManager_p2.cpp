@@ -2,6 +2,7 @@
 // Layout: types/MenuTopicManager.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MenuTopicManager.cpp.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1405ef4c0.h"
 #include "types/Struct_1405eec80.h"
@@ -40,34 +41,9 @@ struct Struct_1405eec80_item {
 static_assert(sizeof(Struct_1405eec80_item) == 0x20, "Struct_1405eec80_item layout");
 }
 
-namespace {
-// Struct_1405ef4c0_lastSelectedDialogue: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405ef4c0_lastSelectedDialogue {
-    unsigned char _pad_0[0x18];
-    unsigned char responses[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ef4c0_lastSelectedDialogue) == 0x20, "Struct_1405ef4c0_lastSelectedDialogue layout");
-}
-
-namespace {
-// Struct_1405ef4c0_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405ef4c0_v9 {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1405ef4c0_v9) == 0x100, "Struct_1405ef4c0_v9 layout");
-}
 struct BGSStoryTeller;
 struct PlayerCharacter;
 
-namespace {
-// Struct_1405eec80_in: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405eec80_in {
-    long long item;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405eec80_in) == 0x10, "Struct_1405eec80_in layout");
-}
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" bool sub_1405f2710(void* l);
@@ -163,7 +139,7 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
             Struct_1405eec80* rec = l->menuTopic;  // src: GUESS (medium) owner record at head of list
             if (rec) {
                 if (!rec->unk48) {
-                    Struct_1405eec80_in* in = (Struct_1405eec80_in*)&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->responses);  // src: GUESS (medium) inner item list
+                    clib::BSSimpleList<void *>* in = (clib::BSSimpleList<void *>*)&(*(unsigned char(*)[8])((Struct_1405eec80_rec*)rec)->responses);  // src: GUESS (medium) inner item list
                     if (in) {
                         while (!sub_1405ecf20(in)) {
                             Struct_1405eec80_item* item = (Struct_1405eec80_item*)in->item;  // src: GUESS (medium) inner item (0x40 bytes)
@@ -174,8 +150,8 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
                             }
                             long long* nx = (long long*)in->next;  // src: GUESS (medium) next inner node
                             if (nx) {
-                                in->next = *(long long*)&((SpeechQueueNode*)nx)->next;
-                                in->item = *nx;
+                                in->next = (clib::BSSimpleList<void *> *)*(long long*)&((SpeechQueueNode*)nx)->next;
+                                in->item = (void *)*nx;
                                 *(long long*)&((SpeechQueueNode*)nx)->next = 0;
                                 BSSimpleList_Clear_ece80(nx);
                                 operator_delete_sized(nx, 0x10);
@@ -219,7 +195,7 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
     CsGuard cs((char*)&this->criticalSection);
     Ref prevSpeaker;
     Ref lastSpeakerRef;
-    Struct_1405ef4c0_v9* speakerActor;
+    Actor* speakerActor;
     bool started = false;
     unsigned lastSpeakerHandle, oldSpeakerHandle, speakerHandle;
     char tmp[8];
@@ -229,7 +205,7 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
     N16* topNode;
 
     BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (long long*)&prevSpeaker.p);
-    speakerActor = (Struct_1405ef4c0_v9*)((speakerRef && ((char*)speakerRef)[0x1a] == 0x3e) ? ((char*)speakerRef) : 0);
+    speakerActor = (Actor*)((speakerRef && ((char*)speakerRef)[0x1a] == 0x3e) ? ((char*)speakerRef) : 0);
     lastSpeakerHandle = MenuTopicManager_pInstance->lastSpeaker;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&lastSpeakerHandle, (long long*)&lastSpeakerRef.p);
     if (lastSpeakerRef.p) {
@@ -395,7 +371,7 @@ L97:
             }
             if (!flagCopy) {
                 g_MenuTopicManager_flag_2 = 1;
-                *(char**)&this->lastSelectedDialogue->topicRecord = (char*)((Struct_1405ef4c0_lastSelectedDialogue*)this->lastSelectedDialogue)->responses;
+                *(char**)&this->lastSelectedDialogue->topicRecord = (char*)&this->lastSelectedDialogue->unk18;
                 MenuTopicManager_AdvanceDialogue(this);
                 g_MenuTopicManager_flag_2 = flagCopy;
             }

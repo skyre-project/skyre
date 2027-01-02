@@ -1,6 +1,7 @@
 // BSDismemberSkinInstance: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSDismemberSkinInstance.h
 #include "types/DismemberPartitionEntry.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "ni_stream_binary.h"
 #include "types/NiBinaryStream.h"
 #include "types/MemoryManager.h"
@@ -15,6 +16,7 @@
 #include <new>
 #include "types/NiSkinPartition.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/NiSkinData.h"
 #include "free_global_block.h"
@@ -240,16 +242,6 @@ struct Struct_14021fe10_entry {
 };
 static_assert(sizeof(Struct_14021fe10_entry) == 0x8, "Struct_14021fe10_entry layout");
 }
-namespace {
-// Struct_140ef6a10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140ef6a10_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long mappedValue;           // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ef6a10_node) == 0x18, "Struct_140ef6a10_node layout");
-}
-
 // sub_140ef5e20  name: BSDismemberSkinInstance::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // Makes one BSDismemberSkinInstance.
 NiObject* BSDismemberSkinInstance::CreateClone(void* cloning__p /* src: GUESS (high) */) {
@@ -403,7 +395,6 @@ void BSDismemberSkinInstance::RenderImmediate(Opaque_140ef6970_context* context 
 }
 
 // sub_140ef6e20  name: BSDismemberSkinInstance::~BSDismemberSkinInstance  // src: GUESS (confidence: high) (resets vptr, frees partitions array via MemoryManager::Deallocate, zeroes fields, tail-calls base dt)
-// sub_140ef6e20: BSDismemberSkinInstance dtor body (vptr, free +0x90 if set, zero fields, tail-call base dtor)
 void* BSDismemberSkinInstance::Destruct() {
     SKD_FN(140ef6e20);
     (*(void**)this) = BSDismemberSkinInstance_vftable;
@@ -419,7 +410,7 @@ void* BSDismemberSkinInstance::Destruct() {
 }
 
 // sub_140ef6ea0  name: BSDismemberSkinInstance::~BSDismemberSkinInstance  // src: COMMONLIB (vtable slot 0x0: ~BSDismemberSkinInstance() override)
-// BSDismemberSkinInstance dtor (vtable reset, release +0x90 buffer, base dtor, optional delete)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 char* BSDismemberSkinInstance::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140ef6ea0);
     (*(void**)this) = BSDismemberSkinInstance_vftable;
@@ -464,21 +455,8 @@ long long BSDismemberSkinInstance::RemapBoneTable(NiSkinInstance* dst /* src: GU
     SKD_FN(140ef6a10);
     NiSkinInstance* self = (NiSkinInstance*)this;
     unsigned long long rootKey = (unsigned long long)self->rootParent;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, rootKey);
-    unsigned long long buckets = (unsigned long long)map->entries;  // src: GUESS (medium)
-    Struct_140ef6a10_node* node;  // src: GUESS (medium)
     unsigned long long rootValue;  // src: GUESS (medium)
-    if (buckets && (node = (Struct_140ef6a10_node*)(buckets + 0x18ULL * (hash & (unsigned)(map->capacity - 1))),
-                    *(unsigned long long*)&node->next)) {
-        while (node->key != rootKey) {
-            node = (Struct_140ef6a10_node*)node->next;
-            if ((char*)node == (char*)map->sentinel)
-                goto LABEL_5;
-        }
-        rootValue = node->mappedValue;
-    } else {
-    LABEL_5:
+    if (!hash_map::TableOf<uint64_t, uint64_t>(*map).Find(rootKey, rootValue)) {
         rootValue = (unsigned long long)self->rootParent;
     }
     *(unsigned long long*)&dst->rootParent = rootValue;
@@ -491,20 +469,8 @@ long long BSDismemberSkinInstance::RemapBoneTable(NiSkinInstance* dst /* src: GU
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
             unsigned long long boneKey = *(unsigned long long*)((char*)*(unsigned long long*)&self->bones + offset);  // src: GUESS (medium)
-            ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, boneKey);
-            unsigned long long buckets2 = (unsigned long long)map->entries;  // src: GUESS (medium)
-            Struct_140ef6a10_node* node2;  // src: GUESS (medium)
             unsigned long long boneValue;  // src: GUESS (medium)
-            if (buckets2 && (node2 = (Struct_140ef6a10_node*)(buckets2 + 0x18ULL * (hash & (unsigned)(map->capacity - 1))),
-                             *(unsigned long long*)&node2->next)) {
-                while (node2->key != boneKey) {
-                    node2 = (Struct_140ef6a10_node*)node2->next;
-                    if ((char*)node2 == (char*)map->sentinel)
-                        goto LABEL_12;
-                }
-                boneValue = node2->mappedValue;
-            } else {
-            LABEL_12:
+            if (!hash_map::TableOf<uint64_t, uint64_t>(*map).Find(boneKey, boneValue)) {
                 boneValue = *(unsigned long long*)((char*)*(unsigned long long*)&self->bones + offset);
             }
             *(unsigned long long*)((char*)*(unsigned long long*)&dst->bones + offset) = boneValue;

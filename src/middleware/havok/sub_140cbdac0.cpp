@@ -1,6 +1,7 @@
 // name: hkDataObjectToNative::CopyInfoOut::addAlloc  // src: FO4_PDB (order: between 140cbd1f0 and 140cbe460; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 100, here 100)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cbdac0: append (qword a2, int a3) 16-byte record to array at a1+0x10, growing via sub_140aa3780 when full; returns new count.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include "global_names.h"  // global names
 

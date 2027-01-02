@@ -8,14 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141578a30_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_141578a30_a0 {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-}
-
-namespace {
 // Struct_141578930_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141578930_params {
     unsigned char _pad_0[0x30];
@@ -62,7 +54,7 @@ void** BSShader::Destruct() {
     SKD_FN(141578a30);
     RefDrop g;  // src: GUESS (low) scope guard that drops the global refcount on exit
     (*(void**)this) = BSShader_vftable;
-    (((Struct_141578a30_a0*)this)->unk10) = BSShader_vftable_NiBoneMatrixSetterI;
+    *(void**)&static_cast<NiBoneMatrixSetterI&>(*this) = BSShader_vftable_NiBoneMatrixSetterI;
     this->__vftable_BSReloadShaderI_ = BSShader_vftable_BSReloadShaderI;
     Opaque_141578a30_child* child = (Opaque_141578a30_child*)this->fxpFilename;  // src: GUESS (low) owned sub-object at +0x88
     if (child)
@@ -70,7 +62,7 @@ void** BSShader::Destruct() {
     this->DeleteShaders();
     BSShader_ReleaseEntryList((char*)SCATTER_BODY(&this->pixelShaders));
     sub_1415795e0((char*)SCATTER_BODY(&this->vertexShaders));
-    (((Struct_141578a30_a0*)this)->unk10) = NiBoneMatrixSetterI_vftable;
+    *(void**)&static_cast<NiBoneMatrixSetterI&>(*this) = NiBoneMatrixSetterI_vftable;
     (*(void**)this) = NiRefObject_vftable;
     return (void**)NiRefObject_vftable;
 }

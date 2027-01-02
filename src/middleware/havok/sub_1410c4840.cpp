@@ -11,15 +11,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1410c4840_curShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410c4840_curShape {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (low) (field of hkpConvexVerticesShape)
-};
-static_assert(sizeof(Struct_1410c4840_curShape) == 0x24, "Struct_1410c4840_curShape layout");
-}
-
-namespace {
 struct RefObj {
     void** vftable;
 };
@@ -65,7 +56,7 @@ extern "C" void hkgpConvexHull_fetchPositions(char* a1, int a2, char* a3);  // 1
 
 extern "C" char* sub_1410c4840(hkpConvexVerticesShape* shape /* src: GUESS (low) */, float planeOffset /* src: GUESS (medium) */, char optimize /* src: GUESS (low) */) {
     int idx = 0;
-    Struct_1410c4840_curShape* curShape = (Struct_1410c4840_curShape*)shape;
+    hkpConvexVerticesShape* curShape = shape;
     char outByte;
 
     if (optimize) {
@@ -171,7 +162,7 @@ extern "C" char* sub_1410c4840(hkpConvexVerticesShape* shape /* src: GUESS (low)
         do {
             __m128 plane = *(__m128*)((char*)planes->data + offset);
             char* prevShape = (char*)curShape;
-            curShape = (Struct_1410c4840_curShape*)ClipConvexVerticesShape((char*)curShape, &plane, planeOffset, tol);
+            curShape = (hkpConvexVerticesShape*)ClipConvexVerticesShape((char*)curShape, &plane, planeOffset, tol);
             hkReferencedObject_RemoveReference((RefObj*)prevShape);
             if (!curShape) {
                 return nullptr;

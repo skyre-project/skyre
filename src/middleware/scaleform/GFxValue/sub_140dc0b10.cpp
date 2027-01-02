@@ -2,29 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dc0b10: builds a 0x20-stride record on stack, calls vtable slot 0x50, releases refs, pops v8 entries from a2 stack.
 #include "types/GASEnvironment.h"
+#include "types/GRefCountBaseGC_323.h"
 #include "types/GASObjectInterface.h"
 #include "types/GASFunctionRef.h"
 #include "global_names.h"
-
-namespace {
-// Struct_140dc0b10_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc0b10_v15 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dc0b10_v15) == 0x18, "Struct_140dc0b10_v15 layout");
-}
-
-namespace {
-// Struct_140dc0b10_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc0b10_v17 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140dc0b10_v17) == 0x18, "Struct_140dc0b10_v17 layout");
-}
 
 namespace {
 // Struct_140dc0b10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -87,11 +68,11 @@ extern "C" void sub_140dc0b10(Struct_140dc0b10_a1* self, GASEnvironment* environ
         g.vt = GASFnCall_vftable;
         unsigned char flag = g.flag;
         if ((g.flag & 2) == 0) {
-            Struct_140dc0b10_v15* lo = (Struct_140dc0b10_v15*)g.lo;
+            GRefCountBaseGC_323* lo = (GRefCountBaseGC_323*)g.lo;
             if (lo) {
-                int unk10 = lo->refCount;
+                int unk10 = lo->RefCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    lo->refCount = unk10 - 1;
+                    lo->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)lo);
                     flag = g.flag;
                 }
@@ -99,11 +80,11 @@ extern "C" void sub_140dc0b10(Struct_140dc0b10_a1* self, GASEnvironment* environ
         }
         g.lo = 0;
         if ((flag & 1) == 0) {
-            Struct_140dc0b10_v17* hi = (Struct_140dc0b10_v17*)g.hi;
+            GRefCountBaseGC_323* hi = (GRefCountBaseGC_323*)g.hi;
             if (hi) {
-                int unk10 = hi->refCount;
+                int unk10 = hi->RefCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    hi->refCount = unk10 - 1;
+                    hi->RefCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)hi);
                 }
             }

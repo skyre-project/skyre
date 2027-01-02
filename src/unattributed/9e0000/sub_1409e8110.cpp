@@ -2,6 +2,7 @@
 // sub_1409e8110: hash-set lookup of a[0x14] keys followed by an entry-array scan with type checks; returns bool.
 #include "types/BGSListForm.h"
 #include "types/TESForm.h"
+#include "types/_nested.h"
 struct TESForm;
 
 namespace {
@@ -41,12 +42,8 @@ static_assert(sizeof(Struct_1409e8110_entry2) == 0x10, "Struct_1409e8110_entry2 
 namespace {
 // Struct_1409e8110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409e8110_self {
-    unsigned char _pad_0[0x14];
-    unsigned int capacity;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x8];
-    void* sentinel;  // 20  src: GUESS (medium)
-    unsigned char _pad_28[0x8];
-    void* bucket;  // 30  src: GUESS (low)
+    unsigned char _pad_0[0x8];          // 00
+    clib::BSTScatterTable map;          // 08
     unsigned char _pad_38[0xC];
     unsigned int entryCapacity;  // 44  src: GUESS (medium)
     unsigned char _pad_48[0x18];
@@ -82,13 +79,13 @@ extern "C" char sub_1409e8110(Struct_1409e8110_self* self /* src: GUESS (medium)
     }
     formID1 = keyForm->formID;
     BSCRC32_CRC_4Bytes(&hash, formID1);
-    bucket = (char*)self->bucket;
+    bucket = (char*)self->map.entries;
     if (bucket) {
-        entry = &((Struct_1409e8110_entry*)bucket)[(unsigned long long)(hash & (self->capacity - 1))];
+        entry = &((Struct_1409e8110_entry*)bucket)[(unsigned long long)(hash & (self->map.capacity - 1))];
         if (entry->next) {
             while (entry->key != formID1) {
                 entry = entry->next;
-                if ((char*)entry == (char*)self->sentinel)
+                if ((char*)entry == (char*)self->map.sentinel)
                     goto LABEL_8;
             }
             return 1;
@@ -101,13 +98,13 @@ LABEL_8:
 LABEL_9:
     formID2 = altForm->formID;
     BSCRC32_CRC_4Bytes(&hash, formID2);
-    bucket2 = (char*)self->bucket;
+    bucket2 = (char*)self->map.entries;
     if (bucket2) {
-        entry2 = &((Struct_1409e8110_entry2*)bucket2)[(unsigned long long)(hash & (self->capacity - 1))];
+        entry2 = &((Struct_1409e8110_entry2*)bucket2)[(unsigned long long)(hash & (self->map.capacity - 1))];
         if (entry2->next) {
             while (entry2->key != formID2) {
                 entry2 = entry2->next;
-                if ((char*)entry2 == (char*)self->sentinel)
+                if ((char*)entry2 == (char*)self->map.sentinel)
                     goto LABEL_13;
             }
             return 1;

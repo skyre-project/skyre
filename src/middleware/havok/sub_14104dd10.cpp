@@ -16,10 +16,10 @@ extern "C" void sub_14104dd10(char* colObj /* src: GUESS (high) */, Struct_14104
     if (colObj) {
         char* v = (*(char* (**)(void*))(*(char**)colObj + 0x98))(colObj);
         if (v) {
-            if (visitData->isAdding != 0)
-                bhkBlendCollisionObject_AddRef(v);
-            else
+            if (visitData->isAdding == 0)
                 sub_14108d760(v);
+            else
+                bhkBlendCollisionObject_AddRef(v);
         }
     }
 }

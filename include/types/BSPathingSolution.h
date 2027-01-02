@@ -22,7 +22,7 @@ struct BSPathingSolution {
     SKD_METHOD void* FindClosestPointOnPathXY(void* queryArg__p, float threshold /* src: GUESS (low) */, void* extraArg4__p, void* extraArg5__p); // sub_1411d9050
     SKD_METHOD unsigned ComputeApproxLocationForDistance(float afCurrentParameter /* name src: FO4_PDB */, float afDistanceTraveled /* name src: FO4_PDB */, float* arfNewParameter /* name src: FO4_PDB */, int* arRetPoint /* name src: FO4_PDB */); // sub_1411d9670
     SKD_METHOD void ClearCurrentDetailedPath();         // sub_140502b10
-    SKD_METHOD Struct_1404f9830* Construct_1411d7270(); // sub_1411d7270
+    __declspec(noinline) Struct_1404f9830* Construct_1411d7270(); // sub_1411d7270
     SKD_METHOD void Destruct_1411d7300();               // sub_1411d7300
     SKD_METHOD void Write(PathingStreamSaveGame* vis /* src: GUESS (medium) */); // sub_1411d7720
     SKD_METHOD int GetType();                           // sub_1411d78b0
@@ -46,7 +46,8 @@ struct BSPathingSolution {
     __declspec(noinline) long long CopyTo(void* dst__p);          // sub_1411d9f40
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x8];
+    uint32_t refCount;                        // 00  src: FO4_PDB (confidence: medium) BSPathingSolution::uiRefCount
+    unsigned char _pad_4[0x4];
     int32_t virtualNodeCapacity;             // 08  // src: GUESS (confidence: medium) (its sign bit selects inline or heap storage of the virtual node array)
     unsigned char _pad_C[0x4];
     void* virtualNodes;                      // 10  // src: GUESS (confidence: medium) (0x38-byte virtual pathing nodes, stored inline here or behind this pointer)

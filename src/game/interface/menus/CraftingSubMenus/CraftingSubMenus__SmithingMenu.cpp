@@ -1,6 +1,7 @@
 // CraftingSubMenus__SmithingMenu: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CraftingSubMenus__SmithingMenu.h
 #include "types/TESObjectREFR.h"
+#include "types/TESForm.h"
 #include "types/InventoryChanges.h"
 #include "types/BSHandleRefObject.h"
 #include "types/FxDelegateHandler__CallbackProcessor.h"
@@ -16,6 +17,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/UserEvents.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/ExtraDataList.h"
 #include "types/NiRefObject.h"
@@ -39,15 +41,6 @@ struct Struct_14091b680_subObj {
     unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091b680_subObj) == 0x18, "Struct_14091b680_subObj layout");
-}
-
-namespace {
-// Struct_14091b680_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14091b680_self_2 {
-    unsigned char _pad_0[0x124];
-    unsigned char unk124[0x4];  // 124  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14091b680_self_2) == 0x128, "Struct_14091b680_self_2 layout");
 }
 
 namespace {
@@ -313,14 +306,6 @@ struct Entry {
 
 }
 namespace {
-// Struct_140925f70_self: the part of an object this function uses; src: SHAPE (a view, used as CraftingSubMenus::SmithingMenu by the code it comes from or goes to, field names from there)
-struct Struct_140925f70_self {
-    unsigned char _pad_0[0x100];
-    unsigned char recipes[0x8];  // 100  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140925f70_self) == 0x108, "Struct_140925f70_self layout");
-}
-namespace {
 // Struct_140925f70_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140925f70_h {
     unsigned char _pad_0[0x8];
@@ -382,25 +367,6 @@ struct Arr {
     unsigned size;
 };
 
-}
-namespace {
-// Struct_1409217e0_a1: the part of an object this function uses; src: SHAPE (a view, used as CraftingSubMenus::SmithingMenu by the code it comes from or goes to, field names from there)
-struct Struct_1409217e0_a1 {
-    unsigned char _pad_0[0x100];
-    unsigned char recipes[0x8];  // 100  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409217e0_a1) == 0x108, "Struct_1409217e0_a1 layout");
-}
-namespace {
-// Struct_1409217e0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409217e0_form {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-    unsigned char _pad_18[0x2];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x1];
-};
-static_assert(sizeof(Struct_1409217e0_form) == 0x1C, "Struct_1409217e0_form layout");
 }
 namespace {
 // Struct_1409217e0_f2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -528,7 +494,7 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
     BSTArrayHeapAllocator_ctor((char*)subObj);
     BSTArrayBase_ctor((char*)&subObj->count);
 
-    *(uint64_t*)((Struct_14091b680_self_2*)self)->unk124 = 0;
+    *(uint64_t*)&((CraftingSubMenus__SmithingMenu*)self)->recipesByItemFormID.capacity = 0;
     this->recipesByItemFormID.good = 0;
     this->recipesByItemFormID.sentinel = g_CraftingSubMenus_SmithingMenu_ctor_data;
     this->recipesByItemFormID.entries = nullptr;
@@ -560,7 +526,6 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
 }
 
 // sub_14091c630  name: SmithingMenu::~SmithingMenu  // src: GUESS (confidence: medium) (dtor body, resets vtables, releases members, tail-calls base dtor)
-// SmithingMenu dtor body: reset vtables, release members, tail-call base dtor (sub_14091c1f0).
 void* CraftingSubMenus__SmithingMenu::Destruct_14091c630() {
     SKD_FN(14091c630);
     *(void**)this = CraftingSubMenus_SmithingMenu_vftable;
@@ -586,7 +551,6 @@ void* CraftingSubMenus__SmithingMenu::Destruct_14091c630() {
 }
 
 // sub_14091daa0  name: CraftingSubMenus::SmithingMenu::`scalar deleting destructor'  // src: LE_MAP (??_GSmithingMenu@CraftingSubMenus@@UAEPAXI@Z, matched by vtable slot 0x0 of CraftingSubMenus::SmithingMenu)
-// SmithingMenu-style object ctor/teardown: sets vtables, releases members, conditional free (sub_14091daa0)
 CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::Destruct_14091daa0(unsigned char flags /* src: GUESS (medium) */) {
     SKD_FN(14091daa0);
     CraftingSubMenus__SmithingMenu* self /* src: GUESS (high) */ = this;
@@ -826,7 +790,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
 void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (medium) */) {
     SKD_FN(140925f70);
     CraftingSubMenus__SmithingMenu* self = this;
-    Arr* arr = (Arr*)((Struct_140925f70_self*)self)->recipes;  // src: GUESS (medium) (entry array at +0x100)
+    Arr* arr = (Arr*)&self->recipes;  // src: GUESS (medium) (entry array at +0x100)
     unsigned cur = (*(uint32_t*)&self->selectedIndex);  // src: GUESS (medium) (currently selected index)
     if (cur < arr->size)
         arr->data[(size_t)cur * 0x30 + 0x2a] = 0;  // clear the flag on the previously selected entry
@@ -871,7 +835,7 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
 void CraftingSubMenus__SmithingMenu::RefreshItemList() {
     SKD_FN(1409217e0);
     CraftingSubMenus__SmithingMenu* menu = this;
-    Struct_1409217e0* arr = (Struct_1409217e0*)((Struct_1409217e0_a1*)menu)->recipes;
+    Struct_1409217e0* arr = (Struct_1409217e0*)&menu->recipes;
     char** data = (char**)arr->entries;
     if (data) {
         unsigned int count = arr->entryCount;
@@ -899,31 +863,17 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         if (!entry)
             continue;
 
-        Struct_1409217e0_form* form = (Struct_1409217e0_form*)*entry;
+        TESForm* form = (TESForm*)*entry;
         if ((unsigned int)form->formType != menu->smithingType)
             goto destroy_entry;
 
         char* found = nullptr;
-        unsigned int formId = form->formId;
-        unsigned int hash1;
-        BSCRC32_CRC_4Bytes(&hash1, formId);
-
-        ScatterNode* table = (ScatterNode*)menu->recipesByItemFormID.entries;
-        if (table) {
-            ScatterNode* node = &table[hash1 & (menu->recipesByItemFormID.capacity - 1)];
-            if (node->next != nullptr) {
-                while (true) {
-                    if (node->key == formId) {
-                        found = node->val;
-                        if (found)
-                            goto found_label;
-                        break;
-                    }
-                    node = node->next;
-                    if (node == menu->recipesByItemFormID.sentinel)
-                        break;
-                }
-            }
+        unsigned int formId = form->formID;
+        char* value;
+        if (hash_map::TableOf<uint32_t, char*>(menu->recipesByItemFormID).GetAt(formId, value)) {
+            found = value;
+            if (found)
+                goto found_label;
         }
 
         {

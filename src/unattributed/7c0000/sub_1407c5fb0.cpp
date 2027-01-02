@@ -1,18 +1,10 @@
 // name: BSTArray_AppendAllAddRef  // src: GUESS (confidence: medium) (reserves dst capacity, copies each src element, interlocked-increments each copied element's refcoun)
 // BSTArray append-with-addref: reserve capacity in a2 for a1's elements, then copy and IncRef each.
 #include "types/_nested.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1407c5fb0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407c5fb0_elem {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407c5fb0_elem) == 0x10, "Struct_1407c5fb0_elem layout");
-}
 
 namespace {
 // Struct_1407c5fb0_dstSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -70,7 +62,7 @@ extern "C" char sub_1407c5fb0(clib::BSTArray<void>* src /* src: GUESS (medium) *
                 dstSlot->heldRef = *srcIt;
                 Opaque_1407c5fb0_elem* elem = (Opaque_1407c5fb0_elem*)*srcIt;  // src: GUESS (medium)
                 if (elem)
-                    _InterlockedIncrement((volatile long*)((Struct_1407c5fb0_elem*)elem)->refCount);  // IncRef the copied element
+                    _InterlockedIncrement((volatile long*)&((CountedObject*)elem)->refCount);  // IncRef the copied element
                 dstSlot->heldRef = elem;
             }
         }

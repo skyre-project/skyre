@@ -1,6 +1,7 @@
 // name: hkLs_toiCheckFinalValidityOfCriticalConstraints  // src: HAVOK_SDK (between matched neighbours of the same object 0.793, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkBool hkLs_toiCheckFinalValidityOfCriticalConstraints(hkpConstraintSolverResources &,hkArray<hkpConstraintSchemaInfo,hkContainerHeapAllocator> const &,hkpProcessCollisionInput &,hkArray<hkpToiResourceMgr::ConstraintViolationInfo,hkContainerHeapAllocator> *))
 // sub_1410d9310: filter type-5 entries via sub_141106e90/sub_1410d8a10 and append 24-byte records
 #include "types/hkpConstraintData.h"
+#include "types/hkpConstraintInstance.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/Struct_140b89660.h"
 #include <stdint.h>
@@ -27,15 +28,6 @@ namespace {
 struct Struct_1410d9310_unk40_el {
     unsigned char contactPoint[0x20];  // 00  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_1410d9310_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d9310_unk00 {
-    unsigned char _pad_0[0x18];
-    void* constraintData;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d9310_unk00) == 0x20, "Struct_1410d9310_unk00 layout");
 }
 
 namespace {
@@ -129,10 +121,10 @@ extern "C" char* sub_1410d9310(char* outFlag /* src: GUESS (medium) */, Struct_1
                     int64_t slot = curIdx * 3;
                     data[slot] = (uint64_t)elem->unk00;
 
-                    hkpConstraintData* subObj = (hkpConstraintData*)((Struct_1410d9310_unk00*)elem->unk00)->constraintData;
+                    hkpConstraintData* subObj = (hkpConstraintData*)((hkpConstraintInstance*)elem->unk00)->data;
                     unsigned int type = subObj->getType();
                     if (type == 0xB) {
-                        Struct_1410d9310_subObj2* subObj2 = (Struct_1410d9310_subObj2*)*(char**)&((Struct_1410d9310_unk00*)elem->unk00)->constraintData;
+                        Struct_1410d9310_subObj2* subObj2 = (Struct_1410d9310_subObj2*)*(char**)&((hkpConstraintInstance*)elem->unk00)->data;
                         int64_t idx64 = idx;
                         data[slot + 1] = (uint64_t)((char*)&((Struct_1410d9310_unk40_el*)((Struct_1410d9310_unk40_h*)subObj2->hdr)->contactPoints)[idx64]);
                         Struct_1410d9310_hdr* hdr = subObj2->hdr;

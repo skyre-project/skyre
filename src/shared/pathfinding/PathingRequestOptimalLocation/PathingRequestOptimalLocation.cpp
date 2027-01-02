@@ -20,7 +20,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1418e0018[];
 
 // sub_1404f8b70  name: PathingRequestOptimalLocation::PathingRequestOptimalLocation  // src: LE_MAP (??0PathingRequestOptimalLocation@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1404f8b70: PathingRequestOptimalLocation ctor (base ctor, vptr, four float fields); returns this
 PathingRequestOptimalLocation* PathingRequestOptimalLocation::Construct_1404f8b70() {
     SKD_FN(1404f8b70);
     this->Construct_1404e3260();

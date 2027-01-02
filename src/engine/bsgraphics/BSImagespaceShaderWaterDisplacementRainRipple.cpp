@@ -4,7 +4,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141509910  name: BSImagespaceShaderWaterDisplacementRainRipple::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderWaterDisplacementRainRipple::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141509910: deleting-dtor shape; base teardown, optional sized free (0x1a8) when flag bit0 set, returns this.
+// sub_141509910: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderWaterDisplacementRainRipple* BSImagespaceShaderWaterDisplacementRainRipple::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141509910);
     this->Destruct_1415647f0();

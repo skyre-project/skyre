@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureFollowExecState.cpp.
 #include "mem_context.h"
 #include "types/DetectionState.h"
+#include "types/BGSProcessParams.h"
 #include "types/IMovementParameters.h"
 #include "types/MovementControllerNPC.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -58,15 +59,6 @@ struct Struct_1404703c0_this {
 static_assert(sizeof(Struct_1404703c0_this) == 0x41, "Struct_1404703c0_this layout");
 }
 
-namespace {
-// Struct_1404703c0_unk00_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1404703c0_unk00_v {
-    unsigned char _pad_0[0x20];
-    signed char hasFailed;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404703c0_unk00_v) == 0x21, "Struct_1404703c0_unk00_v layout");
-}
-
 extern "C" unsigned int AIProcess_SetFollowTarget(char* a, char* b);  // 1406e9790
 extern "C" float Calendar_GetHour(char* a);  // 140645fe0
 extern "C" char* DAT_1421a05d0;
@@ -88,37 +80,9 @@ struct Struct_1404703c0_DAT_14209fe58 {
 };
 static_assert(sizeof(Struct_1404703c0_DAT_14209fe58) == 0xC, "Struct_1404703c0_DAT_14209fe58 layout");
 }
-namespace {
-// Struct_1404703c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404703c0_unk00 {
-    unsigned char _pad_0[0x30];
-    float frameDelta;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404703c0_unk00) == 0x34, "Struct_1404703c0_unk00 layout");
-}
-namespace {
-// Struct_1404703c0_R: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404703c0_R {
-    unsigned char _pad_0[0x48];
-    float goalAngle;  // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x8];
-    unsigned int angleTolerance;  // 54  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404703c0_R) == 0x58, "Struct_1404703c0_R layout");
-}
-namespace {
-// Struct_1404703c0_tact: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404703c0_tact {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1404703c0_tact) == 0x18, "Struct_1404703c0_tact layout");
-}
 struct BGSStoryTeller;
 struct Pathing;
 struct PlayerCharacter;
-// Opaque_1404703c0_lr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404703c0_lr;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431df300[];
 extern "C" char DAT_143254a78[];
@@ -368,10 +332,10 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
         {
             unsigned th;  // rbp+0xc0
             unsigned* hp = ExtraDataList_GetContainerReferenceHandle(&tgt->extraList, &th);
-            Opaque_1404703c0_lr* lr = 0;  // rbp+0x88
+            Actor* lr = 0;  // rbp+0x88
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, (char**)&lr);
             if (((tgt->formFlags >> 5) & 1) && !lr) {
-                ((Struct_1404703c0_unk00_v*)ctx->params)->hasFailed = 1;
+                ctx->params->packageDone = 1;
                 if (hasF)
                     BGSProcessContext_SetNodeFailed((char**)ctx);
                 refRelease((char*)lr);
@@ -472,13 +436,13 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
             }
 
             float rad = AiFormulas_GetFollowRadiusFudgeForMultipleFollowers(actor, (char*)ta);
-            float sd = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist)));  // xmm12, rbp-0x70
+            float sd = sqrtf(dist);  // xmm12, rbp-0x70
             float inner = rad + this->followRadiusMin;  // xmm9
             float outer = rad + this->followRadiusMax;  // xmm14, rbp+0x78
             float near7 = (sd - inner) * 0.5f;  // xmm7
             float mid = (outer + inner) * 0.5f;  // xmm11, rsp+0x6c
             char* mover = 0;  // rbp-0x20
-            Actor* who = (Actor*)actor;  // rsp+0x58
+            Actor* who = actor;  // rsp+0x58
             if (actor->GetMount(&mover))
                 who = (Actor*)mover;
             char* tact = *typeP == 0x3e ? (char*)tgt : 0;  // rbp-0x60
@@ -533,7 +497,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                 float spd = 0.0f;  // xmm8
                 const float quarterPi = 0.785398185f;  // xmm15 (0x141839e64)
                 if (this->request) {
-                    if (Actor_IsWaitingOnPath((Actor*)who) || (((Actor*)who)->IsPathing() && !Actor_GetHadTimeToFindPathErrors((char*)who))) {
+                    if (Actor_IsWaitingOnPath(who) || (who->IsPathing() && !Actor_GetHadTimeToFindPathErrors((char*)who))) {
                         needPath = 0;
                     } else {
                         Tmp30 targetLocation;  // rbp+0xe8
@@ -579,11 +543,11 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                 }
 
                 // retail +0xb86
-                if (!(!((Actor*)who)->IsMoving() && !(dist > outer * outer) && !follow) && (flag70 || needPath)) {
+                if (!(!who->IsMoving() && !(dist > outer * outer) && !follow) && (flag70 || needPath)) {
                     if (this->needLOS[0]) {
                         float g = ((Struct_1404703c0_DAT_14209fe58*)Setting_fAIPursueDistanceLineOfSight)->settingValue;
                         if (dist > g * g && ta && !actor->RequestLOS(ta, 3)) {
-                            float t = ((Struct_1404703c0_unk00*)ctx->params)->frameDelta + *(float*)&this->pursueTimer;
+                            float t = ctx->params->seconds + *(float*)&this->pursueTimer;
                             *(float*)&this->pursueTimer = t;
                             if (t >= 30.0f) {
                                 BGSProcessContext_SetNodeFailed((char**)ctx);
@@ -668,12 +632,12 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                             V3 s = {0, 0, 0};  // rbp+0x28
                                             IMovementState_GetDirectionAngles(tact + 0xc0, &s.x);
                                             ((BSPathingRequest*)R)->goal.location.clientData = (((BSPathingRequest*)R)->goal.location.clientData & 0xf7) | 4;
-                                            ((Struct_1404703c0_R*)R)->goalAngle = s.z;
-                                            ((Struct_1404703c0_R*)R)->angleTolerance = 0x3f490fdb;
+                                            ((PathingRequest*)R)->goal.targetPoint.x = s.z;
+                                            ((PathingRequest*)R)->goal.targetAngleTolerance = 0.7853982f;
                                         } else {
                                             BSPathingGoal_SetPointToFace((char*)&((BSPathingRequest*)R)->goal, tact + 0x54, quarterPi, true);
                                         }
-                                        e = ((Struct_1404703c0_tact*)tact)->formID;
+                                        e = ((Actor*)tact)->formID;
                                     }
                                     BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(R, e);
                                     char cl = (tact && ((Actor*)tact)->IsMoving()) ? 1 : 2;
@@ -715,12 +679,12 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                     V3 s = {0, 0, 0};  // rbp+0x48
                                     IMovementState_GetDirectionAngles(tact + 0xc0, &s.x);
                                     ((BSPathingRequest*)R)->goal.location.clientData = (((BSPathingRequest*)R)->goal.location.clientData & 0xf7) | 4;
-                                    ((Struct_1404703c0_R*)R)->goalAngle = s.z;
-                                    ((Struct_1404703c0_R*)R)->angleTolerance = 0x3f490fdb;
+                                    ((PathingRequest*)R)->goal.targetPoint.x = s.z;
+                                    ((PathingRequest*)R)->goal.targetAngleTolerance = 0.7853982f;
                                 } else {
                                     BSPathingGoal_SetPointToFace((char*)&((BSPathingRequest*)R)->goal, tact + 0x54, quarterPi, true);
                                 }
-                                BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(R, ((Struct_1404703c0_tact*)tact)->formID);
+                                BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(R, ((Actor*)tact)->formID);
                                 if (((Actor*)tact)->IsMoving())
                                     cl = 1;
                             }
@@ -744,7 +708,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                 if (!Actor_IsPathingComplete(actor)) {
                     unsigned fl = ActorState_DoGetMoveMode((char*)&static_cast<ActorState&>(*who));
                     if (tact) {
-                        fl = ((Actor*)who)->ModifyMoveModeForFollow((Actor*)tact, (unsigned short)fl, mid, dist);
+                        fl = who->ModifyMoveModeForFollow((Actor*)tact, (unsigned short)fl, mid, dist);
                         ActorState_DoSetMoveMode((char*)&static_cast<ActorState&>(*who), fl);
                     }
                     char isRunning = (fl >> 7) & 1;
@@ -790,7 +754,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                         slow = 0;
                     }
                     Actor* ctl = 0;  // rbp-0x28
-                    Actor_GetCurrentPathingRequest((Actor*)who, (char**)&ctl);
+                    Actor_GetCurrentPathingRequest(who, (char**)&ctl);
                     if (ctl) {
                         AIProcess* mp = ctl->currentProcess;  // rbp-0x78
                         if (mp)
@@ -898,7 +862,6 @@ static_assert(sizeof(Struct_14046f7f0_p) == 0x41, "Struct_14046f7f0_p layout");
 }
 
 // sub_14046f7f0  name: BGSProcedureFollowExecState::BGSProcedureFollowExecState  // src: GUESS (confidence: high) (Sets vtable 0x1418cc488 and zero-inits fields; the header comment names it as the ctor)
-// sub_14046f7f0: ctor for BGSProcedureFollowExecState (vtable 0x1418cc488).
 BGSProcedureFollowExecState* BGSProcedureFollowExecState::Construct_14046f7f0() {
     SKD_FN(14046f7f0);
     BGSProcedureFollowExecState* self = (BGSProcedureFollowExecState*)this;

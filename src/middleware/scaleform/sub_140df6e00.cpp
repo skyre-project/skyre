@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140df6e00: search a4's child list for a matching entry (name/flags); on hit call sub_140d80f00, else lazily create/refresh *a3 via vtable allocator.
 #include "types/GFxFontData.h"
+#include "types/GFxResourceBindData.h"
 #include "types/GFxLoadStates.h"
 #include <windows.h>
 #include <stdint.h>
@@ -66,15 +67,6 @@ static_assert(sizeof(Struct_140df6e00_v11) == 0x20, "Struct_140df6e00_v11 layout
 }
 
 namespace {
-// Struct_140df6e00_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140df6e00_a3 {
-    void* fontResource;                        // 00  src: GUESS (low)
-    void* resourceKey;                        // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140df6e00_a3) == 0x10, "Struct_140df6e00_a3 layout");
-}
-
-namespace {
 // Struct_140df6e00_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df6e00_v12 {
     Struct_140df6e00_unk00* vtbl;  // 00  src: GUESS (medium)
@@ -90,7 +82,7 @@ extern "C" void GString_CompareNoCase();  // 140cfe2f0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medium) */, Struct_140df6e00_a3* pbindData /* src: GUESS (medium) */, GFxLoadStates* plp /* src: GUESS (medium) */, void* pbindHeap /* src: GUESS (medium) */) {
+extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medium) */, GFxResourceBindData* pbindData /* src: GUESS (medium) */, GFxLoadStates* plp /* src: GUESS (medium) */, void* pbindHeap /* src: GUESS (medium) */) {
     unsigned int index = 0;
     (void)self;
     if (plp->substituteFontMovieCount) {
@@ -124,16 +116,16 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
         if (!b && ((void* (*)(void*))hdata->vtbl->vfF)(hdata))
             *(unsigned int*)&hdata->Flags |= 0x40u;
     }
-    if (pbindData->fontResource == 0) {
+    if (pbindData->pResource == 0) {
         void* resourceMemory = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)pbindHeap + 0x50))(pbindHeap, 0x58u, 0u);
         void* fontResource;
         if (resourceMemory)
-            fontResource = GFxFontResource_ctor_17fb0(resourceMemory, hdata, pbindData->resourceKey);
+            fontResource = GFxFontResource_ctor_17fb0(resourceMemory, hdata, pbindData->pBinding);
         else
             fontResource = 0;
-        if (pbindData->fontResource)
-            GFxResource_Release_07fb0((void**)pbindData->fontResource);
-        pbindData->fontResource = fontResource;
+        if (pbindData->pResource)
+            GFxResource_Release_07fb0((void**)pbindData->pResource);
+        pbindData->pResource = (GFxResource *)fontResource;
         return fontResource != 0;
     }
     return true;

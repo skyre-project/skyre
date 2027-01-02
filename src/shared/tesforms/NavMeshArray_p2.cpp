@@ -2,6 +2,7 @@
 // Layout: types/NavMeshArray.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NavMeshArray.cpp.
 #include "types/NavMeshArray.h"
+#include "types/NavMesh.h"
 #include "types/BSNavmesh.h"
 #include "polymorphic_object.h"
 #include <windows.h>
@@ -18,10 +19,6 @@ struct Struct_1404c2530_unk50_el {
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1404c2530_unk50_el) == 0x10, "Struct_1404c2530_unk50_el layout");
-}
-// Opaque_1404c2530_entryData: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404c2530_entryData;
-namespace {
 }
 namespace {
 // Struct_1404c2530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -46,16 +43,6 @@ struct LockGuard {
 };
 }
 struct GarbageCollector;
-namespace {
-// Struct_1404c20b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404c20b0_entry {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x28];
-    int _refCount;  // 30  src: GUESS (low) (field of NavMesh)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1404c20b0_entry) == 0x38, "Struct_1404c20b0_entry layout");
-}
 extern "C" char* DAT_14219e5d0;
 extern "C" void BSReadWriteLock_LockForWrite(void*);
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);
@@ -90,8 +77,8 @@ unsigned int NavMeshArray::FindClosestNavmeshAndTriangleForPoint(float* point /*
         do {
             unsigned short subIdx = 0xFFFF;  // src: GUESS (medium)
             char hasPlaneHit = 0;  // src: GUESS (low)
-            Opaque_1404c2530_entryData* entryData = (Opaque_1404c2530_entryData*)(((char**)candidates->navMeshes.data)[(size_t)i] + 0x28);  // src: GUESS (low)
-            if (((BSNavmesh*)entryData)->FindClosestTriangleForLocation(point, &subIdx, &hasPlaneHit)) {
+            BSNavmesh* entryData = (BSNavmesh*)(((char**)candidates->navMeshes.data)[(size_t)i] + 0x28);  // src: GUESS (low)
+            if (entryData->FindClosestTriangleForLocation(point, &subIdx, &hasPlaneHit)) {
                 if (hasPlaneHit) {
                     float hitZ = point[2];  // src: GUESS (low)
                     BSNavmesh_ComputeTriangleZForLocation((BSNavmesh*)(((long long*)candidates->navMeshes.data)[(size_t)i] + 0x28), subIdx, point, &hitZ);
@@ -174,7 +161,7 @@ void NavMeshArray::Clear() {
         if (count) {
             u64 remaining = count;  // src: GUESS (medium) countdown over entries
             do {
-                Struct_1404c20b0_entry* entry = (Struct_1404c20b0_entry*)*refs;  // src: GUESS (medium) current Ref object
+                NavMesh* entry = (NavMesh*)*refs;  // src: GUESS (medium) current Ref object
                 // Drop one reference; the last owner frees the object via vtable slot 0.
                 if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
                     ((PolymorphicObject*)entry)->DeletingDtor(1);

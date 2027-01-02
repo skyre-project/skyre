@@ -47,7 +47,6 @@ extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* effect /* src: G
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MemoryManager;
 // sub_1405d9b50  name: ParalysisEffect::ParalysisEffect  // src: FO4_PDB (ParalysisEffect::ParalysisEffect, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.902), agrees with candidate rank 1)
-// sub_1405d9b50: ParalysisEffect constructor (calls base ctor, sets vtable, returns this)
 ParalysisEffect* ParalysisEffect::Construct(Actor* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, void* apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405d9b50);
     this->ValueModifierEffect::Construct(apCaster, apSpell, (long long)apEffect);
@@ -117,7 +116,7 @@ void ParalysisEffect::Finish() {
 }
 
 // sub_1405d9e00  name: ParalysisEffect::~ParalysisEffect  // src: COMMONLIB (vtable slot 0x13: ~ParalysisEffect() override)
-// sub_1405d9e00: deleting-dtor thunk for a 0x98-byte object; runs base dtor, frees if flag bit 0 set, returns this.
+// sub_1405d9e00: Destroys the object; the caller's flag says whether its memory is freed too.
 ParalysisEffect* ParalysisEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1405d9e00);
     this->Destruct_1405bccd0();

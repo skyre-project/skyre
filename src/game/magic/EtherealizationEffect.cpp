@@ -66,7 +66,7 @@ void EtherealizationEffect::Finish() {
 }
 
 // sub_1405c6e60  name: EtherealizationEffect::~EtherealizationEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~EtherealizationEffect())
-// Scalar deleting destructor wrapper: runs dtor, frees 0x90-byte object when flags&1, returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 EtherealizationEffect* EtherealizationEffect::DeletingDtor(unsigned int flags) {
     SKD_FN(1405c6e60);
     this->Destruct_1405bccd0();

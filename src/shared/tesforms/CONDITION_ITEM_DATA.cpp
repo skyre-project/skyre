@@ -36,9 +36,8 @@ extern "C" unsigned long long TESParameters_Compare(void* rhsSub /* src: GUESS (
 // Copy-constructs a 0x2A-byte record: qword, two dwords, sub-object at +0x10 via sub_1404a88f0, two bytes at +0x28/+0x29.
 __int64 CONDITION_ITEM_DATA::Copy(void* arCopyFrom__p) {
     SKD_FN(1404a72e0);
-    Struct_1404a72e0_s* dst /* src: GUESS (medium) */ = (Struct_1404a72e0_s*)this;
     Struct_1404a72e0_s* arCopyFrom /* name src: FO4_PDB */ = (Struct_1404a72e0_s*)arCopyFrom__p;
-    Struct_1404a72e0_s* d = dst;  // src: GUESS (medium) destination record
+    Struct_1404a72e0_s* d = (Struct_1404a72e0_s*)this;  // src: GUESS (medium) destination record
     Struct_1404a72e0_s* s = arCopyFrom;  // src: GUESS (medium) source record
     d->unk00 = s->unk00;
     d->unk08 = s->unk08;

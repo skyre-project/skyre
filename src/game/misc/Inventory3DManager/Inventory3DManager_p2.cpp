@@ -34,15 +34,6 @@ static_assert(sizeof(Struct_14093ed30_elem) == 0x30, "Struct_14093ed30_elem layo
 }
 
 namespace {
-// Struct_14093f1c0_topForm: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14093f1c0_topForm {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14093f1c0_topForm) == 0x1B, "Struct_14093f1c0_topForm layout");
-}
-
-namespace {
 // Struct_14093f1c0_r3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093f1c0_r3 {
     unsigned char _pad_0[0x20];
@@ -502,7 +493,7 @@ void Inventory3DManager::RotateModel(float* angles /* src: GUESS (medium) */) {
         return;
 
     char* entries2 = (capacity < 0) ? inlineBuf : *(char**)&this->loadedModels.unk08;  // src: GUESS (low)
-    Struct_14093f1c0_topForm* topForm = (Struct_14093f1c0_topForm*)*(char**)(entries2 + entryOff);  // src: GUESS (medium)
+    TESForm* topForm = (TESForm*)*(char**)(entries2 + entryOff);  // src: GUESS (medium)
     if (topForm->formType == 0x1f)
         return;
 

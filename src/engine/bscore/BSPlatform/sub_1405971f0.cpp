@@ -2,12 +2,10 @@
 // sub_1405971f0: builds a temp pointer vector from a1, hands it to sub_1415bb460(5,..), releases the vector storage
 // (MSVC big-block aligned-free idiom), then calls sub_14125ad10(a1).
 #include <string.h>
+#include "types/BSPlatform__ContentId.h"
 
 // Opaque_1405971f0_allocHdr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405971f0_allocHdr;
-
-// Opaque_1405971f0_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1405971f0_self;
 
 // Opaque_1405971f0_valPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405971f0_valPtr;
@@ -39,7 +37,7 @@ struct V6Guard {
 };
 }
 
-extern "C" long long sub_1405971f0(Opaque_1405971f0_self* self /* src: GUESS (medium) */, int flag /* src: GUESS (medium) */) {
+extern "C" long long sub_1405971f0(BSPlatform__ContentId* self /* src: GUESS (medium) */, int flag /* src: GUESS (medium) */) {
     if (!flag)
         SetMarketplaceContentInstalled((char*)self, true, (unsigned char)(nullptr));
     // splitlocal_fix: retail stack record rsp+0x28..0x34 {tmpPtr +0x0, tmpFlag +0x8} as ONE object (were separate locals)

@@ -19,6 +19,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <string.h>
 #include <stddef.h>
+#include "creator_create.h"
 #include "global_names.h"  // global names
 #include "creator_managers.h"
 #include "second_base.h"
@@ -89,7 +90,6 @@ extern "C" float* BSAudioManager_GetListenerPosition(void*);  // 140cccf30
 extern "C" void sub_14174a220(void);
 
 // sub_14032a180  name: BGSSoundDescriptorForm::BGSSoundDescriptorForm  // src: FO4_PDB (BGSSoundDescriptorForm::BGSSoundDescriptorForm, Diaphora partial match (Local affinity, ratio 0.716), agrees with candidate rank 1)
-// sub_14032a180: BGSSoundDescriptorForm ctor (base ctor call, vptr stores, flag byte 0x80); returns this.
 BGSSoundDescriptorForm* BGSSoundDescriptorForm::Construct() {
     SKD_FN(14032a180);
     // base ctor runs first, then the derived vptrs and fields are set
@@ -166,25 +166,7 @@ void BGSSoundDescriptorForm::ClearData() {
     if (soundDesc) {
         uint32_t typeKey = soundDesc->GetType();  // src: GUESS (medium) (key from GetType slot 5)
         BGSSoundDescriptor* soundDescPtr = this->soundDescriptor;  // src: GUESS (medium) (passed as release context)
-        Struct_14032a3e0* table = BSTSingletonImplicit_QInstance_2ac90();  // src: GUESS (low) (hash table owner singleton)
-        unsigned hash;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&hash, typeKey);  // src: GUESS (low)
-        char* buckets = (char*)table->buckets;  // src: GUESS (low) (bucket array)
-        if (buckets) {
-            unsigned idx = (table->bucketCount - 1) & hash;  // src: GUESS (low)
-            Struct_14032a3e0_entry* entry = &((Struct_14032a3e0_entry*)buckets)[(unsigned long long)idx];  // src: GUESS (low)
-            if (entry->next) {
-                while (entry->typeKey != typeKey) {
-                    entry = (Struct_14032a3e0_entry*)entry->next;
-                    if ((char*)entry == (char*)table->endMarker)
-                        goto done;
-                }
-                BSTDerivedCreator* value = (BSTDerivedCreator*)entry->handler;  // src: GUESS (low) (bucket value object)
-                if (value)
-                    value->Destroy(soundDescPtr);
-            }
-        }
-    done:
+        creator_managers::DestroyWith<8>(BSTSingletonImplicit_QInstance_2ac90(), typeKey, soundDescPtr);
         this->soundDescriptor = 0;  // clear the slot after release
     }
 }

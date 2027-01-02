@@ -114,7 +114,7 @@ float* MovementHandlerAgentAngleController::UpdateSmallDelta(Struct_14122b000* i
 }
 
 // sub_14122b3f0  name: MovementHandlerAgentAngleController::~MovementHandlerAgentAngleController  // src: GUESS (confidence: high) (scalar deleting dtor, RTTI)
-// sub_14122b3f0: scalar deleting dtor - base dtor, optional free(this, 0x20) when flag bit0 set, return this
+// sub_14122b3f0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentAngleController* MovementHandlerAgentAngleController::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14122b3f0);
     this->Destruct();

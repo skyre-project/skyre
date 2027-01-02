@@ -2,6 +2,7 @@
 // Layout: types/ExtraInteraction.h
 #include "polymorphic_object.h"
 #include "types/RefrInteraction.h"
+#include "engine_views.h"
 #include "types/ExtraInteraction.h"
 #include <intrin.h>
 #include "types/TESObjectREFR.h"
@@ -11,14 +12,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 // RefrInteraction in sub_14018c320: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" long long RefrInteraction_FinishLoadGame(void* obj /* src: GUESS (low) */);
-namespace {
-// Struct_14018c280_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14018c280_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14018c280_p) == 0x10, "Struct_14018c280_p layout");
-}
 // Opaque_14018c280_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14018c280_p;
 namespace {
@@ -90,7 +83,7 @@ ExtraInteraction* ExtraInteraction::Construct_14018c280(void* ref__p) {
     _ReadWriteBarrier();
     Opaque_14018c280_p* p = (Opaque_14018c280_p*)ref->interaction;
     if (p) {
-        _InterlockedIncrement((volatile long*)((Struct_14018c280_p*)p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)p)->refCount);
     }
     return this;
 }

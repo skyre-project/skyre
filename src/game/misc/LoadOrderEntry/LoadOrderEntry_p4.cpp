@@ -23,15 +23,6 @@ static_assert(sizeof(Struct_141600de0_unk00) == 0x48, "Struct_141600de0_unk00 la
 }
 
 namespace {
-// Struct_141600de0_unk90: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141600de0_unk90 {
-    unsigned char _pad_0[0x59];
-    unsigned char unk59;  // 59
-};
-static_assert(sizeof(Struct_141600de0_unk90) == 0x5A, "Struct_141600de0_unk90 layout");
-}
-
-namespace {
 // Struct_141600de0_child1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141600de0_child1 {
     void* unk00;  // 00
@@ -146,7 +137,6 @@ __forceinline void FreeStdStr(Str& s) {
 }
 
 // sub_141600de0  name: LoadOrderEntry::LoadOrderEntry  // src: GUESS (confidence: high) (writes vtable at offset 0, zeroes member fields, builds child UI nodes; folder is LoadOrderEntry)
-// sub_141600de0: LoadOrderEntry constructor
 LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
     SKD_FN(141600de0);
     union {
@@ -239,7 +229,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     } else {
         child1 = nullptr;
     }
-    this->highlightImage = child1;
+    this->highlightImage = (UI_image*)child1;
 
     UIMenuListNode* node1 = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (low) list walk
     UIImageTextureSlot* found1 = nullptr;  // src: GUESS (low)
@@ -264,7 +254,7 @@ label_21:
     tmp.s.f2 = yVal;
     child1->vf8(&tmp);
 
-    ((Struct_141600de0_unk90*)this->highlightImage)->unk59 = 1;
+    ((UI_image3*)this->highlightImage)->isFrame = 1;
     uint32_t* words1 = (uint32_t*)this->highlightImage;  // src: GUESS (low)
     words1[0x1c] = 0x3e99999a;
     words1[0x1e] = 0x3e99999a;

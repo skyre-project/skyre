@@ -66,7 +66,7 @@ void NiPSysFieldModifier::LinkObject(NiStream* stream /* src: GUESS (medium) */)
     SKD_FN(140fc0f20);
     this->NiPSysModifier::LinkObject(stream);
     Opaque_140fc0f20_value* value = (Opaque_140fc0f20_value*)(NiStream_GetObjectFromLinkID(stream));  // value stored into unk30 (src: GUESS (low))
-    this->fieldObj = value;
+    this->fieldObj = (NiAVObject*)value;
     return;  // src: GUESS (low)
 }
 

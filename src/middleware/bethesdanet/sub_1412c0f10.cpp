@@ -2,22 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Variadic ctor-like helper: MM-alloc 0xB0 object, init via sub_1412c1750, store pair into *a1, release a2->+0x38 via vtbl+0x20.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdarg.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1412c0f10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412c0f10_a2 {
-    unsigned char _pad_0[0x38];
-    long long callable;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412c0f10_a2) == 0x40, "Struct_1412c0f10_a2 layout");
-}
-
 extern "C" void* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(void* obj, long long a2, void* pa3, void* pva, void* pva1);  // 1412c1750
 
-extern "C" uint64_t* sub_1412c0f10(uint64_t* out /* src: GUESS (low) */, Struct_1412c0f10_a2* object /* src: GUESS (low) */, int count /* src: GUESS (low) */, ...) {
+extern "C" uint64_t* sub_1412c0f10(uint64_t* out /* src: GUESS (low) */, std__function* object /* src: GUESS (low) */, int count /* src: GUESS (low) */, ...) {
     va_list va1;
     va_start(va1, count);
     va_list va;
@@ -30,11 +22,11 @@ extern "C" uint64_t* sub_1412c0f10(uint64_t* out /* src: GUESS (low) */, Struct_
         refCountObj = 0;
     out[0] = refCountObj + 0x10;
     out[1] = refCountObj;
-    long long unk38 = object->callable;
+    long long unk38 = (long long)object->impl;
     if (unk38) {
         bool ne = (char*)unk38 != (char*)object;
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))((void*)unk38, ne);
-        object->callable = 0;
+        object->impl = 0;
     }
     return out;
 }

@@ -2,22 +2,13 @@
 // sub_14079b0c0: query count via vtable+0x20, release/resize array at a2 (data+0, cap+8, count+0x10), then invoke sub_14079adb0 on each element.
 #include "polymorphic_object.h"
 #include "types/MovementControllerRefArray.h"
+#include "engine_views.h"
 #include "types/PathingStreamLoadGame.h"
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
 struct MovementControllerRefArray;
 struct PathingStreamLoadGame;
-
-namespace {
-// Struct_14079b0c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14079b0c0_elem {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14079b0c0_elem) == 0x10, "Struct_14079b0c0_elem layout");
-}
 
 namespace {
 // Struct_14079b0c0_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -54,7 +45,7 @@ extern "C" char sub_14079b0c0(PathingStreamLoadGame* self /* src: GUESS (medium)
             if (remaining) {
                 unsigned left = remaining;  // src: GUESS (medium) (countdown for release loop)
                 do {
-                    Struct_14079b0c0_elem* elem = (Struct_14079b0c0_elem*)*elems;  // src: GUESS (medium) (refcounted element)
+                    CountedObject* elem = (CountedObject*)*elems;  // src: GUESS (medium) (refcounted element)
                     if (elem && _InterlockedExchangeAdd((volatile long*)&elem->refCount, -1) == 1)
                         ((PolymorphicObject*)elem)->DeletingDtor(1);
                     ++elems;

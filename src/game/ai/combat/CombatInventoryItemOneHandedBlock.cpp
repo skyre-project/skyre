@@ -2,6 +2,7 @@
 // Layout: types/CombatInventoryItemOneHandedBlock.h
 #include "static_name_hash.h"
 #include "types/Struct_14082e1e0.h"
+#include "types/CombatInventory.h"
 #include "types/MemoryManager.h"
 #include "types/TESBoundObject.h"
 #include "types/TESObjectWEAP.h"
@@ -12,14 +13,6 @@
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
-namespace {
-// Struct_14082e1e0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082e1e0_unk10 {
-    unsigned char _pad_0[0x148];
-    unsigned char currentEquipment[0x8];  // 148  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatInventory)
-};
-static_assert(sizeof(Struct_14082e1e0_unk10) == 0x150, "Struct_14082e1e0_unk10 layout");
-}
 extern "C" char DAT_1419477d8[];
 struct CII;
 #include <stdint.h>
@@ -37,7 +30,6 @@ extern "C" unsigned DAT_143254410;
 extern "C" unsigned DAT_14369a278;
 
 // sub_14082e0e0  name: CombatInventoryItemOneHandedBlock::CombatInventoryItemOneHandedBlock  // src: LE_MAP (??0CombatInventoryItemOneHandedBlock@@QAE@PAVTESForm@@MM@Z, LE matcher vtref pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
-// sub_14082e0e0: CombatInventoryItemOneHandedBlock-style ctor; base init, store float at +0x30, set vftable, return this
 CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock::Construct(TESObjectWEAP* apItem /* name src: FO4_PDB */, float afScore /* name src: FO4_PDB */, float afMaxRange /* name src: FO4_PDB */) {
     SKD_FN(14082e0e0);
     this->Construct_14082cbf0(apItem, afScore);
@@ -89,7 +81,7 @@ unsigned int CombatInventoryItemOneHandedBlock::CheckShouldEquip(Struct_14082e1e
         return (unsigned int)(bool)(false);
     BGSEquipSlot* dispatchCtx = (BGSEquipSlot*)(BGSEquipSlot_GetRightHandSlot());  // src: GUESS (low)
     int dispatchKey = CombatInventory_GetSlot(context->unk10, dispatchCtx);  // src: GUESS (low)
-    CombatInventoryItem* dispatchItem = CombatEquipment_GetItem(((Struct_14082e1e0_unk10*)context->unk10)->currentEquipment, dispatchKey);  // src: GUESS (medium)
+    CombatInventoryItem* dispatchItem = CombatEquipment_GetItem(&((CombatInventory*)context->unk10)->currentEquipment, dispatchKey);  // src: GUESS (medium)
     if (!dispatchItem)
         return (unsigned int)(bool)(false);
     if (((unsigned (*)(void*))(*(const CombatInventoryItem_vtbl**)(dispatchItem))->GetType)(dispatchItem) != 1)

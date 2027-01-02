@@ -67,7 +67,6 @@ BSSubIndexLandTriShape* BSSubIndexLandTriShape::ctor() {
 }
 
 // sub_14158dfd0  name: BSSubIndexLandTriShape::~BSSubIndexLandTriShape  // src: GUESS (confidence: high) (resets vptr to this class, frees owned buffer at +0x178 via MemoryManager, then tail-calls BSSubInde)
-// sub_14158dfd0: BSSubIndexLandTriShape dtor body (vptr reset, free +0x178 via MM, tail-call base dtor)
 void* BSSubIndexLandTriShape::Destruct() {
     SKD_FN(14158dfd0);
     // reset vptr to this class before releasing the owned buffer
@@ -79,7 +78,7 @@ void* BSSubIndexLandTriShape::Destruct() {
 }
 
 // sub_14158e0b0  name: BSSubIndexLandTriShape::~BSSubIndexLandTriShape  // src: GUESS (confidence: high) (resets vtable, frees buffer, calls base BSSubIndexTriShape dtor, then frees self when flag bit 0 is )
-// BSSubIndexLandTriShape scalar deleting dtor (sub_14158e0b0)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSSubIndexLandTriShape* BSSubIndexLandTriShape::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(14158e0b0);
     (*(void**)this) = BSSubIndexLandTriShape_vftable;

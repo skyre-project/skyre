@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 // Texture: a refcounted render texture; src: SHAPE (class not known)
@@ -81,9 +82,6 @@ static_assert(offsetof(Struct_14118e620_renderer, lock) == 0x640, "lock");
 static_assert(offsetof(Struct_14118e620_renderer, tempTargets) == 0x760, "tempTargets");
 static_assert(offsetof(Struct_14118e620_renderer, depthBuffers) == 0x778, "depthBuffers");
 
-struct Struct_14118e620_heap {
-    void** vtbl;
-};
 }
 
 extern "C" void GRendererD3D1xImpl_ReleaseQueuedResources(void* self);  // 14118eaf0
@@ -93,7 +91,7 @@ extern "C" void GRendererNode_LinkIntoList(void* self, void* p);  // 1411a3d60
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
-extern "C" Struct_14118e620_heap* DAT_143275ae0;  // Scaleform global heap
+extern "C" PolymorphicObject* DAT_143275ae0;  // Scaleform global heap
 extern "C" void* vtbl_141ab7618[];
 
 namespace {
@@ -137,7 +135,7 @@ static __forceinline Struct_14118e620_depth* CreateDepthBuffer(Struct_14118e620_
     GRendererD3D1xImpl_ReleaseQueuedResources(self);
     EnterCriticalSection(self->lock);
     Struct_14118e620_depth* depth =
-        ((Struct_14118e620_depth * (*)(void*, unsigned long long, unsigned long long)) GMemory_pGlobalHeap->vtbl[0x50 / 8])(GMemory_pGlobalHeap, 0x80, 0);
+        ((Struct_14118e620_depth * (*)(void*, unsigned long long, unsigned long long)) (*(void ***)GMemory_pGlobalHeap)[0x50 / 8])(GMemory_pGlobalHeap, 0x80, 0);
     if (depth) {
         GRendererNode_LinkIntoList(depth, self->unk620);
         depth->owner = self;

@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "global_names.h"  // global names
+#include "polymorphic_object.h"
 
 namespace {
 // the tree; src: SHAPE (unk<offset>)
@@ -55,14 +56,11 @@ static_assert(offsetof(Struct_14115d5b0_command, useFixedCollector) == 0x40, "co
 static_assert(sizeof(Struct_14115d5b0_command) == 0x50, "Struct_14115d5b0_command layout");
 
 // the polymorphic sub-object at +0x18 of a cast slot; src: SHAPE
-struct Struct_14115d5b0_castSub {
-    void** vtbl;  // 00
-};
 
 // a per-ray cast slot; src: SHAPE
 struct Struct_14115d5b0_entry {
     unsigned char _pad_0[0x18];
-    Struct_14115d5b0_castSub sink;  // 18  src: GUESS (low)
+    PolymorphicObject sink;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x60];
     void* collector;  // 80  collector or null  src: GUESS (low)
     unsigned char _pad_88[0x8];
@@ -90,7 +88,7 @@ static_assert(sizeof(Struct_14115d5b0_fixedCollector) == 0x30, "Struct_14115d5b0
 
 extern "C" const Struct_14115d5b0_node* hkAabbTreeNodeManager_getNode_Aabb16_35e30(const void* nodes, unsigned int index);  // 141135e30
 extern "C" void sub_14113ac90(Struct_14115d5b0_tree* tree, const Struct_14115d5b0_node* volume, const void* node,
-                              __m128* bundle, Struct_14115d5b0_castSub** sinks, float* fractions);
+                              __m128* bundle, PolymorphicObject** sinks, float* fractions);
 extern "C" void hkpFixedBufferRayHitCollector_addRayHitImplementation(void*, void*, void*);  // 14115ba30
 extern "C" void sub_14115cab0(__m128* bundle, const __m128* o0, const __m128* d0, const __m128* o1, const __m128* d1,
                               const __m128* o2, const __m128* d2, const __m128* o3, const __m128* d3, int activeMask);
@@ -128,7 +126,7 @@ __forceinline void CopyNode(Struct_14115d5b0_node* dst, const Struct_14115d5b0_n
     _mm_storeu_ps(reinterpret_cast<float*>(dst) + 4, _mm_loadu_ps(reinterpret_cast<const float*>(src) + 4));
 }
 
-__forceinline Struct_14115d5b0_castSub* SinkOf(Struct_14115d5b0_entry* entry) {
+__forceinline PolymorphicObject* SinkOf(Struct_14115d5b0_entry* entry) {
     return entry ? &entry->sink : nullptr;
 }
 }
@@ -165,8 +163,8 @@ extern "C" void sub_14115d5b0(Struct_14115d5b0_tree* tree /* src: GUESS (high) *
             if (!RayHitsBox(boxMin, boxMax, &rays[ray]))
                 continue;
             hkCpuWorldRayCastCollector_init(collectors, &commands[ray], filter);
-            Struct_14115d5b0_castSub* sink = &collectors->sink;
-            reinterpret_cast<void (*)(void*, const void*)>(sink->vtbl[1])(sink, volume);
+            PolymorphicObject* sink = &collectors->sink;
+            reinterpret_cast<void (*)(void*, const void*)>((*(void ***)sink)[1])(sink, volume);
         }
         return;
     }
@@ -236,7 +234,7 @@ extern "C" void sub_14115d5b0(Struct_14115d5b0_tree* tree /* src: GUESS (high) *
                       &rays[rayIdx[3]].origin, &rays[rayIdx[3]].inverseDirection,
                       kActiveRayMaskByCount[n]);
 
-        Struct_14115d5b0_castSub* sinks[4];
+        PolymorphicObject* sinks[4];
         sinks[0] = SinkOf(&collectors[0]);
         sinks[1] = SinkOf(&collectors[1]);
         sinks[2] = SinkOf(&collectors[2]);

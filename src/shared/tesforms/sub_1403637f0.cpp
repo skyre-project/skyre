@@ -8,8 +8,8 @@
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" bool sub_1403637f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* scriptLocals /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
-    ScriptParseSlots scratch;  // src: GUESS (low) context block passed to the parser
-    scratch.slot[0] = 0;
-    return Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, scriptLocals, scratch.slot) != 0;
+extern "C" bool sub_1403637f0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* parseFlags /* src: GUESS (low) */, TESObjectREFR* parseState /* src: GUESS (low) */, Script* scriptRef /* src: GUESS (low) */, ScriptLocals* context /* src: GUESS (low) */, double* unusedArg /* src: GUESS (high) */, int* offset /* src: GUESS (medium) */) {
+    unsigned long long zeroedArg[1];  // variadic slot passed to ParseParameters, always 0 here  // src: GUESS (medium)
+    zeroedArg[0] = 0;
+    return Script_ParseParameters(self, (char*)data, offset, parseFlags, parseState, scriptRef, context, zeroedArg) != 0;
 }

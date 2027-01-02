@@ -1,4 +1,5 @@
 // name: hkpConvexListAgent::cleanup  // src: HAVOK_SDK (vtable slot 0x7 of hkpConvexListAgent, declared by hkpCollisionAgent: void cleanup(hkpConstraintOwner* info))
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConstraintOwner.h"
 #include "types/hkpConvexListAgent.h"
 extern "C" void hkGskManifold_cleanup(void* a, void* b, void* c);  // 140c9a310

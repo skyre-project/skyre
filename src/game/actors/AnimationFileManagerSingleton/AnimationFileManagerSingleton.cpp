@@ -444,7 +444,7 @@ void AnimationFileManagerSingleton::CleanUpBindingForIndexImpl(char** context /*
 }
 
 // sub_140beb220  name: AnimationFileManagerSingleton::~AnimationFileManagerSingleton  // src: COMMONLIB (vtable slot 0x0: virtual ~AnimationFileManagerSingleton() override)
-// sub_140beb220: IAnimationClipLoaderSingleton-style dtor (member teardown, refcount release, optional sized free)
+// sub_140beb220: Destroys the object; the caller's flag says whether its memory is freed too.
 AnimationFileManagerSingleton* AnimationFileManagerSingleton::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(140beb220);
     (*(void**)this) = AnimationFileManagerSingleton_vftable;

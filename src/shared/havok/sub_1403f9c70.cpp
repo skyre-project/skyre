@@ -1,6 +1,8 @@
 // name: AttachWheelActions  // src: GUESS (confidence: medium) (loops over 4 wheel node names, builds bhkWheelAction per matched rigid body, adds to world)
 // sub_1403f9c70: attaches bhkWheelAction / hkpWheelAction to the 4 wheel rigid bodies of a node
 #include "types/bhkWorldObject.h"
+#include "types/hkpEntity.h"
+#include "types/ahkpWorld.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/MemoryManager.h"
 #include "types/bhkWorld.h"
@@ -23,30 +25,12 @@ static_assert(sizeof(Struct_1403f9c70_body) == 0x18, "Struct_1403f9c70_body layo
 }
 
 namespace {
-// Struct_1403f9c70_body2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403f9c70_body2 {
-    unsigned char _pad_0[0x216];
-    unsigned short angularDamping;  // 216  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403f9c70_body2) == 0x218, "Struct_1403f9c70_body2 layout");
-}
-
-namespace {
 // Struct_1403f9c70_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f9c70_b {
     unsigned char _pad_0[0x10];
     void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f9c70_b) == 0x18, "Struct_1403f9c70_b layout");
-}
-
-namespace {
-// Struct_1403f9c70_worldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f9c70_worldObj {
-    unsigned char _pad_0[0x430];
-    char* userData;  // 430  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403f9c70_worldObj) == 0x438, "Struct_1403f9c70_worldObj layout");
 }
 
 namespace {
@@ -247,17 +231,17 @@ extern "C" void sub_1403f9c70(Obj* owner /* src: GUESS (low) */) {
                             }
                         }
                         sub_140b4d550((char*)rb->referencedObject, fFriction_Cart);
-                        Struct_1403f9c70_body2* body2 = (Struct_1403f9c70_body2*)*(char**)&rb->referencedObject;  // src: GUESS (low) rigid body after tuning
+                        hkpEntity* body2 = (hkpEntity*)*(char**)&rb->referencedObject;  // src: GUESS (low) rigid body after tuning
                         float fval = fWheelAngDamp_Cart;  // src: GUESS (low) float whose high half is stored
-                        body2->angularDamping = *(int32_t*)&fval >> 16;
+                        body2->motion.motionState.angularDamping.value = *(int32_t*)&fval >> 16;
                         *(uint16_t*)((char*)rb->referencedObject + 0x214) = flagWord214;
                         *(uint32_t*)((char*)rb->referencedObject + 0x88) = 0x3e99999a;
 
                         BhkWheelAction* act = new BhkWheelAction((char*)rb->referencedObject, negGrav);  // src: GUESS (medium) wheel action
                         bhkRigidBody_AddLinkedObject((char*)rb, (char*)act);
 
-                        Struct_1403f9c70_worldObj* worldObj = (Struct_1403f9c70_worldObj*)((bhkSerializable*)rb)->GetWorld1();  // src: GUESS (low) owning world
-                        bhkWorld* hkpWorld = (bhkWorld*)(worldObj ? worldObj->userData : nullptr);  // src: GUESS (medium) hkpWorld
+                        ahkpWorld* worldObj = (ahkpWorld*)((bhkSerializable*)rb)->GetWorld1();  // src: GUESS (low) owning world
+                        bhkWorld* hkpWorld = (bhkWorld*)(worldObj ? ((char *)worldObj->userData) : nullptr);  // src: GUESS (medium) hkpWorld
                         if (hkpWorld) {
                             Struct_1403f9c70_b* b = (Struct_1403f9c70_b*)*(char**)&rb->referencedObject;  // src: GUESS (low) body for the world add
                             if (b && b->world) {

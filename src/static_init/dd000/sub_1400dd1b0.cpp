@@ -5,7 +5,7 @@ extern "C" char DAT_143266d30[];
 extern "C" char DAT_14325f770[];
 extern "C" char DAT_1419fba70[];
 extern "C" char DAT_1419fc0c0[];
-extern "C" long long hkClass_ctor(void*, const char*, void*, int, long long, long long, long long, int, void*, int, void*, long long, int, int);  // 140ab1660
+extern "C" long long hkClass_ctor(void*, const char*, void*, int, long long, int, long long, int, void*, int, void*, long long, int, int);  // 140ab1660
 
 extern "C" long long sub_1400dd1b0(void) {
     return hkClass_ctor((void*)DAT_143266d30, "BSIsActiveModifier", (void*)hkbModifierClass, 0x60,

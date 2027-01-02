@@ -59,7 +59,6 @@ char UI_bottomBar::HitTest(float* point /* src: GUESS (medium) */, Struct_1415e5
 }
 
 // sub_1415e58f0  name: UI_bottomBar::~UI_bottomBar  // src: GUESS (confidence: high) (sets vptr twice, releases members at +0x78/+0x88, then tail-calls base dtor sub_1415e7980)
-// UI_bottomBar destructor: sets vptrs, releases members at +0x78/+0x88, tail-calls UI_bar base dtor.
 void UI_bottomBar::Destruct_1415e58f0() {
     SKD_FN(1415e58f0);
     // Set the UI_bottomBar vtable first so the member releases below run under this class.

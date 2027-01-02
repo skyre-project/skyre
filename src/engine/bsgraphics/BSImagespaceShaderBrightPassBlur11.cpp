@@ -48,7 +48,7 @@ BSImagespaceShaderBrightPassBlur11* BSImagespaceShaderBrightPassBlur11::Construc
 }
 
 // sub_141507f00  name: BSImagespaceShaderBrightPassBlur11::`scalar deleting destructor'  // src: FO4_PDB (BSImagespaceShaderBrightPassBlur11::`scalar deleting destructor', vtinherit sim 0.74)
-// sub_141507f00: deleting-dtor shape; base dtor, optional sized free (0x1a8) when flag&1, returns this.
+// sub_141507f00: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderBrightPassBlur11* BSImagespaceShaderBrightPassBlur11::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(141507f00);
     this->Destruct_1415647f0();

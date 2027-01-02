@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkpCollidable.h"
 
 namespace {
 // Struct_14108e8b0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -15,14 +16,6 @@ static_assert(sizeof(Struct_14108e8b0_inner) == 0x28, "Struct_14108e8b0_inner la
 
 namespace {
 struct Struct_14108e8b0_shapeA;
-}
-
-namespace {
-// Struct_14108e8b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14108e8b0_a2 {
-    Struct_14108e8b0_shapeA* shapeB;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14108e8b0_a2) == 0x8, "Struct_14108e8b0_a2 layout");
 }
 
 namespace {
@@ -110,7 +103,7 @@ struct FirstCdBodyPairCollector {
 
 }  // namespace
 
-extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low) */, Struct_14108e8b0_a2* query /* src: GUESS (low) */, void* scratch /* src: GUESS (low) */, unsigned int gridY /* src: GUESS (low) */, unsigned int gridX /* src: GUESS (low) */) {
+extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low) */, hkpCollidable* query /* src: GUESS (low) */, void* scratch /* src: GUESS (low) */, unsigned int gridY /* src: GUESS (low) */, unsigned int gridX /* src: GUESS (low) */) {
     (void)scratch;
     __m128 minPt = (*(__m128*)&controller->boundsMin);
     __m128 span = _mm_sub_ps((*(__m128*)&controller->boundsMax), minPt);
@@ -147,7 +140,7 @@ extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low
     Struct_14108e8b0_inner* inner = (Struct_14108e8b0_inner*)controller->phantom->unk10;
     char* cdBodyA = inner ? (char*)&inner->collidable : nullptr;
     Struct_14108e8b0_shapeA* shapeA = (Struct_14108e8b0_shapeA*)*(char**)cdBodyA;
-    Struct_14108e8b0_shapeA* shapeB = query->shapeB;
+    Struct_14108e8b0_shapeA* shapeB = (Struct_14108e8b0_shapeA *)query->shape;
     if (!shapeB)
         return false;
 

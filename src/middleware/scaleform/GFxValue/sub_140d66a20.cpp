@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d66a20: lazily create per-object buffer record at a1+0x340, append a3 dwords from a2 at +0xC.
 #include <windows.h>
+#include "types/GASStringNode.h"
 #include <stddef.h>
 
 namespace {
@@ -53,16 +54,6 @@ static_assert(sizeof(Struct_140d66a20_r) == 0x70, "Struct_140d66a20_r layout");
 }
 
 namespace {
-// Struct_140d66a20_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d66a20_v7 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d66a20_v7) == 0x18, "Struct_140d66a20_v7 layout");
-}
-
-namespace {
 // Struct_140d66a20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d66a20_self {
     unsigned char _pad_0[0x118];
@@ -101,9 +92,9 @@ extern "C" void* sub_140d66a20(Struct_140d66a20_self* sprite /* src: GUESS (medi
         char* obj = self->memoryOwner->unk38;
         unk340 = (Struct_140d66a20_v3*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)obj + 0x50))(obj, 0x70, 0);
         if (unk340) {
-            Struct_140d66a20_v7* stringNode = (Struct_140d66a20_v7*)GASStringManager_CreateStringNode_09c80(self->globalContext->unk4F8, 0);
+            GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_09c80(self->globalContext->unk4F8, 0);
             unk340->stringNode = stringNode;
-            ++stringNode->refCount;
+            ++stringNode->RefCount;
             unk340->numberValue = 0;
             unk340->textPointer = 0;
             unk340->numberPointer = 0;

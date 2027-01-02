@@ -2,15 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Moves a 16-byte value from sub_1412eb500's result into out, zeroes the source, then runs the cleanup callback.
 #include <windows.h>
-
-namespace {
-// Struct_1412ec370_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ec370_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412ec370_a1) == 0x10, "Struct_1412ec370_a1 layout");
-}
+#include "types/bnet__CapturingCallable.h"
 
 extern "C" void* bnet_std_Functional_ctor_eb500(void* sret, void* src, void* buffer, unsigned long long room);  // 1412eb500
 
@@ -24,7 +16,7 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_1412ec370(Struct_1412ec370_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" void* sub_1412ec370(bnet__CapturingCallable* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
     long long* functional = (long long*)bnet_std_Functional_ctor_eb500(&t, &self->capturedState, buffer, room);
     ((long long*)out)[0] = functional[0];

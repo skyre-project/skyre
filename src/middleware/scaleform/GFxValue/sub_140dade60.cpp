@@ -1,28 +1,11 @@
 // name: GASPointCtorFunction::Distance  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.444, 4 matched callees agree; declared static void GASPointCtorFunction::Distance(GASFnCall const &))
 // sub_140dade60: Scaleform Point.distance(pt1, pt2)
 #include "types/GASFnCall.h"
+#include "types/GASObject.h"
 #include "types/GASEnvironment.h"
 #include <math.h>
 #include <stdint.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140dade60_obj0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dade60_obj0 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dade60_obj0) == 0x28, "Struct_140dade60_obj0 layout");
-}
-
-namespace {
-// Struct_140dade60_obj1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dade60_obj1 {
-    unsigned char _pad_0[0x20];
-    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dade60_obj1) == 0x28, "Struct_140dade60_obj1 layout");
-}
 
 namespace {
 struct Value {
@@ -83,15 +66,15 @@ extern "C" void sub_140dade60(GASFnCall* fnCall /* src: GUESS (medium) */) {
         return;
 
     char* firstArg = GASFnCall_Arg(fnCall, 0);
-    Struct_140dade60_obj0* obj0 = (Struct_140dade60_obj0*)GASValue_ToObject(firstArg, (long long*)(GASEnvironment*)fnCall->Env);
+    GASObject* obj0 = (GASObject*)GASValue_ToObject(firstArg, (long long*)(GASEnvironment*)fnCall->Env);
     char* secondArg = GASFnCall_Arg(fnCall, 1);
-    Struct_140dade60_obj1* obj1 = (Struct_140dade60_obj1*)GASValue_ToObject(secondArg, (long long*)(GASEnvironment*)fnCall->Env);
+    GASObject* obj1 = (GASObject*)GASValue_ToObject(secondArg, (long long*)(GASEnvironment*)fnCall->Env);
 
     if (!obj0 || !obj1)
         return;
 
-    char* firstInterface = (char*)&obj0->objectInterface;
-    char* secondInterface = (char*)&obj1->objectInterface;
+    char* firstInterface = (char*)&obj0->objectInterfaceVtable;
+    char* secondInterface = (char*)&obj1->objectInterfaceVtable;
 
     typedef unsigned int(__fastcall * GetObjTypeFn)(void*);
     typedef void(__fastcall * GetMemberFn)(void*, void*, long long, void*);

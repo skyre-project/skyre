@@ -2,20 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412a5470: bnet::Legal::ListLegalDocuments wrapper
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412a5470_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a5470_a3 {
-    unsigned char _pad_0[0x38];
-    void* callable;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412a5470_a3) == 0x40, "Struct_1412a5470_a3 layout");
-}
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_ab5f0(void** self, void* unused, void** src);  // 1412ab5f0
@@ -72,7 +64,7 @@ struct CallbackObj {
 };
 }
 
-extern "C" unsigned long long sub_1412a5470(void** owner /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */, Struct_1412a5470_a3* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1412a5470(void** owner /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */, std__function* object /* src: GUESS (low) */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
     if (*owner && *((unsigned char*)*owner + 0xA)) {
         CallbackObj cb;
@@ -127,10 +119,10 @@ extern "C" unsigned long long sub_1412a5470(void** owner /* src: GUESS (medium) 
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, "bnet::Legal::ListLegalDocuments", 0, 0);
         }
     }
-    void* unk38 = object->callable;
+    void* unk38 = object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(uint64_t*)unk38 + 0x20))(unk38, unk38 != (void*)object);
-        object->callable = nullptr;
+        object->impl = nullptr;
     }
     return handle;
 }

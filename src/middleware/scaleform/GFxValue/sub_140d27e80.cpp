@@ -3,6 +3,7 @@
 // sub_140d27e80: recursive resolve/dispatch on an environment object (a1) for the value kinds 9 and 0xC
 // held in a3. Returns the result of the initial check sub_140d243f0.
 #include "types/GASEnvironment.h"
+#include "types/GFxASCharacter.h"
 #include "types/GASStringNode.h"
 #include "types/GASValue.h"
 #include "types/GASString.h"
@@ -26,14 +27,6 @@ struct Struct_140d27e80_unkF0 {
 static_assert(sizeof(Struct_140d27e80_unkF0) == 0x200, "Struct_140d27e80_unkF0 layout");
 }
 
-namespace {
-// Struct_140d27e80_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d27e80_v14 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d27e80_v14) == 0xC, "Struct_140d27e80_v14 layout");
-}
 extern "C" bool GASEnvironment_FindAndGetVariableRaw(char* env, void* args);  // 140d243f0
 extern "C" bool GASEnvironment_GetVariableRaw(GASEnvironment* env, void* req);  // 140d28220
 extern "C" long long GASValue_ToASCharacter(void* tmp, char* env);  // 140d0dda0
@@ -113,11 +106,11 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
         long long thisAddr = 0;
         req.v51a = 0;
         req.v51b = 0;
-        Struct_140d27e80_v14* unkE8;
+        GFxASCharacter* unkE8;
         if (GASEnvironment_GetVariableRaw(self, &req)) {
-            unkE8 = (Struct_140d27e80_v14*)GASValue_ToASCharacter(tmp, (char*)self);
+            unkE8 = (GFxASCharacter*)GASValue_ToASCharacter(tmp, (char*)self);
             if (unkE8) {
-                ++unkE8->refCount;
+                ++unkE8->RefCount;
             } else {
                 long long ownerObject = GASValue_ToObject(tmp, (char*)self);
                 if (ownerObject)
@@ -126,9 +119,9 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
             if (unkE8)
                 thisAddr = (long long)unkE8 + 0x98;
         } else {
-            unkE8 = (Struct_140d27e80_v14*)self->Target;
+            unkE8 = self->Target;
             if (unkE8) {
-                ++unkE8->refCount;
+                ++unkE8->RefCount;
                 thisAddr = (long long)unkE8 + 0x98;
             }
         }
@@ -145,20 +138,20 @@ extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname,
     unsigned char tmp2[32];
     tmp2[0] = 0;
     long long getterThis = 0;
-    Struct_140d27e80_v14* object;
+    GFxASCharacter* object;
     if (sub_140d27e80(self, (GASString*)((Struct_140d27e80_unkF0*)(void*)self->StringContext_pContext)->thisName, (GASValue*)tmp2, pwithStack, 0, 0, 0)) {
-        object = (Struct_140d27e80_v14*)GASValue_ToASCharacter(tmp2, (char*)self);
+        object = (GFxASCharacter*)GASValue_ToASCharacter(tmp2, (char*)self);
         if (!object) {
             long long characterObject = GASValue_ToObject(tmp2, (char*)self);
             if (characterObject)
                 getterThis = characterObject + 0x20;
         } else {
-            ++object->refCount;
+            ++object->RefCount;
         }
     } else {
-        object = (Struct_140d27e80_v14*)self->Target;
+        object = self->Target;
         if (object)
-            ++object->refCount;
+            ++object->RefCount;
     }
 
     Val resolved;

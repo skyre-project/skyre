@@ -42,16 +42,16 @@ struct CombatBlackboardKey : public CombatBlackboardKeyBase {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatBlackboardKey* DeletingDtor_AITimer(unsigned int flags /* src: GUESS (medium) */); // sub_14083ba30
-    SKD_METHOD CombatBlackboardKey* Construct_14084c6c0(Opaque_14084c6c0_name* name /* src: GUESS (medium) */); // sub_14084c6c0
+    __declspec(noinline) CombatBlackboardKey* Construct_14084c6c0(Opaque_14084c6c0_name* name /* src: GUESS (medium) */); // sub_14084c6c0
     SKD_METHOD CombatBlackboardKey* DeletingDtor_AITimeStamp(unsigned int flags /* src: GUESS (medium) */); // sub_140855860
-    SKD_METHOD CombatBlackboardKey* Construct_140857c60(Opaque_140857c60_name* name /* src: GUESS (medium) */); // sub_140857c60
+    __declspec(noinline) CombatBlackboardKey* Construct_140857c60(Opaque_140857c60_name* name /* src: GUESS (medium) */); // sub_140857c60
     SKD_METHOD void SaveObject(BGSSaveGameBuffer* obj /* src: GUESS (low) */, char* src /* src: GUESS (low) */);   // sub_14089ec30
     SKD_METHOD void* LoadObject(BGSLoadGameBuffer* keyStr /* src: GUESS (medium) */, char* holder /* src: GUESS (medium) */);            // sub_14089ec70
     SKD_METHOD CombatBlackboardKey* DeletingDtor_BSTTuple(unsigned int flags /* src: GUESS (medium) */); // sub_14089ece0
-    SKD_METHOD CombatBlackboardKey* Construct_AITimer(Opaque_1408a6360_name_src* name_src /* src: GUESS (low) */);   // sub_1408a6360
+    __declspec(noinline) CombatBlackboardKey* Construct_AITimer(Opaque_1408a6360_name_src* name_src /* src: GUESS (low) */);   // sub_1408a6360
     SKD_METHOD void* SaveObject(void* dst /* src: GUESS (medium) */, const void* srcData /* src: GUESS (medium) */);     // sub_1408f2cf0
     SKD_METHOD CombatBlackboardKey* DeletingDtor_float(unsigned int flags /* src: GUESS (medium) */); // sub_1408f2d40
-    SKD_METHOD CombatBlackboardKey* Construct_1408f3270(Opaque_1408f3270_name* name /* src: GUESS (medium) */); // sub_1408f3270
+    __declspec(noinline) CombatBlackboardKey* Construct_1408f3270(Opaque_1408f3270_name* name /* src: GUESS (medium) */); // sub_1408f3270
     SKD_METHOD long long Construct_1408108f0(CombatBlackboardKey* source /* src: GUESS (medium) */); // sub_1408108f0
 };
 

@@ -5,16 +5,7 @@
 // a2 == 3 selects the cached range of the response record a4 (+0x10 / +0x30), otherwise the body is taken from a3.
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412f5e40_rep: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412f5e40_rep {
-    unsigned char _pad_0[0x8];
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char weakCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f5e40_rep) == 0x10, "Struct_1412f5e40_rep layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1412f5e40_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -134,9 +125,9 @@ extern "C" void* sub_1412f5e40(void* self /* src: GUESS (medium) */, long long e
     if (cbObj[1]) ((void (*)(void*))cbObj[1])(cbObj[0]);
     cbObj[0] = 0;
     if (sp.rep) {
-        if (_InterlockedExchangeAdd((volatile long*)((Struct_1412f5e40_rep*)sp.rep)->useCount, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((std__Ref_count_base*)sp.rep)->useCount, -1) == 1) {
             (**(void (***)(void*))sp.rep)(sp.rep);
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1412f5e40_rep*)sp.rep)->weakCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((std__Ref_count_base*)sp.rep)->weakCount, -1) == 1)
                 (*(void (**)(void*))(*(char**)sp.rep + 8))(sp.rep);
         }
     }

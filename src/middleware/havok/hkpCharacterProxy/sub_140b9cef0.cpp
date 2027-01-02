@@ -5,15 +5,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140b9cef0_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b9cef0_a2_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b9cef0_a2_2) == 0x18, "Struct_140b9cef0_a2_2 layout");
-}
-
-namespace {
 // Struct_140b9cef0_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9cef0_unk80 {
     unsigned char _pad_0[0x10];
@@ -120,7 +111,7 @@ extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* val /* src: GUESS (medium) */
     *(__m128*)&val->upVector = _mm_mul_ps(invUpLen, upVec);
 
     if (((Struct_140b9cef0_unk80*)val->shapePhantom)->world)
-        sub_140b9dda0((char*)val, (char*)((Struct_140b9cef0_a2_2*)cinfo)->unk10);
+        sub_140b9dda0((char*)val, (char*)&cinfo->position);
 
     *(__m128*)&val->unk70 = _mm_setzero_ps();
     if (val->bodyCount > 0) {

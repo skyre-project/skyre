@@ -5,20 +5,9 @@
 // operator+= (grow via sub_14019ebc0, memmove_s when the source overlaps the tail, else memcpy_s). Retail has 6
 // EH states; the unwind cleanup is not reproduced.
 #include "types/BSGameDataSystemUtility.h"
+#include "types/BSPlatform__ContentId.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14060c550_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14060c550_a3 {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    void* unk08;                        // 08
-    unsigned char _pad_10[0x8];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_14060c550_a3) == 0x20, "Struct_14060c550_a3 layout");
-}
 
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
@@ -106,7 +95,7 @@ inline void Append(PathStr& s /* src: GUESS (medium) */, const char* name /* src
 }
 }
 
-extern "C" void sub_14060c550(void** catalog /* src: GUESS (low) */, const char* listPath /* src: GUESS (low) */, Struct_14060c550_a3* keyRec /* src: GUESS (low) */, void* recBuf /* src: GUESS (low) */, unsigned long long sizeLimit /* src: GUESS (low) */, bool keepFlag /* src: GUESS (low) */) {
+extern "C" void sub_14060c550(void** catalog /* src: GUESS (low) */, const char* listPath /* src: GUESS (low) */, BSPlatform__ContentId* keyRec /* src: GUESS (low) */, void* recBuf /* src: GUESS (low) */, unsigned long long sizeLimit /* src: GUESS (low) */, bool keepFlag /* src: GUESS (low) */) {
     NameArray names;  // src: GUESS (medium)
     names.a = 0;
     names.data = nullptr;

@@ -1,6 +1,9 @@
 // BSScript__Internal__VirtualMachine: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__Internal__VirtualMachine.h
 #include "types/BSTEventSource.h"
+#include "types/BSScript__IVMSaveLoadInterface.h"
+#include "types/BSScript__IVMDebugInterface.h"
+#include "types/BSScript__LinkerProcessor.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/SkyrimScript__HandlePolicy.h"
@@ -9,25 +12,6 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1414af8d0_a0: the fields this code uses; src: SHAPE (7 accesses, class not known)
-struct Struct_1414af8d0_a0 {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-};
-}
-
-namespace {
-// Struct_1414af8d0_linker: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414af8d0_linker {
-    unsigned char _pad_0[0x8];
-    void* vm;                        // 08  src: GUESS (low) (field of BSScript__LinkerProcessor)
-};
-static_assert(sizeof(Struct_1414af8d0_linker) == 0x10, "Struct_1414af8d0_linker layout");
-}
 
 struct BSScript__LinkerProcessor;
 struct SkyrimScript__Logger;
@@ -156,9 +140,9 @@ BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::VirtualM
     const void** const vtables = (const void**)this;  // of its four base classes: at 00, 10, 18 and 20
     this->_refCount = 0;                // the count of its references
     vtables[0] = vtbl_141b23518;                      // IVirtualMachine
-    ((Struct_1414af8d0_a0*)vtables)->unk10 = vtbl_141b21cd0;                      // IVMObjectBindInterface
-    ((Struct_1414af8d0_a0*)vtables)->unk18 = vtbl_141b23440;
-    ((Struct_1414af8d0_a0*)vtables)->unk20 = vtbl_141b23500;
+    (*(void **)&static_cast<BSScript__IVMObjectBindInterface&>(*((BSScript__Internal__VirtualMachine*)vtables))) = vtbl_141b21cd0;                      // IVMObjectBindInterface
+    (*(void **)&static_cast<BSScript__IVMSaveLoadInterface&>(*((BSScript__Internal__VirtualMachine*)vtables))) = vtbl_141b23440;
+    (*(void **)&static_cast<BSScript__IVMDebugInterface&>(*((BSScript__Internal__VirtualMachine*)vtables))) = vtbl_141b23500;
     BSTEventSource* const events = (BSTEventSource*)&this->sinks;
     Construct(events->sinks);
     Construct(events->pendingRegisters);
@@ -166,9 +150,9 @@ BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::VirtualM
     Construct(events->lock);
     events->notifying = false;
     vtables[0] = vtbl_141b299e8;
-    ((Struct_1414af8d0_a0*)vtables)->unk10 = vtbl_141b29ba0;
-    ((Struct_1414af8d0_a0*)vtables)->unk18 = vtbl_141b29c00;
-    ((Struct_1414af8d0_a0*)vtables)->unk20 = vtbl_141b29cc0;
+    (*(void **)&static_cast<BSScript__IVMObjectBindInterface&>(*((BSScript__Internal__VirtualMachine*)vtables))) = vtbl_141b29ba0;
+    (*(void **)&static_cast<BSScript__IVMSaveLoadInterface&>(*((BSScript__Internal__VirtualMachine*)vtables))) = vtbl_141b29c00;
+    (*(void **)&static_cast<BSScript__IVMDebugInterface&>(*((BSScript__Internal__VirtualMachine*)vtables))) = vtbl_141b29cc0;
     this->errorLogger = logger;
     this->memoryPagePolicy = pagePolicy;
     this->handlePolicy = (BSScript__IObjectHandlePolicy*)itsHandlePolicy;
@@ -243,7 +227,7 @@ BSScript__Internal__VirtualMachine* BSScript__Internal__VirtualMachine::VirtualM
 
     BindPolicy* const policy = (BindPolicy*)this->objectBindPolicy;
     policy->vm = this;
-    ((BindPolicy*)this->objectBindPolicy)->bindInterface = &((Struct_1414af8d0_a0*)vtables)->unk10;
-    ((Struct_1414af8d0_linker*)this->linker)->vm = this;
+    ((BindPolicy*)this->objectBindPolicy)->bindInterface = &static_cast<BSScript__IVMObjectBindInterface&>(*((BSScript__Internal__VirtualMachine*)vtables));
+    ((BSScript__LinkerProcessor*)this->linker)->vm = (BSScript__IVirtualMachine*)this;
     return this;
 }

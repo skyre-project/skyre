@@ -1,6 +1,7 @@
 // BSSimpleList: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSSimpleList.h
 #include "types/BSSimpleList.h"
+#include "types/_nested.h"
 #include "types/Struct_140eb3600.h"
 // sub_140506bb0 -- intrusive singly-linked list ctor: dword count = 0, sentinel node at +8 (next = null), tail pointer
 // at +0x10 -> sentinel; returns this.
@@ -19,16 +20,8 @@ struct Struct_140eb40b0_node {
 };
 static_assert(sizeof(Struct_140eb40b0_node) == 0x10, "Struct_140eb40b0_node layout");
 }
-namespace {
-// Struct_140eb40b0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140eb40b0_list {
-    void* item;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140eb40b0_list) == 0x10, "Struct_140eb40b0_list layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* BSSimpleList_char_const_ptr64_dtor(Struct_140eb40b0_list* list, char flags);
+extern "C" void* BSSimpleList_char_const_ptr64_dtor(clib::BSSimpleList<void *>* list, char flags);
 
 // sub_140506bb0  name: BSSimpleList::BSSimpleList  // src: GUESS (confidence: medium) (zeroes count, nulls head, sets tail to &head; list-head constructor returning this)
 // sub_140506bb0 -- intrusive singly-linked list ctor: dword count = 0, sentinel node at +8 (next = null), tail pointer
@@ -46,7 +39,7 @@ void* BSSimpleList::Construct_140506bb0() {
 // Recursive linked-list teardown: frees chained nodes at +8, clears head, optionally calls sub_1415a743c.
 void* BSSimpleList::Destruct_140eb40b0(char flags /* src: GUESS (low) */) {
     SKD_FN(140eb40b0);
-    Struct_140eb40b0_list* list /* src: GUESS (medium) */ = (Struct_140eb40b0_list*)this;
+    clib::BSSimpleList<void *>* list /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)this;
     Struct_140eb40b0_node* node = (Struct_140eb40b0_node*)list->next;  // src: GUESS (medium)
     while (node) {
         void** nextLink = (void**)&node->next;  // src: GUESS (medium)
@@ -54,8 +47,8 @@ void* BSSimpleList::Destruct_140eb40b0(char flags /* src: GUESS (low) */) {
         *nextLink = 0;
         Struct_140eb3600* head = (Struct_140eb3600*)list->next;  // src: GUESS (medium)
         if (head)
-            BSSimpleList_char_const_ptr64_dtor((Struct_140eb40b0_list*)head, 1);
-        list->next = node;
+            BSSimpleList_char_const_ptr64_dtor((clib::BSSimpleList<void *>*)head, 1);
+        list->next = (clib::BSSimpleList<void *> *)node;
     }
     list->item = 0;
     if (flags & 1)

@@ -3,6 +3,9 @@
 // Part 7: methods whose helper headers / declarations cannot share a translation unit with CombatUtilities.cpp.
 #include <intrin.h>
 #include "types/TESObjectREFR.h"
+#include "types/ActorValueOwner.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingLocation.h"
 #include "mem_tag_vcall_ref_rwlock_guards.h"
 #include <xmmintrin.h>
 #include <stdint.h>
@@ -28,14 +31,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_AIProcess_equippedForms_data_el.h"
 #include <windows.h>
-
-namespace {
-// Struct_14086b020_weapon_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14086b020_weapon_h {
-    unsigned char _pad_0[0x68];
-    unsigned char variations[0x8];  // 68  src: GUESS (medium)
-};
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_14086a000_meshData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -85,7 +81,7 @@ struct Vec3 {
 };
 
 __forceinline float fast_sqrt(float v) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v)));
+    return sqrtf(v);
 }
 }
 extern "C" float Projectile_GetSpeed(void*);  // 1407fbfa0
@@ -112,8 +108,6 @@ struct Struct_140867c20_a1 {
 static_assert(sizeof(Struct_140867c20_a1) == 0x90, "Struct_140867c20_a1 layout");
 }
 struct TESObjectCELL;
-// Opaque_140868f20_actor: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140868f20_actor;
 // Opaque_140868f20_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140868f20_result;
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* actor /* src: GUESS (low) */);  // 1402e4ac0
@@ -219,22 +213,6 @@ struct MagicItemTraversalFunctor;
 struct TESAmmo;
 struct TESObjectWEAP;
 struct TESShout;
-namespace {
-// Struct_14086b020_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14086b020_ref {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14086b020_ref) == 0xC0, "Struct_14086b020_ref layout");
-}
-namespace {
-// Struct_14086b020_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14086b020_target {
-    unsigned char _pad_0[0x90];
-    char* enchantment;  // 90  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14086b020_target) == 0x98, "Struct_14086b020_target layout");
-}
 extern "C" int TESShout_GetHighestVariation(TESShout* p);  // 140387e20
 extern "C" void MagicItem_Traverse(MagicItem* self, MagicItemTraversalFunctor* param_2);  // 140151d10
 extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* self, TESObjectWEAP* obj, TESAmmo* p3);  // 14041ec50
@@ -251,8 +229,6 @@ struct HDF {
 }
 struct AIProcess;
 struct TESForm;
-// Opaque_14086b3d0_form: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14086b3d0_form;
 extern "C" float sub_1406874a0(void* a);
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(AIProcess* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(AIProcess* a);  // 1406eb4b0
@@ -263,7 +239,7 @@ extern "C" float acosf_a98fa(float);  // 1415a98fa
 extern "C" float DAT_141b5be30;
 extern "C" float DAT_141b5be64;
 namespace {
-__forceinline float SqrtSs(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float SqrtSs(float x) { return sqrtf(x); }
 }
 // 140867050
 namespace {
@@ -273,28 +249,6 @@ __forceinline float absf_bits(float x) {
 }
 }
 struct BSNavmesh;
-namespace {
-// Struct_140869400_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140869400_unk10 {
-    unsigned char _pad_0[0x28];
-    long long unk28;  // 28
-};
-static_assert(sizeof(Struct_140869400_unk10) == 0x30, "Struct_140869400_unk10 layout");
-}
-namespace {
-// Struct_140869400_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140869400_self {
-    float locationX;                        // 00  src: GUESS (medium)
-    float locationY;                        // 04  src: GUESS (medium)
-    float locationZ;                        // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    Struct_140869400_unk10* navMesh;  // 10  src: GUESS (low) (field of BSPathingLocation)
-    unsigned char _pad_18[0x10];
-    unsigned short flags;  // 28  src: GUESS (low)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_140869400_self) == 0x30, "Struct_140869400_self layout");
-}
 // 1411b6ab0
 namespace {
 struct Rec;
@@ -352,15 +306,6 @@ struct Struct_14086b1b0_self {
 };
 static_assert(sizeof(Struct_14086b1b0_self) == 0x1A0, "Struct_14086b1b0_self layout");
 }
-namespace {
-// Struct_14086b1b0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14086b1b0_child {
-    unsigned char _pad_0[0x70];
-    int hostileCount;  // 70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14086b1b0_child) == 0x74, "Struct_14086b1b0_child layout");
-}
-
 // sub_1405691d0  name: CombatUtilities::GetCapsuleSupportPoint  // src: GUESS (confidence: medium) (computes the point of a capsule that is farthest in a direction)
 // sub_1405691d0: out = support-style point along a normalised direction. Normalises *dir (zero if
 // shorter than 1e-6); picks base = support[1..3] (+ support[4..6] when the direction faces that axis), then
@@ -371,7 +316,7 @@ float* CombatUtilities::GetCapsuleSupportPoint(float* out /* src: GUESS (high) *
     float x = dir[0];  // src: GUESS (medium)
     float y = dir[1];  // src: GUESS (medium)
     float z = dir[2];  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((y * y + x * x) + z * z)));  // src: GUESS (medium)
+    float len = sqrtf((y * y + x * x) + z * z);  // src: GUESS (medium)
     float nx, ny, nz;  // src: GUESS (medium)
     if (len > 1e-6f) {
         float inv = 1.0f / len;  // src: GUESS (high)
@@ -485,7 +430,7 @@ float* CombatUtilities::GetAngleToProjectedPoint(float* out /* src: GUESS (high)
     float dz = to[2] - from[2];  // src: GUESS (medium) vertical delta
     float dx = to[0] - from[0];  // src: GUESS (medium) x delta
     float dy = to[1] - from[1];  // src: GUESS (medium) y delta
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));  // src: GUESS (medium) distance
+    float len = sqrtf(dy * dy + dx * dx + dz * dz);  // src: GUESS (medium) distance
     float dir[3];  // src: GUESS (medium) normalized direction
     if (len > 1e-06f) {
         float inv = 1.0f / len;  // src: GUESS (medium) reciprocal length
@@ -638,7 +583,7 @@ float CombatUtilities::FindAngleOfProjectile_1408677c0(TESObjectREFR* self, floa
     float x = v[0];  // src: GUESS (high)
     float z = v[2];  // src: GUESS (high)
     v[2] = 0.0f;
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));  // src: GUESS (high)
+    float len = sqrtf(x * x + y * y);  // src: GUESS (high)
     if (s == 0.0f) s = Projectile_GetSpeed(self);
     Obj* o = (Obj*)self->data.objectReference;  // src: GUESS (medium)
     float f;  // src: GUESS (medium)
@@ -681,11 +626,11 @@ float CombatUtilities::GetProjectileMaximumRange(void* a1__p, float launchSpeed 
 // static
 bool CombatUtilities::CanActorExistInTargetSpace(void* apActor__p, TESObjectREFR* apTarget /* name src: FO4_PDB */) {
     SKD_FN(140868f20);
-    Opaque_140868f20_actor* apActor /* name src: FO4_PDB */ = (Opaque_140868f20_actor*)apActor__p;
+    TESObjectREFR* apActor /* name src: FO4_PDB */ = (TESObjectREFR*)apActor__p;
     char buf[40];  // src: GUESS (medium) scratch out-buffer for sub_1402f0b70
     Opaque_140868f20_result* result = (Opaque_140868f20_result*)apTarget->GetWorldLocation(buf);  // src: GUESS (medium)
     // actor check short-circuits before the target-derived predicate
-    if (TESObjectREFR_GetRefPersists((TESObjectREFR*)apActor))
+    if (TESObjectREFR_GetRefPersists(apActor))
         return true;
     return BGSWorldLocation_IsLocationLoaded((TESObjectCELL*)result) != 0;
 }
@@ -732,7 +677,7 @@ bool CombatUtilities::CheckStraightPathFast(TESForm* form /* src: GUESS (high) *
 
     float dy = targetPos[1] - startPos[1];  // src: GUESS (low)
     float dx = targetPos[0] - startPos[0];  // src: GUESS (low)
-    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));  // src: GUESS (low)
+    float dist = sqrtf(dx * dx + dy * dy);  // src: GUESS (low)
 
     float dirY;  // src: GUESS (low)
     float dirX;  // src: GUESS (low)
@@ -762,7 +707,7 @@ bool CombatUtilities::CheckStraightPathFast(TESForm* form /* src: GUESS (high) *
 
     if (((uint8_t(__fastcall*)(void*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(&path) && BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)&path, (long long*)&nav)) {
         uint64_t meshData = nav.ptr->unk28;  // src: GUESS (low)
-        uint32_t flags = *(uint32_t*)&((Struct_14086a000_meshData_el*)meshData)[(uint64_t)nav.idx].flags;  // src: GUESS (low)
+        uint32_t flags = *&((Struct_14086a000_meshData_el*)meshData)[(uint64_t)nav.idx].flags;  // src: GUESS (low)
         if (((flags >> 9) & 1) == 0) {
             float maxDistSq;  // src: GUESS (low)
             if (slack < 0.0f) {
@@ -775,7 +720,7 @@ bool CombatUtilities::CheckStraightPathFast(TESForm* form /* src: GUESS (high) *
             float dSq = CombatNavmeshSearchT_SquaredDistance2D((char*)&path, adjPos, (float*)&closestPath);  // src: GUESS (low)
             if (dSq >= maxDistSq) {
                 if (dSq < kFloat_Max) {
-                    float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dSq))) - radius;  // src: GUESS (low)
+                    float d = sqrtf(dSq) - radius;  // src: GUESS (low)
                     float nz = startPos[2];  // src: GUESS (low)
                     float ny = d * dirY + startPos[1];  // src: GUESS (low)
                     float nx = d * dirX + startPos[0];  // src: GUESS (low)
@@ -878,8 +823,8 @@ float CombatUtilities::CalculateRelativeVelocity(CombatNavmeshSearchT* self /* s
     ((TESObjectREFR*)self)->GetLinearVelocity(&dir);
     float len2 = dir.y * dir.y + dir.x * dir.x;  // src: GUESS (medium)
     if (len2 <= 0.0000000099999991f) return 0.0f;
-    float dy = target[1] - *(float*)&((CombatNavmeshSearchT*)fields)->nodeMapSentinel;  // src: GUESS (medium)
-    float dx = target[0] - *(float*)&((CombatNavmeshSearchT*)fields)->unk54;  // src: GUESS (medium)
+    float dy = target[1] - ((TESObjectREFR*)fields)->data.location.y;  // src: GUESS (medium)
+    float dx = target[0] - ((TESObjectREFR*)fields)->data.location.x;  // src: GUESS (medium)
     float num = dy * dir.y + dx * dir.x;  // src: GUESS (medium)
     float den = dy * dy + dx * dx;  // src: GUESS (medium)
     return _mm_cvtss_f32(_mm_div_ss(_mm_set_ss(num), _mm_sqrt_ss(_mm_set_ss(den))));
@@ -968,7 +913,7 @@ float CombatUtilities::CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium
     char* target = (char*)weapon;  // src: GUESS (medium)
     float damageRatio = 0.0f;  // src: GUESS (medium)
     if (!weapon) {
-        char* c = (char*)((Struct_14086b020_ref*)ref)->actorValueOwner;  // src: GUESS (low)
+        char* c = (char*)&static_cast<ActorValueOwner&>(*((Actor*)ref));  // src: GUESS (low)
         if (!ref) c = 0;
         return CombatFormulas_CalcWeaponDamagePerSecond(c, 0, 0);
     }
@@ -979,20 +924,20 @@ float CombatUtilities::CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium
         if (formTypeId != 0x77) return 0.0f;
         {
             int entryIdx = TESShout_GetHighestVariation((TESShout*)weapon);  // src: GUESS (low)
-            target = ((Struct_14086b020_weapon_el*)((Struct_14086b020_weapon_h*)weapon)->variations)[(long long)entryIdx].spell;
+            target = ((Struct_14086b020_weapon_el*)&weapon->alternateTextures)[(long long)entryIdx].spell;
         }
         goto L10;
     }
     if (!ammo && ((unsigned char)(weapon->weaponData.animationType - 7) & 0xfd) == 0)
         ammo = ref->GetCurrentAmmo();
     if (((TESObjectWEAP*)target)->weaponData.animationType == 8) {
-        target = ((Struct_14086b020_target*)target)->enchantment;
+        target = (char *)((TESObjectWEAP*)target)->formEnchanting;
         goto L10;
     }
     if (!ammo || ammo->formType != 0x2a)
         ammo = 0;
     {
-        char* refSubObject = (char*)((Struct_14086b020_ref*)ref)->actorValueOwner;  // src: GUESS (low)
+        char* refSubObject = (char*)&static_cast<ActorValueOwner&>(*((Actor*)ref));  // src: GUESS (low)
         if (!ref) refSubObject = 0;
         return ((Fn3)CombatFormulas_CalcWeaponDamagePerSecond)(refSubObject, target, (char*)ammo);
     }
@@ -1034,12 +979,12 @@ bool CombatUtilities::IsInAttackRange(Actor* actor /* src: GUESS (high) */, TESO
         char** entry = (char**)process->equippedForms.data;  // src: GUESS (medium)
         char** entryEnd = (char**)&((Struct_AIProcess_equippedForms_data_el*)entry)[(unsigned long long)count];  // src: GUESS (medium)
         for (; entry != entryEnd; entry += 2) {
-            Opaque_14086b3d0_form* form = (Opaque_14086b3d0_form*)*entry;  // src: GUESS (medium)
+            TESForm* form = (TESForm*)*entry;  // src: GUESS (medium)
             if (form) {
-                if (CombatUtilities_IsOffensiveItem((TESForm*)form)) {
+                if (CombatUtilities_IsOffensiveItem(form)) {
                     int outInt = 0;  // src: GUESS (low)
                     float range = 0.0f;  // src: GUESS (medium)
-                    ((void (*)(TESObjectREFR* a1, TESForm* a2, void* a3, void* a4, TESAmmo* a5))CombatUtilities_CalculateItemRanges)(self_, (TESForm*)form, &outInt, &range, nullptr);
+                    ((void (*)(TESObjectREFR* a1, TESForm* a2, void* a3, void* a4, TESAmmo* a5))CombatUtilities_CalculateItemRanges)(self_, form, &outInt, &range, nullptr);
                     if (!(bestRange > range))
                         bestRange = range;
                 }
@@ -1223,19 +1168,19 @@ float CombatUtilities::ComputeProjectileTime(float numerator /* src: GUESS (medi
 // static
 unsigned char CombatUtilities::CheckPathingLineOfSight(void* self__p, long long query /* src: GUESS (low) */, long long outRec /* src: GUESS (high) */) {
     SKD_FN(140869400);
-    Struct_140869400_self* self /* src: GUESS (high) */ = (Struct_140869400_self*)self__p;
+    BSPathingLocation* self /* src: GUESS (high) */ = (BSPathingLocation*)self__p;
     if (((unsigned char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self) && BSPathingLocation_HasNavMeshData(self)) {
         Guard56 g;  // src: GUESS (low) (stack guard object, destructor calls sub_1411b6ab0)
-        unsigned short flags = self->flags;  // src: GUESS (medium)
-        long long cellRef = self->navMesh->unk28;  // src: GUESS (medium)
+        unsigned short flags = self->triangle;  // src: GUESS (medium)
+        long long cellRef = (long long)self->navMesh->navMesh;  // src: GUESS (medium)
         // the start of the query is the same 0x28 record as the hit: {mesh, poly @8, edge = -1 @0x10, point @0x18} (retail rbp-0x11)
         Out start;  // src: GUESS (medium)
         start.v11 = cellRef;
         start.v12 = flags;
         start.edge = -1;
-        *(float*)&start.v13 = self->locationX;
-        *((float*)&start.v13 + 1) = self->locationY;
-        *(float*)&start.v14 = self->locationZ;
+        *(float*)&start.v13 = self->location.x;
+        *((float*)&start.v13 + 1) = self->location.y;
+        *(float*)&start.v14 = self->location.z;
         Out out;  // src: GUESS (medium) (navmesh hit record filled by sub_14086c310)
         long long& hitXY = out.v13;  // src: GUESS (medium) (retail: the hit point lives in the record at +0x18 (rsp0-0x90))
         int& hitZ = out.v14;  // src: GUESS (low)
@@ -1272,7 +1217,7 @@ bool CombatUtilities::IsOffensiveItem(void* self__p) {
         if (kind == 0x29) {
             isActive = true;
             if (self->animationType == 8) {
-                Struct_14086b1b0_child* child = (Struct_14086b1b0_child*)self->enchantment;  // src: GUESS (low)
+                MagicItem* child = (MagicItem*)self->enchantment;  // src: GUESS (low)
                 if (!child || child->hostileCount <= 0)
                     return false;
             }
@@ -1283,7 +1228,7 @@ bool CombatUtilities::IsOffensiveItem(void* self__p) {
         if (kind != 0x77)
             return isActive;  // src: GUESS (low)
         int slot = TESShout_GetHighestVariation((TESShout*)self);  // src: GUESS (low)
-        Struct_14086b1b0_child* child = (Struct_14086b1b0_child*)((Struct_14086b1b0_self_el*)((Struct_14086b1b0_self_h*)self)->variations)[(long long)slot].spell;  // src: GUESS (low)
+        MagicItem* child = (MagicItem*)((Struct_14086b1b0_self_el*)((Struct_14086b1b0_self_h*)self)->variations)[(long long)slot].spell;  // src: GUESS (low)
         if (!child)
             return false;
         return child->hostileCount > 0;
@@ -1296,7 +1241,7 @@ bool CombatUtilities::IsOffensiveItem(void* self__p) {
 // static
 bool CombatUtilities::IsStaggeredOrRecoiling(const Actor* actorRef /* src: GUESS (medium) */) {
     SKD_FN(14086aa30);
-    uint32_t v = (const uint32_t)actorRef->actorState2.weaponState;
+    uint32_t v = actorRef->actorState2.weaponState;
     if ((uint8_t)(v >> 13) & 1)
         return true;
     return (v & 0xC00) == 0x800;

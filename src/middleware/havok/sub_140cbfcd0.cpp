@@ -1,5 +1,6 @@
 // name: hkPackfileData::addExport  // src: FO4_PDB (hkPackfileData::addExport, obj order: same position between paired neighbours, sim 0.93)
 // sub_140cbfcd0: push (a2,a3) pair onto array at this+0x78 (grow when full); returns new count
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include <windows.h>
 #include "global_names.h"  // global names
 #include "types/hkPackfileData.h"

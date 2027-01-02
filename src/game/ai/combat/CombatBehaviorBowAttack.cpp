@@ -4,14 +4,6 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_14055e670_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14055e670_self {
-    unsigned char _pad_0[0x8];
-    unsigned char bowDrawnTimeStamp[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorBowAttack)
-};
-static_assert(sizeof(Struct_14055e670_self) == 0x10, "Struct_14055e670_self layout");
-}
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
 extern "C" void AITimeStamp_SaveGame(void* self, BGSSaveGameBuffer* stream);
 struct BGSLoadGameBuffer;
@@ -24,7 +16,7 @@ void CombatBehaviorBowAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (
     SKD_FN(14055e670);
     CombatBehaviorBowAttack* self /* src: GUESS (medium) */ = this;
     AITimer_SaveGame(self, stream);
-    AITimeStamp_SaveGame(((Struct_14055e670_self*)self)->bowDrawnTimeStamp, stream);
+    AITimeStamp_SaveGame(self->bowDrawnTimeStamp, stream);
 }
 
 // sub_14055e6b0  name: CombatBehaviorBowAttack::LoadGame  // src: FO4_PDB (CombatBehaviorBowAttack::LoadGame, Diaphora partial match (Mnemonics and names, ratio 0.836), agrees with candidate rank 1)

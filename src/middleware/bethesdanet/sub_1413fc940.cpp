@@ -27,9 +27,9 @@ extern "C" bool bnet_Json_ReadNumberMember(void* ctx, const char* name, void* fi
 extern "C" bool sub_1413fc940(void* json /* src: GUESS (low) */, Struct_1413fc940_a2* object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* request /* src: GUESS (low) */) {
     void* numberContext[4];
     void* bucketContext[4];
-    *out = 0;
     numberContext[2] = out;
     bucketContext[2] = out;
+    *out = 0;
     numberContext[1] = json;
     numberContext[3] = request;
     bucketContext[1] = json;

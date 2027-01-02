@@ -199,15 +199,6 @@ static_assert(sizeof(Struct_141564a80_psCbSlot) == 0x10, "Struct_141564a80_psCbS
 }
 
 namespace {
-// Struct_141564e30_guard: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141564e30_guard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141564e30_guard) == 0x8, "Struct_141564e30_guard layout");
-}
-
-namespace {
 // Struct_14158c1a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14158c1a0_dst {
     long long unk00;                    // 00
@@ -1031,7 +1022,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         float dirY = ((NiAVObject*)unk48)->world.rotate.entry[1][0];
         float dirZ = ((NiAVObject*)unk48)->world.rotate.entry[2][0];
         float sq = (dirY * dirY + dirX * dirX) + (dirZ * dirZ);
-        float dirLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sq)));
+        float dirLength = sqrtf(sq);
         float tmp[4] = {0.0f, 0.0f, 0.0f, 0.0f};
         if (dirLength > 1e-6f) {
             float inv = 1.0f / dirLength;
@@ -1211,7 +1202,6 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
 }
 
 // sub_141564680  name: BSImagespaceShader::Ctor  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_141564680 -- BSImagespaceShader constructor.
 void* BSImagespaceShader::Ctor(void* ctorArg /* src: GUESS (low) */) {
     SKD_FN(141564680);
     __assume(this != nullptr);
@@ -1245,12 +1235,12 @@ bool BSImagespaceShader::SetupTechnique() {
     bool result = this->FindShaderPair(0, 0, 0);
     if (result) {
         unsigned int v;
-        if (g_BSGraphics_RenderLocalMap_int == g_Main_Swap_int_2) {
-            v = g_BSGraphics_RenderLocalMap_pStateCache;
-        } else {
+        if (g_BSGraphics_RenderLocalMap_int != g_Main_Swap_int_2) {
             g_BSGraphics_RenderLocalMap_int = g_Main_Swap_int_2;
             v = g_BSGraphics_RenderLocalMap_pStateCache | 0x80u;
             g_BSGraphics_RenderLocalMap_pStateCache = v;
+        } else {
+            v = g_BSGraphics_RenderLocalMap_pStateCache;
         }
         if (g_BSShaderAccumulator_RenderBatches_1ef40_flag) {
             v |= 0x100u;
@@ -1436,17 +1426,17 @@ long long BSImagespaceShader::Render(BSTriShape* shape, ImageSpaceShaderParam* p
     }
     self->PreRender();
     BSSpinLockState* passContext = (BSSpinLockState*)BSGraphics_GetThreadRenderContext();  // src: GUESS (low)
-    Struct_141564e30_guard* guardHandle = 0;  // src: GUESS (low)
+    clib::BSSpinLock* guardHandle = 0;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor((void**)&guardHandle, (volatile unsigned long*)passContext);
     BSRenderPass* renderPass = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)self, 0, shape, 0x5C006076u, 0, 0);  // src: GUESS (medium)
     BSBatchRenderer_RenderPassImmediately(renderPass, 0x5C006076u, 0, 0);
     BSRenderPass_ClearRenderPass(renderPass);
-    Struct_141564e30_guard* guard = guardHandle;  // src: GUESS (low)
+    clib::BSSpinLock* guard = guardHandle;  // src: GUESS (low)
     if (guard) {
         _mm_lfence();
-        if (guard->ownerThread == GetCurrentThreadId()) {
+        if (guard->owningThread == GetCurrentThreadId()) {
             if (guard->lockCount == 1) {
-                guard->ownerThread = 0;
+                guard->owningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange((volatile long*)&guard->lockCount, 0, 1);
             } else {

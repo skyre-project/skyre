@@ -7,7 +7,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c220  name: ExtraAlphaCutoff::~ExtraAlphaCutoff  // src: COMMONLIB (vtable slot 0x0: ~ExtraAlphaCutoff() override)
-// BSExtraData scalar deleting dtor: set vtable, optionally free (size 0x18), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraAlphaCutoff::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017c220);
     ExtraAlphaCutoff* self /* src: GUESS (high) */ = this;

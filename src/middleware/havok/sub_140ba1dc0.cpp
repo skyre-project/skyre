@@ -1,20 +1,12 @@
 // name: hkpPhysicsData::createWorld  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.556, 5 matched callees agree; declared hkpWorld * hkpPhysicsData::createWorld(hkBool))
 // sub_140ba1dc0: TLS-allocated 0x430 object setup, per-entry visitor loop, releases cached refs; returns the object.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkMemoryRouter.h"
 #include "types/hkpWorldCinfo.h"
 #include "types/hkpPhysicsData.h"
 #include "types/hkpCollisionDispatcher.h"
 #include "types/hkpWorld.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140ba1dc0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ba1dc0_tls {
-    unsigned char _pad_0[0x58];
-    void* heap;  // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ba1dc0_tls) == 0x60, "Struct_140ba1dc0_tls layout");
-}
 
 namespace {
 // Struct_140ba1dc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -78,14 +70,14 @@ extern "C" hkpWorld* sub_140ba1dc0(hkpPhysicsData* physData /* src: GUESS (low) 
     hkpWorldCinfo* cinfoSrc;
     hkpWorldCinfo_ctor_4dfa0((char*)&c);
     if (physData->worldCinfo) {
-        Struct_140ba1dc0_tls* tls = (Struct_140ba1dc0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* obj = tls->heap;
         Struct_140ba1dc0_p* p = (Struct_140ba1dc0_p*)((hkMemoryAllocator*)obj)->blockAlloc(0x430);
         p->memSizeAndFlags = 0x430;
         cinfoSrc = physData->worldCinfo;
         worldOut = (hkpWorld*)hkpWorld_ctor_531c0(p, cinfoSrc, 0x132b468);
     } else {
-        Struct_140ba1dc0_tls* tls = (Struct_140ba1dc0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* obj = tls->heap;
         Struct_140ba1dc0_p* p = (Struct_140ba1dc0_p*)((hkMemoryAllocator*)obj)->blockAlloc(0x430);
         p->memSizeAndFlags = 0x430;

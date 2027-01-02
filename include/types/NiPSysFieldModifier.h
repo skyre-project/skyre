@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/NiPSysModifier.h"
 
+struct NiAVObject;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -99,7 +100,7 @@ struct NiPSysFieldModifier : public NiPSysModifier {
 
     // flat union member was: const NiPSysFieldModifier_vtbl* vtbl;         // classhdr: vtable access
 
-    void* fieldObj;                           // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
+    NiAVObject* fieldObj;                     // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)  // type src: FO4_PDB
     float magnitude;                          // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
     float attenuation;                        // 3C  // src: GAMEBRYO_SRC +0x3C (old: unk3C)
     uint8_t useMaxDistance;                   // 40  std::uint8_t  // src: GAMEBRYO_SRC +0x40 (old: unk40)

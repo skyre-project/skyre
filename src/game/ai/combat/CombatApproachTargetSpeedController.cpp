@@ -1,5 +1,6 @@
 // CombatApproachTargetSpeedController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatApproachTargetSpeedController.h
+#include <math.h>
 #include "static_name_hash.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/MovementControllerNPC.h"
@@ -47,7 +48,7 @@ extern "C" void CombatPath_SetNormalizedSpeed(int* self, float a2);  // 1408d96b
 extern "C" void CombatPath_SetAccelerationDecelerationMult(int* self, float accelScale, float decelScale);  // 1408d9950
 extern "C" float CombatPath_CalculateSpeed_d9b80(void* self, int idx);  // 1408d9b80
 extern "C" float InterpolateTwoSegmentClamped(float a1, float rangeStart, float midX, float rangeEnd, float startY, float midY, float endY);  // 1408f1c10
-extern "C" float IMovementState_NormalizeSpeed(void* self, double a2);  // 1411d6a50
+extern "C" float IMovementState_NormalizeSpeed(void* self, float a2);  // 1411d6a50
 extern "C" float DAT_1417e2820;
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_1418121c8;
@@ -125,7 +126,7 @@ extern "C" unsigned DAT_143255a20;
 extern "C" char str_14196b678[];
 
 // sub_140888750  name: CombatApproachTargetSpeedController::~CombatApproachTargetSpeedController  // src: GUESS (confidence: high) (scalar deleting dtor, sub_140888750 description)
-// sub_140888750: scalar deleting destructor (base dtor, optional sized delete when flags&1), returns this.
+// sub_140888750: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatApproachTargetSpeedController* CombatApproachTargetSpeedController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140888750);
     NiRefObject_dtor_54f30(this);
@@ -188,7 +189,7 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
             float dx = tx - actor->data.location.x;  // src: GUESS (medium)
 
             float lenSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+            float len = sqrtf(lenSq);  // src: GUESS (medium)
             float nx, ny, nz;  // src: GUESS (medium)
             if (len > kFloat_1em6_copy2) {
                 float invLen = kFloat_1_copy10 / len;  // src: GUESS (medium)
@@ -238,7 +239,7 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
             }
         }
 
-        float normSpeed = IMovementState_NormalizeSpeed(((Struct_1408edf60_actor*)actor)->movementState, _mm_cvtsd_f64(_mm_castps_pd(_mm_set_ss(speed))));  // src: GUESS (medium)
+        float normSpeed = IMovementState_NormalizeSpeed(((Struct_1408edf60_actor*)actor)->movementState, speed);  // src: GUESS (medium)
         CombatPath_SetNormalizedSpeed(moveData, normSpeed);
 
         bool flag = false;  // src: GUESS (medium)

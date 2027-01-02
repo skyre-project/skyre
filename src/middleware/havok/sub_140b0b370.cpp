@@ -3,6 +3,7 @@
 // variable binding set when not set), all distinct, a normalized knee axis, a valid knee angle range and ankle heights
 // inside their range. The first failure writes its message to the error text and returns false.
 #include "types/hkbFootIkModifier.h"
+#include "types/hkbFootIkModifierLeg.h"
 
 #include <cstddef>
 #include <xmmintrin.h>
@@ -10,35 +11,13 @@
 
 namespace {
 // Leg of a foot IK modifier, stride 0xA0; src: SHAPE (field names are from the error texts of this function)
-struct Struct_140b0b370_leg {
-    unsigned char _pad_0[0x40];
-    alignas(16) float kneeAxisLS[4];  // 40  // src: GUESS (confidence: high) (the knee axis, must be normalized)
-    unsigned char _pad_50[0x20];
-    float footPlantedAnkleHeightMS;     // 70  // src: GUESS (confidence: high) (named by the error text)
-    float footRaisedAnkleHeightMS;      // 74  // src: GUESS (confidence: high) (named by the error text)
-    float maxAnkleHeightMS;             // 78  // src: GUESS (confidence: high) (named by the error text)
-    float minAnkleHeightMS;             // 7C  // src: GUESS (confidence: high) (named by the error text)
-    float maxKneeAngleDegrees;          // 80  // src: GUESS (confidence: high) (named by the error text)
-    float minKneeAngleDegrees;          // 84  // src: GUESS (confidence: high) (named by the error text)
-    unsigned char _pad_88[0x8];
-    short hipIndex;                     // 90  // src: GUESS (confidence: high) (bound as "legs:%d/hipIndex")
-    short kneeIndex;                    // 92  // src: GUESS (confidence: high) (bound as "legs:%d/kneeIndex")
-    short ankleIndex;                   // 94  // src: GUESS (confidence: high) (bound as "legs:%d/ankleIndex")
-    unsigned char _pad_96[0xA];
-};
-static_assert(sizeof(Struct_140b0b370_leg) == 0xA0, "Struct_140b0b370_leg layout");
-static_assert(offsetof(Struct_140b0b370_leg, kneeAxisLS) == 0x40, "kneeAxisLS offset");
-static_assert(offsetof(Struct_140b0b370_leg, footPlantedAnkleHeightMS) == 0x70, "footPlantedAnkleHeightMS offset");
-static_assert(offsetof(Struct_140b0b370_leg, minKneeAngleDegrees) == 0x84, "minKneeAngleDegrees offset");
-static_assert(offsetof(Struct_140b0b370_leg, hipIndex) == 0x90, "hipIndex offset");
-static_assert(offsetof(Struct_140b0b370_leg, ankleIndex) == 0x94, "ankleIndex offset");
 
 // The part of the foot IK modifier this function uses; src: SHAPE (unk<offset> where no class identity is known)
 struct Struct_140b0b370_modifier {
     unsigned char _pad_0[0x10];
     void* bindingSet;  // 10  // src: GUESS (confidence: high) (the variable binding set the bone names are looked up in)
     unsigned char _pad_18[0x68];
-    Struct_140b0b370_leg* legs;         // 80  // src: GUESS (confidence: high) (array of legs)
+    hkbFootIkModifierLeg* legs;         // 80  // src: GUESS (confidence: high) (array of legs)
     int legCount;                       // 88  // src: GUESS (confidence: high) (number of legs)
 };
 static_assert(offsetof(Struct_140b0b370_modifier, bindingSet) == 0x10, "bindingSet offset");
@@ -80,7 +59,7 @@ extern "C" bool sub_140b0b370(hkbFootIkModifier* self /* src: GUESS (high) */, v
         hkString_sprintf_a5880(kneeName, str_legsKneeIndex, legIndex);
         hkString_sprintf_a5880(hipName, str_legsHipIndex, legIndex);
 
-        Struct_140b0b370_leg* leg = &(*(Struct_140b0b370_leg**)&self->legs.data)[legIndex];
+        hkbFootIkModifierLeg* leg = &(*(hkbFootIkModifierLeg**)&self->legs.data)[legIndex];
 
         // Each bone is set on the leg, or else bound by name in the binding set.
         const bool ankleOk = leg->ankleIndex >= 0 ||
@@ -102,7 +81,7 @@ extern "C" bool sub_140b0b370(hkbFootIkModifier* self /* src: GUESS (high) */, v
         }
 
         bool isNormal = false;
-        if (!*hkVector4_isNormalized3((__m128*)leg->kneeAxisLS, &isNormal, 0.0001f)) {
+        if (!*hkVector4_isNormalized3((__m128*)&leg->kneeAxisLS, &isNormal, 0.0001f)) {
             hkStringPtr_ctor_a77f0(errorText, str_TheKneeAxisLSMustBeNormalized);
             return false;
         }

@@ -7,6 +7,8 @@
 //    exists; for mouse events 0x40/0x80 additionally require the root's focus slot to be this very object.
 // 3. When handled, append {rc=2, owner=a1 (AddRef'd), 0, copy of the 16-byte event} to the root's pending list.
 #include "types/Struct_140d5df40.h"
+#include "types/GASStringNode.h"
+#include "types/GASEnvironment.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxSprite.h"
 #include "global_names.h"  // global names
@@ -61,15 +63,6 @@ static_assert(sizeof(Struct_140d63740_root) == 0x2518, "Struct_140d63740_root la
 }
 
 namespace {
-// Struct_140d63740_root0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d63740_root0 {
-    unsigned char _pad_0[0xF0];
-    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d63740_root0) == 0xF8, "Struct_140d63740_root0 layout");
-}
-
-namespace {
 // Struct_140d63740_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d63740_a2 {
     unsigned char _pad_0[0xB];
@@ -112,15 +105,6 @@ struct Struct_140d63740_st {
     unsigned char caps;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d63740_st) == 0x59, "Struct_140d63740_st layout");
-}
-
-namespace {
-// Struct_140d63740_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d63740_v30 {
-    unsigned char _pad_0[0x18];
-    int length;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d63740_v30) == 0x1C, "Struct_140d63740_v30 layout");
 }
 
 namespace {
@@ -176,10 +160,10 @@ extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_
     }
 
     if (!GFxASCharacter_HasEventHandler((char*)self, (unsigned int*)event)) {
-        Struct_140d63740_v30* eventName;
-        Struct_140d63740_root0* root0 = (Struct_140d63740_root0*)((char* (*)(char*))self->vtbl->vf1C)((char*)self);
-        GASValueProperty_delete_27890(event, (unsigned long long*)&eventName, (char**)&root0->stringContext);
-        if (eventName->length != 0) {
+        GASStringNode* eventName;
+        GASEnvironment* root0 = (GASEnvironment*)((char* (*)(char*))self->vtbl->vf1C)((char*)self);
+        GASValueProperty_delete_27890(event, (unsigned long long*)&eventName, (char**)&root0->StringContext_pContext);
+        if (eventName->Size != 0) {
             unsigned char callBuffer[0x20];
             unsigned char handled = 0;
             Struct_140d63740_owner* owner = (Struct_140d63740_owner*)self->ASMovieClipObj;

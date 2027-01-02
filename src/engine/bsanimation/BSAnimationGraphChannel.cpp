@@ -7,7 +7,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_14021f0c0  name: BSAnimationGraphChannel::~BSAnimationGraphChannel  // src: COMMONLIB (vtable slot 0x0: virtual ~BSAnimationGraphChannel())
-// BSAnimationGraphChannel scalar deleting destructor: set vtable, base dtor on +0x10, optional delete(this,0x20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSAnimationGraphChannel* BSAnimationGraphChannel::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14021f0c0);
     *(void**)this = BSAnimationGraphChannel_vftable;

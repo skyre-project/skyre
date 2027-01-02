@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/NiTMap.h"
 
+struct BSFile;
 struct BGSSaveLoadStatsMap;
 
 struct BGSSaveLoadStatsMap_vtbl {
@@ -48,7 +49,7 @@ struct BGSSaveLoadStatsMap : public NiTMap {
     unsigned char _pad_1C[0x4];
     int64_t miscSaveStats;                    // 20  std::int64_t  // src: FO4_PDB (confidence: high) BGSSaveLoadStatsMap::MiscSaveStats (list written under Misc Stats in OutputStats in both games)
     int64_t miscSaveStatsNext;                // 28  std::int64_t  // src: FO4_PDB (confidence: high) BGSSaveLoadStatsMap::MiscSaveStats.m_pkNext (cleared after the list head and before the file pointer in the constructor)
-    void* file;                               // 30  // src: FO4_PDB +0x30 (old: unk30)
+    BSFile* file;                             // 30  // src: FO4_PDB +0x30 (old: unk30)  // type src: FO4_PDB
     int32_t outputStats;                      // 38  std::int32_t  // src: FO4_PDB (confidence: medium) BGSSaveLoadStatsMap::uiOutputStats (old: unk38)
     unsigned char _pad_3C[0x4];
 

@@ -1,30 +1,13 @@
 // hkbSequence: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbSequence.h
 #include "types/hkbContext.h"
+#include "types/hkbCharacter.h"
+#include "types/hkbSymbolIdMap.h"
 #include "types/hkbSequence.h"
 #include "global_names.h"  // global names
 #include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_140b1a2c0_a2: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b1a2c0_a2 {
-    unsigned char _pad_0[0x58];
-    void* behaviorGraph;  // 58  src: GUESS (medium)
-    unsigned char _pad_60[0x20];
-    char* eventQueue;  // 80  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140b1a240_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b1a240_v5 {
-    unsigned char _pad_0[0x20];
-    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1a240_v5) == 0x28, "Struct_140b1a240_v5 layout");
-}
 
 namespace {
 // Struct_140b1a2c0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -214,9 +197,9 @@ void hkbSequence::calcContentStatistics_140b19fc0(char* collector /* src: GUESS 
 long long hkbSequence::handleEvent_1a240(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned int* e /* name src: FO4_PDB */) {
     SKD_FN(140b1a240);
     long long result = *e;
-    Struct_140b1a240_v5* eventMap = (Struct_140b1a240_v5*)this->eventIdMap;
+    hkbSymbolIdMap* eventMap = this->eventIdMap;
     if (eventMap && (int)result >= 0)
-        result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&eventMap->idMap, (long long)((int)result + 1), -1);
+        result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&eventMap->externalToInternalMap, (long long)((int)result + 1), -1);
     if ((char)this->isEnabled) {
         if (this->disableEventId == (int)result)
             this->isEnabled = 0;
@@ -235,7 +218,7 @@ void* hkbSequence::Update_1a2c0(void** contextPtr /* src: GUESS (medium) */, flo
     void* result = 0;
     if ((unsigned char)this->isEnabled) {
         Struct_140b1a2c0_v6* eventQueue = (Struct_140b1a2c0_v6*)contextPtr[3];
-        if (!eventQueue) eventQueue = (Struct_140b1a2c0_v6*)((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->eventQueue;
+        if (!eventQueue) eventQueue = (Struct_140b1a2c0_v6*)((hkbCharacter*)(*(char**)contextPtr))->eventQueue;
         void* eventIdMap = this->eventIdMap;
         int index = 0;
         bool unk20 = false;
@@ -294,7 +277,7 @@ void* hkbSequence::Update_1a2c0(void** contextPtr /* src: GUESS (medium) */, flo
                 intIndex += 8;
             } while (index < this->intVariableSequencedData.size);
         }
-        result = hkbBehaviorGraph_copyVariablesToMembersRoot(((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->behaviorGraph, (void*)contextPtr, 0);
+        result = hkbBehaviorGraph_copyVariablesToMembersRoot(((hkbCharacter*)(*(char**)contextPtr))->behaviorGraph, (void*)contextPtr, 0);
         if (this->eventIdMap) {
             eventQueue->eventIdMap = unk18;
             eventQueue->isMapped = (char)unk20;

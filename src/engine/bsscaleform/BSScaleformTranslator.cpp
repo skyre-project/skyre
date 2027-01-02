@@ -1,6 +1,7 @@
 // BSScaleformTranslator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScaleformTranslator.h
 #include "types/MemoryManager.h"
+#include "types/GFxRenderConfig.h"
 #include "skd_ints.h"
 #include "types/BucketTable.h"
 #include "types/BSScaleformTranslator.h"
@@ -127,8 +128,6 @@ struct Tmp {
 }
 // Opaque_14117bc50_alloc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14117bc50_alloc;
-// Opaque_14117bc50_result: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14117bc50_result;
 extern "C" void* GRendererD3D1x_CreateRenderer(void*);
 extern "C" char* sub_141010920(void* a, void* b);
 extern "C" void* GFxRenderConfig_ctor_77db0(void*, void*, int);
@@ -338,7 +337,7 @@ __int64 BSScaleformTranslator::Translate(const wchar_t** strRef /* src: GUESS (m
 void** BSScaleformTranslator::AddTranslations_14117bc50(void* listener /* src: GUESS (medium) */) {
     SKD_FN(14117bc50);
     void** slot /* src: GUESS (medium) */ = (void**)this;
-    Opaque_14117bc50_result* result = 0;  // src: GUESS (medium) new object to publish into *slot
+    GFxRenderConfig* result = 0;  // src: GUESS (medium) new object to publish into *slot
     *slot = 0;
     void* obj = GRendererD3D1x_CreateRenderer(slot);  // src: GUESS (medium) freshly created object
     ObjGuard guard = {obj};  // src: GUESS (medium) releases obj on scope exit
@@ -348,7 +347,7 @@ void** BSScaleformTranslator::AddTranslations_14117bc50(void* listener /* src: G
     GMemoryHeap* memMgr = GMemory_pGlobalHeap;  // src: GUESS (medium) allocator global
     Opaque_14117bc50_alloc* alloc = (Opaque_14117bc50_alloc*)((void* (*)(void*, int, int))memMgr->vtbl->Alloc_A)(memMgr, 0x38, 0);  // src: GUESS (medium) 0x38-byte allocation
     if (alloc)
-        result = (Opaque_14117bc50_result*)GFxRenderConfig_ctor_77db0(alloc, obj, 0x11);
+        result = (GFxRenderConfig*)GFxRenderConfig_ctor_77db0(alloc, obj, 0x11);
     if (*slot)
         RefCountImpl_Release(*slot);  // releases the previous occupant (src: GUESS (low))
     *slot = result;

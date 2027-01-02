@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/TESModelTextureSwap.h"
+#include "types/BSHandleRefObject.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/NiObject.h"
 #include "types/TESObjectREFR.h"
@@ -51,26 +52,6 @@ struct Struct_RefRel_p {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_1405d8150_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405d8150_obj_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d8150_obj_2) == 0x30, "Struct_1405d8150_obj_2 layout");
-}
-
-namespace {
-// Struct_1405d8150_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405d8150_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x5];
-    char* handleRefObject;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405d8150_obj) == 0x28, "Struct_1405d8150_obj layout");
 }
 
 namespace {
@@ -217,26 +198,8 @@ struct BGSLoadGameBuffer;
 struct IAnimationGraphManagerHolder;
 struct IAnimationStreamRead;
 struct TESForm;
-namespace {
-// Struct_1405d83b0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as ModelReferenceEffect by the code it comes from or goes to, field names from there)
-struct Struct_1405d83b0_a1 {
-    unsigned char _pad_0[0x48];
-    unsigned char animGraphHolder[0x68];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char loadGameSubBuffer[0x18];          // B0  src: SHAPE (embedded object: address only)
-    char* artObject3D;                        // C8
-};
-static_assert(sizeof(Struct_1405d83b0_a1) == 0xD0, "Struct_1405d83b0_a1 layout");
-}
 // Opaque_1405d83b0_v6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405d83b0_v6;
-namespace {
-// Struct_1405d83b0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d83b0_v3 {
-    unsigned char _pad_0[0x18];
-    void* controllers;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405d83b0_v3) == 0x20, "Struct_1405d83b0_v3 layout");
-}
 extern "C" char IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160(IAnimationGraphManagerHolder* a, IAnimationStreamRead* b);  // 140553160
 extern "C" char* BGSLoadFormData_ctor(void* a);  // 140637370
 extern "C" BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(void* a);  // 140637820
@@ -255,7 +218,6 @@ struct FormGuard {
 }
 
 // sub_1405d67d0  name: ModelReferenceEffect::ModelReferenceEffect  // src: LE_MAP (??0ModelReferenceEffect@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// ModelReferenceEffect constructor: base init, sub-object at +0x48, vtable installs, field zeroing.
 ModelReferenceEffect* ModelReferenceEffect::Construct_1405d67d0() {
     SKD_FN(1405d67d0);
     {
@@ -313,7 +275,6 @@ ModelReferenceEffect* ModelReferenceEffect::Construct_1405d6890(long long* targe
 }
 
 // sub_1405d6970  name: ModelReferenceEffect::~ModelReferenceEffect  // src: FO4_PDB (order: between 1405d6770 and 1405d6a40; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 171, here 199)
-// ModelReferenceEffect dtor: reset vtables, release refcounted members, member dtors, tail to base dtor.
 void* ModelReferenceEffect::Destruct_1405d6970() {
     SKD_FN(1405d6970);
     // Vtable pointers are reset first so base-class calls see the derived layout.
@@ -622,7 +583,7 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
     char* resolved = 0;  // src: GUESS (medium) out-param of handle lookup
     BSAnimationGraphChannel* channel = 0;  // src: GUESS (medium) newly allocated data channel
     BSPointerHandleManagerInterface_GetSmartPointer(&self->target, &resolved);
-    Struct_1405d8150_obj* obj = (Struct_1405d8150_obj*)resolved;  // src: GUESS (medium) object found by handle
+    TESObjectREFR* obj = (TESObjectREFR*)resolved;  // src: GUESS (medium) object found by handle
     if (obj) {
         char* target = 0;  // src: GUESS (medium) obj if its type is 0x3e
         if (obj->formType == 0x3e)
@@ -648,15 +609,15 @@ unsigned int ModelReferenceEffect::CreateAnimationChannels(char* animGraphChanne
                 ((void**)animGraphChannels->data)[index] = channel;
                 if (channel) {
                     _InterlockedIncrement((volatile long*)&channel->_refCount);
-                    obj = (Struct_1405d8150_obj*)resolved;
+                    obj = (TESObjectREFR*)resolved;
                 }
             }
         }
     }
     if (obj) {
-        long prevCount = _InterlockedExchangeAdd((volatile long*)((Struct_1405d8150_obj_2*)obj)->refCount, -1);  // src: GUESS (medium) release of temp ref
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium) release of temp ref
         if (((prevCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
     }
     return 1;
 }
@@ -701,8 +662,7 @@ void ModelReferenceEffect::SwitchFirstThirdPerson() {
 // sub_1405d83b0: conditional form-buffer load/teardown on a1+0xB0, then release of the global slot.
 void ModelReferenceEffect::Shutdown() {
     SKD_FN(1405d83b0);
-    Struct_1405d83b0_a1* object /* src: GUESS (low) */ = (Struct_1405d83b0_a1*)this;
-    void** unkB0 = (void**)&object->loadGameSubBuffer;
+    void** unkB0 = (void**)&this->loadGameSubBuffer.buffer.buffer;
     if ((*unkB0)) {
         // ONE 0x50 BGSLoadFormBuffer (retail rsp0-0x58): the 0x28 head (ctor sub_140637820) and its +0x28 part
         // (sub_140637370, retail rsp0-0x30)
@@ -720,8 +680,8 @@ void ModelReferenceEffect::Shutdown() {
         BGSLoadGameSubBuffer_CreateLoadFormData(unkB0, &lb, 0);
         visitor[0] = AnimationStreamLoadGame_vftable;
         visitor[1] = loadBuffer;
-        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((IAnimationGraphManagerHolder*)&object->animGraphHolder, (IAnimationStreamRead*)visitor)) {
-            Struct_1405d83b0_v3* unkC8 = (Struct_1405d83b0_v3*)object->artObject3D;
+        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160(&static_cast<IAnimationGraphManagerHolder&>(*this), (IAnimationStreamRead*)visitor)) {
+            NiAVObject* unkC8 = this->artObject3D;
             if (unkC8) {
                 NiObject* unk18 = (NiObject*)unkC8->controllers;
                 if (unk18) {

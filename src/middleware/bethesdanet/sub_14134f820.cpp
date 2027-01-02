@@ -2,27 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14134f820: builds a JSON/UGC HTTP request object at self, copies shared_ptr args, returns self.
 #include "bnet_request_object.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_14134f820_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14134f820_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14134f820_c) == 0xC, "Struct_14134f820_c layout");
-}
-
-namespace {
-// Struct_14134f820_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14134f820_d {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14134f820_d) == 0xC, "Struct_14134f820_d layout");
-}
 
 namespace {
 // Struct_14134f820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -80,10 +63,10 @@ extern "C" void* sub_14134f820(bnet::JsonRequest* self, void** session /* src: G
     bnet_Request_AddStandardHeaders(self);
 
     SP sessionCopy = {0, 0};
-    Struct_14134f820_c* c = (Struct_14134f820_c*)session[1];
+    CountedObject* c = (CountedObject*)session[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->refCount);
-        c = (Struct_14134f820_c*)session[1];
+        c = (CountedObject*)session[1];
     }
     sessionCopy.obj = session[0];
     sessionCopy.ctrl = c;
@@ -92,10 +75,10 @@ extern "C" void* sub_14134f820(bnet::JsonRequest* self, void** session /* src: G
     bnet_Request_AddGameSessionHeader(self);
 
     SP userSession = {0, 0};
-    Struct_14134f820_d* d = (Struct_14134f820_d*)session[1];
+    CountedObject* d = (CountedObject*)session[1];
     if (d) {
         _InterlockedIncrement((volatile long*)&d->refCount);
-        d = (Struct_14134f820_d*)session[1];
+        d = (CountedObject*)session[1];
     }
     userSession.obj = session[0];
     userSession.ctrl = d;

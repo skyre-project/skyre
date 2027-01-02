@@ -3,6 +3,7 @@
 #include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -23,27 +24,12 @@ struct Struct_1408760c0_unk158 {
 static_assert(sizeof(Struct_1408760c0_unk158) == 0x28, "Struct_1408760c0_unk158 layout");
 }
 
-namespace {
-// Struct_1408760c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408760c0_node {
-    void* key;                        // 00  src: GUESS (medium)
-    unsigned int slotOffset;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408760c0_node) == 0x18, "Struct_1408760c0_node layout");
-}
 
 namespace {
 // Struct_1408760c0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408760c0_table {
     unsigned char _pad_0[0x8];
-    unsigned char offsetMap[0x4];           // 08  src: GUESS (medium)
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* buckets;                        // 28  src: GUESS (low)
+    clib::BSTScatterTableBody offsetMap;// 08  src: GUESS (medium)
     void* ref;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408760c0_table) == 0x38, "Struct_1408760c0_table layout");
@@ -69,7 +55,6 @@ extern "C" float DAT_1420a4108;
 extern "C" float DAT_14324430c;
 
 extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" char BSTHashMap_Insert_644c0(void* self, void* key, void* val);  // 1405644c0
 
 extern "C" long long sub_1408760c0() {
@@ -82,26 +67,13 @@ extern "C" long long sub_1408760c0() {
         float scaleA = (threadCtx->searchState == 1) ? fCombatAcquireWeaponSearchFailedDelay : fCombatAcquireWeaponSearchSuccessDelay;  // src: GUESS (low) first float of the pair
         float scaleB = AITimer_fTimer;  // src: GUESS (low) second float of the pair
         Struct_1408760c0_table* table = (Struct_1408760c0_table*)((Struct_1408760c0_unk20*)threadCtx->behaviorController->unk20)->blackboard;  // src: GUESS (low) keyed table
-        unsigned int hash;  // src: GUESS (low) hash of the key
         unsigned int offsetBuf[4];  // sub_14055f110 writes {ptr; u32 offset @+8}; retail reads the offset at +8 (src: GUESS (low))
         unsigned int& offsetRef = offsetBuf[2];  // src: GUESS (low) offset returned by sub_14055f110
         unsigned int keyOffset;  // src: GUESS (low) offset stored for the new key
         void*** keyPtr;  // src: GUESS (low) key pointer used for insert
         unsigned int slotOffset;  // src: GUESS (medium) offset of the pair within the table storage
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimer);
-        char* buckets = (char*)table->buckets;  // src: GUESS (low) bucket array
-        Struct_1408760c0_node* node = 0;  // src: GUESS (low) matching node in the bucket chain
         // Walk the bucket chain for the key; insert a new entry if it is not found
-        if (buckets && (node = (Struct_1408760c0_node*)(buckets + 0x18ULL * (hash & (unsigned int)(table->capacity - 1))),
-                        *(char**)&node->next)) {
-            while ((void***)node->key != (void***)g_CombatBlackboardKey_AITimer) {
-                node = (Struct_1408760c0_node*)node->next;
-                if ((char*)node == (char*)table->sentinel)
-                    goto LABEL_9;
-            }
-            slotOffset = node->slotOffset;
-        } else {
-        LABEL_9:
+        if (!hash_map::TableOf<uint64_t, uint32_t>(table->offsetMap).Find((unsigned long long)g_CombatBlackboardKey_AITimer, slotOffset)) {
             ByteBuffer_ReserveAdvance(&table->ref, offsetBuf, 8);  // src: GUESS (low)
             slotOffset = offsetRef;
             keyOffset = offsetRef;

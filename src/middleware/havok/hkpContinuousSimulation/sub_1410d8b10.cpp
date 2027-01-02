@@ -1,6 +1,8 @@
 // name: hkLs_toiActivateEntitiesAndCheckConstraints  // src: HAVOK_SDK (between matched neighbours of the same object 0.752, 9 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkLs_toiActivateEntitiesAndCheckConstraints(hkpProcessCollisionInput &,hkpConstraintInstance::ConstraintPriority,float,hkArray<hkpEntity *,hkContainerHeapAllocator> const &,hkFixedArray<unsigned char> &,hkArray<hkpEntity *,hkContainerHeapAllocator> &,hkArray<hkpConstraintInstance *,hkContainerHeapAllocator> &))
 // sub_1410d8b10: Havok island constraint/body traversal and sorting
 #include "types/hkMemoryRouter.h"
+#include "types/hkpEntity.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpProcessCollisionInput.h"
 #include <windows.h>
 #include <intrin.h>
@@ -17,16 +19,6 @@ struct Struct_1410d8b10_entries {
 }
 
 namespace {
-// Struct_1410d8b10_body_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d8b10_body_2 {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x40];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char sweptTransform[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d8b10_body_2) == 0x1B8, "Struct_1410d8b10_body_2 layout");
-}
-
-namespace {
 // Struct_1410d8b10_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d8b10_body {
     unsigned char _pad_0[0xFC];
@@ -40,15 +32,6 @@ struct Struct_1410d8b10_body {
     unsigned char _pad_11C[0x4];
 };
 static_assert(sizeof(Struct_1410d8b10_body) == 0x120, "Struct_1410d8b10_body layout");
-}
-
-namespace {
-// Struct_1410d8b10_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410d8b10_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char bufferFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d8b10_DAT_1420bce08) == 0x28, "Struct_1410d8b10_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -98,17 +81,6 @@ struct Struct_1410d8b10_firstBody_unk10 {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_1410d8b10_firstBody_unk10) == 0x18, "Struct_1410d8b10_firstBody_unk10 layout");
-}
-
-namespace {
-// Struct_1410d8b10_firstBody: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d8b10_firstBody {
-    unsigned char _pad_0[0x10];
-    Struct_1410d8b10_firstBody_unk10* world;  // 10  src: GUESS (medium)
-    unsigned char _pad_18[0x118];
-    void* island;  // 130  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410d8b10_firstBody) == 0x138, "Struct_1410d8b10_firstBody layout");
 }
 
 namespace {
@@ -183,7 +155,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
             uint8_t* flags = (uint8_t*)*flagMap;
             if (flags[idx] == 0) {
                 flags[idx] = 1;
-                hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)body)->sweptTransform, time, (__m128*)((Struct_1410d8b10_body_2*)body)->transform);
+                hkSweptTransformUtil_lerp2((__m128*)&((hkpEntity*)body)->motion.motionState.sweptTransform, time, (__m128*)&((hkpEntity*)body)->motion.motionState);
             }
             (((uint8_t*)*flagMap))[body->index] = 8;
             hkLs_collectAgentEntriesToProcess(body, phase, time, flagMap, &localArr);
@@ -203,9 +175,9 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
     }
     collisionInput->stepInfo.invDeltaTime = invDiff;
 
-    Struct_1410d8b10_firstBody* firstBody = (Struct_1410d8b10_firstBody*)bodies->m_data[0];
-    void* simulation = firstBody->world->unk10;
-    void* island = firstBody->island;
+    hkpEntity* firstBody = (hkpEntity*)bodies->m_data[0];
+    void* simulation = ((Struct_1410d8b10_firstBody_unk10 *)firstBody->world)->unk10;
+    void* island = firstBody->simulationIsland;
     hkpContinuousSimulation_processAgentNnEntries(simulation, (void**)mem, localArr.m_size, (char*)collisionInput, island, 2);
 
     int sz = localArr.m_size;
@@ -229,7 +201,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
     int capFlags = localArr.m_capacityAndFlags;
     localArr.m_size = 0;
     if (capFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410d8b10_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufferFree)(
+        (*(void(__fastcall**)(void***, void*, unsigned int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc,
             localArr.m_data,
             (capFlags & 0x3FFFFFFF) << 3);
@@ -269,7 +241,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
                                 uint8_t* flags = (uint8_t*)*flagMap;
                                 if (flags[otherIdx] == 0) {
                                     flags[otherIdx] = 1;
-                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->sweptTransform, time, (__m128*)((Struct_1410d8b10_body_2*)other)->transform);
+                                    hkSweptTransformUtil_lerp2((__m128*)&((hkpEntity*)other)->motion.motionState.sweptTransform, time, (__m128*)&((hkpEntity*)other)->motion.motionState);
                                 }
                                 (((uint8_t*)*flagMap))[other->otherIndex] = 2;
                             }
@@ -311,7 +283,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: G
                                 uint8_t* flags = (uint8_t*)*flagMap;
                                 if (flags[otherIdx] == 0) {
                                     flags[otherIdx] = 1;
-                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->sweptTransform, time, (__m128*)((Struct_1410d8b10_body_2*)other)->transform);
+                                    hkSweptTransformUtil_lerp2((__m128*)&((hkpEntity*)other)->motion.motionState.sweptTransform, time, (__m128*)&((hkpEntity*)other)->motion.motionState);
                                 }
                                 (((uint8_t*)*flagMap))[other->otherIndex] = 2;
                             }

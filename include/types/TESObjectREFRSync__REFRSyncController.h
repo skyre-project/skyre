@@ -103,7 +103,7 @@ struct TESObjectREFRSync__REFRSyncController : public NiTimeController {
 
     int32_t targetHandle;                     // 48  std::int32_t  // src: FO4_PDB (confidence: high) REFRSyncController::hTarget (first handle resolved in Update, the reference that gets synced)
     int32_t sourceHandle;                     // 4C  std::int32_t  // src: FO4_PDB (confidence: high) REFRSyncController::hSource (second handle resolved in Update, the reference that is followed)
-    void* sourceObject;                       // 50  // src: FO4_PDB +0x50 (old: unk50)
+    NiAVObject* sourceObject;                 // 50  // src: FO4_PDB +0x50 (old: unk50)  // type src: FO4_PDB
     void* source;                             // 58  // src: FO4_PDB +0x58 (old: unk58)
     uint8_t extraTrans[16];                   // 60  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 3 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) REFRSyncController::ExtraTrans (transform the source transform is multiplied with in Update)
     uint8_t unk70[16];                        // 70  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)

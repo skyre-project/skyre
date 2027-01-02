@@ -42,14 +42,15 @@ struct UI_Button3 : public UI_element {
     virtual void vf6(bool a2) override;                 // slot 006  retail: sub_1415f16e0
     virtual void vf7() override;                        // slot 007  retail: sub_1415f1880
     virtual void vf8(void* a2) override;                // slot 008  retail: sub_1415f1800
-    virtual void vfB() override;                        // slot 00B  retail: sub_1415f16a0
+    virtual float vfB() override;                       // slot 00B  retail: sub_1415f16a0
     virtual void vfC() override;                        // slot 00C  retail: sub_1415f15c0
 
     // flat union member was: const UI_Button3_vtbl* vtbl;                  // classhdr: vtable access
 
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    uint64_t unk58;                           // 58  std::uint64_t
+    unsigned char unk58[0x4];                 // 58
+    float textPadding;                        // 5C  src: GUESS (confidence: low) (the name its methods used for it)
     uint8_t unk60;                            // 60  std::uint8_t
     uint8_t unk61;                            // 61  std::uint8_t
     unsigned char _pad_62[0x2];

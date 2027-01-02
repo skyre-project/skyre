@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/_hk.h"
+#include "types/hkpListShape.h"
+#include "types/hkMonitorStream.h"
 #include "polymorphic_object.h"
 #include "global_names.h"  // global names
 
@@ -34,12 +37,6 @@ struct Opaque_140c345b0_a3;
 // Opaque_140c345b0_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c345b0_a4;
 
-// Opaque_140c345b0_a5: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c345b0_a5;
-
-// Opaque_140c345b0_newShape: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c345b0_newShape;
-
 namespace {
 // Struct_140c345b0_origBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c345b0_origBody {
@@ -51,17 +48,6 @@ struct Struct_140c345b0_origBody {
     double translation;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c345b0_origBody) == 0x68, "Struct_140c345b0_origBody layout");
-}
-
-namespace {
-// Struct_140c345b0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c345b0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c345b0_tls) == 0x20, "Struct_140c345b0_tls layout");
 }
 
 namespace {
@@ -126,14 +112,14 @@ extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* self);  // 140b3b52
 extern "C" char* hkpListShape_ctor_3ffa0(char* self, char* shapeArray, int numShapes, int reference);  // 140b3ffa0
 extern "C" char* hkpCollectionCollectionAgent3_process(const CollInput* collInput, void* a2, char* agentSlot, void* a4, void* outBuf);  // 140c33280
 
-extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */, Opaque_140c345b0_a2* outList /* src: GUESS (low) */, Opaque_140c345b0_a3* cachePtr /* src: GUESS (low) */, Opaque_140c345b0_a4* scratchA /* src: GUESS (low) */, Opaque_140c345b0_a5* scratchB /* src: GUESS (low) */) {
-    Struct_140c345b0_tls* tls = (Struct_140c345b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c345b0_cur* cur = (Struct_140c345b0_cur*)tls->current;
-    if ((uint64_t)cur < tls->end) {
+extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */, Opaque_140c345b0_a2* outList /* src: GUESS (low) */, Opaque_140c345b0_a3* cachePtr /* src: GUESS (low) */, Opaque_140c345b0_a4* scratchA /* src: GUESS (low) */, clib::hkVector4f* scratchB /* src: GUESS (low) */) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c345b0_cur* cur = (Struct_140c345b0_cur*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
         *(const char**)cur = "TtColl3";
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->current = (uint64_t)cur + 0x10;
+        tls->end = (char *)((uint64_t)cur + 0x10);
     }
 
     const u64* body0 = (u64*)collData->bodyA;
@@ -170,7 +156,7 @@ extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */,
     tempBody.f22 = 0;
 
     ShapeContainer container;
-    Opaque_140c345b0_newShape* newShape = (Opaque_140c345b0_newShape*)hkpListShape_ctor_3ffa0((char*)&container, (char*)&shapePtr, 1, 0);
+    hkpListShape* newShape = (hkpListShape*)hkpListShape_ctor_3ffa0((char*)&container, (char*)&shapePtr, 1, 0);
 
     const Struct_140c345b0_origBody* origBody = (Struct_140c345b0_origBody*)collData->bodyA;
     if ((const uint64_t)origBody->parent == 0) {
@@ -198,13 +184,13 @@ extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */,
     container.arr.size = 0;
     ((void(__fastcall*)(ShapeContainer*, uint32_t))((const PolymorphicObject_vtbl*)container.vftable)->DeletingDtor)(&container, 0);
 
-    Struct_140c345b0_tls* tlsEnd = (Struct_140c345b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c345b0_curEnd* curEnd = (Struct_140c345b0_curEnd*)tlsEnd->current;
-    if ((uint64_t)curEnd < tlsEnd->end) {
+    hkMonitorStream* tlsEnd = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c345b0_curEnd* curEnd = (Struct_140c345b0_curEnd*)tlsEnd->end;
+    if ((uint64_t)curEnd < ((unsigned long long)tlsEnd->capacityMinusPadding)) {
         *(void**)curEnd = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsEnd->current = (uint64_t)curEnd + 0x10;
+        tlsEnd->end = (char *)((uint64_t)curEnd + 0x10);
     }
 
     return result;

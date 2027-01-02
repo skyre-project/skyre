@@ -1,6 +1,7 @@
 // bhkWindListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/bhkWindListener.h
 #include "types/hkpMotion.h"
+#include "types/ahkpWorld.h"
 #include "types/hkpEntity.h"
 #include "types/bhkWindListener.h"
 #include <xmmintrin.h>
@@ -24,14 +25,6 @@ struct Struct_14105d860_node {
 static_assert(sizeof(Struct_14105d860_node) == 0x18, "Struct_14105d860_node layout");
 }
 
-namespace {
-// Struct_14105d860_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14105d860_owner {
-    unsigned char _pad_0[0x430];
-    void* worldWrapper;  // 430  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14105d860_owner) == 0x438, "Struct_14105d860_owner layout");
-}
 extern "C" char vtbl_141a7e478[];
 extern "C" void hkRotation_setAxisAngle(void* a, void* axis, float angle);  // 140aa3fe0
 extern "C" void hkVector4_setRotatedDir(void* out, const void* m, const void* v);  // 140aa7180
@@ -98,21 +91,21 @@ void bhkWindListener::Update(float dt /* src: GUESS (medium) */) {
         hkRotation_setAxisAngle(rotMat, &rotAxis, ang);
         hkVector4_setRotatedDir(&result, rotMat, &offsetVec);
         if (body) {
-            Struct_14105d860_owner* owner = (Struct_14105d860_owner*)body->world;  // src: GUESS (medium) owning object
-            if (owner && owner->worldWrapper)
-                bhkWorld_LockForWrite(owner->worldWrapper);
+            ahkpWorld* owner = (ahkpWorld*)body->world;  // src: GUESS (medium) owning object
+            if (owner && owner->userData)
+                bhkWorld_LockForWrite(owner->userData);
             body->Activate();
             hkpMotion* bodySub = &body->motion;  // src: GUESS (medium) body sub-object
             ((void (*)(char*, float, void*))(*(const hkpMotion_vtbl**)bodySub)->applyForce_17)((char*)bodySub, dt, &result);
-            if (owner && owner->worldWrapper)
-                bhkWorld_UnlockForWrite(owner->worldWrapper);
+            if (owner && owner->userData)
+                bhkWorld_UnlockForWrite(owner->userData);
         }
         node = (Struct_14105d860_node*)*(char**)node;
     } while ((char**)node != (char**)this->trackedObjects);
 }
 
 // sub_14105db60  name: bhkWindListener::~bhkWindListener  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkWindListener, by order between named slots)
-// hkpEntityListener scalar deleting destructor: base dtor, set vtable, optional delete (size 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkWindListener* bhkWindListener::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14105db60);
     BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor((char*)this + 0x10);  // base-class destructor on the embedded base at +0x10 (src: GUESS (low))

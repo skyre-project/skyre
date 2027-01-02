@@ -38,14 +38,6 @@ struct Struct_14087f230_unk6A0 {
 }
 
 namespace {
-// Struct_1408cf000_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408cf000_tlsBlock {
-    unsigned char _pad_0[0x128];
-    unsigned char currentNodeRef[0x8];  // 128  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_14087f230_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14087f230_this {
     unsigned char _pad_0[0x30];
@@ -222,15 +214,6 @@ struct Opaque_1408a6fe0_tls;
 struct Opaque_1408cf000_slotAddr;
 
 namespace {
-// Struct_140878f10_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140878f10_threadBlock {
-    unsigned char _pad_0[0x6A0];
-    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_140878f10_threadBlock) == 0x6A8, "Struct_140878f10_threadBlock layout");
-}
-
-namespace {
 // Struct_14087c7e0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087c7e0_owner {
     unsigned char _pad_0[0x128];
@@ -292,7 +275,7 @@ extern "C" char DAT_1432554f8[];
 extern "C" char DAT_1432557c0[];
 
 // sub_14055ed90  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc1<float (__cdecl*)(Actor *),CombatBehaviorTree::CombatBehaviorAttacker> > > > >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// sub_14055ed90: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) thunk(self, 0x48); returns self.
+// sub_14055ed90: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_bool__cdeclfloat_float__cdeclActor_CombatBehaviorAttacker(unsigned int flags) {
     SKD_FN(14055ed90);
     this->Destruct();
@@ -374,7 +357,7 @@ void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorContextAcquireWea
 }
 
 // sub_14087bfb0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_14087bfb0: calls sub_140875320(self); if (flags & 1) sub_1415a743c(self, 0x38); returns self.
+// sub_14087bfb0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_CombatBehaviorEquipContext(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14087bfb0);
     this->Destruct();
@@ -409,7 +392,7 @@ void* CombatBehaviorTreeConditionalNode::GetSingleton() {
 }
 
 // sub_14087f0c0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextDodgeThreat,bool (__cdecl CombatBehaviorContextDodgeThreat::*)(void) __ptr64> > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// sub_14087f0c0: run base cleanup on self; if (flags & 1), free self with size 0x38; return self.
+// sub_14087f0c0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_CombatBehaviorContextDodgeThreat(unsigned int flags) {
     SKD_FN(14087f0c0);
     this->Destruct();
@@ -437,7 +420,7 @@ void CombatBehaviorTreeConditionalNode::Evaluate_14087f230(CombatBehaviorThread*
 }
 
 // sub_1408812a0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc2<float (__cdecl*)(Actor *,Actor *),CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBehaviorTarget> > > > >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408812a0: scalar deleting dtor wrapper; runs base dtor, frees with size 0x48 if flags&1, returns this.
+// sub_1408812a0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_bool__cdeclfloat_float__cdeclActor_Actor(unsigned int flags) {
     SKD_FN(1408812a0);
     this->Destruct();
@@ -461,7 +444,7 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_140881570* apThread /* name
 }
 
 // sub_140887e60  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc<float (__cdecl*)(void)> > > > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc<float (__cdecl*)(void)> > > > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_140887e60: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) sub_1415a743c(self, 0x40); return self.
+// sub_140887e60: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_bool__cdeclfloat_float__cdeclvoid(unsigned int flag) {
     SKD_FN(140887e60);
     this->Destruct();
@@ -471,7 +454,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 }
 
 // sub_140887ea0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting dtor: base teardown, conditional sized free (0x38) if flags&1, returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_CombatBehaviorContextCloseMovement(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140887ea0);
     this->Destruct();
@@ -525,7 +508,7 @@ void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorContextCloseMovem
 }
 
 // sub_14089ca50  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlankingMovement,bool (__cdecl CombatBehaviorContextFlankingMovement::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlankingMovement,bool (__cdecl CombatBehaviorContextFlankingMovement::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_14089ca50: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) calls sub_1415a743c(self, 0x38); returns self.
+// sub_14089ca50: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_CombatBehaviorContextFlankingMovement(unsigned int flags) {
     SKD_FN(14089ca50);
     this->Destruct();
@@ -552,7 +535,7 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_14089ce80* apThread /* name
 }
 
 // sub_1408a6770  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::`scalar deleting destructor', vtable sim 0.74)
-// Scalar deleting destructor: base dtor sub_140875320((CombatBehaviorTreeNode*)this); if (flags & 1) sized-free(this, 0x38); return this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_CombatBehaviorContextFlee(unsigned int flags) {
     SKD_FN(1408a6770);
     this->Destruct();
@@ -587,7 +570,7 @@ void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorContextFlee() {
 }
 
 // sub_1408af400  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(Actor * __ptr64),CombatBehaviorTree::CombatBehaviorAttacker> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(Actor * __ptr64),CombatBehaviorTree::CombatBehaviorAttacker> > >::`scalar deleting destructor', vtable sim 0.74)
-// sub_1408af400: scalar deleting destructor wrapper (base dtor, optional sized free of 0x40 bytes, returns this)
+// sub_1408af400: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_bool__cdeclActor_CombatBehaviorAttacker(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408af400);
     this->Destruct();
@@ -597,7 +580,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 }
 
 // sub_1408af440  name: CombatBehaviorTreeConditionalNode::`scalar deleting destructor'  // src: FO4_PDB (order: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool __cdecl*Actor * __ptr64,Actor * __ptr64,CombatBehaviorTree::CombatBehaviorAttacker,CombatBehaviorTree::CombatBehaviorTarget>,OpNot> > >::`scalar deleting destructor'; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 85, here 52)
-// sub_1408af440: calls sub_140875320(self); if (flags & 1) sub_1415a743c(self, 0x40); returns self.
+// sub_1408af440: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_bool__cdeclActor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408af440);
     this->Destruct();
@@ -641,7 +624,7 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408b0160* apThread /* name
 }
 
 // sub_1408b67b0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic,float (__cdecl CombatBehaviorContextMagic::*)(void)const __ptr64> > > > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic,float (__cdecl CombatBehaviorContextMagic::*)(void)const __pt, vtable sim 0.74)
-// sub_1408b67b0: deleting-dtor style wrapper: dtor(self); if (flags & 1) free(self, 0x40); return self
+// sub_1408b67b0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 long long CombatBehaviorTreeConditionalNode::DeletingDtor_bool__cdeclfloat_CombatBehaviorContextMagic(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408b67b0);
     this->Destruct();
@@ -655,7 +638,7 @@ void CombatBehaviorTreeConditionalNode::Enter(char* apThread /* name src: FO4_PD
     SKD_FN(1408b6b80);
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_140878f10_threadBlock* threadBlock = (Struct_140878f10_threadBlock*)tlsBlocks[tlsSlot];  // src: GUESS (medium)
+    ModuleTlsBlock* threadBlock = tlsBlocks[tlsSlot];  // src: GUESS (medium)
     Struct_1408b6b80_manager* manager = (Struct_1408b6b80_manager*)threadBlock->currentThread;  // src: GUESS (low)
     __m128i loadedVec = _mm_loadu_si128((__m128i*)&manager->contextStack);  // src: GUESS (low)
     u64* ptrLo = (u64*)*(unsigned long long*)&loadedVec;  // src: GUESS (low)
@@ -683,7 +666,7 @@ void* CombatBehaviorTreeConditionalNode::GetType() {
 }
 
 // sub_1408cea20  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch,unsigned int (__cdecl CombatBehaviorContextSearch::*)(void)const __ptr64>,unsigned int,OpGreaterThan> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch,unsigned int (__cdecl CombatBehaviorContextSearch::*)(void)const __ptr64>,unsigned int,OpGreaterT, vtable sim 0.74)
-// sub_1408cea20: call sub_140875320(self); if (flags & 1) sub_1415a743c(self, 0x40); return self.
+// sub_1408cea20: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_CombatBehaviorContextSearch(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408cea20);
     this->Destruct();
@@ -699,7 +682,7 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_1408cf000* apThread /* name
     SKD_FN(1408cf000);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     char* tlsBlock = *(char**)(*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8) + 0x6A0);  // src: GUESS (medium) per-thread block
-    __m128i ptrPair = _mm_loadu_si128((const __m128i*)&((Struct_1408cf000_tlsBlock*)tlsBlock)->currentNodeRef[0]);  // src: GUESS (medium) pointer + int pair
+    __m128i ptrPair = _mm_loadu_si128((const __m128i*)&((unsigned char*)&((CombatBehaviorThread*)tlsBlock)->currentContextPtr)[0]);  // src: GUESS (medium) pointer + int pair
     Struct_14087c7e0_list* dataPtr = (Struct_14087c7e0_list*)_mm_cvtsi128_si64(ptrPair);  // src: GUESS (medium) pointer half of the pair
     Opaque_1408cf000_slotAddr* slotAddr = 0;  // src: GUESS (low) address of counter slot
     if (dataPtr)
@@ -722,7 +705,7 @@ void* CombatBehaviorTreeConditionalNode::GetType_CombatBehaviorContextSearch() {
 }
 
 // sub_1408d1c80  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextShout,float (__cdecl CombatBehaviorContextShout::*)(void)const __ptr64> > > > >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of CombatBehaviorTreeNode; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d1c80: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) sub_1415a743c(self, 0x40); returns self
+// sub_1408d1c80: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDtor_bool__cdeclfloat_CombatBehaviorContextShout(unsigned int flags) {
     SKD_FN(1408d1c80);
     this->Destruct();
@@ -737,7 +720,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 void CombatBehaviorTreeConditionalNode::Evaluate_1408d1df0(CombatBehaviorThread* thread /* src: GUESS (low) */) {
     SKD_FN(1408d1df0);
     // Thread-local block lookup; the result is passed to the first hook.
-    Struct_140878f10_threadBlock* threadLocal = (Struct_140878f10_threadBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
+    ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     Struct_140878f10_unk6A0* tlsBlock = (Struct_140878f10_unk6A0*)threadLocal->currentThread;  // src: GUESS (low)
     __m128i info = *(__m128i*)tlsBlock->unk128;  // src: GUESS (low)
     Struct_14087c7e0_list* base = (Struct_14087c7e0_list*)_mm_cvtsi128_si64(info);  // src: GUESS (low)

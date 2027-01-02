@@ -126,30 +126,6 @@ struct MagicCastVisitor {
     ~MagicCastVisitor() {}
 };
 }
-namespace {
-// Struct_140833bb0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140833bb0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140833bb0_unk20) == 0x10, "Struct_140833bb0_unk20 layout");
-}
-namespace {
-// Struct_140833bb0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140833bb0_target {
-    unsigned char _pad_0[0xA0];
-    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140833bb0_target) == 0xA8, "Struct_140833bb0_target layout");
-}
-namespace {
-// Struct_140833bb0_resolvedTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140833bb0_resolvedTarget {
-    unsigned char _pad_0[0x20];
-    Struct_140833bb0_unk20* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140833bb0_resolvedTarget) == 0x28, "Struct_140833bb0_resolvedTarget layout");
-}
 // 1405d2ed0
 namespace {
 struct MagicCastOnTarget {
@@ -210,7 +186,6 @@ extern "C" char DAT_14194b320[];
 extern "C" char DAT_14194b340[];
 
 // sub_140833480  name: CombatMagicCaster::~CombatMagicCaster  // src: FO4_PDB (??1CombatMagicCaster@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 8.9)
-// sub_140833480: CombatMagicCaster-style dtor; sets vptr, releases refcounted member at +0x10, tail-calls base dtor.
 __int64 CombatMagicCaster::Destruct() {
     SKD_FN(140833480);
     CombatMagicCaster* self = this;
@@ -446,26 +421,26 @@ unsigned char CombatMagicCaster::CheckAlreadyCast_140833bb0(CombatController* co
     CombatMagicCasterWard* self /* src: GUESS (high) */ = (CombatMagicCasterWard*)this;
     char targetBuf[16];  // src: GUESS (low) out-buffer for GetMagicTarget
     long long resolved[2];  // src: GUESS (low) [0] = resolved ref, [1] = target
-    Struct_140833bb0_resolvedTarget* resolvedTarget = 0;  // src: GUESS (medium) refcounted object from handle
-    Struct_140833bb0_target* target;  // src: GUESS (medium) object the cast is applied to
+    TESObjectREFR* resolvedTarget = 0;  // src: GUESS (medium) refcounted object from handle
+    Actor* target;  // src: GUESS (medium) object the cast is applied to
     // GetMagicTarget returns a pointer to either a handle (+0) or a raw object pointer (+8)
     CombatMagicTargetHandle* targetResult = (CombatMagicTargetHandle*)self->GetMagicTarget(targetBuf, (char*)combatController);  // src: GUESS (low)
     resolved[0] = 0;
     if (targetResult->handle != 0) {
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(targetResult, resolved);  // src: GUESS (low)
-        resolvedTarget = (Struct_140833bb0_resolvedTarget*)resolved[0];
-        target = (Struct_140833bb0_target*)resolved[0];
+        resolvedTarget = (TESObjectREFR*)resolved[0];
+        target = (Actor*)resolved[0];
     } else {
-        target = (Struct_140833bb0_target*)targetResult->target;
+        target = (Actor*)targetResult->target;
     }
     resolved[1] = (long long)target;
     MagicItem* magicItem = self->magicItem;
     MagicCastOnTarget visitor(magicItem);  // src: GUESS (medium) visitor carrying the magic item
-    if (target && (unsigned)magicItem->GetCastingType() != 2)
-        MagicTarget_VisitEffects(&target->magicTarget, &visitor);
+    if (target && magicItem->GetCastingType() != 2)
+        MagicTarget_VisitEffects(&static_cast<MagicTarget&>(*target), &visitor);
     // release the handle's refcount; free when the low 10 bits reach zero
     if (resolvedTarget && ((_InterlockedExchangeAdd((volatile long*)((long long)resolvedTarget + 0x28), -1) - 1) & 0x3ff) == 0)
-        ((NiRefObject*)&resolvedTarget->handleRefObject)->DeleteThis();
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*resolvedTarget))->DeleteThis();
     return visitor.flag;
 }
 

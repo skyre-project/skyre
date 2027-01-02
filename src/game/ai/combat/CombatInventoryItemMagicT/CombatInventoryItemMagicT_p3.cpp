@@ -75,7 +75,7 @@ extern "C" float DAT_14324430c;
 extern "C" float DAT_1420a2e00;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatController_IsFleeing(char* a);  // 140561300
-extern "C" double CombatUtilities_CalculateItemMaxRange(Actor* self, TESBoundObject* a, Opaque_14086afe0_params* b);
+extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* self, TESBoundObject* a, Opaque_14086afe0_params* b);
 extern "C" bool CombatMagicCaster_CheckCost(char* a1, char** a2);  // 140833660
 extern "C" bool CombatMagicCaster_CheckTargetValid_33780(char* self, char* a2, char** a3);  // 140833780
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, void* key);  // 140ce25f0
@@ -105,7 +105,7 @@ extern "C" char DAT_14194b868[];
 extern "C" char DAT_14194b2a8[];
 
 // sub_140848b10  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterWard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
-// sub_140848b10: deleting-dtor shape; calls CII dtor, conditionally frees (size 0x50), returns this.
+// sub_140848b10: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatInventoryItemMagicT* CombatInventoryItemMagicT::DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(140848b10);
     CII* self /* src: GUESS (high) */ = (CII*)this;

@@ -3,6 +3,7 @@
 // `this` to such a method). Methods of CombatPathT's class files keep their address tags and SKD_FN markers.
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "types/CombatPathingRequest.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
 #include "types/CombatPathT.h"
@@ -20,15 +21,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct BGSSaveGameBuffer;
-
-namespace {
-// Struct_1408ead50_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ead50_ref {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ead50_ref) == 0x10, "Struct_1408ead50_ref layout");
-}
 
 namespace {
 // Struct_1408eade0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -93,10 +85,10 @@ void CombatPathT_MultiGoal_Locations::Load(BGSLoadGameBuffer* reader /* src: GUE
 unsigned int CombatPathT_MultiGoal_Locations::TryRunWithHeldRef() {
     SKD_FN(1408ead50);
     RefGuard_1408ead50 guard;  // src: GUESS (medium)
-    Struct_1408ead50_ref* ref = (Struct_1408ead50_ref*)this->request;  // src: GUESS (medium)
+    CombatPathingRequest* ref = this->request;  // src: GUESS (medium)
     guard.p = ref;
     if (ref)
-        _InterlockedIncrement((volatile long*)ref->refCount);
+        _InterlockedIncrement((volatile long*)&ref->_refCount);
     bool ok = ((bool (*)(void* g, void* self, void* ref))CombatPathManager_QueueRequest)(CombatPathManager_pInstance, this, &guard);  // src: GUESS (medium)
     return (unsigned int)(bool)(ok);
 }

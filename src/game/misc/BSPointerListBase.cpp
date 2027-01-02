@@ -27,7 +27,7 @@ void** BSPointerListBase::Destruct_TriggerEvent() {
 }
 
 // sub_140408900  name: BSPointerListBase<TriggerEntry::TriggerEvent *>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSListBase<TriggerEntry::TriggerEvent *>; 1 of 1 other sourced functions in this slot have the name)
-// sub_140408900: call sub_140408490(this); if (flag & 1) sub_1415a743c(this, 0x20); return this
+// sub_140408900: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPointerListBase* BSPointerListBase::DeletingDtor_TriggerEvent(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140408900);
     this->Destruct_TriggerEvent();  // src: GUESS (low)
@@ -51,7 +51,7 @@ void* BSPointerListBase::NewItem_BSTempEffectDebris() {
 }
 
 // sub_1404aa1c0  name: BSPointerListBase<BSTempEffectDebris *>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x0 of BSListBase<BSTempEffectDebris *>; 1 of 1 other sourced functions in this slot have the name)
-// sub_1404aa1c0: calls sub_1404aad90(this); if (flags & 1) sub_1415a743c(this, 0x20); returns this.
+// sub_1404aa1c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSPointerListBase* BSPointerListBase::DeletingDtor_BSTempEffectDebris(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1404aa1c0);
     this->Destruct_1404aad90();  // src: GUESS (low)

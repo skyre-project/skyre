@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14134bcf0: MediaUploadStatusRequest JSON response parser and handler
 #include "bnet_http_response.h"
+#include "types/bnet__Request.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -14,15 +15,6 @@ struct Struct_14134bcf0_unk23028 {
     long long unk670;  // 670
 };
 static_assert(sizeof(Struct_14134bcf0_unk23028) == 0x678, "Struct_14134bcf0_unk23028 layout");
-}
-
-namespace {
-// Struct_14134bcf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14134bcf0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14134bcf0_a1) == 0x23030, "Struct_14134bcf0_a1 layout");
 }
 
 namespace {
@@ -101,7 +93,7 @@ struct FullObj : Base5A8 {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_14134bcf0(Struct_14134bcf0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) {
+extern "C" void** sub_14134bcf0(bnet__Request* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) {
     const char* platform = (const char*)out;
     bnet_Request_KeepResponse_4c0c0(self, object);
     long long errorCode = bnet_Mods_MapError(object->status, object->code, object->context);

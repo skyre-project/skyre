@@ -81,7 +81,7 @@ void TESPatrolPackageData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name 
 }
 
 // sub_1404a1350  name: TESPatrolPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GTESPatrolPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of TESPatrolPackageData)
-// TESPackageData scalar deleting destructor: set vtable, optionally free (size 0x10), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TESPatrolPackageData* TESPatrolPackageData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1404a1350);
     (*(void**)this) = TESPackageData_vftable;
@@ -92,7 +92,6 @@ TESPatrolPackageData* TESPatrolPackageData::DeletingDtor(unsigned int deleteFlag
 
 // sub_1404a1070  name: TESPatrolPackageData::TESPatrolPackageData  // src: FO4_PDB (TESPatrolPackageData::TESPatrolPackageData, Diaphora best match (Equal assembly, ratio 1.000), agrees with candidate rank 1)
 // locals: src: GUESS (confidence: high) (named from their use)
-// sub_1404a1070: TESPatrolPackageData ctor
 TESPatrolPackageData* TESPatrolPackageData::Construct_1404a1070() {
     SKD_FN(1404a1070);
     void* dataPtr = (void*)this;

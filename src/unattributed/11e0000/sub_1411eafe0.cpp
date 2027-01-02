@@ -4,15 +4,7 @@
 // Storage: if self[0] >= 0 the array pointer lives at self+2, else it is inline at self+2.
 #include <intrin.h>
 #include "polymorphic_object.h"
-
-namespace {
-// Struct_1411eafe0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411eafe0_obj {
-    void* unk00;                        // 00
-    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411eafe0_obj) == 0x10, "Struct_1411eafe0_obj layout");
-}
+#include "engine_views.h"
 
 extern "C" void sub_1411eafe0(int* self, size_t idx /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */) {
     int* base = self + 2;  // src: GUESS (medium) array base, inline or heap pointer
@@ -21,11 +13,11 @@ extern "C" void sub_1411eafe0(int* self, size_t idx /* src: GUESS (medium) */, u
     if (n != 0) {
         unsigned int remaining = n;  // src: GUESS (high) loop counter
         do {
-            Struct_1411eafe0_obj* obj = (Struct_1411eafe0_obj*)*(void**)p;  // src: GUESS (medium) refcounted object pointer
+            CountedObject* obj = (CountedObject*)*(void**)p;  // src: GUESS (medium) refcounted object pointer
             if (obj != nullptr) {
                 // refcount lives at obj+8; last reference triggers the destructor slot
                 if (_InterlockedExchangeAdd((long volatile*)&obj->refCount, -1) == 1) {
-                    void** vt = (void**)obj->unk00;  // src: GUESS (medium) vtable pointer
+                    void** vt = (void**)obj->vtable;  // src: GUESS (medium) vtable pointer
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }
             }

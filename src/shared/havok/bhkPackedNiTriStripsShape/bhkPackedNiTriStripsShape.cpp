@@ -2,6 +2,7 @@
 // Layout: types/bhkPackedNiTriStripsShape.h
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkPackedNiTriStripsShape.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
 #include "types/Struct_141086d10.h"
@@ -23,42 +24,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14108bd50_refData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108bd50_refData_2 {
-    unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14108bd50_refData_2) == 0xA8, "Struct_14108bd50_refData_2 layout");
-}
-
-namespace {
 // Struct_14108bc90_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108bc90_holder {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14108bc90_holder) == 0x10, "Struct_14108bc90_holder layout");
-}
-
-namespace {
-// Struct_14108bd10_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108bd10_refObj {
-    unsigned char _pad_0[0x98];
-    void* unk98;  // 98
-};
-static_assert(sizeof(Struct_14108bd10_refObj) == 0xA0, "Struct_14108bd10_refObj layout");
-}
-
-namespace {
-// Struct_14108bd50_refData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14108bd50_refData {
-    unsigned char _pad_0[0x98];
-    void* unk98;  // 98
-    unsigned char _pad_A0[0x10];
-    float floatValue;  // B0  src: GUESS (low)
-    unsigned char _pad_B4[0x4];
-};
-static_assert(sizeof(Struct_14108bd50_refData) == 0xB8, "Struct_14108bd50_refData layout");
 }
 
 namespace {
@@ -91,16 +62,6 @@ struct Struct_14108bbd0_buf {
     unsigned char scale[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108bbd0_buf) == 0x28, "Struct_14108bbd0_buf layout");
-}
-
-namespace {
-// Struct_14108c260_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14108c260_block {
-    unsigned char _pad_0[0x8];
-    unsigned short size;  // 08  src: GUESS (low)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_14108c260_block) == 0x10, "Struct_14108c260_block layout");
 }
 
 namespace {
@@ -263,7 +224,7 @@ void bhkPackedNiTriStripsShape::Load(NiStream* streamArg /* src: GUESS (medium) 
 long long bhkPackedNiTriStripsShape::Reset(NiStream* extra /* src: GUESS (low) */) {
     SKD_FN(14108bd10);
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium) referencedObject at +0x10
-    void* obj = ((Struct_14108bd10_refObj*)refObj)->unk98;  // src: GUESS (medium) sub-object at +0x98 of the referenced object
+    void* obj = ((hkPackedNiTriStripsShape*)refObj)->meshData;  // src: GUESS (medium) sub-object at +0x98 of the referenced object
     (*(void (**)(void*))(*(char**)obj + 0xd0))(obj);  // vfunc slot 0xD0 on the sub-object
     return ((long long (*)(void*, void*))bhkShape_RegisterStreamables)(this, extra);
 }
@@ -274,11 +235,11 @@ void bhkPackedNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (mediu
     SKD_FN(14108bd50);
     unsigned char flag;  // src: GUESS (medium)
     this->CreateCinfo((bool*)&flag);
-    Struct_14108bd50_refData* refData = (Struct_14108bd50_refData*)this->referencedObject;  // src: GUESS (low)
+    hkPackedNiTriStripsShape* refData = (hkPackedNiTriStripsShape*)this->referencedObject;  // src: GUESS (low)
     this->bhkShape::SaveBinary(stream);
-    NiStreamSaveBinary(*stream, refData->floatValue);
-    NiStreamSaveBinary(*stream, *(const NiStreamBlock<16>*)((Struct_14108bd50_refData_2*)refData)->unkA0);
-    stream->SaveLinkID((NiObject*)(refData->unk98));
+    NiStreamSaveBinary(*stream, refData->radius);
+    NiStreamSaveBinary(*stream, *(const NiStreamBlock<16>*)refData->scale);
+    stream->SaveLinkID((NiObject*)(refData->meshData));
     ((long long (*)(void*, unsigned char))(*(const bhkPackedNiTriStripsShape_vtbl**)this)->KillCinfo)(this, flag);
 }
 
@@ -362,8 +323,8 @@ long long bhkPackedNiTriStripsShape::Init(void* cloning /* src: GUESS (low) */) 
     hkMemoryRouter* tlsCtx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     char* allocator = (char*)tlsCtx->heap;  // src: GUESS (low)
     unsigned sz = 0xC0;  // src: GUESS (medium)
-    Struct_14108c260_block* block = (Struct_14108c260_block*)((hkMemoryAllocator*)allocator)->blockAlloc(sz);  // src: GUESS (low)
-    block->size = sz;
+    hkReferencedObject* block = (hkReferencedObject*)((hkMemoryAllocator*)allocator)->blockAlloc(sz);  // src: GUESS (low)
+    block->memSizeAndFlags = sz;
     hkReferencedObject* built = (hkReferencedObject*)hkPackedNiTriStripsShape_ctor_86410((char*)block, (char*)cloning);  // src: GUESS (low)
     this->SetReferencedObject(built);
     hkReferencedObject_RemoveReference(built);
@@ -409,7 +370,7 @@ unsigned bhkPackedNiTriStripsShape::KillCinfo(bool releaseSerializable /* src: G
 }
 
 // sub_14108c860  name: bhkPackedNiTriStripsShape::~bhkPackedNiTriStripsShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPackedNiTriStripsShape, by order between named slots)
-// bhkPackedNiTriStripsShape scalar deleting dtor (sub_14108c860)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 bhkPackedNiTriStripsShape* bhkPackedNiTriStripsShape::DeletingDtor_14108c860(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14108c860);
     *(void**)this = bhkPackedNiTriStripsShape_vftable;

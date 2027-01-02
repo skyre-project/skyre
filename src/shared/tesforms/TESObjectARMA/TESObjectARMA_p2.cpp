@@ -11,14 +11,6 @@
 #include "types/BipedAnim.h"
 
 namespace {
-// Struct_14027cd90_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14027cd90_this_h {
-    unsigned char _pad_0[0x58];
-    unsigned char bipedModels[0x8];  // 58  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_RefRel_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_RefRel_p {
     unsigned char _pad_0[0x20];
@@ -143,7 +135,7 @@ long long TESObjectARMA::AddToBiped(TESObjectARMO* dispatchArg /* src: GUESS (lo
     if (!slot && !(unsigned)BSFixedString_length((char* const*)(&this->bipedModel1stPersons[0].model))) isPlayer = false;
     goto L14;
 L7:
-    if (!(unsigned)BSFixedString_length((char**)&((Struct_14027cd90_this_el*)((Struct_14027cd90_this_h*)this)->bipedModels)[slot])) slot = 0;
+    if (!(unsigned)BSFixedString_length((char**)&((Struct_14027cd90_this_el*)&this->bipedModels[0].model)[slot])) slot = 0;
 L14:
     long long slotIdx = slot;  // src: GUESS (medium)
     long long selectedRecord = (long long)this->skinTextures[slotIdx];  // src: GUESS (low)

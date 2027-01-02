@@ -1,6 +1,7 @@
 // MenuModeChangeListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MenuModeChangeListener.h
 #include "types/MenuModeChangeListener.h"
+#include "types/MenuOpenCloseEvent.h"
 #include "types/MemoryManager.h"
 #include "types/_A0x64c0a5c9__MenuModeChangeListener.h"
 #include "types/TESForm.h"
@@ -27,15 +28,6 @@ static_assert(sizeof(Struct_1405e80d0_formB) == 0x38, "Struct_1405e80d0_formB la
 }
 // Opaque_1405e80d0_cacheSlotCopy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e80d0_cacheSlotCopy;
-namespace {
-// Struct_1405e80d0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405e80d0_ctx {
-    void* menuName;                        // 00  src: GUESS (medium)
-    char isOpening;                         // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_1405e80d0_ctx) == 0x10, "Struct_1405e80d0_ctx layout");
-}
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
 extern "C" void sub_140ccb0a0(void* a, void* b);
@@ -59,7 +51,7 @@ extern "C" unsigned int DAT_1420b4bb0;
 BSEventNotifyControl MenuModeChangeListener::ProcessEvent(void* ctx__p) {
     SKD_FN(1405e80d0);
     _A0x64c0a5c9__MenuModeChangeListener* slotOwner /* src: GUESS (medium) */ = (_A0x64c0a5c9__MenuModeChangeListener*)this;
-    Struct_1405e80d0_ctx* ctx /* src: GUESS (medium) */ = (Struct_1405e80d0_ctx*)ctx__p;
+    MenuOpenCloseEvent* ctx /* src: GUESS (medium) */ = (MenuOpenCloseEvent*)ctx__p;
     char* formPtr;  // src: GUESS (low)
     char* newObj;  // src: GUESS (medium)
     Opaque_1405e80d0_cacheSlotCopy* cacheSlotCopy;  // src: GUESS (medium)
@@ -73,11 +65,11 @@ BSEventNotifyControl MenuModeChangeListener::ProcessEvent(void* ctx__p) {
     Struct_1405e80d0_formA* formA;  // src: GUESS (medium)
     Struct_1405e80d0_formB* formB;  // src: GUESS (medium)
     // Gate: skip unless the global gate passes and ctx's form is not one of the excluded singletons.
-    if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->dialogueMenu) || (formPtr = (char*)ctx->menuName,
+    if (!UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->dialogueMenu) || (formPtr = (char*)ctx->menuName.data,
                                                                                     formPtr != g_pInterfaceStrings->barterMenu.data && formPtr != g_pInterfaceStrings->containerMenu.data && formPtr != g_pInterfaceStrings->giftMenu.data && formPtr != g_pInterfaceStrings->trainingMenu.data)) {
         formA = (Struct_1405e80d0_formA*)BGSDefaultObjectManager_GetDefaultObject(0x8b);
         formB = (Struct_1405e80d0_formB*)BGSDefaultObjectManager_GetDefaultObject(0x8c);
-        if (ctx->isOpening) {
+        if (ctx->opening) {
             // Activate branch: create the cache object on first use, then push values to both forms.
             if (!slotOwner->menuModeScope) {
                 newObj = (char*)MemoryManager::Instance().Allocate(1, 0, 0);

@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "free_global_block.h"
+#include "empty_fixed_string.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -37,12 +39,7 @@ struct Struct_1414bfab0_vm {
     unsigned char handlePolicy[0x9428];        // 18  src: GUESS (medium)
     unsigned arraysLock;                   // 9440  src: GUESS (medium)
     unsigned char _pad_9444[0x3C];
-    unsigned char arrayTable[0x4];         // 9480  src: GUESS (medium)
-    unsigned int arrayTableCapacity;               // 9484  src: GUESS (medium)
-    unsigned char _pad_9488[0x8];
-    void* sentinel;  // 9490  src: GUESS (low)
-    unsigned char _pad_9498[0x8];
-    void* table;  // 94A0  src: GUESS (low)
+    clib::BSTScatterTableBody arrayTable;// 9480  src: GUESS (medium)
     unsigned char _pad_94A8[0x48];
     unsigned char stringTable[0x1];  // 94F0 only its address is used: extent unknown  src: GUESS (medium)
 };
@@ -65,15 +62,6 @@ extern "C" bool BSScript_Internal_VirtualMachine_CreateArrayImpl(char* self, lon
 extern "C" char HashMap_FindOrInsert_c5dd0(char* self, unsigned long long* key, volatile int** value);  // 1414c5dd0
 extern "C" void ReleaseRefCountedObject_cc9e0(void* refObj);  // 1414cc9e0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void dtor_141741290(void);
-
-extern "C" __declspec(thread) int _Init_thread_epoch;
-
-extern "C" char* DAT_1421a3cb0;
-extern "C" int DAT_1421a3cb8;
 
 namespace {
 
@@ -139,7 +127,7 @@ struct ScatterEntry {
 
 }  // namespace
 
-extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */, BSMemStorage* aStorage /* name src: FO4_PDB */, unsigned int* aruiArrayCount /* name src: FO4_PDB */, Struct_1414bfab0_outFlag* arbDataValid /* name src: FO4_PDB */) {
+extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */, BSMemStorage* aStorage /* name src: FO4_PDB */, unsigned int* aruiArrayCount /* name src: FO4_PDB */, Struct_1414bfab0_outFlag* arbDataValid /* name src: FO4_PDB */) throw(...) {
     AutoMemContext tag(MC_VM_OBJECT);
 
     unsigned int countTmp;
@@ -189,15 +177,7 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
                 arbDataValid->isDataValid = 0;
             }
 
-            if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
-                crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
-                if (BSFixedString_QEmptyString_guard == -1) {
-                    BSFixedString_ctor_b1040((void**)&BSFixedString_QEmptyString_empty, (void* const*)InputEvent_QUserEvent_7eed0());
-                    crt_atexit(dtor_141741290);
-                    crt_Init_thread_footer(&BSFixedString_QEmptyString_guard);
-                }
-            }
-            BSFixedString_assign_b11e0(&str.data, &BSFixedString_QEmptyString_empty);
+            BSFixedString_assign_b11e0(&str.data, SharedEmptyString());
 
             if (!readOk) {
                 ok = false;
@@ -238,12 +218,12 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
                 unsigned int hash;
                 BSCRC32_CRC_8Bytes(&hash, handle);
 
-                ScatterEntry* table = (ScatterEntry*)vm->table;
+                ScatterEntry* table = (ScatterEntry*)vm->arrayTable.entries;
                 if (table) {
-                    unsigned int mask = vm->arrayTableCapacity - 1;
+                    unsigned int mask = vm->arrayTable.capacity - 1;
                     ScatterEntry* entry = &table[hash & mask];
                     if (entry->next != nullptr) {
-                        ScatterEntry* sentinel = (ScatterEntry*)vm->sentinel;
+                        ScatterEntry* sentinel = (ScatterEntry*)vm->arrayTable.sentinel;
                         while (entry->key != handle) {
                             entry = entry->next;
                             if (entry == sentinel)

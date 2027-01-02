@@ -13,6 +13,8 @@
 #include "skd.h"
 #include "types/BSScript__IFunctionArguments.h"
 
+struct TESPlayerBowShotEvent;
+struct BSScript__IVirtualMachine;
 struct _A0x025735f6__PlayerBowShotArguments;
 
 struct _A0x025735f6__PlayerBowShotArguments_vtbl {
@@ -28,8 +30,8 @@ struct _A0x025735f6__PlayerBowShotArguments : public BSScript__IFunctionArgument
 
     // flat union member was: const _A0x025735f6__PlayerBowShotArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* shotData;                           // 08  // src: GUESS (confidence: high) (holds two form ids, a float and a flag pushed as the event arguments)
-    void* virtualMachine;                     // 10  // src: GUESS (confidence: medium) (passed with each form to the helpers that make the script variables)
+    TESPlayerBowShotEvent* shotData;          // 08  // src: GUESS (confidence: high) (holds two form ids, a float and a flag pushed as the event arguments)
+    BSScript__IVirtualMachine* virtualMachine;// 10  // src: GUESS (confidence: medium) (passed with each form to the helpers that make the script variables)
 };
 
 static_assert(sizeof(_A0x025735f6__PlayerBowShotArguments) == 0x18, "_A0x025735f6__PlayerBowShotArguments layout");

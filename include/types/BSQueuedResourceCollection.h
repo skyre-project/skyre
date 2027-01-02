@@ -91,7 +91,7 @@ struct BSQueuedResourceCollection {
     unsigned char _pad_84[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSQueuedResourceCollection* ScalarDeletingDtor(bool freeFlag /* src: GUESS (medium) */); // sub_1401524f0
+    SKD_METHOD BSQueuedResourceCollection* ScalarDeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1401524f0
     SKD_METHOD BSQueuedResourceCollection* DeletingDtor_14019bb30(unsigned int flags /* src: GUESS (medium) */); // sub_14019bb30
     SKD_METHOD void Clear();                            // sub_14019c920
     SKD_METHOD BSQueuedResourceCollection* ScalarDeletingDestructor(unsigned int flags /* src: GUESS (low) */); // sub_14025d6b0

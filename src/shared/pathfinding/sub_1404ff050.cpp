@@ -5,7 +5,11 @@
 // (sub_1411cb160); the last candidate is taken without the line test. Mode (sub_1406af250 of the actor, default
 // 3) <= 1 also builds the intermediate spline points (sub_140500470) into the path's 0x48-byte point array.
 // Returns true when a candidate was accepted.
+#include <math.h>
 #include "types/BSPathingLocation.h"
+#include "types/_nested.h"
+#include "types/TESObjectREFR.h"
+#include "types/Actor.h"
 #include "types/BSPathingSolution.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -30,28 +34,6 @@ struct Struct_1404ff050_sa {
     unsigned char count[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_sa) == 0x80, "Struct_1404ff050_sa layout");
-}
-
-namespace {
-// Struct_1404ff050_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ff050_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-    unsigned char _pad_1B[0x2D];
-    float angleX;                        // 48  src: GUESS (medium)
-    float angleY;                        // 4C  src: GUESS (medium)
-    float angleZ;                        // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ff050_target) == 0x54, "Struct_1404ff050_target layout");
-}
-
-namespace {
-// Struct_1404ff050_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404ff050_actor {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ff050_actor) == 0x100, "Struct_1404ff050_actor layout");
 }
 
 namespace {
@@ -88,17 +70,6 @@ struct Struct_1404ff050_s {
     float goalZ;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ff050_s) == 0x64, "Struct_1404ff050_s layout");
-}
-
-namespace {
-// Struct_1404ff050_pa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ff050_pa {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404ff050_pa) == 0x18, "Struct_1404ff050_pa layout");
 }
 
 namespace {
@@ -198,7 +169,7 @@ extern "C" void* BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070
 extern "C" void* BSPathingLocation_ctor_b6810(void* out, void* pos, void* space);  // 1411b6810
-extern "C" BSPathingLocation* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" BSPathingLocation* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" BSPathingLocation* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
 extern "C" void NavMeshSearchFitSphere_ctor(void* q);  // 1404ea8a0
 extern "C" void NavMeshSearchFitSphere_dtor_ea9e0(void* q);  // 1404ea9e0
@@ -246,7 +217,7 @@ inline void RefRelease(char* ref) {
     long old = _InterlockedExchangeAdd((volatile long*)(h + 8), -1);
     if (((old - 1) & 0x3ff) == 0) ((ReleaseFn)(*(void***)h)[1])(h);
 }
-inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
+inline float Sqrt(float v) { return sqrtf(v); }
 inline float Abs(float v) { return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(v), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff)))); }
 
 // push a LocInfo copy into the path's heap array of 0x48-byte points (path + 0x90)
@@ -264,7 +235,7 @@ __forceinline void PushHeapPoint(char* path, void* loc) {
         LocInfo c2;
         BSPathingLocation_ctor_b6600(&c2, &copy);
         float v[3] = {zx, zy, zz};
-        BSPathBuilder_ctor_03cd0(*(char**)pa + (unsigned long long)idx * 0x48, &c2, (unsigned*)v);
+        BSPathingNode_ctor_03cd0(*(char**)pa + (unsigned long long)idx * 0x48, &c2, (unsigned*)v);
         BSPathingLocation_dtor_b6ab0(&c2);
     }
     BSPathingLocation_dtor_b6ab0(&copy);
@@ -294,21 +265,21 @@ __forceinline void PushSmallPoint(char* path, void* loc) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, BSPathingSolution** path) {
     bool result = false;
-    Struct_1404ff050_target* target = nullptr;
+    TESObjectREFR* target = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&self->request->actorHandle, (char**)&target);
     unsigned handle = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
     if (target) {
-        Struct_1404ff050_actor* actor = (Struct_1404ff050_actor*)(target->formType == 0x3e ? (char*)target : nullptr);
+        Actor* actor = (Actor*)(target->formType == 0x3e ? (char*)target : nullptr);
         if (actor && actor->currentProcess) {
             unsigned tmp;
-            handle = *AIProcess_GetOccupiedFurniture(actor->currentProcess, &tmp);
+            handle = *AIProcess_GetOccupiedFurniture((char *)actor->currentProcess, &tmp);
         }
     }
     Opaque_1404ff050_mount* mount = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer(&handle, (char**)&mount);
     int mode = 3;
     if (target) {
-        Struct_1404ff050_actor* actor = (Struct_1404ff050_actor*)(target->formType == 0x3e ? (char*)target : nullptr);
+        Actor* actor = (Actor*)(target->formType == 0x3e ? (char*)target : nullptr);
         if (actor && actor->currentProcess) mode = Actor_GetProcessLevel_af250((char*)actor);
     }
     float rot[3];
@@ -319,9 +290,9 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, BSPathingSolution** p
         if (actor) {
             IMovementState_GetDirectionAngles(actor + 0xc0, rot);
         } else {
-            rot[0] = target->angleX;
-            rot[1] = target->angleY;
-            rot[2] = target->angleZ;
+            rot[0] = target->data.angle.x;
+            rot[1] = target->data.angle.y;
+            rot[2] = target->data.angle.z;
         }
     }
     float radius = self->request->radius;
@@ -487,11 +458,11 @@ extern "C" bool sub_1404ff050(Struct_1404ff050_self* self, BSPathingSolution** p
                         BuilderRelease(nb);
                     }
                     {
-                        Struct_1404ff050_pa* pa = (Struct_1404ff050_pa*)((char*)*path + 0x90);
+                        clib::BSTArray<void>* pa = (clib::BSTArray<void>*)((char*)*path + 0x90);
                         Functor fn;
                         fn.vtbl = vtbl_1417e16e8;
                         fn.array = pa;
-                        BSTArrayBase_SetAllocSize(&pa->count, &fn, pa->capacity, pts.size + 3, 0x48);
+                        BSTArrayBase_SetAllocSize(&pa->size, &fn, pa->capacity, pts.size + 3, 0x48);
                         fn.vtbl = vtbl_1417e1408;
                     }
                     BSTArray_Add_f9830(*path, &self->request->startLocation, (float*)NiPoint3_ZERO);

@@ -1,5 +1,6 @@
 // TransitionState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TransitionState.h
+#include <math.h>
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
 #include "types/TESCamera.h"
@@ -13,16 +14,6 @@
 #include "skd_ints.h"
 #include "types/NiAVObject.h"
 #include <stdint.h>
-
-namespace {
-// Struct_140997390_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140997390_refObj {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140997390_refObj) == 0x10, "Struct_140997390_refObj layout");
-}
 
 namespace {
 // Struct_140559570_record: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -135,12 +126,12 @@ int TransitionState::UpdateTargetFromCameraRef() {
 }
 
 // sub_140997390  name: TransitionState::`scalar deleting destructor'  // src: LE_MAP (??_GTransitionState@@UAEPAXI@Z, matched by vtable slot 0x0 of TransitionState)
-// TESCameraState-like dtor: release member at +0x70, set vtable, optional sized delete (flag bit 0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 TransitionState* TransitionState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140997390);
-    Struct_140997390_refObj* refObj = (Struct_140997390_refObj*)this->targetState;  // src: GUESS (medium)
+    TESCameraState* refObj = (TESCameraState*)this->targetState;  // src: GUESS (medium)
     // Drop one reference on the member at +0x70; the last release destroys it via vtable slot 0.
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     // Reset the vtable pointer to TransitionState's own vtable.
     *(void**)this = TESCameraState_vftable;
@@ -267,7 +258,7 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
         float dx = this->endTranslation.x - startX;  // src: GUESS (medium)
 
         float lenSq = (dx * dx) + (dy * dy) + (dz * dz);  // src: GUESS (low)
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+        float len = sqrtf(lenSq);  // src: GUESS (medium)
         if (len > 0.000001f) {
             float invLen = 1.0f / len;  // src: GUESS (low)
             dx *= invLen;

@@ -15,6 +15,7 @@
 //  * counter --; at zero and not blocked (+0x100): pending ops (+0xf0) -> sub_140b5c3e0, then
 //    (+0x110 == 1 && +0xf4) -> sub_140b5c400; closing profiler mark; free the pair array.
 #include "types/hkpBroadPhaseBorder.h"
+#include "types/hkpSimulationIsland.h"
 #include "types/_hk.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/ahkpWorld.h"
@@ -70,17 +71,6 @@ struct Struct_140b5ac50_d0 {
     unsigned char pairFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5ac50_d0) == 0x18, "Struct_140b5ac50_d0 layout");
-}
-
-namespace {
-// Struct_140b5ac50_island: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b5ac50_island {
-    unsigned char _pad_0[0x60];
-    void* ent;                        // 60  src: GUESS (low)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140b5ac50_island) == 0x70, "Struct_140b5ac50_island layout");
 }
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
@@ -188,9 +178,9 @@ extern "C" void sub_140b5ac50(ahkpWorld* self, clib::hkVector4f* shiftVec /* src
         for (long long i = 0; i < ni; ++i) isl[k + self->activeSimulationIslands.size + i] = ina[i];
 
         for (int i = 0; i < n; ++i) {
-            Struct_140b5ac50_island* island = (Struct_140b5ac50_island*)isl[i];
-            for (int j = 0; j < island->entityCount; ++j) {
-                char** ent = (char**)island->ent;
+            hkpSimulationIsland* island = (hkpSimulationIsland*)isl[i];
+            for (int j = 0; j < island->entities.unk08; ++j) {
+                char** ent = (char**)island->entities.unk00;
                 if (((Struct_140b5ac50_j*)ent[j])->shape != 0) {
                     if (ents.size == (ents.capFlags & 0x3FFFFFFF)) hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &ents, 8);
                     ((char**)ents.data)[ents.size] = ent[j];

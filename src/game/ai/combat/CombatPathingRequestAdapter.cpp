@@ -3,6 +3,7 @@
 #include "combat_type_hashes.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingRequest.h"
+#include "engine_views.h"
 #include "types/CombatPathingRequestAdapter.h"
 #include <intrin.h>
 #include "types/CombatPathingRequest.h"
@@ -10,24 +11,6 @@
 #include "types/PathingRequestFly.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1408e6740_member118: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e6740_member118 {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408e6740_member118) == 0x10, "Struct_1408e6740_member118 layout");
-}
-
-namespace {
-// Struct_1408ef190_oldRequest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ef190_oldRequest {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ef190_oldRequest) == 0x10, "Struct_1408ef190_oldRequest layout");
-}
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
@@ -109,10 +92,10 @@ void CombatPathingRequestAdapter::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS 
 }
 
 // sub_1408e6740  name: CombatPathingRequestAdapter::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequestAdapter@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathingRequestAdapter)
-// CombatPathingRequest scalar deleting dtor: release members at +0x118/+0x110, optional sized delete(0x120).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathingRequestAdapter* CombatPathingRequestAdapter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e6740);
-    Struct_1408e6740_member118* member118 = (Struct_1408e6740_member118*)((void**)this)[0x23];  // src: GUESS (medium) (refcounted member at +0x118)
+    CountedObject* member118 = (CountedObject*)((void**)this)[0x23];  // src: GUESS (medium) (refcounted member at +0x118)
     if (member118 && _InterlockedExchangeAdd((volatile long*)&member118->refCount, -1) == 1)
         ((PolymorphicObject*)member118)->DeletingDtor(1);
     volatile long* member110 = (volatile long*)((void**)this)[0x22];  // src: GUESS (medium) (refcounted member at +0x110)
@@ -144,7 +127,7 @@ CombatPathingRequestAdapter* CombatPathingRequestAdapter::Construct(PathingReque
             _InterlockedIncrement((volatile long*)&request->_refCount);
         ((void**)this)[0x23] = request;
         // release the previous holder if this was its last reference
-        if (oldRequest && _InterlockedExchangeAdd((volatile long*)((Struct_1408ef190_oldRequest*)oldRequest)->refCount, -1) == 1)
+        if (oldRequest && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldRequest)->refCount, -1) == 1)
             ((PolymorphicObject*)oldRequest)->DeletingDtor(1);
     }
     // drop the extra reference taken above

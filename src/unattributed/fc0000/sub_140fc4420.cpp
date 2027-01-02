@@ -1,6 +1,7 @@
 // name: ReleaseDetachedNodes  // src: GUESS (confidence: low) (drains list[7], skips nodes found in a snapshot, releases the rest with refcount and TLS tag scope)
 // sub_140fc4420: drains the a1[7] node list, releasing nodes that match the snapshot array; TLS tag scope per pass.
 #include "mem_context.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <intrin.h>
@@ -17,15 +18,6 @@ struct Struct_140fc4420_unk00 {
     unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140fc4420_unk00) == 0x50, "Struct_140fc4420_unk00 layout");
-}
-
-namespace {
-// Struct_140fc4420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140fc4420_node {
-    void* releasedObject;                        // 00  src: GUESS (low)
-    unsigned long long next;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc4420_node) == 0x10, "Struct_140fc4420_node layout");
 }
 
 namespace {
@@ -59,7 +51,7 @@ extern "C" void sub_140fc4420(unsigned long long* list /* src: GUESS (medium) no
     unsigned long long* snapshot;  // src: GUESS (medium) copied snapshot array
     unsigned long long* keepHead;  // src: GUESS (medium) head of nodes kept for the next pass
     unsigned keptCount;  // src: GUESS (medium) number of nodes kept
-    Struct_140fc4420_node* node;  // src: GUESS (high) current node popped from list[7]
+    clib::BSSimpleList<void *>* node;  // src: GUESS (high) current node popped from list[7]
     unsigned idx;  // src: GUESS (medium) index into the snapshot
     unsigned long long* cursor;  // src: GUESS (medium) scan pointer into the snapshot
     unsigned long long* buf;  // src: GUESS (medium) allocation output
@@ -78,8 +70,8 @@ extern "C" void sub_140fc4420(unsigned long long* list /* src: GUESS (medium) no
             memcpy(buf, owner->pointerArray, bytes);  // copy so the scan is stable while nodes are released
             keepHead = nullptr;
             keptCount = 0;
-            for (node = (Struct_140fc4420_node*)list[7]; node; node = (Struct_140fc4420_node*)list[7]) {
-                list[7] = node->next;
+            for (node = (clib::BSSimpleList<void *>*)list[7]; node; node = (clib::BSSimpleList<void *>*)list[7]) {
+                list[7] = (unsigned long long)node->next;
                 idx = 0;
                 if (count) {
                     cursor = snapshot;
@@ -89,14 +81,14 @@ extern "C" void sub_140fc4420(unsigned long long* list /* src: GUESS (medium) no
                         if (idx >= count)
                             goto LABEL_8;
                     }
-                    node->next = (unsigned long long)keepHead;  // node is in the snapshot: keep it for the next pass
+                    node->next = (clib::BSSimpleList<void *> *)(unsigned long long)keepHead;  // node is in the snapshot: keep it for the next pass
                     keepHead = (unsigned long long*)node;
                     ++keptCount;
                 } else {
                 LABEL_8:
                     node->next = 0;
-                    (*(void (**)(void*, void*))(owner->vtbl)->unk48)(owner, node->releasedObject);
-                    Struct_140fc4420_node* next = (Struct_140fc4420_node*)node->next;
+                    (*(void (**)(void*, void*))(owner->vtbl)->unk48)(owner, node->item);
+                    clib::BSSimpleList<void *>* next = node->next;
                     if (next) {
                         if (_InterlockedExchangeAdd((volatile long*)&next->next, -1) == 1)
                             ((PolymorphicObject*)next)->DeletingDtor(1);

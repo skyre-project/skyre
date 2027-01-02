@@ -1,6 +1,7 @@
 // name: GHeapAllocEngine::allocSegmentNoGranulator  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.651, 1 matched callees agree; declared GHeapSegment * GHeapAllocEngine::allocSegmentNoGranulator(unsigned __int64,unsigned __int64,bool *))
 // sub_141194c90: Scaleform heap segment allocation and registration
 #include "types/Struct_141194c90.h"
+#include "types/GHeapAllocEngine.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -12,15 +13,6 @@ struct Struct_141194c90_globalBase {
     unsigned char lock[0x8];  // 888  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141194c90_globalBase) == 0x890, "Struct_141194c90_globalBase layout");
-}
-
-namespace {
-// Struct_141194c90_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141194c90_a1 {
-    unsigned char _pad_0[0x658];
-    unsigned char segmentList[0x8];  // 658  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141194c90_a1) == 0x660, "Struct_141194c90_a1 layout");
 }
 
 typedef unsigned long long u64;
@@ -139,7 +131,7 @@ extern "C" u64 sub_141194c90(Struct_141194c90* heap /* src: GUESS (medium) */, u
             GHeapPageTable_SetSegmentInRange(Scaleform_HeapPT_GlobalPageTable, curAddr, curSize, (u64)node);
         }
 
-        SegNode* listHead = (SegNode*)((Struct_141194c90_a1*)heap)->segmentList;
+        SegNode* listHead = (SegNode*)&((GHeapAllocEngine*)heap)->SegmentList;
         result = node;
         node->prev = listHead->prev;
         node->next = listHead;

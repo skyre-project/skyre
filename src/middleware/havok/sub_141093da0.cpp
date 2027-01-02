@@ -14,19 +14,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141093da0_s_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141093da0_s_2 {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
-    float heightScale;                        // 34  src: GUESS (medium)
-    unsigned char _pad_38[0x8];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141093da0_s_2) == 0x58, "Struct_141093da0_s_2 layout");
-}
-
-namespace {
 // Struct_141093da0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141093da0_s {
     unsigned char _pad_0[0x20];
@@ -84,10 +71,10 @@ extern "C" void sub_141093da0(hkBSHeightFieldShape* self, Struct_141093da0_input
     do {
         _mm_storeu_ps(out, DAT_1419eb3b0);
         __m128 c = _mm_loadu_ps(sphere);
-        __m128 scale = *(__m128*)(*(unsigned char(*)[16]) & ((hkBSHeightFieldShape*)s)->floatToIntScale);
+        __m128 scale = *(__m128*)(*(unsigned char(*)[16]) & s->floatToIntScale);
         alignas(16) __m128 pos = _mm_mul_ps(c, scale);
         __m128i cell = _mm_castps_si128(
-            _mm_add_ps(_mm_mul_ps(_mm_add_ps(c, *(__m128*)(*(unsigned char(*)[8]) & ((hkBSHeightFieldShape*)s)->floatToIntOffsetFloorCorrected)), scale), *(__m128*)hkVector4Util_convertToUint16_magicQuad));
+            _mm_add_ps(_mm_mul_ps(_mm_add_ps(c, *(__m128*)(*(unsigned char(*)[8]) & s->floatToIntOffsetFloorCorrected)), scale), *(__m128*)hkVector4Util_convertToUint16_magicQuad));
         int xi = (unsigned short)((unsigned)_mm_cvtsi128_si32(cell) >> 6);
         int zi = (unsigned short)((unsigned)_mm_cvtsi128_si32(_mm_srli_si128(cell, 8)) >> 6);
         if (xi < s->xRes - 1 && zi < s->zRes - 1) {
@@ -130,7 +117,7 @@ extern "C" void sub_141093da0(hkBSHeightFieldShape* self, Struct_141093da0_input
             }
             out[0] = -dx;
             out[2] = -dz;
-            __m128 n = _mm_mul_ps(*(__m128*)(*(unsigned char(*)[16]) & ((hkBSHeightFieldShape*)s)->floatToIntScale), _mm_loadu_ps(out));
+            __m128 n = _mm_mul_ps(*(__m128*)(*(unsigned char(*)[16]) & s->floatToIntScale), _mm_loadu_ps(out));
             float len2 = sum3(_mm_mul_ps(n, n));
             float rs = _mm_cvtss_f32(_mm_rsqrt_ss(_mm_set_ss(len2)));
             float inv = (kFloat_0p5_copy3 * rs) * (kFloat_3_copy2 - (len2 * rs) * rs);
@@ -140,11 +127,11 @@ extern "C" void sub_141093da0(hkBSHeightFieldShape* self, Struct_141093da0_input
             _mm_storeu_ps(out, n);
             float dist;
             if ((char)s->useProjectionBasedHeight == 0) {
-                dist = (((float*)&pos)[1] - h) * (((Struct_141093da0_s_2*)s)->heightScale);
+                dist = (((float*)&pos)[1] - h) * (s->intToFloatScale.y);
             } else {
                 __m128 base = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(baseX), _mm_set_ss(fz)),
                                               _mm_unpacklo_ps(_mm_set_ss(baseH), _mm_setzero_ps()));
-                dist = sum3(_mm_mul_ps(_mm_mul_ps(_mm_sub_ps(pos, base), *(__m128*)(*(unsigned char(*)[4]) & ((hkBSHeightFieldShape*)s)->intToFloatScale)), n));
+                dist = sum3(_mm_mul_ps(_mm_mul_ps(_mm_sub_ps(pos, base), *(__m128*)(*(unsigned char(*)[4]) & s->intToFloatScale)), n));
             }
             out[3] = dist - sphere[3];
         }

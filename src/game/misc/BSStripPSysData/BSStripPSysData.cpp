@@ -317,7 +317,6 @@ void BSStripPSysData::RemoveParticle_140fbd9e0(unsigned short ausParticle /* nam
 }
 
 // sub_140fbe2b0  name: BSStripPSysData::BSStripPSysData  // src: FO4_PDB (BSStripPSysData::BSStripPSysData, Diaphora partial match (Same low complexity and names, ratio 0.752), agrees with candidate rank 1)
-// BSStripPSysData ctor: base init, vtable store, zero fields at +0xA8..+0xBE; returns this.
 BSStripPSysData* BSStripPSysData::Construct() {
     SKD_FN(140fbe2b0);
     BSStripPSysData* self /* src: GUESS (high) */ = this;

@@ -13,6 +13,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -24,16 +26,6 @@ struct Struct_p_p_22 {
 };
 }
 
-namespace {
-// Struct_140291560_entry1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140291560_entry1 {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* list;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140291560_entry1) == 0x18, "Struct_140291560_entry1 layout");
-}
 
 namespace {
 // Struct_140291560_entry2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -48,12 +40,7 @@ static_assert(sizeof(Struct_140291560_entry2) == 0x10, "Struct_140291560_entry2 
 namespace {
 // Struct_140291560_queue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140291560_queue {
-    unsigned char _pad_0[0xC];
-    unsigned int cellMapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* cellMapSentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* cellMapEntries;  // 28  src: GUESS (medium)
+    clib::BSTScatterTable cellMap;      // 00
     unsigned char _pad_30[0xC];
     unsigned int formMapCapacity;  // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x8];
@@ -125,7 +112,7 @@ struct QueuedItem {
 
 }  // namespace
 
-extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (medium) */) {
+extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (medium) */) throw(...) {
     AutoMemContext tag(MC_GAME_WORLD);
 
     if (uLargeRefLODGridSize_General > uGridsToLoad_General)
@@ -145,24 +132,9 @@ extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) 
     unsigned int packedCoord = ((int)(int16_t)coordX << 16) | (uint16_t)coordY;
     unsigned int savedCoord = packedCoord;
 
-    unsigned int hash1;
-    BSCRC32_CRC_4Bytes(&hash1, packedCoord);
-
-    char* table1 = (char*)queue->cellMapEntries;
-    if (!table1)
+    uint32_t* list;
+    if (!hash_map::TableOf<uint32_t, uint32_t*>(queue->cellMap).Find(packedCoord, list))
         return;
-
-    Struct_140291560_entry1* entry1 = &((Struct_140291560_entry1*)table1)[(hash1 & (queue->cellMapCapacity - 1))];
-    if (entry1->next == nullptr)
-        return;
-
-    while (entry1->key != packedCoord) {
-        entry1 = (Struct_140291560_entry1*)entry1->next;
-        if ((char*)entry1 == (char*)queue->cellMapSentinel)
-            return;
-    }
-
-    uint32_t* list = (uint32_t*)entry1->list;
     if (!list)
         return;
 

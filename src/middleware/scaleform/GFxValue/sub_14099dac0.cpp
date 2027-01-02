@@ -1,6 +1,7 @@
 // name: MapMenu::RefreshMarkers  // src: LE_MAP (?RefreshMarkers@MapMenu@@IAEXXZ, matched by unique string "WorldMap.YouAreHereMarker")
 // sub_14099dac0: MapMenu marker projection, selection, and YouAreHereMarker update
 #include "types/Struct_140994c20.h"
+#include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFR.h"
 #include "types/PlayerCharacter.h"
 #include "types/MapMenu.h"
@@ -46,15 +47,6 @@ struct Struct_14099dac0_DAT_143230778 {
     void* worldSpace;  // 638  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099dac0_DAT_143230778) == 0x640, "Struct_14099dac0_DAT_143230778 layout");
-}
-
-namespace {
-// Struct_14099dac0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099dac0_ref {
-    unsigned char _pad_0[0x20];
-    unsigned char refCounted[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14099dac0_ref) == 0x28, "Struct_14099dac0_ref layout");
 }
 
 namespace {
@@ -340,7 +332,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
                 }
 
                 if (ref) {
-                    volatile long* rc = (volatile long*)((Struct_14099dac0_ref*)ref)->refCounted;
+                    volatile long* rc = (volatile long*)&static_cast<BSHandleRefObject&>(*(ref));
                     if (((_InterlockedExchangeAdd(rc + 2, -1) - 1) & 0x3ff) == 0) {
                         (*(void (**)(volatile long*))(*(uint64_t*)rc + 8))(rc);
                     }
@@ -465,7 +457,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
 
                     float dy = pt[1] - sy;
                     float dx = pt[0] - sx;
-                    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
+                    float len = sqrtf(dx * dx + dy * dy);
                     float nx = 0.0f;
                     float ny = 0.0f;
                     if (len > kFloat_1em6_copy2) {

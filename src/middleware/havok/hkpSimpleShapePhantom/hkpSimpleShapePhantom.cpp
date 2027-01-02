@@ -1,5 +1,6 @@
 // hkpSimpleShapePhantom: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkpSimpleShapePhantom.h
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/hkpWorld.h"
@@ -19,24 +20,6 @@ struct Struct_140b62350_disp_el {
 };
 }
 
-namespace {
-// Struct_140b62350_other: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b62350_other {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140b62350_colInput: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b62350_colInput {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b62350_colInput) == 0x58, "Struct_140b62350_colInput layout");
-}
 extern "C" void hkpPhantom_updateBroadPhase(char* self, void* arg);  // 140b6f9f0
 extern "C" float DAT_141829400;
 extern "C" float DAT_141b5be14;
@@ -115,9 +98,9 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, v
     castIn.f20 = (uint64_t)colInput->convexListFilter;
     castIn.f28 = (uint32_t)colInput->createPredictiveAgents;
     castIn.f30 = *(__m128*)&colInput->aabb32Info;
-    castIn.f40 = *(__m128*)((Struct_140b62350_colInput*)colInput)->unk40;
+    castIn.f40 = *(__m128*)&colInput->aabb32Info.bitOffsetHigh;
     float f14 = ((const float*)endPosition)[5];
-    castIn.f50 = *(__m128*)((Struct_140b62350_colInput*)colInput)->unk50;
+    castIn.f50 = *(__m128*)&colInput->aabb32Info.bitScale;
     uint64_t cfg = (uint64_t)colInput->config;
     castIn.m_path = path;
 
@@ -141,8 +124,8 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, v
         for (; i >= 0; --i) {
             char** arr = (char**)this->collisionDetails.data;
             char* other = arr[i];
-            int64_t typeA = *(int*)&((hkpShape*)(*(char**)&this->collidable.shape))->type;
-            int64_t typeB = ((Struct_140b62350_other*)(*(char**)other))->shapeType;
+            int64_t typeA = *(int*)&this->collidable.shape->type;
+            int64_t typeB = (*(int*)&((hkpShape*)(*(char**)other))->type);
             uint8_t agentIdx = *(uint8_t*)(disp + (typeA << 5) + typeB + 0x2B0);
             auto fn = *(void(__fastcall**)(void*, void*, void*, void*, void*))(
                 (char*)&((Struct_140b62350_disp_el*)disp)[((uint64_t)agentIdx + 0x45)]);

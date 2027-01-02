@@ -9,6 +9,7 @@
 #include "types/_hk.h"
 #include "types/GVClass_141a29f00.h"
 
+struct GFxTextDocView;
 struct GASTextFieldObject;
 struct GFxResourceBinding;
 struct GFxEditTextCharacter;
@@ -137,7 +138,7 @@ static_assert(sizeof(GFxEditTextCharacter_vtbl) == 0x3B0, "GFxEditTextCharacter 
 
 struct GFxEditTextCharacter : public GVClass_141a29f00 {
     void* textDefinition;                     // 110  // src: GUESS (confidence: medium) (definition with font id, edit flags and initial text, from the constructor)
-    void* textDocView;                        // 118  // src: GUESS (confidence: medium) (text document view, used for text, html, selection and drawing)
+    GFxTextDocView* textDocView;              // 118  // src: GUESS (confidence: medium) (text document view, used for text, html, selection and drawing)  // type src: EXE (the code stores or reads this class here)
     GFxResourceBinding* resourceBinding;      // 120  // src: GUESS (confidence: medium) (table from which the font resource is looked up)
     int32_t unk128;                           // 128
     uint32_t unk12C;                          // 12C

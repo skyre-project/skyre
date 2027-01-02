@@ -38,11 +38,13 @@ struct GuardPackageData : public TESPackageData {
 
     uint8_t timeBetweenWarnings[4];           // 08  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) GuardPackageData::fTimeBetweenWarnings (old: unk08)
     uint8_t warningMaxCount[4];               // 0C  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) GuardPackageData::iWarningMaxCount (old: unk0C)
+    bool guardLinkedRef;                      // 10  src: FO4_PDB (confidence: medium) GuardPackageData::bGuardLinkedRef
+    unsigned char _pad_11[0x7];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1407bba70
 };
 
-static_assert(sizeof(GuardPackageData) == 0x10, "GuardPackageData layout");
+static_assert(sizeof(GuardPackageData) == 0x18, "GuardPackageData layout");  // size: Fallout 4's class, whose members fit everywhere the methods here read
 static_assert(offsetof(GuardPackageData, timeBetweenWarnings) == 0x08, "GuardPackageData layout");
 static_assert(offsetof(GuardPackageData, warningMaxCount) == 0x0C, "GuardPackageData layout");

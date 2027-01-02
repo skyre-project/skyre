@@ -2,6 +2,8 @@
 // Layout: types/Pathing.h
 #include "mem_context.h"
 #include "types/BSPathingLocation.h"
+#include "types/NavMeshArray.h"
+#include "types/TESObjectREFR.h"
 #include "module_tls.h"
 #include "types/BSHandleRefObject.h"
 #include "polymorphic_object.h"
@@ -27,26 +29,6 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 
 namespace {
-// Struct_1404d7130_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404d7130_p {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1404d7130_p) == 0x18, "Struct_1404d7130_p layout");
-}
-
-namespace {
-// Struct_1404da7d0_location: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404da7d0_location {
-    unsigned char _pad_0[0x4];
-    float positionY;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    char* navMesh;  // 10  src: GUESS (low) (field of BSPathingLocation)
-};
-static_assert(sizeof(Struct_1404da7d0_location) == 0x18, "Struct_1404da7d0_location layout");
-}
-
-namespace {
 // Struct_1404da980_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404da980_entry {
     void* refHandle;  // 00  src: GUESS (low)
@@ -55,26 +37,6 @@ static_assert(sizeof(Struct_1404da980_entry) == 0x8, "Struct_1404da980_entry lay
 }
 // Opaque_1411bae60_ctxRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411bae60_ctxRef;
-
-// Opaque_1404d6f20_cell: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404d6f20_cell;
-// Opaque_1404d6f20_navmeshes: an object the code only passes on, never accesses (what sub_1402bcd60 returns for a cell); src: SHAPE (opaque placeholder, class not known)
-struct Opaque_1404d6f20_navmeshes;
-
-// Opaque_1404d6fd0_cellNavMeshes: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404d6fd0_cellNavMeshes;
-
-// Opaque_1404d6fd0_navMeshes: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404d6fd0_navMeshes;
-
-namespace {
-// Struct_1404dbad0_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404dbad0_cell {
-    unsigned char _pad_0[0x14];
-    unsigned int formID;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404dbad0_cell) == 0x18, "Struct_1404dbad0_cell layout");
-}
 
 namespace {
 // Struct_1404dad80_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -95,7 +57,7 @@ struct Struct_1404dbad0_ref {
     unsigned char _pad_18[0x28];
     char cellFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0xE7];
-    Struct_1404dbad0_cell* worldSpace;  // 128  src: GUESS (low)
+    TESForm* worldSpace;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dbad0_ref) == 0x130, "Struct_1404dbad0_ref layout");
 }
@@ -361,7 +323,7 @@ char Pathing::GetAllLoadedNavmeshes3(unsigned long long navmeshArg /* src: GUESS
     SKD_FN(1404d6f20);
     u64 argCopy = navmeshArg;  // copy whose address is passed to the dispatcher  // src: GUESS (medium)
     if (g_tes->interiorCell) {
-        Opaque_1404d6f20_navmeshes* obj = (Opaque_1404d6f20_navmeshes*)TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (low)
+        NavMeshArray* obj = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (low)
         if (obj) {
             NavMeshArray_ForEachNonDeleted_ddc50(obj, &argCopy);
             return 1;
@@ -372,9 +334,9 @@ char Pathing::GetAllLoadedNavmeshes3(unsigned long long navmeshArg /* src: GUESS
             u64 byteOffset = 0;  // 8-byte stride into exteriorBuffer  // src: GUESS (medium)
             u64 remaining = count;  // src: GUESS (medium)
             do {
-                Opaque_1404d6f20_cell* cell = (Opaque_1404d6f20_cell*)*(char**)((char*)g_tes->exteriorBuffer + byteOffset);  // src: GUESS (low)
+                TESObjectCELL* cell = (TESObjectCELL*)*(char**)((char*)g_tes->exteriorBuffer + byteOffset);  // src: GUESS (low)
                 if (cell) {
-                    Opaque_1404d6f20_navmeshes* result = (Opaque_1404d6f20_navmeshes*)TESObjectCELL_GetNavMeshArray((char*)cell);  // src: GUESS (low)
+                    NavMeshArray* result = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)cell);  // src: GUESS (low)
                     if (result)
                         NavMeshArray_ForEachNonDeleted_ddc50(result, &argCopy);
                 }
@@ -393,7 +355,7 @@ char Pathing::GetAllLoadedNavmeshes2(long long retNavMeshes /* src: GUESS (mediu
     s64 retNavMeshesCopy = retNavMeshes;  // src: GUESS (medium)
     if (g_tes->interiorCell) {
         // an interior cell is loaded: only its navmeshes apply
-        Opaque_1404d6fd0_cellNavMeshes* cellNavMeshes = (Opaque_1404d6fd0_cellNavMeshes*)TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (low)
+        NavMeshArray* cellNavMeshes = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)g_tes->interiorCell);  // src: GUESS (low)
         if (cellNavMeshes) {
             NavMeshArray_ForEachNonDeleted(cellNavMeshes, &retNavMeshesCopy);
             return 1;
@@ -406,7 +368,7 @@ char Pathing::GetAllLoadedNavmeshes2(long long retNavMeshes /* src: GUESS (mediu
             do {
                 TESObjectCELL* exteriorCell = *(TESObjectCELL**)((char*)g_tes->exteriorBuffer + offset);  // src: GUESS (medium)
                 if (exteriorCell) {
-                    Opaque_1404d6fd0_navMeshes* navMeshes = (Opaque_1404d6fd0_navMeshes*)TESObjectCELL_GetNavMeshArray((char*)exteriorCell);  // src: GUESS (low)
+                    NavMeshArray* navMeshes = (NavMeshArray*)TESObjectCELL_GetNavMeshArray((char*)exteriorCell);  // src: GUESS (low)
                     if (navMeshes)
                         NavMeshArray_ForEachNonDeleted(navMeshes, &retNavMeshesCopy);
                 }
@@ -454,7 +416,7 @@ unsigned Pathing::GetSelectedDebugRef() {
     g.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&BSPointerHandle_Main_hDebugTextReference, &g.p);
     if (g.p && g.p != TESObjectREFR_pPlayerRefr)
-        formId = ((Struct_1404d7130_p*)g.p)->formID;
+        formId = ((TESObjectREFR*)g.p)->formID;
     return formId;  // src: GUESS (low)
 }
 
@@ -517,7 +479,6 @@ bool Pathing::IsCloseTo(float* loc1 /* src: GUESS (high) COMMONLIB a_loc1 */, ch
 }
 
 // sub_1404da7d0  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation5)
-// sub_1404da7d0: cloned from sub_1404da740 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404da7d0: build a +/-radius float AABB around (x,y) and forward to sub_1404dd310 if sub_1411b70b0 succeeds
 // body: MUDCRAB (unmapped/support/Function_4da7d0.cpp)
 void Pathing::FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, long long navMeshesOut /* src: GUESS (medium) */) {
@@ -527,13 +488,13 @@ void Pathing::FindConnectedNavmeshesForLocation5(char* location /* src: GUESS (m
     float boxMax[3];  // src: GUESS (medium) (x+r, y+r, z ceiling)
     float boxMin[3];  // src: GUESS (medium) (x-r, y-r, z floor)
     boxMin[0] = *(float*)location - radius;
-    boxMin[1] = ((Struct_1404da7d0_location*)location)->positionY - radius;
+    boxMin[1] = ((BSPathingLocation*)location)->location.y - radius;
     boxMin[2] = kFloat_NegMax;
     boxMax[0] = *(float*)location + radius;
-    boxMax[1] = ((Struct_1404da7d0_location*)location)->positionY + radius;
+    boxMax[1] = ((BSPathingLocation*)location)->location.y + radius;
     boxMax[2] = kFloat_Max;
     if (((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location))
-        CollectConnectedNavmeshesInBox(((Struct_1404da7d0_location*)location)->navMesh, boxMin, boxMax, &navMeshesCopy);
+        CollectConnectedNavmeshesInBox((char *)((BSPathingLocation*)location)->navMesh, boxMin, boxMax, &navMeshesCopy);
 }
 
 namespace {
@@ -546,7 +507,6 @@ struct Vec3_1404da8f0 {
 }
 
 // sub_1404da8f0  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSScrapArray@PBVBSNavmeshInfo@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation3)
-// sub_1404da8f0: cloned from sub_1404da740 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404da8f0: build a +/-radius float AABB around (x,y) and forward to sub_1404dd710 if sub_1411b70b0 succeeds
 // body: MUDCRAB (unmapped/support/Function_4da8f0.cpp)
 void Pathing::FindConnectedNavmeshesForLocation3(char* location /* src: GUESS (medium) */, float radius /* src: GUESS (high) */, long long navMeshesOut /* src: GUESS (medium) */) {
@@ -554,14 +514,14 @@ void Pathing::FindConnectedNavmeshesForLocation3(char* location /* src: GUESS (m
     void* navMeshes = (void*)navMeshesOut;
     Vec3_1404da8f0 minCorner;
     minCorner.x = *(float*)location - radius;
-    minCorner.y = ((Struct_1404da7d0_location*)location)->positionY - radius;
+    minCorner.y = ((BSPathingLocation*)location)->location.y - radius;
     minCorner.z = kFloat_NegMax;
     Vec3_1404da8f0 maxCorner;
     maxCorner.x = *(float*)location + radius;
-    maxCorner.y = ((Struct_1404da7d0_location*)location)->positionY + radius;
+    maxCorner.y = ((BSPathingLocation*)location)->location.y + radius;
     maxCorner.z = kFloat_Max;
     if (((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)(location))  // src: GUESS (medium)
-        ForEachConnectedNavmeshWithinRadiusRecursive(((Struct_1404da7d0_location*)location)->navMesh, &minCorner, &maxCorner, &navMeshes);
+        ForEachConnectedNavmeshWithinRadiusRecursive((char *)((BSPathingLocation*)location)->navMesh, &minCorner, &maxCorner, &navMeshes);
 }
 
 // sub_1404da980  name: Pathing::GetWaterHeight  // src: COMMONLIB (vtable slot 0x9: virtual float GetWaterHeight(const BSPathingLocation* a_location) const = 0)
@@ -630,7 +590,7 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
             unsigned int cellKeyLow;
             unsigned int cellKeyHigh;
             uint64_t cellInfo /* name src: FO4_PDB */;
-            Struct_1404dbad0_cell* cell;
+            TESForm* cell;
             if ((ref->cellFlags & 1) != 0 || (cell = ref->worldSpace) == nullptr) {
                 cellKeyLow = 0;
                 *reinterpret_cast<unsigned int*>(&cellInfo) = 0;

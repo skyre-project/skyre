@@ -1,6 +1,7 @@
 // name: MoveConstructRecordRange  // src: GUESS (confidence: low) (loops 0x40-byte records, moves or clones owned pointer at +0x38 into output range, returns advanced )
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Iterates 0x40-byte records from a1 to a2, moving/releasing the owned pointer at +0x38 into out (a3); returns advanced out.
+#include "types/std__function.h"
 
 namespace {
 // Struct_1401321f0_out: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,15 +12,7 @@ struct Struct_1401321f0_out {
 static_assert(sizeof(Struct_1401321f0_out) == 0x40, "Struct_1401321f0_out layout");
 }
 
-namespace {
-// Struct_1401321f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401321f0_a1 {
-    unsigned char _pad_0[0x38];
-    unsigned char impl[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401321f0_a1) == 0x40, "Struct_1401321f0_a1 layout");
-}
-extern "C" void* sub_1401321f0(Struct_1401321f0_a1* srcBegin /* src: GUESS (medium) */, void* srcEnd /* src: GUESS (medium) */, void* dest /* src: GUESS (medium) */) {
+extern "C" void* sub_1401321f0(std__function* srcBegin /* src: GUESS (medium) */, void* srcEnd /* src: GUESS (medium) */, void* dest /* src: GUESS (medium) */) {
     Struct_1401321f0_out* out = (Struct_1401321f0_out*)dest;
     if (srcBegin != srcEnd) {
         for (char* i = (char*)&srcBegin->impl; i - 0x38 != (char*)srcEnd; i += 0x40) {

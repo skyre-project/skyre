@@ -6,15 +6,6 @@
 #include <intrin.h>
 
 namespace {
-// Struct_140b1e810_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b1e810_unk18 {
-    unsigned char _pad_0[0x150];
-    unsigned char sweptTransform[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b1e810_unk18) == 0x158, "Struct_140b1e810_unk18 layout");
-}
-
-namespace {
 // Struct_140b1e810_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1e810_a2 {
     float diagonalX;  // 00  src: GUESS (medium)
@@ -67,7 +58,7 @@ extern "C" void sub_140b1e810(Struct_140afbaa0* handle /* src: GUESS (low) */, S
                 hkpWorld_lock(rb);
                 float f = hkpWorld_getCurrentPsiTime(rb);
                 float s = f + t;
-                ((void (*)(char*, float, void*))hkSweepTransformUtil_lerp2_AtOffset_0x60)((char*)((Struct_140b1e810_unk18*)handle->rigidBody)->sweptTransform, s, w);
+                ((void (*)(char*, float, void*))hkSweepTransformUtil_lerp2_AtOffset_0x60)((char*)&((hkpRigidBody*)handle->rigidBody)->motion, s, w);
                 hkpWorld_unlock(rb);
             }
             hkTransform_setMul(worldFromHandle, w, v);

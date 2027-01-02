@@ -1,6 +1,7 @@
 // name: bnet::TitleStorage::Download  // src: GUESS (confidence: medium) (initiates titleStorageDownload and invokes bnet::StartChunkedDownload with a bnet::Callback)
 // sub_141284f20: initiates titleStorageDownload and invokes sub_1412ef510 with a bnet::Callback
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
@@ -13,15 +14,6 @@ struct Struct_141284f20_rb {
     unsigned char payload[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141284f20_rb) == 0x18, "Struct_141284f20_rb layout");
-}
-
-namespace {
-// Struct_141284f20_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141284f20_a3 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141284f20_a3) == 0x40, "Struct_141284f20_a3 layout");
 }
 
 extern "C" void* vtbl_141ad19f0[];
@@ -76,7 +68,7 @@ __forceinline void ReleaseRef(RefBlock* r) {
 }
 }  // namespace
 
-extern "C" void* sub_141284f20(void* owner /* src: GUESS (low) */, char* requestText /* src: GUESS (low) */, Struct_141284f20_a3* source /* src: GUESS (low) */) {
+extern "C" void* sub_141284f20(void* owner /* src: GUESS (low) */, char* requestText /* src: GUESS (low) */, std__function* source /* src: GUESS (low) */) {
     RefBlock* rb = (RefBlock*)MemoryManager::Instance().Allocate(0x70, 0, false);
     if (rb) {
         rb->uses = 1;
@@ -84,7 +76,7 @@ extern "C" void* sub_141284f20(void* owner /* src: GUESS (low) */, char* request
         rb->vtbl = vtbl_141ad19f0;
         FuncCopy fc;
         fc.fn = nullptr;
-        void* f = source->callback;
+        void* f = source->impl;
         if (f) {
             fc.fn = (*(void* (**)(void*, char*))(*(void***)f))(f, fc.buf);
         }
@@ -129,10 +121,10 @@ extern "C" void* sub_141284f20(void* owner /* src: GUESS (low) */, char* request
 
     ReleaseRef(rb);
 
-    void* f2 = source->callback;
+    void* f2 = source->impl;
     if (f2) {
         (*(void (**)(void*, bool))(*(char**)f2 + 0x20))(f2, f2 != (void*)source);
-        source->callback = nullptr;
+        source->impl = nullptr;
     }
 
     return owner;

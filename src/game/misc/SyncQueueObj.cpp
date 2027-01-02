@@ -6,7 +6,7 @@ extern "C" char DAT_14192d878[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14078da10  name: SyncQueueObj::~SyncQueueObj  // src: COMMONLIB (vtable slot 0x0: virtual ~SyncQueueObj())
-// SyncQueueObj scalar deleting destructor: set vtable, conditionally free (size 0x10).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SyncQueueObj* SyncQueueObj::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14078da10);
     // Install the SyncQueueObj vtable before the optional free.

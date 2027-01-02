@@ -28,7 +28,7 @@ typedef int (*Fn)(void* self, void* path /* src: GUESS (medium) */, void* arg3 /
 typedef int (*Fn)(void* self, void* a2, void* a3, void* a4, bool a5);
 
 // sub_140ed0ce0  name: BSResource::`anonymous namespace'::LocationTree::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::Location; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_140ed0ce0 -- BSResource::Location scalar-deleting dtor: set vtable, run the owned-cleanup slot if +8 set, free(0x20) on bit 0.
+// sub_140ed0ce0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSResource___A0xac99f91c__LocationTree* BSResource___A0xac99f91c__LocationTree::Destruct_140ed0ce0(char flags /* src: GUESS (high) */) {
     SKD_FN(140ed0ce0);
     *(void**)this = vtbl_1417ff5b8;

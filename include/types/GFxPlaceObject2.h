@@ -25,7 +25,7 @@ struct GFxPlaceObject2 {
 
     // flat union member was: const GFxPlaceObject2_vtbl* vtbl;             // classhdr: vtable access
 
-    unsigned char pData[0x1];                         // 08
+    uint8_t pData;                            // 08  
     unsigned char _pad_9[0x7];
 
     // ---- class methods (classhdr.py) ----

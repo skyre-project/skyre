@@ -1,12 +1,11 @@
 // name: BSPlatform_AcquireHandle  // src: GUESS (confidence: low) (returns a handle, -1 failure path, releases handle via sub_14125ad10 and dispatches on a virtual pre)
 // sub_140599890: resolve an object via sub_140584b00/sub_1405869a0 and dispatch to the matching helper; returns the resulting handle.
 #include "types/MarketplaceContent.h"
+#include "types/BSPlatform__ContentId.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct MarketplaceContent;
 
-// Opaque_140599890_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140599890_self;
 struct Rec;
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00: known: Rec_CopyConstruct
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0: known: FindNamedEntry
@@ -19,7 +18,7 @@ extern "C" unsigned int BNETRequester_HasRequest(void* p, long long v);  // 1405
 extern "C" void sub_140597590(void* p, long long v);
 extern "C" void* DAT_1432049c0;
 
-extern "C" long long sub_140599890(Opaque_140599890_self* self /* src: GUESS (medium) */) {
+extern "C" long long sub_140599890(BSPlatform__ContentId* self /* src: GUESS (medium) */) {
     char buf[48];  // src: GUESS (medium) scratch record for sub_140584b00
     Rec* handle = (Rec*)BSPlatform_ContentId_ContentId_Copy(buf, self);  // src: GUESS (medium)
     MarketplaceContent* obj = FindMarketplaceContent(handle);  // src: GUESS (medium)

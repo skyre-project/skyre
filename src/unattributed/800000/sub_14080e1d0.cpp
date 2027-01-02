@@ -27,8 +27,9 @@ extern "C" char sub_14080e1d0(Struct_14080e1d0_self* self /* src: GUESS (medium)
         state = 2 - ((unsigned char)AnimationSystemUtils_GetClipInfoFromEvent_477a0((Actor*)self->actor, &self->eventName, &self->clipInfo) != 0);
         self->state = state;
     }
-    if (state == 2)
-        return 0;
-    // sub_1405481b0 is QueryEntriesMinWeightedValue (comment only)
-    return AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->clipInfo, input, output);
+    if (state != 2) {
+        // sub_1405481b0 is QueryEntriesMinWeightedValue (comment only)
+        return AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->clipInfo, input, output);
+    }
+    return 0;
 }

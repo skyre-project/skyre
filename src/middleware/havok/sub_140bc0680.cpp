@@ -28,16 +28,6 @@ static_assert(sizeof(Struct_140bc0680_unk00) == 0x18, "Struct_140bc0680_unk00 la
 }
 
 namespace {
-// Struct_140bc0680_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc0680_obj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140bc0680_obj) == 0x10, "Struct_140bc0680_obj layout");
-}
-
-namespace {
 // Struct_140bc0680_worker: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc0680_worker {
     Struct_140bc0680_unk00* unk00;  // 00
@@ -179,9 +169,9 @@ extern "C" void sub_140bc0680(BSAnimationGraphManager* self /* src: GUESS (high)
         while (!(*(unsigned char(__fastcall**)(void*, void**))(worker->unk00)->unk10)(worker, &retainedManager))
             Sleep(0);
         ReleaseSemaphore(worker->semaphore, 1, nullptr);
-        Struct_140bc0680_obj* obj = (Struct_140bc0680_obj*)retainedManager;
-        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
-            (*(void(__fastcall**)(void*, int))(obj->unk00))(obj, 1);
+        BSAnimationGraphManager* obj = (BSAnimationGraphManager*)retainedManager;
+        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+            (*(void(__fastcall**)(void*, int))((*(char **)obj)))(obj, 1);
     } else {
         char forceFlag = animUpdate->forceUpdate;
         BSAutoLock_BSSpinLock_ctor(&guard2, (volatile unsigned long*)&self->updateLock);

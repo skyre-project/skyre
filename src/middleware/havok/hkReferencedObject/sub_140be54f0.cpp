@@ -1,6 +1,7 @@
 // name: BShkbUtils::BuildClipTriggers  // src: GUESS (confidence: medium) (fills a clip's trigger array with the event ids and payloads from the animation data)
 // Reconstruct sub_140be54f0: populate clip trigger array and resolve event names/payloads
 #include "types/hkReferencedObject.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
 #include "types/hkbAnimationBindingSet.h"
 #include "types/Struct_140be54f0.h"
 #include "types/hkbCharacterStringData.h"
@@ -46,16 +47,6 @@ struct Struct_140be54f0_loaded {
     Struct_140be54f0_inner* animation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be54f0_loaded) == 0x20, "Struct_140be54f0_loaded layout");
-}
-
-namespace {
-// Struct_140be54f0_clipObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140be54f0_clipObj {
-    unsigned char _pad_0[0x10];
-    char* binding;                        // 10  src: GUESS (medium)
-    unsigned char triggers[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140be54f0_clipObj) == 0x20, "Struct_140be54f0_clipObj layout");
 }
 
 namespace {
@@ -331,11 +322,11 @@ extern "C" void sub_140be54f0(
         typedef void*(__fastcall * AllocFn)(void**, unsigned int);
         void* rawMem = (*(AllocFn*)((char*)*alloc + 8))(alloc, 0x28);
         *((uint16_t*)rawMem + 4) = 0x28;
-        Struct_140be54f0_clipObj* clipObj = (Struct_140be54f0_clipObj*)hkbAnimationBindingWithTriggers_ctor(rawMem);
+        hkbAnimationBindingWithTriggers* clipObj = (hkbAnimationBindingWithTriggers*)hkbAnimationBindingWithTriggers_ctor(rawMem);
 
         typedef char*(__fastcall * LoadFn)(void*, void*, uint64_t, void*);
         Struct_140be54f0_loaded* loaded = (Struct_140be54f0_loaded*)(*(LoadFn*)(*(char**)loader + 0x18))(loader, loadContext, strPtr, g_hkClass);
-        clipObj->binding = (char*)loaded;
+        clipObj->unk10 = (void *)(char*)loaded;
         if (loaded) {
             Struct_140be54f0_inner* inner = loaded->animation;
             if (inner && inner->animationType == 6) {
@@ -349,7 +340,7 @@ extern "C" void sub_140be54f0(
         ((char**)outArr->data)[outArr->size] = (char*)clipObj;
         outArr->size++;
 
-        Struct_140be54f0_obj10* obj10 = (Struct_140be54f0_obj10*)clipObj->binding;
+        Struct_140be54f0_obj10* obj10 = (Struct_140be54f0_obj10*)clipObj->unk10;
         if (!obj10) {
             continue;
         }

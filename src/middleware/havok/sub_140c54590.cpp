@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpConstraintQueryIn.h"
 
 namespace {
 // Struct_140c54590_header_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -96,16 +97,13 @@ static_assert(sizeof(Struct_140c54590_header) == 0x20, "Struct_140c54590_header 
 static_assert(offsetof(Struct_140c54590_header, schemaSize) == 0x10, "unk10");
 }
 
-// Opaque_140c54590_queryIn: passed in, never used; src: SHAPE (opaque placeholder)
-struct Opaque_140c54590_queryIn;
-
 extern "C" void sub_140c54760(int count, const void* p0C, const unsigned char* records, char* a, char* b, char* c,
                               void* d, char* e, int f);
 
 extern "C" float DAT_141829400;  // FLT_EPSILON
 
 extern "C" void sub_140c54590(const Struct_140c54590_setup* setup /* src: GUESS (high) */,
-                              const Opaque_140c54590_queryIn* in /* src: GUESS (medium) */,
+                              const hkpConstraintQueryIn* in /* src: GUESS (medium) */,
                               char** out /* src: GUESS (high) */) {
     (void)in;
     Struct_140c54590_header* header = (Struct_140c54590_header*)*out;

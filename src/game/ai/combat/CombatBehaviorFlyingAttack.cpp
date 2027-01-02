@@ -1,6 +1,10 @@
 // CombatBehaviorFlyingAttack: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFlyingAttack.h
 #include "types/CombatBehaviorFlyingAttack.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatPath.h"
+#include "types/CombatController.h"
 #include "types/Struct_140898650.h"
 #include "types/Actor.h"
 #include "types/CombatBehaviorContext.h"
@@ -30,14 +34,6 @@ struct Struct_1408ac6e0_vt {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408ac6e0_vt) == 0x10, "Struct_1408ac6e0_vt layout");
-}
-namespace {
-// Struct_1408ac6e0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac6e0_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac6e0_currentThread) == 0x160, "Struct_1408ac6e0_currentThread layout");
 }
 namespace {
 // Struct_1408ac6e0_vt_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -144,44 +140,6 @@ __forceinline void AssignRef(RefObj_1408acd10** slot, RefObj_1408acd10* newRef) 
 }
 }
 namespace {
-// Struct_1408ac9f0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac9f0_unk158 {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac9f0_unk158) == 0x28, "Struct_1408ac9f0_unk158 layout");
-}
-namespace {
-// Struct_1408ac9f0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac9f0_mgr {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac9f0_mgr) == 0x160, "Struct_1408ac9f0_mgr layout");
-}
-namespace {
-// Struct_1408ac9f0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac9f0_sub {
-    unsigned char _pad_0[0x28];
-    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
-    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
-    unsigned char _pad_30[0x98];
-    int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    char* cachedAttacker;                        // D0  src: GUESS (medium)
-    char* cachedTarget;                        // D8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac9f0_sub) == 0xE0, "Struct_1408ac9f0_sub layout");
-}
-namespace {
-// Struct_1408ac9f0_p1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac9f0_p1_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ac9f0_p1_2) == 0x10, "Struct_1408ac9f0_p1_2 layout");
-}
-namespace {
 // Struct_1408ac9f0_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ac9f0_raw {
     unsigned char _pad_0[0xC8];
@@ -256,18 +214,6 @@ struct ResolvedRef {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1408acca0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorFlyingAttack by the code it comes from or goes to, field names from there)
-struct Struct_1408acca0_self {
-    void* path;                        // 00
-    void* targetSelector;                        // 08
-    void* disableActionController;                        // 10
-    unsigned char targetLocation[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorFlyingAttack)
-    unsigned char _pad_20[0x4];
-    unsigned char checkTargetTimerStartTime[0x4];  // 24  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408acca0_self) == 0x28, "Struct_1408acca0_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
@@ -329,7 +275,7 @@ void CombatBehaviorFlyingAttack::Enter() {
                 _InterlockedIncrement(&pathObj->rc);
                 secondActor = (Actor*)secondGuard.v;
             }
-            ctrl->path = pathObj;
+            ctrl->path = (CombatPath*)pathObj;
             if (old0) {
                 if (_InterlockedExchangeAdd(&old0->rc, -1) == 1) {
                     ((NiRefObject*)old0)->DeleteThis();
@@ -340,7 +286,7 @@ void CombatBehaviorFlyingAttack::Enter() {
 
         CombatPath_Start((long long*)ctrl->path);
 
-        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_currentThread*)tls_currentThread)->controller + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
+        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
         SetSmartPtr((RefObj**)&ctrl->targetSelector, selectorObj);
 
         RefObj* cur1 = (RefObj*)ctrl->targetSelector;  // src: GUESS (low) current helper object
@@ -392,11 +338,11 @@ void CombatBehaviorFlyingAttack::Update() {
             CombatBehaviorThread_Ascend(mgr);
         } else if ((unsigned)(state - 1) <= 2) {
             if (AITimer_fTimer - self->checkTargetTimerStartTime > (*(float*)&self->checkTargetTimerTargetTime)) {
-                Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_currentThread;
-                Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
+                CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls_currentThread;
+                CombatController* sub = (CombatController*)mgr->controller->combatController;
                 RefKey key;
                 if (sub->cacheCount) {
-                    key.ptr = sub->cachedTarget;
+                    key.ptr = (char *)sub->cachedTarget;
                     key.handle = 0;
                 } else {
                     key.handle = sub->targetHandle;
@@ -423,17 +369,17 @@ void CombatBehaviorFlyingAttack::Update() {
         } else if (pathState) {
             (*(Struct_1408ac9f0_p1**)&self->path) = nullptr;
             if (pathState) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408ac9f0_p1_2*)pathState)->refCount, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&((CombatPath*)pathState)->_refCount, -1) == 1) {
                     ((NiRefObject*)pathState)->DeleteThis();
                 }
             }
         }
     } else {
-        Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_currentThread;
-        Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
+        CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls_currentThread;
+        CombatController* sub = (CombatController*)mgr->controller->combatController;
         RefKey key;
         if (sub->cacheCount) {
-            key.ptr = sub->cachedAttacker;
+            key.ptr = (char *)sub->cachedAttacker;
             key.handle = 0;
         } else {
             key.handle = sub->attackerHandle;
@@ -450,10 +396,9 @@ void CombatBehaviorFlyingAttack::Update() {
 // Serializes the three object pointers, a float at +0x24, and a 12-byte block at +0x18 to the stream.
 void CombatBehaviorFlyingAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408acca0);
-    Struct_1408acca0_self* self /* src: GUESS (high) */ = (Struct_1408acca0_self*)this;
-    CombatObject_Save(stream, self->path);
-    CombatObject_Save(stream, self->targetSelector);
-    CombatObject_Save(stream, self->disableActionController);
-    AITimer_SaveGame(&self->checkTargetTimerStartTime, stream);
-    stream->SaveDataEndian(&self->targetLocation, 0xCu);
+    CombatObject_Save(stream, this->path);
+    CombatObject_Save(stream, this->targetSelector);
+    CombatObject_Save(stream, this->disableActionController);
+    AITimer_SaveGame(&this->checkTargetTimerStartTime, stream);
+    stream->SaveDataEndian(&this->targetLocation, 0xCu);
 }

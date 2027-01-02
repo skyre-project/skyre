@@ -1,6 +1,7 @@
 // BGSMultiTechniqueAttach__AttachPolicy: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSMultiTechniqueAttach__AttachPolicy.h
 #include "types/NiObject.h"
+#include "types/_nested.h"
 #include "types/Struct_1401f8320.h"
 #include "types/NiAVObject.h"
 #include "types/NiNode.h"
@@ -32,28 +33,6 @@ struct Struct_1401f8320_info {
 static_assert(sizeof(Struct_1401f8320_info) == 0x1C, "Struct_1401f8320_info layout");
 }
 
-namespace {
-// Struct_1401f8320_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f8320_list {
-    void* items;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401f8320_list) == 0x18, "Struct_1401f8320_list layout");
-}
-
-namespace {
-// Struct_1401f8320_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401f8320_ref {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_1401f8320_ref) == 0x128, "Struct_1401f8320_ref layout");
-}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417fcb20[];
 extern "C" char DAT_1421a3d78[];
@@ -71,7 +50,7 @@ __forceinline bool TailCheck(char* owner /* src: GUESS (low) */) {
 }
 
 // sub_1401f7c50  name: BGSMultiTechniqueAttach::AttachPolicy::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSMultiTechniqueAttach::ActionPolicy; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// sub_1401f7c50: BGSMultiTechniqueAttach::ActionPolicy scalar deleting dtor (vtable store, optional free(this,8))
+// sub_1401f7c50: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSMultiTechniqueAttach* BGSMultiTechniqueAttach__AttachPolicy::Destruct_1401f7c50(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401f7c50);
     BGSMultiTechniqueAttach* self /* src: GUESS (high) */ = (BGSMultiTechniqueAttach*)this;
@@ -88,9 +67,9 @@ BGSMultiTechniqueAttach* BGSMultiTechniqueAttach__AttachPolicy::Destruct_1401f7c
 bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name src: FO4_PDB */, Struct_1401f8320* arData /* name src: FO4_PDB */) {
     SKD_FN(1401f8320);
     char* parent = (char*)arData->unk10;  // src: GUESS (medium)
-    Struct_1401f8320_ref* ref;  // src: GUESS (medium)
+    NiNode* ref;  // src: GUESS (medium)
     if (parent)
-        ref = (Struct_1401f8320_ref*)((NiObject*)parent)->AsNode();
+        ref = ((NiObject*)parent)->AsNode();
     else
         ref = 0;
     bool anyMatch = ref != 0;  // src: GUESS (low)
@@ -102,8 +81,8 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         anyMatch = match;
         unsigned i = 0;  // src: GUESS (low)
         if (match) {
-            while (i < ref->childCount) {
-                NiObjectNET* item = (NiObjectNET*)((char**)ref->children)[(unsigned long long)i];  // src: GUESS (low)
+            while (i < ref->children.freeIdx) {
+                NiObjectNET* item = (NiObjectNET*)((char**)ref->children.data)[(unsigned long long)i];  // src: GUESS (low)
                 if (item && !item->GetExtraData((long long*)g_strAttachT))
                     anyMatch = false;
                 ++i;
@@ -124,13 +103,13 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         }
         *arpAttachObjsA = newObj;
         BGSMultiTechniqueAttach_PerformMultiAttach(newObj, (char*)arData);
-        Struct_1401f8320_list* list = (Struct_1401f8320_list*)*arpAttachObjsA;  // src: GUESS (medium)
+        clib::BSTArray<void>* list = (clib::BSTArray<void>*)*arpAttachObjsA;  // src: GUESS (medium)
         char** it = 0;  // src: GUESS (low)
-        if (list->count)
-            it = (char**)list->items;
+        if (list->size)
+            it = (char**)list->data;
         for (;;) {
-            unsigned long long count = (unsigned int)list->count;  // src: GUESS (low)
-            char** end = count ? (char**)list->items + count : 0;  // src: GUESS (low)
+            unsigned long long count = (unsigned int)list->size;  // src: GUESS (low)
+            char** end = count ? (char**)list->data + count : 0;  // src: GUESS (low)
             if (it == end)
                 break;
             NiAVObject* child = (NiAVObject*)*(char**)it;  // src: GUESS (medium)

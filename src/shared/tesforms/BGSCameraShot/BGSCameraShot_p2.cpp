@@ -1,6 +1,7 @@
 // BGSCameraShot: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSCameraShot.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSCameraShot.cpp.
+#include <math.h>
 #include "ref_release.h"
 #include "types/VATS.h"
 #include "types/NiCamera.h"
@@ -30,40 +31,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1403189e0_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1403189e0_a0 {
-    unsigned char _pad_0[0x20];
-    void* modelVtable;  // 20  src: GUESS (low)
-    unsigned char _pad_28[0x20];
-    void* imageSpaceVtable;  // 48  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140318f20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140318f20_v8 {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140318f20_v8) == 0xC, "Struct_140318f20_v8 layout");
-}
-
-namespace {
 // Struct_1403189e0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403189e0_DAT_1431a5720 {
     unsigned char _pad_0[0x18];
     int unk18;  // 18
 };
 static_assert(sizeof(Struct_1403189e0_DAT_1431a5720) == 0x1C, "Struct_1403189e0_DAT_1431a5720 layout");
-}
-
-namespace {
-// Struct_140318f20_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140318f20_entry {
-    unsigned char _pad_0[0x28];
-    Struct_140318f20_v8* modelNode;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140318f20_entry) == 0x30, "Struct_140318f20_entry layout");
 }
 
 namespace {
@@ -176,23 +149,6 @@ extern "C" int DAT_1431df568;
 extern "C" int DAT_1431df56c;
 extern "C" int DAT_1431df580;
 extern "C" int DAT_1431df590;
-namespace {
-// Struct_1403196e0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403196e0_target {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x18];
-    void* parent;  // 30  src: GUESS (medium)
-    unsigned char _pad_38[0x68];
-    int unkA0;                          // A0
-    int unkA4;                          // A4
-    int unkA8;                          // A8
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_1403196e0_target) == 0xB0, "Struct_1403196e0_target layout");
-}
 extern "C" int crt_sprintf_s_18990(char*, size_t, const char*, ...);  // 140118990
 extern "C" void* NiNode_Ctor(void*, int);  // 140ee1940
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
@@ -251,8 +207,8 @@ extern "C" int DAT_1433363c8;
 void BGSCameraShot::Destruct() {
     SKD_FN(1403189e0);
     *(void**)this = BGSCameraShot_vftable;
-    (((Struct_1403189e0_a0*)this)->modelVtable) = BGSCameraShot_vftable_TESModel;
-    (((Struct_1403189e0_a0*)this)->imageSpaceVtable) = BGSCameraShot_vftable_TESImageSpaceModifiableForm;
+    *(void**)&static_cast<TESModel&>(*this) = BGSCameraShot_vftable_TESModel;
+    *(void**)&static_cast<TESImageSpaceModifiableForm&>(*this) = BGSCameraShot_vftable_TESImageSpaceModifiableForm;
     release_zero((char*)&this->locationNode);
     release_zero((char*)&this->targetNode);
     this->targetRefHandle = BSUntypedPointerHandle_16_10_hNull;
@@ -276,8 +232,8 @@ void BGSCameraShot::Destruct() {
     release_keep((char*)&this->cameraNode);
     release_keep((char*)&this->targetNode);
     release_keep((char*)&this->locationNode);
-    (((Struct_1403189e0_a0*)this)->imageSpaceVtable) = BaseFormComponent_vftable;
-    TESModel_dtor_ea9e0(&(((Struct_1403189e0_a0*)this)->modelVtable));
+    *(void**)&static_cast<TESImageSpaceModifiableForm&>(*this) = BaseFormComponent_vftable;
+    TESModel_dtor_ea9e0((void**)&static_cast<TESModel&>(*this));
     this->TESForm::Destruct();
 }
 
@@ -327,7 +283,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
     int& soundHandleStateOut = *reinterpret_cast<int*>(slf_v38 + 0x8);
     char* modelName;
     NiNode* cameraNodeNew;
-    Struct_140318f20_v8* cameraNodeSource;
+    NiNode* cameraNodeSource;
     NiNode* cameraNodeCurrent;
     NiObject* firstChildObject;
     Struct_140318f20_v11* cameraRttiCursor;
@@ -354,7 +310,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
         modelName = (char*)static_cast<TESModel&>(*this).GetModel();
         if (!BSModelDB_Demand_c8fe0(modelName, (long long)&this->cameraHandle, (long long)&modelLoadParams)) {
             cameraNodeNew = self_->cameraNode;
-            cameraNodeSource = ((Struct_140318f20_entry*)this->cameraHandle.entry)->modelNode;
+            cameraNodeSource = (NiNode *)((BSResourceEntry*)this->cameraHandle.entry)->loadedObject;
             if ((char*)cameraNodeNew != (char*)cameraNodeSource) {
                 if (cameraNodeSource) _InterlockedIncrement((volatile long*)&cameraNodeSource->_refCount);
                 *(char**)&self_->cameraNode = (char*)cameraNodeSource;
@@ -531,7 +487,7 @@ void BGSCameraShot::SetCameraTarget(NiNode* target__p) {
             // Target is not followed: build a fresh node named after the target.
             char msg[0x128];  // src: GUESS (medium)
             const char* name = target->name.data;  // src: GUESS (medium)
-            crt_sprintf_s_18990(msg, 0x104, "Don't follow target, '%s'", name ? name : "");
+            crt_sprintf_s_18990(msg, 0x104, "Don't follow target, '%s'", name ? name : "NO NAME");
             Node* newNode = new Node();  // src: GUESS (medium)
             prev = this->targetNode;
             if (prev != newNode) {
@@ -549,9 +505,9 @@ void BGSCameraShot::SetCameraTarget(NiNode* target__p) {
             dst->world.translate.z = target->world.translate.z;
         }
         // Walk up the parent chain until a node answers the virtual query.
-        Struct_1403196e0_target* cur = (Struct_1403196e0_target*)target;  // src: GUESS (medium)
+        NiNode* cur = target;  // src: GUESS (medium)
         while (!((NiObject*)cur)->AsFadeNode()) {  // class: GUESS (confidence: medium) (read, not recorded)
-            cur = (Struct_1403196e0_target*)cur->parent;
+            cur = cur->parent;
             if (!cur) {
                 prev = this->avObject;
                 if (prev == target) return;
@@ -594,7 +550,7 @@ __forceinline void SetCameraAngles(char* camera, float x, float y, float z) { su
 __forceinline const clib::NiPoint3& Origin() { return *(const clib::NiPoint3*)NiPoint3_ZERO; }
 __forceinline bool IsOrigin(const clib::NiPoint3& place) { return place.x == Origin().x && place.y == Origin().y && place.z == Origin().z; }
 
-__forceinline float Length(const clib::NiPoint3& v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v.y * v.y + v.x * v.x + v.z * v.z))); }
+__forceinline float Length(const clib::NiPoint3& v) { return sqrtf(v.y * v.y + v.x * v.x + v.z * v.z); }
 __forceinline float Distance(const clib::NiPoint3& a, const clib::NiPoint3& b) { return Length({a.x - b.x, a.y - b.y, a.z - b.z}); }
 
 // The place is given as seen from the target, or from the attacker.

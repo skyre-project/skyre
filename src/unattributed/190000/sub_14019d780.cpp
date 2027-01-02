@@ -25,7 +25,7 @@ struct INISettingCollection : MMObj {
 };
 }
 
-extern "C" void* sub_14019d780(void) {
+extern "C" void* sub_14019d780(void) throw(...) {
     if (!INISettingCollection_SettingT_INISettingCollection_pCollection)
         INISettingCollection_SettingT_INISettingCollection_pCollection = new INISettingCollection();
     return INISettingCollection_SettingT_INISettingCollection_pCollection;

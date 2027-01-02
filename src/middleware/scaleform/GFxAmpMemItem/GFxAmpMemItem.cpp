@@ -192,22 +192,21 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
 // sub_140e5fed0: recursive node lookup by string name, returns node pointer
 void* GFxAmpMemItem::SearchForName(const char* targetName /* src: GUESS (high) */) {
     SKD_FN(140e5fed0);
-    Struct_140e5fed0_found* node /* src: GUESS (medium) */ = (Struct_140e5fed0_found*)this;
     // Name is stored behind a tagged pointer at +0x10 (low 2 bits are flags).
-    const char* nodeName = (const char*)(((uintptr_t)node->name & ~(uintptr_t)3) + 0xC);  // src: GUESS (medium)
+    const char* nodeName = (const char*)(((uintptr_t)this->Name & ~(uintptr_t)3) + 0xC);  // src: GUESS (medium)
     if (strcmp(nodeName, targetName) == 0)
-        return node;  // src: GUESS (low)
+        return this;  // src: GUESS (low)
 
     // Children: array pointer at +0x30, count at +0x38.
     size_t i = 0;  // src: GUESS (low)
-    if (node->childCount != 0) {
+    if (this->childCount != 0) {
         do {
-            Opaque_140e5fed0_child* child = (Opaque_140e5fed0_child*)*(void**)((uintptr_t)node->children + i * 8);  // src: GUESS (low)
+            Opaque_140e5fed0_child* child = (Opaque_140e5fed0_child*)*(void**)((uintptr_t)(unsigned long long)this->Children + i * 8);  // src: GUESS (low)
             Struct_140e5fed0_found* found = (Struct_140e5fed0_found*)GFxAmpMemItem_SearchForName((Struct_140e5fed0_found*)child, targetName);  // src: GUESS (medium)
             if (found != nullptr)
                 return found;  // src: GUESS (low)
             ++i;
-        } while (i < node->childCount);
+        } while (i < this->childCount);
     }
     return nullptr;
 }
@@ -216,8 +215,7 @@ void* GFxAmpMemItem::SearchForName(const char* targetName /* src: GUESS (high) *
 // Recursive trie/prefix-tree lookup: match node key against key, else sum children's results.
 unsigned int GFxAmpMemItem::SumValues(char* key /* src: GUESS (medium) */) {
     SKD_FN(140e5ff70);
-    Struct_140e5ff70_node* node /* src: GUESS (medium) */ = (Struct_140e5ff70_node*)this;
-    unsigned char* nodeKey = (unsigned char*)(((uintptr_t)node->Name & ~(uintptr_t)3) + 0xC);  // src: GUESS (medium)
+    unsigned char* nodeKey = (unsigned char*)(((uintptr_t)this->Name & ~(uintptr_t)3) + 0xC);  // src: GUESS (medium)
     ptrdiff_t keyOffset = key - (char*)nodeKey;  // src: GUESS (medium)
     int keyChar;  // src: GUESS (medium)
     int diff;  // src: GUESS (medium)
@@ -230,9 +228,9 @@ unsigned int GFxAmpMemItem::SumValues(char* key /* src: GUESS (medium) */) {
     } while (keyChar);
     // Key matched this node: return its stored value.
     if (!diff)
-        return node->Value;
+        return this->Value;
     unsigned int sum = 0;  // src: GUESS (medium)
-    for (uint64_t childIndex = 0; childIndex < node->childCount; ++childIndex)  // src: GUESS (medium)
-        sum += GFxAmpMemItem_SumValues((Struct_140e5ff70_node*)(((char**)node->children)[childIndex]), key);  // src: GUESS (low)
+    for (uint64_t childIndex = 0; childIndex < this->childCount; ++childIndex)  // src: GUESS (medium)
+        sum += GFxAmpMemItem_SumValues((Struct_140e5ff70_node*)(((char**)this->Children)[childIndex]), key);  // src: GUESS (low)
     return sum;  // src: GUESS (low)
 }

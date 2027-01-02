@@ -7,7 +7,7 @@
 extern "C" char DAT_1420b6a78[];
 
 // sub_1406b5cb0  name: ActorState::IsRaceFlag2Set  // src: GUESS (confidence: low) (slot 19 on Actor/Character/PlayerCharacter; reads actor race +0x1f8 flags and a global byte; CommonLib slot Unk_13, vtable slot 0x13: virtual void Unk_13void = 0)
-// sub_1406b5cb0 -- if the global flag byte is set and the actor's race (+0x1f8) is non-null return bit 0 of its byte +0x164; else the flag byte.
+// sub_1406b5cb0: With velocity obstacles on, returns whether a flag of the race is set; else returns 0.
 unsigned int ActorState::IsRaceFlag2Set() {
     SKD_FN(1406b5cb0);
     // `this` is the ActorState subobject (secondary vtable, Actor + 0xC0)

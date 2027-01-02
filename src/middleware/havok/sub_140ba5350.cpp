@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpPoweredChainMapper.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -26,11 +27,10 @@ struct ArrBuf {
 };
 
 }  // namespace
-struct Opaque_140ba5350_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ba5350_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ba5350_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140ba5350(Opaque_140ba5350_a1* a1, Opaque_140ba5350_a2* linkIndex /* src: GUESS (medium) */, Opaque_140ba5350_a3* motorIndex /* src: GUESS (medium) */, float scaleA /* src: GUESS (medium) */, float scaleB /* src: GUESS (medium) */) {
+extern "C" long long sub_140ba5350(hkpPoweredChainMapper* a1, Opaque_140ba5350_a2* linkIndex /* src: GUESS (medium) */, Opaque_140ba5350_a3* motorIndex /* src: GUESS (medium) */, float scaleA /* src: GUESS (medium) */, float scaleB /* src: GUESS (medium) */) {
     ArrBuf arr;
     arr.data = 0;
     arr.count = 0;

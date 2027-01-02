@@ -1,21 +1,11 @@
 // name: BSTArray<TESTopic *,BSTArrayHeapAllocator>::ForEach  // src: GUESS (confidence: medium) (collects valid infos of topics with wanted subtype until found; LE map has ForEach with GetAllMatchingInfosFunctor)
 // Runs the matcher over every entry whose type id equals the query's, stopping at the first success.
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include "types/BSHandleRefObject.h"
 #include "types/Struct_1403d90a0.h"
 #include "types/TESTopic.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1403dbb90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403dbb90_self {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403dbb90_self) == 0x18, "Struct_1403dbb90_self layout");
-}
 
 namespace {
 // Struct_1403dbb90_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -47,11 +37,11 @@ struct Ref {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" bool sub_1403dbb90(Struct_1403dbb90_self* self, Struct_1403d90a0* query /* src: GUESS (medium) */) {
+extern "C" bool sub_1403dbb90(clib::BSTArray<void>* self, Struct_1403d90a0* query /* src: GUESS (medium) */) {
     bool matched = true;  // stays true unless the matcher reports a failure (src: GUESS (low))
-    unsigned count = self->count;  // src: GUESS (medium)
+    unsigned count = self->size;  // src: GUESS (medium)
     if (count) {
-        void** cursor = (void**)self->entries;  // src: GUESS (medium)
+        void** cursor = (void**)self->data;  // src: GUESS (medium)
         void** last = cursor + count;  // src: GUESS (medium)
         if (cursor != last) {
             do {

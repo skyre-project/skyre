@@ -20,15 +20,6 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 
 MADE_BY(BSEffectShaderMaterial, 0x88, 1415560a0);
 
-namespace {
-// Struct_141556270_other: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141556270_other {
-    unsigned char _pad_0[0x38];
-    unsigned char falloffStartAngle[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSEffectShaderMaterial)
-    unsigned char baseColor[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSEffectShaderMaterial)
-};
-static_assert(sizeof(Struct_141556270_other) == 0x50, "Struct_141556270_other layout");
-}
 extern "C" void BSShaderMaterial_dtor_75600(void** a);  // 141575600
 extern "C" void BSShaderMaterial_CopyMembers(BSShaderMaterial* self, BSShaderMaterial* src);  // 141575700
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -172,9 +163,9 @@ long long BSEffectShaderMaterial::CopyMembers_141556270(BSShaderMaterial* other 
             oldGreyscale->DeleteThis();
     }
     // Block copy of the 16-byte spans at +0x38 and +0x48 (falloff values and base color)
-    _mm_storeu_si128((__m128i*)&this->falloffStartAngle, _mm_loadu_si128((const __m128i*)((Struct_141556270_other*)other)->falloffStartAngle));
+    _mm_storeu_si128((__m128i*)&this->falloffStartAngle, _mm_loadu_si128((const __m128i*)&((BSEffectShaderMaterial*)other)->falloffStartAngle));
     this->softFalloffDepth = static_cast<BSEffectShaderMaterial*>(other)->softFalloffDepth;
-    _mm_storeu_si128((__m128i*)&this->baseColor, _mm_loadu_si128((const __m128i*)((Struct_141556270_other*)other)->baseColor));
+    _mm_storeu_si128((__m128i*)&this->baseColor, _mm_loadu_si128((const __m128i*)&((BSEffectShaderMaterial*)other)->baseColor));
     this->baseColorScale = static_cast<BSEffectShaderMaterial*>(other)->baseColorScale;
     BSFixedString_assign_b11e0((char**)&this->sourceTexturePath, (char**)(&static_cast<BSEffectShaderMaterial*>(other)->sourceTexturePath));
     BSFixedString_assign_b11e0((char**)&this->greyscaleTexturePath, (char**)(&static_cast<BSEffectShaderMaterial*>(other)->greyscaleTexturePath));
@@ -218,7 +209,7 @@ unsigned BSEffectShaderMaterial::ComputeCRC32(int flags /* src: GUESS (low) */) 
 }
 
 // sub_141556630  name: BSEffectShaderMaterial::~BSEffectShaderMaterial  // src: COMMONLIB (vtable slot 0x0: ~BSEffectShaderMaterial() override)
-// Scalar deleting dtor wrapper: base teardown, optional sized free (size 0x88), returns this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSEffectShaderMaterial* BSEffectShaderMaterial::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141556630);
     this->Destruct();

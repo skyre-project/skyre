@@ -32,12 +32,11 @@ extern "C" void BGSDebrisData_SetFileName(void* dst /* src: GUESS (medium) */, v
 // sub_14025ea10: release this->str (if any), then copy a2 into a fresh MM allocation stored at this->str.
 void BGSDebrisData::SetFileName(const char* src /* src: GUESS (medium) */) {
     SKD_FN(14025ea10);
-    Struct_14025ea10* self /* src: GUESS (medium) */ = (Struct_14025ea10*)this;
-    void* old_str = self->fileName;  // src: GUESS (medium)
+    void* old_str = this->fileName;  // src: GUESS (medium)
     if (old_str) {
         MemoryManager::Instance().Deallocate(old_str, 0);
     }
-    self->fileName = 0;
+    this->fileName = 0;
     if (src) {
         // strlen: the counter starts at -1 so the first increment yields index 0
         u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
@@ -45,7 +44,7 @@ void BGSDebrisData::SetFileName(const char* src /* src: GUESS (medium) */) {
             ++len;
         while (src[len]);
         char* new_str = (char*)MemoryManager::Instance().Allocate(len + 1, 0, 0);  // src: GUESS (medium)
-        self->fileName = new_str;
+        this->fileName = new_str;
         strcpy_s(new_str, len + 1, src);
     }
 }

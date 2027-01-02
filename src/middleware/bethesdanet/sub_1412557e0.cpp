@@ -1,6 +1,7 @@
 // name: BSPlatform::BSBethesdaPlatform::RequestFollowed_1412557e0  // src: GUESS (confidence: medium) (when the platform is enabled and has its content service (+0xC8), passes the call and a copy of the callback on to BSPlatform::BSBethesdaPlatform::RequestFollowed; -1 otherwise)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed sub_1412557e0: conditional buffered virtual call, then release of a2->+0x38 holder.
+#include "types/std__function.h"
 
 namespace {
 // Struct_1412557e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,17 +12,9 @@ struct Struct_1412557e0_a1 {
 static_assert(sizeof(Struct_1412557e0_a1) == 0xD0, "Struct_1412557e0_a1 layout");
 }
 
-namespace {
-// Struct_1412557e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412557e0_a2 {
-    unsigned char _pad_0[0x38];
-    void* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412557e0_a2) == 0x40, "Struct_1412557e0_a2 layout");
-}
 extern "C" long long BSPlatform_BSBethesdaPlatform_RequestFollowed_bd9c0(void* a, void* b);  // 1412bd9c0
 
-extern "C" long long sub_1412557e0(Struct_1412557e0_a1* self /* src: GUESS (medium) */, Struct_1412557e0_a2* object /* src: GUESS (low) */) throw(...) {
+extern "C" long long sub_1412557e0(Struct_1412557e0_a1* self /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) throw(...) {
     long long result = -1;
     if (((char*)self)[9]) {
         void* unkC8 = self->platform;
@@ -35,7 +28,7 @@ extern "C" long long sub_1412557e0(Struct_1412557e0_a1* self /* src: GUESS (medi
             slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
             static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
             copy = 0;
-            void* obj = object->callback;
+            void* obj = object->impl;
             if (obj) {
                 copy = (void*)(*(long long (**)(void*, void*))(*(char**)obj))(obj, buf);
                 unkC8 = self->platform;
@@ -43,10 +36,10 @@ extern "C" long long sub_1412557e0(Struct_1412557e0_a1* self /* src: GUESS (medi
             result = BSPlatform_BSBethesdaPlatform_RequestFollowed_bd9c0(unkC8, buf);
         }
     }
-    void* unk38 = object->callback;
+    void* unk38 = object->impl;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, (char*)unk38 != (char*)object);
-        object->callback = 0;
+        object->impl = 0;
     }
     return result;
 }

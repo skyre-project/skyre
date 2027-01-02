@@ -5,6 +5,9 @@
 #include "types/BSPortalGraph.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "array_add_item.h"
+#include "ni_pointer.h"
+#include "bs_spin_lock.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -18,25 +21,12 @@ struct Struct_140fda4e0_registry {
 static_assert(sizeof(Struct_140fda4e0_registry) == 0x18, "Struct_140fda4e0_registry layout");
 }
 
-namespace {
-// Struct_140fda4e0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fda4e0_list {
-    void* entries;                        // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;                 // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140fda4e0_list) == 0x18, "Struct_140fda4e0_list layout");
-}
 extern "C" unsigned long DAT_14332de40;
 extern "C" unsigned long DAT_14332de44;
 extern "C" void BSRecursiveLock_Lock(void* lock, int mode);  // 1401b4d80
 extern "C" void BSTArray_NiPointer_NiAVObject_Add(void* list, NiAVObject* item);  // 140222820
 extern "C" void BSTArray_RemoveRangeReleaseRefs(clib::BSTArray<void>* self, unsigned index, unsigned count);  // 140fdb540
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void* a, void* functor, unsigned n, int sz);  // 140ce0a20
-extern "C" char vtbl_1417e16e8[];
-#define EHCALL(x) try { x; } catch (...) { throw; }
 
 // sub_140fda3b0  name: BSPortalGraph::AttachAlwaysRenderChild  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSPortalGraph::AttachAlwaysRenderChild: adds a node to the list of what is always rendered and takes it out of the other one, under the lock; called with the graph and a node)
 // sub_140fda3b0 -- register/unregister a handle in the two pointer lists at p1+0x78 (count +0x88) and
@@ -103,46 +93,21 @@ code_r0:
 // release the lock (inline recursive-owner release).
 void BSPortalGraph::DetachAlwaysRenderChild(BSFadeNode* item /* src: GUESS (medium) */) {
     SKD_FN(140fda4e0);
-  BSRecursiveLock_Lock(&(*(unsigned*)&BSPortalGraph_DetachSafeQAlwaysRenderChild_kAlwaysQueueCrit), 0);
-  char* registry = (char*)&this->detachAlwaysRenderQueue;  // src: GUESS (medium) -- registry array at +0x90
-  struct { void* vt; void* a; } functor;  // src: GUESS (medium) -- search functor for sub_140ce0a20
-  functor.vt = vtbl_1417e16e8;
-  functor.a = registry;
-  unsigned slot;  // src: GUESS (medium) -- index returned by sub_140ce0a20
-  EHCALL(slot = BSTArrayBase_AddUninitialized((char*)&((Struct_140fda4e0_registry*)registry)->count[0], &functor, *(unsigned*)&((Struct_140fda4e0_registry*)registry)->capacity, 8));
-  if (slot != 0xFFFFFFFFu) {
-    (*(char***)registry)[slot] = (char*)item;
-    if (item != nullptr) _InterlockedIncrement((volatile long*)&item->_refCount);  // acquire the stored object
-  }
-  Struct_140fda4e0_list* list = (Struct_140fda4e0_list*)&this->attachAlwaysRenderQueue;  // src: GUESS (medium) -- second array, searched for item
-  unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of item in list
-  u64 scanPos = 0;  // src: GUESS (medium) -- linear scan cursor
-  unsigned count = list->count;  // src: GUESS (medium) -- element count
-  if (count != 0) {
-    unsigned hit;  // src: GUESS (low)
-    unsigned next;  // src: GUESS (low)
-    do {
-      u64 cursor = scanPos;  // src: GUESS (low)
-      if ((int)foundIdx != -1) goto call;
-      next = (unsigned)cursor + 1;
-      hit = cursor;
-      if (((char**)list->entries)[cursor] != (char*)item) hit = 0xFFFFFFFFu;
-      foundIdx = hit;
-      scanPos = next;
-    } while (next < count);
-    if ((int)hit != -1) {
-    call:
-      BSTArray_RemoveRangeReleaseRefs((clib::BSTArray<void>*)list, foundIdx, 1);  // remove item from list
-    }
-  }
-  _mm_lfence();
-  if ((BSPortalGraph_DetachSafeQAlwaysRenderChild_kAlwaysQueueCrit) == GetCurrentThreadId()) {
-    if ((g_BSPortalGraph_int) == 1) {
-      BSPortalGraph_DetachSafeQAlwaysRenderChild_kAlwaysQueueCrit = 0;
-      _mm_mfence();
-      _InterlockedCompareExchange((volatile long*)&(*(unsigned*)&g_BSPortalGraph_int), 0, 1);
-    } else {
-      _InterlockedDecrement((volatile long*)&(*(unsigned*)&g_BSPortalGraph_int));
-    }
-  }
+    typedef ni::Pointer<NiAVObject> ObjectPointer;
+    clib::BSSpinLock* const lock = (clib::BSSpinLock*)&BSPortalGraph_DetachSafeQAlwaysRenderChild_kAlwaysQueueCrit;
+    BSRecursiveLock_Lock(lock, 0);
+    clib::BSTArray<NiAVObject*>& added = this->detachAlwaysRenderQueue;
+    const unsigned int slot = array_add_item::AddUninitialized(&added, 8);
+    if (slot != array_add_item::kNoMemory)
+        ((ObjectPointer*)added.data)[slot].ObjectPointer::Pointer((NiAVObject*)item);
+
+    // no longer waits to be attached
+    clib::BSTArray<NiAVObject*>& attached = this->attachAlwaysRenderQueue;
+    unsigned int found = array_add_item::kNoMemory;
+    const unsigned int size = attached.size;
+    for (unsigned int i = 0; i < size && found == array_add_item::kNoMemory; ++i)
+        found = ((ObjectPointer*)attached.data)[i].object == (NiAVObject*)item ? i : array_add_item::kNoMemory;
+    if (found != array_add_item::kNoMemory)
+        BSTArray_RemoveRangeReleaseRefs((clib::BSTArray<void>*)&attached, found, 1);
+    spinlock::Unlock(lock);
 }

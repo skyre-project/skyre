@@ -1,6 +1,7 @@
 // BGSStoryManagerQuestNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSStoryManagerQuestNode.h
 #include "types/BGSStoryManagerTreeVisitor.h"
+#include "types/BSTScatterTableEntry_64.h"
 #include "types/_nested.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/TESQuest.h"
@@ -16,6 +17,7 @@
 #include "types/TESFile.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -25,12 +27,6 @@ struct Struct_Holder_cap_el {
 };
 }
 
-namespace {
-// Struct_TES_interiorCell_el_2: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_TES_interiorCell_el_2 {
-    unsigned char unk00[0x10];  // 00
-};
-}
 
 namespace {
 // Struct_1405382a0_Erase_cur: the fields this code uses; src: SHAPE (9 accesses, class not known)
@@ -207,76 +203,7 @@ __forceinline HeapAllocFunctor::~HeapAllocFunctor() { vftable = vtbl_1417e1408; 
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-namespace {
-// Struct_1405376d0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405376d0_candidate {
-    unsigned char _pad_0[0x8];
-    void* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405376d0_candidate) == 0x10, "Struct_1405376d0_candidate layout");
-}
-namespace {
-// Struct_1405376d0_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405376d0_home {
-    unsigned char _pad_0[0x8];
-    char* freeSlot;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405376d0_home) == 0x10, "Struct_1405376d0_home layout");
-}
-namespace {
-// Struct_1405376d0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405376d0_i {
-    unsigned char _pad_0[0x8];
-    char* next;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405376d0_i) == 0x10, "Struct_1405376d0_i layout");
-}
-namespace {
-struct Struct_1405376d0_freeSlot;
-}
-namespace {
-// Struct_1405376d0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405376d0_freeSlot {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    Struct_1405376d0_freeSlot* nextNode;   // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405376d0_freeSlot) == 0x10, "Struct_1405376d0_freeSlot layout");
-}
-namespace {
-struct Struct_1405376d0_bucket;
-}
-namespace {
-// Struct_1405376d0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405376d0_bucket {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    Struct_1405376d0_bucket* next;     // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405376d0_bucket) == 0x10, "Struct_1405376d0_bucket layout");
-}
 extern "C" void BSTScatterTable_Resize_37af0(void* self);  // 140537af0
-namespace {
-// Struct_140538150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140538150_self {
-    unsigned char _pad_0[0x68];
-    unsigned char flagMap[0x4];           // 68  src: GUESS (medium)
-    unsigned int capacity;                 // 6C  src: GUESS (medium)
-    unsigned char _pad_70[0x8];
-    void* sentinel;  // 78  src: GUESS (medium)
-    unsigned char _pad_80[0x8];
-    void* bucket;  // 88  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140538150_self) == 0x90, "Struct_140538150_self layout");
-}
-namespace {
-// Struct_140538150_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140538150_entry {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned int flags;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    void* next;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140538150_entry) == 0x18, "Struct_140538150_entry layout");
-}
 
 // sub_1405382a0  name: BGSStoryManagerQuestNode::GetPerQuestHoursUntilReset  // src: GUESS (confidence: medium) (hash lookup over perQuestHoursUntilReset)
 // Hash-table lookup keyed by u64 (24-byte nodes); returns float value at node+8, or 0.0f if not found.
@@ -517,7 +444,7 @@ void BGSStoryManagerQuestNode::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (me
 }
 
 // sub_140539190  name: BGSStoryManagerQuestNode::~BGSStoryManagerQuestNode  // src: COMMONLIB (vtable slot 0x0: ~BGSStoryManagerQuestNode() override)
-// Deleting-dtor body for BGSStoryManagerNodeBase-derived object: tears down members, resets vptr, optionally frees.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSStoryManagerQuestNode* BGSStoryManagerQuestNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140539190);
     // childrenLastRun array: release storage if allocated, then reset its header
@@ -629,66 +556,7 @@ bool BGSStoryManagerQuestNode::Load(TESFile* mod) {
 // sub_1405376d0: insert key *a2 into a 16-byte-entry BSTScatterTable (64-bit key, no value); returns 1 (already present or inserted)
 char BGSStoryManagerQuestNode::GetQuestHoursUntilReset(u64* key /* src: GUESS (medium) */) {
     SKD_FN(1405376d0);
-    clib::BSTScatterTableBody* table /* src: GUESS (medium) */ = (clib::BSTScatterTableBody*)this;
-    unsigned hash;  // src: GUESS (medium)
-    ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, *key);
-    char* buckets;  // src: GUESS (medium)
-restart:
-    buckets = (char*)table->entries;
-    if (!buckets) {
-        BSTScatterTable_Resize_37af0(table);
-        goto restart;
-    }
-    int mask = table->capacity - 1;  // src: GUESS (medium)
-    Struct_1405376d0_bucket* bucket = (Struct_1405376d0_bucket*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned long long)hash & (unsigned)mask)];  // src: GUESS (medium)
-    if (bucket->next) {
-        Struct_1405376d0_bucket* node = bucket;  // src: GUESS (medium)
-        while (node->key != *key) {
-            node = node->next;
-            if ((char*)node == (char*)table->sentinel) {
-                int freeCount = table->free;  // src: GUESS (medium)
-                Struct_1405376d0_freeSlot* freeSlot = nullptr;  // src: GUESS (medium)
-                if (!freeCount)
-                    goto restart_grow;
-                unsigned freeIndex = table->good;  // src: GUESS (medium)
-                do {
-                    Struct_1405376d0_candidate* candidate = (Struct_1405376d0_candidate*)&((Struct_TES_interiorCell_el_2*)buckets)[(unsigned long long)(mask & (freeIndex - 1))];  // src: GUESS (medium)
-                    freeIndex = mask & (freeIndex - 1);
-                    table->good = freeIndex;
-                    if (candidate->next)
-                        candidate = (Struct_1405376d0_candidate*)freeSlot;
-                    freeSlot = (Struct_1405376d0_freeSlot*)candidate;
-                } while (!freeSlot);
-                table->free = freeCount - 1;
-                unsigned hashOut[10];  // src: GUESS (low)
-                ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(hashOut, bucket->key);
-                Struct_1405376d0_home* home = (Struct_1405376d0_home*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned long long)hashOut[0] & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
-                if ((char*)bucket == (char*)home) {
-                    Struct_1405376d0_bucket* nextNode = bucket->next;  // src: GUESS (medium)
-                    freeSlot->key = *key;
-                    *(void**)&freeSlot->nextNode = nextNode;
-                    *(char**)&bucket->next = (char*)freeSlot;
-                } else {
-                    for (Struct_1405376d0_i* i = (Struct_1405376d0_i*)home->freeSlot; (char*)i != (char*)bucket; i = (Struct_1405376d0_i*)i->next)  // src: GUESS (low)
-                        home = (Struct_1405376d0_home*)i;
-                    freeSlot->key = bucket->key;
-                    *(void**)&freeSlot->nextNode = bucket->next;
-                    home->freeSlot = (char*)freeSlot;
-                    bucket->key = *key;
-                    *(void**)&bucket->next = table->sentinel;
-                }
-                return 1;
-            }
-        }
-    } else {
-        bucket->key = *key;
-        *(void**)&bucket->next = table->sentinel;
-        --*(int*)&table->free;
-    }
-    return 1;
-restart_grow:
-    BSTScatterTable_Resize_37af0(table);
-    goto restart;
+    return ((hash_map::HeapTable<uint64_t, hash_map::Nothing>*)this)->SetAt<BSTScatterTable_Resize_37af0>(*key, hash_map::Nothing());
 }
 
 // sub_140537f10  name: BGSStoryManagerQuestNode::QChildCount  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3b of BGSStoryManagerTreeForm; 2 of 2 other sourced functions in this slot have the name)
@@ -715,36 +583,12 @@ void BGSStoryManagerQuestNode::Revert_140539020() {
 // find bucket entry for key, set/clear bit in its mask, store via sub_140539290
 __int64 BGSStoryManagerQuestNode::SetHashedFlagBit(unsigned long long key /* src: GUESS (high) */, unsigned bit /* src: GUESS (medium) */, bool set /* src: GUESS (medium) */) {
     SKD_FN(140538150);
-    Struct_140538150_self* self /* src: GUESS (medium) */ = (Struct_140538150_self*)this;
-    unsigned long long keyCopy = key;  // src: GUESS (medium) copy of key passed by pointer below
-    unsigned hash;  // src: GUESS (medium) CRC hash of key (sub_140ce25f0 is CRC32 SizeOf64)
-    unsigned value;  // src: GUESS (medium) value stored via sub_140539290
     unsigned flags = 0;  // src: GUESS (medium) existing flag mask for key
-    char* bucket;  // src: GUESS (medium) bucket array slot
-    Struct_140538150_entry* entry;  // src: GUESS (medium) chain node for key
-    unsigned bitMask;  // src: GUESS (high) 1 << bit
-    unsigned newFlags;  // src: GUESS (medium) flags with bit set or cleared
-    ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);
-    bucket = (char*)self->bucket;
-    if (bucket) {
-        // bucket count is a power of two, so (count - 1) masks the hash into range
-        entry = (Struct_140538150_entry*)(bucket + 0x18ULL * ((unsigned long long)hash & (unsigned)(self->capacity - 1)));
-        if (entry->next) {
-            // walk the chain until the key matches or the chain end sentinel is reached
-            while (entry->key != key) {
-                entry = (Struct_140538150_entry*)entry->next;
-                if ((char*)entry == (char*)self->sentinel)
-                    goto done;
-            }
-            flags = entry->flags;
-        }
-    }
-done:
-    bitMask = 1u << bit;
+    hash_map::TableOf<uint64_t, uint32_t>(this->perQuestFlags).GetAt(key, flags);
     if (set)
-        newFlags = flags | bitMask;
+        flags |= 1u << bit;
     else
-        newFlags = flags & ~bitMask;
-    value = newFlags;
-    return ((__int64 (*)(void* tbl, unsigned long long* key, unsigned* val, unsigned* hash))BSTHashMap_Insert_39290)(&self->flagMap, &keyCopy, &value, &hash);
+        flags &= ~(1u << bit);
+    unsigned inserted;
+    return BSTHashMap_Insert_39290((char*)SCATTER_BODY(&this->perQuestFlags), &key, &flags, (char*)&inserted);
 }

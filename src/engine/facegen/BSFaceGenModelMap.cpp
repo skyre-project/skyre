@@ -79,15 +79,6 @@ __forceinline void release_obj(char* obj /* src: GUESS (medium) */) {
         ((NiRefObject*)obj)->DeleteThis();
 }
 }
-namespace {
-// Struct_140436690_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140436690_self {
-    unsigned char _pad_0[0x8];
-    unsigned char map[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char lock[0x8];            // 30  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSFaceGenModelMap::Lock)
-};
-static_assert(sizeof(Struct_140436690_self) == 0x38, "Struct_140436690_self layout");
-}
 // Lock-guarded forwarder: acquires this+0x30, calls sub_140436870(this+8,...), releases lock.
 // Opaque_140436690_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140436690_arg2;
@@ -221,13 +212,12 @@ bool BSFaceGenModelMap::Erase(unsigned long long* key /* src: GUESS (high) */) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 unsigned char BSFaceGenModelMap::SetAt_140436690(void* arg2__p, volatile long** entryRef /* src: GUESS (low) */) {
     SKD_FN(140436690);
-    Struct_140436690_self* self /* src: GUESS (medium) */ = (Struct_140436690_self*)this;
     Opaque_140436690_arg2* keyName /* src: GUESS (low) */ = (Opaque_140436690_arg2*)arg2__p;
-    char* lock = (char*)&self->lock;  // src: GUESS (medium)
+    char* lock = (char*)&this->lock;  // src: GUESS (medium)
     char unusedOut;  // src: GUESS (low) out-param passed to forwarder, value never read
     unsigned char result;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
-    result = BSTScatterTable_Insert_36870(&self->map, keyName, entryRef, &unusedOut);
+    result = BSTScatterTable_Insert_36870(&this->map.pad08, keyName, entryRef, &unusedOut);
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
     return result;

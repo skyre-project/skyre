@@ -2,6 +2,7 @@
 // Layout: types/BarrierProjectile.h
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/BGSProjectile.h"
 #include "types/MagicTarget.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1407f2c00.h"
@@ -37,46 +38,6 @@
 #include "types/MagicItem.h"
 
 namespace {
-// Struct_1407deaa0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407deaa0_m {
-    unsigned char _pad_0[0x10];
-    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407deaa0_m) == 0x18, "Struct_1407deaa0_m layout");
-}
-
-namespace {
-// Struct_1407deaa0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407deaa0_self {
-    unsigned char _pad_0[0x1E0];
-    unsigned int width;  // 1E0  src: GUESS (low) (field of BarrierProjectile)
-    unsigned char _pad_1E4[0x4];
-    unsigned char collisionData[0x8];  // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BarrierProjectile)
-};
-static_assert(sizeof(Struct_1407deaa0_self) == 0x1F0, "Struct_1407deaa0_self layout");
-}
-
-namespace {
-// Struct_1407debd0_self: the part of an object this function uses; src: SHAPE (a view, used as BarrierProjectile by the code it comes from or goes to, field names from there)
-struct Struct_1407debd0_self {
-    unsigned char _pad_0[0x1E8];
-    void* collisionData;  // 1E8
-    unsigned char _pad_1F0[0x8];
-    unsigned char collisionCount[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407debd0_self) == 0x200, "Struct_1407debd0_self layout");
-}
-
-namespace {
-// Struct_1407deca0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407deca0_parent {
-    unsigned char _pad_0[0x122];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407deca0_parent) == 0x124, "Struct_1407deca0_parent layout");
-}
-
-namespace {
 // Struct_1407deca0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407deca0_vtbl {
     unsigned char _pad_0[0x1A8];
@@ -96,27 +57,6 @@ static_assert(sizeof(Struct_1407deca0_vtbl_2) == 0x1B0, "Struct_1407deca0_vtbl_2
 }
 
 namespace {
-// Struct_1407dfc10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407dfc10_this {
-    unsigned char _pad_0[0x30];
-    void* barrierProjectileVtbl;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407dfc10_this) == 0x38, "Struct_1407dfc10_this layout");
-}
-
-namespace {
-// Struct_1407def90_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407def90_helper {
-    unsigned char _pad_0[0x18];
-    unsigned int value;  // 18  src: GUESS (low) (field of BSXFlags)
-};
-static_assert(sizeof(Struct_1407def90_helper) == 0x1C, "Struct_1407def90_helper layout");
-}
-
-// Opaque_1407def90_box: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407def90_box;
-
-namespace {
 // Struct_1407def90_cb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407def90_cb {
     void* unk00;                        // 00
@@ -128,8 +68,8 @@ struct Struct_1407def90_cb {
 };
 static_assert(sizeof(Struct_1407def90_cb) == 0x20, "Struct_1407def90_cb layout");
 }
-extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
-extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* self) throw(...);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(char* self) throw(...);  // 140ce0970
 extern "C" char DAT_14193cb90[];
 extern "C" char DAT_14193d1a8[];
 extern "C" char DAT_14193d1c0[];
@@ -346,14 +286,6 @@ extern "C" unsigned char Projectile_ProcessImpacts(Projectile* self);  // 1407fa
 extern "C" void Projectile_ImpactData_dtor(char* self);  // 1407f6c40
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
-namespace {
-// Struct_1407df690_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407df690_p {
-    unsigned char _pad_0[0xF0];
-    float lifetime;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407df690_p) == 0xF4, "Struct_1407df690_p layout");
-}
 struct TESObjectREFR;
 namespace {
 // Struct_1407df980_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -410,53 +342,66 @@ struct RefGuard {
 };
 }
 
+namespace {
+// The base class: destroyed again when the rest of the constructor throws.
+struct ConstructedProjectile {
+    __forceinline ConstructedProjectile() { ((Projectile*)this)->Construct_1407f8850(); }
+    __forceinline ConstructedProjectile(char* launchData) { ((Projectile*)this)->Construct_1407f8a50(launchData); }
+    ~ConstructedProjectile() { Projectile_dtor_f8e30((Projectile*)this); }
+};
+// The two parts of the array of collisions.
+struct CollisionArrayAllocator {
+    void* data;
+    unsigned int capacity;
+    __forceinline CollisionArrayAllocator() { BSTArrayHeapAllocator_ctor((char*)this); }
+    ~CollisionArrayAllocator() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct CollisionArray : CollisionArrayAllocator {
+    unsigned int size;
+    __forceinline CollisionArray() { BSTArrayBase_ctor((char*)&size); }
+};
+struct BarrierConstructor : ConstructedProjectile {
+    __forceinline BarrierConstructor() {
+        StoreVtables();
+        ((BarrierProjectile*)this)->width = 0.0f;
+        Finish();
+    }
+    __forceinline BarrierConstructor(char* launchData, int radius) : ConstructedProjectile(launchData) {
+        StoreVtables();
+        ((BarrierProjectile*)this)->width = (float)radius * fMagicUnitsPerFoot;
+        Finish();
+    }
+    __forceinline void StoreVtables() {
+        BarrierProjectile* barrier = (BarrierProjectile*)this;
+        *(void**)barrier = vtbl_14193cb90;
+        *(void**)&static_cast<BSHandleRefObject&>(*barrier) = vtbl_14193d1a8;
+        *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*barrier) = vtbl_14193d1c0;
+        *(void**)&static_cast<IAnimationGraphManagerHolder&>(*barrier) = vtbl_14193d1d8;
+    }
+    __forceinline void Finish() {
+        BarrierProjectile* barrier = (BarrierProjectile*)this;
+        ((CollisionArray*)&barrier->collisionData)->CollisionArray::CollisionArray();
+        barrier->formType = 0x45;
+    }
+};
+}
+
 // sub_1407deaa0  name: BarrierProjectile::BarrierProjectile  // src: LE_MAP (??0BarrierProjectile@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407deaa0: BarrierProjectile constructor: base-class ctor (sub_1407f8850), vtable stores for the primary vptr and the
 // three secondary-base vptrs (+0x20/+0x30/+0x38), zero +0x1e0, construct two members at +0x1e8/+0x1f8, set form-type byte +0x1a = 0x45.
 Projectile* BarrierProjectile::Construct_1407deaa0() {
     SKD_FN(1407deaa0);
-    Projectile* self /* src: GUESS (high) */ = this;
-    try {
-        self->Construct_1407f8850();
-    } catch (...) { throw; }
-    (*(void**)self) = BarrierProjectile_vftable;
-    (*(void**)((char*)(self) + 0x20)) = BarrierProjectile_vftable_BSHandleRefObject;
-    (*(void**)((char*)(self) + 0x30)) = BarrierProjectile_vftable_BSTEventSink;
-    (*(void**)((char*)(self) + 0x38)) = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
-    // +0x1e0 lies past the Projectile layout, so it is written by offset
-    ((Struct_1407deaa0_self*)self)->width = 0;
-    Struct_1407deaa0_m* m = (Struct_1407deaa0_m*)((Struct_1407deaa0_self*)self)->collisionData;  // src: GUESS (low)
-    try {
-        BSTArrayHeapAllocator_ctor((char*)m);
-    } catch (...) { throw; }
-    try {
-        BSTArrayBase_ctor((char*)&m->arrayBase);
-    } catch (...) { throw; }
-    self->formType = 0x45;
-    return self;
+    ((BarrierConstructor*)this)->BarrierConstructor::BarrierConstructor();
+    return this;
 }
 
 // sub_1407deb30  name: BarrierProjectile::BarrierProjectile  // src: LE_MAP (??0BarrierProjectile@@QAE@ABVLaunchData@Projectile@@H@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407deb30 -- BarrierProjectile constructor (this, unused, radius): base projectile ctor sub_1407f8a50, install the
 // four vtbl pointers (+0x00/+0x20/+0x30/+0x38), store radius * DAT_1420aac88 at +0x1e0, construct the array members
 // at +0x1e8 / +0x1f8 and tag the form type byte (+0x1a) 0x45.
-BarrierProjectile* BarrierProjectile::Construct_1407deb30(void* unused /* src: GUESS (high) */, int radius /* src: GUESS (medium) */) {
+BarrierProjectile* BarrierProjectile::Construct_1407deb30(void* launchData /* src: LE_MAP (the type of the first argument) */, int radius /* src: GUESS (medium) */) {
     SKD_FN(1407deb30);
-    (void)unused;
-    try {
-        this->Construct_1407f8a50((char*)unused);
-        (*(void**)this) = vtbl_14193cb90;
-        (*(void**)&static_cast<BSHandleRefObject&>(*this)) = vtbl_14193d1a8;
-        (*(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this)) = vtbl_14193d1c0;
-        (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = vtbl_14193d1d8;
-        this->width = (float)radius * fMagicUnitsPerFoot;
-        BSTArrayHeapAllocator_ctor((char*)&this->collisionData);
-        // +0x1f8 lies past collisionData (0x1e8), so it stays a raw offset
-        BSTArrayBase_ctor((char*)this + 0x1f8);
-        this->formType = 0x45;
-    } catch (...) {
-        throw;
-    }
+    ((BarrierConstructor*)this)->BarrierConstructor::BarrierConstructor((char*)launchData, radius);
     return this;
 }
 
@@ -466,29 +411,25 @@ long long BarrierProjectile::Destruct() noexcept {
     SKD_FN(1407debd0);
     BarrierProjectile* const self_ = this;  // src: GUESS (medium)
     BarrierProjectile* self = this;  // src: GUESS (medium)
-    try {
-        // Reset the vtable pointers of each base subobject in turn.
-        (*(void**)(self_)) = BarrierProjectile_vftable;
-        (*(void**)((char*)(self_) + 0x20)) = BarrierProjectile_vftable_BSHandleRefObject;
-        (*(void**)((char*)(self_) + 0x30)) = BarrierProjectile_vftable_BSTEventSink;
-        (*(void**)((char*)(self_) + 0x38)) = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
-        // Drain collision entries until the array is empty.
-        while ((int)self_->collisionData.size != 0)
-            BarrierProjectile_OnLeaveBarrier(self, 0);
-        ((Projectile*)self)->TESObjectREFR::Predestroy();
-        // Free the buffer only when the array has data.
-        if (self_->collisionData.data != 0) {
-            BSTArrayHeapAllocator_Deallocate(&self->collisionData.data);
-            self_->collisionData.size = 0;
-        }
-        // Tear down the sub-objects at +0x1f8 and +0x1e8.
-        BSTArrayBase_dtor_e0ca0(((Struct_1407debd0_self*)self)->collisionCount);
-        BSTArrayHeapAllocator_dtor(&self->collisionData.data);
-        // Tail call into the base destructor.
-        return Projectile_dtor_f8e30(self);
-    } catch (...) {
-        throw;
+    // Reset the vtable pointers of each base subobject in turn.
+    (*(void**)(self_)) = BarrierProjectile_vftable;
+    (*(void**)((char*)(self_) + 0x20)) = BarrierProjectile_vftable_BSHandleRefObject;
+    (*(void**)((char*)(self_) + 0x30)) = BarrierProjectile_vftable_BSTEventSink;
+    (*(void**)((char*)(self_) + 0x38)) = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
+    // Drain collision entries until the array is empty.
+    while ((int)self_->collisionData.size != 0)
+        BarrierProjectile_OnLeaveBarrier(self, 0);
+    ((Projectile*)self)->TESObjectREFR::Predestroy();
+    // Free the buffer only when the array has data.
+    if (self_->collisionData.data != 0) {
+        BSTArrayHeapAllocator_Deallocate(&self->collisionData.data);
+        self_->collisionData.size = 0;
     }
+    // Tear down the sub-objects at +0x1f8 and +0x1e8.
+    BSTArrayBase_dtor_e0ca0(&self->collisionData.size);
+    BSTArrayHeapAllocator_dtor(&self->collisionData.data);
+    // Tail call into the base destructor.
+    return Projectile_dtor_f8e30(self);
 }
 
 // sub_1407deca0  name: BarrierProjectile::Load3D  // src: COMMONLIB (vtable slot 0x6a: NiAVObject* Load3D(bool a_backgroundLoading) override)
@@ -504,7 +445,7 @@ NiAVObject* BarrierProjectile::Load3D(char backgroundLoading /* src: GUESS (medi
             Node_1407deca0* newNode = new Node_1407deca0();  // src: GUESS (medium)
             NiPtr<Node_1407deca0> newNodePtr(newNode);  // src: GUESS (medium)
             unsigned int i = 0;  // src: GUESS (low)
-            while (((Struct_1407deca0_parent*)parent)->childCount != 0) {
+            while (((NiNode*)parent)->children.freeIdx != 0) {
                 NiPtr<RefObj> child;  // src: GUESS (medium)
                 (*(void(__fastcall**)(RefObj*, unsigned int, RefObj**))((Struct_1407deca0_vtbl*)parent->vtbl)->unk1C8)(parent, i, &child.p);
                 (*(void(__fastcall**)(Node_1407deca0*, RefObj*, bool))((Struct_1407deca0_vtbl_2*)newNode->vtbl)->unk1A8)(newNode, child.p, true);
@@ -566,7 +507,7 @@ void BarrierProjectile::InitHavok() {
         tls_memContext = MC_HAVOK_SHAPE;
         hkpBoxShape* boxMem = (hkpBoxShape*)HkAlloc(0x40);
         boxMem->memSizeAndFlags = 0x40;
-        Opaque_1407def90_box* box = (Opaque_1407def90_box*)hkpBoxShape_ctor(boxMem, &he, hkConvexShapeDefaultRadius);
+        hkpBoxShape* box = (hkpBoxShape*)hkpBoxShape_ctor(boxMem, &he, hkConvexShapeDefaultRadius);
         Struct_1407def90_cb* cb = (Struct_1407def90_cb*)HkAlloc(0x20);
         cb->refCountFlags = 0x1ffff;
         cb->unk10 = 0;
@@ -586,14 +527,14 @@ void BarrierProjectile::InitHavok() {
         xf.scale = 1.0f;
 
         NiAVObject* root = this->Get3D2();
-        Struct_1407def90_helper* helper = (Struct_1407def90_helper*)root->GetExtraData((long long*)BSXFlags_TagS);
+        BSXFlags* helper = (BSXFlags*)root->GetExtraData((long long*)BSXFlags_TagS);
         if (!helper) {
             AutoMemContext contextScope(MC_GB_EXTRADATA);
             BSXFlags* mem = (BSXFlags*)MmAlloc(0x20);
-            helper = (Struct_1407def90_helper*)(mem ? (char*)mem->Construct_140fd2ec0() : 0);
+            helper = (BSXFlags*)(mem ? (char*)mem->Construct_140fd2ec0() : 0);
             NiObjectNET_AddExtraData_ead40(node, helper);
         }
-        helper->value |= 2;
+        (*(unsigned int*)&helper->value) |= 2;
 
         PhantomCinfo cinfo;
         cinfo.shape = bvShape;
@@ -740,13 +681,13 @@ void BarrierProjectile::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) 
 }
 
 // sub_1407dfc10  name: BarrierProjectile::~BarrierProjectile  // src: COMMONLIB (vtable slot 0x0: ~BarrierProjectile() override)
-// sub_1407dfc10: BarrierProjectile dtor body (vtable stores, member teardown, optional free via flags&1)
+// sub_1407dfc10: Destroys the object; the caller's flag says whether its memory is freed too.
 BarrierProjectile* BarrierProjectile::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407dfc10);
     // Install this class's vtable and the base-class vtables at each subobject.
     (*(void**)this) = BarrierProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = BarrierProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407dfc10_this*)this)->barrierProjectileVtbl = BarrierProjectile_vftable_BSTEventSink;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = BarrierProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
     // Drain the collision list before tearing down the base.
     while ((int)this->collisionData.size != 0)
@@ -772,8 +713,8 @@ BarrierProjectile* BarrierProjectile::DeletingDtor(unsigned int flags /* src: GU
 void BarrierProjectile::UpdateImpl_1407df690() {
     SKD_FN(1407df690);
     Projectile* self = this;
-    Struct_1407df690_p* p = (Struct_1407df690_p*)self->data.objectReference;
-    if (!(p->lifetime > self->livingTime))
+    BGSProjectile* p = (BGSProjectile*)self->data.objectReference;
+    if (!(p->data_80.lifetime > self->livingTime))
         self->Kill();
 }
 #pragma float_control(pop)

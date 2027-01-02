@@ -2,6 +2,7 @@
 // Releases owned sub-objects of a state block (callback slot, pointer array, two refcounted objects).
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141391400_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -13,31 +14,12 @@ static_assert(sizeof(Struct_141391400_unk00) == 0x10, "Struct_141391400_unk00 la
 }
 
 namespace {
-// Struct_141391400_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141391400_v4 {
-    unsigned char _pad_0[0xC];
-    int weakCount;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141391400_v4) == 0x10, "Struct_141391400_v4 layout");
-}
-
-namespace {
-// Struct_141391400_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141391400_v5 {
-    Struct_141391400_unk00* unk00;      // 00
-    int useCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141391400_v5) == 0x10, "Struct_141391400_v5 layout");
-}
-
-namespace {
 // Struct_141391400_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141391400_a1 {
     unsigned char _pad_0[0x8];
-    Struct_141391400_v5* sourceControl;  // 08  src: GUESS (medium)
+    std__Ref_count_base* sourceControl;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_141391400_v4* weakControl;         // 18  src: GUESS (medium)
+    std__Ref_count_base* weakControl;         // 18  src: GUESS (medium)
     void* textBuffer;                        // 20  src: GUESS (medium)
     void* textEnd;                        // 28  src: GUESS (low)
     void* textCapacity;                        // 30  src: GUESS (low)
@@ -73,20 +55,20 @@ extern "C" long long sub_141391400(Struct_141391400_a1* self) {
         self->textCapacity = 0;
     }
 
-    Struct_141391400_v4* unk18 = self->weakControl;
+    std__Ref_count_base* unk18 = self->weakControl;
     if (unk18) {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk18->weakCount, -1);
         if ((int)result == 1)
             (*(Fn2*)(*(char**)unk18 + 8))(unk18);
     }
 
-    Struct_141391400_v5* unk08 = self->sourceControl;
+    std__Ref_count_base* unk08 = self->sourceControl;
     if (unk08) {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&unk08->useCount, -1);
         if ((int)result == 1) {
-            result = (*(Fn1*)unk08->unk00)(unk08);
+            result = (*(Fn1*)unk08->vtbl)(unk08);
             if (_InterlockedExchangeAdd((volatile long*)&unk08->weakCount, -1) == 1)
-                (*(Fn2*)(unk08->unk00)->unk08)(unk08);
+                (*(Fn2*)(((Struct_141391400_unk00 *)unk08->vtbl))->unk08)(unk08);
         }
     }
     return result;

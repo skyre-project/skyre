@@ -1,20 +1,13 @@
 // name: ClearCircularList  // src: GUESS (confidence: medium) (walks circular list freeing each node via MemoryManager::Deallocate, relinks and frees head, nulls *)
 // Tears down a circular intrusive list at *listHead: frees each node, re-links the head, frees it, nulls *listHead.
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
 
 namespace {
 struct Struct_140cd2320_sentinel;
-}
-
-namespace {
-// Struct_140cd2320_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd2320_listHead {
-    Struct_140cd2320_sentinel* sentinel;  // 00  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140cd2320_listHead) == 0x8, "Struct_140cd2320_listHead layout");
 }
 
 namespace {
@@ -36,8 +29,8 @@ static_assert(sizeof(Struct_140cd2320_head) == 0x10, "Struct_140cd2320_head layo
 }
 
 
-extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS (medium) */) throw(...) {
-    Struct_140cd2320_head* head = (Struct_140cd2320_head*)listHead->sentinel;  // src: GUESS (medium)
+extern "C" void sub_140cd2320(clib::BV_BSAudioManager_audioCache* listHead /* src: GUESS (medium) */) throw(...) {
+    Struct_140cd2320_head* head = (Struct_140cd2320_head*)listHead->unk00;  // src: GUESS (medium)
     if (head) {
         void** node = (void**)head->next;  // src: GUESS (medium)
         if (node != (void**)head) {
@@ -46,15 +39,15 @@ extern "C" void sub_140cd2320(Struct_140cd2320_listHead* listHead /* src: GUESS 
                 next = (void**)*node;
                 FreeGameBlock(node);
                 node = next;
-                head = (Struct_140cd2320_head*)listHead->sentinel;
-            } while (next != (void**)listHead->sentinel);
+                head = (Struct_140cd2320_head*)listHead->unk00;
+            } while (next != (void**)listHead->unk00);
         }
         head->prev = head;
-        *(void**)listHead->sentinel = listHead->sentinel;
-        Struct_140cd2320_sentinel* sentinel = listHead->sentinel;  // src: GUESS (low)
+        *(void**)listHead->unk00 = listHead->unk00;
+        Struct_140cd2320_sentinel* sentinel = (Struct_140cd2320_sentinel *)listHead->unk00;  // src: GUESS (low)
         if (sentinel) {
             FreeGameBlock(sentinel);
-            listHead->sentinel = 0;
+            listHead->unk00 = 0;
         }
     }
 }

@@ -3,6 +3,7 @@
 // the current shape and recomputes the two world-space bounding boxes (centre / half extents) in Havok scale.
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpShape.h"
 #include "types/hkMemoryRouter.h"
 #include "types/bhkCharacterControllerCinfo.h"
 #include "types/bhkWorldObject.h"
@@ -90,15 +91,6 @@ struct Struct_141067540_l {
     char* children;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141067540_l) == 0x38, "Struct_141067540_l layout");
-}
-
-namespace {
-// Struct_141067540_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141067540_rb {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141067540_rb) == 0x1C, "Struct_141067540_rb layout");
 }
 
 namespace {
@@ -256,10 +248,10 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
     boundsPair[1] = mn;
     bhkRefObject* rs = (bhkRefObject*)bhkCharacterController_GetCurrentShape((char*)controller);
     if (rs) {
-        Struct_141067540_rb* rb = (Struct_141067540_rb*)rs->referencedObject;
+        hkpShape* rb = (hkpShape*)rs->referencedObject;
         if (rb) {
             (*(Vf38*)(*(char**)rb + 0x38))((char*)rb, hkTransformIdentity, 0.0f, boundsPair);
-            if ((char)controller->hasBumper != 0 && rb->shapeType == 9) {
+            if ((char)controller->hasBumper != 0 && rb->type == 9) {
                 int64_t cnt = ((Struct_141067540_referencedObject*)rs->referencedObject)->childCount;
                 int64_t off = 0;
                 for (; cnt > 0; --cnt, off += 0x20) {

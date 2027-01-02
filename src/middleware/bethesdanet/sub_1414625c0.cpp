@@ -1,16 +1,7 @@
 // name: bnet::Task::~Task_1414625c0  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members)
 #include <intrin.h>
 #include "global_names.h"
-
-namespace {
-// Struct_1414625c0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414625c0_rb {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414625c0_rb) == 0x10, "Struct_1414625c0_rb layout");
-}
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_1414625c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -48,12 +39,12 @@ extern "C" void* sub_1414625c0(Struct_1414625c0_self* self) noexcept {
     if (fn)
         fn(self->callback);
     self->callback = 0;
-    Struct_1414625c0_rb* rb = (Struct_1414625c0_rb*)self->controlBlock;
+    std__Ref_count_base* rb = (std__Ref_count_base*)self->controlBlock;
     if (rb) {
         if (_InterlockedExchangeAdd((volatile long*)&rb->useCount, -1) == 1) {
             (*(void (**)(char*))(rb->vtbl))((char*)rb);
             if (_InterlockedExchangeAdd((volatile long*)&rb->weakCount, -1) == 1)
-                (*(void (**)(char*))(rb->vtbl + 8))((char*)rb);
+                (*(void (**)(char*))((char *)rb->vtbl + 8))((char*)rb);
         }
     }
     self->observable = bnet_impl_Observable_AsyncOperation_vftable;

@@ -37,7 +37,7 @@ int32_t FindMaxMagnitudeVisitor::Accept(ActiveEffect* effect__p) {
 }
 
 // sub_1405ba8f0  name: FindMaxMagnitudeVisitor::~FindMaxMagnitudeVisitor  // src: COMMONLIB (vtable slot 0x0: ~FindMaxMagnitudeVisitor() override = default)
-// MagicTarget::ForEachActiveEffectVisitor scalar deleting dtor: set vtable, optionally free (size 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 FindMaxMagnitudeVisitor* FindMaxMagnitudeVisitor::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1405ba8f0);
     *(char**)this = MagicTarget_ForEachActiveEffectVisitor_vftable;

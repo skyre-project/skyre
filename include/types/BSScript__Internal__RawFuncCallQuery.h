@@ -32,7 +32,8 @@ struct BSScript__Internal__RawFuncCallQuery : public BSScript__Internal__IFuncCa
     uint32_t pad14;                           // 14  std::uint32_t
     void* objType;                            // 18  BSTSmartPointer<ObjectTypeInfo>
     clib::BSFixedString name;                 // 20  BSFixedString
-    unsigned char self[0x10];                          // 28  Variable
+    unsigned char self[0x8];                  // 28
+    uint64_t selfPayload;                     // 30  src: GUESS (confidence: low) (the name its methods used for it)
     clib::BSTArray<void> args;                // 38  BSTArray<Variable>
 
     // ---- class methods (classhdr.py) ----

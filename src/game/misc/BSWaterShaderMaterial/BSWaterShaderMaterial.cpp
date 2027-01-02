@@ -35,14 +35,6 @@ struct Struct_14155a3a0_Mat_this {
 static_assert(sizeof(Struct_14155a3a0_Mat_this) == 0x185, "Struct_14155a3a0_Mat_this layout");
 }
 
-namespace {
-// Struct_14155a910_other: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14155a910_other {
-    unsigned char _pad_0[0xF0];
-    unsigned char depthProperties[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSWaterShaderMaterial)
-};
-static_assert(sizeof(Struct_14155a910_other) == 0xF8, "Struct_14155a910_other layout");
-}
 extern "C" void* vtbl_141b49258[];
 extern "C" void BSShaderMaterial_ctor(void*);  // 1415755b0
 extern "C" void BSShaderMaterial_dtor_75600(void*);  // 141575600
@@ -250,7 +242,7 @@ bool BSWaterShaderMaterial::DoIsCopy(BSShaderMaterial* other /* src: GUESS (high
         return false;
     }
 
-    return NiColorA_IsEqual(&this->sunSpecularPower, &static_cast<BSWaterShaderMaterial*>(other)->sunSpecularPower) && NiColorA_IsEqual(&this->unk0A0, &static_cast<BSWaterShaderMaterial*>(other)->unk0A0) && NiColorA_IsEqual(&this->unk0B0, &static_cast<BSWaterShaderMaterial*>(other)->unk0B0) && NiColorA_IsEqual(&this->unk0C0, &static_cast<BSWaterShaderMaterial*>(other)->unk0C0) && NiColorA_IsEqual(&this->unk0D0, &static_cast<BSWaterShaderMaterial*>(other)->unk0D0) && NiColorA_IsEqual(&this->noiseFalloff, &static_cast<BSWaterShaderMaterial*>(other)->noiseFalloff) && NiColorA_IsEqual(&this->depthProperties, ((Struct_14155a910_other*)other)->depthProperties) && NiColorA_IsEqual(this->uvScaleA, &static_cast<BSWaterShaderMaterial*>(other)->uvScaleA[0]) && NiColorA_IsEqual(this->amplitudeA, &static_cast<BSWaterShaderMaterial*>(other)->amplitudeA[0]) && this->flowmapScale == otherWater->flowmapScale && this->aboveWaterFogDistFar == otherWater->aboveWaterFogDistFar && this->aboveWaterFogRange == otherWater->aboveWaterFogRange && this->aboveWaterFogAmount == otherWater->aboveWaterFogAmount && this->underwaterFogDistFar == otherWater->underwaterFogDistFar && this->underwaterFogRange == otherWater->underwaterFogRange && this->underwaterFogAmount == otherWater->underwaterFogAmount && this->fresnelAmount == otherWater->fresnelAmount && this->uwTexOffsetX == otherWater->uwTexOffsetX && this->uwTexOffsetY == otherWater->uwTexOffsetY;
+    return NiColorA_IsEqual(&this->sunSpecularPower, &static_cast<BSWaterShaderMaterial*>(other)->sunSpecularPower) && NiColorA_IsEqual(&this->unk0A0, &static_cast<BSWaterShaderMaterial*>(other)->unk0A0) && NiColorA_IsEqual(&this->unk0B0, &static_cast<BSWaterShaderMaterial*>(other)->unk0B0) && NiColorA_IsEqual(&this->unk0C0, &static_cast<BSWaterShaderMaterial*>(other)->unk0C0) && NiColorA_IsEqual(&this->unk0D0, &static_cast<BSWaterShaderMaterial*>(other)->unk0D0) && NiColorA_IsEqual(&this->noiseFalloff, &static_cast<BSWaterShaderMaterial*>(other)->noiseFalloff) && NiColorA_IsEqual(&this->depthProperties, ((BSWaterShaderMaterial*)other)->depthProperties) && NiColorA_IsEqual(this->uvScaleA, &static_cast<BSWaterShaderMaterial*>(other)->uvScaleA[0]) && NiColorA_IsEqual(this->amplitudeA, &static_cast<BSWaterShaderMaterial*>(other)->amplitudeA[0]) && this->flowmapScale == otherWater->flowmapScale && this->aboveWaterFogDistFar == otherWater->aboveWaterFogDistFar && this->aboveWaterFogRange == otherWater->aboveWaterFogRange && this->aboveWaterFogAmount == otherWater->aboveWaterFogAmount && this->underwaterFogDistFar == otherWater->underwaterFogDistFar && this->underwaterFogRange == otherWater->underwaterFogRange && this->underwaterFogAmount == otherWater->underwaterFogAmount && this->fresnelAmount == otherWater->fresnelAmount && this->uwTexOffsetX == otherWater->uwTexOffsetX && this->uwTexOffsetY == otherWater->uwTexOffsetY;
 }
 
 // sub_14155ac20  name: BSWaterShaderMaterial::ComputeCRC32  // src: COMMONLIB (vtable slot 0x4: std::uint32_t ComputeCRC32(void) override)

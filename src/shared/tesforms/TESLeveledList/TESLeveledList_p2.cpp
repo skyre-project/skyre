@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESLeveledList.cpp.
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/ContainerItemExtra.h"
 #include "types/TESLeveledList.h"
 #include "types/TESBoundObject.h"
 #include <string.h>
@@ -92,9 +93,6 @@ static_assert(sizeof(Struct_1401e9d60_entry) == 0x18, "Struct_1401e9d60_entry la
 
 // Opaque_1401e9610_removed__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e9610_removed__p;
-
-// Opaque_1401e9d60_subPtr: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401e9d60_subPtr;
 
 namespace {
 // Struct_1401e90f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -308,29 +306,12 @@ struct Struct_1401e9fc0_a1_2 {
 static_assert(sizeof(Struct_1401e9fc0_a1_2) == 0x38, "Struct_1401e9fc0_a1_2 layout");
 }
 namespace {
-// Struct_1401e9fc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401e9fc0_a1 {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_1401e9fc0_a1) == 0x1B, "Struct_1401e9fc0_a1 layout");
-}
-namespace {
 // Struct_1401e9ff0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9ff0_mem {
     unsigned long long keepCount;           // 00  src: GUESS (low)
     unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e9ff0_mem) == 0x10, "Struct_1401e9ff0_mem layout");
-}
-namespace {
-// Struct_1401e9ff0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401e9ff0_self {
-    unsigned char _pad_0[0x12];
-    unsigned char numEntries;                // 12  src: GUESS (low) (field of TESLeveledList)
-    unsigned char scriptAddedCount;                // 13  src: GUESS (low) (field of TESLeveledList)
-};
-static_assert(sizeof(Struct_1401e9ff0_self) == 0x14, "Struct_1401e9ff0_self layout");
 }
 namespace {
 // Struct_1401e9ff0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -807,7 +788,7 @@ TESGlobal* TESLeveledList::ResolveEntries(TESLevCharacter* loadCtx /* src: GUESS
                         g_BGSBipedModelList_ResolveListFormRef_flag = 0;
                     }
                 }
-                Opaque_1401e9d60_subPtr* subPtr = (Opaque_1401e9d60_subPtr*)entry->subPtr;  // src: GUESS (medium)
+                ContainerItemExtra* subPtr = (ContainerItemExtra*)entry->subPtr;  // src: GUESS (medium)
                 if (subPtr)
                     ContainerItemExtra_InitItem(subPtr, loadCtx);
                 ++idx;
@@ -930,7 +911,7 @@ void TESLeveledList::CombineCalcedObjects(void* self__p, void* list__p) {
 // static
 void* TESLeveledList::GetFormAsLeveledList(void* a1__p) {
     SKD_FN(1401e9fc0);
-    Struct_1401e9fc0_a1* form = (Struct_1401e9fc0_a1*)a1__p;
+    TESForm* form = (TESForm*)a1__p;
     if (form) {
         unsigned char t = form->formType;
         if (t == 0x2C || t == 0x35 || t == 0x52)
@@ -1000,10 +981,10 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
             ((void (*)(void* p, unsigned long long size))operator_delete_array_sized)(base, 0x18ull * *(unsigned long long*)base + 8);
         }
         *(char**)&self->heaps = newArr;
-        ((Struct_1401e9ff0_self*)self)->numEntries = keepCount;
+        ((TESLeveledList*)self)->numEntries = keepCount;
     }
     // clear skip list and release it
-    ((Struct_1401e9ff0_self*)self)->scriptAddedCount = 0;
+    ((TESLeveledList*)self)->scriptAddedCount = 0;
     mm_free(self->heapsByContext[0]);
     *(unsigned long long*)&self->heapsByContext = 0;
 }

@@ -22,11 +22,11 @@ extern "C" void sub_140dc5740(GASFnCall* fnCall) {
     resultValue->T = 0;
     Opaque_140dc5740_v3* movieRoot = (Opaque_140dc5740_v3*)(GASEnvironment_GetMovieRoot((char*)fnCall->Env));
     unsigned int controllerIdx;
-    if (fnCall->NArgs < 1) {
-        controllerIdx = 0;
-    } else {
+    if (fnCall->NArgs >= 1) {
         Opaque_140dc5740_v4* argumentSlot = (Opaque_140dc5740_v4*)(GASFnCall_Arg(fnCall, 0));
         controllerIdx = GASValue_ToUInt32(argumentSlot, (unsigned long long)fnCall->Env);
+    } else {
+        controllerIdx = 0;
     }
     GFxSprite* modalClip = (GFxMovieRoot_GetModalClip(movieRoot, controllerIdx));
     GASValue_SetAsCharacter(fnCall->Result, modalClip);

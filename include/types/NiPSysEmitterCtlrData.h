@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/NiObject.h"
 
+struct NiBoolKey;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -98,7 +99,7 @@ struct NiPSysEmitterCtlrData : public NiObject {
     unsigned char _pad_25[0x3];
     uint32_t numEmitterActiveKeys;            // 28  std::uint32_t  // src: FNV_XBOX_PDB
     unsigned char _pad_2C[0x4];
-    void* pkEmitterActiveKeys;                // 30  NiBoolKey*  // src: FNV_XBOX_PDB
+    NiBoolKey* pkEmitterActiveKeys;           // 30  NiBoolKey*  // src: FNV_XBOX_PDB  // type src: FO4_PDB
     int32_t emitterActiveKeyType;             // 38  std::int32_t  // src: FNV_XBOX_PDB
     uint8_t emitterActiveSize;                // 3C  std::uint8_t  // src: FNV_XBOX_PDB
     unsigned char _pad_3D[0x3];

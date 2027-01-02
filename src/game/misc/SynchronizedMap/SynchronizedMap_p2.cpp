@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/SynchronizedMap.h"
+#include "engine_views.h"
 #include "types/Struct_140fc3e90.h"
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -12,23 +13,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-// Struct_140fc59f0_ref1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc59f0_ref1 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc59f0_ref1) == 0xC, "Struct_140fc59f0_ref1 layout");
-}
-
-namespace {
-// Struct_140fc59f0_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fc59f0_ref2 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140fc59f0_ref2) == 0xC, "Struct_140fc59f0_ref2 layout");
-}
 namespace {
 // Struct_140fc59f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc59f0_node {
@@ -77,14 +61,14 @@ long long SynchronizedMap::Clear(char reallocate /* src: GUESS (low) */) {
                     do {
                         nextNode = node->next & ~1ULL;
                         node->next = 0;
-                        Struct_140fc59f0_ref1* ref1 = (Struct_140fc59f0_ref1*)node->item;  // src: GUESS (low)
+                        CountedObject* ref1 = (CountedObject*)node->item;  // src: GUESS (low)
                         if (ref1) {
                             node->item = 0;
                             if (_InterlockedExchangeAdd((volatile long*)&ref1->refCount, -1) == 1)
                                 ((PolymorphicObject*)ref1)->DeletingDtor(1);
                         }
                         ((void (*)(void*, void*))(*(const SynchronizedMap_vtbl**)this)->ReleaseItem)(this, (void*)node->key);  // class: GUESS (confidence: medium) (read, not recorded)
-                        Struct_140fc59f0_ref2* ref2 = (Struct_140fc59f0_ref2*)node->item;  // src: GUESS (low)
+                        CountedObject* ref2 = (CountedObject*)node->item;  // src: GUESS (low)
                         if (ref2 && _InterlockedExchangeAdd((volatile long*)&ref2->refCount, -1) == 1)
                             ((PolymorphicObject*)ref2)->DeletingDtor(1);
                         operator_delete_sized(node, 0x18);

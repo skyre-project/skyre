@@ -3,6 +3,7 @@
 #include "polymorphic_object.h"
 struct ImageSpaceEffectParam;
 #include "types/ImageSpaceManager.h"
+#include "types/UI.h"
 #include "skd_ints.h"
 #include "types/Struct_141551b90.h"
 #include "types/MemoryManager.h"
@@ -38,15 +39,6 @@ struct Struct_14153cab0_src1 {
 static_assert(sizeof(Struct_14153cab0_src1) == 0x168, "Struct_14153cab0_src1 layout");
 }
 
-namespace {
-// Struct_14153d860_sky: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14153d860_sky {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-    unsigned char _pad_164[0x4];
-};
-static_assert(sizeof(Struct_14153d860_sky) == 0x168, "Struct_14153d860_sky layout");
-}
 struct PtrArr16;
 extern "C" void NiTArray_SetSize(void* arr, unsigned newCap);  // 14150b8f0
 extern "C" char DAT_141b443c8[];
@@ -452,7 +444,7 @@ bool ImageSpaceEffectHDR::UpdateParams() {
     pass->SetPixelConstant(3, c3_x, c3_y, c3_z, c3_w);
 
     float adaptTime = g_BSFadeNode_UpdateFadeAmount_float_2;  // src: GUESS (medium) adaptation time
-    Struct_14153d860_sky* sky = (Struct_14153d860_sky*)UI_pInstance;  // src: GUESS (medium) sky object for weather check
+    UI* sky = (UI*)UI_pInstance;  // src: GUESS (medium) sky object for weather check
     if (sky && sky->numPausesGame > 0) {
         adaptTime = fConstHDRAdaptTimerForMenu_Display;
     }

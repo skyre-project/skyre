@@ -58,7 +58,7 @@ extern "C" char DAT_1418e9ce0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14054c2b0  name: BSIFootIkRaycastInterfaceDB::`scalar deleting destructor'  // src: LE_MAP (??_GBSIFootIkRaycastInterfaceDB@@MAEPAXI@Z, matched by vtable slot 0x0 of BSIFootIkRaycastInterfaceDB)
-// BSIFootIkRaycastInterfaceDB scalar deleting dtor: set vptr, free(this, 8) if flag&1, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSIFootIkRaycastInterfaceDB* BSIFootIkRaycastInterfaceDB::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14054c2b0);
     *(void**)this = BSIFootIkRaycastInterfaceDB_vftable;

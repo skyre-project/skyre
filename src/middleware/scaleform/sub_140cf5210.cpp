@@ -1,6 +1,7 @@
 // name: GFxValue_UpdateTransform  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.657, 1 matched callees agree; declared void GFxValue_UpdateTransform(GFxASCharacter *))
 // Reconstruct sub_140cf5210: composes scale, rotation, and translation 4x4 matrices and updates object transform.
 #include "types/GFxASCharacter.h"
+#include "types/GFxASCharacter__GeomDataType.h"
 #include <math.h>
 #include <stdint.h>
 
@@ -11,18 +12,6 @@ struct Struct_140cf5210_p2 {
     double yRotation;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf5210_p2) == 0x58, "Struct_140cf5210_p2 layout");
-}
-
-namespace {
-// Struct_140cf5210_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140cf5210_p {
-    unsigned char _pad_0[0x38];
-    double z;                       // 38  src: GUESS (medium)
-    double zScale;                       // 40  src: GUESS (medium)
-    double xRotation;                       // 48  src: GUESS (medium)
-    double yRotation;                       // 50  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf5210_p) == 0x58, "Struct_140cf5210_p layout");
 }
 
 extern "C" bool IsMatrix4x4Valid(void* a1);  // 140d012c0
@@ -50,21 +39,21 @@ extern "C" void sub_140cf5210(GFxASCharacter* character /* src: GUESS (medium) *
     NiMatrix4_SetIdentity((char*)&m_scale);
     NiMatrix4_SetIdentity((char*)&m_rot2);
 
-    Struct_140cf5210_p* p = (Struct_140cf5210_p*)character->pGeomData;
+    GFxASCharacter__GeomDataType* p = (GFxASCharacter__GeomDataType*)character->pGeomData;
     float sx = m_scale.m[2][0];
     float sy = m_scale.m[2][1];
     float sz = m_scale.m[2][2];
 
-    m_trans.m[3][2] = p->z;
+    m_trans.m[3][2] = (*(double*)&p->Z);
 
-    float target_len = (float)p->zScale / 100.0f;
+    float target_len = (float)(*(double*)&p->ZScale) / 100.0f;
     float factor = target_len / sqrtf(sx * sx + sy * sy + sz * sz);
 
     m_scale.m[2][0] = sx * factor;
     m_scale.m[2][1] = sy * factor;
     m_scale.m[2][2] = sz * factor;
 
-    float angle1 = p->xRotation * 3.141592653589793 / 180.0;
+    float angle1 = (*(double*)&p->XRotation) * 3.141592653589793 / 180.0;
     GMatrix3D_RotateX((char*)&m_rot1, angle1);
 
     Struct_140cf5210_p2* geomData = (Struct_140cf5210_p2*)character->pGeomData;

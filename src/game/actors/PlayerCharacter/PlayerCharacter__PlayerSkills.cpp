@@ -10,8 +10,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-// Opaque_14078e320_obj: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14078e320_obj;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void TESActorBaseData_SetLevel(char* a, char* b);  // 1401dd430
 extern "C" void Actor_GetLevel(char* a);  // 1406797a0
@@ -105,7 +103,7 @@ void PlayerCharacter__PlayerSkills::AdvanceLevel(bool resetDelta /* src: GUESS (
             for (unsigned* end = cur + n; cur != end; ++cur) {  // src: GUESS (medium) (end sentinel of handle range)
                 RefGuard guard;  // src: GUESS (medium) (scoped ref from handle)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(cur, &guard.resolved);
-                Opaque_14078e320_obj* obj = (Opaque_14078e320_obj*)guard.resolved;  // src: GUESS (medium) (resolved ref from handle)
+                Actor* obj = (Actor*)guard.resolved;  // src: GUESS (medium) (resolved ref from handle)
                 if (obj) {
                     TESActorBase* info = (TESActorBase*)Actor_GetActorBase((char*)obj);  // src: GUESS (medium) (per-ref info block)
                     if (info) {

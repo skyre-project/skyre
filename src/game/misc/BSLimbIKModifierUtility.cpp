@@ -1,6 +1,8 @@
 // BSLimbIKModifierUtility: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSLimbIKModifierUtility.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
+#include "types/hkpWorld.h"
 #include "types/Actor.h"
 #include "types/hkpBroadPhase.h"
 #include "types/BSLimbIKModifierUtilityCastInfo.h"
@@ -16,26 +18,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405527d0_actorHandle: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405527d0_actorHandle {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_1405527d0_handleSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405527d0_handleSlot {
     unsigned char _pad_0[0x2];
     unsigned short systemGroup;  // 02  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1405527d0_GetWorld1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1405527d0_GetWorld1 {
-    unsigned char _pad_0[0x88];
-    void* broadPhase;  // 88  src: GUESS (medium)
 };
 }
 
@@ -93,7 +79,6 @@ extern "C" void BSILimbIKModifierSingleton_dtor(void** a);  // 140baf120
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140552760  name: BSLimbIKModifierUtility::BSLimbIKModifierUtility  // src: FO4_PDB (??0BSLimbIKModifierUtility@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.4, gap 14.4)
-// Constructor-style init: calls base init, sets global to this (0 if this==-8), installs vtable, returns this.
 BSLimbIKModifierUtility* BSLimbIKModifierUtility::Construct() {
     SKD_FN(140552760);
     BSILimbIKModifierSingleton_ctor((void**)this);  // src: GUESS (low)
@@ -127,7 +112,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
     } else {
         handle = 0;
     }
-    Struct_1405527d0_owner* owner = (Struct_1405527d0_owner*)((Struct_1405527d0_actorHandle*)(*actorHandle))->behaviorGraph;  // src: GUESS (low)
+    Struct_1405527d0_owner* owner = (Struct_1405527d0_owner*)((hkbCharacter*)(*actorHandle))->behaviorGraph;  // src: GUESS (low)
     if (owner) {
         Struct_1405527d0_ownerNode* ownerNode = owner->ownerNode;  // src: GUESS (low)
         if (ownerNode) {
@@ -151,7 +136,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                                     bhkWorld_LockForRead((char*)userData);
                             }
                             bhkSerializable* serializableRaw = (bhkSerializable*)handle->world;  // src: GUESS (medium)
-                            hkpBroadPhase* broadPhase = *(hkpBroadPhase**)&((Struct_1405527d0_GetWorld1*)(serializableRaw->GetWorld1()))->broadPhase;  // src: GUESS (medium)
+                            hkpBroadPhase* broadPhase = *(hkpBroadPhase**)&serializableRaw->GetWorld1()->broadPhase;  // src: GUESS (medium)
                             int aabbCacheSize = broadPhase->getAabbCacheSize();  // src: GUESS (medium)
                             handle->aabbCacheSize = aabbCacheSize;
                             if (aabbCacheSize) {
@@ -195,7 +180,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
 }
 
 // sub_140552da0  name: BSLimbIKModifierUtility::`scalar deleting destructor'  // src: LE_MAP (??_GBSLimbIKModifierUtility@@UAEPAXI@Z, matched by vtable slot 0x0 of BSLimbIKModifierUtility)
-// sub_140552da0: set vtable, clear DAT_143204678, base dtor sub_140baf120, if (flags&1) sized delete(this,0x10); return this.
+// sub_140552da0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSLimbIKModifierUtility* BSLimbIKModifierUtility::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140552da0);
     *((void**)this) = BSLimbIKModifierUtility_vftable;

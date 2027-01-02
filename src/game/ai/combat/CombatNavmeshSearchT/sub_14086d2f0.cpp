@@ -1,34 +1,10 @@
 // name: CombatNavmeshSearchT::FindNavmeshRecordForPosition  // src: GUESS (confidence: low) (gates on sub_1411b70b0/sub_1411b7080, runs navmesh hit query via sub_14086c310, copies lookup result)
 // sub_14086d2f0: conditional key build + lookup via sub_14086c310/sub_1411e3a50/sub_1411b6900, result copied to a3.
 #include "types/Struct_1411b6900.h"
+#include "types/BSNavmeshInfo.h"
+#include "types/BSPathingLocation.h"
 struct BSNavmesh;
 
-// Opaque_14086d2f0_outRec: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14086d2f0_outRec;
-
-namespace {
-// Struct_14086d2f0_self_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14086d2f0_self::unk10; class not known)
-struct Struct_14086d2f0_self_unk10 {
-    unsigned char _pad_0[0x28];
-    long long unk28;  // 28
-};
-static_assert(sizeof(Struct_14086d2f0_self_unk10) == 0x30, "Struct_14086d2f0_self_unk10 layout");
-}
-
-namespace {
-// Struct_14086d2f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14086d2f0_self {
-    int posX;                          // 00  src: GUESS (low)
-    int posY;                          // 04  src: GUESS (low)
-    int posZ;                          // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    Struct_14086d2f0_self_unk10* navMesh;  // 10  src: GUESS (low) (field of BSPathingLocation)
-    unsigned char _pad_18[0x10];
-    unsigned short triangle;  // 28  src: GUESS (low) (field of BSPathingLocation)
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_14086d2f0_self) == 0x30, "Struct_14086d2f0_self layout");
-}
 struct Rec;
 
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
@@ -61,7 +37,7 @@ struct Scratch {
 };
 }
 
-extern "C" char sub_14086d2f0(Struct_14086d2f0_self* self /* src: GUESS (medium) */, long long* keyArg /* src: GUESS (low) */, Opaque_14086d2f0_outRec* outRec /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */) {
+extern "C" char sub_14086d2f0(BSPathingLocation* self /* src: GUESS (medium) */, long long* keyArg /* src: GUESS (low) */, BSPathingLocation* outRec /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */) {
     Pair out;  // src: GUESS (medium) navmesh hit filled by sub_14086c310
     char keyBuf[8];  // src: GUESS (low) scratch passed as p2 to sub_14086c310
     long long& ptRef = out.pt;  // src: GUESS (medium) retail rsp0-0x88 = out+0x18
@@ -86,12 +62,12 @@ extern "C" char sub_14086d2f0(Struct_14086d2f0_self* self /* src: GUESS (medium)
     if (reinterpret_cast<unsigned char (*)(char*)>(BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self) && BSPathingLocation_HasNavMeshData(self)) {
         Scratch s;
         unsigned short w = self->triangle;
-        meshKey = self->navMesh->unk28;
+        meshKey = (long long)self->navMesh->navMesh;
         polyW = w;
         edgeInit = 0xFFFFFFFFu;
-        hdr0 = self->posX;
-        hdr1 = self->posY;
-        hdr2 = self->posZ;
+        hdr0 = (*(int*)&self->location.x);
+        hdr1 = (*(int*)&self->location.y);
+        hdr2 = (*(int*)&self->location.z);
         ptRef = 0;
         ptzRef = 0;
         args[0] = &meshKey;

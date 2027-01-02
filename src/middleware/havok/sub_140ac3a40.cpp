@@ -1,23 +1,13 @@
 // name: hkTrackerTypeLayout_CreateFromClass  // src: GUESS (confidence: medium) (makes an hkTrackerTypeLayout from the hkClass that the tracker knows under the type's name)
 // sub_140ac3a40: constructs an hkTrackerTypeLayout from an hkClass reflection descriptor
 #include "types/hkMemoryAllocator.h"
+#include "types/hkTrackerLayoutCalculator.h"
 #include "types/hkMemoryTracker__TypeDefinition.h"
 #include "types/hkTrackerTypeLayout.h"
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkOstream.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140ac3a40_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkTrackerLayoutCalculator, field names from there)
-struct Struct_140ac3a40_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char reportedType[0xC];           // 20  src: SHAPE (embedded object: address only)
-    int reportedHashMask;                          // 2C  src: GUESS (medium)
-    char* typeCache;                        // 30
-};
-static_assert(sizeof(Struct_140ac3a40_a1) == 0x38, "Struct_140ac3a40_a1 layout");
-}
 
 namespace {
 // Struct_140ac3a40_cls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -93,14 +83,14 @@ extern "C" void* hkMemoryTracker_findClassDefinition_c2210(void* tracker, void* 
 extern "C" void* hkMemoryTracker_getInstance();  // 140ac2240
 extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(char* self, unsigned int* type, char* typeInfo);  // 140ac3330
 
-extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* calc /* src: GUESS (high) */, int* key /* src: GUESS (medium) */) {
+extern "C" hkTrackerTypeLayout* sub_140ac3a40(hkTrackerLayoutCalculator* calc /* src: GUESS (high) */, int* key /* src: GUESS (medium) */) {
     if (((*key - 0x10) & 0xFFFFFFFD) != 0)
         return nullptr;
 
     void* reg = hkMemoryTracker_getInstance();
     Struct_140ac3a40_cls* cls = (Struct_140ac3a40_cls*)hkMemoryTracker_findTypeDefinition(reg, key + 2);
     if (!cls) {
-        if (hkMapBase_findKey(&calc->reportedType, key) > calc->reportedHashMask) {
+        if (hkMapBase_findKey(&calc->reportedType, key) > calc->reportedType.hashMod) {
             char streamBuf[0x20];
             char strBuf[0x100];
             hkOstream_hkOstream_FromMemory(streamBuf, strBuf, 0x100u, 1u);
@@ -153,7 +143,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* calc /* src: 
             do {
                 Struct_140ac3a40_mem* mem = (Struct_140ac3a40_mem*)((char*)cls->members + off);
                 uint16_t memOff = baseOffset + mem->offset;
-                long long memType = hkTrackerTypeTreeParser_parseType_b9aa0((char*)mem->typeName, calc->typeCache);
+                long long memType = hkTrackerTypeTreeParser_parseType_b9aa0((char*)mem->typeName, (char *)calc->typeCache);
                 if (memType) {
                     if (members->size == (members->capacityAndFlags & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, members, 0x20);

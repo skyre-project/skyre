@@ -29,7 +29,7 @@ struct TESCamera {
     // flat union member was: const TESCamera_vtbl* vtbl;                   // classhdr: vtable access
 
     clib::BV_TESCamera_rotationInput rotationInput; // 08  BSTPoint2<float> (view: our accesses)
-    unsigned char translationInput[0xC];              // 10  BSTPoint3<float>
+    clib::NiPoint3 translationInput;          // 10  BSTPoint3<float>
     float zoomInput;                          // 1C
     NiNode* cameraRoot;                       // 20  NiPointer<NiNode>
     TESCameraState* currentState;             // 28  BSTSmartPointer<TESCameraState>

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructs a menu-object wrapper: sets vtables/fields, applies scaleMode/align/showMenu properties, returns this.
 #include "types/GASStringContext.h"
+#include "types/GASStringNode.h"
 #include "types/GVClass_141a32f80.h"
 #include <windows.h>
 #include <stdint.h>
@@ -17,15 +18,6 @@ struct Struct_140daff60_unk20 {
     unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140daff60_unk20) == 0x58, "Struct_140daff60_unk20 layout");
-}
-
-namespace {
-// Struct_140daff60_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140daff60_v18 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140daff60_v18) == 0x14, "Struct_140daff60_v18 layout");
 }
 
 struct Obj;
@@ -48,7 +40,7 @@ extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long
 extern "C" long long* sub_140daff60(GVClass_141a32f80* self, GASStringContext* stringContext /* src: LE_MAP */, long long movieRoot) {
     char buffer[32];
     unsigned char flags;
-    Struct_140daff60_v18* constStringNode;
+    GASStringNode* constStringNode;
 
     GASCFunctionObject_ctor_16080((void**)self, (void**)stringContext, (void*)GASStageCtorFunction_GlobalCtor);
     self->unk70 = movieRoot;
@@ -68,29 +60,29 @@ extern "C" long long* sub_140daff60(GVClass_141a32f80* self, GASStringContext* s
 
     buffer[0] = 0xA;
     flags = 0;
-    constStringNode = (Struct_140daff60_v18*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_scaleMode, 9, 0);
-    ++constStringNode->refCount;
+    constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_scaleMode, 9, 0);
+    ++constStringNode->RefCount;
     (*(void (**)(void*, void*, void*, void*, void*))((Struct_140daff60_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &flags);
-    if (--constStringNode->refCount == 0)
+    if (--constStringNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(buffer);
 
     buffer[0] = 0xA;
     flags = 0;
-    constStringNode = (Struct_140daff60_v18*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_align, 5, 0);
-    ++constStringNode->refCount;
+    constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_align, 5, 0);
+    ++constStringNode->RefCount;
     (*(void (**)(void*, void*, void*, void*, void*))((Struct_140daff60_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &flags);
-    if (--constStringNode->refCount == 0)
+    if (--constStringNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(buffer);
 
     buffer[0] = 2;
     buffer[8] = 1;
     flags = 0;
-    constStringNode = (Struct_140daff60_v18*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_showMenu, 8, 0);
-    ++constStringNode->refCount;
+    constStringNode = (GASStringNode*)GASStringManager_CreateConstStringNode(*(char**)&stringContext->pContext->StringManager, str_showMenu, 8, 0);
+    ++constStringNode->RefCount;
     (*(void (**)(void*, void*, void*, void*, void*))((Struct_140daff60_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &flags);
-    if (--constStringNode->refCount == 0)
+    if (--constStringNode->RefCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor(buffer);
 

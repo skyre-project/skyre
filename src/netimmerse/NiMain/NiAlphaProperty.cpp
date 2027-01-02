@@ -25,16 +25,6 @@ extern "C" long long NiCloningProcess_AddCloneMapping(void* self, void* value, v
 extern "C" void NiProperty_CopyMembers(void*, void*, void*);  // 140ef2650
 extern "C" void NiProperty_LoadBinary(NiProperty*, NiStream*);  // 140ef2660
 extern "C" void NiProperty_SaveBinary(NiProperty*, NiStream*);  // 140ef2690
-namespace {
-// Struct_140ef2ae0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ef2ae0_obj {
-    unsigned char _pad_0[0x30];
-    unsigned short alphaFlags;               // 30  src: GUESS (low) (field of NiAlphaProperty)
-    unsigned char unk32;                // 32
-    unsigned char _pad_33[0x1];
-};
-static_assert(sizeof(Struct_140ef2ae0_obj) == 0x34, "Struct_140ef2ae0_obj layout");
-}
 extern "C" void* DAT_14331c6e0;
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);  // 140ef2640
 extern "C" char DAT_14331c6b8[];
@@ -119,8 +109,8 @@ NiAlphaProperty* NiAlphaProperty::_SDMInit() {
         obj->Construct();
         (*(const NiObjectNET_vtbl**)(obj)) = (const NiObjectNET_vtbl*)NiAlphaProperty_vftable;
         // 0x30 / 0x32 are fields of the derived 0x38-byte class, not in the base header
-        ((Struct_140ef2ae0_obj*)obj)->alphaFlags = 0xEC;
-        ((Struct_140ef2ae0_obj*)obj)->unk32 = 0;
+        ((NiAlphaProperty*)obj)->alphaFlags = 0xEC;
+        ((NiAlphaProperty*)obj)->alphaThreshold = 0;
     } else {
         obj = 0;
     }

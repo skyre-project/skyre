@@ -4,6 +4,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
+#include "types/std__Ref_count_base.h"
 
 namespace {
 // Struct_141389400_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -15,31 +17,12 @@ static_assert(sizeof(Struct_141389400_c) == 0xC, "Struct_141389400_c layout");
 }
 
 namespace {
-// Struct_141389400_w: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141389400_w {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141389400_w) == 0x10, "Struct_141389400_w layout");
-}
-
-namespace {
 // Struct_141389400_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141389400_a2 {
     void* session;                        // 00  src: GUESS (medium)
     char* sessionControl;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141389400_a2) == 0x10, "Struct_141389400_a2 layout");
-}
-
-namespace {
-// Struct_141389400_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141389400_v8 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141389400_v8) == 0x1A78, "Struct_141389400_v8 layout");
 }
 
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
@@ -83,20 +66,20 @@ extern "C" void* sub_141389400(void* out /* src: GUESS (medium) */, Struct_14138
     pair.p1 = c;
     t.v11 = bnet_SessionResumeTokenRequest_ctor(memory, (void**)&pair, (void**)arguments);
     t.v12 = (void (*)(void*))bnet_DeleteObject_ede90;
-    Struct_141389400_v8* globalContext = (Struct_141389400_v8*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->network, out, &t.v11);
+    bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char *)globalContext->network, out, &t.v11);
     if (t.v12)
         t.v12(t.v11);
     t.v11 = 0;
     if (g.del)
         g.del(g.obj);
     g.obj = 0;
-    Struct_141389400_w* w = (Struct_141389400_w*)object->sessionControl;
+    std__Ref_count_base* w = (std__Ref_count_base*)object->sessionControl;
     if (w) {
         if (_InterlockedExchangeAdd((volatile long*)&w->useCount, -1) == 1) {
             (*(void (**)(void*))(w->vtbl))(w);
             if (_InterlockedExchangeAdd((volatile long*)&w->weakCount, -1) == 1)
-                (*(void (**)(void*))(w->vtbl + 8))(w);
+                (*(void (**)(void*))((char *)w->vtbl + 8))(w);
         }
     }
     return out;

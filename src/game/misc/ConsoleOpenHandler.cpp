@@ -14,7 +14,7 @@ extern "C" void sub_14090a820();
 extern "C" char DAT_1432048d0[];
 
 // sub_140960b50  name: ConsoleOpenHandler::~ConsoleOpenHandler  // src: COMMONLIB (vtable slot 0x0: ~ConsoleOpenHandler() override)
-// MenuEventHandler scalar deleting dtor: set vptr; if (flags & 1) free(this, 0x10); return this
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ConsoleOpenHandler* ConsoleOpenHandler::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140960b50);
     *((void**)this) = MenuEventHandler_vftable;

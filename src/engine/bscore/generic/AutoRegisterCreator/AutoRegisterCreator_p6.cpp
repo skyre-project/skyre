@@ -7,7 +7,7 @@ extern "C" char DAT_1419844b8[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_14098ccc0  name: AutoRegisterCreator<HUDData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_14098ccc0: IBSTCreator<IUIMessageData> scalar deleting dtor (vtable store, conditional free, returns this)
+// sub_14098ccc0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_HUDData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098ccc0);
     *(char**)this = IBSTCreator_IUIMessageData_vftable;
@@ -17,7 +17,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_HUDData(unsigned int flag
 }
 
 // sub_14098cdf0  name: AutoRegisterCreator<ConsoleData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// IBSTCreator<IUIMessageData> scalar deleting destructor: set vtable, optionally free (size 8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_ConsoleData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098cdf0);
     *(char**)this = IBSTCreator_IUIMessageData_vftable;
@@ -28,7 +28,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_ConsoleData(unsigned int 
 }
 
 // sub_14098cf70  name: AutoRegisterCreator<MessageBoxData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// IBSTCreator<IUIMessageData> scalar deleting dtor: set vptr, optional sized delete(this,8), return this.
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_MessageBoxData(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14098cf70);
     *(char**)this = IBSTCreator_IUIMessageData_vftable;
@@ -39,7 +39,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_MessageBoxData(unsigned i
 }
 
 // sub_14098d0a0  name: AutoRegisterCreator<FaderData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_14098d0a0: IBSTCreator<IUIMessageData> scalar deleting dtor (vtable store, optional free of 8-byte object)
+// sub_14098d0a0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_FaderData(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14098d0a0);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
@@ -49,7 +49,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_FaderData(unsigned int de
 }
 
 // sub_14098d1c0  name: AutoRegisterCreator<InventoryUpdateData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_14098d1c0: scalar deleting dtor for IBSTCreator<IUIMessageData>; sets vptr, frees if flags&1 (size 8)
+// sub_14098d1c0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_InventoryUpdateData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d1c0);
     // store the vtable pointer first; the dtor body is just the vptr write
@@ -70,7 +70,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_RefHandleUIData(unsigned 
 }
 
 // sub_14098d3f0  name: AutoRegisterCreator<TESFormUIData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_14098d3f0: IBSTCreator<IUIMessageData> scalar deleting dtor (vptr store, optional free of 8-byte object)
+// sub_14098d3f0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_TESFormUIData(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14098d3f0);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
@@ -80,7 +80,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_TESFormUIData(unsigned in
 }
 
 // sub_14098d5d0  name: AutoRegisterCreator<LoadingMenuData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_14098d5d0: IBSTCreator<IUIMessageData> scalar deleting dtor (vptr store, optional free of 8 bytes)
+// sub_14098d5d0: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_LoadingMenuData(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14098d5d0);
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;  // reset vptr to the IBSTCreator vtable
@@ -92,7 +92,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_LoadingMenuData(unsigned 
 }
 
 // sub_14098d6f0  name: AutoRegisterCreator<KinectStateChangeData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of IBSTCreator<IUIMessageData>; 1 of 1 other sourced functions in this slot have the name)
-// Scalar deleting destructor for IBSTCreator<IUIMessageData>: set vtable, conditionally free (size 8).
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_KinectStateChangeData(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(14098d6f0);
     *(char**)this = IBSTCreator_IUIMessageData_vftable;
@@ -102,7 +102,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_KinectStateChangeData(uns
 }
 
 // sub_14098d810  name: AutoRegisterCreator<KinectUserEventData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: GUESS (confidence: medium) (by vtable slot: slot 0x0 of IBSTCreator<IUIMessageData>; 1 of 1 other sourced functions in this slot have the name)
-// sub_14098d810: IBSTCreator<IUIMessageData> scalar deleting dtor (vptr store, optional free of 8-byte object)
+// sub_14098d810: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_KinectUserEventData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14098d810);
     *(char**)this = IBSTCreator_IUIMessageData_vftable;
@@ -113,7 +113,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_KinectUserEventData(unsig
 }
 
 // sub_141168ef0  name: AutoRegisterCreator<BSUIScaleformData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// scalar deleting dtor for IBSTCreator<IUIMessageData>: set vtable, optionally sized-delete
+// Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BSUIScaleformData(unsigned int flags) {
     SKD_FN(141168ef0);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;
@@ -123,7 +123,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BSUIScaleformData(unsigne
 }
 
 // sub_141169010  name: AutoRegisterCreator<BSUIMessageData,BSTCreateFactoryManager<BSFixedString,IUIMessageData,16> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IBSTCreator<IUIMessageData>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_141169010: IBSTCreator<IUIMessageData> scalar deleting dtor (vptr store, optional free with size 8)
+// sub_141169010: Destroys the creator; the caller's flag says whether its memory is freed too.
 AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BSUIMessageData(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141169010);
     *(void**)this = IBSTCreator_IUIMessageData_vftable;

@@ -1,17 +1,9 @@
 // name: GASDateProto::DateGetUTCDate  // src: GUESS (confidence: medium) (ActionScript getUTCDate: the day of the month in UTC)
 // sub_140dbaee0: Scaleform Date.prototype.getUTCDate
 #include "types/GASFnCall.h"
+#include "types/GASValue.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140dbaee0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dbaee0_res {
-    unsigned char _pad_0[0x8];
-    double numberValue;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dbaee0_res) == 0x10, "Struct_140dbaee0_res layout");
-}
 
 namespace {
 // Struct_140dbaee0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -42,11 +34,11 @@ extern "C" void sub_140dbaee0(GASFnCall* fnCall /* src: GUESS (high) */) {
     int dayOfYear = *(p ? (int*)&p->dayOfYear : (int*)0x78);
 
     if (dayOfYear < 31) {
-        Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)fnCall->Result;
+        GASValue* res = fnCall->Result;
         double val = dayOfYear + 1;
         if (*(unsigned char*)res >= 5)
             GASValue_DropRefs((unsigned char*)res);
-        res->numberValue = val;
+        (*(double*)&res->payload) = val;
         *(unsigned char*)res = 3;
         return;
     }
@@ -56,20 +48,20 @@ extern "C" void sub_140dbaee0(GASFnCall* fnCall /* src: GUESS (high) */) {
         intptr_t base = (mod4 != 0 || (year % 100 == 0 && year % 400 != 0)) ? 0 : 12;
         if (dayOfYear < Table_GASDate_DateSetMonth[base + i]) {
             intptr_t prevBase = (mod4 != 0 || (year % 100 == 0 && year % 400 != 0)) ? -1 : 11;
-            Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)fnCall->Result;
+            GASValue* res = fnCall->Result;
             int dom = dayOfYear - Table_GASDate_DateSetMonth[prevBase + month] + 1;
             double val = dom;
             if (*(unsigned char*)res >= 5)
                 GASValue_DropRefs((unsigned char*)res);
-            res->numberValue = val;
+            (*(double*)&res->payload) = val;
             *(unsigned char*)res = 3;
             return;
         }
     }
 
-    Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)fnCall->Result;
+    GASValue* res = fnCall->Result;
     if (*(unsigned char*)res >= 5)
         GASValue_DropRefs((unsigned char*)res);
-    *(uint64_t*)&res->numberValue = 0xBFF0000000000000ULL;
+    *(uint64_t*)&res->payload = 0xBFF0000000000000ULL;
     *(unsigned char*)res = 3;
 }

@@ -58,7 +58,7 @@ struct BGSTerrainNode {
     SKD_METHOD long long GetChunkForPoint(float* aPoint /* name src: FO4_PDB */, unsigned char abMapChunk /* name src: FO4_PDB */); // sub_140518ad0
     SKD_METHOD long long GetTreeBlockForPoint(float* aPoint /* name src: FO4_PDB */); // sub_140518bb0
     SKD_METHOD long long GetNodeForPoint(long long aPoint /* name src: FO4_PDB */, unsigned auiLevel /* name src: FO4_PDB */); // sub_140518c90
-    SKD_METHOD void UpdateBlockVisibility();            // sub_140518fa0
+    __declspec(noinline) void UpdateBlockVisibility();            // sub_140518fa0
     SKD_METHOD long long LeaveMapMode();                // sub_140519530
     SKD_METHOD long long LoadMapData();                 // sub_1405196a0
     SKD_METHOD long long PropagateFlagToChildren(unsigned char flag /* src: GUESS (medium) */);                    // sub_140519810

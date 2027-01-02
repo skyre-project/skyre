@@ -4,6 +4,8 @@
 // Types 6..8 are invoked through the resolver object (vfunc +0x58) with a nesting guard (u16 depth at ctx+0x184);
 // type 0xB is unwrapped through sub_140d0d4c0; others go through the plain copy sub_140d0b700.
 #include "types/GRefCountBaseGC_323.h"
+#include "types/GASStringNode.h"
+#include "types/GASObject.h"
 #include "types/GASEnvironment.h"
 
 namespace {
@@ -43,23 +45,6 @@ struct Struct_140d0e690_v18 {
 static_assert(sizeof(Struct_140d0e690_v18) == 0x14, "Struct_140d0e690_v18 layout");
 }
 
-namespace {
-// Struct_140d0e690_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0e690_v23 {
-    unsigned char _pad_0[0x20];
-    char* objectInterfaceVtable;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0e690_v23) == 0x28, "Struct_140d0e690_v23 layout");
-}
-
-namespace {
-// Struct_140d0e690_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d0e690_v7 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0e690_v7) == 0x14, "Struct_140d0e690_v7 layout");
-}
 typedef unsigned long long u64;
 typedef unsigned int u32;
 
@@ -111,13 +96,13 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
     if ((unsigned char)(t - 6) > 2) {
         if (t == 0xB) {
             GASValue_ResolveFunctionName(self, &P, hint);
-            Struct_140d0e690_v7* stringNode = (Struct_140d0e690_v7*)P.a;
+            GASStringNode* stringNode = (GASStringNode*)P.a;
             if (stringNode) {
                 environment->type = 8;
                 environment->flag = 0;
                 environment->a = (char*)stringNode;
-                ++stringNode->refCount;
-                stringNode->refCount &= 0x8FFFFFFFu;
+                ++stringNode->RefCount;
+                (*(unsigned int*)&stringNode->RefCount) &= 0x8FFFFFFFu;
                 char* localFrame = P.b;
                 environment->b = 0;
                 if (localFrame)
@@ -212,9 +197,9 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
 
     if (self->type != 7) {
         if (self->type == 6) {
-            Struct_140d0e690_v23* typeNode = (Struct_140d0e690_v23*)self->a;
+            GASObject* typeNode = (GASObject*)self->a;
             if (typeNode) {
-                char* str = (*(char* (**)(char*, char*))(typeNode->objectInterfaceVtable + 8))((char*)&typeNode->objectInterfaceVtable, (char*)hint);
+                char* str = (*(char* (**)(char*, char*))((char *)typeNode->objectInterfaceVtable + 8))((char*)&typeNode->objectInterfaceVtable, (char*)hint);
                 if (str) {
                     Struct_140d0e690_v25* stringNode = (Struct_140d0e690_v25*)GASStringManager_CreateStringNode_09c80(((Struct_140d0e690_unkF0*)(*(int64_t*)&hint->StringContext_pContext))->stringManager, str);
                     bool z = (stringNode->refCount)++ == 0xFFFFFFFFu;

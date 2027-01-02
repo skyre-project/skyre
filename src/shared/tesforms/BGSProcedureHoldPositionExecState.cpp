@@ -9,6 +9,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
 
 // Opaque_140474240_childKey: an object the code only passes on; src: SHAPE (class not known)
@@ -20,34 +21,12 @@ struct Opaque_140474240_mgr;
 // Opaque_140474300_manager: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474300_manager;
 
-namespace {
-// Struct_140474400_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140474400_mgr {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    unsigned long long bucketBase;  // 1A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140474400_mgr) == 0x1A8, "Struct_140474400_mgr layout");
-}
 
-namespace {
-// Struct_140474400_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140474400_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long creator;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140474400_node) == 0x18, "Struct_140474400_node layout");
-}
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* BSTSingletonImplicit_QInstance(void) throw(...);  // 140449860
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey) throw(...);  // 140461a70
 extern "C" char DAT_1418c7650[];
 extern "C" char DAT_1418c6910[];
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
 struct Guard {
@@ -60,7 +39,7 @@ struct Guard {
 
 
 // sub_140458df0  name: BGSProcedureHoldPositionExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureHoldPositionExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureHoldPositionExecState)
-// sub_140458df0: call sub_140474240; if (a2 & 1) call sub_1415a743c(a1, 0x10); return a1.
+// sub_140458df0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureHoldPositionExecState* BGSProcedureHoldPositionExecState::DeletingDtor(unsigned int releaseStorage /* src: GUESS (medium) */) {
     SKD_FN(140458df0);
     this->Destruct();
@@ -138,26 +117,7 @@ void BGSProcedureHoldPositionExecState::LoadGame(BGSLoadGameBuffer* buffer /* sr
         IAIWorldLocation* handler = 0;  // src: GUESS (medium) result stored into this->holdLocation
         guard.key = 0;
         buffer->LoadStringA_140637c30(&guard.key);
-        Struct_140474400_mgr* mgr = (Struct_140474400_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) hash table owner
-        BSCRC32_CRC_8Bytes(&hash, guard.key);
-        unsigned long long bucketBase = mgr->bucketBase;  // src: GUESS (medium) bucket array
-        if (bucketBase) {
-            // bucket count is a power of two, so the hash is masked with (count - 1)
-            Struct_140474400_node* node = (Struct_140474400_node*)(bucketBase + 0x18ULL * (unsigned long long)(hash & (mgr->capacity - 1)));  // src: GUESS (medium) bucket head
-            if (node->next) {
-                while (node->key != guard.key) {
-                    node = (Struct_140474400_node*)node->next;
-                    if ((unsigned long long*)node == (unsigned long long*)mgr->sentinel)
-                        goto LABEL_9;
-                }
-                {
-                    BSTDerivedCreator* entry = (BSTDerivedCreator*)node->creator;  // src: GUESS (low) matching entry
-                    if (entry)
-                        handler = (IAIWorldLocation*)entry->CreateImpl();
-                }
-            }
-        }
-    LABEL_9:
+        handler = creator_managers::MakeFrom<IAIWorldLocation, 16>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&guard.key);
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)handler)->LoadGame)(handler, buffer);
         this->holdLocation = handler;
     }

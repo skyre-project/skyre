@@ -2,6 +2,7 @@
 // Layout: types/PeakValueModifierEffect.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with PeakValueModifierEffect.cpp.
 #include "types/PeakValueModifierEffect.h"
+#include "types/_nested.h"
 #include "types/MagicTarget.h"
 #include "types/ActiveEffect.h"
 #include "types/EffectSetting.h"
@@ -19,14 +20,6 @@ static_assert(sizeof(Struct_1405da420_bestEffect) == 0xA0, "Struct_1405da420_bes
 }
 extern "C" unsigned long long EffectSetting_GetAssociatedKeyword(void* a);  // 14014b4f0
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
-namespace {
-// Struct_1405da420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405da420_node {
-    void* effect;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405da420_node) == 0x10, "Struct_1405da420_node layout");
-}
 struct Effect;
 extern "C" void ActiveEffect_UpdateEffect(void* self, float delta);  // 1405bcde0
 namespace {
@@ -61,13 +54,13 @@ void PeakValueModifierEffect::FindAndLinkPeakEffect() {
         return;
     Struct_1405da420_bestEffect* bestEffect = 0;  // src: GUESS (medium) best-scoring entry so far
     ActiveEffect* fallbackEffect = 0;  // src: GUESS (medium) entry carrying flag 0x400
-    Struct_1405da420_node* node = (Struct_1405da420_node*)target->GetActiveEffectList();  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)target->GetActiveEffectList();  // src: GUESS (medium)
     if (!node)
         goto L17;
     do {
-        if (!node->effect)
+        if (!node->item)
             break;
-        ActiveEffect* candidate = (ActiveEffect*)((((EffectSetting*)(ActiveEffect_QEffectSetting((ActiveEffect*)node->effect)))->data.archetype == 0x22) ? (char*)node->effect : 0);  // src: GUESS (medium)
+        ActiveEffect* candidate = (ActiveEffect*)((((EffectSetting*)(ActiveEffect_QEffectSetting((ActiveEffect*)node->item)))->data.archetype == 0x22) ? (char*)node->item : 0);  // src: GUESS (medium)
         if (this->IsPeakValueMatch((PeakValueModifierEffect*)candidate)) {
             float candidateMag = absf_(candidate->GetMagnitude());  // src: GUESS (medium)
             float compareMag = absf_(this->GetMagnitude());  // src: GUESS (medium)
@@ -78,7 +71,7 @@ void PeakValueModifierEffect::FindAndLinkPeakEffect() {
             if (candidate->flags & 0x400)
                 fallbackEffect = candidate;
         }
-        node = (Struct_1405da420_node*)node->next;
+        node = node->next;
     } while (node);
     if (bestEffect) {
         ActiveEffect* prevNext = (ActiveEffect*)bestEffect->next;  // src: GUESS (medium) relink previous next

@@ -188,11 +188,6 @@ static_assert(sizeof(Struct_140eb8aa0_entry) == 0x10, "Struct_140eb8aa0_entry la
 }
 struct Opaque_140eb92d0_primaryBuffer;
 struct Opaque_140eb92d0_secondaryBuffer;
-#define MM_FREE(p) \
-    try { \
-        \
-        MemoryManager::Instance().Deallocate((p), 0); \
-    } catch (...) { throw; }
 namespace {
 // Struct_140eb9500_unk1B8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb9500_unk1B8_el {
@@ -478,11 +473,11 @@ void Archive::DeleteDirectoryStringArray() {
     }
     Opaque_140eb92d0_primaryBuffer* primaryBuffer = (Opaque_140eb92d0_primaryBuffer*)(*(void**)&this->directoryStringArray);  // src: GUESS (medium) (first block at +0x210)
     if (primaryBuffer) {
-        MM_FREE(primaryBuffer)
+        FreeGameBlock(primaryBuffer);
     }
     Opaque_140eb92d0_secondaryBuffer* secondaryBuffer = (Opaque_140eb92d0_secondaryBuffer*)(*(void**)&this->directoryStringOffsets);  // src: GUESS (medium) (second block at +0x218)
     if (secondaryBuffer) {
-        MM_FREE(secondaryBuffer)
+        FreeGameBlock(secondaryBuffer);
     }
     this->directoryStringArray = 0;
     this->directoryStringOffsets = 0;
@@ -501,16 +496,16 @@ void Archive::DeleteFilenameStringArray(bool keepList /* src: GUESS (medium) */)
     }
     void* block = (void*)this->fileNameStringArray;  // src: GUESS (medium) (owned allocation at +0x220)
     if (block) {
-        MM_FREE(block)
+        FreeGameBlock(block);
     }
     this->fileNameStringArray = 0;
     if (this->fileNameStringOffsets && !keepList) {
         for (unsigned i = 0; i < this->directories; i++) {  // src: GUESS (high) (loop index over list count)
             void* entry = ((void**)this->fileNameStringOffsets)[i];  // src: GUESS (high) (element of pointer list)
-            MM_FREE(entry)
+            FreeGameBlock(entry);
         }
         void* list = (void*)this->fileNameStringOffsets;  // src: GUESS (high) (list storage itself)
-        MM_FREE(list)
+        FreeGameBlock(list);
         this->fileNameStringOffsets = 0;
     }
     ((char*)this)[0x208] &= 0xDF;

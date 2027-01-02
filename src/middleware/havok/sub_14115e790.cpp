@@ -1,5 +1,6 @@
 // name: ClearAlignedBlock128  // src: GUESS (confidence: low) (no symbol; a 128-byte block zeroed with aligned SSE stores, called on two bounds blocks in middleware/havok/sub_14115e7c0)
 // sub_14115e790: sets the 128 bytes at the pointer to zero, as eight aligned 16-byte stores.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 
 #include <xmmintrin.h>
 

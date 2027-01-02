@@ -48,7 +48,7 @@ extern "C" void sub_14061f5a0(volatile long** texSlot /* src: GUESS (medium) */,
     NiSourceTexture* texture = NiSourceTexture_Create_f3b40(strHandle);  // src: GUESS (medium)
     BSFixedString_Release(&nameStr);
     Wrapper* wrapper = (Wrapper*)BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, width, height, (void*)scratch.v, 0, 0x1c, 0);  // src: GUESS (medium)
-    texture->rendererTexture = wrapper;
+    texture->rendererTexture = (BSGraphics__Texture*)wrapper;
     NiRefObject* oldTex = (NiRefObject*)*texSlot;  // src: GUESS (medium)
     if ((volatile long*)oldTex != (volatile long*)texture) {
         _InterlockedIncrement((volatile long*)&texture->_refCount);

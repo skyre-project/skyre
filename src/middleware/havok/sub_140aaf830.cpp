@@ -1,3 +1,4 @@
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "global_names.h"
 // name: hkOstream::operator<<(hkStringBuf const &)  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 1.000; declared hkOstream & hkOstream::operator<<(hkStringBuf const &))
 // sub_140aaf830: virtual write of a string (or "(null)") through vtable slot 4 of the object at p1.

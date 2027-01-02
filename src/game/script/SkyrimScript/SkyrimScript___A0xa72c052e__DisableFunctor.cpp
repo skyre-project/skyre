@@ -33,16 +33,6 @@ struct Struct_140a42cb0_newPtr {
 static_assert(sizeof(Struct_140a42cb0_newPtr) == 0xC, "Struct_140a42cb0_newPtr layout");
 }
 
-namespace {
-// Struct_140a42cb0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a42cb0_oldPtr {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a42cb0_oldPtr) == 0x10, "Struct_140a42cb0_oldPtr layout");
-}
-
 // Opaque_140a42aa0_srcBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a42aa0_srcBuf;
 
@@ -163,14 +153,14 @@ unsigned int SkyrimScript___A0xa72c052e__DisableFunctor::UpdateDebugInterfaceSta
     if (mode < 3)
         state = state != 0 ? 3 : 0;
     this->flags = state;
-    Struct_140a42cb0_oldPtr* oldPtr = (Struct_140a42cb0_oldPtr*)this->vm;  // src: GUESS (medium) refcounted pointer being replaced
+    BSScript__IVirtualMachine* oldPtr = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) refcounted pointer being replaced
     BSScript__IVirtualMachine* newPtr = GameVM_pInstance->impl;  // src: GUESS (medium) new pointer from the VM debug interface
     if ((char*)newPtr == (char*)oldPtr)
         goto done;
     if (newPtr)
         _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
     this->vm = newPtr;
-    if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1) {
+    if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1) {
         ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
         this->startTime = (appTimer);
         return (unsigned int)(unsigned char)(ok);
@@ -181,7 +171,6 @@ done:
 }
 
 // sub_140a50510  name: SkyrimScript::`anonymous namespace'::DisableFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-// Release refcounted member at +0x20, base dtor sub_1409b2650, conditional free (size 0x28) when flag bit0 set; returns this.
 // body: MUDCRAB (leaves/BaseSmartPtrDeletingDtor.cpp)
 SkyrimScript___A0xa72c052e__DisableFunctor* SkyrimScript___A0xa72c052e__DisableFunctor::Destruct_140a50510(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a50510);

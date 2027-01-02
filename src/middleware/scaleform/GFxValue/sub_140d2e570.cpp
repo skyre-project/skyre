@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d2e570: tag-dispatched resolve of a value into a record's slot at +0xE8/+0xF8, then stack pop.
 #include "types/GASEnvironment.h"
+#include "types/GASStringNode.h"
 #include "types/GFxASCharacter.h"
 #include "types/Struct_140d2e570.h"
 #include "types/GASExecutionContext.h"
-
-namespace {
-// Struct_140d2e570_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d2e570_unk08 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140d2e570_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -21,15 +14,6 @@ struct Struct_140d2e570_v17 {
     long long stringNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2e570_v17) == 0x10, "Struct_140d2e570_v17 layout");
-}
-
-namespace {
-// Struct_140d2e570_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d2e570_unk00 {
-    unsigned char _pad_0[0x10];
-    char* stackTop;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d2e570_unk00) == 0x18, "Struct_140d2e570_unk00 layout");
 }
 
 namespace {
@@ -83,7 +67,7 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
             GASValue_DropRefs((unsigned char*)topVal);
         topVal[0] = 5;
         ((Struct_140d2e570_v17*)topVal)->stringNode = *targetText;
-        ++((Struct_140d2e570_unk08*)(((Struct_140d2e570_v17*)topVal)->stringNode))->refCount;
+        ++((GASStringNode*)(((Struct_140d2e570_v17*)topVal)->stringNode))->RefCount;
         targetNode = varname;
         if (--targetNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)targetNode);
@@ -112,7 +96,7 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
             GASValue_dtor((char*)presult);
         }
     } else if (ch == 7) {
-        unk08 = GASValue_ToASCharacter(((Struct_140d2e570_unk00*)self->environment)->stackTop, self->environment);
+        unk08 = GASValue_ToASCharacter((char *)((GASEnvironment*)self->environment)->Stack, self->environment);
         ppnewTarget = unk08;
         goto L19;
     }
@@ -131,7 +115,7 @@ L19:
     environment->StringContext_SWFVersion = GFxCharacter_GetVersion(unkE8);
     {
         GASEnvironment* currentEnvironment = (GASEnvironment*)self->environment;
-        GASValue_dtor(((Struct_140d2e570_unk00*)self->environment)->stackTop);
+        GASValue_dtor((char *)((GASEnvironment*)self->environment)->Stack);
         *(long long*)&currentEnvironment->Stack -= 0x20;
         if ((unsigned long long)(void*)currentEnvironment->Stack < (uint64_t)currentEnvironment->Stack_pPageStart)
             GASPagedStack_GASValue_32_PopPage((long long*)&(void*)currentEnvironment->Stack);

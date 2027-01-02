@@ -1,6 +1,8 @@
 // name: hkpMoppBvTreeShape::castRayImpl  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x8 of hkpShape; Havok's name for it; CommonLib: CastRayImpl)
 // sub_140b413f0: TLS-traced wrapper (TtrcMopp entry/exit tags) around sub_140b91060; returns a2.
 #include "types/hkpMoppBvTreeShape.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "array_element.h"
@@ -38,28 +40,6 @@ static_assert(sizeof(Struct_140b413f0_a4_2) == 0x28, "Struct_140b413f0_a4_2 layo
 }
 
 namespace {
-// Struct_140b413f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b413f0_cur {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b413f0_cur) == 0x18, "Struct_140b413f0_cur layout");
-}
-
-namespace {
-// Struct_140b413f0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b413f0_cur2 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b413f0_cur2) == 0x18, "Struct_140b413f0_cur2 layout");
-}
-
-namespace {
 // Struct_140b413f0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b413f0_v13 {
     unsigned char _pad_0[0x20];
@@ -78,28 +58,6 @@ struct Struct_140b413f0_a4 {
 static_assert(sizeof(Struct_140b413f0_a4) == 0x48, "Struct_140b413f0_a4 layout");
 }
 
-namespace {
-// Struct_140b413f0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b413f0_tls {
-    unsigned char _pad_0[0x8];
-    void* current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b413f0_tls) == 0x20, "Struct_140b413f0_tls layout");
-}
-
-namespace {
-// Struct_140b413f0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b413f0_tls2 {
-    unsigned char _pad_0[0x8];
-    void* current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b413f0_tls2) == 0x20, "Struct_140b413f0_tls2 layout");
-}
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419eb1b0[];
@@ -109,13 +67,13 @@ extern "C" void hkpMoppLongRayVirtualMachine_queryLongRay(void*, void*, void*, v
 struct Opaque_140b413f0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char* sub_140b413f0(hkpMoppBvTreeShape* self, char* hitFlag /* src: GUESS (low) */, Opaque_140b413f0_a3* a3, Struct_140b413f0_a4* rayCtx /* src: GUESS (low) */) {
-    Struct_140b413f0_tls* tls = (Struct_140b413f0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b413f0_cur* cur = (Struct_140b413f0_cur*)tls->current;
-    if ((char*)cur < (char*)tls->end) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((char*)cur < (char*)tls->capacityMinusPadding) {
         *(const void**)&cur->name = str_TtrcMopp;
         unsigned long long t = __rdtsc();
-        cur->timestamp = (unsigned)t;
-        tls->current = (char*)&cur->next;
+        cur->timeStamp = (unsigned)t;
+        tls->end = (char*)&cur->next;
     }
     ++rayCtx->shapeKeyIndex;
     int moppSize = (int)self->moppDataSize;
@@ -138,13 +96,13 @@ extern "C" char* sub_140b413f0(hkpMoppBvTreeShape* self, char* hitFlag /* src: G
     --rayCtx->shapeKeyIndex;
     if (*hitFlag)
         *ARRAY_ELEMENT(int, (((Struct_140b413f0_a4_2*)rayCtx)->shapeKeys), (rayCtx->shapeKeyIndex)) = 0;
-    Struct_140b413f0_tls2* tls2 = (Struct_140b413f0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b413f0_cur2* cur2 = (Struct_140b413f0_cur2*)tls2->current;
-    if ((char*)cur2 < (char*)tls2->end) {
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((char*)cur2 < (char*)tls2->capacityMinusPadding) {
         *(const void**)&cur2->name = str_Et;
         unsigned long long t2 = __rdtsc();
-        cur2->timestamp = (unsigned)t2;
-        tls2->current = (char*)&cur2->next;
+        cur2->timeStamp = (unsigned)t2;
+        tls2->end = (char*)&cur2->next;
     }
     return hitFlag;
 }

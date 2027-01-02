@@ -10,13 +10,13 @@ extern "C" long long* BSSimpleList_SpellItem_dtor(LevSpellEntryNode* self, unsig
 // clear +0, and free the 0x10-byte block when bit 0 of flags is set. Returns this.
 long long* LevSpellEntryNode::dtor(unsigned flags) {
     SKD_FN(140273280);
-    long long n = this->next;
+    long long n = (long long)this->next;
     while (n != 0) {
         long long* pn = (long long*)(n + 8);
         n = *pn;
         *pn = 0;
-        if ((long long)this->next != 0) BSSimpleList_SpellItem_dtor((LevSpellEntryNode*)this->next, 1);
-        this->next = n;
+        if ((long long)this->next != 0) BSSimpleList_SpellItem_dtor(this->next, 1);
+        this->next = (LevSpellEntryNode*)n;
     }
     this->item = 0;
     if (flags & 1) operator_delete_sized(this, 0x10);

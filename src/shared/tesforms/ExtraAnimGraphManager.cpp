@@ -2,29 +2,13 @@
 // Layout: types/ExtraAnimGraphManager.h
 #include "polymorphic_object.h"
 #include "types/BSAnimationGraphManager.h"
+#include "engine_views.h"
 #include "types/ExtraAnimGraphManager.h"
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
 #include <stdint.h>
 
-namespace {
-// Struct_140180430_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140180430_src {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140180460_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140180460_oldObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140180460_oldObj) == 0x10, "Struct_140180460_oldObj layout");
-}
 extern "C" char vtbl_1417ed230[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
@@ -43,7 +27,7 @@ ExtraAnimGraphManager* ExtraAnimGraphManager::Construct(void** src /* src: GUESS
     *(void**)this = vtbl_1417ed230;
     *(char**)&this->animGraphMgr = (char*)*src;
     if ((*src))
-        _InterlockedIncrement((volatile long*)&((Struct_140180430_src*)(*src))->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*src))->refCount)[0]);
     return this;  // src: GUESS (low)
 }
 
@@ -52,7 +36,7 @@ ExtraAnimGraphManager* ExtraAnimGraphManager::Construct(void** src /* src: GUESS
 bool ExtraAnimGraphManager::QAnimationGraphManager(void** arReturnedAnimGraphMgr /* name src: FO4_PDB */) {
     SKD_FN(140180460);
     BSAnimationGraphManager* newObj = this->animGraphMgr;  // src: GUESS (medium)
-    Struct_140180460_oldObj* oldObj = (Struct_140180460_oldObj*)*arReturnedAnimGraphMgr;  // src: GUESS (medium)
+    CountedObject* oldObj = (CountedObject*)*arReturnedAnimGraphMgr;  // src: GUESS (medium)
     if ((char*)newObj != (char*)oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);

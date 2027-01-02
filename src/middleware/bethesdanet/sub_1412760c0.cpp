@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <new>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1412760c0_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -25,17 +26,6 @@ struct Struct_1412760c0_a1 {
     unsigned char _pad_164[0x4];
 };
 static_assert(sizeof(Struct_1412760c0_a1) == 0x168, "Struct_1412760c0_a1 layout");
-}
-
-namespace {
-// Struct_1412760c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412760c0_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412760c0_a2) == 0x18, "Struct_1412760c0_a2 layout");
 }
 
 namespace {
@@ -81,7 +71,7 @@ struct FunctorGuard {
 };
 }
 
-extern "C" char* sub_1412760c0(Struct_1412760c0_a1* source /* src: GUESS (medium) */, Struct_1412760c0_a2* dest /* src: GUESS (medium) */) {
+extern "C" char* sub_1412760c0(Struct_1412760c0_a1* source /* src: GUESS (medium) */, clib::BSTArray<void>* dest /* src: GUESS (medium) */) {
     Struct_1412760c0_cur* cur = (Struct_1412760c0_cur*)(source->count ? source->entries : 0);
     char* end;
     while (true) {
@@ -93,7 +83,7 @@ extern "C" char* sub_1412760c0(Struct_1412760c0_a1* source /* src: GUESS (medium
         unsigned int idx;
         {
             FunctorGuard fg(((char*)dest));
-            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->count, &fg.f, dest->capacity, 0x40);
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->size, &fg.f, dest->capacity, 0x40);
         }
         if (idx != 0xFFFFFFFFu) {
             Struct_1412760c0_dst* dst = (Struct_1412760c0_dst*)(*(char**)dest + ((unsigned long long)idx << 6));

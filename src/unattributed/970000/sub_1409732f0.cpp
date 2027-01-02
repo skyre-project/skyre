@@ -1,19 +1,10 @@
 // name: AppendElementCopy  // src: GUESS (confidence: low) (appends a 0x28-byte element via ReserveSlot, deep-copies a nested 0x138-byte array, then copies trai)
 // sub_1409732f0: appends a 0x28-byte element (with nested BSTArray of 0x138-byte items) to a BSTArray
 #include <stdint.h>
+#include "types/_nested.h"
 #include <stddef.h>
 #include <string.h>
 #include <new>
-
-namespace {
-// Struct_1409732f0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409732f0_inner {
-    unsigned char _pad_0[0x8];
-    unsigned char capacity[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409732f0_inner) == 0x18, "Struct_1409732f0_inner layout");
-}
 
 struct IAllocatorFunctor;
 
@@ -70,12 +61,12 @@ extern "C" unsigned int sub_1409732f0(OuterArray* arr /* src: GUESS (medium) */,
     if (idx != 0xFFFFFFFFu) {
         OuterElem* dst = &arr->data[idx];  // src: GUESS (medium) new element slot
         dst->f0 = src->f0;
-        Struct_1409732f0_inner* inner = (Struct_1409732f0_inner*)(&dst->data);  // src: GUESS (medium) nested array header
+        clib::BSTArray<void>* inner = (clib::BSTArray<void>*)(&dst->data);  // src: GUESS (medium) nested array header
         BSTArrayHeapAllocator_ctor(inner);
-        BSTArrayBase_ctor(&inner->count);
+        BSTArrayBase_ctor(&inner->size);
         {
             FunctorScope reserveFunctor(((char*)inner));  // src: GUESS (medium) allocator scope for nested reserve
-            BSTArrayBase_InitialReserve(&inner->count, &reserveFunctor, src->size, 0x138);
+            BSTArrayBase_InitialReserve(&inner->size, &reserveFunctor, src->size, 0x138);
         }
         uint32_t count = src->size;  // src: GUESS (medium) number of source items
         if (count != 0) {
@@ -87,7 +78,7 @@ extern "C" unsigned int sub_1409732f0(OuterArray* arr /* src: GUESS (medium) */,
                     {
                         FunctorScope appendFunctor(((char*)inner));  // src: GUESS (medium) allocator scope for nested append
                         innerIdx = BSTArrayBase_AddUninitialized(
-                            &inner->count,
+                            &inner->size,
                             &appendFunctor,
                             *(unsigned int*)&inner->capacity,
                             0x138);

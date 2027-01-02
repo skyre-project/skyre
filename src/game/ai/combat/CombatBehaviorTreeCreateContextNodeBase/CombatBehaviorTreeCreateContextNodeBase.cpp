@@ -2,6 +2,10 @@
 // Layout: types/CombatBehaviorTreeCreateContextNodeBase.h
 #include "static_fixed_name.h"
 #include "types/CombatTrackTargetAimController.h"
+#include "engine_views.h"
+#include "types/CombatBlackboard.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
 #include "types/CombatTargetSaveRecord.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1408d8b00.h"
@@ -74,75 +78,12 @@ static_assert(sizeof(Struct_14055ee10_PairPopGuard_base) == 0x20, "Struct_14055e
 }
 
 namespace {
-// Struct_140879330_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140879330_unk20 {
-    unsigned char _pad_0[0x18];
-    char* blackboard;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140879330_unk20) == 0x20, "Struct_140879330_unk20 layout");
-}
-
-namespace {
-// Struct_14087cbe0_refHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14087cbe0_refHeader {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14087cbe0_refHeader) == 0x10, "Struct_14087cbe0_refHeader layout");
-}
-
-namespace {
-// Struct_140881ca0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140881ca0_self {
-    unsigned char _pad_0[0x128];
-    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_140881ca0_self) == 0x130, "Struct_140881ca0_self layout");
-}
-
-namespace {
-// Struct_1408ba9e0_refOld: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ba9e0_refOld {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ba9e0_refOld) == 0x10, "Struct_1408ba9e0_refOld layout");
-}
-
-namespace {
 // Struct_14055f9e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055f9e0_unk00 {
     unsigned char _pad_0[0x10];
     void* weapon;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055f9e0_unk00) == 0x18, "Struct_14055f9e0_unk00 layout");
-}
-
-namespace {
-// Struct_14055f9e0_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14055f9e0_buffer {
-    unsigned char _pad_0[0x128];
-    unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14055f9e0_buffer) == 0x130, "Struct_14055f9e0_buffer layout");
-}
-
-namespace {
-// Struct_140879330_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140879330_unk158 {
-    unsigned char _pad_0[0x20];
-    char* unk20;  // 20
-};
-static_assert(sizeof(Struct_140879330_unk158) == 0x28, "Struct_140879330_unk158 layout");
-}
-
-namespace {
-// Struct_140879f60_subobj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140879f60_subobj {
-    unsigned char _pad_0[0x18];
-    unsigned char secondaryItem[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140879f60_subobj) == 0x20, "Struct_140879f60_subobj layout");
 }
 
 namespace {
@@ -282,15 +223,6 @@ static_assert(sizeof(Struct_1408a75f0_p3) == 0x8, "Struct_1408a75f0_p3 layout");
 }
 
 namespace {
-// Struct_1408a75f0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408a75f0_tls {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408a75f0_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408a75f0_tls) == 0x6A8, "Struct_1408a75f0_tls layout");
-}
-
-namespace {
 // Struct_1408ba9e0_node_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408ba9e0_node::unk18; class not known)
 struct Struct_1408ba9e0_node_unk18 {
     unsigned char _pad_0[0x28];
@@ -367,34 +299,6 @@ struct Struct_140879330_node {
     void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140879330_node) == 0x18, "Struct_140879330_node layout");
-}
-
-namespace {
-// Struct_140879330_slotMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140879330_slotMap {
-    unsigned char _pad_0[0x8];
-    unsigned char keyMap[0x4];           // 08  src: GUESS (medium)
-    unsigned int mapCapacity;                 // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    long long sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    long long buckets;                    // 28  src: GUESS (low)
-    void* storage;                        // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140879330_slotMap) == 0x38, "Struct_140879330_slotMap layout");
-}
-
-namespace {
-// Struct_140879330_tlsState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140879330_tlsState {
-    unsigned char _pad_0[0x138];
-    long long currentNode;                   // 138  src: GUESS (medium)
-    long long previousNode;                   // 140  src: GUESS (low)
-    unsigned int status;                // 148  src: GUESS (medium)
-    unsigned char _pad_14C[0xC];
-    Struct_140879330_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140879330_tlsState) == 0x160, "Struct_140879330_tlsState layout");
 }
 
 namespace {
@@ -638,7 +542,7 @@ union OW_1408d7610 {
 extern "C" char DAT_1420dba38[];
 
 // sub_14055ee10  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextRanged>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_14055ee10: calls sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) releases self via sub_1415a743c(self, 0x28); returns self.
+// sub_14055ee10: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextRanged(unsigned int flag) {
     SKD_FN(14055ee10);
     this->Destruct();
@@ -716,12 +620,12 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextRa
     if (slotPtr->taggedObj)
         ((Struct_14055f9e0_unk00*)slotPtr->taggedObj)->weapon = castResult;
 
-    state = _mm_loadu_si128((const __m128i*)((Struct_14055f9e0_buffer*)buffer)->currentNodeRef);
+    state = _mm_loadu_si128((const __m128i*)&((CombatBehaviorThread*)buffer)->currentContextPtr);
     result = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(buffer, (void**)&reserved, 16);
     if (result->stack)
         dst = *(char**)result->stack + result->pos;
     _mm_storeu_si128((__m128i*)dst, state);
-    _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)buffer)->currentNodeRef, slot);
+    _mm_storeu_si128((__m128i*)&((CombatBehaviorThread*)buffer)->currentContextPtr, slot);
     return (void**)result;
 }
 
@@ -738,7 +642,7 @@ unsigned long long CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1405
 }
 
 // sub_1408789c0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextAcquireWeapon>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408789c0: call body dtor sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) free self via sub_1415a743c(self, 0x28); return self.
+// sub_1408789c0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextAcquireWeapon(unsigned int flags) {
     SKD_FN(1408789c0);
     this->Destruct();
@@ -759,19 +663,19 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
     char* base = stack->stack.buffer;  // src: GUESS (medium) (buffer base)
     __m128i saved = _mm_loadu_si128((__m128i*)(base + top));  // src: GUESS (medium) (record copied before reuse)
     stack->stack.size = top;
-    Struct_140879330_tlsState* tlsState = (Struct_140879330_tlsState*)*(char**)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium) (per-thread state from TLS slot)
-    if (tlsState->previousNode != tlsState->currentNode) {
+    CombatBehaviorThread* tlsState = (CombatBehaviorThread*)*(char**)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium) (per-thread state from TLS slot)
+    if ((long long)tlsState->previousNode != (long long)tlsState->currentNode) {
         float alpha = (tlsState->status == 1) ? fCombatAcquireWeaponSearchFailedDelay : fCombatAcquireWeaponSearchSuccessDelay;  // src: GUESS (low) (selected by mode flag)
-        Struct_140879330_slotMap* slotMap = (Struct_140879330_slotMap*)((Struct_140879330_unk20*)tlsState->behaviorController->unk20)->blackboard;  // src: GUESS (medium) (hash map of slots)
+        CombatBlackboard* slotMap = tlsState->controller->combatController->blackboard;  // src: GUESS (medium) (hash map of slots)
         float baseWeight = AITimer_fTimer;  // src: GUESS (low) (default value written to slot)
         unsigned hash;  // src: GUESS (medium) (hash of key)
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimer);
         unsigned offset;  // src: GUESS (medium) (storage offset of slot)
         Struct_140879330_node* node = nullptr;  // src: GUESS (medium) (bucket chain cursor)
         bool found = false;  // src: GUESS (high) (lookup hit flag)
-        long long buckets = slotMap->buckets;  // src: GUESS (medium) (bucket array)
+        long long buckets = (long long)slotMap->map.entries;  // src: GUESS (medium) (bucket array)
         if (buckets) {
-            node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->mapCapacity - 1))];
+            node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->map.capacity - 1))];
             while (node->next != nullptr) {
                 if ((char*)node->key == g_CombatBlackboardKey_AITimer) {
                     offset = node->offset;
@@ -779,22 +683,22 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
                     break;
                 }
                 node = (Struct_140879330_node*)node->next;
-                if ((long long)node == slotMap->sentinel) break;
+                if ((long long)node == (long long)slotMap->map.sentinel) break;
             }
         }
         if (!found) {
             unsigned newOffset;  // src: GUESS (medium) (offset returned by allocator)
             clib::CombatBehaviorStack__ObjectPtr outRecord;  // src: GUESS (medium) (out buffer for sub_14055f110) [retyped outRecord -> clib::CombatBehaviorStack__ObjectPtr: GUESS (confidence: low), read off the code]
-            ByteBuffer_ReserveAdvance(&slotMap->storage, (void**)&outRecord, 8);  // sub_14055f110 writes {ptr; u32 @+8} (0xc)
+            ByteBuffer_ReserveAdvance(&slotMap->stackBuffer, (void**)&outRecord, 8);  // sub_14055f110 writes {ptr; u32 @+8} (0xc)
             newOffset = outRecord.pos;  // retail reads the offset the callee stores at +8
             offset = newOffset;
-            *(long long*)((char*)slotMap->storage + newOffset) = 0;
+            *(long long*)((char*)slotMap->stackBuffer + newOffset) = 0;
             unsigned insertIdx = offset;  // src: GUESS (low) (index passed to insert)
             void* insertKey[2];  // src: GUESS (medium) (key pair for BSTHashMap::Insert)
             insertKey[0] = g_CombatBlackboardKey_AITimer;
-            BSTHashMap_Insert_644c0(&slotMap->keyMap, insertKey, &insertIdx);
+            BSTHashMap_Insert_644c0(&slotMap->map, insertKey, &insertIdx);
         }
-        char* storage = (char*)slotMap->storage;  // src: GUESS (medium) (slot value storage)
+        char* storage = (char*)slotMap->stackBuffer;  // src: GUESS (medium) (slot value storage)
         *(float*)(storage + offset) = baseWeight;
         ((Struct_140879330_storage*)((char*)storage + offset))->timerDuration = alpha;
         top = stack->stack.size;
@@ -853,12 +757,12 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextAc
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, 0xFFFFFFFF) == 1)
             oldObj->DeleteThis();
     }
-    savedSlot = *(OW*)((Struct_14055f9e0_buffer*)record)->currentNodeRef;
+    savedSlot = *(OW*)&((CombatBehaviorThread*)record)->currentContextPtr;
     slot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(record, (void**)outBuf, 0x10);  // src: GUESS (low)
     if (slot->stack)
-        slotData = (char*)(*(unsigned long long*)slot->stack + (unsigned)slot->pos);
+        slotData = (char*)(*(unsigned long long*)slot->stack + slot->pos);
     *(OW*)slotData = savedSlot;
-    *(OW*)((Struct_14055f9e0_buffer*)record)->currentNodeRef = recHdr;
+    *(OW*)&((CombatBehaviorThread*)record)->currentContextPtr = recHdr;
     return (void**)slot;  // src: GUESS (low)
 }
 
@@ -871,7 +775,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_140879f60* owner /
     CombatTargetSaveRecord* subobj = (CombatTargetSaveRecord*)((char*)owner->unk00 + owner->unk120);  // src: GUESS (medium) [retyped subobj -> CombatTargetSaveRecord: GUESS (confidence: medium), read off the code]
     // Serialize the CombatTarget::SaveData part, then the second block at +0x18.
     CombatBehaviorContextAcquireWeapon_SaveGame(subobj, stream);
-    CombatBehaviorContextAcquireWeapon_SaveGame(((Struct_140879f60_subobj*)subobj)->secondaryItem, stream);
+    CombatBehaviorContextAcquireWeapon_SaveGame(&subobj->unk18, stream);
     // Final reference is written via SaveObjectReference.
     CombatObject_Save(stream, (VObj*)subobj->target);
 }
@@ -895,8 +799,8 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_14087cbe0* owner 
     __m128i poppedRecord = _mm_loadu_si128((__m128i*)(ringData + tailOff));  // src: GUESS (medium) 16-byte pop
     self->tailOff = tailOff;
     unsigned int headerOff = tailOff - 0x18;  // src: GUESS (medium) header slot precedes record
-    Struct_14087cbe0_refHeader* refHeader = (Struct_14087cbe0_refHeader*)((Struct_14087cbe0_ringData*)((char*)ringData + headerOff))->refObject;  // src: GUESS (medium) refcounted header pointer
-    long long result = (unsigned int)headerOff;  // src: GUESS (low) return value when no header
+    CountedObject* refHeader = (CountedObject*)((Struct_14087cbe0_ringData*)((char*)ringData + headerOff))->refObject;  // src: GUESS (medium) refcounted header pointer
+    long long result = headerOff;  // src: GUESS (low) return value when no header
     if (refHeader) {
         // release refcount; free via vtable slot 1 when it drops to zero
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refHeader->refCount, -1);
@@ -919,18 +823,18 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorEquipCont
     *(unsigned long long*)(*(char**)obj + rec.off + 8) = 0;
     Struct_140399070* recPtr = (Struct_140399070*)(rec.p ? (char*)*rec.p + rec.off : 0);  // src: GUESS (medium)
     CombatBehaviorEquipContext_LoadGame(recPtr, src);
-    OW_14087d5e0 saved = *(OW_14087d5e0*)((Struct_14055f9e0_buffer*)obj)->currentNodeRef;  // src: GUESS (medium) block to swap in
+    OW_14087d5e0 saved = *(OW_14087d5e0*)&((CombatBehaviorThread*)obj)->currentContextPtr;  // src: GUESS (medium) block to swap in
     unsigned char resBuf[24];  // src: GUESS (low) scratch for lookup
     clib::CombatBehaviorStack__ObjectPtr* slot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance((void**)obj, (void**)resBuf, 0x10);  // src: GUESS (medium)
     if (slot->stack)
         dst = (OW_14087d5e0*)((char*)slot->stack + slot->pos);
     *dst = saved;
-    *(OW_14087d5e0*)((Struct_14055f9e0_buffer*)obj)->currentNodeRef = *(OW_14087d5e0*)&rec;
+    *(OW_14087d5e0*)&((CombatBehaviorThread*)obj)->currentContextPtr = *(OW_14087d5e0*)&rec;
     return (void**)slot;  // src: GUESS (low)
 }
 
 // sub_14087f140  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextDodgeThreat>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_14087f140: deleting-dtor wrapper; runs base dtor, then sized free (0x28) if flags&1; returns this.
+// sub_14087f140: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextDodgeThreat(unsigned int flags) {
     SKD_FN(14087f140);
     this->Destruct();
@@ -968,7 +872,7 @@ void* CombatBehaviorTreeCreateContextNodeBase::LoadGame(char* self /* src: GUESS
 }
 
 // sub_140881320  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextBlock>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// Deleting-destructor wrapper: runs base dtor sub_140875320, then frees (size 0x28) if flag bit 0 set; returns this.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextBlock(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140881320);
     this->Destruct();
@@ -1005,7 +909,7 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame(__int64 thread /* src:
     } ref;  // src: GUESS (medium)
     __m128i saved;  // src: GUESS (medium)
     char buf[24];  // src: GUESS (medium)
-    Struct_140881ca0_self* self = (Struct_140881ca0_self*)thread;
+    CombatBehaviorThread* self = (CombatBehaviorThread*)thread;
     ByteBuffer_ReserveAdvance((void**)thread, (void**)&ref, 0x48);
     unsigned off = ref.s.off;  // src: GUESS (medium)
     sub_1408b79e0(*(char**)self + off);
@@ -1024,7 +928,7 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame(__int64 thread /* src:
 }
 
 // sub_140887f20  name: CombatBehaviorTreeNodeObject1<CombatBehaviorMovementIdle,float>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject1<CombatBehaviorMovementIdle,float>::`scalar deleting destructor', tufill sim 0.74)
-// sub_140887f20: scalar deleting dtor (base dtor, then sized delete of 0x28 bytes if flags&1), returns this.
+// sub_140887f20: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::Destruct_140887f20(unsigned int flags) {
     SKD_FN(140887f20);
     this->Destruct();
@@ -1089,12 +993,12 @@ long long CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContex
         if (oldObj2 && _InterlockedExchangeAdd((volatile long*)&oldObj2->_refCount, 0xFFFFFFFF) == 1)
             oldObj2->DeleteThis();
     }
-    savedValue.x = *(__m128*)((Struct_14055f9e0_buffer*)self)->currentNodeRef;
+    savedValue.x = *(__m128*)&((CombatBehaviorThread*)self)->currentContextPtr;
     clib::CombatBehaviorStack__ObjectPtr* ret = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(self, (void**)&outBuf, 0x10);  // src: GUESS (medium)
     if (ret->stack)
         dest = (char*)(*(uintptr_t*)ret->stack) + ret->pos;
     *(__m128*)dest = savedValue.x;
-    *(__m128*)((Struct_14055f9e0_buffer*)self)->currentNodeRef = entry.x;
+    *(__m128*)&((CombatBehaviorThread*)self)->currentContextPtr = entry.x;
     return (long long)ret;
 }
 
@@ -1109,7 +1013,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_14088bf80* ctx /* 
 }
 
 // sub_140891ee0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextFindAttackLocation>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_140891ee0: run base cleanup on self; if (flags & 1), release self with size 0x28; return self.
+// sub_140891ee0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextFindAttackLocation(unsigned int flags) {
     SKD_FN(140891ee0);
     this->Destruct();
@@ -1146,7 +1050,7 @@ void* CombatBehaviorTreeCreateContextNodeBase::LoadGame(void* self /* src: GUESS
 }
 
 // sub_14089cad0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextFlankingMovement>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// Destructor body + conditional sized free (size 0x28); returns self.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextFlankingMovement(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14089cad0);
     this->Destruct();
@@ -1177,7 +1081,7 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_14089d110* stack /*
     }
     stack->stackSize -= 8;
     // Popped value is written to stack+0x128 (the stack buffer's value slot)
-    *(__m128i*)((Struct_14055f9e0_buffer*)stack)->currentNodeRef = value;
+    *(__m128i*)&((CombatBehaviorThread*)stack)->currentContextPtr = value;
     return retval;  // src: GUESS (low)
 }
 
@@ -1208,18 +1112,18 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
             oldObj->DeleteThis();
     }
 
-    savedBlock = _mm_loadu_si128((__m128i*)((Struct_14055f9e0_buffer*)slotHolder)->currentNodeRef);
+    savedBlock = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)slotHolder)->currentContextPtr);
     resolvedDst = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(slotHolder, (void**)outBuf, 0x10);  // src: GUESS (low)
     CombatBehaviorThread* base = (CombatBehaviorThread*)resolvedDst->stack;  // src: GUESS (medium) base of second resolved target
     if (base)
         dstBlock = (Opaque_14089de90_dstBlock*)((char*)(*(void**)&base->stack.buffer) + resolvedDst->pos);
     _mm_storeu_si128((__m128i*)dstBlock, savedBlock);
-    _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)slotHolder)->currentNodeRef, resolved);
+    _mm_storeu_si128((__m128i*)&((CombatBehaviorThread*)slotHolder)->currentContextPtr, resolved);
     return (void**)resolvedDst;  // src: GUESS (low)
 }
 
 // sub_1408a6830  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextFlee>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408a6830: calls sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); returns self
+// sub_1408a6830: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextFlee(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408a6830);
     this->Destruct();
@@ -1229,7 +1133,7 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 }
 
 // sub_1408a6870  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextHide>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// Calls sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); returns self.
+// Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextHide(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408a6870);
     this->Destruct();
@@ -1249,8 +1153,8 @@ void CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextFlee(Com
     __m128i state = _mm_loadu_si128((const __m128i*)(buffer->stack.buffer + offset));  // src: GUESS (medium)
     buffer->stack.size = offset;
 
-    Struct_1408a75f0_tls* tls = (Struct_1408a75f0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408a75f0_ctx* ctx = tls->currentThread;  // src: GUESS (low)
+    ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
+    Struct_1408a75f0_ctx* ctx = (Struct_1408a75f0_ctx *)tls->currentThread;  // src: GUESS (low)
     Struct_1408a75f0_p1* contextRecord = ctx->contextRecord;  // src: GUESS (low)
     Struct_1408a75f0_p2* recordOwner = contextRecord->recordOwner;  // src: GUESS (low)
     Struct_1408a75f0_p3* ownerSlot = recordOwner->ownerSlot;  // src: GUESS (low)
@@ -1326,14 +1230,14 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    savedRef = *(Ref*)((Struct_14055f9e0_buffer*)owner)->currentNodeRef;
+    savedRef = *(Ref*)&((CombatBehaviorThread*)owner)->currentContextPtr;
     out = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(owner, (void**)buf, 0x10);
     if (out->stack) {
         CombatBehaviorThread* p = (CombatBehaviorThread*)out->stack;
         target = (void**)((char*)(*(void**)&p->stack.buffer) + out->pos);
     }
     *(Ref*)target = savedRef;
-    *(Ref*)((Struct_14055f9e0_buffer*)owner)->currentNodeRef = refA;
+    *(Ref*)&((CombatBehaviorThread*)owner)->currentContextPtr = refA;
     return (void**)out;
 }
 
@@ -1369,14 +1273,14 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextHi
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    savedHandle = *(__m128i*)((Struct_14055f9e0_buffer*)self)->currentNodeRef;
+    savedHandle = *(__m128i*)&((CombatBehaviorThread*)self)->currentContextPtr;
     resultSlot = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(self, (void**)outBuf, 0x10);  // src: GUESS (low)
     if (resultSlot->stack) {
         void* inner = resultSlot->stack;  // src: GUESS (low)
         dest = (__m128i*)((char*)*(void**)inner + resultSlot->pos);
     }
     *dest = savedHandle;
-    *(__m128i*)((Struct_14055f9e0_buffer*)self)->currentNodeRef = handle;
+    *(__m128i*)&((CombatBehaviorThread*)self)->currentContextPtr = handle;
     return (void**)resultSlot;  // src: GUESS (low)
 }
 
@@ -1457,7 +1361,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame_CombatBehaviorContextMagi
 }
 
 // sub_1408ba360  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextMelee>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408ba360: call sub_140875320((CombatBehaviorTreeNode*)self); if (flag & 1) release self with size 0x28; return self.
+// sub_1408ba360: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextMelee(unsigned int flag) {
     SKD_FN(1408ba360);
     this->Destruct();
@@ -1526,7 +1430,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextMe
     AITimeStamp_LoadGame(&node->timeStamp, stream);
 
     CombatProjectileAimController* refNew = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    Struct_1408ba9e0_refOld* refOld = (Struct_1408ba9e0_refOld*)node->combatObject;  // src: GUESS (medium)
+    NiRefObject* refOld = (NiRefObject*)node->combatObject;  // src: GUESS (medium)
     if ((char*)refOld != (char*)refNew) {
         if (refNew) {
             _InterlockedIncrement((volatile long*)&refNew->_refCount);
@@ -1534,8 +1438,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextMe
         node->combatObject = refNew;
         if (refOld) {
             // release the previous reference; destroy when it was the last one
-            if (_InterlockedExchangeAdd((volatile long*)&refOld->refCount, -1) == 1) {
-                ((NiRefObject*)refOld)->DeleteThis();
+            if (_InterlockedExchangeAdd((volatile long*)&refOld->_refCount, -1) == 1) {
+                refOld->DeleteThis();
             }
         }
     }
@@ -1593,7 +1497,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame_CombatBehaviorContextMele
 }
 
 // sub_1408c5a50  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextRangedMovement>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408c5a50: calls sub_140875320(self); if (flag & 1) sub_1415a743c(self, 0x28); returns self.
+// sub_1408c5a50: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextRangedMovement(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c5a50);
     this->Destruct();
@@ -1654,17 +1558,17 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextRa
             oldObj->DeleteThis();
     }
 
-    __m128i savedRecord = _mm_loadu_si128((__m128i*)((Struct_14055f9e0_buffer*)owner)->currentNodeRef);  // src: GUESS (low)
+    __m128i savedRecord = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)owner)->currentContextPtr);  // src: GUESS (low)
     resolved = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(owner, (void**)scratch, 0x10);  // src: GUESS (low)
     if (resolved->stack)
         dst = (__m128i*)((char*)*(void**)(resolved->stack) + resolved->pos);
     _mm_storeu_si128(dst, savedRecord);
-    _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)owner)->currentNodeRef, _mm_loadu_si128((__m128i*)&slot));
+    _mm_storeu_si128((__m128i*)&((CombatBehaviorThread*)owner)->currentContextPtr, _mm_loadu_si128((__m128i*)&slot));
     return (void**)resolved;  // src: GUESS (low)
 }
 
 // sub_1408ceaa0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextSearch>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408ceaa0: scalar deleting destructor; runs base dtor, frees object (size 0x28) if flags&1, returns this.
+// sub_1408ceaa0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextSearch(unsigned int flags) {
     SKD_FN(1408ceaa0);
     this->Destruct();
@@ -1716,7 +1620,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1408d0680* owner /
 }
 
 // sub_1408d1d00  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextShout>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d1d00: deleting-dtor style wrapper; runs sub_140875320((CombatBehaviorTreeNode*)self), frees if flag bit0 set, returns self.
+// sub_1408d1d00: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextShout(unsigned int flag) {
     SKD_FN(1408d1d00);
     this->Destruct();
@@ -1748,7 +1652,6 @@ void* CombatBehaviorTreeCreateContextNodeBase::GetType_1408d2000() {
 }
 
 // sub_1408d2120  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextShout>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextShout@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeCreateContextNodeBase@VCombatBehaviorContextShout@@)
-// sub_1408d2120: cloned from sub_1408d89f0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Fills object slot via sub_14055f110 lookups, RTTI-casts TESForm->AlchemyItem, swaps 16-byte slot at +0x128.
 void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextShout(char* node /* src: GUESS (medium) */, BGSLoadGameBuffer* text /* src: GUESS (medium) */) {
     SKD_FN(1408d2120);
@@ -1792,7 +1695,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1408d2230* owner /
 }
 
 // sub_1408d67e0  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextCover>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d67e0: call sub_140875320((CombatBehaviorTreeNode*)self); if (flags & 1) sub_1415a743c(self, 0x28); return self.
+// sub_1408d67e0: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextCover(unsigned int flags) {
     SKD_FN(1408d67e0);
     this->Destruct();
@@ -1810,7 +1713,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_1408d6db0* stack 
     char* base = (char*)stack->unk00;  // src: GUESS (medium)
     Pair popped = *(Pair*)(base + size);  // src: GUESS (medium)
     stack->stackSize = size;
-    Pair slot = *(Pair*)((Struct_14055f9e0_buffer*)stack)->currentNodeRef;  // src: GUESS (medium)
+    Pair slot = *(Pair*)&((CombatBehaviorThread*)stack)->currentContextPtr;  // src: GUESS (medium)
     long long* flagPtr;  // src: GUESS (low)
     if (slot.lo)
         flagPtr = (long long*)((unsigned long long)(unsigned int)slot.hi + *(unsigned long long*)slot.lo);
@@ -1829,7 +1732,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_1408d6db0* stack 
             result = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refEntry)->DeleteThis)(refEntry);
     }
     stack->stackSize -= 8;
-    *(Pair*)((Struct_14055f9e0_buffer*)stack)->currentNodeRef = popped;
+    *(Pair*)&((CombatBehaviorThread*)stack)->currentContextPtr = popped;
     return result;
 }
 
@@ -1855,17 +1758,17 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextCo
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    saved.x = _mm_loadu_si128((__m128i*)((Struct_14055f9e0_buffer*)self)->currentNodeRef);
+    saved.x = _mm_loadu_si128((__m128i*)&((CombatBehaviorThread*)self)->currentContextPtr);
     clib::CombatBehaviorStack__ObjectPtr* ret = (clib::CombatBehaviorStack__ObjectPtr*)ByteBuffer_ReserveAdvance(self, (void**)buf, 0x10);  // src: GUESS (medium) (lookup result, returned)
     if (ret->stack)
         dst = (void**)((char*)ret->stack + ret->pos);
     _mm_storeu_si128((__m128i*)dst, saved.x);
-    _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)self)->currentNodeRef, slot.x);
+    _mm_storeu_si128((__m128i*)&((CombatBehaviorThread*)self)->currentContextPtr, slot.x);
     return (void**)ret;  // src: GUESS (low)
 }
 
 // sub_1408d8530  name: CombatBehaviorTreeCreateContextNodeBase<CombatBehaviorContextUsePotion>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 199 of 199 other sourced functions in this slot have the name)
-// sub_1408d8530: deleting-dtor-style wrapper; runs sub_140875320((CombatBehaviorTreeNode*)self), frees via sub_1415a743c(self, 0x28) if flags&1, returns self.
+// sub_1408d8530: Destroys the behaviour tree node; the caller's flag says whether its memory is freed too.
 CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase::DeletingDtor_CombatBehaviorContextUsePotion(unsigned int flags) {
     SKD_FN(1408d8530);
     this->Destruct();

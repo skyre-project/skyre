@@ -20,7 +20,7 @@ struct HeldRef_14091d9e0 {
 }
 
 // sub_14091d9e0  name: CraftingSubMenus::AlchemyMenu::QuitMenuCallback::`scalar deleting destructor'  // src: LE_MAP (??_GQuitMenuCallback@AlchemyMenu@CraftingSubMenus@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// IMessageBoxCallback scalar deleting destructor (sub_14091d9e0).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (leaves/PtrWrapDeletingDtor.cpp)
 CraftingSubMenus__AlchemyMenu__QuitMenuCallback* CraftingSubMenus__AlchemyMenu__QuitMenuCallback::Destruct_14091d9e0(unsigned int deleteFlags /* src: GUESS (high) */) noexcept {
     SKD_FN(14091d9e0);

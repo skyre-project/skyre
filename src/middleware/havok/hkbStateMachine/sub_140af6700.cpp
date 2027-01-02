@@ -3,6 +3,8 @@
 // winner (sub_140af71c0), or switch states directly (sub_140af7e60) when no transition is pending; otherwise
 // queue the filtered candidates into the pending array at +0xe0 (0x18-byte records).
 #include "types/hkMemoryRouter.h"
+#include "types/hkbStateMachineTransitionInfo.h"
+#include "types/hkbCharacter.h"
 #include "types/hkbContext.h"
 #include "types/Struct_140af6700.h"
 #include "types/Struct_140af4600.h"
@@ -39,14 +41,6 @@ namespace {
 struct Struct_entryOf_x50 {
     unsigned char _pad_0[0x10];
     char* unk10;  // 10
-};
-}
-
-namespace {
-// Struct_140af6700_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140af6700_unk00 {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -139,17 +133,6 @@ static_assert(sizeof(Struct_140af6700_data) == 0x10, "Struct_140af6700_data layo
 }
 
 namespace {
-// Struct_140af6700_e12: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140af6700_e12 {
-    unsigned char _pad_0[0x40];
-    short priority;                        // 40  src: GUESS (medium)
-    unsigned char transitionFlags;                // 42  src: GUESS (medium)
-    unsigned char _pad_43[0x1];
-};
-static_assert(sizeof(Struct_140af6700_e12) == 0x44, "Struct_140af6700_e12 layout");
-}
-
-namespace {
 // Struct_140af6700_e3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af6700_e3 {
     unsigned char _pad_0[0x40];
@@ -239,7 +222,7 @@ __forceinline bool keepPrevOf(char* self, int p4, char* e) {
 }  // namespace
 
 extern "C" void sub_140af6700(hkbStateMachine* self, hkbContext* ctx /* src: GUESS (medium) */, Arr16* buf /* src: GUESS (low) */, int eventKey /* src: GUESS (medium) */, char recomputeKeep /* src: GUESS (medium) */, char keepPrevFlag /* src: GUESS (medium) */) {
-    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)ctx->character)->behaviorGraph;
+    Struct_140af4600* graph = (Struct_140af4600*)ctx->character->behaviorGraph;
     if (*(char*)&self->isActive == 0) {
         if (recomputeKeep == 0) {
             char* e = entryOf((char*)self, (char*)graph, (short*)buf->data);
@@ -253,14 +236,14 @@ extern "C" void sub_140af6700(hkbStateMachine* self, hkbContext* ctx /* src: GUE
         if (0 < self->activeTransitions.size) {
             Struct_140af6700_rec* rec = (Struct_140af6700_rec*)((Struct_140af6700_data_el*)self->activeTransitions.data)[(long long)(self->activeTransitions.size - 1)].transition;
             if (rec != 0) {
-                Struct_140af6700_e12* e12 = (Struct_140af6700_e12*)entryOf((char*)self, (char*)graph, &rec->transitionRef);
-                if ((e12->transitionFlags & 4) != 0) return;
+                hkbStateMachineTransitionInfo* e12 = (hkbStateMachineTransitionInfo*)entryOf((char*)self, (char*)graph, &rec->transitionRef);
+                if (((*(unsigned char*)&e12->flags) & 4) != 0) return;
                 Struct_140af6700_e3* e3 = (Struct_140af6700_e3*)entryOf((char*)self, (char*)graph, (short*)buf->data);
                 if (e3->priority < e12->priority) return;
             }
         }
     } else {
-        Struct_140af6700_e12* e12 = (Struct_140af6700_e12*)entryOf((char*)self, (char*)graph, (short*)self->delayedTransitions.data);
+        hkbStateMachineTransitionInfo* e12 = (hkbStateMachineTransitionInfo*)entryOf((char*)self, (char*)graph, (short*)self->delayedTransitions.data);
         Struct_140af6700_e3* e3 = (Struct_140af6700_e3*)entryOf((char*)self, (char*)graph, (short*)buf->data);
         bool bVar = e3->priority < e12->priority;
         int n = hkMapBase_getSizeInBytesFor(self->delayedTransitions.size);

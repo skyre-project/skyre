@@ -20,15 +20,6 @@ static_assert(sizeof(Struct_140d0f9e0_rdi) == 0x2C0, "Struct_140d0f9e0_rdi layou
 }
 
 namespace {
-// Struct_140d0f9e0_rbx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d0f9e0_rbx {
-    unsigned char _pad_0[0x8];
-    void* stringNode;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d0f9e0_rbx) == 0x10, "Struct_140d0f9e0_rbx layout");
-}
-
-namespace {
 // Struct_140d0f9e0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0f9e0_r {
     unsigned char _pad_0[0x10];
@@ -53,20 +44,20 @@ extern "C" void* GASValue_GetCharacterNamePath(void* a, void* b);  // 140d0cf70
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d0f9e0(GASFnCall* fnCall) {
     if (((unsigned (*)(GASObjectInterface*))fnCall->ThisPtr->vtbl->GASObjectInterface_02)(fnCall->ThisPtr) == 0x17) {
-        Struct_140d0f9e0_rbx* rbx = (Struct_140d0f9e0_rbx*)fnCall->Result;
+        GASValue* rbx = fnCall->Result;
         Struct_140d0f9e0_rdi* rdi = (Struct_140d0f9e0_rdi*)*(char**)&fnCall->Env->StringContext_pContext;
-        if ((unsigned char)*(char*)rbx >= 5) GASValue_DropRefs((GASValue*)rbx);
+        if ((unsigned char)*(char*)rbx >= 5) GASValue_DropRefs(rbx);
         *(char*)rbx = 5;
         Struct_140d0f9e0_r* r = (Struct_140d0f9e0_r*)rdi->functionText;
-        rbx->stringNode = r;
+        rbx->payload = r;
         ++r->refCount;
     } else if (((unsigned (*)(GASObjectInterface*))fnCall->ThisPtr->vtbl->GASObjectInterface_02)(fnCall->ThisPtr) - 2 > 3) {
-        Struct_140d0f9e0_rbx* rbx = (Struct_140d0f9e0_rbx*)fnCall->Result;
+        GASValue* rbx = fnCall->Result;
         Struct_140d0f9e0_rdi* rdi = (Struct_140d0f9e0_rdi*)*(char**)&fnCall->Env->StringContext_pContext;
-        if ((unsigned char)*(char*)rbx >= 5) GASValue_DropRefs((GASValue*)rbx);
+        if ((unsigned char)*(char*)rbx >= 5) GASValue_DropRefs(rbx);
         *(char*)rbx = 5;
         Struct_140d0f9e0_r* r = (Struct_140d0f9e0_r*)rdi->objectText;
-        rbx->stringNode = r;
+        rbx->payload = r;
         ++r->refCount;
     } else {
         char buf[40];

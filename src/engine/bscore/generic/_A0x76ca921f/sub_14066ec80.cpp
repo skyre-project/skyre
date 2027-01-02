@@ -4,7 +4,7 @@
 extern "C" char DAT_141915e38[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-// Scalar deleting destructor: sets the vtable, then frees 0x18 bytes when bit 0 of flags is set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 extern "C" MiscStatIncrementer* sub_14066ec80(MiscStatIncrementer* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     *(void**)self = BSTEventSink_ShoutMastered_Event_vftable;
     if ((flags & 1) != 0)

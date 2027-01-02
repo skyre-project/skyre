@@ -1,26 +1,9 @@
 // name: BSPlatform::Mods_Telemetry_SendBinaryDownloadEndEvent  // src: GUESS (confidence: medium) (writes the text "bnet::Mods::Telemetry::SendBinaryDownloadEndEvent" to the log for the service call it makes)
 // sub_1412ba180: if the bnet session is ready, build a Callback+lambda, dispatch it, and send the SendBinaryDownloadEndEvent telemetry; then release the a2+0x38 handler.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
+#include "types/bnet__CallbackBase.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412ba180_fr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412ba180_fr {
-    unsigned char _pad_0[0x8];
-    void* callable;                        // 08  src: GUESS (medium)
-    void* destroyFn;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ba180_fr) == 0x18, "Struct_1412ba180_fr layout");
-}
-
-namespace {
-// Struct_1412ba180_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ba180_a2 {
-    unsigned char _pad_0[0x38];
-    long long callbackPtr;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412ba180_a2) == 0x40, "Struct_1412ba180_a2 layout");
-}
 
 namespace {
 // Struct_1412ba180_lam: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -61,7 +44,7 @@ extern "C" unsigned int sub_1412e28b0();
 extern "C" void bnet_Mods_StartStatsRequest_290e0();  // 1413290e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low) */, Struct_1412ba180_a2* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low) */, std__function* src /* src: GUESS (medium) */) {
     long long resultId = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)g_pBSPlatform_BSBethesdaPlatform)) {
         // splitlocal_fix: retail stack record rsp+0x28..0x60 {requestTexts +0x0, requestCount +0x30} as ONE object (were separate locals)
@@ -87,8 +70,8 @@ extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low
         requestCount = sub_1412e28b0();
 
         lam->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_8;
-        ((Struct_1412ba180_fr*)fr)->callable = lam;
-        ((Struct_1412ba180_fr*)fr)->destroyFn = (void*)DestroyObject_bd590;
+        ((bnet__CallbackBase*)fr)->callable = lam;
+        ((bnet__CallbackBase*)fr)->deleter = (void*)DestroyObject_bd590;
         lam->unk60 = -1;
         lam->unk70 = 0;
         lam->unk78 = -1;
@@ -103,9 +86,9 @@ extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low
         void** ctxSlot = ((void** (*)())sub_1412b71c0)();
         ((void (*)(void*, void*, void*, void*))bnet_Mods_StartStatsRequest_290e0)(out, *ctxSlot, requestTexts, fr);
 
-        if (((Struct_1412ba180_fr*)fr)->destroyFn)
-            ((void (*)(void*))((Struct_1412ba180_fr*)fr)->destroyFn)(((Struct_1412ba180_fr*)fr)->callable);
-        ((Struct_1412ba180_fr*)fr)->callable = nullptr;
+        if (((bnet__CallbackBase*)fr)->deleter)
+            ((void (*)(void*))((bnet__CallbackBase*)fr)->deleter)(((bnet__CallbackBase*)fr)->callable);
+        ((bnet__CallbackBase*)fr)->callable = nullptr;
 
         long long rbx = out[1];
         resultId = rbx;
@@ -123,11 +106,11 @@ extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low
         std_shared_ptr_dtor_84e80(sharedHolder);
     }
 
-    long long callbackPtr = src->callbackPtr;
+    long long callbackPtr = (long long)src->impl;
     if (callbackPtr) {
         unsigned char dl = (callbackPtr != (long long)src);
         (*(void (**)(void*, unsigned char))(*(char**)callbackPtr + 0x20))((void*)callbackPtr, dl);
-        src->callbackPtr = 0;
+        src->impl = 0;
     }
     return resultId;
 }

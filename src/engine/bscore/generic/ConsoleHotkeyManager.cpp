@@ -1,6 +1,7 @@
 // ConsoleHotkeyManager: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ConsoleHotkeyManager.h
 #include "types/ConsoleHotkeyManager.h"
+#include "types/UI.h"
 #include "types/_A0x1613a816__ConsoleHotkeyManager.h"
 #include "skd.h"
 #include "types/ControlMap.h"
@@ -21,14 +22,6 @@ struct Struct_14090df60_entryTable {
     int modifierFlags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090df60_entryTable) == 0x2C, "Struct_14090df60_entryTable layout");
-}
-namespace {
-// Struct_14090df60_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14090df60_DAT_14219e5c0 {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_14090df60_DAT_14219e5c0) == 0x164, "Struct_14090df60_DAT_14219e5c0 layout");
 }
 namespace {
 // Struct_14090df60_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -79,7 +72,7 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
     unsigned int entryCount = g_ProcessCommand_0d680_BSTArrayBase;  // src: GUESS (medium)
     if (!entryCount)
         return BSEventNotifyControl::kContinue;
-    if (((Struct_14090df60_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0)
+    if (((UI*)UI_pInstance)->numPausesGame > 0)
         return BSEventNotifyControl::kContinue;
     if (ControlMap_pInstance->byTextEntryCount > 0)
         return BSEventNotifyControl::kContinue;

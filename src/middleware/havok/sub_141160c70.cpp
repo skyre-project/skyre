@@ -3,16 +3,13 @@
 // broad-phase bounds of every collidable whose bounds are not valid up to date: entities through the world's batch
 // update, phantoms by asking them for their AABB.
 #include "types/hkpCollidableMediator.h"
+#include "types/_nested.h"
 #include "types/hkAabb.h"
 #include "types/hkpCollidable.h"
 #include "types/hkpPhantom.h"
 #include "types/hkpWorld.h"
 
 namespace {
-struct Struct_141160c70_collidables {  // hkArray<const hkpCollidable*>
-    hkpCollidable** items;              // 00
-    int size;                           // 08
-};
 
 const unsigned short kSizeOnStack = 0xFFFF;
 const signed char kBroadPhaseEntity = 1;  // hkpWorldObject::BroadPhaseType  // src: HAVOK_SDK (names only)
@@ -23,15 +20,15 @@ extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(hkpProcessCollisionInput
 extern "C" void hkpWorldObject_UpdateBroadPhaseAabb(void* worldObject, const hkAabb* aabb);  // 140b6fdb0: hkpWorldObject: updates its broad-phase bounds
 
 extern "C" hkpCollidableMediator* sub_141160c70(hkpCollidableMediator* self /* src: GUESS (high) */,
-                                                const Struct_141160c70_collidables* collidables /* src: GUESS (high) */, hkpWorld* world /* src: GUESS (high) */) {
+                                                const clib::hkArray* collidables /* src: GUESS (high) */, hkpWorld* world /* src: GUESS (high) */) {
     self->memSizeAndFlags = kSizeOnStack;
     *(unsigned short*)&self->referenceCount = 1;
     (*(const void**)self) = vtbl_141a996c0;
-    *(const Struct_141160c70_collidables**)&self->collidables = collidables;
+    *(const clib::hkArray**)&self->collidables = collidables;
     if (!world)
         return self;
-    for (int i = 0; i < ((const Struct_141160c70_collidables*)self->collidables)->size; ++i) {
-        hkpCollidable* collidable = ((const Struct_141160c70_collidables*)self->collidables)->items[i];
+    for (int i = 0; i < ((const clib::hkArray*)self->collidables)->size; ++i) {
+        hkpCollidable* collidable = ((hkpCollidable **const)((const clib::hkArray*)self->collidables)->data)[i];
         if (!(collidable->boundingVolumeData.min[0] > collidable->boundingVolumeData.max[0]))
             continue;  // the bounds are valid
         char* owner = (char*)collidable + collidable->ownerOffset;

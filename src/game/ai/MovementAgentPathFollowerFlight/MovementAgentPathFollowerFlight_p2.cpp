@@ -1,7 +1,9 @@
 // MovementAgentPathFollowerFlight: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementAgentPathFollowerFlight.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MovementAgentPathFollowerFlight.cpp.
+#include <math.h>
 #include "types/IMovementState.h"
+#include "types/BSPathingRequest.h"
 #include "polymorphic_object.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -20,15 +22,6 @@ struct Struct_141228190_base_el {
 
 // Opaque_141228190_src20__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141228190_src20__p;
-
-namespace {
-// Struct_141228190_cur20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141228190_cur20 {
-    unsigned char _pad_0[0xF8];
-    void* movementParameters;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141228190_cur20) == 0x100, "Struct_141228190_cur20 layout");
-}
 
 namespace {
 // Struct_141228190_p28: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -123,7 +116,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
         if (new20) {
             _InterlockedIncrement(&new20->refCount);
         }
-        self->request = new20;
+        self->request = (BSPathingRequest*)new20;
         if (old20 && _InterlockedExchangeAdd(&old20->refCount, -1) == 1) {
             ((PolymorphicObject*)old20)->DeletingDtor(1);
         }
@@ -142,19 +135,19 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
         }
     }
 
-    Struct_141228190_cur20* cur20 = (Struct_141228190_cur20*)self->request;  // src: GUESS (medium)
-    if (cur20->movementParameters == nullptr) {
+    BSPathingRequest* cur20 = self->request;  // src: GUESS (medium)
+    if (cur20->defaultParameters == nullptr) {
         TempPtr tmp;  // src: GUESS (medium)
         IMovementState* owner = (IMovementState*)self->movementState;  // src: GUESS (medium)
         ((void (*)(char*, RefObj**))(*(const IMovementState_vtbl**)owner)->DoMakeDefaultMovementParameters)((char*)owner, &tmp.p);
-        Struct_141228190_cur20* target20 = (Struct_141228190_cur20*)self->request;  // src: GUESS (medium)
-        RefObj* oldF8 = (RefObj*)target20->movementParameters;  // src: GUESS (medium)
+        BSPathingRequest* target20 = self->request;  // src: GUESS (medium)
+        RefObj* oldF8 = (RefObj*)target20->defaultParameters;  // src: GUESS (medium)
         RefObj* newF8 = tmp.p;  // src: GUESS (medium)
         if (newF8 != oldF8) {
             if (newF8) {
                 _InterlockedIncrement(&newF8->refCount);
             }
-            target20->movementParameters = newF8;
+            target20->defaultParameters = (IMovementParameters *)newF8;
             if (oldF8 && _InterlockedExchangeAdd(&oldF8->refCount, -1) == 1) {
                 ((PolymorphicObject*)oldF8)->DeletingDtor(1);
             }
@@ -189,7 +182,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
                     float dy = prev[1] - cy;  // src: GUESS (medium)
                     float dx = prev[0] - cx;  // src: GUESS (medium)
                     float distSq = (dx * dx + dy * dy) + (dz * dz);  // src: GUESS (medium)
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+                    float dist = sqrtf(distSq);  // src: GUESS (medium)
                     self->approximateSolutionDistance = dist + self->approximateSolutionDistance;
 
                     bool match;  // src: GUESS (medium)

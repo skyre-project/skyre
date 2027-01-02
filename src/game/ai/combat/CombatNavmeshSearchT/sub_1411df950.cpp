@@ -1,17 +1,9 @@
 // name: BSNavmesh::GetMatchingTri  // src: FO4_PDB (?GetMatchingTri@BSNavmesh@@QEAA_NGHAEAV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAG@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"
+#include "engine_views.h"
 #include <intrin.h>
 #include "types/CombatNavmeshSearchT.h"
-
-namespace {
-// Struct_1411df950_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411df950_oldObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411df950_oldObj) == 0x10, "Struct_1411df950_oldObj layout");
-}
 
 namespace {
 // Struct_1411df950_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,7 +29,7 @@ extern "C" unsigned char sub_1411df950(BSNavmesh* self /* src: GUESS (medium) */
             _InterlockedIncrement((volatile long*)&newObj->_refCount);  // refcount at +8
         outPtr->navmesh = result;
         if (oldObj) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_1411df950_oldObj*)oldObj)->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((CountedObject*)oldObj)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);  // last ref: vtbl slot 0 (destroy)
         }
         newObj = result;

@@ -1,6 +1,7 @@
 // name: CollectUniqueRefsInRange  // src: GUESS (confidence: low) (loops over an index range, hashes each item's key into a table, appends unique pointers to the scrap)
 // sub_14120a720: populates a scrap array of pointers from a hash table range and invokes sub_14120a0b0 or sub_14120a8f0
 #include "types/Struct_141204a20.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -35,19 +36,6 @@ static_assert(sizeof(Struct_14120a720_entry) == 0x18, "Struct_14120a720_entry la
 
 // Opaque_1411eff00_userData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411eff00_userData;
-
-namespace {
-// Struct_14120a720_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14120a720_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    void* entries;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14120a720_table) == 0x30, "Struct_14120a720_table layout");
-}
 
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417efb40;
@@ -87,7 +75,7 @@ extern "C" void sub_14120a720(
     Opaque_1411eff00_userData* outA /* src: GUESS (low) */,
     unsigned int endIdx /* src: GUESS (medium) */,
     Opaque_1411eff00_userData* outB /* src: GUESS (low) */,
-    Struct_14120a720_table* table /* src: GUESS (medium) */) {
+    clib::BSTScatterTable* table /* src: GUESS (medium) */) {
     unsigned int idx = startIdx;  // src: GUESS (medium)
     if (mode != 0) {
         if (mode == 1) {

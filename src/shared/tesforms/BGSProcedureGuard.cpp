@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureGuard.h
 #include "procedure_creator.h"
 #include "types/ProcedureFactory.h"
+#include "types/BGSProcessParams.h"
 #include "types/PackageTarget.h"
 #include "ref_handle.h"
 #include "types/NiRefObject.h"
@@ -17,6 +18,7 @@
 #include "types/AIProcess.h"
 #include "types/Actor.h"
 #include "types/_nested.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -25,23 +27,6 @@ struct Struct_140473390_a1 {
     unsigned char _pad_0[0x8];
     void* execState;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140473390_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140473390_arContext {
-    unsigned char _pad_0[0x34];
-    unsigned int processLevel;  // 34  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140473420_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140473420_found {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140473420_found) == 0x48, "Struct_140473420_found layout");
 }
 
 namespace {
@@ -153,20 +138,8 @@ struct Opaque_140473540_factoryKey;
 // Opaque_140473540_factoryObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140473540_factoryObj;
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" char DAT_1418c887c[];
 extern "C" char DAT_1431ec828[];
 extern "C" char DAT_1418ccd58[];
-namespace {
-struct TmpGuard {
-    char** p;  // src: GUESS (medium) saved key address for release
-    TmpGuard(char** q /* src: GUESS (medium) key storage to release on scope exit */) : p(q) {}
-    ~TmpGuard() { BSFixedString_Release((clib::BSFixedString*)p); }
-};
-}
-
 // sub_140473390  name: BGSProcedureGuard::Process  // src: LE_MAP (?Process@BGSProcedureGuard@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureGuard)
 // sub_140473390: guarded dispatch on a2[1]->+8 (vfunc +0x90), fallback vcall +0x48, then conditional sub_140473620 on *a2->+0x34 <= 1
 void BGSProcedureGuard::Process(void** arContext /* name src: FO4_PDB */) {
@@ -181,7 +154,7 @@ void BGSProcedureGuard::Process(void** arContext /* name src: FO4_PDB */) {
         if (!(target && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)target)->IsValid)(target)))
             return;
     }
-    if (((Struct_140473390_arContext*)(*arContext))->processLevel <= 1u)
+    if (((unsigned int)((BGSProcessParams*)(*arContext))->processLevel) <= 1u)
         BGSProcedureGuardExecState_ProcessHigh(this, arContext);
 }
 
@@ -203,7 +176,7 @@ bool BGSProcedureGuard::CheckGuardWarnTargets(Struct_140473420* arContext /* nam
     outPtr = 0;
     // Resolve the handle; the out pointer receives the referenced object (or null).
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &outPtr);
-    Struct_140473420_found* found = (Struct_140473420_found*)outPtr;  // src: GUESS (medium)
+    TESObjectREFR* found = (TESObjectREFR*)outPtr;  // src: GUESS (medium)
     RefRel g;
     g.p = (char*)found;
     bool result;  // src: GUESS (medium)
@@ -211,7 +184,7 @@ bool BGSProcedureGuard::CheckGuardWarnTargets(Struct_140473420* arContext /* nam
         if ((int)BGSListForm_GetItemIndex(arFormList, (char*)found) >= 0)
             result = true;
         else
-            result = (int)BGSListForm_GetItemIndex(arFormList, found->baseObject) >= 0;
+            result = (int)BGSListForm_GetItemIndex(arFormList, (char *)found->data.objectReference) >= 0;
     } else {
         TESForm* altRef = (TESForm*)((*(char* (**)(char*))(*(char**)cur + 0x40))(cur));  // src: GUESS (low)
         result = (int)BGSListForm_GetItemIndex(arFormList, (char*)altRef) >= 0;
@@ -331,7 +304,7 @@ void BGSProcedureGuard::ProcessTargetMovement(char*** context /* src: GUESS (med
 }
 
 // sub_140473f20  name: BGSProcedureGuard::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureGuard@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureGuard)
-// BGSProcedureGuard scalar deleting destructor: set vtable, base dtor, optional delete(0x38).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureGuard* BGSProcedureGuard::DeletingDtor(unsigned int flags) {
     SKD_FN(140473f20);
     *((void**)this) = BGSProcedureGuard_vftable;
@@ -346,13 +319,6 @@ BGSProcedureGuard* BGSProcedureGuard::DeletingDtor(unsigned int flags) {
 // static
 void BGSProcedureGuard::InitSDM() {
     SKD_FN(140473540);
-    char* key;  // src: GUESS (medium) BSFixedString "Guard" key storage
-    char* keyResult;  // src: GUESS (low) return of key construction
-    {
-        TmpGuard g(&key);
-        keyResult = (char*)BSFixedString_ctor_b0f90(&key, str_Guard);
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, keyResult);
-    }
-    // Per-thread slot lookup for the guard's current value
+    SetProcedureName(BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, "Guard");
     static CalledProcedureCreator creator(BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_14);
 }

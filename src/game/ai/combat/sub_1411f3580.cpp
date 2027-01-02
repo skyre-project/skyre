@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "types/Struct_1411f6c20.h"
 #include "skd_ints.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -28,17 +29,7 @@ struct Struct_1411f3580_entry {
 static_assert(sizeof(Struct_1411f3580_entry) == 0x2C, "Struct_1411f3580_entry layout");
 }
 
-namespace {
-// Struct_1411f3580_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411f3580_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long entry;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411f3580_node) == 0x18, "Struct_1411f3580_node layout");
-}
 
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned int PathingTaskData_GetRayCastPath(void* obj, void* key0, void* key1, void* a5);  // 1411f4b40
@@ -65,7 +56,7 @@ extern "C" unsigned int sub_1411f3580(long long* ownerPtr /* src: GUESS (medium)
                                       u64* keyPtr /* src: GUESS (medium) */,
                                       long long rayOrigin /* src: GUESS (low) */,
                                       long long rayDirection /* src: GUESS (low) */,
-                                      Struct_1411f6c20* rayResult /* src: GUESS (low) */) {
+                                      Struct_1411f6c20* rayResult /* src: GUESS (low) */) throw(...) {
     AutoMemContext tag(MC_NM_PATH);  // src: GUESS (medium) scoped TLS flag override
     Struct_1411f3580* owner = (Struct_1411f3580*)*ownerPtr;  // src: GUESS (medium)
     RefHolder entryRef = {0};  // src: GUESS (medium) holds a refcounted entry
@@ -73,24 +64,13 @@ extern "C" unsigned int sub_1411f3580(long long* ownerPtr /* src: GUESS (medium)
     LockHolder tableLock = {(char*)&owner->unk1090};  // src: GUESS (medium) table lock
     BSReadWriteLock_LockForRead(tableLock.p);
     unsigned long long keyValue = *keyPtr;  // src: GUESS (medium)
-    unsigned int keyHash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&keyHash, keyValue);
-    char* table = (char*)owner->unk10C0;  // src: GUESS (medium) bucket array
-    if (table) {
-        Struct_1411f3580_node* node = &((Struct_1411f3580_node*)table)[((unsigned long long)keyHash & (unsigned long long)(owner->unk10A4 - 1))];  // src: GUESS (medium) current chain node
-        bool done = node->next == 0;  // src: GUESS (low)
-        for (; !done; done = ((unsigned long long*)node == (unsigned long long*)owner->unk10B0)) {
-            if (node->key == keyValue) {
-                Struct_1411f3580_entry* entry = (Struct_1411f3580_entry*)node->entry;  // src: GUESS (medium)
-                if (entry) {
-                    _InterlockedIncrement((volatile long*)&entry->refCount);  // take a reference before the lock is dropped
-                    entryRef.p = (char*)entry;
-                }
-                result = PathingTaskData_GetRayCastPath(entryRef.p, (void*)rayOrigin, (void*)rayDirection, rayResult);
-                break;
-            }
-            node = (Struct_1411f3580_node*)node->next;
+    Struct_1411f3580_entry* entry;  // src: GUESS (medium)
+    if (hash_map::TableOf<uint64_t, Struct_1411f3580_entry*>(owner->requestMap).Find(keyValue, entry)) {
+        if (entry) {
+            _InterlockedIncrement((volatile long*)&entry->refCount);  // take a reference before the lock is dropped
+            entryRef.p = (char*)entry;
         }
+        result = PathingTaskData_GetRayCastPath(entryRef.p, (void*)rayOrigin, (void*)rayDirection, rayResult);
     }
     return result;
 }

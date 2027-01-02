@@ -1,7 +1,9 @@
 // name: GFxCachedStroke::Display  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.444, 9 matched callees agree; declared bool GFxCachedStroke::Display(GFxDisplayContext &,GFxLineStyle const &,GMatrix2D const &,float,float,bool,bool,bool))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e654c0: Scaleform GFx stroke/hairline tessellation and vertex/index buffer builder
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 #include "types/GFxDisplayContext.h"
+#include "types/GFxMeshCacheManager.h"
 #include "types/GFxLineStyle.h"
 #include "types/GMatrix2D.h"
 #include "types/Struct_140e67a50.h"
@@ -13,7 +15,6 @@
 #include <intrin.h>
 #include "types/GFxFillStyle.h"
 #include "global_names.h"  // global names
-#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e654c0_self: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -74,15 +75,6 @@ struct Struct_140e654c0_v112 {
     unsigned short indexC;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e654c0_v112) == 0xA, "Struct_140e654c0_v112 layout");
-}
-
-namespace {
-// Struct_140e654c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e654c0_v9 {
-    unsigned char _pad_0[0x20];
-    char* renderGen;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e654c0_v9) == 0x28, "Struct_140e654c0_v9 layout");
 }
 
 namespace {
@@ -314,12 +306,12 @@ extern "C" char sub_140e654c0(
     char cxformAddAlpha,
     char canBlend,
     char scale9Grid) {
-    Struct_140e654c0_v9* unkA8 = (Struct_140e654c0_v9*)(void*)context->pMeshCacheManager;
+    GFxMeshCacheManager* unkA8 = context->pMeshCacheManager;
     Struct_140e654c0* unk68 = (Struct_140e654c0*)(void*)context->pRenderConfig;
     GFxLineStyle* lineStyle = style;
     float widthRatio = 1.0f;
     float horizontalWidthScale = 1.0f;
-    Struct_140e654c0_v16* unk20 = (Struct_140e654c0_v16*)unkA8->renderGen;
+    Struct_140e654c0_v16* unk20 = (Struct_140e654c0_v16*)unkA8->pRenderGen;
     float verticalWidthScale = 1.0f;
     uint16_t styleWidth = style->Width;
     char* complexFill = (char*)style->pComplexFill;

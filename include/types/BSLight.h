@@ -76,7 +76,7 @@ struct BSLight : public NiRefObject {
     BSLensFlareRenderData* lensFlareData;     // 138
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct();                         // sub_141575af0
+    __declspec(noinline) void Destruct() noexcept;                         // sub_141575af0
     SKD_METHOD unsigned short TestFrustumCull(NiCullingProcess* vol /* src: GUESS (medium) */);          // sub_141575d20
     SKD_METHOD void RemoveLightFromRoomAndPortals(BSPortalGraphEntry* portalEntry /* src: GUESS (low) */, BSMultiBoundRoom* other /* src: GUESS (medium) */); // sub_141576110
     SKD_METHOD void AddObject(long long* geometry /* src: GUESS (low) */, BSParabolicCullingProcess* culling /* src: GUESS (medium) */, char forceAccum /* src: GUESS (low) */);               // sub_141576390

@@ -1,6 +1,7 @@
 // name: TeachWord_Execute  // src: EXE (script command table entry 14208a070 "TeachWord": its execute function)
 // Scans the shout/word lists after sub_140344ca0 resolves a target; learns unknown entries and logs them.
 #include "types/PlayerCharacter.h"
+#include "types/TESWordOfPower.h"
 #include "types/TESShout.h"
 #include "types/TESFullName.h"
 #include "types/TESDataHandler.h"
@@ -28,15 +29,6 @@ struct Struct_14035a220_unk20 {
 static_assert(sizeof(Struct_14035a220_unk20) == 0x30, "Struct_14035a220_unk20 layout");
 }
 
-namespace {
-// Struct_14035a220_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14035a220_target {
-    unsigned char _pad_0[0x20];
-    Struct_14035a220_unk20* unk20;  // 20
-};
-static_assert(sizeof(Struct_14035a220_target) == 0x28, "Struct_14035a220_target layout");
-}
-
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" void TESForm_SetPlayerKnows(TESForm* p, bool b);  // 1401e6150
 extern "C" SpellItem* TESShout_GetSpell(TESShout* a, TESWordOfPower* b);  // 140387fb0
@@ -50,14 +42,14 @@ extern "C" char DAT_14183e3c8[];
 extern "C" char DAT_14183e3e8[];
 
 extern "C" char sub_14035a220(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* scriptCtx /* src: GUESS (low) passed to sub_140344ca0 */, TESObjectREFR* parseFlags /* src: GUESS (low) */, Script* targetArg /* src: GUESS (low) */, ScriptLocals* parseCtx /* src: GUESS (low) */, double* extraArg /* src: GUESS (low) unused */, uint32_t* outArgs /* src: GUESS (low) cast to unsigned* */) {
-    Struct_14035a220_target* target = 0;  // src: GUESS (medium) resolved by sub_140344ca0
+    TESWordOfPower* target = 0;  // src: GUESS (medium) resolved by sub_140344ca0
     // retail: ExtractArgs(a1, a2, a8, a3, a4, a5, a6, outs...) (stack slots 0..2 = a4, a5, a6; vcall3 stackarg_audit)
     if (!Script_ParseParameters(self, (char*)data, outArgs, scriptCtx, parseFlags, targetArg, parseCtx, &target) || !target)
         return 1;
     TESForm_SetPlayerKnows((TESForm*)target, true);
     unsigned char learned = 0;  // src: GUESS (medium) set when any entry is learned
     TESDataHandler* listOwner = g_pTESDataHandler;  // src: GUESS (medium) holds the list at +0xb38
-    Struct_14035a220_target* targetCopy = target;  // src: GUESS (low)
+    TESWordOfPower* targetCopy = target;  // src: GUESS (low)
     char* logFlagPtr = (*((char**)__readgsqword(0x58) + g_tls_index)) + 0x600;  // src: GUESS (low) per-thread log flag
     unsigned count = listOwner->formArrays[119].size;  // src: GUESS (medium) entry count
     char logEnabled = *logFlagPtr;  // src: GUESS (medium)
@@ -67,7 +59,7 @@ extern "C" char sub_14035a220(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         if (iter == end)
             break;
         TESShout* entry = (TESShout*)*iter;  // src: GUESS (medium)
-        if (TESShout_GetSpell(entry, (TESWordOfPower*)targetCopy) && entry->GetHighestKnownVariation() != -1 && ((unsigned char (*)(void*, void*))(*(PlayerCharacter_vtbl**)g_pPlayer)->AddShout)(g_pPlayer, entry)) {
+        if (TESShout_GetSpell(entry, targetCopy) && entry->GetHighestKnownVariation() != -1 && ((unsigned char (*)(void*, void*))(*(PlayerCharacter_vtbl**)g_pPlayer)->AddShout)(g_pPlayer, entry)) {
             if (logEnabled) {
                 ConsoleLog* logStream = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
                 const char* msg = (&static_cast<TESFullName&>(*entry))->GetFullName();  // src: GUESS (medium) entry name
@@ -84,7 +76,7 @@ extern "C" char sub_14035a220(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     WordLearned_NotifyOfWordLearned(learned);
     if (*logFlagPtr) {
         ConsoleLog* logStream = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
-        const char* msg = (*(const char* (**)(void*))(target->unk20)->unk28)(&target->unk20);  // src: GUESS (medium) target name
+        const char* msg = (*(const char* (**)(void*))((*(Struct_14035a220_unk20 **)&static_cast<TESFullName&>(*target)))->unk28)((Struct_14035a220_unk20 **)&static_cast<TESFullName&>(*target));  // src: GUESS (medium) target name
         logStream->PrintLine(str_PlayerNowKnowsTheWordS, msg);
     }
     return 1;

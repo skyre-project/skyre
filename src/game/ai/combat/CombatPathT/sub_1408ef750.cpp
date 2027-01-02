@@ -1,17 +1,8 @@
 // name: CombatPathT::Reset  // src: GUESS (confidence: medium) (clears the holder at +8 and zeroes +0x18, then releases the refcounted object at offset 0)
 // sub_1408ef750: clear-and-release helper on a refcounted holder at a1[0] with fields at +8/+0x18
 #include "polymorphic_object.h"
+#include "engine_views.h"
 #include <intrin.h>
-
-namespace {
-// Struct_1408ef750_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ef750_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408ef750_refObj) == 0x10, "Struct_1408ef750_refObj layout");
-}
 
 namespace {
 // Struct_1408ef750_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,7 +28,7 @@ extern "C" void sub_1408ef750(Struct_1408ef750_base* self /* src: GUESS (high) *
     }
     BSTArrayBase_dtor_e0ca0(&base->count);
     BSTArrayHeapAllocator_dtor(&base->entries);
-    Struct_1408ef750_refObj* refObj = (Struct_1408ef750_refObj*)base->sharedRef;  // src: GUESS (medium) refcounted object held at offset 0
+    CountedObject* refObj = (CountedObject*)base->sharedRef;  // src: GUESS (medium) refcounted object held at offset 0
     if (refObj) {
         // Drop one reference; the last release destroys the object.
         long prevCount = _InterlockedExchangeAdd((long*)&refObj->refCount, -1);  // src: GUESS (medium)

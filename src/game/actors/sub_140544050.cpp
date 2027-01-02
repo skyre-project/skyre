@@ -45,19 +45,9 @@ struct Struct_140544050_ctxInfo {
 static_assert(sizeof(Struct_140544050_ctxInfo) == 0x20, "Struct_140544050_ctxInfo layout");
 }
 
-namespace {
-// Struct_140544050_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140544050_records {
-    unsigned long long records;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int recordCount;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140544050_records) == 0x18, "Struct_140544050_records layout");
-}
 extern "C" long long BSFixedString_length(void*);  // 140eb1380
 extern "C" bool BShkbAnimationGraph_GetGraphVariableInt_d34e0(BShkbAnimationGraph*, void*, void*);  // 140bd34e0
-extern "C" uint sub_140544050(Struct_140544050_records* records /* src: GUESS (medium) */, clib::BSFixedString* key /* src: GUESS (medium) */, uint startIdx /* src: GUESS (medium) */, Struct_140544050_ctx* ctx /* src: GUESS (medium) */) {
+extern "C" uint sub_140544050(clib::BSTArray<void>* records /* src: GUESS (medium) */, clib::BSFixedString* key /* src: GUESS (medium) */, uint startIdx /* src: GUESS (medium) */, Struct_140544050_ctx* ctx /* src: GUESS (medium) */) {
     uint recordCount;  // src: GUESS (high)
     Struct_140544050_ctxInfo* ctxInfo;  // src: GUESS (medium)
     bool matchFound;  // src: GUESS (medium)
@@ -73,14 +63,14 @@ extern "C" uint sub_140544050(Struct_140544050_records* records /* src: GUESS (m
     ulonglong k;  // src: GUESS (medium)
     int* keyArr;  // src: GUESS (medium)
     int outVal;  // src: GUESS (medium)
-    recordCount = records->recordCount;
+    recordCount = records->size;
     foundIdx = 0xffffffff;
     do {
         if (recordCount <= startIdx) return foundIdx;
         matchIdx = -1;
         if (foundIdx != 0xffffffff) return foundIdx;
         matchFound = false;
-        recordPtr = (Struct_140544050_recordPtr*)((ulonglong)startIdx * 0x88 + (longlong)records->records);
+        recordPtr = (Struct_140544050_recordPtr*)((ulonglong)startIdx * 0x88 + (longlong)records->data);
         lookupStatus = BSFixedString_length(key);
         if ((lookupStatus == 0) && (*(int*)((longlong)ctx->overrides + 0x18) != 0)) {
             matchIdx = ((int*)recordPtr)[10];

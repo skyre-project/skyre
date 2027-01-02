@@ -14,6 +14,7 @@
 #include "skd.h"
 #include "types/NiObject.h"
 
+struct NiFloatKey;
 struct BSDynamicTriShape;
 struct BSFadeNode;
 struct BSGeometry;
@@ -92,16 +93,16 @@ struct NiUVData : public NiObject {
 
     uint32_t numUOffsetKeys;                  // 10  std::uint32_t  // src: FNV_XBOX_PDB +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
-    void* uOffsetKeys;                        // 18  // src: FNV_XBOX_PDB +0x18 (old: unk18)
+    NiFloatKey* uOffsetKeys;                  // 18  // src: FNV_XBOX_PDB +0x18 (old: unk18)  // type src: FO4_PDB
     int32_t uOffsetType;                      // 20  std::int32_t  // src: FNV_XBOX_PDB +0x20 (old: unk20)
     uint32_t numVOffsetKeys;                  // 24  std::uint32_t  // src: FNV_XBOX_PDB +0x24 (old: unk24)
-    void* vOffsetKeys;                        // 28  // src: FNV_XBOX_PDB +0x28 (old: unk28)
+    NiFloatKey* vOffsetKeys;                  // 28  // src: FNV_XBOX_PDB +0x28 (old: unk28)  // type src: FO4_PDB
     int32_t vOffsetType;                      // 30  std::int32_t  // src: FNV_XBOX_PDB +0x30 (old: unk30)
     uint32_t numUTilingKeys;                  // 34  std::uint32_t  // src: FNV_XBOX_PDB +0x34 (old: unk34)
-    void* uTilingKeys;                        // 38  // src: FNV_XBOX_PDB +0x38 (old: unk38)
+    NiFloatKey* uTilingKeys;                  // 38  // src: FNV_XBOX_PDB +0x38 (old: unk38)  // type src: FO4_PDB
     int32_t uTilingType;                      // 40  std::int32_t  // src: FNV_XBOX_PDB +0x40 (old: unk40)
     uint32_t numVTilingKeys;                  // 44  std::uint32_t  // src: FNV_XBOX_PDB +0x44 (old: unk44)
-    void* vTilingKeys;                        // 48  // src: FNV_XBOX_PDB +0x48 (old: unk48)
+    NiFloatKey* vTilingKeys;                  // 48  // src: FNV_XBOX_PDB +0x48 (old: unk48)  // type src: FO4_PDB
     int32_t vTilingType;                      // 50  std::int32_t  // src: FNV_XBOX_PDB +0x50 (old: unk50)
     unsigned char _pad_54[0x4];
     uint32_t lastVOffset;                     // 58  std::uint32_t  // src: FNV_XBOX_PDB +0x58 (old: unk58)

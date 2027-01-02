@@ -8,16 +8,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405fe530_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405fe530_v8 {
-    char* vtbl;                        // 00  src: GUESS (medium)
-    int refCount;                          // 08  src: GUESS (medium)
-    int weakCount;                          // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405fe530_v8) == 0x10, "Struct_1405fe530_v8 layout");
-}
-
-namespace {
 // Struct_1405fe530_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fe530_v5 {
     unsigned char _pad_0[0x140];
@@ -76,12 +66,12 @@ extern "C" long long sub_1405fe530() {
                 (*(void (**)(void*, bool))(*(char**)unk50 + 0x20))(unk50, unk50 != (char*)&object->callbackStorage);
                 object->callback = 0;
             }
-            Struct_1405fe530_v8* unk10 = (Struct_1405fe530_v8*)object->sharedOwner;
+            NiRefObject* unk10 = (NiRefObject*)object->sharedOwner;
             if (unk10) {
-                if (_InterlockedExchangeAdd((volatile long*)&unk10->refCount, -1) == 1) {
-                    (*(void (**)(void*))(unk10->vtbl))(unk10);
-                    if (_InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
-                        ((NiRefObject*)unk10)->DeleteThis();
+                if (_InterlockedExchangeAdd((volatile long*)&unk10->_refCount, -1) == 1) {
+                    (*(void (**)(void*))((*(char **)unk10)))(unk10);
+                    if (_InterlockedExchangeAdd((volatile long*)&unk10->unk0C, -1) == 1)
+                        unk10->DeleteThis();
                 }
             }
             ((void (*)(void*, unsigned int))operator_delete_sized)(object, 0xb8);

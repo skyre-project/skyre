@@ -1,6 +1,8 @@
 // BSEventEveryNEventsModifier: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSEventEveryNEventsModifier.h
 #include "types/hkMemoryRouter.h"
+#include "types/hkbCharacter.h"
+#include "types/hkbEventSequencedDataSequencedEvent.h"
 #include "types/Struct_140bb70c0.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/BSEventEveryNEventsModifier.h"
@@ -10,26 +12,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140bb70c0_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140bb70c0_unk00 {
-    unsigned char _pad_0[0x80];
-    long long eventQueue;  // 80  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140bb70c0_record: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140bb70c0_record {
     unsigned char _pad_0[0x8];
     long long payload;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140bb70c0_retval: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140bb70c0_retval {
-    unsigned char event[0x10];          // 00  src: GUESS (medium)
-    long long sender;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -110,7 +96,6 @@ extern "C" void hkReferencedObject_AddReference(hkReferencedObject* obj);  // 14
 struct RefObj_140bb7340;
 
 // sub_140bb7020  name: BSEventEveryNEventsModifier::BSEventEveryNEventsModifier  // src: LE_MAP (??0BSEventEveryNEventsModifier@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_140bb7020: ctor for BSEventEveryNEventsModifier (hkbNode base), returns this
 BSEventEveryNEventsModifier* BSEventEveryNEventsModifier::Construct() {
     SKD_FN(140bb7020);
     BSEventEveryNEventsModifier* self /* src: GUESS (high) */ = this;
@@ -142,10 +127,10 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
             if (buffer)
                 retval = arContext->unk18;
             else
-                retval = ((Struct_140bb70c0_unk00*)arContext->unk00)->eventQueue;
+                retval = (long long)((hkbCharacter*)arContext->unk00)->eventQueue;
             if (retval) {
                 if (!buffer)
-                    buffer = (Struct_140bb70c0_buffer*)((Struct_140bb70c0_unk00*)arContext->unk00)->eventQueue;
+                    buffer = (Struct_140bb70c0_buffer*)((hkbCharacter*)arContext->unk00)->eventQueue;
                 Struct_140bb70c0_treeNode* treeNode = (Struct_140bb70c0_treeNode*)buffer->treeNode;  // src: GUESS (low)
                 __int64 idx = this->eventToSendId;  // src: GUESS (low)
                 __m128i record;  // src: GUESS (low)
@@ -172,8 +157,8 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
                     buffer->writeIndex = 0;
                 __int64 slotOffset = 3LL * buffer->writeIndex;  // src: GUESS (low)
                 retval = buffer->retval;
-                _mm_storeu_si128((__m128i*)&((Struct_140bb70c0_retval*)(&((unsigned long long*)retval)[slotOffset]))->event[0], record);
-                ((Struct_140bb70c0_retval*)(&((unsigned long long*)retval)[slotOffset]))->sender = (__int64)this;
+                _mm_storeu_si128((__m128i*)&((unsigned char*)&((hkbEventSequencedDataSequencedEvent*)(&((unsigned long long*)retval)[slotOffset]))->event)[0], record);
+                ((hkbEventSequencedDataSequencedEvent*)(&((unsigned long long*)retval)[slotOffset]))->event.sender = (void *)(__int64)this;
                 ++buffer->writeIndex;
                 ++buffer->count;
             }
@@ -313,7 +298,7 @@ BSEventEveryNEventsModifier* BSEventEveryNEventsModifier::Construct_140bb7340(BS
     oldPtrA = (Opaque_140bb7340_oldPtrA*)this->eventToCheckForPayload;
     if (oldPtrA)
         ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)((hkReferencedObject*)oldPtrA);
-    this->eventToCheckForPayload = srcPtrA;
+    this->eventToCheckForPayload = (hkbEventPayload*)srcPtrA;
     this->eventToSendId = (unsigned int)arToCopy->eventToSendId;
     this->eventToSendPayload = 0;
     srcPtrB = (Opaque_140bb7340_oldPtrB*)arToCopy->eventToSendPayload;
@@ -322,7 +307,7 @@ BSEventEveryNEventsModifier* BSEventEveryNEventsModifier::Construct_140bb7340(BS
     oldPtrB = (Opaque_140bb7340_oldPtrB*)this->eventToSendPayload;
     if (oldPtrB)
         ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)((hkReferencedObject*)oldPtrB);
-    this->eventToSendPayload = srcPtrB;
+    this->eventToSendPayload = (hkbEventPayload*)srcPtrB;
     this->numberOfEventsBeforeSend = (unsigned char)arToCopy->numberOfEventsBeforeSend;
     this->minimumNumberOfEventsBeforeSend = (unsigned char)arToCopy->minimumNumberOfEventsBeforeSend;
     this->randomizeNumberOfEvents = (unsigned char)arToCopy->randomizeNumberOfEvents;

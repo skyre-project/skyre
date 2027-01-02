@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed: writes a NUL-terminated string into the paged buffer at a1+0x10, emits trailing terminator and field records, then resets a 0x18-stride table at a1+0x90 and clears a1+0xB8/0x98.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140e7f1b0.h"
 #include <windows.h>
 #include <intrin.h>
@@ -23,15 +24,6 @@ struct Struct_140e7f1b0_a1_2 {
     unsigned char unkDC[0x4];  // DC  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e7f1b0_a1_2) == 0xE0, "Struct_140e7f1b0_a1_2 layout");
-}
-
-namespace {
-// Struct_140e7f1b0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e7f1b0_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e7f1b0_result) == 0x10, "Struct_140e7f1b0_result layout");
 }
 
 namespace {
@@ -61,7 +53,6 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* name /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */, unsigned int nominalSize /* src: GUESS (medium) */,
                                             unsigned int ascent /* src: GUESS (medium) */, unsigned int descent /* src: GUESS (medium) */, unsigned int leading /* src: GUESS (medium) */) {
     char ch = *name;
-    char* i = name;
     while (ch) {
         Struct_140e7f1b0* unk10 = (Struct_140e7f1b0*)self->fontStream;
         unsigned long long unk00 = unk10->size;
@@ -70,10 +61,10 @@ extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* nam
             GArrayPagedBase_allocatePage_81170(self->fontStream, unk00 >> 0xC);
             unk00 = unk10->size;
         }
-        ++i;
+        ++name;
         *(char*)((unk00 & 0xFFF) + ((unsigned long long*)unk10->pages)[pageIndex]) = ch;
         ++unk10->size;
-        ch = *i;
+        ch = *name;
     }
     Struct_140e7f1b0* nameData = (Struct_140e7f1b0*)self->fontStream;
     unsigned long long nameSize = nameData->size;
@@ -95,10 +86,10 @@ extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* nam
     self->offsetTablePos = *dataSize;
     GFxPathDataEncoder_WriteUInt32fixlen(&self->fontStream, 0);
     GFxPathDataEncoder_WriteUInt32fixlen(&self->fontStream, 0);
-    Struct_140e7f1b0_result* result = (Struct_140e7f1b0_result*)self->glyphSet;
+    GHashSetBase__TableType* result = (GHashSetBase__TableType*)self->glyphSet;
     if (result) {
         unsigned long long offset = 0;
-        unsigned long long remaining = result->sizeMask + 1;
+        unsigned long long remaining = result->SizeMask + 1;
         do {
             char* unk90 = (char*)self->glyphSet;
             if (((Struct_140e7f1b0_unk90*)((char*)unk90 + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
@@ -106,7 +97,7 @@ extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* nam
             offset += 0x18;
             --remaining;
         } while (remaining);
-        result = (Struct_140e7f1b0_result*)((unsigned long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(
+        result = (GHashSetBase__TableType*)((unsigned long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(
             GMemory_pGlobalHeap, self->glyphSet);
         self->glyphSet = 0;
     }

@@ -1,5 +1,7 @@
 // name: GFxEditTextCharacter::SetStyledText  // src: GUESS (confidence: low) (gives the document a new styled text, marks the movie as changed and updates the field)
 // locals: src: GUESS (confidence: medium) (named from their use)
+#include "types/GFxTextCompositionString.h"
+#include "types/GFxMovieRoot.h"
 
 namespace {
 // Struct_140d99480_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -29,26 +31,6 @@ static_assert(sizeof(Struct_140d99480_v3) == 0x30, "Struct_140d99480_v3 layout")
 }
 
 namespace {
-// Struct_140d99480_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d99480_v4 {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d99480_v4) == 0x10, "Struct_140d99480_v4 layout");
-}
-
-namespace {
-// Struct_140d99480_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d99480_v5 {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-    unsigned char _pad_25E4[0x4];
-};
-static_assert(sizeof(Struct_140d99480_v5) == 0x25E8, "Struct_140d99480_v5 layout");
-}
-
-namespace {
 // Struct_140d99480_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d99480_a1 {
     Struct_140d99480_unk00* vtbl;  // 00  src: GUESS (medium)
@@ -65,13 +47,13 @@ extern "C" long long sub_140d99480(Struct_140d99480_a1* character /* src: GUESS 
     Struct_140d99480_result* result = (Struct_140d99480_result*)self->docView;
     Struct_140d99480_v3* unk180 = (Struct_140d99480_v3*)result->editorKit;
     if (unk180) {
-        Struct_140d99480_v4* unk28 = (Struct_140d99480_v4*)unk180->compositionString;
+        GFxTextCompositionString* unk28 = (GFxTextCompositionString*)unk180->compositionString;
         if (unk28) {
-            ++unk28->refCount;
+            ++unk28->RefCount;
             GFxTextCompositionString_SetCursorPosition(unk28, styledText);
-            Struct_140d99480_v5* movieRoot = (Struct_140d99480_v5*)(*(char* (**)(void*))(character->vtbl)->unkA8)(character);
+            GFxMovieRoot* movieRoot = (GFxMovieRoot*)(*(char* (**)(void*))(character->vtbl)->unkA8)(character);
             if (movieRoot)
-                movieRoot->flags |= 0x400u;
+                movieRoot->Flags |= 0x400u;
             return GRefCountNTSImpl_Release(unk28);
         }
     }

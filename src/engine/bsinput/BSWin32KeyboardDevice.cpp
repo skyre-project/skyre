@@ -30,16 +30,6 @@ struct Struct_140e126f0_diVtbl {
 static_assert(sizeof(Struct_140e126f0_diVtbl) == 0x70, "Struct_140e126f0_diVtbl layout");
 }
 
-namespace {
-// Struct_140e127c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e127c0_this {
-    unsigned char _pad_0[0x292];
-    char leftShiftState;  // 292  src: GUESS (medium)
-    unsigned char _pad_293[0xB];
-    char rightShiftState;  // 29E  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e127c0_this) == 0x29F, "Struct_140e127c0_this layout");
-}
 extern "C" void BSInputDevice_dtor_12630(BSKeyboardDevice*, char);  // 140e12630
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
@@ -158,8 +148,8 @@ void BSWin32KeyboardDevice::Poll(float timeDelta /* src: GUESS (high) */) {
             if (chr) {
                 BSInputEventQueue_EnqueueCharEvent(BSInputEventQueue_pInstance, chr);
             } else if (vscan) {
-                char leftShift = ((Struct_140e127c0_this*)this)->leftShiftState;
-                char rightShift = ((Struct_140e127c0_this*)this)->rightShiftState;
+                char leftShift = this->leftShiftState;
+                char rightShift = this->rightShiftState;
                 int pwszBuff = 0;  // src: GUESS (medium) ToUnicode output buffer
                 if ((*(char*)&this->curState[58]) < 0 && (*(char*)&this->prevState[58]) >= 0)
                     *(char*)&this->capsLockOn = *(char*)&this->capsLockOn == 0;

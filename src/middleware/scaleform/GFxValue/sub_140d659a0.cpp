@@ -18,15 +18,6 @@ static_assert(sizeof(Struct_140d659a0_v5) == 0xA0, "Struct_140d659a0_v5 layout")
 }
 
 namespace {
-// Struct_140d659a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d659a0_v6 {
-    unsigned char _pad_0[0x338];
-    void* unk338;  // 338
-};
-static_assert(sizeof(Struct_140d659a0_v6) == 0x340, "Struct_140d659a0_v6 layout");
-}
-
-namespace {
 // Struct_140d659a0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d659a0_a2 {
     unsigned char _pad_0[0xD0];
@@ -51,9 +42,9 @@ extern "C" void sub_140d659a0(GFxSprite* self, GFxSprite* phitArea) {
     if (hitAreaHandle) {
         Struct_140d659a0_v5* character = (Struct_140d659a0_v5*)GFxCharacterHandle_ResolveCharacter(hitAreaHandle, self->pRoot);
         if (character) {
-            Struct_140d659a0_v6* oldHitArea = (Struct_140d659a0_v6*)GASObjectInterface_ToSprite_14810((void**)&character->objectInterface);
+            GFxSprite* oldHitArea = (GFxSprite*)GASObjectInterface_ToSprite_14810((void**)&character->objectInterface);
             if (oldHitArea)
-                oldHitArea->unk338 = 0;
+                oldHitArea->pHitAreaHolder = 0;
         }
     }
     GFxMovieRoot* root = self->pRoot;

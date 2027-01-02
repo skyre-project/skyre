@@ -1,13 +1,8 @@
 // name: BSTArray_BSFixedString_CopyAssign  // src: GUESS (confidence: medium) (copies BSFixedString elements via operator=, resizes via BSTArray_BSFixedString_Resize, grows capaci)
 // sub_140a77660: BSTArray<T*> copy-assign/append from src into dst (grows via sub_140ce0c10); returns 1 on success
 #include "types/_nested.h"
+#include "types/BSFixedString.h"
 #include "global_names.h"  // global names
-
-// Opaque_140a77660_dstSlot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a77660_dstSlot;
-
-// Opaque_140a77660_dstSlot2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a77660_dstSlot2;
 
 namespace {
 // Struct_140a77660_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,7 +32,7 @@ extern "C" char sub_140a77660(Struct_140a77660_src* src /* src: GUESS (medium) *
             char** srcEnd = srcCur + srcCount;  // src: GUESS (medium)
             if (srcCur != srcEnd) {
                 do {
-                    Opaque_140a77660_dstSlot* dstSlot = (Opaque_140a77660_dstSlot*)(*(char***)dst + copyIdx);  // src: GUESS (medium)
+                    BSFixedString* dstSlot = (BSFixedString*)(*(char***)dst + copyIdx);  // src: GUESS (medium)
                     copyIdx = copyIdx + 1;
                     BSFixedString_assign_b11e0(dstSlot, srcCur);
                     srcCur += 1;
@@ -68,7 +63,7 @@ extern "C" char sub_140a77660(Struct_140a77660_src* src /* src: GUESS (medium) *
                 // past existing elements: append a new pointer slot
                 BSTArray_AppendPointer_2e490(dst, srcIt2);
             } else {
-                Opaque_140a77660_dstSlot2* dstSlot2 = (Opaque_140a77660_dstSlot2*)(*(char***)dst + appendIdx);  // src: GUESS (medium)
+                BSFixedString* dstSlot2 = (BSFixedString*)(*(char***)dst + appendIdx);  // src: GUESS (medium)
                 appendIdx = appendIdx + 1;
                 BSFixedString_assign_b11e0(dstSlot2, srcIt2);
             }

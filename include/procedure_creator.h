@@ -17,10 +17,19 @@ struct ProcedureCreator : auto_register::Creator {
 };
 
 // for the functions that call ProcedureFactory::GetSingleton where the others have it inlined
-struct CalledProcedureCreator : auto_register::Creator {
-    template <class Key> __forceinline CalledProcedureCreator(const Key& typeName, const void* creatorVftable) {
-        RegisterIn<creator_managers::Procedures, &ProcedureFactory::GetSingleton>(typeName);
+struct StaticProcedureCreator : auto_register::Creator {
+    __forceinline ~StaticProcedureCreator() { vftable = IBSTCreator_IProcedure_vftable; }
+};
+
+// A creator is in the map before it gets its own vtable: the base class puts it there.
+struct RegisteredProcedureCreator : StaticProcedureCreator {
+    template <class Key> __forceinline RegisteredProcedureCreator(const Key& typeName) {
+        RegisterThrowing<creator_managers::Procedures, &ProcedureFactory::GetSingleton>(typeName);
+    }
+};
+
+struct CalledProcedureCreator : RegisteredProcedureCreator {
+    template <class Key> __forceinline CalledProcedureCreator(const Key& typeName, const void* creatorVftable) : RegisteredProcedureCreator(typeName) {
         vftable = creatorVftable;
     }
-    __forceinline ~CalledProcedureCreator() { vftable = IBSTCreator_IProcedure_vftable; }
 };

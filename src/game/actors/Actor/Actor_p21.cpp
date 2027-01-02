@@ -4,6 +4,8 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/MemoryManager.h"
+#include "engine_views.h"
+#include "types/BSAnimationGraphManager.h"
 #include "types/IAnimationGraphManagerHolder.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
@@ -16,20 +18,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_1406b7c40_a1_el.h"
-namespace {
-// Struct_1406c7cb0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406c7cb0_owner {
-    unsigned char _pad_0[0x40];
-    int capacityFlags;  // 40  src: GUESS (low)
-    unsigned char _pad_44[0x4];
-    void* entryBase;                        // 48  src: GUESS (low)
-    unsigned int count;                 // 50  src: GUESS (medium)
-    unsigned char _pad_54[0x4];
-    unsigned char _pad_58[0x48];
-    unsigned char updateLock[0x1];  // A0 only its address is used: extent unknown  src: GUESS (low) (field of BSAnimationGraphManager)
-};
-static_assert(sizeof(Struct_1406c7cb0_owner) == 0xA8, "Struct_1406c7cb0_owner layout");
-}
 extern "C" int DAT_14207b1b0[];
 extern "C" char DAT_14207b1d8[];
 extern "C" unsigned long long Actor_SetHavokWeapon_c7e50(TESObjectREFR*, bool, unsigned);  // 1406c7e50
@@ -66,15 +54,6 @@ struct Struct_1406d34a0_node {
 };
 static_assert(sizeof(Struct_1406d34a0_node) == 0xC, "Struct_1406d34a0_node layout");
 }
-namespace {
-// Struct_1406d34a0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406d34a0_prevNode {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1406d34a0_prevNode) == 0x10, "Struct_1406d34a0_prevNode layout");
-}
 struct MemoryManager;
 extern "C" void* MountInteraction_ctor_3ca00(MountInteraction*, TESObjectREFR*, TESObjectREFR*);  // 14073ca00
 extern "C" bool Actor_IsBeingRidden(Actor*);  // 1406be200
@@ -108,16 +87,16 @@ unsigned long long Actor::ProcessEntryIndices(unsigned idx) {
         RefP8 ref;
         ref.p = 0;
         if (static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&ref.p)) {
-            Struct_1406c7cb0_owner* owner = (Struct_1406c7cb0_owner*)ref.p;  // src: GUESS (medium) (object fetched from the this+0x38 holder)
+            BSAnimationGraphManager* owner = (BSAnimationGraphManager*)ref.p;  // src: GUESS (medium) (object fetched from the this+0x38 holder)
             AutoMemContext tag(MC_HAVOK_BEHAVIOR);
             SpinG lockGuard;  // src: GUESS (medium) (scoped spin lock on owner+0xa0)
             BSAutoLock_BSSpinLock_ctor(&lockGuard.l, &owner->updateLock);
             int visitOk = 1;  // src: GUESS (low) (visitor return; loop stops on 0)
             char* entryBase;  // src: GUESS (medium) (base of owner's entry array)
-            for (unsigned i = 0; i < owner->count; visitOk = RagdollSystemUtils_HasRagdollFunctor_call(&visitFlag, (char*)&((Struct_1406b7c40_a1_el*)entryBase)[i++])) {
+            for (unsigned i = 0; i < owner->graphs.size; visitOk = RagdollSystemUtils_HasRagdollFunctor_call(&visitFlag, (char*)&((Struct_1406b7c40_a1_el*)entryBase)[i++])) {
                 if (!visitOk) break;
-                entryBase = (char*)&owner->entryBase;
-                if (owner->capacityFlags >= 0) entryBase = (char*)owner->entryBase;
+                entryBase = (char*)&owner->graphs.data;
+                if (((int)owner->graphs.capacity) >= 0) entryBase = (char*)owner->graphs.data;
             }
         }
     }
@@ -171,7 +150,7 @@ unsigned char Actor::Mount(Actor* second /* src: GUESS (medium) */, unsigned cha
                 MountInteraction* nodeMem = (MountInteraction*)(Node::operator new(0x38));  // src: GUESS (medium) raw node storage
                 MountInteraction* node = 0;  // src: GUESS (medium) new request node
                 if (nodeMem) node = nodeMem->Construct_14073ca00(this, second);
-                Struct_1406d34a0_prevNode* prevNode = (Struct_1406d34a0_prevNode*)ref.p;  // src: GUESS (medium) node currently held by ref
+                CountedObject* prevNode = (CountedObject*)ref.p;  // src: GUESS (medium) node currently held by ref
                 if ((char*)node != (char*)prevNode) {
                     if (node) _InterlockedIncrement((long*)(int*)&node->_refCount);
                     ref.p = (char*)node;

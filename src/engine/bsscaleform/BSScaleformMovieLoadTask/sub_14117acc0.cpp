@@ -2,6 +2,7 @@
 // sub_14117acc0 (promoted): fixed hidden arg -- retail passes a2 (rdx) through to the grow check sub_14117b390.
 // Hash-table insert/update of a 0x28-byte bucket keyed by a4 (open addressing, linear probe, value copied from a3).
 #include "types/GStringDH.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_14117acc0.h"
 #include "skd_ints.h"
 namespace {
@@ -10,15 +11,6 @@ struct Struct_14117acc0_slot {
     unsigned long long unk00[5];  // 00
 };
 static_assert(sizeof(Struct_14117acc0_slot) == 0x28, "Struct_14117acc0_slot layout");
-}
-
-namespace {
-// Struct_14117acc0_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14117acc0_unk00 {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14117acc0_unk00) == 0x10, "Struct_14117acc0_unk00 layout");
 }
 
 struct GString;
@@ -66,11 +58,11 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
     unsigned long long probeIndex;  // src: GUESS (medium) next free slot
     unsigned long long result;  // src: GUESS (medium) return value (value[2])
     Struct_14117acc0_bucket* bucket;  // src: GUESS (medium) slot at bucketIndex
-    Struct_14117acc0_unk00* entries;  // src: GUESS (medium) table storage base
+    GHashSetBase__TableType* entries;  // src: GUESS (medium) table storage base
     sub_14117b390(table, growArg);
-    bucketIndex = ((Struct_14117acc0_unk00*)table->table)->sizeMask & hash;
+    bucketIndex = ((GHashSetBase__TableType*)table->table)->SizeMask & hash;
     ++*(unsigned long long*)table->table;
-    entries = (Struct_14117acc0_unk00*)(char*)table->table;
+    entries = (GHashSetBase__TableType*)(char*)table->table;
     bucket = (Struct_14117acc0_bucket*)((Struct_14117acc0_slot*)entries + bucketIndex);
     if (bucket->probeIndex == 0xFFFFFFFFFFFFFFFEull) {
         bucket->probeIndex = 0xFFFFFFFFFFFFFFFFull;
@@ -87,7 +79,7 @@ extern "C" unsigned long long sub_14117acc0(Struct_14117acc0* table /* src: GUES
         unsigned long long chainIdx;  // src: GUESS (low) chain walk index
         probeIndex = bucketIndex;
         do {
-            probeIndex = entries->sizeMask & (probeIndex + 1);
+            probeIndex = entries->SizeMask & (probeIndex + 1);
             probeBucket = (Struct_14117acc0_probeBucket*)((Struct_14117acc0_slot*)entries + probeIndex);
         } while (probeBucket->chainNext != 0xFFFFFFFFFFFFFFFEull);
         if (bucket->bucketIndex == bucketIndex) {

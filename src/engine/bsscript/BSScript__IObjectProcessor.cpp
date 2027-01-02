@@ -28,7 +28,7 @@ void BSScript__IObjectProcessor::Destruct_1414c79e0() {
 }
 
 // sub_1414c8990  name: BSScript::IObjectProcessor::`scalar deleting destructor'  // src: FO4_PDB (BSScript::IObjectProcessor::`scalar deleting destructor', vtable sim 0.73)
-// sub_1414c8990: BSScript::IObjectProcessor scalar deleting dtor (vtable store, conditional free(this, 8))
+// sub_1414c8990: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IObjectProcessor* BSScript__IObjectProcessor::Destruct_1414c8990(char flag /* src: GUESS (medium) */) {
     SKD_FN(1414c8990);
     BSScript__IObjectProcessor* self = this;

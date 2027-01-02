@@ -1,6 +1,10 @@
 // name: CombatBehaviorContextDodgeThreat::CheckShouldDodge  // src: LE_MAP (?CheckShouldDodge@CombatBehaviorContextDodgeThreat@@QAE_NXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 2.1 above the next one)
 // sub_14087db70: TLS-cached actor check; resolves a handle, runs predicates, and releases the handle ref.
 #include "types/NiRefObject.h"
+#include "types/CombatState.h"
+#include "types/CombatController.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/Actor.h"
 #include <windows.h>
 #include <intrin.h>
@@ -17,48 +21,8 @@ struct Struct_HandleRef_p {
 };
 }
 
-namespace {
-// Struct_14087db70_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14087db70_unk158 {
-    unsigned char _pad_0[0x20];
-    char* unk20;  // 20
-};
-}
 struct Actor;
 struct IMovementInterface;
-
-namespace {
-// Struct_14087db70_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087db70_unk6A0 {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
-};
-static_assert(sizeof(Struct_14087db70_unk6A0) == 0x160, "Struct_14087db70_unk6A0 layout");
-}
-
-namespace {
-// Struct_14087db70_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087db70_unk08 {
-    unsigned char _pad_0[0x68];
-    float unk68;  // 68
-};
-static_assert(sizeof(Struct_14087db70_unk08) == 0x6C, "Struct_14087db70_unk08 layout");
-}
-
-namespace {
-// Struct_14087db70_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14087db70_ctx {
-    unsigned char _pad_0[0x8];
-    Struct_14087db70_unk08* unk08;  // 08
-    unsigned char _pad_10[0x18];
-    unsigned int handleKind;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x9C];
-    unsigned int cacheCount;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* cachedAttacker;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14087db70_ctx) == 0xD8, "Struct_14087db70_ctx layout");
-}
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
@@ -89,14 +53,14 @@ struct FHandle {
 };
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// its address is used as a function pointer, so a caller may test all of it.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14087db70() {
     bool result = false;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    Struct_14087db70_ctx* ctx = (Struct_14087db70_ctx*)((Struct_14087db70_unk158*)(((Struct_14087db70_unk6A0*)tls->currentThread)->controller))->unk20;  // src: GUESS (low)
-    if (ctx->unk08->unk68 == AITimer_fTimer) {
+    CombatController* ctx = ((CombatBehaviorThread*)tls->currentThread)->controller->combatController;  // src: GUESS (low)
+    if (ctx->state->lastThreatListChangeTime == AITimer_fTimer) {
         HandleRef targetRef;  // src: GUESS (medium)
         char* resolved = 0;  // src: GUESS (medium)
         Actor* target;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
@@ -105,7 +69,7 @@ extern "C" unsigned int sub_14087db70() {
             target = (Actor*)ctx->cachedAttacker;
             handleKind = 0;
         } else {
-            handleKind = ctx->handleKind;
+            handleKind = ctx->attackerHandle;
             target = 0;
         }
         FHandle handleRec;  // src: GUESS (medium)

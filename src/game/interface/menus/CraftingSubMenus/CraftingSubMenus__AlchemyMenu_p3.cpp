@@ -17,15 +17,6 @@ static_assert(sizeof(Struct_1409278f0_data_el) == 0x10, "Struct_1409278f0_data_e
 }
 
 namespace {
-// Struct_1409278f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409278f0_this {
-    unsigned char _pad_0[0x120];
-    char* selectedIndices;  // 120  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409278f0_this) == 0x128, "Struct_1409278f0_this layout");
-}
-
-namespace {
 // Struct_1409278f0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409278f0_vtbl {
     unsigned char _pad_0[0x8];
@@ -223,7 +214,7 @@ void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
         unsigned int i = 0;
         if (this->selectedIndexCount != 0) {
             do {
-                char* idxBase = (char*)&((Struct_1409278f0_this*)this)->selectedIndices;
+                char* idxBase = (char*)&this->indexStorage;
                 if ((*(int*)&this->selectedIndexes) >= 0)
                     idxBase = *(char**)idxBase;
                 unsigned int idx = *(unsigned int*)(idxBase + i * 4);
@@ -231,9 +222,9 @@ void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
                 unsigned int j = 0;
                 if (entry->effectCount != 0) {
                     do {
-                        char* idxBase2 = (char*)&((Struct_1409278f0_this*)this)->selectedIndices;
+                        char* idxBase2 = (char*)&this->indexStorage;
                         if ((*(int*)&this->selectedIndexes) >= 0)
-                            idxBase2 = ((Struct_1409278f0_this*)this)->selectedIndices;
+                            idxBase2 = (char*)this->indexStorage;
                         unsigned int curIdx = *(unsigned int*)(idxBase2 + i * 4);
                         unsigned int insPos = 0xFFFFFFFF;
                         if (arr1.size == 0) {

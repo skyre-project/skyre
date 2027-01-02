@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor(); // slot 000 (no vtable struct)
@@ -22,7 +23,7 @@ struct SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor {
     clib::BSFixedString refBNode;             // 30  BSFixedString  // src: COMMUNITY +0x30 (old: unk30)
     uint8_t refAHandle[4];                    // 38  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved as the first reference, whose node is looked up by refANode)
     uint8_t refBHandle[4];                    // 3C  std::uint8_t [0x4]  // src: GUESS (confidence: high) (second reference handle; its node is looked up by refBNode)
-    void* virtualMachine;                     // 40  // src: GUESS (confidence: high) (takes the script VM from GameVM; errors are logged through it)
+    BSScript__IVirtualMachine* virtualMachine;  // 40  // src: GUESS (confidence: high) (takes the script VM from GameVM; errors are logged through it)  // type src: EXE (the code stores or reads this class here)
     int8_t isAdding;                          // 48  std::int8_t  // src: GUESS (confidence: medium) (last argument of CreateOrRemoveConstraint: creates when set, removes when not)
     unsigned char _pad_49[0x7];
 

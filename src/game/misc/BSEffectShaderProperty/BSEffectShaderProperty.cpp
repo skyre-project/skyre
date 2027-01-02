@@ -2,6 +2,8 @@
 // Layout: types/BSEffectShaderProperty.h
 #include "mem_context.h"
 #include "types/BSShaderProperty__ForEachVisitor.h"
+#include "types/NiParticlesData.h"
+#include "types/NiParticles.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_14151a160.h"
 #include "types/NiObject.h"
@@ -33,14 +35,6 @@
 #include "new_object.h"
 
 MADE_BY(BSEffectShaderProperty, 0xA0, 141529a00);
-
-namespace {
-// Struct_14152a2b0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14152a2b0_unk158 {
-    unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
-};
-}
 
 namespace {
 // Struct_141529790_material_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -80,25 +74,6 @@ struct Struct_141529cb0_accumulator {
     bool ignoreFade;  // B9  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141529cb0_accumulator) == 0xBA, "Struct_141529cb0_accumulator layout");
-}
-
-namespace {
-// Struct_141529cb0_lightData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141529cb0_lightData {
-    unsigned char _pad_0[0x20];
-    unsigned char lightState;  // 20  src: GUESS (low) (field of BSShaderLightData)
-};
-static_assert(sizeof(Struct_141529cb0_lightData) == 0x21, "Struct_141529cb0_lightData layout");
-}
-
-namespace {
-// Struct_14152a210_material: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14152a210_material {
-    unsigned char _pad_0[0x58];
-    void* sourceTexture;                        // 58  src: GUESS (low) (field of BSEffectShaderMaterial)
-    void* greyscaleTexture;                        // 60  src: GUESS (low) (field of BSEffectShaderMaterial)
-};
-static_assert(sizeof(Struct_14152a210_material) == 0x68, "Struct_14152a210_material layout");
 }
 
 namespace {
@@ -205,24 +180,8 @@ __forceinline bool test_bit16(uint16_t v, unsigned n) {
 }
 extern "C" short BSTHashMap_u32_u32_IncrementCount(void* p, int v);  // 1414e8390
 extern "C" int sub_14152ab80(void* self, float* p);
-namespace {
-// Struct_14152a2b0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14152a2b0_object {
-    unsigned char _pad_0[0x158];
-    char* particleData;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14152a2b0_object) == 0x160, "Struct_14152a2b0_object layout");
-}
 extern "C" uint8_t DAT_1420d6d70;
 extern "C" char DAT_14331f190[];
-namespace {
-// Struct_14152adf0_material: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14152adf0_material {
-    unsigned char _pad_0[0x54];
-    float alpha;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14152adf0_material) == 0x58, "Struct_14152adf0_material layout");
-}
 extern "C" void* BSShaderProperty_CopyMembers(BSShaderProperty* self, void* pDest, void* arCloneData);  // 1414e72d0
 namespace {
 struct TagScope_141529390 {
@@ -430,7 +389,6 @@ BSEffectShaderProperty* BSEffectShaderProperty::Construct_141529a00() {
 }
 
 // sub_141529a80  name: BSEffectShaderProperty::~BSEffectShaderProperty  // src: EXE (RTTI BSEffectShaderProperty; destructor stores vtbl_141b40608)
-// BSEffectShaderProperty::~BSEffectShaderProperty: resets vtable, releases +0x70 holder and +0x90 member, tail-calls base dtor.
 void** BSEffectShaderProperty::Destruct() {
     SKD_FN(141529a80);
     (*(void**)this) = BSEffectShaderProperty_vftable;
@@ -571,7 +529,7 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
             unsigned char lightCount = sub_141569550((char*)this->lightData, (void**)lights, 5, &v34,
                                               (char**)activeShadowSceneNode, (char*)this, shadowLighting, (char*)&shadowLighting, 0, 0);
             BSRenderPass_SetLights((char*)pass, lightCount, lights);  // src: GUESS (low)
-            ((Struct_141529cb0_lightData*)this->lightData)->lightState = 0;
+            ((BSShaderLightData*)this->lightData)->lightState = 0;
         }
     }
     if (((geometry->flags >> 27) & 1) != 0 && (this->fadeNode->fadeStateFlags & 0x70) != 0x20) {
@@ -642,9 +600,9 @@ __int64* BSEffectShaderProperty::GetRenderPasses_ShadowMapOrMask(BSGeometry* geo
 // sub_14152a210: r = a2->vslot1(a1->+0x78->+0x58); if (r==1) a2->vslot1(a1->+0x78->+0x60); return r.
 int BSEffectShaderProperty::ForEachTexture(void* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14152a210);
-    int visitResult = ((BSShaderProperty__ForEachVisitor*)arVisitor)->Accept((NiSourceTexture*)((Struct_14152a210_material*)this->material)->sourceTexture);  // src: GUESS (medium)
+    int visitResult = ((BSShaderProperty__ForEachVisitor*)arVisitor)->Accept((NiSourceTexture*)((BSEffectShaderMaterial*)this->material)->sourceTexture);  // src: GUESS (medium)
     if (visitResult == 1) {
-        ((BSShaderProperty__ForEachVisitor*)arVisitor)->Accept((NiSourceTexture*)((Struct_14152a210_material*)this->material)->greyscaleTexture);
+        ((BSShaderProperty__ForEachVisitor*)arVisitor)->Accept((NiSourceTexture*)((BSEffectShaderMaterial*)this->material)->greyscaleTexture);
     }
     return visitResult;  // src: GUESS (low)
 }
@@ -688,7 +646,7 @@ short BSEffectShaderProperty::Unk_3B(void* param2 /* src: GUESS (low) */, void* 
 }
 
 // sub_14152acd0  name: BSEffectShaderProperty::~BSEffectShaderProperty  // src: COMMONLIB (vtable slot 0x0: ~BSEffectShaderProperty() override)
-// BSEffectShaderProperty scalar deleting destructor (sub_14152acd0)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSEffectShaderProperty* BSEffectShaderProperty::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14152acd0);
     (*(void**)this) = BSEffectShaderProperty_vftable;
@@ -761,7 +719,7 @@ uint32_t BSEffectShaderProperty::DetermineTechniqueID(BSGeometry* object /* src:
                     && (object->vertexDesc.desc & 0x200800000000000ULL) != 0 && (!alphaProp || (uint8_t)((alphaProp->alphaFlags >> 9) & 1) != 0) && (flags3 & 0x80000000ULL) > 0 && (flags3 & 0x100000000ULL) > 0;  // src: GUESS (low)
     bool flagNeedsRes = !objNotDefault ? flagBit6 : false;  // src: GUESS (low)
     bool hasNodeCheck = object != nullptr  // src: GUESS (low)
-                        && ((NiObject*)object)->AsParticlesGeom() != nullptr && ((Struct_14152a2b0_unk158*)(((Struct_14152a2b0_object*)object)->particleData))->unk68 > 0;  // src: GUESS (low)
+                        && ((NiObject*)object)->AsParticlesGeom() != nullptr && ((NiParticles*)object)->particleData->subTextureOffsetsCount > 0;  // src: GUESS (low)
     bool isAlphaTypeA = false;  // src: GUESS (low)
     bool isAlphaTypeB = false;  // src: GUESS (low)
     if (alphaProp) {
@@ -817,7 +775,7 @@ uint32_t BSEffectShaderProperty::DetermineTechniqueID(BSGeometry* object /* src:
 void BSEffectShaderProperty::SetMaterialAlpha(float value /* src: GUESS (medium) */) {
     SKD_FN(14152adf0);
     BSShaderProperty* self = this;
-    ((Struct_14152adf0_material*)self->material)->alpha = value > 0.0f ? value : 0.0f;
+    ((BSEffectShaderMaterial*)self->material)->baseColor.alpha = value > 0.0f ? value : 0.0f;
 }
 
 // sub_141529390  name: BSEffectShaderProperty::CopyMembers  // src: GUESS (confidence: medium) (copies self into dest via base call, then allocates a new light-data object for dest)

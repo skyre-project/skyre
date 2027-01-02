@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/ModelLoader.h"
+#include "types/_nested.h"
 #include "types/Struct_14019a5f0.h"
 #include "types/SynchronizedQueueNode.h"
 #include "types/Struct_1401952c0.h"
@@ -31,6 +32,7 @@
 #include "types/Struct_140152970.h"
 #include "types/NiObject.h"
 #include "types/BGSAddonNode.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "types/IOManager.h"
 #include "types/TESBoundObject.h"
@@ -334,22 +336,6 @@ extern "C" void* crt_strrchr_a97fe(const char*, int);  // 1415a97fe
 extern "C" void* FileFinder_BuildFileList_b3600(void*, const char*, int, void*);  // 140eb3600
 // Opaque_140197260_param_4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140197260_param_4;
-namespace {
-// Struct_140197260_dstList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140197260_dstList {
-    long long fileName;                    // 00  src: GUESS (medium)
-    long long next;                    // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140197260_dstList) == 0x10, "Struct_140197260_dstList layout");
-}
-namespace {
-// Struct_140197260_srcList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140197260_srcList {
-    void* fileName;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140197260_srcList) == 0x10, "Struct_140197260_srcList layout");
-}
 // 140ce32d0
 struct IOManager_140197440;
 struct IOTask;
@@ -570,14 +556,6 @@ struct Struct_140195980_src {
     int refHandle;  // 2770  model key  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195980_src) == 0x2774, "Struct_140195980_src layout");
-// Struct_140195980_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140195980_entry {
-    int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* hitColl;                        // 08  src: GUESS (low)
-    long long next;                    // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140195980_entry) == 0x18, "Struct_140195980_entry layout");
 }
 namespace {
 // Struct_140195980_newColl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -621,17 +599,6 @@ struct Struct_140196be0_DAT_14331f570 {
 static_assert(sizeof(Struct_140196be0_DAT_14331f570) == 0x118, "Struct_140196be0_DAT_14331f570 layout");
 }
 extern "C" void SignalWorkerThread_At50(void* lockState /* src: GUESS (low) */);  // 140fc27b0
-namespace {
-// Struct_140196ff0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140196ff0_self {
-    unsigned char _pad_0[0x44];
-    unsigned int queuedCount;                 // 44  src: GUESS (low)
-    unsigned int processedCount;                 // 48  src: GUESS (low)
-    unsigned char _pad_4C[0x4C];
-    unsigned char lockReferences[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ModelLoader)
-};
-static_assert(sizeof(Struct_140196ff0_self) == 0xA0, "Struct_140196ff0_self layout");
-}
 namespace {
 // Struct_140197050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140197050_self {
@@ -760,10 +727,10 @@ void ModelLoader::Destruct_140195680() {
         if (subObjB)
             ((PolymorphicObject*)subObjB)->DeletingDtor(1);
     }
-    BSTHashMap_Clear_9acd0((char*)&self->unk70[0]);
+    BSTHashMap_Clear_9acd0((char*)&self->collections);
     u64 ignoredKey;  // src: GUESS (low)
-    BSTHashMap_VisitAndClear((char*)&self->delayedQueueTable[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
-    BSTHashMap_VisitAndClear((char*)&self->queuedReferencesTable[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->delayedQueueTable, (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->queuedReferencesTable, (void*)EmptyFunction_9cf60, true, ignoredKey);
     (*(void**)&ModelLoader_pInstance) = 0;
 }
 
@@ -838,8 +805,8 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
     BSCRC32_CRC_4Bytes(hashBuf, keyBuf[0]);
 
     bool found = false;  // src: GUESS (medium)
-    if (((ModelLoader*)this)->queuedReferencesEntries != nullptr) {
-        Struct_140195c90_entry* entry = &((Struct_140195c90_entry*)((ModelLoader*)this)->queuedReferencesEntries)[(unsigned long long)(((int)((ModelLoader*)this)->queuedReferencesSize - 1U) & hashBuf[0])];  // src: GUESS (low)  // src: GUESS (medium)
+    if (((ModelLoader*)this)->queuedReferencesTable.entries != nullptr) {
+        Struct_140195c90_entry* entry = &((Struct_140195c90_entry*)((ModelLoader*)this)->queuedReferencesTable.entries)[(unsigned long long)(((int)((ModelLoader*)this)->queuedReferencesTable.capacity - 1U) & hashBuf[0])];  // src: GUESS (low)  // src: GUESS (medium)
         if (entry->next != 0) {
             do {
                 if (entry->key == keyBuf[0]) {
@@ -929,14 +896,14 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
             tls_memContext = MC_GAME_REF;
         }
 
-        sub_140199db0((long long)&((ModelLoader*)this)->queuedReferencesTable[0], keyBuf, &modelHandle, &obSlots[0]);
+        sub_140199db0((long long)&((ModelLoader*)this)->queuedReferencesTable, keyBuf, &modelHandle, &obSlots[0]);
         ref->modelState = 1;
         if (deferFlag == 0 ||
             GetCurrentThreadId() != ((Struct_140195c90_DAT_143230530*)appMain)->mainThreadID ||
             ((Struct_140195c90_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0)
             QueuedFile_QueueMe(model);
         else
-            sub_140199db0((long long)&((ModelLoader*)this)->delayedQueueTable[0], keyBuf, &modelHandle, &obSlots[1]);
+            sub_140199db0((long long)&((ModelLoader*)this)->delayedQueueTable, keyBuf, &modelHandle, &obSlots[1]);
 
         if (ref->parentCell != nullptr) {
             sub_1402c9740(ref->parentCell);  // retail 0x140195fce: rcx = ref+0x60
@@ -962,11 +929,10 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
 // sub_140196070  name: ModelLoader::CancelReference  // src: FO4_PDB (ModelLoader::CancelReference, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.883), agrees with candidate rank 1)
 void ModelLoader::CancelReference(TESObjectREFR* apRef /* name src: FO4_PDB */) {
     SKD_FN(140196070);
-    Struct_1401952c0* ctx /* src: GUESS (low) */ = (Struct_1401952c0*)this;
     if (apRef != 0 && apRef->_refCount != 0) {
         char handleBuf[24];  // src: GUESS (low) out-buffer for TESObjectREFR::GetHandle
         Opaque_140196070_id* id = (Opaque_140196070_id*)apRef->GetHandle((unsigned*)handleBuf);  // src: GUESS (low) returned value passed on as the key
-        ModelLoader_CancelReferenceHelper(ctx, apRef, id, 0);
+        ModelLoader_CancelReferenceHelper(this, apRef, id, 0);
     }
 }
 
@@ -997,11 +963,11 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
     long long lockPtr = (unsigned long long)&manager->lockReferences;  // src: GUESS (medium) lock field of the manager
     ((void (*)(void*))BSReadWriteLock_LockForWrite)((void*)lockPtr);
 
-    u64* bucketBegin = (u64*)manager->queuedReferencesEntries;  // src: GUESS (medium) hash map storage
+    u64* bucketBegin = (u64*)manager->queuedReferencesTable.entries;  // src: GUESS (medium) hash map storage
     u64* bucketEnd = 0;  // src: GUESS (medium) end of the used slots
     u64* cursor = 0;  // src: GUESS (medium) current map slot
     if (bucketBegin != 0) {
-        bucketEnd = bucketBegin + (u64)manager->queuedReferencesSize * 3;
+        bucketEnd = bucketBegin + (u64)manager->queuedReferencesTable.capacity * 3;
         cursor = bucketBegin;
         bool skipFlag = false;  // src: GUESS (low) loop state
         for (;;) {
@@ -1017,7 +983,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
     }
     u64* bucketFull = 0;  // src: GUESS (medium) one past the last slot
     if (bucketBegin != 0)
-        bucketFull = bucketBegin + (u64)manager->queuedReferencesSize * 3;
+        bucketFull = bucketBegin + (u64)manager->queuedReferencesTable.capacity * 3;
 
     if (cursor != bucketFull) {
         do {
@@ -1089,7 +1055,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                 eraseIt[0] = entry;
                 eraseIt[1] = bucketEnd;
                 u64 eraseOut[2];  // src: GUESS (medium) iterator returned by the erase
-                BSTScatterTable_EraseIterator(&manager->queuedReferencesTable[0], eraseOut, eraseIt);  // src: GUESS (low)
+                BSTScatterTable_EraseIterator(&manager->queuedReferencesTable, eraseOut, eraseIt);  // src: GUESS (low)
                 cursor = (u64*)eraseOut[0];
                 bucketEnd = (u64*)eraseOut[1];
             }
@@ -1104,8 +1070,8 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                     ((PolymorphicObject*)heldRef)->DeletingDtor(1);
             }
             bucketFull = 0;
-            if (manager->queuedReferencesEntries != nullptr)
-                bucketFull = (u64*)&((u64(*)[3])manager->queuedReferencesEntries)[(u64)manager->queuedReferencesSize];
+            if (manager->queuedReferencesTable.entries != nullptr)
+                bucketFull = (u64*)&((u64(*)[3])manager->queuedReferencesTable.entries)[(u64)manager->queuedReferencesTable.capacity];
         } while (cursor != bucketFull);
     }
 
@@ -1222,11 +1188,11 @@ bool ModelLoader::UpdateReferencesToQueue() {
     ((void (*)(void*))BSReadWriteLock_LockForWrite)((void*)lockAddr);
     long long* curValue = 0;  // src: GUESS (medium) -- last entry value taken from the map
 
-    long long* node = (long long*)queue->delayedQueueEntries;  // src: GUESS (medium) -- map storage pointer
+    long long* node = (long long*)queue->delayedQueueTable.entries;  // src: GUESS (medium) -- map storage pointer
     long long* begin = 0;  // src: GUESS (medium) -- first non-empty bucket
     long long* end = 0;  // src: GUESS (medium) -- map end
     if (node != 0) {
-        end = node + (unsigned long long)queue->delayedQueueCapacity * 3;
+        end = node + (unsigned long long)queue->delayedQueueTable.capacity * 3;
         bool found = false;
         do {
             begin = node;
@@ -1248,23 +1214,23 @@ bool ModelLoader::UpdateReferencesToQueue() {
     for (;;) {
         begin = iter[0];
         b = begin;
-        long long data = (long long)queue->delayedQueueEntries;  // src: GUESS (medium) -- storage base
+        long long data = (long long)queue->delayedQueueTable.entries;  // src: GUESS (medium) -- storage base
         long long* fp = 0;  // src: GUESS (medium) -- storage end pointer
         if (data != 0)
-            fp = (long long*)&((Struct_140195980_unk60_el*)data)[(unsigned long long)queue->delayedQueueCapacity];
+            fp = (long long*)&((Struct_140195980_unk60_el*)data)[(unsigned long long)queue->delayedQueueTable.capacity];
         bool done = (begin == fp);  // src: GUESS (medium) -- iteration finished
         long long base = data;  // src: GUESS (low) -- storage base used for the end pointer
         if (!done) {
             long long now = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) -- current timestamp
             if ((long long)budget < now - startTime) {
-                base = (long long)queue->delayedQueueEntries;
+                base = (long long)queue->delayedQueueTable.entries;
                 done = true;
             }
         }
         if (done) {
             full = 0;
             if (base != 0)
-                full = (long long*)&((Struct_140195980_unk60_el*)base)[(unsigned long long)queue->delayedQueueCapacity];
+                full = (long long*)&((Struct_140195980_unk60_el*)base)[(unsigned long long)queue->delayedQueueTable.capacity];
             break;
         }
 
@@ -1285,7 +1251,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
         }
         QueuedFile_QueueMe(nv);
         long long itbuf[2];  // src: GUESS (medium) -- scratch output of the iterator advance
-        BSTScatterTable_EraseIterator(&queue->delayedQueueTable[0], itbuf, iter);
+        BSTScatterTable_EraseIterator(&queue->delayedQueueTable, itbuf, iter);
         iter[0] = (long long*)itbuf[0];
         iter[1] = (long long*)itbuf[1];
         heldObj = nv;
@@ -1345,21 +1311,21 @@ char* ModelLoader::BuildNIFFileList(const char* apBaseFilename /* name src: FO4_
 long long* ModelLoader::CopyFilenameList(void* srcList__p, void* dstList__p, void* param_4__p) {
     SKD_FN(140197260);
     ModelLoader* param_1 /* src: GUESS (low) */ = this;
-    Struct_140197260_srcList* srcList /* src: GUESS (medium) */ = (Struct_140197260_srcList*)srcList__p;
-    Struct_140197260_dstList* dstList /* src: GUESS (medium) */ = (Struct_140197260_dstList*)dstList__p;
+    clib::BSSimpleList<void *>* srcList /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)srcList__p;
+    clib::BSSimpleList<void *>* dstList /* src: GUESS (medium) */ = (clib::BSSimpleList<void *>*)dstList__p;
     Opaque_140197260_param_4* param_4 /* src: GUESS (low) */ = (Opaque_140197260_param_4*)param_4__p;
     AutoMemContext ts(MC_GAME_SYSTEM);  // src: GUESS (medium)
 
     if (dstList == 0) {
-        dstList = (Struct_140197260_dstList*)MMAlloc(0x10);
+        dstList = (clib::BSSimpleList<void *>*)MMAlloc(0x10);
         if (dstList != 0) {
-            dstList->fileName = 0;  // src: GUESS (medium)
+            dstList->item = 0;  // src: GUESS (medium)
             dstList->next = 0;
         }
     }
 
-    for (; srcList != 0; srcList = (Struct_140197260_srcList*)srcList->next) {
-        char* src = (char*)srcList->fileName;  // src: GUESS (medium)
+    for (; srcList != 0; srcList = srcList->next) {
+        char* src = (char*)srcList->item;  // src: GUESS (medium)
         s64 i = -1, n;  // src: GUESS (low)
         do {
             n = i;
@@ -1368,18 +1334,18 @@ long long* ModelLoader::CopyFilenameList(void* srcList__p, void* dstList__p, voi
         char* dst = (char*)MMAlloc(n + 2);  // src: GUESS (medium)
         strcpy_s(dst, n + 2, src);
         if (dst != 0) {
-            if (dstList->fileName != 0) {
-                Struct_140197260_dstList* node = (Struct_140197260_dstList*)MMAlloc(0x10);  // src: GUESS (medium)
-                Struct_140197260_dstList* nn = 0;  // src: GUESS (medium)
+            if (dstList->item != 0) {
+                clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)MMAlloc(0x10);  // src: GUESS (medium)
+                clib::BSSimpleList<void *>* nn = 0;  // src: GUESS (medium)
                 if (node != 0) {
-                    node->fileName = dstList->fileName;
+                    node->item = (void *)(long long)dstList->item;
                     node->next = 0;
                     nn = node;
                 }
                 nn->next = dstList->next;
-                dstList->next = (long long)nn;
+                dstList->next = nn;
             }
-            dstList->fileName = (long long)dst;
+            dstList->item = (void *)(long long)dst;
         }
     }
 
@@ -1441,14 +1407,13 @@ void ModelLoader::CancelAllFiles() {
 // sub_140197a30  name: ModelLoader::LoadAddonNodes  // src: LE_MAP (?LoadAddonNodes@ModelLoader@@QAEXPAVTESObjectREFR@@PAVNiNode@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void ModelLoader::LoadAddonNodes(void* flagsObj__p, NiObjectNET* refObj /* src: GUESS (low) */) {
     SKD_FN(140197a30);
-    Struct_1401952c0* ctx /* src: GUESS (low) */ = (Struct_1401952c0*)this;
     Struct_140197a30_flagsObj* flagsObj /* src: GUESS (low) */ = (Struct_140197a30_flagsObj*)flagsObj__p;
     if (refObj) {
         NiIntegerExtraData* record = (NiIntegerExtraData*)refObj->GetExtraData((long long*)BSXFlags_TagS);  // src: GUESS (medium) integer extra data (the BSX flags record: value at +0x18)
         if (record) {
             if (flagsObj && (((unsigned char)((unsigned)record->value >> 4)) & 1) != 0 &&
                 (((unsigned char)(flagsObj->formFlags >> 7)) & 1) == 0)
-                ModelLoader_LoadAddons(ctx, refObj);
+                ModelLoader_LoadAddons(this, refObj);
         }
     }
 }
@@ -1460,7 +1425,6 @@ void ModelLoader::LoadAddonNodes(void* flagsObj__p, NiObjectNET* refObj /* src: 
 // recurse into every child (param_2[0x23][i], vfunc[0x18]).
 void ModelLoader::LoadAddons(void* node__p) {
     SKD_FN(140197aa0);
-    Struct_1401952c0* ctx /* src: GUESS (low) */ = (Struct_1401952c0*)this;
     Struct_140197aa0_node* node /* src: GUESS (medium) */ = (Struct_140197aa0_node*)node__p;
     if (node == 0)
         return;
@@ -1492,7 +1456,7 @@ void ModelLoader::LoadAddons(void* node__p) {
             if (child != 0) {
                 long long childNode = (long long)((NiObject*)child)->AsNode();  // src: GUESS (medium)
                 if (childNode != 0)
-                    ModelLoader_LoadAddons(ctx, (Struct_140197aa0_node*)childNode);
+                    ModelLoader_LoadAddons(this, (Struct_140197aa0_node*)childNode);
             }
             ++childIdx;
         } while ((unsigned)childIdx < (unsigned short)node->childCount);
@@ -1592,26 +1556,14 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
 
     if (handle != 0) {
         bool hit = false;  // src: GUESS (medium)
-        unsigned hashKey[2];  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(hashKey, modelKey[0]);
-        if (mgr->collectionEntries != nullptr) {
-            Struct_140195980_entry* entry = (Struct_140195980_entry*)((long long)mgr->collectionEntries +  // src: GUESS (low)
-                                                                      (unsigned long long)(((int)mgr->unk74 - 1U) & hashKey[0]) * 0x18);  // src: GUESS (medium)
-            bool atEnd = (entry->next == 0);  // src: GUESS (medium)
-            while (!atEnd) {
-                if (entry->key == modelKey[0]) {
-                    QueuedFile* hitColl = (QueuedFile*)entry->hitColl;  // src: GUESS (medium)
-                    if (hitColl != 0) {
-                        _InterlockedExchangeAdd((long*)&hitColl->refCount, 1);
-                        coll = hitColl;
-                        collHold = hitColl;
-                    }
-                    hit = true;
-                    break;
-                }
-                entry = (Struct_140195980_entry*)entry->next;
-                atEnd = (&entry->key == mgr->collectionSentinel);
+        QueuedFile* hitColl;  // src: GUESS (medium)
+        if (hash_map::TableOf<uint32_t, QueuedFile*>(mgr->collections).Find(modelKey[0], hitColl)) {
+            if (hitColl != 0) {
+                _InterlockedExchangeAdd((long*)&hitColl->refCount, 1);
+                coll = hitColl;
+                collHold = hitColl;
             }
+            hit = true;
         }
 
         if (!hit) {
@@ -1717,10 +1669,9 @@ IOManager* ModelLoader::ResetThreadState() {
 // Calls sub_140ce3250(this+0x98), returns this->[0x44]-this->[0x48], then calls sub_140ce3510(this+0x98) if non-null.
 unsigned ModelLoader::GetPendingCount() {
     SKD_FN(140196ff0);
-    Struct_140196ff0_self* self /* src: GUESS (high) */ = (Struct_140196ff0_self*)this;
-    char* lockPtr = (char*)&self->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
+    char* lockPtr = (char*)&this->lockReferences;  // src: GUESS (medium) lock at +0x98, passed to lock/unlock
     BSReadWriteLock_LockForRead(lockPtr);
-    unsigned delta = self->queuedCount - self->processedCount;  // src: GUESS (medium) difference of two counters
+    unsigned delta = this->delayedQueueTable.capacity - this->delayedQueueTable.free;  // src: GUESS (medium) difference of two counters
     if (lockPtr)
         BSReadWriteLock_UnlockForRead(lockPtr);
     return delta;  // src: GUESS (low)

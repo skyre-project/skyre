@@ -45,7 +45,7 @@ BSEventNotifyControl DoorObstacleAdapter::ProcessEvent(TESOpenCloseEvent* ref /*
 }
 
 // sub_1406510e0  name: DoorObstacleAdapter::`scalar deleting destructor'  // src: LE_MAP (??_GDoorObstacleAdapter@@UAEPAXI@Z, matched by vtable slot 0x0 of DoorObstacleAdapter)
-// BSTEventSink<TESOpenCloseEvent> scalar deleting destructor: set vtable, conditionally free (size 8), return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 DoorObstacleAdapter* DoorObstacleAdapter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1406510e0);
     *(void**)this = BSTEventSink_TESOpenCloseEvent_vftable;

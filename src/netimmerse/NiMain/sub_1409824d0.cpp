@@ -5,6 +5,7 @@
 // Grid -> local position: x = (w/2 - (gx + ox)) * DAT_1420ada90, y = (gy + oy) * DAT_1420adaa8,
 // z = DAT_1420adad8 - (gy + oy) * DAT_1420adac0. Always returns 1.
 #include "types/BSIntrusiveRefCounted.h"
+#include "engine_views.h"
 #include "types/NiNode.h"
 #include "types/BGSSkillPerkTreeNode.h"
 #include "types/StatsNode.h"
@@ -14,26 +15,6 @@
 #include "types/NiObject.h"
 #include <math.h>
 #include <intrin.h>
-
-namespace {
-// Struct_1409824d0_star: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409824d0_star {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409824d0_star) == 0xC, "Struct_1409824d0_star layout");
-}
-
-namespace {
-// Struct_1409824d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409824d0_arr {
-    void* storage;                        // 00  src: GUESS (medium)
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char itemCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409824d0_arr) == 0x18, "Struct_1409824d0_arr layout");
-}
 
 namespace {
 // Struct_1409824d0_ln: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -118,7 +99,7 @@ inline void releaseNi(char* p) {
 extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (medium) (constellation builder, a1) */, BGSSkillPerkTreeNode* rec /* src: GUESS (medium) (perk-grid record) */) {
     if (!rec || !(*(uint64_t*)&rec->perk))
         return 1;
-    Struct_1409824d0_star* star = (Struct_1409824d0_star*)instance((char*)b->starModel);
+    CountedObject* star = (CountedObject*)instance((char*)b->starModel);
     if (star)
         _InterlockedIncrement((volatile long*)&star->refCount);
 
@@ -209,13 +190,13 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
             }
             if (ln)
                 _InterlockedIncrement((volatile long*)&ln->refCount);
-            Struct_1409824d0_arr* arr = (Struct_1409824d0_arr*)&node0->linkLines;
+            clib::BSTArray<BSIntrusiveRefCounted *>* arr = &node0->linkLines;
             void* f[2];
             f[0] = vtbl_1417e16e8;
             f[1] = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->itemCount, f, arr->capacity, 8);
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, f, arr->capacity, 8);
             if (idx != 0xffffffffu) {
-                ((char**)arr->storage)[idx] = (char*)ln;
+                ((char**)arr->data)[idx] = (char*)ln;
                 if (ln)
                     _InterlockedIncrement((volatile long*)&ln->refCount);
             }

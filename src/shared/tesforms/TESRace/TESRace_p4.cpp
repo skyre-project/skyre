@@ -1,6 +1,7 @@
 // TESRace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESRace.h
 #include "types/MemoryManager.h"
+#include "types/SlotBitmaskSet.h"
 #include "types/TESRace.h"
 #include <windows.h>
 #include "types/_nested.h"
@@ -20,14 +21,6 @@ namespace {
 // Struct_1403e6d20_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403e6d20_this_el {
     unsigned char unk00[0x8];  // 00
-};
-}
-
-namespace {
-// Struct_1403e7080_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1403e7080_this {
-    unsigned char _pad_0[0x4A8];
-    void* faceRelatedData;  // 4A8  src: GUESS (medium)
 };
 }
 
@@ -57,28 +50,6 @@ static_assert(sizeof(Struct_1403e67e0_StreamPtrGuard_queue) == 0x22C, "Struct_14
 }
 
 namespace {
-// Struct_1403e67e0_ptrArray: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e67e0_ptrArray {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403e67e0_ptrArray) == 0x14, "Struct_1403e67e0_ptrArray layout");
-}
-
-namespace {
-// Struct_1403e6d20_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e6d20_list {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e6d20_list) == 0x18, "Struct_1403e6d20_list layout");
-}
-
-namespace {
 // Struct_1403e6d20_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e6d20_table {
     unsigned char _pad_0[0xB0];
@@ -92,18 +63,6 @@ struct Opaque_1403e67e0_ptr;
 
 // Opaque_1403e7080_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e7080_value;
-
-// Opaque_1403e6d20_rawTable: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403e6d20_rawTable;
-
-namespace {
-// Struct_1403e67e0_slotEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e67e0_slotEntry {
-    unsigned char _pad_0[0x4A8];
-    void* faceRelatedData;  // 4A8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e67e0_slotEntry) == 0x4B0, "Struct_1403e67e0_slotEntry layout");
-}
 
 namespace {
 // Struct_1403e7080_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -231,13 +190,13 @@ bool TESRace::AddDefaultHeadPartSimple(int slot /* src: GUESS (high) */, Opaque_
     if (!ptr)
         return 0;
     bool isNew = 1;  // src: GUESS (high)
-    Struct_1403e67e0_slotEntry* slotEntry = (Struct_1403e67e0_slotEntry*)&((Struct_1403e67e0_this_el*)this)[(long long)slot];  // src: GUESS (medium)
-    Struct_1403e67e0_ptrSet* ptrSet = (Struct_1403e67e0_ptrSet*)slotEntry->faceRelatedData;  // src: GUESS (medium)  // faceRelatedData[slot]
+    TESRace* slotEntry = (TESRace*)&((Struct_1403e67e0_this_el*)this)[(long long)slot];  // src: GUESS (medium)
+    Struct_1403e67e0_ptrSet* ptrSet = (Struct_1403e67e0_ptrSet*)slotEntry->faceRelatedData[0];  // src: GUESS (medium)  // faceRelatedData[slot]
     if (ptrSet) {
-        Struct_1403e67e0_ptrArray* ptrArray = (Struct_1403e67e0_ptrArray*)ptrSet->ptrArray;  // src: GUESS (medium)
+        clib::BSTArray<void>* ptrArray = (clib::BSTArray<void>*)ptrSet->ptrArray;  // src: GUESS (medium)
         if (ptrArray) {
             unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
-            unsigned count = ptrArray->count;  // src: GUESS (medium)
+            unsigned count = ptrArray->size;  // src: GUESS (medium)
             unsigned j = 0;  // src: GUESS (medium)
             if (count) {
                 do {
@@ -260,21 +219,21 @@ bool TESRace::AddDefaultHeadPartSimple(int slot /* src: GUESS (high) */, Opaque_
             ptrSet = (Struct_1403e67e0_ptrSet*)TESRace_FaceRelatedData_ctor(mem);
         else
             ptrSet = 0;
-        slotEntry->faceRelatedData = ptrSet;
+        slotEntry->faceRelatedData[0] = ptrSet;
     }
-    Struct_1403e67e0_ptrArray* ptrArray = (Struct_1403e67e0_ptrArray*)ptrSet->ptrArray;  // src: GUESS (medium)
+    clib::BSTArray<void>* ptrArray = (clib::BSTArray<void>*)ptrSet->ptrArray;  // src: GUESS (medium)
     if (!ptrArray) {
         // Lazily create the backing array on first use
         void* mem = MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
         if (mem)
-            ptrArray = (Struct_1403e67e0_ptrArray*)sub_1403eaef0(mem);
+            ptrArray = (clib::BSTArray<void>*)sub_1403eaef0(mem);
         else
             ptrArray = 0;
         ptrSet->ptrArray = ptrArray;
     }
     {
         FunctorGuard guard = {(void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)ptrArray};  // src: GUESS (low)
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&ptrArray->count, (IAllocatorFunctor*)&guard,  // src: GUESS (low)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(&ptrArray->size, (IAllocatorFunctor*)&guard,  // src: GUESS (low)
                                                         ptrArray->capacity, 8);  // src: GUESS (medium)
         if (newIdx != 0xFFFFFFFFu)
             ((void**)(*(char**)ptrArray))[newIdx] = ptr;
@@ -288,24 +247,24 @@ void TESRace::AddEntryToIndexedList(int index /* src: GUESS (medium) */, char* e
     SKD_FN(1403e6d20);
     if (!entry)
         return;
-    Struct_1403e67e0_slotEntry* slot = (Struct_1403e67e0_slotEntry*)&((Struct_1403e6d20_this_el*)this)[(long long)index];  // src: GUESS (medium)
-    Struct_1403e6d20_table* table = (Struct_1403e6d20_table*)slot->faceRelatedData;  // src: GUESS (medium)
+    TESRace* slot = (TESRace*)&((Struct_1403e6d20_this_el*)this)[(long long)index];  // src: GUESS (medium)
+    Struct_1403e6d20_table* table = (Struct_1403e6d20_table*)slot->faceRelatedData[0];  // src: GUESS (medium)
     if (!table) {
         // Lazily create the table; the once-flag guards MemoryManager init.
-        Opaque_1403e6d20_rawTable* rawTable = (Opaque_1403e6d20_rawTable*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (low)
+        SlotBitmaskSet* rawTable = (SlotBitmaskSet*)MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (low)
         if (rawTable)
             table = (Struct_1403e6d20_table*)TESRace_FaceRelatedData_ctor(rawTable);
         else
             table = 0;
-        slot->faceRelatedData = table;
+        slot->faceRelatedData[0] = table;
     }
-    Struct_1403e6d20_list* list = (Struct_1403e6d20_list*)table->list;  // src: GUESS (medium)
+    clib::BSTArray<void>* list = (clib::BSTArray<void>*)table->list;  // src: GUESS (medium)
     if (!list) {
         char* rawList = (char*)MemoryManager::Instance().Allocate(0x18, 0, false);  // src: GUESS (low)
-        list = (Struct_1403e6d20_list*)rawList;
+        list = (clib::BSTArray<void>*)rawList;
         if (rawList) {
             BSTArrayHeapAllocator_ctor(rawList);
-            BSTArrayBase_ctor((char*)&list->count);
+            BSTArrayBase_ctor((char*)&list->size);
         } else {
             list = 0;
         }
@@ -314,7 +273,7 @@ void TESRace::AddEntryToIndexedList(int index /* src: GUESS (medium) */, char* e
     void* allocArgs[2];  // src: GUESS (low)
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocArgs[1] = list;
-    unsigned appended = BSTArrayBase_AddUninitialized((unsigned*)&list->count, (IAllocatorFunctor*)allocArgs, list->capacity, 8);  // src: GUESS (low)
+    unsigned appended = BSTArrayBase_AddUninitialized((unsigned*)&list->size, (IAllocatorFunctor*)allocArgs, list->capacity, 8);  // src: GUESS (low)
     if (appended != 0xFFFFFFFFu)
         ((char**)(*(char**)list))[appended] = entry;
 }
@@ -326,12 +285,12 @@ void TESRace::SetSlotValue(int slot /* src: GUESS (medium) */, Opaque_1403e7080_
     long long slotIndex = slot;  // src: GUESS (medium)
     if (value) {
         long long slotOffset = 8LL * slot;  // src: GUESS (medium)
-        if (((Struct_1403e7080_this*)((char*)this + slotOffset))->faceRelatedData == 0) {
+        if (((TESRace*)((char*)this + slotOffset))->faceRelatedData[0] == 0) {
             // MemoryManager::GetThreadScrapHeap allocates the 0xC8-byte slot object
             void* created = MemoryManager::Instance().Allocate(0xC8, 0, false);  // src: GUESS (medium)
             if (created)
                 created = TESRace_FaceRelatedData_ctor(created);
-            ((Struct_1403e7080_this*)((char*)this + slotOffset))->faceRelatedData = created;
+            ((TESRace*)((char*)this + slotOffset))->faceRelatedData[0] = created;
         }
     }
     Struct_1403e7080_slotObj* slotObj = (Struct_1403e7080_slotObj*)this->faceRelatedData[slotIndex];  // src: GUESS (medium)

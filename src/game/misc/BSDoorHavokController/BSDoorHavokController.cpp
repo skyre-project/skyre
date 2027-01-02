@@ -72,16 +72,6 @@ struct Struct_140737a70_unk00 {
 };
 static_assert(sizeof(Struct_140737a70_unk00) == 0x148, "Struct_140737a70_unk00 layout");
 }
-namespace {
-// Struct_140737a70_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140737a70_v6 {
-    void* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned short flags;  // 10  src: GUESS (low) (field of BSDoorHavokController)
-    unsigned char _pad_12[0x6];
-};
-static_assert(sizeof(Struct_140737a70_v6) == 0x18, "Struct_140737a70_v6 layout");
-}
 extern "C" char DAT_143244348[];
 namespace {
 struct Struct_140737d40_unlinked;
@@ -123,7 +113,6 @@ BSDoorHavokController* BSDoorHavokController::CreateClone(Opaque_140737940_initD
 }
 
 // sub_140737a20  name: BSDoorHavokController::BSDoorHavokController  // src: FO4_PDB (BSDoorHavokController::BSDoorHavokController, name bridge: our GUESS name, sim 0.91, call graph consistent)
-// sub_140737a20: BSDoorHavokController ctor - base ctor, clear +0x48 flag, set vtable, return this.
 BSDoorHavokController* BSDoorHavokController::Construct_140737a20() {
     SKD_FN(140737a20);
     this->Construct();
@@ -238,8 +227,8 @@ struct BSDoorHavokController_2 : NiTimeController {
     char more[0x8];
 
     __forceinline BSDoorHavokController_2() {
-        Struct_140737a70_v6* newController = (Struct_140737a70_v6*)this;  // src: GUESS (confidence: medium)
-        newController->vtbl = BSDoorHavokController_vftable;
+        BSDoorHavokController* newController = (BSDoorHavokController*)this;  // src: GUESS (confidence: medium)
+        (*(void **)newController) = BSDoorHavokController_vftable;
         ((char*)newController)[0x48] = 0;
     }
 };
@@ -266,8 +255,8 @@ void BSDoorHavokController::AttachController(TESObjectREFR* apDoor /* name src: 
         ((char*)controller)[0x48] = 1;
         return;
     }
-    Struct_140737a70_v6* newController = (Struct_140737a70_v6*)new made::BSDoorHavokController_2;  // src: GUESS (confidence: medium)
-    ((BSDoorHavokController*)newController)->SetTarget(node);
+    BSDoorHavokController* newController = (BSDoorHavokController*)new made::BSDoorHavokController_2;  // src: GUESS (confidence: medium)
+    newController->SetTarget(node);
     newController->flags |= 8;
     ((char*)newController)[0x48] = 1;
 }

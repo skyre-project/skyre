@@ -42,7 +42,7 @@ unsigned int SkyrimScript___A0x74852251__FindBaseObjVisitor::Visit(char* list__p
 }
 
 // sub_1409bb4c0  name: SkyrimScript::`anonymous namespace'::FindBaseObjVisitor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of InventoryChanges::IItemChangeVisitor; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// IItemChangeVisitor scalar deleting dtor: set vtable, optionally free (this, 0x18).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SkyrimScript___A0x74852251__FindBaseObjVisitor* SkyrimScript___A0x74852251__FindBaseObjVisitor::Destruct_1409bb4c0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1409bb4c0);
     *(char**)this = InventoryChanges_IItemChangeVisitor_vftable;  // reset vtable to the base dtor's table first

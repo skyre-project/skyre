@@ -113,7 +113,6 @@ unsigned BSDynamicTriShape::Unlock() {
 }
 
 // sub_140efdf30  name: BSDynamicTriShape::CreateInstance  // src: GUESS (confidence: medium) (allocates 0x180-byte object under tag 0x3d, runs BSTriShape ctor, sets vptr and type 4, returns it)
-// sub_140efdf30: cloned from sub_140efd470 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140efdf30 -- BSDynamicTriShape create function: alloc 0x180 under tag 0x3d; BSTriShape ctor
 // sub_140ef2250; vptr; dynamic vertex block +0x160/+0x168/+0x170 = 0; geometry type byte (+0x150) = 4.
 // static

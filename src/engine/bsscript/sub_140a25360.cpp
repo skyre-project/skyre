@@ -10,10 +10,11 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" int sub_140a25360(BSScript__Internal__VirtualMachine* self /* src: GUESS (high) */, unsigned int reportArg /* src: GUESS (low) */, Opaque_140a25360_unusedArg* unusedArg /* src: GUESS (low) */, const char** statName /* src: GUESS (high) */) {
     int statValue[4];  // src: GUESS (medium)
     char Buffer[256];  // src: GUESS (medium)
-    if (MiscStatManager_QueryStat(statName, statValue))  // src: GUESS (low)
-        return statValue[0];  // src: GUESS (low)
-    // Build the error text, then report it through the object's virtual slot 2.
-    crt_sprintf_s_18990(Buffer, 0x100, "Misc stat \"%s\" is not a stat.", *statName);
-    self->PostErrorToLogger_2(Buffer, reportArg, 2);
-    return 0;
+    if (!MiscStatManager_QueryStat(statName, statValue)) {
+        // Build the error text, then report it through the object's virtual slot 2.
+        crt_sprintf_s_18990(Buffer, 0x100, "Misc stat \"%s\" is not a stat.", *statName);
+        self->PostErrorToLogger_2(Buffer, reportArg, 2);
+        return 0;
+    }
+    return statValue[0];
 }

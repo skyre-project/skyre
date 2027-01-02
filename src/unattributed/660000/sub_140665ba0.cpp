@@ -1,5 +1,6 @@
 // name: ScenegraphUtils::`anonymous namespace'::AccumulateTransformToChildRec  // src: FO4_PDB (ScenegraphUtils::`anonymous namespace'::AccumulateTransformToChildRec, confidence: medium; stands at the same place in 1 paired function; 2 neighbours of the same source file paired; size 0.71; callees same 0, other 0)
 #include "types/Struct_140665ba0.h"
+#include "types/NiAVObject.h"
 #include <intrin.h>
 
 namespace {
@@ -21,15 +22,6 @@ static_assert(sizeof(Struct_140665ba0_dst) == 0x18, "Struct_140665ba0_dst layout
 }
 
 namespace {
-// Struct_140665ba0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140665ba0_node {
-    unsigned char _pad_0[0x30];
-    char* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140665ba0_node) == 0x38, "Struct_140665ba0_node layout");
-}
-
-namespace {
 // Struct_140665ba0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140665ba0_src {
     unsigned char _pad_0[0x10];
@@ -48,7 +40,7 @@ extern "C" float* NiTransform_times(void* A, void* out, void* B);  // 1403059a0
 
 extern "C" bool sub_140665ba0(char* listEnd /* src: GUESS (medium) */, char* listHead /* src: GUESS (medium) */, Struct_140665ba0* dst /* src: GUESS (medium) */) {
     char xform[72];  // src: GUESS (medium) scratch buffer for the callee's output
-    Struct_140665ba0_node* node = (Struct_140665ba0_node*)listHead;  // src: GUESS (medium)
+    NiAVObject* node = (NiAVObject*)listHead;  // src: GUESS (medium)
     if (listHead != listEnd) {
         for (;;) {
             if (!node) break;
@@ -61,7 +53,7 @@ extern "C" bool sub_140665ba0(char* listEnd /* src: GUESS (medium) */, char* lis
             dst->unk28 = src->unk28;
             dst->unk2C = src->unk2C;
             dst->unk30 = src->unk30;
-            node = (Struct_140665ba0_node*)node->parent;  // next link in the list
+            node = (NiAVObject*)node->parent;  // next link in the list
             if ((char*)node == listEnd) break;
         }
     }

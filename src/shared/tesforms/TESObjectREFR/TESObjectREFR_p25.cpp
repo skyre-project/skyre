@@ -22,8 +22,7 @@ extern unsigned DAT_14219e55c;
 
 // sub_1402f41e0  name: TESObjectREFR::GetDistanceSqFromReference  // src: LE_MAP (?GetDistanceSqFromReference@TESObjectREFR@@QBEMPBV1@_N1@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1402f41e0 -- squared distance between two world-position objects (pos @+0x54/+0x58/+0x5c), or FLT_MAX when
-//   `b` is null / flagged (bit 11 unless allowFlag11, bit 5 always) / or (!skipCheck && !sub_1402dd3e0(a,b,1)).
+// Returns the squared distance, or the largest float when the other is missing, deleted, disabled or elsewhere.
 float TESObjectREFR::GetDistanceSqFromReference(TESObjectREFR* b /* src: GUESS (high) */, bool allowFlag11 /* src: GUESS (high) */, bool skipCheck /* src: GUESS (high) */) {
     SKD_FN(1402f41e0);
     float fmax = kFloat_Max;  // src: GUESS (high) FLT_MAX

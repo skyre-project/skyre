@@ -2,15 +2,7 @@
 // sub_1413d97f0: dispatches or allocates and enqueues a task record via vfunc +0x18
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1413d97f0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413d97f0_ctx {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413d97f0_ctx) == 0x1A78, "Struct_1413d97f0_ctx layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
@@ -61,8 +53,8 @@ extern "C" void* sub_1413d97f0(void* out /* src: GUESS (medium) */, long long op
         pkt.pad2 = nullptr;
         pkt.pad3 = nullptr;
 
-        Struct_1413d97f0_ctx* ctx = (Struct_1413d97f0_ctx*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(ctx->network, out, &pkt);
+        bnet__GlobalContext* ctx = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)ctx->network, out, &pkt);
         if (pkt.dtor)
             pkt.dtor(pkt.ptr);
         pkt.ptr = nullptr;

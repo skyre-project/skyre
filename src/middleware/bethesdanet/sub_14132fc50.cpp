@@ -1,5 +1,6 @@
 // name: BSPlatform::OnRequestDone_Status  // src: GUESS (confidence: low) (reports the end of a request: turns the error number into a status and calls the waiting request)
 #include <intrin.h>
+#include "engine_views.h"
 
 namespace {
 // Struct_14132fc50_o_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -19,15 +20,6 @@ struct Struct_14132fc50_o {
     void* requestState;  // 6E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fc50_o) == 0x6E8, "Struct_14132fc50_o layout");
-}
-
-namespace {
-// Struct_14132fc50_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14132fc50_c {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14132fc50_c) == 0xC, "Struct_14132fc50_c layout");
 }
 
 namespace {
@@ -85,9 +77,9 @@ extern "C" void* sub_14132fc50(void** self /* src: GUESS (medium) */, void** ent
         } sessionPair;
         sessionPair.a = 0;
         sessionPair.b = 0;
-        Struct_14132fc50_c* c = (Struct_14132fc50_c*)self[1];
+        CountedObject* c = (CountedObject*)self[1];
         if (c) _InterlockedIncrement((volatile long*)&c->refCount);
-        c = (Struct_14132fc50_c*)self[1];
+        c = (CountedObject*)self[1];
         sessionPair.a = *self;
         sessionPair.b = c;
         BSPlatform_pagedPlayerContentSearch_Start(&sessionPair);

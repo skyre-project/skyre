@@ -38,7 +38,7 @@ int LightEffect__AttachBestLightVisitor::Visit(char* ref__p /* src: GUESS (mediu
 }
 
 // sub_1405c9be0  name: LightEffect::AttachBestLightVisitor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
-// sub_1405c9be0: ForEachActiveEffectVisitor scalar deleting dtor (vptr store; if (flags&1) free(this, 0x18); return this)
+// sub_1405c9be0: Destroys the object; the caller's flag says whether its memory is freed too.
 LightEffect__AttachBestLightVisitor* LightEffect__AttachBestLightVisitor::Destruct_1405c9be0(char flags /* src: GUESS (high) */) {
     SKD_FN(1405c9be0);
     *((void**)this) = MagicTarget_ForEachActiveEffectVisitor_vftable;

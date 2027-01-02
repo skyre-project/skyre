@@ -24,17 +24,6 @@
 #include "types/BSShader.h"
 
 namespace {
-// Struct_14152c600_self: the part of an object this function uses; src: SHAPE (a view, used as BSWaterShaderProperty by the code it comes from or goes to, field names from there)
-struct Struct_14152c600_self {
-    unsigned char _pad_0[0xD8];
-    void* lightDataLightList;  // D8
-    unsigned char _pad_E0[0x8];
-    unsigned char lightListSize[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14152c600_self) == 0xF0, "Struct_14152c600_self layout");
-}
-
-namespace {
 // Struct_14152ce50_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152ce50_material {
     unsigned char _pad_0[0x40];
@@ -253,7 +242,7 @@ void** BSWaterShaderProperty::Destruct() {
         BSTArrayHeapAllocator_Deallocate(&self->lightDataLightList.data);
         this->lightDataLightList.size = 0;
     }
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(((Struct_14152c600_self*)self)->lightListSize);
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((unsigned char*)&self->lightDataLightList.size);
     ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->lightDataLightList.data);
     BSShaderProperty_RenderPassArray_Clear((s64*)&this->simpleRenderPassList);
     // ref-counted holder at +0xB0; drop one reference and release when it hits zero
@@ -552,7 +541,7 @@ BSWaterShaderProperty* BSWaterShaderProperty::Create() {
 // sub_14152cde0  name: BSWaterShaderProperty::GetEmbeddedData  // src: GUESS (confidence: low) (returns this+0x50 after lazily initializing it via sub_1414e78e0 when a flag bit is clear and the po)
 char* BSWaterShaderProperty::GetEmbeddedData() {
     SKD_FN(14152cde0);
-    BSWaterShaderProperty* p = (BSWaterShaderProperty*)this;
+    BSWaterShaderProperty* p = this;
     if (p->waterFlags & 2)
         return (char*)&(*(void**)&p->debugRenderPassList);
     if (!(*(void**)&p->debugRenderPassList))

@@ -16,7 +16,7 @@ char BGSAttachTechniquesUtil__AttachTechniquesFunctor::sub_1401f7b50(void*, BGSN
 }
 
 // sub_1401f7cb0  name: BGSAttachTechniquesUtil::ProcessTechniquesFunctor::~ProcessTechniquesFunctor  // src: EXE (RTTI BGSAttachTechniquesUtil::ProcessTechniquesFunctor; scalar deleting destructor stores vtbl_1417fc938)
-// BGSAttachTechniquesUtil::ProcessTechniquesFunctor scalar deleting dtor: set vptr, optional sized delete, return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSAttachTechniquesUtil__AttachTechniquesFunctor* BGSAttachTechniquesUtil__AttachTechniquesFunctor::Destruct_1401f7cb0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1401f7cb0);
     // Store the functor's vtable pointer before any deletion.

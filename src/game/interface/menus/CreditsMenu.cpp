@@ -232,7 +232,6 @@ CreditsMenu* CreditsMenu::Construct() {
 }
 
 // sub_1409292e0  name: CreditsMenu::~CreditsMenu  // src: GUESS (confidence: high) (destructor body resets vtables, calls ReleaseCodeObject on view, then tears down the menu)
-// sub_1409292e0: CreditsMenu::~CreditsMenu destructor
 void CreditsMenu::Destruct() {
     SKD_FN(1409292e0);
     ((CreditsMenuObj*)this)->CreditsMenuObj::~CreditsMenuObj();

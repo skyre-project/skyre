@@ -19,7 +19,6 @@ struct MemoryManager;
 typedef void (*Fn2)(void*, const void*);
 
 // sub_140ff6cd0  name: BSDistantObjectLargeRefExtraData::BSDistantObjectLargeRefExtraData  // src: GUESS (confidence: high) (Writes the vtable pointer, sets the flag byte, runs base init, returns this; matches the folder clas)
-// sub_140ff6cd0: BSDistantObjectLargeRefExtraData ctor (base init, flag byte, vtable, member init); returns this
 BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::Construct_140ff6cd0() {
     SKD_FN(140ff6cd0);
     void** vftable = (void**)this;  // src: GUESS (medium) - same address, viewed as the vtable slot at offset 0
@@ -43,7 +42,7 @@ BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::Construct_14
 }
 
 // sub_140ff6ec0  name: BSDistantObjectLargeRefExtraData::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of NiRefObject; 480 of 480 other sourced functions in this slot have the name)
-// NiBooleanExtraData scalar deleting dtor (sets vtable, base dtor, conditional free 0x20 bytes)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSDistantObjectLargeRefExtraData* BSDistantObjectLargeRefExtraData::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140ff6ec0);
     // Install the NiBooleanExtraData vtable before running the base destructor.

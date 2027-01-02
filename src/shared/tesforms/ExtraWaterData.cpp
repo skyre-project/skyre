@@ -1,35 +1,14 @@
 // ExtraWaterData: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraWaterData.h
 #include "types/ExtraWaterData.h"
+#include "types/BSCurrent__ActionArray.h"
 #include "types/BSExtraData.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
 namespace {
-struct Struct_14018c3a0_owned;
-}
-namespace {
-// Struct_14018c420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14018c420_self {
-    unsigned char _pad_0[0x20];
-    Struct_14018c3a0_owned* currentArray;  // 20  src: GUESS (low) (field of ExtraWaterData)
-};
-static_assert(sizeof(Struct_14018c420_self) == 0x28, "Struct_14018c420_self layout");
-}
-
-namespace {
 struct Struct_14018c420_elemA;
 }
-namespace {
-// Struct_14018c3a0_owned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14018c3a0_owned {
-    Struct_14018c420_elemA* unk00;  // 00
-    unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
-};
-static_assert(sizeof(Struct_14018c3a0_owned) == 0x10, "Struct_14018c3a0_owned layout");
-}
-
 namespace {
 // Struct_14018c420_elemA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018c420_elemA {
@@ -47,7 +26,7 @@ extern "C" char DAT_1417ea798[];
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017de30  name: ExtraWaterData::~ExtraWaterData  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWaterData())
-// sub_14017de30: call sub_14018c3a0; if (flag & 1) call sub_1415a743c(this, 0x28); return this.
+// sub_14017de30: Destroys the object; the caller's flag says whether its memory is freed too.
 void* ExtraWaterData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14017de30);
     ExtraWaterData* self /* src: GUESS (high) */ = this;
@@ -64,7 +43,7 @@ void** ExtraWaterData::Destruct() {
     SKD_FN(14018c3a0);
     ExtraWaterData* self /* src: GUESS (high) */ = this;
     (*(void**)self) = ExtraWaterData_vftable;  // offset 0 is the vptr
-    Struct_14018c3a0_owned* owned = (Struct_14018c3a0_owned*)self->currentArray;  // src: GUESS (medium) (owned 0x18-byte block freed below)
+    BSCurrent__ActionArray* owned = (BSCurrent__ActionArray*)self->currentArray;  // src: GUESS (medium) (owned 0x18-byte block freed below)
     if (owned) {
         BSCurrent_ActionArray_dtor(owned);
         operator_delete_sized(owned, 0x18);
@@ -83,25 +62,25 @@ void** ExtraWaterData::Destruct() {
 char ExtraWaterData::IsNotEqual_14018c420(BSExtraData* rhs /* src: GUESS (high) */) {
     SKD_FN(14018c420);
     ExtraWaterData* self /* src: GUESS (high) */ = this;
-    Struct_14018c3a0_owned* ownerArrA = (Struct_14018c3a0_owned*)self->currentArray;  // src: GUESS (medium) owner array of this object
+    BSCurrent__ActionArray* ownerArrA = (BSCurrent__ActionArray*)self->currentArray;  // src: GUESS (medium) owner array of this object
     char result = 0;  // src: GUESS (high) return flag, 1 when different
-    Struct_14018c3a0_owned* ownerArrB = ((Struct_14018c420_self*)rhs)->currentArray;  // src: GUESS (medium) owner array of rhs
+    BSCurrent__ActionArray* ownerArrB = (BSCurrent__ActionArray *)((ExtraWaterData*)rhs)->currentArray;  // src: GUESS (medium) owner array of rhs
     if (ownerArrA == nullptr) {
         if (ownerArrB != nullptr) {
             return 1;
         }
         return result;
     }
-    if (ownerArrB == nullptr || ownerArrA->unk0C != ownerArrB->unk0C) {
+    if (ownerArrB == nullptr || ownerArrA->effectiveSize != ownerArrB->effectiveSize) {
         return 1;
     }
     unsigned int index = 0;  // src: GUESS (medium) element index
     do {
-        if (ownerArrA->unk0C <= index) {
+        if (((unsigned int)ownerArrA->effectiveSize) <= index) {
             return result;
         }
-        Struct_14018c420_elemA* elemA = &ownerArrA->unk00[(unsigned long long)index];  // src: GUESS (medium) element of a
-        Struct_14018c420_elemA* elemB = &ownerArrB->unk00[(unsigned long long)index];  // src: GUESS (medium) element of b
+        Struct_14018c420_elemA* elemA = &((Struct_14018c420_elemA *)ownerArrA->buffer)[(unsigned long long)index];  // src: GUESS (medium) element of a
+        Struct_14018c420_elemA* elemB = &((Struct_14018c420_elemA *)ownerArrB->buffer)[(unsigned long long)index];  // src: GUESS (medium) element of b
         long long diff = elemA->unk00 - elemB->unk00;  // src: GUESS (medium) first 8 bytes difference
         if (diff == 0) {
             diff = elemA->unk08 - elemB->unk08;  // second 8 bytes, only checked when the first half matches

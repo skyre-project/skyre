@@ -3,15 +3,7 @@
 // Dispatches on sub_1412fce70: builds a callback pair via vtable slot 0x18 and runs the matching sub-path, returning a1.
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412f1960_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f1960_v13 {
-    unsigned char _pad_0[0x1A70];
-    char* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f1960_v13) == 0x1A78, "Struct_1412f1960_v13 layout");
-}
+#include "types/bnet__GlobalContext.h"
 
 extern "C" unsigned char bnet_Library_IsRunning(void* self);  // 1412fce70
 extern "C" void sub_1412f1770(void* self, unsigned long long tag, void* obj);
@@ -47,8 +39,8 @@ extern "C" void* sub_1412f1960(void* object /* src: GUESS (low) */, void* a2, vo
         f.v15 = (void (*)(void*))bnet_DeleteObject_f1640;
         f.v18 = 0;
         f.v19 = 0;
-        Struct_1412f1960_v13* globalContext = (Struct_1412f1960_v13*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(globalContext->network, object, &f.v14);
+        bnet__GlobalContext* globalContext = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        bnet_Network_StartRequest((char *)globalContext->network, object, &f.v14);
         if (f.v15)
             f.v15(f.v14);
         f.v14 = 0;

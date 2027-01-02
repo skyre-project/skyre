@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_1414ccf20_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,40 +38,17 @@ struct Struct_1414ccf20_node {
 static_assert(sizeof(Struct_1414ccf20_node) == 0x20, "Struct_1414ccf20_node layout");
 }
 
-namespace {
-// Struct_1414ccf20_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414ccf20_prev {
-    unsigned char _pad_0[0x18];
-    char* sentinel;  // 18  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414ccf20_prev) == 0x20, "Struct_1414ccf20_prev layout");
-}
-
-namespace {
-// Struct_1414ccf20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ccf20_table {
-    unsigned char _pad_0[0xC];
-    unsigned int capacity;                 // 0C  src: GUESS (medium)
-    unsigned int freeCount;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    void* sentinel;  // 18  src: GUESS (low)
-    unsigned char _pad_20[0x8];
-    void* buckets;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414ccf20_table) == 0x30, "Struct_1414ccf20_table layout");
-}
-
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" int* BSTSmallSharedArray_assign(void* dst, void* src);  // 1414c7d60
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_ptr /* src: GUESS (medium) */, int* out_value /* src: GUESS (medium) */) {
-    Struct_1414ccf20_table* table = self;  // src: GUESS (medium) table base
+extern "C" unsigned char sub_1414ccf20(clib::BSTScatterTable* self, u64* key_ptr /* src: GUESS (medium) */, int* out_value /* src: GUESS (medium) */) {
+    clib::BSTScatterTable* table = self;  // src: GUESS (medium) table base
     unsigned hash;  // src: GUESS (medium) CRC32 of key
     BSCRC32_CRC_8Bytes(&hash, *key_ptr);
-    char* buckets = (char*)table->buckets;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)table->entries;  // src: GUESS (medium) bucket array
     unsigned char found = 0;  // src: GUESS (high) return flag
     if (!buckets)
         return 0;
@@ -79,9 +57,9 @@ extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_pt
     if (!node->next)
         return 0;
     unsigned long long key = *key_ptr;  // src: GUESS (high)
-    Struct_1414ccf20_prev* prev = 0;  // src: GUESS (medium) predecessor in chain
+    clib::BSTScatterTable* prev = 0;  // src: GUESS (medium) predecessor in chain
     while (node->key != key) {
-        prev = (Struct_1414ccf20_prev*)node;
+        prev = (clib::BSTScatterTable*)node;
         node = (Struct_1414ccf20_node*)node->next;
         if ((char*)node == (char*)table->sentinel)
             return found;  // src: GUESS (low)
@@ -92,7 +70,7 @@ extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_pt
     Struct_1414ccf20_next* next = (Struct_1414ccf20_next*)node->next;  // src: GUESS (medium) successor of node
     if ((char*)next == sentinel) {
         if (prev)
-            prev->sentinel = sentinel;
+            prev->sentinel = (void *)sentinel;
         node->next = 0;
         if (node->typeTag == 1) {
             node->objectRef &= ~1ull;
@@ -117,6 +95,6 @@ extern "C" unsigned char sub_1414ccf20(Struct_1414ccf20_table* self, u64* key_pt
         }
         next->next = 0;
     }
-    ++table->freeCount;
+    ++table->free;
     return found;  // src: GUESS (low)
 }

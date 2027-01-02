@@ -39,15 +39,6 @@ static_assert(sizeof(Struct_140a43380_newHandle) == 0xC, "Struct_140a43380_newHa
 }
 
 namespace {
-// Struct_140a43380_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a43380_oldHandle {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140a43380_oldHandle) == 0xC, "Struct_140a43380_oldHandle layout");
-}
-
-namespace {
 // Struct_140a43380_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a43380_stream {
     unsigned char _pad_0[0xC];
@@ -157,13 +148,13 @@ fail:
     ok = false;
 done: {
     // Swap the cached handle at this+0x20 for the VM's current debug interface, keeping refcounts balanced.
-    Struct_140a43380_oldHandle* oldHandle = (Struct_140a43380_oldHandle*)this->virtualMachine;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* oldHandle = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newHandle = GameVM_pInstance->impl;  // src: GUESS (medium)
     if ((char*)newHandle != (char*)oldHandle) {
         if (newHandle)
             _InterlockedIncrement((volatile long*)&*(int*)&newHandle->_refCount);
         this->virtualMachine = newHandle;
-        if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->refCount, -1) == 1)
+        if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->_refCount, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }
 }

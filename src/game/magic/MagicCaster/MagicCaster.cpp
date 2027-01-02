@@ -1,6 +1,7 @@
 // MagicCaster: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MagicCaster.h
 #include "types/hkMemoryAllocator.h"
+#include "types/Projectile__LaunchData.h"
 #include "types/BSHandleRefObject.h"
 #include "types/bhkCollisionFilter.h"
 #include "types/BGSExplosion.h"
@@ -54,83 +55,6 @@ struct Struct_1405ca050_arr_el {
 }
 
 namespace {
-// Struct_1405cefc0_ref_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cefc0_ref_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405cefc0_ref_2) == 0x30, "Struct_1405cefc0_ref_2 layout");
-}
-
-namespace {
-// Struct_1405cc430_hitRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cc430_hitRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405cc430_hitRef) == 0x2C, "Struct_1405cc430_hitRef layout");
-}
-
-namespace {
-// Struct_1405cc430_rawNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cc430_rawNode {
-    unsigned char _pad_0[0x7C];
-    unsigned char worldRotation[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405cc430_rawNode) == 0x80, "Struct_1405cc430_rawNode layout");
-}
-
-namespace {
-// Struct_1405cd990_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cd990_data_el {
-    unsigned char soundHandle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-};
-static_assert(sizeof(Struct_1405cd990_data_el) == 0xC, "Struct_1405cd990_data_el layout");
-}
-
-namespace {
-// Struct_1405cab50_sourceRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cab50_sourceRef {
-    unsigned char _pad_0[0x28];
-    unsigned int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405cab50_sourceRef) == 0x2C, "Struct_1405cab50_sourceRef layout");
-}
-
-namespace {
-// Struct_1405cc430_hitElem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cc430_hitElem {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1405cc430_hitElem) == 0x1B, "Struct_1405cc430_hitElem layout");
-}
-
-namespace {
-// Struct_1405cd440_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cd440_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405cd440_unk20) == 0x10, "Struct_1405cd440_unk20 layout");
-}
-
-namespace {
-// Struct_1405cd6b0_queryDesc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cd6b0_queryDesc {
-    unsigned char _pad_0[0x20];
-    long long projectile;                    // 20  src: GUESS (medium)
-    long long shooter;                    // 28  src: GUESS (medium)
-    unsigned char _pad_30[0x48];
-    unsigned int castingSource;  // 78  src: GUESS (medium)
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_1405cd6b0_queryDesc) == 0x80, "Struct_1405cd6b0_queryDesc layout");
-}
-
-namespace {
 // Struct_1405cd6b0_DAT_1421a36d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cd6b0_DAT_1421a36d0 {
     unsigned char _pad_0[0x18];
@@ -140,51 +64,12 @@ static_assert(sizeof(Struct_1405cd6b0_DAT_1421a36d0) == 0x1C, "Struct_1405cd6b0_
 }
 
 namespace {
-// Struct_1405cefc0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cefc0_ref {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
-    unsigned char _pad_1B[0x45];
-    char* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_1405cefc0_ref) == 0x68, "Struct_1405cefc0_ref layout");
-}
-
-namespace {
 // Struct_1405cefc0_DAT_1431e0b70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cefc0_DAT_1431e0b70 {
     unsigned char _pad_0[0x4];
     unsigned int crosshairHandle;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cefc0_DAT_1431e0b70) == 0x8, "Struct_1405cefc0_DAT_1431e0b70 layout");
-}
-
-namespace {
-// Struct_1405cefc0_found: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405cefc0_found {
-    unsigned char _pad_0[0x60];
-    char* outCell;  // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405cefc0_found) == 0x68, "Struct_1405cefc0_found layout");
-}
-
-namespace {
-// Struct_1405ca050_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ca050_arr {
-    unsigned char _pad_0[0x10];
-    int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ca050_arr) == 0x14, "Struct_1405ca050_arr layout");
-}
-
-namespace {
-// Struct_1405ca670_resolvedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ca670_resolvedRef {
-    unsigned char _pad_0[0x20];
-    char* handleRefObject;                        // 20  src: GUESS (medium)
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ca670_resolvedRef) == 0x30, "Struct_1405ca670_resolvedRef layout");
 }
 
 namespace {
@@ -230,19 +115,6 @@ static_assert(sizeof(Struct_1405cc430_childNode) == 0x30, "Struct_1405cc430_chil
 }
 
 namespace {
-// Struct_1405cc430_hits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cc430_hits {
-    unsigned char _pad_0[0x8];
-    void* entries;                        // 08  src: GUESS (medium)
-    unsigned int capacity;                 // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-    unsigned int entryCount;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1405cc430_hits) == 0x20, "Struct_1405cc430_hits layout");
-}
-
-namespace {
 // Struct_1405cc430_nodeList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cc430_nodeList {
     unsigned long long collidables;           // 00  src: GUESS (medium)
@@ -256,19 +128,10 @@ namespace {
 // Struct_1405cd440_refBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cd440_refBits {
     unsigned char _pad_0[0x20];
-    Struct_1405cd440_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    NiRefObject* handleRefObject;      // 20  src: GUESS (medium)
     unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cd440_refBits) == 0x30, "Struct_1405cd440_refBits layout");
-}
-
-namespace {
-// Struct_1405cefc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405cefc0_obj {
-    unsigned char _pad_0[0x60];
-    void* outCell;  // 60  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1405cefc0_obj) == 0x68, "Struct_1405cefc0_obj layout");
 }
 
 namespace {
@@ -647,14 +510,6 @@ struct Struct_1405ccf00_listOwner {
 };
 static_assert(sizeof(Struct_1405ccf00_listOwner) == 0x8, "Struct_1405ccf00_listOwner layout");
 }
-namespace {
-// Struct_1405ccf00_iter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405ccf00_iter {
-    void* effect;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405ccf00_iter) == 0x10, "Struct_1405ccf00_iter layout");
-}
 extern "C" char* ActiveEffect_QEffectSetting(void*);  // 1405bb090
 extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void*, float, float);  // 1406892f0
 extern "C" void* Actor_GetCharController(char* a);  // 140675310
@@ -816,7 +671,7 @@ MagicCaster* MagicCaster::Construct() {
 void MagicCaster::Destruct() {
     SKD_FN(1405ca050);
     (*(void**)this) = MagicCaster_vftable;
-    Struct_1405ca050_arr* arr = (Struct_1405ca050_arr*)&this->sounds;  // src: GUESS (medium) (array at +8)
+    clib::BSTArray<clib::BSSoundHandle>* arr = &this->sounds;  // src: GUESS (medium) (array at +8)
     Tail t(arr);  // src: GUESS (low) (scope guard for the array teardown)
     long long soundIndex = 0;  // src: GUESS (medium) (loop index over 5 records)
     do {
@@ -826,9 +681,9 @@ void MagicCaster::Destruct() {
     } while ((int)soundIndex <= 4);
     if (*(char**)arr) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)arr);
-        arr->count = 0;
+        arr->size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&arr->count);
+    BSTArrayBase_dtor_e0ca0(&arr->size);
 }
 
 // sub_1405ca100  name: MagicCaster::Update  // src: LE_MAP (?Update@MagicCaster@@QAEXM@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: MagicCaster::UpdateImpl)
@@ -916,7 +771,7 @@ long long MagicCaster::FindTouchTarget() {
     unsigned handle = this->desiredTarget;  // src: GUESS (high)
     TESObjectREFR* resolved = nullptr;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&resolved);
-    Struct_1405ca670_resolvedRef* resolvedRef = (Struct_1405ca670_resolvedRef*)resolved;  // src: GUESS (medium)
+    TESObjectREFR* resolvedRef = resolved;  // src: GUESS (medium)
     if (resolved) {
         result = (long long)resolved->GetMagicTarget();
     } else if (casterActor && ((char*)casterActor) == TESObjectREFR_pPlayerRefr) {
@@ -952,14 +807,14 @@ long long MagicCaster::FindTouchTarget() {
                 ++i;
                 list = ProcessLists_pInstance;
             } while (i < list->highActorHandles.size);
-            resolvedRef = (Struct_1405ca670_resolvedRef*)resolved;
+            resolvedRef = resolved;
         }
         if (touchResult)
             result = (long long)touchResult->GetMagicTarget();
     }
     // release the reference held on resolvedRef
-    if (resolvedRef && (_InterlockedExchangeAdd((volatile long*)&resolvedRef->refCount, -1) - 1 & 0x3FF) == 0)
-        ((NiRefObject*)&resolvedRef->handleRefObject)->DeleteThis();
+    if (resolvedRef && (_InterlockedExchangeAdd((volatile long*)&resolvedRef->_refCount, -1) - 1 & 0x3FF) == 0)
+        ((NiRefObject*)&static_cast<BSHandleRefObject&>(*resolvedRef))->DeleteThis();
     return result;
 }
 
@@ -995,7 +850,7 @@ long long MagicCaster::ProcessQuickRelease(long long* spell /* src: GUESS (mediu
         this->state = 0;
         this->SetCurrentSpellImpl((MagicItem*)spell);
         unsigned tag = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
-        if (sourceRef != 0 && (((Struct_1405cab50_sourceRef*)sourceRef)->refCount & 0x3ff) != 0) {
+        if (sourceRef != 0 && (((TESObjectREFR*)sourceRef)->_refCount & 0x3ff) != 0) {
             CreateRefHandle(handle, (TESObjectREFR*)sourceRef);
             tag = handle[0];
         }
@@ -1036,11 +891,11 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
     EffectSetting* sourceObj = ctx->baseEffect;  // src: GUESS (medium)
     unsigned char isDualCasting = this->GetIsDualCasting();  // src: GUESS (medium)
     BGSExplosion* explosionData = (BGSExplosion*)EffectSetting_GetExplosion(sourceObj, isDualCasting);  // src: GUESS (low)
-    Struct_1405cc430_hits* hits = (Struct_1405cc430_hits*)hitList;  // src: GUESS (medium)
+    clib::BSScrapArray<void>* hits = hitList;  // src: GUESS (medium)
 
     if (explosionData) {
-        Struct_1405cc430_rawNode* rawNode = (Struct_1405cc430_rawNode*)this->GetMagicNode();  // src: GUESS (medium)
-        Struct_1405cc430_boundsPtr* boundsPtr = (Struct_1405cc430_boundsPtr*)(rawNode ? (char*)&rawNode->worldRotation : NiMatrix3_IDENTITY);  // src: GUESS (low)
+        NiNode* rawNode = this->GetMagicNode();  // src: GUESS (medium)
+        Struct_1405cc430_boundsPtr* boundsPtr = (Struct_1405cc430_boundsPtr*)(rawNode ? (char*)&rawNode->world : NiMatrix3_IDENTITY);  // src: GUESS (low)
         __m128 boundsA = _mm_loadu_ps((const float*)boundsPtr);  // src: GUESS (low)
         __m128 boundsB = _mm_loadu_ps((const float*)&boundsPtr->rotationMiddle);  // src: GUESS (low)
         int boundsFlags = boundsPtr->boundsFlags;  // src: GUESS (low)
@@ -1103,18 +958,18 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
                     allocFunctor.alloc = hitList;
                     unsigned int slot = BSTArrayBase_AddUninitialized(&hitList->size, &allocFunctor, hitList->capacity, 8);  // src: GUESS (medium)
                     if (slot != 0xFFFFFFFF) {
-                        Struct_1405cc430_hitRef* hitRef = (Struct_1405cc430_hitRef*)hitGuard.p;  // src: GUESS (medium)
+                        TESObjectREFR* hitRef = (TESObjectREFR*)hitGuard.p;  // src: GUESS (medium)
                         if (hitRef) {
-                            _InterlockedIncrement((volatile long*)&hitRef->refCount);
+                            _InterlockedIncrement((volatile long*)&hitRef->_refCount);
                         }
                         char** hitArr = (char**)hitList->data;  // src: GUESS (medium)
                         hitArr[slot] = (char*)hitRef;
                         if (hitRef) {
-                            _InterlockedIncrement((volatile long*)&hitRef->refCount);
+                            _InterlockedIncrement((volatile long*)&hitRef->_refCount);
                         }
                         hitArr[slot] = (char*)hitRef;
                         if (hitRef) {
-                            NiRefObject* guardRc = (NiRefObject*)&hitRef->handleRefObject;  // src: GUESS (low)
+                            NiRefObject* guardRc = (NiRefObject*)&static_cast<BSHandleRefObject&>(*hitRef);  // src: GUESS (low)
                             if (((_InterlockedExchangeAdd(&guardRc->_refCount, -1) - 1) & 0x3FF) == 0) {
                                 guardRc->DeleteThis();
                             }
@@ -1207,7 +1062,7 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
 
             for (unsigned int hitIdx = 0; hitIdx < hitList->size; ++hitIdx) {
                 char** hitArr = (char**)hitList->data;  // src: GUESS (medium)
-                Struct_1405cc430_hitElem* hitElem = (Struct_1405cc430_hitElem*)hitArr[hitIdx];  // src: GUESS (medium)
+                TESObjectREFR* hitElem = (TESObjectREFR*)hitArr[hitIdx];  // src: GUESS (medium)
                 RefGuard hitGuard2;  // src: GUESS (medium)
                 if (hitElem->formType == 0x3E) {
                     hitGuard2.p = (char*)hitElem;
@@ -1378,11 +1233,11 @@ void MagicCaster::FinishCast() {
         // below are its +0x28 / +0x20 / +0x78 (read by sub_1407f71c0 through r8)
         alignas(8) char queryDesc[0xb0];  // src: GUESS (medium) query descriptor per comment
         Projectile_LaunchData_ctor(queryDesc);
-        ((Struct_1405cd6b0_queryDesc*)queryDesc)->shooter = this->GetCasterObjectReference(nullptr);
+        ((Projectile__LaunchData*)queryDesc)->shooter = (TESObjectREFR *)this->GetCasterObjectReference(nullptr);
         unsigned char queryKind = this->GetIsDualCasting();  // src: GUESS (low) kind byte
         TESForm* avEffect = MagicItem_GetAVEffect(target);  // src: GUESS (low) result of MagicItem::GetAVEffect
-        ((Struct_1405cd6b0_queryDesc*)queryDesc)->projectile = EffectSetting_GetProjectile(avEffect, queryKind);
-        ((Struct_1405cd6b0_queryDesc*)queryDesc)->castingSource = ((unsigned int (*)(long long*))(*(const MagicCaster_vtbl**)this)->GetCastingSource)((long long*)this);
+        ((Projectile__LaunchData*)queryDesc)->projectileBase = (BGSProjectile *)EffectSetting_GetProjectile(avEffect, queryKind);
+        ((Projectile__LaunchData*)queryDesc)->castingSource = ((unsigned int (*)(long long*))(*(const MagicCaster_vtbl**)this)->GetCastingSource)((long long*)this);
 
         Projectile__Manager* mgr = (Projectile__Manager*)Projectile_Manager_pInstance;  // src: GUESS (medium) manager singleton
         unsigned chosenId[2];  // src: GUESS (medium) id passed to sub_1405d0510
@@ -1463,7 +1318,7 @@ void MagicCaster::PrepareSound(unsigned int aeID /* name src: FO4_PDB */, MagicI
     } else {
         entry = 0;
     }
-    int* handle = (int*)((Struct_1405cd990_data_el*)this->sounds.data)[index].soundHandle;  // src: GUESS (medium)
+    int* handle = (int*)&((clib::BSSoundHandle*)this->sounds.data)[index].soundID;  // src: GUESS (medium)
     BSSoundHandle_NonForwardingRelease(handle);
     if (entry) {
         if (this->GetCasterStatsObject()) {
@@ -1549,11 +1404,11 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
             return 0;
         unsigned tmp;
         unsigned* h = CombatController_GetAimTarget(combat, &tmp, this);
-        Struct_1405cefc0_ref* ref = 0;
+        TESObjectREFR* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(h, (char**)&ref);
         if (ref) {
             CopyPos(outPos, (char*)ref);
-            *outCell = ref->parentCell;
+            *outCell = (char *)ref->parentCell;
             result = Vf2e8((char*)ref);
         }
         if (ref)
@@ -1561,18 +1416,18 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
         return result;
     }
 
-    Struct_1405cefc0_found* found = 0;
+    TESObjectREFR* found = 0;
     if (useCrosshair) {
         unsigned handle = ((Struct_1405cefc0_DAT_1431e0b70*)ViewCaster_pInstance)->crosshairHandle;
-        Struct_1405cc430_hitElem* p = 0;
+        TESObjectREFR* p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&p);
         if (p && p->formType == 0x3e)
-            found = (Struct_1405cefc0_found*)p;
+            found = p;
         if (p)
             ReleaseRef((char*)p);
         if (found) {
             CopyPos(outPos, (char*)found);
-            *outCell = found->outCell;
+            *outCell = (char *)found->parentCell;
             return Vf2e8((char*)found);
         }
     }
@@ -1618,27 +1473,27 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
         TESObjectCELL_Pick((char*)((PlayerCharacter*)g_pPlayer)->parentCell, in);
         TESObjectREFR* hit = (TESObjectREFR*)Projectile_ProcessTargetPick(in, 0, 0, false, kFloat_Max);
         if (hit) {
-            Struct_1405cefc0_ref* ref = (Struct_1405cefc0_ref*)TESObjectREFR_FindReferenceFor3D(hit);
+            TESObjectREFR* ref = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(hit);
             if (ref)
-                _InterlockedIncrement((volatile long*)((Struct_1405cefc0_ref_2*)ref)->refCount);
+                _InterlockedIncrement((volatile long*)&ref->_refCount);
             TESObjectCELL* cell;  // src: GUESS (confidence: medium) (read off the code: cell -> TESObjectCELL)
             if (ref) {
-                Struct_1405cefc0_obj* obj = (Struct_1405cefc0_obj*)((ref->formType == 0x3e) ? (char*)ref : 0);
+                TESObjectREFR* obj = (TESObjectREFR*)((ref->formType == 0x3e) ? (char*)ref : 0);
                 if (obj) {
                     CopyPos(outPos, (char*)ref);
                     result = Vf2e8((char*)obj);
-                    *outCell = (char*)obj->outCell;
+                    *outCell = (char*)obj->parentCell;
                     goto release;
                 }
                 HitPoint((char*)in, outPos);
-                cell = (TESObjectCELL*)ref->parentCell;
+                cell = ref->parentCell;
             } else {
                 HitPoint((char*)in, outPos);
                 TESWorldSpace* ws;
                 if (!((PlayerCharacter*)g_pPlayer)->GetInterior() && (ws = ((PlayerCharacter*)g_pPlayer)->GetWorldSpace()) != 0)
                     cell = (TESObjectCELL*)TESWorldSpace_GetCellFromWorldCoord((char*)ws, outPos);
                 else
-                    cell = (TESObjectCELL*)*(char**)&((PlayerCharacter*)g_pPlayer)->parentCell;
+                    cell = ((PlayerCharacter*)g_pPlayer)->parentCell;
             }
             *outCell = (char*)cell;
         release:
@@ -1657,8 +1512,8 @@ MagicCaster* MagicCaster::DeletingDtor(unsigned int flags /* src: GUESS (medium)
     *(void**)this = vtbl_1418f8780;
     // retail walks five handles whatever the array size is (and with a null data pointer too)
     for (int i /* src: GUESS (high) */ = 0; i <= 4; ++i) {
-        if (BSSoundHandle_IsValid((int*)((Struct_1405cd990_data_el*)this->sounds.data)[(long long)i].soundHandle))
-            BSSoundHandle_NonForwardingRelease((int*)((Struct_1405cd990_data_el*)this->sounds.data)[(long long)i].soundHandle);
+        if (BSSoundHandle_IsValid((int*)&((clib::BSSoundHandle*)this->sounds.data)[(long long)i].soundID))
+            BSSoundHandle_NonForwardingRelease((int*)&((clib::BSSoundHandle*)this->sounds.data)[(long long)i].soundID);
     }
     if (this->sounds.data) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->sounds);
@@ -1754,7 +1609,7 @@ void MagicCaster::ApplyKnockbackImpulse(void* obj__p, float* pt, Effect* effect 
     float dy = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0x55)) * 69.99125f - pt[1];
     float dx = _mm_cvtss_f32(pos) * 69.99125f - pt[0];
     float dz = _mm_cvtss_f32(_mm_shuffle_ps(pos, pos, 0xaa)) * 69.99125f - pt[2];
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx + dz * dz)));
+    float len = sqrtf(dy * dy + dx * dx + dz * dz);
     if (len > 1e-06f) {
         float inv = 1.0f / len;
         dz = dz * inv;
@@ -1797,14 +1652,14 @@ bool MagicCaster::CheckWillKill(Actor* node, SpellItem* other) {
             Actor* magicNode = 0;  // src: GUESS (low) -- same node, re-checked for the call below
             if ((char)node->formType == 0x3e) magicNode = node;
             float selfMagnitude = magicNode->GetHealth();  // src: GUESS (medium) -- TESObjectREFR::GetHealth of the caster
-            Struct_1405ccf00_iter* iter = 0;  // src: GUESS (high) -- walks the effect list
+            clib::BSSimpleList<void *>* iter = 0;  // src: GUESS (high) -- walks the effect list
             if ((long long)node->GetMagicTarget() != 0) {
                 Struct_1405ccf00_listOwner* listOwner = (Struct_1405ccf00_listOwner*)(void**)node->GetMagicTarget();  // src: GUESS (low)
-                iter = (Struct_1405ccf00_iter*)((void** (*)(void*))((void**)listOwner->unk00)[0x38 / 8])(listOwner);
+                iter = (clib::BSSimpleList<void *>*)((void** (*)(void*))((void**)listOwner->unk00)[0x38 / 8])(listOwner);
             }
             float totalMagnitude = 0.0f;  // src: GUESS (high) -- accumulates matching effect magnitudes
-            for (; iter && (iter->next != 0 || iter->effect != 0); iter = (Struct_1405ccf00_iter*)iter->next) {
-                ActiveEffect* effect = (ActiveEffect*)iter->effect;  // src: GUESS (medium) -- list entry
+            for (; iter && (iter->next != 0 || iter->item != 0); iter = iter->next) {
+                ActiveEffect* effect = (ActiveEffect*)iter->item;  // src: GUESS (medium) -- list entry
                 if (effect && effect->spell == other &&
                     *(int*)(ActiveEffect_QEffectSetting(effect) + 0xc4) == 0x18 &&
                     ((*(unsigned*)(ActiveEffect_QEffectSetting(effect) + 0x68) >> 2) & 1) != 0 &&
@@ -1848,7 +1703,7 @@ bool MagicCaster::RunExplosionLOSPick(float* arLocation /* name src: FO4_PDB */,
     SKD_FN(1405cdc40);
     if (!apTarget)
         return false;
-    TESObjectCELL* cell = (TESObjectCELL*)(*(char**)&apTarget->parentCell);  // src: GUESS (medium)
+    TESObjectCELL* cell = apTarget->parentCell;  // src: GUESS (medium)
     if (!cell)
         return false;
     bhkWorld* world = cell->GetbhkWorld();  // src: GUESS (medium)
@@ -1891,7 +1746,7 @@ bool MagicCaster::RunExplosionLOSPick(float* arLocation /* name src: FO4_PDB */,
         filterUpper = group << 16;
     }
 
-    float scale = (*(const float*)&kFloat_0p0142875);  // src: GUESS (medium)
+    float scale = (*&kFloat_0p0142875);  // src: GUESS (medium)
     float sx = arLocation[0];  // src: GUESS (medium)
     pick.filterInfo = filterUpper | 0x2D;
     float sy = arLocation[1];  // src: GUESS (medium)
@@ -2019,13 +1874,13 @@ bool MagicCaster::TestProjectilePlacement(void* a1__p, void* object__p) {
     const Struct_1405cee30_a1* context = (const Struct_1405cee30_a1*)a1__p;
     const Struct_1405cee30_a2* object /* src: GUESS (low) */ = (const Struct_1405cee30_a2*)object__p;
     const Struct_1405cee30_v2* unk10 = (Struct_1405cee30_v2*)context->unk10;
-    if ((const uint32_t)unk10->unkDC == 4 && (const uint64_t)unk10->unkC8 != 0) {
+    if (unk10->unkDC == 4 && (const uint64_t)unk10->unkC8 != 0) {
         if ((const uint8_t)object->unkC0 != 0)
             return false;
         const Struct_1405cee30_v3* unk80 = (Struct_1405cee30_v3*)object->collidable;
         if (!unk80)
             return false;
-        switch ((const uint32_t)unk80->collisionFilter & 0x7F) {
+        switch (unk80->collisionFilter & 0x7F) {
         case 1:
         case 13:
         case 17:

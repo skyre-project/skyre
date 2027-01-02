@@ -6,32 +6,6 @@
 #include "ni_collision_contact.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140f45b20_first: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f45b20_first {
-    unsigned char _pad_0[0x3C];
-    float capsuleRadius;  // 3C  src: GUESS (low) (field of NiCapsuleBV)
-};
-static_assert(sizeof(Struct_140f45b20_first) == 0x40, "Struct_140f45b20_first layout");
-}
-
-namespace {
-// Struct_140f45b20_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f45b20_this {
-    unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
-};
-static_assert(sizeof(Struct_140f45b20_this) == 0x5C, "Struct_140f45b20_this layout");
-}
-
-namespace {
-// Struct_140f45bb0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f45bb0_this {
-    unsigned char _pad_0[0x58];
-    unsigned char otherParameter[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f45bb0_this) == 0x60, "Struct_140f45bb0_this layout");
-}
 struct NiIntersector;
 extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int iterationLimit);  // 140f43660
 extern "C" char DAT_141a51520[];
@@ -49,10 +23,10 @@ NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector::Construct(void* first 
     this->capsule0 = (NiCapsuleBV*)first;
     this->capsule1 = (NiCapsuleBV*)second;
     // float at +0x3C of both referenced objects, summed
-    float sumExtents = ((Struct_140f45b20_first*)first)->capsuleRadius + ((Struct_140f45b20_first*)second)->capsuleRadius;  // src: GUESS (medium)
+    float sumExtents = ((NiCapsuleBV*)first)->capsuleRadius + ((NiCapsuleBV*)second)->capsuleRadius;  // src: GUESS (medium)
     // sentinel max-float values in the two trailing slots
     *(unsigned int*)&this->parameter0 = 0x7F7FFFFF;
-    ((Struct_140f45b20_this*)this)->unk58 = 0x7F7FFFFF;
+    this->parameter1 = 340282346638528859811704183484516925440.0f;
     this->invRadiusSumSqr = kFloat_1_copy10 / (sumExtents * sumExtents);
     return this;
 }
@@ -82,7 +56,7 @@ float NiCapsuleCapsuleIntersector::Pseudodistance(float* dirA /* src: GUESS (low
     Segment140f45bb0 two = *(const Segment140f45bb0*)&this->capsule1->capsuleOrigin;
     one.origin += *(const Point140f45bb0*)dirA * scale;
     two.origin += *(const Point140f45bb0*)dirB * scale;
-    float sepDist = NiSqrDistance_Compute_46c30(&one, &two, &this->parameter0, ((Struct_140f45bb0_this*)this)->otherParameter);  // src: GUESS (low)
+    float sepDist = NiSqrDistance_Compute_46c30(&one, &two, &this->parameter0, &this->parameter1);  // src: GUESS (low)
     return sepDist * this->invRadiusSumSqr - 1.0f;
 }
 

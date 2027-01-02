@@ -1,5 +1,6 @@
 // BSXAudio2AudioListener: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSXAudio2AudioListener.h
+#include <math.h>
 #include "types/BSXAudio2AudioListener.h"
 #include <windows.h>
 #include <intrin.h>
@@ -62,7 +63,7 @@ __int64 BSXAudio2AudioListener::SetPosition(float* newPos /* src: GUESS (high) *
     float distSq = dy * dy;  // src: GUESS (medium)
     distSq = distSq + dx * dx;
     distSq = distSq + dz * dz;
-    float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+    float distance = sqrtf(distSq);  // src: GUESS (medium)
     float invElapsed = 1.0f / (float)elapsedMs;  // src: GUESS (medium)
     this->velocity = distance * invElapsed;
     *(unsigned*)&this->listenerPosition.x = *(unsigned*)newPos;
@@ -77,7 +78,7 @@ __int64 BSXAudio2AudioListener::SetPosition(float* newPos /* src: GUESS (high) *
 }
 
 // sub_140cd8dd0  name: BSXAudio2AudioListener::~BSXAudio2AudioListener  // src: COMMONLIB (vtable slot 0x0: ~BSXAudio2AudioListener() override)
-// BSAudioListener scalar deleting destructor: set vtable, optionally free (size 0x78).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSXAudio2AudioListener* BSXAudio2AudioListener::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140cd8dd0);
     *((void**)this) = BSAudioListener_vftable;

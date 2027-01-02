@@ -1,7 +1,9 @@
 // VATS: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/VATS.h
+#include <math.h>
 #include "default_objects.h"
 #include "types/VATS.h"
+#include "types/BGSProcedureUseIdleMarkerExecState.h"
 #include "types/ActorEquipManager.h"
 #include "types/Struct_1405574f0.h"
 #include "types/BGSCameraShot.h"
@@ -63,14 +65,6 @@ __forceinline void release_sub(char* o /* src: GUESS (medium) */) {
 }
 }
 namespace {
-// Struct_140805d50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140805d50_self {
-    unsigned char _pad_0[0xB8];
-    unsigned char lock[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_140805d50_self) == 0xC0, "Struct_140805d50_self layout");
-}
-namespace {
 // Struct_140805d50_newState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140805d50_newState_2 {
     unsigned char _pad_0[0x24];
@@ -85,14 +79,6 @@ struct Struct_140805d50_v25 {
     long long light;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140805d50_v25) == 0x50, "Struct_140805d50_v25 layout");
-}
-namespace {
-// Struct_140805d50_v26: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140805d50_v26 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140805d50_v26) == 0x10, "Struct_140805d50_v26 layout");
 }
 namespace {
 // Struct_140805d50_newState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -208,22 +194,6 @@ struct Lk {
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int n, unsigned int elemSize);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];
 namespace {
-// Struct_1408068b0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408068b0_newPtr {
-    unsigned char _pad_0[0x28];
-    int refCount;  // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408068b0_newPtr) == 0x2C, "Struct_1408068b0_newPtr layout");
-}
-namespace {
-// Struct_1408068b0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408068b0_oldPtr {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408068b0_oldPtr) == 0x28, "Struct_1408068b0_oldPtr layout");
-}
-namespace {
 // Struct_1408068b0_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408068b0_first {
     unsigned char _pad_0[0x5];
@@ -270,24 +240,6 @@ struct DelHelper {
         operator_delete_sized((__int64)ptr);
     }
 };
-}
-namespace {
-// Struct_140808490_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140808490_target {
-    unsigned char _pad_0[0x54];
-    float x;                        // 54  src: GUESS (medium)
-    float y;                        // 58  src: GUESS (medium)
-    float z;                        // 5C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140808490_target) == 0x60, "Struct_140808490_target layout");
-}
-namespace {
-// Struct_140808490_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140808490_node {
-    unsigned char _pad_0[0xC];
-    unsigned int targetHandle;  // 0C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140808490_node) == 0x10, "Struct_140808490_node layout");
 }
 extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" float DAT_14331c458;
@@ -386,7 +338,6 @@ void VATS::SetMagicTimeSlowdown(float timeScale /* src: GUESS (medium) */, float
 
 // sub_140805bb0  name: VATS::~VATS  // src: FO4_PDB (??1VATS@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 6.6)
 // locals: src: GUESS (confidence: low) (named from their use)
-// sub_140805bb0: teardown of object fields at +0x28..+0x70, +0x98..+0xB0 with refcount releases, then reset of global.
 void VATS::Destruct_140805bb0() {
     SKD_FN(140805bb0);
     Struct_1405574f0* self /* src: GUESS (medium) */ = (Struct_1405574f0*)this;
@@ -444,7 +395,7 @@ void VATS::Destruct_140805bb0() {
 void VATS::SetMode(int mode /* src: GUESS (high) */) {
     SKD_FN(140805d50);
     Struct_140805d50* self /* src: GUESS (high) */ = (Struct_140805d50*)this;
-    LockGuard lock((char*)((Struct_140805d50_self*)self)->lock);
+    LockGuard lock((char*)&((VATS*)self)->lock);
     if (mode != self->mode) {
         PlayerCharacter* sharedData = g_pPlayer;  // src: GUESS (medium) new cached shared-data pointer
         long long prevShared = self->unkA8;  // src: GUESS (medium) previously cached pointer
@@ -546,11 +497,11 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
         if (lightNode) {
             g_pMainShadowSceneNode->RemoveLight((NiPointLight*)lightNode->light);
             g_pMainShadowSceneNode->DetachChild2((NiAVObject*)(*(long long*)((long long)self->vatsLight + 0x48)));
-            Struct_140805d50_v26* lightRecord = (Struct_140805d50_v26*)self->vatsLight;
+            NiRefObject* lightRecord = (NiRefObject*)self->vatsLight;
             if (lightRecord) {
                 self->vatsLight = 0;
-                if (_InterlockedExchangeAdd((volatile long*)lightRecord->refCount, -1) == 1)
-                    ((NiRefObject*)lightRecord)->DeleteThis();
+                if (_InterlockedExchangeAdd((volatile long*)&lightRecord->_refCount, -1) == 1)
+                    lightRecord->DeleteThis();
             }
         }
     }
@@ -567,7 +518,7 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
     float dx /* src: GUESS (high) */ = target->data.location.x - actor->data.location.x;
     float dy /* src: GUESS (high) */ = target->data.location.y - actor->data.location.y;
     float dz /* src: GUESS (high) */ = target->data.location.z - actor->data.location.z;
-    float dist /* src: GUESS (high) */ = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dx * dx + dy * dy) + dz * dz)));
+    float dist /* src: GUESS (high) */ = sqrtf((dx * dx + dy * dy) + dz * dz);
     if (dist >= fVATSRangedLongDistance_VATS) return true;
     if (actor->ShouldAttackKillActor(target)) return true;
     unsigned short refLevel /* src: GUESS (medium) */ = Actor_GetLevel(target);
@@ -620,11 +571,11 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
 // then store the item at the returned slot (if any).
 void VATS::QueueAction(long long item /* src: GUESS (medium) item pushed into the array */) {
     SKD_FN(140806840);
-    VATS* self = (VATS*)this;
+    VATS* self = this;
     if (item != 0) {
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
         BSTArrayAllocatorFunctorImage allocFn = {vtbl_1417e16e8, &self->commandList.data};  // src: GUESS (medium) allocator functor pair
-        unsigned int slot = BSTArrayBase_AddUninitialized(&self->commandList.size, &allocFn, (*(uint32_t*)&self->commandList.capacity), 8);  // src: GUESS (medium) index of the new slot
+        unsigned int slot = BSTArrayBase_AddUninitialized(&self->commandList.size, &allocFn, (self->commandList.capacity), 8);  // src: GUESS (medium) index of the new slot
         if (slot != 0xffffffffu) (((long long*)self->commandList.data))[slot] = item;
     }
 }
@@ -633,7 +584,7 @@ void VATS::QueueAction(long long item /* src: GUESS (medium) item pushed into th
 // Prunes completed entries from the queue at a1+0x8 and updates the active smart pointer at a1+0xA8.
 void VATS::FreeHeadAction() {
     SKD_FN(1408068b0);
-    VATS* self /* src: GUESS (high) */ = (VATS*)this;
+    VATS* self /* src: GUESS (high) */ = this;
     uint32_t idx = 0;  // src: GUESS (medium)
     bool keepGoing = true;  // src: GUESS (medium)
     uint32_t count = self->commandList.size;  // src: GUESS (medium)
@@ -692,15 +643,15 @@ void VATS::FreeHeadAction() {
     if (count != 0) {
         Struct_1408068b0_first* first = (Struct_1408068b0_first*)*(char**)self->commandList.data;  // src: GUESS (medium)
         if (first->isStrangerShot != 0) {
-            Struct_1408068b0_oldPtr* oldPtr = (Struct_1408068b0_oldPtr*)self->attacker;  // src: GUESS (medium)
-            Struct_1408068b0_newPtr* newPtr = (Struct_1408068b0_newPtr*)self->stranger;  // src: GUESS (medium)
+            Actor* oldPtr = self->attacker;  // src: GUESS (medium)
+            Actor* newPtr = self->stranger;  // src: GUESS (medium)
             if ((char*)oldPtr != (char*)newPtr) {
                 if (newPtr) {
-                    _InterlockedIncrement((volatile long*)&newPtr->refCount);
+                    _InterlockedIncrement((volatile long*)&newPtr->_refCount);
                 }
-                self->attacker = (Actor*)newPtr;
+                self->attacker = newPtr;
                 if (oldPtr) {
-                    NiRefObject* rcObj = (NiRefObject*)&oldPtr->handleRefObject;  // src: GUESS (medium)
+                    NiRefObject* rcObj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*oldPtr);  // src: GUESS (medium)
                     if (((_InterlockedExchangeAdd(&rcObj->_refCount, -1) - 1) & 0x3FF) == 0) {
                         rcObj->DeleteThis();
                     }
@@ -733,27 +684,27 @@ float* VATS::GetTargetPercentagePos(float* outPos /* src: GUESS (high) */, float
     }
 
     if (this->commandList.size != 0) {
-        Struct_140808490_node* node = (Struct_140808490_node*)*(char**)this->commandList.data;  // src: GUESS (low)
+        BGSProcedureUseIdleMarkerExecState* node = (BGSProcedureUseIdleMarkerExecState*)*(char**)this->commandList.data;  // src: GUESS (low)
         if ((node && node->targetHandle != 0) || this->target != nullptr) {
             if (node && node->targetHandle != 0) {
                 RefGuard_140808490 guard;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer(&node->targetHandle, &guard.p);
-                Struct_140808490_target* target = (Struct_140808490_target*)guard.p;  // src: GUESS (medium)
+                Actor* target = (Actor*)guard.p;  // src: GUESS (medium)
                 if (target) {
-                    tx = target->x;
-                    ty = target->y;
-                    tz = target->z;
+                    tx = target->data.location.x;
+                    ty = target->data.location.y;
+                    tz = target->data.location.z;
                     Actor* actor = (Actor*)AsActor((char*)target);  // src: GUESS (medium)
                     if (actor) {
                         tz = (Actor_GetHeight(actor) * 0.5f) + tz;
                     }
                 }
             } else {
-                Struct_140808490_target* target = (Struct_140808490_target*)*(char**)&this->target;  // src: GUESS (medium)
+                Actor* target = this->target;  // src: GUESS (medium)
                 if (target) {
-                    tx = target->x;
-                    ty = target->y;
-                    tz = target->z;
+                    tx = target->data.location.x;
+                    ty = target->data.location.y;
+                    tz = target->data.location.z;
                     if (AsActor((char*)target)) {
                         tz = (Actor_GetHeight((Actor*)AsActor((char*)target)) * 0.5f) + tz;
                     }
@@ -768,7 +719,7 @@ float* VATS::GetTargetPercentagePos(float* outPos /* src: GUESS (high) */, float
             float dz = tz - oz;  // src: GUESS (medium)
 
             float lenSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
+            float len = sqrtf(lenSq);  // src: GUESS (medium)
             if (len > 0.000001f) {
                 float invLen = 1.0f / len;  // src: GUESS (medium)
                 dx *= invLen;
@@ -818,7 +769,7 @@ void VATS::SetVATSLight(NiPointLight* id /* src: GUESS (medium) */, bool drop /*
 // sub_140809080: writes float fields a1+0x80 and a1+0x84 to sink a2 via sub_140639f00 (5-arg call), returns its result
 void* VATS::SaveGame(BGSSaveGameBuffer* sink /* src: GUESS (medium) */) {
     SKD_FN(140809080);
-    VATS* self /* src: GUESS (medium) */ = (VATS*)this;
+    VATS* self /* src: GUESS (medium) */ = this;
     float value = self->magicTimeSlowdown;  // src: GUESS (medium)
     ((void* (*)(char*, const void*, unsigned, unsigned, int))BGSSaveGameBuffer_SaveDataEndian)((char*)sink, &value, 4u, 4u, 0);
     value = self->playerMagicTimeSlowdown;
@@ -829,7 +780,7 @@ void* VATS::SaveGame(BGSSaveGameBuffer* sink /* src: GUESS (medium) */) {
 // sub_140809100: read two floats via sub_140637e70, conditionally call sub_140ce3970, store to a1+0x80/0x84.
 void* VATS::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140809100);
-    VATS* self /* src: GUESS (medium) */ = (VATS*)this;
+    VATS* self /* src: GUESS (medium) */ = this;
     unsigned flagBits = 0x3F800000u;  // src: GUESS (low) second word, starts as 1.0f bits
     float scaleValue;  // src: GUESS (medium) first float read from stream
     // Reads go through BGSLoadGameBuffer::LoadDataEndian (sub_140637e70).
@@ -873,13 +824,13 @@ void VATS::UpdateMeleeAttack(void* request__p) {
             } else {
                 TESObjectWEAP* result = objA->GetCurrentWeapon(0);  // src: GUESS (low)
                 CombatUtilities_GetWeaponReach(objA, result);
-                if (((Actor*)self->attacker)->GetCurrentWeapon(0))
-                    ((Actor*)self->attacker)->GetCurrentWeapon(0);
+                if (self->attacker->GetCurrentWeapon(0))
+                    self->attacker->GetCurrentWeapon(0);
             }
             TESObjectREFR* sameObj = self->attacker;  // src: GUESS (medium)
             if ((sameObj) == self->stranger) {
                 TESObjectREFR_SetLocationOnReference(sameObj, &g_pPlayer->data.location);
-                Actor_SetHeading_741b0((Actor*)self->attacker, (TESObjectREFR*)handle);
+                Actor_SetHeading_741b0(self->attacker, (TESObjectREFR*)handle);
             }
         }
     }
@@ -889,7 +840,7 @@ void VATS::UpdateMeleeAttack(void* request__p) {
 // sub_140806d20: clears self+0x28..0x38 and a dword global, calls sub_140318010, stores its result in a global
 unsigned long long VATS::ResetRuntimeData() {
     SKD_FN(140806d20);
-    VATS* self = (VATS*)this;
+    VATS* self = this;
     BGSCameraShot* subobject = (BGSCameraShot*)self->cameraShot;  // src: GUESS (low)
     if (subobject)
         ((void (*)(BGSCameraShot* self))BGSCameraShot_FreeCamera)(subobject);

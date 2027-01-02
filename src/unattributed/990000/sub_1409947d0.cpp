@@ -30,7 +30,7 @@ struct InitBlk {
     unsigned long long g;
 };
 #pragma pack(pop)
-extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned long long count, char resolve);  // 140cf6160
 extern "C" unsigned int DAT_1433363c4;
 extern "C" unsigned int DAT_1433363c8;
 extern "C" char DAT_141985c00[];

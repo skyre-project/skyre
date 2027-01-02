@@ -2,6 +2,7 @@
 // Layout: types/BGSProcedureEscortExecState.h
 #include "polymorphic_object.h"
 #include "types/BSHandleRefObject.h"
+#include "types/PathingRequest.h"
 #include "types/NiRefObject.h"
 #include "types/IAIWorldLocation.h"
 #include "types/BSTDerivedCreator.h"
@@ -18,6 +19,7 @@
 #include <new>
 #include <stddef.h>
 #include "types/BGSSaveGameBuffer.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -54,18 +56,10 @@ struct Opaque_140467290_key;
 // Opaque_140467d70_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140467d70_key;
 namespace {
-struct Struct_140467d70_owned;
 // Struct_140467d70_owned_vtbl: the vtable of Struct_140467d70_owned as this function uses it (slot 0 = scalar deleting dtor); src: SHAPE (class not known)
 struct Struct_140467d70_owned_vtbl {
-    void (*unk00)(Struct_140467d70_owned* self, int flags);  // 00
+    void (*unk00)(PathingRequest* self, int flags);  // 00
 };
-// Struct_140467d70_owned: a record only this function uses (the refcounted object at +0x28: vtable, count at +8); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
-struct Struct_140467d70_owned {
-    Struct_140467d70_owned_vtbl* unk00;  // 00
-    int refCount;                           // 08  refcount  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140467d70_owned) == 0x10, "Struct_140467d70_owned layout");
 }
 
 // Opaque_140467d70_manager: an object the code only passes on; src: SHAPE (class not known)
@@ -78,8 +72,9 @@ struct Struct_140467540_mgr {
     unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x180];
-    void* table;  // 1A0  src: GUESS (low)
+    unsigned char _pad_20[0x158];       // 20
+    unsigned char _pad_178[0x28];
+    void* entries;                     // 1A0
 };
 static_assert(sizeof(Struct_140467540_mgr) == 0x1A8, "Struct_140467540_mgr layout");
 }
@@ -171,15 +166,6 @@ extern "C" char DAT_1418c6910[];
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void operator_delete_sized();  // 1415a743c
-namespace {
-// Struct_1404671b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404671b0_holder {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404671b0_holder) == 0x10, "Struct_1404671b0_holder layout");
-}
 // Opaque_1404671b0_mgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404671b0_mgr;
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -335,7 +321,7 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         Struct_140467540_mgr* mgr = (Struct_140467540_mgr*)BSTSingletonImplicit_QInstance();
         unsigned hash;
         BSCRC32_CRC_8Bytes(&hash, str.data);
-        char* table = (char*)mgr->table;
+        char* table = (char*)mgr->entries;
         if (table) {
             unsigned mask = mgr->bucketCount - 1;
             Struct_140467540_entry* entry = (Struct_140467540_entry*)(table + 0x18ULL * (hash & mask));
@@ -421,7 +407,7 @@ after_resize:
     if (newPtr != oldPtr) {
         if (newPtr)
             _InterlockedIncrement(&newPtr->rc);
-        this->pathRequest = newPtr;
+        this->pathRequest = (PathingRequest*)newPtr;
         if (oldPtr && _InterlockedExchangeAdd(&oldPtr->rc, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
@@ -516,9 +502,9 @@ BGSProcedureEscortExecState* BGSProcedureEscortExecState::DeletingDtor(unsigned 
             found->Destroy(escortTarget);
     }
     this->destination = 0;
-    Struct_140467d70_owned* owned = (Struct_140467d70_owned*)this->pathRequest;  // src: GUESS (medium)
+    PathingRequest* owned = this->pathRequest;  // src: GUESS (medium)
     // refcount at +8 of the owned object; release it when this was the last reference
-    if (owned && _InterlockedExchangeAdd((volatile long*)&owned->refCount, -1) == 1)
+    if (owned && _InterlockedExchangeAdd((volatile long*)&owned->_refCount, -1) == 1)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
     if (*(void**)&this->escortedActorsA) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->escortedActorsA);
@@ -546,8 +532,8 @@ void** BGSProcedureEscortExecState::Destruct() {
             (*(void (**)(void*, void*))(*(char**)found + 0x10))((void*)found, child);
     }
     this->destination = 0;
-    Struct_1404671b0_holder* holder = (Struct_1404671b0_holder*)this->pathRequest;  // src: GUESS (medium)
-    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
+    PathingRequest* holder = this->pathRequest;  // src: GUESS (medium)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     if (*(void**)&this->escortedActorsA) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->escortedActorsA);

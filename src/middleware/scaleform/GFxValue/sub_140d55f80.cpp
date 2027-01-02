@@ -2,25 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d55f80: handle update on a record: reset flag, resolve two sub-values, refcount the result and release the temp.
 #include "types/GASValue.h"
+#include "types/GASStringNode.h"
+#include "types/GFxASCharacter.h"
 #include "types/GASFnCall.h"
 
-namespace {
-// Struct_140d55f80_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d55f80_v12 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d55f80_v12) == 0xC, "Struct_140d55f80_v12 layout");
-}
-
-namespace {
-// Struct_140d55f80_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d55f80_v13 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d55f80_v13) == 0x14, "Struct_140d55f80_v13 layout");
-}
 struct Obj;
 struct Val;
 
@@ -58,11 +43,11 @@ extern "C" void sub_140d55f80(GASFnCall* fnCall) {
             GASValue_ToStringImpl(nameArgument, &newname, environment, -1, 0);
             char* depthArgument = GASFnCall_Arg((char*)fnCall, 1);
             double depthNumber = GASValue_ToNumber((Val*)depthArgument, (char*)fnCall->Env);
-            Struct_140d55f80_v12* clone = (Struct_140d55f80_v12*)GFxASCharacter_CloneDisplayObject(targetChar, &newname, (int)depthNumber + 0x4000, psource);
+            GFxASCharacter* clone = (GFxASCharacter*)GFxASCharacter_CloneDisplayObject(targetChar, &newname, (int)depthNumber + 0x4000, psource);
             if (clone)
-                ++clone->refCount;
-            Struct_140d55f80_v13* newNameNode = (Struct_140d55f80_v13*)newname;
-            if (--newNameNode->refCount == 0)
+                ++clone->RefCount;
+            GASStringNode* newNameNode = (GASStringNode*)newname;
+            if (--newNameNode->RefCount == 0)
                 GASStringNode_ReleaseNode((Obj*)newNameNode);
             if (GFxCharacter_GetVersion(targetChar) >= 6)
                 GASValue_SetAsCharacter((char*)fnCall->Result, (long long)clone);

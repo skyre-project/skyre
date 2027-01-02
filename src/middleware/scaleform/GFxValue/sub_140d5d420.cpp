@@ -2,20 +2,12 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d5d420: CallFrame dispatch by frame index (error log or visit frame entries and commit state)
 #include "types/GFxMovieRoot.h"
+#include "types/GFxCharacterHandle.h"
 #include "types/GFxMovieDefRootNode.h"
 #include "types/GFxTimelineDef.h"
 #include "types/GFxSprite.h"
 #include <windows.h>
 #include "global_names.h"
-
-namespace {
-// Struct_140d5d420_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d5d420_v10 {
-    unsigned char _pad_0[0x18];
-    void* namePath;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d5d420_v10) == 0x20, "Struct_140d5d420_v10 layout");
-}
 
 namespace {
 // Struct_140d5d420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -55,10 +47,10 @@ extern "C" long long sub_140d5d420(GFxSprite* sprite, unsigned int frameNumber) 
             goto ok;
     }
 err: {
-    Struct_140d5d420_v10* characterHandle = (Struct_140d5d420_v10*)self->pNameHandle;
-    if (!characterHandle) characterHandle = (Struct_140d5d420_v10*)GFxASCharacter_CreateCharacterHandle((long long*)self);
+    GFxCharacterHandle* characterHandle = self->pNameHandle;
+    if (!characterHandle) characterHandle = (GFxCharacterHandle*)GFxASCharacter_CreateCharacterHandle((long long*)self);
     return GFxLogBase_GFxCharacter_LogError((char*)&(*(unsigned char(*)[184])(&self->unk18)), str_ErrorCallFrameUnknownFrame,
-                                            *(const char**)characterHandle->namePath, frameNumber);
+                                            *(const char**)characterHandle->NamePath, frameNumber);
 }
 ok: {
     int currentSession;

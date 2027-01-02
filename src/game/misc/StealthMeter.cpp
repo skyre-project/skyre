@@ -11,14 +11,6 @@
 #include "types/HUDObject.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14093a700_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14093a700_payload {
-    unsigned char _pad_0[0x10];
-    int type;  // 10  src: GUESS (low) (field of HUDData)
-};
-static_assert(sizeof(Struct_14093a700_payload) == 0x14, "Struct_14093a700_payload layout");
-}
 struct PlayerCharacter;
 
 // Opaque_14093a700_fadeObject: an object the code only passes on; src: SHAPE (class not known)
@@ -60,11 +52,11 @@ bool StealthMeter::ProcessMessage(UIMessage* message__p /* src: GUESS (high) */)
     UIMessage* message = message__p;
     if (!message)
         return 0;
-    Struct_14093a700_payload* payload = (Struct_14093a700_payload*)message->data;  // src: GUESS (low)
+    HUDData* payload = (HUDData*)message->data;  // src: GUESS (low)
     if (!payload || payload->type != 0x18)
         return 0;
-    int fadeState = ((HUDData*)payload)->typeData;  // src: GUESS (low)
-    char stealthOn = *(char*)&((HUDData*)payload)->show;  // src: GUESS (medium)
+    int fadeState = payload->typeData;  // src: GUESS (low)
+    char stealthOn = *(char*)&payload->show;  // src: GUESS (medium)
     if ((this->stealthMeter.type & 0x8F) == 8 && (this->sneakAnim.type & 0x8F) == 8) {
         // Only fire the fade/StealthMode event when the flag actually changed.
         if (stealthOn != (char)this->isStealthModeOn) {
@@ -122,7 +114,7 @@ char StealthMeter::Update_14093a7e0() {
 }
 
 // sub_14093c220  name: StealthMeter::~StealthMeter  // src: COMMONLIB (vtable slot 0x0: ~StealthMeter() override)
-// Conditionally releases four owned slots (flag bit 0x40), then runs sub_14093ba60 and an optional sub_1415a743c(this,0x98).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 StealthMeter* StealthMeter::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14093c220);
     // Byte-offset access: the GFxValue slots are declared as raw byte arrays in the header.

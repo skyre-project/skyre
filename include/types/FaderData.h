@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/IUIMessageData.h"
 
+struct IFadeDoneCallback;
 struct FaderData;
 
 struct FaderData_vtbl {
@@ -26,7 +27,7 @@ struct FaderData : public IUIMessageData {
 
     // flat union member was: const FaderData_vtbl* vtbl;                   // classhdr: vtable access
 
-    void* callback;                           // 10  // src: FO4_PDB (confidence: high) FaderData::spCallback (reference-counted callback released by the destructor in both games)
+    IFadeDoneCallback* callback;              // 10  // src: FO4_PDB (confidence: high) FaderData::spCallback (reference-counted callback released by the destructor in both games)  // type src: FO4_PDB
     uint8_t faderDepth;                       // 18  std::uint8_t  // src: FO4_PDB (confidence: high) FaderData::ucFaderDepth (InitFade copies it into the menu depth priority in both games)
     uint8_t pad19;                            // 19  std::uint8_t
     uint16_t pad1A;                           // 1A  std::uint16_t

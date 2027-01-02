@@ -1,6 +1,8 @@
 // BGSProcedureOrbitExecState: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSProcedureOrbitExecState.h
 #include "types/IBSTCreator.h"
+#include "engine_views.h"
+#include "types/PathingRequest.h"
 #include "polymorphic_object.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSProcedureOrbitExecState.h"
@@ -8,37 +10,8 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/Actor.h"
+#include "creator_create.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140478ac0_refcounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140478ac0_refcounted {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140478ac0_refcounted) == 0x10, "Struct_140478ac0_refcounted layout");
-}
-
-namespace {
-// Struct_140478e90_refcount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140478e90_refcount {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140478e90_refcount) == 0x10, "Struct_140478e90_refcount layout");
-}
-
-namespace {
-// Struct_1404790a0_refCountBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404790a0_refCountBlock {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1404790a0_refCountBlock) == 0x10, "Struct_1404790a0_refCountBlock layout");
-}
 
 namespace {
 // Struct_140478e00_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -47,16 +20,6 @@ struct Struct_140478e00_owner {
     unsigned char flags;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140478e00_owner) == 0x49, "Struct_140478e00_owner layout");
-}
-
-namespace {
-// Struct_140478cb0_oldHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140478cb0_oldHandle {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140478cb0_oldHandle) == 0x10, "Struct_140478cb0_oldHandle layout");
 }
 
 // Opaque_140478ac0_key: an object the code only passes on; src: SHAPE (class not known)
@@ -108,7 +71,6 @@ extern "C" char DAT_1418ce548[];
 extern "C" char DAT_1418c6910[];
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, char* n);  // 140467bc0
 extern "C" char* BGSLoadFormData_GetActor(char* s);  // 140637520
@@ -147,7 +109,7 @@ void** BGSProcedureOrbitExecState::Destruct() {
             (*(void (**)(void*, void*))(*(char**)handle + 0x10))((void*)handle, child);
     }
     ((void**)this)[1] = 0;
-    Struct_140478ac0_refcounted* refcounted = (Struct_140478ac0_refcounted*)((void**)this)[2];  // src: GUESS (medium) (refcount at +8, released on last ref)
+    CountedObject* refcounted = (CountedObject*)((void**)this)[2];  // src: GUESS (medium) (refcount at +8, released on last ref)
     if (refcounted && _InterlockedExchangeAdd((volatile long*)&refcounted->refCount, -1) == 1)
         ((PolymorphicObject*)refcounted)->DeletingDtor(1);
     *(char**)this = IProcedureTreeExecState_vftable;
@@ -198,7 +160,7 @@ void BGSProcedureOrbitExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     unsigned long long buckets;  // src: GUESS (low)
     Struct_140478cb0_node* node;  // src: GUESS (medium)
     void* entryObj;  // src: GUESS (low)
-    Struct_140478cb0_oldHandle* oldHandle;  // src: GUESS (medium)
+    PathingRequest* oldHandle;  // src: GUESS (medium)
     unsigned long long keyBuf[5];  // src: GUESS (medium)
     unsigned char bhasTargetLocation /* name src: FO4_PDB */;  // name was: hasKey (GUESS medium)
     unsigned hashIdx;  // src: GUESS (low)
@@ -209,33 +171,17 @@ void BGSProcedureOrbitExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         keyBuf[0] = 0;
         stream->LoadStringA_140637c30(keyBuf);
         resolved = 0;
-        hashOwner = (Struct_140478cb0_hashOwner*)BSTSingletonImplicit_QInstance();
-        BSCRC32_CRC_8Bytes(&hashIdx, keyBuf[0]);
-        buckets = hashOwner->buckets;
-        if (buckets) {
-            node = (Struct_140478cb0_node*)(buckets + 0x18ULL * (hashIdx & (unsigned)(hashOwner->capacity - 1)));
-            if (node->next) {
-                while (node->key != keyBuf[0]) {
-                    node = (Struct_140478cb0_node*)node->next;
-                    if ((unsigned long long*)node == (unsigned long long*)hashOwner->sentinel)
-                        goto LABEL_9;
-                }
-                entryObj = (void*)node->entryObj;
-                if (entryObj)
-                    resolved = (*(void* (**)(void*))(*(char**)entryObj + 8))(entryObj);
-            }
-        }
-    LABEL_9:
+        resolved = creator_managers::MakeFrom<void, 16>(BSTSingletonImplicit_QInstance(), *(const hash_map::StringKey*)&keyBuf[0]);
         (*(void (**)(void*, void*))(*(char**)resolved + 0xA8))(resolved, stream);
         this->targetLocation = resolved;
         BSFixedString_Release((clib::BSFixedString*)keyBuf);
     }
     stream->LoadDataEndian(&this->hasPathingRequest, 1);
-    oldHandle = (Struct_140478cb0_oldHandle*)this->pathRequest;
+    oldHandle = (PathingRequest*)this->pathRequest;
     if (oldHandle) {
         this->pathRequest = 0;
         // release the refcounted handle; free when this was the last reference
-        if (_InterlockedExchangeAdd((volatile long*)&oldHandle->refCount, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&oldHandle->_refCount, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }
 }
@@ -274,10 +220,10 @@ long long BGSProcedureOrbitExecState::CleanUp(void** arCleanUpContext /* name sr
                 this->initInFlight = 0;
                 Actor_StartFlight((long long)obj, 2);
                 // Drop the owned reference; free it when the count reaches zero.
-                Struct_140478e90_refcount* refcount = (Struct_140478e90_refcount*)this->pathRequest;  // src: GUESS (medium)
+                PathingRequest* refcount = (PathingRequest*)this->pathRequest;  // src: GUESS (medium)
                 if (refcount) {
                     this->pathRequest = 0;
-                    ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refcount->refCount, -1);
+                    ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refcount->_refCount, -1);
                     if ((int)ret == 1)
                         return (long long)((PolymorphicObject*)refcount)->DeletingDtor(1);
                 }
@@ -303,9 +249,9 @@ unsigned long long* BGSProcedureOrbitExecState::DeletingDtor(unsigned int freeFl
             ((IBSTCreator*)result)->Destroy(refObject);
     }
     self->targetLocation = 0;
-    Struct_1404790a0_refCountBlock* refCountBlock = (Struct_1404790a0_refCountBlock*)self->pathRequest;  // src: GUESS (low)
+    PathingRequest* refCountBlock = (PathingRequest*)self->pathRequest;  // src: GUESS (low)
     // drop one reference; destroy the block when the count hits zero
-    if (refCountBlock && _InterlockedExchangeAdd((volatile long*)&refCountBlock->refCount, -1) == 1)
+    if (refCountBlock && _InterlockedExchangeAdd((volatile long*)&refCountBlock->_refCount, -1) == 1)
         ((PolymorphicObject*)refCountBlock)->DeletingDtor(1);
     *object = (unsigned long long)IProcedureTreeExecState_vftable;  // final vtable
     if ((freeFlags & 1) != 0)

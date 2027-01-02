@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140be4d00: collects active state machine transition targets into a scrap array
 #include "types/_nested.h"
+#include "types/hkbStateMachineTransitionInfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/hkbStateMachine__TransitionInfoArray.h"
@@ -84,19 +85,6 @@ struct Struct_140be4d00_v48_2 {
     unsigned char indexMap[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4d00_v48_2) == 0x38, "Struct_140be4d00_v48_2 layout");
-}
-
-namespace {
-// Struct_140be4d00_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140be4d00_v22 {
-    unsigned char _pad_0[0x34];
-    int toStateId;  // 34  src: GUESS (medium)
-    unsigned char _pad_38[0x4];
-    int toNestedStateId;  // 3C  src: GUESS (medium)
-    unsigned char _pad_40[0x2];
-    unsigned short boolFlags;  // 42  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140be4d00_v22) == 0x44, "Struct_140be4d00_v22 layout");
 }
 
 namespace {
@@ -293,7 +281,7 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
         do {
             Struct_140be4d00_v18* transitionInfo = (Struct_140be4d00_v18*)(arr.m_data + offset);
             int16_t unk00 = transitionInfo->stateIndex;
-            Struct_140be4d00_v22* transitionData;
+            hkbStateMachineTransitionInfo* transitionData;
             if (unk00 == -1) {
                 int16_t unk04 = transitionInfo->machineIndex;
                 hkbStateMachine* curStateMachine;
@@ -305,20 +293,20 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
                 }
                 int64_t idx = (int16_t)transitionInfo->index;
                 hkbStateMachine__TransitionInfoArray* wildcardTransitions = curStateMachine->wildcardTransitions;
-                transitionData = (Struct_140be4d00_v22*)((Struct_140be4d00_data_el*)wildcardTransitions->transitions.data)[idx].transition;
+                transitionData = (hkbStateMachineTransitionInfo*)((Struct_140be4d00_data_el*)wildcardTransitions->transitions.data)[idx].transition;
             } else {
                 char* arr90 = (char*)stateMachine->states.data;
                 Struct_140be4d00_elem* elem = (Struct_140be4d00_elem*)((char**)arr90)[(int64_t)unk00];
                 Struct_140be4d00_p50* stateTransitions = elem->stateTransitions;
                 int64_t idx = (int16_t)transitionInfo->index;
-                transitionData = (Struct_140be4d00_v22*)(stateTransitions->transitions)[idx].transition;
+                transitionData = (hkbStateMachineTransitionInfo*)(stateTransitions->transitions)[idx].transition;
             }
 
             if (transitionData) {
                 hkbStateMachine* machine = stateMachine;  // src: GUESS (confidence: low) (read off the code: v23 -> hkbStateMachine)
                 uint64_t extra = 0;
                 int unk34 = transitionData->toStateId;
-                if ((transitionData->boolFlags & 0x2000) != 0) {
+                if ((transitionData->flags & 0x2000) != 0) {
                     int stateIndex = hkbStateMachine_getStateIndex(stateMachine, unk34, 0x2000);
                     hkbStateMachine* nestedMachine = nullptr;
                     if (hkbBehaviorGraph_getGlobalTransitionData((char*)unk58)) {

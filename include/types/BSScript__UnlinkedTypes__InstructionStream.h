@@ -15,7 +15,7 @@ struct BSScript__UnlinkedTypes__InstructionStream {
     SKD_METHOD unsigned char Clear();                   // sub_1414d7570
     SKD_METHOD unsigned* BuildLinkedStreamAndClearSelf(BSScript__ByteCode__PackedInstructionStream* out /* src: GUESS (medium) */); // sub_1414d7d00
     SKD_METHOD void ForEachInstruction(BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor* visitor /* src: GUESS (medium) */); // sub_1414d85d0
-    SKD_METHOD void AddToStringTable(void* outputSet__p); // sub_1414d86c0
+    __declspec(noinline) void AddToStringTable(void* outputSet__p); // sub_1414d86c0
     __declspec(noinline) unsigned char WriteToStorage(void* source__p, void* target__p); // sub_1414d8700
     SKD_METHOD void* AddArgument(void* arArgument__p);  // sub_1414d8e40
     SKD_METHOD unsigned long long LookupVariables(void* scriptData__p, void* lookupCtx__p, clib::BSTScatterTable* classMap /* src: GUESS (medium) */, BSScript__ErrorLogger* log /* src: GUESS (medium) */, const char** scriptName /* src: GUESS (medium) */, const char** funcName /* src: GUESS (medium) */); // sub_1414d76c0

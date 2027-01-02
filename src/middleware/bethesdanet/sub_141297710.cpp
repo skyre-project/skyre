@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Builds a copyable HttpResponseInfo callback, runs sub_1412e0960 on it, and dispatches DeleteReleaseNote on success; returns the result token (or -1).
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -33,15 +34,6 @@ struct Struct_141297710_a1 {
 static_assert(sizeof(Struct_141297710_a1) == 0xA0, "Struct_141297710_a1 layout");
 }
 
-namespace {
-// Struct_141297710_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141297710_a2 {
-    unsigned char _pad_0[0x38];
-    char* callback;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141297710_a2) == 0x40, "Struct_141297710_a2 layout");
-}
-
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -58,7 +50,7 @@ extern "C" void* DAT_141ad4950[];
 extern "C" char DAT_141b58020[];
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GUESS (medium) */, Struct_141297710_a2* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GUESS (medium) */, std__function* object /* src: GUESS (low) */) {
     unsigned long long result = 0xFFFFFFFFFFFFFFFFull;
     unsigned long long requestSlot[2];
     void* callbackHolder[3];
@@ -104,10 +96,10 @@ extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GU
         }
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
-    char* unk38 = object->callback;
+    char* unk38 = (char *)object->impl;
     if (unk38) {
         (*(void (**)(char*, char))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
-        object->callback = nullptr;
+        object->impl = nullptr;
     }
     return result;
 }

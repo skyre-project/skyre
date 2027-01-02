@@ -1,5 +1,6 @@
 // name: hkpConstraintDataUtils_CloneHinge  // src: GUESS (confidence: high) (allocates 0xE0 bytes, constructs an hkpHingeConstraintData and copies the atoms)
 #include "types/hkMemoryAllocator.h"
+#include "types/hkReferencedObject.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpHingeConstraintData.h"
 #include <windows.h>
@@ -15,15 +16,6 @@ struct Struct_140b87b80_a1 {
 static_assert(sizeof(Struct_140b87b80_a1) == 0x28, "Struct_140b87b80_a1 layout");
 }
 
-namespace {
-// Struct_140b87b80_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b87b80_blk {
-    unsigned char _pad_0[0x8];
-    unsigned short size;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140b87b80_blk) == 0xA, "Struct_140b87b80_blk layout");
-}
-
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpHingeConstraintData_ctor(void* p);  // 140b62cf0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
@@ -33,8 +25,8 @@ extern "C" void* sub_140b87b80(Struct_140b87b80_a1* src /* src: GUESS (high) */)
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     unsigned int sz = 0xE0;
-    Struct_140b87b80_blk* blk = (Struct_140b87b80_blk*)obj->blockAlloc(sz);
-    blk->size = sz;
+    hkReferencedObject* blk = (hkReferencedObject*)obj->blockAlloc(sz);
+    blk->memSizeAndFlags = sz;
     hkpHingeConstraintData* r = (hkpHingeConstraintData*)hkpHingeConstraintData_ctor(blk);
     hkString_memCpy((char*)&r->atoms, (char*)&src->atoms, (char*)(uintptr_t)0xB4);
     return r;

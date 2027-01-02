@@ -50,6 +50,9 @@ extern "C" float DAT_1420d4568;
 extern "C" unsigned int DAT_1420d4580;
 extern "C" void* DAT_14324f0a8;
 extern "C" char DAT_143350af0[];
+extern "C" char DAT_141ac6150[];
+extern "C" char DAT_141ac6178[];
+extern "C" char DAT_141ac61b8[];
 struct IAllocatorFunctor_14121ea00 {
     void** vftable;
     void* allocator;
@@ -66,9 +69,9 @@ struct ScrapArray_14121ea00 {
 MovementAgentActorAvoider* MovementAgentActorAvoider::Destruct() {
     SKD_FN(14121da40);
     (*(void**)this) = MovementAgentActorAvoider_vftable;
-    this->__vftable_IMovementPlannerAgent_ = MovementAgentActorAvoider_vftable;
-    this->__vftable_IMovementPathManagerAgent_ = MovementAgentActorAvoider_vftable;
-    this->__vftable_IMovementQueryActorAvoidance_ = MovementAgentActorAvoider_vftable;
+    this->__vftable_IMovementPlannerAgent_ = MovementAgentActorAvoider_vftable_IMovementPlannerAgent;
+    this->__vftable_IMovementPathManagerAgent_ = MovementAgentActorAvoider_vftable_IMovementPathManagerAgent;
+    this->__vftable_IMovementQueryActorAvoidance_ = MovementAgentActorAvoider_vftable_IMovementQueryActorAvoidance;
     MovementControllerNPC* controller = this->registerInterface;  // src: GUESS (medium)
     if (controller) {
         ((void (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->UnregisterInterface)(controller, IMovementQueryActorAvoidance_TypeString);

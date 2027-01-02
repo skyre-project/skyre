@@ -11,9 +11,5 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(v
 void LoadedAnimationEntry::Destruct_140beb0f0() noexcept {
     SKD_FN(140beb0f0);
     LoadedAnimationEntry* p = this;
-    try {
-        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(p->unk08);
-    } catch (...) {
-        throw;
-    }
+    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(p->unk08);
 }

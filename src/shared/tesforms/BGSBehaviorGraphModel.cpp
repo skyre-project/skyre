@@ -19,7 +19,6 @@ uint64_t* BGSBehaviorGraphModel::SetModel(const char* model /* src: GUESS (high)
 }
 
 // sub_1403eaf80  name: BGSBehaviorGraphModel::BGSBehaviorGraphModel  // src: FO4_PDB (BGSBehaviorGraphModel::BGSBehaviorGraphModel, vtref sim 1.00)
-// sub_1403eaf80: constructor, runs base ctor sub_1401ea8e0, sets vtable to DAT_141861d10, returns this
 BGSBehaviorGraphModel* BGSBehaviorGraphModel::Construct() {
     SKD_FN(1403eaf80);
     this->TESModel::Construct();
@@ -28,7 +27,7 @@ BGSBehaviorGraphModel* BGSBehaviorGraphModel::Construct() {
 }
 
 // sub_1403eb7c0  name: BGSBehaviorGraphModel::~BGSBehaviorGraphModel  // src: COMMONLIB (vtable slot 0x0: ~BGSBehaviorGraphModel() override)
-// sub_1403eb7c0: call sub_1401ea9e0(self); if (flags & 1) sub_1415a743c(self, 0x28) (sized delete); return self.
+// sub_1403eb7c0: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSBehaviorGraphModel* BGSBehaviorGraphModel::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1403eb7c0);
     this->Destruct();

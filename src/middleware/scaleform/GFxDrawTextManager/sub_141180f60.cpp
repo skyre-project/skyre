@@ -8,14 +8,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-namespace {
-// Struct_141180f60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141180f60_self {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141180f60_self) == 0x18, "Struct_141180f60_self layout");
-}
 extern "C" void GFxFontManagerStates_CheckStateChange(void* ctx /* src: GUESS (medium) */, void* h13 /* src: GUESS (medium) */, void* h15 /* src: GUESS (medium) */, void* h14 /* src: GUESS (medium) */, void* h3 /* src: GUESS (medium) */);  // 140dfaed0
 extern "C" void RefCountImpl_Release(void* h /* src: GUESS (medium) */);  // 140cf3250
 
@@ -29,7 +21,7 @@ struct Provider {
 }
 
 extern "C" void sub_141180f60(GFxDrawTextManager* self) {
-    Provider* p = (Provider*)((Struct_141180f60_self*)self)->unk10;  // src: GUESS (medium)
+    Provider* p = (Provider*)&self->__vftable_10;  // src: GUESS (medium)
     void* h3 = p->get(3);  // src: GUESS (medium)
     void* h14 = p->get(0x14);  // src: GUESS (medium)
     void* h15 = p->get(0x15);  // src: GUESS (medium)

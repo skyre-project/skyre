@@ -16,7 +16,6 @@ extern "C" void sub_140cd4a70(BSSoundCategoryHandle* holder /* src: GUESS (mediu
     if (obj) {
         // vtable slot 7 (offset 0x38) is called before the message is queued
         ((void (*)(void*, void*))(*(BSISoundCategory_vtbl**)obj)->SetCategoryAttenuation)(obj, fadeValue);
-        BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-        BSAudioManager_CategoryFade(audioManager, holder->category, msgId, 0);
+        BSAudioManager_CategoryFade((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), holder->category, msgId, 0);
     }
 }

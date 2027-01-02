@@ -48,7 +48,7 @@ unsigned char BGSBipedObjectForm::FillsBipedSlot(int bitIndex /* src: GUESS (hig
 }
 
 // sub_1401d21f0  name: BGSBipedObjectForm::~BGSBipedObjectForm  // src: COMMONLIB (vtable slot 0x0: ~BGSBipedObjectForm() override)
-// BaseFormComponent scalar deleting dtor: set vptr; if (flags & 1) free(this, 16); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSBipedObjectForm* BGSBipedObjectForm::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401d21f0);
     *(void**)this = BaseFormComponent_vftable;

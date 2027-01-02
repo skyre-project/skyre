@@ -1,6 +1,7 @@
 // name: BGSQueuedGrassModelHandles::AddRequest  // src: FO4_PDB (order: between 140206560 and 1402067f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 515, here 532)
 // sub_1402065d0: looks up and loads a mesh resource entry and appends it to the owner's small array
 #include "types/Struct_140197870.h"
+#include "types/BSResourceEntry.h"
 #include "types/BSQueuedResourceCollection.h"
 #include "types/TESModel.h"
 #include "types/BSResource__ID.h"
@@ -11,13 +12,6 @@
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1402065d0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1402065d0_a1 {
-    unsigned char _pad_0[0x30];
-    void* model;  // 30  src: GUESS (medium)
-};
-}
 struct TESModel;
 
 namespace {
@@ -40,9 +34,6 @@ struct Struct_1402065d0_arrBase {
 };
 static_assert(sizeof(Struct_1402065d0_arrBase) == 0x30, "Struct_1402065d0_arrBase layout");
 }
-
-// Opaque_1402065d0_entry: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1402065d0_entry;
 
 struct Desc;
 struct IAllocatorFunctor;
@@ -132,7 +123,7 @@ struct LookupKey {
 }
 
 extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUESS (medium) */, TESGrass* ref /* src: GUESS (medium) */, Desc* desc /* src: GUESS (medium) */) {
-    void** subObj = &(((Struct_1402065d0_a1*)ref)->model);  // model sub-object at +0x30
+    void** subObj = (void **)&(static_cast<TESModel&>(*(ref)));  // model sub-object at +0x30
     sub_1401d1510((TESModel*)(ref ? subObj : nullptr), owner);
 
     char* rawPath = (char*)((TESModel*)subObj)->GetModel();
@@ -150,7 +141,7 @@ extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUES
 
     NodePtr node;  // src: GUESS (medium)
     Struct_140197870* mgr = (Struct_140197870*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
-    Opaque_1402065d0_entry* entry = nullptr;  // src: GUESS (medium)
+    BSResourceEntry* entry = nullptr;  // src: GUESS (medium)
 
     if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->entryDatabase, &lookupKey.low, &entry, 0)) {
         if (MeshRequestQueue_QueueRequest(&mgr->entryDatabase, nullptr, entry, &node.p, 1, desc) == 6) {

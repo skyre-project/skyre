@@ -42,12 +42,13 @@ struct BGSProcedureDialogueExecState : public BGSTypedItem {
 
     // flat union member was: const BGSProcedureDialogueExecState_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t eventWaitTimer[4];                // 08  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) BGSProcedureDialogueExecState::fEventWaitTimer (old: unk08)
+    float eventWaitTimer;                     // 08  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) BGSProcedureDialogueExecState::fEventWaitTimer (old: unk08)
     int32_t initiatingActorHandle;            // 0C  std::int32_t  // src: FO4_PDB (confidence: medium) BGSProcedureDialogueExecState::hInitiatingActor (old: unk0C)
     int32_t targetActorHandle;                // 10  std::int32_t  // src: FO4_PDB (confidence: medium) BGSProcedureDialogueExecState::hTargetActor (old: unk10)
     unsigned char _pad_14[0x4];
     uint8_t topicSelection[16];               // 18  std::uint8_t [0x10]  // src: FO4_PDB (confidence: high) BGSProcedureDialogueExecState::TopicSelection (saved and loaded after the two actor handles in both games)
-    uint8_t completed[8];                     // 28  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BGSProcedureDialogueExecState::bCompleted (old: unk28)
+    bool completed;                           // 28  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BGSProcedureDialogueExecState::bCompleted (old: unk28)
+    unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSProcedureDialogueExecState* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140458cc0

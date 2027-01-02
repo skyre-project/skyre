@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "engine_views.h"
 #include "types/NiBlendInterpolator.h"
+#include "types/BSFixedString.h"
 #include "types/NiKeyBasedInterpolator.h"
 #include "module_tls.h"
 #include "types/NiPSysMeshEmitter.h"
@@ -48,13 +49,10 @@ struct Struct_140f9aaf0_unk20_el {
 }
 
 namespace {
-struct Struct_140f9aaf0_data;
-}
-namespace {
 // Struct_140f9aaf0_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9aaf0_a {
     unsigned char _pad_0[0x20];
-    Struct_140f9aaf0_data* keyData;  // 20  src: GUESS (medium)
+    NiFloatData* keyData;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9aaf0_a) == 0x28, "Struct_140f9aaf0_a layout");
 }
@@ -102,9 +100,6 @@ namespace {
 struct Struct_140f9bc50_listNode;
 }
 
-// Opaque_140f9aa50_r: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f9aa50_r;
-
 namespace {
 // Struct_140f9aaf0_keys: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9aaf0_keys {
@@ -133,19 +128,6 @@ struct Struct_140f9a270_ptrs {
 static_assert(sizeof(Struct_140f9a270_ptrs) == 0x10, "Struct_140f9a270_ptrs layout");
 }
 
-namespace {
-// Struct_140f9aaf0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f9aaf0_data {
-    unsigned char _pad_0[0x10];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    Struct_140f9aaf0_keys* keys;       // 18  src: GUESS (low)
-    int type;                          // 20  src: GUESS (low)
-    unsigned char stride;                // 24  src: GUESS (low)
-    unsigned char _pad_25[0x3];
-};
-static_assert(sizeof(Struct_140f9aaf0_data) == 0x28, "Struct_140f9aaf0_data layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a5f028[];
 struct BSStringPool__Entry;
@@ -350,7 +332,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::Construct_140f9aa50(const char* str /* src
     {
         TmpStr t;  // src: GUESS (low) string temp, released by its destructor
         t.v = (char*)this;
-        Opaque_140f9aa50_r* r = (Opaque_140f9aa50_r*)BSFixedString_ctor_b0f90(&t.v, str);  // src: GUESS (medium) returned string reference
+        BSFixedString* r = (BSFixedString*)BSFixedString_ctor_b0f90(&t.v, str);  // src: GUESS (medium) returned string reference
         ((NiPSysModifierCtlr*)this)->Construct_140fa0c90((char**)r);
     }
     (*(void**)this) = NiPSysEmitterCtlr_vftable;
@@ -490,16 +472,16 @@ void NiPSysEmitterCtlr::Update(float* time) {
         return;
     }
     *(char**)&this->lastBirthRateInterpolator = b;
-    Struct_140f9aaf0_data* data = ((Struct_140f9aaf0_a*)a)->keyData;  // src: GUESS (medium)
+    NiFloatData* data = ((Struct_140f9aaf0_a*)a)->keyData;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (medium)
     int type;  // src: GUESS (low)
     unsigned char stride;  // src: GUESS (medium)
     Struct_140f9aaf0_keys* keys;  // src: GUESS (medium)
     if (data) {
-        count = data->count;
+        count = data->numKeys;
         type = data->type;
-        stride = data->stride;
-        keys = data->keys;
+        stride = data->keySize;
+        keys = (Struct_140f9aaf0_keys *)data->keys;
         if (count) goto haveKeys;
     } else {
         count = 0;
@@ -528,7 +510,7 @@ haveKeys:
             if (!((NiInterpolator*)b)->Update5(0.0f, this->target, &rate)) return;
             this->EmitParticles(dt + life, tgt, prev, carryOver, tgt, rate);
         } else {
-            NiFloatData* bd = (NiFloatData*)((Struct_140f9aaf0_a*)b)->keyData;  // src: GUESS (medium)
+            NiFloatData* bd = ((Struct_140f9aaf0_a*)b)->keyData;  // src: GUESS (medium)
             unsigned bn = 0;  // src: GUESS (medium)
             unsigned char bs;  // src: GUESS (medium)
             Struct_140f61890* bk;  // src: GUESS (medium)

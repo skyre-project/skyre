@@ -2,6 +2,7 @@
 // Layout: types/bhkRigidBody.h
 // Part 6: methods whose helper headers / declarations cannot share a translation unit with bhkRigidBody.cpp.
 #include "types/bhkRigidBody.h"
+#include "types/hkpRigidBody.h"
 #include "types/hkpShape.h"
 #include "types/bhkRefObject.h"
 #include <xmmintrin.h>
@@ -12,14 +13,6 @@ struct Struct_141058c70_a1 {
     unsigned char _pad_0[0x10];
     unsigned char boundsMax[0x8];  // 10  src: GUESS (medium)
 };
-}
-namespace {
-// Struct_141058c70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141058c70_refObj {
-    unsigned char _pad_0[0x20];
-    unsigned char collidableShape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141058c70_refObj) == 0x28, "Struct_141058c70_refObj layout");
 }
 namespace {
 // Struct_141058c70_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -40,8 +33,8 @@ typedef long long (*Fn38)(void* self, void* a2, float a3, void* a4);
 long long bhkRigidBody::GetAabbLocal(char* outBuffer /* src: GUESS (medium) */) {
     SKD_FN(141058c70);
     bhkRefObject* self = (bhkRefObject*)this;
-    Struct_141058c70_refObj* refObj = (Struct_141058c70_refObj*)self->referencedObject;  // src: GUESS (medium) (referencedObject cast to bytes)
-    char* slot = refObj ? (char*)&refObj->collidableShape : (char*)0;  // src: GUESS (low) (field at +0x20 of the ref object)
+    hkpRigidBody* refObj = (hkpRigidBody*)self->referencedObject;  // src: GUESS (medium) (referencedObject cast to bytes)
+    char* slot = refObj ? (char*)&refObj->collidable : (char*)0;  // src: GUESS (low) (field at +0x20 of the ref object)
     if (slot) {
         Struct_141058c70_target* target = (Struct_141058c70_target*)*(char**)slot;  // src: GUESS (medium) (object pointer stored in slot)
         if (target)

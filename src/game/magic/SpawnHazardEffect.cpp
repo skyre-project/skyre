@@ -35,14 +35,6 @@ struct RefBlk {
 }
 extern "C" char DAT_141914fb0[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
-namespace {
-// Struct_140666d30_cause: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140666d30_cause {
-    unsigned char _pad_0[0x14];
-    int refCount;  // 14  src: GUESS (low) (field of ActorCause)
-};
-static_assert(sizeof(Struct_140666d30_cause) == 0x18, "Struct_140666d30_cause layout");
-}
 struct Ctx;
 extern "C" void* ActorCause_ctor(void* self, TESObjectREFR* ref);  // 140441cb0
 struct MemoryManager;
@@ -99,7 +91,7 @@ long long SpawnHazardEffect::Finish_140666c00() {
 }
 
 // sub_140666c80  name: SpawnHazardEffect::~SpawnHazardEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~SpawnHazardEffect())
-// SpawnHazardEffect scalar deleting dtor: reset vptr, release +0x90 ptr, base dtor, conditional delete.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 SpawnHazardEffect* SpawnHazardEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140666c80);
     (*(void**)this) = SpawnHazardEffect_vftable;
@@ -132,11 +124,11 @@ SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* spell /* sr
         hazard->actorCause = 0;
         hazard->hazard = 0;
         if (ref) {
-            Struct_140666d30_cause* cause = (Struct_140666d30_cause*)ref->GetActorCause();  // src: GUESS (medium)
+            ActorCause* cause = (ActorCause*)ref->GetActorCause();  // src: GUESS (medium)
             if (!cause) {
                 ActorCause* newCtx = (ActorCause*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
                 if (newCtx)
-                    cause = (Struct_140666d30_cause*)ActorCause_ctor(newCtx, ref);
+                    cause = (ActorCause*)ActorCause_ctor(newCtx, ref);
                 else
                     cause = 0;
                 ref->SetActorCause(cause);

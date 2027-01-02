@@ -10,6 +10,7 @@
 #include "skd.h"
 
 
+struct BSScript__IVirtualMachine;
 struct SaveStorageWrapper;  // classhdr: method type
 struct SkyrimScript___A0xc56ccd02__CastFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -22,7 +23,7 @@ struct SkyrimScript___A0xc56ccd02__CastFunctor {
     uint8_t targetHandle[4];                  // 1C  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CastFunctor::hTarget (same place and type; target of the immediate cast)
     uint32_t blameActorHandle;                // 20  std::uint32_t  // src: FO4_PDB (confidence: medium) CastFunctor::hBlameActor (same place and type; extra actor handle resolved beside caster and target)
     unsigned char _pad_24[0x4];
-    void* vm;                                 // 28  // src: EXE +0x28 (old: unk28)
+    BSScript__IVirtualMachine* vm;            // 28  // src: EXE +0x28 (old: unk28)  // type src: EXE (the code stores or reads this class here)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* Execute(unsigned long long* result /* src: GUESS (medium) out value written back to caller */); // sub_140a329d0

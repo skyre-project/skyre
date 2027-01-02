@@ -44,7 +44,7 @@ struct VATS {
     ImageSpaceModifierInstanceRB* imageSpaceModifier; // 60  // src: GUESS (confidence: high) (instance triggered or transitioned with the camera shot's image space modifier)
     ImageSpaceModifierInstanceRB* camTransitionBlur; // 68  // src: GUESS (confidence: high) (strength set from fVATSCamTransRBStrengthCap while moving between shots)
     BSLight* VATSLight;                       // 70  NiPointer<BSLight>
-    bool unk78;                               // 78
+    bool wantsStranger;                       // 78  src: GUESS (confidence: low) (the name its methods used for it)
     bool isShotOver;                          // 79  // src: GUESS (confidence: medium) (set once the shot's time runs out or its projectile has hit)
     uint16_t pad7A;                           // 7A  std::uint16_t
     int32_t killCount;                        // 7C  std::int32_t  // src: FO4_PDB +0x7C (old: unk7C)
@@ -106,7 +106,7 @@ static_assert(offsetof(VATS, meleeAttack) == 0x58, "VATS layout");
 static_assert(offsetof(VATS, imageSpaceModifier) == 0x60, "VATS layout");
 static_assert(offsetof(VATS, camTransitionBlur) == 0x68, "VATS layout");
 static_assert(offsetof(VATS, VATSLight) == 0x70, "VATS layout");
-static_assert(offsetof(VATS, unk78) == 0x78, "VATS layout");
+static_assert(offsetof(VATS, wantsStranger) == 0x78, "VATS layout");
 static_assert(offsetof(VATS, isShotOver) == 0x79, "VATS layout");
 static_assert(offsetof(VATS, pad7A) == 0x7A, "VATS layout");
 static_assert(offsetof(VATS, killCount) == 0x7C, "VATS layout");

@@ -19,7 +19,7 @@ extern "C" unsigned int NiMemStream_Read(char* self, void* dst, unsigned int n);
 extern "C" void NiGrowableBuffer_Write_Thunk();  // 14156a7c0
 extern "C" char vtbl_141b4af08[];
 extern "C" long long crt_NiMalloc(long long);  // 140eac790
-extern "C" void crt_NiFree(const char* str);  // 140eaca30
+extern "C" void crt_NiFree(const char* str) throw(...);  // 140eaca30
 extern "C" void NiBinaryStream_dtor_ae160(void*);  // 140eae160
 extern "C" char DAT_141b4af08[];
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
@@ -71,13 +71,11 @@ void* NiMemStream::Construct_14156a970() {
 // sub_14156a9e0  name: NiMemStream::~NiMemStream  // src: LE_MAP (??1NiMemStream@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14156a9e0 -- NiMemStream destructor: reset the vtable, free the owned buffer (+0x20) unless it is borrowed (flags +0x34/+0x35),
 // then tail into the base-class destructor sub_140eae160.
-void NiMemStream::Destruct() {
+void NiMemStream::Destruct() noexcept {
     SKD_FN(14156a9e0);
     *(void**)this = vtbl_141b4af08;
     if (this->userMemory == 0 && this->freeze == 0) {
-        try {
-            crt_NiFree((char*)this->buffer);
-        } catch (...) { throw; }
+        crt_NiFree((char*)this->buffer);
     }
     NiBinaryStream_dtor_ae160(this);
 }

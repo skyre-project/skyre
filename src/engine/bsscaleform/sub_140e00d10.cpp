@@ -5,6 +5,7 @@
 // bucket array is allocated through the heap vtable, live entries are
 // re-inserted and the old array released.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -27,35 +28,13 @@ struct Struct_140e00d10_dropStr_s {
 static_assert(sizeof(Struct_140e00d10_dropStr_s) == 0x10, "Struct_140e00d10_dropStr_s layout");
 }
 
-namespace {
-// Struct_140e00d10_old: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e00d10_old {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e00d10_old) == 0x10, "Struct_140e00d10_old layout");
-}
-
-namespace {
-struct Struct_140e00d10_nt;
-}
-
 // Opaque_140e00d10_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e00d10_ctx;
 
 namespace {
-// Struct_140e00d10_nt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e00d10_nt {
-    unsigned long long entryCount;           // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e00d10_nt) == 0x10, "Struct_140e00d10_nt layout");
-}
-
-namespace {
 // Struct_140e00d10_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e00d10_tbl {
-    Struct_140e00d10_nt* hashTable;  // 00  src: GUESS (medium)
+    GHashSetBase__TableType* hashTable;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e00d10_tbl) == 0x8, "Struct_140e00d10_tbl layout");
 }
@@ -100,9 +79,9 @@ extern "C" long long sub_140e00d10(Struct_140e00d10_tbl* tbl /* src: GUESS (medi
             n = 8;
         }
         int flags = 0x144;  // src: GUESS (low) allocation flags
-        Struct_140e00d10_nt* nt = (Struct_140e00d10_nt*)((void* (*)(Heap*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->AllocAutoHeap_E)(GMemory_pGlobalHeap, ctx, 0x18 * n + 0x10, &flags);  // src: GUESS (medium) new bucket array; class: GUESS (confidence: medium) (read, not recorded)
-        nt->entryCount = 0;
-        nt->sizeMask = n - 1;
+        GHashSetBase__TableType* nt = (GHashSetBase__TableType*)((void* (*)(Heap*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->AllocAutoHeap_E)(GMemory_pGlobalHeap, ctx, 0x18 * n + 0x10, &flags);  // src: GUESS (medium) new bucket array; class: GUESS (confidence: medium) (read, not recorded)
+        nt->EntryCount = 0;
+        nt->SizeMask = n - 1;
         if (n) {
             u64 off = 0;  // src: GUESS (medium) byte offset into slots
             do {
@@ -111,10 +90,10 @@ extern "C" long long sub_140e00d10(Struct_140e00d10_tbl* tbl /* src: GUESS (medi
                 --n;
             } while (n);
         }
-        Struct_140e00d10_old* old = (Struct_140e00d10_old*)tbl->hashTable;  // src: GUESS (medium) old bucket array
+        GHashSetBase__TableType* old = tbl->hashTable;  // src: GUESS (medium) old bucket array
         if (old) {
             u64 off = 0;  // src: GUESS (medium) byte offset into slots
-            u64 cnt = old->sizeMask + 1;  // src: GUESS (medium) old slot count
+            u64 cnt = old->SizeMask + 1;  // src: GUESS (medium) old slot count
             do {
                 char* base = (char*)tbl->hashTable;  // src: GUESS (medium) current old array
                 if (((Struct_140e00d10_base*)((char*)base + off))->nextInChain != (u64)-2) {
@@ -132,10 +111,10 @@ extern "C" long long sub_140e00d10(Struct_140e00d10_tbl* tbl /* src: GUESS (medi
         return (long long)nt;
     }
 
-    Struct_140e00d10_old* old = (Struct_140e00d10_old*)tbl->hashTable;  // src: GUESS (medium) current bucket array
+    GHashSetBase__TableType* old = tbl->hashTable;  // src: GUESS (medium) current bucket array
     if (old) {
         u64 off = 0;  // src: GUESS (medium) byte offset into slots
-        u64 cnt = old->sizeMask + 1;  // src: GUESS (medium) slot count
+        u64 cnt = old->SizeMask + 1;  // src: GUESS (medium) slot count
         do {
             char* base = (char*)tbl->hashTable;  // src: GUESS (medium) current array
             if (((Struct_140e00d10_base*)((char*)base + off))->nextInChain != (u64)-2) {

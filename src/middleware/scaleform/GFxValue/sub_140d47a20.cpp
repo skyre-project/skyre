@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d47a20: conditional release + child-notify dispatch + state byte update (2 args, __fastcall)
 #include "types/GFxMovieRoot.h"
+#include "engine_views.h"
 #include "types/GFxMovieRoot__FocusGroupDescr.h"
 #include "types/GFxMovieRoot__ProcessFocusKeyInfo.h"
 #include <string.h>
@@ -21,15 +22,6 @@ struct Struct_140d47a20_v3_2 {
     void* tabableCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d47a20_v3_2) == 0x18, "Struct_140d47a20_v3_2 layout");
-}
-
-namespace {
-// Struct_140d47a20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d47a20_v8 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d47a20_v8) == 0xC, "Struct_140d47a20_v8 layout");
 }
 
 namespace {
@@ -81,8 +73,8 @@ extern "C" void sub_140d47a20(GFxMovieRoot* self, GFxMovieRoot__ProcessFocusKeyI
         arg.f0 = 0;
         arg.f2 = 0;
         arg.f1 = pfocusInfo->InclFocusEnabled;
-        Struct_140d47a20_v8* character = 0;
-        if (modalClip) character = (Struct_140d47a20_v8*)GFxCharacterHandle_ResolveCharacter(modalClip, self);
+        CountedObject* character = 0;
+        if (modalClip) character = (CountedObject*)GFxCharacterHandle_ResolveCharacter(modalClip, self);
         if (character) {
             ++character->refCount;
             GRefCountNTSImpl_Release(character);

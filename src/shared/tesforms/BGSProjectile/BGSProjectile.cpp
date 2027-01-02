@@ -2,6 +2,9 @@
 // Layout: types/BGSProjectile.h
 #include "mem_context.h"
 #include "types/InventoryEntryData.h"
+#include "types/BGSPreloadable.h"
+#include "types/BGSExplosion.h"
+#include "types/BGSCollisionLayer.h"
 #include "types/BSHandleRefObject.h"
 #include "types/BSFadeNode.h"
 #include "types/Struct_1401a83d0.h"
@@ -64,15 +67,6 @@ struct Struct_140265dd0_refSlot150 {
     void* baseObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140265dd0_refSlot150) == 0x8, "Struct_140265dd0_refSlot150 layout");
-}
-
-namespace {
-// Struct_140266630_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140266630_subObj {
-    unsigned char _pad_0[0x80];
-    Struct_140266630_unk80* unk80;  // 80
-};
-static_assert(sizeof(Struct_140266630_subObj) == 0x88, "Struct_140266630_subObj layout");
 }
 
 namespace {
@@ -266,15 +260,6 @@ extern "C" void* BSAutoQueuedResourceCollection_arrow_b3120(void* p);  // 1401b3
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Maps the flag bits at +0x80 (& 0x7F0000) to a type code (0x3F..0x45, or 0).
-namespace {
-// Struct_1402660b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402660b0_p {
-    unsigned char _pad_0[0x30];
-    unsigned int collisionIdx;  // 30  src: GUESS (low) (field of BGSCollisionLayer)
-    unsigned char _pad_34[0x4];
-};
-static_assert(sizeof(Struct_1402660b0_p) == 0x38, "Struct_1402660b0_p layout");
-}
 // sub_1402655e0  name: BGSProjectile::~BGSProjectile  // src: LE_MAP (order: between 140264d80 and 1402656c0, callees or strings agree)
 // Ctor/dtor-style teardown: sets vtables, destroys members at +0x108/+0x70/+0x40/+0x38, tail-calls base dtor.
 void* BGSProjectile::Destruct() {
@@ -639,10 +624,10 @@ long long BGSProjectile::QueueModelsImpl(void* queueCollection /* src: GUESS (lo
     rec2 = 0x1010001;
     Struct_1401a83d0* vecB = (Struct_1401a83d0*)BSAutoQueuedResourceCollection_arrow_b3120(queueCollection);  // src: GUESS (low)
     TESModelDB_TESQueuedHandles_AddRequest(vecB->queuedHandles, &self->muzzleFlashModel, &rec0);
-    Struct_140266630_subObj* subObj = (Struct_140266630_subObj*)self->data_80.explosionType;  // src: GUESS (low)
+    BGSExplosion* subObj = self->data_80.explosionType;  // src: GUESS (low)
     if (subObj)
-        return (*(long long (**)(void*, void*, unsigned int, void*))(subObj->unk80)->unk20)(
-            &subObj->unk80, queueCollection, queuePriority, queueSink);
+        return (*(long long (**)(void*, void*, unsigned int, void*))((*(Struct_140266630_unk80 **)&static_cast<BGSPreloadable&>(*subObj)))->unk20)(
+            (Struct_140266630_unk80 **)&static_cast<BGSPreloadable&>(*subObj), queueCollection, queuePriority, queueSink);
     return 0;
 }
 
@@ -709,7 +694,7 @@ unsigned int BGSProjectile::GetProjectileRefFormType() {
 unsigned int BGSProjectile::GetCollisionLayer() {
     SKD_FN(1402660b0);
     const BGSProjectile* self = (const BGSProjectile*)this;
-    const Struct_1402660b0_p* p = (Struct_1402660b0_p*)(*(unsigned long long*)&self->data_80.collisionLayer);
+    const BGSCollisionLayer* p = (BGSCollisionLayer*)(*(unsigned long long*)&self->data_80.collisionLayer);
     if (p)
         return p->collisionIdx;
 

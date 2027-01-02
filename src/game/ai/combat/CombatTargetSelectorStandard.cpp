@@ -107,7 +107,7 @@ CombatTargetSelectorStandard* CombatTargetSelectorStandard::Construct(void* apCo
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);  // global object counter bump (NiRefObject part)
     *((void**)this) = vtbl_141955910;
-    this->combatController = apCombatController;
+    this->combatController = (CombatController*)apCombatController;
     this->target = 0;
     this->priority = aePriority;
     this->flags = 1;

@@ -2,6 +2,7 @@
 // Layout: types/MagicMenu.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with MagicMenu.cpp.
 #include "types/MagicMenu.h"
+#include "types/GFxValue.h"
 #include "types/MagicItemList.h"
 #include "types/SpellItem.h"
 #include "types/TESObjectREFR.h"
@@ -237,20 +238,12 @@ struct Struct_140953800_shout {
 };
 static_assert(sizeof(Struct_140953800_shout) == 0x20, "Struct_140953800_shout layout");
 }
-namespace {
-// Struct_140953800_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140953800_unk00 {
-    unsigned char _pad_0[0xB8];
-    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140953800_unk00) == 0xC0, "Struct_140953800_unk00 layout");
-}
 // Opaque_140953800_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140953800_unusedArg;
 namespace {
 // Struct_140953800_effect: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140953800_effect {
-    Struct_140953800_unk00* vtbl;  // 00  src: GUESS (medium)
+    Actor* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA];
     unsigned char wordFlags;  // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
@@ -294,22 +287,6 @@ extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
 extern "C" char DAT_141971bc8[];
 extern "C" void* DAT_143223e50;
 namespace {
-// Struct_140953010_viewState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140953010_viewState {
-    unsigned char _pad_0[0x10];
-    unsigned char shouldShow[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140953010_viewState) == 0x18, "Struct_140953010_viewState layout");
-}
-namespace {
-// Struct_140953010_record: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140953010_record {
-    unsigned char _pad_0[0x30];
-    void* itemList;  // 30  src: GUESS (low) (field of MagicMenu)
-};
-static_assert(sizeof(Struct_140953010_record) == 0x38, "Struct_140953010_record layout");
-}
-namespace {
 // Struct_140953010_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140953010_item {
     unsigned char _pad_0[0x18];
@@ -318,14 +295,6 @@ struct Struct_140953010_item {
 static_assert(sizeof(Struct_140953010_item) == 0x20, "Struct_140953010_item layout");
 }
 extern "C" Inventory3DManager* DAT_1432309f8;
-namespace {
-// Struct_1409536f0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409536f0_node {
-    unsigned char _pad_0[0x30];
-    void* itemList;  // 30  src: GUESS (low) (field of MagicMenu)
-};
-static_assert(sizeof(Struct_1409536f0_node) == 0x38, "Struct_1409536f0_node layout");
-}
 namespace {
 // Struct_1409536f0_ownerRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409536f0_ownerRecord {
@@ -544,7 +513,7 @@ __int64 MagicMenu::SpendSoul() {
                     Struct_140953800_effect* effect;  // src: GUESS (low) first entry that passes the check
                     for (;; entry += 0x18) {
                         effect = (Struct_140953800_effect*)*(void**)entry;
-                        bool ok = (*(bool (**)(void*))(effect->vtbl)->actorValueOwner)(effect);  // src: GUESS (low)
+                        bool ok = (*(bool (**)(void*))&static_cast<ActorValueOwner&>(*(effect->vtbl)))(effect);  // src: GUESS (low)
                         if (ok) {
                             if ((effect->wordFlags & 1) == 0)
                                 break;
@@ -561,7 +530,7 @@ __int64 MagicMenu::SpendSoul() {
                         UIUtils_PlayMenuSound_920a0("UIShoutLearnSingle");
                     }
                     TESForm_SetUnlockedFlag(effect, true);
-                    ActorValueOwner* uiObj = (ActorValueOwner*)((Struct_140953800_unk00*)g_pPlayer)->actorValueOwner;  // src: GUESS (low)
+                    ActorValueOwner* uiObj = &static_cast<ActorValueOwner&>(*((Actor*)g_pPlayer));  // src: GUESS (low)
                     uiObj->ModActorValue(0, 0x85, kFloat_Neg1);
                     FxArgs0 responseArgs;  // src: GUESS (medium) DragonSoulSpent response payload
                     Opaque_140953800_unusedArg* unusedArg;  // src: GUESS (low) passed through, never set
@@ -605,10 +574,10 @@ void MagicMenu::ToggleFavorite() {
 void MagicMenu::UpdateItem3D() {
     SKD_FN(140953010);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
-    Struct_140953010_record* record = (Struct_140953010_record*)*(void**)&self->_handler;  // src: GUESS (medium)
+    MagicMenu* record = (MagicMenu*)*(void**)&self->_handler;  // src: GUESS (medium)
     if (record) {
-        Struct_140953010_viewState* viewState = (Struct_140953010_viewState*)*(char**)&self->_args;  // src: GUESS (low)
-        if (*(char*)&viewState->shouldShow) {
+        GFxValue* viewState = self->_args;  // src: GUESS (low)
+        if (*(char*)&viewState->Value) {
             Struct_140953010_item* item = (Struct_140953010_item*)MagicItemList_GetSelectedItem(record->itemList);  // src: GUESS (low)
             if (item) {
                 TESForm* itemData = (TESForm*)item->itemData;  // src: GUESS (low)
@@ -626,7 +595,7 @@ void MagicMenu::UpdateItem3D() {
 void MagicMenu::ShowShoutFail() {
     SKD_FN(1409536f0);
     FxDelegateArgs* self /* src: GUESS (high) */ = (FxDelegateArgs*)this;
-    Struct_1409536f0_node* node = (Struct_1409536f0_node*)*(char**)&self->_handler;  // src: GUESS (medium) chain entry at +0x18
+    MagicMenu* node = (MagicMenu*)*(char**)&self->_handler;  // src: GUESS (medium) chain entry at +0x18
     if (node) {
         Struct_140953010* owner = (Struct_140953010*)MagicItemList_GetSelectedItem(node->itemList);  // src: GUESS (medium)
         Struct_1409536f0_ownerRecord* target = 0;  // src: GUESS (medium)

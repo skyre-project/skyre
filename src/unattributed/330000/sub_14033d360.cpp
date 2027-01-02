@@ -1,5 +1,6 @@
 // name: GetPathingTargetSpeed_Condition  // src: EXE (script command table entry 14208aca0 "GetPathingTargetSpeed": its condition function)
 // GetPathingTargetSpeed: writes |velocity| of a High-Process actor to *out, logs on failure paths.
+#include <math.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/AIProcess.h"
 #include "types/Actor.h"
@@ -37,7 +38,7 @@ extern "C" char sub_14033d360(TESObjectREFR* self /* src: GUESS (medium) */, Opa
                 float vel_z = velocity[2];  // src: GUESS (medium)
                 ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (thread-local block)
                 float sumSq = (float)((float)(vel_x * vel_x) + (float)(vel_y * vel_y)) + (float)(vel_z * vel_z);  // src: GUESS (medium)
-                float speed = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));  // src: GUESS (medium)
+                float speed = sqrtf(sumSq);  // src: GUESS (medium)
                 double speedD = speed;  // src: GUESS (medium)
                 *out = speedD;
                 if (tls->systemOutput)  // debug log flag

@@ -5,6 +5,8 @@
 // (kind 2: decodes JPEG / PNG / TGA-like / DDS-like by format id, with the "not set" log messages) or builds a
 // plain image object (other kinds). Returns the created image object or 0.
 #include "types/GString__DataDesc.h"
+#include "types/GFxImageFileInfo.h"
+#include "engine_views.h"
 #include "types/GMemoryHeap.h"
 #include "types/GVClass_141a3bdf8.h"
 #include <intrin.h>
@@ -18,15 +20,6 @@ struct Struct_140df2810_log {
     unsigned char log[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df2810_log) == 0x20, "Struct_140df2810_log layout");
-}
-
-namespace {
-// Struct_140df2810_tex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140df2810_tex {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140df2810_tex) == 0xC, "Struct_140df2810_tex layout");
 }
 
 namespace {
@@ -57,17 +50,6 @@ struct Struct_140df2810_a2 {
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_140df2810_a2) == 0x58, "Struct_140df2810_a2 layout");
-}
-
-namespace {
-// Struct_140df2810_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140df2810_info {
-    unsigned char _pad_0[0x28];
-    unsigned short targetWidth;               // 28  src: GUESS (medium)
-    unsigned short targetHeight;               // 2A  src: GUESS (medium)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140df2810_info) == 0x30, "Struct_140df2810_info layout");
 }
 
 namespace {
@@ -172,11 +154,11 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadR
             goto done;
         }
         {
-            Struct_140df2810_info* info = (Struct_140df2810_info*)loadRequest->imageSource;
-            w = info->targetWidth;
+            GFxImageFileInfo* info = (GFxImageFileInfo*)loadRequest->imageSource;
+            w = info->TargetWidth;
             if (!w)
                 w = img[5];
-            h = info->targetHeight;
+            h = info->TargetHeight;
             if (!h)
                 h = img[6];
         }
@@ -208,7 +190,7 @@ create:
             result = GImageInfo_GImageInfo_WithSize(mem, img, w, h, true);
             goto done;
         }
-        Struct_140df2810_tex* tex = (Struct_140df2810_tex*)(*(void* (**)(void*))(*(char**)src + 0x10))(src);
+        CountedObject* tex = (CountedObject*)(*(void* (**)(void*))(*(char**)src + 0x10))(src);
         if (tex) {
             if ((*(char (**)(void*, void*, int))(*(char**)tex + 8))(tex, img + 4, 1)) {
                 void* mem = HeapAlloc40(heap);

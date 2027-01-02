@@ -14,15 +14,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/_nested.h"
-
-namespace {
-// Struct_140ee48e0_Data_arr: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140ee48e0_Data_arr {
-    unsigned char _pad_0[0x8];
-    void** unk08;  // 08
-};
-static_assert(sizeof(Struct_140ee48e0_Data_arr) == 0x10, "Struct_140ee48e0_Data_arr layout");
-}
+#define TC(x) do { try { x; } catch (...) { throw; } } while (0)
 
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long* BSFixedString_Release(long long* s);  // 140eb1100
@@ -47,8 +39,8 @@ extern "C" char vtbl_1417e1408[];
 extern "C" void BSTArrayBase_SetAllocSize(void*, void*, unsigned, unsigned, int);  // 140ce0c10
 extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
 namespace {
-__forceinline void** Data(Struct_140ee48e0_Data_arr* arr /* src: GUESS (low) small-array header pointer */) {
-    return (*(int*)arr < 0) ? (void**)&arr->unk08 : arr->unk08;
+__forceinline void** Data(clib::BV_NiStream_groups* arr /* src: GUESS (low) small-array header pointer */) {
+    return (*(int*)arr < 0) ? (void**)&arr->unk08 : ((void **)arr->unk08);
 }
 struct Obj {
     void** vt;
@@ -80,21 +72,13 @@ struct Loader {
     hkReferencedObject* obj;
 };
 }
-namespace {
-// Struct_140ee7e50_Data_arr: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140ee7e50_Data_arr {
-    unsigned char _pad_0[0x8];
-    void** unk08;  // 08
-};
-static_assert(sizeof(Struct_140ee7e50_Data_arr) == 0x10, "Struct_140ee7e50_Data_arr layout");
-}
 // Opaque_140ee7e50_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee7e50_mem;
 extern "C" long long NiObjectGroup_ctor(void*, unsigned int);  // 140f06b70
 // 140f06b70
 namespace {
-__forceinline void** Data_140ee7e50(Struct_140ee7e50_Data_arr* arr /* src: GUESS (medium) */) {
-    return (*(int*)arr < 0) ? (void**)&arr->unk08 : arr->unk08;
+__forceinline void** Data_140ee7e50(clib::BV_NiStream_groups* arr /* src: GUESS (medium) */) {
+    return (*(int*)arr < 0) ? (void**)&arr->unk08 : ((void **)arr->unk08);
 }
 }
 
@@ -196,7 +180,7 @@ void NiStream::UpdateObjectGroups() {
     SKD_FN(140ee8110);
     char* groupTable = (char*)&this->groups;  // src: GUESS (medium) groups small array at +0xd0
     unsigned* groupCount = &this->objectGroups.size;  // src: GUESS (medium) count at +0xf8
-    if (Data((Struct_140ee48e0_Data_arr*)groupTable)) *groupCount = 0;
+    if (Data((clib::BV_NiStream_groups*)groupTable)) *groupCount = 0;
     Functor f;  // src: GUESS (medium) functor passed to the array helpers
     f.vtbl = vtbl_1417ff7a0;
     f.arr = groupTable;
@@ -205,7 +189,7 @@ void NiStream::UpdateObjectGroups() {
     f.arr = groupTable;
     unsigned idx;  // src: GUESS (medium) slot index returned by ReserveSlot
     TC(idx = BSTArrayBase_AddUninitialized(groupCount, &f, *(unsigned*)groupTable & 0x7fffffffu, 8));
-    Data((Struct_140ee48e0_Data_arr*)groupTable)[idx] = 0;
+    Data((clib::BV_NiStream_groups*)groupTable)[idx] = 0;
     unsigned objCount = this->objects.freeIdx;  // src: GUESS (medium) object count
     if (objCount) {
         unsigned i = 0;  // src: GUESS (medium) loop index over objects
@@ -218,7 +202,7 @@ void NiStream::UpdateObjectGroups() {
                     unsigned c = *groupCount;  // src: GUESS (medium) group count snapshot
                     if (c) {
                         while (true) {
-                            if (group == (unsigned*)Data((Struct_140ee48e0_Data_arr*)groupTable)[j]) break;
+                            if (group == (unsigned*)Data((clib::BV_NiStream_groups*)groupTable)[j]) break;
                             if (++j >= c) goto add;
                         }
                         if (j) goto next;
@@ -228,7 +212,7 @@ void NiStream::UpdateObjectGroups() {
                     f.arr = groupTable;
                     TC(idx = BSTArrayBase_AddUninitialized(groupCount, &f, *(unsigned*)groupTable & 0x7fffffffu, 8));
                     f.vtbl = vtbl_1417e1408;
-                    if (idx != 0xffffffffu) Data((Struct_140ee48e0_Data_arr*)groupTable)[idx] = group;
+                    if (idx != 0xffffffffu) Data((clib::BV_NiStream_groups*)groupTable)[idx] = group;
                     *group = 0;
                 }
             }
@@ -319,7 +303,7 @@ void NiStream::LoadObjectGroups() {
     f.arr = arr;
     unsigned idx;  // src: GUESS (medium) -- slot index returned by append
     TC(idx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(arr + 0x28, &f, *(unsigned*)arr & 0x7fffffffu, 8));
-    Data_140ee7e50((Struct_140ee7e50_Data_arr*)arr)[idx] = 0;  // slot 0 is the null sentinel
+    Data_140ee7e50((clib::BV_NiStream_groups*)arr)[idx] = 0;  // slot 0 is the null sentinel
     for (unsigned i = 1; i < total; ++i) {  // src: GUESS (high) -- loop over group entries
         unsigned v;  // src: GUESS (medium) -- u32 read for group object
         NiStreamLoadBinary(*this, v);
@@ -329,7 +313,7 @@ void NiStream::LoadObjectGroups() {
         f.arr = arr;
         TC(idx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(arr + 0x28, &f, *(unsigned*)arr & 0x7fffffffu, 8));
         f.vtbl = vtbl_1417e1408;
-        if (idx != 0xffffffffu) Data_140ee7e50((Struct_140ee7e50_Data_arr*)arr)[idx] = obj;
+        if (idx != 0xffffffffu) Data_140ee7e50((clib::BV_NiStream_groups*)arr)[idx] = obj;
     }
 }
 

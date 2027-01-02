@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140e33a70_src) == 0x20, "Struct_140e33a70_src layout
 extern "C" void GFxTextLineBuffer_ReleasePartOfLine(void*, unsigned, void*);  // 140e336e0
 extern "C" void sub_140e33a70(Struct_140e33a70_dst* dst /* src: GUESS (medium) */, Struct_140e33a70_src* src /* src: GUESS (medium) */) {
     unsigned srcCount = src->count;  // src: GUESS (medium)
-    if (srcCount < dst->count && dst->glyphIndex != 0) {
+    if (srcCount < dst->count && dst->glyphIndex > 0) {
         // trailing slots beyond src's count are released (ReleaseDescriptorSlots)
         GFxTextLineBuffer_ReleasePartOfLine((void*)&((Struct_140e33a70_a0_el*)src->glyphs)[(unsigned long long)srcCount], dst->count - srcCount, (void*)&((Struct_140e33a70_a2_el*)src->formatData)[(unsigned long long)src->formatDataIndex]);
     }

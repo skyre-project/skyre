@@ -4,6 +4,8 @@
 // their locks and calls the per-entry visitors with the shared context {self+0x18, self, counters}. Counters land in
 // self+0x94CC / self+0x94D0.
 #include "types/BSScript__IVMSaveLoadInterface.h"
+#include "types/BSScript__Internal__FunctionMessage.h"
+#include "types/_nested.h"
 #include "types/Struct_1414bc7c0.h"
 #include <intrin.h>
 #include "types/BSScript__Internal__WritableStringTable.h"
@@ -44,30 +46,12 @@ static_assert(sizeof(Struct_1414bdee0_v27) == 0x18, "Struct_1414bdee0_v27 layout
 }
 
 namespace {
-// Struct_1414bdee0_v41: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414bdee0_v41 {
-    unsigned char _pad_0[0x10];
-    unsigned long long funcQuery;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414bdee0_v41) == 0x18, "Struct_1414bdee0_v41 layout");
-}
-
-namespace {
 // Struct_1414bdee0_v47: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414bdee0_v47 {
     unsigned char _pad_0[0x8];
     unsigned long long funcQuery;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bdee0_v47) == 0x10, "Struct_1414bdee0_v47 layout");
-}
-
-namespace {
-// Struct_1414bdee0_v44: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414bdee0_v44 {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414bdee0_v44) == 0x8, "Struct_1414bdee0_v44 layout");
 }
 
 // Opaque_1414bdee0_v3: an object the code only passes on; src: SHAPE (class not known)
@@ -371,7 +355,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     unsigned unk8258 = self->overflowCount;
     Opaque_1414bdee0_v40* writerView = (Opaque_1414bdee0_v40*)ctx.p0;
     if (unk8258) {
-        Struct_1414bdee0_v41* unk8248 = (Struct_1414bdee0_v41*)self->overflowQueue;
+        BSScript__Internal__FunctionMessage* unk8248 = (BSScript__Internal__FunctionMessage*)self->overflowQueue;
         u64 m = (unsigned long long)unk8248 + 0x18ull * unk8258;
         for (; (unsigned long long)unk8248 != m; ++unk8248) {
             BSScript__Internal__IFuncCallQuery* unk10 = (BSScript__Internal__IFuncCallQuery*)(unk8248->funcQuery);
@@ -384,7 +368,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
         writerView = (Opaque_1414bdee0_v40*)ctx.p0;
     }
 
-    Struct_1414bdee0_v44* unk92F0 = (Struct_1414bdee0_v44*)&self->suspendQueueLock;
+    clib::BSSpinLock* unk92F0 = (clib::BSSpinLock*)&self->suspendQueueLock;
     BSRecursiveLock_Lock((unsigned*)unk92F0, 0);
     sub_1414c3330((char*)self->stacksToSuspend, (void**)&ctx);
     Struct_1414bc7c0* unk9310 = (Struct_1414bc7c0*)self->stacksToSuspendOverflow;
@@ -413,9 +397,9 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     if (unk92F0) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if ((unsigned long)unk92F0->ownerThread == result) {
+        if ((unsigned long)unk92F0->owningThread == result) {
             if (unk92F0->lockCount == 1) {
-                unk92F0->ownerThread = 0;
+                unk92F0->owningThread = 0;
                 _mm_mfence();
                 return _InterlockedCompareExchange((volatile long*)&unk92F0->lockCount, 0, 1);
             } else {

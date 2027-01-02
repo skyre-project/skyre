@@ -1,6 +1,7 @@
 // name: GFxURLBuilder::DefaultBuildURL  // src: GUESS (confidence: high) (joins parent path and file name unless the name is absolute; used when no URL builder state is set)
 // sub_140df2c40: path-normalisation helper; resolves a2's path component into self (drive/separator checks, then appends "/" when needed).
 #include "global_names.h"  // global names
+#include "types/GStringDH.h"
 
 namespace {
 // Struct_140df2c40_strLen: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -9,9 +10,6 @@ struct Struct_140df2c40_strLen {
     signed char lastChar;  // 0B  src: GUESS (medium)
 };
 }
-
-// Opaque_140df2c40_self: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140df2c40_self;
 
 namespace {
 // Struct_140df2c40_pathSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -29,7 +27,7 @@ extern "C" void GString_AppendString_fdd30(void* self, const char* s, long long 
 extern "C" long long Scaleform_UTF8Util_DecodeNextChar_Advance0(void* pp);  // 140d048a0
 extern "C" char DAT_14190b1c0[];
 
-extern "C" void sub_140df2c40(Opaque_140df2c40_self* self, Struct_140df2c40_pathSrc* pathSrc /* src: GUESS (low) */) {
+extern "C" void sub_140df2c40(GStringDH* self, Struct_140df2c40_pathSrc* pathSrc /* src: GUESS (low) */) {
     // low 2 bits of the tagged string pointer are masked off
     u64 strBits = pathSrc->path & 0xFFFFFFFFFFFFFFFCULL;  // src: GUESS (medium)
     char* strChars = (char*)(strBits + 0xC);  // src: GUESS (medium)

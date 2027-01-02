@@ -7,6 +7,7 @@
 // Every channel reports a local transform; the summed translation offset and accumulated Euler offsets are
 // applied to the stored transforms and folded into the output; all stack objects are one Frame laid out at
 // retail's rsp offsets.
+#include <math.h>
 #include "types/IMovementTweenerAgent.h"
 #include "types/IMovementAgentDataTracker.h"
 #include <intrin.h>
@@ -332,8 +333,8 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
                 out->yaw = wrapPi(yaw);
                 float horizontalY = f.H[1], horizontalX = f.H[0], h2 = f.H[2];
                 float hz = horizontalY * horizontalY + horizontalX * horizontalX;
-                float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(h2 * h2 + hz)));
-                float hl = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(hz)));
+                float len = sqrtf(h2 * h2 + hz);
+                float hl = sqrtf(hz);
                 float c = hl * (1.0f / len);
                 float a;
                 if (c > -1.0f) {

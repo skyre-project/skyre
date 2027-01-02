@@ -1,6 +1,7 @@
 // WeaponEnchantmentController: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/WeaponEnchantmentController.h
 #include "types/NiObject.h"
+#include "types/TESObjectWEAP.h"
 #include "types/NiRefObject.h"
 #include "types/TESEffectShader.h"
 #include "types/BGSArtObject.h"
@@ -22,15 +23,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405dcfd0_attachNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405dcfd0_attachNode {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiAVObject)
-};
-static_assert(sizeof(Struct_1405dcfd0_attachNode) == 0xC, "Struct_1405dcfd0_attachNode layout");
-}
-
-namespace {
 // Struct_1405dcb90_enchantVisuals: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405dcb90_enchantVisuals {
     unsigned char _pad_0[0x20];
@@ -38,17 +30,6 @@ struct Struct_1405dcb90_enchantVisuals {
     void* enchantShader;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dcb90_enchantVisuals) == 0x30, "Struct_1405dcb90_enchantVisuals layout");
-}
-
-namespace {
-// Struct_1405dcfd0_weapon: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405dcfd0_weapon {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectWEAP)
-    unsigned char _pad_1B[0x182];
-    unsigned char weaponType;  // 19D  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405dcfd0_weapon) == 0x19E, "Struct_1405dcfd0_weapon layout");
 }
 
 namespace {
@@ -239,7 +220,7 @@ float WeaponEnchantmentController::GetParticleAttachExtent() {
     float dy = nodeFloats->worldBound.center.y - nodeFloats->world.translate.y;  // src: GUESS (high) axis delta
     float dz = nodeFloats->worldBound.center.x - nodeFloats->world.translate.x;  // src: GUESS (high) axis delta
     float distSq = dy * dy + dz * dz + dx * dx;  // src: GUESS (high) squared length
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) + radius;
+    return sqrtf(distSq) + radius;
 }
 
 // sub_1405dcf90  name: WeaponEnchantmentController::IsReadyForAttach  // src: COMMONLIB (vtable slot 0x1d: bool IsReadyForAttach() override)
@@ -264,7 +245,7 @@ long long WeaponEnchantmentController::SetAttachRoot() {
     ActorMagicCaster* obj = this->caster;
     int castingSource = ((int (*)(void*))(*(const ActorMagicCaster_vtbl**)(obj))->GetCastingSource)(obj);  // src: GUESS (medium)
     Actor* targetActor = this->target;  // src: GUESS (medium)
-    Struct_1405dcfd0_weapon* weapon = 0;  // src: GUESS (low)
+    TESObjectWEAP* weapon = 0;  // src: GUESS (low)
     InventoryEntryData* weaponRef;  // src: GUESS (low)
     Struct_1405dcfd0_ret* ret = (Struct_1405dcfd0_ret*)(unsigned int)castingSource;  // src: GUESS (low)
     AIProcess* process = (AIProcess*)(*(char**)&targetActor->currentProcess);  // src: GUESS (medium)
@@ -273,7 +254,7 @@ long long WeaponEnchantmentController::SetAttachRoot() {
         ret = (Struct_1405dcfd0_ret*)process->GetCurrentWeapon(flag);
         weaponRef = (InventoryEntryData*)ret;
         if (ret)
-            weapon = (Struct_1405dcfd0_weapon*)ret->weapon;
+            weapon = (TESObjectWEAP*)ret->weapon;
     } else {
         weaponRef = 0;
     }
@@ -282,7 +263,7 @@ long long WeaponEnchantmentController::SetAttachRoot() {
         AIProcess* targetProcess = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
         bool isFirstPerson = (((char*)actor) == ((char*)TESObjectREFR_pPlayerRefr)) && !actor->Is3rdPersonVisible();  // src: GUESS (medium)
         *(unsigned char*)&this->firstPerson = isFirstPerson;
-        if (weapon->weaponType == 7 || InventoryEntryData_GetWornExtra((char*)weaponRef, 1)) {
+        if (weapon->weaponData.animationType == 7 || InventoryEntryData_GetWornExtra((char*)weaponRef, 1)) {
             Actor* targetPtr = this->target;  // src: GUESS (low)
             long long nodeSrc = ((long long (*)(void*, unsigned int))(*(const Actor_vtbl**)targetPtr)->GetBiped1)(targetPtr, *(unsigned char*)&this->firstPerson);  // src: GUESS (low)
             ret = (Struct_1405dcfd0_ret*)sub_140721460(targetProcess, (long long*)nodeSrc);
@@ -291,7 +272,7 @@ long long WeaponEnchantmentController::SetAttachRoot() {
             long long nodeSrc = ((long long (*)(void*, unsigned int))(*(const Actor_vtbl**)targetPtr)->GetBiped1)(targetPtr, *(unsigned char*)&this->firstPerson);  // src: GUESS (low)
             ret = (Struct_1405dcfd0_ret*)AIProcess_GetWeaponBone_21400(targetProcess, (long long*)nodeSrc);
         }
-        Struct_1405dcfd0_attachNode* attachNode = (Struct_1405dcfd0_attachNode*)ret;  // src: GUESS (medium)
+        NiAVObject* attachNode = (NiAVObject*)ret;  // src: GUESS (medium)
         if (ret) {
             ret = (Struct_1405dcfd0_ret*)((NiObject*)attachNode)->AsNode();
             if (ret) {
@@ -299,10 +280,10 @@ long long WeaponEnchantmentController::SetAttachRoot() {
                     if ((((Struct_1405dcfd0_shader*)this->shader)->flags & 1) != 0) {
                         ret = (Struct_1405dcfd0_ret*)BSShaderUtil_FindBloodDecalGeometry((char*)attachNode);
                         if (ret)
-                            attachNode = (Struct_1405dcfd0_attachNode*)ret;
+                            attachNode = (NiAVObject*)ret;
                     } else {
                         ret = ret->children;
-                        attachNode = (Struct_1405dcfd0_attachNode*)ret->weapon;
+                        attachNode = (NiAVObject*)ret->weapon;
                     }
                     NiAVObject* oldAttachRoot = this->attachRoot;  // src: GUESS (medium)
                     if (((char*)oldAttachRoot) != (char*)attachNode) {

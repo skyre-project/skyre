@@ -9,15 +9,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d90240_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d90240_unk118 {
-    unsigned char _pad_0[0x180];
-    void* editorKit;  // 180  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d90240_unk118) == 0x188, "Struct_140d90240_unk118 layout");
-}
-
-namespace {
 // Struct_140d90240_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90240_container {
     unsigned char _pad_0[0x8];
@@ -52,7 +43,7 @@ extern "C" void sub_140e538a0(char* a, char* b);
 extern "C" void GFxTextCompositionString_SetText(GFxTextCompositionString* self, unsigned short* a2, unsigned long long a3);  // 140e53920
 
 extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */, const unsigned short* text /* src: GUESS (medium) */, uint64_t textLen /* src: GUESS (medium) */) {
-    GFxTextDocView* fieldState = (GFxTextDocView*)self->textDocView;  // src: GUESS (medium)
+    GFxTextDocView* fieldState = self->textDocView;  // src: GUESS (medium)
     uint64_t insertLen = textLen;  // src: GUESS (medium)
     const unsigned short* srcText = text;  // src: GUESS (medium)
     GFxTextEditorKit* editor = fieldState->pEditorKit;  // src: GUESS (medium)
@@ -71,21 +62,21 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
         insertLen = GetWideStringLength_40870(&textObj->String.Text);
     }
 
-    GFxTextDocView* state2 = (GFxTextDocView*)self->textDocView;  // src: GUESS (medium)
+    GFxTextDocView* state2 = self->textDocView;  // src: GUESS (medium)
     if (state2->MaxLength != 0) {
         uint64_t curLen = StyledText_GetTextLength(state2->pDocument);  // src: GUESS (medium)
-        state2 = (GFxTextDocView*)self->textDocView;
+        state2 = self->textDocView;
         uint64_t maxLen = state2->MaxLength;  // src: GUESS (medium)
         if (curLen + insertLen > maxLen) {
             uint64_t curLen2 = StyledText_GetTextLength(state2->pDocument);  // src: GUESS (medium)
-            state2 = (GFxTextDocView*)self->textDocView;
+            state2 = self->textDocView;
             insertLen = maxLen - curLen2;
         }
     }
 
     uint64_t curPos = textObj->String.StartIndex;  // src: GUESS (medium)
     if (curPos != GFxTextEditorKit_GetCursorPos((char*)state2->pEditorKit)) {
-        char* newPos = (char*)GFxTextEditorKit_GetCursorPos((char*)((Struct_140d90240_unk118*)self->textDocView)->editorKit);  // src: GUESS (medium)
+        char* newPos = (char*)GFxTextEditorKit_GetCursorPos((char*)self->textDocView->pEditorKit);  // src: GUESS (medium)
         sub_140e538a0((char*)textObj, newPos);
     }
 
@@ -98,7 +89,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
         uint64_t idx = 0;  // src: GUESS (medium)
         do {
             int64_t glyph = srcText[idx];  // src: GUESS (medium)
-            if (!hasFont || !((Struct_140d90240_unk118*)self->textDocView)->editorKit ||
+            if (!hasFont || !self->textDocView->pEditorKit ||
                 (sub_140d94d30(self) && !GFxEditTextCharacter_IsSelectable(self))) {
                 goto insert_char;
             }
@@ -124,7 +115,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
                 if (r2->index >= 0 && (uint64_t)r2->index < r2->container->unk08) {
                 insert_char:
                     ++inserted;
-                    GFxTextEditorKit_OnChar(((Struct_140d90240_unk118*)self->textDocView)->editorKit, glyph);
+                    GFxTextEditorKit_OnChar(self->textDocView->pEditorKit, glyph);
                 }
             }
             idx = ++i;

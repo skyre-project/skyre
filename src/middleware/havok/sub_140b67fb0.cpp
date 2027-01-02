@@ -4,37 +4,12 @@
 // entry first). Each non-null entry gets vtbl[1](entry, self), bracketed by
 // profiler zone markers ("TtentAddCb" begin / end) in the per-thread buffer.
 #include "types/hkpEntity.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpEntity__ExtendedListeners.h"
 #include "types/hkpRigidBody.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b67fb0_tls_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b67fb0_tls_2 {
-    unsigned char _pad_0[0x8];
-    void* writeCursor;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b67fb0_tls_2) == 0x10, "Struct_140b67fb0_tls_2 layout");
-}
-
-namespace {
-// Struct_140b67fb0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b67fb0_tls {
-    unsigned char _pad_0[0x18];
-    void* bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b67fb0_tls) == 0x20, "Struct_140b67fb0_tls layout");
-}
-
-namespace {
-// Struct_140b67fb0_puVar2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b67fb0_puVar2 {
-    unsigned char _pad_0[0x8];
-    unsigned int timestamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b67fb0_puVar2) == 0xC, "Struct_140b67fb0_puVar2 layout");
-}
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern "C" unsigned long DAT_14325a8e0;
@@ -52,23 +27,23 @@ extern "C" void sub_140b67fb0(hkpEntity* entity) {
     long long remaining = lastIndex;
     do {
         if (((long long*)extendedListeners->entityListeners.data)[remaining] != 0) {
-            Struct_140b67fb0_tls* tls = (Struct_140b67fb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            void** pp = &((Struct_140b67fb0_tls_2*)tls)->writeCursor;
-            Struct_140b67fb0_puVar2* monitorEntry = (Struct_140b67fb0_puVar2*)*pp;
-            if ((unsigned long long*)monitorEntry < (unsigned long long*)tls->bufferEnd) {
+            hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+            void** pp = (void **)&tls->end;
+            hkMonitorStream__TimerCommand* monitorEntry = (hkMonitorStream__TimerCommand*)*pp;
+            if ((unsigned long long*)monitorEntry < (unsigned long long*)tls->capacityMinusPadding) {
                 *(unsigned long long*)monitorEntry = (unsigned long long)str_TtentAddCb;
-                monitorEntry->timestamp = __rdtsc();
+                monitorEntry->timeStamp = __rdtsc();
                 *pp = (unsigned long long*)monitorEntry + 2;
             }
             long long* listener = ((long long**)extendedListeners->entityListeners.data)[remaining];
             ((void (*)(void*, long long))((void**)*(void**)listener)[1])(listener, (long long)entity);
 
-            tls = (Struct_140b67fb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-            pp = &((Struct_140b67fb0_tls_2*)tls)->writeCursor;
-            monitorEntry = (Struct_140b67fb0_puVar2*)*pp;
-            if ((unsigned long long*)monitorEntry < (unsigned long long*)tls->bufferEnd) {
+            tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+            pp = (void **)&tls->end;
+            monitorEntry = (hkMonitorStream__TimerCommand*)*pp;
+            if ((unsigned long long*)monitorEntry < (unsigned long long*)tls->capacityMinusPadding) {
                 *(unsigned long long*)monitorEntry = (unsigned long long)str_Et;
-                monitorEntry->timestamp = __rdtsc();
+                monitorEntry->timeStamp = __rdtsc();
                 *pp = (unsigned long long*)monitorEntry + 2;
             }
         }

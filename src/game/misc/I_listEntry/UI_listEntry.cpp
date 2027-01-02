@@ -1,6 +1,7 @@
 // UI_listEntry: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/UI_listEntry.h
 #include "types/UI_Text.h"
+#include "types/UI_listEntry__OnSale.h"
 #include "types/DebugText.h"
 #include "types/Struct_141623c40.h"
 #include "types/Struct_141626380.h"
@@ -13,27 +14,6 @@
 #include <intrin.h>
 #include <new>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141624510_unkC0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141624510_unkC0 {
-    unsigned char _pad_0[0x78];
-    unsigned char unk78;  // 78
-};
-static_assert(sizeof(Struct_141624510_unkC0) == 0x79, "Struct_141624510_unkC0 layout");
-}
-
-namespace {
-// Struct_141624050_onSale: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141624050_onSale {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x50];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-};
-static_assert(sizeof(Struct_141624050_onSale) == 0x70, "Struct_141624050_onSale layout");
-}
 
 namespace {
 // Struct_141624510_bar: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -236,15 +216,6 @@ struct Blk16 {
 };
 }
 namespace {
-// Struct_141623c40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141623c40_entry {
-    char* unk00;                        // 00
-    unsigned char unk08;                // 08
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_141623c40_entry) == 0x10, "Struct_141623c40_entry layout");
-}
-namespace {
 struct TC_141623cc0;
 }
 // 141182970
@@ -363,12 +334,12 @@ void UI_listEntry::Render() {
     CallVFunc10(this->priceText);
 
     if ((char)this->isOnSale != 0) {
-        Struct_141624050_onSale* onSale = (Struct_141624050_onSale*)this->saleBadge;  // src: GUESS (medium)
+        UI_listEntry__OnSale* onSale = (UI_listEntry__OnSale*)this->saleBadge;  // src: GUESS (medium)
         // Sub-object with the known vtable is a composite; dispatch its parts directly.
-        if (onSale->unk00 == vtbl_141b5bb10) {
-            CallVFunc10(onSale->unk58);
-            CallVFunc10(onSale->unk68);
-            CallVFunc10(onSale->unk60);
+        if ((*(void **)onSale) == vtbl_141b5bb10) {
+            CallVFunc10(onSale->priceStrike);
+            CallVFunc10(onSale->saleBackground);
+            CallVFunc10(onSale->saleText);
         } else {
             CallVFunc10(onSale);
         }
@@ -506,7 +477,7 @@ void UI_listEntry::UpdateEntryText() {
                 textB->debugText = nullptr;
                 *(uint32_t*)&*(int32_t*)&textB->textColor = 0xFF14CD71u;
             }
-            ((Struct_141624510_unkC0*)this->saleBadge)->unk78 = this->itemInfo->unkD7;
+            ((UI_listEntry__OnSale*)this->saleBadge)->isSaleLabelVisible = this->itemInfo->unkD7;
             Struct_141624510* data3 = this->itemInfo;  // src: GUESS (medium) list entry data block
             int secondaryVal = data3->usesAlternatePrice ? data3->alternatePrice : data3->salePrice;  // src: GUESS (low) secondary value
             Struct_141624510_bar* bar = (Struct_141624510_bar*)this->saleBadge;  // src: GUESS (medium) bar/gauge object
@@ -681,10 +652,10 @@ long long UI_listEntry::SetValue(UI_Text* self /* src: GUESS (medium) */, const 
 void UI_listEntry::Deactivate() {
     SKD_FN(141623c40);
     this->isOnSale = 0;
-    Struct_141623c40_entry* entry = (Struct_141623c40_entry*)*(char**)&this->saleBadge;  // src: GUESS (medium)
-    char* vt = entry->unk00;  // src: GUESS (medium)
+    UI_listEntry__OnSale* entry = (UI_listEntry__OnSale*)*(char**)&this->saleBadge;  // src: GUESS (medium)
+    char* vt = (*(char **)entry);  // src: GUESS (medium)
     if (vt == vtbl_141b5bb10) {
-        entry->unk08 = 0;
+        entry->visible = 0;
     } else {
         (*(void (**)(void*, uint8_t))(vt + 0x28))(entry, 0);
     }

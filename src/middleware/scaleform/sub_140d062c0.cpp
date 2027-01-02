@@ -1,5 +1,6 @@
 // name: GHashSet<GFxResource*>::Get  // src: GUESS (confidence: medium) (looks a resource up by address in the chained table and returns its place or null)
 // sub_140d062c0: chained hash-table lookup by 64-bit key; returns &node->key or 0.
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140d062c0_base_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -17,15 +18,6 @@ struct Struct_140d062c0_base_el {
 }
 
 namespace {
-// Struct_140d062c0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d062c0_base {
-    unsigned char _pad_0[0x8];
-    unsigned long long mask;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d062c0_base) == 0x10, "Struct_140d062c0_base layout");
-}
-
-namespace {
 // Struct_140d062c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d062c0_node {
     unsigned long long slotIndex;           // 00  src: GUESS (low)
@@ -35,11 +27,11 @@ static_assert(sizeof(Struct_140d062c0_node) == 0x10, "Struct_140d062c0_node layo
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d062c0(long long* tableRef /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
-    Struct_140d062c0_base* base = (Struct_140d062c0_base*)*tableRef;
+    GHashSetBase__TableType* base = (GHashSetBase__TableType*)*tableRef;
     if (!base)
         return 0;
     unsigned long long key = *keyPtr;
-    unsigned long long mask = base->mask;
+    unsigned long long mask = base->SizeMask;
     unsigned long long h = mask & (key ^ (key >> 6));
     long long slotIndex = h;
     Struct_140d062c0_node* node = &((Struct_140d062c0_node*)base)[h + 1];

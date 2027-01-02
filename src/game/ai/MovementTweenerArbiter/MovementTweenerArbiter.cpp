@@ -16,6 +16,7 @@
 #include "types/IMovementSetTweener.h"
 #include "types/PathingStreamSaveGame.h"
 #include "types/IMovementState.h"
+#include "null_movement_objects.h"
 #include "global_names.h"  // global names
 #include "second_base.h"
 
@@ -24,18 +25,6 @@ namespace {
 struct Struct_141231110_a1_el {
     unsigned char unk00[0x40];  // 00
 };
-}
-
-namespace {
-// Struct_141230990_subobj160: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141230990_subobj160 {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141230990_subobj160) == 0x18, "Struct_141230990_subobj160 layout");
-}
-
-namespace {
 }
 
 namespace {
@@ -67,15 +56,6 @@ static_assert(sizeof(Struct_141231110_b) == 0x30, "Struct_141231110_b layout");
 }
 
 namespace {
-// Struct_1412312a0_targetVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412312a0_targetVtbl {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1412312a0_targetVtbl) == 0x20, "Struct_1412312a0_targetVtbl layout");
-}
-
-namespace {
 // Struct_141230990_subobj90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141230990_subobj90 {
     unsigned char _pad_0[0x2C];
@@ -87,7 +67,7 @@ static_assert(sizeof(Struct_141230990_subobj90) == 0x30, "Struct_141230990_subob
 namespace {
 // Struct_1412312a0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412312a0_target {
-    Struct_1412312a0_targetVtbl* unk00;  // 00
+    MovementAgent_vtbl* unk00;  // 00
 };
 static_assert(sizeof(Struct_1412312a0_target) == 0x8, "Struct_1412312a0_target layout");
 }
@@ -151,21 +131,13 @@ extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_1417b7890();
 extern "C" char vtbl_141ac97f0[];
 extern "C" char vtbl_141ac9888[];
 extern "C" char vtbl_141ac98b0[];
-extern "C" char vtbl_141ac99b0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* DAT_143351188;
-extern "C" int DAT_143351190;
 extern "C" unsigned int _tls_index;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_143350a38[];
 extern "C" char DAT_143351160[];
 struct Struct_141232870;
@@ -227,12 +199,10 @@ struct Guard {
     ~Guard() {}
 };
 }
-extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143351180;
 extern "C" char DAT_143351178[];
 
 // sub_141230990  name: MovementTweenerArbiter::MovementTweenerArbiter  // src: GUESS (confidence: high) (sets the class vtables on self, zero-inits its fields, and runs base and sub-object init; the atexit)
-// sub_141230990: MovementTweenerArbiter constructor
 MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     SKD_FN(141230990);
     ((MovementArbiter*)this)->Construct();
@@ -258,21 +228,13 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     ZeroInit_0x78((char*)&this->movementCorrection[0]);
     this->myID = 0;
 
-    Struct_141230990_subobj160* subobj160 = (Struct_141230990_subobj160*)&this->agentsA;  // src: GUESS (medium) embedded sub-object at +0x160
+    clib::BSTArray<void>* subobj160 = &this->agentsA;  // src: GUESS (medium) embedded sub-object at +0x160
     BSTArrayHeapAllocator_ctor((char*)subobj160);
-    BSTArrayBase_ctor((char*)&subobj160->count);
+    BSTArrayBase_ctor((char*)&subobj160->size);
     this->registerInterface = nullptr;
 
     // one-time guarded init of the static slot, registered with atexit
-    if (MovementTweenerArbiter_ctor_guard > _Init_thread_epoch) {
-        crt_Init_thread_header(&MovementTweenerArbiter_ctor_guard);
-        if (MovementTweenerArbiter_ctor_guard == -1) {
-            g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData = vtbl_141ac99b0;
-            crt_atexit(sub_1417b7890);
-            crt_Init_thread_footer(&MovementTweenerArbiter_ctor_guard);
-        }
-    }
-    this->dataTracker = &g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData;
+    this->dataTracker = GetNullTweenerTracker();
     return this;
 }
 
@@ -462,9 +424,9 @@ bool MovementTweenerArbiter::RemoveAgent(void** listenerRef /* src: GUESS (mediu
     if (!target)
         return false;
 
-    Struct_1412312a0_targetVtbl* targetVtbl = target->unk00;  // src: GUESS (medium) listener's vtable
+    MovementAgent_vtbl* targetVtbl = target->unk00;  // src: GUESS (medium) listener's vtable
     Opaque_1412312a0_key* key = (Opaque_1412312a0_key*)((void* (*)(char*))(*(const MovementTweenerArbiter_vtbl**)this)->GetPipelineStage)((char*)this);  // src: GUESS (low) lookup key from this
-    Opaque_1412312a0_iface* iface = (Opaque_1412312a0_iface*)((void* (*)(void*, void*))((const MovementAgent_vtbl*)targetVtbl)->GetPipelineStageInterface)(target, key);  // src: GUESS (medium) queried interface; class: RECORDED (receiver seen in the original game)
+    Opaque_1412312a0_iface* iface = (Opaque_1412312a0_iface*)((void* (*)(void*, void*))targetVtbl->GetPipelineStageInterface)(target, key);  // src: GUESS (medium) queried interface; class: RECORDED (receiver seen in the original game)
     bool ok = (iface != nullptr);  // src: GUESS (medium) found-interface flag, also the return value
     if (!iface)
         return ok;

@@ -63,7 +63,7 @@ unsigned int CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor::ApplyEffect
 }
 
 // sub_14091d9a0  name: CraftingSubMenus::AlchemyMenu::ModEffectivenessFunctor::`scalar deleting destructor'  // src: LE_MAP (??_GModEffectivenessFunctor@AlchemyMenu@CraftingSubMenus@@UAEPAXI@Z, matched by vtable slot 0x0 of CraftingSubMenus::AlchemyMenu::ModEffectivenessFunctor)
-// Scalar-deleting dtor thunk for CraftingSubMenus::AlchemyMenu::ModEffectivenessFunctor: sets vtable, clears flag, optional free(this,8).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor* CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor::Destruct_14091d9a0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14091d9a0);
     (*(void**)this) = CraftingSubMenus_AlchemyMenu_ModEffectivenessFunctor_vftable;

@@ -90,9 +90,7 @@ struct BSScript__IVirtualMachine;
 struct Opaque_1409cf6e0_ctx;
 // Opaque_1409cf6e0_x: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409cf6e0_x;
-extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char str_1417e3be0[];
-extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" long long SkyrimScript_LogObjectError(const char*, const char*, BSScript__IVirtualMachine*, unsigned int, unsigned int);  // 1409d55a0
@@ -118,12 +116,9 @@ extern "C" unsigned BGSStoryEventManager_FindEntryIndex(char** p, unsigned idx, 
 extern "C" void* StoryEventArguments_ctor(void* self, StoryEventPayload* a2, void** a3, char* a4, char* a5, char* a6, char* a7);  // 1409d26f0
 extern "C" void* BGSStoryEventArgs_ctor_d2800(void* self, StoryEventPayload* eventData, void** a3, char* keyA, char* keyB, char* keyC, char* keyD);  // 1409d2800
 extern "C" void BSScript_IFunctionArguments_dtor(void** a);  // 141496cd0
-extern "C" void BSFixedString_Release_On_ada40();  // 1417ada40
-extern "C" void BSFixedString_Release_On_ada50();  // 1417ada50
 extern "C" void BSFixedString_Release_On_ada60();  // 1417ada60
 extern "C" void BSFixedString_Release_On_ada70();  // 1417ada70
 extern "C" void BSFixedString_Release_On_ada80();  // 1417ada80
-extern "C" void BSFixedString_Release_On_ada90();  // 1417ada90
 extern "C" void BSFixedString_Release_On_adaa0();  // 1417adaa0
 extern "C" void BSFixedString_Release_On_adab0();  // 1417adab0
 extern "C" void BSFixedString_Release_On_adac0();  // 1417adac0
@@ -178,12 +173,6 @@ extern "C" unsigned int DAT_1420b3ac8;
 extern "C" unsigned int DAT_1420b3acc;
 extern "C" unsigned int DAT_1420b3ad0;
 extern "C" unsigned int DAT_1420b3ad4;
-extern "C" char* DAT_1432591b8;
-extern "C" int DAT_1432591c0;
-extern "C" char* DAT_1432591c8;
-extern "C" int DAT_1432591d0;
-extern "C" char* DAT_143259218;
-extern "C" int DAT_143259220;
 extern "C" char vtbl_14198d730[];
 extern "C" char vtbl_14198d748[];
 extern "C" char vtbl_14198d760[];
@@ -264,14 +253,6 @@ struct StoryArgsMid {
 };
 static_assert(sizeof(StoryArgsMid) == 0x38, "retail size");
 
-}
-namespace {
-// Struct_1409d1a40_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d1a40_target {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];           // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d1a40_target) == 0x20, "Struct_1409d1a40_target layout");
 }
 extern "C" void* DAT_1431df300;
 struct TESForm;
@@ -1354,14 +1335,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
     SKD_FN(1409cfa60);
     unsigned int type = storyEvent->eventId;
     if (type == BGSKillActorEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryKillActor, "OnStoryKillActor");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_ada40);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard);
-            }
-        }
+        static StaticFixedName onStoryKillActor("OnStoryKillActor");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d730;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1372,16 +1346,9 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 5;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryKillActor, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryKillActor.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSAssualtActorEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_2 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_2);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_2 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryAssaultActor, "OnStoryAssaultActor");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_ada50);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_2);
-            }
-        }
+        static StaticFixedName onStoryAssaultActor("OnStoryAssaultActor");
         StoryArgsLarge args;
         args.vftable = vtbl_14198d748;
         args.c0 = get_conv((char*)storyEvent, 0x3152);
@@ -1391,7 +1358,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 4;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryAssaultActor, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryAssaultActor.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSChangeLocationEvent_uiIndex) {
         static StaticFixedName onStoryChangeLocation("OnStoryChangeLocation");
         StoryArgsSmall args;
@@ -1440,14 +1407,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.count = 3;
         ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryHello.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSFavorEvent_uiIndex) {
-        if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_7 > _Init_thread_epoch) {
-            crt_Init_thread_header(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_7);
-            if (SkyrimScript_TranslateAndDispatchStoryEvent_guard_7 == -1) {
-                ((char** (*)(char** out, const char* str))BSFixedString_ctor_b0f90)(&g_strOnStoryActivateActor, "OnStoryActivateActor");
-                ((int (*)(void (*func)(void)))crt_atexit)(BSFixedString_Release_On_ada90);
-                crt_Init_thread_footer(&SkyrimScript_TranslateAndDispatchStoryEvent_guard_7);
-            }
-        }
+        static StaticFixedName onStoryActivateActor("OnStoryActivateActor");
         StoryArgsSmall args;
         args.vftable = vtbl_14198d7a8;
         args.c0 = get_conv((char*)storyEvent, 0x314C);
@@ -1455,7 +1415,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
         args.ev = storyEvent;
         args.vm = vm;
         args.count = 2;
-        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &g_strOnStoryActivateActor, &args);  // class: RECORDED (receiver seen in the original game)
+        ((BSScript__IVirtualMachine*)vm)->SendEvent((uint64_t)sourceRef, &onStoryActivateActor.data, &args);  // class: RECORDED (receiver seen in the original game)
     } else if (type == BGSAddToPlayerInventoryEvent_uiIndex) {
         static StaticFixedName onStoryAddToPlayer("OnStoryAddToPlayer");
         StoryArgsLarge args;
@@ -1701,7 +1661,7 @@ void SkyrimScript::TranslateAndDispatchStoryEvent(void* sourceRef /* src: GUESS 
 // static
 char SkyrimScript::CheckRegisterLOSValid(TESForm* sourceActor /* src: GUESS (high) */, void* target__p, BSScript__Internal__VirtualMachine* errorSink /* src: GUESS (high) */, unsigned stackId /* src: GUESS (high) */) {
     SKD_FN(1409d1a40);
-    Struct_1409d1a40_target* target /* src: GUESS (high) */ = (Struct_1409d1a40_target*)target__p;
+    TESForm* target /* src: GUESS (high) */ = (TESForm*)target__p;
   if (sourceActor) {
     if (!target) {
       errorSink->PostErrorToLogger_2("Cannot register for LOS for a None target", stackId, 2);

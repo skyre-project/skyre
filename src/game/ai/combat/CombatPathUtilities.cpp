@@ -151,7 +151,7 @@ CombatPathT* CombatPathUtilities::CreateFlyingAttackPath(Actor* owner /* src: GU
     request = (CombatPathT*)MemoryManager::Instance().Allocate(0x48, 0, false);  // src: GUESS (low)
     if (request) {
         CombatPath_ctor((CombatPath*)request, owner);  // src: GUESS (low)
-        request->request = pair.payload;
+        request->request = (CombatPathingRequest*)pair.payload;
         if (pair.payload)
             _InterlockedIncrement((volatile long*)(pair.payload + 8));
         request->unk40 = pair.count;

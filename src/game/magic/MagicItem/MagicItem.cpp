@@ -133,18 +133,6 @@ struct Struct_140150e80_x108 {
 }
 
 namespace {
-// Struct_140150e80_eff: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_140150e80_eff {
-    unsigned char _pad_0[0x68];
-    unsigned int flags;  // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-    char* associatedForm;  // 70  src: GUESS (low)
-    unsigned char _pad_78[0x48];
-    int archetype;  // C0  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140150e80_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140150e80_base {
     unsigned char _pad_0[0x1A];
@@ -164,14 +152,8 @@ struct Opaque_140150390_mem;
 // Opaque_1401507d0_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401507d0_child;
 
-// Opaque_140150e80_eff: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140150e80_eff;
-
 // Opaque_140150e80_head: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140150e80_head;
-
-// Opaque_140150e80_r2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140150e80_r2;
 
 // Opaque_140150e80_sub: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140150e80_sub;
@@ -816,9 +798,9 @@ void MagicItem::ForAllPreloadables(char* visitor /* src: GUESS (medium) */) {
         if (head != 0) {
             char* r = sub ? ((Struct_140150e80_sub*)sub)->unk20 : ((Struct_140150e80_owner*)owner)->unkF0;
             if (BSFixedString_length(r + 0x38) != 0) {
-                Opaque_140150e80_r2* namedForm = (Opaque_140150e80_r2*)(((Struct_140150e80_owner*)owner)->artOverride == 0 ? ((Struct_140150e80_owner*)owner)->unkF0
+                MagicItem* namedForm = (MagicItem*)(((Struct_140150e80_owner*)owner)->artOverride == 0 ? ((Struct_140150e80_owner*)owner)->unkF0
                                                                                                                : ((Struct_140150e80_x120*)(((Struct_140150e80_owner_b*)owner)->artOverride))->unk20);
-                Visit0(visitor, (char*)static_cast<TESFullName*>((MagicItem*)(char*)namedForm));
+                Visit0(visitor, (char*)static_cast<TESFullName*>(namedForm));
             }
         }
         if (simple)
@@ -852,10 +834,10 @@ void MagicItem::ForAllPreloadables(char* visitor /* src: GUESS (medium) */) {
     if (n != 0) {
         unsigned i = 0;
         do {
-            Opaque_140150e80_eff* eff = (Opaque_140150e80_eff*)((Struct_140150e80_i*)((*(char***)&this->effects.data)[i]))->baseEffect;  // src: GUESS (medium) effect base record
-            if (FLD<int>(g_EffectItem_GetScript_data, ((Struct_140150e80_eff*)eff)->archetype * 0x18) != 0) {
-                Struct_140150e80_base* base = (Struct_140150e80_base*)((Struct_140150e80_eff*)eff)->associatedForm;
-                if (base != 0 && ((((Struct_140150e80_eff*)eff)->flags >> 0x12) & 1) != 0 &&
+            EffectSetting* eff = (EffectSetting*)((Struct_140150e80_i*)((*(char***)&this->effects.data)[i]))->baseEffect;  // src: GUESS (medium) effect base record
+            if (FLD<int>(g_EffectItem_GetScript_data, ((int)eff->data.archetype) * 0x18) != 0) {
+                Struct_140150e80_base* base = (Struct_140150e80_base*)eff->data.associatedForm;
+                if (base != 0 && ((eff->data.flags >> 0x12) & 1) != 0 &&
                     base->formType == ')' && BSFixedString_length(&base->model) != 0)
                     Visit1(visitor, base);
             }

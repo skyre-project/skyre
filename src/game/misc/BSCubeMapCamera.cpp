@@ -186,7 +186,6 @@ struct Fn {
 }
 
 // sub_141559730  name: BSCubeMapCamera::BSCubeMapCamera  // src: LE_MAP (??0BSCubeMapCamera@@QAE@W4etCubeMapType@0@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSCubeMapCamera::Ctor)
-// sub_141559730: BSCubeMapCamera::BSCubeMapCamera constructor
 void* BSCubeMapCamera::Construct() {
     SKD_FN(141559730);
     __assume(this != nullptr);
@@ -194,7 +193,6 @@ void* BSCubeMapCamera::Construct() {
 }
 
 // sub_1415599b0  name: BSCubeMapCamera::~BSCubeMapCamera  // src: EXE (RTTI BSCubeMapCamera; destructor stores vtbl_141b49000)
-// BSCubeMapCamera::~BSCubeMapCamera (sub_1415599b0): reset vptr, release 3 refcounted members, member dtor at +0x188, tail-call base dtor.
 void BSCubeMapCamera::Destruct() {
     SKD_FN(1415599b0);
     *((void**)this) = BSCubeMapCamera_vftable;

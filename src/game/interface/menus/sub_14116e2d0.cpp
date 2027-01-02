@@ -7,6 +7,7 @@
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "skd_ints.h"
+#include "creator_create.h"
 
 namespace {
 // Struct_14116e2d0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -22,25 +23,11 @@ namespace {
 // Struct_14116e2d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116e2d0_self {
     unsigned char _pad_0[0x350];
-    unsigned char messagePools[0x4];          // 350  src: GUESS (low)
-    unsigned int capacity;                // 354  src: GUESS (medium)
-    unsigned char _pad_358[0x8];
-    void* endEntry;  // 360  src: GUESS (medium)
-    unsigned char _pad_368[0x8];
-    void* buckets;  // 370  src: GUESS (low)
+    clib::BSTScatterTableBody messagePools;// 350  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116e2d0_self) == 0x378, "Struct_14116e2d0_self layout");
 }
 
-namespace {
-// Struct_14116e2d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14116e2d0_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long creator;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14116e2d0_node) == 0x18, "Struct_14116e2d0_node layout");
-}
 
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -73,15 +60,15 @@ extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (me
     } hashOut;  // src: GUESS (medium)
     hashOut.ptr = 0;
     BSCRC32_CRC_8Bytes(&hashOut.hash, (uint64_t)key->data);
-    char* buckets = (char*)self->buckets;
+    char* buckets = (char*)self->messagePools.entries;
     if (buckets) {
         Struct_14116e2d0_bucket* bucket =
-            &((Struct_14116e2d0_bucket*)buckets)[(unsigned long long)(hashOut.hash & (self->capacity - 1))];
+            &((Struct_14116e2d0_bucket*)buckets)[(unsigned long long)(hashOut.hash & (self->messagePools.capacity - 1))];
         if (bucket->next) {
             unsigned long long keyVal = (uint64_t)key->data;
             while (bucket->key != keyVal) {
                 bucket = (Struct_14116e2d0_bucket*)bucket->next;
-                if ((char*)bucket == (char*)self->endEntry)
+                if ((char*)bucket == (char*)self->messagePools.sentinel)
                     goto miss;
             }
             return keyVal;
@@ -103,23 +90,7 @@ extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (me
     if (slotCount) {
         do {
             char* entry = 0;  // src: GUESS (medium)
-            creator_managers::UIMessageData* messageData = creator_managers::UIMessageData::GetSingleton();
-            BSCRC32_CRC_8Bytes(&hashOut.hash, (uint64_t)key->data);
-            if (((char*)messageData->creators.entries)) {
-                Struct_14116e2d0_node* node =  // src: GUESS (medium)
-                    &((Struct_14116e2d0_node*)((char*)messageData->creators.entries))[(unsigned long long)(hashOut.hash & (messageData->creators.capacity - 1))];
-                if (node->next) {
-                    while (node->key != (uint64_t)key->data) {
-                        node = (Struct_14116e2d0_node*)node->next;
-                        if ((char*)node == ((char*)messageData->creators.sentinel))
-                            goto found;
-                    }
-                    char* obj = (char*)node->creator;  // src: GUESS (medium)
-                    if (obj)
-                        entry = (char*)(long long)((IBSTCreator*)obj)->CreateImpl();
-                }
-            }
-        found:
+            entry = creator_managers::Make<creator_managers::UIMessageData, char>(*(const hash_map::StringKey*)&key->data);
             entry[9] = 1;
             Functor functor = {vtbl_1417e16e8, (char*)rec};
             unsigned idx = BSTArrayBase_AddUninitialized(&rec->size, &functor, rec->capacity, 8);  // src: GUESS (medium)

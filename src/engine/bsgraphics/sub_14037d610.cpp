@@ -9,9 +9,9 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" char sub_14037d610() {
     *(unsigned char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISApplyVolumetricLighting) + 8) =
         *(unsigned char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISApplyVolumetricLighting) + 8) == 0;
-    const char* stateText = "OFF";  // src: GUESS (high) (selects ON/OFF label from flag)
-    if (*(unsigned char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISApplyVolumetricLighting) + 8))
-        stateText = "ON";
+    const char* stateText = "ON";  // src: GUESS (high) (selects ON/OFF label from flag)
+    if (!(*(unsigned char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISApplyVolumetricLighting) + 8)))
+        stateText = "OFF";
     ConsoleLog_PrintLine(g_pConsoleLog, " ApplyVolumetricLighting is now %s", stateText);
     return 1;
 }

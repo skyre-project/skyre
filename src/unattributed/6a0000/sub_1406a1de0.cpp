@@ -2,23 +2,15 @@
 // Reconstruct sub_1406a1de0
 #include <stdint.h>
 #include "global_names.h"
+#include "types/TESForm.h"
 struct TESForm;
-
-namespace {
-// Struct_1406a1de0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406a1de0_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_1406a1de0_form) == 0x20, "Struct_1406a1de0_form layout");
-}
 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 
 extern "C" float DAT_1420adbe0;
 
 extern "C" void sub_1406a1de0(unsigned int key /* src: GUESS (medium) */, bool enable /* src: GUESS (medium) */) {
-    Struct_1406a1de0_form* form = (Struct_1406a1de0_form*)TESForm_GetFormByNumericID(key);  // src: GUESS (medium)
+    TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium)
     if (!form) {
         return;
     }

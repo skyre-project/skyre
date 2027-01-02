@@ -2,6 +2,9 @@
 // Layout: types/LoadOrder.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with LoadOrder.cpp.
 #include "types/Struct_1415eeeb0.h"
+#include "types/MarketplaceContentEntry.h"
+#include "types/LoadOrderEntry.h"
+#include "types/UI_bottomBar.h"
 #include "types/LoadOrderBox.h"
 #include "types/LoadOrder.h"
 #include <windows.h>
@@ -28,34 +31,12 @@ static_assert(sizeof(Struct_1415f6d60_unk00) == 0x38, "Struct_1415f6d60_unk00 la
 }
 
 namespace {
-// Struct_1415f6d60_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f6d60_unk58 {
-    unsigned char _pad_0[0x70];
-    char* unk70;  // 70
-};
-static_assert(sizeof(Struct_1415f6d60_unk58) == 0x78, "Struct_1415f6d60_unk58 layout");
-}
-
-namespace {
 // Struct_1415f6e90_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f6e90_unk00 {
     unsigned char _pad_0[0x78];
     unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1415f6e90_unk00) == 0x80, "Struct_1415f6e90_unk00 layout");
-}
-
-namespace {
-// Struct_1415f6f10_unkA0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415f6f10_unkA0 {
-    unsigned char _pad_0[0xD5];
-    unsigned char unkD5;  // D5
-    unsigned char _pad_D6[0x2];
-    unsigned char isLiked;  // D8  src: GUESS (medium)
-    unsigned char _pad_D9[0x8];
-    unsigned char isEnabled;  // E1  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415f6f10_unkA0) == 0xE2, "Struct_1415f6f10_unkA0 layout");
 }
 
 namespace {
@@ -95,9 +76,6 @@ struct Struct_1415f6f10_target {
 };
 static_assert(sizeof(Struct_1415f6f10_target) == 0xB0, "Struct_1415f6f10_target layout");
 }
-
-// Opaque_1415e0160_listBox: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415e0160_listBox;
 
 // Opaque_1415f6e90_uiArg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415f6e90_uiArg3;
@@ -142,17 +120,6 @@ extern "C" char* sub_141600750(char* a, char* b);
 extern "C" void UIMessageManager_CreateDialogMessage(void* a, void* b);  // 1415f90c0
 extern "C" void UI_bottomBar_SetButtonText(void* a, unsigned b, void* c);  // 1415e5c60
 extern "C" void LoadOrder_RenameMod(Struct_1415eeeb0* a, void* b);
-namespace {
-// Struct_1415f6e90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415f6e90_entry {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x98];
-    Struct_1415f7c00_unkA0* content;      // A0  src: GUESS (medium)
-    char unkA8;                         // A8
-    unsigned char _pad_A9[0x7];
-};
-static_assert(sizeof(Struct_1415f6e90_entry) == 0xB0, "Struct_1415f6e90_entry layout");
-}
 extern "C" void ReportContentAction(unsigned code, void* content, void* argument);  // 1415c1500
 struct Str;
 struct Vec32;
@@ -210,7 +177,7 @@ void LoadOrder::ToggleModEnabled() {
         const char* stateKey = (refreshedData->enabled == 0) ? str_EnableMod : str_DisableMod;  // src: GUESS (medium)
         u64* internedState = StringInternMap_GetOrInsert(stateKey);  // src: GUESS (medium)
         UI_bottomBar_SetButtonText(this->bottomBar, 5u, internedState);
-        char* uiObj = ((Struct_1415f6d60_unk58*)this->bottomBar)->unk70;  // src: GUESS (low)
+        char* uiObj = (char *)((UI_bottomBar*)this->bottomBar)->rootElement;  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)uiObj + 0xb0))(uiObj);
         Struct_1415eeeb0* notifyTarget = (Struct_1415eeeb0*)(this->pageHost);  // src: GUESS (low)
         if (notifyTarget)
@@ -233,10 +200,10 @@ void LoadOrder::HandleMenuOK() {
     SKD_FN(1415f6e90);
     LoadOrderBox* menu = this->loadOrderBox;  // src: GUESS (medium) current UI menu holder
     unsigned index = menu->selectedIndex;  // src: GUESS (medium) index into the entry table
-    Struct_1415f6e90_entry* entry = (Struct_1415f6e90_entry*)((void**)menu->entries.data)[index];  // src: GUESS (medium) selected menu entry
-    if (entry->unkA8)
+    LoadOrderEntry* entry = (LoadOrderEntry*)((void**)menu->entries.data)[index];  // src: GUESS (medium) selected menu entry
+    if (entry->ownsContent)
         return;
-    unsigned long long okFlag = (*(unsigned long long (**)(void*))((Struct_1415f6e90_unk00*)entry->unk00)->unk78)(entry);  // src: GUESS (low) virtual OK check result
+    unsigned long long okFlag = (*(unsigned long long (**)(void*))((Struct_1415f6e90_unk00*)(*(void **)entry))->unk78)(entry);  // src: GUESS (low) virtual OK check result
     if (!(unsigned char)okFlag)
         return;
     char* target = (char*)entry->content;  // src: GUESS (low) object to notify
@@ -279,15 +246,15 @@ long long LoadOrder::RefreshModStateTags() {
             ++len;
         while (nameText[len]);
         std_string_assign_0d1b0((long long*)&tagStr, nameText, len);
-        ((DescriptionBox*)((long long*)this)[0x13])->SetContent(&tagStr, (char**)legalTags, true, ((Struct_1415f6f10_unkA0*)target->modData)->unkD5 != 0);
+        ((DescriptionBox*)((long long*)this)[0x13])->SetContent(&tagStr, (char**)legalTags, true, ((MarketplaceContentEntry*)target->modData)->isAuthorOfficial != 0);
         if (*(unsigned*)(((char*)((long long*)this)[0xD]) + 0x58)) {
             const char* modStateStr = "DisableMod";  // src: GUESS (medium)
-            if (!((Struct_1415f6f10_unkA0*)target->modData)->isEnabled)
+            if (!((MarketplaceContentEntry*)target->modData)->isEnabled)
                 modStateStr = "EnableMod";
             u64* hashEnable = StringInternMap_GetOrInsert(modStateStr);  // src: GUESS (medium)
             UI_bottomBar_SetButtonText((char*)((long long*)this)[0xB], 5, hashEnable);
             const char* likeStr = "Unlike";  // src: GUESS (medium)
-            if (!((Struct_1415f6f10_unkA0*)target->modData)->isLiked)
+            if (!((MarketplaceContentEntry*)target->modData)->isLiked)
                 likeStr = "Like";
             u64* hashLike = StringInternMap_GetOrInsert(likeStr);  // src: GUESS (medium)
             UI_bottomBar_SetButtonText((char*)((long long*)this)[0xB], 1, hashLike);
@@ -321,17 +288,17 @@ long long LoadOrder::UpdateSelectedEntryInfo() {
     LoadOrderBox* list = this->loadOrderBox;  // src: GUESS (low)
     char** items = (char**)list->entries.data;  // src: GUESS (low)
     unsigned index = list->selectedIndex;  // src: GUESS (medium)
-    Struct_1415f6e90_entry* entry = (Struct_1415f6e90_entry*)items[index];  // src: GUESS (medium)
+    LoadOrderEntry* entry = (LoadOrderEntry*)items[index];  // src: GUESS (medium)
     if (entry) {
         Vec32_1415f7c00 label;  // src: GUESS (medium)
         char* src;  // src: GUESS (low)
-        if (entry->unkA8 || (src = (char*)entry->content) == 0) {
+        if (entry->ownsContent || (src = (char*)entry->content) == 0) {
             label.a = _mm_setzero_si128();
             label.b = 0;
         } else {
             ((Vec32_1415f7c00 * (*)(Vec32_1415f7c00*, Vec32_1415f7c00*)) std_vector_T32_ctor)(&label, (Vec32_1415f7c00*)(src + 0x128));
         }
-        char* entryText = (*(char* (**)(void*))((Struct_1415f7c00_unk00*)entry->unk00)->unk70)(entry);  // src: GUESS (medium)
+        char* entryText = (*(char* (**)(void*))((Struct_1415f7c00_unk00*)(*(void **)entry))->unk70)(entry);  // src: GUESS (medium)
         long long textBuf[5];  // src: GUESS (medium)
         textBuf[2] = 0;
         textBuf[3] = 0xF;
@@ -341,14 +308,14 @@ long long LoadOrder::UpdateSelectedEntryInfo() {
             ++len;
         while (entryText[len]);
         std_string_assign_0d1b0(textBuf, entryText, len);
-        this->descriptionBox->SetContent(textBuf, (char**)&label, true, entry->content->unkD5);
+        this->descriptionBox->SetContent(textBuf, (char**)&label, true, ((Struct_1415f7c00_unkA0 *)entry->content)->unkD5);
     }
     this->vf11();
     UI_bottomBar_HideButton((char*)this->bottomBar, (void*)4);
     UI_bottomBar_HideButton((char*)this->bottomBar, nullptr);
     UI_bottomBar_HideButton((char*)this->bottomBar, (void*)1);
     UI_bottomBar_HideButton((char*)this->bottomBar, (void*)5);
-    char* obj = ((Struct_1415f6d60_unk58*)this->bottomBar)->unk70;  // src: GUESS (low)
+    char* obj = (char *)((UI_bottomBar*)this->bottomBar)->rootElement;  // src: GUESS (low)
     return (*(long long (**)(void*))(*(char**)obj + 0xb0))(obj);
 }
 
@@ -356,7 +323,7 @@ long long LoadOrder::UpdateSelectedEntryInfo() {
 // Initializes a 0x... object: stores args, calls sub-inits, builds two sub-objects via MM alloc, then finalizes.
 void* LoadOrder::Initialize(MenuPageHost* parent /* src: GUESS (low) */) {
     SKD_FN(1415f7d60);
-    Opaque_1415e0160_listBox* loadOrderBox;  // src: GUESS (medium)
+    LoadOrderBox* loadOrderBox;  // src: GUESS (medium)
     float layoutHeight, barY, barDelta;  // src: GUESS (low)
     LoadOrder_SSB* storageBar;  // src: GUESS (medium)
     DescriptionBox* descBoxMem;  // src: GUESS (medium)
@@ -393,7 +360,7 @@ void* LoadOrder::Initialize(MenuPageHost* parent /* src: GUESS (low) */) {
     loadOrderBoxMem = (LoadOrderBox*)MemoryManager::Instance().Allocate(0xB8, 0, false);
     if (loadOrderBoxMem) {
         rect = *(V4*)kVec4_150_230_1850_1600;
-        loadOrderBox = (Opaque_1415e0160_listBox*)loadOrderBoxMem->Construct(this, (Opaque_141603e80_unkArg3*)a3Unset, (Opaque_141603e80_loadOrder__p*)&rect);
+        loadOrderBox = (LoadOrderBox*)loadOrderBoxMem->Construct(this, (Opaque_141603e80_unkArg3*)a3Unset, (Opaque_141603e80_loadOrder__p*)&rect);
     }
     *(void**)&this->loadOrderBox = loadOrderBox;
     LoadOrder_RefreshList(this);

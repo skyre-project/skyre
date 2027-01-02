@@ -1,5 +1,6 @@
 // BSGraphics: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSGraphics.h
+#include <math.h>
 #include "types/BSGraphics.h"
 #include "d3d11_slots.h"
 #include <stdint.h>
@@ -393,7 +394,7 @@ __forceinline void ClearTargets(WaterBlend* blend) {
 __forceinline float LastWaterFactor() {
     const float kPerUnit = kFloat_0p025;
     const float x = g_BSGraphics_State_UpdateCameraState_float.x - (*(clib::NiPoint3*)&g_BSGraphics_UpdateCameraState_float).x, y = g_BSGraphics_State_UpdateCameraState_float.y - (*(clib::NiPoint3*)&g_BSGraphics_UpdateCameraState_float).y, z = g_BSGraphics_State_UpdateCameraState_float.z - (*(clib::NiPoint3*)&g_BSGraphics_UpdateCameraState_float).z;
-    const float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));
+    const float distance = sqrtf(y * y + x * x + z * z);
     return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(1.0f - distance * kPerUnit), _mm_setzero_ps()));
 }
 

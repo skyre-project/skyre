@@ -8,6 +8,7 @@
 #pragma once
 #include <stddef.h>
 
+#include "skd.h"
 #include "types/MemoryManager.h"
 
 template <size_t SIZE, unsigned ALIGNMENT = 0> struct NewObject {
@@ -27,6 +28,31 @@ template <size_t SIZE, unsigned ALIGNMENT = 0> struct NewObject {
     };                                                                                                                         \
     }                                                                                                                          \
     __pragma(comment(linker, "/alternatename:??0" #Class "@made@@QEAA@XZ=sub_" #constructor)) static_assert(size >= 8, #Class)
+
+// The same for a class without an operator new of its own: operator new may be a call or, where the original has it that way,
+// inlined; operator delete is always a call. arguments and mangled: () and "XZ" for a constructor without any.
+extern "C" void* SKD_BY_ADDRESS(14010b9f0)(size_t size) throw(...);              // operator new
+extern "C" void SKD_BY_ADDRESS(1415a743c)(void* block, size_t size) throw(...);  // operator delete
+
+template <size_t SIZE, bool INLINED = false> struct GlobalNewObject {
+    union {
+        void* vtable;
+        char object[SIZE];
+    };
+
+    static __forceinline void* operator new(size_t size) {
+        return INLINED ? MemoryManager::Instance().Allocate(size, 0, false) : SKD_BY_ADDRESS(14010b9f0)(size);
+    }
+    static __forceinline void operator delete(void* block, size_t size) { SKD_BY_ADDRESS(1415a743c)(block, size); }
+};
+
+#define MADE_BY_GLOBAL_NEW(Class, size, inlined, constructor, arguments, mangled)                                              \
+    namespace made {                                                                                                           \
+    struct Class : GlobalNewObject<size, inlined> {                                                                            \
+        Class arguments throw(...);                                                                                            \
+    };                                                                                                                         \
+    }                                                                                                                          \
+    __pragma(comment(linker, "/alternatename:??0" #Class "@made@@QEAA@" mangled "=sub_" #constructor)) static_assert(size >= 8, #Class)
 
 // The same for a constructor with arguments. mangled: their types in the linker's words, PEAX for void*, H for int, _N for bool.
 #define MADE_BY_WITH(Class, size, constructor, arguments, mangled)                                                             \

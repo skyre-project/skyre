@@ -2,6 +2,7 @@
 // Layout: types/BSScript__Internal__IFuncCallQuery.h
 #include "mem_context.h"
 #include "types/BSScript__ObjectTypeInfo.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 #include "types/BSScript__Internal__WritableStringTable.h"
 #include "polymorphic_object.h"
 #include "types/BSScript__IVMSaveLoadInterface.h"
@@ -36,31 +37,12 @@ struct BSScript__IVMSaveLoadInterface;
 struct BSStorage;
 
 namespace {
-// Struct_1414dd8f0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414dd8f0_s {
-    unsigned char _pad_0[0x10];
-    char* writePosition;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414dd8f0_s) == 0x18, "Struct_1414dd8f0_s layout");
-}
-
-namespace {
 // Struct_1414dd8f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dd8f0_p {
     unsigned char _pad_0[0x8];
     unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dd8f0_p) == 0x10, "Struct_1414dd8f0_p layout");
-}
-
-namespace {
-// Struct_1414dd760_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414dd760_refCounted {
-    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-    unsigned char _pad_4[0x4];
-    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
-};
-static_assert(sizeof(Struct_1414dd760_refCounted) == 0x10, "Struct_1414dd760_refCounted layout");
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -251,7 +233,7 @@ struct RawFuncCallQuery {
 }
 
 // sub_1414c8960  name: BSScript::Internal::IFuncCallQuery::`scalar deleting destructor'  // src: FO4_PDB (BSScript::Internal::IFuncCallQuery::`scalar deleting destructor', vtable sim 0.73)
-// IFuncCallQuery scalar deleting dtor: set vtable, conditionally free 0x10-byte object.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__Internal__IFuncCallQuery* BSScript__Internal__IFuncCallQuery::Destruct_1414c8960(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1414c8960);
     *(void**)this = BSScript_Internal_IFuncCallQuery_vftable;
@@ -265,7 +247,7 @@ BSScript__Internal__IFuncCallQuery* BSScript__Internal__IFuncCallQuery::Destruct
 __int64 BSScript__Internal__IFuncCallQuery::PreSave(char* obj /* src: GUESS (low) */) {
     SKD_FN(1414dd760);
     int entryCount = 0;  // src: GUESS (medium)
-    volatile Struct_1414dd760_refCounted* refCounted = 0;  // src: GUESS (medium)
+    volatile BSScript__ObjectTypeInfo* refCounted = 0;  // src: GUESS (medium)
     void* srcList;  // src: GUESS (medium)
     char tmp[16];  // src: GUESS (medium)
     // one BSScrapArray (retail rsp+0x48): {heap, data}, cap at +0x10, size at +0x18
@@ -324,10 +306,10 @@ __int64 BSScript__Internal__IFuncCallQuery::PreSave(char* obj /* src: GUESS (low
     }
     BSScript_Variable_Cleanup(tmp);
     BSFixedString_Release(&srcList);
-    rc = &refCounted->_refCount;
+    rc = (long*)&refCounted->_refCount;
     if (refCounted) {
         // drop our reference; the last owner destroys the object
-        result = (unsigned)_InterlockedExchangeAdd(&refCounted->_refCount, -1);
+        result = (unsigned)_InterlockedExchangeAdd((long*)&refCounted->_refCount, -1);
         if ((int)result == 1) {
             ((BSScript__ObjectTypeInfo*)rc)->Destruct_141491e00();
             operator_delete_sized((void*)rc, 0x38);
@@ -367,8 +349,8 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
         b = tmpInt;
         if (stream->useStreamBuffer && stream->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer(stream, 1)) {
-                Struct_1414dd8f0_s* s = (Struct_1414dd8f0_s*)*(char**)&stream->streamBuffer;  // src: GUESS (medium)
-                *(s->writePosition)++ = b;
+                BSStorageDefs__StreamBuffer* s = stream->streamBuffer;  // src: GUESS (medium)
+                *((*(char **)&s->head))++ = b;
                 wrote = 1;
             } else {
                 wrote = 0;
@@ -398,9 +380,9 @@ bool BSScript__Internal__IFuncCallQuery::SerializeEventMessage(BSMemStorage* str
         if (stream->useStreamBuffer && stream->streamBuffer) {
             if (BSStorage_PrepareStreamBuffer(stream, 4))
                 goto fail;
-            Struct_1414dd8f0_s* s = (Struct_1414dd8f0_s*)*(char**)&stream->streamBuffer;  // src: GUESS (medium)
-            *(unsigned int*)s->writePosition = count;
-            s->writePosition += 4;
+            BSStorageDefs__StreamBuffer* s = stream->streamBuffer;  // src: GUESS (medium)
+            *(unsigned int*)s->head = count;
+            (*(char **)&s->head) += 4;
             ok = true;
         } else {
             if (stream->Write(4, &count))

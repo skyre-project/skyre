@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b7ed40: resolve two operand nodes, optional pre-pass, virtual dispatch, tail call into sub_140c056d0.
 #include "types/hkpProcessCollisionInput.h"
+#include "types/hkpShape.h"
 #include "types/hkpLinkedCollidable.h"
 #include "types/hkpContactMgr.h"
 #include "types/hkpContactMgrFactory.h"
@@ -19,14 +20,6 @@ struct Struct_140b7ed40_unk00_h {
 }
 
 namespace {
-// Struct_140b7ed40_collB: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140b7ed40_collB {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140b7ed40_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7ed40_v8 {
     unsigned char _pad_0[0x2C];
@@ -35,15 +28,6 @@ struct Struct_140b7ed40_v8 {
     unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140b7ed40_v8) == 0xA0, "Struct_140b7ed40_v8 layout");
-}
-
-namespace {
-// Struct_140b7ed40_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7ed40_v9 {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7ed40_v9) == 0x1C, "Struct_140b7ed40_v9 layout");
 }
 
 namespace {
@@ -95,7 +79,7 @@ extern "C" hkpAgentNnEntry* sub_140b7ed40(hkpLinkedCollidable* collA, hkpLinkedC
         entityB->simulationIsland->storageIndex != 0xFFFF) {
         simulationIsland = entityB->simulationIsland;
     }
-    Struct_140b7ed40_v9* unk00 = (Struct_140b7ed40_v9*)(char*)collA->shape;
+    hkpShape* unk00 = collA->shape;
     char* procA = (char*)collA;
     unsigned char transformFlag = 0;
     char* procB = (char*)collB;
@@ -105,10 +89,10 @@ extern "C" hkpAgentNnEntry* sub_140b7ed40(hkpLinkedCollidable* collA, hkpLinkedC
     char shapeBufferB[0x300];
     int swapFlag;
     int agentType;
-    if (unk00->shapeType == 0xF) {
+    if (unk00->type == 0xF) {
         procA = (char*)hkAgentMachine_processTransformedShapes(collA, transformA, shapeBufferA, 4, &transformFlag);
     }
-    if (((Struct_140b7ed40_collB*)(*(char**)collB))->shapeType == 0xF) {
+    if (((hkpShape*)(*(char**)collB))->type == 0xF) {
         procB = (char*)hkAgentMachine_processTransformedShapes(collB, transformB, shapeBufferB, 4, &transformFlag);
     }
     sub_140c055d0(procA, procB, input, &agentType, &swapFlag);

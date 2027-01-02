@@ -4,6 +4,7 @@
 // power-of-two table (>= 8) from the global allocator DAT_143275ae0 (vfunc +0x70, tag 0xC3), rehashes all
 // live nodes into it, frees the old table (vfunc +0x60) and returns the new one.
 #include "types/Struct_140e9ebb0.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140e9e790.h"
 #include "types/GMemoryHeap.h"
 #include <intrin.h>
@@ -36,15 +37,6 @@ struct Struct_140ea2540_tbl_el {
     unsigned char _pad_18[0x10];
 };
 static_assert(sizeof(Struct_140ea2540_tbl_el) == 0x28, "Struct_140ea2540_tbl_el layout");
-}
-
-namespace {
-// Struct_140ea2540_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ea2540_tbl {
-    long long entryCount;                    // 00  src: GUESS (medium)
-    unsigned long long sizeMask;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140ea2540_tbl) == 0x10, "Struct_140ea2540_tbl layout");
 }
 
 namespace {
@@ -90,9 +82,9 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
         roundedSize = 8;
     }
     int tag = 0xC3;
-    Struct_140ea2540_tbl* tbl = (Struct_140ea2540_tbl*)(char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, 0x28 * roundedSize + 0x10, &tag);
-    tbl->entryCount = 0;
-    tbl->sizeMask = roundedSize - 1;
+    GHashSetBase__TableType* tbl = (GHashSetBase__TableType*)(char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, 0x28 * roundedSize + 0x10, &tag);
+    tbl->EntryCount = 0;
+    tbl->SizeMask = roundedSize - 1;
     {
         unsigned long long off = 0;
         unsigned long long n = roundedSize;
@@ -112,8 +104,8 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
             if (((Struct_140ea2540_unk00*)((char*)unk00 + offset))->nextInChain != -2) {
                 unsigned long long h = ((unsigned long long)((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurY * 2) ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->outlineFlags ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurStrength ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurX ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->styleFlags ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->fontSize ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->glyphIndex ^ (((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font >> 6) ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font;
                 GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_CheckExpand((char***)&tbl, pheapAddr);
-                unsigned long long homeSlot = h & tbl->sizeMask;
-                ++*(unsigned long long*)&tbl->entryCount;
+                unsigned long long homeSlot = h & tbl->SizeMask;
+                ++*(unsigned long long*)&tbl->EntryCount;
                 long long unk10 = ((Struct_140ea2540_tbl_el*)tbl)[homeSlot].nextInChain;
                 Struct_140ea2540_e* e = (Struct_140ea2540_e*)((Struct_140ea2540_tbl_el*)tbl)[homeSlot].entry;
                 if (unk10 == -2) {
@@ -123,7 +115,7 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
                 } else {
                     unsigned long long freeSlot = homeSlot;
                     do {
-                        freeSlot = tbl->sizeMask & (freeSlot + 1);
+                        freeSlot = tbl->SizeMask & (freeSlot + 1);
                     } while (((Struct_140ea2540_tbl_el*)tbl)[freeSlot].nextInChain != -2);
                     Struct_140ea2540_p* p = (Struct_140ea2540_p*)((Struct_140ea2540_tbl_el*)tbl)[freeSlot].entry;
                     long long unk18 = e->homeSlot;

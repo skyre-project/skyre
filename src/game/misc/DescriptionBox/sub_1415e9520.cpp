@@ -9,15 +9,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1415e9520_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1415e9520_unk00 {
-    unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1415e9520_unk00) == 0x50, "Struct_1415e9520_unk00 layout");
-}
-
-namespace {
 struct Struct_1415e9520_c;
 }
 namespace {
@@ -62,45 +53,6 @@ struct Struct_1415e9520_img68 {
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_1415e9520_img68) == 0x90, "Struct_1415e9520_img68 layout");
-}
-
-namespace {
-// Struct_1415e9520_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415e9520_self {
-    Struct_1415e9520_unk00* vtbl;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x4];
-    float left;                        // 0C  src: GUESS (low) (field of DescriptionBox)
-    float topEdge;                        // 10  src: GUESS (low)
-    float rightEdge;                        // 14  src: GUESS (low)
-    float bottomEdge;                        // 18  src: GUESS (low)
-    unsigned char _pad_1C[0xC];
-    int slotIndex;  // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x2C];
-    void* bodyText;                        // 58  src: GUESS (medium)
-    void* topImage;                        // 60  src: GUESS (low)
-    void* backgroundImage;                        // 68  src: GUESS (low)
-    void* topFrame;                        // 70  src: GUESS (medium)
-    void* bottomFrame;                        // 78  src: GUESS (medium)
-    void* firstButton;                        // 80  src: GUESS (low)
-    unsigned char _pad_88[0x8];
-    void* secondButton;  // 90  src: GUESS (low)
-    unsigned char _pad_98[0x8];
-    void* tagField;                        // A0  src: GUESS (medium)
-    unsigned int scrollOffset;                 // A8  src: GUESS (medium)
-    unsigned int previousScrollOffset;                 // AC  src: GUESS (medium)
-    unsigned int scrollTo;                 // B0  src: GUESS (low) (field of DescriptionBox)
-    unsigned char scrollEasing[0x8];           // B4  src: GUESS (low)
-    unsigned char scrollElapsed[0x8];           // BC  src: GUESS (low) (field of DescriptionBox)
-    unsigned char scrollStep[0x8];           // C4  src: GUESS (low) (field of DescriptionBox)
-    unsigned char _pad_CC[0x4];
-    unsigned int fadeAlpha;                 // D0  src: GUESS (medium)
-    unsigned int previousFadeAlpha;                 // D4  src: GUESS (medium)
-    unsigned int targetFadeAlpha;                 // D8  src: GUESS (low)
-    unsigned char fadeEasing[0x4];           // DC  src: GUESS (low)
-    unsigned char _pad_E0[0x4];
-    unsigned char brightnessElapsed[0x8];  // E4  src: GUESS (low) (field of DescriptionBox)
-};
-static_assert(sizeof(Struct_1415e9520_self) == 0xF0, "Struct_1415e9520_self layout");
 }
 
 namespace {
@@ -238,91 +190,91 @@ __forceinline void set_img_tex(void* img, void* tex, float def_size) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (high) */, void* parent /* src: GUESS (low) */, int slotIndex /* src: GUESS (low) */, const uint32_t* rect /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_1415e9520(DescriptionBox* self /* src: GUESS (high) */, void* parent /* src: GUESS (low) */, int slotIndex /* src: GUESS (low) */, const uint32_t* rect /* src: GUESS (medium) */) {
     (void)parent;
-    uint32_t oldD0 = self->fadeAlpha;  // src: GUESS (medium) saved old value of 0xD0
-    self->fadeAlpha = 0x3f19999a;
-    self->previousFadeAlpha = oldD0;
-    self->targetFadeAlpha = 0x3f19999a;
-    *(uint64_t*)&self->fadeEasing = 3;
+    uint32_t oldD0 = (*(unsigned int*)&self->brightness);  // src: GUESS (medium) saved old value of 0xD0
+    self->brightness = 0.6f;
+    (*(unsigned int*)&self->brightnessFrom) = oldD0;
+    self->brightnessTo = 0x3f19999a;
+    *(uint64_t*)&self->brightnessCurve = 3;
     (*(uint64_t*)&self->brightnessElapsed) = 0;
 
-    (*(void (**)(char*))(self->vtbl)->unk48)((char*)self);
+    (*(void (**)(char*))&((*(DescriptionBox **)self))->childrenCapacityEnd)((char*)self);
 
     uint32_t rect3 = rect[3];  // src: GUESS (low) rect components, read in reverse order
     uint32_t rect2 = rect[2];  // src: GUESS (low) rect components, read in reverse order
     uint32_t rect1 = rect[1];  // src: GUESS (low) rect components, read in reverse order
     *(uint32_t*)&self->left = rect[0];
-    *(uint32_t*)&self->topEdge = rect1;
-    *(uint32_t*)&self->rightEdge = rect2;
-    *(uint32_t*)&self->bottomEdge = rect3;
-    self->slotIndex = slotIndex;
+    *(uint32_t*)&self->top = rect1;
+    *(uint32_t*)&self->right = rect2;
+    *(uint32_t*)&self->bottom = rect3;
+    self->unk28 = slotIndex;
 
-    uint32_t oldA8 = self->scrollOffset;  // src: GUESS (medium) saved old value of 0xA8
-    self->scrollOffset = 0;
-    self->previousScrollOffset = oldA8;
+    uint32_t oldA8 = (*(unsigned int*)&self->scrollOffset);  // src: GUESS (medium) saved old value of 0xA8
+    self->scrollOffset = 0.0f;
+    (*(unsigned int*)&self->scrollFrom) = oldA8;
     self->scrollTo = 0;
-    (*(uint64_t*)&self->scrollEasing) = 3;
+    (*(uint64_t*)&self->scrollCurve) = 3;
     (*(uint64_t*)&self->scrollElapsed) = 0;
     (*(uint64_t*)&self->scrollStep) = 0x437a0000ULL;
 
-    float bottomEdge = self->bottomEdge;
-    float rightEdge = self->rightEdge;
-    float topEdge = self->topEdge;
+    float bottomEdge = self->bottom;
+    float rightEdge = self->right;
+    float topEdge = self->top;
     float f0c = self->left;
     float f_w = f0c + ((rightEdge - f0c) - kFloat_100);  // src: GUESS (low) width from rect edges
 
-    self->topImage = new UIImage3(((char*)self));
-    self->tagField = new TagFieldObj(((char*)self));
-    self->bodyText = new Obj98(((char*)self), f0c, topEdge, f_w, bottomEdge);
-    self->bottomFrame = new UIImage3(((char*)self));
-    self->topFrame = new UIImage3(((char*)self));
     self->backgroundImage = new UIImage3(((char*)self));
-    self->secondButton = new ObjA8(((char*)self));
-    self->firstButton = new ObjA8(((char*)self));
+    self->tagField = (TagField*)new TagFieldObj(((char*)self));
+    self->markdownText = new Obj98(((char*)self), f0c, topEdge, f_w, bottomEdge);
+    self->topShade = new UIImage3(((char*)self));
+    self->bottomShade = new UIImage3(((char*)self));
+    self->borderImage = new UIImage3(((char*)self));
+    self->upButton = new ObjA8(((char*)self));
+    self->downButton = new ObjA8(((char*)self));
 
     Opaque_1415e9520_tex9* tex9 = (Opaque_1415e9520_tex9*)find_tex(9);
     float def_sz = kFloat_50;
-    set_img_tex(self->backgroundImage, tex9, def_sz);
+    set_img_tex(self->borderImage, tex9, def_sz);
 
-    Struct_1415e9520_img68* img68 = (Struct_1415e9520_img68*)self->backgroundImage;
+    Struct_1415e9520_img68* img68 = (Struct_1415e9520_img68*)self->borderImage;
     img68->isSliced = 1;
-    img68 = (Struct_1415e9520_img68*)self->backgroundImage;
+    img68 = (Struct_1415e9520_img68*)self->borderImage;
     img68->leftBorder = 0x42c80000;
     img68->topBorder = 0x42c80000;
     img68->rightBorder = 0x42c80000;
     img68->bottomBorder = 0x42c80000;
-    img68 = (Struct_1415e9520_img68*)self->backgroundImage;
+    img68 = (Struct_1415e9520_img68*)self->borderImage;
     img68->leftBorderRatio = 0x3eb33333;
     img68->topBorderRatio = 0x3eb33333;
     img68->rightBorderRatio = 0x3eb33333;
     img68->bottomBorderRatio = 0x3eb33333;
 
-    set_img_tex(self->topFrame, find_tex(10), def_sz);
-    set_img_tex(self->bottomFrame, find_tex(10), def_sz);
-    set_img_tex(self->topImage, find_tex(8), def_sz);
+    set_img_tex(self->bottomShade, find_tex(10), def_sz);
+    set_img_tex(self->topShade, find_tex(10), def_sz);
+    set_img_tex(self->backgroundImage, find_tex(8), def_sz);
 
     {
         __m128 r = _mm_sub_ps(_mm_loadu_ps(&self->left), kVec4_Neg10_Neg10_10_10);
-        void* topImage = self->topImage;
+        void* topImage = self->backgroundImage;
         (*(void (**)(void*, __m128*))(*(char**)topImage + 0x40))(topImage, &r);
     }
     {
         __m128 r = _mm_loadu_ps(&self->left);
-        void* backgroundImage = self->backgroundImage;
+        void* backgroundImage = self->borderImage;
         (*(void (**)(void*, __m128*))(*(char**)backgroundImage + 0x40))(backgroundImage, &r);
     }
 
-    UI_Button3_SetText((char*)self->firstButton, str_Empty_19);
+    UI_Button3_SetText((char*)self->downButton, str_Empty_19);
     UIImage3* btn_img1 = new UIImage3(nullptr);
     set_img_tex(btn_img1, find_tex(0x1c), def_sz);
-    UIContainer_SetContent((long long*)self->firstButton, (long long)btn_img1);
+    UIContainer_SetContent((long long*)self->downButton, (long long)btn_img1);
     {
-        void* firstButton = self->firstButton;
+        void* firstButton = self->downButton;
         (*(void (**)(void*, bool))(*(char**)firstButton + 0x30))(firstButton, true);
     }
     {
-        Struct_1415e9520_p80* firstButton = (Struct_1415e9520_p80*)self->firstButton;
+        Struct_1415e9520_p80* firstButton = (Struct_1415e9520_p80*)self->downButton;
         __m128 r = kVec4_0_0_140_50;
         Struct_1415e9520_c* c = firstButton->content;
         if (*(void***)c == vtbl_141b59880) {
@@ -339,20 +291,20 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
         firstCallback.fn = (void*)&ScrollBar_StepForward;
         firstCallback.obj = self;
         firstCallback.self = &firstCallback;
-        UI_Button3_AddCallback((char*)self->firstButton, firstCallback);
+        UI_Button3_AddCallback((char*)self->downButton, firstCallback);
     }
 
-    UI_Button3_SetText((char*)self->secondButton, str_Empty_19);
+    UI_Button3_SetText((char*)self->upButton, str_Empty_19);
     UIImage3* btn_img2 = new UIImage3(nullptr);
     set_img_tex(btn_img2, find_tex(0x1c), def_sz);
-    UIContainer_SetContent((long long*)self->secondButton, (long long)btn_img2);
+    UIContainer_SetContent((long long*)self->upButton, (long long)btn_img2);
     {
-        void* secondButton = self->secondButton;
+        void* secondButton = self->upButton;
         (*(void (**)(void*, bool))(*(char**)secondButton + 0x30))(secondButton, true);
     }
     {
         __m128 r = kVec4_0_50_140_0;
-        Struct_1415e9520_p80* secondButton = (Struct_1415e9520_p80*)self->secondButton;
+        Struct_1415e9520_p80* secondButton = (Struct_1415e9520_p80*)self->upButton;
         Struct_1415e9520_c* c = secondButton->content;
         if (*(void***)c == vtbl_141b59880) {
             c->left = 0;
@@ -368,9 +320,9 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
         secondCallback.fn = (void*)&I_detailsPage_StepToPrevIndex;
         secondCallback.obj = self;
         secondCallback.self = &secondCallback;
-        UI_Button3_AddCallback((char*)self->secondButton, secondCallback);
+        UI_Button3_AddCallback((char*)self->upButton, secondCallback);
     }
 
-    void* secondButton = self->secondButton;
+    void* secondButton = self->upButton;
     return (*(uint64_t (**)(void*, bool))(*(char**)secondButton + 0x28))(secondButton, false);
 }

@@ -1,21 +1,11 @@
 // name: BSPlatform::NameList::CopyTo  // src: GUESS (confidence: medium) (Appends strings from a linked list into a BSTArray<BSString>)
 // Appends strings from a linked list into a BSTArray<BSString>
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <new>
 #include "free_global_block.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1412ceba0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412ceba0_a2 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412ceba0_a2) == 0x18, "Struct_1412ceba0_a2 layout");
-}
 
 namespace {
 // Struct_1412ceba0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -69,7 +59,7 @@ struct HeapAllocFunctor : IAllocatorFunctor {
 };
 }
 
-extern "C" void sub_1412ceba0(char* source /* src: GUESS (medium) */, Struct_1412ceba0_a2* dest /* src: GUESS (medium) */) {
+extern "C" void sub_1412ceba0(char* source /* src: GUESS (medium) */, clib::BSTArray<void>* dest /* src: GUESS (medium) */) {
     if (!source)
         return;
     Struct_1412ceba0_cur* cur = (Struct_1412ceba0_cur*)source;
@@ -84,7 +74,7 @@ extern "C" void sub_1412ceba0(char* source /* src: GUESS (medium) */, Struct_141
         unsigned int idx;
         {
             HeapAllocFunctor fn(((char*)dest));
-            idx = BSTArrayBase_AddUninitialized((unsigned int*)&dest->count, &fn, dest->capacity, 0x10u);
+            idx = BSTArrayBase_AddUninitialized((unsigned int*)&dest->size, &fn, dest->capacity, 0x10u);
         }
 
         BSStr* elem = (BSStr*)(*(char**)dest + 0x10ULL * idx);

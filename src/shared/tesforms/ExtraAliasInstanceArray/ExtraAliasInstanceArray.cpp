@@ -2,6 +2,8 @@
 // Layout: types/ExtraAliasInstanceArray.h
 #include "mem_context.h"
 #include "types/TESObjectREFRDef__IAliasFunctor.h"
+#include "types/BSHandleRefObject.h"
+#include "types/BGSRefAliasInstanceData.h"
 #include "types/NiRefObject.h"
 #include "types/TESPackage.h"
 #include "types/BGSKeywordForm.h"
@@ -21,8 +23,11 @@
 #include "types/TESQuest.h"
 #include <string.h>
 #include <stdint.h>
+#include "hash_map.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
+extern "C" clib::BSTScatterTableBody g_BGSRefAlias_Load_data_5;  // the whole hash map
 
 namespace {
 // Struct_140187920_it: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -90,24 +95,6 @@ struct Struct_140188940_it {
 };
 }
 
-namespace {
-// Struct_1401884a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401884a0_unk08 {
-    unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
-};
-static_assert(sizeof(Struct_1401884a0_unk08) == 0x1C, "Struct_1401884a0_unk08 layout");
-}
-
-namespace {
-// Struct_1401884a0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401884a0_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401884a0_unk20) == 0x10, "Struct_1401884a0_unk20 layout");
-}
-
 // Opaque_140187ab0_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140187ab0_entry;
 
@@ -148,35 +135,6 @@ static_assert(sizeof(Struct_1401879d0_alias) == 0x18, "Struct_1401879d0_alias la
 }
 
 namespace {
-// Struct_1401884a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401884a0_entry {
-    void* quest;                        // 00  src: GUESS (medium)
-    Struct_1401884a0_unk08* alias;      // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401884a0_entry) == 0x10, "Struct_1401884a0_entry layout");
-}
-
-namespace {
-// Struct_1401884a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401884a0_ref {
-    unsigned char _pad_0[0x20];
-    Struct_1401884a0_unk20* handleRefObject;      // 20  src: GUESS (medium)
-    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401884a0_ref) == 0x30, "Struct_1401884a0_ref layout");
-}
-
-namespace {
-// Struct_1401885a0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401885a0_owner {
-    unsigned char _pad_0[0x18];
-    unsigned int aliasID;  // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1401885a0_owner) == 0x20, "Struct_1401885a0_owner layout");
-}
-
-namespace {
 // Struct_1401888b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401888b0_entry {
     unsigned char _pad_0[0x1C];
@@ -196,15 +154,6 @@ struct Struct_1401879d0_list {
     signed char unkDC;  // DC
 };
 static_assert(sizeof(Struct_1401879d0_list) == 0xE0, "Struct_1401879d0_list layout");
-}
-
-namespace {
-// Struct_1401885a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401885a0_entry {
-    unsigned long long quest;           // 00  src: GUESS (medium)
-    Struct_1401885a0_owner* alias;      // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401885a0_entry) == 0x10, "Struct_1401885a0_entry layout");
 }
 
 namespace {
@@ -318,14 +267,6 @@ struct LockRel {
         if (p) BSReadWriteLock_UnlockForRead(p);
     }
 };
-}
-namespace {
-// Struct_1401889d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401889d0_entry {
-    void* quest;                        // 00  src: GUESS (medium)
-    void* alias;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401889d0_entry) == 0x10, "Struct_1401889d0_entry layout");
 }
 namespace {
 // Struct_1401889d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -736,12 +677,12 @@ int ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* replacement /* src: G
     unsigned index = 0;  // src: GUESS (medium)
     if (this->aliases.size) {
         do {
-            Struct_1401884a0_entry* entry = (Struct_1401884a0_entry*)this->aliases.items[index];  // src: GUESS (medium)
+            BGSRefAliasInstanceData* entry = this->aliases.items[index];  // src: GUESS (medium)
             char handleBuf[8];  // src: GUESS (low)
-            unsigned* handle = TESQuest_GetAliasedRef((char*)entry->quest, (unsigned*)handleBuf, entry->alias->unk18);  // src: GUESS (low)
+            unsigned* handle = TESQuest_GetAliasedRef((char*)entry->quest, (unsigned*)handleBuf, entry->alias->aliasID);  // src: GUESS (low)
             char* refOut = 0;  // src: GUESS (low)
             result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &refOut);
-            Struct_1401884a0_ref* ref = (Struct_1401884a0_ref*)refOut;  // src: GUESS (medium)
+            TESObjectREFR* ref = (TESObjectREFR*)refOut;  // src: GUESS (medium)
             if (replacement && refOut != (char*)replacement) {
                 char replBuf[8];  // src: GUESS (low)
                 unsigned* newHandle = replacement->GetHandle((unsigned*)replBuf);  // src: GUESS (low)
@@ -749,9 +690,9 @@ int ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* replacement /* src: G
                 --index;
             }
             if (ref) {
-                long rc = _InterlockedExchangeAdd((volatile long*)&ref->handleRefCount, -1) - 1;
+                long rc = _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1;
                 if ((rc & 0x3FF) == 0)
-                    ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
+                    ((NiRefObject*)&static_cast<BSHandleRefObject&>(*ref))->DeleteThis();
             }
             ++index;
         } while (index < this->aliases.size);
@@ -775,9 +716,9 @@ void ExtraAliasInstanceArray::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (med
         u64 offset = 0;  // src: GUESS (medium)
         unsigned remaining = count;  // src: GUESS (high)
         do {
-            Struct_1401885a0_entry* entry = (Struct_1401885a0_entry*)*(char**)(*entries + offset);  // src: GUESS (low)
-            buf->WriteTag3(entry->quest);
-            Struct_1401885a0_owner* owner = entry->alias;  // src: GUESS (low)
+            BGSRefAliasInstanceData* entry = (BGSRefAliasInstanceData*)*(char**)(*entries + offset);  // src: GUESS (low)
+            buf->WriteTag3((unsigned long long)entry->quest);
+            BGSRefAlias* owner = entry->alias;  // src: GUESS (low)
             unsigned value;  // src: GUESS (low)
             if (owner)
                 value = owner->aliasID;
@@ -803,8 +744,6 @@ bool ExtraAliasInstanceArray::HasKeyWord(BGSKeyword* context /* src: GUESS (low)
     char* key;  // src: GUESS (medium)
     Struct_140188680_bucket* bucket;  // src: GUESS (medium)
     BGSKeywordForm* predicate;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    unsigned long long bucketIdx;  // src: GUESS (medium)
     if (count) {
         cursor = (char**)this->aliases.data;
         end = cursor + count;
@@ -812,17 +751,10 @@ bool ExtraAliasInstanceArray::HasKeyWord(BGSKeyword* context /* src: GUESS (low)
             if (*cursor) {
                 key = ((Struct_140188680_cursor*)(*cursor))->alias;
                 if (key) {
-                    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-                    if (!g_BGSRefAlias_ptr_4) goto L9;
-                    // bucket table of 0x18-byte entries; chains end at the DAT_14209a480 sentinel
-                    bucketIdx = (unsigned long long)(g_BGSRefAlias_int_5 - 1) & hash;
-                    bucket = &((Struct_140188680_bucket*)g_BGSRefAlias_ptr_4)[bucketIdx];
-                    if (!bucket->next) goto L9;
-                    while ((char*)bucket->alias != key) {
-                        bucket = (Struct_140188680_bucket*)bucket->next;
-                        if ((char*)bucket == (char*)g_BGSRefAlias_pScatterEntry_6) goto L9;
-                    }
-                    predicate = (BGSKeywordForm*)bucket->predicate;
+                    void* value;
+                    if (!hash_map::TableOf<uint64_t, void*>(g_BGSRefAlias_Load_data_5).Find((unsigned long long)key, value))
+                        goto L9;
+                    predicate = (BGSKeywordForm*)value;
                     if (predicate) {
                         found = predicate->HasKeyword(context);
                         if (found) break;
@@ -933,7 +865,7 @@ unsigned int ExtraAliasInstanceArray::GetAliasID(TESQuest* key /* src: FO4_PDB *
         void*** it = (void***)this->aliases.data;  // entry array base (src: GUESS (low))
         void*** end = it + count;  // src: GUESS (low)
         for (; it != end; ++it) {
-            Struct_1401889d0_entry* entry = (Struct_1401889d0_entry*)*it;  // src: GUESS (medium)
+            BGSRefAliasInstanceData* entry = (BGSRefAliasInstanceData*)*it;  // src: GUESS (medium)
             if (entry) {
                 if (entry->quest == key) {
                     result = *(unsigned int*)((char*)entry->alias + 0x18);

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db18c0: indexed child lookup with refcounted slot store into a1[1]
 #include "types/GASGlobalContext.h"
+#include "types/GASStringNode.h"
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
@@ -16,32 +17,6 @@ struct Struct_140db18c0_p3 {
 static_assert(sizeof(Struct_140db18c0_p3) == 0x50, "Struct_140db18c0_p3 layout");
 }
 
-namespace {
-// Struct_140db18c0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db18c0_v16 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db18c0_v16) == 0x14, "Struct_140db18c0_v16 layout");
-}
-
-namespace {
-// Struct_140db18c0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db18c0_v9 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db18c0_v9) == 0x14, "Struct_140db18c0_v9 layout");
-}
-
-namespace {
-// Struct_140db18c0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140db18c0_v15 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140db18c0_v15) == 0x14, "Struct_140db18c0_v15 layout");
-}
 struct Obj;
 struct Val;
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
@@ -64,22 +39,22 @@ extern "C" unsigned long long* sub_140db18c0(GASFnCall* fnCall) {
     if (!stringThis)
         unk48 = (char*)0x68;
     GASEnvironment* environment = fnCall->Env;
-    Struct_140db18c0_v15* result = (Struct_140db18c0_v15*)*(long long**)(int64_t*)&environment->StringContext_pContext->Builtins;
-    ++result->refCount;
+    GASStringNode* result = (GASStringNode*)*(long long**)(int64_t*)&environment->StringContext_pContext->Builtins;
+    ++result->RefCount;
     char* indexArg = GASFnCall_Arg(fnCall, 0);
     int innerIndex = GASValue_ToNumber((Val*)indexArg, (char*)fnCall->Env);
     if (innerIndex >= 0 && innerIndex < (int)GASString_GetLength((long long*)unk48)) {
         unsigned int charAt = GASString_GetCharAt(unk48, innerIndex);
-        Struct_140db18c0_v16* joinHandle;
+        GASStringNode* joinHandle;
         long long* joinedText = GASString_AppendChar(&result, &joinHandle, charAt);
-        Struct_140db18c0_v9* newNode = (Struct_140db18c0_v9*)*joinedText;
-        ++newNode->refCount;
+        GASStringNode* newNode = (GASStringNode*)*joinedText;
+        ++newNode->RefCount;
         long long* oldNode = (long long*)result;
-        if (--result->refCount == 0)
+        if (--result->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)oldNode);
         long long* resultNode = (long long*)joinHandle;
-        result = (Struct_140db18c0_v15*)newNode;
-        if (--joinHandle->refCount == 0)
+        result = newNode;
+        if (--joinHandle->RefCount == 0)
             GASStringNode_ReleaseNode((Obj*)resultNode);
     }
     GASValue* rbx = fnCall->Result;
@@ -87,8 +62,8 @@ extern "C" unsigned long long* sub_140db18c0(GASFnCall* fnCall) {
         GASValue_DropRefs(rbx);
     rbx->T = 5;
     rbx->payload = result;
-    ++result->refCount;
-    if (--result->refCount == 0)
+    ++result->RefCount;
+    if (--result->RefCount == 0)
         return (unsigned long long*)((void* (*)(void*))GASStringNode_ReleaseNode)(result);
     return (unsigned long long*)result;
 }

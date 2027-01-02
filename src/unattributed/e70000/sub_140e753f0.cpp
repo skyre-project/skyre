@@ -4,18 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"
+#include "types/GColor.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-
-namespace {
-// Struct_140e753f0_bgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e753f0_bgr {
-    unsigned char blue;                // 00  src: GUESS (low)
-    unsigned char green;                // 01  src: GUESS (low)
-    unsigned char red;                // 02  src: GUESS (medium)
-    unsigned char _pad_3[0x5];
-};
-static_assert(sizeof(Struct_140e753f0_bgr) == 0x8, "Struct_140e753f0_bgr layout");
-}
 
 extern "C" float DAT_141b5bf6c;
 extern "C" double DAT_141839e70;
@@ -24,7 +14,7 @@ extern "C" double DAT_141976ea0;
 extern "C" double qword_141A3FEA0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e753f0(const Struct_140e753f0_bgr* bgr /* src: GUESS (high) */, float* h /* src: GUESS (high) */, float* s /* src: GUESS (high) */, float* i /* src: GUESS (high) */) {
+extern "C" void sub_140e753f0(const GColor* bgr /* src: GUESS (high) */, float* h /* src: GUESS (high) */, float* s /* src: GUESS (high) */, float* i /* src: GUESS (high) */) {
     float scale = kFloat_255;  // src: GUESS (medium)
     float bf = 0.0f;  // src: GUESS (medium)
     float rf = (const uint8_t)bgr->red ? ((float)(const uint8_t)bgr->red / scale) : 0.0f;  // src: GUESS (medium)

@@ -2,6 +2,9 @@
 // Layout: types/BGSProcedureAcquireExecState.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BGSProcedureAcquireExecState.cpp.
 #include "types/NiRefObject.h"
+#include "types/ExtraFactionChanges.h"
+#include "types/_nested.h"
+#include "types/TESActorBase.h"
 #include "types/TESNPC.h"
 #include "types/TESForm.h"
 #include "types/TESObjectREFR.h"
@@ -14,31 +17,6 @@
 #include "types/Actor.h"
 #include "types/BGSPackageDataObjectList.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14045e340_factions_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14045e340_factions_data_el {
-    unsigned char unk00[0x10];  // 00
-};
-}
-
-namespace {
-// Struct_14045e340_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14045e340_v17 {
-    unsigned char _pad_0[0x70];
-    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14045e340_v17) == 0x78, "Struct_14045e340_v17 layout");
-}
-
-namespace {
-// Struct_14045e340_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14045e340_v18 {
-    unsigned char _pad_0[0x10];
-    unsigned char factionChanges[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14045e340_v18) == 0x18, "Struct_14045e340_v18 layout");
-}
 
 namespace {
 // Struct_14045e340_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -165,8 +143,8 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
                     if (!owner) {
                         finish = true;
                     } else {
-                        Struct_14045e340_v17* actorBase = (Struct_14045e340_v17*)actor->data.objectReference;
-                        Struct_14045e340_v18* factionChanges = (Struct_14045e340_v18*)ExtraDataList_GetFactionChangesExtra((char*)&actor->extraList);
+                        TESActorBase* actorBase = (TESActorBase*)actor->data.objectReference;
+                        ExtraFactionChanges* factionChanges = (ExtraFactionChanges*)ExtraDataList_GetFactionChangesExtra((char*)&actor->extraList);
                         SmallArr arr;
                         arr.cap = 0x80000000u;
                         BSTArrayBase_ctor(&arr.size);
@@ -190,7 +168,7 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
                                 char* base = ((TESNPC*)owner)->factions.size ? ((char*)((TESNPC*)owner)->factions.data) : nullptr;
                                 for (;;) {
                                     unsigned c = ((TESNPC*)owner)->factions.size;
-                                    char* end = c ? (char*)&((Struct_14045e340_factions_data_el*)(((TESNPC*)owner)->factions.data))[c] : nullptr;
+                                    char* end = c ? (char*)&((clib::FACTION_RANK*)(((TESNPC*)owner)->factions.data))[c] : nullptr;
                                     if (base == end) break;
                                     valid = (TESReactionForm_GetFactionCombatRelation((char*)*it + 0x30, *(void**)base) - 2) > 1;  // src: GUESS (low)
                                     base += 0x10;

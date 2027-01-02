@@ -16,7 +16,7 @@ extern "C" char DAT_1418520f8[];
 extern "C" void sub_1415a743c_v(void* p, int n) throw(...);
 
 // sub_1403158d0  name: ConcreteObjectFormFactory<BGSAcousticSpace,16,64,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_1403158d0: ConcreteFormFactory<BGSAcousticSpace,16> dtor thunk; sets vptrs, base-release, optional sized free (flag bit 0).
+// sub_1403158d0: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSAcousticSpace(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403158d0);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<16, ConcreteFormFactory_BGSAcousticSpace_16_vftable>*)this)->DeletingDestructor(flags);
@@ -60,14 +60,14 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundDescr
 }
 
 // sub_14032ae80  name: ConcreteObjectFormFactory<BGSSoundOutput,131,98,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// sub_14032ae80: ctor setting ConcreteFormFactory<BGSSoundOutput,131> then IFormFactory vtable; optional sized free (flags&1).
+// sub_14032ae80: Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSSoundOutput(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14032ae80);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<131, ConcreteFormFactory_BGSSoundOutput_131_vftable>*)this)->DeletingDestructor(flags);
 }
 
 // sub_140388560  name: ConcreteObjectFormFactory<TESSound,15,23,8>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IFormFactory; 67 of 67 other sourced functions in this slot have the name)
-// Scalar-deleting-style teardown of ConcreteFormFactory<TESSound,15>: resets vptrs, calls sub_1401e2e40(15), and frees via sub_1415a743c(this,0x10) when bit0 of the flag is set.
+// Destroys the form factory; the caller's flag says whether its memory is freed too.
 ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESSound(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140388560);
     return (ConcreteObjectFormFactory*)((form_factory::Factory<15, ConcreteFormFactory_TESSound_15_vftable>*)this)->DeletingDestructor(flags);

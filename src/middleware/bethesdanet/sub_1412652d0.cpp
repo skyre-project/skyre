@@ -12,7 +12,7 @@ struct Struct_1412652d0_p {
 static_assert(sizeof(Struct_1412652d0_p) == 0x10, "Struct_1412652d0_p layout");
 }
 
-extern "C" __int64 sub_1412652d0(__int64 rangeStart /* src: GUESS (medium) */, __int64 rangeEnd /* src: GUESS (medium) */) {
+extern "C" void sub_1412652d0(__int64 rangeStart /* src: GUESS (medium) */, __int64 rangeEnd /* src: GUESS (medium) */) {
     __int64 result = 0;
     if (rangeStart != rangeEnd) {
         Struct_1412652d0_p* p = (Struct_1412652d0_p*)rangeStart;
@@ -30,5 +30,4 @@ extern "C" __int64 sub_1412652d0(__int64 rangeStart /* src: GUESS (medium) */, _
             ++p;
         } while ((char*)p != (char*)rangeEnd);
     }
-    return result;
 }

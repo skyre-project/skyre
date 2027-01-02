@@ -14,15 +14,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_1402143a0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402143a0_unk40 {
-    unsigned char _pad_0[0x14];
-    int unk14;  // 14
-};
-static_assert(sizeof(Struct_1402143a0_unk40) == 0x18, "Struct_1402143a0_unk40 layout");
-}
-
-namespace {
 // Struct_1402143a0_u: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402143a0_u {
     unsigned char _pad_0[0x10];
@@ -80,7 +71,7 @@ struct Struct_1402143a0_extra {
     unsigned char _pad_0[0x20];
     long long handleRef;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x18];
-    Struct_1402143a0_unk40* baseObject;  // 40  src: GUESS (medium)
+    TESObject* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402143a0_extra) == 0x48, "Struct_1402143a0_extra layout");
 }
@@ -277,18 +268,18 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
     extra = base->ownerRef;
     if (extra) {
         _InterlockedIncrement((volatile long*)((long long)extra + 0x28));
-        TESObject* markerObj = (TESObject*)extra->baseObject;
+        TESObject* markerObj = extra->baseObject;
         if (!markerObj || !markerObj->IsMarker()) {
             ++*stats;
             if (TESObjectREFR_HasTimeControllers(node)) {
                 ++stats[2];
                 Struct_1402143a0_v21* listHead = (Struct_1402143a0_v21*)&g_TESForm_InitializeWithItems_data;
                 int* probeNode = &g_TESForm_InitializeWithItems_data;
-                while (*probeNode != extra->baseObject->unk14) {
+                while (*probeNode != extra->baseObject->formID) {
                     probeNode = *(int**)((long long*)probeNode + 1);
                     if (!probeNode) {
                         ++stats[3];
-                        int key = extra->baseObject->unk14;
+                        int key = extra->baseObject->formID;
                         if (key) {
                             for (Struct_1402143a0_j* j = (Struct_1402143a0_j*)g_pListNode; j; j = j->next)
                                 listHead = (Struct_1402143a0_v21*)j;
@@ -310,7 +301,7 @@ extern "C" int sub_1402143a0(Struct_140214180* ctx /* src: GUESS (low) */, long 
                 }
                 flagged = 0;
             }
-            TESObject* ent = (TESObject*)extra->baseObject;
+            TESObject* ent = extra->baseObject;
             if ((unsigned char)(ent->formType - 0x2B) <= 1u) {
                 ++stats[1];
                 flagged = 1;

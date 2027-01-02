@@ -28,15 +28,6 @@ struct Struct_1414dd140_arrayPtr {
 };
 }
 namespace {
-// Struct_1414dd140_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414dd140_src {
-    unsigned char _pad_0[0x8];
-    unsigned short paramCount;               // 08  src: GUESS (medium)
-    unsigned short totalEntryCount;               // 0A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1414dd140_src) == 0xC, "Struct_1414dd140_src layout");
-}
-namespace {
 // BSScript__Internal__VDescTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::Internal::VDescTable at the same offsets
 }
@@ -87,8 +78,8 @@ void BSScript__Internal__VDescTable::RemoveTable() {
 // Releases the array held by *dst (if any), moves the 16-byte handle from src into dst, and clears src.
 long long BSScript__Internal__VDescTable::Adopt(void* src__p) {
     SKD_FN(1414dd140);
-    BSScript__Internal__VDescTable* dst /* src: GUESS (medium) */ = (BSScript__Internal__VDescTable*)this;
-    Struct_1414dd140_src* src /* src: GUESS (medium) */ = (Struct_1414dd140_src*)src__p;
+    BSScript__Internal__VDescTable* dst /* src: GUESS (medium) */ = this;
+    BSScript__Internal__VDescTable* src /* src: GUESS (medium) */ = (BSScript__Internal__VDescTable*)src__p;
     long long arrayPtr = (long long)dst->entries;  // src: GUESS (medium)
     if (arrayPtr) {
         long long* arrayHeader = (long long*)(arrayPtr - 8);  // src: GUESS (medium)  element count stored 8 bytes before data

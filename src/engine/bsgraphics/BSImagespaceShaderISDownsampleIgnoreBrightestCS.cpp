@@ -40,7 +40,7 @@ BSImagespaceShaderISDownsampleIgnoreBrightestCS* BSImagespaceShaderISDownsampleI
 }
 
 // sub_141508a10  name: BSImagespaceShaderISDownsampleIgnoreBrightestCS::~BSImagespaceShaderISDownsampleIgnoreBrightestCS  // src: GUESS (confidence: medium) (calls base dtor sub_1415647f0, optional sized free)
-// sub_141508a10: calls sub_1415647f0(this); if (flag & 1) sub_1415a743c(this, 0x1a8); returns this.
+// sub_141508a10: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISDownsampleIgnoreBrightestCS* BSImagespaceShaderISDownsampleIgnoreBrightestCS::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
     SKD_FN(141508a10);
     this->Destruct_1415647f0();

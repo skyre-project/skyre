@@ -1,6 +1,7 @@
 // NavMeshArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NavMeshArray.h
 #include "types/NavMeshArray.h"
+#include "types/NavMesh.h"
 #include "types/_nested.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "polymorphic_object.h"
@@ -9,14 +10,6 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/GarbageCollector.h"
-namespace {
-// Struct_1402d46a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d46a0_entry {
-    unsigned char _pad_0[0x30];
-    int _refCount;  // 30  src: GUESS (low) (field of NavMesh)
-};
-static_assert(sizeof(Struct_1402d46a0_entry) == 0x34, "Struct_1402d46a0_entry layout");
-}
 extern "C" char DAT_1431ecc68[];
 extern "C" void BSReadWriteLock_LockForRead(void* lk);
 extern "C" void BSReadWriteLock_UnlockForRead(void* lk);
@@ -73,8 +66,6 @@ struct LockGuard {
 };
 }
 // sub_1404c2510: forwards (a1,a2,a3) to sub_1404c2530 with &local as 4th arg.
-namespace {
-}
 extern "C" long long NavMeshArray_FindClosestNavmeshAndTriangleForPoint(long long, long long, long long, void*);
 namespace {
 // Struct_1402d3f60_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -154,7 +145,7 @@ void** NavMeshArray::GetNavMeshByIndex(void** out /* src: GUESS (high) */, unsig
         *out = 0;
         return out;
     }
-    Struct_1402d46a0_entry* entry = (Struct_1402d46a0_entry*)((char**)self->data)[idx];  // src: GUESS (medium) array element at idx
+    NavMesh* entry = (NavMesh*)((char**)self->data)[idx];  // src: GUESS (medium) array element at idx
     *out = entry;
     if (entry) _InterlockedIncrement((volatile long*)&entry->_refCount);  // add-ref under lock
     return out;

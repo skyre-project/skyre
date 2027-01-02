@@ -2,27 +2,11 @@
 // Layout: types/NiObjectNET.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with NiObjectNET.cpp.
 #include "types/NiRefObject.h"
+#include "types/_nested.h"
 #include "types/NiObjectNET.h"
 #include "mem_tag_ref_rwlock_spin_guards.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140eeb6d0_slots: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140eeb6d0_slots {
-    long long currentEntry;                    // 00  src: GUESS (low)
-    long long nextEntry;                    // 08  src: GUESS (low)
-};
-}
-
-namespace {
-// Struct_140eeb6d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eeb6d0_item {
-    void* unk00;                        // 00
-    int _refCount;                          // 08  src: GUESS (low) (field of NiRefObject)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140eeb6d0_item) == 0x10, "Struct_140eeb6d0_item layout");
-}
 extern "C" char DAT_14331c618[];
 namespace {
 struct Lk {
@@ -39,16 +23,16 @@ void NiObjectNET::RemoveExtraDataAt(unsigned short index /* src: GUESS (high) */
     SKD_FN(140eeb6d0);
     Lk lk(ExtraDataLock);
     if (index < this->extraDataSize) {
-        Struct_140eeb6d0_item* item = (Struct_140eeb6d0_item*)((char**)this->extra)[(unsigned long long)index];  // src: GUESS (medium)
+        NiRefObject* item = (NiRefObject*)((char**)this->extra)[(unsigned long long)index];  // src: GUESS (medium)
         if (item != nullptr) {
             // drop one reference; delete through the vtable when it was the last
-            if (_InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) == 1) ((NiRefObject*)item)->DeleteThis();
+            if (_InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) == 1) item->DeleteThis();
         }
         unsigned short count = this->extraDataSize;  // src: GUESS (medium)
         if ((int)(unsigned)index < (int)(count - 1)) {
             do {
                 char* slots = (char*)this->extra;  // src: GUESS (medium)
-                ((Struct_140eeb6d0_slots*)(&((unsigned long long*)slots)[(unsigned long long)index]))->currentEntry = ((Struct_140eeb6d0_slots*)(&((unsigned long long*)slots)[(unsigned long long)index]))->nextEntry;
+                ((clib::BSSimpleList<void *>*)(&((unsigned long long*)slots)[(unsigned long long)index]))->item = (void *)(long long)((clib::BSSimpleList<void *>*)(&((unsigned long long*)slots)[(unsigned long long)index]))->next;
                 index = index + 1;
                 count = this->extraDataSize;
             } while ((int)(unsigned)index < (int)(count - 1));

@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/BSStorage.h"
+#include "types/BSStorageDefs__StreamBuffer.h"
 
 namespace {
 // Struct_1409e5250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,15 +24,6 @@ struct Struct_1409e5250_writePtr;
 
 // Opaque_1409e5250_userData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409e5250_userData;
-
-namespace {
-// Struct_1409e5250_sink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e5250_sink {
-    unsigned char _pad_0[0x10];
-    Struct_1409e5250_writePtr* writePtr;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1409e5250_sink) == 0x18, "Struct_1409e5250_sink layout");
-}
 
 struct Stream;
 
@@ -78,10 +70,10 @@ extern "C" __int64 sub_1409e5250(Struct_1409e5250_self* self /* src: GUESS (high
     if (((char*)stream)[0x18] && stream->streamBuffer) {
         result = BSStorage_PrepareStreamBuffer(stream, 4);
         if (!result) {
-            Struct_1409e5250_sink* sink = (Struct_1409e5250_sink*)stream->streamBuffer;  // src: GUESS (medium)
-            char* writePtr = (char*)sink->writePtr;  // src: GUESS (medium)
+            BSStorageDefs__StreamBuffer* sink = stream->streamBuffer;  // src: GUESS (medium)
+            char* writePtr = (char*)sink->head;  // src: GUESS (medium)
             *(unsigned*)writePtr = value;
-            *(char**)&sink->writePtr = writePtr + 4;
+            *(char**)&sink->head = writePtr + 4;
         }
     } else {
         result = (*(int (**)(char*, unsigned long long, unsigned*))(*(char**)stream + 0x28))((char*)stream, 4, &value);

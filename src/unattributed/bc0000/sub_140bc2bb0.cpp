@@ -1,6 +1,7 @@
 // name: BSAnimationGraphManager::RemoveDependentManagerHelper<BSScrapArrayAllocator>  // src: FO4_PDB (??$RemoveDependentManagerHelper@VBSScrapArrayAllocator@@@BSAnimationGraphManager@@AEAA_NAEBV?$BSTSmartPointer@VBSAnimationGraphManager@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTArray@V?$BSTSmartPointer@VBSAnimationGraphChannel@@UBSTSmartPointerIntrusiveRefCount@@@@VBSScrapArrayAllocator@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 19.4, 7.2 above the next one)
 // sub_140bc2bb0: find matching entry, release its refs, rebuild scrap array, release guards.
 #include "types/Struct_140bc2bb0.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/BSAnimationGraphManager.h"
 #include <windows.h>
@@ -8,16 +9,6 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140bc2bb0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bc2bb0_ref {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140bc2bb0_ref) == 0x10, "Struct_140bc2bb0_ref layout");
-}
 
 // Opaque_140bc2bb0_guardA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc2bb0_guardA;
@@ -76,7 +67,7 @@ extern "C" unsigned char sub_140bc2bb0(BSAnimationGraphManager* self /* src: GUE
     unsigned int remaining;  // src: GUESS (medium) (copy of scrapCount for the release loop)
     void** cur;  // src: GUESS (medium) (walks the scrap ref array)
     u64 left;  // src: GUESS (medium) (loop counter for release loop)
-    Struct_140bc2bb0_ref* ref;  // src: GUESS (medium) (current refcounted entry)
+    CountedObject* ref;  // src: GUESS (medium) (current refcounted entry)
 
     BSAutoLock_BSSpinLock_ctor(&guardA, &self->dependentManagerLock);
 
@@ -123,9 +114,9 @@ extern "C" unsigned char sub_140bc2bb0(BSAnimationGraphManager* self /* src: GUE
                 if (remaining) {
                     left = remaining;
                     do {
-                        ref = (Struct_140bc2bb0_ref*)*cur;
+                        ref = (CountedObject*)*cur;
                         if (*cur && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1) {
-                            void** vt = (void**)ref->unk00;  // src: GUESS (high) (vtable of refcounted entry)
+                            void** vt = (void**)ref->vtable;  // src: GUESS (high) (vtable of refcounted entry)
                             ((PolymorphicObject*)ref)->DeletingDtor(1);
                         }
                         ++cur;

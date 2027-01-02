@@ -4,28 +4,35 @@
 #include <stdint.h>
 
 namespace {
-// Struct_1412c27f0_rc: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412c27f0_rc {
+// Struct_1412c27f0_rep: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c27f0_rep {
     unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;  // 08  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1412c27f0_rc) == 0x10, "Struct_1412c27f0_rc layout");
+static_assert(sizeof(Struct_1412c27f0_rep) == 0xC, "Struct_1412c27f0_rep layout");
 }
 
-// Opaque_1412c27f0_rc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412c27f0_rc;
+namespace {
+// Struct_1412c27f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+struct Struct_1412c27f0_self {
+    unsigned char _pad_0[0x8];
+    void* sharedObject;                        // 08  src: GUESS (low)
+    void* rep;                        // 10  src: GUESS (low)
+};
+static_assert(sizeof(Struct_1412c27f0_self) == 0x18, "Struct_1412c27f0_self layout");
+}
 
 extern "C" char vtbl_141ade9e8[];
 
-extern "C" void** sub_1412c27f0(void** src, void** dst) {
+extern "C" void* sub_1412c27f0(Struct_1412c27f0_self* self, void** dst) {
     dst[0] = vtbl_141ade9e8;
     dst[1] = 0;
     dst[2] = 0;
-    _ReadWriteBarrier();
-    Opaque_1412c27f0_rc* rc = (Opaque_1412c27f0_rc*)src[2];
-    if (rc)
-        _InterlockedIncrement((volatile long*)((Struct_1412c27f0_rc*)rc)->refCount);
-    dst[1] = src[1];
-    dst[2] = src[2];
+    Struct_1412c27f0_rep* rep = (Struct_1412c27f0_rep*)self->rep;
+    if (rep) {
+        _InterlockedIncrement((volatile long*)&rep->refCount);
+    }
+    dst[1] = self->sharedObject;
+    dst[2] = self->rep;
     return dst;
 }

@@ -52,25 +52,25 @@ void NiUVData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     NiStreamSaveBinary(*ctx, this->numUOffsetKeys);
     if (this->numUOffsetKeys) {
         NiStreamSaveBinary(*ctx, this->uOffsetType);
-        ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->uOffsetType](ctx, this->uOffsetKeys, this->numUOffsetKeys);
+        ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->uOffsetType](ctx, (void *)this->uOffsetKeys, this->numUOffsetKeys);
     }
 
     NiStreamSaveBinary(*ctx, this->numVOffsetKeys);
     if (this->numVOffsetKeys) {
         NiStreamSaveBinary(*ctx, this->vOffsetType);
-        ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->vOffsetType](ctx, this->vOffsetKeys, this->numVOffsetKeys);
+        ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->vOffsetType](ctx, (void *)this->vOffsetKeys, this->numVOffsetKeys);
     }
 
     NiStreamSaveBinary(*ctx, this->numUTilingKeys);
     if (this->numUTilingKeys) {
         NiStreamSaveBinary(*ctx, this->uTilingType);
-        ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->uTilingType](ctx, this->uTilingKeys, this->numUTilingKeys);
+        ((void (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->uTilingType](ctx, (void *)this->uTilingKeys, this->numUTilingKeys);
     }
 
     NiStreamSaveBinary(*ctx, this->numVTilingKeys);
     if (this->numVTilingKeys) {
         NiStreamSaveBinary(*ctx, this->vTilingType);
-        return (void)(((int (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->vTilingType](ctx, this->vTilingKeys, this->numVTilingKeys));
+        return (void)(((int (**)(void*, void*, unsigned))NiAnimationKey_ms_saves)[this->vTilingType](ctx, (void *)this->vTilingKeys, this->numVTilingKeys));
     }
     return;
 }

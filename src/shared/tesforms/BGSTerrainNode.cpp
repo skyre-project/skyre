@@ -2,6 +2,8 @@
 // Layout: types/BGSTerrainNode.h
 #include "mem_context.h"
 #include "types/Struct_140519810.h"
+#include "types/NiAVObject.h"
+#include "types/BSGeometry.h"
 #include "types/Struct_140519350.h"
 #include "types/BGSTerrainManager.h"
 #include "types/BGSTerrainNode.h"
@@ -38,14 +40,9 @@
 #include "types/Struct_14051cfc0.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "bs_read_write_lock.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140518ad0_childBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140518ad0_childBase_el {
-    unsigned char childNode[0x50];  // 00  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140517da0_unk08: the fields this code uses; src: SHAPE (4 accesses, class not known)
@@ -115,14 +112,6 @@ struct Struct_140519350_objB {
 static_assert(sizeof(Struct_140519350_objB) == 0x10, "Struct_140519350_objB layout");
 }
 
-namespace {
-// Struct_140519350_linkC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140519350_linkC {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140519350_linkC) == 0xF8, "Struct_140519350_linkC layout");
-}
 extern "C" unsigned int DAT_143203584;
 extern "C" unsigned int DAT_143203588;
 extern "C" void BGSTerrainChunk_Attach(char* node /* src: GUESS (low) */);  // 1405111e0
@@ -131,16 +120,6 @@ extern "C" void BGSTerrainChunk_Hide(char* node /* src: GUESS (low) */);  // 140
 extern "C" int BGSBtrDB_Demand(char* slotPtr /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, unsigned int slotIdx /* src: GUESS (low) */, unsigned short param48 /* src: GUESS (low) */, unsigned short param4A /* src: GUESS (low) */);  // 140510a10
 extern "C" int BGSBtoDB_Demand(char* slotPtr /* src: GUESS (low) */, char* owner /* src: GUESS (low) */, unsigned int slotIdx /* src: GUESS (low) */, unsigned short param48 /* src: GUESS (low) */, unsigned short param4A /* src: GUESS (low) */);  // 140504f90
 extern "C" void BGSDistantObjectBlock_Attach(char* block /* src: GUESS (low) */);  // 140505710
-namespace {
-// Struct_140517aa0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140517aa0_unk00 {
-    unsigned char _pad_0[0x28];
-    int segmentedBlockLevel;  // 28  src: GUESS (low) (field of BGSTerrainManager)
-    unsigned char _pad_2C[0x74];
-    unsigned char lockedLOD[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSTerrainManager)
-};
-static_assert(sizeof(Struct_140517aa0_unk00) == 0xA8, "Struct_140517aa0_unk00 layout");
-}
 extern "C" TES* DAT_1432303b8;
 extern "C" unsigned int DAT_14320358c;
 extern "C" unsigned int DAT_143203590;
@@ -153,27 +132,7 @@ extern "C" char BGSTerrainNode_CheckNodeVisible(char* self, TESObjectCELL* cell,
 extern "C" void QueuedHandleSmartPtr_Assign_1a180(void* dstSlot, void* srcSlot);  // 14051a180
 // QueuedHandleSmartPtr_Assign_14051a180
 extern "C" void BGSTerrainNode_Update(Struct_140517800* self, NiPoint3* aViewPos, TESObjectCELL* apCurrentCell, unsigned int aeUpdateWhat);  // 140517aa0
-namespace {
-// Struct_140517da0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140517da0_unk00 {
-    unsigned char _pad_0[0x20];
-    unsigned int waterLODLevel;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140517da0_unk00) == 0x24, "Struct_140517da0_unk00 layout");
-}
-namespace {
-struct Struct_140517da0_childSibling;
-}
 // BGSTerrainChunk in sub_140517da0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-namespace {
-// Struct_140517da0_childSibling: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140517da0_childSibling {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (medium)
-    unsigned char _pad_F5[0x3];
-};
-static_assert(sizeof(Struct_140517da0_childSibling) == 0xF8, "Struct_140517da0_childSibling layout");
-}
 extern "C" float DAT_141b5be14;
 extern "C" unsigned char DAT_143203340;
 extern "C" char* DAT_143203350;
@@ -273,14 +232,6 @@ static_assert(sizeof(Struct_140518ad0_self) == 0x48, "Struct_140518ad0_self layo
 extern "C" bool BGSTerrainNode_GetPointIsInNode(char* self, float* point);  // 140518a30
 extern "C" long long BGSTerrainNode_GetChunkForPoint(Struct_140518ad0_self* self, float* aPoint, unsigned char abMapChunk);
 namespace {
-// Struct_140518bb0_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140518bb0_vtable {
-    unsigned char _pad_0[0x2C];
-    unsigned int treeLODLevel;  // 2C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140518bb0_vtable) == 0x30, "Struct_140518bb0_vtable layout");
-}
-namespace {
 // Struct_140518bb0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140518bb0_unk18 {
     unsigned char _pad_0[0x28];
@@ -312,32 +263,6 @@ extern "C" void sub_140ff6850(char* a);
 extern "C" BSDistantObjectLargeRefExtraData* BSSubIndexTriShape_GetDistantObjectLargeRefExtraData(char* self);  // 140ff6da0
 extern "C" unsigned int DAT_1431df4d0[];
 extern "C" __declspec(thread) unsigned char tls_saveLoad;
-namespace {
-struct ReadLockGuard {
-    unsigned int* lock;
-    __forceinline ReadLockGuard(unsigned int* l) : lock(l) {
-        BSReadWriteLock_LockForRead(l);
-    }
-    __forceinline ~ReadLockGuard() {
-        BSReadWriteLock_UnlockForRead(lock);
-    }
-};
-
-struct ScatterEntry {
-    unsigned int key;
-    unsigned int pad;
-    void* val;
-    ScatterEntry* next;
-};
-}
-namespace {
-// Struct_140519530_unk08_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140519530_unk08_2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140519530_unk08_2) == 0xF8, "Struct_140519530_unk08_2 layout");
-}
 namespace {
 // Struct_140519530_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140519530_unk00 {
@@ -414,15 +339,6 @@ struct Struct_1405196a0_node {
 };
 static_assert(sizeof(Struct_1405196a0_node) == 0x10, "Struct_1405196a0_node layout");
 }
-namespace {
-// Struct_1405196a0_typeInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405196a0_typeInfo {
-    unsigned char _pad_0[0x20];
-    unsigned int minLevel;  // 20  src: GUESS (low) (field of BGSTerrainManager)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1405196a0_typeInfo) == 0x28, "Struct_1405196a0_typeInfo layout");
-}
 extern "C" long long BGSTerrainNode_LoadMapData(Struct_140510210* record /* src: GUESS (medium) */);  // 1405196a0
 namespace {
 // Struct_140519810_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -433,23 +349,12 @@ struct Struct_140519810_unk00 {
 static_assert(sizeof(Struct_140519810_unk00) == 0x30, "Struct_140519810_unk00 layout");
 }
 namespace {
-struct Struct_140519810_slot2Data;
-}
-namespace {
 // Struct_140519810_slot2Target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140519810_slot2Target {
     unsigned char _pad_0[0x8];
-    Struct_140519810_slot2Data* node;  // 08  src: GUESS (low)
+    NiAVObject* node;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140519810_slot2Target) == 0x10, "Struct_140519810_slot2Target layout");
-}
-namespace {
-// Struct_140519810_slot2Data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140519810_slot2Data {
-    unsigned char _pad_0[0xF4];
-    unsigned int flags;  // F4  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140519810_slot2Data) == 0xF8, "Struct_140519810_slot2Data layout");
 }
 namespace {
 // Struct_140519810_slot3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -468,26 +373,6 @@ struct Struct_1405175a0_children {
     unsigned char farYChild[0x50];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char farXChild[0x50];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char farCornerChild[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-}
-namespace {
-// Struct_1405175a0_leaf_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405175a0_leaf_array {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1405175a0_own: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1405175a0_own {
-    unsigned char _pad_0[0x1C];
-    unsigned int maxLevel;                 // 1C  src: GUESS (low) (field of BGSTerrainManager)
-    unsigned int minLevel;                 // 20  src: GUESS (low) (field of BGSTerrainManager)
-    unsigned char _pad_24[0xA4];
-    unsigned int nodeCount;  // C8  // src: FO4_PDB (confidence: medium) (BGSTerrainManager::uiNodeCount)
-    unsigned char _pad_CC[0x4];
 };
 }
 struct IAllocatorFunctor;
@@ -548,7 +433,7 @@ __forceinline char ReleaseHandle(Struct_140518070* obj /* src: GUESS (medium) */
                 return 1;
         }
     }
-    return fn((char*)mgr->unk1F8, (char*)obj, (unsigned)mgr->unk228 + 1);
+    return fn((char*)mgr->unk1F8, (char*)obj, mgr->unk228 + 1);
 }
 }
 namespace {
@@ -586,16 +471,6 @@ struct Struct_140518d40_cacheRoot {
     void* unk80;  // 80
 };
 static_assert(sizeof(Struct_140518d40_cacheRoot) == 0x88, "Struct_140518d40_cacheRoot layout");
-}
-namespace {
-// Struct_140518d40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140518d40_entry {
-    unsigned int key;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* cacheEntry;                        // 08  src: GUESS (low)
-    void* next;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140518d40_entry) == 0x18, "Struct_140518d40_entry layout");
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
@@ -686,7 +561,7 @@ long long BGSTerrainNode::Update() {
         Struct_140519350_objB* objB = (Struct_140519350_objB*)this->mapBlockHandle.unk00;  // src: GUESS (medium)
         if (objB && (((objB->stateRefCount & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0)) {
             BGSDistantObjectBlock_Attach(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->content);
-            Struct_140519350_linkC* linkC = (Struct_140519350_linkC*)*(char**)(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->content + 8);  // src: GUESS (medium)
+            NiAVObject* linkC = (NiAVObject*)*(char**)(((Struct_140519350_unk00*)this->mapBlockHandle.unk00)->content + 8);  // src: GUESS (medium)
             linkC->flags &= ~1u;
         }
     }
@@ -710,22 +585,21 @@ long long BGSTerrainNode::Update() {
 // sub_140517aa0: quadtree node bounds test, residency update, and recursive traversal
 void BGSTerrainNode::Update(NiPoint3* aViewPos /* src: FO4_PDB */ /* name src: FO4_PDB */, TESObjectCELL* apCurrentCell /* name src: FO4_PDB */, unsigned int aeUpdateWhat /* name src: FO4_PDB */) {
     SKD_FN(140517aa0);
-    Struct_140517800* self /* src: GUESS (medium) */ = (Struct_140517800*)this;
-    Struct_14050aab0* owner = (Struct_14050aab0*)self->manager;  // src: GUESS (low)
+    Struct_14050aab0* owner = (Struct_14050aab0*)this->manager;  // src: GUESS (low)
     if (owner->unk00 != 0)
         return;
 
-    unsigned int flags = self->nodeState;
+    unsigned int flags = this->nodeState;
     int span = (flags >> 0x15) & 0x3FC;  // src: GUESS (medium)
 
     TES* camera = g_tes;  // src: GUESS (medium)
     unsigned int range1 = g_BGSTerrainNode_int_3;  // src: GUESS (medium)
     int minX1 = camera->currentGridX - (int)(range1 >> 1);  // src: GUESS (low)
     int minY1 = camera->currentGridY - (int)(range1 >> 1);  // src: GUESS (low)
-    int nodeX = self->baseCellX;  // src: GUESS (medium)
+    int nodeX = this->baseCellX;  // src: GUESS (medium)
 
     if ((int)(range1 + minX1) >= nodeX && minX1 <= nodeX + span) {
-        int nodeY = self->baseCellY;  // src: GUESS (medium)
+        int nodeY = this->baseCellY;  // src: GUESS (medium)
         if ((int)(range1 + minY1) >= nodeY && minY1 <= nodeY + span) {
             flags |= 0x4000u;
             goto set_flag1;
@@ -734,7 +608,7 @@ void BGSTerrainNode::Update(NiPoint3* aViewPos /* src: FO4_PDB */ /* name src: F
     flags &= ~0x4000u;
 
 set_flag1:
-    self->nodeState = flags;
+    this->nodeState = flags;
 
     camera = g_tes;
     unsigned int range2 = g_BGSTerrainNode_int_4;  // src: GUESS (medium)
@@ -742,7 +616,7 @@ set_flag1:
     int minY2 = camera->currentGridY - (int)(range2 >> 1);  // src: GUESS (low)
 
     if ((int)(range2 + minX2) >= nodeX && minX2 <= nodeX + span) {
-        int nodeY = self->baseCellY;  // src: GUESS (medium)
+        int nodeY = this->baseCellY;  // src: GUESS (medium)
         if ((int)(range2 + minY2) >= nodeY && minY2 <= nodeY + span) {
             flags |= 0x8000u;
             goto set_flag2;
@@ -751,32 +625,32 @@ set_flag1:
     flags &= ~0x8000u;
 
 set_flag2:
-    self->nodeState = flags;
+    this->nodeState = flags;
 
     unsigned int nextMask = 0;  // src: GUESS (medium)
     bool vis0;  // src: GUESS (low)
     bool vis1;  // src: GUESS (low)
     if (apCurrentCell) {
-        vis0 = BGSTerrainNode_CheckNodeVisible((char*)self, apCurrentCell, 0) != 0;
-        vis1 = BGSTerrainNode_CheckNodeVisible((char*)self, apCurrentCell, 1) != 0;
+        vis0 = BGSTerrainNode_CheckNodeVisible((char*)this, apCurrentCell, 0) != 0;
+        vis1 = BGSTerrainNode_CheckNodeVisible((char*)this, apCurrentCell, 1) != 0;
     } else {
         vis0 = true;
         vis1 = true;
     }
 
     if (aeUpdateWhat == 0x20) {
-        if ((self->nodeState & 0x8000u) != 0) {
+        if ((this->nodeState & 0x8000u) != 0) {
             AutoMemContext scope(MC_LOD_OBJECTS);
-            unsigned int curFlags = self->nodeState;  // src: GUESS (medium)
+            unsigned int curFlags = this->nodeState;  // src: GUESS (medium)
             int curSpan = (curFlags >> 0x15) & 0x3FC;  // src: GUESS (medium)
             if ((curFlags & 0x100u) == 0) {
-                if (curSpan == ((Struct_140517aa0_unk00*)self->manager)->segmentedBlockLevel)
-                    BGSTerrainNode_UpdateBlockVisibility(self);
-                if (curSpan == (g_BGSTerrainNode_int_2) && self->mapBlockHandle == nullptr) {
-                    if (self->blockHandle != nullptr)
-                        QueuedHandleSmartPtr_Assign_1a180(&self->mapBlockHandle, &self->blockHandle);
+                if (curSpan == this->manager->segmentedBlockLevel)
+                    BGSTerrainNode_UpdateBlockVisibility((Struct_140517800*)this);
+                if (curSpan == (g_BGSTerrainNode_int_2) && this->mapBlockHandle.unk00 == nullptr) {
+                    if (this->blockHandle.unk00 != nullptr)
+                        QueuedHandleSmartPtr_Assign_1a180(&this->mapBlockHandle, &this->blockHandle);
                     else
-                        BGSBtoDB_Request((long long*)&self->mapBlockHandle, (char*)self, curSpan, self->baseCellX, self->baseCellY);
+                        BGSBtoDB_Request((long long*)&this->mapBlockHandle, (char*)this, curSpan, this->baseCellX, this->baseCellY);
                 }
             }
         }
@@ -784,20 +658,20 @@ set_flag2:
     }
 
     // Owner flag forces both visibility bits on
-    if (*(((Struct_140517aa0_unk00*)self->manager)->lockedLOD) != 0) {
+    if (*(((unsigned char*)&this->manager->lockedLOD)) != 0) {
         vis0 = true;
         vis1 = true;
     }
 
     if ((aeUpdateWhat & 1) != 0) {
-        if (BGSTerrainNode_UpdateTerrain(self, aViewPos, vis1, vis0))
+        if (BGSTerrainNode_UpdateTerrain((Struct_140517800*)this, aViewPos, vis1, vis0))
             nextMask = 1;
     }
 
     bool bit1 = ((aeUpdateWhat >> 1) & 1) != 0;  // src: GUESS (medium)
     bool bit5 = ((aeUpdateWhat >> 5) & 1) != 0;  // src: GUESS (medium)
     if (bit1 || bit5) {
-        if (BGSTerrainNode_UpdateBlocks(self, aViewPos, vis1, vis0, bit1, bit5)) {
+        if (BGSTerrainNode_UpdateBlocks((Struct_140517800*)this, aViewPos, vis1, vis0, bit1, bit5)) {
             if (bit1)
                 nextMask |= 2;
             if (bit5)
@@ -806,13 +680,13 @@ set_flag2:
     }
 
     if ((aeUpdateWhat & 4) != 0) {
-        if (BGSTerrainNode_UpdateTrees((char*)self, aViewPos, vis1, vis0))
+        if (BGSTerrainNode_UpdateTrees((char*)this, aViewPos, vis1, vis0))
             nextMask |= 4;
     }
 
     if (nextMask != 0) {
         for (int i = 0; i < 4; ++i) {  // src: GUESS (medium)
-            char* children = (char*)self->children;  // src: GUESS (medium)
+            char* children = (char*)this->children;  // src: GUESS (medium)
             if (children) {
                 Struct_140517800* child = &((Struct_140517800*)children)[i];  // src: GUESS (medium)
                 if (child)
@@ -826,10 +700,9 @@ set_flag2:
 // sub_140517da0: updates quadtree/terrain node state, visibility, and child blocks
 bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */, bool abNodeVisibleStrict /* name src: FO4_PDB */, bool abNodeVisibleLoose /* name src: FO4_PDB */) {
     SKD_FN(140517da0);
-    Struct_140517800* self /* src: GUESS (medium) */ = (Struct_140517800*)this;
     AutoMemContext scope(MC_LOD_LAND);  // src: GUESS (medium)
     bool result = false;  // src: GUESS (high)
-    unsigned int nodeFlags = self->nodeState;  // src: GUESS (medium)
+    unsigned int nodeFlags = this->nodeState;  // src: GUESS (medium)
     unsigned int lodLevel = (nodeFlags >> 21) & 0x3FC;  // src: GUESS (medium)
 
     if ((unsigned char)(nodeFlags >> 4) & 1) {
@@ -839,10 +712,10 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
     if (!abNodeVisibleLoose && lodLevel != g_BGSTerrainNode_int) {
         if ((nodeFlags & 0xC) != 0) {
             if ((nodeFlags & 1) == 0) {
-                BGSTerrainNode_UnloadData(self, 1);
+                BGSTerrainNode_UnloadData((Struct_140517800*)this, 1);
             }
             for (int i = 0; i < 4; ++i) {  // src: GUESS (high)
-                char* block = (char*)self->children;  // src: GUESS (medium)
+                char* block = (char*)this->children;  // src: GUESS (medium)
                 if (block) {
                     BGSTerrainNode* entry = &((BGSTerrainNode*)block)[(long long)i];  // src: GUESS (medium)
                     if (entry) {
@@ -859,7 +732,7 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
     }
 
     bool forceVisible = (nodeFlags & 1) != 0;  // src: GUESS (low)
-    TerrainLodQuadState* owner = (TerrainLodQuadState*)self->manager;  // src: GUESS (low)
+    TerrainLodQuadState* owner = (TerrainLodQuadState*)this->manager;  // src: GUESS (low)
     bool needsUpdate;  // src: GUESS (medium)
     if (lodLevel == owner->minLODLevel) {
         needsUpdate = false;
@@ -869,52 +742,52 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
         needsUpdate = true;
     } else {
         float scale = BGSTerrainNode_fCellWidth;  // src: GUESS (low)
-        float x = (float)(self->baseCellX) * scale;  // src: GUESS (low)
-        float y = (float)(self->baseCellY) * scale;  // src: GUESS (low)
+        float x = (float)this->baseCellX * scale;  // src: GUESS (low)
+        float y = (float)this->baseCellY * scale;  // src: GUESS (low)
         float half = (float)lodLevel * scale * kFloat_0p5_copy3;  // src: GUESS (low)
         float dy = (y + half) - y;  // src: GUESS (low)
         float dx = (x + half) - x;  // src: GUESS (low)
         float distSq = dx * dx + dy * dy;  // src: GUESS (low)
-        float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (low)
+        float dist = sqrtf(distSq);  // src: GUESS (low)
         float distScaled = g_BGSTerrainNode_float_3 * dist;  // src: GUESS (low)
-        float thresh = BGSTerrainNode_GetRangeSq(self, aViewPosition);  // src: GUESS (low)
+        float thresh = BGSTerrainNode_GetRangeSq((Struct_140517800*)this, aViewPosition);  // src: GUESS (low)
         needsUpdate = (distScaled * distScaled) > thresh;
     }
 
     if (forceVisible || needsUpdate) {
         result = true;
-    } else if ((nodeFlags & 0x7F800000) <= 0x04000000 && self->chunkHandle == nullptr) {
+    } else if ((nodeFlags & 0x7F800000) <= 0x04000000 && this->chunkHandle.unk00 == nullptr) {
         int one = 1;  // src: GUESS (low)
-        BGSTerrainUpdateManager_RequestExistence(BGSTerrainManager_pUpdateManager, (char*)self, (char*)&one);
-        nodeFlags = self->nodeState;
+        BGSTerrainUpdateManager_RequestExistence(BGSTerrainManager_pUpdateManager, (char*)this, (char*)&one);
+        nodeFlags = this->nodeState;
     }
 
     if ((unsigned char)(nodeFlags >> 2) & 1) {
-        BGSTerrainChunk* childBlock = (BGSTerrainChunk*)((Struct_140517da0_unk08*)self->chunkHandle)->terrainChunk;  // src: GUESS (low)
+        BGSTerrainChunk* childBlock = (BGSTerrainChunk*)((Struct_140517da0_unk08*)this->chunkHandle.unk00)->terrainChunk;  // src: GUESS (low)
         NiNode* childHead = (NiNode*)childBlock->waterNode;  // src: GUESS (low)
-        if (childHead && lodLevel == ((Struct_140517da0_unk00*)self->manager)->waterLODLevel) {
-            BGSTerrainNode_UpdateWaterVisibility(self, childHead);
+        if (childHead && lodLevel == this->manager->minLevel) {
+            BGSTerrainNode_UpdateWaterVisibility((Struct_140517800*)this, childHead);
         }
-        Struct_140517da0_childSibling* childSibling = (Struct_140517da0_childSibling*)childBlock->landMesh;  // src: GUESS (low)
+        BSGeometry* childSibling = childBlock->landMesh;  // src: GUESS (low)
         if (abNodeVisibleStrict) {
-            if (!childSibling || (childSibling->flags & 1) != 0) {
+            if (!childSibling || ((*(unsigned char*)&childSibling->flags) & 1) != 0) {
                 BGSTerrainChunk_Show((char*)childBlock);
             }
         } else {
-            if (childSibling && (childSibling->flags & 1) == 0) {
+            if (childSibling && ((*(unsigned char*)&childSibling->flags) & 1) == 0) {
                 BGSTerrainChunk_Hide((char*)childBlock);
             }
         }
     }
 
     if (lodLevel == g_BGSTerrainNode_int) {
-        Struct_1405108c0* slot20 = (Struct_1405108c0*)&self->mapChunkHandle;  // src: GUESS (medium)
+        Struct_1405108c0* slot20 = (Struct_1405108c0*)&this->mapChunkHandle;  // src: GUESS (medium)
         if (slot20->heldEntry == nullptr) {
-            void** slot8 = &self->chunkHandle;  // src: GUESS (medium)
+            void** slot8 = (void**)&this->chunkHandle;  // src: GUESS (medium)
             if (*slot8 != nullptr) {
                 QueuedHandleSmartPtr_Assign_1a3f0(slot20, slot8);
             } else {
-                BGSBtrDB_Request((void**)slot20, (void**)self, lodLevel, self->baseCellX, self->baseCellY);
+                BGSBtrDB_Request((void**)slot20, (void**)this, lodLevel, this->baseCellX, this->baseCellY);
             }
         }
     }
@@ -927,10 +800,9 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
 // sub_140518070: terrain/quad-tree node LOD update and state transition
 bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFlag /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */, bool updateFlag /* src: GUESS (low) */, bool refreshFlag /* src: GUESS (low) */) {
     SKD_FN(140518070);
-    Struct_140517800* self /* src: GUESS (medium) */ = (Struct_140517800*)this;
     AutoMemContext tagScope(MC_LOD_OBJECTS);
     bool res = false;
-    unsigned int flags = self->nodeState;  // src: GUESS (medium)
+    unsigned int flags = this->nodeState;  // src: GUESS (medium)
     unsigned int level = (flags >> 21) & 0x3FC;  // src: GUESS (medium)
 
     if ((flags & 0x100) != 0)
@@ -941,12 +813,12 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
         if (!forceFlag && level != maxLevel) {
             if ((flags & 0xC0) != 0) {
                 if ((flags & 1) == 0) {
-                    BGSTerrainNode_UnloadData(self, 2);
-                    flags = self->nodeState;
+                    BGSTerrainNode_UnloadData((Struct_140517800*)this, 2);
+                    flags = this->nodeState;
                 }
-                self->nodeState = (flags & 0xFFFFFE3F) | 0x20;
+                this->nodeState = (flags & 0xFFFFFE3F) | 0x20;
                 for (int i = 0; i < 4; ++i) {
-                    char* children = (char*)self->children;
+                    char* children = (char*)this->children;
                     if (children) {
                         BGSTerrainNode* child = &((BGSTerrainNode*)children)[(long long)i];
                         if (child)
@@ -957,15 +829,15 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
             return false;
         }
 
-        if (BGSTerrainNode_GetRangeSq(self, pos) >= g_BGSTerrainManager_CacheDistanceThresholds_float) {
+        if (BGSTerrainNode_GetRangeSq((Struct_140517800*)this, pos) >= g_BGSTerrainManager_CacheDistanceThresholds_float) {
             if ((flags & 0xC0) != 0) {
                 if ((flags & 1) == 0) {
-                    BGSTerrainNode_UnloadData(self, 2);
-                    flags = self->nodeState;
+                    BGSTerrainNode_UnloadData((Struct_140517800*)this, 2);
+                    flags = this->nodeState;
                 }
-                self->nodeState = (flags & 0xFFFFFE3F) | 0x20;
+                this->nodeState = (flags & 0xFFFFFE3F) | 0x20;
                 for (int i = 0; i < 4; ++i) {
-                    char* children = (char*)self->children;
+                    char* children = (char*)this->children;
                     if (children) {
                         BGSTerrainNode* child = &((BGSTerrainNode*)children)[(long long)i];  // src: GUESS (confidence: medium) (read off the code: child -> BGSTerrainNode)
                         if (child)
@@ -984,9 +856,9 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
         Struct_140518070_owner* owner;  // src: GUESS (medium)
         if (TES_GetWorldSpace(((char*)g_tes))) {
             ctx = (TESWorldSpace*)TES_GetWorldSpace(((char*)g_tes));
-            owner = (Struct_140518070_owner*)self->manager;
+            owner = (Struct_140518070_owner*)this->manager;
         } else {
-            owner = (Struct_140518070_owner*)self->manager;
+            owner = (Struct_140518070_owner*)this->manager;
             ctx = (TESWorldSpace*)owner->context;
         }
 
@@ -996,10 +868,10 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
             cond = false;
         } else if (owner->lockedLOD != 0) {
             cond = (level != owner->mapModeLevel);
-        } else if (((self->nodeState >> 15) & 1) != 0) {
+        } else if (((this->nodeState >> 15) & 1) != 0) {
             cond = true;
         } else {
-            float dist = BGSTerrainNode_GetRangeSq(self, pos);  // src: GUESS (low)
+            float dist = BGSTerrainNode_GetRangeSq((Struct_140517800*)this, pos);  // src: GUESS (low)
             if (level == 8) {
                 cond = (g_BGSTerrainNode_float * scale) > dist;
             } else if (level == 0x10) {
@@ -1011,13 +883,13 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
 
         if (bit0 || cond) {
             res = true;
-        } else if ((self->nodeState & 0x7F800000u) <= 0x04000000u && self->blockHandle == nullptr) {
+        } else if ((this->nodeState & 0x7F800000u) <= 0x04000000u && this->blockHandle.unk00 == nullptr) {
             int mode = 2;  // src: GUESS (low)
-            BGSTerrainUpdateManager_RequestExistence(BGSTerrainManager_pUpdateManager, (char*)self, (char*)&mode);
+            BGSTerrainUpdateManager_RequestExistence(BGSTerrainManager_pUpdateManager, (char*)this, (char*)&mode);
         }
 
-        if (((self->nodeState >> 7) & 1) != 0) {
-            Struct_140518070* block = self->blockHandle;  // src: GUESS (low)
+        if (((this->nodeState >> 7) & 1) != 0) {
+            Struct_140518070* block = (Struct_140518070*)this->blockHandle.unk00;  // src: GUESS (low)
             BGSDistantObjectBlock* distantBlock = (BGSDistantObjectBlock*)block->distantBlock;  // src: GUESS (low)
             if (distantBlock && keepFlag) {
                 distantBlock->node->flags &= ~1u;
@@ -1028,18 +900,18 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
     }
 
     if (refreshFlag) {
-        char* owner = (char*)self->manager;  // src: GUESS (medium)
+        char* owner = (char*)this->manager;  // src: GUESS (medium)
         unsigned int ownerLevel = ((BGSTerrainManager*)owner)->segmentedBlockLevel;  // src: GUESS (medium)
-        if (((self->nodeState >> 21) & 0x3FC) == ownerLevel) {
-            BGSTerrainNode_UpdateBlockVisibility(self);
+        if (((this->nodeState >> 21) & 0x3FC) == ownerLevel) {
+            BGSTerrainNode_UpdateBlockVisibility((Struct_140517800*)this);
         }
     }
 
-    if (level == g_BGSTerrainNode_int_2 && self->mapBlockHandle == nullptr) {
-        if (self->blockHandle != nullptr) {
-            QueuedHandleSmartPtr_Assign_1a180(&self->mapBlockHandle, &self->blockHandle);
+    if (level == g_BGSTerrainNode_int_2 && this->mapBlockHandle.unk00 == nullptr) {
+        if (this->blockHandle.unk00 != nullptr) {
+            QueuedHandleSmartPtr_Assign_1a180(&this->mapBlockHandle, &this->blockHandle);
         } else {
-            BGSBtoDB_Request((long long*)&self->mapBlockHandle, (char*)self, level, self->baseCellX, self->baseCellY);
+            BGSBtoDB_Request((long long*)&this->mapBlockHandle, (char*)this, level, this->baseCellX, this->baseCellY);
         }
     }
 
@@ -1276,38 +1148,37 @@ long long BGSTerrainNode::UnloadDataRecurse(unsigned int aeDataToUnload /* name 
 // sub_140518ad0  name: BGSTerrainNode::GetChunkForPoint  // src: FO4_PDB (BGSTerrainNode::GetChunkForPoint, loose hash (mnemonics + operand kinds), unique on both sides)
 long long BGSTerrainNode::GetChunkForPoint(float* aPoint /* name src: FO4_PDB */, unsigned char abMapChunk /* name src: FO4_PDB */) {
     SKD_FN(140518ad0);
-    Struct_140518ad0_self* self /* src: GUESS (medium) */ = (Struct_140518ad0_self*)this;
     Struct_140518ad0_cachedSlot8* cachedSlot8;  // src: GUESS (medium)
     Struct_140518ad0_cachedSlot8* slot20;  // src: GUESS (medium)
     u64 childIndex;  // src: GUESS (high)
     char* childBase;  // src: GUESS (high)
     Opaque_140518ad0_child* child;  // src: GUESS (high)
     long long found;  // src: GUESS (high)
-    if (!BGSTerrainNode_GetPointIsInNode((char*)self, aPoint))
+    if (!BGSTerrainNode_GetPointIsInNode((char*)this, aPoint))
         return 0;
     // flag bit 3 at +0x40 gates the first cached slot
-    if (((self->nodeState) >> 3 & 1) == 0) {
-        cachedSlot8 = (Struct_140518ad0_cachedSlot8*)self->chunkHandle;
+    if ((this->nodeState >> 3 & 1) == 0) {
+        cachedSlot8 = (Struct_140518ad0_cachedSlot8*)this->chunkHandle.unk00;
         if (cachedSlot8) {
             // type-tag test on the slot's word at +0xc
             if (((((cachedSlot8->handleState) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)
-                return self->chunkHandle->unk28;
+                return ((Struct_140518ad0_self_unk08*)this->chunkHandle.unk00)->unk28;
         }
     }
     if (abMapChunk) {
-        slot20 = (Struct_140518ad0_cachedSlot8*)self->mapChunkHandle;
+        slot20 = (Struct_140518ad0_cachedSlot8*)this->mapChunkHandle.unk00;
         if (slot20) {
             if (((((slot20->handleState) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)
-                return self->mapChunkHandle->unk28;
+                return ((Struct_140518ad0_self_unk20*)this->mapChunkHandle.unk00)->unk28;
         }
     }
-    if (!self->children)
+    if (!this->children)
         return 0;
     childIndex = 0;
     while (1) {
         // child records are 0x50 bytes apart starting at +0x30
-        childBase = (char*)self->children;
-        child = (Opaque_140518ad0_child*)(childBase ? (char*)&((Struct_140518ad0_childBase_el*)childBase)[childIndex] : 0);
+        childBase = (char*)this->children;
+        child = (Opaque_140518ad0_child*)(childBase ? (char*)&((BGSTerrainNode*)childBase)[childIndex] : 0);
         found = BGSTerrainNode_GetChunkForPoint((Struct_140518ad0_self*)child, aPoint, abMapChunk);  // src: GUESS (low)
         if (found)
             break;
@@ -1327,9 +1198,9 @@ long long BGSTerrainNode::GetTreeBlockForPoint(float* aPoint /* name src: FO4_PD
         return 0;
     {
         unsigned flags = this->nodeState;  // src: GUESS (medium)
-        Struct_140518bb0_vtable* vtable = (Struct_140518bb0_vtable*)this->manager;  // src: GUESS (medium)
+        BGSTerrainManager* vtable = this->manager;  // src: GUESS (medium)
         // Compare a 9-bit field of flags against a per-class value at vtable +0x2c.
-        if (((flags >> 0x15) & 0x3fc) == vtable->treeLODLevel) {
+        if (((flags >> 0x15) & 0x3fc) == vtable->treeLevel) {
             Struct_1405183c0* cached = (Struct_1405183c0*)this->treeHandle.unk00;  // src: GUESS (medium)
             if (cached) {
                 unsigned cachedFlags = cached->unk0C;  // src: GUESS (medium)
@@ -1340,8 +1211,8 @@ long long BGSTerrainNode::GetTreeBlockForPoint(float* aPoint /* name src: FO4_PD
     }
     {
         unsigned flags2 = this->nodeState;  // src: GUESS (medium)
-        Struct_140518bb0_vtable* vtable2 = (Struct_140518bb0_vtable*)this->manager;  // src: GUESS (medium)
-        if (((flags2 >> 0x15) & 0x3fc) <= vtable2->treeLODLevel || !(uint64_t)this->children)
+        BGSTerrainManager* vtable2 = this->manager;  // src: GUESS (medium)
+        if (((flags2 >> 0x15) & 0x3fc) <= vtable2->treeLevel || !(uint64_t)this->children)
             return 0;
     }
     long long result = 0;  // src: GUESS (medium)
@@ -1362,20 +1233,19 @@ long long BGSTerrainNode::GetTreeBlockForPoint(float* aPoint /* name src: FO4_PD
 // sub_140518a30() holds and whose depth/level field (bits 23..30 of +0x40, masked 0x3fc) differs from the requested level.
 long long BGSTerrainNode::GetNodeForPoint(long long aPoint /* name src: FO4_PDB */, unsigned auiLevel /* name src: FO4_PDB */) {
     SKD_FN(140518c90);
-    Struct_140517800* self = (Struct_140517800*)this;
-    char matched = ((char (*)(Struct_140517800*, long long))BGSTerrainNode_GetPointIsInNode)(self, aPoint);  // src: GUESS (medium)
+    char matched = ((char (*)(Struct_140517800*, long long))BGSTerrainNode_GetPointIsInNode)((Struct_140517800*)this, aPoint);  // src: GUESS (medium)
     long long found = 0;  // src: GUESS (medium)
     if (matched != 0) {
-        found = (long long)self;
-        if (auiLevel != (self->nodeState >> 0x15 & 0x3fc)) {
+        found = (long long)this;
+        if (auiLevel != (this->nodeState >> 0x15 & 0x3fc)) {
             found = 0;
-            if ((long long)self->children != 0) {
+            if ((long long)(uint64_t)this->children != 0) {
                 u64 childIdx = 0;  // src: GUESS (medium)
                 do {
-                    if ((long long)self->children == 0)
+                    if ((long long)(uint64_t)this->children == 0)
                         found = 0;
                     else
-                        found = (unsigned long long)&((BGSTerrainNode*)self->children)[childIdx];
+                        found = (unsigned long long)&this->children[childIdx];
                     found = BGSTerrainNode_GetNodeForPoint((Struct_140517800*)found, aPoint, auiLevel);  // src: GUESS (low)
                 } while (found == 0 && (childIdx = (unsigned)childIdx + 1, (int)(unsigned)childIdx < 4));
             }
@@ -1428,24 +1298,9 @@ void BGSTerrainNode::UpdateBlockVisibility() {
                             unsigned int key = ((unsigned int)x << 16) | (unsigned short)y;
                             TESObjectCELL* found = nullptr;
                             {
-                                ReadLockGuard guard(CellMapLock);
-                                unsigned int hash;
-                                BSCRC32_CRC_4Bytes(&hash, key);
-                                ScatterEntry* table = (ScatterEntry*)mgr->cellMap.entries;
-                                if (table) {
-                                    unsigned int mask = mgr->cellMap.capacity - 1;
-                                    ScatterEntry* entry = &table[hash & mask];
-                                    if (entry->next != nullptr) {
-                                        ScatterEntry* sentinel = (ScatterEntry*)mgr->cellMap.sentinel;
-                                        do {
-                                            if (entry->key == key) {
-                                                found = (TESObjectCELL*)entry->val;
-                                                break;
-                                            }
-                                            entry = entry->next;
-                                        } while (entry != sentinel);
-                                    }
-                                }
+                                rwlock::ScopedRead guard(CellMapLock);
+                                const uint32_t mapKey = key;
+                                hash_map::TableOf<uint32_t, TESObjectCELL*>(mgr->cellMap).Find(mapKey, found);
                             }
                             if (found && ((found->formFlags >> 3) & 1) == 0) {
                                 if (tls_saveLoad == 0)
@@ -1474,7 +1329,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
             BSSubIndexTriShape_ResetSegmentTable((char*)subObj);
         }
         ++idx;
-    } while (idx < ((NiNode*)subGridList->node)->children.size);
+    } while (idx < subGridList->node->children.size);
 }
 
 // sub_140519530  name: BGSTerrainNode::LeaveMapMode  // src: FO4_PDB (BGSTerrainNode::LeaveMapMode, Diaphora partial match (Local affinity, ratio 0.842), agrees with candidate rank 1)
@@ -1510,7 +1365,7 @@ long long BGSTerrainNode::LeaveMapMode() {
             if (((((slot28->stateRefCount) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519530_slot28Again* slot28Again = (Struct_140519530_slot28Again*)this->mapBlockHandle.unk00;  // src: GUESS (low)
                 if (slot28Again != this->blockHandle.unk00) {
-                    ((Struct_140519530_unk08_2*)slot28Again->content->unk08)->flags |= 1u;
+                    ((NiAVObject*)slot28Again->content->unk08)->flags |= 1u;
                     BGSDistantObjectBlock_Detach(((Struct_140519530_unk00*)this->mapBlockHandle.unk00)->content);
                 }
             }
@@ -1583,7 +1438,7 @@ long long BGSTerrainNode::LoadMapData() {
             }
         }
     }
-    Struct_1405196a0_typeInfo* typeInfo = (Struct_1405196a0_typeInfo*)self->terrainManager;  // src: GUESS (medium)
+    BGSTerrainManager* typeInfo = (BGSTerrainManager*)self->terrainManager;  // src: GUESS (medium)
     long long result = (long long)typeInfo;  // src: GUESS (medium)
     if (((self->levelAndFlags >> 0x15) & 0x3FCu) > typeInfo->minLevel) {
         unsigned int childIndex = 0;  // src: GUESS (high)
@@ -1624,7 +1479,7 @@ long long BGSTerrainNode::PropagateFlagToChildren(unsigned char flag /* src: GUE
             if ((((slot2->refCountAndState & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
                 Struct_140519810_slot2Target* slot2Target = (Struct_140519810_slot2Target*)((Struct_140519810_unk00*)this->blockHandle.unk00)->content;  // src: GUESS (low)
                 if (slot2Target) {
-                    Struct_140519810_slot2Data* slot2Data = slot2Target->node;  // src: GUESS (low)
+                    NiAVObject* slot2Data = slot2Target->node;  // src: GUESS (low)
                     unsigned flagsOld = slot2Data->flags;  // src: GUESS (low)
                     unsigned flagsNew;  // src: GUESS (low)
                     if (flag)
@@ -1706,9 +1561,9 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
     AutoMemContext tag(MC_LOD_SYSTEM);
 
     // owner's id counter at +0xC8 hands out self node's id
-    Struct_1405175a0_own* own = (Struct_1405175a0_own*)self->terrainManager;  // src: GUESS (medium) owning tree object
-    uint32_t id = own->nodeCount;
-    own->nodeCount = id + 1;
+    BGSTerrainManager* own = (BGSTerrainManager*)self->terrainManager;  // src: GUESS (medium) owning tree object
+    uint32_t id = (*(unsigned int*)&own->unkC8);
+    (*(unsigned int*)&own->unkC8) = id + 1;
     self->nodeIndex = id;
     self->unk38 = (uint64_t)parent;
     self->depth = x;
@@ -1779,9 +1634,9 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
     // leaf-size nodes register themselves in the owner's table
     BGSTerrainManager* own3 = (BGSTerrainManager*)self->terrainManager;  // src: GUESS (medium) owning tree object
     if (size == own3->maxLevel) {
-        Struct_1405175a0_leaf_array* leaf_array = (Struct_1405175a0_leaf_array*)&own3->updateNodes;  // src: GUESS (medium) leaf registration array
+        clib::BSTArray<BGSTerrainNode *>* leaf_array = &own3->updateNodes;  // src: GUESS (medium) leaf registration array
         HeapAllocFunctor alloc_functor(leaf_array);  // src: GUESS (medium) heap allocator for the array
-        unsigned slot_index = BSTArrayBase_AddUninitialized((unsigned*)&leaf_array->entryCount, (IAllocatorFunctor*)&alloc_functor, leaf_array->capacity, 8);  // src: GUESS (medium) slot index
+        unsigned slot_index = BSTArrayBase_AddUninitialized(&leaf_array->size, (IAllocatorFunctor*)&alloc_functor, leaf_array->capacity, 8);  // src: GUESS (medium) slot index
         if (slot_index != 0xFFFFFFFFu) {
             ((void**)(*(char**)leaf_array))[slot_index] = self;
         }
@@ -1795,21 +1650,20 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
 // (counter at obj+0xC: 0x30000001 -> 0x40000000 then hand to the manager, otherwise a plain decrement).
 char BGSTerrainNode::Destruct_140517800() {
     SKD_FN(140517800);
-    Struct_140517800* handles /* src: GUESS (medium) */ = (Struct_140517800*)this;
     unsigned saved = tls_memContext;  // src: GUESS (medium)
     tls_memContext = MC_LOD_SYSTEM;
-    char result = ((char (*)(Struct_140517800* self, unsigned flags))BGSTerrainNode_UnloadData)(handles, 0x3F);  // src: GUESS (low)
+    char result = ((char (*)(Struct_140517800* self, unsigned flags))BGSTerrainNode_UnloadData)((Struct_140517800*)this, 0x3F);  // src: GUESS (low)
     tls_memContext = saved;
     Struct_140518070* handle;  // src: GUESS (medium)
-    if ((handle = (Struct_140518070*)handles->mapBlockHandle) != 0)
+    if ((handle = (Struct_140518070*)this->mapBlockHandle.unk00) != 0)
         result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance, BSResource_EntryQueue_Push, result);
-    if ((handle = (Struct_140518070*)handles->mapChunkHandle) != 0)
+    if ((handle = (Struct_140518070*)this->mapChunkHandle.unk00) != 0)
         result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance, BSResource_EntryQueue_Push_14ca0, result);
-    if ((handle = (Struct_140518070*)handles->treeHandle) != 0)
+    if ((handle = (Struct_140518070*)this->treeHandle.unk00) != 0)
         result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBttDB_DB_pInstance, BSResource_PushDeferredRelease, result);
-    if ((handle = handles->blockHandle) != 0)
+    if ((handle = (Struct_140518070*)this->blockHandle.unk00) != 0)
         result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance, BSResource_EntryQueue_Push, result);
-    if ((handle = (Struct_140518070*)handles->chunkHandle) != 0)
+    if ((handle = (Struct_140518070*)this->chunkHandle.unk00) != 0)
         result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance, BSResource_EntryQueue_Push_14ca0, result);
     return result;
 }
@@ -1824,11 +1678,11 @@ void BGSTerrainNode::CheckIntersectsLoadedRange() {
     unsigned int halfSpan = (unsigned int)spanA >> 1;  // src: GUESS (medium)
     int minX = g_tes->currentGridX - (int)halfSpan;  // src: GUESS (medium)
     int minY = g_tes->currentGridY - (int)halfSpan;  // src: GUESS (medium)
-    int boundLeft = (short)rec->baseCellX;  // src: GUESS (medium)
+    int boundLeft = rec->baseCellX;  // src: GUESS (medium)
     int boundRight = boundLeft + (int)spanScaled;  // src: GUESS (medium)
     bool inside = false;  // src: GUESS (high)
     if (spanA + minX >= boundLeft && minX <= boundRight) {
-        int boundTop = (short)rec->baseCellY;  // src: GUESS (medium)
+        int boundTop = rec->baseCellY;  // src: GUESS (medium)
         if (spanA + minY >= boundTop && minY <= boundTop + (int)spanScaled)
             inside = true;
     }
@@ -1845,7 +1699,7 @@ void BGSTerrainNode::CheckIntersectsLoadedRange() {
     minY = g_tes->currentGridY - (int)halfSpan;
     inside = false;
     if (spanA + minX >= boundLeft && minX <= boundRight) {
-        int boundTop = (short)rec->baseCellY;  // src: GUESS (low)
+        int boundTop = rec->baseCellY;  // src: GUESS (low)
         if (spanA + minY >= boundTop && minY <= boundTop + (int)spanScaled)
             inside = true;
     }
@@ -1864,8 +1718,8 @@ bool BGSTerrainNode::GetPointIsInNode(float* point /* src: GUESS (medium) */) {
     float unit = BGSTerrainNode_fCellWidth;  // src: GUESS (medium)
     float cellSpan = (float)(long long)((this->nodeState >> 0x15) & 0x3fc);  // src: GUESS (medium)
     float tolerance = (unit * 0.5f) * cellSpan;  // src: GUESS (medium)
-    float originX = (float)(int)(short)this->baseCellX;  // src: GUESS (medium)
-    float originY = (float)(int)(short)this->baseCellY;  // src: GUESS (medium)
+    float originX = (float)(int)this->baseCellX;  // src: GUESS (medium)
+    float originY = (float)(int)this->baseCellY;  // src: GUESS (medium)
     float halfSpan = (cellSpan * unit) * 0.5f;  // src: GUESS (medium)
     float centerX = originX * unit + halfSpan;  // src: GUESS (medium)
     float centerY = originY * unit + halfSpan;  // src: GUESS (medium)
@@ -1907,21 +1761,7 @@ unsigned long long BGSTerrainNode::UpdateWaterVisibility(NiNode* node /* src: GU
                                                    | ((unsigned)(short)(cellY + this->baseCellX) << 16);  // src: GUESS (low)
                                 TESObjectCELL* cacheEntry = 0;  // src: GUESS (low)
                                 BSReadWriteLock_LockForRead(CellMapLock);
-                                unsigned hashOut;  // src: GUESS (low)
-                                BSCRC32_CRC_4Bytes(&hashOut, cellKey);  // src: GUESS (low)
-                                char* bucketArr = (char*)cacheRoot->cellMap.entries;  // src: GUESS (low)
-                                if (bucketArr) {
-                                    Struct_140518d40_entry* entry = &((Struct_140518d40_entry*)bucketArr)[(hashOut & (cacheRoot->cellMap.capacity - 1))];  // src: GUESS (low)
-                                    bool atEnd = entry->next == nullptr;  // src: GUESS (low)
-                                    while (!atEnd) {
-                                        if (entry->key == cellKey) {
-                                            cacheEntry = (TESObjectCELL*)entry->cacheEntry;
-                                            break;
-                                        }
-                                        entry = (Struct_140518d40_entry*)entry->next;
-                                        atEnd = entry == cacheRoot->cellMap.sentinel;
-                                    }
-                                }
+                                hash_map::TableOf<uint32_t, TESObjectCELL*>(cacheRoot->cellMap).Find(cellKey, cacheEntry);
                                 BSReadWriteLock_UnlockForRead(CellMapLock);
                                 if (cacheEntry && (cacheEntry->formFlags & 8) == 0 && !tlsSlot->tlsBlock->unk5D8)
                                     cacheEntry = 0;
@@ -1976,17 +1816,16 @@ bool BGSTerrainNode::CheckNodeIntersectsViewFrustum2D() {
 // sub_140519cf0: range/threshold check on object a1 (flags at +0x40, index from bits 23..31) returning bool.
 char BGSTerrainNode::ShouldSplitObjects(void* probe__p) {
     SKD_FN(140519cf0);
-    Struct_140517800* self /* src: GUESS (high) */ = (Struct_140517800*)this;
     Opaque_140519cf0_probe* probe /* src: GUESS (low) */ = (Opaque_140519cf0_probe*)probe__p;
     // bits 23..31 of the flags word, scaled to a 4-byte-aligned table index
-    unsigned thresholdKey = (self->nodeState >> 0x15) & 0x3fc;  // src: GUESS (medium)
+    unsigned thresholdKey = (this->nodeState >> 0x15) & 0x3fc;  // src: GUESS (medium)
     TESWorldSpace* subObj;  // src: GUESS (low)
     TerrainLodQuadState* info;  // src: GUESS (low)
     if (((TESWorldSpace * (*)(TES * a)) TES_GetWorldSpace)(g_tes)) {
         subObj = ((TESWorldSpace * (*)(TES * a)) TES_GetWorldSpace)(g_tes);
-        info = (TerrainLodQuadState*)self->manager;
+        info = (TerrainLodQuadState*)this->manager;
     } else {
-        info = (TerrainLodQuadState*)self->manager;
+        info = (TerrainLodQuadState*)this->manager;
         subObj = (TESWorldSpace*)info->worldSpace;
     }
     float scale = subObj->distantLODMult;  // src: GUESS (low)
@@ -1994,9 +1833,9 @@ char BGSTerrainNode::ShouldSplitObjects(void* probe__p) {
         return 0;
     if (info->flags)
         return thresholdKey != info->forcedLODLevel;
-    if (((self->nodeState) >> 0xf) & 1)
+    if ((this->nodeState >> 0xf) & 1)
         return 1;
-    float dist = ((float (*)(void* a, void* b))BGSTerrainNode_GetRangeSq)(self, probe);  // src: GUESS (low)
+    float dist = ((float (*)(void* a, void* b))BGSTerrainNode_GetRangeSq)(this, probe);  // src: GUESS (low)
     if (thresholdKey == 8)
         return (g_BGSTerrainNode_float * scale) > dist;
     if (thresholdKey != 0x10)

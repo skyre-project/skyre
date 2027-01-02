@@ -31,19 +31,19 @@ extern "C" __int64 std_vector_Emplace_reallocate_50700(unsigned long long* self,
 
 extern "C" __int64 sub_141452340(Struct_141452340_a1* object /* src: GUESS (low) */) {
     Struct_141452340_v1* unk08 = (Struct_141452340_v1*)object->entriesEnd;
-    if ((__int64)object->capacityEnd == (__int64)unk08)
-        return std_vector_Emplace_reallocate_50700((unsigned long long*)object, (__int64)unk08);
-
-    memset((void*)((__int64)unk08 + 0x21), 0, 0x4F);
-    _ReadWriteBarrier();
-    unk08->unk00 = 0;
-    unk08->unk08 = 0;
-    unk08->unk10 = 0;
-    unk08->unk18 = 0;
-    unk08->unk20 = 0;
-    _ReadWriteBarrier();
-    __int64 result = unk08->unk00;
-    unk08->unk08 = result;
-    object->entriesEnd += 0x70;
-    return result;
+    if ((__int64)object->capacityEnd != (__int64)unk08) {
+        memset((void*)((__int64)unk08 + 0x21), 0, 0x4F);
+        _ReadWriteBarrier();
+        unk08->unk00 = 0;
+        unk08->unk08 = 0;
+        unk08->unk10 = 0;
+        unk08->unk18 = 0;
+        unk08->unk20 = 0;
+        _ReadWriteBarrier();
+        __int64 result = unk08->unk00;
+        unk08->unk08 = result;
+        object->entriesEnd += 0x70;
+        return result;
+    }
+    return std_vector_Emplace_reallocate_50700((unsigned long long*)object, (__int64)unk08);
 }

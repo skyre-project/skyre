@@ -38,7 +38,6 @@ bool BSWArray::RegisterStreamables_141001fd0(NiStream* arStream /* name src: FO4
 }
 
 // sub_1410020c0  name: BSWArray::BSWArray  // src: FO4_PDB (order: between 141001fd0 and 141002330; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 57, here 71)
-// BSWArray ctor: base init, zero count/flags, set vtable, second init call, return this.
 BSWArray* BSWArray::Construct_1410020c0() {
     SKD_FN(1410020c0);
     this->Construct_140ef9a70();
@@ -78,7 +77,7 @@ struct DtorBody_141002330 : DtorBase_141002330 {
 }
 
 // sub_141002330  name: BSWArray::`scalar deleting destructor'  // src: LE_MAP (??_GBSWArray@@UAEPAXI@Z, matched by vtable slot 0x0 of BSWArray; was: BSWArray::~BSWArray (src: FNV_XBOX_PDB))
-// NiIntegersExtraData scalar deleting destructor: vtable set, member release, base dtor, optional free(0x28).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (gamebryo/nimain/Owner1002330.cpp)
 BSWArray* BSWArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(141002330);

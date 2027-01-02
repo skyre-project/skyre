@@ -52,17 +52,17 @@ extern "C" void sub_140196d50(ModelLoader* self /* src: GUESS (medium) */, int* 
     unsigned hash[4];  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(hash, *key);
 
-    if (self->collectionEntries != nullptr) {
-        Struct_140196d50_entry* entry = (Struct_140196d50_entry*)((long long)self->collectionEntries +  // src: GUESS (low)
-                                                                  (unsigned long long)(((int)self->unk74 - 1U) & hash[0]) * 0x18);  // src: GUESS (medium)
+    if (self->collections.entries != nullptr) {
+        Struct_140196d50_entry* entry = (Struct_140196d50_entry*)((long long)self->collections.entries +  // src: GUESS (low)
+                                                                  (unsigned long long)(((int)self->collections.capacity - 1U) & hash[0]) * 0x18);  // src: GUESS (medium)
         if (entry->next != 0) {
             Struct_140196d50_prev* prev = 0;  // src: GUESS (medium)
             for (;;) {
                 if (*(int*)entry == *key) {
                     Struct_140196d50_next* next = (Struct_140196d50_next*)*(int**)&entry->next;  // src: GUESS (medium)
-                    if ((int*)next == (int*)self->collectionSentinel) {
+                    if ((int*)next == (int*)self->collections.sentinel) {
                         if (prev != 0)
-                            prev->next = self->collectionSentinel;
+                            prev->next = self->collections.sentinel;
                         ((int*)entry)[4] = 0;
                         ((int*)entry)[5] = 0;
                         long long v = entry->refTarget;  // src: GUESS (medium)
@@ -100,13 +100,13 @@ extern "C" void sub_140196d50(ModelLoader* self /* src: GUESS (medium) */, int* 
                         *(int*)&next->next = 0;
                         ((int*)next)[5] = 0;
                     }
-                    self->unk78 = self->unk78 + 1;  // removal counter
+                    self->collections.free = self->collections.free + 1;  // removal counter
                     break;
                 }
                 int* link = (int*)&entry->next;  // src: GUESS (medium)
                 prev = (Struct_140196d50_prev*)entry;
                 entry = (Struct_140196d50_entry*)*(int**)link;
-                if (*(int**)link == (int*)self->collectionSentinel)
+                if (*(int**)link == (int*)self->collections.sentinel)
                     break;
             }
         }

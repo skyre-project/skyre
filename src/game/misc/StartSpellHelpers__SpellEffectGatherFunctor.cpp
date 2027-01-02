@@ -35,7 +35,7 @@ int32_t StartSpellHelpers__SpellEffectGatherFunctor::Accept(ActiveEffect* candid
 }
 
 // sub_1405d49e0  name: StartSpellHelpers::SpellEffectGatherFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of MagicTarget::ForEachActiveEffectVisitor; the LE vtable of the class has the same number of slots and this function there; 7 of 7 other sourced functions in this slot have the name)
-// ForEachActiveEffectVisitor deleting-dtor body: release members at +8/+0x18, set vtable, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 StartSpellHelpers__SpellEffectGatherFunctor* StartSpellHelpers__SpellEffectGatherFunctor::Destruct_1405d49e0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1405d49e0);
     Opaque_1405d49e0_tail* tail;  // src: GUESS (low)

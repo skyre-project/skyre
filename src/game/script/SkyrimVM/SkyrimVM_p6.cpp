@@ -1,18 +1,10 @@
 // SkyrimVM: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/SkyrimVM.h
 #include "types/SkyrimVM.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1409e2080_spinLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e2080_spinLock {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409e2080_spinLock) == 0x8, "Struct_1409e2080_spinLock layout");
-}
 
 namespace {
 // Struct_1409e1f40_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -79,7 +71,7 @@ bool SkyrimVM::GetUpdateInterval(long long key /* src: GUESS (medium) */, float*
 // sub_1409e2080: search array at +0x748 (count +0x758) for key, add ref to entry, write scaled float to *out, release spin lock at +0x724.
 bool SkyrimVM::GetUpdateGameTimeInterval(void* key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */) {
     SKD_FN(1409e2080);
-    Struct_1409e2080_spinLock* spinLock = (Struct_1409e2080_spinLock*)&this->queuedOnUpdateEventLock;  // src: GUESS (high) lock passed to acquire and release
+    clib::BSSpinLock* spinLock = &this->queuedOnUpdateEventLock;  // src: GUESS (high) lock passed to acquire and release
     Struct_1409e1f40_ref* entry = 0;  // src: GUESS (medium) refcounted object returned to caller, released at end
     BSRecursiveLock_Lock(spinLock, 0);
     unsigned count = ((*(clib::BSSpinLock*)&this->queuedOnUpdateGameEvents.pad0C)).lockCount;  // src: GUESS (medium) number of entries

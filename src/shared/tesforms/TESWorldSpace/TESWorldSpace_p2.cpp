@@ -1,9 +1,12 @@
 // TESWorldSpace: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESWorldSpace.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESWorldSpace.cpp.
+#include <math.h>
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/TESObjectCELL.h"
+#include "types/Script.h"
+#include "types/BSMapBase.h"
 #include "slot_call.h"
 #include "engine_slots.h"
 #include "types/TESForm.h"
@@ -32,6 +35,7 @@
 #include "types/IProcedureTreeExecState.h"
 #include "free_global_block.h"
 #include "types/BGSLightingTemplate.h"
+#include "round_down.h"
 
 namespace {
 // Struct_14030efb0_m2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,9 +69,6 @@ struct Opaque_14030b7a0_copyMap;
 
 // Opaque_14030b7a0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14030b7a0_unused;
-
-// Opaque_14030efb0_buckets: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14030efb0_buckets;
 
 namespace {
 // Struct_14030efb0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -153,9 +154,7 @@ __forceinline R VC(void* o /* src: GUESS (medium) */, A... a) {  // vtable call 
 }
 // floor(t) >> 12 as the engine computes it: truncate, then step down for negative fractions
 __forceinline int Cell(float t /* src: GUESS (medium) */) {
-    float f /* src: GUESS (low) */ = (float)(int)t;
-    if (t - f < 0.0f) f = f - 1.0f;
-    return (int)f >> 12;
+    return WorldToCell(t);
 }
 struct Node {
     Node* next;
@@ -269,9 +268,7 @@ extern "C" void TESFile_GetChunkData(TESFile* a, void* b);  // 1401cdf30
 namespace {
 
 __forceinline int FloorCellCoord(float v) {
-    float i = (float)(int)v;
-    if (v - i < 0.0f)
-        i -= 1.0f;
+    float i = RoundDown(v);
     return (int)i >> 12;
 }
 
@@ -302,14 +299,6 @@ struct Struct_GetParent_this {
     unsigned char _pad_A3[0xB5];
     void* unk158;  // 158
 };
-}
-namespace {
-// Struct_14030e0c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14030e0c0_a1 {
-    unsigned char _pad_0[0x188];
-    unsigned char worldMapData[0x8];  // 188  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWorldSpace)
-};
-static_assert(sizeof(Struct_14030e0c0_a1) == 0x190, "Struct_14030e0c0_a1 layout");
 }
 namespace {
 struct Obj {
@@ -357,16 +346,6 @@ struct Struct_14030f470_entry {
 static_assert(sizeof(Struct_14030f470_entry) == 0x10, "Struct_14030f470_entry layout");
 }
 namespace {
-// Struct_14030f470_tableObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14030f470_tableObj {
-    void* next;                        // 00  src: GUESS (medium)
-    unsigned int bucketCount;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    void* buckets;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14030f470_tableObj) == 0x18, "Struct_14030f470_tableObj layout");
-}
-namespace {
 // Struct_14030f470_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030f470_chain {
     void* headValue;                        // 00  src: GUESS (low)
@@ -383,7 +362,6 @@ extern "C" long long NiTMapBase_RemoveAll_15600(void* self);  // 140315600
 extern "C" void TESObjectCELL_RemoveReference_bfe20();  // 1402bfe20
 
 // sub_14030b7a0  name: TESWorldSpace::CreateDuplicateForm  // src: COMMONLIB (vtable slot 0x9: TESForm* CreateDuplicateForm(bool a_createEditorID, NiTPointerMap<TESForm*, TESForm*>* a_copyMap) override)
-// sub_14030b7a0: TESWorldSpace::CreateDuplicateForm
 TESWorldSpace* TESWorldSpace::CreateDuplicateForm(Opaque_14030b7a0_unused* unused /* src: GUESS (low) */, Opaque_14030b7a0_copyMap* copyMap /* src: GUESS (medium) */) {
     SKD_FN(14030b7a0);
     AutoMemContext tag(MC_GAME_WORLD);  // src: GUESS (low) -- TLS allocation tag for this path
@@ -642,7 +620,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
         unsigned handle /* src: GUESS (medium) */;
         ref->GetHandle(&handle);
         float* extents /* src: GUESS (medium) */ = ref->GetMultiBoundHalfExtent();
-        float radius /* src: GUESS (medium) */ = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((extents[1] * extents[1]) + (extents[0] * extents[0])) + (extents[2] * extents[2]))));
+        float radius /* src: GUESS (medium) */ = sqrtf(((extents[1] * extents[1]) + (extents[0] * extents[0])) + (extents[2] * extents[2]));
         float px /* src: GUESS (medium) */ = ref->data.location.x;
         float py /* src: GUESS (medium) */ = ref->data.location.y;
         int minx /* src: GUESS (medium) */ = Cell(px - radius);
@@ -665,7 +643,7 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                         map->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
                         map->capacity = 0x25;
                         map->count = 0;
-                        Opaque_14030efb0_buckets* buckets /* src: GUESS (medium) */ = (Opaque_14030efb0_buckets*)crt_NiMalloc(0x128);
+                        Script* buckets /* src: GUESS (medium) */ = (Script*)crt_NiMalloc(0x128);
                         map->buckets = buckets;
                         memset(buckets, 0, 8ull * map->capacity);
                         map->vtbl = NiTPointerMap_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
@@ -916,7 +894,7 @@ void* TESWorldSpace::GetWorldMapData() {
     while (chainTop->GetParent()) {
         chainTop = chainTop->GetParent();
     }
-    return ((Struct_14030e0c0_a1*)chainTop)->worldMapData;
+    return &((TESWorldSpace*)chainTop)->worldMapData;
 }
 
 // sub_14030e320  name: TESWorldSpace::TESObject  // src: GUESS (confidence: low) (constructor-style init zeroing fields, embedded TESModel at +0x30, default float values)
@@ -948,23 +926,23 @@ void* TESWorldSpace::ClearFormHashTable() {
     void** threadLocals = (void**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
     AutoMemContext scope(MC_GAME_WORLD);  // src: GUESS (medium) RAII restore of the tag word
     void* ret = threadLocals;  // src: GUESS (low) default return value
-    Struct_14030f470_tableObj* table = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) hash table object
+    BSMapBase* table = (BSMapBase*)owner->overlappedMultiboundMap;  // src: GUESS (medium) hash table object
     if (table) {
         unsigned bucketIdx = 0;  // src: GUESS (medium) bucket scan index
         unsigned bucketCount = table->bucketCount;  // src: GUESS (medium) bucket count
-        Struct_14030f470_tableObj* node = nullptr;  // src: GUESS (medium) current bucket entry
+        BSMapBase* node = nullptr;  // src: GUESS (medium) current bucket entry
         if (bucketCount) {
             char** buckets = (char**)table->buckets;  // src: GUESS (medium) bucket array
             while (1) {
-                node = (Struct_14030f470_tableObj*)buckets[bucketIdx];
+                node = (BSMapBase*)buckets[bucketIdx];
                 if (node) break;
                 if (++bucketIdx >= bucketCount) goto LABEL_20;
             }
             do {
-                Struct_14030f470_tableObj* curTable = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table reloaded each pass
+                BSMapBase* curTable = (BSMapBase*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table reloaded each pass
                 Struct_14030f470_chain* chain = (Struct_14030f470_chain*)node->buckets;  // src: GUESS (medium) per-entry node list head
-                if (node->next) {
-                    node = (Struct_14030f470_tableObj*)node->next;
+                if ((*(void **)node)) {
+                    node = (BSMapBase*)(*(void **)node);
                 } else {
                     unsigned nextIdx = ((unsigned int (*)(void*, unsigned int))(*(const NiTMapBase_vtbl**)curTable)->KeyToHashIndex)(curTable, node->bucketCount) + 1;  // src: GUESS (medium) next bucket index from vcall hash
                     unsigned nextBucketCount = curTable->bucketCount;  // src: GUESS (medium) bucket count
@@ -974,7 +952,7 @@ void* TESWorldSpace::ClearFormHashTable() {
                     } else {
                         char** nextBuckets = (char**)curTable->buckets;  // src: GUESS (medium) bucket array
                         while (1) {
-                            node = (Struct_14030f470_tableObj*)nextBuckets[nextIdx];
+                            node = (BSMapBase*)nextBuckets[nextIdx];
                             if (node) break;
                             nextIdx = nextIdx + 1;
                             if (nextIdx >= nextBucketCount) goto LABEL_12;
@@ -999,7 +977,7 @@ void* TESWorldSpace::ClearFormHashTable() {
         }
     LABEL_20:
         ret = (void*)NiTMapBase_RemoveAll_15600(owner->overlappedMultiboundMap);  // src: GUESS (low)
-        Struct_14030f470_tableObj* tableObj = (Struct_14030f470_tableObj*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table object for vcall delete
+        BSMapBase* tableObj = (BSMapBase*)owner->overlappedMultiboundMap;  // src: GUESS (medium) table object for vcall delete
         if (tableObj) ret = ((PolymorphicObject*)tableObj)->DeletingDtor(1);
         owner->overlappedMultiboundMap = nullptr;
     }

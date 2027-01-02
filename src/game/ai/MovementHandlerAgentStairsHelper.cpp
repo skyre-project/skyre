@@ -2,6 +2,8 @@
 // Layout: types/MovementHandlerAgentStairsHelper.h
 #include "static_fixed_name.h"
 #include "types/IMovementSetStaticAvoider.h"
+#include "types/Character.h"
+#include "types/bhkCharacterController.h"
 #include "types/IMovementQueryStaticAvoider.h"
 #include "types/IMovementState.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -24,18 +26,6 @@ struct Struct_1407a67b0_arUpdateData {
 };
 }
 struct TESForm;
-
-// Opaque_1407a67b0_owner: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407a67b0_owner;
-
-namespace {
-// Struct_1407a67b0_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a67b0_resolved {
-    unsigned char _pad_0[0x304];
-    unsigned int surfaceMaterial;  // 304  src: GUESS (low) (field of bhkCharacterController)
-};
-static_assert(sizeof(Struct_1407a67b0_resolved) == 0x308, "Struct_1407a67b0_resolved layout");
-}
 
 namespace {
 // Struct_1407a67b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -70,7 +60,6 @@ extern "C" int DAT_14324fde8;
 extern "C" char DAT_14324fde0[];
 
 // sub_1407a6610  name: MovementHandlerAgentStairsHelper::MovementHandlerAgentStairsHelper  // src: LE_MAP (??0MovementHandlerAgentStairsHelper@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407a6610: MovementHandlerAgentStairsHelper ctor (base ctor, zero +0x20, set vptrs at +0 and +0x18)
 MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper::Construct_1407a6610() {
     SKD_FN(1407a6610);
     this->Construct();
@@ -99,9 +88,9 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* n
     SKD_FN(1407a67b0);
     const WholeObject<MovementHandlerAgentStairsHelper, 0x18> self(this);  // called through the IMovementHandlerAgent part at 18
     bool isActive = false;  // src: GUESS (medium) set when the referenced object passes the check below
-    Opaque_1407a67b0_owner* owner = (Opaque_1407a67b0_owner*)self->actor;  // src: GUESS (medium) object at self+0x8
+    Character* owner = self->actor;  // src: GUESS (medium) object at self+0x8
     if (owner) {
-        Struct_1407a67b0_resolved* resolved = (Struct_1407a67b0_resolved*)Actor_GetCharController((char*)owner);  // src: GUESS (medium) object resolved from owner
+        bhkCharacterController* resolved = (bhkCharacterController*)Actor_GetCharController((char*)owner);  // src: GUESS (medium) object resolved from owner
         if (resolved) {
             if (((unsigned char (*)(unsigned int))&bhkUtilFunctions_GetMaterialIsStairs)(resolved->surfaceMaterial))  // src: GUESS (low) flag at +0x304 gates activity
                 isActive = true;
@@ -132,7 +121,7 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(void** arUpdateData /* n
 }
 
 // sub_1407a68e0  name: MovementHandlerAgentStairsHelper::`scalar deleting destructor'  // src: LE_MAP (??_GMovementHandlerAgentStairsHelper@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementHandlerAgentStairsHelper)
-// sub_1407a68e0: MovementHandlerAgentStairsHelper ctor (vptrs at +0 and +0x18), optional sized free (size 0x30) when bit0 of flag is set.
+// sub_1407a68e0: Destroys the object; the caller's flag says whether its memory is freed too.
 MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407a68e0);
     (*(void**)(this)) = MovementHandlerAgentStairsHelper_vftable;

@@ -1,6 +1,7 @@
 // name: BSScript_SaveScatterTableEntries  // src: GUESS (confidence: low) (iterates 0x18-byte hash-table entries, writes key/value strings and flag words to a writer)
 // sub_1414ad650: serializes scatter-table entries and their ref-counted inner objects to a stream
 #include "types/Struct_1414ad650.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -27,17 +28,6 @@ struct Struct_1414ad650_inner {
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1414ad650_inner) == 0x28, "Struct_1414ad650_inner layout");
-}
-
-namespace {
-// Struct_1414ad650_table_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1414ad650_table_owner {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    unsigned long long tableBase;  // 20  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1414ad650_table_owner) == 0x28, "Struct_1414ad650_table_owner layout");
 }
 
 namespace {
@@ -109,10 +99,10 @@ __forceinline bool WriteU32(char* ctx /* src: GUESS (medium) */, unsigned int va
 
 }  // namespace
 
-extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owner* table_owner /* src: GUESS (medium) */, Struct_1414ad650* writer /* src: GUESS (medium) */) {
+extern "C" unsigned __int64 __fastcall sub_1414ad650(clib::BSTScatterTableBody* table_owner /* src: GUESS (medium) */, Struct_1414ad650* writer /* src: GUESS (medium) */) {
     uint64_t* entry = nullptr;  // src: GUESS (medium)
     uint64_t entryEnd = 0;  // src: GUESS (medium)
-    uint64_t tableBase = table_owner->tableBase;  // src: GUESS (medium)
+    uint64_t tableBase = (unsigned long long)table_owner->entries;  // src: GUESS (medium)
     if (tableBase) {
         entryEnd = tableBase + 0x18ULL * table_owner->capacity;
         bool found = false;

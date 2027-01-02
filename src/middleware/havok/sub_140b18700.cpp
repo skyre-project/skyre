@@ -1,6 +1,8 @@
 // name: hkbSenseHandleModifier::updateHandleIn  // src: GUESS (confidence: medium) (goes up the frames of the handle the user gave, works out its distance and stores the output values)
 // sub_140b18700: resolves the node chain under a1+0xA8, runs per-node virtual dispatch, and copies result fields to a1.
 #include "types/hkLocalFrame.h"
+#include "types/hkpEntity.h"
+#include "types/hkaRagdollInstance.h"
 #include "types/hkpRigidBody.h"
 #include "types/hkbSenseHandleModifier.h"
 #include "types/hkbHandle.h"
@@ -23,27 +25,6 @@ struct Struct_140b18700_v23 {
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140b18700_v23) == 0x48, "Struct_140b18700_v23 layout");
-}
-
-namespace {
-// Struct_140b18700_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b18700_v {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x140];        // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    void* localFrame;                       // 2B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b18700_v) == 0x2B8, "Struct_140b18700_v layout");
-}
-
-namespace {
-// Struct_140b18700_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140b18700_arr {
-    unsigned char _pad_0[0x10];
-    void* rigidBodies;                        // 10  src: GUESS (medium)
-    int count;                          // 18  src: GUESS (low)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140b18700_arr) == 0x20, "Struct_140b18700_arr layout");
 }
 
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
@@ -80,26 +61,26 @@ extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* modifier /* 
         if (node) {
             char* list = (char*)node->ragdollDriver;
             int i = 0;
-            Struct_140b18700_arr* arr;
+            hkaRagdollInstance* arr;
             int cnt;
             if (list)
-                arr = (Struct_140b18700_arr*)hkbRagdollDriver_getRagdoll(list);
+                arr = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(list);
             else
                 arr = 0;
-            if (arr->count > 0) {
-                cnt = arr->count;
+            if (arr->rigidBodies.size > 0) {
+                cnt = arr->rigidBodies.size;
                 long long off = 0;
                 do {
-                    Struct_140b18700_v* v = (Struct_140b18700_v*)*(char**)(off + (char*)arr->rigidBodies);
-                    hkVector4_setTransformedInversePos(localPos, (const __m128*)&v->transform, target);
+                    hkpEntity* v = (hkpEntity*)*(char**)(off + (char*)arr->rigidBodies.data);
+                    hkVector4_setTransformedInversePos(localPos, (const __m128*)&v->motion.motionState, target);
                     if (v->localFrame) {
                         hkbClosestLocalFrameCollector_setRigidBody(collector, (char*)v);
                         (*(void (**)(void*, void*, float, void*))(*(char**)v->localFrame + 0x30))(
-                            v->localFrame, localPos, f4, collector);
+                            (void *)v->localFrame, localPos, f4, collector);
                     }
                     ++i;
                     off += 8;
-                } while (i < arr->count);
+                } while (i < arr->rigidBodies.size);
             }
         } else {
             hkVector4_setTransformedInversePos(localPos, (const __m128*)&rbx->motion.motionState.transform.rotation.col0.x, target);

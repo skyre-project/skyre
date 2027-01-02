@@ -14,9 +14,6 @@ struct TESFile;
 struct TESForm;
 struct TESTopicInfo;
 
-// Opaque_1403edf40_info: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403edf40_info;
-
 namespace {
 // Struct_1403edf40_reentryGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403edf40_reentryGuard {
@@ -90,9 +87,9 @@ void TESTopic::RefreshFromSourceFiles(TESFile* refreshSource /* src: GUESS (low)
     if (this->numTopicInfos) {
         unsigned int count;  // src: GUESS (medium)
         do {
-            Opaque_1403edf40_info* info = (Opaque_1403edf40_info*)((char**)this->topicInfos)[(size_t)firstIndex];  // src: GUESS (medium)
+            TESTopicInfo* info = (TESTopicInfo*)((char**)this->topicInfos)[(size_t)firstIndex];  // src: GUESS (medium)
             if (info)
-                TESTopicInfo_SetInfoIndex((TESTopicInfo*)info, firstIndex);
+                TESTopicInfo_SetInfoIndex(info, firstIndex);
             count = this->numTopicInfos;
             ++firstIndex;
         } while ((unsigned int)firstIndex < count);

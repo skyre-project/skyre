@@ -1,6 +1,7 @@
 // name: bnet::Mods::CreateReleaseNotesRequest::OnResponse  // src: GUESS (confidence: high) (CreateReleaseNotesRequest JSON response handler)
 // Reconstruct sub_1413515b0: CreateReleaseNotesRequest JSON response handler
 #include "bnet_http_response.h"
+#include "types/bnet__Request.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -22,15 +23,6 @@ struct Struct_1413515b0_unk23028 {
     unsigned long long unk90;  // 90
 };
 static_assert(sizeof(Struct_1413515b0_unk23028) == 0x98, "Struct_1413515b0_unk23028 layout");
-}
-
-namespace {
-// Struct_1413515b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413515b0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413515b0_a1) == 0x23030, "Struct_1413515b0_a1 layout");
 }
 
 namespace {
@@ -117,7 +109,7 @@ struct UniquePtr {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" void** sub_1413515b0(bnet__Request* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     void* respNode = out;
     JSONParser_ProcessStringToken_51b60(client, reply);
     long long mappedError = bnet_Mods_MapError(reply->status, reply->code, reply->context);

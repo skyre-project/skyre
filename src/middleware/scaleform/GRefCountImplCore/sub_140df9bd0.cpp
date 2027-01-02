@@ -1,20 +1,13 @@
 // name: GHashSetBase<GFxFontHandle*>::GetAlt  // src: GUESS (confidence: medium) (looks a font up by name and style in the chained table and returns its place or null)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
+#include "types/GHashSetBase__TableType.h"
 
 namespace {
 // Struct_140df9bd0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df9bd0_self_h {
     unsigned char _pad_0[0x20];
     unsigned char values[0x8];  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140df9bd0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140df9bd0_self {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -116,7 +109,7 @@ extern "C" void* sub_140df9bd0(void* self, Struct_140df9bd0_a2* key /* src: GUES
     unsigned long long len = 0xFFFFFFFFFFFFFFFFull;
     do { ++len; } while (name[len]);
     unsigned int flags = key->flags;
-    unsigned long long idx = ((Struct_140df9bd0_self*)(*(char**)self))->sizeMask &
+    unsigned long long idx = ((GHashSetBase__TableType*)(*(char**)self))->SizeMask &
                              (GString_BernsteinHashFunctionCIS(name, len, 0x1505) ^ (flags & 3));
     long long unk00 = idx;
     Struct_140df9bd0_v10* slot = (Struct_140df9bd0_v10*)&((Struct_140df9bd0_self_el*)(*(char**)self))[idx].unk10[0];

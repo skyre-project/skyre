@@ -2,6 +2,7 @@
 // Layout: types/BaseExtraList.h
 #include "mem_context.h"
 #include "types/MemoryManager.h"
+#include "types/ExtraLinkedRef.h"
 #include "types/NiRefObject.h"
 #include "types/BSHandleRefObject.h"
 #include "types/TESObjectREFRDef__ILinkedReferenceFunctor.h"
@@ -119,19 +120,6 @@ static_assert(sizeof(Struct_140156960_tlsCtx) == 0x28, "Struct_140156960_tlsCtx 
 }
 
 namespace {
-// Struct_140167ae0_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140167ae0_extra {
-    unsigned char _pad_0[0x10];
-    int capacity;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-    unsigned char entries[0x10];          // 18  src: GUESS (medium)
-    unsigned int count;                 // 28  src: GUESS (low)
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140167ae0_extra) == 0x30, "Struct_140167ae0_extra layout");
-}
-
-namespace {
 // Struct_140167c20_extraEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167c20_extraEntry {
     unsigned char _pad_0[0x10];
@@ -233,7 +221,6 @@ extern "C" void* ExtraInteraction_ctor(ExtraInteraction*, void*);  // 14018c280
 extern "C" char vtbl_1417ea458[];
 
 // sub_140156960  name: BaseExtraList::~BaseExtraList  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140156960: BaseExtraList destructor body
 void BaseExtraList::Destruct() {
     SKD_FN(140156960);
     *((void**)this) = vtbl_1417e99a8;
@@ -380,12 +367,12 @@ int BaseExtraList::GetExtraLevel() {
 // sub_140167ae0: broadcast sub_140167cf0 across extra-data 0x50 entries
 void BaseExtraList::PropagateLinkedRefChild(TESObjectREFR* src /* src: GUESS (low) (hashed key source passed to sub_1402f60c0) */) {
     SKD_FN(140167ae0);
-    Struct_140167ae0_extra* extra = (Struct_140167ae0_extra*)this->GetExtraByType(0x50);  // src: GUESS (medium) (extra-data lookup for type 0x50)
+    ExtraLinkedRef* extra = (ExtraLinkedRef*)this->GetExtraByType(0x50);  // src: GUESS (medium) (extra-data lookup for type 0x50)
     if (extra) {
-        unsigned int count = extra->count;  // src: GUESS (medium) (entry count)
+        unsigned int count = extra->linkedRefCount;  // src: GUESS (medium) (entry count)
         if (count) {
-            int cap = extra->capacity;  // src: GUESS (medium) (capacity; negative means inline storage)
-            Entry* base = (Entry*)&extra->entries;  // src: GUESS (medium) (entry array start)
+            int cap = extra->linkedRefs.unk00;  // src: GUESS (medium) (capacity; negative means inline storage)
+            Entry* base = (Entry*)&extra->linkedRefs.unk08;  // src: GUESS (medium) (entry array start)
             Entry* cur = base;  // src: GUESS (high) (iterator)
             if (cap >= 0) {
                 cur = *(Entry**)base;  // heap storage: entries live behind a pointer

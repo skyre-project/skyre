@@ -2,17 +2,7 @@
 // sub_140c3cf70: validate packfile header against this platform; on failure writes an error string to *a2 and returns 1 (0 = hash mismatch).
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c3cf70_packfileData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c3cf70_packfileData {
-    unsigned int magic;                 // 00  src: GUESS (medium)
-    unsigned int magicCheck;                 // 04  src: GUESS (low)
-    unsigned char _pad_8[0x20];
-    unsigned char contentsVersion[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3cf70_packfileData) == 0x30, "Struct_140c3cf70_packfileData layout");
-}
+#include "types/hkPackfileHeader.h"
 
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" void* GetGlobal_34220();  // 140b34220
@@ -20,7 +10,7 @@ extern "C" int hkString_strCmp(char* a, void* b);  // 140aa58f0
 extern "C" char DAT_1420c2888[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140c3cf70(Struct_140c3cf70_packfileData* packfileData /* name src: FO4_PDB */, const char** errOut /* name src: FO4_PDB */) {
+extern "C" int sub_140c3cf70(hkPackfileHeader* packfileData /* name src: FO4_PDB */, const char** errOut /* name src: FO4_PDB */) {
     struct Buf {
         unsigned a[10];
         unsigned char b;
@@ -29,12 +19,12 @@ extern "C" int sub_140c3cf70(Struct_140c3cf70_packfileData* packfileData /* name
     } buf;
     if (packfileData) {
         hkString_memSet((char*)&buf, (char*)(uintptr_t)0xFFFFFFFFu, (char*)(uintptr_t)0x40u);
-        bool magicOk = packfileData->magic == 0x57E0E057u;
+        bool magicOk = packfileData->magic[0] == 0x57E0E057u;
         buf.a[0] = 0x57E0E057u;
         buf.a[1] = 0x10C0C010u;
         buf.b = 0;
         buf.c = 0;
-        if (magicOk && packfileData->magicCheck == 0x10C0C010u) {
+        if (magicOk && packfileData->magic[1] == 0x10C0C010u) {
             if ((unsigned char)((char*)packfileData)[0x10] == (unsigned char)hkStructureLayout_HostLayoutRules[0]) {
                 if ((unsigned char)((char*)packfileData)[0x11] == (unsigned char)hkStructureLayout_HostLayoutRules[1]) {
                     if ((unsigned char)((char*)packfileData)[0x12] == (unsigned char)hkStructureLayout_HostLayoutRules[2]) {

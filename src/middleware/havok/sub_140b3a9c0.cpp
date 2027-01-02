@@ -1,5 +1,6 @@
 // name: hkpSphereShape::getAabbImpl  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x7 of hkpShape; Havok's name for it; CommonLib: GetAabbImpl)
 // sub_140b3a9c0: AABB (min, max) = xform[3] -/+ (a3 + a1[+0x20]) splatted.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConvexShape.h"
 #include <intrin.h>
 

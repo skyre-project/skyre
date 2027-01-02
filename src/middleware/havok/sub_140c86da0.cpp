@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/hkpCdBody.h"
+#include "types/hkpCollisionInput.h"
 
 namespace {
 // Struct_timerMark_timerMark_2: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -35,15 +37,6 @@ static_assert(sizeof(Struct_140c86da0_v11) == 0x38, "Struct_140c86da0_v11 layout
 }
 
 namespace {
-// Struct_140c86da0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c86da0_a3 {
-    unsigned char _pad_0[0x10];
-    float tolerance;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c86da0_a3) == 0x14, "Struct_140c86da0_a3 layout");
-}
-
-namespace {
 // Struct_140c86da0_boxData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c86da0_boxData {
     unsigned char _pad_0[0x20];
@@ -61,16 +54,6 @@ struct Struct_140c86da0_sphData {
     float sphRadius;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c86da0_sphData) == 0x24, "Struct_140c86da0_sphData layout");
-}
-
-namespace {
-// Struct_140c86da0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c86da0_a1 {
-    void* sphData;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    void* sphereMotion;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c86da0_a1) == 0x18, "Struct_140c86da0_a1 layout");
 }
 
 namespace {
@@ -116,11 +99,11 @@ struct alignas(16) Contact {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low) */, Struct_140c86da0_a2* boxBody /* src: GUESS (low) */, Struct_140c86da0_a3* input /* src: GUESS (low) */, char** collector /* src: GUESS (low) */) {
+extern "C" void sub_140c86da0(hkpCdBody* sphereBody /* src: GUESS (low) */, Struct_140c86da0_a2* boxBody /* src: GUESS (low) */, hkpCollisionInput* input /* src: GUESS (low) */, char** collector /* src: GUESS (low) */) {
     timerMark(str_TtSphereBox);
-    Struct_140c86da0_v11* sphereMotion = (Struct_140c86da0_v11*)sphereBody->sphereMotion;
+    Struct_140c86da0_v11* sphereMotion = (Struct_140c86da0_v11*)sphereBody->motion;
     Struct_140c86da0_boxData* boxData = (Struct_140c86da0_boxData*)boxBody->boxData;
-    Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)sphereBody->sphData;
+    Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)sphereBody->shape;
     char* mat = (char*)boxBody->mat;
     __m128 localPos;
     hkVector4_setTransformedInversePos(&localPos, (const __m128*)mat, (const __m128*)&sphereMotion->translation);

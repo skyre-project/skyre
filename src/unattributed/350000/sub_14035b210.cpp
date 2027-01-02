@@ -11,15 +11,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14035b210_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14035b210_handleObj {
-    unsigned char _pad_0[0x14];
-    unsigned int targetId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14035b210_handleObj) == 0x18, "Struct_14035b210_handleObj layout");
-}
-
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420df628[];
 extern "C" unsigned int DAT_14369a278;
@@ -53,12 +44,12 @@ extern "C" char sub_14035b210(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     Actor* actor = (Actor*)RTDynamicCast_a97da(refr, 0, TESObjectREFR_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (high)
     if (actor) {
         unsigned int handle = actor->currentCombatTarget;  // src: GUESS (medium)
-        Struct_14035b210_handleObj* handleObj = 0;  // src: GUESS (medium)
+        Actor* handleObj = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &handleObj);
         {
             Rel g = {(char*)handleObj};
             if (handleObj) {
-                targetId = handleObj->targetId;
+                targetId = handleObj->formID;
                 Script_PutNumericIDInFloat(&targetId, outResult);
             }
         }

@@ -2,6 +2,7 @@
 // sub_14158b500: cloned from sub_14158b350 (same instruction shape; address references re-pointed by shapeclone.py)
 // Copies a 32-byte record into a looked-up slot, sets errno/invalid-param on null source, then dispatches vtable calls on the global object.
 #include "d3d11_slots.h"
+#include "types/BSImagespaceShader.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -18,16 +19,6 @@ static_assert(sizeof(Struct_14158b500_src) == 0x14, "Struct_14158b500_src layout
 
 // Opaque_14158b500_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14158b500_src;
-
-namespace {
-// Struct_14158b500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14158b500_self {
-    unsigned char _pad_0[0x1A1];
-    unsigned char isComputeShader;  // 1A1  src: GUESS (medium)
-    unsigned char _pad_1A2[0x6];
-};
-static_assert(sizeof(Struct_14158b500_self) == 0x1A8, "Struct_14158b500_self layout");
-}
 
 namespace {
 // Struct_14158b500_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -47,7 +38,7 @@ extern "C" bool BSShader_FindShaderPair(BSShader* self, unsigned int a, unsigned
 extern "C" char DAT_143331f40[];
 extern "C" char* DAT_143331f30;
 
-extern "C" void sub_14158b500(Struct_14158b500_self* self /* src: GUESS (high) */, Opaque_14158b500_src* src /* src: GUESS (medium) */) {
+extern "C" void sub_14158b500(BSImagespaceShader* self /* src: GUESS (high) */, Opaque_14158b500_src* src /* src: GUESS (medium) */) {
     Struct_14158b500_slot* slotPtr;  // src: GUESS (low) out-param of the lookup
     if (self->isComputeShader)
         return;

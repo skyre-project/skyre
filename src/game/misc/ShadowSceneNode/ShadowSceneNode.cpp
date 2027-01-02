@@ -1,5 +1,6 @@
 // ShadowSceneNode: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ShadowSceneNode.h
+#include <math.h>
 #include "mem_context.h"
 #include "types/MemoryManager.h"
 #include "ref_release.h"
@@ -46,15 +47,6 @@ static_assert(sizeof(Struct_14150c810_unk00) == 0x18, "Struct_14150c810_unk00 la
 struct Opaque_14150c810_params__p;
 
 namespace {
-// Struct_14150cb10_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14150cb10_lockGuard {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned int lockCount;                 // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14150cb10_lockGuard) == 0x8, "Struct_14150cb10_lockGuard layout");
-}
-
-namespace {
 // Struct_14150e090_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150e090_entry {
     unsigned char _pad_0[0x520];
@@ -98,30 +90,6 @@ struct Struct_141511980_sub {
     unsigned char _pad_13C[0x4];
 };
 static_assert(sizeof(Struct_141511980_sub) == 0x140, "Struct_141511980_sub layout");
-}
-
-namespace {
-// Struct_14150c810_emitter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14150c810_emitter {
-    Struct_14150c810_unk00* unk00;  // 00
-    unsigned char _pad_8[0x3E];
-    char dynamic;                         // 46  src: GUESS (low) (field of BSLight)
-    char portalStrict;                         // 47  src: GUESS (low) (field of BSLight)
-    unsigned char _pad_48[0x19];
-    char affectLand;                         // 61  src: GUESS (low) (field of BSLight)
-    char affectWater;                         // 62  src: GUESS (low) (field of BSLight)
-    char lodFade;                         // 63  src: GUESS (low) (field of BSLight)
-    unsigned char _pad_64[0xBC];
-    void* portalGraph;  // 120  src: GUESS (medium)
-    unsigned char _pad_128[0x8];
-    void* curve;                       // 130  src: GUESS (medium)
-    void* mods;                       // 138  src: GUESS (medium)
-    unsigned char _pad_140[0x400];
-    float unk540;  // 540
-    unsigned char _pad_544[0x10];
-    unsigned int unk554;  // 554
-};
-static_assert(sizeof(Struct_14150c810_emitter) == 0x558, "Struct_14150c810_emitter layout");
 }
 
 namespace {
@@ -471,7 +439,6 @@ struct Vec3 {
 }
 
 // sub_14150c000  name: ShadowSceneNode::~ShadowSceneNode  // src: FO4_PDB (order: between 14150ba50 and 14150c280; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 484, here 631)
-// sub_14150c000: ShadowSceneNode::~ShadowSceneNode
 void ShadowSceneNode::Destruct() {
     SKD_FN(14150c000);
     ShadowSceneNode_14150c000* self = (ShadowSceneNode_14150c000*)this;
@@ -490,41 +457,41 @@ char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* par
     SKD_FN(14150c810);
     Params* params /* src: GUESS (medium) */ = (Params*)params__p;
     AutoMemContext ts(MC_RENDER_SHADOWS);
-    Struct_14150c810_emitter* emitter;  // src: GUESS (medium)
+    BSShadowLight* emitter;  // src: GUESS (medium)
     if (src && (CallSlot<void*>(&NiObject_vtbl::GetRTTI, src) == NiDirectionalLight_ms_RTTI || CallSlot<void*>(&NiObject_vtbl::GetRTTI, src) == NiPointLight_ms_RTTI)) {
         RecLockGuard g(&this->lightQueueLock);
         if (params->spatial) {
             AutoMemContext ts2(MC_RENDER_SHADOWS);
             if (params->angle < 3.1415927f) {
                 BSShadowFrustumLight* mem = (BSShadowFrustumLight*)MemoryManager_Allocate_0b9f0(0x578);  // src: GUESS (confidence: medium) (read off the code: mem -> BSShadowFrustumLight)
-                emitter = (Struct_14150c810_emitter*)(mem ? mem->Construct(params->angle, params->inner, params->outer, 0.0f) : 0);  // src: GUESS (low)
+                emitter = (BSShadowLight*)(mem ? mem->Construct(params->angle, params->inner, params->outer, 0.0f) : 0);  // src: GUESS (low)
             } else if (params->angle < 6.2831855f) {
                 void* mem = MemoryManager_Allocate_0b9f0(0x560);
-                emitter = (Struct_14150c810_emitter*)(mem ? BSShadowParabolicLight_ctor(mem, false) : 0);  // src: GUESS (low)
+                emitter = (BSShadowLight*)(mem ? BSShadowParabolicLight_ctor(mem, false) : 0);  // src: GUESS (low)
             } else {
                 void* mem = MemoryManager_Allocate_0b9f0(0x560);
-                emitter = (Struct_14150c810_emitter*)(mem ? BSShadowParabolicLight_ctor(mem, true) : 0);  // src: GUESS (low)
+                emitter = (BSShadowLight*)(mem ? BSShadowParabolicLight_ctor(mem, true) : 0);  // src: GUESS (low)
             }
-            emitter->unk540 = params->f14;
-            emitter->unk554 = params->u18;
+            emitter->shadowBiasScale = params->f14;
+            emitter->sceneGraphIndex = params->u18;
         } else {
             void* mem = MemoryManager::Instance().Allocate(0x140, 0, 0);
-            emitter = (Struct_14150c810_emitter*)(mem ? BSLight_ctor(mem) : 0);  // src: GUESS (low)
+            emitter = (BSShadowLight*)(mem ? BSLight_ctor(mem) : 0);  // src: GUESS (low)
         }
         ((BSLight*)emitter)->SetLight((NiLight*)src);
-        emitter->dynamic = params->b0;
-        emitter->portalStrict = params->b2;
-        emitter->affectLand = params->b3;
-        emitter->affectWater = params->b4;
+        (*(char*)&emitter->dynamic) = params->b0;
+        (*(char*)&emitter->portalStrict) = params->b2;
+        (*(char*)&emitter->affectLand) = params->b3;
+        (*(char*)&emitter->affectWater) = params->b4;
         RC* newCurve = params->curve;  // src: GUESS (medium)
-        RC* oldCurve = (RC*)emitter->curve;  // src: GUESS (medium)
+        RC* oldCurve = (RC*)(*(void **)&emitter->objectNode);  // src: GUESS (medium)
         if (oldCurve != newCurve) {
             if (newCurve) _InterlockedIncrement(&newCurve->rc);
-            emitter->curve = newCurve;
+            (*(void **)&emitter->objectNode) = newCurve;
             if (oldCurve && _InterlockedExchangeAdd(&oldCurve->rc, -1) == 1) ((NiRefObject*)oldCurve)->DeleteThis();
         }
-        emitter->lodFade = params->b5;
-        emitter->mods = params->mods;
+        (*(char*)&emitter->lodFade) = params->b5;
+        (*(void **)&emitter->lensFlareData) = params->mods;
         Struct_14150c810_mods* mods = params->mods;
         if (mods) {
             void** it = mods->size == 0 ? 0 : (void**)mods->entries;
@@ -537,7 +504,7 @@ char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* par
             }
         }
         BSTArray_PushRefPtr(&this->lightQueueAdd, emitter);  // src: GUESS (low)
-        emitter->portalGraph = this->portalGraph;
+        (*(void **)&emitter->portalGraph) = this->portalGraph;
     } else {
         emitter = 0;
     }
@@ -547,7 +514,7 @@ char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* par
 // sub_14150cb10  name: ShadowSceneNode::AddLight  // src: COMMONLIB (CommonLibSSE-po3)
 int ShadowSceneNode::AddLight(BSLight* light /* src: GUESS (high) */) {
     SKD_FN(14150cb10);
-    Struct_14150cb10_lockGuard* lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &this->lightQueueLock);
     char* addQueue = (char*)&this->lightQueueAdd;  // src: GUESS (medium)
     AllocFn allocator;  // src: GUESS (medium)
@@ -562,7 +529,7 @@ int ShadowSceneNode::AddLight(BSLight* light /* src: GUESS (high) */) {
     }
     long long portalGraphBits = (long long)this->portalGraph;  // src: GUESS (medium)
     *(long long*)&light->portalGraph = portalGraphBits;
-    Struct_14150cb10_lockGuard* lockOwner = lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockOwner = lockGuard;  // src: GUESS (medium)
     if (lockOwner) {
         _mm_lfence();
         unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
@@ -1061,7 +1028,7 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph* ctx) {
 }
 
 // sub_141514280  name: ShadowSceneNode::~ShadowSceneNode  // src: COMMONLIB (vtable slot 0x0: ~ShadowSceneNode() override)
-// deleting dtor: sub_14150c000(this); if (flags & 1) free(this, 0x308); return this
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ShadowSceneNode* ShadowSceneNode::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(141514280);
     this->Destruct();
@@ -1142,7 +1109,7 @@ void ShadowSceneNode::UpdateShadowLights() {
                     Vec3 maxPt = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
 
                     float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-                    float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
+                    float dist = sqrtf(distSq);  // src: GUESS (medium)
 
                     float minX, minY, maxX, maxY;  // src: GUESS (medium)
                     if (dist < radius + ((NiCamera*)cam)->viewFrustum.fNear) {

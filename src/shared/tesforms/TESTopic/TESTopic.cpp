@@ -63,12 +63,6 @@ struct Opaque_1403ed880_childArray;
 namespace {
 // Struct_1403eddf0_topicInfoPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of TESTopicInfo at the same offsets
-struct Struct_1403eddf0_topicInfoPtr {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x18];
-    long long parentTopic;  // 20
-};
-static_assert(sizeof(Struct_1403eddf0_topicInfoPtr) == 0x28, "Struct_1403eddf0_topicInfoPtr layout");
 }
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
@@ -372,10 +366,10 @@ long long TESTopic::InitItemImpl_1403eddf0() {
         }
         if (this->numTopicInfos) {
             do {
-                Struct_1403eddf0_topicInfoPtr* topicInfoPtr = (Struct_1403eddf0_topicInfoPtr*)((long long**)this->topicInfos)[(long long)infoIdx];  // src: GUESS (medium) current topic info
+                TESTopicInfo* topicInfoPtr = (TESTopicInfo*)((long long**)this->topicInfos)[(long long)infoIdx];  // src: GUESS (medium) current topic info
                 if (topicInfoPtr) {
-                    char* vtblPtr = (char*)topicInfoPtr->unk00;  // src: GUESS (medium) vtable of topic info
-                    topicInfoPtr->parentTopic = (long long)this;
+                    char* vtblPtr = (char*)(*(void **)topicInfoPtr);  // src: GUESS (medium) vtable of topic info
+                    topicInfoPtr->parentTopic = (TESTopic *)(long long)this;
                     ((TESForm*)topicInfoPtr)->InitItemImpl();
                     TESTopicInfo_SetInfoIndex((char*)topicInfoPtr, infoIdx);
                 }
@@ -590,7 +584,7 @@ struct TopicDtorBody_1403f0910 {
 }
 
 // sub_1403f0910  name: TESTopic::~TESTopic  // src: COMMONLIB (vtable slot 0x0: ~TESTopic() override)
-// TESTopic dtor body (sub_1403f0910): reset vtables, release entries, base dtors, optional delete(size 0x60).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/TESTopic_3f0910.cpp)
 TESTopic* TESTopic::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403f0910);

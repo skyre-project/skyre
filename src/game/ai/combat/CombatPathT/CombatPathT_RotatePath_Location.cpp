@@ -22,14 +22,6 @@ struct BGSLoadGameBuffer;
 struct BGSSaveGameBuffer;
 struct CombatPathT;
 
-namespace {
-// Struct_1408eb730_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408eb730_this {
-    unsigned char _pad_0[0x48];
-    unsigned char destination[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408eb730_this) == 0x50, "Struct_1408eb730_this layout");
-}
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* self, BGSSaveGameBuffer* buffer);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* r);  // 1408db940
@@ -45,7 +37,7 @@ void* CombatPathT_RotatePath_Location::SaveGame_1408eb730(BGSSaveGameBuffer* ser
     SKD_FN(1408eb730);
     ((CombatPath*)this)->CombatPath::SaveGame(serializer);
     CombatPathRequest_CombatPathingRequestStandard_SaveGame(&this->request, serializer);
-    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408eb730_this*)this)->destination, serializer);
+    return CombatPathDestinationLocation_SaveGame((CombatPathT*)this->destination, serializer);
 }
 // sub_1408eb770  name: CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408eb770: forwards init calls on two sub-objects; if state field +0x14 == 6, runs sub_1408d8fd0.
@@ -54,7 +46,7 @@ void CombatPathT_RotatePath_Location::LoadGame_1408eb770(BGSLoadGameBuffer* r /*
     SKD_FN(1408eb770);
     ((CombatPath*)this)->CombatPath::LoadGame(r);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&this->request, r);
-    CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408eb730_this*)this)->destination, r);
+    CombatPathDestinationLocation_LoadGame((CombatPathT*)this->destination, r);
     if ((int)this->state == 6)  // state field at +0x14
         CombatPath_Queue(this);
 }
@@ -71,7 +63,6 @@ struct RequestRef_1408eb840 {
 }
 
 // sub_1408eb840  name: CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestRotatePath@@VCombatPathDestinationLocation@@)
-// CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation> scalar dtor: base dtors, release +0x38, optional delete.
 // body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
 long long CombatPathT_RotatePath_Location::Destruct_1408eb840(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408eb840);

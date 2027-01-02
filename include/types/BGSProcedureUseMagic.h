@@ -74,7 +74,7 @@ struct BGSProcedureUseMagic : public BGSProcedureTyped {
     SKD_METHOD void Process(long long* arContext /* name src: FO4_PDB */);          // sub_14048efa0
     SKD_METHOD BGSProcedureUseMagic* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140490fe0
     SKD_METHOD void ProcessHigh(BGSProcessContext* ctx /* src: GUESS (high) */);   // sub_14048f1d0
-    static SKD_METHOD void InitSDM();                   // sub_14048f0f0
+    static __declspec(noinline) void InitSDM();                   // sub_14048f0f0
     SKD_METHOD u64 ProcessLow(u64* arContext /* name src: FO4_PDB */); // sub_140490310
 };
 

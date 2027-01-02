@@ -17,8 +17,6 @@ struct Struct_140196ad0_owner {
 };
 static_assert(sizeof(Struct_140196ad0_owner) == 0x78, "Struct_140196ad0_owner layout");
 }
-namespace {
-}
 extern "C" unsigned DAT_143331f6c;
 extern "C" unsigned char DAT_14219e598;
 extern "C" IOManager* DAT_14331f570;
@@ -38,7 +36,7 @@ int ModelLoader::DisplayDebugLoadingText() {
     if (g_MessageBoxA_5f6e0_int != 1) {
         void* lock = &self->lockReferences;  // src: GUESS (medium) lock passed to LockForRead/UnlockForRead
         BSReadWriteLock_LockForRead(&self->lockReferences);  // BSReadWriteLock::LockForRead
-        int countDiff = self->queuedReferencesSize - self->unk18;  // src: GUESS (low)
+        int countDiff = self->queuedReferencesTable.capacity - self->queuedReferencesTable.free;  // src: GUESS (low)
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);  // BSReadWriteLock::UnlockForRead
         Struct_140196ad0_owner* owner = (Struct_140196ad0_owner*)self->backgroundProcessThread;  // src: GUESS (low)

@@ -51,7 +51,7 @@ struct Guard {
 }
 
 // sub_1401b4570  name: BSTempNodeManager::`scalar deleting destructor'  // src: LE_MAP (??_GBSTempNodeManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BSTempNodeManager; was: BSTempNodeManager::~BSTempNodeManager (src: FNV_XBOX_PDB))
-// sub_1401b4570: call sub_140fd8fa0(this); if (flags & 1) sub_1415a743c(this, 0x130); return this
+// sub_1401b4570: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTempNodeManager* BSTempNodeManager::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1401b4570);
     BSTempNodeManager_dtor(this);

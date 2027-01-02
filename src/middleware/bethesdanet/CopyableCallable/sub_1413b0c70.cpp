@@ -2,6 +2,7 @@
 // sub_1413b0c70 -- if the string slot at +0x2b0 of the service object (+0x23028) is empty, reset it (+8 = 0, +0x10 = 0)
 // and assign a2 through sub_141328a50.
 // retail runs it before the main menu. From the bytes.
+#include "types/bnet__Request.h"
 
 namespace {
 // Struct_1413b0c70_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,17 +25,9 @@ struct Struct_1413b0c70_s {
 static_assert(sizeof(Struct_1413b0c70_s) == 0x18, "Struct_1413b0c70_s layout");
 }
 
-namespace {
-// Struct_1413b0c70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413b0c70_self {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413b0c70_self) == 0x23030, "Struct_1413b0c70_self layout");
-}
 extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
-extern "C" void sub_1413b0c70(Struct_1413b0c70_self* self, const char* text /* src: GUESS (medium) */) {
+extern "C" void sub_1413b0c70(bnet__Request* self, const char* text /* src: GUESS (medium) */) {
     Struct_1413b0c70_o* o = (Struct_1413b0c70_o*)self->callback;
     if (o->textBuffer) return;
     Struct_1413b0c70_s* s = (Struct_1413b0c70_s*)&o->text;

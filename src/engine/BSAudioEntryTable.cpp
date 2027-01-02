@@ -13,9 +13,5 @@ extern "C" void EmptyFunction_d34f0(void*, void*) throw(...);  // 140cd34f0
 long long BSAudioEntryTable::Destruct_140cd22e0() noexcept {
     SKD_FN(140cd22e0);
     BSAudioEntryTable* table = this;
-    try {
-        return BSTHashMap_Clear((char*)&table->unk08, ((char*)&EmptyFunction_d34f0), true);
-    } catch (...) {
-        throw;
-    }
+    return BSTHashMap_Clear((char*)&table->unk08, ((char*)&EmptyFunction_d34f0), true);
 }

@@ -15,15 +15,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1407cd900_vtblPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407cd900_vtblPtr {
-    unsigned char _pad_0[0x1B0];
-    unsigned char unk1B0[0x8];  // 1B0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407cd900_vtblPtr) == 0x1B8, "Struct_1407cd900_vtblPtr layout");
-}
-
-namespace {
 // Struct_1407cd900_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407cd900_target {
     unsigned char _pad_0[0x48];
@@ -158,10 +149,10 @@ extern "C" char sub_1407cd900(float zOffset /* src: GUESS (low) */, Actor* refr 
     unsigned collisionInfo;  // src: GUESS (low)
     unsigned short collisionMask = *((unsigned short*)refr->GetCollisionFilter(&collisionInfo) + 1);  // src: GUESS (low)
     Opaque_1407cd900_dataRef* dataRef = (Opaque_1407cd900_dataRef*)sDragonCrashEffectModel;  // src: GUESS (low)
-    Struct_1407cd900_vtblPtr* vtblPtr = (Struct_1407cd900_vtblPtr*)*(void**)effectObj;  // src: GUESS (low)
+    BSTerrainEffect_vtbl* vtblPtr = (BSTerrainEffect_vtbl*)*(void**)effectObj;  // src: GUESS (low)
     unsigned pathOut;  // src: GUESS (low)
     unsigned* pathRet = refr->GetHandle(&pathOut);  // src: GUESS (low)
-    if ((*(unsigned char (**)(void*, void*, unsigned*, unsigned))vtblPtr->unk1B0)(effectObj, dataRef, pathRet, collisionMask)) {
+    if ((*(unsigned char (**)(void*, void*, unsigned*, unsigned))&vtblPtr->SetupTerrainEffect)(effectObj, dataRef, pathRet, collisionMask)) {
         Guard21 nodeGuard;  // src: GUESS (low)
         RefObj0* boneRef = nullptr;  // src: GUESS (medium)
         if (effectObj->model) {

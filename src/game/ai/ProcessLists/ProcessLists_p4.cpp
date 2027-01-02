@@ -3,6 +3,10 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with ProcessLists.cpp.
 #include "mem_context.h"
 #include "types/SyncQueueObj.h"
+#include "types/bhkBlendCollisionObject.h"
+#include "types/BSJobs__JobList.h"
+#include "types/_nested.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/TESFullName.h"
 #include "types/BSHandleRefObject.h"
@@ -45,6 +49,8 @@
 #include "types/ProcessLists__GetActorsFilter.h"
 #include "types/Struct_14078a860.h"
 #include <new>
+#include "rw_lock_guard.h"
+#include "array_add_item.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 
@@ -82,26 +88,9 @@ struct Struct_RefRel_p {
 };
 }
 
-namespace {
-// Struct_14077e050_p_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_14077e050_p_b {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x8];  // 04  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_14077a890_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14077a890_arr {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14077a890_arr) == 0x18, "Struct_14077a890_arr layout");
-}
 extern "C" char DAT_143245560[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* a, void* functor, unsigned n, int sz);  // 140ce0a20
-extern "C" char vtbl_1417e16e8[];
+extern "C" void* vtbl_1417e16e8[];
 namespace {
 struct Lock {
     void* l;
@@ -127,7 +116,7 @@ extern "C" Calendar* DAT_1421a05d0;
 extern "C" GarbageCollector* DAT_14219e5d0;
 extern "C" clib::BSSpinLock DAT_143245558;
 extern "C" char DAT_1417e16e8[];
-extern "C" void BSRecursiveLock_Lock(clib::BSSpinLock* lock, unsigned int maxPauses);  // 1401b4d80
+extern "C" void BSRecursiveLock_Lock(clib::BSSpinLock* lock, unsigned int maxPauses) throw(...);  // 1401b4d80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(const unsigned int* handle, refhandle::ReferencePointer* result);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(const unsigned int* handle, refhandle::ReferencePointer* result);  // 14017ed00
 extern "C" long long BSTArrayBase_RemoveRange_7f2e0(void* array, unsigned int first, unsigned int count);  // 14017f2e0
@@ -165,13 +154,13 @@ BSTArrayRaw& ChangeList(ProcessLists* lists) { return reinterpret_cast<BSTArrayR
 __forceinline void LeaveProcessLevel(ProcessLists* lists) {
     unsigned int handle;
     const int level = Actor_GetCurrentProcessType(g_pActor);
-    lists->RemoveReference(((Actor*)g_pActor)->GetActorHandle(&handle), level);
+    lists->RemoveReference(g_pActor->GetActorHandle(&handle), level);
 }
 
 __forceinline void EnterProcessLevel(ProcessLists* lists) {
     const int level = (int)g_pActor->GetProcessLevel();
     unsigned int buffer;
-    const unsigned int* handle = ((Actor*)g_pActor)->GetActorHandle(&buffer);
+    const unsigned int* handle = g_pActor->GetActorHandle(&buffer);
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)(&(*(volatile unsigned long*)&ProcessArraysLock));
     BSTArrayRaw* actors = reinterpret_cast<BSTArrayRaw*>(lists->allProcesses[level]);
     BSTArrayAllocatorFunctorImage grow = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, actors};
@@ -411,16 +400,6 @@ extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Add(char* q, void* item);  // 14078bc10
 extern "C" void MovementControllerNPC_ProcessMessages(char* self);  // 1407977b0
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Next(char* q);  // 14078c090
-namespace {
-// Struct_14077c280_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14077c280_p {
-    unsigned char _pad_0[0xCC];
-    unsigned int stateFlags;  // CC  src: GUESS (low)
-    unsigned char _pad_D0[0x28];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14077c280_p) == 0x100, "Struct_14077c280_p layout");
-}
 extern "C" float Calendar_GetTimeScale(char* a);  // 140646160
 extern "C" void sub_140675490(char* a);
 extern "C" void Actor_Process(void** self, float delta);  // 140679d50
@@ -518,32 +497,6 @@ extern "C" bool AIProcess_CheckforNewPackage(AIProcess* self, Actor* a, unsigned
 extern "C" void Actor_InitializeChairBedQuickPosition(Actor* p);  // 1406790a0
 extern "C" char* DAT_14219e5e8;
 namespace {
-// Struct_14077e050_releasing: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14077e050_releasing {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_14077e050_releasing) == 0x10, "Struct_14077e050_releasing layout");
-}
-namespace {
-// Struct_14077e050_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14077e050_p {
-    unsigned char _pad_0[0x4];
-    int lockCount;  // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14077e050_p) == 0x8, "Struct_14077e050_p layout");
-}
-namespace {
-// Struct_14077e050_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14077e050_entry {
-    long unk00;  // 00
-    unsigned char _pad_4[0x4];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14077e050_entry) == 0xC, "Struct_14077e050_entry layout");
-}
-namespace {
 struct LockHold {
     char* p;
     ~LockHold() {}
@@ -588,18 +541,6 @@ static_assert(sizeof(Struct_14077e4e0_cur) == 0x10, "Struct_14077e4e0_cur layout
 struct L;
 extern "C" void BSSimpleList_RemoveAll_8c2b0(L* self, void (*cb)(void*, void*), Opaque_14078c2b0_arg* arg) throw(...);
 extern "C" void operator_delete_sized();  // 1415a743c
-namespace {
-// Struct_14077fb90_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14077fb90_obj {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
-    unsigned char _pad_14[0x2C];
-    long long baseForm;  // 40  src: GUESS (medium)
-    unsigned char _pad_48[0x28];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_14077fb90_obj) == 0x78, "Struct_14077fb90_obj layout");
-}
 extern "C" long long ExtraDataList_GetLevCreaOriginalBase(void*);  // 140169670
 namespace {
 struct Holder {
@@ -643,14 +584,6 @@ __forceinline bool IsSameCrime(Crime* crime, TESObjectREFR* victim, TESObjectREF
         return false;
     return !witness || IsSeenBy(crime, witness);
 }
-}
-namespace {
-// Struct_140782350_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140782350_p {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140782350_p) == 0x1B, "Struct_140782350_p layout");
 }
 namespace {
 // Struct_140782350_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -730,18 +663,8 @@ struct Ref {
     }
 };
 }
-namespace {
-// Struct_1407839c0_targetVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407839c0_targetVtbl {
-    unsigned char _pad_0[0x3E8];
-    unsigned char unk3E8[0x8];  // 3E8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407839c0_targetVtbl) == 0x3F0, "Struct_1407839c0_targetVtbl layout");
-}
 extern "C" float VATS_GetPlayerUpdateMult(char* self);  // 1408082d0
 extern "C" char* DAT_1431a5720;
-// Opaque_140783c60_dispatcher: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140783c60_dispatcher;
 // Opaque_140783c60_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140783c60_obj;
 extern "C" unsigned sub_140789400(int handle);
@@ -769,16 +692,6 @@ struct Struct_140785130_unk00 {
     unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140785130_unk00) == 0x168, "Struct_140785130_unk00 layout");
-}
-namespace {
-// Struct_140785130_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140785130_entry {
-    Struct_140785130_unk00* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    int target;  // 38  src: GUESS (low) (field of ReferenceEffect)
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140785130_entry) == 0x40, "Struct_140785130_entry layout");
 }
 extern "C" void CreateRefHandle(int*, TESObjectREFR*);  // 14017e640
 namespace {
@@ -828,14 +741,6 @@ struct PlayerCharacter;
 extern "C" long long Actor_GetCrimeTrackingFaction(void*);  // 14067ea40
 extern "C" int Actor_RequestDetectionLevel(void*, void*, int);  // 1406a2520
 extern "C" void Actor_StartCombat(void*, void*, char*);  // 1406c93b0
-namespace {
-// Struct_140786930_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140786930_node {
-    void* crime;                        // 00  src: GUESS (medium)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140786930_node) == 0x10, "Struct_140786930_node layout");
-}
 extern "C" void Crime_SaveGame(void* p, BGSSaveGameBuffer* buf);  // 1407b7830
 namespace {
 // Struct_140786c50_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1018,8 +923,6 @@ struct Struct_14078a860_arr {
 };
 static_assert(sizeof(Struct_14078a860_arr) == 0x20, "Struct_14078a860_arr layout");
 }
-// Opaque_14078a860_item: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14078a860_item;
 namespace {
 // Struct_14078a860_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078a860_slot {
@@ -1029,8 +932,8 @@ static_assert(sizeof(Struct_14078a860_slot) == 0x8, "Struct_14078a860_slot layou
 }
 struct IAllocatorFunctor;
 extern "C" void sub_14078b910(Struct_14078a860* self, long long* item);
-extern "C" char vtbl_1417e1408[];
-extern "C" char vtbl_1417efb40[];
+extern "C" void* vtbl_1417e1408[];
+extern "C" void* vtbl_1417efb40[];
 struct IAllocatorFunctor {
     void* vt;
     __forceinline IAllocatorFunctor() : vt(vtbl_1417e1408) {}
@@ -1075,14 +978,6 @@ struct RefPtr_14078a860 {
 };
 
 }
-namespace {
-// Struct_1407861a0_refr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407861a0_refr {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_1407861a0_refr) == 0x100, "Struct_1407861a0_refr layout");
-}
 extern "C" void sub_1406f26a0(char* obj /* src: GUESS (low) */);
 namespace {
 struct RefRel {
@@ -1102,16 +997,13 @@ struct RefRel {
 // i = sub_140ce0a20(arr+0x10, &{vtbl_1417e16e8, arr}, arr->+8, 4); if i != -1: arr->data[i] = *val.
 void ProcessLists::AddReference(int* val /* src: GUESS (medium) */, int idx /* src: GUESS (medium) */) {
     SKD_FN(14077a890);
-    Lock lk(ProcessArraysLock);
-    Struct_14077a890_arr* arr = (Struct_14077a890_arr*)((char**)(&this->allProcesses[0]))[(long long)idx];  // src: GUESS (medium) per-index entry list at this+0x90
-    Functor functor(((char*)arr));
-    unsigned index;  // src: GUESS (medium) search result, -1 means not found
-    try {
-        index = BSTArrayBase_AddUninitialized(&arr->entryCount, &functor, arr->capacity, 4);
-    } catch (...) { throw; }
-    if (index != 0xFFFFFFFFu) {
-        int* dst = (int*)*(char**)arr + index;  // src: GUESS (medium) element slot
-        *dst = *val;
+    rw_lock::WriteGuard lock(&ProcessArraysLock);
+    clib::BSTArray<uint32_t>* const actors = this->allProcesses[idx];
+    const unsigned int slot = array_add_item::AddUninitialized(actors, 4);
+    if (slot != array_add_item::kNoMemory) {
+        int* const items = (int*)actors->data;
+        int* const item = &items[slot];
+        *item = *val;
     }
 }
 
@@ -1368,7 +1260,7 @@ void ProcessLists::QueueLowMovementMessage(Actor* obj) {
     void* unused = this;
     (void)unused;
     char idBuffer[16];  // src: GUESS (low)
-    unsigned* objId = ((Actor*)obj)->GetActorHandle((unsigned*)idBuffer);  // src: GUESS (low)
+    unsigned* objId = obj->GetActorHandle((unsigned*)idBuffer);  // src: GUESS (low)
     unsigned* pooled = ((unsigned* (*)(void*))BSTLocklessQueue_PtrMultiProdCons_BSPointerHandle_2048_0_Next)(g_ProcessLists_lock_2);  // src: GUESS (medium)
     if (pooled != 0) {
         *pooled = *objId;
@@ -1418,7 +1310,7 @@ void ProcessLists::UpdateMiddleLowList(Struct_14077c280* budget /* src: GUESS (m
                         uint32_t flags10 = ((TESForm*)ref.p)->formFlags;  // src: GUESS (medium)
                         if (!test_bit(flags10, 21) && test_bit(flagsE8, 1) && ((Actor*)ref.p)->currentProcess != nullptr) {
                             if ((flags10 & 0x820) != 0 || ((unsigned int (*)(char* a))Actor_GetCurrentProcessType)(ref.p) != 2) {
-                                ((Struct_14077c280_p*)ref.p)->stateFlags |= 0x4000u;
+                                ((Actor*)ref.p)->actorState2.weaponState |= 0x4000u;
                                 ProcessLists_AddActorToTempChangeList((long long)this, (long long)ref.p);
                             } else {
                                 float savedValue = ((AIProcess*)(((Actor*)ref.p)->currentProcess))->hourLastProcessed;  // src: GUESS (low)
@@ -1429,7 +1321,7 @@ void ProcessLists::UpdateMiddleLowList(Struct_14077c280* budget /* src: GUESS (m
                                     float diff = currentTime - savedValue;  // src: GUESS (low)
                                     float thresh = 0.15000001f / Calendar_GetTimeScale(((char*)Calendar_pInstance));  // src: GUESS (low)
                                     if ((diff >= thresh || savedValue > currentTime || fabsf(delta) > 0.000099999997f) &&
-                                        AIProcess_CheckCombatDelayTimer(((Struct_14077c280_p*)ref.p)->currentProcess)) {
+                                        AIProcess_CheckCombatDelayTimer((char *)((Actor*)ref.p)->currentProcess)) {
                                         Actor_Process((void**)ref.p, delta);
                                     }
                                 }
@@ -1568,63 +1460,45 @@ unsigned char ProcessLists::UpdateLowProcessStaticGameTimeValues() {
     return cachedByte;  // src: GUESS (low)
 }
 
-// sub_14077e050  name: ProcessLists::ProcessInitPackageLocationsQueue  // src: FO4_PDB (?ProcessInitPackageLocationsQueue@ProcessLists@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.7, gap 5.0)
-unsigned long ProcessLists::ProcessInitPackageLocationsQueue() {
-    SKD_FN(14077e050);
-    LockHold guard;  // src: GUESS (medium) (lock holder)
-    guard.p = (char*)&this->packageLocationsQueueLock;
-    unsigned long ret;  // src: GUESS (medium) (return status)
-    try {
-        ((void (*)(unsigned* lock, unsigned spins))BSRecursiveLock_Lock)((unsigned*)guard.p, 0);
-    } catch (...) { throw; }
-    unsigned idx = 0;  // src: GUESS (medium) (loop index into pointer array)
-    if (this->syncPositionQueue.size) {
-        do {
-            long long byteOff = 8LL * idx;  // src: GUESS (medium) (element byte offset)
-            volatile Struct_14077e050_entry* entry = (Struct_14077e050_entry*)*(volatile long**)((char*)this->syncPositionQueue.data + byteOff);  // src: GUESS (medium)
-            volatile long* entryRc = (volatile long*)&entry->refCount;  // src: GUESS (medium) (refcount slot)
-            int moveCount;  // src: GUESS (low) (number of entries to shift)
-            if (entry) {
-                _InterlockedIncrement(entryRc);
-                ret = ((long (*)(void*))(*(const SyncQueueObj_vtbl**)entry)->QueuedSync)((void*)entry);  // class: GUESS (confidence: medium) (read, not recorded)
-                if (ret == 1) {
-                    ++idx;
-                    goto tail;
-                }
-            }
-            moveCount = 1;
-            if ((int)this->syncPositionQueue.size - (int)idx == 1)
-                moveCount = (int)this->syncPositionQueue.size - (int)idx - 1;
-            {
-                Struct_14077e050_releasing* releasing = (Struct_14077e050_releasing*)*(char**)((char*)this->syncPositionQueue.data + byteOff);  // src: GUESS (medium)
-                if (releasing && _InterlockedExchangeAdd((volatile long*)&releasing->refCount, -1) == 1)
-                    ((PolymorphicObject*)releasing)->DeletingDtor(1);
-            }
-            ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&this->syncPositionQueue.size, (char*)this->syncPositionQueue.data, idx,
-                                                                                                                        (int)this->syncPositionQueue.size - moveCount, moveCount, 8);
-            --*(int*)&this->syncPositionQueue.size;
-        tail:
-            if (entry) {
-                ret = _InterlockedExchangeAdd(entryRc, -1);
-                if (ret == 1)
-                    ((PolymorphicObject*)entry)->DeletingDtor(1);
-            }
-        } while (idx < (unsigned)(int)this->syncPositionQueue.size);
+namespace {
+struct HeldSpinLock : spinlock::ScopedUnlock {
+    __forceinline HeldSpinLock(clib::BSSpinLock* lockToHold) : ScopedUnlock{lockToHold} { BSRecursiveLock_Lock(lock, 0); }
+};
+struct SyncEntry {  // SyncQueueObj
+    virtual void DeletingDtor(unsigned int flags) noexcept;
+    virtual int QueuedSync();
+    long refCount;
+};
+struct SyncEntryPointer {  // BSTSmartPointer<SyncQueueObj>
+    SyncEntry* object;
+    __forceinline SyncEntryPointer(const SyncEntryPointer& other) : object(other.object) {
+        if (object)
+            _InterlockedIncrement((volatile long*)&object->refCount);
     }
-    if (guard.p) {
-        _mm_lfence();
-        ret = GetCurrentThreadId();
-        if (*(unsigned*)guard.p == ret) {
-            if (((Struct_14077e050_p*)guard.p)->lockCount == 1) {
-                *(unsigned*)guard.p = 0;
-                _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&((Struct_14077e050_p_b*)guard.p)->lockCount[0], 0, 1);
-            } else {
-                _InterlockedDecrement((volatile long*)&((Struct_14077e050_p_b*)guard.p)->lockCount[0]);
-            }
+    ~SyncEntryPointer() {
+        SyncEntry* const held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
+            held->DeletingDtor(1);
+    }
+};
+}
+
+// sub_14077e050  name: ProcessLists::ProcessInitPackageLocationsQueue  // src: FO4_PDB (?ProcessInitPackageLocationsQueue@ProcessLists@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.7, gap 5.0)
+void ProcessLists::ProcessInitPackageLocationsQueue() {
+    SKD_FN(14077e050);
+    HeldSpinLock lock(&this->packageLocationsQueueLock);
+    for (unsigned int i = 0; i < this->syncPositionQueue.size;) {
+        SyncEntryPointer entry(((SyncEntryPointer*)this->syncPositionQueue.data)[i]);
+        if (entry.object && entry.object->QueuedSync() == 1) {
+            ++i;
+        } else {
+            const unsigned int behind = this->syncPositionQueue.size - i - 1;
+            const unsigned int count = behind < 1 ? behind : 1;
+            ((SyncEntryPointer*)this->syncPositionQueue.data)[i].~SyncEntryPointer();
+            BSTArrayBase_MoveItems(&this->syncPositionQueue.size, this->syncPositionQueue.data, i, this->syncPositionQueue.size - count, count, 8);
+            --this->syncPositionQueue.size;
         }
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_14077e410  name: ProcessLists::InsertAliveActor  // src: FO4_PDB (?InsertAliveActor@ProcessLists@@QEAAXV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 12.4, 2.7 above the next one)
@@ -1716,9 +1590,9 @@ unsigned* ProcessLists::GetActorRefInHigh(unsigned* out /* src: GUESS (medium) r
             if (*out != 0) return out;
             Holder handle;  // src: GUESS (medium) holds the resolved BSPointerHandle target
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&((unsigned int*)this->highActorHandles.data)[(unsigned long long)index], &handle.p);
-            Struct_14077fb90_obj* obj = (Struct_14077fb90_obj*)handle.p;  // src: GUESS (medium) resolved object pointer
+            Actor* obj = (Actor*)handle.p;  // src: GUESS (medium) resolved object pointer
             if (obj && !((obj->formFlags >> 0x15) & 1) &&
-                (target == obj->baseForm || ExtraDataList_GetLevCreaOriginalBase(&obj->extraList) == target))
+                (target == (long long)obj->data.objectReference || ExtraDataList_GetLevCreaOriginalBase(&obj->extraList) == target))
                 *out = F_(unsigned, this->highActorHandles.data, (unsigned long long)index * 4);
             index++;
         } while (index < this->highActorHandles.size);
@@ -1772,7 +1646,7 @@ void ProcessLists::RemoveAllCrimesforAnActor(char* owner /* src: GUESS (medium) 
                 HandleRef_140782350 ref;  // src: GUESS (medium) resolved form reference
                 ((void (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&linkedHandle, &ref.p);
                 if (ref.p) {
-                    Actor* actor = (Actor*)(((Struct_140782350_p*)ref.p)->formType == 0x3E ? ref.p : 0);  // src: GUESS (medium) actor-type form
+                    Actor* actor = (Actor*)(((TESForm*)ref.p)->formType == 0x3E ? ref.p : 0);  // src: GUESS (medium) actor-type form
                     if (actor)
                         Actor_SetAngryAtPlayer(actor, 0);
                 }
@@ -1960,10 +1834,10 @@ void ProcessLists::ApplyMovementSpeedScale() {
     if ((uint8_t)this->runAnimations != 0) {
         PlayerCharacter* scaleTarget = g_pPlayer;  // src: GUESS (low)
         if (scaleTarget != nullptr) {
-            Struct_1407839c0_targetVtbl* targetVtbl = (Struct_1407839c0_targetVtbl*)*(void**)scaleTarget;  // src: GUESS (low)
+            PlayerCharacter_vtbl* targetVtbl = (PlayerCharacter_vtbl*)*(void**)scaleTarget;  // src: GUESS (low)
             float scaleFactor = appTimer_2;  // src: GUESS (low)
             float baseValue = VATS_GetPlayerUpdateMult(VATS_pInstance);  // src: GUESS (low)
-            ((void (*)(void*, float))((const PlayerCharacter_vtbl*)targetVtbl)->UpdateAnimation)(scaleTarget, baseValue * scaleFactor);
+            ((void (*)(void*, float))targetVtbl->UpdateAnimation)(scaleTarget, baseValue * scaleFactor);
         }
     }
 }
@@ -1972,7 +1846,7 @@ void ProcessLists::ApplyMovementSpeedScale() {
 // sub_140783c60: iterate handle array and dispatch callback sub_140789400
 void ProcessLists::ForEachValidHandle(void* dispatcher__p) {
     SKD_FN(140783c60);
-    Opaque_140783c60_dispatcher* dispatcher /* src: GUESS (low) */ = (Opaque_140783c60_dispatcher*)dispatcher__p;
+    BSJobs__JobList* dispatcher /* src: GUESS (low) */ = (BSJobs__JobList*)dispatcher__p;
     unsigned int index = 0;  // src: GUESS (medium)
     if (this->highActorHandles.size > 0) {
         do {
@@ -2016,10 +1890,10 @@ void ProcessLists::SuspendReferenceTempEffects(TESObjectREFR* obj /* src: GUESS 
                 void** last = cur + this->magicEffects.size;  // src: GUESS (medium) -- one past last element
                 _ReadWriteBarrier();
                 for (; cur != last; ++cur) {
-                    Struct_140785130_entry* entry = (Struct_140785130_entry*)*cur;  // src: GUESS (medium) -- current array element
+                    ReferenceEffect* entry = (ReferenceEffect*)*cur;  // src: GUESS (medium) -- current array element
                     if (entry && (((int (*)(void*))(*(const BSTempEffect_vtbl**)entry)->GetType)(entry) == 9 || ((int (*)(void*))(*(const BSTempEffect_vtbl**)entry)->GetType)(entry) == 10) &&
                         entry->target == targetHandle)
-                        ((ReferenceEffect*)entry)->Suspend();
+                        entry->Suspend();
                 }
             }
         }
@@ -2079,14 +1953,14 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     do {
         unsigned count = 0;  // src: GUESS (medium) non-null entries in this list
         unsigned slotOff = buf->StartVariableSizedValue();  // src: GUESS (medium) written offset, returned by stream
-        Struct_140786930_node* node = (Struct_140786930_node*)*slotIt;  // src: GUESS (medium) current list node
+        clib::BSSimpleList<void *>* node = (clib::BSSimpleList<void *>*)*slotIt;  // src: GUESS (medium) current list node
         if (*slotIt) {
             do {
-                if (node->crime) {
-                    Crime_SaveGame(node->crime, buf);
+                if (node->item) {
+                    Crime_SaveGame(node->item, buf);
                     ++count;
                 }
-                node = (Struct_140786930_node*)node->next;
+                node = node->next;
             } while (node);
         }
         buf->WriteVariableSizedInt(count, slotOff);
@@ -2233,7 +2107,7 @@ void ProcessLists::CollectReferencesInRadius(float* center /* src: GUESS (medium
                         idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->capacity, 8);
                     }
                     if (idx != 0xFFFFFFFFu) {
-                        Opaque_14078a860_item* item = (Opaque_14078a860_item*)tmp.p;  // src: GUESS (medium)
+                        bhkBlendCollisionObject* item = (bhkBlendCollisionObject*)tmp.p;  // src: GUESS (medium)
                         if (item)
                             AddRef((char*)item);
                         Struct_14078a860_slot* slot = &((Struct_14078a860_slot*)(*(uintptr_t*)&arr->entries))[(uintptr_t)idx];  // src: GUESS (low)
@@ -2271,13 +2145,13 @@ int ProcessLists::RemoveDetectionEventsOnActors() {
     // count is re-read from this+0x40 on each pass, as in the original code
     for (i = 0; i < this->highActorHandles.size; ++i) {
         char* handles = (char*)this->highActorHandles.data;  // src: GUESS (medium) handle array base
-        Struct_1407861a0_refr* refr = 0;  // src: GUESS (medium) resolved object
+        Actor* refr = 0;  // src: GUESS (medium) resolved object
         result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(ARRAY_ELEMENT(unsigned, handles, i), (char**)&refr);
         {
             // RefRel releases the reference on scope exit
             RefRel guard = {(char*)refr};  // src: GUESS (low)
             if (refr)
-                sub_1406f26a0(refr->currentProcess);
+                sub_1406f26a0((char *)refr->currentProcess);
         }
     }
     return result;

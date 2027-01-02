@@ -4,16 +4,8 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "types/bnet__Request.h"
 #include "bnet_request.h"
-
-namespace {
-// Struct_1413d1c50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1413d1c50_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1413d1c50_a1) == 0x23030, "Struct_1413d1c50_a1 layout");
-}
 
 // HttpResponse in sub_1413d1c50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
@@ -88,7 +80,7 @@ struct ErrorRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_1413d1c50(Struct_1413d1c50_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1413d1c50(bnet__Request* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[3];
     Struct_1413d1c50_pSpan* pSpan = (Struct_1413d1c50_pSpan*)bnet_HttpResponse_GetErrorMessage(reply, span);
 

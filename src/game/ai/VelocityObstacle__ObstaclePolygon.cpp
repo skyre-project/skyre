@@ -3,25 +3,7 @@
 #include "types/VelocityObstacle__ObstaclePolygon.h"
 #include <stdint.h>
 // sub_141247d00: init float bounds block (+0x0..+0x14), sentinel at +0x18, sub-object at +0x98 via sub_140ce0970, flag=1 at +0xA0; returns this.
-namespace {
-// Struct_141247d00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141247d00_self {
-    unsigned int minX;                 // 00  src: GUESS (medium)
-    unsigned int minY;                 // 04  src: GUESS (medium)
-    unsigned int minZ;                 // 08  src: GUESS (medium)
-    unsigned int maxX;                 // 0C  src: GUESS (medium)
-    unsigned int maxY;                 // 10  src: GUESS (medium)
-    unsigned int maxZ;                 // 14  src: GUESS (medium)
-    unsigned int capacityFlags;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x7C];
-    unsigned char size[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned int type;                  // A0  // src: FO4_PDB (confidence: medium) (VelocityObstacle::ObstaclePolygon::eType)
-};
-static_assert(sizeof(Struct_141247d00_self) == 0xA4, "Struct_141247d00_self layout");
-}
 extern "C" char* BSTArrayBase_ctor(void* subobj /* src: GUESS (medium) */);
-namespace {
-}
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);
 namespace {
@@ -47,25 +29,22 @@ struct Vec3 {
 extern "C" bool VelocityObstacle_Polygon_GetSide(void* self, void* point);
 extern "C" unsigned int VelocityObstacle_Polygon_CheckRay_47310(void* self, const void* segStart, const void* segEnd, char forwardOnly, void* out);
 // sub_1412482a0: returns 0 if this+0xA0 != 0, else calls sub_141247310 with a 2x-offset vector (bool 1).
-namespace {
-}
-
 // sub_141247d00  name: VelocityObstacle::ObstaclePolygon::ObstaclePolygon  // src: FO4_PDB (??0ObstaclePolygon@VelocityObstacle@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 3.0)
 // sub_141247d00: init float bounds block (+0x0..+0x14), sentinel at +0x18, sub-object at +0x98 via sub_140ce0970, flag=1 at +0xA0; returns this.
 unsigned int* VelocityObstacle__ObstaclePolygon::ObstaclePolygon() {
     SKD_FN(141247d00);
-    Struct_141247d00_self* self /* src: GUESS (high) */ = (Struct_141247d00_self*)this;
+    VelocityObstacle__ObstaclePolygon* self /* src: GUESS (high) */ = this;
     // +0x0..+0x14: float bounds, min = +FLT_MAX (0x7F7FFFFF) and max = -FLT_MAX (0xFF7FFFFF)
-    self->minX = 0x7F7FFFFF;
-    self->minY = 0x7F7FFFFF;
-    self->minZ = 0x7F7FFFFF;
-    self->maxX = 0xFF7FFFFF;
-    self->maxY = 0xFF7FFFFF;
-    self->maxZ = 0xFF7FFFFF;
+    self->unk00 = 340282346638528859811704183484516925440.0f;
+    self->unk04 = 340282346638528859811704183484516925440.0f;
+    self->unk08 = 340282346638528859811704183484516925440.0f;
+    self->polygonDataBoundsMax.x = -340282346638528859811704183484516925440.0f;
+    self->polygonDataBoundsMax.y = -340282346638528859811704183484516925440.0f;
+    self->polygonDataBoundsMax.z = -340282346638528859811704183484516925440.0f;
     // +0x18: sentinel word
-    self->capacityFlags = 0x80000000;
+    self->unk18 = 0x80000000;
     // +0x98: embedded sub-object initialised by sub_140ce0970
-    BSTArrayBase_ctor(&self->size);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->unk98);  // src: GUESS (low)
     // +0xA0: init flag
     self->type = 1;
     return (unsigned int*)self;  // src: GUESS (low)

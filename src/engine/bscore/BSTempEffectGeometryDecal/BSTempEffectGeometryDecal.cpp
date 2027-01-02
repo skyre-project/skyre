@@ -32,27 +32,6 @@ struct Struct_1404aae60_StoreVec3_p {
 static_assert(sizeof(Struct_1404aae60_StoreVec3_p) == 0x10, "Struct_1404aae60_StoreVec3_p layout");
 }
 
-namespace {
-// Struct_1404aaed0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404aaed0_node {
-    unsigned char _pad_0[0x7C];
-    unsigned char rotateRowX[0xC];           // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotateRowY[0xC];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char rotateRowZ[0xC];           // 94  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char worldTranslate[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404aaed0_node) == 0xA8, "Struct_1404aaed0_node layout");
-}
-
-
-namespace {
-// Struct_1404aaed0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404aaed0_target {
-    unsigned char _pad_0[0x30];
-    void* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404aaed0_target) == 0x38, "Struct_1404aaed0_target layout");
-}
 
 namespace {
 // Struct_1404acc30_DAT_1421a3df8: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -161,7 +140,6 @@ struct FloatInt {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1404aae60  name: BSTempEffectGeometryDecal::BSTempEffectGeometryDecal  // src: FO4_PDB (order: between 1404aae00 and 1404acc30; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 114, here 102)
-// sub_1404aae60: BSTempEffectGeometryDecal constructor (base init, vtable, zero members)
 BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aae60() {
     SKD_FN(1404aae60);
     this->Construct_1404a9860(nullptr, 0.0f);
@@ -212,17 +190,17 @@ BSTempEffectGeometryDecal* BSTempEffectGeometryDecal::Construct_1404aaed0(TESObj
     *(uint8_t*)&this->fading = 0;
 
     Assign((RefObj**)&this->attachedGeometry, target);
-    Assign((RefObj**)&this->attachedGeometryParent, (RefObj*)((Struct_1404aaed0_target*)target)->parent);
+    Assign((RefObj**)&this->attachedGeometryParent, (RefObj*)((NiAVObject*)target)->parent);
     this->width = width;
 
-    const Struct_1404aaed0_node* node = (Struct_1404aaed0_node*)this->attachedGeometry;  // src: GUESS (medium)
-    __m128 nodePos = LoadVec3(&node->worldTranslate);  // src: GUESS (medium)
+    const BSGeometry* node = this->attachedGeometry;  // src: GUESS (medium)
+    __m128 nodePos = LoadVec3(&node->world.translate);  // src: GUESS (medium)
 
     Mat4 m;  // src: GUESS (low)
     m.r3 = kVec4_0_0_0_1_copy4;
-    m.r0 = LoadVec3(&node->rotateRowX);
-    m.r1 = LoadVec3(&node->rotateRowY);
-    m.r2 = LoadVec3(&node->rotateRowZ);
+    m.r0 = LoadVec3(&node->world);
+    m.r1 = LoadVec3(&node->world.rotate.entry[1]);
+    m.r2 = LoadVec3(&node->world.rotate.entry[2]);
 
     __m128 scratch[11];  // src: GUESS (low) retail [rsp+0x70]: the determinant out slot
     Mat4 inv = InvertMatrix4(scratch, m);  // src: GUESS (medium)

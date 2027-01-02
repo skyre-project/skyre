@@ -59,7 +59,9 @@ struct BSFaceGenDB__TRI__QueuedHandles {
 
     // flat union member was: const BSFaceGenDB__TRI__QueuedHandles_vtbl* vtbl; // classhdr: vtable access
 
-    unsigned char _pad_8[0x30];
+    unsigned char _pad_8[0x8];
+    uint32_t unk10;                           // 10  src: SHAPE (as its methods read it)
+    unsigned char _pad_14[0x24];
     int64_t unk38;                            // 38  std::int64_t
     unsigned char _pad_40[0x10];
     int32_t unk50;                            // 50  std::int32_t

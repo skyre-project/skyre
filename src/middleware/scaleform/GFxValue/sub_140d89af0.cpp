@@ -1,28 +1,12 @@
 // name: GFxEditTextCharacter::SetTextFormat  // src: SCALEFORM_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.333, 3 matched callees agree; declared static void GFxEditTextCharacter::SetTextFormat(GASFnCall const &))
 // sub_140d89af0: GFx TextField replaceText method implementation
 #include "types/GASFnCall.h"
+#include "types/GASStringNode.h"
+#include "types/GFxMovieRoot.h"
 #include "types/GMemoryHeap.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140d89af0_sObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d89af0_sObj {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d89af0_sObj) == 0x14, "Struct_140d89af0_sObj layout");
-}
-
-namespace {
-// Struct_140d89af0_dispObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d89af0_dispObj {
-    unsigned char _pad_0[0x25E0];
-    unsigned int flags;  // 25E0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d89af0_dispObj) == 0x25E4, "Struct_140d89af0_dispObj layout");
-}
 
 namespace {
 // Struct_140d89af0_docView: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -192,12 +176,12 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
             GFxTextParagraphFormat_Release((int*)fmt1);
         }
 
-        Struct_140d89af0_dispObj* dispObj = (Struct_140d89af0_dispObj*)(*(char* (**)(char*))((void**)tf->vtbl + 21))((char*)tf);
+        GFxMovieRoot* dispObj = (GFxMovieRoot*)(*(char* (**)(char*))((void**)tf->vtbl + 21))((char*)tf);
         if (dispObj)
-            dispObj->flags |= 0x400u;
+            dispObj->Flags |= 0x400u;
     }
 
     Obj* sObj = (Obj*)strHolder;
-    if (--((Struct_140d89af0_sObj*)sObj)->refCount == 0)
+    if (--((GASStringNode*)sObj)->RefCount == 0)
         GASStringNode_ReleaseNode(sObj);
 }

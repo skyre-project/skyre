@@ -22,15 +22,6 @@ static_assert(sizeof(Struct_140403f20_entry) == 0x10, "Struct_140403f20_entry la
 }
 
 namespace {
-// Struct_140403f20_worldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140403f20_worldObj {
-    unsigned char _pad_0[0x290];
-    unsigned char contactListeners[0x8];  // 290  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpEntity)
-};
-static_assert(sizeof(Struct_140403f20_worldObj) == 0x298, "Struct_140403f20_worldObj layout");
-}
-
-namespace {
 // Struct_140403f20_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140403f20_holder {
     unsigned char _pad_0[0x20];
@@ -176,7 +167,7 @@ extern "C" int64_t sub_140403f20(Struct_140403f20_request* request /* src: GUESS
                                 hkpEntity_removeEntityListener((char*)worldObj, entryKey2);
                             }
                             void* rawKey = request->listener;  // src: GUESS (low)
-                            Array16* list2 = (Array16*)((Struct_140403f20_worldObj*)worldObj)->contactListeners;  // src: GUESS (low)
+                            Array16* list2 = (Array16*)&((hkpEntity*)worldObj)->contactListeners;  // src: GUESS (low)
                             if (FindInArray(list2, rawKey) != -1) {
                                 hkpEntity_RemoveContactListener((char*)worldObj, rawKey);
                             }

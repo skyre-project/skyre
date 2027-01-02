@@ -4,6 +4,7 @@
 // ids past a2->+0xA); returns whether the key was found and stores its entry id in *a4.
 #include "types/_nested.h"
 #include "skd_ints.h"
+#include "empty_parameter.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -36,18 +37,9 @@ struct Struct_1414dd4f0_entries {
 };
 static_assert(sizeof(Struct_1414dd4f0_entries) == 0x10, "Struct_1414dd4f0_entries layout");
 }
-extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
-extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void dtor_1417c0650(void);
 
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" int DAT_1433d38f8;
-extern "C" void* DAT_1433d38e8;
-extern "C" void* DAT_1433d38f0;
 
 extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium) */, Struct_1414dd4f0_entries* entries /* src: GUESS (medium) */, Struct_1414dd4f0_key* key /* src: GUESS (medium) */, unsigned* outId /* src: GUESS (high) */) throw(...) {
     *outId = 0;
@@ -65,17 +57,7 @@ extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium)
     do {
         void** entryPtr;  // src: GUESS (medium)
         if (id >= entries->count) {
-            if (BSScript_Internal_StackIndexMap_GetIndex_guard > *epoch) {
-                crt_Init_thread_header(&BSScript_Internal_StackIndexMap_GetIndex_guard);
-                if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
-                    Opaque_1414dd4f0_newDefault* newDefault = (Opaque_1414dd4f0_newDefault*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
-                    BSFixedString_ctor_b1040(&BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString, newDefault);
-                    BSScript_Internal_StackIndexMap_GetIndex_static_ptr = 0;
-                    crt_atexit(dtor_1417c0650);
-                    crt_Init_thread_footer(&BSScript_Internal_StackIndexMap_GetIndex_guard);
-                }
-            }
-            entryPtr = &BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString;
+            entryPtr = (void**)GetEmptyParameter();
         } else {
             entryPtr = (void**)(entries->elements)[id].unk00;
         }

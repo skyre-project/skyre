@@ -3,18 +3,12 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with CombatNavmeshSearchT.cpp.
 #include <stddef.h>
 #include "types/CombatNavmeshSearchT.h"
+#include "types/BSPathingSolution.h"
 #include "types/CombatPathingRequest.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408dd390_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408dd390_unk10 {
-    unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90
-};
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_1404f0a60_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -79,10 +73,10 @@ extern "C" char* DAT_1431ec8d8;
 // Walks 0x18-byte records at self+0x68 (releasing non-null slots), sets counters at +0x50/+0x54, memsets self+0x78 (0xA0 bytes), clears three qwords at +0x118/+0x120/+0x128.
 void* CombatNavmeshSearchT::ResetState() {
     SKD_FN(1404f0a60);
-    Struct_1404f0a60_record* record = (Struct_1404f0a60_record*)this->nodeMapEntries;  // src: GUESS (medium)
+    Struct_1404f0a60_record* record = (Struct_1404f0a60_record*)this->nodeMap.entries;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     if (record) {
-        count = this->nodeMapCapacity;
+        count = this->nodeMap.capacity;
         if (count) {
             do {
                 --count;
@@ -92,14 +86,14 @@ void* CombatNavmeshSearchT::ResetState() {
                 }
                 ++record;
             } while (count);
-            count = this->nodeMapCapacity;
+            count = this->nodeMap.capacity;
         }
     } else {
-        this->nodeMapCapacity = 0;
+        this->nodeMap.capacity = 0;
         count = 0;
     }
-    this->nodeMapFree = count;
-    this->unk54 = count;
+    this->nodeMap.free = count;
+    this->nodeMap.good = count;
     Opaque_1404f0a60_memsetResult* memsetResult = (Opaque_1404f0a60_memsetResult*)crt_memset(&this->searchQueueBuckets, 0, 0xA0);  // src: GUESS (low)
     *(void**)&this->bestNodeSoFar = 0;
     *(void**)&this->lastSearchedNode = 0;
@@ -252,7 +246,7 @@ void CombatNavmeshSearchT::RebuildPathSegments() {
     using namespace begin_with_path;
     CombatPathingRequest* const request = (CombatPathingRequest*)this->request;
     if (!request->updatingPath) return;
-    const Nodes& nodes = *(const Nodes*)&((Struct_1408dd390_unk10*)request->updatingPath)->unk90[0];
+    const Nodes& nodes = *(const Nodes*)&((unsigned char*)&((BSPathingSolution*)request->updatingPath)->currentPathingNodes)[0];
     float passed = 0.0f;  // how many nodes, and a part of one
     clib::NiPoint3 place = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};
     BSPathingSolution_FindClosestPointOnPath((MovementAgentPathFollowerStandard*)request->updatingPath, &request->start, 0.0f, &passed, &place.x);

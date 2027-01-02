@@ -3,6 +3,7 @@
 // sub_14110d420: calls sub_14110d4e0 to fill two int-array records, then frees each data buffer via the allocator vtable (+0x20) if its capacity sign bit is clear.
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkGeometry.h"
 #include "global_names.h"  // global names
 
 extern "C" __int64 hkGeometryUtils_weldVertices_0d4e0(void* geometry, float threshold, char removesUnused, void* vertexMap, void* triangleMap);  // 14110d4e0: retail: rcx pointer, xmm1 float (2026-11-12)
@@ -21,8 +22,7 @@ __forceinline __int64 FreeArr(void* p, int cap) {
 }
 }
 
-struct Opaque_14110d420_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_14110d420(Opaque_14110d420_a1* geometry /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */) {  // was (int, int): truncated the pointer, float read from rdx
+extern "C" __int64 sub_14110d420(hkGeometry* geometry /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */) {  // was (int, int): truncated the pointer, float read from rdx
     Arr array, vertexRemap;
     vertexRemap.cap = 0x80000000u;
     vertexRemap.data = 0;

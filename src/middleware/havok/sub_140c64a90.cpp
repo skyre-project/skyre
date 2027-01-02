@@ -2,6 +2,8 @@
 // sub_140c64a90: wraps one array-like member of a native Havok object (C-style array, hkArray, homogeneous or relative array)
 // in a new hkDataArrayNative that knows its address, element count, element stride, element type and element class.
 #include "types/hkMemoryRouter.h"
+#include "types/hkClassMember.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -13,12 +15,6 @@ struct Struct_140c64a90_accessor {
 static_assert(sizeof(Struct_140c64a90_accessor) == 0x10, "Struct_140c64a90_accessor layout");
 
 // the part of hkClassMember this function reads; src: SHAPE
-struct Struct_140c64a90_member {
-    unsigned char _pad_0[0x18];
-    unsigned char type;                 // 18  // src: GUESS (confidence: high) (hkClassMember::m_type, switched on)
-    unsigned char subtype;              // 19  // src: GUESS (confidence: high) (hkClassMember::m_subtype, element type of arrays)
-};
-static_assert(sizeof(Struct_140c64a90_member) == 0x1A, "Struct_140c64a90_member layout");
 
 // hkClassMember::TypeProperties; src: SHAPE
 struct Struct_140c64a90_typeProps {
@@ -36,11 +32,6 @@ struct Struct_140c64a90_self {
 static_assert(sizeof(Struct_140c64a90_self) == 0x28, "Struct_140c64a90_self layout");
 
 // hkArray header; src: SHAPE
-struct Struct_140c64a90_hkArray {
-    void* data;                         // 00
-    int size;                           // 08
-};
-static_assert(sizeof(Struct_140c64a90_hkArray) == 0x10, "Struct_140c64a90_hkArray layout");
 
 // homogeneous array header; src: SHAPE
 struct Struct_140c64a90_homogeneous {
@@ -159,7 +150,7 @@ extern "C" Struct_140c64a90_array* sub_140c64a90(Struct_140c64a90_self* self /* 
                                                  void* memberHandle /* src: FO4_PDB */) {
     Struct_140c64a90_accessor accessor;
     hkClassMemberAccessor_ctor_b0160((char*)&accessor, self->object, memberHandle);
-    const Struct_140c64a90_member* member = (const Struct_140c64a90_member*)hkClassMemberAccessor_getClassMember((char*)&accessor);
+    const hkClassMember* member = (const hkClassMember*)hkClassMemberAccessor_getClassMember((char*)&accessor);
 
     void* data = nullptr;
     int size = 0;
@@ -204,7 +195,7 @@ extern "C" Struct_140c64a90_array* sub_140c64a90(Struct_140c64a90_self* self /* 
     }
     case 0x16:
     case 0x1A: {
-        const Struct_140c64a90_hkArray* arr = (const Struct_140c64a90_hkArray*)hkClassMemberAccessor_getAddress((char*)&accessor);
+        const clib::hkArray* arr = (const clib::hkArray*)hkClassMemberAccessor_getAddress((char*)&accessor);
         data = arr->data;
         size = arr->size;
         fromSubtype = true;

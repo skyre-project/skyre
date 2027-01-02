@@ -30,15 +30,6 @@ static_assert(sizeof(Struct_140422400_arCInfo) == 0x18, "Struct_140422400_arCInf
 }
 
 namespace {
-// Struct_1404224a0_apRoot: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404224a0_apRoot {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_1404224a0_apRoot) == 0x10, "Struct_1404224a0_apRoot layout");
-}
-
-namespace {
 // Struct_1404224a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404224a0_node {
     unsigned char _pad_0[0x8];
@@ -240,7 +231,7 @@ char BGShkPhonemeController::FindTarget(const char* apName /* name src: FO4_PDB 
         } else {
             if ((volatile long*)prev != apRoot) {
                 if (apRoot)
-                    _InterlockedIncrement((volatile long*)((Struct_1404224a0_apRoot*)apRoot)->_refCount);
+                    _InterlockedIncrement((volatile long*)&((NiNode*)apRoot)->_refCount);
                 *(volatile long**)&this->target = apRoot;
                 if (prev && _InterlockedExchangeAdd((volatile long*)&prev->_refCount, -1) == 1)
                     ((NiRefObject*)prev)->DeleteThis();

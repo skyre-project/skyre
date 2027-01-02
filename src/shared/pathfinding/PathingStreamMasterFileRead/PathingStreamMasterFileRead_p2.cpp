@@ -2,6 +2,7 @@
 // Layout: types/PathingStreamMasterFileRead.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with PathingStreamMasterFileRead.cpp.
 #include "types/PathingStreamReadContext.h"
+#include "types/BSFixedString.h"
 #include "types/BSPathingStreamRead.h"
 #include "types/Struct_1404e3af0.h"
 #include "types/PathingStreamMasterFileRead.h"
@@ -12,8 +13,6 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-// Opaque_1404e3f70_ret: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1404e3f70_ret;
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
@@ -268,7 +267,7 @@ char PathingStreamMasterFileRead::DoRead(__int64 dst /* src: GUESS (medium) */) 
     size_t copyLen;  // src: GUESS (medium) clamped to buffer capacity
     char buf[272];  // src: GUESS (medium) bounded staging buffer
     char* tmp;  // src: GUESS (low) temporary string
-    Opaque_1404e3f70_ret* ret;  // src: GUESS (medium) result of string ctor
+    BSFixedString* ret;  // src: GUESS (medium) result of string ctor
 
     // vfunc at slot 4 reads the chunk size into Size
     this->DoRead_4(&Size);
@@ -295,7 +294,7 @@ char PathingStreamMasterFileRead::DoRead(__int64 dst /* src: GUESS (medium) */) 
             copyLen = chunkSize;
         buf[copyLen] = 0;
         *(char**)&self_->pointer = (char*)self_->pointer + chunkSize;
-        ret = (Opaque_1404e3f70_ret*)BSFixedString_ctor_b0f90(&tmp, buf);
+        ret = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, buf);
         BSFixedString_MoveAssign((char*)dst, (char*)ret);
         BSFixedString_Release((clib::BSFixedString*)&tmp);
         return 1;

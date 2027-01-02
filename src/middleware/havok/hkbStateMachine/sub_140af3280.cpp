@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140af3280: per-child loop creating hkbNodeInternalStateInfo records (0x78 bytes) into a3->+0x10 table
 #include "types/hkMemoryAllocator.h"
+#include "types/hkbStateMachineInternalState.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkbBehaviorGraph.h"
 #include "types/hkbStateMachine.h"
@@ -24,15 +25,6 @@ struct Struct_140af3280_unk10 {
 };
 }
 
-namespace {
-// Struct_140af3280_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140af3280_a3 {
-    unsigned char _pad_0[0x10];
-    char* activeTransitions;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140af3280_a3) == 0x18, "Struct_140af3280_a3 layout");
-}
-
 struct RefObj;
 
 extern "C" char DAT_1419c0ad8[];
@@ -46,7 +38,7 @@ extern "C" void* hkStringPtr_assign_a7820(void* self, unsigned long long* p);  /
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140af3280(hkbStateMachine* self, hkbBehaviorGraph* rootBehavior /* name src: FO4_PDB */ /* src: FO4_PDB */, Struct_140af3280_a3* internalState) {
+extern "C" void sub_140af3280(hkbStateMachine* self, hkbBehaviorGraph* rootBehavior /* name src: FO4_PDB */ /* src: FO4_PDB */, hkbStateMachineInternalState* internalState) {
     long long n = self->activeTransitions.size;
     if (n > 0) {
         long long offset = 0;
@@ -77,7 +69,7 @@ extern "C" void sub_140af3280(hkbStateMachine* self, hkbBehaviorGraph* rootBehav
                     *(unsigned char*)&nodeInternalStateInfo->syncInfo.isMirrored = 0;
                     *(unsigned char*)&nodeInternalStateInfo->hasActivateBeenCalled = nodeTemplate[0x88];
                     hkStringPtr_assign_a7820(&nodeInternalStateInfo->name, (unsigned long long*)(oldState + 0x38));
-                    ((Struct_140af3280_unk10*)((char*)internalState->activeTransitions + offset))->nodeInternalState = (char*)nodeInternalStateInfo;
+                    ((Struct_140af3280_unk10*)((char*)internalState->activeTransitions.data + offset))->nodeInternalState = (char*)nodeInternalStateInfo;
                 }
             }
             offset += 0x28;

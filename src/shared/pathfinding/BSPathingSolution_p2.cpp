@@ -3,6 +3,8 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingSolution.cpp.
 #include "mem_context.h"
 #include "types/BSPathingSolution.h"
+#include "types/BSPathingNode.h"
+#include "types/BSPathingLocation.h"
 #include "types/MovementAgentPathFollowerStandard.h"
 #include "types/PathPolylineData.h"
 #include "field_vcall_array_lock_bit_helpers.h"
@@ -27,27 +29,6 @@ struct Struct_1411d9670_points_el {
 static_assert(sizeof(Struct_1411d9670_points_el) == 0x48, "Struct_1411d9670_points_el layout");
 }
 
-namespace {
-// Struct_1411d9670_curPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d9670_curPt {
-    unsigned char _pad_0[0x38];
-    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1411d9670_nextPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d9670_nextPt {
-    unsigned char _pad_0[0x38];
-    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1411d9670_prevPt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d9670_prevPt {
-    unsigned char _pad_0[0x38];
-    unsigned char tangent[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
 struct Seg {
     float v[5][3];
     float maxf;
@@ -201,29 +182,11 @@ struct Struct_1411d7a50_Data_base {
 static_assert(sizeof(Struct_1411d7a50_Data_base) == 0x18, "Struct_1411d7a50_Data_base layout");
 }
 namespace {
-// Struct_1411d7a50_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d7a50_vtbl {
-    unsigned char _pad_0[0x50];
-    void* unk50;  // 50
-};
-static_assert(sizeof(Struct_1411d7a50_vtbl) == 0x58, "Struct_1411d7a50_vtbl layout");
-}
-namespace {
-struct Struct_1411d7a50_obj;
-}
-namespace {
 // Struct_1411d7a50_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d7a50_holder {
-    Struct_1411d7a50_obj* cell;  // 00  src: GUESS (medium)
+    BSPathingCell* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d7a50_holder) == 0x8, "Struct_1411d7a50_holder layout");
-}
-namespace {
-// Struct_1411d7a50_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d7a50_obj {
-    void* _refCount;  // 00  src: GUESS (low) (field of BSPathingCell)
-};
-static_assert(sizeof(Struct_1411d7a50_obj) == 0x8, "Struct_1411d7a50_obj layout");
 }
 // Opaque_1411d7a50_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d7a50_other;
@@ -297,23 +260,11 @@ struct Struct_1411d9b70_base2_el {
     unsigned char unk00[0x38];  // 00
 };
 }
-// Opaque_1411d9b70_outPoint: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1411d9b70_outPoint;
 // Opaque_1411d9b70_r2p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9b70_r2p;
 namespace {
 // Struct_1411d9b70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSPathingSolution at the same offsets
-struct Struct_1411d9b70_self {
-    unsigned char _pad_0[0x8];
-    int virtualNodeCapacity;  // 08
-    unsigned char _pad_C[0x4];
-    void* virtualNodes;  // 10
-    unsigned char _pad_18[0x68];
-    int virtualPathingNodesSize;  // 80
-    unsigned char _pad_84[0x4];
-};
-static_assert(sizeof(Struct_1411d9b70_self) == 0x88, "Struct_1411d9b70_self layout");
 }
 extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* self, void* point, void* param_3, long long param_4);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
@@ -330,20 +281,6 @@ struct Ref {
             ((PolymorphicObject*)p)->DeletingDtor(1);
     }
 };
-}
-namespace {
-// Struct_1411d9f40_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411d9f40_dst {
-    unsigned char _pad_0[0x8];
-    unsigned char virtualNodeCapacity[0x80];          // 08  src: GUESS (low) (field of BSPathingSolution)
-    unsigned int firstLoadedVirtualNodeIndex;                 // 88  src: GUESS (medium)
-    unsigned int lastLoadedVirtualNodeIndex;                 // 8C  src: GUESS (medium)
-    unsigned char currentPathingNodes[0x18];          // 90  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char incompletePath;                // A8  src: GUESS (medium)
-    unsigned char requestGoalUnused;                // A9  src: GUESS (low) (field of BSPathingSolution)
-    unsigned char _pad_AA[0x6];
-};
-static_assert(sizeof(Struct_1411d9f40_dst) == 0xB0, "Struct_1411d9f40_dst layout");
 }
 extern "C" void BSTSmallArray_PathFollowerRecord_Assign(void* dst, void* src);  // 1411da590
 extern "C" long long MovementAgentPathFollowerStandard_CopyRecArray(void* dst, void* src) throw(...);  // 1411da3c0
@@ -366,8 +303,8 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
     char* points = (char*)self->pathNodes;  // src: GUESS (medium)
     int segIdx = afCurrentParameter;  // src: GUESS (medium)
     unsigned ptIdx = segIdx + 1;  // src: GUESS (medium)
-    Struct_1411d9670_nextPt* nextPt = (Struct_1411d9670_nextPt*)&((Struct_1411d9670_points_el*)points)[ptIdx];  // src: GUESS (medium)
-    Struct_1411d9670_curPt* curPt = (Struct_1411d9670_curPt*)&((Struct_1411d9670_points_el*)points)[(unsigned)segIdx];  // src: GUESS (medium)
+    BSPathingNode* nextPt = (BSPathingNode*)&((Struct_1411d9670_points_el*)points)[ptIdx];  // src: GUESS (medium)
+    BSPathingNode* curPt = (BSPathingNode*)&((Struct_1411d9670_points_el*)points)[(unsigned)segIdx];  // src: GUESS (medium)
     Seg seg;  // src: GUESS (medium)
     for (int i = 0; i < 5; ++i) {
         seg.v[i][0] = NiPoint3_ZERO[0];
@@ -383,10 +320,10 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
         if (segLen >= afDistanceTraveled)
             break;
         afDistanceTraveled -= segLen;
-        Struct_1411d9670_prevPt* prevPt = (Struct_1411d9670_prevPt*)nextPt;  // src: GUESS (medium)
+        BSPathingNode* prevPt = nextPt;  // src: GUESS (medium)
         ++ptIdx;
         ++segIdx;
-        nextPt = (Struct_1411d9670_nextPt*)&((Struct_1411d9670_points_el*)self->pathNodes)[ptIdx];
+        nextPt = (BSPathingNode*)&((Struct_1411d9670_points_el*)self->pathNodes)[ptIdx];
         BSPathingSpline_SetKeys(&seg, prevPt, &prevPt->tangent, nextPt, &nextPt->tangent);
         frac = 0.0f;
         segLen = PathCurve_GetSegmentLength(&seg, 0.0f, kFloat_1_copy10, 2);
@@ -432,7 +369,7 @@ float BSPathingSolution::ComputeDetailedPathLength() {
             float dy = F_(float, vertices, i * 0x48 + 4) - F_(float, vertices, (i - 1) * 0x48 + 4);
             float dz = F_(float, vertices, i * 0x48 + 8) - F_(float, vertices, (i - 1) * 0x48 + 8);
             float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium) (squared segment length)
-            length += _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
+            length += sqrtf(distSq);
         }
     }
     return length;  // src: GUESS (low)
@@ -494,10 +431,10 @@ bool BSPathingSolution::IsValid() {
                 unsigned long long nextIdx = (unsigned)idx + 1;  // src: GUESS (medium)
                 if (*BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + nextIdx * 0x38) != 0) {
                     Struct_1411d7a50_holder* holder = (Struct_1411d7a50_holder*)BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + idx * 0x38);  // src: GUESS (low)
-                    Struct_1411d7a50_obj* obj = holder->cell;  // src: GUESS (low)
-                    Struct_1411d7a50_vtbl* vtbl = (Struct_1411d7a50_vtbl*)obj->_refCount;  // src: GUESS (medium)
+                    BSPathingCell* obj = holder->cell;  // src: GUESS (low)
+                    BSPathingCell_vtbl* vtbl = (BSPathingCell_vtbl*)(*(void **)obj);  // src: GUESS (medium)
                     Opaque_1411d7a50_other* other = (Opaque_1411d7a50_other*)BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + nextIdx * 0x38);  // src: GUESS (low)
-                    if (((char (*)(void*, void*))((const BSPathingCell_vtbl*)vtbl)->IsInSameSpace)(obj, other) != 0) {  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (((char (*)(void*, void*))vtbl->IsInSameSpace)(obj, other) != 0) {  // class: GUESS (confidence: medium) (read, not recorded)
                         ok = true;
                         goto next;
                     }
@@ -582,8 +519,8 @@ int BSPathingSolution::FindPointOnPath(float sampleParam /* src: GUESS (medium) 
 // Segments are only used when the vfunc +0x50 of their ref objects (record+0x20) accepts the other one.
 bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (medium) */, float budget /* src: GUESS (medium) */, unsigned char forward /* src: GUESS (medium) */, float* outParam /* src: GUESS (medium) */, void* outPoint__p) {
     SKD_FN(1411d9b70);
-    Struct_1411d9b70_self* self /* src: GUESS (medium) */ = (Struct_1411d9b70_self*)this;
-    Opaque_1411d9b70_outPoint* outPoint /* src: GUESS (medium) */ = (Opaque_1411d9b70_outPoint*)outPoint__p;
+    BSPathingSolution* self /* src: GUESS (medium) */ = this;
+    BSPathingLocation* outPoint /* src: GUESS (medium) */ = (BSPathingLocation*)outPoint__p;
     int count = self->virtualPathingNodesSize;  // src: GUESS (medium)
     unsigned int startIdx;  // index of the segment start (r14d) // src: GUESS (medium)
     int endIdx;  // index of the segment end (r15d) // src: GUESS (medium)
@@ -609,7 +546,7 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
     bool done = false;
     do {
         if (forward) {
-            if (endIdx >= self->virtualPathingNodesSize)
+            if (endIdx >= ((int)self->virtualPathingNodesSize))
                 return done;
         } else if (endIdx <= 0) {
             return done;
@@ -678,8 +615,8 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
 // Copies fields src->dst (0x88,0x8C,0xA8,0xA9) and delegates sub-copies, under TLS tag 0x4E scope.
 long long BSPathingSolution::CopyTo(void* dst__p) {
     SKD_FN(1411d9f40);
-    BSPathingSolution* src /* src: GUESS (medium) */ = (BSPathingSolution*)this;
-    Struct_1411d9f40_dst* dst /* src: GUESS (medium) */ = (Struct_1411d9f40_dst*)dst__p;
+    BSPathingSolution* src /* src: GUESS (medium) */ = this;
+    BSPathingSolution* dst /* src: GUESS (medium) */ = (BSPathingSolution*)dst__p;
     AutoMemContext tag(MC_NM_PATH);
     // fields at 0x88..0xA9 are not covered by the inferred header yet, so access by raw offset
     dst->firstLoadedVirtualNodeIndex = src->firstLoadedVirtualNodeIndex;

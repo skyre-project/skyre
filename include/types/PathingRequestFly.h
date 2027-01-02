@@ -13,6 +13,7 @@
 #include "skd.h"
 #include "types/PathingRequest.h"
 
+struct TESIdleForm;
 struct BSPathingRequest;
 struct BSPathingStreamRead;
 struct BSPathingStreamWrite;
@@ -44,7 +45,7 @@ struct PathingRequestFly : public PathingRequest {
 
     uint32_t refHandle;                       // 100  std::uint32_t  // src: FO4_PDB (confidence: high) PathingRequestFly::hRef (reference handle saved and restored by Write and Read)
     unsigned char _pad_104[0x4];
-    void* idle;                               // 108  // src: FO4_PDB +0x108 (old: unk108)
+    TESIdleForm* idle;                        // 108  // src: FO4_PDB +0x108 (old: unk108)  // type src: FO4_PDB
     float idleTargetSpeed;                    // 110  // src: FO4_PDB +0x110 (old: unk110)
     uint8_t keepsGroundClearance;             // 114  std::uint8_t  // src: GUESS (confidence: medium) (flight path keeps a random height in the offset range above ground hits)
     unsigned char _pad_115[0x3];

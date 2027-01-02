@@ -1,19 +1,11 @@
 // name: ActiveEffect::ActiveEffect  // src: GUESS (confidence: low) (Copies form type byte at +0x1A, stores form at +8, zeroes fields, returns record; ref handle fallbac)
 // sub_140296060: init record at a1 from a2 (byte +0x1a), sub-init at +0x50, then set dword +0x10 from a3 or global.
 #include "types/Struct_140295fb0.h"
+#include "types/TESForm.h"
 #include "skd_ints.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-
-namespace {
-// Struct_140296060_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140296060_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140296060_form) == 0x1B, "Struct_140296060_form layout");
-}
 
 namespace {
 // Struct_140296060_subRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -32,7 +24,7 @@ extern "C" char* sub_140227ed0(void* a);
 extern "C" void sub_140296110(void* a);
 extern "C" int DAT_14219e55c;
 
-extern "C" Struct_140295fb0* sub_140296060(Struct_140295fb0* self /* src: GUESS (medium) */, Struct_140296060_form* form /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) throw(...) {
+extern "C" Struct_140295fb0* sub_140296060(Struct_140295fb0* self /* src: GUESS (medium) */, TESForm* form /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) throw(...) {
     s64 zero = 0;  // src: GUESS (high)
     self->unk00 = form->formType;
     *(char**)&self->unk08 = (char*)form;

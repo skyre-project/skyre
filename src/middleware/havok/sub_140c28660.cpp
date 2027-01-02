@@ -2,18 +2,11 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // hkpStorageMeshShape dtor: clear vtables, release child refs and owned array, tail-call base dtor.
 #include "types/hkpMeshShape.h"
+#include "types/hkpShapeContainer.h"
 #include "types/hkpStorageMeshShape.h"
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140c28660_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c28660_a1 {
-    unsigned char _pad_0[0x20];
-    char* hkpStorageMeshShapeVtbl;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c28660_a1) == 0x28, "Struct_140c28660_a1 layout");
-}
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" long long hkpMeshShape_dtor_28fa0(hkpMeshShape* self);  // 140c28fa0
@@ -24,7 +17,7 @@ extern "C" char DAT_141a103f0[];
 extern "C" long long sub_140c28660(hkpStorageMeshShape* self) {
     *(char**)self = hkpStorageMeshShape_vftable;
     int index = 0;
-    ((Struct_140c28660_a1*)self)->hkpStorageMeshShapeVtbl = hkpStorageMeshShape_vftable_20;
+    (*(char **)&static_cast<hkpShapeContainer&>(*(self))) = hkpStorageMeshShape_vftable_20;
     if (self->storage.size > 0) {
         long long offset = 0;
         do {

@@ -23,7 +23,6 @@ extern "C" NiSourceTexture* DAT_143336418;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_141525870  name: BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap  // src: LE_MAP (??0BSLightingShaderMaterialGlowmap@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSLightingShaderMaterialGlowmap::Ctor)
-// BSLightingShaderMaterialGlowmap ctor: base ctor, set vtable, zero +0xa0, return this.
 BSLightingShaderMaterialGlowmap* BSLightingShaderMaterialGlowmap::Construct() {
     SKD_FN(141525870);
     this->BSLightingShaderMaterialBase::Construct();

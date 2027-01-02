@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatch on (a1,a2,a3,a4): vtable probe, tail-forward to a1+0xB0, then identity checks calling sub_140d0d6d0.
 #include "types/GASStringNode.h"
+#include "types/GASObject.h"
 #include "types/GASValue.h"
 #include "types/GASString.h"
 #include "types/Struct_140d12200.h"
@@ -15,15 +16,6 @@ struct Struct_140dd82b0_unkF0 {
     void* parentName;  // 280  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd82b0_unkF0) == 0x288, "Struct_140dd82b0_unkF0 layout");
-}
-
-namespace {
-// Struct_140dd82b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dd82b0_v10 {
-    unsigned char _pad_0[0x20];
-    char* objectInterface;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dd82b0_v10) == 0x28, "Struct_140dd82b0_v10 layout");
 }
 
 namespace {
@@ -53,10 +45,10 @@ extern "C" char sub_140dd82b0(GVClass_141a393f0* self /* src: GUESS (medium) */,
         if ((*(char (**)(void*, unsigned int, void*, void*))(vt + 0x240))(obj, standardMemberConstant, value, 0))
             return 1;
     }
-    Struct_140dd82b0_v10* unkB0 = (Struct_140dd82b0_v10*)self->unkB0;
+    GASObject* unkB0 = (GASObject*)self->unkB0;
     if (unkB0)
-        return (*(char (**)(void*, void*, void*, void*))(unkB0->objectInterface + 0x20))(
-            &unkB0->objectInterface, environment, newname, value);
+        return (*(char (**)(void*, void*, void*, void*))((char *)unkB0->objectInterfaceVtable + 0x20))(
+            (char **)&unkB0->objectInterfaceVtable, environment, newname, value);
     if (environment && (void*)newname->pNode == ((Struct_140dd82b0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->parentName) {
         GASValue_SetAsObject((char*)value, (char*)self->unk10);
         return 1;

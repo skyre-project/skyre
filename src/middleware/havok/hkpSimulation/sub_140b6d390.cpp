@@ -1,6 +1,8 @@
 // name: hkpSimulation::collideEntitiesBroadPhaseDiscrete  // src: HAVOK_SDK (called from a matched function 0.710, 6 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared static void hkpSimulation::collideEntitiesBroadPhaseDiscrete(hkpEntity * *,int,hkpWorld *))
 // sub_140b6d390: Havok broadphase AABB update and pair management
 #include "types/hkMemoryRouter.h"
+#include "types/hkpWorldObject.h"
+#include "types/hkMemoryAllocator.h"
 #include "types/hkpBroadPhase.h"
 #include "types/hkpProcessCollisionInput.h"
 #include "types/bhkMemorySystem.h"
@@ -30,15 +32,6 @@ static_assert(sizeof(Struct_140b6d390_d0) == 0x18, "Struct_140b6d390_d0 layout")
 }
 
 namespace {
-// Struct_140b6d390_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b6d390_item {
-    unsigned char _pad_0[0x20];
-    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b6d390_item) == 0x28, "Struct_140b6d390_item layout");
-}
-
-namespace {
 // Struct_140b6d390_p20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6d390_p20 {
     unsigned char _pad_0[0x24];
@@ -46,15 +39,6 @@ struct Struct_140b6d390_p20 {
     unsigned int cachedAabb;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6d390_p20) == 0x34, "Struct_140b6d390_p20 layout");
-}
-
-namespace {
-// Struct_140b6d390_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b6d390_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b6d390_DAT_1420bce08) == 0x28, "Struct_140b6d390_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -205,7 +189,7 @@ extern "C" void sub_140b6d390(char** entities /* src: GUESS (high) */, unsigned 
     if (count >= 0) {
         intptr_t diff = ptrBuf - (char*)entities;
         do {
-            Struct_140b6d390_item* item = (Struct_140b6d390_item*)*entities;
+            hkpWorldObject* item = (hkpWorldObject*)*entities;
             Struct_140b6d390_p20* p20 = (Struct_140b6d390_p20*)&item->collidable;
             uint32_t* cursor = &p20->cachedAabb;
             *(char**)((char*)entities + diff) = (char*)&p20->broadPhaseHandle;
@@ -295,7 +279,7 @@ cleanup: {
     }
     removed.size = 0;
     if (removed.capacityAndFlags >= 0) {
-        (*(void (**)(void*, char**, uint32_t))((Struct_140b6d390_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void (**)(void*, char**, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, removed.data, (removed.capacityAndFlags & 0x3FFFFFFF) << 4);
     }
     removed.data = nullptr;
@@ -318,7 +302,7 @@ cleanup: {
         }
         added.size = 0;
         if (added.capacityAndFlags >= 0) {
-            (*(void (**)(void*, char**, uint32_t))((Struct_140b6d390_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+            (*(void (**)(void*, char**, uint32_t))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 &hkContainerHeapAllocator_s_alloc, added.data, (added.capacityAndFlags & 0x3FFFFFFF) << 4);
         }
     }

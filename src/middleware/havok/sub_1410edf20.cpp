@@ -4,6 +4,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "types/hkLiquidAction.h"
 #include <windows.h>
 #include <intrin.h>
@@ -29,32 +30,22 @@ struct Struct_1410edf20_a3 {
 static_assert(sizeof(Struct_1410edf20_a3) == 0xC, "Struct_1410edf20_a3 layout");
 }
 
-namespace {
-// Struct_1410edf20_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410edf20_a2 {
-    void* entities;                        // 00  src: GUESS (medium)
-    int entityCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1410edf20_a2) == 0x10, "Struct_1410edf20_a2 layout");
-}
-
 extern "C" hkpUnaryAction* hkpUnaryAction_ctor(hkpUnaryAction* self, char* a2, char* flag);  // 140b500c0
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a97500[];
 
-extern "C" hkLiquidAction* sub_1410edf20(hkLiquidAction* self, Struct_1410edf20_a2* object /* src: GUESS (low) */, Struct_1410edf20_a3* flagRec /* src: GUESS (medium) */) {
+extern "C" hkLiquidAction* sub_1410edf20(hkLiquidAction* self, clib::hkArray* object /* src: GUESS (low) */, Struct_1410edf20_a3* flagRec /* src: GUESS (medium) */) {
     AutoMemContext tag(MC_HAVOK_ACTION);
     hkLiquidAction* result = 0;
-    if (object->entityCount != 2 || flagRec->isUnsupported) {
+    if (object->size != 2 || flagRec->isUnsupported) {
         result = 0;
     } else {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)(*(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));
         unsigned int sz = 0x50;
         result = (hkLiquidAction*)allocator->blockAlloc(sz);
         result->memSizeAndFlags = 0x50;
-        hkpUnaryAction_ctor(result, (char*)*(void**)object->entities, (char*)self->userData);
+        hkpUnaryAction_ctor(result, (char*)*(void**)object->data, (char*)self->userData);
         *(void**)result = hkLiquidAction_vftable;
         _mm_storeu_si128((__m128i*)((Struct_1410edf20_v8*)result)->surfaceData, _mm_setzero_si128());
         _mm_storeu_si128((__m128i*)((Struct_1410edf20_v8*)result)->surfaceData, _mm_loadu_si128((__m128i*)((Struct_1410edf20_v8*)self)->surfaceData));

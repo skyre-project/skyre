@@ -1,21 +1,12 @@
 // name: BSInputDeviceManager::Shutdown  // src: GUESS (confidence: medium) (clears global tables and six object slots at self+0x60, then tail-calls a base teardown routine)
 // sub_140cf9430: shutdown — release global tables, clear slots at a1+0x60, tail-call sub_140cfa1b0.
 #include "types/BSInputDevice.h"
+#include "types/BSInputDeviceManager.h"
 #include "polymorphic_object.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSTEventSource;
-
-namespace {
-// Struct_140cf9430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cf9430_self {
-    unsigned char _pad_0[0x60];
-    unsigned char devices[0x38];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSInputDeviceManager)
-    unsigned char eventSource[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cf9430_self) == 0xA0, "Struct_140cf9430_self layout");
-}
 
 namespace {
 // Struct_140cf9430_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -54,7 +45,7 @@ extern "C" void* DAT_14325a7d8;
 extern "C" BSDirectInputManager* DAT_1432309d0;
 extern "C" unsigned long long DAT_143204b30;
 
-extern "C" void sub_140cf9430(Struct_140cf9430_self* self /* src: GUESS (medium) (a1 is the object whose +0x60 slots are cleared) */) {
+extern "C" void sub_140cf9430(BSInputDeviceManager* self /* src: GUESS (medium) (a1 is the object whose +0x60 slots are cleared) */) {
     g_BSInputDeviceManager_ctor_ptr = 0;
     Struct_140cf9430_table* table = (Struct_140cf9430_table*)BSInputEventQueue_pInstance;  // src: GUESS (medium) (global table pointer, released below)
     if (table) {
@@ -86,7 +77,7 @@ extern "C" void sub_140cf9430(Struct_140cf9430_self* self /* src: GUESS (medium)
         sub_140cfadd0(g_pBSDirectInputManager);
         g_pBSDirectInputManager = 0;
     }
-    sub_140cfa270((BSTEventSource*)&self->eventSource);
+    sub_140cfa270((BSTEventSource*)&self->remoteGamepadEventSource.sinks.size);
     g_Main_ctor_ptr = 0;
     sub_140cfa1b0(self);
 }

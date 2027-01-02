@@ -1,6 +1,7 @@
 // name: Menu_PlaceImageCentered  // src: GUESS (confidence: low) (walks parent offsets to position a UI image rect centered at a point, then clears a flag)
 // sub_1415c2a70: walks parent chain of a1->0x58 offsets, places UI_image3 rect (vtable-gated, else virtual dispatch), clears a1+0x78.
 #include "global_names.h"  // global names
+#include "types/UIDisplayNode.h"
 
 namespace {
 // Struct_1415c2a70_image_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -30,18 +31,6 @@ static_assert(sizeof(Struct_1415c2a70_ret) == 0x40, "Struct_1415c2a70_ret layout
 }
 
 namespace {
-// Struct_1415c2a70_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1415c2a70_parent {
-    unsigned char _pad_0[0xC];
-    float offsetX;                        // 0C  src: GUESS (medium)
-    float offsetY;                        // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x1C];
-    void* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1415c2a70_parent) == 0x38, "Struct_1415c2a70_parent layout");
-}
-
-namespace {
 // Struct_1415c2a70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c2a70_self {
     unsigned char _pad_0[0x58];
@@ -61,7 +50,7 @@ struct Struct_1415c2a70_image {
     float width;                        // 14  src: GUESS (low)
     unsigned int height;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    Struct_1415c2a70_parent* parent;  // 30  src: GUESS (medium)
+    UIDisplayNode* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c2a70_image) == 0x38, "Struct_1415c2a70_image layout");
 }
@@ -93,13 +82,13 @@ extern "C" void** sub_1415c2a70(Struct_1415c2a70_self* self /* src: GUESS (high)
     Struct_1415c2a70_image* image = (Struct_1415c2a70_image*)self->image;  // src: GUESS (medium)
     float y = pos[1];  // src: GUESS (medium)
     float x = pos[0];  // src: GUESS (medium)
-    Struct_1415c2a70_parent* parent = image->parent;  // src: GUESS (medium)
+    UIDisplayNode* parent = image->parent;  // src: GUESS (medium)
     if (parent) {
         do {
             // accumulate each ancestor's offset so the point is in the image's local space
             x = x - parent->offsetX;
             y = y - parent->offsetY;
-            parent = (Struct_1415c2a70_parent*)parent->parent;
+            parent = parent->parent;
         } while (parent);
     }
     float half = 0.5f;  // src: GUESS (high)

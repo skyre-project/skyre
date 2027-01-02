@@ -134,7 +134,7 @@ struct AutoRegisterFactory {
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatTargetLocation(unsigned int flags /* src: GUESS (high) */); // sub_1408583f0
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatTargetLocationSearch(unsigned int flags /* src: GUESS (medium) */); // sub_1408585c0
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatTargetLocationSearchResult(unsigned int freeFlags /* src: GUESS (medium) */); // sub_140858720
-    SKD_METHOD AutoRegisterFactory* DeletingDtor_14085e540(bool flag); // sub_14085e540
+    SKD_METHOD AutoRegisterFactory* DeletingDtor_14085e540(unsigned int flags); // sub_14085e540
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatTargetSelectorStandard(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140862d60
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatTargetSelectorFixed(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140862ec0
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatThreat(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1408634d0
@@ -180,7 +180,7 @@ struct AutoRegisterFactory {
     SKD_METHOD AutoRegisterFactory* DeletingDtor_BGSPackageDataTopic(unsigned int flags /* src: GUESS (medium) */); // sub_1404548c0
     SKD_METHOD AutoRegisterFactory* DeletingDtor_BGSProcedureDone(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14045cd90
     SKD_METHOD AutoRegisterFactory* DeletingDtor_BGSProcedureAcquire(unsigned int flags /* src: GUESS (medium) */); // sub_14045eb80
-    SKD_METHOD AutoRegisterFactory* DeletingDtor_BGSProcedureActivate(bool freeSelf /* src: GUESS (medium) */); // sub_1404617e0
+    SKD_METHOD AutoRegisterFactory* DeletingDtor_BGSProcedureActivate(unsigned int flags /* src: GUESS (medium) */); // sub_1404617e0
     SKD_METHOD AutoRegisterFactory* DeletingDtor_BGSProcedureDialogue(unsigned int freeSelf /* src: GUESS (high) */); // sub_140462510
     SKD_METHOD AutoRegisterFactory* DeletingDtor_BGSProcedureDialogueActivate(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140464300
     SKD_METHOD AutoRegisterFactory* DeletingDtor_BGSProcedureEat(unsigned int flags /* src: GUESS (high) */); // sub_140465180
@@ -441,7 +441,7 @@ struct AutoRegisterFactory {
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatPathingRequestStandard(unsigned int flags /* src: GUESS (medium) */); // sub_1408e4770
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatPathingRequestAdapter(unsigned int flags /* src: GUESS (high) */); // sub_1408e48f0
     SKD_METHOD AutoRegisterFactory* DeletingDtor_CombatPathingRequestMultiGoal(unsigned int flags /* src: GUESS (high) */); // sub_1408e4ac0
-    SKD_METHOD AutoRegisterFactory* DeletingDtor_1408ec6b0(bool freeSelf /* src: GUESS (high) */); // sub_1408ec6b0
+    SKD_METHOD AutoRegisterFactory* DeletingDtor_1408ec6b0(unsigned int flags /* src: GUESS (high) */); // sub_1408ec6b0
     SKD_METHOD AutoRegisterFactory* DeletingDtor_BSPathingRequest(unsigned int flags /* src: GUESS (medium) */); // sub_1411cb7a0
     SKD_METHOD AutoRegisterFactory* DeletingDtor_MovementMessageActorCollision(unsigned int flags /* src: GUESS (medium) */); // sub_1407a6a20
     SKD_METHOD AutoRegisterFactory* DeletingDtor_MovementMessageMovementTypeChange(unsigned int flags /* src: GUESS (medium) */); // sub_1407a7220

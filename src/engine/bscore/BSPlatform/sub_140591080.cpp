@@ -3,11 +3,11 @@
 // rest start searches and requests of the Bethesda.net client, or fetch content that the game already has. Returns false
 // for a command nobody knows.
 #include "bethesda_member_request.h"
+#include "types/MarketplaceDataProducer.h"
 #include "bs_game_types.h"
 #include "global_names.h"  // global names
 
 namespace {
-struct Opaque_140591080_producer;  // MarketplaceDataProducer; passed on only
 
 // Struct_140591080_argument: one argument of a menu command; src: SHAPE
 union Struct_140591080_argument {
@@ -134,11 +134,11 @@ extern "C" bool sub_14059b9c0(unsigned int command, Struct_140591080_arguments* 
 extern "C" bool sub_140585fb0(unsigned int command, Struct_140591080_arguments* arguments);
 extern "C" bool sub_140582850(unsigned int command, Struct_140591080_arguments* arguments);
 extern "C" Struct_140591080_item* MarketplaceDataProducer_GetCommandItem(Struct_140591080_item* item, Struct_140591080_arguments* arguments);  // 140594780
-extern "C" void MarketplaceContentCollection_EnumerateContentNames(Opaque_140591080_producer* self);  // 1405947e0
-extern "C" void sub_140594b60(Opaque_140591080_producer* self, Struct_140591080_item* item);  // takes the item (by value)
-extern "C" void sub_140594ef0(Opaque_140591080_producer* self, Struct_140591080_item* item);  // takes the item (by value)
-extern "C" void BSPlatform_PopulateMarketplaceContent(Opaque_140591080_producer* self);  // 140595b40
-extern "C" void sub_140596080(Opaque_140591080_producer* self, Struct_140591080_arguments* arguments);
+extern "C" void MarketplaceContentCollection_EnumerateContentNames(MarketplaceDataProducer* self);  // 1405947e0
+extern "C" void sub_140594b60(MarketplaceDataProducer* self, Struct_140591080_item* item);  // takes the item (by value)
+extern "C" void sub_140594ef0(MarketplaceDataProducer* self, Struct_140591080_item* item);  // takes the item (by value)
+extern "C" void BSPlatform_PopulateMarketplaceContent(MarketplaceDataProducer* self);  // 140595b40
+extern "C" void sub_140596080(MarketplaceDataProducer* self, Struct_140591080_arguments* arguments);
 extern "C" void sub_1415c1ca0(unsigned int command, Struct_140591080_arguments* arguments);
 extern "C" bool sub_1412566d0(BethesdaPlatform* platform, void** handle);
 extern "C" bool sub_1412566f0(BethesdaPlatform* platform, void** handle);
@@ -224,7 +224,7 @@ __forceinline void SortedSearch(Struct_140591080_arguments* arguments, unsigned 
 }
 }  // namespace
 
-extern "C" bool sub_140591080(Opaque_140591080_producer* self /* src: GUESS (medium) */, unsigned int command /* src: GUESS (high) */,
+extern "C" bool sub_140591080(MarketplaceDataProducer* self /* src: GUESS (medium) */, unsigned int command /* src: GUESS (high) */,
                               Struct_140591080_arguments* arguments /* src: GUESS (high) */) {
     if (sub_1405a77b0(command, arguments) || sub_140596ba0(command, arguments) || sub_14059b9c0(command, arguments) ||
         sub_140585fb0(command, arguments) || sub_140582850(command, arguments))

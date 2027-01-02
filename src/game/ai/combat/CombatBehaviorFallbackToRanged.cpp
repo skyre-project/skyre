@@ -1,6 +1,9 @@
 // CombatBehaviorFallbackToRanged: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFallbackToRanged.h
+#include <math.h>
 #include "types/CombatBehaviorFallbackToRanged.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/Struct_140882580.h"
 #include "types/TESObjectREFR.h"
 #include "types/CombatPathT.h"
@@ -23,14 +26,6 @@ struct Struct_140884330_unk158 {
     char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140884330_unk158) == 0x28, "Struct_140884330_unk158 layout");
-}
-namespace {
-// Struct_140884330_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140884330_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140884330_currentThread) == 0x160, "Struct_140884330_currentThread layout");
 }
 extern "C" unsigned _tls_index;
 extern "C" __declspec(thread) char* tls_currentThread;
@@ -74,30 +69,6 @@ struct RefGuard {
     }
 };
 
-}
-namespace {
-// Struct_140884660_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140884660_unk158 {
-    unsigned char _pad_0[0x20];
-    char* context;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140884660_unk158) == 0x28, "Struct_140884660_unk158 layout");
-}
-namespace {
-// Struct_140884660_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140884660_p2 {
-    unsigned char _pad_0[0x54];
-    float position;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140884660_p2) == 0x58, "Struct_140884660_p2 layout");
-}
-namespace {
-// Struct_140884660_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140884660_ctx {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140884660_ctx) == 0x160, "Struct_140884660_ctx layout");
 }
 namespace {
 // Struct_140884660_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -220,7 +191,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
             float dx = subject->data.location.x - target->data.location.x;
 
             float lenSq = (dx * dx + dy * dy) + dz * dz;
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
+            float len = sqrtf(lenSq);
 
             float nx, ny, nz;
             if (len > kFloat_1em6_copy2) {
@@ -244,7 +215,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
                 pos[2] = subjectZ + nz * rem;
 
                 float rad = CombatPath_CalculateSpeed_d9bb0((char*)subject, 1, 1);  // src: GUESS (low) search radius
-                CombatController* pathCtx = (CombatController*)(*(char**)(((Struct_140884330_currentThread*)tls_currentThread)->controller + 0x20));  // src: GUESS (medium)
+                CombatController* pathCtx = (CombatController*)(*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20));  // src: GUESS (medium)
                 if (CombatController_CheckStraightPath(pathCtx, pos, rad, kFloat_Neg1)) {
                     CombatPathT* req = (CombatPathT*)CombatPathUtilities_CreateStraightPath(subject, (int*)pos, kFloat_Neg1_copy2, 1);  // src: GUESS (medium) path request
                     BSTSmartPointer_CombatPath_Set((volatile long**)result, (volatile long*)req);
@@ -286,8 +257,8 @@ void CombatBehaviorFallbackToRanged::Update() {
     if (AITimer_fTimer - timer->checkPathTimer.startTime > timer->checkPathTimer.targetTime) {
         Temp27 anchor;  // src: GUESS (low)
         if ((unsigned char)CombatPath_GetPathDestination(*(void**)timer, &anchor)) {
-            Struct_140884660_ctx* ctx = (Struct_140884660_ctx*)tls_currentThread;  // src: GUESS (medium)
-            Struct_140884660_mgr* mgr = (Struct_140884660_mgr*)((Struct_140884660_unk158*)ctx->controller)->context;  // src: GUESS (medium)
+            CombatBehaviorThread* ctx = (CombatBehaviorThread*)tls_currentThread;  // src: GUESS (medium)
+            Struct_140884660_mgr* mgr = (Struct_140884660_mgr*)ctx->controller->combatController;  // src: GUESS (medium)
 
             HandlePair_140884660 firstPair;  // src: GUESS (low)
             char* firstActor;  // src: GUESS (medium)
@@ -320,12 +291,12 @@ void CombatBehaviorFallbackToRanged::Update() {
             // distance check: only proceed when the target has moved beyond the scaled bound radius
             float r = Actor_GetBoundRadius(firstCoords) * kFloat_1p5;  // src: GUESS (medium) bound radius scaled
             if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
-                CombatController* mgr2 = (CombatController*)*(char**)(((Struct_140884660_ctx*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
+                CombatController* mgr2 = (CombatController*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
                 HandlePair_140884660 secondPair;  // src: GUESS (low)
-                Struct_140884660_p2* secondActor;  // src: GUESS (medium)
+                Actor* secondActor;  // src: GUESS (medium)
                 unsigned secondId;  // src: GUESS (medium)
                 if (mgr2->cacheCount) {
-                    secondActor = (Struct_140884660_p2*)mgr2->cachedTarget;
+                    secondActor = mgr2->cachedTarget;
                     secondId = 0;
                 } else {
                     secondId = mgr2->targetHandle;
@@ -338,14 +309,14 @@ void CombatBehaviorFallbackToRanged::Update() {
                 char* raw2;  // src: GUESS (low)
                 if (secondId) {
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.p);
-                    secondActor = (Struct_140884660_p2*)secondGuard.p;
+                    secondActor = (Actor*)secondGuard.p;
                     raw2 = (char*)secondActor;
                 } else {
                     raw2 = (char*)secondActor;
                 }
                 (void)raw2;
 
-                float* pos2 = &secondActor->position;  // src: GUESS (medium) target position
+                float* pos2 = &secondActor->data.location.x;  // src: GUESS (medium) target position
                 // line-of-sight and vertex-angle checks; failing either resets the path via Ascend
                 if (CombatUtilities_IsActorMovingToward(firstCoords, pos2) ||
                     !CombatUtilities_CheckMovementAngle(firstCoords + 0x15, anchor.data, pos2, fCombatFallbackMaxAngle * kFloat_0p01745329)) {

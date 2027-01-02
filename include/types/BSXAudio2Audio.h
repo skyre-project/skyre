@@ -49,7 +49,9 @@ struct BSXAudio2Audio : public BSAudio {
 
     // flat union member was: const BSXAudio2Audio_vtbl* vtbl;              // classhdr: vtable access
 
-    unsigned char outputFormat[0x2C];                  // 18  WAVEFORMATEXTENSIBLE
+    unsigned char outputFormat[0x28];         // 18
+    uint8_t isInitialized;                    // 40  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char _pad_41[0x3];
     uint32_t unk44;                           // 44  std::uint32_t
     uint64_t unk48;                           // 48  std::uint64_t
     void* XAudio;                             // 50  IXAudio2*

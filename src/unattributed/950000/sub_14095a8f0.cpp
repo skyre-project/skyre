@@ -1,20 +1,13 @@
 // name: MainMenu::OpenMainMenu  // src: GUESS (confidence: high) (shows the fader if needed and queues the show message for the main menu; bool goes into the message)
 // Frame-update pass: gates on global state, resolves handle array entries, rebuilds the list and tears down temporaries.
 #include "types/TESDataHandler.h"
+#include "types/Main.h"
 #include "types/UI.h"
 #include "types/TESFile.h"
 #include "types/BSWin32SystemUtility.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14095a8f0_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14095a8f0_DAT_143230530 {
-    unsigned char _pad_0[0x11];
-    unsigned char resetGame[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
-};
-static_assert(sizeof(Struct_14095a8f0_DAT_143230530) == 0x18, "Struct_14095a8f0_DAT_143230530 layout");
-}
 struct Main;
 // Opaque_1401c09c0_unused_r9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401c09c0_unused_r9;
@@ -153,7 +146,7 @@ extern "C" char sub_14095a8f0(unsigned char mode /* src: GUESS (low) */) {
                 }
             }
             ((unsigned long long (*)(long long*))WritePluginsFile)((long long*)&entries);
-            *(unsigned short*)((Struct_14095a8f0_DAT_143230530*)appMain)->resetGame = 0x101;
+            *(unsigned short*)&appMain->resetGame = 0x101;
         }
     }
     return result;

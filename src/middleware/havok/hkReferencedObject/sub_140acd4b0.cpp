@@ -6,35 +6,10 @@
 // the id (direct, or via sub_140aa6960 with the mapping table at +0x10 / +0x20)
 // and hands the record to sub_140acfc70. Closes the zone with a second marker.
 #include "types/hkbContext.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140acd4b0_tls_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140acd4b0_tls_2 {
-    unsigned char _pad_0[0x8];
-    void* timerCursor;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140acd4b0_tls_2) == 0x10, "Struct_140acd4b0_tls_2 layout");
-}
-
-namespace {
-// Struct_140acd4b0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140acd4b0_tls {
-    unsigned char _pad_0[0x18];
-    void* timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140acd4b0_tls) == 0x20, "Struct_140acd4b0_tls layout");
-}
-
-namespace {
-// Struct_140acd4b0_puVar3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140acd4b0_puVar3 {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140acd4b0_puVar3) == 0xC, "Struct_140acd4b0_puVar3 layout");
-}
 
 namespace {
 // Struct_140acd4b0_eventQueue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -80,10 +55,10 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(lo
 extern "C" void hkbBehaviorGraph_handleEventInternal(long long graph, long long* ctx, int* event);  // 140acfc70
 
 extern "C" void sub_140acd4b0(long long behaviorGraph /* src: GUESS (medium) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, Struct_140acd4b0_eventQueue* eventQueue /* name src: FO4_PDB */) {
-    Struct_140acd4b0_tls* tls = (Struct_140acd4b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    void** pp = &((Struct_140acd4b0_tls_2*)tls)->timerCursor;
-    Struct_140acd4b0_puVar3* timerCommand = (Struct_140acd4b0_puVar3*)*pp;
-    if ((unsigned long long*)timerCommand < (unsigned long long*)tls->timerEnd) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    void** pp = (void **)&tls->end;
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)*pp;
+    if ((unsigned long long*)timerCommand < (unsigned long long*)tls->capacityMinusPadding) {
         *(unsigned long long*)timerCommand = (unsigned long long)str_TtHandleEvents;
         timerCommand->timeStamp = __rdtsc();
         *pp = (unsigned long long*)timerCommand + 2;
@@ -126,10 +101,10 @@ extern "C" void sub_140acd4b0(long long behaviorGraph /* src: GUESS (medium) */,
         } while (unk14 != 0);
     }
 
-    tls = (Struct_140acd4b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    pp = &((Struct_140acd4b0_tls_2*)tls)->timerCursor;
-    timerCommand = (Struct_140acd4b0_puVar3*)*pp;
-    if ((unsigned long long*)timerCommand < (unsigned long long*)tls->timerEnd) {
+    tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    pp = (void **)&tls->end;
+    timerCommand = (hkMonitorStream__TimerCommand*)*pp;
+    if ((unsigned long long*)timerCommand < (unsigned long long*)tls->capacityMinusPadding) {
         *(unsigned long long*)timerCommand = (unsigned long long)str_Et;
         timerCommand->timeStamp = __rdtsc();
         *pp = (unsigned long long*)timerCommand + 2;

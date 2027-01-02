@@ -1,5 +1,6 @@
 // name: TESNPC::InitWornItems  // src: GUESS (confidence: medium) (builds an InitWornVisitor and runs InventoryChanges::VisitWornItems over the form's container, then )
 #include "types/TESRace.h"
+#include "types/TESObjectREFR.h"
 #include "types/InventoryChanges.h"
 #include <intrin.h>
 // sub_1403c3fb0: if a2 and *a3 are set, build an InitWornVisitor on the stack and run it over sub_14022b2c0(a2)'s container, then release the ref.
@@ -9,15 +10,6 @@ struct BipedAnim;
 
 // Opaque_1403c3fb0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403c3fb0_ctx;
-
-namespace {
-// Struct_1403c3fb0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403c3fb0_form {
-    unsigned char _pad_0[0x40];
-    void* baseForm;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c3fb0_form) == 0x48, "Struct_1403c3fb0_form layout");
-}
 
 extern "C" char DAT_14185f358[];
 extern "C" TESRace* TESRaceForm_GetFormRace(void* a);  // 1401ef880
@@ -46,11 +38,11 @@ struct Visitor {
 };
 }
 
-extern "C" void sub_1403c3fb0(Opaque_1403c3fb0_ctx* ctx /* src: GUESS (low) */, Struct_1403c3fb0_form* form /* src: GUESS (low) */, volatile long** rcSlot /* src: GUESS (medium) */) {
+extern "C" void sub_1403c3fb0(Opaque_1403c3fb0_ctx* ctx /* src: GUESS (low) */, TESObjectREFR* form /* src: GUESS (low) */, volatile long** rcSlot /* src: GUESS (medium) */) {
     if (form) {
         if (*rcSlot) {
             InventoryChanges* container = (InventoryChanges*)(((void* (*)(char*))TESObjectREFR_GetInventoryChanges)((char*)form));  // src: GUESS (medium)
-            TESRace* sourceFiles = TESRaceForm_GetFormRace(form->baseForm);  // src: GUESS (low)
+            TESRace* sourceFiles = TESRaceForm_GetFormRace(form->data.objectReference);  // src: GUESS (low)
             if (container) {
                 Visitor vis;
                 vis.vt = InitWornVisitor_vftable;

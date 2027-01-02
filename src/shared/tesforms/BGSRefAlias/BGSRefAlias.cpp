@@ -2,6 +2,8 @@
 // Layout: types/BGSRefAlias.h
 #include "mem_context.h"
 #include "mem_context.h"
+#include "types/TESContainer.h"
+#include "types/BSTScatterTableEntry_64_64.h"
 #include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/NiRefObject.h"
@@ -53,15 +55,6 @@ static_assert(sizeof(Struct_14039ef00_FindValue_e) == 0x18, "Struct_14039ef00_Fi
 }
 
 namespace {
-// Struct_1403a0490_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a0490_obj_2 {
-    unsigned char _pad_0[0x28];
-    unsigned char handleRefCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a0490_obj_2) == 0x30, "Struct_1403a0490_obj_2 layout");
-}
-
-namespace {
 // Struct_1403a13d0_v73_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a13d0_v73_2 {
     unsigned char _pad_0[0x70];
@@ -80,43 +73,12 @@ static_assert(sizeof(Struct_1403a13d0_unk00_el) == 0x8, "Struct_1403a13d0_unk00_
 }
 
 namespace {
-// Struct_14039ef00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14039ef00_this {
-    unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-};
-static_assert(sizeof(Struct_14039ef00_this) == 0x40, "Struct_14039ef00_this layout");
-}
-
-namespace {
-// Struct_14039f040_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14039f040_this {
-    unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-};
-static_assert(sizeof(Struct_14039f040_this) == 0x40, "Struct_14039f040_this layout");
-}
-
-namespace {
 // Struct_1403a0490_DAT_1431e0298: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0490_DAT_1431e0298 {
     unsigned char _pad_0[0x10];
     char* itemExtra;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a0490_DAT_1431e0298) == 0x18, "Struct_1403a0490_DAT_1431e0298 layout");
-}
-
-namespace {
-// Struct_1403a0490_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403a0490_obj {
-    unsigned char _pad_0[0x8];
-    char* containerObjects;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x10];
-    char* handleRefObject;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403a0490_obj) == 0x28, "Struct_1403a0490_obj layout");
 }
 
 namespace {
@@ -764,7 +726,7 @@ __forceinline void AppendIdToList(char* tbl, char* a1, unsigned id, ListInsertFn
     unsigned idx;
     {
         AllocFn f(list);
-        idx = BSTArrayBase_AddUninitialized((unsigned*)&((clib::BSTArray<void>*)list)->size, &f, ((clib::BSTArray<void>*)list)->capacity, 8);
+        idx = BSTArrayBase_AddUninitialized(&((clib::BSTArray<void>*)list)->size, &f, ((clib::BSTArray<void>*)list)->capacity, 8);
     }
     (*(unsigned long long**)list)[idx] = id;
 }
@@ -874,29 +836,11 @@ __forceinline void CountDown(volatile long* counter) {
 }
 }
 namespace {
-// Struct_1406db560_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1406db560_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long unk08;           // 08
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406db560_node) == 0x18, "Struct_1406db560_node layout");
-}
-namespace {
 // Struct_1403a0210_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a0210_node {
     unsigned char _pad_0[0x8];
     char* mappedList;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
-};
-}
-namespace {
-// Struct_1403a0210_listA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403a0210_listA {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -907,7 +851,6 @@ extern "C" void Actor_RemoveSpell(void* a, void* b);  // 1406d3f70
 extern "C" unsigned int DAT_14369a278;
 
 // sub_14039ef00  name: BGSRefAlias::BGSRefAlias  // src: GUESS (confidence: medium) (base vtable, +8 init, derived vtable, field zeroing)
-// Constructor: BGSRefAlias object (base vtable, member at +8 init, then derived vtable and field zeroing).
 BGSRefAlias* BGSRefAlias::Construct_14039ef00() {
     SKD_FN(14039ef00);
     // Base vtable is written first, then the +8 member is initialised.
@@ -924,8 +867,8 @@ BGSRefAlias* BGSRefAlias::Construct_14039ef00() {
     // Derived vtable replaces the base one, then the remaining fields are zeroed.
     *(void**)this = BGSRefAlias_vftable;
     *(long long*)&this->fillData = 0;
-    ((Struct_14039ef00_this*)this)->unk30 = 0;
-    ((Struct_14039ef00_this*)this)->unk38 = 0;
+    this->forcedRefType = 0;
+    this->unk38 = 0;
     this->conditions = nullptr;
     return this;
 }
@@ -970,14 +913,13 @@ BGSRefAlias* BGSRefAlias::Construct_14039f040(Opaque_14039f040_owner* owner /* s
     this->fillType = 0;
     this->aliasID = aliasFlags;
     *(void**)&this->fillData = 0;
-    ((Struct_14039f040_this*)this)->unk30 = 0;
-    ((Struct_14039f040_this*)this)->unk38 = 0;
+    this->forcedRefType = 0;
+    this->unk38 = 0;
     this->conditions = nullptr;
     return this;  // src: GUESS (low)
 }
 
 // sub_14039f0c0  name: BGSRefAlias::~BGSRefAlias  // src: EXE (stores the vtables BGSRefAlias -> BGSBaseAlias into its object in this order (RTTI))
-// sub_14039f0c0: BGSRefAlias::~BGSRefAlias
 void BGSRefAlias::Destruct() {
     SKD_FN(14039f0c0);
     BGSRefAlias_14039f0c0* self /* src: GUESS (high) (destructor receiver) */ = (BGSRefAlias_14039f0c0*)this;
@@ -1075,7 +1017,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
                 } else if (subTag == 0x54434F43u) {
                     unsigned cnt = ReadU32((char*)mod);
                     if (cnt) {
-                        Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)refList;
+                        TESContainer* obj = (TESContainer*)refList;
                         if (!obj->containerObjects) {
                             unsigned long long sz = 8ULL * cnt;
                             void* p = MemoryManager::Instance().Allocate(sz, 0, false);
@@ -1140,44 +1082,44 @@ bool BGSRefAlias::Load(TESFile* mod) {
             unsigned formIdRaw = ReadU32((char*)mod);
             TESForm_AddCompileIndex(&formIdRaw, mod);
             TESForm* form = TESForm_GetFormByNumericID(formIdRaw);
-            Struct_1403a0490_obj* obj = (Struct_1403a0490_obj*)(form ? (char*)form->AsReference2() : 0);
+            TESObjectREFR* obj = (TESObjectREFR*)(form ? (char*)form->AsReference2() : 0);
             if (obj) {
-                _InterlockedIncrement((volatile long*)((Struct_1403a0490_obj_2*)obj)->handleRefCount);
+                _InterlockedIncrement((volatile long*)&obj->_refCount);
                 unsigned short t = type;
                 unsigned out;
                 unsigned* r = TESObjectREFR_GetHandle_f60c0((char*)obj, &out);
                 unsigned* dst = (t == 1) ? (unsigned*)&this->fillData : 0;
                 *dst = *r;
             }
-            if (obj && ((unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1403a0490_obj_2*)obj)->handleRefCount, -1) - 1 & 0x3FF) == 0)
-                ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
+            if (obj && ((unsigned)_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) - 1 & 0x3FF) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*obj))->DeleteThis();
             break;
         }
         case 0x54524C41u: {  // ALRT
             unsigned v = ReadU32((char*)mod);
-            char* p = (type != 2) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8];
+            char* p = (type != 2) ? (char*)8 : (char*)&this->fillData[8];
             *(unsigned long long*)p = v;
             break;
         }
         case 0x544E4C41u:  // ALNT
-            TESFile_ReadUInt32_46260(mod, (type != 7) ? (char*)4 : (char*)&((BGSRefAlias*)this)->fillData[4]);
+            TESFile_ReadUInt32_46260(mod, (type != 7) ? (char*)4 : (char*)&this->fillData[4]);
             break;
         case 0x414E4C41u:  // ALNA
             type = 7;
             TESFile_ReadUInt32_46260(mod, &this->fillData);
             break;
         case 0x41434C41u:  // ALCA
-            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8]);
+            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)8 : (char*)&this->fillData[8]);
             break;
         case 0x41454C41u:  // ALEA
-            TESFile_ReadUInt32_46260(mod, (type != 5) ? (char*)8 : (char*)&((BGSRefAlias*)this)->fillData[8]);
+            TESFile_ReadUInt32_46260(mod, (type != 5) ? (char*)8 : (char*)&this->fillData[8]);
             break;
         case 0x41464C41u:  // ALFA
             type = 2;
             TESFile_ReadUInt32_46260(mod, &this->fillData);
             break;
         case 0x4C434C41u:  // ALCL
-            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)0xC : (char*)&((BGSRefAlias*)this)->fillData[12]);
+            TESFile_ReadUInt32_46260(mod, (type != 4) ? (char*)0xC : (char*)&this->fillData[12]);
             break;
         case 0x4E444C41u: {  // NDLA
             unsigned v = ReadU32((char*)mod);
@@ -1201,7 +1143,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
         }
         case 0x44464C41u: {  // ALFD
             char* dstp = (char*)&this->fillData;
-            char* outp = (type != 3) ? (char*)4 : (char*)&((BGSRefAlias*)this)->fillData[4];
+            char* outp = (type != 3) ? (char*)4 : (char*)&this->fillData[4];
             TESFile_ReadUInt32_46260(mod, outp);
             if (this->GetSpecificRefFormID() == 0xFFFFFFFFu) {
                 Struct_1403a0490_d* d = (Struct_1403a0490_d*)((type != 3) ? 0 : dstp);
@@ -1321,7 +1263,7 @@ void BGSRefAlias::InitItem(TESForm* quest /* src: GUESS (high) */) {
 }
 
 // sub_1403a2e60  name: BGSRefAlias::~BGSRefAlias  // src: COMMONLIB (vtable slot 0x0: ~BGSRefAlias() override)
-// sub_1403a2e60: deleting-dtor style wrapper; runs body, frees 0x48-byte object if flag bit0 set, returns this.
+// sub_1403a2e60: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSRefAlias* BGSRefAlias::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403a2e60);
     this->Destruct();
@@ -1339,17 +1281,17 @@ unsigned long long BGSRefAlias::Find() {
     const void* key = this;
     unsigned int hash;  // src: GUESS (medium) hash of key from sub_140ce25f0
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-    Struct_1406db560_node* table = (Struct_1406db560_node*)g_BGSRefAlias_ptr_2;  // 24-byte nodes
+    BSTScatterTableEntry_64_64* table = (BSTScatterTableEntry_64_64*)g_BGSRefAlias_ptr_2;  // 24-byte nodes
     if (table) {
-        Struct_1406db560_node* node = &table[hash & ((unsigned int)g_BGSRefAlias_int_2 - 1)];
+        BSTScatterTableEntry_64_64* node = &table[hash & (g_BGSRefAlias_int_2 - 1)];
         if (node->next) {
             bool found = false;
             do {
                 if (node->key == (unsigned long long)key) {
-                    result = node->unk08;
+                    result = node->value;
                     found = true;
                 } else {
-                    node = (Struct_1406db560_node*)node->next;
+                    node = (BSTScatterTableEntry_64_64*)node->next;
                 }
             } while (!found && (void*)node != (void*)g_BGSRefAlias_pScatterEntry_2);
         }
@@ -1384,10 +1326,10 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
                         if ((void*)node == g_BGSRefAlias_pScatterEntry_3)
                             goto L13;
                     }
-                    Struct_1403a0210_listA* listA = (Struct_1403a0210_listA*)node->mappedList;  // src: GUESS (low)
+                    clib::BSTArray<void>* listA = (clib::BSTArray<void>*)node->mappedList;  // src: GUESS (low)
                     if (listA) {
-                        for (unsigned int i = 0; i < listA->count; ++i)
-                            ((void (*)(void* a, void* b, unsigned char c))Actor_SetFactionRank)(actor, ((void**)listA->entries)[i], 0xFF);
+                        for (unsigned int i = 0; i < listA->size; ++i)
+                            ((void (*)(void* a, void* b, unsigned char c))Actor_SetFactionRank)(actor, ((void**)listA->data)[i], 0xFF);
                     }
                 }
             }
@@ -1401,10 +1343,10 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
                         if ((void*)node == g_BGSRefAlias_pScatterEntry_2)
                             goto L21;
                     }
-                    Struct_1403a0210_listA* listB = (Struct_1403a0210_listA*)node->mappedList;  // src: GUESS (low)
+                    clib::BSTArray<void>* listB = (clib::BSTArray<void>*)node->mappedList;  // src: GUESS (low)
                     if (listB) {
-                        for (unsigned int j = 0; j < listB->count; ++j)
-                            Actor_RemoveSpell(actor, ((void**)listB->entries)[j]);
+                        for (unsigned int j = 0; j < listB->size; ++j)
+                            Actor_RemoveSpell(actor, ((void**)listB->data)[j]);
                     }
                 }
             }
@@ -1412,7 +1354,7 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
     L21:
         BSCRC32_CRC_8Bytes(&hashC, (unsigned long long)self);
         if (g_BGSRefAlias_ptr_6) {
-            Struct_1403a0210_node* node = &((Struct_1403a0210_node*)(*(void**)&g_BGSRefAlias_ptr_6))[(hashC & ((*(unsigned int*)&g_BGSRefAlias_int_6) - 1))];  // src: GUESS (medium)
+            Struct_1403a0210_node* node = &((Struct_1403a0210_node*)(*(void**)&g_BGSRefAlias_ptr_6))[(hashC & ((*&g_BGSRefAlias_int_6) - 1))];  // src: GUESS (medium)
             if (node->next) {
                 while (*(long long*)node != (long long)self) {
                     node = (Struct_1403a0210_node*)*(char**)&node->next;

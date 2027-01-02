@@ -10,7 +10,7 @@
 #include "types/Actor.h"
 extern "C" char* BGSTopicSubtypeUnion_ctor(void* sub /* src: GUESS (low) */);  // 1403ae540
 extern "C" unsigned int BGSTopicSubtypeUnion_dtor(void* a);  // 1403ae560
-extern "C" void BGSTopicSubtypeUnion_SetTopic(void* a, void* b);  // 1403ae600
+extern "C" void BGSTopicSubtypeUnion_SetTopic(void* a, void* b) throw(...);  // 1403ae600
 namespace {
 // Struct_1404a23f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a23f0_self {
@@ -80,14 +80,12 @@ unsigned long long* PackageEventAction::Construct_1404a2350() {
 }
 
 // sub_1404a2380  name: PackageEventAction::~PackageEventAction  // src: FO4_PDB (order: between 1404a2350 and 1404a23f0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 40, here 50)
-unsigned int PackageEventAction::Destruct_1404a2380() {
+unsigned int PackageEventAction::Destruct_1404a2380() noexcept {
     SKD_FN(1404a2380);
     long long* self /* src: GUESS (medium) */ = (long long*)this;
     *self = 0;
     char* subobject = (char*)(self + 2);  // src: GUESS (low) (this+0x10 passed to both callees)
-    try {
-        BGSTopicSubtypeUnion_SetTopic(subobject, 0);
-    } catch (...) { throw; }
+    BGSTopicSubtypeUnion_SetTopic(subobject, 0);
     return BGSTopicSubtypeUnion_dtor(subobject);
 }
 

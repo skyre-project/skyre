@@ -15,15 +15,6 @@ struct Struct_141193e00_unk00 {
 static_assert(sizeof(Struct_141193e00_unk00) == 0x10, "Struct_141193e00_unk00 layout");
 }
 
-namespace {
-// Struct_141193e00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141193e00_a1 {
-    unsigned char _pad_0[0x38];
-    unsigned char freeBins[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141193e00_a1) == 0x40, "Struct_141193e00_a1 layout");
-}
-
 extern "C" char DAT_1433408b0[];
 
 extern "C" void Scaleform_HeapPT_PageTable_UnmapRange(void* p, uint64_t a, uint64_t b);  // 141190ce0
@@ -61,5 +52,5 @@ extern "C" void* sub_141193e00(GHeapAllocEngine* self) {
         GHeapBookkeeper_Free(self->pBookkeeper, unk660, unk660->unk10);
         unk660 = (Struct_141193e00*)self->firstSegment;
     }
-    return GHeapFreeBin_Reset(((Struct_141193e00_a1*)self)->freeBins);
+    return GHeapFreeBin_Reset(&self->Allocator_Bin_ListBin1_Mask);
 }

@@ -183,14 +183,6 @@ extern "C" void* BSAutoQueuedResourceCollection_arrow_b3120(void* p);  // 1401b3
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* obj, void* data, unsigned int* rec);  // 1401d1790
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-// Struct_140261450_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140261450_a1 {
-    unsigned char _pad_0[0x48];
-    unsigned char modelName[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140261450_a1) == 0x50, "Struct_140261450_a1 layout");
-}
-namespace {
 // Struct_140261450_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140261450_unk40 {
     unsigned char _pad_0[0x20];
@@ -556,10 +548,9 @@ void* BGSExplosion::GetDecalTextureSet(unsigned flags /* src: GUESS (low) */) {
 // sub_140261450: if sub_140eb1380(this+0x48) != 0, tail-call sub_14025f240(vfunc[0x20](this+0x40)); else return that result.
 long long BGSExplosion::TestHavokLayer() {
     SKD_FN(140261450);
-    Struct_140261450* explosionSelf = (Struct_140261450*)this;
-    long long result = ((long long (*)(char* const* self))BSFixedString_length)((char* const*)((Struct_140261450_a1*)explosionSelf)->modelName);
+    long long result = ((long long (*)(char* const* self))BSFixedString_length)(&this->model.data);
     if ((int)result) {
-        BGSDebris* debris = (BGSDebris*)((*(long long (**)(void*))((Struct_140261450_unk40*)explosionSelf->unk40)->unk20)(&explosionSelf->unk40));  // src: GUESS (confidence: high)
+        BGSDebris* debris = (BGSDebris*)((*(long long (**)(void*))((Struct_140261450_unk40*)*(void**)&static_cast<TESModel&>(*this))->unk20)(&static_cast<TESModel&>(*this)));  // src: GUESS (confidence: high)
         return debris->Load3D();
     }
     return result;

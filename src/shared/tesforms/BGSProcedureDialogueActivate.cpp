@@ -21,6 +21,7 @@
 #include "types/TESForm.h"
 #include "types/Actor.h"
 #include "types/_nested.h"
+#include "procedure_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -41,14 +42,6 @@ struct Struct_140462800_slot {
 static_assert(sizeof(Struct_140462800_slot) == 0x10, "Struct_140462800_slot layout");
 }
 
-namespace {
-// Struct_140462800_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140462800_baseForm {
-    unsigned char _pad_0[0xF8];
-    long long currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140462800_baseForm) == 0x100, "Struct_140462800_baseForm layout");
-}
 // Opaque_1406a58b0_loc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a58b0_loc;
 
@@ -140,9 +133,6 @@ struct Opaque_140462d20_factoryRef;
 extern "C" char DAT_1431ec6f8[];
 extern "C" char DAT_1418ca340[];
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 
 // sub_140462800  name: BGSProcedureDialogueActivate::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureDialogueActivate@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureDialogueActivate)
 // Cache-entry refresh: looks up/validates table entry, resolves handle, refreshes v5[1] under TLS flag, releases ref.
@@ -151,7 +141,7 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
     Hold guard;  // src: GUESS (medium) scoped handle release
     guard.v[0] = 0;
     guard.v[1] = 0xFFFFFFFFFFFFFFFEull;
-    Struct_140462800_baseForm* baseForm = (Struct_140462800_baseForm*)**ctx;  // src: GUESS (low)
+    Actor* baseForm = (Actor*)**ctx;  // src: GUESS (low)
     if (baseForm->currentProcess) {
         Struct_140462800* cacheEntry = (Struct_140462800*)ctx[1];  // src: GUESS (medium)
         unsigned entryWord = cacheEntry->unk20;  // src: GUESS (low)
@@ -301,9 +291,6 @@ BGSProcedureDialogueActivate* BGSProcedureDialogueActivate::DeletingDtor(int fla
 // static
 void BGSProcedureDialogueActivate::InitSDM() {
     SKD_FN(140462d20);
-    char* fixedStr = 0;  // src: GUESS (medium) (BSFixedString output buffer)
-    char** fixedName = BSFixedString_ctor_b0f90(&fixedStr, "DialogueActivate");  // src: GUESS (medium) (interned name from ctor)
-    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName, (char*)fixedName);
-    BSFixedString_Release((clib::BSFixedString*)&fixedStr);
+    SetProcedureName(BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName, "DialogueActivate");
     static CalledProcedureCreator creator(BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName, AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_5);
 }

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/bhkAction.h"
+#include "types/hkpMouseSpringAction.h"
 #include "types/MemoryManager.h"
 #include "types/bhkMouseSpringAction.h"
 #include "types/bhkUnaryAction.h"
@@ -42,15 +43,6 @@ struct Struct_14109f550_settings {
 static_assert(sizeof(Struct_14109f550_settings) == 0x40, "Struct_14109f550_settings layout");
 }
 
-namespace {
-// Struct_14109f550_rawMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14109f550_rawMem {
-    unsigned char _pad_0[0x8];
-    unsigned short allocSize;  // 08  src: GUESS (low)
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_14109f550_rawMem) == 0x10, "Struct_14109f550_rawMem layout");
-}
 extern "C" void bhkMouseSpringAction_dtor_9f160(bhkMouseSpringAction*);  // 14109f160
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self);  // 141090bb0
@@ -200,8 +192,8 @@ __int64 bhkMouseSpringAction::Init(char* settings /* src: GUESS (low) */) {
     AutoMemContext scope(MC_HAVOK_ACTION);  // src: GUESS (low) (RAII restore of TLS tag)
     char* heap = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) (TLS slot +0x58, alloc via vtbl slot 1)
     unsigned allocSize = 0x90;  // src: GUESS (high) (0x90-byte object per header comment)
-    Struct_14109f550_rawMem* rawMem = (Struct_14109f550_rawMem*)((char* (*)(char*, unsigned))(*(ScrapHeap_vtbl**)heap)->Size)(heap, allocSize);  // src: GUESS (medium) (raw allocation)
-    rawMem->allocSize = allocSize;
+    hkpMouseSpringAction* rawMem = (hkpMouseSpringAction*)((char* (*)(char*, unsigned))(*(ScrapHeap_vtbl**)heap)->Size)(heap, allocSize);  // src: GUESS (medium) (raw allocation)
+    rawMem->memSizeAndFlags = allocSize;
     __m128 posB = _mm_unpacklo_ps(  // src: GUESS (low) (second vector from settings +0x20..+0x2C)
         _mm_unpacklo_ps(_mm_load_ss((float*)(settings + 0x20)), _mm_load_ss((float*)(settings + 0x28))),
         _mm_unpacklo_ps(_mm_load_ss((float*)(settings + 0x24)), _mm_load_ss((float*)(settings + 0x2C))));

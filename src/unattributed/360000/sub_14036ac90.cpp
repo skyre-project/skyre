@@ -13,25 +13,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-struct Struct_14036ac90_node;
-}
-
-namespace {
 // Struct_14036ac90_formData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036ac90_formData {
     unsigned char _pad_0[0x28];
     long long modifier;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14036ac90_formData) == 0x30, "Struct_14036ac90_formData layout");
-}
-
-namespace {
-// Struct_14036ac90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14036ac90_node {
-    void* imageSpace;                        // 00  src: GUESS (low)
-    Struct_14036ac90_node* next;       // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14036ac90_node) == 0x10, "Struct_14036ac90_node layout");
 }
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
@@ -47,10 +34,10 @@ extern "C" char sub_14036ac90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     *afReturnValue = 0.0;
     char ok = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, (unsigned*)auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, (void*)scriptArgs, &percent);  // src: GUESS (low)
     if (ok) {
-        Struct_14036ac90_node* node = (Struct_14036ac90_node*)&g_tes->activeImageSpaceModifiers;  // src: GUESS (medium) list head at +0x108
+        clib::BSSimpleList<ImageSpaceModifierInstance *>* node = &g_tes->activeImageSpaceModifiers;  // src: GUESS (medium) list head at +0x108
         if (node) {
             for (;;) {
-                volatile signed __int32* imageSpace = (volatile int*)node->imageSpace;  // src: GUESS (medium) refcounted ImageSpace
+                volatile signed __int32* imageSpace = (volatile int*)node->item;  // src: GUESS (medium) refcounted ImageSpace
                 if (imageSpace)
                     _InterlockedIncrement((volatile long*)((volatile char*)imageSpace + 8));  // hold a ref while inspecting
                 scriptArgs[2] = (long long)imageSpace;

@@ -26,6 +26,8 @@
 #include "types/Struct_140428120.h"
 #include "types/BSResourceLoaderContext.h"
 #include "types/Struct_140508860.h"
+#include "function_static.h"
+#include "skd.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -66,12 +68,7 @@ struct BSResource__LooseFileLocation;
 struct BSResource___A0xac99f91c__GlobalLocations;
 extern "C" void ResortPendingEntries(BSResource___A0xac99f91c__GlobalLocations*);  // 140ed2030
 extern "C" void BSResource_GlobalLocations_Insert(BSResource___A0xac99f91c__GlobalLocations*, BSResource__LooseFileLocation*, unsigned int);  // 140ed2390
-extern "C" int DAT_14331b530;
-extern "C" void* DAT_1420cecc8;
-extern "C" void* DAT_1420cecd0;
-extern "C" char DAT_1420cecb8[];
 extern "C" int DAT_14369a278;
-extern "C" void InitBSResourceLocationGlobal(void);  // 1417b1be0
 // module TLS +0x768
 extern "C" long long BSResource_RegisterPathHash(void* pool /* src: GUESS (low) */, long long key /* src: GUESS (low) */) throw(...);  // 140ed0f10
 namespace {
@@ -284,14 +281,6 @@ extern "C" void BSResource_EntryQueue_Push_2ee60(void* waitList /* src: GUESS (m
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 struct BSResourceLoaderContext;
 namespace {
-// Struct_140508860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140508860_self {
-    unsigned char _pad_0[0x438];
-    unsigned char nodePool[0x8];  // 438  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSResourceLoaderContext)
-};
-static_assert(sizeof(Struct_140508860_self) == 0x440, "Struct_140508860_self layout");
-}
-namespace {
 // Struct_140508860_workBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140508860_workBlock {
     unsigned char _pad_0[0x8];
@@ -445,22 +434,32 @@ void BSResource::RegisterLocation(BSResource__LooseFileLocation* self /* src: GU
     BSResource_GlobalLocations_Insert(locationTree, self, priority);
 }
 
+extern "C" char DAT_141a44c70[];
+extern "C" char DAT_1417ff5b8[];
+extern "C" void SKD_BY_ADDRESS(14020bd10)(void* location);  // BSResource::Location::DoUnmount
+namespace {
+// BSResource::LocationTree: looks in one place and then in another.
+struct LocationTree {
+    const void* vtable;  // 00
+    bool isMounted;      // 08
+    void* first;         // 10
+    void* second;        // 18
+    __forceinline LocationTree(void* a, void* b) : vtable(BSResource_LocationTree_vftable), isMounted(false), first(a), second(b) {}
+    __forceinline ~LocationTree() {
+        vtable = BSResource_Location_vftable;
+        if (isMounted)
+            SKD_BY_ADDRESS(14020bd10)(this);
+    }
+};
+}
+
 // sub_140ece4c0  name: BSResource::GetLocationRoot  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSResource::GetLocationRoot: in the exe between RegisterLocation and RegisterGlobalPath as in the .obj; gives one of the two root locations into a smart pointer)
 // TLS-guarded lazy init of a per-thread/global table pointer; stores the selected pointer through a1 and returns it.
 // static
 void** BSResource::GetLocationRoot(void*** outTable /* src: GUESS (medium) */, char useAltTable /* src: GUESS (low) */) {
     SKD_FN(140ece4c0);
-    // Lazily initialise the shared table once; the guard value is compared against this thread's TLS slot.
-    if (BSResource_GetLocationRoot_guard > *(int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned __int64)(unsigned)g_tls_index * 8) + 0x2a08)) {
-        crt_Init_thread_header(&BSResource_GetLocationRoot_guard);
-        if (BSResource_GetLocationRoot_guard == -1) {
-            g_pBSResource_Location = g_pBSResource_Location_6;
-            g_pBSResource_Location_2 = g_pBSResource_Location_5;
-            ((int (*)(void (*func)(void)))crt_atexit)(InitBSResourceLocationGlobal);
-            crt_Init_thread_footer(&BSResource_GetLocationRoot_guard);
-        }
-    }
-    void** selectedTable = (void**)g_BSResource_LocationTree;  // src: GUESS (medium)
+    static LocationTree tree(g_pBSResource_Location_6, g_pBSResource_Location_5);
+    void** selectedTable = (void**)&tree;  // src: GUESS (medium)
     if (!useAltTable)
         selectedTable = (void**)g_pBSResource_Location_6;
     *outTable = selectedTable;
@@ -850,7 +849,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
 // static
 unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUESS (high) */) {
     SKD_FN(140508860);
-    Struct_140508860_self* self /* src: GUESS (medium) */ = (Struct_140508860_self*)self__p;
+    BSResourceLoaderContext* self /* src: GUESS (medium) */ = (BSResourceLoaderContext*)self__p;
     volatile long* stateWord = (volatile long*)&job->stateAndRefCount;  // src: GUESS (high)
     long state = *stateWord;  // src: GUESS (high)
     bool casMatched = false;  // src: GUESS (medium)
@@ -885,7 +884,7 @@ unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUES
     unsigned phaseOk = 1;  // src: GUESS (medium)
     long long resultObj = 0;  // src: GUESS (high)
     if (phase == 0x10000000) {
-        phaseOk = BSResource_AcquireEntryReference((BSResourceLoaderContext*)self, job, (void*)workTag, ((BSResourceLoaderContext*)self)->buffer, &resultObj);  // src: GUESS (confidence: medium) (read off the code: self -> BSResourceLoaderContext)
+        phaseOk = BSResource_AcquireEntryReference(self, job, (void*)workTag, self->buffer, &resultObj);  // src: GUESS (confidence: medium) (read off the code: self -> BSResourceLoaderContext)
     } else {
         LRef lockRef((LObj*)job->stream);  // src: GUESS (medium)
         BSTSmartPointer_CompareExchange_51e20(&job->stream, &lockRef.p, &resultObj);

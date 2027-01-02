@@ -8,8 +8,8 @@
 
 extern "C" char* FixedStrings_ctor(void* self);  // 140224be0
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
+// Sets the whole return value, not just its low byte, as the original does:
+// this is a virtual method, so a caller may test all of it.
 extern "C" unsigned int sub_1405c9af0(AttachLightHitEffectVisitor* self /* src: GUESS (low) */, char* obj /* src: GUESS (medium) */) throw(...) {
     if ((*(bool (**)(void*))(*(char**)obj + 0x1e8))(obj)) {
         char* resolved = (char*)(*(void* (**)(void*))(*(char**)obj + 0x1e0))(obj);  // src: GUESS (medium)

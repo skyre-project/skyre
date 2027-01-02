@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_141328c10_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,15 +24,6 @@ struct Opaque_141328c10_v15;
 
 // Opaque_141328c10_v26: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141328c10_v26;
-
-namespace {
-// Struct_141328c10_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141328c10_v27 {
-    unsigned char _pad_0[0x1A70];
-    void* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141328c10_v27) == 0x1A78, "Struct_141328c10_v27 layout");
-}
 
 namespace {
 // Struct_141328c10_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -281,7 +273,7 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
     taskHolder.ptr = bnet_UgcModsStatsRequest_ctor(request, &userHolder, eventPair, &h);
     taskHolder.del = bnet_DeleteObject_27d30;
 
-    Struct_141328c10_v27* contextRef = (Struct_141328c10_v27*)bnet_GetGlobalContext();
+    bnet__GlobalContext* contextRef = (bnet__GlobalContext*)bnet_GetGlobalContext();
     bnet_Network_StartRequest((char*)contextRef->network, object, &taskHolder);
 
     return object;

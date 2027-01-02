@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410d4310: post-sim update; conditional virtual dispatch, then TLS-timestamped trace records.
 #include "types/hkpWorld.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpContinuousSimulation.h"
 #include <windows.h>
 #include <intrin.h>
@@ -15,50 +17,6 @@ struct Struct_1410d4310_a1 {
     unsigned int pendingEntityCount;                 // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d4310_a1) == 0x5C, "Struct_1410d4310_a1 layout");
-}
-
-namespace {
-// Struct_1410d4310_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4310_v5 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int timeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410d4310_v5) == 0x18, "Struct_1410d4310_v5 layout");
-}
-
-namespace {
-// Struct_1410d4310_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410d4310_v8 {
-    void* label;                        // 00  src: GUESS (medium)
-    unsigned int endTimeStamp;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410d4310_v8) == 0x18, "Struct_1410d4310_v8 layout");
-}
-
-namespace {
-// Struct_1410d4310_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d4310_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d4310_Value) == 0x20, "Struct_1410d4310_Value layout");
-}
-
-namespace {
-// Struct_1410d4310_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410d4310_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned long long monitorEntry;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410d4310_v7) == 0x20, "Struct_1410d4310_v7 layout");
 }
 
 extern "C" unsigned int hkpContinuousSimulation_advanceTimeInternal(void*);  // 1410d59b0
@@ -80,22 +38,22 @@ extern "C" unsigned int sub_1410d4310(hkpContinuousSimulation* self /* src: LE_M
     if (self->simulateUntilTime <= self->currentTime) {
         hkpWorld_checkConstraintsViolated(self->world);
         if (self->world->worldPostSimulationListeners.size != 0) {
-            Struct_1410d4310_Value* Value = (Struct_1410d4310_Value*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_1410d4310_v5* unk08 = (Struct_1410d4310_v5*)Value->timerCursor;
-            if ((unsigned long long)unk08 < Value->timerEnd) {
-                unk08->label = str_TtPostSimCb;
+            hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+            hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)Value->end;
+            if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
+                unk08->name = (const char *)str_TtPostSimCb;
                 unsigned long long timeStamp = __rdtsc();
                 unk08->timeStamp = timeStamp;
-                Value->timerCursor = (unsigned long long)&unk08->unk10;
+                Value->end = (char *)(unsigned long long)&unk08->next;
             }
             hkpWorldCallbackUtil_firePostSimulationCallback(self->world);
-            Struct_1410d4310_v7* monitorStream = (Struct_1410d4310_v7*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_1410d4310_v8* monitorEntry = (Struct_1410d4310_v8*)monitorStream->monitorEntry;
-            if ((unsigned long long)monitorEntry < monitorStream->timerEnd) {
-                monitorEntry->label = str_Et;
+            hkMonitorStream* monitorStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+            hkMonitorStream__TimerCommand* monitorEntry = (hkMonitorStream__TimerCommand*)monitorStream->end;
+            if ((unsigned long long)monitorEntry < ((unsigned long long)monitorStream->capacityMinusPadding)) {
+                monitorEntry->name = (const char *)str_Et;
                 unsigned long long endTimeStamp = __rdtsc();
-                monitorEntry->endTimeStamp = endTimeStamp;
-                monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
+                monitorEntry->timeStamp = endTimeStamp;
+                monitorStream->end = (char *)(unsigned long long)&monitorEntry->next;
             }
         }
     }

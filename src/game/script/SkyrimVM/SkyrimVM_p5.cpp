@@ -80,14 +80,6 @@ static_assert(sizeof(Struct_1409d8d40_entry) == 0x18, "Struct_1409d8d40_entry la
 }
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-namespace {
-// Struct_1409d8fb0_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d8fb0_lockWord {
-    unsigned char _pad_0[0x4];
-    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d8fb0_lockWord) == 0x8, "Struct_1409d8fb0_lockWord layout");
-}
 // Opaque_1409d8fb0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d8fb0_ctx;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
@@ -150,14 +142,6 @@ struct BSSpinLockGuard {
     }
 };
 
-}
-namespace {
-// Struct_1409d9b80_ownerLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d9b80_ownerLock {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409d9b80_ownerLock) == 0x8, "Struct_1409d9b80_ownerLock layout");
 }
 // Opaque_1409d9c80_keyOwner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409d9c80_keyOwner;
@@ -1156,7 +1140,7 @@ long long SkyrimVM::WaitMenuModeTime(float timeoutSec /* src: GUESS (medium) */,
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope tagScope((char*)tlsBlock);  // src: GUESS (low)
     unsigned prevTag = tagScope.old;  // src: GUESS (medium)
-    Struct_1409d8fb0_lockWord* lockWord = (Struct_1409d8fb0_lockWord*)&this->queuedWaitEventLock;  // src: GUESS (medium)
+    clib::BSSpinLock* lockWord = &this->queuedWaitEventLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     Arg arg;  // src: GUESS (low)
     arg.a = waitMs;
@@ -1164,13 +1148,13 @@ long long SkyrimVM::WaitMenuModeTime(float timeoutSec /* src: GUESS (medium) */,
     arg.c = waiter;
     if (waiter) {
         _InterlockedIncrement(waiter + 2);
-        lockWord = (Struct_1409d8fb0_lockWord*)&this->queuedWaitEventLock;
+        lockWord = &this->queuedWaitEventLock;
     }
     SkyrimVM_PushWaitCall(&this->queuedWaitMenuModeCalls, &arg);
     if (arg.c) {
         if (_InterlockedExchangeAdd(arg.c + 2, -1) == 1)
             ((PolymorphicObject*)arg.c)->DeletingDtor(1);
-        lockWord = (Struct_1409d8fb0_lockWord*)&this->queuedWaitEventLock;
+        lockWord = &this->queuedWaitEventLock;
     }
     if (lockWord) {
         _mm_lfence();
@@ -1233,7 +1217,7 @@ unsigned SkyrimVM::RegisterForSingleLOSGain(long long eventKey /* src: GUESS (lo
     SKD_FN(1409d9b80);
     AutoMemContext g(MC_VM_SYSTEM);
     // recursive owner lock stored at this+0x700: [0] = owner thread id, [4] = recursion count
-    Struct_1409d9b80_ownerLock* ownerLock = (Struct_1409d9b80_ownerLock*)&this->queuedLOSEventCheckLock;  // src: GUESS (medium)
+    clib::BSSpinLock* ownerLock = &this->queuedLOSEventCheckLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)ownerLock, 0);
     unsigned status = ((int (*)(SkyrimVM* self, void* eventKey, int keyA, int keyB, int a5))SkyrimVM_QueueLOSEventCheck)(this, (void*)eventKey, keyA, keyB, 0);  // src: GUESS (medium)
     if (ownerLock && (_mm_lfence(), status = GetCurrentThreadId(), ownerLock->owningThread == status)) {

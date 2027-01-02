@@ -1,5 +1,6 @@
 // MovementStateFollowPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/MovementStateFollowPath.h
+#include <math.h>
 #include "static_fixed_name.h"
 #include "types/MovementControllerAI.h"
 #include "types/IMovementQueryTweener.h"
@@ -100,7 +101,6 @@ extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b78e0(void);
 
 // sub_141233fe0  name: MovementStateFollowPath::MovementStateFollowPath  // src: FO4_PDB (??0MovementStateFollowPath@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 5.7 above the next one)
-// sub_141233fe0: MovementStateFollowPath constructor (base ctor, zero +0x20, set two vtable pointers).
 MovementStateFollowPath* MovementStateFollowPath::Construct() {
     SKD_FN(141233fe0);
     ((MovementAgent*)this)->Construct();
@@ -263,7 +263,7 @@ float MovementStateFollowPath::GetDistanceToPathTarget() {
         float C = (f[6] * unitY + f[7] * c2 + f[8] * c3) * scale - target.z;  // src: GUESS (low)
         float d = (B * B + A * A) + C * C;  // src: GUESS (medium)
         // Length of the transformed offset vector.
-        return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(d)));
+        return sqrtf(d);
     } else {
         // No query result: forward the virtual call's float.
         return owner->DoGetMovementSpeed();

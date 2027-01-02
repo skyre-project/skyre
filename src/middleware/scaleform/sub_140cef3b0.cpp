@@ -5,6 +5,7 @@
 #include "crt_static_once.h"
 #include "types/ButtonEvent.h"
 #include "types/InputEvent.h"
+#include "static_fixed_name.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -67,7 +68,6 @@ struct DeviceConnectEvent {  // src: COMMONLIB (DeviceConnectEvent)
 static_assert(offsetof(DeviceConnectEvent, isConnected) == 0x18, "DeviceConnectEvent layout");
 }  // namespace
 
-extern "C" clib::BSFixedString* BSFixedString_ctor_b0f90(clib::BSFixedString* self, const char* text);  // 140eb0f90: constructor
 extern "C" clib::BSFixedString* BSFixedString_ctor_b1040(clib::BSFixedString* self, const clib::BSFixedString* other);  // 140eb1040: copy constructor
 extern "C" clib::BSFixedString* BSFixedString_assign_b11e0(clib::BSFixedString* self, const clib::BSFixedString* other);  // 140eb11e0: operator=
 extern "C" void BSFixedString_Release(clib::BSFixedString* self);  // 140eb1100: Release
@@ -75,10 +75,7 @@ extern "C" unsigned BSFixedString_length(const clib::BSFixedString* self);  // 1
 extern "C" int CompareFormatVersion(const Mapping* first, const Mapping* second);  // 140cf1770: compares the keys
 extern "C" bool ButtonEvent_IsDown(const InputEvent* event);  // 140cf2e80: ButtonEvent::IsDown
 extern "C" void ButtonEvent_Init(ButtonEvent* self, int device, int idCode, float value, float heldDownSecs);  // 140cfb060: Init
-extern "C" void BSFixedString_Release_On_b12b0();  // 1417b12b0: these two free the names when the program ends
 extern "C" void AtExitDestroy_BSFixedStringCS_Static();  // 14173dc40
-extern "C" clib::BSFixedString DAT_143275788;  // "Skip"
-extern "C" int DAT_143275790;  // its guard
 extern "C" clib::BSFixedString DAT_14219e540;  // ""
 extern "C" int DAT_14219e548;  // its guard
 extern "C" char DAT_141b58020[];  // ""
@@ -114,9 +111,9 @@ static __forceinline ButtonEvent* FindButton(InputEvent* events, unsigned device
 }
 
 // The modifier key has done its work; its own event starts again, so that it does not mean something by itself at the same time.
-static __forceinline void RestartModifier(ButtonEvent* modifier, bool isKeyDown) {
+static __forceinline void RestartModifier(ButtonEvent* modifier, bool isKeyDown, const clib::BSFixedString* skip) {
     if (!isKeyDown) {
-        SetUserEvent(modifier, &ControlMap_MapEvents_strSkip);
+        SetUserEvent(modifier, skip);
         return;
     }
     clib::BSFixedString name;
@@ -127,13 +124,14 @@ static __forceinline void RestartModifier(ButtonEvent* modifier, bool isKeyDown)
 }
 
 // Behind the mapping of a key alone are those of the key together with another one. If that one is down, its mapping counts.
-static __forceinline unsigned PreferCombination(const MappingArray& mappings, unsigned index, InputEvent* event, InputEvent* events, unsigned device) {
+static __forceinline unsigned PreferCombination(const MappingArray& mappings, unsigned index, InputEvent* event, InputEvent* events, unsigned device,
+                                                const clib::BSFixedString* skip) {
     for (unsigned i = index + 1; i < mappings.size && mappings.items[i].Key() == ((IDEvent*)event)->idCode; ++i) {
         const unsigned modifierKey = mappings.items[i].Modifier();
         if (modifierKey == 0)
             continue;
         if (ButtonEvent* modifier = FindButton(events, device, modifierKey)) {
-            RestartModifier(modifier, ButtonEvent_IsDown(event));
+            RestartModifier(modifier, ButtonEvent_IsDown(event), skip);
             return i;
         }
     }
@@ -153,7 +151,8 @@ static __forceinline bool IsEnabled(const Controls* self, unsigned device, unsig
 }
 
 // Does nothing if the context does not know the key.
-static __forceinline void MapEvent(const Controls* self, const InputContext* context, InputEvent* event, InputEvent* events) {
+static __forceinline void MapEvent(const Controls* self, const InputContext* context, InputEvent* event, InputEvent* events,
+                                   const clib::BSFixedString* skip) {
     const unsigned device = event->device;
     const MappingArray& mappings = context->mappings[(int)device];
     Mapping mapping;
@@ -167,7 +166,7 @@ static __forceinline void MapEvent(const Controls* self, const InputContext* con
     if (keyIndex != -1) {
         unsigned index = keyIndex;
         if (event->eventType == kButton)
-            index = PreferCombination(mappings, index, event, events, device);
+            index = PreferCombination(mappings, index, event, events, device, skip);
         const Mapping& found = mappings.items[index];
         BSFixedString_assign_b11e0(&mapping.eventId, &found.eventId);
         mapping.inputKey = found.inputKey;
@@ -175,33 +174,31 @@ static __forceinline void MapEvent(const Controls* self, const InputContext* con
         mapping.isLinked = found.isLinked;
         mapping.unk0E = found.unk0E;
         mapping.groups = found.groups;
-        SetUserEvent(event, IsEnabled(self, device, mapping.groups) ? &mapping.eventId : &ControlMap_MapEvents_strSkip);
+        SetUserEvent(event, IsEnabled(self, device, mapping.groups) ? &mapping.eventId : skip);
     }
     BSFixedString_Release(&mapping.eventId);
 }
 
-extern "C" void sub_140cef3b0(Controls* self, InputEvent* events) {
-    InitStaticOnce(&DAT_143275790, [] {
-        BSFixedString_ctor_b0f90(&ControlMap_MapEvents_strSkip, "Skip");
-        crt_atexit(BSFixedString_Release_On_b12b0);
-    });
+extern "C" void sub_140cef3b0(Controls* self, InputEvent* events) throw(...) {
+    static StaticFixedName skipName("Skip");
+    const clib::BSFixedString* const skip = (const clib::BSFixedString*)&skipName;
 
     for (InputEvent* event = events; event; event = event->next) {
         if (event->eventType == kDeviceConnect)
             self->isKeyboardMouseIgnored = ((DeviceConnectEvent*)event)->isConnected;
-        if (!event->HasIDCode() || UserEventOf(event)->data == ControlMap_MapEvents_strSkip.data)
+        if (!event->HasIDCode() || UserEventOf(event)->data == skip->data)
             continue;
         const int* context = self->contextStackSize ? self->contextStack + (self->contextStackSize - 1) : nullptr;
         while (BSFixedString_length(UserEventOf(event)) == 0 && context != (self->contextStackSize ? self->contextStack - 1 : nullptr)) {
             if (const InputContext* mappings = self->contexts[*context])
-                MapEvent(self, mappings, event, events);
+                MapEvent(self, mappings, event, events, skip);
             --context;
         }
     }
 
     for (InputEvent* event = events; event; event = event->next) {
-        if (UserEventOf(event)->data != ControlMap_MapEvents_strSkip.data)
+        if (UserEventOf(event)->data != skip->data)
             continue;
-        SetUserEvent(event, (decltype(&ControlMap_MapEvents_strSkip))QEmptyString<BSFixedString>());
+        SetUserEvent(event, (const clib::BSFixedString*)QEmptyString<BSFixedString>());
     }
 }

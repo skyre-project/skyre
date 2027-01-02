@@ -1,16 +1,7 @@
 // name: GArrayBase<GArrayData<GRangeData<GFxEditTextCharacter::CSSHolder::UrlZone>, GAllocatorGH<GRangeData<GFxEditTextCharacter::CSSHolder::UrlZone>, 2>, GArrayDefaultPolicy> >::InsertAt  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.775; declared void GArrayBase<GArrayData<GRangeData<GFxEditTextCharacter::CSSHolder::UrlZone>,GAllocatorGH<GRangeData<GFxEditTextCharacter::CSSHolder::UrlZone>,2>,GArrayDefaultPolicy> >::InsertAt(unsigned __int64,GRangeData<GFxEditTextCharacter::CSSHolder::UrlZone> const &))
 #include "types/Struct_140d99140.h"
+#include "engine_views.h"
 #include <string.h>
-
-namespace {
-// Struct_140d94a10_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d94a10_v9 {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140d94a10_v9) == 0x10, "Struct_140d94a10_v9 layout");
-}
 
 namespace {
 // Struct_140d94a10_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -39,10 +30,10 @@ extern "C" unsigned long long sub_140d94a10(Struct_140d99140* self, unsigned lon
     Struct_140d94a10_src* copyDest = (Struct_140d94a10_src*)((char*)self->entries + (idx << 5));
     copyDest->unk00 = src->unk00;
     copyDest->length = copiedLength;
-    Struct_140d94a10_v9* sourceRef = (Struct_140d94a10_v9*)src->ref;
+    CountedObject* sourceRef = (CountedObject*)src->ref;
     if (sourceRef) {
         ++sourceRef->refCount;
-        sourceRef = (Struct_140d94a10_v9*)src->ref;
+        sourceRef = (CountedObject*)src->ref;
     }
     copyDest->ref = sourceRef;
     copyDest->unk18 = src->unk18;

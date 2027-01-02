@@ -2,16 +2,9 @@
 // Layout: types/HitCaster.h
 #include "mem_context.h"
 #include "types/HitCaster.h"
+#include "types/bhkCollisionFilter.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_1403ff300_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403ff300_mgr {
-    unsigned char _pad_0[0x4C];
-    unsigned int nextSystemGroup;  // 4C  src: GUESS (low) (field of bhkCollisionFilter)
-};
-static_assert(sizeof(Struct_1403ff300_mgr) == 0x50, "Struct_1403ff300_mgr layout");
-}
 extern "C" void* hkpAllCdPointCollector_ctor_ff530(char* self, float radius, unsigned int filterInfo);
 extern "C" void* bhkCharacterPointCollector_Allocate(unsigned long long size);
 extern "C" float DAT_14209e2f0;
@@ -31,7 +24,7 @@ void* HitCaster::GetInstance(int singletonIndex /* src: GUESS (high) */, bool al
         if (!cached && allocateIfMissing) {
             char* mem = (char*)bhkCharacterPointCollector_Allocate(0x230);  // src: GUESS (medium)
             if (mem) {
-                Struct_1403ff300_mgr* mgr = (Struct_1403ff300_mgr*)bhkCollisionFilter_pInstance;  // src: GUESS (medium)
+                bhkCollisionFilter* mgr = (bhkCollisionFilter*)bhkCollisionFilter_pInstance;  // src: GUESS (medium)
                 unsigned int id = (unsigned short)(mgr->nextSystemGroup + 1);  // src: GUESS (medium) per-manager id counter
                 mgr->nextSystemGroup = id;
                 if (!id) {
@@ -51,7 +44,7 @@ void* HitCaster::GetInstance(int singletonIndex /* src: GUESS (high) */, bool al
         if (!cached && allocateIfMissing) {
             char* mem = (char*)bhkCharacterPointCollector_Allocate(0x230);  // src: GUESS (medium)
             if (mem) {
-                Struct_1403ff300_mgr* mgr = (Struct_1403ff300_mgr*)bhkCollisionFilter_pInstance;  // src: GUESS (medium)
+                bhkCollisionFilter* mgr = (bhkCollisionFilter*)bhkCollisionFilter_pInstance;  // src: GUESS (medium)
                 unsigned int id = (unsigned short)(mgr->nextSystemGroup + 1);  // src: GUESS (medium) per-manager id counter
                 mgr->nextSystemGroup = id;
                 if (!id) {

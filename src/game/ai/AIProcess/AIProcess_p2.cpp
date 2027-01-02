@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
 #include "types/TESObjectREFR.h"
+#include "types/_nested.h"
 #include "polymorphic_object.h"
 #include "types/PackageProcedureNodeState.h"
 #include "types/Character.h"
@@ -159,14 +160,6 @@ struct Struct_1406f2770_child {
     void* animationRequest;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f2770_child) == 0x88, "Struct_1406f2770_child layout");
-}
-namespace {
-// Struct_1406f2770_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f2770_guard {
-    unsigned int owningThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1406f2770_guard) == 0x8, "Struct_1406f2770_guard layout");
 }
 struct InstantInteractionCallback;
 struct MemoryManager;
@@ -516,7 +509,7 @@ bool AIProcess::LoadInstantInteractionAnimations(Actor* animSource /* src: GUESS
     if (inner && !inner->instantInteractionCallback) {
         actionData->flags = 1;
         actionData->Process();
-        Struct_1406f2770_guard* guard;  // src: GUESS (medium)
+        clib::BSSpinLock* guard;  // src: GUESS (medium)
         ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &this->middleHigh->lock);
         if (BSFixedString_length(&actionData->animEvent)) {
             InstantInteractionCallback* allocated = (InstantInteractionCallback*)MemoryManager::Instance().Allocate(0x20, 0, false);  // src: GUESS (medium)
@@ -531,7 +524,7 @@ bool AIProcess::LoadInstantInteractionAnimations(Actor* animSource /* src: GUESS
             child->animationRequest = BGSAnimationSystemUtils_RequestAnimationSet(&actionData->animEvent, animSource, 4, 5, inner2->instantInteractionCallback, &inner2->lock, 1);
             initialized = ((Struct_1406f2770_data*)this->middleHigh->subGraphHandles.data)->animationRequest != 0;
         }
-        Struct_1406f2770_guard* lockHeld = guard;  // src: GUESS (low)
+        clib::BSSpinLock* lockHeld = guard;  // src: GUESS (low)
         if (lockHeld) {
             _mm_lfence();
             if (*(volatile unsigned int*)&lockHeld->owningThread == (unsigned int)GetCurrentThreadId()) {

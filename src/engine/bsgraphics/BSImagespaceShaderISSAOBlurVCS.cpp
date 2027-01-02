@@ -28,7 +28,7 @@ BSImagespaceShaderISSAOBlurVCS* BSImagespaceShaderISSAOBlurVCS::Construct() {
 }
 
 // sub_141508dd0  name: BSImagespaceShaderISSAOBlurVCS::~BSImagespaceShaderISSAOBlurVCS  // src: GUESS (confidence: high) (Calls base teardown, then conditionally frees the object with size 0x1a8 scalar deleting destructor )
-// sub_141508dd0: calls sub_1415647f0(a1); if (a2 & 1) sub_1415a743c(a1, 0x1a8); returns a1.
+// sub_141508dd0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSImagespaceShaderISSAOBlurVCS* BSImagespaceShaderISSAOBlurVCS::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(141508dd0);
     this->Destruct_1415647f0();

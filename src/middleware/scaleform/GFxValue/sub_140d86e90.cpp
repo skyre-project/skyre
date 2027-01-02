@@ -11,18 +11,25 @@ struct Struct_140d86e90_result {
 };
 static_assert(sizeof(Struct_140d86e90_result) == 0x20, "Struct_140d86e90_result layout");
 }
+#pragma comment(linker, "/alternatename:sub_140d0cfd0_r=sub_140d0cfd0")
+#pragma comment(linker, "/alternatename:sub_140d0dd80_r=sub_140d0dd80")
+
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
-extern "C" void sub_140d0cfd0(char* a);
-extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80
-extern "C" long long GFxLogBase_GFxLog_LogScriptError(char* a, char* b);  // 140d0a640
+extern "C" __int64 sub_140d0dd80_r(char* a, char* b, void* c, void* d);
+extern "C" __int64 sub_140d0cfd0_r(char* a);
+extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(char* a, char* b);  // 140d0a640
 extern "C" char DAT_141a2d580[];
 extern "C" char DAT_141a2eda0[];
 
-extern "C" long long sub_140d86e90(GASLoadVarsProto* fnCall /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140d86e90(GASLoadVarsProto* fnCall /* src: GUESS (medium) */) {
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1B))
-        return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, str_LoadVars);
-    Struct_140d86e90_result* result = (Struct_140d86e90_result*)((long long (*)(char*))sub_140d0cfd0)((char*)fnCall);
+        return sub_140d0dd80_r((char*)fnCall, str_LoadVars, nullptr, nullptr);
+    Struct_140d86e90_result* result = (Struct_140d86e90_result*)sub_140d0cfd0_r((char*)fnCall);
     if (result)
         return GFxLogBase_GFxLog_LogScriptError((char*)&result->logBase, str_LoadVarsSendAndLoadIsNotImplemented);
-    return (long long)result;
+    return (__int64)result;
 }
+
+#pragma comment(linker, "/include:sub_140d0cfd0")
+
+#pragma comment(linker, "/include:sub_140d0dd80")

@@ -895,14 +895,6 @@ long long BSShaderAccumulator::ResetAccumulator() {
     return ((long long (*)(BSBatchRenderer*))sub_14155ee00)(this->batchRenderer);
 }
 
-namespace {
-// Struct_141521190_target_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
-struct Struct_141521190_target_a {
-    unsigned char _pad_0[0x70];
-    void* geometryGroups[1];  // 70  src: GUESS (low) (field of BSBatchRenderer)
-};
-}
-
 // sub_141521190  name: BSShaderAccumulator::RenderBatchGroup  // src: GUESS (confidence: medium) (sets current accumulator, picks batch renderer by groupIndex, loops render passes, releases slot)
 // sub_141521190: dispatch over a 0x130-table entry, run a sub_14155fc90/602b0/ff40 retry loop, then release.
 long long BSShaderAccumulator::RenderBatchGroup(int dataA /* src: GUESS (low) */, int dataB /* src: GUESS (low) */, unsigned int passMask /* src: GUESS (low) */, int groupIndex /* src: GUESS (medium) */) {
@@ -915,7 +907,7 @@ long long BSShaderAccumulator::RenderBatchGroup(int dataA /* src: GUESS (low) */
     target = this->batchRenderer;
     if (groupIndex > -1) {
         // groupIndex selects a per-group entry in the renderer's 0x130 table
-        slot = *(long long**)&((Struct_141521190_target_a*)target)->geometryGroups[groupIndex];
+        slot = *(long long**)&target->geometryGroups[groupIndex];
         target = (BSBatchRenderer*)(*slot);
     }
     this->currentPass = 0;

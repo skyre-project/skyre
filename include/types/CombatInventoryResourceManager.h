@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CombatInventory;
+struct Actor;
 struct Struct_140824bb0;  // classhdr: method type
 struct CombatInventoryItem;  // classhdr: method type
 struct CombatInventoryResourceManager {
@@ -20,9 +22,10 @@ struct CombatInventoryResourceManager {
     uint64_t entries;                        // 08  // src: GUESS (confidence: low) (the name its methods used for it)
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0x4];
-    unsigned char actorValueArraySize[0x8];  // 18  // src: FO4_PDB (confidence: high) CombatInventoryResourceManager::ActorValueArray.iSize (size part of the entry array built in the constructor)
-    void* owner;                             // 20  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::pOwner)
-    void* inventory;                         // 28  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::pInventory)
+    uint32_t actorValueArraySize;             // 18  // src: FO4_PDB (confidence: high) CombatInventoryResourceManager::ActorValueArray.iSize (size part of the entry array built in the constructor)
+    unsigned char _pad_1C[0x4];
+    Actor* owner;                            // 20  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::pOwner)  // type src: FO4_PDB
+    CombatInventory* inventory;              // 28  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::pInventory)  // type src: FO4_PDB
     float requiredMult;                      // 30  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::fRequiredMult)
     float regenTime;                         // 34  // src: FO4_PDB (confidence: high) CombatInventoryResourceManager::fRegenTime (last float argument of the constructor, after owner, inventory and required factor)
 };

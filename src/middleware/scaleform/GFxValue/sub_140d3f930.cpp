@@ -3,6 +3,9 @@
 // tail-calls the base-class reset sub_140cf3100. Every free goes through the Scaleform GMemory heap
 // (DAT_143275ae0) vfunc +0x60 with the block pointer in rdx.
 #include "types/GString__DataDesc.h"
+#include "types/GHashSetBase__TableType.h"
+#include "types/GASStringNode.h"
+#include "types/GASGlobalContext.h"
 #include "types/GFxSprite.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieRoot__ReturnValueHolder.h"
@@ -46,24 +49,6 @@ static_assert(sizeof(Struct_140d3f930_t_el) == 0x18, "Struct_140d3f930_t_el layo
 }
 
 namespace {
-// Struct_140d3f930_unk24A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d3f930_unk24A0 {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3f930_unk24A0) == 0x500, "Struct_140d3f930_unk24A0 layout");
-}
-
-namespace {
-// Struct_140d3f930_rcobj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d3f930_rcobj {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3f930_rcobj) == 0x14, "Struct_140d3f930_rcobj layout");
-}
-
-namespace {
 // Struct_140d3f930_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3f930_unk20 {
     unsigned char _pad_0[0xC8];
@@ -73,32 +58,12 @@ static_assert(sizeof(Struct_140d3f930_unk20) == 0xC9, "Struct_140d3f930_unk20 la
 }
 
 namespace {
-// Struct_140d3f930_j: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d3f930_j {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x48];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x28];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d3f930_j) == 0xA8, "Struct_140d3f930_j layout");
-}
-
-namespace {
 // Struct_140d3f930_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3f930_unk28 {
     unsigned char _pad_0[0x18];
     void* refCountCollector;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_unk28) == 0x20, "Struct_140d3f930_unk28 layout");
-}
-
-namespace {
-// Struct_140d3f930_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d3f930_t {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d3f930_t) == 0x10, "Struct_140d3f930_t layout");
 }
 
 namespace {
@@ -113,7 +78,7 @@ static_assert(sizeof(Struct_140d3f930_chain) == 0xC8, "Struct_140d3f930_chain la
 namespace {
 // Struct_140d3f930_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_cur {
-    Struct_140d3f930_rcobj* rcobj;      // 00  src: GUESS (low)
+    GASStringNode* rcobj;      // 00  src: GUESS (low)
     unsigned char variableValue[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     char* next;                        // 28  src: GUESS (medium)
 };
@@ -285,7 +250,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
 
     if (self->pLevel0Movie) {
         GFxSprite* obj = self->pLevel0Movie;
-        char* h = ((Struct_140d3f930_unk24A0*)(*(void**)&self->pGlobalContext))->stringManager;
+        char* h = (char *)self->pGlobalContext->StringManager;
         char* nameObj = (char*)(*(void**)&self->pLevel0Def);
         const char* name = (*(const char* (**)(char*))(*(char**)nameObj + 0x60))(nameObj);
         void* v = ((void* (*)(char*))obj->vtbl->vf2A)((char*)obj);
@@ -330,22 +295,22 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
         it = 0;
     }
     while (it) {
-        Struct_140d3f930_t* t = (Struct_140d3f930_t*)*it;
-        if (!t || (long long)idx > t->sizeMask) break;
+        GHashSetBase__TableType* t = (GHashSetBase__TableType*)*it;
+        if (!t || (long long)idx > ((long long)t->SizeMask)) break;
         char* node = ((Struct_140d3f930_t_el_b*)((Struct_140d3f930_t_h*)t)->chainHeads)[idx].firstVariable;
         if (node) {
             do {
                 Struct_140d3f930_cur* cur = (Struct_140d3f930_cur*)node;
                 node = cur->next;
                 GASValue_dtor((char*)&cur->variableValue);
-                Struct_140d3f930_rcobj* rcobj = cur->rcobj;
-                int old = (rcobj->refCount)--;
+                GASStringNode* rcobj = cur->rcobj;
+                int old = (rcobj->RefCount)--;
                 if (old == 1) GASStringNode_ReleaseNode(rcobj);
                 HFree(cur);
             } while (node);
-            t = (Struct_140d3f930_t*)*it;
+            t = (GHashSetBase__TableType*)*it;
         }
-        unsigned long long m = t->sizeMask;
+        unsigned long long m = t->SizeMask;
         if ((long long)idx <= (long long)m && ++idx <= m) {
             unsigned long long* e = (unsigned long long*)((Struct_140d3f930_t_el*)t)[idx].chainIndex;
             do {
@@ -360,8 +325,8 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
     GFxMovieRoot__ReturnValueHolder* o = (GFxMovieRoot__ReturnValueHolder*)self->pRetValHolder;
     if (o) {
         if (o->CharBuffer) HFree(o->CharBuffer);
-        Struct_140d3f930_rcobj* rcobj = (Struct_140d3f930_rcobj*)o->pEmptyString;
-        int old = (rcobj->refCount)--;
+        GASStringNode* rcobj = (GASStringNode*)o->pEmptyString;
+        int old = (rcobj->RefCount)--;
         if (old == 1) GASStringNode_ReleaseNode(rcobj);
         GArrayDataCC_dtor((void**)&o->StringArray);
         HFree(o);
@@ -387,14 +352,14 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
         }
     }
 
-    for (GFxLoadQueueEntry* j = (GFxLoadQueueEntry*)(*(void**)&self->pLoadQueueHead); j; j = (GFxLoadQueueEntry*)(*(void**)&self->pLoadQueueHead)) {
+    for (GFxLoadQueueEntry* j = self->pLoadQueueHead; j; j = self->pLoadQueueHead) {
         *(void**)&self->pLoadQueueHead = j->pNext;
         if (j->CSSHolder_Loader) RefCountImpl_Release(j->CSSHolder_Loader);
-        GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unkA0);
+        GASValue_dtor((char*)&j->CSSHolder);
         if (j->XMLHolder_Loader) RefCountImpl_Release(j->XMLHolder_Loader);
-        GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unk78);
+        GASValue_dtor((char*)&j->XMLHolder);
         GASValue_dtor((char*)&j->LoadVarsHolder);
-        GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unk30);
+        GASValue_dtor((char*)&j->MovieClipLoaderHolder);
         ReleaseRc((char*)j->pCharacter);
         GString__DataDesc* shared = (GString__DataDesc*)(j->URL & ~3ULL);
         if (_InterlockedExchangeAdd((volatile long*)(int*)&shared->RefCount, -1) == 1) HFree(shared);

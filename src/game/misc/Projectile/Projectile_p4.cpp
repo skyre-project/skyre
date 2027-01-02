@@ -1,6 +1,7 @@
 // Projectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/Projectile.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with Projectile.cpp.
+#include <math.h>
 #include "types/TESObjectWEAP.h"
 #include "types/TESBoundObject.h"
 #include "types/MagicItem.h"
@@ -99,7 +100,7 @@ struct Evt {
 }
 extern "C" float acosf_a98fa(float);  // 1415a98fa
 extern "C" void bhkRefObject_ExportTransformToWorld(bhkRefObject*, void*);  // 140805070
-static __forceinline float fsq(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+static __forceinline float fsq(float x) { return sqrtf(x); }
 
 // sub_1408010c0  name: Projectile::CastSpell  // src: FO4_PDB (order: between 1408009c0 and 140803940; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 604, here 584)
 // sub_1408010c0 -- if the owner is a type-0x3E form in a particular state, look up the target

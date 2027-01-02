@@ -7,7 +7,7 @@ extern "C" char DAT_141b21cb8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_14148d1f0  name: BSScript::IFindBoundObjectFunctor::~IFindBoundObjectFunctor  // src: EXE (RTTI BSScript::IFindBoundObjectFunctor; scalar deleting destructor slot 0 of vtbl_141b21cb8)
-// BSScript::IFindBoundObjectFunctor scalar deleting dtor: set vptr; if (flags & 1) sized free(this, 8); return this.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IFindBoundObjectFunctor* BSScript__IFindBoundObjectFunctor::Destruct_14148d1f0(char flags /* src: GUESS (high) (deleting-dtor bit 0 selects free) */) {
     SKD_FN(14148d1f0);
     *(void**)this = BSScript_IFindBoundObjectFunctor_vftable;

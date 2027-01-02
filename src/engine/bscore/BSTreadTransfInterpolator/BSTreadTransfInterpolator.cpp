@@ -39,15 +39,6 @@ static_assert(sizeof(Struct_140f8ca60_links) == 0x48, "Struct_140f8ca60_links la
 }
 
 namespace {
-// Struct_140f8cf30_refobj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f8cf30_refobj {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiFloatData)
-};
-static_assert(sizeof(Struct_140f8cf30_refobj) == 0x10, "Struct_140f8cf30_refobj layout");
-}
-
-namespace {
 // Struct_140f8c820_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8c820_v9 {
     unsigned long long unk00;           // 00
@@ -172,7 +163,6 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream* stream /* src: GUESS (mediu
 }
 
 // sub_140f8cc10  name: BSTreadTransfInterpolator::CreateClone  // src: FO4_PDB (BSTreadTransfInterpolator::CreateClone, vttail_end sim 0.76)
-// sub_140f8cc10: BSTreadTransfInterpolator::CreateClone
 NiObject* BSTreadTransfInterpolator::CreateClone(void* initArg__p /* src: GUESS (low) */) {
     SKD_FN(140f8cc10);
     NiCloningProcess* initArg = (NiCloningProcess*)initArg__p;  // src: COMMONLIB (CreateClone(NiCloningProcess&))
@@ -210,12 +200,11 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::Construct_140f8cf30(int ki
     this->lerpData = (NiFloatData*)(refobj);
     // take a reference on the referenced object (refcount at +8)
     if (refobj)
-        _InterlockedIncrement((volatile long*)((Struct_140f8cf30_refobj*)refobj)->_refCount);
+        _InterlockedIncrement((volatile long*)&((NiFloatData*)refobj)->_refCount);
     return this;
 }
 
 // sub_140f8cfa0  name: BSTreadTransfInterpolator::~BSTreadTransfInterpolator  // src: EXE (RTTI BSTreadTransfInterpolator; destructor stores vtbl_141a5cdc0)
-// BSTreadTransfInterpolator::~BSTreadTransfInterpolator (sub_140f8cfa0): vtable reset, array dtor, refcount release, base dtor tail-call.
 void BSTreadTransfInterpolator::Destruct() {
     SKD_FN(140f8cfa0);
     // reset vtable to the base-class value before tearing down members

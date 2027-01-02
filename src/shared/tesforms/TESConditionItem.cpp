@@ -1,6 +1,7 @@
 // TESConditionItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESConditionItem.h
 #include "types/IAITarget.h"
+#include "types/Actor.h"
 #include "types/IPackageData.h"
 #include "types/NiRefObject.h"
 #include "types/TESObjectREFR.h"
@@ -46,15 +47,6 @@ struct Struct_1404a7b10_ctx {
     char* packageDataList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a7b10_ctx) == 0x38, "Struct_1404a7b10_ctx layout");
-}
-
-namespace {
-// Struct_1404a7b10_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404a7b10_v8 {
-    unsigned char _pad_0[0x104];
-    unsigned int combatTarget;  // 104  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1404a7b10_v8) == 0x108, "Struct_1404a7b10_v8 layout");
 }
 
 namespace {
@@ -161,12 +153,12 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
     case 3: {
         TESObjectREFR* ref = subject;
         target = (char*)subject;
-        Struct_1404a7b10_v8* actorRef = 0;
-        if (ref && ref->formType == 0x3e) actorRef = (Struct_1404a7b10_v8*)ref;
+        Actor* actorRef = 0;
+        if (ref && ref->formType == 0x3e) actorRef = (Actor*)ref;
         if (actorRef) AddRef((char*)actorRef);
         subject = 0;
         if (actorRef) {
-            unsigned h = actorRef->combatTarget;
+            unsigned h = actorRef->currentCombatTarget;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, (char**)&resolved);
             subject = resolved;
             Release((char*)actorRef);

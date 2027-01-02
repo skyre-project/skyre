@@ -2,45 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c043b0: TtRayCastSimpl trace wrapper; fills ray request record, dispatches vfunc+0xC8, logs end tag
 #include "types/hkpWorldRayCastOutput.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include "types/hkpBroadPhase.h"
 #include "types/hkpWorldRayCastInput.h"
 #include "types/hkpSimpleWorldRayCaster.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c043b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c043b0_v10 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c043b0_v10) == 0x18, "Struct_140c043b0_v10 layout");
-}
-
-namespace {
-// Struct_140c043b0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c043b0_v17 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c043b0_v17) == 0x18, "Struct_140c043b0_v17 layout");
-}
-
-namespace {
-// Struct_140c043b0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c043b0_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long writeCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c043b0_Value) == 0x20, "Struct_140c043b0_Value layout");
-}
 
 namespace {
 // Struct_140c043b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -55,30 +24,19 @@ struct Struct_140c043b0_a1 {
 static_assert(sizeof(Struct_140c043b0_a1) == 0x50, "Struct_140c043b0_a1 layout");
 }
 
-namespace {
-// Struct_140c043b0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c043b0_result {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCommand;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c043b0_result) == 0x20, "Struct_140c043b0_result layout");
-}
-
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a0fe68[];
 extern "C" char DAT_1419c09c0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140c043b0(hkpSimpleWorldRayCaster* self, hkpBroadPhase* broadphase, hkpWorldRayCastInput* input, long long filter, hkpWorldRayCastOutput* output) {
-    Struct_140c043b0_Value* Value = (Struct_140c043b0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c043b0_v10* unk08 = (Struct_140c043b0_v10*)Value->writeCursor;
-    if ((unsigned long long)unk08 < Value->bufferEnd) {
-        unk08->timerName = str_TtRayCastSimpl;
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* unk08 = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((unsigned long long)unk08 < ((unsigned long long)Value->capacityMinusPadding)) {
+        unk08->name = str_TtRayCastSimpl;
         unsigned int t = __rdtsc();
-        unk08->timestamp = t;
-        Value->writeCursor = (unsigned long long)&unk08->nextRecord;
+        unk08->timeStamp = t;
+        Value->end = (char *)(unsigned long long)&unk08->next;
     }
     self->result = output;
     long long rayFilter = filter + 0x28;
@@ -108,13 +66,13 @@ extern "C" unsigned long long* sub_140c043b0(hkpSimpleWorldRayCaster* self, hkpB
     numRays = 1;
     int endPointStride = 0x10;
     ((void (*)(void*, void*, void*, long long))(*(hkpBroadPhase_vtbl**)broadphase)->castRay)(broadphase, &rayInput, self, 0);
-    Struct_140c043b0_result* result = (Struct_140c043b0_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c043b0_v17* timerCommand = (Struct_140c043b0_v17*)result->timerCommand;
-    if ((unsigned long long)timerCommand < result->bufferEnd) {
-        timerCommand->timerName = str_Et;
+    hkMonitorStream* result = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* timerCommand = (hkMonitorStream__TimerCommand*)result->end;
+    if ((unsigned long long)timerCommand < ((unsigned long long)result->capacityMinusPadding)) {
+        timerCommand->name = str_Et;
         unsigned long long tsc = __rdtsc();
-        timerCommand->tsc = tsc;
-        result->timerCommand = (unsigned long long)&timerCommand->nextRecord;
+        timerCommand->timeStamp = tsc;
+        result->end = (char *)(unsigned long long)&timerCommand->next;
         return (unsigned long long*)tsc;
     }
     return (unsigned long long*)result;

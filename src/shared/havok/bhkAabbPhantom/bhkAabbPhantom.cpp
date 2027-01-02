@@ -25,17 +25,6 @@
 #include "new_object.h"
 
 namespace {
-// Struct_141083610_phantom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141083610_phantom {
-    unsigned char _pad_0[0xF0];
-    float aabbMin;  // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0xC];
-    float aabbMax;  // 100  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141083610_phantom) == 0x104, "Struct_141083610_phantom layout");
-}
-
-namespace {
 // Struct_1410837a0_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410837a0_container {
     unsigned char _pad_0[0x20];
@@ -85,7 +74,7 @@ extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* a, bhkSerializable* 
 extern "C" void bhkWorldObject_SaveBinary(bhkWorldObject* self, NiStream* stream);  // 141047980
 struct MemoryManager;
 extern "C" __m128 DAT_1419ba670;
-extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
+extern "C" unsigned long long bhkWorldObject_CopyCinfo(bhkRefObject* self, hkWorldObjectCinfo* out);  // 1410484b0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 namespace {
@@ -114,7 +103,7 @@ extern "C" void* hkpAabbPhantom_ctor_4e380(hkpAabbPhantom*, void*, unsigned);  /
 extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 
 // sub_1402f91f0  name: bhkAabbPhantom::~bhkAabbPhantom  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkAabbPhantom, by order between named slots)
-// sub_1402f91f0: calls sub_1410832a0((bhkAabbPhantom*)self); if (deleteFlags & 1) sub_1415a743c(self, 0x30); returns self.
+// sub_1402f91f0: Destroys the object; the caller's flag says whether its memory is freed too.
 bhkAabbPhantom* bhkAabbPhantom::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1402f91f0);
     this->Destruct();
@@ -247,15 +236,15 @@ bhkSerializable* bhkAabbPhantom::GetOrCreateCinfo(bool* created /* src: GUESS (h
         }
         *(char**)&this->serializable = (char*)ci;
         if (this->referencedObject != nullptr) {
-            bhkWorldObject_GetCollisionFilterInfo(this, (hkWorldObjectCinfo*)ci);
-            Struct_141083610_phantom* phantom = (Struct_141083610_phantom*)this->referencedObject;  // src: GUESS (medium)
+            bhkWorldObject_CopyCinfo(this, (hkWorldObjectCinfo*)ci);
+            hkpAabbPhantom* phantom = (hkpAabbPhantom*)this->referencedObject;  // src: GUESS (medium)
             __m128 mn, mx;  // src: GUESS (medium)
             if (phantom) {
                 // vtable slot 0x28 (GetWorld2) gives the world the phantom lives in
                 ahkpWorld* world = this->GetWorld2();  // src: GUESS (medium)
                 WorldLock lock((char*)world);
-                mn = _mm_loadu_ps(&phantom->aabbMin);
-                mx = _mm_loadu_ps(&phantom->aabbMax);
+                mn = _mm_loadu_ps(&phantom->aabb.min.x);
+                mx = _mm_loadu_ps(&phantom->aabb.max.x);
             } else {
                 mn = kVec4_Zero_copy2;
                 mx = mn;

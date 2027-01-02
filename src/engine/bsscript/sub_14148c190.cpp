@@ -1,6 +1,7 @@
 // name: BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSScript::MergedBoundScript,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString,BSScript::MergedBoundScript,BSTScatterTableDefaultKVStorage> >,8> >::ForEachImpl<BSScript::`anonymous namespace'::ConvertScriptMapToList>  // src: FO4_PDB (??$ForEachImpl@VConvertScriptMapToList@?A0x7d72c9c7@BSScript@@@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@VMergedBoundScript@BSScript@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@V?$BSTScatterTableScrapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@VMergedBoundScript@BSScript@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBAXAEAVConvertScriptMapToList@?A0x7d72c9c7@BSScript@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 23.3, 11.6 above the next one)
 // Walks a table of 0x20-byte entries; for each live entry whose sub-call returns 3 (or a2+8 flag set), appends a 16-byte record with two ref-counted pointers into a2's array.
 #include "mem_context.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -60,17 +61,6 @@ struct Struct_14148c190_out {
 static_assert(sizeof(Struct_14148c190_out) == 0x10, "Struct_14148c190_out layout");
 }
 
-namespace {
-// Struct_14148c190_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14148c190_table {
-    unsigned char _pad_0[0x4];
-    unsigned int capacity;  // 04  src: GUESS (medium)
-    unsigned char _pad_8[0x18];
-    void* entries;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14148c190_table) == 0x28, "Struct_14148c190_table layout");
-}
-
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" int BSScript_MergedBoundScript_GetDiffType(void* p);  // 141498c10
@@ -78,7 +68,7 @@ extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned DAT_14369a278;
 
-extern "C" long long sub_14148c190(Struct_14148c190_table* table /* src: GUESS (medium) */, Struct_14148c190_out* out /* src: GUESS (medium) */) {
+extern "C" long long sub_14148c190(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, Struct_14148c190_out* out /* src: GUESS (medium) */) {
     char* table_end_copy;  // src: GUESS (medium)
     Struct_14148c190_cursor_end* cursor_end;  // src: GUESS (medium)
     char* entries_end;  // src: GUESS (medium)

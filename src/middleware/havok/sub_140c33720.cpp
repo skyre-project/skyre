@@ -1,29 +1,7 @@
 // name: hkpCollectionCollectionAgent3::initAgentFunc  // src: GUESS (confidence: medium) (stores hkpCollectionCollectionAgent3's process and midphase functions and hkListAgent3's create)
 // sub_140c33720: initializes a 0x78-byte handler/callback structure
 #include <stdint.h>
-
-namespace {
-// Struct_140c33720_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c33720_a1 {
-    void* createFunc;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    unsigned long long cleanupFunc;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    void* updateFilterFunc;                        // 30  src: GUESS (medium)
-    void* calcStatisticsFunc;                        // 38  src: GUESS (medium)
-    void* unk40;                        // 40
-    void* warpTimeFunc;                        // 48  src: GUESS (medium)
-    unsigned long long unk50;           // 50
-    void* processFunc;                        // 58  src: GUESS (medium)
-    void* processMidphaseFunc;                        // 60  src: GUESS (medium)
-    void* processPostMidphaseFunc;                        // 68  src: GUESS (medium)
-    unsigned char unk70;                // 70
-    unsigned char _pad_71[0x7];
-};
-static_assert(sizeof(Struct_140c33720_a1) == 0x78, "Struct_140c33720_a1 layout");
-}
+#include "types/hkpCollisionDispatcher__Agent3Funcs.h"
 
 namespace {
 struct KeyStream;
@@ -40,20 +18,20 @@ extern "C" long long hkpCollectionCollectionAgent3_calcStatistics(void* a1, void
 extern "C" void sub_140c33890(char* a, char* b, char* c);
 extern "C" void hkpAgent_WarpTime_338b0(void* a1, void* a2, float a3, float a4);  // 140c338b0
 
-extern "C" void sub_140c33720(Struct_140c33720_a1* funcTable /* src: GUESS (high) */) {
+extern "C" void sub_140c33720(hkpCollisionDispatcher__Agent3Funcs* funcTable /* src: GUESS (high) */) {
     funcTable->createFunc = (void*)&hkListAgent3_create;
     funcTable->processFunc = (void*)&hkpCollectionCollectionAgent3_process;
     funcTable->processMidphaseFunc = (void*)&hkpCollectionCollectionAgent3_process_midphase;
     funcTable->processPostMidphaseFunc = (void*)&hkpCollectionCollectionAgent3_process_postMidphase;
     funcTable->updateFilterFunc = (void*)&hkpCollectionCollectionAgent3_updateFilter;
     funcTable->calcStatisticsFunc = (void*)&hkpCollectionCollectionAgent3_calcStatistics;
-    funcTable->unk40 = (void*)&sub_140c33890;
+    funcTable->invalidateTimFunc = (void*)&sub_140c33890;
     funcTable->warpTimeFunc = (void*)&hkpAgent_WarpTime_338b0;
-    funcTable->unk08 = (void*)&sub_140c31000;
-    funcTable->unk50 = 0;
+    funcTable->destroyFunc = (void*)&sub_140c31000;
+    funcTable->sepNormalFunc = 0;
     funcTable->cleanupFunc = 0;
-    funcTable->unk18 = 0;
-    funcTable->unk20 = 0;
-    funcTable->unk28 = 0;
-    funcTable->unk70 = 1;
+    funcTable->removePointFunc = 0;
+    funcTable->commitPotentialFunc = 0;
+    funcTable->createZombieFunc = 0;
+    funcTable->isPredictive = 1;
 }

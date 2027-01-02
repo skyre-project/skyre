@@ -39,8 +39,6 @@ struct Struct_140c62d40_arr {
 };
 static_assert(sizeof(Struct_140c62d40_arr) == 0x10, "Struct_140c62d40_arr layout");
 }
-// Opaque_140c62d40_alloc: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140c62d40_alloc;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 
@@ -49,7 +47,7 @@ extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 ByteArrayImplementation* ByteArrayImplementation::DeletingDtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140c5dfa0);
     (*(void**)(this)) = BasicArrayImplementation_char_1_vftable;
-    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (low) (vtable-dispatched free target)
+    hkMemoryAllocator* allocator = this->allocator;  // src: GUESS (low) (vtable-dispatched free target)
     int capacityFlags = this->capacityAndFlags;  // src: GUESS (low) (sign bit marks externally owned buffer)
     this->elementCount = 0;
     if (capacityFlags >= 0)
@@ -70,7 +68,7 @@ void* ByteArrayImplementation::setAll(const Opaque_140c62d40_a2* source /* src: 
     int capacity = this->capacityAndFlags & 0x3FFFFFFF;
     int elementCount = itemCount;  // src: GUESS (confidence: high)
     if (capacity < itemCount) {
-        Opaque_140c62d40_alloc* unk20 = (Opaque_140c62d40_alloc*)this->allocator;  // src: GUESS (low)
+        hkMemoryAllocator* unk20 = this->allocator;  // src: GUESS (low)
         int doubledCapacity = 2 * capacity;
         if (itemCount < doubledCapacity)
             itemCount = doubledCapacity;

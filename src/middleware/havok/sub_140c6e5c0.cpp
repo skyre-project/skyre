@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::Reader::_parseAndCreateObject  // src: LE_MAP (matched by hand, confidence: medium: body, callers; `anonymous namespace'::Reader::_parseAndCreateObject: reads the type and id attributes of an object element and makes the object; the parsing of files and of members calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Resolves "type"/"id" children via vtable lookups, matches, and stores the result into a3.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/Struct_140c6d970.h"
 #include <stdint.h>
 

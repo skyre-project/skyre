@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d401a0: class teardown -- sets derived vtbl, frees owned item table via heap vfunc +0x60, sets base vtbl, returns it.
 #include "types/GMemoryHeap.h"
+#include "polymorphic_object.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -13,14 +14,6 @@ struct Struct_140d401a0_a1_2 {
     unsigned char handlerArray[0x7];  // 09  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d401a0_a1_2) == 0x10, "Struct_140d401a0_a1_2 layout");
-}
-
-namespace {
-// Struct_140d401a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d401a0_a1 {
-    void* vtbl;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d401a0_a1) == 0x8, "Struct_140d401a0_a1 layout");
 }
 
 namespace {
@@ -46,10 +39,10 @@ extern "C" char DAT_141a28d18[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 
-extern "C" void* sub_140d401a0(Struct_140d401a0_a1* self) {
-    self->vtbl = DAT_141a2ab68;
+extern "C" void* sub_140d401a0(PolymorphicObject* self) {
+    (*(void **)self) = DAT_141a2ab68;
     if ((signed char)((char*)self)[8] >= 0) {
-        self->vtbl = GASExecuteTag_vftable;
+        (*(void **)self) = GASExecuteTag_vftable;
         return GASExecuteTag_vftable;
     }
     Struct_140d401a0_v2* object = (Struct_140d401a0_v2*)*(void***)((Struct_140d401a0_a1_2*)self)->handlerArray;
@@ -70,9 +63,9 @@ extern "C" void* sub_140d401a0(Struct_140d401a0_a1* self) {
         }
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->entries);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
-        self->vtbl = GASExecuteTag_vftable;
+        (*(void **)self) = GASExecuteTag_vftable;
         return GASExecuteTag_vftable;
     }
-    self->vtbl = GASExecuteTag_vftable;
+    (*(void **)self) = GASExecuteTag_vftable;
     return GASExecuteTag_vftable;
 }

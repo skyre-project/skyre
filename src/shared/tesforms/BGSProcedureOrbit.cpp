@@ -3,6 +3,7 @@
 #include "procedure_creator.h"
 #include "mem_context.h"
 #include "types/BGSProcessContext.h"
+#include "engine_views.h"
 #include "types/IAIWorldLocation.h"
 #include "polymorphic_object.h"
 #include "types/BGSAIWorldLocationPointRadius.h"
@@ -30,6 +31,10 @@
 #include "types/IMovementQueryPathingState.h"
 #include "creator_managers.h"
 
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
 namespace {
 // Struct_140477f70_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -37,16 +42,6 @@ struct Struct_140477f70_arContext {
     unsigned char _pad_0[0x8];
     void* execState;  // 08  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140477d50_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140477d50_oldRef {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140477d50_oldRef) == 0x10, "Struct_140477d50_oldRef layout");
 }
 
 namespace {
@@ -439,7 +434,7 @@ void BGSProcedureOrbit::InitActorLocation(Struct_140477d50* arContext /* name sr
             pathData->shouldStartFlight = 1;
         actor->MoveRefToNewSpace((long long*)moveFrom, (long long*)moveTo);
         // drop the held reference in pathData[2] (refcount release)
-        Struct_140477d50_oldRef* oldRef = (Struct_140477d50_oldRef*)pathData->ref;  // src: GUESS (medium)
+        CountedObject* oldRef = (CountedObject*)pathData->ref;  // src: GUESS (medium)
         if (oldRef) {
             pathData->ref = 0;
             if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
@@ -486,7 +481,7 @@ __int64 BGSProcedureOrbit::Process(void** arContext /* name src: FO4_PDB */) {
 }
 
 // sub_140479060  name: BGSProcedureOrbit::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureOrbit@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureOrbit)
-// BGSProcedureOrbit scalar deleting destructor: set vtable, base dtor, optional free (flags & 1).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BGSProcedureOrbit* BGSProcedureOrbit::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140479060);
     *((void**)this) = BGSProcedureOrbit_vftable;

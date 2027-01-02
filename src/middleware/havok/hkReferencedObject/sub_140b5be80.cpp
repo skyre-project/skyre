@@ -8,17 +8,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b5be80_e: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b5be80_e {
-    unsigned char _pad_0[0x60];
-    void* entities;                        // 60  src: GUESS (medium)
-    int entityCount;                          // 68  src: GUESS (medium)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_140b5be80_e) == 0x70, "Struct_140b5be80_e layout");
-}
-
 extern "C" char DAT_1420bce00[];
 extern "C" void hkpWorld_removeEntityBatch(hkpWorld* self, void** ents, int n);  // 140b55500
 extern "C" void sub_140b61f30(char* a, char* b);
@@ -48,8 +37,8 @@ extern "C" long long sub_140b5be80(hkpWorld* self) {
     if (self->activeSimulationIslands.size > 0) {
         long long activeOffset = 0;
         do {
-            Struct_140b5be80_e* e = (Struct_140b5be80_e*)*(char**)((char*)self->activeSimulationIslands.data + activeOffset);
-            hkArrayUtil_AppendElements8(&s, hkContainerTempAllocator_s_alloc, e->entities, e->entityCount);
+            hkpSimulationIsland* e = (hkpSimulationIsland*)*(char**)((char*)self->activeSimulationIslands.data + activeOffset);
+            hkArrayUtil_AppendElements8(&s, hkContainerTempAllocator_s_alloc, e->entities.unk00, e->entities.unk08);
             ++index;
             activeOffset += 8;
         } while (index < self->activeSimulationIslands.size);
@@ -58,8 +47,8 @@ extern "C" long long sub_140b5be80(hkpWorld* self) {
     if (self->inactiveSimulationIslands.size > 0) {
         long long inactiveOffset = 0;
         do {
-            Struct_140b5be80_e* e = (Struct_140b5be80_e*)*(char**)((char*)self->inactiveSimulationIslands.data + inactiveOffset);
-            hkArrayUtil_AppendElements8(&s, hkContainerTempAllocator_s_alloc, e->entities, e->entityCount);
+            hkpSimulationIsland* e = (hkpSimulationIsland*)*(char**)((char*)self->inactiveSimulationIslands.data + inactiveOffset);
+            hkArrayUtil_AppendElements8(&s, hkContainerTempAllocator_s_alloc, e->entities.unk00, e->entities.unk08);
             ++innerIndex;
             inactiveOffset += 8;
         } while (innerIndex < self->inactiveSimulationIslands.size);

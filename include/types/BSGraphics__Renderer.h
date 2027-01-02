@@ -66,7 +66,7 @@ struct BSGraphics__Renderer {
     unsigned char _pad_0[0x30];
     char appFullScreen;                      // 30  // src: FO4_PDB (confidence: high) Renderer::Data.bAppFullScreen (set in ResizeWindow and gates leaving full screen in SetWindowActiveState)
     unsigned char _pad_31[0x1];
-    char unk32;                              // 32
+    uint8_t isDepthReadOnly;                  // 32  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char _pad_33[0x1];
     char unk34;                         // 34
     unsigned char _pad_35[0x3];
@@ -80,13 +80,16 @@ struct BSGraphics__Renderer {
     int unk68;                          // 68
     int unk6C;                          // 6C
     void* swapChain;                         // 70  // src: GUESS (confidence: high) (SetFullscreenState of the swap chain is called on it)
-    unsigned char _pad_78[0x9F8];
+    unsigned char _pad_78[0x9F0];
+    unsigned char unkA68[0x8];                // A68  src: SHAPE (as its methods read it)
     unsigned char renderTargets[0x8A0]; // A70  src: SHAPE (its address only)  // src: GUESS (confidence: low) (array indexed by render target number, yields shader views)
     unsigned char unk1310[0x90];        // 1310  src: SHAPE (its address only)
     unsigned char unk13A0[0x270];       // 13A0  src: SHAPE (its address only)
     unsigned char unk1610[0xC0];        // 1610  src: SHAPE (its address only)
     unsigned char unk16D0[0x8];         // 16D0  src: SHAPE (its address only)
-    unsigned char _pad_16D8[0x1100];
+    unsigned char _pad_16D8[0x948];
+    unsigned char depthViews[0x40];           // 2020  src: GUESS (confidence: low) (the name its methods used for it)
+    unsigned char readOnlyDepthViews[0x778];  // 2060  src: GUESS (confidence: low) (the name its methods used for it)
     unsigned char clearColor[0x8];            // 27D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_27E0[0x8];
     bool stencilClearValue;                  // 27E8  // src: GUESS (confidence: high) (passed as the stencil value of ClearDepthStencilView)

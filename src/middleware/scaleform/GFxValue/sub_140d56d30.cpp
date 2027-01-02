@@ -3,14 +3,7 @@
 // sub_140d56d30: depth check on movie clip; calls sub_140d36ac0 if depth >= 0x4000, else logs removeMovieClip() failure.
 #include <windows.h>
 #include "global_names.h"
-
-namespace {
-// Struct_140d56d30_sprite: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d56d30_sprite {
-    unsigned char _pad_0[0xF0];
-    long long stringContext;  // F0  src: GUESS (low)
-};
-}
+#include "types/GASEnvironment.h"
 
 namespace {
 // Struct_140d56d30_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -58,7 +51,7 @@ extern "C" void sub_140d56d30(char* fnCall /* src: GUESS (high) */) {
             if (!characterHandle) {
                 characterHandle = (Struct_140d56d30_v3*)(GFxASCharacter_CreateCharacterHandle((long long*)sprite));
                 if (!characterHandle)
-                    characterHandle = (Struct_140d56d30_v3*)(((Struct_140d56d30_sprite*)((*(long long (**)(char*))(*(char**)sprite + 0xd8))((char*)sprite)))->stringContext);
+                    characterHandle = (Struct_140d56d30_v3*)(((GASEnvironment*)((*(long long (**)(char*))(*(char**)sprite + 0xd8))((char*)sprite)))->StringContext_pContext);
             }
             char* p = (char*)characterHandle->namePath;
             const char* s = *(const char**)p;

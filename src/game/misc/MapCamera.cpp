@@ -2,6 +2,8 @@
 // Layout: types/MapCamera.h
 #include "mem_context.h"
 #include "types/_nested.h"
+#include "types/NiUpdateData.h"
+#include "engine_views.h"
 #include "polymorphic_object.h"
 #include "types/MapCameraStates__Transition.h"
 #include "types/IMapCameraCallbacks.h"
@@ -26,16 +28,6 @@
 #include "array_element.h"
 
 namespace {
-// Struct_1409962b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409962b0_this {
-    unsigned char _pad_0[0x44];
-    float positionY;                        // 44  src: GUESS (medium)
-    float positionZ;                        // 48  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1409962b0_this) == 0x4C, "Struct_1409962b0_this layout");
-}
-
-namespace {
 // Struct_140996740_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140996740_vtbl {
     unsigned char _pad_0[0x8];
@@ -44,47 +36,6 @@ struct Struct_140996740_vtbl {
 static_assert(sizeof(Struct_140996740_vtbl) == 0x10, "Struct_140996740_vtbl layout");
 }
 
-namespace {
-// Struct_140996740_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140996740_this {
-    unsigned char _pad_0[0x44];
-    int mapPositionY;                          // 44  src: GUESS (low)
-    int mapPositionZ;                          // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140996740_this) == 0x4C, "Struct_140996740_this layout");
-}
-
-namespace {
-// Struct_140996740_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140996740_unk80 {
-    unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
-};
-static_assert(sizeof(Struct_140996740_unk80) == 0x84, "Struct_140996740_unk80 layout");
-}
-
-namespace {
-// Struct_140997240_exitState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140997240_exitState {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140997240_exitState) == 0x10, "Struct_140997240_exitState layout");
-}
-
-namespace {
-// Struct_140997240_transitionState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140997240_transitionState {
-    void* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140997240_transitionState) == 0x10, "Struct_140997240_transitionState layout");
-}
-
-// Opaque_140996740_arg: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140996740_arg;
 extern "C" void TESCamera_ctor(TESCamera* self);  // 140558c80
 extern "C" void sub_140997130(void* p);
 extern "C" void BSTSmartPointer_MapCameraStates_World_dtor(void* p);  // 1409971a0
@@ -367,22 +318,6 @@ struct ActorGuard {
 }
 struct MapCameraState;
 namespace {
-// Struct_140997010_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140997010_held {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140997010_held) == 0xC, "Struct_140997010_held layout");
-}
-namespace {
-// Struct_140997010_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140997010_unk80 {
-    unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
-};
-static_assert(sizeof(Struct_140997010_unk80) == 0x84, "Struct_140997010_unk80 layout");
-}
-namespace {
 // Struct_140997010_param2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140997010_param2 {
     unsigned int unk00;                 // 00
@@ -404,14 +339,6 @@ struct Ref11 {
         }
     }
 };
-}
-namespace {
-// Struct_140996a20_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140996a20_target {
-    unsigned char _pad_0[0x80];
-    unsigned int mode;  // 80  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140996a20_target) == 0x84, "Struct_140996a20_target layout");
 }
 namespace {
 // Struct_140996a20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -455,8 +382,8 @@ MapCamera* MapCamera::Construct(IMapCameraCallbacks* callbacks /* src: GUESS (me
     this->unk38.unk00 = g_PlayerCamera_SetCameraRoot_float;
     this->unk38.unk04 = g_MapMenu_UpdateEdgePan_float;
     *(float*)&this->mapPosition = g_TESCamera_ctor_float;
-    ((Struct_1409962b0_this*)this)->positionY = g_TESCamera_ctor_float_2;
-    ((Struct_1409962b0_this*)this)->positionZ = g_TESCamera_ctor_float_3;
+    this->mapPosition.y = g_TESCamera_ctor_float_2;
+    this->mapPosition.z = g_TESCamera_ctor_float_3;
     this->unk4C = 0;
     this->worldSpace = 0;
     this->mapCameraCallbacks = callbacks;
@@ -484,7 +411,7 @@ void MapCamera::Destruct_1409966a0() {
     SKD_FN(1409966a0);
     (*(void**)this) = MapCamera_vftable;
     long neg = -1;  // src: GUESS (low)
-    MapCameraStates__Transition* transition = (MapCameraStates__Transition*)this->transitionState;  // src: GUESS (medium) [retyped transition -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
+    MapCameraStates__Transition* transition = this->transitionState;  // src: GUESS (medium) [retyped transition -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
     if (transition && _InterlockedExchangeAdd((volatile long*)&transition->_refCount, neg) == 1)
         ((PolymorphicObject*)transition)->DeletingDtor(neg + 2);
     MapCameraStates__Transition* exitState = (MapCameraStates__Transition*)this->exitState;  // src: GUESS (medium) [retyped exitState -> MapCameraStates__Transition: GUESS (confidence: medium), read off the code]
@@ -548,7 +475,7 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         _mm_storeu_ps(&rootNode->local.rotate.entry[1][1], rootMat);
         rootNode->local.rotate.entry[2][2] = cosF;
 
-        Opaque_140996740_arg* arg = nullptr;  // src: GUESS (low)
+        NiUpdateData* arg = nullptr;  // src: GUESS (low)
         NiAVObject_Update(this->cameraRoot, &arg);
 
         float* dstPos = (float*)&this->mapPosition;  // src: GUESS (medium)
@@ -559,8 +486,8 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
 
         NiNode* node2 = this->cameraRoot;  // src: GUESS (medium)
         node2->world.translate.x = posX;
-        *(int*)&node2->world.translate.y = ((Struct_140996740_this*)this)->mapPositionY;
-        *(int*)&node2->world.translate.z = ((Struct_140996740_this*)this)->mapPositionZ;
+        *(int*)&node2->world.translate.y = (*(int*)&this->mapPosition.y);
+        *(int*)&node2->world.translate.z = (*(int*)&this->mapPosition.z);
 
         unsigned slotIdx = this->activeWorldStateIndex;  // src: GUESS (low)
         MapCameraStates_World_Init(((void**)this->worldStates)[slotIdx], dstPos);
@@ -568,7 +495,7 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
         unsigned slotIdx2 = this->activeWorldStateIndex;  // src: GUESS (low)
         SmartPtr worldStateRef(*ARRAY_ELEMENT(RefObj*, this->worldStates, slotIdx2));  // src: GUESS (low)
 
-        ((Struct_140996740_unk80*)this->transitionState)->unk80 = 1;
+        this->transitionState->moveMode = 1;
         if (!g_pPlayer->GetInterior()) {
             delay = fMapTransitionSpeed_MapMenu * kFloat_1000;
         }
@@ -583,19 +510,19 @@ void MapCamera::SetMapCameraRoot(void* newRoot__p, const float* mapPos /* src: G
 }
 
 // sub_140997240  name: MapCamera::~MapCamera  // src: COMMONLIB (vtable slot 0x0: ~MapCamera() override)
-// MapCamera dtor: vptr reset, release +0x80/+0x78 refs, array dtor at +0x68, base dtor, optional delete (0x90).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 MapCamera* MapCamera::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140997240);
     (*(void**)this) = MapCamera_vftable;
 
     // Release the transition state ref (transitionState) if we hold the last reference.
-    Struct_140997240_transitionState* transitionState = (Struct_140997240_transitionState*)this->transitionState;  // src: GUESS (medium)
-    if (transitionState && _InterlockedExchangeAdd((volatile long*)&transitionState->refCount, -1) == 1)
+    MapCameraStates__Transition* transitionState = this->transitionState;  // src: GUESS (medium)
+    if (transitionState && _InterlockedExchangeAdd((volatile long*)&transitionState->_refCount, -1) == 1)
         ((PolymorphicObject*)transitionState)->DeletingDtor(1);
 
     // Release the exit state ref (exitState) if we hold the last reference.
-    Struct_140997240_exitState* exitState = (Struct_140997240_exitState*)this->exitState;  // src: GUESS (medium)
-    if (exitState && _InterlockedExchangeAdd((volatile long*)&exitState->refCount, -1) == 1)
+    MapCameraStates__Transition* exitState = (MapCameraStates__Transition*)this->exitState;  // src: GUESS (medium)
+    if (exitState && _InterlockedExchangeAdd((volatile long*)&exitState->_refCount, -1) == 1)
         ((PolymorphicObject*)exitState)->DeletingDtor(1);
 
     // CRT_EHVectorDestructorIterator: destroys the 2-element worldStates array.
@@ -767,10 +694,10 @@ __int64 MapCamera::TransitionToTarget(void* param2__p, float seconds /* src: GUE
         *(char*)(*(char**)((char*)this + 8 * (__int64)otherIdx + 0x68) + 0x70) = 0;
         Ref11 r;  // src: GUESS (medium)
         r.p = *(void**)((char*)this + 8 * (__int64)otherIdx + 0x68);
-        Struct_140997010_held* held = (Struct_140997010_held*)*(char**)((char*)this + 8 * (__int64)otherIdx + 0x68);  // src: GUESS (medium)
+        CountedObject* held = (CountedObject*)*(char**)((char*)this + 8 * (__int64)otherIdx + 0x68);  // src: GUESS (medium)
         if (held)
             _InterlockedIncrement((volatile long*)&held->refCount);
-        ((Struct_140997010_unk80*)this->transitionState)->unk80 = 0;
+        this->transitionState->moveMode = 0;
         ((long long (*)(MapCameraState* self, void* pp, float t))TransitionState_SetTarget)((MapCameraState*)this->transitionState, &r.p, seconds * 1000.0f);
         TESCameraState* slot = (TESCameraState*)this->transitionState;  // src: GUESS (medium)
         volatile long* slotRefCount = (volatile long*)&slot->_refCount;  // src: GUESS (medium)
@@ -792,8 +719,8 @@ __int64 MapCamera::TransitionToTarget(void* param2__p, float seconds /* src: GUE
 void MapCamera::ResetCamera() {
     SKD_FN(140996a20);
     SmartPtr_140996a20 ref78((RefObj_140996a20*)this->exitState);  // src: GUESS (low)
-    Struct_140996a20_target* target = (Struct_140996a20_target*)this->transitionState;  // src: GUESS (medium)
-    target->mode = 2;
+    MapCameraStates__Transition* target = this->transitionState;  // src: GUESS (medium)
+    target->moveMode = 2;
     ((long long (*)(MapCameraState* state /* src: GUESS (medium) */, void* rootRef /* src: GUESS (low) */, float timeScale /* src: GUESS (low) */))TransitionState_SetTarget)((MapCameraState*)this->transitionState, &ref78.p, fMapTransitionSpeed_MapMenu * kFloat_1000);  // src: GUESS (low)
     {
         // Second reference keeps the +0x80 object alive across the TESCamera call

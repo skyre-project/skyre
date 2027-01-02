@@ -32,7 +32,7 @@ struct NiPick__Results : public NiTScrapArray {
     uint32_t pad1C;                           // 1C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Destruct_140f1fe70();               // sub_140f1fe70
+    __declspec(noinline) void Destruct_140f1fe70() noexcept;               // sub_140f1fe70
     SKD_METHOD NiPick__Results* Destruct_140f1ffb0(unsigned int flag); // sub_140f1ffb0
     SKD_METHOD unsigned SetAt(unsigned idx /* src: GUESS (medium) */, long long* value /* src: GUESS (medium) */); // sub_140f230c0
     SKD_METHOD void SortResults();                      // sub_140f1fc40

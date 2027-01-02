@@ -33,13 +33,7 @@ struct Struct_140ec3aa0 {
     unsigned char _pad_878[0x818];
     uint8_t requestMapLock[8];                // 1090  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (read write lock around the hash table of path requests)
     uint8_t unk1098[8];                       // 1098  std::uint8_t [0x8]
-    uint8_t unk10A0[4];                       // 10A0  std::uint8_t [0x4]
-    uint32_t requestMapCapacity;              // 10A4  std::uint32_t  // src: GUESS (confidence: medium) (minus one is the hash mask, minus free gives queued requests)
-    uint32_t unk10A8;                         // 10A8  std::uint32_t
-    unsigned char _pad_10AC[0x4];
-    void* requestMapSentinel;                 // 10B0  // src: GUESS (confidence: medium) (chain walk ends at this entry)
-    unsigned char _pad_10B8[0x8];
-    void* requestMapEntries;                  // 10C0  // src: GUESS (confidence: medium) (slot array indexed by the key hash)
+    clib::BSTScatterTableBody requestMap;     // 10A0  src: GUESS (confidence: medium) (slot array indexed by the key hash)
 };
 
 static_assert(sizeof(Struct_140ec3aa0) == 0x10C8, "Struct_140ec3aa0 layout");
@@ -59,8 +53,7 @@ static_assert(offsetof(Struct_140ec3aa0, unk50) == 0x50, "Struct_140ec3aa0 layou
 static_assert(offsetof(Struct_140ec3aa0, unk870) == 0x870, "Struct_140ec3aa0 layout");
 static_assert(offsetof(Struct_140ec3aa0, requestMapLock) == 0x1090, "Struct_140ec3aa0 layout");
 static_assert(offsetof(Struct_140ec3aa0, unk1098) == 0x1098, "Struct_140ec3aa0 layout");
-static_assert(offsetof(Struct_140ec3aa0, unk10A0) == 0x10A0, "Struct_140ec3aa0 layout");
-static_assert(offsetof(Struct_140ec3aa0, requestMapCapacity) == 0x10A4, "Struct_140ec3aa0 layout");
-static_assert(offsetof(Struct_140ec3aa0, unk10A8) == 0x10A8, "Struct_140ec3aa0 layout");
-static_assert(offsetof(Struct_140ec3aa0, requestMapSentinel) == 0x10B0, "Struct_140ec3aa0 layout");
-static_assert(offsetof(Struct_140ec3aa0, requestMapEntries) == 0x10C0, "Struct_140ec3aa0 layout");
+static_assert(offsetof(Struct_140ec3aa0, requestMap.capacity) == 0x10A4, "Struct_140ec3aa0 layout");
+static_assert(offsetof(Struct_140ec3aa0, requestMap.free) == 0x10A8, "Struct_140ec3aa0 layout");
+static_assert(offsetof(Struct_140ec3aa0, requestMap.sentinel) == 0x10B0, "Struct_140ec3aa0 layout");
+static_assert(offsetof(Struct_140ec3aa0, requestMap.entries) == 0x10C0, "Struct_140ec3aa0 layout");

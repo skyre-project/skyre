@@ -1,6 +1,7 @@
 // CombatCoverUtilities: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatCoverUtilities.h
 #include "types/CombatCoverUtilities.h"
+#include "types/BSNavmeshInfo.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>
@@ -49,14 +50,6 @@ struct Rel {
         }
     }
 };
-}
-namespace {
-// Struct_1408154e0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408154e0_unk08 {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408154e0_unk08) == 0x40, "Struct_1408154e0_unk08 layout");
 }
 namespace {
 // Struct_1408154e0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -264,7 +257,7 @@ bool CombatCoverUtilities::CheckCoverLocation(CombatCoverEdge* edge /* src: LE_M
                 } while (idx < cfg->searchDataSize);
             }
 
-            Opaque_1408154e0_ref* ref = (Opaque_1408154e0_ref*)((Struct_1408154e0_unk08*)edge->edgeHandle.navmeshInfo)->unk38;  // src: GUESS (medium)
+            Opaque_1408154e0_ref* ref = (Opaque_1408154e0_ref*)&edge->edgeHandle.navmeshInfo->cell;  // src: GUESS (medium)
             PathObj path1(&firstPoint, (char**)ref);  // src: GUESS (medium)
             if (!path1.check(*(float*)&cfg->searchDataActorRadius)) {
                 status = 11;
@@ -412,11 +405,11 @@ bool CombatCoverUtilities::CheckLedgeCover(CombatCoverEdge* edge /* src: LE_MAP 
         if (BSNavmeshMath_LineToLineSegment2DIntersection(&edge->vertices[0], &edge->vertices[1], probe, pivot, &hit)) {
             float spanX = hitPos[0] - pivot[0];  // src: GUESS (medium) x delta to pivot
             float spanY = hitPos[1] - pivot[1];  // src: GUESS (medium) y delta to pivot
-            float spanLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(spanX * spanX + spanY * spanY)));  // src: GUESS (medium) planar distance to pivot
+            float spanLength = sqrtf(spanX * spanX + spanY * spanY);  // src: GUESS (medium) planar distance to pivot
             float dz = hitPos[2] - probe[2];  // src: GUESS (medium) z delta to probe
             float reachX = hitPos[0] - probe[0];  // src: GUESS (medium) x delta to probe
             float reachY = hitPos[1] - probe[1];  // src: GUESS (medium) y delta to probe
-            float reachLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(reachX * reachX + reachY * reachY)));  // src: GUESS (medium) planar distance to probe
+            float reachLength = sqrtf(reachX * reachX + reachY * reachY);  // src: GUESS (medium) planar distance to probe
             result = (spanLength * dz) / reachLength;
         }
     }

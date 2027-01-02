@@ -3,6 +3,8 @@
 #include "mem_context.h"
 #include "module_tls.h"
 #include "types/hkReferencedObject.h"
+#include "types/hkpSingleShapeContainer.h"
+#include "types/_hk.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkpShape.h"
 #include "types/hkpTransformShape.h"
@@ -30,14 +32,6 @@
 #include "new_object.h"
 
 namespace {
-// Struct_1410b3fa0_scaleSource_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1410b3fa0_scaleSource_b {
-    unsigned char _pad_0[0x10];
-    char* referencedObject;  // 10  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_1410b35e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b35e0_base {
     unsigned char _pad_0[0x10];
@@ -54,15 +48,6 @@ struct Struct_1410b35e0_scaled {
     unsigned char translation[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b35e0_scaled) == 0x48, "Struct_1410b35e0_scaled layout");
-}
-
-namespace {
-// Struct_1410b3850_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b3850_refObj {
-    unsigned char _pad_0[0x28];
-    char* refData;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410b3850_refObj) == 0x30, "Struct_1410b3850_refObj layout");
 }
 
 namespace {
@@ -92,15 +77,6 @@ static_assert(sizeof(Struct_1410b3e20_transform) == 0x50, "Struct_1410b3e20_tran
 }
 
 namespace {
-// Struct_1410b3fa0_xform: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b3fa0_xform {
-    unsigned char _pad_0[0x8];
-    char* childShape;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b3fa0_xform) == 0x10, "Struct_1410b3fa0_xform layout");
-}
-
-namespace {
 // Struct_1410b3fa0_scaleSource: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b3fa0_scaleSource {
     unsigned char _pad_0[0x68];
@@ -116,15 +92,6 @@ struct Struct_1410b3fa0_unk00 {
     unsigned char unk1A8[0x8];  // 1A8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410b3fa0_unk00) == 0x1B0, "Struct_1410b3fa0_unk00 layout");
-}
-
-namespace {
-// Struct_1410b4160_refData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b4160_refData {
-    unsigned char _pad_0[0x10];
-    char* refTarget;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410b4160_refData) == 0x18, "Struct_1410b4160_refData layout");
 }
 
 namespace {
@@ -150,15 +117,6 @@ struct Struct_1410b35e0_entry {
     unsigned int translateW;                 // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b35e0_entry) == 0x50, "Struct_1410b35e0_entry layout");
-}
-
-namespace {
-// Struct_1410b3850_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b3850_inner {
-    unsigned char _pad_0[0x10];
-    char* leaf;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410b3850_inner) == 0x18, "Struct_1410b3850_inner layout");
 }
 
 namespace {
@@ -212,10 +170,6 @@ static_assert(sizeof(Struct_1410b38a0_recordCopy) == 0x50, "Struct_1410b38a0_rec
 }
 
 namespace {
-struct Struct_1410b3e20_p3;
-}
-
-namespace {
 // Struct_1410b3730_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b3730_owner {
     unsigned char _pad_0[0x8];
@@ -224,35 +178,7 @@ struct Struct_1410b3730_owner {
 static_assert(sizeof(Struct_1410b3730_owner) == 0x10, "Struct_1410b3730_owner layout");
 }
 
-namespace {
-// Struct_1410b38a0_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b38a0_refData {
-    unsigned char _pad_0[0x10];
-    void* objectPtr;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410b38a0_refData) == 0x18, "Struct_1410b38a0_refData layout");
-}
-
 // hkpTransformShape in sub_1410b3e20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-
-namespace {
-// Struct_1410b3e20_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b3e20_p2 {
-    unsigned char _pad_0[0x10];
-    Struct_1410b3e20_p3* nestedShape;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410b3e20_p2) == 0x18, "Struct_1410b3e20_p2 layout");
-}
-
-namespace {
-// Struct_1410b3e20_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b3e20_p3 {
-    unsigned char _pad_0[0x20];
-    unsigned int materialID;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1410b3e20_p3) == 0x28, "Struct_1410b3e20_p3 layout");
-}
 
 namespace {
 // Struct_1410b3e20_tlsVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -360,26 +286,6 @@ struct TagScope_1410b4160 {
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
-// Struct_1410b4230_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b4230_src {
-    unsigned char _pad_0[0x10];
-    float rowY;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0xC];
-    float rowZ;  // 20  src: GUESS (low)
-    unsigned char _pad_24[0xC];
-    float translation;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b4230_src) == 0x34, "Struct_1410b4230_src layout");
-}
-namespace {
-// Struct_1410b4230_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1410b4230_refObj {
-    unsigned char _pad_0[0x50];
-    unsigned char transform[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410b4230_refObj) == 0x58, "Struct_1410b4230_refObj layout");
-}
-namespace {
 // Struct_1410b4230_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4230_out {
     unsigned char _pad_0[0x14];
@@ -483,9 +389,9 @@ long long bhkTransformShape::DetachChildShape(NiStream* extra /* src: GUESS (low
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
     if (refObj) {
         // hkReferencedObject layout is not in the headers, so the chain stays as byte offsets
-        Struct_1410b3850_inner* inner = (Struct_1410b3850_inner*)((Struct_1410b3850_refObj*)refObj)->refData;  // src: GUESS (low)
+        hkpShape* inner = ((hkpTransformShape*)refObj)->childShape.childShape;  // src: GUESS (low)
         if (inner) {
-            char* leaf = inner->leaf;  // src: GUESS (low)
+            char* leaf = (char *)inner->userData;  // src: GUESS (low)
             if (leaf)
                 (*(void (**)(void*))(*(char**)leaf + 0xD0))(leaf);
         }
@@ -499,10 +405,10 @@ void bhkTransformShape::SaveBinary_1410b38a0(NiStream* stream /* src: GUESS (hig
     bhkShape* selfBytes = this;  // src: GUESS (low)
     NiStream* streamBytes = stream;  // src: GUESS (medium)
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
-    Struct_1410b38a0_refData* refData;  // src: GUESS (low)
+    hkpShape* refData;  // src: GUESS (low)
     NiObject* objectPtr;  // src: GUESS (low)
-    if (refObj && (refData = (Struct_1410b38a0_refData*)((Struct_1410b3850_refObj*)refObj)->refData) != 0)
-        objectPtr = (NiObject*)refData->objectPtr;
+    if (refObj && (refData = ((hkpTransformShape*)refObj)->childShape.childShape) != 0)
+        objectPtr = (NiObject*)refData->userData;
     else
         objectPtr = 0;
     streamBytes->SaveLinkID(objectPtr);
@@ -662,9 +568,9 @@ void bhkTransformShape::Init_1410b3e20(char* transform /* src: GUESS (medium) (m
     // Copy a 32-bit value from the shape's nested chain into this's filter slot.
     hkReferencedObject* refHolder = this->referencedObject;  // src: GUESS (medium) (referenced Havok object)
     if (refHolder) {
-        Struct_1410b3e20_p2* nestedHolder = (Struct_1410b3e20_p2*)((Struct_1410b3850_refObj*)refHolder)->refData;  // src: GUESS (low) (inner object)
+        hkpShape* nestedHolder = ((hkpTransformShape*)refHolder)->childShape.childShape;  // src: GUESS (low) (inner object)
         if (nestedHolder) {
-            Struct_1410b3e20_p3* nestedShape = nestedHolder->nestedShape;  // src: GUESS (low) (innermost object)
+            bhkShape* nestedShape = nestedHolder->userData;  // src: GUESS (low) (innermost object)
             if (nestedShape) {
                 this->materialID = nestedShape->materialID;
             }
@@ -678,7 +584,7 @@ long long bhkTransformShape::CopyMembers(bhkTransformShape* extra /* src: GUESS 
     SKD_FN(1410b3fa0);
     char shapeData;  // src: GUESS (low)  out-param of Unk_2F, address taken
     __m128* xform = (__m128*)this->CreateCinfo((bool*)&shapeData);  // src: GUESS (medium)
-    Struct_1410b3fa0_childShape* childShape = (Struct_1410b3fa0_childShape*)((Struct_1410b3fa0_xform*)xform)->childShape;  // src: GUESS (medium)
+    Struct_1410b3fa0_childShape* childShape = (Struct_1410b3fa0_childShape*)((hkpSingleShapeContainer*)xform)->childShape;  // src: GUESS (medium)
     if (childShape)
         childShape = (Struct_1410b3fa0_childShape*)childShape->next;
     float scale = ((Struct_1410b3fa0_scaleSource*)scaleSource)->scale;  // src: GUESS (medium)
@@ -693,8 +599,8 @@ long long bhkTransformShape::CopyMembers(bhkTransformShape* extra /* src: GUESS 
     return bhkShape_CopyMembers(this, extra, scaleSource);
 LABEL_7:
     // Replace the cached child with the one returned by vslot 0xB8.
-    ((Struct_1410b3fa0_xform*)xform)->childShape =
-        ((Struct_1410b3fa0_scaleSource_b*)(((NiObject*)childShape)->CreateClone(scaleSource)))->referencedObject;
+    ((hkpSingleShapeContainer*)xform)->childShape =
+        (hkpShape *)(char *)((bhkRefObject*)(((NiObject*)childShape)->CreateClone(scaleSource)))->referencedObject;
     return bhkShape_CopyMembers(this, extra, scaleSource);
 }
 
@@ -727,18 +633,18 @@ char bhkTransformShape::ForwardQueryToChildShape(float* query /* src: GUESS (low
 void bhkTransformShape::UpdateReferencedObjectRef(bool acquire /* src: GUESS (medium) */) {
     SKD_FN(1410b4160);
     if (acquire) {
-        Struct_1410b3850_refObj* refObj = (Struct_1410b3850_refObj*)this->referencedObject;  // src: GUESS (medium)
+        hkpTransformShape* refObj = (hkpTransformShape*)this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
-            Struct_1410b4160_refData* refData = (Struct_1410b4160_refData*)refObj->refData;  // src: GUESS (low)
+            hkpShape* refData = refObj->childShape.childShape;  // src: GUESS (low)
             if (refData) {
-                char* refTarget = refData->refTarget;  // src: GUESS (low)
+                char* refTarget = (char *)refData->userData;  // src: GUESS (low)
                 if (refTarget)
                     _InterlockedIncrement((volatile long*)&((NiRefObject*)refTarget)->_refCount);
             }
         }
     } else {
         // Tag slot guards the release path; restored when the scope ends.
-        TagScope_1410b4160 g((unsigned*)&tls_memContext, 0x35);  // src: GUESS (medium)
+        TagScope_1410b4160 g(&tls_memContext, 0x35);  // src: GUESS (medium)
         char* refObj = (char*)this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
             char* refData = (char*)((hkpTransformShape*)refObj)->childShape.childShape;  // src: GUESS (low)
@@ -772,7 +678,7 @@ struct DtorBody1410b4460 : DtorBase1410b4460 {
 }
 
 // sub_1410b4460  name: bhkTransformShape::~bhkTransformShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTransformShape, by order between named slots)
-// bhkTransformShape scalar deleting dtor (sub_1410b4460)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/BhkTransformShape_10b4460.cpp)
 bhkTransformShape* bhkTransformShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b4460);
@@ -818,17 +724,17 @@ void* bhkTransformShape::GetTransform_1410b4230(Struct_1410b4230* out /* src: GU
     if (refField28)
         refField28 = ((hkpTransformShape*)refField28)->childShape.childShape;
     out->unk08 = refField28;  // src: GUESS (medium) stored as out+8
-    Struct_1410b4230_src* src;  // src: GUESS (medium) block source: referencedObject+0x50, else default table
+    clib::hkTransformf* src;  // src: GUESS (medium) block source: referencedObject+0x50, else default table
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (low)
     if (refObj)
-        src = (Struct_1410b4230_src*)((Struct_1410b4230_refObj*)refObj)->transform;
+        src = &((hkpTransformShape*)refObj)->transform;
     else
-        src = (Struct_1410b4230_src*)hkTransformIdentity;
+        src = (clib::hkTransformf*)hkTransformIdentity;
     __m128 row0 = _mm_loadu_ps((float*)src);  // src: GUESS (medium) 4x4 matrix row
-    __m128 row1 = _mm_loadu_ps(&src->rowY);  // src: GUESS (medium) 4x4 matrix row
-    __m128 row2 = _mm_loadu_ps(&src->rowZ);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row1 = _mm_loadu_ps(&src->rotation.col1.x);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row2 = _mm_loadu_ps(&src->rotation.col2.x);  // src: GUESS (medium) 4x4 matrix row
     __m128 row0Alias = row0;  // src: GUESS (low) copy kept so shuffles match original lane order
-    __m128 row3 = _mm_loadu_ps(&src->translation);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row3 = _mm_loadu_ps(&src->translation.x);  // src: GUESS (medium) 4x4 matrix row
     stf((char*)&out->rotXx, row0);
     stf((char*)((Struct_1410b4230_out*)out)->rotXy, _mm_shuffle_ps(row0, row0, 0x55));
     stf((char*)&out->unk18, _mm_shuffle_ps(row0Alias, row0, 0xAA));

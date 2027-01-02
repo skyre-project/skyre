@@ -3,16 +3,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "engine_views.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141306ce0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141306ce0_v6 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141306ce0_v6) == 0xC, "Struct_141306ce0_v6 layout");
-}
 
 // Opaque_141306ce0_v5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141306ce0_v5;
@@ -157,10 +149,10 @@ extern "C" void sub_141306ce0(Struct_141306ce0_a1* owner /* src: GUESS (low) */,
                 long long pair[2];
                 pair[0] = 0;
                 pair[1] = 0;
-                Struct_141306ce0_v6* sharedOwner = (Struct_141306ce0_v6*)owner->sharedOwner;
+                CountedObject* sharedOwner = (CountedObject*)owner->sharedOwner;
                 if (sharedOwner) {
                     _InterlockedIncrement((volatile long*)&sharedOwner->refCount);
-                    sharedOwner = (Struct_141306ce0_v6*)owner->sharedOwner;
+                    sharedOwner = (CountedObject*)owner->sharedOwner;
                 }
                 pair[0] = (long long)owner->session;
                 pair[1] = (long long)sharedOwner;

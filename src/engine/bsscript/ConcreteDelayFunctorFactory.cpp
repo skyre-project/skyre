@@ -14,7 +14,6 @@ void ConcreteDelayFunctorFactory::Construct_140a54a00() noexcept {
 }
 
 // sub_140a54c40  name: ConcreteDelayFunctorFactory::~ConcreteDelayFunctorFactory  // src: GUESS (confidence: medium) (writes the vtable of this class and doesn't return this, so a destructor, goes on to the base's)
-// Ctor thunk for ConcreteDelayFunctorFactory<ResetFunctor,18>: set vtable, call sub_1409b29d0(0x12), tail-call sub_1409b28f0.
 void ConcreteDelayFunctorFactory::Construct_140a54c40() noexcept {
     SKD_FN(140a54c40);
     ((delay_functor_factory::Factory<18, SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ResetFunctor_18_vftable>*)this)->~Factory();

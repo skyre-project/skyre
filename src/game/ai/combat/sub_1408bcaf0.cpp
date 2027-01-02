@@ -5,15 +5,6 @@
 #include "types/CombatProjectileAimController.h"
 #include <intrin.h>
 
-namespace {
-// Struct_1408bcaf0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bcaf0_newObj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408bcaf0_newObj) == 0x10, "Struct_1408bcaf0_newObj layout");
-}
-
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" long long sub_1408bcaf0(volatile long** slot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
@@ -22,7 +13,7 @@ extern "C" long long sub_1408bcaf0(volatile long** slot /* src: GUESS (medium) *
     if (oldObj != (volatile long*)newObj) {
         // AddRef the new object before swapping it into the slot
         if (newObj)
-            _InterlockedIncrement((volatile long*)((Struct_1408bcaf0_newObj*)newObj)->refCount);
+            _InterlockedIncrement((volatile long*)&((CombatProjectileAimController*)newObj)->_refCount);
         *slot = (volatile long*)newObj;
         if (oldObj) {
             // Release the old object; the last reference frees it through vtable slot 1

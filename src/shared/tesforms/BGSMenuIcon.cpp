@@ -35,7 +35,6 @@ struct TagScope {
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1403230f0  name: BGSMenuIcon::BGSMenuIcon  // src: FO4_PDB (BGSMenuIcon::BGSMenuIcon, name bridge: our GUESS name, sim 0.81, call graph consistent)
-// sub_1403230f0: BGSMenuIcon-style ctor; base init, member at +0x20, vptr stores, byte +0x1A = 8, returns this.
 BGSMenuIcon* BGSMenuIcon::Construct() {
     SKD_FN(1403230f0);
     // base TESForm init
@@ -50,7 +49,6 @@ BGSMenuIcon* BGSMenuIcon::Construct() {
 }
 
 // sub_140323150  name: BGSMenuIcon::~BGSMenuIcon  // src: FO4_PDB (order: between 1403230f0 and 1403231b0; position, no other candidate close, 2 direct neighbours paired; FO4 size 66, here 78)
-// sub_140323150: BGSMenuIcon-style dtor; sets two vptrs, runs member dtor at +0x20, tail-calls base dtor.
 void BGSMenuIcon::Destruct() {
     SKD_FN(140323150);
     (*(void**)this) = BGSMenuIcon_vftable;

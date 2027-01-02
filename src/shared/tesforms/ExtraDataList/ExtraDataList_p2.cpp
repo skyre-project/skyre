@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with ExtraDataList.cpp.
 #include "mem_context.h"
 #include "types/NiRefObject.h"
+#include "types/TESPackage.h"
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/ExtraDataList.h"
@@ -119,15 +120,6 @@ struct ExtraWeaponAttackSoundT : BSExtraData {
     SoundHandle h;
     ExtraWeaponAttackSoundT(SoundHandle a) : BSExtraData(ExtraWeaponAttackSound_vftable), h(a) {}
 };
-namespace {
-// Struct_1401652a0_keyObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401652a0_keyObj {
-    unsigned char _pad_0[0x50];
-    unsigned char packSched[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESPackage)
-    int duration;                          // 58  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401652a0_keyObj) == 0x5C, "Struct_1401652a0_keyObj layout");
-}
 extern "C" float PackageSchedule_GetPackageStartTime(char* timer);  // 1404a56d0
 struct Entry16 {
     char* key;
@@ -565,9 +557,9 @@ void ExtraDataList::CheckRemoveRunOnceDayPackage(char flag /* src: GUESS (medium
         if (!entry) break;
         bool expired = false;  // src: GUESS (medium) (set only when the entry has a key)
         if (entry->key) {
-            Struct_1401652a0_keyObj* keyObj = (Struct_1401652a0_keyObj*)entry->key;  // src: GUESS (medium)
+            TESPackage* keyObj = (TESPackage*)entry->key;  // src: GUESS (medium)
             // timer at +0x50 plus the int at +0x58 against the 21.0 cutoff
-            expired = PackageSchedule_GetPackageStartTime((char*)&keyObj->packSched) + (float)keyObj->duration >= 21.0f;
+            expired = PackageSchedule_GetPackageStartTime((char*)&keyObj->packSched) + (float)keyObj->packSched.psData.duration >= 21.0f;
         }
         if (entry->flag == flag && !expired) {
             node = node->next;
@@ -718,8 +710,9 @@ void ExtraDataList::FinishLoadGame(char* apLoadGameBuffer /* name src: FO4_PDB *
             if (target == 0) return;
             char* actor = (target->formType == FormType::kActorCharacter) ? ((char*)target) : 0;  // src: GUESS (medium)
             if (actor != 0) {
-                bool setFlag = (listener->interaction != 0 && ExtraSayToTopicInfo_GetTopic((char*)listener) != 0);  // src: GUESS (low)
-                Actor_SayToCallBack((void*)(uintptr_t)target->formID, setFlag);
+                Actor_SayToCallBack(
+                    (void*)(uintptr_t)target->formID,
+                    (bool)((listener->interaction != 0 && ExtraSayToTopicInfo_GetTopic((char*)listener) != 0)));
             }
         }
     }

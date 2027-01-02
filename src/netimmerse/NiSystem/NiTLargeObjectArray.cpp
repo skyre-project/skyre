@@ -1,6 +1,8 @@
 // NiTLargeObjectArray: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiTLargeObjectArray.h
 #include "types/NiRefObject.h"
+#include "types/BSFixedString.h"
+#include "engine_views.h"
 #include "ref_release.h"
 #include "mem_ref_release_array_helpers.h"
 #include <intrin.h>
@@ -19,14 +21,6 @@ namespace {
 // Struct_140eea120_oldArray: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140eea120_oldArray {
     unsigned long long count;  // 00  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_141084eb0_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141084eb0_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -51,12 +45,6 @@ struct Struct_140ee9c10_slot {
 };
 static_assert(sizeof(Struct_140ee9c10_slot) == 0x8, "Struct_140ee9c10_slot layout");
 }
-
-// Opaque_140eea120_emptyRef2: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140eea120_emptyRef2;
-
-// Opaque_140eea120_emptyRef3: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140eea120_emptyRef3;
 
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 // sized operator delete[]
@@ -124,14 +112,6 @@ struct FixedStr {
 };
 }
 namespace {
-// Struct_141084eb0_nonEmpty_e: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141084eb0_nonEmpty_e {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_141084eb0_nonEmpty_e) == 0xC, "Struct_141084eb0_nonEmpty_e layout");
-}
-namespace {
 // Struct_141084eb0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141084eb0_slot {
     long long ref;                    // 00  src: GUESS (low)
@@ -148,15 +128,7 @@ struct Rel_141084eb0 {
             ((void(__fastcall*)(volatile long*))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 };
-__forceinline bool nonEmpty(Struct_141084eb0_nonEmpty_e* e) { return *(const __int64*)e != 0 || e->unk08 != 0; }
-}
-namespace {
-// Struct_141084fb0_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141084fb0_srcRef {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141084fb0_srcRef) == 0xC, "Struct_141084fb0_srcRef layout");
+__forceinline bool nonEmpty(clib::BSTArray<void>* e) { return *(const __int64*)e != 0 || e->capacity != 0; }
 }
 namespace {
 // Struct_141084fb0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -266,7 +238,7 @@ void NiTLargeObjectArray::Resize(unsigned newCap /* src: GUESS (high) */) {
             }
             if (liveVal != emptyVal) {
                 FixedStr emptyFixed;
-                Opaque_140eea120_emptyRef2* emptyRef2 = (Opaque_140eea120_emptyRef2*)BSFixedString_ctor_b0f90(&emptyFixed, nullptr);  // src: GUESS (medium)
+                BSFixedString* emptyRef2 = (BSFixedString*)BSFixedString_ctor_b0f90(&emptyFixed, nullptr);  // src: GUESS (medium)
                 BSFixedString_MoveAssign((char*)this->_data + byteOff, emptyRef2);
                 --this->_size;
             }
@@ -289,7 +261,7 @@ void NiTLargeObjectArray::Resize(unsigned newCap /* src: GUESS (high) */) {
         }
         for (; size < this->_capacity; ++size) {
             FixedStr emptySlot;
-            Opaque_140eea120_emptyRef3* emptyRef3 = (Opaque_140eea120_emptyRef3*)BSFixedString_ctor_b0f90(&emptySlot, nullptr);  // src: GUESS (medium)
+            BSFixedString* emptyRef3 = (BSFixedString*)BSFixedString_ctor_b0f90(&emptySlot, nullptr);  // src: GUESS (medium)
             BSFixedString_MoveAssign(&((unsigned long long*)this->_data)[size], emptyRef3);
         }
     } else {
@@ -309,17 +281,17 @@ unsigned int NiTLargeObjectArray::SetAt(unsigned int index /* src: GUESS (medium
     Struct_141084eb0_slot* slot;  // src: GUESS (medium)
     if (index >= this->_freeIdx) {
         this->_freeIdx = index + 1;
-        if (nonEmpty((Struct_141084eb0_nonEmpty_e*)(__int64*)src))
+        if (nonEmpty(src))
             ++*(int*)&this->_size;
         slot = &((Struct_141084eb0_slot*)this->_data)[index];
     } else {
-        bool srcNonEmpty = nonEmpty((Struct_141084eb0_nonEmpty_e*)(__int64*)src);  // src: GUESS (medium)
+        bool srcNonEmpty = nonEmpty(src);  // src: GUESS (medium)
         slot = &((Struct_141084eb0_slot*)this->_data)[index];
         if (!srcNonEmpty) {
-            if (nonEmpty((Struct_141084eb0_nonEmpty_e*)(__int64*)slot))
+            if (nonEmpty((clib::BSTArray<void>*)(__int64*)slot))
                 --*(int*)&this->_size;
         } else {
-            if (!nonEmpty((Struct_141084eb0_nonEmpty_e*)(__int64*)slot))
+            if (!nonEmpty((clib::BSTArray<void>*)(__int64*)slot))
                 ++*(int*)&this->_size;
         }
     }
@@ -328,7 +300,7 @@ unsigned int NiTLargeObjectArray::SetAt(unsigned int index /* src: GUESS (medium
         Rel_141084eb0 oldRef;  // src: GUESS (medium)
         oldRef.p = (volatile long*)slot->ref;
         if (newRef)
-            _InterlockedIncrement((volatile long*)&((Struct_141084eb0_newRef*)newRef)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)newRef)->refCount)[0]);
         slot->ref = newRef;
     }
     unsigned int srcDword = src->capacity;  // src: GUESS (medium)
@@ -374,7 +346,7 @@ char NiTLargeObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */)
                     Struct_141084fb0_dstEntry* srcEntry = (Struct_141084fb0_dstEntry*)(oldData + off);  // src: GUESS (medium)
                     Struct_141084fb0_dstEntry* dstEntry = (Struct_141084fb0_dstEntry*)((char*)this->_data + off);  // src: GUESS (medium)
                     NiRefObject* dstRef = (NiRefObject*)dstEntry->ref;  // src: GUESS (medium)
-                    Struct_141084fb0_srcRef* srcRef = (Struct_141084fb0_srcRef*)srcEntry->ref;  // src: GUESS (medium)
+                    CountedObject* srcRef = (CountedObject*)srcEntry->ref;  // src: GUESS (medium)
                     if ((char*)dstEntry->ref != (char*)srcRef) {
                         // take a new reference on the source before dropping the old one
                         if (srcRef)

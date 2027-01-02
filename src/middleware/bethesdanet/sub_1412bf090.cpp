@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412bf090: bnet::Mods::SearchPlayerContent request setup and dispatch
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdint.h>
 #include <string.h>
 #include "global_names.h"  // global names
@@ -79,15 +80,6 @@ struct Struct_1412bf090_p {
 static_assert(sizeof(Struct_1412bf090_p) == 0x18, "Struct_1412bf090_p layout");
 }
 
-namespace {
-// Struct_1412bf090_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412bf090_v9 {
-    unsigned char _pad_0[0x38];
-    unsigned long long callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412bf090_v9) == 0x40, "Struct_1412bf090_v9 layout");
-}
-
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void* bnet_Buffer_Close_6ded0(void** self);  // 14126ded0
@@ -132,7 +124,7 @@ struct EHGuard {
 }
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" int64_t sub_1412bf090(uint64_t** owner /* src: GUESS (low) */, const char* object /* src: GUESS (low) */, uint64_t a3, uint64_t limit /* src: GUESS (low) */, Struct_1412bf090_v9* callbackStorage) {
+extern "C" int64_t sub_1412bf090(uint64_t** owner /* src: GUESS (low) */, const char* object /* src: GUESS (low) */, uint64_t a3, uint64_t limit /* src: GUESS (low) */, std__function* callbackStorage) {
     EHGuard eh;
     int64_t result = -1;
 
@@ -308,17 +300,17 @@ extern "C" int64_t sub_1412bf090(uint64_t** owner /* src: GUESS (low) */, const 
                 *block = (uint64_t)vtbl_141ad1848;
                 uint64_t* rdi_ptr = block + 9;
                 rdi_ptr[7] = 0;
-                uint64_t unk38 = callbackStorage->callbackImpl;
+                uint64_t unk38 = (unsigned long long)callbackStorage->impl;
                 if (unk38) {
                     if (unk38 != (uint64_t)callbackStorage) {
                         rdi_ptr[7] = unk38;
-                        callbackStorage->callbackImpl = 0;
+                        callbackStorage->impl = 0;
                     } else {
                         rdi_ptr[7] = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)unk38 + 8))(unk38, rdi_ptr);
-                        uint64_t function = callbackStorage->callbackImpl;
+                        uint64_t function = (unsigned long long)callbackStorage->impl;
                         if (function) {
                             (*(void (**)(uint64_t, bool))(*(uint64_t*)function + 0x20))(function, function != (uint64_t)callbackStorage);
-                            callbackStorage->callbackImpl = 0;
+                            callbackStorage->impl = 0;
                         }
                     }
                 }
@@ -353,10 +345,10 @@ extern "C" int64_t sub_1412bf090(uint64_t** owner /* src: GUESS (low) */, const 
         bnet_SearchParams_Clear(req);
     }
 
-    uint64_t releasedFunction = callbackStorage->callbackImpl;
+    uint64_t releasedFunction = (unsigned long long)callbackStorage->impl;
     if (releasedFunction) {
         (*(void (**)(uint64_t, bool))(*(uint64_t*)releasedFunction + 0x20))(releasedFunction, releasedFunction != (uint64_t)callbackStorage);
-        callbackStorage->callbackImpl = 0;
+        callbackStorage->impl = 0;
     }
     return result;
 }

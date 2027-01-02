@@ -14,7 +14,6 @@ namespace {
 }
 
 // sub_14018c5c0  name: ExtraGroupConstraint::ExtraGroupConstraint  // src: FO4_PDB (order: between 14018c4d0 and 14018d2b0; position, no other candidate close, 1 direct neighbour paired; FO4 size 139, here 150)
-// sub_14018c5c0 -- ExtraGroupConstraint ctor
 ExtraGroupConstraint* ExtraGroupConstraint::Construct(unsigned kind /* src: GUESS (low) */, unsigned* srcId /* src: GUESS (low) */, void* nameA /* src: GUESS (low) */, void* nameB /* src: GUESS (low) */, unsigned* vecA /* src: GUESS (low) */, unsigned* vecB /* src: GUESS (low) */, unsigned minValue /* src: GUESS (low) */, unsigned maxValue /* src: GUESS (low) */) {
     SKD_FN(14018c5c0);
     this->next = 0;
@@ -35,7 +34,7 @@ ExtraGroupConstraint* ExtraGroupConstraint::Construct(unsigned kind /* src: GUES
 }
 
 // sub_14018f310  name: ExtraGroupConstraint::~ExtraGroupConstraint  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraGroupConstraint())
-// BSExtraData scalar deleting destructor (sub_14018f310): member dtors, vtable store, optional free (size 0x48).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraGroupConstraint* ExtraGroupConstraint::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14018f310);
     BSFixedString_Release(&this->attachNodeNameB);

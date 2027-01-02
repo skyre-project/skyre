@@ -53,25 +53,9 @@ struct TmpList {
         }
     }
 };
-namespace {
-// Struct_140184890_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140184890_newNode {
-    unsigned long long reference;           // 00  src: GUESS (medium)
-    unsigned long long next;           // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140184890_newNode) == 0x10, "Struct_140184890_newNode layout");
-}
 // Find-or-insert a value in a singly linked list rooted at list+0x10 under a TLS scope tag (0x61).
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
-namespace {
-// Struct_140184980_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140184980_rhs {
-    unsigned char _pad_0[0x10];
-    unsigned char refs[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraLitWaterRefs)
-};
-static_assert(sizeof(Struct_140184980_rhs) == 0x18, "Struct_140184980_rhs layout");
-}
 // Opaque_140184980_val: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140184980_val;
 namespace {
@@ -89,7 +73,7 @@ struct ListNode {
 // Runs under TLS alloc-tag 0x61.
 void ExtraLitWaterRefs::InitItem(TESForm* ctx /* src: GUESS (medium) */) {
     SKD_FN(140184240);
-    ExtraLitWaterRefs* self /* src: GUESS (high) */ = (ExtraLitWaterRefs*)this;
+    ExtraLitWaterRefs* self /* src: GUESS (high) */ = this;
     AutoMemContext tag(MC_GAME_EXTRADATA);
     SNode* head = (SNode*)&self->refs;  // embedded list head {item, next}  // src: GUESS (high)
     TmpList tmp;  // src: GUESS (medium)
@@ -163,9 +147,9 @@ void ExtraLitWaterRefs::InitItem(TESForm* ctx /* src: GUESS (medium) */) {
 // sub_140184890  name: ExtraLitWaterRefs::AddReference  // src: FO4_PDB (?AddReference@ExtraLitWaterRefs@@QEAAXPEAVTESObjectREFR@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 3.2 above the next one)
 unsigned long long* ExtraLitWaterRefs::AddReference(u64 key /* src: GUESS (medium) */) {
     SKD_FN(140184890);
-    ExtraLitWaterRefs* list /* src: GUESS (medium) */ = (ExtraLitWaterRefs*)this;
+    ExtraLitWaterRefs* list /* src: GUESS (medium) */ = this;
     AutoMemContext ts(MC_GAME_EXTRADATA);
-    Struct_140184890_newNode* head = (Struct_140184890_newNode*)&list->refs;  // src: GUESS (high)
+    clib::BSSimpleList<TESObjectREFR *>* head = &list->refs;  // src: GUESS (high)
     unsigned long long* cur = (unsigned long long*)&list->refs;  // src: GUESS (medium)
     // list == -16 is a sentinel that skips the search and goes straight to insert.
     if ((char*)list == (char*)-16) goto LABEL_4;
@@ -176,20 +160,20 @@ unsigned long long* ExtraLitWaterRefs::AddReference(u64 key /* src: GUESS (mediu
     return cur;  // src: GUESS (low)
 LABEL_4:
     if (key) {
-        if (head->reference) {
+        if ((*(unsigned long long*)&head->item)) {
             unsigned long long* node = (unsigned long long*)MemoryManager::Instance().Allocate(0x10, 0, false);  // src: GUESS (medium)
-            Struct_140184890_newNode* newNode = (Struct_140184890_newNode*)node;  // src: GUESS (medium)
+            clib::BSSimpleList<TESObjectREFR *>* newNode = (clib::BSSimpleList<TESObjectREFR *>*)node;  // src: GUESS (medium)
             if (node) {
-                *node = head->reference;
+                *node = (*(unsigned long long*)&head->item);
                 node[1] = 0;
             } else {
                 newNode = nullptr;
             }
-            cur = (unsigned long long*)head->next;
-            newNode->next = (unsigned long long)cur;
-            head->next = (unsigned long long)newNode;
+            cur = (unsigned long long*)(*(unsigned long long*)&head->next);
+            (*(unsigned long long*)&newNode->next) = (unsigned long long)cur;
+            (*(unsigned long long*)&head->next) = (unsigned long long)newNode;
         }
-        head->reference = key;
+        (*(unsigned long long*)&head->item) = key;
     }
     return cur;  // src: GUESS (low)
 }
@@ -205,7 +189,7 @@ bool ExtraLitWaterRefs::IsNotEqual(BSExtraData* rhs) {
         if (cur->item)
             ++count1;
     }
-    ListNode* list2 = (ListNode*)((Struct_140184980_rhs*)rhs)->refs;
+    ListNode* list2 = (ListNode*)&((ExtraLitWaterRefs*)rhs)->refs;
     for (ListNode* cur = list2; cur; cur = cur->next) {
         if (cur->item)
             ++count2;

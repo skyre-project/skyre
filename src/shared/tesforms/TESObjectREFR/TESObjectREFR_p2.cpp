@@ -3,6 +3,11 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESObjectREFR.cpp.
 #include "mem_context.h"
 #include "types/hkpMotion.h"
+#include "engine_views.h"
+#include "types/BSISoundOutputModel.h"
+#include "types/BSHandleRefObject.h"
+#include "types/BGSSoundOutput.h"
+#include "types/FORM.h"
 #include "ref_release.h"
 #include "types/IMovementQueryPathFollowing.h"
 #include "types/IMovementControllerRegisterInterface.h"
@@ -121,14 +126,6 @@ struct Struct_14086aca0_form_el {
 }
 
 namespace {
-// Struct_140a56910_refHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140a56910_refHolder {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1401e6260_IsUsable_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401e6260_IsUsable_base {
     unsigned char _pad_0[0x110];
@@ -149,52 +146,12 @@ static_assert(sizeof(Struct_1402f3830_owner) == 0xBC, "Struct_1402f3830_owner la
 }
 
 namespace {
-// Struct_1402e6af0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e6af0_node {
-    unsigned char _pad_0[0x20];
-    unsigned char outputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402e6af0_node) == 0x28, "Struct_1402e6af0_node layout");
-}
-
-namespace {
 // Struct_1408ed620_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ed620_controller {
     unsigned char _pad_0[0x48];
     unsigned char goal[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ed620_controller) == 0x50, "Struct_1408ed620_controller layout");
-}
-
-namespace {
-// Struct_140a56910_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a56910_refObj {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140a56910_refObj) == 0x10, "Struct_140a56910_refObj layout");
-}
-
-namespace {
-// Struct_1402df750_outRecord: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402df750_outRecord {
-    unsigned char _pad_0[0xC];
-    unsigned char groupType[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402df750_outRecord) == 0x10, "Struct_1402df750_outRecord layout");
-}
-
-namespace {
-// Struct_1402e02d0_DAT_1431df408: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402e02d0_DAT_1431df408 {
-    unsigned char _pad_0[0x38];
-    void* lastSelectedDialogue;  // 38  src: GUESS (low) (field of MenuTopicManager)
-    unsigned char _pad_40[0x28];
-    int speaker;  // 68  src: GUESS (low) (field of MenuTopicManager)
-    unsigned char _pad_6C[0x4];
-};
-static_assert(sizeof(Struct_1402e02d0_DAT_1431df408) == 0x70, "Struct_1402e02d0_DAT_1431df408 layout");
 }
 
 namespace {
@@ -205,15 +162,6 @@ struct Struct_1402e8520_baseObj {
     unsigned char npcContainer[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e8520_baseObj) == 0x90, "Struct_1402e8520_baseObj layout");
-}
-
-namespace {
-// Struct_140301360_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140301360_p {
-    unsigned char _pad_0[0x70];
-    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
-};
-static_assert(sizeof(Struct_140301360_p) == 0x78, "Struct_140301360_p layout");
 }
 
 namespace {
@@ -272,16 +220,6 @@ static_assert(sizeof(Struct_1402e8520_countData) == 0x18, "Struct_1402e8520_coun
 }
 
 namespace {
-// Struct_1406c7e50_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406c7e50_helper {
-    unsigned char _pad_0[0x8];
-    unsigned char _refCount[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkAttachmentCollisionObject)
-    int heirGain;                          // 28  src: GUESS (low) (field of bhkAttachmentCollisionObject)
-};
-static_assert(sizeof(Struct_1406c7e50_helper) == 0x2C, "Struct_1406c7e50_helper layout");
-}
-
-namespace {
 // Struct_1408ed500_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ed500_record {
     void* vtbl;  // 00  src: GUESS (medium)
@@ -317,17 +255,6 @@ struct Struct_1408ed620_request {
 static_assert(sizeof(Struct_1408ed620_request) == 0x68, "Struct_1408ed620_request layout");
 }
 
-namespace {
-// Struct_140a564c0_believedContainer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a564c0_believedContainer {
-    unsigned char _pad_0[0x14];
-    int believedFormID;  // 14  src: GUESS (low)
-    unsigned char _pad_18[0x8];
-    char* handleRef;                        // 20  src: GUESS (medium)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a564c0_believedContainer) == 0x30, "Struct_140a564c0_believedContainer layout");
-}
 struct BGSSaveLoadGame;
 struct Pathing;
 struct TES;
@@ -362,15 +289,6 @@ struct Opaque_140a56710_eventArg;
 
 // Opaque_140a56910_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a56910_arg;
-
-namespace {
-// Struct_1402e6af0_descriptor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e6af0_descriptor {
-    unsigned char _pad_0[0x14];
-    unsigned int formId;  // 14  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1402e6af0_descriptor) == 0x18, "Struct_1402e6af0_descriptor layout");
-}
 
 namespace {
 // Struct_140869190_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1136,7 +1054,7 @@ void TESObjectREFR::CreateGroupData(FORM* outRecord__p /* src: GUESS (medium) */
     if ((int)request->groupData.flags != objId && !altMatch)
         return;
     *outRecord = *(unsigned int*)g_TESObjectCELL_CreateGroupData_int;
-    *(unsigned long long*)((Struct_1402df750_outRecord*)outRecord)->groupType = 6;
+    *(unsigned long long*)&((FORM*)outRecord)->formID = 6;
     outRecord[1] = 0;
     outRecord[2] = formId;
 }
@@ -1168,7 +1086,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
             CreateRefHandle((unsigned*)&id, this);
             speakerHandle = id;
         }
-        if (MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->speaker == speakerHandle) {
+        if (MenuTopicManager_pInstance[0xb1] && ((MenuTopicManager*)MenuTopicManager_pInstance)->speaker == speakerHandle) {
             if (!MenuTopicManager_pInstance[0xb9]) {
                 MenuTopicManager_pInstance[0xb5] = 1;
                 MenuTopicManager_AdvanceCurrentResponse(MenuTopicManager_pInstance, 0);
@@ -1209,7 +1127,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
         this->SetSayToTopic(0);
         ExtraDataList_RemoveSayToInfoExtra(&this->extraList);
         SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
-        if (!MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->speaker == speakerHandle)
+        if (!MenuTopicManager_pInstance[0xb1] && ((MenuTopicManager*)MenuTopicManager_pInstance)->speaker == speakerHandle)
             MenuTopicManager_SetLastSpeaker(MenuTopicManager_pInstance, 0);
         return;
     }
@@ -1231,8 +1149,8 @@ void TESObjectREFR::UpdateSoundCallBack() {
             return;
     }
 
-    if (((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->lastSelectedDialogue) {
-        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)MenuTopic_GetCurrentResponse(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->lastSelectedDialogue);
+    if (((MenuTopicManager*)MenuTopicManager_pInstance)->lastSelectedDialogue) {
+        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)MenuTopic_GetCurrentResponse(((MenuTopicManager*)MenuTopicManager_pInstance)->lastSelectedDialogue);
         if (soundNode) {
             const char* name = str_Empty_19;
             if (soundNode->response)
@@ -1300,7 +1218,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             this->SetSayToTopicInfo(audioOwner);
             extraRec = (ExtraSayToTopicInfo*)ExtraDataList_GetExtraDataByType(&this->extraList);
         }
-        Struct_1402e6af0_descriptor* descriptor = (Struct_1402e6af0_descriptor*)record->unk30;  // src: GUESS (medium) record's sound descriptor
+        TESForm* descriptor = (TESForm*)record->unk30;  // src: GUESS (medium) record's sound descriptor
         Handle handle2;  // src: GUESS (medium) second sound handle, attached to the 3D node
         // one 16-byte scratch object (rsp+0x40): the first handle, later reused by sub_140ed3e80/sub_140ccb170
         union {
@@ -1308,7 +1226,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             char raw[16];
         } handle1;  // src: GUESS (medium) first sound handle
         if (descriptor) {
-            unsigned formId = descriptor->formId;  // src: GUESS (medium) sound id from descriptor
+            unsigned formId = descriptor->formID;  // src: GUESS (medium) sound id from descriptor
             handle1.h.id = 0xffffffffu;
             handle1.h.flag = 0;
             handle1.h.state = 0;
@@ -1342,16 +1260,16 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
         handle2.state = 0;
         this->StopCurrentDialogue();
         char* fileName = (char*)record->unk18;  // src: GUESS (medium) sound file name
-        Struct_1402e6af0_node* node = (Struct_1402e6af0_node*)BSTHashMap_Find_f2930(topicInfo);  // src: GUESS (low) attachment node
+        BGSSoundOutput* node = (BGSSoundOutput*)BSTHashMap_Find_f2930(topicInfo);  // src: GUESS (low) attachment node
         if (fileName) {
             if (!node)
-                node = (Struct_1402e6af0_node*)BGSDefaultObjectManager_GetDefaultObject(0x93);
+                node = (BGSSoundOutput*)BGSDefaultObjectManager_GetDefaultObject(0x93);
             char pathBuf[264];  // src: GUESS (low)
             char* path = BSResource_PrepareName(pathBuf, 0x104, fileName, str_Sound);  // src: GUESS (medium) "sound\<name>" path
             BSResource_ID_ctor(&handle1, path);
             BSAudioManager_GetSoundHandleByFile(BSAudioManager_GetSingleton_ca610(), &handle2, &handle1, 0x91, 0x80, fileName);
             BSSoundHandle_CloneState(&handle2, 0x40);
-            BSSoundHandle_SetOutputModel(&handle2, node ? &node->outputModel : nullptr);
+            BSSoundHandle_SetOutputModel(&handle2, node ? (unsigned char(*)[8])&static_cast<BSISoundOutputModel&>(*node) : nullptr);
             NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium) 3D object of the reference
             BSSoundHandle_SetObjectToFollow(&handle2, obj3D);
             BSSoundHandle_Play(&handle2);
@@ -1428,11 +1346,7 @@ unsigned int TESObjectREFR::GetInventoryItemCount(char globalSlot /* src: GUESS 
 }
 
 // sub_1402ef830  name: TESObjectREFR::AttachWeapon  // src: FO4_PDB (order: between 1402ef800 and 1402ef9e0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 396, here 398)
-// sub_1402ef830 -- refresh a reference's biped (BSTSmartPointer<BipedAnim>, rc at +0, 0x2778
-//   bytes, dtor sub_140217d30) against its current 3D root: the root comes from the thread-local
-//   override (TLS +0x5f8 ref -> +0x5f0 root) or the ref's loaded data (+0x68 -> +0x68). For the
-//   player both first- and third-person bipeds (vfunc +0x3f0(true/false)) are processed, other refs
-//   use vfunc +0x3f8. Each biped gets sub_14021a4b0(biped, arg, flag); actors then get vfunc +0x700.
+// Attaches the weapon to the reference's biped, both bipeds for the player; then updates an actor's alpha.
 void TESObjectREFR::AttachWeapon(TESObjectWEAP* weapon /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(1402ef830);
     NiAVObject* root;  // src: GUESS (medium)
@@ -1690,8 +1604,7 @@ char TESObjectREFR::Disable() {
 }
 
 // sub_1402f3830  name: TESObjectREFR::GetRefRespawns  // src: FO4_PDB (order: between 1402f3330 and 1402f39f0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 94, here 91)
-// sub_1402f3830 -- predicate on the owner (+0x40): false if sub_1401e6010(this); by owner type byte (+0x1a): 0x1c -> bit1 of the signed byte at
-// +0xb9, 0x2b -> bit3 of the dword at +0x38, otherwise NOT bit30 of this->+0x10.
+// Says whether the reference respawns: never for created forms; containers and NPCs by their own flag.
 unsigned char TESObjectREFR::GetRefRespawns() {
     SKD_FN(1402f3830);
     if (!TESForm_IsCreated(this)) {
@@ -1746,8 +1659,7 @@ TESForm* TESObjectREFR::GetOwner() {
 }
 
 // sub_140300b90  name: TESObjectREFR::GetCalcLevel  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140300b90 -- 16-bit id/level getter: base value from the object resolved by sub_140300ab0 (+0x44, or sub_14028f9e0 when 0; the
-// player singleton's sub_1406797a0 when none/the sentinel); optional jitter via a wrapping 16-bit counter; result never 0.
+// Returns the encounter zone's level, or the player's without one, optionally varied by a counter; never 0.
 unsigned short TESObjectREFR::GetCalcLevel(bool jitter /* src: GUESS (medium) */) {
     SKD_FN(140300b90);
     unsigned short level;  // src: GUESS (medium)
@@ -1768,9 +1680,7 @@ unsigned short TESObjectREFR::GetCalcLevel(bool jitter /* src: GUESS (medium) */
 }
 
 // sub_140301360  name: TESObjectREFR::GetLock  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140301360 -- like sub_140300440's handle path: r = sub_140164480(this+0x70); if null, h = sub_1401644b0(this+0x70),
-// sub_14017ed00(&DAT_14219e55c-id, &ptr) fills a ref-counted ptr, sub_140304ae0(h, &ptr); r = sub_140164480(ptr+0x70) if ptr set;
-// ptr released at scope end. Compile: -EHs.
+// Returns the reference's own lock, else that of the linked door.
 void* TESObjectREFR::GetLock() {
     SKD_FN(140301360);
     REFR_LOCK* result = (REFR_LOCK*)ExtraDataList_GetLock(&this->extraList);  // src: GUESS (medium)
@@ -1781,7 +1691,7 @@ void* TESObjectREFR::GetLock() {
     guard.p = result;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&formId, (char**)&guard.p);
     BSPointerHandle_AssignSmartPointer(handle, &guard.p);
-    if (guard.p) result = (REFR_LOCK*)ExtraDataList_GetLock(((Struct_140301360_p*)guard.p)->extraList);
+    if (guard.p) result = (REFR_LOCK*)ExtraDataList_GetLock(&((TESObjectREFR*)guard.p)->extraList);
     return result;
 }
 
@@ -1966,7 +1876,6 @@ void TESObjectREFR::CastWornEnchantments() {
 }
 
 // sub_14068be20  name: Actor::GetBestFood  // src: GUESS (confidence: high) (returns InventoryChanges::GetBestFood of the actor's inventory; used by the eat procedures)
-// sub_14068be20: sub_1402398b0 on the object returned by sub_140164c20(self+0x70), if non-null.
 void* TESObjectREFR::GetBestFood() {
     SKD_FN(14068be20);
     InventoryChanges* lookup = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (medium)
@@ -1978,11 +1887,7 @@ void* TESObjectREFR::GetBestFood() {
 
 // sub_1406bd530  name: `anonymous namespace'::CalcFallingDamage  // src: LE_MAP (matched by hand, confidence: medium: body, callers; `anonymous namespace'::CalcFallingDamage: computes the damage of a fall from its height and speed by the game settings, none in deep water; OnHardLanding and TakeRagdollFallDamage call it)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_1406bd530 -- float scaling helper: if a>0 and the state value sub_140685c30((TESObjectREFR*)this, f@+0x5c, p@+0x60)
-// is below 0.7, pick one of two tuning triples (a different set for the special global actor
-// DAT_1431df300) and when a exceeds minHeight*b compute powf((a-minHeight*b)*k1, k2), publish it through
-// sub_14038cff0(0x3a, this, &out) (which may rewrite it) and return it; otherwise return 0 / the
-// untouched out value.
+// Returns the fall damage for a fall of the given height, with own settings for the player; 0 in deep water.
 float TESObjectREFR::ComputeExcessScaledValue(float value /* src: GUESS (low) */, float baseValue /* src: GUESS (low) */) {
     SKD_FN(1406bd530);
     float out = 0.0f;  // src: GUESS (medium)
@@ -2036,7 +1941,7 @@ long long TESObjectREFR::RefreshBipedSlotCollision(bool flag /* src: GUESS (medi
                             Rc72 bodyRef((char*)collision->body);  // src: GUESS (medium) keeps body alive during swap
                             collision->SetBody(0);
                             bhkAttachmentCollisionObject* helperMem = (bhkAttachmentCollisionObject*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (medium) raw allocation for new helper
-                            Struct_1406c7e50_helper* helper = (Struct_1406c7e50_helper*)(helperMem ? (char*)sub_14107f900(helperMem) : 0);  // src: GUESS (medium) new 0x48-byte helper
+                            bhkAttachmentCollisionObject* helper = (bhkAttachmentCollisionObject*)(helperMem ? (char*)sub_14107f900(helperMem) : 0);  // src: GUESS (medium) new 0x48-byte helper
                             NiAVObject* sceneObj = collision->sceneObject;  // src: GUESS (medium) owner object
                             NiCollisionObject* oldHelper = sceneObj->collisionObject;  // src: GUESS (medium) previous helper
                             if ((char*)oldHelper != (char*)helper) {
@@ -2049,7 +1954,7 @@ long long TESObjectREFR::RefreshBipedSlotCollision(bool flag /* src: GUESS (medi
                             NiCollisionObject* curHelper = sceneObj->collisionObject;  // src: GUESS (medium) helper after swap
                             if (curHelper && curHelper->sceneObject != sceneObj) ((void (*)(void*, void*))(*(NiCollisionObject_vtbl**)curHelper)->SetSceneGraphObject)(curHelper, sceneObj);
                             ((bhkNiCollisionObject*)helper)->SetBody((bhkSimpleShapePhantom*)bodyRef.p);
-                            helper->heirGain = 0x3f800000;
+                            helper->heirGain = 1.0f;
                         }
                     }
                 }
@@ -2127,7 +2032,7 @@ void TESObjectREFR::SetDirectionVector(float* vec /* src: GUESS (medium) */, boo
     float y = vec[1];  // src: GUESS (medium)
     static_cast<Projectile*>(this)->velocity.y = y;
     float z = vec[2];  // src: GUESS (medium)
-    float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y + z * z)));  // src: GUESS (medium)
+    float len = sqrtf(x * x + y * y + z * z);  // src: GUESS (medium)
     if (accumulate) {
         // Accumulate mode: normalise (zeroing near-zero vectors) and add the length to +0x1c8.
         if (len > 1e-06f) {
@@ -2216,8 +2121,7 @@ float TESObjectREFR::UpdateHeadingTowardTarget(float dt /* src: GUESS (medium) *
 }
 
 // sub_14086a870  name: CombatNavmeshSearchT::IsTargetBehindDirection  // src: GUESS (confidence: medium) (virtual +0x430 yields a 2D direction, then a dot-product sign test of target against self position)
-// sub_14086a870: virtual +0x430 fills a 2D direction (x,y,pad) from a1; true when the direction is non-degenerate and
-// a2 lies behind it, i.e. dot(a2.xy - a1.pos(+0x54,+0x58), dir) < 0.
+// Says whether the point lies behind the direction of movement; false when not moving.
 bool TESObjectREFR::IsTargetBehindDirection(float* target /* src: GUESS (medium) */) {
     SKD_FN(14086a870);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
@@ -2235,7 +2139,7 @@ bool TESObjectREFR::IsTargetBehindDirection(float* target /* src: GUESS (medium)
 }
 
 // sub_14086a950  name: CombatUtilities::IsActorMovingToward  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; CombatUtilities::IsActorMovingToward: true if the actor moves and its velocity points to the given position; the fallback and backoff behaviours ask for it)
-// Predicate: virtual vec query on a1, length^2 > 1e-8 and dot(a2 - a1[0x15..0x16], v) > 0.
+// Says whether the reference is moving, horizontally, towards the point.
 bool TESObjectREFR::IsActorMovingToward(float* target /* src: GUESS (low) */) {
     SKD_FN(14086a950);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
@@ -2439,7 +2343,7 @@ char* TESObjectREFR::Create_1408ed620(Opaque_1408ed620_dest* dest /* src: GUESS 
 }
 
 // sub_1408f29c0  name: CombatAIFormulas::CalcBlockStartDistance  // src: LE_MAP (?CalcBlockStartDistance@CombatAIFormulas@@SAMPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1408f29c0: float blend of sub_1408f1b50/1b70 terms with sub_1408669a0 and sub_140866b20 results
+// Scores a target from the block start distance, both extents and the weapon reach.
 float TESObjectREFR::EvaluateTargetScore(TESObjectREFR* ref /* src: GUESS (low) */) {
     SKD_FN(1408f29c0);
     float baseValue = CombatAIFormulas_CalcDefensiveMult((char*)this);  // src: GUESS (low)
@@ -2453,7 +2357,7 @@ float TESObjectREFR::EvaluateTargetScore(TESObjectREFR* ref /* src: GUESS (low) 
 }
 
 // sub_1408f2a50  name: CombatAIFormulas::CalcBlockStopDistance  // src: LE_MAP (?CalcBlockStopDistance@CombatAIFormulas@@SAMPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1408f2a50: computes float blend of sub_1408f1b50/sub_1408f1b70 result with sub_1408669a0 and sub_140866b20.
+// Scores a target from the block distance, the attacker and target extents and the weapon reach.
 float TESObjectREFR::ScoreCombatTarget(Actor* target /* src: GUESS (low) */) {
     SKD_FN(1408f2a50);
     float score = CombatAIFormulas_CalcDefensiveMult((char*)this);  // src: GUESS (low)
@@ -2470,7 +2374,7 @@ float TESObjectREFR::ScoreCombatTarget(Actor* target /* src: GUESS (low) */) {
 void TESObjectREFR::RemoveFromContainer(TESObjectREFR* self /* src: GUESS (medium) */, bool forceNotify /* src: GUESS (low) */, unsigned extraArg /* src: GUESS (low) */, void* vmObj__p) {
     SKD_FN(140a564c0);
     VObj* vmObj /* src: GUESS (low) */ = (VObj*)vmObj__p;
-    Struct_140a564c0_believedContainer* believedContainer;  // src: GUESS (medium)
+    TESObjectREFR* believedContainer;  // src: GUESS (medium)
     long long believedRef;  // src: GUESS (low)
     int believedFormID;  // src: GUESS (medium)
     const char* believedName;  // src: GUESS (medium)
@@ -2502,7 +2406,7 @@ void TESObjectREFR::RemoveFromContainer(TESObjectREFR* self /* src: GUESS (mediu
     ExtraDataList_GetContainerReferenceHandle(&self->extraList, &listHandle);
     believedSlot[0] = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&listHandle, (char**)&believedSlot[0]);
-    believedContainer = (Struct_140a564c0_believedContainer*)believedSlot[0];
+    believedContainer = (TESObjectREFR*)believedSlot[0];
     if (believedSlot[0] == (long long)this)
         goto LABEL_18;
     if (!believedSlot[0])
@@ -2510,7 +2414,7 @@ void TESObjectREFR::RemoveFromContainer(TESObjectREFR* self /* src: GUESS (mediu
     believedRef = ((long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)believedSlot[0]);
     if (!believedRef || !InventoryChanges_RemoveReference((long long**)believedRef, self, (long long)this, 0)) {
         if ((self->formFlags & 0x20) != 0) {
-            believedFormID = believedContainer->believedFormID;
+            believedFormID = believedContainer->formID;
             believedName = ((TESForm*)believedContainer)->GetFormEditorID();
             crt_sprintf_s_18990(message, 0x400u, "failed to find in believed container '%s' (%08X).", believedName, believedFormID);
             SkyrimScript_LogFormError(self, message, (BSScript__Internal__VirtualMachine*)vmObj, extraArg, 1);
@@ -2543,9 +2447,9 @@ LABEL_17:
     SendUIMessage_SendInventoryUpdateMessage(((char*)this), 0);
 LABEL_18:
     if (believedContainer) {
-        int oldRefCount = _InterlockedExchangeAdd(&((TESObjectREFR*)believedContainer)->_refCount, -1);  // src: GUESS (medium)
+        int oldRefCount = _InterlockedExchangeAdd(&believedContainer->_refCount, -1);  // src: GUESS (medium)
         if (((oldRefCount - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&believedContainer->handleRef)->DeleteThis();
+            ((NiRefObject*)&static_cast<BSHandleRefObject&>(*believedContainer))->DeleteThis();
     }
 }
 
@@ -2695,11 +2599,11 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
     }
     refHolder[0] = refHolder[2];
     if (refHolder[0])
-        _InterlockedIncrement((volatile long*)&((Struct_140a56910_refHolder*)refHolder[0])->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)refHolder[0])->refCount)[0]);
     {
         // Queue the functor for dispatch via SkyrimVM::QueuePostRenderCall.
         bool result = GameVM_pInstance->QueuePostRenderCall(refHolder);  // src: GUESS (medium)
-        Struct_140a56910_refObj* refObj = (Struct_140a56910_refObj*)refHolder[0];  // src: GUESS (low)
+        CountedObject* refObj = (CountedObject*)refHolder[0];  // src: GUESS (low)
         if (refHolder[0] && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
         return result;

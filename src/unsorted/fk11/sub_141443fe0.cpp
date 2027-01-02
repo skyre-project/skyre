@@ -1,18 +1,10 @@
 // name: JSONParser::EmitStringToken  // src: GUESS (confidence: medium) (unescapes \n, \t, \uXXXX sequences from a token span, then stores the result in a parser-owned recor)
 // sub_141443fe0: unescapes a token string into a 512-byte buffer, builds an error record at self+0x23028, and dispatches vfuncs +0x28/+0x30.
 #include "types/Struct_141443fe0.h"
+#include "types/bnet__Request.h"
 #include "types/Struct_141443a50.h"
 #include <stddef.h>
 #include <stdint.h>
-
-namespace {
-// Struct_141443fe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141443fe0_a1 {
-    unsigned char _pad_0[0x23028];
-    char* callback;  // 23028  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141443fe0_a1) == 0x23030, "Struct_141443fe0_a1 layout");
-}
 
 namespace {
 // Struct_141443fe0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -82,7 +74,7 @@ struct Record {
 
 }  // namespace
 
-extern "C" __int64 sub_141443fe0(Struct_141443fe0_a1* client /* src: GUESS (medium) */, Struct_141443fe0* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141443fe0(bnet__Request* client /* src: GUESS (medium) */, Struct_141443fe0* reply /* src: GUESS (medium) */) {
     long long span[3];
     Struct_141443fe0_s* s = (Struct_141443fe0_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 

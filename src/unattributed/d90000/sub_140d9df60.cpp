@@ -15,15 +15,6 @@ static_assert(sizeof(Struct_140d9df60_unkD8) == 0x8, "Struct_140d9df60_unkD8 lay
 }
 
 namespace {
-// Struct_140d9df60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d9df60_self {
-    unsigned char _pad_0[0x58];
-    unsigned char transform[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d9df60_self) == 0x60, "Struct_140d9df60_self layout");
-}
-
-namespace {
 // Struct_140d9df60_settings: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9df60_settings {
     double x;                       // 00  src: GUESS (medium)
@@ -56,14 +47,14 @@ extern "C" float* sub_140d9df60(GFxEditTextCharacter* self /* src: GUESS (medium
         x = *(int*)self->geometryData;
     out[0] = x;
     out[1] = y;
-    GMatrix2D_TransformByInverse(((Struct_140d9df60_self*)self)->transform, adjusted, out);
+    GMatrix2D_TransformByInverse(self->Matrix_1, adjusted, out);
     out[0] = adjusted[0];
     out[1] = adjusted[1];
     float* origin = GFxTextDocView_GetViewRect(self->textDocView);  // src: GUESS (medium)
     float diffY = out[1] - origin[1];  // src: GUESS (medium)
     out[0] = out[0] - origin[0];
     out[1] = diffY;
-    GMatrix2D_Transform(((Struct_140d9df60_self*)self)->transform, adjusted, out);
+    GMatrix2D_Transform(self->Matrix_1, adjusted, out);
     // Undo the x20 scale applied to the inputs above.
     out[0] = adjusted[0] / 20.0f;
     out[1] = adjusted[1] / 20.0f;

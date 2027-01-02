@@ -5,6 +5,7 @@
 // Written from the retail binary (SkyrimSE.exe 1.7.104.0).  Retail quirks kept: the type-7 vertex pair from the
 // pool is never freed, type 3 frees it with a sized delete (also when it is null), the early "first hit only"
 // exit skips the type-4 unlock, the normal stream is indexed with (stride*index)*2 bytes.
+#include <math.h>
 #include "types/NiObject.h"
 #include "types/BSDynamicTriShape.h"
 #include "types/NiRefObject.h"
@@ -159,7 +160,7 @@ static_assert(sizeof(PickRecord) == 0x28, "PickRecord size");
 static_assert(offsetof(PickRecord, normal) == 0x14, "PickRecord normal");
 static_assert(offsetof(PickRecord, t) == 0x20, "PickRecord t");
 
-__forceinline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
+__forceinline float Sqrt(float x) { return sqrtf(x); }
 
 __forceinline float UnpackByte(uint32_t raw, int shift) {
     float f = (float)(int)(uint8_t)(raw >> shift) * 0.0039215689f;

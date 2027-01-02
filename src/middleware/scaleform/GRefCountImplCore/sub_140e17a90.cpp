@@ -1,6 +1,7 @@
 // name: GHashSetBase<GHashNode<GFxResourceId,GPtr<GFxImageResource>>>::Add  // src: GUESS (confidence: medium) (makes the table larger when needed and puts an image into its chained place)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_140e18470.h"
+#include "types/GHashSetBase__TableType.h"
 #include "types/Struct_140e17a90.h"
 
 namespace {
@@ -20,15 +21,6 @@ struct Struct_140e17a90_result {
     long long resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e17a90_result) == 0x10, "Struct_140e17a90_result layout");
-}
-
-namespace {
-// Struct_140e17a90_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e17a90_v12 {
-    unsigned char _pad_0[0x8];
-    long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e17a90_v12) == 0x10, "Struct_140e17a90_v12 layout");
 }
 
 namespace {
@@ -84,7 +76,7 @@ extern "C" long long sub_140e17a90(void** object /* src: GUESS (low) */, long lo
     long long heapAddr;
     long long newCapacity;
     long long slotIndex;
-    Struct_140e17a90_v12* curTab;
+    GHashSetBase__TableType* curTab;
     long long unk10;
     long long freeIndex;
     long long unk18;
@@ -115,7 +107,7 @@ LABEL_6:
     slotIndex = *(long long*)&((Struct_140e18470*)(*object))->resource & hash;
     ++*(long long*)(*object);
     tab = (char*)*object;
-    curTab = (Struct_140e17a90_v12*)tab;
+    curTab = (GHashSetBase__TableType*)tab;
     unk10 = ((Struct_140e17a90_tab_el*)tab)[slotIndex].nextInChain;
     e14 = (Struct_140e17a90_e14*)&((Struct_140e17a90_tab_el*)tab)[slotIndex];
     if (unk10 == -2) {
@@ -131,7 +123,7 @@ LABEL_6:
     } else {
         freeIndex = slotIndex;
         do {
-            freeIndex = curTab->sizeMask & (freeIndex + 1);
+            freeIndex = curTab->SizeMask & (freeIndex + 1);
         } while (((Struct_140e17a90_tab_el*)curTab)[freeIndex].nextInChain != -2);
         e19 = (Struct_140e17a90_e19*)&((Struct_140e17a90_tab_el*)curTab)[freeIndex];
         unk18 = e14->slotIndex;

@@ -3,6 +3,9 @@
 // matrix, asks sub_140c93a60 for the closest point, and if within range optionally refines through the shape's
 // vfunc +0x80 before reporting the contact through a4's vfunc +8.
 #include "types/hkpCdPointCollector.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkpConvexShape.h"
+#include "types/hkMonitorStream__TimerCommand.h"
 #include "types/hkpClosestCdPointCollector.h"
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBody.h"
@@ -19,15 +22,6 @@ struct Struct_140c833e0_mat {
     unsigned char translation[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c833e0_mat) == 0x38, "Struct_140c833e0_mat layout");
-}
-
-namespace {
-// Struct_140c833e0_v48: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c833e0_v48 {
-    unsigned char _pad_0[0x20];
-    float radius;  // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c833e0_v48) == 0x24, "Struct_140c833e0_v48 layout");
 }
 
 namespace {
@@ -51,28 +45,6 @@ static_assert(sizeof(Struct_140c833e0_A) == 0x38, "Struct_140c833e0_A layout");
 }
 
 namespace {
-// Struct_140c833e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c833e0_cur {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c833e0_cur) == 0x18, "Struct_140c833e0_cur layout");
-}
-
-namespace {
-// Struct_140c833e0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c833e0_cur2 {
-    char* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c833e0_cur2) == 0x18, "Struct_140c833e0_cur2 layout");
-}
-
-namespace {
 // Struct_140c833e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c833e0_a1 {
     long long unk00;  // 00
@@ -90,28 +62,6 @@ struct Struct_140c833e0_a2 {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140c833e0_a2) == 0x18, "Struct_140c833e0_a2 layout");
-}
-
-namespace {
-// Struct_140c833e0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c833e0_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c833e0_tls) == 0x20, "Struct_140c833e0_tls layout");
-}
-
-namespace {
-// Struct_140c833e0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c833e0_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c833e0_tls2) == 0x20, "Struct_140c833e0_tls2 layout");
 }
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
@@ -138,13 +88,13 @@ struct Loc {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c833e0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpClosestCdPointCollector* collector /* src: GUESS (medium) */) {
-    Struct_140c833e0_tls* tls = (Struct_140c833e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c833e0_cur* cur = (Struct_140c833e0_cur*)tls->current;
-    if ((unsigned long long)cur < tls->end) {
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((unsigned long long)cur < ((unsigned long long)tls->capacityMinusPadding)) {
         cur->name = "TtSphereTri";
         unsigned long long t = __rdtsc();
-        cur->timestamp = t;
-        tls->current = (unsigned long long)&cur->next;
+        cur->timeStamp = t;
+        tls->end = (char *)(unsigned long long)&cur->next;
     }
     Struct_140c833e0_A* A = (Struct_140c833e0_A*)bodyB->shape;
     __m128 cache[1];
@@ -167,7 +117,7 @@ extern "C" void* sub_140c833e0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
     hkpCollideTriangleUtil_closestPointTriangle(&motionA->translation, &o, cache, pts, &loc.v46);
     float rA = A->radius;
     float distOut = ((float*)&pts[1])[0];
-    float reach = rA + ((Struct_140c833e0_v48*)loc.v48)->radius;
+    float reach = rA + ((hkpConvexShape*)loc.v48)->radius;
     if (distOut < reach + input->tolerance) {
         bool zero = input->weldClosestPoints == 0;
         float d = rA - distOut;
@@ -199,13 +149,13 @@ extern "C" void* sub_140c833e0(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
             ((hkpCdPointCollector*)collector)->addCdPoint(&o);
         }
     }
-    Struct_140c833e0_tls2* tls2 = (Struct_140c833e0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c833e0_cur2* cur2 = (Struct_140c833e0_cur2*)tls2->current;
-    if ((unsigned long long)cur2 < tls2->end) {
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((unsigned long long)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
         cur2->name = str_Et;
         unsigned long long t2 = __rdtsc();
-        cur2->timestamp = t2;
-        tls2->current = (unsigned long long)&cur2->next;
+        cur2->timeStamp = t2;
+        tls2->end = (char *)(unsigned long long)&cur2->next;
     }
     return tls2;
 }

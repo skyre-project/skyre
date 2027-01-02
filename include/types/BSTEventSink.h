@@ -83,7 +83,7 @@ struct BSTEventSink {
     SKD_METHOD BSTEventSink* DeletingDtor_14066de00(unsigned int flags /* src: GUESS (high) (bit 0 gates the sized delete) */); // sub_14066de00
     SKD_METHOD BSTEventSink* DeletingDtor_14066def0(unsigned int flags /* src: GUESS (medium) */); // sub_14066def0
     SKD_METHOD BSTEventSink* DeletingDtor_14066df70(unsigned int flags /* src: GUESS (high) */); // sub_14066df70
-    SKD_METHOD BSTEventSink* DeletingDtor_14066e040(bool freeSelf /* src: GUESS (high) */); // sub_14066e040
+    SKD_METHOD BSTEventSink* DeletingDtor_14066e040(unsigned int flags /* src: GUESS (high) */); // sub_14066e040
     SKD_METHOD BSTEventSink* DeletingDtor_14066e0d0(unsigned int freeMemory /* src: GUESS (medium) */); // sub_14066e0d0
     SKD_METHOD BSTEventSink* scalar_dtor(char flags /* src: GUESS (medium) */); // sub_14066e160
     SKD_METHOD BSTEventSink* DeletingDtor_14066e1e0(unsigned int flags /* src: GUESS (medium) */); // sub_14066e1e0

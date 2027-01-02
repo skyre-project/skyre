@@ -1,5 +1,6 @@
 // name: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::getPenetrations  // src: LE_MAP (?getPenetrations@?$hkpSymmetricAgentLinearCast@VhkpCapsuleTriangleAgent@@@@UAEXABVhkpCdBody@@0ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z, matched by vtable slot 0x3 of ?$hkpSymmetricAgentLinearCast@VhkpCapsuleTriangleAgent@@; was: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::getPenetrations (src: FNV_XBOX_PDB))
 #include "types/hkpCollisionInput.h"
+#include "types/hkpCapsuleTriangleAgent.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include "types/hkpCdBody.h"
 #include <stddef.h>
@@ -16,8 +17,7 @@ struct Ctx {
 };
 }
 
-struct Opaque_140c86000_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c86000(Opaque_140c86000_a1* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector) {
+extern "C" void* sub_140c86000(hkpCapsuleTriangleAgent* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector) {
     Ctx c;
     c.flag = 0;
     c.vt = hkpSymmetricAgentFlipBodyCollector_vftable;

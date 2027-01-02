@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructs sub_1412a4010: initiates bnet::Account::ResumeLogin or reports failure via std::function.
 #include "types/MemoryManager.h"
+#include "types/std__function.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -13,15 +14,6 @@ struct Struct_1412a4010_a2 {
     void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a4010_a2) == 0x40, "Struct_1412a4010_a2 layout");
-}
-
-namespace {
-// Struct_1412a4010_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412a4010_v4 {
-    unsigned char _pad_0[0x38];
-    void* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1412a4010_v4) == 0x40, "Struct_1412a4010_v4 layout");
 }
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -66,7 +58,7 @@ struct CallbackObj {
 }  // namespace
 
 extern "C" uint64_t sub_1412a4010(uint64_t* request /* src: GUESS (medium) */, Struct_1412a4010_a2* callback /* src: GUESS (medium) */) {
-    Struct_1412a4010_v4* object = (Struct_1412a4010_v4*)callback;
+    std__function* object = (std__function*)callback;
     uint64_t id = ~0ULL;
     if (*request && *(uint8_t*)(*request + 0xA)) {
         const char* v6 = (const char*)(request + 2);
@@ -115,11 +107,11 @@ extern "C" uint64_t sub_1412a4010(uint64_t* request /* src: GUESS (medium) */, S
             }
         }
     }
-    void* function = object->function;
+    void* function = object->impl;
     if (function) {
         bool not_self = (function != (void*)object);
         (*(void (**)(void*, bool))(*(uint64_t*)function + 0x20))(function, not_self);
-        object->function = 0;
+        object->impl = 0;
     }
     return id;
 }

@@ -1,6 +1,8 @@
 // BGSHazard: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSHazard.h
 #include "types/MemoryManager.h"
+#include "engine_views.h"
+#include "types/BGSPreloadable.h"
 #include "polymorphic_object.h"
 #include "types/Struct_140262530.h"
 #include "skd_ints.h"
@@ -18,25 +20,6 @@
 #include "types/Struct_140261400.h"
 #include "types/BGSImpactDataSet.h"
 #include "second_base.h"
-
-namespace {
-// Struct_140262530_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140262530_child {
-    unsigned char _pad_0[0x20];
-    unsigned char modelComponent[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140262530_child) == 0x28, "Struct_140262530_child layout");
-}
-
-namespace {
-// Struct_140262530_oldCache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140262530_oldCache {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140262530_oldCache) == 0x10, "Struct_140262530_oldCache layout");
-}
 
 namespace {
 // Struct_140262010_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -119,15 +102,6 @@ struct Rec {
 }
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-namespace {
-// Struct_1402624f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402624f0_self {
-    unsigned char _pad_0[0x40];
-    unsigned char model[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char modelName[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402624f0_self) == 0x50, "Struct_1402624f0_self layout");
-}
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 // sub_140261f30  name: BGSHazard::~BGSHazard  // src: LE_MAP (??1BGSHazard@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140261f30: BGSHazard-style ctor; sets vtables at +0/+0x30/+0x40/+0x30, calls init helpers, tail-jumps to sub_140276980.
@@ -301,7 +275,7 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
             } else {
                 cache = 0;
             }
-            Struct_140262530_oldCache* oldCache = (Struct_140262530_oldCache*)ctx->queuedHandles;  // src: GUESS (medium)
+            CountedObject* oldCache = (CountedObject*)ctx->queuedHandles;  // src: GUESS (medium)
             if ((char*)cache != (char*)oldCache) {
                 if (cache)
                     _InterlockedIncrement((volatile long*)&cache->refCount);
@@ -312,9 +286,9 @@ long long BGSHazard::QueueModelsImpl(Struct_140262530* ctx /* src: GUESS (low) *
         }
         TESModelDB_TESQueuedHandles_AddRequest(ctx->queuedHandles, sub, &rec);
     }
-    Struct_140262530_child* child = (Struct_140262530_child*)self->data.impactDataSet;  // src: GUESS (medium)
+    BGSImpactDataSet* child = self->data.impactDataSet;  // src: GUESS (medium)
     if (child) {
-        char* childObj = (char*)&child->modelComponent;  // src: GUESS (medium)
+        char* childObj = (char*)&static_cast<BGSPreloadable&>(*child);  // src: GUESS (medium)
         typedef long long (*Fn)(char*, char*, unsigned, void*, unsigned long long, char*, unsigned long long, int);
         Fn fn = (Fn)(*(void**)(*(char**)childObj + 0x20));  // src: GUESS (medium)
         return fn(childObj, (char*)ctx, flags, extra, 0xFFFFFFFFFFFFFFFEull, cacheRef, *(unsigned long long*)&rec, rec.c);
@@ -345,10 +319,9 @@ BGSHazard* BGSHazard::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium
 // sub_1402624f0: if sub_140eb1380(this+0x48) is nonzero, call vfunc[4] on this+0x40 and tail-return sub_14025f240 of the result; else return the first result.
 long long BGSHazard::TestHavokLayer() {
     SKD_FN(1402624f0);
-    Struct_1402624f0_self* self /* src: GUESS (high) */ = (Struct_1402624f0_self*)this;
-    long long nameLength = BSFixedString_length((char* const*)&self->modelName);  // src: GUESS (medium)
+    long long nameLength = BSFixedString_length(&this->model.data);  // src: GUESS (medium)
     if ((int)nameLength) {
-        char* nameOwner = (char*)&self->model;  // src: GUESS (low)
+        char* nameOwner = (char*)&static_cast<TESModel&>(*this);  // src: GUESS (low)
         BGSDebris* vfResult = (BGSDebris*)((*(long long (**)(void*))(*(char**)nameOwner + 0x20))(nameOwner));  // src: GUESS (medium)
         return vfResult->Load3D();
     }
@@ -359,7 +332,7 @@ long long BGSHazard::TestHavokLayer() {
 long long BGSHazard::GetDecalTextureSet(unsigned key /* src: GUESS (low) */) {
     SKD_FN(1402624a0);
     BGSHazard* self /* src: GUESS (medium) */ = (BGSHazard*)this;
-    BGSImpactDataSet* table = (BGSImpactDataSet*)self->data.impactDataSet;  // src: GUESS (medium)
+    BGSImpactDataSet* table = self->data.impactDataSet;  // src: GUESS (medium)
     Struct_140261400* entry;  // src: GUESS (medium)
     if (table && (entry = (Struct_140261400*)table->GetImpactData(key)) != 0)
         return (long long)entry->decalTextureSet;

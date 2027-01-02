@@ -126,7 +126,7 @@ long long BShkbHkxDB__DBData::PlatformLoad_c4590(long long* srcHandle /* src: GU
 }
 
 // sub_140bc6cd0  name: BShkbHkxDB::DBData::~DBData  // src: GUESS (confidence: high) (calls the inlined destructor resets vtable, runs sub_140c3c300, then frees self when flags bit 1 is )
-// sub_140bc6cd0: BShkbHkxDB::DBData scalar deleting destructor
+// sub_140bc6cd0: Destroys the object; the caller's flag says whether its memory is freed too.
 BShkbHkxDB__DBData* BShkbHkxDB__DBData::Destruct_140bc6cd0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140bc6cd0);
     DBData* self /* src: GUESS (high) */ = (DBData*)this;

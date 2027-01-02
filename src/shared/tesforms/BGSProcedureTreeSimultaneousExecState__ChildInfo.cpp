@@ -6,6 +6,7 @@
 #include <windows.h>
 #include "types/BGSSaveGameBuffer.h"
 #include <stdint.h>
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 // Opaque_14048c090_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14048c090_arg;
@@ -16,8 +17,9 @@ struct Struct_14048c090_singleton {
     int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x1800];
-    void* bucketTable;  // 1820  src: GUESS (low)
+    unsigned char _pad_20[0x17D8];      // 20
+    unsigned char _pad_17F8[0x28];
+    void* entries;                     // 1820
 };
 static_assert(sizeof(Struct_14048c090_singleton) == 0x1828, "Struct_14048c090_singleton layout");
 }
@@ -70,7 +72,7 @@ void BGSProcedureTreeSimultaneousExecState__ChildInfo::LoadGame(BGSLoadGameBuffe
     buf->LoadStringA_140637c30(&keyGuard.key);
     singleton = (Struct_14048c090_singleton*)BGSProcedureTreeExecStateFactory_QInstance();
     BSCRC32_CRC_8Bytes(&hash, keyGuard.key);
-    bucketTable = (char*)singleton->bucketTable;
+    bucketTable = (char*)singleton->entries;
     if (bucketTable) {
         unsigned long long idx = hash & (unsigned)(singleton->bucketCount - 1);  // src: GUESS (medium)
         entry = (Struct_14048c090_entry*)(bucketTable + 0x18 * idx);

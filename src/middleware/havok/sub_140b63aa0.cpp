@@ -1,6 +1,7 @@
 // name: hkpConstraintInstance::getPivotsInWorld  // src: HAVOK_SDK (between matched neighbours of the same object 0.985; the same declaration in the 2010.2.0-r1 x86 libraries; declared void hkpConstraintInstance::getPivotsInWorld(hkVector4 &,hkVector4 &)const)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b63aa0: fetch two __m128 values via sub_140b88300/sub_140b883d0, then call sub_140aa71c0 for a2 and a3.
+// compiler: Visual C++ 2015 (the original was built with it, docs/compilers.md)
 #include "types/hkpConstraintInstance.h"
 #include "types/_hk.h"
 #include <intrin.h>

@@ -2,15 +2,9 @@
 // Layout: types/BSPathingLocation.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSPathingLocation.cpp.
 #include "types/BSPathingLocation.h"
+#include "engine_views.h"
+#include "types/_nested.h"
 #include "field_vcall_array_lock_bit_helpers.h"
-namespace {
-// Struct_1411b83e0_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b83e0_newRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1411b83e0_newRef) == 0x10, "Struct_1411b83e0_newRef layout");
-}
 namespace {
 // Struct_1411b83e0_aspCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b83e0_aspCell {
@@ -22,17 +16,6 @@ static_assert(sizeof(Struct_1411b83e0_aspCell) == 0x8, "Struct_1411b83e0_aspCell
 struct Opaque_1411b83e0_firstEntry;
 // Opaque_1411b83e0_newRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b83e0_newRef;
-namespace {
-// Struct_1411b83e0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b83e0_holder {
-    void* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    int count;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1411b83e0_holder) == 0x18, "Struct_1411b83e0_holder layout");
-}
-
 // sub_1411b83e0  name: BSPathingLocation::SetupData  // src: FO4_PDB (BSPathingLocation::SetupData, Diaphora partial match (Same rare MD Index, ratio 0.980), agrees with candidate rank 1)
 // sub_1411b83e0 -- (dst, srcVec3, pRef): copy a 3-float vector into dst[0..2], clear flag byte +0x2a, assign the
 // ref-counted pointer *pRef into dst+0x20 (add-ref new / release old). Then normalise the link fields: if +0x10 is set
@@ -50,7 +33,7 @@ void BSPathingLocation::SetupData(unsigned* arLocation /* name src: FO4_PDB */, 
     void* oldRef = (*(void**)&((BSPathingLocation*)dstRecord)->pathingCell);  // src: GUESS (medium)
     if (newRef != oldRef) {
         // add-ref the new object before releasing the old one
-        if (newRef) _InterlockedIncrement((volatile long*)((Struct_1411b83e0_newRef*)newRef)->refCount);
+        if (newRef) _InterlockedIncrement((volatile long*)&((CountedObject*)newRef)->refCount);
         (*(void**)&((BSPathingLocation*)dstRecord)->pathingCell) = newRef;
         RelNi(oldRef);
     }
@@ -60,10 +43,10 @@ void BSPathingLocation::SetupData(unsigned* arLocation /* name src: FO4_PDB */, 
         (*(long long*)&((BSPathingLocation*)dstRecord)->navMeshes) = 0;
         return;
     }
-    Struct_1411b83e0_holder* holder = (Struct_1411b83e0_holder*)((void**)(*(long long*)&((BSPathingLocation*)dstRecord)->navMeshes));  // src: GUESS (medium)
-    if (holder != 0 && holder->count == 1) {
+    clib::BSTArray<void>* holder = ((BSPathingLocation*)dstRecord)->navMeshes;  // src: GUESS (medium)
+    if (holder != 0 && holder->size == 1) {
         ((BSPathingLocation*)dstRecord)->flags |= 1;
-        Opaque_1411b83e0_firstEntry* firstEntry = (Opaque_1411b83e0_firstEntry*)*(void**)holder->entries;  // src: GUESS (low)
+        Opaque_1411b83e0_firstEntry* firstEntry = (Opaque_1411b83e0_firstEntry*)*(void**)holder->data;  // src: GUESS (low)
         ((BSPathingLocation*)dstRecord)->triangle = 0xffff;
         *(void**)&(*(long long*)&((BSPathingLocation*)dstRecord)->navMesh) = firstEntry;
         (*(long long*)&((BSPathingLocation*)dstRecord)->navMeshes) = 0;

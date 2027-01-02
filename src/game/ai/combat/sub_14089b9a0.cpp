@@ -23,8 +23,6 @@ struct Struct_CleanupGuard_ref0 {
 };
 }
 
-// Opaque_14089b9a0_raw: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14089b9a0_raw;
 // sub_14089b9a0: lazily init static slot, allocate 0x1A0-byte CombatPathBuilder, construct it with two refs held.
 struct CombatPathBuilderStandard;
 extern "C" char DAT_14195c8b0[];
@@ -57,7 +55,7 @@ struct CleanupGuard {
 extern "C" CombatPathBuilderT* sub_14089b9a0(CombatPathingRequestGeneric* owner /* src: GUESS (medium) */, volatile int** arspSolution /* name src: FO4_PDB */) {  // src: GUESS (confidence: medium) (read off the code: owner -> CombatPathingRequestGeneric)
     CleanupGuard g;
     void** result;  // src: GUESS (medium)
-    Opaque_14089b9a0_raw* raw = (Opaque_14089b9a0_raw*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
+    CombatPathBuilderStandard* raw = (CombatPathBuilderStandard*)MemoryManager::Instance().Allocate(0x1A0, 0, false);  // src: GUESS (medium)
     result = (void**)raw;
     if (raw) {
         g.ref0 = (char*)owner;
@@ -67,7 +65,7 @@ extern "C" CombatPathBuilderT* sub_14089b9a0(CombatPathingRequestGeneric* owner 
         if (owner)
             _InterlockedIncrement((volatile long*)&owner->_refCount);
         g.heldMask = 3;
-        ((CombatPathBuilderStandard*)raw)->Construct(&g.ref1, (volatile long**)arspSolution);
+        raw->Construct(&g.ref1, (volatile long**)arspSolution);
         *result = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyFlank_CombatPathi_vftable;
     } else {
         result = nullptr;

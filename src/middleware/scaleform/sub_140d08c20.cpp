@@ -5,6 +5,8 @@
 // the rest; frees the spare pages (+0x38), drops the movie-name block (+0x50) and log (+0x48), clears the hash table
 // (+0x10) and tail-calls the base reset sub_140cf3100.
 #include "types/GASStringManager__StringNodePage.h"
+#include "types/GASStringNode.h"
+#include "types/GFxLog.h"
 #include "types/GString__DataDesc.h"
 #include "types/GASStringManager__TextPage.h"
 #include "types/Struct_140d08c20.h"
@@ -19,35 +21,6 @@ struct Struct_140d08c20_t {
     unsigned char _pad_0[0x10];
     long long nextIndex;  // 10  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_140d08c20_log: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d08c20_log {
-    unsigned char _pad_0[0x18];
-    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d08c20_log) == 0x20, "Struct_140d08c20_log layout");
-}
-
-namespace {
-// Struct_140d08c20_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_140d08c20_rbx {
-    unsigned char _pad_0[0x14];
-    unsigned int hashFlags;                 // 14  src: GUESS (medium)
-    unsigned int length;                 // 18  src: GUESS (medium)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140d08c20_rbx) == 0x20, "Struct_140d08c20_rbx layout");
-}
-
-namespace {
-// Struct_140d08c20_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d08c20_unk48 {
-    unsigned char _pad_0[0x18];
-    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140d08c20_unk48) == 0x20, "Struct_140d08c20_unk48 layout");
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -75,7 +48,7 @@ extern "C" void sub_140d08c20(GASStringManager* stringMgr /* src: GUESS (high) *
 
     unsigned int i = 0;
     for (GASStringManager__StringNodePage* page = stringMgr->pStringNodePages; page; page = stringMgr->pStringNodePages) {
-        Struct_140d08c20_rbx* rbx = (Struct_140d08c20_rbx*)&page->Nodes;
+        GASStringNode* rbx = (GASStringNode*)&page->Nodes;
         *(void**)&stringMgr->pStringNodePages = (char*)page->pNext;
         char* rbp = (char*)&page->Nodes;
         long long n = 0x3f;
@@ -87,9 +60,9 @@ extern "C" void sub_140d08c20(GASStringManager* stringMgr /* src: GUESS (high) *
                     Scaleform_StringBuffer_AppendString(buf, "'", -1);
                 }
                 ++i;
-                if ((rbx->hashFlags & 0x40000000) == 0) {
+                if ((rbx->HashFlags & 0x40000000) == 0) {
                     void** blk = *(void***)rbx;
-                    if (rbx->length >= 0x10) {
+                    if (rbx->Size >= 0x10) {
                         HFree(blk);
                     } else {
                         *blk = stringMgr->pFreeTextBuffers;
@@ -112,13 +85,13 @@ extern "C" void sub_140d08c20(GASStringManager* stringMgr /* src: GUESS (high) *
     }
 
     if (i) {
-        Struct_140d08c20_log* log = (Struct_140d08c20_log*)stringMgr->pLog;
+        GFxLog* log = stringMgr->pLog;
         if (log) {
-            GFxLogBase_GFxLog_LogScriptError((__int64)&log->logBase, "ActionScript Memory leaks in movie '%s', including %d string nodes\n",
+            GFxLogBase_GFxLog_LogScriptError((__int64)&log->__vftable_GFxLogBase, "ActionScript Memory leaks in movie '%s', including %d string nodes\n",
                                              ((GString__DataDesc*)(stringMgr->FileName & ~3ULL))->Data, i);
             const char* content = str_Empty_19;
             if (buf[0]) content = (const char*)buf[0];
-            GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d08c20_unk48*)stringMgr->pLog)->logBase, "Leaked string content: %s\n", content);
+            GFxLogBase_GFxLog_LogScriptError((__int64)&stringMgr->pLog->__vftable_GFxLogBase, "Leaked string content: %s\n", content);
         }
     }
     sub_140cfd1d0((char*)buf);

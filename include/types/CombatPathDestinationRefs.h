@@ -16,7 +16,7 @@ struct CombatPathDestinationRefs {
     unsigned char unk20[0x4];           // 20  src: SHAPE (its address only)
     float unk24;                        // 24
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (its address only)
+    void* destinationRefs;                    // 30  src: GUESS (confidence: low) (the name its methods used for it)
     SKD_METHOD char* SetupRequest(CombatPathT* owner /* src: GUESS (low) */); // sub_1408dc250
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408dc6a0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408dc7e0

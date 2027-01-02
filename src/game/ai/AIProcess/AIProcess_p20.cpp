@@ -3,6 +3,7 @@
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with AIProcess.cpp.
 #include "mem_context.h"
 #include "types/ProcessLists.h"
+#include "types/BSHandleRefObject.h"
 #include "types/GuardActorPackageData.h"
 #include "types/DetectionState.h"
 #include "ref_handle.h"
@@ -76,15 +77,6 @@ static_assert(sizeof(Struct_1406ff780_arrData) == 0x10, "Struct_1406ff780_arrDat
 }
 
 namespace {
-// Struct_14070a780_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14070a780_targetRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14070a780_targetRef) == 0x28, "Struct_14070a780_targetRef layout");
-}
-
-namespace {
 // Struct_1406ff780_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ff780_data_el {
     unsigned char entry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -96,9 +88,6 @@ static_assert(sizeof(Struct_1406ff780_data_el) == 0x10, "Struct_1406ff780_data_e
 struct ProcessLists;
 // Opaque_1406f45c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f45c0_ctx;
-
-// Opaque_14070a780_actionRef: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14070a780_actionRef;
 
 // Opaque_140716530_otherRef: an object the code only passes on; src: SHAPE (class not known)
 
@@ -345,10 +334,10 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
     unsigned char result = 1;  // src: GUESS (high)
     if (clearState) this->high->isDoingSayTo = 1;
     unsigned actorTargetHandle = actor->dialogueItemTarget;  // src: GUESS (medium)
-    Struct_14070a780_targetRef* targetRef = 0;  // src: GUESS (low)
+    Actor* targetRef = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorTargetHandle, (char**)&targetRef);
     if (clearState) this->high->processGreetSayTo = 1;
-    Opaque_14070a780_actionRef* currentAction = 0;  // src: GUESS (medium)
+    DialogueItem* currentAction = 0;  // src: GUESS (medium)
     if (!targetRef) BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->high->refHandle, (char**)&targetRef);
     if ((char*)targetRef == (char*)(g_pPlayer)) (*(unsigned char*)&(g_pPlayer)->playerFlags.greetingPlayer) |= 0x40;
 
@@ -411,11 +400,11 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
             char* action = 0;  // src: GUESS (medium)
             bool haveAction = false;  // src: GUESS (medium)
             if (package) {
-                action = (char*)package->CreateDialogueItem(actor, (Actor*)targetRef, targetData, 0, 0);
+                action = (char*)package->CreateDialogueItem(actor, targetRef, targetData, 0, 0);
                 if (action) {
                     _InterlockedIncrement((volatile long*)action);
                     _InterlockedIncrement((volatile long*)action);
-                    currentAction = (Opaque_14070a780_actionRef*)action;
+                    currentAction = (DialogueItem*)action;
                     action_release(action);
                     DialogueItem_FirstResponse(action);
                     haveAction = true;
@@ -424,14 +413,14 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
                 action = (char*)this->high->greetTopic;
                 if (action) {
                     _InterlockedIncrement((volatile long*)action);
-                    currentAction = (Opaque_14070a780_actionRef*)action;
+                    currentAction = (DialogueItem*)action;
                     haveAction = true;
                 }
             }
             if (haveAction && currentAction) {
-                Opaque_14070a780_actionRef* actionRef = currentAction;  // src: GUESS (low)
+                DialogueItem* actionRef = currentAction;  // src: GUESS (low)
                 _InterlockedIncrement((volatile long*)currentAction);
-                this->ProcessResponse((Opaque_14070abf0_ptrArg__p*)&actionRef, actor, (Actor*)targetRef, forceFlag != 0);
+                this->ProcessResponse((Opaque_14070abf0_ptrArg__p*)&actionRef, actor, targetRef, forceFlag != 0);
             } else {
                 result = 0;
                 if (clearState) {
@@ -460,7 +449,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
     }
     if (currentAction) action_release((char*)currentAction);
     if (targetRef) {
-        NiRefObject* refCountBase = (NiRefObject*)&targetRef->handleRefObject;  // src: GUESS (low)
+        NiRefObject* refCountBase = (NiRefObject*)&static_cast<BSHandleRefObject&>(*targetRef);  // src: GUESS (low)
         if (((_InterlockedExchangeAdd((volatile long*)&refCountBase->_refCount, -1) - 1) & 0x3ff) == 0)
             refCountBase->DeleteThis();
     }

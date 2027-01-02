@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1411b8fe0_posA) == 0x10, "Struct_1411b8fe0_posA layo
 extern "C" char DAT_14193fa40[];
 
 // sub_1411c53c0  name: FindTriangleForLocationWaterFilter::`scalar deleting destructor'  // src: FO4_PDB (FindTriangleForLocationWaterFilter::`scalar deleting destructor', vtable sim 0.73)
-// FindTriangleForLocationFilter scalar deleting dtor: set vtable, optional sized free.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 FindTriangleForLocationWaterFilter* FindTriangleForLocationWaterFilter::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1411c53c0);
     // Reset the object's vtable pointer before any free.

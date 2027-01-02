@@ -4,6 +4,9 @@
 #include "static_fixed_name.h"
 #include "mem_context.h"
 #include "types/PlayerCharacter.h"
+#include "types/BGSTopicSubtypeUnion.h"
+#include "types/MenuTopicManager.h"
+#include "types/EffectSetting.h"
 #include "types/BSHandleRefObject.h"
 #include "types/CombatAimController.h"
 #include "types/CombatArea.h"
@@ -252,22 +255,6 @@ struct Struct_140561b10_self {
 };
 static_assert(sizeof(Struct_140561b10_self) == 0x48, "Struct_140561b10_self layout");
 }
-namespace {
-// Struct_140561b10_unkF8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140561b10_unkF8 {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140561b10_unkF8) == 0x28, "Struct_140561b10_unkF8 layout");
-}
-namespace {
-// Struct_140561b10_curRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140561b10_curRec {
-    unsigned char _pad_0[0xF8];
-    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
-};
-static_assert(sizeof(Struct_140561b10_curRec) == 0x100, "Struct_140561b10_curRec layout");
-}
 // Opaque_140561b10_listData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140561b10_listData;
 // Opaque_140561b10_subRec: an object the code only passes on; src: SHAPE (class not known)
@@ -317,37 +304,12 @@ struct Struct_140562d30_attached {
 static_assert(sizeof(Struct_140562d30_attached) == 0x8, "Struct_140562d30_attached layout");
 }
 namespace {
-// Struct_140563770_heldD8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140563770_heldD8 {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563770_heldD8) == 0x28, "Struct_140563770_heldD8 layout");
-}
-namespace {
-// Struct_140563770_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140563770_unk20 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140563770_unk20) == 0x10, "Struct_140563770_unk20 layout");
-}
-namespace {
 // Struct_140563770_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140563770_self {
     unsigned char _pad_0[0xD8];
-    Struct_140563770_heldD8* heldTarget;  // D8  src: GUESS (low)
+    TESObjectREFR* heldTarget;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140563770_self) == 0xE0, "Struct_140563770_self layout");
-}
-namespace {
-// Struct_140563770_heldD0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140563770_heldD0 {
-    unsigned char _pad_0[0x20];
-    Struct_140563770_unk20* unk20;      // 20
-    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140563770_heldD0) == 0x30, "Struct_140563770_heldD0 layout");
 }
 namespace {
 // Struct_140566970_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -431,14 +393,6 @@ struct CountActorValueEffects : ForEachActiveEffectVisitor {
 extern "C" void* FixedStrings_ctor(char* a);  // 140224be0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* root, char** name, bool fallback);  // 140fddac0
-namespace {
-// Struct_1405e5380_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405e5380_unk10 {
-    unsigned char _pad_0[0xC0];
-    int archetype;  // C0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1405e5380_unk10) == 0xC4, "Struct_1405e5380_unk10 layout");
-}
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418fc6d0[];
@@ -455,14 +409,6 @@ struct TagScope_1405e5380 {
     TagScope_1405e5380(int* q) : p(q), old(*q) { *q = 0x5F; }
     ~TagScope_1405e5380() { *p = old; }
 };
-}
-namespace {
-// Struct_1405f0a10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405f0a10_self {
-    unsigned char _pad_0[0x6C];
-    unsigned int lastSpeaker;  // 6C  src: GUESS (low) (field of MenuTopicManager)
-};
-static_assert(sizeof(Struct_1405f0a10_self) == 0x70, "Struct_1405f0a10_self layout");
 }
 extern "C" unsigned DAT_14219e55c;
 struct PlayerCharacter;
@@ -528,8 +474,6 @@ extern "C" float DAT_1420a0010;
 extern "C" char DAT_1420b6868;
 typedef long long (*Call8Fn)(long long, long long, long long, long long, char, char, char, char);
 struct BGSStoryTeller;
-// Opaque_1406735d0_target: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1406735d0_target;
 extern "C" CustomActorPackageData* ExtraDataList_GetActorPackageData(void* a);  // 14016db10
 extern "C" void* AIProcess_GetActorPackage(AIProcess* a);  // 1407220d0
 extern "C" long long BGSTopicSubtypeUnion_GetTopicInfo(void* p, Actor* a1, void* g, unsigned char* d);  // 1403ae570
@@ -565,14 +509,6 @@ struct Struct_140673ea0_entry {
 static_assert(sizeof(Struct_140673ea0_entry) == 0x18, "Struct_140673ea0_entry layout");
 }
 namespace {
-// Struct_140673ea0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140673ea0_objectReference {
-    unsigned char _pad_0[0x38];
-    unsigned int actorBaseFlags;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140673ea0_objectReference) == 0x3C, "Struct_140673ea0_objectReference layout");
-}
-namespace {
 struct UnlockGuard {
     unsigned* p;
     ~UnlockGuard() {
@@ -581,14 +517,6 @@ struct UnlockGuard {
 };
 }
 extern "C" void** BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0
-namespace {
-// Struct_140673f30_objBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140673f30_objBase {
-    unsigned char _pad_0[0x38];
-    unsigned int actorBaseFlags;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140673f30_objBase) == 0x3C, "Struct_140673f30_objBase layout");
-}
 extern "C" long long ExtraDataList_GetLevCreaOriginalBase(long long);  // 140169670
 extern "C" unsigned char ExtraDataList_IsEssentialFromAlias(long long);  // 140172ec0
 extern "C" unsigned char ExtraDataList_IsProtectedFromAlias(long long);  // 140172ef0
@@ -764,7 +692,7 @@ void Actor::MultiplyValue_8d3a0(int flag /* src: GUESS (low) */, unsigned char c
         }
     LABEL_7:
         // Scale only when there is no gate object, or its vfn8 reports 1.
-        if (!scale || (unsigned int)((BGSEntryPointFunctionData*)scale)->GetType() == 1)
+        if (!scale || ((BGSEntryPointFunctionData*)scale)->GetType() == 1)
             **entries = scale[2] * **entries;
     }
 }
@@ -885,17 +813,17 @@ void Actor::RefreshPendingReevaluation() {
             itemCount = 0;
             listData = (Opaque_140561b10_listData*)*(void**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this);
         }
-        Struct_140561b10_curRec* curRec = (Struct_140561b10_curRec*)listData;  // src: GUESS (medium)
+        Actor* curRec = (Actor*)listData;  // src: GUESS (medium)
         hold.it.n = itemCount;
         hold.p = 0;
         hold.it.d = listData;
         if (hold.it.n != 0) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hold.it, &hold.p);
-            curRec = (Struct_140561b10_curRec*)hold.p;
+            curRec = (Actor*)hold.p;
         }
         hold.cur = curRec;
-        Opaque_140561b10_subRec* subRec = (Opaque_140561b10_subRec*)(curRec->currentProcess + 0x18);  // src: GUESS (medium)
-        if (((Struct_140561b10_unkF8*)curRec->currentProcess)->unk20 == 0) subRec = 0;
+        Opaque_140561b10_subRec* subRec = (Opaque_140561b10_subRec*)((char *)curRec->currentProcess + 0x18);  // src: GUESS (medium)
+        if (curRec->currentProcess->currentPackage.package == 0) subRec = 0;
         if (subRec == 0 || !Bit(&((Struct_Actor_p9_subRec*)subRec)->unk24, 0, 27)) CombatController_SetInactive(this, 0);
     }
 }
@@ -968,17 +896,17 @@ unsigned int Actor::IsTargetWithinReach(Actor* target /* src: GUESS (low) */) {
 void Actor::ReleaseCombatRefs() {
     SKD_FN(140563770);
     if (--*(int*)&this->actorState1.lifeState == 0) {
-        Struct_140563770_heldD0* heldD0 = (Struct_140563770_heldD0*)*(char**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this);  // src: GUESS (medium)
+        TESObjectREFR* heldD0 = (TESObjectREFR*)*(char**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this);  // src: GUESS (medium)
         if (heldD0) {
             *(char**)&static_cast<BSTEventSinkT<BSTransformDeltaEvent>&>(*this) = 0;
             // Refcount at +0x28 of the held object; the last release goes through its vtable slot 1.
-            if (((_InterlockedExchangeAdd((volatile long*)&heldD0->refCount, -1) - 1) & 0x3FF) == 0)
-                ((NiRefObject*)&heldD0->unk20)->DeleteThis();
+            if (((_InterlockedExchangeAdd((volatile long*)&heldD0->_refCount, -1) - 1) & 0x3FF) == 0)
+                ((NiRefObject*)&static_cast<BSHandleRefObject&>(*heldD0))->DeleteThis();
         }
-        Struct_140563770_heldD8* heldD8 = ((Struct_140563770_self*)this)->heldTarget;  // src: GUESS (medium)
+        TESObjectREFR* heldD8 = ((Struct_140563770_self*)this)->heldTarget;  // src: GUESS (medium)
         if (heldD8) {
             ((Struct_140563770_self*)this)->heldTarget = 0;
-            NiRefObject* heldD8Obj = (NiRefObject*)&heldD8->handleRefObject;  // src: GUESS (medium)
+            NiRefObject* heldD8Obj = (NiRefObject*)&static_cast<BSHandleRefObject&>(*heldD8);  // src: GUESS (medium)
             if (((_InterlockedExchangeAdd(&heldD8Obj->_refCount, -1) - 1) & 0x3FF) == 0)
                 heldD8Obj->DeleteThis();
         }
@@ -1191,7 +1119,7 @@ void* Actor::CreateActiveEffect(MagicItem* context /* src: GUESS (low) */, Effec
     TagScope_1405e5380 tag((int*)&tls_memContext);
     ValueModifierEffect* result /* src: GUESS (high) */ = 0;
     if (sourceData) {
-        int effectType /* src: GUESS (medium) */ = ((Struct_1405e5380_unk10*)sourceData->baseEffect)->archetype;
+        int effectType /* src: GUESS (medium) */ = sourceData->baseEffect->data.archetype;
         // Each archetype case allocates the same 0x98-byte effect and stores its own vtable pointer (case -> vtable from
         // retail's jump table 0x1405e5584 / 0x1405e55a0; the vtables were rotated: a Calm spell made a Demoralize effect).
         switch (effectType) {
@@ -1265,10 +1193,10 @@ unsigned long long Actor::SetLastSpeaker(TESObjectREFR* src /* src: GUESS (mediu
     if (src) {
         unsigned* handlePtr = src->GetHandle(&handle);  // src: GUESS (medium)
         returnValue = (unsigned long long)handlePtr;
-        ((Struct_1405f0a10_self*)this)->lastSpeaker = *handlePtr;  // 0x6c has no named member in Actor
+        ((MenuTopicManager*)this)->lastSpeaker = *handlePtr;  // 0x6c has no named member in Actor
     } else {
         returnValue = BSUntypedPointerHandle_16_10_hNull;
-        ((Struct_1405f0a10_self*)this)->lastSpeaker = BSUntypedPointerHandle_16_10_hNull;  // default value when no source
+        ((MenuTopicManager*)this)->lastSpeaker = BSUntypedPointerHandle_16_10_hNull;  // default value when no source
     }
     return returnValue;  // src: GUESS (low)
 }
@@ -1512,7 +1440,7 @@ TESTopicInfo* Actor::GetForceGreetTopic() {
         void* owner = ((void* (*)(void*))(*(ActorPackageData_vtbl**)targetRef)->GetProcedureExecState)(targetRef);  // src: GUESS (low)
         if (!owner)
             goto L11;
-        Opaque_1406735d0_target* target = (Opaque_1406735d0_target*)(*(void* (**)(void*))(*(char**)owner + 0x18))(owner);  // src: GUESS (low)
+        BGSTopicSubtypeUnion* target = (BGSTopicSubtypeUnion*)(*(void* (**)(void*))(*(char**)owner + 0x18))(owner);  // src: GUESS (low)
         if (!target)
             goto L11;
         flag = 0;
@@ -1649,7 +1577,7 @@ char Actor::HasNoRumors() {
     }
     if (entry)
         return *(entry->hasNoRumors);
-    unsigned baseFlags = ((Struct_140673ea0_objectReference*)self->data.objectReference)->actorBaseFlags;  // src: GUESS (low)
+    unsigned baseFlags = ((TESActorBase*)self->data.objectReference)->actorData.actorBaseFlags;  // src: GUESS (low)
     return (baseFlags >> 13) & 1;
 }
 
@@ -1662,14 +1590,14 @@ void Actor::CalculateEssentialProtected() {
     unsigned flagWord;  // src: GUESS (medium) working copy of this+0x204
     // skip recompute when the state bits at this+0xC8 already encode the 0x800000 pattern
     if ((this->actorState1.lifeState & 0x1e00000) != 0x800000) {
-        Struct_140673f30_objBase* objBase = (Struct_140673f30_objBase*)*(long long*)&this->data.objectReference;  // src: GUESS (medium) object used for flag lookup
+        TESActorBase* objBase = (TESActorBase*)*(long long*)&this->data.objectReference;  // src: GUESS (medium) object used for flag lookup
         long long resolved = ExtraDataList_GetLevCreaOriginalBase((unsigned long long)&this->extraList);  // src: GUESS (medium) resolved object pointer
-        if (resolved != 0) objBase = (Struct_140673f30_objBase*)ExtraDataList_GetLevCreaOriginalBase((unsigned long long)&this->extraList);
+        if (resolved != 0) objBase = (TESActorBase*)ExtraDataList_GetLevCreaOriginalBase((unsigned long long)&this->extraList);
         if (objBase == 0) {
             hasFlag40000 = ExtraDataList_IsEssentialFromAlias((unsigned long long)&this->extraList);
         } else {
-            hasFlag80000 = (unsigned char)(objBase->actorBaseFlags >> 0xb) & 1;
-            unsigned objBits = objBase->actorBaseFlags >> 1;  // src: GUESS (low) object flag bits
+            hasFlag80000 = (unsigned char)(objBase->actorData.actorBaseFlags >> 0xb) & 1;
+            unsigned objBits = objBase->actorData.actorBaseFlags >> 1;  // src: GUESS (low) object flag bits
             hasFlag40000 = (unsigned char)objBits & 1;
             if ((objBits & 1) == 0) hasFlag40000 = ExtraDataList_IsEssentialFromAlias((unsigned long long)&this->extraList);
         }

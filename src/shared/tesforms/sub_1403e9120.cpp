@@ -5,21 +5,14 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/BGSAttackData.h"
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1403e9120_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e9120_item {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x24];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    float attackAngle;                        // 2C  src: GUESS (medium)
-    float strikeAngle;                        // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e9120_item) == 0x34, "Struct_1403e9120_item layout");
 // Struct_1403e9120_entry: a record only this function uses (the 0x18-byte slots of the table at +0x38); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1403e9120_entry {
     unsigned char _pad_0[0x8];
-    Struct_1403e9120_item* attack;       // 08  src: GUESS (low)
+    BGSAttackData* attack;       // 08  src: GUESS (low)
     void* next;                        // 10  (slot in use when set)  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e9120_entry) == 0x18, "Struct_1403e9120_entry layout");
@@ -159,14 +152,14 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
         if (cur == curEnd)
             break;
 
-        Struct_1403e9120_item* item = 0;
+        BGSAttackData* item = 0;
         RefGuard guard;
         guard.p = 0;
         if (cur) {
-            Struct_1403e9120_item* p = cur->attack;
+            BGSAttackData* p = cur->attack;
             if (p) {
                 item = p;
-                _InterlockedIncrement((volatile long*)p->refCount);
+                _InterlockedIncrement((volatile long*)&p->_refCount);
                 guard.p = (char*)p;
             }
         }
@@ -175,7 +168,7 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
             ++cur;
         } while (cur < end && !cur->next);
 
-        float negVal = item->attackAngle;  // src: GUESS (medium)
+        float negVal = item->data.attackAngle;  // src: GUESS (medium)
         if (negVal <= 0.0f) {
             float key = fabsf(negVal);
             unsigned int idx = 0xFFFFFFFF;
@@ -225,7 +218,7 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
         }
     after_neg:
 
-        float posVal = item->attackAngle;  // src: GUESS (medium)
+        float posVal = item->data.attackAngle;  // src: GUESS (medium)
         if (posVal >= 0.0f) {
             unsigned int idx = 0xFFFFFFFF;
             Entry* data = (Entry*)posArr.data;
@@ -274,7 +267,7 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
         }
     after_pos:
 
-        if (_InterlockedExchangeAdd((volatile long*)&item->refCount, -1) != 1)
+        if (_InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) != 1)
             continue;
     }
 
@@ -282,12 +275,12 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
     float scale = fCombatAttackStrikeAngleMult;
     unsigned int negCount = negArr.count;
     if (negCount) {
-        Struct_1403e9120_item** pPtr = (Struct_1403e9120_item**)&((Entry*)negArr.data)->ptr;
+        BGSAttackData** pPtr = (BGSAttackData**)&((Entry*)negArr.data)->ptr;
         u64 rem = negCount;
         do {
-            Struct_1403e9120_item* obj = *pPtr;
-            float ext = obj->strikeAngle * scale;
-            float pos = obj->attackAngle;
+            BGSAttackData* obj = *pPtr;
+            float ext = obj->data.strikeAngle * scale;
+            float pos = obj->data.attackAngle;
             if (pos + ext >= minVal) {
                 float cand = pos - ext;
                 minVal = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(cand), _mm_set_ss(minVal)));
@@ -299,12 +292,12 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
 
     unsigned int posCount = posArr.count;
     if (posCount) {
-        Struct_1403e9120_item** pPtr = (Struct_1403e9120_item**)&((Entry*)posArr.data)->ptr;
+        BGSAttackData** pPtr = (BGSAttackData**)&((Entry*)posArr.data)->ptr;
         u64 rem = posCount;
         do {
-            Struct_1403e9120_item* obj = *pPtr;
-            float ext = obj->strikeAngle * scale;
-            float pos = obj->attackAngle;
+            BGSAttackData* obj = *pPtr;
+            float ext = obj->data.strikeAngle * scale;
+            float pos = obj->data.attackAngle;
             if (pos - ext <= maxVal) {
                 float cand = pos + ext;
                 maxVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(cand), _mm_set_ss(maxVal)));

@@ -3,17 +3,7 @@
 // sub_1401117d0: append a 0x28-byte entry (two BSStr + qword) to a BSTArray, copying from a2; returns index.
 #include <windows.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1401117d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401117d0_a1 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401117d0_a1) == 0x18, "Struct_1401117d0_a1 layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_1401117d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,12 +40,12 @@ extern "C" char DAT_1417e1408[];
 extern "C" char DAT_141b58020[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned sub_1401117d0(Struct_1401117d0_a1* object /* src: GUESS (low) */, Struct_1401117d0_a2* newEntry /* src: GUESS (low) */) throw(...) {
+extern "C" unsigned sub_1401117d0(clib::BSTArray<void>* object /* src: GUESS (low) */, Struct_1401117d0_a2* newEntry /* src: GUESS (low) */) throw(...) {
     void* allocFunctor[6];
     unsigned index;
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor[1] = object;
-    index = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)allocFunctor, object->capacity, 0x28);
+    index = BSTArrayBase_AddUninitialized((unsigned*)&object->size, (IAllocatorFunctor*)allocFunctor, object->capacity, 0x28);
     allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     Struct_1401117d0_elem* elem = (Struct_1401117d0_elem*)((char*)*(void**)object + 0x28LL * index);
     elem->unk00 = 0;

@@ -2,6 +2,7 @@
 // Layout: types/MapMenu.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with MapMenu.cpp.
 #include "types/MenuControls.h"
+#include "types/UI.h"
 #include "types/GFxMovieView.h"
 #include "types/MapMenu.h"
 #include <stddef.h>
@@ -23,14 +24,6 @@ struct Struct_14099ec70_this {
 static_assert(sizeof(Struct_14099ec70_this) == 0x30308, "Struct_14099ec70_this layout");
 }
 
-namespace {
-// Struct_14099ee30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14099ee30_DAT_14219e5c0 {
-    unsigned char _pad_0[0x1C1];
-    unsigned char closingAllMenus[0x7];  // 1C1  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UI)
-};
-static_assert(sizeof(Struct_14099ee30_DAT_14219e5c0) == 0x1C8, "Struct_14099ee30_DAT_14219e5c0 layout");
-}
 struct MenuControls;
 
 // Opaque_14099ed70_unused: an object the code only passes on; src: SHAPE (class not known)
@@ -167,7 +160,7 @@ char MapMenu::ResetState() {
             --remaining;
         } while (remaining);
         menu->lookHandler->isLookModeHeld = 0;
-        if (!*((unsigned char*)((Struct_14099ee30_DAT_14219e5c0*)UI_pInstance)->closingAllMenus))
+        if (!*((unsigned char*)&((UI*)UI_pInstance)->closingAllMenus))
             result = ShowFaderMenu(true, true, fMapTransitionSpeed_MapMenu * 0.5f, true, 0.0f);
         if (MapMenu_bPrevLocalMap) {
             WorldCameraMode_ReturnAllToNormal(0);

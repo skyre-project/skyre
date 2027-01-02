@@ -3,6 +3,7 @@
 // (sub_140d346e0) misses, serves _currentframe/_totalframes-style numbers (ids 4, 5, 0xc), boolean flags
 // (0x1c, 0x21, 0x22, 0x45), the scale9/rect Rectangle object (0x24, floats / 20.0 twips) and a stored Value (0x25).
 #include "types/GFxSprite.h"
+#include "types/GASEnvironment.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -41,24 +42,6 @@ struct Struct_140d62090_unkF0_2 {
     unsigned char unk558;  // 558
 };
 static_assert(sizeof(Struct_140d62090_unkF0_2) == 0x559, "Struct_140d62090_unkF0_2 layout");
-}
-
-namespace {
-// Struct_140d62090_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d62090_m {
-    unsigned char _pad_0[0xF0];
-    Struct_140d62090_unkF0_2* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d62090_m) == 0xF8, "Struct_140d62090_m layout");
-}
-
-namespace {
-// Struct_140d62090_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d62090_v12 {
-    unsigned char _pad_0[0xF0];
-    Struct_140d62090_unkF0* globalContext;  // F0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d62090_v12) == 0xF8, "Struct_140d62090_v12 layout");
 }
 
 namespace {
@@ -130,8 +113,8 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
             out[0] = 0;
             return 1;
         }
-        Struct_140d62090_v12* environment = (Struct_140d62090_v12*)getMovie((char*)self);
-        char* heap = environment->globalContext->unk520;
+        GASEnvironment* environment = (GASEnvironment*)getMovie((char*)self);
+        char* heap = ((Struct_140d62090_unkF0 *)environment->StringContext_pContext)->unk520;
         char* o = ((char* (*)(void*, long long, long long))(*(void***)heap)[0xa])(heap, 0x68, 0);
         Struct_140d62090_v14* rectObject;
         if (o)
@@ -171,8 +154,8 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
     }
     case 0x45: {
         char* (*getMovie)(char*) = (char* (*)(char*))(*(void***)self)[0xd8 / 8];
-        Struct_140d62090_m* m = (Struct_140d62090_m*)getMovie((char*)self);
-        if (m->globalContext->unk558 != 1)
+        GASEnvironment* m = (GASEnvironment*)getMovie((char*)self);
+        if (((Struct_140d62090_unkF0_2 *)m->StringContext_pContext)->unk558 != 1)
             return 0;
         bl = (unsigned char)(self->stateFlags >> 0xb) & 1;
     flag:

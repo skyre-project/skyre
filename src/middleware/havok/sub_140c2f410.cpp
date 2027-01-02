@@ -1,6 +1,10 @@
 // name: hkPredGskAgent3::process  // src: HAVOK_SDK (the callees / constants / strings it shares with a function of a neighbour's object 0.250; declared void * hkPredGskAgent3::process(hkpAgent3ProcessInput const &,hkpAgentEntry *,void *,hkVector4 *,hkpProcessCollisionOutput &))
 // sub_140c2f410: Havok predictive GSKF agent entry (TtPredGskf3)
 #include "types/Struct_140c2f410.h"
+#include "types/hkpProcessCollisionOutput__PotentialInfo.h"
+#include "types/hkpConvexShape.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -59,28 +63,6 @@ static_assert(sizeof(Struct_140c2f410_j) == 0x20, "Struct_140c2f410_j layout");
 }
 
 namespace {
-// Struct_140c2f410_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c2f410_cur {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int tsc;                 // 08  src: GUESS (low)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2f410_cur) == 0x18, "Struct_140c2f410_cur layout");
-}
-
-namespace {
-// Struct_140c2f410_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c2f410_cur2 {
-    void* name;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2f410_cur2) == 0x18, "Struct_140c2f410_cur2 layout");
-}
-
-namespace {
 // Struct_140c2f410_r8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2f410_r8 {
     unsigned char _pad_0[0xC];
@@ -93,15 +75,6 @@ struct Struct_140c2f410_r8 {
     unsigned char toiExtraFactor[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2f410_r8) == 0x30, "Struct_140c2f410_r8 layout");
-}
-
-namespace {
-// Struct_140c2f410_r8_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c2f410_r8_ptr {
-    unsigned char _pad_0[0x8];
-    void* nextPointSlot;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140c2f410_r8_ptr) == 0x10, "Struct_140c2f410_r8_ptr layout");
 }
 
 namespace {
@@ -157,50 +130,6 @@ struct Struct_140c2f410_rdi {
 static_assert(sizeof(Struct_140c2f410_rdi) == 0x8, "Struct_140c2f410_rdi layout");
 }
 
-namespace {
-// Struct_140c2f410_shapeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c2f410_shapeA {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x18];
-    float radius;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140c2f410_shapeA) == 0x28, "Struct_140c2f410_shapeA layout");
-}
-
-namespace {
-// Struct_140c2f410_shapeB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c2f410_shapeB {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x18];
-    float radius;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140c2f410_shapeB) == 0x28, "Struct_140c2f410_shapeB layout");
-}
-
-namespace {
-// Struct_140c2f410_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c2f410_tls {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2f410_tls) == 0x20, "Struct_140c2f410_tls layout");
-}
-
-namespace {
-// Struct_140c2f410_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c2f410_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long current;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long end;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c2f410_tls2) == 0x20, "Struct_140c2f410_tls2 layout");
-}
-
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char str_141a11bb8[];
 extern "C" char DAT_1419c09c0[];
@@ -222,13 +151,13 @@ struct LocalBuf {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, uint8_t* entry /* src: GUESS (medium) */, Struct_140c2f410_a3* cache /* src: GUESS (medium) */, float* separatingNormal /* src: GUESS (medium) */, Struct_140c2f410* output /* src: GUESS (medium) */) {
-    Struct_140c2f410_tls* tls = (Struct_140c2f410_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c2f410_cur* cur = (Struct_140c2f410_cur*)tls->current;
-    if ((uint64_t)cur < tls->end) {
-        cur->name = str_TtPredGskf3;
+    hkMonitorStream* tls = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur = (hkMonitorStream__TimerCommand*)tls->end;
+    if ((uint64_t)cur < ((unsigned long long)tls->capacityMinusPadding)) {
+        cur->name = (const char *)str_TtPredGskf3;
         uint64_t tsc = __rdtsc();
-        cur->tsc = tsc;
-        tls->current = (uint64_t)&cur->next;
+        cur->timeStamp = tsc;
+        tls->end = (char *)(uint64_t)&cur->next;
     }
 
     Struct_140c2f410_rdi* rdi = (Struct_140c2f410_rdi*)&cache->manifold;
@@ -274,8 +203,8 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
             Struct_140c2f410_bodyA* bodyA = (Struct_140c2f410_bodyA*)*(uint64_t**)agentInput;
             float f2 = ((Struct_140c2f410_a1*)(*((uint64_t*)agentInput + 3)))->tolerance;
             buf.f2 = f2;
-            Struct_140c2f410_shapeA* shapeA = (Struct_140c2f410_shapeA*)bodyA->shapeA;
-            Struct_140c2f410_shapeB* shapeB = (Struct_140c2f410_shapeB*)bodyB->shapeB;
+            hkpConvexShape* shapeA = (hkpConvexShape*)bodyA->shapeA;
+            hkpConvexShape* shapeB = (hkpConvexShape*)bodyB->shapeB;
             uint32_t countA = rdi->countA;
             uint8_t* ptr = (unsigned char*)&((Struct_140c2f410_rdi_el*)rdi)[(size_t)dl].vertexIds[0];
             float f0 = shapeA->radius;
@@ -287,7 +216,7 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
             buf.extra = _mm_load_ps(separatingNormal);
             buf.f3 = sum * sum;
 
-            (*(void(__fastcall**)(void*, void*, uint32_t, __m128*))(shapeA->unk00 + 0x78))(
+            (*(void(__fastcall**)(void*, void*, uint32_t, __m128*))((*(unsigned long long*)shapeA) + 0x78))(
                 shapeA, ptr, countA, buf.v);
 
             const __m128* mA = (const __m128*)bodyA->transform;
@@ -310,7 +239,7 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
 
             uint32_t countB = rdi->countB;
             __m128* baseB = &buf.v[cA];
-            (*(void(__fastcall**)(void*, void*, uint32_t, __m128*))(shapeB->unk00 + 0x78))(
+            (*(void(__fastcall**)(void*, void*, uint32_t, __m128*))((*(unsigned long long*)shapeB) + 0x78))(
                 shapeB, (char*)&((Struct_140c2f410_ptr_el*)ptr)[cA], countB, baseB);
 
             const __m128* mB = (const __m128*)bodyB->transform;
@@ -337,10 +266,10 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
             }
             uint8_t c2 = rdi->contactPointCount;
             if (c2 != 0) {
-                Struct_140c2f410_r8_ptr* r8_ptr = (Struct_140c2f410_r8_ptr*)output->unk3090;
+                hkpProcessCollisionOutput__PotentialInfo* r8_ptr = (hkpProcessCollisionOutput__PotentialInfo*)output->unk3090;
                 if (r8_ptr != 0) {
-                    *(uint64_t*)r8_ptr->nextPointSlot = output->unk00 - (uint64_t)c2 * 0x30;
-                    *(uint64_t*)&r8_ptr->nextPointSlot += 8;
+                    *(uint64_t*)r8_ptr->firstFreeRepresentativeContact = output->unk00 - (uint64_t)c2 * 0x30;
+                    *(uint64_t*)&r8_ptr->firstFreeRepresentativeContact += 8;
                 }
             }
         }
@@ -350,13 +279,13 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
     int offset = 4 + 2 * ((int)rdi->countA + (int)rdi->countB + 4 * (int)rdi->contactPointCount);
     uint8_t* result = (uint8_t*)cache + (((intptr_t)offset + 0x1B) & -0x10);
 
-    Struct_140c2f410_tls2* tls2 = (Struct_140c2f410_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c2f410_cur2* cur2 = (Struct_140c2f410_cur2*)tls2->current;
-    if ((uint64_t)cur2 < tls2->end) {
-        cur2->name = str_Et;
+    hkMonitorStream* tls2 = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* cur2 = (hkMonitorStream__TimerCommand*)tls2->end;
+    if ((uint64_t)cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
+        cur2->name = (const char *)str_Et;
         uint64_t tsc2 = __rdtsc();
-        cur2->timestamp = tsc2;
-        tls2->current = (uint64_t)&cur2->next;
+        cur2->timeStamp = tsc2;
+        tls2->end = (char *)(uint64_t)&cur2->next;
     }
 
     return result;

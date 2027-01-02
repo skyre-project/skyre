@@ -1,4 +1,5 @@
 #include "global_names.h"
+#include "types/_nested.h"
 // name: BSPlatform::GetContentAndWait_14132bd70  // src: GUESS (confidence: low) (empties the array of the answer, starts the query with a function that fills it and waits for the result)
 // locals: src: GUESS (confidence: medium) (named from their use)
 
@@ -11,16 +12,6 @@ struct Struct_14132bd70_a1 {
 static_assert(sizeof(Struct_14132bd70_a1) == 0x10, "Struct_14132bd70_a1 layout");
 }
 
-namespace {
-// Struct_14132bd70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14132bd70_a3 {
-    char* entries;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x8];
-    unsigned int entryCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14132bd70_a3) == 0x18, "Struct_14132bd70_a3 layout");
-}
 extern "C" char DAT_141aefb38[];
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
@@ -34,11 +25,11 @@ struct LambdaObj {
 };
 }
 
-extern "C" unsigned sub_14132bd70(Struct_14132bd70_a1* self /* src: GUESS (medium) */, unsigned long long contentId /* src: GUESS (medium) */, Struct_14132bd70_a3* object /* src: GUESS (low) */) {
+extern "C" unsigned sub_14132bd70(Struct_14132bd70_a1* self /* src: GUESS (medium) */, unsigned long long contentId /* src: GUESS (medium) */, clib::BSTArray<void>* object /* src: GUESS (low) */) {
     unsigned result = 2;
-    char* unk00 = object->entries;
+    char* unk00 = (char *)object->data;
     if (unk00) {
-        unsigned unk10 = object->entryCount;
+        unsigned unk10 = object->size;
         if (unk10) {
             unsigned long long n = unk10;
             do {
@@ -48,7 +39,7 @@ extern "C" unsigned sub_14132bd70(Struct_14132bd70_a1* self /* src: GUESS (mediu
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)object);
-        object->entryCount = 0;
+        object->size = 0;
     }
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform))
         return 5;

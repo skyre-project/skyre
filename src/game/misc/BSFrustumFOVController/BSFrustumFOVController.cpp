@@ -2,6 +2,7 @@
 // Layout: types/BSFrustumFOVController.h
 #include "mem_context.h"
 #include "types/NiObjectNET.h"
+#include "types/NiCamera.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/BSFrustumFOVController.h"
@@ -23,15 +24,6 @@ struct BSFrustumFOVController : NiFloatInterpController {
 };
 }
 }  // namespace made
-
-namespace {
-// Struct_140f8d6f0_targetBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f8d6f0_targetBase_2 {
-    unsigned char _pad_0[0x150];
-    float viewFrustum;  // 150  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f8d6f0_targetBase_2) == 0x154, "Struct_140f8d6f0_targetBase_2 layout");
-}
 
 namespace {
 // Struct_140f8d6f0_targetBase: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -89,7 +81,6 @@ struct MemoryManager;
 // 140cde250
 
 // sub_140f8d4e0  name: BSFrustumFOVController::CreateClone  // src: FO4_PDB (BSFrustumFOVController::CreateClone, vttail_end sim 0.67)
-// sub_140f8d4e0: cloned from sub_140f8a130 (same instruction shape; address references re-pointed by shapeclone.py)
 // Allocates an NiVisController (0x50 bytes) under a TLS tag scope, runs sub_140f97ed0 on it, and returns it.
 BSFrustumFOVController* BSFrustumFOVController::CreateClone(Opaque_140f8d4e0_cloning* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f8d4e0);
@@ -100,7 +91,6 @@ BSFrustumFOVController* BSFrustumFOVController::CreateClone(Opaque_140f8d4e0_clo
 }
 
 // sub_140f8d6c0  name: BSFrustumFOVController::BSFrustumFOVController  // src: FO4_PDB (BSFrustumFOVController::BSFrustumFOVController, name bridge: our GUESS name, sim 1.00, call graph consistent)
-// BSFrustumFOVController ctor: base ctor call, set vptr, return this
 BSFrustumFOVController* BSFrustumFOVController::Construct() {
     SKD_FN(140f8d6c0);
     ((NiFloatInterpController*)this)->Construct();
@@ -150,7 +140,7 @@ do_update:
 
     Struct_140f8d6f0_targetBase* targetBase = (Struct_140f8d6f0_targetBase*)this->target;  // src: GUESS (medium)
     StackTransform xform;  // src: GUESS (medium)
-    _mm_storeu_ps(&xform.f0, _mm_loadu_ps(&((Struct_140f8d6f0_targetBase_2*)targetBase)->viewFrustum));
+    _mm_storeu_ps(&xform.f0, _mm_loadu_ps(&((NiCamera*)targetBase)->viewFrustum.fLeft));
     xform.q10 = targetBase->frustumDepth;
     xform.d18 = targetBase->frustumFlags;
 

@@ -175,7 +175,6 @@ TESRegionList* TESRegionList::Construct_1402550a0(char flag /* src: GUESS (mediu
 }
 
 // sub_140255150  name: TESRegionList::~TESRegionList  // src: FO4_PDB (??1TESRegionList@@UEAA@XZ, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
-// sub_140255150: TESRegionList destructor
 void TESRegionList::Destruct_140255150() {
     SKD_FN(140255150);
     TESRegionList_140255150* self = (TESRegionList_140255150*)this;
@@ -183,7 +182,7 @@ void TESRegionList::Destruct_140255150() {
 }
 
 // sub_140255da0  name: TESRegionList::~TESRegionList  // src: COMMONLIB (vtable slot 0x0: virtual ~TESRegionList())
-// sub_140255da0: TESRegionList scalar deleting destructor
+// sub_140255da0: Destroys the object; the caller's flag says whether its memory is freed too.
 TESRegionList* TESRegionList::DeletingDtor_140255da0(unsigned int flags) {
     SKD_FN(140255da0);
     TESRegionList_140255da0* self = (TESRegionList_140255da0*)this;

@@ -1,6 +1,7 @@
 // name: StopPapyrusFormProfile_Execute  // src: EXE (script command table entry 142092e00 "StopPapyrusFormProfile": its execute function)
 // sub_14037b8d0: Papyrus StartObjectProfiling console command handler
 #include "types/SCRIPT_PARAMETER.h"
+#include "types/TESForm.h"
 #include "types/ScriptLocals.h"
 #include "types/Script.h"
 #include "types/SCRIPT_FUNCTION__ScriptData.h"
@@ -20,15 +21,6 @@ struct Struct_14037b8d0_vtbl {
     unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14037b8d0_vtbl) == 0x170, "Struct_14037b8d0_vtbl layout");
-}
-
-namespace {
-// Struct_14037b8d0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14037b8d0_obj {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
-};
-static_assert(sizeof(Struct_14037b8d0_obj) == 0x1B, "Struct_14037b8d0_obj layout");
 }
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
@@ -66,7 +58,7 @@ struct SmartPtr {
 
 extern "C" bool sub_14037b8d0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     (void)unusedArg;
-    Struct_14037b8d0_obj* obj = nullptr;
+    TESForm* obj = nullptr;
     if (!Script_ParseParameters(scriptparameter, (char*)scriptfunctionScriptData, offset, reference, a4, script, scriptLocals, &obj)) {
         return false;
     }

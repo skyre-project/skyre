@@ -4,6 +4,10 @@
 // binds the arguments / 'this' / locals (the register-style 'preload' flags in the function record at +0xc8)
 // into the new environment, and prepares the function-instance (closure) object for execution.
 #include "types/GASPagedStack_GPtr_GASFunctionObject_32.h"
+#include "types/GRefCountBaseGC_323.h"
+#include "types/GASGlobalContext.h"
+#include "engine_views.h"
+#include "types/GASStringNode.h"
 #include "types/GASFnCall.h"
 #include "types/GASEnvironment.h"
 #include "types/Struct_140d17480.h"
@@ -12,22 +16,6 @@
 #include "types/GASArrayObject.h"
 #include "types/GVClass_141a288b0.h"
 #include <string.h>
-
-namespace {
-// Struct_140d17b10_a1_e: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d17b10_a1_e {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d17b10_nullEnvironment: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d17b10_nullEnvironment {
-    unsigned char _pad_0[0xF0];
-    char* globalContext;  // F0  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_dropRef_dropRef: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -58,14 +46,6 @@ struct Struct_140d17b10_x10 {
     char* environment;                        // 30  src: GUESS (medium)
     int argCount;                          // 38  src: GUESS (medium)
     int firstArgIndex;                          // 3C  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d17b10_xF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d17b10_xF0 {
-    unsigned char _pad_0[0x520];
-    char* heap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -116,39 +96,6 @@ struct Struct_140d17b10_a1_el {
 }
 
 namespace {
-// Struct_140d17b10_xF0_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d17b10_xF0_b {
-    unsigned char _pad_0[0x4F8];
-    char* stringManager;  // 4F8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d17b10_a1_c: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_140d17b10_a1_c {
-    unsigned char _pad_0[0xE8];
-    void* target;                        // E8  src: GUESS (medium)
-    char* globalContext;                        // F0  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d17b10_stringNode: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d17b10_stringNode {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d17b10_v81: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140d17b10_v81 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_140d17b10_argumentsFunction: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d17b10_argumentsFunction {
     unsigned char _pad_0[0xC8];
@@ -177,14 +124,6 @@ namespace {
 struct Struct_140d17b10_callerEnvironment {
     unsigned char _pad_0[0xE8];
     char* target;  // E8  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140d17b10_callerTarget: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d17b10_callerTarget {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
 };
 }
 
@@ -242,15 +181,6 @@ static_assert(sizeof(Struct_140d17b10_v96) == 0x238, "Struct_140d17b10_v96 layou
 }
 
 namespace {
-// Struct_140d17b10_v98: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d17b10_v98 {
-    unsigned char _pad_0[0xF0];
-    unsigned char globalContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d17b10_v98) == 0xF8, "Struct_140d17b10_v98 layout");
-}
-
-namespace {
 // Struct_140d17b10_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d17b10_unkF0 {
     unsigned char _pad_0[0x240];
@@ -285,16 +215,6 @@ struct Struct_140d17b10_a1 {
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140d17b10_a1) == 0x58, "Struct_140d17b10_a1 layout");
-}
-
-namespace {
-// Struct_140d17b10_v70: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d17b10_v70 {
-    unsigned char _pad_0[0x10];
-    unsigned int refCount;  // 10  src: GUESS (medium)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140d17b10_v70) == 0x18, "Struct_140d17b10_v70 layout");
 }
 
 extern "C" unsigned long long GASPagedStack_GPtr_GASFunctionObject_32_PushPage(GASPagedStack_GPtr_GASFunctionObject_32* self);  // 140d17300
@@ -385,7 +305,7 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
     int index = 0;
     GASEnvironment* saved = (GASEnvironment*)callFrame[1];
     char* environment = ((Struct_140d17b10_x10*)(*(char**)&A->fnCall))->thisObject;
-    char* contextHeap = ((Struct_140d17b10_xF0*)(*(char**)&saved->StringContext_pContext))->heap;
+    char* contextHeap = (char *)saved->StringContext_pContext->pHeap;
     A->savedFrameCount = *(int*)&saved->LocalFrames_Size;
     if ((unsigned char)(((Struct_140d17b10_a1_b*)callFrame[0])->functionType - 1) <= 1u) {
         char* newLocalFrame = (char*)GASEnvironment_CreateNewLocalFrame(saved);
@@ -474,23 +394,23 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
                 addRef((char*)thisHolder);
                 RefPair refPair;
                 if (callFrame[4]) {
-                    char* stringNode = (char*)GASStringManager_CreateStringNode_09c80((long long)((Struct_140d17b10_xF0_b*)(((Struct_140d17b10_a1_e*)callFrame[1])->globalContext))->stringManager, (char*)callFrame[4]);
-                    ++((Struct_140d17b10_stringNode*)stringNode)->refCount;
-                    Struct_140d17b10_v70* owner = (Struct_140d17b10_v70*)GASObjectInterface_FindOwner((char*)&thisHolder->objectInterfaceVtable, (char*)callFrame[1] + 0xF0, &stringNode);
+                    char* stringNode = (char*)GASStringManager_CreateStringNode_09c80((long long)((GASEnvironment*)callFrame[1])->StringContext_pContext->StringManager, (char*)callFrame[4]);
+                    ++((GASStringNode*)stringNode)->RefCount;
+                    GASObject* owner = (GASObject*)GASObjectInterface_FindOwner((char*)&thisHolder->objectInterfaceVtable, (char*)callFrame[1] + 0xF0, &stringNode);
                     if (owner) addRef((char*)owner);
-                    if (--((Struct_140d17b10_stringNode*)stringNode)->refCount == 0) GASStringNode_ReleaseNode(stringNode);
+                    if (--((GASStringNode*)stringNode)->RefCount == 0) GASStringNode_ReleaseNode(stringNode);
                     if (owner) {
-                        unsigned unk10 = (owner->refCount + 1) & 0x8FFFFFFF;
-                        owner->refCount = unk10;
+                        unsigned unk10 = (owner->RefCount + 1) & 0x8FFFFFFF;
+                        owner->RefCount = unk10;
                         unsigned refCount = thisHolder->RefCount;
                         if ((refCount & 0x3ffffff) != 0) {
                             thisHolder->RefCount = refCount - 1;
                             GRefCountBaseGC_323_ReleaseInternal(thisHolder);
-                            unk10 = owner->refCount;
+                            unk10 = owner->RefCount;
                         }
-                        thisHolder = (GASObject*)owner;
+                        thisHolder = owner;
                         if ((unk10 & 0x3ffffff) != 0) {
-                            owner->refCount = unk10 - 1;
+                            owner->RefCount = unk10 - 1;
                             GRefCountBaseGC_323_ReleaseInternal(owner);
                         }
                     }
@@ -522,9 +442,9 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
                 if ((flags & 2) == 0) {
                     char* ownedRef = refPair.a;
                     if (ownedRef) {
-                        unsigned refCount = *(unsigned*)&((Struct_140d17b10_v81*)ownedRef)->refCount;
+                        unsigned refCount = *(unsigned*)&((GRefCountBaseGC_323*)ownedRef)->RefCount;
                         if ((refCount & 0x3ffffff) != 0) {
-                            *(unsigned*)&((Struct_140d17b10_v81*)ownedRef)->refCount = refCount - 1;
+                            *(unsigned*)&((GRefCountBaseGC_323*)ownedRef)->RefCount = refCount - 1;
                             GRefCountBaseGC_323_ReleaseInternal(ownedRef);
                             flags = refPair.flags;
                         }
@@ -553,7 +473,7 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
             Val thisIfaceCopy;
             thisIfaceCopy.type = 0;
             if (environment) GASValue_SetAsObjectInterface((char*)&thisIfaceCopy, environment);
-            GASLocalFrame_SetLocal((char*)callFrame[1], ((Struct_140d17b10_a1_c*)callFrame[1])->globalContext + 0x1F8, &thisIfaceCopy);
+            GASLocalFrame_SetLocal((char*)callFrame[1], (char *)((GASEnvironment*)callFrame[1])->StringContext_pContext + 0x1F8, &thisIfaceCopy);
             GASValue_dtor(&thisIfaceCopy);
         }
         GASArrayObject* arrayObject = 0;
@@ -575,19 +495,19 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
             ++registerIndex;
         }
         if ((*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->functionFlags & 8) == 0) {
-            Struct_140d17b10_v96* argumentsContext = (Struct_140d17b10_v96*)(((Struct_140d17b10_a1_c*)callFrame[1])->globalContext);
+            Struct_140d17b10_v96* argumentsContext = (Struct_140d17b10_v96*)(((GASEnvironment*)callFrame[1])->StringContext_pContext);
             Val argumentsVal;
             unsigned char* argumentsCopy = GASValue_ctor_0bb00((unsigned char*)&argumentsVal, (char*)arrayObject);
             GASLocalFrame_SetLocal((char*)callFrame[1], &argumentsContext->argumentsName, argumentsCopy);
             GASValue_dtor(&argumentsVal);
-            Struct_140d17b10_v98* argumentsEnvironment = (Struct_140d17b10_v98*)callFrame[1];
+            GASEnvironment* argumentsEnvironment = (GASEnvironment*)callFrame[1];
             unsigned lengthFlags;
             *(unsigned char*)&lengthFlags = 7;
             Val lengthVal;
             GASValue_ctor_0bb00((unsigned char*)&lengthVal, stackTop((char*)argumentsEnvironment));
-            char* ctx = (char*)&argumentsEnvironment->globalContext;
+            char* ctx = (char*)&argumentsEnvironment->StringContext_pContext;
             ((void (*)(void*, void*, void*, void*, void*))(((void**)arrayObject->unk20)[0x50 / 8]))(
-                &arrayObject->unk20, &argumentsEnvironment->globalContext, PTR(ctx, 0) + 0x238, &lengthVal, &lengthFlags);
+                &arrayObject->unk20, (unsigned char(*)[8])&argumentsEnvironment->StringContext_pContext, PTR(ctx, 0) + 0x238, &lengthVal, &lengthFlags);
             GASValue_dtor(&lengthVal);
             GASEnvironment* callStackOwner = (GASEnvironment*)callFrame[1];
             char callerFlags = 7;
@@ -615,12 +535,12 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
             Val objectCopy;
             objectCopy.type = 0;
             GASValue_SetAsObject((char*)&objectCopy, (char*)object);
-            GASLocalFrame_SetLocal((char*)callFrame[1], ((Struct_140d17b10_a1_c*)callFrame[1])->globalContext + 0x200, &objectCopy);
+            GASLocalFrame_SetLocal((char*)callFrame[1], (char *)((GASEnvironment*)callFrame[1])->StringContext_pContext + 0x200, &objectCopy);
             GASValue_dtor(&objectCopy);
             argumentsOwner = (char*)callFrame[0];
         }
         if ((*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->functionFlags & 0x40) != 0) {
-            void* o = ((Struct_140d17b10_a1_c*)callFrame[1])->target;
+            void* o = ((GASEnvironment*)callFrame[1])->Target;
             long long* character = ((long long* (*)(void*, int))VT(o, 0xD0))(o, 0);
             char* charReg = GASEnvironment_LocalRegisterPtr((char*)callFrame[1], registerIndex);
             GASValue_SetAsCharacter((unsigned char*)charReg, character);
@@ -640,7 +560,7 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
         }
         if ((((Struct_140d17b10_argumentsOwner*)argumentsOwner)->functionFlags & 0x100) != 0) {
             char* nullEnvironment = (char*)callFrame[1];
-            char* nullObjectInterface = ((Struct_140d17b10_xF0_c*)(((Struct_140d17b10_nullEnvironment*)nullEnvironment)->globalContext))->globalObject;
+            char* nullObjectInterface = ((Struct_140d17b10_xF0_c*)(((GASEnvironment*)nullEnvironment)->StringContext_pContext))->globalObject;
             char* nullReg = GASEnvironment_LocalRegisterPtr(nullEnvironment, registerIndex);
             GASValue_SetAsObject(nullReg, nullObjectInterface);
         }
@@ -652,7 +572,7 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
             Val thisIfaceSlot;
             thisIfaceSlot.type = 0;
             GASValue_SetAsObjectInterface((char*)&thisIfaceSlot, environment);
-            GASLocalFrame_SetLocal((char*)callFrame[1], ((Struct_140d17b10_a1_c*)callFrame[1])->globalContext + 0x1F8, &thisIfaceSlot);
+            GASLocalFrame_SetLocal((char*)callFrame[1], (char *)((GASEnvironment*)callFrame[1])->StringContext_pContext + 0x1F8, &thisIfaceSlot);
             GASValue_dtor(&thisIfaceSlot);
         }
         if (unkF8 >= 6u) {
@@ -665,7 +585,7 @@ extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
                 if (unkF8 >= 5u) {
                     if ((char*)callFrame[1] != callerEnvironment) {
                         char* callerTarget = ((Struct_140d17b10_callerEnvironment*)callerEnvironment)->target;
-                        if (callerTarget) ++((Struct_140d17b10_callerTarget*)callerTarget)->refCount;
+                        if (callerTarget) ++((CountedObject*)callerTarget)->refCount;
                         char* priorTarget = (char*)callFrame[6];
                         if (priorTarget) GRefCountNTSImpl_Release(priorTarget);
                         callFrame[6] = (long long)callerTarget;

@@ -2,6 +2,9 @@
 // Layout: types/Script.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with Script.cpp.
 #include "types/TES.h"
+#include "types/_nested.h"
+#include "types/ScriptRunManager.h"
+#include "types/UI.h"
 #include "types/MemoryManager.h"
 #include "types/Script.h"
 #include <stddef.h>
@@ -38,14 +41,6 @@ struct Struct_140344770_entry {
 }
 
 namespace {
-// Struct_140344770_quest: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140344770_quest {
-    unsigned char _pad_0[0xD8];
-    float questDelayTime;  // D8  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1403436e0_node: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1403436e0_node {
     unsigned char _pad_0[0x8];
@@ -78,9 +73,6 @@ struct Opaque_140343960_teb;
 // Opaque_140344770_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140344770_entry;
 
-// Opaque_140344770_quest: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140344770_quest;
-
 // Opaque_140346560_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140346560_item;
 
@@ -90,8 +82,6 @@ struct Opaque_140346630_variable;
 // Opaque_140346d20_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140346d20_arg;
 
-// Opaque_1403426b0_manager: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403426b0_manager;
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" __declspec(thread) unsigned tls_memContext;
@@ -120,14 +110,6 @@ struct Node_1403437a0 : MMObj {
     Node_1403437a0() : item(0), next(0) {}
     Node_1403437a0(Item* i) : item(i), next(0) {}
 };
-namespace {
-// Struct_140343960_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140343960_p {
-    void* variable;                        // 00  src: GUESS (low)
-    void* next;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140343960_p) == 0x10, "Struct_140343960_p layout");
-}
 namespace {
 // Struct_140343960_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140343960_refObj {
@@ -214,15 +196,6 @@ __forceinline unsigned char TlsFlag600() {
 }
 }
 struct Opaque_140352f10_scriptData;
-namespace {
-// Struct_140352f10_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140352f10_manager {
-    unsigned char _pad_0[0x160];
-    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
-    unsigned char _pad_164[0x4];
-};
-static_assert(sizeof(Struct_140352f10_manager) == 0x168, "Struct_140352f10_manager layout");
-}
 extern "C" char* DAT_14219e5c0;
 extern "C" double DAT_141b5be38;
 struct ScriptLocals;
@@ -336,7 +309,7 @@ char Script::Run(TESForm* form /* src: GUESS (medium) */, long long a3 /* src: G
     tls->scopeActor = scriptTarget;
     Opaque_140343960_savedRef* savedRef = (Opaque_140343960_savedRef*)tls->scopePackageDataList;  // src: GUESS (low)
     tls->scopePackageDataList = 0;
-    Opaque_1403426b0_manager* ctx = (Opaque_1403426b0_manager*)ScriptRunManager_Instance();  // src: GUESS (medium) per-thread scratch context
+    ScriptRunManager* ctx = (ScriptRunManager*)ScriptRunManager_Instance();  // src: GUESS (medium) per-thread scratch context
     char result = ScriptRunManager_Run((long long*)ctx, this, (long long)form, a3, a4, forceRun, 0, 0, 0.0f);  // src: GUESS (medium)
     tls->scopeQuest = savedQuest;
     tls->aliasContext = savedQuestData;
@@ -357,18 +330,18 @@ char Script::Run(TESForm* form /* src: GUESS (medium) */, long long a3 /* src: G
     }
     if ((char*)tls->lastRefSearchScript == (char*)this)
         tls->lastRefSearchScript = 0;
-    Struct_140343960_p* p = (Struct_140343960_p*)&this->refObjects;  // src: GUESS (medium) refObjects list head
+    clib::BSSimpleList<void *>* p = (clib::BSSimpleList<void *>*)&this->refObjects;  // src: GUESS (medium) refObjects list head
     if (p) {
         do {
             char** nextLink = (char**)&p->next;  // src: GUESS (low)
-            if (!p->next && !p->variable)
+            if (!p->next && !p->item)
                 break;
-            Struct_140343960_refObj* refObj = (Struct_140343960_refObj*)p->variable;  // src: GUESS (low)
-            p = (Struct_140343960_p*)p->next;
+            Struct_140343960_refObj* refObj = (Struct_140343960_refObj*)p->item;  // src: GUESS (low)
+            p = p->next;
             if (refObj) {
                 if (refObj->formID) {
                     refObj->form = 0;
-                    p = (Struct_140343960_p*)*nextLink;
+                    p = (clib::BSSimpleList<void *>*)*nextLink;
                 }
             }
         } while (p);
@@ -513,8 +486,8 @@ void Script::InitItem(Script* other) {
             }
         }
         int mask = Script_InitItem_iquestScriptCount & 0xff;
-        Opaque_140344770_quest* quest = (Opaque_140344770_quest*)*(char**)&this->parentQuest;  // src: GUESS (medium)
-        if (quest && ((Struct_140344770_quest*)quest)->questDelayTime > 0.0f) {
+        TESQuest* quest = this->parentQuest;  // src: GUESS (medium)
+        if (quest && quest->data.questDelayTime > 0.0f) {
             this->questScriptDelay = 0.0f;
         } else if ((char)Script_InitItem_iquestScriptCount == 0) {
             this->questScriptDelay = fQuestScriptDelayTime_MAIN;
@@ -543,22 +516,22 @@ ScriptVariableEntry* Script::GetVariable(unsigned index /* src: GUESS (high) */,
     // Cache hit: same owner, index and context as the last lookup on this thread.
     if (tls_lastRefSearchScript == ((char*)this) && tls_lastRefSearchIndex == index && tls_lastScriptLocals == context)
         return (ScriptVariableEntry*)tls_lastRefObject;
-    Struct_140343960_p* cursor = (Struct_140343960_p*)&this->refObjects;  // src: GUESS (medium)
+    clib::BSSimpleList<void *>* cursor = (clib::BSSimpleList<void *>*)&this->refObjects;  // src: GUESS (medium)
     unsigned nodeNum = 1;  // src: GUESS (medium)
     if (cursor == 0)
         return nullptr;
     while (1) {
         ScriptVariableEntry* next = (ScriptVariableEntry*)cursor->next;  // src: GUESS (medium)
-        if (!next && !cursor->variable)
+        if (!next && !cursor->item)
             break;
         if (nodeNum >= index)
             break;
         ++nodeNum;
-        cursor = (Struct_140343960_p*)cursor->next;
+        cursor = cursor->next;
         if (!next)
             return nullptr;
     }
-    ScriptVariableEntry* node = (ScriptVariableEntry*)cursor->variable;  // src: GUESS (medium)
+    ScriptVariableEntry* node = (ScriptVariableEntry*)cursor->item;  // src: GUESS (medium)
     int flags = node->index;  // src: GUESS (low)
     if (flags && context) {
         union {
@@ -584,26 +557,26 @@ __int64 Script::ClearRefObjects() {
     __int64 ret = (__int64)tls;  // src: GUESS (low)
     if ((char*)tls->lastRefSearchScript == (char*)this)
         tls->lastRefSearchScript = 0;
-    Struct_140343960_p* refList = (Struct_140343960_p*)&this->refObjects;  // src: GUESS (medium) (BSSimpleList at +0x60)
+    clib::BSSimpleList<void *>* refList = (clib::BSSimpleList<void *>*)&this->refObjects;  // src: GUESS (medium) (BSSimpleList at +0x60)
     if (refList != 0) {
         for (;;) {
             ret = sub_140346b80((char*)refList);  // src: GUESS (low)
             if ((unsigned char)ret)
                 break;
-            Opaque_140346560_item* item = (Opaque_140346560_item*)refList->variable;  // src: GUESS (low)
+            Opaque_140346560_item* item = (Opaque_140346560_item*)refList->item;  // src: GUESS (low)
             if (item) {
                 FreeBlockAndNull((void**)item);
                 operator_delete_sized(item, 0x20);
             }
-            Struct_140343960_p* node = (Struct_140343960_p*)refList->next;  // src: GUESS (low)
+            clib::BSSimpleList<void *>* node = refList->next;  // src: GUESS (low)
             if (node) {
                 refList->next = node->next;
-                refList->variable = node->variable;
+                refList->item = node->item;
                 node->next = 0;
                 BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(node, 0, 0);
                 operator_delete_sized(node, 0x10);
             } else {
-                refList->variable = 0;
+                refList->item = 0;
             }
         }
     }
@@ -614,23 +587,23 @@ __int64 Script::ClearRefObjects() {
 // Teardown loop: releases the head/next node chain stored in self->variables.
 void Script::ClearVariables() {
     SKD_FN(140346630);
-    Struct_140343960_p* list = (Struct_140343960_p*)&this->variables;  // src: GUESS (medium) (BSSimpleList head at +0x70)
+    clib::BSSimpleList<void *>* list = (clib::BSSimpleList<void *>*)&this->variables;  // src: GUESS (medium) (BSSimpleList head at +0x70)
     if (list) {
         while (!sub_140346ba0((char*)list)) {
-            Opaque_140346630_variable* variable = (Opaque_140346630_variable*)list->variable;  // src: GUESS (medium) (head item of the list)
+            Opaque_140346630_variable* variable = (Opaque_140346630_variable*)list->item;  // src: GUESS (medium) (head item of the list)
             if (variable) {
                 FreeBlockAndNull(&((Struct_140346630_variable*)variable)->name);
                 operator_delete_sized(variable, 0x28);
             }
-            Struct_140343960_p* nextNode = (Struct_140343960_p*)list->next;  // src: GUESS (medium) (list next pointer)
+            clib::BSSimpleList<void *>* nextNode = list->next;  // src: GUESS (medium) (list next pointer)
             if (nextNode) {
                 list->next = nextNode->next;
-                list->variable = nextNode->variable;
+                list->item = nextNode->item;
                 nextNode->next = 0;
                 ClearLinkedList_46dd0((void**)nextNode, 0, 0);
                 operator_delete_sized(nextNode, 0x10);
             } else {
-                list->variable = 0;
+                list->item = 0;
             }
         }
     }
@@ -722,7 +695,7 @@ bool Script::GameModeFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, voi
     (void)((void*)script);
     (void)((char*)locals);
     (void)result;
-    Struct_140352f10_manager* manager = (Struct_140352f10_manager*)UI_pInstance;  // src: GUESS (medium) global manager object
+    UI* manager = (UI*)UI_pInstance;  // src: GUESS (medium) global manager object
     // count at +0x160; zero or missing manager yields 1.0
     *result = manager && manager->numPausesGame > 0 ? 0.0 : kDouble_1;
     return true;

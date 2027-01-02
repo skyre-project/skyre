@@ -1,6 +1,7 @@
 // name: hkbAttachmentManager::detach  // src: HAVOK_SDK (declared in hkbAttachmentManager.h; removes the constraint, takes the instance out and deletes it)
 // sub_140afc2a0: init helper chain, release held refs, set vtables, tail-dispatch via TLS object vfunc +0x10.
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpWorld.h"
 #include "types/hkMemoryRouter.h"
 #include "types/Struct_140afc2a0.h"
 #include <windows.h>
@@ -14,8 +15,7 @@ extern "C" char DAT_141820b98[];
 extern "C" DWORD DAT_14325a844;
 
 struct Opaque_140afc2a0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140afc2a0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140afc2a0(Opaque_140afc2a0_a1* self, Opaque_140afc2a0_a2* world /* src: GUESS (medium) */, Struct_140afc2a0* attachment /* src: GUESS (medium) */) {
+extern "C" long long sub_140afc2a0(Opaque_140afc2a0_a1* self, hkpWorld* world /* src: GUESS (medium) */, Struct_140afc2a0* attachment /* src: GUESS (medium) */) {
     void* unk20;
     void* unk50;
     hkMemoryRouter* Value;

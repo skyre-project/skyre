@@ -5,6 +5,10 @@
 // Hex-Rays split the motion/parent stores off as unused locals; the callee read a garbage parent. The filter's
 // bool out-param is its own slot (rsp+0x290 home space), not the motion field.
 #include "types/hkpShape.h"
+#include "types/hkMonitorStream.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkpShapeCollectionFilter.h"
+#include "types/hkpCollisionFilter.h"
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBody.h"
 #include "types/hkpCdBodyPairCollector.h"
@@ -13,54 +17,12 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140c8df00_filter: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c8df00_filter {
-    unsigned char _pad_0[0x18];
-    unsigned char shapeCollectionFilter[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8df00_filter) == 0x20, "Struct_140c8df00_filter layout");
-}
-
-namespace {
 // Struct_140c8df00_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8df00_rec {
     unsigned char _pad_0[0x18];
     int index;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8df00_rec) == 0x1C, "Struct_140c8df00_rec layout");
-}
-
-namespace {
-// Struct_140c8df00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c8df00_v10 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8df00_v10) == 0x18, "Struct_140c8df00_v10 layout");
-}
-
-namespace {
-// Struct_140c8df00_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c8df00_v20 {
-    char* timerName;                        // 00  src: GUESS (medium)
-    unsigned int timestamp;                 // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8df00_v20) == 0x18, "Struct_140c8df00_v20 layout");
-}
-
-namespace {
-// Struct_140c8df00_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c8df00_Value {
-    unsigned char _pad_0[0x8];
-    unsigned long long eventRec;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8df00_Value) == 0x20, "Struct_140c8df00_Value layout");
 }
 
 namespace {
@@ -83,17 +45,6 @@ struct Struct_140c8df00_a3 {
 static_assert(sizeof(Struct_140c8df00_a3) == 0x20, "Struct_140c8df00_a3 layout");
 }
 
-namespace {
-// Struct_140c8df00_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c8df00_v19 {
-    unsigned char _pad_0[0x8];
-    unsigned long long monEntry;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8df00_v19) == 0x20, "Struct_140c8df00_v19 layout");
-}
-
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a1af50[];
 extern "C" char desc_1419c09c0[];
@@ -111,13 +62,13 @@ static_assert(sizeof(CdBody) == 0x20, "CdBody");
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c8df00(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpCdBodyPairCollector* collector /* src: GUESS (medium) */) {
-    Struct_140c8df00_Value* Value = (Struct_140c8df00_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8df00_v10* eventRec = (Struct_140c8df00_v10*)Value->eventRec;
-    if ((unsigned long long)eventRec < Value->bufferEnd) {
-        eventRec->timerName = str_TtShapeCollection;
+    hkMonitorStream* Value = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
+    hkMonitorStream__TimerCommand* eventRec = (hkMonitorStream__TimerCommand*)Value->end;
+    if ((unsigned long long)eventRec < ((unsigned long long)Value->capacityMinusPadding)) {
+        eventRec->name = str_TtShapeCollection;
         unsigned long long t = __rdtsc();
-        eventRec->timestamp = t;
-        Value->eventRec = (unsigned long long)&eventRec->nextRecord;
+        eventRec->timeStamp = t;
+        Value->end = (char *)(unsigned long long)&eventRec->next;
     }
     hkpShape* obj = bodyA->shape;
     void** container = (void**)obj->getContainer();
@@ -130,7 +81,7 @@ extern "C" void* sub_140c8df00(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
 
     unsigned i = (*(unsigned (**)(void*))((char*)*container + 0x10))(container);
     for (; i != 0xFFFFFFFF; i = (*(unsigned (**)(void*, unsigned))((char*)*container + 0x18))(container, i)) {
-        char* o = (char*)((Struct_140c8df00_filter*)input->filter)->shapeCollectionFilter;
+        char* o = (char*)&static_cast<hkpShapeCollectionFilter&>(*(input->filter));
         long long hit;
         char* cond = (*(char* (**)(void*, void*, void*, void*, void*, void*, unsigned))(*(char**)o + 0x8))(
             o, &hit, input, bodyB, bodyA, container, i);
@@ -149,14 +100,14 @@ extern "C" void* sub_140c8df00(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
     }
 
     void* result = TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8df00_v19* monStream = (Struct_140c8df00_v19*)result;
-    Struct_140c8df00_v20* monEntry = (Struct_140c8df00_v20*)monStream->monEntry;
-    if ((unsigned long long)monEntry < monStream->bufferEnd) {
-        monEntry->timerName = desc_1419c09c0;
+    hkMonitorStream* monStream = (hkMonitorStream*)result;
+    hkMonitorStream__TimerCommand* monEntry = (hkMonitorStream__TimerCommand*)monStream->end;
+    if ((unsigned long long)monEntry < ((unsigned long long)monStream->capacityMinusPadding)) {
+        monEntry->name = desc_1419c09c0;
         unsigned long long t2 = __rdtsc();
         result = (void*)t2;
-        monEntry->timestamp = t2;
-        monStream->monEntry = (unsigned long long)&monEntry->nextRecord;
+        monEntry->timeStamp = t2;
+        monStream->end = (char *)(unsigned long long)&monEntry->next;
     }
     return result;
 }

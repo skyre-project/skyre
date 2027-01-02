@@ -3,25 +3,19 @@
 // each sphere the ray enters (the nearer root of |from + t * ray - centre|^2 = radius^2 lies in [0, 1)), the hit
 // fraction and the sphere's index. Returns the number of hits.
 #include "havok_simd.h"
+#include "types/hkpShapeRayCastInput.h"
 #include "havok_timer.h"
 
 using namespace hksimd;
 
-namespace {
-struct Struct_140b45f30_rayInput {  // hkpShapeRayCastInput
-    __m128 from;                        // 00
-    __m128 to;                          // 10
-};
-}
-
-extern "C" int sub_140b45f30(const Struct_140b45f30_rayInput* input /* src: GUESS (high) */, const __m128* spheres /* src: GUESS (high) */,
+extern "C" int sub_140b45f30(const hkpShapeRayCastInput* input /* src: GUESS (high) */, const __m128* spheres /* src: GUESS (high) */,
                              int numSpheres /* src: GUESS (high) */, float* fractions /* src: GUESS (high) */, int* hitSpheres /* src: GUESS (high) */) {
     havok::TimerScope timer("TtrcMultiSpher");
     int numHits = 0;
     for (int i = 0; i < numSpheres; ++i) {
         const __m128 sphere = spheres[i];
-        const __m128 fromRelative = _mm_sub_ps(input->from, sphere);
-        const __m128 ray = _mm_sub_ps(_mm_sub_ps(input->to, sphere), fromRelative);
+        const __m128 fromRelative = _mm_sub_ps((*(__m128*)&input->from), sphere);
+        const __m128 ray = _mm_sub_ps(_mm_sub_ps((*(__m128*)&input->to), sphere), fromRelative);
         // a t^2 + b t + c = 0
         const float fromDistanceSquared = Dot3(fromRelative, fromRelative);
         const float b = Dot3(ray, fromRelative) * 2.0f;

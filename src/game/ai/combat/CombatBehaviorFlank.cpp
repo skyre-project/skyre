@@ -1,6 +1,8 @@
 // CombatBehaviorFlank: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorFlank.h
 #include "types/CombatBehaviorFlank.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatInventory.h"
 #include "types/CombatBehaviorContextFlankingMovement.h"
 #include <float.h>
 #include <intrin.h>
@@ -24,14 +26,6 @@
 #include "types/BGSSaveGameBuffer.h"
 
 namespace {
-// Struct_140897130_inventory: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140897130_inventory {
-    unsigned char _pad_0[0x1A0];
-    float optimalMinRange;  // 1A0  src: GUESS (low) (field of CombatInventory)
-};
-}
-
-namespace {
 // Struct_140897870_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140897870_ret {
     unsigned char _pad_0[0x128];
@@ -45,14 +39,6 @@ struct Struct_140897870_unk30 {
     unsigned char _pad_0[0x2C];
     unsigned char flags;  // 2C  src: GUESS (medium)
 };
-}
-namespace {
-// Struct_140897130_CurrentController_behaviorController: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140897130_CurrentController_behaviorController {
-    unsigned char _pad_0[0x20];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140897130_CurrentController_behaviorController) == 0x28, "Struct_140897130_CurrentController_behaviorController layout");
 }
 namespace {
 // Struct_140897130_CurrentController_currentThread: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -113,8 +99,8 @@ struct Controller {  // CombatController; src: COMMONLIB
 static_assert(offsetof(Controller, cachedTarget) == 0xD8, "CombatController layout");
 
 __forceinline Controller* CurrentController() {
-    Struct_140897130_CurrentController_behaviorController* const behaviorController = (Struct_140897130_CurrentController_behaviorController*)((Struct_140897130_CurrentController_currentThread*)tls_currentThread)->unk158;
-    return (Controller*)behaviorController->unk20;
+    CombatBehaviorController* const behaviorController = (CombatBehaviorController*)((Struct_140897130_CurrentController_currentThread*)tls_currentThread)->unk158;
+    return (Controller*)behaviorController->combatController;
 }
 
 // One of the two fighters: looked up by the handle, unless the controller has the pointer at hand.
@@ -261,44 +247,8 @@ struct RefObj;
 
 }
 struct CombatPath;
-namespace {
-// Struct_140897870_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140897870_unk00 {
-    unsigned char _pad_0[0x30];
-    char* request;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140897870_unk00) == 0x38, "Struct_140897870_unk00 layout");
-}
-namespace {
-// Struct_140897870_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140897870_unk10 {
-    unsigned char _pad_0[0x60];
-    float unk60;  // 60
-};
-static_assert(sizeof(Struct_140897870_unk10) == 0x64, "Struct_140897870_unk10 layout");
-}
 // Opaque_140897870_combatObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140897870_combatObj;
-namespace {
-// Struct_140897870_ownerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140897870_ownerObj {
-    unsigned char _pad_0[0x14];
-    int pathState;                          // 14  src: GUESS (medium)
-    int unk18;                          // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140897870_ownerObj) == 0x20, "Struct_140897870_ownerObj layout");
-}
-namespace {
-// Struct_140897870_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140897870_state {
-    long long ownerObj;  // 00  src: GUESS (low)
-    unsigned char _pad_8[0x8];
-    Struct_140897870_unk10* targetLocationSearch;         // 10  src: GUESS (medium)
-    long long targetLocationSearchResult;  // 18  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlank::spTargetLocationSearchResult)
-};
-static_assert(sizeof(Struct_140897870_state) == 0x20, "Struct_140897870_state layout");
-}
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (low) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* combat /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 1408732d0
 extern "C" void CombatPath_Update(void* s /* src: GUESS (low) */);  // 1408d8da0
@@ -343,7 +293,7 @@ void CombatBehaviorFlank::Enter() {
     NodeData* const data = (NodeData*)nodeData;
     const Fighter attacker(&Controller::cachedAttacker, &Controller::attacker);
     const Fighter target(&Controller::cachedTarget, &Controller::target);
-    const float range = ((Struct_140897130_inventory*)(CurrentController()->inventory))->optimalMinRange;  // of the weapon; src: GUESS (medium)
+    const float range = ((CombatInventory*)(CurrentController()->inventory))->optimalMinRange;  // of the weapon; src: GUESS (medium)
     const float farthest = CombatAIFormulas_CalcFlankDistance(attacker.actor, target.actor) + range;
 
     CombatTargetLocationSearch* const search = (CombatTargetLocationSearch*)Allocate(sizeof(CombatTargetLocationSearch));
@@ -371,19 +321,18 @@ void CombatBehaviorFlank::Enter() {
 // sub_140897870: TLS-slot shared-ref swap, conditional update, state-dispatched tail call with ref release.
 char CombatBehaviorFlank::Update() {
     SKD_FN(140897870);
-    Struct_140897870_state* state /* src: GUESS (low) */ = (Struct_140897870_state*)this;
     Ref ref;  // src: GUESS (medium) holds the shared ref swapped below
     CombatBehaviorContextFlankingMovement* slotObj = 0;  // src: GUESS (medium) TLS slot object for the float check
     char result;  // src: GUESS (low) return flag, set only on the dispatch path
     unsigned int tlsIdx = g_tls_index;  // src: GUESS (medium) TLS index global
 
-    CombatPath_Update((char*)state->ownerObj);
+    CombatPath_Update((char*)this->ownerObj);
 
     {
-        Struct_140897870_ownerObj* ownerObj = (Struct_140897870_ownerObj*)state->ownerObj;  // src: GUESS (medium)
-        if (ownerObj->unk18 == 1 &&
-            ((ownerObj->pathState - 1) & 0xFFFFFFFD) != 0 &&
-            CombatTargetLocationSearchResult_GetResult((void*)state->targetLocationSearchResult, &ref.p)) {
+        CombatPath* ownerObj = (CombatPath*)this->ownerObj;  // src: GUESS (medium)
+        if (ownerObj->lastState == 1 &&
+            (((int)ownerObj->state - 1) & 0xFFFFFFFD) != 0 &&
+            CombatTargetLocationSearchResult_GetResult((void*)this->targetLocationSearchResult, &ref.p)) {
             Ptr2 slot = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->currentContext[0];  // src: GUESS (medium)
             volatile long** slotPtr = slot.base ? (volatile long**)(*(char**)slot.base + slot.off) : 0;  // src: GUESS (medium)
             NiRefObject* oldRef = (NiRefObject*)*slotPtr;  // src: GUESS (medium) previous ref in slot
@@ -399,22 +348,22 @@ char CombatBehaviorFlank::Update() {
     }
 
     // retail +0xcc rcx = [rbx], eax = [rcx + 0x14]: the fields are the owner's (one dereference), as above
-    if ((unsigned int)(((Struct_140897870_ownerObj*)state->ownerObj)->pathState - 1) <= 2 &&
-        (((Struct_140897870_unk30*)(((Struct_140897870_unk00*)state->ownerObj)->request))->flags & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
+    if ((unsigned int)((int)((CombatPath*)this->ownerObj)->state - 1) <= 2 &&
+        (((Struct_140897870_unk30*)(((CombatPath*)this->ownerObj)->pathController))->flags & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
         Ptr2 slot2 = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->currentContext[0];  // src: GUESS (medium)
         if (slot2.base)
             slotObj = (CombatBehaviorContextFlankingMovement*)(*slot2.base + slot2.off);
-        if (CombatBehaviorContextFlankingMovement_CheckShouldStop(slotObj, state->targetLocationSearch->unk60))
-            CombatPath_Stop((CombatPath*)(state == 0 ? 0 : (long long*)state->ownerObj));
+        if (CombatBehaviorContextFlankingMovement_CheckShouldStop(slotObj, ((CombatTargetLocationSearch*)this->targetLocationSearch)->distance))
+            CombatPath_Stop((CombatPath*)(this == 0 ? 0 : (long long*)this->ownerObj));
     }
 
     {
-        int stateKind = ((Struct_140897870_ownerObj*)state->ownerObj)->pathState;  // src: GUESS (medium) dispatch key
+        int stateKind = ((CombatPath*)this->ownerObj)->state;  // src: GUESS (medium) dispatch key
         if (stateKind == 5) {
             Opaque_140897870_combatObj* combatObj = (Opaque_140897870_combatObj*)tlsObj(tlsIdx);  // src: GUESS (medium)
             CombatBehaviorThread_SetStatus(combatObj, (char*)1);
             CombatBehaviorThread_Ascend(tlsObj(tlsIdx));
-        } else if ((unsigned int)(stateKind - 1) > 2 || (result = CombatBehavior_CheckTargetChanged(state)) != 0) {
+        } else if ((unsigned int)(stateKind - 1) > 2 || (result = CombatBehavior_CheckTargetChanged(this)) != 0) {
             CombatBehaviorThread_Ascend(tlsObj(tlsIdx));
         }
     }

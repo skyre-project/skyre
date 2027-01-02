@@ -1,5 +1,6 @@
 #include "global_names.h"
 #include "types/GASFnCall.h"
+#include "types/GASValue.h"
 // name: GASStringProto::StringCharCodeAt  // src: GUESS (confidence: medium) (ActionScript charCodeAt: the code of the character at an index, or not a number)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db19e0: validate Val-indexed numeric source; on success forward double, else store tag-3 fallback value
@@ -18,12 +19,6 @@ static_assert(sizeof(Struct_140db19e0_v2) == 0x50, "Struct_140db19e0_v2 layout")
 namespace {
 // Struct_140db19e0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GASValue at the same offsets
-struct Struct_140db19e0_v8 {
-    unsigned char T;  // 00
-    unsigned char _pad_1[0x7];
-    double quietNaN;  // 08  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140db19e0_v8) == 0x10, "Struct_140db19e0_v8 layout");
 }
 struct Val;
 extern "C" char DAT_14183dd78[];
@@ -55,9 +50,9 @@ extern "C" void sub_140db19e0(GASFnCall* object /* src: GUESS (low) */) {
         }
     }
     double quietNaN = GASNumberUtil_NaN();
-    Struct_140db19e0_v8* unk08 = (Struct_140db19e0_v8*)object->Result;
+    GASValue* unk08 = object->Result;
     if (unk08->T >= 5u)
         GASValue_DropRefs((unsigned char*)unk08);
-    unk08->quietNaN = quietNaN;
+    (*(double*)&unk08->payload) = quietNaN;
     unk08->T = 3;
 }

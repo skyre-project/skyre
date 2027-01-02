@@ -1,9 +1,11 @@
 // NiLookAtInterpolator: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NiLookAtInterpolator.h
+#include "hash_map.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "mem_context.h"
 #include "types/NiAVObjectPalette.h"
+#include "types/BSFixedString.h"
 #include "ref_release.h"
 #include "module_tls.h"
 #include <stddef.h>
@@ -21,6 +23,7 @@
 #include "types/NiInterpolator.h"
 #include "types/BSGeometry.h"
 #include "skd_ints.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "new_object.h"
 
@@ -36,9 +39,6 @@ struct Struct_140f80f90_newRef {
 static_assert(sizeof(Struct_140f80f90_newRef) == 0xC, "Struct_140f80f90_newRef layout");
 }
 
-// Opaque_140f80e10_resolved: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140f80e10_resolved;
-
 namespace {
 // Struct_140f80cf0_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f80cf0_dest {
@@ -46,16 +46,6 @@ struct Struct_140f80cf0_dest {
     long long pkLookAt;  // 20  src: GUESS (low) (field of NiLookAtInterpolator)
 };
 static_assert(sizeof(Struct_140f80cf0_dest) == 0x28, "Struct_140f80cf0_dest layout");
-}
-
-namespace {
-// Struct_140f80cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f80cf0_node {
-    unsigned long long key;           // 00  src: GUESS (medium)
-    unsigned long long clone;           // 08  src: GUESS (medium)
-    unsigned long long next;           // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140f80cf0_node) == 0x18, "Struct_140f80cf0_node layout");
 }
 
 namespace {
@@ -96,18 +86,6 @@ struct Struct_140f80170_other {
 static_assert(sizeof(Struct_140f80170_other) == 0x50, "Struct_140f80170_other layout");
 }
 
-namespace {
-// Struct_140f80cf0_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f80cf0_map {
-    unsigned char _pad_0[0xC];
-    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    void* mapSentinel;  // 18  src: GUESS (medium)
-    unsigned char _pad_20[0x8];
-    unsigned long long bucketHead;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140f80cf0_map) == 0x30, "Struct_140f80cf0_map layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14331d820[];
 struct BSStringPool__Entry;
@@ -168,7 +146,6 @@ struct ReleaseGuard {
 extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" void** NiInterpolator_dtor_6cc00(NiInterpolator* self) throw(...);  // 140f6cc00
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_1417f4248;
@@ -426,49 +403,16 @@ void NiLookAtInterpolator::Collapse() {
 // sub_140f80cf0: two hash-table chain lookups on a2 (keys a1 and a1->0x20), then stores result to [found+0x20]
 void NiLookAtInterpolator::ProcessClone(long long kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f80cf0);
-    Struct_140f80cf0_map* map = (Struct_140f80cf0_map*)kCloning;  // src: GUESS (medium)
-    unsigned int idx;  // src: GUESS (low)
-    Struct_140f80cf0_dest* dest;  // src: GUESS (medium)
-    unsigned long long bucketHead;  // src: GUESS (medium)
-    Struct_140f80cf0_node* node;  // src: GUESS (medium)
-    unsigned long long key2;  // src: GUESS (medium)
-    unsigned long long bucketHead2;  // src: GUESS (medium)
-    Struct_140f80cf0_node* node2;  // src: GUESS (medium)
-    long long result;  // src: GUESS (medium)
+    clib::BSTScatterTable* map = (clib::BSTScatterTable*)kCloning;  // src: GUESS (medium)
+    const hash_map::HeapTable<uint64_t, uint64_t>& clones = hash_map::TableOf<uint64_t, uint64_t>(*map);  // the clone of each object
 
     this->NiObject::ProcessClone(kCloning);
-    dest = 0;
-    BSCRC32_CRC_8Bytes(&idx, (unsigned long long)this);
-    bucketHead = map->bucketHead;
-    if (bucketHead) {
-        node = &((Struct_140f80cf0_node*)bucketHead)[(idx & (unsigned int)(map->mapCapacity - 1))];
-        if (node->next) {
-            while (node->key != (unsigned long long)this) {
-                node = (Struct_140f80cf0_node*)node->next;
-                if ((unsigned long long*)node == (unsigned long long*)map->mapSentinel)
-                    goto LABEL_7;
-            }
-            dest = (Struct_140f80cf0_dest*)node->clone;
-        }
-    }
-LABEL_7:
-    // second lookup keyed on this->pkLookAt
-    key2 = (unsigned long long)this->pkLookAt;
-    BSCRC32_CRC_8Bytes(&idx, key2);
-    bucketHead2 = map->bucketHead;
-    if (bucketHead2 && (node2 = &((Struct_140f80cf0_node*)bucketHead2)[(idx & (unsigned int)(map->mapCapacity - 1))], node2->next)) {
-        while (node2->key != key2) {
-            node2 = (Struct_140f80cf0_node*)node2->next;
-            if ((unsigned long long*)node2 == (unsigned long long*)map->mapSentinel)
-                goto LABEL_11;
-        }
-        result = node2->clone;
-    } else {
-    LABEL_11:
-        result = (long long)this->pkLookAt;
-    }
-    dest->pkLookAt = result;
-    return;
+    Struct_140f80cf0_dest* dest = nullptr;  // src: GUESS (medium)
+    clones.Find((uint64_t)this, *(uint64_t*)&dest);
+    uint64_t lookAt;  // src: GUESS (medium)
+    if (!clones.Find((uint64_t)this->pkLookAt, lookAt))
+        lookAt = (uint64_t)this->pkLookAt;
+    dest->pkLookAt = lookAt;
 }
 
 // sub_140f80dd0  name: NiLookAtInterpolator::ResolveDependencies  // src: FNV_XBOX_PDB (vtable slot 0x35 of NiLookAtInterpolator, by order between named slots)
@@ -489,7 +433,7 @@ bool NiLookAtInterpolator::SetUpDependencies() {
     const char* str = (const char*)this->pkLookAt->name.data;  // src: GUESS (medium) interpolator name string
     if (str) {
         char* tmp;  // src: GUESS (low) temporary string handle, released below
-        Opaque_140f80e10_resolved* resolved = (Opaque_140f80e10_resolved*)BSFixedString_ctor_b0f90(&tmp, (char*)str);  // src: GUESS (medium) resolved entry
+        BSFixedString* resolved = (BSFixedString*)BSFixedString_ctor_b0f90(&tmp, (char*)str);  // src: GUESS (medium) resolved entry
         BSFixedString_assign_b11e0((char**)&this->lookAtName, (char**)resolved);
         BSFixedString_Release((clib::BSFixedString*)&tmp);
         this->pkLookAt = 0;
@@ -616,20 +560,20 @@ void NiLookAtInterpolator::CopyMembers(void* pkDest__p, __int64 kCloning /* name
     ((long long (*)(NiInterpolator* aw1, NiInterpolator* aw2, void* aw3))NiInterpolator_CopyMembers)((NiInterpolator*)((Struct_140f7fe50_self*)this), (NiInterpolator*)pkDest, (void*)kCloning);
 
     // Copy the flags word, then rewrite bit 0 and bits 1-2 from the source (the store order is kept as-is).
-    uint16_t flags = ((Struct_140f7fe50_self*)this)->flags;  // src: GUESS (medium)
+    uint16_t flags = this->flags;  // src: GUESS (medium)
     pkDest->lookFlags = flags;
     uint16_t flagsAdjusted = (flags & 1) ? (flags | 1) : (flags & 0xFFFE);  // src: GUESS (low)
     pkDest->lookFlags = flagsAdjusted;
-    pkDest->lookFlags = flagsAdjusted ^ ((((Struct_140f7fe50_self*)this)->flags ^ flagsAdjusted) & 6);
+    pkDest->lookFlags = flagsAdjusted ^ ((this->flags ^ flagsAdjusted) & 6);
 
-    pkDest->lookAtTarget = ((Struct_140f7fe50_self*)this)->pkLookAt;
+    pkDest->lookAtTarget = (unsigned long long)this->pkLookAt;
     // Name field copy (BSFixedString assignment) from the default string.
     ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&pkDest->lookAtName, &(*(char**)&g_EmptyFS));
 
     pkDest->unk30 = ((Struct_140f7fe50_self*)this)->unk30;
     pkDest->unk34 = ((Struct_140f7fe50_self*)this)->unk34;
     pkDest->unk38 = ((Struct_140f7fe50_self*)this)->unk38;
-    _mm_storeu_ps(&pkDest->unk3C, _mm_loadu_ps(&((Struct_140f7fe50_self*)this)->unk3C));
+    _mm_storeu_ps(&pkDest->unk3C, _mm_loadu_ps(&this->transformValueRotate.w));
     pkDest->unk4C = ((Struct_140f7fe50_self*)this)->transformValueScale;
 
     // Three pointer slots starting at +0x50: each is cloned from the source and swapped in with refcounting.

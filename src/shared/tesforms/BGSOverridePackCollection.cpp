@@ -8,17 +8,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1401dab00_castResult: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1401dab00_castResult {
-    unsigned char _pad_0[0x8];
-    void* spectatorOverRidePackList;                        // 08  src: GUESS (medium)
-    void* observeCorpseOverRidePackList;                        // 10  src: GUESS (medium)
-    void* guardWarnOverRidePackList;                        // 18  src: GUESS (medium)
-    void* enterCombatOverRidePackList;                        // 20  src: GUESS (low) (field of BGSOverridePackCollection)
-};
-static_assert(sizeof(Struct_1401dab00_castResult) == 0x28, "Struct_1401dab00_castResult layout");
-}
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dfd88[];
@@ -42,12 +31,12 @@ extern "C" char DAT_1417df548[];
 void BGSOverridePackCollection::CopyComponent(BaseFormComponent* rhs /* src: COMMONLIB (vtable slot 0x3 parameter a_rhs) */) {
     SKD_FN(1401dab00);
     // RTTI-checked cast of rhs; the result holds the source's override pack pointers
-    Struct_1401dab00_castResult* castResult = (Struct_1401dab00_castResult*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, BGSOverridePackCollection_TypeDescriptor, 0);  // src: GUESS (medium)
+    BGSOverridePackCollection* castResult = (BGSOverridePackCollection*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, BGSOverridePackCollection_TypeDescriptor, 0);  // src: GUESS (medium)
     if (castResult) {
         this->spectatorOverRidePackList = (BGSListForm*)castResult->spectatorOverRidePackList;
         this->observeCorpseOverRidePackList = (BGSListForm*)castResult->observeCorpseOverRidePackList;
         this->guardWarnOverRidePackList = (BGSListForm*)castResult->guardWarnOverRidePackList;
-        castResult = (Struct_1401dab00_castResult*)castResult->enterCombatOverRidePackList;
+        castResult = (BGSOverridePackCollection*)castResult->enterCombatOverRidePackList;
         this->enterCombatOverRidePackList = (BGSListForm*)castResult;
     }
     return;  // src: GUESS (low)
@@ -105,7 +94,7 @@ unsigned __int64 BGSOverridePackCollection::LoadOverridePack(TESFile* file__p /*
 }
 
 // sub_1401db070  name: BGSOverridePackCollection::~BGSOverridePackCollection  // src: COMMONLIB (vtable slot 0x0: ~BGSOverridePackCollection() override)
-// sub_1401db070: BaseFormComponent scalar deleting dtor (sets vtable, frees with size 0x28 if bit0 of flags)
+// sub_1401db070: Destroys the object; the caller's flag says whether its memory is freed too.
 BGSOverridePackCollection* BGSOverridePackCollection::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1401db070);
     *(void**)this = BaseFormComponent_vftable;

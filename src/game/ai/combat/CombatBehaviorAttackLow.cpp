@@ -1,6 +1,8 @@
 // CombatBehaviorAttackLow: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorAttackLow.h
 #include "types/CombatBehaviorAttackLow.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
 #include "types/Actor.h"
 #include "types/CombatThreadContext.h"
 #include "types/NiRefObject.h"
@@ -8,24 +10,9 @@
 #include "global_names.h"  // global names
 #include "singletons.h"
 
-namespace {
-// Struct_1408b2d00_unk158: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408b2d00_unk158 {
-    unsigned char _pad_0[0x20];
-    char* threadContext;  // 20  src: GUESS (medium)
-};
-}
 struct Actor;
 struct HitData;
 struct TESObjectREFR;
-namespace {
-// Struct_1408b2d00_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b2d00_currentThread {
-    unsigned char _pad_0[0x158];
-    char* controller;  // 158  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1408b2d00_currentThread) == 0x160, "Struct_1408b2d00_currentThread layout");
-}
 extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_1420a5210;
 extern "C" float DAT_1420a51f8;
@@ -60,7 +47,7 @@ __forceinline void ReleaseRef(char* ref) {
 void CombatBehaviorAttackLow::Update() {
     SKD_FN(1408b2d00);
     (void)((void*)this);
-    CombatThreadContext* combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_currentThread*)tls_currentThread)->controller))->threadContext;  // src: GUESS (medium)
+    CombatThreadContext* combat_ctx = (CombatThreadContext*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;  // src: GUESS (medium)
     unsigned attacker_handle;  // src: GUESS (medium)
     Actor* attacker;  // src: GUESS (medium)
     if (combat_ctx->useActorPointers) {
@@ -75,7 +62,7 @@ void CombatBehaviorAttackLow::Update() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attacker_handle, &attacker_ref);
         attacker = attacker_ref;
     }
-    combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_currentThread*)tls_currentThread)->controller))->threadContext;
+    combat_ctx = (CombatThreadContext*)((CombatBehaviorThread*)tls_currentThread)->controller->combatController;
     unsigned target_handle;  // src: GUESS (medium)
     Actor* target;  // src: GUESS (medium)
     if (combat_ctx->useActorPointers) {

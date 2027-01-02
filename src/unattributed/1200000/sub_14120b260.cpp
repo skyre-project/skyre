@@ -5,6 +5,7 @@
 // by half a step, a7: skip the first pair of side walks, a8: stop after the first pair). The end-start direction
 // is crossed with the up axis (DAT_1420ced68/6c/70) to get the lateral offsets (scaled by 0.9 * radius or the
 // distance); the sides are then walked with sub_14120c9e0 (start -> end, then end-side -> start-side chains).
+#include <math.h>
 #include "types/IPathSmootherRayCast.h"
 
 namespace {
@@ -99,7 +100,7 @@ struct Rec {
 };
 
 __forceinline float fsqrt_ss(float a) {
-    return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(a)));
+    return sqrtf(a);
 }
 }
 

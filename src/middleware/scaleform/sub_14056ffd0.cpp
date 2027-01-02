@@ -3,6 +3,7 @@
 // (fixed from draft against retail: str args via DAT, buffer sizes, missing byte store)
 // sub_14056ffd0: bnet login-page state setup; installs/dispatches a std::function-style completion and resets UI state.
 #include "types/Struct_14056ffd0.h"
+#include "types/std__function.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -17,23 +18,6 @@ struct Struct_14056ffd0_a1 {
 static_assert(sizeof(Struct_14056ffd0_a1) == 0x168, "Struct_14056ffd0_a1 layout");
 }
 
-namespace {
-// Struct_14056ffd0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14056ffd0_v4 {
-    unsigned char _pad_0[0x38];
-    char* function;  // 38  src: GUESS (low)
-};
-static_assert(sizeof(Struct_14056ffd0_v4) == 0x40, "Struct_14056ffd0_v4 layout");
-}
-
-namespace {
-// Struct_14056ffd0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14056ffd0_a2 {
-    unsigned char _pad_0[0x38];
-    void* callbackImpl;  // 38  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14056ffd0_a2) == 0x40, "Struct_14056ffd0_a2 layout");
-}
 extern "C" void sub_140576250(void* dst, void* src);
 extern "C" void ImageLoader_AllocateSlots(char* self, unsigned int count, void* a3);  // 140576840
 extern "C" long long BNetLogin_Start(void* func, char* self);  // 14060f560
@@ -50,8 +34,8 @@ extern "C" char DAT_1418eec78[];
 extern "C" char* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) */, Struct_14056ffd0_a2* handlers /* src: GUESS (low) */) throw(...) {
-    Struct_14056ffd0_v4* unk08 = (Struct_14056ffd0_v4*)((Struct_14056ffd0_a1*)object)->loginCallback;
+extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) */, std__function* handlers /* src: GUESS (low) */) throw(...) {
+    std__function* unk08 = (std__function*)((Struct_14056ffd0_a1*)object)->loginCallback;
     char buffer[0x40];
     char* clonedFunction = 0;
     alignas(8) unsigned char v17_ff[0x40];  // frame_fix: retail frame object callback (callback,v18), class 25
@@ -70,17 +54,17 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
     clonedFunction = 0;
     newFunction = 0;
     {
-        void** sourceFunction = (void**)handlers->callbackImpl;
+        void** sourceFunction = (void**)handlers->impl;
         if (sourceFunction) {
             newFunction = (char*)(*(void* (**)(void*, void*))(*(char**)sourceFunction))(sourceFunction, buffer);
             clonedFunction = newFunction;
         }
     }
     if (newFunction != buffer) {
-        unk38 = unk08->function;
+        unk38 = (char *)unk08->impl;
         if (unk38 != (char*)unk08) {
             clonedFunction = unk38;
-            unk08->function = newFunction;
+            unk08->impl = (void *)newFunction;
             goto LABEL_15;
         }
     }
@@ -133,10 +117,10 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
         object->unkFA = 0;
         result = ContentMenu_ShowLoginPage(object, 0);
     }
-    ownFunction = (char*)handlers->callbackImpl;
+    ownFunction = (char*)handlers->impl;
     if (ownFunction) {
         result = (*(long long (**)(void*, char))(*(char**)ownFunction + 0x20))(ownFunction, ownFunction != (char*)handlers);
-        handlers->callbackImpl = 0;
+        handlers->impl = 0;
     }
     return result;
 }

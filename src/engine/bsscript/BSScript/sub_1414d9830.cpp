@@ -9,6 +9,7 @@
 #include "polymorphic_object.h"
 #include "ref_release.h"
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/BSScript__IFunction.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__UnlinkedTypes__Function__ConvertTypeFunctor.h"
@@ -17,14 +18,6 @@
 #include "types/Struct_1414a1170.h"
 #include <intrin.h>
 #include "skd_ints.h"
-
-namespace {
-// Struct_1414d9830_a10: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414d9830_a10 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1414d9830_data_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -144,7 +137,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
     Q oldFunction = *outFunction;
     if (oldFunction) {
         *outFunction = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_1414d9830_a10*)oldFunction)->refCount[0], -1) == 1) ((PolymorphicObject*)oldFunction)->DeletingDtor(1);
+        if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldFunction)->refCount)[0], -1) == 1) ((PolymorphicObject*)oldFunction)->DeletingDtor(1);
     }
     if (ok) {
         unsigned unk38 = self->paramCount;

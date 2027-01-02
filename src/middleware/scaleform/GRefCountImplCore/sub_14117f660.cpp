@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructor-style init: sets vtable, refs a2, builds sub-objects via vcalls, then releases tagged refcounts; returns a1.
 #include "types/Struct_14117f660.h"
+#include "engine_views.h"
 #include "types/GFxDrawTextImpl.h"
 #include "types/GMemoryHeap.h"
 #include "types/BSTask.h"
@@ -11,22 +12,6 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_14117f660_xFFFFFFFFFFFFFFFCULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14117f660_xFFFFFFFFFFFFFFFCULL {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_14117f660_xFFFFFFFFFFFFFFFCULL_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14117f660_xFFFFFFFFFFFFFFFCULL_b {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_14117f660_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -201,9 +186,9 @@ extern "C" GFxDrawTextImpl* sub_14117f660(GFxDrawTextImpl* self, BSTask* task) {
     if (o.v19)
         GRefCountNTSImpl_Release((void*)o.v19);
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117f660_xFFFFFFFFFFFFFFFCULL*)(o.v18 & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(o.v18 & 0xFFFFFFFFFFFFFFFCULL))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(o.v18 & 0xFFFFFFFFFFFFFFFCULL));
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117f660_xFFFFFFFFFFFFFFFCULL_b*)(o.v17 & 0xFFFFFFFFFFFFFFFCULL))->refCount[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)(o.v17 & 0xFFFFFFFFFFFFFFFCULL))->refCount)[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(o.v17 & 0xFFFFFFFFFFFFFFFCULL));
     return self;
 }

@@ -1,6 +1,7 @@
 // TESQuestStageItem: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/TESQuestStageItem.h
 #include "types/PlayerCharacter.h"
+#include "engine_views.h"
 #include "types/TESFile.h"
 #include "types/TESQuestStageItem.h"
 #include <intrin.h>
@@ -16,13 +17,6 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1403e1f60_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1403e1f60_a0 {
-    unsigned char _pad_0[0x14];
-    int formID;  // 14  src: GUESS (low) (field of TESQuest)
-};
-}
 namespace {
 struct BSStr {
     const char* data;
@@ -56,14 +50,6 @@ struct ScrapBuf {
         MemoryManager_AutoScrapBuffer_dtor(&ptr);
     }
 };
-}
-namespace {
-// Struct_1403e1f60_evCb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e1f60_evCb {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e1f60_evCb) == 0xC, "Struct_1403e1f60_evCb layout");
 }
 namespace {
 // Struct_1403e1f60_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -110,14 +96,6 @@ static_assert(sizeof(StageEvent) == 0x10, "TESQuestStageEvent");
 
 }
 // sub_1403e1aa0: constructor-style init; base init, member init at +0x10, zero fields, return this
-namespace {
-// Struct_1403e1aa0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403e1aa0_self_2 {
-    unsigned char _pad_0[0x15];
-    unsigned char unk15[0x3];  // 15  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403e1aa0_self_2) == 0x18, "Struct_1403e1aa0_self_2 layout");
-}
 extern "C" char* TESCondition_ctor(void* a);  // 1404a67f0
 extern "C" char* BGSLocalizedStringDL_ctor(void* a);  // 14020d6b0
 namespace {
@@ -247,7 +225,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         TESQuest_SetCurrentJournalText(*heldSlot, *(unsigned short*)self->owningStage, self->index);
     }
     if (*heldSlot && self->owningStage) {
-        int formId = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
+        int formId = ((TESQuest*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
         short stage = *(short*)self->owningStage;  // src: GUESS (medium) (stage value from record at +0x20)
         unsigned char item = self->index;  // src: GUESS (medium) (item byte from +0x15)
         _A0xa5eef477__StageItemFinishedCallback* cb = (_A0xa5eef477__StageItemFinishedCallback*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium) (ref counted callback object)
@@ -271,7 +249,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
         ev.stage = stage;
         ev.item = item;
         eventResult = (long long)BSTEventSource_Notify_e24e0(&holder->unkA50, &ev);  // src: GUESS (low)
-        Struct_1403e1f60_evCb* evCb = (Struct_1403e1f60_evCb*)ev.cb;  // src: GUESS (medium) (callback copied back out of the event record)
+        CountedObject* evCb = (CountedObject*)ev.cb;  // src: GUESS (medium) (callback copied back out of the event record)
         char* evCbCopy = (char*)evCb;  // src: GUESS (low)
         if (evCb) {
             long refsAfter = _InterlockedExchangeAdd((volatile long*)&evCb->refCount, -1);  // src: GUESS (low)
@@ -287,7 +265,7 @@ long long TESQuestStageItem::Resolve(bool skipCheck /* src: GUESS (medium) (call
 L28: {
     unsigned char item2 = self->index;  // src: GUESS (medium) (item byte from +0x15)
     short stage2 = *(short*)self->owningStage;  // src: GUESS (medium) (stage value from record at +0x20)
-    int formId2 = ((Struct_1403e1f60_a0*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
+    int formId2 = ((TESQuest*)(*heldSlot))->formID;  // src: GUESS (medium) (form id read from held object)
     Struct_1403e1f60_holder2* holder2 = (Struct_1403e1f60_holder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
     Pack8 pk;
     pk.a = formId2;
@@ -299,14 +277,13 @@ L28: {
 }
 
 // sub_1403e1aa0  name: TESQuestStageItem::TESQuestStageItem  // src: LE_MAP (??0TESQuestStageItem@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1403e1aa0: constructor-style init; base init, member init at +0x10, zero fields, return this
 char* TESQuestStageItem::Construct() {
     SKD_FN(1403e1aa0);
     TESQuestStageItem* self /* src: GUESS (high) */ = this;
     TESCondition_ctor(self);  // src: GUESS (low)
     self->nextQuest = 0;
     BGSLocalizedStringDL_ctor(&self->logEntry);  // src: GUESS (low)
-    *(unsigned short*)((Struct_1403e1aa0_self_2*)self)->unk15 = 0;
+    *(unsigned short*)&self->index = 0;
     self->owner = 0;
     self->owningStage = 0;
     self->data = 0;

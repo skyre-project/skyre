@@ -3,8 +3,6 @@
 #include "global_names.h"
 // Opaque_140d3f860_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d3f860_result;
-// Opaque_140d3f860_v4: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140d3f860_v4;
 // Opaque_140d3f860_v3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d3f860_v3;
 // Opaque_140d3f860_v2: an object the code only passes on; src: SHAPE (class not known)
@@ -36,7 +34,7 @@ extern "C" void** sub_140d3f860(Struct_140d3f860_a1* self) {
     Opaque_140d3f860_v3* unk28 = (Opaque_140d3f860_v3*)(self->pTask);
     if (unk28)
         RefCountImpl_Release(unk28);
-    Opaque_140d3f860_v4* unk20 = (Opaque_140d3f860_v4*)(self->pQueueEntry);
+    GFxLoadQueueEntry* unk20 = (GFxLoadQueueEntry*)(self->pQueueEntry);
     Opaque_140d3f860_result** result = (Opaque_140d3f860_result**)GFxLoadQueueEntryMT_vftable;
     self->__vftable = GFxLoadQueueEntryMT_vftable;
     if (unk20)

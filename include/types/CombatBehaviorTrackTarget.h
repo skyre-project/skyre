@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct CombatTrackTargetAimController;
 struct CombatBehaviorTreeNodeObject;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorTrackTarget {
@@ -14,6 +15,6 @@ struct CombatBehaviorTrackTarget {
     SKD_METHOD long long LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1408bb0c0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* aimController;                      // 00  src: GUESS (low)
+    CombatTrackTargetAimController* aimController;  // 00  src: GUESS (low)  // type src: FO4_PDB
 };
 static_assert(offsetof(CombatBehaviorTrackTarget, aimController) == 0x00, "CombatBehaviorTrackTarget layout");

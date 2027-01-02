@@ -2,6 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cbebd0: switch on sub_140c5b0d0(a3)-1 and dispatch to per-case helpers
 #include <stdint.h>
+#include "types/hkDataArray__Value.h"
+#include "types/hkDataWorldCloner.h"
 extern "C" int hkDataArray_CallVirtualSlot1(char* a);  // 140c5b0d0
 extern "C" unsigned hkDataArray_Value_asInt(char* a);  // 140c5afb0
 extern "C" void sub_140c5aec0(void* a, char* b);
@@ -16,10 +18,8 @@ extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" char* hkDataArray_Value_asString(char* a);  // 140c5b090
 extern "C" void hkDataArray_Value_assign_const_char(void* a, char* b);  // 140c5af70
 
-struct Opaque_140cbebd0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-struct Opaque_140cbebd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" __int64 sub_140cbebd0(Opaque_140cbebd0_a1* object /* src: GUESS (low) */, Opaque_140cbebd0_a2* dstValue /* src: GUESS (low) */, char* element /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140cbebd0(hkDataWorldCloner* object /* src: GUESS (low) */, hkDataArray__Value* dstValue /* src: GUESS (low) */, char* element /* src: GUESS (medium) */) {
     __int64 result = 0;
     __int64 objScratch[3];
     __int64 cloneHandle;

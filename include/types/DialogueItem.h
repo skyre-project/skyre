@@ -34,7 +34,7 @@ struct DialogueItem {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD DialogueItem* Ctor(TESQuest* ownerForm /* src: GUESS (low) */, TESTopic* srcList /* src: GUESS (low) */, TESTopicInfo* srcContainer /* src: GUESS (low) */, char* ctxData /* src: GUESS (low) */); // sub_1405ec490
-    SKD_METHOD void Destruct();                         // sub_1405ec640
+    __declspec(noinline) void Destruct() noexcept;                         // sub_1405ec640
     SKD_METHOD bool FirstResponse();                    // sub_1405ec750
     SKD_METHOD bool NextResponse();                     // sub_1405ec770
     SKD_METHOD DialogueResponse* GetCurrentResponse();  // sub_1405ec790

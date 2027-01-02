@@ -45,7 +45,7 @@ struct DtorBody1401b45f0 : DtorBase1401b45f0 {
 }
 
 // sub_1401b45f0  name: TES::SystemEventAdapter::~SystemEventAdapter  // src: GUESS (confidence: medium) (scalar-deleting pattern: flag bit 1 frees 0x10-byte object; resets vtable, unregisters from BSWin32 )
-// sub_1401b45f0: TES::SystemEventAdapter ctor/scalar-deleting-dtor body; returns this.
+// sub_1401b45f0: Destroys the object; the caller's flag says whether its memory is freed too.
 // body: MUDCRAB (unmapped/support/Obj1b45f0.cpp)
 TES__SystemEventAdapter* TES__SystemEventAdapter::Destruct_1401b45f0(unsigned int flag /* src: GUESS (medium) */) noexcept {
     SKD_FN(1401b45f0);

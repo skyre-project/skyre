@@ -12,14 +12,6 @@
 #include "global_names.h"  // global names
 struct MenuEventHandler;
 
-namespace {
-// Struct_1405b7f70_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405b7f70_menu {
-    unsigned char _pad_0[0x40];
-    void* unk40;  // 40
-};
-static_assert(sizeof(Struct_1405b7f70_menu) == 0x48, "Struct_1405b7f70_menu layout");
-}
 struct MenuControls;
 
 extern "C" unsigned DAT_14369a278;
@@ -52,11 +44,11 @@ extern "C" ModManagerMenu* sub_1405b7f70() {
         menu->MenuEventHandler::_refCount = 0;
         *(void**)&static_cast<MenuEventHandler&>(*menu) = MenuEventHandler_vftable;
         *(unsigned short*)&menu->registered = 0;
-        ((Struct_1405b7f70_menu*)menu)->unk40 = GRefCountImplCore_vftable;
+        menu->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
         menu->unk48 = 1;
         *(void**)menu = ModManagerMenu_vftable;
         *(void**)&static_cast<MenuEventHandler&>(*menu) = ModManagerMenu_vftable_MenuEventHandler;
-        ((Struct_1405b7f70_menu*)menu)->unk40 = ModManagerMenu_vftable_GFxFunctionHandler;
+        menu->__vftable_GFxFunctionHandler_ = ModManagerMenu_vftable_GFxFunctionHandler;
         menu->useTransparentBackground = 0;
         menu->unk0D = 1;
         menu->menuFlags = 0x799;

@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b03f00: resolve record pointers, copy 0x50-byte record, dispatch vfunc +0xC0 on resolved handler.
 #include "types/hkbModifierGenerator.h"
+#include "types/hkbCharacter.h"
 #include "types/hkbModifier.h"
 #include "array_element.h"
-
-namespace {
-// Struct_140b03f00_contextPtr: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140b03f00_contextPtr {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140b03f00_nodeInfos_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -57,7 +50,7 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(ch
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b03f00(hkbModifierGenerator* self, char** contextPtr /* src: GUESS (medium) */, Struct_140b03f00_a3* nodeInfo /* src: GUESS (medium) */) {
     char* dstInfo = (char*)nodeInfo;
-    Struct_140b03f00_v6* behaviorGraph = (Struct_140b03f00_v6*)((Struct_140b03f00_contextPtr*)(*contextPtr))->behaviorGraph;
+    Struct_140b03f00_v6* behaviorGraph = (Struct_140b03f00_v6*)((hkbCharacter*)(*contextPtr))->behaviorGraph;
     if (((char*)nodeInfo)[0x89])
         dstInfo = (char*)ARRAY_ELEMENT(Struct_140b03f00_nodeInfos_el, (*(char**)(behaviorGraph->activeNodes)), nodeInfo->sourceIndex);
     char* generator = (char*)self->generator;
@@ -78,7 +71,7 @@ extern "C" void* sub_140b03f00(hkbModifierGenerator* self, char** contextPtr /* 
         if (modClass == GetGlobal_deb60() || (modifierClass = self->modifier->getClassType(),
                                          result = GetGlobal_b00e0(),
                                          modifierClass == result)) {
-            char* modifierClone = (char*)hkbBehaviorGraph_getNodeClone_ce3b0(((Struct_140b03f00_contextPtr*)(*contextPtr))->behaviorGraph, (char*)self->modifier);
+            char* modifierClone = (char*)hkbBehaviorGraph_getNodeClone_ce3b0((char *)((hkbCharacter*)(*contextPtr))->behaviorGraph, (char*)self->modifier);
             return (*(void* (**)(void*, void*, void*))(*(char**)modifierClone + 0xc0))(modifierClone, contextPtr, dstInfo);
         }
     }

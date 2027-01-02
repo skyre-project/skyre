@@ -1,6 +1,7 @@
 // BGSFootIkRaycastInterfaceDB: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BGSFootIkRaycastInterfaceDB.h
 #include "types/BGSFootIkRaycastInterfaceDB.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -54,15 +55,6 @@ struct Struct_14054ac90_cachedRaycastData_el {
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_14054ac90_cachedRaycastData_el) == 0x38, "Struct_14054ac90_cachedRaycastData_el layout");
-}
-
-namespace {
-// Struct_14054ac90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14054ac90_this {
-    unsigned char _pad_0[0x18];
-    unsigned char tableBody[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_14054ac90_this) == 0x20, "Struct_14054ac90_this layout");
 }
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -130,21 +122,6 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* DAT_1431df418;
 extern "C" char DAT_1418e9ce0[];
 struct MemoryManager;
-namespace {
-// Struct_14054a170_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14054a170_subobj {
-    unsigned char _pad_0[0x10];
-    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-}
-namespace {
-// Struct_14054a170_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14054a170_this {
-    unsigned char _pad_0[0x18];
-    unsigned char raycastMap[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    unsigned char cachedRaycasts[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSFootIkRaycastInterfaceDB)
-};
-}
 namespace {
 // Struct_14054a170_arrInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054a170_arrInfo {
@@ -222,7 +199,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
     SpinLockGuard guard(&g_TESObjectREFR_ForwardToAnimationManagerLocked_data);
     char* result = nullptr;
     uint64_t pairVal = 0;
-    char* tablePtr = (char*)((Struct_14054ac90_this*)this)->tableBody;
+    char* tablePtr = (char*)this->tableBody;
     uint64_t key = apCharacterC;
     unsigned hash = 0;
     BSCRC32_CRC_8Bytes(&hash, key);
@@ -297,7 +274,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
 BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14054c250);
     sub_14054c0c0(&this->cachedRaycasts);  // src: GUESS (low)
-    sub_14054c160(((Struct_14054ac90_this*)this)->tableBody);  // src: GUESS (low)
+    sub_14054c160(&this->tableBody);  // src: GUESS (low)
     BGSFootIkRaycastInterfaceDB_pInstance = 0;
     (*(void**)this) = BSIFootIkRaycastInterfaceDB_vftable;
     if (flags & 1)
@@ -320,7 +297,7 @@ BSIFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::Construct() {
     *(void**)self = BGSFootIkRaycastInterfaceDB_vftable;
 
     // Sub-table header at +0x18: count/capacity fields and element buffer pointer.
-    Struct_14054a170_arrInfo* arrInfo = (Struct_14054a170_arrInfo*)((Struct_14054a170_this*)self)->raycastMap;  // src: GUESS (medium)
+    Struct_14054a170_arrInfo* arrInfo = (Struct_14054a170_arrInfo*)((BGSFootIkRaycastInterfaceDB*)self)->tableBody;  // src: GUESS (medium)
     unsigned int capacity = 1;  // src: GUESS (medium)
     int shiftsLeft = 0x1F;  // src: GUESS (low)
     do {
@@ -350,9 +327,9 @@ BSIFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::Construct() {
         }
     }
 
-    Struct_14054a170_subobj* subobj = (Struct_14054a170_subobj*)((Struct_14054a170_this*)self)->cachedRaycasts;  // src: GUESS (low)
+    clib::BSTArray<CachedRaycastData>* subobj = &((BGSFootIkRaycastInterfaceDB*)self)->cachedRaycasts;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(subobj);
-    BSTArrayBase_ctor(&subobj->count);
+    BSTArrayBase_ctor(&subobj->size);
     ((unsigned int (*)(void* arr, unsigned int want))BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize)(subobj, 0x32);
     return self;  // src: GUESS (low)
 }

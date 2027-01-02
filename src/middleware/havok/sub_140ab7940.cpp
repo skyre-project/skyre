@@ -3,8 +3,7 @@
 // sub_140ab7940: copy byte arg to stack local and forward via vtable slot +0x20 of this->[+0x10] with count 1.
 #include "types/hkOArchive.h"
 #include "types/hkStreamWriter.h"
-extern "C" long long sub_140ab7940(hkOArchive* self, char byteValue /* src: GUESS (medium) */) {
-    char copy = byteValue;
-    hkStreamWriter* obj = self->writer;
-    return ((long long (*)(hkStreamWriter*, char*, int))(*(const hkStreamWriter_vtbl**)obj)->write)(obj, &copy, 1);
+extern "C" long long sub_140ab7940(hkOArchive* self /* src: GUESS (high) */, char a2) {
+    hkStreamWriter* p = self->writer;
+    return ((long long (*)(hkStreamWriter*, char*, int))(*(const hkStreamWriter_vtbl**)p)->write)(p, &a2, 1);
 }

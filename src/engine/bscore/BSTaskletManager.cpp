@@ -13,14 +13,15 @@
 extern "C" char vtbl_141a42fc0[];
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
-extern "C" void __cdecl _Init_thread_header(int* guard);
-extern "C" void __cdecl _Init_thread_footer(int* guard);
-extern "C" void __cdecl _Init_thread_abort(int* guard);
-extern "C" int atexit(void(__cdecl*)(void));
-extern "C" void BSWin32TaskletManager_AtExitDtor(void);
-extern "C" extern BSWin32TaskletManager DAT_14331a840;  // the singleton
-extern "C" extern int DAT_14331b2f0;  // thread-safe static guard
+extern "C" void SKD_MAY_THROW(140ec4f30)(void* manager, unsigned workers) throw(...);  // BSWin32TaskletManager(unsigned)
+extern "C" void BSWin32TaskletManager_dtor(void* manager);  // 140ec5250: ~BSWin32TaskletManager
+namespace {
+struct StaticManager {  // the manager as a static object, with six worker threads
+    alignas(8) unsigned char bytes[0xAB0];
+    __forceinline StaticManager() { SKD_MAY_THROW(140ec4f30)(this, 6); }
+    __forceinline ~StaticManager() { BSWin32TaskletManager_dtor(this); }
+};
+}
 namespace {
 // Struct_140ec3aa0_held: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec3aa0_held {
@@ -29,7 +30,7 @@ struct Struct_140ec3aa0_held {
 };
 static_assert(sizeof(Struct_140ec3aa0_held) == 0x9, "Struct_140ec3aa0_held layout");
 }
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" int DAT_14331b300;
 extern "C" char DAT_14331b310[];
 // Opaque_140ec3b60_entry: an object the code only passes on; src: SHAPE (class not known)
@@ -57,22 +58,8 @@ BSTaskletManager* BSTaskletManager::DeletingDtor(unsigned int flags /* src: GUES
 // static
 BSWin32TaskletManager* BSTaskletManager::QInstance() {
     SKD_FN(140ec3870);
-    if (BSTaskletManager_QInstance_guard > _Init_thread_epoch) {
-        _Init_thread_header(&BSTaskletManager_QInstance_guard);
-        if (BSTaskletManager_QInstance_guard == -1) {
-            BSWin32TaskletManager* singleton = &g_BSWin32TaskletManager;  // src: GUESS (medium) -- the object this getter constructs
-            try {
-                singleton->Construct(6);  // src: GUESS (low)
-                atexit(BSWin32TaskletManager_AtExitDtor);
-            } catch (...) {
-                _Init_thread_abort(&BSTaskletManager_QInstance_guard);
-                throw;
-            }
-            _Init_thread_footer(&BSTaskletManager_QInstance_guard);
-            return singleton;  // src: GUESS (low)
-        }
-    }
-    return &g_BSWin32TaskletManager;
+    static StaticManager manager;
+    return (BSWin32TaskletManager*)manager.bytes;
 }
 
 // sub_140ec39f0  name: BSTaskletManager::CreateTaskGroup  // src: FO4_PDB (BSTaskletManager::CreateTaskGroup, exact hash of the masked bytes, unique on both sides)

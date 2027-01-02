@@ -6,7 +6,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017cd30  name: ExtraHorse::~ExtraHorse  // src: COMMONLIB (vtable slot 0x0: ~ExtraHorse() override)
-// BSExtraData scalar deleting dtor (vtable store, conditional sized free, returns this)
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ExtraHorse* ExtraHorse::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(14017cd30);
     // install the ExtraHorse vtable before any free

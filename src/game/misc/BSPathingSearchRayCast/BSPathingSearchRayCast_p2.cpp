@@ -3,6 +3,7 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSPathingSearchRayCast.cpp.
 #include "polymorphic_object.h"
 #include "types/hkpWorld.h"
+#include "types/BSPathingRequest.h"
 #include "types/bhkWorld.h"
 #include "types/ahkpWorld.h"
 #include "types/hkMemoryRouter.h"
@@ -50,24 +51,6 @@ static_assert(sizeof(Struct_141240df0_xformA2) == 0x94, "Struct_141240df0_xformA
 }
 
 namespace {
-// Struct_141240310_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141240310_unk68 {
-    unsigned char _pad_0[0x10];
-    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141240310_unk68) == 0x18, "Struct_141240310_unk68 layout");
-}
-
-namespace {
-// Struct_141240df0_xformB_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141240df0_xformB_2 {
-    unsigned char _pad_0[0x24];
-    unsigned char extraInfo[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_141240df0_xformB_2) == 0x28, "Struct_141240df0_xformB_2 layout");
-}
-
-namespace {
 // Struct_141240310_guardNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141240310_guardNode {
     unsigned char _pad_0[0x430];
@@ -85,23 +68,6 @@ struct Struct_141240560_queryObj {
     long long unkB8;                    // B8
 };
 static_assert(sizeof(Struct_141240560_queryObj) == 0xC0, "Struct_141240560_queryObj layout");
-}
-
-namespace {
-// Struct_141240df0_xformB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141240df0_xformB {
-    unsigned char _pad_0[0x8];
-    int earlyOutHitFraction;  // 08  src: GUESS (low) (field of hkpClosestRayHitCollector)
-    unsigned char _pad_C[0x14];
-    int hitFraction;  // 20  src: GUESS (medium)
-    unsigned char _pad_24[0xC];
-    int shapeKey;  // 30  src: GUESS (low)
-    unsigned char _pad_34[0x1C];
-    int shapeKeyIndex;  // 50  src: GUESS (low)
-    unsigned char _pad_54[0xC];
-    long long rootCollidable;  // 60  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141240df0_xformB) == 0x68, "Struct_141240df0_xformB layout");
 }
 
 // Opaque_141240310_blockEnd: an object the code only passes on; src: SHAPE (class not known)
@@ -192,7 +158,7 @@ void BSPathingSearchRayCast::PerformRayCast() {
     transform[6] = this->boundsMax.z * kFloat_0p0142875;
     transform[7] = 0.0f;
 
-    Struct_141240310_holder* holder = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->location);  // src: GUESS (low)
+    Struct_141240310_holder* holder = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)&((BSPathingRequest*)this->request)->start);  // src: GUESS (low)
     BSPathingCell* scene = (BSPathingCell*)holder->cell;  // src: GUESS (low)
     bhkWorld* node = scene->GetBhkWorld();  // src: GUESS (low)
     bhkSerializable* nodeRef = node;  // src: GUESS (low)
@@ -230,7 +196,7 @@ void BSPathingSearchRayCast::PerformRayCast() {
 // sub_141240560: ray-cast query setup on self; allocates hit-result and collector objects, returns success flag.
 char BSPathingSearchRayCast::Init() {
     SKD_FN(141240560);
-    Struct_141240310_holder* managerSlot = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->location);  // src: GUESS (medium)
+    Struct_141240310_holder* managerSlot = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)&((BSPathingRequest*)this->request)->start);  // src: GUESS (medium)
     BSPathingCell* manager = (BSPathingCell*)managerSlot->cell;  // src: GUESS (low)
     Struct_141240560_queryObj* queryObj = (Struct_141240560_queryObj*)manager->GetBhkWorld();  // src: GUESS (low)
     *(char**)&this->havokWorld = (char*)queryObj;
@@ -330,13 +296,13 @@ bool BSPathingSearchRayCast::SetupRay(float* origin /* src: GUESS (medium) */, f
     *(long long*)&xformA->unk44 = -1;
     xformA->unk70 = 0;
     xformA->unk50 = -1;
-    Struct_141240df0_xformB* xformB = (Struct_141240df0_xformB*)*(char**)&this->hitCollector;  // src: GUESS (medium)
-    xformB->rootCollidable = 0;
-    xformB->hitFraction = 0x3F800000;
-    *(long long*)((Struct_141240df0_xformB_2*)xformB)->extraInfo = -1;
-    xformB->shapeKeyIndex = 0;
-    xformB->shapeKey = -1;
-    xformB->earlyOutHitFraction = 0x3F800000;
+    hkpClosestRayHitCollector* xformB = this->hitCollector;  // src: GUESS (medium)
+    xformB->rayHit.rootCollidable = 0;
+    xformB->rayHit.hitFraction = 1.0f;
+    *(long long*)&xformB->rayHit.extraInfo = -1;
+    xformB->rayHit.shapeKeyIndex = 0;
+    xformB->rayHit.shapeKeys[0] = -1;
+    xformB->earlyOutHitFraction = 1.0f;
     ++*(int*)&this->rayCastCount;
     // 0.0142875 is a unit scale applied to the origin components
     scaledOrigin.m128_f32[0] = origin[0] * 0.0142875f;

@@ -3,6 +3,7 @@
 #include "mem_context.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/ContainerObject.h"
+#include "types/ContainerItemExtra.h"
 #include "types/_nested.h"
 #include "types/ContainerObject.h"
 #include "types/Struct_1401e0610.h"
@@ -41,25 +42,6 @@ struct Struct_1401e0f90_dstIdx {
 }
 
 namespace {
-// Struct_1401e0360_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1401e0360_entry {
-    unsigned char _pad_0[0x10];
-    void* itemExtra;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1401e0360_entry) == 0x18, "Struct_1401e0360_entry layout");
-}
-
-namespace {
-// Struct_1401e01d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401e01d0_record {
-    unsigned char _pad_0[0x8];
-    long long boundObject;                    // 08  src: GUESS (medium)
-    char* itemExtra;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401e01d0_record) == 0x18, "Struct_1401e01d0_record layout");
-}
-
-namespace {
 // Struct_1401e0a80_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e0a80_entry {
     int count;  // 00  src: GUESS (medium)
@@ -71,9 +53,6 @@ static_assert(sizeof(Struct_1401e0a80_entry) == 0x10, "Struct_1401e0a80_entry la
 
 // Opaque_1401e0f90_scrap__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e0f90_scrap__p;
-
-// Opaque_1401e01d0_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1401e01d0_child;
 
 extern "C" char DAT_1417f92a8[];
 extern "C" char DAT_1417df548[];
@@ -127,16 +106,6 @@ static_assert(sizeof(Struct_1401e0450_entry) == 0x18, "Struct_1401e0450_entry la
 }
 // Opaque_1401e0450_rawAlloc2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e0450_rawAlloc2;
-namespace {
-// Struct_1401e0450_rawAlloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401e0450_rawAlloc {
-    int count;  // 00  src: GUESS (medium)
-    unsigned char _pad_4[0x4];
-    void* boundObject;                        // 08  src: GUESS (medium)
-    void* itemExtra;                        // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1401e0450_rawAlloc) == 0x18, "Struct_1401e0450_rawAlloc layout");
-}
 extern "C" void TESContainer_AddToHead(void* a, void* b);
 extern "C" char* ContainerItemExtra_ctor(void* a);
 struct MemoryManager;
@@ -254,23 +223,23 @@ TESBoundObject* TESContainer::InitItem(TESBoundObject* ctx /* src: GUESS (low) *
     TESBoundObject* ret = 0;  // src: GUESS (low) last resolve result [retyped ret -> TESBoundObject*: GUESS (confidence: low), read off the code]
     unsigned idx;  // src: GUESS (medium) loop index
     for (idx = 0; idx < this->numContainerObjects; ++idx) {
-        Struct_1401e01d0_record* record = (Struct_1401e01d0_record*)((void**)this->containerObjects)[idx];  // src: GUESS (medium) entry in container array
-        unsigned formID = *(unsigned int*)&record->boundObject;  // src: GUESS (medium) id used for form lookup
+        ContainerObject* record = (ContainerObject*)((void**)this->containerObjects)[idx];  // src: GUESS (medium) entry in container array
+        unsigned formID = *(unsigned int*)&record->object;  // src: GUESS (medium) id used for form lookup
         TESFile* file = TESForm_GetFile(ctx, -1);  // src: GUESS (low) file handle from ctx
         TESForm_AddCompileIndex(&formID, file);
         TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium) form resolved from id
         ret = (TESBoundObject*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);  // src: GUESS (low)
-        record->boundObject = (long long)ret;
+        record->object = (TESBoundObject *)(long long)ret;
         // Re-check via vtable slot 0x32 on ctx when resolution fails and no guard is set
         if (!ret && ctx && !g_BGSBipedModelList_ResolveListFormRef_flag) {
             g_BGSBipedModelList_ResolveListFormRef_flag = 1;
             ctx->GetFormEditorID();
             g_BGSBipedModelList_ResolveListFormRef_flag = 0;
         }
-        Opaque_1401e01d0_child* child = (Opaque_1401e01d0_child*)record->itemExtra;  // src: GUESS (low) attached sub-object
+        ContainerItemExtra* child = (ContainerItemExtra*)record->itemExtra;  // src: GUESS (low) attached sub-object
         if (child)
             ret = (TESBoundObject*)ContainerItemExtra_InitItem(child, ctx);  // src: GUESS (low)
-        if (!record->boundObject) {
+        if (!record->object) {
             // Failed to resolve: shift remaining entries down and free the record
             unsigned dst = idx;  // src: GUESS (low) shift destination index
             unsigned count = this->numContainerObjects;  // src: GUESS (low) current entry count
@@ -300,7 +269,7 @@ void TESContainer::ClearContainerObjects() {
     for (unsigned i = 0; i < this->numContainerObjects; ++i) {  // src: GUESS (high)
         ContainerObject* entry = this->containerObjects[i];  // src: GUESS (medium)
         if (entry) {
-            operator_delete_sized(((Struct_1401e0360_entry*)entry)->itemExtra, 0x18);
+            operator_delete_sized(entry->itemExtra, 0x18);
             operator_delete_sized(entry, 0x18);
         }
     }
@@ -420,7 +389,7 @@ void TESContainer::CollectUniqueInventoryObjects(Opaque_1401e0f90_scrap__p* scra
 }
 
 // sub_1401e1160  name: TESContainer::~TESContainer  // src: COMMONLIB (vtable slot 0x0: ~TESContainer() override)
-// sub_1401e1160: scalar deleting dtor (TESContainer -> BaseFormComponent), frees 0x18-byte object if a2&1
+// sub_1401e1160: Destroys the object; the caller's flag says whether its memory is freed too.
 TESContainer* TESContainer::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1401e1160);
     // vtable is swapped to the derived dtor first, then to the base vtable before the base dtor runs
@@ -462,11 +431,11 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
         }
     }
     // No match: allocate and link a new entry.
-    Struct_1401e0450_rawAlloc* rawAlloc = (Struct_1401e0450_rawAlloc*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
+    ContainerObject* rawAlloc = (ContainerObject*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
     entry = (Struct_1401e0450_entry*)rawAlloc;
     if (rawAlloc) {
         rawAlloc->count = 1;
-        rawAlloc->boundObject = 0;
+        rawAlloc->object = 0;
         rawAlloc->itemExtra = 0;
     } else {
         entry = 0;

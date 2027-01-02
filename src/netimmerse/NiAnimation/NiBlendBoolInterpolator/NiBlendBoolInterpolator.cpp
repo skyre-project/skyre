@@ -17,18 +17,9 @@
 #include "new_object.h"
 
 namespace {
-// Struct_140f72c00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f72c00_unk00 {
-    unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140f72c00_unk00) == 0x158, "Struct_140f72c00_unk00 layout");
-}
-
-namespace {
 // Struct_140f72c00_interp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f72c00_interp {
-    Struct_140f72c00_unk00* unk00;  // 00
+    NiInterpolator_vtbl* unk00;  // 00
 };
 static_assert(sizeof(Struct_140f72c00_interp) == 0x8, "Struct_140f72c00_interp layout");
 }
@@ -178,7 +169,7 @@ bool NiBlendBoolInterpolator::Update6(float time, NiObjectNET* target /* src: GU
                             if (updateTime != kFloat_NegMax_copy2) {
                                 unsigned char tempVal;  // src: GUESS (medium) (value output of Update6)
                                 typedef bool (*UpdateFn)(void*, float, void*, unsigned char*);
-                                UpdateFn fn = ((UpdateFn)((const NiInterpolator_vtbl*)interp->unk00)->Update6);  // src: GUESS (medium) (vtbl slot 0x2A, Update6); class: GUESS (confidence: medium) (read, not recorded)
+                                UpdateFn fn = ((UpdateFn)interp->unk00->Update6);  // src: GUESS (medium) (vtbl slot 0x2A, Update6); class: GUESS (confidence: medium) (read, not recorded)
                                 bool ok = fn(interp, updateTime, target, &tempVal);  // src: GUESS (medium) (update succeeded)
                                 items = (InterpArrayItem*)this->interpArray;
                                 if (ok) {

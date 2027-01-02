@@ -1,6 +1,10 @@
 // CombatBehaviorHover: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorHover.h
+#include <math.h>
 #include "types/CombatBehaviorHover.h"
+#include "types/NiPoint3.h"
+#include "tls_block.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/BSRandom.h"
 #include "types/Character.h"
 #include "types/Struct_14088d9d0.h"
@@ -21,29 +25,12 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 namespace {
-// Struct_1408a9a40_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a9a40_currentThread {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a9a40_currentThread) == 0x160, "Struct_1408a9a40_currentThread layout");
-}
-namespace {
 // Struct_1408a9a40_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a9a40_unk10 {
     unsigned char _pad_0[0x1A0];
     float optimalRange;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a9a40_unk10) == 0x1A4, "Struct_1408a9a40_unk10 layout");
-}
-namespace {
-// Struct_1408a9a40_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a9a40_DAT_14331c458 {
-    float x;                        // 00  src: GUESS (medium)
-    float y;                        // 04  src: GUESS (medium)
-    float z;                        // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a9a40_DAT_14331c458) == 0xC, "Struct_1408a9a40_DAT_14331c458 layout");
 }
 namespace {
 // Struct_1408a9a40_data: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -154,43 +141,12 @@ inline float Flt(const char* p) { return *(const float*)p; }
 }
 struct Actor;
 namespace {
-struct Struct_1408aa3c0_ctx;
-}
-namespace {
 // Struct_1408aa3c0_ctx_unk158: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408aa3c0_ctx::unk158; class not known)
 struct Struct_1408aa3c0_ctx_unk158 {
     unsigned char _pad_0[0x20];
     char* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408aa3c0_ctx_unk158) == 0x28, "Struct_1408aa3c0_ctx_unk158 layout");
-}
-namespace {
-// Struct_1408aa3c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa3c0_ctx {
-    unsigned char _pad_0[0x158];
-    Struct_1408aa3c0_ctx_unk158* controller;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa3c0_ctx) == 0x160, "Struct_1408aa3c0_ctx layout");
-}
-namespace {
-// Struct_1408aa3c0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408aa3c0_threadData {
-    unsigned char _pad_0[0x6A0];
-    Struct_1408aa3c0_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408aa3c0_threadData) == 0x6A8, "Struct_1408aa3c0_threadData layout");
-}
-namespace {
-// Struct_1408aa3c0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408aa3c0_obj {
-    unsigned char _pad_0[0x28];
-    unsigned int actorHandle;  // 28  src: GUESS (medium)
-    unsigned char _pad_2C[0x9C];
-    unsigned int useActorPointers;  // C8  src: GUESS (medium)
-    unsigned char _pad_CC[0x4];
-    void* actorPointer;  // D0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408aa3c0_obj) == 0xD8, "Struct_1408aa3c0_obj layout");
 }
 extern "C" void Actor_RequestStopHover(Actor* aw1);  // 1406a4e10
 extern "C" unsigned int _tls_index;
@@ -235,7 +191,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 long long CombatBehaviorHover::Enter() {
     SKD_FN(1408a9a40);
     CombatBehaviorHover* slots = this;
-    CombatThreadContext* sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_currentThread*)tls_currentThread)->behaviorController + 0x20);
+    CombatThreadContext* sel = (CombatThreadContext*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);
     HandleRef actorHolder;
     Character* actor;  // src: GUESS (confidence: medium) (read off the code: actor -> Character)
     if (sel->useActorPointers) {
@@ -251,7 +207,7 @@ long long CombatBehaviorHover::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorHolder.handle, (char**)&actorRef);
         actor = actorRef;
     }
-    sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_currentThread*)tls_currentThread)->behaviorController + 0x20);
+    sel = (CombatThreadContext*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);
     HandleRef targetHolder;
     TESObjectREFR* target;
     if (sel->useActorPointers) {
@@ -273,7 +229,7 @@ long long CombatBehaviorHover::Enter() {
     goals.cap = 0;
     BSTArrayBase_ctor((char*)&goals.size);
     if (unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount <= 1) {
-        Struct_14088d9d0* s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_currentThread*)tls_currentThread)->behaviorController + 0x20);
+        Struct_14088d9d0* s = (Struct_14088d9d0*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);
         float dist = ((Struct_1408a9a40_unk10*)s->unk10)->optimalRange;
         float A[3] = {0.0f, 0.0f, 0.0f};
         float B[3] = {0.0f, 0.0f, 0.0f};
@@ -281,7 +237,7 @@ long long CombatBehaviorHover::Enter() {
         CombatUtilities::CalculateAnticipatedLocation(actor, Flt(fCombatAnticipateTime), B);
         float dy = B[1] - A[1];
         float dx = B[0] - A[0];
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
+        float len = sqrtf(dx * dx + dy * dy);
         float vx, vy;
         if (len > 1e-6f) {
             float inv = 1.0f / len;
@@ -309,9 +265,9 @@ long long CombatBehaviorHover::Enter() {
             unsigned i = 0;
             do {
                 Goal e;
-                e.pos[0] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->x;
-                e.pos[1] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->y;
-                e.pos[2] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_ZERO)->z;
+                e.pos[0] = ((NiPoint3*)NiPoint3_ZERO)->x;
+                e.pos[1] = ((NiPoint3*)NiPoint3_ZERO)->y;
+                e.pos[2] = ((NiPoint3*)NiPoint3_ZERO)->z;
                 e.f0c = 3.402823466e+38F;
                 BSPathingLocation_ctor_b65c0(&e.loc);
                 e.f40 = 3.402823466e+38F;
@@ -355,9 +311,9 @@ long long CombatBehaviorHover::Enter() {
                     GoalParams gp;
                     float heading = NiPoint3_GetUnclampedZAngleFromVector(w);
                     gp.kind = 1;
-                    gp.maxv[0] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->x;
-                    gp.maxv[1] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->y;
-                    gp.maxv[2] = ((Struct_1408a9a40_DAT_14331c458*)NiPoint3_INFINITY_POINT3)->z;
+                    gp.maxv[0] = ((NiPoint3*)NiPoint3_INFINITY_POINT3)->x;
+                    gp.maxv[1] = ((NiPoint3*)NiPoint3_INFINITY_POINT3)->y;
+                    gp.maxv[2] = ((NiPoint3*)NiPoint3_INFINITY_POINT3)->z;
                     gp.heading = heading;
                     gp.zero = 0;
                     BSPathingGoal_SetFaceTarget(&e, &gp);
@@ -377,7 +333,7 @@ long long CombatBehaviorHover::Enter() {
                         d->f44 = e.f44;
                         d->f48 = e.f48;
                     }
-                    s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_currentThread*)tls_currentThread)->behaviorController + 0x20);
+                    s = (Struct_14088d9d0*)*(char**)((char *)((CombatBehaviorThread*)tls_currentThread)->controller + 0x20);
                 }
                 BSPathingLocation_dtor_b6ab0(&e.loc);
                 ++i;
@@ -422,15 +378,15 @@ void CombatBehaviorHover::Exit() {
     CombatBehaviorHover* self /* src: GUESS (high) */ = this;
     // Gate: only proceed when the float at +0x14 is non-zero.
     if (self->hoverTimer.targetTime != 0.0f) {
-        Struct_1408aa3c0_threadData* threadData = (Struct_1408aa3c0_threadData*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) TLS slot for this thread
-        Struct_1408aa3c0_ctx* ctx = threadData->currentThread;  // src: GUESS (medium) per-thread context
-        Struct_1408aa3c0_obj* obj = (Struct_1408aa3c0_obj*)ctx->controller->unk20;  // src: GUESS (medium) actor-related object
+        ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) TLS slot for this thread
+        CombatBehaviorThread* ctx = (CombatBehaviorThread *)threadData->currentThread;  // src: GUESS (medium) per-thread context
+        CombatThreadContext* obj = (CombatThreadContext*)((Struct_1408aa3c0_ctx_unk158 *)ctx->controller)->unk20;  // src: GUESS (medium) actor-related object
 
         char* target;  // src: GUESS (medium) pointer to resolved reference
         unsigned int handle;  // src: GUESS (medium) actor handle
         if (obj->useActorPointers != 0) {
             // Object already holds a direct pointer; no handle lookup needed.
-            target = (char*)obj->actorPointer;
+            target = (char*)obj->actor;
             handle = 0;
         } else {
             handle = obj->actorHandle;

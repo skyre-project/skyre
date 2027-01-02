@@ -173,7 +173,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD TESObjectCELL* Construct();              // sub_1402b7ce0
     SKD_METHOD void* ReleaseMembers();                  // sub_1402b7f10
     SKD_METHOD int ClearData_1402b8200();               // sub_1402b8200
-    SKD_METHOD TESObjectLAND* GetLand();                // sub_1402bcbf0
+    __declspec(noinline) TESObjectLAND* GetLand();                // sub_1402bcbf0
     SKD_METHOD void* GetOrCreateRoomForRef(unsigned* handlePtr, bool flag); // sub_1402da3d0
     SKD_METHOD void AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_1402dafa0
     SKD_METHOD void SetBoundMarkersHidden(char setFlag /* src: GUESS (medium) */); // sub_1401b5740

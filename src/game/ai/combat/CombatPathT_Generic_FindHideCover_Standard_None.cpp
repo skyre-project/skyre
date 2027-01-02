@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 struct BSPathingRequest;
 #include "types/Actor.h"
+#include "engine_views.h"
 #include "types/CombatPathingRequestGeneric.h"
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
@@ -27,24 +28,6 @@ struct Struct_1408a4f60_srcRequest_2 {
     unsigned char searchPolicy[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4f60_srcRequest_2) == 0x128, "Struct_1408a4f60_srcRequest_2 layout");
-}
-
-namespace {
-// Struct_1408a4ae0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a4ae0_this {
-    unsigned char _pad_0[0x48];
-    unsigned char searchPolicy[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a4ae0_this) == 0x50, "Struct_1408a4ae0_this layout");
-}
-
-namespace {
-// Struct_1408a4b90_tmpRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a4b90_tmpRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408a4b90_tmpRef) == 0x10, "Struct_1408a4b90_tmpRef layout");
 }
 
 namespace {
@@ -141,7 +124,7 @@ void CombatPathT_Generic_FindHideCover_Standard_None::SaveGame_1408a4ae0(BGSSave
             ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     CombatObject_Save(w, (VObj*)*(void**)&this->unk40);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408a4ae0_this*)this)->searchPolicy, w);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)this->searchPolicy, w);
 }
 // sub_1408a4b90  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // Refreshes cached refcounted pointers at +0x38/+0x40 from a2 lookups, then sub_1408e45b0 and optional sub_1408d8fd0 when state==6.
@@ -157,14 +140,14 @@ long long CombatPathT_Generic_FindHideCover_Standard_None::LoadGame_1408a4b90(BG
         char* prev38 = (char*)this->request;  // src: GUESS (medium) old cached ref
         if (newRef != prev38) {
             if (newRef) _InterlockedIncrement((volatile long*)(newRef + 8));
-            this->request = newRef;
+            this->request = (CombatPathingRequest*)newRef;
             if (prev38 && _InterlockedExchangeAdd((volatile long*)(prev38 + 8), -1) == 1)
                 ((PolymorphicObject*)prev38)->DeletingDtor(1);
         }
         if (newRef && _InterlockedExchangeAdd((volatile long*)(newRef + 8), -1) == 1)
             ((PolymorphicObject*)newRef)->DeletingDtor(1);
-        Struct_1408a4b90_tmpRef* tmpRef = (Struct_1408a4b90_tmpRef*)out;  // src: GUESS (low)
-        if (tmpRef && _InterlockedExchangeAdd((volatile long*)tmpRef->refCount, -1) == 1)
+        CountedObject* tmpRef = (CountedObject*)out;  // src: GUESS (low)
+        if (tmpRef && _InterlockedExchangeAdd((volatile long*)&tmpRef->refCount, -1) == 1)
             ((PolymorphicObject*)tmpRef)->DeletingDtor(1);
     }
     CombatProjectileAimController* resolved = ReadTaggedObject_55090(src);  // src: GUESS (medium) lookup result
@@ -175,13 +158,12 @@ long long CombatPathT_Generic_FindHideCover_Standard_None::LoadGame_1408a4b90(BG
         if (prev40 && _InterlockedExchangeAdd((volatile long*)&prev40->_refCount, -1) == 1)
             prev40->DeleteThis();
     }
-    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)((Struct_1408a4ae0_this*)this)->searchPolicy, src);  // src: GUESS (low)
+    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)this->searchPolicy, src);  // src: GUESS (low)
     if ((int)this->state == 6)  // state field; state==6 gates the extra call
         return ((long long (*)(void*))CombatPath_Queue)(this);
     return result;
 }
 // sub_1408a4d10  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
-// sub_1408a4d10: cloned from sub_1408940d0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int CombatPathT_Generic_FindHideCover_Standard_None::RefreshTargetRef_1408a4d10() {
     SKD_FN(1408a4d10);
     ObjRel guard;  // src: GUESS (medium) (scope guard releasing obj on exit)
@@ -230,7 +212,7 @@ unsigned int CombatPathT_Generic_FindHideCover_Standard_None::IsValidDestination
     HandleGuard g;
     g.p = (void**)this->request;
     if (g.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408a4b90_tmpRef*)g.p)->refCount);
+        _InterlockedIncrement((volatile long*)&((CountedObject*)g.p)->refCount);
     unsigned char valid = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&g.p);  // src: GUESS (medium)
     return (unsigned int)(unsigned char)(valid);
 }
@@ -248,7 +230,7 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CreateFindHideCoverReques
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->_refCount);
         generic->ref = ref;
-        _mm_storeu_si128((__m128i*)&generic->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408a4ae0_this*)this)->searchPolicy));
+        _mm_storeu_si128((__m128i*)&generic->searchPolicy, _mm_loadu_si128((const __m128i*)this->searchPolicy));
     } else {
         generic = 0;
     }
@@ -259,7 +241,7 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CreateFindHideCoverReques
             return this->request;
         if (generic)
             _InterlockedIncrement((volatile long*)&generic->refCount);
-        this->request = generic;
+        this->request = (CombatPathingRequest*)generic;
         if (!old)
             return generic;  // src: GUESS (low)
         if (_InterlockedExchangeAdd((volatile long*)(old + 8), -1) == 1)
@@ -294,7 +276,7 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CloneCombatPathingRequest
     // The slot takes its own reference to the new request.
     if (clone)
         _InterlockedIncrement((volatile long*)&clone->refCount);
-    this->request = clone;
+    this->request = (CombatPathingRequest*)clone;
     if (!oldRequest)
         return clone;  // src: GUESS (low)
     // Last reference dropped: release the old request.
@@ -303,7 +285,6 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CloneCombatPathingRequest
     return this->request;
 }
 // sub_1408a5080  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindHideCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
-// sub_1408a5080: object teardown; releases refcounted members at +0x38/+0x40, base dtor, optional delete(0x60).
 unsigned long long* CombatPathT_Generic_FindHideCover_Standard_None::Destruct_1408a5080(char deleteSelf /* src: GUESS (high) */) {
     SKD_FN(1408a5080);
     // reset the vtable to the derived class before running base teardown

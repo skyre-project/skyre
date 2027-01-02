@@ -71,8 +71,6 @@ void* MovementMessageWarpToLocation::Construct_141217c00(void* src /* src: GUESS
 }
 
 // sub_141217c60  name: MovementMessageWarpToLocation::~MovementMessageWarpToLocation  // src: LE_MAP (??1MovementMessageWarpToLocation@@UAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_141217c60 -- MovementMessageWarpToLocation destructor body: install its vtbl (0x141ac46f8), destroy the
-// member at +0x10 (sub_1411b6ab0) and run the base destructor (sub_141236d50).
 void MovementMessageWarpToLocation::Destruct() {
     SKD_FN(141217c60);
     ((void**)this)[0] = vtbl_141ac46f8;

@@ -2,16 +2,8 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Walks parent chain via vfunc(0x48) index, copies 0x28-byte record into out-struct (a3), resolves name via sub_140ab5ab0.
 #include "types/hkDataClassDict.h"
+#include "types/hkDataWorldDict.h"
 #include <windows.h>
-
-namespace {
-// Struct_140c60d50_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c60d50_unk00 {
-    unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140c60d50_unk00) == 0x50, "Struct_140c60d50_unk00 layout");
-}
 
 namespace {
 // Struct_140c60d50_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -26,15 +18,6 @@ struct Struct_140c60d50_a3 {
     unsigned long long unk28;  // 28
 };
 static_assert(sizeof(Struct_140c60d50_a3) == 0x30, "Struct_140c60d50_a3 layout");
-}
-
-namespace {
-// Struct_140c60d50_v6_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c60d50_v6::unk10; class not known)
-struct Struct_140c60d50_v6_unk10 {
-    unsigned char _pad_0[0x10];
-    char* tracker;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c60d50_v6_unk10) == 0x18, "Struct_140c60d50_v6_unk10 layout");
 }
 
 namespace {
@@ -67,7 +50,7 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140c60d50(hkDataClassDict* self /* src: GUESS (medium) */, int memberIndex /* src: GUESS (medium) */, Struct_140c60d50_a3* out /* src: GUESS (medium) */) {
     hkDataClassDict* unk28 = self;
-    unsigned long long result = (*(unsigned long long (**)(void*))((*(Struct_140c60d50_unk00**)self))->unk48)(self);
+    unsigned long long result = (*(unsigned long long (**)(void*))&((*(hkDataClassDict**)self))->memberInfoSize)(self);
     int sum = memberIndex - (int)result;
     while (1) {
         sum += unk28->memberInfoSize;
@@ -85,7 +68,7 @@ extern "C" unsigned long long sub_140c60d50(hkDataClassDict* self /* src: GUESS 
     void* unk10 = memberInfo->typeNode->unk10;
     void* memberClass;
     if (unk10)
-        memberClass = hkCachedHashMap_getWithDefault(((Struct_140c60d50_v6_unk10*)self->world)->tracker + 8, unk10, 0);
+        memberClass = hkCachedHashMap_getWithDefault((char *)((hkDataWorldDict*)self->world)->tracker + 8, unk10, 0);
     else
         memberClass = 0;
     out->memberClass = memberClass;

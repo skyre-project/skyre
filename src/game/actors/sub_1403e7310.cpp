@@ -1,17 +1,8 @@
 // name: Actor::AppendToSlotArray  // src: GUESS (confidence: medium) (lazy-create pattern, appends entry to array)
 // Lazily creates the per-slot object at +0x4A8 and its array at +0x90, then appends a3 to the array.
 #include "types/MemoryManager.h"
-
-namespace {
-// Struct_1403e7310_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403e7310_array {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403e7310_array) == 0x18, "Struct_1403e7310_array layout");
-}
+#include "types/SlotBitmaskSet.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_1403e7310_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,9 +15,6 @@ static_assert(sizeof(Struct_1403e7310_slotObj) == 0x98, "Struct_1403e7310_slotOb
 
 // Opaque_1403e7310_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e7310_entry;
-
-// Opaque_1403e7310_rawSlot: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1403e7310_rawSlot;
 
 namespace {
 // Struct_1403e7310_slotBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -60,17 +48,17 @@ extern "C" void sub_1403e7310(char* self /* src: GUESS (medium) */, int slotInde
     Struct_1403e7310_slotObj* slotObj = (Struct_1403e7310_slotObj*)slotBase->slotObj;  // src: GUESS (medium)
     if (!slotObj) {
         // Lazy init guarded by the one-time flag (2 = already initialised).
-        Opaque_1403e7310_rawSlot* rawSlot = (Opaque_1403e7310_rawSlot*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
+        SlotBitmaskSet* rawSlot = (SlotBitmaskSet*)MemoryManager::Instance().Allocate(0xC8, 0, 0);  // src: GUESS (medium)
         if (rawSlot)
             slotObj = (Struct_1403e7310_slotObj*)TESRace_FaceRelatedData_ctor(rawSlot);
         else
             slotObj = 0;
         slotBase->slotObj = slotObj;
     }
-    Struct_1403e7310_array* array = (Struct_1403e7310_array*)slotObj->entryArray;  // src: GUESS (medium)
+    clib::BSTArray<void>* array = (clib::BSTArray<void>*)slotObj->entryArray;  // src: GUESS (medium)
     if (!array) {
         char* arrayRaw = (char*)MemoryManager::Instance().Allocate(0x18, 0, 0);  // src: GUESS (medium)
-        array = (Struct_1403e7310_array*)arrayRaw;
+        array = (clib::BSTArray<void>*)arrayRaw;
         if (arrayRaw) {
             BSTArrayHeapAllocator_ctor(arrayRaw);
             BSTArrayBase_ctor(&array->size);

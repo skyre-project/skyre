@@ -36,7 +36,7 @@ extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long
 extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(void);  // 1411c1290
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
@@ -150,7 +150,7 @@ __forceinline void AddKnownPlaces(CombatPathBuilderOpen* builder) {
         if (index != 0xFFFFFFFF) {
             PathLocation copy(place);
             clib::NiPoint3 to = direction;
-            BSPathBuilder_ctor_03cd0(&nodes.data[index], &copy, (unsigned int*)&to);
+            BSPathingNode_ctor_03cd0(&nodes.data[index], &copy, (unsigned int*)&to);
         }
     }
 }
@@ -203,14 +203,6 @@ __forceinline void FinishSolution(CombatPathBuilderOpen* builder) {
 }
 
 }  // namespace detailed_path
-namespace {
-// Struct_1408e17c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408e17c0_self {
-    unsigned char _pad_0[0x50];
-    unsigned char rayCastPathRequest[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPathBuilderOpen)
-};
-static_assert(sizeof(Struct_1408e17c0_self) == 0x58, "Struct_1408e17c0_self layout");
-}
 namespace {
 struct Rec_1408e17c0;
 struct ScrapArray {
@@ -284,7 +276,7 @@ bool CombatPathBuilderOpen::ValidateStart() {
     CombatPathBuilder* self = (CombatPathBuilder*)this;
     // state 1 means a pending request is already in flight; resolve it first
     if ((uint32_t)self->state == 1) {
-        bool res = CombatRayCastPath_GetResult(((Struct_1408e17c0_self*)self)->rayCastPathRequest, &self->startLocation[0]);  // src: GUESS (high)
+        bool res = CombatRayCastPath_GetResult(&((CombatPathBuilderOpen*)self)->rayCastPathRequest, &self->startLocation[0]);  // src: GUESS (high)
         if (!res)
             self->state = 4;
         return res;
@@ -295,7 +287,7 @@ bool CombatPathBuilderOpen::ValidateStart() {
 
     LocalScrapArray arr;  // src: GUESS (medium)
     if (CombatPathBuilder_FindCloseEdges(self, &self->startLocation[0], fCombatPathingStartRayCastPathDistance, &arr)) {
-        self->state = 2 - (uint32_t)CombatRayCastPath_BuildPath_de410(((Struct_1408e17c0_self*)self)->rayCastPathRequest, &self->startLocation[0], &arr);
+        self->state = 2 - (uint32_t)CombatRayCastPath_BuildPath_de410(&((CombatPathBuilderOpen*)self)->rayCastPathRequest, &self->startLocation[0], &arr);
     } else {
         self->state = 4;
     }

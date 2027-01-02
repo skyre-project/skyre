@@ -76,7 +76,7 @@ struct BGSProcedureTyped : public BGSProcedureBase {
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFlightGrabParamTypes(unsigned int flags); // sub_14046e6a0
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFollowParamTypes(unsigned int freeFlags /* src: GUESS (medium) */); // sub_1404723b0
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureFollowToParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_1404723f0
-    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureForceGreetParamTypes(bool flag); // sub_1404730f0
+    SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureForceGreetParamTypes(unsigned int flags); // sub_1404730f0
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureGuardParamTypes(unsigned int flags); // sub_140473eb0
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureHoldPositionParamTypes(unsigned int flags); // sub_140474620
     SKD_METHOD BGSProcedureTyped* DeletingDtor_BGSProcedureBase_kProcedureHoverParamTypes(unsigned int flags /* src: GUESS (medium) */); // sub_140475a80

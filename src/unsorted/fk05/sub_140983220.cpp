@@ -2,6 +2,7 @@
 // Reconstructs sub_140983220: formats quest objective marker info and pushes GFxValue entries
 #include "polymorphic_object.h"
 #include "types/TESFullName.h"
+#include "types/_nested.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSSkillPerkTreeNode.h"
 #include "types/TESCondition.h"
@@ -86,17 +87,6 @@ struct Struct_140983220_arr8_2 {
     unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983220_arr8_2) == 0x1C, "Struct_140983220_arr8_2 layout");
-}
-
-namespace {
-// Struct_140983220_arr28: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140983220_arr28 {
-    unsigned char _pad_0[0x8];
-    unsigned int capacity;  // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-    unsigned int count;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140983220_arr28) == 0x14, "Struct_140983220_arr28 layout");
 }
 
 namespace {
@@ -313,7 +303,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUE
                         IAllocatorFunctor func2;
                         func2.vftable = vtbl_1417e16e8;
                         func2.allocator = arr28;
-                        unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_140983220_arr28*)arr28)->count, &func2, ((Struct_140983220_arr28*)arr28)->capacity, 0x18);
+                        unsigned idx2 = BSTArrayBase_AddUninitialized(&((clib::BSTArray<void>*)arr28)->size, &func2, ((clib::BSTArray<void>*)arr28)->capacity, 0x18);
                         if (idx2 != 0xFFFFFFFF) {
                             char* base = *(char**)arr28;
                             size_t off = (size_t)idx2 * 3;

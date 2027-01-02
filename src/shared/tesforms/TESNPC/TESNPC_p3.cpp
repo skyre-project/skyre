@@ -3,6 +3,7 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with TESNPC.cpp.
 #include "mem_context.h"
 #include "types/TESFullName.h"
+#include "types/BSLightingShaderMaterialFacegen.h"
 #include "types/BSShaderProperty.h"
 #include "types/Struct_140432b90.h"
 #include "types/Struct_1403c5b80.h"
@@ -60,20 +61,13 @@
 #include "types/Struct_14027eb80.h"
 #include "types/TESBoundObject.h"
 #include "types/Struct_1403c97f0.h"
+#include "hash_map.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
 #include "types/TESActorBaseData.h"
 #include "types/TESModelTri.h"
 #include "free_global_block.h"
 #include "new_object.h"
-
-namespace {
-// Struct_1403c39c0_race_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1403c39c0_race_h {
-    unsigned char _pad_0[0x4A8];
-    unsigned char faceRelatedData[0x8];  // 4A8  src: GUESS (low) (field of TESRace)
-};
-}
 
 namespace {
 // Struct_TESNPC_headRelatedData: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -83,13 +77,6 @@ struct Struct_TESNPC_headRelatedData {
 };
 }
 
-namespace {
-// Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el {
-    unsigned char headEntry[0x10];          // 00  src: GUESS (low)
-    long long next;                    // 10  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1403c66f0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -156,35 +143,6 @@ static_assert(sizeof(Struct_1403bf230_table_2) == 0x58, "Struct_1403bf230_table_
 }
 
 namespace {
-// Struct_1403c14a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c14a0_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c14a0_p) == 0x10, "Struct_1403c14a0_p layout");
-}
-
-namespace {
-// Struct_1403c5400_ownerRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403c5400_ownerRef {
-    unsigned char _pad_0[0xF8];
-    char* aiProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c5400_ownerRef) == 0x100, "Struct_1403c5400_ownerRef layout");
-}
-
-namespace {
-// Struct_1403bebf0_relationships: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403bebf0_relationships {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int count;  // 10  src: GUESS (low)
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403bebf0_relationships) == 0x18, "Struct_1403bebf0_relationships layout");
-}
-
-namespace {
 // Struct_1403bf230_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bf230_table {
     unsigned long long morphValues;           // 00  src: GUESS (medium)
@@ -230,15 +188,6 @@ static_assert(sizeof(Struct_1403c66f0_nodeB) == 0x8, "Struct_1403c66f0_nodeB lay
 }
 
 namespace {
-// Struct_1404342a0_addRefObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404342a0_addRefObj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1404342a0_addRefObj) == 0xC, "Struct_1404342a0_addRefObj layout");
-}
-
-namespace {
 // Struct_1404342a0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404342a0_refCounted {
     unsigned char _pad_0[0x8];
@@ -257,15 +206,6 @@ struct Opaque_1403ca2e0_visit__p;
 
 // Opaque_1403c14a0_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403c14a0_outPtr;
-
-namespace {
-// Struct_1403bee40_rel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403bee40_rel {
-    unsigned char _pad_0[0x28];
-    void* otherNPC;  // 28  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1403bee40_rel) == 0x30, "Struct_1403bee40_rel layout");
-}
 
 namespace {
 struct Struct_1403c39c0_nodeArray;
@@ -406,7 +346,7 @@ extern "C" void* DAT_14209c980;
 namespace {
 __forceinline void RelB(NiRefObject* o) {
     if (_InterlockedExchangeAdd(&o->_refCount, -1) == 1)
-        ((NiRefObject*)o)->DeleteThis();
+        o->DeleteThis();
 }
 struct RefB {
     void* p;
@@ -431,15 +371,6 @@ struct DismRec {
     void* limb;
     char bit;
 };
-}
-namespace {
-// Struct_1403c34c0_proc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403c34c0_proc {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x98];
-    void* tintTexture;  // A0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c34c0_proc) == 0xA8, "Struct_1403c34c0_proc layout");
 }
 namespace {
 // Struct_1403c34c0_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -516,16 +447,6 @@ extern "C" bool BucketTable_InsertOrAssign(char* self, u64* key, char** valueRef
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
 extern "C" void Character_SetFaceGenData(Actor* self, void* form, void* ext);  // 14073a160
 extern "C" unsigned DAT_14209c964;
-extern "C" char* PTR_DAT_14209c970;
-namespace {
-// Struct_1403c3ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403c3ec0_node {
-    long long npc;                    // 00  src: GUESS (medium)
-    long long ref;                    // 08  src: GUESS (low)
-    Struct_1403c3ec0_node* next;       // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1403c3ec0_node) == 0x18, "Struct_1403c3ec0_node layout");
-}
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool ExtraDataList_IsWorn(char* self, char a, char b);  // 140164630
@@ -711,14 +632,6 @@ struct Out {
 }
 extern "C" float DAT_141b5be44;
 extern "C" float DAT_14185f4d4;
-namespace {
-// Struct_1403bf5e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403bf5e0_entry {
-    unsigned char _pad_0[0x6C];
-    unsigned int type;  // 6C  src: GUESS (low) (field of BGSHeadPart)
-};
-static_assert(sizeof(Struct_1403bf5e0_entry) == 0x70, "Struct_1403bf5e0_entry layout");
-}
 namespace {
 struct Struct_1403bf670_charInfo;
 }
@@ -1036,10 +949,10 @@ void TESNPC::AddRelationship(BGSRelationship* item /* src: GUESS (medium) */) {
 void TESNPC::RemoveRelationship(BGSRelationship* relationship /* src: GUESS (medium) */) {
     SKD_FN(1403bebf0);
     // holder layout as used here: +0 element data pointer, +0x10 element count
-    Struct_1403bebf0_relationships* relationships = (Struct_1403bebf0_relationships*)this->relationships;  // src: GUESS (medium)
+    clib::BSTArray<BGSRelationship *>* relationships = this->relationships;  // src: GUESS (medium)
     if (relationships) {
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-        unsigned count = relationships->count;  // src: GUESS (medium)
+        unsigned count = relationships->size;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         if (count) {
             do {
@@ -1050,10 +963,10 @@ void TESNPC::RemoveRelationship(BGSRelationship* relationship /* src: GUESS (med
             } while (i < count);
             if (foundIdx == 0xFFFFFFFF) return;
             if (count == 1) {
-                if (*(void**)relationships) relationships->count = 0;
+                if (*(void**)relationships) relationships->size = 0;
             } else {
-                BSTArrayBase_MoveItems(&relationships->count, *(char**)relationships, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
-                *(int*)&relationships->count += -1;
+                BSTArrayBase_MoveItems(&relationships->size, *(char**)relationships, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
+                *(int*)&relationships->size += -1;
             }
             TESNPCRelationshipArray* holder = (TESNPCRelationshipArray*)this->relationships;  // src: GUESS (medium)
             if ((int)holder->count == 0) {
@@ -1085,10 +998,10 @@ void TESNPC::MakeFriendIntoEnemyofPlayer() {
             char** end = elem + count;  // src: GUESS (medium)
             // Walk every relationship; only those whose helper rank is <= 3 get the update call.
             for (; elem != end; ++elem) {
-                Struct_1403bee40_rel* rel = (Struct_1403bee40_rel*)*elem;  // src: GUESS (medium)
+                BGSRelationship* rel = (BGSRelationship*)*elem;  // src: GUESS (medium)
                 if (rel) {
                     if (BGSRelationship_GetRelationshipLevel_a4a80((char*)rel) <= 3) {
-                        BGSRelationship* target = (BGSRelationship*)rel->otherNPC;  // src: GUESS (low)
+                        BGSRelationship* target = (BGSRelationship*)rel->npc2;  // src: GUESS (low)
                         BGSRelationship* playerBase = (BGSRelationship*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
                         target->FindOrCreateRelationship(playerBase, 6);
                     }
@@ -1392,7 +1305,7 @@ void TESNPC::ClearHead() {
     if (ok != 0 && found.p != 0) {
         RefB ref;  // src: GUESS (medium) -- extra reference taken for the callee
         ref.p = found.p;
-        _InterlockedIncrement((volatile long*)((Struct_1403c14a0_p*)found.p)->refCount);  // add a reference before handing off
+        _InterlockedIncrement((volatile long*)&((NiRefObject*)found.p)->_refCount);  // add a reference before handing off
         QueueNiRefObjectForDeferredRelease(&ref.p);
     }
 }
@@ -1496,7 +1409,7 @@ char TESNPC::PrepareHeadPart(void** holder /* src: GUESS (low) */, int* actor /*
                         refHeld = (volatile long*)refCopy;
                     }
                 }
-                Struct_1403c34c0_proc* proc = (Struct_1403c34c0_proc*)extra->material;  // src: GUESS (low)
+                BSLightingShaderMaterialFacegen* proc = (BSLightingShaderMaterialFacegen*)extra->material;  // src: GUESS (low)
                 if ((unsigned)((BSShaderMaterial*)proc)->GetFeature() == 4) {
                     NiRefObject* oldRef = (NiRefObject*)proc->tintTexture;  // src: GUESS (low)
                     if ((volatile long*)oldRef != refHeld) {
@@ -1537,7 +1450,7 @@ void TESNPC::GenerateFlattenedHeadPartArray(Opaque_1403c39c0_scrapArray__p* scra
     char* race = (char*)this->race;  // src: GUESS (medium)
     if (!race) return;
     int idx_slot = ::TESActorBase_GetSex(this);  // src: GUESS (low)
-    Struct_1403c39c0_subTable* subTable = (Struct_1403c39c0_subTable*)((char**)((Struct_1403c39c0_race_h*)race)->faceRelatedData)[idx_slot];  // src: GUESS (low)
+    Struct_1403c39c0_subTable* subTable = (Struct_1403c39c0_subTable*)((char**)((TESRace*)race)->faceRelatedData)[idx_slot];  // src: GUESS (low)
     if (!subTable) return;
     Struct_1403c39c0_nodeArray* nodeArray = subTable->nodeArray;  // src: GUESS (low)
     if (!nodeArray) return;
@@ -1634,26 +1547,16 @@ void TESNPC::sub_1403c3ec0(void** refOut /* src: GUESS (medium) */) {
         // last reference dropped: call the object's virtual release (slot 1)
         if (_InterlockedExchangeAdd(&((NiRefObject*)prevRef)->_refCount, -1) == 1) ((NiRefObject*)prevRef)->DeleteThis();
     }
-    unsigned hash;  // src: GUESS (medium) hash of key
-    BSCRC32_CRC_8Bytes(&hash, (long long)this);
-    if (g_TESNPC_UpdateNeck_pEntry_2 != nullptr) {
-        unsigned long long bucketIdx = (g_TESNPC_UpdateNeck_int - 1u) & hash;  // src: GUESS (medium) bucket index
-        Struct_1403c3ec0_node* node = (Struct_1403c3ec0_node*)&((Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el*)g_TESNPC_UpdateNeck_pEntry_2)[bucketIdx];  // src: GUESS (medium) chain entry
-        if (((Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el*)g_TESNPC_UpdateNeck_pEntry_2)[bucketIdx].next != 0) {
-            // walk the chain until the entry with matching key; bail at chain sentinel
-            while (node->npc != (long long)this) {
-                node = node->next;
-                if ((char*)node == PTR_DAT_14209c970) return;
-            }
-            long long* curRef = (long long*)(*refOut);  // src: GUESS (medium) current output ref
-            long long* newRef = (long long*)node->ref;  // src: GUESS (medium) ref found in the entry
-            if (curRef != newRef) {
-                // take a reference on the new value before dropping the old one
-                if (newRef) _InterlockedIncrement((volatile long*)(newRef + 1));
-                *refOut = newRef;
-                if (curRef) {
-                    if (_InterlockedExchangeAdd(&((NiRefObject*)curRef)->_refCount, -1) == 1) ((NiRefObject*)curRef)->DeleteThis();
-                }
+    long long value;
+    if (hash_map::TableOf<uint64_t, long long>(*(const clib::BSTScatterTableBody*)&g_TESNPC_data).Find((long long)this, value)) {
+        long long* curRef = (long long*)(*refOut);  // src: GUESS (medium) current output ref
+        long long* newRef = (long long*)value;  // src: GUESS (medium) ref found in the entry
+        if (curRef != newRef) {
+            // take a reference on the new value before dropping the old one
+            if (newRef) _InterlockedIncrement((volatile long*)(newRef + 1));
+            *refOut = newRef;
+            if (curRef) {
+                if (_InterlockedExchangeAdd(&((NiRefObject*)curRef)->_refCount, -1) == 1) ((NiRefObject*)curRef)->DeleteThis();
             }
         }
     }
@@ -1817,7 +1720,7 @@ void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void*
     if (obj)
         ownerRef = ((char*)obj)[0x1a] == 0x3e ? obj : 0;
     if (ownerRef) {
-        char* ext = ((Struct_1403c5400_ownerRef*)ownerRef)->aiProcess;  // src: GUESS (low)
+        char* ext = (char *)((Actor*)ownerRef)->currentProcess;  // src: GUESS (low)
         if (ext)
             AIProcess_Set3DUpdateFlag(ext, (char*)1);
     }
@@ -1843,7 +1746,7 @@ void TESNPC::LoadObjectArray(TESObjectREFR* obj /* src: GUESS (medium) */, void*
 
     this->FixDisplayedHeadParts(obj, 0);
     if (ownerRef) {
-        char* ext = ((Struct_1403c5400_ownerRef*)ownerRef)->aiProcess;  // src: GUESS (low)
+        char* ext = (char *)((Actor*)ownerRef)->currentProcess;  // src: GUESS (low)
         if (ext)
             AIProcess_ClearAll3DUpdateFlags(ext);
     }
@@ -2193,9 +2096,9 @@ long long TESNPC::UpdateHeadParts(NiAVObject* ctx__p) {
                     if (owner) {
                         NiObject* obj = owner->GetObjectByName(&part->name);  // src: GUESS (medium)
                         if (obj) {
-                            Struct_1404342a0_addRefObj* addRefObj = (Struct_1404342a0_addRefObj*)obj->AsTriShape();  // src: GUESS (medium)
+                            BSTriShape* addRefObj = obj->AsTriShape();  // src: GUESS (medium)
                             if (addRefObj)
-                                _InterlockedIncrement((volatile long*)&addRefObj->refCount);
+                                _InterlockedIncrement((volatile long*)&addRefObj->_refCount);
                             RefObj* ref = 0;  // src: GUESS (medium)
                             void* key = (void*)((TESModel*)&part->model)->GetModel();  // src: GUESS (medium)
                             BSFaceGenManager_GetFaceGenModel(manager, key, 0, &ref, true, false);
@@ -2209,7 +2112,7 @@ long long TESNPC::UpdateHeadParts(NiAVObject* ctx__p) {
                             }
                             NiRefObject* refTemp = (NiRefObject*)ref;  // src: GUESS (medium)
                             if (refTemp) {
-                                ret = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1403c14a0_p*)refTemp)->refCount, -1);
+                                ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&refTemp->_refCount, -1);
                                 if ((unsigned)ret == 1)
                                     ret = ((long long (*)(void*))(*(const NiRefObject_vtbl**)refTemp)->DeleteThis)(refTemp);
                             }
@@ -2342,7 +2245,7 @@ void* TESNPC::FindEntryByKey(unsigned int key /* src: GUESS (medium) */) {
         Struct_1403e6620* prevFound = (Struct_1403e6620*)found;  // src: GUESS (low)
         if (i >= count)
             break;
-        Struct_1403bf5e0_entry* entry = (Struct_1403bf5e0_entry*)((char**)this->headParts)[i];  // src: GUESS (medium)
+        BGSHeadPart* entry = (BGSHeadPart*)((char**)this->headParts)[i];  // src: GUESS (medium)
         found = entry;
         if (entry->type != key)
             found = prevFound;
@@ -2655,7 +2558,6 @@ TESForm* TESNPC::IntegrityCheckForPackFormLists(TESForm** formRef /* src: GUESS 
 }
 
 // sub_1403c97f0  name: TESNPC::FindOrAddKeyIndex  // src: GUESS (confidence: low) (linear scan of qword array for *key, miss tail-calls sub_1403cbfd0 likely insert)
-// sub_1403c97f0: cloned from sub_1401c51e0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1403c97f0: search a1's qword array (count at +0x18) for *a2; on miss, tail-call sub_1403cbfd0
 long long TESNPC::FindOrAddKeyIndex(Struct_1403c97f0* key /* src: GUESS (medium) */, ptrdiff_t idxScratch /* src: GUESS (low) */) {
     SKD_FN(1403c97f0);

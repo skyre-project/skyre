@@ -2,18 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Releases the 6-slot entry table at self+0x30, then calls the vtable slot at self+0x10 and clears self+0x28.
 #include "types/hkpWorld.h"
+#include "types/hkpWorldDeletionListener.h"
+#include "types/hkpPhantomOverlapListener.h"
 #include "types/hkpBroadPhaseBorder.h"
 #include <windows.h>
-
-namespace {
-// Struct_140b7caa0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b7caa0_self {
-    unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned char overlapListener[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140b7caa0_self) == 0x20, "Struct_140b7caa0_self layout");
-}
 
 struct RefObj;
 
@@ -28,13 +20,13 @@ extern "C" long long sub_140b7caa0(hkpBroadPhaseBorder* self) {
         long long remaining = 6;
         world->removePhantomBatch(phantomBatch, 6);
         do {
-            hkpPhantom_removePhantomOverlapListener((void*)*phantomBatch, ((Struct_140b7caa0_self*)self)->overlapListener);
+            hkpPhantom_removePhantomOverlapListener((void*)*phantomBatch, &static_cast<hkpPhantomOverlapListener&>(*(self)));
             hkReferencedObject_RemoveReference((RefObj*)*phantomBatch);
             *phantomBatch++ = 0;
             --remaining;
         } while (remaining);
-        result = (*(long long (**)(void*, void*))(((Struct_140b7caa0_self*)self)->unk10 + 8))(
-            &((Struct_140b7caa0_self*)self)->unk10, self->world);
+        result = (*(long long (**)(void*, void*))((*(char **)&static_cast<hkpWorldDeletionListener&>(*(self))) + 8))(
+            (char **)&static_cast<hkpWorldDeletionListener&>(*(self)), self->world);
         self->world = 0;
     }
     return result;

@@ -1,16 +1,8 @@
 // name: BSScatterTable::Insert  // src: GUESS (confidence: medium) (chained bucket relocation with 0x28-byte slots, empty sentinel 0xFFFF...FE, size mask on table heade)
 // sub_140e341e0: hash-table insert with bucket relocation (0x28-byte slots, chained via +0x10 index)
 #include "types/Struct_140e34760.h"
+#include "types/GHashSetBase__TableType.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_140e341e0_slots: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e341e0_slots {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e341e0_slots) == 0x10, "Struct_140e341e0_slots layout");
-}
 
 // Opaque_140e341e0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e341e0_key;
@@ -64,7 +56,7 @@ extern "C" unsigned long long sub_140e341e0(Struct_140e34760* table /* src: GUES
         outValue = entry->unk18;
         slot->unk30 = outValue;
     } else {
-        unsigned long long sizeMask = ((Struct_140e341e0_slots*)slots)->sizeMask;  // src: GUESS (medium)
+        unsigned long long sizeMask = ((GHashSetBase__TableType*)slots)->SizeMask;  // src: GUESS (medium)
         unsigned long long probe = bucket;  // src: GUESS (medium)
         // linear probe for a free slot
         do {

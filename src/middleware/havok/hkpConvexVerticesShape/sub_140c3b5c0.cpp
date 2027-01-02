@@ -1,50 +1,13 @@
 // name: hkpConvexVerticesShape::castRayImpl  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x8 of hkpShape; Havok's name for it; CommonLib: CastRayImpl)
 // sub_140c3b5c0: hkpConvexVerticesShape::castRayImpl (plane equations with GSK fallback)
 #include "types/hkpConvexVerticesShape.h"
+#include "types/hkpShapeRayCastOutput.h"
+#include "types/hkMonitorStream__TimerCommand.h"
+#include "types/hkMonitorStream.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140c3b5c0_a4_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c3b5c0_a4_h {
-    unsigned char _pad_0[0x20];
-    unsigned char shapeKeys[0x8];  // 20  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c3b5c0_cur: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_140c3b5c0_cur {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c3b5c0_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c3b5c0_unk08 {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c3b5c0_unk08_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c3b5c0_unk08_2 {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140c3b5c0_unk08_3: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140c3b5c0_unk08_3 {
-    unsigned char _pad_0[0x8];
-    unsigned int timeStamp;  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_140c3b5c0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -56,39 +19,6 @@ struct Struct_140c3b5c0_a4 {
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140c3b5c0_a4) == 0x48, "Struct_140c3b5c0_a4 layout");
-}
-
-namespace {
-// Struct_140c3b5c0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3b5c0_tls2 {
-    unsigned char _pad_0[0x8];
-    unsigned long long timerCursor;  // 08  src: GUESS (medium)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3b5c0_tls2) == 0x20, "Struct_140c3b5c0_tls2 layout");
-}
-
-namespace {
-// Struct_140c3b5c0_tlsHit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3b5c0_tlsHit {
-    unsigned char _pad_0[0x8];
-    unsigned long long hit;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3b5c0_tlsHit) == 0x20, "Struct_140c3b5c0_tlsHit layout");
-}
-
-namespace {
-// Struct_140c3b5c0_tlsMiss: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140c3b5c0_tlsMiss {
-    unsigned char _pad_0[0x8];
-    unsigned long long miss;  // 08  src: GUESS (low)
-    unsigned char _pad_10[0x8];
-    unsigned long long timerEnd;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c3b5c0_tlsMiss) == 0x20, "Struct_140c3b5c0_tlsMiss layout");
 }
 
 extern "C" unsigned int DAT_14325a8e0;
@@ -115,18 +45,18 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
             uint64_t cur = tls[1];
             if (cur < tls[3]) {
                 *reinterpret_cast<const char**>(cur) = "TtconvexVertCastRayGSK";
-                *(uint32_t*)&((Struct_140c3b5c0_cur*)cur)->timeStamp = static_cast<uint32_t>(__rdtsc());
+                *(uint32_t*)&((hkMonitorStream__TimerCommand*)cur)->timeStamp = static_cast<uint32_t>(__rdtsc());
                 tls[1] = cur + 0x10;
             }
             GskWorkBuffer work;
             work.field10 = 0;
             unsigned char res = *hkpGsk_castRay(&work, &hitFraction, shapeRayCastInput, shapeRayCastOutput, castOut);
-            Struct_140c3b5c0_tls2* tls2 = (Struct_140c3b5c0_tls2*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
-            uint64_t cur2 = tls2->timerCursor;
-            if (cur2 < tls2->timerEnd) {
+            hkMonitorStream* tls2 = (hkMonitorStream*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
+            uint64_t cur2 = (unsigned long long)tls2->end;
+            if (cur2 < ((unsigned long long)tls2->capacityMinusPadding)) {
                 *reinterpret_cast<void**>(cur2) = str_Et;
-                *(uint32_t*)&((Struct_140c3b5c0_unk08*)cur2)->timeStamp = static_cast<uint32_t>(__rdtsc());
-                tls2->timerCursor = cur2 + 0x10;
+                *(uint32_t*)&((hkMonitorStream__TimerCommand*)cur2)->timeStamp = static_cast<uint32_t>(__rdtsc());
+                tls2->end = (char *)(cur2 + 0x10);
             }
             *hitFlag = res;
             return hitFlag;
@@ -138,7 +68,7 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
     uint64_t cur = tls[1];
     if (cur < tls[3]) {
         *reinterpret_cast<const char**>(cur) = "TtconvexVertCastRayPlaneEq";
-        *(uint32_t*)&((Struct_140c3b5c0_cur*)cur)->timeStamp = static_cast<uint32_t>(__rdtsc());
+        *(uint32_t*)&((hkMonitorStream__TimerCommand*)cur)->timeStamp = static_cast<uint32_t>(__rdtsc());
         tls[1] = cur + 0x10;
     }
 
@@ -200,14 +130,14 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
             int64_t hitIdx = castOut->hitIndex;
             castOut->hitFraction = maxEnter;
             *reinterpret_cast<__m128*>(castOut) = bestPlane;
-            ((uint32_t*)((Struct_140c3b5c0_a4_h*)castOut)->shapeKeys)[hitIdx] = 0xFFFFFFFF;
+            ((uint32_t*)((hkpShapeRayCastOutput*)castOut)->shapeKeys)[hitIdx] = 0xFFFFFFFF;
 
-            Struct_140c3b5c0_tlsHit* tlsHit = (Struct_140c3b5c0_tlsHit*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
-            uint64_t curHit = tlsHit->hit;
-            if (curHit < tlsHit->timerEnd) {
+            hkMonitorStream* tlsHit = (hkMonitorStream*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
+            uint64_t curHit = (unsigned long long)tlsHit->end;
+            if (curHit < ((unsigned long long)tlsHit->capacityMinusPadding)) {
                 *reinterpret_cast<void**>(curHit) = str_Et;
-                *(uint32_t*)&((Struct_140c3b5c0_unk08_2*)curHit)->timeStamp = static_cast<uint32_t>(__rdtsc());
-                tlsHit->hit = curHit + 0x10;
+                *(uint32_t*)&((hkMonitorStream__TimerCommand*)curHit)->timeStamp = static_cast<uint32_t>(__rdtsc());
+                tlsHit->end = (char *)(curHit + 0x10);
             }
             *hitFlag = 1;
             return hitFlag;
@@ -215,13 +145,13 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
     }
 
 miss:
-    Struct_140c3b5c0_tlsMiss* tlsMiss = (Struct_140c3b5c0_tlsMiss*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
-    uint64_t curMiss = tlsMiss->miss;
-    if (curMiss < tlsMiss->timerEnd) {
+    hkMonitorStream* tlsMiss = (hkMonitorStream*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
+    uint64_t curMiss = (unsigned long long)tlsMiss->end;
+    if (curMiss < ((unsigned long long)tlsMiss->capacityMinusPadding)) {
         uint64_t tsc = __rdtsc();
-        *(uint32_t*)&((Struct_140c3b5c0_unk08_3*)curMiss)->timeStamp = static_cast<uint32_t>(tsc);
+        *(uint32_t*)&((hkMonitorStream__TimerCommand*)curMiss)->timeStamp = static_cast<uint32_t>(tsc);
         *reinterpret_cast<void**>(curMiss) = str_Et;
-        tlsMiss->miss = curMiss + 0x10;
+        tlsMiss->end = (char *)(curMiss + 0x10);
     }
     *hitFlag = 0;
     return hitFlag;

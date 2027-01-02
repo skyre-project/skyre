@@ -26,8 +26,10 @@ struct CombatBehaviorContextMelee {
     int attackType;                           // 04  src: GUESS (medium)
     unsigned long long lastAttackTime;        // 08  src: GUESS (low)
     unsigned long long unk10;                 // 10
-    unsigned char entries[0x10];              // 18  src: GUESS (medium)
-    unsigned char entryCount[0x8];            // 28  src: GUESS (medium)
+    uint64_t entries;                         // 18  src: GUESS (medium)
+    unsigned char _pad_20[0x8];
+    uint32_t entryCount;                      // 28  src: GUESS (medium)
+    unsigned char _pad_2C[0x4];
     unsigned int extraReach;                  // 30  src: GUESS (low)
     float weaponSpeedScale;                   // 34  src: GUESS (medium)
     void* aimController;                      // 38  src: GUESS (medium)

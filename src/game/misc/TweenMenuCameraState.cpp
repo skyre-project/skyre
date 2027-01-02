@@ -13,15 +13,6 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_1408ff3a0_camera: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ff3a0_camera {
-    unsigned char _pad_0[0x13C];
-    float worldFOV;  // 13C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ff3a0_camera) == 0x140, "Struct_1408ff3a0_camera layout");
-}
-
-namespace {
 // Struct_1408ff3a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ff3a0_refObj {
     unsigned char _pad_0[0x48];
@@ -124,7 +115,7 @@ void TweenMenuCameraState::Update() {
             fov = targetFov;
         }
     }
-    ((Struct_1408ff3a0_camera*)this->camera)->worldFOV = fov + this->initialFOV;
+    ((PlayerCamera*)this->camera)->worldFOV = fov + this->initialFOV;
     this->GetRotation(rotOut);  // src: GUESS (confidence: medium) (read off the code: vcall TweenMenuCameraState)
     RefHolder camRef;  // src: GUESS (medium) refcounted camera-side object
     // sub_140558e10 is TESCamera::GetCameraRoot: fetches the camera root ref into camRef
@@ -232,7 +223,7 @@ void TweenMenuCameraState::SetCameraPosition(int mode /* src: GUESS (high) */) {
 }
 
 // sub_1408ff9f0  name: TweenMenuCameraState::~TweenMenuCameraState  // src: COMMONLIB (vtable slot 0x0: ~TweenMenuCameraState() override)
-// sub_1408ff9f0: TESCameraState scalar deleting destructor (set vtable; if (flags&1) free(this, 0x50); return this)
+// sub_1408ff9f0: Destroys the object; the caller's flag says whether its memory is freed too.
 TweenMenuCameraState* TweenMenuCameraState::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(1408ff9f0);
     // Reset the vtable to the base camera state before optional free.
@@ -243,7 +234,6 @@ TweenMenuCameraState* TweenMenuCameraState::DeletingDtor(unsigned int flags /* s
 }
 
 // sub_1408ff2a0  name: TweenMenuCameraState::TweenMenuCameraState  // src: GUESS (confidence: high) (constructor initializing vtable pointer, owner and fields, returns self; caller is PlayerCamera::Set)
-// sub_1408ff2a0: TweenMenuCameraState constructor
 TweenMenuCameraState* TweenMenuCameraState::Construct_1408ff2a0(PlayerCamera* owner /* src: GUESS (low) (stored at +0x10, pointer-sized) */, int stateId /* src: GUESS (low) (stored at +0x18, 32-bit) */) {
     SKD_FN(1408ff2a0);
     this->_refCount = 0;

@@ -5,7 +5,7 @@ extern "C" void BSScript_IFreezeQuery_dtor(void* a /* src: GUESS (low) */);  // 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1409f0800  name: BSScript::IFreezeQuery::`scalar deleting destructor'  // src: LE_MAP (??_GIFreezeQuery@BSScript@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScript::IFreezeQuery)
-// sub_1409f0800: call sub_141496db0(a1); if (a2 & 1) call sub_1415a743c(a1, 8); return a1.
+// sub_1409f0800: Destroys the object; the caller's flag says whether its memory is freed too.
 BSScript__IFreezeQuery* BSScript__IFreezeQuery::Destruct_1409f0800(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1409f0800);
     BSScript_IFreezeQuery_dtor(this);  // src: GUESS (low)

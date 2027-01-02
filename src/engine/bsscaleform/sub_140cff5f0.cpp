@@ -6,6 +6,7 @@
 // (DAT_143275ae0 vfuncs 0x50 alloc / 0x60 free / 0x78 pool-for-mode). Chunks are concatenated onto
 // the growing result; the old node is released. Returns param_2.
 #include "types/GMemoryHeap.h"
+#include "engine_views.h"
 #include "types/Struct_140cfea00.h"
 #include "field_vcall_dyn_cast.h"
 #include <string.h>
@@ -54,15 +55,6 @@ struct Struct_140cff5f0_dstStr {
 static_assert(sizeof(Struct_140cff5f0_dstStr) == 0x10, "Struct_140cff5f0_dstStr layout");
 }
 
-namespace {
-// Struct_140cff5f0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cff5f0_newNode {
-    unsigned char _pad_0[0x8];
-    unsigned int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cff5f0_newNode) == 0xC, "Struct_140cff5f0_newNode layout");
-}
-
 extern "C" unsigned long long DAT_1420da488;  // stack cookie
 extern "C" char DAT_1420cce00[];  // empty-string sentinel node
 extern "C" long DAT_1420cce08;  // empty node refcount
@@ -81,7 +73,7 @@ extern "C" unsigned long long* sub_140cff5f0(Struct_140cfea00* srcStr /* src: GU
 
     unsigned cp;  // src: GUESS (medium) decoded code point
     do {
-        Struct_140cff5f0_newNode* newNode = (Struct_140cff5f0_newNode*)&Scaleform_String_NullData;  // src: GUESS (low) reused as new node pointer
+        CountedObject* newNode = (CountedObject*)&Scaleform_String_NullData;  // src: GUESS (low) reused as new node pointer
         cp = Scaleform_UTF8Util_DecodeNextChar_Advance0(&cursor);
         if (cp != 0) {
             unsigned mapped = G_towlower(cp & 0xffff);  // src: GUESS (medium) mapped code unit
@@ -116,7 +108,7 @@ extern "C" unsigned long long* sub_140cff5f0(Struct_140cfea00* srcStr /* src: GU
             if (newLen == 0) {
                 _InterlockedIncrement(&g_GString_data);
             } else {
-                newNode = (Struct_140cff5f0_newNode*)((long long (*)(long long*, long long, int))(*(const GMemoryHeap_vtbl**)allocator)->Alloc_A)(allocator, newLen + 0x10, 0);
+                newNode = (CountedObject*)((long long (*)(long long*, long long, int))(*(const GMemoryHeap_vtbl**)allocator)->Alloc_A)(allocator, newLen + 0x10, 0);
                 ((Struct_140cff5f0_newNode_b*)((char*)newNode + newLen))->terminator = 0;
                 newNode->refCount = 1;
                 *(long long*)newNode = newLen;

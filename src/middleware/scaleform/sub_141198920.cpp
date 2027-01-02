@@ -8,14 +8,6 @@
 #include "types/png_struct.h"
 
 namespace {
-// Struct_141198920_p1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_141198920_p1 {
-    unsigned char _pad_0[0x178];
-    char* errorMessage;  // 178  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_141198920_unk200: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141198920_unk200 {
     unsigned char _pad_0[0x1];
@@ -157,7 +149,7 @@ extern "C" void sub_141198920(png_struct* png /* src: GUESS (medium) */, char* r
             break;
         }
         if (iVar4 != 0) {
-            const char* zlibMessage = ((Struct_141198920_p1*)png)->errorMessage;  // z_stream::msg
+            const char* zlibMessage = png->zstream.msg;  // z_stream::msg
             png_error(png, zlibMessage ? zlibMessage : "Decompression error");
         }
     } while (png->zstream.avail_out != 0);

@@ -3,6 +3,7 @@
 // weight. The plane normal is the given one, turned about the segment when the angle is close to 0 / 8 or to 4 (a
 // half turn on the 0..8 pseudo-angle scale). The second plane point lies beside the vertex, across the segment.
 #include <emmintrin.h>
+#include "types/_nested.h"
 
 namespace {
 // the tolerances; src: SHAPE (only the angle tolerance is read here)
@@ -21,12 +22,6 @@ struct Struct_14111c8a0_neighbour {
 static_assert(sizeof(Struct_14111c8a0_neighbour) == 0x10, "Struct_14111c8a0_neighbour layout");
 
 // hkArray<Struct_14111c8a0_neighbour>; src: SHAPE
-struct Struct_14111c8a0_neighbours {
-    Struct_14111c8a0_neighbour* data;   // 00
-    int size;                           // 08
-    int capacityAndFlags;               // 0C
-};
-static_assert(sizeof(Struct_14111c8a0_neighbours) == 0x10, "Struct_14111c8a0_neighbours layout");
 }  // namespace
 
 extern "C" float ComputePseudoAngleAroundNormal(const Struct_14111c8a0_tolerances* tolerances, const __m128* vertex, const __m128* normal,
@@ -69,7 +64,7 @@ extern "C" void sub_14111c8a0(const __m128* vertices /* src: GUESS (high) */,
                               float angle /* src: GUESS (medium) */, const __m128* referenceNormal /* src: GUESS (medium) */,
                               const unsigned short* edge /* src: GUESS (medium) */,
                               const __m128* segmentEnd /* src: GUESS (medium) */, const __m128* segmentStart /* src: GUESS (medium) */,
-                              Struct_14111c8a0_neighbours* neighbours /* src: GUESS (high) */) {
+                              clib::hkArray* neighbours /* src: GUESS (high) */) {
     __m128 normal = *referenceNormal;
     const __m128* vertex = &vertices[*edge];
     const __m128 segment = _mm_sub_ps(*segmentEnd, *segmentStart);
@@ -86,9 +81,9 @@ extern "C" void sub_14111c8a0(const __m128* vertices /* src: GUESS (high) */,
     const __m128 to = vertexIsEnd ? onVertex : beside;
 
     for (int i = 0; i < neighbours->size; ++i) {
-        Struct_14111c8a0_neighbour& neighbour = neighbours->data[i];
+        Struct_14111c8a0_neighbour& neighbour = ((Struct_14111c8a0_neighbour *)neighbours->data)[i];
         neighbour.weight = ComputePseudoAngleAroundNormal(tolerances, &vertices[*neighbour.edge], &normal, &from, &to);
     }
     if (neighbours->size > 1)
-        hkAlgorithm_quickSortRecursive_WeightedNeighbour(neighbours->data, 0, neighbours->size - 1, &WeightedNeighbourLess);
+        hkAlgorithm_quickSortRecursive_WeightedNeighbour((Struct_14111c8a0_neighbour *)neighbours->data, 0, neighbours->size - 1, &WeightedNeighbourLess);
 }

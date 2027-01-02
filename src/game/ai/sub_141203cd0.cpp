@@ -1,4 +1,4 @@
-// name: BSPathBuilder::BSPathBuilder  // src: GUESS (confidence: medium) (Calls a base initializer, copies a 3-dword vector into +0x38..0x40, zeroes state fields, returns thi)
+// name: BSPathingNode::BSPathingNode  // src: LE_MAP (??0BSPathingNode@@QAE@ABVBSPathingLocation@@ABVNiPoint3@@@Z, matched by reading the code, confidence: high: location and tangent copied, no action)
 // sub_141203cd0: call sub_1411b6600(this,a2), copy 3 dwords from a3 into this+0x38..0x40, clear +0x30 (qword) and +0x2b (byte), return this.
 #include "types/BSPathingNode.h"
 

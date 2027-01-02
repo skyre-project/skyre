@@ -5,6 +5,10 @@
 struct BipedAnim;
 struct TESObjectREFR;
 #include "types/PackageTarget.h"
+#include "types/Script.h"
+#include "types/bhkRigidBody.h"
+#include "types/hkpUnaryAction.h"
+#include "types/BGSQuestObjective.h"
 #include "types/IMovementControllerRegisterInterface.h"
 #include "types/ArmorRatingVisitor.h"
 #include "types/MovementControllerAI.h"
@@ -110,6 +114,8 @@ struct TESObjectREFR;
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/InterfaceStrings.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
+#include "hash_map.h"
+#include "crime_gold.h"
 #include "global_names.h"  // global names
 #include "types/CombatFormulas.h"
 #include "types/ItemChange.h"
@@ -118,6 +124,7 @@ struct TESObjectREFR;
 #include "static_fixed_name.h"
 #include "free_global_block.h"
 #include "second_base.h"
+#include "round_down.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -180,42 +187,10 @@ struct Struct_ViewCaster_pInstance {
 }
 
 namespace {
-// Struct_140754110_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140754110_i {
-    unsigned char _pad_0[0x10];
-    long long referencedObject;  // 10  src: GUESS (low) (field of bhkAction)
-};
-}
-
-namespace {
 // Struct_140754110_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140754110_p {
     unsigned char _pad_0[0x28];
     unsigned char refCount[0x8];  // 28  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140754bb0_Get3D1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140754bb0_Get3D1 {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140754de0_true: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140754de0_true {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (low) (field of NiAVObject)
-};
-}
-
-namespace {
-// Struct_140754de0_false: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140754de0_false {
-    unsigned char _pad_0[0xF4];
-    unsigned char flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 }
 
@@ -232,22 +207,6 @@ namespace {
 struct Struct_1407600f0_p_b {
     unsigned char _pad_0[0xC0];
     unsigned char actorState[0x8];  // C0  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140776fc0_Get3D2: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140776fc0_Get3D2 {
-    unsigned char _pad_0[0xF4];
-    unsigned int nodeFlags;  // F4  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_140776fc0_GetCurrentWeapon: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140776fc0_GetCurrentWeapon {
-    unsigned char _pad_0[0x19D];
-    signed char weaponType;  // 19D  src: GUESS (medium)
 };
 }
 
@@ -270,31 +229,12 @@ static_assert(sizeof(Struct_14073f670_singletonHelper) == 0xF28, "Struct_14073f6
 }
 
 namespace {
-// Struct_140746a10_sceneCamera: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140746a10_sceneCamera {
-    unsigned char _pad_0[0xA0];
-    float position;  // A0  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140746a10_sceneCamera) == 0xA4, "Struct_140746a10_sceneCamera layout");
-}
-
-namespace {
 // Struct_140747350_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140747350_refPtr {
     unsigned char _pad_0[0x28];
     int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140747350_refPtr) == 0x2C, "Struct_140747350_refPtr layout");
-}
-
-namespace {
-// Struct_140751580_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140751580_prevRef {
-    unsigned char _pad_0[0x20];
-    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int refCount;                          // 28  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140751580_prevRef) == 0x2C, "Struct_140751580_prevRef layout");
 }
 
 namespace {
@@ -334,67 +274,12 @@ static_assert(sizeof(Struct_140742410_this) == 0x7E0, "Struct_140742410_this lay
 }
 
 namespace {
-// Struct_1407482b0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407482b0_cell {
-    unsigned char _pad_0[0x40];
-    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
-};
-static_assert(sizeof(Struct_1407482b0_cell) == 0x41, "Struct_1407482b0_cell layout");
-}
-
-namespace {
-// Struct_1407482b0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407482b0_ptr {
-    unsigned char _pad_0[0x5C];
-    unsigned int posZ;  // 5C  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1407482b0_ptr) == 0x60, "Struct_1407482b0_ptr layout");
-}
-
-namespace {
-// Struct_1407482b0_pos: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407482b0_pos {
-    unsigned char _pad_0[0x4];
-    unsigned int y;                 // 04  src: GUESS (medium)
-    unsigned int z;                 // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407482b0_pos) == 0xC, "Struct_1407482b0_pos layout");
-}
-
-namespace {
-// Struct_140749990_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140749990_vtbl {
-    unsigned char _pad_0[0x528];
-    unsigned char unk528[0x8];  // 528  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140749990_vtbl) == 0x530, "Struct_140749990_vtbl layout");
-}
-
-namespace {
-// Struct_14074a8a0_objective: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14074a8a0_objective {
-    unsigned char _pad_0[0x8];
-    void* ownerQuest;  // 08  src: GUESS (low) (field of BGSQuestObjective)
-};
-static_assert(sizeof(Struct_14074a8a0_objective) == 0x10, "Struct_14074a8a0_objective layout");
-}
-
-namespace {
 // Struct_140751870_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140751870_unk00 {
     unsigned char _pad_0[0x138];
     unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140751870_unk00) == 0x140, "Struct_140751870_unk00 layout");
-}
-
-namespace {
-// Struct_140754110_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140754110_this {
-    unsigned char _pad_0[0x8B0];
-    long long grabSprings;  // 8B0  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140754110_this) == 0x8B8, "Struct_140754110_this layout");
 }
 
 namespace {
@@ -425,15 +310,6 @@ static_assert(sizeof(Struct_140759310_node_2) == 0x10, "Struct_140759310_node_2 
 }
 
 namespace {
-// Struct_14075a390_vtblPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14075a390_vtblPtr {
-    unsigned char _pad_0[0x5C0];
-    unsigned char unk5C0[0x8];  // 5C0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14075a390_vtblPtr) == 0x5C8, "Struct_14075a390_vtblPtr layout");
-}
-
-namespace {
 // Struct_14075ceb0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075ceb0_entry {
     unsigned char _pad_0[0x10];
@@ -449,15 +325,6 @@ struct Struct_1407600f0_p {
     unsigned int stateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407600f0_p) == 0xCC, "Struct_1407600f0_p layout");
-}
-
-namespace {
-// Struct_140760b50_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140760b50_vt {
-    unsigned char _pad_0[0x378];
-    unsigned char unk378[0x8];  // 378  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140760b50_vt) == 0x380, "Struct_140760b50_vt layout");
 }
 
 namespace {
@@ -485,17 +352,6 @@ struct Struct_140776fc0_ray {
     unsigned char _pad_C1[0x7];
 };
 static_assert(sizeof(Struct_140776fc0_ray) == 0xC8, "Struct_140776fc0_ray layout");
-}
-
-namespace {
-// Struct_140776fc0_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140776fc0_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
-    unsigned char _pad_24[0x74];
-    void* target;  // 98  src: GUESS (low) (field of VATS)
-};
-static_assert(sizeof(Struct_140776fc0_DAT_1431a5720) == 0xA0, "Struct_140776fc0_DAT_1431a5720 layout");
 }
 
 namespace {
@@ -544,15 +400,6 @@ static_assert(sizeof(Struct_140754110_lastOwner) == 0x438, "Struct_140754110_las
 
 // hkpEntity in sub_140754110: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140754bb0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140754bb0_v14 {
-    unsigned char _pad_0[0x48];
-    long long lightRef;  // 48  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140754bb0_v14) == 0x50, "Struct_140754bb0_v14 layout");
-}
-
 // Opaque_14075a390_uiData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14075a390_uiData;
 struct TES;
@@ -562,27 +409,11 @@ struct TESDataHandler;
 struct Opaque_140746c30_arg3;
 
 namespace {
-// Struct_140754790_copied: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140754790_copied {
-    unsigned char _pad_0[0x4];
-    unsigned char assumeSuccess;  // 04  src: GUESS (medium)
-    unsigned char _pad_5[0x3];
-    unsigned int state;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140754790_copied) == 0xC, "Struct_140754790_copied layout");
-}
-
-namespace {
 struct Struct_1407559f0_manager;
-struct Struct_140759270_entry;
-struct Struct_140759310_node;
 }
 
 // Opaque_1402e8630_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402e8630_result;
-
-// Opaque_14073f670_buckets: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14073f670_buckets;
 
 // Opaque_14074a8a0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14074a8a0_mem;
@@ -592,9 +423,6 @@ struct Opaque_140750340_castA;
 
 // Opaque_140757a70_promptData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140757a70_promptData;
-
-// Opaque_1407580c0_candidate: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1407580c0_candidate;
 
 // Opaque_14075ea10_blockQuery: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14075ea10_blockQuery;
@@ -611,15 +439,6 @@ struct Struct_1407450b0_subObj {
     void* ctrl;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407450b0_subObj) == 0x38, "Struct_1407450b0_subObj layout");
-}
-
-namespace {
-// Struct_140754110_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140754110_v12 {
-    unsigned char _pad_0[0x30];
-    hkpEntity* entity;  // 30  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140754110_v12) == 0x38, "Struct_140754110_v12 layout");
 }
 
 namespace {
@@ -647,50 +466,9 @@ struct Struct_1407559f0_managerSlot {
 static_assert(sizeof(Struct_1407559f0_managerSlot) == 0x8, "Struct_1407559f0_managerSlot layout");
 }
 
-namespace {
-// Struct_140759270_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140759270_entry {
-    unsigned long long faction;           // 00  src: GUESS (medium)
-    unsigned char crimeGold[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    Struct_140759270_entry* next;      // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140759270_entry) == 0x20, "Struct_140759270_entry layout");
-}
-
-namespace {
-// Struct_140759310_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140759310_node {
-    unsigned long long faction;  // 00  src: GUESS (medium)
-    unsigned char _pad_8[0x10];
-    Struct_140759310_node* next;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140759310_node) == 0x20, "Struct_140759310_node layout");
-}
 
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;
-
-namespace {
-// Struct_140751870_hkObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140751870_hkObj {
-    Struct_140751870_unk00* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    Struct_140751870_controller* controller;  // 10  src: GUESS (low)
-};
-static_assert(sizeof(Struct_140751870_hkObj) == 0x18, "Struct_140751870_hkObj layout");
-}
-
-namespace {
-// Struct_14075bff0_ret: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14075bff0_ret {
-    unsigned char _pad_0[0xA0];
-    float worldX;                        // A0  src: GUESS (medium)
-    float worldY;                        // A4  src: GUESS (medium)
-    float worldZ;                        // A8  src: GUESS (medium)
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_14075bff0_ret) == 0xB0, "Struct_14075bff0_ret layout");
-}
 
 namespace {
 // Struct_140759aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -703,18 +481,6 @@ struct Struct_140759aa0_node {
 static_assert(sizeof(Struct_140759aa0_node) == 0x20, "Struct_140759aa0_node layout");
 }
 
-namespace {
-// Struct_140776fc0_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140776fc0_v22 {
-    unsigned char _pad_0[0xE4];
-    float boundX;                        // E4  src: GUESS (medium)
-    float boundY;                        // E8  src: GUESS (medium)
-    float boundZ;                        // EC  src: GUESS (medium)
-    float boundRadius;                        // F0  src: GUESS (medium)
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_140776fc0_v22) == 0xF8, "Struct_140776fc0_v22 layout");
-}
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void InventoryChanges_GetObjectCount(InventoryChanges* a, TESForm* b);  // 1402395c0
 extern "C" {
@@ -1350,11 +1116,6 @@ extern "C" void BSScatterTable_Insert_664b0(char* map, unsigned long long* key, 
 extern "C" char* Bounty_QEventSource();  // 14076e8e0
 extern "C" void BSTEventSource_Bounty_Event_Notify(void* source, void* event);  // 14076b6d0
 namespace {
-struct Entry_140758e70 {
-    unsigned long long key;
-    int value[4];
-    Entry_140758e70* next;
-};
 struct CrimeGoldEvent {
     unsigned long long faction;
     int now;
@@ -1362,11 +1123,6 @@ struct CrimeGoldEvent {
 };
 }
 namespace {
-struct CrimeEntry {  // scatter-table entry, 0x20
-    unsigned long long key;             // +0x00 TESFaction*
-    int v[4];                           // +0x08
-    CrimeEntry* next;                   // +0x18
-};
 struct CrimeEvent {
     unsigned long long faction;         // +0x00
     int newTotal;                       // +0x08
@@ -1559,7 +1315,7 @@ struct Mat3 {
     float m[9];
 };
 inline void storeMat(char* node, const Mat3& m) {
-    float* d = (float*)&((NiAVObject*)node)->local.rotate.entry[0][0];
+    float* d = &((NiAVObject*)node)->local.rotate.entry[0][0];
     for (int i = 0; i < 9; ++i)
         d[i] = m.m[i];
 }
@@ -1625,7 +1381,7 @@ extern "C" char DAT_1433d3d97;
 extern "C" unsigned char DAT_143336528;
 extern "C" char DAT_1419ba670[];
 namespace {
-// Release one reference (count at +0x28, destructor vfn +8 of the sub-object at +0x20).
+// Releases one reference to the object reference and deletes it when that was the last one.
 inline void releaseRef(char* p) {
     if ((_InterlockedDecrement((volatile long*)&((TESObjectREFR*)p)->_refCount) & 0x3ff) == 0)
         ((NiRefObject*)(p + 0x20))->DeleteThis();
@@ -1650,13 +1406,7 @@ void* PlayerCharacter::GetItemCount(TESBoundObject* itemFilter /* src: GUESS (lo
 }
 
 // sub_140739610  name: PlayerCharacter::GetArmorValue  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140739610 -- armor rating contributed by one inventory entry for an actor: builds an
-//   (anonymous-namespace) ArmorRatingVisitorBase on the stack with the actor's armor perk value
-//   (AV 0x41) and the light/heavy armor skill multipliers (AV 0xc / 0xb through sub_14041f450);
-//   if the entry's object is armor (formType 0x1a) that is not a shield-like type 2 and the
-//   visitor accepts it (vfunc +0x20), its rating (sub_1402295e0, GetArmorFinalRating) is passed
-//   through perk entry point 0x55 (sub_14038cff0, BGSEntryPoint::HandleEntryPoint), accumulated,
-//   and the visitor's +0x28 hook runs. Returns the total.
+// sub_140739610: Returns the armor rating this inventory entry gives the player, with skill and perks.
 float PlayerCharacter::GetArmorValue(InventoryEntryData* entry /* src: GUESS (medium) */) {
     SKD_FN(140739610);
     Visitor v;  // src: GUESS (medium)
@@ -1736,7 +1486,7 @@ float PlayerCharacter::GetEquippedWeaponsDamage() {
 }
 
 // sub_140739980  name: PlayerCharacter::GetDamage  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140739980 -- if p2 && p2->[0x1a]: ')' -> sub_14073ac40(p1, n, 0, sub_1402287c0(p2)); '*' -> sub_14073ac40(p1, 0, n, 1.0f); else 0.
+// sub_140739980: Returns the damage of a weapon or of ammunition; zero for anything else.
 float PlayerCharacter::GetDamage(void** operands /* src: GUESS (low) */) {
     SKD_FN(140739980);
     if (operands == 0) return 0.0f;
@@ -1757,7 +1507,6 @@ float PlayerCharacter::GetDamage(void** operands /* src: GUESS (low) */) {
 
 // sub_14073f670  name: PlayerCharacter::PlayerCharacter  // src: FO4_PDB (PlayerCharacter::PlayerCharacter, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14073f670: PlayerCharacter constructor
 char* PlayerCharacter::Construct() {
     SKD_FN(14073f670);
     BaseVtables* vtables = (BaseVtables*)this;
@@ -1842,7 +1591,7 @@ char* PlayerCharacter::Construct() {
         map->vtbl = vtbl_141929640;
         map->bucketCount = 0x25;
         map->entryCount = 0;
-        Opaque_14073f670_buckets* buckets = (Opaque_14073f670_buckets*)crt_NiMalloc(0x128);
+        Script* buckets = (Script*)crt_NiMalloc(0x128);
         map->buckets = buckets;
         memset(buckets, 0, 8ULL * map->bucketCount);
         map->vtbl = vtbl_141929680;
@@ -2331,10 +2080,10 @@ void PlayerCharacter::UpdateFreeCamera(float frameDelta /* src: GUESS (low) */, 
         TESWorldSpace* worldObj = this->GetWorldSpace();  // src: GUESS (low)
         if (TESWorldSpace_GetTerrainManager(worldObj)) {
             int updateMode = 1;  // src: GUESS (low) (passed by pointer to the update call)
-            Struct_140746a10_sceneCamera* sceneCamera = (Struct_140746a10_sceneCamera*)*(char**)&Main_spWorldRoot->camera;  // src: GUESS (low)
+            NiCamera* sceneCamera = Main_spWorldRoot->camera;  // src: GUESS (low)
             TESWorldSpace* worldObjRetry = this->GetWorldSpace();  // src: GUESS (low)
             BGSTerrainManager* worldProcess = TESWorldSpace_GetTerrainManager(worldObjRetry);  // src: GUESS (low)
-            worldProcess->Update(&sceneCamera->position, (unsigned int*)&updateMode);
+            worldProcess->Update(&sceneCamera->world.translate.x, (unsigned int*)&updateMode);
         }
     }
 }
@@ -2353,7 +2102,7 @@ void PlayerCharacter::ModifyMovementData(float delta /* src: GUESS (medium) */, 
 }
 
 // sub_140746dc0  name: PlayerCharacter::UpdateAlpha  // src: COMMONLIB (vtable slot 0xe0: virtual void UpdateAlpha())
-// sub_140746dc0: calls sub_1406d43e0((Actor*)this), maxes vfunc+0x710 result with a global float, tail-calls vfunc+0x708(this, max).
+// sub_140746dc0: Updates the alpha, keeping an invisible player at least at the minimum visibility.
 long long PlayerCharacter::UpdateAlpha() {
     SKD_FN(140746dc0);
     this->Actor::UpdateAlpha();
@@ -2415,7 +2164,7 @@ long long PlayerCharacter::AddPlayerAddItemEvent(char* eventSource /* src: GUESS
 }
 
 // sub_140747af0  name: PlayerCharacter::Get3D2  // src: COMMONLIB (vtable slot 0x70: virtual NiAVObject* Get3D2() const)
-// sub_140747af0: if vcall+0x388 true or [this+0x900] null -> sub_1402ebce0((TESObjectREFR*)this), else return [this+0x900]
+// sub_140747af0: Returns the first person model while in first person, when there is one; else the third person model.
 NiAVObject* PlayerCharacter::Get3D2() {
     SKD_FN(140747af0);
     if (this->Is3rdPersonVisible())
@@ -2428,7 +2177,7 @@ NiAVObject* PlayerCharacter::Get3D2() {
 }
 
 // sub_140747b30  name: PlayerCharacter::GetCurrent3D  // src: COMMONLIB (vtable slot 0x8d: virtual NiAVObject* GetCurrent3D() const)
-// sub_140747b30: if vcall[0x388](this) then return sub_1402ebce0((TESObjectREFR*)this) else return this->[+0x900]
+// sub_140747b30: Returns the model of the current view: first or third person.
 NiAVObject* PlayerCharacter::GetCurrent3D() {
     SKD_FN(140747b30);
     // 3rd-person visible: the reference's own 3D; otherwise the cached node at +0x900.
@@ -2438,7 +2187,7 @@ NiAVObject* PlayerCharacter::GetCurrent3D() {
 }
 
 // sub_140747b70  name: PlayerCharacter::Get3D1  // src: COMMONLIB (vtable slot 0x6f: virtual NiAVObject* Get3D1(bool a_firstPerson) const)
-// sub_140747b70: returns pointer at +0x900 if flag is set, otherwise tail-calls sub_1402ebce0
+// sub_140747b70: Returns the first or third person model.
 NiAVObject* PlayerCharacter::Get3D1(bool isFirstPerson /* src: GUESS (high) */) {
     SKD_FN(140747b70);
     if (isFirstPerson)
@@ -2512,11 +2261,11 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
     }
 
     if (defer) {
-        Struct_1407482b0_cell* cell = nullptr;  // src: GUESS (medium) TESObjectCELL when space is a cell
+        TESObjectCELL* cell = nullptr;  // src: GUESS (medium) TESObjectCELL when space is a cell
         char* world = nullptr;  // src: GUESS (medium) TESWorldSpace when space is a worldspace
         uint8_t formType = space->formType;
         if (formType == 0x3C) {
-            cell = (Struct_1407482b0_cell*)space;
+            cell = (TESObjectCELL*)space;
         } else if (formType == 0x47) {
             world = (char*)space;
         }
@@ -2534,7 +2283,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         if (world) {
             targetWorld = world;
         } else if (cell) {
-            if ((cell->cellFlags & 1) != 0) {
+            if (((*(unsigned char*)&cell->cellFlags) & 1) != 0) {
                 targetCell = (char*)cell;
             }
         }
@@ -2564,7 +2313,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
 
     bhkCharacterController* proc = (bhkCharacterController*)Actor_GetCharController(target.ptr);  // src: GUESS (medium) character controller of target
     if (proc && ((proc->flags >> 8) & 1) == 0) {
-        *(uint32_t*)&this->lastKnownGoodPosition.z = ((Struct_1407482b0_ptr*)target.ptr)->posZ;
+        *(uint32_t*)&this->lastKnownGoodPosition.z = (*(unsigned int*)&((TESObjectREFR*)target.ptr)->data.location.z);
     }
 
     float* pos = (float*)&this->lastKnownGoodPosition;  // src: GUESS (high) position vector of self
@@ -2579,17 +2328,11 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         } else if (type == 0x47) {
             // Worldspace: convert position to grid cell coordinates (4096 units per cell, floor rounding).
             float x = pos[0];
-            float ix = (float)(int)x;
-            if (x - ix < 0.0f) {
-                ix -= 1.0f;
-            }
+            float ix = RoundDown(x);
             int cellX = (int)ix >> 12;
 
             float y = this->lastKnownGoodPosition.y;
-            float iy = (float)(int)y;
-            if (y - iy < 0.0f) {
-                iy -= 1.0f;
-            }
+            float iy = RoundDown(y);
             int cellY = (int)iy >> 12;
 
             resolvedCell = g_pTESDataHandler->GetCellFromCellCoord((int16_t)cellX, (int16_t)cellY, (TESWorldSpace*)curSpace, 0);
@@ -2605,8 +2348,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
 
     NiAVObject* node0 = ((TESObjectREFR*)target.ptr)->Get3D1(0);  // src: GUESS (medium) 3D node of target
     *(unsigned int*)&node0->local.translate.x = *(uint32_t*)pos;
-    *(unsigned int*)&node0->local.translate.y = ((Struct_1407482b0_pos*)pos)->y;
-    *(unsigned int*)&node0->local.translate.z = ((Struct_1407482b0_pos*)pos)->z;
+    *(unsigned int*)&node0->local.translate.y = (*(unsigned int*)&((clib::NiPoint3*)pos)->y);
+    *(unsigned int*)&node0->local.translate.z = (*(unsigned int*)&((clib::NiPoint3*)pos)->z);
     bhkNiCollisionObject_ResetSim(node0, 1);
 
     UpdateArg upd;
@@ -2615,8 +2358,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
     if (target.ptr == (char*)this) {
         BSFadeNode* node1 = (BSFadeNode*)this->Get3D1(1);  // src: GUESS (medium) 3D node of self
         *(uint32_t*)&node1->local.translate.x = *(uint32_t*)pos;
-        *(uint32_t*)&node1->local.translate.y = ((Struct_1407482b0_pos*)pos)->y;
-        *(uint32_t*)&node1->local.translate.z = ((Struct_1407482b0_pos*)pos)->z;
+        *(uint32_t*)&node1->local.translate.y = (*(unsigned int*)&((clib::NiPoint3*)pos)->y);
+        *(uint32_t*)&node1->local.translate.z = (*(unsigned int*)&((clib::NiPoint3*)pos)->z);
         bhkNiCollisionObject_ResetSim(node1, 1);
         NiAVObject_Update(node1, (NiUpdateData*)&upd.val);
     }
@@ -2631,7 +2374,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
 }
 
 // sub_140748c50  name: PlayerCharacter::GetBiped2  // src: COMMONLIB (vtable slot 0x7f: virtual const BSTSmartPointer<BipedAnim>& GetBiped2() const)
-// sub_140748c50: if vfunc[0x388] or [this+0x8f8]==0 tail-call sub_14073a760, else return &[this+0x8f8]
+// sub_140748c50: Returns the first person biped while in first person, when there is one; else the third person one.
 __int64* PlayerCharacter::GetBiped2() {
     SKD_FN(140748c50);
     if (this->Is3rdPersonVisible())
@@ -2643,13 +2386,13 @@ __int64* PlayerCharacter::GetBiped2() {
 }
 
 // sub_140748c90  name: PlayerCharacter::GetCurrentBiped  // src: COMMONLIB (vtable slot 0x80: virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const)
-// sub_140748c90: vcall+0x388 on *a1, then tail-jump to vcall+0x3f0 with (a1, !result)
+// sub_140748c90: Returns the biped of the current view.
 void* PlayerCharacter::GetCurrentBiped() {
     SKD_FN(140748c90);
     // vtable pointer is cached before the first virtual call, as in the original
     const PlayerCharacter_vtbl* vtbl = (*(const PlayerCharacter_vtbl**)this);
     bool firstPerson = this->Is3rdPersonVisible() == false;  // src: GUESS (medium)
-    return ((void* (*)(PlayerCharacter*, bool))((const PlayerCharacter_vtbl*)vtbl)->GetBiped1)(this, firstPerson);
+    return ((void* (*)(PlayerCharacter*, bool))vtbl->GetBiped1)(this, firstPerson);
 }
 
 // sub_140748cd0  name: PlayerCharacter::GetBiped1  // src: COMMONLIB (vtable slot 0x7e: virtual const BSTSmartPointer<BipedAnim>& GetBiped1(bool a_firstPerson) const)
@@ -2695,10 +2438,7 @@ void PlayerCharacter::OnItemEquipped(bool playAnim /* src: GUESS (low) */) {
 }
 
 // sub_140749190  name: PlayerCharacter::CheckPoisonWeapon  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140749190 -- poison-weapon prompt. Looks up the equipped weapon (sub_140720660); if it is a
-// TESObjectWEAP (RTTI cast) with a nonzero type: type 8 -> "cannot poison" message; already poisoned
-// (sub_140228cb0 != 0) -> "already poisoned" message; else stores the requested poison at self+0x978 and
-// shows the confirm prompt ("%s%s?" via sprintf_s, two buttons). Otherwise shows the "equip a weapon" message.
+// sub_140749190: Asks whether to poison the equipped weapon, or says why it cannot be done.
 void PlayerCharacter::CheckPoisonWeapon(long long poison) {
     SKD_FN(140749190);
     if (poison != 0) {
@@ -2731,7 +2471,7 @@ void PlayerCharacter::CheckPoisonWeapon(long long poison) {
 }
 
 // sub_1407494c0  name: PlayerCharacter::CheckCast  // src: COMMONLIB (vtable slot 0x110: virtual bool CheckCast(MagicItem* a_spell, bool a_dualCast, MagicSystem::CannotCastReason* a_reason))
-// sub_1407494c0: returns sub_1406d66f0((Actor*)a1, (MagicItem*)a2, a3, a4) && sub_14076a540((MagicItem*)a2, 0, a4)
+// sub_1407494c0: Says whether the spell can be cast: the Actor checks and the player's own.
 char PlayerCharacter::CheckCast(MagicItem* spell /* src: GUESS (high) */, unsigned char dualCast /* src: GUESS (medium) */, void* reason /* src: GUESS (medium) */) {
     SKD_FN(1407494c0);
     if (!this->Actor::CheckCast(spell, dualCast, reason))
@@ -2762,7 +2502,7 @@ char PlayerCharacter::CheckCast(MagicItem* spell /* src: GUESS (medium) */, Acto
 long long PlayerCharacter::InitiateGetUpPackage() {
     SKD_FN(140749990);
     Actor_IsPathingComplete(g_pPlayer);
-    Struct_140749990_vtbl* vtbl = (Struct_140749990_vtbl*)*(void**)this;  // src: GUESS (high) (object's vtable pointer, loaded for the virtual call below)
+    PlayerCharacter_vtbl* vtbl = (PlayerCharacter_vtbl*)*(void**)this;  // src: GUESS (high) (object's vtable pointer, loaded for the virtual call below)
     *(unsigned char*)&this->playerFlags.aiControlledFromPos |= 4u;
     this->boolBits &= 0xfffeffffu;
     this->SetAvoidanceDisabled(false);
@@ -2770,7 +2510,7 @@ long long PlayerCharacter::InitiateGetUpPackage() {
 }
 
 // sub_1407499e0  name: PlayerCharacter::UseSkill  // src: COMMONLIB (by vtable slot, confidence: high: slot 0xf7 of Actor; the name our header has for it from CommonLib)
-// sub_1407499e0: if (amount > 0.0f) return sub_14078dcb0(a1->[0x9C0], skillIndex, amount, a4, a5, true, false);
+// sub_1407499e0: Adds experience to a skill for a positive amount.
 long long PlayerCharacter::UseSkill(int skillIndex /* src: GUESS (medium) */, float amount /* src: GUESS (medium) */, TESForm* advanceObject, int a5) {
     SKD_FN(1407499e0);
     s64 result;
@@ -2780,7 +2520,7 @@ long long PlayerCharacter::UseSkill(int skillIndex /* src: GUESS (medium) */, fl
 }
 
 // sub_140749a40  name: PlayerCharacter::InitValues  // src: COMMONLIB (vtable slot 0x118: virtual void InitValues())
-// sub_140749a40: calls sub_1406ad3b0((Actor*)this), then tail-calls sub_14078e940(this->[+0x9c0]).
+// sub_140749a40: Initialises the actor values, then the skill data.
 __int64 PlayerCharacter::InitValues() {
     SKD_FN(140749a40);
     this->Actor::InitValues();
@@ -2823,7 +2563,7 @@ void PlayerCharacter::Resurrect(bool resetInventory, bool attach3D) {
 }
 
 // sub_14074a500  name: PlayerCharacter::IsInvulnerable  // src: COMMONLIB (vtable slot 0x4: virtual bool IsInvulnerable())
-// sub_14074a500: if global flag set return 1; else return (sub_1406756b0(self-0xa0) != 0)
+// sub_14074a500: Says whether the player cannot be hurt: a global switch is on, or the player is a ghost.
 char PlayerCharacter::IsInvulnerable_14074a500() {
     SKD_FN(14074a500);
     const WholeObject<PlayerCharacter, 0xA0> self(this);  // called through the MagicTarget part at A0
@@ -2836,22 +2576,7 @@ char PlayerCharacter::IsInvulnerable_14074a500() {
 }
 
 // sub_14074a8a0  name: PlayerCharacter::UpdateInstancedQuestObjective  // src: LE_MAP (?UpdateInstancedQuestObjective@PlayerCharacter@@QAEXPAVBGSQuestObjective@@I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_14074a8a0: quest-objective bookkeeping of the story/quest manager at DAT_143230778: (objective, state) pairs are
-// appended to the "recent objective updates" array at +0x590 (trimmed to DAT_1420b74d8 entries by dropping the oldest
-// quest's run of entries), the objective's quest gets flag 0x2000 (sub_1403d0480), and the per-quest target array in the
-// map at +0x5B0 is refreshed (existing entry: sub_14039b790; new entry: sub_14039b810 into a scrap array, moved to a
-// heap array, inserted). Runs under the lock at +0x3E8 with alloc tag 0x69.
-// From the retail asm (argument registers checked per call):
-//   +0x67  sub_140199fa0(&guard, a1+0x3E8)            +0x77  sub_140391b90(&item, a2, r8d = a3)
-//   +0xb3  sub_140391bb0(&arr[i], &item)              +0xd4  sub_140391bd0(&arr[found])
-//   +0x102 sub_140ce0a20(&arr.size, {vtbl_1417e16e8, &arr}, arr.cap, 0x10)
-//   +0x12d sub_1403d0480(a2->quest, dl = 1)
-//   +0x1be sub_140ce0980(&arr.size, arr.data, 0, n, size - n, 0x10)
-//   +0x1d6 sub_140ce25f0(&hash, quest)                +0x22c sub_14039b790(a2, holder, r8b = 1)
-//   +0x246 sub_140772010(a1+0x5A8, &quest)            +0x278 sub_1415a743c(holder, 0x18)
-//   +0x2bd sub_140ce09f0(&scrap.size, {vtbl_1417efb40, &scrap}, 0x10, 8)
-//   +0x2d8 sub_14039b810(a2, &scrap, r8b = 1)         +0x325 sub_140764ba0(new 0x18, &scrap)
-//   +0x346 sub_140766310(a1+0x5B0, &quest, &holder, r9 = &alloc slot (the callee overwrites r9 before reading it))
+// sub_14074a8a0: Records the change of a quest objective in the recent list and refreshes the targets of its quest.
 void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUESS (medium) */, unsigned int state /* src: GUESS (medium) */) {
     SKD_FN(14074a8a0);
     unsigned* tagSlot = &tls_memContext;
@@ -2894,7 +2619,7 @@ void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUES
     }
 
     if (objective) {
-        TESQuest* quest = (TESQuest*)((Struct_14074a8a0_objective*)objective)->ownerQuest;
+        TESQuest* quest = (TESQuest*)((BGSQuestObjective*)objective)->ownerQuest;
         if (quest)
             quest->SetEnabled(true);
     }
@@ -2922,7 +2647,7 @@ void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUES
         }
     }
 
-    unsigned long long key = (unsigned long long)((Struct_14074a8a0_objective*)objective)->ownerQuest;
+    unsigned long long key = (unsigned long long)((BGSQuestObjective*)objective)->ownerQuest;
     unsigned int hash;
     BSCRC32_CRC_8Bytes(&hash, key);
 
@@ -3146,7 +2871,7 @@ void PlayerCharacter::PickUpObject_14074c560(TESObjectREFR* object /* src: COMMO
     ProcessLists_GetActorTargetinganObject((char*)ProcessLists_pInstance, object->formID, (char*)this, (char*)&actors);
     TellThoseWhoWantIt(this, object, actors);
     TESFile* const file = (TESFile*)TESForm_GetFile(object, -1);
-    TESForm* const owner = (TESForm*)object->GetOwner();
+    TESForm* const owner = object->GetOwner();
     if (owner && !object->IsAnOwner((long long*)this, 1, 0))
         Steal(this, object, base, count, file, owner);
     else
@@ -3175,7 +2900,7 @@ void PlayerCharacter::PickUpObject_14074c560(TESObjectREFR* object /* src: COMMO
 }
 
 // sub_14074e5c0  name: PlayerCharacter::SavePlayerChunk  // src: GUESS (confidence: low) (sub_140619400 calls it with its save chunk; writes the tint masks' part with it; CommonLib: Unk_12A)
-// sub_14074e5c0: calls sub_14073a870(a1,a2), then tail-returns sub_14073e7b0(a1+0xB20,a2,a1).
+// sub_14074e5c0: Saves the player: the Character data, then the tint masks.
 __int64 PlayerCharacter::SavePlayerChunk(__int64 buffer /* src: GUESS (low) */) {
     SKD_FN(14074e5c0);
     ((void (*)(void*, __int64))Character_SaveGame)(this, buffer);
@@ -3218,7 +2943,7 @@ char PlayerCharacter::ActivatePickRef() {
     unsigned listResult[2];  // src: GUESS (low)  out buffer for the list lookup
     char scratchA[8];  // src: GUESS (low)  scratch out buffer
     char scratchB[8];  // src: GUESS (low)  scratch out buffer
-    Struct_140751580_prevRef* prevRef;  // src: GUESS (medium)  ref read back from sub_1406d32c0
+    TESObjectREFR* prevRef;  // src: GUESS (medium)  ref read back from sub_1406d32c0
     TESObjectREFR* refBase;  // src: GUESS (medium)  resolved ref object
     TESObjectREFR* refOut;  // src: GUESS (medium)  out param of sub_14017ebe0
     int refDelta = -1;  // src: GUESS (medium)  refcount delta used for release
@@ -3238,7 +2963,7 @@ char PlayerCharacter::ActivatePickRef() {
         handleId = *handleRef;
     }
     refOut = 0;
-    result = BSPointerHandleManagerInterface_GetSmartPointer(&handleId, (TESObjectREFR**)&refOut);
+    result = BSPointerHandleManagerInterface_GetSmartPointer(&handleId, &refOut);
     refBase = refOut;
     if (refBase && usedPickPath) {
         refBase->SetOwner((TESForm*)Actor_GetActorBase((char*)g_pPlayer));
@@ -3267,8 +2992,8 @@ char PlayerCharacter::ActivatePickRef() {
             PlayerCharacter_CancelDragonLanding();
         }
         if (prevRef) {
-            char* refObj = (char*)&prevRef->handleRefObject;  // src: GUESS (low)
-            int oldCount = _InterlockedExchangeAdd((volatile long*)&prevRef->refCount, refDelta);  // src: GUESS (low)
+            char* refObj = (char*)&static_cast<BSHandleRefObject&>(*prevRef);  // src: GUESS (low)
+            int oldCount = _InterlockedExchangeAdd((volatile long*)&prevRef->_refCount, refDelta);  // src: GUESS (low)
             if (((oldCount - 1) & 0x3FF) == 0)
                 ((BSHandleRefObject*)refObj)->DeleteThis();
             refBase = refOut;
@@ -3305,10 +3030,10 @@ void PlayerCharacter::StartGrabObject() {
             bhkCollisionObject* collisionRef = (bhkCollisionObject*)obj3D->GetCollisionObject();  // src: GUESS (medium)
             if (collisionRef) {
                 Node1402fa190* collObj = bhkCollisionObject_func(collisionRef);  // src: GUESS (low)
-                Struct_140751870_hkObj* hkObj = (Struct_140751870_hkObj*)collObj;  // src: GUESS (low)
+                bhkRigidBody* hkObj = (bhkRigidBody*)collObj;  // src: GUESS (low)
                 if (collObj) {
                     if (((bhkWorldObject*)hkObj)->GetWorld1()) {  // class: GUESS (confidence: medium) (read, not recorded)
-                        Struct_140751870_controller* controller = hkObj->controller;  // src: GUESS (low)
+                        Struct_140751870_controller* controller = (Struct_140751870_controller *)hkObj->referencedObject;  // src: GUESS (low)
                         float threshold = 0.0f;  // src: GUESS (medium)
                         if (controller) threshold = bhkRigidBody_GetInverseMass((char*)&controller->rigidBody);
                         if (*(float*)fGrabMaxWeightWalking >= threshold) {
@@ -3330,24 +3055,21 @@ void PlayerCharacter::StartGrabObject() {
 
 // sub_140754110  name: PlayerCharacter::DestroyMouseSprings  // src: COMMONLIB (CommonLibSSE-po3)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// Object teardown ("Unload3D"-style) helper: under alloc tag 0x31, release the children held in the
-// small-array at +0x8a8 (calling each child's vfunc 0x150, its lock/owner at +0x430, and dropping the
-// ref), clear the array and state, resolve the handle at +0x8d8 and register it with the global at
-// sub_1401da8f0()+0x580 if its owner accepts it, then reset the handle and run the finish hooks.
+// sub_1401da8f0: Releases everything the player holds with the mouse springs and resets the grabbed object.
 unsigned PlayerCharacter::DestroyMouseSprings() {
     SKD_FN(140754110);
     AutoMemContext allocScope(MC_HAVOK_ACTION);  // src: GUESS (medium)
     Struct_140754110_lastOwner* lastOwner = 0;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     if (this->grabSpringsSize) {
-        long long* springArray = &((Struct_140754110_this*)this)->grabSprings;
+        long long* springArray = (long long*)this->grabSprings;
         do {
             long long* slots = Elems(this, springArray);
             if (slots[i]) {
                 long long* actionSlots = Elems(this, springArray);
                 ((bhkAction*)actionSlots[i])->RemoveFromCurrentWorld();  // class: GUESS (confidence: medium) (read, not recorded)
                 long long* entrySlots = Elems(this, springArray);
-                Struct_140754110_v12* entryOwner = (Struct_140754110_v12*)((Struct_140754110_i*)entrySlots[i])->referencedObject;
+                hkpUnaryAction* entryOwner = (hkpUnaryAction*)((bhkAction*)entrySlots[i])->referencedObject;
                 hkpEntity* entity;
                 if (entryOwner)
                     entity = entryOwner->entity;
@@ -3409,7 +3131,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
 }
 
 // sub_140754640  name: PlayerCharacter::SetDifficultyLevel  // src: GUESS (confidence: high) (range-checks and stores difficulty; every caller passes iDifficulty_GamePlay)
-// sub_140754640: if 0 <= a2 <= (bool)sub_140223650() + 4, store a2 at this+0xB08
+// sub_140754640: Sets the difficulty, when the level is in range.
 void PlayerCharacter::SetDifficultyLevel(int index /* src: GUESS (medium) */) {
     SKD_FN(140754640);
     // Accept only indices in [0, sub_140223650() + 4]; the stored value is the index.
@@ -3418,7 +3140,7 @@ void PlayerCharacter::SetDifficultyLevel(int index /* src: GUESS (medium) */) {
 }
 
 // sub_140754790  name: PlayerCharacter::PlayMagicFailureSound  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140754790: select sub-record at a1+0x6B0/0x6A4 by kind; refresh it or copy a looked-up record into it.
+// sub_140754790: Restarts the sound of a failed spell or shout at the player's position.
 void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium) */) {
     SKD_FN(140754790);
     int off = (kind == 0xB) ? 0x6B0 : 0x6A4;  // slot offset chosen by kind  // src: GUESS (medium)
@@ -3434,7 +3156,7 @@ void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium)
     TESForm* record = (TESForm*)MagicSystem_GetMagicFailureSound(kind);  // src: GUESS (medium)
     if (record) {
         alignas(8) char buf[12];  // sub_1406a1be0 writes {u32; u8 @4; u32 @8}  // src: GUESS (medium)
-        Struct_140754790_copied* copied = (Struct_140754790_copied*)this->PlayASound((unsigned*)buf, record->formID, nullptr, 1);  // src: GUESS (low)
+        clib::BSSoundHandle* copied = (clib::BSSoundHandle*)this->PlayASound((unsigned*)buf, record->formID, nullptr, 1);  // src: GUESS (low)
         handle->soundID = *(unsigned*)copied;
         (*(unsigned char*)&handle->assumeSuccess) = copied->assumeSuccess;
         handle->state = copied->state;
@@ -3449,7 +3171,7 @@ void PlayerCharacter::PlayMagicFailureSound(unsigned kind /* src: GUESS (medium)
 void PlayerCharacter::EnableTorchLight() {
     SKD_FN(140754bb0);
     if (!(long long)this->firstPersonLight && !(long long)this->thirdPersonLight) return;
-    unsigned char isFirstPerson = ((Struct_140754bb0_Get3D1*)(this->Get3D1(0)))->flags & 1;
+    unsigned char isFirstPerson = (*(unsigned char*)&this->Get3D1(0)->flags) & 1;
     long long lightRef = 0;
     for (int i = 0; i < 2; ++i) {
         RefA ra;
@@ -3478,8 +3200,8 @@ void PlayerCharacter::EnableTorchLight() {
             if (torchObject.p) sub_141510070((long long)g_pMainShadowSceneNode, ((Struct_140754bb0_p*)torchObject.p)->lightNode, true, 0);
         }
     }
-    Struct_140754bb0_v14* lightObject = (Struct_140754bb0_v14*)(isFirstPerson ? *(long long*)&this->firstPersonLight : *(long long*)&this->thirdPersonLight);
-    if (lightObject) lightRef = lightObject->lightRef;
+    BSLight* lightObject = (BSLight*)(isFirstPerson ? *(long long*)&this->firstPersonLight : *(long long*)&this->thirdPersonLight);
+    if (lightObject) lightRef = (long long)lightObject->light;
     TESObjectREFR_SetLight(this, lightRef);
 }
 
@@ -3535,11 +3257,11 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
                         if (other) {
                             if (this->thirdPersonLight) {
                                 if (list->light == (void*)other->light &&
-                                    (((Struct_140754de0_true*)(this->Get3D1(true)))->flags & 1)) {
+                                    ((*(unsigned char*)&this->Get3D1(true)->flags) & 1)) {
                                     listOwner = this->thirdPersonLight;
                                 } else {
-                                    if (list->light != (void*)((BSLight*)this->thirdPersonLight)->light ||
-                                        !(((Struct_140754de0_false*)(this->Get3D1(false)))->flags & 1)) {
+                                    if (list->light != (void*)this->thirdPersonLight->light ||
+                                        !((*(unsigned char*)&this->Get3D1(false)->flags) & 1)) {
                                         goto LABEL_24;
                                     }
                                     listOwner = this->firstPersonLight;
@@ -3558,7 +3280,7 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
 }
 
 // sub_140755200  name: PlayerCharacter::OnPlayerAction  // src: FO4_PDB (order: between 140754de0 and 1407568c0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 716, here 463)
-// sub_140755200: switch on a2 (char code) to update a1 state via callees; stores a2 into a1->+0xb00.
+// sub_140755200: Updates the player's state for the given action and remembers the action.
 char PlayerCharacter::OnPlayerAction(int opcode /* src: GUESS (low) */, TESActionData* actionData /* src: GUESS (medium) */) {
     SKD_FN(140755200);
     TESObjectWEAP* weapon;  // src: GUESS (medium)
@@ -3625,9 +3347,7 @@ char PlayerCharacter::OnPlayerAction(int opcode /* src: GUESS (low) */, TESActio
 }
 
 // sub_1407559f0  name: PlayerCharacter::SetAIDriven  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_1407559f0 -- toggle a mode: calls vslot 0xc (enable) or 0xd (disable) on the manager
-// returned by sub_1406a51b0; on disable, if the object at sub_1406e9a80((AIProcess*)(this->+0xf8)) has type
-// 0x25 also notify sub_1408fa270(DAT_1431a5478). Stores the flag in bit 3 of byte +0xbea.
+// sub_1407559f0: Hands the player's movement to the AI or takes it back.
 void PlayerCharacter::SetAIDriven(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1407559f0);
     Struct_1407559f0_managerSlot* managerSlot = (Struct_1407559f0_managerSlot*)((char** (*)(void*))Actor_QMovementControllerNPC)(this);  // src: GUESS (low)
@@ -3675,9 +3395,7 @@ bool PlayerCharacter::PlayPickUpSound_140756b10(TESBoundObject* object /* src: G
 }
 
 // sub_140757a70  name: PlayerCharacter::UpdateCrosshairs  // src: COMMONLIB (CommonLibSSE-po3)
-// Fill the pending message-queue entry for the crosshair/activate-target ref: resolve the handle at DAT_1431e0b70
-// (+4, or +0xc when the first is null), read its name/prompt text via entry-point 0x4a/0x51 and queue the entry
-// (kind 2 + isFallback); otherwise show the empty default text. Runs under alloc tag 0x46; returns the previous tag.
+// Queues the activation prompt of the reference under the crosshair, or the empty default text.
 unsigned PlayerCharacter::UpdateCrosshairs() {
     SKD_FN(140757a70);
     unsigned prevTag = tls_memContext;  // src: GUESS (high)
@@ -3690,7 +3408,7 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
         isFallback = 1;
     }
     TESObjectREFR* target = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer(&crosshairHandle, (TESObjectREFR**)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer(&crosshairHandle, &target);
 
     if (!target || Actor_IsOnHorse(this) || !PlayerControls_IsActivateDisabled(PlayerControls_pInstance) || (g_pPlayer)->grabType == 1) {
         int zeroArg = 0;  // src: GUESS (low)
@@ -3800,10 +3518,10 @@ int32_t PlayerCharacter::GetCurrentShoutLevel() {
     if (index > -1) {
         void** entry = &((void**)list)[(index * 3 + 0xD)];  // src: GUESS (low)
         do {
-            Opaque_1407580c0_candidate* candidate = (Opaque_1407580c0_candidate*)(((uint64_t)index <= 3) ? *entry : nullptr);  // src: GUESS (low)
+            MagicItem* candidate = (MagicItem*)(((uint64_t)index <= 3) ? *entry : nullptr);  // src: GUESS (low)
             if (candidate) {
                 void* caster = ((void* (*)(char*, unsigned int))(*(const PlayerCharacter_vtbl**)this)->GetMagicCaster)((char*)this, 2);  // src: GUESS (medium)
-                if (((MagicCaster*)caster)->CheckCast((MagicItem*)candidate, nullptr, nullptr, nullptr, false)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                if (((MagicCaster*)caster)->CheckCast(candidate, nullptr, nullptr, nullptr, false)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     return level;  // src: GUESS (low)
                 }
             }
@@ -3840,66 +3558,36 @@ void PlayerCharacter::UnlockWord(void* power /* src: COMMONLIB (vtbl UnlockWord 
 }
 
 // sub_140758e70  name: PlayerCharacter::SetCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb5: virtual void SetCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::uint32_t a_amount))
-// sub_140758e70 -- PlayerCharacter: set the crime gold for one faction (a2): the hash map at +0x3f8
-// (BSTHashMap<TESFaction*, {violent, nonViolent, totalNonViolent?, totalViolent}>; buckets at +0x418, capacity at
-// +0x3fc, sentinel at +0x408, 0x20-byte entries {key, value[4] +8, next +0x18}). a3 picks the violent (true) or the
-// non-violent (false) value; a non-zero a4 is also added to the matching running total. The entry is written back
-// (sub_1407664b0) and a crime-gold event {faction, new total, old total} goes to the event source sub_14076e8e0()
-// (sub_14076b6d0). An unwritten trap stub until 2026-11-11 (hitting a townsperson, attacknpc.txt).
+// sub_140758e70: Sets the violent or non-violent crime gold of a faction, adds to the running total and sends the crime gold
+// event.
 void PlayerCharacter::SetCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */, bool violent /* src: GUESS (high) */, uint32_t amount /* src: GUESS (medium) */) {
     SKD_FN(140758e70);
     if (!faction)
         return;
-    TESFaction* key = faction;  // src: GUESS (medium)
-    int v[4] = {0, 0, 0, 0};  // src: GUESS (medium)
-    int violentGold = 0, nonViolentGold = 0, total2 = 0;  // src: GUESS (high)
-    char* map = (char*)SCATTER_BODY(&this->crimeGoldMap);  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (low)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
-    Entry_140758e70* buckets = (Entry_140758e70*)this->crimeGoldMap.entries;  // src: GUESS (medium)
-    if (buckets) {
-        Entry_140758e70* e = buckets + (hash & (this->crimeGoldMap.capacity - 1));  // src: GUESS (low)
-        if (e->next) {
-            for (;;) {
-                if (e->key == (unsigned long long)faction) {
-                    v[0] = e->value[0];
-                    v[1] = e->value[1];
-                    v[2] = e->value[2];
-                    v[3] = e->value[3];
-                    total2 = v[2];
-                    nonViolentGold = v[1];
-                    violentGold = v[0];
-                    break;
-                }
-                e = e->next;
-                if (e == (Entry_140758e70*)this->crimeGoldMap.sentinel)
-                    break;
-            }
-        }
-    }
-    int before = violentGold + v[1];  // src: GUESS (medium)
+    TESFaction* const key = faction;  // src: GUESS (medium)
+    CrimeGold gold;
+    hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(key, gold);
+    int before = gold.violent + gold.nonViolent;  // src: GUESS (medium)
     if (violent) {
-        v[0] = amount;
-        violentGold = amount;
+        gold.violent = amount;
         if (amount)
-            v[3] += amount;
+            gold.violentAccumulated += amount;
     } else {
-        v[1] = amount;
-        nonViolentGold = amount;
+        gold.nonViolent = amount;
         if (amount)
-            v[2] = amount + total2;
+            gold.nonViolentAccumulated += amount;
     }
     char inserted;  // src: GUESS (low)
-    BSScatterTable_Insert_664b0(map, (unsigned long long*)&key, v, &inserted);
+    BSScatterTable_Insert_664b0((char*)SCATTER_BODY(&this->crimeGoldMap), (unsigned long long*)&faction, (int*)&gold, &inserted);
     CrimeGoldEvent ev;  // src: GUESS (medium)
     ev.faction = (unsigned long long)faction;
-    ev.now = violentGold + nonViolentGold;
+    ev.now = gold.violent + gold.nonViolent;
     ev.before = before;
     BSTEventSource_Bounty_Event_Notify(Bounty_QEventSource(), &ev);
 }
 
 // sub_140758fb0  name: PlayerCharacter::ModCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb6: virtual void ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount))
-// sub_140758fb0: if a2, call vslot 0x958/0x960 by a3, clamp (ret+a4) to >=0, call vslot 0x5a8.
+// sub_140758fb0: Adds to the violent or non-violent crime gold of a faction, not below zero.
 int PlayerCharacter::ModCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */, unsigned char violent /* src: GUESS (high) */, int amount /* src: GUESS (high) */) {
     SKD_FN(140758fb0);
     int goldValue = 0;  // src: GUESS (medium) result returned to caller, clamped at zero
@@ -3921,86 +3609,40 @@ int PlayerCharacter::ModCrimeGoldValue(TESFaction* faction /* src: GUESS (high) 
 
 // sub_140759040  name: PlayerCharacter::RemoveCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb7: virtual void RemoveCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140759040: looks the faction up in the crime-gold map at this+0x3F8 (value = 4 ints), adds `amount` to the
-// violent pair (ints 0 and 3) or the non-violent pair (ints 1 and 2), clamping each at 0, writes the entry back with
-// sub_1407664b0 and sends {faction, int0+int1 (new), int0+int1 (old)} to the event source from sub_14076e8e0.
+// sub_140759040: Adds the signed amount to the violent or non-violent crime gold of a faction and to its accumulated total,
+// neither below zero, and sends the crime gold event.
 void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */, bool violent /* src: GUESS (high) */, int amount /* src: GUESS (high) */) {
     SKD_FN(140759040);
     if (!faction)
         return;
-    TESFaction* key = faction;  // src: GUESS (medium) map key copy
-    int vals[4] = {0, 0, 0, 0};  // src: GUESS (medium) crime-gold pair values
-    char* crimeMap = (char*)SCATTER_BODY(&this->crimeGoldMap);  // src: GUESS (medium) crime-gold map
-    int violentGold = 0, nonViolentGold = 0, nonViolentCount = 0;  // src: GUESS (low) cached pair values
-    unsigned hash;  // src: GUESS (low) hash of faction key
-    char inserted;  // src: GUESS (low) out flag from map insert
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
-    CrimeEntry* entries = (CrimeEntry*)this->crimeGoldMap.entries;  // src: GUESS (medium) scatter table
-    if (entries) {
-        CrimeEntry* entry = &entries[(unsigned long long)(this->crimeGoldMap.capacity - 1) & hash];  // src: GUESS (medium) bucket head
-        if (entry->next) {
-            for (;;) {
-                if (entry->key == (unsigned long long)faction) {
-                    vals[0] = entry->v[0];
-                    vals[1] = entry->v[1];
-                    vals[2] = entry->v[2];
-                    vals[3] = entry->v[3];
-                    nonViolentCount = vals[2];
-                    nonViolentGold = vals[1];
-                    violentGold = vals[0];
-                    break;
-                }
-                entry = entry->next;
-                if (entry == (CrimeEntry*)this->crimeGoldMap.sentinel)
-                    break;
-            }
-        }
-    }
-    int oldTotal = vals[1] + violentGold;  // src: GUESS (medium) total before change
+    TESFaction* const key = faction;  // src: GUESS (medium) map key copy
+    CrimeGold gold;
+    hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(key, gold);
+    int before = gold.violent + gold.nonViolent;
     if (violent) {
-        int newV0 = violentGold + amount;  // src: GUESS (low) violent pair, int0
-        violentGold = 0;
-        if (newV0 > 0) violentGold = newV0;
-        int newV3 = vals[3] + amount;  // src: GUESS (low) violent pair, int3
-        vals[0] = violentGold;
-        vals[3] = newV3 > 0 ? newV3 : 0;
+        gold.violent = gold.violent + amount > 0 ? gold.violent + amount : 0;
+        gold.violentAccumulated = gold.violentAccumulated + amount > 0 ? gold.violentAccumulated + amount : 0;
     } else {
-        int newV1 = nonViolentGold + amount;  // src: GUESS (low) non-violent pair, int1
-        nonViolentGold = 0;
-        if (newV1 > 0) nonViolentGold = newV1;
-        int newV2 = nonViolentCount + amount;  // src: GUESS (low) non-violent pair, int2
-        vals[1] = nonViolentGold;
-        vals[2] = newV2 > 0 ? newV2 : 0;
+        gold.nonViolent = gold.nonViolent + amount > 0 ? gold.nonViolent + amount : 0;
+        gold.nonViolentAccumulated = gold.nonViolentAccumulated + amount > 0 ? gold.nonViolentAccumulated + amount : 0;
     }
-    BSScatterTable_Insert_664b0(crimeMap, (unsigned long long*)&key, vals, &inserted);
+    char inserted;
+    BSScatterTable_Insert_664b0((char*)SCATTER_BODY(&this->crimeGoldMap), (unsigned long long*)&faction, (int*)&gold, &inserted);
     CrimeEvent ev;  // src: GUESS (medium) event payload
     ev.faction = (unsigned long long)faction;
-    ev.newTotal = violentGold + nonViolentGold;
-    ev.oldTotal = oldTotal;
+    ev.newTotal = gold.violent + gold.nonViolent;
+    ev.oldTotal = before;
     BSTEventSource_Bounty_Event_Notify(Bounty_QEventSource(), &ev);
 }
 
 // sub_140759270  name: PlayerCharacter::GetViolentCrimeGoldValue  // src: COMMONLIB (vtable slot 0x12b: virtual std::uint32_t GetViolentCrimeGoldValue(const TESFaction* a_faction) const)
 unsigned int PlayerCharacter::GetViolentCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */) {
     SKD_FN(140759270);
-    unsigned int result = 0;  // src: GUESS (medium) (returned value, 0 when absent)
+    int result = 0;  // src: GUESS (medium) (returned value, 0 when absent)
     if (faction) {
-        unsigned int hash;  // src: GUESS (medium) (hash of the faction pointer)
-        BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
-        char* table = (char*)this->crimeGoldMap.entries;  // src: GUESS (medium) (hash table base)
-        if (table) {
-            Struct_140759270_entry* entry = &((Struct_140759270_entry*)table)[(hash & (this->crimeGoldMap.capacity - 1))];  // src: GUESS (medium) (bucket entry, 0x20 bytes each)
-            if (entry->next) {
-                while (entry->faction != (unsigned long long)faction) {
-                    entry = entry->next;
-                    if ((char*)entry == (char*)this->crimeGoldMap.sentinel)
-                        return 0;
-                }
-                unsigned char valueBytes[16];  // src: GUESS (low) (copied value payload)
-                memcpy(valueBytes, &entry->crimeGold, 16);
-                return *(unsigned int*)valueBytes;
-            }
-        }
+        CrimeGold gold;
+        hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(faction, gold);
+        result = gold.violent;
     }
     return result;
 }
@@ -4008,28 +3650,13 @@ unsigned int PlayerCharacter::GetViolentCrimeGoldValue(TESFaction* faction /* sr
 // sub_140759310  name: PlayerCharacter::GetNonViolentCrimeGoldValue  // src: COMMONLIB (vtable slot 0x12c: virtual std::uint32_t GetNonViolentCrimeGoldValue(const TESFaction* a_faction) const)
 unsigned int PlayerCharacter::GetNonViolentCrimeGoldValue(TESFaction* faction /* src: GUESS (high) */) {
     SKD_FN(140759310);
-    // no faction means no entry to look up
-    if (!faction)
-        return 0;
-    __m128i slot;  // src: GUESS (low)
-    *((unsigned*)&slot + 1) = 0;
-    unsigned hash;  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
-    char* buckets = (char*)this->crimeGoldMap.entries;  // src: GUESS (medium)
-    if (buckets) {
-        // bucket index from hash masked by table size - 1 (power of two)
-        Struct_140759310_node* node = &((Struct_140759310_node*)buckets)[(hash & (unsigned)(this->crimeGoldMap.capacity - 1))];  // src: GUESS (low)
-        if (node->next) {
-            // walk the chain until the key matches; value is at node+0x0C
-            while (node->faction != (unsigned long long)faction) {
-                node = node->next;
-                if ((char*)node == (char*)this->crimeGoldMap.sentinel)
-                    return *((unsigned*)&slot + 1);
-            }
-            slot = *(__m128i*)((Struct_140759310_node_2*)node)->crimeGold;
-        }
+    int result = 0;
+    if (faction) {
+        CrimeGold gold;
+        hash_map::TableOf<TESFaction*, CrimeGold>(this->crimeGoldMap).Find(faction, gold);
+        result = gold.nonViolent;
     }
-    return *((unsigned*)&slot + 1);
+    return result;
 }
 
 // sub_140759aa0  name: PlayerCharacter::ClearAllCrimeGold  // src: COMMONLIB (vtable slot 0x12d: virtual void ClearAllCrimeGold(TESFaction* a_faction))
@@ -4074,7 +3701,7 @@ L7:
 
 // sub_14075a390  name: PlayerCharacter::ServePrisonTime  // src: COMMONLIB (vtable slot 0xba: virtual void ServePrisonTime())
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14075a390: per-frame actor/time update; gated freeze path with vtable dispatch, timer math and cleanup.
+// sub_14075a390: Makes the player serve the prison time of the faction that holds them.
 void PlayerCharacter::ServePrisonTime() {
     SKD_FN(14075a390);
     TESFaction* process = this->currentPrisonFaction;  // src: GUESS (medium) (value loaded from unk728)
@@ -4086,7 +3713,7 @@ void PlayerCharacter::ServePrisonTime() {
         curLocation = targetRef->GetCurrentLocation();
     if (((unsigned char)this->playerFlags.dragonRideTargetLocked & 0x10) != 0 ||
         UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->loadingMenu)) {
-        Struct_14075a390_vtblPtr* vtblPtr = (Struct_14075a390_vtblPtr*)*(long long*)this;  // src: GUESS (high) (object vtable pointer)
+        PlayerCharacter_vtbl* vtblPtr = (PlayerCharacter_vtbl*)*(long long*)this;  // src: GUESS (high) (object vtable pointer)
         long long processCopy = (long long)this->currentPrisonFaction;  // src: GUESS (medium) (same field as process)
         *(unsigned char*)&this->playerFlags.dragonRideTargetLocked &= ~0x10;
         unsigned serveResult = this->GetCrimeGoldValue((TESFaction*)processCopy);  // src: GUESS (low) (vtable result)
@@ -4206,8 +3833,8 @@ void PlayerCharacter::PayFine(TESFaction* faction, bool goToJail /* src: GUESS (
 }
 
 // sub_14075a890  name: PlayerCharacter::SetEscaping  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14075a890 -- pay/clear pending crime-gold record: if self->+0x728 has a nonzero count and `payNow`, format a
-// "%d %s %s" message, notify, release the record, clear the slot; then set bit 6 of byte +0xbe8 from `escapingFlag`.
+// sub_14075a890: Records whether the player is escaping from jail; when asked, also adds the faction's escape crime gold, shows
+// the message and sends the jail escape event.
 void PlayerCharacter::SetEscaping(unsigned char escapingFlag /* src: GUESS (medium) */, char payNow /* src: GUESS (medium) */) {
     SKD_FN(14075a890);
     TESFaction* crimeRec = this->currentPrisonFaction;  // src: GUESS (medium)
@@ -4276,7 +3903,8 @@ long long PlayerCharacter::WeaponSwingCallBack_14075ac60() {
 
 // sub_14075ad40  name: PlayerCharacter::GetLookingAtLocation  // src: COMMONLIB (vtable slot 0x5b: NiPoint3 GetLookingAtLocation() const override)
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_14075ad40: init out float[3] from constants; if vcall(0x388) false and sub_1408f89b0 true, add const to [2]; else copy 12-byte record from sub_140692c20.
+// sub_14075ad40: Returns where the player looks: in first person the camera's position raised by a fixed offset, else the
+// Character's answer.
 float* PlayerCharacter::GetLookingAtLocation(float* position /* src: GUESS (medium) */) {
     SKD_FN(14075ad40);
     char tmp[0x18];
@@ -4341,13 +3969,13 @@ int PlayerCharacter::ForEachPerk(char* visitor /* src: GUESS (high) */) {
 // sub_14075bff0: if vfunc388(g_obj) is false and this->vfunc378(true) matches 3 float constants, a2.xyz += a1[0x15..0x17].
 void* PlayerCharacter::AdjustLocationForFirstPerson(float* origin /* src: GUESS (high) */) {
     SKD_FN(14075bff0);
-    Struct_14075bff0_ret* ret = (Struct_14075bff0_ret*)(uintptr_t)(unsigned char)((TESObjectREFR*)g_pPlayer)->Is3rdPersonVisible();  // src: GUESS (low)
+    NiAVObject* ret = (NiAVObject*)(uintptr_t)(unsigned char)((TESObjectREFR*)g_pPlayer)->Is3rdPersonVisible();  // src: GUESS (low)
     if (!(unsigned char)(void*)ret) {
         // vtbl slot 0x378 = Get3D1(this, true)
-        ret = (Struct_14075bff0_ret*)this->Get3D1(true);
+        ret = this->Get3D1(true);
         if (ret) {
             // only offset origin when the node's float triple at 0xa0..0xa8 matches the expected constants
-            if (NiPoint3_ZERO == ret->worldX && g_HighProcessData_ctor_float == ret->worldY && g_HighProcessData_ctor_float_2 == ret->worldZ) {
+            if (NiPoint3_ZERO == ret->world.translate.x && g_HighProcessData_ctor_float == ret->world.translate.y && g_HighProcessData_ctor_float_2 == ret->world.translate.z) {
                 origin[0] = this->data.location.x + origin[0];
                 origin[1] = this->data.location.y + origin[1];
                 origin[2] = this->data.location.z + origin[2];
@@ -4358,7 +3986,7 @@ void* PlayerCharacter::AdjustLocationForFirstPerson(float* origin /* src: GUESS 
 }
 
 // sub_14075c250  name: PlayerCharacter::DrinkPotion  // src: COMMONLIB (vtable slot 0x10f: virtual bool DrinkPotion(AlchemyItem* a_potion, ExtraDataList* a_extralist))
-// sub_14075c250: call sub_1406d5890; if it returned true and DAT_14219e5c0->[+0x160] != 0, call sub_1405d2490(a1+0xa0, a2); return the first result.
+// sub_14075c250: Drinks the potion; while a menu pauses the game, also starts its spell.
 unsigned int PlayerCharacter::DrinkPotion_14075c250(AlchemyItem* potion /* src: GUESS (high) */, ExtraDataList* extralist /* src: GUESS (high) */) {
     SKD_FN(14075c250);
     unsigned char drank = this->Actor::DrinkPotion(potion, extralist);  // src: GUESS (medium) (bool result of Actor::DrinkPotion)
@@ -4369,7 +3997,7 @@ unsigned int PlayerCharacter::DrinkPotion_14075c250(AlchemyItem* potion /* src: 
 }
 
 // sub_14075ceb0  name: PlayerCharacter::GetTintMask  // src: COMMONLIB (CommonLibSSE-po3)
-// Returns the idx-th entry (0-based) whose +0x10 key equals key in the array at this+0xB20 (count at +0xB30), or null.
+// Returns the tint mask of the given type with the given number, or null.
 void* PlayerCharacter::GetTintMask(int key /* src: GUESS (high) */, int idx /* src: GUESS (high) */) {
     SKD_FN(14075ceb0);
     unsigned entryCount = this->tintMasks.size;  // src: GUESS (high) array length
@@ -4393,7 +4021,7 @@ void* PlayerCharacter::GetTintMask(int key /* src: GUESS (high) */, int idx /* s
 }
 
 // sub_14075d7a0  name: PlayerCharacter::GetCanTravelToDestByFlyingMount  // src: FO4_PDB (order: between 14075d480 and 14075e300; bytes alike, no other candidate close, callees or strings agree; FO4 size 299, here 243)
-// sub_14075d7a0: checks if two reference objects resolve to the same target via sub_1402f3e00
+// sub_14075d7a0: Says whether the player can fly to the destination on the current mount.
 bool PlayerCharacter::GetCanTravelToDestByFlyingMount(unsigned* refHandle /* src: GUESS (low) */) {
     SKD_FN(14075d7a0);
     bool result = false;  // src: GUESS (high)
@@ -4477,13 +4105,13 @@ char PlayerCharacter::DoSetSitSleepState(unsigned int sitSleepState /* src: GUES
         // Bitmask of states {0, 3, 7} that trigger the follow-up call.
         long sitSleepMask = 0x89;  // src: GUESS (medium)
         if (_bittest(&sitSleepMask, sitSleepState))
-            PlayerCharacter_ShowStealthMeter((Actor*)self, 0.0f);
+            PlayerCharacter_ShowStealthMeter(self, 0.0f);
     }
     return 1;
 }
 
 // sub_14075ea10  name: PlayerCharacter::ClearQueuedBipedObjects  // src: GUESS (confidence: medium) (drains the queued loads of the 42 biped objects; the werewolf and vampire lord effects call it before the race change; CommonLib: Unk_A2)
-// sub_14075ea10: if this->[0xf8] set, init local from it and iterate 42 records at this->[0x8f8]+0x10 (stride 0x78) via sub_140671c80 until it returns false.
+// sub_14075ea10: Empties the queued biped objects of the process and of each biped.
 void PlayerCharacter::ClearQueuedBipedObjects() {
     SKD_FN(14075ea10);
     if (this->currentProcess) {
@@ -4513,8 +4141,8 @@ long long PlayerCharacter::ProcessEvent(int* flagsPtr /* src: GUESS (medium) */)
         // Sneak-off control action is sent only when the actor state says so
         if (ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*self), (char*)0x200))
             PlayerControls_DoAction(((long long)PlayerControls_pInstance), 0x3b, 2);
-        Actor_SetSneaking((Actor*)self, 0);
-        Actor_ResetAIProcessFlags((Actor*)self);
+        Actor_SetSneaking(self, 0);
+        Actor_ResetAIProcessFlags(self);
         flags = *flagsPtr;
     }
     if (!(flags & 0x40) && (self->actorState2.weaponState & 0xe0) >= 0x60)
@@ -4612,8 +4240,8 @@ __forceinline void UpdateModel(NiAVObject* model) {
 }
 __forceinline void UpdateModels(PlayerCharacter* self, float* place) {
     self->UpdateActor3DPosition();
-    NiAVObject* const body = (NiAVObject*)self->Get3D1(false);
-    NiAVObject* const arms = (NiAVObject*)self->Get3D1(true);
+    NiAVObject* const body = self->Get3D1(false);
+    NiAVObject* const arms = self->Get3D1(true);
     UpdateModel(body);
     UpdateModel(arms);
     self->Update_14067a7e0(0.0f);
@@ -4625,8 +4253,8 @@ __forceinline void UpdateModels(PlayerCharacter* self, float* place) {
 }
 __forceinline void AddLights(const PlayerCharacter* player) {
     ShadowSceneNode* const scene = g_pMainShadowSceneNode;
-    if (player->firstPersonLight) scene->AddLight((BSLight*)player->firstPersonLight);
-    if (player->thirdPersonLight) scene->AddLight((BSLight*)player->thirdPersonLight);
+    if (player->firstPersonLight) scene->AddLight(player->firstPersonLight);
+    if (player->thirdPersonLight) scene->AddLight(player->thirdPersonLight);
     ((PlayerCharacter*)player)->ReAddCasterLights(scene);
 }
 
@@ -4816,15 +4444,13 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float dt /* src: GUESS (high)
 }
 
 // sub_140760b50  name: PlayerCharacter::UpdateActor3DPosition  // src: COMMONLIB (vtable slot 0x11f: virtual void UpdateActor3DPosition())
-// Build the Z-rotation matrix of the actor's yaw (vfn +0x520), write it plus the actor's position (+0x54) into the
-// two nodes returned by vfn +0x378 (arg 1, then 0); when the actor (or its controlling ref) has a pitch (+0x24c) /
-// roll (+0x250) component, multiply those rotations in and write the final matrix into the second node only.
+// Writes the player's yaw, pitch, roll and position into the first and third person models.
 void PlayerCharacter::UpdateActor3DPosition_140760b50() {
     SKD_FN(140760b50);
     typedef char* (*GetNode)(char*, char);
     typedef float (*GetAngle)(char*, char);
-    Struct_140760b50_vt* vt = (Struct_140760b50_vt*)*(char**)this;
-    NiAVObject* firstNode = (NiAVObject*)(char*)this->Get3D1(true);  // src: GUESS (medium)
+    PlayerCharacter_vtbl* vt = (PlayerCharacter_vtbl*)*(char**)this;
+    NiAVObject* firstNode = this->Get3D1(true);  // src: GUESS (medium)
     float ang = this->GetHeading(false);
     __m128 sc = sincosf_a8050(ang);
     float sinYaw = _mm_cvtss_f32(sc);  // src: GUESS (medium)
@@ -4848,7 +4474,7 @@ void PlayerCharacter::UpdateActor3DPosition_140760b50() {
         storeMat((char*)firstNode, rotMat);
     }
 
-    NiAVObject* secondNode = (NiAVObject*)(char*)this->Get3D1(false);  // src: GUESS (medium)
+    NiAVObject* secondNode = this->Get3D1(false);  // src: GUESS (medium)
     if (secondNode) {
         secondNode->local.translate.x = this->data.location.x;
         secondNode->local.translate.y = this->data.location.y;
@@ -4916,14 +4542,14 @@ void PlayerCharacter::UpdateActor3DPosition_140760b50() {
 }
 
 // sub_140760e00  name: PlayerCharacter::SetWeaponMagicDrawn  // src: LE_MAP (slot 0x15 of the base ActorState at +C0; CommonLib: Unk_15)
-// sub_140760e00: conditionally sets a byte flag in the global object, clears float field +0x968, then tail-calls sub_1406d9a20.
+// sub_140760e00: Puts the weapon or magic away or out, and tells the camera.
 long long PlayerCharacter::SetWeaponMagicDrawn(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(140760e00);
     const WholeObject<PlayerCharacter, 0xC0> self(this);  // called through the ActorState part at C0
     PlayerCamera* camera = ((PlayerCamera*)PlayerCamera_pInstance);  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     // Sheathed flag is only updated when the player is the camera target or the check below passes.
-    if (*Actor_GetActorHandle((char*)self, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse((Actor*)self))
+    if (*Actor_GetActorHandle((char*)self, &targetHandle) == camera->cameraTarget || Actor_IsOnHorse(self))
         *(unsigned char*)&((PlayerCamera*)PlayerCamera_pInstance)->isWeapSheathed = flag ^ 1;
     *(uint32_t*)&self->drawSheatheSafetyTimer = 0xFF7FFFFF;
     return Actor_SetWeaponMagicDrawn((char*)this, flag);
@@ -5031,7 +4657,7 @@ void PlayerCharacter::EffectAdded_140761690(ActiveEffect* effect /* src: COMMONL
 }
 
 // sub_140769500  name: PlayerCharacter::~PlayerCharacter  // src: COMMONLIB (vtable slot 0x0: ~PlayerCharacter() override)
-// sub_140769500: calls sub_140740690(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0xbf0); returns a1
+// sub_140769500: Destroys the player; the caller's flag says whether its memory is freed too.
 PlayerCharacter* PlayerCharacter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140769500);
     PlayerCharacter_dtor_40690(this);
@@ -5123,7 +4749,8 @@ unsigned int PlayerCharacter::CheckValidTarget_140776c10(TESObjectREFR* target) 
 }
 
 // sub_140776c90  name: PlayerCharacter::UseAmmo  // src: COMMONLIB (vtable slot 0xd2: virtual std::uint32_t UseAmmo(std::uint32_t a_shotCount))
-// sub_140776c90: guarded dispatch on a1+0xF8 object; returns 0, 0x64, or sub_1406c8a80 result (calls sub_140776d10 on zero).
+// sub_140776c90: Uses ammunition through the Actor method and picks new ammunition when none is left; under a global switch it
+// uses none and returns 100.
 unsigned int PlayerCharacter::UseAmmo(int shotCount /* src: GUESS (medium) */) {
     SKD_FN(140776c90);
     AIProcess* aiProcess = (AIProcess*)(*(long long*)&this->currentProcess);  // src: GUESS (confidence: medium)
@@ -5159,7 +4786,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     float pickRange = (maxRange > 0.0f) ? maxRange : fAutoAimMaxDistance;  // src: GUESS (medium)
     float rayLen = pickRange;  // src: GUESS (low)
     float bestDistSq = pickRange * pickRange;  // src: GUESS (medium)
-    NiCamera* camera = (NiCamera*)(*(char**)&Main_spWorldRoot->camera);  // src: GUESS (medium)
+    NiCamera* camera = Main_spWorldRoot->camera;  // src: GUESS (medium)
     float cone = wideRange ? 18.0f : fAutoAimScreenPercentage;  // src: GUESS (low)
     float coneLo = cone * -0.0049999999f;  // src: GUESS (low)
     float coneHi = cone * 0.0049999999f;  // src: GUESS (low)
@@ -5175,7 +4802,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
                 typedef unsigned char (*V4c8)(char*, int);
                 if (!cand->IsDead(false)) {
                     if (!Actor_GetCurrentProcessType(cand) && (char*)cand->Get3D2() &&
-                        (maxRange == 0.0f || (((Struct_140776fc0_Get3D2*)(cand->Get3D2()))->nodeFlags & 0x100000) == 0) &&
+                        (maxRange == 0.0f || (cand->Get3D2()->flags & 0x100000) == 0) &&
                         !cand->IsMountedBy(g_pPlayer)) {
                         float dx = cand->data.location.x - this->data.location.x;
                         float dy = cand->data.location.y - this->data.location.y;
@@ -5187,11 +4814,11 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
                             float vecC[4] = {0, 0, 0, 0};
                             float vecD[4] = {0, 0, 0, 0};
                             float bounds[4];
-                            Struct_140776fc0_v22* candidateNode = (Struct_140776fc0_v22*)(char*)cand->Get3D2();
-                            bounds[0] = candidateNode->boundX;
-                            bounds[1] = candidateNode->boundY;
-                            bounds[2] = candidateNode->boundZ;
-                            bounds[3] = candidateNode->boundRadius;
+                            NiAVObject* candidateNode = cand->Get3D2();
+                            bounds[0] = candidateNode->worldBound.center.x;
+                            bounds[1] = candidateNode->worldBound.center.y;
+                            bounds[2] = candidateNode->worldBound.center.z;
+                            bounds[3] = candidateNode->worldBound.radius;
                             camera->ScreenSpaceBoundBound(bounds, vecC, vecD, 0.0000099999997f);
                             unsigned char boundBuffer[16];
                             typedef float* (*V3a0)(char*, unsigned char*);
@@ -5348,7 +4975,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         this->bulletAutoAim.z = g_HighProcessData_ctor_float_2;
     }
     if (hitRef && ((char*)hitRef) == (char*)bestRef && self->GetCurrentWeapon(0) &&
-        (unsigned)(((Struct_140776fc0_GetCurrentWeapon*)(self->GetCurrentWeapon(0)))->weaponType + 1) > 7)
+        (unsigned)((*(signed char*)&self->GetCurrentWeapon(0)->weaponData.animationType) + 1) > 7)
         *(unsigned char*)&self->playerFlags.escaping |= 4;
     else
         *(unsigned char*)&this->playerFlags.escaping &= 0xfb;
@@ -5409,14 +5036,14 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     }
     float vatsTargetStrength = 0.0f;
     float vatsStrength = vatsEffect->strength;
-    if (((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->mode - 2 <= 1) {
-        float* vatsTarget = (float*)((Struct_140776fc0_DAT_1431a5720*)VATS_pInstance)->target;
+    if (((VATS*)VATS_pInstance)->mode - 2 <= 1) {
+        float* vatsTarget = (float*)((VATS*)VATS_pInstance)->target;
         if (vatsTarget) {
             vatsTargetStrength = fVATSDOFStrengthCap;
             float gx = ((TESObjectREFR*)vatsTarget)->data.location.x - this->data.location.x;
             float gy = ((TESObjectREFR*)vatsTarget)->data.location.y - this->data.location.y;
             float gz = ((TESObjectREFR*)vatsTarget)->data.location.z - this->data.location.z;
-            vatsDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(gx * gx + gy * gy + gz * gz)));
+            vatsDistance = sqrtf(gx * gx + gy * gy + gz * gz);
         }
     }
     if (vatsTargetStrength != vatsStrength) {
@@ -5462,7 +5089,7 @@ void PlayerCharacter::AttachArrow(void* /*biped*/) {
 }
 
 // sub_140778c60  name: PlayerCharacter::DetachArrow  // src: COMMONLIB (vtable slot 0xce: virtual void DetachArrow(const BSTSmartPointer<BipedAnim>& a_biped))
-// sub_140778c60: vtable(+0x3f0)(false) -> sub_1406c84c0; vtable(+0x3f0)(true) -> tail sub_1406c84c0
+// sub_140778c60: Detaches the arrow from both the third and the first person biped.
 void* PlayerCharacter::DetachArrow(void* arrowName /* src: GUESS (medium) */) {
     SKD_FN(140778c60);
     // detach from the third-person biped first, then the first-person one (tail call)

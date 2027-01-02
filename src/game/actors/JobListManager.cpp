@@ -138,14 +138,6 @@ struct Opaque_1406e63a0_block;
 extern "C" char* BSSimpleList_Clear_21d10(void* p);  // 140221d10
 extern "C" void* sub_140221f00(void* p);
 extern "C" void* DAT_1421a3f80;
-namespace {
-// Struct_14060eb80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14060eb80_self {
-    unsigned char _pad_0[0x6C];
-    int workState;  // 6C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14060eb80_self) == 0x70, "Struct_14060eb80_self layout");
-}
 // Opaque_14060eb80_workDoneEvent: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14060eb80_workDoneEvent;
 extern "C" void BSThreadStagesManager_WaitOnThreadStage(void* a, void* b);  // 140ec1dd0
@@ -471,11 +463,11 @@ unsigned long JobListManager::WaitForJobCompletion() {
     DWORD waitResult;  // src: GUESS (high)
     if (self) {
         // states[] starts at 0x68; the int at 0x6c is the state word checked here.
-        if (((Struct_14060eb80_self*)self)->workState == 1) {
+        if (self->command == 1) {
             Opaque_14060eb80_workDoneEvent* workDoneEvent = (Opaque_14060eb80_workDoneEvent*)self->workDone.event;  // src: GUESS (medium)
             *(int*)&self->states = 0;
             waitResult = WaitForSingleObjectEx(workDoneEvent, 0xFFFFFFFF, 0);
-            ((Struct_14060eb80_self*)self)->workState = 0;
+            self->command = 0;
         }
     }
     return waitResult;  // src: GUESS (low)

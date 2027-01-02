@@ -4,18 +4,10 @@
 #include "mem_context.h"
 #include "polymorphic_object.h"
 #include "types/BShkbAnimationGraph.h"
+#include "engine_views.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140555160_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140555160_obj {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140555160_obj) == 0xC, "Struct_140555160_obj layout");
-}
 
 namespace {
 // Struct_140555160_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -69,7 +61,7 @@ struct Guard {
 
 extern "C" unsigned char sub_140555160(void* self /* src: GUESS (medium) */, Opaque_140555160_a2* variableName /* src: GUESS (low) */, Opaque_140555160_a3* value /* src: GUESS (low) */) {
     unsigned char result = 0;  // src: GUESS (medium) return value of callback
-    Struct_140555160_obj* obj = 0;  // src: GUESS (low) out-param filled by vtable slot 0x10
+    CountedObject* obj = 0;  // src: GUESS (low) out-param filled by vtable slot 0x10
     if ((*(unsigned char (**)(void*, void**))(*(char**)self + 0x10))(self, (void**)&obj)) {
         Struct_140555160_owner* owner = (Struct_140555160_owner*)obj;  // src: GUESS (low)
         AutoMemContext tag(MC_HAVOK_BEHAVIOR);

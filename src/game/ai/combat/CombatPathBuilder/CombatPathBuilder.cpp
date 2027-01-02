@@ -3,6 +3,8 @@
 #include "array_element.h"
 #include "polymorphic_object.h"
 #include "types/BSPathingDoor.h"
+#include "types/NiPoint3.h"
+#include "engine_views.h"
 #include "ref_release.h"
 #include "types/Struct_1408df670.h"
 #include "types/BSPathingNode.h"
@@ -24,14 +26,6 @@
 #include "global_names.h"  // global names
 #include "types/Struct_1408df400.h"
 #include "types/CombatPathBuilderT.h"
-
-namespace {
-// Struct_1408dec00_srcRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408dec00_srcRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 
 namespace {
 // Struct_1404fae40_a0_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -91,24 +85,6 @@ struct Struct_1408dec00_DAT_1431df208 {
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408dec00_DAT_1431df208) == 0x20, "Struct_1408dec00_DAT_1431df208 layout");
-}
-
-namespace {
-// Struct_1408ded50_comp: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ded50_comp {
-    unsigned char _pad_0[0x10];
-    unsigned char virtualNodes[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408ded50_comp) == 0x18, "Struct_1408ded50_comp layout");
-}
-
-namespace {
-// Struct_1408df670_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408df670_p {
-    unsigned char _pad_0[0x8];
-    float z;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408df670_p) == 0xC, "Struct_1408df670_p layout");
 }
 
 namespace {
@@ -271,7 +247,7 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSPathingLocation_ctor_b6600(char* out, char* src);  // 1411b6600
 extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" void* BSPathingNode_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1417efb40[];
@@ -551,7 +527,7 @@ CombatPathBuilder* CombatPathBuilder::Construct(void** srcRef /* src: GUESS (med
     (*(void**)this) = CombatPathBuilder_vftable;
     *(void**)&this->request = *srcRef;
     if (*srcRef)
-        _InterlockedIncrement((volatile long*)&((Struct_1408dec00_srcRef*)(*srcRef))->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)(*srcRef))->refCount)[0]);
     *(void**)&this->solution = (void*)*counter;
     if (*counter)
         _InterlockedIncrement(*counter);
@@ -568,7 +544,6 @@ CombatPathBuilder* CombatPathBuilder::Construct(void** srcRef /* src: GUESS (med
 }
 
 // sub_1408decc0  name: CombatPathBuilder::~CombatPathBuilder  // src: EXE (RTTI CombatPathBuilder; destructor stores vtbl_141968530)
-// CombatPathBuilder::~CombatPathBuilder (sub_1408decc0)
 void CombatPathBuilder::Destruct() {
     SKD_FN(1408decc0);
     *((void**)this) = CombatPathBuilder_vftable;
@@ -614,7 +589,7 @@ bool CombatPathBuilder::UpdatePathState() {
             if ((int)idx < 0) {
                 elemPtr = 0;
             } else {
-                char* base = (char*)((Struct_1408ded50_comp*)comp)->virtualNodes;  // src: GUESS (low)
+                char* base = (char*)&comp->virtualNodes;  // src: GUESS (low)
                 if (comp->virtualNodeCapacity >= 0)
                     base = *(char**)base;
                 elemPtr = (Opaque_1408ded50_elemPtr*)&((Struct_1408ded50_base_el*)base)[idx];
@@ -626,7 +601,7 @@ bool CombatPathBuilder::UpdatePathState() {
                 if ((int)idx2 < 0) {
                     elemPtr2 = 0;
                 } else {
-                    char* base2 = (char*)((Struct_1408ded50_comp*)comp2)->virtualNodes;  // src: GUESS (low)
+                    char* base2 = (char*)&comp2->virtualNodes;  // src: GUESS (low)
                     if (comp2->virtualNodeCapacity >= 0)
                         base2 = *(char**)base2;
                     elemPtr2 = &((Struct_1408ded50_elemPtr2*)base2)[idx2];
@@ -820,7 +795,7 @@ bool CombatPathBuilder::HasReachableNavmeshPath(long long startPos /* src: GUESS
     sub_1408e4470(&filter.v10, this->request);
     float height = this->request->actorAttributes.radius;  // src: GUESS (medium) actor height
     if (BSPathing_CheckLineOfSightRadius(BSPathing_pInstance, (float*)startPos, goal, height, path.p, &filter, nullptr)) {
-        float dz = goal->unk08 - ((Struct_1408df670_p*)path.p)->z;  // src: GUESS (high) vertical delta
+        float dz = goal->unk08 - ((NiPoint3*)path.p)->z;  // src: GUESS (high) vertical delta
         hit = !(fabsf(dz) >= 180.0f);
     }
     filter.vt = BSPathing_CheckLineOfSightFilter_vftable;
@@ -938,7 +913,7 @@ void AddPoint(BSPathingSolution* solution, const PathPoint* point) {
     }
     if (index == 0xFFFFFFFF) return;
     PathingLocation argument(copy.made);
-    BSPathBuilder_ctor_03cd0((char*)nodes->data + (size_t)kPathNodeSize * index, argument.made, (unsigned*)direction);
+    BSPathingNode_ctor_03cd0((char*)nodes->data + (size_t)kPathNodeSize * index, argument.made, (unsigned*)direction);
 }
 
 }  // namespace
@@ -1059,7 +1034,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
 }
 
 // sub_1408e3850  name: CombatPathBuilder::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathBuilder@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathBuilder)
-// sub_1408e3850: deleting-dtor shape. Calls sub_1408decc0(this); if (flags & 1) sub_1415a743c(this, 0x50); returns this.
+// sub_1408e3850: Destroys the object; the caller's flag says whether its memory is freed too.
 CombatPathBuilder* CombatPathBuilder::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e3850);
     this->Destruct();

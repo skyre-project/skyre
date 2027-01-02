@@ -1,6 +1,7 @@
 // CombatPathRequestStraightPath: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatPathRequestStraightPath.h
 #include "types/CombatPathRequestStraightPath.h"
+#include "types/CombatPathingRequest.h"
 #include "types/NiRefObject.h"
 #include "types/IMovementSetGoal.h"
 #include "types/MovementControllerNPC.h"
@@ -24,23 +25,6 @@ extern "C" unsigned int BSTArray_Add_f9830(void* self, void* a2, void* vec3);
 struct Actor;
 struct MemoryManager;
 struct MovementControllerAI;
-namespace {
-// Struct_1408daa90_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408daa90_mem {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408daa90_mem) == 0xC, "Struct_1408daa90_mem layout");
-}
-namespace {
-// Struct_1408daa90_owner_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408daa90_owner::unk00; class not known)
-struct Struct_1408daa90_owner_unk00 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x48];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408daa90_owner_unk00) == 0x60, "Struct_1408daa90_owner_unk00 layout");
-}
 extern "C" char* Actor_QMovementControllerNPC(Actor* a);
 extern "C" void* BSPathingSolution_ctor(void* self);
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);
@@ -72,7 +56,7 @@ bool CombatPathRequestStraightPath::Start(CombatPathT* request /* src: GUESS (lo
     char* cacheRef = 0;  // src: GUESS (medium) (out-param of BSPointerHandle::get)
     RelRef releaseOnExit = {&cacheRef};  // src: GUESS (high) (releases cacheRef at scope end)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &cacheRef);
-    Struct_1408daa90_mem* mem = (Struct_1408daa90_mem*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) (raw 0xB0-byte allocation)
+    CombatPathingRequest* mem = (CombatPathingRequest*)MemoryManager::Instance().Allocate(0xB0, 0, false);  // src: GUESS (medium) (raw 0xB0-byte allocation)
     volatile int* created;  // src: GUESS (medium) (object constructed in mem)
     if (mem)
         created = (volatile int*)BSPathingSolution_ctor(mem);
@@ -83,18 +67,18 @@ bool CombatPathRequestStraightPath::Start(CombatPathT* request /* src: GUESS (lo
         _InterlockedIncrement((volatile long*)created);
         created = heldObj;
     }
-    PathBuilderFlight_AppendWaypoint((char*)created, &((Struct_1408daa90_owner_unk00*)this->mem)->unk10);
-    PathBuilderFlight_AppendWaypoint((char*)heldObj, &((Struct_1408daa90_owner_unk00*)this->mem)->unk58);
+    PathBuilderFlight_AppendWaypoint((char*)created, &this->request->start);
+    PathBuilderFlight_AppendWaypoint((char*)heldObj, &this->request->goal.location);
     BSPathingSolution_SetLoadedVirtualNodeIndices((char*)heldObj, 0, (char*)(long long)1);
-    BSTArray_Add_f9830((char*)heldObj, &((Struct_1408daa90_owner_unk00*)this->mem)->unk10, NiPoint3_ZERO);
-    BSTArray_Add_f9830((char*)heldObj, &((Struct_1408daa90_owner_unk00*)this->mem)->unk58, NiPoint3_ZERO);
+    BSTArray_Add_f9830((char*)heldObj, &this->request->start, NiPoint3_ZERO);
+    BSTArray_Add_f9830((char*)heldObj, &this->request->goal.location, NiPoint3_ZERO);
     if (cacheRef) {
         IMovementControllerRegisterInterface* vtblObj = *(IMovementControllerRegisterInterface**)Actor_QMovementControllerNPC((Actor*)cacheRef);  // src: GUESS (low) (object resolved from cacheRef)
         result = (char*)vtblObj->GetInterface_3(IMovementSetGoal_TypeString);
         if (result) {
-            mem = (Struct_1408daa90_mem*)this->mem;
+            mem = this->request;
             if (mem)
-                _InterlockedIncrement((volatile long*)&mem->refCount);
+                _InterlockedIncrement((volatile long*)&mem->_refCount);
             ((IMovementSetGoal*)result)->SetPath(&heldObj, &mem);
             MovementControllerNPC* ptr = (MovementControllerNPC*)mem;  // src: GUESS (medium) (temporary handle to release) [retyped ptr -> MovementControllerNPC: GUESS (confidence: medium), read off the code]
             if (ptr && _InterlockedExchangeAdd((volatile long*)&ptr->_refCount, -1) == 1)

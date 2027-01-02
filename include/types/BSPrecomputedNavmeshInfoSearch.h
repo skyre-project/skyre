@@ -43,11 +43,11 @@ static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nextNodeSlot) == 0x28, "B
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, oldestNodeSlot) == 0x30, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, allocatedNodeCount) == 0x38, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk40) == 0x40, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapCapacity) == 0x4C, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapFree) == 0x50, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapGood) == 0x54, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapSentinel) == 0x58, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapEntries) == 0x68, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMap.capacity) == 0x4C, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMap.free) == 0x50, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMap.good) == 0x54, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMap.sentinel) == 0x58, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMap.entries) == 0x68, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, searchQueueMaxFitness) == 0x70, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, openNodeBuckets) == 0x78, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk110) == 0x110, "BSPrecomputedNavmeshInfoSearch layout");

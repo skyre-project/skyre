@@ -1,6 +1,7 @@
 // name: bhkAngularDashpotAction::GetInfo  // src: GUESS (confidence: low) (fills a 0x38-byte record from referencedObject with defaults when null, returns the referenced objec)
 // sub_1410bcee0: fills 0x38-byte output record from this->+0x10 object (or defaults), returns that object pointer
 #include "types/bhkRefObject.h"
+#include "types/hkpAngularDashpotAction.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -24,16 +25,6 @@ static_assert(sizeof(Struct_1410bcee0_src) == 0x10, "Struct_1410bcee0_src layout
 }
 
 namespace {
-// Struct_1410bcee0_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410bcee0_refObj {
-    unsigned char _pad_0[0x50];
-    float strength;                        // 50  src: GUESS (low)
-    float damping;                        // 54  src: GUESS (low)
-};
-static_assert(sizeof(Struct_1410bcee0_refObj) == 0x58, "Struct_1410bcee0_refObj layout");
-}
-
-namespace {
 // Struct_1410bcee0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bcee0_record {
     unsigned char _pad_0[0x20];
@@ -52,7 +43,7 @@ extern "C" char DAT_1419ba810[];
 extern "C" void* sub_1410bcee0(bhkRefObject* self /* src: GUESS (high) */, Struct_1410bcee0_record* out /* src: GUESS (medium) */) {
     Struct_1410bcee0_record* record = out;  // src: GUESS (medium) output record pointer
     bhkBinaryAction_CopyCinfo(self, out);
-    Struct_1410bcee0_refObj* refObj = (Struct_1410bcee0_refObj*)self->referencedObject;  // src: GUESS (medium) referenced object, reused below
+    hkpAngularDashpotAction* refObj = (hkpAngularDashpotAction*)self->referencedObject;  // src: GUESS (medium) referenced object, reused below
     float f = 0.0f;  // src: GUESS (medium) value copied to record +0x34
     if (refObj)
         f = refObj->damping;
@@ -66,7 +57,7 @@ extern "C" void* sub_1410bcee0(bhkRefObject* self /* src: GUESS (high) */, Struc
     record->rotationY = src->y;
     record->rotationZ = src->z;
     record->rotationW = src->w;
-    refObj = (Struct_1410bcee0_refObj*)self->referencedObject;
+    refObj = (hkpAngularDashpotAction*)self->referencedObject;
     if (refObj)
         record->strength = refObj->strength;
     else

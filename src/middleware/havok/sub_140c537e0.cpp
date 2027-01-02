@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c537e0: unpack a 5-byte packed quaternion at a1 into float[4] at a2; returns the index of the
 // recomputed (largest) component.
+#include <math.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
@@ -42,7 +43,7 @@ extern "C" __int64 sub_140c537e0(unsigned char* packed /* src: GUESS (medium) */
     s -= quaternionOut[1] * quaternionOut[1];
     s -= quaternionOut[2] * quaternionOut[2];
     s -= quaternionOut[3] * quaternionOut[3];
-    float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
+    float r = sqrtf(s);
     quaternionOut[missingIndex] = r;
     if (packed[4] & 0x40)
         quaternionOut[missingIndex] = -r;

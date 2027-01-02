@@ -1,16 +1,9 @@
 // name: BSScaleform::UpsertKeyedValue  // src: GUESS (confidence: medium) (locks a member mutex, finds key in table, overwrites dword or inserts new entry, then unlocks)
 // sub_140d7d900: lock a1+0x178, look up key in a1+0x1d8 table; store dword or insert; unlock.
 #include "types/Struct_140d59ac0.h"
+#include "types/_nested.h"
 #include "types/Struct_140d5d610.h"
 #include "skd_ints.h"
-
-namespace {
-// Struct_140d7d900_entries_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d7d900_entries_h {
-    unsigned char _pad_0[0x28];
-    unsigned char entries[0x8];  // 28  src: GUESS (low)
-};
-}
 
 namespace {
 // Struct_140d7d900_entries_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -57,7 +50,7 @@ extern "C" void sub_140d7d900(Struct_140d7d900_self* self /* src: GUESS (medium)
     if (index >= 0 && table && ((long long)table->table) != 0 && index <= *(long long*)&((Struct_140d59ac0*)table->table)->sizeMask) {
         // key already present: overwrite its stored dword in place
         Struct_140d59ac0* entries = (Struct_140d59ac0*)table->table;  // src: GUESS (medium)
-        *(unsigned int*)&((Struct_140d7d900_entries_el*)((Struct_140d7d900_entries_h*)entries)->entries)[index].unk00 = *valueSrc;
+        *(unsigned int*)&((Struct_140d7d900_entries_el*)&((clib::BSTScatterTable*)entries)->entries)[index].unk00 = *valueSrc;
     } else {
         // key absent: build a new entry and insert it into the table
         Struct_140d5d610* node = (Struct_140d5d610*)(*key & 0xFFFFFFFFFFFFFFFCULL);  // src: GUESS (low)

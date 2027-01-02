@@ -1,5 +1,6 @@
 // name: CountSceneNodesExcludingDecals  // src: GUESS (confidence: low) (recursively sums child counts over node+0x118 array; skips entries whose name at +0x10 is "Decal" wh)
 #include <string.h>
+#include "types/NiNode.h"
 
 namespace {
 // Struct_140223ed0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,17 +21,6 @@ struct Struct_140223ed0_self {
 static_assert(sizeof(Struct_140223ed0_self) == 0x18, "Struct_140223ed0_self layout");
 }
 
-namespace {
-// Struct_140223ed0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140223ed0_node {
-    unsigned char _pad_0[0x118];
-    void* children;  // 118  src: GUESS (medium)
-    unsigned char _pad_120[0x2];
-    unsigned short childCount;  // 122  src: GUESS (medium)
-    unsigned char _pad_124[0x4];
-};
-static_assert(sizeof(Struct_140223ed0_node) == 0x128, "Struct_140223ed0_node layout");
-}
 extern "C" int sub_140223ed0(Struct_140223ed0_self* self /* src: GUESS (high) */, unsigned char mode /* src: GUESS (low) */);
 extern "C" int sub_140223ed0(Struct_140223ed0_self* self /* src: GUESS (high) */, unsigned char mode /* src: GUESS (low) */) {
     unsigned int index = 0;  // src: GUESS (high)
@@ -40,12 +30,12 @@ extern "C" int sub_140223ed0(Struct_140223ed0_self* self /* src: GUESS (high) */
         // Mode 0 always counts this node; otherwise it counts only if its name is not "Decal" (and is set).
         if (!mode || ((name = (const char*)self->name) != nullptr && strncmp(name, "Decal", 5)))
             result = 1;
-        Struct_140223ed0_node* node = (Struct_140223ed0_node*)(*(void* (**)(void*))(self->vtbl)->unk18)(self);  // src: GUESS (medium)
-        if (node && (unsigned short)index < node->childCount) {
+        NiNode* node = (NiNode*)(*(void* (**)(void*))(self->vtbl)->unk18)(self);  // src: GUESS (medium)
+        if (node && (unsigned short)index < node->children.freeIdx) {
             do {
-                result += sub_140223ed0((Struct_140223ed0_self*)(*(void**)((char*)node->children + index * 8)), mode);
+                result += sub_140223ed0((Struct_140223ed0_self*)(*(void**)((char*)node->children.data + index * 8)), mode);
                 index++;
-            } while (index < node->childCount);
+            } while (index < node->children.freeIdx);
         }
     }
     return result;

@@ -1,18 +1,10 @@
 // name: hkpMultiRayShape::getAabbImpl  // src: HAVOK_SDK (vtable slot 0x7 of hkpMultiRayShape, declared by hkpShape: void getAabbImpl(void* localToWorld, float tolerance, hkAabb* out))
 // sub_140b46450: hkpMultiRayShape::getAabb
 #include "types/hkpMultiRayShape.h"
+#include "types/hkMemoryAllocator.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_140b46450_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140b46450_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b46450_DAT_1420bce08) == 0x28, "Struct_140b46450_DAT_1420bce08 layout");
-}
 
 struct ArrData {
     void* data;
@@ -92,7 +84,7 @@ extern "C" void sub_140b46450(const hkpMultiRayShape* shape /* src: GUESS (mediu
     local.arr.size = 0;
     if (cap >= 0) {
         typedef void (*FreeFn)(void***, void*, unsigned int);
-        FreeFn fn = *(FreeFn*)((Struct_140b46450_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20;
+        FreeFn fn = *(FreeFn*)&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree;
         fn(&hkContainerHeapAllocator_s_alloc, p, (cap & 0x3FFFFFFF) << 5);
     }
 }

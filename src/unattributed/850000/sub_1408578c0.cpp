@@ -1,6 +1,7 @@
 // name: BSTArray_CopyRefCountedElements  // src: GUESS (confidence: medium) (copies source elements into dst with refcount inc/dec, grows capacity via allocator, returns bool li)
 // BSTArray<refcounted ptr> copy/assign from a1's array into a2 with capacity growth via allocator functor.
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
@@ -8,23 +9,6 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408578c0_srcIt: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408578c0_srcIt {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1408578c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408578c0_obj {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408578c0_obj) == 0x10, "Struct_1408578c0_obj layout");
-}
 
 namespace {
 // Struct_1408578c0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -69,7 +53,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
                     char* newObj = *srcIt;  // src: GUESS (medium) incoming element
                     if (oldObj != newObj) {
                         if (newObj)
-                            _InterlockedIncrement((long volatile*)&((Struct_1408578c0_srcIt*)newObj)->refCount[0]);
+                            _InterlockedIncrement((long volatile*)&((unsigned char*)&((CountedObject*)newObj)->refCount)[0]);
                         *dstSlot = newObj;
                         if (oldObj) {
                             if (!_InterlockedDecrement((long volatile*)&((NiRefObject*)oldObj)->_refCount))
@@ -112,7 +96,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
                     if (newIdx != 0xFFFFFFFF) {
                         char** dstSlot = *(char***)dst + newIdx;  // src: GUESS (medium) destination slot
                         *dstSlot = *srcIt;
-                        Struct_1408578c0_obj* obj = (Struct_1408578c0_obj*)*srcIt;  // src: GUESS (medium) incoming element
+                        CountedObject* obj = (CountedObject*)*srcIt;  // src: GUESS (medium) incoming element
                         if (obj)
                             _InterlockedIncrement((long volatile*)&obj->refCount);
                         *dstSlot = (char*)obj;
@@ -124,7 +108,7 @@ extern "C" char sub_1408578c0(Struct_1408578c0_src* src /* src: GUESS (medium) *
                     char* newObj = *srcIt;  // src: GUESS (medium) incoming element
                     if (oldObj != newObj) {
                         if (newObj)
-                            _InterlockedIncrement((long volatile*)&((Struct_1408578c0_srcIt*)newObj)->refCount[0]);
+                            _InterlockedIncrement((long volatile*)&((unsigned char*)&((CountedObject*)newObj)->refCount)[0]);
                         *dstSlot = newObj;
                         if (oldObj && !_InterlockedDecrement((long volatile*)&((NiRefObject*)oldObj)->_refCount))
                             ((NiRefObject*)oldObj)->DeleteThis();

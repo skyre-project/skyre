@@ -12,14 +12,6 @@
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
-// Struct_140d460c0_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140d460c0_a1_h {
-    unsigned char _pad_0[0x2694];
-    unsigned char focusShownFlags[0x8];  // 2694  src: GUESS (low)
-};
-}
-
-namespace {
 // Struct_140d460c0_a1_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d460c0_a1_el_b {
     signed char isFocusRectShown;                  // 00  src: GUESS (medium)
@@ -100,7 +92,7 @@ extern "C" void sub_140d460c0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                     ++charRef[2];
                     GRefCountNTSImpl_Release(charRef);
                     void** vt7 = *(void***)charRef;
-                    if (*(char*)&((Struct_140d460c0_a1_el_b*)((Struct_140d460c0_a1_h*)movieRoot)->focusShownFlags)[i].isFocusRectShown && ((char (*)(void*))vt7[0x1B0 / 8])(charRef)) {
+                    if (*(char*)&((Struct_140d460c0_a1_el_b*)&movieRoot->FocusGroups[0].FocusRectShown)[i].isFocusRectShown && ((char (*)(void*))vt7[0x1B0 / 8])(charRef)) {
                         alignas(16) float m28[16];
                         alignas(16) float m29[16];
                         alignas(16) float tightBounds[4];

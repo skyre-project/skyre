@@ -108,21 +108,6 @@ struct Struct_14160fea0_img {
 };
 static_assert(sizeof(Struct_14160fea0_img) == 0x20, "Struct_14160fea0_img layout");
 }
-namespace {
-// Struct_14160fea0_w: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14160fea0_w {
-    unsigned char _pad_0[0x9C];
-    int horizontalAlign;                          // 9C  src: GUESS (low)
-    int verticalAlign;                          // A0  src: GUESS (low)
-    unsigned char _pad_A4[0x4];
-    float fontSize;  // A8  src: GUESS (medium)
-    unsigned char _pad_AC[0x2C];
-    void* textLayout;                        // D8  src: GUESS (medium)
-    unsigned char isUpperCase;                // E0  src: GUESS (medium)
-    unsigned char _pad_E1[0x7];
-};
-static_assert(sizeof(Struct_14160fea0_w) == 0xE8, "Struct_14160fea0_w layout");
-}
 extern "C" void* DAT_14369aea8;
 extern "C" unsigned char DAT_1420daa87;
 extern "C" char vtbl_141b5acd8[];
@@ -269,7 +254,6 @@ static __forceinline void RegisterListener(
 }
 
 // sub_141610680  name: UI_DialogDownloadCC::~UI_DialogDownloadCC  // src: GUESS (confidence: medium) (resets vtable, frees entry array at +0xC0, then tail-calls base cleanup)
-// UI_DialogDownloadCC teardown: reset vtable, release entry array at +0xC0, tail-call base cleanup.
 long long UI_DialogDownloadCC::Destruct() {
     SKD_FN(141610680);
     *(void**)this = UI_DialogDownloadCC_vftable;  // install UI_DialogDownloadCC vtable
@@ -334,39 +318,39 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
     float rect[4] = {rectL, rectT, rectR, rectB};
     (*(void (**)(char*, float*))(*(char**)textWidget + 0x40))(textWidget, rect);
 
-    Struct_14160fea0_w* w = (Struct_14160fea0_w*)dialog->textWidget;
-    if (w->horizontalAlign != 2) {
-        if (w->textLayout)
-            GRefCountNTSImpl_Release(w->textLayout);
-        w->textLayout = nullptr;
-        w->horizontalAlign = 2;
+    UI_Text2* w = (UI_Text2*)dialog->textWidget;
+    if (w->alignment != 2) {
+        if (w->debugText)
+            GRefCountNTSImpl_Release(w->debugText);
+        w->debugText = nullptr;
+        w->alignment = 2;
     }
 
-    w = (Struct_14160fea0_w*)dialog->textWidget;
-    if (w->verticalAlign != 1) {
-        if (w->textLayout)
-            GRefCountNTSImpl_Release(w->textLayout);
-        w->textLayout = nullptr;
-        w->verticalAlign = 1;
+    w = (UI_Text2*)dialog->textWidget;
+    if (w->unkA0 != 1) {
+        if (w->debugText)
+            GRefCountNTSImpl_Release(w->debugText);
+        w->debugText = nullptr;
+        w->unkA0 = 1;
     }
 
-    w = (Struct_14160fea0_w*)dialog->textWidget;
-    if (w->fontSize != 75.0f) {
-        if (w->textLayout)
-            GRefCountNTSImpl_Release(w->textLayout);
-        w->textLayout = nullptr;
-        w->fontSize = 75.0f;
+    w = (UI_Text2*)dialog->textWidget;
+    if ((*(float*)&w->fontSize) != 75.0f) {
+        if (w->debugText)
+            GRefCountNTSImpl_Release(w->debugText);
+        w->debugText = nullptr;
+        (*(float*)&w->fontSize) = 75.0f;
     }
 
-    w = (Struct_14160fea0_w*)dialog->textWidget;
+    w = (UI_Text2*)dialog->textWidget;
     if (w->isUpperCase != 0) {
-        if (w->textLayout)
-            GRefCountNTSImpl_Release(w->textLayout);
-        w->textLayout = nullptr;
+        if (w->debugText)
+            GRefCountNTSImpl_Release(w->debugText);
+        w->debugText = nullptr;
         w->isUpperCase = 0;
     }
 
-    w = (Struct_14160fea0_w*)dialog->textWidget;
+    w = (UI_Text2*)dialog->textWidget;
     {
         StdStr emptyStr(str_Empty_19);
         UI_Text2_SetText(w, &emptyStr);

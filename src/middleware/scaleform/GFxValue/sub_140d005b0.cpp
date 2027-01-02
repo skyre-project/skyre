@@ -1,5 +1,6 @@
 // sub_140d005b0: dispatch to one of two lookup routines, then swap a refcounted entry in the table at +0x24a8 and return its first qword.
 #include "types/GFxSprite.h"
+#include "types/GASStringNode.h"
 #include "types/GFxMovieRoot__ReturnValueHolder.h"
 #include "types/GFxMovieRoot.h"
 
@@ -15,32 +16,6 @@ struct Struct_140d005b0_unk24A8 {
 static_assert(sizeof(Struct_140d005b0_unk24A8) == 0x38, "Struct_140d005b0_unk24A8 layout");
 }
 
-namespace {
-// Struct_140d005b0_v20: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140d005b0_v20 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d005b0_v20) == 0x14, "Struct_140d005b0_v20 layout");
-}
-
-namespace {
-// Struct_140d005b0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d005b0_v18 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d005b0_v18) == 0x14, "Struct_140d005b0_v18 layout");
-}
-
-namespace {
-// Struct_140d005b0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d005b0_v21 {
-    unsigned char _pad_0[0x10];
-    int refCount;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140d005b0_v21) == 0x14, "Struct_140d005b0_v21 layout");
-}
 struct Obj;
 extern "C" long long GFxMovieRoot_ResolveInvokeAlias(GFxMovieRoot* self, long long pstr);  // 140d50f80
 extern "C" char GFxMovieRoot_InvokeAliasArgs(GFxMovieRoot* self, long long, long long f, char* out, long long methodArgFmt, long long invokeFlags);  // 140d4b2e0
@@ -80,15 +55,15 @@ extern "C" long long sub_140d005b0(GFxMovieRoot* movieRoot /* src: GUESS (medium
         long long ctx = ((long long (*)(void*))obj->vtbl->vf1C)(obj);
         GASValue_ToStringImpl(presult, &textHandle, ctx, -1, 0);
         unsigned long long byteOffset = 8 * oldCount;
-        Struct_140d005b0_v18* valueNode = (Struct_140d005b0_v18*)textHandle;
+        GASStringNode* valueNode = (GASStringNode*)textHandle;
         char* slotBase = ((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->strings;
-        ++valueNode->refCount;
+        ++valueNode->RefCount;
         Obj* oldValueNode = *(Obj**)(slotBase + byteOffset);
-        if ((((Struct_140d005b0_v20*)oldValueNode)->refCount)-- == 1)
+        if ((((GASStringNode*)oldValueNode)->RefCount)-- == 1)
             GASStringNode_ReleaseNode(oldValueNode);
         *(char**)(slotBase + byteOffset) = (char*)valueNode;
-        Struct_140d005b0_v21* textNode = (Struct_140d005b0_v21*)textHandle;
-        if ((textNode->refCount)-- == 1)
+        GASStringNode* textNode = (GASStringNode*)textHandle;
+        if ((textNode->RefCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)textNode);
         r = **(long long**)(((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->strings + byteOffset);
     }

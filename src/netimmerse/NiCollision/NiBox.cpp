@@ -30,7 +30,7 @@ void NiBox::SaveBinary(NiStream* stream /* name src: FO4_PDB */) {
     char* dst /* src: GUESS (medium) */ = (char*)this;
     NiPoint3_SaveBinary(dst, stream);
     char* p = dst + 0xC;  // src: GUESS (medium) -- cursor over the three following entries
-    int count = 3;  // src: GUESS (high) -- loop trip count
+    long long count = 3;  // src: GUESS (high) -- loop trip count
     do {
         NiPoint3_SaveBinary(p, stream);
         p += 0xC;

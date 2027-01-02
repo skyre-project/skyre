@@ -5,6 +5,7 @@
 // listed contact points (a6) and scales the push by how far the proxy velocity (a3+0x60) drives into them, then
 // hands the result to sub_140b86d30.
 #include "types/hkpSimulationIsland.h"
+#include "types/hkpPhantomAgent.h"
 #include "types/hkpRigidBody.h"
 #include "types/ahkpWorld.h"
 #include "types/hkpCharacterRigidBody.h"
@@ -18,16 +19,6 @@ struct Struct_1410e0580_cp {
     unsigned char normal[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e0580_cp) == 0x18, "Struct_1410e0580_cp layout");
-}
-
-namespace {
-// Struct_1410e0580_ev: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410e0580_ev {
-    unsigned char _pad_0[0x18];
-    void* collidableA;                        // 18  src: GUESS (medium)
-    void* collidableB;                        // 20  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1410e0580_ev) == 0x28, "Struct_1410e0580_ev layout");
 }
 
 extern "C" __m128 DAT_141829440;
@@ -57,7 +48,7 @@ __forceinline char* bodyOf(char* c) {
 }  // namespace
 
 extern "C" void sub_1410e0580(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* charBody /* src: GUESS (medium) */, char** entryRef /* src: GUESS (medium) */, void** contactMgr /* src: GUESS (medium) */, U16Array* pointIds /* src: GUESS (medium) */) {
-    Struct_1410e0580_ev* ev = (Struct_1410e0580_ev*)*entryRef;
+    hkpPhantomAgent* ev = (hkpPhantomAgent*)*entryRef;
     char* cA = (char*)ev->collidableA;
     char* cB = (char*)ev->collidableB;
     char* bodyA = cA[0x28] == 1 ? cA + (signed char)cA[0x20] : 0;

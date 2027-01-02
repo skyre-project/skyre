@@ -3,6 +3,7 @@
 // sub_1412f0ba0: dispatch on sub_1412fce70; build {obj,fn} functors via sub-system calls, release on scope exit.
 #include <windows.h>
 #include "global_names.h"  // global names
+#include "types/bnet__GlobalContext.h"
 
 namespace {
 // Struct_1412f0ba0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,30 +15,12 @@ static_assert(sizeof(Struct_1412f0ba0_a2) == 0x28, "Struct_1412f0ba0_a2 layout")
 }
 
 namespace {
-// Struct_1412f0ba0_b2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f0ba0_b2 {
-    unsigned char _pad_0[0x1A70];
-    void* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f0ba0_b2) == 0x1A78, "Struct_1412f0ba0_b2 layout");
-}
-
-namespace {
 // Struct_1412f0ba0_base_unk1A70: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1412f0ba0_base::unk1A70; class not known)
 struct Struct_1412f0ba0_base_unk1A70 {
     unsigned char _pad_0[0x6B0];
     unsigned char unk6B0[0x8];  // 6B0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1412f0ba0_base_unk1A70) == 0x6B8, "Struct_1412f0ba0_base_unk1A70 layout");
-}
-
-namespace {
-// Struct_1412f0ba0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1412f0ba0_base {
-    unsigned char _pad_0[0x1A70];
-    Struct_1412f0ba0_base_unk1A70* network;  // 1A70  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1412f0ba0_base) == 0x1A78, "Struct_1412f0ba0_base layout");
 }
 
 namespace {
@@ -68,8 +51,8 @@ extern "C" void* sub_1412f0ba0(void* object /* src: GUESS (low) */, Struct_1412f
     if (bnet_Library_IsRunning(object)) {
         Fn function;
         bnet_UploadChunkRequest_ctor_42b60(&function, ((void**)uploadInfo)[0], ((void**)uploadInfo)[1], &uploadInfo->path, factory, true, true);
-        Struct_1412f0ba0_base* base = (Struct_1412f0ba0_base*)bnet_GetGlobalContext();
-        void* unk6B0 = &base->network->unk6B0;
+        bnet__GlobalContext* base = (bnet__GlobalContext*)bnet_GetGlobalContext();
+        void* unk6B0 = &((Struct_1412f0ba0_base_unk1A70 *)base->network)->unk6B0;
         void* p = g_bnet_ModDetails_dtor_pItem(0x31a8);
         char* transportObj = (char*)bnet_WinHttpTransport_Create(p, (long long)(&function), (long long)((void**)uploadInfo)[2], (long long)((void**)uploadInfo)[3], &unk6B0);
         transportHolder.obj = transportObj;
@@ -77,7 +60,7 @@ extern "C" void* sub_1412f0ba0(void* object /* src: GUESS (low) */, Struct_1412f
         void* c = bnet_GetLibrarySettings();
         if (sub_1412fe140((char*)c))
             transportObj[0x200] = 1;
-        Struct_1412f0ba0_b2* b2 = (Struct_1412f0ba0_b2*)bnet_GetGlobalContext();
+        bnet__GlobalContext* b2 = (bnet__GlobalContext*)bnet_GetGlobalContext();
         bnet_Client_QueueTask_ee740(b2->network, object, &transportHolder);
     } else {
         void* r6 = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &transportHolder);

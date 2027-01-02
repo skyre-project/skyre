@@ -3,6 +3,7 @@
 #include "types/Struct_140851a00.h"
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
+#include "hash_map.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
 
@@ -21,7 +22,6 @@ struct Map;
 extern "C" void BSReadWriteLock_LockForWrite(void* lock /* src: GUESS (medium) */);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock /* src: GUESS (medium) */);  // 140ce3520
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* out /* src: GUESS (medium) */, TESObjectREFR* handleSource /* src: GUESS (medium) */);  // 14017e4b0
-extern "C" void BSCRC32_CRC_4Bytes(void* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */);  // 140ce2570
 extern "C" bool BSTScatterTable_int_T_insert_or_assign(Map* m /* src: GUESS (low) */, const int* key /* src: GUESS (medium) */, void* const* val /* src: GUESS (medium) */);  // 140854650
 
 extern "C" uint32_t DAT_14219e55c;
@@ -38,15 +38,9 @@ struct LockGuard {
     }
 };
 
-struct Entry {
-    uint32_t key;
-    uint32_t pad;
-    uint64_t val;
-    Entry* next;
-};
 }  // namespace
 
-extern "C" void sub_140852a80(Struct_140852a80_scatter* scatter /* src: GUESS (low) */, uint32_t* bitIndex /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (high) */) {
+extern "C" void sub_140852a80(Struct_140852a80_scatter* scatter /* src: GUESS (low) */, uint32_t* bitIndex /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (high) */) throw(...) {
     LockGuard guard((char*)&scatter->lock);
     uint32_t key;  // src: GUESS (medium)
     if (!ref || (ref->_refCount & 0x3FF) != 0) {
@@ -56,27 +50,13 @@ extern "C" void sub_140852a80(Struct_140852a80_scatter* scatter /* src: GUESS (l
     }
 
     Struct_140851a00* tbl = (Struct_140851a00*)scatter->table;  // src: GUESS (low)
-    unsigned hash;  // src: GUESS (low)
-    BSCRC32_CRC_4Bytes(&hash, key);
-
-    Entry* buckets = (Entry*)tbl->entries;  // src: GUESS (low)
-    if (buckets) {
-        uint32_t mask = tbl->capacity - 1;  // src: GUESS (low)
-        Entry* cur = &buckets[hash & mask];  // src: GUESS (low)
-        if (cur->next != nullptr) {
-            Entry* sentinel = (Entry*)tbl->sentinel;  // src: GUESS (low)
-            do {
-                if (cur->key == key) {
-                    uint64_t oldVal = cur->val;  // src: GUESS (low)
-                    uint64_t bit = 1ULL << *bitIndex;  // src: GUESS (medium)
-                    if ((oldVal & bit) != 0) {
-                        void* newVal = (void*)(oldVal & ~bit);  // src: GUESS (low)
-                        BSTScatterTable_int_T_insert_or_assign((Map*)&((Struct_140851a00*)scatter->table)->targetingMap[0], (const int*)&key, &newVal);
-                    }
-                    return;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
+    uint64_t oldVal;  // src: GUESS (low)
+    if (hash_map::TableOf<uint32_t, uint64_t>(*tbl).Find(key, oldVal)) {
+        uint64_t bit = 1ULL << *bitIndex;  // src: GUESS (medium)
+        if ((oldVal & bit) != 0) {
+            void* newVal = (void*)(oldVal & ~bit);  // src: GUESS (low)
+            BSTScatterTable_int_T_insert_or_assign((Map*)&((Struct_140851a00*)scatter->table)->targetingMap[0], (const int*)&key, &newVal);
         }
+        return;
     }
 }

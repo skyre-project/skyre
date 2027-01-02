@@ -1,5 +1,6 @@
 // name: sub_14056cf20 GJK-style intersection  // src: GUESS (confidence: medium) (simplex loop, 20-iteration cap)
 // Reconstruct sub_14056cf20: GJK simplex intersection test
+#include <math.h>
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -118,7 +119,7 @@ extern "C" bool sub_14056cf20(float* shapeA /* src: GUESS (medium) */, float* sh
         float ptY = -dirY;  // src: GUESS (low) negated direction
         float ptX = -dirX;  // src: GUESS (low) negated direction
         float lenSq = (ptX * ptX + ptY * ptY) + ptZ * ptZ;  // src: GUESS (medium) squared length
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium) length
+        float len = sqrtf(lenSq);  // src: GUESS (medium) length
 
         float nx, ny, nz;  // src: GUESS (medium) normalized direction, zero if degenerate
         if (len <= 0.000001f) {

@@ -24,15 +24,6 @@
 #include "types/BGSTerrainManager.h"
 #include "static_fixed_name.h"
 
-namespace {
-// Struct_140505220_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140505220_newNode {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
-};
-static_assert(sizeof(Struct_140505220_newNode) == 0xC, "Struct_140505220_newNode layout");
-}
-
 // Opaque_140505220_terrainNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140505220_terrainNode;
 
@@ -133,7 +124,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
     AutoMemContext contextScope(MC_LOD_OBJECTS);
     NiObject* topObj = (NiObject*)*(char**)arLoadedStream->topObjects.data;  // src: GUESS (medium) (first top object of the stream)
     if (topObj->AsNode()) {
-        Struct_140505220_newNode* newNode = (Struct_140505220_newNode*)*(char**)arLoadedStream->topObjects.data;  // src: GUESS (medium) (node being referenced)
+        NiNode* newNode = (NiNode*)*(char**)arLoadedStream->topObjects.data;  // src: GUESS (medium) (node being referenced)
         NiNode* oldNode = this->node;  // src: GUESS (medium) (previously held node)
         if (((char*)oldNode) != (char*)newNode) {
             if (newNode)
@@ -306,11 +297,11 @@ void BGSDistantObjectBlock::Prepare() {
     AutoMemContext tagScope(MC_LOD_OBJECTS);
     NameStatics();
     if (this->prepared || !this->node) return;
-    for (unsigned i = 0; i < ((NiNode*)this->node)->children.size; ++i) {
-        NiAVObject** const parts = ((NiNode*)this->node)->children.data;
+    for (unsigned i = 0; i < this->node->children.size; ++i) {
+        NiAVObject** const parts = this->node->children.data;
         const unsigned kAlwaysCull = 1;  // src: COMMONLIB (BSMultiBoundNode)
         ((NiObject*)parts[i])->AsMultiBoundNode()->cullingMode = kAlwaysCull;
-        NiNode* const part = ((NiObject*)((NiNode*)this->node)->children.data[i])->AsNode();
+        NiNode* const part = ((NiObject*)this->node->children.data[i])->AsNode();
         BSSubIndexTriShape* const shape = (BSSubIndexTriShape*)((NiObject*)part->children.data[0])->AsSubIndexTriShape();
         if (!shape) return;
         PrepareShape(shape);

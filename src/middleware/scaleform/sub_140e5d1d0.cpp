@@ -1,6 +1,7 @@
 // name: GFxAmpMovieFunctionStats::Read  // src: GUESS (confidence: low) (reads the array of function times and the table of function names)
 // Reconstruct sub_140e5d1d0: deserializes an array of 32-byte records and a ref-counted hash map from a stream.
 #include "types/GMemoryHeap.h"
+#include "types/GHashSetBase__TableType.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 
@@ -12,15 +13,6 @@ struct Struct_140e5d1d0_table_el {
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140e5d1d0_table_el) == 0x20, "Struct_140e5d1d0_table_el layout");
-}
-
-namespace {
-// Struct_140e5d1d0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e5d1d0_table {
-    unsigned char _pad_0[0x8];
-    unsigned long long sizeMask;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140e5d1d0_table) == 0x10, "Struct_140e5d1d0_table layout");
 }
 
 namespace {
@@ -176,12 +168,12 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */,
             uint64_t k = key;
             uint64_t hash = (uint8_t)k + 0x5D02F409D62AEE81ULL * (uint8_t)(k >> 48) + 0xD7C3E496A311B1BFULL * (uint8_t)(k >> 56) + 0xFC5D1543EC5F01ULL * (uint8_t)(k >> 32) + 0x9B302C28162C613FULL * (uint8_t)(k >> 40) + 0x1003FULL * ((uint8_t)(k >> 8) + 0x1003FULL * ((uint8_t)(k >> 16) + 0x1003FULL * (uint8_t)(k >> 24))) - 0x514D9AFBC3E934FBULL;
 
-            Struct_140e5d1d0_table* table = (Struct_140e5d1d0_table*)stats->table;
+            GHashSetBase__TableType* table = (GHashSetBase__TableType*)stats->table;
             if (!table)
                 goto insert_new;
 
             {
-                uint64_t masked = hash & table->sizeMask;
+                uint64_t masked = hash & table->SizeMask;
                 int64_t idx = masked;
                 Struct_140e5d1d0_entry* entry = (Struct_140e5d1d0_entry*)((Struct_140e5d1d0_table_el*)table)[masked].chainNode;
                 if ((int64_t)entry->index == -2 || (uint64_t)entry->hashValue != masked)

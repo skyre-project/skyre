@@ -424,7 +424,6 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
 }
 
 // sub_141603e80  name: LoadOrderBox::LoadOrderBox  // src: GUESS (confidence: high) (placement-new constructs Box in-place at self, takes a V4 load order, so it is the ctor)
-// sub_141603e80 -- LoadOrderBox ctor
 void* LoadOrderBox::Construct(void* unkArg2 /* src: GUESS (low) */, Opaque_141603e80_unkArg3* unkArg3 /* src: GUESS (low) */, Opaque_141603e80_loadOrder__p* loadOrder__p) {
     SKD_FN(141603e80);
     V4* loadOrder /* src: GUESS (low) */ = (V4*)loadOrder__p;

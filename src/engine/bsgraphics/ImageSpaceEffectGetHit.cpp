@@ -32,20 +32,6 @@ static_assert(sizeof(Struct_141582c10_data) == 0x148, "Struct_141582c10_data lay
 }
 
 namespace {
-// Struct_141582c10_pass: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141582c10_pass {
-    unsigned char _pad_0[0x30];
-    void* vertexConstantGroup;                        // 30  src: GUESS (low) (field of ImageSpaceShaderParam)
-    int vertexConstantGroupSize;                          // 38  src: GUESS (low) (field of ImageSpaceShaderParam)
-    unsigned char _pad_3C[0x4];
-    void* pixelConstantGroup;                        // 40  src: GUESS (low) (field of ImageSpaceShaderParam)
-    int pixelConstantGroupSize;                          // 48  src: GUESS (low) (field of ImageSpaceShaderParam)
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_141582c10_pass) == 0x50, "Struct_141582c10_pass layout");
-}
-
-namespace {
 // Struct_141582fc0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141582fc0_data {
     unsigned char _pad_0[0x18];
@@ -257,19 +243,19 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
     int countA = entry->vsConstantCount - 1;  // src: GUESS (low)
     {
         AutoMemContext tag(MC_RENDER_IMAGESPACE);  // src: GUESS (low) allocation tag for the index arrays
-        Opaque_141582c10_oldIdx0* oldIdx0 = (Opaque_141582c10_oldIdx0*)((Struct_141582c10_pass*)pass)->vertexConstantGroup;  // src: GUESS (medium)
+        Opaque_141582c10_oldIdx0* oldIdx0 = (Opaque_141582c10_oldIdx0*)((ImageSpaceShaderParam*)pass)->vertexConstantGroup;  // src: GUESS (medium)
         MMFree(oldIdx0);
-        Opaque_141582c10_oldIdx1* oldIdx1 = (Opaque_141582c10_oldIdx1*)((Struct_141582c10_pass*)pass)->pixelConstantGroup;  // src: GUESS (medium)
+        Opaque_141582c10_oldIdx1* oldIdx1 = (Opaque_141582c10_oldIdx1*)((ImageSpaceShaderParam*)pass)->pixelConstantGroup;  // src: GUESS (medium)
         MMFree(oldIdx1);
         if (countA > 0) {
             unsigned long long sz = Sat4(countA);  // src: GUESS (high)
-            ((Struct_141582c10_pass*)pass)->vertexConstantGroup = MMAlloc(sz);
-            ((Struct_141582c10_pass*)pass)->vertexConstantGroupSize = countA;
+            ((ImageSpaceShaderParam*)pass)->vertexConstantGroup = MMAlloc(sz);
+            ((ImageSpaceShaderParam*)pass)->vertexConstantGroupSize = countA;
         }
         if (countB > 0) {
             unsigned long long sz = Sat4(countB);  // src: GUESS (high)
-            ((Struct_141582c10_pass*)pass)->pixelConstantGroup = MMAlloc(sz);
-            ((Struct_141582c10_pass*)pass)->pixelConstantGroupSize = countB;
+            ((ImageSpaceShaderParam*)pass)->pixelConstantGroup = MMAlloc(sz);
+            ((ImageSpaceShaderParam*)pass)->pixelConstantGroupSize = countB;
         }
     }
     ImageSpaceEffectParam** paramData = (ImageSpaceEffectParam**)self->effectParams.data;  // src: GUESS (high)
@@ -359,7 +345,7 @@ bool ImageSpaceEffectGetHit::UpdateParams(void* param) {
 }
 
 // sub_1415832a0  name: ImageSpaceEffectGetHit::~ImageSpaceEffectGetHit  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectGetHit, by order between named slots)
-// Calls sub_141582a80((ImageSpaceEffectGetHit*)a1); if (deleteFlags & 1) calls sub_1415a743c(a1, 0xf8); returns a1.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */) {
     SKD_FN(1415832a0);
     this->ReleaseMembers();

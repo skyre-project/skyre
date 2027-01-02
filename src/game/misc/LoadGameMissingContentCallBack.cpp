@@ -23,25 +23,6 @@ extern "C" float DAT_1420baf18;
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14062cd70_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14062cd70_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    int requestFlags;                          // 0C  src: GUESS (low) (field of bgs__saveload__LoadRequest)
-};
-static_assert(sizeof(Struct_14062cd70_v7) == 0x10, "Struct_14062cd70_v7 layout");
-}
-
-namespace {
-// Struct_14062cd70_DAT_143223e60: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14062cd70_DAT_143223e60 {
-    unsigned char _pad_0[0x3B8];
-    unsigned char mainThreadRequestQueue[0x8];  // 3B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadManager)
-};
-static_assert(sizeof(Struct_14062cd70_DAT_143223e60) == 0x3C0, "Struct_14062cd70_DAT_143223e60 layout");
-}
-
-namespace {
 // Struct_14062cd70_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062cd70_entry {
     unsigned char _pad_0[0x18];
@@ -93,16 +74,16 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
             alloc = (bgs__saveload__LoadRequest*)bgs_saveload_LoadRequest_ctor(alloc, &this->callback, this->unk18, true, false);
         loadRequest = alloc;
         if (loadRequest) {
-            _InterlockedIncrement((volatile long*)((Struct_14062cd70_v7*)loadRequest)->refCount);
+            _InterlockedIncrement((volatile long*)&((bgs__saveload__LoadRequest*)loadRequest)->_refCount);
         }
-        if (((Struct_14062cd70_v7*)loadRequest)->requestFlags >= 0) {
+        if (((int)((bgs__saveload__LoadRequest*)loadRequest)->requestFlags) >= 0) {
             BGSSaveLoadManager_Thread_RequestTask(&pSaveLoadManager->saveLoadThread, &loadRequest);
         } else {
-            char* handler = (char*)((Struct_14062cd70_DAT_143223e60*)pSaveLoadManager)->mainThreadRequestQueue;  // src: GUESS (low)
+            char* handler = (char*)&pSaveLoadManager->mainThreadRequestQueue;  // src: GUESS (low)
             (*(void (**)(void*, void**))(*(char**)handler + 8))(handler, &loadRequest);
         }
         if (loadRequest) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_14062cd70_v7*)loadRequest)->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((bgs__saveload__LoadRequest*)loadRequest)->_refCount, -1) == 1)
                 ((PolymorphicObject*)loadRequest)->DeletingDtor(1);
         }
     } else if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->journalMenu)) {
@@ -119,7 +100,7 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
 }
 
 // sub_14062e0a0  name: LoadGameMissingContentCallBack::~LoadGameMissingContentCallBack  // src: GUESS (confidence: medium) (scalar deleting dtor per header comment)
-// Scalar deleting dtor: LoadGameMissingContentCallBack -> IMessageBoxCallback; releases +0x10 member; optional sized delete(0x20).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 LoadGameMissingContentCallBack* LoadGameMissingContentCallBack::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14062e0a0);
     *(void**)this = LoadGameMissingContentCallBack_vftable;

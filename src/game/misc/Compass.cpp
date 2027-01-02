@@ -214,7 +214,7 @@ long long Compass::RegisterHUDComponent_1409388c0(FxDelegateArgs* params__p /* s
 }
 
 // sub_14093bc60  name: Compass::~Compass  // src: COMMONLIB (vtable slot 0x0: ~Compass() override = default)
-// sub_14093bc60: scalar deleting destructor for 0x40-byte UI object.
+// sub_14093bc60: Destroys the object; the caller's flag says whether its memory is freed too.
 // locals: src: GUESS (confidence: medium) (named from their use)
 void* Compass::DeletingDtor(unsigned int flags) {
     SKD_FN(14093bc60);

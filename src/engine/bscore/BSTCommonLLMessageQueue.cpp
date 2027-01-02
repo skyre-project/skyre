@@ -1,6 +1,7 @@
 // BSTCommonLLMessageQueue: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSTCommonLLMessageQueue.h
 #include "types/NiRefObject.h"
+#include "engine_views.h"
 #include "types/BSStorageDefs__StreamBuffer.h"
 #include "polymorphic_object.h"
 #include "types/BSTStaticFreeList.h"
@@ -13,34 +14,10 @@
 #include "types/BSMemStorage.h"
 
 namespace {
-// Struct_1409f11e0_node: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1409f11e0_node {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1409f11e0_outRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1409f11e0_outRef {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
 // Struct_1409f11e0_node_2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1409f11e0_node_2 {
     unsigned char _pad_0[0x8];
     long long next;  // 08  src: GUESS (medium)
-};
-}
-
-namespace {
-// Struct_1414c9d60_q: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1414c9d60_q {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -188,7 +165,7 @@ void** BSTCommonLLMessageQueue::Destruct() {
 }
 
 // sub_1409ef9e0  name: BSTCommonLLMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTCommonLLMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTCommonLLMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@)
-// sub_1409ef9e0: call sub_1409ec440(p); if (flags & 1) sub_1415a743c(p, 0x28); return p
+// sub_1409ef9e0: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTCommonLLMessageQueue* BSTCommonLLMessageQueue::DeletingDtor_BSTSmartPointer(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409ef9e0);
     this->Destruct();
@@ -209,17 +186,17 @@ char BSTCommonLLMessageQueue::DoTryPop(long long* outRef /* src: GUESS (medium) 
     long long oldObj = *outRef;  // src: GUESS (medium) ref previously in slot
     if (nodeObj != oldObj) {
         if (nodeObj)
-            _InterlockedIncrement((volatile long*)&((Struct_1409f11e0_node*)nodeObj)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)nodeObj)->refCount)[0]);
         *outRef = nodeObj;
         // release the previous ref in the slot
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)&((Struct_1409f11e0_outRef*)oldObj)->refCount[0], -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)oldObj)->refCount)[0], -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     *(long long*)&this->head = ((Struct_1409f11e0_node_2*)node)->next;
     long long heldObj = *node;  // src: GUESS (medium) ref to drop after unlink
     BSTStaticFreeList* list = this->freeList;  // src: GUESS (medium) spinlocked list object
     // drop the ref that was held by the unlinked node
-    if (heldObj && _InterlockedExchangeAdd((volatile long*)&((Struct_1409f11e0_node*)heldObj)->refCount[0], -1) == 1)
+    if (heldObj && _InterlockedExchangeAdd((volatile long*)&((unsigned char*)&((CountedObject*)heldObj)->refCount)[0], -1) == 1)
         ((PolymorphicObject*)heldObj)->DeletingDtor(1);
     // acquire list spinlock
     while (_InterlockedCompareExchange((volatile long*)&list->lock, 1, 0));
@@ -305,7 +282,7 @@ char BSTCommonLLMessageQueue::PushInternal_BSTSmartPointer(void* itemSlot__p) {
 }
 
 // sub_1414c8790  name: BSTCommonLLMessageQueue<BSScript::Internal::FunctionMessage>::`scalar deleting destructor'  // src: FO4_PDB (BSTCommonLLMessageQueue<BSScript::Internal::FunctionMessage>::`scalar deleting destructor', vtable sim 0.74)
-// sub_1414c8790: calls sub_1414c70d0(this); if (flag & 1) calls sub_1415a743c(this, 0x28); returns this.
+// sub_1414c8790: Destroys the object; the caller's flag says whether its memory is freed too.
 BSTCommonLLMessageQueue* BSTCommonLLMessageQueue::DeletingDtor_FunctionMessage(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1414c8790);
     BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor(this);  // src: GUESS (low)
@@ -328,7 +305,7 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
         _InterlockedIncrement(local.p);
     local.q = src->q;
     if (local.q)
-        _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)local.q)->refCount)[0]);
     BSTStaticFreeList* pool = this->freeList;  // src: GUESS (medium) spinlock-guarded pool object
     while (_InterlockedCompareExchange((volatile long*)&pool->lock, 1, 0));
     _mm_mfence();
@@ -353,7 +330,7 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
             _InterlockedIncrement(local.p);
         copy.q = local.q;
         if (local.q)
-            _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)local.q)->refCount)[0]);
         Rec* nodeRec = (Rec*)node;  // src: GUESS (medium) popped node viewed as record
         nodeRec->id = local.id;
         nodeRec->p = local.p;
@@ -361,7 +338,7 @@ char BSTCommonLLMessageQueue::PushInternal(int* srcIn /* src: GUESS (medium) */)
             _InterlockedIncrement(local.p);
         nodeRec->q = local.q;
         if (local.q)
-            _InterlockedIncrement((volatile long*)&((Struct_1414c9d60_q*)local.q)->refCount[0]);
+            _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)local.q)->refCount)[0]);
         BSScript_Internal_FunctionMessage_dtor(&copy);
         copied = 1;
     } else {

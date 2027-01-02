@@ -1,6 +1,7 @@
 // PlayerCamera: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/PlayerCamera.h
 #include "types/TESFurniture.h"
+#include "types/Actor.h"
 #include "types/TESCamera.h"
 #include "types/TESForm.h"
 #include "types/PlayerCamera.h"
@@ -25,30 +26,12 @@ struct Struct_1408f9710_unk40 {
 }
 
 namespace {
-// Struct_1408f9710_owner_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408f9710_owner_p {
-    unsigned char _pad_0[0xF8];
-    void* currentProcess;  // F8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f9710_owner_p) == 0x100, "Struct_1408f9710_owner_p layout");
-}
-
-namespace {
 // Struct_1408f9710_primary: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408f9710_primary {
     unsigned char _pad_0[0x3C];
     signed char isLocked;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408f9710_primary) == 0x3D, "Struct_1408f9710_primary layout");
-}
-
-namespace {
-// Struct_1408f9710_targetRef_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1408f9710_targetRef_p {
-    unsigned char _pad_0[0x40];
-    char* baseObject;  // 40  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408f9710_targetRef_p) == 0x48, "Struct_1408f9710_targetRef_p layout");
 }
 
 namespace {
@@ -196,12 +179,12 @@ void PlayerCamera::StopFurnitureMode(bool force /* src: GUESS (high) */) {
         if (idx != 0xffffffff) sub_1408fc9b0(&this->tempReturnStates, idx, 1);
     } else if (!force && this->cameraStates[9]) {
         HRef owner;  // src: GUESS (medium) owner ref from +0x3c handle
-        if (BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &owner) && ((Struct_1408f9710_owner_p*)owner.p)->currentProcess) {
+        if (BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &owner) && ((Actor*)owner.p)->currentProcess) {
             char tmp[16];  // src: GUESS (low) scratch buffer for handle lookup
-            void* handle = AIProcess_GetOccupiedFurniture(((Struct_1408f9710_owner_p*)owner.p)->currentProcess, tmp);  // src: GUESS (medium) process target handle
+            void* handle = AIProcess_GetOccupiedFurniture(((Actor*)owner.p)->currentProcess, tmp);  // src: GUESS (medium) process target handle
             HRef targetRef;  // src: GUESS (medium) resolved target ref
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &targetRef);
-            if (targetRef.p && ((Struct_1408f9710_targetRef_p*)targetRef.p)->baseObject && ((Struct_1408f9710_unk40*)(((Struct_1408f9710_targetRef_p*)targetRef.p)->baseObject))->isVehicle) {
+            if (targetRef.p && ((TESObjectREFR*)targetRef.p)->data.objectReference && ((Struct_1408f9710_unk40*)(((TESObjectREFR*)targetRef.p)->data.objectReference))->isVehicle) {
                 this->SetState(this->PopState());
                 this->allowAutoVanityMode = bDisableAutoVanityMode_Camera == 0;
             }

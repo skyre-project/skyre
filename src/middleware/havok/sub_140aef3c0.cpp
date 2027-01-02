@@ -1,13 +1,6 @@
 // name: hkbModifierUtils::activateIfNeeded  // src: GUESS (confidence: medium) (calls the node's Activate once and notes in the graph that the active nodes changed)
 #include "mem_tag_vcall_ref_rwlock_guards.h"
-
-namespace {
-// Struct_140aef3c0_p1: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140aef3c0_p1 {
-    unsigned char _pad_0[0x58];
-    char* behaviorGraph;  // 58  src: GUESS (medium)
-};
-}
+#include "types/hkbCharacter.h"
 
 namespace {
 // Struct_140aef3c0_p3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -24,7 +17,7 @@ extern "C" void sub_140aef3c0(char** ctxRef /* src: GUESS (high) */, char* node 
     if (stateRec->isActive == 0) {
         ((void (*)(void*, void*))VSLOT(node, 0x20))(node, ctxRef);
         stateRec->isActive = 1;
-        char* q = ((Struct_140aef3c0_p1*)(*ctxRef))->behaviorGraph;
+        char* q = (char *)((hkbCharacter*)(*ctxRef))->behaviorGraph;
         q[0x12e] = (0 < stateRec->unk70) | (q[0x12e] != 0);
     }
 }

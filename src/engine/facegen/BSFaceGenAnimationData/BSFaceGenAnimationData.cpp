@@ -549,7 +549,7 @@ int BSFaceGenAnimationData::GetMaxWeightIndex() {
 }
 
 // sub_140426b60  name: BSFaceGenAnimationData::~BSFaceGenAnimationData  // src: COMMONLIB (vtable slot 0x0: ~BSFaceGenAnimationData() override)
-// BSFaceGenAnimationData scalar deleting dtor: resets vptr, tears down members, optionally frees (size 0x230).
+// Destroys the object; the caller's flag says whether its memory is freed too.
 BSFaceGenAnimationData* BSFaceGenAnimationData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140426b60);
     // reset vptr to this class before tearing down members

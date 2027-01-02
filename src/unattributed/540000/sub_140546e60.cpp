@@ -4,28 +4,46 @@
 #include <stdint.h>
 
 namespace {
-// Struct_140546e60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140546e60_entry {
-    unsigned char _pad_0[0xC];
-    unsigned int flags;  // 0C  src: GUESS (medium)
+// an entry: bits 28 to 30 of the flags are its state
+struct Entry_140546e60 {
+    unsigned char unk00[0xC];  // 00
+    // volatile: the loading threads change the state while others read it
+    volatile uint32_t flags;  // 0C
+
+    // Tells whether the entry is in state 1 or 2.
+    bool IsInProgress() const {
+        const uint32_t state = flags & 0x70000000u;
+        return state == 0x10000000u || state == 0x20000000u;
+    }
 };
-static_assert(sizeof(Struct_140546e60_entry) == 0x10, "Struct_140546e60_entry layout");
+
+// a handle: pointer to the entry, then 8 more bytes
+struct Handle_140546e60 {
+    Entry_140546e60* entry;  // 00
+    uint64_t unk08;          // 08
+};
+static_assert(sizeof(Handle_140546e60) == 0x10, "Handle_140546e60 layout");
+
+// the handle at index i; the array keeps its items in place when the capacity word is negative
+const Handle_140546e60* HandleAt_140546e60(const BSQueuedResourceCollection* self, uint32_t i) {
+    const Handle_140546e60* items = self->entryCapacity < 0
+                                        ? (const Handle_140546e60*)&self->entryData
+                                        : *(const Handle_140546e60* const*)&self->entryData;
+    return items + i;
+}
 }
 
-extern "C" unsigned int sub_140546e60(BSQueuedResourceCollection* self /* src: GUESS (high) */) {
-    unsigned int count = self->entryCount;  // src: GUESS (medium)
-    unsigned int matches = 0;  // src: GUESS (high)
-    size_t offset = 0;  // src: GUESS (high)
-    for (unsigned int remaining = count; remaining; --remaining) {  // src: GUESS (high)
-        // inline buffer when the flag at +0x58 is negative, otherwise a heap pointer
-        char* entries = self->entryCapacity < 0 ? (char*)&self->entryData : (char*)self->entryData;  // src: GUESS (medium)
-        Struct_140546e60_entry* entry = (Struct_140546e60_entry*)*(char**)(entries + offset);  // src: GUESS (medium)
-        unsigned int isMatch = 0;  // src: GUESS (high)
-        // type bits 28-30 equal 1 or 2
-        if (entry)
-            isMatch = (((entry->flags & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) == 0;
-        matches += isMatch;
-        offset += 0x10;
+// body: MUDCRAB (bssystem/BSQueuedResourceCollection_152ad0.cpp)
+extern "C" int sub_140546e60(BSQueuedResourceCollection* self) {
+    int inProgress = 0;  // src: GUESS (medium)
+    const uint32_t handleCount = self->entryCount;  // src: GUESS (medium)
+    for (uint32_t i = 0; i < handleCount; ++i) {  // src: GUESS (high)
+        bool counted = false;
+        const Entry_140546e60* entry = HandleAt_140546e60(self, i)->entry;
+        if (entry) {
+            counted = entry->IsInProgress();
+        }
+        inProgress += counted;
     }
-    return matches;  // src: GUESS (low)
+    return inProgress;
 }

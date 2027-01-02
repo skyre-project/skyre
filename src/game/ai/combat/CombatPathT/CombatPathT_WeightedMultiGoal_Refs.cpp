@@ -4,6 +4,7 @@
 #include "polymorphic_object.h"
 struct BSPathingRequest;
 #include "types/MemoryManager.h"
+#include "engine_views.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatPath.h"
 #include "types/CombatPathT.h"
@@ -29,13 +30,6 @@ struct Struct_RefGuard_1408eb440_p {
 };
 }
 
-namespace {
-// Struct_1408eb440_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408eb440_p {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
-};
-}
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -104,12 +98,12 @@ unsigned int CombatPathT_WeightedMultiGoal_Refs::IsPathValid() {
     RefGuard_1408eb440 guard;  // src: GUESS (medium) holds aref to the pointer at this+0x38
     guard.p = (char*)this->request;
     if (guard.p)
-        _InterlockedIncrement((volatile long*)&((Struct_1408eb440_p*)guard.p)->refCount[0]);
+        _InterlockedIncrement((volatile long*)&((unsigned char*)&((CountedObject*)guard.p)->refCount)[0]);
     unsigned char lookupOk = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (BSPathingRequest**)&guard.p);  // src: GUESS (medium) bool result of the lookup
     return (unsigned int)(unsigned char)(lookupOk);
 }
 // sub_1408eb4d0  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationRefs@@)
-// Scalar deleting dtor for CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationRefs>; frees 0xA0 bytes when flag bit0 set.
+// Destroys the object; the caller's flag says whether its memory is freed too.
 void* CombatPathT_WeightedMultiGoal_Refs::Destruct_1408eb4d0(char flags /* src: GUESS (medium) */) {
     SKD_FN(1408eb4d0);
     *(void**)this = CombatPathT_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs_vftable;

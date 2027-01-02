@@ -54,44 +54,6 @@ static_assert(sizeof(Struct_140cd9b60_DAT_143273b30) == 0x20, "Struct_140cd9b60_
 }
 
 namespace {
-// Struct_140cd90c0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd90c0_o {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140cd90c0_o) == 0x10, "Struct_140cd90c0_o layout");
-}
-
-namespace {
-// Struct_140cd90c0_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd90c0_o2 {
-    char* unk00;                        // 00
-    int refCount;                          // 08  src: GUESS (medium)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140cd90c0_o2) == 0x10, "Struct_140cd90c0_o2 layout");
-}
-
-namespace {
-// Struct_140cd9790_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd9790_base {
-    unsigned char _pad_0[0xC8];
-    unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140cd9790_base) == 0xD0, "Struct_140cd9790_base layout");
-}
-
-namespace {
-// Struct_140cd9940_newRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cd9940_newRes {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cd9940_newRes) == 0xC, "Struct_140cd9940_newRes layout");
-}
-
-namespace {
 // Struct_140cd9940_oldRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd9940_oldRes {
     void* unk00;                        // 00
@@ -115,28 +77,6 @@ struct Struct_140cd8e00_this {
     unsigned long long unk198;          // 198
 };
 static_assert(sizeof(Struct_140cd8e00_this) == 0x1A0, "Struct_140cd8e00_this layout");
-}
-
-namespace {
-// Struct_140cd8e00_coneData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd8e00_coneData_2 {
-    unsigned char _pad_0[0xC];
-    unsigned int outerVolume;  // 0C  src: GUESS (medium)
-    unsigned char _pad_10[0x4];
-    unsigned int outerLpf;  // 14  src: GUESS (medium)
-    unsigned char _pad_18[0x4];
-    unsigned int outerReverb;  // 1C  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cd8e00_coneData_2) == 0x20, "Struct_140cd8e00_coneData_2 layout");
-}
-
-namespace {
-// Struct_140cd9940_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140cd9940_this {
-    unsigned char _pad_0[0xE8];
-    unsigned int curvePointCount;  // E8  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140cd9940_this) == 0xEC, "Struct_140cd9940_this layout");
 }
 
 namespace {
@@ -412,7 +352,7 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     this->dataOffset = 0;
     ++g_BSXAudio2GameSound_count;
     AutoMemContext tag(MC_AUDIO_SOUND);
-    ((Struct_140cd8e00_this*)this)->curvePointCount = 6;
+    this->curvePointCount = 6;
     *(char**)&this->volumeCurve = (char*)this->curvePoints;
     // inline 6-entry level/curve table at +0xEC
     Struct_140cd8e00_curvePoints* curvePoints /* src: GUESS (medium) */ = (Struct_140cd8e00_curvePoints*)this->curvePoints;
@@ -444,18 +384,18 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     ((Struct_140cd8e00_this*)this)->unk190 = 0;
     ((Struct_140cd8e00_this*)this)->unk198 = 0;
     // cone block at +0x1E8, pointer stored into the level vector at +0x168
-    clib::X3DAUDIO_CONE* coneData /* src: GUESS (low) */ = (clib::X3DAUDIO_CONE*)&this->cone;
+    clib::X3DAUDIO_CONE* coneData /* src: GUESS (low) */ = &this->cone;
     (*(unsigned long long*)&coneData->InnerAngle) = 0;
     (*(unsigned long long*)&coneData->InnerVolume) = 0;
     (*(unsigned long long*)&coneData->InnerLPF) = 0;
     (*(unsigned long long*)&coneData->InnerReverb) = 0;
     *(char**)&this->emitter.pCone = (char*)coneData;
     *(unsigned int*)&(*(unsigned long long*)&coneData->InnerVolume) = 0x3F800000;
-    ((Struct_140cd8e00_coneData_2*)coneData)->outerVolume = 0x3F800000;
+    coneData->OuterVolume = 1.0f;
     *(unsigned int*)&(*(unsigned long long*)&coneData->InnerLPF) = 0x3F800000;
-    ((Struct_140cd8e00_coneData_2*)coneData)->outerLpf = 0x3F800000;
+    coneData->OuterLPF = 1.0f;
     *(unsigned int*)&(*(unsigned long long*)&coneData->InnerReverb) = 0x3F800000;
-    ((Struct_140cd8e00_coneData_2*)coneData)->outerReverb = 0x3F800000;
+    coneData->OuterReverb = 1.0f;
     this->emitter.InnerRadius = 69.99f;
     this->emitter.InnerRadiusAngle = 3.1415927f;
     *(unsigned long long*)&this->emitter.ChannelCount = 1;
@@ -492,10 +432,10 @@ void BSXAudio2GameSound::Destruct() {
             BSXAudio2Audio_ReleaseSourceVoice((BSXAudio2Audio*)BSXAudio2GameSound_pAudioImplementation, p);
             voice->sourceVoice = 0;
         }
-        Struct_140cd90c0_o* o = (Struct_140cd90c0_o*)voice->src;
+        BSXAudio2DataSrc* o = voice->src;
         if (o) {
             voice->src = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1)
                 ((PolymorphicObject*)o)->DeletingDtor(1);
         }
         Opaque_140cd90c0_q* q = (Opaque_140cd90c0_q*)voice->dspSettings.pMatrixCoefficients;
@@ -509,8 +449,8 @@ void BSXAudio2GameSound::Destruct() {
             --n;
         } while (n);
     }
-    Struct_140cd90c0_o2* srcRef = (Struct_140cd90c0_o2*)voice->src;
-    if (srcRef && _InterlockedExchangeAdd((volatile long*)&srcRef->refCount, -1) == 1)
+    BSXAudio2DataSrc* srcRef = voice->src;
+    if (srcRef && _InterlockedExchangeAdd((volatile long*)&srcRef->_refCount, -1) == 1)
         ((PolymorphicObject*)srcRef)->DeletingDtor(1);
     voice->BSGameSound::Destruct();
 }
@@ -686,8 +626,8 @@ unsigned int BSXAudio2GameSound::Prepare_140cd9790() {
     this->emitter.ChannelCount = this->dspSettings.SrcChannelCount;
 
     BSXAudio2DataSrc* r = this->src;  // src: GUESS (low) source bytes, reused for flag tests
-    Struct_140cd9790_base* base = (Struct_140cd9790_base*)(((r->flags >> 25) & 1) ? (char*)this : nullptr);  // src: GUESS (low) owner pointer when flag set
-    char* extra = base ? (char*)&base->unkC8 : nullptr;  // src: GUESS (low) optional extra argument
+    BSXAudio2GameSound* base = (BSXAudio2GameSound*)(((r->flags >> 25) & 1) ? (char*)this : nullptr);  // src: GUESS (low) owner pointer when flag set
+    char* extra = base ? (char*)&base->__vftable_IXAudio2VoiceCallback_ : nullptr;  // src: GUESS (low) optional extra argument
     bool flag = ((this->soundType >> 5) & 1) != 0;  // src: GUESS (medium) soundType bit 5
 
     void* voice = BSXAudio2Audio_GetCompatableSourceVoice(((BSXAudio2Audio*)BSXAudio2GameSound_pAudioImplementation), (char*)&r->format, (char*)&this->requests, extra, flag);  // src: GUESS (medium) created hardware source voice (BSXAudio2Audio::CreateSourceVoice)
@@ -718,9 +658,9 @@ void BSXAudio2GameSound::Copy(BSGameSound* other__p, bool reinit /* src: GUESS (
     AutoMemContext scope(MC_AUDIO_SOUND);  // src: GUESS (low)
     BSGameSound_Copy((char*)this, (char*)other, true);
     this->sourceVoice = nullptr;
-    ((Struct_140cd9940_this*)this)->curvePointCount = ((Struct_140cd9940_this*)other)->curvePointCount;
+    this->curvePointCount = other->curvePointCount;
 
-    size_t copySize = (size_t)(((Struct_140cd9940_this*)other)->curvePointCount) << 3;  // src: GUESS (medium)
+    size_t copySize = (size_t)(other->curvePointCount) << 3;  // src: GUESS (medium)
     char* arrField = (char*)&this->volumeCurve;  // src: GUESS (medium)
     crt_memcpy_s_0c240(*(void**)arrField, copySize, *(const void**)&other->volumeCurve, copySize);
     this->emitter.pVolumeCurve = arrField;
@@ -739,11 +679,11 @@ void BSXAudio2GameSound::Copy(BSGameSound* other__p, bool reinit /* src: GUESS (
     memcpy(&this->dspSettings, &other->dspSettings, 0x38);
     this->dspSettings.pMatrixCoefficients = nullptr;
 
-    Struct_140cd9940_newRes* newRes = (Struct_140cd9940_newRes*)*(char**)&other->src;  // src: GUESS (medium)
+    BSXAudio2DataSrc* newRes = other->src;  // src: GUESS (medium)
     BSXAudio2DataSrc* oldRes = this->src;  // src: GUESS (medium)
     if ((char*)newRes != (char*)oldRes) {
         if (newRes) {
-            _InterlockedIncrement((volatile long*)&newRes->refCount);
+            _InterlockedIncrement((volatile long*)&newRes->_refCount);
         }
         *(char**)&this->src = (char*)newRes;
         if (oldRes) {
@@ -784,7 +724,7 @@ struct Point {
 };
 __forceinline Point operator-(const Point& a, const Point& b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
 __forceinline float Dot(const Point& a, const Point& b) { return a.y * b.y + a.x * b.x + a.z * b.z; }
-__forceinline float Length(const Point& v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(Dot(v, v)))); }
+__forceinline float Length(const Point& v) { return sqrtf(Dot(v, v)); }
 
 __forceinline Point NearestOnBeam(const Point& start, const Point& end, const Point& listener) {
     const Point beam = end - start;
@@ -974,7 +914,7 @@ long long BSXAudio2GameSound::SetEmitterPositionImpl(float* position /* src: GUE
     float dz = position[2] - point[2];
     float dx = position[0] - point[0];
     float sum = dy * dy + dx * dx + dz * dz;
-    this->listenerDistance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sum)));
+    this->listenerDistance = sqrtf(sum);
     unsigned flagBits = this->flags;  // src: GUESS (medium)
     long long shiftedFlags = flagBits >> 20;  // src: GUESS (low)
     if ((flagBits & 0x100000) == 0) {
@@ -1278,7 +1218,7 @@ void BSXAudio2GameSound::OnBufferEnd(char mask /* src: GUESS (medium) */) {
 }
 
 // sub_140cdb290  name: BSXAudio2GameSound::~BSXAudio2GameSound  // src: COMMONLIB (vtable slot 0x1: ~BSXAudio2GameSound() override)
-// sub_140cdb290: BSXAudio2GameSound scalar deleting destructor
+// sub_140cdb290: Destroys the object; the caller's flag says whether its memory is freed too.
 BSXAudio2GameSound* BSXAudio2GameSound::DeletingDtor(unsigned int flags) {
     SKD_FN(140cdb290);
     GameSound* self = (GameSound*)this;

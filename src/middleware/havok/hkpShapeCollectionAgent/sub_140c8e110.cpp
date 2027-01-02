@@ -16,15 +16,6 @@ struct Struct_140c8e110_tbl_el {
 }
 
 namespace {
-// Struct_140c8e110_item: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c8e110_item {
-    unsigned char _pad_0[0x18];
-    int shapeType;  // 18  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140c8e110_item) == 0x1C, "Struct_140c8e110_item layout");
-}
-
-namespace {
 struct ArrElem {
     uint32_t id;
     uint32_t pad;
@@ -100,7 +91,7 @@ extern "C" uint64_t sub_140c8e110(hkpShapeCollectionAgent* self /* src: GUESS (m
                 slot->id = i;
 
                 hkpCollisionDispatcher* tbl = collisionIn->dispatcher;
-                int64_t rowIdx = ((Struct_140c8e110_item*)ctx.item)->shapeType;
+                int64_t rowIdx = (*(int*)&((hkpShape*)ctx.item)->type);
                 int64_t colIdx = *(int32_t*)&bodyB->shape->type;
                 uint64_t baseOff = (uint64_t)&tbl->agent2TypesPred[0];
                 if ((uint32_t)collisionIn->createPredictiveAgents == 0) {

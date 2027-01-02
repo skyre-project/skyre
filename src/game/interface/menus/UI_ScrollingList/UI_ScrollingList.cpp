@@ -185,7 +185,6 @@ struct ScrollingList : BaseControl {
 }
 
 // sub_14161b670  name: UI_ScrollingList::UI_ScrollingList  // src: GUESS (confidence: high) (placement-news ScrollingList, sets its vtable, builds ChildF8 and ArrowScroller children)
-// sub_14161b670: UI_ScrollingList constructor
 void* UI_ScrollingList::Construct_14161b670(void* parent /* src: GUESS (high) */, const char* listName /* src: GUESS (medium) */) {
     SKD_FN(14161b670);
     __assume(this != nullptr);

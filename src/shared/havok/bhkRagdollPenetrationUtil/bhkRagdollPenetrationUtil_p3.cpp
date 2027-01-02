@@ -3,6 +3,8 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with bhkRagdollPenetrationUtil.cpp.
 #include "mem_context.h"
 #include "types/hkMemoryAllocator.h"
+#include "types/hkpEntity.h"
+#include "types/hkaBone.h"
 #include "types/hkMemoryRouter.h"
 #include "types/hkaSkeleton.h"
 #include "types/bhkRagdollPenetrationUtil.h"
@@ -15,24 +17,6 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_141060680_body_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141060680_body_2 {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141060680_body_2) == 0x178, "Struct_141060680_body_2 layout");
-}
-
-namespace {
-// Struct_141060680_parentBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141060680_parentBody {
-    unsigned char _pad_0[0x170];
-    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141060680_parentBody) == 0x178, "Struct_141060680_parentBody layout");
-}
 
 namespace {
 // Struct_141060680_pose: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,15 +39,6 @@ static_assert(sizeof(Struct_141060680_data_el) == 0x30, "Struct_141060680_data_e
 }
 
 namespace {
-// Struct_141060680_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141060680_data_el_2 {
-    unsigned char name[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char lockTranslation[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_141060680_data_el_2) == 0x10, "Struct_141060680_data_el_2 layout");
-}
-
-namespace {
 // Struct_141060680_nubs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141060680_nubs {
     unsigned char _pad_0[0x8];
@@ -73,16 +48,6 @@ struct Struct_141060680_nubs {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141060680_nubs) == 0x20, "Struct_141060680_nubs layout");
-}
-
-namespace {
-// Struct_141060680_grow: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
-struct Struct_141060680_grow {
-    unsigned char _pad_0[0x8];
-    char lockTranslation;  // 08  src: GUESS (medium)
-    unsigned char _pad_9[0x7];
-};
-static_assert(sizeof(Struct_141060680_grow) == 0x10, "Struct_141060680_grow layout");
 }
 
 namespace {
@@ -290,7 +255,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
         oldSize = bones->size;
         bonesBase = (char*)bones->data;
     }
-    Struct_141060680_grow* grow = (Struct_141060680_grow*)(bonesBase + 0x10LL * oldSize);
+    hkaBone* grow = (hkaBone*)(bonesBase + 0x10LL * oldSize);
     int growCount = totalBones - oldSize;
     if (growCount > 0) {
         s64 n = growCount;
@@ -375,13 +340,13 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 }
             }
 
-            char* bodyXf = (char*)((Struct_141060680_body_2*)body)->transform;
+            char* bodyXf = (char*)&((hkpEntity*)body)->motion.motionState;
             if (parentIdx < 0) {
                 hkQsTransform_SetFromMatrix((char*)((Struct_141060680_data_el*)refPose->data)[idx].translation, bodyXf);
             } else {
-                Struct_141060680_parentBody* parentBody = (Struct_141060680_parentBody*)((void**)bodies->pBody)[parentIdx];
+                hkpEntity* parentBody = (hkpEntity*)((void**)bodies->pBody)[parentIdx];
                 hkQsTransform_SetFromMatrix((char*)&childQs, bodyXf);
-                hkQsTransform_SetFromMatrix((char*)&parentQs, (char*)&parentBody->transform);
+                hkQsTransform_SetFromMatrix((char*)&parentQs, (char*)&parentBody->motion.motionState);
 
                 char* poseBase = (char*)refPose->data;
                 // parent^-1 translation: -(conj(q) * t)
@@ -443,7 +408,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
             unsigned long long* boneEntry;
             unsigned long long str;
             if (name != 0) {
-                boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[idx].name;
+                boneEntry = (unsigned long long*)&((hkaBone*)bones->data)[idx].name;
                 str = (unsigned long long)hkString_strDup_a5e80((void*)name);
             } else {
                 hkErrStream_ctor((void**)&parentQs, msgBuf, 0x200);
@@ -451,7 +416,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 HavokError* err = (HavokError*)(*(void**)hkSingleton_hkError_s_instance);
                 err->message(1, 0xABBACC14u, msgBuf, "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkragdollpenetrationutil.cpp", 0x323);
                 hkOstream_dtor_aeed0((void**)&parentQs);
-                boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[idx].name;
+                boneEntry = (unsigned long long*)&((hkaBone*)bones->data)[idx].name;
                 str = 0;
             }
             hkStringPtr_ctor_a77f0(boneEntry, str, 0);
@@ -478,7 +443,7 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 __m128 nub = zero;
                 int type = shape->type;
                 if (type == 5) {  // capsule: far end of the segment plus the radius
-                    hkQsTransform_SetFromMatrix((char*)&childQs, (char*)((Struct_141060680_body_2*)body)->transform);
+                    hkQsTransform_SetFromMatrix((char*)&childQs, (char*)&((hkpEntity*)body)->motion.motionState);
                     __m128 diff = _mm_sub_ps(_mm_loadu_ps((float*)&shape->startVertex), ld((char*)&shape->endVertex));
                     __m128 sq = _mm_mul_ps(diff, diff);
                     __m128 s = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
@@ -516,10 +481,10 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
                 strcat_s(nameBuf, 0x2Du, " Nub");
 
                 intptr_t nubIdx = (int)(numBodies + k);
-                unsigned long long* boneEntry = (unsigned long long*)((Struct_141060680_data_el_2*)bones->data)[nubIdx].name;
+                unsigned long long* boneEntry = (unsigned long long*)&((hkaBone*)bones->data)[nubIdx].name;
                 unsigned long long nubStr = (unsigned long long)hkString_strDup_a5e80(nameBuf);
                 hkStringPtr_ctor_a77f0(boneEntry, nubStr, 0);
-                *((char*)((Struct_141060680_data_el_2*)bones->data)[nubIdx].lockTranslation) = 1;
+                *((char*)&((hkaBone*)bones->data)[nubIdx].lockTranslation) = 1;
                 ((int16_t*)parentIndices->data)[nubIdx] = parentBone;
 
                 Struct_141060680_pose* pose = (Struct_141060680_pose*)((Struct_141060680_data_el*)refPose->data)[nubIdx].translation;

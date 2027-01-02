@@ -1,19 +1,8 @@
 // name: Journal_QuestsTab::ToggleQuestActiveStatus  // src: EXE (FxDelegate callback "ToggleQuestActiveStatus" registered by sub_1409a1540, vtable slot of that class)
 // sub_1409a2760: Scaleform callback toggling form flag and returning boolean response
 #include "types/Journal_QuestsTab.h"
+#include "types/TESQuest.h"
 #include <stdint.h>
-
-namespace {
-// Struct_1409a2760_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409a2760_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char formType;  // 1A  src: GUESS (low) (field of TESQuest)
-    unsigned char _pad_1B[0x35];
-    int currentInstanceID;  // 50  src: GUESS (low) (field of TESQuest)
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_1409a2760_form) == 0x58, "Struct_1409a2760_form layout");
-}
 
 namespace {
 // Struct_1409a2760_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -110,7 +99,7 @@ struct FxResponseArgs1 {
 extern "C" void sub_1409a2760(Journal_QuestsTab* tabMenu /* src: GUESS (medium) */) {
     Struct_1409a2760_params* params = (Struct_1409a2760_params*)tabMenu->titleList.value;
     int expected = (int)(long long)params->expected;
-    Struct_1409a2760_form* form = (Struct_1409a2760_form*)TESForm_GetFormByNumericID(params->formID);
+    TESQuest* form = (TESQuest*)TESForm_GetFormByNumericID(params->formID);
     if (form && form->formType == 0x4D && form->currentInstanceID == expected) {
         bool cur = TESQuest_GetActive((char*)form) != 0;
         FxResponseArgs1 resp;

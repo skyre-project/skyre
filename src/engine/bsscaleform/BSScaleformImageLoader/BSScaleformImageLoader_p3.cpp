@@ -3,18 +3,10 @@
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with BSScaleformImageLoader.cpp.
 #include "polymorphic_object.h"
 #include "types/BSScaleformImageLoader.h"
+#include "types/BSScaleformManager.h"
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"
-
-namespace {
-// Struct_141173510_qword_14369B060: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141173510_qword_14369B060 {
-    unsigned char _pad_0[0x10];
-    long long renderer;  // 10  src: GUESS (low) (field of BSScaleformManager)
-};
-static_assert(sizeof(Struct_141173510_qword_14369B060) == 0x18, "Struct_141173510_qword_14369B060 layout");
-}
 
 extern "C" void* BSGraphics_Renderer_CreateTextureFromBuffer(void*, int, unsigned int, void*, int, unsigned int, char);  // 14100de60
 extern "C" unsigned long long sub_1410108d0(void*, void*);
@@ -43,7 +35,7 @@ struct ObjLock {
 long long* BSScaleformImageLoader::CreateImageFromPixels(long long* outPtr /* src: GUESS (medium) */, long long recordArg /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
     SKD_FN(141173510);
     long long* holder = (long long*)BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, flagA, flagB, (void*)recordArg, 0, 0x1C, 0);  // src: GUESS (medium)
-    s64* singleton = (s64*)((Struct_141173510_qword_14369B060*)BSScaleformManager_pInstance)->renderer;  // src: GUESS (medium)
+    s64* singleton = (s64*)((BSScaleformManager*)BSScaleformManager_pInstance)->renderer;  // src: GUESS (medium)
     long long singletonSub = *(long long*)(*singleton + 0x18);  // src: GUESS (medium)
     ObjLock lock(singletonSub);  // src: GUESS (medium)
     long long* manager = (long long*)(*(long long (**)(long long))(*(long long*)singletonSub + 0x10))(singletonSub);  // src: GUESS (medium)

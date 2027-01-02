@@ -1,6 +1,7 @@
 // name: Papyrus_ObjectReference_PlayTerrainEffect  // src: EXE (Papyrus native registration "ObjectReference"."PlayTerrainEffect")
 // sub_140a47cb0: sets up a terrain effect on a form, attaches the resulting object, or reports failure.
 #include "types/Actor.h"
+#include "types/BSFixedString.h"
 #include "types/BSTempEffect.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/BSTerrainEffect.h"
@@ -15,9 +16,6 @@ struct ProcessLists;
 
 // Opaque_140a47cb0_a5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a47cb0_a5;
-
-// Opaque_140a47cb0_t: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140a47cb0_t;
 
 struct VObj;
 struct Obj;
@@ -71,7 +69,7 @@ extern "C" void sub_140a47cb0(BSScript__Internal__VirtualMachine* vm /* src: GUE
     if (ok) {
         anchorNode = nullptr;
         if (effect->model) {
-            Opaque_140a47cb0_t* t = (Opaque_140a47cb0_t*)BSFixedString_ctor_b1040(&boneString, boneLabel);
+            BSFixedString* t = (BSFixedString*)BSFixedString_ctor_b1040(&boneString, boneLabel);
             NiNode* nodeRef = BSUtilities_GetObjectByName(effect->model, t, true);  // src: GUESS (low)
             if (nodeRef) {
                 // take a reference on the node before handing it to the effect

@@ -1,6 +1,11 @@
 // CombatBehaviorStrafe: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorStrafe.h
+#include <math.h>
 #include "types/CombatBehaviorStrafe.h"
+#include "engine_views.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatBehaviorController.h"
+#include "types/CombatPath.h"
 #include "types/CombatPathT.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
@@ -16,13 +21,6 @@
 #include "types/MemoryManager.h"
 #include "new_object.h"
 
-namespace {
-// Struct_1408c40a0_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408c40a0_unk158_b {
-    unsigned char _pad_0[0x20];
-    char* combatController;  // 20  src: GUESS (medium)
-};
-}
 namespace {
 // Struct_1408c40a0_sourceFiles_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c40a0_sourceFiles_array {
@@ -49,30 +47,6 @@ struct Struct_1408c40a0_unk158 {
     Struct_1408c40a0_ctx* unk20;  // 20
 };
 static_assert(sizeof(Struct_1408c40a0_unk158) == 0x28, "Struct_1408c40a0_unk158 layout");
-}
-namespace {
-// Struct_1408c40a0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c40a0_unk6A0 {
-    unsigned char _pad_0[0x158];
-    char* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c40a0_unk6A0) == 0x160, "Struct_1408c40a0_unk6A0 layout");
-}
-namespace {
-// Struct_1408c40a0_old: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c40a0_old {
-    unsigned char _pad_0[0x8];
-    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c40a0_old) == 0x10, "Struct_1408c40a0_old layout");
-}
-namespace {
-// Struct_1408c40a0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c40a0_m {
-    unsigned char _pad_0[0x158];
-    Struct_1408c40a0_unk158* behaviorController;  // 158  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c40a0_m) == 0x160, "Struct_1408c40a0_m layout");
 }
 namespace {
 // Struct_1408c40a0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -134,29 +108,6 @@ struct ActorRefGuard {
 };
 
 }
-namespace {
-// Struct_1408c44d0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c44d0_tls {
-    unsigned char _pad_0[0x6A0];
-    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-};
-static_assert(sizeof(Struct_1408c44d0_tls) == 0x6A8, "Struct_1408c44d0_tls layout");
-}
-namespace {
-// Struct_1408c44d0_ref_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408c44d0_ref::unk00; class not known)
-struct Struct_1408c44d0_ref_unk00 {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-};
-static_assert(sizeof(Struct_1408c44d0_ref_unk00) == 0x18, "Struct_1408c44d0_ref_unk00 layout");
-}
-namespace {
-// Struct_1408c44d0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408c44d0_ref {
-    Struct_1408c44d0_ref_unk00* path;  // 00  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1408c44d0_ref) == 0x8, "Struct_1408c44d0_ref layout");
-}
 extern "C" void CombatPath_Update(void* s /* src: GUESS (low) */);  // 1408d8da0
 extern "C" bool CombatBehavior_CheckTargetChanged(void* target /* src: GUESS (medium) passed the ref */);  // 14086d700
 extern "C" unsigned int DAT_14369a278;
@@ -179,8 +130,8 @@ void CombatBehaviorStrafe::Enter() {
     SKD_FN(1408c40a0);
     s64* flankSlot = (s64*)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408c40a0_m* mgr = (Struct_1408c40a0_m*)tls->currentThread;
-    Struct_1408c40a0_ctx* ctx = (mgr->behaviorController)->unk20;
+    CombatBehaviorThread* mgr = (CombatBehaviorThread*)tls->currentThread;
+    Struct_1408c40a0_ctx* ctx = (((Struct_1408c40a0_unk158 *)mgr->controller))->unk20;
     unsigned idx = 0;
 
     // ctx+0xC8 selects between a live actor pointer and a handle to resolve
@@ -202,11 +153,11 @@ void CombatBehaviorStrafe::Enter() {
     if (firstId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstEntry.handle, &firstGuard.ref);
         actor = (Actor*)firstGuard.ref;
-        mgr = (Struct_1408c40a0_m*)tls->currentThread;
+        mgr = (CombatBehaviorThread*)tls->currentThread;
     }
     firstGuard.ptr = (char*)actor;
 
-    Struct_1408c40a0_ctx* ctx2 = (mgr->behaviorController)->unk20;
+    Struct_1408c40a0_ctx* ctx2 = (((Struct_1408c40a0_unk158 *)mgr->controller))->unk20;
     Struct_1408c40a0_target* target;
     unsigned secondId;
     if (ctx2->cacheCount) {
@@ -233,7 +184,7 @@ void CombatBehaviorStrafe::Enter() {
         float dz = actor->data.location.z - targetPos[2];
         float dy = actor->data.location.y - targetPos[1];
         float dx = actor->data.location.x - targetPos[0];
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
+        float len = sqrtf(dx * dx + dy * dy + dz * dz);
         float nx, ny, nz;
         if (len > kFloat_1em6_copy2) {
             float inv = kFloat_1_copy10 / len;
@@ -276,7 +227,7 @@ void CombatBehaviorStrafe::Enter() {
                 r = minRad;
             }
 
-            TESForm* nav = (TESForm*)(((Struct_1408c40a0_unk158_b*)(((Struct_1408c40a0_unk6A0*)tls->currentThread)->behaviorController))->combatController);
+            TESForm* nav = (TESForm*)(((CombatBehaviorThread*)tls->currentThread)->controller->combatController);
             flip ^= 1;
             float flankSpeed = CombatPath_CalculateSpeed_d9bb0((char*)actor, 1, (int)flip + 2);
             if (CombatController_CheckStraightPath((char*)nav, pos, flankSpeed, r)) {
@@ -288,7 +239,7 @@ void CombatBehaviorStrafe::Enter() {
                             _InterlockedIncrement((volatile long*)&pkg->_refCount);
                         }
                         *flankSlot = (long long)pkg;
-                        if (old && _InterlockedExchangeAdd((volatile long*)((Struct_1408c40a0_old*)old)->refCount, -1) == 1) {
+                        if (old && _InterlockedExchangeAdd((volatile long*)&((CountedObject*)old)->refCount, -1) == 1) {
                             ((NiRefObject*)old)->DeleteThis();
                         }
                     }
@@ -303,7 +254,7 @@ void CombatBehaviorStrafe::Enter() {
     }
 
     // fallback when no flank spot was accepted
-    Struct_1408c40a0_m* m = (Struct_1408c40a0_m*)tls->currentThread;
+    CombatBehaviorThread* m = (CombatBehaviorThread*)tls->currentThread;
     CombatBehaviorThread_SetStatus((char*)m, (char*)1);
     CombatBehaviorThread_Ascend((char*)m);
 }
@@ -312,18 +263,17 @@ void CombatBehaviorStrafe::Enter() {
 // sub_1408c44d0: dispatch on object type; tail-calls sub_140872fa0 with TLS slot +0x6A0
 char CombatBehaviorStrafe::Update() {
     SKD_FN(1408c44d0);
-    Struct_1408c44d0_ref* ref /* src: GUESS (low) */ = (Struct_1408c44d0_ref*)this;
-    CombatPath_Update(ref->path);
-    unsigned int kind = ref->path->unk14 - 1;  // src: GUESS (low) type field at +0x14, biased by 1
+    CombatPath_Update((CombatPath*)this->path);
+    unsigned int kind = ((CombatPath*)this->path)->state - 1;  // src: GUESS (low) type field at +0x14, biased by 1
     if (kind > 2) {
-        Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
-        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->currentThread == 0 ? 0 : tls->currentThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
+        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->currentThread == 0 ? 0 : ((char *)tls->currentThread));  // src: GUESS (medium) CombatBehaviorThread::Ascend
         return 0;
     }
-    char handled = CombatBehavior_CheckTargetChanged(ref);  // src: GUESS (medium) CombatBehavior::CheckTargetChanged
+    char handled = CombatBehavior_CheckTargetChanged(this);  // src: GUESS (medium) CombatBehavior::CheckTargetChanged
     if (handled) {
-        Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
-        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->currentThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
+        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
+        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)((char *)tls->currentThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
         return 0;
     }
     return handled;  // src: GUESS (low)

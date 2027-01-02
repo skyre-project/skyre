@@ -1,5 +1,6 @@
 // GrenadeProjectile: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GrenadeProjectile.h
+#include <math.h>
 #include "types/NiRefObject.h"
 #include "types/BGSDecalGroup.h"
 #include "types/BGSSaveFormBuffer.h"
@@ -33,15 +34,6 @@ static_assert(sizeof(Struct_1407eb550_first) == 0x18, "Struct_1407eb550_first la
 }
 
 namespace {
-// Struct_1407ebb80_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ebb80_refObj {
-    unsigned char _pad_0[0x54];
-    float position;  // 54  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407ebb80_refObj) == 0x58, "Struct_1407ebb80_refObj layout");
-}
-
-namespace {
 // Struct_1407eb640_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407eb640_base {
     unsigned char _pad_0[0x80];
@@ -50,15 +42,6 @@ struct Struct_1407eb640_base {
     float unkA4;  // A4
 };
 static_assert(sizeof(Struct_1407eb640_base) == 0xA8, "Struct_1407eb640_base layout");
-}
-
-namespace {
-// Struct_1407eba00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407eba00_this {
-    unsigned char _pad_0[0x30];
-    void* grenadeProjectileVtbl;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1407eba00_this) == 0x38, "Struct_1407eba00_this layout");
 }
 
 namespace {
@@ -243,7 +226,7 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb640(Struct_1407dfe20* laun
             float cz = dy * rx - dx * ry;  // src: GUESS (low) cross product component
             float cy = dx * rz - dz * rx;  // src: GUESS (low) cross product component
             float cx = dz * ry - dy * rz;  // src: GUESS (low) cross product component
-            float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((cx * cx + cy * cy) + cz * cz)));  // src: GUESS (medium)
+            float len = sqrtf((cx * cx + cy * cy) + cz * cz);  // src: GUESS (medium)
             if (len > *(float*)kFloat_1em6_copy2) {
                 float inv = one / len;  // src: GUESS (medium)
                 cz *= inv;
@@ -287,12 +270,11 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb640(Struct_1407dfe20* laun
 }
 
 // sub_1407eba00  name: GrenadeProjectile::~GrenadeProjectile  // src: GUESS (confidence: medium) (dtor body tail-calls Projectile::~Projectile)
-// GrenadeProjectile dtor body: reset vtables, release owned object at +0x1e0, tail-call base dtor.
 void* GrenadeProjectile::Destruct() {
     SKD_FN(1407eba00);
     (*(void**)this) = GrenadeProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = GrenadeProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407eba00_this*)this)->grenadeProjectileVtbl = GrenadeProjectile_vftable_BSTEventSink;
+    *(void**)&static_cast<BSTEventSinkT<BSAnimationGraphEvent>&>(*this) = GrenadeProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = GrenadeProjectile_vftable_IAnimationGraphManagerHolder;
     if (this->decalGroup) {
         BGSDecalGroup_RemoveAllDecals((unsigned char*)this->decalGroup);
@@ -373,9 +355,9 @@ void GrenadeProjectile::UpdateImpl(float dt /* src: GUESS (high) */) {
         unsigned refHandle = this->desiredTarget;  // src: GUESS (high)
         RefGuard ref;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&refHandle, &ref.p);
-        Struct_1407ebb80_refObj* refObj = (Struct_1407ebb80_refObj*)ref.p;  // src: GUESS (medium)
+        TESObjectREFR* refObj = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
         if (refObj) {
-            TESObjectREFR_SetLocationOnReference(this, &refObj->position);  // TESObjectREFR::SetPosition
+            TESObjectREFR_SetLocationOnReference(this, &refObj->data.location.x);  // TESObjectREFR::SetPosition
         }
     }
 

@@ -1,6 +1,7 @@
 // name: Console::ExecuteCommandOnCellReferences  // src: GUESS (confidence: high) (walks a cell's references except the player, checks the condition script, prints and runs the queued command on each)
 // sub_14090c3a0: scan entry table at this+0xB0 (16-byte stride), log/dispatch matching entries, then release recursive lock guard.
 #include "types/ConsoleLog.h"
+#include "types/_nested.h"
 #include "types/TESForm.h"
 #include "types/TESObjectCELL.h"
 #include <windows.h>
@@ -19,15 +20,6 @@ struct Struct_14090c3a0_condValue {
 static_assert(sizeof(Struct_14090c3a0_condValue) == 0x10, "Struct_14090c3a0_condValue layout");
 }
 
-namespace {
-// Struct_14090c3a0_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14090c3a0_lockGuard {
-    unsigned int ownerThread;                 // 00  src: GUESS (medium)
-    int lockCount;                          // 04  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_14090c3a0_lockGuard) == 0x8, "Struct_14090c3a0_lockGuard layout");
-}
-
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" char Script_RunPartialScript(void* a, int b, TESObjectREFR* c, void* d);  // 140343e70
@@ -38,7 +30,7 @@ extern "C" void* DAT_143255e38;
 extern "C" char DAT_141970dc8[];
 
 extern "C" long long sub_14090c3a0(TESObjectCELL* self, const char** args /* src: GUESS (low) */) {
-    Struct_14090c3a0_lockGuard* lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* lockGuard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&lockGuard, (void*)((long long)self + 0x120));
     long long* entry = 0;  // src: GUESS (medium)
     unsigned long long entryEnd = 0;  // src: GUESS (medium)
@@ -95,15 +87,15 @@ extern "C" long long sub_14090c3a0(TESObjectCELL* self, const char** args /* src
             entry += 2;
         while ((unsigned long long)entry < entryEnd && !entry[1]);
     }
-    Struct_14090c3a0_lockGuard* owner = lockGuard;  // src: GUESS (medium)
+    clib::BSSpinLock* owner = lockGuard;  // src: GUESS (medium)
     if (!owner)
         return 1;
     _mm_lfence();
-    if ((DWORD)owner->ownerThread != GetCurrentThreadId())
+    if ((DWORD)owner->owningThread != GetCurrentThreadId())
         return 1;
     s64 result = 1;  // src: GUESS (medium)
     if (owner->lockCount == 1) {
-        owner->ownerThread = 0;
+        owner->owningThread = 0;
         _mm_mfence();
         _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
         return 1;

@@ -4,6 +4,8 @@
 #include "mem_context.h"
 struct TESObjectREFR;
 #include "types/_nested.h"
+#include "types/TES.h"
+#include "types/NiAVObject.h"
 #include "types/BSFadeNode.h"
 #include "array_element.h"
 #include "types/TESObject.h"
@@ -108,15 +110,6 @@ static_assert(sizeof(Struct_1402d77d0_b_2) == 0xF0, "Struct_1402d77d0_b_2 layout
 }
 
 namespace {
-// Struct_1402cc340_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402cc340_unk08 {
-    unsigned char _pad_0[0x30];
-    char* parent;  // 30  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402cc340_unk08) == 0x38, "Struct_1402cc340_unk08 layout");
-}
-
-namespace {
 // Struct_1402d77d0_lVar11: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_lVar11 {
     unsigned char _pad_0[0x8];
@@ -195,30 +188,12 @@ static_assert(sizeof(Struct_1402d77d0_nn) == 0x10, "Struct_1402d77d0_nn layout")
 }
 
 namespace {
-// Struct_1402d77d0_bf: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d77d0_bf {
-    unsigned char _pad_0[0x10];
-    unsigned int formFlags;  // 10  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d77d0_bf) == 0x14, "Struct_1402d77d0_bf layout");
-}
-
-namespace {
 // Struct_1402d77d0_DAT_143223e18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d77d0_DAT_143223e18 {
     unsigned char _pad_0[0x340];
     unsigned int flags;  // 340  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d77d0_DAT_143223e18) == 0x344, "Struct_1402d77d0_DAT_143223e18 layout");
-}
-
-namespace {
-// Struct_1402d77d0_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d77d0_DAT_1432303b8 {
-    unsigned char _pad_0[0x148];
-    long long worldSpace;  // 148  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_1402d77d0_DAT_1432303b8) == 0x150, "Struct_1402d77d0_DAT_1432303b8 layout");
 }
 
 namespace {
@@ -237,14 +212,6 @@ struct Opaque_1402c5160_formSlot;
 
 // Opaque_1402c5160_formSlotPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c5160_formSlotPtr;
-
-namespace {
-// Struct_1402d77d0_dn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402d77d0_dn {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_1402d77d0_dn) == 0x8, "Struct_1402d77d0_dn layout");
-}
 
 extern "C" TESForm* ExtraDataList_GetOwner(void*);  // 140164570
 extern "C" void* ExtraDataList_GetEncounterZone(void*);  // 14016a0a0
@@ -621,7 +588,7 @@ void TESObjectCELL::FreeLoadedData() {
         if (tmpl->cell3D) {
             this->ClearPortalGraph();
             tmpl = this->loadedData;
-            NiNode* x = (NiNode*)((Struct_1402cc340_unk08*)tmpl->cell3D)->parent;
+            NiNode* x = ((NiNode*)tmpl->cell3D)->parent;
             if (x) {
                 x->DetachChild2((NiAVObject*)tmpl->cell3D);  // retail rdx = the child (DetachChild)
                 tmpl = this->loadedData;
@@ -668,7 +635,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
     }
 
     {
-        Struct_1402d77d0_dn* g = (Struct_1402d77d0_dn*)(long long)placedRef->Get3D2();
+        NiAVObject* g = placedRef->Get3D2();
         if (g != 0 && (lVar11 = (long long)((NiObject*)g)->AsFadeNode()) != 0) {
             float f = TESObjectCELL_GetExteriorWaterHeight((long long)this);
             short waterHeight = (short)(int)f;
@@ -752,7 +719,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                 }
                 if ((placedRef->formFlags >> 0xe & 1) == 0) {
                     lVar11 = ExtraDataList_GetRoom((long long*)&placedRef->extraList);
-                    Struct_1402d77d0_dn* dn = (Struct_1402d77d0_dn*)*(long long**)&((Struct_1402d77d0_unk128*)(((Struct_1402d77d0_lVar11*)lVar11)->multiBound))->shape;
+                    NiAVObject* dn = (NiAVObject*)*(long long**)&((Struct_1402d77d0_unk128*)(((Struct_1402d77d0_lVar11*)lVar11)->multiBound))->shape;
                     ((BSMultiBoundShape*)dn)->SetCenter((void*)&placedRef->data.location.x);
                     BSPortalGraph* rr = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
                     rr->AddUniqueRefCounted((BSMultiBoundRoom*)lVar11);
@@ -952,7 +919,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                 long long* shapeSource = npcRef;
                 if (this->loadedData != nullptr && npcRef != 0 &&
                     (long long)((TESObjectREFR*)npcRef)->Get3D2() != 0) {
-                    Struct_1402d77d0_dn* npcModel = (Struct_1402d77d0_dn*)(long long)((TESObjectREFR*)shapeSource)->Get3D2();
+                    NiAVObject* npcModel = ((TESObjectREFR*)shapeSource)->Get3D2();
                     if ((long long)((NiObject*)npcModel)->AsNode() != 0)
                         BSTArray_unsigned_int_Add((long long)this->loadedData + 0x58, u);
                 }
@@ -1021,7 +988,7 @@ afterDispatch:
                     float fv = (isSkyCell & 1) ? fSkyCellRefProcessDistanceMult : (float)uGridsToLoad_General;
                     ConfigureFadeNodeRange(lVar11, fv, isSkyCell & 1);
                     bool usesStipple = (bEnableStippleFade_Display != 0 && ((Struct_1402d77d0_lVar11*)lVar11)->usesStippleFade != 0);
-                    Struct_1402d77d0_bf* bf = (Struct_1402d77d0_bf*)placedRef->data.objectReference;
+                    TESBoundObject* bf = placedRef->data.objectReference;
                     if ((((bf->formFlags >> 6 & 1) == 0 && ((Struct_TESNPC_faceNPC*)bf)->unk1A != '&') || usesStipple) &&
                         // retail +0xdb9: rcx = base object ([rsi+0x40]) -- TESObjectSTAT's slot 0xd0 (sub_140264510) reads
                         // [rcx+0x10]; called with no argument it got rcx = the usesStipple byte register
@@ -1033,7 +1000,7 @@ afterDispatch:
                         ((Struct_1402d77d0_lVar11*)lVar11)->fadeAmount = 0x3f800000;
                     }
                     if (TES_bLoadingMenuOpen != 0 || (((Struct_1402d77d0_DAT_143223e18*)pSaveLoadGame)->flags >> 1 & 1) != 0) {
-                        long long lVar12b = (((Struct_1402d77d0_DAT_1432303b8*)g_tes)->worldSpace == 0) ? 0 : TESWorldSpace_GetSkyCell((void*)((Struct_1402d77d0_DAT_1432303b8*)g_tes)->worldSpace);  // retail 0x1402d85ea: rcx = [DAT_1432303b8]+0x148
+                        long long lVar12b = (((TES*)g_tes)->worldSpace == 0) ? 0 : TESWorldSpace_GetSkyCell((void*)((TES*)g_tes)->worldSpace);  // retail 0x1402d85ea: rcx = [DAT_1432303b8]+0x148
                         if (((long long)this) != lVar12b || (*(unsigned char*)&((Struct_1402d77d0_lVar11*)lVar11)->flags & 1) == 0) {
                             ((Struct_1402d77d0_lVar11*)lVar11)->fadeAmount = 0x3f800000;
                             ((Struct_1402d77d0_lVar11*)lVar11)->flags = ((Struct_1402d77d0_lVar11*)lVar11)->flags | 0x4000;
@@ -1052,9 +1019,9 @@ afterShadow:
         long long u = (long long)placedRef->GetHandle((unsigned*)decalRefHandle);
         {
             AutoMemContext tag(MC_GAME_CELL);
-            Struct_1402d77d0_dn* decalRef = 0;
+            NiAVObject* decalRef = 0;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (TESObjectREFR**)&decalRef);
-            Struct_1402d77d0_dn* decalRoot = decalRef;
+            NiAVObject* decalRoot = decalRef;
             if (this->loadedData != nullptr && decalRef != 0 &&
                 (long long)((TESObjectREFR*)decalRef)->Get3D2() != 0) {
                 BSTArray_unsigned_int_Add((long long)this->loadedData + 0x130, u);

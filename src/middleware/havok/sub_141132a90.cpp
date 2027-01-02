@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkMemoryAllocator.h"
 
 namespace {
 // Struct_141132a90_dstBase: the fields this code uses; src: SHAPE (5 accesses, class not known)
@@ -14,15 +15,6 @@ struct Struct_141132a90_dstBase {
     unsigned short minY;               // 08  src: GUESS (medium)
     unsigned short minZ;               // 0A  src: GUESS (medium)
 };
-}
-
-namespace {
-// Struct_141132a90_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141132a90_DAT_1420bce08 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141132a90_DAT_1420bce08) == 0x28, "Struct_141132a90_DAT_1420bce08 layout");
 }
 
 namespace {
@@ -189,7 +181,7 @@ extern "C" void sub_141132a90(Struct_141132a90_a1* tree /* src: GUESS (medium) *
     int capFlags = tempArr.capacityAndFlags;
     tempArr.size = 0;
     if (capFlags >= 0) {
-        (*(void(__fastcall**)(void***, void*, int))((Struct_141132a90_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void*, int))&((hkMemoryAllocator_vtbl*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, tempArr.data, 12 * (capFlags & 0x3FFFFFFF));
     }
 }

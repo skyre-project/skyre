@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dc4f80: populates and returns an AS3 Array of controller indices matching the target object.
 #include "types/GASGlobalContext.h"
+#include "engine_views.h"
 #include "types/GASEnvironment.h"
 #include "types/GASObject.h"
 #include "types/GFxASCharacter.h"
@@ -39,30 +40,12 @@ static_assert(sizeof(Struct_140dc4f80_v8) == 0x88, "Struct_140dc4f80_v8 layout")
 }
 
 namespace {
-// Struct_140dc4f80_cf0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140dc4f80_cf0 {
-    unsigned char _pad_0[0x20];
-    unsigned char arrayClassName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
-};
-static_assert(sizeof(Struct_140dc4f80_cf0) == 0x28, "Struct_140dc4f80_cf0 layout");
-}
-
-namespace {
 // Struct_140dc4f80_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc4f80_v6 {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
 };
 static_assert(sizeof(Struct_140dc4f80_v6) == 0xC, "Struct_140dc4f80_v6 layout");
-}
-
-namespace {
-// Struct_140dc4f80_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140dc4f80_v14 {
-    unsigned char _pad_0[0x8];
-    int refCount;  // 08  src: GUESS (medium)
-};
-static_assert(sizeof(Struct_140dc4f80_v14) == 0xC, "Struct_140dc4f80_v14 layout");
 }
 
 namespace {
@@ -115,7 +98,7 @@ extern "C" void sub_140dc4f80(GASFnCall* fnCall) {
 
     GASEnvironment* c30 = (GASEnvironment*)(*(void**)&fnCall->Env);
     GASGlobalContext* cf0 = c30->StringContext_pContext;
-    GASObject* object = GASEnvironment_OperatorNew_2c5e0(c30, (char*)(void*)cf0->pGlobal, ((Struct_140dc4f80_cf0*)cf0)->arrayClassName, 0, 0xFFFFFFFF);
+    GASObject* object = GASEnvironment_OperatorNew_2c5e0(c30, (char*)(void*)cf0->pGlobal, &cf0->Builtins[16], 0, 0xFFFFFFFF);
     if ((((Struct_140dc4f80_v8*)object)->elementCapacity) < 4) {
         void* unk70 = (((Struct_140dc4f80_v8*)object)->elements);
         void* heap = GMemory_pGlobalHeap;
@@ -135,14 +118,14 @@ extern "C" void sub_140dc4f80(GASFnCall* fnCall) {
     auto getVM = (char* (*)(char*))(&GASEnvironment_GetMovieRoot);
     do {
         char* movieRoot = getVM((char*)(*(void**)&fnCall->Env));
-        Struct_140dc4f80_v14* focusedCharacter = nullptr;
+        CountedObject* focusedCharacter = nullptr;
         uint64_t idx = ((Struct_140dc4f80_movieRoot*)((char*)movieRoot + innerIndex))->focusGroupIndex + 0x7B;
         char** focusedSlot = (char**)&((Struct_140dc4f80_movieRoot_el*)movieRoot)[idx];
         Struct_140dc4f80_v16* focusedProxy = (Struct_140dc4f80_v16*)*focusedSlot;
         if (focusedProxy) {
             char* unk08 = (char*)focusedProxy->character;
             if (unk08) {
-                focusedCharacter = (Struct_140dc4f80_v14*)unk08;
+                focusedCharacter = (CountedObject*)unk08;
                 ++focusedCharacter->refCount;
                 ++focusedCharacter->refCount;
                 GRefCountNTSImpl_Release(focusedCharacter);

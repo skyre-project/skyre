@@ -25,8 +25,9 @@ struct CombatCoverSearchData {
     unsigned char actorCrouchCoverHeight[0x3]; // 11  // src: FO4_PDB (confidence: medium) CombatCoverSearchData::ucActorCrouchCoverHeight (quantized sneak height when the actor can sneak)
     unsigned char minDistance[0x4];          // 14  // src: GUESS (confidence: medium) (the search copies it to its minDistance field)
     unsigned char maxDistance[0x4];          // 18  // src: GUESS (confidence: medium) (the search copies it to its maxDistance field)
-    unsigned char actorLocation[0xC];        // 1C  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ActorLocation (copied from the actor position)
-    unsigned char threatLocation[0x10];      // 28  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ThreatLocation (copied from the target position)
+    clib::NiPoint3 actorLocation;             // 1C  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ActorLocation (copied from the actor position)
+    clib::NiPoint3 threatLocation;            // 28  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ThreatLocation (copied from the target position)
+    unsigned char _pad_34[0x4];
     clib::BSTArray<void> secondaryThreatArray;    // 38  BSTArray  // src: FO4_PDB (confidence: high) CombatCoverSearchData::SecondaryThreatArray (array of last seen target locations saved after the positions) // size: src: FO4_PDB (confidence: high) CombatCoverSearchData::SecondaryThreatArray.iSize (element count of that array)
     void* aimController;                     // 50  // src: FO4_PDB (confidence: high) CombatCoverSearchData::spAimController (aim controller copied from the previous one and saved last)
 };

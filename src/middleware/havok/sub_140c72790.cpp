@@ -1,6 +1,7 @@
 // name: `anonymous namespace'::Context::writeReals  // src: FO4_PDB (`anonymous namespace'::Context::writeReals, grow rv6 G1)
 #include <stdint.h>
 #include "global_names.h"
+#include "types/hkOstream.h"
 
 namespace {
 struct StrBuf {
@@ -19,8 +20,7 @@ extern "C" void hkOstream_write_af340(void* a, const char* b, int c);  // 140aaf
 extern "C" void hkOstream_printf(void* self, const char* fmt, ...);  // 140aaf360
 extern "C" long long hkFloatParseUtil_calcFloatTextWithPoint(float a1, char* buffer);  // 140cc1ba0
 
-struct Opaque_140c72790_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c72790(const char* options /* src: GUESS (medium) */, Opaque_140c72790_a2* stream /* src: GUESS (medium) */, const float* reals /* src: GUESS (medium) */, int numReals /* src: GUESS (medium) */) {
+extern "C" void sub_140c72790(const char* options /* src: GUESS (medium) */, hkOstream* stream /* src: GUESS (medium) */, const float* reals /* src: GUESS (medium) */, int numReals /* src: GUESS (medium) */) {
     if (numReals <= 0)
         return;
 
